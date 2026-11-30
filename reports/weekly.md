@@ -1,6 +1,6 @@
-# Weekly summary: the week to Sunday 29 November 2026
+# Weekly summary: the week to Monday 30 November 2026
 
-**In short:** 3 of 8 strategies are ahead of every yardstick so far; the record is only 19 days old, far too early to judge.
+**In short:** 3 of 8 strategies are ahead of every yardstick so far; the record is only 20 days old, far too early to judge.
 
 Fake money on real prices. Every strategy started with 10,000 USD; all figures are after trading fees and slippage. Fund dividends are paid in as cash on the ex-dividend day; cash earns the 3-month US Treasury bill rate. A strategy only matters if it beats the yardsticks below.
 
@@ -8,23 +8,23 @@ Fake money on real prices. Every strategy started with 10,000 USD; all figures a
 
 | Yardstick | Now (USD) | This week | Since start |
 |---|---:|---:|---:|
-| Hold Bitcoin | 7,957 | -3.0% | -20.4% |
-| Hold the US stock market (SPY) | 9,658 | +5.6% | -3.4% |
-| 60% stocks, 40% bonds | 9,821 | +3.2% | -1.8% |
-| Equal parts of all six (also the Bold preset) | 9,070 | +1.3% | -9.3% |
+| Hold Bitcoin | 8,041 | -2.1% | -19.6% |
+| Hold the US stock market (SPY) | 9,658 | +0.8% | -3.4% |
+| 60% stocks, 40% bonds | 9,821 | +0.3% | -1.8% |
+| Equal parts of all six (also the Bold preset) | 9,092 | -0.7% | -9.1% |
 
 ## Strategies
 
 | Strategy | Now (USD) | This week | Since start | Beats yardsticks* | How sure** |
 |---|---:|---:|---:|---|---|
-| Trend, sized by its own swings (aims at 70% in) | 10,108 | +1.1% | +1.1% | 1 of 4 | too early to tell |
-| Buy sharp crypto dips in an uptrend | 10,003 | +0.0% | +0.0% | 4 of 4 | too early to tell |
-| Trend following: hold what rose over the last year | 9,879 | +2.0% | -1.2% | 4 of 4 | too early to tell |
-| Careful preset: trend, calmed when wild, 5% per coin | 9,842 | +1.8% | -1.6% | 3 of 4 | too early to tell |
-| Stocks, but less of them when markets are wild | 9,832 | +2.3% | -1.7% | 4 of 4 | too early to tell |
-| Middle preset: trend, 10% per coin | 9,816 | +2.4% | -1.8% | 3 of 4 | too early to tell |
-| Balanced risk: less of the wild assets, more of the calm | 9,526 | +2.2% | -4.7% | 2 of 4 | too early to tell |
-| Winners: hold the best risers of the last 6 months | 9,343 | +4.6% | -6.6% | 2 of 4 | too early to tell |
+| Trend, sized by its own swings (aims at 70% in) | 10,109 | +1.1% | +1.1% | 1 of 4 | too early to tell |
+| Buy sharp crypto dips in an uptrend | 10,005 | +0.0% | +0.0% | 4 of 4 | too early to tell |
+| Trend following: hold what rose over the last year | 9,880 | +0.2% | -1.2% | 4 of 4 | too early to tell |
+| Careful preset: trend, calmed when wild, 5% per coin | 9,842 | +0.1% | -1.6% | 3 of 4 | too early to tell |
+| Stocks, but less of them when markets are wild | 9,833 | +0.2% | -1.7% | 4 of 4 | too early to tell |
+| Middle preset: trend, 10% per coin | 9,817 | +0.3% | -1.8% | 3 of 4 | too early to tell |
+| Balanced risk: less of the wild assets, more of the calm | 9,536 | -0.3% | -4.6% | 2 of 4 | too early to tell |
+| Winners: hold the best risers of the last 6 months | 9,350 | -0.2% | -6.5% | 2 of 4 | too early to tell |
 
 \* Compared with each yardstick started afresh at the moment the strategy started (same first prices, same costs).  
 \*\* How confident we can be that its return for the risk taken is real and not luck, allowing for all 4614 strategies we have tried (deflated Sharpe). It does not by itself mean it beats the yardsticks. Real money is only discussed after 6 months, beating every yardstick, and strong evidence (95%+).  
