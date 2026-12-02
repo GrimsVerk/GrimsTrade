@@ -133,3 +133,8 @@ slow own-vol: dead (fast cap on breadth, 8 of 23 ahead; re-share on the crash cu
 stocks it cuts crashes and drawdowns and keeps a net gain through the rebound, but its calm-day
 drag (about 2 points a year) leaves Sharpe -0.01 to -0.03 behind. The US-1994 sighting does not
 generalise, not even to the US industries.
+
+Later (calm-drag-2, #269): the calm drag measured directly on the same markets. After a fast-vol
+spike the sleeve's next 1-6 months are not worse (higher in weak trends and on the US
+industries), and three-month forward vol is only 5-10% higher while the cap cuts a third or
+more. A fast cap gated on spike AND weak trend ties slow own-vol (D -0.004, SE 0.015): dead.
