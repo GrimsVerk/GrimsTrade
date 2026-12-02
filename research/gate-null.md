@@ -62,6 +62,8 @@ shows how wide the real null is:
 | Country's French USD market minus the other French markets, July t+1..June t+2, on the current-account balance (World Bank WDI, % of GDP) minus its own past five-year mean, demeaned by year (usable from 1 July t+1, fixed lag), controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 710 country-years 1977-2023, 21 markets (wide-33, W57) | 20 earlier-dose calendars k = 2..21 years (rank 1 of 21 needed); 40 IAAFT surrogates per market (both gating) | 1.01 | 0% | centred (median +0.17, 5/95% -1.61/+1.33, extremes -1.79/+1.78); IAAFT surrogates SD 1.00, 2%, median +0.12, extremes -1.77/+2.93; dose acf1 0.54; the true t +1.91 is on the wrong side |
 | TLT 4-week return from the close of the first bar >= w + 9 days on ln of the primary dealers' weekly Treasury fails to deliver (NY Fed) minus its mean over the past 52 weeks of the same series segment, four TLT past-return controls, Newey-West 4 lags, 1,021 weeks 2004-03..2025-10 (wide-33, W58) | 40 earlier-dose calendars k = 27..105 weeks (odd); 40 IAAFT surrogates (shown only: dose acf1 0.68) | 0.91 | 12% | **off-centre toward the predicted sign** (median -0.30, 5/95% -2.12/+0.69, extremes -2.44/+0.98: five of the six shifts k 95-105, about two years earlier, past -2); IAAFT surrogates wider, SD 1.45, 18%, extremes -3.19/+3.22; the true t +1.16 is on the wrong side |
 | Country's French USD market (US: CRSP) minus the other 17, twelve months after quarter d, on the one-year real log growth of household disposable income (Dallas Fed IHPD RPDI) from the IHPD release known at d (as-known from 2013Q4, lagged first release hp1102 to 2012Q1; no dose 2012Q2-2013Q3) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,030 market-quarters 1978-2024, 18 markets (wide-34, W59) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.07 | 10% | median -0.44, but the extremes on the **positive** side (5/95% -1.18/+2.21, max +2.66; k 24-27, six to seven years earlier, all past +2) with rho_k pooled and within inside +-0.09 (not echoes; post hoc corr(t_k, rho_k) +0.40); IAAFT surrogates SD 1.09, 5%, median +0.34, extremes -2.18/+1.98; dose acf1 0.72 (a one-year growth); the true t -0.23 sits in the middle of both |
+| 10-year par bond (end-of-month DGS10) excess over French RF, months m+2..m+13, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W60) | 40 earlier-dose calendars k = 25..103 (odd); 40 phase surrogates (gating; IAAFT shown) | 1.13 | 17% | **off-centre against the predicted sign** (median -0.97, 5/95% -2.11/+1.73, extremes -2.61/+2.50; k 25-27 at +2.5 share about 95 of the 120 window months, rho_k +0.26/+0.23, partly echoes); phase surrogates SD 1.24, 10%, median -0.14; IAAFT SD 1.44, 15%, max +4.56; dose acf1 0.88; the true t -0.62 is on the wrong side |
+| French Mkt-RF months m+2..m+13 on the lag-1 autocorrelation of weekly ln initial claims (ICSA, 2026-12-02 vintage) around a linear trend in the last 52 weeks released by the end of m+1, minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W61) | 40 earlier-dose calendars k = 25..103 (odd); 40 IAAFT surrogates (gating; phase shown) | 1.17 | 7% | centred (median +0.13, 5/95% -1.79/+1.84, extremes -2.13/+2.34); IAAFT SD 1.02, 7%, median -0.19; phase SD 1.23, 5%; dose acf1 0.87; the true t +0.69 sits inside both |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -239,19 +241,21 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W57 `deficit-premium` (wide-33) | k = 2..21 years, earlier only (rank 1 of 21 needed), plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t +1.91 (predicted < 0), -t rank 21 of 21; surrogate rank 40 of 41 | no: wrong sign; R57 not run |
 | W58 `settlement-fails` (wide-33) | k = 27..105 weeks (odd), earlier only; 40 IAAFT surrogates shown only (acf1 0.68) | not used (earlier only) | t +1.16 (predicted < 0), -t rank 41; surrogate rank 34 | no: wrong sign; R58 not run |
 | W59 `income-growth` (wide-34, counted under W38's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating); a dose with one more year of lag for the 8 interpolated markets must pass too | not used (earlier only) | t -0.23 (predicted < 0), rank 23; surrogate rank 14; one more year of lag t -0.38 | no: fails t and both ranks; R59 not run |
+| W60 `inflation-memory` (wide-35) | k = 25..103 months (odd), earlier only, plus 40 phase surrogates (both gating; IAAFT shown) | not used (earlier only) | t -0.62 (predicted > 0), rank 15; surrogate rank 31 | no: wrong sign; R60 not run |
+| W61 `claims-slowing` (wide-35) | k = 25..103 months (odd), earlier only, plus 40 IAAFT surrogates (both gating; phase shown) | not used (earlier only) | t +0.69 (predicted > 0), rank 16; surrogate rank 6 | no: t < 2; R61 not run |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **56 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **59 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58; W42 and W52 are unused: **122 mechanisms, 29 tested by a strategy, 56 gates,
-family bar p < 0.10 / 122 = 0.00082**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61; W42 and W52 are unused: **124 mechanisms, 29 tested by a strategy, 59 gates,
+family bar p < 0.10 / 124 = 0.00081**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
 W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
@@ -619,6 +623,27 @@ real wage growth) not run. Counted under W38's mechanism (a second dose, as W56 
 W60 (`dealer-repo-strain`, Lane queue 15(b)) scored 2 and was not gated: the id W60 is unused.
 **122 mechanisms, 29 tested by a strategy, none passed; 57 gates, four kill-only passes (W32,
 W36, W45, W53), each killed by its replication; family bar p < 0.10 / 122 = 0.00082.**
+
+## Count after W60 and W61 (wide-35, 2026-12-02; on `main` after W59)
+
+W60 `inflation-memory` (hydrology / statistical physics on a macro series: the DFA-1 (Hurst)
+exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months, minus its past
+60-month mean, as a term-premium dose; the 10-year par bond's excess return over bills, months
+m+2..m+13; 405 months 1991-2024) **fails on the sign**: b -4.48% per unit (SD 0.116), NW t
+-0.62 against a predicted b > 0, rank of t 15 of 41 earlier-dose calendars and 31 of 41 phase
+surrogates (IAAFT shown, 33 of 41). The shifted null leaned negative (median -0.97), as the slow
+monthly doses of W53-W56 did. R60 (1964-1989) not run. `smoothscreen1` flags the CPI series
+smoothed in 1962-1999 and 2020-2025 (persistence is the measured property; shelter is a
+six-month rent panel). W61 `claims-slowing` (ecology: critical slowing down of the labour
+market, the lag-1 autocorrelation of weekly ln initial claims around a linear trend in the last
+52 released weeks, minus its past 60-month mean, read as a persistence premium; French Mkt-RF
+months m+2..m+13; 405 months 1991-2024) **fails**: b +6.35% per unit (SD 0.180), NW t +0.69,
+rank of t 16 of 41 earlier-dose calendars and 6 of 41 IAAFT surrogates (phase shown, 11 of 41);
+ICSA screens `raw`; `ICSA` is the 2026-12-02 vintage, not as-known (seasonal factors revised in
+spring 2026), and the unrevised `ICNSA` with a past-only seasonal adjustment gives t -1.05
+(shown). R61 not run. W60, left unused by wide-34, now names `inflation-memory`. Two new mechanisms and two gate rows: **124 mechanisms, 29
+tested by a strategy, none passed; 59 gates, four kill-only passes (W32, W36, W45, W53), each
+killed by its replication; family bar p < 0.10 / 124 = 0.00081.**
 
 ## Crisis-dominated weekly doses and a regime flag for single-series gates (gate-null-6, 2026-12-02)
 
