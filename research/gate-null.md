@@ -65,6 +65,7 @@ shows how wide the real null is:
 | 10-year par bond (end-of-month DGS10) excess over French RF, months m+2..m+13, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W60) | 40 earlier-dose calendars k = 25..103 (odd); 40 phase surrogates (gating; IAAFT shown) | 1.13 | 17% | **off-centre against the predicted sign** (median -0.97, 5/95% -2.11/+1.73, extremes -2.61/+2.50; k 25-27 at +2.5 share about 95 of the 120 window months, rho_k +0.26/+0.23, partly echoes); phase surrogates SD 1.24, 10%, median -0.14; IAAFT SD 1.44, 15%, max +4.56; dose acf1 0.88; the true t -0.62 is on the wrong side |
 | French Mkt-RF months m+2..m+13 on the lag-1 autocorrelation of weekly ln initial claims (ICSA, 2026-12-02 vintage) around a linear trend in the last 52 weeks released by the end of m+1, minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W61) | 40 earlier-dose calendars k = 25..103 (odd); 40 IAAFT surrogates (gating; phase shown) | 1.17 | 7% | centred (median +0.13, 5/95% -1.79/+1.84, extremes -2.13/+2.34); IAAFT SD 1.02, 7%, median -0.19; phase SD 1.23, 5%; dose acf1 0.87; the true t +0.69 sits inside both |
 | Equal-weight JST world equity excess over bills (16 markets, drop list of jst-gates-1) of year t+2 on the Kuramoto order parameter of 17 countries' causal growth-cycle phases (JST `rgdpmad`) of year t, controls Y(t+1), world GDP growth of t, mean `eq_dp`, Newey-West 2 lags, 69 annual rows, dose years 1950-2018 (wide-36, W62) | 40 earlier-dose calendars k = 3..42 years; 40 IAAFT surrogates (shown only: dose acf1 0.42; phase shown too) | 1.11 | 5% | centred-to-positive (median +0.37, 5/95% -1.70/+1.76, extremes -2.12/+3.08 at k 20); IAAFT SD 1.32, 10%, median -0.28 (a guess: the dose ends on the 2020 spike, which IAAFT draws may move to one extreme year); phase SD 0.98, 2% |
+| JST local equity excess over bills of year s on the market's own relative log return (minus the equal-weight cross-section) over years s-4..s-1, year and market dummies, Driscoll-Kraay 2 lags, 1,056 market-years, 16 markets, outcome years 1884-1977 (wide-37, W64) | 1,000 calendar-year permutations of the whole 1880-1977 excess-return matrix (gating; keeps each year's cross-section and the market-dummy bias) | 1.16 | 15% with t <= -2 (one-sided) | **off-centre toward the predicted sign** (mean t -0.84, 5% -2.84; null b mean -0.022, the market-dummy small-sample bias of a 4-year own-return block); permuted panels keep a median 531 of the 1,056 rows (the war years scatter); the true t -0.54 sits at the 59th percentile |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -245,19 +246,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W60 `inflation-memory` (wide-35) | k = 25..103 months (odd), earlier only, plus 40 phase surrogates (both gating; IAAFT shown) | not used (earlier only) | t -0.62 (predicted > 0), rank 15; surrogate rank 31 | no: wrong sign; R60 not run |
 | W61 `claims-slowing` (wide-35) | k = 25..103 months (odd), earlier only, plus 40 IAAFT surrogates (both gating; phase shown) | not used (earlier only) | t +0.69 (predicted > 0), rank 16; surrogate rank 6 | no: t < 2; R61 not run |
 | W62 `cycle-sync` (wide-36) | k = 3..42 years, earlier only; 40 IAAFT surrogates shown only (acf1 0.42) | not used (earlier only) | t -0.21 (predicted > 0), rank 26 of 41; surrogate rank 20 | no: wrong sign; R62 not run |
+| W64 `country-reversal` (wide-37) | 1,000 calendar-year permutations (gating) plus a tercile book with a circular block bootstrap (gating) | not used (permutation) | t -0.54 (predicted < 0), percentile 59.3; book Sharpe -0.10, z -0.95 | no: fails all three conditions; no third sample fixed |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **60 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **61 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62; W42 and W52 are unused: **125 mechanisms, 29 tested by a strategy, 60 gates,
-family bar p < 0.10 / 125 = 0.0008**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, wide-37 W64; W42 and W52 are unused (W63 was left by wide-37 to a parallel lane; renumber if it stays unused): **126 mechanisms, 29 tested by a strategy, 61 gates,
+family bar p < 0.10 / 126 = 0.0008**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W64, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
 W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
@@ -685,3 +687,20 @@ surrogates (shown only, acf1 0.42). R62 (dose years 1901-1936) not run. Every sh
 One new mechanism and one gate row: **125 mechanisms, 29 tested by a strategy, none passed; 60
 gates, four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar
 p < 0.10 / 125 = 0.0008.**
+
+## Count after W64 (wide-37, 2026-12-02; on `main` after W62)
+
+W64 `country-reversal` (the published long-horizon reversal of country equity markets:
+Richards 1997; Balvers, Wu and Gilliland 2000; Poterba and Summers 1988), tested out of sample
+on JST 1880-1977 because panel-cycle-1 (#277) had seen the modern 21-market panel: next year's
+local equity excess over bills on the market's four-year relative log return (years s-4..s-1),
+year and market dummies, DK 2 lags, 1,056 market-years, 16 markets, outcome years 1884-1913,
+1923-1938, 1950-1977. **Fails all three conditions**: b -0.014 per unit of four-year relative
+return, t -0.54 (needed <= -2), at the 59th percentile of 1,000 calendar-year permutations
+(needed <= 5th; the null centre is t -0.84, b -0.022: the market-dummy bias); the tercile book
+(long the worst third, short the best third, held a year) Sharpe -0.10, block-bootstrap z -0.95.
+1950-1977: t -0.55, book Sharpe -0.11. Post hoc (not carded): skipping the most recent year
+(dose s-5..s-2) gives t -2.80 (permutation percentile 2.7) and book Sharpe +0.19 (z +1.67), one
+of five dose forms seen. One new mechanism and one gate row: **126 mechanisms, 29 tested by a
+strategy, none passed; 61 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+replication; family bar p < 0.10 / 126 = 0.0008.** W63 is left to a parallel lane.
