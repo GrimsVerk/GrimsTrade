@@ -1,6 +1,6 @@
 # zc-curve-1 card: gate W70 `inflation-uncertainty-curve`, a duration-neutral 5y-10y curve trade on W66's dose
 
-Lane `zc-curve-1` (WIDER), written 2026-12-02 (about 23:20 UTC), **before any number of the
+Lane `zc-curve-1` (WIDER), written 2026-12-02 (about 23:00 UTC), **before any number of the
 gate was computed** (card pushed first; step 1's coverage table holds data spans only, no
 return and no dose). Gate id **W70** (next free on `main`; W69 is wide-42's). Counted under
 **W24's mechanism** (`inflation-disagreement`: the inflation-uncertainty premium), as W66.
