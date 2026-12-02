@@ -55,7 +55,7 @@ from fourteen markets, most of which enter only in the 1990s. SD of D 12.70 pp; 
 Vintage lag d - L over 2014Q2 .. 2025Q3: 1 quarter in 242 market-quarters, 2 in 690, 3 in 28,
 4 in 1, 0 in 5 (the card's three-quarter lag before 2014 is conservative).
 
-## What came out (one real run, 14:21 UTC)
+## What came out (one real run, 14:19 UTC)
 
 | Cell (% over twelve months per pp of D; DK by quarter, 6 lags, unless named) | b | t | Rows |
 |---|---:|---:|---:|
@@ -79,7 +79,7 @@ Vintage lag d - L over 2014Q2 .. 2025Q3: 1 quarter in 242 market-quarters, 2 in 
   shifted median, rank 5. IAAFT surrogates: SD 1.18, 8% past 2, median +0.32, extremes -1.87 /
   +2.78; the true t is -1.43 surrogate SDs from their median, rank 5.
 - **Echo diagnostic (new, not gating).** rho_k falls from +0.19 (k 13) through 0 (k 18) to
-  -0.14 (k 24-30) and back toward -0.06 (k 41-52). t_k moves *with* rho_k (corr +0.62): the
+  -0.14 (k 24-30) and back toward -0.06 (k 41-52). t_k moves *with* rho_k (corr +0.62; post hoc reading, not carded): the
   positively correlated short shifts give positive t, the weakly anti-correlated longer ones
   negative t. An echo of the true (negative) t would give the opposite pattern (t_k about rho_k
   t_0, a negative correlation). So the lean is not an echo, as gate-null-5 found for W53 and
@@ -91,8 +91,8 @@ Vintage lag d - L over 2014Q2 .. 2025Q3: 1 quarter in 242 market-quarters, 2 in 
 - **Where it is**: entirely after 2000 (2001-2024 t -2.01; 1978-2000 t -0.29 on 660 rows),
   not in the as-known rows 2014-2024 (t -0.23), and not in 2008-2010 (dropping those windows
   makes it slightly stronger, t -1.77). The Fama-MacBeth slope has the wrong sign (+0.031,
-  t +0.46): equal-weighted quarterly cross-sections show nothing; the pooled slope leans on a
-  few large-dose market-quarters.
+  t +0.46): equal-weighted quarterly cross-sections show nothing; the pooled slope may lean on a
+  few large-dose market-quarters (conjecture, not checked).
 - **Today's vintage** with full histories (3,537 rows) gives t -1.81; it is not as-known and not
   the gate, and below -2 anyway.
 
@@ -106,12 +106,12 @@ it" was moot: it does not move it.
   year in this panel at the gate's bar. The sign is the predicted one almost everywhere (10 of
   11 shown slopes; Fama-MacBeth is the exception), so the mechanism is not refuted in the strong sense; the effect, if any, is small
   (-0.8% per SD over a year) and cannot be told from placebo calendars (rank 5 in both
-  families). It is also not the household-credit effect W53 picked up: it adds to it.
+  families). It is also not absorbed by the household-credit effect W53 picked up (t -1.34 with it).
 - **The data cut the pre-2001 sample.** The 2014 vintage gives rows for only five markets before 1989;
   the cell with today's full histories is stronger (t -1.81) but carries 2014-2025 revisions and
   back-filled histories that a reader in the 1980s did not have. The card's rule was the
   as-known one; this is not a reason to re-gate.
-- **The non-relative USD excess cell passes t -2** (-2.32), the relative gate does not: part of
+- **The non-relative USD excess cell reaches t -2.32** (not a gate), the relative gate does not: part of
   the slope is the dollar and global market (a common move the relative design removes).
 - **R55 was not run** (the gate failed). JST holds about 840 country-years for it, more than
   R53 had, so a replication exists if the mechanism is ever re-opened on new years.
@@ -157,3 +157,8 @@ family bar p < 0.10 / 120 = 0.00083.** Rows in `tries.md`: 1 `screen` (W55), 11 
    alignment in the 21-market outcome panel is one shared set of episodes (2008-2012 euro
    periphery, 1990s Nordics and Japan) by dropping those market-years from all three shifted
    families; descriptive only, no verdict can change.
+
+Review note (2026-12-02): the size bound is the firmer reason the lean is not an echo: with
+|rho_k| <= 0.19 pooled, an echo of the true slope is at most about 0.2 t-units and of the wrong
+sign for the leaning shifts; within-market rho_k at the leaning k is -0.11 to -0.24 (pooled
+-0.06 to -0.14), still small. The corr(t_k, rho_k) reading and "boom then, bust now" are post hoc.
