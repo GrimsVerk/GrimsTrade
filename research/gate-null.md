@@ -763,3 +763,24 @@ W24's mechanism (`inflation-disagreement`, the same inflation-uncertainty premiu
 dispersion; a second dose, as W63 under W60): **126 mechanisms, 29 tested by a strategy, none
 passed; 64 gates, four kill-only passes (W32, W36, W45, W53), each
 killed by its replication; family bar p < 0.10 / 126 = 0.0008.**
+
+## Rolling DFA doses: the box grid is noise, and it cost W60/W63 power (dfa-grid-1, 2026-12-02)
+
+Methods note, descriptive; no count change, W60 and W63 stay closed, W63's FAIL unchanged.
+`wide35.dfa_alpha` lays its boxes from the window's first month, so the grid moves each month.
+Averaging F^2 over all box offsets cuts the own-detrended dose's month-to-month SD by 82% (US)
+and 86-91% (7 countries); W63's pooled dose acf1 goes 0.694 -> 0.990, the US 0.883 -> 0.996
+(whole dose span); the current and grid-averaged exponents correlate only 0.42-0.82. On rotated
+real outcomes with a planted link of nominal R^2 1% through the grid-free exponent, the gate rule
+passed (post-review clean run, offsets o <= n - 127) W60 6.5% -> 17.3% and W63 18.6% -> 41.4%
+(current -> grid). The first run's shifted placebos were not all clean: after the wrap, the
+placebo D(m - k) met the real outcome at the real alignment in 52 (W60) / 51 (W63) draws; those
+t-values entered ranks but were never printed or read, and no fit of the real outcome on the
+grid-averaged dose was run. Two points for the procedure: (1) a dose whose acf1 is low only
+because of estimator jitter escapes the surrogate family (the 0.8 line) and faces a looser rule:
+at R^2 0 the current W63 rule (shifted family alone) passed 9.0% of the clean rotated outcomes
+(11.7% in the first run), the grid dose's rule (surrogates gating) 3.4%; these sizes come from
+overlapping rotations of one history (effective number far smaller than the draw count), carry no
+p-value, and change nothing about W63's FAIL; (2) a future rolling DFA/Hurst dose should average
+over box offsets (recommendation; a binding rule needs protocol.md/DECISIONS.md). Record
+`dfa-grid-1.md`.
