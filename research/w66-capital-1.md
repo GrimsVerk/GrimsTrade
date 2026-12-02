@@ -11,7 +11,8 @@ live strategies. Train only: no return and no CPI after 2025-09.
   22:12:58 UTC).
 - Code `research/lib/w66capital1.py` and offline tests `tests/test_w66capital1.py` (4) pushed
   before the run (8742816, 22:15:05 UTC); then the one run (16 seconds), no code change after
-  it. `carry_capital` is copied with attribution from #294's `wide40.py` (not merged).
+  it. `carry_capital` is copied with attribution from #294's `wide40.py` (#294 merged during
+  this lane; the copy is identical in behaviour, kept so the run stays reproducible as pushed).
 - Output [`results/w66-capital-split.md`](results/w66-capital-split.md) (statistics only).
 
 **Descriptive only: no gate id, no verdict change (W63 and W66 stay dead), no count change.**
