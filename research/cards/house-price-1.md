@@ -1,6 +1,6 @@
 # house-price-1 card: `house-price`, does a country's market lag its peers after its real house prices rose faster than theirs?
 
-Lane house-price-1, written 2026-12-02 (about 14:20 UTC), **before any house-price value or any
+Lane house-price-1, written 2026-12-02 (pushed 14:12 UTC), **before any house-price value or any
 return was read for this rule** (card pushed first; the git push time is what counts). Field:
 housing / real-estate economics and macro-finance. Gate **W55** (reserved for this lane by the
 run lead), replication **R55** fixed below.
