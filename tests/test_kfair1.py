@@ -136,3 +136,10 @@ def test_conformal_x_plan(kf: ModuleType) -> None:
     assert p[fr[0] + timedelta(days=1)] == 0.77
     assert p[fr[1] + timedelta(days=1)] is None
     assert p[fr[2] + timedelta(days=1)] == 1.0
+
+
+def test_pair_combos_shared_book(kf: ModuleType) -> None:
+    rng = np.random.default_rng(5)
+    a, b, c = (rng.normal(0.0004, 0.01, 600) for _ in range(3))
+    got = kf.boot_combos({"a": a, "b": b, "c": c}, kf.pair_combos("a", "b", "a", "c"), draws=50)
+    assert got["flat"]["d"] == pytest.approx(got["dC"]["d"] - got["dX"]["d"], abs=1e-12)

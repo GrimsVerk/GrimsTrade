@@ -120,11 +120,10 @@ def boot_combos(
 
 def pair_combos(a_c: str, b_c: str, a_x: str, b_x: str) -> dict[str, dict[str, float]]:
     """d under C, d under X, and their gap (C minus X: the flattery of the difference)."""
-    return {
-        "dC": {a_c: 1, b_c: -1},
-        "dX": {a_x: 1, b_x: -1},
-        "flat": {a_c: 1, b_c: -1, a_x: -1, b_x: 1},
-    }
+    flat: dict[str, float] = {}
+    for name, w in ((a_c, 1.0), (b_c, -1.0), (a_x, -1.0), (b_x, 1.0)):
+        flat[name] = flat.get(name, 0.0) + w  # a book shared by both rules cancels
+    return {"dC": {a_c: 1, b_c: -1}, "dX": {a_x: 1, b_x: -1}, "flat": flat}
 
 
 # --- frames: fastcap-1, reshare-1, vol-reset-1 on the six and US-A ---
