@@ -2,9 +2,12 @@ name: CI
 
 # Fast checks on every push to main (agents run them locally before merging;
 # this is the backstop). A newer push cancels the stale run.
+# On pull requests only a warning runs: a PR that touches a strategy or signal file gets an
+# annotation (the daily fingerprint hashes whole files). It never fails the PR.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -16,6 +19,7 @@ permissions:
 
 jobs:
   check:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -33,3 +37,20 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest
+
+  strategy-fingerprint:
+    # A warning, never a failure (Lane queue 5 (c)): no install, read-only token, hosted runner.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Warn when strategy or signal files change
+        continue-on-error: true # a broken diff must not turn the warning into a failure
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: git diff --name-only -z "$BASE...$HEAD" | python3 scripts/strategy-edit-warning.py
