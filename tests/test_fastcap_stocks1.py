@@ -35,7 +35,8 @@ def fs() -> ModuleType:
 
 
 def weekdays(a: date, n: int) -> list[date]:
-    out, d = [], a
+    out: list[date] = []
+    d = a
     while len(out) < n:
         if d.weekday() < 5:
             out.append(d)
