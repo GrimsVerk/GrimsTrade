@@ -553,8 +553,8 @@ w66-capital-1 (W66's capital part by episode and source).
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
    (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-41 (#295, (d)), w66-capital-1 (#296, W66's capital part by episode), and
-   #284 panel-dk-size-1 (in review). Do not start these again. Merged: wide-39 (W66, #291),
+   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (in review). Do not start these
+   again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
    wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
    13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
@@ -563,3 +563,20 @@ w66-capital-1 (W66's capital part by episode and source).
    (h) WIDER, from wide-40 (#294): a keyless zero-coupon curve per country (central-bank
    published) for an affine term-premium estimate or a 2y-10y duration-neutral trade, the
    tradable outcome Wright's level claim needs.
+   (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
+   3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
+   of return and by country, with episode and leave-2021/2022/2023-out refits. Card's rule
+   (literal): D not one episode (42% < half); A not one episode (158% but without 2021-2023 b_K
+   turns to +1.10, a sign flip the rule did not foresee); family not common. Post hoc: W63's
+   small negative is all 2021-2023; in 2021-2023 the rate part is negative and the spread part
+   offsets it for W66, W63 and the US analogue. Partly, not mostly; no premium on either side.
+   Numbers (D): b_K -6.04 = Kr -3.25 (t -0.68) + Ks -2.79 (t -0.71); 2021-2023 returns -2.51
+   (2023 alone 37%), 2020-2025 64%, 1991-2007 32%; row-episode refits +3.20 / +4.05 / -6.13.
+   Switzerland, a low-dose country in 2020-2025 whose 3-month rate rose less and whose bonds
+   gained relatively, carries 43% of b_K (2023: CH -2.11 of -2.23); DE, SE and GB are the
+   high-dose side whose short rates rose more;
+   (j) DEEPER, from w66-capital-1: leave-Switzerland-out for W63/W66 and their nulls (a lane
+   chf-drop-1 is running it; do not start again);
+   (k) WIDER, from w66-capital-1: a within- vs between-episode decomposition of past slow panel
+   gates (W53-W56, W63, W66) under full-sample dummies (W66's refits slope positive inside both
+   pre-2020 episodes while the pooled slope is negative).
