@@ -1,7 +1,7 @@
 # ownvol-invested-1: own-vol's sigma from the weeks the sleeve is held, not from all weeks
 
 Lane `ownvol-invested-1` (DEEPER, risk sizing; follow-up of calm-drag-2, #269), card written
-2026-12-02 ~18:00 UTC **before any number of this lane was computed** (no trial run of any book
+2026-12-02 ~17:45 UTC **before any number of this lane was computed** (no trial run of any book
 or table below; the commit time is the record). Seen before writing: the records, cards and
 code of calm-drag-2 (#269, with its post hoc forward-vol check), kfair-1 (#267), vol-reset-1
 (#263), fastcap-1 (#253), fastcap-stocks-1 (#266), reshare-1 (#256), pooled-1 (#142), the live
