@@ -364,8 +364,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    Wald fired, p 0.011, but a year-permutation null rejects in 27% and puts it at the 13th
    percentile; only years 3-5 may go beyond the null), and L6/L9 controls explain none of
    W53-W56/W59's leans (0 of 5; they deepen);
-   (c) DEEPER: where W54's leaning band (k 25-37, untouched by the five episodes) comes from:
-   leave-one-market-out on the shifted band, card first;
+   (c) DONE (w54-lomo-1): W54's band (k 24-37): card's literal reading "spread" (its rank
+   rule never fired); on the t rule alone a few markets in d 2000-2024 (drop HK + ES: band
+   median -3.07 to -1.89; + IE: -1.39, family median -0.16; FWL split HK 29%, ES 18%, IE 17%,
+   JP 16%, d 2000-2024 89%); open: the same on W53's and W56's bands;
    (d) "credit boom 6-9 years earlier" as its own card, tested on JST 1880-1977 with the
    replication fixed first (post hoc pattern from W53/W54; expect death);
    (e) gate-null-5's null study on another outcome panel (JST equities, or French
