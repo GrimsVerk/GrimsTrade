@@ -1,4 +1,4 @@
-# w66-capital-1: W66's capital part is partly 2021-2023 short-rate repricing, not mostly (descriptive, no gate)
+# w66-capital-1: W66's capital part is not one episode by the card's rule (D 42%, A sign flip; family not common); post hoc, partly 2021-2023 short-rate repricing, not mostly (descriptive, no gate)
 
 Lane `w66-capital-1` (DEEPER), 2026-12-02 (UTC, from about 22:10). Follow-up 2 of wide-40 (#294):
 W66's wrong-side slope (b_y -6.24% per unit of D, DK t -1.59) is 97% relative capital (b_K
@@ -8,11 +8,12 @@ keyless cached data (no new download, 0 bytes), no change to the gym, the daily 
 live strategies. Train only: no return and no CPI after 2025-09.
 
 - Card [`cards/w66-capital-1.md`](cards/w66-capital-1.md), pushed before any number (e13c750,
-  22:12:58 UTC).
+  22:12:58 UTC). Its header says "about 22:20 UTC"; by the commit clock it was written about
+  22:10 (the card is frozen and left unchanged).
 - Code `research/lib/w66capital1.py` and offline tests `tests/test_w66capital1.py` (4) pushed
   before the run (8742816, 22:15:05 UTC); then the one run (16 seconds), no code change after
-  it. `carry_capital` is copied with attribution from #294's `wide40.py` (#294 merged during
-  this lane; the copy is identical in behaviour, kept so the run stays reproducible as pushed).
+  it. `carry_capital` was first copied from #294's `wide40.py`; after #294 merged, the module
+  imports it from `wide40` instead (review nit) and a rerun gave a byte-identical output.
 - Output [`results/w66-capital-split.md`](results/w66-capital-split.md) (statistics only).
 
 **Descriptive only: no gate id, no verdict change (W63 and W66 stay dead), no count change.**
@@ -54,7 +55,10 @@ identification.
 - Per country (FWL contribution to b_K; Kr / Ks): CH -2.59 (-2.35 / -0.23; 2020-2025 returns
   -2.70), DE -1.65 (-0.19 / -1.46), SE -1.40 (-1.58 / +0.18; almost all before 2020), GB -1.22
   (-1.47 / +0.26; 2020-2025 -1.27), NO -0.28, JP +0.45 (+2.69 / -2.24), CA +0.65. Switzerland
-  alone carries 43% of b_K, nearly all of it in 2020-2025 returns and the short-rate part.
+  alone carries 43% of b_K, nearly all of it in 2020-2025 returns. **CH is a low-dose country**
+  there (mean FWL weight of its rows -0.004 to -0.017 for row years 2020-2024): its piece is
+  negative because its bonds did relatively *well* while its dose was below the others', not
+  because its rates rose. DE, GB (from 2022) and SE (from 2022) are the high-dose side.
 
 ## Result: dose A (W63), same 2,461 rows
 
@@ -83,11 +87,16 @@ Kr -7.35, Ks +6.95.
   full-sample rate part has the other sign (b_Kr +2.74), so the short-rate clause fails anyway.
 - **Family: not common by the rule.**
 
-So, to the brief's question: **partly, not mostly.** 2021-2023 return months carry about two
+**Post hoc reading** (beyond the card's rule), to the brief's question: **partly, not mostly.** 2021-2023 return months carry about two
 fifths of W66's capital part (2023 alone 37%), and inside those years it is the realised
-short-rate path (Kr -3.02 against Ks +0.50): where inflation had become harder to forecast,
-mostly Switzerland, the 3-month rate rose relatively more in 2023 and the 10-year followed
-part of the way. The rest is spread over 1991-2007 (32%, mostly the rate part) and 2024-2025
+short-rate path (Kr -3.02 against Ks +0.50): the high-dose countries (DE, SE, GB) saw their
+3-month rates rise relatively more and the low-dose ones (CH, JP, CA) less; 2023's rate piece
+(-2.60) is spread over DE -0.66, SE -0.60, CH -0.46, JP -0.38, CA -0.33, GB -0.15.
+Switzerland, below its usual dose, saw its 3-month rate rise less than the others in 2022-2023
+(relative Kr summed over the year +8.25 and +2.34) and its bonds gain relatively (relative K
+2023 +10.26); that low-dose side carries most of 2023's K piece (CH -2.11 of -2.23, mostly the
+spread part in 2023: Kr -0.46, Ks -1.65). (Checked at review from the FWL weights of the run's
+code; the first version of this record had Switzerland on the high-dose side, wrongly.) The rest is spread over 1991-2007 (32%, mostly the rate part) and 2024-2025
 (16%, the spread part), and the full-sample split is about even (Kr -3.25, Ks -2.79), neither
 part distinguishable from chance (shared-phase percentiles 27 and 24). Both earlier row
 episodes slope positive. There is no premium-like signal to rescue on either side: the spread
@@ -143,7 +152,8 @@ Runtime 16 seconds.
 
 ## Follow-up ideas (not run)
 
-- **DEEPER**: Switzerland carries 43% of W66's b_K (2020-2025, rate part). A leave-CH-out
+- **DEEPER**: Switzerland, a low-dose country in 2020-2025, carries 43% of W66's b_K
+  (its bonds gained relatively while its dose was low). A leave-CH-out
   version of the whole inflation family (W63, W66) and of the shared-phase null, to see how much
   of the family's wrong-side lean is one central bank's exit from negative rates.
 - **WIDER**: the episode refits slope positive in 1991-2007 and 2008-2019 for W66 (K +3.20,

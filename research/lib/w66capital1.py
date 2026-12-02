@@ -6,8 +6,9 @@ short-rate part Kr and a spread part Ks (Shapley over the 10-year yield change =
 10y-3m spread change, on the par-bond rebuild), and the pooled slopes of y, C, K, Kr, Ks on W66's
 dose D and W63's dose A are attributed exactly (Frisch-Waugh-Lovell weights) to the calendar
 years in which the returns were earned and to the countries. Data, rows, doses and fit are W63's
-and W66's (`inflmemxc1`, `wide39`), imported unchanged. `carry_capital` is copied from #294's
-`research/lib/wide40.py` (lane wide-40, not merged when this lane started).
+and W66's (`inflmemxc1`, `wide39`), imported unchanged. `carry_capital` is imported from
+`research/lib/wide40.py` (lane wide-40, #294; the first run used a copy of the same code;
+the rerun output is identical).
 
     uv run python -I research/lib/w66capital1.py   # the one run -> results/
 """
@@ -28,6 +29,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 import inflmemxc1 as ix  # noqa: E402
 from long_x import par_price  # noqa: E402
 from wide27 import mi  # noqa: E402
+from wide40 import carry_capital  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 GATE = ix.GATE
@@ -49,26 +51,6 @@ Row = tuple[str, int, float, float, float]
 
 
 # ------------------------------------------------------------------ outcome parts
-
-
-def carry_capital(
-    ex: Mapping[str, Mapping[int, float]],
-    ly: Mapping[str, Mapping[int, float]],
-    sr: Mapping[str, Mapping[int, float]],
-) -> tuple[Panel, Panel]:
-    """Copied from wide40.carry_capital (lane wide-40, #294). Split monthly bond excess e(t) (%)
-    into carry(t) = (ly(t-1) - sr(t-1)) / 12 and capital(t) = e(t) - carry(t), on the months
-    where e and both rates of t-1 exist."""
-    car: Panel = {}
-    cap: Panel = {}
-    for c, s in ex.items():
-        car[c], cap[c] = {}, {}
-        for t, e in s.items():
-            if t - 1 in ly.get(c, {}) and t - 1 in sr.get(c, {}):
-                k = (ly[c][t - 1] - sr[c][t - 1]) / 12.0
-                car[c][t] = k
-                cap[c][t] = e - k
-    return car, cap
 
 
 def price_change(y0: float, dy: float, maturity: float = MATURITY) -> float:
