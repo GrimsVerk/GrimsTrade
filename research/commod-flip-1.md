@@ -19,7 +19,8 @@ card) or **[post hoc]**.
 ## The answer on one screen
 
 **None of the carded mechanisms explains why the phase gap flips. The flip is real within
-frequency, it is in the mean return, and it sits in the first half year after a re-entry.
+frequency and it is in the mean return (that it sits in the first half year after a re-entry
+is #276's test A restated: T2's first bin is A's phase).
 Spike volatility, V-shaped rebounds, jump (supply-shock-like) re-entries and currency carry
 are each ruled out or point the other way. On the book side, COM8's loss compared with the
 other series comes from the re-entry-specific part, i.e. A's flip showing up in the book. The
@@ -28,12 +29,14 @@ extra gain on CCY4 is extra share plus own-vol costing there, not re-entry timin
 - **The flip is in the mean, not the vol [carded T1].** The vol part of the gap is about zero
   everywhere (a_vol COM8 +0.035, CCY4 +0.003, REST21 +0.042). The mean part carries all of it
   (a_mean COM8 -0.299, CCY4 -0.258 against REST21 +0.343).
-- **It is the first half year that is weak, not the late trend that is strong [carded T2].**
-  Compared with each series' own aged invested Sharpe, the first 6 months after a re-entry are
-  at -0.16 (COM8) and -0.20 (CCY4) against +0.24 for REST21 (t -3.02, -5.31). The 12+ month side
-  is higher (COM8 +0.12, t 1.32; CCY4 +0.25, t 3.94), but by less. Card label: "re-entries
-  weaker" for both. The two bins mirror each other in part (each is relative to the same series
-  average), so this says where the gap sits more than why.
+- **Trend age [carded T2]: mostly A restated.** The [0, 6) bin is A's phase by construction
+  (corr of a with the [0, 6) marker over the 33 series 0.975), so its contrast (COM8 -0.16, CCY4
+  -0.20 against REST21 +0.24; t -3.02, -5.31) is not independent evidence. Only [0, 6) against
+  12+ is informative. At 12+ months the levels relative to each series' aged invested Sharpe
+  are COM8 -0.017, CCY4 +0.112 and REST21 -0.134, i.e. contrasts of +0.12 (t 1.32) and +0.25
+  (t 3.94): smaller in size than the [0, 6) contrasts, so the card's label is "re-entries
+  weaker" for both. The two bins also mirror each other in part (each is relative to the same
+  series average), so this says where the gap sits more than why.
 - **Not V-shaped rebounds [carded T3]: the reverse.** Over the 33 series, re-entries after a
   large run-up from the trough earn *more* in the phase than those after a small one (g_hi -
   g_lo +0.377, SE 0.126, t +2.98). COM8 re-entries come after *smaller* run-ups than REST21's
@@ -59,6 +62,11 @@ extra gain on CCY4 is extra share plus own-vol costing there, not re-entry timin
   the re-entry-specific part (Q_RND -0.023 against +0.050, diff -0.073, t -2.00) and G_RE (diff
   -0.083, t -3.15). So, compared with the other series, the COM8 loss is A's flip appearing in
   the book. Over the 33 series, d66 correlates with a (+0.49) and not with G_RND (+0.01).
+  **It leans on PPI-natgas [post hoc, review-requested]** (natgas Q_RND -0.208). Without natgas,
+  COM8's Q_RND is +0.003 (diff -0.047 against REST21, t -1.67); the d66 gap of -0.077 then
+  splits into about 40% exposure + override (-0.006, -0.025) and 60% re-entry part (-0.047);
+  G_RE stays negative (diff -0.072, t -2.66). So the re-entry part is the larger share of the
+  COM8 gap but is not separated from zero without natgas.
 - **The book on CCY4 [carded T7].** +0.062 = exposure +0.029 + override +0.009 + re-entry
   +0.023. "Less own-vol" is *not supported* by the card's rule (+0.009 is under half of +0.062).
   Compared with REST21, CCY4's extra +0.046 is exposure (+0.025, t +3.18) plus a cheaper override
@@ -68,8 +76,11 @@ extra gain on CCY4 is extra share plus own-vol costing there, not re-entry timin
   there (pooled-2's finding).
 - **Vol forecastability [carded T8] and the phase override [carded T9].** Commodity vol is more
   forecastable (Spearman of sigma against the next month's |return|: COM8 0.345, CCY4 0.259,
-  REST21 0.150; t +3.15, +2.15). The card labels it "supports" for COM8 and "mixed" for CCY4.
-  But both commodity-linked groups have more forecastable vol and opposite B signs, and the
+  REST21 0.150; t +3.15, +2.15). **Label: mixed** (the card's T8 is one joint rule: COM8
+  marker above REST21 with t >= 2, CCY4 below REST21, and corr with G_RND over the 33 series
+  <= -0.3; on rho: yes / no / no (+0.12); on the tercile gap: no (t 1.22) / yes / yes (-0.34);
+  the code's per-group split printed "supports" for COM8 and "mixed" for CCY4, see "Card against
+  run"). Both commodity-linked groups have more forecastable vol and opposite B signs, and the
   correlation of rho with G_RND over the 33 series has the wrong sign (+0.12). So it does not
   explain why B splits; only the tercile gap meets the |corr| >= 0.3 condition (-0.34). T9 is
   not supported: the phase override is 0.38 on COM8 against 0.27 (t 1.78), and phase vol is not
@@ -84,7 +95,7 @@ extra gain on CCY4 is extra share plus own-vol costing there, not re-entry timin
 | T5 carry | - | not supported |
 | T6 roll yield | untested (no data) | - |
 | T7 decomposition of B | "own-vol timing" by the rule; vs REST21 the re-entry part | "less own-vol" not supported; vs REST21 exposure + cheaper override |
-| T8 vol forecastability | supports by the rule; does not separate COM8 from CCY4 | mixed |
+| T8 vol forecastability | mixed (the card's joint rule; the code's per-group split gave 'supports') | mixed (one joint rule for both groups) |
 | T9 override where vol is high | not supported | not supported |
 
 Moving the gap halfway to REST21 (T3, T4): neither low-run-up-only nor non-jump-only does it,
@@ -109,7 +120,15 @@ step-based markers. Within frequency [post hoc]:
 So the A flip and its first-half-year location hold within frequency. CCY4's "more whipsaws"
 (0.78 against 0.55, carded t +3.69), its shorter runs and its larger run-ups were frequency
 effects: daily FX whipsaws as often. Within daily series, the cheaper override on CCY4 drops to
-t 1.15. Its exposure part stays (t 3.01).
+t 1.15 against daily FX4 (t 1.99 against the 7 daily REST series, FX4 + US bonds). Its exposure
+part stays (t 3.01).
+
+**Clustering [post hoc, review-requested].** Re-entries cluster in time within the commodity
+groups: 60% of COM8 and 63% of CCY4 re-entries fall within 45 days of another member's
+re-entry, against 31% for random 4-series and 51% for random 8-series groups drawn from REST21
+(50 draws each; daily FX4 50%). The CCY4 phase masks correlate 0.14-0.41 pairwise on common
+weeks. So the 8 and 4 series are fewer independent episodes than their count, and every t here
+(series as units) overstates.
 
 ## Reading
 
@@ -117,7 +136,8 @@ t 1.15. Its exposure part stays (t 3.01).
   per unit of risk than later invested time on commodity spot and the commodity currencies,
   and more on bonds and other currencies. It is a mean effect, present whatever the size of the
   rebound, with or without jumps, and in the spot part of FX. The asset itself also earns less
-  in those windows (#276's bh gap: gold -0.90, natgas -0.42, NZD -0.31, NOK -0.41, CAD -0.21).
+  in those windows (#276's bh gap: gold -0.90, natgas -0.42, NZD -0.31, NOK -0.41, CAD -0.21;
+  but AUD +0.07).
   So this is about how the asset's price behaves after its 12-month return turns positive, not
   about the sleeve or the sizing.
 - **Candidate not on the card (post hoc idea, untested).** Mean reversion in commodity prices
@@ -139,7 +159,15 @@ t 1.15. Its exposure part stays (t 3.01).
 
 ## Card against run (deviations and disclosures)
 
-- None in data, groups, statistics or reading rules. Details the card left open: T2's whipsaw is
+- **T8's label (review).** The card's T8 is one joint rule for both groups ((a) COM8 marker above
+  REST21 with t >= 2, (b) CCY4 below REST21, (c) corr over the 33 series with G_RND <= -0.3).
+  The code (`labels()` in `lib/commodflip1.py`, pushed in 9b70f3a before the run, so not
+  result-driven) split it by group, let (a) and (c) use different markers (rho for (a), the
+  tercile gap for (c)) and added a t <= -2 threshold for CCY4. Read literally, the rule gives
+  "mixed" (rho: yes / no / no; tercile gap: no / yes / yes). The record and a correction row in
+  `tries.md` (the 22:27 row stands) use "mixed"; `results/commod-flip-1.md` keeps the code's
+  labels.
+- Otherwise none in data, groups or statistics. Details the card left open: T2's whipsaw is
   measured from the first held step of the re-entry week to the end of the Monday-anchored
   phase; a run still open at a segment's end is cut there (censored). T3/T4 levels are each
   step's starting level within its segment. T4's daily 91-day point is the first step on or
@@ -155,11 +183,14 @@ t 1.15. Its exposure part stays (t 3.01).
   carded markers, but the card did not say how to use them.
 - One run (22:27 UTC, code 9b70f3a, about 5 s); output in e41103d. A dry run before it loaded
   the data and checked the windows; it printed no statistic.
+- Clock: the post hoc `tries.md` row carries 22:31, typed by hand; the scratch computation ran
+  at about 22:29 and the row was committed at 22:29 (e4218e8), so the stamp is two minutes late.
+  The review checks (natgas, clustering, T8 relabel) ran after the review, at about 22:40 UTC (`lib/commodflip1_review.py`; the FX4 50% came from the scratch run before it).
 
 ## Counts
 
-8 `note` rows in `tries.md`: 7 carded (T1, T2, T3, T4, T5 + T6, T7, T8 + T9) and 1 post hoc
-(within-frequency). No strategy, no try that counts toward the bar; `register/BAR.md` not
+9 `note` rows in `tries.md`: 7 carded (T1, T2, T3, T4, T5 + T6, T7, T8 + T9), 1 post hoc
+(within-frequency) and 1 review correction (T8 label, no-natgas COM8, clustering). No strategy, no try that counts toward the bar; `register/BAR.md` not
 edited.
 
 ## Caveats
