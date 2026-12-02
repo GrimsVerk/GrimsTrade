@@ -28,7 +28,7 @@ function and a descriptive table over the single-series gates.
    signs: **3.7% in R**, 2.9-4.3% in the spike cells (largest single sign 4.7%), 3.0-3.8% for
    Gaussian doses; "both" with IAAFT 2.3-3.3%. Card: **not material** (line 5.9% / 7.3%), so
    **no threshold change is proposed**. Power of "both" against shifted-only at R^2 1%: about
-   5 points lower in R (45.7 / 47.0 against 50.5 / 52.5) (E2-68 below).
+   5 points lower (R 45.7 / 47.0 against 50.5 / 52.5; E2-68 48.4 / 49.2 against 53.5 / 54.4).
 3. **A lean is not a warning; it makes a false pass less likely.** P(pass | lean toward the
    predicted sign) 0.0-1.6% against 3.0-5.2% without a lean (R: 0.7% against 4.1%). Partly
    mechanical: with five placebos past -2, rank <= 2 needs a true t beyond the fourth of them.
@@ -102,7 +102,7 @@ about 0.7. Full table (family SD, true-t spread, rank-only, the b > 0 conditiona
   predicted sign makes a pass rarer, not likelier, as gate-null-5 found for panel doses.
 - **Power (threshold question only)**: effect planted so the dose explains 1% of the outcome's
   variance, 1,000 simulations per sign: R shifted-only 50.5 / 52.5%, "both" 45.7 / 47.0%;
-  E2-68 POWER_E2. Since the current rule is not material, no threshold change is proposed
+  E2-68 53.5 / 54.4% against 48.4 / 49.2%: "both" costs about 5 points in both. Since the current rule is not material, no threshold change is proposed
   whatever these say.
 - **Cell P** (reported, not counted): pinning one episode at the 2008-09 spike makes the shifted
   calendars at k 95-105 (about two years later, autumn 2010, when TLT fell) lean toward b < 0
