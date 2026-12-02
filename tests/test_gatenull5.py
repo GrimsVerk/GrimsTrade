@@ -65,7 +65,7 @@ def test_dk_t_columns_and_planted_y() -> None:
     b, t = g5.dk_t(p, 0, x, y)
     for j in range(3):
         rr = [(r[0], r[1], y[i, j] / 100.0, r[3], r[4]) for i, r in enumerate(rows)]
-        dd = {c: {} for c in dose}
+        dd: dict[str, dict[int, float]] = {c: {} for c in dose}
         for i, r in enumerate(rows):
             dd[r[0]][r[1]] = x[i, j]
         bj, tj, _ = hc.fit(rr, dd, hc.Spec())
