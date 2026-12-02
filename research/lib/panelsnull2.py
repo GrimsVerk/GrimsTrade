@@ -417,6 +417,64 @@ def report() -> str:  # pragma: no cover - needs the cache
     return "\n".join(lines) + "\n"
 
 
+def posthoc_w38() -> str:  # pragma: no cover - needs the cache
+    """Post hoc (after the card's run; not carded): W38's full rule on the same S draws, with the
+    three conditions the card left out (both halves b < 0, no-suspect-years b < 0, returns-side
+    AR bootstrap p <= 0.05 from `jstgates1.bootstrap`, 199 paths, run on the null dose), computed
+    only for draws that already pass t + shifted rank."""
+    import jstgates1 as jg
+
+    g = load_gate("W38")
+    jst = jg.load_jst()
+    y = jg.excess(jst["eq_tr"], jst["bill_rate"])
+    hyper = {i: jg.hyper_years(c) for i, c in jst["cpi"].items()}
+    w38, _ = jg.gates(jst)
+    des = jg.Design(list(g.rows), jst["eq_dp"], None)
+    z = np.load(cache_dir() / "W38-S.npz")
+    mk, p0, grid, mask = dose_grid(g.dose)
+    rng_d = np.random.default_rng([SEED, 0, 1])
+    n = len(z["t"])
+    doses: list[Dose] = []
+    for a in range(0, n, BATCH):
+        doses += grid_doses(
+            mk, p0, pdk.shared_phase(rng_d, grid, mask, min(BATCH, n - a), demeaned=False), mask
+        )
+    tcheck = np.array([g.fit(g.rows, d, 0)[1] for d in doses])
+    assert np.allclose(tcheck, z["t"], atol=1e-12), "regenerated draws differ from the run"
+    counts = {"t+shift": 0, "+halves": 0, "+no-suspect": 0, "+bootstrap": 0}
+    for j, d in enumerate(doses):
+        t, b = z["t"][j], z["b"][j]
+        if not (t <= -2 and b < 0 and rank_beyond(t, z["shift_t"][j].tolist(), -1) <= 2):
+            continue
+        counts["t+shift"] += 1
+        hv = [g.fit([r for r in g.rows if r[1] in set(h)], d, 0)[0] for h in w38.halves]
+        if not all(v < 0 for v in hv):
+            continue
+        counts["+halves"] += 1
+        if not g.fit([r for r in g.rows if not jg.suspect(*r)], d, 0)[0] < 0:
+            continue
+        counts["+no-suspect"] += 1
+        boot = jg.bootstrap(des, y, d, w38.countries, *w38.span, hyper, SEED * 1000 + j)  # type: ignore[arg-type]
+        bp = (1 + sum(v <= t for v in boot)) / (len(boot) + 1)
+        if bp <= 0.05:
+            counts["+bootstrap"] += 1
+    out = [
+        f"# panel-snull-2: post hoc W38 full rule, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+        "Post hoc (after the card's run; not carded): the same 1,000 S draws of W38 (regenerated "
+        "from the run's seed; t's equal to the stored ones), predicted side b < 0. Conditions "
+        "added in W38's own order (`jstgates1.verdict`): both halves (1904-1913; 1920-1938 and "
+        "1947) b < 0, rows outside suspect years b < 0, returns-side AR bootstrap p <= 0.05 "
+        "(`jstgates1.bootstrap` on the null dose, 199 paths, seed 1442000 + draw).",
+        "",
+        "| condition (cumulative) | draws | share |",
+        "|---|---:|---:|",
+    ]
+    for k, v in counts.items():
+        out.append(f"| {k} | {v} | {100 * v / n:.1f}% (SE {mc_se(100 * v / n, n):.1f}) |")
+    return "\n".join(out) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "real":
         txt = real_report()
@@ -424,6 +482,10 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         print(txt)
     elif argv[0] == "run":
         run(argv[1], int(argv[2]) if len(argv) > 2 else 1000)
+    elif argv[0] == "posthoc":
+        txt = posthoc_w38()
+        (RESULTS / "panel-snull-2-posthoc.md").write_text(txt)
+        print(txt)
     elif argv[0] == "report":
         txt = report()
         (RESULTS / "panel-snull-2.md").write_text(txt)
