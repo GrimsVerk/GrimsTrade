@@ -24,6 +24,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import solve_banded
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -70,7 +71,15 @@ def hp_trend(y: Sequence[float] | np.ndarray, lam: float = LAMBDA) -> np.ndarray
     d = np.zeros((n - 2, n))
     for i in range(n - 2):
         d[i, i : i + 3] = (1.0, -2.0, 1.0)
-    return np.asarray(np.linalg.solve(np.eye(n) + lam * d.T @ d, a))
+    m = np.eye(n) + lam * d.T @ d  # pentadiagonal: solve as a banded system (exact, fast)
+    ab = np.zeros((5, n))
+    for u in range(-2, 3):
+        diag = np.diagonal(m, u)
+        if u >= 0:
+            ab[2 - u, u:] = diag
+        else:
+            ab[2 - u, : n + u] = diag
+    return np.asarray(solve_banded((2, 2), ab, a))
 
 
 def one_sided_gap(lv: Mapping[int, float], lam: float = LAMBDA, min_run: int = MIN_RUN) -> Series:
