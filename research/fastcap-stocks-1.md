@@ -134,6 +134,12 @@ stocks it cuts crashes and drawdowns and keeps a net gain through the rebound, b
 drag (about 2 points a year) leaves Sharpe -0.01 to -0.03 behind. The US-1994 sighting does not
 generalise, not even to the US industries.
 
+Later check (kfair-1, PR #267, 2026-12-02, methods check): re-scored with a tradable expanding
+monthly k (one-year warm-up at 0.66) instead of the in-sample constant k, `fc-ewma10` is ahead
+in 9 of 23 markets (Italy turns from -0.010 to +0.009), so K4 no longer kills and it would pass
+this card as description only; pooled D is unchanged (-0.029, SE 0.032). `rs-42` stays dead (K1
+0.90, K3 -1.09 SE, K4 8 of 23). The verdict here is not changed; see `kfair-1.md`.
+
 Later (calm-drag-2, #269): the calm drag measured directly on the same markets. After a fast-vol
 spike the sleeve's next 1-6 months are not worse (higher in weak trends and on the US
 industries), while its forward vol really is 1.6-1.8 times sigma52 (post hoc): the cap cuts real

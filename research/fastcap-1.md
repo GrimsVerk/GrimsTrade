@@ -200,3 +200,8 @@ same constant k rule as reshare-1) `fc-ewma10` cuts the crash loss to 0.72 of sl
 and keeps a net gain through the rebounds, but pooled D is -0.029 (SE 0.032) and it is ahead in
 only 8 of 23 markets: dead on that lane's breadth rule. The US-1994 sighting above does not
 carry to the 10 US industries 1928-2025 either (D -0.034, SE 0.029).
+
+Later check (kfair-1, PR #267, 2026-12-02, methods check): the twin's in-sample constant k (the
+fast books had an expanding k) moved d by -0.035 (SE 0.017) on the six for both forecasts. With
+an expanding k for the twin too, d is -0.147 (SE 0.070) EWMA and -0.206 (SE 0.092) range on the
+six, -0.113 (SE 0.059) on US-A: the verdict stands (K2, K3 on the six).

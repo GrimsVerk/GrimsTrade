@@ -5156,6 +5156,50 @@ Never edit or delete a row.
 | 2026-12-02 16:40 | fastcap-stocks-1 | slow-d@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.34 | +76.3% | 30.0% | 0.20 |
 | 2026-12-02 16:40 | fastcap-stocks-1 | fc-ewma10@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.42 | +77.0% | 17.9% | 3.45 |
 | 2026-12-02 16:40 | fastcap-stocks-1 | rs-42@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.32 | +58.0% | 23.4% | 2.67 |
+| 2026-12-02 17:03 | deficit-premium | W57, wide-33 (new mechanism: external-financing premium, international macroeconomics): market's French USD log return minus the other French markets' mean over July t+1..June t+2 on D(i,t) = current-account balance (World Bank WDI BN.CAB.XOKA.GD.ZS, % of GDP) minus its mean over t-5..t-1, minus the year's cross-market mean, usable from 1 July t+1 (fixed lag, no vintages); controls own relative return 12/36 months, country dummies, DK by year 1 lag; 710 country-years, 21 markets, t 1977-2023 (b +0.385% per pp of D, SD 3.01 pp, t +1.91 against predicted b < 0; -t rank 21/21 among earlier-dose calendars k = 2..21 years (null SD 1.01, 0% past 2) and 40/41 among 40 IAAFT surrogates per market (SD 1.00, 2%); dose acf1 0.54): FAIL (wrong sign); R57 not run | screen | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: usable from 1 January t+2 (b +0.249, t +1.33, 693 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: level, CA demeaned by year (b +0.316, t +1.38, 759 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: three-year change, demeaned (b +0.145, t +1.10, 732 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: no controls (b +0.326, t +1.66, 710 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: no country dummies (b +0.170, t +1.13, 710 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: signal years 1977-1999 (b +0.862, t +1.48, 266 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: signal years 2000-2023 (b +0.215, t +1.96, 444 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: local-currency returns (b +0.214, t +1.29, 710 rows) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:03 | deficit-premium | W57 shown: Fama-MacBeth yearly slope (b +0.389, t +0.88, 47 years) | robustness | train | 1978-07-31 | 2025-06-30 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58, wide-33 (new mechanism: Treasury convenience premium after settlement fails, settlement logistics): TLT log return from the close of the first bar >= w+9 days to the first bar >= w+37 on x(w) = ln of the primary dealers' weekly Treasury fails to deliver (NY Fed Markets API, PDFASUFDA to 2013-03, PDFTD-USTET after) minus its mean over the past 52 weeks within the same series segment (>= 26 weeks); public from the first release 2004-03-25; controls TLT's past 28/91/182/364-day returns, NW 4 lags; 1021 weeks 2004-03-17..2025-10-01 (b +0.372% per unit of x, SD 0.718, t +1.16 against predicted b < 0; -t rank 41/41 among earlier-dose calendars k = 27..105 weeks odd (null SD 0.91, 12% past 2, median -0.30) and 34/41 among 40 IAAFT surrogates (shown only, acf1 0.68; SD 1.45)): FAIL (wrong sign); R58 not run | screen | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: 1 week, NW 1 (b +0.175, t +1.87, 1021 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: 13 weeks, NW 13 (b +0.953, t +1.69, 1012 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: no controls (b +0.321, t +0.99, 1021 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: entry a week later, w+16..w+44 (b +0.274, t +0.72, 1020 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: fails to receive (b +0.474, t +1.30, 1021 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: IEF (b +0.171, t +1.01, 1021 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: par 10-year proxy from FRED DGS10 (b +0.215, t +1.06, 1021 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: weeks from 2009-05-01, fails charge (b +0.279, t +0.92, 753 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: without 2008-09-01..2009-04-30 (b -0.010, t -0.05, 986 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: without 2020-03-01..2020-06-30 (b +0.373, t +1.15, 1004 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: 2004-2014 (b +0.570, t +1.69, 538 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:05 | settlement-fails | W58 shown: 2015-2025 (b -0.421, t -0.64, 483 rows) | robustness | train | 2004-03-26 | 2025-11-07 | - | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | fc-ewma10-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 0.87 | +856.2% | 10.4% | 3.14 |
+| 2026-12-02 17:03 | kfair-1 | fc-range10-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 0.82 | +799.4% | 10.1% | 1.58 |
+| 2026-12-02 17:03 | kfair-1 | slow-X70@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +2035.8% | 12.7% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | slow-d-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +1783.9% | 11.8% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | rs-42-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 0.96 | +1357.1% | 11.9% | 2.58 |
+| 2026-12-02 17:03 | kfair-1 | ov-w-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.02 | +1829.0% | 11.9% | 0.21 |
+| 2026-12-02 17:03 | kfair-1 | ov-m-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.04 | +1957.6% | 12.5% | 0.20 |
+| 2026-12-02 17:03 | kfair-1 | fc-ewma10-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.68 | +7899.4% | 17.0% | 3.90 |
+| 2026-12-02 17:03 | kfair-1 | slow-X70@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +47556.1% | 33.8% | 0.20 |
+| 2026-12-02 17:03 | kfair-1 | slow-d-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +41088.6% | 32.2% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | rs-42-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.74 | +22718.0% | 28.9% | 2.76 |
+| 2026-12-02 17:03 | kfair-1 | ov-w-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +41710.0% | 33.0% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | ov-m-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +42782.2% | 32.9% | 0.21 |
+| 2026-12-02 17:03 | kfair-1 | ownvol-w-X@six-S (methods check, conformal-1 twin) | robustness | train | 1997-02-01 | 2025-10-31 | 1.01 | +2659.4% | 14.6% | 0.31 |
+| 2026-12-02 17:03 | kfair-1 | ownvol-w-X@us-US-A (methods check, conformal-1 twin) | robustness | train | 1930-07-01 | 1993-12-31 | 0.74 | +65086.4% | 39.1% | 0.20 |
+| 2026-12-02 17:03 | kfair-1 | ov-d-X66@pooled-41 (methods check; mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | ov-w-X66@pooled-41 (methods check; mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | ov-m-X66@pooled-41 (methods check; mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.49 | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | slow-d-X66@nonus23 (methods check; mean per-market Sharpe, median total and MDD) | robustness | train | 1967-02-01 | 2025-10-31 | 0.46 | +208.2% | 30.8% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | fc-ewma10-X66@nonus23 (methods check; mean per-market Sharpe, median total and MDD) | robustness | train | 1967-02-01 | 2025-10-31 | 0.43 | +114.1% | 24.3% | 3.53 |
+| 2026-12-02 17:03 | kfair-1 | rs-42-X66@nonus23 (methods check; mean per-market Sharpe, median total and MDD) | robustness | train | 1967-02-01 | 2025-10-31 | 0.44 | +160.3% | 29.7% | 2.81 |
 | 2026-12-02 17:12 | calm-drag-2 | slow-d@nonus23 | baseline | train | 1967-02-01 | 2025-10-31 | 0.47 | +193.7% | 29.5% | 0.23 |
 | 2026-12-02 17:12 | calm-drag-2 | gc-ewma10@nonus23 | variant | train | 1967-02-01 | 2025-10-31 | 0.47 | +180.1% | 26.0% | 1.37 |
 | 2026-12-02 17:12 | calm-drag-2 | sc-ewma10@nonus23 (reference, not selectable) | note | train | 1967-02-01 | 2025-10-31 | 0.46 | +164.1% | 26.1% | 2.31 |
@@ -5170,3 +5214,4 @@ Never edit or delete a row.
 | 2026-12-02 17:12 | calm-drag-2 | gc-ewma10@us10 | robustness | train | 1928-08-01 | 2025-10-31 | 0.86 | +35944.8% | 25.8% | 0.95 |
 | 2026-12-02 17:12 | calm-drag-2 | descriptive (not a try): A-calm, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.44% (SE 0.22%), 91d +0.53% (SE 0.60%), 182d -0.15% (SE 1.04%) (research/calm-drag-2.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
 | 2026-12-02 17:12 | calm-drag-2 | descriptive (not a try): A-all, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.34% (SE 0.31%), 91d +0.46% (SE 0.67%), 182d +0.36% (SE 1.07%) (research/calm-drag-2.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 17:34 | calm-drag-2 | post-hoc diagnostic (uncarded, review-requested, not a try): nonus23 calm spike days, sleeve forward vol / sigma52 1.73 (1 month), 1.80 (3 months), / ewma10 0.87, 0.90; non-spike 0.97, 1.02 / 1.03, 1.10; sleeve invested 45% of the past year on spike days vs 85% (research/results/calm-drag-2-posthoc.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
