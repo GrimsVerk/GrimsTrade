@@ -368,6 +368,12 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    rule never fired); on the t rule alone a few markets in d 2000-2024 (drop HK + ES: band
    median -3.07 to -1.89; + IE: -1.39, family median -0.16; FWL split HK 29%, ES 18%, IE 17%,
    JP 16%, d 2000-2024 89%); open: the same on W53's and W56's bands;
+   (c2) DONE (irish-dose-1, #289): Ireland's 2015 GDP jump is not behind its band weight:
+   with Ireland's BIS ratios rescaled to a denominator without the jump (GNI* splice; as-known
+   GDP trend; GNI* throughout) its FWL share of W53's band stays 51-61% (record 54%) and of
+   W54's goes 17% to 13% / 10% / 19% ("depends on the denominator"); no artefact by the card's
+   line (share below half). W54's Irish corporate dose is dominated by its numerator (relocated
+   corporate debt, +63 to -132 pp in 2016-2018); open: a bank-only Irish corporate dose;
    (d) "credit boom 6-9 years earlier" as its own card, tested on JST 1880-1977 with the
    replication fixed first (post hoc pattern from W53/W54; expect death);
    (e) gate-null-5's null study on another outcome panel (JST equities, or French
