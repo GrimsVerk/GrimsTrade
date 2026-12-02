@@ -1,5 +1,7 @@
 # acf-rule-1 Part 2a: W63's design, shifted only vs both (run output)
 
+> **Superseded (review of #292): this run leaks.** Offsets 24..414 let a shifted placebo k = 25..103 meet the real alignment (o + k = 439) for o = 336..414 (40 draws; 51 within 24 months), so the real W63 outcome was fitted on the current and grid doses inside the shifted ranks of those draws (inherited from #288's first run). No real-aligned t was printed or read. Use [`acf-rule-1-w63-clean.md`](acf-rule-1-w63-clean.md) (CLEAN=1, o <= n - 127, 145 draws, pass shares only).
+
 Card `research/cards/acf-rule-1.md`; produced by `research/lib/acfrule1.py w63` in 44 s.
 
 W63 design: 2461 rows, rotation span 1989-02 .. 2025-08, 196 draws (offsets 24 .. 414, step 2). Pooled acf1 of the dose: current 0.694, grid 0.990. Both doses get 40 IAAFT surrogates per country (`hhcredit1.surrogates`, seed 6363). Gate: b > 0, t >= 2, rank <= 2 of 41.

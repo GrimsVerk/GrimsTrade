@@ -7,16 +7,24 @@ Part 2b: synthetic jittery and AR(1) doses on W60's real bond outcome, shifted o
 
     uv run python -I research/lib/acfrule1.py audit     # part 1 -> results/acf-rule-1-audit.md
     uv run python -I research/lib/acfrule1.py w63       # part 2a -> results/acf-rule-1-w63.md
+    CLEAN=1 uv run python -I research/lib/acfrule1.py w63   # clean 2a -> acf-rule-1-w63-clean.md
     uv run python -I research/lib/acfrule1.py synth     # part 2b -> results/acf-rule-1-synth.md
 
 The DFA estimator and the rotation helpers (`box_ms`, `window_alpha`, `rolling_modes`,
 `rotation_map`, `offsets`, `beta_for`, `rank_high`) are copied from lane dfa-grid-1's
-`research/lib/dfagrid1.py` (PR #288, not merged when this lane ran), unchanged.
+`research/lib/dfagrid1.py` (PR #288, not merged when this lane ran; merged since), unchanged.
+
+Leak in the first part 2a run (review of #292, inherited from #288's first run): offsets
+24..414 let a shifted placebo k = 25..103 meet the real alignment (o + k = 439, the span) for
+o = 336..414, so the real W63 outcome was fitted on the current and grid doses inside the shifted
+ranks of 40 draws. The CLEAN=1 run keeps only o <= n - 127 (as dfagrid1's CLEAN switch), prints
+pass shares only, and supersedes it; no real-aligned t was printed or read.
 """
 
 from __future__ import annotations
 
 import math
+import os
 import sys
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -36,6 +44,8 @@ from wide35 import SCALES, WINDOW  # noqa: E402
 RESULTS = HERE.parent / "results"
 LINE = 0.8  # the current rule's threshold
 MISSIZE = 0.073  # gate-null-2's mis-size line
+CLEAN = bool(os.environ.get("CLEAN"))
+CLEAN_MARGIN = 127  # largest shift 103 + gap 24: o <= n - 127 keeps every placebo clean
 Panel = Mapping[str, Mapping[int, float]]
 
 
@@ -222,8 +232,10 @@ def rotation_map(s0: int, s1: int, o: int) -> Callable[[int], int]:
     return src
 
 
-def offsets(n: int, gap: int = 24, step: int = 2) -> list[int]:
-    return list(range(gap, n - gap + 1, step))
+def offsets(n: int, gap: int = 24, step: int = 2, clean: bool = False) -> list[int]:
+    """Rotation offsets gap, gap + step, ...; up to n - gap, or with `clean` only o <= n - 127
+    (no shifted placebo within `gap` months of the real alignment)."""
+    return list(range(gap, (n - CLEAN_MARGIN if clean else n - gap) + 1, step))
 
 
 def beta_for(r2: float, var_y: float, var_d: float) -> float:
@@ -465,7 +477,7 @@ def w63() -> str:  # pragma: no cover - needs the cache
 
     cells = [("grid", 0.0), ("grid", 0.01), ("grid", 0.02), ("cur", 0.01)]
     res: dict[tuple[str, float, str], list[tuple[float, float, int, int]]] = {}
-    offs = offsets(p1 - p0 + 1)
+    offs = offsets(p1 - p0 + 1, clean=CLEAN)
     t0 = time.time()
     for i, o in enumerate(offs):
         y0, base = draw(o)
@@ -484,13 +496,13 @@ def w63() -> str:  # pragma: no cover - needs the cache
 
     lines = [
         f"W63 design: {len(real_keys)} rows, rotation span {ym(p0)} .. {ym(p1)}, {len(offs)} draws "
-        f"(offsets {offs[0]} .. {offs[-1]}, step 2). Pooled acf1 of the dose: current "
+        f"(offsets {offs[0]} .. {offs[-1]}, step 2{'; CLEAN: o <= n - 127' if CLEAN else ''}). Pooled acf1 of the dose: current "
         f"{pacf['cur']:.3f}, grid {pacf['grid']:.3f}. Both doses get 40 IAAFT surrogates per "
         f"country (`hhcredit1.surrogates`, seed {xc.SEED}). Gate: b > 0, t >= 2, rank <= 2 of 41.",
         "",
         "| truth | R^2 | dose | shifted only | both | surrogate rank <= 2 & t >= 2 & b > 0 "
-        "| rank-only shifted | rank-only surrogate | t >= 2 | median t |",
-        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| rank-only shifted | rank-only surrogate | t >= 2 |" + ("" if CLEAN else " median t |"),
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|" + ("" if CLEAN else "---:|"),
     ]
     for tr, r2 in cells:
         for md in ("cur", "grid"):
@@ -502,7 +514,8 @@ def w63() -> str:  # pragma: no cover - needs the cache
             lines.append(
                 f"| {'none' if r2 == 0 else tr} | {r2:.1%} | {md} | {sh.mean():.1%} "
                 f"| {both.mean():.1%} | {so.mean():.1%} | {(rs <= 2).mean():.1%} "
-                f"| {(ru <= 2).mean():.1%} | {(t >= 2).mean():.1%} | {np.median(t):+.2f} |"
+                f"| {(ru <= 2).mean():.1%} | {(t >= 2).mean():.1%} |"
+                + ("" if CLEAN else f" {np.median(t):+.2f} |")
             )
     lines.append("")
     for tr in ("grid", "cur"):
@@ -674,7 +687,8 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
         name, title = "acf-rule-1-audit.md", "Part 1: persistence of the audited doses"
     elif arg == "w63":
         body = w63()
-        name, title = "acf-rule-1-w63.md", "Part 2a: W63's design, shifted only vs both"
+        name = "acf-rule-1-w63-clean.md" if CLEAN else "acf-rule-1-w63.md"
+        title = "Part 2a: W63's design, shifted only vs both" + (" (clean)" if CLEAN else "")
     elif arg == "synth":
         body = synth()
         name, title = "acf-rule-1-synth.md", "Part 2b: synthetic doses on W60's outcome"
@@ -682,7 +696,7 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
         raise SystemExit("usage: acfrule1.py audit|w63|synth")
     text = (
         f"# acf-rule-1 {title} (run output)\n\nCard `research/cards/acf-rule-1.md`; produced by "
-        f"`research/lib/acfrule1.py {arg}` in {time.time() - t0:.0f} s.\n\n{body}\n"
+        f"`{'CLEAN=1 ' if CLEAN and arg == 'w63' else ''}research/lib/acfrule1.py {arg}` in {time.time() - t0:.0f} s.\n\n{body}\n"
     )
     (RESULTS / name).write_text(text)
     print(text)
