@@ -61,6 +61,7 @@ shows how wide the real null is:
 | Country's French USD market (US: CRSP) minus the other 17, twelve months after quarter d, on the log gap of house-price-to-income (Dallas Fed IHPD HPI/PDI) to its trailing 40-quarter mean, from the IHPD release known at d (as-known from 2013Q4, lagged first release hp1102 to 2012Q1; no dose 2012Q2-2013Q3, 108 rows) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 2,615 market-quarters 1985-2024, 18 markets (house-value-1, W56) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 0.77 | 28% | **off-centre toward the predicted sign** (median -1.21, 5/95% -2.54/-0.05, extremes -2.60/+0.06; k 32-41 at or below the true -2.24); those shifts have rho_k -0.02 to -0.06, so not echoes (size bound rho_k x b about +0.005, wrong sign; post hoc corr(t_k, rho_k) +0.34); IAAFT surrogates wide, SD 1.53, 20% past 2; dose acf1 0.97 |
 | Country's French USD market minus the other French markets, July t+1..June t+2, on the current-account balance (World Bank WDI, % of GDP) minus its own past five-year mean, demeaned by year (usable from 1 July t+1, fixed lag), controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 710 country-years 1977-2023, 21 markets (wide-33, W57) | 20 earlier-dose calendars k = 2..21 years (rank 1 of 21 needed); 40 IAAFT surrogates per market (both gating) | 1.01 | 0% | centred (median +0.17, 5/95% -1.61/+1.33, extremes -1.79/+1.78); IAAFT surrogates SD 1.00, 2%, median +0.12, extremes -1.77/+2.93; dose acf1 0.54; the true t +1.91 is on the wrong side |
 | TLT 4-week return from the close of the first bar >= w + 9 days on ln of the primary dealers' weekly Treasury fails to deliver (NY Fed) minus its mean over the past 52 weeks of the same series segment, four TLT past-return controls, Newey-West 4 lags, 1,021 weeks 2004-03..2025-10 (wide-33, W58) | 40 earlier-dose calendars k = 27..105 weeks (odd); 40 IAAFT surrogates (shown only: dose acf1 0.68) | 0.91 | 12% | **off-centre toward the predicted sign** (median -0.30, 5/95% -2.12/+0.69, extremes -2.44/+0.98: five of the six shifts k 95-105, about two years earlier, past -2); IAAFT surrogates wider, SD 1.45, 18%, extremes -3.19/+3.22; the true t +1.16 is on the wrong side |
+| Country's French USD market (US: CRSP) minus the other 17, twelve months after quarter d, on the one-year real log growth of household disposable income (Dallas Fed IHPD RPDI) from the IHPD release known at d (as-known from 2013Q4, lagged first release hp1102 to 2012Q1) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,030 market-quarters 1978-2024, 18 markets (wide-34, W59) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.07 | 10% | median -0.44, but the extremes on the **positive** side (5/95% -1.18/+2.21, max +2.66; k 24-27, six to seven years earlier, all past +2) with rho_k pooled and within inside +-0.09 (not echoes; post hoc corr(t_k, rho_k) +0.40); IAAFT surrogates SD 1.09, 5%, median +0.34, extremes -2.18/+1.98; dose acf1 0.72 (a one-year growth); the true t -0.23 sits in the middle of both |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -237,6 +238,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W56 `house-value` (house-value-1, counted under W55's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -2.24 (predicted < 0), rank 11; surrogate rank 4 | no: fails both ranks; R56 not run |
 | W57 `deficit-premium` (wide-33) | k = 2..21 years, earlier only (rank 1 of 21 needed), plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t +1.91 (predicted < 0), -t rank 21 of 21; surrogate rank 40 of 41 | no: wrong sign; R57 not run |
 | W58 `settlement-fails` (wide-33) | k = 27..105 weeks (odd), earlier only; 40 IAAFT surrogates shown only (acf1 0.68) | not used (earlier only) | t +1.16 (predicted < 0), -t rank 41; surrogate rank 34 | no: wrong sign; R58 not run |
+| W59 `income-growth` (wide-34, counted under W38's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating); a smoothing-safe dose must pass too | not used (earlier only) | t -0.23 (predicted < 0), rank 23; surrogate rank 14; smoothing-safe t -0.38 | no: fails t and both ranks; R59 not run |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -602,3 +604,16 @@ predicted sign (median -0.30; five of the six shifts k 95-105 past -2), the firs
 matter for a wrong-sign result. Two new mechanisms and two gate rows: **122 mechanisms, 29
 tested by a strategy, none passed; 56 gates, four kill-only passes (W32, W36, W45, W53), each
 killed by its replication; family bar p < 0.10 / 122 = 0.00082.**
+
+## Count after W59 (wide-34, 2026-12-02; on `main` after W57 and W58)
+
+W59 `income-growth` (W38's consumption-based premium on the IHPD panel: the one-year real log
+growth of household disposable income, Dallas Fed IHPD `RPDI`, from the release known at d,
+demeaned across 18 markets; W53's design and outcome; 3,030 market-quarters 1978-2024) **fails**:
+b -0.056% over twelve months per pp (-0.12% per SD of 2.1 pp), DK t -0.23, -t rank 23 of 41
+earlier-dose calendars and 14 of 41 IAAFT surrogates; the smoothing-safe dose (the eight markets
+`smoothscreen1` flags as interpolated, lagged a year more on the fallback rows) t -0.38. R59 (JST
+real wage growth) not run. Counted under W38's mechanism (a second dose, as W56 under W55).
+W60 (`dealer-repo-strain`, Lane queue 15(b)) scored 2 and was not gated: the id W60 is unused.
+**122 mechanisms, 29 tested by a strategy, none passed; 57 gates, four kill-only passes (W32,
+W36, W45, W53), each killed by its replication; family bar p < 0.10 / 122 = 0.00082.**
