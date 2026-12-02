@@ -31,3 +31,85 @@ before the first run (0e0169d).
   positive gate t must be read against shown cells 5 (rolling 30-year past), 7a and 7b (each era
   alone), and the IAAFT family (which gates here) is the null for a slow wave lining up with a
   slow outcome.
+
+## Step 2. Result (one real run, 2026-12-02 22:37 UTC): fails on the IAAFT rank. Dead; R69 not run.
+
+**b +0.101 log points a year per unit of B (+1.82% a year per SD of 0.180), NW t +5.87, 46 rows
+(predicted b > 0); rank of t 1 of 41 outcome-forward earlier-dose calendars and 3 of 41 IAAFT
+surrogates (both gating by the acf rule, acf1 0.89). Fails the IAAFT rank (<= 2 needed).**
+Shown: rank 5 of 41 phase surrogates. Kill-only, so the fail closes the idea. R69 (1950-2016)
+not run; no number on 1950-2020 was computed.
+
+| Cell (log points a year per unit of B) | b | t | Rows |
+|---|---:|---:|---:|
+| **Gate** | **+0.101** | **+5.87** | **46** |
+| 1. With the mean term spread (ltrate - stir) of t+1 | +0.087 | +3.75 | 46 |
+| 2. No controls | +0.063 | +3.58 | 48 |
+| 3. One-year outcome Y(t+2) (NW 2) | +0.128 | +4.89 | 48 |
+| 4. Dose: breadth of the 5-year change of debtgdp | +0.043 | +2.58 | 41 |
+| 5. Dose: flag against the past 30 observed years only | +0.087 | +5.35 | 46 |
+| 6. Dose: the 9 countries with debtgdp from 1870 only | +0.068 | +6.05 | 46 |
+| 7a. Pre-war dose years 1880-1909 | +0.074 | +3.39 | 30 |
+| 7b. Interwar dose years 1919-1934 | +0.006 | +0.30 | 16 |
+| 8. With world inflation of t+1 | +0.107 | +6.30 | 46 |
+| 9. Without the five pre-1950 screen-smoothed countries | +0.045 | +1.97 | 45 |
+
+Nulls (t): shifted SD 2.60, 48% past |2|, median -1.51, 5/95% -6.58/+0.87, extremes -7.61
+(k 22) / +1.31 (k 4); IAAFT SD 3.95, 62% past |2|, median -0.52, 5/95% -5.95/+5.79, extremes
+-9.58/+7.93; phase SD 4.64, 68%, extremes -9.21/+11.06. Channel check (dose years 1880-1934):
+corr of B(t) with the mean term spread of t+1 **+0.62**.
+
+**Reading (no rule).** The sign is the predicted one and every shown cell is positive, but the
+Newey-West t means little here: for a dose with lag-1 acf 0.89 on 46 overlapping annual rows,
+IAAFT surrogates (same spectrum, random timing) pass |t| = 2 in 62% of draws and two of 40 beat
++5.87. What the gate measured is that one slow wave of debt breadth lined up with one slow wave
+of bond-over-bill returns; by the surrogates that alignment happens by chance in about 3 of 41
+draws (p about 0.07), short of the card's 2 of 41 and far from the family bar (0.0008). The
+shifted null's strong negative lean (median -1.51, t -4.3 to -7.6 for k 12-23) is the same
+wave seen through the echo: rho_k is -0.30 to -0.68 at k 21-35 and +0.7 at k 3-10, so forward
+placebos mirror or repeat the real pairing; the true t's rank 1 there says little. The dry run's
+1914 regime flag (B and the outcome both higher after 1914) favoured b > 0; the pre-war rows
+alone still give +3.39 (30 rows, a slow wave of their own), the interwar rows +0.30. Dropping the
+five countries the screen flags as smoothed before 1950 halves the slope (t +1.97). The first
+link of the story is there (breadth goes with steeper curves, corr +0.62), and the term spread
+takes about 15% of the slope (cell 1, t +3.75): the level is not just the price. None of this
+changes the verdict: a carded kill-only gate that misses a gating rank is dead, and R69 is not
+run, because on a failed gate it would be a post hoc look.
+
+**Count after this run** (W69 a new mechanism: the supply of government duration and sovereign
+risk as a premium on bonds over bills; no earlier fiscal gate): on `main` after W66 (#291) plus
+W68 (#295), **127 mechanisms, 29 tested by a strategy, none passed; 66 gates, four kill-only
+passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 127 =
+0.00079.** W67 is unused.
+
+Do not redo: the share of JST countries whose public debt to GDP (level, 5-year change, expanding
+or 30-year past) is in the top tercile of its own past, as a world government-bond-minus-bill
+dose at one- to three-year horizons on 1880-1938, with other thresholds, controls or country
+sets. Do not run R69 now: on a failed kill-only gate it would be a post hoc look; if the lead
+wants the post-war years, it needs a new card that names this near miss and a bar set before
+any 1950-2020 number.
+
+## Limits
+
+- JST `debtgdp` is today's reconstruction (central-government debt over reconstructed GDP), not
+  a vintage; "as-known" means a past-only percentile and a one-year publication lag.
+- 46 overlapping annual rows and a dose with acf1 0.89: perhaps four or five independent swings.
+  The gate could only kill, and its decisive number is a surrogate rank, not the NW t.
+- The outcome-forward calendars use outcome years to 1980 (across WWII); with a persistent dose
+  they echo or mirror the real pairing (rho_k up to +0.77 and down to -0.68), so that family was
+  weak here; the IAAFT family (gating by the acf rule) decided.
+- Equal-weight world bond-minus-bill returns mix countries with very different debt histories;
+  no duration adjustment (JST bond maturities differ by country and era).
+- Several debt series are flagged smoothed or stale by the screen (GBR, JPN, NOR, USA 1914-1949;
+  ESP 1871-1913; DEU stale in three periods); without the pre-1950 smoothed five the slope halves.
+
+## Follow-ups (not run)
+
+- DEEPER (methods): size of NW t and of the IAAFT and outcome-forward ranks for very persistent
+  annual doses (acf1 0.85-0.95, 40-50 overlapping rows, one era step) on JST-like nulls: does
+  "both families" keep its size, and what power does a W69-like effect have? W69's IAAFT null
+  (SD 3.95) says the NW t alone is useless there.
+- WIDER: country-level fiscal premium: each country's government bond minus bill return on its
+  own debt-to-GDP percentile, demeaned by year (a panel, so many more independent rows than the
+  world breadth), gated on 1880-1938 with its own card; checks whether the cross-section carries
+  what the world wave could not prove.
