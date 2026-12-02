@@ -619,3 +619,26 @@ real wage growth) not run. Counted under W38's mechanism (a second dose, as W56 
 W60 (`dealer-repo-strain`, Lane queue 15(b)) scored 2 and was not gated: the id W60 is unused.
 **122 mechanisms, 29 tested by a strategy, none passed; 57 gates, four kill-only passes (W32,
 W36, W45, W53), each killed by its replication; family bar p < 0.10 / 122 = 0.00082.**
+
+## Crisis-dominated weekly doses and a regime flag for single-series gates (gate-null-6, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `gate-null-6.md` (card
+`cards/gate-null-6.md`) simulated weekly doses dominated by a few spikes (2 or 5 episodes, acf
+0.55-0.78, below the 0.8 "both" line), Gaussian doses at the same acf, and W58's own dose with
+random timing (IAAFT), against W58's real TLT rows. A W58-like lean of the earlier-dose null
+(5 of 40 shifted t past -2 toward the predicted sign) is **ordinary**: 14.9% of nulls for W58's
+resampled dose, 8.8-12.7% for spike doses, 4.7-9.8% for Gaussian ones. The current rule
+(shifted calendars only below acf 0.8) **keeps its size**: 2.9-4.3% false passes (two-sign mean;
+3.7% for W58's dose); "both" with IAAFT gives 2.3-3.3% at about 5 points of power (R^2 1%), so no
+threshold change is proposed. A lean makes a false pass rarer (0.0-1.6% against 3.0-5.2%), not
+likelier. Pinning one episode at the real dose's 2008-09 spike (not a pure null) reproduces
+W58's pattern: true t about +1.0 and the shifts about two years earlier leaning toward b < 0;
+W58's lean and its wrong-sign t both follow from that alignment.
+
+Diagnostic (proposed for every future single-series gate's dry run, not adopted; the
+single-series counterpart of the panel diagnostic adopted 2026-12-02):
+`gatenull6.regime_flag` / `dry_run_line` print the dose's and the outcome's post-2008 mean
+shift on the gate rows and FLAG a gate whose predicted sign is the one those shifts alone
+favour (|Delta_x| >= 0.25, |Delta_y| >= 0.10). Over the 22 single-series gates rebuilt (18
+computable): flagged W26, W29, W33, W35, W44, W49, all failed; the kill-only passes W32 and W36
+were not flagged and W45 is n/a. Panel gates (W38, W39, W41, W50, W53-W59) are out of scope.
