@@ -11,6 +11,7 @@ No download: cached ALFRED files and French returns through `hhcredit1` / `gaten
 merged). The cached files are untrusted downloads: run with `python -I`.
 
     uv run python -I research/lib/panelepisodes1.py   # -> results/panel-episodes-1.md
+    uv run python -I research/lib/panelepisodes1.py posthoc  # shown after the run
 """
 
 from __future__ import annotations
@@ -276,5 +277,43 @@ def main() -> None:  # pragma: no cover - needs the cache
     print("\n".join(lines))
 
 
+BAND = tuple(range(25, 38))  # the leaning shifts of W53/W54 (gate-null-5)
+
+
+def posthoc() -> None:  # pragma: no cover - needs the cache
+    """Shown after the card's run (post hoc): mean t_k over the leaning band k 25..37 and the
+    shifted median per cell, including all episodes but Japan."""
+    lines = [f"# panel-episodes-1 post hoc, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
+    lines += [
+        "| Gate | Cell | rows | true t | shifted median | mean t_k, k 25-37 |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    e2 = EPISODES[1]
+    cells: list[tuple[str, Sequence[pn.Episode]]] = [
+        ("Base", ()),
+        ("Drop all five", EPISODES),
+        ("Drop E2 Japan only", (e2,)),
+        ("Drop E4 euro periphery only", (EPISODES[3],)),
+        ("Drop all but E2", tuple(e for e in EPISODES if e is not e2)),
+    ]
+    for name, load in (("W53", g5.load_real), ("W54", g5.load_w54), ("W55", load_w55)):
+        data = load()
+        if data is None:
+            continue
+        dose, rows, spec = data
+        for label, eps in cells:
+            rr = drop(rows, eps) if eps else rows
+            _, t, n, ts = cell(rr, dose, spec)
+            band = float(np.mean([tk for k, tk in zip(hc.SHIFTS, ts, strict=True) if k in BAND]))
+            lines.append(
+                f"| {name} | {label} | {n} | {f(t)} | {f(float(np.median(ts)))} | {f(band)} |"
+            )
+    (RESULTS / "panel-episodes-1-posthoc.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["posthoc"]:
+        posthoc()
+    else:
+        main()
