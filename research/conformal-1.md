@@ -70,7 +70,9 @@ quantile adds nothing that the volatility forecast does not already give.**
 | `aci-main-lag2` (one more day of delay) | 0.77 | 112 against 108 | 20.0% against 17.4% | -0.002 (0.027) |
 
 No setting gets fewer breaches by the 20% the card asked for, and every one has a deeper
-worst drawdown than its twin. The extra day of delay changes nothing (weekly sizing is slow).
+worst drawdown than its twin. The extra day of delay changes nothing; but D+2 is a Sunday, so for the ETFs and the French
+index after 1952 (no weekend sessions) it adds no delay at all (the US-B lag-2 rows equal
+`aci-main`'s): lag-2 tests a one-day delay only for the coins and pre-1952 Saturday sessions.
 
 **Fast crashes** (book total return in the window, from the tables): six 2020 -16.5%
 (`aci-main`) against -14.3% (twin) and -12.7% (`own_vol_70`); 1998 -9.4% against -11.9% and
@@ -85,6 +87,10 @@ The weekly own-vol twin at share 0.77 has Sharpe 1.059 on the six against `own_v
 also mixes exposure (0.77 against 0.66). Not a lead.
 
 ## Card against run (deviations)
+
+- The card's header says "written ~13:05 UTC"; it was pushed at 12:45:35 UTC (before any
+  code or number). The twin's k is solved on the full scored window S to match the conformal
+  book's realised mean share: an in-sample comparator level, as the card states.
 
 - None in the data, rules, settings, cap, windows, measures or kill rule.
 - Windows came out as the card's start rule gave them: six S = 1997-02-01 (own-vol's k first
