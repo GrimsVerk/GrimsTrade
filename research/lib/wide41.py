@@ -347,7 +347,10 @@ def main() -> None:  # pragma: no cover - needs the cache
     ca = w38.crisis_ahead(jst["crisisJST"], COUNTRIES, cyrs)
     cc = float(np.corrcoef([dose[y] for y in cyrs], [ca[y] for y in cyrs])[0, 1])
 
-    rep_line = "R68 not run (W68 did not pass); no number on 1950-2016 computed."
+    rep_line = (
+        "R68 not run (W68 did not pass): no dose year after 1934 was fitted; the forward "
+        "placebos' outcomes reach 1980 (carded)."
+    )
     if ok:
         ryears = list(range(REP[0], REP[1] + 1))
         rb, rt, rn = w36.fit(ryears, dose, y3, ctrl, h=HORIZON, lags=LAGS)

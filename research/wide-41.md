@@ -45,8 +45,8 @@ descriptive and the card is a written F1 negative.
 **b -0.102 log points a year per unit of B (-2.25% a year per SD of 0.221), NW t -1.16, 37 rows
 (predicted b < 0); rank of t 10 of 41 outcome-forward earlier-dose calendars (gating). Fails
 t <= -2 and the rank.** Shown: rank 7 of 41 IAAFT surrogates (shown by the acf rule, acf1 0.69),
-8 of 41 phase surrogates. Kill-only, so the fail closes the idea. R68 (1950-2016) not run; no
-number on 1950-2016 was computed.
+8 of 41 phase surrogates. Kill-only, so the fail closes the idea. R68 (1950-2016) not run: no
+dose year after 1934 was fitted; the forward placebos' outcomes reach 1980 (carded).
 
 | Cell (log points a year per unit of B) | b | t | Rows |
 |---|---:|---:|---:|
@@ -73,7 +73,7 @@ script, because the two rows printed alike).
 per SD of breadth over three years) and the t of -1.16 sits mid-null: nine outcome-forward
 calendars go past it, and the shifted null itself leans the other way (median +0.45). All the
 lean sits in one episode: without the outcome windows that touch 1929-1932, the slope turns
-positive (t +2.30, post hoc sign, not a finding); the pre-war rows give +0.74, the interwar
+positive (t +2.30; carded shown cell 8, not gating; not a finding); the pre-war rows give +0.74, the interwar
 -1.44. The dry run's 1914 regime flag (B higher and returns lower after 1914) favoured the
 predicted sign, and even with that help the gate stayed far from -2. The first link of the
 mechanism is weak in this sample: top-tercile breadth hardly moves with crisis clusters
@@ -86,14 +86,21 @@ in its world-breadth form; its country form died on the panel (W53/R53, W54).
 **Count after this run** (W68 counted under W51's mechanism, as W53: credit expansion foretells
 lower equity returns; a new dose, the world breadth): on `main` after W66 (#291), **126
 mechanisms, 29 tested by a strategy, none passed; 65 gates, four kill-only passes (W32, W36,
-W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.** W67 is unused so
-far (wide-40 ran no gate); the lead may renumber W68 to W67 at merge.
+W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.** W67 is unused
+(wide-40 ran no gate), as W42 and W52 are (lead's call at review: W68 kept).
 
 Do not redo: the share of JST countries whose credit-to-GDP gap (one-sided HP, or the 5-year
 change) is in the top tercile of its own past, as a world equity-minus-bond or equity-over-bill
 dose at one- to three-year horizons, on 1889-1938, with other thresholds, filters or country
 sets. Do not run R68 now: on a failed kill-only gate it would be a post hoc look at the years
-where the pointer was seen.
+where the pointer was seen. No dose year after 1934 was fitted; the forward placebos' outcomes
+reach 1980 (carded). The `tries.md` row's period (1891-1938) covers the gate's outcome years
+only.
+
+**Card slips, resolved in code (noted at review; card unchanged).** Shown cell 9 screens the
+period 1871-1913 (the card's diagnostics list), not "1881-1913"; cell 6 has up to 18 JST
+countries with credit data (the card said 17; at most 16 have a flag in gate years); cell 9 keeps
+6 countries, so its breadth needs at least 6 flags, not 8 (`min_n = min(8, countries left)`).
 
 ## Limits
 
