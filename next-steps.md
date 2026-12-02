@@ -394,9 +394,20 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    move each band at least half-way to its primary reference (W54: 3.5%); the share that halves
    the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). Open: (i1) DEEPER, Ireland's
    2015 GDP jump (outside fact) as a dose artefact in W53/W54 (ratio to GNI* or frozen GDP);
-   (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
-   (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
+   (i2) DONE, see (j); suggestion, not adopted: show a band leave-one-market-out table and the
    random 3-market drop share beside panel gates' shifted families.
+   (j) DONE (panel-tdrop-1, do not redo): exhaustive 1/2/3-market drops of the *true* t and the
+   FWL market split of the true b on W38, W39, W41, W41n, W50, W53-W57, W59, W63, W64 and R53 (all
+   reproduced; halving = s x t_drop <= |t_true| / 2). W53 is the most drop-robust (0 of 1,561
+   drops halve it; weakest triple -1.68); W56 and W57 are not halved by any 1/2-drop (triples
+   3.1% / 0.5%). Every other gate "rests on <= 2 markets", the mid-t ones on one market each:
+   W38 Sweden (FWL 51%), W54 Ireland (drop IE alone -0.52; FWL 67%), W55 New Zealand (39%; HK,
+   the band carrier, is -20% of the true b), W41 JPN + NZL; weak t's (|t| < 1) are halved by
+   single drops (5 of 6). The true slopes rest on other markets than the placebo bands (except
+   W54's Ireland). No null for the halving shares. Open: (j1) DEEPER, a null for "rests on <= 2
+   markets" (pair-drop halving share of the gate's own shifted or surrogate fits with |t| near
+   |t_true|); (j2) WIDER, the same table on W66 (after #291) and, with a fixed-seed triple
+   sample, on the daily event panels W40 and W18.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
