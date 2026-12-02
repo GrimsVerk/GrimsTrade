@@ -24,8 +24,9 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 
 import numpy as np
+from harness import UNIVERSE
 
-from grimstrade.data import CRYPTO, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, Bar
 from grimstrade.gym import BAND, COSTS, START_CASH, Costs
 
 

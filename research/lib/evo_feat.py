@@ -18,9 +18,9 @@ from datetime import date
 import common as c
 import evo_gp as gp
 import numpy as np
-from harness import Panel, View, decide_time
+from harness import UNIVERSE, Panel, View, decide_time
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 ETF_BARS = dict(zip(gp.LOOKBACKS, (5, 10, 21, 42, 63, 126, 200, 252), strict=True))
 

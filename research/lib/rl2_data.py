@@ -85,7 +85,9 @@ def check(tabs: dict[str, rl2_env.RTable]) -> None:
     i0 = t.index(OOS_START)
     bd = rl2_env.base_daily(hist, t.book.syms, OOS_START, TRAIN_END)
     zero = np.zeros((len(t.fridays) - i0, 1, len(t.book.syms)))
-    res = gym.simulate(rl2_env.res_decisions(rt, i0, zero, bd, TRAIN_END), hist)
+    res = gym.simulate(
+        rl2_env.res_decisions(rt, i0, zero, bd, TRAIN_END), hist, universe=harness.UNIVERSE
+    )
     base = harness.run(
         "rl-2", "tsmom12", c.weekly(c.slots(c.tsmom_signal)), kind="baseline",
         history=hist, start=OOS_START, log=False,

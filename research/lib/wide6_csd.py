@@ -21,8 +21,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402
 import wide6_rules as r  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 
-from grimstrade.data import CRYPTO, UNIVERSE  # noqa: E402
+from grimstrade.data import CRYPTO  # noqa: E402
 
 ASSETS = ["SPY", "QQQ", "TLT", "GLD", "BTC", "ETH"]
 SPLIT = date(2015, 12, 31)  # in-sample Fridays up to here; post-sample after

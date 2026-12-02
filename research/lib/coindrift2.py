@@ -27,10 +27,10 @@ import coindrift2_core as core  # noqa: E402
 import harness  # noqa: E402
 import stats  # noqa: E402
 from coindrift2_core import CARD_COINS, EXCLUDE, cm_bars, pick_coins  # noqa: E402
-from harness import OOU_COINS, TRAIN_START, Panel  # noqa: E402
+from harness import OOU_COINS, TRAIN_START, UNIVERSE, Panel  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
-from grimstrade.data import CRYPTO, ETF, UNIVERSE, Bar  # noqa: E402
+from grimstrade.data import CRYPTO, ETF, Bar  # noqa: E402
 
 assert tuple(OOU_COINS) == core.OOU_COINS
 
@@ -148,7 +148,7 @@ def main() -> None:
     gap = rule.rets - base.rets
     te, corr = float(gap.std() * math.sqrt(365)), float(np.corrcoef(rule.rets, base.rets)[0, 1])
     fs = {
-        n: fill_stats(gym.simulate(r.decisions, hist, band=b), years)
+        n: fill_stats(gym.simulate(r.decisions, hist, band=b, universe=UNIVERSE), years)
         for n, r, b in (("base", base, gym.BAND), ("rule", rule, BAND05))
     }
 

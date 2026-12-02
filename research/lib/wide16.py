@@ -17,9 +17,10 @@ import common as c
 import harness
 import numpy as np
 import stats
+from harness import UNIVERSE
 
 from grimstrade import gym
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 IDEA = "cost-band"
 BANDS = {"band05": 0.05, "band02": 0.02}  # frozen in the card
@@ -50,7 +51,7 @@ def bill_daily(days: list[date], rates: gym.Rates) -> np.ndarray:
 def coin_drift(run: harness.Run, ctx: c.Ctx, band: float) -> tuple[float, float]:
     """Coin drift fills a year and their fee + slip as a share of equity a year, from 2015 (or
     the set's start): fills that neither open nor close a position."""
-    res = gym.simulate(run.decisions, ctx.hist, band=band)
+    res = gym.simulate(run.decisions, ctx.hist, band=band, universe=UNIVERSE)
     eq = dict(res.equity)
     pos: dict[str, float] = defaultdict(float)
     n, cost = 0, 0.0

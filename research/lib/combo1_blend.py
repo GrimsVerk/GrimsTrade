@@ -139,7 +139,7 @@ def blend(name: str, u: c.Ctx, runs: dict[str, c.Run], kind: str) -> tuple[c.Run
         )
         for k in range(n_dec)
     ]
-    res = gym.simulate(decs, u.hist, costs=PROTO)
+    res = gym.simulate(decs, u.hist, costs=PROTO, universe=harness.UNIVERSE)
     tag = name if u.name == "six" else f"{name}@{u.name}"
     cal, eq = harness._calendar(res.equity)
     run = c.Run(IDEA, tag, "train", report.score(f"{IDEA}/{tag}", res), cal, eq,

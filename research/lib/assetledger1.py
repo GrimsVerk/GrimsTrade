@@ -23,9 +23,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calmdrag1 as cd  # noqa: E402
 import harness  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
-from grimstrade.data import UNIVERSE, Bar, close_time, open_time  # noqa: E402
+from grimstrade.data import Bar, close_time, open_time  # noqa: E402
 
 LAST = cd.LAST
 W02 = date(2002, 1, 1)
@@ -250,7 +251,7 @@ def main() -> None:
     for nm in ("tsmom12", "equal-weight"):
         run = c.go(bl.IDEA, nm, tw[nm], ctx, "baseline", log=False)
         decs = [d for d in run.decisions if d.time.date() <= LAST]
-        res = gym.simulate(decs, hist)
+        res = gym.simulate(decs, hist, universe=UNIVERSE)
         days, eq, pnl, resid = attribute(res, hist)
         known = dict(zip(run.days, run.equity, strict=True))
         gap = max(abs(known[d] - e) / e for d, e in zip(days, eq, strict=True) if d in known

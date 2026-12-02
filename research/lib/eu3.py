@@ -28,10 +28,10 @@ import eu1
 import eu2
 import harness
 import numpy as np
-from harness import TRAIN_END, Run
+from harness import TRAIN_END, UNIVERSE, Run
 
 from grimstrade import gym, report
-from grimstrade.data import ETF, UNIVERSE
+from grimstrade.data import ETF
 
 IDEA = "eu-3"
 W_START = eu1.W_START  # 2012-01-02, a Monday
@@ -165,7 +165,7 @@ def simulate(
 ) -> Out:
     hist, _ = eu1.panel_for(syms)
     with eu2.fixed_fees(st):
-        res = gym.simulate(decs, hist, costs=COSTS, band=BAND)
+        res = gym.simulate(decs, hist, costs=COSTS, band=BAND, universe=UNIVERSE)
     sc = report.score(f"{IDEA}/{variant}", res)
     days, equity = harness._calendar(res.equity)
     expo = float(np.mean([sum(d.weights.values()) for d in decs]))

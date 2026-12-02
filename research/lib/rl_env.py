@@ -21,9 +21,10 @@ from datetime import date, timedelta
 import harness
 import ml
 import numpy as np
+from harness import UNIVERSE
 from rl_sim import BatchSim, Book, make_book
 
-from grimstrade.data import CRYPTO, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, Bar
 from grimstrade.gym import Decision
 
 N_ML = len(ml.FEATURES)  # 15

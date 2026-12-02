@@ -109,7 +109,7 @@ def log_run(
     start: date, end: date,
 ) -> Run:  # fmt: skip
     """`harness.run` after the decisions: the real gym, the score, the tries.md row."""
-    res = gym.simulate(decs, hist)
+    res = gym.simulate(decs, hist, universe=harness.UNIVERSE)
     days, eq = harness._calendar(res.equity)
     run = Run(
         IDEA, variant, "train", report.score(f"{IDEA}/{variant}", res), days, eq,

@@ -17,9 +17,10 @@ import common as c
 import harness
 import numpy as np
 import stats
+from harness import UNIVERSE
 
 from grimstrade import gym
-from grimstrade.data import CRYPTO, ETF, UNIVERSE
+from grimstrade.data import CRYPTO, ETF
 
 COIN_ERA = date(2015, 1, 1)  # reporting split only: BTC is eligible from late 2014 in the cache
 
@@ -44,8 +45,8 @@ def main() -> None:
     strat = c.weekly(c.slots(c.tsmom_signal))
     decs = harness.decisions(strat, six.panel, six.start, six.end)
     free = {CRYPTO: gym.Costs(fee=0.0, slip=0.0), ETF: gym.COSTS[ETF]}
-    base = gym.simulate(decs, six.hist)
-    zero = gym.simulate(decs, six.hist, costs=free)
+    base = gym.simulate(decs, six.hist, universe=UNIVERSE)
+    zero = gym.simulate(decs, six.hist, costs=free, universe=UNIVERSE)
     days, e0 = daily(base)
     _, e1 = daily(zero)
     r0, r1 = e0[1:] / e0[:-1] - 1, e1[1:] / e1[:-1] - 1

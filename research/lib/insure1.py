@@ -29,9 +29,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402
 import trend_1926 as t  # noqa: E402
 import trend_tune as tt  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
 
-from grimstrade.data import ETF, UNIVERSE  # noqa: E402
+from grimstrade.data import ETF  # noqa: E402
 
 IDEA = "insure-1"
 FIRST, LAST = date(1926, 7, 1), date(2025, 10, 31)  # nothing later is parsed

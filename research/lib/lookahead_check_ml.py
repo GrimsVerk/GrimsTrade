@@ -13,8 +13,9 @@ import common as c
 import harness
 import ml
 import numpy as np
+from harness import UNIVERSE
 
-from grimstrade.data import UNIVERSE, Bar
+from grimstrade.data import Bar
 
 DAYS = [date(1996, 5, 17), date(2003, 6, 13), date(2012, 3, 7), date(2020, 3, 20),
         date(2025, 1, 3), date(2025, 10, 31)]  # fmt: skip
