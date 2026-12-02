@@ -583,8 +583,10 @@ w66-capital-1 (W66's capital part by episode and source).
    Switzerland, a low-dose country in 2020-2025 whose 3-month rate rose less and whose bonds
    gained relatively, carries 43% of b_K (2023: CH -2.11 of -2.23); DE, SE and GB are the
    high-dose side whose short rates rose more;
-   (j) DEEPER, from w66-capital-1: leave-Switzerland-out for W63/W66 and their nulls (a lane
-   chf-drop-1 is running it; do not start again);
+   (j) DONE (chf-drop-1, #299, do not redo): leave-one-country-out of W63/W66: W63's lean is
+   Japan's by the card's rule (drop JP t -0.70 -> -0.15), W66's is no single country's (drop CH
+   -1.59 -> -1.43; drop CA -2.58); not Switzerland's. Follow-ups in `research/chf-drop-1.md`
+   (JP's W63 piece by year; a quarterly-CPI uncertainty panel with AU, NZ);
    (k) WIDER, from w66-capital-1: a within- vs between-episode decomposition of past slow panel
    gates (W53-W56, W63, W66) under full-sample dummies (W66's refits slope positive inside both
    pre-2020 episodes while the pooled slope is negative).
