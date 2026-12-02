@@ -591,3 +591,9 @@ Count after this run: 120 mechanisms, 29 tested by a strategy, 53 gates (W55 new
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | house-price | Housing / macro-finance (Borio and Lowe 2002; Jorda, Schularick and Taylor 2015: property booms precede busts; Lustig and Van Nieuwerburgh 2005: housing value and expected stock returns) | dead (gate W55, house-price-1) | [card](cards/house-price-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year real log growth of BIS residential property prices (FRED/ALFRED `Q<ISO2>R628BIS`, as-known from 2014Q2), demeaned by quarter, DK: b -0.060% per pp, t -1.37, ranks 5/41 shifted and 5/41 IAAFT; with W53's household dose as a control t -1.34; as-known rows 2014-2024 t -0.23. R55 (JST `hpnom`/`cpi`) not run. Do not redo with other windows, horizons or lags. |
+
+## fastcap-stocks-1: the fast cap and the re-share on single stock markets (`fastcap-stocks-1.md`, card `cards/fastcap-stocks-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| fast-cap-stocks | Risk sizing: fastcap-1's 10-day EWMA cap and reshare-1's 42-weekday re-share on single stock markets | dead (fast cap K4, re-share K1; fastcap-stocks-1) | [card](cards/fastcap-stocks-1.md) | Paper `tsmom12` per index (cash at 0), every book a constant in-sample k for mean share 0.66, against sigma52 own-vol; pooled over 23 non-US stock indices (429 fast-crash windows), joint calendar-day bootstrap. Fast cap: crash loss 0.72 of the twin's, crash + rebound ahead (-14.3 vs -18.8 summed), D -0.029 (SE 0.032), but ahead in only 8 of 23 markets (K4 needs 9). Re-share: D -0.013 (SE 0.018), 10 of 23 ahead, crash loss 0.77 (K1 needs 0.75). Both cut the median drawdown (23% and 21% vs 30%); the calm-day drag (about 2 points a year) leaves Sharpe slightly behind. US industries 1928-2025 (shown): fast cap D -0.034 (SE 0.029): the US-1994 sighting does not generalise. Do not redo on stock markets |

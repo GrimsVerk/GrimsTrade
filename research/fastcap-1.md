@@ -188,3 +188,9 @@ constant in-sample k as the twin (both at mean share 0.66). Six: d -0.131 (SE 0.
 unchanged. US 1930-1993: K1 (0.807 against 1.106) and K2 (-0.308 against -0.349) then hold; K3
 still fails (d -0.126, SE 0.057). The US-A K1/K2 failures above depend on the k rule and the
 matched share (0.72 there); "dead on US 1930-1993" stands on K3.
+
+Later check (fastcap-stocks-1, PR #266, 2026-12-02): on 23 single non-US stock indices (pooled,
+same constant k rule as reshare-1) `fc-ewma10` cuts the crash loss to 0.72 of slow own-vol's
+and keeps a net gain through the rebounds, but pooled D is -0.029 (SE 0.032) and it is ahead in
+only 8 of 23 markets: dead on that lane's breadth rule. The US-1994 sighting above does not
+carry to the 10 US industries 1928-2025 either (D -0.034, SE 0.029).
