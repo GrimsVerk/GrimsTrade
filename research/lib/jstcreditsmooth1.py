@@ -89,16 +89,16 @@ def stretch_years(near: Iterable[int], min_run: int = MIN_RUN) -> set[int]:
 
 
 def transforms(
-    x: Mapping[int, float], den: Mapping[int, float] | None, u: float
+    x: Mapping[int, float], den: Mapping[int, float] | None, u: float, tol: float = REL_TOL
 ) -> dict[str, set[int]]:
     """Interpolated years per transform: level, ln and (with `den`) ratio x / den."""
     lv = {y: v for y, v in x.items()}
-    out = {"level": stretch_years(near_linear(lv, lambda t: max(REL_TOL * abs(lv[t]), 2 * u)))}
+    out = {"level": stretch_years(near_linear(lv, lambda t: max(tol * abs(lv[t]), 2 * u)))}
     ln = {y: math.log(v) for y, v in x.items() if v > 0}
-    out["ln"] = stretch_years(near_linear(ln, lambda t: REL_TOL))
+    out["ln"] = stretch_years(near_linear(ln, lambda t: tol))
     if den is not None:
         r = {y: v / den[y] for y, v in x.items() if den.get(y, 0.0) > 0}
-        out["ratio"] = stretch_years(near_linear(r, lambda t: REL_TOL * abs(r[t])))
+        out["ratio"] = stretch_years(near_linear(r, lambda t: tol * abs(r[t])))
     return out
 
 
@@ -585,6 +585,64 @@ def main() -> None:  # pragma: no cover - needs the cache
                     f"- {v} {c}: "
                     + ", ".join(f"{a}-{b}" if a != b else str(a) for a, b in runs(ys))
                 )
+    # 7. post hoc diagnostics (after the first run; not on the card, not used for labels)
+    L += [
+        "",
+        "## 7. Shown after the first run (post hoc, not on the card, not used for any label)",
+        "",
+        "(a) JST tloans/gdp screened **without** wide-38's bridge (gaps stay gaps):",
+        "",
+        "| Country | " + " | ".join(f"{a}-{b}" for a, b in PERIODS) + " |",
+        "|---|" + "---|" * len(PERIODS),
+    ]
+    for c in W65:
+        jr = jratio("tloans", c)
+        cells = [str(screen(window(jr, list(range(a - 1, b + 1))))) for a, b in PERIODS]
+        L.append(f"| {c} | " + " | ".join(cells) + " |")
+    L += [
+        "",
+        "(b) Linearity sensitivity: share of tloans years in near-linear runs at looser "
+        "tolerances (all periods 1881-2017).",
+        "",
+        "| Country | tol 0.1% | tol 0.5% | tol 1% | tol 1% on the BIS overlap, ratio only: BIS "
+        "/ JST | tol 1%: stretches (all transforms) |",
+        "|---|---:|---:|---:|---|---|",
+    ]
+    for c in W65:
+        x = p["tloans"][c]
+        cells = []
+        for tl in (REL_TOL, 0.005, 0.01):
+            d = transforms(x, gdp[c], u["tloans"][c], tl)
+            cells.append(_pct(share_in(union(d), x, 1881, 2017)[0]))
+        d1 = union(transforms(x, gdp[c], u["tloans"][c], 0.01))
+        b4 = annual_q4(bq["P"].get(c, {}))
+        jr = jratio("tloans", c)
+        ov = sorted(y for y in b4 if y in jr)
+        bsh = share_in(transforms(b4, None, 0.0, 0.01)["level"], ov, ov[0], ov[-1])[0]
+        jsh = share_in(transforms(x, gdp[c], 0.0, 0.01)["ratio"], ov, ov[0], ov[-1])[0]
+        txt = ", ".join(f"{a}-{b}" if a != b else str(a) for a, b in runs(d1))
+        L.append(
+            f"| {c} | " + " | ".join(cells) + f" | {ov[0]}-{ov[-1]}: {_pct(bsh)} / {_pct(jsh)} | "
+            f"{txt or '-'} |"
+        )
+    bq_pm = {c: annual_mean(bq["P"].get(c, {})) for c in W65}
+    L += [
+        "",
+        "(c) Timing: JST tloans/gdp annual log change against BIS Q4 and BIS 4-quarter mean, "
+        "1985-2017 (does JST behave like a year-end or a year-average stock?).",
+        "",
+        "| Country | corr Q4 | corr 4q-mean | J(t),Q4(t+1) | J(t),Q4(t-1) | acf1 J | acf1 Q4 | "
+        "acf1 mean |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for c in W65:
+        jr = jratio("tloans", c)
+        g = agree(jr, annual_q4(bq["P"].get(c, {})), 1984, 2017)
+        m = agree(jr, bq_pm[c], 1984, 2017)
+        L.append(
+            f"| {c} | {_fmt(g.c_ch)} | {_fmt(m.c_ch)} | {_fmt(g.c_lead)} | {_fmt(g.c_lag)} | "
+            f"{_fmt(g.acf_j)} | {_fmt(g.acf_b)} | {_fmt(m.acf_b)} |"
+        )
     OUT.write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
