@@ -12,6 +12,7 @@ Output: research/results/gate-null-4-gates.md, research/results/gate-null-4-sim.
 
 from __future__ import annotations
 
+import functools
 import math
 import sys
 import zipfile
@@ -176,7 +177,7 @@ def run_cell(oc: Outcome, cell: SimCell, d0: int, d1: int, batch: int = 100) -> 
     pre = rows <= PRE_LAST
     shape_id = {"none": 0, "step": 1, "dip": 2}[cell.shape]
     rng = np.random.default_rng(
-        [cell.seed, int(round(cell.phi * 1000)), shape_id, int(round(-cell.delta * 10)), cell.sign + 1]
+        [cell.seed, round(cell.phi * 1000), shape_id, round(-cell.delta * 10), cell.sign + 1]
     )
     ysd = float(oc.y.std())
     keys = ["sq_shift", "sq_both", "A_shift", "A_both", "B_shift", "B_both", "C_shift", "C_both"]
@@ -308,10 +309,21 @@ def load_gates() -> list[Gate]:  # pragma: no cover - needs the cache
     mkt, daily = wide31._load_returns(root)
     gates: list[Gate] = []
 
-    def add(gid: str, name: str, sign: int, lag: int, spec: object, dose: dict[int, float],
-            full: dict[int, float], fam: str, seed: int, st: float, smed: float,
-            builder: Callable[..., dict[int, tuple[float, dict[str, float]]]] = wide28.build,
-            bargs: Sequence[object] = ()) -> None:
+    def add(
+        gid: str,
+        name: str,
+        sign: int,
+        lag: int,
+        spec: object,
+        dose: dict[int, float],
+        full: dict[int, float],
+        fam: str,
+        seed: int,
+        st: float,
+        smed: float,
+        builder: Callable[..., dict[int, tuple[float, dict[str, float]]]] = wide28.build,
+        bargs: Sequence[object] = (),
+    ) -> None:
         ms, y, z = _wide28_rows(builder, bargs or (mkt, daily), spec, dose)
         sur = gatenull2.surrogate_doses(full, fam, N_SURR, seed)
         gates.append(Gate(gid, name, sign, lag, ms, y, z, spec.lags, dose, sur, st, smed, fam))  # type: ignore[attr-defined]
@@ -319,12 +331,27 @@ def load_gates() -> list[Gate]:  # pragma: no cover - needs the cache
     # W44 revision-noise (wide27): b > 0, rows 1990-01 .. 2025-07, h 3, NW 3
     vs = wide27.parse_vintages(long_x.xlsx_rows(root / wide27.EMPLOY, "employ"))
     m27 = wide27.parse_factors(
-        zipfile.ZipFile(root / wide27.FACTORS).read(
-            zipfile.ZipFile(root / wide27.FACTORS).namelist()[0]).decode("latin-1"))
+        zipfile.ZipFile(root / wide27.FACTORS)
+        .read(zipfile.ZipFile(root / wide27.FACTORS).namelist()[0])
+        .decode("latin-1")
+    )
     d44 = wide27.dose_series(vs)
     f44 = {v: d44[v] for v in sorted(d44) if v <= wide27.ROW_LAST}
-    add("W44", "revision-noise", 1, 0, wide27.Spec(), d44, f44, "phase", wide27.SEED, 0.24, 0.53,
-        builder=wide27.build, bargs=(vs, m27))
+    add(
+        "W44",
+        "revision-noise",
+        1,
+        0,
+        wide27.Spec(),
+        d44,
+        f44,
+        "phase",
+        wide27.SEED,
+        0.24,
+        0.53,
+        builder=wide27.build,
+        bargs=(vs, m27),
+    )
     # W45 arms-fear (wide28): b > 0, rows 2008-08 .. 2023-09, h 3, NW 3
     import csv
 
@@ -366,24 +393,57 @@ def _w36() -> Gate:  # pragma: no cover - needs the cache
     allm = np.arange(months[0], months[-1] + 1)
     yy = np.array([y[int(m)] for m in allm])
     sur = ev.phase_surrogates(g)
-    return Gate("W36", "grid-load-premium", -1, 0, allm, yy, np.ones((len(allm), 1)), 3, g, sur,
-                -2.31, -0.44, "phase")
+    return Gate(
+        "W36",
+        "grid-load-premium",
+        -1,
+        0,
+        allm,
+        yy,
+        np.ones((len(allm), 1)),
+        3,
+        g,
+        sur,
+        -2.31,
+        -0.44,
+        "phase",
+    )
+
+
+def verdict_text(sign: int, tt: float, s1: np.ndarray, s2: np.ndarray, centre: bool = False) -> str:
+    """One verdict cell: t (centred for remedy A), ranks among shifted / surrogate t, and
+    pass or fail under shifted-only / both."""
+    a = np.array([tt])
+    sh = gate_pass(a, s1[None, :], None, sign, centre)[0]
+    bo = gate_pass(a, s1[None, :], s2[None, :], sign, centre)[0]
+    r1 = int(rank_pred(a, s1[None, :], sign)[0])
+    r2 = int(rank_pred(a, s2[None, :], sign)[0])
+    tc = tt - float(np.median(s1)) if centre else tt
+    return f"t {tc:+.2f}, ranks {r1}/{r2}: {'pass' if sh else 'fail'} / {'pass' if bo else 'fail'}"
 
 
 def gates_report() -> str:  # pragma: no cover - needs the cache
     gates = load_gates()
-    lines = ["# gate-null-4, Part 1: the real gates", "",
-             "Code: `research/lib/gatenull4.py gates` (one run). Rows by card month m; the",
-             "regime dummy is 1 for m >= 2009-01. Delta = (post-2008 mean - earlier mean) / SD of",
-             "the dose on the gate rows. Predicted sign: - for b < 0 (W36, W46, W48, W49).", "",
-             "| Gate | sign | rows | t (stored) | shifted median (stored) | surr. median | Delta_0 "
-             "| median Delta_k | corr(t_k, Delta_k) | slope t on Delta |",
-             "|---|:-:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = [
+        "# gate-null-4, Part 1: the real gates",
+        "",
+        "Code: `research/lib/gatenull4.py gates` (one run). Rows by card month m; the",
+        "regime dummy is 1 for m >= 2009-01. Delta = (post-2008 mean - earlier mean) / SD of",
+        "the dose on the gate rows. Predicted sign: - for b < 0 (W36, W46, W48, W49).",
+        "",
+        "| Gate | sign | rows | t (stored) | shifted median (stored) | surr. median | Delta_0 "
+        "| median Delta_k | corr(t_k, Delta_k) | slope t on Delta |",
+        "|---|:-:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
     pooled_t: list[float] = []
     pooled_d: list[float] = []
-    flips = ["", "## Verdicts under the remedies (descriptive)", "",
-             "| Gate | status quo (shift / both) | A centre | B regime dummy | C rows <= 2008-12 |",
-             "|---|---|---|---|---|"]
+    flips = [
+        "",
+        "## Verdicts under the remedies (descriptive)",
+        "",
+        "| Gate | status quo (shift / both) | A centre | B regime dummy | C rows <= 2008-12 |",
+        "|---|---|---|---|---|",
+    ]
     per_k = ["", "## Shifted t and Delta_k by k", ""]
     for g in gates:
         card = g.months - g.lag
@@ -406,32 +466,34 @@ def gates_report() -> str:  # pragma: no cover - needs the cache
             f"| {g.gid} `{g.name}` | {'+' if g.sign > 0 else '-'} | {len(g.months)} | "
             f"{t:+.2f} ({g.stored_t:+.2f}) | {np.median(ts):+.2f} ({g.stored_med:+.2f}) | "
             f"{np.median(tu):+.2f} | {d0:+.2f} | {np.nanmedian(dka):+.2f} | {corr:+.2f} | "
-            f"{slope:+.2f} |")
-        per_k.append(f"{g.gid}: " + ", ".join(
-            f"{k}: {a:+.2f}/{d:+.2f}" for k, a, d in zip(SHIFTS, ts, dka, strict=True)))
+            f"{slope:+.2f} |"
+        )
+        per_k.append(
+            f"{g.gid}: "
+            + ", ".join(f"{k}: {a:+.2f}/{d:+.2f}" for k, a, d in zip(SHIFTS, ts, dka, strict=True))
+        )
 
-        def verdict(tt: float, s1: np.ndarray, s2: np.ndarray, centre: bool = False) -> str:
-            a = np.array([tt])
-            sh = gate_pass(a, s1[None, :], None, g.sign, centre)[0]
-            bo = gate_pass(a, s1[None, :], s2[None, :], g.sign, centre)[0]
-            r1 = int(rank_pred(a, s1[None, :], g.sign)[0])
-            r2 = int(rank_pred(a, s2[None, :], g.sign)[0])
-            tc = tt - float(np.median(s1)) if centre else tt
-            return (f"t {tc:+.2f}, ranks {r1}/{r2}: {'pass' if sh else 'fail'} / "
-                    f"{'pass' if bo else 'fail'}")
+        verdict = functools.partial(verdict_text, g.sign)
 
         zb = np.column_stack([g.z, (card >= CUT).astype(float)])
         pre = card <= PRE_LAST
         vb = verdict(*gate_ts(g, z=zb)[1:]) if 0 < (card >= CUT).sum() < len(card) - 10 else "n/a"
         vc = verdict(*gate_ts(g, mask=pre)[1:]) if pre.sum() >= 60 else "n/a (< 60 rows)"
-        flips.append(f"| {g.gid} | {verdict(t, ts, tu)} | {verdict(t, ts, tu, True)} | {vb} | "
-                     f"{vc} |")
+        flips.append(
+            f"| {g.gid} | {verdict(t, ts, tu)} | {verdict(t, ts, tu, True)} | {vb} | {vc} |"
+        )
     pt, pd = np.array(pooled_t), np.array(pooled_d)
-    lines += ["", f"Pooled over gates and k ({len(pt)} placebo t): corr(t_k, Delta_k) "
-              f"{np.corrcoef(pt, pd)[0, 1]:+.2f}, slope {np.polyfit(pd, pt, 1)[0]:+.2f} t per "
-              "SD of regime shift."]
-    lines += ["", "Verdict cells: t (centred for A), rank of the true t among the 40 shifted /",
-              "40 surrogate t on the predicted side, then pass or fail for shifted-only / both."]
+    lines += [
+        "",
+        f"Pooled over gates and k ({len(pt)} placebo t): corr(t_k, Delta_k) "
+        f"{np.corrcoef(pt, pd)[0, 1]:+.2f}, slope {np.polyfit(pd, pt, 1)[0]:+.2f} t per "
+        "SD of regime shift.",
+    ]
+    lines += [
+        "",
+        "Verdict cells: t (centred for A), rank of the true t among the 40 shifted /",
+        "40 surrogate t on the predicted side, then pass or fail for shifted-only / both.",
+    ]
     return "\n".join(lines + flips + per_k) + "\n"
 
 
@@ -453,25 +515,38 @@ def real_outcome(h: int = 12) -> Outcome:  # pragma: no cover - needs the cache
     return Outcome(ms, y, z, h)
 
 
-SIZE_CELLS = [(phi, shape, delta) for phi in (0.95, 0.98, 0.99)
-              for shape, delta in (("none", 0.0), ("step", -0.5), ("step", -1.0), ("dip", -1.0))]
+SIZE_CELLS = [
+    (phi, shape, delta)
+    for phi in (0.95, 0.98, 0.99)
+    for shape, delta in (("none", 0.0), ("step", -0.5), ("step", -1.0), ("dip", -1.0))
+]
 
 
 def sim_report(sims: int = 2000) -> str:  # pragma: no cover - needs the cache
     oc = real_outcome(12)
     d0, d1 = mi(1966, 1), mi(2025, 10)
-    lines = ["# gate-null-4, Parts 2-3: simulation against the real US market", "",
-             f"Outcome: French Mkt-RF summed over m+2..m+13, controls c12 c1 rv, NW 12, rows "
-             f"{ym(int(oc.months[0]))} .. {ym(int(oc.months[-1]))} ({len(oc.months)}). Dose: "
-             f"AR(1) over {ym(d0)} .. {ym(d1)}, unit SD, plus a break. {sims} simulations per "
-             "cell. Rates in %. 'neg' = a b < 0 prediction, 'pos' = b > 0.", "",
-             "## Size: shifted-null centre and false passes", "",
-             "| phi | break | med shifted: mean (5/95%) | P(med <= -0.80) | med surr | "
-             "rank-only neg / pos | shift-only neg / pos | both neg / pos |",
-             "|---:|---|---|---:|---:|---|---|---|"]
-    rem = ["", "## Remedies under the null (false passes, %, neg / pos)", "",
-           "| phi | break | status quo both | A centre both | B dummy both | C pre-2009 both | "
-           "A shift | B shift | C shift |", "|---:|---|---|---|---|---|---|---|---|"]
+    lines = [
+        "# gate-null-4, Parts 2-3: simulation against the real US market",
+        "",
+        f"Outcome: French Mkt-RF summed over m+2..m+13, controls c12 c1 rv, NW 12, rows "
+        f"{ym(int(oc.months[0]))} .. {ym(int(oc.months[-1]))} ({len(oc.months)}). Dose: "
+        f"AR(1) over {ym(d0)} .. {ym(d1)}, unit SD, plus a break. {sims} simulations per "
+        "cell. Rates in %. 'neg' = a b < 0 prediction, 'pos' = b > 0.",
+        "",
+        "## Size: shifted-null centre and false passes",
+        "",
+        "| phi | break | med shifted: mean (5/95%) | P(med <= -0.80) | med surr | "
+        "rank-only neg / pos | shift-only neg / pos | both neg / pos |",
+        "|---:|---|---|---:|---:|---|---|---|",
+    ]
+    rem = [
+        "",
+        "## Remedies under the null (false passes, %, neg / pos)",
+        "",
+        "| phi | break | status quo both | A centre both | B dummy both | C pre-2009 both | "
+        "A shift | B shift | C shift |",
+        "|---:|---|---|---|---|---|---|---|---|",
+    ]
     for phi, shape, delta in SIZE_CELLS:
         o = run_cell(oc, SimCell(phi, shape, delta, sims=sims, seed=4), d0, d1)
         br = "none" if shape == "none" else f"{shape} {delta:+.1f}"
@@ -482,34 +557,61 @@ def sim_report(sims: int = 2000) -> str:  # pragma: no cover - needs the cache
         lines.append(
             f"| {phi} | {br} | {o['med_mean']:+.2f} ({o['med_q05']:+.2f} / {o['med_q95']:+.2f}) "
             f"| {100 * o['med_le_m080']:.1f} | {o['med_surr_mean']:+.2f} | "
-            f"{o['rank_neg']:.1f} / {o['rank_pos']:.1f} | {pr('sq_shift')} | {pr('sq_both')} |")
-        rem.append(f"| {phi} | {br} | {pr('sq_both')} | {pr('A_both')} | {pr('B_both')} | "
-                   f"{pr('C_both')} | {pr('A_shift')} | {pr('B_shift')} | {pr('C_shift')} |")
-    pw = ["", "## Power (effect planted: dose explains 5% of the outcome's variance)", "",
-          "| phi | break | planted sign | status quo both | A both | B both | C both | "
-          "status quo shift | A shift | B shift | C shift |",
-          "|---:|---|:-:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+            f"{o['rank_neg']:.1f} / {o['rank_pos']:.1f} | {pr('sq_shift')} | {pr('sq_both')} |"
+        )
+        rem.append(
+            f"| {phi} | {br} | {pr('sq_both')} | {pr('A_both')} | {pr('B_both')} | "
+            f"{pr('C_both')} | {pr('A_shift')} | {pr('B_shift')} | {pr('C_shift')} |"
+        )
+    pw = [
+        "",
+        "## Power (effect planted: dose explains 5% of the outcome's variance)",
+        "",
+        "| phi | break | planted sign | status quo both | A both | B both | C both | "
+        "status quo shift | A shift | B shift | C shift |",
+        "|---:|---|:-:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
     for phi in (0.95, 0.98, 0.99):
         for shape, delta in (("none", 0.0), ("step", -1.0)):
             for sg in (-1, 1):
-                o = run_cell(oc, SimCell(phi, shape, delta, r2=0.05, sign=sg, sims=sims // 2,
-                                         seed=5), d0, d1)
+                o = run_cell(
+                    oc, SimCell(phi, shape, delta, r2=0.05, sign=sg, sims=sims // 2, seed=5), d0, d1
+                )
                 lab = "neg" if sg < 0 else "pos"
                 br = "none" if shape == "none" else f"{shape} {delta:+.1f}"
-                pw.append(f"| {phi} | {br} | {'-' if sg < 0 else '+'} | "
-                          + " | ".join(f"{o[k + '_' + lab]:.1f}" for k in (
-                              "sq_both", "A_both", "B_both", "C_both", "sq_shift", "A_shift",
-                              "B_shift", "C_shift")) + " |")
+                pw.append(
+                    f"| {phi} | {br} | {'-' if sg < 0 else '+'} | "
+                    + " | ".join(
+                        f"{o[k + '_' + lab]:.1f}"
+                        for k in (
+                            "sq_both",
+                            "A_both",
+                            "B_both",
+                            "C_both",
+                            "sq_shift",
+                            "A_shift",
+                            "B_shift",
+                            "C_shift",
+                        )
+                    )
+                    + " |"
+                )
     oc3 = real_outcome(3)
-    sh = ["", "## Shown: the 3-month outcome (m+2..m+4, NW 3), phi 0.98", "",
-          "| break | med shifted | shift-only neg / pos | both neg / pos | B both neg / pos |",
-          "|---|---:|---|---|---|"]
+    sh = [
+        "",
+        "## Shown: the 3-month outcome (m+2..m+4, NW 3), phi 0.98",
+        "",
+        "| break | med shifted | shift-only neg / pos | both neg / pos | B both neg / pos |",
+        "|---|---:|---|---|---|",
+    ]
     for shape, delta in (("none", 0.0), ("step", -1.0), ("dip", -1.0)):
         o = run_cell(oc3, SimCell(0.98, shape, delta, sims=sims, seed=6), d0, d1)
         br = "none" if shape == "none" else f"{shape} {delta:+.1f}"
-        sh.append(f"| {br} | {o['med_mean']:+.2f} | {o['sq_shift_neg']:.1f} / "
-                  f"{o['sq_shift_pos']:.1f} | {o['sq_both_neg']:.1f} / {o['sq_both_pos']:.1f} | "
-                  f"{o['B_both_neg']:.1f} / {o['B_both_pos']:.1f} |")
+        sh.append(
+            f"| {br} | {o['med_mean']:+.2f} | {o['sq_shift_neg']:.1f} / "
+            f"{o['sq_shift_pos']:.1f} | {o['sq_both_neg']:.1f} / {o['sq_both_pos']:.1f} | "
+            f"{o['B_both_neg']:.1f} / {o['B_both_pos']:.1f} |"
+        )
     return "\n".join(lines + rem + pw + sh) + "\n"
 
 

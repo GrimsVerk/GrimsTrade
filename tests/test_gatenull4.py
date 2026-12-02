@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-
-import gatenull4 as g4  # noqa: E402
-from gatepower import dk_fit  # noqa: E402
+LIB = Path(__file__).resolve().parents[1] / "research" / "lib"
+sys.path.insert(0, str(LIB))
+g4: Any = importlib.import_module("gatenull4")
+dk_fit: Any = importlib.import_module("gatepower").dk_fit
 
 
 def test_nw_t_cols_matches_dk_fit() -> None:
@@ -85,3 +87,10 @@ def test_run_cell_is_deterministic_and_reports_rates() -> None:
     assert a == b
     assert 0.0 <= a["sq_both_neg"] <= 100.0
     assert a["sq_both_neg"] <= a["sq_shift_neg"]
+
+
+def test_verdict_text() -> None:
+    s1 = np.array([0.0, -1.0, -0.5, 1.0])
+    s2 = np.array([0.0, 0.0, 0.0, 0.0])
+    assert g4.verdict_text(-1, -2.5, s1, s2) == "t -2.50, ranks 1/1: pass / pass"
+    assert g4.verdict_text(-1, -2.5, s1, s2, True).startswith("t -2.25, ranks 1/1: pass")
