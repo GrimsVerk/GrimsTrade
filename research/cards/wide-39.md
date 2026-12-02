@@ -1,6 +1,6 @@
 # wide-39 card: inflation uncertainty across countries as a relative term-premium dose (gate W66)
 
-Lane `wide-39` (WIDER), written 2026-12-02 (about 21:55 UTC), **before any uncertainty dose was
+Lane `wide-39` (WIDER), written 2026-12-02 (about 21:45 UTC, header time corrected to the commit clock, no rule text changed), **before any uncertainty dose was
 computed and before any bond return was read for this rule** (card pushed first). Follow-up 1 of
 infl-memory-xc-1 (#281, W63): Wright's (2011) own dose is inflation *uncertainty*, not
 persistence. Same 7-country panel, same CPI, same bond outcome, same controls and nulls as W63;
