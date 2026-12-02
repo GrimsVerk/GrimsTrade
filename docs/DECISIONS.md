@@ -2,6 +2,42 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-02 (run lead 2's call, written down by lane `conventions-1`; adopted without owner review
+  because nobody was available, the owner may reverse it): **a k convention for own-vol books, the
+  default for cards committed after this entry is merged (2026-12-02, about 18:00 UTC); cards
+  committed earlier, including calm-drag-2's (#269), are old records**, as kfair-1 proposed
+  (`research/kfair-1.md`, PR #267). (1) Headline numbers of an own-vol style book use **rule X**: k
+  re-solved at the first step of each calendar month from the book's own earlier sigmas only, one
+  year of warm-up at the target share (`research/lib/kfair1.py`, `expanding_k_x`; works on day grids
+  and session data). A rule-C k (one k solved over the whole scored window) is never quoted as
+  achievable. (2) **Never mix k rules inside a compared pair**: both books get the same rule and
+  target, and a rule-C book is never compared with a book that is tradable as it stands
+  (`own_vol_70`, ACI): the other side uses rule X. (3) **A crash, drawdown or breach condition
+  carries an exposure statement on the card**: judged per unit of mean share, or with a labelled
+  rule-C run as a secondary check for that condition only. (4) **A count condition (K4-style)
+  carries a margin or reports the count under both k rules.** Why: rule C flatters a book's own
+  Sharpe by +0.03 to +0.06 on the six (about 2 SE) and a mixed-rule difference by 0.035-0.047,
+  always toward the rule-C side; same-rule differences move by at most 0.026; rule X lets the
+  realised share drift (0.62-0.80 at targets 0.66-0.70), which moves crash conditions; one count
+  verdict (fastcap-stocks-1 K4, 8 vs 9 of 23) turned on the k rule alone. No old record is
+  re-scored: past verdicts stand as written, with kfair-1's table as their note.
+
+- 2026-12-02 (run lead 2's call, written down by lane `conventions-1`; adopted without owner review
+  because nobody was available, the owner may reverse it): **a descriptive diagnostic beside every
+  new 21-market panel gate** (gates whose cards are committed after this entry is merged, 2026-12-02
+  about 18:00 UTC; cards committed earlier are old records), as panel-episodes-1 suggested
+  (`research/panel-episodes-1.md`, PR #262). A gate with an earlier-dose ("shifted") null on
+  `hhcredit1`'s design shows, next to its verdict, (1) the within-market rho_k for each shift k
+  beside t_k and (2) a "drop Japan 1990-98" cell (true t and shifted median with JP's outcome years
+  1990-1998 left out): `research/lib/panelnull.py`, `diagnostic_block`, returns both. Any future
+  "without 2008-2010" cell also shows the random pseudo-episode benchmark
+  (`panelnull.pseudo_episodes`, Lane queue 14(f)). **Descriptive only: it never changes a verdict**;
+  the gate's verdict rules are unchanged, and the diagnostic is not a kill or a pass condition. New
+  gates only; W53-W56 are not re-run. Why: one episode (Japan's 1990s bust) carried a third to a
+  half of the shifted nulls' lean in W53-W55, and the within-market rho_k is the version that
+  matches the market-dummy regression, so a reader can see at once whether a lean or a true t rests
+  on one bust.
+
 - 2026-12-02 (run lead's call, the owner may reverse; applied first by lane `patent-gate-1`,
   W50 `patent-surge`): **a fixed, conservative release lag may stand in for missing as-known
   vintages, for annual count series that are not revised in substance.** For FRED release 486
