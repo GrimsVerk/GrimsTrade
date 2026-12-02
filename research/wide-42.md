@@ -9,7 +9,7 @@ Card [`cards/wide-42.md`](cards/wide-42.md) pushed before any value of the dose 
 (9c0abd6); code `research/lib/wide42.py` and ten offline tests `tests/test_wide42.py` pushed
 before the first run (0e0169d).
 
-## Step 1. Dry run (2026-12-02 22:52 UTC; counts, screen, acf, echoes, regime lines; no b or t)
+## Step 1. Dry run (2026-12-02 22:35 UTC; counts, screen, acf, echoes, regime lines; no b or t)
 
 - 46 gate rows: dose years 1880-1909 (30) and 1919-1934 (16). 9-16 countries with a flag per
   gate year. Bridged years used: 0.
