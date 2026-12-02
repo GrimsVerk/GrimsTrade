@@ -195,15 +195,15 @@ def main() -> None:  # pragma: no cover - needs the cache
     mism = abs(dv[-1] - dv[0]) / sd
     a1 = w36.acf1(dose, full)
 
-    keep = {
+    drop = {
         iso: frozenset(
             y for y in jst["eq_tr"][iso]
             if jg.dropped(iso, y, jg.hyper_years(jst["cpi"].get(iso, {})))
         )
         for iso in jst["eq_tr"]
     }  # fmt: skip
-    world = w36.world_mean(jst["eq_tr"], jst["bond_tr"], keep)
-    eqx = w36.world_mean(jst["eq_tr"], jst["bill_rate"], keep)
+    world = w36.world_mean(jst["eq_tr"], jst["bond_tr"], drop)
+    eqx = w36.world_mean(jst["eq_tr"], jst["bill_rate"], drop)
     gs = {c: w36.growth(jst["rgdpmad"][c]) for c in COUNTRIES}
     gbar = {y: float(np.mean([gs[c][y] for c in COUNTRIES]))
             for y in gs["USA"] if all(y in gs[c] for c in COUNTRIES)}  # fmt: skip
@@ -216,7 +216,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     )  # fmt: skip
     both = {s: sum(1 for iso in jst["eq_tr"]
                    if s in jst["eq_tr"][iso] and s in jst["bond_tr"].get(iso, {})
-                   and s not in keep[iso]) for s in range(1912, 2020)}  # fmt: skip
+                   and s not in drop[iso]) for s in range(1912, 2020)}  # fmt: skip
     gate_out = range(GATE[0] + HORIZON, GATE[1] + HORIZON + 1)
     rep_out = [s for s in range(REP[0] + HORIZON, REP[1] + HORIZON + 1) if s in world]
 

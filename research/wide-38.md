@@ -30,7 +30,7 @@ fails F1 by wide-36's precedent and is shown only.
 
 ## Step 2. Card, code, data
 
-Card [`cards/wide-38.md`](cards/wide-38.md) pushed before any value was read (513acd5, 20:30
+Card [`cards/wide-38.md`](cards/wide-38.md) pushed before any value was read (513acd5, 20:22
 UTC); code `research/lib/wide38.py` (reuses `wide36.py`'s phase, order parameter, outcome and fit
 functions unchanged) and five offline tests `tests/test_wide38.py` pushed before the first run
 (31a6d17). Before the card only presence counts of the JST columns were printed; they fixed the
@@ -44,7 +44,12 @@ country sets. One dry run (counts, screen, acf, regime line), then one real run.
   gdp); d = L(t) - L(t-5) (passes 8-20-year periods, zero at 5 years); x = d minus its mean over
   the past ten years; phase theta = atan2(-v / sv, x / sx) with v = x(t) - x(t-1) and SDs over
   t-14..t (`wide36.phase`, causal); D(t) = |mean of exp(i theta)| over the 12. Credit and GDP of
-  year t are used from mid t+1, so the outcome is year **t+2**.
+  year t are used from mid t+1, so the outcome is year **t+2**. Bridged years (AUS 1946-47, DEU
+  1921-23 and 1941-45, JPN 1945, NOR 1940-45) are interpolated towards the next observed year (at
+  latest 1948). They enter D only for dose years 1952-1977 and were all known by mid-1949, so the
+  gate and every placebo row are as-known. R65 (not run) would have used DEU's 1924 value in dose
+  years 1921-1923 (look-ahead). The card's gap list missed JPN 1945 (GDP; noted here, card
+  unchanged).
 - **Outcome:** equal-weight mean over the 16 JST markets of ln(1 + eq_tr) - ln(1 + bond_tr)
   (local equity minus local government bonds), jst-gates-1's drop list, at least 8 markets.
 - **Controls:** last year's outcome, world real GDP growth of t, the world credit-cycle level
@@ -95,9 +100,14 @@ countries with a JST systemic crisis starting in t+1..t+3 is **+0.03**; for the 
 Re it is +0.30.
 
 **Reading (no rule).** Nothing to keep. The sign is the predicted one, but the t of +1.13 sits at
-rank 5 and 7 of 41, where an earlier-dose calendar (k 16, t +2.67) and seven IAAFT draws go past
-it; without controls b is exactly zero, so what t there is comes from the controls; the halves
-are both near zero (-0.07, +0.24); the 8 countries without bridged war gaps give t +0.11; the
+rank 5 and 7 of 41, where four earlier-dose calendars (highest k 16, t +2.67) and six IAAFT
+draws go past it; without controls b is exactly zero, so what t there is comes from the
+controls, and the review's post hoc split says which one: the dividend-yield control alone gives
+t +0.95, all controls except it t -0.01, and corr(D, dp) is -0.36, so the t comes from the
+dividend-yield control. The halves are both near zero (-0.07, +0.24); the 8 countries without
+credit gaps give t +0.11 (a different country set, not a look-ahead test: the gate itself is
+as-known), and the 40 rows with no bridged input (dose years 1978-2017) give t +0.10 (post hoc,
+review); the
 look-ahead band-pass phase, which a real-time reader could not have, is not better (t +0.51).
 House-price synchronisation leans the other way (t -1.55). The channel check is the clearest
 result: phase-agnostic alignment of credit cycles does not foretell clusters of banking crises
@@ -107,11 +117,10 @@ cell (t -1.66, the crash sign) is the F1-failing forecast this card did not gate
 synchronisation of national cycles (output or credit, phase-agnostic) as a world premium is
 closed at the power 66-69 annual rows give.
 
-**Count after this run** (W65 is a new mechanism: financial-cycle synchronisation as a correlated
-crisis-risk premium; a lead who counts it under W62's mechanism may do so): on `main` after W63 (#281),
-**126 mechanisms, 29 tested by a strategy, none passed; 62 gates, four kill-only passes (W32,
-W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.00079.** Open PR
-#282 (W64) adds its own row when merged; the merging lead reconciles the totals.
+**Count after this run** (lead's call: W65 is counted under W62's mechanism, a second dose of
+synchronisation as a world premium, as W63 under W60): on `main` after W64 (#282), **126
+mechanisms, 29 tested by a strategy, none passed; 63 gates, four kill-only passes (W32, W36, W45,
+W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.**
 
 Do not redo: synchronisation (order parameter, phase-agnostic) of JST credit-to-GDP or real
 house-price cycles as a world equity-over-bond or equity-over-bill premium dose at one- or
