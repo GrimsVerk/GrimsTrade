@@ -146,8 +146,8 @@ CI-scope mypy clean), #239 gate-null-3 (descriptive: #207's proposed surrogate r
 would have blocked 1 of the 3 replication-killed passes, W36, single seed; W32 and W45 pass it) and
 #240 wide-30 (W47 `payout-ratio` fails, t +0.80, rank 18/41; 114/29/45; Q2 `card-credit` parked,
 FRED not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #240
-(summary-13, #243, covers #238-#240). No PR open, no lane running. Next lead: a short summary-13 for
-#238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-4, 7 (b)-(c) and 8.
+(summary-13, #243, covers #238-#240). No PR open, no lane running. Next lead: a short
+summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-4, 7 (b)-(c) and 8.
 
 **For the owner (decisions, not acted on):**
 - Yale ICF data (London Investor's Monthly Manual 1869-1929, NYSE 1815-1925, St Petersburg):

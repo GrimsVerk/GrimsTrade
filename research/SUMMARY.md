@@ -175,10 +175,11 @@ and run this repo; open pull requests are listed under "Still open".
   `payout-ratio` (#240); all but W36 and W45 failed at the gate. W42 is unused. Every gate is
   listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it gets a gate
   or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and #197
-  counts as part of the century style book's mechanism. Family bar for the next strategy test: p < 0.10 / 114 = 0.00088 (these counts
-  checked against `gate-null.md` on main, after W47). New candidates must pass two filters
-  first: not announced, not driven by price (#109). Two literature surveys listed 11 more each
-  (#177, #201); survey-8's only two testable ones became W38 and W39.
+  counts as part of the century style book's mechanism. Family bar for the next strategy test:
+  p < 0.10 / 114 = 0.00088 (these counts checked against `gate-null.md` on main, after W47).
+  New candidates must pass two filters first: not announced, not driven by price (#109). Two
+  literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones became
+  W38 and W39.
 
 ## Tonight's verdicts (night 6)
 
