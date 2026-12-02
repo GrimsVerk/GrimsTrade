@@ -476,9 +476,22 @@ w66-capital-1 (W66's capital part by episode and source).
    artefact' by 0.01, 10% V2 'partly', 19% V3); no variant reaches the 'artefact' line (share
    below half); open: a bank-only Irish corporate dose (W54's swings look mostly numerator, post
    hoc). Open:
-   (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
-   (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
+   (i2) DONE, see (j); suggestion, not adopted: show a band leave-one-market-out table and the
    random 3-market drop share beside panel gates' shifted families.
+   (j) DONE (panel-tdrop-1, do not redo): exhaustive 1/2/3-market drops of the *true* t and the
+   FWL market split of the true b on W38, W39, W41, W41n, W50, W53-W57, W59, W63, W64 and R53 (all
+   reproduced; halving = s x t_drop <= |t_true| / 2; drops remove outcome rows only). W53's
+   in-sample true t is not halved by any of 1,561 drops (largest |t|; no null); this neither
+   explains nor softens its kill: W53 stays dead by R53. W56 and W57 are not halved by any
+   1/2-drop (triples 3.1% / 0.5%). Every other gate "rests on <= 2 markets": only W54 is halved
+   by one market (IE alone -0.52; FWL 67%); in W38 and W55 one market is in all or most halving
+   pairs (SWE 8/8, NZ 6/7; SWE alone -0.97 vs line -0.94, NZ alone -0.85 vs -0.685); W41 needs
+   JPN + NZL together; W41n FRA is in 3 of 4 pairs (SWE has the larger FWL share, 34% vs 29%);
+   weak t's (|t| < 1) are halved by single drops (5 of 6). The true slopes rest much less than
+   the placebo bands on the bands' carriers (except W54's Ireland). W66 (merged later) was run
+   post hoc: Germany is in all 3 halving pairs. No null for the halving shares. Open: (j1)
+   DEEPER, a null for "rests on <= 2 markets" (being built by lane lomo-null-1); (j2) WIDER, the
+   same table with a fixed-seed triple sample on the daily event panels W40 and W18.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
