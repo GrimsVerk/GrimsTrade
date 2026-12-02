@@ -370,3 +370,8 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   (`panelnull.diagnostic_block`), and the pseudo-episode benchmark (`panelnull.pseudo_episodes`)
   beside any "without 2008-2010" cell. Descriptive only: never a kill or pass condition, never
   changes a verdict.
+- **Single-series gates (gate-null-6, #272; DECISIONS.md 2026-12-02):** the dry run prints
+  `gatenull6.dry_run_line` (the dose's and outcome's post-2008 mean shift; FLAG when the
+  predicted sign is the side those shifts favour) and the record shows it beside the verdict.
+  Descriptive only: never a kill or pass condition, never changes a verdict. Cards committed
+  after #272 merges.

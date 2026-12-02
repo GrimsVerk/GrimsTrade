@@ -340,19 +340,22 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    CPI); (c) `ry10-trend` alone, low prior.
 13. Methods and data quality: (a) partly done by #262 for panel gates
    (`research/lib/panelnull.py`: pooled and within-market rho_k, episode drops, a pseudo-episode
-   benchmark; whether every panel gate shows them is open decision 1 above). Still open for
-   single-series gates: a placebo family that keeps the outcome's regime alignment (#248) and
-   its cheap diagnostic (print the dose's post-2008 shift in every gate's dry run; flag a gate
-   whose predicted sign agrees with it); (b) a smoothing gate for new cards: run
+   benchmark; whether every panel gate shows them is open decision 1 above). Single-series
+   gates: the cheap diagnostic is done and **adopted** (#272, gate-null-6: `gatenull6.regime_flag`
+   / `dry_run_line`; every new single-series gate prints it in its dry run and shows it on the
+   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); still open: a placebo family that
+   keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
+   is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;
    private credit to GDP and house-price overvaluation are closed on this panel). Open:
    (a) WIDER: a real disposable-income growth dose from the Dallas Fed IHPD PDI sheets (same
    as-known rule; check earlier income gates first);
-   (b) DEEPER, descriptive: does the 21-market relative-return panel have its own ~10-year cycle
-   that any slow boom-bust dose lines up with (W53, W55, W56 all have shifted placebos 8-12 years
-   earlier at or past the true t, with rho_k near 0);
+   (b) DONE (#277 panel-cycle-1): no 6-10-year cycle beyond small-sample bias (the card's DK
+   Wald fired, p 0.011, but a year-permutation null rejects in 27% and puts it at the 13th
+   percentile; only years 3-5 may go beyond the null), and L6/L9 controls explain none of
+   W53-W56/W59's leans (0 of 5; they deepen);
    (c) DEEPER: where W54's leaning band (k 25-37, untouched by the five episodes) comes from:
    leave-one-market-out on the shifted band, card first;
    (d) "credit boom 6-9 years earlier" as its own card, tested on JST 1880-1977 with the
@@ -362,6 +365,11 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
    (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
    for new gates: `research/protocol.md`, last section).
+   (g) open method question (panel-cycle-1, #277): on the 21-market panel with market dummies a
+   DK t on a slow regressor can be oversized (two slow past-return blocks: 27-43% rejections at
+   p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
+   guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
+   own t is oversized is unmeasured (a gate-null follow-up).
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
@@ -381,3 +389,6 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    balance-sheet strain meter, after scoring; (c) DEEPER, method: W58's earlier-dose null
    leaned toward the predicted sign on a weekly dose with acf 0.68 (five of k 95-105 past -2):
    how often does that happen for crisis-dominated weekly doses below the 0.8 "both" threshold.
+   **Answered by #272 (gate-null-6)**: the lean is ordinary (14.9% of nulls for W58's dose with
+   random timing, 8.8-12.7% for spike doses), the current rule keeps its size (2.9-4.3%), no
+   threshold change; W58's lean and wrong-sign t are reproduced by its 2008 spike (cell P).
