@@ -575,3 +575,11 @@ Count after this run: 118 mechanisms, 29 tested by a strategy, 51 gates (W53 and
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | hh-credit | Household finance / credit cycles (Mian, Sufi and Verner 2017: a three-year rise in household debt to GDP predicts lower growth and returns) | dead (gate W53 passed kill-only, killed by R53, hh-credit-1) | [card](cards/hh-credit-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year change of BIS household credit/GDP (FRED/ALFRED, as-known from 2016Q2), demeaned by quarter, DK: t -2.71, ranks 1/41 and 1/41; without 2008-2010 t -1.61; as-known rows 2016-2024 t +3.16; R53 (JST 1880-1977) t +0.73, rank 31. Do not redo. |
+
+## corp-credit-1: corporate credit across countries (`corp-credit-1.md`, card `cards/corp-credit-1.md`)
+
+Count after this run: 119 mechanisms, 29 tested by a strategy, 52 gates (W54 new; R54 not run), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 119 = 0.00084.
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| corp-credit | Corporate finance / credit cycles (Greenwood and Hanson 2013; Baron and Xiong 2017: credit booms mark low expected returns) | dead (gate W54, corp-credit-1) | [card](cards/corp-credit-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year change of BIS credit to non-financial corporations/GDP (FRED/ALFRED `Q<ISO2>NAM770A`, as-known from 2016Q2), demeaned by quarter, DK: b -0.048% per pp, t -1.20, rank 21/41 shifted (null median -1.21) and 7/41 IAAFT; with W53's household dose as a control t +0.10. R54 (JST `tbus`) not run. Covers the business side of survey-8's parked `credit-boom-leverage`. Do not redo. |
