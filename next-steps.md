@@ -277,8 +277,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    control); its shifted null sat even further off-centre (median -1.21, trough -3.51 at 6-9
    years earlier); gate-null-5 found the same structure, size kept.
 11. From the 2026-12-02 risk-sizing lanes (#251, #253, #256; each needs its own card):
-   (a) own-vol reset frequency (daily or weekly against monthly), on independent data (a
-   fastcap-1 side note gave +0.047, SE 0.022, on the six, not confirmed on the US; low prior);
+   (a) ~~own-vol reset frequency~~ done, vol-reset-1 (#263): daily or weekly against monthly
+   sigma52 own-vol, all else equal: not confirmed (US 1930-1993 +0.005, SE 0.013; pooled-41
+   -0.003, SE 0.003; six -0.011); the +0.047 side note was the in-sample constant k, not the
+   frequency. Do not redo;
    (b) the fast cap (with or without the re-share timetable) on stock and bond sleeves only,
    coins kept slow, on pooled-1's 41 markets (it held on the plain US from 1994 and dragged in
    coin years); (c) a loss-gated re-share
