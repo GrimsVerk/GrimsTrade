@@ -661,9 +661,13 @@ def flags_report() -> str:  # pragma: no cover - needs the cache
     for r in rows:
         f = regime_flag(r.dates, r.dose, r.y, r.sign)
         flag = "n/a" if f.flag is None else ("**FLAG**" if f.flag else "-")
+        nums = (
+            "- | - | - | -"
+            if f.flag is None
+            else f"{f.delta_x:+.2f} | {f.delta_y:+.2f} | {f.r_break:+.3f} | {sg[f.favoured]}"
+        )
         lines.append(
-            f"| {r.gid} `{r.name}` | {f.n_pre} / {f.n_post} | {r.rebuilt_t:+.2f} | "
-            f"{f.delta_x:+.2f} | {f.delta_y:+.2f} | {f.r_break:+.3f} | {sg[f.favoured]} | "
+            f"| {r.gid} `{r.name}` | {f.n_pre} / {f.n_post} | {r.rebuilt_t:+.2f} | {nums} | "
             f"{sg[r.sign]} | {flag} | {STORED.get(r.gid, '')} |"
         )
         dry.append(f"- {dry_run_line(r.gid, f, r.sign)}")
