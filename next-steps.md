@@ -219,10 +219,59 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    count conditions); old records not re-scored. Where: `docs/DECISIONS.md`,
    `research/protocol.md` (last section) (lane conventions-1).
 3. Owner: the Yale ICF ruling (Lane queue item 1).
-4. Lead: the daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) has started 3.5-12.5 h
-   late; the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed, and none
-   had started by 17:05 UTC on 2026-12-02 (the 2026-12-01 slot about 19 h late). Whether to
-   start a manual run (`workflow_dispatch` exists; this run's lead did not).
+4. Handled by the Chief of Staff (not this run's lead): the daily run (`.github/workflows/daily.yml`,
+   cron 22:30 UTC) had started 3.5-12.5 h late and the 2026-12-01 slot had not started by 17:05
+   UTC on 2026-12-02; it started at 17:41 UTC (scheduled) and passed.
+
+## Run lead 2 2026-12-02 (evening; handoff)
+
+Merged after summary-15 (#270, 17:36 UTC), each after a fresh review; summary-16 (#290) folds them
+into `research/SUMMARY.md`, "Verdicts of 2026-12-02 (evening)", and regenerates BAR: 5,281 tries,
+N 1,178, N_eff 534, z 4.72. Counts after: 126 mechanisms, 29 tested by a strategy, none passed;
+63 gates, four kill-only passes, each killed by its replication; bar 0.10 / 126 = 0.0008.
+- #269 calm-drag-2: after fast-vol spikes returns are not lower (higher in weak trends); trend-gated fast cap dead (G1, D -0.004, SE 0.015).
+- #273 conventions-1: lead decisions 1 and 2 below written into `docs/DECISIONS.md` and `research/protocol.md`; `panelnull.diagnostic_block`.
+- #274 wide-34: W59 `income-growth` fails (t -0.23, ranks 23/41 and 14/41; W38's mechanism); dealer repo strain scored 2, not gated.
+- #271 ownvol-invested-1: own-vol sized by the invested weeks' sigma dead on K1-K3 (pooled-41 -0.010, US 1930-1993 -0.092).
+- #275 wide-35: W60 `inflation-memory` (t -0.62) and W61 `claims-slowing` (t +0.69) fail; two new mechanisms.
+- #276 reentry-lean-1: re-entry phase replicates descriptively (gap +0.28, z 1.99); lean book +0.015 (z 1.42) against a share-matched twin.
+- #272 gate-null-6: a W58-like lean is ordinary for spike doses (14.9%), size kept (2.9-4.3%); regime line adopted (decision 3).
+- #278 wide-36: W62 `cycle-sync` fails (t -0.21, ranks 26/41 and 20/41); new mechanism.
+- #277 panel-cycle-1: no 6-10-year panel cycle beyond small-sample bias (DK Wald p 0.011, but 27% null rejections); only years 3-5 may exceed the null.
+- #279 reentry-placebo-1: re-entry lean dead (Q_DEP +0.009, z 0.47); random-date lean -0.031 (z -2.73).
+- #283 eng-ci-2: PR warning for strategy-fingerprint edits, cache-pick test, `snaps.YAHOO_1D_PIN`; nothing live changed.
+- #281 infl-memory-xc-1: W63 (W60's dose across seven countries) fails (t -0.70, ranks 24/41 and 29/41).
+- #280 w54-lomo-1: W54's leaning band "spread" by the card's rule; on the t rule alone HK, ES, IE in d 2000-2024.
+- #282 wide-37: W64 `country-reversal` fails on JST 1880-1977 (t -0.54, 59th percentile; book Sharpe -0.10); skip-year cell t -2.80 post hoc.
+- #286 wide-38: W65 `fincycle-sync` fails (t +1.13, ranks 5/41 and 7/41; W62's mechanism).
+- #285 panel-lomo-2: W54's trio carries W53 and W55, not W56; own carriers W53 Ireland, W55 Hong Kong, W56 Norway + Japan.
+
+Lead decisions adopted (run lead 2, without owner review because nobody was available; all
+reversible by the owner; entries in `docs/DECISIONS.md`):
+1. kfair-1's k rule X for new own-vol cards (headline numbers with an expanding k re-solved
+   monthly from past sigmas; no mixed k rules in a pair; exposure statement; margin or both rules
+   for count conditions) (#273).
+2. The panel `diagnostic_block` (within-market rho_k, a "drop Japan 1990-98" cell, and the
+   pseudo-episode benchmark beside any "without 2008-2010" cell), descriptive, beside every new
+   21-market panel gate (#273).
+3. `gatenull6.dry_run_line`'s regime-shift flag, descriptive, in the dry run and record of every
+   new single-series gate (#272).
+
+"Open decisions" above: items 1 and 2 are done (decisions 1 and 2 here); item 3 (Yale ICF) is
+still the owner's; item 4 (the daily run) was handled by the Chief of Staff.
+
+Pending lead call: panel-dk-size-1 (#284, open, under review) proposes, nothing adopted:
+(1) show the true t's percentile in a shared-phase surrogate (S) null beside the DK t,
+descriptive; (2) a null-calibrated t threshold (the S null's 95% |t| instead of 2) as an extra
+kill condition for new panel gates; (3) shared-phase surrogates in place of the per-market IAAFT
+family. The lead intends to adopt (1) and (2) after #284's review (then write them into
+`docs/DECISIONS.md` and `research/protocol.md`); (3) stays open. #284 updates queue 14(g) itself,
+with follow-ups (g1) nested-surrogate size and power and (g2) the same null on W38, W39, W41, W50,
+W63.
+
+Lanes in flight at the time of writing (22:00 UTC; branches on origin): irish-dose-1 (#289),
+wide-39 (W66 inflation uncertainty; branch pushed, no PR yet), dfa-grid-1 (#288),
+jst-credit-smooth-1 (#287), and #284 panel-dk-size-1.
 
 ## Lane queue (each from `main`)
 
@@ -262,7 +311,11 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
    `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
    `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
-   spelled out; same treatment if wanted.
+   spelled out; same treatment if wanted. New (summary-16): (h) a literal `|` inside a
+   `research/tries.md` cell splits the row in the register (one wide-36 `cycle-sync` row,
+   `|mean exp(i theta)|`, is read with kind "mean exp(i theta)"; a screen without a Sharpe, so N
+   and the bar are unaffected): a check in the register or a test that flags rows with the wrong
+   number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
@@ -342,7 +395,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    rule-X grid books 0.01 apart); new from #279: (d3) where own-vol's share timing pays, by
    drawdown depth (a full-slot override at random dates costs 0.031 against a share-matched
    twin, at depth-matched dates of the same override size +0.005); needs new data for any rule;
-   (e) asset-return sigma (the brief's reading), low prior.
+   (e) asset-return sigma (the brief's reading), low prior; (f) WIDER, from #276 and #279: why
+   the lean's sign flips on commodities and commodity currencies (COM8 book -0.075, z -3.05;
+   every lean loses there, the re-entry lean most): a carded split by the size of the fall
+   before the exit, or by the asset's skew, on pooled-2's 29 series plus N5.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
@@ -358,8 +414,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;
    private credit to GDP and house-price overvaluation are closed on this panel). Open:
-   (a) WIDER: a real disposable-income growth dose from the Dallas Fed IHPD PDI sheets (same
-   as-known rule; check earlier income gates first);
+   (a) DONE (wide-34, #274): W59 `income-growth` (IHPD real disposable-income growth, 18
+   markets) fails (t -0.23, ranks 23/41 and 14/41; counted under W38's mechanism). Its ideas:
+   real housing affordability from IHPD RHPI + RPDI and a long rate (low prior, overlaps
+   W55/W56); W59's positive shifted lean at k 24-27 quarters is post hoc, not a card;
    (b) DONE (#277 panel-cycle-1): no 6-10-year cycle beyond small-sample bias (the card's DK
    Wald fired, p 0.011, but a year-permutation null rejects in 27% and puts it at the 13th
    percentile; only years 3-5 may go beyond the null), and L6/L9 controls explain none of
@@ -412,10 +470,38 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    `/api/pd/get/all/timeseries.csv` holds every primary-dealer series from 1998 (fails first
    public 2004-03-25). Ideas: (a) WIDER, low prior: card W57's positive sign (Gourinchas-Rey
    adjustment on country equity in USD) with the JST replication fixed first; post hoc origin;
-   (b) WIDER: dealer repo financing relative to positions (NY Fed CSV, weekly from 1998) as a
-   balance-sheet strain meter, after scoring; (c) DEEPER, method: W58's earlier-dose null
+   (b) DONE (wide-34, #274): dealer repo financing relative to positions scored 2 (5 needed),
+   not gated; (c) DEEPER, method: W58's earlier-dose null
    leaned toward the predicted sign on a weekly dose with acf 0.68 (five of k 95-105 past -2):
    how often does that happen for crisis-dominated weekly doses below the 0.8 "both" threshold.
    **Answered by #272 (gate-null-6)**: the lean is ordinary (14.9% of nulls for W58's dose with
    random timing, 8.8-12.7% for spike doses), the current rule keeps its size (2.9-4.3%), no
    threshold change; W58's lean and wrong-sign t are reproduced by its 2008 spike (cell P).
+16. From the evening's wide lanes (#274, #275, #278, #281, #282, #286; W59-W65 all fail, counts
+   126/29/63, bar 0.0008). Do not redo: W59 `income-growth`, W60 `inflation-memory` (US inflation
+   persistence, DFA/Hurst/AR-sum, as a US term-premium dose at twelve months), W61
+   `claims-slowing` (AC1 of weekly initial claims as a premium dose), W62 `cycle-sync` (Kuramoto
+   synchronisation of JST real GDP cycles, world equity premium), W63 (W60's dose across seven
+   countries' bonds), W64 `country-reversal` (3-5-year reversal on JST 1880-1977), W65
+   `fincycle-sync` (synchronisation of JST credit-to-GDP cycles, world equity minus bonds).
+   Notes: W60 left unused by wide-34 was taken by wide-35; W61 used today's revised `ICSA`
+   (not as-known; the as-known `ICNSA` check flips the sign, t -1.05); the smoothing screen
+   flags 8 of 12 JST credit-to-GDP series after 1985 (W65) and DEU, FRA, JPN (1950-84) and ESP,
+   NOR, PRT (1985-2020) JST real GDP (W62). Open:
+   (a) WIDER, from wide-37 (#282): the skip-year (s-5..s-2) country reversal on a third sample
+   (markets outside JST and the 21-market panel, if a keyless long annual index set exists),
+   card first, with wide-37's permutation null and book bar (its t -2.80, book Sharpe +0.19,
+   z +1.67 on JST 1880-1977 is a shown cell; the lead reading is post hoc);
+   (b) DEEPER, method, from wide-37: the size of the calendar-year permutation null on panels
+   with war gaps, against a block permutation that keeps runs of years together;
+   (c) WIDER, from wide-36 (#278): the cross-section of synchronisation (are out-of-phase
+   countries paid less?), 16 markets x 69 years, counted under W62;
+   (d) WIDER, from wide-38 (#286): world credit-boom breadth as a crash-warning card, only after
+   the F1 dispute of `credit-boom-leverage` (survey-8, parked) is settled; wide-38's channel
+   check (corr +0.30 with crisis clusters) is post hoc;
+   (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
+   economies with rising unemployment as a world bad-times dose; score 5, untested);
+   (f) in flight at summary-16: wide-39 (W66, inflation uncertainty across the same seven
+   countries as W63, Wright 2011's own dose), dfa-grid-1 (#288, DFA box-grid jitter and W60/W63
+   power), jst-credit-smooth-1 (#287, wide-38's DEEPER follow-up: JST credit smoothing, real or
+   interpolated), irish-dose-1 (#289, queue 14(i1)). Do not start these again.
