@@ -4863,6 +4863,46 @@ Never edit or delete a row.
 | 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +760.0% | 12.7% | 0.23 |
 | 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +827.4% | 16.7% | 0.15 |
 | 2026-12-02 13:05 | fastcap-1 | own_vol_70@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.62 | +885.8% | 19.3% | 0.26 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-cape @jan-points | robustness | train | 1927-01 | 1989-12 | 0.59 | +18936.2% | 26.8% | 1.13 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-infl @jan-points | robustness | train | 1927-01 | 1989-12 | 0.55 | +13229.0% | 28.1% | 1.29 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-yield @jan-points | robustness | train | 1927-01 | 1989-12 | 0.56 | +17971.1% | 21.8% | 1.06 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-trend @jan-points | robustness | train | 1927-01 | 1989-12 | 0.47 | +29183.1% | 57.2% | 0.48 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-value @jan-points | robustness | train | 1927-01 | 1989-12 | 0.50 | +10691.6% | 28.5% | 0.96 |
+| 2026-12-02 13:16 | ecy-parts-1 | tsmom12-m bills-only @jan-points | robustness | train | 1927-01 | 1989-12 | 0.52 | +7188.0% | 24.2% | 0.60 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend bills-only @jan-points | robustness | train | 1927-01 | 1989-12 | 0.62 | +19781.7% | 23.6% | 0.89 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-cape @post53 | robustness | train | 1953-05 | 1989-12 | 0.47 | +2446.2% | 15.8% | 1.61 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-infl @post53 | robustness | train | 1953-05 | 1989-12 | 0.48 | +2272.7% | 9.1% | 1.54 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-yield @post53 | robustness | train | 1953-05 | 1989-12 | 0.41 | +2293.9% | 19.7% | 1.17 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-trend @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +3419.9% | 35.5% | 0.51 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-value @post53 | robustness | train | 1953-05 | 1989-12 | 0.42 | +2135.4% | 18.0% | 1.13 |
+| 2026-12-02 13:16 | ecy-parts-1 | tsmom12-m bills-only @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +1741.5% | 14.9% | 0.56 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend bills-only @post53 | robustness | train | 1953-05 | 1989-12 | 0.51 | +2607.5% | 14.7% | 0.91 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend @orig-bills53 | robustness | train | 1927-01 | 1989-12 | 0.59 | +18953.4% | 23.8% | 1.15 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend @jan-bonds53 | robustness | train | 1927-01 | 1989-12 | 0.62 | +22872.8% | 19.2% | 1.14 |
+| 2026-12-02 13:16 | ecy-parts-1 | cape-infl-trend @jan-points | variant | train | 1927-01 | 1989-12 | 0.56 | +17971.1% | 21.8% | 1.06 |
+| 2026-12-02 13:16 | ecy-parts-1 | cape-infl-trend @post53 | variant | train | 1953-05 | 1989-12 | 0.43 | +2574.8% | 21.8% | 1.14 |
+| 2026-12-02 13:16 | ecy-parts-1 | cape-infl-trend | variant | oos | 1990-01 | 2025-10 | 0.78 | +1430.0% | 7.6% | 1.04 |
+| 2026-12-02 13:29 | reshare-1 | slow-d@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2292.5% | 12.8% | 0.22 |
+| 2026-12-02 13:29 | reshare-1 | fc-ewma10@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.93 | +1096.3% | 11.7% | 2.95 |
+| 2026-12-02 13:29 | reshare-1 | rs-42@six-S | variant | train | 1997-02-01 | 2025-10-31 | 1.00 | +1383.7% | 12.2% | 2.54 |
+| 2026-12-02 13:29 | reshare-1 | rs-21@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.98 | +1372.2% | 12.8% | 2.53 |
+| 2026-12-02 13:29 | reshare-1 | rs-63@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.99 | +1312.5% | 11.5% | 2.59 |
+| 2026-12-02 13:29 | reshare-1 | fc-ewma10-x@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.88 | +998.2% | 11.3% | 3.04 |
+| 2026-12-02 13:29 | reshare-1 | fixed@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3140.5% | 23.5% | 0.15 |
+| 2026-12-02 13:29 | reshare-1 | slow-d@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.80 | +22803.4% | 19.5% | 0.24 |
+| 2026-12-02 13:29 | reshare-1 | fc-ewma10@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.68 | +7466.3% | 13.8% | 3.81 |
+| 2026-12-02 13:29 | reshare-1 | rs-42@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.75 | +10469.2% | 13.8% | 2.90 |
+| 2026-12-02 13:29 | reshare-1 | rs-21@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.78 | +12656.9% | 15.4% | 2.74 |
+| 2026-12-02 13:29 | reshare-1 | rs-63@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.74 | +9754.3% | 14.0% | 3.08 |
+| 2026-12-02 13:29 | reshare-1 | fc-ewma10-x@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +9867.6% | 20.6% | 4.07 |
+| 2026-12-02 13:29 | reshare-1 | fixed@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +19118.3% | 26.2% | 0.12 |
+| 2026-12-02 13:29 | reshare-1 | slow-d@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +928.0% | 14.6% | 0.22 |
+| 2026-12-02 13:29 | reshare-1 | fc-ewma10@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +642.4% | 10.6% | 4.44 |
+| 2026-12-02 13:29 | reshare-1 | rs-42@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +700.0% | 11.3% | 3.91 |
+| 2026-12-02 13:29 | reshare-1 | rs-21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +730.6% | 11.5% | 3.68 |
+| 2026-12-02 13:29 | reshare-1 | rs-63@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +666.6% | 10.3% | 4.06 |
+| 2026-12-02 13:29 | reshare-1 | fc-ewma10-x@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +545.3% | 9.4% | 4.08 |
+| 2026-12-02 13:29 | reshare-1 | fixed@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +980.9% | 18.6% | 0.14 |
 | 2026-12-02 13:24 | hh-credit | W53, hh-credit-1 (W51's mechanism across countries): market's French USD log return (US: CRSP Mkt-RF+RF) minus the other 20 markets' mean, twelve months after quarter d, on D(i,d) = three-year change of BIS household credit to GDP (FRED/ALFRED Q<ISO2>HAM770A; ALFRED vintage at d from 2016Q2, first vintage 2016-06-06 with L = d-3 before) minus the quarter's cross-market mean; controls own relative return 12/36 months, market dummies, DK by quarter 6 lags; 3114 market-quarters, 21 markets, d 1978Q1-2024Q3 (b -0.260% per pp of D, SD 6.42 pp, t -2.71, -t rank 1/41 among earlier-dose calendars k = 13..52 quarters (null SD 1.20, 18% past 2, off-centre: median -0.91, min -2.64) and 1/41 among 40 IAAFT surrogates per market (SD 1.00, 5%); dose acf1 0.98): PASS (kill-only); killed by R53 | screen | train | 1978-04-30 | 2025-09-30 | - | - | - | - |
 | 2026-12-02 13:24 | hh-credit | W53 shown: without rows whose outcome overlaps 2008-2010, d 2007Q1-2010Q3 dropped (b -0.152, t -1.61, 2799 rows) | robustness | train | 1978-04-30 | 2025-09-30 | - | - | - | - |
 | 2026-12-02 13:24 | hh-credit | W53 shown: as-known rows only, d 2016Q2-2024Q3 (b +0.277, t +3.16, 714 rows; opposite sign) | robustness | train | 2016-07-31 | 2025-09-30 | - | - | - | - |

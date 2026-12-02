@@ -232,11 +232,11 @@ W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the fac
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **49 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **51 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53; W42 and W52 are unused: **118 mechanisms, 29 tested by a strategy, 50 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53; W42 and W52 are unused: **118 mechanisms, 29 tested by a strategy, 51 gates,
 family bar p < 0.10 / 118 = 0.00085**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
 weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
@@ -506,5 +506,5 @@ the gate itself showed: the shifted null was off-centre toward the predicted sig
 min -2.64, k 27-33 all past -2), so the true t cleared it by 0.07; without rows whose outcome
 overlaps 2008-2010, t -1.61; the as-known rows alone (2016Q2-2024Q3) have the opposite sign (t
 +3.16). Counted under W51's mechanism (as W41n under W41): **118 mechanisms, 29 tested by a
-strategy, none passed; 50 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+strategy, none passed; 51 gates (W53 and its replication R53, counted as R45 was), four kill-only passes (W32, W36, W45, W53), each killed by its
 replication; family bar p < 0.10 / 118 = 0.00085.** W52 is unused.

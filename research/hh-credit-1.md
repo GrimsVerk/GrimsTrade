@@ -144,9 +144,11 @@ right about the idea's fate.
 
 ## Family count
 
-W53 is W51's mechanism on a wider design (as W41n under W41): one more gate, no new mechanism.
+W53 is W51's mechanism on a wider design (as W41n under W41): two more gate rows (W53 and its
+replication R53, counted as R45 was), no new mechanism. The card's pre-run 118 / 29 / 50 counted
+only W53 (R53 was conditional then); corrected at review.
 Base on `main` after #249: 118 / 29 / 49. **After W53: 118 mechanisms, 29 tested by a strategy,
-none passed; 50 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+none passed; 51 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
 replication; family bar p < 0.10 / 118 = 0.00085.** W52 is unused. Rows in `tries.md`: 1
 `screen` (W53), 1 `screen` (R53), 10 `robustness` (shown cells).
 
