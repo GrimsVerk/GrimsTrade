@@ -155,3 +155,20 @@ def test_usd_excess_and_vintage_dates() -> None:
     vd = h.vintage_dates()
     assert vd[0] == h.FIRST_VINTAGE and vd[1] == "2016-06-30" and vd[-1] == h.LATEST
     assert vd[-2] == "2025-09-30"
+
+
+def test_r53_ratio_change_relative_and_rows() -> None:
+    import hhcredit1_r53 as r  # type: ignore[import-not-found]
+
+    x = r.ratio_change({"A": {1900: 10.0, 1903: 30.0}}, {"A": {1900: 100.0, 1903: 100.0}})
+    assert x == {"A": {1903: 20.0}}
+    e = r.relative({"A": {1: 0.1}, "B": {1: 0.3}, "C": {1: 0.2, 2: 0.5}})
+    assert math.isclose(e["A"][1], 0.1 - 0.25) and 2 not in e["C"]
+    ex = {"A": {y: 0.01 * y for y in range(1900, 1910)}}
+    rows = r.rows_for(ex, {"A": {1903: 1.0, 1908: 2.0}}, y0=1880, y1=1977)
+    assert len(rows) == 1  # s = 1908 needs the outcome year 1910
+    i, s, y, c1, c3 = rows[0]
+    assert (i, s) == ("A", 1903)
+    assert math.isclose(y, 19.05) and math.isclose(c1, 19.04)
+    assert math.isclose(c3, 19.04 + 19.03 + 19.02)
+    assert r.rows_for(ex, {"A": {1903: 1.0}}, y0=1880, y1=1904) == []
