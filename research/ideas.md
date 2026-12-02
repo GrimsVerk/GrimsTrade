@@ -591,3 +591,12 @@ Count after this run: 120 mechanisms, 29 tested by a strategy, 53 gates (W55 new
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | house-price | Housing / macro-finance (Borio and Lowe 2002; Jorda, Schularick and Taylor 2015: property booms precede busts; Lustig and Van Nieuwerburgh 2005: housing value and expected stock returns) | dead (gate W55, house-price-1) | [card](cards/house-price-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year real log growth of BIS residential property prices (FRED/ALFRED `Q<ISO2>R628BIS`, as-known from 2014Q2), demeaned by quarter, DK: b -0.060% per pp, t -1.37, ranks 5/41 shifted and 5/41 IAAFT; with W53's household dose as a control t -1.34; as-known rows 2014-2024 t -0.23. R55 (JST `hpnom`/`cpi`) not run. Do not redo with other windows, horizons or lags. |
+
+## house-value-1: house-price-to-income gaps across countries (`house-value-1.md`, card `cards/house-value-1.md`)
+
+Count after this run: 120 mechanisms, 29 tested by a strategy, 54 gates (W56 new, counted under W55's mechanism; R56 not run), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 120 = 0.00083.
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| house-value | Housing / macro-finance (Borio and Lowe 2002: gaps to a one-sided trend; Gallin 2006/2008 and Campbell et al. 2009: price-to-income and price-to-rent revert; Mack and Martinez-Garcia 2011: the Dallas Fed IHPD) | dead (gate W56, house-value-1) | [card](cards/house-value-1.md) | 18 markets' French USD return minus peers over 12 months on the log gap of IHPD house-price-to-income to its trailing ten-year mean (release known at d; as-known from 2013Q4), demeaned by quarter, DK: b -0.084% per pp, t -2.24, ranks 11/41 shifted and 4/41 IAAFT; with W55's growth dose as a control t -0.06; as-known rows t +0.97; one-sided HP gap t -0.69. R56 (JST price-to-rent gap) not run. With W55, house-price overvaluation is closed on this panel. Do not redo with other windows, trends or the latest IHPD release (t -3.89, revised histories). Data note: the IHPD has 59 archived quarterly releases (2011Q2-2025Q4) with file dates; FRED/ALFRED has no OECD price-to-rent or price-to-income series. |
+
