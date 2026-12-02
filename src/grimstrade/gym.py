@@ -26,6 +26,7 @@ from grimstrade.data import (
     UNIVERSE,
     Dividends,
     History,
+    Universe,
     close_time,
     open_time,
     visible_history,
@@ -100,8 +101,8 @@ class Result:
     cash_growth: list[float] = field(default_factory=list)
 
 
-def validate(weights: Mapping[str, float]) -> None:
-    unknown = set(weights) - set(UNIVERSE)
+def validate(weights: Mapping[str, float], universe: Universe | None = None) -> None:
+    unknown = set(weights) - set(UNIVERSE if universe is None else universe)
     if unknown:
         raise ValueError(f"unknown symbols: {sorted(unknown)}")
     if not all(math.isfinite(w) for w in weights.values()):
@@ -147,6 +148,9 @@ class Replay:
     No held-out guard: it replays whatever bars, distributions and rates it is given (the daily
     runner replays the record up to today). A train-only caller checks its inputs itself
     (`gym_env.check_train_only`).
+
+    `universe` maps each symbol to its asset class (default: the live `data.UNIVERSE`); research
+    passes its own mapping to replay other symbols.
     """
 
     def __init__(
@@ -157,10 +161,12 @@ class Replay:
         band: float = BAND,
         dividends: Dividends | None = None,
         rates: Rates = (),
+        universe: Universe | None = None,
     ) -> None:
+        self.universe: Universe = UNIVERSE if universe is None else universe
         events: list[tuple[datetime, int, str, float]] = []
         for sym, bars in history.items():
-            cls = UNIVERSE[sym]
+            cls = self.universe[sym]
             for b in bars:
                 events.append((open_time(cls, b.date), _OPEN, sym, b.open))
                 events.append((close_time(cls, b.date), _CLOSE, sym, b.close))
@@ -238,7 +244,10 @@ class Replay:
                 price[sym] = px
             if kind == _OPEN:
                 syms = [g[2] for g in group if g[2] in self.pending]
-                _execute(et, syms, self.pending, self.unpaid, res, price, self.costs, self.band)
+                _execute(
+                    et, syms, self.pending, self.unpaid, res, price, self.costs, self.band,
+                    self.universe,
+                )  # fmt: skip
 
     def advance(self, t: datetime) -> None:
         """Bring the account up to a decision at `t`, without deciding."""
@@ -248,7 +257,7 @@ class Replay:
     def decide(self, t: datetime, weights: Mapping[str, float]) -> None:
         """A decision at `t`: from now on these target weights replace any order still open. A
         second decision at the same `t` replaces the first."""
-        validate(weights)
+        validate(weights, self.universe)
         self.advance(t)
         self.started = True
         self.pending = {s: weights.get(s, 0.0) for s in self.symbols}
@@ -277,14 +286,15 @@ def simulate(
     band: float = BAND,
     dividends: Dividends | None = None,
     rates: Rates = (),
+    universe: Universe | None = None,
 ) -> Result:
     """Replay `decisions` over `history` (module docstring for the rules). Every decision is
     checked before anything runs; decisions at one time count in the order given, the last one
-    in force."""
+    in force. `universe`: as in `Replay`."""
     decs = sorted(decisions, key=lambda d: d.time)
     for d in decs:
-        validate(d.weights)
-    replay = Replay(history, start_cash, costs, band, dividends, rates)
+        validate(d.weights, universe)
+    replay = Replay(history, start_cash, costs, band, dividends, rates, universe)
     for d in decs:
         replay.decide(d.time, d.weights)
     return replay.finish()
@@ -299,7 +309,9 @@ def _execute(
     price: Mapping[str, float],
     costs: Mapping[str, Costs],
     band: float,
+    universe: Universe | None = None,
 ) -> None:
+    u = UNIVERSE if universe is None else universe
     eq = res.cash + sum(q * price.get(s, 0.0) for s, q in res.positions.items())
     # Cash the decision's buys still need (outside the band; assets opening now or later, at the
     # latest known prices). When the cash on hand does not cover it, assets above their target
@@ -327,13 +339,13 @@ def _execute(
     # before (not those at this same open).
     since = t - VOLUME_WINDOW
     rate: dict[str, float] = {}
-    for cls in {UNIVERSE[s] for _, s, _, _ in trades}:
+    for cls in {u[s] for _, s, _, _ in trades}:
         volume = sum(abs(f.qty) * f.price for f in res.fills
-                     if since < f.time < t and UNIVERSE[f.symbol] == cls)  # fmt: skip
+                     if since < f.time < t and u[f.symbol] == cls)  # fmt: skip
         rate[cls] = costs[cls].fee_at(volume)
     for delta, sym, full_exit, target in sorted(trades):  # sells (negative) first, to free cash
-        c = costs[UNIVERSE[sym]]
-        fee_rate = rate[UNIVERSE[sym]]
+        c = costs[u[sym]]
+        fee_rate = rate[u[sym]]
         if delta < 0:
             px = price[sym] * (1 - c.slip)
             qty = res.positions[sym] if full_exit else min(-delta / price[sym], res.positions[sym])
@@ -357,13 +369,17 @@ def _execute(
             res.fills.append(Fill(t, sym, qty, px, fee))
 
 
-def backtest(strategy: Strategy, history: History, start: date, end: date) -> list[Decision]:
-    """One decision per day at DECIDE_AT UTC, each seeing only bars closed by then."""
+def backtest(
+    strategy: Strategy, history: History, start: date, end: date, universe: Universe | None = None
+) -> list[Decision]:
+    """One decision per day at DECIDE_AT UTC, each seeing only bars closed by then. `universe`
+    times the bars (as in `Replay`); a strategy that looks up asset classes itself takes its own
+    `universe` argument."""
     out = []
     d = start
     while d <= end:
         t = datetime.combine(d, DECIDE_AT, tzinfo=UTC)
-        weights, _ = strategy(visible_history(history, t))
+        weights, _ = strategy(visible_history(history, t, universe))
         out.append(Decision(t, weights))
         d += timedelta(days=1)
     return out

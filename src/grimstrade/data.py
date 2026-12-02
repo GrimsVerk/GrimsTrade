@@ -18,7 +18,10 @@ from pathlib import Path
 CRYPTO = "crypto"
 ETF = "etf"
 
-# symbol -> asset class. Source tickers live in sources.py.
+# symbol -> asset class: the live assets. Source tickers live in sources.py. Every function that
+# looks up an asset class takes an optional `universe` (default: this one), so research can replay
+# other symbols with its own mapping instead of adding them here (eng-universe-1).
+Universe = Mapping[str, str]
 UNIVERSE: dict[str, str] = {
     "BTC": CRYPTO,
     "ETH": CRYPTO,
@@ -79,8 +82,11 @@ def visible(bars: Sequence[Bar], asset_class: str, at: datetime) -> list[Bar]:
     return [b for b in bars if close_time(asset_class, b.date) <= at]
 
 
-def visible_history(history: History, at: datetime) -> dict[str, list[Bar]]:
-    return {s: visible(bars, UNIVERSE[s], at) for s, bars in history.items()}
+def visible_history(
+    history: History, at: datetime, universe: Universe | None = None
+) -> dict[str, list[Bar]]:
+    u = UNIVERSE if universe is None else universe
+    return {s: visible(bars, u[s], at) for s, bars in history.items()}
 
 
 def settled(bars: Iterable[Bar], asset_class: str, now: datetime) -> list[Bar]:
@@ -125,7 +131,7 @@ def bars_path(root: Path, symbol: str) -> Path:
     return root / "data" / "bars" / f"{symbol}.csv"
 
 
-def load(root: Path, symbol: str) -> list[Bar]:
+def load(root: Path, symbol: str, universe: Universe | None = None) -> list[Bar]:
     path = bars_path(root, symbol)
     if not path.exists():
         return []
@@ -145,22 +151,28 @@ def load(root: Path, symbol: str) -> list[Bar]:
     for before, b in zip(bars, bars[1:], strict=False):
         if b.date <= before.date:
             raise ValueError(f"{symbol}: the stored bar for {b.date} is not after {before.date}")
-    if UNIVERSE.get(symbol) == ETF and any(b.date.weekday() >= 5 for b in bars):
+    u = UNIVERSE if universe is None else universe
+    if u.get(symbol) == ETF and any(b.date.weekday() >= 5 for b in bars):
         raise ValueError(f"{symbol}: a stored bar on a weekend, when the market is closed")
     return bars
 
 
-def load_all(root: Path, symbols: Iterable[str] = UNIVERSE) -> dict[str, list[Bar]]:
-    return {s: load(root, s) for s in symbols}
+def load_all(
+    root: Path, symbols: Iterable[str] = UNIVERSE, universe: Universe | None = None
+) -> dict[str, list[Bar]]:
+    return {s: load(root, s, universe) for s in symbols}
 
 
-def append(root: Path, symbol: str, new_bars: Iterable[Bar]) -> int:
+def append(
+    root: Path, symbol: str, new_bars: Iterable[Bar], universe: Universe | None = None
+) -> int:
     """Append bars newer than the last stored one. Never touches stored rows. Returns rows added.
     Raises ValueError, after storing the bars before it, at a bar that opens more than MAX_GAP
     away from the previous close, at a crypto bar that skips a day, and at an ETF bar on a
     weekend."""
+    u = UNIVERSE if universe is None else universe
     path = bars_path(root, symbol)
-    existing = load(root, symbol)
+    existing = load(root, symbol, u)
     last = existing[-1].date if existing else None
     fresh: dict[date, Bar] = {}
     for b in new_bars:
@@ -180,14 +192,14 @@ def append(root: Path, symbol: str, new_bars: Iterable[Bar]) -> int:
             )
         # Crypto trades every day, so a skipped day is the source's mistake, and once a later
         # day is stored the missing one could never be added.
-        elif prev is not None and UNIVERSE.get(symbol) == CRYPTO and b.date - prev.date != DAY:
+        elif prev is not None and u.get(symbol) == CRYPTO and b.date - prev.date != DAY:
             jump = (
                 f"{symbol}: the source skips from {prev.date} to {b.date}; a day left out now "
                 "could never be added later. Not stored."
             )
         # The stock market is closed at weekends: such a bar is bad data (and `load` refuses a
         # file that holds one).
-        elif UNIVERSE.get(symbol) == ETF and b.date.weekday() >= 5:
+        elif u.get(symbol) == ETF and b.date.weekday() >= 5:
             jump = f"{symbol} {b.date}: a bar on a weekend, when the market is closed. Not stored."
         if jump:
             rows = rows[:i]
@@ -340,17 +352,18 @@ class Dividend:
 Dividends = Mapping[str, Sequence[Dividend]]
 
 
-def load_dividends(root: Path) -> dict[str, list[Dividend]]:
+def load_dividends(root: Path, universe: Universe | None = None) -> dict[str, list[Dividend]]:
     """The stored distributions per symbol, oldest first. Raises ValueError on a row no run
     writes: an unknown or crypto symbol, an amount that is not a positive number, or a second row
     for the same symbol and day (it would pay twice)."""
     path = root / DIVIDENDS
     if not path.exists():
         return {}
+    u = UNIVERSE if universe is None else universe
     out: dict[str, list[Dividend]] = {}
     for r in read_rows(path, DIVIDEND_FIELDS):
         sym, d = r["symbol"], Dividend(date.fromisoformat(r["ex_date"]), float(r["amount"]))
-        if UNIVERSE.get(sym) != ETF:
+        if u.get(sym) != ETF:
             raise ValueError(f"dividend for {sym!r}: only the ETFs pay distributions")
         if not (math.isfinite(d.amount) and d.amount > 0):
             raise ValueError(f"{sym} {d.ex_date}: dividend amount {d.amount} is not positive")

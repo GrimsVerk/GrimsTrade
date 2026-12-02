@@ -38,7 +38,7 @@ import math
 from datetime import UTC, date, datetime, timedelta
 from functools import lru_cache
 
-from grimstrade.data import ETF_CLOSE_UTC, UNIVERSE, History, close_time
+from grimstrade.data import ETF_CLOSE_UTC, UNIVERSE, History, Universe, close_time
 from grimstrade.gym import DECIDE_AT, Strategy
 from grimstrade.signals import BARS_PER_YEAR
 
@@ -67,11 +67,12 @@ class Sleeve:
     """`tsmom12` rebuilt from the stored bars: Friday weights and daily returns. Every number
     here comes from bars in `history`, which hold only bars closed before the decision."""
 
-    def __init__(self, history: History) -> None:
+    def __init__(self, history: History, universe: Universe | None = None) -> None:
+        self.universe: Universe = UNIVERSE if universe is None else universe
         self.syms = sorted(s for s, bars in history.items() if bars)
         self.dates = {s: [b.date for b in history[s]] for s in self.syms}
         self.closes = {s: [b.close for b in history[s]] for s in self.syms}
-        self.shut = {s: [close_time(UNIVERSE[s], d) for d in self.dates[s]] for s in self.syms}
+        self.shut = {s: [close_time(self.universe[s], d) for d in self.dates[s]] for s in self.syms}
         # The decision's date, as the research harness dates it: the day of the latest close.
         clock = max((ts[-1] for ts in self.shut.values()), default=None)
         self.today = clock.date() if clock else None
@@ -107,7 +108,7 @@ class Sleeve:
         up: list[str] = []
         for s in self.syms:
             n = bisect.bisect_right(self.shut[s], at)
-            if n < BARS_PER_YEAR[UNIVERSE[s]]:
+            if n < BARS_PER_YEAR[self.universe[s]]:
                 continue
             eligible.append(s)
             ds, cs = self.dates[s], self.closes[s]
@@ -180,8 +181,8 @@ def plan(
 
 
 def own_vol(target: float, prior: tuple[tuple[str, float], ...]) -> Strategy:
-    def decide(history: History) -> tuple[Weights, str]:
-        sleeve = Sleeve(history)
+    def decide(history: History, universe: Universe | None = None) -> tuple[Weights, str]:
+        sleeve = Sleeve(history, universe)
         name = f"own-vol {target:.0%}"
         if sleeve.today is None or not sleeve.fridays:
             return {}, f"{name}: no stored bars before a Friday yet, stay in cash"
