@@ -247,6 +247,8 @@ N 1,178, N_eff 534, z 4.72. Counts after: 126 mechanisms, 29 tested by a strateg
 - #291 wide-39: W66 (inflation uncertainty across W63's seven countries) fails on the wrong side (DK t -1.59, ranks 40/41 and 36/41; W24's mechanism); 64 gates.
 - #294 wide-40: no gate: Wright's level claim has no honest tradable outcome on 10y + 3m data; raw relative spread t -0.57 / -1.34; W66's b is 97% capital; counts unchanged.
 - #288 dfa-grid-1: DFA box-grid jitter dominates W60/W63's dose (SD -82..-91%); averaged dose raises planted-link power (W60 6.5% -> 17.3%, W63 18.6% -> 41.4%); W63's rule oversized (9.0% vs 3.4%); W60/W63 not reopened; offset-averaging recommended, not binding.
+- #289 irish-dose-1: Ireland's 2015 GDP jump: W53 not an artefact (Irish share 54% -> 53/51/61%); W54 depends on the denominator (17% -> 13% / 10% 'partly' / 19%); no variant reaches 'artefact'; numerator reading post hoc; 14(i)(i1) done.
+- #287 jst-credit-smooth-1: JST credit to GDP not interpolated (<= 2 equal-step years per period vs a 25% line); of ten flags six real persistence (two only on BIS VR(6)), three JST-specific (CAN, FIN, SWE 1985-2017), one disagrees; carded touch shares R53 3%, R54 1%, W65 2%, post hoc over the doses read W65 74% (92% with bridged years), R53 28%, R54 7%, each at weight ~1/N; 13(b).
 - #285 panel-lomo-2: no by the card's rule: W54's trio carries W53 and W55, not W56; own carriers W53 Ireland, W55 Hong Kong, W56 Norway + Japan.
 
 Lead decisions adopted (run lead 2, without owner review because nobody was available; all
@@ -272,9 +274,9 @@ family. The lead intends to adopt (1) and (2) after #284's review (then write th
 with follow-ups (g1) nested-surrogate size and power and (g2) the same null on W38, W39, W41, W50,
 W63.
 
-Lanes in flight at the time of writing (22:35 UTC; open PRs): #284 panel-dk-size-1, #287
-jst-credit-smooth-1, #289 irish-dose-1, #292 acf-rule-1 (is lag-1 acf the right trigger for the
-second placebo family), #293 panel-tdrop-1 (k-market drops of past panel gates' true t; queue
+Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (in review),
+#292 acf-rule-1 (in review; is lag-1 acf the right trigger for the second placebo family), #293
+panel-tdrop-1 (k-market drops of past panel gates' true t; queue
 14(i2)), #295 wide-41 (W68 credit-boom breadth as a world crash dose; queue 16(d)), #296
 w66-capital-1 (W66's capital part by episode and source).
 
@@ -525,11 +527,11 @@ w66-capital-1 (W66's capital part by episode and source).
    with crisis clusters, is post hoc): in flight as #295 wide-41 (W68);
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
-   (f) in flight at summary-16 (22:35 UTC): jst-credit-smooth-1 (#287, wide-38's DEEPER
-   follow-up: JST credit smoothing, real or interpolated), irish-dose-1 (#289, queue 14(i1)),
-   acf-rule-1 (#292), panel-tdrop-1 (#293, queue 14(i2)), wide-41 (#295, (d)), w66-capital-1
-   (#296, W66's capital part by episode). Do not start these again. Merged: wide-39 (W66, #291),
-   wide-40 (#294), dfa-grid-1 (#288);
+   (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
+   queue 14(i2)), wide-41 (#295, (d)), w66-capital-1 (#296, W66's capital part by episode), and
+   #284 panel-dk-size-1 (in review). Do not start these again. Merged: wide-39 (W66, #291),
+   wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
+   13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
    (or uses all overlapping boxes) before its gate (recommended, not binding; `wide35.dfa_alpha`
    stays unchanged); W60/W63 are not reopened;
