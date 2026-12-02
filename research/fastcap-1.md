@@ -182,3 +182,9 @@ edited.
 A fast (5-21-day EWMA or OHLC range) volatility forecast as a daily (or weekly) size cap on the
 `tsmom12` sleeve, at matched exposure against own-vol: dead on the six and on US 1930-1993. A
 different estimator of the same speed will meet the same rebound and calm-market cost.
+
+Later check (reshare-1, PR #256, 2026-12-02): reshare-1 re-scored `fc-ewma10` with the same
+constant in-sample k as the twin (both at mean share 0.66). Six: d -0.131 (SE 0.069), verdict
+unchanged. US 1930-1993: K1 (0.807 against 1.106) and K2 (-0.308 against -0.349) then hold; K3
+still fails (d -0.126, SE 0.057). The US-A K1/K2 failures above depend on the k rule and the
+matched share (0.72 there); "dead on US 1930-1993" stands on K3.

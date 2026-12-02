@@ -561,3 +561,9 @@ Count after this run: 118 mechanisms, 29 tested by a strategy, 49 gates (W51; re
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | cape-infl-trend | Valuation tilt inside the trend rule, without the bond yield | dead (tested, ecy-parts-1) | [card](cards/ecy-parts-1.md) | `ecy-trend` with the 10-year yield frozen: train +0.08 (p 0.008, January points) / +0.04 (p 0.21, from 1953), OOS 1990-2025 +0.01 (p 0.37) over `tsmom12-m`, below `ecy-trend` everywhere. Attribution: CAPE yield adds nothing to `ecy-trend`'s train edge (98% / 133% kept without it); the bond-yield and inflation legs matter but are 'mixed' by the card (yield: partly (b) / carries (a); inflation: partly (b) / adds nothing (a)); `ecy-trend` stays parked. |
+
+## reshare-1: timed re-share after a fast risk cut (`reshare-1.md`, card `cards/reshare-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| timed-reshare | Risk sizing: re-entry of the size (not the signal) after a fast volatility cut | dead (K3; reshare-1) | [card](cards/reshare-1.md) | `tsmom12` x fastcap-1's 10-day EWMA cap; once the fast share is below 0.75 x the slow (sigma52) share, a floor rises linearly from 0 to the slow share over N weekdays (42; 21, 63 shown) and holds until the fast share is back. Every book a constant in-sample k for mean share 0.66 (fastcap-1's k asymmetry removed). Six 1997-2025: crash loss 0.164 vs twin 0.278 (K1 holds), crash + rebound +0.040 vs -0.001 (K2 holds), Sharpe d -0.063 (SE 0.054, K3 fails). Beats the plain fast cap on Sharpe everywhere (six +0.069, SE 0.043; US 1930-1993 +0.071, SE 0.037) and recovers about 30% of its rebound shortfall, but calm-market episodes (37% of days) still cost about 4.5 points a year on those days (post hoc split). US 1930-1993: d -0.055 (SE 0.045). Do not redo with another N |
