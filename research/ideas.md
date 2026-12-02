@@ -583,3 +583,11 @@ Count after this run: 119 mechanisms, 29 tested by a strategy, 52 gates (W54 new
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | corp-credit | Corporate finance / credit cycles (Greenwood and Hanson 2013; Baron and Xiong 2017: credit booms mark low expected returns) | dead (gate W54, corp-credit-1) | [card](cards/corp-credit-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year change of BIS credit to non-financial corporations/GDP (FRED/ALFRED `Q<ISO2>NAM770A`, as-known from 2016Q2), demeaned by quarter, DK: b -0.048% per pp, t -1.20, rank 21/41 shifted (null median -1.21) and 7/41 IAAFT; with W53's household dose as a control t +0.10. R54 (JST `tbus`) not run. Covers the business side of survey-8's parked `credit-boom-leverage`. Do not redo. |
+
+## house-price-1: real house prices across countries (`house-price-1.md`, card `cards/house-price-1.md`)
+
+Count after this run: 120 mechanisms, 29 tested by a strategy, 53 gates (W55 new; R55 not run), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 120 = 0.00083.
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| house-price | Housing / macro-finance (Borio and Lowe 2002; Jorda, Schularick and Taylor 2015: property booms precede busts; Lustig and Van Nieuwerburgh 2005: housing value and expected stock returns) | dead (gate W55, house-price-1) | [card](cards/house-price-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year real log growth of BIS residential property prices (FRED/ALFRED `Q<ISO2>R628BIS`, as-known from 2014Q2), demeaned by quarter, DK: b -0.060% per pp, t -1.37, ranks 5/41 shifted and 5/41 IAAFT; with W53's household dose as a control t -1.34; as-known rows 2014-2024 t -0.23. R55 (JST `hpnom`/`cpi`) not run. Do not redo with other windows, horizons or lags. |
