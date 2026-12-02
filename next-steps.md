@@ -375,11 +375,17 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
    (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
    for new gates: `research/protocol.md`, last section).
-   (g) open method question (panel-cycle-1, #277): on the 21-market panel with market dummies a
-   DK t on a slow regressor can be oversized (two slow past-return blocks: 27-43% rejections at
-   p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
-   guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
-   own t is oversized is unmeasured (a gate-null follow-up).
+   (g) ANSWERED by panel-dk-size-1 (#284): under shared-phase surrogates of each gate's own dose
+   (timing changed for all markets together) the DK t is past |2| in 33/19/17/35/6/23% of draws
+   (W53/W54/W55/W56/W57/W59) and the full "both" rule passes falsely 10.9% (W53) and 10.3% (W56)
+   on the predicted side (line 5.9%; W59 6.0% at the line); calendar-year permutation or
+   independent timing per market keep it at 1.2-4.4%; no feedback bias of note (<= 0.18 t). No
+   verdict changes (W53 at the 8.3rd percentile of its null). Proposed, not adopted: the true t's
+   percentile in such a null beside the DK t, or a null-calibrated t threshold, or shared-phase
+   surrogates in place of the per-market IAAFT family. Open: (g1) DEEPER: size and power of
+   "shifted + shared-phase-surrogate rank" (nested surrogates) and the power cost of the
+   calibrated threshold at R^2 1%; (g2) WIDER: the same null on the other panel gates (W38, W39,
+   W41, W50, W63).
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
