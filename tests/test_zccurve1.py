@@ -153,3 +153,15 @@ def test_on_grid_and_span() -> None:
     c = {mi(1990, 1): {10.0: 1.0}, mi(1990, 3): {10.0: 1.0}}
     assert z.span(c, 10.0) == "1990-01 .. 1990-03 (1 gaps)"
     assert z.span(c, 5.0) == "-"
+
+
+def test_gate_trade_panel_cuts_at_last_month() -> None:
+    import zccurve1gate as g  # type: ignore[import-not-found]
+
+    a = {5.0: 4.0, 10.0: 4.0}
+    cur = {m: a for m in range(mi(2025, 7), mi(2025, 12))}
+    sr = {m: 4.0 for m in cur}
+    p = g.trade_panel({"X": ("par", cur)}, sr={"X": sr}, markets=["X"], last=mi(2025, 9))
+    assert sorted(p["X"]) == [mi(2025, 8), mi(2025, 9)]
+    rho, n = g.corr_on({1: 1.0, 2: 2.0, 3: 3.0}, {1: 2.0, 2: 4.0, 3: 7.0, 4: 0.0})
+    assert n == 3 and rho > 0.9
