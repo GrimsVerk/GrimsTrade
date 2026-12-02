@@ -1,6 +1,6 @@
 # chf-drop-1 card: how much of the inflation family's wrong-side lean is one country? (descriptive, no gate)
 
-Lane `chf-drop-1` (DEEPER), written 2026-12-02 (about 22:40 UTC), **before any number of this
+Lane `chf-drop-1` (DEEPER), written 2026-12-02 (22:31 UTC), **before any number of this
 lane was computed** (card pushed first). Follow-up 1 of w66-capital-1 (#296, open): that lane's
 exact FWL attribution put **43% of W66's capital slope b_K on Switzerland** (CH -2.59 of -6.04,
 nearly all of it in 2020-2025 return months and in the 3-month-rate part: the exit from negative
