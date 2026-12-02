@@ -225,7 +225,8 @@ def fmt_report(res: Result) -> str:
             )
         wn = list(next(iter(books.values()))["windows"])  # type: ignore[call-overload]
         out += ["", "Per window: log growth in the window / to trough + 91 (share on the peak "
-                "day):", "", "| Book | " + " | ".join(wn) + " |", "|---|" + "---|" * len(wn)]  # fmt: skip
+                "day):", "", "| Book | " + " | ".join(wn) + " |",
+                "|---|" + "---|" * len(wn)]  # fmt: skip
         for n, m in books.items():
             cells = []
             for w in wn:
