@@ -53,9 +53,10 @@ train edge.
 
 ## Method (card unchanged)
 
-invest-rescore-1's two data schemes, re-implemented to the same definition (PR #250 is not on
-`main`) and checked first: the run reproduces its `ecy-trend` rows (+0.110 p 0.001 for (b),
-+0.059 p 0.099 for (a)) and invest-1's (+0.088 p 0.002) before anything is logged.
+invest-rescore-1's two data schemes, re-implemented to the same definition (PR #250 was not on
+`main` when this lane started; a test now checks they equal its functions) and checked first:
+the run reproduces its `ecy-trend` rows (+0.110 p 0.001 for (b), +0.059 p 0.099 for (a)) and
+invest-1's (+0.088 p 0.002) before anything is logged.
 
 - (b) `jan-points`: before 1953-04 the yield is the January point of its year; bonds earn the
   T-bill rate for return months through 1953-04; train 1927-01..1989-12.

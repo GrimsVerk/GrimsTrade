@@ -145,3 +145,17 @@ def test_classify_follows_the_card(mod: Any) -> None:
     assert mod.classify(0.10, 0.085, 0.3) == "adds nothing"
     assert mod.classify(0.10, 0.12, 0.01) == "adds nothing"
     assert mod.classify(0.10, 0.06, 0.2) == "partly"
+
+
+def test_schemes_match_invest_rescore_1(mod: Any) -> None:
+    """The re-implemented (a) and (b) schemes equal invest-rescore-1's (PR #250)."""
+    spec = importlib.util.spec_from_file_location("investrescore1_ref", LIB / "investrescore1.py")
+    assert spec and spec.loader
+    ref = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = ref
+    spec.loader.exec_module(ref)
+    raw = synthetic(mod, 11)
+    for mine, theirs in ((mod.jan_points(raw), ref.jan_points(raw)),
+                         (mod.post53(raw), ref.post53(raw))):  # fmt: skip
+        assert np.array_equal(mine.y, theirs.y, equal_nan=True)
+        assert np.array_equal(mine.B, theirs.B, equal_nan=True)

@@ -259,3 +259,9 @@ interpolated between January values (look-ahead in the train bonds and yield sig
 without it, `ecy-trend` keeps its train edge over the trend rule (+0.11, p 0.001 on January
 points (bonds as bills before 1953); +0.06, p 0.099 from 1953) and stays parked; see
 [`invest-rescore-1.md`](invest-rescore-1.md).
+
+Later check (ecy-parts-1, PR #254, 2026-12-02): part by part, `ecy-trend`'s train edge over the
+trend rule does not come from the CAPE yield (freezing it keeps 98% / 133% of the gain); the bond
+yield and 10-year inflation legs carry it. `ecy-trend` stays parked; the simpler rule without
+the yield (`cape-infl-trend`) is weaker in train and out of sample (+0.01, p 0.37) and is dead;
+see [`ecy-parts-1.md`](ecy-parts-1.md).

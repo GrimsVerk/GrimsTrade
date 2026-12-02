@@ -5,8 +5,9 @@ Card: research/cards/ecy-parts-1.md. Record: research/ecy-parts-1.md.
 Run: GRIMSTRADE_DATA=<cache root> uv run python -I research/lib/ecyparts1.py [--no-log]
 Appends rows to research/tries.md and writes research/results/ecy-parts-1.md. Every number goes
 through research/lib/invest1.py unchanged (load, signals, pctile, _on, simulate, pval); the two
-data schemes of invest-rescore-1 (PR #250) are re-implemented here to the same definition, and
-the run stops before logging anything if they do not reproduce its ecy-trend rows.
+data schemes of invest-rescore-1 (PR #250) are re-implemented here to the same definition (a test
+checks they equal investrescore1's), and the run stops before logging anything if they do not
+reproduce its ecy-trend rows.
 """
 
 from __future__ import annotations
