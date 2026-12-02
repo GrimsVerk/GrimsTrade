@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import acfrule1 as ar  # noqa: E402
-import gatepower as gp  # noqa: E402
+ar: Any = importlib.import_module("acfrule1")
+gp: Any = importlib.import_module("gatepower")
 
 
 def test_fwl_t_equals_dk_fit() -> None:

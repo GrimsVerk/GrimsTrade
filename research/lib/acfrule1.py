@@ -298,7 +298,14 @@ def audit() -> str:  # pragma: no cover - needs the cache
     x58 = wide33b.dose(wide33b.fails(raw[wide33b.OLD["deliver"]], raw[wide33b.NEW["deliver"]]))
     base = min(x58)
     s58 = {round((d - base).days / 7): v for d, v in x58.items()}
-    out.append(("W58 `settlement-fails`", "weekly, whole dose 1998-2026", persistence({"x": s58}, 52, 104), "0.68"))
+    out.append(
+        (
+            "W58 `settlement-fails`",
+            "weekly, whole dose 1998-2026",
+            persistence({"x": s58}, 52, 104),
+            "0.68",
+        )
+    )
 
     # W62: annual Kuramoto order parameter, dose span 1901-2020
     jst = wide36.load()
@@ -313,12 +320,28 @@ def audit() -> str:  # pragma: no cover - needs the cache
         p = w.inflation(cpi[c])
         rm = rolling_modes(w.seasonal_adjust(p))
         for md in ("cur", "grid"):
-            a = {m: v for m, v in rm[md].items() if xc.stale_share(p, m) <= xc.STALE and not math.isnan(v)}
+            a = {
+                m: v
+                for m, v in rm[md].items()
+                if xc.stale_share(p, m) <= xc.STALE and not math.isnan(v)
+            }
             own[md][c] = detrend(a)
-    for md, lab in (("cur", "W63 `inflation-memory` xc (current dose, as gated)"), ("grid", "W63, grid-averaged dose (dfa-grid-1; not gated)")):
+    for md, lab in (
+        ("cur", "W63 `inflation-memory` xc (current dose, as gated)"),
+        ("grid", "W63, grid-averaged dose (dfa-grid-1; not gated)"),
+    ):
         pan = xc.demean(own[md], xc.GATE)
-        pan = {c: {m: v for m, v in s.items() if xc.ROWS[0] <= m <= xc.ROWS[1]} for c, s in pan.items()}
-        out.append((lab, "monthly panel, 7 countries, gate months", persistence(pan, 12, 24), "0.69" if md == "cur" else "-"))
+        pan = {
+            c: {m: v for m, v in s.items() if xc.ROWS[0] <= m <= xc.ROWS[1]} for c, s in pan.items()
+        }
+        out.append(
+            (
+                lab,
+                "monthly panel, 7 countries, gate months",
+                persistence(pan, 12, 24),
+                "0.69" if md == "cur" else "-",
+            )
+        )
 
     # W41: binary monthly event dose, pooled over the gate rows
     cabs = wide25.load_cabs()
@@ -326,21 +349,37 @@ def audit() -> str:  # pragma: no cover - needs the cache
     rows41 = wide25.base_rows(wide25.excess(wide25.load_rets(0)), dose41, wide25.Spec())
     rs = {(r[0], r[1]) for r in rows41}
     p41 = {i: {m: dose41[i][m] for (j, m) in rs if j == i} for i in {r[0] for r in rows41}}
-    out.append(("W41 `cabinet-collapse`", "monthly binary events, 18 countries, gate rows", persistence(p41, 12, 24), "-0.007"))
+    out.append(
+        (
+            "W41 `cabinet-collapse`",
+            "monthly binary events, 18 countries, gate rows",
+            persistence(p41, 12, 24),
+            "-0.007",
+        )
+    )
 
     # reference: W60's US current dose (gated both at 0.883 over its whole span)
     a_us, _ = us_load()
     d60 = detrend(a_us["cur"])
-    out.append(("W60 (reference, gated both)", "monthly US, whole dose span", persistence({"x": d60}, 12, 24), "0.88"))
+    out.append(
+        (
+            "W60 (reference, gated both)",
+            "monthly US, whole dose span",
+            persistence({"x": d60}, 12, 24),
+            "0.88",
+        )
+    )
 
     lines = [
-        "| Gate | dose | stored acf1 | rho1 | rho2 | rho2/rho1 | L | rho_L | phi_L = rho_L^(1/L) | low-freq share (>= 2 y) | AR(1) 0.8 ref | class |",
+        "| Gate | dose | stored acf1 | rho1 | rho2 | rho2/rho1 | L | rho_L "
+        "| phi_L = rho_L^(1/L) | low-freq share (>= 2 y) | AR(1) 0.8 ref | class |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for lab, desc, p, st in out:
         lines.append(
             f"| {lab} | {desc} | {st} | {fmt(p.rho1)} | {fmt(p.rho2)} | {fmt(p.ratio)} | {p.lag_l} "
-            f"| {fmt(p.rho_l)} | {fmt(p.phi_l)} | {fmt(p.low, 2)} | {fmt(p.low_ref, 2)} | {jitter_class(p)} |"
+            f"| {fmt(p.rho_l)} | {fmt(p.phi_l)} | {fmt(p.low, 2)} | {fmt(p.low_ref, 2)} "
+            f"| {jitter_class(p)} |"
         )
     return "\n".join(lines)
 
@@ -379,7 +418,9 @@ def w63() -> str:  # pragma: no cover - needs the cache
     pacf = {md: xc.pooled_acf(pd[md], *xc.ROWS) for md in pd}
     rel = xc.relative(ex, xc.GATE)
     real_keys = sorted(
-        (r[0], r[1]) for r in xc.rows_for(rel, pd["cur"], *xc.ROWS) if r[1] in pd["grid"].get(r[0], {})
+        (r[0], r[1])
+        for r in xc.rows_for(rel, pd["cur"], *xc.ROWS)
+        if r[1] in pd["grid"].get(r[0], {})
     )
     all_t = [t for t in range(mi(1980, 1), xc.RET_LAST + 1) if all(t in rel[c] for c in xc.GATE)]
     p0, p1 = all_t[0], all_t[-1]
@@ -527,7 +568,9 @@ def synth_draws(
         y = y0 + beta_for(r2, vy, float(np.var(slow[rows]))) * slow[rows] if r2 > 0 else y0
         fam = surrogate_family(x)
         sur = (
-            g2.iaaft_surrogates(rng, x, N_SUR) if fam == "iaaft" else g2.phase_surrogates(rng, x, N_SUR)
+            g2.iaaft_surrogates(rng, x, N_SUR)
+            if fam == "iaaft"
+            else g2.phase_surrogates(rng, x, N_SUR)
         )
         cols = np.column_stack(
             [x[rows]] + [x[rows - k] for k in SHIFTS] + [sur[rows, j] for j in range(N_SUR)]
