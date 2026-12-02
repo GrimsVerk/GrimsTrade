@@ -3,7 +3,7 @@
 Lane `ecy-parts-1` (DEEPER), 2026-12-02, PR #254. Card: `cards/ecy-parts-1.md` (commit 633ae53,
 pushed 13:14 UTC, before any number). Tables: `results/ecy-parts-1.md`. Code:
 `research/lib/ecyparts1.py` (calls `research/lib/invest1.py` unchanged). Tests:
-`tests/test_ecyparts1.py` (14, offline). 19 rows in `tries.md` (16 `robustness`, 3 `variant`),
+`tests/test_ecyparts1.py` (15, offline). 19 rows in `tries.md` (16 `robustness`, 3 `variant`),
 idea `ecy-parts-1`. No download (0 bytes): cached Shiller, French, FRED and Yahoo files only.
 Held-out year not loaded. Research only, fake money.
 
@@ -24,7 +24,7 @@ train edge.
   January points (+0.107, p 0.001) and 133% from 1953 (+0.079, p 0.051). The CAPE part moves the
   ranking most (rank correlation of the full signal with `ey + infl10` is 0.82-0.83) but does
   not earn the gain.
-- **The bond-yield leg does most of the work, but no single input carries it in both ways.**
+- **The bond-yield leg does most of the work in (a) (in (b) freezing inflation costs more: 62% kept vs 74%), but no single input carries it in both ways.**
   Freezing the yield leaves 74% on January points (+0.081, p 0.008) and 17% from 1953
   (+0.010, p 0.43). Freezing 10-year inflation leaves 62% (+0.068, p 0.033) and 134% (+0.079,
   p 0.062). By the card's rule the yield and inflation are each "mixed" (partly in one way,
