@@ -28,6 +28,7 @@ from datetime import UTC, date, datetime
 
 import macro
 import numpy as np
+from snaps import latest_dated
 
 ROOT = macro.cache_root()
 RESULT = macro.RESEARCH / "results" / "combo-2-longrun.md"
@@ -52,7 +53,7 @@ def french() -> tuple[dict[Month, float], dict[Month, float]]:
 
 def dgs10() -> dict[Month, float]:
     """Month-end 10-year yield (fraction)."""
-    path = sorted((ROOT / "fred" / "api" / "latest" / "DGS10").glob("*.json"))[-1]
+    path = latest_dated(ROOT / "fred" / "api" / "latest" / "DGS10", ".json")
     obs = json.loads(path.read_text())["observations"]
     out: dict[Month, float] = {}
     for o in obs:

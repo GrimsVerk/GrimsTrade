@@ -126,3 +126,7 @@ N_eff 510, z >= 4.70) is not approached and was never in reach; `register/BAR.md
   ACI cannot fix because it learns only from misses.
 - The US sleeve is a paper `tsmom12` on an index with fills at the signal's close (protocol
   caveat for indexes), the same for every book.
+
+Later check (vol-reset-1, PR #263, 2026-12-02): weekly minus monthly sigma52 own-vol with k
+rule, share, lag, band and costs held equal: US 1930-1993 +0.002, pooled-41 -0.006, six -0.009:
+no effect.
