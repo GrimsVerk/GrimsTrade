@@ -18,9 +18,13 @@ from __future__ import annotations
 import csv
 import json
 import os
+import sys
 from collections.abc import Iterable, Sequence
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snaps import latest_dated  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
@@ -77,10 +81,7 @@ def returns(
 
 def latest(root: Path | None = None) -> Path:
     base = (root or cache_root()) / FOLDER
-    snaps = sorted(p for p in base.iterdir() if (p / "monthly.csv").exists())
-    if not snaps:
-        raise FileNotFoundError(f"no {FOLDER}/<date>/monthly.csv under {base.parent}")
-    return snaps[-1] / "monthly.csv"
+    return latest_dated(base, need="monthly.csv") / "monthly.csv"
 
 
 def load(path: Path | None = None) -> list[tuple[date, float]]:

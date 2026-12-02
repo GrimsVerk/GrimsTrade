@@ -71,14 +71,18 @@ class FeeState:
 def fixed_fees(st: FeeState) -> Iterator[None]:
     orig = gym._execute
 
+    # Same parameters as `gym._execute` (the gym calls it positionally); tests/test_eu2_fees.py
+    # fails if the gym's signature moves on without this wrapper.
     def wrapped(
-        t: datetime, syms: list[str], pending: dict[str, float], res: gym.Result,
-        price: Mapping[str, float], costs: Mapping[str, gym.Costs], band: float,
+        t: datetime, syms: list[str], pending: dict[str, float], unpaid: set[str],
+        res: gym.Result, price: Mapping[str, float], costs: Mapping[str, gym.Costs], band: float,
+        universe: Mapping[str, str] | None = None,
     ) -> None:  # fmt: skip
+        u = UNIVERSE if universe is None else universe
         eq = res.cash + sum(q * price.get(s, 0.0) for s, q in res.positions.items())
         n0 = len(res.fills)
-        orig(t, syms, pending, res, price, costs, band)
-        n_etf = sum(1 for f in res.fills[n0:] if UNIVERSE[f.symbol] == ETF)
+        orig(t, syms, pending, unpaid, res, price, costs, band, universe)
+        n_etf = sum(1 for f in res.fills[n0:] if u[f.symbol] == ETF)
         share = n_etf * st.per_order
         if st.per_year and t.year not in st.years and eq > 0:
             st.years.add(t.year)

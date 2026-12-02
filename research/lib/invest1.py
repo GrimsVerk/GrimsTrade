@@ -19,6 +19,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from macro import cache_root  # noqa: E402
+from snaps import latest_dated  # noqa: E402
 from stats import sharpe_diff_boot  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -67,7 +68,8 @@ def _grid() -> np.ndarray:
 
 
 def _latest(path: Path) -> Path:
-    return sorted(p for p in path.iterdir() if p.is_dir())[-1]
+    """The latest dated snapshot folder (named folders such as `yahoo-1d/combo2-spgsci` skipped)."""
+    return latest_dated(path)
 
 
 def load_shiller(root: Path) -> dict[str, np.ndarray]:
@@ -110,9 +112,7 @@ def load_french(root: Path) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _fred(root: Path, sid: str) -> list[tuple[date, float]]:
-    d = json.loads(
-        (sorted((root / "fred" / "api" / "latest" / sid).glob("*.json"))[-1]).read_text()
-    )
+    d = json.loads(latest_dated(root / "fred" / "api" / "latest" / sid, ".json").read_text())
     return [(date.fromisoformat(o["date"]), float(o["value"])) for o in d["observations"]
             if o["value"] not in (".", "")]  # fmt: skip
 
