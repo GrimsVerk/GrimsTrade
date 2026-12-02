@@ -1,0 +1,94 @@
+"""Offline tests for research/lib/panelnull.py (lane panel-episodes-1)."""
+
+from __future__ import annotations
+
+import importlib
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+LIB = Path(__file__).resolve().parents[1] / "research" / "lib"
+sys.path.insert(0, str(LIB))
+pn: Any = importlib.import_module("panelnull")
+
+
+def test_rho_pooled_and_within_differ_on_market_levels() -> None:
+    # Two markets, each dose a constant level plus noise uncorrelated with its own lag:
+    # pooled rho is high (levels differ), within-market rho is near zero.
+    rng = np.random.default_rng(1)
+    dose = {
+        "A": {d: 10.0 + float(rng.normal()) for d in range(200)},
+        "B": {d: -10.0 + float(rng.normal()) for d in range(200)},
+    }
+    rows = [(i, d) for i in dose for d in range(200)]
+    r = pn.rho_k(rows, dose, 5)
+    assert r.n == 2 * 195
+    assert r.pooled > 0.9
+    assert abs(r.within) < 0.2
+
+
+def test_rho_exact_copy_and_anticopy() -> None:
+    # A period-8 sine: k = 8 is a copy (rho 1), k = 4 an anti-copy (rho -1).
+    dose = {"A": {d: math.sin(2 * math.pi * d / 8) for d in range(64)}}
+    rows = [("A", d, 0.0) for d in range(64)]
+    t = {r.k: r for r in pn.rho_table(rows, dose, [4, 8])}
+    assert math.isclose(t[8].pooled, 1.0, abs_tol=1e-9)
+    assert math.isclose(t[4].pooled, -1.0, abs_tol=1e-9)
+    assert math.isclose(t[8].within, 1.0, abs_tol=1e-9)
+    assert t[8].n == 56
+
+
+def test_rho_too_few_rows_is_nan() -> None:
+    r = pn.rho_k([("A", 3)], {"A": {1: 1.0, 3: 2.0}}, 2)
+    assert r.n == 1 and math.isnan(r.pooled) and math.isnan(r.within)
+
+
+def test_drop_episodes_by_market_and_window_overlap() -> None:
+    ep = pn.Episode("E", ("A",), 100, 111)  # months 100..111
+
+    def win(d: int) -> tuple[int, int]:
+        return d * 3 + 3, d * 3 + 14  # twelve months after quarter d's end
+
+    rows = [(i, d) for i in ("A", "B") for d in range(25, 40)]
+    kept = pn.drop_episodes(rows, [ep], win)
+    dropped = {r for r in rows if r not in kept}
+    assert all(i == "A" for i, _ in dropped)  # B never dropped
+    # quarter d is hit when [3d + 3, 3d + 14] overlaps [100, 111]: 3d + 14 >= 100 and 3d + 3 <= 111
+    want = {d for d in range(25, 40) if 3 * d + 14 >= 100 and 3 * d <= 108}
+    assert {d for _, d in dropped} == want
+
+
+def test_pseudo_episodes_keep_shape_and_range() -> None:
+    rng = np.random.default_rng(7)
+    eps = [pn.Episode("E1", ("A", "B", "C"), 1990 * 12, 1993 * 12 + 11)]
+    mk = [chr(65 + j) for j in range(10)]
+    for _ in range(200):
+        (p,) = pn.pseudo_episodes(rng, eps, mk, 1979, 2024)
+        assert len(p.markets) == 3 and len(set(p.markets)) == 3
+        assert p.last - p.first + 1 == 48
+        assert p.first >= 1979 * 12 and p.last <= 2024 * 12 + 11
+
+
+def test_family_summary_and_rank() -> None:
+    ts = [float(x) for x in range(-3, 4)]  # -3..3
+    f = pn.family(-2.5, ts)
+    assert f.median == 0.0 and f.rank_low == 2  # only -3 below
+    assert math.isclose(f.sd, float(np.std(ts, ddof=1)))
+    assert pn.percentile(0.0, ts) == 50.0
+
+
+def test_lane_window_and_w55_dose() -> None:
+    pe: Any = importlib.import_module("panelepisodes1")
+    hc: Any = importlib.import_module("hhcredit1")
+    d = hc.qi(2008, 1)  # 2008Q1 ends in March: outcome April 2008 .. March 2009
+    assert pe.window(d) == (2008 * 12 + 3, 2009 * 12 + 2)
+    # before the first as-known quarter: first vintage at L = d - 3, 100 x log change over 12 q
+    first = {
+        q: 100.0 * (1.01 ** (q - hc.qi(2000, 1))) for q in range(hc.qi(2000, 1), hc.qi(2014, 1))
+    }
+    x = pe.w55_dose_asknown({}, first)
+    q = hc.qi(2010, 1)
+    assert math.isclose(x[q], 100.0 * 12 * math.log(1.01), rel_tol=1e-9)
