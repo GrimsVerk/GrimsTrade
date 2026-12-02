@@ -1,6 +1,6 @@
 # wide-35 card: `inflation-memory`, do long Treasuries earn more when US inflation has long memory?
 
-Lane wide-35, written 2026-12-02 (about 18:20 UTC), **before any dose was computed and before
+Lane wide-35, written 2026-12-02 (about 18:05 UTC; header time corrected to the commit clock, no rule text changed), **before any dose was computed and before
 any return was read for this rule** (card pushed first; the commit time is in git). Field:
 hydrology / statistical physics (Hurst's long-memory exponent, estimated by detrended
 fluctuation analysis) applied to inflation. Candidate K1 of `research/wide-35.md`. Gate **W60**
