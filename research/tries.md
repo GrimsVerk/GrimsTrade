@@ -4713,6 +4713,87 @@ Never edit or delete a row.
 | 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +780.1% | 16.2% | 0.15 |
 | 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1228.5% | 19.4% | 0.39 |
 | 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1316.4% | 21.9% | 0.11 |
+| 2026-12-02 12:33 | card-credit | W51, wide-32: US French Mkt-RF over months e+1..e+12 on H(e) = 12-month log growth of revolving consumer credit (FRED/ALFRED REVOLSL) in the vintage known at the end of e, at its last month L (e-2 in 346 of 347 vintage months), minus the mean growth of L-60..L-1 in the same vintage; before 1996-12 (no vintages) the first vintage 1996-12-06 with L = e-3; controls market c12 (e-11..e), c1 (e) and ln realised variance rv (e-2..e); NW 12; 406 months 1991-01..2024-10 (b -12.386% per unit of H, SD of H 0.112, t -0.42, -t rank 16/41 among earlier-dose calendars k = 25..103 odd (null SD 0.96, 0% past 2) and 16/41 among 40 phase surrogates (SD 1.53, 23% past 2); dose acf1 0.947): FAIL, dead; R51 not run | screen | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: horizon 3 months, NW 3 (b -12.585, t -1.26, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: horizon 6 months, NW 6 (b -21.783, t -1.19, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: no controls (b -15.769, t -0.55, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: without rv (b -14.977, t -0.50, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: as-known rows only 1996-12..2024-10 (b -34.825, t -0.96, 335 rows) | robustness | train | 1996-12-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: latest-vintage dose (2025-11-30, L = e-2) (b -7.899, t -0.29, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: rows 1991-01..2007-12 (b -33.894, t -0.50, 204 rows) | robustness | train | 1991-01-31 | 2008-12-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: rows 2008-01..2024-10 (b -33.109, t -1.42, 202 rows) | robustness | train | 2008-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: without rows 2008-07..2010-12 (b +6.661, t +0.21, 376 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:33 | card-credit | W51 shown: without rows 2020-03..2021-06 (b -7.113, t -0.22, 390 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:50 | deficit-premium | wide-32 candidate, scored before any price, no number computed: V1, parked: data (FRED's OECD MEI current account % GDP series end 2013-2014, most start 1995; OECD SDMX serves scripts a Cloudflare challenge) | note | train | - | - | - | - | - | - |
+| 2026-12-02 12:50 | lending-standards | wide-32 candidate, scored before any price, no number computed: V2, parked: data (ECB Data Portal robots.txt disallows curl and AI agents; the US-only SLOOS on FRED is a slow quarterly US dose from 1990, no earlier years for a replication) | note | train | - | - | - | - | - | - |
+| 2026-12-02 12:50 | carbon-cost | wide-32 candidate, scored before any price, no number computed: V3, filtered: F1 fails (EU carbon price is public at once; no premium or hidden flow) | note | train | - | - | - | - | - | - |
+| 2026-12-02 12:50 | terms-of-trade | wide-32 candidate, scored before any price, no number computed: V4, filtered: F1 fails (commodity terms of trade are public prices; the story is slow diffusion, neither a flow nor a premium) | note | train | - | - | - | - | - | - |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040 @post53 | robustness | train | 1953-05 | 1989-12 | 0.43 | +2820.7% | 30.3% | 0.19 |
+| 2026-12-02 12:39 | invest-rescore-1 | bh-stocks @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +5877.7% | 46.5% | 0.00 |
+| 2026-12-02 12:39 | invest-rescore-1 | tsmom12-m @post53 | robustness | train | 1953-05 | 1989-12 | 0.40 | +1792.1% | 14.9% | 1.17 |
+| 2026-12-02 12:39 | invest-rescore-1 | cape-tilt @post53 | robustness | train | 1953-05 | 1989-12 | 0.41 | +2800.1% | 33.2% | 0.45 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-tilt @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +3419.9% | 35.5% | 0.51 |
+| 2026-12-02 12:39 | invest-rescore-1 | term-tilt @post53 | robustness | train | 1953-05 | 1989-12 | 0.38 | +2518.3% | 25.3% | 1.68 |
+| 2026-12-02 12:39 | invest-rescore-1 | real-tilt @post53 | robustness | train | 1953-05 | 1989-12 | 0.44 | +3326.2% | 38.2% | 0.70 |
+| 2026-12-02 12:39 | invest-rescore-1 | infl-regime @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +2815.5% | 28.1% | 0.27 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +2283.0% | 14.3% | 1.67 |
+| 2026-12-02 12:39 | invest-rescore-1 | xmom @post53 | robustness | train | 1953-05 | 1989-12 | 0.43 | +3087.6% | 24.2% | 2.07 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +2462.0% | 14.7% | 1.35 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040 @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.43 | +2820.7% | 30.3% | 0.19 |
+| 2026-12-02 12:39 | invest-rescore-1 | bh-stocks @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +5877.7% | 46.5% | 0.00 |
+| 2026-12-02 12:39 | invest-rescore-1 | tsmom12-m @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.39 | +1774.9% | 14.9% | 1.20 |
+| 2026-12-02 12:39 | invest-rescore-1 | cape-tilt @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.41 | +2800.1% | 33.2% | 0.45 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-tilt @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.49 | +3719.1% | 31.8% | 0.44 |
+| 2026-12-02 12:39 | invest-rescore-1 | term-tilt @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.39 | +2418.1% | 25.0% | 1.93 |
+| 2026-12-02 12:39 | invest-rescore-1 | real-tilt @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.45 | +3224.1% | 36.2% | 0.43 |
+| 2026-12-02 12:39 | invest-rescore-1 | infl-regime @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +2815.5% | 28.1% | 0.27 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.45 | +2269.6% | 14.3% | 1.69 |
+| 2026-12-02 12:39 | invest-rescore-1 | xmom @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.44 | +3198.8% | 24.2% | 2.18 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @orig-win53 | robustness | train | 1953-05 | 1989-12 | 0.48 | +2640.3% | 15.8% | 1.30 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040 @jan-points | robustness | train | 1927-01 | 1989-12 | 0.39 | +11952.6% | 63.5% | 0.23 |
+| 2026-12-02 12:39 | invest-rescore-1 | bh-stocks @jan-points | robustness | train | 1927-01 | 1989-12 | 0.40 | +38532.5% | 83.7% | 0.00 |
+| 2026-12-02 12:39 | invest-rescore-1 | tsmom12-m @jan-points | robustness | train | 1927-01 | 1989-12 | 0.48 | +7320.4% | 24.2% | 0.97 |
+| 2026-12-02 12:39 | invest-rescore-1 | cape-tilt @jan-points | robustness | train | 1927-01 | 1989-12 | 0.41 | +19460.8% | 61.2% | 0.54 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-tilt @jan-points | robustness | train | 1927-01 | 1989-12 | 0.47 | +29183.1% | 57.2% | 0.48 |
+| 2026-12-02 12:39 | invest-rescore-1 | term-tilt @jan-points | robustness | train | 1927-01 | 1989-12 | 0.35 | +8937.7% | 63.5% | 1.41 |
+| 2026-12-02 12:39 | invest-rescore-1 | real-tilt @jan-points | robustness | train | 1927-01 | 1989-12 | 0.44 | +15962.9% | 50.0% | 0.48 |
+| 2026-12-02 12:39 | invest-rescore-1 | infl-regime @jan-points | robustness | train | 1927-01 | 1989-12 | 0.39 | +11882.7% | 63.5% | 0.34 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @jan-points | robustness | train | 1927-01 | 1989-12 | 0.48 | +9277.7% | 27.0% | 1.41 |
+| 2026-12-02 12:39 | invest-rescore-1 | xmom @jan-points | robustness | train | 1927-01 | 1989-12 | 0.49 | +30000.9% | 44.5% | 1.63 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @jan-points | robustness | train | 1927-01 | 1989-12 | 0.59 | +19057.2% | 23.6% | 1.15 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040 @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.39 | +11952.6% | 63.5% | 0.23 |
+| 2026-12-02 12:39 | invest-rescore-1 | bh-stocks @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.40 | +38532.5% | 83.7% | 0.00 |
+| 2026-12-02 12:39 | invest-rescore-1 | tsmom12-m @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.48 | +7320.4% | 24.2% | 0.97 |
+| 2026-12-02 12:39 | invest-rescore-1 | cape-tilt @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.41 | +19460.8% | 61.2% | 0.54 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-tilt @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.47 | +28530.3% | 57.5% | 0.49 |
+| 2026-12-02 12:39 | invest-rescore-1 | term-tilt @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.35 | +9148.2% | 63.5% | 1.37 |
+| 2026-12-02 12:39 | invest-rescore-1 | real-tilt @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.43 | +15760.6% | 50.5% | 0.47 |
+| 2026-12-02 12:39 | invest-rescore-1 | infl-regime @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.39 | +11882.7% | 63.5% | 0.34 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.48 | +9277.7% | 27.0% | 1.41 |
+| 2026-12-02 12:39 | invest-rescore-1 | xmom @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.49 | +30000.9% | 44.5% | 1.63 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @jan-points-lag12 | robustness | train | 1927-01 | 1989-12 | 0.59 | +18642.0% | 23.5% | 1.15 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040 @post53 | robustness | oos | 1990-01 | 2025-10 | 0.67 | +2028.4% | 28.8% | 0.22 |
+| 2026-12-02 12:39 | invest-rescore-1 | bh-stocks @post53 | robustness | oos | 1990-01 | 2025-10 | 0.59 | +4022.9% | 50.3% | 0.00 |
+| 2026-12-02 12:39 | invest-rescore-1 | tsmom12-m @post53 | robustness | oos | 1990-01 | 2025-10 | 0.77 | +1428.2% | 7.6% | 0.94 |
+| 2026-12-02 12:39 | invest-rescore-1 | cape-tilt @post53 | robustness | oos | 1990-01 | 2025-10 | 0.67 | +1232.7% | 22.2% | 0.34 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-tilt @post53 | robustness | oos | 1990-01 | 2025-10 | 0.72 | +2152.2% | 33.1% | 0.65 |
+| 2026-12-02 12:39 | invest-rescore-1 | term-tilt @post53 | robustness | oos | 1990-01 | 2025-10 | 0.58 | +1527.3% | 35.0% | 1.08 |
+| 2026-12-02 12:39 | invest-rescore-1 | real-tilt @post53 | robustness | oos | 1990-01 | 2025-10 | 0.63 | +2373.7% | 41.5% | 0.78 |
+| 2026-12-02 12:39 | invest-rescore-1 | infl-regime @post53 | robustness | oos | 1990-01 | 2025-10 | 0.69 | +2051.7% | 32.7% | 0.35 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @post53 | robustness | oos | 1990-01 | 2025-10 | 0.75 | +1436.2% | 9.1% | 1.66 |
+| 2026-12-02 12:39 | invest-rescore-1 | xmom @post53 | robustness | oos | 1990-01 | 2025-10 | 0.59 | +2182.9% | 20.6% | 2.57 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @post53 | robustness | oos | 1990-01 | 2025-10 | 0.81 | +1626.1% | 10.7% | 1.28 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040 @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.67 | +2028.4% | 28.8% | 0.22 |
+| 2026-12-02 12:39 | invest-rescore-1 | bh-stocks @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.59 | +4022.9% | 50.3% | 0.00 |
+| 2026-12-02 12:39 | invest-rescore-1 | tsmom12-m @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.77 | +1428.2% | 7.6% | 0.94 |
+| 2026-12-02 12:39 | invest-rescore-1 | cape-tilt @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.67 | +1232.7% | 22.2% | 0.34 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-tilt @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.73 | +2104.2% | 30.7% | 0.54 |
+| 2026-12-02 12:39 | invest-rescore-1 | term-tilt @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.57 | +1449.9% | 34.6% | 1.06 |
+| 2026-12-02 12:39 | invest-rescore-1 | real-tilt @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.64 | +2262.7% | 37.8% | 0.57 |
+| 2026-12-02 12:39 | invest-rescore-1 | infl-regime @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.69 | +2051.7% | 32.7% | 0.35 |
+| 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.75 | +1436.2% | 9.1% | 1.66 |
+| 2026-12-02 12:39 | invest-rescore-1 | xmom @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.59 | +2182.9% | 20.6% | 2.57 |
+| 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.82 | +1630.6% | 9.7% | 1.19 |
 | 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-cape @jan-points | robustness | train | 1927-01 | 1989-12 | 0.59 | +18936.2% | 26.8% | 1.13 |
 | 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-infl @jan-points | robustness | train | 1927-01 | 1989-12 | 0.55 | +13229.0% | 28.1% | 1.29 |
 | 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-yield @jan-points | robustness | train | 1927-01 | 1989-12 | 0.56 | +17971.1% | 21.8% | 1.06 |
