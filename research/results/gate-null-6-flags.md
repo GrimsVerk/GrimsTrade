@@ -33,11 +33,10 @@ fewer than 24 rows a side. Rows: each gate's own rows (multi-asset gates: all ro
 
 Not in the table:
 
-- W21: rows 2019-2025: none before 2009 (n/a by the rule)
+- W21: rows 2019-2025, all after 2009 (n/a by the rule; not rebuilt)
+- W34: rows 1927-1963, all before 2009 (n/a by the rule; not rebuilt)
 - W31, W37, W40, W18: sparse event doses (out by the card)
-- W34: rows 1927-1963: none after 2009
-- W37: rows 2016-2025 (and an event dose)
-- W38, W39, W41, W50, W53-W57: panel gates (out by the card)
+- W38, W39, W41, W41n, W50, W53-W57, W59: panel gates (out by the card)
 - W19: FileNotFoundError: ONI file research/data/oni/oni.ascii.txt (gitignored, wide-9 lane) not in this worktree, and not in the shared cache
 - W20: FileNotFoundError: NY Fed operation files research/data/nyfed/ (gitignored, wide-10 lane) not in this worktree, and not in the shared cache
 

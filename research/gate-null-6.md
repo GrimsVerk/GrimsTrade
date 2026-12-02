@@ -1,7 +1,9 @@
 # gate-null-6: a W58-like lean is ordinary for crisis-dominated weekly doses; the rank rule keeps its size; a regime flag for every dry run
 
 Lane `gate-null-6` (2026-12-02, UTC; DEEPER methods lane). Methodology study: no strategy, no
-backtest, no new gate, no new verdict, no count change, **no adoption decision**. Card:
+backtest, no new gate, no new verdict, no count change. One convention followed from it: the run
+lead adopted Part B's dry-run line for new single-series gates (descriptive only; see "Adopted"
+below). Card:
 [`cards/gate-null-6.md`](cards/gate-null-6.md) (pushed before any number, e3e2543). Code:
 `research/lib/gatenull6.py` (`real`, `calib`, `sim1`/`simreport`: Part A; `flags`: Part B),
 `research/lib/gatenull6_rows.py` (the older gates' rows, Part B), tests
@@ -29,8 +31,9 @@ function and a descriptive table over the single-series gates.
    Gaussian doses; "both" with IAAFT 2.3-3.3%. Card: **not material** (line 5.9% / 7.3%), so
    **no threshold change is proposed**. Power of "both" against shifted-only at R^2 1%: about
    5 points lower (R 45.7 / 47.0 against 50.5 / 52.5; E2-68 48.4 / 49.2 against 53.5 / 54.4).
-3. **A lean is not a warning; it makes a false pass less likely.** P(pass | lean toward the
-   predicted sign) 0.0-1.6% against 3.0-5.2% without a lean (R: 0.7% against 4.1%). Partly
+3. **Informative by the card's rule, in the reassuring direction: a lean makes a false pass
+   rarer** (R 0.7% against 4.1%). P(pass | lean toward the predicted sign) 0.0-1.6% against
+   3.0-5.2% without a lean. Partly
    mechanical: with five placebos past -2, rank <= 2 needs a true t beyond the fourth of them.
 4. **Where W58's lean comes from (cell P, not a pure null).** One episode pinned at the real
    dose's autumn-2008 spike (2008-09-24), the rest random: the true t centres at **+1.03**
@@ -44,7 +47,8 @@ function and a descriptive table over the single-series gates.
    failed. Of the three single-series kill-only passes, W32 (Delta_x +0.01) and W36 (-0.21, just
    under the 0.25 line, on the favoured side) are not flagged and W45 is n/a (5 rows before
    2009). W58 is not flagged (Delta_x -0.11, outcome -0.08).
-6. **No verdict changes**; W58 stays dead (wrong sign). Nothing adopted.
+6. **No verdict changes**; W58 stays dead (wrong sign). Adopted after review (run lead 2): the
+   dry-run line for new single-series gates, descriptive only.
 
 ## Part A: crisis-dominated weekly doses against W58's real outcome
 
@@ -67,8 +71,14 @@ dose features only, before any t (500 draws per grid point):
 | P | E2-68 with episode 1 starting 2008-09-24 | | | 0.69 | |
 
 2,000 null simulations per cell; per simulation the true t, the 40 shifted t (k 27..105 odd)
-and 40 IAAFT surrogates of that dose (batched IAAFT, up to 100 rounds; batches stopped at
-68-76 rounds). Seed 6006.
+and 40 IAAFT surrogates of that dose (batched IAAFT, up to 100 rounds: the Gaussian batches
+stopped at 60-84 rounds; the spike, R and P batches and all four power cells ran to the
+100-round cap). Seed 6006.
+
+To regenerate: `gatenull6.py sim1 <cell> <dir>` for each of the 15 cells (G-55, G-68, G-78,
+E2-55, E2-68, E2-78, E5-55, E5-68, E5-78, R, P, R-pow-, R-pow+, E2-68-pow-, E2-68-pow+; about
+7 minutes per 2,000-simulation cell on one core), then `gatenull6.py simreport <dir>`, which
+writes `results/gate-null-6-sim.md` (all tables below, including cell P's).
 
 | Cell | shifted median: mean (5/95%) | lean 5 of 40 past 2: toward b<0 / b>0 | + median beyond 0.30 | shifted-only false passes b<0 / b>0 (mean) | both | P(pass given lean) vs not, b<0 |
 |---|---|---|---|---|---|---|
@@ -89,7 +99,7 @@ about 0.7. Full table (family SD, true-t spread, rank-only, the b > 0 conditiona
 `results/gate-null-6-sim.md`.
 
 - **Lean**: ordinary by the card (R 14.9%, all six spike cells 8.8-12.7%). It rises with acf
-  (G 4.7 -> 9.8%, E2 8.8 -> 12.7%), and spikes add 2-5 points at the same acf. The real dose,
+  (G 4.7 -> 9.8%, E2 8.8 -> 12.7%), and spikes add 2.7-5.4 points at the same acf. The real dose,
   resampled, leans most: its shifted median's 5/95% band is -0.85 / +0.86, against about
   -0.55 / +0.55 for the synthetic doses, because its few extreme weeks (2003, 2008, 2009,
   2011) are fewer and larger than the generator's.
@@ -102,13 +112,15 @@ about 0.7. Full table (family SD, true-t spread, rank-only, the b > 0 conditiona
   predicted sign makes a pass rarer, not likelier, as gate-null-5 found for panel doses.
 - **Power (threshold question only)**: effect planted so the dose explains 1% of the outcome's
   variance, 1,000 simulations per sign: R shifted-only 50.5 / 52.5%, "both" 45.7 / 47.0%;
-  E2-68 53.5 / 54.4% against 48.4 / 49.2%: "both" costs about 5 points in both. Since the current rule is not material, no threshold change is proposed
-  whatever these say.
+  E2-68 53.5 / 54.4% against 48.4 / 49.2%: "both" costs about 5 points in both. Since the
+  current rule is not material, no threshold change is proposed whatever these say.
 - **Cell P** (reported, not counted): pinning one episode at the 2008-09 spike makes the shifted
   calendars at k 95-105 (about two years later, autumn 2010, when TLT fell) lean toward b < 0
-  in about a quarter of draws (3 or more of k 95-105 past -2: 23.0%, against 2.4-3.2% with
-  random timing; this k-window count was added after the card, as a description), and moves the
-  true t to about +1. W58's pattern is what its 2008 spike does to this outcome. The rule's
+  in about a quarter of draws (3 or more of k 95-105 past -2: 23.1%, against 1.2-3.6% in the
+  null cells, R 3.2%; this k-window count was added after the card, as a description; table
+  "Cell P" in `results/gate-null-6-sim.md`), and moves the true t to about +1 (median +1.03,
+  5/95% -0.02 / +2.09; mean shifted t at k 95..105 -0.46 to -1.78). W58's pattern is what its
+  2008 spike does to this outcome. The rule's
   error in P is on the b > 0 side (5.1%), which W58 did not predict.
 
 ## Part B: the regime-shift flag over the single-series gates
@@ -121,7 +133,7 @@ predicted sign is the favoured one, |Delta_x| >= 0.25 and |Delta_y| >= 0.10; n/a
 decimals (W25 and W26 on unadjusted closes, as their run used; with today's adjusted bars they
 give -1.04 and -0.52); W19 and W20 not rebuilt (their files sit only in old worktrees; all
 their rows are after 2009, so n/a either way). Out by the card: sparse event doses (W31, W37, W40, W18), W21 and W34
-(one side of 2009 only), and the panel gates (W38, W39, W41, W50, W53-W57, and W59 from wide-34,
+(one side of 2009 only), and the panel gates (W38, W39, W41, W41n, W50, W53-W57, and W59 from wide-34,
 merged during this lane).
 
 | Gate | rows pre / post | Delta_x | Delta_y | r_break | favoured / predicted | flag | stored |
@@ -157,18 +169,20 @@ merged during this lane).
 - Multi-asset gates (W22-W25, W28) pool their assets' rows; W33's dose is its tested interaction
   F(m) x s(m); W27's is the count (the session dummy is a control).
 
-**Proposed, not adopted**: every future single-series gate prints `dry_run_line` in its dry run
-(before the first t), and the record states the flag next to the verdict. It costs nothing; it
-does not change a rule.
+**Adopted** (run lead 2, 2026-12-02, after the review of #272; without owner review because
+nobody was available, the owner may reverse it; `docs/DECISIONS.md`, `protocol.md`): every new
+single-series gate (card committed after #272 merges) prints `gatenull6.dry_run_line` in its dry
+run and shows it on the record next to the verdict. Descriptive only: it never changes a verdict,
+and the verdict rules are unchanged. Old gates are not re-run.
 
 ## What this changes in the record
 
 Nothing in any verdict or count. It answers 15(c): a W58-like lean in a weekly crisis dose's
 shifted null is ordinary (about 1 in 7 for W58's own dose with random timing) and harmless for
 size; the 0.8 "both" threshold need not drop for crisis-dominated doses (the current rule stays
-at 2.9-4.3% there). For W58 itself the lean and the wrong-sign t both follow from where its 2008
+at 2.9-4.3% there). For W58 itself the lean and the wrong-sign t are reproduced by where its 2008
 spike sits against TLT's 2008-2010 path (cell P). It answers 13(a)'s diagnostic half: the
-function exists and the table is above. The other half of 13(a), a placebo family that keeps the
+function exists, the table is above, and the dry-run line is adopted for new single-series gates. The other half of 13(a), a placebo family that keeps the
 outcome's regime alignment, is not built here.
 
 ## Guess against result
@@ -190,4 +204,6 @@ not flagged (right).
 - Part B: the 2009-01 cut and the 0.25 / 0.10 lines are gate-null-4's guess, not estimated; Delta_y
   is the raw outcome's shift, not net of controls. W19 and W20 not rebuilt.
 - IAAFT surrogates were batched (50 doses x 40); the stopping rule (no rank change anywhere in the
-  batch) stops later than per-series stopping would, so each surrogate is at least as converged.
+  batch) stops later than per-series stopping would. Spike, R and P batches hit the 100-round cap
+  (as gatenull2's per-series IAAFT can), so their surrogates match the spectrum to the cap's
+  precision, not to convergence.

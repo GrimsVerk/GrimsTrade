@@ -11,7 +11,8 @@ gates as a descriptive table.
 
     uv run python -I research/lib/gatenull6.py calib   # dose-only calibration (no outcome)
     uv run python -I research/lib/gatenull6.py real    # reproduce W58 with the fast statistic
-    uv run python -I research/lib/gatenull6.py sim     # Part A
+    uv run python -I research/lib/gatenull6.py sim1 <cell> <outdir>  # one Part A cell
+    uv run python -I research/lib/gatenull6.py simreport <outdir>     # Part A tables
     uv run python -I research/lib/gatenull6.py flags   # Part B
 
 Output: research/results/gate-null-6-*.md. Needs GRIMSTRADE_DATA (the local cache) and the
@@ -485,14 +486,34 @@ def sim_one(name: str, outdir: Path) -> None:  # pragma: no cover - needs the ca
     np.savez_compressed(outdir / f"{name}.npz", **r)  # type: ignore[arg-type]
 
 
+def late_window(r: dict[str, np.ndarray], n_late: int = 6) -> dict[str, float]:
+    """Cell P's descriptives: true-t quantiles, the mean shifted t at the last `n_late`
+    shifts (k 95..105), the share (%) with >= 3 of them <= -2, and IAAFT rounds used."""
+    t0, ts = r["t"], r["ts"]
+    o = {
+        "t_q05": float(np.quantile(t0, 0.05)),
+        "t_q50": float(np.quantile(t0, 0.5)),
+        "t_q95": float(np.quantile(t0, 0.95)),
+        "late3": float(100 * ((ts[:, -n_late:] <= -2).sum(axis=1) >= 3).mean()),
+        "rmin": float(r["rounds"].min()),
+        "rmax": float(r["rounds"].max()),
+    }
+    for j, k in enumerate(SHIFTS[-n_late:]):
+        o[f"k{k}"] = float(ts[:, len(SHIFTS) - n_late + j].mean())
+    return o
+
+
 def sim_report(raw: Path) -> str:  # pragma: no cover - needs the run files
     """Part A's tables from the per-cell arrays (sim1 runs)."""
     res = {}
+    late: dict[str, dict[str, float]] = {}
     for c in cells():
         f = raw / f"{c.name}.npz"
         if f.exists():
             with np.load(f) as z:
-                res[c.name] = summarise({k: z[k] for k in z.files})
+                arrs = {k: z[k] for k in z.files}
+            res[c.name] = summarise(arrs)
+            late[c.name] = late_window(arrs)
     lines = [
         "# gate-null-6, Part A: crisis-dominated weekly doses against W58's real outcome",
         "",
@@ -543,6 +564,25 @@ def sim_report(raw: Path) -> str:  # pragma: no cover - needs the run files
             f"{o['both_pos']:.1f} ({(o['both_neg'] + o['both_pos']) / 2:.1f}) | {cond('neg')} | "
             f"{cond('pos')} |"
         )
+    lines += [
+        "",
+        "## Cell P (pinned 2008-09-24 episode) and the late shifts k 95..105",
+        "",
+        "True t and the six latest shifted calendars (k 95, 97, .., 105 weeks: about two years",
+        "earlier, where W58's lean sat; W58: true t +1.16, shifted t -2.15 / -2.44 / -2.03 /",
+        "-1.63 / -2.12 / -2.04). IAAFT rounds: per batch of 50 doses (cap 100).",
+        "",
+        "| Cell | true t median (5/95%) | mean shifted t at k 95..105 | >= 3 of k 95..105 <= -2 "
+        "| IAAFT rounds min-max |",
+        "|---|---|---|---:|---|",
+    ]
+    for n in nul:
+        q = late[n]
+        lines.append(
+            f"| {n} | {q['t_q50']:+.2f} ({q['t_q05']:+.2f} / {q['t_q95']:+.2f}) | "
+            + " / ".join(f"{q[f'k{k}']:+.2f}" for k in SHIFTS[-6:])
+            + f" | {q['late3']:.1f} | {q['rmin']:.0f}-{q['rmax']:.0f} |"
+        )
     pw = [n for n in res if "pow" in n]
     if pw:
         lines += [
@@ -590,11 +630,10 @@ STORED = {
     "W58": "t +1.16 (wrong sign): fail",
 }
 OUT_OF_SCOPE = [
-    ("W21", "rows 2019-2025: none before 2009 (n/a by the rule)"),
+    ("W21", "rows 2019-2025, all after 2009 (n/a by the rule; not rebuilt)"),
+    ("W34", "rows 1927-1963, all before 2009 (n/a by the rule; not rebuilt)"),
     ("W31, W37, W40, W18", "sparse event doses (out by the card)"),
-    ("W34", "rows 1927-1963: none after 2009"),
-    ("W37", "rows 2016-2025 (and an event dose)"),
-    ("W38, W39, W41, W50, W53-W57", "panel gates (out by the card)"),
+    ("W38, W39, W41, W41n, W50, W53-W57, W59", "panel gates (out by the card)"),
 ]
 
 
@@ -714,7 +753,9 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
         )
         (RESULTS / "gate-null-6-calib.md").write_text(text + "\n")
     else:
-        raise SystemExit("usage: gatenull6.py real|calib|sim|flags")
+        raise SystemExit(
+            "usage: gatenull6.py real | calib | sim1 <cell> <outdir> | simreport <outdir> | flags"
+        )
     print(text)
 
 
