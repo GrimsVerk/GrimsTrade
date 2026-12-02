@@ -287,7 +287,17 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    coins kept slow, on pooled-1's 41 markets (it held on the plain US from 1994 and dragged in
    coin years); (c) a loss-gated re-share
    trigger (fast share < 0.75 x slow AND sleeve drawdown >= X; US 1930-1993 must carry it; low
-   prior: a second, tuned look at the same five windows, and US-A already fails K3 at -1.23 SE).
+   prior: a second, tuned look at the same five windows, and US-A already fails K3 at -1.23 SE);
+   (d) done, kfair-1 (#267, methods check): the in-sample constant k against an expanding
+   monthly k (`kfair1.expanding_k_x`, works on session data) for fastcap-1, reshare-1,
+   conformal-1, vol-reset-1 and fastcap-stocks-1. Own Sharpe flattered +0.03..+0.06 on the six,
+   ~0 on US 1930-1993, +0.015 pooled; same-rule differences move <= 0.026, mixed-rule ones
+   (one book in-sample) 0.035-0.047. No Sharpe condition flips; fastcap-stocks-1's `fc-ewma10`
+   K4 count goes 8 -> 9 of 23 (would pass, description only; D unchanged at -0.029). **For the
+   lead (not adopted):** a convention for own-vol comparisons (record, "Proposal"): rule X for
+   headline numbers, never mix k rules inside a pair, an exposure statement on the card for
+   crash/drawdown/breach conditions (X lets the realised share drift 0.62-0.80), and a margin or
+   both-rule report for count conditions. Do not redo.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
