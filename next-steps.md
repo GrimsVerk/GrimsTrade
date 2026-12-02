@@ -309,9 +309,9 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    vol-reset-1 and fastcap-stocks-1. Own Sharpe flattered +0.03..+0.06 on the six, ~0 on US
    1930-1993, +0.015 pooled; same-rule differences move <= 0.026, mixed-rule ones (one book
    in-sample) 0.035-0.047. No Sharpe condition flips; fastcap-stocks-1's `fc-ewma10` K4 count
-   goes 8 -> 9 of 23 (would pass, description only; D unchanged at -0.029). Its proposed
-   convention is open decision 2 above. In flight: #269 calm-drag-2 (fast-vol spikes outside
-   crashes, trend state, a trend-gated fast cap; low prior).
+   goes 8 -> 9 of 23 (would pass, description only; D unchanged at -0.029). Its convention was
+   adopted 2026-12-02 (open decisions item 2 above). In flight: #269 calm-drag-2 (fast-vol
+   spikes outside crashes, trend state, a trend-gated fast cap; low prior).
    Open: (a) the same fast-cap books on non-stock single markets (bonds, commodities, FX) with
    their own crash calendars; (b) a loss-gated re-share trigger (fast share < 0.75 x slow AND
    sleeve drawdown >= X; US 1930-1993 must carry it; low prior: a tuned second look at the same

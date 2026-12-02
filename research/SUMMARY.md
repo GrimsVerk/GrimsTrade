@@ -273,8 +273,9 @@ and run this repo; open pull requests are listed under "Still open".
   "Borrowed ideas".
 - panel-episodes-1 (#262, descriptive): **about half of that lean sits in five shared crisis
   episodes, mostly Japan 1990-1998**; the true t leans on the euro periphery instead. Nothing
-  changes. Its suggestion (a within-market rho_k column and a "drop Japan 1990-98" cell beside
-  every 21-market panel gate) is not adopted: an open decision in `next-steps.md`.
+  changes. Its suggestion (a within-market rho_k column and a "drop Japan 1990-98" cell beside every
+  21-market panel gate) is adopted 2026-12-02 by run lead 2 for new gates, descriptive only
+  (`docs/DECISIONS.md`).
 - vol-reset-1 (#263): **own-vol's reset frequency is not a Sharpe lever.** Daily against
   monthly sigma52 own-vol, with k rule, fill lag and no-trade band held equal: US 1930-1993
   +0.005 (SE 0.013), 41 markets -0.003 (SE 0.003), the six -0.011 (SE 0.018); weekly the same.
@@ -289,14 +290,14 @@ and run this repo; open pull requests are listed under "Still open".
   needed). Re-share: d -0.013 (SE 0.018), ahead in 10, but crash loss 0.77 of the twin's (0.75
   needed). The calm-day drag (2.2 and 1.8 points a year) decides. The US 1994+ sighting does
   not carry to the 10 US industries 1928-2025 (fast cap -0.034, ahead in 4 of 10).
-- kfair-1 (#267, methods check): **the in-sample constant k ("rule C") flatters own-vol books
-  a little and changes no Sharpe verdict.** Re-scored with an expanding k re-solved monthly from
-  past sigmas ("rule X"): own Sharpe +0.03 to +0.06 higher under C on the six (about 2 SE),
-  +0.015 pooled, about 0 on US 1930-1993; differences move at most 0.026 when both books use C
-  and 0.035-0.047 when only the twin does (fastcap-1, conformal-1: in the twin's favour). One
-  count flips: #266's `fc-ewma10` has 9 of 23 markets ahead under X (K4 would pass, description
-  only; pooled D -0.029 both ways). A convention is proposed, not adopted (open decision 2 in
-  `next-steps.md`).
+- kfair-1 (#267, methods check): **the in-sample constant k ("rule C") flatters own-vol books a
+  little and changes no Sharpe verdict.** Re-scored with an expanding k re-solved monthly from past
+  sigmas ("rule X"): own Sharpe +0.03 to +0.06 higher under C on the six (about 2 SE), +0.015
+  pooled, about 0 on US 1930-1993; differences move at most 0.026 when both books use C and
+  0.035-0.047 when only the twin does (fastcap-1, conformal-1: in the twin's favour). One count
+  flips: #266's `fc-ewma10` has 9 of 23 markets ahead under X (K4 would pass, description only;
+  pooled D -0.029 both ways). Its convention was adopted 2026-12-02 by run lead 2 for new cards
+  (`docs/DECISIONS.md`).
 - Engineering (eng-latest-1, #264): research cache loaders now pick only dated snapshot folders
   (`research/lib/snaps.py`; invest-1's picker had been able to take a named folder without
   ^GSPC; invest-1, invest-rescore-1 and ecy-parts-1 rerun identical); the `eu2.fixed_fees`
