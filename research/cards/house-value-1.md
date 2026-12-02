@@ -25,7 +25,7 @@ Himmelberg et al.; Greenwood, Shleifer and You (2019): run-ups predict crashes m
 
 Search before this card: W55's record and card (branch `house-price-1`); no price-to-income,
 price-to-rent or valuation-level row in `research/tries.md`, `research/ideas.md` or
-`research/gate-null.md` (grep 2026-12-02 16:35 UTC).
+`research/gate-null.md` (grep 2026-12-02 16:28 UTC).
 
 ## Data search (what was checked, before this card)
 
