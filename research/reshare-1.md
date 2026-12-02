@@ -131,3 +131,7 @@ A fixed linear timetable (21-63 weekdays) that lifts the share back to slow own-
 10-day-EWMA risk cut on the `tsmom12` sleeve, at matched exposure: better than the plain fast cap
 on Sharpe everywhere (+0.01 to +0.11), but still behind slow own-vol (dead on K3, six and US-A). The
 remaining cost is the cut's first weeks in calm-market volatility spikes, not the rebound.
+
+Later check (fastcap-stocks-1, PR #266, 2026-12-02): on 23 single non-US stock indices `rs-42`
+is level with slow own-vol on Sharpe (pooled D -0.013, SE 0.018; ahead in 10 of 23) but cuts the
+summed crash loss only to 0.77 of the twin's: dead on K1 there.
