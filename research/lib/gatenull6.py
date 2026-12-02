@@ -560,7 +560,124 @@ def sim_report(raw: Path) -> str:  # pragma: no cover - needs the run files
     return "\n".join(lines) + "\n"
 
 
+# Stored outcome of each single-series gate (gate-null.md's verdict table).
+STORED = {
+    "W19": "t -0.92: fail",
+    "W20": "t +0.37: fail",
+    "W22": "t +0.49: fail",
+    "W23": "t -1.20 (wrong sign): fail",
+    "W24": "t -0.75 (wrong sign): fail",
+    "W25": "t -1.02 (wrong sign): fail",
+    "W26": "t -0.48 (wrong sign): fail",
+    "W27": "t -0.19 (wrong sign): fail",
+    "W28": "t +1.44: fail",
+    "W29": "t +1.63: fail",
+    "W30": "t +1.68: fail",
+    "W32": "t -3.71, rank 1: PASS (kill-only), killed by R32",
+    "W33": "t +0.05: fail",
+    "W35": "t -0.87: fail",
+    "W36": "t -2.31, rank 1: PASS shifted-only (kill-only), killed by R36",
+    "W43": "t +0.07 (wrong sign): fail",
+    "W44": "t +0.24: fail",
+    "W45": "t +3.50, ranks 2/2: PASS (kill-only), killed by R45",
+    "W46": "t -1.09: fail",
+    "W47": "t +0.80: fail",
+    "W48": "t +0.58 (wrong sign): fail",
+    "W49": "t -1.20: fail",
+    "W51": "t -0.42: fail",
+    "W58": "t +1.16 (wrong sign): fail",
+}
+OUT_OF_SCOPE = [
+    ("W21", "rows 2019-2025: none before 2009 (n/a by the rule)"),
+    ("W31, W37, W40, W18", "sparse event doses (out by the card)"),
+    ("W34", "rows 1927-1963: none after 2009"),
+    ("W37", "rows 2016-2025 (and an event dose)"),
+    ("W38, W39, W41, W50, W53-W57", "panel gates (out by the card)"),
+]
+
+
+@dataclass
+class FlagRow:
+    gid: str
+    name: str
+    sign: int
+    dates: list[date]
+    dose: np.ndarray
+    y: np.ndarray
+    rebuilt_t: float
+    note: str = ""
+
+
+def monthly_gate_rows() -> list[FlagRow]:  # pragma: no cover - needs the cache
+    """W36, W44-W49 through gatenull4's loaders (card month = fit month - lag)."""
+    import gatenull4 as g4
+
+    out = []
+    for g in g4.load_gates():
+        card = g.months - g.lag
+        dates = [date(int(m) // 12, int(m) % 12 + 1, 1) for m in card]
+        x = g4._x(g.dose, g.months)
+        _, t, _, _ = g4.gate_ts(g)
+        out.append(FlagRow(g.gid, g.name, g.sign, dates, x, g.y, t))
+    return out
+
+
+def w58_rows() -> FlagRow:  # pragma: no cover - needs the cache
+    d, x = load_design()
+    xa = np.array([x[k] for k in d.dates])[:, None]
+    t0, _, _ = design_stats(d, xa)
+    rows = [d.dates[i] for i in d.row_idx]
+    return FlagRow("W58", "settlement-fails", -1, rows, xa[d.row_idx, 0], d.y, float(t0[0]))
+
+
+def flags_report() -> str:  # pragma: no cover - needs the cache
+    rows = monthly_gate_rows() + [w58_rows()]
+    missing: list[tuple[str, str]] = []
+    try:
+        import gatenull6_rows as old  # type: ignore[import-not-found]
+
+        got, missing = old.load_old()
+        rows += [
+            FlagRow(r.gid, r.name, r.sign, r.dates, r.dose, r.y, r.rebuilt_t, r.note) for r in got
+        ]
+    except ImportError:
+        missing.append(("W19-W35, W43, W51", "loader module absent"))
+    rows.sort(key=lambda r: int(r.gid[1:]))
+    sg = {1: "+", -1: "-", 0: "0"}
+    lines = [
+        "# gate-null-6, Part B: the regime-shift diagnostic over the single-series gates",
+        "",
+        "Descriptive only: no verdict flips, no count change. Delta = (mean on rows dated",
+        f">= {CUT} minus mean before) / SD on the gate rows, for the dose (true calendar) and",
+        "the outcome; r_break = p (1 - p) Delta_x Delta_y; favoured = sign(Delta_x Delta_y);",
+        "FLAG when favoured = predicted and |Delta_x| >= 0.25 and |Delta_y| >= 0.10; n/a with",
+        "fewer than 24 rows a side. Rows: each gate's own rows (multi-asset gates: all rows).",
+        "",
+        "| Gate | rows (pre / post) | rebuilt t | Delta_x | Delta_y | r_break | favoured | "
+        "predicted | flag | stored |",
+        "|---|---|---:|---:|---:|---:|:-:|:-:|---|---|",
+    ]
+    dry = ["", "## Dry-run lines (as a future gate would print them)", ""]
+    for r in rows:
+        f = regime_flag(r.dates, r.dose, r.y, r.sign)
+        flag = "n/a" if f.flag is None else ("**FLAG**" if f.flag else "-")
+        lines.append(
+            f"| {r.gid} `{r.name}` | {f.n_pre} / {f.n_post} | {r.rebuilt_t:+.2f} | "
+            f"{f.delta_x:+.2f} | {f.delta_y:+.2f} | {f.r_break:+.3f} | {sg[f.favoured]} | "
+            f"{sg[r.sign]} | {flag} | {STORED.get(r.gid, '')} |"
+        )
+        dry.append(f"- {dry_run_line(r.gid, f, r.sign)}")
+    lines += ["", "Not in the table:", ""]
+    lines += [f"- {g}: {why}" for g, why in OUT_OF_SCOPE + missing]
+    return "\n".join(lines + dry) + "\n"
+
+
 def main(arg: str) -> None:  # pragma: no cover - needs the cache
+    if arg == "flags":
+        text = flags_report()
+        (RESULTS / "gate-null-6-flags.md").write_text(text)
+        print(text)
+        return
     if arg == "simreport":
         text = sim_report(Path(sys.argv[2]))
         (RESULTS / "gate-null-6-sim.md").write_text(text)
