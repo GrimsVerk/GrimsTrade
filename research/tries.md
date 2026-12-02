@@ -5246,3 +5246,11 @@ Never edit or delete a row.
 | 2026-12-02 17:55 | ownvol-invested-1 | inv52-C@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.05 | +3082.2% | 15.7% | 0.19 |
 | 2026-12-02 17:55 | ownvol-invested-1 | descriptive (not a try): pooled-41 re-entries 967; realised vol / sigma in the 182 days after re-entry: sigma52 1.45, inv52 0.82; other invested days 1.00, 0.94 (research/ownvol-invested-1.md) | note | train | 1928-07-11 | 2025-10-31 | - | - | - | - |
 | 2026-12-02 17:57 | ownvol-invested-1 | post-hoc diagnostic (uncarded, after the verdict, not a try): sleeve mean / vol on invested days, 182 days after a re-entry vs other: US-A 1.55 vs 0.55, US-B 1.31 vs 0.59, pooled-41 mean 0.82 vs 0.48 (35 of 41 markets higher), six 0.88 vs 0.98 (4 re-entries) (research/results/ownvol-invested-1-posthoc.md) | note | train | 1928-07-11 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv52-X@us-US-A (post-review: session-day invested flag) | robustness | train | 1930-07-01 | 1993-12-31 | 0.70 | +29619.9% | 35.1% | 0.14 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv-cal-X@us-US-A (post-review: session-day invested flag) | note | train | 1930-07-01 | 1993-12-31 | 0.70 | +30696.6% | 37.8% | 0.21 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv52-C@us-US-A (post-review: session-day invested flag) | robustness | train | 1930-07-01 | 1993-12-31 | 0.69 | +15613.1% | 22.6% | 0.17 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv52-X@us-US-B (post-review: session-day invested flag) | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +881.6% | 16.3% | 0.20 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv-cal-X@us-US-B (post-review: session-day invested flag) | note | train | 1994-01-01 | 2025-10-31 | 0.61 | +865.6% | 16.0% | 0.26 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv52-X@six-S (post-review: weekday-only invested flag, check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.05 | +2258.4% | 13.7% | 0.22 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv-cal-X@six-S (post-review: weekday-only invested flag, check) | note | train | 1997-02-01 | 2025-10-31 | 1.05 | +2211.3% | 13.2% | 0.21 |
+| 2026-12-02 18:09 | ownvol-invested-1 | inv52-C@six-S (post-review: weekday-only invested flag, check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.07 | +3283.1% | 15.9% | 0.20 |

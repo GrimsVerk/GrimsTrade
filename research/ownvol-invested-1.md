@@ -39,10 +39,10 @@ of risk.**
 | `inv52` (last 52 invested weeks) minus `slow-d` (sigma52), rule X | d | SE | Condition |
 |---|---:|---:|---|
 | K1: pooled-41, mean per-market weekly Sharpe (needs z >= 1.28) | -0.010 | 0.016 | **kills** (z -0.66) |
-| K2: US-A 1930-07..1993-12 (needs d > 0) | **-0.092** | 0.031 | **kills** (-3.0 SE) |
-| K3: US-A crash loss per unit mean share (kills above 1.05 x twin) | 2.25 vs 1.97 | | **kills** (ratio 1.14; rule C 1.99 vs 1.68, ratio 1.19) |
+| K2: US-A 1930-07..1993-12 (needs d > 0) | **-0.092** (post-review -0.094) | 0.031 | **kills** (-3.0 SE) |
+| K3: US-A crash loss per unit mean share (kills above 1.05 x twin) | 2.25 vs 1.97 | | **kills** (ratio 1.14; rule C 1.99 vs 1.68, ratio 1.19; post-review 1.15 and 1.19) |
 | shown: US-B 1994..2025 | -0.022 | 0.036 | |
-| shown: the six 1997-02..2025-10 | +0.010 | 0.026 | (rule C -0.009, SE 0.029) |
+| shown: the six 1997-02..2025-10 | +0.010 | 0.026 | (rule C -0.009, SE 0.029; weekday-flag check +0.020, SE 0.028) |
 | shown: pooled-41 under rule C | -0.019 | 0.018 | |
 | shown: `inv-cal` (invested weeks of the trailing 52 only), pooled-41 / US-A / six | -0.007 / -0.082 / +0.014 | 0.013 / 0.031 / 0.016 | reference, not selectable |
 
@@ -104,7 +104,27 @@ remembers the volatile weeks just before the exit.
 
 ## Card against run (deviations and disclosures)
 
-- None in the data, books, estimators, k rules, measures or kill rule.
+- **Deviation in the estimator (found in the PR review, fixed after the verdict).** The card
+  says a week is invested if the sleeve held a position on at least one *return* day. On the US
+  calendar grid the first run flagged weeks by the gross on any calendar day
+  (`us_frames`, `fr.gross`). So the week of a Friday entry counted as invested through its
+  Saturday and Sunday, although no session was held in it. That affected 55 weeks over US
+  1926-2025. `us_frames` now masks `held` to session days (`us_sessions`). The post-review run
+  (`ownvolinv1.py --review`, tables in
+  [`results/ownvol-invested-1-review.md`](results/ownvol-invested-1-review.md), 8 new tries rows
+  marked "post-review"; the first run's rows are not edited) gives US-A `inv52` d **-0.094** (SE
+  0.031) against the first run's -0.092, and crash loss per share 2.257 against 1.967 (ratio
+  1.15; rule C 1.19). US-B: -0.023 (SE 0.037). The verdict does not change. Pooled-41 is
+  unaffected: its position array is per session. The PR reviewer measured the same US-A number
+  independently (0.700, d -0.094).
+- **The same weekend issue on the six's grid (post-review check).** There the gross is carried
+  over weekends, when only the coins trade, so a Friday entry into ETFs only also made its week
+  invested. The six's definition is unchanged. As a check, a weekday-only flag changes 12 weeks
+  and gives the six's `inv52` d +0.020 (SE 0.028) against +0.010 (rule C +0.007, SE 0.030). The
+  six were never deciding.
+- All headline tables above and the post hoc return-per-risk table are from the first run (the
+  post hoc split also uses the first run's US flag). Numbers marked "post-review" come from the
+  second run. Otherwise there is no deviation in the data, books, k rules, measures or kill rule.
 - The card's first clock estimate ("~18:00") was wrong; it was set to "~17:45" in a second
   commit at 17:49 UTC, before any code was written. The first commit time (17:48) is the record.
 - Run order: offline tests, then one `--check` run that printed only the twin's reproduction
@@ -118,11 +138,12 @@ remembers the volatile weeks just before the exit.
 
 ## Counts
 
-20 rows in `tries.md`: 1 `variant` (`inv52-X@pooled-41`), 1 `baseline` (`slow-d-X@pooled-41`,
+28 rows in `tries.md`: 1 `variant` (`inv52-X@pooled-41`), 1 `baseline` (`slow-d-X@pooled-41`,
 kfair-1's `ov-d-X66` re-scored), 12 `robustness` (rule C pair on pooled-41; `slow-d` and
 `inv52` under X on US-A, US-B, the six and under C on US-A and the six), 4 `note` for the
 `inv-cal` reference (pooled-41, US-A, US-B, the six), 2 `note` for the mechanism and the post hoc
-table. Pooled Sharpe cell = mean per-market weekly Sharpe. The project bar
+table; then 8 post-review rows (5 `robustness`, 3 `note`: `inv52` X and C and `inv-cal` on US-A
+and the six, `inv52` X and `inv-cal` on US-B). Pooled Sharpe cell = mean per-market weekly Sharpe. The project bar
 (`research/register/BAR.md`) is not approached; `register/BAR.md` not edited.
 
 ## Caveats

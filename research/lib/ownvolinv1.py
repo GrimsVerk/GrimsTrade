@@ -224,10 +224,11 @@ PAIRS = (("inv52 X", "slow-d X"), ("inv-cal X", "slow-d X"), ("inv52 C", "slow-d
 
 def frame_run(
     fr: fc.Frame, held: np.ndarray, start: int, win: tuple[date, date],
-    deciding: Sequence[fc.Window], shown: Sequence[fc.Window],
+    deciding: Sequence[fc.Window], shown: Sequence[fc.Window], flag: np.ndarray | None = None,
 ) -> dict[str, object]:  # fmt: skip
+    """`flag` (default `held`) marks the steps that make a week invested."""
     o = kf.ords_of(fr.days)
-    sg = week_sigmas(o, fr.ex, held, start)
+    sg = week_sigmas(o, fr.ex, held if flag is None else flag, start)
     same = np.allclose(sg.s52, fr.sig52, equal_nan=True, rtol=0, atol=1e-12)
     if not same:
         raise AssertionError(f"{fr.name}: sigma52 does not reproduce the frame's")
@@ -266,22 +267,115 @@ def kills(us_a: dict[str, object], pooled: dict[str, object]) -> dict[str, bool]
 # --- frames ---
 
 
-def six_frame() -> dict[str, object]:
+def six_frame(weekdays_only: bool = False) -> dict[str, object]:
+    """`weekdays_only` (post-review check): a week is invested only if a position was held
+    on a weekday; the six's grid carries the gross over weekends, when only the coins trade."""
     fr, info = fc.six()
     start = int(info["first_invested"])
     held = np.concatenate([[0.0], fr.gross[:-1]])  # gross is dated at the decision
-    return frame_run(fr, held, start, SIX, fc.F6, fc.SHOWN)
+    flag = None
+    if weekdays_only:
+        flag = np.where([d.weekday() < 5 for d in fr.days], held, 0.0)
+    return frame_run(fr, held, start, SIX, fc.F6, fc.SHOWN, flag)
 
 
-def us_frames() -> dict[str, dict[str, object]]:
+def us_sessions(days: Sequence[date]) -> np.ndarray:
+    """True on the calendar days that are sessions of fastcap-1's US frame (Ken French's
+    daily file, the same snapshot `fastcap1.us` reads)."""
+    import trend_1926 as t
+    from macro import cache_root
+    from snaps import latest_dated
+
+    snap = latest_dated(cache_root() / "french")
+    fac = t.parse_factors(t._lines(snap / "F-F_Research_Data_Factors_daily_CSV.zip"), fc.LAST)
+    return np.array([d in fac for d in days])
+
+
+def us_frames(session_flag: bool = True) -> dict[str, dict[str, object]]:
+    """`held` is the gross on session days only (the card's \"held on a return day\"; fixed
+    after the PR review). `session_flag=False` gives the first run's flag (gross on any
+    calendar day, so the weekend after a Friday entry made that week invested)."""
     fr, level = fc.us()
-    start = next(i for i, d in enumerate(fr.days) if fr.gross[i] > 0 and d.weekday() < 5)
+    ses = us_sessions(fr.days)
+    held = np.where(ses, fr.gross, 0.0) if session_flag else fr.gross
+    start = int(np.flatnonzero(ses & (fr.gross > 0))[0])
     allw = fc.fast_falls(fr.days, level)
     out = {}
     for key, win in (("US-A", US_A), ("US-B", US_B)):
         ws = [w for w in allw if w[1] >= win[0] and w[2] + timedelta(days=fc.REBOUND) <= win[1]]
-        out[key] = frame_run(fr, fr.gross, start, win, ws, ())
+        out[key] = frame_run(fr, held, start, win, ws, ())
     return out
+
+
+def review() -> None:
+    """Post-review run: US frames with the session-day flag, the six with a weekday-only
+    flag; the count of weeks whose flag changes. Writes results/<IDEA>-review.md (+ .json);
+    `--log` appends its rows."""
+    res: dict[str, object] = {}
+    us = us_frames(True)
+    res["US-A"], res["US-B"] = us["US-A"], us["US-B"]
+    res["six weekdays"] = six_frame(True)
+    fr, _ = fc.us()
+    ses = us_sessions(fr.days)
+    o = kf.ords_of(fr.days)
+    st = int(np.flatnonzero(ses & (fr.gross > 0))[0])
+    a = week_sigmas(o, fr.ex, fr.gross, st).invested
+    b = week_sigmas(o, fr.ex, np.where(ses, fr.gross, 0.0), st).invested
+    f6, info = fc.six()
+    h6 = np.concatenate([[0.0], f6.gross[:-1]])
+    o6, s6 = kf.ords_of(f6.days), int(info["first_invested"])
+    c = week_sigmas(o6, f6.ex, h6, s6).invested
+    dd = week_sigmas(o6, f6.ex, np.where([d.weekday() < 5 for d in f6.days], h6, 0.0), s6)
+    res["weeks changed"] = {"US (1926-2025)": int((a != b).sum()),
+                            "six": int((c != dd.invested).sum())}  # fmt: skip
+    rd = RESEARCH / "results"
+    (rd / f"{IDEA}-review.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    lines = ["# ownvol-invested-1, post-review run (tables)", "",
+             "Written by `lib/ownvolinv1.py --review` after the PR review. US frames: a week is "
+             "invested only if a position was held on a session day (the card's rule; the first "
+             "run counted the weekend after a Friday entry). The six: weekday-only flag, a check "
+             "(the six's own definition is unchanged). Weeks whose flag changes: "
+             f"{res['weeks changed']}.", ""]  # fmt: skip
+    for key in ("US-A", "US-B", "six weekdays"):
+        lines += frame_lines(key, res[key])  # type: ignore[arg-type]
+    lines += [
+        "Mechanism (as in the main tables): re-entries, days the sigmas differ, median inv52 / "
+        "sigma52, days in phase, fv/sigma (slow-d / inv52 / inv-cal) in phase and other, share "
+        "slow-d / inv52 in phase and other.",
+        "",
+        "| Set | Re-entries | Differ | inv52 / s52 | Phase days | fv/sigma, phase | "
+        "fv/sigma, other | Share, phase | Share, other |",
+        "|---|---:|---:|---:|---:|---|---|---|---|",
+    ]
+    for key in ("US-A", "US-B", "six weekdays"):
+        lines.append(mech_lines(key, res[key]["mech"]))  # type: ignore[index]
+    (rd / f"{IDEA}-review.md").write_text("\n".join(lines) + "\n")
+    if "--log" in sys.argv:
+        tries = RESEARCH / "tries.md"
+        if "(post-review" not in tries.read_text().split(f"| {IDEA} |", 1)[-1]:
+            now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
+            rows = []
+            for key in ("US-A", "US-B", "six weekdays"):
+                f = res[key]
+                bk: dict[str, dict[str, float]] = f["books"]  # type: ignore[index]
+                lo, hi = f["win"]  # type: ignore[index]
+                tag = "six-S" if key.startswith("six") else f"us-{key}"
+                why = ("weekday-only invested flag, check" if key.startswith("six")
+                       else "session-day invested flag")  # fmt: skip
+                for r in ("inv52 X", "inv-cal X", "inv52 C"):
+                    if key == "US-B" and r.endswith(" C"):
+                        continue
+                    kind = "note" if r == "inv-cal X" else "robustness"
+                    m = bk[r]
+                    rows.append(
+                        f"| {now} | {IDEA} | {r.replace(' ', '-')}@{tag} (post-review: "
+                        f"{why}) | {kind} | train | {lo} | {hi} | {m['sharpe']:.2f} | "
+                        f"{m['total']:+.1%} | {m['mdd']:.1%} | {m['turnover']:.2f} |\n"
+                    )
+            with tries.open("a") as fh:
+                fh.writelines(rows)
+            print("logged", len(rows), "rows")
+    print("\n".join(lines))
 
 
 # --- pooled-41 ---
@@ -577,6 +671,9 @@ def tries_rows(res: dict[str, object]) -> list[str]:
 
 
 def main() -> None:
+    if "--review" in sys.argv:
+        review()
+        return
     res: dict[str, object] = {"frames": {}}
     frames: dict[str, object] = res["frames"]  # type: ignore[assignment]
     frames |= us_frames()
