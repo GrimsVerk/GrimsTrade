@@ -274,9 +274,9 @@ stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (
 on W38, W39, W41, W50, W63.
 
 Merged after summary-16 (#290, 22:26 UTC); summary-17 folds them into
-`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,364 tries,
+`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,368 tries,
 N 1,178, N_eff 534, z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed;
-66 gates, four kill-only passes, each killed by its replication; bar 0.10 / 127 = 0.00079 (W42,
+68 gates, four kill-only passes, each killed by its replication; bar 0.10 / 127 = 0.00079 (W42,
 W52, W67 unused).
 - #292 acf-rule-1: lag-1 acf misses jittery persistence (only W63); synthetic size kept (4.3-5.7%), no rule change; W63 clean 9.0% -> 5.5% under "both"; shown line proposed, not adopted.
 - #293 panel-tdrop-1: no 1-3-market drop halves W53's true t (no null); 11 of the other 13 halved by a single or pair drop.
@@ -289,12 +289,13 @@ W52, W67 unused).
 - #300 wide-42: W69 `debt-breadth` fails on the IAAFT rank (t +5.87, ranks 1/41 and 3/41; kill-only, 1880-1934); new mechanism; 66 gates.
 - #301 w38-sweden-1: W38's Sweden weight is joint dose x returns, mostly outcomes 1920-1921; card's data rule "data quirk", post hoc a shared post-WWI rebound.
 - #302 annual-size-1: pre-1939 JST world designs: W68's conservative under every rule; on W69's slow outcome NW t no evidence (|t| >= 2 in 28-50%), forward calendar alone oversized (7.1-11.0%), IAAFT sized; 1914 step breaks every rule there; cell R partly aligned (disclosed, upper reading); no verdict change; 16(l).
+- #304 wide-43: W71 `contraction-prevalence` fails (t +1.58, ranks 4/41 and 4/41; 1951-2016; W38's mechanism; R71 not run); 1984-2016 t +3.53 a shown cell, not a lead; 67 gates.
+- #303 zc-curve-1: keyless curves cached; W70 `inflation-uncertainty-curve` fails on the wrong side (DK t -2.49, ranks 41/41 and 40/41; #284 condition fails too), largely from mixing zero and par pricing (reviewer's post hoc check, all as par t -0.24); W24's mechanism; 68 gates.
 
-Lanes in flight at the time of writing (summary-17, 23:35 UTC; open PRs): #303 zc-curve-1
-(keyless zero/par curves; W70 reserved for its duration-neutral curve trade; queue 16(h); in
-review), #304 wide-43 (W71 `contraction-prevalence`, queue 16(e); in review), #305 panel-snull-2
-(S null on the older panel gates; queue 14(g2); running). All lanes listed as in flight by
-summary-16 (#284, #292, #293, #295, #296) are merged, as is #302 annual-size-1.
+Lanes in flight at the time of writing (summary-17 pass 2; open PRs): #305 panel-snull-2 (S
+null on the older panel gates; queue 14(g2); applying review fixes). All lanes listed as in
+flight by summary-16 (#284, #292, #293, #295, #296) are merged, as are #302 annual-size-1, #303
+zc-curve-1 (W70) and #304 wide-43 (W71).
 
 ## Lane queue (each from `main`)
 
@@ -603,10 +604,13 @@ summary-16 (#284, #292, #293, #295, #296) are merged, as is #302 annual-size-1.
    dispute with `credit-boom-leverage`, survey-8, parked; wide-38's channel check, corr +0.30
    with crisis clusters, is post hoc): DONE as #295 wide-41 (W68 fails, t -1.16, rank 10/41);
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
-   economies with rising unemployment as a world bad-times dose; score 5, untested);
-   (f) in flight at summary-17 (23:35 UTC): zc-curve-1 (#303, (h); W70 reserved), wide-43
-   (#304, (e); W71), panel-snull-2 (#305, 14(g2)). Do not start these again. Merged/done:
-   annual-size-1 (#302, see (l)), acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
+   economies with rising unemployment as a world bad-times dose; score 5, untested): DONE (wide-43, #304, do
+   not redo): W71 fails on 1951-2016 (t +1.58, rank 4 of 41; counted under W38's mechanism; R71 not
+   run; shown cell 8 (not gating, about three recessions, not a lead): 1984-2016 t +3.53, 1951-1983
+   -0.96); follow-ups in `research/wide-43.md`;
+   (f) in flight at summary-17 (pass 2): panel-snull-2 (#305, 14(g2)). Do not start it again.
+   Merged/done: zc-curve-1 (#303, (h); W70), wide-43 (#304, (e); W71), annual-size-1 (#302, see
+   (l)), acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
    panel-dk-size-1 (#284, 14(g)), w66-capital-1 (#296, see (i)), chf-drop-1 (#299, see (j)),
    commod-flip-1 (#297, 11(f)), lomo-null-1 (#298, 14(i3)), wide-42 (#300, W69), w38-sweden-1
    (#301, 14(j3)), wide-39 (W66, #291), wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289,
@@ -614,9 +618,15 @@ summary-16 (#284, #292, #293, #295, #296) are merged, as is #302 annual-size-1.
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
    (or uses all overlapping boxes) before its gate (recommended, not binding; `wide35.dfa_alpha`
    stays unchanged); W60/W63 are not reopened;
-   (h) WIDER, from wide-40 (#294): a keyless zero-coupon curve per country (central-bank
-   published) for an affine term-premium estimate or a 2y-10y duration-neutral trade, the
-   tradable outcome Wright's level claim needs.
+   (h) DONE (zc-curve-1, #303, do not redo): keyless month-end curves cached (5y/10y for JP, GB,
+   CH, CA, DE, SE, NO, US from 1988 or earlier, 2y for six; cache `zc-curve-1/2026-12-02/` under
+   the cache root, loader `research/lib/zccurve1.py`); W70 duration-neutral 5y-10y trade on W66's
+   dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
+   mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
+   term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
+   against the model TP level, Wright's actual claim, card first; (h2) WIDER: the 5y-10y trade
+   (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
+   (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
    3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
    of return and by country, with episode and leave-2021/2022/2023-out refits. Card's rule

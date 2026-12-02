@@ -176,9 +176,11 @@ and run this repo; open pull requests are listed under "Still open".
   sample on JST 1880-1977 (t -0.54, tercile book Sharpe -0.10, #282), and inflation uncertainty
   in term premia (Wright 2011) as long memory of inflation, on US long bonds (t -0.62, #275) and
   across seven other countries' bonds (t -0.70, #281), and as inflation uncertainty itself on
-  the same seven (t -1.59 on the wrong side, #291).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,364 tries logged
-  (50 new since summary-16's 5,314; the register reads every pushed branch, open ones
+  the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
+  (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
+  check, #303).
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,368 tries logged
+  (54 new since summary-16's 5,314; the register reads every pushed branch, open ones
   included), worth between 11 and 534 independent shots depending on how they are counted; the
   bar uses the cautious 534. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
@@ -202,7 +204,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 66 gates, four
+- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 68 gates, four
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -278,18 +280,19 @@ and run this repo; open pull requests are listed under "Still open".
   `inflation-memory` and W61 `claims-slowing` (#275), W62 `cycle-sync` (#278), W63
   (W60's dose across countries, #281), W64 `country-reversal` (#282), W65 `fincycle-sync`
   (#286, W62's mechanism) and W66 (inflation uncertainty across countries, #291, counted under
-  W24's mechanism), W68 `credit-boom-breadth` (#295, W51's mechanism) and W69 `debt-breadth`
-  (#300); all but W53 failed at the gate. W42 and W52 are
+  W24's mechanism), W68 `credit-boom-breadth` (#295, W51's mechanism), W69 `debt-breadth`
+  (#300), W71 `contraction-prevalence` (#304, W38's mechanism) and W70
+  `inflation-uncertainty-curve` (#303, W24's mechanism); all but W53 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  W69). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W70 and W71). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-02 (late evening, #284, #292-#302)
+## Verdicts of 2026-12-02 (late evening, #284, #292-#304)
 
 #291 (W66) and #294 (wide-40) are in the evening section above (summary-16).
 
@@ -413,11 +416,36 @@ and run this repo; open pull requests are listed under "Still open".
   (W68 and W69 stay dead; R68 and R69 not run); nothing adopted. Proposed for the lead: let the
   IAAFT family gate at every acf on these designs, and read the dry run's 1914 flag as a size
   warning (follow-ups in `next-steps.md` 16(l)).
+- wide-43 (#304): **W71 `contraction-prevalence` fails** (wide-35's K4: the share of 16 JST
+  economies whose unemployment rate rose from t-1 to t, used from mid t+1, as a world bad-times
+  dose for the countercyclical premium; world equity over bills over t+2..t+4; 66 annual rows,
+  dose years 1951-2016, a post-war gate because pre-1913 unemployment covers at most 8-9
+  countries): b +0.106 log points a year per unit (+2.83% a year per SD), NW t +1.58 on the
+  predicted sign, rank 4 of 41 earlier-dose calendars (gating) and 4 of 41 IAAFT surrogates
+  (shown, acf1 0.38); R71 not run. The shifted null is centred and ordinary (SD 1.07). Shown
+  cell 8 (not gating, about three recessions, not a lead): dose years 1984-2016 t +3.53,
+  1951-1983 -0.96. Counted under W38's mechanism (a third dose after W38 and W59); 67 gates.
+- zc-curve-1 (#303): **keyless government curves cached for W66's panel, and W70
+  `inflation-uncertainty-curve` fails on the wrong side** (W66's dose against a duration-neutral
+  5y-10y curve trade, long 10y and short h x 5y, relative to the other countries; 2,471
+  country-months 1991-2024): b -2.53% per unit of D, DK t -2.49 against a predicted b > 0, ranks
+  41 of 41 earlier-dose calendars and 40 of 41 IAAFT surrogates (both gating); #284's extra
+  kill condition fails too (S null percentile 1.5, 95% |t| 2.03; #284 merged six minutes before
+  the card, which missed it). The wrong-sign t is post hoc and fragile (1991-2007 t -0.01;
+  Switzerland and Germany carry it) and largely comes from mixing zero-curve (roll-down) and par
+  (no roll-down) pricing (reviewer's post hoc check: all seven priced as par t -0.24). No
+  replication sample exists (curves start 1985-88). Counted under W24's mechanism (after W66).
+  Counts after W70 and W71: **127 / 29 / 68, four kill-only passes, each killed by replication;
+  bar 0.10 / 127 = 0.00079** (`gate-null.md`). W42, W52 and W67 are unused.
 - `BAR.md` regenerated by this update in the order `research/register/README.md` states:
-  5,364 tries (50 new since summary-16), N 1,178, N_eff 534, z 4.72 (rows through 2026-12-02
-  23:20 UTC; summary-17; the register reads open branches too). One panel-dk-size-1 note row
-  contains `|t|`, whose bars split the markdown table, so the register reads its kind as "t";
-  it has no Sharpe, so N and the bar are unaffected.
+  5,368 tries (54 new since summary-16), N 1,178, N_eff 534, z 4.72 (rows through 2026-12-02
+  23:21 UTC; summary-17, after merging main with #303 and #304; the register reads open
+  branches too). One panel-dk-size-1 note row contains `|t|`, whose bars split the markdown
+  table, so the register reads its kind as "t"; it has no Sharpe, so N and the bar are
+  unaffected. W70's screen row is in the register twice: once with the lane's corrected time
+  (23:03) and once with an earlier 23:20 time typo that summary-17's first pass had already
+  pushed in `tries.jsonl`; the register only grows, so the stale id stays (one extra screen
+  row, no Sharpe; N and the bar unaffected).
 
 ## Verdicts of 2026-12-02 (evening, #269-#294)
 
@@ -837,11 +865,9 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-02 23:35 UTC): #303 zc-curve-1 (keyless zero/par
-  curves for W66's panel; W70, a duration-neutral curve trade; in review), #304 wide-43 (W71
-  `contraction-prevalence`, queue 16(e); in review) and #305 panel-snull-2 (the S null on the
-  older panel gates W38, W39, W41, W41n, W50, W63; descriptive, not re-scored; running). main's
-  red CI was fixed by #247, #252 and #257.
+- Open at the time of writing (2026-12-02 23:45 UTC, summary-17 pass 2): #305 panel-snull-2 (the S null
+  on the older panel gates W38, W39, W41, W41n, W50, W63; descriptive, not re-scored; applying
+  review fixes). main's red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
@@ -876,11 +902,11 @@ None of the rows is a proven edge.
   `results/smooth-screen-1.md`), `rail-1.md`, `corp-credit-1.md`, `gate-null-5.md`,
   `house-price-1.md`, `panel-episodes-1.md`, `vol-reset-1.md`, `house-value-1.md`,
   `fastcap-stocks-1.md`, `wide-33.md`, `kfair-1.md`, `calm-drag-2.md`, `ownvol-invested-1.md`,
-  `reentry-lean-1.md`, `reentry-placebo-1.md`, `wide-34.md` to `wide-42.md`, `dfa-grid-1.md`, `irish-dose-1.md`, `jst-credit-smooth-1.md`, `gate-null-6.md`,
+  `reentry-lean-1.md`, `reentry-placebo-1.md`, `wide-34.md` to `wide-43.md`, `dfa-grid-1.md`, `irish-dose-1.md`, `jst-credit-smooth-1.md`, `gate-null-6.md`,
   `panel-cycle-1.md`, `infl-memory-xc-1.md`, `w54-lomo-1.md`, `panel-lomo-2.md`,
   `acf-rule-1.md`, `panel-tdrop-1.md`, `w66-capital-1.md`,
   `commod-flip-1.md`, `panel-dk-size-1.md`, `chf-drop-1.md`, `lomo-null-1.md`,
-  `w38-sweden-1.md`, `annual-size-1.md`; every gate in
+  `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
