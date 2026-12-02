@@ -196,9 +196,10 @@ Afternoon merges (#258 at 14:03, just before #260, then everything after #260; s
 - #264 eng-latest-1: dated-only cache snapshots, `eu2.fixed_fees` fixed, research-universe tests.
 - #265 house-value-1: W56 `house-value` fails (t -2.24, ranks 11/41 and 4/41); counts 120/29/54.
 - #266 fastcap-stocks-1: fast cap and re-share dead on 23 non-US stock indices, each narrowly (K4 8/23; K1 0.77).
+- #268 wide-33 (17:23 UTC): W57 `deficit-premium` and W58 `settlement-fails` both fail on the wrong sign; counts 122/29/56.
 
-Open at the time of writing (17:05 UTC): #267 kfair-1 (in-sample constant k against expanding
-k), #268 wide-33 (W57 `deficit-premium`, W58 `settlement-fails`), #269 calm-drag-2 (fast-vol spikes outside
+Open at the time of writing (17:30 UTC): #267 kfair-1 (in-sample constant k against expanding
+k), #269 calm-drag-2 (fast-vol spikes outside
 crashes, trend state, a trend-gated fast cap), this summary-15.
 
 Incident 13:05 UTC: the conformal-1 branch was deleted for under a minute (about 25 s) by a re-push with an
@@ -227,7 +228,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), W55 (`house-price`: BIS real house-price growth across 21 markets, fails t -1.37, house-price-1), W56 (`house-value`: IHPD price-to-income gap, fails t -2.24 ranks 11/41 and 4/41, house-value-1), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the five-episode drop of the W53-W55 shifted nulls (#262), own-vol reset frequency (#263), the fast cap and re-share on single stock markets (#266), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), W55 (`house-price`: BIS real house-price growth across 21 markets, fails t -1.37, house-price-1), W56 (`house-value`: IHPD price-to-income gap, fails t -2.24 ranks 11/41 and 4/41, house-value-1), W57 (`deficit-premium`: current-account balance vs its own past five years across 21 markets, wrong sign t +1.91, wide-33), W58 (`settlement-fails`: NY Fed Treasury fails on TLT, wrong sign t +1.16, wide-33), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the five-episode drop of the W53-W55 shifted nulls (#262), own-vol reset frequency (#263), the fast cap and re-share on single stock markets (#266), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028); the fast-crash risk dials: adaptive-conformal cap (#251), fast daily loss cap with 5/10/21-day half-lives and weekly resets (#253), fixed-timetable re-share after the fast cut with N 21/42/63 (#256); `ecy-trend`'s train rescore and part attribution (#250, #254) and `cape-infl-trend` (dead); the smoothing screen (#246); the shared-break null study (#248). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
@@ -292,8 +293,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (b) `alfredgraph.csv` returns at most 12 vintages per request, silently: batch by 12.
    web.archive.org refuses this network (429; patent-gate-1, #244): lanes that need the Wayback Machine fail here.
    (c) V1 `deficit-premium` (cross-country current account, score 6): FRED's OECD MEI
-   current-account series end 2013-14; now in flight as W57 in wide-33 (#268, World Bank WDI
-   with a fixed July t+1 lag).
+   current-account series end 2013-14; gated as W57 in wide-33 (#268, World Bank WDI with a
+   fixed July t+1 lag): wrong sign, dead (item 15).
 10. Done and folded elsewhere: hh-credit-1's (a) panel shifted null (#259) and (b) corporate
    credit (#258); see item 14 for the panel lanes' open ideas.
 11. Risk sizing (#251, #253, #256, #263, #266; each needs its own card). Done, do not redo:
@@ -339,3 +340,15 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    and vintaged; no OECD price-to-rent series was found on FRED/ALFRED. Re-gating W55's
    latest-vintage (t -1.81) or 2001-2024 (t -2.01) cells, or W56's latest-release cell
    (t -3.92, not as-known), would be a tuned second look: not without new years.
+15. From wide-33 (#268): W57 `deficit-premium` (b +0.385% per pp, t +1.91, -t ranks 21/21 and
+   40/41) and W58 `settlement-fails` (b +0.372, t +1.16, -t ranks 41/41 and 34/41) both fail on
+   the sign; counts 122/29/56. Data: the World Bank API (`api.worldbank.org/v2`) answers scripts
+   (no robots.txt; frequent 502s, retry one market at a time); IMF WEO full-database `.xls`
+   files answer only for April 2004-2006 at the old address; the NY Fed Markets API's
+   `/api/pd/get/all/timeseries.csv` holds every primary-dealer series from 1998 (fails first
+   public 2004-03-25). Ideas: (a) WIDER, low prior: card W57's positive sign (Gourinchas-Rey
+   adjustment on country equity in USD) with the JST replication fixed first; post hoc origin;
+   (b) WIDER: dealer repo financing relative to positions (NY Fed CSV, weekly from 1998) as a
+   balance-sheet strain meter, after scoring; (c) DEEPER, method: W58's earlier-dose null
+   leaned toward the predicted sign on a weekly dose with acf 0.68 (five of k 95-105 past -2):
+   how often does that happen for crisis-dominated weekly doses below the 0.8 "both" threshold.

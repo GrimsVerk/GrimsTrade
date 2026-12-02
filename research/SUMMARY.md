@@ -177,7 +177,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 120 mechanisms counted, 29 tested by a strategy, none passed; 54 gates, four
+- **Borrowed ideas: 122 mechanisms counted, 29 tested by a strategy, none passed; 56 gates, four
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -222,16 +222,17 @@ and run this repo; open pull requests are listed under "Still open".
   all but W36 and W45 failed at the gate. 2026-12-02 added W48 `inventory-build` and W49
   `bank-births` (#245), W50 `patent-surge` (#244), W51 `card-credit` (#249), W53 with R53
   (#255, counted under W51's mechanism), W54 `corp-credit` (#258), W55 `house-price` (#261) and
-  W56 `house-value` (#265, counted under W55's mechanism); all but W53 failed at the gate. W42 and W52 are unused.
+  W56 `house-value` (#265, counted under W55's mechanism), W57 `deficit-premium` and W58
+  `settlement-fails` (#268); all but W53 failed at the gate. W42 and W52 are unused.
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 120 = 0.00083 (these counts checked against `gate-null.md` on main, after
-  W56). New candidates must pass two filters first: not announced, not driven by price (#109).
+  test: p < 0.10 / 122 = 0.00082 (these counts checked against `gate-null.md` on main, after
+  W58). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-02 (afternoon, #258-#266)
+## Verdicts of 2026-12-02 (afternoon, #258-#268)
 
 - corp-credit-1 (#258): **W54 `corp-credit` fails** (the three-year change of BIS credit to
   non-financial corporations, % of GDP, across 21 markets 1978-2024, as known from ALFRED
@@ -255,6 +256,13 @@ and run this repo; open pull requests are listed under "Still open".
   is -0.003 (t -0.06). The as-known rows have the wrong sign (t +0.97) and the Basel one-sided
   HP gap gives t -0.69. Counted under W55's mechanism: house-price overvaluation is closed on
   this panel. The database is a second keyless vintaged macro panel for later lanes.
+- wide-33 (#268): **W57 `deficit-premium` and W58 `settlement-fails` both fail on the
+  sign.** W57 (current-account balance against its own past five years, World Bank data with a
+  fixed July t+1 lag, 21 markets): b +0.385% over twelve months per pp, t +1.91 against a
+  predicted b < 0, -t ranks 21 of 21 and 40 of 41. W58 (primary dealers' Treasury fails to
+  deliver against their past year, NY Fed, TLT over the next four weeks, 2004-2025): b +0.372, t
+  +1.16, -t ranks 41 of 41 and 34 of 41; without 2008-09 the slope is zero. Two new
+  mechanisms: counts 122 / 29 / 56, bar 0.10 / 122 = 0.00082.
 - gate-null-5 (#259, simulation): **an off-centre shifted null is ordinary for slow panel
   doses, and the gate keeps its size**; it does not flag false passes. No verdict flips, no
   remedy is needed, none is proposed; W39's lean was the other way (premise corrected). See
@@ -502,12 +510,12 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-12.5 h late): the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed;
   none had started by 17:05 UTC on 2026-12-02 (the 2026-12-01 slot about 19 h late; still none
-  at 17:21 UTC).
-- Open at the time of writing (2026-12-02 17:05 UTC): #267 kfair-1 (methods check: how much
+  at 17:24 UTC).
+- Open at the time of writing (2026-12-02 17:25 UTC): #267 kfair-1 (methods check: how much
   the in-sample constant k flatters own-vol books and the Sharpe differences of #251, #253,
-  #256, #263 and #266, re-scored with a tradable expanding k), #268 wide-33 (W57
-  `deficit-premium`, W58 `settlement-fails`), and #269 calm-drag-2 (fast-vol spikes outside
-  crashes, trend state, a trend-gated fast cap). main's
+  #256, #263 and #266, re-scored with a tradable expanding k) and #269 calm-drag-2 (fast-vol
+  spikes outside crashes, trend state, a trend-gated fast cap). Merged while this summary was
+  in review: #268 wide-33 (W57 and W58 fail on the sign; see the afternoon verdicts). main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -542,7 +550,7 @@ None of the rows is a proven edge.
   `hh-credit-1.md`, `gate-null-4.md`, `smooth-screen-1.md` (table in
   `results/smooth-screen-1.md`), `rail-1.md`, `corp-credit-1.md`, `gate-null-5.md`,
   `house-price-1.md`, `panel-episodes-1.md`, `vol-reset-1.md`, `house-value-1.md`,
-  `fastcap-stocks-1.md`; every gate in `gate-null.md`; engineering in PRs #247, #252, #257,
+  `fastcap-stocks-1.md`, `wide-33.md`; every gate in `gate-null.md`; engineering in PRs #247, #252, #257,
   #264.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
