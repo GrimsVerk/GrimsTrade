@@ -130,3 +130,17 @@ def test_pooled_acf_matches_hhcredit1() -> None:
     p, grid, _, _, dose = _toy()
     assert abs(pd.pooled_acf(grid[:, :, None], p.mask, 1)[0] - hc.pooled_acf(dose, 1)) < 1e-10
     assert abs(pd.pooled_acf(grid[:, :, None], p.mask, 4)[0] - hc.pooled_acf(dose, 4)) < 1e-10
+
+
+def test_independent_phases_and_stationary_start() -> None:
+    p, grid, rg, _, _ = _toy(gap=False)
+    g = grid.copy()
+    g[:, 3] = g[:, 0]
+    si = pd.shared_phase(np.random.default_rng(1), g, p.mask, 5, demeaned=False, shared=False)
+    assert not np.allclose(si[:, 0, :][p.mask[:, 0]], si[:, 3, :][p.mask[:, 3]])
+    fb = pd.Feedback(0.9, 0.0, (0.0,), (0.0,), 1.0, 1.0, 0.0, 0)
+    x = pd.feedback_doses(np.random.default_rng(4), g, p.mask, rg, fb, 4000, False, True)
+    first = x[np.argmax(p.mask[:, 0]), 0, :]
+    assert abs(float(np.mean(first))) < 0.1  # no deterministic start
+    # two markets defined in that period: demeaning halves the variance
+    assert abs(float(np.std(first)) - 1 / np.sqrt(1 - 0.81) * np.sqrt(0.5)) < 0.1

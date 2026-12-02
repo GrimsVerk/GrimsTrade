@@ -47,7 +47,7 @@ N_SURR = 40
 IAAFT_ROUNDS = 30
 BATCH = 25
 GATES = ("W53", "W54", "W55", "W56", "W57", "W59")
-CELLS = ("S", "Y", "F", "F0")
+CELLS = ("S", "Y", "F", "F0", "SI", "Fs", "F0s")  # SI, Fs, F0s: post hoc (after the card's run)
 
 Dose = Mapping[str, Mapping[int, float]]
 
@@ -162,7 +162,12 @@ def cross_corr(x: np.ndarray, mask: np.ndarray, min_common: int = 20) -> np.ndar
 
 
 def shared_phase(
-    rng: np.random.Generator, grid: np.ndarray, mask: np.ndarray, s: int, demeaned: bool = True
+    rng: np.random.Generator,
+    grid: np.ndarray,
+    mask: np.ndarray,
+    s: int,
+    demeaned: bool = True,
+    shared: bool = True,
 ) -> np.ndarray:
     """S: (G, M, s). Each market's D minus its mean, zero where undefined, Fourier phases
     shifted by one random phase per frequency common to all markets (Prichard-Theiler), back-
@@ -175,11 +180,11 @@ def shared_phase(
         if mk.any():
             z[mk, m] = grid[mk, m] - grid[mk, m].mean()
     f = np.fft.rfft(z, axis=0)  # (nf, M)
-    th = rng.uniform(0, 2 * np.pi, (f.shape[0], s))
+    th = rng.uniform(0, 2 * np.pi, (f.shape[0], nm if not shared else 1, s))
     th[0] = 0.0
     if g % 2 == 0:
         th[-1] = 0.0
-    x = np.fft.irfft(f[:, :, None] * np.exp(1j * th)[:, None, :], n=g, axis=0)  # (G, M, s)
+    x = np.fft.irfft(f[:, :, None] * np.exp(1j * th), n=g, axis=0)  # (G, M, s)
     out = np.full((g, nm, s), np.nan)
     for m in range(nm):
         mk = np.flatnonzero(mask[:, m])
@@ -298,6 +303,7 @@ def feedback_doses(
     fb: Feedback,
     s: int,
     with_returns: bool = True,
+    stationary_start: bool = False,
 ) -> np.ndarray:
     """F (with_returns) or F0: (G, M, s). On each market's defined periods, segment by segment
     (a gap restarts), x_t = a1 x_{t-1} + a2 x_{t-2} + innovation, started at the segment's first
@@ -306,6 +312,9 @@ def feedback_doses(
     state. Then demeaned by period."""
     g, nm = grid.shape
     eps = rng.standard_normal((g, nm, s))
+    z0 = rng.standard_normal((2, nm, s))
+    v = fb.sigma0**2 * g5.ar2_var(fb.a1, fb.a2)
+    r1 = fb.a1 / (1 - fb.a2)
     out = np.full((g, nm, s), np.nan)
     gam = np.array(fb.gamma)
     for m in range(nm):
@@ -319,9 +328,14 @@ def feedback_doses(
             push[j:] += gj * r[: g - j] if j else gj * r
         segs = np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1)
         for sg in segs:
-            out[sg[0], m] = grid[sg[0], m] - mu
-            if len(sg) > 1:
-                out[sg[1], m] = grid[sg[1], m] - mu
+            if stationary_start:  # post hoc: a draw from the AR(2)'s stationary law (F0's SD)
+                out[sg[0], m] = math.sqrt(v) * z0[0, m]
+                if len(sg) > 1:
+                    out[sg[1], m] = r1 * out[sg[0], m] + math.sqrt(v * (1 - r1 * r1)) * z0[1, m]
+            else:
+                out[sg[0], m] = grid[sg[0], m] - mu
+                if len(sg) > 1:
+                    out[sg[1], m] = grid[sg[1], m] - mu
             for t in sg[2:]:
                 inn = push[t] + fb.sigma * eps[t, m] if with_returns else fb.sigma0 * eps[t, m]
                 out[t, m] = fb.a1 * out[t - 1, m] + fb.a2 * out[t - 2, m] + inn
@@ -426,13 +440,15 @@ def load_gate(name: str) -> GatePanel:  # pragma: no cover - needs the cache
 def null_batch(
     gp: GatePanel, cell: str, rng: np.random.Generator, s: int, fb: Feedback | None
 ) -> np.ndarray:
-    if cell == "S":
-        return shared_phase(rng, gp.grid, gp.p.mask, s)
+    if cell in ("S", "SI"):
+        return shared_phase(rng, gp.grid, gp.p.mask, s, shared=cell == "S")
     if cell == "Y":
         return year_perm(rng, gp.grid, gp.p.mask, gp.p.q0, gp.per_year, s)
     if fb is None:
         raise ValueError("F cells need a Feedback fit")
-    return feedback_doses(rng, gp.grid, gp.p.mask, gp.ret, fb, s, with_returns=cell == "F")
+    return feedback_doses(
+        rng, gp.grid, gp.p.mask, gp.ret, fb, s, cell in ("F", "Fs"), cell in ("Fs", "F0s")
+    )
 
 
 def n_ret(gp: GatePanel) -> int:
@@ -447,9 +463,9 @@ def cache_dir() -> Path:  # pragma: no cover - needs the cache
 
 def run(name: str, cell: str, sims: int) -> None:  # pragma: no cover - needs the cache
     gp = load_gate(name)
-    fb = fit_feedback(gp.grid, gp.ret, n_ret(gp)) if cell in ("F", "F0") else None
+    fb = fit_feedback(gp.grid, gp.ret, n_ret(gp)) if cell.startswith("F") else None
     # F and F0 share the dose noise: one seed per (gate, F-family); S and Y their own.
-    cid = {"S": 1, "Y": 2, "F": 3, "F0": 3}[cell]
+    cid = {"S": 1, "Y": 2, "F": 3, "F0": 3, "SI": 4, "Fs": 5, "F0s": 5}[cell]
     rng_d = np.random.default_rng([SEED, GATES.index(name), cid])
     rng_s = np.random.default_rng([SEED, GATES.index(name), cid, 99])
     parts: list[Draws] = []
