@@ -1,4 +1,4 @@
-# Wide 35: cross-field survey (ecology, hydrology, physics, epidemiology, seismology); W60 `inflation-memory`
+# Wide 35: cross-field survey; W60 `inflation-memory` (t -0.62) and W61 `claims-slowing` (t +0.69) fail
 
 Research run wide-35, 2026-12-02 (WIDER lane, from about 18:00 UTC). Branch `wide-35` (from
 `main` 6c20f95), PR into `main`. Research only: fake money, keyless public data, no change to the
@@ -116,9 +116,73 @@ long bonds lost. Without 2020-2023 the slope is near zero (t -0.22). The yield-l
 inflation-level controls change nothing, so the dose is not the `ts-value` family in disguise;
 it is simply not priced as the card said, at least not at twelve months.
 
-**Count after this run** (W60 is a new mechanism): **123 mechanisms, 29 tested by a strategy,
-none passed; 58 gates (57 after #274's W59, plus W60), four kill-only passes (W32, W36, W45,
-W53), each killed by its replication; family bar p < 0.10 / 123 = 0.00081.**
+Count after W60 alone: 123 mechanisms, 58 gates (with #274's W59). The run's final count is
+at the end of Step 4.
 
 Do not redo: inflation persistence (DFA, Hurst or AR-sum) as a US term-premium dose at a
 twelve-month horizon.
+
+## Step 4. W61 `claims-slowing` gate
+
+Card [`cards/wide-35b.md`](cards/wide-35b.md), written after W60's result and pushed before any
+claims value was read (6c6d1f5, 18:11 UTC; header and download times then corrected to the
+commit clock, no rule text changed). It gates only the premium reading (b > 0); the ecology
+crash reading (b < 0) fails F1 and is not tested. Code `research/lib/wide35.py w61` and two
+more offline tests pushed before the first run (145ec87). Result:
+[`results/claims-slowing.md`](results/claims-slowing.md).
+
+### Data
+
+One new keyless download (host `fred.stlouisfed.org`, robots.txt read first: all robots
+allowed, crawl delay 1 s; two files 2 s apart): `ICSA` and `ICNSA` `fredgraph.csv`, 112,586
+bytes in all, cached under `wide-35/fred/2026-12-02/` (hashes on the card). `ICNSA` was not used
+(the card names why). `ICSA` is the latest vintage: seasonal factors revised for about five years
+back each spring (stated limitation). **Smoothing screen** on weekly log ICSA levels: `raw` in
+all four periods (acf1 of weekly changes -0.32, -0.21, -0.20 in 1967-2019; +0.32 in 2020-2025,
+VR6 1.50, the pandemic jump and its decay, still `raw` by the card thresholds).
+
+### Dry run (counts only)
+
+ICSA weeks 1967-01-07 .. 2025-10-25 (3,069); dose 1972-12 .. 2025-09 (634 months, contiguous);
+gate rows 405; lag-1 acf 0.866; |end - start| / SD 1.66, so IAAFT surrogates gate; AC1 S(m) on
+the gate rows mean 0.49, SD 0.19.
+
+### Result: fails
+
+**b +6.35% over twelve months per unit of D (+1.14% per SD of 0.180), NW t +0.69 (the predicted
+sign); rank of t 16 of 41 earlier-dose calendars and 6 of 41 IAAFT surrogates (phase, shown: 11
+of 41). Dead; R61 not run.**
+
+| Cell (% over twelve months per unit of D) | b | t | Rows |
+|---|---:|---:|---:|
+| **Gate** | **+6.345** | **+0.69** | **405** |
+| Horizon 3 months (NW 3) | +0.975 | +0.36 | 405 |
+| Horizon 6 months (NW 6) | +5.848 | +1.13 | 405 |
+| No controls | +6.713 | +0.72 | 405 |
+| Without rv | +6.844 | +0.75 | 405 |
+| Variance reading: ln SD of residuals, detrended | +3.240 | +0.95 | 405 |
+| Level S(m), not detrended | +6.790 | +0.67 | 405 |
+| Rows 1991-01 .. 2007-12 | +7.638 | +0.65 | 204 |
+| Rows 2008-01 .. 2024-09 | +6.787 | +0.67 | 201 |
+| Without rows 2019-01 .. 2021-12 | +5.749 | +0.60 | 369 |
+
+Nulls (t): shifted SD 1.17, median +0.13, 5/95% -1.79/+1.84; IAAFT SD 1.02, median -0.19;
+phase SD 1.23. The gate's t is inside both nulls.
+
+Reading (no rule): a weak positive slope, stable across halves and without the pandemic years,
+and the variance reading points the same way; none of it is near the bar. In the premium reading
+nothing distinguishes slow recovery of layoffs from noise at a twelve-month horizon; in the crash
+reading (not gated) the sign is wrong, so the record gives no support to critical slowing down
+as a warning for the US market either.
+
+**Count after this run** (W60 and W61 are new mechanisms): **124 mechanisms, 29 tested by a
+strategy, none passed; 59 gates (with #274's W59; 58 if #274 is not merged first), four
+kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 /
+124 = 0.00081.**
+
+Do not redo: critical-slowing-down indicators (AC1 or variance of detrended weekly claims) as a
+US equity dose at a twelve-month horizon, either sign.
+
+## Data size
+
+New downloads this run: 112,586 bytes (`ICSA`, `ICNSA`). Everything else was already cached.
