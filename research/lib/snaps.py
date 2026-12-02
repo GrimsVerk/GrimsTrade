@@ -12,6 +12,11 @@ from pathlib import Path
 
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
+# Pinned snapshots, relative to the cache root. Lanes whose records cite a fixed fetch read these
+# folders on purpose (not the latest one), so a rerun reproduces the recorded numbers. Name every
+# pinned folder here, once; `tests/test_cache_picks.py` fails on a hard-coded copy elsewhere.
+YAHOO_1D_PIN = "yahoo-1d/2026-11-12"
+
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:
     """The last-dated entry `YYYY-MM-DD<suffix>` under `base`.

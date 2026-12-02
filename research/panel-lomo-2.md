@@ -1,4 +1,4 @@
-# panel-lomo-2: each BIS panel lean rests on one or two markets, but not the same ones (W53 Ireland, W55 Hong Kong, W56 Norway + Japan)
+# panel-lomo-2: no by the card's rule: W54's trio (HK, ES, IE) carries W53 and W55 but not W56; own carriers W53 Ireland, W55 Hong Kong, W56 Norway + Japan
 
 Lane `panel-lomo-2` (2026-12-02, UTC; DEEPER methods lane, **descriptive only**; next-steps Lane
 queue 14(c), the follow-up named by w54-lomo-1, PR #280). No strategy, no backtest, no gate, no
@@ -13,35 +13,44 @@ returns through `gatenull5.load_real`, `houseval1`, `panelepisodes1.load_w55`, `
 -0.91, SD 1.20, rank 1, 3,114 rows; W56 -2.24, -1.21, 0.77, 11, 2,615; W55 -1.37, -0.74, 0.55,
 5, 2,500).
 
-**Question.** w54-lomo-1 found W54 `corp-credit`'s leaning shifted band carried by Hong Kong,
-Spain and Ireland in the 2000s-2010s. Do the same markets carry the leaning bands of W53
+**Question.** w54-lomo-1 (#280) gave W54 `corp-credit`'s band the card's verdict "spread" (its
+rank rule could not fire); on the t rule alone, Hong Kong, Spain and Ireland carry it, in the
+2000s-2010s. Do the same markets carry the leaning bands of W53
 `hh-credit` (k 27-33), W56 `house-value` (k 32-41) and W55 `house-price` (k 24-41)? If yes, a
 "drop financial centres" shown cell for panel gates would be proposed.
 
 ## Answer in five lines
 
-1. **No, by the card's rule** (W54's trio must carry both W53 and W56). W54's trio carries W53
-   (drop HK + ES + IE: band median -2.39 to -0.69, past the half-way line -1.65; only 1.5% of the
-   1,330 three-market drops move it as far) and W55 (-0.83 to -0.03; 4.9%), but **not W56**
-   (Hong Kong is not in W56's 18-market IHPD panel; drop ES + IE: -2.48 to -2.15, needs -1.85;
-   22.9% of two-market drops move it further).
-2. **Each lean has its own one or two carriers.** W53: **Ireland alone** (drop: -1.37; FWL share
-   54%, all of it in d 2010-2024; Hong Kong 5%). W55: **Hong Kong alone** (drop: -0.10; share
-   96%, d 2000-2024). W56: **Norway + Japan** (no single drop crosses; NO +0.63 of +0.64 needed;
-   NO + JP: -1.36; shares JP 35%, IE 33%, NO 23%). W54 (w54-lomo-1): HK 29%, ES 18%, IE 17%,
-   JP 16%. Hong Kong or Ireland leads three of the four bands; W56 is the exception (no HK, and
-   IE's 33% share does not survive its own drop: -2.22).
-3. **Every band sits in d 2000-2024.** Dropping the 2010-2024 rows removes W53's band entirely
-   (band median -0.01; FWL 88%); W56's band meets the rule without either the 2000s or the 2010s
-   (-1.62 / -1.64); W55's without the 1980s, 2000s or 2010s. Dropping the 1990s deepens W53, W55
-   and W56 (as for W54): the 1990s rows push against every lean.
-4. **These bands are less robust than W54's.** Share of all random 1/2/3-market drops that cross
-   half-way: W53 4.8% / 11.4% / 17.3%, W56 0.0% / 7.8% / 15.2%, W55 4.8% / 12.4% / 16.6%
-   (W54, post hoc in #280: 1.0% of pairs, 3.5% of triples). Below the card's 25% "fragile" line,
-   but about one random triple in six removes the band.
+1. **No, by the card's rule** (W54's trio must carry both W53 and W56). Per gate, the card's
+   literal reading: **trio HK + ES + IE carries W53 yes, W56 no, W55 yes; FC (HK + IE) carries
+   W53 yes, W56 no, W55 partly.** W53: drop HK + ES + IE moves the band median -2.39 to -0.69,
+   past the half-way line -1.65; only 1.5% of the 1,330 three-market drops move it as far. W55:
+   -0.83 to -0.03 (4.9%). W56: Hong Kong is not in its 18-market IHPD panel; drop ES + IE: -2.48
+   to -2.15, needs -1.85; 22.9% of two-market drops move it further.
+2. **Own carriers (card's rule): W53 one market, Ireland; W55 one market, Hong Kong; W56 a few
+   markets (2), Norway + Japan.** W53: drop IE alone crosses (-1.37; FWL share 54%, all of it in d
+   2010-2024; Hong Kong 5%); the trio moves it further (-0.69), but HK + ES without IE does not
+   cross (-2.18; post hoc cell after review). W55: drop HK -0.10 (share 96%). W56: no single drop
+   crosses (NO +0.63 of +0.64 needed); NO + JP -1.36; shares JP 35%, IE 33%, NO 23%. W54
+   (w54-lomo-1, on the t rule alone): HK 29%, ES 18%, IE 17%, JP 16%. Hong Kong or Ireland leads
+   three of the four bands; W56 is the exception (no HK, and IE's 33% share does not survive its
+   own drop: -2.22).
+3. **Where in time (not one common window).** W53's band sits in d 2010-2024 (dropping those rows
+   removes it: band median -0.01; FWL 88%). W55's carrier Hong Kong sits in d 2000-2024 (95 of its
+   96 FWL points), but W55's band also goes without the 1980s (drop d 1978-1989: -0.40 against the
+   line -0.41; FWL 1978-1989 +49%), the 2000s or the 2010s. W56's band meets the rule without the
+   2000s or the 2010s (-1.62 / -1.64), but its carriers Norway + Japan put about half their FWL
+   points in d 1990-1999 (28 of 58: JP +15%, NO +13%). Dropping the 1990s deepens W53, W55 and W56
+   (as for W54); in the FWL split the 1990s push against W53 (-7%) and W55 (-90%) but add to W56
+   (+19%).
+4. **These bands are less robust than W54's.** 15-17% of random three-market drops move each band
+   at least half-way to its primary reference (family median for W53 and W56, 0 for W55): 1/2/3
+   drops W53 4.8% / 11.4% / 17.3%, W56 0.0% / 7.8% / 15.2%, W55 4.8% / 12.4% / 16.6% (W54, post hoc
+   in #280: 1.0% of pairs, 3.5% of triples). The share of three-market drops that halve the band
+   toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). All below the card's 25% "fragile" line.
 5. **No "drop financial centres" cell is proposed** (card: only on "yes"). A fixed list would
-   fit W53, W54 and W55 by hindsight and miss W56. The general reading that holds for all four:
-   panel leans rest on one or two markets in recent decades, so the shown diagnostic that would
+   fit W53 and W55 (and W54 on the t rule) by hindsight and miss W56. What holds for all four:
+   each lean rests on one or two markets, different per gate, so a shown diagnostic that would
    catch them is gate-agnostic (suggestion below), not a named-market drop.
 
 Nothing here changes a verdict: W53 stays killed by R53; W54, W55, W56 stay failed; counts
@@ -74,6 +83,14 @@ apart from its family median, -0.74; card).
 | Drop d 1990-1999 | -2.53 | -2.87 | -2.23 |
 | Drop d 2000-2009 | -2.47 | -1.62 | -0.41 |
 | Drop d 2010-2024 | -0.01 | -1.64 | -0.05 |
+| Drop d 1978-1989 | -2.43 | -2.48 | -0.40 |
+| Post hoc (after review): drop HK + ES | -2.18 | (no HK) | +0.20 |
+| Post hoc (after review): drop ES + IE | -0.80 | -2.15 (card cell) | -0.94 |
+
+The two post hoc rows were computed after the lead's review with `panellomo2.run_cell` (one
+command, same rows and dose); they are not in the results file and were not carded. On W53 the
+trio's effect needs Ireland: HK + ES without IE does not cross (-2.18 against -1.65), ES + IE does
+(-0.80).
 
 Top FWL market x decade shares of the band's summed slope: W53 IE 2010s +54%, NO 2000s +22%, ES
 2010s +14%, HK 2010s +13%, JP 2010s +12%; W56 IE 2000s +25%, JP 1990s +15%, NO 2000s +14%, JP
@@ -89,28 +106,33 @@ no verdict rests on them (W53 is killed by its replication, W55 and W56 failed a
 
 ## Reading
 
-- The common thread is not "financial centres" but **a few markets with large, one-off swings in
-  a ratio to GDP or to income in 2000-2024**: Ireland's household credit in the 2010s (W53),
-  Hong Kong's house prices in the 2000s-2010s (W55), Ireland, Norway and Japan's house value to
-  income (W56), Hong Kong, Spain and Ireland's corporate credit (W54). Whether Ireland's weight in
-  W53 and W54 comes from a dose artefact (its GDP jumps about a quarter in 2015, which moves any
-  ratio to GDP) is not tested here; W56's dose is a ratio to income, not to GDP.
+- The common thread is not "financial centres" but a few markets per gate: Ireland's household
+  credit in the 2010s (W53), Hong Kong's house prices in the 2000s-2010s (W55), Japan, Ireland and
+  Norway's house value to income, about half in the 1990s (W56), Hong Kong, Spain and Ireland's
+  corporate credit (W54). **Conjecture, not tested:** these are markets with large, one-off swings
+  in a ratio to GDP or to income. **Outside fact, not checked in this lane's data:** Ireland's
+  official GDP jumped by about a quarter in 2015 (multinational accounting), which would move any
+  Irish ratio to GDP; whether Ireland's weight in W53 and W54 comes from that is not tested here.
+  W56's dose is a ratio to income, not to GDP.
 - A slow dose 7-10 years earlier lines up, by chance, with a few countries' weak relative returns
-  in the 2010s; with 21 (or 18) markets one or two such alignments are enough to set the shifted
+  (mostly in the 2000s-2010s, for W56 also the 1990s); with 21 (or 18) markets one or two such alignments are enough to set the shifted
   family's centre. This fits gate-null-5 (an off-centre shifted null is ordinary for slow panel
   doses) and adds where it comes from: it is gate-specific, so no fixed market drop removes it.
 - Method suggestion (not adopted; the lead decides): beside a panel gate's shifted family, show
   (a) the band's leave-one-market-out moves and (b) the share of random 3-market drops that
-  move the band (or the family median) half-way toward the null's centre. Both are cheap (this
+  move the band at least half-way to its primary reference (the family median, or 0 where the
+  band is not apart from its family). Both are cheap (this
   lane's three gates: about 3.5 minutes) and gate-agnostic. A named "drop HK, IE, ES" cell is not
   proposed.
 
 ## Guess against result
 
-The card guessed: W54's trio carries W53 (30%; **yes by the rule, but through Ireland alone**),
-W56 (25%; **no**), both (15%; **no**). One single market carries a band: W53 35% (**yes, IE**),
-W56 35% (**no, two: NO + JP**). Bands sit in d 2000-2024 for all gates (50%; **yes**, W53 in the
-2010s, W56 and W55 in the 2000s and 2010s; the 1990s go the other way for all).
+The card guessed: W54's trio carries W53 (30%; **yes by the rule**; Ireland alone also crosses,
+and HK + ES without Ireland does not, post hoc), W56 (25%; **no**), both (15%; **no**). One single
+market carries a band: W53 35% (**yes, IE**), W56 35% (**no, two: NO + JP**). Bands sit in d
+2000-2024 for all gates (50%; **partly**: W53's band sits in the 2010s; W55's carrier Hong Kong
+in the 2000s-2010s, but W55's band also goes without the 1980s; W56's band goes without the
+2000s or the 2010s, but its carriers Norway + Japan put about half their weight in the 1990s).
 
 ## Limits
 

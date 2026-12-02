@@ -65,6 +65,8 @@ shows how wide the real null is:
 | 10-year par bond (end-of-month DGS10) excess over French RF, months m+2..m+13, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W60) | 40 earlier-dose calendars k = 25..103 (odd); 40 phase surrogates (gating; IAAFT shown) | 1.13 | 17% | **off-centre against the predicted sign** (median -0.97, 5/95% -2.11/+1.73, extremes -2.61/+2.50; k 25-27 at +2.5 share about 95 of the 120 window months, rho_k +0.26/+0.23, partly echoes); phase surrogates SD 1.24, 10%, median -0.14; IAAFT SD 1.44, 15%, max +4.56; dose acf1 0.88; the true t -0.62 is on the wrong side |
 | French Mkt-RF months m+2..m+13 on the lag-1 autocorrelation of weekly ln initial claims (ICSA, 2026-12-02 vintage) around a linear trend in the last 52 weeks released by the end of m+1, minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W61) | 40 earlier-dose calendars k = 25..103 (odd); 40 IAAFT surrogates (gating; phase shown) | 1.17 | 7% | centred (median +0.13, 5/95% -1.79/+1.84, extremes -2.13/+2.34); IAAFT SD 1.02, 7%, median -0.19; phase SD 1.23, 5%; dose acf1 0.87; the true t +0.69 sits inside both |
 | Equal-weight JST world equity excess over bills (16 markets, drop list of jst-gates-1) of year t+2 on the Kuramoto order parameter of 17 countries' causal growth-cycle phases (JST `rgdpmad`) of year t, controls Y(t+1), world GDP growth of t, mean `eq_dp`, Newey-West 2 lags, 69 annual rows, dose years 1950-2018 (wide-36, W62) | 40 earlier-dose calendars k = 3..42 years; 40 IAAFT surrogates (shown only: dose acf1 0.42; phase shown too) | 1.11 | 5% | centred-to-positive (median +0.37, 5/95% -1.70/+1.76, extremes -2.12/+3.08 at k 20); IAAFT SD 1.32, 10%, median -0.28 (a guess: the dose ends on the 2020 spike, which IAAFT draws may move to one extreme year); phase SD 0.98, 2% |
+| Country's 10-year government bond (OECD monthly-average yield, par-bond rebuild) excess over the local 3-month rate minus the other countries' mean, months m+3..m+14, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly BIS CPI inflation over 120 months minus its own past 60-month mean, demeaned across countries, controls own relative excess 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,461 country-months 1991-2024, 7 countries (JP, GB, CH, CA, DE, SE, NO; infl-memory-xc-1, W63, W60's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (shown only: pooled dose acf1 0.69) | 0.75 | 0% | narrow, leaning slightly against the predicted sign (median -0.42, 5/95% -1.38/+0.91, extremes -1.87/+1.28; k 59-63 at -1.2 to -1.9 with rho_k within inside +-0.05; k 25-33 rho_k +0.12/+0.18); drop Japan 1990-98: median -0.13; IAAFT surrogates SD 1.10, 10%, median 0.00; the true t -0.70 is on the wrong side |
+| JST local equity excess over bills of year s on the market's own relative log return (minus the equal-weight cross-section) over years s-4..s-1, year and market dummies, Driscoll-Kraay 2 lags, 1,056 market-years, 16 markets, outcome years 1884-1977 (wide-37, W64) | 1,000 calendar-year permutations of the whole 1880-1977 excess-return matrix (gating; keeps each year's cross-section and the market-dummy bias) | 1.16 | 16% (15% one-sided, t <= -2) | **off-centre toward the predicted sign** (mean t -0.84, 5% -2.84; null b mean -0.022, the market-dummy small-sample bias of a 4-year own-return block); permuted panels keep a median 531 of the 1,056 rows (the war years scatter); the true t -0.54 sits at the 59th percentile; post-review null with the war gaps kept (median 812 rows): SD 1.07, 5% -2.65, 14.3% one-sided, true t at pct 59.5 |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -245,19 +247,21 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W60 `inflation-memory` (wide-35) | k = 25..103 months (odd), earlier only, plus 40 phase surrogates (both gating; IAAFT shown) | not used (earlier only) | t -0.62 (predicted > 0), rank 15; surrogate rank 31 | no: wrong sign; R60 not run |
 | W61 `claims-slowing` (wide-35) | k = 25..103 months (odd), earlier only, plus 40 IAAFT surrogates (both gating; phase shown) | not used (earlier only) | t +0.69 (predicted > 0), rank 16; surrogate rank 6 | no: t < 2; R61 not run |
 | W62 `cycle-sync` (wide-36) | k = 3..42 years, earlier only; 40 IAAFT surrogates shown only (acf1 0.42) | not used (earlier only) | t -0.21 (predicted > 0), rank 26 of 41; surrogate rank 20 | no: wrong sign; R62 not run |
+| W63 `inflation-memory` across countries (infl-memory-xc-1, counted under W60's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country shown only (pooled acf1 0.69) | not used (earlier only) | t -0.70 (predicted > 0), rank 24 of 41; surrogate rank 29 | no: wrong sign; R63 not run |
+| W64 `country-reversal` (wide-37) | 1,000 calendar-year permutations (gating) plus a tercile book with a circular block bootstrap (gating) | not used (permutation) | t -0.54 (predicted < 0), percentile 59.3; book Sharpe -0.10, z -0.95 | no: fails all three conditions; no third sample fixed |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **60 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **62 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62; W42 and W52 are unused: **125 mechanisms, 29 tested by a strategy, 60 gates,
-family bar p < 0.10 / 125 = 0.0008**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64; W42 and W52 are unused: **126 mechanisms, 29 tested by a strategy, 62 gates,
+family bar p < 0.10 / 126 = 0.0008**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
 W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
@@ -685,3 +689,41 @@ surrogates (shown only, acf1 0.42). R62 (dose years 1901-1936) not run. Every sh
 One new mechanism and one gate row: **125 mechanisms, 29 tested by a strategy, none passed; 60
 gates, four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar
 p < 0.10 / 125 = 0.0008.**
+
+## Count after W63 (infl-memory-xc-1, 2026-12-02; on `main` after W62 and panel-cycle-1, #277)
+
+W63 `inflation-memory` across countries (W60's mechanism on a panel, closer to Wright's 2011
+cross-country design: the DFA-1 exponent of trailing-seasonally-adjusted monthly BIS CPI
+inflation over 120 months, minus its own past 60-month mean, demeaned across 7 countries by
+month (JP, GB, CH, CA, DE, SE, NO; the US left out because W60 saw it; AU and NZ have quarterly
+CPI); outcome the country's 10-year government bond excess over its 3-month rate minus the other
+countries' mean, months m+3..m+14 (averaged OECD yields, one-month gap); controls own relative
+excess 12/36 months, country dummies, Driscoll-Kraay by month 18 lags; 2,461 country-months
+1991-2024) **fails on the sign**: b -1.97% per unit (-0.15% per SD of 0.076), DK t -0.70
+against a predicted b > 0, rank of t 24 of 41 earlier-dose calendars and 29 of 41 IAAFT
+surrogates (shown only: pooled dose acf1 0.69 < 0.8). R63 (rows 1966-1989) not run. No panel
+cell reaches |t| 1.5 (absolute local excess t +0.27, with the US t -0.70, Fama-MacBeth t +0.28,
+AR(4)-sum dose t +0.00); per country CH +1.73 and DE -1.56, none past 2. The card's stale rule (more than 25% zero monthly CPI changes in the
+window, from index rounding) left DE and NO with 267 and 191 of about 400 rows. Panel diagnostic
+(descriptive): drop Japan 1990-98 moves the true t to -0.64 and the shifted median from -0.42 to
+-0.13. Counted under W60's mechanism (a second dose, as W56 under W55): **125 mechanisms, 29
+tested by a strategy, none passed; 61 gates, four kill-only passes (W32, W36, W45, W53), each
+killed by its replication; family bar p < 0.10 / 125 = 0.0008.**
+
+## Count after W64 (wide-37, 2026-12-02; on `main` after W63, #281)
+
+W64 `country-reversal` (the published long-horizon reversal of country equity markets:
+Richards 1997; Balvers, Wu and Gilliland 2000; Poterba and Summers 1988), tested out of sample
+on JST 1880-1977 because panel-cycle-1 (#277) had seen the modern 21-market panel: next year's
+local equity excess over bills on the market's four-year relative log return (years s-4..s-1),
+year and market dummies, DK 2 lags, 1,056 market-years, 16 markets, outcome years 1884-1913,
+1923-1938, 1950-1977. **Fails all three conditions**: b -0.014 per unit of four-year relative
+return, t -0.54 (needed <= -2), at the 59th percentile of 1,000 calendar-year permutations
+(needed <= 5th; the null centre is t -0.84, b -0.022: the market-dummy bias); the tercile book
+(long the worst third, short the best third, held a year) Sharpe -0.10, block-bootstrap z -0.95.
+1950-1977: t -0.55, book Sharpe -0.11. Skipping the most recent year (dose s-5..s-2), carded as a shown
+(non-gating) cell, gives t -2.80 and book Sharpe +0.19 (z +1.67); its own permutation null
+(percentile 2.7; 2.8 with the war gaps kept) and the lead reading are post hoc; one of five
+shown dose forms (about 13.5% after Bonferroni). One new mechanism and one gate row: **126 mechanisms, 29 tested by a
+strategy, none passed; 62 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+replication; family bar p < 0.10 / 126 = 0.0008.**

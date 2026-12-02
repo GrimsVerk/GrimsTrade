@@ -250,13 +250,19 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    skip it unless the owner provides a generic project contact.
-5. Engineering (from #250, #252, #264; (a), (b), (d), (e) done in eng-latest-1, #264). Open:
-   (b') optional: a fresh eu-2..eu-8c fee run on today's gym with the fixed `eu2.fixed_fees`
-   (needs `eu1_data.py build` and run files; a NEW measurement with new tries rows, not a
-   re-score; low value); (c) a CI warning when a PR touches `src/grimstrade/strategies/*` (the
-   daily fingerprint hashes whole files); (f) a CI check that flags cache picks by
-   `sorted(...)[-1]` or `iterdir()` that bypass `snaps.latest_dated`; (g) pin the hard-coded
-   `yahoo-1d/2026-11-12` snapshot paths to named constants.
+5. Engineering (from #250, #252, #264; (a), (b), (d), (e) done in eng-latest-1, #264; (c), (f),
+   (g) done in eng-ci-2, #283). Open: (b') optional: a fresh eu-2..eu-8c fee run on today's gym
+   with the fixed `eu2.fixed_fees` (needs `eu1_data.py build` and run files; a NEW measurement
+   with new tries rows, not a re-score; low value). Done in #283: (c) `ci.yml` now also runs on
+   pull requests, with one warning-only job (`scripts/strategy-edit-warning.py`) that annotates
+   any changed `src/grimstrade/strategies/*` or `signals.py` file; the full checks still run
+   only on `main`. (f) `tests/test_cache_picks.py` fails on `sorted(...)[-1]`, `max/min` over a
+   folder listing and `iterdir()/listdir()/scandir()` in `src/` and `research/` unless the line
+   is on its allowlist with a reason (wide33b's DGS10 pick now uses `latest_dated`, same file).
+   (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
+   `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
+   `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
+   spelled out; same treatment if wanted.
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
@@ -358,8 +364,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    Wald fired, p 0.011, but a year-permutation null rejects in 27% and puts it at the 13th
    percentile; only years 3-5 may go beyond the null), and L6/L9 controls explain none of
    W53-W56/W59's leans (0 of 5; they deepen);
-   (c) DEEPER: where W54's leaning band (k 25-37, untouched by the five episodes) comes from:
-   leave-one-market-out on the shifted band, card first;
+   (c) DONE (w54-lomo-1): W54's band (k 24-37): card's literal reading "spread" (its rank
+   rule never fired); on the t rule alone a few markets in d 2000-2024 (drop HK + ES: band
+   median -3.07 to -1.89; + IE: -1.39, family median -0.16; FWL split HK 29%, ES 18%, IE 17%,
+   JP 16%, d 2000-2024 89%); the same on W53's, W56's and W55's bands: done, see (i);
    (d) "credit boom 6-9 years earlier" as its own card, tested on JST 1880-1977 with the
    replication fixed first (post hoc pattern from W53/W54; expect death);
    (e) gate-null-5's null study on another outcome panel (JST equities, or French
@@ -372,16 +380,23 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
    guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
    own t is oversized is unmeasured (a gate-null follow-up).
-   (h) DONE (panel-lomo-2, do not redo): leave-one-market/decade-out and every 1/2/3-market
-   drop on W53's, W56's and W55's leaning bands. Each lean rests on its own one or two markets
-   in d 2000-2024, not on W54's HK/ES/IE: W53 Ireland alone (FWL 54%, d 2010s), W55 Hong Kong
-   alone (96%), W56 (no HK in its panel) Norway + Japan; W54's trio "carries" W53 and W55 by
-   the card's rule but not W56, so no "drop financial centres" cell is proposed. 15-17% of
-   random three-market drops halve each band (W54: 3.5%). Open: (h1) DEEPER, Ireland's 2015
-   GDP jump as a dose artefact in W53/W54 (ratio to GNI* or frozen GDP); (h2) WIDER, a
-   k-market-drop robustness column for the *true* t of past panel gates (descriptive);
-   suggestion, not adopted: show a band leave-one-market-out table and the random 3-market
-   drop share beside panel gates' shifted families.
+   (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
+   sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
+   permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
+   as a shown (non-gating) cell, gives t -2.80, book Sharpe +0.19 (z +1.67); its own permutation
+   null (pct 2.7) and the lead reading are post hoc; needs a third sample.
+   (i) DONE (panel-lomo-2, do not redo): leave-one-market/decade-out and every 1/2/3-market
+   drop on W53's, W56's and W55's leaning bands. No by the card's rule: W54's trio (HK, ES, IE)
+   carries W53 yes, W56 no (no HK in its panel; ES + IE -2.15 vs line -1.85), W55 yes; FC
+   (HK + IE) yes / no / partly. Own carriers: W53 Ireland (FWL 54%, d 2010-2024), W55 Hong Kong
+   (96%, d 2000-2024; the band also goes without the 1980s), W56 Norway + Japan (about half in
+   d 1990-1999). No "drop financial centres" cell proposed. 15-17% of random three-market drops
+   move each band at least half-way to its primary reference (W54: 3.5%); the share that halves
+   the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). Open: (i1) DEEPER, Ireland's
+   2015 GDP jump (outside fact) as a dose artefact in W53/W54 (ratio to GNI* or frozen GDP);
+   (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
+   (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
+   random 3-market drop share beside panel gates' shifted families.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
