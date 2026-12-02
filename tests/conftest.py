@@ -1,12 +1,27 @@
 """Tests run offline: any non-loopback socket connection fails the test.
 
 Opt one test out with @pytest.mark.allow_network.
+
+Each test module also starts from the live universe: research code (research/lib) registers
+extra symbols in the in-process `grimstrade.data.UNIVERSE` when imported, and without the reset
+below that registration leaked into every later test module, so the runner tests fetched 33
+symbols instead of six (main red since 2026-11-26).
 """
 
+import os
 import socket
+import sys
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
+
+from grimstrade import data
+
+# Taken when conftest loads, before any test module is collected (and so before any test
+# module can import research code).
+_LIVE_UNIVERSE = dict(data.UNIVERSE)
+_RESEARCH = str(Path(__file__).resolve().parents[1] / "research") + os.sep
 
 _LOOPBACK = frozenset({"127.0.0.1", "::1", "localhost"})
 
@@ -57,3 +72,22 @@ def no_network(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr(socket.socket, "connect", guard)
     monkeypatch.setattr(socket.socket, "connect_ex", guard_ex)
     yield
+
+
+def _forget_research() -> None:
+    """Put back the live universe and unload every module loaded from research/, so the next
+    import of a research module runs (and registers its symbols) again."""
+    data.UNIVERSE.clear()
+    data.UNIVERSE.update(_LIVE_UNIVERSE)
+    for name, mod in list(sys.modules.items()):
+        path = getattr(mod, "__file__", None)
+        if isinstance(path, str) and os.path.realpath(path).startswith(_RESEARCH):
+            del sys.modules[name]
+
+
+@pytest.fixture(autouse=True, scope="module")
+def live_universe() -> Iterator[None]:
+    """What one test module's research imports register stays inside that module."""
+    _forget_research()
+    yield
+    _forget_research()
