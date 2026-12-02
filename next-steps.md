@@ -356,6 +356,15 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
+   JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
+   (at most 2 near-linear years per country-period). Of wide-38's ten flagged post-1950
+   country-periods, six are real persistence by the card's rule (BIS Q4 also flagged; DNK and
+   USA 1950-84 only on BIS VR(6)), CAN, FIN, SWE 1985-2017 are more persistent in JST than in
+   BIS Q4, DEU disagrees. Own-country cells touch interpolated years in 1-3% (card), but what
+   the doses actually read (post hoc): W65's r(t) 74% of dose years (92% with its bridged
+   gaps), R53 28% and R54 7% of demeaned cells, each touch at weight ~1/N. For JST credit cards, screen the **unbridged** series: a linear bridge
+   over war gaps fires the equal-step flag (DEU 1914-1949). Open: FIN's JST change leads BIS by
+   a year in 1985-2017 (post hoc); the pre-1950 flags have no external check.
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;
    private credit to GDP and house-price overvaluation are closed on this panel). Open:
    (a) WIDER: a real disposable-income growth dose from the Dallas Fed IHPD PDI sheets (same
@@ -392,8 +401,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (96%, d 2000-2024; the band also goes without the 1980s), W56 Norway + Japan (about half in
    d 1990-1999). No "drop financial centres" cell proposed. 15-17% of random three-market drops
    move each band at least half-way to its primary reference (W54: 3.5%); the share that halves
-   the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). Open: (i1) DEEPER, Ireland's
-   2015 GDP jump (outside fact) as a dose artefact in W53/W54 (ratio to GNI* or frozen GDP);
+   the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). (i1) DONE (irish-dose-1, #289):
+   Ireland's 2015 GDP jump as a dose artefact, Ireland's BIS ratios rescaled to a denominator
+   without the jump (V1 GNI* splice, V2 2004-14 GDP trend, V3 GNI* throughout): W53: not an
+   artefact (share 54% -> 53/51/61%); W54: depends on the denominator (17% -> 13% V1 'not an
+   artefact' by 0.01, 10% V2 'partly', 19% V3); no variant reaches the 'artefact' line (share
+   below half); open: a bank-only Irish corporate dose (W54's swings look mostly numerator, post
+   hoc). Open:
    (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
    (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
    random 3-market drop share beside panel gates' shifted families.
