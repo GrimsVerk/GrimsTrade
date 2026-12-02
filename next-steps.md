@@ -347,9 +347,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    private credit to GDP and house-price overvaluation are closed on this panel). Open:
    (a) WIDER: a real disposable-income growth dose from the Dallas Fed IHPD PDI sheets (same
    as-known rule; check earlier income gates first);
-   (b) DEEPER, descriptive: does the 21-market relative-return panel have its own ~10-year cycle
-   that any slow boom-bust dose lines up with (W53, W55, W56 all have shifted placebos 8-12 years
-   earlier at or past the true t, with rho_k near 0);
+   (b) DONE (#277 panel-cycle-1): no 6-10-year cycle beyond small-sample bias (the card's DK
+   Wald fired, p 0.011, but a year-permutation null rejects in 27% and puts it at the 13th
+   percentile; only years 3-5 may go beyond the null), and L6/L9 controls explain none of
+   W53-W56/W59's leans (0 of 5; they deepen);
    (c) DEEPER: where W54's leaning band (k 25-37, untouched by the five episodes) comes from:
    leave-one-market-out on the shifted band, card first;
    (d) "credit boom 6-9 years earlier" as its own card, tested on JST 1880-1977 with the
@@ -359,6 +360,11 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
    (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
    for new gates: `research/protocol.md`, last section).
+   (g) open method question (panel-cycle-1, #277): on the 21-market panel with market dummies a
+   DK t on a slow regressor can be oversized (two slow past-return blocks: 27-43% rejections at
+   p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
+   guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
+   own t is oversized is unmeasured (a gate-null follow-up).
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in

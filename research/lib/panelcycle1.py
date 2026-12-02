@@ -499,7 +499,7 @@ def part_a(p: Mapping[str, Ret]) -> list[str]:  # pragma: no cover - needs the c
         rows = cycle_rows(e)
         win = lambda d: (hc.qend_month(d) + 1, hc.qend_month(d) + hc.H)  # noqa: E731
         cells: list[tuple[str, list[CRow]]] = [
-            ("All rows (primary on P21)", rows),
+            ("All rows (primary)" if pn_ == "P21" else "All rows", rows),
             ("d 1978-2000", [r for r in rows if r.d < hc.HALF]),
             ("d 2001-2024", [r for r in rows if r.d >= hc.HALF]),
             ("Without 2008-2010 outcomes", [r for r in rows if not hc.GFC[0] <= r.d <= hc.GFC[1]]),
