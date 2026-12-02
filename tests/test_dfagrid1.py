@@ -76,6 +76,11 @@ def test_rotation_beta_and_rank_helpers() -> None:
     src = g.rotation_map(10, 19, 3)
     assert [src(t) for t in (10, 16, 17, 19, 9)] == [13, 19, 10, 12, 12]
     assert g.offsets(100, 24, 2)[:2] == [24, 26] and g.offsets(100, 24, 2)[-1] == 76
+    clean = g.offsets(428, 24, 2, clean=True)
+    assert clean[0] == 24 and clean[-1] == 300 and len(clean) == 139
+    assert len(g.offsets(439, 24, 2, clean=True)) == 145
+    # every placebo k <= 103 stays >= 24 months from the real alignment (o - n = -k)
+    assert all(abs((o - 428) + k) >= 24 for o in clean for k in range(25, 104, 2))
     b = g.beta_for(0.01, 4.0, 0.25)
     assert abs(b * b * 0.25 / (b * b * 0.25 + 4.0) - 0.01) < 1e-12
     assert g.beta_for(0.0, 4.0, 0.25) == 0.0

@@ -744,6 +744,7 @@ halves -0.07 / +0.24; regime line n/a (11 rows from 2009). Counted under W62's m
 second dose of synchronisation as a world premium, as W63 under W60) and one gate row: **126
 mechanisms, 29 tested by a strategy, none passed; 63 gates, four kill-only passes (W32, W36, W45,
 W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.**
+
 ## Rolling DFA doses: the box grid is noise, and it cost W60/W63 power (dfa-grid-1, 2026-12-02)
 
 Methods note, descriptive; no count change, W60 and W63 stay closed (no fit of a real outcome on

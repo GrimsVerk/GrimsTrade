@@ -4,15 +4,21 @@ any number): does the DFA box-grid jitter of W60's and W63's dose cost their gat
 (a) the rolling DFA-1 exponent three ways (current grid from the window's first month; averaged
 over all box offsets; anchored to the calendar) and its month-to-month noise on US and 7-country
 CPI; (b) a planted-link power simulation on rotated real outcomes for W60's and W63's gate rules.
-No fit of the real outcome on a new dose is run (rotations within 24 months of the real alignment
-are excluded).
+The true-dose column of every draw is at least 24 months from the real alignment, but in the first
+run the shifted placebo columns were not: after the circular wrap, the placebo D(m - k) meets the
+real outcome at (or within a month of) the real alignment when o is near n - k (post-review
+finding, #288). Those placebo t were computed inside the ranks but never printed or read. The
+post-review clean run (CLEAN=1) keeps only o <= n - CLEAN_MARGIN, so every column, placebos
+included, stays at least 24 months from the real alignment, and prints pass shares only.
 
-    uv run python -I research/lib/dfagrid1.py        # both parts -> results/dfa-grid-1.md
+    uv run python -I research/lib/dfagrid1.py           # first run -> results/dfa-grid-1.md
+    CLEAN=1 uv run python -I research/lib/dfagrid1.py   # clean run -> results/dfa-grid-1-clean.md
 """
 
 from __future__ import annotations
 
 import math
+import os
 import sys
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
@@ -32,6 +38,8 @@ MODES = ("cur", "grid", "cal")
 R2S = (0.0, 0.005, 0.01, 2 * 0.01)
 GAP = 24  # no rotation within two years of the real alignment
 STEP = 2  # rotation offsets 24, 26, ...
+CLEAN = bool(os.environ.get("CLEAN"))
+CLEAN_MARGIN = 127  # largest shift 103 + GAP 24: o <= n - 127 keeps every placebo clean
 
 
 # ------------------------------------------------------------------ estimators
@@ -152,8 +160,11 @@ def rotation_map(s0: int, s1: int, o: int) -> Callable[[int], int]:
     return src
 
 
-def offsets(n: int, gap: int = GAP, step: int = STEP) -> list[int]:
-    return list(range(gap, n - gap + 1, step))
+def offsets(n: int, gap: int = GAP, step: int = STEP, clean: bool = False) -> list[int]:
+    """Rotation offsets gap, gap + step, ... up to n - gap; with `clean`, only o <= n - 127, so a
+    placebo shifted by k <= 103 also stays at least `gap` months from the real alignment."""
+    hi = n - CLEAN_MARGIN if clean else n - gap
+    return list(range(gap, hi + 1, step))
 
 
 def beta_for(r2: float, var_y: float, var_d: float) -> float:
@@ -407,7 +418,7 @@ def main() -> None:  # pragma: no cover - needs the cache
                 )
         return res
 
-    offs_us = offsets(n_span)
+    offs_us = offsets(n_span, clean=CLEAN)
     res_us = run_design(
         "W60",
         offs_us,
@@ -472,7 +483,7 @@ def main() -> None:  # pragma: no cover - needs the cache
             r[k] -= r[k].mean()
         return float(np.var(r))
 
-    offs_p = offsets(p1 - p0 + 1)
+    offs_p = offsets(p1 - p0 + 1, clean=CLEAN)
     res_p = run_design(
         "W63",
         offs_p,
@@ -500,11 +511,15 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"(pooled acf {pacf['grid']:.3f})."
     )
     say()
-    say(
-        "| Design | truth | R^2 | dose | pass (gate rule) | pass (shifted only) | t >= 2 "
-        "| b > 0 | median t |"
-    )
-    say("|---|---|---:|---|---:|---:|---:|---:|---:|")
+    if CLEAN:
+        say("| Design | truth | nominal R^2 | dose | pass (gate rule) | pass (shifted only) |")
+        say("|---|---|---:|---|---:|---:|")
+    else:
+        say(
+            "| Design | truth | R^2 | dose | pass (gate rule) | pass (shifted only) | t >= 2 "
+            "| b > 0 | median t |"
+        )
+        say("|---|---|---:|---|---:|---:|---:|---:|---:|")
     summary: dict[tuple[str, str, float, str], float] = {}
     for name, res in (("W60", res_us), ("W63", res_p)):
         for tr in ("grid", "cur"):
@@ -517,11 +532,12 @@ def main() -> None:  # pragma: no cover - needs the cache
                     a = np.array([[x[0], x[1], x[2] >= 2, x[3] > 0] for x in v], dtype=float)
                     med = float(np.median([x[2] for x in v]))
                     summary[(name, tr, r2, md)] = float(a[:, 0].mean())
-                    say(
+                    head = (
                         f"| {name} | {'none' if r2 == 0 else tr} | {r2:.1%} | {md} "
-                        f"| {a[:, 0].mean():.1%} | {a[:, 1].mean():.1%} | {a[:, 2].mean():.1%} "
-                        f"| {a[:, 3].mean():.1%} | {med:+.2f} |"
+                        f"| {a[:, 0].mean():.1%} | {a[:, 1].mean():.1%} |"
                     )
+                    tail = f" {a[:, 2].mean():.1%} | {a[:, 3].mean():.1%} | {med:+.2f} |"
+                    say(head if CLEAN else head + tail)
     say()
     say("Paired at R^2 = 1% (draws where only one dose passes the gate rule):")
     say()
@@ -551,11 +567,22 @@ def main() -> None:  # pragma: no cover - needs the cache
         )
     say()
     say(f"Run time {time.time() - t_start:.0f} s.")
-    out = RESULTS / "dfa-grid-1.md"
+    out = RESULTS / ("dfa-grid-1-clean.md" if CLEAN else "dfa-grid-1.md")
     out.write_text(
-        "# dfa-grid-1: DFA box-grid jitter and W60/W63 power (run output)\n\n"
-        "Card `research/cards/dfa-grid-1.md`; produced by `research/lib/dfagrid1.py`. Descriptive "
-        "and planted-signal control only: no fit of the real outcome on a new dose.\n\n"
+        "# dfa-grid-1: DFA box-grid jitter and W60/W63 power ("
+        + ("post-review clean run" if CLEAN else "first run")
+        + ")\n\nCard `research/cards/dfa-grid-1.md`; produced by `research/lib/dfagrid1.py`"
+        + (" with CLEAN=1" if CLEAN else "")
+        + ". Descriptive and planted-signal control only. "
+        + (
+            "Clean offsets only (o <= n - 127): no column, placebos included, is within 24 "
+            "months of the real alignment; pass shares only.\n\n"
+            if CLEAN
+            else "The true-dose column stays 24+ months from the real alignment, but some shifted "
+            "placebo columns of 52 (W60) / 51 (W63) draws fall within 24 months of it after the "
+            "wrap (post-review finding): those placebo t entered the ranks and were never printed "
+            "or read. See the clean run, results/dfa-grid-1-clean.md.\n\n"
+        )
         + "\n".join(lines)
         + "\n"
     )
