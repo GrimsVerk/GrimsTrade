@@ -266,8 +266,10 @@ def main() -> None:  # pragma: no cover - needs the cache
     )
     say()
     say(
-        "| Series | months | a SD cur / grid / cal | a acf1 cur / grid / cal | D acf1 cur / grid / cal "
-        "| D sd_d cur / grid / cal | sd_d(D) grid / cur | corr(a_cur, a_grid) | jitter |"
+        "| Series | months | a SD cur / grid / cal "
+        "| a acf1 cur / grid / cal "
+        "| D acf1 cur / grid / cal | D sd_d cur / grid / cal | sd_d(D) grid / cur "
+        "| corr(a_cur, a_grid) | jitter |"
     )
     say("|---|---:|---|---|---|---|---:|---:|---:|")
     ratios: dict[str, float] = {}
@@ -286,8 +288,9 @@ def main() -> None:  # pragma: no cover - needs the cache
         ratios[label] = ratio
         f = lambda dd, k: " / ".join(f"{dd[md][k]:.3f}" for md in MODES)  # noqa: E731
         say(
-            f"| {label} | {int(nd['cur']['n'])} | {f(na, 'sd')} | {f(na, 'acf1')} | {f(nd, 'acf1')} "
-            f"| {f(nd, 'sd_d')} | {ratio:.2f} | {cc:.3f} | {jitter_share(a['cur'], a['grid'], ms):.2f} |"
+            f"| {label} | {int(nd['cur']['n'])} | {f(na, 'sd')} | {f(na, 'acf1')} "
+            f"| {f(nd, 'acf1')} | {f(nd, 'sd_d')} | {ratio:.2f} | {cc:.3f} "
+            f"| {jitter_share(a['cur'], a['grid'], ms):.2f} |"
         )
 
     row("US (W60, CPIAUCNS)", a_us, d_us, us_months)
@@ -317,8 +320,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     n_ok = sum(1 for c in xc.GATE if ratios[c] <= 0.8)
     premise = ratios["US (W60, CPIAUCNS)"] <= 0.8 and n_ok >= 5
     say(
-        f"Premise check (card): SD of the dose's month-to-month change, grid / current <= 0.80 in the "
-        f"US ({ratios['US (W60, CPIAUCNS)']:.2f}) and in at least 5 of 7 countries ({n_ok} of 7): "
+        "Premise check (card): SD of the dose's month-to-month change, grid / current <= 0.80 "
+        f"in the US ({ratios['US (W60, CPIAUCNS)']:.2f}) and in at least 5 of 7 countries "
+        f"({n_ok} of 7): "
         f"{'holds' if premise else 'does not hold'}."
     )
     say()
@@ -486,17 +490,19 @@ def main() -> None:  # pragma: no cover - needs the cache
     say()
     say(
         f"W60: {len(keys)} rows, rotation span {ym(s0)} .. {ym(s1)} ({n_span} months), "
-        f"{len(offs_us)} draws (offsets {offs_us[0]} .. {offs_us[-1]}, step {STEP}); surrogate rule "
-        f"per dose: current {rule_us['cur']}, grid {rule_us['grid']}."
+        f"{len(offs_us)} draws (offsets {offs_us[0]} .. {offs_us[-1]}, step {STEP}); "
+        f"surrogate rule per dose: current {rule_us['cur']}, grid {rule_us['grid']}."
     )
     say(
         f"W63: {len(real_keys)} rows, rotation span {ym(p0)} .. {ym(p1)} ({p1 - p0 + 1} months), "
         f"{len(offs_p)} draws; IAAFT surrogates gating: current {sur_p['cur'] is not None} "
-        f"(pooled acf {pacf['cur']:.3f}), grid {sur_p['grid'] is not None} (pooled acf {pacf['grid']:.3f})."
+        f"(pooled acf {pacf['cur']:.3f}), grid {sur_p['grid'] is not None} "
+        f"(pooled acf {pacf['grid']:.3f})."
     )
     say()
     say(
-        "| Design | truth | R^2 | dose | pass (gate rule) | pass (shifted only) | t >= 2 | b > 0 | median t |"
+        "| Design | truth | R^2 | dose | pass (gate rule) | pass (shifted only) | t >= 2 "
+        "| b > 0 | median t |"
     )
     say("|---|---|---:|---|---:|---:|---:|---:|---:|")
     summary: dict[tuple[str, str, float, str], float] = {}
@@ -512,8 +518,9 @@ def main() -> None:  # pragma: no cover - needs the cache
                     med = float(np.median([x[2] for x in v]))
                     summary[(name, tr, r2, md)] = float(a[:, 0].mean())
                     say(
-                        f"| {name} | {'none' if r2 == 0 else tr} | {r2:.1%} | {md} | {a[:, 0].mean():.1%} "
-                        f"| {a[:, 1].mean():.1%} | {a[:, 2].mean():.1%} | {a[:, 3].mean():.1%} | {med:+.2f} |"
+                        f"| {name} | {'none' if r2 == 0 else tr} | {r2:.1%} | {md} "
+                        f"| {a[:, 0].mean():.1%} | {a[:, 1].mean():.1%} | {a[:, 2].mean():.1%} "
+                        f"| {a[:, 3].mean():.1%} | {med:+.2f} |"
                     )
     say()
     say("Paired at R^2 = 1% (draws where only one dose passes the gate rule):")
@@ -526,8 +533,8 @@ def main() -> None:  # pragma: no cover - needs the cache
             only_c = sum(1 for p, q in zip(c, g, strict=True) if p and not q)
             diff = (sum(g) - sum(c)) / len(c)
             say(
-                f"- {name}, truth {tr}: grid passes alone in {only_g}, current alone in {only_c} of "
-                f"{len(c)} draws; grid minus current {diff:+.1%}."
+                f"- {name}, truth {tr}: grid passes alone in {only_g}, current alone in "
+                f"{only_c} of {len(c)} draws; grid minus current {diff:+.1%}."
             )
     say()
     for name in ("W60", "W63"):
@@ -539,7 +546,8 @@ def main() -> None:  # pragma: no cover - needs the cache
             else ""
         )
         say(
-            f"- **{name} (card reading, truth A, R^2 1%): grid {pg:.1%} vs current {pc:.1%}: {verdict}.**{low}"
+            f"- **{name} (card reading, truth A, R^2 1%): grid {pg:.1%} vs current {pc:.1%}: "
+            f"{verdict}.**{low}"
         )
     say()
     say(f"Run time {time.time() - t_start:.0f} s.")
