@@ -475,8 +475,13 @@ w66-capital-1 (W66's capital part by episode and source).
    (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and the true |t| must also exceed
    that null's 95% |t| quantile on the predicted side. Open: (g1) DEEPER: size and power of
    "shifted + shared-phase-surrogate rank" (nested surrogates; #284's untested proposal 2) and the
-   power cost of the adopted threshold at R^2 1%; (g2) WIDER: the same null on the other panel
-   gates (W38, W39, W41, W50, W63).
+   power cost of the adopted threshold at R^2 1%; (g2) DONE (panel-snull-2, #305; do not redo;
+   descriptive, these older gates are not re-scored): the S null on W38, W39, W41, W41n, W50,
+   W63: DK t past |2| in 18.8 / 6.1 / 5.0 / 8.9 / 11.0 / 11.0% (S 95% |t| 2.88 / 2.08 / 2.00 /
+   2.50 / 2.44 / 2.36; true t percentiles 9.8 / 58.6 / 3.4 / 12.7 / 59.4 / 30.3); each gate's
+   rule keeps its size (2.4-4.2%; W38 7.1% without three of its conditions, 4.6% with them, post
+   hoc). Open: (g3) DEEPER: why W38 is oversized (its S doses against synthetic outcomes, and a
+   cell without the war years); (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
