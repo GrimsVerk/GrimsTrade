@@ -124,8 +124,8 @@ after 2025 once they exist, would be needed. Even a pass there would face the fa
 (p < 0.10 / 126 = 0.0008), below what 1,000 permutations can show.
 
 **Count after this run** (W64 is a new mechanism): **126 mechanisms, 29 tested by a strategy,
-none passed; 61 gates (W63 is infl-memory-xc-1's, open at the time: 62 gates if it merges first), four kill-only passes (W32, W36, W45,
-W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.**
+none passed; 62 gates (after W63, infl-memory-xc-1, #281, counted under W60's mechanism),
+four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.**
 
 Do not redo: country-equity long-horizon reversal on JST 1880-1977 with other windows (3, 4,
 5 years, years 3-5 back), USD returns, terciles or quintiles; the skip-year form only on a new

@@ -643,9 +643,17 @@ Count after this run: 125 mechanisms, 29 tested by a strategy, 60 gates (W62), f
 |---|---|---|---|---|
 | cycle-sync | Physics of coupled oscillators (Kuramoto order parameter; Ikeda, Aoyama and Yoshikawa 2013 on GDP phases) x world diversification premium (Pollet and Wilson 2010; Kose, Otrok and Whiteman 2003) | dead (gate W62, wide-36) | [card](cards/wide-36.md) | JST equal-weight world log equity excess over bills of year t+2 on the order parameter of 17 countries' causal growth-cycle phases (JST `rgdpmad`, growth minus its past 10-year mean, phase plane) of year t, controls Y(t+1), world growth, mean `eq_dp`, NW 2, 69 rows 1950-2018: b -0.016 per unit (SD 0.20), t -0.21 against b > 0, ranks 26/41 shifted and 20/41 IAAFT (shown); two-sided Hilbert phases (look-ahead) t -0.94, correlation concordance t -0.09, halves t -1.21 / +0.43. R62 (1901-1936) not run. Do not redo with other phase estimators, windows or the t+1 outcome. [result](results/cycle-sync.md) |
 
+## infl-memory-xc-1: W60's inflation-memory dose across countries (gate W63)
+
+Count after this run: 125 mechanisms (unchanged: a second dose under W60's mechanism), 29 tested by a strategy, 61 gates (W63), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 125 = 0.0008. Write-up [infl-memory-xc-1.md](infl-memory-xc-1.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| inflation-memory (cross-country) | Hydrology / statistical physics (DFA-1 Hurst exponent) x cross-country term premia (Wright 2011) | dead (gate W63, infl-memory-xc-1) | [card](cards/infl-memory-xc-1.md) | Country's OECD 10-year bond excess over its 3-month rate minus the other countries' mean, months m+3..m+14, on the DFA exponent of BIS monthly CPI inflation (120 months, own past 60-month mean removed, demeaned across 7 countries: JP, GB, CH, CA, DE, SE, NO), controls 12/36-month relative excess, country dummies, DK 18, 2,461 rows 1991-2024: b -1.97% per unit (SD 0.076), t -0.70 against b > 0, ranks 24/41 shifted and 29/41 IAAFT (shown); absolute version t +0.27, with the US t -0.70, AR(4)-sum t +0.00. R63 not run. Do not redo. [result](results/inflation-memory-xc.md) |
+
 ## wide-37: long-horizon reversal of country equity markets (panel-cycle-1's follow-up, out of sample on JST)
 
-Count after this run: 126 mechanisms, 29 tested by a strategy, 61 gates (W64; W63 is infl-memory-xc-1's, open at the time: 62 if it merges first), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008. Write-up [wide-37.md](wide-37.md).
+Count after this run: 126 mechanisms, 29 tested by a strategy, 62 gates (W64, after W63 of infl-memory-xc-1, #281), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008. Write-up [wide-37.md](wide-37.md).
 
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
