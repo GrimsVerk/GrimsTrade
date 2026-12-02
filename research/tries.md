@@ -4668,6 +4668,51 @@ Never edit or delete a row.
 | 2026-12-02 12:25 | patent-surge | W50 shown: local-currency returns (b +6.179, t +1.29, 534 rows) | robustness | train | 1994-07-31 | 2022-06-30 | - | - | - | - |
 | 2026-12-02 12:25 | patent-surge | W50 shown: Fama-MacBeth, 28 yearly cross-sectional slopes (b +3.507, t +0.45) | robustness | train | 1994-07-31 | 2022-06-30 | - | - | - | - |
 | 2026-12-02 12:25 | patent-gate-1 | revision check (not a try): no older published USPTO country table reachable keylessly and robots-allowed (web.archive.org 429 to this machine's network for 30 min; USPTO PTMT pages 404; archive.ph CAPTCHA; arquivo.pt /wayback disallowed); the lead's 1-July-t+1 lag stays an unverified assumption (research/patent-gate-1.md) | note | - | - | - | - | - | - | - |
+| 2026-12-02 12:41 | gate-null-4 | methods study, Part 1 (descriptive, cached inputs): W44, W46-W49 (+ W36, W45 context) reproduce stored t and shifted medians exactly; shifted median follows the shifted doses' post-2008 mean shift across gates (pooled corr(t_k, Delta_k) +0.36, 280 placebos; W44 +0.51/+0.53, W49 -0.49/-0.80, W36 -0.31/-0.44); no 1991-2024 gate flips under remedies A/B/C; W36's shifted-only pass fails under A (t -1.87 centred) | note | train | 1991-01-01 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:41 | gate-null-4 | methods study, Part 2 (simulation, real US 12-month outcome 1991-2024, AR(1) phi 0.95-0.99 dose with a 2009-01 break, 2,000 sims/cell): 1 SD step down -> shifted median -0.47..-0.51, status-quo 'both' false passes b<0 9.3-11.8% vs b>0 0.4-0.5% (no break 3.8-4.2 / 2.9-3.8); 0.5 SD step 6.2-7.4 vs 1.3-1.9; 5-year dip 6.9-10.3 vs 0.4-0.5: direction bias MATERIAL by the card; no-break median 5/95% -1.75/+1.69 (W49's -0.80 in 26% of no-break nulls) | note | train | 1991-01-01 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:41 | gate-null-4 | methods study, Part 3 (remedies, proposed only): A centre t on shifted median: favoured 5.7-7.1% (fails); B post-2008 dummy: steps 3.6-4.5%, dip 6.7-7.0% (fails), power cost 0-2.5 pts; C rows <= 2008-12: size ok (<= 4.4%) but power -8..-16 pts (fails); no remedy proposed under the card's rule | note | train | 1991-01-01 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 12:50 | conformal-1 | aci-main@six-S | variant | train | 1997-02-01 | 2025-10-31 | 1.06 | +4369.6% | 19.8% | 0.27 |
+| 2026-12-02 12:50 | conformal-1 | aci-g02@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +3932.4% | 17.8% | 0.40 |
+| 2026-12-02 12:50 | conformal-1 | aci-a05@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.06 | +1783.0% | 13.1% | 0.46 |
+| 2026-12-02 12:50 | conformal-1 | aci-main-lag2@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.06 | +4392.1% | 20.0% | 0.27 |
+| 2026-12-02 12:50 | conformal-1 | aci-static@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +3638.5% | 16.5% | 0.28 |
+| 2026-12-02 12:50 | conformal-1 | own_vol_70@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.01 | +2138.4% | 15.4% | 0.26 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +4252.5% | 17.2% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +5025.0% | 27.9% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-g02@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +4265.4% | 17.2% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-g02@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +5035.8% | 27.9% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-a05@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.05 | +1630.3% | 10.7% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +2275.2% | 20.3% | 0.16 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +4294.4% | 17.4% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +5045.1% | 27.9% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | aci-main@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +51776.5% | 30.7% | 0.41 |
+| 2026-12-02 12:50 | conformal-1 | aci-g02@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.75 | +43263.5% | 27.3% | 0.75 |
+| 2026-12-02 12:50 | conformal-1 | aci-a05@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.81 | +20600.8% | 19.6% | 0.47 |
+| 2026-12-02 12:50 | conformal-1 | aci-main-lag2@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +52669.7% | 30.8% | 0.41 |
+| 2026-12-02 12:50 | conformal-1 | aci-static@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.75 | +57995.8% | 34.5% | 0.28 |
+| 2026-12-02 12:50 | conformal-1 | own_vol_70@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.78 | +48123.0% | 34.8% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +46893.0% | 27.9% | 0.31 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +41754.1% | 32.9% | 0.07 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-g02@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +43212.6% | 26.7% | 0.33 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-g02@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +37840.0% | 32.1% | 0.07 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-a05@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.81 | +19692.1% | 18.9% | 0.40 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +16565.9% | 25.1% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +48143.4% | 27.8% | 0.31 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +41855.4% | 32.9% | 0.07 |
+| 2026-12-02 12:50 | conformal-1 | aci-main@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +1130.2% | 20.7% | 0.44 |
+| 2026-12-02 12:50 | conformal-1 | aci-g02@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.56 | +891.1% | 21.2% | 0.75 |
+| 2026-12-02 12:50 | conformal-1 | aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +668.8% | 13.1% | 0.41 |
+| 2026-12-02 12:50 | conformal-1 | aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +1130.2% | 20.7% | 0.44 |
+| 2026-12-02 12:50 | conformal-1 | aci-static@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1222.9% | 19.4% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | own_vol_70@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.62 | +885.8% | 19.3% | 0.26 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1228.5% | 19.4% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1316.1% | 21.9% | 0.11 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-g02@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1146.1% | 18.3% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-g02@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1222.7% | 21.1% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +703.8% | 13.0% | 0.40 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +780.1% | 16.2% | 0.15 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1228.5% | 19.4% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1316.4% | 21.9% | 0.11 |
 | 2026-12-02 12:33 | card-credit | W51, wide-32: US French Mkt-RF over months e+1..e+12 on H(e) = 12-month log growth of revolving consumer credit (FRED/ALFRED REVOLSL) in the vintage known at the end of e, at its last month L (e-2 in 346 of 347 vintage months), minus the mean growth of L-60..L-1 in the same vintage; before 1996-12 (no vintages) the first vintage 1996-12-06 with L = e-3; controls market c12 (e-11..e), c1 (e) and ln realised variance rv (e-2..e); NW 12; 406 months 1991-01..2024-10 (b -12.386% per unit of H, SD of H 0.112, t -0.42, -t rank 16/41 among earlier-dose calendars k = 25..103 odd (null SD 0.96, 0% past 2) and 16/41 among 40 phase surrogates (SD 1.53, 23% past 2); dose acf1 0.947): FAIL, dead; R51 not run | screen | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
 | 2026-12-02 12:33 | card-credit | W51 shown: horizon 3 months, NW 3 (b -12.585, t -1.26, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |
 | 2026-12-02 12:33 | card-credit | W51 shown: horizon 6 months, NW 6 (b -21.783, t -1.19, 406 rows) | robustness | train | 1991-01-31 | 2025-10-31 | - | - | - | - |

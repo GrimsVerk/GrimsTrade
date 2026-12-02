@@ -461,6 +461,21 @@ re-based at merge from the card's 114 / 29 / 45): one more mechanism and one mor
 W36, W45), each killed by its replication; family bar p < 0.10 / 117 = 0.00085.** The revision check of the counts could not be done (no older
 USPTO table reachable from this machine; `patent-gate-1.md`).
 
+## Shared regime break: the shifted null favours one sign (gate-null-4, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `gate-null-4.md` (card
+`cards/gate-null-4.md`) simulated slow AR(1) doses against the real 1991-2024 US 12-month
+outcome. When the dose steps down 1 SD at 2009-01 (the rally's start), the status-quo "both"
+rule falsely passes a b < 0 prediction in 9.3-11.8% of nulls and a b > 0 prediction in
+0.4-0.5% (no break: 2.9-4.2%); a 0.5 SD step or a five-year dip gives 6-10% against under 2%.
+The earlier-dose calendars (moved 2-9 years) and the phase surrogates (no date) do not share
+the true dose's alignment with the break. A gate whose predicted sign agrees with the sign of
+its dose's post-2008 shift is on the easy side; W44, W49 and W36 were (W36 passed shifted-only,
+and centring its t on the shifted median, -0.44, would have failed it). No 1991-2024 gate
+verdict flips under any remedy tried (centring, a post-2008 dummy, pre-2009 rows); none met
+the card's size-and-power bar, so none is proposed. Replication in another period stays the
+guard.
+
 ## Count after W51 (wide-32, 2026-12-02; re-based on `main` 035a2e1 after W48-W50)
 
 W51 `card-credit` (household finance: 12-month growth of revolving consumer credit minus its
@@ -468,7 +483,7 @@ past five-year mean, all from the ALFRED vintage known at the end of the decisio
 lagged first vintage before 1996-12; US market over the next twelve months, controls the
 market's past return and realised variance) **fails**: b -12.4% per unit, t -0.42, rank 16 of 41
 earlier-dose calendars and 16 of 41 phase surrogates (end mismatch 0.95 SD; acf1 0.947). R51 not
-run. Count after patent-gate-1 (W50): one more mechanism and one more gate row: **118 mechanisms, 29
+run. Relative to the count after patent-gate-1 (W50): one more mechanism and one more gate row: **118 mechanisms, 29
 tested by a strategy, none passed; 49 gates, three kill-only passes (W32, W36, W45), each killed
 by its replication; family bar p < 0.10 / 118 = 0.00085.** The shifted null was narrow (SD 0.96, none
 past 2) with a slow wave across k; the phase surrogates were wider (SD 1.53, 23% past 2). What
