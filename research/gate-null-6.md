@@ -120,7 +120,9 @@ predicted sign is the favoured one, |Delta_x| >= 0.25 and |Delta_y| >= 0.10; n/a
 24 rows a side. 22 gates rebuilt with their own modules, each reproducing its stored t to two
 decimals (W25 and W26 on unadjusted closes, as their run used; with today's adjusted bars they
 give -1.04 and -0.52); W19 and W20 not rebuilt (their files sit only in old worktrees; all
-their rows are after 2009, so n/a either way).
+their rows are after 2009, so n/a either way). Out by the card: sparse event doses (W31, W37, W40, W18), W21 and W34
+(one side of 2009 only), and the panel gates (W38, W39, W41, W50, W53-W57, and W59 from wide-34,
+merged during this lane).
 
 | Gate | rows pre / post | Delta_x | Delta_y | r_break | favoured / predicted | flag | stored |
 |---|---|---:|---:|---:|:-:|---|---|
