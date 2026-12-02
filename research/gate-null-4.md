@@ -9,8 +9,8 @@ backtest, no new gate, no new verdict, no count change, **no adoption decision**
 cached French factors and the gates' own cached doses.
 
 **Question** (from wide-31, #245). W49 `bank-births`' earlier-dose ("shifted") null was
-off-centre (median t -0.80). Its dose, like W46's, was low after 2008, when the US market
-rallied. Does a level shift in a slow dose at the outcome's own regime break push the shifted
+off-centre (median t -0.80). Its dose was low after 2008 (a 2009-2013 dip, about -2 SD), when the US market rallied;
+W46's 2008-2024 half carried all its sign. Does a level shift in a slow dose at the outcome's own regime break push the shifted
 null off-centre, and does that make one predicted sign pass more easily than the other? This
 is not #207's question (the rank rule is liberal for any persistent dose) or #234's (the
 family count).
@@ -22,9 +22,9 @@ family count).
    surrogates) falsely passes a **b < 0 prediction in 9.3-11.8%** of nulls and a **b > 0
    prediction in 0.4-0.5%** (phi 0.95-0.99, 2,000 simulations each, SE about 0.7 points). A
    0.5 SD step: 6.2-7.4% against 1.3-1.9%. A five-year dip (the shape a 5-year detrend makes of
-   a step, as in W46-W49): 6.9-10.3% against 0.4-0.5%. Without a break: 3.8-4.2% / 2.9-3.8%.
+   a step, as in W49, about -2 SD there): 6.9-10.3% against 0.4-0.5%. Without a break: 3.8-4.2% / 2.9-3.8%.
 2. **The shifted null is off-centre in the break's direction**: mean median -0.47 to -0.51
-   (1 SD step), -0.28 to -0.32 (0.5 SD step and dip). But the median of a single gate's shifted
+   (1 SD step), -0.27 to -0.32 (0.5 SD step and dip). But the median of a single gate's shifted
    null wanders widely even with no break (5/95% -1.75/+1.69 at phi 0.99): W49's -0.80 happens
    in 26% of no-break nulls at phi 0.99 (45% with a 1 SD step). So an off-centre median alone
    does not show a break; the bias lives in the alignment of the true dose with the outcome's
@@ -35,8 +35,8 @@ family count).
    but not the five-year dip (6.7-7.0%). Pre-2009 rows only (C) fixes size everywhere
    (3.1-4.4%) but costs 8-16 points of power (29.5% -> 13.5% at phi 0.95). **No remedy is proposed** under
    the card's rule; B is the nearest, for step-like breaks only.
-4. **Real gates**: all stored t and shifted medians reproduce exactly. Across the seven
-   1991-2024-ish gates the shifted median follows the shifted doses' post-2008 shift (pooled
+4. **Real gates**: all stored t and shifted medians reproduce exactly. Across the five
+   1991-2024 gates plus W36 and W45 the shifted median follows the shifted doses' post-2008 shift (pooled
    corr(t_k, Delta_k) +0.36, 280 placebos); within one gate the link is noisy. Two failed gates
    sat on the favoured side (W44 Delta_0 +0.70 with b > 0; W49 -0.42 with b < 0) and W36's pass
    had Delta_0 -0.21 with b < 0.
@@ -143,7 +143,8 @@ no-break doses):
 - **C (pre-2009 rows)**: passes size everywhere (max favoured 4.4%; the 5.1% for b > 0 in one
   dip cell is on the disfavoured side) but costs 8-16 points of power.
 - With a break *and* a real planted effect, the status quo's "power" (b < 0: 44-55%) is mostly
-  the break: B and C give the no-break power back (17-29%), which is the honest number.
+  the break: B gives the no-break power back (17-29%), which is the honest number; C its own
+  (8-14%).
 
 **No remedy proposed.** The nearest is B for step-like breaks. The record's guard against this
 bias is the same as for #207's: the replication in another period, where the break is absent.
@@ -179,3 +180,10 @@ shifted-only pass would flip under A).
 - Phase surrogates only (the IAAFT family was not simulated; IAAFT also drops the date).
 - Remedy C's row cut is on the row month, so rows from mid-2007 to 2008-12 still carry
   outcomes into 2009-2010; a cleaner cut (outcomes ending before 2009) would cost more power.
+
+## Review fixes (2026-12-02)
+
+A fresh review found the record overstated how many real doses have the simulated shape: only
+W49 has the post-2008 dip (2009-2013 mean minus pre-2009 mean: W46 -0.10 SD, W47 -0.15, W48
++0.20, W49 -2.00). Wording fixed; no number or conclusion changed. Smaller wording fixes:
+-0.27 (not -0.28), the gate list, and C's power.
