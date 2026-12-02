@@ -132,10 +132,10 @@ Sharpe on Binance USDT perps, 2020-2025, 10 bps a side plus funding. Twin: `tsmo
 | ls-rev_1 | Daily reversal | dead | [short-1.md](short-1.md) | -1.97; 483x turnover. |
 | ls-premium, ls-funding | Carry: short the dearest perps | parked | [short-1.md](short-1.md) | 0.83 / 0.78; blend 1.25 vs 1.03 at 10 bps, gone at 30 bps. Held-out year unspent. |
 | cape-tilt, real-tilt | Valuation / real-yield tilt of 60/40 (monthly) | dead | [invest-1.md](invest-1.md) | OOS 1990-2025 Sharpe -0.00 / -0.03 vs 60/40: stocks looked dear for 30 years and kept rising. |
-| ecy-tilt | Excess-CAPE-yield tilt of 60/40 | parked | [invest-1.md](invest-1.md) | +0.08 train (p 0.002), +0.06 OOS (p 0.15), -0.01 on ETFs 2003-25: right sign, too small to prove. |
+| ecy-tilt | Excess-CAPE-yield tilt of 60/40 | parked | [invest-1.md](invest-1.md) | +0.08 train (p 0.002), +0.06 OOS (p 0.15), -0.01 on ETFs 2003-25: right sign, too small to prove. Without interpolated pre-1953 GS10 (invest-rescore-1): +0.09 train on January points (p < 0.001), +0.03 from 1953 (p 0.24): weaker. |
 | term-tilt, infl-regime, xmom | Term spread, inflation switch, dual momentum | dead | [invest-1.md](invest-1.md) | No gain over 60/40 in either period; xmom 0.59 vs 0.67 OOS. |
 | 6040-sma10 | 60/40 with 10-month average filter | dead | [invest-1.md](invest-1.md) | Matches its twin `tsmom12-m` (0.75 vs 0.77 OOS): the twin is simpler. |
-| ecy-trend | ECY tilt inside the trend rule | parked | [invest-1.md](invest-1.md) | Best Sharpe in both periods (0.62 / 0.82) but beats trend only in train (p 0.002; OOS p 0.13; ETF -0.03). |
+| ecy-trend | ECY tilt inside the trend rule | parked | [invest-1.md](invest-1.md) | Best Sharpe in both periods (0.62 / 0.82) but beats trend only in train (p 0.002; OOS p 0.13; ETF -0.03). Without interpolated pre-1953 GS10 (invest-rescore-1): +0.11 (p 0.001) on January points (bonds as bills before 1953), +0.06 (p 0.099) from 1953: unchanged. |
 
 ## FM 1 (time-series foundation models, 2026-11-13)
 
@@ -537,3 +537,21 @@ Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; af
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | conformal-cap | Statistics (adaptive conformal inference, Gibbs and Candes 2021) | dead (K1, K2; conformal-1) | [card](cards/conformal-1.md) | `tsmom12` x min(1, C / ACI bound on next week's loss), C 1.5%, alpha 0.10, gamma 0.005, score = loss / own-vol's sigma52. Six 1997-2025 against weekly own-vol at the same share 0.77: breaches 112 vs 109, worst drawdown 19.8% vs 17.2%, Sharpe d -0.000 (SE 0.027); US 1930-1993 the same picture. The bound misses 21-38% of fast-crash weeks (target 10%): ACI adapts only after a miss, i.e. after the fall. Do not redo with this score; a faster forecast in the score would be a different rule. [result](results/conformal-1.md) |
+
+## wide-32: household finance (W51 reopened from wide-30 Q2), international macro, bank credit supply, environmental economics, international trade
+
+Count after this run: 118 mechanisms, 29 tested by a strategy, 49 gates (W51; re-based at merge after W48-W50), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 118 = 0.00085. Write-up [wide-32.md](wide-32.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| card-credit | Household finance (revolving consumer credit growth as household risk appetite) | dead (gate W51, wide-32; reopened from wide-30 Q2 above) | [card](cards/wide-32.md) | US French Mkt-RF over months e+1..e+12 on 12-month REVOLSL growth minus its past 60-month mean, all from the ALFRED vintage known at the end of e (1996-12 on; lagged first vintage before), controls c12, c1, rv, 406 months 1991-2024: b -12.4% per unit, t -0.42, ranks 16 and 16 of 41; sign gone without 2008-07..2010-12. Do not redo. |
+| deficit-premium | International macroeconomics (current-account deficit as an external-financing premium, cross-country) | parked (data: FRED's OECD MEI current account series end 2013-14; OECD SDMX behind a Cloudflare challenge) | - | wide-32 V1, score 6 |
+| lending-standards | Bank credit supply (loan-officer surveys; Chava, Gallmeyer and Park 2015) | parked (ECB Data Portal disallows scripts and AI agents; US SLOOS alone is a slow quarterly US dose with no replication years) | - | wide-32 V2, score 5 |
+| carbon-cost | Environmental economics (EU ETS carbon price as a cost shock) | filtered (F1: a public price) | - | wide-32 V3 |
+| terms-of-trade | International trade (commodity terms-of-trade shocks by country) | filtered (F1: public prices, slow-diffusion story) | - | wide-32 V4 |
+
+## fastcap-1: fast daily risk forecast as a loss cap (`fastcap-1.md`, card `cards/fastcap-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| fast-cap | Volatility forecasting (10-day EWMA; Garman-Klass/Yang-Zhang range from daily OHLC) | dead (K2, K3; fastcap-1) | [card](cards/fastcap-1.md) | `tsmom12` x min(1, k / fast sigma), daily, 0.05 band, fill one day later, expanding k (share 0.66), against daily sigma52 own-vol at the same share. Six 1997-2025: fast-crash loss cut by a third (0.186 vs 0.278; range 0.203), half of it from a lower share at the peak, but given back in the 91 days after the troughs (crash + rebound -0.018 vs -0.001) and calm-market drag 2.9 points a year: Sharpe d -0.18 (SE 0.07), range -0.24 (0.10). US 1930-1993: d -0.12 (SE 0.06), crash cut only 21%. Half-lives 5 and 21, weekly resets, same-day fill, no band, 15 bps: all fail Sharpe. The drag sits in the coin years (post hoc); on US 1994-2025 alone it holds (shown only). Do not redo with another fast estimator |

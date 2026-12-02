@@ -28,10 +28,11 @@ import harness  # noqa: E402
 import seasonal1_rules as sr  # noqa: E402
 import stats  # noqa: E402
 import trend_1926 as t  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
-from grimstrade.data import ETF, UNIVERSE, Bar  # noqa: E402
+from grimstrade.data import ETF, Bar  # noqa: E402
 
 IDEA = "seasonal-20y"
 OUT = harness.RESEARCH / "results" / "seasonal-1.md"

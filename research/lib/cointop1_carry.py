@@ -26,9 +26,10 @@ import cointop1_core as core  # noqa: E402
 import common as c  # noqa: E402
 import harness  # noqa: E402
 import stats  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
-from grimstrade.data import CRYPTO, UNIVERSE  # noqa: E402
+from grimstrade.data import CRYPTO  # noqa: E402
 
 STOP_K = 0.25
 FADE_L = 28

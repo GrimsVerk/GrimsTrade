@@ -30,9 +30,9 @@ import numpy as np
 import stats
 from evo_feat import bars as lookback_bars
 from evo_score import fridays_between
-from harness import SYMS, decide_time, load_history
+from harness import SYMS, UNIVERSE, decide_time, load_history
 
-from grimstrade.data import UNIVERSE, Bar, close_time, open_time
+from grimstrade.data import Bar, close_time, open_time
 
 GSPC_FIRST_YEAR, GSPC_LAST = 1961, date(1993, 1, 28)
 ASSETS = (*SYMS, "GSPC")  # the seed of an asset is its place here

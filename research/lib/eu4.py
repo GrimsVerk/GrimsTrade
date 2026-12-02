@@ -24,9 +24,10 @@ import eu2
 import eu3
 import harness
 import numpy as np
+from harness import UNIVERSE
 
 from grimstrade import gym
-from grimstrade.data import ETF, UNIVERSE
+from grimstrade.data import ETF
 
 IDEA = "eu-4"
 EUW = eu1.EUW
@@ -122,7 +123,7 @@ def classify_fills(fills: list[gym.Fill]) -> dict[str, list[tuple[date, str]]]:
 def diag() -> None:
     hist, pan = eu1.panel_for(EUW)
     decs = eu3.make_decisions(eu3.R, pan)
-    res = gym.simulate(decs, hist, costs=eu2.COSTS, band=eu3.BAND)
+    res = gym.simulate(decs, hist, costs=eu2.COSTS, band=eu3.BAND, universe=UNIVERSE)
     days, equity = harness._calendar(res.equity)
     years = (days[-1] - days[0]).days / 365
     lr = np.diff(np.log(np.asarray(equity)))

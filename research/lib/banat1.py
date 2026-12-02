@@ -21,10 +21,10 @@ import bbook1_core as core
 import common as c
 import harness
 import numpy as np
-from harness import STRESS, Panel, View, Weights
+from harness import STRESS, UNIVERSE, Panel, View, Weights
 
 from grimstrade import gym
-from grimstrade.data import CRYPTO, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, Bar
 
 IDEA = "breadth-anatomy-1"
 END_BAR = date(2025, 10, 31)
@@ -75,7 +75,7 @@ def book(name: str, syms: Sequence[str], strat: harness.ResearchStrategy) -> B:
     hist = {s: H[s] for s in syms}
     run = harness.run(IDEA, name, nonempty(strat), kind="variant", panel=Panel(hist), history=hist,
                       start=W[0], end=W[1], log=False)  # fmt: skip
-    res = gym.simulate(run.decisions, hist, rates=BILLS)
+    res = gym.simulate(run.decisions, hist, rates=BILLS, universe=UNIVERSE)
     return B(name, list(syms), run.days, bbook1.excess_calendar(res, run.days), run.rets,
              run.decisions)  # fmt: skip
 

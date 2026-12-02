@@ -44,8 +44,6 @@ def lib() -> Iterator[dict[str, ModuleType]]:
     sys.path.insert(0, str(LIB))
     names = ("harness", "evo_gp", "evo_feat", "evo_score", "evo_world", "evo_wf", "stats")
     mods = {n: importlib.import_module(n) for n in names}
-    # harness registers its extra symbols on first import only; another module may have reset them
-    data.UNIVERSE.update(mods["harness"].UNIVERSE_EXTRA)
     yield mods
     data.UNIVERSE.clear()
     data.UNIVERSE.update(saved_universe)

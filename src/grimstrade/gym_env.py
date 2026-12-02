@@ -58,13 +58,17 @@ class TrainData:
 
 
 def load_train(
-    root: Path, symbols: Sequence[str] = tuple(UNIVERSE), allow_held_out: bool = False
+    root: Path,
+    symbols: Sequence[str] = tuple(UNIVERSE),
+    allow_held_out: bool = False,
+    universe: data.Universe | None = None,
 ) -> TrainData:
     """Bars, distributions and cash rates from a data root (`data/bars/`, `data/dividends.csv`,
     `data/rates.csv`), cut after TRAIN_LAST_BAR unless `allow_held_out`. Rates are known from
-    their session's close (backtest rule, `rates.steps(live=False)`)."""
-    history = data.load_all(root, symbols)
-    dividends = {s: list(d) for s, d in data.load_dividends(root).items() if s in symbols}
+    their session's close (backtest rule, `rates.steps(live=False)`). `universe`: the asset
+    classes (default: the live `data.UNIVERSE`)."""
+    history = data.load_all(root, symbols, universe)
+    dividends = {s: list(d) for s, d in data.load_dividends(root, universe).items() if s in symbols}
     rows = rates.load(root)
     if not allow_held_out:
         history = {s: [b for b in bars if b.date <= TRAIN_LAST_BAR] for s, bars in history.items()}
@@ -164,12 +168,14 @@ class TradingEnv(gymnasium.Env[Obs, Action]):
         dividends: Dividends | None = None,
         cash_rates: gym.Rates = (),
         allow_held_out: bool = False,
+        universe: data.Universe | None = None,
     ) -> None:
         super().__init__()
+        self.universe: data.Universe = UNIVERSE if universe is None else universe
         if not allow_held_out:
             check_train_only(history, dividends, cash_rates)
         self.symbols = list(symbols) if symbols is not None else sorted(history)
-        unknown = set(self.symbols) - set(UNIVERSE)
+        unknown = set(self.symbols) - set(self.universe)
         if unknown:
             raise ValueError(f"unknown symbols: {sorted(unknown)}")
         self.history = {s: list(history.get(s, [])) for s in self.symbols}
@@ -201,9 +207,11 @@ class TradingEnv(gymnasium.Env[Obs, Action]):
             "band": band,
             "dividends": {s: list((dividends or {}).get(s, [])) for s in self.symbols},
             "rates": cash_rates,
+            "universe": self.universe,
         }
         self._close_times = {
-            s: [close_time(UNIVERSE[s], b.date) for b in bars] for s, bars in self.history.items()
+            s: [close_time(self.universe[s], b.date) for b in bars]
+            for s, bars in self.history.items()
         }
         self._closes = {
             s: np.array([b.close for b in bars], dtype=np.float64)

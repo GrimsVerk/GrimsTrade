@@ -18,9 +18,10 @@ import common as c
 import harness
 import numpy as np
 import stats
+from harness import UNIVERSE
 from wide16 import bill_daily, boot
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 IDEA = "wide-18"
 LAST = date(2025, 10, 31)  # the lane's train cut (card)

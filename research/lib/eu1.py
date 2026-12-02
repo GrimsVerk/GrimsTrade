@@ -18,10 +18,10 @@ from datetime import date
 import common as c
 import harness
 import numpy as np
-from harness import TRAIN_END, Run, load_history
+from harness import TRAIN_END, UNIVERSE, Run, load_history
 
 from grimstrade import gym
-from grimstrade.data import CRYPTO, ETF, UNIVERSE
+from grimstrade.data import CRYPTO, ETF
 
 IDEA = "eu-1"
 W_START = date(2012, 1, 2)

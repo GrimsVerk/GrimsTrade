@@ -94,8 +94,8 @@ def test_always_in_has_a_zero_ledger(al: ModuleType) -> None:
 
 
 def _hist(al: ModuleType) -> dict[str, list[data.Bar]]:
-    data.UNIVERSE["AL1-A"] = data.ETF
-    data.UNIVERSE["AL1-B"] = data.ETF
+    al.UNIVERSE["AL1-A"] = data.ETF  # the research universe (harness.UNIVERSE), not the live one
+    al.UNIVERSE["AL1-B"] = data.ETF
     out: dict[str, list[data.Bar]] = {"AL1-A": [], "AL1-B": []}
     pa = pb = 100.0
     d = date(2020, 1, 1)
@@ -120,7 +120,7 @@ def test_book_attribution_sums_to_the_equity_change(al: ModuleType) -> None:
             w = {"AL1-A": 0.5, "AL1-B": 0.5} if i % 2 else {"AL1-A": 0.7}
             decs.append(gym.Decision(datetime.combine(b.date, datetime.min.time(), UTC)
                                      + timedelta(hours=21), w))  # fmt: skip
-    res = gym.simulate(decs, hist)
+    res = gym.simulate(decs, hist, universe=al.UNIVERSE)
     days, eq, pnl, resid = al.attribute(res, hist)
     assert resid < 1e-12
     dr = al.worst(days, eq, pnl, days[0], days[-1])

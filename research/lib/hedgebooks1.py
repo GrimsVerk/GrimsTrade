@@ -202,7 +202,7 @@ def book_decisions(name: str, last: date, start: date) -> list[Decision]:
 
 
 def to_run(variant: str, decs: list[Decision], hist: History, costs: Mapping[str, gym.Costs]):  # type: ignore[no-untyped-def]
-    res = gym.simulate(decs, hist, costs=costs)
+    res = gym.simulate(decs, hist, costs=costs, universe=harness.UNIVERSE)
     sc = report.score(f"{IDEA}/{variant}", res)
     days, equity = harness._calendar(res.equity)
     expo = float(np.mean([sum(d.weights.values()) for d in decs]))

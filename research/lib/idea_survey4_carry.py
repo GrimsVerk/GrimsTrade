@@ -75,7 +75,7 @@ def build(sym: str) -> None:
     if sym in _carry:
         return
     b = bill()
-    raw = _cut(data.load(harness.RESEARCH, sym))
+    raw = _cut(data.load(harness.RESEARCH, sym, harness.UNIVERSE))
     days = [x.date for x in raw]
     if sym in BOND:
         y = y10()

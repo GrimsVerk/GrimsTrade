@@ -16,9 +16,10 @@ import harness
 import numpy as np
 import stats
 import wide16
+from harness import UNIVERSE
 
 from grimstrade import gym
-from grimstrade.data import CRYPTO, ETF, UNIVERSE
+from grimstrade.data import CRYPTO, ETF
 
 
 def rets(res: gym.Result) -> np.ndarray:
@@ -53,12 +54,12 @@ def main() -> None:
         ctx = c.ctx(name)
         decs = harness.decisions(wide16.rule(), ctx.panel, ctx.start, ctx.end)
         first = max(wide16.COIN_ERA, ctx.start)
-        base = gym.simulate(decs, ctx.hist)
-        base_free = gym.simulate(decs, ctx.hist, costs=free)
+        base = gym.simulate(decs, ctx.hist, universe=UNIVERSE)
+        base_free = gym.simulate(decs, ctx.hist, costs=free, universe=UNIVERSE)
         print(f"\n{name}: `tsmom12` coin share while held {coin_share(base, ctx.hist, first):.3f}")
         for v, b in wide16.BANDS.items():
-            r = gym.simulate(decs, ctx.hist, band=b)
-            r_free = gym.simulate(decs, ctx.hist, band=b, costs=free)
+            r = gym.simulate(decs, ctx.hist, band=b, universe=UNIVERSE)
+            r_free = gym.simulate(decs, ctx.hist, band=b, costs=free, universe=UNIVERSE)
             total = stats.sharpe(rets(r)) - stats.sharpe(rets(base))
             drift = stats.sharpe(rets(r_free)) - stats.sharpe(rets(base_free))
             print(f"  {v}: dSharpe {total:+.4f} = drift bet (coin fills free) {drift:+.4f} "

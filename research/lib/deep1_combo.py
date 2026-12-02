@@ -24,9 +24,10 @@ import deep1_models as dm
 import harness
 import numpy as np
 import stats
+from harness import UNIVERSE
 
 from grimstrade import gym, report
-from grimstrade.data import UNIVERSE, close_time
+from grimstrade.data import close_time
 
 RULES = ("stack", "switch", "meta")
 SINCE = date(2003, 1, 1)
@@ -83,7 +84,7 @@ def replay(idea: str, variant: str, w: np.ndarray, u: c.Ctx, days: np.ndarray, k
         )
         for k in range(len(w))
     ]
-    res = gym.simulate(decs, u.hist)
+    res = gym.simulate(decs, u.hist, universe=UNIVERSE)
     cal, eq = harness._calendar(res.equity)
     run = c.Run(idea, tag, "train", report.score(f"{idea}/{tag}", res), cal, eq,
                 float(np.mean([sum(d.weights.values()) for d in decs])), decs)  # fmt: skip

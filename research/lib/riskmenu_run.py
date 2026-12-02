@@ -64,7 +64,7 @@ def months_in(a: date, b: date) -> list[date]:
 
 
 def gym_fills(run: harness.Run, hist: dict) -> int:
-    res = gym.simulate(run.decisions, hist)
+    res = gym.simulate(run.decisions, hist, universe=harness.UNIVERSE)
     return sum(1 for f in res.fills if P[0] <= f.time.date() <= P[1])
 
 

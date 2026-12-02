@@ -63,7 +63,7 @@ def check(tables: dict[str, rl_env.Table]) -> None:
     w = rng.dirichlet(np.ones(len(t.book.syms) + 1), size=n)[:, :-1] * t.elig[i0:]
     w = np.where(w > 1e-6, w, 0.0)
     decs = rl_env.daily_decisions(t, i0, w, TRAIN_END)
-    res = gym.simulate(decs, hist)
+    res = gym.simulate(decs, hist, universe=harness.UNIVERSE)
     days, eq = harness._calendar(res.equity)
     daily = [np.array([d.weights.get(s, 0.0) for s in t.book.syms]) for d in decs]
     got = rl_sim.replay_daily(t.book, days[0], daily)

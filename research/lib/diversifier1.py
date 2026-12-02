@@ -18,9 +18,9 @@ import common as c
 import harness
 import numpy as np
 import stats
-from harness import SYMS, Panel, Run, View, Weights
+from harness import SYMS, UNIVERSE, Panel, Run, View, Weights
 
-from grimstrade.data import ETF, UNIVERSE
+from grimstrade.data import ETF
 
 IDEA = "diversifier-1"
 DIVS = ["MERFX", "MNA"]

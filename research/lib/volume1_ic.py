@@ -16,9 +16,10 @@ from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime
 
 import numpy as np
+from harness import UNIVERSE
 from info1_features import asof, roll_z
 
-from grimstrade.data import CRYPTO, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, Bar
 
 # `info1_ic` (and through it the RL table code, which changes global state on import) is
 # imported inside the functions that need it, so the feature tests stay light.

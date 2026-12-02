@@ -20,8 +20,9 @@ import harness
 import numpy as np
 import rules
 import stats
+from harness import UNIVERSE
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 IDEA = "risk-map"
 RULES = ["hold", "tsmom12", "tv60", "tv40", "tv20"]

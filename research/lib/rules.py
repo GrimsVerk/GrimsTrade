@@ -18,8 +18,9 @@ from common import (
     tsmom_signal,
     vol_series,
 )
+from harness import UNIVERSE
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 # --- kelly-shrunk ---
 
