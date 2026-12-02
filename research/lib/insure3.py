@@ -31,6 +31,7 @@ import harness  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import YAHOO_1D_PIN  # noqa: E402
 
 from grimstrade.data import ETF, Bar  # noqa: E402
 
@@ -305,7 +306,7 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
     raw = root / RAW
     cboe = {n: parse_cboe((raw / "cboe" / f"{n}.csv").read_text()) for n in ("PPUT", *SIDE)}
     tr_y = parse_yahoo(json.loads((raw / "yahoo" / "SP500TR.json").read_text()))
-    yd = root / "yahoo-1d" / "2026-11-12"
+    yd = root / YAHOO_1D_PIN
     gspc = parse_yahoo(json.loads((yd / "^GSPC.json").read_text()))
     irx = parse_yahoo(json.loads((yd / "^IRX.json").read_text()))
     div = {}

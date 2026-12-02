@@ -108,10 +108,10 @@ synchronisation of national cycles (output or credit, phase-agnostic) as a world
 closed at the power 66-69 annual rows give.
 
 **Count after this run** (W65 is a new mechanism: financial-cycle synchronisation as a correlated
-crisis-risk premium; a lead who counts it under W62's mechanism may do so): on `main` after W62,
-**126 mechanisms, 29 tested by a strategy, none passed; 61 gates, four kill-only passes (W32,
-W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.00079.** Open PRs
-#281 (W63) and #282 (W64) add their own rows when merged; the merging lead reconciles the totals.
+crisis-risk premium; a lead who counts it under W62's mechanism may do so): on `main` after W63 (#281),
+**126 mechanisms, 29 tested by a strategy, none passed; 62 gates, four kill-only passes (W32,
+W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.00079.** Open PR
+#282 (W64) adds its own row when merged; the merging lead reconciles the totals.
 
 Do not redo: synchronisation (order parameter, phase-agnostic) of JST credit-to-GDP or real
 house-price cycles as a world equity-over-bond or equity-over-bill premium dose at one- or
