@@ -111,9 +111,9 @@ and run this repo; open pull requests are listed under "Still open".
   breaches, deeper worst loss; #251). A 10-day risk forecast cuts the loss inside five fast
   crashes by about a third (0.186 against 0.278), but gives it back in the 91 days after the
   low and costs 2.9 points a year in calm markets (Sharpe d -0.18, SE 0.07; #253). A timed
-  re-share after that cut keeps the crash saving and the rebound, but the cut's first weeks in
-  calm-market spikes still cost: d -0.063 (SE 0.054), a narrow fail on the calm-market rule
-  (#256).
+  re-share after that cut keeps the crash saving and puts crash plus rebound ahead of slow
+  own-vol (+0.040 against -0.001), but the cut's first weeks in calm-market spikes still cost:
+  d -0.063 (SE 0.054), a narrow fail on the Sharpe rule (K3) (#256).
 - **A broader `tsmom12` book is worse mainly because the added markets trend poorly here**
   (#143, #180, descriptive). The 29 added ETFs score 0.29 as a trend book against the six's
   1.19; at their correlation with the six (0.38) they would need about 0.45 to help, so the best
@@ -180,15 +180,15 @@ and run this repo; open pull requests are listed under "Still open".
   pass it (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's
   false-pass rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance
   passes are expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass rate,
-  0.36-0.39 by the gates' own rank rules), and replication caught all three. All three are slow
+  0.36-0.39 by the gates' own rank rules), and replication caught all three (R53 later caught the fourth). All three are slow
   monthly US doses, the design #207 found liberal (post hoc, #234). **The shifted null can lean
   one way** (#248): when the outcome has a shared break, such as the post-2009 US rally, a slow
   dose that steps down at 2009 falsely passes a gate that predicts a negative slope 9-12% of the
   time and one that predicts a positive slope 0.4-0.5% (no break: 3-4% each); the earlier-dose
   calendars do not share the true dose's alignment with the break. No 1991-2024 verdict flips, no
   remedy met the card's bar, none is adopted. W53, the fourth pass and a slow quarterly panel
-  dose, also had a shifted null leaning toward its predicted sign (median -0.91; its t cleared it
-  by 0.07), though its relative outcome removes a common US break (#259 measures panel doses);
+  dose, also had a shifted null leaning toward its predicted sign (median -0.91; its t, -2.71, cleared the most
+  extreme shifted calendar, -2.64, by 0.07), though its relative outcome removes a common US break (#259 measures panel doses);
   its as-known rows alone (2016-2024) had the opposite sign. Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -213,10 +213,10 @@ and run this repo; open pull requests are listed under "Still open".
 - fastcap-1 (#253): **a fast daily loss cap is dead** (K2, K3): it cuts a third of the loss
   inside five fast crashes (about half by entering them at a lower share), gives it back in the
   rebound (crash plus rebound -0.018 against -0.001), calm drag 2.9 points a year, d -0.18 (SE
-  0.07); every half-life, reset and cost variant fails the calm rule; US 1930-1993 d -0.12.
+  0.07); every half-life, reset and cost variant fails the Sharpe rule (K3); US 1930-1993 d -0.12.
 - reshare-1 (#256): **a timed re-share after the fast cut is dead, narrowly** (K3 only): crash
   loss 0.164 against 0.278, crash plus rebound +0.040 against -0.001, but d -0.063 (SE 0.054)
-  against slow own-vol. It beats the plain fast cap (+0.069, SE 0.043) and recovers about 30% of
+  against slow own-vol. It is ahead of the plain fast cap (+0.069, SE 0.043, descriptive) and recovers about 30% of
   its rebound shortfall. With the same k for every book, fastcap-1's verdict stands (d -0.131).
 - invest-rescore-1 (#250): **`ecy-trend` stays parked, unchanged**: without Shiller's
   interpolated pre-1953 bond yields its train edge over the trend rule is +0.11 (p 0.001; invest-1
@@ -248,7 +248,7 @@ and run this repo; open pull requests are listed under "Still open".
   predicted sign**; see "Borrowed ideas". Method note only: no verdict flips, nothing adopted.
 - Data quality (smooth-screen-1, #246, descriptive): **606 cached series-periods screened for
   smoothing, averaging, interpolation and staleness**: 45 smoothed or interpolated, 43 stale, 56
-  mildly averaged, 461 raw. One past result could carry look-ahead: invest-1's train period used
+  mildly averaged, 461 raw, 1 too short. One past result could carry look-ahead: invest-1's train period used
   Shiller's GS10, a straight line between January values before 1953-04 (rescored in #250: the
   edge stays). Every other scored verdict is unaffected or would only get stronger.
 - Data fix (rail-1, #242): **the cached NBER railroad file (m11005a) is Macaulay's smoothed
@@ -418,10 +418,11 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run: the scheduled daily runs passed through 2026-12-01 (GitHub Actions).
-- Open at the time of writing (2026-12-02 13:50 UTC): #258 corp-credit-1 (W54, BIS corporate
-  credit panel gate with a JST replication) and #259 gate-null-5 (the shifted null for slow
-  cyclic panel doses, after W53). The last research merge was #255; main's red CI was fixed by
-  #247, #252 and #257.
+- Open at the time of writing (2026-12-02 14:10 UTC): #259 gate-null-5 (the shifted null for
+  slow cyclic panel doses, after W53 and W54). #258 corp-credit-1 merged while this summary was
+  in review: W54 `corp-credit` (BIS corporate credit across 21 markets) fails, t -1.20, ranks
+  21/41 and 7/41; counts now 119 mechanisms / 29 / 52 gates (`research/corp-credit-1.md`).
+  main's red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).

@@ -56,6 +56,7 @@ shows how wide the real null is:
 | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of US utility patents (FRED release 486) minus the year's cross-country mean, controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 534 country-years 1993-2020, 20 markets (patent-gate-1, W50) | 12 earlier-dose calendars k = 2..13 years (annual data: too few for 40); 40 IAAFT surrogates per country (both gating) | 1.47 | 17% | 28 annual cross-sections with co-moving outcomes: wide (extremes -2.78 / +3.41, k 11 and k 9); IAAFT surrogates SD 1.28, 12%, extremes -4.21 / +2.19; dose acf1 -0.12 |
 | Country's French USD market (US: CRSP) minus the other 20, twelve months after quarter d, on the three-year change of BIS household credit to GDP (FRED/ALFRED, as-known from 2016Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,114 market-quarters 1978-2024, 21 markets (hh-credit-1, W53) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.20 | 18% | **off-centre toward the predicted sign** (median -0.91, 5/95% -2.50/+1.70, extremes -2.64/+1.85; k 27-33 all past -2): a slow wave across k, as W33/W39; IAAFT surrogates centred, SD 1.00, 5%, extremes -2.11/+2.23; dose acf1 0.98 |
 | JST local equity excess of year s+2 minus the other JST countries, on the three-year change of 100 thh/gdp demeaned by year, controls own relative excess (s+1; s-1..s+1), country dummies, DK by year 2 lags, 415 country-years, outcome years 1880-1977, 13 countries (hh-credit-1, R53) | 40 IAAFT surrogates per country | 1.02 | 5% | centred (median -0.40, 5/95% -1.62/+1.19, extremes -2.39/+2.19); dose acf1 0.81 |
+| Country's French USD market (US: CRSP) minus the other 20, twelve months after quarter d, on the three-year change of BIS credit to non-financial corporations to GDP (FRED/ALFRED, as-known from 2016Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,077 market-quarters 1978-2024, 21 markets (corp-credit-1, W54) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.34 | 35% | **far off-centre toward the predicted sign** (median -1.21, 5/95% -3.44/+0.49, extremes -3.51/+0.58; k 24-37 all past -2, trough at k 33): the same 6-9-year wave as W53; IAAFT surrogates centred, SD 1.06, 2%, extremes -2.52/+1.83; dose acf1 0.94 |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -227,19 +228,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W51 `card-credit` (wide-32) | k = 25..103 months, earlier only, plus 40 phase surrogates (both gating) | not used (earlier only) | t -0.42 (predicted < 0), rank 16; surrogate rank 16 | no: t > -2 |
 | W53 `hh-credit` (hh-credit-1, counted under W51's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -2.71 (predicted < 0), rank 1; surrogate rank 1: **pass (kill-only)**; shifted null off-centre (median -0.91, min -2.64) | killed by its replication R53 (JST 1880-1977: t +0.73, rank 31) |
 | R53, replication of W53 (hh-credit-1, `cards/hh-credit-1.md`) | 40 IAAFT surrogates per country | not used | t +0.73 (predicted < 0), rank 31 | no: wrong sign; W53 dead |
+| W54 `corp-credit` (corp-credit-1) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -1.20 (predicted < 0), rank 21; surrogate rank 7 | no: fails t and both ranks; R54 not run |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **51 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **52 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53; W42 and W52 are unused: **118 mechanisms, 29 tested by a strategy, 51 gates,
-family bar p < 0.10 / 118 = 0.00085**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54; W42 and W52 are unused: **119 mechanisms, 29 tested by a strategy, 52 gates,
+family bar p < 0.10 / 119 = 0.00084**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
 W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
@@ -508,3 +510,17 @@ overlaps 2008-2010, t -1.61; the as-known rows alone (2016Q2-2024Q3) have the op
 +3.16). Counted under W51's mechanism (as W41n under W41): **118 mechanisms, 29 tested by a
 strategy, none passed; 51 gates (W53 and its replication R53, counted as R45 was), four kill-only passes (W32, W36, W45, W53), each killed by its
 replication; family bar p < 0.10 / 118 = 0.00085.** W52 is unused.
+
+## Count after W54 (corp-credit-1, 2026-12-02; on `main` after W53 and R53)
+
+W54 `corp-credit` (corporate finance / credit cycles: the three-year change of BIS credit to
+non-financial corporations to GDP, as known at the end of each quarter (ALFRED vintages from
+2016Q2; the first vintage with a three-quarter lag before), demeaned across 21 markets; W53's
+design and outcome; 3,077 market-quarters 1978-2024) **fails**: b -0.048% per pp (-0.59% per
+SD), DK t -1.20, rank 21 of 41 earlier-dose calendars and 7 of 41 IAAFT surrogates. R54 (JST
+`tbus`) not run. With W53's household dose in the same regression the corporate slope is +0.004
+(t +0.10). The shifted null sat further off-centre than W53's (median -1.21, 35% past |2|, k
+24-37 all past -2, trough -3.51 at k 33): the second slow BIS credit dose in a row whose
+earlier-only calendars lean toward the predicted sign. A new mechanism: **119 mechanisms, 29
+tested by a strategy, none passed; 52 gates, four kill-only passes (W32, W36, W45, W53), each
+killed by its replication; family bar p < 0.10 / 119 = 0.00084.**

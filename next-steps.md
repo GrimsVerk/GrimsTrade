@@ -186,7 +186,7 @@ Merged 15 lane PRs, each after a fresh review (verdicts: `research/SUMMARY.md`, 
   kill-only passes, each killed by replication.
 
 Open at handoff: #258 corp-credit-1 (W54), #259 gate-null-5 (panel null), this summary-14.
-Incident 13:05 UTC: the conformal-1 branch was deleted for about a minute by a re-push with an
+Incident 13:05 UTC: the conformal-1 branch was deleted for under a minute (about 25 s) by a re-push with an
 empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 `git push origin $sha:refs/heads/<lane>`.
 
@@ -199,7 +199,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028); the fast-crash risk dials: adaptive-conformal cap (#251), fast daily loss cap with 5/10/21-day half-lives and weekly resets (#253), fixed-timetable re-share after the fast cut with N 21/42/63 (#256); `ecy-trend`'s train rescore and part attribution (#250, #254) and `cape-infl-trend` (dead); the smoothing screen (#246); the shared-break null study (#248). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
@@ -262,7 +262,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    fetchers again; ECB data only by manual download. The OECD SDMX API serves scripts a
    Cloudflare challenge.
    (b) `alfredgraph.csv` returns at most 12 vintages per request, silently: batch by 12.
-   web.archive.org refuses this network (429): lanes that need the Wayback Machine fail here.
+   web.archive.org refuses this network (429; patent-gate-1, #244): lanes that need the Wayback Machine fail here.
    (c) V1 `deficit-premium` (cross-country current account, score 6) is parked on data: FRED's
    OECD MEI current-account series end 2013-14.
 10. From hh-credit-1 (#255): W53 `hh-credit` passed kill-only (t -2.71, ranks 1/41 and 1/41) and
@@ -272,15 +272,18 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    years), as W33 and W39: measure how often that happens for slow cyclic panel doses under
    simulated nulls on the real cross-country outcomes, and whether ranking against the shifted
    median keeps size: in flight as #259 gate-null-5; (b) WIDER: the same panel design with BIS
-   non-financial corporate credit (`Q<ISO2>NAM770A`) and a JST replication: in flight as #258
-   corp-credit-1 (W54).
+   non-financial corporate credit (`Q<ISO2>NAM770A`) and a JST replication: done, #258
+   corp-credit-1: W54 fails (t -1.20, ranks 21/41 and 7/41; t +0.10 with W53's household dose as a
+   control); its shifted null sat even further off-centre (median -1.21, trough -3.51 at 6-9
+   years earlier), which makes (a) the more useful next lane.
 11. From the 2026-12-02 risk-sizing lanes (#251, #253, #256; each needs its own card):
    (a) own-vol reset frequency (daily or weekly against monthly), on independent data (a
    fastcap-1 side note gave +0.047, SE 0.022, on the six, not confirmed on the US; low prior);
    (b) the fast cap (with or without the re-share timetable) on stock and bond sleeves only,
    coins kept slow, on pooled-1's 41 markets (it held on the plain US from 1994 and dragged in
    coin years); (c) a loss-gated re-share
-   trigger (fast share < 0.75 x slow AND sleeve drawdown >= X; US 1930-1993 must carry it).
+   trigger (fast share < 0.75 x slow AND sleeve drawdown >= X; US 1930-1993 must carry it; low
+   prior: a second, tuned look at the same five windows, and US-A already fails K3 at -1.23 SE).
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
@@ -289,3 +292,6 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    flag a gate whose predicted sign agrees with it); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
+14. WIDER (from #258): the same panel design on BIS residential property prices
+   (house-price overvaluation; check for ALFRED vintages) with a JST `hpnom` replication; no
+   house-price row in the record yet.
