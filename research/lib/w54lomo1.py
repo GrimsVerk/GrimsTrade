@@ -368,7 +368,7 @@ def posthoc() -> None:  # pragma: no cover - needs the cache
         "",
         "| Markets dropped | drops | band median 5/50/95% | share past the half-way line "
         f"({f(half_t)}) | share meeting the rank rule | full-family median 5/50/95% | "
-        "named set: band median, percentile (share of drops with a lower move) |",
+        "named set: band median, share of drops (itself counted half) that move it further |",
         "|---:|---:|---|---:|---:|---|---|",
     ]
     named = {2: ("HK", "ES"), 3: ("HK", "ES", "IE")}
@@ -392,7 +392,7 @@ def posthoc() -> None:  # pragma: no cover - needs the cache
             f"{100 * float((a >= half_t).mean()):.1f}% | "
             f"{100 * float((np.array(rk) >= half_r).mean()):.1f}% | "
             f"{' / '.join(f(v) for v in qf)} | {' + '.join(named[size])}: {f(nb)}, "
-            f"{pct:.1f} |"
+            f"{pct:.1f}% |"
         )
         print("size", size, "done", flush=True)
     # (b) market x decade
