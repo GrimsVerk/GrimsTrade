@@ -523,7 +523,20 @@ w66-capital-1 (W66's capital part by episode and source).
    concentrated" is out of reach for a true 0 when >= 20% of null fits are 0).
    (j2) WIDER, the same table with a fixed-seed triple sample on the daily event panels W40 and
    W18.
-   (j3) DEEPER, W38's Sweden: dose or outcome? (lane w38-sweden-1 is running it).
+   (j3) DONE (w38-sweden-1, #301, do not redo; parent lomo-null-1 #298): W38's Sweden weight
+   (51% of b) is "joint (alignment)": IAAFT surrogates of Sweden's own dose / own returns (200
+   each) take Sweden's contribution below half its true value in 87.0% / 95.5% of draws (median
+   t -0.99 / -1.01, near drop-Sweden -0.97). Exact anatomy: co-movement 78% (r -0.55 vs mean
+   country -0.12), dose variance 20%, return variance 2%. Few years: outcomes 1921 + 1920 carry
+   61% of Sweden's part (after its 1919-1920 consumption-cycle peaks, z +2.7/+3.1). Card's data
+   rule reads "data quirk" (the 1919 rconsbarro jump +0.18 falls in a top-3 dose year); all 14
+   series screen "raw". Post hoc (not carded): the same 1919 jump shows in NOR, DNK, DEU, GBR,
+   NLD (a shared post-WWI episode by these checks); outcome years 1920-1921 carry 58% of W38's b
+   across all countries (without them t -0.89). No verdict change. Open:
+   (j3a) DEEPER, an episode null: how often a 2-outcome-year window carries >= 58% of b in W38's
+   matched null fits (lomo-null-1's pool);
+   (j3b) WIDER, the same anatomy (co-movement vs dose / return variance, top-3 years) for the
+   carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
    (shifts only), skipped by lomo-null-1's card.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
