@@ -699,9 +699,9 @@ countries' mean, months m+3..m+14 (averaged OECD yields, one-month gap); control
 excess 12/36 months, country dummies, Driscoll-Kraay by month 18 lags; 2,461 country-months
 1991-2024) **fails on the sign**: b -1.97% per unit (-0.15% per SD of 0.076), DK t -0.70
 against a predicted b > 0, rank of t 24 of 41 earlier-dose calendars and 29 of 41 IAAFT
-surrogates (shown only: pooled dose acf1 0.69 < 0.8). R63 (rows 1966-1989) not run. No shown
+surrogates (shown only: pooled dose acf1 0.69 < 0.8). R63 (rows 1966-1989) not run. No panel
 cell reaches |t| 1.5 (absolute local excess t +0.27, with the US t -0.70, Fama-MacBeth t +0.28,
-AR(4)-sum dose t +0.00). The card's stale rule (more than 25% zero monthly CPI changes in the
+AR(4)-sum dose t +0.00); per country CH +1.73 and DE -1.56, none past 2. The card's stale rule (more than 25% zero monthly CPI changes in the
 window, from index rounding) left DE and NO with 267 and 191 of about 400 rows. Panel diagnostic
 (descriptive): drop Japan 1990-98 moves the true t to -0.64 and the shifted median from -0.42 to
 -0.13. Counted under W60's mechanism (a second dose, as W56 under W55): **125 mechanisms, 29

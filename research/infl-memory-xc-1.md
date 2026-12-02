@@ -65,8 +65,9 @@ month. D's SD 0.076; the exponent averages 0.54 (SD 0.13) on the gate rows. 5,63
 low-inflation months show exact zero changes: the screen's zero share is 0.10-0.20 for DE, GB,
 JP and NO in 2000-2019 and 0.33-0.45 for CA, GB and NO in 1962-1979. The card's 25% rule was
 written for quarterly data spread over months; it also removed DE's and NO's low-inflation
-windows (267 and 191 rows of about 400). These are published values (what an investor saw), so
-the rule was applied as written; the rounding also adds white noise to p, which pulls the DFA
+windows (267 and 191 rows of about 400). These are today's national series (their current base's
+rounding), so the rule was applied as written; historical releases on older bases may have
+rounded differently; the rounding also adds white noise to p, which pulls the DFA
 exponent toward 0.5 in the low-inflation windows that remain.
 
 **Smoothing screen** (monthly log CPI levels; table in the output): `stale` (flag 2, the
@@ -111,13 +112,13 @@ Nulls (t): shifted SD 0.75, median -0.42, 5/95% -1.38/+0.91, extremes -1.87/+1.2
 years 1990-1998 gives t -0.64 (2,379 rows) and moves the shifted median from -0.42 to -0.13
 (Japan carried most of this small lean; in W53-W55 it carried a third to a half). Within-country rho_k is +0.12 to +0.18
 at k 25-33 (t_k -0.92 to +1.28) and inside +-0.15 beyond; the most negative placebos (k 61-63,
-t -1.79/-1.87) have rho_k +0.03/+0.04, so they are not echoes. Full table in the output.
+t -1.79/-1.87) have rho_k +0.04/+0.03, so they are not echoes. Full table in the output.
 
 Reading (no rule): no sign of a relative persistence premium across countries. The gate's
 slope is negative and small, the halves agree in sign (t -1.49, -1.25), and only removing
 2020-2023 turns it slightly positive (t +0.40), as in W60. The absolute version (local excess,
 not demeaned, so the common swings stay in) and Fama-MacBeth are near zero (+0.27, +0.28), and
-the second persistence estimator (AR(4) sum) gives exactly zero. The yield-curve and inflation
+the second persistence estimator (AR(4) sum) gives about zero (b +0.003, t +0.00). The yield-curve and inflation
 controls change nothing, so the dose is not the term spread or the inflation level in disguise.
 panel-cycle-1's oversizing note does not matter here: the DK t is small, and the shifted null is
 narrower (SD 0.75) than a unit normal.
@@ -130,9 +131,16 @@ on monthly CPI at a twelve-month horizon, relative or absolute.
 - The outcome is built from monthly-average yields (OECD), smoothed and half a month late; the
   one-month gap removes the overlap with entry but leaves the averaging noise. Long rates are the
   2025-11-10 vintage (OECD revises them rarely).
-- BIS CPI is today's vintage of not seasonally adjusted indices (not revised in substance,
-  rebased; the treatment W60 and data-long-4 used). The rounding of national indices to 0.1
-  makes many monthly changes zero; the stale rule removed the worst windows and cut DE and NO.
+- BIS CPI is today's vintage of not seasonally adjusted indices (the treatment W60 and
+  data-long-4 used). The card called it not revised in substance; that is wrong for at least
+  two panel countries. Germany's rebasing to 2020 = 100 (published in early 2023) revised the
+  monthly rates back to 2020, and Japan's rebasing to 2020 = 100 (published in 2021) revised the
+  2020-2021 rates (method and weight changes, not only a rescaling). So for DE decision months
+  about 2020-01 .. 2023-01 and JP about 2020-01 .. 2021-07 the dose uses values an investor did
+  not see at the time. All of those rows sit inside the shown "without rows 2020-01 ..
+  2023-12" cell (t +0.40, 2,125 rows), so the verdict stands; other countries' rebasings were not
+  checked. The rounding of national indices to 0.1 makes many monthly changes zero; the stale
+  rule removed the worst windows and cut DE and NO.
 - Seven countries with a common inflation-targeting regime after 1991; cross-country differences
   in persistence are small (D's SD 0.076 against the exponent's 0.13), so power is limited.
   Wright's own dose was survey-based inflation uncertainty, not persistence; this lane tests
