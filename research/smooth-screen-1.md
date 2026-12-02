@@ -23,7 +23,8 @@ gap or an autocorrelation-preserving null that covers the flag, or would only ge
 the flagged series were fixed.** Flagged but harmless to verdicts: BoE shares 1811-1825
 (Gayer-Rostow-Schwartz, smoothed beyond averaging: insure-1709-1's fall 6), six of pooled-2's
 seven PPI commodity series (sticky list prices; shown, not judged), the GB and FR NBER pieces of
-e4-indep-1 / ownvol-indep-1 (covered by their own "g = 1 everywhere" check), Norway's bond
+e4-indep-1 / ownvol-indep-1 (covered by their own "g = 1 everywhere" check; for own-vol
+that covers signal staleness only, so "unlikely": at most 14% of its months), Norway's bond
 yields and the 1914-1926 consols (stale; "Too few falls"), and the pegged FX months (fx-peg-1's
 filter).
 
@@ -34,6 +35,10 @@ filter).
 | mildly averaged / lagged | 56 | Shiller P both eras (+0.27..+0.29, Working-consistent), datahub gold 1971- (+0.26), GOV10 9 of 9, OECD share prices 11 of 11, GS10 after 1953 (+0.31), NBER DE 1890-1913, Frickey, JST equity NOR/PRT/SWE before 1966 |
 | raw | 461 | Schwert's Dow (+0.02), all French daily and monthly US series, French country files (19 of 21), Yahoo indices and ETFs (most), FX month-end (8 of 9), UST rebuilds 5/10/30, JST equity and bonds (most), Yale NYSE 1815-1925 |
 | too short | 1 | JST housing PRT before 1966 |
+
+Two of the 45 "smoothed" rows (AQR commodity excess and excess spot return, 1913-, flag 1e only
+against PPI) are a mid-month timing artefact of the reference, not smoothing of AQR (see the
+flagged-series table).
 
 ## Method (card, unchanged)
 
@@ -121,7 +126,7 @@ countries above.
 |---|---|---|
 | **invest-1** (2026-11-13) | Shiller GS10 1926-07..1953-03 (interpolated): bond return and the yield inputs of `ecy`, `term`, `real`, bond `mom12` / `sma10`, `xmom` in train 1927-1989 (about 26 of the 63 train years) | **Yes, for the train-period evidence.** A signal on y(t) at month t reads a yield that already moves toward next January's value, and the bond return of t+1 lies on the same straight line. The published verdict ("no slow signal passed"; nothing adds to the trend rule) cannot become a pass, since the pass also needed 1990-2025, which uses month-end DGS10. But `ecy-tilt` train p 0.002, `ecy-trend` train p 0.04 against 60/40 and p 0.002 against `tsmom12-m`, and "parked, not dead", rest partly on these years. **Follow-up DEEPER:** rescore invest-1's train with bonds from 1953-04 only, or with pre-1953 yields read once a year at their January points. |
 | insure-1709-1 (#212) | BoE shares 1811-03..1825-03 (smoothed by 1a/1b/1c); fall 6 (1809-11..1816-09, S 0.86) has its trough there | **Unlikely.** The count is 7 of 7 (p 0.008); without fall 6 it is 6 of 6 (p 0.016). The verdict already reads "timing not separable from autocorrelation" (block bootstrap p 0.115), and its AR(1) null used this period's own acf (+0.50). Follow-up only if someone re-claims timing on 1709-1866: drop 1811-1825 or use a block null per source period. |
-| e4-indep-1 (#198), ownvol-indep-1 (#231), rl-7 (#209) | NBER GB 1919-1924 (1c), GB 1925-1927 (stale), FR 1899-1914 (stale by rounding), GB 1867-1914 / DE 1890-1913 / FR 1919- / Shiller (mild); GB and FR 1899-1914 read with g = 0 | **No.** Positive autocorrelation of uncorrected series favours `e4`'s short legs, so the flags bias toward `e4`, against "contradicted". Both records ran "g = 1 for every series": `e4` D -0.124 (more negative), own-vol D -0.009 (unchanged reading). rl-7's learner "not shown" (D +0.016): stale series (PPI, NBER) favour a learner that can pick up persistence, so the flags cannot produce its negative reading. |
+| e4-indep-1 (#198), ownvol-indep-1 (#231), rl-7 (#209) | NBER GB 1919-1924 (1c), GB 1925-1927 (stale), FR 1899-1914 (stale by rounding), GB 1867-1914 / DE 1890-1913 / FR 1919- / Shiller (mild); GB and FR 1899-1914 read with g = 0 | **No for e4-indep-1 and rl-7; Unlikely for ownvol-indep-1.** Positive autocorrelation of uncorrected series favours `e4`'s short legs, so the flags bias toward `e4`, against "contradicted". Both records ran "g = 1 for every series": `e4` D -0.124 (more negative), own-vol D -0.009 (unchanged reading). For own-vol that check only covers signal staleness: g = 1 does not undo smoothing of the scored returns themselves (lower measured volatility, more persistent sigma). The smoothed or stale pieces (GB 1919-1924, GB 1925-1927, FR 1899-1914) span at most 286 of its about 2,050 market-months (14%, an upper bound from the series spans; warm-up months drop some), and the rest is raw or mild. rl-7's learner "not shown" (D +0.016): stale series (PPI, NBER) favour a learner that can pick up persistence, so the flags cannot produce its negative reading. |
 | pooled-2 (#159), xs-century-1 (#170) | 9 GOV10 and FX-EUR (averaged), gold 1971- (averaged), 7 PPI commodities (6 flagged smoothed or stale) | **No for the judged verdicts** (bonds and currencies: monthly gap 1 for averaged series, OECD gap 3 in xs-century-1). **Yes for pooled-2's shown, not judged commodity numbers**: own-vol +0.056 (z 2.15) comes from PPI steel (+0.24) and primary nonferrous (+0.15), both flagged; pooled-2 already said so. |
 | trend-where-long (data-long-2), asset-ledger-1 (#214), eu-6 | gold 1971- and GS10 1953- (mild, Working-consistent) | **No**: one-month gap used; data-long-2's own "-lag0" sensitivity and asset-ledger-1's "averaging flatters" note measure the effect. |
 | insure-bonds-1 (#219) | Norway A4 yields, all periods (stale); consols 1914-1926 (stale) | **No**: verdict "Too few falls" for both. Staleness hides falls; it cannot create a pass. The bond timing description (p_rot 0.069) could depend; it decides nothing. |
@@ -157,6 +162,18 @@ countries above.
    leave them out.
 4. The Yale NYSE 1815-1870 reads raw (acf +0.10, CI includes 0): if the owner allows Yale ICF
    data, it is the clean pre-1871 US stock series that m11005a is not.
+
+## Review fixes (2026-12-02)
+
+- The robust variance-ratio statistic z* lacked its sqrt(n) factor (Lo-MacKinlay's delta(j)
+  already carries n), so every z* in `results/smooth-screen-1.json` was too small by sqrt(n).
+  Fixed in `lib/smoothscreen1.py`, with tests (a random walk gives |z*| < 3 and sd about 1 over
+  200 draws; a Working-averaged and a centred-MA series give z* > 3). The JSON was regenerated:
+  only z* values changed. z* feeds no class and is not in the `.md` table, so no class, flag or
+  table row changed.
+- ownvol-indep-1 in the past-verdicts table: "No" became "Unlikely" (its g = 1 check covers
+  signal staleness, not smoothing of the scored returns). Noted that 2 of the 45 "smoothed" rows
+  (AQR 1913- against PPI) are a timing artefact of the reference.
 
 ## Logged
 
