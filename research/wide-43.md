@@ -34,7 +34,10 @@ first and last year, missing years). Code `research/lib/wide43.py` and seven off
   bad times raise required equity returns), a third dose after W38 and W59. Not W51 / W68 (a
   credit stock with a crash sign), not W61 (persistence of one country's claims shocks), not W62
   (phase synchronisation). gate-null.md holds no other unemployment or recession dose except W35
-  (a sunspot cycle). Re-scored 4 (wide-35 gave 5; Power 0 for 66 overlapping rows and about six
+  (sunspots) and W61 (persistence of US initial claims, its own mechanism). The card's phrase that
+  widespread bad times "cannot be diversified across countries" borrows W62's diversification
+  argument; the channel tested is W38's countercyclical premium, and the count is the same either
+  way (W71 is not a new mechanism under either reading). Re-scored 4 (wide-35 gave 5; Power 0 for 66 overlapping rows and about six
   world recessions). The panel convention of #284 does not apply (single world series, NW t).
 
 ## Step 2. Dry run (2026-12-02 23:10:43 UTC; counts, screen, acf, echoes, regime and era lines; no b or t)
@@ -73,7 +76,7 @@ those dose years was computed.
 | 1. With the mean `eq_dp` of t+1 | +0.082 | +1.23 | 66 |
 | 2. No controls | +0.093 | +1.96 | 66 |
 | 3. One-year outcome Y(t+2) (NW 2) | +0.132 | +1.09 | 66 |
-| 4. One-year outcome Y(t+1), controls Y(t), Y(t-1), gbar(t) (NW 2; 1-2 months of look-ahead) | +0.186 | +1.69 | 66 |
+| 4. One-year outcome Y(t+1), controls Y(t), Y(t-1), gbar(t) (NW 2; 1-2 months of look-ahead in the dose and in gbar(t)) | +0.186 | +1.69 | 66 |
 | 5. Dose: cross-country mean change of `unemp` (pp; b per pp) | +0.057 | +1.75 | 66 |
 | 6. Dose: all 18 countries (PRT, IRL join) | +0.111 | +1.64 | 66 |
 | 7. Without the gbar control | +0.112 | +2.08 | 66 |
@@ -95,22 +98,22 @@ not its controls. The script was re-run once; the gate line and every other numb
 **Reading (no rule).** The sign is the predicted one and every cell but the early half is
 positive, but the gate is small (+2.8% a year per SD of breadth over three years) and its t
 (+1.58) is short of 2; three of 40 earlier-dose calendars beat it, in a centred, ordinary null
-(SD 1.07). Two shown cells cross 2 (no gbar control +2.08; dose years 1984-2016 +3.53) and the
+(SD 1.07). Two shown cells (not gating; not a lead) cross 2 (no gbar control +2.08; dose years 1984-2016 +3.53) and the
 early half is negative (-0.96): the lean is a post-1984 one, where the 1990-93, 2001-03 and
 2008-09 world recessions were each followed by multi-year equity recoveries; with about three
 episodes in that half it is not a finding. Dropping world GDP growth raises t (the two doses share
 the bad-times variance, corr -0.53), so the prevalence adds little beyond mean growth; the mean
 change of unemployment (cell 5, t +1.75) does about as well as the prevalence count, so the
 epidemiological form adds nothing over the mean. The rebound year t+1 (cell 4, with 1-2 months of
-look-ahead) is not stronger than the gate. The dividend-price ratio absorbs part (t +1.23). As
+look-ahead in the dose and in gbar(t)) is not stronger than the gate. The dividend-price ratio absorbs part (t +1.23). As
 for W38 (dead at the real-time lag), the countercyclical premium does not show in a real-time
 world unemployment dose at the convention's power.
 
 **Count after this run** (W71 counted under W38's mechanism; on `main` after W69, #300): **127
 mechanisms, 29 tested by a strategy, none passed; 67 gates, four kill-only passes (W32, W36,
 W45, W53), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.** W67 is unused;
-W70 is reserved for zc-curve-1 (#303) and was unused on `main` when this was written. If W70
-lands first with a new mechanism, the merging lead adds its row (128 mechanisms, 68 gates).
+W70 (zc-curve-1, #303, counted under W24's mechanism) is in review; when it lands after W71 the
+count reads 127 mechanisms, 29 tested by a strategy, none passed; 68 gates.
 
 Do not redo: the share of JST economies whose unemployment rate rose (or its cross-country mean
 change), as a world equity-over-bill dose at one- to three-year horizons on 1951-2016, with other

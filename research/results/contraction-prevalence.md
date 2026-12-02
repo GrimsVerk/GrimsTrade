@@ -56,7 +56,7 @@ Countries `smoothed` in 1950-1984 or 1985-2020: BEL, DEU, ESP, FIN, FRA, GBR, IT
 | 1. With the mean eq_dp of t+1 as a control | +0.082 | +1.23 | 66 |
 | 2. No controls | +0.093 | +1.96 | 66 |
 | 3. One-year outcome Y(t+2) (NW 2) | +0.132 | +1.09 | 66 |
-| 4. One-year outcome Y(t+1), controls Y(t), Y(t-1), gbar(t) (NW 2; 1-2 months of look-ahead, see card) | +0.186 | +1.69 | 66 |
+| 4. One-year outcome Y(t+1), controls Y(t), Y(t-1), gbar(t) (NW 2; 1-2 months of look-ahead in the dose and gbar, see card) | +0.186 | +1.69 | 66 |
 | 5. Dose: cross-country mean change of unemp (pp), same 16 | +0.057 | +1.75 | 66 |
 | 6. Dose: all 18 countries (PRT, IRL join) | +0.111 | +1.64 | 66 |
 | 7. Without the gbar control | +0.112 | +2.08 | 66 |

@@ -588,7 +588,8 @@ w66-capital-1 (W66's capital part by episode and source).
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested): DONE (wide-43, #304, do
    not redo): W71 fails on 1951-2016 (t +1.58, rank 4 of 41; counted under W38's mechanism; R71 not
-   run; lean only in 1984-2016, t +3.53); follow-ups in `research/wide-43.md`;
+   run; shown cell 8 (not gating, about three recessions, not a lead): 1984-2016 t +3.53, 1951-1983
+   -0.96); follow-ups in `research/wide-43.md`;
    (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
    queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (review fixes applied, lead
    decision recorded). Do not start these again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),

@@ -254,7 +254,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     # Controls one year earlier than the gate's: Y(t), Y(t-1), gbar(t) (Y(t+1) is the outcome).
     ctrl1 = [dict(world), {s + 1: v for s, v in world.items()}, dict(gbar)]
     cell("4. One-year outcome Y(t+1), controls Y(t), Y(t-1), gbar(t) (NW 2; 1-2 months of "
-         "look-ahead, see card)", out=world, cs=ctrl1, lags=2, h=1)  # fmt: skip
+         "look-ahead in the dose and gbar, see card)",
+         out=world, cs=ctrl1, lags=2, h=1)  # fmt: skip
     cell("5. Dose: cross-country mean change of unemp (pp), same 16", d=mean_change(un, COUNTRIES))
     d6, _ = build_dose(un, ALL18)
     cell("6. Dose: all 18 countries (PRT, IRL join)", d=d6)

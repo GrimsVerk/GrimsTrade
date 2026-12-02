@@ -38,13 +38,42 @@ def test_mean_change_is_the_average_first_difference() -> None:
     assert w.mean_change(levels, ("A", "B", "C"), min_n=2) == {2: 0.5}
 
 
+class _Log(dict):  # type: ignore[type-arg]
+    """A dict that logs every key `get` is called with (to see what the real fit path reads)."""
+
+    def __init__(self, data: dict[int, float], tag: str, log: list[tuple[str, int]]) -> None:
+        super().__init__(data)
+        self.tag, self.log = tag, log
+
+    def get(self, key, default=None):  # type: ignore[no-untyped-def]
+        self.log.append((self.tag, key))
+        return super().get(key, default)
+
+
 def test_earlier_dose_placebo_never_touches_its_own_outcome_window() -> None:
-    # The real pairing is B(s) with outcome years s+2..s+4; placebo k pairs B(t-k) with t+2..t+4.
-    for k in w.SHIFTS:
-        for t in range(1951, 2017):
-            s = t - k
-            assert t + 2 > s + 4  # placebo window starts after the dose's own window ends
+    # Real fit path: wide36.fit on a planted B and the 3-year window outcome (wide41.window_mean).
+    # The real pairing is B(s) with outcome years s+2..s+4; for every placebo k the outcome years
+    # paired with B(s) must start after s+4.
+    import wide41 as w41  # type: ignore[import-not-found]
+
+    years = list(range(1900, 2021))
+    rng = np.random.default_rng(1)
+    dose = {y: float(rng.uniform()) for y in years}
+    world = {y: float(rng.standard_normal()) for y in years}
+    y3 = w41.window_mean(world)
     assert min(w.SHIFTS) == 3 and len(w.SHIFTS) == 40
+    for k in (0, *w.SHIFTS):
+        log: list[tuple[str, int]] = []
+        _, _, n = w36.fit(list(range(1951, 2017)), _Log(dose, "d", log), _Log(y3, "y", log), [],
+                          h=w.HORIZON, shift=k, lags=w.LAGS)  # fmt: skip
+        assert n == 66
+        pairs = [(log[i][1], log[i + 1][1]) for i in range(0, len(log), 2)]
+        assert all(a[0] == "d" and b[0] == "y" for a, b in zip(log[::2], log[1::2], strict=True))
+        for s, first in pairs:  # outcome years first..first+2 paired with dose year s
+            if k == 0:
+                assert first == s + 2
+            else:
+                assert first > s + 4
 
 
 def test_gate_fit_recovers_a_planted_positive_slope() -> None:
