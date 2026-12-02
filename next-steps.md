@@ -269,13 +269,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    R53 killed it (t +0.73). ALFRED has BIS household-credit vintages (`Q<ISO2>HAM770A`) only from
    2016-06-06; BIS lag is two quarters in 777 of 798 market-quarters. Ideas: (a) DEEPER, method:
    the W53 shifted null was off-centre toward the predicted sign (median -0.91, slow wave at 7-8
-   years), as W33 and W39: measure how often that happens for slow cyclic panel doses under
-   simulated nulls on the real cross-country outcomes, and whether ranking against the shifted
-   median keeps size: in flight as #259 gate-null-5; (b) WIDER: the same panel design with BIS
+   years), as W33 (W39's leaned away): done, #259 gate-null-5: an off-centre median is ordinary
+   for slow panel doses (3.5-41% of nulls), the "both" rule keeps size (2.9-3.6%), the lean
+   does not flag false passes, no remedy; (b) WIDER: the same panel design with BIS
    non-financial corporate credit (`Q<ISO2>NAM770A`) and a JST replication: done, #258
    corp-credit-1: W54 fails (t -1.20, ranks 21/41 and 7/41; t +0.10 with W53's household dose as a
    control); its shifted null sat even further off-centre (median -1.21, trough -3.51 at 6-9
-   years earlier), which makes (a) the more useful next lane.
+   years earlier); gate-null-5 found the same structure, size kept.
 11. From the 2026-12-02 risk-sizing lanes (#251, #253, #256; each needs its own card):
    (a) own-vol reset frequency (daily or weekly against monthly), on independent data (a
    fastcap-1 side note gave +0.047, SE 0.022, on the six, not confirmed on the US; low prior);

@@ -7,7 +7,7 @@ backtest, no new gate, no new verdict, no count change, **no adoption decision**
 `tests/test_gatenull5.py` (7, offline; the vectorised statistic equals `hhcredit1.fit` to 1e-8,
 shifts included). Numbers: `results/gate-null-5-real.md`, `results/gate-null-5-sim.md`. No
 download: W53's cached inputs through `hhcredit1` (imported, not edited; this branch merges
-`origin/hh-credit-1`, PR #255, which must land first).
+`origin/hh-credit-1`, PR #255, merged 2026-12-02).
 
 **Question** (from hh-credit-1, #255). W53 `hh-credit` passed its panel gate (t -2.71, rank 1 of
 41 in both families) and died in replication. Its earlier-dose ("shifted") null leaned toward
@@ -84,7 +84,7 @@ The run lead asked, after this card was frozen and the simulation had run, to ch
 41, fails). Its shifted null leaned harder toward the predicted sign (median -1.21, SD 1.34:
 -0.90 family SDs; k 24-37 all past -2). **Post hoc, not carded.** `gatenull5.py w54` rebuilds
 W54's dose from its cached ALFRED files with `hhcredit1`'s functions (no corp-credit-1 file
-read or edited; #258 need not land first) and reproduces it exactly (t -1.20, median -1.21,
+read or edited; #258 merged later) and reproduces it exactly (t -1.20, median -1.21,
 SD 1.34, ranks 21 / 7). Results `results/gate-null-5-w54.md`.
 
 - **Same structure as W53.** No AR(2) cycle (a1 +1.090, a2 -0.156: real roots; acf1 +0.94,
@@ -183,7 +183,7 @@ SE about 1.5 points):
 - **B (in-phase shifts)** behaves like the status quo where it applies (100% of simulations at
   P 32-48, 34-40% at P 60, 0% for the calibrated dose and for W53's own dose). For slow credit
   doses demeaned across countries, a dominant period is mostly not there to use.
-- **C (per-market circular shifts)** keeps size and gains 1-5 points at R^2 1%: it drops no
+- **C (per-market circular shifts)** keeps size and gains 0-5 points at R^2 1%: it drops no
   rows and its placebos are about as wide as the surrogates. But on the real W53 dose its
   family was centred at +0.97: rotations mix each market's trend and break the demeaning by
   quarter, so C has its own bias on real, trending doses. The surrogate family already covers
@@ -197,7 +197,7 @@ SE about 1.5 points):
 Nothing in any verdict. It changes how to read an off-centre shifted median in a panel gate
 with a slow dose: **ordinary (a quarter to two fifths of nulls for doses like W53's), not a
 bias of the gate's size, and not a marker of a false pass.** The status-quo "both" rule held
-its size (2.9-3.6%) on every simulated slow panel dose. W53's lean came from earlier calendars
+its size (2.9-3.6%) on every simulated slow panel dose. W53's lean, on our reading (not tested), came from earlier calendars
 that share its alignment with a few slow episodes in the outcome without sharing its values,
 which is the same lesson as hh-credit-1's cells (2008-2010 carries much of t) and the reason
 its replication was the right judge. gate-null-4's one-sided bias needs a deterministic

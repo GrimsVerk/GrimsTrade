@@ -572,10 +572,6 @@ Count after this run: 118 mechanisms, 29 tested by a strategy, 49 gates (W51; re
 
 Count after this run: 118 mechanisms, 29 tested by a strategy, 51 gates (W53 and R53; W53 counted under W51's mechanism), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 118 = 0.00085. W52 unused.
 
-## hh-credit-1: household credit across countries (W51's mechanism on a panel; `hh-credit-1.md`, card `cards/hh-credit-1.md`)
-
-Count after this run: 118 mechanisms, 29 tested by a strategy, 50 gates (W53 counted under W51's mechanism), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 118 = 0.00085. W52 unused.
-
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | hh-credit | Household finance / credit cycles (Mian, Sufi and Verner 2017: a three-year rise in household debt to GDP predicts lower growth and returns) | dead (gate W53 passed kill-only, killed by R53, hh-credit-1) | [card](cards/hh-credit-1.md) | 21 markets' French USD return minus peers over 12 months on the three-year change of BIS household credit/GDP (FRED/ALFRED, as-known from 2016Q2), demeaned by quarter, DK: t -2.71, ranks 1/41 and 1/41; without 2008-2010 t -1.61; as-known rows 2016-2024 t +3.16; R53 (JST 1880-1977) t +0.73, rank 31. Do not redo. |
