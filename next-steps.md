@@ -164,31 +164,65 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
   shifted calendars. "Both" beat surrogates alone by a margin within noise, and the 0.8 threshold
   rests on one borderline cell (about 0.3 SE).
 
+## Run lead 2026-12-02 (day run)
+
+Merged 15 lane PRs, each after a fresh review (verdicts: `research/SUMMARY.md`, "Verdicts of
+2026-12-02"; summary-14 folds them in and regenerates BAR: 4,873 tries, z 4.71):
+- #242 rail-1: the cached NBER railroad file m11005a is a smoothed curve; no rule run.
+- #245 wide-31: W48 `inventory-build` (wrong sign) and W49 `bank-births` fail.
+- #247 eng-red-main: main's 23 red tests fixed (research imports leaked into `data.UNIVERSE`).
+- #246 smooth-screen-1: 606 series-periods screened; only invest-1's train period was at risk.
+- #244 patent-gate-1: W50 `patent-surge` fails (t +0.39); revision check not possible here.
+- #248 gate-null-4: a shared post-2009 break makes the shifted null favour one sign; nothing adopted.
+- #251 conformal-1: adaptive-conformal loss cap dead (cuts after the fall).
+- #249 wide-32: W51 `card-credit` fails (t -0.42); V1 and V2 parked on data.
+- #250 invest-rescore-1: `ecy-trend` stays parked (train +0.11, p 0.001 without interpolated yields).
+- #253 fastcap-1: fast daily loss cap dead (rebound give-back, calm drag 2.9 points a year).
+- #252 eng-universe-1: research keeps its own universe; nothing live changed.
+- #254 ecy-parts-1: `ecy-trend`'s edge is a real-bond-yield tilt; CAPE adds nothing; `cape-infl-trend` dead.
+- #257 eng-ci-data: CI skips research modules that need the local data cache.
+- #256 reshare-1: timed re-share after a fast cut dead, narrowly (d -0.063, SE 0.054).
+- #255 hh-credit-1: W53 `hh-credit` passed kill-only, killed by R53; counts 118/29/51, four
+  kill-only passes, each killed by replication.
+
+Open at handoff: #258 corp-credit-1 (W54), #259 gate-null-5 (panel null), this summary-14.
+Incident 13:05 UTC: the conformal-1 branch was deleted for under a minute (about 25 s) by a re-push with an
+empty `$sha`; restored, PR reopened and merged. Check the sha is set before
+`git push origin $sha:refs/heads/<lane>`.
+
 ## Lane queue (each from `main`)
 
-1. ~~Open at the first handoff: #214, #213, wide-24, survey-9, summary-9~~: all merged (#213-#217).
+1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
+   NYSE 1815-1870 reads raw, the clean pre-1871 US stock series, smooth-screen-1). Manual NBER
+   downloads, low value: raw m11005 (railroads) and m13033a (US long-bond yield 1919-1944).
 2. Closed tonight, do not redo: `e4` (contradicted on pre-1927 stocks, #198: no longer a lead;
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the insurance
-   on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028). The previous
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the insurance
+   on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028); the fast-crash risk dials: adaptive-conformal cap (#251), fast daily loss cap with 5/10/21-day half-lives and weekly resets (#253), fixed-timetable re-share after the fast cut with N 21/42/63 (#256); `ecy-trend`'s train rescore and part attribution (#250, #254) and `cape-infl-trend` (dead); the smoothing screen (#246); the shared-break null study (#248). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
    after the owner rules on the Yale terms; Norges Bank bonds and BoE consols done (#219), JST
-   bonds (#225), floating FX (#222): the insurance there is exposure only; (b) ~~a peg filter
-   before any currency trend test on the long FX histories~~: done in #222; (c) the US railroad stocks 1857-1870 (NBER: manual download) are the
+   bonds (#225), floating FX (#222): the insurance there is exposure only; (c) the US railroad stocks 1857-1870 (NBER: manual download) are the
    only unspent pre-1871 US stock months. rail-1 (#242): the cached m11005a is Macaulay's
    SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index m11005 must be downloaded by
    hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
-   `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`). Low value:
-   about 14 years of one market, "too few falls" expected.
+   `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`); first set
+   `FIRST_YM` from `docs/m11005.txt` (the raw file starts 1855, Schwert's series 1857). Low
+   value: about 14 years of one market, "too few falls" expected.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    skip it unless the owner provides a generic project contact.
-5. Engineering: ~~`infer_pos` flat-day flips; `fetch_from` after `IncompleteRead` test; `REVISION_DAYS` repeat note~~: done in #218.
+5. Engineering (from #250, #252): (a) `invest1._latest()` picks the last-sorted `yahoo-1d`
+   cache folder (now another lane's, without ^GSPC): restrict it to dated folders and sweep
+   the other `_latest()` loaders; (b) `eu2.fixed_fees` wraps `gym._execute` with the old
+   argument list (broken on main too): fix or retire it, then rerun eu-2; (c) a CI warning when
+   a PR touches `src/grimstrade/strategies/*` (the daily fingerprint hashes whole files);
+   (d) tests for `harness.live_strategies_see` restoring on an exception and for the gym's
+   `universe=` argument; (e) the IRX `data.load` calls could pass the research universe.
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
@@ -208,10 +242,6 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    permission for scripted use (owner).
    (c) ParlGov's licence was not read (Dataverse bot challenge): check it in a browser before
    redistributing anything derived from it (#221).
-   (d) ~~W41's unpredicted negative 12-month side (t -2.60, post hoc) needs a new card on
-   independent JST years 1921-1959 (b < 0), if anyone wants it~~: done in #229 (dead).
-   (e) ~~mypy reports 21 errors in `tests/test_wide25.py` on main (from #221): fix in an
-   engineering lane.~~ Done in #228 (eng-mypy-1).
 8. From lead 3's lanes:
    (a) P2 `approval-mood` (wide-28) is parked: the only keyless approval source found
    (presidency.ucsb.edu) disallows AI agents in robots.txt.
@@ -232,6 +262,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    fetchers again; ECB data only by manual download. The OECD SDMX API serves scripts a
    Cloudflare challenge.
    (b) `alfredgraph.csv` returns at most 12 vintages per request, silently: batch by 12.
+   web.archive.org refuses this network (429; patent-gate-1, #244): lanes that need the Wayback Machine fail here.
    (c) V1 `deficit-premium` (cross-country current account, score 6) is parked on data: FRED's
    OECD MEI current-account series end 2013-14.
 10. From hh-credit-1 (#255): W53 `hh-credit` passed kill-only (t -2.71, ranks 1/41 and 1/41) and
@@ -240,5 +271,27 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    the W53 shifted null was off-centre toward the predicted sign (median -0.91, slow wave at 7-8
    years), as W33 and W39: measure how often that happens for slow cyclic panel doses under
    simulated nulls on the real cross-country outcomes, and whether ranking against the shifted
-   median keeps size; (b) WIDER: the same panel design with another BIS series and mechanism
-   (non-financial corporate credit to GDP), checked for prior work first.
+   median keeps size: in flight as #259 gate-null-5; (b) WIDER: the same panel design with BIS
+   non-financial corporate credit (`Q<ISO2>NAM770A`) and a JST replication: done, #258
+   corp-credit-1: W54 fails (t -1.20, ranks 21/41 and 7/41; t +0.10 with W53's household dose as a
+   control); its shifted null sat even further off-centre (median -1.21, trough -3.51 at 6-9
+   years earlier), which makes (a) the more useful next lane.
+11. From the 2026-12-02 risk-sizing lanes (#251, #253, #256; each needs its own card):
+   (a) own-vol reset frequency (daily or weekly against monthly), on independent data (a
+   fastcap-1 side note gave +0.047, SE 0.022, on the six, not confirmed on the US; low prior);
+   (b) the fast cap (with or without the re-share timetable) on stock and bond sleeves only,
+   coins kept slow, on pooled-1's 41 markets (it held on the plain US from 1994 and dragged in
+   coin years); (c) a loss-gated re-share
+   trigger (fast share < 0.75 x slow AND sleeve drawdown >= X; US 1930-1993 must carry it; low
+   prior: a second, tuned look at the same five windows, and US-A already fails K3 at -1.23 SE).
+12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
+   (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
+   CPI); (c) `ry10-trend` alone, low prior.
+13. Methods and data quality: (a) a placebo family that keeps the outcome's regime alignment,
+   and the cheap diagnostic from #248 (print the dose's post-2008 shift in every gate's dry run;
+   flag a gate whose predicted sign agrees with it); (b) a smoothing gate for new cards: run
+   `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
+   ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
+14. WIDER (from #258): the same panel design on BIS residential property prices
+   (house-price overvaluation; check for ALFRED vintages) with a JST `hpnom` replication; no
+   house-price row in the record yet.
