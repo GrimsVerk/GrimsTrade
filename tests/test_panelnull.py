@@ -114,6 +114,36 @@ def test_diagnostic_block_drops_japan_1990_98_and_lists_rho() -> None:
     assert base.split("|")[2].strip() == "60" and base.split("|")[3].strip() == "+30.00"
     assert jp.split("|")[2].strip() == "51" and jp.split("|")[3].strip() == "+21.00"
     rho = [x for x in lines if x.startswith("| 7 |") or x.startswith("| 3 |")]
+    assert jp.split("|")[8].strip() == "+9.00"  # shifted median 30 -> 21
+    assert "rank (1 = lowest of 3)" in lines[2]
     assert len(rho) == 2
+    assert rho[0].split("|")[2].strip() == "+29.00"  # t_k at k = 7 on the base rows
     assert rho[0].split("|")[3].strip() == "+1.00"  # period-7 dose: k = 7 is an exact copy
     assert "does not change the verdict" in lines[0]
+    assert not any(x.startswith("Warning") for x in lines)
+    # a window on another index (years, not months) drops nothing: the block warns
+    bad = pn.diagnostic_block(rows, dose, [7, 3], cell, lambda d: (d, d))
+    assert any(x.startswith("Warning: dropping Japan 1990-98 removed no rows") for x in bad)
+
+
+def test_japan_1990_98_month_edges() -> None:
+    jp = pn.JAPAN_1990_98
+    mi = 12  # month index y * 12 + m - 1
+
+    def monthly(d: int) -> tuple[int, int]:  # decision month d, outcome the next twelve months
+        return d + 1, d + 12
+
+    def kept(window: Any, d: int) -> bool:
+        return bool(pn.drop_episodes([("JP", d)], [jp], window))
+
+    assert kept(monthly, 1988 * mi + 11)  # outcome Jan-Dec 1989: ends just before
+    assert not kept(monthly, 1989 * mi + 0)  # outcome ends Jan 1990
+    assert not kept(monthly, 1998 * mi + 10)  # outcome starts Dec 1998
+    assert kept(monthly, 1998 * mi + 11)  # outcome starts Jan 1999
+    # the quarterly gates' window (panelepisodes1.window, hhcredit1 quarters)
+    pe: Any = importlib.import_module("panelepisodes1")
+    hc: Any = importlib.import_module("hhcredit1")
+    assert kept(pe.window, hc.qi(1988, 4))  # outcome Jan-Dec 1989
+    assert not kept(pe.window, hc.qi(1989, 1))  # outcome Apr 1989 - Mar 1990
+    assert not kept(pe.window, hc.qi(1998, 3))  # outcome Oct 1998 - Sep 1999
+    assert kept(pe.window, hc.qi(1998, 4))  # outcome Jan-Dec 1999

@@ -177,25 +177,41 @@ def diagnostic_block(
     or pass condition): a cell table (base, then each episode dropped: rows, true t, shifted
     median, SD, lean, rank, median move toward 0) and the rho_k table (t_k and within-market
     rho_k per shift on the base rows). `cell` fits the gate on the given rows; `window` maps a
-    decision period to its outcome months, as in `drop_episodes`."""
+    decision period to its outcome months, as in `drop_episodes`.
+
+    Month index: episode months are `wide25.mi` months, y * 12 + m - 1 (JAPAN_1990_98 is
+    1990 * 12 .. 1998 * 12 + 11), so `window` must return months on that same index (as
+    `panelepisodes1.window` does). A drop that removes no row gets a warning line, the usual sign
+    of a mismatched index."""
     t0, ts0, n0 = cell(rows)
     fam0 = family(t0, ts0)
+    n_cal = 1 + sum(1 for t in ts0 if not math.isnan(t))
     out = [
         "Descriptive diagnostic (docs/DECISIONS.md 2026-12-02; does not change the verdict):",
         "",
-        "| Cell | rows | true t | shifted median | SD | lean (SDs) | rank | median move to 0 |",
+        "| Cell | rows | true t | shifted median | SD | lean (SDs) | "
+        f"rank (1 = lowest of {n_cal}) | median move to 0 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         f"| Base | {n0} | {_f(t0)} | {_f(fam0.median)} | {fam0.sd:.2f} | {_f(fam0.lean)} | "
         f"{fam0.rank_low} | |",
     ]
+    warn = []
     for e in episodes:
-        t, ts, n = cell(drop_episodes(rows, (e,), window))
+        kept = drop_episodes(rows, (e,), window)
+        if len(kept) == len(rows):
+            warn.append(
+                f"Warning: dropping {e.name} removed no rows; check that `window` uses the "
+                "episode's month index (y * 12 + m - 1)."
+            )
+        t, ts, n = cell(kept)
         fm = family(t, ts)
         move = abs(fam0.median) - abs(fm.median)
         out.append(
             f"| Drop {e.name} | {n} | {_f(t)} | {_f(fm.median)} | {fm.sd:.2f} | {_f(fm.lean)} | "
             f"{fm.rank_low} | {_f(move)} |"
         )
+    if warn:
+        out += ["", *warn]
     out += ["", "| k | t_k | rho_k within-market | rows |", "|---:|---:|---:|---:|"]
     for r, tk in zip(rho_table(rows, dose, shifts), ts0, strict=True):
         out.append(f"| {r.k} | {_f(tk)} | {_f(r.within)} | {r.n} |")
