@@ -139,3 +139,9 @@ monthly k (one-year warm-up at 0.66) instead of the in-sample constant k, `fc-ew
 in 9 of 23 markets (Italy turns from -0.010 to +0.009), so K4 no longer kills and it would pass
 this card as description only; pooled D is unchanged (-0.029, SE 0.032). `rs-42` stays dead (K1
 0.90, K3 -1.09 SE, K4 8 of 23). The verdict here is not changed; see `kfair-1.md`.
+
+Later (calm-drag-2, #269): the calm drag measured directly on the same markets. After a fast-vol
+spike the sleeve's next 1-6 months are not worse (higher in weak trends and on the US
+industries), while its forward vol really is 1.6-1.8 times sigma52 (post hoc): the cap cuts real
+risk whose return is not lower. A fast cap gated on spike AND weak trend ties slow own-vol (D
+-0.004, SE 0.015): dead.
