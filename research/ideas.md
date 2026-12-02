@@ -666,3 +666,11 @@ Count after this run: 126 mechanisms, 29 tested by a strategy, none passed; 63 g
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | fincycle-sync | Physics of coupled oscillators (Kuramoto order parameter) on the financial cycle (Borio 2014; Drehmann, Borio and Tsatsaronis 2012) x correlated crisis risk (Schularick and Taylor 2012; Jorda, Schularick, Taylor and Ward 2019) | dead (gate W65, wide-38) | [card](cards/wide-38.md) | JST equal-weight world log return of equities minus government bonds of year t+2 on the order parameter of 12 countries' causal credit-to-GDP cycle phases (5-year change minus its past 10-year mean, phase plane) of year t, controls Y(t+1), world growth, world credit-cycle level, mean `eq_dp`, NW 2, 66 rows 1952-2017: b +0.117 per unit (SD 0.19), t +1.13, ranks 5/41 shifted and 7/41 IAAFT; no controls t +0.00, halves -0.07 / +0.24, gap-free countries +0.11, house-price synchronisation -1.55, peak-alignment Re (crash reading, not gated) -1.66. Channel check: D does not foretell crisis clusters (corr +0.03; Re +0.30). R65 (1910-1936) not run. Do not redo with other windows, filters, country sets or house prices. [result](results/fincycle-sync.md) |
+
+## wide-40: Wright's level claim on W66's panel (no gate, descriptive)
+
+Count unchanged: no gate, no new mechanism. Write-up [wide-40.md](wide-40.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| inflation-uncertainty-level | Inflation-risk term premia as levels (Wright 2011) x carry decomposition | described (no gate: no fresh tradable outcome) | [card](cards/wide-40.md) | On W66's 7-country panel every tradable consequence of a term-premium level (10-year and 3-month yields only) reduces to W66's realised relative excess (dead). Descriptive: relative 10y-3m spread at entry on the uncertainty dose t -0.57 (own-detrended) and -1.34 (level), shared-phase percentiles 29 and 13: wrong sign, no level relation; W66's -6.24 is 97% capital, 3% carry. Needs a full curve (affine TP or a 2y-10y trade) to go further. [result](results/inflation-uncertainty-level.md) |
