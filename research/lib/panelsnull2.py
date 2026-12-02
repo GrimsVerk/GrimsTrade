@@ -240,7 +240,7 @@ def load_gate(name: str) -> SGate:  # pragma: no cover - needs the cache
         dose = im.demean(own, im.GATE)
         rows = im.rows_for(im.relative(ex, im.GATE), dose, *im.ROWS)
         return SGate(name, rec, list(rows), dose,
-                     lambda rr, d, k: im.fit(rr, d, k),  # type: ignore[arg-type]
+                     lambda rr, d, k: im.fit(rr, d, k),
                      tuple(im.SHIFTS), +1, 2, True, None, "none")  # fmt: skip
     raise KeyError(name)
 
@@ -264,8 +264,9 @@ def real_report() -> str:  # pragma: no cover - needs the cache
         "",
         "Record (t, rows) from `paneltdrop1.load_gate`. Shifted rank: 1 + shifts strictly beyond "
         "the true t on the predicted side. Pooled acf1: within-market lag-1 autocorrelation of "
-        "the dose over its defined periods. Period means: largest abs mean of the dose across "
-        "markets by period (about 0 = demeaned by period).",
+        "the dose over all its defined periods, not only the gate rows (so it can differ from a "
+        "record's acf on gate rows: W63 0.722 here, 0.694 on its rows). Period means: largest "
+        "abs mean of the dose across markets by period (about 0 = demeaned by period).",
         "",
         "| Gate | record t / rows | rebuilt b | rebuilt t | rows | reproduces | shifted rank | "
         "gating surrogate rank | markets in dose (rows) | periods | pooled acf1 | max abs period "

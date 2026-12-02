@@ -1,4 +1,4 @@
-# panel-snull-2: under the shared-phase (S) null of their own doses, the older panel gates' DK t is oversized for W38 (18.8%), W50 and W63 (11.0%, just), near nominal for W39, W41, W41n; every gate's own rule keeps its size (W38 only with all its conditions, post hoc)
+# panel-snull-2: under the shared-phase (S) null of their own doses, the older panel gates' DK t is oversized for W38 (18.8%), W50 and W63 (11.0%, just), near nominal for W39, W41, W41n; by the card's dose-side rule five of six keep their size; W38's 7.1% (an upper bound, three conditions left out) is over the line, 4.6% post hoc with its full rule
 
 Lane `panel-snull-2` (2026-12-02, UTC; DEEPER methods lane, **descriptive only**; next-steps
 14(g2)). No strategy, no backtest, no gate, no verdict change, no count change, no adoption
@@ -36,18 +36,20 @@ W39, W41, W41n, W50, W63), with the recorded shifted ranks (3 of 21, 19 of 41, 4
    for W50 and W63 (11.0% each, one SE over the 10% line);** near nominal for W39 (6.1%), W41
    (5.0%) and W41n (8.9%). The S null's 95% |t| is 2.88 (W38), 2.08, 2.00, 2.50, 2.44 and 2.36.
    The excess is far smaller than for #284's slow BIS doses (17-35%), except W38.
-2. **The gates' rules keep their size, though W38's only with all its conditions.** The card's
-   dose-side "rule" (t + shifted rank, plus W50's gating IAAFT rank) passes falsely on the
-   predicted side in 7.1% (W38, over the 5.9% line), 3.4, 2.4, 3.9, 3.2 and 4.2%. W38's 7.1%
-   leaves out three of its conditions (an upper bound, as carded); **post hoc**, with them
-   (both halves b < 0, no-suspect years b < 0, returns-side bootstrap p <= 0.05) it is **4.6%**
-   (SE 0.7). W39's and W41n's rates are upper bounds too, already under the line.
+2. **By the card's dose-side rule five of six keep their size; W38's 7.1% (an upper bound,
+   three conditions left out) is over the line, 4.6% post hoc with its full rule.** The card's
+   rule (t + shifted rank, plus W50's gating IAAFT rank) passes falsely on the predicted side in
+   7.1% (W38), 3.4, 2.4, 3.9, 3.2 and 4.2% (line 5.9%). Post hoc, W38 with its three left-out
+   conditions (both halves b < 0, no-suspect years b < 0, returns-side bootstrap p <= 0.05) gives
+   4.6% (SE 0.7). W39's and W41n's rates are upper bounds too, already under the line.
 3. **The true t's S percentiles:** W38 9.8, W39 58.6, W41 3.4, W41n 12.7, W50 59.4, W63 30.3
    (share of S t below the true t). Only W38 (predicted b < 0) sits on its predicted side near
    the tail; its |t| 1.88 is below the S 95% (2.88). W41 (3.4) and W63 (30.3) lean to the side
    opposite their prediction (b > 0); W39 and W50 sit near the middle.
 4. **No leak.** The pooled correlation of each S dose with the real dose has median -0.02 to
-   +0.04, largest +0.06 (W41) to +0.67 (W39); no draw reaches 0.95.
+   +0.04, largest +0.06 (W41) to +0.67 (W39); no draw reaches 0.95. Partial alignment by chance
+   exists (correlation SD 0.12-0.22 across draws, W41 near 0), but excluding draws with |corr| >
+   0.3 changes the rates by at most 0.4 points (reviewer's check).
 5. **Cross-check:** W63's S percentile 30.3 and P(|t| >= 2) 11.0% agree with chf-drop-1's 28.1
    and 10.2% (another seed) within Monte Carlo error.
 
@@ -55,7 +57,7 @@ W39, W41, W41n, W50, W63), with the recorded shifted ranks (3 of 21, 19 of 41, 4
 
 | Gate | design | true t | P(abs t >= 2) in S (SE) | S 95% abs t | true t pct in S | rule, predicted side (SE) | rule vs 5.9% | reading (card) |
 |---|---|---:|---:|---:|---:|---|---|---|
-| W38 `consumption-cycle` | JST annual, 14 countries, DK 2, z-scored dose | -1.88 | **18.8** (1.2) | 2.88 | 9.8 | 7.1 (0.8), upper bound; **4.6 with all conditions (post hoc)** | over (card); under post hoc | oversized (at the "badly" line) |
+| W38 `consumption-cycle` | JST annual, 14 countries, DK 2, z-scored dose | -1.88 | **18.8** (1.2) | 2.88 | 9.8 | **7.1** (0.8), upper bound; 4.6 with all conditions (post hoc) | over (card); under post hoc | oversized (at the "badly" line) |
 | W39 `bank-capital-premium` | JST annual, 16 countries, DK 2, crisis control | +0.17 | 6.1 (0.8) | 2.08 | 58.6 | 3.4 (0.6), upper bound | under | near nominal |
 | W41 `cabinet-collapse` | monthly binary event dose, 18 markets, DK 6 | -1.74 | 5.0 (0.7) | 2.00 | 3.4 | 2.4 (0.5) | under | near nominal |
 | W41n `cabinet-drift` | annual binary event dose, 13 countries, DK 2 | -1.27 | 8.9 (0.9) | 2.50 | 12.7 | 3.9 (0.6), upper bound | under | near nominal |

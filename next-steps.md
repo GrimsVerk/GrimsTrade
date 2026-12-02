@@ -271,7 +271,7 @@ null's 95% |t| as an extra kill condition are **adopted** for panel gates whose 
 committed after #284 merges (`docs/DECISIONS.md`, `research/protocol.md` last section,
 `research/gate-null.md`); (3) shared-phase surrogates in place of the per-market IAAFT family
 stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (g2) the same null
-on W38, W39, W41, W50, W63.
+on W38, W39, W41, W50, W63 (done, #305).
 
 Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (review fixes applied, lead decision recorded),
 #292 acf-rule-1 (in review; is lag-1 acf the right trigger for the second placebo family), #293
@@ -479,8 +479,8 @@ w66-capital-1 (W66's capital part by episode and source).
    descriptive, these older gates are not re-scored): the S null on W38, W39, W41, W41n, W50,
    W63: DK t past |2| in 18.8 / 6.1 / 5.0 / 8.9 / 11.0 / 11.0% (S 95% |t| 2.88 / 2.08 / 2.00 /
    2.50 / 2.44 / 2.36; true t percentiles 9.8 / 58.6 / 3.4 / 12.7 / 59.4 / 30.3); each gate's
-   rule keeps its size (2.4-4.2%; W38 7.1% without three of its conditions, 4.6% with them, post
-   hoc). Open: (g3) DEEPER: why W38 is oversized (its S doses against synthetic outcomes, and a
+   by the card five of six rules keep their size (2.4-4.2%); W38 7.1% (upper bound, three
+   conditions left out), 4.6% with them post hoc. Open: (g3) DEEPER: why W38 is oversized (its S doses against synthetic outcomes, and a
    cell without the war years); (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year

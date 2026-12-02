@@ -1,6 +1,6 @@
-# panel-snull-2: reproduction (before any null), 2026-12-02 23:12 UTC
+# panel-snull-2: reproduction (before any null), 2026-12-02 23:41 UTC
 
-Record (t, rows) from `paneltdrop1.load_gate`. Shifted rank: 1 + shifts strictly beyond the true t on the predicted side. Pooled acf1: within-market lag-1 autocorrelation of the dose over its defined periods. Period means: largest abs mean of the dose across markets by period (about 0 = demeaned by period).
+Record (t, rows) from `paneltdrop1.load_gate`. Shifted rank: 1 + shifts strictly beyond the true t on the predicted side. Pooled acf1: within-market lag-1 autocorrelation of the dose over all its defined periods, not only the gate rows (so it can differ from a record's acf on gate rows: W63 0.722 here, 0.694 on its rows). Period means: largest abs mean of the dose across markets by period (about 0 = demeaned by period).
 
 | Gate | record t / rows | rebuilt b | rebuilt t | rows | reproduces | shifted rank | gating surrogate rank | markets in dose (rows) | periods | pooled acf1 | max abs period mean | S demeaned |
 |---|---|---:|---:|---:|---|---|---|---|---:|---:|---:|---|
