@@ -600,6 +600,141 @@ def report() -> str:  # pragma: no cover - needs the cache
     return "\n".join(lines) + "\n"
 
 
+# ------------------------------------------------------------------ post hoc diagnostics
+
+
+def low_share(x: np.ndarray, mask: np.ndarray, per: int, min_len: int = 40) -> np.ndarray:
+    """Per draw: pooled share of within-market periodogram power at periods >= per (markets
+    with >= min_len defined periods; gaps closed up)."""
+    out = []
+    for j in range(x.shape[2]):
+        num = den = 0.0
+        for m in range(x.shape[1]):
+            idx = np.flatnonzero(mask[:, m])
+            if len(idx) < min_len:
+                continue
+            v = x[idx, m, j] - x[idx, m, j].mean()
+            pw = np.abs(np.fft.rfft(v)) ** 2
+            fr = np.fft.rfftfreq(len(v))
+            num += float(pw[(fr > 0) & (fr <= 1 / per)].sum())
+            den += float(pw[fr > 0].sum())
+        out.append(num / den)
+    return np.array(out)
+
+
+def eigen_share(x: np.ndarray, mask: np.ndarray, periods: np.ndarray) -> tuple[np.ndarray, int]:
+    """Per draw: largest eigenvalue share of the cross-market correlation matrix of D over the
+    given periods (markets defined in all of them); and the number of markets."""
+    ms = [m for m in range(x.shape[1]) if mask[periods, m].all()]
+    out = []
+    for j in range(x.shape[2]):
+        z = x[periods][:, ms, j]
+        w = np.linalg.eigvalsh(np.corrcoef(z.T))
+        out.append(w[-1] / w.sum())
+    return np.array(out), len(ms)
+
+
+def _ar_outcome(
+    rng: np.random.Generator, p: g5.Panel, s: int, rho: float, common: float
+) -> np.ndarray:
+    """(n, s) synthetic outcomes: per-market AR(1) on the period grid (independent across
+    markets) plus a common AR(1) with a N(0, 1) loading per market (share `common`)."""
+    g = p.mask.shape[0]
+
+    def ar1() -> np.ndarray:
+        e = rng.standard_normal((g, s))
+        u = np.zeros((g, s))
+        for t in range(1, g):
+            u[t] = rho * u[t - 1] + e[t]
+        return u
+
+    f = ar1()
+    y = np.zeros((len(p.d), s))
+    for j in range(p.mask.shape[1]):
+        rows = np.flatnonzero(p.mk == j)
+        if len(rows):
+            lam = rng.standard_normal()
+            v = math.sqrt(1 - common) * ar1() + math.sqrt(common) * lam * f
+            y[rows] = v[p.d[rows] - p.q0]
+    return y
+
+
+def posthoc_report(draws: int = 200) -> str:  # pragma: no cover - needs the cache
+    now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
+    lines = [f"# panel-dk-size-1: post hoc diagnostics (after the card's run), {now} UTC", ""]
+    lines += [
+        "## Is S slower or more coherent than the real dose?",
+        "",
+        f"{draws} draws each (seed 1). Low-frequency share: periodogram power at periods >= 10 "
+        "years. First-eigen share: largest eigenvalue / trace of the cross-market correlation "
+        "matrix over the last 25 years (quarterly) or 25 years (W57) of periods where >= 80% of "
+        "markets are defined. Independent IAAFT: the gates' own surrogate family (one market at "
+        "a time), demeaned by period. Mean [5%, 95%].",
+        "",
+        "| Gate | real low-freq | S | indep IAAFT | real first-eigen (markets) | S | indep IAAFT |",
+        "|---|---:|---|---|---:|---|---|",
+    ]
+    for name in GATES:
+        gp = load_gate(name)
+        mask, grid = gp.p.mask, gp.grid
+        rng = np.random.default_rng(1)
+        per = 40 if gp.per_year == 4 else 10
+        common = np.flatnonzero(mask.mean(axis=1) >= 0.8)
+        common = common[common >= common.max() - (100 if gp.per_year == 4 else 25)]
+        sd = shared_phase(rng, grid, mask, draws)
+        ind = np.full_like(sd, np.nan)
+        for m in range(grid.shape[1]):
+            idx = np.flatnonzero(mask[:, m])
+            if len(idx) >= 4:
+                sur, _ = gatenull6.iaaft_batch(rng, grid[idx, m][:, None], draws, IAAFT_ROUNDS)
+                ind[idx, m, :] = sur[:, 0, :]
+        ind = demean(ind, mask)
+        cells = []
+        for x in (grid[:, :, None], sd, ind):
+            ls = low_share(x, mask, per)
+            es, nm = eigen_share(x, mask, common)
+            cells.append((ls, es, nm))
+
+        def q(a: np.ndarray) -> str:
+            return f"{a.mean():.3f} [{np.quantile(a, 0.05):.3f}, {np.quantile(a, 0.95):.3f}]"
+
+        lines.append(
+            f"| {name} | {cells[0][0][0]:.3f} | {q(cells[1][0])} | {q(cells[2][0])} | "
+            f"{cells[0][1][0]:.3f} ({cells[0][2]}) | {q(cells[1][1])} | {q(cells[2][1])} |"
+        )
+    lines += [
+        "",
+        "## Which outcome makes the t oversized? S and SI doses against synthetic outcomes",
+        "",
+        f"{draws} draws per dose family (seed 11), the same draws for every outcome; P(abs t >= 2) "
+        "(SD of t). AR(1) outcomes on the quarter grid, independent across markets, or with a "
+        "common AR(1) carrying half the variance (random loadings).",
+        "",
+        "| Gate | dose | iid y | AR(1) 0.75 | AR(1) 0.95 | AR(1) 0.95, common 0.5 | real y |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for name in ("W53", "W59"):
+        gp = load_gate(name)
+        pp = gp.p
+        rng = np.random.default_rng(11)
+        ys: list[np.ndarray | None] = [
+            rng.standard_normal((len(pp.d), draws)),
+            _ar_outcome(rng, pp, draws, 0.75, 0.0),
+            _ar_outcome(rng, pp, draws, 0.95, 0.0),
+            _ar_outcome(rng, pp, draws, 0.95, 0.5),
+            None,
+        ]
+        for lab, shared in (("S", True), ("SI", False)):
+            dz = shared_phase(rng, gp.grid, pp.mask, draws, shared=shared)
+            x = g5.row_values(pp, dz, 0)
+            out = []
+            for yy in ys:
+                _, t = g5.dk_t(pp, 0, x, yy)
+                out.append(f"{100 * float(np.mean(np.abs(t) >= 2)):.1f} ({t.std(ddof=1):.2f})")
+            lines.append(f"| {name} | {lab} | " + " | ".join(out) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "real":
         txt = real_report()
@@ -607,6 +742,10 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         print(txt)
     elif argv[0] == "run":
         run(argv[1], argv[2], int(argv[3]))
+    elif argv[0] == "posthoc":
+        txt = posthoc_report()
+        (RESULTS / "panel-dk-size-1-posthoc.md").write_text(txt)
+        print(txt)
     elif argv[0] == "report":
         txt = report()
         (RESULTS / "panel-dk-size-1.md").write_text(txt)
