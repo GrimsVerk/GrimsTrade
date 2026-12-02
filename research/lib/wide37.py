@@ -185,6 +185,15 @@ def permute(e: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return e[rng.permutation(e.shape[0])]
 
 
+def permute_kept(e: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Post-review null: empty years (no market with a value, the world wars after the drop
+    list) stay in place; only the populated years are permuted among themselves."""
+    full = np.nonzero(np.isfinite(e).any(axis=1))[0]
+    out = e.copy()
+    out[full] = e[full[rng.permutation(len(full))]]
+    return out
+
+
 def build(e: np.ndarray, window: Sequence[int] = WINDOW) -> Rows:
     return rows(e, dose(relative(e), window))
 
@@ -406,9 +415,45 @@ def posthoc() -> None:  # pragma: no cover - needs the cache
         )
 
 
+def null_kept() -> None:  # pragma: no cover - needs the cache
+    """Post-review (lead's review of #282), not carded: the permutation null with the empty
+    war years kept in place (`permute_kept`), seed SEED_PERM per dose, for the gate's dose and
+    the skip-last-year shown cell."""
+    _, m = load()
+    e = m["local"]
+    print(f"gap-kept calendar-year permutation null: {N_PERM} draws, seed {SEED_PERM} per dose")
+    for name, w in [("gate (s-4..s-1)", WINDOW), ("skip last year (s-5..s-2)", (2, 3, 4, 5))]:
+        rw = build(e, w)
+        b, t = fit(rw)
+        _, bk, _ = book(rw)
+        rng = np.random.default_rng(SEED_PERM)
+        nt, nb, nbook, nr = [], [], [], []
+        for _ in range(N_PERM):
+            rp = build(permute_kept(e, rng), w)
+            bb, tt = fit(rp)
+            nt.append(tt)
+            nb.append(bb)
+            nr.append(len(rp.y))
+            _, bq, _ = book(rp)
+            nbook.append(float(bq.mean()) if len(bq) else math.nan)
+        a, c, d = np.array(nt), np.array(nb), np.array(nbook)
+        print(
+            f"{name}: rows real {len(rw.y)}, null median {int(np.median(nr))}; null b mean "
+            f"{f(float(np.nanmean(c)))}, real b pct {pct(b, c):.1f}%; null t mean "
+            f"{f(float(np.nanmean(a)), 2)}, SD {float(np.nanstd(a)):.2f}, 5% "
+            f"{f(float(np.nanpercentile(a, 5)), 2)}, share t <= -2 "
+            f"{100 * float(np.nanmean(a <= -2)):.1f}%, |t| >= 2 "
+            f"{100 * float(np.nanmean(np.abs(a) >= 2)):.1f}%; real t {f(t, 2)} pct "
+            f"{pct(t, a):.1f}%; book mean real {f(float(bk.mean()), 4)} pct "
+            f"{pct(float(bk.mean()), d):.1f}% (null 95% {f(float(np.nanpercentile(d, 95)), 4)})"
+        )
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv and argv[0] == "dry":
         dry()
+    elif argv and argv[0] == "nullkept":
+        null_kept()
     elif argv and argv[0] == "posthoc":
         posthoc()
     else:

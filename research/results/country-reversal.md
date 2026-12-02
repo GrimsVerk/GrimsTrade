@@ -49,7 +49,7 @@ Book by year (B, log points):
 
 1884:-0.082 1885:+0.037 1886:+0.019 1887:-0.025 1888:-0.029 1889:+0.042 1890:+0.074 1891:-0.008 1892:+0.094 1893:-0.029 1894:-0.044 1895:-0.035 1896:-0.123 1897:+0.110 1898:+0.146 1899:+0.010 1900:-0.121 1901:-0.069 1902:+0.022 1903:-0.010 1904:-0.072 1905:-0.088 1906:-0.113 1907:+0.102 1908:+0.107 1909:-0.082 1910:-0.033 1911:-0.078 1912:-0.089 1913:-0.015 1923:-0.111 1924:+0.007 1925:-0.009 1926:+0.013 1927:-0.238 1928:-0.031 1929:+0.048 1930:+0.076 1931:+0.234 1932:-0.024 1933:-0.076 1934:-0.079 1935:+0.092 1936:+0.003 1937:+0.061 1938:+0.049 1950:-0.072 1951:+0.082 1952:+0.077 1953:-0.023 1954:-0.002 1955:+0.051 1956:-0.022 1957:-0.030 1958:-0.022 1959:-0.123 1960:-0.121 1961:+0.001 1962:+0.095 1963:+0.061 1964:-0.012 1965:-0.028 1966:-0.038 1967:+0.113 1968:-0.044 1969:+0.044 1970:-0.005 1971:-0.009 1972:-0.141 1973:-0.409 1974:-0.064 1975:+0.311 1976:-0.025 1977:-0.010
 
-## Post hoc (not carded; run 20:10 UTC after the gate's result)
+## Skip-year cell: carded as a shown (non-gating) cell; its own permutation null and the lead reading are post hoc (run 20:08 UTC, after the gate's result)
 
 `wide37.py posthoc`: the skip-last-year cell (dose s-5 .. s-2) against its own permutation null
 (same seed, 1,000 draws):
@@ -59,4 +59,16 @@ skip-last-year: b -0.065 (null mean -0.017, pct 5.8%), t -2.80 (null mean -0.64,
   1923-1938: t -1.38, book mean +0.0122, Sharpe +0.09
   1950-1977: t -3.13, book mean +0.0310, Sharpe +0.31
 
-Chosen after seeing five dose forms; not a test.
+The cell's b, t and book are carded shown numbers (card, shown cell 3); its own null and the
+span split were run after seeing the gate's result. One of five shown dose forms; not a test.
+
+## Post-review null with the war gaps kept (not carded; after the lead's review of #282)
+
+`wide37.py nullkept`: empty years (1914-1918, 1939-1945 after the drop list) stay in place;
+only the 86 populated years are permuted (seed 3764 per dose, 1,000 draws):
+
+gate (s-4..s-1): rows real 1056, null median 812; null b mean -0.018, real b pct 55.3%; null t mean -0.84, SD 1.07, 5% -2.65, share t <= -2 14.3%, |t| >= 2 14.5%; real t -0.54 pct 59.5%; book mean real -0.0098 pct 35.9% (null 95% +0.0167)
+skip last year (s-5..s-2): rows real 1008, null median 779; null b mean -0.015, real b pct 2.1%; null t mean -0.72, SD 1.10, 5% -2.56, share t <= -2 12.2%, |t| >= 2 12.9%; real t -2.80 pct 2.8%; book mean real +0.0191 pct 94.7% (null 95% +0.0194)
+
+The original null (gaps shuffled) keeps a median 531 rows; this one is a little narrower. The
+gate's verdict does not move; the skip-year lead looks slightly stronger under it.

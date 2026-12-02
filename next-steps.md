@@ -374,8 +374,9 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    own t is oversized is unmeasured (a gate-null follow-up).
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
-   permutation null; tercile book Sharpe -0.10). Post hoc only: skipping the last year
-   (s-5..s-2) gives t -2.80 (pct 2.7), book Sharpe +0.19 (z +1.67); needs a third sample.
+   permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
+   as a shown (non-gating) cell, gives t -2.80, book Sharpe +0.19 (z +1.67); its own permutation
+   null (pct 2.7) and the lead reading are post hoc; needs a third sample.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in

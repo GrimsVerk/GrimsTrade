@@ -97,3 +97,14 @@ def test_pct_and_nw_t() -> None:
 def test_fama_macbeth_sign() -> None:
     yb, fb = w.fama_macbeth(w.build(_panel(beta=-0.15, seed=3)))
     assert yb < 0 and fb < -2
+
+
+def test_permute_kept_leaves_empty_years_in_place() -> None:
+    e = _panel()
+    e[34:39] = np.nan  # 1914-1918
+    p = w.permute_kept(e, np.random.default_rng(0))
+    assert np.isnan(p[34:39]).all()
+    assert np.isfinite(p[:34]).all() and np.isfinite(p[39:]).all()
+    assert sorted(map(tuple, np.round(p[np.isfinite(p).any(axis=1)], 12))) == sorted(
+        map(tuple, np.round(e[np.isfinite(e).any(axis=1)], 12))
+    )

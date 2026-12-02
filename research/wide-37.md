@@ -1,6 +1,6 @@
 # Wide 37: W64 `country-reversal` (long-horizon reversal of country equity markets) fails on JST 1880-1977, t -0.54
 
-Research run wide-37, 2026-12-02 (WIDER lane, from about 19:50 UTC). Branch `wide-37` (from
+Research run wide-37, 2026-12-02 (WIDER lane, from about 20:01 UTC). Branch `wide-37` (from
 `main` fd06794), PR #282 into `main`. Research only: fake money, cached keyless data, no change
 to the gym, the daily runner or the live strategies.
 
@@ -29,7 +29,9 @@ the lead's assignment. Prior 15%.
 
 Card [`cards/wide-37.md`](cards/wide-37.md) pushed before any return was read (b3bb7b6, 20:05
 UTC); code `research/lib/wide37.py` and 10 offline tests `tests/test_wide37.py` pushed before
-the first run (6e7fafd, 20:08). One real run (20:08); the dry run printed counts only.
+the first run (6e7fafd, 20:08). Two real runs at 20:08: the gate's run, then `posthoc` after
+seeing the gate's result; the dry run printed counts only. After the lead's review of #282 a
+third, post-review null (`nullkept`, below) was added.
 
 - **Data:** JST R6 (cached by data-long-4; no new download, no new host): `eq_tr`,
   `bill_rate`, `cpi`, `xrusd`. Returns of 1880-1977 only. New downloads: 0 bytes.
@@ -61,30 +63,47 @@ percentile of 1,000 permutation t's; tercile book -0.98% a year, Sharpe -0.10, z
 | No market dummies | 1,056 | +0.004 | +0.15 | 45.7% | (same book) | | |
 | 3-year dose (s-3..s-1) | 1,095 | -0.030 | -1.01 | - | -0.0047 | -0.04 | -0.45 |
 | 5-year dose (s-5..s-1) | 1,008 | -0.037 | -1.51 | - | +0.0018 | +0.02 | +0.16 |
-| Skip the last year (s-5..s-2) | 1,008 | -0.065 | -2.80 | (post hoc: 2.7%) | +0.0191 | +0.19 | +1.67 |
+| Skip the last year (s-5..s-2) | 1,008 | -0.065 | -2.80 | (own null, post hoc: 2.7%) | +0.0191 | +0.19 | +1.67 |
 | Years 3-5 back (s-5..s-3, #277's L4 analogue) | 1,008 | -0.022 | -0.75 | - | +0.0025 | +0.03 | +0.21 |
 | USD returns | 1,068 | -0.017 | -0.70 | - | -0.0061 | -0.05 | -0.48 |
 | Quintile book (bottom vs top fifth) | 1,056 | | | | +0.0061 | +0.04 | +0.42 |
 
 Fama-MacBeth: mean yearly slope +0.016, t +0.67. Book: worst year 1973 (-0.41 log points),
-positive in 39% of years, turnover 0.32 of names a year (no costs charged; JST-era costs would
-only lower it). Full output: [`results/country-reversal.md`](results/country-reversal.md).
+positive in 39% of years, turnover 0.32 of names a year (descriptive: it counts changes across
+the war gaps too; no costs charged; JST-era costs would only lower it). The USD cell's JST
+`xrusd` may be an annual average rather than a year-end rate in some years, which blurs that
+cell a little. Full output: [`results/country-reversal.md`](results/country-reversal.md).
 
 **The null.** Under the calendar-year permutation the regression's t has mean -0.84, SD 1.16
-and 5th percentile -2.84; 15.2% of null draws reach t <= -2, and the null's mean b is -0.022
-(the market-dummy small-sample bias of a four-year own-return block, as #277 found on the modern
-panel). So a naive "t <= -2" would have been a 15% test, not 2.5%. The permuted panels keep a
-median 531 of the 1,056 rows (the empty war years scatter and break more four-year windows),
-which makes the null's bias a little larger than the real panel's: a conservative tilt, far too
-small to matter here (the real t is above the null's centre).
+and 5th percentile -2.84; 15.2% of null draws reach t <= -2 (15.9% reach |t| >= 2), and the
+null's mean b is -0.022 (the market-dummy small-sample bias of a four-year own-return block, as
+#277 found on the modern panel). So a naive one-sided "t <= -2" would have been a 15% test, not
+2.5%. The permuted panels keep only a median 531 of the 1,056 rows, because the 12 empty war
+years (1914-1918, 1939-1945) get shuffled into the populated span and break more four-year
+windows.
 
-**Post hoc (not carded; run 20:10 UTC after the gate's result).** The skip-the-last-year
-cell is the one form near a pass, so it was run against its own permutation null (same seed):
+**Post-review null with the gaps kept (not carded; added after the lead's review of #282).**
+`wide37.py nullkept`: the empty war years stay in place and only the 86 populated years are
+permuted (seed 3764 per dose, 1,000 draws). Median 812 rows per draw. Gate dose: null mean b
+-0.018, mean t -0.84, SD 1.07, 5th percentile -2.65, 14.3% at t <= -2 (14.5% at |t| >= 2); the
+real t -0.54 at percentile 59.5, the book mean at 35.9. The verdict does not move. Skip-year
+cell: null mean b -0.015, 5th percentile of t -2.56, the real t -2.80 at percentile 2.8 and the
+real b at 2.1; book mean at percentile 94.7 (null 95th +0.0194 against the real +0.0191). The
+fairer null is a little narrower, so it makes the skip-year lead look slightly **stronger**, not
+weaker.
+
+**The skip-year cell: carded as a shown (non-gating) cell; its own permutation null and the
+lead reading are post hoc** (run 20:08 UTC, after the gate's result). The dose s-5 .. s-2 is
+shown cell 3 on the card, so its b -0.065, t -2.80 and book Sharpe +0.19 (z +1.67) are
+pre-registered shown numbers. Being the one form near a pass, it was then run against its own
+permutation null (same seed):
 b -0.065 (null mean -0.017, percentile 5.8), t -2.80 (null 5th percentile -2.54, the real t at
 percentile 2.7), book Sharpe +0.19 with z +1.67 (permutation percentile of the mean 92.5, i.e.
 not beyond 95). By span t -2.25 / -1.38 / -3.13 and book Sharpe +0.15 / +0.09 / +0.31 for
-1884-1913 / 1923-1938 / 1950-1977. Taken at face value it would just clear the card's three
-conditions, but it was picked after five dose forms were seen, so it is a lead, not a pass.
+1884-1913 / 1923-1938 / 1950-1977 (post hoc split). Taken at face value it would just clear
+the card's three conditions, but it is one of five shown dose forms: a Bonferroni reading of
+the best of five gives about 5 x 2.7% = 13.5%, and the book's own permutation percentile (92.5;
+94.7 with the gaps kept) stays below 95. So it is a lead, not a pass.
 A plausible reading: a one-year relative *continuation* (jst-autocorr-2 printed +0.066 for the
 lag-1 autocorrelation of relative returns, part of it stale early indices) cancels the reversal
 when the most recent year sits in the dose; Asness, Moskowitz and Pedersen (2013) `[memory]`
@@ -95,8 +114,8 @@ the brief's wording ("4-year relative return") and did not skip it.
 the permutation null's bias-driven centre (b -0.022), the sub-periods all sit at the 64th-78th percentile,
 and the book loses a little. The shown dose forms all lean negative (t -0.75 to -1.51 without
 the skip) but none beyond what the bias alone gives. #277's "years 3-5 back" pattern does not
-carry over (t -0.75 here against -4.48 there). The only form near the bar is the post-hoc
-skip-a-year dose, which needs a sample that neither panel has touched.
+carry over (t -0.75 here against -4.48 there). The only form near the bar is the skip-a-year
+shown cell (its null post hoc), which needs a sample that neither panel has touched.
 
 **If the skip-year form is ever carded:** the modern French panel's own-lag profile is seen
 (#277), and JST 1978-2020 overlaps it in years, so there is no clean third sample in the cache.
