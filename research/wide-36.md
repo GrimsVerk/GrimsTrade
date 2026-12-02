@@ -30,7 +30,9 @@ smoothing screen.
   `bill_rate`, `eq_dp`, `cpi`. New downloads this run: 0 bytes.
 - **Dose:** g = log growth of `rgdpmad`; x = g minus its mean over the past ten years; phase
   theta = atan2(-v / sv, x / sx) with v = x(t) - x(t-1) and SDs over t-19..t (a causal phase
-  plane; a Hilbert transform needs future years); D(t) = |mean over 17 countries of exp(i theta)|.
+  plane; a Hilbert transform needs future years; the one-sided difference v adds a phase offset
+  of about pi/P for a cycle of period P, shared only among countries with the same period: the
+  rule is frozen and this does not affect the test's validity, only what r measures); D(t) = |mean over 17 countries of exp(i theta)|.
   GDP of year t is used from mid t+1, so the outcome is year **t+2**.
 - **Outcome:** equal-weight mean over the 16 JST equity markets of ln(1 + eq_tr) - ln(1 +
   bill_rate), with jst-gates-1's drop list and at least 8 markets.
@@ -38,7 +40,7 @@ smoothing screen.
   is real); pre-war GDP is a later reconstruction and early equity indices are smoothed; the
   pre-war span has about 31 usable outcome years.
 
-**Smoothing screen** (`smoothscreen1`, annual log GDP levels, four periods): almost all
+**Smoothing screen** (`smoothscreen1` on annual log GDP levels, so the statistics are measured on log growth; four periods): almost all
 countries `raw` in 1871-1913; AUS and CAN `smoothed` in 1914-1949; **DEU, FRA, JPN `smoothed` in
 1950-1984 and ESP, NOR, PRT in 1985-2020** (acf1 of growth +0.38 to +0.62). Part of that is real
 growth persistence (post-war catch-up, Japan's high-growth era), part may be smoothing; either
@@ -87,7 +89,7 @@ aligned national cycles are, at least not at a size 69 annual rows can see (t ab
 R^2 near 6%).
 
 **Count after this run** (W62 is a new mechanism): **125 mechanisms, 29 tested by a strategy,
-none passed; 60 gates (with #275's W60, W61; without #275: 123 and 58), four kill-only passes
+none passed; 60 gates (after #275's W60 and W61), four kill-only passes
 (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 125 = 0.0008.**
 
 Do not redo: business-cycle synchronisation of JST GDP (order parameter, phase estimator,

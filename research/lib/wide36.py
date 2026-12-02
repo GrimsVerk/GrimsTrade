@@ -97,7 +97,7 @@ def order_parameter(thetas: Sequence[Mapping[int, float]]) -> Series:
     return {y: float(abs(np.mean([np.exp(1j * t[y]) for t in thetas]))) for y in sorted(years)}
 
 
-def analytic_phase(g: Sequence[float], band: tuple[float, float] = BAND) -> np.ndarray:
+def analytic_phase(g: Sequence[float] | np.ndarray, band: tuple[float, float] = BAND) -> np.ndarray:
     """Two-sided (look-ahead) phase: FFT band-pass to periods in `band`, analytic signal."""
     a = np.asarray(g, dtype=float)
     a = a - a.mean()
@@ -292,7 +292,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         "Card: `research/cards/wide-36.md`. Code: `research/lib/wide36.py`. JST R6 (CC BY-NC-SA",
         "4.0): statistics only.",
         "",
-        "## Smoothing screen (`smoothscreen1`, annual log `rgdpmad` levels)",
+        "## Smoothing screen (`smoothscreen1` on annual log `rgdpmad` levels: "
+        "statistics of log growth)",
         "",
         *lines,
         "",

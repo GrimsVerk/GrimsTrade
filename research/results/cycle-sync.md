@@ -3,7 +3,7 @@
 Card: `research/cards/wide-36.md`. Code: `research/lib/wide36.py`. JST R6 (CC BY-NC-SA
 4.0): statistics only.
 
-## Smoothing screen (`smoothscreen1`, annual log `rgdpmad` levels)
+## Smoothing screen (`smoothscreen1` on annual log `rgdpmad` levels: statistics of log growth)
 
 | Country | 1871-1913 | 1914-1949 | 1950-1984 | 1985-2020 |
 |---|---|---|---|---|
