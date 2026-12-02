@@ -673,3 +673,11 @@ Count after this run: 126 mechanisms (unchanged: a second dose under W24's `infl
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | inflation-uncertainty (cross-country) | Time-series econometrics (rolling AR forecast-error variance) x inflation-risk term premia (Wright 2011; Ang, Bekaert and Wei 2008) | dead (gate W66, wide-39; W24's mechanism) | [card](cards/wide-39.md) | Country's OECD 10-year bond excess over its 3-month rate minus the other countries' mean, months m+3..m+14, on the ln residual SD of an AR(4) of BIS monthly CPI inflation over 120 months (own past 60-month mean removed, demeaned across 7 countries: JP, GB, CH, CA, DE, SE, NO), W63's controls and rows, DK 18, 2,461 rows 1991-2024: b -6.24% per unit (SD 0.077), t -1.59 against b > 0, ranks 40/41 shifted and 36/41 IAAFT (both gating); shared-phase null percentile 7.0 (P(abs t >= 2) 6.2%); 2008-2024 t -3.32, without 2020-2023 t -0.48; twelve-month forecast-error dose t -1.60. R66 not run. With W24 (US survey dispersion) do not redo inflation uncertainty as a bond-return dose. [result](results/inflation-uncertainty-xc.md) |
+
+## wide-40: Wright's level claim on W66's panel (no gate, descriptive)
+
+Count unchanged: 126 mechanisms, 29 tested by a strategy, 64 gates (no gate, no new mechanism). Write-up [wide-40.md](wide-40.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| inflation-uncertainty-level | Inflation-risk term premia as levels (Wright 2011) x carry decomposition | described (no gate: no fresh tradable outcome) | [card](cards/wide-40.md) | On W66's 7-country panel no fresh tradable test of a term-premium level can be built from monthly 10-year and 3-month yields alone (the bond-over-bills position reduces to W66's y, dead; a duration-neutral 10y-vs-3m position needs a short-end financing rate the cache lacks). Descriptive: relative 10y-3m spread at entry on the uncertainty dose t -0.57 (own-detrended) and -1.34 (level), shared-phase percentiles 29 and 13: wrong sign, no level relation beyond chance alignment (not a test of Wright's model-based premium); W66's -6.24 is 97% capital, 3% carry. Needs a full curve (affine TP or a 2y-10y trade) to go further. [result](results/inflation-uncertainty-level.md) |
