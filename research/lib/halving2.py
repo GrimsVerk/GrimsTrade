@@ -24,8 +24,9 @@ import harness  # noqa: E402
 import macro  # noqa: E402
 import numpy as np  # noqa: E402
 import stats  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 
-from grimstrade.data import CRYPTO, UNIVERSE, Bar  # noqa: E402
+from grimstrade.data import CRYPTO, Bar  # noqa: E402
 
 IDEA = "halving-2"
 DRY = bool(os.environ.get("DRY"))

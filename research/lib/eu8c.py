@@ -68,7 +68,7 @@ def sim(
     if last is not None:
         hist = cut(hist, last)
     with eu2.fixed_fees(st):
-        res = gym.simulate(decs, hist, costs=costs, band=band)
+        res = gym.simulate(decs, hist, costs=costs, band=band, universe=harness.UNIVERSE)
     sc = report.score(f"{IDEA}/{variant}", res)
     days, equity = harness._calendar(res.equity)
     expo = float(np.mean([sum(d.weights.values()) for d in decs]))

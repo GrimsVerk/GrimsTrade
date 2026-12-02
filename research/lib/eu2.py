@@ -25,10 +25,10 @@ import common as c
 import eu1
 import harness
 import numpy as np
-from harness import TRAIN_END, Run
+from harness import TRAIN_END, UNIVERSE, Run
 
 from grimstrade import gym, report
-from grimstrade.data import CRYPTO, ETF, UNIVERSE
+from grimstrade.data import CRYPTO, ETF
 
 IDEA = "eu-2"
 W_START = eu1.W_START
@@ -116,7 +116,7 @@ def simulate(
         _decs[key] = harness.decisions(strategy, pan, start, TRAIN_END)
     decs = _decs[key]
     with fixed_fees(st):
-        res = gym.simulate(decs, hist, costs=costs, band=band)
+        res = gym.simulate(decs, hist, costs=costs, band=band, universe=UNIVERSE)
     sc = report.score(f"{IDEA}/{variant}", res)
     days, equity = harness._calendar(res.equity)
     run = Run(
@@ -144,9 +144,9 @@ def plain_check(syms: Sequence[str]) -> None:
     """With fee 0 the wrapper must give the plain gym's equity exactly."""
     hist, pan = eu1.panel_for(syms)
     decs = harness.decisions(eu1.TSMOM, pan, W_START, TRAIN_END)
-    a = gym.simulate(decs, hist, costs=COSTS, band=0.05)
+    a = gym.simulate(decs, hist, costs=COSTS, band=0.05, universe=UNIVERSE)
     with fixed_fees(FeeState(0.0, 0.0)):
-        b = gym.simulate(decs, hist, costs=COSTS, band=0.05)
+        b = gym.simulate(decs, hist, costs=COSTS, band=0.05, universe=UNIVERSE)
     if a.equity != b.equity:
         raise AssertionError("fee-0 wrapper differs from the plain gym")
     print("plain check ok", flush=True)

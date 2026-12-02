@@ -23,6 +23,7 @@ from harness import (
     SYMS,
     TRAIN_END,
     TRAIN_START,
+    UNIVERSE,
     Panel,
     ResearchStrategy,
     Run,
@@ -31,7 +32,7 @@ from harness import (
     load_history,
 )
 
-from grimstrade.data import CRYPTO, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, Bar
 
 
 def bpy(s: str) -> int:

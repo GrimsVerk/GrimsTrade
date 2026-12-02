@@ -29,9 +29,10 @@ import harness  # noqa: E402
 import insure1 as i1  # noqa: E402
 import trend_1926 as t  # noqa: E402
 import trend_tune as tt  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
 
-from grimstrade.data import ETF, UNIVERSE  # noqa: E402
+from grimstrade.data import ETF  # noqa: E402
 
 OUT = harness.RESEARCH / "results" / "insure-2.md"
 COST = 0.0002

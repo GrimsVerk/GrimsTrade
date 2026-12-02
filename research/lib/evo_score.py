@@ -33,9 +33,9 @@ from collections.abc import Sequence
 from datetime import date, timedelta
 
 import numpy as np
-from harness import Panel, decide_time
+from harness import UNIVERSE, Panel, decide_time
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 from grimstrade.gym import COSTS, Costs
 
 

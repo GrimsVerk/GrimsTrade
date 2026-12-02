@@ -28,9 +28,10 @@ import common as c  # noqa: E402
 import gsy_signals as g  # noqa: E402
 import harness  # noqa: E402
 import stats  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
 
-from grimstrade.data import ETF, UNIVERSE, Bar  # noqa: E402
+from grimstrade.data import ETF, Bar  # noqa: E402
 
 IDEA = "gsy-runup"
 FRENCH = "french/2026-11-12"  # cached daily 10 industries and factors

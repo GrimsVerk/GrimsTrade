@@ -26,9 +26,9 @@ import macro
 import numpy as np
 import stats
 import testkit
-from harness import View, Weights
+from harness import UNIVERSE, View, Weights
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 SAFE = {"TLT", "GLD", "IEF", "LQD"}
 COMMODITY = {"DBC", "SLV"}

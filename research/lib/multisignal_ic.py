@@ -22,8 +22,9 @@ from datetime import UTC, date, datetime, timedelta
 import harness
 import macro
 import numpy as np
+from harness import UNIVERSE
 
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 SIX = ["SPY", "QQQ", "TLT", "GLD", "BTC", "ETH"]
 ETFS = ["SPY", "QQQ", "TLT", "GLD"]

@@ -19,9 +19,10 @@ import harness
 import numpy as np
 import stats
 import trend_tune as tt
+from harness import UNIVERSE
 
 from grimstrade import gym, report
-from grimstrade.data import CRYPTO, UNIVERSE
+from grimstrade.data import CRYPTO
 
 ANATOMY = "trend-tune-anatomy"
 SURFACE = "trend-tune-surface"
@@ -59,7 +60,9 @@ def go_once(idea: str, variant: str, strategy: c.ResearchStrategy, u: c.Ctx, kin
 
 def replay(strategy: c.ResearchStrategy, u: c.Ctx) -> gym.Result:
     """The same decisions through the gym again, keeping the fills (nothing logged)."""
-    return gym.simulate(harness.decisions(strategy, u.panel, u.start, u.end), u.hist)
+    return gym.simulate(
+        harness.decisions(strategy, u.panel, u.start, u.end), u.hist, universe=UNIVERSE
+    )
 
 
 def pct(x: float, digits: int = 1) -> str:
@@ -625,7 +628,7 @@ def band_run(six: c.Ctx, band: float) -> c.Run:
     name = f"tsmom12-band{band * 100:g}"
     path = harness.DATA / "runs" / SURFACE / f"{name}.train.csv"
     decs = harness.decisions(tsmom12(), six.panel, six.start, six.end)
-    res = gym.simulate(decs, six.hist, band=band)
+    res = gym.simulate(decs, six.hist, band=band, universe=UNIVERSE)
     days, equity = harness._calendar(res.equity)
     run = c.Run(SURFACE, name, "train", report.score(f"{SURFACE}/{name}", res), days, equity,
                 float(np.mean([sum(d.weights.values()) for d in decs])), decs)  # fmt: skip

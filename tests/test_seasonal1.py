@@ -90,11 +90,11 @@ def test_strategies_see_no_later_bar_end_to_end() -> None:
     decision day, for the overlay and the standalone rule, around month ends."""
     harness = _mod("harness")
     sr = _mod("seasonal1_rules")
-    from grimstrade.data import ETF, UNIVERSE, Bar
+    from grimstrade.data import ETF, Bar
 
     days, px = _series(date(1960, 1, 1), date(1984, 3, 31))
     bars = [Bar(d, p, p, p, p, 0.0) for d, p in zip(days, px, strict=True)]
-    UNIVERSE["T-SEAS"] = ETF
+    harness.UNIVERSE["T-SEAS"] = ETF  # the research universe, never the live one
     for name in ("overlay", "alone"):
         for d in (date(1982, 1, 29), date(1982, 2, 1), date(1983, 6, 30), date(1983, 7, 1)):
             cut = [b for b in bars if b.date <= d]

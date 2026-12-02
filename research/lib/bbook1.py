@@ -25,10 +25,10 @@ import common as c
 import harness
 import macro
 import numpy as np
-from harness import DATA, ERAS, STRESS, TRAIN_END, TRAIN_LAST_BAR, Panel, View, Weights
+from harness import DATA, ERAS, STRESS, TRAIN_END, TRAIN_LAST_BAR, UNIVERSE, Panel, View, Weights
 
 from grimstrade import gym, report
-from grimstrade.data import CRYPTO, ETF, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, ETF, Bar
 from grimstrade.strategies import ts_momentum
 
 IDEA = "breadth-book-1"
@@ -240,7 +240,8 @@ def check_live_form(hist: Mapping[str, Sequence[Bar]], days: Sequence[date]) -> 
         fast = harness.clean(live_form(panel.view(t)))
         seen = {s: [b for b in bars if harness.data.close_time(UNIVERSE[s], b.date) <= t]
                 for s, bars in hist.items()}  # fmt: skip
-        ref = harness.clean(ts_momentum.decide({s: b for s, b in seen.items() if b})[0])
+        with harness.live_strategies_see(hist):
+            ref = harness.clean(ts_momentum.decide({s: b for s, b in seen.items() if b})[0])
         if set(fast) != set(ref) or any(abs(fast[s] - ref[s]) > 1e-7 for s in fast):
             raise AssertionError(f"{d}: live form {fast} != ts_momentum {ref}")
 
@@ -261,7 +262,7 @@ class Book:
         variant = f"{name}@{window[0].year}" + ("" if rule == "tsmom12" else "/ts_momentum")
         self.run = harness.run(IDEA, variant, strat, kind=kind, panel=self.panel, history=hist,
                                start=window[0], end=window[1], log=log)  # fmt: skip
-        res = gym.simulate(self.run.decisions, hist, rates=harness.bill_rates())
+        res = gym.simulate(self.run.decisions, hist, rates=harness.bill_rates(), universe=UNIVERSE)
         self.bills = report.score(name, res)
         self.ex = excess_calendar(res, self.run.days)
 

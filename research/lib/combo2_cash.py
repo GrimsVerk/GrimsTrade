@@ -52,7 +52,12 @@ def cash_run(name: str, u: c.Ctx, tag: str | None = None) -> c.Run:
 def bill_rets(u: c.Ctx) -> np.ndarray:
     """What one dollar of cash earned each calendar day from u.start, in the same gym (an
     all-cash book), so `run.rets - bill_rets(u)` is aligned day for day."""
-    res = gym.simulate([gym.Decision(harness.decide_time(u.start), {})], u.hist, rates=RATES)
+    res = gym.simulate(
+        [gym.Decision(harness.decide_time(u.start), {})],
+        u.hist,
+        rates=RATES,
+        universe=harness.UNIVERSE,
+    )
     _, eq = harness._calendar(res.equity)
     out: np.ndarray = eq[1:] / eq[:-1] - 1
     return out
@@ -142,7 +147,7 @@ def blend(name: str, u: c.Ctx, runs: dict[str, c.Run]) -> tuple[c.Run, np.ndarra
         )
         for k in range(n_dec)
     ]
-    res = gym.simulate(decs, u.hist, costs=cb.PROTO, rates=RATES)
+    res = gym.simulate(decs, u.hist, costs=cb.PROTO, rates=RATES, universe=harness.UNIVERSE)
     tag = f"{name} cash" if u.name == "six" else f"{name} cash@{u.name}"
     cal, eq = harness._calendar(res.equity)
     run = c.Run(IDEA, tag, "train", report.score(f"{IDEA}/{tag}", res), cal, eq,

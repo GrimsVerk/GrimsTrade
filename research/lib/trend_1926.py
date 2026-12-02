@@ -27,10 +27,11 @@ import common as c  # noqa: E402
 import harness  # noqa: E402
 import stats  # noqa: E402
 import trend_tune as tt  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
-from grimstrade.data import ETF, UNIVERSE, Bar  # noqa: E402
+from grimstrade.data import ETF, Bar  # noqa: E402
 
 IDEA = "trend-1926"
 MARK = "<!-- tables below this line are written by lib/trend_1926.py -->"
@@ -328,8 +329,8 @@ def solo(name: str, pr: Pair, u: c.Ctx) -> Solo:
     idx = {d: i for i, d in enumerate(dates)}
     o = np.array([b.open for b in hist])
     cl = np.array([b.close for b in hist])
-    hold_fills = gym.simulate(pr.hold.decisions, u.hist).fills
-    rule_fills = gym.simulate(pr.rule.decisions, u.hist).fills
+    hold_fills = gym.simulate(pr.hold.decisions, u.hist, universe=UNIVERSE).fills
+    rule_fills = gym.simulate(pr.rule.decisions, u.hist, universe=UNIVERSE).fills
     i0 = idx[hold_fills[0].time.date()]
     state = states(len(hist), i0, {idx[f.time.date()]: f.qty > 0 for f in rule_fills})
     lr = np.zeros(len(hist))

@@ -19,7 +19,7 @@ _calendar: dict[str, list[date]] = {}
 def calendar(sym: str) -> list[date]:
     """All trading dates of the symbol, including future ones: dates only, known in advance."""
     if sym not in _calendar:
-        _calendar[sym] = [b.date for b in data.load(harness.RESEARCH, sym)]
+        _calendar[sym] = [b.date for b in data.load(harness.RESEARCH, sym, harness.UNIVERSE)]
     return _calendar[sym]
 
 

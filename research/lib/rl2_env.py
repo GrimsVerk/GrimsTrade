@@ -20,10 +20,11 @@ from datetime import date, timedelta
 import common as c
 import harness
 import numpy as np
+from harness import UNIVERSE
 from rl_env import Obs, Table, step_week
 from rl_sim import BatchSim
 
-from grimstrade.data import CRYPTO, UNIVERSE, Bar
+from grimstrade.data import CRYPTO, Bar
 from grimstrade.gym import Decision
 
 MAX_TILT = 0.5  # of a slot

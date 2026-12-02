@@ -33,9 +33,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402  (puts src/ on the path)
 import numpy as np  # noqa: E402
 import stats  # noqa: E402
+from harness import UNIVERSE  # noqa: E402
 
 from grimstrade import gym, report  # noqa: E402
-from grimstrade.data import CRYPTO, UNIVERSE, Bar, close_time  # noqa: E402
+from grimstrade.data import CRYPTO, Bar, close_time  # noqa: E402
 from grimstrade.gym import Decision, Strategy  # noqa: E402
 
 EPS = timedelta(microseconds=1)
@@ -113,7 +114,7 @@ def scheduled(
 
 
 def to_run(book: str, variant: str, decs: list[Decision], hist: History) -> harness.Run:
-    res = gym.simulate(decs, hist)
+    res = gym.simulate(decs, hist, universe=UNIVERSE)
     sc = report.score(f"{book}/{variant}", res)
     days, equity = harness._calendar(res.equity)
     exposure = float(np.mean([sum(d.weights.values()) for d in decs]))

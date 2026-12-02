@@ -17,10 +17,9 @@ from datetime import date, timedelta
 
 import common as c
 import numpy as np
-from harness import Panel, ResearchStrategy, View, Weights, decide_time
+from harness import UNIVERSE, Panel, ResearchStrategy, View, Weights, decide_time
 
 from grimstrade import gym
-from grimstrade.data import UNIVERSE
 
 GRID = (3, 6, 9, 12, 15, 18, 24)  # months: the tuning grid of Part B
 MIN_YEARS = 5.0  # wf-asset / wf-pooled: below this much paper series, stay at 12 months
