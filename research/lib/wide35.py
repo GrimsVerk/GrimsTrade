@@ -235,6 +235,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     ts_shift = [fit(grows, dose, spec, k)[1] for k in SHIFTS]
     ts_surr = [fit(grows, s, spec)[1] for s in sur]
     r_shift, r_surr = pos_rank(t, ts_shift), pos_rank(t, ts_surr)
+    other = "iaaft" if family == "phase" else "phase"
+    ts_other = [
+        fit(grows, s, spec)[1] for s in gatenull2.surrogate_doses(dose, other, N_SURR, SEED)
+    ]
+    r_other = pos_rank(t, ts_other)
     ok = passes_pos(bb, t, r_shift, r_surr if gating_surr else None)
     cells: list[tuple[str, float, float, int]] = [("Gate", bb, t, nn)]
     extra = {"dy60": dy60, "inf12": infl12}
@@ -279,6 +284,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"gating: {gating_surr}; corr of D with 12-month CPI inflation {corr_inf:+.2f}.",
         f"- **Gate: b {bb:+.3f} % per unit of D over 12 months, t {t:+.2f}; rank of t "
         f"{r_shift} of 41 (shifted), {r_surr} of 41 (surrogates). Pass: {ok}.**",
+        f"- Shown, not gating: rank of t among 40 `{other}` surrogates: {r_other} of 41.",
         "",
         "Smoothing screen (`smoothscreen1`, monthly log CPI levels):",
         "",
@@ -292,7 +298,12 @@ def main() -> None:  # pragma: no cover - needs the cache
     lines += [f"| {c[0]} | {c[1]:+.3f} | {c[2]:+.2f} | {c[3]} |" for c in cells]
     lines += ["", "| Null | SD | share \\|t\\|>=2 | 5% | 50% | 95% | min | max |"]
     lines += ["|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for label, s in (("Shifted (k 25..103)", ns), (f"Surrogates ({family})", nu)):
+    no = null_stats(ts_other)
+    for label, s in (
+        ("Shifted (k 25..103)", ns),
+        (f"Surrogates ({family})", nu),
+        (f"Surrogates ({other}, shown)", no),
+    ):
         lines.append(
             f"| {label} | {s['sd']:.2f} | {s['share2']:.2f} | {s['q05']:+.2f} | {s['q50']:+.2f} "
             f"| {s['q95']:+.2f} | {s['min']:+.2f} | {s['max']:+.2f} |"
