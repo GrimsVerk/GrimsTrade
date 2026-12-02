@@ -22,7 +22,11 @@ from grimstrade import data
 
 
 def bill_yield() -> tuple[list[date], list[float]]:
-    bars = [b for b in data.load(harness.RESEARCH, "IRX") if b.date <= harness.TRAIN_LAST_BAR]
+    bars = [
+        b
+        for b in data.load(harness.RESEARCH, "IRX", harness.UNIVERSE)
+        if b.date <= harness.TRAIN_LAST_BAR
+    ]
     return [b.date for b in bars], [b.close / 100 for b in bars]
 
 

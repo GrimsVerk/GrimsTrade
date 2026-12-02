@@ -46,7 +46,7 @@ def _cut(bars: Sequence[Bar]) -> list[Bar]:
 
 def bill() -> macro.Step:
     """13-week T-bill yield (Yahoo ^IRX), a close on day x usable from x + 1."""
-    bars = _cut(data.load(harness.RESEARCH, "IRX"))
+    bars = _cut(data.load(harness.RESEARCH, "IRX", harness.UNIVERSE))
     days = [b.date for b in bars]
     return macro.Step(r3.usable_from(days), [b.close / 100 for b in bars])
 

@@ -233,8 +233,9 @@ def load_french() -> list[Ser]:
     import insure1 as i1
     import trend_1926 as t
     from macro import cache_root
+    from snaps import latest_dated
 
-    snap = sorted(p for p in (cache_root() / "french").iterdir() if p.is_dir())[-1]
+    snap = latest_dated(cache_root() / "french")
     fac = t.parse_factors(i1._lines(snap / "F-F_Research_Data_Factors_daily_CSV.zip"), i1.LAST)
     ind = t.parse_industries(i1._lines(snap / "10_Industry_Portfolios_daily_CSV.zip"), i1.LAST)
     days = sorted(d for d in fac if d >= i1.FIRST)
