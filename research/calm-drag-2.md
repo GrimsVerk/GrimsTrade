@@ -5,11 +5,13 @@ Branch `calm-drag-2`, PR #269. Research only: fake money, cached keyless data (n
 pooled-1's 23 Yahoo index files from insure-2's cache snapshot and the French 10 industries from
 the local cache), no change to the gym, the daily runner, the scoreboard, the workflows, the live
 strategies or the `own_vol_70` paper book. Nothing after 2025-10-31 read; the held-out year
-untouched. Card (pushed at 17:04 UTC before any number; a clock-estimate fix at 17:05, also
-before any number; the real-data run at 17:12): [`cards/calm-drag-2.md`](cards/calm-drag-2.md).
+untouched. Card (pushed at 17:04 UTC before any number; the card's own clock estimate was fixed
+to "~17:00" at 17:05, also before any number; the real-data run at 17:12): [`cards/calm-drag-2.md`](cards/calm-drag-2.md).
 Tables: [`results/calm-drag-2.md`](results/calm-drag-2.md) (+ `.json`). Code:
 `lib/calmdrag2.py` (imports `fastcap1.py`, `reshare1.py`, `fastcap_stocks1.py`, `pooled1.py`,
-all unchanged); tests `tests/test_calmdrag2.py`. One run (about 6 minutes, one process).
+all unchanged); tests `tests/test_calmdrag2.py`. One run (about 6 minutes, one process). Post hoc,
+uncarded, review-requested check: `lib/calmdrag2_posthoc.py`, tables
+[`results/calm-drag-2-posthoc.md`](results/calm-drag-2-posthoc.md).
 
 **What is new.** fastcap-1 (#253), reshare-1 (#256) and fastcap-stocks-1 (#266) found that a
 fast (10-day EWMA) cap on the `tsmom12` sleeve dies on "calm-day drag" (about 2-3 points a year
@@ -23,10 +25,12 @@ signal's whipsaw exits against holding), not the size of a risk cap.
 **After a fast-volatility spike the sleeve's next 1, 3 and 6 months are not worse than after
 other days; they are, if anything, better, and most so when the trend is weak: the opposite of
 what a gate would need. The carded trend-gated cap dies on G1** (it ties slow own-vol instead of
-beating it). Non-US 23 markets (deciding), spike = sleeve `ewma10 / sigma52 >= 1.5` (14% of
+beating it). The risk after a spike is really higher (post hoc, below); the return is not lower,
+so cutting gives up return: a return-per-risk story, not a forecasting error.
+Non-US 23 markets (deciding), spike = sleeve `ewma10 / sigma52 >= 1.5` (14% of
 scored days), weak trend = 12-month index log return below half the index's 52-week sigma:
 
-| Non-US 23, spike minus non-spike days (pooled, SE) | 1 month | 3 months | 6 months | 3-month forward vol |
+| Non-US 23, spike minus non-spike days (pooled, SE) | 1 month | 3 months | 6 months | 3-month forward vol, level (see below) |
 |---|---:|---:|---:|---:|
 | Calm days (the question as asked; hindsight label) | +0.44% (0.22) | +0.53% (0.60) | -0.15% (1.04) | +0.69 pts (0.41) |
 | ... within weak trends | +0.68% (0.24) | **+1.73% (0.64)** | +1.67% (1.28) | +1.63 pts (0.51) |
@@ -46,13 +50,25 @@ scored days), weak trend = 12-month index log return below half the index's 52-w
   +2.33%, 2.1 SE) and at 6 months ex ante (+1.33%, 1.4 SE; 3 months +0.84%, 1.6 SE): spikes in
   weak trends are followed by *more* gain than non-spike days in weak trends, not less. The
   weak-trend non-spike days are the poor ones (calm 3 months +1.47% against +3.20% after a
-  weak-trend spike). On the US industries the interaction is about zero (calm 3 months -0.30%,
-  SE 0.71).
-- **Why a fast cap costs: the spike barely carries into forward risk.** On a spike day the 10-day
-  EWMA is at least 1.5 times sigma52, so the fast cap cuts the share by a third or more, but the
-  sleeve's realised vol over the next three months is only 5-10% higher than after other days
-  (calm 14.6% against 13.9%; all days 16.0% against 14.6%) and its return is not lower. A cut
-  sized to the forward vol would be 5-10%, not a third or more. That is the calm drag, measured.
+  weak-trend spike). On the US industries the interaction is about zero or negative (calm 3
+  months -0.30%, SE 0.71; ex ante 6 months -1.23%, SE 1.06).
+- **Why a fast cap costs: risk really rises, the return does not fall.** (Post hoc, uncarded,
+  asked for by the PR review; `results/calm-drag-2-posthoc.md`, mean over markets of per-market
+  medians.) The forward-vol *levels* in the table (calm 14.6% after spikes against 13.9%)
+  mislead: spike days have a much lower sigma52 (7.8% against 12.7%). Relative to the forecasts
+  on the day, after calm spikes the sleeve's realised vol is 1.73 times sigma52 over the next
+  month and 1.80 times over three months (non-spike days 0.97 and 1.02), and 0.87 and 0.90 of
+  ewma10: the fast forecast is roughly right about risk (10-15% high), the slow one far too low.
+  A cut sized to the forward vol would be about 40%, about what the fast cap does. Since the
+  return after spikes is not lower, that cut gives up return at about the normal rate per unit
+  of risk avoided: that is the calm drag. Ex ante and on the US industries the same (1.58-1.70
+  times sigma52, 0.82-0.86 of ewma10).
+- **Where the low sigma52 comes from (post hoc, same check):** on calm spike days the sleeve had
+  been invested on average only 45% of the past 364 days (non-spike days 85%), and the index's
+  own 52-week sigma is only a little higher (16.2% against 14.1%). The sleeve's sigma52 counts
+  flat weeks as zero returns, so many "spikes" are the sleeve's first weeks back in the market
+  after a flat spell: slow own-vol then runs a high share against a sigma52 that understates the
+  sleeve's risk, and those re-entry weeks have paid normal returns.
 
 **Part B, the one carded test (`gc-ewma10`: the fast cap only when a spike meets a weak trend,
 else slow own-vol; constant in-sample k, mean share 0.66):**
@@ -84,11 +100,10 @@ median drawdown (26.0% against 29.5%) at equal Sharpe and six times the turnover
 
 ## What it shows (descriptive)
 
-- **The calm drag is a forecasting problem, not a timing problem.** A 10-day EWMA spike says
-  little about the next three months' risk on a stock index (5-10% more vol) and nothing bad
-  about its return. The cap's cut is sized to a forecast that mean-reverts within weeks. Any
-  fast cap sized as `k / ewma10` will pay this, whatever it is gated on, unless the gate finds
-  spikes after which returns are lower; on these markets no trend split does.
+- **The calm drag is a return-per-risk effect.** After a spike the sleeve's risk is really about
+  1.7-1.8 times sigma52 for the next one to three months (post hoc), and the fast cap cuts about
+  that much; but the return after spikes is not lower (Part A), so the risk cut costs return.
+  On these markets no trend split finds spikes after which returns are lower.
 - **The trend split points the other way.** Spikes in weak trends (12-month return small against
   the year's vol) are followed by the best relative returns: a sharp shake-out in a weak market
   tends to rebound. A gate that cut only those (the card's) is cutting the wrong spikes, and it
@@ -99,7 +114,7 @@ median drawdown (26.0% against 29.5%) at equal Sharpe and six times the turnover
   0.016, 5 of 10). US industries (shown): +0.009 (SE 0.009, 7 of 10 ahead), crash + rebound
   -19.42 against -19.08 (G3 would fail there); `sc-ewma10` +0.019 (SE 0.020).
 - **The spike-only cap is half-way** between the two: D -0.012, calm drag 0.7 points a year,
-  crash loss 0.91 of the twin's. The trend condition adds nothing a smaller cap would not.
+  crash loss 0.91 of the twin's.
 
 ## Card against run (deviations and disclosures)
 
@@ -116,13 +131,16 @@ median drawdown (26.0% against 29.5%) at equal Sharpe and six times the turnover
   enter every Part A cell.
 - Part A forward windows overlap (up to 182 days); the 365-day block bootstrap keeps that and the
   cross-market correlation, but the SEs are approximate. The forward vol was measured only over
-  three months (the card's choice); the one-month forward vol was not computed.
+  three months (the card's choice). The ratios of forward vol to the forecasts (one and three
+  months) are post hoc, uncarded and review-requested (`lib/calmdrag2_posthoc.py`): a
+  description, no test, no tries row of kind `variant`.
 
 ## Counts
 
-14 rows in `tries.md`: 1 `variant` (`gc-ewma10@nonus23`), 1 `baseline` (`slow-d@nonus23`), 8
+15 rows in `tries.md`: 1 `variant` (`gc-ewma10@nonus23`), 1 `baseline` (`slow-d@nonus23`), 8
 `robustness` (the expanding-k pair on `nonus23`; `gc-ewma10` and `slow-d` on `dev13`, `wide10`,
-`us10`), 4 `note` (the two reference books, not selectable, and the two Part A rows). The
+`us10`), 5 `note` (the two reference books, not selectable, the two Part A rows, and the post
+hoc forward-vol check added after the review). The
 project bar (`research/register/BAR.md`) is not approached; `register/BAR.md` not edited.
 
 ## Caveats
@@ -141,6 +159,8 @@ project bar (`research/register/BAR.md`) is not approached; `register/BAR.md` no
 Forward `tsmom12` sleeve returns after 10-day EWMA / sigma52 >= 1.5 spikes on pooled-1's 23
 non-US stock indices and the 10 US industries, split by 12-month trend strength: not lower after
 spikes at 1, 3 or 6 months (higher on the US industries), highest relative to other days in weak
-trends; three-month forward vol only 5-10% higher. A fast cap gated on spike AND weak trend: dead
-on G1 (D -0.004, SE 0.015; ties slow own-vol; fires on 5% of days). The calm drag is the fast
-forecast's overreaction, not a lack of a trend gate.
+trends. Post hoc: forward vol after spikes is 1.6-1.8 times sigma52 and 0.82-0.90 of ewma10 (the
+fast forecast is roughly right; the sleeve's sigma52 is depressed by flat weeks before
+re-entry). A fast cap gated on spike AND weak trend: dead on G1 (D -0.004, SE 0.015; ties slow
+own-vol; fires on 5% of days). The calm drag is the return given up by cutting real risk whose
+return is not lower, not a lack of a trend gate.
