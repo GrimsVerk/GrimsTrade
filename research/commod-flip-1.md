@@ -7,7 +7,8 @@ the gym, the daily runner, the scoreboard, the workflows, the live strategies or
 `own_vol_70` paper book. Nothing after 2025-10-31 read; the held-out year untouched. Card
 (pushed at 22:23 UTC in 2c73b00, before any number): [`cards/commod-flip-1.md`](cards/commod-flip-1.md).
 Code: `lib/commodflip1.py` (pushed in 9b70f3a before the run; reuses `reentrylean1`,
-`reentrylean1_b` and `results/reentry-placebo-1.json`), post hoc `lib/commodflip1_posthoc.py`;
+`reentrylean1_b` and `results/reentry-placebo-1.json`), post hoc `lib/commodflip1_posthoc.py`
+and review checks `lib/commodflip1_review.py`;
 tests `tests/test_commodflip1.py`. Tables: [`results/commod-flip-1.md`](results/commod-flip-1.md)
 (+ `.json`, carded) and [`results/commod-flip-1-posthoc.md`](results/commod-flip-1-posthoc.md)
 (post hoc).
