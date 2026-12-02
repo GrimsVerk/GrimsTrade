@@ -350,3 +350,23 @@ result is judged by.
   known rule's edge planted are run through the unchanged pipeline before the real data
   ("Planted-signal controls" above). Grammar, budget and seeds are fixed on the card and are
   never changed after a real-data number has been seen.
+
+## Own-vol k rule and panel-gate diagnostic (added 2026-12-02, run lead 2, lane conventions-1)
+
+For cards committed after this entry is merged (2026-12-02, about 18:00 UTC); cards committed
+earlier, including calm-drag-2's (#269), are old records; no old record is re-scored. Adopted by
+the run lead without owner review (nobody was available); the owner may reverse it. Full text
+and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
+
+- **Own-vol books (kfair-1, #267):** headline numbers use rule X (`kfair1.expanding_k_x`: k
+  re-solved monthly from the book's own past sigmas, one-year warm-up at the target); both books of
+  a compared pair use the same k rule and target, and a rule-C book is never compared with a book
+  that is tradable as it stands (`own_vol_70`, ACI): the other side uses rule X; a crash, drawdown
+  or breach condition has an exposure statement on the card (per unit of mean share, or a labelled
+  rule-C secondary check); a count condition carries a margin or reports the count under both k
+  rules.
+- **21-market panel gates with a shifted null (panel-episodes-1, #262):** show the
+  within-market rho_k column and a "drop Japan 1990-98" cell beside the verdict
+  (`panelnull.diagnostic_block`), and the pseudo-episode benchmark (`panelnull.pseudo_episodes`)
+  beside any "without 2008-2010" cell. Descriptive only: never a kill or pass condition, never
+  changes a verdict.
