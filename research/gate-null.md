@@ -54,6 +54,8 @@ shows how wide the real null is:
 | US food industry (French 49 VW Food) minus 60-month beta x market, months m+2..m+4, on -PDSI of the Corn Belt (nClimDiv 361), Newey-West 3 lags, 786 months 1960-2025 (wide-26, W43, provisional id) | 40 calendars moved k = 13-89 months, both ways; 40 phase surrogates (both families: dose acf1 0.94) | 1.10 | 8% | persistent physical dose, centred (median +0.03, 5/95% -1.68/+1.52, extremes -2.28/+2.02); phase surrogates wider: SD 1.25, 15%, extremes -2.97/+2.65 |
 | Losing country's index next-session return minus the other cached markets on 1 per World Cup / Euro knockout elimination, market dummies, Driscoll-Kraay 5 days, 122,576 rows, 25 markets, 2006-2025 (wide-26, W18, record-closing) | 40 calendars moved 23k days, k = +-1..20, both ways | 0.87 | 0% | 74 sparse one-day events, dose acf1 -0.001: narrower than normal (median -0.20, 5/95% -1.20/+1.37, extremes -1.77/+2.00) |
 | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of US utility patents (FRED release 486) minus the year's cross-country mean, controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 534 country-years 1993-2020, 20 markets (patent-gate-1, W50) | 12 earlier-dose calendars k = 2..13 years (annual data: too few for 40); 40 IAAFT surrogates per country (both gating) | 1.47 | 17% | 28 annual cross-sections with co-moving outcomes: wide (extremes -2.78 / +3.41, k 11 and k 9); IAAFT surrogates SD 1.28, 12%, extremes -4.21 / +2.19; dose acf1 -0.12 |
+| Country's French USD market (US: CRSP) minus the other 20, twelve months after quarter d, on the three-year change of BIS household credit to GDP (FRED/ALFRED, as-known from 2016Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,114 market-quarters 1978-2024, 21 markets (hh-credit-1, W53) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.20 | 18% | **off-centre toward the predicted sign** (median -0.91, 5/95% -2.50/+1.70, extremes -2.64/+1.85; k 27-33 all past -2): a slow wave across k, as W33/W39; IAAFT surrogates centred, SD 1.00, 5%, extremes -2.11/+2.23; dose acf1 0.98 |
+| JST local equity excess of year s+2 minus the other JST countries, on the three-year change of 100 thh/gdp demeaned by year, controls own relative excess (s+1; s-1..s+1), country dummies, DK by year 2 lags, 415 country-years, outcome years 1880-1977, 13 countries (hh-credit-1, R53) | 40 IAAFT surrogates per country | 1.02 | 5% | centred (median -0.40, 5/95% -1.62/+1.19, extremes -2.39/+2.19); dose acf1 0.81 |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -223,6 +225,8 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W49 `bank-births` (wide-31) | k = 25..103 months, earlier only, plus 40 IAAFT surrogates (both gating) | not used (earlier only) | t -1.20 (predicted < 0), rank 14; surrogate rank 6 | no: t > -2 |
 | W50 `patent-surge` (patent-gate-1) | k = 2..13 years, earlier only (rank 1 of 13 needed), plus 40 IAAFT surrogates (both gating) | not used (earlier only) | t +0.39 (predicted > 0), rank 4 of 13; surrogate rank 12 of 41 | no: t < 2 |
 | W51 `card-credit` (wide-32) | k = 25..103 months, earlier only, plus 40 phase surrogates (both gating) | not used (earlier only) | t -0.42 (predicted < 0), rank 16; surrogate rank 16 | no: t > -2 |
+| W53 `hh-credit` (hh-credit-1, counted under W51's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -2.71 (predicted < 0), rank 1; surrogate rank 1: **pass (kill-only)**; shifted null off-centre (median -0.91, min -2.64) | killed by its replication R53 (JST 1880-1977: t +0.73, rank 31) |
+| R53, replication of W53 (hh-credit-1, `cards/hh-credit-1.md`) | 40 IAAFT surrogates per country | not used | t +0.73 (predicted < 0), rank 31 | no: wrong sign; W53 dead |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -232,12 +236,12 @@ The table holds all **49 gates** of the family count (`parked-gates-1.md`, "Fami
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51; W42 is unused: **118 mechanisms, 29 tested by a strategy, 49 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53; W42 and W52 are unused: **118 mechanisms, 29 tested by a strategy, 50 gates,
 family bar p < 0.10 / 118 = 0.00085**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W18 and the replications R32, R36 and R45 (summary-6 added the
-`seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Three passed (W32, W36
-and W45, all kill-only), and each was killed by its replication (R32, R36, R45).
+weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+`seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
+W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
 **No verdict can flip, and dead ideas stay dead.** A gate passes only if the true t is at least
 2 with the predicted sign *and* ranks among the top 2 of 41. Removing contaminated placebos can
@@ -489,3 +493,18 @@ by its replication; family bar p < 0.10 / 118 = 0.00085.** The shifted null was 
 past 2) with a slow wave across k; the phase surrogates were wider (SD 1.53, 23% past 2). What
 sign there is comes from 2008-10 (without it t +0.21).
 
+## Count after W53 (hh-credit-1, 2026-12-02; on `main` after W51)
+
+W53 `hh-credit` (W51's household-credit mechanism on a panel: the three-year change of BIS
+household credit to GDP, as known at the end of each quarter (ALFRED vintages from 2016Q2; the
+first vintage with a three-quarter lag before), demeaned across 21 markets; the market's French
+USD return minus the other markets' over the next twelve months; 3,114 market-quarters
+1978-2024) **passed kill-only**: b -0.26% per pp (-1.67% per SD), DK t -2.71, rank 1 of 41
+earlier-dose calendars and 1 of 41 IAAFT surrogates. **Killed by R53** (JST, outcome years
+1880-1977, 415 country-years, 13 countries): b +0.21% per pp, t +0.73, rank 31 of 41. Warnings
+the gate itself showed: the shifted null was off-centre toward the predicted sign (median -0.91,
+min -2.64, k 27-33 all past -2), so the true t cleared it by 0.07; without rows whose outcome
+overlaps 2008-2010, t -1.61; the as-known rows alone (2016Q2-2024Q3) have the opposite sign (t
++3.16). Counted under W51's mechanism (as W41n under W41): **118 mechanisms, 29 tested by a
+strategy, none passed; 50 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+replication; family bar p < 0.10 / 118 = 0.00085.** W52 is unused.
