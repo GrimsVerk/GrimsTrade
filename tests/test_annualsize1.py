@@ -70,3 +70,12 @@ def test_real_dose_cell_resamples_the_given_values() -> None:
     real = np.linspace(0.1, 0.9, 46) ** 2
     o = a.run_cell(d, a.Cell("O68", "real", sims=20), real, batch=10)
     assert o["n"] == 20 and 0 <= o["SQ_-1"] <= 100
+
+
+def test_alignment_flags_a_rotation_of_the_reference_and_not_noise() -> None:
+    rng = np.random.default_rng(4)
+    ref = np.cumsum(rng.normal(size=46))
+    xs = np.column_stack([ref, np.roll(ref, 1), rng.normal(size=46)])
+    r0, near = a.alignment(xs, ref)
+    assert math.isclose(float(r0[0]), 1.0) and bool(near[0]) and bool(near[1])
+    assert abs(float(r0[2])) < 0.6 and not bool(near[2])

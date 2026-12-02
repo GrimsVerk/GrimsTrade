@@ -5,14 +5,23 @@ strategy, no backtest, no new gate, **no verdict changes, no count change, nothi
 Card [`cards/annual-size-1.md`](cards/annual-size-1.md) pushed before any number (fecf0c9); code
 `research/lib/annualsize1.py` and five offline tests `tests/test_annualsize1.py` pushed before the
 first run (the vectorised NW t equals `wide41.fit_forward` to 1e-9 for the true and the forward
-calendars on synthetic data with war gaps). Numbers: `results/annual-size-1.md` (tables) and
-`results/annual-size-1.json`. No download: cached JST R6 only (0 bytes new). `wide42.py` taken
-unchanged from branch `wide-42` (#300, unmerged at the start) to build W69's real dose.
+calendars on synthetic data with war gaps; a sixth test, for the post-review alignment check, was
+added at review). Numbers: `results/annual-size-1.md` (tables) and
+`results/annual-size-1.json`. No download: cached JST R6 only (0 bytes new). `wide42.py` from
+`main` (#300 merged) builds W69's real dose.
+
+**Re-run after review (2026-12-02, UTC).** The JSON writer let the realised step overwrite the
+cell's `step` field (now `step_sd`), NaN is now written as null, and the post-review alignment
+check (below) was added; it never enters a fit and does not touch the random stream. The re-run
+gave identical numbers in every table and every JSON field (checked field by field).
 
 **No real dose is fitted against the real outcome at the real alignment in this lane.** The
 outcomes are the gates' real ones; the doses are synthetic AR(1) paths (independent of the
-outcome), or IAAFT surrogates of the real gate-span doses (W68's and W69's breadth B, random
-timing; built only to be resampled).
+outcome), or IAAFT surrogates of the real gate-span doses (W68's and W69's breadth B, built only
+to be resampled). **Qualified after review for cell R:** IAAFT gives random phases, not fully
+random timing: for W69's very persistent B many surrogates stay close to B69 at the real
+alignment (see Limits), so cell R on O69 partly re-fits the real alignment; its rates are an
+upper reading, and the AR rows are the clean ones.
 
 ## Design (from the card)
 
@@ -23,7 +32,8 @@ timing; built only to be resampled).
   0.69 / 0.89, SD 0.221 / 0.180).
 - Doses: AR(1) phi 0.70, 0.80, 0.90, 0.95 (unit SD), without or with an upward step of 1.5 AR SDs
   from 1914 (realised on gate rows: +1.19 to +1.42 gate-row SDs, as W68's +1.22 and W69's +1.11);
-  plus cell R, IAAFT copies of the real B. Realised gate-span acf1 is lower than phi on 37-55
+  plus cell R, IAAFT copies of the real B (random phases; partly aligned with the real B on O69,
+  see Limits). Realised gate-span acf1 is lower than phi on 37-55
   points (phi 0.95: 0.85-0.87 without a step, 0.89-0.90 with one; W69's 0.89 sits there).
 - Per draw: true t, 40 outcome-forward calendars (k 3..42), 40 IAAFT surrogates of the draw's
   dose. Rules: **T** one-sided t >= 2; **F** T and forward rank <= 2 of 41; **I** T and IAAFT
@@ -42,6 +52,9 @@ timing; built only to be resampled).
 | O68, real B68 IAAFT | 3.8 | 1.7-2.1 | 0.7-1.2 | 1.6-2.0 | 0.7-1.1 | 0.7-1.2 |
 | O69, AR 0.70-0.95 | 27.8-50.4 | 13.3-25.3 | **7.1-11.0** | 3.8-5.0 | 3.1-4.0 | 3.9-**8.2** |
 | O69, real B69 IAAFT | 63.3 | 30.4-32.9 | **15.5-17.7** | 4.3-5.9 | 3.1-4.9 | 3.2-4.9 |
+| O69, real B69 IAAFT, draws with abs(r0) <= 0.5 (post review) | - | - | **10.2-11.7** | 3.3-4.3 | 2.0-3.0 | 2.0-3.0 |
+
+r0 = corr(draw, real B69) at the real alignment (post-review check; Limits).
 
 **Size with the 1914 step** (the sign the real outcome's era shift favours, then the other):
 
@@ -63,37 +76,42 @@ Ranges run over phi 0.70 -> 0.95 (power falls with phi). With the step, O69's po
 by the same step-outcome alignment that makes its nulls pass (not a clean power number).
 
 **Calibration against the real gates (descriptive).** The simulated null widths match the gates'
-own: O68 forward SD 1.55-1.78 (W68 1.50), IAAFT SD 1.04-1.19 (W68 1.09); O69 with B69's spectrum
-IAAFT SD 3.94 (W69 3.95), forward SD 3.37 (W69 2.60). The 1914 step alone moves O68's forward
-median to +0.45..+0.61 (W68's real forward median +0.45) and O69's to -0.55..-0.71 (W69's
--1.51): W68's off-centre forward null is what an era step in an unrelated dose produces.
+own: O68 forward SD 1.55-1.78 (W68 1.50), IAAFT SD 1.04-1.19 (W68 1.09). Cell R on O69 is W69's
+own IAAFT null re-run (IAAFT copies of B69 against O69), so its IAAFT SD 3.94 (W69 3.95) and
+|t| >= 2 share 63% (W69 62%) are reproduction checks, not independent evidence; its forward SD is
+3.37 (W69 2.60). Reading, not a finding: a step of W68's size in an unrelated dose gives a forward
+median of +0.45..+0.61, matching W68's +0.45; consistent with the step being the cause but does
+not show it (the same step on O69 gives -0.55..-0.71, not W69's -1.51).
 
 ## Reading (no rule)
 
 1. **Whether the NW t means anything depends on the outcome more than on the dose.** On the
    equity-minus-bond design (O68) every rule is conservative (T at most 3.1%; F, I, B, SQ at most
    1.2%), also at phi 0.95. On the bond-minus-bill design (O69, a slow outcome) |t| >= 2 in 28-50%
-   of AR nulls and 63% with B69's own spectrum (W69's IAAFT null said 62%): a spurious-regression
+   of AR nulls (63% in cell R, a reproduction of W69's own IAAFT null, 62%): a spurious-regression
    design where the t is no evidence at all.
 2. **The outcome-forward calendar (wide-41's variant) is oversized on O69**: F 7.1-11.0% for AR
-   doses and 15.5-17.7% for B69's spectrum; rank alone 10-20%. It is sized on O68 (conservative).
-3. **IAAFT keeps its size everywhere without a step** (I 3.8-5.9%, B 3.1-4.9%). The status-quo
-   acf rule is over the line in one cell, O69 phi 0.70 b < 0 (8.2%, SE 0.6; b > 0 7.0%): there 96%
-   of draws have acf1 < 0.8, so the forward family gates alone. A W68-like dose (acf1 0.69) on a
+   doses (15.5-17.7% in cell R, 10.2-11.7% among its draws with abs(r0) <= 0.5); rank alone
+   10-20%. It is sized on O68 (conservative).
+3. **IAAFT keeps its size everywhere without a step** (AR doses: I 3.8-5.0%, B 3.1-4.0%; cell R
+   I 4.3-5.9%, B 3.1-4.9%). The status-quo acf rule is over the line in one cell, O69 phi 0.70
+   b < 0 (8.2%, SE 0.6, about 1.5 SE over 7.3%; b > 0 7.0%, just under it): a borderline cell,
+   read with caution. There 96% of draws have acf1 < 0.8, so the forward family gates alone. A W68-like dose (acf1 0.69) on a
    W69-like outcome would get the oversized rule.
 4. **An era step lined up with the outcome's own era shift breaks every rule on O69**: favoured
    sign T about 70%, F and I 16-21%, "both" 9.7-12.8%, SQ 11-19%; the other sign under 2%. Neither
    family keeps the alignment (the forward calendars move the outcome past 1914; IAAFT moves the
    step), so the true fit is the only one that pairs the two steps. W69's real configuration
-   (dose up 1.1 SD after 1914, outcome up 1.27 SD, acf1 0.89) is the O69 phi 0.95 step cell:
-   "both" false passes 10.8% favoured. On O68 the step does no harm (the outcome's shift was
+   (dose up 1.11 SD after 1914, outcome up 1.27 SD, acf1 0.89) is nearest to the O69 phi
+   0.90-0.95 step cells ("both" 9.7-10.8% favoured; their realised step 1.28-1.42 SD is larger
+   than W69's 1.11). On O68 the step does no harm (the outcome's shift was
    0.38 SD, and the step makes the forward placebos lean the other way). This confirms the dry
    runs' descriptive 1914 FLAG as a real size problem when the outcome's era shift is large.
 5. **Power against gate-sized effects.** A W68-sized effect (-2.25% a year per SD) on O68:
    "both" 24-41% (no step), 12-25% (step); IAAFT alone 33-55%, more than F (15-44%) at equal or
    lower size. A W69-sized effect on O69: "both" 43-72% (no step). The cost of "both" against F
-   is 3-4.5 points on O68 (under #207's 5-point line); on O69 it is 9-15 points, but there F is
-   oversized, so the comparison is not like for like.
+   on O68 is 2.6-4.5 points at 1x (under the line); at 2x 3.3-8.9, material in 5 of 8 cells; on
+   O69 it is 9-15 points at 1x, but there F is oversized, so the comparison is not like for like.
 6. **No verdict changes.** W68 failed its forward rank (10 of 41) and t (-1.16) on a design where
    every rule is conservative; W69 failed its IAAFT rank (3 of 41) on a design where its NW t is
    no evidence and, given its era step, even "both" would pass about 11% of nulls. Both stay dead;
@@ -119,6 +137,16 @@ favoured "both" 6-12%: 9.7-12.8% on O69, none on O68; power at 1x 15-35%: O68 12
 - AR(1) Gaussian doses and one step shape (a permanent step from 1914); real breadth doses are
   bounded shares with echoes (rho_k up to +0.77 / down to -0.68 for W69). Cell R keeps the real
   spectra but not the real step timing.
+- **Cell R partial alignment (found at review, post hoc, labels unchanged).** IAAFT copies of
+  W69's B stay close to B69: r0 = corr(surrogate, B69) at the real alignment has SD 0.47 on O69;
+  39.0% of draws have abs(r0) > 0.5 (AR 0.90/0.95 draws against B69: 18.9-21.3%), 1.7% r0 > 0.8,
+  3.4% are near-rotations (best circular shift within +-2 years, corr > 0.8); corr(r0, true t)
+  +0.66. Cell R on O69, all draws vs abs(r0) <= 0.5 (b < 0 / b > 0 pooled ranges): F 15.5-17.7
+  vs 10.2-11.7, I 4.3-5.9 vs 3.3-4.3, B 3.1-4.9 vs 2.0-3.0, SQ 3.2-4.9 vs 2.0-3.0; among
+  abs(r0) > 0.5, F 23.7-27.1% and B 5.0-7.7%; symmetric in sign. On O68 it is benign (r0 SD
+  0.30, 8.3% abs(r0) > 0.5, none > 0.8, near-rotations 0.1%). So cell R on O69 partly re-fits
+  the real alignment (which gave W69's t +5.87) and its rates read high; the AR rows carry the
+  conclusions. Table: `results/annual-size-1.md`, "Post-review alignment check".
 - The planted effect enters the regression's outcome directly (not the annual returns or the
   controls); with the step, O69's power is inflated by the step-outcome alignment.
 - W62 and W65 (post-1950, 66-69 rows, one-year outcome, ordinary earlier-dose calendars, acf1
