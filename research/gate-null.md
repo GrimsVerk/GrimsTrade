@@ -459,3 +459,18 @@ re-based at merge from the card's 114 / 29 / 45): one more mechanism and one mor
 **117 mechanisms, 29 tested by a strategy, none passed; 48 gates, three kill-only passes (W32,
 W36, W45), each killed by its replication; family bar p < 0.10 / 117 = 0.00085.** The revision check of the counts could not be done (no older
 USPTO table reachable from this machine; `patent-gate-1.md`).
+
+## Shared regime break: the shifted null favours one sign (gate-null-4, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `gate-null-4.md` (card
+`cards/gate-null-4.md`) simulated slow AR(1) doses against the real 1991-2024 US 12-month
+outcome. When the dose steps down 1 SD at 2009-01 (the rally's start), the status-quo "both"
+rule falsely passes a b < 0 prediction in 9.3-11.8% of nulls and a b > 0 prediction in
+0.4-0.5% (no break: 2.9-4.2%); a 0.5 SD step or a five-year dip gives 6-10% against under 2%.
+The earlier-dose calendars (moved 2-9 years) and the phase surrogates (no date) do not share
+the true dose's alignment with the break. A gate whose predicted sign agrees with the sign of
+its dose's post-2008 shift is on the easy side; W44, W49 and W36 were (W36 passed shifted-only,
+and centring its t on the shifted median, -0.44, would have failed it). No 1991-2024 gate
+verdict flips under any remedy tried (centring, a post-2008 dummy, pre-2009 rows); none met
+the card's size-and-power bar, so none is proposed. Replication in another period stays the
+guard.
