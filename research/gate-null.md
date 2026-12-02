@@ -727,3 +727,17 @@ return, t -0.54 (needed <= -2), at the 59th percentile of 1,000 calendar-year pe
 shown dose forms (about 13.5% after Bonferroni). One new mechanism and one gate row: **126 mechanisms, 29 tested by a
 strategy, none passed; 62 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
 replication; family bar p < 0.10 / 126 = 0.0008.**
+
+## Rolling DFA doses: the box grid is noise, and it cost W60/W63 power (dfa-grid-1, 2026-12-02)
+
+Methods note, descriptive; no count change, W60 and W63 stay closed (no fit of a real outcome on
+a new dose). `wide35.dfa_alpha` lays its boxes from the window's first month, so the grid moves
+each month. Averaging F^2 over all box offsets cuts the own-detrended dose's month-to-month SD by
+82% (US) and 86-91% (7 countries); W63's pooled dose acf1 goes 0.694 -> 0.990, the US 0.883 ->
+0.996; the current and grid-averaged exponents correlate only 0.42-0.82. On rotated real outcomes
+with a planted link of R^2 1% through the grid-free exponent, the gate rule passed W60 7.9% ->
+15.2% and W63 24.0% -> 42.3% (current -> grid); at R^2 0 the current W63 rule (shifted family
+alone, acf below 0.8) passed 11.7%, the grid dose's (surrogates gating) 2.6%. Two consequences
+for the procedure: (1) a dose whose acf1 is low only because of estimator jitter escapes the
+surrogate family (the 0.8 line) and so faces a looser rule; (2) any future rolling DFA/Hurst dose
+averages over box offsets on its card. Record `dfa-grid-1.md`.
