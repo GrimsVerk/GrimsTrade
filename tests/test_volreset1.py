@@ -36,7 +36,8 @@ def vr() -> ModuleType:
 
 def sessions(n: int, first: date = date(2001, 1, 3)) -> np.ndarray:
     """Weekday sessions with a few holidays."""
-    out, d = [], first
+    out: list[int] = []
+    d = first
     while len(out) < n:
         if d.weekday() < 5 and d.toordinal() % 37 != 0:
             out.append(d.toordinal())
