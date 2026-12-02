@@ -26,9 +26,10 @@ The depth-matched lean gains +0.005 (z 0.42). The same lean at **random** invest
 **loses** -0.031 (z -2.73) against its twin, so Q_RND = +0.046 (z 2.43).
 
 So nothing specific to re-entries is shown. What the numbers do show: putting the full slot at
-random invested times costs Sharpe against a book of the same mean share. At re-entries or at
-deep drawdowns, the same lean costs nothing and might gain a little, but neither gain is
-separated from zero.
+random invested times costs Sharpe against a book of the same mean share. At re-entries and at
+depth-matched dates the lean's gain is small and not separated from zero. The placebo leans
+add about twice the invested share of the re-entry lean (see "Exposure" below), so only DEP
+against RND is a like-for-like comparison of override size.
 
 | Pool | N | Q_DEP = G_RE - G_DEP (SE, z) | > 0 | Q_RND (SE, z) | G_RE (SE, z) | G_DEP (SE, z) | G_RND (SE, z) |
 |---|---:|---|---:|---|---|---|---|
@@ -58,18 +59,21 @@ condition `z_J25`.)
 - **Reproduction**: RE minus #276's plain twin at 0.66 equals #276's test B d on every series
   to 1e-9 (J25 +0.0233, P4 +0.0109, B21 +0.0257, COM8 -0.0751, N5 +0.0223). The run stops if
   any series misses.
-- **Twin matching**: the largest |share(book) - share(twin)| over all books is 0 to printing
-  precision (each twin mixes the two grid books that bracket the target). No series was
-  flagged: every share fell inside the grid's range.
+- **Twin matching**: the twin's share equals the book's by construction (a linear mix of the
+  two grid books that bracket it), so the zero share gap is not a measured check. What was
+  checked: no series was flagged, so every share fell inside the grid's range.
 - **Depth match: poor by the card's own test.** On J25 the depth-matched starts are 0.55
   shallower than the re-entries (-1.60 against -2.15), more than the card's 0.25 flag. Re-entries
   come at the deepest points of a drawdown. An invested date that is not a re-entry, that deep,
   and whose half year does not overlap a re-entry phase is rare, so the 10 nearest candidates
   are often shallower. The card says this weakens DEP's reading in that direction. Which way it
-  cuts is an inference, not shown: G goes from -0.031 (RND, shallowest) to +0.005 (DEP) to
-  +0.015 (RE, deepest). If that gradient holds, a closer depth match would raise G_DEP and
-  shrink Q_DEP further. So the poor match is unlikely to hide a re-entry effect. It does mean
-  this test cannot say whether depth explains the whole of G_RE.
+  cuts is an inference, not shown. Use only the two placebos, which add the same override:
+  G goes from -0.031 (RND, depth -1.23) to +0.005 (DEP, depth -1.60), about +0.036 per 0.37
+  of depth. Extrapolated to the re-entries' depth (-2.15), G_DEP would be about +0.058, above
+  G_RE's +0.015. If that gradient holds, a closer depth match would shrink Q_DEP further (RE
+  is not a point on the gradient: it adds half the override, see "Exposure", and is a different
+  population). So the poor match is unlikely to hide a re-entry effect. It does mean this test
+  cannot say whether depth explains the whole of G_RE.
 
 ## Reading
 
@@ -80,8 +84,9 @@ condition `z_J25`.)
 - **The lean is not free at random dates.** A full slot for about 150 reset months a series,
   placed at random invested times, loses 0.031 Sharpe against a twin of the same mean share
   (z -2.73; N5 -0.043, COM8 -0.048, P4 -0.014). Own-vol's month-to-month share timing is worth
-  something on average, and a lean placed anywhere throws it away. At re-entries and deep
-  drawdowns the lean loses nothing. That fits own-vol's timing being least useful when the asset
+  something on average, and a lean placed anywhere throws it away. At re-entries and at
+  depth-matched dates the lean does not lose significantly (G_RE +0.015, G_DEP +0.005); only
+  DEP against RND compares overrides of equal size (+0.17 invested share each). That fits own-vol's timing being least useful when the asset
   is already down (its vol is high then, so it cuts the share just before rebounds). This is a
   reading, not a test: the DEP-minus-RND difference (+0.036 point) had no card and no SE was
   computed for it.
@@ -90,10 +95,16 @@ condition `z_J25`.)
   loses, not because the re-entry lean gains: G_RE alone is z 1.41, below 1.645. Stated
   plainly, neither the re-entry lean nor the depth lean beats a share-matched twin, and the
   random lean is worse than both.
-- **Exposure.** The re-entry lean adds less invested share (0.703) than the placebos (0.785).
-  After a re-entry the sleeve often steps out again (whipsaws), so a re-entry window holds more
-  flat steps, where the lean adds nothing. The lean resets are matched (150 against 150), and
-  each book has its own share-matched twin, so this does not bias Q.
+- **Exposure (corrected on review).** The placebo leans add about twice the invested share of
+  the re-entry lean: over the plain rule-X 0.66 book's mean invested share of 0.614 on J25,
+  RE adds +0.089 (0.703), DEP +0.171 (0.785), RND +0.174 (0.788) (P4 plain 0.648, B21 0.608;
+  recomputed in this lane, note row 20:09). After a re-entry the sleeve often steps out again
+  (whipsaws), so a re-entry window holds more flat steps, where the lean adds nothing; the
+  lean resets are matched (150 against 150), the invested override is not. The share-matched
+  twins fix each book's share level, not the size of its override. If a bigger override costs
+  more against a smooth twin, Q_DEP and Q_RND lean toward the re-entry lean, so the kill
+  holds anyway; and part of Q_RND's +0.046 may come from override size, not timing. DEP and
+  RND add the same amount, so DEP minus RND is a fair comparison.
 - **Commodities** (shown): every lean loses against its twin (RE -0.071, z -2.87; DEP -0.041;
   RND -0.048). This is #276's sign flip, now also against a share-matched twin by design.
 - **N5** (shown) is the only pool where Q_DEP's point is sizeable (+0.034, z 1.14, 3 of 5).
@@ -123,8 +134,11 @@ condition `z_J25`.)
 
 ## Counts
 
-10 rows in `tries.md`: 1 `variant` (`reentry-lean-vs-depth-placebo@J25`), 4 `robustness`
-(Q_DEP on P4, B21, COM8, N5), 5 `note` rows (G_RE and Q_RND per pool, descriptive). The 2 x 100
+11 rows in `tries.md`: 1 `variant` (`reentry-lean-vs-depth-placebo@J25`), 4 `robustness`
+(Q_DEP on P4, B21, COM8, N5), 5 `note` rows (G_RE and Q_RND per pool, descriptive), and 1
+post hoc `note` row (20:09, review-requested: the plain book's invested share against the lean
+books'; computed with a scratch script that reuses `reentryplacebo1`'s loaders and `book_fast`
+with the plain 0.66 book, the numbers above). The 2 x 100
 placebo books per series and the twin grid (targets 0.50-0.99) are controls, not strategies,
 and have no rows. `register/BAR.md` was not edited.
 
@@ -153,7 +167,7 @@ COM8 G_RE -0.071.
 ## Follow-ups (not run)
 
 - DEEPER: where own-vol's share timing pays. The random-date lean costs 0.031 Sharpe against a
-  share-matched twin, while at deep drawdowns it costs nothing. A carded split of own-vol's
+  share-matched twin, while at depth-matched dates (same override size) it gains +0.005. A carded split of own-vol's
   timing value by drawdown depth: the share-matched gain of a full-slot override within each
   depth bin, on pooled-2's 29 series plus P4 (new: this lane measured the override only at
   re-entry, depth-matched and random dates). If own-vol's value sits only in shallow
