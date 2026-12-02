@@ -68,7 +68,9 @@ def test_a_crafted_file_name_cannot_inject_a_workflow_command() -> None:
     )
     assert out.returncode == 0
     assert "::error" not in out.stdout
-    assert "::warning" not in out.stdout
+    assert "boom" not in out.stdout and "a b.py" not in out.stdout
+    warnings = [x for x in out.stdout.splitlines() if x.startswith("::warning ")]
+    assert warnings == [_script().UNUSUAL]
 
 
 def test_the_pull_request_job_only_warns() -> None:
@@ -77,6 +79,7 @@ def test_the_pull_request_job_only_warns() -> None:
     job = text.split("\n  strategy-fingerprint:\n", 1)[1]
     assert "if: github.event_name == 'pull_request'" in job
     assert "continue-on-error: true" in job
+    assert "shell: bash" in job
     assert "scripts/strategy-edit-warning.py" in job
     assert "secrets." not in job and "runs-on: ubuntu-latest" in job
     check = text.split("\n  check:\n", 1)[1].split("\n  strategy-fingerprint:\n", 1)[0]

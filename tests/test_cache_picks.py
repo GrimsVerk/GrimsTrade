@@ -9,7 +9,9 @@ snapshot, and `snaps.YAHOO_1D_PIN` names the pinned one.
 This test scans `src/` and `research/` (syntax tree, so comments and strings don't count) and
 fails on any such pattern that is not on the allowlist below. Allowed uses walk folders that are
 not snapshot picks (symbol lists, every asset of one pinned snapshot) and carry their reason.
-Not caught: a pick split over two statements (`xs = sorted(...)` then `xs[-1]`); review that.
+Known gaps (review these by eye): a pick split over two statements (`xs = sorted(...)` then
+`xs[-1]`), `list(x.glob(...))[-1]`, `os.walk`, and pinned paths built from parts the scan can't
+read (`Path("yahoo-1d") / "2026-..."`, `f"yahoo-1d/{SNAP}"`).
 """
 
 from __future__ import annotations
@@ -80,7 +82,7 @@ ALLOWED: list[tuple[str, str, str]] = [
     (
         "research/lib/carry3.py",
         'p for p in (raw() / "carry-3" / "book").iterdir() if (p / "done.json").exists()',
-        "calibration reads every finished book snapshot in order (needs three), not the latest",
+        "calibration reads the first three finished book snapshots, not the latest",
     ),
     (
         "research/lib/micro1_days.py",

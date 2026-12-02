@@ -50,6 +50,7 @@ jobs:
           persist-credentials: false
       - name: Warn when strategy or signal files change
         continue-on-error: true # a broken diff must not turn the warning into a failure
+        shell: bash # -eo pipefail: a failed git diff shows as a failed step, not as no change
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
