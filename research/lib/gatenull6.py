@@ -194,7 +194,8 @@ def iaaft_batch(
     cur = np.take_along_axis(np.broadcast_to(x.T[:, None, :], (s, m, n)), perm, axis=2)
     order = np.argsort(cur, axis=2)
     used = 0
-    for used in range(1, iters + 1):
+    for rnd in range(1, iters + 1):
+        used = rnd
         f = np.fft.rfft(cur, axis=2)
         cur = np.fft.irfft(amp[:, None, :] * np.exp(1j * np.angle(f)), n=n, axis=2)
         new = np.argsort(cur, axis=2)
@@ -311,7 +312,7 @@ def run_cell(
     d: Design, real: np.ndarray, cell: Cell, seed: int, batch: int = 50, iters: int = 100
 ) -> dict[str, np.ndarray]:  # pragma: no cover - exercised through the cache runs
     """Per simulation: true t, 40 shifted t, 40 IAAFT t, IAAFT rounds used."""
-    rng = np.random.default_rng([seed, sum(map(ord, cell.name)), round(cell.r2 * 1e4), cell.sign])
+    rng = np.random.default_rng([seed, sum(map(ord, cell.name)), round(cell.r2 * 1e4), cell.sign + 1])
     widx = week_index(d.dates, d.first) + WINDOW
     n_path = int(widx[-1]) + 1
     out: dict[str, list[np.ndarray]] = {"t": [], "ts": [], "tu": [], "rounds": [], "acf": []}
@@ -446,7 +447,128 @@ def calib_grid(
     return out
 
 
+# Calibrated on dose features only (results/gate-null-6-calib.md), before any t of Part A.
+SPECS: dict[str, DoseSpec | None] = {
+    "G-55": DoseSpec(0, 0.560, 0.0),
+    "G-68": DoseSpec(0, 0.690, 0.0),
+    "G-78": DoseSpec(0, 0.790, 0.0),
+    "E2-55": DoseSpec(2, 0.375, 10.0),
+    "E2-68": DoseSpec(2, 0.581, 10.0),
+    "E2-78": DoseSpec(2, 0.737, 10.0),
+    "E5-55": DoseSpec(5, 0.334, 7.0),
+    "E5-68": DoseSpec(5, 0.554, 7.0),
+    "E5-78": DoseSpec(5, 0.724, 7.0),
+    "R": None,
+}
+SEED = 6006
+
+
+def cells() -> list[Cell]:
+    """The card's cells: ten null cells, P (pinned), four power cells."""
+    out = [Cell(n, s) for n, s in SPECS.items()]
+    pin = (PIN - date(1998, 7, 29)).days // 7 + WINDOW
+    out.append(Cell("P", DoseSpec(2, 0.581, 10.0, pin=pin)))
+    for n in ("R", "E2-68"):
+        for sg in (-1, 1):
+            out.append(Cell(f"{n}-pow{'+' if sg > 0 else '-'}", SPECS[n], 1000, 0.01, sg))
+    return out
+
+
+def sim_one(name: str, outdir: Path) -> None:  # pragma: no cover - needs the cache
+    d, x = load_design()
+    real = np.array([x[k] for k in d.dates])
+    cell = next(c for c in cells() if c.name == name)
+    r = run_cell(d, real, cell, SEED)
+    outdir.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(outdir / f"{name}.npz", **r)  # type: ignore[arg-type]
+
+
+def sim_report(raw: Path) -> str:  # pragma: no cover - needs the run files
+    """Part A's tables from the per-cell arrays (sim1 runs)."""
+    res = {}
+    for c in cells():
+        f = raw / f"{c.name}.npz"
+        if f.exists():
+            with np.load(f) as z:
+                res[c.name] = summarise({k: z[k] for k in z.files})
+    lines = [
+        "# gate-null-6, Part A: crisis-dominated weekly doses against W58's real outcome",
+        "",
+        "Outcome: W58's 1,021 gate weeks (TLT 4-week log return from w + 9 days, four past-return",
+        "controls, NW 4). Doses: synthetic, on the real dose's 1,348 dates (cells in the card;",
+        "calibration in gate-null-6-calib.md). Per simulation: true t, 40 earlier-dose calendars",
+        "(k 27..105 odd) and 40 IAAFT surrogates (100 rounds). Rates in %; 'neg' = a b < 0",
+        "prediction, 'pos' = b > 0. Seed 6006.",
+        "",
+        "## The shifted family and the W58-like lean",
+        "",
+        "| Cell | sims | acf1 | shifted median: mean (5/95%) | family SD | family share abs(t)>=2 "
+        "| lean 5 of 40: neg / pos | median beyond 0.30: neg / pos | both: neg / pos |",
+        "|---|---:|---:|---|---:|---:|---|---|---|",
+    ]
+    nul = [n for n in res if "pow" not in n]
+    for n in nul:
+        o = res[n]
+        lines.append(
+            f"| {n} | {o['sims']:.0f} | {o['acf_mean']:.2f} | {o['med_mean']:+.2f} "
+            f"({o['med_q05']:+.2f} / {o['med_q95']:+.2f}) | {o['fam_sd']:.2f} | "
+            f"{o['fam_share2']:.1f} | {o['lean_n_neg']:.1f} / {o['lean_n_pos']:.1f} | "
+            f"{o['lean_med_neg']:.1f} / {o['lean_med_pos']:.1f} | "
+            f"{o['lean_both_neg']:.1f} / {o['lean_both_pos']:.1f} |"
+        )
+    lines += [
+        "",
+        "## False passes under no effect",
+        "",
+        "| Cell | true t SD | true abs(t)>=2 | rank-only neg / pos | current rule (shifted only) "
+        "neg / pos (mean) | both (+ IAAFT) neg / pos (mean) | P(pass, lean) vs P(pass, no lean): "
+        "neg | pos |",
+        "|---|---:|---:|---|---|---|---|---|",
+    ]
+    for n in nul:
+        o = res[n]
+
+        def cond(lab: str, o: dict[str, float] = o) -> str:
+            return (
+                f"{o['pass_lean_' + lab]:.1f} (n {o['n_lean_' + lab]:.0f}) vs "
+                f"{o['pass_nolean_' + lab]:.1f}"
+            )
+
+        lines.append(
+            f"| {n} | {o['t_sd']:.2f} | {o['t_share2']:.1f} | {o['rank_neg']:.1f} / "
+            f"{o['rank_pos']:.1f} | {o['shift_neg']:.1f} / {o['shift_pos']:.1f} "
+            f"({(o['shift_neg'] + o['shift_pos']) / 2:.1f}) | {o['both_neg']:.1f} / "
+            f"{o['both_pos']:.1f} ({(o['both_neg'] + o['both_pos']) / 2:.1f}) | {cond('neg')} | "
+            f"{cond('pos')} |"
+        )
+    pw = [n for n in res if "pow" in n]
+    if pw:
+        lines += [
+            "",
+            "## Power (effect planted: the dose explains 1% of the outcome's variance)",
+            "",
+            "| Cell | sims | planted sign | shifted only | both |",
+            "|---|---:|:-:|---:|---:|",
+        ]
+        for n in pw:
+            o = res[n]
+            lab = "neg" if n.endswith("-") else "pos"
+            lines.append(
+                f"| {n.rsplit('-pow', 1)[0]} | {o['sims']:.0f} | {n[-1]} | "
+                f"{o['shift_' + lab]:.1f} | {o['both_' + lab]:.1f} |"
+            )
+    return "\n".join(lines) + "\n"
+
+
 def main(arg: str) -> None:  # pragma: no cover - needs the cache
+    if arg == "simreport":
+        text = sim_report(Path(sys.argv[2]))
+        (RESULTS / "gate-null-6-sim.md").write_text(text)
+        print(text)
+        return
+    if arg == "sim1":
+        sim_one(sys.argv[2], Path(sys.argv[3]))
+        return
     if arg == "real":
         text = real_report()
         (RESULTS / "gate-null-6-real.md").write_text(text)
