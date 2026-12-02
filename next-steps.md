@@ -326,9 +326,14 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    z 1.44 (not shown beyond a rebound effect); the explicit lean book passes KB1-KB3 as carded
    (+0.023, z 2.18) but holds more (share 0.74 vs 0.68): against a share-matched twin +0.015
    (z 1.42, post hoc), and B does not follow A (corr +0.39; part is "less own-vol", COM8
-   -0.075). Follow-ups from #276: (d1) a carded depth-matched placebo (same lean at invested
-   dates of equal depth without a re-entry, and at random dates), every book against a
-   share-matched twin; (d2) any re-entry-lean comparison share-matched by design;
+   -0.075). Follow-ups from #276: (d1) DONE by #279 (reentry-placebo-1, do not redo): the
+   same lean at depth-matched invested non-re-entry dates gains as much, every book against a
+   twin share-matched by design: Q_DEP J25 +0.009 (z 0.47), **re-entry lean dead** (seen data);
+   G_RE +0.015 (z 1.41), G_DEP +0.005, random-date lean -0.031 (z -2.73); depth match poor
+   (placebo starts 0.55 shallower); (d2) done in #279 (share-matched by design, mix of two
+   rule-X grid books 0.01 apart); new from #279: (d3) where own-vol's share timing pays, by
+   drawdown depth (a full-slot override at random dates costs 0.031 against a share-matched
+   twin, at deep drawdowns nothing); needs new data for any rule;
    (e) asset-return sigma (the brief's reading), low prior.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
