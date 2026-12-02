@@ -5138,3 +5138,24 @@ Never edit or delete a row.
 | 2026-12-02 16:40 | fastcap-stocks-1 | slow-d@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.34 | +76.3% | 30.0% | 0.20 |
 | 2026-12-02 16:40 | fastcap-stocks-1 | fc-ewma10@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.42 | +77.0% | 17.9% | 3.45 |
 | 2026-12-02 16:40 | fastcap-stocks-1 | rs-42@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.32 | +58.0% | 23.4% | 2.67 |
+| 2026-12-02 17:03 | kfair-1 | fc-ewma10-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 0.87 | +856.2% | 10.4% | 3.14 |
+| 2026-12-02 17:03 | kfair-1 | fc-range10-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 0.82 | +799.4% | 10.1% | 1.58 |
+| 2026-12-02 17:03 | kfair-1 | slow-X70@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +2035.8% | 12.7% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | slow-d-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +1783.9% | 11.8% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | rs-42-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 0.96 | +1357.1% | 11.9% | 2.58 |
+| 2026-12-02 17:03 | kfair-1 | ov-w-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.02 | +1829.0% | 11.9% | 0.21 |
+| 2026-12-02 17:03 | kfair-1 | ov-m-X66@six-S (methods check) | robustness | train | 1997-02-01 | 2025-10-31 | 1.04 | +1957.6% | 12.5% | 0.20 |
+| 2026-12-02 17:03 | kfair-1 | fc-ewma10-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.68 | +7899.4% | 17.0% | 3.90 |
+| 2026-12-02 17:03 | kfair-1 | slow-X70@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +47556.1% | 33.8% | 0.20 |
+| 2026-12-02 17:03 | kfair-1 | slow-d-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +41088.6% | 32.2% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | rs-42-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.74 | +22718.0% | 28.9% | 2.76 |
+| 2026-12-02 17:03 | kfair-1 | ov-w-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +41710.0% | 33.0% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | ov-m-X66@us-US-A (methods check) | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +42782.2% | 32.9% | 0.21 |
+| 2026-12-02 17:03 | kfair-1 | ownvol-w-X@six-S (methods check, conformal-1 twin) | robustness | train | 1997-02-01 | 2025-10-31 | 1.01 | +2659.4% | 14.6% | 0.31 |
+| 2026-12-02 17:03 | kfair-1 | ownvol-w-X@us-US-A (methods check, conformal-1 twin) | robustness | train | 1930-07-01 | 1993-12-31 | 0.74 | +65086.4% | 39.1% | 0.20 |
+| 2026-12-02 17:03 | kfair-1 | ov-d-X66@pooled-41 (methods check; mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | ov-w-X66@pooled-41 (methods check; mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | ov-m-X66@pooled-41 (methods check; mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.49 | - | - | - |
+| 2026-12-02 17:03 | kfair-1 | slow-d-X66@nonus23 (methods check; mean per-market Sharpe, median total and MDD) | robustness | train | 1967-02-01 | 2025-10-31 | 0.46 | +208.2% | 30.8% | 0.22 |
+| 2026-12-02 17:03 | kfair-1 | fc-ewma10-X66@nonus23 (methods check; mean per-market Sharpe, median total and MDD) | robustness | train | 1967-02-01 | 2025-10-31 | 0.43 | +114.1% | 24.3% | 3.53 |
+| 2026-12-02 17:03 | kfair-1 | rs-42-X66@nonus23 (methods check; mean per-market Sharpe, median total and MDD) | robustness | train | 1967-02-01 | 2025-10-31 | 0.44 | +160.3% | 29.7% | 2.81 |
