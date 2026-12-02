@@ -528,7 +528,20 @@ w66-capital-1 (W66's capital part by episode and source).
    concentrated" is out of reach for a true 0 when >= 20% of null fits are 0).
    (j2) WIDER, the same table with a fixed-seed triple sample on the daily event panels W40 and
    W18.
-   (j3) DEEPER, W38's Sweden: dose or outcome? (lane w38-sweden-1 is running it).
+   (j3) DONE (w38-sweden-1, #301, do not redo; parent lomo-null-1 #298): W38's Sweden weight
+   (51% of b) is "joint (alignment)": IAAFT surrogates of Sweden's own dose / own returns (200
+   each) take Sweden's contribution below half its true value in 87.0% / 95.5% of draws (median
+   t -0.99 / -1.01, near drop-Sweden -0.97). Exact anatomy: co-movement 78% (r -0.55 vs mean
+   country -0.12), dose variance 20%, return variance 2%. Few years: outcomes 1921 + 1920 carry
+   61% of Sweden's part (after its 1919-1920 consumption-cycle peaks, z +2.7/+3.1). Card's data
+   rule reads "data quirk" (the 1919 rconsbarro jump +0.18 falls in a top-3 dose year); all 14
+   series screen "raw". Post hoc (not carded): the same 1919 jump shows in NOR, DNK, DEU, GBR,
+   NLD (a shared post-WWI episode by these checks); outcome years 1920-1921 carry 58% of W38's b
+   across all countries (without them t -0.89). No verdict change. Open:
+   (j3a) DEEPER, an episode null: how often a 2-outcome-year window carries >= 58% of b in W38's
+   matched null fits (lomo-null-1's pool);
+   (j3b) WIDER, the same anatomy (co-movement vs dose / return variance, top-3 years) for the
+   carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
    (shifts only), skipped by lomo-null-1's card.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
@@ -609,3 +622,11 @@ w66-capital-1 (W66's capital part by episode and source).
    (k) WIDER, from w66-capital-1: a within- vs between-episode decomposition of past slow panel
    gates (W53-W56, W63, W66) under full-sample dummies (W66's refits slope positive inside both
    pre-2020 episodes while the pooled slope is negative).
+   (l) From annual-size-1 (#302, methods, descriptive): on pre-1939 JST world gates the NW t is
+   no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
+   outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
+   and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
+   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
+   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
+   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
+   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
