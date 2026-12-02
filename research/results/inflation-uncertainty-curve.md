@@ -105,3 +105,5 @@ Descriptive diagnostic (docs/DECISIONS.md 2026-12-02; does not change the verdic
 | 103 | -0.53 | -0.13 | 2216 |
 
 No replication sample exists (card): a pass would stay unreplicated.
+
+Correction (zc-curve-1, after the run): #284 was merged at 22:54:09 UTC, before the card; its extra kill condition applies and fails (true t -2.49 is not >= +2.03 on the predicted side). Verdict unchanged; see the record.

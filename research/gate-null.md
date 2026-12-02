@@ -258,7 +258,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W66 `inflation-uncertainty` across countries (wide-39, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.97); shared-phase percentile shown | not used (earlier only) | t -1.59 (predicted > 0), rank 40 of 41; surrogate rank 36; shared-phase percentile 7.0 | no: wrong sign; R66 not run |
 | W68 `credit-boom-breadth` (wide-41, counted under W51's mechanism) | k = 3..42 years, outcome-forward earlier-dose calendars (gating); 40 IAAFT surrogates shown (acf1 0.69) | not used (earlier only) | t -1.16 (predicted < 0), rank 10 of 41; surrogate rank 7 | no: t > -2 and rank; R68 not run |
 | W69 `debt-breadth` (wide-42) | k = 3..42 years, outcome-forward earlier-dose calendars, plus 40 IAAFT surrogates (both gating, acf1 0.89; phase shown) | not used (earlier only) | t +5.87 (predicted > 0), rank 1 of 41; surrogate rank 3 | no: IAAFT rank 3 > 2; R69 not run |
-| W70 `inflation-uncertainty-curve` (zc-curve-1, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.966); shared-phase percentile shown | not used (earlier only) | t -2.49 (predicted > 0), rank 41 of 41; surrogate rank 40; shared-phase percentile 1.5 | no: wrong sign; no replication sample |
+| W70 `inflation-uncertainty-curve` (zc-curve-1, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.966); shared-phase descriptive percentile; #284 extra kill condition, fails | not used (earlier only) | t -2.49 (predicted > 0), rank 41 of 41; surrogate rank 40; shared-phase percentile 1.5 | no: wrong sign; #284 S-null condition fails too |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -882,6 +882,32 @@ dry run's descriptive 1914 regime line flagged the easy side (dose and outcome b
 passed; 66 gates, four kill-only passes (W32, W36, W45, W53), each killed by its replication;
 family bar p < 0.10 / 127 = 0.00079.** W67 is unused.
 
+## Pre-1939 JST world gates: the outcome decides the NW t's size; an aligned era step breaks every rule (annual-size-1, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `annual-size-1.md` (card
+`cards/annual-size-1.md`) simulated synthetic AR(1) doses (phi 0.70-0.95, with or without an
+upward 1914 step) and IAAFT copies of W68's and W69's real doses against the real outcome designs
+of W68 (equity minus bond, 37 rows) and W69 (bond minus bill, 46 rows); no real dose was fitted
+against a real outcome at the real alignment, except that the IAAFT copies of W69's dose stay
+partly aligned with it (found at review: corr with B69 at the real alignment SD 0.47, 39% above
+0.5 in absolute value, 3.4% near-rotations), so that cell reads high and the AR rows carry the
+conclusions; 2,000 nulls and 1,000 planted controls per cell.
+(1) On W68's design every rule is conservative (one-sided t <= 3.1%, all rank rules <= 1.2%). On
+W69's slow outcome |t| >= 2 in 28-50% of AR nulls (63% when W69's own IAAFT null is re-run, a
+reproduction of its 62%): the NW t is no evidence there; the outcome-forward calendar (wide-41's
+variant) is oversized (AR 7.1-11.0%; IAAFT copies of W69's dose 15.5-17.7%, 10.2-11.7% among
+copies not aligned with it); IAAFT alone (AR 3.8-5.0%) and "both" (AR 3.1-4.0%) keep size; the
+acf rule is over the line only at phi 0.70 (8.2%, about 1.5 SE over 7.3%, other sign 7.0%;
+forward family gating alone). (2) A 1914 step in the dose
+lined up with the outcome's own era shift (W69's configuration) makes the favoured sign pass
+"both" in 9.7-12.8% of nulls (status quo 11-19%, t alone about 70%); the other sign under 2%; on
+W68's design the step does no harm and moves the forward median to +0.45..+0.61 (W68's real
++0.45; consistent with the step as the cause, not a proof). (3) Power of "both" against a W68-sized effect on W68's design 24-41% (12-25% with the
+step); IAAFT alone 33-55%, above the forward family at no size cost; the cost of "both" against
+the forward family 2.6-4.5 points at 1x, 3.3-8.9 at 2x (material in 5 of 8 cells). W69-sized on W69's design
+43-72%. Proposed only: in pre-1939 JST world gates let IAAFT gate at every acf, and read the dry
+run's 1914 easy-side FLAG as a 10-19% false-pass risk on a slow outcome (kill-only). W68 and W69
+stay FAIL.
 ## zc-curve-1: W70 inflation uncertainty on a duration-neutral curve trade (2026-12-02)
 
 W70 `inflation-uncertainty-curve` (next-steps 16(h); wide-40's missing trade: W66's dose
@@ -894,7 +920,9 @@ earlier-dose calendars and 40 of 41 IAAFT surrogates (both gating: pooled dose a
 2,471 country-months 1991-2024. Shared-phase S null (#284 merged at 22:54 UTC, six minutes before
 the card; the card missed it, see the record; its extra kill condition fails too): percentile 1.5, P(|t| >= 2) 5.3%, 95% |t| 2.03. The wrong-sign t is post hoc and
 fragile (1991-2007 t -0.01, absolute t +0.41, Fama-MacBeth t -0.28; CH -2.11 and DE -1.52
-carry it, JP +2.03). No replication sample exists (curves start 1985-88). Counted under W24's
+carry it, JP +2.03; and largely from mixing zero (roll-down) and par (no roll-down)
+pricing: reviewer's post hoc check, all seven priced as par t -0.24, zero-curve countries only
++0.38, par countries only +0.71). No replication sample exists (curves start 1985-88). Counted under W24's
 mechanism (a third dose-outcome pairing of the inflation-uncertainty premium, after W66):
 **127 mechanisms (unchanged), 29 tested by a strategy, none passed; 67 gates (W70 added after
 W69), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar

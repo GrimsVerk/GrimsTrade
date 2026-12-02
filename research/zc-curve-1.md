@@ -60,9 +60,10 @@ used). Coverage clears the brief's bar (>= 5 countries from about 1995), so step
 
 Caveats: SE, DE, JP and NO are par/benchmark yields, not zero curves (returns by the par-bond
 rebuild, no roll-down; zero curves get roll-down from the (n - 1/12) point). DE's Riksbank
-series are rounded to 0.1 pp in 1987-1989 (partly 1990). BoE and BoC yields are treated as
-continuously compounded (their conventions were not checked; the effect on a duration-neutral
-monthly return is a few basis points a year and mostly a level that country dummies absorb).
+series are rounded to 0.1 pp in 1987-1989 (partly 1990). BoE yields are continuously
+compounded (BoE yield-curve page, checked at review); BoC yields are treated as continuously
+compounded (convention not confirmed; the effect on a duration-neutral monthly return is a few
+basis points a year).
 
 ## Step 2: gate W70 `inflation-uncertainty-curve` (fails, wrong sign)
 
@@ -112,8 +113,20 @@ did **worse** relative to the other countries. The gate is kill-only and one-sid
 plain FAIL; the negative is not a finding. It is a two-sided post hoc observation at the S
 null's 1.5th percentile (beyond its 95% |t| of 2.03), but it vanishes in 1991-2007 (t -0.01),
 in the absolute version (+0.41) and in Fama-MacBeth (-0.28), and is carried by CH and DE among
-seven series; no replication sample exists. Do not trade it or reopen it as a "flattener" signal
-without a fresh sample.
+seven series; no replication sample exists. **It comes largely from mixing zero (roll-down)
+and par (no roll-down) pricing** (reviewer's post hoc check, reproduced with the lane's code, not
+gating): priced uniformly, or within each pricing group, the slope is near zero or positive:
+
+| Reviewer's post hoc check (pricing of the legs; same rows, dose, fit) | b | t | rows |
+|---|---:|---:|---:|
+| Base (gate: zero curves with roll-down, par curves without) | -2.53 | -2.49 | 2471 |
+| Zero-curve countries without roll-down (priced as the par countries' legs) | -0.91 | -0.90 | 2471 |
+| All seven priced as par bonds | -0.20 | -0.24 | 2471 |
+| Zero-curve countries only (CA, CH, GB), relative among them | +1.20 | +0.38 | 1203 |
+| Par countries only (DE, JP, NO, SE), relative among them | +1.86 | +0.71 | 1264 |
+
+Do not trade it or reopen it as a "flattener" signal without a fresh sample. The verdict stays
+FAIL: the mixed construction was carded before any number.
 
 **#284's extra kill condition (correction).** The card says #284 (panel-dk-size-1) was not
 merged; it was merged at 22:54:09 UTC, six minutes before the card was pushed (23:00:08 UTC):
@@ -138,8 +151,25 @@ The card guessed t in -1.5..+1.5, middle ranks, shared-phase 95% |t| 2.0-2.6, pa
   worse per unit of duration than the 5-year where uncertainty was high; it does not test an
   affine-model TP level (still not estimated; the curves now allow it).
 - SE, DE, JP, NO trades use par/benchmark yields and the par rebuild (no roll-down); CA, CH, GB
-  use zero curves with roll-down. Country dummies absorb level differences; a regime change in
-  the gap would not be absorbed.
+  use zero curves with roll-down. "Country dummies absorb level differences" (the card's and
+  step 1's wording) understates it: roll-down varies over time with the curve's slope, in 3 of
+  the 7 countries only, and the reviewer's post hoc check (table above, repeated here) shows the
+  gate's negative is largely this mix:
+
+| Reviewer's post hoc check (pricing of the legs; same rows, dose, fit) | b | t | rows |
+|---|---:|---:|---:|
+| Base (gate: zero curves with roll-down, par curves without) | -2.53 | -2.49 | 2471 |
+| Zero-curve countries without roll-down (priced as the par countries' legs) | -0.91 | -0.90 | 2471 |
+| All seven priced as par bonds | -0.20 | -0.24 | 2471 |
+| Zero-curve countries only (CA, CH, GB), relative among them | +1.20 | +0.38 | 1203 |
+| Par countries only (DE, JP, NO, SE), relative among them | +1.86 | +0.71 | 1264 |
+
+- Riksbank benchmark series (SE, DE) follow a benchmark bond that is switched from time to time;
+  a switch moves the quoted yield (maturity and issue change) and shows up as a one-month return
+  jump in the par rebuild (not checked per switch).
+- DE's series come from the Riksbank's SWEA API, whose metadata names Refinitiv as the source:
+  the reuse terms for these third-party series were not checked (SE's own series are Riksbank
+  data).
 - Short rate: W66's cached 3-month rate for all (cash leg h - 1 = 1 unit for zeros), so the
   1m-3m term spread enters each trade once.
 - DE's 1987-1990 benchmark yields are rounded to 0.1 pp (controls of early rows only).
