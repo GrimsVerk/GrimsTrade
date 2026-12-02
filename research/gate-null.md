@@ -256,7 +256,7 @@ The table holds all **61 gates** of the family count (`parked-gates-1.md`, "Fami
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, wide-37 W64; W42 and W52 are unused (W63 was left by wide-37 to a parallel lane; renumber if it stays unused): **126 mechanisms, 29 tested by a strategy, 61 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, wide-37 W64; W42 and W52 are unused (W63 is infl-memory-xc-1's, open at the time; if it merges first the gate count is 62): **126 mechanisms, 29 tested by a strategy, 61 gates,
 family bar p < 0.10 / 126 = 0.0008**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
 weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W64, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
@@ -703,4 +703,4 @@ return, t -0.54 (needed <= -2), at the 59th percentile of 1,000 calendar-year pe
 (dose s-5..s-2) gives t -2.80 (permutation percentile 2.7) and book Sharpe +0.19 (z +1.67), one
 of five dose forms seen. One new mechanism and one gate row: **126 mechanisms, 29 tested by a
 strategy, none passed; 61 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
-replication; family bar p < 0.10 / 126 = 0.0008.** W63 is left to a parallel lane.
+replication; family bar p < 0.10 / 126 = 0.0008.** W63 is infl-memory-xc-1's (W60's mechanism across countries, open at the time); if it merges first the gate count after W64 is 62.

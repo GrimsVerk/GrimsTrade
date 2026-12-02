@@ -645,7 +645,7 @@ Count after this run: 125 mechanisms, 29 tested by a strategy, 60 gates (W62), f
 
 ## wide-37: long-horizon reversal of country equity markets (panel-cycle-1's follow-up, out of sample on JST)
 
-Count after this run: 126 mechanisms, 29 tested by a strategy, 61 gates (W64; W63 left to a parallel lane), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008. Write-up [wide-37.md](wide-37.md).
+Count after this run: 126 mechanisms, 29 tested by a strategy, 61 gates (W64; W63 is infl-memory-xc-1's, open at the time: 62 if it merges first), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008. Write-up [wide-37.md](wide-37.md).
 
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
