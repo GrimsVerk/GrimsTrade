@@ -2,6 +2,8 @@
 
 Card `research/cards/dfa-grid-1.md`; produced by `research/lib/dfagrid1.py`. Descriptive and planted-signal control only: no fit of the real outcome on a new dose.
 
+**Post-review correction (#288; numbers below unchanged, first run):** the true-dose column of every draw stays at least 24 months from the real alignment, but after the circular wrap some shifted placebo columns D(m - k) were real-aligned (52 W60 / 51 W63 draws within 24 months); those placebo t-values entered the ranks and were never printed or read. Read the post-review clean run, `results/dfa-grid-1-clean.md` (offsets o <= n - 127).
+
 ## Part (a): month-to-month noise of the DFA-1 exponent (descriptive)
 
 Months: US 1991-01 .. 2024-09 (W60 gate rows), panel 1991-01 .. 2024-07 (each country's defined months). a = exponent, D = own-detrended dose (a minus its past 60-month mean). sd_d = SD of the month-to-month change. jitter = var(a_cur - a_grid) / var(a_cur).
