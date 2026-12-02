@@ -58,8 +58,9 @@ def load_us10() -> list[tuple[str, str, list[date], np.ndarray]]:
     import insure1 as i1
     import trend_1926 as t
     from macro import cache_root
+    from snaps import latest_dated
 
-    snap = sorted(p for p in (cache_root() / "french").iterdir() if p.is_dir())[-1]
+    snap = latest_dated(cache_root() / "french")
     ind = t.parse_industries(i1._lines(snap / "10_Industry_Portfolios_daily_CSV.zip"), LAST)
     days = sorted(ind)
     out = []

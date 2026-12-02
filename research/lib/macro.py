@@ -32,6 +32,8 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
+from snaps import latest_dated
+
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
 FAR = date(9999, 12, 31)
@@ -100,7 +102,7 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
     """An unrevised daily series: the value for day x is public on x (used from x + 1)."""
     if raw is None:
         folder = cache_root() / "fred" / "api" / "latest" / series
-        path = sorted(folder.glob("*.json"))[-1]
+        path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]
 

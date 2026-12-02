@@ -27,6 +27,8 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from snaps import latest_dated
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -38,10 +40,7 @@ def cache_root() -> Path:
 def snapshot(source: str, root: Path | None = None) -> Path:
     """The latest dated snapshot folder of one source."""
     base = (root or cache_root()) / "data-wide-1" / source
-    folders = sorted(p for p in base.iterdir() if p.is_dir())
-    if not folders:
-        raise FileNotFoundError(f"no snapshot of {source} under {base}")
-    return folders[-1]
+    return latest_dated(base)
 
 
 # ---------------------------------------------------------------- USGS earthquakes
