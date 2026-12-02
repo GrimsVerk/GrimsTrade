@@ -171,7 +171,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
@@ -193,7 +193,11 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
 7. New from lead 2's lanes:
-   (a) `patent-surge` (wide-27 O1, scored 6) is parked on data. 2026-11-26 (patent-1): FRED
+   (a) ~~`patent-surge` parked on data~~: gated as W50 in patent-gate-1 (PR #244, 2026-12-02)
+   under the lead's fixed-lag convention (count of year t usable from 1 July t+1;
+   `docs/DECISIONS.md`): **fails** (t +0.39, ranks 4/13 and 12/41), dead. The revision check
+   is still open: web.archive.org refused the lane's network (429), so the 2004/2008/2012
+   PTMT snapshots were not compared with FRED (`research/patent-gate-1.md`). History: `patent-surge` (wide-27 O1, scored 6) was parked on data. 2026-11-26 (patent-1): FRED
    and ALFRED do answer scripts with curl's default User-Agent (the browser-like UA was reset
    by the CDN), and `fredgraph.csv` gives release 486 per-country series
    (`PATENT4N<ISO2>UTILITY`, annual 1992-2020). But ALFRED's first vintage is 2021-03-19 for the

@@ -2,6 +2,19 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-02 (run lead's call, the owner may reverse; applied first by lane `patent-gate-1`,
+  W50 `patent-surge`): **a fixed, conservative release lag may stand in for missing as-known
+  vintages, for annual count series that are not revised in substance.** For FRED release 486
+  (US utility patents by country of first inventor, annual 1992-2020; ALFRED's first vintage is
+  2021-03-19 for the whole history, so no vintages exist): the count for year t is usable from
+  **1 July of year t+1** (wider than the ~3-month lag the first vintage suggests); a robustness
+  row uses 1 January t+2. Why: grants are public weekly in the Official Gazette and annual
+  counts are aggregates of dated grants, so the only risk is later reclassification, which a
+  lane must check against older published tables before its gate. patent-gate-1 could not:
+  no older USPTO table was reachable from this machine (`research/patent-gate-1.md`), so for
+  W50 the convention is an unverified assumption. Not a general licence: a series with substantive
+  revisions (macro aggregates, anything benchmarked) still needs vintages.
+
 - 2026-11-25 (lane `registry-moments-1`; before any freeze, the registry holds no line): two
   follow-ups to `registry-lrv-1`. (1) **A line is sized with an upper value of the measured
   lrv, not its estimate.** `measure_lrv` keeps the estimate (ratio / c) as `point` and sets

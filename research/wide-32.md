@@ -6,9 +6,9 @@ the gym, the daily runner or the live strategies. Train only: no bar, vintage or
 2025-10-31 is used (the shown latest-vintage cell uses the vintage of 2025-11-30, whose last
 month is 2025-09).
 
-**Count carried in** from `main` (6dd3940) = **114 / 29 / 45**. wide-31 (#245, W48-W49) and
-patent-gate-1 (#244, W50) were open when this lane started; the count paragraph in
-`gate-null.md` is re-based at merge if they land first.
+**Count carried in**: the lane started from `main` 6dd3940 (114 / 29 / 45, the base the card
+used); wide-31 (#245, W48-W49) and patent-gate-1 (#244, W50) landed during the lane, so the
+count was re-based on `main` 035a2e1 = **117 / 29 / 48** when `main` was merged in.
 
 Method as wide-21 .. wide-31 (wide-11 filters F1/F2, wide-10 points, keyless data, a duplicate
 check; `research/gate-null.md` gates with gate-null-2's "both families" rule adopted by the
@@ -132,10 +132,10 @@ One mechanism added and closed (W51 `card-credit`, fails). The four Part 2 candi
 parked (V1, V2) or filtered (V3, V4) and **not counted**; each has a `note` row in `tries.md`
 and a line in `ideas.md`.
 
-**Count:** carried in from `main` = 114 / 29 / 45; **after W51 = 115 mechanisms, 29 tested by a
-strategy, none passed, 46 gates, three kill-only passes (W32, W36, W45), each killed by its
-replication.** Family bar p < 0.10 / 115 = 0.00087. With wide-31 (W48, W49) and patent-gate-1
-(W50) merged first it would read 118 / 29 / 49 (re-based at merge). Published effects tested
+**Count:** carried in from `main` 035a2e1 = 117 / 29 / 48; **after W51 = 118 mechanisms, 29
+tested by a strategy, none passed, 49 gates, three kill-only passes (W32, W36, W45), each killed
+by its replication.** Family bar p < 0.10 / 118 = 0.00085 (the card, written on the 114 base,
+said 0.00087; the gate is kill-only either way). Published effects tested
 after publication: none new (Mian, Sufi and Verner's household-debt result is close but not the
 same dose).
 
@@ -146,12 +146,9 @@ local cache under `wide-32/` (about 1.6 MB); only statistics are committed.
 
 Rows logged in `tries.md`: 1 `screen` (W51), 10 `robustness` (shown cells), 4 `note` (V1-V4).
 
-**Engineering finding (not fixed here).** With a `local.toml` holding only `[cache] root` in
-the worktree root (needed by `grimstrade.cache.cache_root` for the research scripts), 23 runner
-tests (`test_run_daily`, `test_runner_faults`, `test_audit_data`, `test_golden_simulate`,
-`test_intraday_wiring`, `test_reconcile_daily`) fail with "yahoo: blocked; stooq: blocked":
-those tests read the repo's real `local.toml` instead of an isolated one. Without the file all
-pass. The lane removed its `local.toml` before the final checks.
+**Checks.** On the lane's base (6dd3940) the full suite had 23 failing runner tests ("yahoo:
+blocked; stooq: blocked"), with or without this lane's files; `main` fixed that in #247
+(eng-red-main, `tests/conftest.py`), and the suite passes after `main` was merged in (PR text).
 
 ## Next
 

@@ -513,6 +513,24 @@ Count after this run: 114 mechanisms, 29 tested by a strategy, 45 gates (W47), t
 | jackpot-speculation | Gambling economics (lottery jackpots vs lottery-type stocks) | filtered (reach 0 at index level; no keyless jackpot history) | - | wide-30 Q3 |
 | bankruptcy-filings | Bankruptcy law (business filing waves) | filtered (no script-readable monthly series) | - | wide-30 Q4 |
 | fund-flows | Asset management (equity fund flows) | filtered (ICI not keyless; flows chase returns) | - | wide-30 Q5 |
+
+## wide-31: operations management, population ecology, epidemiology, labour economics, transport, energy economics, labour-market flows
+
+Count after this run: 116 mechanisms, 29 tested by a strategy, 47 gates (W48, W49), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 116 = 0.00086. Write-up [wide-31.md](wide-31.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| inventory-build | Operations management (aggregate inventory growth as a low cost of capital; q-theory, Jones and Tuzel 2013) | dead (gate W48, wide-31) | [card](cards/wide-31.md) | US French Mkt-RF over months m+4..m+15 on yoy log growth of BEA real M&T inventories (FRED INVCMRMTSPL) minus its past 60-month mean, row m entering at the end of m+3, controls c12, c1, rv, 403 months 1991-2024: b +32.6% per unit (SD 0.030), t +0.58 against a predicted b < 0, -t ranks 26 and 29 of 41 (phase surrogates); post-publication 2010-2024 t -0.29. Do not redo. [result](results/inventory-build.md) |
+| bank-births | Population ecology (overshoot of the commercial-bank population: de novo charter waves) | dead (gate W49, wide-31) | [card](cards/wide-31b.md) | ln(1 + 12-month count of de novo commercial banks, FDIC institutions API) minus its past 60-month mean, row m entering at the end of m+4, months m+5..m+16, 402 months 1991-2024: b -2.04% per unit (SD 0.733), t -1.20, ranks 14 and 6 of 41 (IAAFT); without 2009-2013 t +0.84. Do not redo. [result](results/bank-births.md) |
+| wide-31-filtered-set | Epidemiology, labour economics, transport, energy economics, labour-market flows | filtered (wide-31) | - | S3 `flu-season` (duplicate of wide-23 C8), S4 `overtime-hours` (W36 channel, scored 4), S5 `vehicle-miles` (duplicate activity trace), S6 `energy-burden` (no signed channel, scored 4; 3 in tries.md was an addition slip), S7 `quits-confidence` (power: JOLTS from 2000). [write-up](wide-31.md) |
+
+## patent-gate-1: patent administration (wide-27's O1 gated under the lead's fixed-lag convention)
+
+Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; after wide-31's W48-W49, re-based at merge), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 117 = 0.00085. Write-up [patent-gate-1.md](patent-gate-1.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| patent-surge | Patent administration (US utility grants by country of first inventor) | dead (gate W50, patent-gate-1) | [card](cards/patent-gate-1.md) | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of FRED release 486 counts minus the year's cross-country mean (count usable from 1 July t+1: lead's fixed-lag convention), controls own excess 12/36 months, country dummies, 534 country-years 1993-2020: b +2.44% per unit (SD 0.076), t +0.39, ranks 4/13 shifted and 12/41 IAAFT; 1 January t+2 lag t -0.31; three-year growth t +0.54. Revision check not possible (no older table reachable). Do not redo. [result](results/patent-surge.md) |
 | card-credit | Household finance (revolving consumer credit growth as household risk appetite) | dead (gate W51, wide-32; reopened from wide-30 Q2 above) | [card](cards/wide-32.md) | US French Mkt-RF over months e+1..e+12 on 12-month REVOLSL growth minus its past 60-month mean, all from the ALFRED vintage known at the end of e (1996-12 on; lagged first vintage before), controls c12, c1, rv, 406 months 1991-2024: b -12.4% per unit, t -0.42, ranks 16 and 16 of 41; sign gone without 2008-07..2010-12. Do not redo. |
 | deficit-premium | International macroeconomics (current-account deficit as an external-financing premium, cross-country) | parked (data: FRED's OECD MEI current account series end 2013-14; OECD SDMX behind a Cloudflare challenge) | - | wide-32 V1, score 6 |
 | lending-standards | Bank credit supply (loan-officer surveys; Chava, Gallmeyer and Park 2015) | parked (ECB Data Portal disallows scripts and AI agents; US SLOOS alone is a slow quarterly US dose with no replication years) | - | wide-32 V2, score 5 |
