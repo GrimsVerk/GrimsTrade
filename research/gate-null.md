@@ -555,7 +555,7 @@ pp), DK t -1.37, rank 5 of 41 earlier-dose calendars and 5 of 41 IAAFT surrogate
 `hpnom` / `cpi`) not run. With W53's household dose in the same regression the house-price slope
 is unchanged (-0.060, t -1.34). The shifted null was narrow (SD 0.55) and leaned toward the
 predicted sign (median -0.74); the leaning shifts (k 24-41, 47-52) are weakly anti-correlated
-with the true dose (rho_k -0.06 to -0.14), so they are not echoes of it (corr(t_k, rho_k) +0.62,
-the opposite sign to an echo's), as gate-null-5 found for W53 and W54. A new mechanism: **120
+with the true dose (rho_k -0.06 to -0.14), so they are not echoes of it (an echo is at most about 0.2
+t-units with |rho_k| <= 0.19, and of the wrong sign; post hoc: corr(t_k, rho_k) +0.62), as gate-null-5 found for W53 and W54. A new mechanism: **120
 mechanisms, 29 tested by a strategy, none passed; 53 gates, four kill-only passes (W32, W36,
 W45, W53), each killed by its replication; family bar p < 0.10 / 120 = 0.00083.**
