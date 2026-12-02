@@ -101,17 +101,17 @@ Rows per shift fall from 494 (k 2) to 274 (k 13).
   was right on all four; the power guess was too pessimistic.
 
 Label: **kill-only** by `gate-null.md` step 7 (smallest p 1/41 = 0.024, above the family bar
-0.10 / 115 = 0.00087 and the register's 9.8e-5). R50 not run (no pass; and no pre-1992 table
+0.10 / 117 = 0.00085 and the register's 9.8e-5). R50 not run (no pass; and no pre-1992 table
 was reachable).
 
 ## Family count
 
-One mechanism added and closed by its gate (W50 `patent-surge`). **Count:** based on main's
-114 / 29 / 45 (after W47); **after W50 = 115 mechanisms, 29 tested by a strategy, none passed,
-46 gates, three kill-only passes (W32, W36, W45), each killed by its replication.** Family bar
-p < 0.10 / 115 = 0.00087. Gate id W50 was reserved by the run lead; W48-W49 belong to another
-lane; if that lane's gates land first, this count paragraph (here, in `gate-null.md` and in
-`ideas.md`) is re-based at merge.
+One mechanism added and closed by its gate (W50 `patent-surge`). **Count:** carried in from
+`main` after wide-31 (#245, W48 and W49) = 116 / 29 / 47; **after W50 = 117 mechanisms, 29
+tested by a strategy, none passed, 48 gates, three kill-only passes (W32, W36, W45), each
+killed by its replication.** Family bar p < 0.10 / 117 = 0.00085. Gate id W50 was reserved by
+the run lead (W48-W49 are wide-31's). The card was written on main's 114 / 29 / 45 (bar
+0.10 / 115); re-based here when #245 landed during the lane.
 
 **Data terms.** FRED release 486 (Federal Reserve Bank of St. Louis; source USPTO), 21 CSV
 files, 10 kB in total, cached under `patent-gate-1/fred/2026-12-02/`. Ken French Data Library

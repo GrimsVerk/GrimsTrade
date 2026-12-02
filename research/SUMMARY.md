@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-02)
 
 The live rule is `tsmom12`: hold an asset only while its price is above where it was a year ago,
 otherwise cash. "Sharpe" below means return per unit of risk (higher is better). Agents now merge
@@ -114,7 +114,7 @@ and run this repo; open pull requests are listed under "Still open".
   publication (median about 28% over six factors), and long-only funds built on them matched
   their index after fees (#91). Our own tests of published effects: 0 for 9 by night 5 (its
   last two: the aviation-disaster mood effect #176, market-volatility management of style
-  factors #179). Night 6 adds nine that did not hold up: the industrial-electricity premium
+  factors #179). Night 6 adds ten that did not hold up: the industrial-electricity premium
   (Da, Huang and Yun 2017; passed its gate, died in replication, #202), real-rate currency value
   (Asness, Moskowitz and Pedersen 2013; no better than the proxy, #197), the crypto-theft
   channel (Liu and Tsyvinski 2021, Corbet et al. 2020; no effect, #205), the consumption cycle
@@ -124,10 +124,11 @@ and run this repo; open pull requests are listed under "Still open".
   Leblang 2006; wrong sign, t -1.74, #221; the negative side, fixed in advance, also
   fails on unseen JST years 1921-1959, t -1.27, #229), drought under-reaction in food stocks (Hong, Li
   and Xu 2019, US industry form, t +0.07), the sport-elimination mood effect (Edmans, Garcia
-  and Norli 2007; t -0.95, far from the published fall, #223) and IPO-market heat (the IPO-volume
-  part of the Baker-Wurgler sentiment index; t -1.09 on 1991-2024, #235).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 4,571 tries logged
-  (445 new since night 5; the register reads every pushed branch, open ones included), worth
+  and Norli 2007; t -0.95, far from the published fall, #223), IPO-market heat (the IPO-volume
+  part of the Baker-Wurgler sentiment index; t -1.09 on 1991-2024, #235) and the payout-ratio
+  premium (Lamont 1998; t +0.80 on 1991-2023, #240).
+- **The bar for a new rule is measured, and rebuilds on any computer.** 4,584 tries logged
+  (458 new since night 5; the register reads every pushed branch, open ones included), worth
   between 11 and 510 independent shots depending on how they are counted; the bar uses the
   cautious 510. A new rule must beat `tsmom12` at z >= 4.70, which is
   +0.31 to +0.56 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
@@ -151,7 +152,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 113 mechanisms counted, 29 tested by a strategy, none passed; 44 gates, three
+- **Borrowed ideas: 114 mechanisms counted, 29 tested by a strategy, none passed; 45 gates, three
   kill-only passes, each killed by its own replication** (many gates can only kill an idea,
   never pass one, by design: few independent episodes; #124). The passes: W32
   `drought-inflation` (t -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the
@@ -160,22 +161,25 @@ and run this repo; open pull requests are listed under "Still open".
   `arms-fear` (US gun-check growth, t +3.50, rank 2 of 41 among both earlier-dose calendars and
   IAAFT surrogates, 2008-2023, leaning on few episodes; R45 on 2000-2008 t +0.54, rank 13;
   #230). All three are persistent monthly doses. W32 ranks 1 in every placebo family; W36 would
-  have failed a phase-surrogate family (rank 3). Three passes in the 40 first gates before W46. #207 puts a null gate's
-  false-pass rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance
-  passes are expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass
-  rate, 0.36-0.39 by the gates' own rank rules), and replication caught all three. All three
-  are slow monthly US doses, the design #207 found liberal (post hoc, #234). Night 6 added W36 with R36 (#202), W37 `hack-drift` (#205), W38
-  `consumption-cycle` and W39 `bank-capital-premium` (#210), W40 `quake-drift` (#215), W41
-  `cabinet-collapse` (#221), W43 `drought-food-margin` and the first gate of wide-8's W18
-  `elimination-mood` (#223), W44 `revision-noise` (#226), W41n (W41's negative side, #229),
-  W45 with R45 (#230) and W46 `ipo-heat` (#235); all but W36 and W45 failed at the gate. W42 is unused. Every gate is
-  listed in [`gate-null.md`](gate-null.md). A
-  mechanism enters the count once it gets a gate or a strategy test; descriptive re-scores and
-  listed-only ideas do not (#191), and #197 counts as part of the century style book's
-  mechanism. Family bar for the next strategy test: p < 0.10 / 113 = 0.00088 (these counts
-  checked against `gate-null.md` on main, after W46). New candidates must pass two filters
-  first: not announced, not driven by price (#109). Two literature surveys listed 11 more each
-  (#177, #201); survey-8's only two testable ones became W38 and W39.
+  have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not adopted)
+  would have blocked W36 only (phase family by judgement; IAAFT not drawn), W32 and W45 pass it
+  (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's false-pass
+  rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance passes are
+  expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass rate,
+  0.36-0.39 by the gates' own rank rules), and replication caught all three. All three are slow
+  monthly US doses, the design #207 found liberal (post hoc, #234). Night 6 added W36 with R36
+  (#202), W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium`
+  (#210), W40 `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin`
+  and the first gate of wide-8's W18 `elimination-mood` (#223), W44 `revision-noise` (#226),
+  W41n (W41's negative side, #229), W45 with R45 (#230), W46 `ipo-heat` (#235) and W47
+  `payout-ratio` (#240); all but W36 and W45 failed at the gate. W42 is unused. Every gate is
+  listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it gets a gate
+  or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and #197
+  counts as part of the century style book's mechanism. Family bar for the next strategy test:
+  p < 0.10 / 114 = 0.00088 (these counts checked against `gate-null.md` on main, after W47).
+  New candidates must pass two filters first: not announced, not driven by price (#109). Two
+  literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones became
+  W38 and W39.
 
 ## Tonight's verdicts (night 6)
 
@@ -284,6 +288,16 @@ and run this repo; open pull requests are listed under "Still open".
 - wide-29 (#235): six mechanisms scored before any price. **W46 `ipo-heat` fails** (IPO-market
   heat and the US market over the next twelve months, 1991-2024: b -3.45%, t -1.09, rank 10 of
   41 earlier-dose calendars and 14 of 41 phase surrogates; R46 not run). Counts 113/29/44.
+- gate-null-3 (#239, descriptive): **#207's proposed surrogate rule, not adopted, would have
+  blocked 1 of the 3 replication-killed passes** (W36: dose autocorrelation 0.878, phase
+  surrogate rank 3 of 41, one draw of 40, seed 22; IAAFT not drawn). W32 (rank 1) and W45
+  (rank 2) pass it and died only in replication, so replication stays the deciding step. It
+  changes no failed gate. Three cases; no adoption decision.
+- wide-30 (#240): five mechanisms scored before any price. **W47 `payout-ratio` fails**
+  (Shiller dividends over earnings and the US market over twelve months, 1991-2023: b +2.44%
+  per unit, t +0.80, rank 18 of 41 earlier-dose calendars and 20 of 41 IAAFT surrogates; R47
+  not run). What sign there is comes from 2008-09 (without it t -0.62). `card-credit` is parked:
+  the script did not reach FRED. Counts 114/29/45.
 - Data fix (eng-nits-1, #218): `infer_pos` dated a flip on a flat day one session late (78 of
   8,427 flips), and rounding-sized insurance values counted as wins or losses; ties now count
   as ties. Counts regenerated (US market 20 of 20 not tied, 13 developed 17 of 17); no verdict
@@ -299,9 +313,10 @@ and run this repo; open pull requests are listed under "Still open".
   `lrv` at freeze, sizes lines with an upper value of it (expected power 0.80 in all ten weekly
   cells), and measures skew and kurtosis for Sharpe lines (#200, #208); dependence slower than
   a year still needs a larger `lrv` set by hand. mypy is clean on main again (#228, test
-  annotations only). Nothing live changes.
+  annotations only), and in CI scope again after #238 (annotation fixes in two `research/lib`
+  modules, import ignores in three tests). Nothing live changes.
 - `BAR.md` regenerated by this update in the order `research/register/README.md` states:
-  4,571 tries, N 1,125, N_eff 510, z 4.70 (rows through 2026-11-26 08:17 UTC).
+  4,584 tries, N 1,125, N_eff 510, z 4.70 (rows through 2026-11-26 08:38 UTC; summary-13).
 
 Night 5's verdicts, in short (records and this file's git history have the detail): the century
 long-short style book fails net of costs (#170, z 2.75); managing it by market volatility is
@@ -319,9 +334,11 @@ live code versions (#166).
 
 ## Still open or running
 
-- Daily run: the 2026-11-25 run passed (its snapshot matches the gym on `main` for all 12
-  books). The next one is the first with #196 and #199 (fetch caps, source fallback).
-- Open research PRs: none at the time of writing (#235 merged: W46 `ipo-heat` dead).
+- Daily run: the scheduled daily runs passed through 2026-12-01 (GitHub Actions).
+- Open at the time of writing (2026-12-02 UTC): #242 rail-1, #244 patent-gate-1 (W50
+  `patent-surge`), #245 wide-31 (W48-W49), and an engineering lane fixing main's CI (red since
+  2026-11-26: 23 runner/daily tests fail; the scheduled daily runs passed through 2026-12-01).
+  The last research merge was #240.
 - Leads still open: the halving window's one forward score (#137). `e4` is closed as a lead
   (#198); `coin-drift-run` is dead (#157, #190).
 - Live: 12 books trade fake money daily, `own_vol_70` included (#135). The record is days old:
@@ -353,7 +370,9 @@ None of the rows is a proven edge.
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
   `gate-null-2.md`, `data-wide-2.md`, `rl-7.md`, `insure-1709-1.md`, `jst-gates-1.md`,
   `asset-ledger-1.md`, `wide-24.md`, `survey-9.md`, `insure-bonds-1.md`, `stale-checks-1.md`,
-  `fx-peg-1.md`, `insure-jstbonds-1.md`, `wide-25.md`, `wide-26.md`, `wide-27.md`;
+  `fx-peg-1.md`, `insure-jstbonds-1.md`, `wide-25.md`, `wide-26.md`, `wide-27.md`,
+  `w41-neg-1.md`, `wide-28.md`, `ownvol-indep-1.md`, `patent-1.md`, `gate-family-1.md`,
+  `wide-29.md`, `gate-null-3.md`, `wide-30.md`;
   engineering in `docs/DECISIONS.md` and `docs/forward-registry.md`.
 - Night 5: `research/xs-century-1.md`, `vm-style-1.md`, `vix-call-1.md`, `hedge-books-1.md`,
   `e4-anatomy-1.md`, `reentry-reconcile-1.md`, `ownvol-anatomy-1.md`, `rev-costloss-1.md`,
