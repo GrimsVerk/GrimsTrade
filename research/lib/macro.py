@@ -27,10 +27,14 @@ import bisect
 import json
 import math
 import os
+import sys
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snaps import latest_dated  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
@@ -100,7 +104,7 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
     """An unrevised daily series: the value for day x is public on x (used from x + 1)."""
     if raw is None:
         folder = cache_root() / "fred" / "api" / "latest" / series
-        path = sorted(folder.glob("*.json"))[-1]
+        path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]
 
