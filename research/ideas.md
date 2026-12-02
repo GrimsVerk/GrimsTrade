@@ -513,3 +513,13 @@ Count after this run: 114 mechanisms, 29 tested by a strategy, 45 gates (W47), t
 | jackpot-speculation | Gambling economics (lottery jackpots vs lottery-type stocks) | filtered (reach 0 at index level; no keyless jackpot history) | - | wide-30 Q3 |
 | bankruptcy-filings | Bankruptcy law (business filing waves) | filtered (no script-readable monthly series) | - | wide-30 Q4 |
 | fund-flows | Asset management (equity fund flows) | filtered (ICI not keyless; flows chase returns) | - | wide-30 Q5 |
+
+## wide-31: operations management, population ecology, epidemiology, labour economics, transport, energy economics, labour-market flows
+
+Count after this run: 116 mechanisms, 29 tested by a strategy, 47 gates (W48, W49), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 116 = 0.00086. Write-up [wide-31.md](wide-31.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| inventory-build | Operations management (aggregate inventory growth as a low cost of capital; q-theory, Jones and Tuzel 2013) | dead (gate W48, wide-31) | [card](cards/wide-31.md) | US French Mkt-RF over months m+4..m+15 on yoy log growth of BEA real M&T inventories (FRED INVCMRMTSPL) minus its past 60-month mean, row m entering at the end of m+3, controls c12, c1, rv, 403 months 1991-2024: b +32.6% per unit (SD 0.030), t +0.58 against a predicted b < 0, -t ranks 26 and 29 of 41 (phase surrogates); post-publication 2010-2024 t -0.29. Do not redo. [result](results/inventory-build.md) |
+| bank-births | Population ecology (overshoot of the commercial-bank population: de novo charter waves) | dead (gate W49, wide-31) | [card](cards/wide-31b.md) | ln(1 + 12-month count of de novo commercial banks, FDIC institutions API) minus its past 60-month mean, row m entering at the end of m+4, months m+5..m+16, 402 months 1991-2024: b -2.04% per unit (SD 0.733), t -1.20, ranks 14 and 6 of 41 (IAAFT); without 2009-2013 t +0.84. Do not redo. [result](results/bank-births.md) |
+| wide-31-filtered-set | Epidemiology, labour economics, transport, energy economics, labour-market flows | filtered (wide-31) | - | S3 `flu-season` (duplicate of wide-23 C8), S4 `overtime-hours` (W36 channel, scored 4), S5 `vehicle-miles` (duplicate activity trace), S6 `energy-burden` (no signed channel, scored 3), S7 `quits-confidence` (power: JOLTS from 2000). [write-up](wide-31.md) |

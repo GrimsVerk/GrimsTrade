@@ -72,3 +72,127 @@ on the day, quarterly FDIC counts within about four months, entry at the end of 
 S1 as W48 `inventory-build`** ([card](cards/wide-31.md), replication R48) **and S2 as W49
 `bank-births`** ([card](cards/wide-31b.md), replication R49). Both cards were pushed before
 any number.
+
+## Step 3. W48 `inventory-build` gate
+
+Rule, data, both placebo families, gate, R48, shown cells, power and guess:
+[`cards/wide-31.md`](cards/wide-31.md), pushed before any number (d11c0b0, 11:59:24 UTC; card
+header time then corrected to the commit clock, no rule text changed). Code:
+`research/lib/wide31.py w48` (pure functions tested offline in `tests/test_wide31.py`; it reuses
+wide-28's row builder by re-indexing the dose to m' = m + 2, so every window matches the card).
+Results: `research/results/inventory-build.md`.
+
+### Dry run (counts only, 2026-12-02 12:01 UTC)
+
+Inventories 1967-01 .. 2025-10 (706 months, after the train cut); dose defined 1973-01 ..
+2025-10, no gaps. **Gate rows 403 (1991-01 .. 2024-07)**, every shift defined. **Lag-1 acf
+0.983**: the surrogate family gates. |end - start| **0.94 SD**: **phase** surrogates, as the
+card says.
+
+### What came out (one real run, 2026-12-02 12:01 UTC)
+
+**W48 fails on the sign (t +0.58; -t ranks 26 and 29 of 41). Dead.** After fast inventory
+growth the US market earned slightly *more*, not less: b +32.6% over twelve months per unit of
+the dose (+0.98% per SD, SD 0.030), t +0.58, 403 months 1991-2024. R48 not run.
+
+| Cell (US Mkt-RF, % over months m+4 .. m+15, per unit of H; controls c12, c1, rv; NW 12, unless named) | b | t | Rows |
+|---|---:|---:|---:|
+| **Gate** | **+32.551** | **+0.58** | **403** |
+| Horizon 3 months (NW 3) | +9.923 | +0.53 | 403 |
+| Horizon 6 months (NW 6) | +19.060 | +0.57 | 403 |
+| No controls | +28.435 | +0.46 | 403 |
+| Without rv | +27.957 | +0.48 | 403 |
+| Quarterly-growth dose, detrended | +86.674 | +0.47 | 403 |
+| Rows 1991-01 .. 2007-12 | +74.127 | +0.87 | 204 |
+| Rows 2008-01 .. 2024-07 | -12.401 | -0.31 | 199 |
+| Rows 2010-01 .. 2024-07 (post-publication) | -19.899 | -0.29 | 175 |
+| Without rows 2008-01 .. 2009-12 | +84.498 | +1.45 | 379 |
+
+- **No cell is near the predicted side.** The post-publication rows lean the predicted way
+  (t -0.29), far from any signal; the first half and the cell without the 2008-09 build-up
+  lean the other way.
+- **The nulls.** Earlier-dose calendars: SD 1.13, 12% past |t| 2, 5/50/95% -2.21 / +0.06 /
+  +0.99, a wave across k (k 29-37 near -2.2; post hoc, about one inventory cycle). Phase surrogates:
+  SD 1.29, 20% past 2, 5/50/95% -2.20 / -0.05 / +2.03. The true t sits in the middle.
+- **Dating.** Latest vintage of a revised series (chained dollars re-based); not material to a
+  wrong-sign fail.
+- My guess (b negative, t -2.0 .. +0.5, middle ranks; pass 5%): the sign was wrong, t just
+  outside the range.
+
+Label: **fail** (gate-null: b > 0 against a predicted b < 0).
+
+## Step 4. W49 `bank-births` gate
+
+Card [`cards/wide-31b.md`](cards/wide-31b.md), pushed with W48's (d11c0b0). Code:
+`research/lib/wide31.py w49` (dose re-indexed to m' = m + 3, as wide-30). Results:
+`research/results/bank-births.md`.
+
+### Dry run (counts only, 2026-12-02 12:01 UTC)
+
+FDIC file 13,431 institutions established 1940-2025; de novo commercial-bank births
+1940-01 .. 2025-10: **10,281** (11,516 with savings institutions). Dose defined 1945-12 ..
+2025-10, no gaps. **Gate rows 402 (1991-01 .. 2024-06)**, every shift defined. **Lag-1 acf
+0.991**: the surrogate family gates. |end - start| **1.63 SD** (births ran far higher in
+the 1940s than in the 2020s): **IAAFT** surrogates, as the card says.
+
+### What came out (one real run, 2026-12-02 12:01 UTC)
+
+**W49 fails (t -1.20; -t ranks 14 and 6 of 41). Dead.** After a wave of new banks the US
+market earned a little less, not clearly: b -2.04% over twelve months per unit of the dose
+(-1.50% per SD, SD 0.733), t -1.20, 402 months 1991-2024. R49 not run.
+
+| Cell (US Mkt-RF, % over months m+5 .. m+16, per unit of H; controls c12, c1, rv; NW 12, unless named) | b | t | Rows |
+|---|---:|---:|---:|
+| **Gate** | **-2.044** | **-1.20** | **402** |
+| Horizon 3 months (NW 3) | -0.574 | -1.20 | 402 |
+| Horizon 6 months (NW 6) | -1.028 | -1.21 | 402 |
+| No controls | -1.982 | -1.06 | 402 |
+| Without rv | -1.959 | -1.06 | 402 |
+| All classes (savings institutions included) | -2.639 | -1.58 | 402 |
+| Rows 1991-01 .. 2007-12 | -0.326 | -0.06 | 204 |
+| Rows 2008-01 .. 2024-06 | -1.357 | -0.76 | 198 |
+| Without rows 2009-01 .. 2013-12 | +2.088 | +0.84 | 342 |
+
+- **What sign there is comes from one stretch**, as the card feared: dropping 2009-2013 (births
+  collapsing to almost none while the market rallied) turns b positive (t +0.84). 1991-2007,
+  with the late-1990s and 2005-07 entry waves, gives t -0.06.
+- **The nulls.** Earlier-dose calendars: SD 0.69, none past |t| 2, but **off-centre** (median
+  -0.80, 5/95% -1.92 / +0.10; k 35-43 near -1.9): any slow dose that was low in 2010-2020 lines
+  up with the rally. IAAFT surrogates: SD 1.31, 10% past 2, 5/50/95% -2.29 / +0.37 / +1.91.
+  The true t sits inside both.
+- **Dating.** Today's FDIC file; BKCLASS is the latest class. Not material to a fail.
+- My guess (b negative, t -2.5 .. 0, middle-to-high ranks; pass 7%) matched.
+
+Label: **fail** (gate-null: b < 0 holds, t > -2, ranks 14 and 6).
+
+## Family count and status
+
+Two mechanisms added and closed (W48 `inventory-build`, wrong sign; W49 `bank-births`, fails).
+The five others are filtered and **not counted**; each has a `note` row in `tries.md` and a
+line in `ideas.md`.
+
+**Count:** carried in from `main` = 114 / 29 / 45; **after W48 and W49 = 116 mechanisms, 29
+tested by a strategy, none passed, 47 gates, three kill-only passes (W32, W36, W45), each
+killed by its replication.** Gate ids W48, W49 (R48, R49 not run). Family bar p < 0.10 / 116
+= 0.00086. If another lane's gate (W50) lands on `main` first, the count paragraph in
+`gate-null.md` is re-based at merge. Published effects tested after publication: one more
+(Jones and Tuzel's aggregate inventory growth; wrong sign on 1991-2024, t -0.29 on 2010-2024).
+
+**Data terms.** FRED `INVCMRMTSPL` (BEA data, public domain; `fredgraph.csv`, 16 KB,
+2026-12-02); FDIC BankFind institutions API (US government data, keyless, 1.9 MB,
+2026-12-02); Ken French Data Library factors (cached 2026-11-12). Raw files are in the local
+cache under `wide-31/` (about 2 MB); only statistics are committed.
+
+Rows logged in `tries.md`: 2 `screen` (W48, W49), 17 `robustness` (shown cells), 5 `note`
+(one per candidate scored but not gated).
+
+## Next
+
+1. **Do not redo W48 or W49** with other windows, doses or horizons: W48 has the wrong sign;
+   W49's sign is the 2009-2013 de novo drought alone.
+2. **FRED answers scripts again** (`fredgraph.csv`, curl's default User-Agent, 2026-12-02):
+   wide-30 Q2 `card-credit` and wide-29 Q3 `margin-leverage` (FRED has no FINRA series; still
+   blocked) were parked for data; `card-credit` can be reopened by a lane, with ALFRED
+   vintages for the revisions.
+3. The shifted null for W49 is off-centre (median -0.80): slow US doses that fell after 2008
+   all line up with the 2009-2020 rally; a gate on any such dose should expect this.
