@@ -37,8 +37,11 @@ mechanism (a consumption-based premium), so counted under W38.
   BE, CH, DK, ES, IE, IT, NL, NZ as `smoothed` in hp1102 (lag-1 acf of quarterly changes +0.36
   to +0.55: annual national accounts interpolated to quarters `[memory]`); in hp2502 CH, ES, IE,
   JP, NZ smoothed and AU, BE, DK mild. Treatment on the card: IAAFT surrogates (AR-preserving)
-  gate as always, and a **smoothing-safe dose D_s** (the eight flagged markets lagged one more
-  year on the fallback rows) had to pass too (condition 4).
+  gate as always, and a dose with **one more year of lag, D_s** (the eight flagged markets at
+  L = d - 7 instead of d - 3 on the fallback rows; the card called it "smoothing-safe") had to
+  pass too (condition 4). It meets the card's purpose only in part: L = d - 7 guarantees that
+  quarter L's own annual total was public, but a two-sided interpolator also uses the next
+  year's total for L in Q1-Q3, which may not have been.
 - JST R6 has no disposable income; R59 was fixed on JST real wage growth (`wage` / `cpi`).
 
 Card [`cards/wide-34.md`](cards/wide-34.md), pushed before any value or return was read
@@ -60,7 +63,7 @@ earlier-dose calendars and 14 of 41 IAAFT surrogates; D_s t -0.38. Dead; R59 not
 | Cell (% over twelve months per pp of D) | b | t | Rows |
 |---|---:|---:|---:|
 | **Gate** | **-0.056** | **-0.23** | **3,030** |
-| Smoothing-safe D_s (condition 4; ranks 17/41, 14/41) | -0.098 | -0.38 | 3,062 |
+| One more year of lag, D_s (condition 4; ranks 17/41, 14/41) | -0.098 | -0.38 | 3,062 |
 | Raw-only markets (10) | -0.129 | -0.45 | 1,751 |
 | As-known rows only (d 2013Q4-2024Q3) | -0.287 | -0.99 | 792 |
 | Latest release dated by the cut (hp2502), L = d - 2 | -0.208 | -0.82 | 3,139 |
@@ -77,7 +80,8 @@ earlier-dose calendars and 14 of 41 IAAFT surrogates; D_s t -0.38. Dead; R59 not
 | Fama-MacBeth (181 quarters, NW 4) | -0.103 | -0.37 | - |
 
 D_s has 32 more rows than the gate: the extra year of lag lets the flagged markets' fallback
-reach into the 2012Q2-2013Q3 gap.
+reach into the 2012Q2-2013Q3 gap (d 2012Q2-2013Q1, 4 quarters x 8 markets). In those quarters
+D_s is demeaned across only the 8 flagged markets, since the other 10 have no dose there.
 
 - **Nothing anywhere.** Every cell has |t| < 1.2; the sign flips with the window (two-year
   growth), the half and the currency. One-year income growth across these markets carries no
@@ -149,6 +153,6 @@ seeing the position signs: not tried. **W60 is unused.**
 2. WIDER: the **positive shifted lean at k 24-27 quarters** here and W57's positive sign are both
    post hoc; not a card.
 3. DEEPER, method: W59's earlier-dose null has its extreme shifts on the positive side (k
-   24-27, t past +2, rho_k ~ 0), while W53-W56 had theirs on the negative side at k 32-41; a lane
+   24-27, t past +2, rho_k ~ 0), while W53-W56 had theirs on the negative side at k 24-41 (W53 k 27-33, W54 k 24-37, W55 k 24-41, W56 k 32-41); a lane
    could check whether the panel's relative returns have a cycle of about six to
    ten years (queue 14(b)) by regressing the outcome on its own 6- and 8-10-year lags.
