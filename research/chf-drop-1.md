@@ -1,4 +1,4 @@
-# chf-drop-1: no single country carries the inflation family's lean; not Switzerland (descriptive, no gate)
+# chf-drop-1: the inflation family's lean is not Switzerland's (W63: Japan carries it; W66: no single country) (descriptive, no gate)
 
 Lane `chf-drop-1` (DEEPER), 2026-12-02 (UTC, from about 22:29). Follow-up 1 of w66-capital-1
 (#296, open), which put 43% of W66's capital slope b_K on Switzerland. Question: how much of the
@@ -55,7 +55,13 @@ output (S P(|t| >= 2) 7-13% for W63, 6-10% for W66).
 | SE | -0.68 | 2% (-0.03) | -1.37 | 28% (-1.78) |
 
 Contributions sum to b_y exactly (checked in the output). Without rows 2020-01..2023-12: W63
-seven countries t +0.40, without CH as well +0.31; W66 seven -0.48, without CH as well **-0.92**.
+seven countries t +0.40, without CH as well (six-country rebuild) +0.31; W66 seven -0.48,
+without CH as well (six-country rebuild) **-0.92**.
+
+The rows-only t's reproduce panel-tdrop-1's (#293) 1-drops (W63 JP -0.27, CA -1.20; W66 DE
+-1.04, CA -2.23). #293's FWL split residualises y as well (W66: DE 38%, CH 36%, SE 22%; W63: JP
+66%, DE 47%, CA -68%); both splits are exact, the country shares depend on the convention, and
+this lane follows #296's (w on raw y).
 
 ## Reading (card's rule, literal)
 
@@ -69,8 +75,8 @@ seven countries t +0.40, without CH as well +0.31; W66 seven -0.48, without CH a
 
 So, to the brief's question: **little of it.** Without Switzerland W66's t goes from -1.59 to
 -1.43 (b -6.24 to -5.54, about a tenth) and its S percentile from 7.0 to 11.9; W63's lean does
-not depend on CH at all (and leans on Japan, as infl-memory-xc-1's drop-Japan-1990-98 diagnostic
-already hinted). The lean is spread: in W66 DE, SE and CH each carry a quarter to two fifths of
+not depend on CH at all (and leans on Japan; infl-memory-xc-1's drop of Japan 1990-98 moved t
+only to -0.64, so Japan's piece is later). The lean is spread: in W66 DE, SE and CH each carry a quarter to two fifths of
 b_y by the FWL accounting, and Canada offsets a fifth; no single six-country panel brings t near
 zero, and every six-country t sits in the 2nd-20th percentile of its own S null, as the full
 panel does (7.0).
@@ -90,7 +96,10 @@ policy rates". The review of #296 found that Switzerland is on the **low-dose** 
 2020-2025 in W66 (mean FWL weight slightly negative): its relative short rate rose less than the
 others' and its bonds gained relatively, and its 2023 contribution is mostly the spread part.
 So CH is better described as the low-dose market that contributes most to the pooled slope, not
-as a rate rise that drives the lean. The card is left as pushed (no rule text depends on it);
+as a rate rise that drives the lean (over the whole sample CH's b_K piece is still mostly the
+rate part, Kr -2.35 of -2.59; it is negative because CH's rate rose less while its dose was below
+the others'). What was wrong is the "exit from negative rates drives it" story, not the
+rate-part paraphrase. The card is left as pushed (no rule text depends on it);
 this lane's tables do not use the rate/spread split and are unaffected.
 
 ## Guess against result
@@ -121,8 +130,9 @@ carries" 20% (no); family "Switzerland's" 10% (no); W66 S percentile without CH 
 No gate: **126 mechanisms, 29 tested by a strategy, none passed; gates unchanged.** One
 `tries.md` note row.
 
-Do not redo: leave-one-country-out (six-country panels, rows-only drops, FWL country shares of
-b_y) of W63 or W66 with shifted, IAAFT and shared-phase nulls; W66 or W63 without Switzerland.
+Do not redo: leave-one-country-out of W63 or W66 as six-country panels with shifted, IAAFT and
+shared-phase nulls; W66 or W63 without Switzerland. Rows-only drops and FWL country shares of
+the true t are #293 panel-tdrop-1's (credited; reproduced here).
 
 ## Data size
 
@@ -131,7 +141,7 @@ Runtime 40 seconds (16 panels x 1,081 fits).
 
 ## Follow-up ideas (not run)
 
-- **DEEPER**: W63's lean is Japan's (drop JP: t -0.70 to -0.15). infl-memory-xc-1's drop of
+- **DEEPER**: Japan carries W63's lean (card's rule; drop JP: t -0.70 to -0.15). infl-memory-xc-1's drop of
   Japan's 1990-1998 outcome years moved t only to -0.64, so Japan's piece is later: an exact FWL
   attribution of Japan's W63 contribution by calendar year of return (as #296 did for W66's
   b_K), to see whether it is Japan's 2013-2016 QQE/negative-rate years or its 2022-2024 YCC exit.
