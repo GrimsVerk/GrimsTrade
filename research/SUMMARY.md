@@ -125,7 +125,11 @@ and run this repo; open pull requests are listed under "Still open".
   expanding k, which favours the twin), size with one k solved over the whole window
   (in-sample: fair between books of the same rule, not tradable); on the six that choice alone is worth +0.035 Sharpe to a slow own-vol
   twin (post hoc, #263), so the old "+0.05 for daily own-vol" side note was not about the
-  reset frequency. How much it moves the differences is kfair-1's question (#267, open).
+  reset frequency. kfair-1 (#267) measured it: the one-k rule flatters a book's own Sharpe by +0.03 to +0.06 on
+  the six, +0.015 pooled and about 0 on the US 1930-1993; it moves a difference by at most
+  0.026 when both books use it and by 0.035-0.047 (toward the twin) when only the twin does. No
+  Sharpe condition flips; #266's fast cap would have 9 of 23 markets ahead instead of 8
+  (description only).
 - **A broader `tsmom12` book is worse mainly because the added markets trend poorly here**
   (#143, #180, descriptive). The 29 added ETFs score 0.29 as a trend book against the six's
   1.19; at their correlation with the six (0.38) they would need about 0.45 to help, so the best
@@ -285,6 +289,14 @@ and run this repo; open pull requests are listed under "Still open".
   needed). Re-share: d -0.013 (SE 0.018), ahead in 10, but crash loss 0.77 of the twin's (0.75
   needed). The calm-day drag (2.2 and 1.8 points a year) decides. The US 1994+ sighting does
   not carry to the 10 US industries 1928-2025 (fast cap -0.034, ahead in 4 of 10).
+- kfair-1 (#267, methods check): **the in-sample constant k ("rule C") flatters own-vol books
+  a little and changes no Sharpe verdict.** Re-scored with an expanding k re-solved monthly from
+  past sigmas ("rule X"): own Sharpe +0.03 to +0.06 higher under C on the six (about 2 SE),
+  +0.015 pooled, about 0 on US 1930-1993; differences move at most 0.026 when both books use C
+  and 0.035-0.047 when only the twin does (fastcap-1, conformal-1: in the twin's favour). One
+  count flips: #266's `fc-ewma10` has 9 of 23 markets ahead under X (K4 would pass, description
+  only; pooled D -0.029 both ways). A convention is proposed, not adopted (open decision 2 in
+  `next-steps.md`).
 - Engineering (eng-latest-1, #264): research cache loaders now pick only dated snapshot folders
   (`research/lib/snaps.py`; invest-1's picker had been able to take a named folder without
   ^GSPC; invest-1, invest-rescore-1 and ecy-parts-1 rerun identical); the `eu2.fixed_fees`
@@ -510,12 +522,11 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-12.5 h late): the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed;
   none had started by 17:05 UTC on 2026-12-02 (the 2026-12-01 slot about 19 h late; still none
-  at 17:24 UTC).
-- Open at the time of writing (2026-12-02 17:25 UTC): #267 kfair-1 (methods check: how much
-  the in-sample constant k flatters own-vol books and the Sharpe differences of #251, #253,
-  #256, #263 and #266, re-scored with a tradable expanding k) and #269 calm-drag-2 (fast-vol
-  spikes outside crashes, trend state, a trend-gated fast cap). Merged while this summary was
-  in review: #268 wide-33 (W57 and W58 fail on the sign; see the afternoon verdicts). main's
+  at 17:30 UTC).
+- Open at the time of writing (2026-12-02 17:30 UTC): #269 calm-drag-2 (fast-vol spikes
+  outside crashes, trend state, a trend-gated fast cap). Merged while this summary was in
+  review: #268 wide-33 (W57 and W58 fail on the sign) and #267 kfair-1 (the k-rule check); see
+  the afternoon verdicts. main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -550,7 +561,7 @@ None of the rows is a proven edge.
   `hh-credit-1.md`, `gate-null-4.md`, `smooth-screen-1.md` (table in
   `results/smooth-screen-1.md`), `rail-1.md`, `corp-credit-1.md`, `gate-null-5.md`,
   `house-price-1.md`, `panel-episodes-1.md`, `vol-reset-1.md`, `house-value-1.md`,
-  `fastcap-stocks-1.md`, `wide-33.md`; every gate in `gate-null.md`; engineering in PRs #247, #252, #257,
+  `fastcap-stocks-1.md`, `wide-33.md`, `kfair-1.md`; every gate in `gate-null.md`; engineering in PRs #247, #252, #257,
   #264.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
