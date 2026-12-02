@@ -90,3 +90,45 @@ def test_draws_counts(rl: Any) -> None:
     C = rl.draws_counts(30, 5, 12, 0)
     assert C.shape == (5, 30)
     assert (C.sum(axis=1) == 30).all()
+
+
+@pytest.fixture(scope="module")
+def rb(rl: Any) -> Any:
+    spec = importlib.util.spec_from_file_location("reentrylean1_b", LIB / "reentrylean1_b.py")
+    assert spec and spec.loader
+    mod: ModuleType = importlib.util.module_from_spec(spec)
+    sys.modules["reentrylean1_b"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _sleeve(rb: Any, n: int = 60) -> Any:
+    np = pytest.importorskip("numpy")
+    o = np.array([date(1900 + i // 12, i % 12 + 1, 1).toordinal() for i in range(n)])
+    sig = np.where(np.arange(n) >= 3, 0.10 + 0.05 * (np.arange(n) % 3), np.nan)
+    reset = np.ones(n, dtype=bool)
+    reset[0] = False
+    win = np.zeros(n, dtype=bool)
+    win[30:36] = True
+    x = np.full(n, 0.01)
+    return rb.Sleeve("t", "P4", "m", o, x, np.ones(n), reset, sig, win, 0.0, 1)
+
+
+def test_rule_x_uses_only_earlier_sigmas_after_a_year(rb: Any) -> None:
+    np = pytest.importorskip("numpy")
+    s = _sleeve(rb)
+    k = rb.k_rule_x(s.o, s.reset, s.sigma, 0.66)
+    first = 3  # first finite sigma
+    assert np.isnan(k[: first + 12]).all()  # a year of warm-up (365 days after month 3)
+    i = first + 13
+    assert k[i] == pytest.approx(rb.rl_solve(list(s.sigma[first:i]), 0.66))
+
+
+def test_lean_book_full_share_in_phase_only(rb: Any) -> None:
+    s = _sleeve(rb)
+    k = rb.k_rule_x(s.o, s.reset, s.sigma, 0.66)
+    _, sh_t = rb.book(s, k, False)
+    _, sh_l = rb.book(s, k, True)
+    assert (sh_l[30:36] == 1.0).all()
+    assert sh_l[:30].tolist() == sh_t[:30].tolist()
+    assert sh_l[36:].tolist() == sh_t[36:].tolist()
