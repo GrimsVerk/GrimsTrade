@@ -509,9 +509,23 @@ w66-capital-1 (W66's capital part by episode and source).
    JPN + NZL together; W41n FRA is in 3 of 4 pairs (SWE has the larger FWL share, 34% vs 29%);
    weak t's (|t| < 1) are halved by single drops (5 of 6). The true slopes rest much less than
    the placebo bands on the bands' carriers (except W54's Ireland). W66 (merged later) was run
-   post hoc: Germany is in all 3 halving pairs. No null for the halving shares. Open: (j1)
-   DEEPER, a null for "rests on <= 2 markets" (being built by lane lomo-null-1); (j2) WIDER, the
-   same table with a fixed-seed triple sample on the daily event panels W40 and W18.
+   post hoc: Germany is in all 3 halving pairs. No null for the halving shares. Open:
+   (j1) DONE (lomo-null-1, do not redo): a matched null for "rests on <= 2 markets": fits from
+   each gate's own earlier-dose shifts (k > 0) and IAAFT/shared-phase surrogates with |t| within
+   x1.25 of the true get the same drop table (W38, W53-W57, W66). By the card's rule (true
+   pair-halving share's percentile, ties half): 6 of 7 "ordinary"; W38 "more concentrated", just
+   (91st percentile; 54 of 60 null fits below, 1 tie: one more null fit at or above would make it
+   "ordinary"; post hoc, a narrower window x1.10 / x1.15 puts it at the 79th / 86th). Matched null
+   fits rest on <= 2 markets 58-97% of the time (W54 93%, W55 95%, W66 97%); W54's Ireland share
+   (67%) is at the 72nd percentile. W56/W57: true pair-halving share 0 (the floor), 15 of 60 null
+   fits tie at 0: half-tie rule 12.5 "ordinary", strictly-below 0 "less concentrated": the label
+   is set by the carded tie convention; the 10/90 rule is not symmetric for this share ("less
+   concentrated" is out of reach for a true 0 when >= 20% of null fits are 0).
+   (j2) WIDER, the same table with a fixed-seed triple sample on the daily event panels W40 and
+   W18.
+   (j3) DEEPER, W38's Sweden: dose or outcome? (lane w38-sweden-1 is running it).
+   (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
+   (shifts only), skipped by lomo-null-1's card.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
