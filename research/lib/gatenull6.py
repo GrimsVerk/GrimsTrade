@@ -312,7 +312,9 @@ def run_cell(
     d: Design, real: np.ndarray, cell: Cell, seed: int, batch: int = 50, iters: int = 100
 ) -> dict[str, np.ndarray]:  # pragma: no cover - exercised through the cache runs
     """Per simulation: true t, 40 shifted t, 40 IAAFT t, IAAFT rounds used."""
-    rng = np.random.default_rng([seed, sum(map(ord, cell.name)), round(cell.r2 * 1e4), cell.sign + 1])
+    rng = np.random.default_rng(
+        [seed, sum(map(ord, cell.name)), round(cell.r2 * 1e4), cell.sign + 1]
+    )
     widx = week_index(d.dates, d.first) + WINDOW
     n_path = int(widx[-1]) + 1
     out: dict[str, list[np.ndarray]] = {"t": [], "ts": [], "tu": [], "rounds": [], "acf": []}
