@@ -29,6 +29,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import wide11_events as w11  # noqa: E402
+from snaps import latest_dated  # noqa: E402
 from wide25 import null_stats  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -294,7 +295,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     fr = dose(fails(raw[OLD["receive"]], raw[NEW["receive"]]))
     cells.append(("Fails to receive", *fit(tlt, weeks, lambda w: fr.get(w, math.nan))))
     cells.append(("IEF", *fit(px["IEF"], weeks, tx)))
-    dg = sorted((root / "fred" / "api" / "latest" / "DGS10").glob("*.json"))[-1]
+    dg = latest_dated(root / "fred" / "api" / "latest" / "DGS10", ".json")
     ten = proxy_closes(load_dgs10(dg))
     cells.append(("Par 10-year proxy (FRED DGS10)", *fit(ten, weeks, tx)))
     sub = {

@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import long_x as lx  # noqa: E402
 import long_x_fetch as fx  # noqa: E402
+from snaps import YAHOO_1D_PIN  # noqa: E402
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
@@ -60,7 +61,7 @@ def yahoo_close(path: Path) -> Series:
     return out
 
 
-YH = Path("yahoo-1d/2026-11-12")
+YH = Path(YAHOO_1D_PIN)
 YX = Path(f"data-long-3/yahoo/{fx.SNAP}")
 
 
