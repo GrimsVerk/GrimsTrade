@@ -2,6 +2,23 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-02 (run lead 2's call after the review of PR #272, written down by lane `gate-null-6`;
+  adopted without owner review because nobody was available, the owner may reverse it): **a
+  regime-shift line in the dry run of every new single-series gate** (gates whose cards are
+  committed after #272 is merged; cards committed earlier are old records and are not re-run), as
+  gate-null-4 (#248) suggested and gate-null-6 built (`research/gate-null-6.md`, Part B). The dry
+  run prints `research/lib/gatenull6.py` `dry_run_line(gid, regime_flag(dates, dose, y, sign),
+  sign)`: the dose's and the outcome's post-2008 mean shift on the gate rows (in SD, cut
+  2009-01-01), r_break, the sign those shifts alone favour, and FLAG when the predicted sign is the
+  favoured one (|Delta_x| >= 0.25, |Delta_y| >= 0.10; n/a with fewer than 24 rows a side); the
+  record shows the line next to the verdict. **Descriptive only: it never changes a verdict**; the
+  gate's verdict rules are unchanged, and the line is not a kill or a pass condition. Why:
+  gate-null-4 measured that a slow monthly dose whose post-2008 shift agrees with the outcome's
+  gets about 2-3x the nominal false-pass rate on that sign only, and no remedy met the size and
+  power bar; the line lets a reader see at once whether a gate sits on the easy side. Over 18
+  computable old gates it flags six (W26, W29, W33, W35, W44, W49), all failed; the kill-only passes
+  W32 and W36 are not flagged.
+
 - 2026-12-02 (run lead 2's call, written down by lane `conventions-1`; adopted without owner review
   because nobody was available, the owner may reverse it): **a k convention for own-vol books, the
   default for cards committed after this entry is merged (2026-12-02, about 18:00 UTC); cards

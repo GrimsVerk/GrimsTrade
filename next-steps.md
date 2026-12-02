@@ -302,7 +302,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    fixed July t+1 lag): wrong sign, dead (item 15).
 10. Done and folded elsewhere: hh-credit-1's (a) panel shifted null (#259) and (b) corporate
    credit (#258); see item 14 for the panel lanes' open ideas.
-11. Risk sizing (#251, #253, #256, #263, #266, #267, #269, #271; each needs its own card). Done, do not redo:
+11. Risk sizing (#251, #253, #256, #263, #266, #267, #269, #271, #276; each needs its own card). Done, do not redo:
    reset frequency (#263), fast cap and re-share on 23 non-US stock indices (#266), and the
    k-rule check kfair-1 (#267): in-sample constant k against an expanding monthly k
    (`kfair1.expanding_k_x`, works on session data) for fastcap-1, reshare-1, conformal-1,
@@ -320,18 +320,27 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    their own crash calendars; (b) a loss-gated re-share trigger (fast share < 0.75 x slow AND
    sleeve drawdown >= X; US 1930-1993 must carry it; low prior: a tuned second look at the same
    windows, and US-A already fails K3 at -1.23 SE); (c) no-trade band width for own-vol (low
-   prior; without the band daily resets lose, #263); from #271: (d) check the re-entry phase on
-   data it did not use (pre-1927 P4 stocks, pooled-2 bonds/FX) before any explicit re-entry
-   lean; (e) asset-return sigma (the brief's reading), low prior.
+   prior; without the band daily resets lose, #263); from #271: (d) DONE by #276
+   (reentry-lean-1, do not redo): the re-entry phase replicates on P4 + pooled-2's 21 bonds/FX
+   (J25 phase-minus-other Sharpe +0.28, z 1.99; P4 only 2/4; COM8 -0.26); depth-binned control
+   z 1.44 (not shown beyond a rebound effect); the explicit lean book passes KB1-KB3 as carded
+   (+0.023, z 2.18) but holds more (share 0.74 vs 0.68): against a share-matched twin +0.015
+   (z 1.42, post hoc), and B does not follow A (corr +0.39; part is "less own-vol", COM8
+   -0.075). Follow-ups from #276: (d1) a carded depth-matched placebo (same lean at invested
+   dates of equal depth without a re-entry, and at random dates), every book against a
+   share-matched twin; (d2) any re-entry-lean comparison share-matched by design;
+   (e) asset-return sigma (the brief's reading), low prior.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
 13. Methods and data quality: (a) partly done by #262 for panel gates
    (`research/lib/panelnull.py`: pooled and within-market rho_k, episode drops, a pseudo-episode
-   benchmark; whether every panel gate shows them is open decision 1 above). Still open for
-   single-series gates: a placebo family that keeps the outcome's regime alignment (#248) and
-   its cheap diagnostic (print the dose's post-2008 shift in every gate's dry run; flag a gate
-   whose predicted sign agrees with it); (b) a smoothing gate for new cards: run
+   benchmark; whether every panel gate shows them is open decision 1 above). Single-series
+   gates: the cheap diagnostic is done and **adopted** (#272, gate-null-6: `gatenull6.regime_flag`
+   / `dry_run_line`; every new single-series gate prints it in its dry run and shows it on the
+   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); still open: a placebo family that
+   keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
+   is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;
@@ -369,3 +378,6 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    balance-sheet strain meter, after scoring; (c) DEEPER, method: W58's earlier-dose null
    leaned toward the predicted sign on a weekly dose with acf 0.68 (five of k 95-105 past -2):
    how often does that happen for crisis-dominated weekly doses below the 0.8 "both" threshold.
+   **Answered by #272 (gate-null-6)**: the lean is ordinary (14.9% of nulls for W58's dose with
+   random timing, 8.8-12.7% for spike doses), the current rule keeps its size (2.9-4.3%), no
+   threshold change; W58's lean and wrong-sign t are reproduced by its 2008 spike (cell P).
