@@ -537,3 +537,15 @@ Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; af
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | conformal-cap | Statistics (adaptive conformal inference, Gibbs and Candes 2021) | dead (K1, K2; conformal-1) | [card](cards/conformal-1.md) | `tsmom12` x min(1, C / ACI bound on next week's loss), C 1.5%, alpha 0.10, gamma 0.005, score = loss / own-vol's sigma52. Six 1997-2025 against weekly own-vol at the same share 0.77: breaches 112 vs 109, worst drawdown 19.8% vs 17.2%, Sharpe d -0.000 (SE 0.027); US 1930-1993 the same picture. The bound misses 21-38% of fast-crash weeks (target 10%): ACI adapts only after a miss, i.e. after the fall. Do not redo with this score; a faster forecast in the score would be a different rule. [result](results/conformal-1.md) |
+
+## wide-32: household finance (W51 reopened from wide-30 Q2), international macro, bank credit supply, environmental economics, international trade
+
+Count after this run: 118 mechanisms, 29 tested by a strategy, 49 gates (W51; re-based at merge after W48-W50), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 118 = 0.00085. Write-up [wide-32.md](wide-32.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| card-credit | Household finance (revolving consumer credit growth as household risk appetite) | dead (gate W51, wide-32; reopened from wide-30 Q2 above) | [card](cards/wide-32.md) | US French Mkt-RF over months e+1..e+12 on 12-month REVOLSL growth minus its past 60-month mean, all from the ALFRED vintage known at the end of e (1996-12 on; lagged first vintage before), controls c12, c1, rv, 406 months 1991-2024: b -12.4% per unit, t -0.42, ranks 16 and 16 of 41; sign gone without 2008-07..2010-12. Do not redo. |
+| deficit-premium | International macroeconomics (current-account deficit as an external-financing premium, cross-country) | parked (data: FRED's OECD MEI current account series end 2013-14; OECD SDMX behind a Cloudflare challenge) | - | wide-32 V1, score 6 |
+| lending-standards | Bank credit supply (loan-officer surveys; Chava, Gallmeyer and Park 2015) | parked (ECB Data Portal disallows scripts and AI agents; US SLOOS alone is a slow quarterly US dose with no replication years) | - | wide-32 V2, score 5 |
+| carbon-cost | Environmental economics (EU ETS carbon price as a cost shock) | filtered (F1: a public price) | - | wide-32 V3 |
+| terms-of-trade | International trade (commodity terms-of-trade shocks by country) | filtered (F1: public prices, slow-diffusion story) | - | wide-32 V4 |
