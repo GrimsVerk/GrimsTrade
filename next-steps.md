@@ -419,3 +419,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    **Answered by #272 (gate-null-6)**: the lean is ordinary (14.9% of nulls for W58's dose with
    random timing, 8.8-12.7% for spike doses), the current rule keeps its size (2.9-4.3%), no
    threshold change; W58's lean and wrong-sign t are reproduced by its 2008 spike (cell P).
+16. Inflation family (W60, W63, W66; all dead). DONE (w66-capital-1, #296, do not redo): W66's
+   capital part (b_K -6.04) split into 3-month-rate and spread parts (b_Kr -3.25, b_Ks -2.79,
+   neither past chance) and attributed by calendar year: 2021-2023 returns carry 42% (2023 alone
+   37%, all in the rate part), 2020-2025 64%, 1991-2007 32%; row-episode refits slope positive
+   before 2020. W63's small negative is all 2021-2023 (158%; without it b_K +1.10). In 2021-2023
+   the rate part is negative and the spread part offsets it for W66, W63 and a US analogue.
+   Answer: partly policy repricing, not mostly; no premium on either side. Open: (a) DEEPER,
+   leave-Switzerland-out for W63/W66 and their nulls (CH carries 43% of W66's b_K, 2020-2025);
+   (b) WIDER, a within- vs between-episode decomposition of past slow panel gates (W53-W56, W63,
+   W66) under full-sample dummies.
