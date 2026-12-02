@@ -94,3 +94,13 @@ def test_bonds_are_bills_before_1953_and_absent_in_post53(mod: Any) -> None:
     a = mod.post53(raw)
     assert np.all(np.isnan(a.y[:k])) and np.all(np.isnan(a.B[: k + 1]))
     assert np.isfinite(a.B[k + 1])
+
+
+def test_orig_bills_keeps_yields_and_swaps_only_early_bonds(mod: Any) -> None:
+    raw = raw_with(mod, interpolated(mod, anchors(mod, 4)))
+    k = mod.K53
+    c = mod.orig_bills(raw)
+    assert np.array_equal(c.y, raw.y)  # interpolated yields untouched
+    assert np.array_equal(c.B[: k + 1], raw.rf[: k + 1])
+    assert np.array_equal(c.B[k + 1 :], raw.B[k + 1 :])
+    assert np.array_equal(c.B[k + 1 :], mod.jan_points(raw).B[k + 1 :])

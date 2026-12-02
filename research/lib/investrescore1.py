@@ -55,6 +55,15 @@ def jan_points(raw: inv.Raw, lag12: bool = False) -> inv.Raw:
     return replace(raw, y=y, B=B)
 
 
+def orig_bills(raw: inv.Raw) -> inv.Raw:
+    """Control for (b), descriptive and not logged: invest-1's interpolated yields in the
+    signals, but bonds earn the T-bill rate through 1953-04 as in (b). Separates (b)'s two
+    changes: taking the bond sleeve out before 1953 vs de-interpolating the yields."""
+    B = raw.B.copy()
+    B[: K53 + 1] = raw.rf[: K53 + 1]
+    return replace(raw, B=B)
+
+
 # ---------------------------------------------------------------- scoring
 
 TRAIN = (inv.mi(1927, 1), inv.mi(1989, 12))
@@ -143,6 +152,7 @@ def main() -> None:
     schemes = [
         # (name, data, window, log)
         ("orig", raw, TRAIN, False),  # invest-1 as published: reproduction check, not logged
+        ("orig-bills", orig_bills(raw), TRAIN, False),  # control for (b): bills only, not logged
         ("post53", post53(raw), TRAIN53, True),
         ("orig-win53", raw, TRAIN53, True),
         ("jan-points", jan_points(raw), TRAIN, True),
@@ -156,7 +166,8 @@ def main() -> None:
         "the 10-year yield and bond return inputs differ. Monthly; Sharpe in excess of T-bills "
         "x sqrt(12); p = one-sided paired stationary bootstrap (block 24 months, 2,000 draws, "
         "seed 0); 10 bps per side. `orig` = invest-1's inputs (reproduces its table; not "
-        "logged).",
+        "logged). `orig-bills` = `orig`'s interpolated yields, but bonds earn T-bills through "
+        "1953-04 as in `jan-points` (control for (b); descriptive, not logged).",
         "",
         "## Train",
         "",

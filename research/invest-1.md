@@ -254,4 +254,8 @@ forecasts, ETF check, write-up. Held-out year (2025-11..2026-11) untouched. Draf
 valuation source; a gold and international-stocks extension (needs keyless long gold history);
 re-check `ecy-trend` on the held-out year only if a later card gives a reason.
 
-Later check (invest-rescore-1, PR #250, 2026-12-02): Shiller's GS10 before 1953-04 is interpolated between January values (look-ahead in the train bonds and yield signals); rescored without it, `ecy-trend` keeps its train edge over the trend rule (+0.11, p 0.001 on January points; +0.06, p 0.099 from 1953) and stays parked; see [`invest-rescore-1.md`](invest-rescore-1.md).
+Later check (invest-rescore-1, PR #250, 2026-12-02): Shiller's GS10 before 1953-04 is
+interpolated between January values (look-ahead in the train bonds and yield signals); rescored
+without it, `ecy-trend` keeps its train edge over the trend rule (+0.11, p 0.001 on January
+points (bonds as bills before 1953); +0.06, p 0.099 from 1953) and stays parked; see
+[`invest-rescore-1.md`](invest-rescore-1.md).
