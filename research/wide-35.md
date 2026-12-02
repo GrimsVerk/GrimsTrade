@@ -51,3 +51,74 @@ signed channel (wide-31's S6 convention).
 **Picked by the rule: K1 `inflation-memory`** (score 7) as **W60**. K2-K4 tie at 5; the
 tie-break (fewest data fetches) goes to K2 (one keyless FRED file), to be gated as W61 only if
 time allows after W60 and only with the premium sign (b > 0) fixed on its own card.
+
+## Step 3. W60 `inflation-memory` gate
+
+Rule, data, both placebo families, gate, R60, shown cells, power and guess:
+[`cards/wide-35.md`](cards/wide-35.md), pushed before any number (ffa9883, 18:07 UTC; header
+time then corrected to the commit clock, no rule text changed). Code `research/lib/wide35.py`
+and offline tests `tests/test_wide35.py` (5) pushed before the first run (2cab8ac); after the
+dry run (counts, acf, screen only) the code was extended to *show* the other surrogate family's
+rank (1548c8f), because the card's screen paragraph named IAAFT while its rule section fixes
+phase or IAAFT by the end-mismatch test; the rule section governs (phase, |end - start| / SD
+0.28), and both families preserve the dose's spectrum. Result:
+[`results/inflation-memory.md`](results/inflation-memory.md).
+
+### Data
+
+No new download, so no new host: `CPIAUCNS` (data-long-4's ALFRED vintage 2025-11-10) and
+`DGS10` (data-long-3's), French factors (2026-11-12). The NSA CPI-U is not revised, so the
+latest vintage is the as-known value; CPI for m is used from the end of m+1.
+
+**Smoothing screen** (`smoothscreen1` on monthly log CPI levels): `smoothed` in 1962-1979 (flags
+1b 1c 2 3a; acf1 +0.47, VR6 3.50), 1980-1999 (1a 1b 1c 2 3a; acf1 +0.60), 2020-2025 (1a 1c
+3a); `mild` in 2000-2019 (acf1 +0.49, acf2 +0.04). Expected by the card: inflation persistence
+is what the dose measures, and CPI shelter prices come from a six-month rent panel, so part of
+the measured memory is mechanical. Flag 2 (stale) comes from CPI rounded to 0.1 in the early
+years (zero changes). The phase surrogates keep the dose's own autocorrelation.
+
+### Dry run (counts only)
+
+Dose 1936-01 .. 2025-09 (1,077 months, contiguous); gate rows 405 (1991-01 .. 2024-09); lag-1
+acf 0.883; |end - start| / SD 0.28 (phase surrogates, gating); every shift defined. DFA
+exponent on the gate rows: mean 0.64, SD 0.12 (weakly persistent noise, as expected for
+anchored inflation).
+
+### Result: fails
+
+**b -4.48% over twelve months per unit of D (-0.52% per SD of 0.116), NW t -0.62 against a
+predicted b > 0; rank of t 15 of 41 earlier-dose calendars and 31 of 41 phase surrogates (IAAFT,
+shown: 33 of 41). Dead; R60 not run.**
+
+| Cell (% over twelve months per unit of D) | b | t | Rows |
+|---|---:|---:|---:|
+| **Gate** | **-4.480** | **-0.62** | **405** |
+| Horizon 3 months (NW 3) | -3.679 | -1.57 | 405 |
+| Horizon 6 months (NW 6) | -2.657 | -0.60 | 405 |
+| No controls | -3.351 | -0.43 | 405 |
+| Without rv | -3.713 | -0.50 | 405 |
+| Level DFA exponent, not detrended | -5.105 | -0.83 | 405 |
+| AR(4) sum of coefficients, detrended | -13.138 | -2.05 | 405 |
+| + 60-month change of the 10-year yield | -4.756 | -0.64 | 405 |
+| + 12-month CPI inflation | -7.213 | -1.01 | 405 |
+| Rows 1991-01 .. 2007-12 | +4.885 | +0.62 | 204 |
+| Rows 2008-01 .. 2024-09 | -2.747 | -0.24 | 201 |
+| Without rows 2020-01 .. 2023-12 | -1.459 | -0.22 | 357 |
+
+Nulls (t): shifted SD 1.13, median -0.97, 5/95% -2.11/+1.73; phase SD 1.24, median -0.14;
+IAAFT SD 1.44, median +0.14. The shifted null leans negative (median -0.97), as the slow
+monthly doses of W53-W56 did; the gate's t sits near that median.
+
+Reading (no rule): no sign of a persistence premium in 1991-2024. Every cell is negative except
+the first half; the second estimator of persistence (AR(4) sum) is more negative (t -2.05),
+the wrong sign for the card, which matches the guess that persistence rose in 2021-2022 while
+long bonds lost. Without 2020-2023 the slope is near zero (t -0.22). The yield-level and
+inflation-level controls change nothing, so the dose is not the `ts-value` family in disguise;
+it is simply not priced as the card said, at least not at twelve months.
+
+**Count after this run** (W60 is a new mechanism): **123 mechanisms, 29 tested by a strategy,
+none passed; 58 gates (57 after #274's W59, plus W60), four kill-only passes (W32, W36, W45,
+W53), each killed by its replication; family bar p < 0.10 / 123 = 0.00081.**
+
+Do not redo: inflation persistence (DFA, Hurst or AR-sum) as a US term-premium dose at a
+twelve-month horizon.

@@ -602,3 +602,17 @@ predicted sign (median -0.30; five of the six shifts k 95-105 past -2), the firs
 matter for a wrong-sign result. Two new mechanisms and two gate rows: **122 mechanisms, 29
 tested by a strategy, none passed; 56 gates, four kill-only passes (W32, W36, W45, W53), each
 killed by its replication; family bar p < 0.10 / 122 = 0.00082.**
+
+## Count after W60 (wide-35, 2026-12-02; on `main` after W57 and W58, with #274's W59)
+
+W60 `inflation-memory` (hydrology / statistical physics on a macro series: the DFA-1 (Hurst)
+exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months, minus its past
+60-month mean, as a term-premium dose; the 10-year par bond's excess return over bills, months
+m+2..m+13; 405 months 1991-2024) **fails on the sign**: b -4.48% per unit (SD 0.116), NW t
+-0.62 against a predicted b > 0, rank of t 15 of 41 earlier-dose calendars and 31 of 41 phase
+surrogates (IAAFT shown, 33 of 41). The shifted null leaned negative (median -0.97), as the slow
+monthly doses of W53-W56 did. R60 (1964-1989) not run. `smoothscreen1` flags the CPI series
+smoothed in 1962-1999 and 2020-2025 (persistence is the measured property; shelter is a
+six-month rent panel). One new mechanism and one gate row: **123 mechanisms, 29 tested by a
+strategy, none passed; 58 gates, four kill-only passes (W32, W36, W45, W53), each killed by
+its replication; family bar p < 0.10 / 123 = 0.00081.** (If #274 is not merged first: 57 gates.)
