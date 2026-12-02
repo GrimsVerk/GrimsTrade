@@ -492,6 +492,18 @@ w66-capital-1 (W66's capital part by episode and source).
    post hoc: Germany is in all 3 halving pairs. No null for the halving shares. Open: (j1)
    DEEPER, a null for "rests on <= 2 markets" (being built by lane lomo-null-1); (j2) WIDER, the
    same table with a fixed-seed triple sample on the daily event panels W40 and W18.
+   (k) DONE (w38-sweden-1, descriptive, do not redo): W38's Sweden weight (51% of b) is
+   "joint (alignment)": IAAFT surrogates of Sweden's own dose / own returns (200 each) take
+   Sweden's contribution below half its true value in 87.0% / 95.5% of draws (median t -0.99 /
+   -1.01, near drop-Sweden -0.97). Exact anatomy: co-movement 78% (r -0.55 vs mean country
+   -0.12), dose variance 20%, return variance 2%. Few years: outcomes 1921 + 1920 carry 61% of
+   Sweden's part (after its 1919-1920 consumption-cycle peaks, z +2.7/+3.1); post hoc, outcome
+   years 1920-1921 carry 58% of W38's b across all countries (without them t -0.89). Card's data
+   rule fired ("data quirk": the 1919 rconsbarro jump +0.18 falls in a top-3 dose year), but
+   post hoc the same 1919 rebound shows in NOR, DNK, DEU, GBR, NLD; all 14 series screen "raw".
+   No verdict change. Open: (k1) DEEPER, an episode null (how often a 2-year window carries
+   >= 58% of b in W38's matched null fits); (k2) WIDER, the same anatomy for W54 IE, W55 NZ,
+   W66 DE, W41 JPN + NZL.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
