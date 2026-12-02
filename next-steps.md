@@ -166,6 +166,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
 
 ## Lane queue (each from `main`)
 
+0. In progress (gate-null-5, 2026-12-02): methods study of the shifted null for slow cyclic panel doses (W53's design); card `research/cards/gate-null-5.md`.
 1. ~~Open at the first handoff: #214, #213, wide-24, survey-9, summary-9~~: all merged (#213-#217).
 2. Closed tonight, do not redo: `e4` (contradicted on pre-1927 stocks, #198: no longer a lead;
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
