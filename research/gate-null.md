@@ -947,3 +947,17 @@ mechanism (a third dose-outcome pairing of the inflation-uncertainty premium, af
 **127 mechanisms (unchanged), 29 tested by a strategy, none passed; 68 gates, on `main` after
 W71 (#304), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar
 p < 0.10 / 127 = 0.00079.** Record `zc-curve-1.md`.
+
+## The S null on the older panel gates: oversized for W38, just for W50 and W63; five of six rules keep their size by the card; W38 7.1% upper bound, 4.6% post hoc (panel-snull-2, 2026-12-02)
+
+**Method note, descriptive only; these gates are not re-scored** (the convention above covers
+only gates carded after #284). `panel-snull-2.md` (card `cards/panel-snull-2.md`, next-steps
+14(g2)) ran #284's shared-phase S null (1,000 draws of each gate's own dose, the gate's own fit,
+shifts and, for W50, gating IAAFT family) on W38, W39, W41, W41n, W50 and W63; all six reproduce
+their records first. DK t past |2|: **18.8% (W38)**, 6.1% (W39), 5.0% (W41), 8.9% (W41n),
+**11.0% (W50)**, **11.0% (W63)**; S 95% |t| 2.88, 2.08, 2.00, 2.50, 2.44, 2.36; true t
+percentiles 9.8, 58.6, 3.4, 12.7, 59.4, 30.3. Each gate's dose-side rule on the predicted side:
+7.1% for W38 (over the 5.9% line, an upper bound: three conditions left out; post hoc, with
+them, 4.6%), 3.4, 2.4, 3.9, 3.2, 4.2% for the others. So #284's size problem is not general:
+large for slow doses on the 21-market relative-return panel (W53, W56), present for W38's short
+war-time JST panel, small or absent otherwise. No verdict or count changes.
