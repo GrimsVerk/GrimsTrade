@@ -4720,3 +4720,589 @@
 {"idea":"payout-ratio","seen":"2026-11-27T04:24:03Z","sharpe":null,"variant":null}
 {"idea":"tourism-arrivals","seen":"2026-11-27T04:24:03Z","sharpe":null,"variant":"wide-29 candidate, scored before any price, no number computed: q4, filtered: no keyless monthly history found, cause 0"}
 {"idea":"wide-29-filtered-set","seen":"2026-11-27T04:24:03Z","sharpe":null,"variant":null}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: all classes, savings institutions included (b -2.639, t -1.58, 402 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: horizon 3 months, nw 3 (b -0.574, t -1.20, 402 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: horizon 6 months, nw 6 (b -1.028, t -1.21, 402 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: no controls (b -1.982, t -1.06, 402 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: rows 1991-01..2007-12 (b -0.326, t -0.06, 204 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: rows 2008-01..2024-06 (b -1.357, t -0.76, 198 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: without rows 2009-01..2013-12 (b +2.088, t +0.84, 342 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49 shown: without rv (b -1.959, t -1.06, 402 rows)"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w49, wide-31: us french mkt-rf over months m+5..m+16 on h(m) = ln(1 + twelve-month count of de novo commercial banks, fdic institutions file: bkclass n/nm/sm, insured within 365 days of establishment, not ended within 180 days) minus its mean over m-60..m-1; row m enters at the end of m+4; controls c12 (m-7..m+4), c1 (m+4), rv (m+2..m+4); nw 12; 402 months 1991-01..2024-06 (b -2.044% per unit of h, sd of h 0.733, t -1.20, -t rank 14/41 among earlier-dose calendars k = 25..103 odd (null sd 0.69, off-centre, median -0.80) and 6/41 among 40 iaaft surrogates (sd 1.31, 10% past 2); dose acf1 0.991): fail, dead; r49 not run"}
+{"idea":"bank-births","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"descriptive (not a try): a-all, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.34% (se 0.31%), 91d +0.46% (se 0.67%), 182d +0.36% (se 1.07%) (research/calm-drag-2.md)"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"descriptive (not a try): a-calm, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.44% (se 0.22%), 91d +0.53% (se 0.60%), 182d -0.15% (se 1.04%) (research/calm-drag-2.md)"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@nonus23 (reference, not selectable)"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"gc-ewma10-x@nonus23"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"gc-ewma10@dev13"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":0.47,"variant":"gc-ewma10@nonus23"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"gc-ewma10@us10"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"gc-ewma10@wide10"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"post-hoc diagnostic (uncarded, review-requested, not a try): nonus23 calm spike days, sleeve forward vol / sigma52 1.73 (1 month), 1.80 (3 months), / ewma10 0.87, 0.90; non-spike 0.97, 1.02 / 1.03, 1.10; sleeve invested 45% of the past year on spike days vs 85% (research/results/calm-drag-2-posthoc.md)"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"sc-ewma10@nonus23 (reference, not selectable)"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d-x@nonus23"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@dev13"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@nonus23"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@us10"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@wide10"}
+{"idea":"calm-drag-2","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"cape-infl-trend","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"carbon-cost","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-32 candidate, scored before any price, no number computed: v3, filtered: f1 fails (eu carbon price is public at once; no premium or hidden flow)"}
+{"idea":"carbon-cost","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: as-known rows only 1996-12..2024-10 (b -34.825, t -0.96, 335 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: horizon 3 months, nw 3 (b -12.585, t -1.26, 406 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: horizon 6 months, nw 6 (b -21.783, t -1.19, 406 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: latest-vintage dose (2025-11-30, l = e-2) (b -7.899, t -0.29, 406 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: no controls (b -15.769, t -0.55, 406 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: rows 1991-01..2007-12 (b -33.894, t -0.50, 204 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: rows 2008-01..2024-10 (b -33.109, t -1.42, 202 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: without rows 2008-07..2010-12 (b +6.661, t +0.21, 376 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: without rows 2020-03..2021-06 (b -7.113, t -0.22, 390 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51 shown: without rv (b -14.977, t -0.50, 406 rows)"}
+{"idea":"card-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w51, wide-32: us french mkt-rf over months e+1..e+12 on h(e) = 12-month log growth of revolving consumer credit (fred/alfred revolsl) in the vintage known at the end of e, at its last month l (e-2 in 346 of 347 vintage months), minus the mean growth of l-60..l-1 in the same vintage; before 1996-12 (no vintages) the first vintage 1996-12-06 with l = e-3; controls market c12 (e-11..e), c1 (e) and ln realised variance rv (e-2..e); nw 12; 406 months 1991-01..2024-10 (b -12.386% per unit of h, sd of h 0.112, t -0.42, -t rank 16/41 among earlier-dose calendars k = 25..103 odd (null sd 0.96, 0% past 2) and 16/41 among 40 phase surrogates (sd 1.53, 23% past 2); dose acf1 0.947): fail, dead; r51 not run"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-a05@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-a05@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-a05@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-g02@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-g02@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-g02@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-main-lag2@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-main-lag2@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-main-lag2@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":1.06,"variant":"aci-main@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-main@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-main@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-static@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-static@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"aci-static@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-a05@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-a05@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-a05@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-g02@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-g02@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-g02@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-main-lag2@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-main-lag2@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-main-lag2@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-main@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-main@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@aci-main@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"own_vol_70@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"own_vol_70@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"own_vol_70@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-a05@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-a05@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-a05@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-g02@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-g02@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-g02@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-main-lag2@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-main-lag2@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-main-lag2@us-us-b"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-main@six-s"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-main@us-us-a"}
+{"idea":"conformal-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w@aci-main@us-us-b"}
+{"idea":"conformal-cap","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: with w53's household dose as a second regressor (corporate b +0.004, t +0.10; household b -0.245, t -2.33; 3077 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54, corp-credit-1 (new mechanism: corporate leverage / investment boom): market's french usd log return (us: crsp mkt-rf+rf) minus the other 20 markets' mean, twelve months after quarter d, on d(i,d) = three-year change of bis credit to non-financial corporations to gdp (fred/alfred q<iso2>nam770a; alfred vintage at d from 2016q2, first vintage 2016-06-06 with l = d-3 before) minus the quarter's cross-market mean; controls own relative return 12/36 months, market dummies, dk by quarter 6 lags; 3077 market-quarters, 21 markets, d 1978q1-2024q3 (b -0.048% per pp of d, sd 12.47 pp, t -1.20, -t rank 21/41 among earlier-dose calendars k = 13..52 quarters (null sd 1.34, 35% past 2, off-centre: median -1.21, min -3.51 at k 33) and 7/41 among 40 iaaft surrogates per market (sd 1.06, 2%); dose acf1 0.94): fail; r54 not run"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: as-known rows only, d 2016q2-2024q3 (b -0.027, t -0.60, 714 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: d 1978q1-2000q4 (b -0.220, t -1.83, 1115 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: d 2001q1-2024q3 (b -0.005, t -0.13, 1962 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: fama-macbeth quarterly slope, nw 4 (b -0.126, t -1.41, 184 quarters)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: latest-vintage dose (2025-11-30), l = d-2 (b -0.071, t -1.67, 3092 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: local-currency returns (b -0.078, t -1.98, 3077 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: no controls (b -0.031, t -0.81, 3077 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: no market dummies (b -0.038, t -0.99, 3077 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: usd excess over the us bill, not relative (b -0.061, t -1.37, 3077 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w54 shown: without rows whose outcome overlaps 2008-2010, d 2007q1-2010q3 dropped (b -0.014, t -0.34, 2762 rows)"}
+{"idea":"corp-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57, wide-33 (new mechanism: external-financing premium, international macroeconomics): market's french usd log return minus the other french markets' mean over july t+1..june t+2 on d(i,t) = current-account balance (world bank wdi bn.cab.xoka.gd.zs, % of gdp) minus its mean over t-5..t-1, minus the year's cross-market mean, usable from 1 july t+1 (fixed lag, no vintages); controls own relative return 12/36 months, country dummies, dk by year 1 lag; 710 country-years, 21 markets, t 1977-2023 (b +0.385% per pp of d, sd 3.01 pp, t +1.91 against predicted b < 0; -t rank 21/21 among earlier-dose calendars k = 2..21 years (null sd 1.01, 0% past 2) and 40/41 among 40 iaaft surrogates per market (sd 1.00, 2%); dose acf1 0.54): fail (wrong sign); r57 not run"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-32 candidate, scored before any price, no number computed: v1, parked: data (fred's oecd mei current account % gdp series end 2013-2014, most start 1995; oecd sdmx serves scripts a cloudflare challenge)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: fama-macbeth yearly slope (b +0.389, t +0.88, 47 years)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: level, ca demeaned by year (b +0.316, t +1.38, 759 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: local-currency returns (b +0.214, t +1.29, 710 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: no controls (b +0.326, t +1.66, 710 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: no country dummies (b +0.170, t +1.13, 710 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: signal years 1977-1999 (b +0.862, t +1.48, 266 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: signal years 2000-2023 (b +0.215, t +1.96, 444 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: three-year change, demeaned (b +0.145, t +1.10, 732 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w57 shown: usable from 1 january t+2 (b +0.249, t +1.33, 693 rows)"}
+{"idea":"deficit-premium","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":0.56,"variant":"cape-infl-trend @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":0.43,"variant":"cape-infl-trend @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"cape-infl-trend"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend @jan-bonds53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend @orig-bills53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend bills-only @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend bills-only @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-cape @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-cape @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-infl @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-infl @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-trend @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-trend @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-value @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-value @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-yield @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend no-yield @post53"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"tsmom12-m bills-only @jan-points"}
+{"idea":"ecy-parts-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"tsmom12-m bills-only @post53"}
+{"idea":"energy-burden","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-31 candidate, scored before any price, no number computed: s6, scored 3: no single signed channel (squeeze premium b > 0 vs slow reaction to oil shocks b < 0); oil rule dead"}
+{"idea":"fast-cap","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"fast-cap-stocks","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-c15@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-c15@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-c15@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-lag1@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-lag1@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-lag1@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-noband@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-noband@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-noband@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-w@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-w@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-w@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":0.88,"variant":"fc-ewma10@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma21@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma21@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma21@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma5@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma5@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma5@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":0.82,"variant":"fc-range10@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-c15@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-c15@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-c15@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-lag1@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-lag1@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-lag1@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-noband@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-noband@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-noband@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-w@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-w@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10-w@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma10@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma21@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma21@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma21@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma5@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma5@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-ewma5@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@fc-range10@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"own_vol_70@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"own_vol_70@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"own_vol_70@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-c15@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-c15@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-c15@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-lag1@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-lag1@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-lag1@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-noband@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-noband@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-noband@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-w@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-w@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10-w@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma10@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma21@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma21@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma21@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma5@six-s"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma5@us-us-a"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-ewma5@us-us-b"}
+{"idea":"fastcap-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow@fc-range10@six-s"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@dev13"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@efa-eem"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@etf-us"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":0.44,"variant":"fc-ewma10@nonus23"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@us10"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@wide10"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@dev13"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@efa-eem"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@etf-us"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":0.46,"variant":"rs-42@nonus23"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@us10"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@wide10"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@dev13"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@efa-eem"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@etf-us"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@nonus23"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@us10"}
+{"idea":"fastcap-stocks-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@wide10"}
+{"idea":"flu-season","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-31 candidate, scored before any price, no number computed: s3, filtered: duplicate of wide-23 c8 flu-absenteeism (cause 0: index reach and size); ilinet from 1997, back-filled after release"}
+{"idea":"gate-null-4","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, part 1 (descriptive, cached inputs): w44, w46-w49 (+ w36, w45 context) reproduce stored t and shifted medians exactly; shifted median follows the shifted doses' post-2008 mean shift across gates (pooled corr(t_k, delta_k) +0.36, 280 placebos; w44 +0.51/+0.53, w49 -0.49/-0.80, w36 -0.31/-0.44); no 1991-2024 gate flips under remedies a/b/c; w36's shifted-only pass fails under a (t -1.87 centred)"}
+{"idea":"gate-null-4","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, part 2 (simulation, real us 12-month outcome 1991-2024, ar(1) phi 0.95-0.99 dose with a 2009-01 break, 2,000 sims/cell): 1 sd step down -> shifted median -0.47..-0.51, status-quo 'both' false passes b<0 9.3-11.8% vs b>0 0.4-0.5% (no break 3.8-4.2 / 2.9-3.8); 0.5 sd step 6.2-7.4 vs 1.3-1.9; 5-year dip 6.9-10.3 vs 0.4-0.5: direction bias material by the card; no-break median 5/95% -1.75/+1.69 (w49's -0.80 in 26% of no-break nulls)"}
+{"idea":"gate-null-4","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, part 3 (remedies, proposed only): a centre t on shifted median: favoured 5.7-7.1% (fails); b post-2008 dummy: steps 3.6-4.5%, dip 6.7-7.0% (fails), power cost 0-2.5 pts; c rows <= 2008-12: size ok (<= 4.4%) but power -8..-16 pts (fails); no remedy proposed under the card's rule"}
+{"idea":"gate-null-5","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, part 2 (simulation, w53's real 21-market outcome panel, ar(2) doses with 8/12/15-year peaks or fitted to w53's dose, partly common, demeaned by quarter, 2,000 nulls/cell): abs(shifted median) >= 1 family sd in 3.5-5.5% (8 y), 18-19% (12 y), 31-32% (15 y), 41% (calibrated): ordinary; status-quo 'both' false passes 2.9-3.6% (two-sign mean): not material; w53-like lean among null passes vs true passes 0-5% vs 0-3% (cyclic), 22% vs 24-26% (calibrated): not informative; p(pass given lean) 0.0-2.9% vs 3.0-4.4% without"}
+{"idea":"gate-null-5","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, post hoc w54 check (lead's request after the card): w54 corp-credit reproduced (t -1.20, shifted median -1.21, sd 1.34, ranks 21/7) from its cached alfred files; no ar(2) cycle; lean from shifts k 25-37 (t -2.1..-3.5) with rho_k +0.02..-0.18; w54-calibrated null (2,000 sims on w54's rows): lean >= w54's 0.90 sd in 17.0%, abs(median) >= 1 sd 27.5%, 'both' 3.6/3.4%, p(pass given lean) 2.2% vs 3.8%; fails under a, b, c"}
+{"idea":"gate-null-5","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, part 1 (descriptive, cached w53 inputs): w53 reproduced (t -2.71, shifted median -0.91, ranks 1/1); its dose has no ar(2) cycle (real roots; acf1 +0.98, acf4 +0.86); the lean is not an echo: shifts k 27-33 (t -2.0..-2.6) have rho_k -0.08..-0.18 with the true dose (slope of t_k on rho_k t0 +0.23); w53 under remedies: a centre -1.80 fail, b falls back (no cycle) pass, c per-market circular shifts rank 1/41 pass but that family is off-centre the other way (median +0.97)"}
+{"idea":"gate-null-5","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, part 3 (remedies, none needed, none proposed): size a centre 3.0-4.0%, b in-phase shifts 2.9-3.6%, c per-market circular shifts 2.7-3.6%; power at r2 1% vs status quo: a -0.6..+0.1 (cyclic), -4.7 (calibrated); b -0.3..+0.2; c +0.2..+4.9; calibrated-cell sign gap (4.3 vs 2.6) re-drawn with 4,000 fresh sims: 3.5 vs 3.2 (noise)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"r53, hh-credit-1 (replication of w53, fixed on the card, run after the pass): jst r6 local equity excess over bills of year s+2 minus the other jst countries' mean, on the three-year change of 100 thh/gdp demeaned by year; controls own relative excess s+1 and s-1..s+1, country dummies, dk by year 2 lags; outcome years 1880-1977 without disrupted country-years; 415 country-years, 13 countries (b +0.207% per pp, sd 2.94 pp, t +0.73, -t rank 31/41 among 40 iaaft surrogates per country (sd 1.02, 5%)): fail, wrong sign; w53 dead"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53, hh-credit-1 (w51's mechanism across countries): market's french usd log return (us: crsp mkt-rf+rf) minus the other 20 markets' mean, twelve months after quarter d, on d(i,d) = three-year change of bis household credit to gdp (fred/alfred q<iso2>ham770a; alfred vintage at d from 2016q2, first vintage 2016-06-06 with l = d-3 before) minus the quarter's cross-market mean; controls own relative return 12/36 months, market dummies, dk by quarter 6 lags; 3114 market-quarters, 21 markets, d 1978q1-2024q3 (b -0.260% per pp of d, sd 6.42 pp, t -2.71, -t rank 1/41 among earlier-dose calendars k = 13..52 quarters (null sd 1.20, 18% past 2, off-centre: median -0.91, min -2.64) and 1/41 among 40 iaaft surrogates per market (sd 1.00, 5%); dose acf1 0.98): pass (kill-only); killed by r53"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: as-known rows only, d 2016q2-2024q3 (b +0.277, t +3.16, 714 rows; opposite sign)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: d 1978q1-2000q4 (b -0.513, t -2.09, 1148 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: d 2001q1-2024q3 (b -0.174, t -1.77, 1966 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: fama-macbeth, 187 quarterly cross-sectional slopes, nw 4 (b -0.304, t -2.13)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: latest-vintage dose (2025-11-30), l = d-2 (b -0.253, t -2.70, 3128 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: local-currency returns (b -0.240, t -2.71, 3114 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: no controls (b -0.222, t -2.42, 3114 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: no market dummies (b -0.228, t -2.32, 3114 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: usd excess over the us bill, not relative (b -0.286, t -2.56, 3114 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w53 shown: without rows whose outcome overlaps 2008-2010, d 2007q1-2010q3 dropped (b -0.152, t -1.61, 2799 rows)"}
+{"idea":"hh-credit","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: with w53's household dose as a second regressor (house-price b -0.060, t -1.34; household b -0.107, t -1.31; 2356 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55, house-price-1 (new mechanism: house-price overvaluation): market's french usd log return (us: crsp mkt-rf+rf) minus the other 20 markets' mean, twelve months after quarter d, on d(i,d) = three-year real log growth (100 ln) of bis residential property prices (fred/alfred q<iso2>r628bis, cpi-deflated; alfred vintage at d from 2014q2, first vintage 2014-06-08 with l = d-3 before) minus the quarter's cross-market mean; controls own relative return 12/36 months, market dummies, dk by quarter 6 lags; 2500 market-quarters, 21 markets, d 1978q1-2024q3 (b -0.060% per pp of d, sd 12.70 pp, t -1.37, -t rank 5/41 among earlier-dose calendars k = 13..52 quarters (null sd 0.55, 0% past 2, median -0.74, min -1.58 at k 49; rho_k +0.19 at k 13 to -0.14) and 5/41 among 40 iaaft surrogates per market (sd 1.18, 8%); dose acf1 0.96): fail; r55 not run"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: as-known rows only, d 2014q2-2024q3 (b -0.017, t -0.23, 882 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: d 1978q1-2000q4 (b -0.034, t -0.29, 660 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: d 2001q1-2024q3 (b -0.078, t -2.01, 1840 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: fama-macbeth quarterly slope, nw 4 (b +0.031, t +0.46, 180 quarters)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: latest-vintage dose (2025-11-30, full histories), l = d-2 (b -0.052, t -1.81, 3537 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: local-currency returns (b -0.080, t -1.88, 2500 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: no controls (b -0.057, t -1.32, 2500 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: no market dummies (b -0.037, t -0.93, 2500 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: usd excess over the us bill, not relative (b -0.094, t -2.32, 2500 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w55 shown: without rows whose outcome overlaps 2008-2010, d 2007q1-2010q3 dropped (b -0.082, t -1.77, 2207 rows)"}
+{"idea":"house-price","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: latest release dated by the train cut, hp2502 (revised full histories), l = d-2 (b -0.122, t -3.92, 2726 rows; set at review, the card's hp2504 was dated past the cut)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: with w53's household dose as a second regressor (value b -0.074, t -1.60; household b -0.133, t -1.39; 2417 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: with w55's growth dose as a second regressor (value b -0.003, t -0.06; growth b -0.109, t -1.96; 1964 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56, house-value-1 (w55's mechanism, house-price overvaluation, as a level): market's french usd log return (us: crsp mkt-rf+rf) minus the other 17 gate markets' mean, twelve months after quarter d, on d(i,d) = log gap (100 ln) of house-price-to-income (dallas fed ihpd hpi/pdi) to its trailing 40-quarter mean, from the ihpd release known at d (label <= d-2 and file date <= end of d; from 2013q4; hp1102 with l = d-3 before) minus the quarter's cross-market mean; controls own relative return 12/36 months, market dummies, dk by quarter 6 lags; 2615 market-quarters, 18 markets (no at, hk, sg), d 1985q3-2024q3 (b -0.084% per pp of d, sd 12.36 pp, t -2.24, -t rank 11/41 among earlier-dose calendars k = 13..52 quarters (null sd 0.77, 28% past 2, median -1.21, min -2.60 at k 35; rho_k +0.55 at k 13 to -0.06) and 4/41 among 40 iaaft surrogates per market (sd 1.53, 20%); dose acf1 0.97, corr with w55's dose +0.72): fail; r56 not run"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: as-known rows only, d 2013q4-2024q3 (b +0.090, t +0.97, 792 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: d 1985q3-2000q4 (b -0.123, t -2.07, 1016 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: d 2001q1-2024q3 (b -0.068, t -1.37, 1599 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: fama-macbeth quarterly slope, nw 4 (b -0.037, t -0.96, 151 quarters)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: local-currency returns (b -0.042, t -1.24, 2615 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: no controls (b -0.087, t -2.28, 2615 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: no market dummies (b -0.045, t -1.08, 2615 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: one-sided hp gap, lambda 400,000 (b -0.032, t -0.69, 2615 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: real house price (rhpi) gap, no income (b -0.065, t -2.02, 2616 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: usd excess over the us bill, not relative (b -0.095, t -2.67, 2615 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w56 shown: without rows whose outcome overlaps 2008-2010, d 2007q1-2010q3 dropped (b -0.075, t -1.87, 2345 rows)"}
+{"idea":"house-value","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: horizon 3 months, nw 3 (b +9.923, t +0.53, 403 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: horizon 6 months, nw 6 (b +19.060, t +0.57, 403 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: no controls (b +28.435, t +0.46, 403 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: quarterly-growth dose ln i(m)-ln i(m-3), detrended (b +86.674, t +0.47, 403 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: rows 1991-01..2007-12 (b +74.127, t +0.87, 204 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: rows 2008-01..2024-07 (b -12.401, t -0.31, 199 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: rows 2010-01..2024-07, post-publication (b -19.899, t -0.29, 175 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: without rows 2008-01..2009-12 (b +84.498, t +1.45, 379 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48 shown: without rv (b +27.957, t +0.48, 403 rows)"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w48, wide-31: us french mkt-rf over months m+4..m+15 on h(m) = yoy log growth of bea real manufacturing and trade inventories (fred invcmrmtspl, latest vintage) minus its mean over m-60..m-1; row m enters at the end of m+3; controls market c12 (m-8..m+3), c1 (m+3) and ln realised variance rv (m+1..m+3); nw 12; 403 months 1991-01..2024-07 (b +32.551% per unit of h, sd of h 0.030, t +0.58 against a predicted b < 0, -t rank 26/41 among earlier-dose calendars k = 25..103 odd (null sd 1.13, 12% past 2) and 29/41 among 40 phase surrogates (sd 1.29, 20% past 2); dose acf1 0.983): fail (wrong sign), dead; r48 not run"}
+{"idea":"inventory-build","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040 @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040 @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040 @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040 @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040-sma10 @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040-sma10 @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040-sma10 @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"6040-sma10 @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"bh-stocks @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"bh-stocks @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"bh-stocks @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"bh-stocks @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"cape-tilt @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"cape-tilt @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"cape-tilt @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"cape-tilt @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-tilt @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-tilt @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-tilt @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-tilt @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ecy-trend @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"infl-regime @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"infl-regime @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"infl-regime @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"infl-regime @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"real-tilt @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"real-tilt @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"real-tilt @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"real-tilt @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"term-tilt @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"term-tilt @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"term-tilt @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"term-tilt @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"tsmom12-m @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"tsmom12-m @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"tsmom12-m @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"tsmom12-m @post53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"xmom @jan-points"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"xmom @jan-points-lag12"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"xmom @orig-win53"}
+{"idea":"invest-rescore-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"xmom @post53"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-x66@nonus23 (methods check; mean per-market sharpe, median total and mdd)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-x66@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-x66@us-us-a (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-range10-x66@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-x66@pooled-41 (methods check; mean per-market weekly sharpe)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-x66@pooled-41 (methods check; mean per-market weekly sharpe)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-x66@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-x66@us-us-a (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-x66@pooled-41 (methods check; mean per-market weekly sharpe)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-x66@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-x66@us-us-a (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w-x@six-s (methods check, conformal-1 twin)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ownvol-w-x@us-us-a (methods check, conformal-1 twin)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42-x66@nonus23 (methods check; mean per-market sharpe, median total and mdd)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42-x66@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42-x66@us-us-a (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d-x66@nonus23 (methods check; mean per-market sharpe, median total and mdd)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d-x66@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d-x66@us-us-a (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-x70@six-s (methods check)"}
+{"idea":"kfair-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-x70@us-us-a (methods check)"}
+{"idea":"lending-standards","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-32 candidate, scored before any price, no number computed: v2, parked: data (ecb data portal robots.txt disallows curl and ai agents; the us-only sloos on fred is a slow quarterly us dose from 1990, no earlier years for a replication)"}
+{"idea":"lending-standards","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"overtime-hours","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-31 candidate, scored before any price, no number computed: s4, scored 4, filtered: same output-gap premium channel as w36 (killed by r36)"}
+{"idea":"panel-episodes-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, descriptive (card's run): five literature episodes fixed on the card (nordic 1990-93, japan 1990-98, asian 1997-98, euro periphery 2008-12, gfc us/gb 2007-09) dropped as outcome market-years from w53/w54/w55; shifted median moves toward 0 by +0.60/+0.61/+0.35 (random pseudo-episode drops 95th pct +0.29/+0.37/+0.47; percentile 100/99/92): card rule w53, w54 carried (at the half-way line), w55 not (just under); true t -2.71 to -2.15, -1.20 to -0.15, -1.37 to -1.33"}
+{"idea":"panel-episodes-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, drop one episode: japan 1990-98 alone moves the shifted median +0.45/+0.37/+0.30 (pct 98-100, short of half-way in each: w53 by a hair 0.452 vs 0.455, w55 0.30 vs 0.37, w54 0.37 vs 0.60: not 'one episode' by the rule); others -0.07..+0.17; true t moves most without the euro periphery (w53 -2.21, w54 -0.56), not japan; rho_k pooled and within-market (new panelnull.rho_table) near 0 at the leaning k for w53/w54, w55's leaning shifts mild anti-copies (corr(t_k, rho_k t0) -0.62)"}
+{"idea":"panel-episodes-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"methods study, post hoc (after the run): mean t_k over k 25-37 base vs drop all five: w53 -2.02 to -1.42, w54 -3.05 to -2.89 (core band not in the five episodes), w55 -0.85 to -0.41; drop all but japan leaves medians -0.78/-0.99/-0.67"}
+{"idea":"patent-gate-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"revision check (not a try): no older published uspto country table reachable keylessly and robots-allowed (web.archive.org 429 to this machine's network for 30 min; uspto ptmt pages 404; archive.ph captcha; arquivo.pt /wayback disallowed); the lead's 1-july-t+1 lag stays an unverified assumption (research/patent-gate-1.md)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50, patent-gate-1: country's french usd market minus the other french markets, july t+1..june t+2, on d(i,t) = one-year log growth of us utility patents (fred release 486, first inventor's country, p(t-1) >= 100) minus the year's cross-country mean, usable from 1 july t+1 (lead's fixed-lag convention: no vintages); controls own excess 12 and 36 months before entry, country dummies, dk by year 1 lag; 534 country-years, 20 markets, signal years 1993-2020 (b +2.437% per unit of d, sd of d 0.076, t +0.39, rank 4/13 among earlier-dose calendars k = 2..13 years (null sd 1.47, 17% past 2) and 12/41 among 40 iaaft surrogates (sd 1.28, 12% past 2); dose acf1 -0.12): fail, dead; r50 not run"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: fama-macbeth, 28 yearly cross-sectional slopes (b +3.507, t +0.45)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: local-currency returns (b +6.179, t +1.29, 534 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: no controls (b +2.060, t +0.35, 534 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: no country dummies (b +1.909, t +0.36, 534 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: signal years 1993-2006 (b -2.470, t -0.34, 254 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: signal years 2007-2020 (b +12.683, t +1.35, 280 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: three-year growth, signal years 1995-2020 (b +1.881, t +0.54, 494 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w50 shown: usable from 1 january t+2, outcome jan-dec t+2 (b -2.416, t -0.31, 534 rows)"}
+{"idea":"patent-surge","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"quits-confidence","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-31 candidate, scored before any price, no number computed: s7, filtered: power 0 (jolts from 2000-12, no earlier years for a replication); w36 class"}
+{"idea":"rail-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"data check, no rule run: cached nber m11005a (us railroad stocks 1857-1929) is macaulay's smoothed curve (lag-1 acf +0.961 1857-1870, sd 0.017, corr 0.45 with shiller 1871-1925); both card tests stopped; raw m11005 needs a manual download"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-x@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-x@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10-x@us-us-b"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fc-ewma10@us-us-b"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"fixed@us-us-b"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-21@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-21@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-21@us-us-b"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":1.0,"variant":"rs-42@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-42@us-us-b"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-63@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-63@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"rs-63@us-us-b"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@six-s"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@us-us-a"}
+{"idea":"reshare-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"slow-d@us-us-b"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58, wide-33 (new mechanism: treasury convenience premium after settlement fails, settlement logistics): tlt log return from the close of the first bar >= w+9 days to the first bar >= w+37 on x(w) = ln of the primary dealers' weekly treasury fails to deliver (ny fed markets api, pdfasufda to 2013-03, pdftd-ustet after) minus its mean over the past 52 weeks within the same series segment (>= 26 weeks); public from the first release 2004-03-25; controls tlt's past 28/91/182/364-day returns, nw 4 lags; 1021 weeks 2004-03-17..2025-10-01 (b +0.372% per unit of x, sd 0.718, t +1.16 against predicted b < 0; -t rank 41/41 among earlier-dose calendars k = 27..105 weeks odd (null sd 0.91, 12% past 2, median -0.30) and 34/41 among 40 iaaft surrogates (shown only, acf1 0.68; sd 1.45)): fail (wrong sign); r58 not run"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: 1 week, nw 1 (b +0.175, t +1.87, 1021 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: 13 weeks, nw 13 (b +0.953, t +1.69, 1012 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: 2004-2014 (b +0.570, t +1.69, 538 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: 2015-2025 (b -0.421, t -0.64, 483 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: entry a week later, w+16..w+44 (b +0.274, t +0.72, 1020 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: fails to receive (b +0.474, t +1.30, 1021 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: ief (b +0.171, t +1.01, 1021 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: no controls (b +0.321, t +0.99, 1021 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: par 10-year proxy from fred dgs10 (b +0.215, t +1.06, 1021 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: weeks from 2009-05-01, fails charge (b +0.279, t +0.92, 753 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: without 2008-09-01..2009-04-30 (b -0.010, t -0.05, 986 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"w58 shown: without 2020-03-01..2020-06-30 (b +0.373, t +1.15, 1004 rows)"}
+{"idea":"settlement-fails","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ppi commodities: steel/metals/nonferrous/all smoothed (acf +0.47..+0.59), crude/coal/natgas/grains/prim-nonferrous stale (3-33% zero months): pooled-2's shown-not-judged commodity numbers could depend; judged verdicts not"}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"shiller gs10 and monthly bond return 1871-1953-03 interpolated (acf +0.92, step share 0.92 vs 0.02 shuffled): invest-1's train 1927-1989 used them; its train evidence (ecy-trend, ecy-tilt) could depend on it, the verdict (no pass) cannot flip; follow-up rescore"}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"boe shares 1811-03..1825-03 (gayer-rostow-schwartz) smoothed (acf +0.50/+0.26, vr6 2.71): insure-1709-1 fall 6; verdict unlikely to depend (6 of 6 without it, timing already not separable)"}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"descriptive screen (not a try): 606 series-periods of every cached historical price/return series; smoothed or interpolated 45, stale 43, mildly averaged 56, raw 461, too short 1 (research/smooth-screen-1.md)"}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"nber pre-1927 gb 1919-24 smoothed (vr6 2.16), gb 1925-34 and fr 1899-1914 stale; e4-indep-1 / ownvol-indep-1 / rl-7 verdicts do not depend (flags favour e4; their g=1 checks cover it)"}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"self-check: m11005a smoothed, schwert dow raw, gold 1833-1970 stale, gs10 pre-1953 interpolated as expected; shiller p 1871-1925 reads stale in the letter (1914 closure, 4 unchanged months) though working-consistent (acf +0.29, lag vs dow +0.51, lead -0.02); aqr 1913- 1e is a ppi mid-month timing artefact"}
+{"idea":"smooth-screen-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"stale: norway a4 bond yields all periods (9-23% zero), consols 1914-1926 (10%), pegged fx (usd/gbp, nok); insure-bonds-1 (too few falls) and fx-peg-1 (peg filter) verdicts unlikely to depend; nok/usd 1914- is a monthly average (acf +0.41)"}
+{"idea":"terms-of-trade","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-32 candidate, scored before any price, no number computed: v4, filtered: f1 fails (commodity terms of trade are public prices; the story is slow diffusion, neither a flow nor a premium)"}
+{"idea":"terms-of-trade","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"timed-reshare","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
+{"idea":"vehicle-miles","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"wide-31 candidate, scored before any price, no number computed: s5, filtered: duplicate activity trace (w36 class; wide-28 p4 road-deaths scored the channel 0)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-b0@pooled-41 (pooled dsharpe vs ov-m-b0 -0.007, se 0.003, z -2.00; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-b0@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-b0@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-b0@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c15@pooled-41 (pooled dsharpe vs ov-m-c15 -0.003, se 0.003, z -0.97; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c15@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c15@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c15@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c30@pooled-41 (pooled dsharpe vs ov-m-c30 -0.004, se 0.003, z -1.09; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c30@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c30@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-c30@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-x@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-x@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d-x@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-australia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-austria"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-belgium"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-canada"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-france"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-germany"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-hongkong"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-japan"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-netherlands"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-singapore"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-spain"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-switzerland"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@dev13-uk"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-dbc"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-eem"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-efa"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-ief"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-iwm"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-lqd"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-slv"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@etf8-vnq"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":0.5,"variant":"ov-d@pooled-41 (pooled dsharpe vs ov-m -0.003, se 0.003, z -0.90; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-durbl"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-enrgy"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-hitec"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-hlth"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-manuf"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-nodur"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-other"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-shops"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-telcm"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@us10-us-utils"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-brazil"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-india"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-indonesia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-israel"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-italy"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-korea"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-malaysia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-mexico"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-newzealand"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-d@wide10-taiwan"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-b0@pooled-41"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-b0@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-b0@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-b0@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c15@pooled-41"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c15@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c15@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c15@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c30@pooled-41"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c30@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c30@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-c30@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-x@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-x@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m-x@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-australia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-austria"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-belgium"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-canada"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-france"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-germany"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-hongkong"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-japan"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-netherlands"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-singapore"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-spain"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-switzerland"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@dev13-uk"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-dbc"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-eem"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-efa"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-ief"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-iwm"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-lqd"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-slv"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@etf8-vnq"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@pooled-41"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-durbl"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-enrgy"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-hitec"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-hlth"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-manuf"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-nodur"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-other"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-shops"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-telcm"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@us10-us-utils"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-brazil"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-india"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-indonesia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-israel"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-italy"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-korea"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-malaysia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-mexico"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-newzealand"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-m@wide10-taiwan"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-b0@pooled-41 (pooled dsharpe vs ov-m-b0 -0.007, se 0.005, z -1.40; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-b0@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-b0@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-b0@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c15@pooled-41 (pooled dsharpe vs ov-m-c15 -0.007, se 0.004, z -1.50; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c15@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c15@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c15@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c30@pooled-41 (pooled dsharpe vs ov-m-c30 -0.007, se 0.004, z -1.59; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c30@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c30@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-c30@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-x@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-x@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w-x@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-australia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-austria"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-belgium"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-canada"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-france"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-germany"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-hongkong"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-japan"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-netherlands"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-singapore"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-spain"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-switzerland"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@dev13-uk"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-dbc"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-eem"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-efa"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-ief"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-iwm"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-lqd"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-slv"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@etf8-vnq"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":0.5,"variant":"ov-w@pooled-41 (pooled dsharpe vs ov-m -0.006, se 0.004, z -1.45; weekly sharpe)"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@six-s"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us-us-a"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us-us-b"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-durbl"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-enrgy"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-hitec"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-hlth"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-manuf"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-nodur"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-other"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-shops"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-telcm"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@us10-us-utils"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-brazil"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-india"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-indonesia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-israel"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-italy"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-korea"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-malaysia"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-mexico"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-newzealand"}
+{"idea":"vol-reset-1","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":"ov-w@wide10-taiwan"}
+{"idea":"wide-31-filtered-set","seen":"2026-12-02T17:41:35Z","sharpe":null,"variant":null}
