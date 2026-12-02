@@ -7,8 +7,9 @@ t and the 40 shifted t (k = 13..52) on the kept rows; a random pseudo-episode be
 (seed 5656, 200 draws); and the rho_k table (`panelnull`).
 
 No download: cached ALFRED files and French returns through `hhcredit1` / `gatenull5`
-(imported, not edited). W55's dose is rebuilt here from house-price-1's cached files (PR #261 not
-merged). The cached files are untrusted downloads: run with `python -I`.
+(imported, not edited). W55's dose is rebuilt from house-price-1's cached files; identical to
+houseprice1.doses on main (#261 merged). The cached files are untrusted downloads: run with
+`python -I`. One generator (SEED) is shared sequentially across the gates and benchmarks.
 
     uv run python -I research/lib/panelepisodes1.py   # -> results/panel-episodes-1.md
     uv run python -I research/lib/panelepisodes1.py posthoc  # shown after the run
@@ -43,7 +44,8 @@ EPISODES = (
     pn.Episode("E5 GFC US/GB", ("US", "GB"), mi(2007, 1), mi(2009, 12)),
 )
 
-# W55 `house-price` (house-price-1, PR #261): Q<ISO2>R628BIS, 3-year 100 x log change.
+# W55 `house-price` (house-price-1, #261 merged): rebuilt from its cached files; identical to
+# houseprice1.doses on main. Q<ISO2>R628BIS, 3-year 100 x log change.
 W55_DIR = "house-price-1/alfred/2026-12-02"
 W55_FIRST_VINTAGE = "2014-06-08"
 W55_FIRST_D = hc.qi(2014, 2)

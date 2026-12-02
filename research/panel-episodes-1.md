@@ -24,12 +24,13 @@ earlier-dose ("shifted", k = 13..52 quarters) nulls leaning toward the predicted
    and 0.35 (W55), beyond 92-100% of 200 random pseudo-episode drops of the same shape (random
    median move about 0, 95th percentile +0.29 to +0.47).
 2. **By the card's rule** (median at least half-way to zero and beyond the 90th percentile):
-   W53 and W54 **carried by the shared episodes** (0.60 vs half-way 0.45; 0.61 vs 0.60, a hair
-   over), W55 **not carried** (0.35 vs 0.37, a hair under). All three verdicts sit at the
+   W53 and W54 **carried by the shared episodes** (0.600 vs half-way 0.455; 0.607 vs 0.603, a
+   hair over), W55 **not carried** (0.348 vs 0.372, a hair under). All three verdicts sit at the
    threshold: read them as "about half of the lean", not as a clean split.
 3. **One episode does most of it in all three gates: Japan's bust** (JP outcome years
    1990-1998, 39 rows): alone it moves the median 0.45 / 0.37 / 0.30 (percentile 98-100 of its
-   own random benchmark; the median random move is 0.00), just short of half-way in each, so
+   own random benchmark; the median random move is 0.00), short of half-way in each (W53 by a
+   hair, 0.452 vs 0.455; W55 0.30 vs 0.37; W54 0.37 vs 0.60), so
    "carried by one episode" is not met anywhere. Nordic, Asian and GFC US/GB drops move it
    by -0.07 to +0.07; the euro periphery by +0.09 to +0.17.
 4. **The true t leans on a different episode.** Dropping the euro periphery moves the true t
@@ -90,7 +91,15 @@ E1, E3, E5 alone: median moves -0.07 to +0.07 in every gate (full table in the r
 
 All three gates reproduce their records exactly (W53 t -2.71, median -0.91, SD 1.20, rank 1,
 3,114 rows; W54 -1.20, -1.21, 1.34, rank 21, 3,077; W55 -1.37, -0.74, 0.55, rank 5, 2,500;
-W55's dose rebuilt here from house-price-1's cached files, PR #261 not merged).
+W55's dose rebuilt from house-price-1's cached files; identical to `houseprice1.doses` on main
+(#261 merged; checked, 2,815 market-quarters equal).
+
+Caveats on the benchmark. One generator (seed 5656) is shared sequentially across the gates and
+their benchmarks (W53 drop-all, W53 Japan, W54 drop-all, ...), so each gate's draws differ. The
+real drop-all removes more outcome rows than the median random drop (210 vs 178 / 175 for W53 /
+W54, percentile 93-94; W55 155 vs 144, percentile 60), but a similar number of shifted-fit rows
+(summed over the 40 shifts: percentile 57 / 64 / 51), so the median's move is not a by-product
+of dropping more placebo rows. Run after the card (post hoc check of the row counts).
 
 ## rho_k, pooled and within-market (`panelnull.rho_table`)
 
@@ -107,8 +116,8 @@ per market first. Full tables in the results file.
   *anti*-copies of the true dose, so an echo would push them the other way.
 
 Within-market and pooled rho_k tell the same story here (market dummies already absorb level
-differences in the fit); the within version is the one that matches the regression and is the
-default to show in future panel gates.
+differences in the fit); the within version is the one that matches the regression and would be
+the one to show (suggestion; adoption is the lead's).
 
 ## Post hoc (shown after the card's run, not carded)
 
@@ -129,8 +138,8 @@ shifted medians at -0.78 / -0.99 / -0.67: without Japan the other four episodes 
 - gate-null-5's reading ("a few slow country busts, any slow dose large in those markets 6-9
   years earlier fits") is half right: one named bust (Japan 1990-1998) carries about a third to
   a half of each lean, the other four named episodes little, and W54's core band none of it.
-- The true t and the placebo lean draw on different episodes, which is why they are nearly
-  uncorrelated (rho_k near 0) and why the lean did not flag the false W53 pass.
+- The true t and the placebo lean draw on different episodes; together with rho_k near 0 (a
+  dose-only property) this fits the lean saying little about the true fit.
 - Reusable: `panelnull.rho_table` (pooled + within-market rho_k), `drop_episodes`,
   `pseudo_episodes` (a random-drop benchmark) and `family`, for any future panel gate on
   `hhcredit1`'s design. Suggested (not adopted; adoption is the lead's): show the within-market
@@ -138,4 +147,4 @@ shifted medians at -0.78 / -0.99 / -0.67: without Japan the other four episodes 
 
 ## Size and data
 
-No download (0 bytes). Runtime under a minute on cached files; one process.
+No download (0 bytes). Runtime about a minute on cached files; one process.
