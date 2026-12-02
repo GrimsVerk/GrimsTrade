@@ -1,6 +1,6 @@
 # wide-35 card B: `claims-slowing`, does the US market earn more when labour-market shocks recover slowly?
 
-Lane wide-35, written 2026-12-02 (about 18:20 UTC), **before any dose was computed and before
+Lane wide-35, written 2026-12-02 (about 18:10 UTC; header and download times corrected to the commit clock, no rule text changed), **before any dose was computed and before
 any return was read for this rule** (card pushed first; the commit time is in git). Field:
 ecology (early-warning signals of critical transitions, "critical slowing down") applied to a
 labour-market state variable. Candidate K2 of `research/wide-35.md` (score 5, the tie-break
@@ -12,7 +12,7 @@ winner of K2-K4). Gate **W61**, replication **R61** fixed below. Card A
 - `fred.stlouisfed.org/robots.txt` (2026-12-02): all robots allowed except a few graph and
   search paths, crawl delay 1 s.
 - FRED `ICSA` (initial claims, seasonally adjusted, weekly, week ending Saturday) and `ICNSA`
-  (not seasonally adjusted), downloaded 2026-12-02 about 18:16 UTC with `fredgraph.csv`
+  (not seasonally adjusted), downloaded 2026-12-02 about 18:09 UTC with `fredgraph.csv`
   (keyless), cached under `wide-35/fred/2026-12-02/`: ICSA 56,292 bytes, sha256
   `0de31121f29da6baa5378877086cdc450447fdbd2d6186059f586bf79543f25b`; ICNSA 56,294 bytes,
   sha256 `bff2a2410b2d1a764fd4cd91f1fb41e5ad71574ab3c3c0b13c06738b1c417b64`. Seen: headers, the

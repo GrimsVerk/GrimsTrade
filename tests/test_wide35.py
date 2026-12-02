@@ -55,3 +55,25 @@ def test_build_windows_match_the_card() -> None:
     assert c["c12"] == sum(range(10, 22))  # m-10 .. m+1
     assert c["c1"] == 21.0
     assert math.isclose(c["rv"], math.log(6 * 0.01))
+
+
+def test_window_stats_ignore_a_linear_trend() -> None:
+    rng = np.random.default_rng(3)
+    e = rng.standard_normal(52)
+    a1, s1 = w.window_stats(e)
+    a2, s2 = w.window_stats(e + 5.0 + 0.3 * np.arange(52))
+    assert math.isclose(a1, a2, abs_tol=1e-9) and math.isclose(s1, s2, abs_tol=1e-9)
+    alt = np.array([(-1.0) ** i for i in range(52)])
+    assert w.window_stats(alt)[0] < -0.9
+
+
+def test_claims_window_uses_weeks_released_by_the_end_of_m_plus_1() -> None:
+    from datetime import date, timedelta
+
+    start = date(2000, 1, 1)  # a Saturday
+    weekly = [(start + timedelta(weeks=i), 100.0 + (i % 7)) for i in range(120)]
+    ac, sd = w.claims_indicators(weekly, w.mi(2001, 12))
+    # week ending 2000-12-23 is released Thursday 2000-12-28: the first full 52-week window
+    # (weeks 0..51) is released in 2000-12, so the first row is m = 2000-11
+    assert min(ac) == w.mi(2000, 11)
+    assert set(ac) == set(sd)
