@@ -208,13 +208,16 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 
 ### Open decisions for the lead/owner
 
-1. Lead: panel-episodes-1 (#262) suggests showing a within-market rho_k column and a "drop Japan
-   1990-98" cell beside every 21-market panel gate (helpers in `research/lib/panelnull.py`).
-   Not adopted.
-2. Lead: kfair-1's (#267) proposed k convention for own-vol books: rule X (k re-solved monthly
-   from past sigmas) for headline numbers; never mix k rules inside a pair; an exposure
-   statement on the card for crash/drawdown conditions; a margin or both-rules report for count
-   conditions. Not adopted.
+1. Adopted 2026-12-02 by run lead 2 (without owner review; the owner may reverse it):
+   panel-episodes-1's (#262) within-market rho_k column and "drop Japan 1990-98" cell beside
+   every new 21-market panel gate, descriptive only (never changes a verdict), plus the
+   pseudo-episode benchmark beside any "without 2008-2010" cell. Where: `docs/DECISIONS.md`,
+   `research/protocol.md` (last section), `panelnull.diagnostic_block` (lane conventions-1).
+2. Adopted 2026-12-02 by run lead 2 (without owner review; the owner may reverse it): kfair-1's
+   (#267) k convention for own-vol books, default for new cards (rule X headline; no mixed k
+   rules in a pair; exposure statement for crash/drawdown conditions; margin or both rules for
+   count conditions); old records not re-scored. Where: `docs/DECISIONS.md`,
+   `research/protocol.md` (last section) (lane conventions-1).
 3. Owner: the Yale ICF ruling (Lane queue item 1).
 4. Lead: the daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) has started 3.5-12.5 h
    late; the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed, and none
@@ -299,21 +302,27 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    fixed July t+1 lag): wrong sign, dead (item 15).
 10. Done and folded elsewhere: hh-credit-1's (a) panel shifted null (#259) and (b) corporate
    credit (#258); see item 14 for the panel lanes' open ideas.
-11. Risk sizing (#251, #253, #256, #263, #266, #267; each needs its own card). Done, do not redo:
+11. Risk sizing (#251, #253, #256, #263, #266, #267, #269, #271; each needs its own card). Done, do not redo:
    reset frequency (#263), fast cap and re-share on 23 non-US stock indices (#266), and the
    k-rule check kfair-1 (#267): in-sample constant k against an expanding monthly k
    (`kfair1.expanding_k_x`, works on session data) for fastcap-1, reshare-1, conformal-1,
    vol-reset-1 and fastcap-stocks-1. Own Sharpe flattered +0.03..+0.06 on the six, ~0 on US
    1930-1993, +0.015 pooled; same-rule differences move <= 0.026, mixed-rule ones (one book
    in-sample) 0.035-0.047. No Sharpe condition flips; fastcap-stocks-1's `fc-ewma10` K4 count
-   goes 8 -> 9 of 23 (would pass, description only; D unchanged at -0.029). Its proposed
-   convention is open decision 2 above. In flight: #269 calm-drag-2 (fast-vol spikes outside
-   crashes, trend state, a trend-gated fast cap; low prior).
+   goes 8 -> 9 of 23 (would pass, description only; D unchanged at -0.029). Its convention was
+   adopted 2026-12-02 (open decisions item 2 above). #269 calm-drag-2 dead (G1).
+   ownvol-invested-1 (#271, do not redo): sigma from the last 52 invested weeks instead of
+   sigma52 with flat weeks as 0 is dead on K1-K3 (pooled-41 -0.010, SE 0.016; US-A -0.092,
+   SE 0.031; crash loss per share x1.14). sigma52's zeros raise the share for ~6 months after a
+   re-entry, which (post hoc) earns ~2x the usual return per risk (the six the reverse, 4
+   re-entries).
    Open: (a) the same fast-cap books on non-stock single markets (bonds, commodities, FX) with
    their own crash calendars; (b) a loss-gated re-share trigger (fast share < 0.75 x slow AND
    sleeve drawdown >= X; US 1930-1993 must carry it; low prior: a tuned second look at the same
    windows, and US-A already fails K3 at -1.23 SE); (c) no-trade band width for own-vol (low
-   prior; without the band daily resets lose, #263).
+   prior; without the band daily resets lose, #263); from #271: (d) check the re-entry phase on
+   data it did not use (pre-1927 P4 stocks, pooled-2 bonds/FX) before any explicit re-entry
+   lean; (e) asset-return sigma (the brief's reading), low prior.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
@@ -339,7 +348,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (e) gate-null-5's null study on another outcome panel (JST equities, or French
    local-currency returns);
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
-   (`panelnull.pseudo_episodes`) beside them.
+   (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
+   for new gates: `research/protocol.md`, last section).
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in

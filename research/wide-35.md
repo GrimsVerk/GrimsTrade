@@ -3,15 +3,17 @@
 Research run wide-35, 2026-12-02 (WIDER lane, from about 18:00 UTC). Branch `wide-35` (from
 `main` 6c20f95), PR into `main`. Research only: fake money, keyless public data, no change to the
 gym, the daily runner or the live strategies. Train only: no return after 2025-10 and no data
-release dated after 2025-11-30 is used.
+release dated after 2025-11-30 is used, except W61's `ICSA`, the 2026-12-02 vintage (seasonal
+factors revised in spring 2026); see Step 4.
 
 Task (run lead): bring in hypotheses from other fields (ecology, physics, epidemiology,
 seismology, signal processing, hydrology) that the record has not tried; score 3-5 with the
 `ideas.md` convention; card and gate the best one or two as W60 / W61.
 
 **Count carried in**: `main` after #268 = 122 mechanisms / 29 tested by a strategy / 56 gates;
-PR #274 (wide-34, open) adds W59 (counted under W38) and leaves W60 unused, so this run takes
-**W60** (and W61 if a second candidate is gated).
+#274 (wide-34, merged) added W59 (counted under W38) and left W60 unused, so this run takes
+**W60** (and W61 if a second candidate is gated). W60, left unused by wide-34, now names
+`inflation-memory`.
 
 ## Step 1. What the suggested directions already have in the record
 
@@ -116,7 +118,7 @@ long bonds lost. Without 2020-2023 the slope is near zero (t -0.22). The yield-l
 inflation-level controls change nothing, so the dose is not the `ts-value` family in disguise;
 it is simply not priced as the card said, at least not at twelve months.
 
-Count after W60 alone: 123 mechanisms, 58 gates (with #274's W59). The run's final count is
+Count after W60 alone: 123 mechanisms, 58 gates (on `main` after W59). The run's final count is
 at the end of Step 4.
 
 Do not redo: inflation persistence (DFA, Hurst or AR-sum) as a US term-premium dose at a
@@ -125,8 +127,10 @@ twelve-month horizon.
 ## Step 4. W61 `claims-slowing` gate
 
 Card [`cards/wide-35b.md`](cards/wide-35b.md), written after W60's result and pushed before any
-claims value was read (6c6d1f5, 18:11 UTC; header and download times then corrected to the
-commit clock, no rule text changed). It gates only the premium reading (b > 0); the ecology
+claims value was read (6c6d1f5, 18:11:53 UTC; header time then corrected to the commit clock,
+no rule text changed). Correction: the card's download time says about 18:09 UTC; the files
+were written at 18:11:20 UTC, 33 seconds before the card's commit; no value was read either
+way. It gates only the premium reading (b > 0); the ecology
 crash reading (b < 0) fails F1 and is not tested. Code `research/lib/wide35.py w61` and two
 more offline tests pushed before the first run (145ec87). Result:
 [`results/claims-slowing.md`](results/claims-slowing.md).
@@ -136,8 +140,7 @@ more offline tests pushed before the first run (145ec87). Result:
 One new keyless download (host `fred.stlouisfed.org`, robots.txt read first: all robots
 allowed, crawl delay 1 s; two files 2 s apart): `ICSA` and `ICNSA` `fredgraph.csv`, 112,586
 bytes in all, cached under `wide-35/fred/2026-12-02/` (hashes on the card). `ICNSA` was not used
-(the card names why). `ICSA` is the latest vintage: seasonal factors revised for about five years
-back each spring (stated limitation). **Smoothing screen** on weekly log ICSA levels: `raw` in
+(the card names why). `ICSA` is the 2026-12-02 vintage, not as-known for any row: each week's seasonally adjusted value uses factors re-estimated up to five years after the week, and the spring-2026 revision (after the 2025-11-30 cut) rewrote about 2021-2025. This departs from `protocol.md`'s macro rule (revised series from ALFRED vintages); the gate fails, so it cannot have produced a pass. A post-review check on the unrevised `ICNSA` with a past-only seasonal adjustment is shown in Step 4. **Smoothing screen** on weekly log ICSA levels: `raw` in
 all four periods (acf1 of weekly changes -0.32, -0.21, -0.20 in 1967-2019; +0.32 in 2020-2025,
 VR6 1.50, the pandemic jump and its decay, still `raw` by the card thresholds).
 
@@ -172,11 +175,25 @@ phase SD 1.23. The gate's t is inside both nulls.
 Reading (no rule): a weak positive slope, stable across halves and without the pandemic years,
 and the variance reading points the same way; none of it is near the bar. In the premium reading
 nothing distinguishes slow recovery of layoffs from noise at a twelve-month horizon; in the crash
-reading (not gated) the sign is wrong, so the record gives no support to critical slowing down
-as a warning for the US market either.
+reading (not gated) the sign is wrong on `ICSA`, so the record gives no support to critical
+slowing down as a warning for the US market either.
+
+**Post-review checks (shown, not gating; `research/lib/wide35.py review`)**:
+
+- As-known W61: the same rule on the unrevised `ICNSA` after a past-only seasonal adjustment
+  (ln x(w) minus the mean over the five previous years of that week's deviation from its
+  centred 52-week mean; 52-week years drift about one day a year): b -8.48% per unit, t -1.05,
+  405 rows, shifted rank 34 of 41 on t (dose 1978-05 .. 2025-09). The sign flips against
+  `ICSA`'s +0.69: the slope rests on how the seasonal pattern is removed, and neither version is
+  near the bar in either direction.
+- W60 rho_k (correlation of D(m) with D(m-k) on the gate rows) at the top shifts: k 25 +0.26,
+  k 27 +0.23, k 29 +0.26 (shifted t +2.50, +2.45, +1.70); k 37 and 39 -0.11 (t -2.06, -2.61).
+  The 120-month DFA window means a 25-27-month shift still shares about 95 of its 120 months,
+  so the top shifted t are partly echoes of the dose; the gate's own t (-0.62) is far from them
+  either way.
 
 **Count after this run** (W60 and W61 are new mechanisms): **124 mechanisms, 29 tested by a
-strategy, none passed; 59 gates (with #274's W59; 58 if #274 is not merged first), four
+strategy, none passed; 59 gates, four
 kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 /
 124 = 0.00081.**
 

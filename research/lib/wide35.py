@@ -161,6 +161,22 @@ def claims_indicators(
     return ac, sd
 
 
+def past_seasonal(weekly: Sequence[tuple[date, float]], years: int = 5) -> list[tuple[date, float]]:
+    """exp of ln x(w) - mean over j=1..years of [ln x(w-52j) - mean ln x(w-52j-26 .. w-52j+25)];
+    past weeks only (a review check of W61 on ICNSA, not on a card)."""
+    lx_ = [math.log(v) for _, v in weekly]
+    out: list[tuple[date, float]] = []
+    for i, (d, _) in enumerate(weekly):
+        if i - 52 * years - 26 < 0:
+            continue
+        sf = 0.0
+        for j in range(1, years + 1):
+            c = i - 52 * j
+            sf += lx_[c] - sum(lx_[c - 26 : c + 26]) / 52
+        out.append((d, math.exp(lx_[i] - sf / years)))
+    return out
+
+
 def parse_rf(text: str, last: int = LAST) -> dict[int, float]:
     """Monthly RF (%) from the French factors CSV text."""
     out: dict[int, float] = {}
@@ -489,8 +505,45 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
     print(text)
 
 
+def review_checks() -> None:  # pragma: no cover - needs the cache
+    """Post-review diagnostics (shown, not gating): W60 rho_k at the top shifts; W61 on ICNSA
+    with a past-only seasonal adjustment (as-known: ICNSA is not revised)."""
+    import long_x as lx
+    from wide27 import parse_factors
+    from wide28 import build as build_mkt
+    from wide28 import parse_daily
+
+    from grimstrade.cache import cache_root
+
+    root = cache_root()
+    cpi = {k_of(d): v for d, v in lx.parse_alfred((root / CPI).read_text()) if k_of(d) <= CPI_LAST}
+    dose = detrend(rolling(seasonal_adjust(inflation(cpi)), "dfa"))
+    rows = [m for m in range(ROWS[0], ROWS[1] + 1) if m in dose]
+    for k in (25, 27, 29, 37, 39):
+        a = np.array([dose[m] for m in rows])
+        b = np.array([dose[m - k] for m in rows])
+        print(f"W60 rho_k k={k}: {np.corrcoef(a, b)[0, 1]:+.3f}")
+    nsa = lx.parse_alfred((root / ICSA.replace("ICSA", "ICNSA")).read_text())
+    with zipfile.ZipFile(root / FACTORS) as z:
+        mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
+    with zipfile.ZipFile(root / DAILY) as z:
+        daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
+    ac, _ = claims_indicators(past_seasonal(nsa), LAST - 1)
+    d61 = detrend(ac)
+    spec = Spec(h=12, lags=12, first=ROWS[0], last=ROWS[1])
+    grows = {m: r for m, r in build_mkt(mkt, daily, spec).items() if m in d61}
+    b, t, n = fit(grows, d61, spec)
+    ts_shift = [fit(grows, d61, spec, k)[1] for k in SHIFTS]
+    print(
+        f"W61 on ICNSA, past-only seasonal: b {b:+.3f}, t {t:+.2f}, rows {n}, "
+        f"shifted rank {pos_rank(t, ts_shift)} of 41; dose {ym(min(d61))} .. {ym(max(d61))}"
+    )
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "w61":
+    if len(sys.argv) > 1 and sys.argv[1] == "review":
+        review_checks()
+    elif len(sys.argv) > 1 and sys.argv[1] == "w61":
         main_w61()
     else:
         main()
