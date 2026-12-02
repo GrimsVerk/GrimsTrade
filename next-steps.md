@@ -406,8 +406,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    single drops (5 of 6). The true slopes rest on other markets than the placebo bands (except
    W54's Ireland). No null for the halving shares. Open: (j1) DEEPER, a null for "rests on <= 2
    markets" (pair-drop halving share of the gate's own shifted or surrogate fits with |t| near
-   |t_true|); (j2) WIDER, the same table on W66 (after #291) and, with a fixed-seed triple
-   sample, on the daily event panels W40 and W18.
+   |t_true|); (j2) WIDER, the same table with a fixed-seed triple sample on the daily event
+   panels W40 and W18. W66 (merged later) was run post hoc: rests on Germany plus one other.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in

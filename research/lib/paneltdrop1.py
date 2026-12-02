@@ -298,6 +298,17 @@ def load_gate(name: str) -> GateDef:  # pragma: no cover - needs the cache
         dose = im.demean(own, im.GATE)
         rows = im.rows_for(im.relative(ex, im.GATE), dose, *im.ROWS)
         return _rowlist_gate(name, (-0.70, 2461), rows, lambda rr: im.fit(rr, dose))
+    if name == "W66":  # post hoc: merged (#291) after the card was pushed
+        import inflmemxc1 as im
+        import wide39 as w39
+
+        cpi, ex, _, _ = im.load()
+        own = {c: im.detrend(w39.country_unc(cpi[c])) for c in im.WITH_US}
+        dose = im.demean(own, im.GATE)
+        rows = im.rows_for(im.relative(ex, im.GATE), dose, *im.ROWS)
+        return _rowlist_gate(
+            name, (-1.59, 2461), rows, lambda rr: im.fit(rr, dose), "gate, post hoc"
+        )
     if name == "R53":
         import hhcredit1 as hc
         import hhcredit1_r53 as r53
@@ -354,6 +365,9 @@ GATES = (
     "W64",
     "R53",
 )
+
+
+POSTHOC = ("W66",)  # run only by name, after the card's run (wide-39 merged later)
 
 
 def capture_design(call: Callable[[], object]) -> tuple[np.ndarray, np.ndarray, int]:
@@ -477,7 +491,7 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
-    names = [a for a in argv if a in GATES] or list(GATES)
+    names = [a for a in argv if a in (*GATES, *POSTHOC)] or list(GATES)
     full = names == list(GATES)
     out = [
         f"# panel-tdrop-1, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
@@ -487,7 +501,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         "t when s x t_drop <= |t_true| / 2 (s = sign of the true t; covers a sign cross).",
     ]
     sums: list[dict[str, Any]] = []
-    target = RESULTS / ("panel-tdrop-1.md" if full else "panel-tdrop-1-partial.md")
+    tag = "-".join(n.lower() for n in names)
+    target = RESULTS / ("panel-tdrop-1.md" if full else f"panel-tdrop-1-{tag}.md")
     for nm in names:
         lines, s = gate_report(nm)
         out += lines
@@ -508,7 +523,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
             continue
         ss: list[SizeSummary] = s["sums"]
         out.append(
-            f"| {s['gate']}{' (R)' if s['kind'] != 'gate' else ''} | {s['n_m']} | {f(s['t'])} | "
+            f"| {s['gate']}{'' if s['kind'] == 'gate' else ' (' + s['kind'] + ')'} | "
+            f"{s['n_m']} | {f(s['t'])} | "
             + " | ".join(
                 f"{len(sm.halving)} of {sm.computable} ({100 * sm.share_halve:.1f}%)"
                 + (" sample" if sm.sampled else "")

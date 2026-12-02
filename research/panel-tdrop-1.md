@@ -68,6 +68,17 @@ unchanged.
 No drop's fit was undefined (all computable). Market codes are each lib's own (ISO2 on the
 French/BIS panels, ISO3 on JST and W41).
 
+## Post hoc: W66 (merged after the card)
+
+W66 `inflation-uncertainty` (wide-39, #291) was merged into main during this lane, after the
+card (which skipped it as unmerged) and after the card's run. Run afterwards with the same code
+and rule (`paneltdrop1.py W66`, loader added post hoc; results
+[`results/panel-tdrop-1-w66.md`](results/panel-tdrop-1-w66.md)); not part of the card's run.
+Reproduced (t -1.59, 2,461 rows, 7 markets of W63's bond panel). Halved by 0 of 7 single drops,
+3 of 21 pairs (CH + DE -0.55, DE + JP -0.75, DE + SE -0.77; Germany in all three; drop DE alone
+-1.04 against the line -0.80) and 10 of 35 triples (28.6%); FWL DE 38%, CH 36%, SE 22%, CA -28%.
+Line: **true t rests on <= 2 markets** (Germany with one other), like the other mid-t failures.
+
 ## Selected cells
 
 | Gate | the drop nearest zero, by size (t) | the drop furthest from zero (t) |
@@ -135,7 +146,7 @@ No download (0 bytes). Run time about one minute for all 14 gates (exhaustive: 1
 
 ## Rows in `tries.md`
 
-Fourteen `note` rows (one per gate, the card's run), none counted as a try of a strategy or a
+Fourteen `note` rows (one per gate, the card's run) and one post hoc row (W66), none counted as a try of a strategy or a
 gate.
 
 ## Next
