@@ -39,45 +39,61 @@ six (-0.011, SE 0.018).**
 Secondary (`ov-w` minus `ov-m`): US-A +0.002 (SE 0.012), pooled -0.006 (SE 0.004, z -1.45), six
 -0.009 (SE 0.016): fails all three as well. **Nothing changes anywhere.**
 
-## Where the +0.047 came from (tie-back, descriptive)
+## Where the +0.047 came from (tie-back, descriptive, post hoc: not on the card)
 
 On the six, `ov-d` is reshare-1's `slow-d` exactly (Sharpe 1.061 in both), and `ov-d` minus the
-frozen `own_vol_70` reproduces fastcap-1's side note: **+0.047 (SE 0.022)**. Splitting it with
-the books of this run (Sharpe):
+frozen `own_vol_70` reproduces fastcap-1's side note: **+0.047 (SE 0.022)**. The split below is
+post hoc (the card did not plan it) and uses **one order of three steps**; other orders split
+the total differently. Sharpe, with each step's paired-bootstrap SE (the k step's pair,
+`ov-m` minus `ov-m-x`, was added to the code after the verdict and re-run; no other number
+changed and no tries rows were added):
 
-| Step on the six | Sharpe | Change |
+| Step on the six | Sharpe | Change (SE) |
 |---|---:|---:|
 | `own_vol_70` (monthly, expanding k from 24 monthly sigmas, lag 1, no band) | 1.014 | |
-| `ov-m-x` (monthly, expanding k from daily sigmas, 1-year warm-up, lag 2, band 0.05) | 1.037 | +0.023 |
-| `ov-m` (monthly, constant in-sample k) | 1.072 | +0.035 |
-| `ov-d` (daily, constant in-sample k) | 1.061 | -0.011 |
+| `ov-m-x` (monthly, expanding k from daily sigmas, 1-year warm-up, lag 2, band 0.05) | 1.037 | +0.023 (0.017) |
+| `ov-m` (monthly, constant in-sample k) | 1.072 | +0.035 (0.017) |
+| `ov-d` (daily, constant in-sample k) | 1.061 | -0.011 (0.018) |
 
-So the sighting is the in-sample constant k (+0.035: k matched over the whole window, not
-tradable) plus the frozen book's lag, band and warm-up details (+0.023, not split further);
-daily resets themselves take a little away. On US-A the same constant-k advantage is not there
-(`ov-m-x` minus `own_vol_70` +0.005, SE 0.005).
+In this order, the sighting splits into the in-sample constant k (+0.035: k matched over the
+whole window, not tradable) plus the frozen book's lag, band and warm-up details (+0.023, not
+split further), with daily resets taking a little away. The k step also moves the aimed share
+from 0.70 to the matched 0.66; on the six that is negligible (realised 0.656 against 0.660).
+The same walks on the US frames:
+
+- US-A: 0.778 (`own_vol_70`) -> 0.783 (details +0.005, SE 0.005) -> 0.798 (constant k +0.015,
+  SE 0.035, mixed with a share change from 0.79 to 0.66) -> 0.802 (daily +0.005, SE 0.013).
+- US-B: 0.623 -> 0.642 (details +0.020, SE 0.021) -> 0.643 (constant k +0.001, SE 0.003) ->
+  0.643 (daily -0.001, SE 0.011).
+
+The US tie-backs differ from fastcap-1's side note (US-A +0.014 there, +0.024 here for `ov-d`
+minus `own_vol_70`) because fastcap-1's twin was matched to its fast book's share (0.72 on
+US-A), not to 0.66.
 
 ## Why frequency hardly matters here (descriptive)
 
 - **sigma52 moves slowly and only once a week.** It is a 52-week window of weekly sums, so the
   share target changes by little from week to week; a monthly book's sigma is at most four weeks
-  older than a daily book's. The daily book differs from the weekly one only by trading back to
-  target when the drifted share leaves the 0.05 band (card's mechanism note).
+  older than a daily book's. The daily book differs from the weekly one mainly by trading back
+  to target when the drifted share leaves the 0.05 band (card's mechanism note), and a little in
+  information: the daily book acts on a new sigma52 on the Monday after the week closes, the
+  weekly (Friday) book up to five days later.
 - **Turnover and costs are tiny at every frequency.** With the band, turnover a year is 0.22
   (daily), 0.21 (weekly), 0.20 (monthly) on the six; 0.24 / 0.25 / 0.22 on US-A; mean over the
   41 markets 0.25 / 0.25 / 0.23. Reset cost is about 0.01% a year at 5 bps, 0.07% at 30 bps.
   Costs change no sign: at 15 and 30 bps the contrasts move by at most 0.001 (frames) and 0.0007
   (pooled).
 - **Without the band, daily resets lose.** `-b0` (trade to target at every decision): the daily
-  book trades 200-300 times a year on the frames and the contrast turns more negative: six
-  -0.028 (SE 0.016), US-B -0.011 (0.009), pooled -0.007 (SE 0.0035, z -2.00). Rebalancing the
-  drift back to target every day cuts the winners of the trend sleeve a little; it costs more in
-  Sharpe than in fees.
+  book trades 200-300 times a year on the frames, and daily resets lose on the six, US-B and
+  pooled (-0.028, SE 0.016; -0.011, SE 0.009; -0.007, SE 0.0035; z -1.68 / -1.22 / -2.00), flat on
+  US-A (-0.001, SE 0.011). A guess, not tested: rebalancing the drift back to target every day
+  trims the trend sleeve's winners a little; it costs more in Sharpe than in fees.
 - **Crash windows:** on US-A the daily and weekly books lose a little less in the 25 fast falls
   (crash loss 1.106 / 1.117 against 1.168 monthly; crash + rebound -0.349 / -0.330 against
   -0.493) and earn a little less on calm days (8.00% / 8.03% against 8.38% a year), so Sharpe is
   level. On the six the crash measures are level (0.278 / 0.274 / 0.282).
-- **Pooled groups (post hoc, eight looks, not a test):** developed indices -0.015 (z -2.39), ETFs
+- **Pooled groups (post hoc, eight looks: four groups x two contrasts, daily and weekly, at the
+  base settings; not a test):** developed indices -0.015 (z -2.39), ETFs
   +0.012 (z +1.91), US industries and wider indices about 0; 16 of 41 markets have daily ahead.
   The before-1994 subset (+0.013, z +1.43) leans the other way from the full pool; with SEs of
   0.003-0.010 these are all within a few hundredths of a Sharpe point, far below anything that
@@ -124,11 +140,16 @@ reshare-1's `slow-d` and `own_vol_70` is fastcap-1's: neither is logged again. T
   but fastcap-1 (#253) closed fast forecasts as a size cap on this sleeve.
 - The pooled markets share crash calendars (pooled-1); the joint year-block bootstrap keeps that
   correlation in the SE.
+- P1 and P2 are not fully independent of each other: pooled-41 includes the ten US industries
+  from 1928, which overlap US-A's 1930-1993 market. Both fail, so the overlap does not change the
+  verdict.
 
 ## Do not redo
 
 Daily or weekly resets of sigma52 own-vol on the `tsmom12` sleeve against monthly, with the k
 rule, mean share, lag, band and costs held equal: no effect on US 1930-1993 (+0.005, SE 0.013),
 on pooled-1's 41 markets (-0.003, SE 0.003) or on the six (-0.011, SE 0.018); without the band
-daily resets lose. fastcap-1's +0.047 side note came from the in-sample constant k and the frozen
-book's lag/band/warm-up details, not from reset frequency.
+daily resets lose on the six, US-B and pooled (z -1.68 / -1.22 / -2.00), flat on US-A (-0.001,
+SE 0.011). fastcap-1's +0.047 side note splits (post hoc, in one order) into the in-sample
+constant k (+0.035) and the frozen book's lag/band/warm-up details (+0.023), not reset frequency
+(-0.011).
