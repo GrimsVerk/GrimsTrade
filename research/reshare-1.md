@@ -71,8 +71,8 @@ changes anywhere.**
   they are the same for every N). Post hoc split of calm days (not a test): inside episodes the
   re-share book holds 0.54 against the twin's 0.70 and earns 4.5 points a year less on those days
   (the fast cap: 0.48 and -7.4 points); outside episodes it holds 0.74 against 0.66 and earns 0.5
-  points less. Calm-day volatility is lower (7.6% against 8.6% a year) but not by enough. Most
-  episodes start on calm-market volatility spikes, and the first weeks of each, when the floor is
+  points less. Calm-day volatility is lower (7.6% against 8.6% a year) but not by enough. Episodes
+  mostly start on calm-market volatility spikes (not counted), and the first weeks of each, when the floor is
   still low, are exactly the cost fastcap-1 found: the fast cap removes return with risk.
 - **Where (post hoc, same books, not a test):** 1997-2012 d +0.001 (SE 0.050) against the twin;
   2013-2025 d -0.140 (SE 0.105). As in fastcap-1, the loss sits in the coin years. On US-B
@@ -90,7 +90,8 @@ With the same constant in-sample k as the twin, `fc-ewma10` is d -0.131 (SE 0.06
 against 0.278, crash + rebound -0.012 against -0.001: still dead on K2 and K3. On US-A the
 symmetric k changes fastcap-1's picture: K1 holds (0.807 against 1.106) and K2 holds (-0.308
 against -0.349), K3 still fails (d -0.126, SE 0.057). On US-B `fc-ewma10` holds all three (shown).
-fastcap-1's verdict stands; its US-A K1 and K2 failures were partly the k rule.
+fastcap-1's verdict stands; its US-A K1 and K2 failures came partly from the k rule and the lower matched share (0.66
+against 0.72).
 
 ## Card against run (deviations and disclosures)
 
