@@ -1,6 +1,6 @@
 # patent-gate-1 card: `patent-surge`, does a country's market beat its peers in the year after its US patent grants grew faster than theirs?
 
-Lane patent-gate-1, written 2026-12-02 (about 12:20 UTC), **before any return was read for this
+Lane patent-gate-1, written 2026-12-02 (about 11:57 UTC), **before any return was read for this
 rule** (card pushed first; the commit time is in git). Field: patent administration (grant
 flows). Candidate O1 of `research/wide-27.md` (scored 6, parked on data; `research/patent-1.md`).
 Gate **W50** (reserved for this lane by the run lead; another lane uses W48-W49), replication
@@ -19,7 +19,7 @@ below); that check does not change the rule.
 ## What was seen before this card (disclosed)
 
 - FRED `fredgraph.csv?id=PATENT4N<ISO2>UTILITY` for the 21 Ken French international markets
-  (AU AT BE CA DK FI FR DE HK IE IT JP MY NL NZ NO SG ES SE CH GB), fetched 2026-12-02 11:55 UTC
+  (AU AT BE CA DK FI FR DE HK IE IT JP MY NL NZ NO SG ES SE CH GB), fetched 2026-12-02 about 11:54 UTC
   (curl's default UA, 2 s apart; robots.txt read first: `fredgraph.csv` allowed), cached under
   `patent-gate-1/fred/2026-12-02/`: each file 29 rows, 1992-01-01 .. 2020-01-01. The only values
   seen: Japan's first two rows (1992 21,925; 1993 22,293) shown by a `head` on the format. No
@@ -28,7 +28,7 @@ below); that check does not change the rule.
 - Wayback Machine: the availability API (archive.org robots.txt allows it) lists snapshots of
   USPTO's PTMT table `cst_utl.htm` ("Patent Counts by Country/State and Year, Utility Patents")
   at 2004-10-23, 2008-05-31 and 2012-06-01. The CDX index and the 2004 page itself answered 429
-  (too many requests) at 12:05-12:10 UTC: no content seen.
+  (too many requests) at about 11:55-11:56 UTC: no content seen.
 - Ken French international country returns (`F-F_International_Countries.zip`, cached by
   data-long-4 on 2026-11-24): file list only. Other lanes (wide-25's W41, data-long-4) have read
   these returns, never against a patent dose.
