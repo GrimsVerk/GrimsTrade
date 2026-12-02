@@ -302,7 +302,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    fixed July t+1 lag): wrong sign, dead (item 15).
 10. Done and folded elsewhere: hh-credit-1's (a) panel shifted null (#259) and (b) corporate
    credit (#258); see item 14 for the panel lanes' open ideas.
-11. Risk sizing (#251, #253, #256, #263, #266, #267, #269, #271; each needs its own card). Done, do not redo:
+11. Risk sizing (#251, #253, #256, #263, #266, #267, #269, #271, #276; each needs its own card). Done, do not redo:
    reset frequency (#263), fast cap and re-share on 23 non-US stock indices (#266), and the
    k-rule check kfair-1 (#267): in-sample constant k against an expanding monthly k
    (`kfair1.expanding_k_x`, works on session data) for fastcap-1, reshare-1, conformal-1,
@@ -320,9 +320,16 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    their own crash calendars; (b) a loss-gated re-share trigger (fast share < 0.75 x slow AND
    sleeve drawdown >= X; US 1930-1993 must carry it; low prior: a tuned second look at the same
    windows, and US-A already fails K3 at -1.23 SE); (c) no-trade band width for own-vol (low
-   prior; without the band daily resets lose, #263); from #271: (d) check the re-entry phase on
-   data it did not use (pre-1927 P4 stocks, pooled-2 bonds/FX) before any explicit re-entry
-   lean; (e) asset-return sigma (the brief's reading), low prior.
+   prior; without the band daily resets lose, #263); from #271: (d) DONE by #276
+   (reentry-lean-1, do not redo): the re-entry phase replicates on P4 + pooled-2's 21 bonds/FX
+   (J25 phase-minus-other Sharpe +0.28, z 1.99; P4 only 2/4; COM8 -0.26); depth-binned control
+   z 1.44 (not shown beyond a rebound effect); the explicit lean book passes KB1-KB3 as carded
+   (+0.023, z 2.18) but holds more (share 0.74 vs 0.68): against a share-matched twin +0.015
+   (z 1.42, post hoc), and B does not follow A (corr +0.39; part is "less own-vol", COM8
+   -0.075). Follow-ups from #276: (d1) a carded depth-matched placebo (same lean at invested
+   dates of equal depth without a re-entry, and at random dates), every book against a
+   share-matched twin; (d2) any re-entry-lean comparison share-matched by design;
+   (e) asset-return sigma (the brief's reading), low prior.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
