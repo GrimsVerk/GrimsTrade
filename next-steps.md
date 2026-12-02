@@ -208,13 +208,16 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 
 ### Open decisions for the lead/owner
 
-1. Lead: panel-episodes-1 (#262) suggests showing a within-market rho_k column and a "drop Japan
-   1990-98" cell beside every 21-market panel gate (helpers in `research/lib/panelnull.py`).
-   Not adopted.
-2. Lead: kfair-1's (#267) proposed k convention for own-vol books: rule X (k re-solved monthly
-   from past sigmas) for headline numbers; never mix k rules inside a pair; an exposure
-   statement on the card for crash/drawdown conditions; a margin or both-rules report for count
-   conditions. Not adopted.
+1. Adopted 2026-12-02 by run lead 2 (without owner review; the owner may reverse it):
+   panel-episodes-1's (#262) within-market rho_k column and "drop Japan 1990-98" cell beside
+   every new 21-market panel gate, descriptive only (never changes a verdict), plus the
+   pseudo-episode benchmark beside any "without 2008-2010" cell. Where: `docs/DECISIONS.md`,
+   `research/protocol.md` (last section), `panelnull.diagnostic_block` (lane conventions-1).
+2. Adopted 2026-12-02 by run lead 2 (without owner review; the owner may reverse it): kfair-1's
+   (#267) k convention for own-vol books, default for new cards (rule X headline; no mixed k
+   rules in a pair; exposure statement for crash/drawdown conditions; margin or both rules for
+   count conditions); old records not re-scored. Where: `docs/DECISIONS.md`,
+   `research/protocol.md` (last section) (lane conventions-1).
 3. Owner: the Yale ICF ruling (Lane queue item 1).
 4. Lead: the daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) has started 3.5-12.5 h
    late; the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed, and none
@@ -339,7 +342,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (e) gate-null-5's null study on another outcome panel (JST equities, or French
    local-currency returns);
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
-   (`panelnull.pseudo_episodes`) beside them.
+   (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
+   for new gates: `research/protocol.md`, last section).
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
