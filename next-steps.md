@@ -222,4 +222,12 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    a false-pass rate well above nominal under the current rank rule (post hoc: 3 passes in the 10
    such gates implies 10% or more; #207 measured 5.4-19% rank-only) (#207's proposal, not
    adopted, would tighten it); replication remains the guard.
+9. From wide-32 (#249):
+   (a) The ECB Data Portal's robots.txt (`data-api.ecb.europa.eu` -> `data.ecb.europa.eu`) now
+   disallows `curl` and AI agents by name: do not run `research/lib/eu1_data.py` / `eu8.py`
+   fetchers again; ECB data only by manual download. The OECD SDMX API serves scripts a
+   Cloudflare challenge.
+   (b) `alfredgraph.csv` returns at most 12 vintages per request, silently: batch by 12.
+   (c) V1 `deficit-premium` (cross-country current account, score 6) is parked on data: FRED's
+   OECD MEI current-account series end 2013-14.
 
