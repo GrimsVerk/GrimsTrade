@@ -1,8 +1,9 @@
 """eu-2's fixed-fee wrapper still fits the gym's order step (research/lib/eu2.py, `fixed_fees`).
 
 The wrapper replaced `gym._execute` with the argument list of an older gym (7 parameters, before
-`unpaid` and `universe`), so every eu-2..eu-8c fee run crashed with a TypeError. These tests
-fail as soon as the gym's step and the wrapper drift apart again.
+`unpaid` and `universe`), so every fee run after G2 reached main (2026-11-24) would crash with
+a TypeError; the 2026-11-18 eu records predate it. These tests fail as soon as the gym's step
+and the wrapper drift apart again.
 """
 
 from __future__ import annotations

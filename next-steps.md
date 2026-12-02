@@ -218,10 +218,11 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    skip it unless the owner provides a generic project contact.
 5. Engineering (from #250, #252): (a), (b), (d), (e) done in eng-latest-1 (#264): dated-only
    cache snapshots (`research/lib/snaps.py`), `eu2.fixed_fees` fits the 9-parameter
-   `gym._execute` again (it broke when G2 `unpaid` merged on 2026-11-19, after the eu runs), tests, IRX loads pass the research universe. Still open: (b') rerun
-   eu-2..eu-8c's fee runs with the fixed wrapper (needs `eu1_data.py build`; the run files under
-   research/data/runs/ are not on every machine, and a missing file means a NEW tries row, so
-   re-score only where the files exist); (c) a CI warning when a PR touches
+   `gym._execute` again (it broke when G2 `unpaid`
+   reached main on 2026-11-24; the eu records of 2026-11-18 predate it and stand), tests, IRX
+   loads pass the research universe. Still open: (b') optional: a fresh eu-2..eu-8c fee run on
+   today's gym (G2, dividends, fee tiers) would be a NEW measurement with new tries rows (needs
+   `eu1_data.py build`), not a re-score; low value; (c) a CI warning when a PR touches
    `src/grimstrade/strategies/*` (the daily fingerprint hashes whole files).
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if

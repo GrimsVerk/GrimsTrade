@@ -27,12 +27,14 @@ import bisect
 import json
 import math
 import os
+import sys
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
-from snaps import latest_dated
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snaps import latest_dated  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"

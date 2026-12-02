@@ -46,7 +46,7 @@ HIST: History = {"ZZZ": _week()}  # a symbol the live universe does not know
 
 
 def test_simulate_rejects_a_symbol_outside_the_universe() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="unknown symbols"):
         gym.simulate([Decision(FRIDAY, {"ZZZ": 1.0})], HIST, costs=NO_COSTS)
 
 
