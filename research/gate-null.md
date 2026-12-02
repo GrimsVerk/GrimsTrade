@@ -218,19 +218,21 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | R45, replication of W45 (wide-28, `cards/wide-28.md`) | 40 IAAFT surrogates (shifts cannot be built) | not used | t +0.54 (predicted > 0), rank 13 (17 among phase surrogates) | no: t < 2; W45 dead (phase surrogates would have ranked the gate 1, so IAAFT was the stricter family) |
 | W46 `ipo-heat` (wide-29) | k = 25..103 months, earlier only, plus 40 phase surrogates (both gating) | not used (earlier only) | t -1.09 (predicted < 0), rank 10; surrogate rank 14 | no: t > -2 |
 | W47 `payout-ratio` (wide-30) | k = 25..103 months, earlier only, plus 40 IAAFT surrogates (both gating) | not used (earlier only) | t +0.80 (predicted > 0), rank 18; surrogate rank 20 | no: t < 2 |
+| W48 `inventory-build` (wide-31) | k = 25..103 months, earlier only, plus 40 phase surrogates (both gating) | not used (earlier only) | t +0.58 (predicted < 0), rank 26; surrogate rank 29 | no: wrong sign |
+| W49 `bank-births` (wide-31) | k = 25..103 months, earlier only, plus 40 IAAFT surrogates (both gating) | not used (earlier only) | t -1.20 (predicted < 0), rank 14; surrogate rank 6 | no: t > -2 |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **45 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **47 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47; W42 is unused: **114 mechanisms, 29 tested by a strategy, 45 gates,
-family bar p < 0.10 / 114 = 0.00088**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49; W42 is unused: **116 mechanisms, 29 tested by a strategy, 47 gates,
+family bar p < 0.10 / 116 = 0.00086**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W18 and the replications R32, R36 and R45 (summary-6 added the
+weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W18 and the replications R32, R36 and R45 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Three passed (W32, W36
 and W45, all kill-only), and each was killed by its replication (R32, R36, R45).
 
@@ -423,3 +425,19 @@ mismatch 1.02 SD; acf1 0.990). R47 not run. Count after wide-29: one more mechan
 more gate row: **114 mechanisms, 29 tested by a strategy, none passed; 45 gates, three
 kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 114 =
 0.00088.** Without 2008-07..2010-06 the sign turns (t -0.62).
+
+## Count after W48 and W49 (wide-31, 2026-12-02)
+
+W48 `inventory-build` (operations management: year-on-year growth of BEA real manufacturing and
+trade inventories minus its past five-year mean, US market over months m+4..m+15, controls the
+market's past return and realised variance; q-theory, Jones and Tuzel 2013) **fails on the
+sign**: b +32.6% per unit (+0.98% per SD), t +0.58, -t rank 26 of 41 earlier-dose calendars
+and 29 of 41 phase surrogates (end mismatch 0.94 SD; acf1 0.983). W49 `bank-births` (population
+ecology: ln(1 + twelve-month count of de novo commercial banks, FDIC) minus its past five-year
+mean, months m+5..m+16) **fails**: b -2.04% per unit, t -1.20, rank 14 of 41 earlier-dose
+calendars and 6 of 41 IAAFT surrogates (end mismatch 1.63 SD; acf1 0.991); without 2009-2013
+(the de novo drought) the sign turns (t +0.84). R48, R49 not run. Count after wide-30: two
+more mechanisms and two more gate rows: **116 mechanisms, 29 tested by a strategy, none
+passed; 47 gates, three kill-only passes (W32, W36, W45), each killed by its replication;
+family bar p < 0.10 / 116 = 0.00086.** (Based on main's 114/29/45; re-based at merge if
+another lane's gate, such as W50, lands first.)

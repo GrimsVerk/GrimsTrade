@@ -171,14 +171,18 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
    after the owner rules on the Yale terms; Norges Bank bonds and BoE consols done (#219), JST
    bonds (#225), floating FX (#222): the insurance there is exposure only; (b) ~~a peg filter
    before any currency trend test on the long FX histories~~: done in #222; (c) the US railroad stocks 1857-1870 (NBER: manual download) are the
-   only unspent pre-1871 US stock months.
+   only unspent pre-1871 US stock months. rail-1 (#242): the cached m11005a is Macaulay's
+   SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index m11005 must be downloaded by
+   hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
+   `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`). Low value:
+   about 14 years of one market, "too few falls" expected.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
@@ -208,7 +212,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    (a) P2 `approval-mood` (wide-28) is parked: the only keyless approval source found
    (presidency.ucsb.edu) disallows AI agents in robots.txt.
    (b) Own-vol's clean independent stock data left (#231): a US-only pool before 1871 (NBER
-   railroads, cached) and Yale ICF; the GIP NYSE 1815-1925 index is Yale ICF data
+   railroads: NOT cached after all, the cached m11005a is smoothed; see 3(c), rail-1) and Yale ICF; the GIP NYSE 1815-1925 index is Yale ICF data
    (data-wide-2 row 3), so it too waits on the owner's ruling.
    (c) The cached NICS CSV (BuzzFeed News compilation) stops at 2023-09; later months are only
    in the FBI's monthly PDF (not needed: W45 is closed).
