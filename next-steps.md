@@ -199,7 +199,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), W55 (`house-price`: BIS real house-price growth across 21 markets, fails t -1.37, house-price-1), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028); the fast-crash risk dials: adaptive-conformal cap (#251), fast daily loss cap with 5/10/21-day half-lives and weekly resets (#253), fixed-timetable re-share after the fast cut with N 21/42/63 (#256); `ecy-trend`'s train rescore and part attribution (#250, #254) and `cape-infl-trend` (dead); the smoothing screen (#246); the shared-break null study (#248). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
@@ -292,6 +292,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    flag a gate whose predicted sign agrees with it); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
-14. WIDER (from #258): the same panel design on BIS residential property prices
-   (house-price overvaluation; check for ALFRED vintages) with a JST `hpnom` replication; no
-   house-price row in the record yet.
+14. WIDER (from #258): the same panel design on BIS residential property prices: done,
+   house-price-1 (#261): W55 `house-price` fails (t -1.37, ranks 5/41 and 5/41; R55 not run;
+   household dose as a control leaves it at t -1.34). ALFRED has BIS real property-price
+   vintages (`Q<ISO2>R628BIS`) from 2014-06-08; the first vintage holds much shorter histories
+   than today's series (AU from 2003, DE 2003, BE/FI/IE 2005, FR 1996), so pre-2014 rows are
+   thin (2,500 against 3,537 with today's vintage). Ideas: (a) WIDER: price-to-rent or
+   price-to-income levels (valuation, not growth) need OECD data, whose API blocks scripts (9a);
+   JST `housing_rent_yd` is annual and pre-1978 only; (b) DEEPER: the latest-vintage cell
+   (t -1.81, full histories) and the 2001-2024 half (t -2.01) are the closest cells; any
+   re-gate on them would be a tuned second look, so not without new years.
