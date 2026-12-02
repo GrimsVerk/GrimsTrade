@@ -129,7 +129,20 @@ and run this repo; open pull requests are listed under "Still open".
   the six, +0.015 pooled and about 0 on the US 1930-1993; it moves a difference by at most
   0.026 when both books use it and by 0.035-0.047 (toward the twin) when only the twin does. No
   Sharpe condition flips; #266's fast cap would have 9 of 23 markets ahead instead of 8
-  (description only).
+  (description only). **Why the fast cap costs** (#269): after a fast-volatility spike the
+  sleeve's next one to six months are not worse than after other days (non-US 23, calm days, 3
+  months +0.53%, SE 0.60), and in weak trends they are better; the risk after a spike really is
+  higher (realised vol 1.7-1.8 times sigma52, post hoc), so a cut gives up return at the normal
+  rate per unit of risk. A trend-gated fast cap ties slow own-vol (D -0.004, SE 0.015): dead.
+  Many such "spikes" are the sleeve's first weeks back after a flat spell, when sigma52 (flat
+  weeks counted as zero) is low. Sizing by the invested weeks' sigma instead is dead (pooled-41
+  -0.010, SE 0.016; US 1930-1993 -0.092, SE 0.031; #271): those zeros raise the share for about
+  six months after each re-entry, and those months have paid about twice the usual return per
+  unit of risk (post hoc). A full-slot "re-entry lean" replicated descriptively on 25
+  independent series (Sharpe gap +0.28, z 1.99; #276), but against a share-matched twin it
+  gains +0.015 (z 1.41), no more than the same lean at depth-matched dates without a re-entry
+  (+0.005; Q_DEP +0.009, z 0.47): **the re-entry lean is dead** (#279), while the same lean at
+  random invested dates loses 0.031 (z -2.73). Commodities run the other way throughout.
 - **A broader `tsmom12` book is worse mainly because the added markets trend poorly here**
   (#143, #180, descriptive). The 29 added ETFs score 0.29 as a trend book against the six's
   1.19; at their correlation with the six (0.38) they would need about 0.45 to help, so the best
@@ -156,10 +169,14 @@ and run this repo; open pull requests are listed under "Still open".
   part of the Baker-Wurgler sentiment index; t -1.09 on 1991-2024, #235) and the payout-ratio
   premium (Lamont 1998; t +0.80 on 1991-2023, #240). 2026-12-02 adds one: aggregate inventory
   growth (Jones and Tuzel 2013; wrong sign on 1991-2024, t -0.29 after publication, #245).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,114 tries logged
-  (241 new since summary-14's 4,873; the register reads every pushed branch, open ones
-  included), worth between 11 and 531 independent shots depending on how they are counted; the
-  bar uses the cautious 531. A new rule must beat `tsmom12` at z >= 4.72, which is
+  Its evening adds two: the 3-5-year reversal of country equity markets (Richards 1997), out of
+  sample on JST 1880-1977 (t -0.54, tercile book Sharpe -0.10, #282), and inflation uncertainty
+  in term premia (Wright 2011) as long memory of inflation, on US long bonds (t -0.62, #275) and
+  across seven other countries' bonds (t -0.70, #281).
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,281 tries logged
+  (167 new since summary-15's 5,114; the register reads every pushed branch, open ones
+  included), worth between 11 and 534 independent shots depending on how they are counted; the
+  bar uses the cautious 534. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
   in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
@@ -181,7 +198,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 122 mechanisms counted, 29 tested by a strategy, none passed; 56 gates, four
+- **Borrowed ideas: 126 mechanisms counted, 29 tested by a strategy, none passed; 63 gates, four
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -218,6 +235,16 @@ and run this repo; open pull requests are listed under "Still open".
   zero by 0.60 / 0.61 / 0.35, more than 92-100% of random drops of the same shape; Japan alone
   0.45 / 0.37 / 0.30. The true t leans on a different bust (the euro periphery 2008-2012: W53
   -2.71 to -2.21 without it), and W54's most leaning shifts (6-9 years) are outside all five.
+  Those leaning bands are carried by a few markets in the 2000s and 2010s, a different set per
+  gate (W54 Hong Kong, Spain, Ireland; W53 Ireland; W55 Hong Kong; W56 Norway and Japan; #280,
+  #285, descriptive). The panel has no 6-10-year cycle beyond small-sample bias (#277): the
+  carded Driscoll-Kraay Wald test fired (p 0.011) but rejects in 27% of calendar-year
+  permutations, so on this panel a DK t on a slow regressor can be oversized (open method
+  question; #284, open at the time of writing, measures it for the gates' own doses). For
+  single-series weekly doses dominated by one spike (W58), a lean of the shifted null toward
+  the predicted sign is ordinary too (14.9% of nulls) and the rule keeps its size (2.9-4.3%;
+  #272); every new single-series gate now prints a descriptive regime-shift line in its dry run
+  (`docs/DECISIONS.md`).
   Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -227,14 +254,114 @@ and run this repo; open pull requests are listed under "Still open".
   `bank-births` (#245), W50 `patent-surge` (#244), W51 `card-credit` (#249), W53 with R53
   (#255, counted under W51's mechanism), W54 `corp-credit` (#258), W55 `house-price` (#261) and
   W56 `house-value` (#265, counted under W55's mechanism), W57 `deficit-premium` and W58
-  `settlement-fails` (#268); all but W53 failed at the gate. W42 and W52 are unused.
+  `settlement-fails` (#268), W59 `income-growth` (#274, counted under W38's mechanism), W60
+  `inflation-memory` and W61 `claims-slowing` (#275), W62 `cycle-sync` (#278), W63
+  `inflation-memory-xc` (#281, W60's mechanism), W64 `country-reversal` (#282) and W65
+  `fincycle-sync` (#286, W62's mechanism); all but W53 failed at the gate. W42 and W52 are
+  unused (wide-34 left W60 unused; wide-35 then took the id).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 122 = 0.00082 (these counts checked against `gate-null.md` on main, after
-  W58). New candidates must pass two filters first: not announced, not driven by price (#109).
+  test: p < 0.10 / 126 = 0.0008 (these counts checked against `gate-null.md` on main, after
+  W65). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-02 (evening, #269-#286)
+
+- calm-drag-2 (#269, open at summary-15, merged 17:41 UTC): **the fast cap's calm drag is a
+  return-per-risk cost, not a forecasting error; the carded trend-gated cap is dead (G1).** On
+  23 non-US stock markets the sleeve's next 1, 3 and 6 months after a fast-volatility spike
+  (`ewma10 / sigma52 >= 1.5`) are not worse than after other days (calm days +0.44%, +0.53%,
+  -0.15%; no cell lower by more than one SE), and in weak trends better (3 months +1.73%, SE
+  0.64). Realised vol after calm spikes is 1.73-1.80 times sigma52 (post hoc), so the cut gives
+  up return at the normal rate. `gc-ewma10` (fast cap only when a spike meets a weak trend):
+  D -0.004 (SE 0.015, -0.29 SE against +1.28 needed), 13 of 23 ahead; with an expanding k the
+  same tie. Card written before kfair-1's convention (rule C, an old record).
+- ownvol-invested-1 (#271): **own-vol sized by the sigma of the last 52 invested weeks is dead
+  on all three kill rules, under both k rules** (rule X: pooled-41 -0.010, SE 0.016; US
+  1930-1993 -0.092, SE 0.031; crash loss per unit share 1.14 times the twin's). sigma52's
+  flat-week zeros are not a defect: they raise the share for about six months after a re-entry,
+  months that paid about twice the sleeve's usual return per unit of risk (post hoc; the six
+  the reverse, four re-entries).
+- reentry-lean-1 (#276): **the re-entry phase replicates descriptively, the lean book is not
+  separated from a rebound.** On 25 independent series (four pre-1927 stock markets plus
+  pooled-2's 21 bonds and currencies) the sleeve's Sharpe in the half year after a re-entry is
+  0.62 against 0.34 on its other invested time (gap +0.28, SE 0.14, z 1.99; 17 of 25); stocks
+  alone 2 of 4. The full-slot lean book beats its rule-X twin by +0.023 (z 2.18) and passes its
+  kill rules as carded, but holds more (share 0.74 against 0.68): against a share-matched twin
+  +0.015 (z 1.42, post hoc). Commodities run the other way (book -0.075, z -3.05, 1 of 8).
+- reentry-placebo-1 (#279): **the re-entry lean is dead by its card's kill rule.** Against twins
+  share-matched by design, the lean at re-entries gains +0.015 (z 1.41), at depth-matched
+  invested dates without a re-entry +0.005 (Q_DEP +0.009, SE 0.020, z 0.47, 14 of 25), at random
+  invested dates -0.031 (z -2.73). Nothing specific to re-entries is shown; a full-slot override
+  at random times costs Sharpe against a book of the same mean share.
+- wide-34 (#274): **W59 `income-growth` fails** (one-year real disposable-income growth from the
+  Dallas Fed IHPD releases as known, 18 markets, relative USD returns over twelve months): b
+  -0.056% per pp, DK t -0.23, ranks 23 of 41 shifted calendars and 14 of 41 IAAFT surrogates;
+  the smoothing-safe dose with one more year of lag t -0.38; R59 not run. Counted under W38's
+  mechanism. The dealer repo strain meter (queue 15(b)) scored 2 (5 needed) and was not gated.
+- wide-35 (#275): **W60 `inflation-memory` and W61 `claims-slowing` fail** (a cross-field survey;
+  every price-based version of the suggested directions was already done or filtered). W60 (the
+  DFA long-memory exponent of US CPI inflation against its past five years, the 10-year
+  Treasury's excess return over twelve months, 1991-2024): b -4.48% per unit, t -0.62 against a
+  predicted b > 0, ranks 15 and 31 of 41; its worst months are 2021-2023. W61 (the lag-1
+  autocorrelation of detrended weekly initial claims, critical slowing down read as a premium,
+  US market excess over twelve months): t +0.69 on the predicted sign, ranks 16 and 6 of 41;
+  it used today's revised `ICSA` vintage (not as-known; the gate fails, so it cannot have made a
+  pass), and the as-known `ICNSA` check flips the sign (t -1.05). Two new mechanisms.
+- wide-36 (#278): **W62 `cycle-sync` fails** (Kuramoto synchronisation of 17 countries' JST
+  real GDP cycles, causal phases, GDP of year t used for the world equity excess over bills of
+  year t+2, dose years 1950-2018): b -0.016 per unit, NW t -0.21 against a predicted b > 0, ranks
+  26 and 20 of 41; R62 not run. A new mechanism.
+- infl-memory-xc-1 (#281): **W63, W60's dose across countries, fails** (seven countries' bonds
+  over local bills, relative to the others, US left out; 1991-2024): b -1.97% per unit, DK t
+  -0.70, ranks 24 and 29 of 41; R63 not run. Counted under W60's mechanism.
+- wide-37 (#282): **W64 `country-reversal` fails out of sample** (the 3-5-year reversal of
+  country equity markets on JST 1880-1977, four-year relative log return): b -0.014, DK t
+  -0.54 at the 59th percentile of a calendar-year permutation null; tercile book Sharpe -0.10
+  (z -0.95). A carded shown cell that skips the last year (s-5..s-2) gives t -2.80 and book
+  Sharpe +0.19 (z +1.67); its own permutation null and the lead reading are post hoc and it
+  needs a third sample. A new mechanism.
+- wide-38 (#286): **W65 `fincycle-sync` fails** (Kuramoto synchronisation of 12 countries' JST
+  credit-to-GDP cycles, world equity minus bonds of year t+2, dose years 1952-2017): b +0.117, NW
+  t +1.13 on the predicted sign, ranks 5 and 7 of 41; R65 not run. Counted under W62's
+  mechanism. The smoothing screen flags 8 of 12 credit-to-GDP series after 1985. Counts after
+  W59-W65: **126 / 29 / 63, four kill-only passes, each killed by replication; bar 0.10 / 126 =
+  0.0008** (`gate-null.md`).
+- gate-null-6 (#272, simulation): **a lean of the shifted null toward the predicted sign is
+  ordinary for spike-dominated weekly doses like W58's, and the rule keeps its size** (at least
+  5 of 40 shifts past -2 in 14.9% of nulls with W58's dose at random timing, 8.8-12.7% in spike
+  cells; false passes 2.9-4.3%); a lean makes a false pass rarer. W58's lean and wrong-sign t
+  come from its 2008 spike (cell P). No threshold change. Its regime-shift line
+  (`gatenull6.dry_run_line`, descriptive) is adopted for new single-series gates; over 18 old
+  gates it flags six, all failed.
+- panel-cycle-1 (#277, descriptive): **no 6-10-year cycle in the 21-market relative-return panel
+  beyond small-sample bias.** The card's DK Wald test fired (L6, L9: p 0.011), but a
+  calendar-year permutation null centres at about half the real slopes, rejects in 27% and puts
+  the real p at its 13th percentile; only years 3-5 may go beyond the null (t -4.48, 1st
+  percentile). L6/L9 controls explain none of W53-W56/W59's leans (0 of 5).
+- w54-lomo-1 (#280, descriptive): **W54's leaning shifted band is "spread" by the card's
+  two-rule reading** (its rank rule never fired). On the t rule alone a few markets in d
+  2000-2024 carry it: dropping Hong Kong and Spain moves the band median -3.07 to -1.89, with
+  Ireland -1.39.
+- panel-lomo-2 (#285, descriptive): **W54's trio (Hong Kong, Spain, Ireland) does not carry the
+  other bands by the card's rule**: yes for W53 and W55, no for W56 (no Hong Kong in its panel).
+  Own carriers: W53 Ireland (d 2010-2024), W55 Hong Kong, W56 Norway and Japan. 15-17% of random
+  three-market drops move each band half-way to its reference.
+- conventions-1 (#273): run lead 2's two calls written down (`docs/DECISIONS.md`,
+  `research/protocol.md`): kfair-1's k rule X for new own-vol cards, and
+  `panelnull.diagnostic_block` (within-market rho_k, drop Japan 1990-98) beside new panel gates,
+  descriptive. Both reversible by the owner. No research number moved.
+- Engineering (eng-ci-2, #283): a warning-only PR job flags edits to files the daily
+  fingerprint hashes; `tests/test_cache_picks.py` fails on cache picks that bypass
+  `snaps.latest_dated` (wide33b's one bypass fixed, same file picked); `snaps.YAHOO_1D_PIN`
+  names the pinned Yahoo folder. Nothing live changed.
+- `BAR.md` regenerated by this update in the order `research/register/README.md` states:
+  5,281 tries, N 1,178, N_eff 534, z 4.72 (rows through 2026-12-02 21:50 UTC; summary-16). One
+  wide-36 row (`cycle-sync`, a screen with no Sharpe) contains `|mean exp(i theta)|`, whose
+  bars split the markdown table, so the register lists its kind as "mean exp(i theta)"; N and
+  the bar are unaffected.
 
 ## Verdicts of 2026-12-02 (afternoon, #258-#268)
 
@@ -521,14 +648,14 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
-  3.5-12.5 h late): the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed;
-  none had started by 17:05 UTC on 2026-12-02 (the 2026-12-01 slot about 19 h late; still none
-  at 17:30 UTC).
-- Open at the time of writing (2026-12-02 17:30 UTC): #269 calm-drag-2 (fast-vol spikes
-  outside crashes, trend state, a trend-gated fast cap). Merged while this summary was in
-  review: #268 wide-33 (W57 and W58 fail on the sign) and #267 kfair-1 (the k-rule check); see
-  the afternoon verdicts. main's
-  red CI was fixed by #247, #252 and #257.
+  3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
+  scheduled run before it.
+- Open at the time of writing (2026-12-02 22:00 UTC): #284 panel-dk-size-1 (size of the panel
+  gates' DK t and full rule under nulls resampled from each gate's own dose: under shared-phase
+  surrogates |t| >= 2 in 6-35% and the "both" rule falsely passes 10.9% / 10.3% for W53 / W56;
+  qualifies gate-null-5; no verdict changes; proposals only), #287 jst-credit-smooth-1, #288
+  dfa-grid-1, #289 irish-dose-1 (all descriptive or methods), and wide-39 (W66, inflation
+  uncertainty; branch pushed, no PR yet). main's red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
@@ -562,8 +689,11 @@ None of the rows is a proven edge.
   `hh-credit-1.md`, `gate-null-4.md`, `smooth-screen-1.md` (table in
   `results/smooth-screen-1.md`), `rail-1.md`, `corp-credit-1.md`, `gate-null-5.md`,
   `house-price-1.md`, `panel-episodes-1.md`, `vol-reset-1.md`, `house-value-1.md`,
-  `fastcap-stocks-1.md`, `wide-33.md`, `kfair-1.md`; every gate in `gate-null.md`; engineering in PRs #247, #252, #257,
-  #264.
+  `fastcap-stocks-1.md`, `wide-33.md`, `kfair-1.md`, `calm-drag-2.md`, `ownvol-invested-1.md`,
+  `reentry-lean-1.md`, `reentry-placebo-1.md`, `wide-34.md` to `wide-38.md`, `gate-null-6.md`,
+  `panel-cycle-1.md`, `infl-memory-xc-1.md`, `w54-lomo-1.md`, `panel-lomo-2.md`; every gate in
+  `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273); engineering in PRs #247, #252,
+  #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
   `gate-null-2.md`, `data-wide-2.md`, `rl-7.md`, `insure-1709-1.md`, `jst-gates-1.md`,
