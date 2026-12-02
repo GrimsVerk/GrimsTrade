@@ -882,6 +882,33 @@ dry run's descriptive 1914 regime line flagged the easy side (dose and outcome b
 passed; 66 gates, four kill-only passes (W32, W36, W45, W53), each killed by its replication;
 family bar p < 0.10 / 127 = 0.00079.** W67 is unused.
 
+## Pre-1939 JST world gates: the outcome decides the NW t's size; an aligned era step breaks every rule (annual-size-1, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `annual-size-1.md` (card
+`cards/annual-size-1.md`) simulated synthetic AR(1) doses (phi 0.70-0.95, with or without an
+upward 1914 step) and IAAFT copies of W68's and W69's real doses against the real outcome designs
+of W68 (equity minus bond, 37 rows) and W69 (bond minus bill, 46 rows); no real dose was fitted
+against a real outcome at the real alignment, except that the IAAFT copies of W69's dose stay
+partly aligned with it (found at review: corr with B69 at the real alignment SD 0.47, 39% above
+0.5 in absolute value, 3.4% near-rotations), so that cell reads high and the AR rows carry the
+conclusions; 2,000 nulls and 1,000 planted controls per cell.
+(1) On W68's design every rule is conservative (one-sided t <= 3.1%, all rank rules <= 1.2%). On
+W69's slow outcome |t| >= 2 in 28-50% of AR nulls (63% when W69's own IAAFT null is re-run, a
+reproduction of its 62%): the NW t is no evidence there; the outcome-forward calendar (wide-41's
+variant) is oversized (AR 7.1-11.0%; IAAFT copies of W69's dose 15.5-17.7%, 10.2-11.7% among
+copies not aligned with it); IAAFT alone (AR 3.8-5.0%) and "both" (AR 3.1-4.0%) keep size; the
+acf rule is over the line only at phi 0.70 (8.2%, about 1.5 SE over 7.3%, other sign 7.0%;
+forward family gating alone). (2) A 1914 step in the dose
+lined up with the outcome's own era shift (W69's configuration) makes the favoured sign pass
+"both" in 9.7-12.8% of nulls (status quo 11-19%, t alone about 70%); the other sign under 2%; on
+W68's design the step does no harm and moves the forward median to +0.45..+0.61 (W68's real
++0.45; consistent with the step as the cause, not a proof). (3) Power of "both" against a W68-sized effect on W68's design 24-41% (12-25% with the
+step); IAAFT alone 33-55%, above the forward family at no size cost; the cost of "both" against
+the forward family 2.6-4.5 points at 1x, 3.3-8.9 at 2x (material in 5 of 8 cells). W69-sized on W69's design
+43-72%. Proposed only: in pre-1939 JST world gates let IAAFT gate at every acf, and read the dry
+run's 1914 easy-side FLAG as a 10-19% false-pass risk on a slow outcome (kill-only). W68 and W69
+stay FAIL.
+
 ## Count after W71 (wide-43, 2026-12-02; on `main` after W69, #300)
 
 W71 `contraction-prevalence` (wide-35's K4: the share of 16 JST economies whose unemployment
@@ -892,9 +919,9 @@ because pre-1913 `unemp` covers at most 8-9 countries) **fails**: b +0.106 log p
 unit of B (+2.83% a year per SD of 0.266), NW t +1.58 (predicted b > 0), rank 4 of 41 earlier-dose
 calendars (gating) and 4 of 41 IAAFT surrogates (shown by the acf rule, acf1 0.38). R71
 (1905-1934) not run. The shifted null is centred and ordinary (SD 1.07, median -0.01; echo rho_k
-small). The descriptive era line (cut 1974) did not flag (dose +0.26 SD, outcome +0.02 SD); the
-lean sits in dose years 1984-2016 (t +3.53; 1951-1983 -0.96). Counted under W38's mechanism (a
+small). The descriptive era line (cut 1974) did not flag (dose +0.26 SD, outcome +0.02 SD); shown
+cell 8 (not gating, about three recessions, not a lead): dose years 1984-2016 t +3.53, 1951-1983 -0.96. Counted under W38's mechanism (a
 third dose after W38 and W59): **127 mechanisms, 29 tested by a strategy, none passed; 67 gates,
 four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 /
-127 = 0.00079.** W67 is unused; W70 is reserved for lane zc-curve-1 (#303, open) and unused on
-`main` when this was written.
+127 = 0.00079.** W67 is unused; W70 (zc-curve-1, #303, counted under W24's mechanism) is in review; when it lands
+after W71 the count reads 127 mechanisms, 29 tested by a strategy, none passed; 68 gates.
