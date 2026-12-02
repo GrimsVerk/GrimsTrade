@@ -2,6 +2,23 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-02 (lead decision after the review of PR #284, written down by lane `panel-dk-size-1`;
+  reversible by the owner): **for panel gates (cross-country panels with a Driscoll-Kraay t)
+  whose cards are committed after #284 is merged; cards committed earlier are old records and are
+  not re-scored**: (1) the card shows the true t as a percentile of a shared-phase surrogate (S)
+  null of the gate's own dose (`research/lib/paneldksize1.py` `shared_phase`, 1,000 draws: each
+  market's values kept, Fourier phases shifted by one random phase per frequency common to all
+  markets, demeaned by period) beside the DK t, descriptive; (2) **an extra kill condition**: the
+  true |t| must also exceed that S null's 95% |t| quantile, on the predicted side. **Kill-only:
+  it can only remove passes, never add one**; every other condition of the gate stays. Open,
+  untested and not adopted: S surrogates replacing the per-market IAAFT family as a gating family
+  (#284's proposal 2). Why: under S nulls of their own doses the panel gates' DK t is past |2| in
+  6-35% of draws (33% W53, 35% W56) and the full "both" rule passed falsely about 10% of the time
+  for W53's and W56's doses (line 5.9%), because neither the shifted calendars nor the per-market
+  IAAFT family keeps the dose's real cross-market timing (`research/panel-dk-size-1.md`). W53, the
+  only past panel pass (killed by R53), would have failed (|t| 2.71 against 3.47). Power of the
+  threshold is not measured.
+
 - 2026-12-02 (run lead 2's call after the review of PR #272, written down by lane `gate-null-6`;
   adopted without owner review because nobody was available, the owner may reverse it): **a
   regime-shift line in the dry run of every new single-series gate** (gates whose cards are

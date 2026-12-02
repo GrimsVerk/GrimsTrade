@@ -309,7 +309,10 @@ def main() -> None:  # pragma: no cover - needs the cache
     cyrs = [y for y in span if y + 1 in spr]
     cc = float(np.corrcoef([dose[y] for y in cyrs], [spr[y + 1] for y in cyrs])[0, 1])
 
-    rep_line = "R69 not run (W69 did not pass); no number on 1950-2020 computed."
+    rep_line = (
+        "R69 not run (W69 did not pass): no dose year after 1934 was fitted; the forward "
+        "placebos' outcomes reach 1980 and rho_k read B to 1976 (carded)."
+    )
     if ok:
         ryears = list(range(REP[0], REP[1] + 1))
         rb, rt, rn = w36.fit(ryears, dose, y3, ctrl, h=HORIZON, lags=LAGS)
