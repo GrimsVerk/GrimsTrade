@@ -6,10 +6,11 @@ k > 0 only, and IAAFT / shared-phase surrogate doses) whose |t| is within a fact
 true |t| get the same 1/2/3-market drop table (halving rule against each fit's own t) and FWL
 market split as the true fit; the true fit's percentile among them is reported.
 
-The halving rule, the triple sample, the FWL split, the design capture and the gate loaders are
-copied from panel-tdrop-1's `research/lib/paneltdrop1.py` (PR #293, branch `panel-tdrop-1`,
-not merged when this lane started); the loaders are narrowed to the card's seven gates and
-extended with each gate's own shifts and surrogate generator. No download: cached files only.
+The halving rule, the drop sets, the triple sample and the FWL split are imported from
+panel-tdrop-1's `research/lib/paneltdrop1.py` (#293, merged). The design capture and the gate
+loaders (`load_gate`, `NullGate`) stay here, after paneltdrop1's: they take the dose and the
+shift k as arguments (paneltdrop1's fit only the real dose at k = 0) and add each gate's own
+shifts and surrogate generator. No download: cached files only.
 The cached files are untrusted downloads: run with `python -I`.
 
     uv run python -I research/lib/lomonull1.py            # -> results/lomo-null-1.md
@@ -24,7 +25,6 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from itertools import combinations
 from math import comb
 from pathlib import Path
 from typing import Any
@@ -34,6 +34,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
 import panelnull as pn  # noqa: E402
+import paneltdrop1 as pt  # noqa: E402
+from paneltdrop1 import drop_sets, fwl_split, halves  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 7171  # extra surrogates, the cap sample and the triple sample (card)
@@ -53,14 +55,6 @@ Dose = Any  # {market: {period: value}}
 # ------------------------------------------------------------------ pure statistics
 
 
-def halves(t_ref: float, t_drop: float) -> bool:
-    """panel-tdrop-1's rule against the fit's own t: s * t_drop <= |t_ref| / 2, s = sign(t_ref).
-    NaN never halves."""
-    if math.isnan(t_drop) or math.isnan(t_ref) or t_ref == 0:
-        return False
-    return math.copysign(1.0, t_ref) * t_drop <= abs(t_ref) / 2
-
-
 def matched(ts: Sequence[float], t0: float, factor: float = FACTOR) -> list[int]:
     """Indices of pool fits with |t_true| / factor <= |t| <= factor |t_true| (either sign)."""
     a = abs(t0)
@@ -76,20 +70,11 @@ def cap_sample(idx: Sequence[int], n: int = CAP, seed: int = SEED) -> list[int]:
     return sorted(idx[int(j)] for j in pick)
 
 
-def drop_sets(markets: Sequence[str], size: int) -> list[tuple[str, ...]]:
-    return list(combinations(sorted(markets), size))
-
-
 def triple_sets(
     markets: Sequence[str], n: int = TRIPLES, seed: int = SEED
 ) -> list[tuple[str, ...]]:
     """Every triple when C(len, 3) <= n, else a fixed-seed sample of n distinct triples."""
-    allsets = drop_sets(markets, 3)
-    if len(allsets) <= n:
-        return allsets
-    rng = np.random.default_rng(seed)
-    idx = sorted(int(i) for i in rng.choice(len(allsets), size=n, replace=False))
-    return [allsets[i] for i in idx]
+    return pt.sample_sets(markets, 3, n, seed)
 
 
 def tag_dose(dose: Dose, markets: Sequence[str]) -> dict[str, dict[int, float]]:
@@ -102,34 +87,6 @@ def tag_dose(dose: Dose, markets: Sequence[str]) -> dict[str, dict[int, float]]:
 
 def labels_from_codes(col: np.ndarray, markets: Sequence[str]) -> list[str]:
     return [markets[int(round(v)) - 1] for v in col]
-
-
-def fwl_split(
-    x: np.ndarray, y: np.ndarray, j: int, labels: Sequence[str]
-) -> tuple[float, dict[str, float]]:
-    """(b_j, {label: contribution}): copied from paneltdrop1 (#293). Column j and y residualised
-    on the other columns; b_j = sum x~ y~ / sum x~^2, split exactly over rows by label."""
-    lab = np.asarray(labels)
-    ok = ~(np.isnan(x).any(axis=1) | np.isnan(y))
-    xa, ya, la = x[ok], y[ok], lab[ok]
-    keep = xa.any(axis=0)
-    keep[j] = True
-    jj = int(keep[:j].sum())
-    xk = xa[:, keep]
-    xj = xk[:, jj]
-    z = np.delete(xk, jj, axis=1)
-    if z.shape[1]:
-        coef = np.linalg.lstsq(z, np.column_stack([xj, ya]), rcond=None)[0]
-        res = np.column_stack([xj, ya]) - z @ coef
-    else:
-        res = np.column_stack([xj, ya])
-    xr, yr = res[:, 0], res[:, 1]
-    den = float(xr @ xr)
-    parts: dict[str, float] = {}
-    for g in dict.fromkeys(la.tolist()):
-        m = la == g
-        parts[str(g)] = float(xr[m] @ yr[m]) / den
-    return float(xr @ yr) / den, parts
 
 
 @dataclass(frozen=True)
@@ -339,7 +296,7 @@ def fit_stats(
     x, y, j = capture_design(lambda: g.fit(g.rows, dose, k))
     xt, _, _ = capture_design(lambda: g.fit(g.rows, tag_dose(dose, mk), k), run=False)
     assert xt.shape[0] == x.shape[0], (xt.shape, x.shape)
-    labels = labels_from_codes(xt[:, 0], mk)
+    labels = labels_from_codes(xt[:, j], mk)
     bf, parts = fwl_split(x, y, j, labels)
     assert abs(bf - b) < 1e-8 * max(1.0, abs(b)), (bf, b)
 
@@ -353,7 +310,9 @@ def fit_stats(
     return drop_stats(t, t1, t2, t3, parts, b)
 
 
-def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no cover - cache
+def gate_report(
+    name: str, factor: float = FACTOR
+) -> tuple[list[str], dict[str, Any]]:  # pragma: no cover - cache
     t_start = time.time()
     g = load_gate(name)
     mk = g.markets
@@ -376,14 +335,14 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
     pool += [(f"x{j}", s, 0) for j, s in enumerate(g.surr(N_EXTRA, SEED))]
     assert all(k > 0 for _, _, k in pool[: len(g.shifts)])
     pts = [g.fit(g.rows, d, k)[1] for _, d, k in pool]
-    m_all = matched(pts, t0)
+    m_all = matched(pts, t0, factor)
     pick = cap_sample(m_all)
     n_sh = sum(1 for j in m_all if pool[j][0].startswith("k"))
     out += [
         "",
         f"Pool: {len(g.shifts)} shifts (k {g.shifts[0]}..{g.shifts[-1]}), {N_OWN} own surrogates "
-        f"(seed {g.own_seed}), {N_EXTRA} extra (seed {SEED}). Window {abs(t0) / FACTOR:.2f} <= |t| "
-        f"<= {abs(t0) * FACTOR:.2f}: matched {len(m_all)} ({n_sh} shifts, {len(m_all) - n_sh} "
+        f"(seed {g.own_seed}), {N_EXTRA} extra (seed {SEED}). Window {abs(t0) / factor:.2f} <= |t| "
+        f"<= {abs(t0) * factor:.2f}: matched {len(m_all)} ({n_sh} shifts, {len(m_all) - n_sh} "
         f"surrogates); used {len(pick)}"
         + (f" (fixed-seed sample of {CAP})" if len(pick) < len(m_all) else "")
         + ".",
@@ -408,6 +367,15 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
         return [float(getattr(s, attr)) for s in ns]
 
     pct = tuple(pn.percentile(float(getattr(true, a)), col(a)) for a in ("h2", "h3", "fwl"))
+    if factor != FACTOR:  # post hoc runs only: the counts behind the h2 percentile
+        h2s = col("h2")
+        nb, nt = sum(v < true.h2 for v in h2s), sum(v == true.h2 for v in h2s)
+        out.append(
+            f"Post hoc (window x{factor:.2f}, not the card's): true h2 {100 * true.h2:.1f}%; "
+            f"null fits below {nb}, tied {nt}, "
+            f"above {sum(v > true.h2 for v in h2s)} of {len(h2s)}; null |t| median "
+            f"{float(np.median(np.abs(col('t')))):.2f}."
+        )
     few_rate = 100 * float(np.mean(col("few")))
     one_rate = 100 * float(np.mean(col("single")))
     sh_few = [s.few for lab, s in nulls if lab.startswith("k")]
@@ -443,11 +411,15 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     names = [a for a in argv if a in GATES] or list(GATES)
-    full = names == list(GATES)
+    fac = next((float(a.split("=", 1)[1]) for a in argv if a.startswith("--factor=")), FACTOR)
+    full = names == list(GATES) and fac == FACTOR
     tag = "-".join(n.lower() for n in names)
+    if fac != FACTOR:  # post hoc (after the lead's review): another window, not the card's
+        tag = f"posthoc-x{round(100 * fac)}-{tag}"
     target = RESULTS / ("lomo-null-1.md" if full else f"lomo-null-1-{tag}.md")
     out = [
-        f"# lomo-null-1, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        f"# lomo-null-1, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC"
+        + ("" if fac == FACTOR else f" (POST HOC window x{fac:.2f}, not the card's x{FACTOR})"),
         "",
         "Card: `research/cards/lomo-null-1.md`. Null pool: the gate's own earlier-dose shifts "
         "(k > 0 only) and IAAFT / shared-phase surrogate doses; no real-aligned fit. Halving "
@@ -457,7 +429,7 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     ]
     sums = []
     for nm in names:
-        lines, s = gate_report(nm)
+        lines, s = gate_report(nm, fac)
         out += lines
         sums.append(s)
         RESULTS.mkdir(exist_ok=True)
