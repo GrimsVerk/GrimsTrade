@@ -115,6 +115,15 @@ in the absolute version (+0.41) and in Fama-MacBeth (-0.28), and is carried by C
 seven series; no replication sample exists. Do not trade it or reopen it as a "flattener" signal
 without a fresh sample.
 
+**#284's extra kill condition (correction).** The card says #284 (panel-dk-size-1) was not
+merged; it was merged at 22:54:09 UTC, six minutes before the card was pushed (23:00:08 UTC):
+the lane checked `docs/DECISIONS.md` on its own branch base (0a314d0) at about 22:47 and did not
+re-fetch. The rule therefore applies to W70 (card committed after the merge): the true |t| must
+also exceed the S null's 95% |t| **on the predicted side**. W70's S null is `wide39.shared_phase`
+(the same construction as `paneldksize1.shared_phase`, seed 7072, 1,000 draws): 95% |t| 2.03;
+the true t -2.49 is on the wrong side, so the extra condition fails as well. The verdict is the
+same (FAIL); the condition is kill-only and could not have added a pass.
+
 Counted under **W24's mechanism** (no new mechanism; one more gate). Downloads 48 MB.
 
 ## Guess against result

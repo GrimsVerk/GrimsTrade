@@ -836,10 +836,10 @@ cached by the lane: BoC, SNB, BoE zero curves, MoF, Riksbank SE and DE benchmark
 par yields; W66's window m+3..m+14, controls form, rows, DK 18) **fails on the sign**: b -2.53%
 per unit of D (-0.19% per SD of 0.077), DK t -2.49 against a predicted b > 0, rank 41 of 41
 earlier-dose calendars and 40 of 41 IAAFT surrogates (both gating: pooled dose acf1 0.966),
-2,471 country-months 1991-2024. Shared-phase S null (descriptive; #284's kill condition not
-merged): percentile 1.5, P(|t| >= 2) 5.3%, 95% |t| 2.03. The wrong-sign t is post hoc and
+2,471 country-months 1991-2024. Shared-phase S null (#284 merged at 22:54 UTC, six minutes before
+the card; the card missed it, see the record; its extra kill condition fails too): percentile 1.5, P(|t| >= 2) 5.3%, 95% |t| 2.03. The wrong-sign t is post hoc and
 fragile (1991-2007 t -0.01, absolute t +0.41, Fama-MacBeth t -0.28; CH -2.11 and DE -1.52
 carry it, JP +2.03). No replication sample exists (curves start 1985-88). Counted under W24's
 mechanism (a third dose-outcome pairing of the inflation-uncertainty premium, after W66):
-mechanisms unchanged (126), one more gate (W70; 66 gates with W68, 67 if wide-42's W69 merges
-first), no pass. Record `zc-curve-1.md`.
+mechanisms unchanged (126), one more gate (W70: 67 gates with W69 on `main`), no pass;
+four kill-only passes as before. Record `zc-curve-1.md`.
