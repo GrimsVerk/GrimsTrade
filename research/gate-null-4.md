@@ -125,7 +125,8 @@ False passes under the null, "both" form, b < 0 / b > 0, %:
 
 (0.5 SD steps and the shifted-only forms in `results/gate-null-4-sim.md`.)
 
-Power, "both", effect planted so the dose explains 5% of the 12-month outcome's variance, no
+Power, "both", effect planted so the dose explains 5% of the 12-month outcome's variance
+(1,000 simulations per power cell: a deviation from the card's 2,000; SE about 1.5 points), no
 break, b < 0 / b > 0: status quo 29.5 / 26.6 (phi 0.95), 19.9 / 20.5 (0.98), 15.7 / 18.9
 (0.99); A 27.5 / 25.8, 17.6 / 17.7, 12.6 / 15.0; B 29.6 / 26.6, 17.4 / 19.4, 13.7 / 17.3;
 C 13.5 / 13.2, 8.6 / 8.3, 7.5 / 7.7.
