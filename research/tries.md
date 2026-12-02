@@ -5215,3 +5215,22 @@ Never edit or delete a row.
 | 2026-12-02 17:12 | calm-drag-2 | descriptive (not a try): A-calm, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.44% (SE 0.22%), 91d +0.53% (SE 0.60%), 182d -0.15% (SE 1.04%) (research/calm-drag-2.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
 | 2026-12-02 17:12 | calm-drag-2 | descriptive (not a try): A-all, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.34% (SE 0.31%), 91d +0.46% (SE 0.67%), 182d +0.36% (SE 1.07%) (research/calm-drag-2.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
 | 2026-12-02 17:34 | calm-drag-2 | post-hoc diagnostic (uncarded, review-requested, not a try): nonus23 calm spike days, sleeve forward vol / sigma52 1.73 (1 month), 1.80 (3 months), / ewma10 0.87, 0.90; non-spike 0.97, 1.02 / 1.03, 1.10; sleeve invested 45% of the past year on spike days vs 85% (research/results/calm-drag-2-posthoc.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-X@pooled-41 (mean per-market weekly Sharpe; kfair-1's ov-d-X66 re-scored) | baseline | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | 0.24 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-X@pooled-41 (mean per-market weekly Sharpe; pooled D vs slow-d-X -0.0104, SE 0.0157, z -0.66) | variant | train | 1928-07-11 | 2025-10-31 | 0.47 | - | - | 0.18 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv-cal-X@pooled-41 (mean per-market weekly Sharpe; reference, not selectable) | note | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | 0.25 |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-C@pooled-41 (mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.50 | - | - | 0.25 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-C@pooled-41 (mean per-market weekly Sharpe) | robustness | train | 1928-07-11 | 2025-10-31 | 0.48 | - | - | 0.19 |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-X@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +41088.6% | 32.2% | 0.22 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-X@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.70 | +30056.1% | 35.1% | 0.15 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv-cal-X@us-US-A (reference, not selectable) | note | train | 1930-07-01 | 1993-12-31 | 0.71 | +32603.7% | 37.8% | 0.22 |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-C@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.80 | +22803.4% | 19.5% | 0.24 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-C@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.69 | +15479.9% | 22.5% | 0.17 |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-X@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +810.0% | 13.5% | 0.22 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-X@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +879.9% | 16.5% | 0.21 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv-cal-X@us-US-B (reference, not selectable) | note | train | 1994-01-01 | 2025-10-31 | 0.62 | +881.4% | 16.1% | 0.26 |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-X@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +1783.9% | 11.8% | 0.22 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-X@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.04 | +2188.8% | 13.6% | 0.21 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv-cal-X@six-S (reference, not selectable) | note | train | 1997-02-01 | 2025-10-31 | 1.04 | +2171.7% | 13.1% | 0.21 |
+| 2026-12-02 17:55 | ownvol-invested-1 | slow-d-C@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.06 | +2292.5% | 12.8% | 0.22 |
+| 2026-12-02 17:55 | ownvol-invested-1 | inv52-C@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.05 | +3082.2% | 15.7% | 0.19 |
+| 2026-12-02 17:55 | ownvol-invested-1 | descriptive (not a try): pooled-41 re-entries 967; realised vol / sigma in the 182 days after re-entry: sigma52 1.45, inv52 0.82; other invested days 1.00, 0.94 (research/ownvol-invested-1.md) | note | train | 1928-07-11 | 2025-10-31 | - | - | - | - |
