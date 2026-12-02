@@ -1,6 +1,6 @@
 # infl-memory-xc-1 card: `inflation-memory` across countries (gate W63)
 
-Lane `infl-memory-xc-1`, written 2026-12-02 (about 20:20 UTC; the commit time is in git),
+Lane `infl-memory-xc-1`, written 2026-12-02 (about 20:04 UTC, header time corrected to the commit clock, no rule text changed),
 **before any dose was computed and before any non-US bond return was read for this rule** (card
 pushed first). Follow-up of wide-35 (#275): W60 `inflation-memory` failed on the US alone (NW t
 -0.62, wrong sign). This card tests the same mechanism across countries, closer to Wright's
