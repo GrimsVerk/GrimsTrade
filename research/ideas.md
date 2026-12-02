@@ -513,3 +513,11 @@ Count after this run: 114 mechanisms, 29 tested by a strategy, 45 gates (W47), t
 | jackpot-speculation | Gambling economics (lottery jackpots vs lottery-type stocks) | filtered (reach 0 at index level; no keyless jackpot history) | - | wide-30 Q3 |
 | bankruptcy-filings | Bankruptcy law (business filing waves) | filtered (no script-readable monthly series) | - | wide-30 Q4 |
 | fund-flows | Asset management (equity fund flows) | filtered (ICI not keyless; flows chase returns) | - | wide-30 Q5 |
+
+## patent-gate-1: patent administration (wide-27's O1 gated under the lead's fixed-lag convention)
+
+Count after this run: 115 mechanisms, 29 tested by a strategy, 46 gates (W50), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 115 = 0.00087 (re-based at merge if W48-W49 land first). Write-up [patent-gate-1.md](patent-gate-1.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| patent-surge | Patent administration (US utility grants by country of first inventor) | dead (gate W50, patent-gate-1) | [card](cards/patent-gate-1.md) | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of FRED release 486 counts minus the year's cross-country mean (count usable from 1 July t+1: lead's fixed-lag convention), controls own excess 12/36 months, country dummies, 534 country-years 1993-2020: b +2.44% per unit (SD 0.076), t +0.39, ranks 4/13 shifted and 12/41 IAAFT; 1 January t+2 lag t -0.31; three-year growth t +0.54. Revision check not possible (no older table reachable). Do not redo. [result](results/patent-surge.md) |

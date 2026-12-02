@@ -10,8 +10,9 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   **1 July of year t+1** (wider than the ~3-month lag the first vintage suggests); a robustness
   row uses 1 January t+2. Why: grants are public weekly in the Official Gazette and annual
   counts are aggregates of dated grants, so the only risk is later reclassification, which a
-  lane must check against older published tables before its gate (patent-gate-1's revision
-  check is in `research/patent-gate-1.md`). Not a general licence: a series with substantive
+  lane must check against older published tables before its gate. patent-gate-1 could not:
+  no older USPTO table was reachable from this machine (`research/patent-gate-1.md`), so for
+  W50 the convention is an unverified assumption. Not a general licence: a series with substantive
   revisions (macro aggregates, anything benchmarked) still needs vintages.
 
 - 2026-11-25 (lane `registry-moments-1`; before any freeze, the registry holds no line): two
