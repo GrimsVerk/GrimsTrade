@@ -63,7 +63,7 @@ return, dose or statistic was computed.
 | S3 `flu-season` | severe influenza seasons (ILINet weighted %ILI above baseline) as an activity shock (epidemiology) | pass (a) | pass | 0 (wide-23 C8: absenteeism too small for the index) | 1 | 1 | 0 (ILINet from 1997, back-filled after release) | 0 | - | 0 | - | filtered (duplicate of wide-23 C8; dating) |
 | S4 `overtime-hours` | manufacturing overtime hours as the first margin firms adjust: a tight-capacity meter (labour economics) | pass (b) | with controls | 1 | 2 | 0 (the output-gap premium is published) | 1 | 1 | **0** (same output-gap premium as W36, killed by R36; freight-gauge parked as its duplicate) | -1 | 4 | filtered (duplicate channel of W36) |
 | S5 `vehicle-miles` | FHWA vehicle miles as real-time consumption (transport) | pass (b) | pass | 0 (a late trace of activity; wide-28 P4 scored the same channel 0) | 1 | 0 | 1 | 1 | 0 (W36 class) | 0 | - | filtered (duplicate) |
-| S6 `energy-burden` | energy's share of consumer spending as a household squeeze (energy economics) | pass (b) | with controls (oil and stocks move together in demand shocks) | **0** (no single signed channel: a squeeze raises the premium (b > 0), slow reaction to oil shocks lowers returns (b < 0)) | 2 | 1 | 1 | 1 | 0 (oil rule dead) | -1 | 3 | 1% |
+| S6 `energy-burden` | energy's share of consumer spending as a household squeeze (energy economics) | pass (b) | with controls (oil and stocks move together in demand shocks) | **0** (no single signed channel: a squeeze raises the premium (b > 0), slow reaction to oil shocks lowers returns (b < 0)) | 2 | 1 | 1 | 1 | 0 (oil rule dead) | -1 | 4 (3 in the first draft: an addition slip, corrected at review; still below 5) | 1% |
 | S7 `quits-confidence` | JOLTS quits rate as workers' confidence (labour-market flows) | pass (b) | with controls | 1 | 2 | 1 | **0** (JOLTS from 2000-12: no earlier years for a replication) | 1 | 0 (W36 class) | -1 | - | filtered (power) |
 
 **Picked by the rule.** S1 and S2 tie at 5; both have keyless data that the market could date
@@ -161,6 +161,9 @@ market earned a little less, not clearly: b -2.04% over twelve months per unit o
   up with the rally. IAAFT surrogates: SD 1.31, 10% past 2, 5/50/95% -2.29 / +0.37 / +1.91.
   The true t sits inside both.
 - **Dating.** Today's FDIC file; BKCLASS is the latest class. Not material to a fail.
+  The de novo filter (insured within 365 days, not ended within 180 days) can use events after
+  the m+4 entry: 60 of 10,282 births were insured after entry and 11 records were excluded for
+  an end after entry (about 0.7%, mostly before 1990; counted at review). Immaterial.
 - My guess (b negative, t -2.5 .. 0, middle-to-high ranks; pass 7%) matched.
 
 Label: **fail** (gate-null: b < 0 holds, t > -2, ranks 14 and 6).
