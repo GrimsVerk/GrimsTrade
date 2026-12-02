@@ -537,4 +537,8 @@ w66-capital-1 (W66's capital part by episode and source).
    stays unchanged); W60/W63 are not reopened;
    (h) WIDER, from wide-40 (#294): a keyless zero-coupon curve per country (central-bank
    published) for an affine term-premium estimate or a 2y-10y duration-neutral trade, the
-   tradable outcome Wright's level claim needs.
+   tradable outcome Wright's level claim needs;
+   (i) chf-drop-1 (#299, descriptive, from #296): leave-one-country-out of W63/W66: W63's lean
+   is Japan's (drop JP t -0.70 -> -0.15), W66's is no single country's (drop CH -1.59 -> -1.43;
+   drop CA -2.58); not Switzerland's. Follow-ups in `research/chf-drop-1.md` (JP's W63 piece by
+   year; a quarterly-CPI uncertainty panel with AU, NZ).
