@@ -4626,3 +4626,4 @@ Never edit or delete a row.
 | 2026-11-26 08:36 | jackpot-speculation | wide-30 candidate, scored before any price, no number computed: Q3, filtered: reach 0 at index level, no keyless jackpot history | note | train | - | - | - | - | - | - |
 | 2026-11-26 08:36 | bankruptcy-filings | wide-30 candidate, scored before any price, no number computed: Q4, filtered: no script-readable monthly series | note | train | - | - | - | - | - | - |
 | 2026-11-26 08:36 | fund-flows | wide-30 candidate, scored before any price, no number computed: Q5, filtered: ICI data not keyless; F2 fails without strong controls | note | train | - | - | - | - | - | - |
+| 2026-12-02 12:00 | rail-1 | data check, no rule run: cached NBER m11005a (US railroad stocks 1857-1929) is Macaulay's smoothed curve (lag-1 acf +0.961 1857-1870, sd 0.017, corr 0.45 with Shiller 1871-1925); both card tests stopped; raw m11005 needs a manual download | note | train | 1857-01-01 | 1870-12-01 | - | - | - | - |

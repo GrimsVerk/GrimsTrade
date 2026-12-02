@@ -178,7 +178,11 @@ FRED not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #235
    after the owner rules on the Yale terms; Norges Bank bonds and BoE consols done (#219), JST
    bonds (#225), floating FX (#222): the insurance there is exposure only; (b) ~~a peg filter
    before any currency trend test on the long FX histories~~: done in #222; (c) the US railroad stocks 1857-1870 (NBER: manual download) are the
-   only unspent pre-1871 US stock months.
+   only unspent pre-1871 US stock months. rail-1 (#242): the cached m11005a is Macaulay's
+   SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index m11005 must be downloaded by
+   hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
+   `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`). Low value:
+   about 14 years of one market, "too few falls" expected.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
@@ -208,7 +212,7 @@ FRED not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #235
    (a) P2 `approval-mood` (wide-28) is parked: the only keyless approval source found
    (presidency.ucsb.edu) disallows AI agents in robots.txt.
    (b) Own-vol's clean independent stock data left (#231): a US-only pool before 1871 (NBER
-   railroads, cached) and Yale ICF; the GIP NYSE 1815-1925 index is Yale ICF data
+   railroads: NOT cached after all, the cached m11005a is smoothed; see 3(c), rail-1) and Yale ICF; the GIP NYSE 1815-1925 index is Yale ICF data
    (data-wide-2 row 3), so it too waits on the owner's ruling.
    (c) The cached NICS CSV (BuzzFeed News compilation) stops at 2023-09; later months are only
    in the FBI's monthly PDF (not needed: W45 is closed).

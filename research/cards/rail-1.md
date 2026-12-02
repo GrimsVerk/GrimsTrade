@@ -127,3 +127,24 @@ Nothing here can make the insurance a pick or change the live rule. A "Too few f
 the SUMMARY claim as it is, with the railroads' per-fall numbers added as description. An
 own-vol P4+ upper bound below +0.022 would move the stock lean from "not contradicted" to
 "contradicted"; z >= 1.645 would be a first independent confirmation (not expected).
+
+## Amendment (2026-12-02 ~12:00 UTC, before any rule number): the cached file is smoothed
+
+The card's before-scoring step (lag-1 acf of the series) stopped the lane. The cached
+m11005a has a lag-1 acf of **+0.961** (lag 2 +0.911; 166 pairs) and a monthly sd of log changes
+of 0.017, the same in 1871-1900 (+0.964) and 1901-1929 (+0.970); over 1871-1925 its monthly
+changes correlate only 0.45 with Shiller's (whose sd is 0.033). Its levels move in smooth runs
+(1857: 21.0, 20.6, 20.0, 19.4, 18.7, ... 15.7; the 1857 panic is a gentle slide). The NBER doc
+cites Macaulay's "The Smoothing of Time Series" (1931), and the NBER chapter XI index lists a
+separate raw series **m11005, 01/1855-07/1914, 12/1914-01/1937**, while m11005a stops in 1929.
+So m11005a is Macaulay's smoothed (graduated) curve, not the index Schwert (1990) describes
+(lag-1 acf .40, sd .05 in 1857-1862). A two-sided smoother puts later prices into each month:
+any trend rule on it has look-ahead. **No test is run on it.** Seen beyond the card's list:
+the m11005a levels 1857-01 to 1862-12 and the statistics above; no rule position, fall
+count or Sharpe.
+
+What changes for the next lane (when m11005 is downloaded by hand; nothing else changes): the
+deciding series is **m11005**, read from `<cache_root>/e4-indep-1/nber/m11005.dat`, levels from
+its first month (01/1855 per the NBER index; Schwert dates Macaulay's index from 1857, so the
+next lane must read `docs/m11005.txt` and use only the months that are Macaulay's index) to
+1870-12. `lib/rail1.py` refuses any series whose lag-1 acf is 0.80 or more (`check_raw`).
