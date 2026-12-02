@@ -335,10 +335,12 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    CPI); (c) `ry10-trend` alone, low prior.
 13. Methods and data quality: (a) partly done by #262 for panel gates
    (`research/lib/panelnull.py`: pooled and within-market rho_k, episode drops, a pseudo-episode
-   benchmark; whether every panel gate shows them is open decision 1 above). Still open for
-   single-series gates: a placebo family that keeps the outcome's regime alignment (#248) and
-   its cheap diagnostic (print the dose's post-2008 shift in every gate's dry run; flag a gate
-   whose predicted sign agrees with it); (b) a smoothing gate for new cards: run
+   benchmark; whether every panel gate shows them is open decision 1 above). Single-series
+   gates: the cheap diagnostic is done and **adopted** (#272, gate-null-6: `gatenull6.regime_flag`
+   / `dry_run_line`; every new single-series gate prints it in its dry run and shows it on the
+   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); still open: a placebo family that
+   keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
+   is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;
@@ -376,3 +378,6 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    balance-sheet strain meter, after scoring; (c) DEEPER, method: W58's earlier-dose null
    leaned toward the predicted sign on a weekly dose with acf 0.68 (five of k 95-105 past -2):
    how often does that happen for crisis-dominated weekly doses below the 0.8 "both" threshold.
+   **Answered by #272 (gate-null-6)**: the lean is ordinary (14.9% of nulls for W58's dose with
+   random timing, 8.8-12.7% for spike doses), the current rule keeps its size (2.9-4.3%), no
+   threshold change; W58's lean and wrong-sign t are reproduced by its 2008 spike (cell P).
