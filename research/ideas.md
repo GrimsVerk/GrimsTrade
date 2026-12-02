@@ -550,6 +550,12 @@ Count after this run: 118 mechanisms, 29 tested by a strategy, 49 gates (W51; re
 | carbon-cost | Environmental economics (EU ETS carbon price as a cost shock) | filtered (F1: a public price) | - | wide-32 V3 |
 | terms-of-trade | International trade (commodity terms-of-trade shocks by country) | filtered (F1: public prices, slow-diffusion story) | - | wide-32 V4 |
 
+## fastcap-1: fast daily risk forecast as a loss cap (`fastcap-1.md`, card `cards/fastcap-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| fast-cap | Volatility forecasting (10-day EWMA; Garman-Klass/Yang-Zhang range from daily OHLC) | dead (K2, K3; fastcap-1) | [card](cards/fastcap-1.md) | `tsmom12` x min(1, k / fast sigma), daily, 0.05 band, fill one day later, expanding k (share 0.66), against daily sigma52 own-vol at the same share. Six 1997-2025: fast-crash loss cut by a third (0.186 vs 0.278; range 0.203), half of it from a lower share at the peak, but given back in the 91 days after the troughs (crash + rebound -0.018 vs -0.001) and calm-market drag 2.9 points a year: Sharpe d -0.18 (SE 0.07), range -0.24 (0.10). US 1930-1993: d -0.12 (SE 0.06), crash cut only 21%. Half-lives 5 and 21, weekly resets, same-day fill, no band, 15 bps: all fail Sharpe. The drag sits in the coin years (post hoc); on US 1994-2025 alone it holds (shown only). Do not redo with another fast estimator |
+
 ## ecy-parts-1: which input carries `ecy-trend`'s train edge (`ecy-parts-1.md`, card `cards/ecy-parts-1.md`)
 
 | Idea | Field | Status | Card | Note |

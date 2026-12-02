@@ -4794,6 +4794,75 @@ Never edit or delete a row.
 | 2026-12-02 12:39 | invest-rescore-1 | 6040-sma10 @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.75 | +1436.2% | 9.1% | 1.66 |
 | 2026-12-02 12:39 | invest-rescore-1 | xmom @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.59 | +2182.9% | 20.6% | 2.57 |
 | 2026-12-02 12:39 | invest-rescore-1 | ecy-trend @jan-points | robustness | oos | 1990-01 | 2025-10 | 0.82 | +1630.6% | 9.7% | 1.19 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10@six-S | variant | train | 1997-02-01 | 2025-10-31 | 0.88 | +998.2% | 11.3% | 3.04 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2280.7% | 12.8% | 0.22 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3124.1% | 23.4% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-range10@six-S | variant | train | 1997-02-01 | 2025-10-31 | 0.82 | +899.2% | 10.8% | 1.54 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-range10@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2277.5% | 12.8% | 0.22 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-range10@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3118.7% | 23.4% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-w@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.90 | +1061.1% | 10.7% | 2.25 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-w@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2273.3% | 12.7% | 0.37 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-w@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3125.4% | 23.5% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-lag1@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.86 | +939.7% | 11.0% | 3.04 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-lag1@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.05 | +2208.0% | 13.2% | 0.22 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-lag1@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3121.8% | 23.4% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-noband@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.88 | +1019.5% | 11.4% | 4.95 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-noband@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.05 | +2261.6% | 13.4% | 0.54 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-noband@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3271.5% | 23.9% | 0.14 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-c15@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.84 | +906.2% | 11.7% | 3.04 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-c15@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2265.7% | 12.8% | 0.22 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-c15@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3124.1% | 23.4% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma5@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.82 | +877.0% | 12.4% | 7.22 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma5@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2281.1% | 12.8% | 0.22 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma5@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3123.4% | 23.4% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma21@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 0.93 | +1173.7% | 10.2% | 1.15 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma21@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +2227.7% | 12.7% | 0.22 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma21@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +3086.5% | 23.3% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | own_vol_70@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.01 | +2138.4% | 15.4% | 0.26 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +9867.6% | 20.6% | 4.07 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +28825.4% | 21.9% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +24577.8% | 28.3% | 0.11 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-w@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.70 | +11074.5% | 19.3% | 2.64 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-w@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.80 | +29768.1% | 22.3% | 0.40 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-w@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +24620.0% | 28.4% | 0.11 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-lag1@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +9395.8% | 18.3% | 4.07 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-lag1@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.80 | +28693.8% | 22.5% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-lag1@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +24620.0% | 28.4% | 0.11 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-noband@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.64 | +9231.5% | 20.7% | 6.13 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-noband@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +29304.5% | 22.1% | 0.50 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-noband@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +25764.7% | 28.7% | 0.10 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-c15@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.60 | +7597.7% | 21.5% | 4.07 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-c15@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +28412.4% | 22.0% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-c15@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +24577.8% | 28.3% | 0.11 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma5@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.63 | +7989.3% | 17.6% | 9.24 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma5@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +27628.3% | 21.8% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma5@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +23753.9% | 28.1% | 0.11 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma21@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.70 | +12298.7% | 22.6% | 1.52 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma21@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.79 | +29721.3% | 22.3% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma21@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +25226.3% | 28.6% | 0.11 |
+| 2026-12-02 13:05 | fastcap-1 | own_vol_70@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.78 | +48123.0% | 34.8% | 0.24 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +545.3% | 9.4% | 4.08 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +764.4% | 12.7% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +830.9% | 16.8% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-w@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +564.8% | 9.8% | 2.67 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-w@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +748.2% | 13.6% | 0.41 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-w@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +826.1% | 16.7% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-lag1@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +527.2% | 9.1% | 3.99 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-lag1@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +751.4% | 13.5% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-lag1@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +829.5% | 16.8% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-noband@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.59 | +537.4% | 9.7% | 6.43 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-noband@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +780.1% | 13.5% | 0.61 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-noband@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +856.4% | 17.1% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma10-c15@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.54 | +466.8% | 9.5% | 4.08 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma10-c15@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +758.2% | 12.7% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma10-c15@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +830.9% | 16.8% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma5@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.54 | +466.9% | 10.9% | 9.52 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma5@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +779.7% | 12.9% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma5@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +845.9% | 17.0% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.62 | +582.5% | 10.1% | 1.39 |
+| 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +760.0% | 12.7% | 0.23 |
+| 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +827.4% | 16.7% | 0.15 |
+| 2026-12-02 13:05 | fastcap-1 | own_vol_70@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.62 | +885.8% | 19.3% | 0.26 |
 | 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-cape @jan-points | robustness | train | 1927-01 | 1989-12 | 0.59 | +18936.2% | 26.8% | 1.13 |
 | 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-infl @jan-points | robustness | train | 1927-01 | 1989-12 | 0.55 | +13229.0% | 28.1% | 1.29 |
 | 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-yield @jan-points | robustness | train | 1927-01 | 1989-12 | 0.56 | +17971.1% | 21.8% | 1.06 |
