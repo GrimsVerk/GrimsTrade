@@ -372,6 +372,16 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
    guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
    own t is oversized is unmeasured (a gate-null follow-up).
+   (h) DONE (panel-lomo-2, do not redo): leave-one-market/decade-out and every 1/2/3-market
+   drop on W53's, W56's and W55's leaning bands. Each lean rests on its own one or two markets
+   in d 2000-2024, not on W54's HK/ES/IE: W53 Ireland alone (FWL 54%, d 2010s), W55 Hong Kong
+   alone (96%), W56 (no HK in its panel) Norway + Japan; W54's trio "carries" W53 and W55 by
+   the card's rule but not W56, so no "drop financial centres" cell is proposed. 15-17% of
+   random three-market drops halve each band (W54: 3.5%). Open: (h1) DEEPER, Ireland's 2015
+   GDP jump as a dose artefact in W53/W54 (ratio to GNI* or frozen GDP); (h2) WIDER, a
+   k-market-drop robustness column for the *true* t of past panel gates (descriptive);
+   suggestion, not adopted: show a band leave-one-market-out table and the random 3-market
+   drop share beside panel gates' shifted families.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
