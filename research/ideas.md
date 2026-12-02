@@ -531,3 +531,9 @@ Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; af
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | patent-surge | Patent administration (US utility grants by country of first inventor) | dead (gate W50, patent-gate-1) | [card](cards/patent-gate-1.md) | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of FRED release 486 counts minus the year's cross-country mean (count usable from 1 July t+1: lead's fixed-lag convention), controls own excess 12/36 months, country dummies, 534 country-years 1993-2020: b +2.44% per unit (SD 0.076), t +0.39, ranks 4/13 shifted and 12/41 IAAFT; 1 January t+2 lag t -0.31; three-year growth t +0.54. Revision check not possible (no older table reachable). Do not redo. [result](results/patent-surge.md) |
+
+## fastcap-1: fast daily risk forecast as a loss cap (`fastcap-1.md`, card `cards/fastcap-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| fast-cap | Volatility forecasting (10-day EWMA; Garman-Klass/Yang-Zhang range from daily OHLC) | dead (K2, K3; fastcap-1) | [card](cards/fastcap-1.md) | `tsmom12` x min(1, k / fast sigma), daily, 0.05 band, fill one day later, expanding k (share 0.66), against daily sigma52 own-vol at the same share. Six 1997-2025: fast-crash loss cut by a third (0.186 vs 0.278; range 0.203), half of it from a lower share at the peak, but given back in the 91 days after the troughs (crash + rebound -0.018 vs -0.001) and calm-market drag 2.9 points a year: Sharpe d -0.18 (SE 0.07), range -0.24 (0.10). US 1930-1993: d -0.12 (SE 0.06), crash cut only 21%. Half-lives 5 and 21, weekly resets, same-day fill, no band, 15 bps: all fail Sharpe. The drag sits in the coin years (post hoc); on US 1994-2025 alone it holds (shown only). Do not redo with another fast estimator |
