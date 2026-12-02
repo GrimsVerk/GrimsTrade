@@ -265,16 +265,15 @@ reversible by the owner; entries in `docs/DECISIONS.md`):
 "Open decisions" above: items 1 and 2 are done (decisions 1 and 2 here); item 3 (Yale ICF) is
 still the owner's; item 4 (the daily run) was handled by the Chief of Staff.
 
-Pending lead call: panel-dk-size-1 (#284, open, under review) proposes, nothing adopted:
-(1) show the true t's percentile in a shared-phase surrogate (S) null beside the DK t,
-descriptive; (2) a null-calibrated t threshold (the S null's 95% |t| instead of 2) as an extra
-kill condition for new panel gates; (3) shared-phase surrogates in place of the per-market IAAFT
-family. The lead intends to adopt (1) and (2) after #284's review (then write them into
-`docs/DECISIONS.md` and `research/protocol.md`); (3) stays open. #284 updates queue 14(g) itself,
-with follow-ups (g1) nested-surrogate size and power and (g2) the same null on W38, W39, W41, W50,
-W63.
+Lead call on panel-dk-size-1 (#284), decided 2026-12-02 after its review: (1) the true t's
+percentile in a shared-phase surrogate (S) null beside the DK t (descriptive) and (2) the S
+null's 95% |t| as an extra kill condition are **adopted** for panel gates whose cards are
+committed after #284 merges (`docs/DECISIONS.md`, `research/protocol.md` last section,
+`research/gate-null.md`); (3) shared-phase surrogates in place of the per-market IAAFT family
+stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (g2) the same null
+on W38, W39, W41, W50, W63.
 
-Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (in review),
+Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (review fixes applied, lead decision recorded),
 #292 acf-rule-1 (in review; is lag-1 acf the right trigger for the second placebo family), #293
 panel-tdrop-1 (k-market drops of past panel gates' true t; queue
 14(i2)), #295 wide-41 (W68 credit-boom breadth as a world crash dose; queue 16(d)), #296
@@ -403,12 +402,24 @@ w66-capital-1 (W66's capital part by episode and source).
    rule-X grid books 0.01 apart); new from #279: (d3) where own-vol's share timing pays, by
    drawdown depth (a full-slot override at random dates costs 0.031 against a share-matched
    twin, at depth-matched dates of the same override size +0.005); needs new data for any rule;
-   (e) asset-return sigma (the brief's reading), low prior; (f) WIDER, from #276 and #279: why
-   the re-entry phase gap is negative on commodities (-0.26) and the commodity currencies (CAD,
-   AUD, NZD, NOK: -0.26, where the lean book still gains most, +0.062, partly "less own-vol");
-   the lean book loses on COM8 (-0.075, z -3.05; every lean loses there, the re-entry lean
-   most): a carded split by the size of the fall
-   before the exit, or by the asset's skew, on pooled-2's 29 series plus N5.
+   (e) asset-return sigma (the brief's reading), low prior; (f) (main listed it WIDER; run as
+   DEEPER on #276's 38 series) DONE by commod-flip-1 (#297, descriptive, do not redo): why
+   #276's phase gap flips on COM8 and CCY4 (CAD, AUD, NZD, NOK). No carded mechanism explains
+   it: the flip is in the mean (vol part ~0); it sits in the first 6 months after a re-entry
+   (that bin is A's phase, so ~A restated; it holds within frequency, post hoc: COM8 vs 14
+   monthly REST t -2.93, CCY4 vs 4 daily FX t -2.57); V-shaped rebounds and jump /
+   supply-shock re-entries go the other way (big run-ups from the trough +0.38, t 3.0; jumps
+   +1.13, t 3.3 pay more); FX carry is a quarter of CCY4's gap. B: COM8's loss relative to
+   REST21 sits in the re-entry-specific part (Q_RND -0.073, t -2.0), while the random-date
+   override costs about the same on COM8 as on REST21 (-0.048 vs -0.038, t -0.37); without
+   PPI-natgas (post hoc) the Q_RND gap is -0.047 (t -1.67), ~60% of the d66 gap; CCY4's gain
+   is extra share (+0.025, t 3.2) plus a cheaper override (+0.009 vs -0.038, t +2.60), not
+   re-entry timing. All t: series as units, shared calendars (60-63% of COM8 / CCY4
+   re-entries fall within 45 days of another member's). Roll yield untested (spot data).
+   Still open from main's (f): (f1) the split by the size of the fall before the exit and
+   (f2) the split by the asset's skew were NOT tested (T3 split by run-up from the trough,
+   not by the prior fall); (f3) commodity mean reversion after a trend turn on futures data
+   (spot vs roll), carded on new data.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
@@ -452,11 +463,20 @@ w66-capital-1 (W66's capital part by episode and source).
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
    (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
    for new gates: `research/protocol.md`, last section).
-   (g) open method question (panel-cycle-1, #277): on the 21-market panel with market dummies a
-   DK t on a slow regressor can be oversized (two slow past-return blocks: 27-43% rejections at
-   p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
-   guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
-   own t is oversized is unmeasured (a gate-null follow-up).
+   (g) ANSWERED by panel-dk-size-1 (#284): under shared-phase surrogates of each gate's own dose
+   (timing changed for all markets together, real lagged cross-market correlations kept) the DK t
+   is past |2| in 33/19/17/35/6/23% of draws (W53/W54/W55/W56/W57/W59) and the full "both" rule
+   passes falsely 10.9% (W53) and 10.3% (W56) on the predicted side (line 5.9%; W59 6.0% at the
+   line); calendar-year permutation or independent timing per market keep it at 1.2-4.4%; no
+   feedback bias of note (<= 0.18 t; the card's bias rule fired by its first clause, traced to a
+   real-start conditioning). No verdict changes (W53 at the 8.3rd percentile of its null).
+   **Adopted by the lead 2026-12-02, #284** (`docs/DECISIONS.md`; kill-only; cards committed
+   after #284 merges): the card shows the true t's percentile in an S null of its own dose
+   (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and the true |t| must also exceed
+   that null's 95% |t| quantile on the predicted side. Open: (g1) DEEPER: size and power of
+   "shifted + shared-phase-surrogate rank" (nested surrogates; #284's untested proposal 2) and the
+   power cost of the adopted threshold at R^2 1%; (g2) WIDER: the same null on the other panel
+   gates (W38, W39, W41, W50, W63).
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
@@ -489,9 +509,23 @@ w66-capital-1 (W66's capital part by episode and source).
    JPN + NZL together; W41n FRA is in 3 of 4 pairs (SWE has the larger FWL share, 34% vs 29%);
    weak t's (|t| < 1) are halved by single drops (5 of 6). The true slopes rest much less than
    the placebo bands on the bands' carriers (except W54's Ireland). W66 (merged later) was run
-   post hoc: Germany is in all 3 halving pairs. No null for the halving shares. Open: (j1)
-   DEEPER, a null for "rests on <= 2 markets" (being built by lane lomo-null-1); (j2) WIDER, the
-   same table with a fixed-seed triple sample on the daily event panels W40 and W18.
+   post hoc: Germany is in all 3 halving pairs. No null for the halving shares. Open:
+   (j1) DONE (lomo-null-1, do not redo): a matched null for "rests on <= 2 markets": fits from
+   each gate's own earlier-dose shifts (k > 0) and IAAFT/shared-phase surrogates with |t| within
+   x1.25 of the true get the same drop table (W38, W53-W57, W66). By the card's rule (true
+   pair-halving share's percentile, ties half): 6 of 7 "ordinary"; W38 "more concentrated", just
+   (91st percentile; 54 of 60 null fits below, 1 tie: one more null fit at or above would make it
+   "ordinary"; post hoc, a narrower window x1.10 / x1.15 puts it at the 79th / 86th). Matched null
+   fits rest on <= 2 markets 58-97% of the time (W54 93%, W55 95%, W66 97%); W54's Ireland share
+   (67%) is at the 72nd percentile. W56/W57: true pair-halving share 0 (the floor), 15 of 60 null
+   fits tie at 0: half-tie rule 12.5 "ordinary", strictly-below 0 "less concentrated": the label
+   is set by the carded tie convention; the 10/90 rule is not symmetric for this share ("less
+   concentrated" is out of reach for a true 0 when >= 20% of null fits are 0).
+   (j2) WIDER, the same table with a fixed-seed triple sample on the daily event panels W40 and
+   W18.
+   (j3) DEEPER, W38's Sweden: dose or outcome? (lane w38-sweden-1 is running it).
+   (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
+   (shifts only), skipped by lomo-null-1's card.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
@@ -541,8 +575,8 @@ w66-capital-1 (W66's capital part by episode and source).
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
    (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (in review). Do not start these
-   again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
+   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (review fixes applied, lead
+   decision recorded). Do not start these again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
    wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
    13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
@@ -563,8 +597,10 @@ w66-capital-1 (W66's capital part by episode and source).
    Switzerland, a low-dose country in 2020-2025 whose 3-month rate rose less and whose bonds
    gained relatively, carries 43% of b_K (2023: CH -2.11 of -2.23); DE, SE and GB are the
    high-dose side whose short rates rose more;
-   (j) DEEPER, from w66-capital-1: leave-Switzerland-out for W63/W66 and their nulls (a lane
-   chf-drop-1 is running it; do not start again);
+   (j) DONE (chf-drop-1, #299, do not redo): leave-one-country-out of W63/W66: W63's lean is
+   Japan's by the card's rule (drop JP t -0.70 -> -0.15), W66's is no single country's (drop CH
+   -1.59 -> -1.43; drop CA -2.58); not Switzerland's. Follow-ups in `research/chf-drop-1.md`
+   (JP's W63 piece by year; a quarterly-CPI uncertainty panel with AU, NZ);
    (k) WIDER, from w66-capital-1: a within- vs between-episode decomposition of past slow panel
    gates (W53-W56, W63, W66) under full-sample dummies (W66's refits slope positive inside both
    pre-2020 episodes while the pooled slope is negative).
