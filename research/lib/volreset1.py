@@ -157,7 +157,7 @@ def run_frame(
     for st in SETTINGS:
         pairs += [(f"ov-d{st}", f"ov-m{st}"), (f"ov-w{st}", f"ov-m{st}"),
                   (f"ov-d{st}", f"ov-w{st}")]  # fmt: skip
-    pairs += [("ov-d", "own_vol_70"), ("ov-m-x", "own_vol_70")]
+    pairs += [("ov-d", "own_vol_70"), ("ov-m-x", "own_vol_70"), ("ov-m", "ov-m-x")]
     res.diffs[key] = {f"{a} - {b}": fc.sharpe_diff(e[a], e[b]) for a, b in pairs}
 
 

@@ -199,7 +199,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), W55 (`house-price`: BIS real house-price growth across 21 markets, fails t -1.37, house-price-1), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), W55 (`house-price`: BIS real house-price growth across 21 markets, fails t -1.37, house-price-1), W56 (`house-value`: IHPD price-to-income gap, fails t -2.24 ranks 11/41 and 4/41, house-value-1), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028); the fast-crash risk dials: adaptive-conformal cap (#251), fast daily loss cap with 5/10/21-day half-lives and weekly resets (#253), fixed-timetable re-share after the fast cut with N 21/42/63 (#256); `ecy-trend`'s train rescore and part attribution (#250, #254) and `cape-infl-trend` (dead); the smoothing screen (#246); the shared-break null study (#248). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
@@ -216,13 +216,14 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    skip it unless the owner provides a generic project contact.
-5. Engineering (from #250, #252): (a) `invest1._latest()` picks the last-sorted `yahoo-1d`
-   cache folder (now another lane's, without ^GSPC): restrict it to dated folders and sweep
-   the other `_latest()` loaders; (b) `eu2.fixed_fees` wraps `gym._execute` with the old
-   argument list (broken on main too): fix or retire it, then rerun eu-2; (c) a CI warning when
-   a PR touches `src/grimstrade/strategies/*` (the daily fingerprint hashes whole files);
-   (d) tests for `harness.live_strategies_see` restoring on an exception and for the gym's
-   `universe=` argument; (e) the IRX `data.load` calls could pass the research universe.
+5. Engineering (from #250, #252): (a), (b), (d), (e) done in eng-latest-1 (#264): dated-only
+   cache snapshots (`research/lib/snaps.py`), `eu2.fixed_fees` fits the 9-parameter
+   `gym._execute` again (it broke when G2 `unpaid`
+   reached main on 2026-11-24; the eu records of 2026-11-18 predate it and stand), tests, IRX
+   loads pass the research universe. Still open: (b') optional: a fresh eu-2..eu-8c fee run on
+   today's gym (G2, dividends, fee tiers) would be a NEW measurement with new tries rows (needs
+   `eu1_data.py build`), not a re-score; low value; (c) a CI warning when a PR touches
+   `src/grimstrade/strategies/*` (the daily fingerprint hashes whole files).
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
@@ -279,8 +280,9 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 11. From the 2026-12-02 risk-sizing lanes (#251, #253, #256; each needs its own card):
    (a) ~~own-vol reset frequency~~ done, vol-reset-1 (#263): daily or weekly against monthly
    sigma52 own-vol, all else equal: not confirmed (US 1930-1993 +0.005, SE 0.013; pooled-41
-   -0.003, SE 0.003; six -0.011); the +0.047 side note was the in-sample constant k, not the
-   frequency. Do not redo;
+   -0.003, SE 0.003; six -0.011); the +0.047 side note splits (post hoc, one order) into the
+   in-sample constant k (+0.035) and the frozen book's lag/band/warm-up (+0.023), not the
+   frequency (-0.011). Do not redo;
    (b) the fast cap (with or without the re-share timetable) on stock and bond sleeves only,
    coins kept slow, on pooled-1's 41 markets (it held on the plain US from 1994 and dragged in
    coin years); (c) a loss-gated re-share
@@ -314,3 +316,12 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    JST `housing_rent_yd` is annual and pre-1978 only; (b) DEEPER: the latest-vintage cell
    (t -1.81, full histories) and the 2001-2024 half (t -2.01) are the closest cells; any
    re-gate on them would be a tuned second look, so not without new years.
+   (a) done, house-value-1 (#265): W56 `house-value` (price-to-income gap to its trailing
+   ten-year mean, Dallas Fed IHPD releases as known, 18 markets) fails (t -2.24, ranks 11/41 and
+   4/41; t -0.06 with W55's growth dose as a control; as-known rows t +0.97; R56 not run).
+   House-price overvaluation is closed on this panel. Ideas: (c) WIDER: the IHPD is a keyless
+   vintaged panel (59 releases from 2011Q2, file dates as release dates); its PDI sheets give
+   a real disposable-income growth dose across 18 countries (check prior income gates first);
+   (d) DEEPER, descriptive only: W53, W55 and W56 all have shifted placebos 8-12 years earlier
+   at or past the true t with near-zero rho_k; test whether the outcome panel has its own
+   ~10-year relative-return cycle that any slow boom-bust dose lines up with.

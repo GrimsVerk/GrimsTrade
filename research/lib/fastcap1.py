@@ -538,8 +538,9 @@ def us_sleeve(
 def us() -> tuple[Frame, np.ndarray]:
     import trend_1926 as t
     from macro import cache_root
+    from snaps import latest_dated
 
-    snap = sorted(p for p in (cache_root() / "french").iterdir() if p.is_dir())[-1]
+    snap = latest_dated(cache_root() / "french")
     fac = t.parse_factors(t._lines(snap / "F-F_Research_Data_Factors_daily_CSV.zip"), LAST)
     tdays = sorted(fac)
     ret = [fac[d][0] for d in tdays]

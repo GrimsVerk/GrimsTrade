@@ -72,7 +72,7 @@ would have been description only.
   -0.13 (SE 0.07) against its twin with the same k rule; on single non-US stock markets the
   average is -0.03 (SE 0.03). Whether the six's extra cost is "coins" or "a multi-asset sleeve"
   this lane cannot say (no bond or commodity market was in scope).
-- **The sign is mixed by region (post hoc split, not a test).** Developed (DEV13): D -0.047 (SE
+- **The sign is mixed by region (shown only, set on the card; not a test).** Developed (DEV13): D -0.047 (SE
   0.036) for the fast cap, ahead in 3 of 13 (Japan, Hong Kong, Austria); wider markets (WIDE10):
   D -0.005 (SE 0.035), ahead in 5 of 10. rs-42: -0.024 (0.022) and +0.000 (0.019).
 - **The US sighting does not carry to the US industries (shown only).** On the 10 French US

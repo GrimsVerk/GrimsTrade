@@ -29,6 +29,7 @@ import stats  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import latest_dated  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
 from grimstrade.data import ETF, Bar  # noqa: E402
@@ -113,7 +114,7 @@ def parse_industries(lines: Sequence[str], last: date = LAST) -> dict[date, list
 
 def load(root: Path | None = None) -> Raw:
     root = root or cache_root()
-    snap = sorted(p for p in (root / "french").iterdir() if p.is_dir())[-1]
+    snap = latest_dated(root / "french")
     fac = parse_factors(_lines(snap / "F-F_Research_Data_Factors_daily_CSV.zip"), LAST)
     ind = parse_industries(_lines(snap / "10_Industry_Portfolios_daily_CSV.zip"), LAST)
     days = sorted(d for d in fac if d >= FIRST)

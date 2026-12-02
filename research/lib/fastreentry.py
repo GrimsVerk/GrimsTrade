@@ -31,6 +31,7 @@ import trend_1926 as t  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import latest_dated  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
 from grimstrade.data import ETF  # noqa: E402
@@ -115,7 +116,7 @@ def pair(name: str, days: list[date], ret: np.ndarray, rf: dict[date, float] | N
 
 
 def load_us() -> list[Pair]:
-    snap = sorted(p for p in (cache_root() / "french").iterdir() if p.is_dir())[-1]
+    snap = latest_dated(cache_root() / "french")
     fac = t.parse_factors(i1._lines(snap / "F-F_Research_Data_Factors_daily_CSV.zip"), i1.LAST)
     ind = t.parse_industries(i1._lines(snap / "10_Industry_Portfolios_daily_CSV.zip"), i1.LAST)
     days = sorted(d for d in fac if d >= i1.FIRST)

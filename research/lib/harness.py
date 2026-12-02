@@ -149,7 +149,7 @@ def bill_rates(period: str = "train") -> gym.Rates:
     """The 13-week T-bill rate (`^IRX`, research/data/bars/IRX.csv) as the gym takes it: each
     session's rate is known from its close (the backtest rule of `grimstrade.rates.steps`).
     `train` never reads a session after TRAIN_LAST_BAR."""
-    bars = data.load(RESEARCH, "IRX")
+    bars = data.load(RESEARCH, "IRX", UNIVERSE)
     if period == "train":
         bars = [b for b in bars if b.date <= TRAIN_LAST_BAR]
     return [(close_time(ETF, b.date), b.close / 100) for b in bars]

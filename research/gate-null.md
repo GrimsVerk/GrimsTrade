@@ -58,6 +58,7 @@ shows how wide the real null is:
 | JST local equity excess of year s+2 minus the other JST countries, on the three-year change of 100 thh/gdp demeaned by year, controls own relative excess (s+1; s-1..s+1), country dummies, DK by year 2 lags, 415 country-years, outcome years 1880-1977, 13 countries (hh-credit-1, R53) | 40 IAAFT surrogates per country | 1.02 | 5% | centred (median -0.40, 5/95% -1.62/+1.19, extremes -2.39/+2.19); dose acf1 0.81 |
 | Country's French USD market (US: CRSP) minus the other 20, twelve months after quarter d, on the three-year change of BIS credit to non-financial corporations to GDP (FRED/ALFRED, as-known from 2016Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,077 market-quarters 1978-2024, 21 markets (corp-credit-1, W54) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.34 | 35% | **far off-centre toward the predicted sign** (median -1.21, 5/95% -3.44/+0.49, extremes -3.51/+0.58; k 24-37 all past -2, trough at k 33): the same 6-9-year wave as W53; IAAFT surrogates centred, SD 1.06, 2%, extremes -2.52/+1.83; dose acf1 0.94 |
 | Country's French USD market (US: CRSP) minus the other 20, twelve months after quarter d, on the three-year real log growth of BIS residential property prices (FRED/ALFRED `Q<ISO2>R628BIS`, as-known from 2014Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 2,500 market-quarters 1978-2024, 21 markets (house-price-1, W55) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 0.55 | 0% | **narrow and leaning toward the predicted sign** (median -0.74, 5/95% -1.41/+0.49, extremes -1.58/+0.55; troughs k 31-33 and 48-50, none past -2); t_k rises with rho_k (corr +0.62; rho_k +0.19 at k 13 to -0.14 at k 24-30): the opposite of an echo of the negative true t, which would give a negative correlation; IAAFT surrogates SD 1.18, 8%, median +0.32, extremes -1.87/+2.78; dose acf1 0.96 |
+| Country's French USD market (US: CRSP) minus the other 17, twelve months after quarter d, on the log gap of house-price-to-income (Dallas Fed IHPD HPI/PDI) to its trailing 40-quarter mean, from the IHPD release known at d (as-known from 2013Q4, lagged first release hp1102 to 2012Q1; no dose 2012Q2-2013Q3, 108 rows) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 2,615 market-quarters 1985-2024, 18 markets (house-value-1, W56) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 0.77 | 28% | **off-centre toward the predicted sign** (median -1.21, 5/95% -2.54/-0.05, extremes -2.60/+0.06; k 32-41 at or below the true -2.24); those shifts have rho_k -0.02 to -0.06, so not echoes (size bound rho_k x b about +0.005, wrong sign; post hoc corr(t_k, rho_k) +0.34); IAAFT surrogates wide, SD 1.53, 20% past 2; dose acf1 0.97 |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -231,19 +232,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | R53, replication of W53 (hh-credit-1, `cards/hh-credit-1.md`) | 40 IAAFT surrogates per country | not used | t +0.73 (predicted < 0), rank 31 | no: wrong sign; W53 dead |
 | W54 `corp-credit` (corp-credit-1) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -1.20 (predicted < 0), rank 21; surrogate rank 7 | no: fails t and both ranks; R54 not run |
 | W55 `house-price` (house-price-1) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -1.37 (predicted < 0), rank 5; surrogate rank 5 | no: fails t and both ranks; R55 not run |
+| W56 `house-value` (house-value-1, counted under W55's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t -2.24 (predicted < 0), rank 11; surrogate rank 4 | no: fails both ranks; R56 not run |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **53 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **54 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55; W42 and W52 are unused: **120 mechanisms, 29 tested by a strategy, 53 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism); W42 and W52 are unused: **120 mechanisms, 29 tested by a strategy, 54 gates,
 family bar p < 0.10 / 120 = 0.00083**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
 W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
@@ -559,3 +561,19 @@ with the true dose (rho_k -0.06 to -0.14), so they are not echoes of it (an echo
 t-units with |rho_k| <= 0.19, and of the wrong sign; post hoc: corr(t_k, rho_k) +0.62), as gate-null-5 found for W53 and W54. A new mechanism: **120
 mechanisms, 29 tested by a strategy, none passed; 53 gates, four kill-only passes (W32, W36,
 W45, W53), each killed by its replication; family bar p < 0.10 / 120 = 0.00083.**
+
+## Count after W56 (house-value-1, 2026-12-02; on `main` after W55)
+
+W56 `house-value` (W55's house-price overvaluation mechanism as a valuation level: the log gap
+of house-price-to-income, Dallas Fed International House Price Database, to its trailing
+ten-year mean, as known at the end of each quarter (release label <= d - 2 and the file's own
+date; as-known from 2013Q4, the first archived release hp1102 lagged three quarters before),
+demeaned across 18 markets; W53's design and outcome; 2,615 market-quarters 1985-2024)
+**fails**: b -0.084% per pp (-1.04% per SD of 12.4 pp), DK t -2.24, rank 11 of 41 earlier-dose
+calendars and 4 of 41 IAAFT surrogates. R56 (JST price-to-rent gap) not run. With W55's growth
+dose in the same regression the level's slope is -0.003 (t -0.06). The shifted null was
+off-centre (median -1.21; k 32-41, 8-10 years earlier, at or below the true t) with near-zero
+rho_k there, so not an echo by the size bound, the slow-panel pattern of W53-W55 again. Counted
+under W55's mechanism (a second dose, as W53 under W51): **120 mechanisms, 29 tested by a
+strategy, none passed; 54 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+replication; family bar p < 0.10 / 120 = 0.00083.**

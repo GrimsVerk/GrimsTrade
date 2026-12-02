@@ -189,6 +189,12 @@ unchanged. US 1930-1993: K1 (0.807 against 1.106) and K2 (-0.308 against -0.349)
 still fails (d -0.126, SE 0.057). The US-A K1/K2 failures above depend on the k rule and the
 matched share (0.72 there); "dead on US 1930-1993" stands on K3.
 
+Later check (vol-reset-1, PR #263, 2026-12-02): with k rule, lag, band and costs held equal,
+daily vs monthly resets show no effect (US 1930-1993 +0.005, SE 0.013; pooled-41 -0.003, SE
+0.003; six -0.011, SE 0.018). The side note's +0.047 splits, post hoc and in one order, into
++0.023 frozen-book lag/band/warm-up, +0.035 in-sample constant k (not tradable), -0.011 daily
+resets.
+
 Later check (fastcap-stocks-1, PR #266, 2026-12-02): on 23 single non-US stock indices (pooled,
 same constant k rule as reshare-1) `fc-ewma10` cuts the crash loss to 0.72 of slow own-vol's
 and keeps a net gain through the rebounds, but pooled D is -0.029 (SE 0.032) and it is ahead in
