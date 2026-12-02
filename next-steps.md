@@ -636,3 +636,11 @@ the older panel gates; queue 14(g2)). All lanes listed as in flight by summary-1
    (k) WIDER, from w66-capital-1: a within- vs between-episode decomposition of past slow panel
    gates (W53-W56, W63, W66) under full-sample dummies (W66's refits slope positive inside both
    pre-2020 episodes while the pooled slope is negative).
+   (l) From annual-size-1 (#302, methods, descriptive): on pre-1939 JST world gates the NW t is
+   no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
+   outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
+   and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
+   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
+   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
+   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
+   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
