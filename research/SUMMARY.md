@@ -62,7 +62,8 @@ and run this repo; open pull requests are listed under "Still open".
   pooled 11 series +0.01 / -0.04; SPY and QQQ +0.17 / +0.20, but -0.05 / +0.05 in money), and the
   largest block of false alarms is the rebound after the low (#182). It fails in fast crashes of
   three months or less (1987, 2020). Faster buy-back rules did not fix this: early rallies look
-  just like the bottom (#94, #96, #103; per fall `e4` too, #178).
+  just like the bottom (#94, #96, #103; per fall `e4` too, #178). Neither did faster risk
+  dials (#251, #253, #256; see the sizing item below).
 - **Fast-crash cover can be bought, but it has not paid.** Puts while trend is in cost about 2.9
   points of growth a year against `tsmom12` (#165). VIX calls are the best cover tested for the
   falls trend misses (21.9 log points avoided per fall, against trend's 6.9), but over 2006-2025
@@ -95,13 +96,24 @@ and run this repo; open pull requests are listed under "Still open".
   at best" (#159). On independent pre-1927 stocks (US, GB, DE, FR; 171 market-years) it trails
   by 0.007 (SE 0.021, upper bound +0.028): not shown, not contradicted; combined with the 41,
   +0.012 (SE 0.013), not distinguishable from zero. The reading stays "equity-only at best,
-  unconfirmed", and those data are now spent for own-vol (#231) (left: NBER railroads before 1871 and
-  Yale ICF, which waits on the owner). Where the lead comes from (#172, descriptive): not holding less and not the
+  unconfirmed", and those data are now spent for own-vol (#231) (left: Yale ICF, which waits on
+  the owner, and NBER railroads before 1871, whose cached file is a smoothed curve: the raw index
+  needs a manual download, #242). Where the lead comes from (#172, descriptive): not holding less and not the
   leverage effect, but risk removal. On stocks the sleeve earns about the same in volatile as in
   calm spells at twice the variance, so cutting then removes risk, not return (risk channel
   +0.024 a market); it gains in falls `tsmom12` is still in and pays some back in rebounds and
   calm markets. On the commodity currencies, whose trends pay while volatile, it loses (-0.123 a
   market, through the mean channel). It now trades as a paper book, `own_vol_70` (#135).
+  **A faster dial does not fix the fast-crash weakness; three tries are dead, each for its own
+  reason** (six assets 1997-2025, each against slow own-vol at the same average share, US
+  1930-1993 agreeing). An adaptive-conformal loss cap is calibrated on average but misses 21-38%
+  of fast-crash weeks: it learns only from misses, so it cuts after the fall (no fewer cap
+  breaches, deeper worst loss; #251). A 10-day risk forecast cuts the loss inside five fast
+  crashes by about a third (0.186 against 0.278), but gives it back in the 91 days after the
+  low and costs 2.9 points a year in calm markets (Sharpe d -0.18, SE 0.07; #253). A timed
+  re-share after that cut keeps the crash saving and puts crash plus rebound ahead of slow
+  own-vol (+0.040 against -0.001), but the cut's first weeks in calm-market spikes still cost:
+  d -0.063 (SE 0.054), a narrow fail on the Sharpe rule (K3) (#256).
 - **A broader `tsmom12` book is worse mainly because the added markets trend poorly here**
   (#143, #180, descriptive). The 29 added ETFs score 0.29 as a trend book against the six's
   1.19; at their correlation with the six (0.38) they would need about 0.45 to help, so the best
@@ -126,13 +138,14 @@ and run this repo; open pull requests are listed under "Still open".
   and Xu 2019, US industry form, t +0.07), the sport-elimination mood effect (Edmans, Garcia
   and Norli 2007; t -0.95, far from the published fall, #223), IPO-market heat (the IPO-volume
   part of the Baker-Wurgler sentiment index; t -1.09 on 1991-2024, #235) and the payout-ratio
-  premium (Lamont 1998; t +0.80 on 1991-2023, #240).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 4,584 tries logged
-  (458 new since night 5; the register reads every pushed branch, open ones included), worth
-  between 11 and 510 independent shots depending on how they are counted; the bar uses the
-  cautious 510. A new rule must beat `tsmom12` at z >= 4.70, which is
-  +0.31 to +0.56 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
-  in `BAR.md`) (#92, #100). The growth did not move it (night 5: 4,126 tries, N_eff 506,
+  premium (Lamont 1998; t +0.80 on 1991-2023, #240). 2026-12-02 adds one: aggregate inventory
+  growth (Jones and Tuzel 2013; wrong sign on 1991-2024, t -0.29 after publication, #245).
+- **The bar for a new rule is measured, and rebuilds on any computer.** 4,873 tries logged
+  (289 new since summary-13's 4,584; the register reads every pushed branch, open ones
+  included), worth between 11 and 527 independent shots depending on how they are counted; the
+  bar uses the cautious 527. A new rule must beat `tsmom12` at z >= 4.71, which is
+  +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
+  in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
   checkout (#108, #111); the store keeps one series per live code version (#158, #166). The
   closest results stay below it: `halving-alone` +0.23 (z about 3.2-3.6, #137), about at the
@@ -152,34 +165,106 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 114 mechanisms counted, 29 tested by a strategy, none passed; 45 gates, three
-  kill-only passes, each killed by its own replication** (many gates can only kill an idea,
-  never pass one, by design: few independent episodes; #124). The passes: W32
-  `drought-inflation` (t -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the
-  10-year yield 1962-2002 t -0.19, rank 21; #188) and W36 `grid-load-premium` (t -2.31, rank 1
-  of 41 on the US market 1974-2025; R36 on 1926-1955 t -0.32, rank 13; #202) and W45
-  `arms-fear` (US gun-check growth, t +3.50, rank 2 of 41 among both earlier-dose calendars and
-  IAAFT surrogates, 2008-2023, leaning on few episodes; R45 on 2000-2008 t +0.54, rank 13;
-  #230). All three are persistent monthly doses. W32 ranks 1 in every placebo family; W36 would
-  have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not adopted)
-  would have blocked W36 only (phase family by judgement; IAAFT not drawn), W32 and W45 pass it
-  (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's false-pass
-  rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance passes are
-  expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass rate,
-  0.36-0.39 by the gates' own rank rules), and replication caught all three. All three are slow
-  monthly US doses, the design #207 found liberal (post hoc, #234). Night 6 added W36 with R36
-  (#202), W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium`
-  (#210), W40 `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin`
-  and the first gate of wide-8's W18 `elimination-mood` (#223), W44 `revision-noise` (#226),
-  W41n (W41's negative side, #229), W45 with R45 (#230), W46 `ipo-heat` (#235) and W47
-  `payout-ratio` (#240); all but W36 and W45 failed at the gate. W42 is unused. Every gate is
-  listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it gets a gate
-  or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and #197
-  counts as part of the century style book's mechanism. Family bar for the next strategy test:
-  p < 0.10 / 114 = 0.00088 (these counts checked against `gate-null.md` on main, after W47).
-  New candidates must pass two filters first: not announced, not driven by price (#109). Two
-  literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones became
-  W38 and W39.
+- **Borrowed ideas: 118 mechanisms counted, 29 tested by a strategy, none passed; 51 gates, four
+  kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
+  pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
+  -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
+  -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
+  1974-2025; R36 on 1926-1955 t -0.32, rank 13; #202), W45 `arms-fear` (US gun-check growth, t
+  +3.50, rank 2 of 41 among both earlier-dose calendars and IAAFT surrogates, 2008-2023, leaning
+  on few episodes; R45 on 2000-2008 t +0.54, rank 13; #230) and W53 `hh-credit` (the three-year
+  change of household credit to GDP across 21 markets, 1978-2024: t -2.71, rank 1 of 41 in both
+  families; R53 on JST 1880-1977 t +0.73, rank 31; #255). W32 ranks 1 in every placebo family;
+  W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
+  adopted) would have blocked W36 only (phase family by judgement; IAAFT not drawn), W32 and W45
+  pass it (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's
+  false-pass rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance
+  passes are expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass rate,
+  0.36-0.39 by the gates' own rank rules), and replication caught all three (R53 later caught the fourth). All three are slow
+  monthly US doses, the design #207 found liberal (post hoc, #234). **The shifted null can lean
+  one way** (#248): when the outcome has a shared break, such as the post-2009 US rally, a slow
+  dose that steps down at 2009 falsely passes a gate that predicts a negative slope 9-12% of the
+  time and one that predicts a positive slope 0.4-0.5% (no break: 3-4% each); the earlier-dose
+  calendars do not share the true dose's alignment with the break. No 1991-2024 verdict flips, no
+  remedy met the card's bar, none is adopted. W53, the fourth pass and a slow quarterly panel
+  dose, also had a shifted null leaning toward its predicted sign (median -0.91; its t, -2.71, cleared the most
+  extreme shifted calendar, -2.64, by 0.07), though its relative outcome removes a common US break (#259 measures panel doses);
+  its as-known rows alone (2016-2024) had the opposite sign. Night 6 added W36 with R36 (#202),
+  W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
+  `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
+  gate of wide-8's W18 `elimination-mood` (#223), W44 `revision-noise` (#226), W41n (W41's
+  negative side, #229), W45 with R45 (#230), W46 `ipo-heat` (#235) and W47 `payout-ratio` (#240);
+  all but W36 and W45 failed at the gate. 2026-12-02 added W48 `inventory-build` and W49
+  `bank-births` (#245), W50 `patent-surge` (#244), W51 `card-credit` (#249) and W53 with R53
+  (#255, counted under W51's mechanism); all but W53 failed at the gate. W42 and W52 are unused.
+  Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
+  gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
+  #197 counts as part of the century style book's mechanism. Family bar for the next strategy
+  test: p < 0.10 / 118 = 0.00085 (these counts checked against `gate-null.md` on main, after
+  W53). New candidates must pass two filters first: not announced, not driven by price (#109).
+  Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
+  became W38 and W39.
+
+## Verdicts of 2026-12-02 (day run, #242-#257)
+
+- conformal-1 (#251): **an adaptive-conformal loss cap is dead** (K1, K2): against weekly own-vol
+  at the same share (0.77), cap breaches 112 against 109 of 1,500 weeks, worst loss 19.8% against
+  17.2%, Sharpe d -0.000 (SE 0.027); US 1930-1993 the same way. It cuts after the fall.
+- fastcap-1 (#253): **a fast daily loss cap is dead** (K2, K3): it cuts a third of the loss
+  inside five fast crashes (about half by entering them at a lower share), gives it back in the
+  rebound (crash plus rebound -0.018 against -0.001), calm drag 2.9 points a year, d -0.18 (SE
+  0.07); every half-life, reset and cost variant fails the Sharpe rule (K3); US 1930-1993 d -0.12.
+- reshare-1 (#256): **a timed re-share after the fast cut is dead, narrowly** (K3 only): crash
+  loss 0.164 against 0.278, crash plus rebound +0.040 against -0.001, but d -0.063 (SE 0.054)
+  against slow own-vol. It is ahead of the plain fast cap (+0.069, SE 0.043, descriptive) and recovers about 30% of
+  its rebound shortfall. With the same k for every book, fastcap-1's verdict stands (d -0.131).
+- invest-rescore-1 (#250): **`ecy-trend` stays parked, unchanged**: without Shiller's
+  interpolated pre-1953 bond yields its train edge over the trend rule is +0.11 (p 0.001; invest-1
+  +0.09), +0.06 (p 0.099) on the clean years from 1953. The rise comes from holding bonds as
+  bills before 1953, not from the yields. `ecy-tilt` against 60/40 is **parked, weaker** (from
+  1953 +0.03, p 0.24). invest-1's "no slow signal passed" stands; out of sample `ecy-trend`
+  against trend is still +0.04 (p 0.13-0.23).
+- ecy-parts-1 (#254): **where `ecy-trend`'s train edge comes from**: a real-bond-yield tilt of the
+  stock share inside the trend rule. The CAPE yield adds nothing (frozen, 98% / 133% of the gain
+  kept); the bond-yield and inflation legs matter but neither carries it alone; no bond returns
+  are needed. The simpler `cape-infl-trend` is dead (out of sample +0.011, p 0.37). `ecy-trend`
+  stays parked.
+- wide-31 (#245): seven mechanisms scored before any price. **W48 `inventory-build` fails on
+  its sign** (t +0.58, predicted negative, rank 26 of 41) and **W49 `bank-births` fails** (de novo
+  bank waves, t -1.20, rank 14 of 41; without 2009-2013 t +0.84). Counts 116/29/47.
+- patent-gate-1 (#244): **W50 `patent-surge` fails** under the lead's fixed-lag convention (a
+  year's US patent count usable from 1 July of the next year): a country's patent growth and its
+  market against the other 19, t +0.39, rank 4 of 13 annual calendars and 12 of 41 IAAFT
+  surrogates. The revision check could not run (web.archive.org refuses this network), so the
+  lag is an unverified assumption.
+- wide-32 (#249): **W51 `card-credit` fails** on an as-known ALFRED dose (revolving consumer
+  credit growth, 1991-2024: t -0.42, rank 16 of 41 in both families; what sign there is comes
+  from 2008-10). Of four more mechanisms, `deficit-premium` and `lending-standards` are parked on
+  data and two were filtered; W52 is unused.
+- hh-credit-1 (#255): **W53 `hh-credit` passed its kill-only gate, then failed its replication:
+  dead**, and with W51 the household-credit mechanism is closed. See "Borrowed ideas" for the
+  numbers and warnings.
+- gate-null-4 (#248, simulation): **a shared post-2009 break makes the shifted null favour one
+  predicted sign**; see "Borrowed ideas". Method note only: no verdict flips, nothing adopted.
+- Data quality (smooth-screen-1, #246, descriptive): **606 cached series-periods screened for
+  smoothing, averaging, interpolation and staleness**: 45 smoothed or interpolated, 43 stale, 56
+  mildly averaged, 461 raw, 1 too short. One past result could carry look-ahead: invest-1's train period used
+  Shiller's GS10, a straight line between January values before 1953-04 (rescored in #250: the
+  edge stays). Every other scored verdict is unaffected or would only get stronger.
+- Data fix (rail-1, #242): **the cached NBER railroad file (m11005a) is Macaulay's smoothed
+  curve, not the price index** (lag-1 autocorrelation +0.96, a two-sided smoother, so a trend rule
+  on it has look-ahead). No rule was run; e4-indep-1 had listed it as cached but never ran a rule
+  on it. The raw index needs a manual download; the code runs once it is there.
+- Engineering. Main's CI was red from 2026-11-26: research imports added symbols to the live
+  `data.UNIVERSE` inside the test session, so 23 runner tests saw 33 assets instead of six. #247
+  fixed the tests (a reset per test module); #252 removed the cause: research now keeps its own
+  universe and passes it to the gym, and importing every research module leaves the live six
+  unchanged; #257 skips research modules that need the local data cache in CI. The scheduled
+  daily runs never import research code and passed throughout. No research number moved (8
+  result scripts rerun byte-identical) and nothing live changed: the live strategy files are
+  untouched (a daily dry run gave identical decisions).
+- `BAR.md` regenerated by this update in the order `research/register/README.md` states:
+  4,873 tries, N 1,162, N_eff 527, z 4.71 (rows through 2026-12-02 13:29 UTC; summary-14).
 
 ## Tonight's verdicts (night 6)
 
@@ -315,8 +400,6 @@ and run this repo; open pull requests are listed under "Still open".
   a year still needs a larger `lrv` set by hand. mypy is clean on main again (#228, test
   annotations only), and in CI scope again after #238 (annotation fixes in two `research/lib`
   modules, import ignores in three tests). Nothing live changes.
-- `BAR.md` regenerated by this update in the order `research/register/README.md` states:
-  4,584 tries, N 1,125, N_eff 510, z 4.70 (rows through 2026-11-26 08:38 UTC; summary-13).
 
 Night 5's verdicts, in short (records and this file's git history have the detail): the century
 long-short style book fails net of costs (#170, z 2.75); managing it by market volatility is
@@ -335,12 +418,14 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run: the scheduled daily runs passed through 2026-12-01 (GitHub Actions).
-- Open at the time of writing (2026-12-02 UTC): #242 rail-1, #244 patent-gate-1 (W50
-  `patent-surge`), #245 wide-31 (W48-W49), and an engineering lane fixing main's CI (red since
-  2026-11-26: 23 runner/daily tests fail; the scheduled daily runs passed through 2026-12-01).
-  The last research merge was #240.
-- Leads still open: the halving window's one forward score (#137). `e4` is closed as a lead
-  (#198); `coin-drift-run` is dead (#157, #190).
+- Open at the time of writing (2026-12-02 14:10 UTC): #259 gate-null-5 (the shifted null for
+  slow cyclic panel doses, after W53 and W54). #258 corp-credit-1 merged while this summary was
+  in review: W54 `corp-credit` (BIS corporate credit across 21 markets) fails, t -1.20, ranks
+  21/41 and 7/41; counts now 119 mechanisms / 29 / 52 gates (`research/corp-credit-1.md`).
+  main's red CI was fixed by #247, #252 and #257.
+- Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
+  (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
+  closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
 - Live: 12 books trade fake money daily, `own_vol_70` included (#135). The record is days old:
   description only.
 
@@ -366,7 +451,12 @@ None of the rows is a proven edge.
 - Risk levels: #101, #105, #110 (`research/risk-menu.md`); own-vol paper book: #135.
 - Is the edge real? #74 (`research/dsr-1.md`), #78; live funds #91 (`research/survey-6.md`).
 - The bar: #92, #100, #108, #111 (`research/register/BAR.md`); what could reach it: #150, #170.
-- Tonight: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
+- 2026-12-02: `research/conformal-1.md`, `fastcap-1.md`, `reshare-1.md`,
+  `invest-rescore-1.md`, `ecy-parts-1.md`, `wide-31.md`, `patent-gate-1.md`, `wide-32.md`,
+  `hh-credit-1.md`, `gate-null-4.md`, `smooth-screen-1.md` (table in
+  `results/smooth-screen-1.md`), `rail-1.md`; every gate in `gate-null.md`; engineering in
+  PRs #247, #252, #257.
+- Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
   `gate-null-2.md`, `data-wide-2.md`, `rl-7.md`, `insure-1709-1.md`, `jst-gates-1.md`,
   `asset-ledger-1.md`, `wide-24.md`, `survey-9.md`, `insure-bonds-1.md`, `stale-checks-1.md`,
