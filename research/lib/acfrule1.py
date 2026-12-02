@@ -496,7 +496,8 @@ def w63() -> str:  # pragma: no cover - needs the cache
 
     lines = [
         f"W63 design: {len(real_keys)} rows, rotation span {ym(p0)} .. {ym(p1)}, {len(offs)} draws "
-        f"(offsets {offs[0]} .. {offs[-1]}, step 2{'; CLEAN: o <= n - 127' if CLEAN else ''}). Pooled acf1 of the dose: current "
+        f"(offsets {offs[0]} .. {offs[-1]}, step 2{'; CLEAN: o <= n - 127' if CLEAN else ''}). "
+        "Pooled acf1 of the dose: current "
         f"{pacf['cur']:.3f}, grid {pacf['grid']:.3f}. Both doses get 40 IAAFT surrogates per "
         f"country (`hhcredit1.surrogates`, seed {xc.SEED}). Gate: b > 0, t >= 2, rank <= 2 of 41.",
         "",
@@ -696,7 +697,8 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
         raise SystemExit("usage: acfrule1.py audit|w63|synth")
     text = (
         f"# acf-rule-1 {title} (run output)\n\nCard `research/cards/acf-rule-1.md`; produced by "
-        f"`{'CLEAN=1 ' if CLEAN and arg == 'w63' else ''}research/lib/acfrule1.py {arg}` in {time.time() - t0:.0f} s.\n\n{body}\n"
+        f"`{'CLEAN=1 ' if CLEAN and arg == 'w63' else ''}research/lib/acfrule1.py {arg}` in "
+        f"{time.time() - t0:.0f} s.\n\n{body}\n"
     )
     (RESULTS / name).write_text(text)
     print(text)
