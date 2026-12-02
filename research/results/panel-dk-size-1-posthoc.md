@@ -1,4 +1,4 @@
-# panel-dk-size-1: post hoc diagnostics (after the card's run), 2026-12-02 20:36 UTC
+# panel-dk-size-1: post hoc diagnostics (after the card's run), 2026-12-02 22:41 UTC
 
 ## Is S slower or more coherent than the real dose?
 
@@ -23,3 +23,19 @@
 | W53 | SI | 6.5 (1.01) | 15.0 (1.40) | 29.5 (1.98) | 29.5 (2.01) | 7.5 (1.14) |
 | W59 | S | 5.5 (1.04) | 11.5 (1.22) | 13.0 (1.30) | 10.0 (1.25) | 19.5 (1.52) |
 | W59 | SI | 4.0 (1.01) | 8.5 (1.08) | 11.5 (1.26) | 13.5 (1.32) | 12.5 (1.30) |
+
+## Does S keep the real lagged cross-market correlations? (reviewer's check)
+
+100 draws per dose family (seed 21). For each ordered market pair, corr(D_a(t), D_b(t - lag)) on the real dose and its mean over the null draws; the table shows the correlation across pairs of the real values with the null means (1 = the null keeps each pair's lagged correlation; 0 = it keeps none), and the mean abs real pair correlation.
+
+| Gate | lag (quarters) | pairs | mean abs real corr | S: corr(real, null mean) | SI: corr(real, null mean) |
+|---|---:|---:|---:|---:|---:|
+| W53 | 0 | 210 | 0.37 | +0.97 | +0.18 |
+| W53 | 4 | 420 | 0.37 | +0.96 | +0.13 |
+| W53 | 12 | 420 | 0.38 | +0.93 | -0.01 |
+| W56 | 0 | 153 | 0.28 | +1.00 | -0.06 |
+| W56 | 4 | 306 | 0.29 | +1.00 | -0.06 |
+| W56 | 12 | 306 | 0.30 | +0.97 | -0.02 |
+| W59 | 0 | 153 | 0.12 | +1.00 | +0.27 |
+| W59 | 4 | 306 | 0.11 | +0.99 | +0.04 |
+| W59 | 12 | 306 | 0.12 | +0.97 | +0.03 |

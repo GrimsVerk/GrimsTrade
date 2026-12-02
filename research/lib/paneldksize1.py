@@ -634,6 +634,27 @@ def eigen_share(x: np.ndarray, mask: np.ndarray, periods: np.ndarray) -> tuple[n
     return np.array(out), len(ms)
 
 
+def lagged_pair_corr(x: np.ndarray, mask: np.ndarray, lag: int, min_common: int = 20) -> np.ndarray:
+    """(pairs, S): corr of D_a(t) with D_b(t - lag) over the periods where both are defined, for
+    every ordered market pair a != b (lag 0: each unordered pair once) with >= min_common
+    periods; pairs in a fixed order, so real and null vectors line up."""
+    g, nm = mask.shape
+    out = []
+    for a in range(nm):
+        for b in range(nm):
+            if a == b or (lag == 0 and b < a):
+                continue
+            both = mask[lag:, a] & mask[: g - lag, b]
+            if both.sum() < min_common:
+                continue
+            u = x[lag:, a, :][both]
+            w = x[: g - lag, b, :][both]
+            u = u - u.mean(axis=0)
+            w = w - w.mean(axis=0)
+            out.append((u * w).sum(axis=0) / np.sqrt((u * u).sum(axis=0) * (w * w).sum(axis=0)))
+    return np.array(out)
+
+
 def _ar_outcome(
     rng: np.random.Generator, p: g5.Panel, s: int, rho: float, common: float
 ) -> np.ndarray:
@@ -732,6 +753,33 @@ def posthoc_report(draws: int = 200) -> str:  # pragma: no cover - needs the cac
                 _, t = g5.dk_t(pp, 0, x, yy)
                 out.append(f"{100 * float(np.mean(np.abs(t) >= 2)):.1f} ({t.std(ddof=1):.2f})")
             lines.append(f"| {name} | {lab} | " + " | ".join(out) + " |")
+    lines += [
+        "",
+        "## Does S keep the real lagged cross-market correlations? (reviewer's check)",
+        "",
+        "100 draws per dose family (seed 21). For each ordered market pair, corr(D_a(t), "
+        "D_b(t - lag)) on the real dose and its mean over the null draws; the table shows the "
+        "correlation across pairs of the real values with the null means (1 = the null keeps "
+        "each pair's lagged correlation; 0 = it keeps none), and the mean abs real pair "
+        "correlation.",
+        "",
+        "| Gate | lag (quarters) | pairs | mean abs real corr | S: corr(real, null mean) | "
+        "SI: corr(real, null mean) |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for name in ("W53", "W56", "W59"):
+        gp = load_gate(name)
+        mask, grid = gp.p.mask, gp.grid
+        rng = np.random.default_rng(21)
+        fams = [shared_phase(rng, grid, mask, 100, shared=sh) for sh in (True, False)]
+        for lag in (0, 4, 12):
+            real = lagged_pair_corr(grid[:, :, None], mask, lag)[:, 0]
+            cs = [float(np.corrcoef(real, lagged_pair_corr(f_, mask, lag).mean(axis=1))[0, 1])
+                  for f_ in fams]  # fmt: skip
+            lines.append(
+                f"| {name} | {lag} | {len(real)} | {float(np.abs(real).mean()):.2f} | "
+                f"{cs[0]:+.2f} | {cs[1]:+.2f} |"
+            )
     return "\n".join(lines) + "\n"
 
 

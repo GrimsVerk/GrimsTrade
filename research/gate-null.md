@@ -808,7 +808,8 @@ which neither rule fixes.
 
 ## Panel gates: the DK t is oversized, and the "both" rule does not hold for W53's and W56's own doses (panel-dk-size-1, 2026-12-02)
 
-**Method note, no verdict changes, nothing adopted.** `panel-dk-size-1.md` (card
+**Method note, no verdict changes; one kill-only convention adopted by the lead (below).**
+`panel-dk-size-1.md` (card
 `cards/panel-dk-size-1.md`, next-steps 14(g)) ran each panel gate (W53-W57, W59; W62 is not a
 panel) on its own rows against null doses resampled from its own dose. With shared-phase
 surrogates (S: each market's values and autocorrelation kept, the timing changed for all markets
@@ -819,15 +820,23 @@ on the predicted side in **10.9% (W53) and 10.3% (W56)**, 3.6-6.0% for W54, W55,
 for W57 (card line 5.9%). Without slow persistence (calendar years permuted) or with
 independent timing per market (the gates' own IAAFT design) "both" holds (1.2-4.4%), so the
 excess comes from slow doses whose markets keep their real relative timing meeting the outcome
-panel's shared episodes; S is not slower or more coherent than the real doses. No Stambaugh /
-feedback bias of note (fitted return feedback moves the mean t by at most 0.18); an AR(2) dose
-started at its real first values, the same in every draw, centres W53's t at -0.82 (a start
-effect, gone with stationary starts). This **qualifies gate-null-5**: its 2.9-3.6% holds for
+panel's shared episodes; S keeps the real lagged cross-market correlations (corr of real pair
+correlations with S's mean, lags 0/4/12 quarters, +0.93 to +1.00; independent timing -0.06 to
++0.27) and is less slow than the real doses. No Stambaugh / feedback bias of note (fitted return
+feedback moves the mean t by at most 0.18); an AR(2) dose started at its real first values, the
+same in every draw, centres W53's t at -0.82 (a start effect, gone with stationary starts): the
+card's bias rule fired by its first clause, traced post hoc to that real-start conditioning. This **qualifies gate-null-5**: its 2.9-3.6% holds for
 synthetic AR(2) doses with an in-phase common factor, not for W53's own dose. W53 (the only
 pass, killed by R53) sits at the 8.3rd percentile of its S null: it would fail a null-calibrated
 threshold (3.47).
 
-Proposed, not adopted (the lead's call): for new panel gates, (1) the true t's percentile in an
-S null beside the DK t (descriptive, two minutes), (2) a null-calibrated t threshold from that
-null (1.6-2.5% false passes in S; power not measured), or its simpler, untested form: 40
-shared-phase surrogates (`paneldksize1.shared_phase`) in place of the per-market IAAFT family.
+Convention (lead decision 2026-12-02 after the review of #284, the owner may reverse;
+`docs/DECISIONS.md`): for panel gates whose cards are committed after #284 is merged, (1) the
+card shows the true t's percentile in a shared-phase S null of the gate's own dose
+(`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, descriptive; (2) **an extra kill
+condition**: the true |t| must also exceed that null's 95% |t| quantile on the predicted side.
+Kill-only: it can only remove passes, never add one; past gates are not re-scored. In the lane's
+draws the threshold brings "both" to 1.6-2.5% (near mechanical: it is the 95% |t| quantile of the
+same draws, so the t condition alone passes about 2.5% per side; not a nested calibration);
+its power is not measured. Still open, untested: 40 shared-phase surrogates in place of the
+per-market IAAFT family as a gating family.

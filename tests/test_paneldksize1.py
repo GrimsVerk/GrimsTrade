@@ -144,3 +144,15 @@ def test_independent_phases_and_stationary_start() -> None:
     assert abs(float(np.mean(first))) < 0.1  # no deterministic start
     # two markets defined in that period: demeaning halves the variance
     assert abs(float(np.std(first)) - 1 / np.sqrt(1 - 0.81) * np.sqrt(0.5)) < 0.1
+
+
+def test_lagged_pair_corr_lines_up_pairs() -> None:
+    p, grid, _, _, _ = _toy(gap=False)
+    g = grid.copy()
+    g[4:, 3] = g[:-4, 0]  # DD(t) = AA(t - 4) where both are defined
+    g[:4, 3] = np.nan
+    mask = ~np.isnan(g)
+    r0 = pd.lagged_pair_corr(g[:, :, None], mask, 0)
+    r4 = pd.lagged_pair_corr(g[:, :, None], mask, 4)
+    assert r0.shape[0] == 6 and r4.shape[0] == 12
+    assert abs(r4[:, 0].max() - 1.0) < 1e-12  # the pair (DD, AA) at lag 4
