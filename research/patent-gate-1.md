@@ -27,7 +27,7 @@ Planned (card): compare FRED's counts (first vintage 2021-03-19) with USPTO's PT
 | Source | robots.txt | Result |
 |---|---|---|
 | archive.org availability API | allowed (disallows only `/control/`, `/report/`) | 200: snapshots of `cst_utl.htm` exist at 2004-10-23, 2008-05-31, 2012-06-01 |
-| web.archive.org (CDX index; the 2004, 2008 snapshots) | no robots.txt (404) | **429 on every request for 30 minutes** (12 tries, 2 minutes apart, curl's default UA). The response headers name this machine's network, not a request rate: the archive refuses the network, not the request pattern. Not evaded. |
+| web.archive.org (CDX index; the 2004, 2008 snapshots) | no robots.txt (404) | **429 on every request for 30 minutes** (about 19 requests 11:54-12:25 UTC, 13 of them in a 2-minute retry loop, curl's default UA). The archive refused every request from this network (429), not a request rate. Not evaded. |
 | www.uspto.gov PTMT pages (`cst_utl.htm`, `cst_utlh.htm`, `cst_all.htm`, `reports.htm`, `apat.htm`) | allowed | 404 (the PTMT reports are gone from the live site; the statistics page links no country table) |
 | archive.ph | allowed for capture pages | a CAPTCHA page: stopped |
 | arquivo.pt | `/wayback` disallowed | not fetched |
@@ -129,6 +129,6 @@ Rows logged in `tries.md`: 1 `screen` (`patent-surge`), 8 `robustness` rows (the
 2. The revision check (and the lag check) is open: on a network the Wayback Machine accepts,
    compare the 2004/2008/2012 PTMT snapshots with FRED (a few requests). Worth doing only if a
    later lane wants the fixed-lag convention for another annual USPTO count.
-3. Data lesson for other lanes: web.archive.org refuses this machine's network outright (429 to
+3. Data lesson for other lanes: web.archive.org refuses the lane's network outright (429 to
    every request); archive.org's availability API still answers, so snapshot lists can be had,
    not snapshot pages.

@@ -196,7 +196,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    (a) ~~`patent-surge` parked on data~~: gated as W50 in patent-gate-1 (PR #244, 2026-12-02)
    under the lead's fixed-lag convention (count of year t usable from 1 July t+1;
    `docs/DECISIONS.md`): **fails** (t +0.39, ranks 4/13 and 12/41), dead. The revision check
-   is still open: web.archive.org refused this machine's network (429), so the 2004/2008/2012
+   is still open: web.archive.org refused the lane's network (429), so the 2004/2008/2012
    PTMT snapshots were not compared with FRED (`research/patent-gate-1.md`). History: `patent-surge` (wide-27 O1, scored 6) was parked on data. 2026-11-26 (patent-1): FRED
    and ALFRED do answer scripts with curl's default User-Agent (the browser-like UA was reset
    by the CDN), and `fredgraph.csv` gives release 486 per-country series
