@@ -598,7 +598,7 @@ within a series segment, public from 2004-03; TLT over the four weeks after rele
 weeks 2004-2025) **fails on the sign**: b +0.372% per unit, NW t +1.16, -t rank 41 of 41
 earlier-dose calendars and 34 of 41 IAAFT surrogates (shown only, acf1 0.68); without
 2008-09 .. 2009-04 the slope is zero (t -0.05). R58 not run. Its shifted null leaned toward the
-predicted sign (median -0.30; five of the six shifts k 95-105 past -2), the first weekly dose to do so; it does not
+predicted sign (median -0.30; five of the six shifts k 95-105 past -2), the first weekly dose to do so (post hoc, from the width table); it does not
 matter for a wrong-sign result. Two new mechanisms and two gate rows: **122 mechanisms, 29
 tested by a strategy, none passed; 56 gates, four kill-only passes (W32, W36, W45, W53), each
 killed by its replication; family bar p < 0.10 / 122 = 0.00082.**

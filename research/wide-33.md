@@ -35,6 +35,10 @@ offline in `tests/test_wide33.py` and `tests/test_wide33b.py`. Results:
 
 ## Data notes
 
+- Card times: both card headers give write times (about 17:05 and 17:10 UTC) later than
+  the push; the git push time, 17:01:01 UTC, is the record. W58's fails values are as in today's
+  NY Fed file; weekly revisions were not checked.
+
 - **World Bank API** (`api.worldbank.org/v2`, indicator `BN.CAB.XOKA.GD.ZS`, `lastupdated`
   2026-11-11): one request per market, 3 s apart; a multi-country request and about a third of
   single requests answered **502** at first (retried after 10 s; all 21 came through). No
