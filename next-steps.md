@@ -171,7 +171,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which wait on the owner's ruling), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
-   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), the insurance
+   calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
@@ -242,3 +242,8 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
    simulated nulls on the real cross-country outcomes, and whether ranking against the shifted
    median keeps size; (b) WIDER: the same panel design with another BIS series and mechanism
    (non-financial corporate credit to GDP), checked for prior work first.
+11. From corp-credit-1 (#258): W54 `corp-credit` (10 (b), BIS corporate credit) fails: t -1.20,
+   ranks 21/41 shifted and 7/41 IAAFT; with W53's household dose as a control t +0.10. Its
+   shifted null sat even further off-centre (median -1.21, trough -3.51 at 6-9 years earlier),
+   which makes 10 (a) the more useful next lane. WIDER: the same panel on BIS residential
+   property prices with a JST `hpnom` replication (no house-price row in the record yet).
