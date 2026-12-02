@@ -356,6 +356,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
+   JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
+   (at most 2 near-linear years per country-period). Of wide-38's ten flagged post-1950
+   country-periods, six are real persistence that BIS shows too, and CAN, FIN, SWE 1985-2017
+   are more persistent in JST than in BIS Q4. R53, R54 and W65 touch interpolated years in
+   1-3% of dose cells. For JST credit cards, screen the **unbridged** series: a linear bridge
+   over war gaps fires the equal-step flag (DEU 1914-1949). Open: FIN's JST change leads BIS by
+   a year in 1985-2017 (post hoc); the pre-1950 flags have no external check.
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;
    private credit to GDP and house-price overvaluation are closed on this panel). Open:
    (a) WIDER: a real disposable-income growth dose from the Dallas Fed IHPD PDI sheets (same
