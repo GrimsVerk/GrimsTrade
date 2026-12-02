@@ -4863,3 +4863,22 @@ Never edit or delete a row.
 | 2026-12-02 13:05 | fastcap-1 | slow@fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.64 | +760.0% | 12.7% | 0.23 |
 | 2026-12-02 13:05 | fastcap-1 | fixed@fc-ewma21@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +827.4% | 16.7% | 0.15 |
 | 2026-12-02 13:05 | fastcap-1 | own_vol_70@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.62 | +885.8% | 19.3% | 0.26 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-cape @jan-points | robustness | train | 1927-01 | 1989-12 | 0.59 | +18936.2% | 26.8% | 1.13 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-infl @jan-points | robustness | train | 1927-01 | 1989-12 | 0.55 | +13229.0% | 28.1% | 1.29 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-yield @jan-points | robustness | train | 1927-01 | 1989-12 | 0.56 | +17971.1% | 21.8% | 1.06 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-trend @jan-points | robustness | train | 1927-01 | 1989-12 | 0.47 | +29183.1% | 57.2% | 0.48 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-value @jan-points | robustness | train | 1927-01 | 1989-12 | 0.50 | +10691.6% | 28.5% | 0.96 |
+| 2026-12-02 13:16 | ecy-parts-1 | tsmom12-m bills-only @jan-points | robustness | train | 1927-01 | 1989-12 | 0.52 | +7188.0% | 24.2% | 0.60 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend bills-only @jan-points | robustness | train | 1927-01 | 1989-12 | 0.62 | +19781.7% | 23.6% | 0.89 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-cape @post53 | robustness | train | 1953-05 | 1989-12 | 0.47 | +2446.2% | 15.8% | 1.61 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-infl @post53 | robustness | train | 1953-05 | 1989-12 | 0.48 | +2272.7% | 9.1% | 1.54 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-yield @post53 | robustness | train | 1953-05 | 1989-12 | 0.41 | +2293.9% | 19.7% | 1.17 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-trend @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +3419.9% | 35.5% | 0.51 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend no-value @post53 | robustness | train | 1953-05 | 1989-12 | 0.42 | +2135.4% | 18.0% | 1.13 |
+| 2026-12-02 13:16 | ecy-parts-1 | tsmom12-m bills-only @post53 | robustness | train | 1953-05 | 1989-12 | 0.46 | +1741.5% | 14.9% | 0.56 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend bills-only @post53 | robustness | train | 1953-05 | 1989-12 | 0.51 | +2607.5% | 14.7% | 0.91 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend @orig-bills53 | robustness | train | 1927-01 | 1989-12 | 0.59 | +18953.4% | 23.8% | 1.15 |
+| 2026-12-02 13:16 | ecy-parts-1 | ecy-trend @jan-bonds53 | robustness | train | 1927-01 | 1989-12 | 0.62 | +22872.8% | 19.2% | 1.14 |
+| 2026-12-02 13:16 | ecy-parts-1 | cape-infl-trend @jan-points | variant | train | 1927-01 | 1989-12 | 0.56 | +17971.1% | 21.8% | 1.06 |
+| 2026-12-02 13:16 | ecy-parts-1 | cape-infl-trend @post53 | variant | train | 1953-05 | 1989-12 | 0.43 | +2574.8% | 21.8% | 1.14 |
+| 2026-12-02 13:16 | ecy-parts-1 | cape-infl-trend | variant | oos | 1990-01 | 2025-10 | 0.78 | +1430.0% | 7.6% | 1.04 |
