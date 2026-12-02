@@ -345,12 +345,283 @@ def audit() -> str:  # pragma: no cover - needs the cache
     return "\n".join(lines)
 
 
-def w63() -> str:  # pragma: no cover - placeholder until part 2a is written
-    raise NotImplementedError
+def ts_for(
+    y: np.ndarray, base: np.ndarray, cols: Sequence[np.ndarray], period: np.ndarray, lags: int
+) -> np.ndarray:
+    """(b, t) per dose column: y on [dose column | base], DK t (as dfagrid1.ts_for)."""
+    out = np.empty((len(cols), 2))
+    for j, d in enumerate(cols):
+        out[j] = gp.dk_fit(np.column_stack([d, base]), y, period, lags, 0)
+    return out
 
 
-def synth() -> str:  # pragma: no cover - placeholder until part 2b is written
-    raise NotImplementedError
+def w63() -> str:  # pragma: no cover - needs the cache
+    """dfa-grid-1's W63 rotation design, with the IAAFT family added for the current dose."""
+    import hhcredit1
+    import inflmemxc1 as xc
+    import wide35 as w
+    from wide27 import mi, ym
+    from wide30 import detrend
+
+    cpi, ex, _, _ = xc.load()
+    own: dict[str, dict[str, dict[int, float]]] = {"cur": {}, "grid": {}}
+    for c in xc.GATE:
+        p = w.inflation(cpi[c])
+        rm = rolling_modes(w.seasonal_adjust(p))
+        for md in ("cur", "grid"):
+            a = {
+                m: v
+                for m, v in rm[md].items()
+                if xc.stale_share(p, m) <= xc.STALE and not math.isnan(v)
+            }
+            own[md][c] = detrend(a)
+    pd = {md: xc.demean(own[md], xc.GATE) for md in ("cur", "grid")}
+    pacf = {md: xc.pooled_acf(pd[md], *xc.ROWS) for md in pd}
+    rel = xc.relative(ex, xc.GATE)
+    real_keys = sorted(
+        (r[0], r[1]) for r in xc.rows_for(rel, pd["cur"], *xc.ROWS) if r[1] in pd["grid"].get(r[0], {})
+    )
+    all_t = [t for t in range(mi(1980, 1), xc.RET_LAST + 1) if all(t in rel[c] for c in xc.GATE)]
+    p0, p1 = all_t[0], all_t[-1]
+    assert p1 - p0 + 1 == len(all_t), "panel span not contiguous"
+    ci = {c: j for j, c in enumerate(xc.GATE)}
+    pcty = np.array([ci[c] for c, _ in real_keys])
+    pm = np.array([m for _, m in real_keys], dtype=float)
+    dummies = np.zeros((len(real_keys), len(xc.GATE)))
+    dummies[np.arange(len(real_keys)), pcty] = 1.0
+    sur = {md: hhcredit1.surrogates(pd[md], xc.N_SURR, xc.SEED) for md in ("cur", "grid")}
+    ns = len(xc.SHIFTS)
+
+    def cols(md: str) -> list[np.ndarray]:
+        d = pd[md]
+        cs = [np.array([d[c].get(m, math.nan) for c, m in real_keys])]
+        cs += [np.array([d[c].get(m - k, math.nan) for c, m in real_keys]) for k in xc.SHIFTS]
+        cs += [np.array([s[c].get(m, math.nan) for c, m in real_keys]) for s in sur[md]]
+        return cs
+
+    pcols = {md: cols(md) for md in ("cur", "grid")}
+    lo, hi = min(m for _, m in real_keys) - 40, max(m for _, m in real_keys) + 20
+
+    def draw(o: int) -> tuple[np.ndarray, np.ndarray]:
+        src = rotation_map(p0, p1, o)
+        rr = {c: {t: rel[c][src(t)] for t in range(lo, hi + 1)} for c in xc.GATE}
+        y = np.empty(len(real_keys))
+        base = np.empty((len(real_keys), 2 + len(xc.GATE)))
+        for n, (c, m) in enumerate(real_keys):
+            a0, a1 = xc.window(m)
+            y[n] = xc.wsum(rr[c], a0, a1)
+            base[n, 0] = xc.wsum(rr[c], m - 10, m + 1)
+            base[n, 1] = xc.wsum(rr[c], m - 34, m + 1)
+        base[:, 2:] = dummies
+        return y, base
+
+    def var_within(y: np.ndarray) -> float:
+        r = y.copy()
+        for j in range(len(xc.GATE)):
+            k = pcty == j
+            r[k] -= r[k].mean()
+        return float(np.var(r))
+
+    cells = [("grid", 0.0), ("grid", 0.01), ("grid", 0.02), ("cur", 0.01)]
+    res: dict[tuple[str, float, str], list[tuple[float, float, int, int]]] = {}
+    offs = offsets(p1 - p0 + 1)
+    t0 = time.time()
+    for i, o in enumerate(offs):
+        y0, base = draw(o)
+        vy = var_within(y0)
+        for tr, r2 in cells:
+            dt = pcols[tr][0]
+            y = y0 + beta_for(r2, vy, float(np.nanvar(dt))) * np.nan_to_num(dt)
+            for md in ("cur", "grid"):
+                bt = ts_for(y, base, pcols[md], pm, xc.LAGS)
+                b, t = bt[0]
+                res.setdefault((tr, r2, md), []).append(
+                    (b, t, rank_high(t, bt[1 : 1 + ns, 1]), rank_high(t, bt[1 + ns :, 1]))
+                )
+        if i % 20 == 0:
+            print(f"[W63 draw {i + 1}/{len(offs)} {time.time() - t0:.0f} s]", flush=True)
+
+    lines = [
+        f"W63 design: {len(real_keys)} rows, rotation span {ym(p0)} .. {ym(p1)}, {len(offs)} draws "
+        f"(offsets {offs[0]} .. {offs[-1]}, step 2). Pooled acf1 of the dose: current "
+        f"{pacf['cur']:.3f}, grid {pacf['grid']:.3f}. Both doses get 40 IAAFT surrogates per "
+        f"country (`hhcredit1.surrogates`, seed {xc.SEED}). Gate: b > 0, t >= 2, rank <= 2 of 41.",
+        "",
+        "| truth | R^2 | dose | shifted only | both | surrogate rank <= 2 & t >= 2 & b > 0 "
+        "| rank-only shifted | rank-only surrogate | t >= 2 | median t |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for tr, r2 in cells:
+        for md in ("cur", "grid"):
+            a = np.array(res[(tr, r2, md)])
+            b, t, rs, ru = a[:, 0], a[:, 1], a[:, 2], a[:, 3]
+            sh = (b > 0) & (t >= 2) & (rs <= 2)
+            both = sh & (ru <= 2)
+            so = (b > 0) & (t >= 2) & (ru <= 2)
+            lines.append(
+                f"| {'none' if r2 == 0 else tr} | {r2:.1%} | {md} | {sh.mean():.1%} "
+                f"| {both.mean():.1%} | {so.mean():.1%} | {(rs <= 2).mean():.1%} "
+                f"| {(ru <= 2).mean():.1%} | {(t >= 2).mean():.1%} | {np.median(t):+.2f} |"
+            )
+    lines.append("")
+    for tr in ("grid", "cur"):
+        c = res[(tr, 0.01, "cur")]
+        both = [x[0] > 0 and x[1] >= 2 and x[2] <= 2 and x[3] <= 2 for x in c]
+        sh = [x[0] > 0 and x[1] >= 2 and x[2] <= 2 for x in c]
+        lines.append(
+            f"- Truth {tr}, R^2 1%, current dose: shifted only passes {sum(sh)}, both {sum(both)} "
+            f"of {len(c)} draws (power cost of both {(sum(sh) - sum(both)) / len(c):+.1%})."
+        )
+    return "\n".join(lines)
+
+
+@dataclass
+class SynthCell:
+    name: str
+    phi: float  # slow AR(1) root
+    target: float  # target lag-1 acf of the dose (jitter set so phi s / (s + n) = target)
+
+
+SYNTH_CELLS = (
+    SynthCell("A50", 0.5, 0.5),
+    SynthCell("A70", 0.7, 0.7),
+    SynthCell("A90", 0.9, 0.9),
+    SynthCell("J99-70", 0.99, 0.70),
+    SynthCell("J99-50", 0.99, 0.50),
+    SynthCell("J95-70", 0.95, 0.70),
+)
+PRE = 103  # dose history before the first row (largest shift)
+SHIFTS = tuple(range(25, 104, 2))
+N_NULL, N_POW, N_SUR = 2000, 1000, 40
+
+
+def jitter_var(phi: float, target: float) -> float:
+    """White-noise variance n with phi s / (s + n) = target, s = 1 / (1 - phi^2)."""
+    s = 1.0 / (1.0 - phi * phi)
+    return max(0.0, s * (phi / target - 1.0))
+
+
+def synth_dose(rng: np.random.Generator, n: int, cell: SynthCell) -> tuple[np.ndarray, np.ndarray]:
+    """(dose, slow part) of length n: AR(1) slow part (unit innovations) plus white jitter."""
+    slow = g2.ar1(rng, n, cell.phi, 2000)
+    nv = jitter_var(cell.phi, cell.target)
+    return slow + math.sqrt(nv) * rng.standard_normal(n), slow
+
+
+def surrogate_family(x: np.ndarray) -> str:
+    """The cards' switch: IAAFT if the end mismatch exceeds 1 SD, else phase-randomised."""
+    return "iaaft" if abs(x[-1] - x[0]) / x.std(ddof=1) > 1 else "phase"
+
+
+def synth_draws(
+    cell: SynthCell, y0: np.ndarray, z: np.ndarray, r2: float, sims: int, seed: int
+) -> np.ndarray:
+    """Per draw: b, t, shifted rank, surrogate rank, rho1, phi_12, rho2/rho1, iaaft (0/1)."""
+    n = len(y0)
+    rng = np.random.default_rng(seed)
+    out = np.empty((sims, 8))
+    rows = np.arange(PRE, PRE + n)
+    vy = float(np.var(y0))
+    for i in range(sims):
+        x, slow = synth_dose(rng, PRE + n, cell)
+        y = y0 + beta_for(r2, vy, float(np.var(slow[rows]))) * slow[rows] if r2 > 0 else y0
+        fam = surrogate_family(x)
+        sur = (
+            g2.iaaft_surrogates(rng, x, N_SUR) if fam == "iaaft" else g2.phase_surrogates(rng, x, N_SUR)
+        )
+        cols = np.column_stack(
+            [x[rows]] + [x[rows - k] for k in SHIFTS] + [sur[rows, j] for j in range(N_SUR)]
+        )
+        b, t = fwl_t(y, z, cols, 12)
+        r1, phl, rat = robust_root(x, 12)
+        ns = len(SHIFTS)
+        out[i] = (
+            b[0],
+            t[0],
+            1 + int((t[1 : 1 + ns] > t[0]).sum()),
+            1 + int((t[1 + ns :] > t[0]).sum()),
+            float(r1),
+            float(phl),
+            float(rat),
+            1.0 if fam == "iaaft" else 0.0,
+        )
+    return out
+
+
+def synth_design() -> tuple[np.ndarray, np.ndarray]:  # pragma: no cover - needs the cache
+    """W60's real rows: y (10-year bond excess m+2..m+13) and z = [1, c12, c1, rv]."""
+    import wide35 as w
+    from wide28 import Spec
+
+    _, us = us_load()
+    rows = w.build(us["ex"], us["dy"], Spec(h=12, lags=12, first=w.ROWS[0], last=w.ROWS[1]))  # type: ignore[arg-type]
+    keys = sorted(rows)
+    assert keys[-1] - keys[0] + 1 == len(keys), "W60 rows not contiguous"
+    y = np.array([rows[m][0] for m in keys])
+    z = np.array([[1.0] + [rows[m][1][k] for k in w.CTRL] for m in keys])
+    return y, z
+
+
+def _synth_job(args: tuple[int, float, int]) -> tuple[int, float, np.ndarray]:  # pragma: no cover
+    ci, r2, sims = args
+    y, z = synth_design()
+    seed = 7100 + 10 * ci + (1 if r2 > 0 else 0)
+    return ci, r2, synth_draws(SYNTH_CELLS[ci], y, z, r2, sims, seed)
+
+
+def synth() -> str:  # pragma: no cover - needs the cache
+    from multiprocessing import Pool
+
+    y, z = synth_design()
+    jobs = [(ci, 0.0, N_NULL) for ci in range(len(SYNTH_CELLS))]
+    jobs += [(ci, 0.01, N_POW) for ci in range(len(SYNTH_CELLS))]
+    with Pool(4) as pool:
+        got = pool.map(_synth_job, jobs)
+    res = {(ci, r2): a for ci, r2, a in got}
+    lines = [
+        f"W60's real rows: {len(y)} months, y = 10-year bond excess over months m+2..m+13, "
+        "controls c12, c1, rv, NW 12 (Frisch-Waugh). Fresh synthetic dose per draw on "
+        f"{PRE} + {len(y)} months; 40 shifts k = 25..103 (odd); 40 surrogates (phase, IAAFT when "
+        f"the end mismatch > 1 SD). Nulls {N_NULL} per cell, planted R^2 1% through the slow part "
+        f"{N_POW} per cell. Gate: b > 0, t >= 2, rank <= 2 of 41.",
+        "",
+        "| cell | slow phi | jitter var / slow var | mean rho1 | share rho1 >= 0.8 | mean phi_12 "
+        "| share phi_12 >= 0.8 | share rho2/rho1 >= 0.9 | share max(rho1, phi_12) >= 0.8 "
+        "| IAAFT share |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for ci, c in enumerate(SYNTH_CELLS):
+        a = res[(ci, 0.0)]
+        r1, phl, rat = a[:, 4], a[:, 5], a[:, 6]
+        jr = jitter_var(c.phi, c.target) * (1 - c.phi**2)
+        lines.append(
+            f"| {c.name} | {c.phi} | {jr:.2f} | {r1.mean():.3f} | {(r1 >= 0.8).mean():.1%} "
+            f"| {np.nanmean(phl):.3f} | {np.nan_to_num(phl >= 0.8).mean():.1%} "
+            f"| {np.nan_to_num(rat >= 0.9).mean():.1%} "
+            f"| {((r1 >= 0.8) | np.nan_to_num(phl >= 0.8).astype(bool)).mean():.1%} "
+            f"| {a[:, 7].mean():.1%} |"
+        )
+    lines += [
+        "",
+        "| cell | R^2 | shifted only | both | current rule (both if rho1 >= 0.8) "
+        "| proposed (both if max(rho1, phi_12) >= 0.8) | rank-only shifted | rank-only surrogate "
+        "| t >= 2 | SD of t |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r2 in (0.0, 0.01):
+        for ci, c in enumerate(SYNTH_CELLS):
+            a = res[(ci, r2)]
+            b, t, rs, ru, r1, phl = a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5]
+            sh = (b > 0) & (t >= 2) & (rs <= 2)
+            both = sh & (ru <= 2)
+            cur = np.where(r1 >= 0.8, both, sh)
+            prop = np.where((r1 >= 0.8) | np.nan_to_num(phl >= 0.8).astype(bool), both, sh)
+            lines.append(
+                f"| {c.name} | {r2:.0%} | {sh.mean():.1%} | {both.mean():.1%} | {cur.mean():.1%} "
+                f"| {prop.mean():.1%} | {(rs <= 2).mean():.1%} | {(ru <= 2).mean():.1%} "
+                f"| {(t >= 2).mean():.1%} | {t.std():.2f} |"
+            )
+    return "\n".join(lines)
 
 
 def main(arg: str) -> None:  # pragma: no cover - needs the cache
