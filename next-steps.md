@@ -392,8 +392,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (96%, d 2000-2024; the band also goes without the 1980s), W56 Norway + Japan (about half in
    d 1990-1999). No "drop financial centres" cell proposed. 15-17% of random three-market drops
    move each band at least half-way to its primary reference (W54: 3.5%); the share that halves
-   the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). Open: (i1) DEEPER, Ireland's
-   2015 GDP jump (outside fact) as a dose artefact in W53/W54 (ratio to GNI* or frozen GDP);
+   the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). (i1) DONE (irish-dose-1, #289):
+   Ireland's 2015 GDP jump as a dose artefact, Ireland's BIS ratios rescaled to a denominator
+   without the jump (V1 GNI* splice, V2 2004-14 GDP trend, V3 GNI* throughout): W53: not an
+   artefact (share 54% -> 53/51/61%); W54: depends on the denominator (17% -> 13% V1 'not an
+   artefact' by 0.01, 10% V2 'partly', 19% V3); no variant reaches the 'artefact' line (share
+   below half); open: a bank-only Irish corporate dose (W54's swings look mostly numerator, post
+   hoc). Open:
    (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
    (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
    random 3-market drop share beside panel gates' shifted families.
