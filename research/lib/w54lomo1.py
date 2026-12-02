@@ -19,6 +19,7 @@ import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -348,5 +349,79 @@ def decomposition(rows: Sequence[hc.Row], dose: hc.Dose) -> list[str]:  # pragma
     return out
 
 
+def posthoc() -> None:  # pragma: no cover - needs the cache
+    """Shown after the card's run (not carded): (a) every 2- and 3-market drop as a benchmark
+    for the cumulative cell, which picks the largest single movers and so moves most by
+    selection; (b) the band decomposition by market x decade."""
+    x = load_x()
+    dose = hc.demean(x)
+    rets, _ = hc.load_rets(0)
+    spec = hc.Spec()
+    rows = hc.base_rows(hc.excess(rets), dose, spec)
+    base, _ = run_cell(rows, dose, spec)
+    half_t = base.band_med + 0.5 * (base.med - base.band_med)
+    out = [f"# w54-lomo-1 post hoc, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
+    out += [
+        "Shown after the card's run, not carded.",
+        "",
+        "## (a) Every 2- and 3-market drop",
+        "",
+        "| Markets dropped | drops | band median 5/50/95% | share past the half-way line "
+        f"({f(half_t)}) | share meeting the rank rule | full-family median 5/50/95% | "
+        "named set: band median, percentile (share of drops with a lower move) |",
+        "|---:|---:|---|---:|---:|---|---|",
+    ]
+    named = {2: ("HK", "ES"), 3: ("HK", "ES", "IE")}
+    half_r = base.band_rank + 0.5 * (NEUTRAL_RANK - base.band_rank)
+    for size in (2, 3):
+        bm, fm, rk = [], [], []
+        nb = math.nan
+        for combo in combinations(hc.MARKETS, size):
+            s, _ = run_cell([r for r in rows if r[0] not in combo], dose, spec)
+            bm.append(s.band_med)
+            fm.append(s.med)
+            rk.append(s.band_rank)
+            if set(combo) == set(named[size]):
+                nb = s.band_med
+        a, fa = np.array(bm), np.array(fm)
+        q = [float(np.quantile(a, p)) for p in (0.05, 0.5, 0.95)]
+        qf = [float(np.quantile(fa, p)) for p in (0.05, 0.5, 0.95)]
+        pct = pn.percentile(-nb, list(-a))
+        out.append(
+            f"| {size} | {len(a)} | {' / '.join(f(v) for v in q)} | "
+            f"{100 * float((a >= half_t).mean()):.1f}% | "
+            f"{100 * float((np.array(rk) >= half_r).mean()):.1f}% | "
+            f"{' / '.join(f(v) for v in qf)} | {' + '.join(named[size])}: {f(nb)}, "
+            f"{pct:.1f} |"
+        )
+        print("size", size, "done", flush=True)
+    # (b) market x decade
+    parts: dict[str, float] = {}
+    total = 0.0
+    for k in BAND:
+        bk, pm = fwl_parts(rows, dose, k, lambda r: f"{r[0]} {decade(r[1])}")
+        total += bk
+        for g, v in pm.items():
+            parts[g] = parts.get(g, 0.0) + v
+    top = sorted(parts.items(), key=lambda kv: kv[1] / total, reverse=True)
+    out += [
+        "",
+        "## (b) Band decomposition by market x decade of d (exact FWL split, full sample)",
+        "",
+        "| Market, decade of d | share |",
+        "|---|---:|",
+    ]
+    for g, v in top[:10]:
+        out.append(f"| {g} | {100 * v / total:+.0f}% |")
+    out.append("| ... | |")
+    for g, v in top[-5:]:
+        out.append(f"| {g} | {100 * v / total:+.0f}% |")
+    (RESULTS / "w54-lomo-1-posthoc.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out))
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["posthoc"]:
+        posthoc()
+    else:
+        main()
