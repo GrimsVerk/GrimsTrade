@@ -84,10 +84,10 @@ nothing when there is no effect to separate. Survey-8's parked `credit-boom-leve
 in its world-breadth form; its country form died on the panel (W53/R53, W54).
 
 **Count after this run** (W68 counted under W51's mechanism, as W53: credit expansion foretells
-lower equity returns; a new dose, the world breadth): on `main` after W65 (#286), **126
-mechanisms, 29 tested by a strategy, none passed; 64 gates, four kill-only passes (W32, W36,
-W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.** W66 (#291) and
-a possible W67 (wide-40) each add a gate row when they land; the lead renumbers at merge if needed.
+lower equity returns; a new dose, the world breadth): on `main` after W66 (#291), **126
+mechanisms, 29 tested by a strategy, none passed; 65 gates, four kill-only passes (W32, W36,
+W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.** W67 is unused so
+far (wide-40 ran no gate); the lead may renumber W68 to W67 at merge.
 
 Do not redo: the share of JST countries whose credit-to-GDP gap (one-sided HP, or the 5-year
 change) is in the top tercile of its own past, as a world equity-minus-bond or equity-over-bill
