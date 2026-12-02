@@ -1,7 +1,7 @@
 # reentry-placebo-1: does the re-entry lean beat the same lean placed at other invested dates?
 
 Lane `reentry-placebo-1` (DEEPER; follow-up (d1)/(d2) of reentry-lean-1, #276, next-steps item
-11), card written 2026-12-02 about 18:45 UTC **before any number of this lane is computed** (no
+11), card written 2026-12-02, first pushed 18:38 UTC (commit 1514003), **before any number of this lane is computed** (no
 placebo book, share-matched twin or placebo window has been built or printed). Research only:
 fake money, cached keyless data, no download, no change to the gym, the daily runner, the
 scoreboard, the workflows, the live strategies or the `own_vol_70` paper book. Nothing after
