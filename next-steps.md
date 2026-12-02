@@ -166,7 +166,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
 
 ## Run lead 2026-12-02 (day run)
 
-Merged 15 lane PRs and summary-14 by 14:00 UTC, each after a fresh review (verdicts: `research/SUMMARY.md`, "Verdicts of
+Merged 15 lane PRs by 13:50 UTC and summary-14 at 14:06 UTC, each after a fresh review (verdicts: `research/SUMMARY.md`, "Verdicts of
 2026-12-02"; summary-14 folds them in and regenerates BAR: 4,873 tries, z 4.71):
 - #242 rail-1: the cached NBER railroad file m11005a is a smoothed curve; no rule run.
 - #245 wide-31: W48 `inventory-build` (wrong sign) and W49 `bank-births` fail.
@@ -186,20 +186,20 @@ Merged 15 lane PRs and summary-14 by 14:00 UTC, each after a fresh review (verdi
   kill-only passes, each killed by replication.
 - #260 summary-14: SUMMARY and next-steps for #242-#257; BAR 4,873 tries, z 4.71.
 
-Afternoon merges (after #260; summary-15 folds them into SUMMARY, "Verdicts of 2026-12-02
+Afternoon merges (#258 at 14:03, just before #260, then everything after #260; summary-15 folds them into SUMMARY, "Verdicts of 2026-12-02
 (afternoon)", and regenerates BAR: 5,114 tries, N_eff 531, z 4.72):
 - #258 corp-credit-1: W54 `corp-credit` fails (t -1.20, ranks 21/41 and 7/41; t +0.10 beside W53's dose).
 - #259 gate-null-5: an off-centre shifted null is ordinary for slow panel doses; size kept; no remedy.
 - #261 house-price-1: W55 `house-price` fails (t -1.37, ranks 5/41 and 5/41).
 - #262 panel-episodes-1: about half of the panel nulls' lean sits in five crisis episodes, mostly Japan 1990-98 (descriptive).
-- #263 vol-reset-1: own-vol reset frequency (daily/weekly vs monthly) has no effect; the +0.047 was mostly in-sample k.
+- #263 vol-reset-1: own-vol reset frequency (daily/weekly vs monthly) has no effect; the +0.047 was mostly in-sample k (post hoc, one order of steps: +0.035 of +0.047).
 - #264 eng-latest-1: dated-only cache snapshots, `eu2.fixed_fees` fixed, research-universe tests.
 - #265 house-value-1: W56 `house-value` fails (t -2.24, ranks 11/41 and 4/41); counts 120/29/54.
 - #266 fastcap-stocks-1: fast cap and re-share dead on 23 non-US stock indices, each narrowly (K4 8/23; K1 0.77).
 
 Open at the time of writing (17:05 UTC): #267 kfair-1 (in-sample constant k against expanding
-k), #268 wide-33 (W57 `deficit-premium`, W58 `settlement-fails`), calm-drag-2 (running, no PR
-yet), this summary-15.
+k), #268 wide-33 (W57 `deficit-premium`, W58 `settlement-fails`), #269 calm-drag-2 (fast-vol spikes outside
+crashes, trend state, a trend-gated fast cap), this summary-15.
 
 Incident 13:05 UTC: the conformal-1 branch was deleted for under a minute (about 25 s) by a re-push with an
 empty `$sha`; restored, PR reopened and merged. Check the sha is set before
@@ -213,6 +213,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 2. Lead: kfair-1's proposed k convention for risk-sizing books (in-sample constant k against
    tradable expanding k): pending #267.
 3. Owner: the Yale ICF ruling (Lane queue item 1).
+4. Lead: the daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) has started 3.5-12.5 h
+   late; the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed, and none
+   had started by 17:05 UTC on 2026-12-02 (the 2026-12-01 slot about 19 h late). Whether to
+   start a manual run (`workflow_dispatch` exists; this run's lead did not).
 
 ## Lane queue (each from `main`)
 
@@ -295,7 +299,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 11. Risk sizing (#251, #253, #256, #263, #266; each needs its own card). Done, do not redo:
    reset frequency (#263), fast cap and re-share on 23 non-US stock indices (#266). In flight:
    kfair-1 (#267, how much the in-sample constant k flatters the books and differences) and
-   calm-drag-2 (do volatility spikes outside crashes precede lower sleeve returns; low prior).
+   #269 calm-drag-2 (fast-vol spikes outside crashes, trend state, a trend-gated fast cap;
+   low prior).
    Open: (a) the same fast-cap books on non-stock single markets (bonds, commodities, FX) with
    their own crash calendars; (b) a loss-gated re-share trigger (fast share < 0.75 x slow AND
    sleeve drawdown >= X; US 1930-1993 must carry it; low prior: a tuned second look at the same

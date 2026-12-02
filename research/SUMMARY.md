@@ -120,9 +120,10 @@ and run this repo; open pull requests are listed under "Still open".
   re-share is level on Sharpe but cuts only 23% of the crash loss (25% needed). The drag is not
   only coins, but smaller without them (-0.03 a market against -0.13 on the six). Resetting
   own-vol daily or weekly instead of monthly changes nothing (US 1930-1993 +0.005, SE 0.013;
-  41 markets -0.003, SE 0.003; #263). Caveat for this whole line: every book in #251, #253,
-  #256, #263 and #266 sizes with one k solved over the whole window (in-sample: fair between
-  books, not tradable); on the six that choice alone is worth +0.035 Sharpe to a slow own-vol
+  41 markets -0.003, SE 0.003; #263). Caveat for this whole line: every book in #256, #263 and
+  #266, and the slow own-vol twins in #251 and #253 (whose fast and conformal books used an
+  expanding k, which favours the twin), size with one k solved over the whole window
+  (in-sample: fair between books of the same rule, not tradable); on the six that choice alone is worth +0.035 Sharpe to a slow own-vol
   twin (post hoc, #263), so the old "+0.05 for daily own-vol" side note was not about the
   reset frequency. How much it moves the differences is kfair-1's question (#267, open).
 - **A broader `tsmom12` book is worse mainly because the added markets trend poorly here**
@@ -248,7 +249,7 @@ and run this repo; open pull requests are listed under "Still open".
   holds short histories: only five markets have rows before 1989.
 - house-value-1 (#265): **W56 `house-value` fails** (the house-price-to-income gap to its
   trailing ten-year mean, from the Dallas Fed International House Price Database's 59 archived
-  quarterly releases since 2011, each used from its file date; 18 markets, 1985-2024): t -2.24
+  quarterly releases since 2011, as known from 2013Q4, the first release lagged before; 18 markets, 1985-2024): t -2.24
   clears -2, but it ranks 11 of 41 shifted calendars and 4 of 41 IAAFT surrogates; R56 not
   run. It is W55's growth, not a level effect: with W55's dose in the regression the gap's slope
   is -0.003 (t -0.06). The as-known rows have the wrong sign (t +0.97) and the Basel one-sided
@@ -498,12 +499,15 @@ live code versions (#166).
 
 ## Still open or running
 
-- Daily run: the scheduled daily runs passed through 2026-12-01 (GitHub Actions); no
-  2026-12-02 run was listed at 17:05 UTC.
+- Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
+  3.5-12.5 h late): the last run started 2026-12-01 11:02 UTC (the 2026-11-30 slot) and passed;
+  none had started by 17:05 UTC on 2026-12-02 (the 2026-12-01 slot about 19 h late; still none
+  at 17:21 UTC).
 - Open at the time of writing (2026-12-02 17:05 UTC): #267 kfair-1 (methods check: how much
   the in-sample constant k flatters own-vol books and the Sharpe differences of #251, #253,
   #256, #263 and #266, re-scored with a tradable expanding k), #268 wide-33 (W57
-  `deficit-premium`, W58 `settlement-fails`), and calm-drag-2 running (no PR yet). main's
+  `deficit-premium`, W58 `settlement-fails`), and #269 calm-drag-2 (fast-vol spikes outside
+  crashes, trend state, a trend-gated fast cap). main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
