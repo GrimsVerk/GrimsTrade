@@ -5156,3 +5156,17 @@ Never edit or delete a row.
 | 2026-12-02 16:40 | fastcap-stocks-1 | slow-d@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.34 | +76.3% | 30.0% | 0.20 |
 | 2026-12-02 16:40 | fastcap-stocks-1 | fc-ewma10@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.42 | +77.0% | 17.9% | 3.45 |
 | 2026-12-02 16:40 | fastcap-stocks-1 | rs-42@efa-eem | robustness | train | 2004-07-01 | 2025-10-31 | 0.32 | +58.0% | 23.4% | 2.67 |
+| 2026-12-02 17:12 | calm-drag-2 | slow-d@nonus23 | baseline | train | 1967-02-01 | 2025-10-31 | 0.47 | +193.7% | 29.5% | 0.23 |
+| 2026-12-02 17:12 | calm-drag-2 | gc-ewma10@nonus23 | variant | train | 1967-02-01 | 2025-10-31 | 0.47 | +180.1% | 26.0% | 1.37 |
+| 2026-12-02 17:12 | calm-drag-2 | sc-ewma10@nonus23 (reference, not selectable) | note | train | 1967-02-01 | 2025-10-31 | 0.46 | +164.1% | 26.1% | 2.31 |
+| 2026-12-02 17:12 | calm-drag-2 | fc-ewma10@nonus23 (reference, not selectable) | note | train | 1967-02-01 | 2025-10-31 | 0.44 | +117.4% | 22.9% | 3.39 |
+| 2026-12-02 17:12 | calm-drag-2 | slow-d-x@nonus23 | robustness | train | 1967-02-01 | 2025-10-31 | 0.46 | +208.2% | 30.8% | 0.22 |
+| 2026-12-02 17:12 | calm-drag-2 | gc-ewma10-x@nonus23 | robustness | train | 1967-02-01 | 2025-10-31 | 0.45 | +188.6% | 27.3% | 1.29 |
+| 2026-12-02 17:12 | calm-drag-2 | slow-d@dev13 | robustness | train | 1967-02-01 | 2025-10-31 | 0.45 | +193.7% | 29.5% | 0.24 |
+| 2026-12-02 17:12 | calm-drag-2 | gc-ewma10@dev13 | robustness | train | 1967-02-01 | 2025-10-31 | 0.45 | +180.1% | 26.0% | 1.39 |
+| 2026-12-02 17:12 | calm-drag-2 | slow-d@wide10 | robustness | train | 1993-10-01 | 2025-10-31 | 0.49 | +203.3% | 26.5% | 0.23 |
+| 2026-12-02 17:12 | calm-drag-2 | gc-ewma10@wide10 | robustness | train | 1993-10-01 | 2025-10-31 | 0.49 | +172.7% | 26.5% | 1.34 |
+| 2026-12-02 17:12 | calm-drag-2 | slow-d@us10 | robustness | train | 1928-08-01 | 2025-10-31 | 0.85 | +38747.3% | 25.9% | 0.23 |
+| 2026-12-02 17:12 | calm-drag-2 | gc-ewma10@us10 | robustness | train | 1928-08-01 | 2025-10-31 | 0.86 | +35944.8% | 25.8% | 0.95 |
+| 2026-12-02 17:12 | calm-drag-2 | descriptive (not a try): A-calm, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.44% (SE 0.22%), 91d +0.53% (SE 0.60%), 182d -0.15% (SE 1.04%) (research/calm-drag-2.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
+| 2026-12-02 17:12 | calm-drag-2 | descriptive (not a try): A-all, nonus23, sleeve forward return after spike minus non-spike days: 30d +0.34% (SE 0.31%), 91d +0.46% (SE 0.67%), 182d +0.36% (SE 1.07%) (research/calm-drag-2.md) | note | train | 1967-02-01 | 2025-10-31 | - | - | - | - |
