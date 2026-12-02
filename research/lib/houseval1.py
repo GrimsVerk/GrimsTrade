@@ -49,7 +49,6 @@ DRY = bool(os.environ.get("DRY"))
 R56 = bool(os.environ.get("R56"))
 RAW = "house-value-1/raw"
 FIRST_RELEASE = "hp1102"
-LATEST_RELEASE = "hp2504"
 CUTOFF = "2025-11-30"  # no release dated later is used
 KNOWN_LAG = 2  # a release labelled Q is usable from the end of Q + 2
 FALLBACK_LAG = 3  # quarters, before the first as-known release
@@ -158,6 +157,12 @@ def known(releases: Sequence[Release], d: int) -> Release | None:
     end = min(h.qend_date(d), CUTOFF)
     ok = [r for r in releases if r.label <= d - KNOWN_LAG and r.modified <= end]
     return max(ok, key=lambda r: r.label) if ok else None
+
+
+def latest_release(releases: Sequence[Release]) -> Release:
+    """The newest release (by label) whose file is dated on or before CUTOFF (train cut; set
+    at review: the card named hp2504, dated 2026-04-10, past the cut)."""
+    return max((r for r in releases if r.modified <= CUTOFF), key=lambda r: r.label)
 
 
 def gap(s: Mapping[int, float], last: int, window: int = WINDOW) -> float | None:
@@ -405,11 +410,11 @@ def main() -> None:  # pragma: no cover - needs the cache
             *h.fit(h.base_rows(e, dose, sp), dose, sp),
         )
     )
-    latest = next(r for r in rels if r.name == LATEST_RELEASE)
+    latest = latest_release(rels)
     dl = h.demean({c: dose_fixed(latest.ratio[c], 0, h.LAST_D) for c in MARKETS})
     cells.append(
         (
-            f"Latest release ({LATEST_RELEASE}), L = d - 2",
+            f"Latest release dated by {CUTOFF} ({latest.name}), L = d - 2",
             *h.fit(h.base_rows(e, dl, spec), dl, spec),
         )
     )

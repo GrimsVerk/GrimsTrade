@@ -1,4 +1,4 @@
-# W56 `house-value` (house-value-1), run 2026-12-02 16:32 UTC
+# W56 `house-value` (house-value-1), run 2026-12-02 16:51 UTC
 
 ## Counts (dry run)
 
@@ -94,7 +94,7 @@ Echo diagnostic (shown, not gating): corr(t_k, rho_k) +0.34.
 | One-sided HP gap (lambda 400,000) | -0.032 | -0.69 | 2615 |
 | Real house price (RHPI) gap, no income | -0.065 | -2.02 | 2616 |
 | As-known rows only (d 2013Q4-2024Q3) | +0.090 | +0.97 | 792 |
-| Latest release (hp2504), L = d - 2 | -0.123 | -3.89 | 2726 |
+| Latest release dated by 2025-11-30 (hp2502), L = d - 2 | -0.122 | -3.92 | 2726 |
 | Without rows whose outcome overlaps 2008-2010 (d 2007Q1-2010Q3) | -0.075 | -1.87 | 2345 |
 | d 1985Q3-2000Q4 | -0.123 | -2.07 | 1016 |
 | d 2001Q1-2024Q3 | -0.068 | -1.37 | 1599 |

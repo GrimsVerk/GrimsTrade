@@ -32,7 +32,9 @@ as-known rows (2013Q4-2024Q3) have the wrong sign (t +0.97).
   `/api/`, `/Search`, `/forms/`; no crawl delay; 2 s kept). The page
   `research/international/houseprice` links one xlsx per quarterly release (sheets HPI, RHPI,
   PDI, RPDI; 1975Q1 onward), archived from **hp1102 (data to 2011Q2) to hp2504 (data to
-  2025Q4)**; the page also lists 2026 releases whose links answered 404 on 2026-12-02. The
+  2025Q4)**; the page also lists 2026 releases: the two requested (hp2603, hp2604) answered 404
+  on 2026-12-02 (hp2601, hp2602 were not requested). Releases dated after the train cut
+  (2025-11-30: hp2503 and hp2504) are never used. The
   release label is the last data quarter. Countries: 19 in 2011, 26 in 2025; of W53/W55's 21
   markets all but **AT, HK, SG** (18 >= 12, so the lane went on).
 - **Release dates**: not on the page; each file's `docProps/core.xml` modified date was used
@@ -55,12 +57,14 @@ Card [`cards/house-value-1.md`](cards/house-value-1.md), pushed before any value
 read (6aa2558, 16:29 UTC; a timestamp fix followed). Code `lib/houseval1.py`, reusing
 `hhcredit1`, `hhcredit1_r53`, `corpcredit1`, `houseprice1` and `datawide2.read_xlsx_rows` by
 import (none edited); pushed before the first run (fd941a6, 16:32 UTC). Tests
-`tests/test_houseval1.py` (4, offline). Results [`results/house-value.md`](results/house-value.md).
+`tests/test_houseval1.py` (5, offline). Results [`results/house-value.md`](results/house-value.md).
 
 - **Dose.** R = HPI / PDI (nominal both); g(i, d) = 100 [ln R(i, L) - mean of ln R(i, L-39 ..
   L)], the gap to the trailing ten-year mean, all from the release known at d (label <= d - 2
   and modified date <= the last day of d); before 2013Q4 hp1102 with L = d - 3 (not as-known).
-  D = g minus the cross-market mean at d.
+  hp1102 ends 2011Q2, so that fallback runs out at d = 2012Q1: **decision quarters 2012Q2 ..
+  2013Q3 have no dose** (6 quarters x 18 markets = 108 rows missing; the card did not foresee
+  the gap, and the rule was kept). D = g minus the cross-market mean at d.
 - **Outcome, controls, statistic, nulls**: W53's (French USD relative log returns over the
   twelve months after d, relative to the other 17 gate markets; own 12/36-month relative
   returns; market dummies; DK by quarter, 6 lags; 40 earlier-dose calendars k = 13..52 quarters
@@ -72,11 +76,11 @@ import (none edited); pushed before the first run (fd941a6, 16:32 UTC). Tests
 ### Dry run (counts only, 16:32 UTC)
 
 2,615 market-quarters, d 1985Q3 .. 2024Q3 (outcomes 1985-10 .. 2025-09); 792 as-known, 1,823 from
-the lagged hp1102. 14 markets have rows from 1985Q3; DK from 1991Q4, FI and NZ from 1990Q4, IE
+the lagged hp1102 (d up to 2012Q1; none for 2012Q2 .. 2013Q3, 108 market-quarters). 14 markets have rows from 1985Q3; DK from 1991Q4, FI and NZ from 1990Q4, IE
 from 1993Q4 (their French returns start later). SD of D 12.36 pp; pooled acf lag 1 +0.970, lag
 4 +0.841; **corr with W55's dose +0.72** on 1,964 common rows (my guess was +0.5 to +0.7).
 
-## What came out (one real run, 16:33 UTC)
+## What came out (one real run, 16:32 UTC, after the 16:32:20 code push)
 
 | Cell (% over twelve months per pp of D; DK by quarter, 6 lags, unless named) | b | t | Rows |
 |---|---:|---:|---:|
@@ -88,7 +92,7 @@ from 1993Q4 (their French returns start later). SD of D 12.36 pp; pooled acf lag
 | One-sided HP gap (lambda 400,000) | -0.032 | -0.69 | 2,615 |
 | Real house price (RHPI) gap, no income | -0.065 | -2.02 | 2,616 |
 | As-known rows only (d 2013Q4-2024Q3) | +0.090 | +0.97 | 792 |
-| Latest release (hp2504), L = d - 2 | -0.123 | -3.89 | 2,726 |
+| Latest release dated by the cut (hp2502), L = d - 2 | -0.122 | -3.92 | 2,726 |
 | Without rows whose outcome overlaps 2008-2010 (d 2007Q1-2010Q3) | -0.075 | -1.87 | 2,345 |
 | d 1985Q3-2000Q4 | -0.123 | -2.07 | 1,016 |
 | d 2001Q1-2024Q3 | -0.068 | -1.37 | 1,599 |
@@ -98,10 +102,16 @@ from 1993Q4 (their French returns start later). SD of D 12.36 pp; pooled acf lag
 | No market dummies | -0.045 | -1.08 | 2,615 |
 | Fama-MacBeth (quarterly slope, NW 4; n = 151 quarters) | -0.037 | -0.96 | - |
 
+Review fix (2026-12-02): the card named hp2504 for the latest-release cell, but hp2504 is dated
+2026-04-10, past the 2025-11-30 train cut; the cell now uses the newest release dated on or
+before the cut (hp2502, 2025-10-10; computed from the file dates) and was re-run at 16:51 UTC
+(t -3.92 against -3.89 with hp2504; the gate and every other cell are unchanged; conclusion
+unchanged).
+
 - **The nulls.** Earlier-dose calendars: **off-centre toward the predicted sign** (SD 0.77, 28%
   past 2, 5/50/95% -2.54 / -1.21 / -0.05, extremes -2.60 / +0.06): every shift but k 51-52 gives
   a negative t, and k 32-42 (8-10 years earlier) all lie at or below -2.18; ten (k 32-41) are below
-  the true -2.24 (rank 11). The true t is -1.33 shifted SDs from the shifted median. IAAFT
+  the true -2.24 (rank 11; k 32's t ties the true t at two decimals and is below it unrounded). The true t is -1.33 shifted SDs from the shifted median. IAAFT
   surrogates: wide (SD 1.53, 20% past 2, median -0.01, extremes -2.53 / +4.05); three below the
   true t, rank 4; -1.45 surrogate SDs from the median.
 - **The deep shifted lean is not an echo (size bound).** At k 32-42 rho_k = corr(D(i, d),
@@ -109,7 +119,7 @@ from 1993Q4 (their French returns start later). SD of D 12.36 pp; pooled acf lag
   +0.002 to +0.005 per pp, of the *opposite* sign and tiny; the shifted slopes at k 33-40 are -0.13
   to -0.14, larger than the true -0.084. A valuation gap 8-10 years old lines up with low
   relative returns better than today's gap does. At k 13-22 (rho_k +0.55 to +0.21) the bound
-  is rho_k x b = -0.046 to -0.018 against observed -0.061 to -0.050: the short shifts are
+  is rho_k x b = -0.046 to -0.018 against observed -0.041 to -0.061: the short shifts are
   partly echoes. (Post hoc, not carded: corr(t_k, rho_k) +0.34.) This is the off-centre
   pattern of slow panel doses that gate-null-5 called ordinary; the rank rule did its job.
 - **It is W55's growth, not a level effect.** With both doses in one regression the value slope
@@ -117,7 +127,7 @@ from 1993Q4 (their French returns start later). SD of D 12.36 pp; pooled acf lag
   W53's household dose the value slope shrinks a little (-0.074, t -1.60).
 - **Fragile to the trend choice and to dating.** The one-sided HP gap (the Basel convention)
   gives t -0.69; the as-known rows have the wrong sign (t +0.97 on 792 rows); the latest release
-  with full revised histories gives t -3.89, the strongest cell, but it is not as-known: today's
+  with full revised histories (hp2502, the newest dated by the cut) gives t -3.92, the strongest cell, but it is not as-known: today's
   IHPD back-revises and re-bases its series (the release notes list several country revisions
   since 2017), so that cell carries hindsight. Equal-weighted quarterly cross-sections
   (Fama-MacBeth t -0.96), local-currency returns (t -1.24) and no market dummies (t -1.08) are
@@ -138,7 +148,7 @@ of it only if the level carries its own information": it kept none.
   the level's slope is zero beside it). With W55, the house-price overvaluation mechanism is
   closed on this panel: growth (W55) and level (W56) both fail.
 - **The as-known evidence is against it** (t +0.97, 2013Q4-2024Q3). The strong latest-release
-  cell (t -3.89) is a warning about revised data, not a reason to re-gate.
+  cell (t -3.92) is a warning about revised data, not a reason to re-gate.
 - **R56 was not run** (the gate failed). JST `housing_rent_yd` is there if the mechanism is
   re-opened on new years.
 

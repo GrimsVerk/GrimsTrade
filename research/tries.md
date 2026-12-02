@@ -4949,7 +4949,7 @@ Never edit or delete a row.
 | 2026-12-02 16:33 | house-value | W56 shown: one-sided HP gap, lambda 400,000 (b -0.032, t -0.69, 2615 rows) | robustness | train | 1985-10-31 | 2025-09-30 | - | - | - | - |
 | 2026-12-02 16:33 | house-value | W56 shown: real house price (RHPI) gap, no income (b -0.065, t -2.02, 2616 rows) | robustness | train | 1985-10-31 | 2025-09-30 | - | - | - | - |
 | 2026-12-02 16:33 | house-value | W56 shown: as-known rows only, d 2013Q4-2024Q3 (b +0.090, t +0.97, 792 rows) | robustness | train | 2014-01-31 | 2025-09-30 | - | - | - | - |
-| 2026-12-02 16:33 | house-value | W56 shown: latest release hp2504 (revised full histories), L = d-2 (b -0.123, t -3.89, 2726 rows) | robustness | train | 1985-10-31 | 2025-09-30 | - | - | - | - |
+| 2026-12-02 16:33 | house-value | W56 shown: latest release dated by the train cut, hp2502 (revised full histories), L = d-2 (b -0.122, t -3.92, 2726 rows; set at review, the card's hp2504 was dated past the cut) | robustness | train | 1985-10-31 | 2025-09-30 | - | - | - | - |
 | 2026-12-02 16:33 | house-value | W56 shown: without rows whose outcome overlaps 2008-2010, d 2007Q1-2010Q3 dropped (b -0.075, t -1.87, 2345 rows) | robustness | train | 1985-10-31 | 2025-09-30 | - | - | - | - |
 | 2026-12-02 16:33 | house-value | W56 shown: d 1985Q3-2000Q4 (b -0.123, t -2.07, 1016 rows) | robustness | train | 1985-10-31 | 2001-12-31 | - | - | - | - |
 | 2026-12-02 16:33 | house-value | W56 shown: d 2001Q1-2024Q3 (b -0.068, t -1.37, 1599 rows) | robustness | train | 2001-04-30 | 2025-09-30 | - | - | - | - |

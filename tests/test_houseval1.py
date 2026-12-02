@@ -57,3 +57,11 @@ def test_hp_gap_of_a_straight_line_is_zero_and_p2r_gap_sign() -> None:
     yd = {"X": {y: 0.05 - 0.001 * (y - 1900) for y in range(1900, 1915)}}
     out = hv.p2r_gap(yd)
     assert set(out["X"]) == set(range(1909, 1915)) and all(v > 0 for v in out["X"].values())
+
+
+def test_latest_release_respects_the_train_cut() -> None:
+    def rel(name: str, mod: str) -> hv.Release:
+        return hv.Release(name, hv.label_of(name), mod, {}, {})
+
+    rels = [rel("hp2501", "2025-07-10"), rel("hp2502", "2025-10-10"), rel("hp2504", "2026-04-10")]
+    assert hv.latest_release(rels).name == "hp2502"
