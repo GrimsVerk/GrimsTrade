@@ -350,7 +350,10 @@ def write(res: dict[str, Any]) -> str:
 
 def rows(res: dict[str, Any], stamp: str) -> list[str]:
     out = []
+    a_per = json.loads((rl.RESEARCH / "results" / f"{rl.IDEA}.json").read_text())["per"]
     for pn, p in res["pools"].items():
+        mem = [r for r in a_per.values() if r["group"] in rl.POOLS[pn] and r["counted"]]
+        lo, hi = min(r["first"] for r in mem), max(r["last"] for r in mem)
         for rule in ("X", "C"):
             q = p[rule]
             kind = "variant" if (pn == "J25" and rule == "X") else "robustness"
@@ -361,14 +364,14 @@ def rows(res: dict[str, Any], stamp: str) -> list[str]:
                 f"target {TARGET}, {p['n']} series: mean dSharpe {q['D']:+.3f}, SE {q['se']:.3f}, "
                 f"z {q['z']:+.2f}, ahead {q['n_pos']}/{p['n']}, KB3 ratio {q['kb3']:.3f}, mean "
                 f"share {q['share_twin']:.2f} -> {q['share_lean']:.2f}{extra}) | {kind} | train | "
-                f"1868-08-01 | 2025-10-31 | {q['sharpe_lean']:.2f} | - | - | - |"
+                f"{lo} | {hi} | {q['sharpe_lean']:.2f} | - | - | - |"
             )
         if pn == "J25":
             q = p["X"]
             out.append(
                 f"| {stamp} | {rl.IDEA} | own-vol-twin-X@J25 (plain own-vol, rule X, target "
-                f"{TARGET}, {p['n']} series, mean Sharpe) | baseline | train | 1868-08-01 | "
-                f"2025-10-31 | {q['sharpe_twin']:.2f} | - | - | - |"
+                f"{TARGET}, {p['n']} series, mean Sharpe) | baseline | train | {lo} | {hi} | "
+                f"{q['sharpe_twin']:.2f} | - | - | - |"
             )
     return out
 
