@@ -1,4 +1,4 @@
-# panel-tdrop-1: W53's true t survives every 1-, 2- and 3-market drop; 11 of the other 13 panel t's rest on one or two markets
+# panel-tdrop-1: no 1/2/3-market drop halves W53's in-sample true t (no null; W53 stays dead by R53); 11 of the other 13 panel t's are halved by some single or pair drop
 
 Lane `panel-tdrop-1` (2026-12-02, UTC; DEEPER methods lane, **descriptive only**; next-steps
 item 14(i2), the follow-up named by panel-lomo-2, #285). No strategy, no backtest, no gate, no
@@ -20,28 +20,31 @@ of the true b by market.
 
 ## Answer in five lines
 
-1. **W53 `hh-credit` (the one panel pass, |t| 2.71) is not halved by any of the 1,561 drops.**
-   The weakest three-market drop (FI + NZ + SG) leaves t -1.68 (line -1.36); no market holds more
-   than 21% of b (IE 21%, SG 20%, HK 15%, FI 14%). Its failure came from the replication R53 on
-   other years, not from a few markets.
+1. **W53's in-sample true t is not halved by any 1/2/3-market drop** (1,561 drops; it also has
+   the largest |t|, 2.71; no null). The weakest three-market drop (FI + NZ + SG) leaves t -1.68
+   (line -1.36); no market holds more than 21% of b (IE 21%, SG 20%, HK 15%, FI 14%). This
+   neither explains nor softens its kill: W53 stays dead by R53 (JST annual, other years and
+   markets).
 2. **W56 (|t| 2.24) and W57 (|t| 1.91, wrong sign) are not halved by any single or pair drop**;
    3.1% and 0.5% of triples halve them (W56: FI, IT, NZ in most; W57: always with IE).
 3. **Every other gate's true t "rests on <= 2 markets"** (card's line: some single or pair drop
-   halves it). For the middle t's one market is behind almost all of it: **W38 Sweden** (in all 8
-   halving pairs; drop SWE alone -0.97 against the line -0.94; FWL 51%), **W54 Ireland** (drop IE
-   alone -0.52; in all 14 halving pairs; FWL 67%), **W55 New Zealand** (6 of 7 halving pairs; FWL
-   39%), **W41 Japan + New Zealand** (the one halving pair; FWL 34% + 32%), **W41n France** (in 3 of
-   its 4 halving pairs, with SWE, DEU or GBR; the fourth is GBR + SWE; FWL SWE 34%, FRA 29%).
+   halves it). Among the middle t's, **only W54 is halved by one market** (Ireland: drop IE alone
+   -0.52 against the line -0.60; IE in all 14 halving pairs; FWL 67%). In W38 and W55 one market
+   is in all or most halving pairs (**SWE 8 of 8**, **NZ 6 of 7**), but neither halves alone (SWE
+   alone -0.97 against the line -0.94, FWL 51%; NZ alone -0.85 against -0.685, FWL 39%). **W41**
+   needs JPN + NZL together (the one halving pair; FWL 34% + 32%). **W41n**: FRA is in 3 of its 4
+   halving pairs (with SWE, DEU or GBR; the fourth is GBR + SWE), but SWE has the larger FWL share
+   (34% vs FRA 29%).
 4. **The six weak t's (|t| < 1: W39, W50, W59, W63, W64, R53) are halved by drops of a single
    market in five** (not R53: its two halving pairs both drop the US) and by 20-42% of triples
    (R53 9%). Their FWL shares go far past 100% with offsetting signs (W39 NOR +209%, W50 AT +199%,
    W59 SE +175%): there is no slope to carry, so "rests on few markets" says little there (card:
    "weak t").
-5. **The true slopes do not rest on the markets that carry the placebo bands** (panel-lomo-2):
-   W53 band IE 54% vs true b IE 21%; W55 band HK 96% vs true b HK **-20%**; W56 band NO + JP vs
+5. **The true slopes rest much less than the placebo bands on the bands' carriers**
+   (panel-lomo-2): W53 band IE 54% vs true b IE 21% (still W53's largest true-b share); W55 band HK 96% vs true b HK **-20%**; W56 band NO + JP vs
    true b FI, NZ, IT (NO -9%, JP -4%). W54 is the exception: Ireland carries both (band 17%, true
    b 67%). The halving share falls steeply with |t_true| (3-drops: 0-3% at |t| >= 2.2, 0.5-12% at
-   1.2-1.9, 20-42% below 1 except R53), as it must: the rule's absolute margin is |t_true| / 2.
+   1.2-1.9, 20-42% below 1 except R53), as expected: the rule's absolute margin is |t_true| / 2.
 
 Nothing here changes a verdict: W53 stays killed by R53; all the others stay failed; counts
 unchanged.
@@ -98,15 +101,15 @@ one-sided fragility.
 
 ## Reading
 
-- **W53 was not a few-market artefact.** Its true t is the most drop-robust of all 14 (no triple
-  halves it; the least robust triple keeps -1.68). With panel-cycle-1 (no slow outcome cycle) and
-  panel-episodes-1 (the euro periphery 2008-2012 moves it to -2.21), what killed W53 is the
-  out-of-sample years (R53, +0.73), not market concentration. A k-market-drop column would not
-  have flagged it.
-- **The mid-t failures concentrate on one market each**, and those markets differ per gate: SWE
-  (W38), IE (W54), NZ (W55), JPN + NZL (W41), FRA (W41n). For W54, Ireland carries both the true
-  slope (67%) and part of the placebo band (17%, w54-lomo-1); irish-dose-1 (#289, open) tests
-  Ireland's 2015 GDP jump as a dose artefact, which bears on both.
+- **W53**: its in-sample true t is not halved by any 1/2/3-market drop (it also has the largest
+  |t|; no null). This neither explains nor softens its kill: W53 stays dead by R53 (JST annual,
+  other years and markets).
+- **The mid-t failures concentrate on few markets, different per gate**: only W54 is halved by
+  one market (IE); in W38 and W55 one market is in all or most halving pairs (SWE 8 of 8, NZ 6 of
+  7; neither halves alone); W41 needs JPN + NZL together; in W41n FRA is in 3 of 4 pairs (SWE has
+  the larger FWL share). For W54, Ireland carries both the true slope (67%) and part of the
+  placebo band (17%, w54-lomo-1); irish-dose-1 (#289, merged) found W54's Ireland share depends
+  on the denominator (17% -> 13/10/19%; W53 not an artefact).
 - **Whether "rests on <= 2 markets" is unusual is not measured here.** The card fixed no null;
   with |t| near 1.2-1.9 and 13-21 markets of unequal weight, a halving pair may be ordinary. A
   null (the same count for the gate's surrogate or shifted doses with matched |t|) is the obvious
@@ -126,8 +129,8 @@ triples 20-50% (**5 of 6**; R53 9.1%). FWL top two above half of b in 8 of 14 or
 
 ## Limits
 
-- One drop rule (panel-lomo-2's): a dropped market's outcome rows go, but the dose stays
-  demeaned with it and the others' relative outcomes keep it in their benchmark. Rebuilding each
+- One drop rule (panel-lomo-2's): drops remove outcome rows only; the dose stays demeaned with
+  the dropped market and the others' relative outcomes keep it in their benchmark. Rebuilding each
   panel without the market would be a different (also descriptive) cell.
 - The halving rule scales with |t_true|: for weak t's it needs a move of less than 0.5 in t, so
   their "rests on <= 2 markets" lines say little (labelled "weak t").
@@ -135,7 +138,7 @@ triples 20-50% (**5 of 6**; R53 9.1%). FWL top two above half of b in 8 of 14 or
 - The DK t can be oversized on slow panel doses (panel-cycle-1, panel-dk-size-1 #284 open): the
   drop t's are read as relative moves of the same statistic, not as significance.
 - FWL shares split b, not t; with offsetting markets (weak t's) single shares exceed 100%.
-- Gates skipped (card): W66 (#291 not merged at card time), W40 and W18 (daily event panels on
+- Gates skipped (card): W66 (#291 not merged at card time; run post hoc, see above), W40 and W18 (daily event panels on
   25 index markets, 120-170k rows), W62 and W65 (one world series), and the single-series gates.
   W41 and W50 are French-return panels (the brief grouped them with JST).
 
@@ -146,15 +149,15 @@ No download (0 bytes). Run time about one minute for all 14 gates (exhaustive: 1
 
 ## Rows in `tries.md`
 
-Fourteen `note` rows (one per gate, the card's run) and one post hoc row (W66), none counted as a try of a strategy or a
-gate.
+Fourteen `note` rows (one per gate, the card's run) and one post hoc row (W66), none counted as
+a try of a strategy or a gate.
 
 ## Next
 
 1. **Do not redo**: the exhaustive 1/2/3-market drop table of the true t and the FWL market
    split of the true b on W38, W39, W41, W41n, W50, W53-W57, W59, W63, W64 and R53 (this lane).
-2. **DEEPER**: a null for "rests on <= 2 markets": for each gate, the share of its own
-   shifted-dose (or surrogate) fits with |t| near |t_true| that are halved by some pair drop;
-   says whether one-market concentration (W38 SWE, W54 IE, W55 NZ) is unusual for these panels.
-3. **WIDER**: the same table on W66 (after #291 merges) and, with a fixed-seed triple sample, on
-   the daily event panels W40 and W18 (25 markets).
+2. **DEEPER**: a null for "rests on <= 2 markets" (the share of a gate's own shifted-dose or
+   surrogate fits with |t| near |t_true| that some pair drop halves): being built by lane
+   lomo-null-1; do not start it twice.
+3. **WIDER**: the same table, with a fixed-seed triple sample, on the daily event panels W40 and
+   W18 (25 markets).

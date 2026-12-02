@@ -387,6 +387,15 @@ def capture_design(call: Callable[[], object]) -> tuple[np.ndarray, np.ndarray, 
     return seen[-1]
 
 
+def drop_t(g: GateDef, st: Sequence[str]) -> float:
+    """The true t after dropping the markets in st; NaN ("not computable", card) when the fit has
+    fewer than 10 rows or the dose column is empty. The gates' fits already return NaN in both
+    cases (their own 10-row floor; `gatepower.dk_fit` drops an all-zero column and returns NaN
+    for it); this guard makes the card's rule explicit here too."""
+    _, t, n = g.fit(frozenset(st))
+    return t if n >= 10 and math.isfinite(t) else math.nan
+
+
 def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no cover - cache
     t0 = time.time()
     g = load_gate(name)
@@ -430,16 +439,16 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
         sampled = False
         if size == 3 and len(sets) > SAMPLE_N:
             # time 20 triples first; fall back to the card's sample if the full run is too slow
-            probe = [(st, g.fit(frozenset(st))[1]) for st in sets[:20]]
+            probe = [(st, drop_t(g, st)) for st in sets[:20]]
             per = (time.time() - ts0) / 20
             if per * len(sets) > MAX_TRIPLE_SECONDS:
                 sets = sample_sets(g.markets, 3, SAMPLE_N)
                 sampled = True
-                res = [(st, g.fit(frozenset(st))[1]) for st in sets]
+                res = [(st, drop_t(g, st)) for st in sets]
             else:
-                res = probe + [(st, g.fit(frozenset(st))[1]) for st in sets[20:]]
+                res = probe + [(st, drop_t(g, st)) for st in sets[20:]]
         else:
-            res = [(st, g.fit(frozenset(st))[1]) for st in sets]
+            res = [(st, drop_t(g, st)) for st in sets]
         sm = summarize(t0_, size, res, sampled)
         sums.append(sm)
         out.append(
@@ -469,7 +478,7 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
                 out.append(f"- Halving {sm.size}-drops: none.")
             if sm.size == 2 and sm.halving:
                 out.append(
-                    "  Markets in halving pairs (share of halving pairs; base rate "
+                    "  Top 8 markets in halving pairs (share of halving pairs; base rate "
                     f"{200 / n_m:.0f}%): "
                     + ", ".join(f"{m} {100 * v:.0f}%" for m, v in list(sm.freq.items())[:8])
                     + "."
@@ -477,7 +486,8 @@ def gate_report(name: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no co
         else:
             if sm.halving:
                 out.append(
-                    f"- Halving 3-drops: {len(sm.halving)} of {sm.computable}; markets in them "
+                    f"- Halving 3-drops: {len(sm.halving)} of {sm.computable}; "
+                    "top 8 markets in them "
                     f"(share of halving triples; base rate {300 / n_m:.0f}%): "
                     + ", ".join(f"{m} {100 * v:.0f}%" for m, v in list(sm.freq.items())[:8])
                     + "."

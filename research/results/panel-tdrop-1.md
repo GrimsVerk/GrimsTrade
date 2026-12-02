@@ -18,8 +18,8 @@ Halving line: s x t <= 0.94 (s = sign of the true t, -1.88).
 
 - Halving 1-drops: none.
 - Halving 2-drops (8): NOR + SWE -0.33, GBR + SWE -0.66, DNK + SWE -0.71, FRA + SWE -0.73, FIN + SWE -0.80, CHE + SWE -0.88, JPN + SWE -0.93, DEU + SWE -0.94.
-  Markets in halving pairs (share of halving pairs; base rate 14%): SWE 100%, NOR 12%, GBR 12%, DNK 12%, FRA 12%, FIN 12%, CHE 12%, JPN 12%.
-- Halving 3-drops: 44 of 364; markets in them (share of halving triples; base rate 21%): SWE 95%, NOR 32%, GBR 25%, DNK 23%, FRA 20%, FIN 18%, CHE 18%, JPN 18%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 14%): SWE 100%, NOR 12%, GBR 12%, DNK 12%, FRA 12%, FIN 12%, CHE 12%, JPN 12%.
+- Halving 3-drops: 44 of 364; top 8 markets in them (share of halving triples; base rate 21%): SWE 95%, NOR 32%, GBR 25%, DNK 23%, FRA 20%, FIN 18%, CHE 18%, JPN 18%.
 
 Summary: **true t rests on <= 2 markets** (NOR + SWE, GBR + SWE, DNK + SWE, FRA + SWE, FIN + SWE, CHE + SWE, JPN + SWE, DEU + SWE).
 
@@ -41,8 +41,8 @@ Halving line: s x t <= 0.09 (s = sign of the true t, +0.17).
 
 - Halving 1-drops (4): NOR -0.18, NLD -0.09, USA +0.03, PRT +0.07.
 - Halving 2-drops (41): NLD + NOR -0.47, NOR + USA -0.37, NOR + PRT -0.29, NLD + USA -0.27, DEU + NOR -0.27, GBR + NOR -0.24, NOR + SWE -0.22, DNK + NOR -0.21, NLD + PRT -0.20, JPN + NOR -0.19 (and 31 more).
-  Markets in halving pairs (share of halving pairs; base rate 12%): NOR 37%, NLD 32%, USA 20%, PRT 20%, DEU 17%, GBR 12%, SWE 12%, DNK 12%.
-- Halving 3-drops: 209 of 560; markets in them (share of halving triples; base rate 19%): NOR 45%, NLD 38%, USA 27%, PRT 24%, DEU 24%, GBR 19%, SWE 18%, DNK 18%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 12%): NOR 37%, NLD 32%, USA 20%, PRT 20%, DEU 17%, GBR 12%, SWE 12%, DNK 12%.
+- Halving 3-drops: 209 of 560; top 8 markets in them (share of halving triples; base rate 19%): NOR 45%, NLD 38%, USA 27%, PRT 24%, DEU 24%, GBR 19%, SWE 18%, DNK 18%.
 
 Summary: **true t rests on <= 2 markets** (NOR, NLD, USA, PRT, NLD + NOR, NOR + USA, NOR + PRT, NLD + USA, DEU + NOR, GBR + NOR and 35 more) (**weak t**: |t_true| < 1).
 
@@ -64,8 +64,8 @@ Halving line: s x t <= 0.87 (s = sign of the true t, -1.74).
 
 - Halving 1-drops: none.
 - Halving 2-drops (1): JPN + NZL -0.69.
-  Markets in halving pairs (share of halving pairs; base rate 11%): JPN 100%, NZL 100%.
-- Halving 3-drops: 27 of 816; markets in them (share of halving triples; base rate 17%): JPN 96%, NZL 52%, GBR 37%, BEL 30%, NLD 11%, CHE 11%, IRL 11%, DNK 11%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 11%): JPN 100%, NZL 100%.
+- Halving 3-drops: 27 of 816; top 8 markets in them (share of halving triples; base rate 17%): JPN 96%, NZL 52%, GBR 37%, BEL 30%, NLD 11%, CHE 11%, IRL 11%, DNK 11%.
 
 Summary: **true t rests on <= 2 markets** (JPN + NZL).
 
@@ -87,8 +87,8 @@ Halving line: s x t <= 0.64 (s = sign of the true t, -1.27).
 
 - Halving 1-drops: none.
 - Halving 2-drops (4): FRA + SWE -0.47, DEU + FRA -0.58, FRA + GBR -0.58, GBR + SWE -0.64.
-  Markets in halving pairs (share of halving pairs; base rate 15%): FRA 75%, SWE 50%, GBR 50%, DEU 25%.
-- Halving 3-drops: 32 of 286; markets in them (share of halving triples; base rate 23%): FRA 69%, SWE 56%, GBR 47%, DEU 41%, NLD 19%, JPN 16%, CHE 16%, DNK 12%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 15%): FRA 75%, SWE 50%, GBR 50%, DEU 25%.
+- Halving 3-drops: 32 of 286; top 8 markets in them (share of halving triples; base rate 23%): FRA 69%, SWE 56%, GBR 47%, DEU 41%, NLD 19%, JPN 16%, CHE 16%, DNK 12%.
 
 Summary: **true t rests on <= 2 markets** (FRA + SWE, DEU + FRA, FRA + GBR, GBR + SWE).
 
@@ -110,8 +110,8 @@ Halving line: s x t <= 0.20 (s = sign of the true t, +0.39).
 
 - Halving 1-drops (5): AT -0.35, IE -0.12, AU +0.05, BE +0.08, CH +0.16.
 - Halving 2-drops (61): AT + IE -0.90, AT + AU -0.75, AT + BE -0.71, AT + CH -0.55, AU + IE -0.53, BE + IE -0.51, AT + IT -0.47, AT + DK -0.46, AT + SE -0.40, CH + IE -0.38 (and 51 more).
-  Markets in halving pairs (share of halving pairs; base rate 10%): AT 31%, IE 26%, AU 23%, BE 18%, CH 15%, DK 11%, IT 10%, NL 10%.
-- Halving 3-drops: 413 of 1140; markets in them (share of halving triples; base rate 15%): AT 39%, IE 30%, AU 25%, BE 24%, CH 20%, DK 18%, NL 16%, IT 15%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 10%): AT 31%, IE 26%, AU 23%, BE 18%, CH 15%, DK 11%, IT 10%, NL 10%.
+- Halving 3-drops: 413 of 1140; top 8 markets in them (share of halving triples; base rate 15%): AT 39%, IE 30%, AU 25%, BE 24%, CH 20%, DK 18%, NL 16%, IT 15%.
 
 Summary: **true t rests on <= 2 markets** (AT, IE, AU, BE, CH, AT + IE, AT + AU, AT + BE, AT + CH, AU + IE and 56 more) (**weak t**: |t_true| < 1).
 
@@ -155,8 +155,8 @@ Halving line: s x t <= 0.60 (s = sign of the true t, -1.20).
 
 - Halving 1-drops (1): IE -0.52.
 - Halving 2-drops (14): IE + SG -0.15, DK + IE -0.21, HK + IE -0.28, IE + IT -0.31, IE + NZ -0.36, FI + IE -0.39, DE + IE -0.42, AU + IE -0.47, IE + NL -0.50, IE + SE -0.52 (and 4 more).
-  Markets in halving pairs (share of halving pairs; base rate 10%): IE 100%, SG 7%, DK 7%, HK 7%, IT 7%, NZ 7%, FI 7%, DE 7%.
-- Halving 3-drops: 123 of 1330; markets in them (share of halving triples; base rate 14%): IE 98%, DK 17%, SG 17%, HK 15%, IT 15%, NZ 14%, DE 14%, FI 13%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 10%): IE 100%, SG 7%, DK 7%, HK 7%, IT 7%, NZ 7%, FI 7%, DE 7%.
+- Halving 3-drops: 123 of 1330; top 8 markets in them (share of halving triples; base rate 14%): IE 98%, DK 17%, SG 17%, HK 15%, IT 15%, NZ 14%, DE 14%, FI 13%.
 
 Summary: **true t rests on <= 2 markets** (IE, IE + SG, DK + IE, HK + IE, IE + IT, IE + NZ, FI + IE, DE + IE, AU + IE, IE + NL and 5 more).
 
@@ -178,8 +178,8 @@ Halving line: s x t <= 0.68 (s = sign of the true t, -1.37).
 
 - Halving 1-drops: none.
 - Halving 2-drops (7): NZ + SE -0.43, IT + NZ -0.50, IE + NZ -0.59, NL + NZ -0.59, AT + NZ -0.61, IT + SE -0.64, NO + NZ -0.67.
-  Markets in halving pairs (share of halving pairs; base rate 10%): NZ 86%, SE 29%, IT 29%, IE 14%, NL 14%, AT 14%, NO 14%.
-- Halving 3-drops: 112 of 1330; markets in them (share of halving triples; base rate 14%): NZ 65%, SE 40%, IT 31%, IE 23%, NL 23%, AT 22%, NO 18%, US 17%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 10%): NZ 86%, SE 29%, IT 29%, IE 14%, NL 14%, AT 14%, NO 14%.
+- Halving 3-drops: 112 of 1330; top 8 markets in them (share of halving triples; base rate 14%): NZ 65%, SE 40%, IT 31%, IE 23%, NL 23%, AT 22%, NO 18%, US 17%.
 
 Summary: **true t rests on <= 2 markets** (NZ + SE, IT + NZ, IE + NZ, NL + NZ, AT + NZ, IT + SE, NO + NZ).
 
@@ -201,7 +201,7 @@ Halving line: s x t <= 1.12 (s = sign of the true t, -2.24).
 
 - Halving 1-drops: none.
 - Halving 2-drops: none.
-- Halving 3-drops: 25 of 816; markets in them (share of halving triples; base rate 17%): FI 72%, IT 64%, NZ 60%, NL 20%, SE 20%, DE 12%, BE 12%, CH 12%.
+- Halving 3-drops: 25 of 816; top 8 markets in them (share of halving triples; base rate 17%): FI 72%, IT 64%, NZ 60%, NL 20%, SE 20%, DE 12%, BE 12%, CH 12%.
 
 Summary: **not halved by any 1- or 2-market drop**; 3.1% of 3-drops halve it.
 
@@ -223,7 +223,7 @@ Halving line: s x t <= 0.96 (s = sign of the true t, +1.91).
 
 - Halving 1-drops: none.
 - Halving 2-drops: none.
-- Halving 3-drops: 6 of 1330; markets in them (share of halving triples; base rate 14%): IE 100%, FI 50%, MY 50%, NZ 50%, NL 50%.
+- Halving 3-drops: 6 of 1330; top 8 markets in them (share of halving triples; base rate 14%): IE 100%, FI 50%, MY 50%, NZ 50%, NL 50%.
 
 Summary: **not halved by any 1- or 2-market drop**; 0.5% of 3-drops halve it.
 
@@ -245,8 +245,8 @@ Halving line: s x t <= 0.11 (s = sign of the true t, -0.23).
 
 - Halving 1-drops (4): SE +0.17, NZ +0.17, US +0.03, DK -0.11.
 - Halving 2-drops (57): NZ + SE +0.60, SE + US +0.48, NZ + US +0.45, DK + SE +0.31, DK + NZ +0.30, NL + SE +0.29, ES + SE +0.28, NL + NZ +0.27, GB + SE +0.26, BE + SE +0.25 (and 47 more).
-  Markets in halving pairs (share of halving pairs; base rate 11%): NZ 28%, SE 28%, US 25%, DK 18%, NL 14%, ES 12%, GB 12%, BE 12%.
-- Halving 3-drops: 339 of 816; markets in them (share of halving triples; base rate 17%): NZ 34%, SE 34%, US 29%, DK 20%, NL 19%, ES 18%, BE 18%, GB 18%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 11%): NZ 28%, SE 28%, US 25%, DK 18%, NL 14%, ES 12%, GB 12%, BE 12%.
+- Halving 3-drops: 339 of 816; top 8 markets in them (share of halving triples; base rate 17%): NZ 34%, SE 34%, US 29%, DK 20%, NL 19%, ES 18%, BE 18%, GB 18%.
 
 Summary: **true t rests on <= 2 markets** (SE, NZ, US, DK, NZ + SE, SE + US, NZ + US, DK + SE, DK + NZ, NL + SE and 51 more) (**weak t**: |t_true| < 1).
 
@@ -268,8 +268,8 @@ Halving line: s x t <= 0.35 (s = sign of the true t, -0.70).
 
 - Halving 1-drops (1): JP -0.27.
 - Halving 2-drops (7): DE + JP +0.15, JP + NO -0.07, GB + JP -0.13, DE + NO -0.23, CH + JP -0.25, JP + SE -0.26, DE + GB -0.34.
-  Markets in halving pairs (share of halving pairs; base rate 29%): JP 71%, DE 43%, NO 29%, GB 29%, CH 14%, SE 14%.
-- Halving 3-drops: 14 of 35; markets in them (share of halving triples; base rate 43%): JP 71%, DE 57%, NO 50%, GB 43%, SE 43%, CH 36%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 29%): JP 71%, DE 43%, NO 29%, GB 29%, CH 14%, SE 14%.
+- Halving 3-drops: 14 of 35; top 8 markets in them (share of halving triples; base rate 43%): JP 71%, DE 57%, NO 50%, GB 43%, SE 43%, CH 36%.
 
 Summary: **true t rests on <= 2 markets** (JP, DE + JP, JP + NO, GB + JP, DE + NO, CH + JP, JP + SE, DE + GB) (**weak t**: |t_true| < 1).
 
@@ -291,8 +291,8 @@ Halving line: s x t <= 0.27 (s = sign of the true t, -0.54).
 
 - Halving 1-drops (1): GBR -0.23.
 - Halving 2-drops (16): ESP + GBR +0.03, GBR + USA -0.01, ESP + USA -0.08, CHE + GBR -0.10, GBR + SWE -0.11, GBR + ITA -0.13, ESP + SWE -0.15, ESP + ITA -0.18, CHE + ESP -0.19, FIN + GBR -0.19 (and 6 more).
-  Markets in halving pairs (share of halving pairs; base rate 12%): GBR 56%, ESP 44%, USA 19%, SWE 19%, CHE 12%, ITA 12%, NLD 12%, NOR 12%.
-- Halving 3-drops: 113 of 560; markets in them (share of halving triples; base rate 19%): GBR 54%, ESP 44%, USA 34%, SWE 27%, CHE 25%, ITA 24%, FIN 15%, NLD 15%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 12%): GBR 56%, ESP 44%, USA 19%, SWE 19%, CHE 12%, ITA 12%, NLD 12%, NOR 12%.
+- Halving 3-drops: 113 of 560; top 8 markets in them (share of halving triples; base rate 19%): GBR 54%, ESP 44%, USA 34%, SWE 27%, CHE 25%, ITA 24%, FIN 15%, NLD 15%.
 
 Summary: **true t rests on <= 2 markets** (GBR, ESP + GBR, GBR + USA, ESP + USA, CHE + GBR, GBR + SWE, GBR + ITA, ESP + SWE, ESP + ITA, CHE + ESP and 7 more) (**weak t**: |t_true| < 1).
 
@@ -314,8 +314,8 @@ Halving line: s x t <= 0.36 (s = sign of the true t, +0.73).
 
 - Halving 1-drops: none.
 - Halving 2-drops (2): ITA + USA +0.24, ESP + USA +0.29.
-  Markets in halving pairs (share of halving pairs; base rate 15%): USA 100%, ITA 50%, ESP 50%.
-- Halving 3-drops: 26 of 286; markets in them (share of halving triples; base rate 23%): USA 92%, ESP 42%, ITA 42%, DNK 27%, DEU 27%, AUS 15%, JPN 15%, FRA 15%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 15%): USA 100%, ITA 50%, ESP 50%.
+- Halving 3-drops: 26 of 286; top 8 markets in them (share of halving triples; base rate 23%): USA 92%, ESP 42%, ITA 42%, DNK 27%, DEU 27%, AUS 15%, JPN 15%, FRA 15%.
 
 Summary: **true t rests on <= 2 markets** (ITA + USA, ESP + USA) (**weak t**: |t_true| < 1).
 

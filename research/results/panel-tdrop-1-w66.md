@@ -18,8 +18,8 @@ Halving line: s x t <= 0.80 (s = sign of the true t, -1.59).
 
 - Halving 1-drops: none.
 - Halving 2-drops (3): CH + DE -0.55, DE + JP -0.75, DE + SE -0.77.
-  Markets in halving pairs (share of halving pairs; base rate 29%): DE 100%, CH 33%, JP 33%, SE 33%.
-- Halving 3-drops: 10 of 35; markets in them (share of halving triples; base rate 43%): DE 90%, CH 50%, JP 50%, SE 50%, GB 30%, NO 30%.
+  Top 8 markets in halving pairs (share of halving pairs; base rate 29%): DE 100%, CH 33%, JP 33%, SE 33%.
+- Halving 3-drops: 10 of 35; top 8 markets in them (share of halving triples; base rate 43%): DE 90%, CH 50%, JP 50%, SE 50%, GB 30%, NO 30%.
 
 Summary: **true t rests on <= 2 markets** (CH + DE, DE + JP, DE + SE).
 
