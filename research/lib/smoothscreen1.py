@@ -141,7 +141,7 @@ def variance_ratio(x: np.ndarray, q: int) -> tuple[float, float]:
         a, b = _pairs(d, j)
         delta = n * float(np.sum(a * a * b * b)) / (s2 * s2)
         theta += (2.0 * (q - j) / q) ** 2 * delta
-    z = (vr - 1.0) / np.sqrt(theta) if theta > 0 else float("nan")
+    z = np.sqrt(n) * (vr - 1.0) / np.sqrt(theta) if theta > 0 else float("nan")
     return vr, float(z)
 
 
@@ -159,7 +159,11 @@ def zeros(x: np.ndarray) -> tuple[float, int]:
 
 
 def tick(levels: np.ndarray) -> float:
-    """Smallest positive gap between distinct levels (the series' rounding unit, at most)."""
+    """Smallest positive gap between distinct levels (the series' rounding unit, at most).
+
+    For float series without a real tick this gap can be tiny; step_share then relies on its
+    REL_TOL * median-level floor for the equality tolerance.
+    """
     v = np.unique(levels[np.isfinite(levels)])
     if len(v) < 2:
         return 0.0

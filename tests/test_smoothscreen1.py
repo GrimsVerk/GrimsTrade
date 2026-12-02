@@ -139,3 +139,20 @@ def test_variance_ratio_of_working_average(m: ModuleType) -> None:
     # MA(1)-like with rho 0.25: VR(q) = 1 + 2 * 0.25 * (1 - 1/q)
     assert s.vr[2][0] == pytest.approx(1.25, abs=0.06)
     assert s.vr[6][0] == pytest.approx(1 + 0.5 * (5 / 6), abs=0.12)
+
+
+def test_variance_ratio_z_of_random_walk_is_standard(m: ModuleType) -> None:
+    # Robust z* is N(0, 1) under a random walk: one draw stays small, many draws have sd ~1.
+    r = np.diff(np.log(walk(601, 21)))
+    for q in (2, 6):
+        assert abs(m.variance_ratio(r, q)[1]) < 3.0
+    zs = [m.variance_ratio(np.diff(np.log(walk(601, 100 + i))), 2)[1] for i in range(200)]
+    assert 0.8 < float(np.std(zs)) < 1.2
+
+
+def test_variance_ratio_z_of_smoothed_series_is_large(m: ModuleType) -> None:
+    daily = walk(21 * 600, 22, sd=0.01)
+    r_avg = np.diff(np.log(m.period_average(daily, 21)))
+    assert m.variance_ratio(r_avg, 2)[1] > 3.0
+    r_ma = np.diff(m.centred_ma(np.log(walk(600, 23)), 7))
+    assert m.variance_ratio(r_ma, 6)[1] > 3.0
