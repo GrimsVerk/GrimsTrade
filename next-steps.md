@@ -291,11 +291,11 @@ W52, W67 unused).
 - #302 annual-size-1: pre-1939 JST world designs: W68's conservative under every rule; on W69's slow outcome NW t no evidence (|t| >= 2 in 28-50%), forward calendar alone oversized (7.1-11.0%), IAAFT sized; 1914 step breaks every rule there; cell R partly aligned (disclosed, upper reading); no verdict change; 16(l).
 - #304 wide-43: W71 `contraction-prevalence` fails (t +1.58, ranks 4/41 and 4/41; 1951-2016; W38's mechanism; R71 not run); 1984-2016 t +3.53 a shown cell, not a lead; 67 gates.
 - #303 zc-curve-1: keyless curves cached; W70 `inflation-uncertainty-curve` fails on the wrong side (DK t -2.49, ranks 41/41 and 40/41; #284 condition fails too), largely from mixing zero and par pricing (reviewer's post hoc check, all as par t -0.24); W24's mechanism; 68 gates.
+- #305 panel-snull-2: S null on the older panel gates: by the card five of six rules keep their size; W38 7.1% (upper bound) over the line, 4.6% post hoc with its full rule; |t| >= 2 in 18.8% (W38), 11.0% (W50, W63); not re-scored.
 
-Lanes in flight at the time of writing (summary-17 pass 2; open PRs): #305 panel-snull-2 (S
-null on the older panel gates; queue 14(g2); applying review fixes). All lanes listed as in
-flight by summary-16 (#284, #292, #293, #295, #296) are merged, as are #302 annual-size-1, #303
-zc-curve-1 (W70) and #304 wide-43 (W71).
+Lanes in flight at the time of writing (summary-17 pass 2, 23:50 UTC): none apart from summary-17
+itself. All lanes listed as in flight by summary-16 (#284, #292, #293, #295, #296) are merged,
+as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 panel-snull-2.
 
 ## Lane queue (each from `main`)
 
@@ -613,8 +613,8 @@ zc-curve-1 (W70) and #304 wide-43 (W71).
    not redo): W71 fails on 1951-2016 (t +1.58, rank 4 of 41; counted under W38's mechanism; R71 not
    run; shown cell 8 (not gating, about three recessions, not a lead): 1984-2016 t +3.53, 1951-1983
    -0.96); follow-ups in `research/wide-43.md`;
-   (f) in flight at summary-17 (pass 2): panel-snull-2 (#305, 14(g2)). Do not start it again.
-   Merged/done: zc-curve-1 (#303, (h); W70), wide-43 (#304, (e); W71), annual-size-1 (#302, see
+   (f) in flight at summary-17 (pass 2): none. Merged/done (do not start again): panel-snull-2
+   (#305, 14(g2)), zc-curve-1 (#303, (h); W70), wide-43 (#304, (e); W71), annual-size-1 (#302, see
    (l)), acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
    panel-dk-size-1 (#284, 14(g)), w66-capital-1 (#296, see (i)), chf-drop-1 (#299, see (j)),
    commod-flip-1 (#297, 11(f)), lomo-null-1 (#298, 14(i3)), wide-42 (#300, W69), w38-sweden-1
