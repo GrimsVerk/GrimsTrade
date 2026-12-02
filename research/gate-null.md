@@ -746,6 +746,7 @@ halves -0.07 / +0.24; regime line n/a (11 rows from 2009). Counted under W62's m
 second dose of synchronisation as a world premium, as W63 under W60) and one gate row: **126
 mechanisms, 29 tested by a strategy, none passed; 63 gates, four kill-only passes (W32, W36, W45,
 W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.**
+
 ## Count after W66 (wide-39, 2026-12-02; on `main` after W65, #286)
 
 W66 `inflation-uncertainty` across countries (Wright's 2011 dose on W63's panel: the ln residual
@@ -784,3 +785,23 @@ overlapping rotations of one history (effective number far smaller than the draw
 p-value, and change nothing about W63's FAIL; (2) a future rolling DFA/Hurst dose should average
 over box offsets (recommendation; a binding rule needs protocol.md/DECISIONS.md). Record
 `dfa-grid-1.md`.
+
+## Is lag-1 acf the right trigger for the surrogate family? (acf-rule-1, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `acf-rule-1.md` (card
+`cards/acf-rule-1.md`). Lag-1 acf misses a dose that is a slow series plus estimator jitter:
+on synthetic AR(0.99/0.95) + white-noise doses (mean rho1 0.38-0.67) it flags under 2% of draws,
+while a one-year implied root phi_12 = rho_12^(1/12) flags 98-99.7% (AR 0.5/0.7 doses: 9.6% /
+17.3%) and the ARMA ratio rho2/rho1 >= 0.9 flags 75-91% (0%). Of the six gates whose surrogate
+family stayed out (W40, W41, W18, W58, W62, W63), only **W63** is such a dose (rho1 0.694,
+rho2/rho1 0.910, phi_12 0.890); all six failed on sign or t, and the five with a shown family
+rank 20-39 of 41 in it (W18 has none), so none would change under "both". On W60's real bond
+rows the jittery doses kept the current rule's size (shifted only 4.3-5.7%, "both" 3.4-4.0%;
+line 7.3%), so the card's hypothesis fails and **no rule change is proposed**. Proposed only:
+dry runs print rho2/rho1 and phi_L (L one year, inside any detrending window) next to the 0.8
+test and flag "persistent beneath jitter"; a card may then choose "both" (as W50/W57/W59/W65
+did). On W63's own rotation design (clean offsets, 145 draws; a first run with leaky offsets,
+inherited from dfa-grid-1's first run, is superseded and disclosed in the record) "both" would
+have cut false passes from 9.0% to 5.5% at 2.8-4.8 points of power. Observation: W63's oversize
+is its panel DK t (past 2 in 9.0% of rotations, the same draws the shifted-only gate passes),
+which neither rule fixes.
