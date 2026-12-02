@@ -1,4 +1,4 @@
-# w54-lomo-1: W54's leaning shifted band rests on a few markets (HK, ES, IE) in the 2000s-2010s, not on one market or one decade
+# w54-lomo-1: W54's leaning shifted band is "spread" by the card's rule (its rank rule never fired); on the t rule alone, a few markets (HK, ES, IE) in d 2000-2024
 
 Lane `w54-lomo-1` (2026-12-02, UTC; DEEPER methods lane, **descriptive only**; next-steps Lane
 queue 14(c)). No strategy, no backtest, no gate, no new verdict, no count change, no adoption
@@ -16,34 +16,43 @@ k = 24..37 quarters (6-9 years earlier). The band survived the five literature e
 (panel-episodes-1, #262) and the outcome's own 5-10-year past returns as controls
 (panel-cycle-1, #277). Does one market or one decade carry it?
 
-## Answer in five lines
+## Answer in six lines
 
-1. **No single market carries it.** Dropping each of the 21 markets moves the band median
+1. **By the card's two-rule reading the verdict is "spread"**: no single market, no single
+   decade and no cumulative set of up to five markets meets both the t rule and the rank rule,
+   because the rank rule did not fire in any cell (point 5). The "a few markets" reading below
+   rests on the t rule alone, a relaxation chosen after the run, not the card's rule.
+2. **No single market carries it.** Dropping each of the 21 markets moves the band median
    (base -3.07) by 0.00 in the median case; the largest moves toward the full family's centre
    (-1.21) are Hong Kong +0.68, Spain +0.38, Ireland +0.27, against +0.93 needed for half-way.
    Finland's drop deepens it most (-0.43).
-2. **No single decade carries it either, but the band sits in d 2000-2024.** Dropping the d
+3. **No single decade carries it either, but the band sits in d 2000-2024.** Dropping the d
    2000-2009 or the 2010-2024 rows meets the card's t rule (band median -1.92 / -2.06, half-way
    line -2.14); dropping 1990-1999 deepens it (-4.00); 1978-1989 barely moves it (-2.90). The
-   exact split of the band's slopes gives d 2000-2009 45% and 2010-2024 44%.
-3. **Three markets together remove it.** Hong Kong + Spain cross half-way (-1.89); adding
+   exact split of the band's slopes gives d 2000-2009 45% and 2010-2024 44%. By the card's
+   labels, d 2000-2009 and d 2010-2024 each partly carry it (t rule only).
+4. **On the t rule alone, three markets together remove it.** Hong Kong + Spain cross half-way (-1.89); adding
    Ireland leaves a band median of -1.39, no band shift at t <= -2, and a full shifted median of
    -0.16 (the whole lean gone). Post hoc, among all 210 pairs and 1,330 triples of markets only
    1.0% / 3.5% cross half-way, and these two sets are the most extreme of their size (they were
    picked as the top single movers, so that is partly by construction). The split of the band's
    slopes: HK 29%, ES 18%, IE 17%, JP 16%, AU 8%, all others <= 6%.
-4. **By the card's literal rule the answer is "spread", because its rank rule cannot fire.**
-   The card asked for both a t rule and a rank rule (band mean rank among the cell's own 40
-   shifted t moving half-way from 7.5 to 20.5). t_k is a smooth wave in k, so the band stays the
-   14 lowest shifts in every cell, even when it shrinks to -1.05 (five markets dropped): the rank
-   rule was met in 0 of the card's cells and in 0.1% of all 1,330 triple drops. It measures
-   where the trough sits, not how deep it is; it was a bad design for this question. Read on the
-   t rule, the answer is **"a few markets (HK, ES, IE), in the 2000s-2010s"**.
-5. **Where in those markets (post hoc, market x decade split):** Ireland 2010s 17%, Hong Kong
+5. **The card's rank rule did not fire** (0 of the card's cells, 0.1% of all 1,330 triple
+   drops): the band stays at or near the 14 lowest shifts (mean rank 7.5-9.3 in every cell; 9.3
+   with FI dropped, 8.3 without the d 1990s, 7.9 without the d 2000s), even when the band median
+   shrinks to -1.05 (five markets dropped). The card asked for both a t rule and that rank rule
+   (band mean rank among the cell's own 40 shifted t moving half-way from 7.5 to 20.5). t_k is
+   a smooth wave in k, so the rank tracks where the trough sits more than how deep it is; it was
+   a poor design for this question. On the t rule alone (not the card's two-rule reading), the
+   answer is **"a few markets (HK, ES, IE), in d 2000-2024"**.
+6. **Where in those markets (post hoc, market x decade split):** Ireland 2010s 17%, Hong Kong
    2010s 15%, Hong Kong 2000s 13%, Finland 2000s 13%, Japan 1990s 11%, Spain 2010s 10%;
-   Finland 1990s -11% (against). Hong Kong, Ireland and Spain carry it through rows *outside*
-   panel-episodes-1's windows (Asian 1997-98, euro periphery 2008-12), which is why the
-   episode drops left the band standing.
+   Finland 1990s -11% (against). Splitting the band's slope by whether a row falls in any of
+   panel-episodes-1's five windows (computed in the lead's review with its scratch script and
+   recomputed in this lane, not in the committed code): Hong Kong +28.6% outside, none inside;
+   Ireland +17.1% outside, +0.1% inside; Spain +13.8% outside, +4.5% inside; all markets 15.7%
+   inside, mostly Japan (+12.3%). That is consistent with the episode drops leaving the band
+   standing: its three main markets carry it through rows outside those windows.
 
 Nothing here changes a verdict: W54 stays failed, W53 stays killed by R53. gate-null-5 (lean
 ordinary, size kept), panel-episodes-1 (Japan 1990-98 carries a third to a half of the
@@ -79,7 +88,8 @@ panel-episodes-1 found for the euro periphery, and without the 2010-2024 rows th
 
 ## Reading
 
-- The band is not a single country's story and not one decade's. It is about three markets with
+- The band is not a single country's story and not one decade's. On the t rule alone (not the
+  card's two-rule reading, which says "spread"), it is about three markets with
   large, swinging corporate-credit-to-GDP ratios (two financial centres, Hong Kong and Ireland,
   and Spain) whose relative returns in the 2000s and 2010s were weak 6-9 years after their
   dose was high relative to the cross-section. Whether that is a credit-cycle lag or an
@@ -90,7 +100,7 @@ panel-episodes-1 found for the euro periphery, and without the 2010-2024 rows th
   windows for W54). It is still a placebo: rho_k over the band is -0.15 to +0.06, so the band
   says nothing about the true dose's fit.
 - Method note for future panel lanes (suggestion, not adopted): a rank of a band among its own
-  shifted family cannot see the family shrink; a t-scale-free reading needs an outside reference
+  shifted family barely sees the family shrink; a t-scale-free reading needs an outside reference
   (the surrogate family, or the share of random k-market drops, as in the post hoc table).
 
 ## Guess against result
@@ -103,10 +113,14 @@ IE with ES**, no single carrier); one decade carries it (35%; **not by the card'
 
 ## Limits
 
+- The post hoc ran twice: the second run (ea3fc01) only relabelled one column of the benchmark
+  table (the percentile column's header and unit); the numbers are the same.
+
 - One outcome panel and one dose; the band was chosen after corp-credit-1's run (that is the
   question, not a test).
-- The rank rule was badly designed (above); the "a few markets" reading rests on the t rule and
-  on the post hoc k-market benchmark, and the DK t can be oversized on this panel
+- The rank rule was a poor design (above); the card's verdict is "spread". The "a few markets"
+  reading is a relaxation chosen after the run: it rests on the t rule alone and on the post hoc
+  k-market benchmark, and the DK t can be oversized on this panel
   (panel-cycle-1): the medians and drops are read as relative moves, not as significance.
 - The cumulative order picks the largest single movers, so the cumulative cell moves the band
   more than a random set by construction; the post hoc benchmark shows how much more.

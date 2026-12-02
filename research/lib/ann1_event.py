@@ -31,10 +31,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import macro  # noqa: E402
+from snaps import YAHOO_1D_PIN  # noqa: E402
 
 LAST = date(2025, 11, 9)  # end of train; nothing later is read
 NY = ZoneInfo("America/New_York")
-SNAP = "2026-11-12"
 CUT = time(13, 55)
 
 # Windows by day 0 (inclusive). "after" is the gate window of research/ann-1.md.
@@ -136,7 +136,7 @@ def fomc_days() -> list[date]:
 
 
 def load_yahoo(sym: str) -> Series:
-    path = macro.cache_root() / "yahoo-1d" / SNAP / f"{sym}.json"
+    path = macro.cache_root() / YAHOO_1D_PIN / f"{sym}.json"
     r = json.loads(path.read_text())["chart"]["result"][0]
     q = r["indicators"]["quote"][0]
     adj = r["indicators"]["adjclose"][0]["adjclose"]
