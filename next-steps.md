@@ -343,6 +343,16 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    drawdown depth (a full-slot override at random dates costs 0.031 against a share-matched
    twin, at depth-matched dates of the same override size +0.005); needs new data for any rule;
    (e) asset-return sigma (the brief's reading), low prior.
+   (f) DONE by commod-flip-1 (#297, descriptive, do not redo): why #276's phase gap flips on
+   COM8 and CCY4 (CAD, AUD, NZD, NOK). No carded mechanism explains it: the flip is in the mean
+   (vol part ~0), in the first 6 months after a re-entry (COM8 -0.16, CCY4 -0.20 vs REST21
+   +0.24, t -3.0/-5.3), and survives within frequency (post hoc); V-shaped rebounds and jump /
+   supply-shock re-entries go the other way (big run-ups +0.38, t 3.0; jumps +1.13, t 3.3 pay
+   more), FX carry is a quarter of CCY4's gap. B: COM8's loss relative to the other series is
+   the re-entry-specific part (Q_RND -0.073 vs REST21, t -2.0; the random-date override costs
+   the same everywhere); CCY4's gain is extra share (+0.025, t 3.2) plus a cheaper override,
+   not re-entry timing. Roll yield untested (spot data). Open: commodity mean reversion after a
+   trend turn on futures data (spot vs roll), carded on new data.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.

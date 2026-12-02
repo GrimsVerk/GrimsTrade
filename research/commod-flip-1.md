@@ -188,6 +188,7 @@ post hoc within-frequency check. Roll yield was not tested (no futures data).
   commodity futures excess returns (or the AQR long-run commodity series), split the phase gap
   into spot and roll yield, and test whether the asset's return over the 6-18 months after its
   12-month return turns positive is lower for supply-driven assets than for bonds.
-- WIDER: does the phase gap's sign by asset class carry over to equity sectors? Energy and
-  materials stock indices against the rest, on French industry portfolios (in the cache), as a
-  carded out-of-sample check of "commodity-linked re-entries are weaker".
+- WIDER: does the phase gap's sign by asset class carry over to equity sectors? The energy
+  portfolio against the other nine in the Ken French 10-industry daily file (in the cache), as
+  a carded check of "commodity-linked re-entries are weaker" (one commodity-linked series only,
+  so a weak test; more sectors would need a download).
