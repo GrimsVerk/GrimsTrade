@@ -216,13 +216,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    skip it unless the owner provides a generic project contact.
-5. Engineering (from #250, #252): (a) `invest1._latest()` picks the last-sorted `yahoo-1d`
-   cache folder (now another lane's, without ^GSPC): restrict it to dated folders and sweep
-   the other `_latest()` loaders; (b) `eu2.fixed_fees` wraps `gym._execute` with the old
-   argument list (broken on main too): fix or retire it, then rerun eu-2; (c) a CI warning when
-   a PR touches `src/grimstrade/strategies/*` (the daily fingerprint hashes whole files);
-   (d) tests for `harness.live_strategies_see` restoring on an exception and for the gym's
-   `universe=` argument; (e) the IRX `data.load` calls could pass the research universe.
+5. Engineering (from #250, #252): (a), (b), (d), (e) done in eng-latest-1 (#264): dated-only
+   cache snapshots (`research/lib/snaps.py`), `eu2.fixed_fees` fits the 9-parameter
+   `gym._execute` again (it broke when G2 `unpaid` merged on 2026-11-19, after the eu runs), tests, IRX loads pass the research universe. Still open: (b') rerun
+   eu-2..eu-8c's fee runs with the fixed wrapper (needs `eu1_data.py build`; the run files under
+   research/data/runs/ are not on every machine, and a missing file means a NEW tries row, so
+   re-score only where the files exist); (c) a CI warning when a PR touches
+   `src/grimstrade/strategies/*` (the daily fingerprint hashes whole files).
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
