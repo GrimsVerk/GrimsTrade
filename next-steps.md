@@ -164,6 +164,12 @@ FRED not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #235
   shifted calendars. "Both" beat surrogates alone by a margin within noise, and the 0.8 threshold
   rests on one borderline cell (about 0.3 SE).
 
+## In flight
+
+- patent-gate-1 (2026-12-02, branch `patent-gate-1`): card and gate W50 `patent-surge` (queue
+  item 7(a)) on FRED release 486 with the lead's fixed-lag convention (count of year t usable
+  from 1 July t+1; `docs/DECISIONS.md`), plus a revision check against archived USPTO tables.
+
 ## Lane queue (each from `main`)
 
 1. ~~Open at the first handoff: #214, #213, wide-24, survey-9, summary-9~~: all merged (#213-#217).
