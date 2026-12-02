@@ -4651,3 +4651,45 @@ Never edit or delete a row.
 | 2026-12-02 11:58 | vehicle-miles | wide-31 candidate, scored before any price, no number computed: S5, filtered: duplicate activity trace (W36 class; wide-28 P4 road-deaths scored the channel 0) | note | train | - | - | - | - | - | - |
 | 2026-12-02 11:58 | energy-burden | wide-31 candidate, scored before any price, no number computed: S6, scored 3: no single signed channel (squeeze premium b > 0 vs slow reaction to oil shocks b < 0); oil rule dead | note | train | - | - | - | - | - | - |
 | 2026-12-02 11:58 | quits-confidence | wide-31 candidate, scored before any price, no number computed: S7, filtered: power 0 (JOLTS from 2000-12, no earlier years for a replication); W36 class | note | train | - | - | - | - | - | - |
+| 2026-12-02 12:50 | conformal-1 | aci-main@six-S | variant | train | 1997-02-01 | 2025-10-31 | 1.06 | +4369.6% | 19.8% | 0.27 |
+| 2026-12-02 12:50 | conformal-1 | aci-g02@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.03 | +3932.4% | 17.8% | 0.40 |
+| 2026-12-02 12:50 | conformal-1 | aci-a05@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.06 | +1783.0% | 13.1% | 0.46 |
+| 2026-12-02 12:50 | conformal-1 | aci-main-lag2@six-S | robustness | train | 1997-02-01 | 2025-10-31 | 1.06 | +4392.1% | 20.0% | 0.27 |
+| 2026-12-02 12:50 | conformal-1 | aci-static@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +3638.5% | 16.5% | 0.28 |
+| 2026-12-02 12:50 | conformal-1 | own_vol_70@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.01 | +2138.4% | 15.4% | 0.26 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +4252.5% | 17.2% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +5025.0% | 27.9% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-g02@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +4265.4% | 17.2% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-g02@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +5035.8% | 27.9% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-a05@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.05 | +1630.3% | 10.7% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +2275.2% | 20.3% | 0.16 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 1.06 | +4294.4% | 17.4% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@six-S | baseline | train | 1997-02-01 | 2025-10-31 | 0.92 | +5045.1% | 27.9% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | aci-main@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +51776.5% | 30.7% | 0.41 |
+| 2026-12-02 12:50 | conformal-1 | aci-g02@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.75 | +43263.5% | 27.3% | 0.75 |
+| 2026-12-02 12:50 | conformal-1 | aci-a05@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.81 | +20600.8% | 19.6% | 0.47 |
+| 2026-12-02 12:50 | conformal-1 | aci-main-lag2@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +52669.7% | 30.8% | 0.41 |
+| 2026-12-02 12:50 | conformal-1 | aci-static@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.75 | +57995.8% | 34.5% | 0.28 |
+| 2026-12-02 12:50 | conformal-1 | own_vol_70@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.78 | +48123.0% | 34.8% | 0.24 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +46893.0% | 27.9% | 0.31 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +41754.1% | 32.9% | 0.07 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-g02@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +43212.6% | 26.7% | 0.33 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-g02@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +37840.0% | 32.1% | 0.07 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-a05@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.81 | +19692.1% | 18.9% | 0.40 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +16565.9% | 25.1% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.77 | +48143.4% | 27.8% | 0.31 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@us-US-A | robustness | train | 1930-07-01 | 1993-12-31 | 0.67 | +41855.4% | 32.9% | 0.07 |
+| 2026-12-02 12:50 | conformal-1 | aci-main@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +1130.2% | 20.7% | 0.44 |
+| 2026-12-02 12:50 | conformal-1 | aci-g02@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.56 | +891.1% | 21.2% | 0.75 |
+| 2026-12-02 12:50 | conformal-1 | aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +668.8% | 13.1% | 0.41 |
+| 2026-12-02 12:50 | conformal-1 | aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.61 | +1130.2% | 20.7% | 0.44 |
+| 2026-12-02 12:50 | conformal-1 | aci-static@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1222.9% | 19.4% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | own_vol_70@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.62 | +885.8% | 19.3% | 0.26 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1228.5% | 19.4% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1316.1% | 21.9% | 0.11 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-g02@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1146.1% | 18.3% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-g02@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1222.7% | 21.1% | 0.12 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +703.8% | 13.0% | 0.40 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-a05@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +780.1% | 16.2% | 0.15 |
+| 2026-12-02 12:50 | conformal-1 | ownvol-w@aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.63 | +1228.5% | 19.4% | 0.39 |
+| 2026-12-02 12:50 | conformal-1 | fixed@aci-main-lag2@us-US-B | robustness | train | 1994-01-01 | 2025-10-31 | 0.60 | +1316.4% | 21.9% | 0.11 |
