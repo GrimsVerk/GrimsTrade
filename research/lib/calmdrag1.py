@@ -224,8 +224,9 @@ def repair(pos: np.ndarray, hold: np.ndarray, rule0: np.ndarray, cost: float) ->
 def irx() -> dict[date, float]:
     import insure3 as i3
     from macro import cache_root
+    from snaps import YAHOO_1D_PIN
 
-    p = cache_root() / "yahoo-1d" / "2026-11-12" / "^IRX.json"
+    p = cache_root() / YAHOO_1D_PIN / "^IRX.json"
     return i3.parse_yahoo(json.loads(p.read_text()))  # type: ignore[no-any-return]
 
 

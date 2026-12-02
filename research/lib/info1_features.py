@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import macro
+from snaps import YAHOO_1D_PIN
 
 if TYPE_CHECKING:  # rl_env pulls in the source registry; keep it out of test imports
     from rl_env import Table
@@ -212,7 +213,7 @@ def cboe_pc(name: str) -> Obs:
 
 
 def yahoo_close(sym: str) -> Obs:
-    raw = json.loads((root() / "yahoo-1d" / "2026-11-12" / f"{sym}.json").read_text())
+    raw = json.loads((root() / YAHOO_1D_PIN / f"{sym}.json").read_text())
     r = raw["chart"]["result"][0]
     off = int(r["meta"].get("gmtoffset", 0))
     closes = r["indicators"]["quote"][0]["close"]
