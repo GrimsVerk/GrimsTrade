@@ -402,12 +402,24 @@ w66-capital-1 (W66's capital part by episode and source).
    rule-X grid books 0.01 apart); new from #279: (d3) where own-vol's share timing pays, by
    drawdown depth (a full-slot override at random dates costs 0.031 against a share-matched
    twin, at depth-matched dates of the same override size +0.005); needs new data for any rule;
-   (e) asset-return sigma (the brief's reading), low prior; (f) WIDER, from #276 and #279: why
-   the re-entry phase gap is negative on commodities (-0.26) and the commodity currencies (CAD,
-   AUD, NZD, NOK: -0.26, where the lean book still gains most, +0.062, partly "less own-vol");
-   the lean book loses on COM8 (-0.075, z -3.05; every lean loses there, the re-entry lean
-   most): a carded split by the size of the fall
-   before the exit, or by the asset's skew, on pooled-2's 29 series plus N5.
+   (e) asset-return sigma (the brief's reading), low prior; (f) (main listed it WIDER; run as
+   DEEPER on #276's 38 series) DONE by commod-flip-1 (#297, descriptive, do not redo): why
+   #276's phase gap flips on COM8 and CCY4 (CAD, AUD, NZD, NOK). No carded mechanism explains
+   it: the flip is in the mean (vol part ~0); it sits in the first 6 months after a re-entry
+   (that bin is A's phase, so ~A restated; it holds within frequency, post hoc: COM8 vs 14
+   monthly REST t -2.93, CCY4 vs 4 daily FX t -2.57); V-shaped rebounds and jump /
+   supply-shock re-entries go the other way (big run-ups from the trough +0.38, t 3.0; jumps
+   +1.13, t 3.3 pay more); FX carry is a quarter of CCY4's gap. B: COM8's loss relative to
+   REST21 sits in the re-entry-specific part (Q_RND -0.073, t -2.0), while the random-date
+   override costs about the same on COM8 as on REST21 (-0.048 vs -0.038, t -0.37); without
+   PPI-natgas (post hoc) the Q_RND gap is -0.047 (t -1.67), ~60% of the d66 gap; CCY4's gain
+   is extra share (+0.025, t 3.2) plus a cheaper override (+0.009 vs -0.038, t +2.60), not
+   re-entry timing. All t: series as units, shared calendars (60-63% of COM8 / CCY4
+   re-entries fall within 45 days of another member's). Roll yield untested (spot data).
+   Still open from main's (f): (f1) the split by the size of the fall before the exit and
+   (f2) the split by the asset's skew were NOT tested (T3 split by run-up from the trough,
+   not by the prior fall); (f3) commodity mean reversion after a trend turn on futures data
+   (spot vs roll), carded on new data.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
@@ -549,8 +561,8 @@ w66-capital-1 (W66's capital part by episode and source).
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
    (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-41 (#295, (d)), w66-capital-1 (#296, W66's capital part by episode), and
-   #284 panel-dk-size-1 (review fixes applied, lead decision recorded). Do not start these again. Merged: wide-39 (W66, #291),
+   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (review fixes applied, lead
+   decision recorded). Do not start these again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
    wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
    13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
@@ -559,3 +571,20 @@ w66-capital-1 (W66's capital part by episode and source).
    (h) WIDER, from wide-40 (#294): a keyless zero-coupon curve per country (central-bank
    published) for an affine term-premium estimate or a 2y-10y duration-neutral trade, the
    tradable outcome Wright's level claim needs.
+   (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
+   3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
+   of return and by country, with episode and leave-2021/2022/2023-out refits. Card's rule
+   (literal): D not one episode (42% < half); A not one episode (158% but without 2021-2023 b_K
+   turns to +1.10, a sign flip the rule did not foresee); family not common. Post hoc: W63's
+   small negative is all 2021-2023; in 2021-2023 the rate part is negative and the spread part
+   offsets it for W66, W63 and the US analogue. Partly, not mostly; no premium on either side.
+   Numbers (D): b_K -6.04 = Kr -3.25 (t -0.68) + Ks -2.79 (t -0.71); 2021-2023 returns -2.51
+   (2023 alone 37%), 2020-2025 64%, 1991-2007 32%; row-episode refits +3.20 / +4.05 / -6.13.
+   Switzerland, a low-dose country in 2020-2025 whose 3-month rate rose less and whose bonds
+   gained relatively, carries 43% of b_K (2023: CH -2.11 of -2.23); DE, SE and GB are the
+   high-dose side whose short rates rose more;
+   (j) DEEPER, from w66-capital-1: leave-Switzerland-out for W63/W66 and their nulls (a lane
+   chf-drop-1 is running it; do not start again);
+   (k) WIDER, from w66-capital-1: a within- vs between-episode decomposition of past slow panel
+   gates (W53-W56, W63, W66) under full-sample dummies (W66's refits slope positive inside both
+   pre-2020 episodes while the pooled slope is negative).
