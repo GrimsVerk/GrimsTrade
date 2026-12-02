@@ -265,16 +265,15 @@ reversible by the owner; entries in `docs/DECISIONS.md`):
 "Open decisions" above: items 1 and 2 are done (decisions 1 and 2 here); item 3 (Yale ICF) is
 still the owner's; item 4 (the daily run) was handled by the Chief of Staff.
 
-Pending lead call: panel-dk-size-1 (#284, open, under review) proposes, nothing adopted:
-(1) show the true t's percentile in a shared-phase surrogate (S) null beside the DK t,
-descriptive; (2) a null-calibrated t threshold (the S null's 95% |t| instead of 2) as an extra
-kill condition for new panel gates; (3) shared-phase surrogates in place of the per-market IAAFT
-family. The lead intends to adopt (1) and (2) after #284's review (then write them into
-`docs/DECISIONS.md` and `research/protocol.md`); (3) stays open. #284 updates queue 14(g) itself,
-with follow-ups (g1) nested-surrogate size and power and (g2) the same null on W38, W39, W41, W50,
-W63.
+Lead call on panel-dk-size-1 (#284), decided 2026-12-02 after its review: (1) the true t's
+percentile in a shared-phase surrogate (S) null beside the DK t (descriptive) and (2) the S
+null's 95% |t| as an extra kill condition are **adopted** for panel gates whose cards are
+committed after #284 merges (`docs/DECISIONS.md`, `research/protocol.md` last section,
+`research/gate-null.md`); (3) shared-phase surrogates in place of the per-market IAAFT family
+stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (g2) the same null
+on W38, W39, W41, W50, W63.
 
-Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (in review),
+Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (review fixes applied, lead decision recorded),
 #292 acf-rule-1 (in review; is lag-1 acf the right trigger for the second placebo family), #293
 panel-tdrop-1 (k-market drops of past panel gates' true t; queue
 14(i2)), #295 wide-41 (W68 credit-boom breadth as a world crash dose; queue 16(d)), #296
@@ -464,11 +463,20 @@ w66-capital-1 (W66's capital part by episode and source).
    (f) for future "without 2008-2010" cells: show the pseudo-episode benchmark
    (`panelnull.pseudo_episodes`) beside them (adopted 2026-12-02 as a descriptive rule
    for new gates: `research/protocol.md`, last section).
-   (g) open method question (panel-cycle-1, #277): on the 21-market panel with market dummies a
-   DK t on a slow regressor can be oversized (two slow past-return blocks: 27-43% rejections at
-   p < 0.05 under a no-dependence null, coefficient bias about half the real slopes). The gates'
-   guard is the rank of the true t against the shifted and surrogate nulls; how far a slow dose's
-   own t is oversized is unmeasured (a gate-null follow-up).
+   (g) ANSWERED by panel-dk-size-1 (#284): under shared-phase surrogates of each gate's own dose
+   (timing changed for all markets together, real lagged cross-market correlations kept) the DK t
+   is past |2| in 33/19/17/35/6/23% of draws (W53/W54/W55/W56/W57/W59) and the full "both" rule
+   passes falsely 10.9% (W53) and 10.3% (W56) on the predicted side (line 5.9%; W59 6.0% at the
+   line); calendar-year permutation or independent timing per market keep it at 1.2-4.4%; no
+   feedback bias of note (<= 0.18 t; the card's bias rule fired by its first clause, traced to a
+   real-start conditioning). No verdict changes (W53 at the 8.3rd percentile of its null).
+   **Adopted by the lead 2026-12-02, #284** (`docs/DECISIONS.md`; kill-only; cards committed
+   after #284 merges): the card shows the true t's percentile in an S null of its own dose
+   (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and the true |t| must also exceed
+   that null's 95% |t| quantile on the predicted side. Open: (g1) DEEPER: size and power of
+   "shifted + shared-phase-surrogate rank" (nested surrogates; #284's untested proposal 2) and the
+   power cost of the adopted threshold at R^2 1%; (g2) WIDER: the same null on the other panel
+   gates (W38, W39, W41, W50, W63).
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
@@ -553,8 +561,8 @@ w66-capital-1 (W66's capital part by episode and source).
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
    (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (in review). Do not start these
-   again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
+   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (review fixes applied, lead
+   decision recorded). Do not start these again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
    wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
    13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
