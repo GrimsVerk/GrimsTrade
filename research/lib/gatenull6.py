@@ -1,0 +1,477 @@
+"""Lane gate-null-6 (card research/cards/gate-null-6.md, pushed before any number).
+
+Part A: how often does a crisis-dominated weekly dose (a few large spikes, lag-1 acf 0.5-0.8)
+give a W58-like lean in the earlier-dose ("shifted") null under no true effect, and how often
+does the current rank rule falsely pass such a dose? Synthetic doses against W58's real TLT
+outcome rows (the outcome keeps its own regimes and crises at their dates).
+
+Part B: a cheap regime-shift diagnostic (the dose's and the outcome's post-2008 mean shifts;
+flag a gate whose predicted sign agrees with the favoured sign), run over the single-series
+gates as a descriptive table.
+
+    uv run python -I research/lib/gatenull6.py calib   # dose-only calibration (no outcome)
+    uv run python -I research/lib/gatenull6.py real    # reproduce W58 with the fast statistic
+    uv run python -I research/lib/gatenull6.py sim     # Part A
+    uv run python -I research/lib/gatenull6.py flags   # Part B
+
+Output: research/results/gate-null-6-*.md. Needs GRIMSTRADE_DATA (the local cache) and the
+research price cache for everything but the pure functions (tested in tests/test_gatenull6.py).
+"""
+
+from __future__ import annotations
+
+import math
+import sys
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from gatenull4 import nw_t_cols, rank_pred  # noqa: E402
+
+RESULTS = HERE.parent / "results"
+SHIFTS = tuple(range(27, 106, 2))  # W58's 40 earlier-dose calendars, weeks
+N_SURR = 40
+WINDOW = 52
+TAU = 8.0
+CUT = date(2009, 1, 1)
+LEAN_N = 5  # W58: five of 40 shifted t at or below -2
+LEAN_MED = 0.30  # W58's shifted median -0.30
+PIN = date(2008, 9, 24)  # cell P: episode 1 starts here
+
+
+# ------------------------------------------------------------------ Part B: the diagnostic
+
+
+@dataclass
+class RegimeFlag:
+    n_pre: int
+    n_post: int
+    delta_x: float
+    delta_y: float
+    r_break: float
+    favoured: int  # sign of b the two regime means alone favour (0 if undefined)
+    flag: bool | None  # None: n/a (fewer than min_side rows on a side)
+
+
+def regime_flag(
+    dates: Sequence[date],
+    dose: Sequence[float],
+    y: Sequence[float],
+    sign: int,
+    cut: date = CUT,
+    min_side: int = 24,
+    dx_min: float = 0.25,
+    dy_min: float = 0.10,
+) -> RegimeFlag:
+    """The card's diagnostic. Delta = (mean on rows >= cut minus mean before) / SD on the rows,
+    for the dose (Delta_x) and the outcome (Delta_y); r_break = p (1 - p) Delta_x Delta_y with p
+    the share of rows >= cut; favoured sign = sign(Delta_x Delta_y). FLAG when the favoured
+    sign equals the predicted `sign`, |Delta_x| >= dx_min and |Delta_y| >= dy_min."""
+    x = np.asarray(dose, dtype=float)
+    yy = np.asarray(y, dtype=float)
+    ok = ~(np.isnan(x) | np.isnan(yy))
+    post = np.array([d >= cut for d in dates])[ok]
+    x, yy = x[ok], yy[ok]
+    n_post = int(post.sum())
+    n_pre = int(len(post) - n_post)
+    if n_pre < min_side or n_post < min_side:
+        return RegimeFlag(n_pre, n_post, math.nan, math.nan, math.nan, 0, None)
+    dx = float((x[post].mean() - x[~post].mean()) / x.std(ddof=1))
+    dy = float((yy[post].mean() - yy[~post].mean()) / yy.std(ddof=1))
+    p = n_post / len(post)
+    fav = int(np.sign(dx * dy))
+    flag = fav == sign and abs(dx) >= dx_min and abs(dy) >= dy_min
+    return RegimeFlag(n_pre, n_post, dx, dy, p * (1 - p) * dx * dy, fav, flag)
+
+
+def dry_run_line(gid: str, rf: RegimeFlag, sign: int) -> str:
+    """One line for a gate's dry run (proposed for every future single-series gate)."""
+    if rf.flag is None:
+        return (
+            f"{gid} regime check: n/a ({rf.n_pre} rows before {CUT}, {rf.n_post} from it; "
+            "needs 24 a side)."
+        )
+    sg = {1: "b > 0", -1: "b < 0", 0: "none"}
+    return (
+        f"{gid} regime check: dose post-2008 shift {rf.delta_x:+.2f} SD, outcome "
+        f"{rf.delta_y:+.2f} SD, r_break {rf.r_break:+.3f}; favours {sg[rf.favoured]}, "
+        f"predicted {sg[sign]}: {'FLAG (easy side)' if rf.flag else 'no flag'}."
+    )
+
+
+# ------------------------------------------------------------------ Part A: doses
+
+
+def week_index(dates: Sequence[date], first: date) -> np.ndarray:
+    """Whole weeks from `first` (dates must sit on its 7-day grid)."""
+    out = np.array([(d - first).days for d in dates])
+    if (out % 7).any():
+        raise ValueError("dates off the weekly grid")
+    return out // 7
+
+
+def trailing_demean(lv: np.ndarray, window: int = WINDOW) -> np.ndarray:
+    """x_t = L_t - mean(L_{t-window} .. L_{t-1}) along axis 0 (NaN for t < window)."""
+    c = np.cumsum(np.concatenate([np.zeros((1,) + lv.shape[1:]), lv], axis=0), axis=0)
+    out = np.full(lv.shape, np.nan)
+    out[window:] = lv[window:] - (c[window:-1] - c[: -window - 1]) / window
+    return out
+
+
+def ar1(rng: np.random.Generator, n: int, s: int, phi: float) -> np.ndarray:
+    """(n, s) stationary Gaussian AR(1) paths, unit marginal SD."""
+    out = np.empty((n, s))
+    out[0] = rng.standard_normal(s)
+    eps = rng.standard_normal((n, s)) * math.sqrt(1 - phi * phi)
+    for i in range(1, n):
+        out[i] = phi * out[i - 1] + eps[i]
+    return out
+
+
+def episodes(starts: np.ndarray, n: int, amp: float, tau: float = TAU) -> np.ndarray:
+    """(n, s) sum of amp * exp(-(t - t_j) / tau) for t >= t_j; starts (M, s) integer weeks."""
+    t = np.arange(n)[:, None, None]
+    lag = t - starts[None, :, :]
+    out: np.ndarray = (amp * np.where(lag >= 0, np.exp(-np.maximum(lag, 0) / tau), 0.0)).sum(axis=1)
+    return out
+
+
+@dataclass
+class DoseSpec:
+    m: int  # episodes
+    phi: float  # background AR(1)
+    amp: float  # episode size in background SDs
+    pin: int | None = None  # path week where episode 1 starts (cell P)
+
+
+def spike_doses(
+    rng: np.random.Generator, spec: DoseSpec, n_path: int, read: np.ndarray, s: int
+) -> np.ndarray:
+    """(len(read), s) synthetic doses: L = AR(1) + episodes, x = L - trailing 52-week mean,
+    read off at path weeks `read` (all >= WINDOW)."""
+    lv = ar1(rng, n_path, s, spec.phi)
+    if spec.m > 0:
+        st = rng.integers(0, n_path, (spec.m, s))
+        if spec.pin is not None:
+            st[0] = spec.pin
+        lv += episodes(st, n_path, spec.amp)
+    out: np.ndarray = trailing_demean(lv)[read]
+    return out
+
+
+def acf1_cols(x: np.ndarray) -> np.ndarray:
+    """Lag-1 acf of each column (as gatenull2.acf1)."""
+    xc = x - x.mean(axis=0)
+    out: np.ndarray = (xc[1:] * xc[:-1]).sum(axis=0) / (xc * xc).sum(axis=0)
+    return out
+
+
+def top_share(x: np.ndarray, q: float = 0.05) -> np.ndarray:
+    """Share of each column's variance (about its mean) carried by its top q of weeks."""
+    z2 = (x - x.mean(axis=0)) ** 2
+    k = max(1, int(len(x) * q))
+    top = -np.sort(-z2, axis=0)[:k]
+    out: np.ndarray = top.sum(axis=0) / z2.sum(axis=0)
+    return out
+
+
+def iaaft_batch(
+    rng: np.random.Generator, x: np.ndarray, m: int, iters: int = 100
+) -> tuple[np.ndarray, int]:
+    """IAAFT surrogates (Schreiber and Schmitz 1996) of each column of x (n, s): returns
+    (n, s, m) and the rounds used. Same algorithm as gatenull2.iaaft_surrogates, batched;
+    stops when no rank order changes in any series or after `iters` rounds."""
+    n, s = x.shape
+    amp = np.abs(np.fft.rfft(x, axis=0)).T  # (s, nf)
+    srt = np.sort(x, axis=0).T  # (s, n)
+    perm = np.argsort(rng.random((s, m, n)), axis=2)
+    cur = np.take_along_axis(np.broadcast_to(x.T[:, None, :], (s, m, n)), perm, axis=2)
+    order = np.argsort(cur, axis=2)
+    used = 0
+    for used in range(1, iters + 1):
+        f = np.fft.rfft(cur, axis=2)
+        cur = np.fft.irfft(amp[:, None, :] * np.exp(1j * np.angle(f)), n=n, axis=2)
+        new = np.argsort(cur, axis=2)
+        cur = np.empty_like(cur)
+        np.put_along_axis(cur, new, np.broadcast_to(srt[:, None, :], (s, m, n)), axis=2)
+        if np.array_equal(new, order):
+            break
+        order = new
+    out: np.ndarray = np.transpose(cur, (2, 0, 1))
+    return out, used
+
+
+# ------------------------------------------------------------------ Part A: the outcome
+
+
+@dataclass
+class Design:
+    """W58's gate rows and the index maps from rows to dose dates."""
+
+    dates: list[date]  # the real dose's dates (synthetic values live here)
+    y: np.ndarray  # (rows,)
+    z: np.ndarray  # (rows, 5): constant + four controls
+    wk: np.ndarray  # NW period index per row
+    row_idx: np.ndarray  # dose-date index of each gate row
+    shift_idx: list[np.ndarray]  # per k: dose-date index per row, -1 where missing
+    first: date = field(default=date(1998, 7, 29))
+
+
+def shift_index(dates: Sequence[date], rows: Sequence[date], k: int) -> np.ndarray:
+    """For each row week w, the index of date w - 7k days among `dates` (-1 if absent)."""
+    pos = {d: i for i, d in enumerate(dates)}
+    return np.array([pos.get(w - timedelta(days=7 * k), -1) for w in rows])
+
+
+def design_stats(
+    d: Design, x: np.ndarray, y: np.ndarray | None = None
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """x (n_dates, s): (true t (s,), shifted t (s, 40), b (s,)) under W58's fit. y: (rows,)
+    or (rows, s) to override the outcome (planted effects)."""
+    yy = d.y if y is None else y
+    s = x.shape[1]
+    b, t0 = nw_t_cols(yy, d.z, x[d.row_idx], d.wk, 4)
+    ts = np.empty((s, len(d.shift_idx)))
+    for j, idx in enumerate(d.shift_idx):
+        ok = idx >= 0
+        yk = yy[ok] if yy.ndim == 1 else yy[ok]
+        _, tk = nw_t_cols(yk, d.z[ok], x[idx[ok]], d.wk[ok], 4)
+        ts[:, j] = tk
+    return t0, ts, b
+
+
+def surr_stats(d: Design, sur: np.ndarray, y: np.ndarray | None = None) -> np.ndarray:
+    """sur (n_dates, s, m): (s, m) t of each surrogate on the gate rows."""
+    n, s, m = sur.shape
+    flat = sur[d.row_idx].reshape(len(d.row_idx), s * m)
+    if y is None:
+        yy: np.ndarray = d.y
+    else:
+        yy = np.repeat(y, m, axis=1) if y.ndim == 2 else y
+    _, t = nw_t_cols(yy, d.z, flat, d.wk, 4)
+    out: np.ndarray = t.reshape(s, m)
+    return out
+
+
+def load_design() -> tuple[Design, dict[date, float]]:  # pragma: no cover - needs the cache
+    import harness
+    import macro
+    import wide11_events as w11
+    import wide33b as w
+
+    root = macro.cache_root()
+    raw = w.read_pd((root / w.PD_CSV).read_text(), [*w.OLD.values(), *w.NEW.values()])
+    x = w.dose(w.fails(raw[w.OLD["deliver"]], raw[w.NEW["deliver"]]))
+    xd = sorted(x)
+    hist = harness.load_history("train", syms=["TLT"])
+    tlt = w11.Closes({b.date: b.close for b in hist["TLT"]})
+    weeks = w.weeks_between(*w.GATE, xd)
+    y = np.array([100.0 * w.outcome(tlt, wk) for wk in weeks])
+    cols = [np.ones(len(weeks))]
+    for back in w.CTRL_DAYS:
+        cols.append(
+            np.array([w11.past_return(tlt, wk + timedelta(days=w.ENTRY - 1), back) for wk in weeks])
+        )
+    z = np.column_stack(cols)
+    if np.isnan(y).any() or np.isnan(z).any():
+        raise ValueError("W58 rows have gaps")
+    wk = np.array([round((d - w.BREAKS[0]).days / 7) for d in weeks])
+    pos = {d: i for i, d in enumerate(xd)}
+    des = Design(
+        xd,
+        y,
+        z,
+        wk,
+        np.array([pos[d] for d in weeks]),
+        [shift_index(xd, weeks, k) for k in SHIFTS],
+        xd[0],
+    )
+    return des, x
+
+
+# ------------------------------------------------------------------ Part A: cells
+
+
+@dataclass
+class Cell:
+    name: str
+    spec: DoseSpec | None  # None: IAAFT of the real dose (cell R)
+    sims: int = 2000
+    r2: float = 0.0
+    sign: int = -1
+
+
+def run_cell(
+    d: Design, real: np.ndarray, cell: Cell, seed: int, batch: int = 50, iters: int = 100
+) -> dict[str, np.ndarray]:  # pragma: no cover - exercised through the cache runs
+    """Per simulation: true t, 40 shifted t, 40 IAAFT t, IAAFT rounds used."""
+    rng = np.random.default_rng([seed, sum(map(ord, cell.name)), round(cell.r2 * 1e4), cell.sign])
+    widx = week_index(d.dates, d.first) + WINDOW
+    n_path = int(widx[-1]) + 1
+    out: dict[str, list[np.ndarray]] = {"t": [], "ts": [], "tu": [], "rounds": [], "acf": []}
+    done = 0
+    while done < cell.sims:
+        s = min(batch, cell.sims - done)
+        if cell.spec is None:
+            x, _ = iaaft_batch(rng, real[:, None], s)
+            x = x[:, 0, :]
+        else:
+            x = spike_doses(rng, cell.spec, n_path, widx, s)
+        y = None
+        if cell.r2 > 0:
+            xr = x[d.row_idx]
+            xr = (xr - xr.mean(axis=0)) / xr.std(axis=0)
+            beta = cell.sign * math.sqrt(cell.r2 / (1 - cell.r2)) * float(d.y.std())
+            y = d.y[:, None] + beta * xr
+        t0, ts, _ = design_stats(d, x, y)
+        sur, used = iaaft_batch(rng, x, N_SURR, iters)
+        tu = surr_stats(d, sur, y)
+        out["t"].append(t0)
+        out["ts"].append(ts)
+        out["tu"].append(tu)
+        out["rounds"].append(np.array([used]))
+        out["acf"].append(acf1_cols(x))
+        done += s
+    return {k: np.concatenate(v) for k, v in out.items()}
+
+
+def summarise(r: dict[str, np.ndarray]) -> dict[str, float]:
+    """The card's per-cell measures from run_cell's arrays (rates in %)."""
+    t0, ts, tu = r["t"], r["ts"], r["tu"]
+    o: dict[str, float] = {"sims": float(len(t0))}
+    med = np.median(ts, axis=1)
+    o["med_mean"] = float(med.mean())
+    o["med_q05"], o["med_q95"] = (float(v) for v in np.quantile(med, [0.05, 0.95]))
+    o["fam_sd"] = float(ts.std(axis=1, ddof=1).mean())
+    o["fam_share2"] = float(100 * (np.abs(ts) >= 2).mean())
+    o["t_sd"] = float(t0.std(ddof=1))
+    o["t_share2"] = float(100 * (np.abs(t0) >= 2).mean())
+    o["acf_mean"] = float(r["acf"].mean())
+    for sg, lab in ((-1, "neg"), (1, "pos")):
+        lean_n = (sg * ts >= 2).sum(axis=1) >= LEAN_N
+        lean_m = sg * med >= LEAN_MED
+        o[f"lean_n_{lab}"] = float(100 * lean_n.mean())
+        o[f"lean_med_{lab}"] = float(100 * lean_m.mean())
+        o[f"lean_both_{lab}"] = float(100 * (lean_n & lean_m).mean())
+        tcond = sg * t0 >= 2
+        r_sh = rank_pred(t0, ts, sg) <= 2
+        r_su = rank_pred(t0, tu, sg) <= 2
+        p_shift = tcond & r_sh
+        p_both = p_shift & r_su
+        o[f"rank_{lab}"] = float(100 * r_sh.mean())
+        o[f"shift_{lab}"] = float(100 * p_shift.mean())
+        o[f"both_{lab}"] = float(100 * p_both.mean())
+        o[f"n_lean_{lab}"] = float(lean_n.sum())
+        o[f"pass_lean_{lab}"] = float(100 * p_shift[lean_n].mean()) if lean_n.any() else math.nan
+        o[f"pass_nolean_{lab}"] = float(100 * p_shift[~lean_n].mean())
+    return o
+
+
+# ------------------------------------------------------------------ runs (need the cache)
+
+
+def real_report() -> str:  # pragma: no cover - needs the cache
+    """W58 reproduced with the fast statistic against wide33b.fit."""
+    import harness
+    import wide11_events as w11
+    import wide33b as w
+
+    d, x = load_design()
+    xa = np.array([x[k] for k in d.dates])[:, None]
+    t0, ts, b = design_stats(d, xa)
+    hist = harness.load_history("train", syms=["TLT"])
+    tlt = w11.Closes({bb.date: bb.close for bb in hist["TLT"]})
+    weeks = [d.dates[i] for i in d.row_idx]
+    bw, tw, nw = w.fit(tlt, weeks, lambda q: x.get(q, math.nan))
+    slow = [
+        w.fit(tlt, weeks, lambda q, k=k: x.get(q - timedelta(days=7 * k), math.nan))[1]
+        for k in SHIFTS
+    ]
+    err = max(abs(a - c) for a, c in zip(ts[0], slow, strict=True))
+    lean = int((ts[0] <= -2).sum())
+    lines = [
+        "# gate-null-6: W58 reproduced with the vectorised statistic",
+        "",
+        f"wide33b.fit: b {bw:+.4f}, t {tw:+.4f}, rows {nw}. Vectorised: b {b[0]:+.4f}, "
+        f"t {t0[0]:+.4f}, rows {len(d.row_idx)}. Largest gap over the 40 shifted t: {err:.2e}.",
+        f"Shifted median {np.median(ts[0]):+.2f}; {lean} of 40 at or below -2; "
+        f"lag-1 acf of the dose {acf1_cols(xa)[0]:+.3f}; top 5% of dose weeks carry "
+        f"{100 * top_share(xa)[0]:.1f}% of its variance.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def calib_grid(
+    targets: Sequence[float] = (0.55, 0.68, 0.78), draws: int = 500
+) -> list[tuple[str, DoseSpec, float, float]]:  # pragma: no cover - needs the cache
+    """Dose-only calibration: per cell, the (phi_b, A) whose mean acf and mean top-5% share hit
+    the card's targets (grid search; no outcome, no t)."""
+    d, _ = load_design()
+    widx = week_index(d.dates, d.first) + WINDOW
+    n_path = int(widx[-1]) + 1
+    out: list[tuple[str, DoseSpec, float, float]] = []
+
+    def feats(spec: DoseSpec) -> tuple[float, float]:
+        rng = np.random.default_rng([99, spec.m, round(spec.phi * 1000), round(spec.amp * 100)])
+        x = spike_doses(rng, spec, n_path, widx, draws)
+        return float(acf1_cols(x).mean()), float(top_share(x).mean())
+
+    phis = np.round(np.arange(0.0, 0.991, 0.01), 3)
+    for tgt in targets:
+        best = min(phis, key=lambda p: abs(feats(DoseSpec(0, float(p), 0.0))[0] - tgt))
+        a, s = feats(DoseSpec(0, float(best), 0.0))
+        out.append((f"G-{round(tgt * 100)}", DoseSpec(0, float(best), 0.0), a, s))
+    for m in (2, 5):
+        for tgt in targets:
+            cands = []
+            for amp in np.arange(2.0, 30.1, 1.0):
+                lo, hi = 0.0, 0.99
+                for _ in range(10):  # bisection on phi for the acf target at this amp
+                    mid = (lo + hi) / 2
+                    if feats(DoseSpec(m, mid, float(amp)))[0] < tgt:
+                        lo = mid
+                    else:
+                        hi = mid
+                spec = DoseSpec(m, round((lo + hi) / 2, 3), float(amp))
+                a, s = feats(spec)
+                cands.append((abs(a - tgt) / 0.03 + abs(s - 0.454) / 0.05, spec, a, s))
+            _, spec, a, s = min(cands, key=lambda c: c[0])
+            out.append((f"E{m}-{round(tgt * 100)}", spec, a, s))
+    return out
+
+
+def main(arg: str) -> None:  # pragma: no cover - needs the cache
+    if arg == "real":
+        text = real_report()
+        (RESULTS / "gate-null-6-real.md").write_text(text)
+    elif arg == "calib":
+        rows = calib_grid()
+        text = "\n".join(
+            [
+                "# gate-null-6: dose-only calibration (no outcome, no t)",
+                "",
+                "500 draws per grid point; mean lag-1 acf of x on the real dose dates and mean",
+                "share of x's variance in its top 5% of weeks (W58: 0.683, 45.4%).",
+                "",
+                "| Cell | M | phi_b | A | mean acf1 | mean top-5% share |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+            + [
+                f"| {n} | {s.m} | {s.phi:.3f} | {s.amp:.1f} | {a:.3f} | {100 * sh:.1f}% |"
+                for n, s, a, sh in rows
+            ]
+        )
+        (RESULTS / "gate-null-6-calib.md").write_text(text + "\n")
+    else:
+        raise SystemExit("usage: gatenull6.py real|calib|sim|flags")
+    print(text)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "")
