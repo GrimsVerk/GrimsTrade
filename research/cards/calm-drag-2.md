@@ -1,7 +1,7 @@
 # calm-drag-2: are fast-volatility spikes outside crashes false alarms, and does the trend state tell them apart?
 
 Lane `calm-drag-2` (DEEPER, risk sizing; descriptive with one carded test), card written
-2026-12-02 ~17:15 UTC **before any number of this lane was computed** (no trial run of any rule
+2026-12-02 ~17:00 UTC **before any number of this lane was computed** (no trial run of any rule
 or table below; the commit time is the record). Seen before writing: fastcap-1 (#253),
 reshare-1 (#256), fastcap-stocks-1 (#266) records, cards and code (`lib/fastcap1.py`,
 `lib/reshare1.py`, `lib/fastcap_stocks1.py`), pooled-1's loaders (`lib/pooled1.py`), calm-drag-1
