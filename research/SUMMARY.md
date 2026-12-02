@@ -124,7 +124,7 @@ and run this repo; open pull requests are listed under "Still open".
   Leblang 2006; wrong sign, t -1.74, #221; the negative side, fixed in advance, also
   fails on unseen JST years 1921-1959, t -1.27, #229), drought under-reaction in food stocks (Hong, Li
   and Xu 2019, US industry form, t +0.07), the sport-elimination mood effect (Edmans, Garcia
-  and Norli 2007; t -0.95, far from the published fall, #223) and IPO-market heat (the IPO-volume
+  and Norli 2007; t -0.95, far from the published fall, #223), IPO-market heat (the IPO-volume
   part of the Baker-Wurgler sentiment index; t -1.09 on 1991-2024, #235) and the payout-ratio
   premium (Lamont 1998; t +0.80 on 1991-2023, #240).
 - **The bar for a new rule is measured, and rebuilds on any computer.** 4,584 tries logged
@@ -162,19 +162,20 @@ and run this repo; open pull requests are listed under "Still open".
   IAAFT surrogates, 2008-2023, leaning on few episodes; R45 on 2000-2008 t +0.54, rank 13;
   #230). All three are persistent monthly doses. W32 ranks 1 in every placebo family; W36 would
   have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not adopted)
-  would have blocked W36 only, W32 and W45 pass it (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's
-  false-pass rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance
-  passes are expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass
-  rate, 0.36-0.39 by the gates' own rank rules), and replication caught all three. All three
-  are slow monthly US doses, the design #207 found liberal (post hoc, #234). Night 6 added W36 with R36 (#202), W37 `hack-drift` (#205), W38
-  `consumption-cycle` and W39 `bank-capital-premium` (#210), W40 `quake-drift` (#215), W41
-  `cabinet-collapse` (#221), W43 `drought-food-margin` and the first gate of wide-8's W18
-  `elimination-mood` (#223), W44 `revision-noise` (#226), W41n (W41's negative side, #229),
-  W45 with R45 (#230), W46 `ipo-heat` (#235) and W47 `payout-ratio` (#240); all but W36 and W45 failed at the gate. W42 is unused. Every gate is
-  listed in [`gate-null.md`](gate-null.md). A
-  mechanism enters the count once it gets a gate or a strategy test; descriptive re-scores and
-  listed-only ideas do not (#191), and #197 counts as part of the century style book's
-  mechanism. Family bar for the next strategy test: p < 0.10 / 114 = 0.00088 (these counts
+  would have blocked W36 only (phase family by judgement; IAAFT not drawn), W32 and W45 pass it
+  (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's false-pass
+  rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance passes are
+  expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass rate,
+  0.36-0.39 by the gates' own rank rules), and replication caught all three. All three are slow
+  monthly US doses, the design #207 found liberal (post hoc, #234). Night 6 added W36 with R36
+  (#202), W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium`
+  (#210), W40 `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin`
+  and the first gate of wide-8's W18 `elimination-mood` (#223), W44 `revision-noise` (#226),
+  W41n (W41's negative side, #229), W45 with R45 (#230), W46 `ipo-heat` (#235) and W47
+  `payout-ratio` (#240); all but W36 and W45 failed at the gate. W42 is unused. Every gate is
+  listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it gets a gate
+  or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and #197
+  counts as part of the century style book's mechanism. Family bar for the next strategy test: p < 0.10 / 114 = 0.00088 (these counts
   checked against `gate-null.md` on main, after W47). New candidates must pass two filters
   first: not announced, not driven by price (#109). Two literature surveys listed 11 more each
   (#177, #201); survey-8's only two testable ones became W38 and W39.
@@ -332,10 +333,11 @@ live code versions (#166).
 
 ## Still open or running
 
-- Daily run: the 2026-11-25 run passed (its snapshot matches the gym on `main` for all 12
-  books). The next one is the first with #196 and #199 (fetch caps, source fallback).
-- Open research PRs: none, and no lane running, as of 2026-12-02 UTC (the last merge, #240:
-  W47 `payout-ratio` dead).
+- Daily run: the scheduled daily runs passed through 2026-12-01 (GitHub Actions).
+- Open at the time of writing (2026-12-02 UTC): #242 rail-1, #244 patent-gate-1 (W50
+  `patent-surge`), #245 wide-31 (W48-W49), and an engineering lane fixing main's CI (red since
+  2026-11-26: 23 runner/daily tests fail; the scheduled daily runs passed through 2026-12-01).
+  The last research merge was #240.
 - Leads still open: the halving window's one forward score (#137). `e4` is closed as a lead
   (#198); `coin-drift-run` is dead (#157, #190).
 - Live: 12 books trade fake money daily, `own_vol_70` included (#135). The record is days old:
