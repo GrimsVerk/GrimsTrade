@@ -130,3 +130,9 @@ N_eff 510, z >= 4.70) is not approached and was never in reach; `register/BAR.md
 Later check (vol-reset-1, PR #263, 2026-12-02): weekly minus monthly sigma52 own-vol with k
 rule, share, lag, band and costs held equal: US 1930-1993 +0.002, pooled-41 -0.006, six -0.009:
 no effect.
+
+Later check (kfair-1, PR #267, 2026-12-02, methods check): with the weekly twin's k re-solved
+monthly from past sigmas (target still aci-main's share), the twin loses 0.047 Sharpe (SE 0.023)
+on the six and `aci-main` is 0.047 ahead (SE 0.038), but the twin then runs at a lower share
+(0.72 against 0.77) and wins K1 (112 against 99 breaches) and K2 (19.8% against 14.6%) by more:
+the verdict stands.

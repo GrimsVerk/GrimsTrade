@@ -10,8 +10,8 @@ number, not amended; its "~16:55" is a clock estimate, the commit time is the re
 [`cards/kfair-1.md`](cards/kfair-1.md). Tables: [`results/kfair-1.md`](results/kfair-1.md)
 (+ `.json`). Code: `lib/kfair1.py` (imports `fastcap1.py`, `reshare1.py`, `conformal1.py`,
 `volreset1.py`, `fastcap_stocks1.py`, `pooled1.py`, `pooled1_core.py`, none edited); tests
-`tests/test_kfair1.py`. **This branch merges the open branches `vol-reset-1` (#263) and
-`fastcap-stocks-1` (#266) unchanged** (their code is imported here); merge those first.
+`tests/test_kfair1.py`. `volreset1.py` and `fastcap_stocks1.py` come from vol-reset-1 (#263)
+and fastcap-stocks-1 (#266), both merged to `main` before this lane's PR.
 
 **What is new.** vol-reset-1 found that +0.035 of fastcap-1's +0.047 side note was the
 in-sample constant k ("rule C": one k per book, solved over the whole scored window for a target
@@ -27,7 +27,8 @@ earlier sigmas only, one year of warm-up at the target share (`expanding_k_x`; o
 ## The answer on one screen
 
 **Rule C flatters a book's own Sharpe by about +0.03 to +0.06 on the six (about 2 SE), +0.015
-on the pooled markets and almost nothing on the US market 1930-1993. It hardly moves a
+on the pooled markets and almost nothing on the US market 1930-1993 (except conformal-1's
+weekly twin, +0.03, SE 0.030). It hardly moves a
 difference when both books use it (at most 0.026, all within 1.5 SE), but it moves it by
 0.035-0.047 when only one book does (fastcap-1, conformal-1 on the six), always in favour of
 the rule-C twin. No deciding Sharpe condition flips. One verdict flips on a count:
@@ -54,7 +55,7 @@ under rule X, so it would pass its card (description only); its pooled D does no
 | fastcap-1 `fc-ewma10` - sigma52 twin | twin only | -0.035 (0.017) | -0.006 (0.032) | |
 | fastcap-1 `fc-range10` - twin | twin only | -0.035 (0.017) | | |
 | conformal-1 `aci-main` - weekly twin | twin only | -0.047 (0.023) | -0.030 (0.030) | |
-| reshare-1 / fastcap-1 review `fc-ewma10` - `slow-d` | both | +0.026 (0.018) | -0.007 (0.029) | +0.001 (0.006), 23 |
+| reshare-1 `fc-ewma10` - `slow-d` (T 0.66; fastcap-1's reviewer, other targets, printed -0.135) | both | +0.026 (0.018) | -0.007 (0.029) | +0.001 (0.006), 23 |
 | reshare-1 `rs-42` - `slow-d` | both | +0.008 (0.018) | -0.004 (0.029) | +0.005 (0.008), 23 |
 | vol-reset-1 `ov-d` - `ov-m` | both | -0.003 (0.008) | +0.004 (0.009) | +0.000 (0.002), 41 |
 | vol-reset-1 `ov-w` - `ov-m` | both | +0.006 (0.009) | +0.007 (0.009) | -0.001 (0.002), 41 |
@@ -72,7 +73,7 @@ under rule X, so it would pass its card (description only); its pooled D does no
 | conformal-1 `aci-main` | US-A | K1, K2 | K1 (260 against 295: fewer, but not 20% fewer; see note) | no (dead on the six) |
 | vol-reset-1 `ov-d` - `ov-m` | P1 US-A, P2 pooled-41, P3 six | P1 +0.36 SE, P2 z -0.90, P3 -0.011: all fail | P1 +0.04 SE, P2 z -0.96, P3 -0.008: all fail | no (not confirmed) |
 | vol-reset-1 `ov-w` - `ov-m` | same | all fail | P1 -0.65 SE, P2 z -1.22, P3 -0.015: all fail | no |
-| fastcap-stocks-1 `fc-ewma10` | 23 non-US indices | K4 (8 of 23 ahead) | none (9 of 23; K1 0.70, K2 holds, D -0.029, -0.91 SE) | **yes: dead -> passes (description only)** |
+| fastcap-stocks-1 `fc-ewma10` | 23 non-US indices | K4 (8 of 23 ahead) | none (9 of 23; K1 0.70, K2 does not kill, D -0.029, -0.91 SE) | **yes: dead -> passes (description only)** |
 | fastcap-stocks-1 `rs-42` | 23 non-US indices | K1 (0.77) | K1 (0.90), K3 (-1.09 SE), K4 (8) | no (dead) |
 
 Note on conformal-1 US-A under X: the X twin runs at a mean share of 0.92 (target 0.85), so it
@@ -134,6 +135,16 @@ the six anyway.
 - None in the data, rules, targets, pairs, frames, measures or reproduction gate (44 of 44
   checks passed: Sharpe and d to 5e-4, pooled D and SE to 5e-5, fastcap-stocks-1's kills
   identical).
+- Label: the pair called "fastcap-1 fc-ewma10, all C (review run)" in the tables is reshare-1's
+  pair at T 0.66 (d -0.131), the same numbers as "reshare-1 fc-ewma10"; fastcap-1's reviewer ran
+  both books on rule C at other targets and printed -0.135. It is not a separate check.
+- The 44 reproduction checks compared, against each lane's results JSON: fastcap-1 (six, US-A)
+  `fc-ewma10` and its twin's Sharpe, d and SE, and the six's `fc-range10` d; reshare-1 (six,
+  US-A) `slow-d`, `fc-ewma10` and `rs-42` Sharpe and `rs-42 - slow-d` d and SE; vol-reset-1
+  (six, US-A) `ov-w` and `ov-m` Sharpe and `ov-d - ov-m` d and SE; conformal-1 (six, US-A)
+  `aci-main` and twin Sharpe, the twin's breach count and d; vol-reset-1's pooled-41 D and SE
+  for `ov-d` and `ov-w` against `ov-m`; fastcap-stocks-1's `nonus23` D and SE for both books
+  and its kill table.
 - First run: stopped at the US frame (the data cache variable was not set); only the six's
   books had been computed and nothing was printed or read. Second run: complete, but the
   C-minus-X gap for the fastcap-1 pairs was wrong (the fast book is the same under both rules
