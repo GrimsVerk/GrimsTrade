@@ -274,7 +274,7 @@ stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (
 on W38, W39, W41, W50, W63.
 
 Merged after summary-16 (#290, 22:26 UTC); summary-17 folds them into
-`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,361 tries,
+`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,364 tries,
 N 1,178, N_eff 534, z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed;
 66 gates, four kill-only passes, each killed by its replication; bar 0.10 / 127 = 0.00079 (W42,
 W52, W67 unused).
@@ -288,13 +288,13 @@ W52, W67 unused).
 - #298 lomo-null-1: "rests on <= 2 markets" ordinary in 6 of 7 gates; W38 "more concentrated", just (91st percentile).
 - #300 wide-42: W69 `debt-breadth` fails on the IAAFT rank (t +5.87, ranks 1/41 and 3/41; kill-only, 1880-1934); new mechanism; 66 gates.
 - #301 w38-sweden-1: W38's Sweden weight is joint dose x returns, mostly outcomes 1920-1921; card's data rule "data quirk", post hoc a shared post-WWI rebound.
+- #302 annual-size-1: pre-1939 JST world designs: W68's conservative under every rule; on W69's slow outcome NW t no evidence (|t| >= 2 in 28-50%), forward calendar alone oversized (7.1-11.0%), IAAFT sized; 1914 step breaks every rule there; cell R partly aligned (disclosed, upper reading); no verdict change; 16(l).
 
-Lanes in flight at the time of writing (summary-17, 23:25 UTC; open PRs): #302 annual-size-1
-(size/power of pre-1939 JST world gate rules for persistent annual doses; methods), #303
-zc-curve-1 (keyless zero/par curves; W70 reserved for its duration-neutral curve trade; queue
-16(h)), #304 wide-43 (W71 `contraction-prevalence`, queue 16(e)), #305 panel-snull-2 (S null on
-the older panel gates; queue 14(g2)). All lanes listed as in flight by summary-16 (#284, #292,
-#293, #295, #296) are merged.
+Lanes in flight at the time of writing (summary-17, 23:35 UTC; open PRs): #303 zc-curve-1
+(keyless zero/par curves; W70 reserved for its duration-neutral curve trade; queue 16(h); in
+review), #304 wide-43 (W71 `contraction-prevalence`, queue 16(e); in review), #305 panel-snull-2
+(S null on the older panel gates; queue 14(g2); running). All lanes listed as in flight by
+summary-16 (#284, #292, #293, #295, #296) are merged, as is #302 annual-size-1.
 
 ## Lane queue (each from `main`)
 
@@ -604,9 +604,9 @@ the older panel gates; queue 14(g2)). All lanes listed as in flight by summary-1
    with crisis clusters, is post hoc): DONE as #295 wide-41 (W68 fails, t -1.16, rank 10/41);
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
-   (f) in flight at summary-17 (23:25 UTC): zc-curve-1 (#303, (h); W70 reserved), wide-43
-   (#304, (e); W71), annual-size-1 (#302), panel-snull-2 (#305, 14(g2)). Do not start these
-   again. Merged/done: acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
+   (f) in flight at summary-17 (23:35 UTC): zc-curve-1 (#303, (h); W70 reserved), wide-43
+   (#304, (e); W71), panel-snull-2 (#305, 14(g2)). Do not start these again. Merged/done:
+   annual-size-1 (#302, see (l)), acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
    panel-dk-size-1 (#284, 14(g)), w66-capital-1 (#296, see (i)), chf-drop-1 (#299, see (j)),
    commod-flip-1 (#297, 11(f)), lomo-null-1 (#298, 14(i3)), wide-42 (#300, W69), w38-sweden-1
    (#301, 14(j3)), wide-39 (W66, #291), wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289,
