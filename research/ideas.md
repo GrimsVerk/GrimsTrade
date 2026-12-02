@@ -697,3 +697,11 @@ Count after this run: 127 mechanisms, 29 tested by a strategy, none passed; 66 g
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | debt-breadth | Public finance x preferred-habitat supply (Greenwood and Vayanos 2014; Laubach 2009; Krishnamurthy and Vissing-Jorgensen 2012) as a world dose | dead (gate W69, wide-42; FAIL on the IAAFT rank, 3 of 41, needs <= 2) | [card](cards/wide-42.md) | Score 5. F1 (b): a supply / sovereign-risk premium (debt stocks public at the time, the GDP ratio not); payoff a price, dose a level; no term-spread control in the gate (shown). Mean JST world government-bond-minus-bill log return over t+2..t+4 on the share of 16 countries whose debtgdp is in the top tercile of its own past (unbridged), controls Y(t+1), Y(t), world growth, 46 rows 1880-1934: b +0.101 per unit (+1.82% a year per SD), NW t +5.87, rank 1/41 outcome-forward calendars but 3/41 IAAFT (both gating, acf1 0.89; IAAFT null SD 3.95): FAIL. One slow wave lined up with another (p about 0.07 by surrogates, resolved only to 1/41); 1914 regime flag favoured b > 0; pre-war +3.39, interwar +0.30; without five pre-1950 smoothed countries +1.97; with term spread +3.75. R69 (1950-2016) not run. Do not redo. [result](results/debt-breadth.md) |
+
+## wide-43: contraction prevalence (wide-35's K4, queue 16(e))
+
+Count after this run: 127 mechanisms, 29 tested by a strategy, none passed; 67 gates (W71, counted under W38's mechanism; on `main` after W69, #300), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 127 = 0.00079. Write-up [wide-43.md](wide-43.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| contraction-prevalence | Epidemiology (prevalence) x countercyclical premium (Fama and French 1989; Campbell and Cochrane 1999; Cooper and Priestley 2009) as a world dose | dead (gate W71, wide-43; t +1.58, rank 4 of 41) | [card](cards/wide-43.md) | Re-scored 4 (Power 0). Share of 16 JST economies with rising unemployment, used from mid t+1, against world equity over bills t+2..t+4, dose years 1951-2016 (pre-war `unemp` too thin; R71 1905-1934 not run). Counted under W38. Lean only in 1984-2016 (t +3.53; 1951-1983 -0.96); without the GDP-growth control t +2.08; the mean change of unemployment does as well (t +1.75). |
