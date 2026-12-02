@@ -452,12 +452,12 @@ def gate_report(
         t1 = math.nan
         for v in VARIANTS:
             dose, rows, s, _ = res[v]
-            sd_, ts = wl.run_cell([r for r in rows if r[0] not in combo], dose, spec)
-            sd_ = wl.stats(sd_.b, sd_.t, sd_.rows, ts, hc.SHIFTS, g.band)
-            hw = wl.half_way(s.band_med, s.med, sd_.band_med)
-            cells.append(f"{f(sd_.band_med)} ({'yes' if hw else 'no'})")
+            st, ts = wl.run_cell([r for r in rows if r[0] not in combo], dose, spec)
+            st = wl.stats(st.b, st.t, st.rows, ts, hc.SHIFTS, g.band)
+            hw = wl.half_way(s.band_med, s.med, st.band_med)
+            cells.append(f"{f(st.band_med)} ({'yes' if hw else 'no'})")
             if v == "V1":
-                t1 = sd_.t
+                t1 = st.t
         out.append(f"| {' + '.join(combo)} | " + " | ".join(cells) + f" | {f(t1)} |")
     # enumeration of every 1/2/3-market drop, V0 and V1
     out += [
@@ -476,7 +476,7 @@ def gate_report(
             n = 0
             for combo in combinations(hc.MARKETS, size):
                 n += 1
-                sd_, ts = wl.run_cell([r for r in rows if r[0] not in combo], dose, spec)
+                _st, ts = wl.run_cell([r for r in rows if r[0] not in combo], dose, spec)
                 bm = float(
                     np.median([t for k, t in zip(hc.SHIFTS, ts, strict=True) if k in g.band])
                 )

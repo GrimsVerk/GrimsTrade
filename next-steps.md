@@ -367,13 +367,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (c) DONE (w54-lomo-1): W54's band (k 24-37): card's literal reading "spread" (its rank
    rule never fired); on the t rule alone a few markets in d 2000-2024 (drop HK + ES: band
    median -3.07 to -1.89; + IE: -1.39, family median -0.16; FWL split HK 29%, ES 18%, IE 17%,
-   JP 16%, d 2000-2024 89%); open: the same on W53's and W56's bands;
-   (c2) DONE (irish-dose-1, #289): Ireland's 2015 GDP jump is not behind its band weight:
-   with Ireland's BIS ratios rescaled to a denominator without the jump (GNI* splice; as-known
-   GDP trend; GNI* throughout) its FWL share of W53's band stays 51-61% (record 54%) and of
-   W54's goes 17% to 13% / 10% / 19% ("depends on the denominator"); no artefact by the card's
-   line (share below half). W54's Irish corporate dose is dominated by its numerator (relocated
-   corporate debt, +63 to -132 pp in 2016-2018); open: a bank-only Irish corporate dose;
+   JP 16%, d 2000-2024 89%); the same on W53's, W56's and W55's bands: done, see (i);
    (d) "credit boom 6-9 years earlier" as its own card, tested on JST 1880-1977 with the
    replication fixed first (post hoc pattern from W53/W54; expect death);
    (e) gate-null-5's null study on another outcome panel (JST equities, or French
@@ -391,6 +385,23 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
    as a shown (non-gating) cell, gives t -2.80, book Sharpe +0.19 (z +1.67); its own permutation
    null (pct 2.7) and the lead reading are post hoc; needs a third sample.
+   (i) DONE (panel-lomo-2, do not redo): leave-one-market/decade-out and every 1/2/3-market
+   drop on W53's, W56's and W55's leaning bands. No by the card's rule: W54's trio (HK, ES, IE)
+   carries W53 yes, W56 no (no HK in its panel; ES + IE -2.15 vs line -1.85), W55 yes; FC
+   (HK + IE) yes / no / partly. Own carriers: W53 Ireland (FWL 54%, d 2010-2024), W55 Hong Kong
+   (96%, d 2000-2024; the band also goes without the 1980s), W56 Norway + Japan (about half in
+   d 1990-1999). No "drop financial centres" cell proposed. 15-17% of random three-market drops
+   move each band at least half-way to its primary reference (W54: 3.5%); the share that halves
+   the band toward 0 is 6.1% / 1.0% / 16.6% (W53 / W56 / W55). (i1) DONE (irish-dose-1, #289):
+   Ireland's 2015 GDP jump as a dose artefact, Ireland's BIS ratios rescaled to a denominator
+   without the jump (V1 GNI* splice, V2 2004-14 GDP trend, V3 GNI* throughout): W53: not an
+   artefact (share 54% -> 53/51/61%); W54: depends on the denominator (17% -> 13% V1 'not an
+   artefact' by 0.01, 10% V2 'partly', 19% V3); no variant reaches the 'artefact' line (share
+   below half); open: a bank-only Irish corporate dose (W54's swings look mostly numerator, post
+   hoc). Open:
+   (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
+   (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
+   random 3-market drop share beside panel gates' shifted families.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
