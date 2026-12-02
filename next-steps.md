@@ -411,6 +411,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (i2) WIDER, a k-market-drop robustness column for the *true* t of past panel gates
    (descriptive); suggestion, not adopted: show a band leave-one-market-out table and the
    random 3-market drop share beside panel gates' shifted families.
+   (i3) DONE (lomo-null-1, do not redo): a matched null for panel-tdrop-1's (#293) "true t
+   rests on <= 2 markets": fits from each gate's own earlier-dose shifts (k > 0) and
+   IAAFT/shared-phase surrogates with |t| within x1.25 of the true get the same drop table.
+   Ordinary in 6 of 7 (W53-W57, W66); W38 more concentrated than its null (pair-halving share at
+   the 91st percentile; Sweden 51% of b). Matched null fits rest on <= 2 markets 58-97% of the
+   time (W54 93%, W55 95%, W66 97%); W54's Ireland share (67%) is at the 72nd percentile. Open:
+   W38 Sweden dose-vs-outcome cell; the same null for W41/W41n.
    Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
