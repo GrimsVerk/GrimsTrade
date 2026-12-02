@@ -403,12 +403,24 @@ w66-capital-1 (W66's capital part by episode and source).
    rule-X grid books 0.01 apart); new from #279: (d3) where own-vol's share timing pays, by
    drawdown depth (a full-slot override at random dates costs 0.031 against a share-matched
    twin, at depth-matched dates of the same override size +0.005); needs new data for any rule;
-   (e) asset-return sigma (the brief's reading), low prior; (f) WIDER, from #276 and #279: why
-   the re-entry phase gap is negative on commodities (-0.26) and the commodity currencies (CAD,
-   AUD, NZD, NOK: -0.26, where the lean book still gains most, +0.062, partly "less own-vol");
-   the lean book loses on COM8 (-0.075, z -3.05; every lean loses there, the re-entry lean
-   most): a carded split by the size of the fall
-   before the exit, or by the asset's skew, on pooled-2's 29 series plus N5.
+   (e) asset-return sigma (the brief's reading), low prior; (f) (main listed it WIDER; run as
+   DEEPER on #276's 38 series) DONE by commod-flip-1 (#297, descriptive, do not redo): why
+   #276's phase gap flips on COM8 and CCY4 (CAD, AUD, NZD, NOK). No carded mechanism explains
+   it: the flip is in the mean (vol part ~0); it sits in the first 6 months after a re-entry
+   (that bin is A's phase, so ~A restated; it holds within frequency, post hoc: COM8 vs 14
+   monthly REST t -2.93, CCY4 vs 4 daily FX t -2.57); V-shaped rebounds and jump /
+   supply-shock re-entries go the other way (big run-ups from the trough +0.38, t 3.0; jumps
+   +1.13, t 3.3 pay more); FX carry is a quarter of CCY4's gap. B: COM8's loss relative to
+   REST21 sits in the re-entry-specific part (Q_RND -0.073, t -2.0), while the random-date
+   override costs about the same on COM8 as on REST21 (-0.048 vs -0.038, t -0.37); without
+   PPI-natgas (post hoc) the Q_RND gap is -0.047 (t -1.67), ~60% of the d66 gap; CCY4's gain
+   is extra share (+0.025, t 3.2) plus a cheaper override (+0.009 vs -0.038, t +2.60), not
+   re-entry timing. All t: series as units, shared calendars (60-63% of COM8 / CCY4
+   re-entries fall within 45 days of another member's). Roll yield untested (spot data).
+   Still open from main's (f): (f1) the split by the size of the fall before the exit and
+   (f2) the split by the asset's skew were NOT tested (T3 split by run-up from the trough,
+   not by the prior fall); (f3) commodity mean reversion after a trend turn on futures data
+   (spot vs roll), carded on new data.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
