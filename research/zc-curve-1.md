@@ -137,7 +137,8 @@ also exceed the S null's 95% |t| **on the predicted side**. W70's S null is `wid
 the true t -2.49 is on the wrong side, so the extra condition fails as well. The verdict is the
 same (FAIL); the condition is kill-only and could not have added a pass.
 
-Counted under **W24's mechanism** (no new mechanism; one more gate). Downloads 48 MB.
+Counted under **W24's mechanism** (no new mechanism; one more gate): **127 mechanisms, 29
+tested by a strategy, none passed; 68 gates, on `main` after W71 (#304).** Downloads 48 MB.
 
 ## Guess against result
 
