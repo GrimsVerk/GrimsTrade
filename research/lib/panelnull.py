@@ -7,6 +7,8 @@
   set of markets and a span of months; a row goes when its market is in the set and its outcome
   window overlaps the span), and random pseudo-episodes of the same shape as a benchmark.
 - `family`: summary of a shifted (placebo) t family against the true t.
+- `diagnostic_block`: the descriptive block every new 21-market panel gate shows beside its
+  verdict (DECISIONS 2026-12-02): within-market rho_k beside t_k, and a drop-Japan-1990-98 cell.
 
 Rows are any sequences whose first two items are (market, period); a dose is
 {market: {period: value}}. Pure functions, tested offline in tests/test_panelnull.py.
@@ -149,3 +151,52 @@ def percentile(value: float, draws: Sequence[float]) -> float:
     """Share (0-100) of draws strictly below value, ties counted half."""
     a = np.array(draws)
     return 100.0 * (float((a < value).sum()) + 0.5 * float((a == value).sum())) / len(a)
+
+
+# ------------------------------------------------------------------ diagnostic block
+
+JAPAN_1990_98 = Episode("Japan 1990-98", ("JP",), 1990 * 12, 1998 * 12 + 11)
+
+# (rows) -> (true t, shifted t's in the order of `shifts`, rows used by the fit)
+Cell = Callable[[Sequence[Sequence[Any]]], tuple[float, Sequence[float], int]]
+
+
+def _f(v: float) -> str:
+    return "nan" if math.isnan(v) else f"{v:+.2f}"
+
+
+def diagnostic_block(
+    rows: Sequence[Sequence[Any]],
+    dose: Dose,
+    shifts: Sequence[int],
+    cell: Cell,
+    window: Callable[[int], tuple[int, int]],
+    episodes: Sequence[Episode] = (JAPAN_1990_98,),
+) -> list[str]:
+    """Markdown lines of the adopted descriptive diagnostic (DECISIONS 2026-12-02; never a kill
+    or pass condition): a cell table (base, then each episode dropped: rows, true t, shifted
+    median, SD, lean, rank, median move toward 0) and the rho_k table (t_k and within-market
+    rho_k per shift on the base rows). `cell` fits the gate on the given rows; `window` maps a
+    decision period to its outcome months, as in `drop_episodes`."""
+    t0, ts0, n0 = cell(rows)
+    fam0 = family(t0, ts0)
+    out = [
+        "Descriptive diagnostic (docs/DECISIONS.md 2026-12-02; does not change the verdict):",
+        "",
+        "| Cell | rows | true t | shifted median | SD | lean (SDs) | rank | median move to 0 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        f"| Base | {n0} | {_f(t0)} | {_f(fam0.median)} | {fam0.sd:.2f} | {_f(fam0.lean)} | "
+        f"{fam0.rank_low} | |",
+    ]
+    for e in episodes:
+        t, ts, n = cell(drop_episodes(rows, (e,), window))
+        fm = family(t, ts)
+        move = abs(fam0.median) - abs(fm.median)
+        out.append(
+            f"| Drop {e.name} | {n} | {_f(t)} | {_f(fm.median)} | {fm.sd:.2f} | {_f(fm.lean)} | "
+            f"{fm.rank_low} | {_f(move)} |"
+        )
+    out += ["", "| k | t_k | rho_k within-market | rows |", "|---:|---:|---:|---:|"]
+    for r, tk in zip(rho_table(rows, dose, shifts), ts0, strict=True):
+        out.append(f"| {r.k} | {_f(tk)} | {_f(r.within)} | {r.n} |")
+    return out
