@@ -146,6 +146,13 @@ local cache under `wide-32/` (about 1.6 MB); only statistics are committed.
 
 Rows logged in `tries.md`: 1 `screen` (W51), 10 `robustness` (shown cells), 4 `note` (V1-V4).
 
+**Engineering finding (not fixed here).** With a `local.toml` holding only `[cache] root` in
+the worktree root (needed by `grimstrade.cache.cache_root` for the research scripts), 23 runner
+tests (`test_run_daily`, `test_runner_faults`, `test_audit_data`, `test_golden_simulate`,
+`test_intraday_wiring`, `test_reconcile_daily`) fail with "yahoo: blocked; stooq: blocked":
+those tests read the repo's real `local.toml` instead of an isolated one. Without the file all
+pass. The lane removed its `local.toml` before the final checks.
+
 ## Next
 
 1. **Do not redo W51** with other windows, doses or horizons: t -0.42 on the as-known dose, and
