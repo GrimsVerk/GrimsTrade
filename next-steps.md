@@ -226,7 +226,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 ## Run lead 2 2026-12-02 (evening; handoff)
 
 Merged after summary-15 (#270, 17:36 UTC), each after a fresh review; summary-16 (#290) folds them
-into `research/SUMMARY.md`, "Verdicts of 2026-12-02 (evening)", and regenerates BAR: 5,298 tries,
+into `research/SUMMARY.md`, "Verdicts of 2026-12-02 (evening)", and regenerates BAR: 5,314 tries,
 N 1,178, N_eff 534, z 4.72. Counts after: 126 mechanisms, 29 tested by a strategy, none passed;
 64 gates, four kill-only passes, each killed by its replication; bar 0.10 / 126 = 0.0008.
 - #269 calm-drag-2: after fast-vol spikes returns are not lower (higher in weak trends); trend-gated fast cap dead (G1, D -0.004, SE 0.015).
@@ -245,6 +245,8 @@ N 1,178, N_eff 534, z 4.72. Counts after: 126 mechanisms, 29 tested by a strateg
 - #282 wide-37: W64 `country-reversal` fails on JST 1880-1977 (t -0.54, 59th percentile; book Sharpe -0.10); skip-year cell (carded, shown) t -2.80, book Sharpe +0.19; its own null and the lead reading post hoc; needs a third sample (queue 16(a), 14(h)).
 - #286 wide-38: W65 `fincycle-sync` fails (t +1.13, ranks 5/41 and 7/41; W62's mechanism).
 - #291 wide-39: W66 (inflation uncertainty across W63's seven countries) fails on the wrong side (DK t -1.59, ranks 40/41 and 36/41; W24's mechanism); 64 gates.
+- #294 wide-40: no gate: Wright's level claim has no honest tradable outcome on 10y + 3m data; raw relative spread t -0.57 / -1.34; W66's b is 97% capital; counts unchanged.
+- #288 dfa-grid-1: DFA box-grid jitter dominates W60/W63's dose (SD -82..-91%); averaged dose raises planted-link power (W60 6.5% -> 17.3%, W63 18.6% -> 41.4%); W63's rule oversized (9.0% vs 3.4%); W60/W63 not reopened; offset-averaging recommended, not binding.
 - #285 panel-lomo-2: no by the card's rule: W54's trio carries W53 and W55, not W56; own carriers W53 Ireland, W55 Hong Kong, W56 Norway + Japan.
 
 Lead decisions adopted (run lead 2, without owner review because nobody was available; all
@@ -270,11 +272,11 @@ family. The lead intends to adopt (1) and (2) after #284's review (then write th
 with follow-ups (g1) nested-surrogate size and power and (g2) the same null on W38, W39, W41, W50,
 W63.
 
-Lanes in flight at the time of writing (22:20 UTC; open PRs): #284 panel-dk-size-1, #287
-jst-credit-smooth-1, #288 dfa-grid-1, #289 irish-dose-1, #292 acf-rule-1 (is lag-1 acf the right
-trigger for the second placebo family), #293 panel-tdrop-1 (k-market drops of past panel gates'
-true t; queue 14(i2)), #294 wide-40 (Wright's level claim on W66's panel; no gate), #295 wide-41
-(W68 credit-boom breadth as a world crash dose; queue 16(d)).
+Lanes in flight at the time of writing (22:35 UTC; open PRs): #284 panel-dk-size-1, #287
+jst-credit-smooth-1, #289 irish-dose-1, #292 acf-rule-1 (is lag-1 acf the right trigger for the
+second placebo family), #293 panel-tdrop-1 (k-market drops of past panel gates' true t; queue
+14(i2)), #295 wide-41 (W68 credit-boom breadth as a world crash dose; queue 16(d)), #296
+w66-capital-1 (W66's capital part by episode and source).
 
 ## Lane queue (each from `main`)
 
@@ -483,7 +485,7 @@ true t; queue 14(i2)), #294 wide-40 (Wright's level claim on W66's panel; no gat
    **Answered by #272 (gate-null-6)**: the lean is ordinary (14.9% of nulls for W58's dose with
    random timing, 8.8-12.7% for spike doses), the current rule keeps its size (2.9-4.3%), no
    threshold change; W58's lean and wrong-sign t are reproduced by its 2008 spike (cell P).
-16. From the evening's wide lanes (#274, #275, #278, #281, #282, #286, #291; W59-W66 all fail,
+16. From the evening's wide lanes (#274, #275, #278, #281, #282, #286, #291, #294; W59-W66 all fail,
    counts 126/29/64, bar 0.0008). Do not redo: W59 `income-growth`, W60 `inflation-memory` (US inflation
    persistence, DFA/Hurst/AR-sum, as a US term-premium dose at twelve months), W61
    `claims-slowing` (AC1 of weekly initial claims as a premium dose), W62 `cycle-sync` (Kuramoto
@@ -509,8 +511,14 @@ true t; queue 14(i2)), #294 wide-40 (Wright's level claim on W66's panel; no gat
    with crisis clusters, is post hoc): in flight as #295 wide-41 (W68);
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested);
-   (f) in flight at summary-16 (22:20 UTC): dfa-grid-1 (#288, DFA box-grid jitter and W60/W63
-   power), jst-credit-smooth-1 (#287, wide-38's DEEPER follow-up: JST credit smoothing, real or
-   interpolated), irish-dose-1 (#289, queue 14(i1)), acf-rule-1 (#292), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-40 (#294, Wright's level claim on W66's panel), wide-41 (#295, (d)).
-   Do not start these again. wide-39 (W66) merged as #291.
+   (f) in flight at summary-16 (22:35 UTC): jst-credit-smooth-1 (#287, wide-38's DEEPER
+   follow-up: JST credit smoothing, real or interpolated), irish-dose-1 (#289, queue 14(i1)),
+   acf-rule-1 (#292), panel-tdrop-1 (#293, queue 14(i2)), wide-41 (#295, (d)), w66-capital-1
+   (#296, W66's capital part by episode). Do not start these again. Merged: wide-39 (W66, #291),
+   wide-40 (#294), dfa-grid-1 (#288);
+   (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
+   (or uses all overlapping boxes) before its gate (recommended, not binding; `wide35.dfa_alpha`
+   stays unchanged); W60/W63 are not reopened;
+   (h) WIDER, from wide-40 (#294): a keyless zero-coupon curve per country (central-bank
+   published) for an affine term-premium estimate or a 2y-10y duration-neutral trade, the
+   tradable outcome Wright's level claim needs.
