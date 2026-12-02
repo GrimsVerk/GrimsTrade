@@ -1,6 +1,6 @@
 # reentry-lean-1: is the half-year after a trend re-entry a better-paid phase, out of sample?
 
-Lane `reentry-lean-1` (DEEPER), card written 2026-12-02 about 18:25 UTC **before any number on
+Lane `reentry-lean-1` (DEEPER), card written 2026-12-02 about 18:05 UTC (first commit a7f862a, 18:07) **before any number on
 the data below is computed in this lane** (no sleeve return, phase split or share on any of
 these series has been printed; only the published records of ownvol-indep-1, pooled-2 and
 ownvol-invested-1 were read). Research only: fake money, cached keyless data, no download, no
