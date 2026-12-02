@@ -88,7 +88,7 @@ far shifts k 89-103 (t_k -0.77 to -1.65) have rho_k -0.07 to -0.13: not echoes (
 negative t through a negative rho_k would be positive). Full table in the output.
 
 Reading (no rule): no sign of an inflation-uncertainty premium across these countries; the
-slope is on the wrong side in every cell except the 1991-2007 half (t +0.06), which is flat.
+slope is on the wrong side in every pooled cell except the 1991-2007 half (t +0.06), which is flat (per country CA and CH are positive, CH t +2.92).
 The negative side sits in 2008-2024 (t -3.32) and mostly in 2020-2023 (without those rows t
 -0.48): countries whose inflation became harder to forecast in the 2021-2023 surge saw their
 bonds do worse than the others', the same pattern that turned W60 and W63 negative. That is a
@@ -124,8 +124,12 @@ The card guessed t between -2 and +2 with middle ranks (**t right, ranks wrong**
   the overlap), 2025-11-10 vintage; the 3-month rate is interbank or call money (IMF T-bill or
   discount rate in early years).
 - The outcome panel was seen in W63 (against the DFA dose); only its relation to this dose was
-  new. Seven countries under common inflation targeting after 1991; power is limited (about 235
-  non-overlapping country-years).
+  new. Seven countries under common inflation targeting after 1991; power is limited (about 205
+  non-overlapping country-years, 2,461 / 12).
+- Pre-1991 stretches with only one country defined give D = 0 (demeaned over one country) in
+  the dose and so in the null grids (the IAAFT and shared-phase surrogates are built from the
+  whole defined dose, as in W63 and #284); this touches only the nulls, which are imported or
+  descriptive, not the gate rows.
 - The shared-phase null is a re-implementation of panel-dk-size-1's S (#284, in review), tested
   offline for its two defining properties (values kept per country, one phase per frequency for
   all countries); a review of #284 could change the method.
@@ -133,7 +137,7 @@ The card guessed t between -2 and +2 with middle ranks (**t right, ranks wrong**
 ## Count
 
 W66 counts under W24's mechanism (`inflation-disagreement`; a second dose): **126 mechanisms,
-29 tested by a strategy, none passed; 63 gates (64 if #286's W65 lands first), four kill-only
+29 tested by a strategy, none passed; 64 gates, four kill-only
 passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 =
 0.0008.**
 
