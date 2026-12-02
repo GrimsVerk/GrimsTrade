@@ -309,6 +309,12 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    goes 8 -> 9 of 23 (would pass, description only; D unchanged at -0.029). Its proposed
    convention is open decision 2 above. In flight: #269 calm-drag-2 (fast-vol spikes outside
    crashes, trend state, a trend-gated fast cap; low prior).
+   ownvol-invested-1 (#271, do not redo): sigma from the last 52 invested weeks instead of
+   sigma52 with flat weeks as 0 is dead on K1-K3 (pooled-41 -0.010, SE 0.016; US-A -0.092,
+   SE 0.031; crash loss per share x1.14). sigma52's zeros raise the share for ~6 months after a
+   re-entry, which (post hoc) earns ~2x the usual return per risk. Open from it: (d) check that
+   re-entry phase on data it did not use (pre-1927 P4 stocks, pooled-2 bonds/FX) before any
+   explicit re-entry lean; (e) asset-return sigma (the brief's reading), low prior.
    Open: (a) the same fast-cap books on non-stock single markets (bonds, commodities, FX) with
    their own crash calendars; (b) a loss-gated re-share trigger (fast share < 0.75 x slow AND
    sleeve drawdown >= X; US 1930-1993 must carry it; low prior: a tuned second look at the same
