@@ -30,6 +30,7 @@ import stats  # noqa: E402
 import trend_1926 as t  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import YAHOO_1D_PIN  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
 from grimstrade.data import ETF, Bar  # noqa: E402
@@ -41,7 +42,7 @@ END = harness.TRAIN_END
 COST = 0.0002
 FRENCH = "french/2026-11-12"
 GEO_RAW = "insure-2/raw-2026-11-18/yahoo"
-PROXY_RAW = "yahoo-1d/2026-11-12"
+PROXY_RAW = YAHOO_1D_PIN
 GEO = {
     "N225": "Japan", "GSPTSE": "Canada", "FTSE": "UK", "AORD": "Australia", "HSI": "HongKong",
     "GDAXI": "Germany", "STI": "Singapore", "FCHI": "France", "SSMI": "Switzerland",

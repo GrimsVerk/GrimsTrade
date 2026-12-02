@@ -26,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import smoothscreen1 as ss  # noqa: E402
+from snaps import YAHOO_1D_PIN  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 LAST_YM = 2025 * 12 + 9  # 2025-10: nothing later is screened (held-out year from 2025-11-11)
@@ -669,7 +670,7 @@ def load_yahoo(root: Path) -> list[Item]:
     out = []
     seen = set()
     folders = [
-        ("Yahoo", root / "yahoo-1d/2026-11-12"),
+        ("Yahoo", root / YAHOO_1D_PIN),
         ("Yahoo intl", root / "insure-2/raw-2026-11-18/yahoo"),
         ("Yahoo", root / "data-long-3/yahoo/2026-11-24"),
     ]
