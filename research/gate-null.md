@@ -69,7 +69,7 @@ shows how wide the real null is:
 | JST local equity excess over bills of year s on the market's own relative log return (minus the equal-weight cross-section) over years s-4..s-1, year and market dummies, Driscoll-Kraay 2 lags, 1,056 market-years, 16 markets, outcome years 1884-1977 (wide-37, W64) | 1,000 calendar-year permutations of the whole 1880-1977 excess-return matrix (gating; keeps each year's cross-section and the market-dummy bias) | 1.16 | 16% (15% one-sided, t <= -2) | **off-centre toward the predicted sign** (mean t -0.84, 5% -2.84; null b mean -0.022, the market-dummy small-sample bias of a 4-year own-return block); permuted panels keep a median 531 of the 1,056 rows (the war years scatter); the true t -0.54 sits at the 59th percentile; post-review null with the war gaps kept (median 812 rows): SD 1.07, 5% -2.65, 14.3% one-sided, true t at pct 59.5 |
 | Equal-weight JST world equity minus government bond log return (16 markets, drop list of jst-gates-1) of year t+2 on the Kuramoto order parameter of 12 countries' causal credit-to-GDP cycle phases (JST `tloans`/`gdp`, 5-year change minus its past 10-year mean) of year t, controls Y(t+1), world GDP growth of t, world credit-cycle level, mean `eq_dp`, Newey-West 2 lags, 66 annual rows, dose years 1952-2017 (wide-38, W65, W62's mechanism) | 40 earlier-dose calendars k = 3..42 years; 40 IAAFT surrogates (both gating; phase shown) | 1.05 | 2% | centred-to-negative (median -0.35, 5/95% -1.60/+1.43, extremes -1.94/+2.67 at k 16); IAAFT SD 1.17, 15%, median -0.07; phase SD 1.13, 5%; dose acf1 0.65; the true t +1.13 ranks 5 and 7 |
 | Country's 10-year government bond (OECD monthly-average yield, par-bond rebuild) excess over the local 3-month rate minus the other countries' mean, months m+3..m+14, on the ln residual SD of an AR(4) of trailing-seasonally-adjusted monthly BIS CPI inflation over 120 months (inflation uncertainty) minus its own past 60-month mean, demeaned across countries, controls own relative excess 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,461 country-months 1991-2024, 7 countries (JP, GB, CH, CA, DE, SE, NO; wide-39, W66, W24's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.97); 1,000 shared-phase surrogates of the own dose (descriptive) | 0.85 | 0% | centred, narrow (median +0.18, 5/95% -1.58/+0.95, extremes -1.65/+1.07; k 25-33 echo the true t through rho_k +0.49/+0.35; k 89-103 at -0.8 to -1.7 with rho_k -0.07/-0.13, not echoes); IAAFT SD 1.17, 8%, median +0.09; shared-phase null P(\|t\| >= 2) 6.2%, 95% \|t\| 2.11 (near nominal, unlike W53/W56); the true t -1.59 is on the wrong side (rank 40/41, shared-phase percentile 7.0) |
-| Mean equal-weight JST world equity minus government bond log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 12 countries whose one-sided HP credit-to-GDP gap (JST `tloans`/`gdp`, unbridged) is in the top tercile of its own past; controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 37 annual rows, dose years 1889-1909 and 1919-1934 (wide-41, W68, W51's mechanism) | 40 outcome-forward earlier-dose calendars k = 3..42 years (gating: B(t) against the outcome of t+k+2..t+k+4, no dose exists before the gate); 40 IAAFT surrogates shown (acf1 0.69) | 1.50 | 18% | **off-centre away from the predicted sign** (median +0.45, 5/95% -1.90/+2.47, extremes -2.32/+3.51 at k 25; outcomes reach 1980, across WWII); IAAFT SD 1.09, 2%, median +0.12; phase SD 0.97; dose acf1 0.69; the true t -1.16 ranks 10 |
+| Mean equal-weight JST world equity minus government bond log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 12 countries whose one-sided HP credit-to-GDP gap (JST `tloans`/`gdp`, unbridged) is in the top tercile of its own past; controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 37 annual rows, dose years 1889-1909 and 1919-1934 (wide-41, W68, W51's mechanism) | 40 outcome-forward earlier-dose calendars k = 3..42 years (gating: B(t) against the outcome of t+k+2..t+k+4, no dose exists before the gate); 40 IAAFT surrogates shown (acf1 0.69) | 1.50 | 18% | **off-centre away from the predicted sign** (median +0.45, 5/95% -1.90/+2.47, extremes -2.32 (k 40) / +3.51 (k 25); outcomes reach 1980, across WWII); IAAFT SD 1.09, 2%, median +0.12; phase SD 0.97; dose acf1 0.69; the true t -1.16 ranks 10 |
 | Mean equal-weight JST world government bond minus bill log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 16 countries whose `debtgdp` (unbridged) is in the top tercile of its own past; controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 46 annual rows, dose years 1880-1909 and 1919-1934 (wide-42, W69) | 40 outcome-forward earlier-dose calendars k = 3..42 years (gating: no dose exists before the gate); 40 IAAFT surrogates (gating: acf1 0.89); phase shown | 2.60 | 48% | **off-centre away from the predicted sign** (median -1.51, 5/95% -6.58/+0.87, extremes -7.61 (k 22) / +1.31 (k 4)): a persistent dose echoes (rho_k +0.69..+0.77 at k 3-10) or mirrors (-0.30..-0.68 at k 21-35) the real pairing; IAAFT SD **3.95**, 62%, median -0.52, 5/95% -5.95/+5.79; phase SD 4.64, 68%; the true t +5.87 ranks 1 and 3 |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
@@ -278,7 +278,7 @@ W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R
 only narrow the null on the side that matters, so it could turn a fail into a pass only where
 the true t cleared 2 with the right sign and the rank alone failed. No gate is in that position:
 every one failed on its own t (wrong sign or t < 2), except W32 (parked-gates-1) and W36
-(wide-22), which passed outright and were killed by their replications R32 and R36. Where a null is widened instead (stricter
+(wide-22), which passed outright and were killed by their replications R32 and R36. W69 (wide-42) cleared t 2 and failed on the IAAFT rank alone; its placebos (outcome-forward k >= 3, IAAFT) contain no outcome-window placebo, so the argument does not touch it. Where a null is widened instead (stricter
 placebos, kill-only labels), passing only gets harder. The clustered gates above (few episodes:
 W15, W16, W19, W21-W26, weather-1) would be kill-only by the new step 7, so the count "19 tested, none passed" (19 gates then; 40 now, two kill-only passes, both killed by replication) is weaker evidence against
 borrowed ideas than it sounds, because several gates had little power by design (review-2, 5d).
@@ -790,6 +790,26 @@ p-value, and change nothing about W63's FAIL; (2) a future rolling DFA/Hurst dos
 over box offsets (recommendation; a binding rule needs protocol.md/DECISIONS.md). Record
 `dfa-grid-1.md`.
 
+## Is lag-1 acf the right trigger for the surrogate family? (acf-rule-1, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `acf-rule-1.md` (card
+`cards/acf-rule-1.md`). Lag-1 acf misses a dose that is a slow series plus estimator jitter:
+on synthetic AR(0.99/0.95) + white-noise doses (mean rho1 0.38-0.67) it flags under 2% of draws,
+while a one-year implied root phi_12 = rho_12^(1/12) flags 98-99.7% (AR 0.5/0.7 doses: 9.6% /
+17.3%) and the ARMA ratio rho2/rho1 >= 0.9 flags 75-91% (0%). Of the six gates whose surrogate
+family stayed out (W40, W41, W18, W58, W62, W63), only **W63** is such a dose (rho1 0.694,
+rho2/rho1 0.910, phi_12 0.890); all six failed on sign or t, and the five with a shown family
+rank 20-39 of 41 in it (W18 has none), so none would change under "both". On W60's real bond
+rows the jittery doses kept the current rule's size (shifted only 4.3-5.7%, "both" 3.4-4.0%;
+line 7.3%), so the card's hypothesis fails and **no rule change is proposed**. Proposed only:
+dry runs print rho2/rho1 and phi_L (L one year, inside any detrending window) next to the 0.8
+test and flag "persistent beneath jitter"; a card may then choose "both" (as W50/W57/W59/W65
+did). On W63's own rotation design (clean offsets, 145 draws; a first run with leaky offsets,
+inherited from dfa-grid-1's first run, is superseded and disclosed in the record) "both" would
+have cut false passes from 9.0% to 5.5% at 2.8-4.8 points of power. Observation: W63's oversize
+is its panel DK t (past 2 in 9.0% of rotations, the same draws the shifted-only gate passes),
+which neither rule fixes.
+
 ## Count after W68 (wide-41, 2026-12-02; on `main` after W66, #291)
 
 W68 `credit-boom-breadth` (W51's mechanism, credit expansion foretells lower equity returns, as a
@@ -800,12 +820,12 @@ rows, dose years 1889-1909 and 1919-1934, gated before the dose was public to si
 survey-8's F1 dispute) **fails**: b -0.102 log points a year per unit of B (-2.25% a year per SD
 of 0.221), NW t -1.16 (predicted b < 0), rank 10 of 41 outcome-forward earlier-dose calendars
 (gating; IAAFT 7 of 41 shown by the acf rule, acf1 0.69). R68 (1950-2016) not run. Without the
-outcome windows that touch 1929-1932, t +2.30 (post hoc). The forward calendars (no dose exists
+outcome windows that touch 1929-1932, t +2.30 (carded shown cell 8, not gating). The forward calendars (no dose exists
 before the gate, so each placebo pairs the true dose with a later outcome) gave a wide null (SD
 1.50) leaning away from the predicted sign. Counted under W51's mechanism and one gate row:
 **126 mechanisms, 29 tested by a strategy, none passed; 65 gates, four kill-only passes (W32,
 W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.** W67 is
-unused so far (wide-40 ran no gate); the lead may renumber W68 to W67 at merge.
+unused (wide-40 ran no gate), as W42 and W52 are.
 
 ## Count after W69 (wide-42, 2026-12-02; on `main` after W66, #291, plus W68, #295)
 
@@ -818,7 +838,7 @@ B (+1.82% a year per SD of 0.180), NW t +5.87 (predicted b > 0), rank 1 of 41 ou
 earlier-dose calendars and **3 of 41 IAAFT surrogates** (both gating by the acf rule, acf1 0.89).
 R69 (1950-2016) not run. The IAAFT null is very wide (SD 3.95, 62% of surrogates past |2|): for an
 annual dose this persistent on 46 overlapping rows the NW t alone means little, and the decisive
-number is the surrogate rank (about p 0.07). The forward calendars echo or mirror the real
+number is the surrogate rank (3 of 41, about p 0.07, resolved only to 1/41 with a standard error near 0.04). The forward calendars echo or mirror the real
 pairing through the dose's persistence (rho_k +0.77 to -0.68), so their rank 1 says little. The
 dry run's descriptive 1914 regime line flagged the easy side (dose and outcome both higher after
 1914). One new mechanism and one gate row: **127 mechanisms, 29 tested by a strategy, none
