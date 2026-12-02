@@ -508,3 +508,18 @@ overlaps 2008-2010, t -1.61; the as-known rows alone (2016Q2-2024Q3) have the op
 +3.16). Counted under W51's mechanism (as W41n under W41): **118 mechanisms, 29 tested by a
 strategy, none passed; 50 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
 replication; family bar p < 0.10 / 118 = 0.00085.** W52 is unused.
+
+## Slow panel doses: an off-centre shifted null is ordinary (gate-null-5, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `gate-null-5.md` (card
+`cards/gate-null-5.md`) simulated slow panel doses (AR(2) with 8-15-year peaks, or fitted to
+W53's own dose; partly common across markets; demeaned by quarter) against W53's real
+21-market outcome panel. The shifted family's median sat >= 1 family SD off zero in 3.5-41% of
+nulls (41% for the dose most like W53's), yet the status-quo "both" rule kept its size
+(2.9-3.6% false passes), and a lean toward the predicted sign was no more common among false
+passes than among true ones (under cyclic doses it made a pass less likely). W53's lean came
+from shifts nearly orthogonal to its dose (k 27-33, rho -0.08..-0.18), not from echoes. No
+remedy was needed; centring would have failed W53 (-1.80) at a power cost of up to 4.7 points;
+in-phase shifts have no period to use for W53's dose; per-market circular shifts kept size in
+the simulation but were off-centre (+0.97) on W53's real, trending dose. W39's shifted null
+leaned away from its predicted sign, not toward it; only W33 and W53 leaned toward theirs.
