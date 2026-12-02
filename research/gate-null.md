@@ -62,6 +62,7 @@ shows how wide the real null is:
 | Country's French USD market minus the other French markets, July t+1..June t+2, on the current-account balance (World Bank WDI, % of GDP) minus its own past five-year mean, demeaned by year (usable from 1 July t+1, fixed lag), controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 710 country-years 1977-2023, 21 markets (wide-33, W57) | 20 earlier-dose calendars k = 2..21 years (rank 1 of 21 needed); 40 IAAFT surrogates per market (both gating) | 1.01 | 0% | centred (median +0.17, 5/95% -1.61/+1.33, extremes -1.79/+1.78); IAAFT surrogates SD 1.00, 2%, median +0.12, extremes -1.77/+2.93; dose acf1 0.54; the true t +1.91 is on the wrong side |
 | TLT 4-week return from the close of the first bar >= w + 9 days on ln of the primary dealers' weekly Treasury fails to deliver (NY Fed) minus its mean over the past 52 weeks of the same series segment, four TLT past-return controls, Newey-West 4 lags, 1,021 weeks 2004-03..2025-10 (wide-33, W58) | 40 earlier-dose calendars k = 27..105 weeks (odd); 40 IAAFT surrogates (shown only: dose acf1 0.68) | 0.91 | 12% | **off-centre toward the predicted sign** (median -0.30, 5/95% -2.12/+0.69, extremes -2.44/+0.98: five of the six shifts k 95-105, about two years earlier, past -2); IAAFT surrogates wider, SD 1.45, 18%, extremes -3.19/+3.22; the true t +1.16 is on the wrong side |
 | Country's French USD market (US: CRSP) minus the other 17, twelve months after quarter d, on the one-year real log growth of household disposable income (Dallas Fed IHPD RPDI) from the IHPD release known at d (as-known from 2013Q4, lagged first release hp1102 to 2012Q1; no dose 2012Q2-2013Q3) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,030 market-quarters 1978-2024, 18 markets (wide-34, W59) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.07 | 10% | median -0.44, but the extremes on the **positive** side (5/95% -1.18/+2.21, max +2.66; k 24-27, six to seven years earlier, all past +2) with rho_k pooled and within inside +-0.09 (not echoes; post hoc corr(t_k, rho_k) +0.40); IAAFT surrogates SD 1.09, 5%, median +0.34, extremes -2.18/+1.98; dose acf1 0.72 (a one-year growth); the true t -0.23 sits in the middle of both |
+| Equal-weight JST world equity excess over bills (16 markets, drop list of jst-gates-1) of year t+2 on the Kuramoto order parameter of 17 countries' causal growth-cycle phases (JST `rgdpmad`) of year t, controls Y(t+1), world GDP growth of t, mean `eq_dp`, Newey-West 2 lags, 69 annual rows, dose years 1950-2018 (wide-36, W62) | 40 earlier-dose calendars k = 3..42 years; 40 IAAFT surrogates (shown only: dose acf1 0.42; phase shown too) | 1.11 | 5% | centred-to-positive (median +0.37, 5/95% -1.70/+1.76, extremes -2.12/+3.08 at k 20); IAAFT SD 1.32, 10%, median -0.28 (the dose ends on the 2020 spike, so IAAFT draws carry one extreme year); phase SD 0.98, 2% |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -239,6 +240,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W57 `deficit-premium` (wide-33) | k = 2..21 years, earlier only (rank 1 of 21 needed), plus 40 IAAFT surrogates per market (both gating) | not used (earlier only) | t +1.91 (predicted < 0), -t rank 21 of 21; surrogate rank 40 of 41 | no: wrong sign; R57 not run |
 | W58 `settlement-fails` (wide-33) | k = 27..105 weeks (odd), earlier only; 40 IAAFT surrogates shown only (acf1 0.68) | not used (earlier only) | t +1.16 (predicted < 0), -t rank 41; surrogate rank 34 | no: wrong sign; R58 not run |
 | W59 `income-growth` (wide-34, counted under W38's mechanism) | k = 13..52 quarters, earlier only, plus 40 IAAFT surrogates per market (both gating); a dose with one more year of lag for the 8 interpolated markets must pass too | not used (earlier only) | t -0.23 (predicted < 0), rank 23; surrogate rank 14; one more year of lag t -0.38 | no: fails t and both ranks; R59 not run |
+| W62 `cycle-sync` (wide-36) | k = 3..42 years, earlier only; 40 IAAFT surrogates shown only (acf1 0.42) | not used (earlier only) | t -0.21 (predicted > 0), rank 26 of 41; surrogate rank 20 | no: wrong sign; R62 not run |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -619,3 +621,19 @@ real wage growth) not run. Counted under W38's mechanism (a second dose, as W56 
 W60 (`dealer-repo-strain`, Lane queue 15(b)) scored 2 and was not gated: the id W60 is unused.
 **122 mechanisms, 29 tested by a strategy, none passed; 57 gates, four kill-only passes (W32,
 W36, W45, W53), each killed by its replication; family bar p < 0.10 / 122 = 0.00082.**
+
+## Count after W62 (wide-36, 2026-12-02; on `main` after W59, with open #275's W60 and W61)
+
+W62 `cycle-sync` (physics of coupled oscillators on national business cycles: the Kuramoto order
+parameter r(t) of 17 countries' growth-cycle phases from JST real GDP per capita, phases from a
+causal phase plane of growth minus its past ten-year mean; used from mid t+1, so the outcome is
+the equal-weight JST world equity excess return over bills of year t+2; controls last year's
+world excess return, world GDP growth of year t, mean dividend yield; 69 annual rows, dose years
+1950-2018) **fails on the sign**: b -0.016 log points per unit of r (-0.33% per SD of 0.20), NW
+t -0.21 against a predicted b > 0, rank of t 26 of 41 earlier-dose calendars and 20 of 41 IAAFT
+surrogates (shown only, acf1 0.42). R62 (dose years 1901-1936) not run. Every shown cell has
+|t| < 1.3 (two-sided Hilbert phases, not as-known, t -0.94; correlation concordance t -0.09).
+One new mechanism and one gate row: **125 mechanisms, 29 tested by a strategy, none passed; 60
+gates, four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar
+p < 0.10 / 125 = 0.0008.** (If #275 is not merged first: 123 mechanisms, 58 gates, bar
+0.00081.)
