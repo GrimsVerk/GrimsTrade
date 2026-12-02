@@ -671,7 +671,58 @@ def part_c(gates: Sequence[Gate]) -> tuple[list[str], dict[str, float]]:  # prag
     return lines, shares
 
 
+def channel(
+    rows: Sequence[hc.Row], dose: hc.Dose, ex: Mapping[tuple[str, int], Sequence[float]], k: int
+) -> tuple[float, float]:
+    """Within-market corr of the shifted dose D(i, d - k) with L6(i, d) and L9(i, d) over the
+    rows with both defined: the link the outcome's own reversal needs to reach a placebo."""
+    by: dict[str, list[tuple[float, float, float]]] = {}
+    for r in rows:
+        i, d = r[0], r[1]
+        if (i, d) in ex and d - k in dose.get(i, {}):
+            by.setdefault(i, []).append((dose[i][d - k], *ex[(i, d)]))
+    dm = np.concatenate([np.array(v) - np.array(v).mean(axis=0) for v in by.values() if len(v) > 2])
+    c = np.corrcoef(dm.T)
+    return float(c[0, 1]), float(c[0, 2])
+
+
+def posthoc() -> None:  # pragma: no cover - needs the cache
+    """Shown after the card's run (post hoc): per gate, mean over its leaning band and over all
+    k of the within-market corr of D(i, d - k) with L6 and L9 at d (the transmission link)."""
+    p = panels()
+    lines = [f"# panel-cycle-1 post hoc, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
+    lines += [
+        "Within-market corr of the shifted dose D(i, d - k) with the outcome's own L6 / L9 at d",
+        "(rows R'). The outcome's reversal (b < 0 on L6, L9) can push a placebo t_k negative only",
+        "through a positive corr here (and positive t_k through a negative one).",
+        "",
+        "| Gate | band k | mean corr with L6 / L9 over the band | over all k 13-52 "
+        "| max abs over k |",
+        "|---|---|---|---|---:|",
+    ]
+    for g in load_gates(p):
+        band = GATE_BANDS[g.name]
+        ex = lag_extra(g.rows, g.e)
+        cs = {k: channel(g.rows, g.dose, ex, k) for k in SHIFTS}
+        inb = [cs[k] for k in SHIFTS if band[0] <= k <= band[1]]
+        a6, a9 = float(np.mean([c[0] for c in inb])), float(np.mean([c[1] for c in inb]))
+        b6 = float(np.mean([c[0] for c in cs.values()]))
+        b9 = float(np.mean([c[1] for c in cs.values()]))
+        mx = max(max(abs(c[0]), abs(c[1])) for c in cs.values())
+        lines.append(
+            f"| {g.name} | {band[0]}-{band[1]} | {a6:+.2f} / {a9:+.2f} | {b6:+.2f} / {b9:+.2f} | "
+            f"{mx:.2f} |"
+        )
+    lines.append("")
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / "panel-cycle-1-posthoc.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 def main() -> None:  # pragma: no cover - needs the cache
+    if len(sys.argv) > 1 and sys.argv[1] == "posthoc":
+        posthoc()
+        return
     p = panels()
     lines = [f"# panel-cycle-1, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
     lines += part_a(p)
