@@ -531,3 +531,9 @@ Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; af
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | patent-surge | Patent administration (US utility grants by country of first inventor) | dead (gate W50, patent-gate-1) | [card](cards/patent-gate-1.md) | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of FRED release 486 counts minus the year's cross-country mean (count usable from 1 July t+1: lead's fixed-lag convention), controls own excess 12/36 months, country dummies, 534 country-years 1993-2020: b +2.44% per unit (SD 0.076), t +0.39, ranks 4/13 shifted and 12/41 IAAFT; 1 January t+2 lag t -0.31; three-year growth t +0.54. Revision check not possible (no older table reachable). Do not redo. [result](results/patent-surge.md) |
+
+## conformal-1: distribution-free loss cap (`conformal-1.md`, card `cards/conformal-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| conformal-cap | Statistics (adaptive conformal inference, Gibbs and Candes 2021) | dead (K1, K2; conformal-1) | [card](cards/conformal-1.md) | `tsmom12` x min(1, C / ACI bound on next week's loss), C 1.5%, alpha 0.10, gamma 0.005, score = loss / own-vol's sigma52. Six 1997-2025 against weekly own-vol at the same share 0.77: breaches 112 vs 109, worst drawdown 19.8% vs 17.2%, Sharpe d -0.000 (SE 0.027); US 1930-1993 the same picture. The bound misses 21-38% of fast-crash weeks (target 10%): ACI adapts only after a miss, i.e. after the fall. Do not redo with this score; a faster forecast in the score would be a different rule. [result](results/conformal-1.md) |
