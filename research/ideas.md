@@ -524,6 +524,14 @@ Count after this run: 116 mechanisms, 29 tested by a strategy, 47 gates (W48, W4
 | bank-births | Population ecology (overshoot of the commercial-bank population: de novo charter waves) | dead (gate W49, wide-31) | [card](cards/wide-31b.md) | ln(1 + 12-month count of de novo commercial banks, FDIC institutions API) minus its past 60-month mean, row m entering at the end of m+4, months m+5..m+16, 402 months 1991-2024: b -2.04% per unit (SD 0.733), t -1.20, ranks 14 and 6 of 41 (IAAFT); without 2009-2013 t +0.84. Do not redo. [result](results/bank-births.md) |
 | wide-31-filtered-set | Epidemiology, labour economics, transport, energy economics, labour-market flows | filtered (wide-31) | - | S3 `flu-season` (duplicate of wide-23 C8), S4 `overtime-hours` (W36 channel, scored 4), S5 `vehicle-miles` (duplicate activity trace), S6 `energy-burden` (no signed channel, scored 4; 3 in tries.md was an addition slip), S7 `quits-confidence` (power: JOLTS from 2000). [write-up](wide-31.md) |
 
+## patent-gate-1: patent administration (wide-27's O1 gated under the lead's fixed-lag convention)
+
+Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; after wide-31's W48-W49, re-based at merge), three kill-only passes (W32, W36, W45), each killed by its replication; family bar p < 0.10 / 117 = 0.00085. Write-up [patent-gate-1.md](patent-gate-1.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| patent-surge | Patent administration (US utility grants by country of first inventor) | dead (gate W50, patent-gate-1) | [card](cards/patent-gate-1.md) | Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of FRED release 486 counts minus the year's cross-country mean (count usable from 1 July t+1: lead's fixed-lag convention), controls own excess 12/36 months, country dummies, 534 country-years 1993-2020: b +2.44% per unit (SD 0.076), t +0.39, ranks 4/13 shifted and 12/41 IAAFT; 1 January t+2 lag t -0.31; three-year growth t +0.54. Revision check not possible (no older table reachable). Do not redo. [result](results/patent-surge.md) |
+
 ## conformal-1: distribution-free loss cap (`conformal-1.md`, card `cards/conformal-1.md`)
 
 | Idea | Field | Status | Card | Note |
