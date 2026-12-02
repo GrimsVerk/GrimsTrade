@@ -222,19 +222,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W48 `inventory-build` (wide-31) | k = 25..103 months, earlier only, plus 40 phase surrogates (both gating) | not used (earlier only) | t +0.58 (predicted < 0), rank 26; surrogate rank 29 | no: wrong sign |
 | W49 `bank-births` (wide-31) | k = 25..103 months, earlier only, plus 40 IAAFT surrogates (both gating) | not used (earlier only) | t -1.20 (predicted < 0), rank 14; surrogate rank 6 | no: t > -2 |
 | W50 `patent-surge` (patent-gate-1) | k = 2..13 years, earlier only (rank 1 of 13 needed), plus 40 IAAFT surrogates (both gating) | not used (earlier only) | t +0.39 (predicted > 0), rank 4 of 13; surrogate rank 12 of 41 | no: t < 2 |
+| W51 `card-credit` (wide-32) | k = 25..103 months, earlier only, plus 40 phase surrogates (both gating) | not used (earlier only) | t -0.42 (predicted < 0), rank 16; surrogate rank 16 | no: t > -2 |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **48 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **49 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50; W42 is unused: **117 mechanisms, 29 tested by a strategy, 48 gates,
-family bar p < 0.10 / 117 = 0.00085**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51; W42 is unused: **118 mechanisms, 29 tested by a strategy, 49 gates,
+family bar p < 0.10 / 118 = 0.00085**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W18 and the replications R32, R36 and R45 (summary-6 added the
+weather-1 and weather-2, W27-W41, W43, W44, W45, W46, W47, W48, W49, W50, W51, W18 and the replications R32, R36 and R45 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Three passed (W32, W36
 and W45, all kill-only), and each was killed by its replication (R32, R36, R45).
 
@@ -459,3 +460,32 @@ re-based at merge from the card's 114 / 29 / 45): one more mechanism and one mor
 **117 mechanisms, 29 tested by a strategy, none passed; 48 gates, three kill-only passes (W32,
 W36, W45), each killed by its replication; family bar p < 0.10 / 117 = 0.00085.** The revision check of the counts could not be done (no older
 USPTO table reachable from this machine; `patent-gate-1.md`).
+
+## Shared regime break: the shifted null favours one sign (gate-null-4, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `gate-null-4.md` (card
+`cards/gate-null-4.md`) simulated slow AR(1) doses against the real 1991-2024 US 12-month
+outcome. When the dose steps down 1 SD at 2009-01 (the rally's start), the status-quo "both"
+rule falsely passes a b < 0 prediction in 9.3-11.8% of nulls and a b > 0 prediction in
+0.4-0.5% (no break: 2.9-4.2%); a 0.5 SD step or a five-year dip gives 6-10% against under 2%.
+The earlier-dose calendars (moved 2-9 years) and the phase surrogates (no date) do not share
+the true dose's alignment with the break. A gate whose predicted sign agrees with the sign of
+its dose's post-2008 shift is on the easy side; W44, W49 and W36 were (W36 passed shifted-only,
+and centring its t on the shifted median, -0.44, would have failed it). No 1991-2024 gate
+verdict flips under any remedy tried (centring, a post-2008 dummy, pre-2009 rows); none met
+the card's size-and-power bar, so none is proposed. Replication in another period stays the
+guard.
+
+## Count after W51 (wide-32, 2026-12-02; re-based on `main` 035a2e1 after W48-W50)
+
+W51 `card-credit` (household finance: 12-month growth of revolving consumer credit minus its
+past five-year mean, all from the ALFRED vintage known at the end of the decision month; the
+lagged first vintage before 1996-12; US market over the next twelve months, controls the
+market's past return and realised variance) **fails**: b -12.4% per unit, t -0.42, rank 16 of 41
+earlier-dose calendars and 16 of 41 phase surrogates (end mismatch 0.95 SD; acf1 0.947). R51 not
+run. Relative to the count after patent-gate-1 (W50): one more mechanism and one more gate row: **118 mechanisms, 29
+tested by a strategy, none passed; 49 gates, three kill-only passes (W32, W36, W45), each killed
+by its replication; family bar p < 0.10 / 118 = 0.00085.** The shifted null was narrow (SD 0.96, none
+past 2) with a slow wave across k; the phase surrogates were wider (SD 1.53, 23% past 2). What
+sign there is comes from 2008-10 (without it t +0.21).
+

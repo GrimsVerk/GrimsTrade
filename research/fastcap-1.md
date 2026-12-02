@@ -132,6 +132,13 @@ studied, this is where to start.
 
 ## Card against run (deviations and disclosures)
 
+- Review note (2026-12-02): the fast books get an expanding k but the twin a constant in-sample
+  k, which gives the twin more than matched exposure. With a constant in-sample k for the fast
+  forecasts too (reviewer's run): d -0.135 (SE 0.069) EWMA and -0.188 (SE 0.092) range, so K3
+  still fails; about a quarter of the gap comes from this asymmetry. On the US 1930-1993 set
+  some rebound legs overlap the next crash window (1931-02, 1937-08, 1941-09), so K2 counts some
+  days twice there; this follows the card's definition and hits both books alike.
+
 - None in the data, forecasts, rules, settings, windows, measures or kill rule.
 - US windows: the card's rule merges overlapping 92-day legs, so several US "fast" windows are
   long bear-market stretches (1931-02-24..1932-01-05, 1934-02..07, 1946-06..11, 1974-04..10;
