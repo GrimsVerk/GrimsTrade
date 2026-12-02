@@ -1,6 +1,6 @@
 # wide-31b card: `bank-births`, does the US market earn less after a wave of new banks?
 
-Lane wide-31, written 2026-12-02 (about 12:10 UTC), **before any return was read for this
+Lane wide-31, written 2026-12-02 (about 11:59 UTC), **before any return was read for this
 rule** (card pushed first; the commit time is in git). Field: population ecology
 (overshoot of a population above its carrying capacity, then die-off) applied to the
 population of US commercial banks. Candidate S2 of `research/wide-31.md`. Gate **W49**

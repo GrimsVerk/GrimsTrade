@@ -1,6 +1,6 @@
 # wide-31 card: `inventory-build`, does the US market earn less after firms build inventories fast?
 
-Lane wide-31, written 2026-12-02 (about 12:05 UTC), **before any return was read for this
+Lane wide-31, written 2026-12-02 (about 11:58 UTC), **before any return was read for this
 rule** (card pushed first; the commit time is in git). Field: operations management /
 production economics (inventory investment read through the q-theory of investment).
 Candidate S1 of `research/wide-31.md`. Gate **W48** (W47 was wide-30; another lane holds W50),

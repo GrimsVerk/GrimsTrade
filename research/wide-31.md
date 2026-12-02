@@ -47,7 +47,7 @@ q-theory, investment rate, capex.
 - **Not found**: any inventory or q-theory investment variable, any count of new banks,
   manufacturing overtime, vehicle miles, the energy share of consumer spending, JOLTS quits.
 
-## Step 2. Seven mechanisms, scored (2026-12-02, about 12:00-12:05 UTC, before any price was read)
+## Step 2. Seven mechanisms, scored (2026-12-02, about 11:55-11:58 UTC, before any price was read)
 
 **Timing and disclosure.** This table was drafted before the cards and pushed with them
 (the commit time is in git). Before the table: robots.txt of fred.stlouisfed.org,
