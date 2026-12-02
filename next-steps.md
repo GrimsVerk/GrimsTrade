@@ -250,13 +250,19 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    skip it unless the owner provides a generic project contact.
-5. Engineering (from #250, #252, #264; (a), (b), (d), (e) done in eng-latest-1, #264). Open:
-   (b') optional: a fresh eu-2..eu-8c fee run on today's gym with the fixed `eu2.fixed_fees`
-   (needs `eu1_data.py build` and run files; a NEW measurement with new tries rows, not a
-   re-score; low value); (c) a CI warning when a PR touches `src/grimstrade/strategies/*` (the
-   daily fingerprint hashes whole files); (f) a CI check that flags cache picks by
-   `sorted(...)[-1]` or `iterdir()` that bypass `snaps.latest_dated`; (g) pin the hard-coded
-   `yahoo-1d/2026-11-12` snapshot paths to named constants.
+5. Engineering (from #250, #252, #264; (a), (b), (d), (e) done in eng-latest-1, #264; (c), (f),
+   (g) done in eng-ci-2, #283). Open: (b') optional: a fresh eu-2..eu-8c fee run on today's gym
+   with the fixed `eu2.fixed_fees` (needs `eu1_data.py build` and run files; a NEW measurement
+   with new tries rows, not a re-score; low value). Done in #283: (c) `ci.yml` now also runs on
+   pull requests, with one warning-only job (`scripts/strategy-edit-warning.py`) that annotates
+   any changed `src/grimstrade/strategies/*` or `signals.py` file; the full checks still run
+   only on `main`. (f) `tests/test_cache_picks.py` fails on `sorted(...)[-1]`, `max/min` over a
+   folder listing and `iterdir()/listdir()/scandir()` in `src/` and `research/` unless the line
+   is on its allowlist with a reason (wide33b's DGS10 pick now uses `latest_dated`, same file).
+   (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
+   `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
+   `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
+   spelled out; same treatment if wanted.
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
