@@ -537,3 +537,9 @@ Count after this run: 117 mechanisms, 29 tested by a strategy, 48 gates (W50; af
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | conformal-cap | Statistics (adaptive conformal inference, Gibbs and Candes 2021) | dead (K1, K2; conformal-1) | [card](cards/conformal-1.md) | `tsmom12` x min(1, C / ACI bound on next week's loss), C 1.5%, alpha 0.10, gamma 0.005, score = loss / own-vol's sigma52. Six 1997-2025 against weekly own-vol at the same share 0.77: breaches 112 vs 109, worst drawdown 19.8% vs 17.2%, Sharpe d -0.000 (SE 0.027); US 1930-1993 the same picture. The bound misses 21-38% of fast-crash weeks (target 10%): ACI adapts only after a miss, i.e. after the fall. Do not redo with this score; a faster forecast in the score would be a different rule. [result](results/conformal-1.md) |
+
+## ecy-parts-1: which input carries `ecy-trend`'s train edge (`ecy-parts-1.md`, card `cards/ecy-parts-1.md`)
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| cape-infl-trend | Valuation tilt inside the trend rule, without the bond yield | dead (tested, ecy-parts-1) | [card](cards/ecy-parts-1.md) | `ecy-trend` with the 10-year yield frozen: train +0.08 (p 0.008, January points) / +0.04 (p 0.21, from 1953), OOS 1990-2025 +0.01 (p 0.37) over `tsmom12-m`, below `ecy-trend` everywhere. Attribution: CAPE yield adds nothing to `ecy-trend`'s train edge (98% / 133% kept without it); the yield and inflation legs carry it; `ecy-trend` stays parked. |
