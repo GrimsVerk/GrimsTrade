@@ -358,9 +358,11 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
    (at most 2 near-linear years per country-period). Of wide-38's ten flagged post-1950
-   country-periods, six are real persistence that BIS shows too, and CAN, FIN, SWE 1985-2017
-   are more persistent in JST than in BIS Q4. R53, R54 and W65 touch interpolated years in
-   1-3% of dose cells. For JST credit cards, screen the **unbridged** series: a linear bridge
+   country-periods, six are real persistence by the card's rule (BIS Q4 also flagged; DNK and
+   USA 1950-84 only on BIS VR(6)), CAN, FIN, SWE 1985-2017 are more persistent in JST than in
+   BIS Q4, DEU disagrees. Own-country cells touch interpolated years in 1-3% (card), but what
+   the doses actually read (post hoc): W65's r(t) 74% of dose years (92% with its bridged
+   gaps), R53 28% and R54 7% of demeaned cells, each touch at weight ~1/N. For JST credit cards, screen the **unbridged** series: a linear bridge
    over war gaps fires the equal-step flag (DEU 1914-1949). Open: FIN's JST change leads BIS by
    a year in 1985-2017 (post hoc); the pre-1950 flags have no external check.
 14. Cross-country panel gates (W53-W56 on 21 markets, #255, #258, #261, #265: all dead;

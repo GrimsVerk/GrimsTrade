@@ -1,4 +1,4 @@
-# jst-credit-smooth-1 results (run 2026-12-02 21:49 UTC)
+# jst-credit-smooth-1 results (run 2026-12-02 22:10 UTC)
 
 Card: `research/cards/jst-credit-smooth-1.md`. Code: `research/lib/jstcreditsmooth1.py`.
 JST R6 (CC BY-NC-SA 4.0): statistics only. BIS via FRED (cached 2026-12-02, latest
@@ -109,6 +109,21 @@ Chance baseline: the same statistic on BIS (H + N) annual Q4 credit to GDP (rati
 | USA | 1950-1984 | smoothed (1b 1c; acf1 +0.34; n 35) | smoothed (1b 1c; acf1 +0.34; n 35) | smoothed (1c; acf1 +0.03; n 35) | smoothed (1c; acf1 +0.20; n 35) |
 | USA | 1985-2017 | smoothed (1a 1b 1c 3a; acf1 +0.76; n 33) | smoothed (1a 1b 1c 3a; acf1 +0.76; n 33) | smoothed (1a 1b 1c 3a; acf1 +0.75; n 33) | smoothed (1a 1b 1c 3a; acf1 +0.83; n 33) |
 
+Whole overlap, matched years (card statistic 2's shown cell; added after review of #287):
+
+- AUS 1977-2020: JST smoothed (1b 1c 3a; acf1 +0.42; n 43); BIS Q4 smoothed (1a 1b 1c 3a; acf1 +0.62; n 43)
+- CAN 1969-2020: JST smoothed (1b 1c 3a; acf1 +0.45; n 51); BIS Q4 raw (-; acf1 +0.25; n 51)
+- CHE 1999-2020: JST raw (-; acf1 -0.14; n 21); BIS Q4 raw (-; acf1 -0.18; n 21)
+- DEU 1970-2020: JST raw (-; acf1 +0.18; n 50); BIS Q4 raw (-; acf1 +0.21; n 50)
+- DNK 1994-2020: JST smoothed (1a 1b 1c 3a; acf1 +0.70; n 26); BIS Q4 smoothed (1c; acf1 +0.19; n 26)
+- FIN 1970-2020: JST smoothed (1a 1b 1c 3a; acf1 +0.58; n 50); BIS Q4 raw (-; acf1 +0.19; n 50)
+- GBR 1976-2020: JST smoothed (1a 1b 1c 3a; acf1 +0.62; n 44); BIS Q4 smoothed (1b 1c 3a; acf1 +0.44; n 44)
+- ITA 1960-2020: JST smoothed (1b 1c 3a; acf1 +0.41; n 60); BIS Q4 smoothed (1b 1c 3a; acf1 +0.42; n 60)
+- JPN 1964-2017: JST raw (-; acf1 +0.31; n 53); BIS Q4 smoothed (1b 1c 3a; acf1 +0.42; n 53)
+- NOR 1975-2020: JST raw (-; acf1 +0.14; n 45); BIS Q4 raw (-; acf1 +0.26; n 45)
+- SWE 1980-2020: JST smoothed (1a 1b 1c 3a; acf1 +0.58; n 40); BIS Q4 raw (-; acf1 +0.46; n 40)
+- USA 1947-2020: JST smoothed (1a 1b 1c 3a; acf1 +0.52; n 73); BIS Q4 smoothed (1b 1c 3a; acf1 +0.43; n 73)
+
 ## 3. Agreement over the overlap (annual Q4; tloans vs BIS H + N)
 
 | Country | overlap | corr level | corr dln | SD ratio J/B | corr J(t),B(t+1) | corr J(t),B(t-1) | acf1 J | acf1 B | corr dln 1985-2017 |
@@ -188,6 +203,16 @@ Shown: thh vs BIS H and tbus vs BIS N (17 countries with a cached BIS series).
 | R54 | tbus/gdp, s and s-3 | 364 | 1% | no | JPN 8% |
 | W65 d(t) 1952-2017 | ln(tloans/gdp), t and t-5 (+ bridged years) | 792 | 2% (interp. only 2%) | no | AUS 2%, CAN 6%, CHE 6%, ITA 6% |
 | W65 d(t) 1910-2017 | ln(tloans/gdp), t and t-5 (+ bridged years) | 1296 | 3% (interp. only 1%) | no | AUS 4%, CAN 4%, CHE 4%, DEU 15%, ITA 4%, JPN 2%, NOR 10% |
+
+### 6b. Post hoc (review of #287): touches counted over what each dose actually reads
+
+The card's cells above count only a country's own values. W65's dose is one order parameter r(t) per year built from all 12 countries' phases, which read L(t-30..t) (5-year change, 10-year trend, 15-year SD window, one-year velocity); R53/R54's dose is demeaned across countries, so each cell reads every country's x at s (values at s and s-3). A touched value enters with weight about 1/N (1/12 in W65), and each stretch is 2 years, so a touch is a small share of the dose.
+
+| Gate | what is read | dose units | touched (interpolated) | touched (+ W65 bridged) |
+|---|---|---:|---:|---:|
+| W65 | all 12 countries' L(t-30..t) | 66 dose years | 49 (74%) | 61 (92%) |
+| R53 | every country's thh/gdp at s and s-3 (demean) | 415 cells | 118 (28%; via BEL, GBR) | n/a |
+| R54 | every country's tbus/gdp at s and s-3 (demean) | 364 cells | 24 (7%; via JPN) | n/a |
 
 Interpolated years of thh and tbus (all transforms), 17 countries:
 

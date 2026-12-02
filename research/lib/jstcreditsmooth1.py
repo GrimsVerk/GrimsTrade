@@ -432,6 +432,17 @@ def main() -> None:  # pragma: no cover - needs the cache
             _, bms = matched(jr, bm, a, b)
             scr[(c, a)] = (w, js, bs)
             L.append(f"| {c} | {a}-{b} | {w} | {js} | {bs} | {bms} |")
+    L += [
+        "",
+        "Whole overlap, matched years (card statistic 2's shown cell; added after review of #287):",
+        "",
+    ]
+    for c in W65:
+        b4 = annual_q4(bq["P"].get(c, {}))
+        jr = jratio("tloans", c)
+        ov = sorted(y for y in b4 if y in jr)
+        jw, bw = matched(jr, b4, ov[0] + 1, ov[-1])
+        L.append(f"- {c} {ov[0]}-{ov[-1]}: JST {jw}; BIS Q4 {bw}")
 
     # 3. agreement
     L += [
@@ -569,6 +580,57 @@ def main() -> None:  # pragma: no cover - needs the cache
             f"| W65 d(t) {span[0]}-{span[1]} | ln(tloans/gdp), t and t-5 (+ bridged years) | "
             f"{len(cells_)} | {_pct(sh)} (interp. only {_pct(only_i)}) | {touch_label(sh)} | "
             f"{', '.join(byc) or '-'} |"
+        )
+    # 6b. post hoc (review of #287): what the gates' doses actually read
+    L += [
+        "",
+        "### 6b. Post hoc (review of #287): touches counted over what each dose actually reads",
+        "",
+        "The card's cells above count only a country's own values. W65's dose is one order "
+        "parameter r(t) per year built from all 12 countries' phases, which read L(t-30..t) "
+        "(5-year change, 10-year trend, 15-year SD window, one-year velocity); R53/R54's dose "
+        "is demeaned across countries, so each cell reads every country's x at s (values at s "
+        "and s-3). A touched value enters with weight about 1/N (1/12 in W65), and each "
+        "stretch is 2 years, so a touch is a small share of the dose.",
+        "",
+        "| Gate | what is read | dose units | touched (interpolated) | touched (+ W65 bridged) |",
+        "|---|---|---:|---:|---:|",
+    ]
+    bad_i = {c: union(interp["tloans"][c]) for c in W65}
+    bad_b = {}
+    for c in W65:
+        _, filled = bridge({y: math.log(v) for y, v in jratio("tloans", c).items()})
+        bad_b[c] = bad_i[c] | filled
+    yrs = list(range(1952, 2018))
+    ti = [t for t in yrs if any(y in bad_i[c] for c in W65 for y in range(t - 30, t + 1))]
+    tb = [t for t in yrs if any(y in bad_b[c] for c in W65 for y in range(t - 30, t + 1))]
+    L.append(
+        f"| W65 | all 12 countries' L(t-30..t) | {len(yrs)} dose years | {len(ti)} "
+        f"({_pct(len(ti) / len(yrs))}) | {len(tb)} ({_pct(len(tb) / len(yrs))}) |"
+    )
+    for gate, v in (("R53", "thh"), ("R54", "tbus")):
+        xr = r53.ratio_change(q[v], q["gdp"])
+        rows = r53.rows_for(e, h.demean(xr))
+        bad_v = {c: union(transforms(p[v][c], gdp[c], u[v][c])) for c in xr if c in p[v]}
+        hit = [
+            r
+            for r in rows
+            if any(
+                r[1] in xs and (r[1] in bad_v.get(c, set()) or r[1] - 3 in bad_v.get(c, set()))
+                for c, xs in xr.items()
+            )
+        ]
+        who = sorted(
+            {
+                c
+                for r in hit
+                for c, xs in xr.items()
+                if r[1] in xs and (r[1] in bad_v.get(c, set()) or r[1] - 3 in bad_v.get(c, set()))
+            }
+        )
+        L.append(
+            f"| {gate} | every country's {v}/gdp at s and s-3 (demean) | {len(rows)} cells | "
+            f"{len(hit)} ({_pct(len(hit) / len(rows))}; via {', '.join(who)}) | n/a |"
         )
     L += [
         "",
