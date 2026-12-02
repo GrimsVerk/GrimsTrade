@@ -808,6 +808,27 @@ have cut false passes from 9.0% to 5.5% at 2.8-4.8 points of power. Observation:
 is its panel DK t (past 2 in 9.0% of rotations, the same draws the shifted-only gate passes),
 which neither rule fixes.
 
+## Pre-1939 JST world gates: the outcome decides the NW t's size; an aligned era step breaks every rule (annual-size-1, 2026-12-02)
+
+**Method note, no verdict changes, nothing adopted.** `annual-size-1.md` (card
+`cards/annual-size-1.md`) simulated synthetic AR(1) doses (phi 0.70-0.95, with or without an
+upward 1914 step) and IAAFT copies of W68's and W69's real doses against the real outcome designs
+of W68 (equity minus bond, 37 rows) and W69 (bond minus bill, 46 rows); no real dose was fitted
+against a real outcome at the real alignment; 2,000 nulls and 1,000 planted controls per cell.
+(1) On W68's design every rule is conservative (one-sided t <= 3.1%, all rank rules <= 1.2%). On
+W69's slow outcome |t| >= 2 in 28-50% of AR nulls (63% with W69's spectrum): the NW t is no
+evidence there; the outcome-forward calendar (wide-41's variant) is oversized (7.1-11.0%; 15.5-17.7%
+with W69's spectrum); IAAFT alone (3.8-5.9%) and "both" (3.1-4.9%) keep size; the acf rule is
+over the line only at phi 0.70 (8.2%, forward family gating alone). (2) A 1914 step in the dose
+lined up with the outcome's own era shift (W69's configuration) makes the favoured sign pass
+"both" in 9.7-12.8% of nulls (status quo 11-19%, t alone about 70%); the other sign under 2%; on
+W68's design the step does no harm and moves the forward median to +0.45..+0.61 (W68's real
++0.45). (3) Power of "both" against a W68-sized effect on W68's design 24-41% (12-25% with the
+step); IAAFT alone 33-55%, above the forward family at no size cost. W69-sized on W69's design
+43-72%. Proposed only: in pre-1939 JST world gates let IAAFT gate at every acf, and read the dry
+run's 1914 easy-side FLAG as a 10-19% false-pass risk on a slow outcome (kill-only). W68 and W69
+stay FAIL.
+
 ## Count after W68 (wide-41, 2026-12-02; on `main` after W66, #291)
 
 W68 `credit-boom-breadth` (W51's mechanism, credit expansion foretells lower equity returns, as a
