@@ -371,9 +371,46 @@ def run() -> None:  # pragma: no cover - needs the cache
     print("\n".join(L[:40]))
 
 
+def posthoc() -> None:  # pragma: no cover - needs the cache
+    """Post hoc, not carded (after the run): the skip-last-year cell (s-5 .. s-2) against its
+    own calendar-year permutation null (same seed and draws as the gate's)."""
+    _, m = load()
+    e = m["local"]
+    w = (2, 3, 4, 5)
+    rw = build(e, w)
+    b, t = fit(rw)
+    _, bk, _ = book(rw)
+    rng = np.random.default_rng(SEED_PERM)
+    nt, nb, nbook = [], [], []
+    for _ in range(N_PERM):
+        rp = build(permute(e, rng), w)
+        bb, tt = fit(rp)
+        nt.append(tt)
+        nb.append(bb)
+        _, bq, _ = book(rp)
+        nbook.append(float(bq.mean()) if len(bq) else math.nan)
+    a, c, d = np.array(nt), np.array(nb), np.array(nbook)
+    print(
+        f"skip-last-year: b {f(b)} (null mean {f(float(np.nanmean(c)))}, pct "
+        f"{pct(b, c):.1f}%), t {f(t, 2)} (null mean {f(float(np.nanmean(a)), 2)}, 5% "
+        f"{f(float(np.nanpercentile(a, 5)), 2)}, pct {pct(t, a):.1f}%); book mean "
+        f"{f(float(bk.mean()), 4)} (null mean {f(float(np.nanmean(d)), 4)}, pct of the real "
+        f"mean {pct(float(bk.mean()), d):.1f}%)"
+    )
+    for name, (lo, hi) in SPANS.items():
+        s_ = span(rw, lo, hi)
+        _, bq, _ = book(s_)
+        print(
+            f"  {name}: t {f(fit(s_)[1], 2)}, book mean {f(float(bq.mean()), 4)}, "
+            f"Sharpe {f(sharpe(bq), 2)}"
+        )
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv and argv[0] == "dry":
         dry()
+    elif argv and argv[0] == "posthoc":
+        posthoc()
     else:
         run()
 
