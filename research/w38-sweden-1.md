@@ -1,4 +1,4 @@
-# w38-sweden-1: Sweden's weight in W38 is joint (its dose and its returns together), from co-movement, and sits mostly in two years (outcomes 1920-1921)
+# w38-sweden-1: Sweden's weight in W38 is joint (its dose and its returns together), from co-movement, and sits mostly in two years (outcomes 1920-1921); the card's data rule reads 'data quirk' (Sweden's 1919 jump; post hoc the same jump is in five other countries)
 
 Lane `w38-sweden-1` (2026-12-02, UTC; DEEPER methods lane, **descriptive only**; follow-up 1 of
 lomo-null-1, PR #298, after panel-tdrop-1, #293). No strategy, no backtest, no gate, no new
@@ -37,8 +37,9 @@ Is it a data quirk, or a few years?
    by log excess returns of -0.26 and -0.30. Without Sweden's top-3 rows t is -1.22 and Sweden
    holds 16% of b. The other countries with b's sign have top-3 shares of 67% (NOR) to over
    100% (median 97%): with about 25 rows per country, few years carry each country's part.
-4. **Data look: the card's line reads "data quirk", but the trigger is a shared episode
-   (post hoc).** No country's `rconsbarro` is flagged smoothed or stale by `smoothscreen1`
+4. **Card's line: "data quirk"** (the 1919 jump falls in a top-3 dose year). Post hoc, not
+   carded: the same 1919 jump appears in NOR, DNK, DEU, GBR, NLD, so it looks like a shared
+   post-WWI episode. Details: no country's `rconsbarro` is flagged smoothed or stale by `smoothscreen1`
    (all 14 "raw" on 1880-1946). Sweden has only 2 jumps (|dlog c| > 4 robust SD; 1919 +0.18,
    1946 +0.20), fewer than most (DEU, DNK, GBR, NLD, NOR 5 each). The card's literal rule fires
    because the 1919 jump is a dose year of Sweden's top-3 years (1919, 1920, 1930). Post hoc: the
@@ -78,11 +79,11 @@ returns as controls; its t's sit closer to zero (median -0.78; reason not checke
   (95.5% vs 87.0%) says Sweden's returns of its own spectrum less often reproduce the weight than
   its dose does; with 200 draws (SE about 2-3 points) this is a small asymmetry, not a line.
 - **Where the co-movement sits.** Two outcome years, 1920 and 1921, after Sweden's two largest
-  consumption-cycle readings (1919-1920), carry 61% of Sweden's contribution (32% of b). The
-  same post-war rebound-then-bust shows in Norway and Denmark (and in the panel's 1921 outcome
-  year generally). lomo-null-1's "more concentrated than its null" (91st percentile) is then
-  read as: W38's slope leans on one historical episode in which Sweden had the largest dose
-  swing, more than on a Swedish data feature.
+  consumption-cycle readings (1919-1920), carry 61% of Sweden's contribution (32% of b).
+  Post hoc (not carded): the same post-war rebound-then-bust shows in Norway and Denmark (and in
+  the panel's 1921 outcome year generally); lomo-null-1's "more concentrated than its null"
+  (91st percentile) may then reflect one historical episode in which Sweden had the largest dose
+  swing. These checks cannot rule out a source quirk shared by the Nordic series.
 - **Data quirk?** By the card's literal rule, yes (the 1919 jump falls in a top-3 dose year). By
   the post hoc comparison, the jump is shared by five other countries of similar size and Sweden
   is otherwise among the cleanest series (2 jumps, raw screen). The rule did not foresee a
@@ -101,7 +102,7 @@ found" (65%; **no** by the literal rule: the 1919 jump, shared with five countri
 - IAAFT breaks Sweden's alignment with the other countries (common shocks) as well as with its
   own other series; part of what goes is Sweden's share of the common 1920-1921 episode.
 - (b) moves Sweden's trailing-return controls with the outcome; (b') shows the outcome-only
-  variant (same reading: 96.0%).
+  variant (shown: 96.0%).
 - One fit (W38's); the top-3 shares have no null beyond the other countries' benchmark, which
   shows that few-year concentration is normal at about 25 rows per country.
 - The (c1) jump rule is per country (robust SD of its own changes); it does not separate a
