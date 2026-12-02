@@ -390,6 +390,7 @@ class Cell:
     r2: float = 0.0  # planted share of y's variance (power); 0 = null; effect sign b < 0
     sims: int = 2000
     cid: int = 0
+    lean_ref: float = LEAN  # post hoc: a second reference lean (W54's 0.90)
 
 
 def run_cell(p: Panel, cell: Cell, batch: int = 50) -> dict[str, float]:
@@ -465,6 +466,7 @@ def run_cell(p: Panel, cell: Cell, batch: int = 50) -> dict[str, float]:
     lv = a["lean"]
     out["offc1"] = 100 * float(np.mean(np.abs(lv) >= 1))
     out["lean_w53"] = 100 * float(np.mean(lv <= -LEAN))  # toward b < 0 by >= W53's lean
+    out["lean_ref"] = 100 * float(np.mean(lv <= -cell.lean_ref))
     out["med_q05"], out["med_q50"], out["med_q95"] = (
         float(q) for q in np.quantile(a["med"], [0.05, 0.5, 0.95])
     )
@@ -540,13 +542,31 @@ def fmt(v: float, d: int = 2) -> str:
     return "nan" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:+.{d}f}"
 
 
-def real_report() -> str:  # pragma: no cover - needs the cache
-    dose, rows, spec = load_real()
+def load_w54() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - needs the cache
+    """W54 `corp-credit`'s dose and rows (corp-credit-1, PR #258), rebuilt here from its cached
+    ALFRED files with hhcredit1's functions (corpcredit1.doses: Q<ISO2>NAM770A, as-known from
+    2016Q2, lagged first vintage before), so this branch does not depend on #258."""
+    folder = hc.cache() / "corp-credit-1/alfred/2026-12-02"
+    x = {}
+    for c in hc.MARKETS:
+        v: dict[str, hc.Series] = {}
+        for f in sorted(folder.glob(f"Q{c}NAM770A_*.csv")):
+            v.update(hc.parse_vintages(f.read_text()))
+        x[c] = hc.dose_asknown(v, v.get(hc.FIRST_VINTAGE, {}), 0, hc.LAST_D)
+    dose = hc.demean(x)
+    rets, _ = hc.load_rets(0)
+    spec = hc.Spec()
+    return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
+
+
+def real_report(gate: str = "W53") -> str:  # pragma: no cover - needs the cache
+    dose, rows, spec = load_real() if gate == "W53" else load_w54()
+    surr_seed = hc.SEED if gate == "W53" else 5454  # each gate's own IAAFT seed
     p = panel_from_rows(rows, dose)
     b0, t0, n0 = hc.fit(rows, dose, spec)
     pl = [hc.fit(rows, dose, spec, k) for k in SHIFTS]
     ts = np.array([q[1] for q in pl])
-    st = np.array([hc.fit(rows, s, spec)[1] for s in hc.surrogates(dose)])
+    st = np.array([hc.fit(rows, s, spec)[1] for s in hc.surrogates(dose, seed=surr_seed)])
     r_shift = hc.rank_low(t0, ts.tolist())
     r_surr = hc.rank_low(t0, st.tolist())
     grid = to_grid(p, dose)
@@ -567,7 +587,7 @@ def real_report() -> str:  # pragma: no cover - needs the cache
     a1, a2 = fit_ar2(np.nan_to_num(grid), p.mask)
     ph = ar2_period(a1, a2)
     lines = [
-        f"# gate-null-5 Part 1: the real W53 gate, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        f"# gate-null-5 Part 1: the real {gate} gate, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
         "",
     ]
     lines.append(
@@ -631,7 +651,7 @@ def real_report() -> str:  # pragma: no cover - needs the cache
         f"extremes {fmt(float(tc.min()))} / {fmt(float(tc.max()))}; rank {rc} of 41: "
         f"{'PASS' if (t0 <= -2 and rc <= 2 and r_surr <= 2) else 'FAIL'}."
     )
-    lines.append(f"- W53's lean: median / SD = {med / ts.std(ddof=1):+.2f} family SDs.")
+    lines.append(f"- {gate}'s lean: median / SD = {med / ts.std(ddof=1):+.2f} family SDs.")
     return "\n".join(lines) + "\n"
 
 
@@ -734,6 +754,30 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
     if arg == "real":
         txt = real_report()
         (RESULTS / "gate-null-5-real.md").write_text(txt)
+    elif arg == "w54":  # post hoc (lead's request after the card): W54 corp-credit
+        txt = real_report("W54")
+        dose, rows, _ = load_w54()
+        p = panel_from_rows(rows, dose)
+        a1, a2 = fit_ar2(np.nan_to_num(to_grid(p, dose)), p.mask)
+        cell = Cell(
+            "W54-calibrated AR(2), c 0.5", a1, a2, 0.5, sims=2000, cid=54, lean_ref=1.21 / 1.34
+        )
+        o = run_cell(p, cell)
+        txt += (
+            f"\n## Post hoc null cell: AR(2) fitted to W54's D (a1 {a1:+.4f}, a2 {a2:+.4f}), "
+            f"c 0.5, "
+            f"W54's outcome rows, 2,000 simulations (cid 54)\n\n"
+            f"- acf1 / acf4 {o['acf1']:+.2f} / {o['acf4']:+.2f}; SD t0 {o['sd_t0']:.2f}, shifted "
+            f"{o['sd_shift']:.2f}, surrogates {o['sd_surr']:.2f}; shifted median 5/50/95% "
+            f"{o['med_q05']:+.2f} / {o['med_q50']:+.2f} / {o['med_q95']:+.2f}.\n"
+            f"- abs(median) >= 1 family SD: {o['offc1']:.1f}%; lean toward b < 0 >= W53's 0.76 SD: "
+            f"{o['lean_w53']:.1f}%; >= W54's 0.90 SD: {o['lean_ref']:.1f}%.\n"
+            f"- 'both' false passes b < 0 / b > 0: {o['both_neg']:.1f} / {o['both_pos']:.1f}; "
+            f"P(pass given lean) {o['both_given_lean']:.1f}% vs {o['both_given_nolean']:.1f}% "
+            f"without; lean share among null passes {o['both_leanshare']:.0f}% "
+            f"(n {o['both_n']:.0f}); corr(t0, median) {o['corr_t0_med']:+.2f}.\n"
+        )
+        (RESULTS / "gate-null-5-w54.md").write_text(txt)
     elif arg == "sim":
         txt = sim_report()
         (RESULTS / "gate-null-5-sim.md").write_text(txt)
@@ -744,7 +788,7 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
         o = run_cell(p, Cell("smoke", *ar2_coefs(40), 0.5, sims=100, cid=99))
         txt = f"{time.time() - t1:.1f} s; keys {len(o)}"  # timing only, no rates printed
     else:
-        raise SystemExit("usage: gatenull5.py real|sim|smoke")
+        raise SystemExit("usage: gatenull5.py real|w54|sim|smoke")
     print(txt)
 
 

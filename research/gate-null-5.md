@@ -17,7 +17,7 @@ rule then pass false effects too often, and would a remedy help? gate-null-4 (#2
 related question for one US series with a post-2009 break; this is the panel version, with no
 break and with cyclic doses whose period the shifts k = 13..52 can match.
 
-## Answer in five lines
+## Answer in six lines
 
 1. **An off-centre shifted median is ordinary for slow panel doses**: under the null, |median|
    >= 1 family SD in 3.5-5.5% of simulations at an 8-year cycle, 18-19% at 12 years, 31-32% at
@@ -47,6 +47,10 @@ break and with cyclic doses whose period the shifts k = 13..52 can match.
    touches the t condition, moving W33 further away (-1.65) and W39 to -0.06. **Correction of
    the premise**: W39's shifted null (median +0.23, k = 20-29 near +2) leaned *away* from its
    predicted sign (b < 0); only W33 and W53 leaned toward theirs.
+6. **Post hoc (after the card): W54 `corp-credit`** (#258, fails, t -1.20) has the same
+   structure: lean -0.90 family SDs from shifts (k 25-37) nearly orthogonal to its dose. A
+   W54-calibrated null leans that far in 17% of simulations and keeps size (3.6 / 3.4%): the
+   simulation's reading carries over.
 
 ## Part 1: the real W53 gate
 
@@ -72,6 +76,36 @@ Reproduced exactly: b -0.260, t -2.71 (3,114 rows; the vectorised copy -2.7122),
   extremes -1.44 / +2.81, rank 1 of 41: PASS. The rotations break the quarter-by-quarter
   demeaning and each market's trend, which these real doses have; the simulation's stationary
   doses do not, which is why C is centred there and not here.
+
+## Post hoc: W54 `corp-credit` as an out-of-sample check (after the card and the simulation)
+
+The run lead asked, after this card was frozen and the simulation had run, to check W54
+(corp-credit-1, PR #258: BIS corporate credit / GDP, W53's design; t -1.20, ranks 21 and 7 of
+41, fails). Its shifted null leaned harder toward the predicted sign (median -1.21, SD 1.34:
+-0.90 family SDs; k 24-37 all past -2). **Post hoc, not carded.** `gatenull5.py w54` rebuilds
+W54's dose from its cached ALFRED files with `hhcredit1`'s functions (no corp-credit-1 file
+read or edited; #258 need not land first) and reproduces it exactly (t -1.20, median -1.21,
+SD 1.34, ranks 21 / 7). Results `results/gate-null-5-w54.md`.
+
+- **Same structure as W53.** No AR(2) cycle (a1 +1.090, a2 -0.156: real roots; acf1 +0.94,
+  acf4 +0.72). The leaning shifts are again nearly orthogonal to the true dose: k 25-37 give t
+  -2.1 to -3.5 with rho_k +0.02 to -0.18 (slope of t_k on rho_k x t_0 +1.33, corr +0.25, a
+  weak link because t_0 is small).
+- **The simulation's prediction holds.** A null cell with an AR(2) fitted to W54's dose, on
+  W54's rows (2,000 simulations): |median| >= 1 family SD in 27.5%, a lean toward b < 0 at
+  least as large as W54's in 17.0%; "both" false passes 3.6 / 3.4%; P(pass | lean) 2.2%
+  against 3.8%; corr(t0, median) -0.11. So W54's lean is ordinary, and its true t fails as the
+  simulation says a lean predicts nothing about the pass.
+- Remedies: W54 fails under all (A: t - median = +0.01; B falls back; C rank 4 of 41, its
+  family again off-centre the other way, median +0.71).
+- **What the two gates share** (a reading, not a test): both credit doses' shifted calendars
+  6-9 years back fit the same outcome with t -2 to -3.5 while being nearly uncorrelated with
+  the true doses. The two doses co-move in the big booms (corp-credit-1: with both in one
+  regression the household slope is unchanged), so the two leans are not two independent
+  draws. The common source is the outcome panel: a few slow relative busts (2008-2010 above
+  all) that sit 6-9 years after credit booms in the same markets. Whether credit growth 6-9
+  years earlier predicts relative returns is a post hoc pattern found in placebo families; it
+  would need its own card and a replication on other years before it means anything.
 
 ## Part 2: simulation against the real outcome
 
@@ -195,4 +229,5 @@ cannot change (right).
 
 ## Rows in `tries.md`
 
-Three `note` rows (Parts 1-3), none counted as a try of a strategy or a gate.
+Four `note` rows (Parts 1-3 and the post hoc W54 check), none counted as a try of a strategy or
+a gate.

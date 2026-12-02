@@ -523,3 +523,6 @@ remedy was needed; centring would have failed W53 (-1.80) at a power cost of up 
 in-phase shifts have no period to use for W53's dose; per-market circular shifts kept size in
 the simulation but were off-centre (+0.97) on W53's real, trending dose. W39's shifted null
 leaned away from its predicted sign, not toward it; only W33 and W53 leaned toward theirs.
+Post hoc (lead's request): W54 `corp-credit` (#258) shows the same structure (lean -0.90
+family SDs from shifts k 25-37 orthogonal to its dose); a W54-calibrated null leans that far in
+17% of simulations, with size kept (3.6 / 3.4%).
