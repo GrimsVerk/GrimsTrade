@@ -70,6 +70,7 @@ shows how wide the real null is:
 | Equal-weight JST world equity minus government bond log return (16 markets, drop list of jst-gates-1) of year t+2 on the Kuramoto order parameter of 12 countries' causal credit-to-GDP cycle phases (JST `tloans`/`gdp`, 5-year change minus its past 10-year mean) of year t, controls Y(t+1), world GDP growth of t, world credit-cycle level, mean `eq_dp`, Newey-West 2 lags, 66 annual rows, dose years 1952-2017 (wide-38, W65, W62's mechanism) | 40 earlier-dose calendars k = 3..42 years; 40 IAAFT surrogates (both gating; phase shown) | 1.05 | 2% | centred-to-negative (median -0.35, 5/95% -1.60/+1.43, extremes -1.94/+2.67 at k 16); IAAFT SD 1.17, 15%, median -0.07; phase SD 1.13, 5%; dose acf1 0.65; the true t +1.13 ranks 5 and 7 |
 | Country's 10-year government bond (OECD monthly-average yield, par-bond rebuild) excess over the local 3-month rate minus the other countries' mean, months m+3..m+14, on the ln residual SD of an AR(4) of trailing-seasonally-adjusted monthly BIS CPI inflation over 120 months (inflation uncertainty) minus its own past 60-month mean, demeaned across countries, controls own relative excess 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,461 country-months 1991-2024, 7 countries (JP, GB, CH, CA, DE, SE, NO; wide-39, W66, W24's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.97); 1,000 shared-phase surrogates of the own dose (descriptive) | 0.85 | 0% | centred, narrow (median +0.18, 5/95% -1.58/+0.95, extremes -1.65/+1.07; k 25-33 echo the true t through rho_k +0.49/+0.35; k 89-103 at -0.8 to -1.7 with rho_k -0.07/-0.13, not echoes); IAAFT SD 1.17, 8%, median +0.09; shared-phase null P(\|t\| >= 2) 6.2%, 95% \|t\| 2.11 (near nominal, unlike W53/W56); the true t -1.59 is on the wrong side (rank 40/41, shared-phase percentile 7.0) |
 | Mean equal-weight JST world equity minus government bond log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 12 countries whose one-sided HP credit-to-GDP gap (JST `tloans`/`gdp`, unbridged) is in the top tercile of its own past; controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 37 annual rows, dose years 1889-1909 and 1919-1934 (wide-41, W68, W51's mechanism) | 40 outcome-forward earlier-dose calendars k = 3..42 years (gating: B(t) against the outcome of t+k+2..t+k+4, no dose exists before the gate); 40 IAAFT surrogates shown (acf1 0.69) | 1.50 | 18% | **off-centre away from the predicted sign** (median +0.45, 5/95% -1.90/+2.47, extremes -2.32 (k 40) / +3.51 (k 25); outcomes reach 1980, across WWII); IAAFT SD 1.09, 2%, median +0.12; phase SD 0.97; dose acf1 0.69; the true t -1.16 ranks 10 |
+| Country's duration-neutral 5y-10y government curve trade (keyless month-end curves; long 10y, short h x 5y, cash at the 3-month rate) minus the other countries' mean, months m+3..m+14, on W66's inflation-uncertainty dose, controls own relative trade 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,471 country-months 1991-2024, 7 countries (zc-curve-1, W70, W24's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.966); 1,000 shared-phase surrogates (descriptive) | 0.73 | 0% | leans negative (median -0.51, 5/95% -1.41/+0.99; k 25-33 echo through rho_k +0.48/+0.35 at t_k about +1; k 65-103 at -0.5 to -1.5 with rho_k near 0); IAAFT SD 1.14, 12%, median +0.17; shared-phase P(\|t\| >= 2) 5.3%, 95% \|t\| 2.03; the true t -2.49 is on the wrong side (rank 41/41, percentile 1.5) |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -255,6 +256,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W65 `fincycle-sync` (wide-38, counted under W62's mechanism) | k = 3..42 years, earlier only, plus 40 IAAFT surrogates (both gating; phase shown) | not used (earlier only) | t +1.13 (predicted > 0), rank 5 of 41; surrogate rank 7 | no: t < 2 and both ranks; R65 not run |
 | W66 `inflation-uncertainty` across countries (wide-39, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.97); shared-phase percentile shown | not used (earlier only) | t -1.59 (predicted > 0), rank 40 of 41; surrogate rank 36; shared-phase percentile 7.0 | no: wrong sign; R66 not run |
 | W68 `credit-boom-breadth` (wide-41, counted under W51's mechanism) | k = 3..42 years, outcome-forward earlier-dose calendars (gating); 40 IAAFT surrogates shown (acf1 0.69) | not used (earlier only) | t -1.16 (predicted < 0), rank 10 of 41; surrogate rank 7 | no: t > -2 and rank; R68 not run |
+| W70 `inflation-uncertainty-curve` (zc-curve-1, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.966); shared-phase percentile shown | not used (earlier only) | t -2.49 (predicted > 0), rank 41 of 41; surrogate rank 40; shared-phase percentile 1.5 | no: wrong sign; no replication sample |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -824,3 +826,20 @@ before the gate, so each placebo pairs the true dose with a later outcome) gave 
 **126 mechanisms, 29 tested by a strategy, none passed; 65 gates, four kill-only passes (W32,
 W36, W45, W53), each killed by its replication; family bar p < 0.10 / 126 = 0.0008.** W67 is
 unused (wide-40 ran no gate), as W42 and W52 are.
+
+## zc-curve-1: W70 inflation uncertainty on a duration-neutral curve trade (2026-12-02)
+
+W70 `inflation-uncertainty-curve` (next-steps 16(h); wide-40's missing trade: W66's dose
+against a duration-neutral 5y-10y curve trade, long 10y and short h x 5y with h the duration
+ratio, cash at W66's 3-month rate, relative to the other countries; keyless month-end curves
+cached by the lane: BoC, SNB, BoE zero curves, MoF, Riksbank SE and DE benchmarks, Norges Bank
+par yields; W66's window m+3..m+14, controls form, rows, DK 18) **fails on the sign**: b -2.53%
+per unit of D (-0.19% per SD of 0.077), DK t -2.49 against a predicted b > 0, rank 41 of 41
+earlier-dose calendars and 40 of 41 IAAFT surrogates (both gating: pooled dose acf1 0.966),
+2,471 country-months 1991-2024. Shared-phase S null (descriptive; #284's kill condition not
+merged): percentile 1.5, P(|t| >= 2) 5.3%, 95% |t| 2.03. The wrong-sign t is post hoc and
+fragile (1991-2007 t -0.01, absolute t +0.41, Fama-MacBeth t -0.28; CH -2.11 and DE -1.52
+carry it, JP +2.03). No replication sample exists (curves start 1985-88). Counted under W24's
+mechanism (a third dose-outcome pairing of the inflation-uncertainty premium, after W66):
+mechanisms unchanged (126), one more gate (W70; 66 gates with W68, 67 if wide-42's W69 merges
+first), no pass. Record `zc-curve-1.md`.

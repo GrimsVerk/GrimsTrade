@@ -64,6 +64,74 @@ series are rounded to 0.1 pp in 1987-1989 (partly 1990). BoE and BoC yields are 
 continuously compounded (their conventions were not checked; the effect on a duration-neutral
 monthly return is a few basis points a year and mostly a level that country dummies absorb).
 
-## Step 2: gate W70 (card first)
+## Step 2: gate W70 `inflation-uncertainty-curve` (fails, wrong sign)
 
-See `cards/zc-curve-1.md` (pushed before any number) and the result section below once run.
+- Card [`cards/zc-curve-1.md`](cards/zc-curve-1.md), pushed before any number (2e303ba,
+  23:00:08 UTC; a time-stamp typo fixed before any number, next commit).
+- Code `research/lib/zccurve1gate.py` and a test pushed before the run (26e99ab); one dry run
+  (counts, acf, data checks), then the one real run, no code change after it.
+- Output [`results/inflation-uncertainty-curve.md`](results/inflation-uncertainty-curve.md).
+
+**Dry run.** 2,471 gate rows 1991-01 .. 2024-07 (W66: 2,461); per country CA, GB, JP, SE 403,
+CH 401, DE 267, NO 191 (the dose's stale rule and W66's spans limit DE and NO, as in W66).
+Pooled within-country lag-1 acf of D 0.966: **IAAFT gates** (acf rule). D SD 0.077. The trade
+outcome y has SD 2.30% against W66's 3.86% and correlates **-0.15** with W66's y on 2,460
+common rows: a different outcome, not W66 again. Data check: monthly local unhedged 10-year
+excess from the curve vs W66's OECD rebuild correlates 0.62-0.76 (month-end vs monthly-average
+yields; CH 0.996, whose OECD series behaves like a month-end yield), as expected.
+
+**Result.** **W70: b -2.53% over twelve months per unit of D (-0.19% per SD of 0.077), DK t
+-2.49, 2,471 rows; rank of t 41 of 41 earlier-dose calendars and 40 of 41 IAAFT surrogates
+(gating): FAIL (wrong sign).** Shared-phase S null (1,000 draws, seed 7072): true t at the
+**1.5th percentile**, P(|t| >= 2) 5.3%, 95% |t| 2.03 (near nominal). Shifted null SD 0.73,
+median -0.51; IAAFT SD 1.14, median +0.17.
+
+| Cell (% over twelve months per unit of D) | b | t | rows |
+|---|---:|---:|---:|
+| **Gate** (5y-10y, relative, controls, dummies) | -2.53 | **-2.49** | 2471 |
+| No controls | -1.80 | -1.74 | 2471 |
+| Level dose u(m), demeaned | -0.59 | -0.68 | 2471 |
+| Rows 1991-01 .. 2007-12 | -0.03 | -0.01 | 1192 |
+| Rows 2008-01 .. 2024-07 | -2.13 | -1.90 | 1279 |
+| Without rows 2020-01 .. 2023-12 | -2.66 | -1.73 | 2135 |
+| + 12-month CPI inflation, demeaned | -2.34 | -2.02 | 2471 |
+| Absolute (local trade, x not demeaned, dummies) | +0.65 | +0.41 | 2471 |
+| With the US (8 countries) | -1.54 | -1.11 | 2874 |
+| 2y-10y trade, CA CH GB JP SE | -5.79 | -2.40 | 2013 |
+| Fama-MacBeth (NW 12, n = months) | -0.58 | -0.28 | 403 |
+
+Per country (local trade, own-detrended dose, NW 18): CA t -0.07, **CH -2.11**, DE -1.52,
+GB +1.02, **JP +2.03**, NO -0.08, SE +1.14: three of seven positive; the pooled negative
+leans on CH and DE. Panel diagnostic: dropping Japan 1990-98 t -2.60; near shifts (k 25-33,
+rho_k +0.48 to +0.35) have t_k +0.8 to +1.1, far shifts (k 65-103, rho_k near 0) -0.5 to -1.5.
+
+**Reading.** Wright's long-horizon channel predicted b > 0 (the forward premium rising more
+than duration where inflation uncertainty is high). The trade went the other way: where
+uncertainty was relatively high, the duration-neutral 10y-vs-5y position (and the 2y-10y one)
+did **worse** relative to the other countries. The gate is kill-only and one-sided, so this is a
+plain FAIL; the negative is not a finding. It is a two-sided post hoc observation at the S
+null's 1.5th percentile (beyond its 95% |t| of 2.03), but it vanishes in 1991-2007 (t -0.01),
+in the absolute version (+0.41) and in Fama-MacBeth (-0.28), and is carried by CH and DE among
+seven series; no replication sample exists. Do not trade it or reopen it as a "flattener" signal
+without a fresh sample.
+
+Counted under **W24's mechanism** (no new mechanism; one more gate). Downloads 48 MB.
+
+## Guess against result
+
+The card guessed t in -1.5..+1.5, middle ranks, shared-phase 95% |t| 2.0-2.6, pass 2%:
+**t wrong** (-2.49, the lowest rank), 95% |t| right (2.03), no pass right.
+
+## Caveats
+
+- The trade isolates fp(10) - 2 fp(5), not the term-premium level: a dose that raises the price
+  of level risk only would leave b at zero (card). The negative sign says the long end did
+  worse per unit of duration than the 5-year where uncertainty was high; it does not test an
+  affine-model TP level (still not estimated; the curves now allow it).
+- SE, DE, JP, NO trades use par/benchmark yields and the par rebuild (no roll-down); CA, CH, GB
+  use zero curves with roll-down. Country dummies absorb level differences; a regime change in
+  the gap would not be absorbed.
+- Short rate: W66's cached 3-month rate for all (cash leg h - 1 = 1 unit for zeros), so the
+  1m-3m term spread enters each trade once.
+- DE's 1987-1990 benchmark yields are rounded to 0.1 pp (controls of early rows only).
+- Everything else inherits W66's dose caveats (BIS CPI vintage, DE and JP rebasing, rounding).
