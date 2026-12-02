@@ -54,7 +54,8 @@ def test_importing_the_research_harness_keeps_the_live_universe() -> None:
 
 # Imports every research/lib module in one process (output silenced, argv emptied) and prints
 # the modules that changed `data.UNIVERSE`, then the universe at the end. A module whose optional
-# dependency (torch, numba, ...) is not installed is skipped; any other import error fails.
+# dependency (torch, numba, ...) is not installed, or that needs the local data cache at import
+# (GRIMSTRADE_DATA / macro.local.json, absent in CI), is skipped; any other import error fails.
 _IMPORT_ALL = """
 import importlib, io, json, sys
 from contextlib import redirect_stderr, redirect_stdout
@@ -74,6 +75,10 @@ for p in sorted(lib.glob("*.py")):
     except ModuleNotFoundError as e:
         if (e.name or "").split(".")[0] in {p2.stem for p2 in lib.glob("*.py")}:
             broken.append(f"{p.stem}: {e}")
+    except FileNotFoundError as e:
+        # needs the local data cache at import (CI has none): not a universe question
+        if "GRIMSTRADE_DATA" not in str(e) and "macro.local.json" not in str(e):
+            broken.append(f"{p.stem}: FileNotFoundError: {e}")
     except BaseException as e:
         broken.append(f"{p.stem}: {type(e).__name__}: {e}")
     if data.UNIVERSE != before:
