@@ -26,7 +26,8 @@ import bisect
 import csv
 import fcntl
 import sys
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -96,6 +97,21 @@ def extended_universe(extra: Mapping[str, str] | None = None) -> dict[str, str]:
     that wants its own mapping without adding to the shared one. Pass it to the gym as
     `universe=`."""
     return {**UNIVERSE, **(extra or {})}
+
+
+@contextmanager
+def live_strategies_see(syms: Iterable[str]) -> Iterator[None]:
+    """Only for running an unmodified live strategy (`grimstrade.strategies`) on research
+    symbols: those read the global `data.UNIVERSE` (their files stay untouched, since any edit
+    changes their fingerprint on the scoreboard). Adds `syms` (asset class from the research
+    universe) to the global for the `with` block only and restores it exactly afterwards."""
+    saved = dict(data.UNIVERSE)
+    data.UNIVERSE.update({s: UNIVERSE[s] for s in syms})
+    try:
+        yield
+    finally:
+        data.UNIVERSE.clear()
+        data.UNIVERSE.update(saved)
 
 
 Weights = dict[str, float]

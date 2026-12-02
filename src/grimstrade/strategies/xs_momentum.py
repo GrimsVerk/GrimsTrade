@@ -17,7 +17,7 @@ bar alone would rank crypto on a stale close and change its picks the next day.
 import math
 from datetime import date, timedelta
 
-from grimstrade.data import CRYPTO, UNIVERSE, History, Universe
+from grimstrade.data import CRYPTO, UNIVERSE, History
 from grimstrade.signals import close_on_or_before
 
 FORMATION_MONTHS = 6  # J
@@ -46,12 +46,11 @@ def winners(history: History, formed: date) -> list[str]:
     return ranked[: math.ceil(len(ranked) * WINNER_SHARE)]
 
 
-def decide(history: History, universe: Universe | None = None) -> tuple[dict[str, float], str]:
-    u = UNIVERSE if universe is None else universe
+def decide(history: History) -> tuple[dict[str, float], str]:
     lasts = [b[-1].date for b in history.values() if b]
     if not lasts:
         return {}, "xs momentum: no data yet, stay in cash"
-    crypto = [b[-1].date for s, b in history.items() if b and u.get(s) == CRYPTO]
+    crypto = [b[-1].date for s, b in history.items() if b and UNIVERSE.get(s) == CRYPTO]
     # Every asset has closed the day `latest` (crypto trades daily, so its slowest bar decides).
     latest = min(crypto) if crypto else max(lasts)
     # The last K completed month ends, newest first.

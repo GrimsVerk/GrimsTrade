@@ -10,7 +10,7 @@ signal means cash instead of a short. Zero risk-free rate (docs/DECISIONS.md), s
 return stands in for the excess return.
 """
 
-from grimstrade.data import UNIVERSE, History, Universe
+from grimstrade.data import UNIVERSE, History
 from grimstrade.signals import BARS_PER_YEAR, daily_returns, ewma_vol, trailing_return
 
 LOOKBACK_DAYS = 365  # 12 months
@@ -18,8 +18,7 @@ TARGET_VOL = 0.40
 CENTER_OF_MASS = 60  # days
 
 
-def decide(history: History, universe: Universe | None = None) -> tuple[dict[str, float], str]:
-    u = UNIVERSE if universe is None else universe
+def decide(history: History) -> tuple[dict[str, float], str]:
     signals: dict[str, float] = {}
     for sym, bars in sorted(history.items()):
         r = trailing_return(bars, LOOKBACK_DAYS)
@@ -34,7 +33,7 @@ def decide(history: History, universe: Universe | None = None) -> tuple[dict[str
         if r <= 0:
             notes.append(f"{sym} {r:+.0%} out")
             continue
-        per_year = BARS_PER_YEAR[u[sym]]
+        per_year = BARS_PER_YEAR[UNIVERSE[sym]]
         vol = ewma_vol(daily_returns(history[sym]), CENTER_OF_MASS, per_year)
         if not vol:
             continue

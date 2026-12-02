@@ -8,7 +8,7 @@ month); the target is 10% a year (Harvey et al.'s standard). Unlevered: at most 
 the rest in cash. Compare it with buy_hold_spy.
 """
 
-from grimstrade.data import UNIVERSE, History, Universe
+from grimstrade.data import UNIVERSE, History
 from grimstrade.signals import BARS_PER_YEAR, daily_returns, realized_vol
 
 ASSET = "SPY"
@@ -16,10 +16,9 @@ TARGET_VOL = 0.10
 WINDOW = 21  # trading days, one month
 
 
-def decide(history: History, universe: Universe | None = None) -> tuple[dict[str, float], str]:
-    u = UNIVERSE if universe is None else universe
+def decide(history: History) -> tuple[dict[str, float], str]:
     bars = history.get(ASSET, [])
-    vol = realized_vol(daily_returns(bars[-(WINDOW + 1) :]), BARS_PER_YEAR[u[ASSET]])
+    vol = realized_vol(daily_returns(bars[-(WINDOW + 1) :]), BARS_PER_YEAR[UNIVERSE[ASSET]])
     if len(bars) < WINDOW + 1 or not vol:
         return {}, f"vol target: under {WINDOW} days of {ASSET} returns, stay in cash"
     w = min(1.0, TARGET_VOL / vol)

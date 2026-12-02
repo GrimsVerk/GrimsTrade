@@ -240,9 +240,8 @@ def check_live_form(hist: Mapping[str, Sequence[Bar]], days: Sequence[date]) -> 
         fast = harness.clean(live_form(panel.view(t)))
         seen = {s: [b for b in bars if harness.data.close_time(UNIVERSE[s], b.date) <= t]
                 for s, bars in hist.items()}  # fmt: skip
-        ref = harness.clean(
-            ts_momentum.decide({s: b for s, b in seen.items() if b}, universe=UNIVERSE)[0]
-        )
+        with harness.live_strategies_see(hist):
+            ref = harness.clean(ts_momentum.decide({s: b for s, b in seen.items() if b})[0])
         if set(fast) != set(ref) or any(abs(fast[s] - ref[s]) > 1e-7 for s in fast):
             raise AssertionError(f"{d}: live form {fast} != ts_momentum {ref}")
 

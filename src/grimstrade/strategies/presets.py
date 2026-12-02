@@ -17,7 +17,7 @@ Same rule as `research/lib/risk_map.py` `menu()`, nothing tuned on our data:
 import math
 from collections.abc import Callable
 
-from grimstrade.data import CRYPTO, UNIVERSE, History, Universe
+from grimstrade.data import CRYPTO, UNIVERSE, History
 from grimstrade.signals import BARS_PER_YEAR, trailing_return
 
 LOOKBACK_DAYS = 365  # 12 months
@@ -38,14 +38,13 @@ def vol20(closes: list[float], per_year: int) -> float | None:
 
 
 def preset(name: str, crypto_size: float, cap: float | None) -> Decide:
-    def decide(history: History, universe: Universe | None = None) -> tuple[dict[str, float], str]:
-        u = UNIVERSE if universe is None else universe
+    def decide(history: History) -> tuple[dict[str, float], str]:
         held = [s for s, bars in sorted(history.items())
-                if len(bars) >= BARS_PER_YEAR[u[s]]]  # fmt: skip
+                if len(bars) >= BARS_PER_YEAR[UNIVERSE[s]]]  # fmt: skip
         if not held:
             return {}, f"{name}: no asset has a year of history yet, stay in cash"
-        coins = [s for s in held if u[s] == CRYPTO]
-        rest = [s for s in held if u[s] != CRYPTO]
+        coins = [s for s in held if UNIVERSE[s] == CRYPTO]
+        rest = [s for s in held if UNIVERSE[s] != CRYPTO]
         slot = {s: crypto_size for s in coins}
         if rest:
             slot.update({s: (1 - crypto_size * len(coins)) / len(rest) for s in rest})
@@ -59,7 +58,7 @@ def preset(name: str, crypto_size: float, cap: float | None) -> Decide:
                 continue
             w = slot[s]
             if cap is not None:
-                vol = vol20([b.close for b in bars], BARS_PER_YEAR[u[s]])
+                vol = vol20([b.close for b in bars], BARS_PER_YEAR[UNIVERSE[s]])
                 if vol:
                     w *= min(1.0, cap / vol)
             if w > 0:
