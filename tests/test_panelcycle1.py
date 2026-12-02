@@ -123,3 +123,20 @@ def test_derangement_partner_never_self() -> None:
     part = pc.derangement_partner(rng, ["A", "B", "C"], e)
     for c in ("A", "B", "C"):
         assert part(c, hc.qi(2010, 1)) not in (c, None)
+
+
+def test_year_permutation_keeps_each_year_cross_section() -> None:
+    e = {
+        "A": {m: float(m) for m in range(2000 * 12, 2005 * 12)},
+        "B": {m: -float(m) for m in range(2002 * 12, 2005 * 12)},
+    }
+    out = pc.year_permutation(e, np.random.default_rng(3))
+    assert sorted(out["A"].values()) == sorted(e["A"].values())
+    assert len(out["B"]) == len(e["B"])
+    # every new year holds one old year's months for both markets together
+    for y in range(2000, 2005):
+        a = out["A"][y * 12]
+        src = int(a) // 12
+        if y * 12 in out["B"]:
+            assert out["B"][y * 12] == -a
+        assert all(out["A"][y * 12 + mo] == src * 12 + mo for mo in range(12))

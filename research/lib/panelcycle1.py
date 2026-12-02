@@ -719,9 +719,109 @@ def posthoc() -> None:  # pragma: no cover - needs the cache
     print("\n".join(lines))
 
 
+SEED_PERM = 7373
+N_PERM = 500
+
+
+def year_permutation(e: Ret, rng: np.random.Generator) -> dict[str, dict[int, float]]:
+    """The real cross-section with whole calendar years permuted (without replacement): new
+    year Y takes every market's months of old year perm(Y), where that market has them. Keeps
+    each year's cross-section and within-year dependence; removes dependence across years."""
+    yrs = sorted({m // 12 for v in e.values() for m in v})
+    src = dict(zip(yrs, (int(y) for y in rng.permutation(yrs)), strict=True))
+    out: dict[str, dict[int, float]] = {c: {} for c in e}
+    for y in yrs:
+        for c, v in e.items():
+            for mo in range(12):
+                if src[y] * 12 + mo in v:
+                    out[c][y * 12 + mo] = v[src[y] * 12 + mo]
+    return out
+
+
+def null_perm() -> None:  # pragma: no cover - needs the cache
+    """Post-review, not carded: Part A's statistics under a calendar-year permutation null on
+    P21 (N_PERM draws, seed SEED_PERM): null mean b and t, rejection rate of the card's
+    p < 0.05 rule, and where the real values sit."""
+    e = panels()["P21"]
+    rng = np.random.default_rng(SEED_PERM)
+
+    def stats(ee: Ret) -> dict[str, tuple[float, ...]]:
+        rows = cycle_rows(ee)
+        out: dict[str, tuple[float, ...]] = {}
+        for name, rr in (
+            ("all", rows),
+            ("early", [r for r in rows if r.d < hc.HALF]),
+            ("late", [r for r in rows if r.d >= hc.HALF]),
+        ):
+            ft = fit_blocks(rr, ["L6", "L9"], ["L6", "L9"])
+            out[name] = (*ft.b, *ft.t, ft.p)
+        w = fit_blocks(
+            cycle_rows(ee, need=("L4", "L6", "L9", "L12")), ["L4", "L6", "L9", "L12"], ["L6", "L9"]
+        )
+        out["wide"] = (*w.b, *w.t, w.p)
+        return out
+
+    real = stats(e)
+    draws = [stats(year_permutation(e, rng)) for _ in range(N_PERM)]
+    lines = [
+        f"# panel-cycle-1 post-review null, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+        "Post-review, not carded (the lead's review of #277). Part A on P21 under a calendar-year",
+        f"permutation null: {N_PERM} draws (seed {SEED_PERM}), whole calendar years of the real",
+        "cross-section permuted without replacement (`year_permutation`), so each year's",
+        "cross-section is kept and any dependence across years is removed; rows rebuilt by",
+        "`cycle_rows` (a late-starting market's permuted years can leave gaps, which drop rows).",
+        "Percentile = share of null draws at or below the real value.",
+        "",
+        "| Cell | coef | real b (t) | null mean b (mean t) | pct of real b | pct of real t |",
+        "|---|---|---|---|---:|---:|",
+    ]
+    names = {
+        "all": ("L6", "L9"),
+        "early": ("L6", "L9"),
+        "late": ("L6", "L9"),
+        "wide": ("L4", "L6", "L9", "L12"),
+    }
+    labels = {
+        "all": "All rows (the card's test)",
+        "early": "d 1984Q4-2000Q4 (card label 1978-2000)",
+        "late": "d 2001-2024",
+        "wide": "Wider (L4, L6, L9, L12)",
+    }
+    for cell, regs in names.items():
+        k = len(regs)
+        for j, g in enumerate(regs):
+            nb = [d[cell][j] for d in draws]
+            nt = [d[cell][k + j] for d in draws]
+            rb, rt = real[cell][j], real[cell][k + j]
+            lines.append(
+                f"| {labels[cell]} | {g} | {f(rb, 3)} ({f(rt)}) | {f(float(np.mean(nb)), 3)} "
+                f"({f(float(np.mean(nt)))}) | {100 * np.mean(np.array(nb) <= rb):.0f} | "
+                f"{100 * np.mean(np.array(nt) <= rt):.0f} |"
+            )
+    lines += [
+        "",
+        "| Cell | real Wald p (L6, L9) | null share p < 0.05 | share of null p <= real p |",
+    ]
+    lines.append("|---|---:|---:|---:|")
+    for cell in names:
+        ps = np.array([d[cell][-1] for d in draws])
+        rp = real[cell][-1]
+        lines.append(
+            f"| {labels[cell]} | {rp:.3f} | {np.mean(ps < 0.05):.3f} | {np.mean(ps <= rp):.3f} |"
+        )
+    lines.append("")
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / "panel-cycle-1-null.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 def main() -> None:  # pragma: no cover - needs the cache
     if len(sys.argv) > 1 and sys.argv[1] == "posthoc":
         posthoc()
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == "null":
+        null_perm()
         return
     p = panels()
     lines = [f"# panel-cycle-1, run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
