@@ -480,8 +480,13 @@ w66-capital-1 (W66's capital part by episode and source).
    W63: DK t past |2| in 18.8 / 6.1 / 5.0 / 8.9 / 11.0 / 11.0% (S 95% |t| 2.88 / 2.08 / 2.00 /
    2.50 / 2.44 / 2.36; true t percentiles 9.8 / 58.6 / 3.4 / 12.7 / 59.4 / 30.3); each gate's
    by the card five of six rules keep their size (2.4-4.2%); W38 7.1% (upper bound, three
-   conditions left out), 4.6% with them post hoc. Open: (g3) DEEPER: why W38 is oversized (its S doses against synthetic outcomes, and a
-   cell without the war years; in flight as w38-anatomy-2, with (j3a)); (g4) WIDER: the S null on W64 and the panel replications.
+   conditions left out), 4.6% with them post hoc. Open: (g3) DONE (w38-anatomy-2, do not redo; descriptive): W38's S excess is 'outcome-panel driven,
+   not the war rows alone': S doses on iid outcomes 9.0% (every dose family 8.7-9.4%: the 30-year,
+   2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 7.1%; without
+   1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
+   and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
+   follow-ups in `research/w38-anatomy-2.md` (a small-T / fixed-b DK correction on short annual
+   panels; the same outcome swap for W50, W63); (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
@@ -538,8 +543,10 @@ w66-capital-1 (W66's capital part by episode and source).
    series screen "raw". Post hoc (not carded): the same 1919 jump shows in NOR, DNK, DEU, GBR,
    NLD (a shared post-WWI episode by these checks); outcome years 1920-1921 carry 58% of W38's b
    across all countries (without them t -0.89). No verdict change. Open:
-   (j3a) DEEPER, an episode null: how often a 2-outcome-year window carries >= 58% of b in W38's
-   matched null fits (lomo-null-1's pool) (in flight as w38-anatomy-2, with (g3));
+   (j3a) DONE (w38-anatomy-2, do not redo): E2 (best calendar-adjacent outcome-year pair) 58.0% of b
+   (1920-1921) is 'ordinary' for lomo-null-1's 60 matched null fits (86.7th percentile; 13% of null
+   fits at or above); post hoc 90.4th against 197 matched S draws (at the line); null fits' best
+   pair is 1929-1931 in 30 of 60;
    (j3b) WIDER, the same anatomy (co-movement vs dose / return variance, top-3 years) for the
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n

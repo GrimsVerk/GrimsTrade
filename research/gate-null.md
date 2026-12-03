@@ -961,3 +961,17 @@ percentiles 9.8, 58.6, 3.4, 12.7, 59.4, 30.3. Each gate's dose-side rule on the 
 them, 4.6%), 3.4, 2.4, 3.9, 3.2, 4.2% for the others. So #284's size problem is not general:
 large for slow doses on the 21-market relative-return panel (W53, W56), present for W38's short
 war-time JST panel, small or absent otherwise. No verdict or count changes.
+
+## Why W38's S null is oversized: the real outcome panel meeting a common-timing dose, not the dose alone and not the war rows; its 1920-1921 lean is ordinary for its matched null (w38-anatomy-2, 2026-12-03)
+
+**Method note, descriptive only; nothing re-scored.** `w38-anatomy-2.md` (card
+`cards/w38-anatomy-2.md`, next-steps 14(g3) and 14(j3a)). On panel-snull-2's 1,000 S draws of
+W38's dose (regenerated exactly): an iid outcome gives 9.0% past |2| (every dose family 8.7-9.4%,
+the floor of a 2-lag DK t on 30 outcome years); the real outcome gives 18.8% with S, 10.1% with
+independent phases per market, 18.7% with normal-score dose values, 7.1% with an iid dose;
+synthetic AR(1), Gaussian common factor and permuted-year outcomes give 11-13%. Without outcome
+years 1920, 1921 and 1947 the S rate is 16.5%, an ordinary drop (31st percentile of 200
+pseudo-episode drops of the same shape). Card's label: **outcome-panel driven, not the war rows
+alone**. The true slope's best adjacent outcome-year pair (1920-1921, 58% of b) sits at the 86.7th
+percentile of lomo-null-1's 60 matched null fits (**ordinary**; post hoc 90.4th against matched S
+draws). No verdict or count changes.
