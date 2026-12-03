@@ -481,8 +481,8 @@ w66-capital-1 (W66's capital part by episode and source).
    2.50 / 2.44 / 2.36; true t percentiles 9.8 / 58.6 / 3.4 / 12.7 / 59.4 / 30.3); each gate's
    by the card five of six rules keep their size (2.4-4.2%); W38 7.1% (upper bound, three
    conditions left out), 4.6% with them post hoc. Open: (g3) DONE (w38-anatomy-2, do not redo; descriptive): W38's S excess is 'outcome-panel driven,
-   not the war rows alone': S doses on iid outcomes 9.0% (every dose family 8.7-9.4%: the 30-year,
-   2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 7.1%; without
+   not the war rows alone': S doses on iid outcomes 9.0% (every dose family 8.1-9.2%: the 30-year,
+   2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 8.9%; without
    1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
    and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
    follow-ups in `research/w38-anatomy-2.md` (a small-T / fixed-b DK correction on short annual
@@ -545,7 +545,8 @@ w66-capital-1 (W66's capital part by episode and source).
    across all countries (without them t -0.89). No verdict change. Open:
    (j3a) DONE (w38-anatomy-2, do not redo): E2 (best calendar-adjacent outcome-year pair) 58.0% of b
    (1920-1921) is 'ordinary' for lomo-null-1's 60 matched null fits (86.7th percentile; 13% of null
-   fits at or above); post hoc 90.4th against 197 matched S draws (at the line); null fits' best
+   fits at or above); post hoc (not carded) 90.4th against 197 matched S draws, past the card's
+   90 line (would read 'unusual'; no label rests on it); null fits' best
    pair is 1929-1931 in 30 of 60;
    (j3b) WIDER, the same anatomy (co-movement vs dose / return variance, top-3 years) for the
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).

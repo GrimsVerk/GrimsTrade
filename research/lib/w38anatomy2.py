@@ -349,7 +349,7 @@ def part1(c: Ctx, L: list[str]) -> dict[str, Any]:  # pragma: no cover - needs t
     x, sd, (mk, p0, grid, mask) = s_doses(c)
     ts_s, ns_s = ts_of(c, sd, [None] * N_DRAWS)
     stored = np.load(ps2.cache_dir() / "W38-S.npz")["t"]
-    same = bool(np.allclose(ts_s, stored, atol=1e-12))
+    same = bool(np.allclose(ts_s, stored, rtol=0, atol=1e-12))
     ps = p2(ts_s)
     L += [
         "## Part 1 (g3): why is W38's DK t oversized under S?\n",
@@ -367,7 +367,7 @@ def part1(c: Ctx, L: list[str]) -> dict[str, Any]:  # pragma: no cover - needs t
     rng_i = np.random.default_rng([LANE_SEED, 4])
     iid: list[Panel] = [
         {i: {t1 - 1: float(rng_i.standard_normal()) for j, t1 in c.rows if j == i}
-         for i in {j for j, _ in c.rows}}
+         for i in sorted({j for j, _ in c.rows})}
         for _ in range(N_DRAWS)
     ]  # fmt: skip
     outs = outcomes(c, np.random.default_rng([LANE_SEED, 2]), cc)
@@ -528,7 +528,9 @@ def part2(c: Ctx, L: list[str]) -> dict[str, Any]:  # pragma: no cover - needs t
     nb = sum(v < e0 for v in e_used)
     q = np.quantile(e_used, [0.5, 0.9])
 
-    def row(name: str, ss: Sequence[dict[str, Any]], true: float, key: str) -> str:
+    def row(
+        name: str, ss: Sequence[dict[str, Any]], true: float, key: str, read: bool = True
+    ) -> str:
         if not ss:
             return f"| {name} | 0 | | | | |"
         v = [s[key] for s in ss]
@@ -536,7 +538,7 @@ def part2(c: Ctx, L: list[str]) -> dict[str, Any]:  # pragma: no cover - needs t
         return (
             f"| {name} | {len(ss)} | {100 * qq[0]:.0f} / {100 * qq[1]:.0f} / {100 * qq[2]:.0f}% "
             f"| {100 * float(np.mean([x >= true for x in v])):.0f}% | "
-            f"{percentile(true, v):.1f} | {label2(percentile(true, v))} |"
+            f"{percentile(true, v):.1f} | {label2(percentile(true, v)) if read else '-'} |"
         )
 
     sh_u = [s for s in used if s["lab"].startswith("k")]
@@ -563,7 +565,13 @@ def part2(c: Ctx, L: list[str]) -> dict[str, Any]:  # pragma: no cover - needs t
         row("E2, used surrogates (shown)", su_u, e0, "e2"),
         row(f"E2, used without abs corr > {LEAK} (shown)", clean, e0, "e2"),
         row("top-2 years, 60 used (shown)", used, top2(sh0), "top2"),
-        row("share on 1920 + 1921, 60 used (shown)", used, y2, "y2021"),
+        row(
+            "share on 1920 + 1921, 60 used (shown; years chosen from the true fit)",
+            used,
+            y2,
+            "y2021",
+            False,
+        ),
         "",
         "Null fits' largest adjacent pair (60 used): "
         + ", ".join(f"{a}-{b} {n}" for (a, b), n in common_pairs)
