@@ -1,4 +1,4 @@
-# tp-realtime-1: a real-time ACM term premium is a different series in all four countries; the gap is the P-VAR's drift
+# tp-realtime-1: a real-time ACM term premium is a different series in all four countries; the gap is VAR / price-of-risk drift (R2)
 
 Lane `tp-realtime-1` (DEEPER, methods, **descriptive only**), 2026-12-03 (UTC, from about 03:25).
 Follow-up 1 of affine-tp-1 (#309): there, re-estimating the model month by month flipped the sign
@@ -32,7 +32,8 @@ No gate, no dose, no outcome returns, no verdict or count change. Train only: no
    of Q3 (V = P-VAR, L = lambda_0, lambda_1, S = delta) **blew up**. A hybrid that takes the P-VAR
    from one fit and the prices of risk from another has risk-neutral dynamics Phi - lambda_1 that
    belong to neither fit. These are often explosive, so the 120-month recursion ran to 1e30 pp.
-   ROLL120 also blew up in CA and GB (real fits with explosive Phi^Q, see Q2).
+   ROLL120 also blew up in CA and GB (CA: fits with Phi^Q roots >= 1.05; GB: explosive P-VAR,
+   e.g. the 2022-08 rolling fit has eig Phi 1.13 with Phi^Q 0.99; see Q2).
 3. **Fix** (8fa74db), made after seeing run 1, so post hoc in form: the split is done in the
    risk-neutral parameterization, groups **P** (mu, Phi, Sigma, s2), **Q** (mu - lambda_0,
    Phi - lambda_1) and **S** (delta_0, delta_1). Every hybrid's Q dynamics then come from a real
@@ -92,15 +93,24 @@ run's first month). n only adds or drops early months.
 | GB | -0.85 / 0.12 | -0.32 / 0.39 | +0.20 / 0.66 | -0.70 / 0.37 (9.2%) | 0% / 66% |
 | US | -0.37 / 0.66 | -0.25 / 0.61 | -0.02 / 0.72 | -0.28 / 0.41 (2.2%) | 63% / 55% |
 
-**R3: "start-sensitive" in all four.** Because the series coincide where they overlap, this
-says the earliest real-time months, fitted on 5-10 years of data, carry the largest gaps.
-60-month fits are unusable in CA: 15% of months have abs TP > 5 pp. The full-span fits
-themselves have the largest abs eigenvalue of Phi^Q at or just above 1 (CA 1.0135, CH 1.0012,
-GB 0.9947, US 0.9999), as ACM-type fits often do. Roots this close to 1 do not blow up over
-120 months here. The short-sample fits that blow up have larger roots. The rolling 120-month window is worse than
-expanding. CA and GB give values in the millions of pp in some months. With those months left
-out, ROLL120's level correlations are 0.37-0.61 and the US 2020s correlation is 0.22. A
-fixed-length window is not a usable real-time variant of this model.
+**R3: "start-sensitive" in all four** (the US only just: RT_180's level correlation differs from
+RT_120's by 0.109 against the bar 0.10, and its mean gap by 0.23 against 0.25). Because the series
+coincide where they overlap, this says the earliest real-time months, fitted on 5-10 years of data,
+carry the largest gaps. 60-month fits are unusable in CA: 15% of months have abs TP > 5 pp. The
+full-span fits themselves have the largest abs eigenvalue of Phi^Q at or just above 1 (CA 1.0135, CH
+1.0012, GB 0.9947, US 0.9999), as ACM-type fits often do. Roots this close to 1 do not blow up over
+120 months here. The causes of the large values differ by country (checked after review with the
+lane's code). CA's two expanding months over 5 pp (1995-12, 1996-03) have Phi^Q roots of
+1.054-1.055 with a stationary Phi (0.97): the model yield no longer fits (-1.6% against 7.2%
+observed). All 53 of CA's rolling months over 5 pp have Phi^Q >= 1 (1.007-6.3; 8 also Phi >= 1).
+GB's two expanding months over 5 pp (1998-06, 1998-09; -5.0 and -5.6 pp) have no explosive root (Phi
+0.97-0.98, Phi^Q 0.995). The model yield fits, but the P-VAR's expectations (zero-risk-price) yield
+is 10.4-10.7% against an observed 4.8-5.7%. Of GB's 34 rolling months over 5 pp, 23 have an
+explosive P-VAR (13 P only, 10 both), 5 Phi^Q only and 6 neither; the 2022-08 rolling fit, for
+example, has eig Phi 1.13 with Phi^Q 0.99. The rolling 120-month window is worse than expanding. CA
+and GB give values in the millions of pp in some months. With those months left out, ROLL120's level
+correlations are 0.37-0.61 and the US 2020s correlation is 0.22. A fixed-length window is not a
+usable real-time variant of this model.
 
 ## Q3: where the gap comes from (RT_120 - FS = B + VL + S, read; P / Q / S shown)
 
@@ -113,10 +123,12 @@ fixed-length window is not a usable real-time variant of this model.
 
 Whole span; decade cells are in the results file (VL share 0.93-1.03 in every CH, GB and US
 decade; CA 1.00-1.12 from 2000 on, 2.91 in the 1990s). Splits are exact (residual < 1e-14 pp).
-**R2: "VAR / price-of-risk drift" in all four.** Shown, and the sharper reading: almost all of it
-is the **P dynamics** (share 1.02-1.08), not the risk-neutral dynamics or the short-rate
-loadings. The model yield is pinned by the data in both fits, so TP = yield - risk-neutral
-yield moves with the risk-neutral yield. That is the expected path of the short rate under the
+**R2: "VAR / price-of-risk drift" in all four.** Shown (post hoc in form): in CH, GB and US
+almost all of it is the **P dynamics** (share 1.02-1.04; Q and S within +-0.04). In CA, P
++1.08, Q +1.44, S3 -0.36 and B -1.17 offset each other, driven by its 1990s; from 2000 on, CA's P
+share is 0.97-1.06 and Q -0.06 to +0.14. Where P dominates: the model yield is pinned by the
+data in both fits, so TP = yield - expectations (zero-risk-price) yield moves with the
+expectations yield. That is the expected path of the short rate under the
 estimated VAR. As the sample grows, the VAR's long-run mean and persistence change, and so does
 the expected path. The re-estimated PC basis matters only in CA's 1990s (B +3.20 pp against
 VL -8.05: early CA windows give a different five-factor space, and the two partly cancel). A
@@ -135,11 +147,11 @@ fit (from 1961), so it agrees with our full-span fit, not with a real-time one.
 
 **Real-time ACM term premia are a different series from full-span ones in all four countries
 (R1).** Level gaps exceed 0.5 pp in at least one decade everywhere, even leaving out the 1990s,
-and whole-span level correlations are 0.15-0.61. The gap is drift in the VAR's P dynamics
-(R2), not the short-rate equation, the risk-neutral dynamics or the PC basis (except
-CA's 1990s). The earliest real-time months are the worst (R3), and a rolling 10-year
-window is worse still. This explains why #309's cell 7 flipped sign: the full-span TP level
-carries information from the later sample through the VAR's estimated long-run mean. **R4
+and whole-span level correlations are 0.15-0.61. The gap is VAR / price-of-risk drift (R2).
+The shown, post-hoc P / Q split puts it in the P dynamics, except CA, where Q and the basis
+also matter. The earliest real-time months are the worst (R3), and a rolling 10-year
+window is worse still. This is consistent with #309's cell 7 flipping sign: the full-span TP
+level carries information from the later sample through the VAR's estimated long-run mean. **R4
 (recommendation only, not adopted): any future gate or trade on a model term premium from this
 code should take real-time (expanding, >= 120 months) parameters as its gate cell and show
 full-span beside it.** A full-span TP is an association measure with look-ahead in its level,

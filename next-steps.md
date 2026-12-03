@@ -646,10 +646,12 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    `research/affine-tp-1.md`; (h1a) DONE (tp-realtime-1, #315, do not redo; descriptive):
    real-time (expanding, >= 120 months) ACM TP10 is a different series from full-span in all four
    countries (decade gaps up to -3.4 pp in the 1990s, +0.5 to +0.9 pp in the 2010s; whole-span
-   level corr 0.15-0.61); the gap is the P-VAR's drift (VL share 1.00-2.60, P dynamics 1.02-1.08,
-   short-rate loadings and PC basis near 0 except CA's 1990s); rolling 120 months explodes in
-   CA/GB; US RT vs published ACM 0.71 (FS 0.96). Recommendation (not adopted): any future gate on a
-   model TP takes real-time parameters as its gate cell; follow-ups in `research/tp-realtime-1.md`; (h2) WIDER: the 5y-10y trade
+   level corr 0.15-0.61); the gap is VAR / price-of-risk drift (VL share 1.00-2.60; shown, post
+   hoc P / Q split: P dynamics 1.02-1.04 in CH, GB, US; in CA P, Q and the basis offset, driven
+   by its 1990s); rolling 120 months explodes in CA/GB; US RT vs published ACM 0.71 (FS 0.96).
+   Recommendation (not adopted): any future gate on a model TP takes real-time parameters as its
+   gate cell; follow-ups in `research/tp-realtime-1.md`;
+   (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
@@ -684,5 +686,53 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
    Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
    the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
-   false passes, W69's 1.27 SD did); (l2) WIDER: the same size grid on the post-1950 JST
+   false passes, W69's 1.27 SD did; post-1950 O62 shows false passes with a raw shift of 0.00 SD:
+   the (l1a) trigger should be tested on the era-dummy t, not the raw shift; post hoc, five designs,
+   size-post1950-1); (l2) WIDER: the same size grid on the post-1950 JST world designs
+   (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows): DONE
+   (size-post1950-1, #312, do not redo): rules keep size on W62/W65/W71's designs (SQ <= 4.3%);
+   bond-minus-bill on W71's rows abs t >= 2 24-43% at phi >= 0.8 (split holds in degree, card
+   label 'partly'); a 1984 dose step on the card-favoured side (sign of the raw outcome shift):
+   O62 (b > 0, raw +0.002 SD) SQ 7.8-9.0%, bond minus bill (b > 0) 'both' 7.5-12.7%, equity minus
+   bond (b < 0) 'both' 9.7-11.8%, O71 and O65 (b < 0) sized; O65's other sign b > 0 broke (E
+   6.9-8.3%); post hoc, the era-dummy t names the side that breaks in all five designs; W71's half
+   pattern is ordinary (15-20% of nulls with full t 1-2). Follow-ups in
+   `research/size-post1950-1.md`.
+   (m) DONE (wide-45, #311, do not redo; wide-43's WIDER follow-up): W73 `contraction-prevalence-
+   monthly` (share of 17 OECD economies with higher harmonised unemployment than a year earlier,
+   ALFRED real-time vintages from 2013-06, against the 21 French markets' USD excess, 1984-2024)
+   passed kill-only (DK t +3.42, ranks 1/41 and 1/41, above the #284 S 95% abs t 2.93) and was
+   killed by its replication R73 (1971-1983, US outcome, t +0.97, rank 11); counted under W38.
+   Open: (m1) DEEPER: the size of W73's full rule (both families plus the S kill) for a common,
+   non-demeaned world dose against a world outcome, with S draws of B as the null dose, card
+   first; (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
+   with a fixed read date (not a gate).
+17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
+   storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
+   over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
+   1996-2023, t -0.28 (predicted < 0), ranks 25/41 shifted and 13/41 phase (gating, acf1 0.96);
+   R72 (natural gas) not run; counts 127/29/70 (after W74; main's count + 1 at merge), bar
+   0.10/127 = 0.00079; review fixes: basis cell t -0.56, corr +0.46; common-last-day t -0.35. `lending-standards`
+   (wide-32 V2) set aside on the card: fails F1 as scored, premium reading is W39/W38's.
+   Open: (a) WIDER: GHR's cross-sectional inventory sort across storable commodities (needs
+   keyless futures for metals/grains and shorts; parked on data); (b) DEEPER (methods): the
+   size of the single-series rule on a dose with acf1 0.96 whose era lines both flag the easy
+   side (W72's shifted null leaned to the predicted sign, median -0.71). Data: EIA `/dnav/`
+   hist_xls (futures contracts 1-4, stocks) answer scripts; futures stop 2024-04.
+   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
+   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
+   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+18. DONE (wide-46, #314, do not redo): W75 `rule-intensity` (wide-15 X9, score 4; regulatory-risk
+   premium; counted under W27's mechanism (policy-risk premium; a second dose: executive final rules instead of roll calls), the lead's call at review (2026-12-03), reversible by the owner) fails on the sign: French
+   Mkt-RF over m+2..m+4 on the year-on-year growth of three months of Federal Register RULE
+   documents (keyless API, complete from 1995-01), 249 months 2004-10..2025-06, t -0.26
+   (predicted > 0), rank 30/41 shifted (IAAFT 31/41 shown, acf1 0.72); no replication sample;
+   counts on main after W73 (#311): 127/29/73, five kill-only passes, bar 0.00079. Set aside on
+   the card: `scotus-business` (F1 partial, reach 0), `flu-absenteeism` (W30's channel);
+   `news-novelty` (W34's dead narrative channel) in the record. Open: (a) WIDER:
+   agency-level final rules mapped to the industries they regulate, industry minus market with
+   month effects (wide-15's "sector funds"; mapping fixed on the card first; counted under W27's mechanism, as W75);
+   (b) DEEPER (data): Federal Register annual page counts from 1936 against annual US returns as
+   a pre-1995 sample for this family. Data: `federalregister.gov/api/v1/documents/facets/monthly`
+   answers scripts (robots.txt disallows only site search and account paths).

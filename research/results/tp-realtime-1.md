@@ -1,6 +1,6 @@
 # tp-realtime-1: full-span against real-time ACM term premia, run output
 
-Lane tp-realtime-1, card `research/cards/tp-realtime-1.md`; produced by `research/lib/tprealtime1.py` (the one real run). Statistics only (no published ACM values).
+Lane tp-realtime-1, card `research/cards/tp-realtime-1.md`; produced by `research/lib/tprealtime1.py` (the one real run; run 3, see the record). Statistics only (no published ACM values).
 
 ## Reproduction and identity checks (card)
 
