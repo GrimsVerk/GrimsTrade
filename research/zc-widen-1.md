@@ -25,8 +25,8 @@ and sizes in its `SOURCES.txt`). robots.txt read before the first fetch to each 
 |---|---|---|---|---|---|
 | JP zero, bootstrapped | MoF `jgbcme_all.csv` (zc-curve-1's cache, no new download) | zero, continuous (from semiannual par) | daily, read at month ends | 1y, 2y, 5y 1974-09 ..; 10y 1986-07 .. 2026-11 | mof.go.jp has no robots.txt (404); government open data, attribution |
 | US Treasury TNC | U.S. Treasury, Office of Economic Policy, TNC yield curve, end-of-month spot rates (`home.treasury.gov/system/files/226/tnceom_<yy>_<yy>.xls[x]`, 11 files, 1.6 MB) | zero, printed bond-equivalent (semiannual); loader converts to continuous | month-end | 0.5-100y by 0.5, 1976-01 .. 2026-10 | `User-agent: * Allow: /`; U.S. government work (public domain) |
-| US McCulloch-Kwon | McCulloch and Kwon (1993), Ohio State WP 93-6 data `zeroyld1` (1946-12 .. 1985-08, callable bonds used) and `zeroyld2` (1985-08 .. 1991-02, without), 0.27 MB | zero, continuous (as published) | month-end (last business day, afternoon) | 0-40y (56 points; 10y from 1946-12), 1946-12 .. 1991-02 | no robots.txt (404); page: free to reproduce with citation of the working paper. Academic, not official |
-| IL nominal zero | Bank of Israel SDMX API (`edge.boi.gov.il`, dataflow ZCM, series `ZC_TSB_ZND_<nn>Y_MA`), 2.6 MB (whole dataflow, incl. real curve and inflation expectations) | zero, compounding as published (not confirmed) | **monthly average** | 1, 2, 3, 4, 5, 7, 10, 15y, 2008-01 .. 2026-11 | edge.boi.gov.il has no robots.txt (404); www.boi.org.il sits behind a bot page (not touched); reuse terms not checked |
+| US McCulloch-Kwon | McCulloch, J. H. and H.-C. Kwon (1993), "U.S. Term Structure Data, 1947-1991", Ohio State University Working Paper 93-6; data https://www.asc.ohio-state.edu/mcculloch.2/ts/mcckwon/ (`zeroyld1`, 1946-12 .. 1985-08, callable bonds used; `zeroyld2`, 1985-08 .. 1991-02, without), 0.27 MB | zero, continuous (as published) | month-end (last business day, afternoon) | 0-40y (56 points; 10y from 1946-12), 1946-12 .. 1991-02 | www.asc.ohio-state.edu: no robots.txt (404); the data page allows reproduction by any means provided the working paper is cited. Academic, not official |
+| IL nominal zero | Bank of Israel SDMX API (`edge.boi.gov.il`, dataflow ZCM, series `ZC_TSB_ZND_<nn>Y_MA`), 2.6 MB (whole dataflow, incl. real curve and inflation expectations) | zero, compounding as published (not confirmed) | **monthly average** | 1, 2, 3, 4, 5, 7, 10, 15y, 2008-01 .. 2026-11 | edge.boi.gov.il has no robots.txt (404); www.boi.org.il sits behind a bot page (not touched); reuse terms not checked: check before reusing Israel numbers outside research |
 
 **JP bootstrap.** MoF describes its series as "the semiannual compound interest rate on a constant
 maturity basis", read off a yield curve through selected JGBs' yields to maturity (MoF Q&A page).
@@ -47,7 +47,7 @@ treated as non-callable (the source's caveat).
 ## Sanity tables (cache of 2026-12-03, research window to 2025-09 where marked)
 
 **JP bootstrapped zero.** Round trip: par rebuilt from the zeros at the quoted tenors matches the
-interpolated par input to 2e-14 pp. Zero minus par (both continuous), mean by decade:
+interpolated par input to 2e-14 pp (an algebraic self-check of the strip, not a test of the data). Zero minus par (both continuous), mean by decade:
 
 | decade | 2y | 5y | 10y | months |
 |---|---:|---:|---:|---:|

@@ -16,8 +16,9 @@ Added here:
   bond-equivalent (semiannual) basis; the loader converts them to continuous compounding. A
   second US zero curve next to the Fed's GSW curve (different fit: Treasury's HQM-style spline),
   fitted at month ends, from 1976.
-- US McCulloch-Kwon (1993) term structure, 1946-12 .. 1991-02 (Ohio State working paper 93-6
-  data, `zeroyld1` to 1985-08 with callable bonds, `zeroyld2` 1985-08 on without them):
+- US McCulloch, J. H. and H.-C. Kwon (1993), "U.S. Term Structure Data, 1947-1991", Ohio State
+  University Working Paper 93-6; data https://www.asc.ohio-state.edu/mcculloch.2/ts/mcckwon/
+  (1946-12 .. 1991-02; `zeroyld1` to 1985-08 with callable bonds, `zeroyld2` 1985-08 on without):
   month-end zero yields, continuously compounded, 0-40 years (tax-adjusted cubic spline).
   Academic, not official; free to reproduce with citation of the working paper. The loader
   splices at 1985-08 (file 2 from there). Extends the US zero curve back before GSW (1961).
@@ -64,8 +65,9 @@ Curve = zc.Curve
 
 def par_at_halves(par: Mapping[float, float]) -> dict[float, float]:
     """Par yields (%) at 0.5, 1.0, ..., max tenor: linear between the quoted tenors, flat at the
-    shortest quoted yield below it (MoF quotes nothing under 1 year). Tenors above the first gap
-    in the quotes are kept (the interpolation bridges e.g. 10y-15y)."""
+    shortest quoted yield below it (MoF quotes nothing under 1 year; in months lacking MoF's 1y
+    quote everything below the shortest quoted tenor is held flat at it). Tenors above the first
+    gap in the quotes are kept (the interpolation bridges e.g. 10y-15y)."""
     ks = sorted(par)
     if not ks:
         return {}
