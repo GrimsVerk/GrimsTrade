@@ -1,6 +1,6 @@
 # wide-47 card: gate W76 `curve-carry`, the carry of a duration-neutral 5y-10y zero-curve trade across four countries
 
-Lane `wide-47` (WIDER), written 2026-12-03 (about 03:50 UTC), **before any number of the gate was
+Lane `wide-47` (WIDER), written 2026-12-03 (about 03:36 UTC; pushed c38180b), **before any number of the gate was
 computed** (no carry, no trade return and no dose-outcome statistic has been computed by this
 lane; the card is pushed first). Next-steps 16(h2), from zc-curve-1 (#303): the 5y-10y trade
 (`zccurve1.trade`, **one pricing convention for every country**) as the outcome of a dose that is
