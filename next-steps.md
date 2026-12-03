@@ -430,7 +430,10 @@ and 14.1% past abs 2):
 - DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
 - DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
-- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
+- DONE (sapower-1, not yet folded by a summary; do not redo; descriptive, nothing adopted): DEEPER (w73-power-1): size-adjusted power of W73's rule variants from w73-power-1's cached draws (one t margin per rule, set so <= 5% of tau-0 draws pass). At tau 3 (PS / PI): of the IAAFT rank's raw 18.2 / 18.5 points, 11.2 / 18.0 are t alone's oversize; its equal-size cost 7.0 (bootstrap SE 2.9) / 0.5 (2.3): moderate in PS, cheap in PI (larger read: moderate, not firm); the S kill at equal size costs 2.0 / 0.2 against t alone (cheap: its raw 6-9 points are size correction); shifted 1.7 / 2.0 (cheap); the full rule cannot reach 5% by its t margin (ranks alone 3.7 / 4.0%) and stays weak (36.7 / 38.0%); t + S (sized line S 95% minus 0.38-0.53) is the best sized variant, +6.7 (2.2 SE) / +2.3 (1.0 SE) over the full rule. `research/sapower-1.md`.
+- DEEPER (sapower-1): size-adjust the rank cuts too (randomised rank cut or the placebo p-value as a continuous margin) so every variant sits at exactly 5%, then re-read the IAAFT and shifted costs.
+- DEEPER (sapower-1): t + S with the S line at the S null's own 90 / 95 / 97.5% abs t (needs the nested S t's per draw: one rerun of w73-power-1's cells storing them), to see whether a usable (not oracle) S line reaches t alone's sized power.
+- WIDER (sapower-1): the same size-adjusted comparison on #317's proposed second common-dose design (equal-weight world series, NW); joins w73-power-1's WIDER item.
 - DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
 - WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
 - DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
@@ -457,7 +460,6 @@ Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-s
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-country-1 is done
 (#330, record `research/tp-country-1.md`).
 - era-screen-1: PR #331 open (DONE line above).
-- sapower-1: running (DEEPER, w73-power-1 follow-up: size-adjusted power of W73's rule variants from w73-power-1's cached draws; card `research/cards/sapower-1.md`); PR expected by 09:25 UTC.
 
 ## Lane queue (each from `main`)
 
@@ -900,6 +902,10 @@ PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-c
    (weak); S kill costs 7.5 / 6.2 points (moderate), the shifted family 0.5 (cheap), the IAAFT
    rank 18 over the oversized t alone (about 2 on top of the S kill); on the real B the full rule passes from tau 3.00.
    Follow-ups in `research/w73-power-1.md`.
+   (m5) DONE (sapower-1, do not redo; descriptive): size-adjusted power of the same variants from
+   w73-power-1's cached draws: at equal size the IAAFT rank costs 7.0 / 0.5 points at tau 3 (11-18 of its
+   raw 18 are t alone's oversize), the S kill 2.0 / 0.2 (cheap), shifted 1.7 / 2.0; full rule weak (37 / 38%);
+   t + S best sized. Follow-ups in `research/sapower-1.md`.
    (m4) DONE (dk-bspec-1, do not redo; descriptive): the DK t's oversize for B-spectrum doses is
    not low-frequency power, long memory or a near-unit root; post hoc, B's power is weighted
    toward the outcome's sharp long-cycle peaks (mainly the 122-month bin; R 1.80); the S kill
