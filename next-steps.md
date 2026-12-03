@@ -240,7 +240,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    adopted form should take the dummy year from the dose's own dry-run step, never a date list.
    era-screen-1 adds (proposed only): over break years 1960-2005 the screen's threshold should be
    abs era-dummy t >= 1.0 (in-sample, chosen on the scoring grid), not the post hoc 1.5 (AUC 0.969; nothing dangerous below 1.0, 1.5 misses 4 of 18).
-   era-oos-1 adds (proposed only): 1.0 held out of sample (0 of 31 dangerous missed on +0.75 / +1.0 SD steps and on the pre-1939 O68 / O69 designs; 26 false alarms of 57 flags); the 'calendar rank <= 12' refinement is dropped.
+   era-oos-1 adds (proposed only): 1.0 held out of sample (0 of 31 dangerous missed on +0.75 / +1.0 SD steps and on the pre-1939 O68 / O69 designs; 26 false alarms of 57 flags; weak test: 25 of the 31 were in-sample dangerous design-years with the same t, and none of the other 6 is near the cut); the 'calendar rank <= 12' refinement is dropped.
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).

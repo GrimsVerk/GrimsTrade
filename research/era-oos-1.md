@@ -62,14 +62,17 @@ offline tests `tests/test_eraoos1.py` pushed before the run (5f41578). Numbers:
 - Smaller steps damage less but not much less: 11 (+0.75) and 15 (+1.0) of 50 dangerous vs 18 at
   +1.5 in era-screen-1, on the same design-years ranked by the same t.
 
-**Verdict (card reading rule)**: **R1 holds out of sample** (0 counted misses pooled, no missed
+**Verdict (card reading rule)**: **R1 holds out of sample** (0 counted misses pooled; weak test: 25 of the 31 catches are guaranteed by the in-sample
+result, the other 6 are at abs t >= 2.35; no missed
 severity); **R2 holds** (0.5 counted misses, severity 7.6%) **but is not proposed**: its pooled
 false alarms (18) exceed two-thirds of R1's (17.3). Set B shows no failure to transfer (AUC 1.000
 with 5 dangerous, 2 designs).
 
 ## Reading (descriptive)
 
-1. **The 1.0 screen did not miss in 116 design-years it was not tuned on** (two smaller steps,
+1. **The 1.0 screen did not miss on 116 design-year x step cases outside its tuning grid** (100 are the
+in-sample design-years at smaller steps; 25 of A's 26 dangerous cases are in-sample dangerous
+design-years with the same t, so caught by construction; two smaller steps,
    two pre-1939 outcome histories). It is conservative: out of sample nothing below 1.41 was
    dangerous, and about half its flags are false alarms on the post-1950 designs at small steps.
 2. **Set A is a weak test by construction.** The predictors are the same as in-sample and a
@@ -81,7 +84,8 @@ with 5 dangerous, 2 designs).
    O68 has no danger at all. 16 dependent design-years on two outcomes give AUC 1.000 but no
    case near the threshold: they neither confirm nor refute 1.0 against, say, 1.25 or 1.5.
 4. **The calendar-rank refinement (R2) is not worth its miss**: it removes the false alarms with
-   calendar ranks 19-40 (X71bb 1970 / 1975, X71eb 1965 / 1980) but drops X71bb 1975 when the step is +1.0 (rank 22, borderline
+   calendar ranks 17-40 (X71bb 1970 / 1975 and X71eb 1965 / 1980 in A, O69 1905 in B) but
+   drops X71bb 1975 when the step is +1.0 (rank 22, borderline
    dangerous), the same bond-minus-bill pattern era-break-1 saw at 1973.
 5. **No verdict changes.** No real dose was fitted; W62, W65, W68, W69 and W71 stay as they are.
    The count is unchanged.
