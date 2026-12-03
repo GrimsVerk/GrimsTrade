@@ -504,8 +504,16 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 8.9%; without
    1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
    and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
-   follow-ups in `research/w38-anatomy-2.md` (a small-T / fixed-b DK correction on short annual
-   panels; the same outcome swap for W50, W63); (g4) WIDER: the S null on W64 and the panel replications.
+   follow-ups in `research/w38-anatomy-2.md` (the same outcome swap for W50, W63); the small-T /
+   fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
+   on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
+   5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
+   wild bootstrap by period, 8.0 / 6.2 / 6.5% with t_{T-1}; no correction fixes S doses on AR(1)
+   or real outcomes (W38 real best 11.4%, W53 about 30%, about 20% without partly aligned draws),
+   so the S-null kill condition is still needed for all three (it keeps size alone in 8 of 9
+   nested cells); no correction met the card's proposal condition; the lane's own suggestion
+   (fixed-b critical value instead of 2, beside the kill condition) is not adopted; follow-ups in
+   `research/dk-smallt-1.md`; (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
