@@ -396,7 +396,9 @@ def report() -> str:  # pragma: no cover - needs the cache
         )
     lines += [
         "",
-        "Full rule, nested S minus S 95% fixed at 2.93 (paired over the same draws, points, SE):",
+        "Full rule, nested S minus S 95% fixed at 2.93 (points, SE). The SE of the difference "
+        "is paired over the same draws (chosen after the run; the card did not fix it). With the "
+        "per-rate MC SEs only A1 and A12 differ by more than 2 SE (S 1.1, I 0.6).",
     ]
     for cell, d in data.items():
         for sign in (1, -1):

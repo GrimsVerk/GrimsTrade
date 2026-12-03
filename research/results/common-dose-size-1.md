@@ -1,4 +1,4 @@
-# common-dose-size-1: size of W73's full rule on its own design (2026-12-03 03:54 UTC)
+# common-dose-size-1: size of W73's full rule on its own design (2026-12-03 04:10 UTC)
 
 Null doses replace W73's B on W73's real rows (9,691 market-months, 21 markets, DK 18);
 per draw the whole rule is re-run, the S kill nested (1000 shared-phase draws of the null dose itself). Rates in % with MC SE; predicted side b > 0 unless marked. Leak-free: draws with abs(r0) <= 0.10, r0 = corr(null dose, real B) at the real alignment.
@@ -28,7 +28,7 @@ per draw the whole rule is re-run, the S kill nested (1000 shared-phase draws of
 | A1 | 1000 | 446 | 100.0% | -0.04 [-1.95, +2.03] | +2.13 [+1.54, +2.89] | 4.0% | -0.04 [-1.32, +1.19] | 2.3% | +1.15 / 0.4% | +0.00 [-0.37, +0.39] | -0.00 [-0.08, +0.09] |
 | A12 | 1000 | 457 | 100.0% | -0.04 [-2.06, +1.89] | +2.31 [+1.75, +2.90] | 4.4% | +0.02 [-1.33, +1.35] | 4.3% | +1.08 / 2.0% | -0.00 [-0.41, +0.40] | +0.00 [-0.08, +0.09] |
 
-Full rule, nested S minus S 95% fixed at 2.93 (paired over the same draws, points, SE):
+Full rule, nested S minus S 95% fixed at 2.93 (points, SE). The SE of the difference is paired over the same draws (chosen after the run; the card did not fix it). With the per-rate MC SEs only A1 and A12 differ by more than 2 SE (S 1.1, I 0.6).
 - S b > 0: -0.7 (SE 0.26)
 - S b < 0: -0.5 (SE 0.26)
 - I b > 0: -0.4 (SE 0.20)
