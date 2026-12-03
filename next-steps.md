@@ -645,6 +645,8 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    literal level form t -1.77; real-time parameters t -2.53; follow-ups in
    `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
+   IN FLIGHT: wide-47 (W76 `curve-carry`: the trade's own carry, zero curves CA CH GB US only;
+   card `research/cards/wide-47.md`);
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
    3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
