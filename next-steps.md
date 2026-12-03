@@ -346,7 +346,9 @@ queue give the item):
 - DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
 - DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
-- DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
+- DONE (w63-si-1, not yet folded by a summary; do not redo; descriptive): on W63's design with 5,000 draws SI is stricter than S on the real outcome (fresh draws SI 12.2 vs S 10.4%, 95% abs t 2.56 vs 2.36), but the SI premium belongs to the real path: an AR(1)-matched outcome changes nothing (S 9.1 / SI 9.3%), a spectral (own-periodogram) outcome lifts S to 12.0% and SI only to 10.6% (SI < S), the iid dose stays at 6.2-7.0% in every column; post hoc, no outcome with the real linear spectrum gives SI near 12.4% (shared-phase O4: SI 9.1 > S 8.0, both under the line). Card's Q2 'unresolved', Q3 'SI premium tied to the real path; no design rule': no SI kill line proposed (record `research/w63-si-1.md`).
+- DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
+- WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - DONE (zc-widen-1, data only): JP zeros bootstrapped from MoF 1974- (10y 1986-07-), US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (monthly averages); `research/zc-widen-1.md`. ECB AAA and Norges Bank zero: robots.txt disallows Anthropic agents (manual download by a person only).
@@ -597,7 +599,7 @@ summary-18 itself.
    the same outcome swap for W50, W63: DONE (outcome-swap-1, do not redo; descriptive): W50 'outcome-panel x
    common-timing driven, like W38' (real outcome S 11.0 / SI 7.4 / iid dose 7.2%, iid outcome S 7.0%), W63
    'outcome-panel driven, not common timing (weak)' (real outcome S 11.0 / SI 13.0 / iid dose 7.3%, iid
-   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; the small-T /
+   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; its DEEPER item DONE (w63-si-1, do not redo; descriptive): on W63 SI is stricter than S on the real outcome (5,000 draws: 12.4 vs 10.5%, 95% abs t 2.56 vs 2.36) but not on persistent synthetic outcomes (spectral S 12.0 / SI 10.6%, AR(1) 9.1 / 9.3%), so the SI premium is the real path's, no SI kill line proposed (`research/w63-si-1.md`); the small-T /
    fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
    on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
    5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
