@@ -630,7 +630,12 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
    mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
    term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
-   against the model TP level, Wright's actual claim, card first; (h2) WIDER: the 5y-10y trade
+   against the model TP level, Wright's actual claim, card first; DONE (affine-tp-1, #309, do not
+   redo): ACM model per country on the four zero curves (honesty checks hold; US TP10 vs
+   published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
+   ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
+   literal level form t -1.77; real-time parameters t -2.53; follow-ups in
+   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
@@ -656,15 +661,22 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
    outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
    and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
-   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
-   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
-   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
+   (l1) DONE (era-fix-1, #307, do not redo): a 1914 dose-year dummy (DUM) or within-era demeaning
+   (DEM) in every fit (true, forward calendars, IAAFT surrogates), on annual-size-1's AR cells and
+   seeds: W69-design step cells, favoured sign, 'both' 9.7-12.8% -> 1.8-3.4% (DUM) / 1.8-3.9% (DEM),
+   status quo 11-19% -> 3.3-4.2%; for 'both' or the status quo no other cell lifted; power cost material in 5 of 24 cells (W68
+   design with the step at 2x, +9.6 to +12.9 DUM / +9.2 to +12.8 DEM; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
+   the W69 design without a step at 1x. Proposed only (not adopted): for a pre-1939 JST world gate
+   whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
+   Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
+   the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
+   false passes, W69's 1.27 SD did); (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
    1996-2023, t -0.28 (predicted < 0), ranks 25/41 shifted and 13/41 phase (gating, acf1 0.96);
-   R72 (natural gas) not run; counts 127/29/69 (gates: main's count + 1 at merge), bar
+   R72 (natural gas) not run; counts 127/29/70 (after W74; main's count + 1 at merge), bar
    0.10/127 = 0.00079; review fixes: basis cell t -0.56, corr +0.46; common-last-day t -0.35. `lending-standards`
    (wide-32 V2) set aside on the card: fails F1 as scored, premium reading is W39/W38's.
    Open: (a) WIDER: GHR's cross-sectional inventory sort across storable commodities (needs

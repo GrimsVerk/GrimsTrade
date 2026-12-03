@@ -112,8 +112,8 @@ sentence was wrong: W48 used goods inventories and W22 tested a futures premium.
 separate mechanism (Gorton, Hayashi and Rouwenhorst 2013 find inventories, not hedgers'
 positions, carry the premium: storage vs positions) was considered at review but was not written
 down on the card, so it does not count. One gate row: **127 mechanisms (unchanged), 29 tested by a
-strategy, none passed; 69 gates (on `main` after W71; main's count + 1 if W73 #311 or W74 #309
-land first), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family
+strategy, none passed; 70 gates (on `main` after W71 and W74, #309; main's count + 1 if W73 #311
+lands first), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family
 bar p < 0.10 / 127 = 0.00079.** W42, W52, W67 unused.
 
 Limits, said plainly: one commodity and power 0 (the card's score); GHR's strongest evidence is
