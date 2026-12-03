@@ -48,7 +48,7 @@ gating); shared-phase S null (1,000 draws, seed 7679): percentile 82.4, P(|t| >=
 2.69. FAIL** on conditions 2 (t >= 2), 3 and 4 (ranks) and 5 (S); condition 1 (b > 0) holds.
 Kill-only in any case (1/41 = 0.024 > 0.00079).
 
-Nulls: shifted SD 0.91, median +0.52, 15% past |2| (t_k +2.3 to +2.6 at k 25-29 and +2.1 to +3.0
+Nulls: shifted SD 0.91, median +0.52, 15% past |2| (t_k +2.3 to +2.6 at k 25-29 and +2.0 to +3.0
 at k 59-65, rho_k +0.04 to +0.08 and -0.10 to -0.15: the same wave in k that W76's shifted family
 showed); IAAFT SD 1.27, median +0.02, 12% past |2|; S null 14.1% past |2| (95% |t| 2.69; W76:
 18.7%, 2.99): **the four-country DK t is oversized again**, by a factor of about 2.8 at |t| = 2.
