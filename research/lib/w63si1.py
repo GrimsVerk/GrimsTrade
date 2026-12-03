@@ -158,6 +158,8 @@ def q2(r: Mapping[str, float], n: int) -> tuple[str, str]:
     def lifts(o: str) -> bool:
         return pm[o][0] - p1 >= 2 * math.hypot(pm[o][1], s1)
 
+    # the card's order: the source first, then 'any outcome', then 'not the source', else
+    # 'unresolved'; the lift test uses the pooled S/SI mean, as the card's 'P exceeds the mean'
     if r[f"S_{x}"] >= cl and r[f"SI_{x}"] >= cl and r[f"iid_{x}"] < LINE and lifts(x):
         full = abs(p - p0) < 2 * math.hypot(sp, s0)
         tail = "(fully)" if full else "(partly; the real path adds)"
@@ -330,7 +332,7 @@ def run() -> str:  # pragma: no cover - needs the cache
     qd = math.hypot(qse["S_O0"], qse["SI_O0"])
     l1 = q1(sf, sif, nf, qv["S_O0"], qv["SI_O0"], qd)
     l2, xcol = q2(r, N_DRAWS)
-    l3 = q3(l1, l2, r[f"SI_{xcol}"], r[f"S_{xcol}"])
+    l3 = q3(l1, l2, r["SI_O3"], r["S_O3"])  # card: SI x O3 minus S x O3
     sed = math.hypot(mc_se(sf, nf), mc_se(sif, nf))
     L += [
         "",
@@ -389,7 +391,8 @@ def run() -> str:  # pragma: no cover - needs the cache
 
 def posthoc() -> str:  # pragma: no cover - needs the cache
     """Post hoc (after the card's run; not carded). On the common span of the seven real monthly
-    relative series (the last first month to the common last month): O3c independent phases per
+    relative series (the latest first month to the latest last month; CH padded one month with
+    its mean): O3c independent phases per
     market (O3 on the common span) and O4 one shared phase per frequency for all markets (keeps the
     real cross-market auto- and cross-covariances, random timing against the dose). The same dose
     draws as the card's run (same streams, 5,000 each)."""
