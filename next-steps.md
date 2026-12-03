@@ -364,7 +364,10 @@ queue give the item):
 - DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
 - DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
 - WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
-- DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
+- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power is weighted toward the real outcome's sharp long-cycle peaks, mainly the 122-month bin (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
+- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
+- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
+- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
@@ -809,6 +812,10 @@ summary-18 itself.
    (weak); S kill costs 7.5 / 6.2 points (moderate), the shifted family 0.5 (cheap), the IAAFT
    rank 18 over the oversized t alone (about 2 on top of the S kill); on the real B the full rule passes from tau 3.00.
    Follow-ups in `research/w73-power-1.md`.
+   (m4) DONE (dk-bspec-1, do not redo; descriptive): the DK t's oversize for B-spectrum doses is
+   not low-frequency power, long memory or a near-unit root; post hoc, B's power is weighted
+   toward the outcome's sharp long-cycle peaks (mainly the 122-month bin; R 1.80); the S kill
+   handles it. `research/dk-bspec-1.md`.
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
