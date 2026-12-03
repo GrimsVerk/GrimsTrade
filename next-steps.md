@@ -250,8 +250,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    beside.
    Applied as a card's own choice by tp-rt-gate-1 (W78, real-time t -0.35, full-span shown +2.57,
    which would also have failed the S kill by 0.01): no verdict turned on it yet.
-10. Lead call (run lead 3, 2026-12-03), reversible by the owner: zc-widen-1 (#326, in review at
-   the time of writing) found that the ECB data API and the robots.txt of data.norges-bank.no
+10. Lead call (run lead 3, 2026-12-03), reversible by the owner: zc-widen-1 (#326) found
+   that the ECB data API and the robots.txt of data.norges-bank.no
    disallow Anthropic/Claude agents. No agent downloads from hosts whose robots.txt disallows
    Claude agents; the Norges Bank files cached by zc-curve-1 (#303, recorded then as "allows
    all") are not used in new gates until the owner decides; a person may refresh them by hand.
