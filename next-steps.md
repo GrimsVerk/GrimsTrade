@@ -902,14 +902,14 @@ PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-c
    (weak); S kill costs 7.5 / 6.2 points (moderate), the shifted family 0.5 (cheap), the IAAFT
    rank 18 over the oversized t alone (about 2 on top of the S kill); on the real B the full rule passes from tau 3.00.
    Follow-ups in `research/w73-power-1.md`.
-   (m5) DONE (sapower-1, do not redo; descriptive): size-adjusted power of the same variants from
-   w73-power-1's cached draws: at equal size the IAAFT rank costs 7.0 / 0.5 points at tau 3 (11-18 of its
-   raw 18 are t alone's oversize), the S kill 2.0 / 0.2 (cheap), shifted 1.7 / 2.0; full rule weak (37 / 38%);
-   t + S best sized. Follow-ups in `research/sapower-1.md`.
    (m4) DONE (dk-bspec-1, do not redo; descriptive): the DK t's oversize for B-spectrum doses is
    not low-frequency power, long memory or a near-unit root; post hoc, B's power is weighted
    toward the outcome's sharp long-cycle peaks (mainly the 122-month bin; R 1.80); the S kill
    handles it. `research/dk-bspec-1.md`.
+   (m5) DONE (sapower-1, do not redo; descriptive): size-adjusted power of the same variants from
+   w73-power-1's cached draws: at equal size the IAAFT rank costs 7.0 / 0.5 points at tau 3 (11-18 of its
+   raw 18 are t alone's oversize), the S kill 2.0 / 0.2 (cheap), shifted 1.7 / 2.0; full rule weak (37 / 38%);
+   t + S best sized. Follow-ups in `research/sapower-1.md`.
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
