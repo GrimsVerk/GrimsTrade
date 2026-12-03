@@ -345,7 +345,7 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 
   earlier-only shifted calendars and 7 of 41 IAAFT surrogates (gating, acf1 0.917): fail. JP
   bootstrapped MoF zeros 1986-07 .. 2024-08 (458 rows): t +3.16, ranks 1 and 1 of 41 (acf1
   0.976): passes its leg, #272 regime line FLAG (easy side). The card's conjunction decided the
-  verdict (a JP-only gate would have been a kill-only pass); a passed leg licenses nothing. Not a
+  verdict (a JP-only gate would have been a kill-only pass); a leg is not a gate and licenses nothing. Not a
   panel (43 common months), so no #284 S kill. Shown, uncalibrated: two-country stack t +2.62.
   Low prior on a tradable edge. Counted under `ts-carry`'s mechanism (as W76, W78); 78 gates.
 - sapower-1 (#333, methods, descriptive; no new fit): **size-adjusted power of W73's rule
@@ -354,7 +354,7 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 
   IAAFT outer doses, PS / PI): of the IAAFT rank's raw 18.2 / 18.5 points, 11.2 / 18.0 are t
   alone's oversize; its equal-size cost 7.0 (bootstrap SE 2.9) / 0.5 (2.3): moderate in PS, cheap
   in PI (larger read: moderate, not firm). The S kill at equal size costs 2.0 / 0.2 against t
-  alone (cheap: its raw 6-9 points are size correction); the shifted family 1.7 / 2.0 (cheap). The
+  alone (the card's (b) - (c) is 0 by construction; cheap: its raw 6-9 points are size correction); the shifted family 1.7 / 2.0 (cheap). The
   full rule cannot reach 5% by its t margin (the ranks alone pass 3.7 / 4.0% of tau-0 draws) and
   stays weak (36.7 / 38.0%). t + S (sized line: S 95% minus 0.38-0.53) is the best sized variant,
   +6.7 (2.2 SE) / +2.3 (1.0 SE) over the full rule. Nothing proposed or adopted; W73 stays killed
