@@ -223,8 +223,9 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) had started 3.5-12.5 h late and the
    2026-12-01 slot had not started by 17:05 UTC on 2026-12-02.
 5. Lead call at review of #310 (2026-12-03), reversible by the owner: W72 `storage-premium` is
-   counted under W22's mechanism (`hedging-pressure`), not as a new one (the card argued storage
-   vs positions, Gorton, Hayashi and Rouwenhorst 2013, but did not write that down). Owner: keep
+   counted under W22's mechanism (`hedging-pressure`), not as a new one (the card called it a new
+   mechanism; a storage-vs-positions argument, Gorton, Hayashi and Rouwenhorst 2013, was considered
+   at review but is not on the card, so it does not count). Owner: keep
    or reverse (reversing makes 128 mechanisms, bar 0.10 / 128).
 6. Lead call at review of #314 (2026-12-03), reversible by the owner: W75 `rule-intensity` is
    counted under W27's mechanism (policy-risk premium), by the same standard as W72. Owner: keep
@@ -335,9 +336,7 @@ Open follow-ups from these records (not run; full text in each record; those alr
 queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
 - WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
-- DEEPER (w38-anatomy-2): done as dk-smallt-1 (#313).
 - WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
-- DEEPER (affine-tp-1): done as tp-realtime-1 (#315).
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
