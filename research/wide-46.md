@@ -73,14 +73,13 @@ W75 `rule-intensity` is dead on 2004-2025: a burst of final federal rules (year-
 three months of Federal Register RULE documents) is not followed by a higher US market excess
 return over the next three months (t -0.26, wrong sign, rank 30 of 41), nor at 1, 6 or 12
 months, in either half, without the midnight-rule windows, without the pandemic, or for the
-significant-rule subset. A new mechanism (regulatory-risk premium; see the card for the case
-against W27 `congress-workload`) and one gate row. Written for `main` after W71 (127 mechanisms,
-68 gates) plus W75 alone: **128 mechanisms, 29 tested by a strategy, none passed; 69 gates, four
-kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 128
-= 0.00078.** W72 (#310), W73 (#311) and W74 (#309) are in review; the lead reconciles at merge
-(at review W72 was counted under W22's mechanism, so with W72-W75 all landed the gate count is
-72 and the mechanism count depends on how W73-W75 are filed). If the lead files W75 under W27's
-mechanism, the mechanisms stay at 127 (bar 0.00079).
+significant-rule subset. One gate row, **counted under W27's mechanism (policy-risk premium; a second dose: executive final rules instead of roll calls)**: the lead's call at review (2026-12-03), reversible by the owner, by the
+same standard as W72 under W22. The card argued a new mechanism (binding executive rules already
+adopted, not legislative deliberation), but W27 defined its own dose as law moving through the
+floor, "taxes, spending, regulation", so the card's "no earlier gate uses regulatory output" is
+overstated (the card stays frozen; see the corrections above). Count on `main` after W73
+(#311): **127 mechanisms, 29 tested by a strategy, none passed; 73 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079**. (The first version of this record wrote 128 mechanisms and 69 gates for `main`
+after W71 alone, with W72-W74 then in review.)
 
 Limits, said plainly: one country, about 21 years of rows (the API is complete only from 1995),
 power 1 at best; the dose counts every RULE document, most of them routine (safety directives,
@@ -98,7 +97,7 @@ growth, all or significant-flagged rules) as a US market premium dose at 1-12 mo
   rules mapped to the industries they regulate (SEC/Fed/FDIC/OCC/CFPB to finance, FDA/CMS to
   health, FCC to telecom, FERC/NRC to utilities), industry return minus the market, month
   effects absorbing the aggregate channel; Kenneth French industry portfolios (keyless). Counted
-  under W75's mechanism; the agency mapping must be fixed on the card before any count is read.
+  under W27's mechanism (as W75); the agency mapping must be fixed on the card before any count is read.
 - DEEPER (data): a longer dose from the Federal Register's annual page counts (1936 on, a
   published statistics table) against JST/Shiller annual US returns, as a pre-1995 replication
   sample for any future pass of this family (annual, so a different design; low power).
@@ -113,4 +112,4 @@ probes (one notice-day structure probe; yearly facets for all, significant = 1 a
 documents; monthly RULE counts to 1996-03) were coverage checks, disclosed on the card, not
 cached. Ken French factors (monthly and daily, cached 2026-11-12). Code `research/lib/wide46.py`,
 tests `tests/test_wide46.py`, result `results/rule-intensity.md`, tries rows 2026-12-03 03:13
-(note) and 03:15 (screen).
+(note), 03:15 (screen) and 03:45 (count note after review).
