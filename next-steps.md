@@ -238,6 +238,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    era-break-1 adds (post-1950, proposed only): a 1980 dose step is dangerous on two of five
    designs and the 1980 dummy fixes it, but a dummy at the wrong year is worse than none, so any
    adopted form should take the dummy year from the dose's own dry-run step, never a date list.
+   era-screen-1 adds (proposed only): over break years 1960-2005 the screen's threshold should be
+   abs era-dummy t >= 1.0 (in-sample, chosen on the scoring grid), not the post hoc 1.5 (AUC 0.969; nothing dangerous below 1.0, 1.5 misses 4 of 18).
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
@@ -421,7 +423,9 @@ Open follow-ups from these records (not run; full text in each record; those alr
 queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
 and 14.1% past abs 2):
 - DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
-- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
+- DONE (era-screen-1, not yet folded by a summary): the era-dummy screen as a curve over break years 1960-2005 (50 design-years on the five post-1950 designs, +1.5 SD aligned dose step, 2,000 nulls/cell): 18 dangerous, all on the side the era-dummy t's sign names; abs era-dummy t predicts danger with AUC 0.969 (standardized step ties, raw shift and calendar margin worse); none dangerous below abs t 1.0, 4 of 10 at 1.0-1.5; the post hoc 1.5 misses 4 (abs t 1.13-1.48). Verdict: screen holds, threshold moves to 1.0 (in-sample; out-of-sample check is the DEEPER follow-up below; 7 false alarms of 25 flags). Proposed only (decision 7 stays open; record `research/era-screen-1.md`).
+- DEEPER (era-screen-1): out-of-sample check of the 1.0 threshold (and the post hoc 'calendar rank of the pure step <= 12' refinement) on smaller steps (+0.75, +1.0 SD) and on era-fix-1's pre-1939 annual designs (break years 1900-1930); card first.
+- WIDER (era-screen-1): the same curve on the post-1950 panel designs with DK t (W38 / W59), joined with era-break-1's WIDER panel follow-up.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
 - DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
@@ -445,11 +449,17 @@ and 14.1% past abs 2):
 - WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
 - DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
 - WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
-- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
+- DONE (tp-country-1, not yet folded by a summary; do not redo; descriptive, no gate, no count): W78's seen per-country cells calibrated: CH +4.13 and US +3.40 are 'unusual' (own IAAFT P(t >= obs) 0.8% / 1.8%, above every clean shifted calendar), and so is the max over four (joint shared-phase P(max t >= 4.13) 1.9%); not trend drift (+ trend: +4.16 / +3.13). Post hoc: the own term spread as control takes them to +1.25 / +0.94 (ordinary); the spread alone gives +2.4 to +5.5 in all four: the cells are the term spread's time-series predictability (ts-carry's mechanism), not the TP. `research/tp-country-1.md`.
+- DONE (spread-unseen-1, W79; not yet folded by a summary; do not redo): WIDER (tp-country-1): the carded time-series term-spread gate on unseen data. Own y10 - y1 zero spread on the own 10-year zero excess over cash, m+2..m+13, NW 18, two single series joined by a conjunction (both must pass; linear earlier-only clean shifts k 25..103 and own IAAFT gating, the card's choice). W79 fails on the US leg: US McCulloch-Kwon 1952-1990 t +1.70, ranks 1/41 shifted and 7/41 IAAFT; JP bootstrapped zeros 1986-2024 t +3.16, ranks 1/41 and 1/41 (passes its leg; #272 regime line FLAG). ts-carry's mechanism, 78 gates. Record `research/spread-unseen-1.md`.
+- WIDER (spread-unseen-1): the same carded rule on the cache's other unseen zero samples: GB BoE 1970-01 .. 1994-12 and JP 1974-09 .. 1986-06 (y5 - y1 on the 5-year zero); does JP's pass or the US miss recur? Low prior.
+- DEEPER (spread-unseen-1, methods): single-series size of this design (NW 18, 12-month overlap, persistent spread, ~460 rows) under IAAFT and AR(1) null doses, to put US +1.70 and JP +3.16 on a calibrated scale.
+- DEEPER (spread-unseen-1, method): when may a lane card a conjunction of single-series gates instead of a panel? Here it alone decided W79's verdict (a JP-only gate would have been a kill-only pass); write the convention down before the next multi-sample single-series card.
+- DEEPER (tp-country-1, method): give shown single-series NW t on slow doses an own-IAAFT percentile beside them as a standing record convention.
 
 Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
-PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
-- In flight: spread-unseen-1 (WIDER, gate W79): own term spread on own 10-year zero excess, US McCulloch-Kwon 1952-1990 and JP bootstrapped zeros 1986-2024 (unseen samples), card `research/cards/spread-unseen-1.md`; PR by 09:20 UTC.
+PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-country-1 is done
+(#330, record `research/tp-country-1.md`).
+- era-screen-1: PR #331 open (DONE line above).
 
 ## Lane queue (each from `main`)
 
