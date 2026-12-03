@@ -481,7 +481,7 @@ w66-capital-1 (W66's capital part by episode and source).
    2.50 / 2.44 / 2.36; true t percentiles 9.8 / 58.6 / 3.4 / 12.7 / 59.4 / 30.3); each gate's
    by the card five of six rules keep their size (2.4-4.2%); W38 7.1% (upper bound, three
    conditions left out), 4.6% with them post hoc. Open: (g3) DEEPER: why W38 is oversized (its S doses against synthetic outcomes, and a
-   cell without the war years); (g4) WIDER: the S null on W64 and the panel replications.
+   cell without the war years; in flight as w38-anatomy-2, with (j3a)); (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
@@ -539,7 +539,7 @@ w66-capital-1 (W66's capital part by episode and source).
    NLD (a shared post-WWI episode by these checks); outcome years 1920-1921 carry 58% of W38's b
    across all countries (without them t -0.89). No verdict change. Open:
    (j3a) DEEPER, an episode null: how often a 2-outcome-year window carries >= 58% of b in W38's
-   matched null fits (lomo-null-1's pool);
+   matched null fits (lomo-null-1's pool) (in flight as w38-anatomy-2, with (g3));
    (j3b) WIDER, the same anatomy (co-movement vs dose / return variance, top-3 years) for the
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
