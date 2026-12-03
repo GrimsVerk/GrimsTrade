@@ -387,10 +387,6 @@ def report(rows: list[tuple[Cell, dict[str, float]]], check: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _clean(row: Mapping[str, object]) -> dict[str, object]:
-    return {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in row.items()}
-
-
 _DS: dict[str, Design] = {}
 
 
@@ -435,7 +431,7 @@ def main(arg: str, workers: int = 4) -> None:  # pragma: no cover - needs the ca
     rows = [got[i] for i in range(len(todo))]
     (RESULTS / "size-post1950-1.json").write_text(json.dumps(
         {"designs": {d.name: {"rows": len(d.true.t), **d.extra} for d in ds},
-         "cells": [_clean({**c.__dict__, **o}) for c, o in rows]}, indent=1))  # fmt: skip
+         "cells": [a1._clean({**c.__dict__, **o}) for c, o in rows]}, indent=1))  # fmt: skip
     text = report(rows, check)
     (RESULTS / "size-post1950-1.md").write_text(text)
     print(text)

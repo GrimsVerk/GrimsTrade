@@ -630,7 +630,12 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
    mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
    term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
-   against the model TP level, Wright's actual claim, card first; (h2) WIDER: the 5y-10y trade
+   against the model TP level, Wright's actual claim, card first; DONE (affine-tp-1, #309, do not
+   redo): ACM model per country on the four zero curves (honesty checks hold; US TP10 vs
+   published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
+   ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
+   literal level form t -1.77; real-time parameters t -2.53; follow-ups in
+   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
@@ -656,12 +661,24 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
    outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
    and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
-   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
-   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
-   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
-   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows):
-   DONE (size-post1950-1, #312, do not redo): rules keep size on W62/W65/W71's designs (SQ <=
-   4.3%); bond-minus-bill on W71's rows abs t >= 2 24-43% at phi >= 0.8 (split holds in degree,
-   label 'partly'); a 1984 dose step breaks the favoured side (W62 design SQ 8-9%, bond minus bill
-   'both' 8-13%); post hoc era-dummy t names the favoured sign; W71's half pattern is ordinary
-   (15-20% of nulls with full t 1-2). Follow-ups in `research/size-post1950-1.md`.
+   (l1) DONE (era-fix-1, #307, do not redo): a 1914 dose-year dummy (DUM) or within-era demeaning
+   (DEM) in every fit (true, forward calendars, IAAFT surrogates), on annual-size-1's AR cells and
+   seeds: W69-design step cells, favoured sign, 'both' 9.7-12.8% -> 1.8-3.4% (DUM) / 1.8-3.9% (DEM),
+   status quo 11-19% -> 3.3-4.2%; for 'both' or the status quo no other cell lifted; power cost material in 5 of 24 cells (W68
+   design with the step at 2x, +9.6 to +12.9 DUM / +9.2 to +12.8 DEM; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
+   the W69 design without a step at 1x. Proposed only (not adopted): for a pre-1939 JST world gate
+   whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
+   Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
+   the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
+   false passes, W69's 1.27 SD did; post-1950 O62 shows false passes with a raw shift of 0.00 SD:
+   the (l1a) trigger should be tested on the era-dummy t, not the raw shift; post hoc, five designs,
+   size-post1950-1); (l2) WIDER: the same size grid on the post-1950 JST world designs
+   (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows): DONE
+   (size-post1950-1, #312, do not redo): rules keep size on W62/W65/W71's designs (SQ <= 4.3%);
+   bond-minus-bill on W71's rows abs t >= 2 24-43% at phi >= 0.8 (split holds in degree, card
+   label 'partly'); a 1984 dose step on the card-favoured side (sign of the raw outcome shift):
+   O62 (b > 0, raw +0.002 SD) SQ 7.8-9.0%, bond minus bill (b > 0) 'both' 7.5-12.7%, equity minus
+   bond (b < 0) 'both' 9.7-11.8%, O71 and O65 (b < 0) sized; O65's other sign b > 0 broke (E
+   6.9-8.3%); post hoc, the era-dummy t names the side that breaks in all five designs; W71's half
+   pattern is ordinary (15-20% of nulls with full t 1-2). Follow-ups in
+   `research/size-post1950-1.md`.
