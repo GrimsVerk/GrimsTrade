@@ -1107,3 +1107,17 @@ standard applied to W72 under W22: W27 defined its own dose as law moving throug
 overstated (the card argued a new mechanism: binding executive rules already adopted, not
 legislative deliberation). One gate row, on `main` after W73 (#311): **127 mechanisms, 29 tested by a strategy, none passed; 73 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079**. W42, W52 and W67
 are unused. Record `wide-46.md`.
+
+## Method note: small-T corrections for the panel DK t (dk-smallt-1, 2026-12-03; descriptive only; nothing re-scored)
+
+On W38's, W39's and W53's designs (T 30 / 88 / 187 periods, 2 / 2 / 6 DK lags) the fixed-b
+Bartlett critical value (`grimstrade.forward._ref`: 2.243 / 2.050 / 2.059) and a restricted wild
+bootstrap by period bring an iid dose on an iid outcome from 8.4 / 6.0 / 5.9% (|t| >= 2) to 5.8 /
+5.4 / 5.1% and 5.2 / 5.5 / 5.4%; a t with T - 1 or T - k degrees of freedom does not (8.0 / 6.2 /
+6.5%). None of them fixes a shared-phase dose on an AR(1) or the real outcome (W38 real best
+11.4%; W53 about 30%, about 20% without S draws partly aligned with the real dose; W39 S x AR(1)
+11-13%), so the adopted S-null kill condition is still needed for all three; alone it keeps size
+in 8 of 9 nested cells (1.8-6.4%; W53 real 7.8%, 5.2% without the aligned draws). No correction
+met the card's proposal condition; the lane's own suggestion (judge the t condition against the
+fixed-b value instead of 2, beside the kill condition) is not adopted. No gate verdict or count
+changes. Record `dk-smallt-1.md`.

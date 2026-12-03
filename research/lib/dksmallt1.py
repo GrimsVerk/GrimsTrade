@@ -12,8 +12,8 @@ draw's own dose) on top.
 
 Imports (no copies): `paneldksize1` (shared_phase, load_gate), `panelsnull2` (load_gate,
 dose_grid, pooled_corr, seeds), `gatenull5` (Panel, sub, dk_t, row_values), `paneltdrop1`
-(capture_design), `grimstrade.forward` (_ref, t_ppf). No download: cached inputs only
-(untrusted downloads: run with `python -I`).
+(capture_design), `hhcredit1` (cache), `grimstrade.forward` (_ref, t_ppf). No download:
+cached inputs only (untrusted downloads: run with `python -I`).
 
     uv run python -I research/lib/dksmallt1.py real          # reproduction + critical values
     uv run python -I research/lib/dksmallt1.py run W38       # cells -> cache npz
@@ -650,6 +650,37 @@ def posthoc_report() -> str:  # pragma: no cover - needs the cache
             f"| {name} | real dose | eff. periods {er:.1f} -> FBe cv "
             f"{fixed_b_cv(float(er), d.p.lags):.3f} | | | | | |"
         )
+    lines += [
+        "",
+        "## Partial alignment of S draws with the real dose in the real-outcome cells (S-O0)",
+        "",
+        "Post hoc (found in review, not carded): the card dropped only draws with abs corr >= "
+        f"{LEAK}. Rates (%) on S-O0 draws whose pooled correlation with the real dose is below "
+        "a cut; SK on the first 500 draws.",
+        "",
+        "| Design | corr(t, corr) | abs corr >= 0.5 | cut | draws | t2 | FB | WB | SK (draws) |",
+        "|---|---:|---:|---|---:|---:|---:|---:|---|",
+    ]
+    for name in DESIGNS:
+        f = cache_dir() / f"{name}.npz"
+        if not f.exists():
+            continue
+        d = load_design(name)
+        z = np.load(f)
+        c, t = z["corr"], z["S-O0/t0"]
+        a, wb, sk = np.abs(t), z["S-O0/wb0"], z["S-O0/sk0"]
+        fb = d.cvs()["FB"]
+        rho = float(np.corrcoef(t, c)[0, 1])
+        for cut in (1.01, 0.5, 0.3):
+            k = np.abs(c) < cut
+            kn = k[:N_NEST]
+            lines.append(
+                f"| {name} | {rho:+.2f} | {int((np.abs(c) >= 0.5).sum())} | "
+                f"{'all' if cut > 1 else f'< {cut}'} | {int(k.sum())} | "
+                f"{100 * (a[k] >= 2).mean():.1f} | {100 * (a[k] >= fb).mean():.1f} | "
+                f"{100 * (a[k] > wb[k]).mean():.1f} | "
+                f"{100 * (a[:N_NEST][kn] > sk[kn]).mean():.1f} ({int(kn.sum())}) |"
+            )
     return "\n".join(lines) + "\n"
 
 

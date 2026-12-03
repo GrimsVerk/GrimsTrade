@@ -1,4 +1,4 @@
-# dk-smallt-1: post hoc diagnostic (after the card's run, not carded), 2026-12-03 03:30 UTC
+# dk-smallt-1: post hoc diagnostic (after the card's run, not carded), 2026-12-03 03:55 UTC
 
 Effective periods = 1 / sum_t h_t^2, h_t = period t's share of sum x~^2 (the dose after controls and dummies); a few heavy periods make the DK variance rest on few scores, the usual small-cluster problem. Medians over the 2,000 draws (10% / 90% in brackets).
 
@@ -35,3 +35,19 @@ Post hoc variant (not carded): the critical value of FB with T replaced by the d
 | W53 | I-O2 | 4.7 | 4.9 | 77.1 | 77.5 | 77.7 | 2.081 |
 | W53 | I-O0 | 4.8 | 5.0 | 79.1 | 79.5 | 79.9 | 2.081 |
 | W53 | real dose | eff. periods 104.7 -> FBe cv 2.143 | | | | | |
+
+## Partial alignment of S draws with the real dose in the real-outcome cells (S-O0)
+
+Post hoc (found in review, not carded): the card dropped only draws with abs corr >= 0.95. Rates (%) on S-O0 draws whose pooled correlation with the real dose is below a cut; SK on the first 500 draws.
+
+| Design | corr(t, corr) | abs corr >= 0.5 | cut | draws | t2 | FB | WB | SK (draws) |
+|---|---:|---:|---|---:|---:|---:|---:|---|
+| W38 | -0.14 | 4 | all | 2000 | 18.3 | 12.9 | 11.4 | 5.2 (500) |
+| W38 | -0.14 | 4 | < 0.5 | 1996 | 18.2 | 12.8 | 11.3 | 5.0 (499) |
+| W38 | -0.14 | 4 | < 0.3 | 1883 | 18.3 | 12.9 | 11.5 | 5.3 (473) |
+| W39 | +0.28 | 22 | all | 2000 | 5.1 | 4.7 | 3.9 | 5.8 (500) |
+| W39 | +0.28 | 22 | < 0.5 | 1978 | 5.2 | 4.7 | 3.9 | 5.9 (494) |
+| W39 | +0.28 | 22 | < 0.3 | 1678 | 5.2 | 4.7 | 3.8 | 6.1 (411) |
+| W53 | -0.70 | 355 | all | 2000 | 32.8 | 30.9 | 29.8 | 7.8 (500) |
+| W53 | -0.70 | 355 | < 0.5 | 1645 | 27.4 | 25.7 | 24.7 | 7.4 (417) |
+| W53 | -0.70 | 355 | < 0.3 | 1045 | 22.6 | 20.6 | 20.3 | 5.2 (271) |
