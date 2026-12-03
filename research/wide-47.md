@@ -50,8 +50,9 @@ window; country dummies; Driscoll-Kraay t by month, 18 lags. Rows m = 1991-01 ..
 
 **Dry run.** 1,614 rows (CA, GB, US 404 each; CH 402, its curve ends 2025-07). Pooled within-
 country lag-1 acf of D 0.921: **IAAFT gates**. D SD 0.893 pp a year; outcome SD 2.66%. Carry and
-the 5y-10y zero slope correlate **-0.52** (the trade's carry falls as the 5-10 segment steepens
-relative to the short rate: carry = roughly f(10) - 2 f(5) + r). Clean shifts k 25..103: all
+the 5y-10y zero slope correlate **-0.52** (a reading, not checked: carry is roughly
+(y10 - y5) - (y5 - r) plus roll-down, so it falls when the short end of the curve steepens,
+which tends to come with a steeper 5-10 segment). Clean shifts k 25..103: all
 clean (the placebo's real outcome window ends by m - 12).
 
 ## Gate W76 `curve-carry`: fails (on #284's S-null condition alone)
@@ -67,9 +68,12 @@ fail.
 Nulls: shifted SD 1.78, median -0.48, 40% past |2| (t_k runs -2.6 to -3.5 at k 25-41 with
 within-market rho_k +0.20 to -0.07, and +1.9 to +2.1 at k 95-103: a wide family for a slow
 dose on a 12-month overlapping outcome); IAAFT SD 1.26, median +0.07, 12% past |2|; S null 18.7%
-past |2| (95% |t| 2.99): **the DK t on this outcome is oversized by a factor of about 3.7 at
-|t| = 2** (W70's mixed-pricing version of the outcome: 5.3%, 2.03; the zero-only outcome on four
-countries is a thin cross-section).
+past |2| (95% |t| 2.99): **the DK t on this dose-outcome pair is oversized by a factor of about
+3.7 at |t| = 2** (W70, a different dose on seven countries with mixed pricing: 5.3%, 2.03; the
+zero-only outcome on four countries is a thin cross-section). Reviewer's check at review (not
+carded, verdict unchanged): S-null seeds 1-3 give 95% |t| 2.78-2.88, and trimming the S dose to
+1986+ / 1988+ gives 3.10 / 2.97, all above 2.67: the FAIL does not hang on the seed or on the
+early dose months.
 
 | Cell (% over twelve months per pp a year of carry) | b | t | rows |
 |---|---:|---:|---:|
@@ -114,7 +118,8 @@ S-null condition only).
 - The dose is demeaned over the countries with a curve at each month; GB (1970) and the US (1961)
   have carry long before CA (1986) and CH (1988), so the shifted placebos' early dose months are
   demeaned over two or three countries (as the card's rule says; gate rows from 1991 have all
-  four).
+  four); those early months also feed the IAAFT and S surrogates (the reviewer's 1986+ / 1988+
+  trims of the S dose give 95% |t| 3.10 / 2.97, verdict unchanged).
 - CA's BoC curve and GB's BoE curve are read at the (n - 1/12) points by linear interpolation on
   0.25- and 0.5-year grids (as W70); BoC's compounding convention is unconfirmed (inherited).
 - The short rate is W66's cached 3-month rate for all four (as W70); the 1m-3m spread enters the
@@ -127,9 +132,8 @@ S-null condition only).
 ## Count
 
 W76 counts under **`ts-carry`'s mechanism** (carry): **127 mechanisms (unchanged), 29 tested by a
-strategy, none passed; 70 gates** (69 on `main` after W74, #309, plus W76; W72, W73 and W75 belong
-to other lanes and add when they land; the lead reconciles), four kill-only passes (W32, W36,
-W45, W53), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.
+strategy, none passed; 74 gates** (on `main` after W75, #314: main's 73 plus W76), five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.
 
 ## Follow-ups
 
@@ -138,7 +142,7 @@ W45, W53), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.
   written knowing W76's result (so it is a confirmation test on markets W76 did not use, not a
   replication of a pass); its weakness is the Riksbank benchmark switches.
 - **DEEPER (method)**: why the DK t is oversized on relative 12-month outcomes with four
-  countries (S null 18.7% past |2| here vs 5.3% for W70's seven); a cross-section-size grid with
+  countries (S null 18.7% past |2| here vs 5.3% for W70, a different dose on seven countries); a cross-section-size grid with
   the shared-phase null, before any more four-country panel gates.
 - **WIDER**: a longer zero-curve panel for carry: keyless zero curves before 1990 exist for GB
   (1970) and the US (1961); a two-country 1972-1990 carry check is too thin for a gate, so look
