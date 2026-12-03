@@ -77,7 +77,8 @@ rest on the short 1990s cells: without them, every country still has a decade pa
 1990s, the gap shrinks through the 2000s, and real-time sits 0.5-0.9 pp **above** in the 2010s
 (CH stays below). Whole-span level correlations are 0.15-0.61, because the gap trends. Twelve-month
 changes agree better (0.59-0.91): month-to-month moves are similar, levels are not. Leaving out
-the four months with abs RT > 5 pp (CA 2, GB 2) changes nothing material.
+the four months with abs RT > 5 pp (CA 2, GB 2) changes no label (CA whole corr 0.15 -> 0.24,
+1990s gap -3.23 -> -2.92).
 
 ## Q2: start window and rolling window
 
@@ -95,8 +96,8 @@ run's first month). n only adds or drops early months.
 says the earliest real-time months, fitted on 5-10 years of data, carry the largest gaps.
 60-month fits are unusable in CA: 15% of months have abs TP > 5 pp. The full-span fits
 themselves have the largest abs eigenvalue of Phi^Q at or just above 1 (CA 1.0135, CH 1.0012,
-GB 0.9947, US 0.9999), as ACM-type fits often do. Over 120 months a Q root of 1.01 is harmless.
-The short-sample fits that blow up have larger roots. The rolling 120-month window is worse than
+GB 0.9947, US 0.9999), as ACM-type fits often do. Roots this close to 1 do not blow up over
+120 months here. The short-sample fits that blow up have larger roots. The rolling 120-month window is worse than
 expanding. CA and GB give values in the millions of pp in some months. With those months left
 out, ROLL120's level correlations are 0.37-0.61 and the US 2020s correlation is 0.22. A
 fixed-length window is not a usable real-time variant of this model.
@@ -135,8 +136,8 @@ fit (from 1961), so it agrees with our full-span fit, not with a real-time one.
 **Real-time ACM term premia are a different series from full-span ones in all four countries
 (R1).** Level gaps exceed 0.5 pp in at least one decade everywhere, even leaving out the 1990s,
 and whole-span level correlations are 0.15-0.61. The gap is drift in the VAR's P dynamics
-(R2), not the short-rate equation, the prices of risk' risk-neutral side or the PC basis
-(except CA's 1990s). The earliest real-time months are the worst (R3), and a rolling 10-year
+(R2), not the short-rate equation, the risk-neutral dynamics or the PC basis (except
+CA's 1990s). The earliest real-time months are the worst (R3), and a rolling 10-year
 window is worse still. This explains why #309's cell 7 flipped sign: the full-span TP level
 carries information from the later sample through the VAR's estimated long-run mean. **R4
 (recommendation only, not adopted): any future gate or trade on a model term premium from this
@@ -155,8 +156,8 @@ drift" in at least three 60%: **right** (four). R3 "start-sensitive" in at least
 
 - Run 1's Q3 failed by design (the lambda parameterization). R2 now reads the two-group split,
   which is the same in either parameterization. The P / Q / S split is post hoc in form.
-- The real-time series still uses today's data vintages, and zero curves are not revised much.
-  The yield curve itself has no look-ahead, but the BoC compounding convention and the GB grid
+- Real-time means re-estimated parameters on today's curve files. Market yields are not
+  revised, so the inputs carry no look-ahead. The BoC compounding convention and the GB grid
   interpolation are inherited from #309.
 - The decomposition is evaluated at the full-span state X_fs(t), with the full-span basis held
   fixed for V, L and S. B absorbs the rest.
