@@ -226,10 +226,12 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    counted under W22's mechanism (`hedging-pressure`), not as a new one (the card called it a new
    mechanism; a storage-vs-positions argument, Gorton, Hayashi and Rouwenhorst 2013, was considered
    at review but is not on the card, so it does not count). Owner: keep
-   or reverse (reversing makes 128 mechanisms, bar 0.10 / 128).
+   or reverse (reversing makes 128 mechanisms, bar 0.10 / 128). Kept as the default by run lead 3
+   (2026-12-03 morning), reversible by the owner; still open for the owner.
 6. Lead call at review of #314 (2026-12-03), reversible by the owner: W75 `rule-intensity` is
    counted under W27's mechanism (policy-risk premium), by the same standard as W72. Owner: keep
-   or reverse (with item 5 reversed too, 129 mechanisms).
+   or reverse (with item 5 reversed too, 129 mechanisms). Kept as the default by run lead 3
+   (2026-12-03 morning), reversible by the owner; still open for the owner.
 7. Not adopted, open: era-fix-1's (#307) 1914 dose-year dummy in every fit (true, forward
    calendars, IAAFT surrogates) for pre-1939 JST world gates whose dry run shows the easy-side
    1914 FLAG, gating with "both" (proposed by the card's reading rule; trigger untested, 16(l1a)).
@@ -338,12 +340,8 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
-- DONE (era-break-1, not yet folded by a summary): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM: 1973 no danger (max 'both' 5.7%); 1980 dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 21-30%), a 1980 dummy fixes it (<= 3.8 / 5.8%) with a material cost in 2 of 36 no-step cells (W71 design 2x, high phi); a wrong-year dummy is worse than none; era-dummy screen 8 of 10. Proposed only (decision 7 stays open; record `research/era-break-1.md`).
-- DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
-- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
-- WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
-- DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
-- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
+- DONE (#320 era-break-1; summary-19): WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
+- DONE (#321 outcome-swap-1; summary-19): WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
@@ -358,20 +356,52 @@ queue give the item):
 - WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71); check annual-size-1 first.
 - DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
+- DONE (#319 par-carry-1; summary-19): DEEPER (wide-47): a fresh carded par-country carry gate (JP, SE, DE, NO) with the S-null condition (queue 16(h2a)).
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
-- DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
-- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
-- DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
-- WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
-- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power is weighted toward the real outcome's sharp long-cycle peaks, mainly the 122-month bin (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
-- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
-- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
-- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
+- DONE (#322 w73-power-1; summary-19): DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
+- DONE (#323 dk-bspec-1; summary-19): DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+
+## Run lead 3 2026-12-03 (morning; handoff)
+
+Lead 3 kept the two lead calls of the night as defaults: "Open decisions" item 5 (W72
+`storage-premium` counted under W22's mechanism) and item 6 (W75 `rule-intensity` under W27's),
+both reversible by the owner and still open for the owner (reversing both makes 129 mechanisms).
+Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7.
+
+Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
+2026-12-03 (morning, #319-#323)", and regenerates BAR: BARCOUNTS. Counts after: 127 mechanisms,
+29 tested by a strategy, none passed; 75 gates (R76 added), five kill-only passes (W32, W36,
+W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
+- #319 par-carry-1: R76 (W76's full gate on the par countries JP SE DE NO, run after W76's fail) fails (t +1.25, ranks 12/41 and 9/41, S 95% abs t 2.69): not confirmed; curve carry closed on the keyless zero and par panels; ts-carry's mechanism, 75 gates.
+- #320 era-break-1: a 1973 step no danger (max 'both' 5.7%); a 1980 step dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 20.7-30.4%); the 1980 dummy fixes it (<= 3.8 / 5.8%), material cost in 2 of 36 no-step cells; a wrong-year dummy is worse than none; proposed only (decision 7).
+- #321 outcome-swap-1: W50 'outcome-panel x common-timing driven, like W38' (real outcome S 11.0 / SI 7.4%); W63 'outcome-panel driven, not common timing (weak)' (S 11.0 / SI 13.0%); nothing adopted.
+- #322 w73-power-1: at a planted tau 3 W73's full rule passes 28.9 / 31.6% (weak); S kill costs 7.5 / 6.2 points (moderate), shifted family 0.5 (cheap), IAAFT rank 18 over the oversized t alone (about 2 on top of S).
+- #323 dk-bspec-1: the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature; post hoc: B's power sits on the outcome's sharp long-cycle peaks (R 1.80); DK floor about 7%; an R dry-run line proposed, not adopted.
+
+Open follow-ups from these records (not run; full text in each record; those already in the
+queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
+and 14.1% past abs 2):
+- DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
+- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
+- WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
+- DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
+- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
+- DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
+- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
+- DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
+- WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
+- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
+- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
+- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
+
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #324 wide-48 (W77
+`employment-turnover`, gate 76 if merged; in review, mechanism call pending: W38's mechanism
+recommended), zc-widen-1, w63-si-1 and nw-fixedb-1 (running), and summary-19 itself.
 
 ## Lane queue (each from `main`)
 
