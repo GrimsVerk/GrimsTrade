@@ -222,6 +222,22 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 4. Resolved itself (scheduled run started 17:41 and passed; the Chief of Staff followed it): the
    daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) had started 3.5-12.5 h late and the
    2026-12-01 slot had not started by 17:05 UTC on 2026-12-02.
+5. Lead call at review of #310 (2026-12-03), reversible by the owner: W72 `storage-premium` is
+   counted under W22's mechanism (`hedging-pressure`), not as a new one (the card argued storage
+   vs positions, Gorton, Hayashi and Rouwenhorst 2013, but did not write that down). Owner: keep
+   or reverse (reversing makes 128 mechanisms, bar 0.10 / 128).
+6. Lead call at review of #314 (2026-12-03), reversible by the owner: W75 `rule-intensity` is
+   counted under W27's mechanism (policy-risk premium), by the same standard as W72. Owner: keep
+   or reverse (with item 5 reversed too, 129 mechanisms).
+7. Not adopted, open: era-fix-1's (#307) 1914 dose-year dummy in every fit (true, forward
+   calendars, IAAFT surrogates) for pre-1939 JST world gates whose dry run shows the easy-side
+   1914 FLAG, gating with "both" (proposed by the card's reading rule; trigger untested, 16(l1a)).
+8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
+   2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
+   lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
+9. Not adopted, open: tp-realtime-1's (#315) R4: any future gate or trade on a model term premium
+   takes real-time (expanding, >= 120 months) ACM parameters as its gate cell, full-span shown
+   beside.
 
 ## Run lead 2 2026-12-02 (evening; handoff)
 
@@ -297,6 +313,54 @@ W52, W67 unused).
 Lanes in flight at the time of writing (summary-17 pass 2, 23:50 UTC): none apart from summary-17
 itself. All lanes listed as in flight by summary-16 (#284, #292, #293, #295, #296) are merged,
 as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 panel-snull-2.
+
+Merged after summary-17 (#306); summary-18 folds them into `research/SUMMARY.md`, "Verdicts of
+2026-12-03 (night, #307-#317)", and regenerates BAR: 5,395 tries (27 new), N 1,178, N_eff 534,
+z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed; 74 gates, five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 127 =
+0.00079 (W42, W52, W67 unused). Lead calls and not-adopted proposals: "Open decisions" items 5-9.
+- #307 era-fix-1: 1914 dummy / within-era demeaning: 'both' on W69's step cells 9.7-12.8% -> 1.8-3.9%; material power cost in 5 of 24 cells; proposed for easy-side FLAG gates, not adopted.
+- #308 w38-anatomy-2: W38's S excess 'outcome-panel driven, not the war rows alone' (S 18.8%, iid outcome 9.0%); 1920-1921 lean 'ordinary' (86.7th; post hoc 90.4th).
+- #309 affine-tp-1: W74 `inflation-uncertainty-tp-level` fails (t +0.54, ranks 21/41 and 18/41, S 95% abs t 3.20); W24's mechanism.
+- #312 size-post1950-1: post-war rules keep size without a step (SQ <= 4.3%); 1984 step breaks the favoured side in three designs; post hoc era-dummy t names it.
+- #310 wide-44: W72 `storage-premium` fails (t -0.28, ranks 25/41 and 13/41); W22's mechanism (lead's call, reversible).
+- #311 wide-45: W73 `contraction-prevalence-monthly` kill-only pass (t +3.42, ranks 1/41, 1/41, above S 2.93), killed by R73 (t +0.97, rank 11); W38's mechanism.
+- #314 wide-46: W75 `rule-intensity` fails on the sign (t -0.26, rank 30/41); W27's mechanism (lead's call, reversible).
+- #313 dk-smallt-1: fixed-b / wild bootstrap fix the iid floor (W38 8.4% -> 5.8 / 5.2%), not slow common doses; S kill still needed; fixed-b suggestion not adopted.
+- #315 tp-realtime-1: real-time ACM TP10 a different series in all four countries (VAR drift); R4 real-time gate cell, not adopted.
+- #316 wide-47: W76 `curve-carry` fails on the S-null condition alone (t +2.67, ranks 1/41 and 1/41, S 95% abs t 2.99); ts-carry's mechanism.
+- #317 common-dose-size-1: W73's full rule keeps its size (1.6-2.1%, leak-free 1.3-2.0%); shifted family alone 17-25%.
+
+Open follow-ups from these records (not run; full text in each record; those already in the
+queue give the item):
+- DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
+- WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
+- DEEPER (w38-anatomy-2): done as dk-smallt-1 (#313).
+- WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
+- DEEPER (affine-tp-1): done as tp-realtime-1 (#315).
+- WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
+- WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
+- DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
+- DEEPER (size-post1950-1): era-fix-1's DUM at a 1984 cut on the O62 / X71eb / X71bb step cells (size) and no-step cells (power).
+- WIDER (size-post1950-1): the same grid on the post-1950 JST panel designs with DK t (W38 / W59), with an aligned era step.
+- WIDER (wide-44): GHR's cross-sectional inventory sort (parked on keyless futures data; queue 17(a)).
+- DEEPER (wide-44): size of the single-series rule on an acf1 0.96 dose with both era lines flagged (queue 17(b)).
+- WIDER (wide-45): hold-out read of W73's exact rule on months after 2025-10 only (queue 16(m2)).
+- WIDER (wide-46): agency-level final rules mapped to industries, industry minus market (queue 18(a)).
+- DEEPER (wide-46): Federal Register annual page counts from 1936 as a pre-1995 sample (queue 18(b)).
+- DEEPER (dk-smallt-1): FBe (fixed-b on the dose's effective periods) on the other panel designs, SK's conservatism on W53, a tighter leak rule for S nulls of slow doses.
+- WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71); check annual-size-1 first.
+- DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
+- WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
+- DEEPER (wide-47): a fresh carded par-country carry gate (JP, SE, DE, NO) with the S-null condition (queue 16(h2a)).
+- DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
+- WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
+- DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
+- DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
+- WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
+
+Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
+summary-18 itself.
 
 ## Lane queue (each from `main`)
 
@@ -738,6 +802,7 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+   (Both DONE, see 16(l1) #307 and 16(l2) #312; summary-18.)
 18. DONE (wide-46, #314, do not redo): W75 `rule-intensity` (wide-15 X9, score 4; regulatory-risk
    premium; counted under W27's mechanism (policy-risk premium; a second dose: executive final rules instead of roll calls), the lead's call at review (2026-12-03), reversible by the owner) fails on the sign: French
    Mkt-RF over m+2..m+4 on the year-on-year growth of three months of Federal Register RULE
