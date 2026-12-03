@@ -360,6 +360,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- outcome-swap-1 (lead 3, 2026-12-03): the w38-anatomy-2 outcome swap (S / SI / iid dose x real / iid outcome) for W50 and W63; card `research/cards/outcome-swap-1.md`.
 
 ## Lane queue (each from `main`)
 
