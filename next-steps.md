@@ -355,12 +355,14 @@ queue give the item):
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
 - WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
 - DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
-- DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
+- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power sits on the real outcome's sharp long-cycle peaks (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
+- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
+- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
+- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
-- dk-bspec-1 (lead 3, DEEPER, from common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) on W73's design (AR(2), AR(24), spectrum-matched, band, long-memory, near-unit-root doses). Card `research/cards/dk-bspec-1.md`.
 
 ## Lane queue (each from `main`)
 
@@ -784,7 +786,10 @@ summary-18 itself.
    design (nested S, false passes 1.6/2.1/2.0/1.9% for S/I/A1/A12, leak-free 1.3-2.0%); DK t
    alone oversized for B-spectrum doses (9.8/11.8%), shifted rank alone 17-25% in every cell;
    W73's lean +1.46 ordinary under S/I, unusual under AR. Follow-ups in
-   `research/common-dose-size-1.md`. Open: (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
+   `research/common-dose-size-1.md`. (m3) DONE (dk-bspec-1, do not redo; descriptive): the DK t's
+   oversize for B-spectrum doses is not low-frequency power, long memory or a near-unit root;
+   post hoc it is B's power on the outcome's sharp long-cycle peaks (R 1.80); the S kill handles
+   it. `research/dk-bspec-1.md`. Open: (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
    with a fixed read date (not a gate).
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
