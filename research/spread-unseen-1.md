@@ -1,4 +1,4 @@
-# spread-unseen-1: the own term spread on unseen samples: JP 1986-2024 passes every condition, US 1952-1990 misses t (W79 fails, t +1.70 / +3.16)
+# spread-unseen-1: the own term spread on unseen samples: W79 fails (US 1952-1990 t +1.70 misses; JP 1986-2024 leg t +3.16 passes)
 
 Lane `spread-unseen-1` (WIDER), 2026-12-03 (UTC, from about 08:24). Follow-up of tp-country-1
 (#330): "WIDER: a carded time-series term-spread gate on unseen data (JP zeros, US
@@ -72,12 +72,12 @@ and cannot change the verdict.
 
 **JP passes every per-country condition**: t +3.16, first of 41 shifted calendars and first of
 41 IAAFT surrogates; both halves are positive (+1.64, +2.05) and dropping the bubble years
-raises t to +4.07. Two caveats keep this from being more than a lead: the #272 regime line
+raises t to +4.07. Two caveats, besides W79's failure, keep this from being a finding: the #272 regime line
 flags JP (the spread and the bond excess both fell after 2008, the side that favours b > 0;
 descriptive, never a kill), and the JP cash leg is the 1-year zero (the dose's own short end),
-so outcome and dose share y1. It is the third zero-curve sample (after tp-country-1's post hoc
-CA / CH / GB / US 1995-2024 cells) where the own spread predicts the own long bond's excess
-return, and the first where a carded gate's per-country conditions all held.
+so outcome and dose share y1. tp-country-1's post hoc OECD par cells (CA, CH, GB,
+US 1995-2024) showed the same sign; JP is the first sample where a carded leg's conditions all
+held, but a leg is not a gate and licenses nothing.
 
 The conjunction was the card's choice (stricter than either leg; one claim, one gate). It
 decides the verdict: under a JP-only gate this would have been a kill-only pass. That is noted,
