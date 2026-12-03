@@ -660,3 +660,16 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+18. DONE (wide-46, #314, do not redo): W75 `rule-intensity` (wide-15 X9, score 4; regulatory-risk
+   premium, argued as a new mechanism against W27 `congress-workload`) fails on the sign: French
+   Mkt-RF over m+2..m+4 on the year-on-year growth of three months of Federal Register RULE
+   documents (keyless API, complete from 1995-01), 249 months 2004-10..2025-06, t -0.26
+   (predicted > 0), rank 30/41 shifted (IAAFT 31/41 shown, acf1 0.72); no replication sample;
+   counts written for main after W71 plus W75: 128/29/69, bar 0.00078 (W72-W74 in review; lead
+   reconciles; if W75 is filed under W27, mechanisms unchanged). Set aside on the card:
+   `scotus-business` (F1 partial, reach 0), `flu-absenteeism` (W30's channel). Open: (a) WIDER:
+   agency-level final rules mapped to the industries they regulate, industry minus market with
+   month effects (wide-15's "sector funds"; mapping fixed on the card first; counted under W75);
+   (b) DEEPER (data): Federal Register annual page counts from 1936 against annual US returns as
+   a pre-1995 sample for this family. Data: `federalregister.gov/api/v1/documents/facets/monthly`
+   answers scripts (robots.txt disallows only site search and account paths).

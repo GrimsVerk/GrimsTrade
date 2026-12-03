@@ -24,3 +24,74 @@ run (aeef2fd).
   shift is the 2008 crash in the early rows); cut 2017-01-01: dose -0.21 SD, outcome +0.16 SD,
   favours b < 0, **no flag**.
 - Smoothing screen (monthly ln N): 1995-2009 acf1 -0.53, 2010-2025 -0.51: raw (a noisy count).
+
+## Result (one real run, 2026-12-03 03:15 UTC)
+
+| | b, % over 3 months per unit of D | t | rank of t | Rows |
+|---|---:|---:|---:|---:|
+| **W75 gate** | **-1.16** (-0.14 per SD of 0.117) | **-0.26** | **30 / 41 shifted (gating); 31 / 41 IAAFT (shown, acf1 0.72)** | 249 |
+
+**FAIL on the sign** (predicted b > 0; t -0.26). Phase surrogates (shown): rank 23 of 41.
+
+Nulls: shifted SD 0.91, 5% past |2|, median +0.17 (5/95% -1.49/+1.32; extremes k 95 -2.34,
+k 83 +2.43): centred. IAAFT SD 1.25, 12% past |2|; phase SD 1.01, 3%.
+
+Shown cells (not gating), b and t: horizon 1 month -1.89 (t -0.78), 6 months +5.48 (+0.58),
+12 months +13.62 (+1.13); no controls +0.22 (+0.04); significant final rules only (not as-known)
+-0.98 (-0.62); 2004-10..2014-12 -11.87 (-1.02), 2015-01..2025-06 +2.77 (+0.55); without the
+transition-window rows (214 rows) -3.22 (-0.68); without 2019-10..2020-12 -5.10 (-1.15);
+twelve-month window D12 +10.04 (+1.03). No cell reaches |t| 1.2; the signs disagree across
+horizons, halves and windows. Table: [`results/rule-intensity.md`](results/rule-intensity.md).
+
+Post hoc reading (not a test): the only positive leanings are the slow ones (12-month horizon
+t +1.13, 12-month window t +1.03), the reading a slow regulatory-burden premium would give, but
+both sit inside the shifted null's 5/95% band (-1.49/+1.32) and neither was the gate; with about
+20 years of one country's data a slow dose has few independent swings. Not a lead.
+
+## Verdict and count
+
+W75 `rule-intensity` is dead on 2004-2025: a burst of final federal rules (year-on-year growth of
+three months of Federal Register RULE documents) is not followed by a higher US market excess
+return over the next three months (t -0.26, wrong sign, rank 30 of 41), nor at 1, 6 or 12
+months, in either half, without the midnight-rule windows, without the pandemic, or for the
+significant-rule subset. A new mechanism (regulatory-risk premium; see the card for the case
+against W27 `congress-workload`) and one gate row. Written for `main` after W71 (127 mechanisms,
+68 gates) plus W75 alone: **128 mechanisms, 29 tested by a strategy, none passed; 69 gates, four
+kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 128
+= 0.00078.** W72 (#310), W73 (#311) and W74 (#309) are in review; the lead reconciles at merge
+(at review W72 was counted under W22's mechanism, so with W72-W75 all landed the gate count is
+72 and the mechanism count depends on how W73-W75 are filed). If the lead files W75 under W27's
+mechanism, the mechanisms stay at 127 (bar 0.00079).
+
+Limits, said plainly: one country, about 21 years of rows (the API is complete only from 1995),
+power 1 at best; the dose counts every RULE document, most of them routine (safety directives,
+local designations), so it measures the volume of rule-making, not its cost; the
+significant-flag cell is not as-known and covers a minority of rules; no replication sample
+exists. A cost-weighted dose (pages, or OIRA's economically significant rules) is a different
+dose and was not tried.
+
+**Do not redo:** aggregate Federal Register final-rule counts (3- or 12-month year-on-year
+growth, all or significant-flagged rules) as a US market premium dose at 1-12 months.
+
+## Follow-ups (not run)
+
+- WIDER: the cross-section the idea first named (wide-15: "sector funds"): agency-level final
+  rules mapped to the industries they regulate (SEC/Fed/FDIC/OCC/CFPB to finance, FDA/CMS to
+  health, FCC to telecom, FERC/NRC to utilities), industry return minus the market, month
+  effects absorbing the aggregate channel; Kenneth French industry portfolios (keyless). Counted
+  under W75's mechanism; the agency mapping must be fixed on the card before any count is read.
+- DEEPER (data): a longer dose from the Federal Register's annual page counts (1936 on, a
+  published statistics table) against JST/Shiller annual US returns, as a pre-1995 replication
+  sample for any future pass of this family (annual, so a different design; low power).
+
+## Data and files
+
+Federal Register API (US government, public domain), `/api/v1/documents/facets/monthly`, fetched
+2026-12-03 03:11 UTC with curl's default user agent, 2-3 s apart, robots.txt read first (it
+disallows only site search and account paths); cache `wide-46/fedreg/2026-12-03/` (38 KB):
+`rule_monthly.json` (sha256 2de3e44a...), `rule_sig1_monthly.json` (8af01e73...). Four earlier
+probes (one notice-day structure probe; yearly facets for all, significant = 1 and = 0 RULE
+documents; monthly RULE counts to 1996-03) were coverage checks, disclosed on the card, not
+cached. Ken French factors (monthly and daily, cached 2026-11-12). Code `research/lib/wide46.py`,
+tests `tests/test_wide46.py`, result `results/rule-intensity.md`, tries rows 2026-12-03 03:13
+(note) and 03:15 (screen).
