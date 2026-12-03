@@ -690,3 +690,15 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    6.9-8.3%); post hoc, the era-dummy t names the side that breaks in all five designs; W71's half
    pattern is ordinary (15-20% of nulls with full t 1-2). Follow-ups in
    `research/size-post1950-1.md`.
+17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
+   storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
+   over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
+   1996-2023, t -0.28 (predicted < 0), ranks 25/41 shifted and 13/41 phase (gating, acf1 0.96);
+   R72 (natural gas) not run; counts 127/29/70 (after W74; main's count + 1 at merge), bar
+   0.10/127 = 0.00079; review fixes: basis cell t -0.56, corr +0.46; common-last-day t -0.35. `lending-standards`
+   (wide-32 V2) set aside on the card: fails F1 as scored, premium reading is W39/W38's.
+   Open: (a) WIDER: GHR's cross-sectional inventory sort across storable commodities (needs
+   keyless futures for metals/grains and shorts; parked on data); (b) DEEPER (methods): the
+   size of the single-series rule on a dose with acf1 0.96 whose era lines both flag the easy
+   side (W72's shifted null leaned to the predicted sign, median -0.71). Data: EIA `/dnav/`
+   hist_xls (futures contracts 1-4, stocks) answer scripts; futures stop 2024-04.
