@@ -273,11 +273,30 @@ committed after #284 merges (`docs/DECISIONS.md`, `research/protocol.md` last se
 stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (g2) the same null
 on W38, W39, W41, W50, W63 (done, #305).
 
-Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (review fixes applied, lead decision recorded),
-#292 acf-rule-1 (in review; is lag-1 acf the right trigger for the second placebo family), #293
-panel-tdrop-1 (k-market drops of past panel gates' true t; queue
-14(i2)), #295 wide-41 (W68 credit-boom breadth as a world crash dose; queue 16(d)), #296
-w66-capital-1 (W66's capital part by episode and source).
+Merged after summary-16 (#290, 22:26 UTC); summary-17 folds them into
+`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,368 tries
+(54 new, 53 of them distinct; one duplicate, see SUMMARY),
+N 1,178, N_eff 534, z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed;
+68 gates, four kill-only passes, each killed by its replication; bar 0.10 / 127 = 0.00079 (W42,
+W52, W67 unused).
+- #292 acf-rule-1: lag-1 acf misses jittery persistence (only W63); synthetic size kept (4.3-5.7%), no rule change; W63 clean 9.0% -> 5.5% under "both"; shown line proposed, not adopted.
+- #293 panel-tdrop-1: no 1-3-market drop halves W53's true t (no null); 11 of the other 13 halved by a single or pair drop.
+- #295 wide-41: W68 `credit-boom-breadth` fails (t -1.16, rank 10/41; kill-only, 1889-1934; W51's mechanism; R68 not run).
+- #296 w66-capital-1: by the card's rule W66's capital part is not one episode (2021-2023 42%); post hoc partly 2021-2023 short-rate repricing, not mostly.
+- #297 commod-flip-1: no carded mechanism explains the commodity flip; in the mean, not the vol; CCY4's book gain is share plus a cheaper override.
+- #284 panel-dk-size-1: S-null DK t past |2| in 6-35%, "both" 10.9% / 10.3% false passes for W53 / W56; lead call above (kill-only).
+- #299 chf-drop-1: not Switzerland's: W63 Japan's by the card's rule (t -0.70 -> -0.15), W66 no single country's.
+- #298 lomo-null-1: "rests on <= 2 markets" ordinary in 6 of 7 gates; W38 "more concentrated", just (91st percentile).
+- #300 wide-42: W69 `debt-breadth` fails on the IAAFT rank (t +5.87, ranks 1/41 and 3/41; kill-only, 1880-1934); new mechanism; 66 gates.
+- #301 w38-sweden-1: W38's Sweden weight is joint dose x returns, mostly outcomes 1920-1921; card's data rule "data quirk", post hoc a shared post-WWI rebound.
+- #302 annual-size-1: pre-1939 JST world designs: W68's conservative under every rule; on W69's slow outcome NW t no evidence (|t| >= 2 in 28-50%), forward calendar alone oversized (7.1-11.0%), IAAFT sized; 1914 step breaks every rule there; cell R partly aligned (disclosed, upper reading); no verdict change; 16(l).
+- #304 wide-43: W71 `contraction-prevalence` fails (t +1.58, ranks 4/41 and 4/41; 1951-2016; W38's mechanism; R71 not run); 1984-2016 t +3.53 a shown cell, not a lead; 67 gates.
+- #303 zc-curve-1: keyless curves cached; W70 `inflation-uncertainty-curve` fails on the wrong side (DK t -2.49, ranks 41/41 and 40/41; #284 condition fails too), largely from mixing zero and par pricing (reviewer's post hoc check, all as par t -0.24); W24's mechanism; 68 gates.
+- #305 panel-snull-2: S null on the older panel gates: by the card five of six rules keep their size; W38 7.1% (upper bound) over the line, 4.6% post hoc with its full rule; |t| >= 2 in 18.8% (W38), 11.0% (W50, W63); not re-scored.
+
+Lanes in flight at the time of writing (summary-17 pass 2, 23:50 UTC): none apart from summary-17
+itself. All lanes listed as in flight by summary-16 (#284, #292, #293, #295, #296) are merged,
+as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 panel-snull-2.
 
 ## Lane queue (each from `main`)
 
@@ -597,17 +616,19 @@ w66-capital-1 (W66's capital part by episode and source).
    countries paid less?), 16 markets x 69 years, counted under W62;
    (d) WIDER, from wide-38 (#286): world credit-boom breadth as a crash-warning card (its F1
    dispute with `credit-boom-leverage`, survey-8, parked; wide-38's channel check, corr +0.30
-   with crisis clusters, is post hoc): in flight as #295 wide-41 (W68);
+   with crisis clusters, is post hoc): DONE as #295 wide-41 (W68 fails, t -1.16, rank 10/41);
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested): DONE (wide-43, #304, do
    not redo): W71 fails on 1951-2016 (t +1.58, rank 4 of 41; counted under W38's mechanism; R71 not
    run; shown cell 8 (not gating, about three recessions, not a lead): 1984-2016 t +3.53, 1951-1983
    -0.96); follow-ups in `research/wide-43.md`;
-   (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (review fixes applied, lead
-   decision recorded). Do not start these again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
-   wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
-   13(b); wide-38's DEEPER follow-up);
+   (f) in flight at summary-17 (pass 2): none. Merged/done (do not start again): panel-snull-2
+   (#305, 14(g2)), zc-curve-1 (#303, (h); W70), wide-43 (#304, (e); W71), annual-size-1 (#302, see
+   (l)), acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
+   panel-dk-size-1 (#284, 14(g)), w66-capital-1 (#296, see (i)), chf-drop-1 (#299, see (j)),
+   commod-flip-1 (#297, 11(f)), lomo-null-1 (#298, 14(i3)), wide-42 (#300, W69), w38-sweden-1
+   (#301, 14(j3)), wide-39 (W66, #291), wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289,
+   14(i1)), jst-credit-smooth-1 (#287, 13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
    (or uses all overlapping boxes) before its gate (recommended, not binding; `wide35.dfa_alpha`
    stays unchanged); W60/W63 are not reopened;
@@ -617,7 +638,12 @@ w66-capital-1 (W66's capital part by episode and source).
    dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
    mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
    term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
-   against the model TP level, Wright's actual claim, card first; (h2) WIDER: the 5y-10y trade
+   against the model TP level, Wright's actual claim, card first; DONE (affine-tp-1, #309, do not
+   redo): ACM model per country on the four zero curves (honesty checks hold; US TP10 vs
+   published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
+   ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
+   literal level form t -1.77; real-time parameters t -2.53; follow-ups in
+   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
@@ -643,7 +669,14 @@ w66-capital-1 (W66's capital part by episode and source).
    no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
    outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
    and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
-   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
-   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
-   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
+   (l1) DONE (era-fix-1, #307, do not redo): a 1914 dose-year dummy (DUM) or within-era demeaning
+   (DEM) in every fit (true, forward calendars, IAAFT surrogates), on annual-size-1's AR cells and
+   seeds: W69-design step cells, favoured sign, 'both' 9.7-12.8% -> 1.8-3.4% (DUM) / 1.8-3.9% (DEM),
+   status quo 11-19% -> 3.3-4.2%; for 'both' or the status quo no other cell lifted; power cost material in 5 of 24 cells (W68
+   design with the step at 2x, +9.6 to +12.9 DUM / +9.2 to +12.8 DEM; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
+   the W69 design without a step at 1x. Proposed only (not adopted): for a pre-1939 JST world gate
+   whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
+   Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
+   the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
+   false passes, W69's 1.27 SD did); (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
