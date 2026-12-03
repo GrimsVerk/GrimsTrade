@@ -379,8 +379,9 @@ def report() -> str:  # pragma: no cover - needs the cache
     lines += ["", "## Per-cell distributions (median [5%, 95%])", ""]
     lines += [
         "| Cell | draws | leak-free | IAAFT gates | true t | S 95% abs t | share S95 > 2.93 | "
-        "shifted median | share >= +1.46 | IAAFT median | S median |",
-        "|---|---:|---:|---:|---|---|---:|---|---:|---|---|",
+        "shifted median | share >= +1.46 | leak-free: shifted 95% / share >= +1.46 | "
+        "IAAFT median | S median |",
+        "|---|---:|---:|---:|---|---|---:|---|---:|---|---|---|",
     ]
     for cell, d in data.items():
         lf = np.abs(d["r0"]) <= LEAK
@@ -389,8 +390,32 @@ def report() -> str:  # pragma: no cover - needs the cache
         lines.append(
             f"| {cell} | {len(d['t'])} | {int(lf.sum())} | {100 * np.mean(d['acf1'] >= 0.8):.1f}% "
             f"| {fq(d['t'])} | {fq(d['s95'])} | {100 * np.mean(d['s95'] > REAL_S95):.1f}% | "
-            f"{fq(sm)} | {100 * np.mean(sm >= REAL_LEAN):.1f}% | {fq(im)} | {fq(d['smed'])} |"
+            f"{fq(sm)} | {100 * np.mean(sm >= REAL_LEAN):.1f}% | "
+            f"{np.quantile(sm[lf], 0.95):+.2f} / {100 * np.mean(sm[lf] >= REAL_LEAN):.1f}% | "
+            f"{fq(im)} | {fq(d['smed'])} |"
         )
+    lines += [
+        "",
+        "Full rule, nested S minus S 95% fixed at 2.93 (paired over the same draws, points, SE):",
+    ]
+    for cell, d in data.items():
+        for sign in (1, -1):
+            cp = components(d, sign, REAL_S95)
+            df = cp["full rule (nested S)"].astype(float) - cp["full rule (S 95% fixed)"]
+            se = 100 * df.std(ddof=1) / math.sqrt(len(df))
+            lines.append(f"- {cell} {'b > 0' if sign > 0 else 'b < 0'}: "
+                         f"{100 * df.mean():+.1f} (SE {se:.2f})")  # fmt: skip
+    lines += [
+        "",
+        "Post hoc (after the card's run): t + shifted + S kill (nested), the rule a common-dose "
+        "gate would face with acf1 < 0.8 (IAAFT shown only), b > 0, all / leak-free:",
+    ]
+    for cell, d in data.items():
+        cp = components(d, 1, REAL_S95)
+        x = cp["t + shifted"] & cp["S kill alone"]
+        lf = np.abs(d["r0"]) <= LEAK
+        (ra, sa), (rl, sl) = rate(x), rate(x[lf])
+        lines.append(f"- {cell}: {ra:.1f} ({sa:.1f}) / {rl:.1f} ({sl:.1f})")
     lines += ["", "## Alignment check (r0 = corr(null dose, real B) at the real alignment)", ""]
     lines += [
         "| Cell | r0 SD | abs r0 > 0.3 | r0 > 0.8 | near-rotation (+-24 m, > 0.8) | corr(r0, t) | "
