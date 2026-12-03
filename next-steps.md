@@ -345,7 +345,12 @@ queue give the item):
 - DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
-- WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
+- DONE (zc-widen-1, data only): JP zeros bootstrapped from MoF 1974- (10y 1986-07-), US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (monthly averages); `research/zc-widen-1.md`. ECB AAA and Norges Bank zero: robots.txt disallows Anthropic agents (manual download by a person only).
+- WIDER (zc-widen-1): the uniformly zero-priced curve panel is now five countries (CA, CH, GB, US + JP bootstrapped, 10y legs from 1986-07): W76 `curve-carry` / W74's ACM TP on five, fresh card (S-null condition), knowing W74/W76.
+- WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
+- DEEPER (zc-widen-1): curve-trade sensitivity to the fitting method (US TNC vs GSW 10y-5y trade corr only 0.86 while levels agree to 0.9996): rerun W76's US leg on TNC as a descriptive check.
+- DEEPER (zc-widen-1): GSW 10y before 1971-08 is a parameter extrapolation in `zccurve1.curve('US')` (Fed publishes SVENY10 from 1971-08); check before pre-1971 US use.
+- Lead (zc-widen-1): Norges Bank's robots.txt now disallows Claude-User; decide whether zc-curve-1's cached NO files (2026-12-02) stay in use.
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
 - DEEPER (size-post1950-1): era-fix-1's DUM at a 1984 cut on the O62 / X71eb / X71bb step cells (size) and no-step cells (power).
 - WIDER (size-post1950-1): the same grid on the post-1950 JST panel designs with DK t (W38 / W59), with an aligned era step.
@@ -360,7 +365,7 @@ queue give the item):
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
 - DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
-- WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
+- WIDER (wide-47): further keyless historical zero curves before 1990: partly done (zc-widen-1: JP 1974-, US 1946-); none found for CA, CH, DE before 1986 (Bundesbank bot-blocked).
 - DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
 - DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
 - WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
