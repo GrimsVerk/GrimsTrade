@@ -405,8 +405,11 @@ def posthoc() -> str:  # pragma: no cover - needs the cache
     _, real = os1.outcome_maker("W63")
     rel = im.relative(real, im.GATE)
     k0 = max(min(rel[c]) for c in im.GATE)
-    k1 = min(max(rel[c]) for c in im.GATE)
-    xm = np.array([[rel[c][k] for c in im.GATE] for k in range(k0, k1 + 1)])
+    k1 = max(max(rel[c]) for c in im.GATE)
+    mu = {c: float(np.mean(list(rel[c].values()))) for c in im.GATE}
+    pads = sum(k not in rel[c] for c in im.GATE for k in range(k0, k1 + 1))
+    # a market missing a month of the span (CH ends one month early) gets its own mean there
+    xm = np.array([[rel[c].get(k, mu[c]) for c in im.GATE] for k in range(k0, k1 + 1)])
     rix = {c: np.array([j for j, r in enumerate(rows) if r[0] == c]) for c in im.GATE}
     wins = {c: np.array([im.window(int(rows[j][1])) for j in rix[c]]) for c in im.GATE}
     assert all(wins[c].min() >= k0 and wins[c].max() <= k1 for c in im.GATE)
@@ -448,7 +451,9 @@ def posthoc() -> str:  # pragma: no cover - needs the cache
         "",
         "Post hoc (after the card's run; not carded). Common span of the seven real monthly "
         f"relative series: months {k0 // 12}-{k0 % 12 + 1:02d} to {k1 // 12}-{k1 % 12 + 1:02d} "
-        f"({k1 - k0 + 1} months; every row's window inside). O3c: independent phases per market "
+        f"({k1 - k0 + 1} months; every row's window inside; {pads} market-month(s) missing in "
+        "the span padded with the market's mean, never inside one of its rows' windows). O3c: "
+        "independent phases per market "
         "(O3 on this span). O4: one shared phase per frequency for all seven markets (keeps every "
         "real cross-market auto- and cross-covariance; random timing against the dose). Same "
         "dose draws as the card's run. 5,000 draws per cell; controls real.",
