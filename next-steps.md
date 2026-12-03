@@ -504,8 +504,16 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 8.9%; without
    1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
    and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
-   follow-ups in `research/w38-anatomy-2.md` (a small-T / fixed-b DK correction on short annual
-   panels; the same outcome swap for W50, W63); (g4) WIDER: the S null on W64 and the panel replications.
+   follow-ups in `research/w38-anatomy-2.md` (the same outcome swap for W50, W63); the small-T /
+   fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
+   on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
+   5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
+   wild bootstrap by period, 8.0 / 6.2 / 6.5% with t_{T-1}; no correction fixes S doses on AR(1)
+   or real outcomes (W38 real best 11.4%, W53 about 30%, about 20% without partly aligned draws),
+   so the S-null kill condition is still needed for all three (it keeps size alone in 8 of 9
+   nested cells); no correction met the card's proposal condition; the lane's own suggestion
+   (fixed-b critical value instead of 2, beside the kill condition) is not adopted; follow-ups in
+   `research/dk-smallt-1.md`; (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
@@ -643,7 +651,15 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
    ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
    literal level form t -1.77; real-time parameters t -2.53; follow-ups in
-   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
+   `research/affine-tp-1.md`; (h1a) DONE (tp-realtime-1, #315, do not redo; descriptive):
+   real-time (expanding, >= 120 months) ACM TP10 is a different series from full-span in all four
+   countries (decade gaps up to -3.4 pp in the 1990s, +0.5 to +0.9 pp in the 2010s; whole-span
+   level corr 0.15-0.61); the gap is VAR / price-of-risk drift (VL share 1.00-2.60; shown, post
+   hoc P / Q split: P dynamics 1.02-1.04 in CH, GB, US; in CA P, Q and the basis offset, driven
+   by its 1990s); rolling 120 months explodes in CA/GB; US RT vs published ACM 0.71 (FS 0.96).
+   Recommendation (not adopted): any future gate on a model TP takes real-time parameters as its
+   gate cell; follow-ups in `research/tp-realtime-1.md`;
+   (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    DONE (wide-47, #316, do not redo): W76 `curve-carry` (the trade's own carry, zero curves CA CH
    GB US only, ts-carry's mechanism): t +2.67, ranks 1/41 shifted and 1/41 IAAFT, but S-null

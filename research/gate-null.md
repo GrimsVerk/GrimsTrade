@@ -1109,6 +1109,37 @@ overstated (the card argued a new mechanism: binding executive rules already ado
 legislative deliberation). One gate row, on `main` after W73 (#311): **127 mechanisms, 29 tested by a strategy, none passed; 73 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079**. W42, W52 and W67
 are unused. Record `wide-46.md`.
 
+## Method note: small-T corrections for the panel DK t (dk-smallt-1, 2026-12-03; descriptive only; nothing re-scored)
+
+On W38's, W39's and W53's designs (T 30 / 88 / 187 periods, 2 / 2 / 6 DK lags) the fixed-b
+Bartlett critical value (`grimstrade.forward._ref`: 2.243 / 2.050 / 2.059) and a restricted wild
+bootstrap by period bring an iid dose on an iid outcome from 8.4 / 6.0 / 5.9% (|t| >= 2) to 5.8 /
+5.4 / 5.1% and 5.2 / 5.5 / 5.4%; a t with T - 1 or T - k degrees of freedom does not (8.0 / 6.2 /
+6.5%). None of them fixes a shared-phase dose on an AR(1) or the real outcome (W38 real best
+11.4%; W53 about 30%, about 20% without S draws partly aligned with the real dose; W39 S x AR(1)
+11-13%), so the adopted S-null kill condition is still needed for all three; alone it keeps size
+in 8 of 9 nested cells (1.8-6.4%; W53 real 7.8%, 5.2% without the aligned draws). No correction
+met the card's proposal condition; the lane's own suggestion (judge the t condition against the
+fixed-b value instead of 2, beside the kill condition) is not adopted. No gate verdict or count
+changes. Record `dk-smallt-1.md`.
+
+## Model term premia: real-time parameters give a different series; full-span TP levels carry look-ahead through the VAR (tp-realtime-1, 2026-12-03)
+
+**Method note, descriptive only; nothing re-scored.** `tp-realtime-1.md` (card
+`cards/tp-realtime-1.md`, affine-tp-1's follow-up 1). affine-tp-1's ACM 10-year term premium
+re-estimated month by month (expanding window, first value at month 120: CA 1995-12, CH 1997-12,
+GB and US 1994-12) against the same model on the whole span, to 2025-09 (CH 2025-07): the card's
+rule reads **"different series" in all
+four** (decade mean gaps -1.5 to -3.4 pp in the 1990s, +0.5 to +0.9 pp in the 2010s; whole-span
+level correlations 0.15-0.61; 12-month changes 0.59-0.91). The gap is VAR / price-of-risk drift
+(R2: the VAR and prices of risk together carry it, not the short-rate loadings). The shown,
+post-hoc P / Q split puts it in the P dynamics (the VAR's estimated long-run mean and
+persistence) in CH, GB and US; in CA the risk-neutral dynamics and the PC basis also matter,
+offsetting, driven by its 1990s. A rolling 120-month window is worse (explosive in CA through
+Phi^Q, in GB mostly through the P-VAR). US real-time against the published ACM: 0.71,
+full-span 0.96. This is consistent with W74's real-time cell flipping sign. **Recommendation (not adopted): a future gate on a model TP level takes
+real-time parameters as its gate cell, with full-span shown.** W74 stays FAIL; counts unchanged.
+
 ## Count after W76 (wide-47, 2026-12-03; on `main` after W75, #314; counted under `ts-carry`'s mechanism)
 
 W76 `curve-carry` (next-steps 16(h2); the trade's own carry as the dose for its relative return,
