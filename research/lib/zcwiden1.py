@@ -16,6 +16,11 @@ Added here:
   bond-equivalent (semiannual) basis; the loader converts them to continuous compounding. A
   second US zero curve next to the Fed's GSW curve (different fit: Treasury's HQM-style spline),
   fitted at month ends, from 1976.
+- US McCulloch-Kwon (1993) term structure, 1946-12 .. 1991-02 (Ohio State working paper 93-6
+  data, `zeroyld1` to 1985-08 with callable bonds, `zeroyld2` 1985-08 on without them):
+  month-end zero yields, continuously compounded, 0-40 years (tax-adjusted cubic spline).
+  Academic, not official; free to reproduce with citation of the working paper. The loader
+  splices at 1985-08 (file 2 from there). Extends the US zero curve back before GSW (1961).
 
 Not added (record `research/zc-widen-1.md`): ECB euro-area AAA curve and Norges Bank's full
 zero-coupon set (both hosts' robots.txt disallow Anthropic's agent tokens; files deleted unused),
@@ -139,6 +144,30 @@ def parse_tnc_rows(rows: Sequence[Sequence[object]]) -> Curve:
     return dict(sorted(out.items()))
 
 
+MK_MISSING = -88.0
+MK_SPLICE = mi(1985, 8)
+
+
+def parse_mk(text: str) -> Curve:
+    """McCulloch-Kwon zero-yield file: a header of six labels and the maturity list, then per
+    month six numbers (YEAR MONTH NMATS NOBS SE TAX) and one yield per maturity; -88.888 marks
+    maturities beyond the month's longest bond."""
+    tok = text.split()
+    i = tok.index("TAX") + 1
+    mats: list[float] = []
+    while "." in tok[i] and float(tok[i]) < 1000:
+        mats.append(float(tok[i]))
+        i += 1
+    out: Curve = {}
+    step = 6 + len(mats)
+    while i + step <= len(tok):
+        rec = [float(x) for x in tok[i : i + step]]
+        m = mi(int(rec[0]), int(rec[1]))
+        out[m] = {n: v for n, v in zip(mats, rec[6:], strict=True) if v > MK_MISSING}
+        i += step
+    return out
+
+
 def corr(a: Sequence[float], b: Sequence[float]) -> float:
     return statistics.correlation(a, b) if len(a) > 2 else float("nan")
 
@@ -211,6 +240,31 @@ def us_tnc(raw: Curve | None = None) -> Curve:  # pragma: no cover - needs the c
         g = zc.on_grid(cc)
         if 0.5 in cc:
             g[0.5] = cc[0.5]
+        out[m] = g
+    return out
+
+
+def us_mk_raw() -> tuple[Curve, Curve]:  # pragma: no cover - needs the cache
+    """McCulloch-Kwon files 1 and 2 as printed (continuous, all maturities)."""
+    from snaps import latest_dated
+
+    d = latest_dated(zc.root().parents[1] / "zc-widen-1", need="us_mk") / "us_mk"
+    return tuple(  # type: ignore[return-value]
+        parse_mk((d / f"zeroyld{k}.txt").read_text(encoding="ascii")) for k in (1, 2)
+    )
+
+
+def us_mk(raw: tuple[Curve, Curve] | None = None) -> Curve:  # pragma: no cover - needs the cache
+    """McCulloch-Kwon month-end zero curve on `zccurve1.ZERO_GRID` plus 1/12 and 0.25 years,
+    file 1 before 1985-08, file 2 from 1985-08."""
+    one, two = us_mk_raw() if raw is None else raw
+    spliced = {**{m: c for m, c in one.items() if m < MK_SPLICE}, **two}
+    out: Curve = {}
+    for m, c in sorted(spliced.items()):
+        g = zc.on_grid(c)
+        for n in (0.083, 0.25):
+            if n in c:
+                g[zc.ONE if n == 0.083 else n] = c[n]
         out[m] = g
     return out
 
@@ -300,6 +354,28 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"mean TNC {12 * statistics.fmean(a[m] for m in ms):+.2f}%/yr, "
         f"GSW {12 * statistics.fmean(b[m] for m in ms):+.2f}%/yr"
     )
+
+    # US: McCulloch-Kwon vs GSW and TNC
+    one, two = us_mk_raw()
+    mk = us_mk((one, two))
+    print("\n| US McCulloch-Kwon zero | span |\n|---|---|")
+    for n in (zc.ONE, 2.0, 5.0, 10.0):
+        print(f"| {12 * n:.0f}m | {zc.span(mk, n, first=mi(1940, 1))} |")
+    a85, b85 = one.get(MK_SPLICE, {}), two.get(MK_SPLICE, {})
+    print(
+        "1985-08 file 1 - file 2 (pp): "
+        + ", ".join(
+            f"{n:g}y {a85[n] - b85[n]:+.3f}" for n in (2.0, 5.0, 10.0) if n in a85 and n in b85
+        )
+    )
+    print("\n| McCulloch-Kwon overlap | months | level corr | change corr | mean MK - other pp |")
+    print("|---|---:|---:|---:|---:|")
+    for lab, other in (("GSW", gsw), ("TNC", tnc)):
+        for n in (2.0, 5.0, 10.0):
+            x = {m: c[n] for m, c in mk.items() if n in c}
+            y = {m: c[n] for m, c in other.items() if n in c}
+            k, lv, dc, md = overlap(x, y)
+            print(f"| vs {lab} {n:g}y | {k} | {lv:.4f} | {dc:.4f} | {md:+.3f} |")
 
 
 if __name__ == "__main__":  # pragma: no cover

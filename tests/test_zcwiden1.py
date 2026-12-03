@@ -96,3 +96,22 @@ def test_overlap_reports_level_change_and_mean() -> None:
     y[mi(2000, 3)] += 0.1
     n, lv, dc, md = w.overlap(x, y)
     assert n == 6 and lv > 0.99 and 0.9 < dc < 1.0 - 1e-6 and abs(md - (0.5 - 0.1 / 6)) < 1e-12
+
+
+MK_TEXT = """    YEAR   MONTH   NMATS    NOBS      SE     TAX
+   0.000   0.083   2.000
+  10.000
+1946.000  12.000  40.000  38.000  19.197   0.000
+   0.177   0.325   0.954
+ -88.888
+1947.000   1.000  40.000  38.000  19.119   0.000
+   0.160   0.322   0.937
+   1.824
+"""
+
+
+def test_parse_mk_reads_records_and_drops_missing_maturities() -> None:
+    c = w.parse_mk(MK_TEXT)
+    assert list(c) == [mi(1946, 12), mi(1947, 1)]
+    assert c[mi(1946, 12)] == {0.0: 0.177, 0.083: 0.325, 2.0: 0.954}  # 10y -88.888 dropped
+    assert c[mi(1947, 1)][10.0] == 1.824
