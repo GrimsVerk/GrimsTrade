@@ -382,6 +382,100 @@ def _share(x: np.ndarray, keep: np.ndarray) -> float:
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv and argv[0] == "run":
         print(run())
+    elif argv and argv[0] == "posthoc":
+        print(posthoc())
+
+
+# --- post hoc (after the card's run; not card labels) ---
+
+
+def fejer(n: int, lags: int) -> np.ndarray:
+    """Spectral weights over circular bin offsets of the Bartlett lag window (sum 1)."""
+    k = np.arange(n)
+    lw = np.arange(1, lags + 1)
+    wts = 1 - lw / (lags + 1)
+    return (1 + 2 * np.cos(2 * math.pi * np.outer(k, lw) / n) @ wts) / n
+
+
+def ratio(p: np.ndarray, iu2: np.ndarray, iu2s: np.ndarray) -> np.ndarray:
+    """R = sum_j P_j I_U(j) / sum_j P_j smoothed I_U(j), per column of p (bins x S)."""
+    return (iu2 @ p) / (iu2s @ p)
+
+
+def complex_gauss(amp2: np.ndarray, rng: np.random.Generator, g: int, n: int) -> np.ndarray:
+    """(g, n) Gaussian series whose expected periodogram is amp2 (rfft bins, mean bin 0)."""
+    z = (rng.standard_normal((len(amp2), n)) + 1j * rng.standard_normal((len(amp2), n))) / 2**0.5
+    f = np.sqrt(amp2)[:, None] * z
+    f[0] = 0
+    if g % 2 == 0:
+        f[-1] = f[-1].real * 2**0.5
+    return np.fft.irfft(f, n=g, axis=0)
+
+
+def posthoc() -> str:  # pragma: no cover - needs the cache
+    ds = c.design()
+    bg = np.array([ds.bfill[m] for m in ds.months])
+    mod = Models(bg)
+    g = mod.g
+    kf = ds.k0
+    h0 = np.zeros(kf.nper)
+    h0[kf.pidx] = np.add.reduceat(kf.yr, kf.starts)
+    full = np.abs(np.fft.fft(h0 - h0.mean())) ** 2
+    sm = np.real(np.fft.ifft(np.fft.fft(full) * np.fft.fft(fejer(g, kf.lags))))
+    nb = g // 2 + 1
+    iu2, iu2s = full[:nb], sm[:nb]
+    per = np.abs(np.fft.rfft(bg - bg.mean())) ** 2
+    per[0] = 0
+    out = ["# dk-bspec-1 post hoc (after the card's run; not card labels)", ""]
+    out.append(
+        "R = sum_j P_j I_U(j) / sum_j P_j Ibar_U(j): dose power P_j against the real outcome's "
+        "periodogram I_U (monthly sum of residualised y) and its Bartlett(18)-smoothed version "
+        "Ibar_U (what DK's long-run variance sees near each dose frequency, ignoring the "
+        "partialling of the dose on controls and dummies). sqrt(R) approximates the SD of the "
+        "DK t when the dose's phases are random. Per-draw R from each draw's own periodogram "
+        "(first 2,000 draws of each cell, same seeds as the card's run)."
+    )
+    out += ["", f"Real B: R {ratio(per[:, None], iu2, iu2s)[0]:.2f}.", ""]
+    out += [
+        "| Cell | draws | abs t >= 2 | SD of t | median R [5%, 95%] "
+        "| sqrt(mean R) | corr(R, t^2) |",
+        "|---|---:|---:|---:|---|---:|---:|",
+    ]
+    cells: dict[str, np.ndarray] = {}
+    for cell in CELLS:
+        cells[cell] = mod.doses(ds, cell, N)[:, :2000]
+    rng = np.random.default_rng(8100)
+    cells["GR (B periodogram x exp(1))"] = complex_gauss(per, rng, g, 10_000)
+    rng = np.random.default_rng(8200)
+    blocks = []
+    for _ in range(20):
+        other = ar_sim(rng, mod.a24, g, 1)[:, 0]
+        blocks.append(phase_surrogates(other, rng, 500))
+    cells["GO (fixed amplitudes of 20 AR(24) draws, 500 each)"] = np.concatenate(blocks, axis=1)
+    for name, dg in cells.items():
+        b, t = c.bt_chunked(kf, dg)
+        p = np.abs(np.fft.rfft(dg - dg.mean(axis=0), axis=0)) ** 2
+        p[0] = 0
+        r = ratio(p, iu2, iu2s)
+        q = np.quantile(r, [0.05, 0.5, 0.95])
+        cr = np.corrcoef(r, t**2)[0, 1] if r.std() > 1e-9 else math.nan
+        r2, s2 = rate(np.abs(t) >= 2)
+        out.append(
+            f"| {name} | {dg.shape[1]} | {r2:.2f} ({s2:.2f}) | {t.std(ddof=1):.2f} | "
+            f"{q[1]:.2f} [{q[0]:.2f}, {q[2]:.2f}] | {math.sqrt(r.mean()):.2f} | {cr:+.2f} |"
+        )
+    # where B's power sits against the outcome's excess over its smooth version
+    top = np.argsort(per)[::-1][:8]
+    out += ["", "B's eight largest periodogram bins (share of B's power; I_U / Ibar_U there):", ""]
+    out.append(
+        ", ".join(
+            f"j {j} ({g / j:.0f} m): {per[j] / per.sum():.3f}; {iu2[j] / iu2s[j]:.2f}" for j in top
+        )
+    )
+    out.append("")
+    text = "\n".join(out)
+    (RESULTS / "dk-bspec-1-posthoc.md").write_text(text + "\n")
+    return text
 
 
 if __name__ == "__main__":
