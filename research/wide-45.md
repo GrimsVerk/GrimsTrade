@@ -143,10 +143,10 @@ established; the post-1984 association is a described regularity of three or fou
 not a finding.
 
 **Count after this run** (W73 and R73 counted under W38's mechanism, R73 counted as a gate as
-R45 and R53 were; on `main` after W74): **127 mechanisms, 29 tested by a strategy, none passed;
-71 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
-family bar p < 0.10 / 127 = 0.00079.** W72 (wide-44, counted under W22's mechanism, so
-mechanisms stay 127) adds its row when it lands (72 gates).
+R45 and R53 were; on `main` after W72, #310): **127 mechanisms, 29 tested by a strategy, none
+passed; 72 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; family bar p < 0.10 / 127 = 0.00079.** (W72, wide-44, counts under W22's mechanism,
+so mechanisms stay 127.)
 
 Do not redo: the share (or the mean change) of OECD economies with a higher harmonised
 unemployment rate than a year earlier, real-time vintages from 2013 and the 2013 vintage with a
