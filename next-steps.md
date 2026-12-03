@@ -226,10 +226,12 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    counted under W22's mechanism (`hedging-pressure`), not as a new one (the card called it a new
    mechanism; a storage-vs-positions argument, Gorton, Hayashi and Rouwenhorst 2013, was considered
    at review but is not on the card, so it does not count). Owner: keep
-   or reverse (reversing makes 128 mechanisms, bar 0.10 / 128).
+   or reverse (reversing makes 128 mechanisms, bar 0.10 / 128). Kept as the default by run lead 3
+   (2026-12-03 morning), reversible by the owner; still open for the owner.
 6. Lead call at review of #314 (2026-12-03), reversible by the owner: W75 `rule-intensity` is
    counted under W27's mechanism (policy-risk premium), by the same standard as W72. Owner: keep
-   or reverse (with item 5 reversed too, 129 mechanisms).
+   or reverse (with item 5 reversed too, 129 mechanisms). Kept as the default by run lead 3
+   (2026-12-03 morning), reversible by the owner; still open for the owner.
 7. Not adopted, open: era-fix-1's (#307) 1914 dose-year dummy in every fit (true, forward
    calendars, IAAFT surrogates) for pre-1939 JST world gates whose dry run shows the easy-side
    1914 FLAG, gating with "both" (proposed by the card's reading rule; trigger untested, 16(l1a)).
@@ -248,6 +250,24 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    beside.
    Applied as a card's own choice by tp-rt-gate-1 (W78, real-time t -0.35, full-span shown +2.57,
    which would also have failed the S kill by 0.01): no verdict turned on it yet.
+10. Lead call (run lead 3, 2026-12-03), reversible by the owner: zc-widen-1 (#326) found
+   that the ECB data API and the robots.txt of data.norges-bank.no
+   disallow Anthropic/Claude agents. No agent downloads from hosts whose robots.txt disallows
+   Claude agents; the Norges Bank files cached by zc-curve-1 (#303, recorded then as "allows
+   all") are not used in new gates until the owner decides; a person may refresh them by hand.
+   Extended at review of #326: two modules already on main fetch from data-api.ecb.europa.eu
+   (robots.txt disallows ClaudeBot, Claude-Web, anthropic-ai): `research/lib/eu1_data.py` and
+   `research/lib/eu8.py`. Agents do not run those fetch paths (existing caches may still be
+   read); refresh by hand only. Owner: keep or reverse; decide whether the eu1/eu8 ECB loaders
+   and the #303 Norges Bank cache stay in use. Question for the owner: is any daily-runner path
+   affected (the lead did not check the runner; summary-19's grep found neither host named under
+   `src/` or `.github/`, which is not a full check; the #327 reviewer found the daily workflow runs
+   only `grimstrade.run_daily` and `src/` imports nothing from `research/lib`, also not a full check)?
+11. Lead call at review of #324 (2026-12-03), reversible by the owner: W77 `employment-turnover`
+   is counted under W38's mechanism (business cycle), not as a new one (the card counted a new
+   mechanism, with the option to reassign it if the cycle-control cell showed the dose to be the
+   cycle; that cell flipped the sign, t -0.77). Owner: keep or reverse (reversing makes 128
+   mechanisms, bar 0.10 / 128 = 0.00078).
 
 ## Run lead 2 2026-12-02 (evening; handoff)
 
@@ -344,24 +364,10 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
-- DONE (era-break-1, not yet folded by a summary): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM: 1973 no danger (max 'both' 5.7%); 1980 dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 21-30%), a 1980 dummy fixes it (<= 3.8 / 5.8%) with a material cost in 2 of 36 no-step cells (W71 design 2x, high phi); a wrong-year dummy is worse than none; era-dummy screen 8 of 10. Proposed only (decision 7 stays open; record `research/era-break-1.md`).
-- DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
-- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
-- WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
-- DONE (w63-si-1, not yet folded by a summary; do not redo; descriptive): on W63's design with 5,000 draws SI is stricter than S on the real outcome (fresh draws SI 12.2 vs S 10.4%, 95% abs t 2.56 vs 2.36), but the SI premium belongs to the real path: an AR(1)-matched outcome changes nothing (S 9.1 / SI 9.3%), a spectral (own-periodogram) outcome lifts S to 12.0% and SI only to 10.6% (SI < S), the iid dose stays at 6.2-7.0% in every column; post hoc, no outcome with the real linear spectrum gives SI near 12.4% (shared-phase O4: SI 9.1 > S 8.0, both under the line). Card's Q2 'unresolved', Q3 'SI premium tied to the real path; no design rule': no SI kill line proposed (record `research/w63-si-1.md`).
-- DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
-- WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
-- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
-- DONE (tp-rt-gate-1, not yet folded by a summary; do not redo): W78 `tp-realtime-return` fails: the real-time ACM TP10 (R4) on the four countries' relative OECD 10-year excess m+3..m+14, t -0.35, ranks 26/41 and 27/41, S percentile 40.9 (95% abs t 3.34); full-span dose shown +2.57, just under its own S 95% abs t 2.58; ts-carry's mechanism; 77 gates. `research/tp-rt-gate-1.md`.
-- DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
-- WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
-- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
-- DONE (zc-widen-1, data only): JP zeros bootstrapped from MoF 1974- (10y 1986-07-), US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (monthly averages); `research/zc-widen-1.md`. ECB AAA and Norges Bank zero: robots.txt disallows Anthropic agents (manual download by a person only).
-- WIDER (zc-widen-1): the uniformly zero-priced curve panel is now five countries (CA, CH, GB, US + JP bootstrapped, 10y legs from 1986-07): W76 `curve-carry` / W74's ACM TP on five, fresh card (S-null condition), knowing W74/W76.
-- WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
-- DEEPER (zc-widen-1): curve-trade sensitivity to the fitting method (US TNC vs GSW 10y-5y trade corr only 0.86 while levels agree to 0.9996): rerun W76's US leg on TNC as a descriptive check.
-- DEEPER (zc-widen-1): GSW 10y before 1971-08 is a parameter extrapolation in `zccurve1.curve('US')` (Fed publishes SVENY10 from 1971-08); check before pre-1971 US use.
-- Lead (zc-widen-1): Norges Bank's robots.txt now disallows Claude-User; decide whether zc-curve-1's cached NO files (2026-12-02) stay in use.
+- DONE (#320 era-break-1; summary-19): WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
+- DONE (#321 outcome-swap-1; summary-19): WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
+- DONE (#329 tp-rt-gate-1; summary-19): WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
+- DONE (#326 zc-widen-1; summary-19): WIDER (affine-tp-1): more keyless zero curves to widen the cross-section: JP bootstrapped from MoF 1974-, US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008-; ECB AAA and Norges Bank zero not fetched (robots.txt disallows Anthropic agents; Open decision 10).
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
 - DEEPER (size-post1950-1): era-fix-1's DUM at a 1984 cut on the O62 / X71eb / X71bb step cells (size) and no-step cells (power).
 - WIDER (size-post1950-1): the same grid on the post-1950 JST panel designs with DK t (W38 / W59), with an aligned era step.
@@ -371,29 +377,78 @@ queue give the item):
 - WIDER (wide-46): agency-level final rules mapped to industries, industry minus market (queue 18(a)).
 - DEEPER (wide-46): Federal Register annual page counts from 1936 as a pre-1995 sample (queue 18(b)).
 - DEEPER (dk-smallt-1): FBe (fixed-b on the dose's effective periods) on the other panel designs, SK's conservatism on W53, a tighter leak rule for S nulls of slow doses.
-- WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71): DONE (nw-fixedb-1, do not redo; descriptive): on the gates' designs (annual-size-1 / size-post1950-1 draws regenerated exactly) abs t >= 2 vs fixed-b vs wild vs block wild bootstrap, max over AR nulls: W62 8.5 / 7.35 / 4.9 / 5.8%, W65 8.2 / 7.0 / 5.6 / 5.7%, W71 10.9 / 9.3 / 7.7 / 5.4%, W69 50.4 / 46.8 / 37.1 / 19.4%, W68 conservative (<= 6.0%); fixed-b only partly corrects the one-year floor (sizes W65, not W62), not W71's 3-year overlap nor W69's slow outcome; the block bootstrap sizes W71 but costs material power in 20 of 26 cells; in the gates' full rules a fixed-b cut moves size <= 0.75 and power <= 1.9 points (the placebo ranks bind); proposal condition not met; W70 is a DK panel gate (out of scope). Follow-ups in `research/nw-fixedb-1.md`.
-- DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
-- WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
+- DONE (#325 nw-fixedb-1; summary-19): WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71).
 - DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
+- DONE (#319 par-carry-1; summary-19): DEEPER (wide-47): a fresh carded par-country carry gate (JP, SE, DE, NO) with the S-null condition (queue 16(h2a)).
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
-- DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - WIDER (wide-47): further keyless historical zero curves before 1990: partly done (zc-widen-1: JP 1974-, US 1946-); none found for CA, CH, DE before 1986 (Bundesbank bot-blocked).
-- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
-- DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
-- WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
-- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power is weighted toward the real outcome's sharp long-cycle peaks, mainly the 122-month bin (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
-- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
-- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
-- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
+- DONE (#322 w73-power-1; summary-19): DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
+- DONE (#323 dk-bspec-1; summary-19): DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
-- DONE (wide-48, not yet folded by a summary): W77 `employment-turnover` (community ecology's Bray-Curtis turnover of 13 BLS supersector employment shares, own-detrended, on French Mkt-RF m+2..m+13) fails: t +1.42, ranks 8/41 shifted and 7/41 phase; with 12-month employment growth as a control t -0.77 (corr -0.63): the cycle, not reallocation. Record recommends W38's mechanism (127 unchanged; card's call 128): 76 gates. Reviewer: confirm the mechanism call.
-- WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
-- DEEPER (wide-48, method): card the cycle control in the gate cell for any macro dose with |corr| > 0.5 with employment growth in the dry run; W77's slopes flip sign with it.
-- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; FRED graph CSV bot-blocked today: try ALFRED or the BLS productivity API).
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+
+## Run lead 3 2026-12-03 (morning; handoff)
+
+Lead 3 kept the two lead calls of the night as defaults: "Open decisions" item 5 (W72
+`storage-premium` counted under W22's mechanism) and item 6 (W75 `rule-intensity` under W27's),
+both reversible by the owner and still open for the owner (reversing both makes 129 mechanisms;
+with item 11 reversed too, 130).
+Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7, nw-fixedb-1 (#325) to item 8. Two new lead calls,
+both reversible by the owner: item 10 (no agent downloads from hosts whose robots.txt disallows
+Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new gates until the
+owner decides) and item 11 (W77 counted under W38's mechanism).
+
+Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
+2026-12-03 (morning, #319-#329)", and regenerates BAR: 5,424 tries (28 new, one summary-19's note row), N 1,178,
+N_eff 534, z 4.72. Counts after: 127 mechanisms,
+29 tested by a strategy, none passed; 77 gates (R76, W77 and W78 added), five kill-only passes (W32, W36,
+W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
+- #319 par-carry-1: R76 (W76's full gate on the par countries JP SE DE NO, run after W76's fail) fails (t +1.25, ranks 12/41 and 9/41, S 95% abs t 2.69): not confirmed; curve carry closed on the keyless zero and par panels; ts-carry's mechanism, 75 gates.
+- #320 era-break-1: a 1973 step no danger (max 'both' 5.7%); a 1980 step dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 20.7-30.4%); the 1980 dummy fixes it (<= 3.8 / 5.8%), material cost in 2 of 36 no-step cells; a wrong-year dummy is worse than none; proposed only (decision 7).
+- #321 outcome-swap-1: W50 'outcome-panel x common-timing driven, like W38' (real outcome S 11.0 / SI 7.4%); W63 'outcome-panel driven, not common timing (weak)' (S 11.0 / SI 13.0%); nothing adopted.
+- #322 w73-power-1: at a planted tau 3 W73's full rule passes 28.9 / 31.6% (weak); S kill costs 7.5 / 6.2 points (moderate), shifted family 0.5 (cheap), IAAFT rank 18 over the oversized t alone (about 2 on top of S).
+- #323 dk-bspec-1: the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature; post hoc: B's power sits on the outcome's sharp long-cycle peaks (R 1.80); DK floor about 7%; an R dry-run line proposed, not adopted.
+- #324 wide-48: W77 `employment-turnover` (BLS supersector employment turnover, Lilien's reallocation risk) fails (t +1.42, ranks 8/41 and 7/41); with the cycle control t -0.77; W38's mechanism (lead's call, reversible: decision 11), 76 gates.
+- #325 nw-fixedb-1: on the single-series annual NW gate designs fixed-b takes about 1 point off the one-year small-T floor (W62 8.5 -> 7.35%, W65 8.2 -> 7.0%), not W71's overlap (10.9 -> 9.3%) or W69's slow outcome (50 -> 47%); in the full rules it moves size <= 0.75 points; nothing proposed (bears on decision 8).
+- #326 zc-widen-1 (data only): JP zeros bootstrapped (1974-; 10y 1986-07-), US TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (levels only); zero-priced panel now five countries; ECB AAA and Norges Bank not fetched (robots.txt; decision 10).
+- #328 w63-si-1: on W63's design SI is stricter than S on the real outcome (fresh draws 12.2 vs 10.4%, 95% abs t 2.56 vs 2.36), but the SI premium belongs to the real path (synthetic persistent outcome SI 10.6 < S 12.0%); no SI kill line proposed.
+- #329 tp-rt-gate-1: W78 `tp-realtime-return` (real-time ACM TP10 on the four countries' relative 10-year excess, W66's design) fails (t -0.35, ranks 26/41 and 27/41, S 95% abs t 3.34); full-span shown +2.57 (just under its own S 2.58); ts-carry's mechanism (card's call), 77 gates.
+
+Open follow-ups from these records (not run; full text in each record; those already in the
+queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
+and 14.1% past abs 2):
+- DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
+- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
+- WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
+- DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
+- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
+- DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
+- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
+- DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
+- WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
+- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
+- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
+- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
+- WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
+- DEEPER (wide-48, method): card the cycle control in the gate cell for any macro dose with |corr| > 0.5 with employment growth in the dry run; W77's slopes flip sign with it.
+- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; FRED graph CSV bot-blocked today: try ALFRED or the BLS productivity API).
+- WIDER (zc-widen-1): the uniformly zero-priced curve panel is now five countries (CA, CH, GB, US + JP bootstrapped, 10y legs from 1986-07): W76 `curve-carry` / W74's ACM TP on five, fresh card (S-null condition), knowing W74/W76.
+- WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
+- DEEPER (zc-widen-1): curve-trade sensitivity to the fitting method (US TNC vs GSW 10y-5y trade corr only 0.86 while levels agree to 0.9996): rerun W76's US leg on TNC as a descriptive check.
+- DEEPER (zc-widen-1): GSW 10y before 1971-08 is a parameter extrapolation in `zccurve1.curve('US')` (Fed publishes SVENY10 from 1971-08); check before pre-1971 US use.
+- DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
+- WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
+- DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
+- WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
+- DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
+- WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
+- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
+
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
+PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
 
 ## Lane queue (each from `main`)
 
