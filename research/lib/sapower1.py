@@ -46,6 +46,8 @@ COSTS: dict[str, tuple[str, str]] = {
     "S cost (b) - (c)": ("(b) t + IAAFT", "(c) t + IAAFT + S"),
     "S cost (d) - (e)": ("(d) t + both ranks", "(e) full rule"),
     "shifted cost (c) - (e)": ("(c) t + IAAFT + S", "(e) full rule"),
+    "sized variant vs full (h) - (e)": ("(h) t + S", "(e) full rule"),
+    "sized variant vs full (b) - (e)": ("(b) t + IAAFT", "(e) full rule"),
 }
 
 
