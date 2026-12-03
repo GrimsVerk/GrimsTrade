@@ -639,6 +639,14 @@ w66-capital-1 (W66's capital part by episode and source).
    and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
-17. In flight (wide-44, 2026-12-03): W72 `storage-premium` (wide-22 E2, score 5; theory of
-   storage: crude stocks vs their five-year norm against WTI futures excess returns 1996-2023,
-   replication natural gas), card `research/cards/wide-44.md`. Do not start it again.
+17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
+   storage, a new mechanism) fails: WTI futures excess return (EIA contract 2 into contract 1)
+   over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
+   1996-2023, t -0.28 (predicted < 0), ranks 25/41 shifted and 13/41 phase (gating, acf1 0.96);
+   R72 (natural gas) not run; counts 128/29/69, bar 0.10/128 = 0.00078. `lending-standards`
+   (wide-32 V2) set aside on the card: fails F1 as scored, premium reading is W39/W38's.
+   Open: (a) WIDER: GHR's cross-sectional inventory sort across storable commodities (needs
+   keyless futures for metals/grains and shorts; parked on data); (b) DEEPER (methods): the
+   size of the single-series rule on a dose with acf1 0.96 whose era lines both flag the easy
+   side (W72's shifted null leaned to the predicted sign, median -0.71). Data: EIA `/dnav/`
+   hist_xls (futures contracts 1-4, stocks) answer scripts; futures stop 2024-04.
