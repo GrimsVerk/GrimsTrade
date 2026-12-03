@@ -961,3 +961,25 @@ percentiles 9.8, 58.6, 3.4, 12.7, 59.4, 30.3. Each gate's dose-side rule on the 
 them, 4.6%), 3.4, 2.4, 3.9, 3.2, 4.2% for the others. So #284's size problem is not general:
 large for slow doses on the 21-market relative-return panel (W53, W56), present for W38's short
 war-time JST panel, small or absent otherwise. No verdict or count changes.
+
+## Post-1950 JST world gates: the rules keep size; a bond-minus-bill outcome and an aligned 1984 step do not (size-post1950-1, 2026-12-03)
+
+**Method note, no verdict changes, no count change, nothing adopted.** `size-post1950-1.md` (card
+`cards/size-post1950-1.md`) simulated synthetic AR(1) doses (phi 0.30-0.95, with or without an
+upward step from 1984; no real dose used, not even resampled) against the real outcome designs of
+W62, W65 and W71 and two auxiliary W71-shaped designs (equity minus bond, bond minus bill), with
+the gates' ordinary earlier-dose calendars and IAAFT; 2,000 nulls and 1,000 planted controls per
+cell. (1) Without a step every rule keeps size on the three gate designs (acf-rule status quo
+<= 4.3%, "both" <= 3.1%, one-sided t <= 5.7%). (2) annual-size-1's split holds after 1950 in
+degree (card label "partly"): on W71's rows a bond-minus-bill outcome gives abs t >= 2 in
+23.8-43.3% of nulls at phi >= 0.8 (equity minus bond 9.5-12.0%, equity over bills 6.6-10.8%); the
+earlier-dose rule alone is oversized there at phi 0.90-0.95 (7.8-9.9%), "both" and the acf rule
+keep size. (3) A 1984 dose step breaks the rules on the side the outcome's controlled era shift
+favours: W62's design SQ 7.8-9.0%, equity minus bond "both" 9.7-11.8%, bond minus bill t 56-69% /
+"both" 7.5-12.7%; W71's design unharmed. Post hoc: the NW t of a 1984 dummy in each gate's own
+regression (+1.87, +1.47, -0.58, -1.89, +3.08) names the favoured sign in all five designs; the
+raw outcome shift does not (O62 +0.00, O65 -0.22 SD). (4) Power at the failed gates' slopes is
+low on the one-year designs ("both" 13-20%, earlier-dose rule 16-23%); on W71's design 23-48% /
+33-54%. (5) W71's half-sample pattern (one half t >= 2, the other negative) appears in 14.7-20.3%
+of null draws with a full t in [1, 2), and as often under a planted effect: not a lead. Proposed
+only: an era-dummy t line in post-1950 dry runs. W62, W65, W71 stay FAIL.

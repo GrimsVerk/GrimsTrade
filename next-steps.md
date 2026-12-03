@@ -659,4 +659,9 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
    and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
-   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows):
+   DONE (size-post1950-1, #312, do not redo): rules keep size on W62/W65/W71's designs (SQ <=
+   4.3%); bond-minus-bill on W71's rows abs t >= 2 24-43% at phi >= 0.8 (split holds in degree,
+   label 'partly'); a 1984 dose step breaks the favoured side (W62 design SQ 8-9%, bond minus bill
+   'both' 8-13%); post hoc era-dummy t names the favoured sign; W71's half pattern is ordinary
+   (15-20% of nulls with full t 1-2). Follow-ups in `research/size-post1950-1.md`.
