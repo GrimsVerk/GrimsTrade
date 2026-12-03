@@ -424,7 +424,7 @@ and 14.1% past abs 2):
 - DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
 - DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
-- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
+- DONE (si-swap-2): WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n: no S excess in any (real outcome S 5.1 / 4.5 / 9.2%, 2,000 draws), all three 'unresolved'; W41n's design oversized by itself (iid x iid 7.8%, S x iid 11.0%).
 - DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
 - DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
@@ -442,14 +442,15 @@ and 14.1% past abs 2):
 - DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
 - WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
 - DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
-- WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
+- DONE (si-swap-2): WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n: SI = S in all three; SI > S in 1 of 6 panel designs (W63 only), not common; no max(S, SI) kill line proposed.
+- WIDER (si-swap-2): SI vs S on the real outcome for panel-dk-size-1's designs (W53-W57, W59) and the panel gates carded after #284 under the S-null kill condition (cached); card a max(S, SI) line only if SI > S in at least a third of them.
+- DEEPER (si-swap-2, low priority): W41n's small-T DK floor (iid x iid 7.8%, S x iid 11.0%, S 95% abs t 2.41) with fixed-b critical values (nw-fixedb-1's tool).
 - DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
 - WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
 - DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
 
 Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
-- si-swap-2 (lead 3, WIDER methods; in flight): the S / SI / iid x real / iid outcome swap for W39, W41, W41n and the 'SI > S common?' tally (card `research/cards/si-swap-2.md`); PR expected by 09:20 UTC.
 
 ## Lane queue (each from `main`)
 
@@ -660,7 +661,7 @@ PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
    the same outcome swap for W50, W63: DONE (outcome-swap-1, do not redo; descriptive): W50 'outcome-panel x
    common-timing driven, like W38' (real outcome S 11.0 / SI 7.4 / iid dose 7.2%, iid outcome S 7.0%), W63
    'outcome-panel driven, not common timing (weak)' (real outcome S 11.0 / SI 13.0 / iid dose 7.3%, iid
-   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; its DEEPER item DONE (w63-si-1, do not redo; descriptive): on W63 SI is stricter than S on the real outcome (5,000 draws: 12.4 vs 10.5%, 95% abs t 2.56 vs 2.36) but not on persistent synthetic outcomes (spectral S 12.0 / SI 10.6%, AR(1) 9.1 / 9.3%), so the SI premium is the real path's, no SI kill line proposed (`research/w63-si-1.md`); the small-T /
+   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; its DEEPER item DONE (w63-si-1, do not redo; descriptive): on W63 SI is stricter than S on the real outcome (5,000 draws: 12.4 vs 10.5%, 95% abs t 2.56 vs 2.36) but not on persistent synthetic outcomes (spectral S 12.0 / SI 10.6%, AR(1) 9.1 / 9.3%), so the SI premium is the real path's, no SI kill line proposed (`research/w63-si-1.md`); the same swap for W39, W41, W41n DONE (si-swap-2, do not redo; descriptive): no S excess in any (S x real outcome 5.1 / 4.5 / 9.2%), all 'unresolved', SI = S in all three, so SI > S in 1 of 6 panel designs, no max(S, SI) kill line (`research/si-swap-2.md`); the small-T /
    fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
    on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
    5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
