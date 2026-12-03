@@ -44,8 +44,14 @@ DECADES = (
     ("2020-2025", mi(2020, 1), mi(2025, 12)),
 )
 MIN_CELL = 24
-GROUPS = ("V", "L", "S")
-FIELDS = {"V": ("mu", "phi", "sigma", "s2"), "L": ("lam0", "lam1"), "S": ("d0", "d1")}
+# Q3 groups, in the risk-neutral parameterization (run 2; run 1's lambda parameterization made
+# hybrids with explosive Q dynamics): P = (mu, Phi, Sigma, s2), Q = (mu - lambda_0,
+# Phi - lambda_1), S = (delta_0, delta_1). Read: the two-group split VL (= P and Q together,
+# the same hybrid in either parameterization) against S; P / Q / S shown.
+GROUPS = ("P", "Q", "S")
+GROUPS2 = ("VL", "S")
+EXPAND = {"VL": ("P", "Q"), "P": ("P",), "Q": ("Q",), "S": ("S",)}
+TP_MAX = 5.0  # shown robustness: months with abs TP10 above this (pp) left out
 # R1-R3 bars (card)
 R1_DIFF_CORR, R1_DIFF_GAP = 0.80, 0.50
 R1_CLOSE_CORR, R1_CLOSE_GAP, R1_CLOSE_CH = 0.90, 0.25, 0.90
@@ -91,9 +97,25 @@ def fit_on_x(
 
 
 def hybrid(base: at.Acm, other: at.Acm, groups: Sequence[str]) -> at.Acm:
-    """`base` with the parameters of `groups` (V, L, S) taken from `other`."""
-    kw = {f: getattr(other, f) for g in groups for f in FIELDS[g]}
-    return replace(base, **kw)
+    """`base` with the parameters of `groups` taken from `other`: P (mu, Phi, Sigma, s2),
+    Q (risk-neutral mu - lambda_0, Phi - lambda_1), S (delta_0, delta_1), VL (= P and Q).
+    The prices of risk of the hybrid are its P minus its Q dynamics."""
+    gs = {e for g in groups for e in EXPAND[g]}
+    p = other if "P" in gs else base
+    q = other if "Q" in gs else base
+    sr = other if "S" in gs else base
+    mu_q, phi_q = q.mu - q.lam0, q.phi - q.lam1
+    return replace(
+        base,
+        mu=p.mu,
+        phi=p.phi,
+        sigma=p.sigma,
+        s2=p.s2,
+        lam0=p.mu - mu_q,
+        lam1=p.phi - phi_q,
+        d0=sr.d0,
+        d1=sr.d1,
+    )
 
 
 def shapley(value: Callable[[frozenset[str]], float], groups: Sequence[str] = GROUPS) -> dict:
@@ -120,9 +142,19 @@ def tp10_one(m: at.Acm, x: np.ndarray) -> float:
     return float(at.term_premium(m, x[None, :], 120)[0])
 
 
-def split_gap(fs: at.Acm, rtfb: at.Acm, x: np.ndarray) -> dict[str, float]:
-    """Shapley split of TP10(rtfb, x) - TP10(fs, x) over V, L, S at state x."""
-    return shapley(lambda s: tp10_one(hybrid(fs, rtfb, sorted(s)), x))
+def split_gap(
+    fs: at.Acm, rtfb: at.Acm, x: np.ndarray, groups: Sequence[str] = GROUPS
+) -> dict[str, float]:
+    """Shapley split of TP10(rtfb, x) - TP10(fs, x) over `groups` at state x."""
+    return shapley(lambda s: tp10_one(hybrid(fs, rtfb, sorted(s)), x), groups)
+
+
+def max_eig_q(m: at.Acm) -> float:
+    return at.max_eig(m.phi - m.lam1)
+
+
+def trim(s: Mapping[int, float], cap: float = TP_MAX) -> Series:
+    return {k: v for k, v in s.items() if abs(v) <= cap}
 
 
 # ------------------------------------------------------------------ pure: statistics
@@ -182,7 +214,8 @@ def r1_label(cells: Sequence[Mapping[str, float]], whole_corr12: float) -> str:
 
 
 def r2_label(sh: Mapping[str, float]) -> str:
-    if sh["V"] + sh["L"] >= R2_SHARE:
+    """Card R2 on the shares B, VL (= V + L), S."""
+    if sh["VL"] >= R2_SHARE:
         return "VAR / price-of-risk drift"
     if sh["S"] >= R2_SHARE:
         return "short-rate fit"
@@ -217,23 +250,27 @@ def country_fits(c: str) -> dict:  # pragma: no cover - needs the cache
     ident = float(np.max(np.abs(at.term_premium(full_fb, x, 120) - at.term_premium(fs, x, 120))))
     rt: Series = {}
     eig: Series = {}
+    eigq: Series = {}
     roll: Series = {}
+    roll_eigq: Series = {}
     fb: Series = {}
-    comp: dict[str, Series] = {k: {} for k in ("B", *GROUPS)}
+    comp: dict[str, Series] = {k: {} for k in ("B", *GROUPS, *GROUPS2)}
     first = min(STARTS) - 1
     if not DRY:
         for i in range(first, len(run)):
             m = run[i]
             mod, o, _ = at.run_acm(run[: i + 1], yd, short)
-            rt[m], eig[m] = o["tp10"][m], at.max_eig(mod.phi)
+            rt[m], eig[m], eigq[m] = o["tp10"][m], at.max_eig(mod.phi), max_eig_q(mod)
             if i >= ROLL - 1:
-                roll[m] = at.run_acm(run[i - ROLL + 1 : i + 1], yd, short)[1]["tp10"][m]
+                rmod, ro, _ = at.run_acm(run[i - ROLL + 1 : i + 1], yd, short)
+                roll[m], roll_eigq[m] = ro["tp10"][m], max_eig_q(rmod)
             if i >= MAIN - 1:
                 f = fit_on_x(x[: i + 1], rx[:i], r[: i + 1], fs.mean, fs.w)
                 fb[m] = tp10_one(f, x[i])
                 comp["B"][m] = rt[m] - fb[m]
-                for g, v in split_gap(fs, f, x[i]).items():
-                    comp[g][m] = v
+                for gs in (GROUPS, GROUPS2):
+                    for g, v in split_gap(fs, f, x[i], gs).items():
+                        comp[g][m] = v
     return {
         "run": run,
         "fs": fs,
@@ -241,7 +278,9 @@ def country_fits(c: str) -> dict:  # pragma: no cover - needs the cache
         "ident": ident,
         "rt": rt,
         "eig": eig,
+        "eigq": eigq,
         "roll": roll,
+        "roll_eigq": roll_eigq,
         "fb": fb,
         "comp": comp,
     }
@@ -353,6 +392,24 @@ def main() -> None:  # pragma: no cover - needs the cache
         else "not a different series in any country"
     )
     say(f"Panel: **{panel}**.")
+    say()
+    say(
+        f"Shown (not read): RT_120 and FS with months where abs RT_120 > {TP_MAX:.0f} pp left out "
+        "(explosive real-time fits)."
+    )
+    say()
+    say("| Country | months left out | cell | months | mean gap | corr levels | corr 12m |")
+    say("|---|---:|---|---:|---:|---:|---:|")
+    for c in at.PANEL:
+        a = rt_n(c, MAIN)
+        ta = trim(a)
+        out_n = len(a) - len(ta)
+        for lab, lo, hi in (("whole", lo_all, hi_all), *DECADES):
+            s = compare(ta, fits[c]["fs_tp"], lo, hi)
+            say(
+                f"| {c} | {out_n} | {lab} | {s['n']:.0f} | {f2(s['mean'])} | {f3(s['corr'])} | "
+                f"{f3(s['corr12'])} |"
+            )
 
     # ---- Q2: start window and rolling
     say()
@@ -360,9 +417,10 @@ def main() -> None:  # pragma: no cover - needs the cache
     say()
     say(
         "| Country | series | months | first | mean gap | mean abs gap | corr levels | "
-        "corr 12m | fits with max abs eig >= 1 | max eig | months abs TP > 5 pp |"
+        "corr 12m | fits max abs eig Phi >= 1 | max eig Phi | fits max abs eig Phi^Q >= 1 | "
+        "months abs TP > 5 pp | trimmed: mean gap / corr / corr 12m |"
     )
-    say("|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
+    say("|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     r3: dict[str, str] = {}
     for c in at.PANEL:
         st = {}
@@ -371,31 +429,38 @@ def main() -> None:  # pragma: no cover - needs the cache
             s = compare(a, fits[c]["fs_tp"], lo_all, hi_all)
             st[n] = s
             eg = np.array([fits[c]["eig"][m] for m in a])
+            eq = np.array([fits[c]["eigq"][m] for m in a])
             tv = np.array(list(a.values()))
+            ts = compare(trim(a), fits[c]["fs_tp"], lo_all, hi_all)
             say(
                 f"| {c} | RT_{n} | {s['n']:.0f} | {ym(min(a))} | {f2(s['mean'])} | "
                 f"{f2(s['mae'], False)} | {f3(s['corr'])} | {f3(s['corr12'])} | "
-                f"{np.mean(eg >= 1):.1%} | {eg.max():.4f} | {np.mean(np.abs(tv) > 5):.1%} |"
+                f"{np.mean(eg >= 1):.1%} | {eg.max():.4f} | {np.mean(eq >= 1):.1%} | "
+                f"{np.mean(np.abs(tv) > TP_MAX):.1%} | "
+                f"{f2(ts['mean'])} / {f3(ts['corr'])} / {f3(ts['corr12'])} |"
             )
         a = fits[c]["roll"]
         s = compare(a, fits[c]["fs_tp"], lo_all, hi_all)
         tv = np.array(list(a.values()))
+        eq = np.array(list(fits[c]["roll_eigq"].values()))
+        ts = compare(trim(a), fits[c]["fs_tp"], lo_all, hi_all)
         say(
             f"| {c} | ROLL{ROLL} (shown) | {s['n']:.0f} | {ym(min(a))} | {f2(s['mean'])} | "
             f"{f2(s['mae'], False)} | {f3(s['corr'])} | {f3(s['corr12'])} | - | - | "
-            f"{np.mean(np.abs(tv) > 5):.1%} |"
+            f"{np.mean(eq >= 1):.1%} | {np.mean(np.abs(tv) > TP_MAX):.1%} | "
+            f"{f2(ts['mean'])} / {f3(ts['corr'])} / {f3(ts['corr12'])} |"
         )
         r3[c] = r3_label(st[MAIN], [st[n] for n in STARTS if n != MAIN])
     say()
     say("R3 (card): " + "; ".join(f"{c} **{v}**" for c, v in r3.items()) + ".")
     say()
-    say("ROLL120 by decade (shown):")
+    say(f"ROLL120 by decade (shown; months with abs ROLL120 > {TP_MAX:.0f} pp left out):")
     say()
     say("| Country | cell | months | mean gap | corr levels | corr 12m |")
     say("|---|---|---:|---:|---:|---:|")
     for c in at.PANEL:
         for lab, lo, hi in DECADES:
-            s = compare(fits[c]["roll"], fits[c]["fs_tp"], lo, hi)
+            s = compare(trim(fits[c]["roll"]), fits[c]["fs_tp"], lo, hi)
             if s["n"]:
                 say(
                     f"| {c} | {lab} | {s['n']:.0f} | {f2(s['mean'])} | {f3(s['corr'])} | "
@@ -404,42 +469,50 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     # ---- Q3: split
     say()
-    say("## Q3: where the gap comes from (RT_120 - FS = B + V + L + S)")
+    say("## Q3: where the gap comes from (RT_120 - FS = B + VL + S)")
     say()
     say(
-        "B: re-estimated PC basis (RT_120 - fixed-basis RT); V: P-VAR (mu, Phi, Sigma) and s2; "
-        "L: prices of risk; S: short-rate loadings (three-group Shapley at the FS state). "
-        "Means in pp (sum to the mean gap); shares of the gap's mean square E[c g] / E[g^2] "
-        "(sum to 1)."
+        "B: re-estimated PC basis (RT_120 - fixed-basis RT). VL: the VAR (mu, Phi, Sigma, s2) "
+        "and the prices of risk together; S: the short-rate loadings (two-group Shapley of "
+        "fixed-basis RT - FS at the FS state). Shown: VL split into P (P dynamics mu, Phi, "
+        "Sigma, s2) and Q (risk-neutral dynamics mu - lambda_0, Phi - lambda_1), three-group "
+        "Shapley P / Q / S (run 2; run 1's lambda parameterization exploded). Means in pp (sum "
+        "to the mean gap); shares of the gap's mean square E[c g] / E[g^2] (sum to 1)."
     )
-    say()
-    say(
-        "| Country | cell | months | mean gap | B | V | L | S | share B | share V | share L | "
-        "share S | max abs residual |"
-    )
-    say("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     r2: dict[str, str] = {}
-    for c in at.PANEL:
-        d = fits[c]
-        ms_all = sorted(d["fb"])
-        for lab, lo, hi in (("whole", lo_all, hi_all), *DECADES):
-            ms = [m for m in ms_all if lo <= m <= hi]
-            if not ms:
-                continue
-            g = np.array([d["rt"][m] - d["fs_tp"][m] for m in ms])
-            cp = {k: np.array([d["comp"][k][m] for m in ms]) for k in ("B", *GROUPS)}
-            resid = float(np.max(np.abs(g - sum(cp.values()))))
-            sh = shares(g, cp)
-            if lab == "whole":
-                r2[c] = r2_label(sh)
-            br = lab != "whole" and len(ms) < MIN_CELL
-            say(
-                f"| {c} | {f'({lab})' if br else lab} | {len(ms)} | {g.mean():+.2f} | "
-                + " | ".join(f"{cp[k].mean():+.2f}" for k in ("B", *GROUPS))
-                + " | "
-                + " | ".join(f"{sh[k]:+.2f}" for k in ("B", *GROUPS))
-                + f" | {resid:.1e} |"
-            )
+    for title, keys in (("Read (card R2)", ("B", *GROUPS2)), ("Shown", ("B", *GROUPS))):
+        say()
+        say(f"{title}:")
+        say()
+        say(
+            "| Country | cell | months | mean gap | "
+            + " | ".join(keys)
+            + " | "
+            + " | ".join(f"share {k}" for k in keys)
+            + " | max abs residual |"
+        )
+        say("|---|---|---:|---:|" + "---:|" * (2 * len(keys) + 1))
+        for c in at.PANEL:
+            d = fits[c]
+            ms_all = sorted(d["fb"])
+            for lab, lo, hi in (("whole", lo_all, hi_all), *DECADES):
+                ms = [m for m in ms_all if lo <= m <= hi]
+                if not ms:
+                    continue
+                g = np.array([d["rt"][m] - d["fs_tp"][m] for m in ms])
+                cp = {k: np.array([d["comp"][k][m] for m in ms]) for k in keys}
+                resid = float(np.max(np.abs(g - sum(cp.values()))))
+                sh = shares(g, cp)
+                if lab == "whole" and "VL" in keys:
+                    r2[c] = r2_label(sh)
+                br = lab != "whole" and len(ms) < MIN_CELL
+                say(
+                    f"| {c} | {f'({lab})' if br else lab} | {len(ms)} | {g.mean():+.2f} | "
+                    + " | ".join(f"{cp[k].mean():+.2f}" for k in keys)
+                    + " | "
+                    + " | ".join(f"{sh[k]:+.2f}" for k in keys)
+                    + f" | {resid:.1e} |"
+                )
     say()
     say("R2 (card, whole span): " + "; ".join(f"{c} **{v}**" for c, v in r2.items()) + ".")
 
