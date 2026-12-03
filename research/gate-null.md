@@ -1155,3 +1155,20 @@ is wide (SD 1.78, 40% past |2|) on this four-country, 12-month overlapping outco
 gates (on `main` after W75, #314: main's 73 plus W76), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.** Record
 `wide-47.md`.
+
+## A common world dose: W73's full rule keeps its size on its own design; the DK t alone is oversized for B-spectrum doses, the shifted family alone for every slow common dose (common-dose-size-1, 2026-12-03)
+
+`common-dose-size-1.md` (card `cards/common-dose-size-1.md`, next-steps 16(m1), PR #317) re-ran
+W73's whole rule (t >= 2, rank <= 2/41 of the earlier-dose calendars k = 13..52, rank <= 2/41 of
+40 IAAFT surrogates, t above the S null's 95% abs t, the S null nested per draw with 1,000 draws)
+on W73's own 9,691 rows with null doses in place of B: S surrogates of B, IAAFT of B, AR(1) with
+B's lag-1 (0.960) or lag-12 (0.915) persistence, 1,000 draws each. **Full rule false passes on the
+predicted side 1.6% / 2.1% / 2.0% / 1.9%** (leak-free 1.3-2.0%; mirrored side 1.4-2.3%): sized.
+t >= 2 alone 9.8% / 11.8% for S/I doses but 5.2% / 4.3% for AR doses; shifted rank <= 2 alone
+17-25% in every cell (the calendars are a smooth wave in k), t + shifted 8.1% / 9.3% on S/I;
+IAAFT rank alone 4.2-6.0%; the S kill alone 2.2-2.9%. The S 95% abs t is 3.04-3.06 (median) for
+B-spectrum doses and 2.13-2.31 for AR doses, so it must be re-estimated per dose (the #284
+convention). W73's shifted lean +1.46 is ordinary under S/I nulls (9-11% of draws lean further)
+and unusual under AR nulls (2-4%). Surrogates of B stay partly aligned with B (r0 SD 0.24, no
+near-copies); the AR cells give the same reading. Descriptive: no verdict or count change,
+nothing adopted.

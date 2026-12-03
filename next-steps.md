@@ -716,9 +716,11 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    ALFRED real-time vintages from 2013-06, against the 21 French markets' USD excess, 1984-2024)
    passed kill-only (DK t +3.42, ranks 1/41 and 1/41, above the #284 S 95% abs t 2.93) and was
    killed by its replication R73 (1971-1983, US outcome, t +0.97, rank 11); counted under W38.
-   Open: (m1) DEEPER: the size of W73's full rule (both families plus the S kill) for a common,
-   non-demeaned world dose against a world outcome, with S draws of B as the null dose, card
-   first; (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
+   (m1) DONE (common-dose-size-1, #317, do not redo): W73's full rule keeps its size on its own
+   design (nested S, false passes 1.6/2.1/2.0/1.9% for S/I/A1/A12, leak-free 1.3-2.0%); DK t
+   alone oversized for B-spectrum doses (9.8/11.8%), shifted rank alone 17-25% in every cell;
+   W73's lean +1.46 ordinary under S/I, unusual under AR. Follow-ups in
+   `research/common-dose-size-1.md`. Open: (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
    with a fixed read date (not a gate).
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
