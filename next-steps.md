@@ -233,6 +233,9 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 7. Not adopted, open: era-fix-1's (#307) 1914 dose-year dummy in every fit (true, forward
    calendars, IAAFT surrogates) for pre-1939 JST world gates whose dry run shows the easy-side
    1914 FLAG, gating with "both" (proposed by the card's reading rule; trigger untested, 16(l1a)).
+   era-break-1 adds (post-1950, proposed only): a 1980 dose step is dangerous on two of five
+   designs and the 1980 dummy fixes it, but a dummy at the wrong year is worse than none, so any
+   adopted form should take the dummy year from the dose's own dry-run step, never a date list.
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
@@ -335,8 +338,12 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
-- WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
-- WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
+- DONE (era-break-1, not yet folded by a summary): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM: 1973 no danger (max 'both' 5.7%); 1980 dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 21-30%), a 1980 dummy fixes it (<= 3.8 / 5.8%) with a material cost in 2 of 36 no-step cells (W71 design 2x, high phi); a wrong-year dummy is worse than none; era-dummy screen 8 of 10. Proposed only (decision 7 stays open; record `research/era-break-1.md`).
+- DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
+- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
+- WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
+- DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
+- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
@@ -351,11 +358,13 @@ queue give the item):
 - WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71); check annual-size-1 first.
 - DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
-- DEEPER (wide-47): a fresh carded par-country carry gate (JP, SE, DE, NO) with the S-null condition (queue 16(h2a)).
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
+- DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
-- DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
-- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power sits on the real outcome's sharp long-cycle peaks (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
+- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
+- DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
+- WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
+- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power is weighted toward the real outcome's sharp long-cycle peaks, mainly the 122-month bin (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
 - DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
 - DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
 - WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
@@ -570,7 +579,10 @@ summary-18 itself.
    2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 8.9%; without
    1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
    and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
-   follow-ups in `research/w38-anatomy-2.md` (the same outcome swap for W50, W63); the small-T /
+   the same outcome swap for W50, W63: DONE (outcome-swap-1, do not redo; descriptive): W50 'outcome-panel x
+   common-timing driven, like W38' (real outcome S 11.0 / SI 7.4 / iid dose 7.2%, iid outcome S 7.0%), W63
+   'outcome-panel driven, not common timing (weak)' (real outcome S 11.0 / SI 13.0 / iid dose 7.3%, iid
+   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; the small-T /
    fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
    on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
    5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
@@ -731,7 +743,14 @@ summary-18 itself.
    GB US only, ts-carry's mechanism): t +2.67, ranks 1/41 shifted and 1/41 IAAFT, but S-null
    percentile 96.1 with 95% abs t 2.99: FAIL on #284's condition alone; no controls t +1.00,
    2008-2024 +0.76; R76 (par JP SE DE NO) not run; follow-ups in `research/wide-47.md` ((h2a)
-   DEEPER: a fresh carded par-country carry gate; (h2b) method: DK size with four countries);
+   DEEPER: a fresh carded par-country carry gate, DONE (par-carry-1, do not redo: R76 on JP SE DE
+   NO, par pricing, W76's full gate: t +1.25, ranks 12/41 and 9/41, S 95% abs t 2.69: FAIL, not
+   confirmed; curve carry closed on the keyless zero and par panels; record `research/par-carry-1.md`);
+   (h2b) method: DK size with four countries, now with two four-country S nulls 18.7% and 14.1%
+   past abs 2; (h2c) DEEPER, post hoc and low prior: curve value (relative 5y-10y slope; W76 cell 6
+   t +2.89, R76 cell 6 t +4.48, both shown) as its own carded gate with the S null, one panel the
+   gate and the other its replication fixed in advance, with a control separating slope from the
+   trade's own mean reversion);
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
    3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
@@ -786,11 +805,17 @@ summary-18 itself.
    design (nested S, false passes 1.6/2.1/2.0/1.9% for S/I/A1/A12, leak-free 1.3-2.0%); DK t
    alone oversized for B-spectrum doses (9.8/11.8%), shifted rank alone 17-25% in every cell;
    W73's lean +1.46 ordinary under S/I, unusual under AR. Follow-ups in
-   `research/common-dose-size-1.md`. (m3) DONE (dk-bspec-1, do not redo; descriptive): the DK t's
-   oversize for B-spectrum doses is not low-frequency power, long memory or a near-unit root;
-   post hoc it is B's power on the outcome's sharp long-cycle peaks (R 1.80); the S kill handles
-   it. `research/dk-bspec-1.md`. Open: (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
+   `research/common-dose-size-1.md`. Open: (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
    with a fixed read date (not a gate).
+   (m3) DONE (w73-power-1, do not redo): power of W73's rule variants with planted lag-0 links
+   (tau x W73's real SE) on #317's S / IAAFT doses: at tau 3 the full rule passes 28.9 / 31.6%
+   (weak); S kill costs 7.5 / 6.2 points (moderate), the shifted family 0.5 (cheap), the IAAFT
+   rank 18 over the oversized t alone (about 2 on top of the S kill); on the real B the full rule passes from tau 3.00.
+   Follow-ups in `research/w73-power-1.md`.
+   (m4) DONE (dk-bspec-1, do not redo; descriptive): the DK t's oversize for B-spectrum doses is
+   not low-frequency power, long memory or a near-unit root; post hoc, B's power is weighted
+   toward the outcome's sharp long-cycle peaks (mainly the 122-month bin; R 1.80); the S kill
+   handles it. `research/dk-bspec-1.md`.
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months

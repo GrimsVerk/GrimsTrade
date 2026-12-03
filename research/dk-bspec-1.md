@@ -1,4 +1,4 @@
-# dk-bspec-1: the DK t is oversized for B-spectrum doses because B's power sits on the real outcome's sharp spectral peaks, not because of low-frequency power, long memory or a near-unit root
+# dk-bspec-1: the DK t is oversized for B-spectrum doses because B's power is weighted toward the real outcome's sharp spectral peaks, not because of low-frequency power, long memory or a near-unit root
 
 Methods lane `dk-bspec-1`, 2026-12-03 (UTC; DEEPER, simulation, descriptive). Branch
 `dk-bspec-1` (from `main` b4d614f). Follow-up of common-dose-size-1 (#317). Research only: no
@@ -14,7 +14,8 @@ Card [`cards/dk-bspec-1.md`](cards/dk-bspec-1.md) pushed before any number (532c
 
 common-dose-size-1 found, on W73's rows, that the DK t of a null dose with B's own spectrum is
 past |2| about 19-21% of the time, but only about 9.6% for an AR(1) with B's lag-1 acf. Which
-feature of B's dose carries that gap?
+feature of B's dose carries that gap? (This lane's 10,000-draw rates, A1 8.0% and S 21.3%, differ
+from #317's 9.6% and 18.8% by about 1.6-1.9 SE of #317's 1,000-draw rates: MC noise.)
 
 ## Method
 
@@ -68,11 +69,13 @@ Leak-free (|r0| <= 0.10): S 19.32% (3,225 draws), G 21.35% (3,059). S minus G -1
 5. **Marginal / rank remap: matters a little** (S minus G -1.29, 2.2 SE): S is slightly less
    oversized than G. Not the carrier.
 6. **iid control:** all four iid-outcome cells are 6.9-7.7%, above the 6.5% line and not all
-   within 2 SE (S vs A1 0.84 points, SE 0.37). So the card's "interaction" label does not fire as
+   within 2 SE (S vs A1 0.84 points, SE 0.37; the largest of the six pairwise gaps is 2.3 SE,
+   unremarkable over six pairs). So the card's "interaction" label does not fire as
    written: there is a dose-independent **DK floor of about 7%** on this design (482 months,
    18 lags, iid outcome: the small-sample bias dk-smallt-1 found on JST designs), the same for
    every dose. The B-spectrum excess above that floor (+14-15 points) appears only with the real
-   outcome: it is a dose x outcome interaction. A1 on the real outcome (8.0%) is near the floor.
+   outcome: the record's reading (not the card's label, which did not fire) is a dose x outcome
+   interaction. A1 on the real outcome (8.0%) is near the floor.
 
 So the card's question "which feature of the dose" gets a negative answer for every feature it
 named: none of AR(2) shape, a smooth two-year spectrum, low-frequency power, long memory or a
@@ -84,7 +87,7 @@ rank-remapped) do.
 The post hoc step asks what G, GL, GH share that A24 lacks. Under random dose phases the
 variance of the score sum_t d_t U_t (U_t the monthly sum of residualised outcomes) is
 sum_j P_j I_U(j) over Fourier bins, while DK with 18 Bartlett lags sees the outcome's
-periodogram smoothed over about +-27 bins, Ibar_U. The ratio R = sum P_j I_U(j) /
+periodogram smoothed over about +-26 bins, Ibar_U. The ratio R = sum P_j I_U(j) /
 sum P_j Ibar_U(j) is how much DK under-states the variance for a dose spectrum P.
 
 | Cell | abs t >= 2 | SD of t | median R [5%, 95%] |
@@ -103,16 +106,18 @@ sum P_j Ibar_U(j) is how much DK under-states the variance for a dose spectrum P
 (22% of B's power; 3.24), 69 m (19%; 0.88), 44 m (10%; 1.42), 243 m (7%; 0.20), 97 m (6%; 2.47),
 40 m (6%; 6.38).
 
-- R orders every cell's t SD (and false-pass rate) the same way: B-spectrum doses about 1.8,
-  A24 1.27, AR(1)/AR(2)/FD about 0.9-1.0, U 0.60. sqrt(R) understates the SD by about 0.2-0.3
+- R orders the groups (B-spectrum about 1.8 > A24 1.27 > AR(1)/AR(2)/FD about 0.9-1.0 > U 0.60),
+  and so their t SD (and false-pass rate); within the B-spectrum cells the differences are within
+  noise (e.g. GH R 1.97, SD 1.66 vs G R 1.80, SD 1.67). sqrt(R) understates the SD by 0.13-0.33
   throughout (the 7% floor and the partialling on controls/dummies are left out of R).
 - **Fixed vs random amplitudes is not it:** GR (B's spectrum in expectation, amplitudes random as
   for any Gaussian process) is as oversized as G (21.6%); GO (fixed amplitudes taken from other
   smooth AR(24) paths) is at A24's level (12.1%).
-- **Reading (post hoc):** the oversize comes from *where* B's power sits: B puts most of its power
-  on the few bins (cycles of about 10, 8 and 3-4 years) where the real outcome's periodogram is
-  2.5-6 times its 18-lag-smoothed level, i.e. the outcome's own sharp long-cycle peaks, which
-  DK's window cannot resolve. A near-unit root does the opposite (power on the 160-240-month
+- **Reading (post hoc):** the oversize comes from *where* B's power sits. B's power-weighted
+  average of I_U/Ibar_U is 1.8. It is driven by the 122-month bin (22% of B's power at 3.2x) and
+  the 40- and 97-month bins (6% each at 6.4x and 2.5x): the outcome's own sharp long-cycle peaks,
+  which DK's window cannot resolve. Part of B's power (69 m, 19%) sits near or below the smoothed
+  level. A near-unit root does the opposite (power on the 160-240-month
   bins, where the outcome is below its smoothed level: R 0.60, size below nominal). This is a
   property of the pair (B, this outcome), not of B's persistence; it is also what W73's real t
   +3.42 would produce if B and the outcome share cycles, by chance or not. The S null, which
