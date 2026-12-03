@@ -75,7 +75,7 @@ undersized rule at its raw lines: SO costs equal the raw costs except where t al
    the rank rules are already under 5% without the S kill and SA removes the S line; the
    informative comparison is t + S vs t alone at equal size: 2.0 / 0.2 points (cheap). The S
    kill's raw 6-9 points (and 25 against t alone) are size correction on these nulls: a sized
-   S line (S 95% minus 0.4-0.5) loses almost nothing against t alone's sized 2.5-2.8.
+   S line (S 95% minus 0.38-0.53) loses almost nothing against t alone's sized 2.5-2.8.
 3. **Shifted family: cheap** (1.7 / 2.0; raw 0.5). At SA it is compared without the S line and
    t floor, which is why it costs a little more than raw.
 4. **Full rule at equal size: weak** (36.7 / 38.0% < 50%), and it cannot be made 5%-sized by its
@@ -109,8 +109,8 @@ best and within 2 SE of the full rule (best: right; within 2 SE in PI, 2.2 SE in
   in-sample SA costs at every tau) cover that. A real gate does not know its null's 5% t line;
   the SA numbers are an oracle comparison of power at equal size, not a usable rule.
 - PS and PI disagree on the IAAFT cost by 6.5 points (SE about 3.7 for the difference): the
-  shared-phase null makes the IAAFT rank cost more than the IAAFT null itself does, as expected
-  since under PI the IAAFT rank is the exact null.
+  shared-phase null makes the IAAFT rank cost more than the IAAFT null does, consistent with
+  (not shown to be caused by) the IAAFT placebos matching PI's own null construction.
 
 ## Do not redo
 
