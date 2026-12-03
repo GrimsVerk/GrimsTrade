@@ -368,6 +368,10 @@ queue give the item):
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
 
+- In flight: `nw-fixedb-1` (WIDER, methods, lead 3): fixed-b / wild / block-wild bootstrap for the
+  single-series annual NW t on W62, W65, W68, W69, W71's designs (extends annual-size-1 and
+  size-post1950-1); card `research/cards/nw-fixedb-1.md`.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
