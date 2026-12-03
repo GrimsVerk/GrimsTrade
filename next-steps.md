@@ -398,7 +398,7 @@ Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new ga
 owner decides) and item 11 (W77 counted under W38's mechanism).
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (morning, #319-#326, #328)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
+2026-12-03 (morning, #319-#326, #328)", and regenerates BAR: 5,424 tries (28 new, one summary-19's note row), N 1,178,
 N_eff 534, z 4.72. Counts after: 127 mechanisms,
 29 tested by a strategy, none passed; 76 gates (R76 and W77 added), five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
