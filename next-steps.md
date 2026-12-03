@@ -643,7 +643,9 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
    ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
    literal level form t -1.77; real-time parameters t -2.53; follow-ups in
-   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
+   `research/affine-tp-1.md`; (h1a) IN PROGRESS (tp-realtime-1, DEEPER methods, descriptive):
+   full-span against real-time (expanding) ACM TP10 per country, by decade, start window, and a
+   split of the gap (basis / VAR / prices of risk / short rate); (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
