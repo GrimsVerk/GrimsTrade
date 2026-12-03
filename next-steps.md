@@ -630,7 +630,12 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
    mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
    term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
-   against the model TP level, Wright's actual claim, card first; DONE (affine-tp-1, #309, do not redo): ACM model per country on the four zero curves (honesty checks hold; US TP10 vs published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54, ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's literal level form t -1.77; real-time parameters t -2.53; follow-ups in `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
+   against the model TP level, Wright's actual claim, card first; DONE (affine-tp-1, #309, do not
+   redo): ACM model per country on the four zero curves (honesty checks hold; US TP10 vs
+   published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
+   ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
+   literal level form t -1.77; real-time parameters t -2.53; follow-ups in
+   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into

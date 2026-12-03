@@ -27,7 +27,9 @@ US (Fed GSW Svensson parameters), CH (SNB Svensson parameters), GB (BoE GLC spot
 zero curve). **Zero curves only; no par yields.** New download, for check H2 only: the New York
 Fed's published ACM term premium (`ACMTermPremium.xls`, robots.txt allows `/medialibrary`),
 cached at `<cache root>/affine-tp-1/2026-12-03/` (**10.2 MB**, the lane's only download; SHA-256
-prefix in the cache's `SOURCES.txt`). Dose: W66's (BIS CPI via `inflmemxc1.load()`), demeaned
+prefix in the cache's `SOURCES.txt`). Terms of use (New York Fed website, read at review): the
+data may be used for personal or business purposes with attribution when distributed; the repo
+publishes only a correlation and a mean difference against it, no values. Dose: W66's (BIS CPI via `inflmemxc1.load()`), demeaned
 across the four countries.
 
 ## Model (the card's, frozen)
@@ -68,7 +70,9 @@ month in most months).
 Outcome: TP10 own-detrended (minus its mean of the previous 60 months, the dose's construction),
 relative to the other panel countries, read at month m+2; dose D(m); country dummies, no other
 control; DK t by month, 18 lags; 1,636 rows 1991-01 .. 2025-07 (CA, GB, US 415 each, CH 391 from
-1992-11). Pooled acf of D 0.980: IAAFT gates.
+1992-11). Pooled acf of D 0.980: IAAFT gates (`inflmemxc1.pooled_acf` uses every dose month in
+the row span 1991-01 .. 2025-07, so CH's dose months before its first row, 1992-11, enter too;
+negligible).
 
 **W74: b +0.352 pp of 10-year term premium per unit of D (+0.030 pp per SD of 0.086), DK t +0.54;
 rank of t 21 of 41 clean shifted calendars (k = 61..139) and 18 of 41 IAAFT surrogates (gating);
@@ -107,10 +111,11 @@ with relative inflation uncertainty: the gate's t is +0.54 at the 64th percentil
 95% |t| is 3.20. Wright's literal level-on-level form (cell 1) leans the other way (t -1.77,
 percentile 22 of a null with 95% |t| 4.05). The cells disagree in sign (cell 2 +2.26, cell 7
 -2.53, Fama-MacBeth -1.34) with |t| inside the S null's 95% band (3.20 for D; cells 2 and 7 have
-no own S null), which is what a slow level outcome against a slow dose produces by chance. The
-model is not the problem (H1-H4 hold; the US TP tracks the published ACM at 0.97). **Wright's
-claim, in levels, model-based, is not seen on this panel.** The four countries are all inflation
-targeters for most of the sample, and four is a small cross-section: power is low (card: Power 0).
+no own S null), which is what a slow level outcome against a slow dose produces by chance.
+**Wright's claim, in levels, model-based, is not seen on this panel.** The fit is not the problem
+(H1-H4 hold; the US TP tracks the published ACM at 0.97), but the TP level depends on the
+estimation window (cell 7). The four countries are all inflation targeters for most of the
+sample, and four is a small cross-section: power is low (card: Power 0).
 
 ## Guess against result
 
