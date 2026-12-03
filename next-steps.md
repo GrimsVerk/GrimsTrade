@@ -398,7 +398,7 @@ Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new ga
 owner decides) and item 11 (W77 counted under W38's mechanism).
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (morning, #319-#326)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
+2026-12-03 (morning, #319-#326, #328)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
 N_eff 534, z 4.72. Counts after: 127 mechanisms,
 29 tested by a strategy, none passed; 76 gates (R76 and W77 added), five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
@@ -410,6 +410,7 @@ W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W
 - #324 wide-48: W77 `employment-turnover` (BLS supersector employment turnover, Lilien's reallocation risk) fails (t +1.42, ranks 8/41 and 7/41); with the cycle control t -0.77; W38's mechanism (lead's call, reversible: decision 11), 76 gates.
 - #325 nw-fixedb-1: on the single-series annual NW gate designs fixed-b takes about 1 point off the one-year small-T floor (W62 8.5 -> 7.35%, W65 8.2 -> 7.0%), not W71's overlap (10.9 -> 9.3%) or W69's slow outcome (50 -> 47%); in the full rules it moves size <= 0.75 points; nothing proposed (bears on decision 8).
 - #326 zc-widen-1 (data only): JP zeros bootstrapped (1974-; 10y 1986-07-), US TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (levels only); zero-priced panel now five countries; ECB AAA and Norges Bank not fetched (robots.txt; decision 10).
+- #328 w63-si-1: on W63's design SI is stricter than S on the real outcome (fresh draws 12.2 vs 10.4%, 95% abs t 2.56 vs 2.36), but the SI premium belongs to the real path (synthetic persistent outcome SI 10.6 < S 12.0%); no SI kill line proposed.
 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
@@ -417,7 +418,7 @@ and 14.1% past abs 2):
 - DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
 - DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
-- DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
+- DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
 - DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
@@ -435,8 +436,10 @@ and 14.1% past abs 2):
 - DEEPER (zc-widen-1): GSW 10y before 1971-08 is a parameter extrapolation in `zccurve1.curve('US')` (Fed publishes SVENY10 from 1971-08); check before pre-1971 US use.
 - DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
 - WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
+- DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
+- WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
 
-Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #328 w63-si-1 (in review), tp-rt-gate-1 (running), and summary-19 itself.
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): tp-rt-gate-1 (running), and summary-19 itself.
 
 ## Lane queue (each from `main`)
 
@@ -647,7 +650,7 @@ Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #328 
    the same outcome swap for W50, W63: DONE (outcome-swap-1, do not redo; descriptive): W50 'outcome-panel x
    common-timing driven, like W38' (real outcome S 11.0 / SI 7.4 / iid dose 7.2%, iid outcome S 7.0%), W63
    'outcome-panel driven, not common timing (weak)' (real outcome S 11.0 / SI 13.0 / iid dose 7.3%, iid
-   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; the small-T /
+   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; its DEEPER item DONE (w63-si-1, do not redo; descriptive): on W63 SI is stricter than S on the real outcome (5,000 draws: 12.4 vs 10.5%, 95% abs t 2.56 vs 2.36) but not on persistent synthetic outcomes (spectral S 12.0 / SI 10.6%, AR(1) 9.1 / 9.3%), so the SI premium is the real path's, no SI kill line proposed (`research/w63-si-1.md`); the small-T /
    fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
    on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
    5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a

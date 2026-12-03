@@ -307,11 +307,11 @@ and run this repo; open pull requests are listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-03 (morning, #319-#326)
+## Verdicts of 2026-12-03 (morning, #319-#326, #328)
 
-Eight merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
+Nine merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
 more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's call),
-five methods lanes (all descriptive, no verdict or count change, nothing adopted) and one data
+six methods lanes (all descriptive, no verdict or count change, nothing adopted) and one data
 lane. Counts after W77, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a
 strategy, none passed; 76 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
 its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
@@ -400,6 +400,17 @@ its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
   and power by <= 1.9 points: the placebo ranks bind. Bearing on Open decision 8 (fixed-b for
   panels): no reason to adopt it as a gate change here; at most a displayed cut on short samples.
   W70 (a DK panel gate) out of scope. No verdict could change.
+- w63-si-1 (#328, methods, descriptive): **card's labels: Q1 "SI stricter"; Q2 "unresolved"; Q3
+  "SI premium tied to the real path; no design rule": no SI kill line proposed.** On W63's design
+  with 5,000 draws (the first 1,000 reproduce #305 and #321 exactly): on the fresh draws SI 12.22%
+  past |2| against S 10.42% (+1.80 points, 2 SE 1.42); 95% |t| on all draws 2.56 against 2.36. An
+  AR(1)-matched synthetic outcome changes nothing (S 9.1 / SI 9.3%); a spectral outcome (each
+  market's own periodogram) lifts S to 12.0% but SI only to 10.6% (SI below S, the reverse of the
+  real outcome); the iid dose stays at 6.2-7.0% in every column. Post hoc, no synthetic outcome
+  with the real linear auto- or cross-spectrum gives SI near 12.4% (shared-phase outcome: SI 9.1 >
+  S 8.0%, both under the line), so SI's extra strictness comes from the one real path (episodes,
+  fat tails or volatility bursts; not isolated). The S kill rule stays as is. W63 stays failed
+  (true t -0.70).
 - zc-widen-1 (#326, data only, no hypothesis tested): **more keyless zero curves.** JP zeros
   bootstrapped from MoF's constant-maturity yields (2y and 5y from 1974-09, 10y from 1986-07; par
   rebuilt from the zeros matches to 2e-14 pp), US Treasury TNC month-end spot rates from 1976 (vs
@@ -1127,8 +1138,8 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); #328 w63-si-1
-  in review; tp-rt-gate-1 running; #307-#326 are merged. main's
+- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); tp-rt-gate-1
+  running; #307-#326 and #328 are merged. main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -1171,7 +1182,7 @@ None of the rows is a proven edge.
   `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
-  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`; every gate in
+  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
