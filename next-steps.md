@@ -499,8 +499,13 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    W63: DK t past |2| in 18.8 / 6.1 / 5.0 / 8.9 / 11.0 / 11.0% (S 95% |t| 2.88 / 2.08 / 2.00 /
    2.50 / 2.44 / 2.36; true t percentiles 9.8 / 58.6 / 3.4 / 12.7 / 59.4 / 30.3); each gate's
    by the card five of six rules keep their size (2.4-4.2%); W38 7.1% (upper bound, three
-   conditions left out), 4.6% with them post hoc. Open: (g3) DEEPER: why W38 is oversized (its S doses against synthetic outcomes, and a
-   cell without the war years); (g4) WIDER: the S null on W64 and the panel replications.
+   conditions left out), 4.6% with them post hoc. Open: (g3) DONE (w38-anatomy-2, do not redo; descriptive): W38's S excess is 'outcome-panel driven,
+   not the war rows alone': S doses on iid outcomes 9.0% (every dose family 8.1-9.2%: the 30-year,
+   2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 8.9%; without
+   1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
+   and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
+   follow-ups in `research/w38-anatomy-2.md` (a small-T / fixed-b DK correction on short annual
+   panels; the same outcome swap for W50, W63); (g4) WIDER: the S null on W64 and the panel replications.
    (h) DONE (wide-37, #282): W64 `country-reversal`, the 3-5-year country reversal out of
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
@@ -557,8 +562,11 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    series screen "raw". Post hoc (not carded): the same 1919 jump shows in NOR, DNK, DEU, GBR,
    NLD (a shared post-WWI episode by these checks); outcome years 1920-1921 carry 58% of W38's b
    across all countries (without them t -0.89). No verdict change. Open:
-   (j3a) DEEPER, an episode null: how often a 2-outcome-year window carries >= 58% of b in W38's
-   matched null fits (lomo-null-1's pool);
+   (j3a) DONE (w38-anatomy-2, do not redo): E2 (best calendar-adjacent outcome-year pair) 58.0% of b
+   (1920-1921) is 'ordinary' for lomo-null-1's 60 matched null fits (86.7th percentile; 13% of null
+   fits at or above); post hoc (not carded) 90.4th against 197 matched S draws, past the card's
+   90 line (would read 'unusual'; no label rests on it); null fits' best
+   pair is 1929-1931 in 30 of 60;
    (j3b) WIDER, the same anatomy (co-movement vs dose / return variance, top-3 years) for the
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
@@ -630,7 +638,12 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
    mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
    term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
-   against the model TP level, Wright's actual claim, card first; (h2) WIDER: the 5y-10y trade
+   against the model TP level, Wright's actual claim, card first; DONE (affine-tp-1, #309, do not
+   redo): ACM model per country on the four zero curves (honesty checks hold; US TP10 vs
+   published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
+   ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
+   literal level form t -1.77; real-time parameters t -2.53; follow-ups in
+   `research/affine-tp-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
@@ -656,7 +669,36 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
    outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
    and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
-   Open: (l1) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
-   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
-   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
-   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+   (l1) DONE (era-fix-1, #307, do not redo): a 1914 dose-year dummy (DUM) or within-era demeaning
+   (DEM) in every fit (true, forward calendars, IAAFT surrogates), on annual-size-1's AR cells and
+   seeds: W69-design step cells, favoured sign, 'both' 9.7-12.8% -> 1.8-3.4% (DUM) / 1.8-3.9% (DEM),
+   status quo 11-19% -> 3.3-4.2%; for 'both' or the status quo no other cell lifted; power cost material in 5 of 24 cells (W68
+   design with the step at 2x, +9.6 to +12.9 DUM / +9.2 to +12.8 DEM; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
+   the W69 design without a step at 1x. Proposed only (not adopted): for a pre-1939 JST world gate
+   whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
+   Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
+   the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
+   false passes, W69's 1.27 SD did; post-1950 O62 shows false passes with a raw shift of 0.00 SD:
+   the (l1a) trigger should be tested on the era-dummy t, not the raw shift; post hoc, five designs,
+   size-post1950-1); (l2) WIDER: the same size grid on the post-1950 JST world designs
+   (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows): DONE
+   (size-post1950-1, #312, do not redo): rules keep size on W62/W65/W71's designs (SQ <= 4.3%);
+   bond-minus-bill on W71's rows abs t >= 2 24-43% at phi >= 0.8 (split holds in degree, card
+   label 'partly'); a 1984 dose step on the card-favoured side (sign of the raw outcome shift):
+   O62 (b > 0, raw +0.002 SD) SQ 7.8-9.0%, bond minus bill (b > 0) 'both' 7.5-12.7%, equity minus
+   bond (b < 0) 'both' 9.7-11.8%, O71 and O65 (b < 0) sized; O65's other sign b > 0 broke (E
+   6.9-8.3%); post hoc, the era-dummy t names the side that breaks in all five designs; W71's half
+   pattern is ordinary (15-20% of nulls with full t 1-2). Follow-ups in
+   `research/size-post1950-1.md`.
+17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
+   storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
+   over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
+   1996-2023, t -0.28 (predicted < 0), ranks 25/41 shifted and 13/41 phase (gating, acf1 0.96);
+   R72 (natural gas) not run; counts 127/29/70 (after W74; main's count + 1 at merge), bar
+   0.10/127 = 0.00079; review fixes: basis cell t -0.56, corr +0.46; common-last-day t -0.35. `lending-standards`
+   (wide-32 V2) set aside on the card: fails F1 as scored, premium reading is W39/W38's.
+   Open: (a) WIDER: GHR's cross-sectional inventory sort across storable commodities (needs
+   keyless futures for metals/grains and shorts; parked on data); (b) DEEPER (methods): the
+   size of the single-series rule on a dose with acf1 0.96 whose era lines both flag the easy
+   side (W72's shifted null leaned to the predicted sign, median -0.71). Data: EIA `/dnav/`
+   hist_xls (futures contracts 1-4, stocks) answer scripts; futures stop 2024-04.
