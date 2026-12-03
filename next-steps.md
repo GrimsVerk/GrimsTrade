@@ -457,6 +457,7 @@ Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-s
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-country-1 is done
 (#330, record `research/tp-country-1.md`).
 - era-screen-1: PR #331 open (DONE line above).
+- era-oos-1 (2026-12-03 08:35 UTC, DEEPER): out-of-sample check of era-screen-1's |era-dummy t| >= 1.0 screen and its 'calendar rank <= 12' refinement on +0.75 / +1.0 SD steps (five post-1950 designs) and on the pre-1939 designs O68 / O69 (break years 1895-1930); card `research/cards/era-oos-1.md`; PR expected about 09:25 UTC.
 
 ## Lane queue (each from `main`)
 
