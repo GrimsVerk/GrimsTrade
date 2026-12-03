@@ -714,9 +714,16 @@ Count after this run: 127 mechanisms (unchanged: a third dose-outcome pairing un
 |---|---|---|---|---|
 | inflation-uncertainty-curve | Inflation-risk term premia (Wright 2011) x forward-premium curve shape (duration-neutral curve trades) | dead (gate W70, zc-curve-1; W24's mechanism) | [card](cards/zc-curve-1.md) | Country's duration-neutral 5y-10y government curve trade (keyless month-end curves cached by zc-curve-1: BoC, SNB, BoE zero; MoF, Riksbank SE/DE, Norges Bank par; cash at the 3-month rate) minus the other countries' mean, months m+3..m+14, on W66's dose, W66's controls form, dummies, DK 18, 2,471 rows 1991-2024, 7 countries: b -2.53% per unit (SD 0.077), t -2.49 against b > 0, ranks 41/41 shifted and 40/41 IAAFT (gating); shared-phase percentile 1.5 (95% abs t 2.03); wrong sign, gone in 1991-2007 (t -0.01), absolute (+0.41) and Fama-MacBeth (-0.28), carried by CH and DE, and largely from mixing zero (roll-down) and par (no roll-down) pricing (reviewer's post hoc check: all priced as par t -0.24); 2y-10y cell t -2.40. No replication sample. With W24/W66 do not redo inflation uncertainty as a bond or curve-return dose; a post hoc "flattener" reading needs a fresh sample. [result](results/inflation-uncertainty-curve.md) |
 
+## affine-tp-1: Wright's level claim on an ACM term premium (gate W74, W24's mechanism)
+
+Count after this run: 127 mechanisms (unchanged: a fourth dose-outcome pairing under W24's mechanism), 29 tested by a strategy, none passed; 69 gates (W74 on top of `main`'s 68; W72/W73 are other lanes' and add when they land), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 127 = 0.00079. Write-up [affine-tp-1.md](affine-tp-1.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| inflation-uncertainty-tp-level | Inflation-risk term premia as levels (Wright 2011) x affine term-structure model (Adrian, Crump and Moench 2013) | dead (gate W74, affine-tp-1; W24's mechanism) | [card](cards/affine-tp-1.md) | ACM model per country on keyless zero curves (CA, CH, GB, US; 5 PCs, VAR, excess-return regressions), honesty checks hold (US TP10 vs published ACM corr 0.97). Country's 10-year TP own-detrended and relative at m+2 on W66's dose, dummies, DK 18, 1,636 rows 1991-2025: t +0.54, ranks 21/41 (clean shifts k 61..139) and 18/41 IAAFT, S-null percentile 64 (95% abs t 3.20: the DK t is oversized on level outcomes, 22% past abs 2). Wright's literal level-on-level form t -1.77 (percentile 22); real-time parameters flip the gate cell to t -2.53. No replication sample. Do not redo inflation uncertainty against a model TP level, change or forward TP on this panel. [result](results/inflation-uncertainty-tp-level.md) |
 ## wide-45: contraction prevalence, monthly and real time (wide-43's WIDER follow-up)
 
-Count after this run: 127 mechanisms, 29 tested by a strategy, none passed; 70 gates (W73 and its replication R73, counted under W38's mechanism; on `main` after W71), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079. Write-up [wide-45.md](wide-45.md).
+Count after this run: 127 mechanisms, 29 tested by a strategy, none passed; 71 gates (W73 and its replication R73, counted under W38's mechanism; on `main` after W74), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079. Write-up [wide-45.md](wide-45.md).
 
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|

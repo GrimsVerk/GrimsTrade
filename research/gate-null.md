@@ -74,6 +74,7 @@ shows how wide the real null is:
 | Mean equal-weight JST world equity minus bill log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 16 countries whose JST `unemp` rose from t-1 to t (unbridged, >= 8 flags); controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 66 annual rows, dose years 1951-2016 (wide-43, W71, W38's mechanism) | 40 earlier-dose calendars k = 3..42 years (gating; B exists from 1905); 40 IAAFT surrogates shown (acf1 0.38); phase shown | 1.07 | 8% | centred (median -0.01, 5/95% -1.66/+1.62, extremes -2.65 (k 41) / +2.75 (k 19)); echo rho_k inside -0.34..+0.21; IAAFT SD 1.14, 2%, median +0.42; phase SD 1.71, 28%; the true t +1.58 ranks 4 and 4 |
 | Country's duration-neutral 5y-10y government curve trade (keyless month-end curves; long 10y, short h x 5y, cash at the 3-month rate) minus the other countries' mean, months m+3..m+14, on W66's inflation-uncertainty dose, controls own relative trade 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,471 country-months 1991-2024, 7 countries (zc-curve-1, W70, W24's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.966); 1,000 shared-phase surrogates (descriptive) | 0.73 | 0% | leans negative (median -0.51, 5/95% -1.41/+0.99; k 25-33 echo through rho_k +0.48/+0.35 at t_k about +1; k 65-103 at -0.5 to -1.5 with rho_k near 0); IAAFT SD 1.14, 12%, median +0.17; shared-phase P(\|t\| >= 2) 5.3%, 95% \|t\| 2.03; the true t -2.49 is on the wrong side (rank 41/41, percentile 1.5) |
 | Each of 21 French markets' USD log excess over the US bill (US: French factors), months m+1..m+12, on B(m), the share of 17 economies whose OECD harmonised unemployment rate (FRED/ALFRED, real-time vintages from 2013-06, the 2013-06-03 vintage with L = m - 4 before) is higher than twelve months earlier (>= 12 flags), common to all markets; controls own excess 12/36 months, market dummies, Driscoll-Kraay by month 18 lags, 9,691 market-months, 482 months 1984-2024 (wide-45, W73, W38's mechanism) | 40 earlier-dose calendars k = 13..52 months; 40 IAAFT surrogates of B (both gating, acf1 0.96); 1,000 shared-phase (S) draws of B, not demeaned (#284 kill condition) | 1.04 | 38% | **off-centre toward the predicted sign** (median +1.46, 5/95% -0.62/+2.68, extremes -1.13/+2.75 at k 33); k 26-40 at +2.0 to +2.75 with rho_k -0.12 to -0.18 (not echoes); IAAFT SD 1.57, 20%, median -0.31; S SD 1.56, P(abs t >= 2) 20.9%, 95% abs t 2.93; the true t +3.42 ranks 1 and 1, S percentile 99.0 |
+| Country's ACM 10-year term premium (affine model per country on keyless zero curves CA, CH, GB, US; TP from full-sample parameters, not real-time) minus its own mean of the previous 60 months, relative to the other three, at month m+2, on W66's inflation-uncertainty dose demeaned across the four, country dummies, no other control, Driscoll-Kraay by month 18 lags, 1,636 country-months 1991-2025 (affine-tp-1, W74, W24's mechanism) | 40 earlier-dose calendars k = 61..139 months (odd; clean: real and placebo outcome windows disjoint); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.980); 1,000 shared-phase surrogates (#284 kill) | **2.14** | **52%** | a slow level outcome against a slow dose: t_k swings from -2.6 (k 61) to +3.5 (k 121) with rho_k +0.12 to -0.37; IAAFT SD 1.51, 12%; shared-phase P(\|t\| >= 2) **22.2%**, 95% \|t\| **3.20**; the true t +0.54 sits mid-null (rank 21/41, percentile 64.1) |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -264,19 +265,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W71 `contraction-prevalence` (wide-43, counted under W38's mechanism) | k = 3..42 years, earlier only (gating); 40 IAAFT surrogates shown (acf1 0.38; phase shown) | not used (earlier only) | t +1.58 (predicted > 0), rank 4 of 41; surrogate rank 4 | no: t < 2 and rank; R71 not run |
 | W73 `contraction-prevalence-monthly` (wide-45, counted under W38's mechanism) | k = 13..52 months, earlier only; 40 IAAFT surrogates of the common dose (both gating, acf1 0.96); #284 S-null kill condition (S 95% abs t 2.93) | not used (earlier only) | t +3.42 (predicted > 0), rank 1 of 41; surrogate rank 1; S percentile 99.0 | **pass (kill-only)**; killed by its replication R73 (1971-1983, US outcome: t +0.97, rank 11) |
 | R73, replication of W73 (wide-45, `cards/wide-45.md`) | 40 IAAFT surrogates (shifts cannot be built) | not used | t +0.97 (predicted > 0), rank 11 | no: t < 2 and rank; W73 dead |
+| W74 `inflation-uncertainty-tp-level` (affine-tp-1, counted under W24's mechanism) | k = 61..139 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, pooled acf1 0.980); #284 S-null kill (95% \|t\| 3.20) | not used (earlier only) | t +0.54 (predicted > 0), rank 21 of 41; surrogate rank 18; shared-phase percentile 64.1 | no: fails t, both ranks and the S-null condition; no replication sample |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **70 gates** of the family count (on `main` after W71; W72 and W74 add theirs when they land) (`parked-gates-1.md`, "Family count";
+The table holds all **71 gates** of the family count (W72 adds its row when it lands) (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), wide-45 W73 (W38's mechanism) and its replication R73); W42, W52 and W67 are unused (W72, W74 reserved): **127 mechanisms, 29 tested by a strategy, 70 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), affine-tp-1 W74 (W24's mechanism), wide-45 W73 (W38's mechanism) and its replication R73; W42, W52 and W67 are unused, W72 belongs to a lane still in review: **127 mechanisms, 29 tested by a strategy, 71 gates,
 family bar p < 0.10 / 127 = 0.00079**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W73, W18 and the replications R32, R36, R45, R53 and R73 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W73, W74, W18 and the replications R32, R36, R45, R53 and R73 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Five passed (W32, W36,
 W45, W53 and W73, all kill-only), and each was killed by its replication (R32, R36, R45, R53, R73).
 
@@ -965,7 +967,56 @@ them, 4.6%), 3.4, 2.4, 3.9, 3.2, 4.2% for the others. So #284's size problem is 
 large for slow doses on the 21-market relative-return panel (W53, W56), present for W38's short
 war-time JST panel, small or absent otherwise. No verdict or count changes.
 
-## Count after W73 (wide-45, 2026-12-03; on `main` after W71)
+## affine-tp-1: W74 inflation uncertainty against an ACM term-premium level (2026-12-03)
+
+W74 `inflation-uncertainty-tp-level` (next-steps 16(h1); Wright's level claim with a model term
+premium: an ACM-style affine model fitted per country on the keyless zero curves of CA, CH, GB
+and the US, TP from full-sample parameters (not real-time); four honesty checks on the card all hold, the US TP10 tracks the published ACM at
+corr 0.97) **fails**: the country's 10-year TP own-detrended and relative to the other three at
+m+2 on W66's dose, b +0.352 pp per unit of D, DK t +0.54, rank 21 of 41 clean earlier-dose
+calendars (k = 61..139) and 18 of 41 IAAFT surrogates (both gating, acf1 0.980), shared-phase
+percentile 64.1 with **P(|t| >= 2) 22.2% and 95% |t| 3.20** (the #284 kill fails too). The
+level outcome makes the DK t far more oversized than W66's return outcome (6.2%, 2.11) and the
+clean shifted family very wide (SD 2.14, 52% past |2|). Counted under W24's mechanism: **127
+mechanisms (unchanged), 29 tested by a strategy, none passed; 69 gates (W74 on top of `main`'s
+68; W72/W73 add when they land), four kill-only passes, each killed by its replication; family
+bar p < 0.10 / 127 = 0.00079.** Record `affine-tp-1.md`.
+
+## Pre-1939 JST world gates: a 1914 dummy in every fit removes the aligned-step false passes, at a power cost where the effect itself steps (era-fix-1, 2026-12-03)
+
+**Method note, no verdict changes, nothing adopted.** `era-fix-1.md` (card `cards/era-fix-1.md`,
+next-steps 16(l1)) re-ran annual-size-1's AR(1) cells with its own seeds (the no-remedy column
+reproduces annual-size-1 exactly; no real dose used) under two remedies applied to every fit
+(true, 40 outcome-forward calendars, 40 IAAFT surrogates): DUM, a 1914 dose-year dummy; DEM, dose
+and outcome demeaned within era. On W69's design with the aligned 1914 step (favoured sign),
+"both" falls from 9.7-12.8% to 1.8-3.4% (DUM) / 1.8-3.9% (DEM), the status quo from 11-19% to
+3.3-4.2%; for "both" or the status quo no other cell is lifted over 7.3% (the forward
+rule and t alone are, on the step cells' other sign, and W68's |t| >= 2 doubles to 6.0-12.4%). Neither remedy fixes the slow outcome itself (W69
+design: |t| >= 2 still 20-44%, the forward rule still 8.2-11.3% at phi >= 0.9), so IAAFT must
+still gate. Power cost of "both" (no remedy minus remedy, same draws): material in 5 of 24 cells,
+the W68 design with the step at 2x (+9.6 to +12.9 DUM / +9.2 to +12.8 DEM: the planted effect steps with the dose and the
+remedy discards it) and W68 phi 0.70 at 1x (+6.2 DUM, +5.7 DEM); gains of 2-4.5 points on the
+W68 design with the step at 1x and 21-26 points on W69's design without a step at 1x. Card's
+reading: fixes size with a material cost, so **proposed only** for gates whose dry run shows the
+1914 easy-side FLAG, with DUM preferred (DUM and DEM within 2 points). Post hoc: the false passes
+need a large outcome era shift (W69 1.27 SD; W68's 0.38 SD gave none). W68 and W69 stay FAIL.
+
+## W38's S-null excess: card's label "outcome-panel driven, not the war rows alone"; W38 resting on 1920-1921: card's read "ordinary" (86.7th); post hoc (not carded) 90.4th against 197 matched S draws, past the card's 90 line (would read 'unusual'; no label rests on it) (w38-anatomy-2, 2026-12-03)
+
+**Method note, descriptive only; nothing re-scored.** `w38-anatomy-2.md` (card
+`cards/w38-anatomy-2.md`, next-steps 14(g3) and 14(j3a)). On panel-snull-2's 1,000 S draws of
+W38's dose (regenerated exactly): an iid outcome gives 9.0% past |2| (every dose family 8.1-9.2%,
+the floor of a 2-lag DK t on 30 outcome years); the real outcome gives 18.8% with S, 10.1% with
+independent phases per market, 18.7% with normal-score dose values, 8.9% with an iid dose (iid-dose cells corrected after review: a
+set-order bug; labels unaffected);
+synthetic AR(1), Gaussian common factor and permuted-year outcomes give 11-13%. Without outcome
+years 1920, 1921 and 1947 the S rate is 16.5%, an ordinary drop (31st percentile of 200
+pseudo-episode drops of the same shape). Card's label: **outcome-panel driven, not the war rows
+alone**. The true slope's best adjacent outcome-year pair (1920-1921, 58% of b) sits at the 86.7th
+percentile of lomo-null-1's 60 matched null fits (**ordinary**; post hoc (not carded) 90.4th against 197 matched S
+draws, past the card's 90 line: would read 'unusual'; no label rests on it). No verdict or count changes.
+
+## Count after W73 (wide-45, 2026-12-03; on `main` after W74)
 
 W73 `contraction-prevalence-monthly` (wide-43's WIDER follow-up: W71's prevalence dose on a
 monthly, real-time panel; the share of 17 economies whose OECD harmonised unemployment rate is
@@ -979,6 +1030,6 @@ P(|t| >= 2) 20.9%). The shifted null leans toward the predicted side (median +1.
 fixed replication **R73** (dose months 1971-1983, ten economies, US outcome, 145 rows) **fails**:
 b +18.0, t +0.97, rank 11 of 41 IAAFT. W73 is dead. Counted under W38's mechanism (a fourth dose
 after W38, W59, W71), R73 counted as a gate as R45 and R53 were: **127 mechanisms, 29 tested by
-a strategy, none passed; 70 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed
-by its replication; family bar p < 0.10 / 127 = 0.00079.** W72 (wide-44) and W74 (affine-tp-1)
-are reserved; with both on `main`, 72 gates. Write-up `research/wide-45.md`.
+a strategy, none passed; 71 gates (on `main` after W74), five kill-only passes (W32, W36, W45,
+W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.** W72 (wide-44)
+adds its row when it lands (72 gates). Write-up `research/wide-45.md`.

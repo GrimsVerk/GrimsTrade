@@ -53,7 +53,8 @@ the first run (1462359). Results: [`results/contraction-prevalence-monthly.md`](
   fresh data). Rows there drop as the card's rule says; for the IAAFT and S nulls, which need a
   contiguous series, B is carried forward over those four months on the surrogate grid only, and
   every fit keeps only months where B itself is defined (same rows as the true fit). The acf is
-  computed on the filled grid. No rule of the gate changed.
+  computed on the filled grid. No rule of the gate changed. After the fix a separate, successful
+  `DRY=1` run (03:10 UTC, the counts below; no b or t) preceded the one real run.
 - As-known lag m - L over 2013-06 .. 2024-10 (17 economies): 1 month 182, 2 months 1,519, 3
   months 337, 4 months 164, 5 41, 6 21, 7-11 65 (the 2014 freeze; flags with lags over 6 are
   undefined). GB is usually at 4 months, NO at 3, the rest at 1-2: the fixed lag of 4 for the
@@ -63,6 +64,8 @@ the first run (1462359). Results: [`results/contraction-prevalence-monthly.md`](
   Flags per month: 12 in 1985-1987, 13-16 in 1988-1994, 17 from 1995.
 - B on the defined months: mean 0.382, SD 0.269; lag-1 acf **+0.960** (IAAFT gates), lag-12
   +0.342; |end - start| / SD 0.24.
+- Clean offsets: true for every k = 13..52 (the test covers the fixed-lag regime only; see
+  Limits for the as-known regime).
 - Echo rho_k (within): +0.27 at k 13 falling to +0.01 at k 18, then -0.03 to -0.22 (k 19-52).
   Placebo rows 9,399 (k 13) to 8,775 (k 52).
 - Regime line (cut 2009): dose +0.05 SD, outcome +0.01 SD, r_break +0.000: **no flag**.
@@ -116,7 +119,7 @@ R53.
 
 ## Reading (no rule)
 
-The gate's numbers are the strongest of any panel gate so far and every shown cell but the
+The gate has the largest t of any panel gate so far (W53: -2.71) and every shown cell but the
 early half and the relative variant is past t +2.4, so the post-1984 association is robust to
 the dose's construction (window, mean versus share, fixed set, vintage, lag), to the controls
 and to the outcome form (a single world series: t +2.94). Three things limit what it means:
@@ -140,10 +143,10 @@ established; the post-1984 association is a described regularity of three or fou
 not a finding.
 
 **Count after this run** (W73 and R73 counted under W38's mechanism, R73 counted as a gate as
-R45 and R53 were; on `main` after W71): **127 mechanisms, 29 tested by a strategy, none passed;
-70 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
-family bar p < 0.10 / 127 = 0.00079.** W72 (wide-44) and W74 (affine-tp-1) add their own rows
-when they land; with both, 72 gates.
+R45 and R53 were; on `main` after W74): **127 mechanisms, 29 tested by a strategy, none passed;
+71 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 127 = 0.00079.** W72 (wide-44, counted under W22's mechanism, so
+mechanisms stay 127) adds its row when it lands (72 gates).
 
 Do not redo: the share (or the mean change) of OECD economies with a higher harmonised
 unemployment rate than a year earlier, real-time vintages from 2013 and the 2013 vintage with a
@@ -157,8 +160,12 @@ equal-weight world series) at 3-12 months on 1984-2024; R73 (1971-1983, US outco
 - The card said the placebo dose's input months are disjoint for k >= 13; that holds under the
   fixed lag (tested). In the as-known regime (2013-2024, lags 1-6) a placebo at k 13-17 can read
   the month that the true flag uses as its base month (L - 12): a shared input month, not a
-  re-pairing with the outcome; rho_k at k 13-17 is +0.27 to +0.05 and those t_k are +1.15 to
-  +1.25, far from the true t.
+  re-pairing with the outcome. The direction: the shared month is the true flag's base u(L - 12)
+  and the placebo flag's end month, so it enters the two flags with opposite signs (a high value
+  lowers the true flag and raises the placebo's). That pushes those placebo doses away from the
+  true one, so it can only lower their t_k and slightly flatter the true rank. Only k 13-17, only
+  the 2013-2024 rows; those t_k are +1.15 to +1.25 (rho_k +0.27 to +0.05), far below the true
+  +3.42 and below the shifted maximum +2.75 (k 33), so the rank does not depend on them.
 - One common dose: about 40 years and five world downturns; the 21 markets add little.
 - R73: US outcome only, registered unemployment for six economies, latest vintage, 145 rows.
 
