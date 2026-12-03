@@ -310,12 +310,11 @@ and run this repo; open pull requests are listed under "Still open".
 ## Verdicts of 2026-12-03 (morning, #319-#324, #326)
 
 Seven merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
-more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's call)
+more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's call),
 four methods lanes (all descriptive, no verdict or count change, nothing adopted) and one data
-lane. Counts after W77, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a strategy,
-none passed; 76 gates, five kill-only passes (W32, W36, W45,
-W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are
-unused.
+lane. Counts after W77, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a
+strategy, none passed; 76 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
+its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
 
 - par-carry-1 (#319): **R76 fails (t +1.25 < 2), "not confirmed" by the card's reading rule;
   curve carry as a dose is closed on the keyless zero and par panels.** W76's full five-condition
