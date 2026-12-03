@@ -394,6 +394,9 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- `tp-country-1` (DEEPER, usage run lead 3): calibration of W78's seen single-country cells (CH +4.13,
+  US +3.40) under own-IAAFT, clean shifted calendars and a joint max-over-four null; no gate;
+  card `research/cards/tp-country-1.md`.
 
 ## Lane queue (each from `main`)
 
