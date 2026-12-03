@@ -73,6 +73,7 @@ shows how wide the real null is:
 | Mean equal-weight JST world government bond minus bill log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 16 countries whose `debtgdp` (unbridged) is in the top tercile of its own past; controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 46 annual rows, dose years 1880-1909 and 1919-1934 (wide-42, W69) | 40 outcome-forward earlier-dose calendars k = 3..42 years (gating: no dose exists before the gate); 40 IAAFT surrogates (gating: acf1 0.89); phase shown | 2.60 | 48% | **off-centre away from the predicted sign** (median -1.51, 5/95% -6.58/+0.87, extremes -7.61 (k 22) / +1.31 (k 4)): a persistent dose echoes (rho_k +0.69..+0.77 at k 3-10) or mirrors (-0.30..-0.68 at k 21-35) the real pairing; IAAFT SD **3.95**, 62%, median -0.52, 5/95% -5.95/+5.79; phase SD 4.64, 68%; the true t +5.87 ranks 1 and 3 |
 | Mean equal-weight JST world equity minus bill log return over years t+2..t+4 (jst-gates-1 drop list, >= 8 markets) on B(t), the share of 16 countries whose JST `unemp` rose from t-1 to t (unbridged, >= 8 flags); controls Y(t+1), Y(t), world GDP growth of t; Newey-West 3 lags, 66 annual rows, dose years 1951-2016 (wide-43, W71, W38's mechanism) | 40 earlier-dose calendars k = 3..42 years (gating; B exists from 1905); 40 IAAFT surrogates shown (acf1 0.38); phase shown | 1.07 | 8% | centred (median -0.01, 5/95% -1.66/+1.62, extremes -2.65 (k 41) / +2.75 (k 19)); echo rho_k inside -0.34..+0.21; IAAFT SD 1.14, 2%, median +0.42; phase SD 1.71, 28%; the true t +1.58 ranks 4 and 4 |
 | Country's duration-neutral 5y-10y government curve trade (keyless month-end curves; long 10y, short h x 5y, cash at the 3-month rate) minus the other countries' mean, months m+3..m+14, on W66's inflation-uncertainty dose, controls own relative trade 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,471 country-months 1991-2024, 7 countries (zc-curve-1, W70, W24's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.966); 1,000 shared-phase surrogates (descriptive) | 0.73 | 0% | leans negative (median -0.51, 5/95% -1.41/+0.99; k 25-33 echo through rho_k +0.48/+0.35 at t_k about +1; k 65-103 at -0.5 to -1.5 with rho_k near 0); IAAFT SD 1.14, 12%, median +0.17; shared-phase P(\|t\| >= 2) 5.3%, 95% \|t\| 2.03; the true t -2.49 is on the wrong side (rank 41/41, percentile 1.5) |
+| Country's ACM 10-year term premium (affine model per country on keyless zero curves CA, CH, GB, US) minus its own mean of the previous 60 months, relative to the other three, at month m+2, on W66's inflation-uncertainty dose demeaned across the four, country dummies, no other control, Driscoll-Kraay by month 18 lags, 1,636 country-months 1991-2025 (affine-tp-1, W74, W24's mechanism) | 40 earlier-dose calendars k = 61..139 months (odd; clean: real and placebo outcome windows disjoint); 40 IAAFT surrogates per country (both gating: pooled dose acf1 0.980); 1,000 shared-phase surrogates (#284 kill) | **2.14** | **52%** | a slow level outcome against a slow dose: t_k swings from -2.6 (k 61) to +3.5 (k 121) with rho_k +0.12 to -0.37; IAAFT SD 1.51, 12%; shared-phase P(\|t\| >= 2) **22.2%**, 95% \|t\| **3.20**; the true t +0.54 sits mid-null (rank 21/41, percentile 64.1) |
 
 \* Pseudo-t: the stored placebo effects divided by the true cell's standard error (effect / t,
 from rounded stored values, good to about 5%). These gates stored effects, not placebo t.
@@ -261,6 +262,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W69 `debt-breadth` (wide-42) | k = 3..42 years, outcome-forward earlier-dose calendars, plus 40 IAAFT surrogates (both gating, acf1 0.89; phase shown) | not used (earlier only) | t +5.87 (predicted > 0), rank 1 of 41; surrogate rank 3 | no: IAAFT rank 3 > 2; R69 not run |
 | W70 `inflation-uncertainty-curve` (zc-curve-1, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.966); shared-phase descriptive percentile; #284 extra kill condition, fails | not used (earlier only) | t -2.49 (predicted > 0), rank 41 of 41; surrogate rank 40; shared-phase percentile 1.5 | no: wrong sign; #284 S-null condition fails too |
 | W71 `contraction-prevalence` (wide-43, counted under W38's mechanism) | k = 3..42 years, earlier only (gating); 40 IAAFT surrogates shown (acf1 0.38; phase shown) | not used (earlier only) | t +1.58 (predicted > 0), rank 4 of 41; surrogate rank 4 | no: t < 2 and rank; R71 not run |
+| W74 `inflation-uncertainty-tp-level` (affine-tp-1, counted under W24's mechanism) | k = 61..139 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, pooled acf1 0.980); #284 S-null kill (95% \|t\| 3.20) | not used (earlier only) | t +0.54 (predicted > 0), rank 21 of 41; surrogate rank 18; shared-phase percentile 64.1 | no: fails t, both ranks and the S-null condition; no replication sample |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -961,3 +963,18 @@ percentiles 9.8, 58.6, 3.4, 12.7, 59.4, 30.3. Each gate's dose-side rule on the 
 them, 4.6%), 3.4, 2.4, 3.9, 3.2, 4.2% for the others. So #284's size problem is not general:
 large for slow doses on the 21-market relative-return panel (W53, W56), present for W38's short
 war-time JST panel, small or absent otherwise. No verdict or count changes.
+
+## affine-tp-1: W74 inflation uncertainty against an ACM term-premium level (2026-12-03)
+
+W74 `inflation-uncertainty-tp-level` (next-steps 16(h1); Wright's level claim with a model term
+premium: an ACM-style affine model fitted per country on the keyless zero curves of CA, CH, GB
+and the US; four honesty checks on the card all hold, the US TP10 tracks the published ACM at
+corr 0.97) **fails**: the country's 10-year TP own-detrended and relative to the other three at
+m+2 on W66's dose, b +0.352 pp per unit of D, DK t +0.54, rank 21 of 41 clean earlier-dose
+calendars (k = 61..139) and 18 of 41 IAAFT surrogates (both gating, acf1 0.980), shared-phase
+percentile 64.1 with **P(|t| >= 2) 22.2% and 95% |t| 3.20** (the #284 kill fails too). The
+level outcome makes the DK t far more oversized than W66's return outcome (6.2%, 2.11) and the
+clean shifted family very wide (SD 2.14, 52% past |2|). Counted under W24's mechanism: **127
+mechanisms (unchanged), 29 tested by a strategy, none passed; 69 gates (W74 on top of `main`'s
+68; W72/W73 add when they land), four kill-only passes, each killed by its replication; family
+bar p < 0.10 / 127 = 0.00079.** Record `affine-tp-1.md`.
