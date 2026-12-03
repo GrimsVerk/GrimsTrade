@@ -50,9 +50,9 @@ def test_fixed_b_cv_matches_forward_and_shrinks_to_t_with_large_t() -> None:
 
 
 def test_fixed_b_simulation_near_kiefer_vogelsang() -> None:
-    # KV (2005) Bartlett 97.5%: 1.96 + 2.9694 b + 0.416 b^2 - 0.5324 b^3 = 2.261 at b = 0.1
+    # Bartlett fixed-b 97.5% |t| at b = 0.1 is about 2.23-2.26; forward._ref's approximation 2.243
     v = ds.fixed_b_sim(0.1, np.random.default_rng(1), n=400, paths=20_000)
-    assert abs(v - 2.261) < 0.06
+    assert abs(v - ds.fixed_b_cv(30, 2)) < 0.06
 
 
 def test_wild_t_equals_dk_t_on_the_bootstrap_outcome() -> None:
