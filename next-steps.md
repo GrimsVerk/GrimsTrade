@@ -639,3 +639,12 @@ w66-capital-1 (W66's capital part by episode and source).
    and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+   (m) DONE (wide-45, #311, do not redo; wide-43's WIDER follow-up): W73 `contraction-prevalence-
+   monthly` (share of 17 OECD economies with higher harmonised unemployment than a year earlier,
+   ALFRED real-time vintages from 2013-06, against the 21 French markets' USD excess, 1984-2024)
+   passed kill-only (DK t +3.42, ranks 1/41 and 1/41, above the #284 S 95% abs t 2.93) and was
+   killed by its replication R73 (1971-1983, US outcome, t +0.97, rank 11); counted under W38.
+   Open: (m1) DEEPER: the size of W73's full rule (both families plus the S kill) for a common,
+   non-demeaned world dose against a world outcome, with S draws of B as the null dose, card
+   first; (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
+   with a fixed read date (not a gate).

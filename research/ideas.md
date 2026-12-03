@@ -713,3 +713,12 @@ Count after this run: 127 mechanisms (unchanged: a third dose-outcome pairing un
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | inflation-uncertainty-curve | Inflation-risk term premia (Wright 2011) x forward-premium curve shape (duration-neutral curve trades) | dead (gate W70, zc-curve-1; W24's mechanism) | [card](cards/zc-curve-1.md) | Country's duration-neutral 5y-10y government curve trade (keyless month-end curves cached by zc-curve-1: BoC, SNB, BoE zero; MoF, Riksbank SE/DE, Norges Bank par; cash at the 3-month rate) minus the other countries' mean, months m+3..m+14, on W66's dose, W66's controls form, dummies, DK 18, 2,471 rows 1991-2024, 7 countries: b -2.53% per unit (SD 0.077), t -2.49 against b > 0, ranks 41/41 shifted and 40/41 IAAFT (gating); shared-phase percentile 1.5 (95% abs t 2.03); wrong sign, gone in 1991-2007 (t -0.01), absolute (+0.41) and Fama-MacBeth (-0.28), carried by CH and DE, and largely from mixing zero (roll-down) and par (no roll-down) pricing (reviewer's post hoc check: all priced as par t -0.24); 2y-10y cell t -2.40. No replication sample. With W24/W66 do not redo inflation uncertainty as a bond or curve-return dose; a post hoc "flattener" reading needs a fresh sample. [result](results/inflation-uncertainty-curve.md) |
+
+## wide-45: contraction prevalence, monthly and real time (wide-43's WIDER follow-up)
+
+Count after this run: 127 mechanisms, 29 tested by a strategy, none passed; 70 gates (W73 and its replication R73, counted under W38's mechanism; on `main` after W71), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079. Write-up [wide-45.md](wide-45.md).
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| contraction-prevalence-monthly | Epidemiology (prevalence) x countercyclical premium, OECD harmonised unemployment in real time (ALFRED) against the 21-market French panel | dead (gate W73 passed kill-only, t +3.42, ranks 1/41 and 1/41, above the S 95% abs t 2.93; killed by R73, 1971-1983, t +0.97, rank 11) | [card](cards/wide-45.md) | Score 3 (Unseen 0: W71's seen 1984-2016 cell covers the gate's years). Share of 17 economies with a higher rate than a year earlier; world (absolute) USD excess, market dummies, DK by month. Lean in 2004-2024 (t +3.34; 1984-2004 +1.53); S null oversized (20.9% past abs 2); shifted null leans +1.46. Not a lead. |
+
