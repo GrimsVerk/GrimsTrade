@@ -244,6 +244,23 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 9. Not adopted, open: tp-realtime-1's (#315) R4: any future gate or trade on a model term premium
    takes real-time (expanding, >= 120 months) ACM parameters as its gate cell, full-span shown
    beside.
+10. Lead call (run lead 3, 2026-12-03), reversible by the owner: zc-widen-1 (#326, in review at
+   the time of writing) found that the ECB data API and the robots.txt of data.norges-bank.no
+   disallow Anthropic/Claude agents. No agent downloads from hosts whose robots.txt disallows
+   Claude agents; the Norges Bank files cached by zc-curve-1 (#303, recorded then as "allows
+   all") are not used in new gates until the owner decides; a person may refresh them by hand.
+   Extended at review of #326: two modules already on main fetch from data-api.ecb.europa.eu
+   (robots.txt disallows ClaudeBot, Claude-Web, anthropic-ai): `research/lib/eu1_data.py` and
+   `research/lib/eu8.py`. Agents do not run those fetch paths (existing caches may still be
+   read); refresh by hand only. Owner: keep or reverse; decide whether the eu1/eu8 ECB loaders
+   and the #303 Norges Bank cache stay in use. Question for the owner: is any daily-runner path
+   affected (the lead did not check the runner; summary-19's grep found neither host named under
+   `src/` or `.github/`, which is not a full check)?
+11. Lead call at review of #324 (2026-12-03), reversible by the owner: W77 `employment-turnover`
+   is counted under W38's mechanism (business cycle), not as a new one (the card counted a new
+   mechanism, with the option to reassign it if the cycle-control cell showed the dose to be the
+   cycle; that cell flipped the sign, t -0.77). Owner: keep or reverse (reversing makes 128
+   mechanisms, bar 0.10 / 128 = 0.00078).
 
 ## Run lead 2 2026-12-02 (evening; handoff)
 
@@ -362,10 +379,6 @@ queue give the item):
 - DONE (#322 w73-power-1; summary-19): DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
 - DONE (#323 dk-bspec-1; summary-19): DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
-- DONE (wide-48, not yet folded by a summary): W77 `employment-turnover` (community ecology's Bray-Curtis turnover of 13 BLS supersector employment shares, own-detrended, on French Mkt-RF m+2..m+13) fails: t +1.42, ranks 8/41 shifted and 7/41 phase; with 12-month employment growth as a control t -0.77 (corr -0.63): the cycle, not reallocation. Record recommends W38's mechanism (127 unchanged; card's call 128): 76 gates. Reviewer: confirm the mechanism call.
-- WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
-- DEEPER (wide-48, method): card the cycle control in the gate cell for any macro dose with |corr| > 0.5 with employment growth in the dry run; W77's slopes flip sign with it.
-- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; FRED graph CSV bot-blocked today: try ALFRED or the BLS productivity API).
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
@@ -375,17 +388,21 @@ summary-18 itself.
 Lead 3 kept the two lead calls of the night as defaults: "Open decisions" item 5 (W72
 `storage-premium` counted under W22's mechanism) and item 6 (W75 `rule-intensity` under W27's),
 both reversible by the owner and still open for the owner (reversing both makes 129 mechanisms).
-Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7.
+Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7. Two new lead calls,
+both reversible by the owner: item 10 (no agent downloads from hosts whose robots.txt disallows
+Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new gates until the
+owner decides) and item 11 (W77 counted under W38's mechanism).
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (morning, #319-#323)", and regenerates BAR: BARCOUNTS. Counts after: 127 mechanisms,
-29 tested by a strategy, none passed; 75 gates (R76 added), five kill-only passes (W32, W36,
+2026-12-03 (morning, #319-#324)", and regenerates BAR: BARCOUNTS. Counts after: 127 mechanisms,
+29 tested by a strategy, none passed; 76 gates (R76 and W77 added), five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
 - #319 par-carry-1: R76 (W76's full gate on the par countries JP SE DE NO, run after W76's fail) fails (t +1.25, ranks 12/41 and 9/41, S 95% abs t 2.69): not confirmed; curve carry closed on the keyless zero and par panels; ts-carry's mechanism, 75 gates.
 - #320 era-break-1: a 1973 step no danger (max 'both' 5.7%); a 1980 step dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 20.7-30.4%); the 1980 dummy fixes it (<= 3.8 / 5.8%), material cost in 2 of 36 no-step cells; a wrong-year dummy is worse than none; proposed only (decision 7).
 - #321 outcome-swap-1: W50 'outcome-panel x common-timing driven, like W38' (real outcome S 11.0 / SI 7.4%); W63 'outcome-panel driven, not common timing (weak)' (S 11.0 / SI 13.0%); nothing adopted.
 - #322 w73-power-1: at a planted tau 3 W73's full rule passes 28.9 / 31.6% (weak); S kill costs 7.5 / 6.2 points (moderate), shifted family 0.5 (cheap), IAAFT rank 18 over the oversized t alone (about 2 on top of S).
 - #323 dk-bspec-1: the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature; post hoc: B's power sits on the outcome's sharp long-cycle peaks (R 1.80); DK floor about 7%; an R dry-run line proposed, not adopted.
+- #324 wide-48: W77 `employment-turnover` (BLS supersector employment turnover, Lilien's reallocation risk) fails (t +1.42, ranks 8/41 and 7/41); with the cycle control t -0.77; W38's mechanism (lead's call, reversible: decision 11), 76 gates.
 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
@@ -402,10 +419,12 @@ and 14.1% past abs 2):
 - DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
 - DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
 - WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
+- WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
+- DEEPER (wide-48, method): card the cycle control in the gate cell for any macro dose with |corr| > 0.5 with employment growth in the dry run; W77's slopes flip sign with it.
+- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; FRED graph CSV bot-blocked today: try ALFRED or the BLS productivity API).
 
-Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #324 wide-48 (W77
-`employment-turnover`, gate 76 if merged; in review, mechanism call pending: W38's mechanism
-recommended), zc-widen-1, w63-si-1 and nw-fixedb-1 (running), and summary-19 itself.
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #325 nw-fixedb-1 and
+#326 zc-widen-1 (in review), w63-si-1 and tp-rt-gate-1 (running), and summary-19 itself.
 
 ## Lane queue (each from `main`)
 

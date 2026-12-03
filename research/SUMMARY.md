@@ -205,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 75 gates, five
+- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 76 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -296,22 +296,24 @@ and run this repo; open pull requests are listed under "Still open".
   mechanism by the lead's call), W73 with R73 (#311, W38's mechanism), W75 `rule-intensity`
   (#314, W27's mechanism by the lead's call) and W76 `curve-carry` (#316, `ts-carry`'s
   mechanism; failed on #284's S-null condition alone), and R76 on the par-priced countries
-  (#319, run after W76's fail; not confirmed); all but W53 and W73 failed at the gate. W42 and W52 are
+  (#319, run after W76's fail; not confirmed) and W77 `employment-turnover` (#324, W38's
+  mechanism by the lead's call); all but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  R76). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W77). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-03 (morning, #319-#323)
+## Verdicts of 2026-12-03 (morning, #319-#324)
 
-Five merged PRs: one gate (R76, a confirmation test of W76 run after W76's fail, counted as one
-more gate under `ts-carry`'s mechanism) and four methods lanes (all descriptive, no verdict or
-count change, nothing adopted). Counts after R76, checked against `gate-null.md` on main: **127
-mechanisms, 29 tested by a strategy, none passed; 75 gates, five kill-only passes (W32, W36, W45,
+Six merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
+more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's call)
+and four methods lanes (all descriptive, no verdict or count change, nothing adopted). Counts
+after W77, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a strategy,
+none passed; 76 gates, five kill-only passes (W32, W36, W45,
 W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are
 unused.
 
@@ -374,6 +376,19 @@ unused.
   The S null keeps B's amplitudes and draws the phases, which is why the #284 S kill restores size.
   Proposed, **not adopted**: a descriptive R line in the dry run of common-dose panel cards. W73
   stays killed by R73.
+- wide-48 (#324): **W77 `employment-turnover` fails on t and both ranks** (community ecology's
+  Bray-Curtis turnover of 13 BLS supersector employment shares between m and m - 12,
+  own-detrended in logs over 60 months, read as Lilien's reallocation-risk premium; French Mkt-RF
+  over m+2..m+13, 849 rows 1954-2024): b +4.29% per unit of D (+2.0% per SD), NW t +1.42, rank 8
+  of 41 shifted calendars and 7 of 41 phase surrogates (gating, acf1 0.939; IAAFT 7 of 41 shown).
+  The dose correlates -0.63 with 12-month employment growth, and with that growth as a control
+  the slope turns negative (t -0.77): the countercyclical premium, not a separate reallocation
+  premium (Abraham and Katz 1986). 1954-1988 t +2.37, 1989-2024 +0.09; the level dose (t +2.18)
+  and the 6-month horizon (+2.12) are looked at after the fact, not a pass. No replication
+  sample. **Counted under W38's mechanism (business cycle) by the lead's call at review,
+  reversible by the owner** (the card counted a new mechanism, with the option to reassign it if
+  the cycle cell showed the dose to be the cycle; reversing makes 128 mechanisms, bar 0.00078);
+  76 gates.
 BARLINE
 
 ## Verdicts of 2026-12-03 (night, #307-#317)
@@ -1084,8 +1099,8 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); #324 wide-48
-  (W77) in review; zc-widen-1, w63-si-1 and nw-fixedb-1 running; #307-#323 are merged. main's
+- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); #325 nw-fixedb-1
+  and #326 zc-widen-1 in review; w63-si-1 and tp-rt-gate-1 running; #307-#324 are merged. main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -1128,7 +1143,7 @@ None of the rows is a proven edge.
   `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
-  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`; every gate in
+  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
