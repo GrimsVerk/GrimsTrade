@@ -239,6 +239,10 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
+   nw-fixedb-1 adds (single-series annual NW gates, descriptive): fixed-b again acts only on the
+   ordinary small-T floor and only partly (W65 sized, W62 7.35%), not on overlap or slow-outcome oversizing,
+   and in single-series rules with placebo ranks it moves size by <= 0.75 points: no reason to
+   adopt it as a gate change there; at most a more honest displayed cut on short samples.
 9. Not adopted, open: tp-realtime-1's (#315) R4: any future gate or trade on a model term premium
    takes real-time (expanding, >= 120 months) ACM parameters as its gate cell, full-span shown
    beside.
@@ -360,7 +364,9 @@ queue give the item):
 - WIDER (wide-46): agency-level final rules mapped to industries, industry minus market (queue 18(a)).
 - DEEPER (wide-46): Federal Register annual page counts from 1936 as a pre-1995 sample (queue 18(b)).
 - DEEPER (dk-smallt-1): FBe (fixed-b on the dose's effective periods) on the other panel designs, SK's conservatism on W53, a tighter leak rule for S nulls of slow doses.
-- WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71); check annual-size-1 first.
+- WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71): DONE (nw-fixedb-1, do not redo; descriptive): on the gates' designs (annual-size-1 / size-post1950-1 draws regenerated exactly) abs t >= 2 vs fixed-b vs wild vs block wild bootstrap, max over AR nulls: W62 8.5 / 7.35 / 4.9 / 5.8%, W65 8.2 / 7.0 / 5.6 / 5.7%, W71 10.9 / 9.3 / 7.7 / 5.4%, W69 50.4 / 46.8 / 37.1 / 19.4%, W68 conservative (<= 6.0%); fixed-b only partly corrects the one-year floor (sizes W65, not W62), not W71's 3-year overlap nor W69's slow outcome; the block bootstrap sizes W71 but costs material power in 20 of 26 cells; in the gates' full rules a fixed-b cut moves size <= 0.75 and power <= 1.9 points (the placebo ranks bind); proposal condition not met; W70 is a DK panel gate (out of scope). Follow-ups in `research/nw-fixedb-1.md`.
+- DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
+- WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
 - DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
