@@ -246,6 +246,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 9. Not adopted, open: tp-realtime-1's (#315) R4: any future gate or trade on a model term premium
    takes real-time (expanding, >= 120 months) ACM parameters as its gate cell, full-span shown
    beside.
+   Applied as a card's own choice by tp-rt-gate-1 (W78, real-time t -0.35, full-span shown +2.57,
+   which would also have failed the S kill by 0.01): no verdict turned on it yet.
 
 ## Run lead 2 2026-12-02 (evening; handoff)
 
@@ -350,7 +352,10 @@ queue give the item):
 - DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
 - WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
-- WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
+- DONE (tp-rt-gate-1, not yet folded by a summary; do not redo): W78 `tp-realtime-return` fails: the real-time ACM TP10 (R4) on the four countries' relative OECD 10-year excess m+3..m+14, t -0.35, ranks 26/41 and 27/41, S percentile 40.9 (95% abs t 3.34); full-span dose shown +2.57, just under its own S 95% abs t 2.58; ts-carry's mechanism; 77 gates. `research/tp-rt-gate-1.md`.
+- DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
+- WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
+- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
 - DONE (zc-widen-1, data only): JP zeros bootstrapped from MoF 1974- (10y 1986-07-), US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (monthly averages); `research/zc-widen-1.md`. ECB AAA and Norges Bank zero: robots.txt disallows Anthropic agents (manual download by a person only).
 - WIDER (zc-widen-1): the uniformly zero-priced curve panel is now five countries (CA, CH, GB, US + JP bootstrapped, 10y legs from 1986-07): W76 `curve-carry` / W74's ACM TP on five, fresh card (S-null condition), knowing W74/W76.
 - WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
@@ -753,7 +758,9 @@ summary-18 itself.
    hoc P / Q split: P dynamics 1.02-1.04 in CH, GB, US; in CA P, Q and the basis offset, driven
    by its 1990s); rolling 120 months explodes in CA/GB; US RT vs published ACM 0.71 (FS 0.96).
    Recommendation (not adopted): any future gate on a model TP takes real-time parameters as its
-   gate cell; follow-ups in `research/tp-realtime-1.md`;
+   gate cell; follow-ups in `research/tp-realtime-1.md`; (h1b) DONE (tp-rt-gate-1, do not redo):
+   W78 real-time ACM TP10 as a predictor of the four countries' relative 10-year excess (W66's
+   design) fails, t -0.35, S 95% abs t 3.34; full-span shown +2.57; `research/tp-rt-gate-1.md`;
    (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    DONE (wide-47, #316, do not redo): W76 `curve-carry` (the trade's own carry, zero curves CA CH
