@@ -608,6 +608,48 @@ def posthoc_report() -> str:  # pragma: no cover - needs the cache
             f"| {name} | {d.t_periods} | {er[0]:.1f} / {tr[0]:.2f} | {m(es)} | {m(ts, 2)} | "
             f"{m(ei)} | {m(ti, 2)} |"
         )
+    lines += [
+        "",
+        "## FBe: fixed-b with b = (L + 1) / effective periods of each draw's own dose",
+        "",
+        "Post hoc variant (not carded): the critical value of FB with T replaced by the draw's "
+        "effective periods (the dose's leverage spread, above; needs no outcome). Size and power "
+        "(%) on the card's draws; FB and SA from the card's run beside it.",
+        "",
+        "| Design | cell | FBe size | FB size | FBe power | FB power | SA | median FBe cv |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name in DESIGNS:
+        f = cache_dir() / f"{name}.npz"
+        if not f.exists():
+            continue
+        d = load_design(name)
+        z = np.load(f)
+        cvs = d.cvs()
+        sb = d.sub
+        q, pm = sb.q, onehot(sb.p0, sb.np_)
+        xs = g5.row_values(d.p, s_doses(d, N_DRAWS), 0)
+        xi = np.random.default_rng([LANE_SEED, d.idx, 1]).standard_normal(xs.shape)
+        eff = {
+            "S": eff_periods(xs - q @ (q.T @ xs), pm)[0],
+            "I": eff_periods(xi - q @ (q.T @ xi), pm)[0],
+        }
+        er = eff_periods(
+            (lambda x: x - q @ (q.T @ x))(g5.row_values(d.p, d.grid[:, :, None], 0)), pm
+        )[0][0]
+        for c in CELLS:
+            cv = np.array([fixed_b_cv(float(e), d.p.lags) for e in eff[c[0]]])
+            st = cell_stats(z, c, cvs)
+            fs = 100 * float((np.abs(z[f"{c}/t0"]) >= cv).mean())
+            fp = 100 * float((np.abs(z[f"{c}/t1"]) >= cv).mean())
+            lines.append(
+                f"| {name} | {c} | {fs:.1f} | {st['size']['FB']:.1f} | {fp:.1f} | "
+                f"{st['power']['FB']:.1f} | {st['power']['SA']:.1f} | {np.median(cv):.3f} |"
+            )
+        lines.append(
+            f"| {name} | real dose | eff. periods {er:.1f} -> FBe cv "
+            f"{fixed_b_cv(float(er), d.p.lags):.3f} | | | | | |"
+        )
     return "\n".join(lines) + "\n"
 
 
