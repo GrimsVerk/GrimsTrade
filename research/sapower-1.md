@@ -1,4 +1,4 @@
-# sapower-1: at equal size most of the IAAFT rank's 18-point raw cost is t alone's oversize (7.0 / 0.5 points left: moderate in PS, cheap in PI); the S kill costs 0.2-2 points; the full rule stays weak (37-38%)
+# sapower-1: at equal size most of the IAAFT rank's 18-point raw cost is t alone's oversize (7.0 / 0.5 points left: moderate in PS, cheap in PI); the S kill costs 0.2-2 points against t alone (the card's (b) - (c) is 0 by construction); the full rule stays weak (37-38%)
 
 Methods lane `sapower-1`, 2026-12-03 (UTC; DEEPER, simulation, descriptive). Branch `sapower-1`
 (from `main` 04b5347). From w73-power-1's (#322) first follow-up. Research only: no strategy, no
@@ -7,7 +7,8 @@ comes from w73-power-1's cached per-draw statistics (PS / PI, 1,000 draws, tau 0
 1,000).
 
 Card [`cards/sapower-1.md`](cards/sapower-1.md) pushed before any number (e8a76ae); code
-`research/lib/sapower1.py` pushed before the first run (91be5cb); offline tests
+`research/lib/sapower1.py` pushed before the first run (91be5cb); run 2 (same cache and seeds, c943f5f) added the two carded
+comparisons (h) - (e) and (b) - (e), which the first run's code had left out; all other numbers unchanged; offline tests
 `tests/test_sapower1.py`. Table: [`results/sapower-1.md`](results/sapower-1.md).
 
 ## Question
@@ -70,7 +71,7 @@ undersized rule at its raw lines: SO costs equal the raw costs except where t al
    larger: moderate.** PS's 7.0 is 2.4 bootstrap SEs from zero and 0.7 SE above the cheap line,
    so "moderate" is not firm. Of the raw 18.2 / 18.5 points, 11.2 / 18.0 are t alone's oversize
    (size correction), not power loss. On top of the S kill, (h) - (c) is 5.0 / 0.3 (cheap at the
-   card's <= 5 line; PS exactly 5.0).
+   card's <= 5 line; PS exactly 5.0; under SA (c) = (b), so this is t + S vs t + IAAFT, not IAAFT on top of S).
 2. **S kill: cheap.** By the card's line (b) - (c) the SA cost is exactly 0, but only because
    the rank rules are already under 5% without the S kill and SA removes the S line; the
    informative comparison is t + S vs t alone at equal size: 2.0 / 0.2 points (cheap). The S
@@ -93,8 +94,8 @@ expensive (got 0.2-2.0, cheap: wrong, the S kill is nearly all size correction);
 < 1 (got 1.7-2.0: cheap, but above 1); full rule SA 35-45% weak (got 36.7 / 38.0: right); t + S
 best and within 2 SE of the full rule (best: right; within 2 SE in PI, 2.2 SE in PS).
 
-**No verdict or count change:** W73 stays killed by R73; counts as on `main` after summary-19:
-127 mechanisms, 29 tested by a strategy, none passed; 77 gates, five kill-only passes; bar
+**No verdict or count change:** W73 stays killed by R73; counts as on `main` after summary-19 and W79 (#332):
+127 mechanisms, 29 tested by a strategy, none passed; 78 gates, five kill-only passes; bar
 0.00079.
 
 ## Limits
