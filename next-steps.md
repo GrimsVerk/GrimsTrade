@@ -431,9 +431,12 @@ and 14.1% past abs 2):
 - WIDER (era-screen-1): the same curve on the post-1950 panel designs with DK t (W38 / W59), joined with era-break-1's WIDER panel follow-up.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
 - DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
-- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
+- DONE (si-swap-2): WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n: no S excess in any (real outcome S 5.1 / 4.5 / 9.2%, 2,000 draws), all three 'unresolved'; W41n's design oversized by itself (iid x iid 7.8%, S x iid 11.0%).
 - DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
-- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
+- DONE (sapower-1, not yet folded by a summary; do not redo; descriptive, nothing adopted): DEEPER (w73-power-1): size-adjusted power of W73's rule variants from w73-power-1's cached draws (one t margin per rule, set so <= 5% of tau-0 draws pass). At tau 3 (PS / PI): of the IAAFT rank's raw 18.2 / 18.5 points, 11.2 / 18.0 are t alone's oversize; its equal-size cost 7.0 (bootstrap SE 2.9) / 0.5 (2.3): moderate in PS, cheap in PI (larger read: moderate, not firm); the S kill at equal size costs 2.0 / 0.2 against t alone (cheap: its raw 6-9 points are size correction); shifted 1.7 / 2.0 (cheap); the full rule cannot reach 5% by its t margin (ranks alone 3.7 / 4.0%) and stays weak (36.7 / 38.0%); t + S (sized line S 95% minus 0.38-0.53) is the best sized variant, +6.7 (2.2 SE) / +2.3 (1.0 SE) over the full rule. `research/sapower-1.md`.
+- DEEPER (sapower-1): size-adjust the rank cuts too (randomised rank cut or the placebo p-value as a continuous margin) so every variant sits at exactly 5%, then re-read the IAAFT and shifted costs.
+- DEEPER (sapower-1): t + S with the S line at the S null's own 90 / 95 / 97.5% abs t (needs the nested S t's per draw: one rerun of w73-power-1's cells storing them), to see whether a usable (not oracle) S line reaches t alone's sized power.
+- WIDER (sapower-1): the same size-adjusted comparison on #317's proposed second common-dose design (equal-weight world series, NW); joins w73-power-1's WIDER item.
 - DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
 - WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
 - DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
@@ -449,11 +452,16 @@ and 14.1% past abs 2):
 - DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
 - WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
 - DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
-- WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
+- DONE (si-swap-2): WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n: SI = S in all three; SI > S in 1 of 6 panel designs (W63 only), not common; no max(S, SI) kill line proposed.
+- WIDER (si-swap-2): SI vs S on the real outcome for panel-dk-size-1's designs (W53-W57, W59) and the panel gates carded after #284 under the S-null kill condition (cached); card a max(S, SI) line only if SI > S in at least a third of them.
+- DEEPER (si-swap-2, low priority): W41n's small-T DK floor (iid x iid 7.8%, S x iid 11.0%, S 95% abs t 2.41) with fixed-b critical values (nw-fixedb-1's tool).
 - DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
 - WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
 - DONE (tp-country-1, not yet folded by a summary; do not redo; descriptive, no gate, no count): W78's seen per-country cells calibrated: CH +4.13 and US +3.40 are 'unusual' (own IAAFT P(t >= obs) 0.8% / 1.8%, above every clean shifted calendar), and so is the max over four (joint shared-phase P(max t >= 4.13) 1.9%); not trend drift (+ trend: +4.16 / +3.13). Post hoc: the own term spread as control takes them to +1.25 / +0.94 (ordinary); the spread alone gives +2.4 to +5.5 in all four: the cells are the term spread's time-series predictability (ts-carry's mechanism), not the TP. `research/tp-country-1.md`.
-- WIDER (tp-country-1): a carded time-series gate of the local term spread on the local 10-year excess (next 12 months) on unseen data (zc-widen-1's JP zeros from 1986-07, US McCulloch-Kwon 1946-1991), own IAAFT and clean circular shifts gating; ts-carry's mechanism; low prior (relative versions W76, W78 failed; ts-carry dead on TLT).
+- DONE (spread-unseen-1, W79; not yet folded by a summary; do not redo): WIDER (tp-country-1): the carded time-series term-spread gate on unseen data. Own y10 - y1 zero spread on the own 10-year zero excess over cash, m+2..m+13, NW 18, two single series joined by a conjunction (both must pass; linear earlier-only clean shifts k 25..103 and own IAAFT gating, the card's choice). W79 fails on the US leg: US McCulloch-Kwon 1952-1990 t +1.70, ranks 1/41 shifted and 7/41 IAAFT; JP bootstrapped zeros 1986-2024 t +3.16, ranks 1/41 and 1/41 (passes its leg; #272 regime line FLAG). ts-carry's mechanism, 78 gates. Record `research/spread-unseen-1.md`.
+- WIDER (spread-unseen-1): the same carded rule on the cache's other unseen zero samples: GB BoE 1970-01 .. 1994-12 and JP 1974-09 .. 1986-06 (y5 - y1 on the 5-year zero); does JP's pass or the US miss recur? Low prior.
+- DEEPER (spread-unseen-1, methods): single-series size of this design (NW 18, 12-month overlap, persistent spread, ~460 rows) under IAAFT and AR(1) null doses, to put US +1.70 and JP +3.16 on a calibrated scale.
+- DEEPER (spread-unseen-1, method): when may a lane card a conjunction of single-series gates instead of a panel? Here it alone decided W79's verdict (a JP-only gate would have been a kill-only pass); write the convention down before the next multi-sample single-series card.
 - DEEPER (tp-country-1, method): give shown single-series NW t on slow doses an own-IAAFT percentile beside them as a standing record convention.
 
 Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
@@ -670,7 +678,7 @@ PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-c
    the same outcome swap for W50, W63: DONE (outcome-swap-1, do not redo; descriptive): W50 'outcome-panel x
    common-timing driven, like W38' (real outcome S 11.0 / SI 7.4 / iid dose 7.2%, iid outcome S 7.0%), W63
    'outcome-panel driven, not common timing (weak)' (real outcome S 11.0 / SI 13.0 / iid dose 7.3%, iid
-   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; its DEEPER item DONE (w63-si-1, do not redo; descriptive): on W63 SI is stricter than S on the real outcome (5,000 draws: 12.4 vs 10.5%, 95% abs t 2.56 vs 2.36) but not on persistent synthetic outcomes (spectral S 12.0 / SI 10.6%, AR(1) 9.1 / 9.3%), so the SI premium is the real path's, no SI kill line proposed (`research/w63-si-1.md`); the small-T /
+   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; its DEEPER item DONE (w63-si-1, do not redo; descriptive): on W63 SI is stricter than S on the real outcome (5,000 draws: 12.4 vs 10.5%, 95% abs t 2.56 vs 2.36) but not on persistent synthetic outcomes (spectral S 12.0 / SI 10.6%, AR(1) 9.1 / 9.3%), so the SI premium is the real path's, no SI kill line proposed (`research/w63-si-1.md`); the same swap for W39, W41, W41n DONE (si-swap-2, do not redo; descriptive): no S excess in any (S x real outcome 5.1 / 4.5 / 9.2%), all 'unresolved', SI = S in all three, so SI > S in 1 of 6 panel designs, no max(S, SI) kill line (`research/si-swap-2.md`); the small-T /
    fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
    on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
    5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
@@ -906,6 +914,10 @@ PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-c
    not low-frequency power, long memory or a near-unit root; post hoc, B's power is weighted
    toward the outcome's sharp long-cycle peaks (mainly the 122-month bin; R 1.80); the S kill
    handles it. `research/dk-bspec-1.md`.
+   (m5) DONE (sapower-1, do not redo; descriptive): size-adjusted power of the same variants from
+   w73-power-1's cached draws: at equal size the IAAFT rank costs 7.0 / 0.5 points at tau 3 (11-18 of its
+   raw 18 are t alone's oversize), the S kill 2.0 / 0.2 (cheap), shifted 1.7 / 2.0; full rule weak (37 / 38%);
+   t + S best sized. Follow-ups in `research/sapower-1.md`.
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
