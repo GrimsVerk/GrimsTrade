@@ -661,6 +661,11 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    gate cell; follow-ups in `research/tp-realtime-1.md`;
    (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
+   DONE (wide-47, #316, do not redo): W76 `curve-carry` (the trade's own carry, zero curves CA CH
+   GB US only, ts-carry's mechanism): t +2.67, ranks 1/41 shifted and 1/41 IAAFT, but S-null
+   percentile 96.1 with 95% abs t 2.99: FAIL on #284's condition alone; no controls t +1.00,
+   2008-2024 +0.76; R76 (par JP SE DE NO) not run; follow-ups in `research/wide-47.md` ((h2a)
+   DEEPER: a fresh carded par-country carry gate; (h2b) method: DK size with four countries);
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
    3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
