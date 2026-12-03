@@ -381,6 +381,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- era-screen-1 (in flight, 2026-12-03): the era-dummy screen as a curve over break years 1960-2005 on the post-1950 designs (card `research/cards/era-screen-1.md`).
 
 ## Lane queue (each from `main`)
 
