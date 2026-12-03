@@ -690,6 +690,15 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    6.9-8.3%); post hoc, the era-dummy t names the side that breaks in all five designs; W71's half
    pattern is ordinary (15-20% of nulls with full t 1-2). Follow-ups in
    `research/size-post1950-1.md`.
+   (m) DONE (wide-45, #311, do not redo; wide-43's WIDER follow-up): W73 `contraction-prevalence-
+   monthly` (share of 17 OECD economies with higher harmonised unemployment than a year earlier,
+   ALFRED real-time vintages from 2013-06, against the 21 French markets' USD excess, 1984-2024)
+   passed kill-only (DK t +3.42, ranks 1/41 and 1/41, above the #284 S 95% abs t 2.93) and was
+   killed by its replication R73 (1971-1983, US outcome, t +0.97, rank 11); counted under W38.
+   Open: (m1) DEEPER: the size of W73's full rule (both families plus the S kill) for a common,
+   non-demeaned world dose against a world outcome, with S draws of B as the null dose, card
+   first; (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
+   with a fixed read date (not a gate).
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
