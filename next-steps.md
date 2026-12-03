@@ -457,6 +457,7 @@ Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-s
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-country-1 is done
 (#330, record `research/tp-country-1.md`).
 - era-screen-1: PR #331 open (DONE line above).
+- sapower-1: running (DEEPER, w73-power-1 follow-up: size-adjusted power of W73's rule variants from w73-power-1's cached draws; card `research/cards/sapower-1.md`); PR expected by 09:25 UTC.
 
 ## Lane queue (each from `main`)
 
