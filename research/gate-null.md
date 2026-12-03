@@ -997,3 +997,18 @@ W68 design with the step at 1x and 21-26 points on W69's design without a step a
 reading: fixes size with a material cost, so **proposed only** for gates whose dry run shows the
 1914 easy-side FLAG, with DUM preferred (DUM and DEM within 2 points). Post hoc: the false passes
 need a large outcome era shift (W69 1.27 SD; W68's 0.38 SD gave none). W68 and W69 stay FAIL.
+
+## W38's S-null excess: card's label "outcome-panel driven, not the war rows alone"; W38 resting on 1920-1921: card's read "ordinary" (86.7th); post hoc (not carded) 90.4th against 197 matched S draws, past the card's 90 line (would read 'unusual'; no label rests on it) (w38-anatomy-2, 2026-12-03)
+
+**Method note, descriptive only; nothing re-scored.** `w38-anatomy-2.md` (card
+`cards/w38-anatomy-2.md`, next-steps 14(g3) and 14(j3a)). On panel-snull-2's 1,000 S draws of
+W38's dose (regenerated exactly): an iid outcome gives 9.0% past |2| (every dose family 8.1-9.2%,
+the floor of a 2-lag DK t on 30 outcome years); the real outcome gives 18.8% with S, 10.1% with
+independent phases per market, 18.7% with normal-score dose values, 8.9% with an iid dose (iid-dose cells corrected after review: a
+set-order bug; labels unaffected);
+synthetic AR(1), Gaussian common factor and permuted-year outcomes give 11-13%. Without outcome
+years 1920, 1921 and 1947 the S rate is 16.5%, an ordinary drop (31st percentile of 200
+pseudo-episode drops of the same shape). Card's label: **outcome-panel driven, not the war rows
+alone**. The true slope's best adjacent outcome-year pair (1920-1921, 58% of b) sits at the 86.7th
+percentile of lomo-null-1's 60 matched null fits (**ordinary**; post hoc (not carded) 90.4th against 197 matched S
+draws, past the card's 90 line: would read 'unusual'; no label rests on it). No verdict or count changes.
