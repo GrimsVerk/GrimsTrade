@@ -460,7 +460,6 @@ Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-s
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-country-1 is done
 (#330, record `research/tp-country-1.md`).
 - era-screen-1: PR #331 open (DONE line above).
-- era-oos-1: PR open (DONE line above).
 
 ## Lane queue (each from `main`)
 
