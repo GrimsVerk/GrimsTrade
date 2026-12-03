@@ -361,6 +361,9 @@ queue give the item):
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
 
+- zc-widen-1 (WIDER, data, from 07:45 UTC): loaders for more keyless zero curves (ECB AAA,
+  Norges Bank zero, bootstrapped JGB zeros, pre-1990 sets); data only, no gate.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
