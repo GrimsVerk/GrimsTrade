@@ -652,7 +652,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "contraction-prevalence-monthly.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    print(f"outcome months {ym(rows[0][1] + 1)} .. {ym(max(r[1] for r in rows) + H)}")
+    print(f"outcome months {ym(min(r[1] for r in rows) + 1)} .. {ym(max(r[1] for r in rows) + H)}")
 
 
 if __name__ == "__main__":
