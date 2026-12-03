@@ -273,11 +273,30 @@ committed after #284 merges (`docs/DECISIONS.md`, `research/protocol.md` last se
 stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (g2) the same null
 on W38, W39, W41, W50, W63 (done, #305).
 
-Lanes in flight at the time of writing (22:55 UTC; open PRs): #284 panel-dk-size-1 (review fixes applied, lead decision recorded),
-#292 acf-rule-1 (in review; is lag-1 acf the right trigger for the second placebo family), #293
-panel-tdrop-1 (k-market drops of past panel gates' true t; queue
-14(i2)), #295 wide-41 (W68 credit-boom breadth as a world crash dose; queue 16(d)), #296
-w66-capital-1 (W66's capital part by episode and source).
+Merged after summary-16 (#290, 22:26 UTC); summary-17 folds them into
+`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,368 tries
+(54 new, 53 of them distinct; one duplicate, see SUMMARY),
+N 1,178, N_eff 534, z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed;
+68 gates, four kill-only passes, each killed by its replication; bar 0.10 / 127 = 0.00079 (W42,
+W52, W67 unused).
+- #292 acf-rule-1: lag-1 acf misses jittery persistence (only W63); synthetic size kept (4.3-5.7%), no rule change; W63 clean 9.0% -> 5.5% under "both"; shown line proposed, not adopted.
+- #293 panel-tdrop-1: no 1-3-market drop halves W53's true t (no null); 11 of the other 13 halved by a single or pair drop.
+- #295 wide-41: W68 `credit-boom-breadth` fails (t -1.16, rank 10/41; kill-only, 1889-1934; W51's mechanism; R68 not run).
+- #296 w66-capital-1: by the card's rule W66's capital part is not one episode (2021-2023 42%); post hoc partly 2021-2023 short-rate repricing, not mostly.
+- #297 commod-flip-1: no carded mechanism explains the commodity flip; in the mean, not the vol; CCY4's book gain is share plus a cheaper override.
+- #284 panel-dk-size-1: S-null DK t past |2| in 6-35%, "both" 10.9% / 10.3% false passes for W53 / W56; lead call above (kill-only).
+- #299 chf-drop-1: not Switzerland's: W63 Japan's by the card's rule (t -0.70 -> -0.15), W66 no single country's.
+- #298 lomo-null-1: "rests on <= 2 markets" ordinary in 6 of 7 gates; W38 "more concentrated", just (91st percentile).
+- #300 wide-42: W69 `debt-breadth` fails on the IAAFT rank (t +5.87, ranks 1/41 and 3/41; kill-only, 1880-1934); new mechanism; 66 gates.
+- #301 w38-sweden-1: W38's Sweden weight is joint dose x returns, mostly outcomes 1920-1921; card's data rule "data quirk", post hoc a shared post-WWI rebound.
+- #302 annual-size-1: pre-1939 JST world designs: W68's conservative under every rule; on W69's slow outcome NW t no evidence (|t| >= 2 in 28-50%), forward calendar alone oversized (7.1-11.0%), IAAFT sized; 1914 step breaks every rule there; cell R partly aligned (disclosed, upper reading); no verdict change; 16(l).
+- #304 wide-43: W71 `contraction-prevalence` fails (t +1.58, ranks 4/41 and 4/41; 1951-2016; W38's mechanism; R71 not run); 1984-2016 t +3.53 a shown cell, not a lead; 67 gates.
+- #303 zc-curve-1: keyless curves cached; W70 `inflation-uncertainty-curve` fails on the wrong side (DK t -2.49, ranks 41/41 and 40/41; #284 condition fails too), largely from mixing zero and par pricing (reviewer's post hoc check, all as par t -0.24); W24's mechanism; 68 gates.
+- #305 panel-snull-2: S null on the older panel gates: by the card five of six rules keep their size; W38 7.1% (upper bound) over the line, 4.6% post hoc with its full rule; |t| >= 2 in 18.8% (W38), 11.0% (W50, W63); not re-scored.
+
+Lanes in flight at the time of writing (summary-17 pass 2, 23:50 UTC): none apart from summary-17
+itself. All lanes listed as in flight by summary-16 (#284, #292, #293, #295, #296) are merged,
+as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 panel-snull-2.
 
 ## Lane queue (each from `main`)
 
@@ -589,17 +608,19 @@ w66-capital-1 (W66's capital part by episode and source).
    countries paid less?), 16 markets x 69 years, counted under W62;
    (d) WIDER, from wide-38 (#286): world credit-boom breadth as a crash-warning card (its F1
    dispute with `credit-boom-leverage`, survey-8, parked; wide-38's channel check, corr +0.30
-   with crisis clusters, is post hoc): in flight as #295 wide-41 (W68);
+   with crisis clusters, is post hoc): DONE as #295 wide-41 (W68 fails, t -1.16, rank 10/41);
    (e) wide-35's unpicked candidate K4 `contraction-prevalence` (share of the 21 markets'
    economies with rising unemployment as a world bad-times dose; score 5, untested): DONE (wide-43, #304, do
    not redo): W71 fails on 1951-2016 (t +1.58, rank 4 of 41; counted under W38's mechanism; R71 not
    run; shown cell 8 (not gating, about three recessions, not a lead): 1984-2016 t +3.53, 1951-1983
    -0.96); follow-ups in `research/wide-43.md`;
-   (f) in flight at summary-16 (22:55 UTC): acf-rule-1 (#292, in review), panel-tdrop-1 (#293,
-   queue 14(i2)), wide-41 (#295, (d)), and #284 panel-dk-size-1 (review fixes applied, lead
-   decision recorded). Do not start these again. Merged/done: w66-capital-1 (#296, see (i)), wide-39 (W66, #291),
-   wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289, 14(i1)), jst-credit-smooth-1 (#287,
-   13(b); wide-38's DEEPER follow-up);
+   (f) in flight at summary-17 (pass 2): none. Merged/done (do not start again): panel-snull-2
+   (#305, 14(g2)), zc-curve-1 (#303, (h); W70), wide-43 (#304, (e); W71), annual-size-1 (#302, see
+   (l)), acf-rule-1 (#292), panel-tdrop-1 (#293, 14(i2)), wide-41 (#295, (d)),
+   panel-dk-size-1 (#284, 14(g)), w66-capital-1 (#296, see (i)), chf-drop-1 (#299, see (j)),
+   commod-flip-1 (#297, 11(f)), lomo-null-1 (#298, 14(i3)), wide-42 (#300, W69), w38-sweden-1
+   (#301, 14(j3)), wide-39 (W66, #291), wide-40 (#294), dfa-grid-1 (#288), irish-dose-1 (#289,
+   14(i1)), jst-credit-smooth-1 (#287, 13(b); wide-38's DEEPER follow-up);
    (g) from dfa-grid-1 (#288): any future rolling DFA/Hurst dose averages F^2 over box offsets
    (or uses all overlapping boxes) before its gate (recommended, not binding; `wide35.dfa_alpha`
    stays unchanged); W60/W63 are not reopened;
