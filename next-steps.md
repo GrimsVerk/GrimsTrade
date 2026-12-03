@@ -372,6 +372,9 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- `tp-rt-gate-1` (WIDER, usage run lead 3): gate W78, the real-time ACM TP10 as a predictor of the
+  four zero-curve countries' relative bond excess returns (W66's design, S kill); card
+  `research/cards/tp-rt-gate-1.md`.
 
 ## Lane queue (each from `main`)
 
