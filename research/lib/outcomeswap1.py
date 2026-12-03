@@ -10,7 +10,8 @@ Imports (no copies): `panelsnull2` (gate loaders, S seed, grid helpers), `paneld
 (`shared_phase`, `demean`), `patentgate1`, `inflmemxc1`, `wide25`. No download: cached files
 only (untrusted downloads: run with `python -I`).
 
-    uv run python -I research/lib/outcomeswap1.py     # -> research/results/outcome-swap-1.md
+    uv run python -I research/lib/outcomeswap1.py          # -> research/results/outcome-swap-1.md
+    uv run python -I research/lib/outcomeswap1.py posthoc  # -> results/outcome-swap-1-posthoc.md
 """
 
 from __future__ import annotations
@@ -233,7 +234,69 @@ def run_gate(name: str, L: list[str]) -> dict[str, Any]:  # pragma: no cover - n
     return {"ok": True, "rates": rates, "label": full}
 
 
+def posthoc() -> str:  # pragma: no cover - needs the cache
+    """Post hoc (after the card's run; not carded): dose-only diagnostics of S and SI, no fit:
+    pooled within-market acf (`paneldksize1.pooled_acf`) and mean pairwise cross-market
+    correlation (every 50th draw), median over draws, against the real dose."""
+    import paneldksize1 as pdk
+    import panelsnull2 as ps2
+
+    def mpc(x: np.ndarray, mask: np.ndarray) -> float:
+        out = []
+        for j in range(0, x.shape[2], 50):
+            v = x[:, :, j]
+            c = []
+            for a in range(v.shape[1]):
+                for b in range(a + 1, v.shape[1]):
+                    k = mask[:, a] & mask[:, b]
+                    if k.sum() > 10:
+                        c.append(float(np.corrcoef(v[k, a], v[k, b])[0, 1]))
+            out.append(float(np.mean(c)))
+        return float(np.median(out))
+
+    L = [
+        f"# outcome-swap-1: post hoc dose diagnostics, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+        "Post hoc (after the card's run; not carded). Medians over 1,000 draws (pairwise "
+        "correlation: every 50th draw). Doses demeaned by period, so the mean pairwise "
+        "correlation sits near -1/(M - 1) in every column.",
+        "",
+        "| gate | statistic | real dose | S | SI |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for name, lags in (("W50", (1, 2)), ("W63", (1, 12, 36))):
+        g = ps2.load_gate(name)
+        gi = ps2.GATES.index(name)
+        mk, p0, grid, mask = ps2.dose_grid(g.dose)
+        rng = np.random.default_rng([ps2.SEED, gi, 1])
+        s = np.concatenate(
+            [pdk.shared_phase(rng, grid, mask, ps2.BATCH, demeaned=True) for _ in range(40)],
+            axis=2,
+        )
+        si = pdk.shared_phase(
+            np.random.default_rng([LANE_SEED, gi, 1]), grid, mask, N_DRAWS, demeaned=True,
+            shared=False,
+        )  # fmt: skip
+        for lag in lags:
+            r = float(pdk.pooled_acf(grid[:, :, None], mask, lag)[0])
+            L.append(
+                f"| {name} | pooled acf lag {lag} | {r:+.3f} | "
+                f"{float(np.median(pdk.pooled_acf(s, mask, lag))):+.3f} | "
+                f"{float(np.median(pdk.pooled_acf(si, mask, lag))):+.3f} |"
+            )
+        L.append(
+            f"| {name} | mean pairwise corr | {mpc(grid[:, :, None], mask):+.3f} | "
+            f"{mpc(s, mask):+.3f} | {mpc(si, mask):+.3f} |"
+        )
+    return "\n".join(L) + "\n"
+
+
 def main() -> None:  # pragma: no cover - needs the cache
+    if sys.argv[1:] == ["posthoc"]:
+        txt = posthoc()
+        (OUT.parent / "outcome-swap-1-posthoc.md").write_text(txt)
+        print(txt)
+        return
     L = [
         f"# outcome-swap-1: the outcome swap for W50 and W63, {datetime.now(UTC):%Y-%m-%d %H:%M} "
         "UTC",
