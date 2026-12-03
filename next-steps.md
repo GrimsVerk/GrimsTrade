@@ -643,9 +643,13 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    published ACM corr 0.97); W74 own-detrended relative TP10 at m+2 on W66's dose fails (t +0.54,
    ranks 21/41 clean shifts and 18/41 IAAFT, S-null percentile 64, 95% abs t 3.20); Wright's
    literal level form t -1.77; real-time parameters t -2.53; follow-ups in
-   `research/affine-tp-1.md`; (h1a) IN PROGRESS (tp-realtime-1, DEEPER methods, descriptive):
-   full-span against real-time (expanding) ACM TP10 per country, by decade, start window, and a
-   split of the gap (basis / VAR / prices of risk / short rate); (h2) WIDER: the 5y-10y trade
+   `research/affine-tp-1.md`; (h1a) DONE (tp-realtime-1, #315, do not redo; descriptive):
+   real-time (expanding, >= 120 months) ACM TP10 is a different series from full-span in all four
+   countries (decade gaps up to -3.4 pp in the 1990s, +0.5 to +0.9 pp in the 2010s; whole-span
+   level corr 0.15-0.61); the gap is the P-VAR's drift (VL share 1.00-2.60, P dynamics 1.02-1.08,
+   short-rate loadings and PC basis near 0 except CA's 1990s); rolling 120 months explodes in
+   CA/GB; US RT vs published ACM 0.71 (FS 0.96). Recommendation (not adopted): any future gate on a
+   model TP takes real-time parameters as its gate cell; follow-ups in `research/tp-realtime-1.md`; (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into

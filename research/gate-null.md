@@ -1012,3 +1012,17 @@ pseudo-episode drops of the same shape). Card's label: **outcome-panel driven, n
 alone**. The true slope's best adjacent outcome-year pair (1920-1921, 58% of b) sits at the 86.7th
 percentile of lomo-null-1's 60 matched null fits (**ordinary**; post hoc (not carded) 90.4th against 197 matched S
 draws, past the card's 90 line: would read 'unusual'; no label rests on it). No verdict or count changes.
+
+## Model term premia: real-time parameters give a different series; full-span TP levels carry look-ahead through the VAR (tp-realtime-1, 2026-12-03)
+
+**Method note, descriptive only; nothing re-scored.** `tp-realtime-1.md` (card
+`cards/tp-realtime-1.md`, affine-tp-1's follow-up 1). affine-tp-1's ACM 10-year term premium
+re-estimated month by month (expanding window, first value at month 120) against the same model
+on the whole span, CA, CH, GB, US 1995-2025: the card's rule reads **"different series" in all
+four** (decade mean gaps -1.5 to -3.4 pp in the 1990s, +0.5 to +0.9 pp in the 2010s; whole-span
+level correlations 0.15-0.61; 12-month changes 0.59-0.91). The gap is almost all drift in the
+P-VAR (its estimated long-run mean and persistence), not the short-rate loadings, the
+risk-neutral dynamics or the PC basis. A rolling 120-month window is worse (explosive in CA/GB).
+US real-time against the published ACM: 0.71, full-span 0.96. This is why W74's real-time cell
+flipped sign. **Recommendation (not adopted): a future gate on a model TP level takes
+real-time parameters as its gate cell, with full-span shown.** W74 stays FAIL; counts unchanged.
