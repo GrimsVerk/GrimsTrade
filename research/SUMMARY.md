@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6; updated 2026-12-02)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-03)
 
 The live rule is `tsmom12`: hold an asset only while its price is above where it was a year ago,
 otherwise cash. "Sharpe" below means return per unit of risk (higher is better). Agents now merge
@@ -205,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 68 gates, four
+- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 74 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -214,13 +214,19 @@ and run this repo; open pull requests are listed under "Still open".
   +3.50, rank 2 of 41 among both earlier-dose calendars and IAAFT surrogates, 2008-2023, leaning
   on few episodes; R45 on 2000-2008 t +0.54, rank 13; #230) and W53 `hh-credit` (the three-year
   change of household credit to GDP across 21 markets, 1978-2024: t -2.71, rank 1 of 41 in both
-  families; R53 on JST 1880-1977 t +0.73, rank 31; #255). W32 ranks 1 in every placebo family;
+  families; R53 on JST 1880-1977 t +0.73, rank 31; #255); W73 `contraction-prevalence-monthly` (the share
+  of 17 OECD economies with higher unemployment than a year earlier, real-time vintages from
+  2013, against the 21 French markets' USD excess, 1984-2024: DK t +3.42, rank 1 of 41 in both
+  families and above the S null's 95% |t| 2.93; R73 on 1971-1983, US outcome, t +0.97, rank 11;
+  #311). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
+  (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
   adopted) would have blocked W36 only (phase family by judgement; IAAFT not drawn), W32 and W45
   pass it (#239). Three passes in the 40 first gates before W46. #207 puts a null gate's
   false-pass rate at 1-3%, up to 5.5% with a slow premium in returns, so about 0.4-2 chance
   passes are expected; by #234's count three is ordinary (P(>= 3) 0.12 at a 3% false-pass rate,
-  0.36-0.39 by the gates' own rank rules), and replication caught all three (R53 later caught the fourth). All three are slow
+  0.36-0.39 by the gates' own rank rules), and replication caught all three (R53 later caught the fourth, R73 the fifth). All three are slow
   monthly US doses, the design #207 found liberal (post hoc, #234). **The shifted null can lean
   one way** (#248): when the outcome has a shared break, such as the post-2009 US rally, a slow
   dose that steps down at 2009 falsely passes a gate that predicts a negative slope 9-12% of the
@@ -285,15 +291,140 @@ and run this repo; open pull requests are listed under "Still open".
   (#286, W62's mechanism) and W66 (inflation uncertainty across countries, #291, counted under
   W24's mechanism), W68 `credit-boom-breadth` (#295, W51's mechanism), W69 `debt-breadth`
   (#300), W71 `contraction-prevalence` (#304, W38's mechanism) and W70
-  `inflation-uncertainty-curve` (#303, W24's mechanism); all but W53 failed at the gate. W42 and W52 are
+  `inflation-uncertainty-curve` (#303, W24's mechanism); 2026-12-03 added W74
+  `inflation-uncertainty-tp-level` (#309, W24's mechanism), W72 `storage-premium` (#310, W22's
+  mechanism by the lead's call), W73 with R73 (#311, W38's mechanism), W75 `rule-intensity`
+  (#314, W27's mechanism by the lead's call) and W76 `curve-carry` (#316, `ts-carry`'s
+  mechanism; failed on #284's S-null condition alone); all but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  W70 and W71). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W76). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-03 (night, #307-#317)
+
+Eleven merged PRs: six methods lanes (all descriptive, no verdict or count change, nothing
+adopted) and five gates (W72-W76; W73 a kill-only pass killed by R73). Counts after W76, checked
+against `gate-null.md` on main: **127 mechanisms, 29 tested by a strategy, none passed; 74 gates,
+five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 127 =
+0.00079**. W42, W52 and W67 are unused.
+
+- era-fix-1 (#307, methods, simulation): **card's reading rule: "fixes size with a material
+  cost: proposed only for gates whose dry run shows the 1914 FLAG on the easy side"; DUM
+  preferred.** On annual-size-1's AR cells with its own seeds (synthetic doses only, so no cell-R
+  leak), a 1914 dose-year dummy (DUM) or within-era demeaning (DEM) in every fit brings "both" on
+  W69's design with the aligned step from 9.7-12.8% to 1.8-3.4% (DUM) / 1.8-3.9% (DEM) on the
+  favoured sign, the acf rule from 11.2-19.3% to 3.4-4.0% (DUM) / 3.3-4.2% (DEM); no other cell lifted over the line for
+  "both" or the acf rule. Material power cost in 5 of 24 cells (W68's design with the step at 2x,
+  +9.6 to +12.9 points; phi 0.70 no step 1x, +6.2); gains of 21-26 points on W69's design without
+  a step. The remedies do not fix the slow outcome (|t| >= 2 still 20-44%, the forward calendar
+  still oversized at phi >= 0.9): only IAAFT keeps size there. Post hoc: false passes needed a
+  large outcome era shift (W69 1.27 SD; W68's 0.38 SD gave none). Proposed, **not adopted**: the
+  dummy in every fit for pre-1939 JST world gates with the easy-side FLAG.
+- w38-anatomy-2 (#308, descriptive): **card's label (g3) "outcome-panel driven, not the war rows
+  alone"; (j3a) card's read "ordinary" (86.7th percentile).** W38's S doses on an iid outcome
+  reject 9.0% at |t| >= 2 (every dose family 8.1-9.2%: the 30-year, 2-lag DK floor); on the real
+  outcome S 18.8%, independent phases per market 10.1%, an iid dose 8.9%; without the
+  war-adjacent outcome years (1920, 1921, 1947) still 16.5%, at the 31st percentile of
+  pseudo-episode drops; the dose's heavy tails play no part (normal-score dose 18.7%). The
+  excess needs the real outcome's year order meeting a common-timing dose. The true fit puts
+  58.0% of b on 1920-1921, at the 86.7th percentile of lomo-null-1's 60 matched null fits. Post
+  hoc (not carded): 90.4th against 197 matched S draws, past the card's 90 line (would read
+  "unusual"; no label rests on it). A review fix made the iid-dose column reproducible (labels
+  unaffected). W38 stays failed.
+- affine-tp-1 (#309): **W74 `inflation-uncertainty-tp-level` fails on t, both ranks and the
+  S-null condition** (Wright 2011's level claim: an ACM term premium fitted per country on the
+  CA/CH/GB/US zero curves, honesty checks H1-H4 hold, US TP10 against the published ACM corr
+  0.972; outcome own-detrended relative TP10 at m+2 on W66's dose, 1,636 rows 1991-2025): b
+  +0.352 pp per unit of D, DK t +0.54, rank 21 of 41 clean shifts and 18 of 41 IAAFT (gating), S
+  percentile 64.1 with 95% |t| 3.20 (the DK t is badly oversized on this level outcome: 22% of S
+  draws past |2|). Wright's literal level-on-level cell t -1.77; real-time parameters (cell 7) t
+  -2.53. No replication sample. Counted under W24's mechanism.
+- size-post1950-1 (#312, methods, simulation): **card's label: the post-war rules "keep their
+  size" on W62, W65 and W71's designs without a step** (acf rule <= 3.8 / 3.6 / 4.3%); annual-
+  size-1's split holds after 1950 in degree, card's literal label **"partly"** (bond-minus-bill on
+  W71's rows |t| >= 2 in 24-43% at phi >= 0.8; the earlier-dose calendar alone 7.8-9.9% at phi
+  0.90-0.95; "both" <= 4.4%). A 1984 dose step breaks the rules on the card-favoured side in
+  three designs (O62 acf rule 7.8-9.0%, "both" up to 8.9%; equity minus bond "both" 9.7-11.8%;
+  bond minus bill up to 12.7%) and on the card's other side in O65 (E 6.9-8.3%): the card's
+  screen (sign of the raw outcome shift) misnamed O65. Post hoc: the era-dummy t in each gate's
+  own regression names the broken side in all five designs; W71's half-sample pattern is
+  ordinary (14.7-20.3% of nulls with a full t of 1-2). Power against W65's own slope is 14-20%
+  ("both"). Proposed, not adopted: an era-dummy dry-run line; IAAFT gating at every acf on slow
+  outcomes.
+- wide-44 (#310): **W72 `storage-premium` fails** (US crude stocks ex SPR against their
+  same-month five-year norm as a theory-of-storage dose; WTI futures excess return over m+2..m+4,
+  EIA contracts 1 and 2; 333 months 1996-2023): b -4.19% per unit, t -0.28 (predicted < 0), rank
+  25 of 41 shifted and 13 of 41 phase surrogates (gating, acf1 0.96); both era lines flagged the
+  easy side and the shifted null leaned toward the predicted sign (median -0.71). R72 (natural
+  gas) not run. Review fixes: basis cell t -0.56 (first published +0.07 from a one-month-early
+  basis); the card's common-last-day month ends give t -0.35. **Counted under W22's mechanism
+  (`hedging-pressure`) by the lead's call at review, reversible by the owner**; the card had
+  argued a new mechanism.
+- wide-45 (#311): **W73 `contraction-prevalence-monthly` passes kill-only (t +3.42, ranks 1/41
+  and 1/41, above the S null's 95% |t|) and is killed by its replication R73 (t +0.97, rank 11 of
+  41).** Dose: the share of 17 OECD economies with a higher harmonised unemployment rate than a
+  year earlier (ALFRED vintages from 2013-06, the 2013 vintage with a fixed four-month lag
+  before); outcome each of 21 French markets' USD excess over m+1..m+12, 9,691 rows 1984-2024:
+  b +21.1% per unit (+5.66% per SD), S percentile 99.0, 95% |t| 2.93, S 20.9% past |2|; shifted
+  null median +1.46. R73 (1971-1983, up to ten economies, US outcome, 145 rows): b +18.0, t +0.97. The
+  gate re-measured years W71's shown cell had already seen (1984-2016, t +3.53), and the first
+  half is t +1.53. Counted under W38's mechanism; the fifth kill-only pass, the fifth killed by
+  replication.
+- wide-46 (#314): **W75 `rule-intensity` fails on the sign** (year-on-year growth of three months
+  of Federal Register final rules as a regulatory-risk premium on French Mkt-RF over m+2..m+4;
+  249 months 2004-2025): b -1.16% per unit, t -0.26 (predicted > 0), rank 30 of 41 shifted
+  (gating; IAAFT 31 of 41 shown, acf1 0.72). No shown cell reaches |t| 1.2; the slow cells' lean
+  (12-month horizon t +1.13) is post hoc with no null. No replication sample. **Counted under
+  W27's mechanism (policy-risk premium) by the lead's call at review, reversible by the owner**,
+  by the same standard as W72; the card had argued a new mechanism.
+- dk-smallt-1 (#313, methods, descriptive): **by the card's rule the S-null kill condition is
+  still needed on top of any small-T correction: yes for W38, W39 and W53; no correction meets
+  the card's proposal condition.** For an iid dose on an iid outcome the short panel's floor is a
+  small-T problem: |t| >= 2 rejects 8.4 / 6.0 / 5.9% (W38 / W39 / W53), fixed-b critical values
+  (`forward._ref`, 2.243 / 2.050 / 2.059) 5.8 / 5.4 / 5.1%, a wild bootstrap by period 5.2 / 5.5 /
+  5.4%, T - 1 df 8.0 / 6.2 / 6.5%. No correction fixes a slow common-timing dose meeting a
+  persistent or real outcome (W38 real best 11.4%; W53 about 30%, about 20% on draws not partly
+  aligned with the real dose, a post hoc finding of review); the nested S kill alone keeps size in
+  8 of 9 cells. The lane's own suggestion, **outside the card's rule and not adopted**: judge the
+  t condition of new panel gates against the fixed-b critical value instead of 2, beside the S
+  kill.
+- tp-realtime-1 (#315, methods, descriptive): **card's R1 "different series" in all four
+  countries; R2 "VAR / price-of-risk drift" in all four; R3 "start-sensitive" in all four (the US
+  only just).** Real-time (expanding, >= 120 months) ACM TP10 sits 1.5-3.4 pp below full-span in
+  the 1990s and 0.5-0.9 pp above in the 2010s (CH stays below); whole-span level correlations
+  0.15-0.61, 12-month changes 0.59-0.91; a rolling 120-month window explodes in CA and GB. The
+  shown P / Q / S split is post hoc in form (the card's split blew up in run 1): the drift is the
+  P dynamics in CH, GB and the US; in CA P, Q and the basis offset. US real-time against the
+  published ACM 0.71 (full-span 0.96). Consistent with W74's cell 7 sign flip. R4, a
+  recommendation **not adopted**: any future gate on a model TP takes real-time parameters as
+  its gate cell, full-span shown beside. W74 stays failed.
+- wide-47 (#316): **W76 `curve-carry` fails on #284's S-null condition alone** (relative carry of
+  the duration-neutral 5y-10y zero-curve trade, one pricing convention for all of CA, CH, GB and
+  the US; outcome the relative trade return over m+2..m+13, 1,614 rows 1991-2024): b +0.749% per
+  pp of carry, DK t +2.67, rank 1 of 41 clean shifts and 1 of 41 IAAFT (both gating), but S
+  percentile 96.1 with 95% |t| 2.99 (18.7% of S draws past |2|): the first verdict decided by the
+  #284 kill condition alone (this summary's reading of `gate-null.md`'s rows). The reviewer's checks (not carded): other S seeds 2.78-2.88, trimmed
+  S doses 3.10 / 2.97, all above 2.67. Without controls t +1.00; 1991-2007 t +2.23, after 2008
+  +0.76; Fama-MacBeth +0.74. R76 (par JP, SE, DE, NO) not run. Counted under `ts-carry`'s
+  mechanism; 74 gates.
+- common-dose-size-1 (#317, methods, simulation, descriptive): **card's label: W73's full rule
+  "keeps its size" on its own design**: nested false passes 1.6% (S), 2.1% (IAAFT), 2.0 / 1.9%
+  (AR(1) with B's lag-1 / lag-12 acf), leak-free 1.3-2.0%, below the nominal 5%. Components: the
+  DK t alone is oversized for doses with B's spectrum (one-sided 9.8-11.8%) but not for AR(1)
+  doses (4.3-5.2%); the shifted family alone passes 17-25% for every slow common dose; "t +
+  IAAFT" is sized. W73's shifted lean (+1.46) is ordinary under nulls with B's spectrum (9.0-11.4%
+  lean as far) and unusual under AR(1) nulls (2.3-4.3%). No power cells. Proposed, not adopted:
+  nothing beyond keeping the S kill mandatory for common doses (already the #284 convention).
+  W73 stays killed by R73.
+- `BAR.md` regenerated by this update in the order `research/register/README.md` states, after
+  merging main with #317: 5,396 tries (28 new since summary-17, one of them summary-18's own
+  note row, which quotes 5,395, the count before itself), N 1,178, N_eff 534, z 4.72 (unchanged; rows through 2026-12-03 04:15 UTC). `moments.jsonl` and `trials.json` did not
+  change.
 
 ## Verdicts of 2026-12-02 (late evening, #284, #292-#305)
 
@@ -882,8 +1013,8 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-02 23:50 UTC): no research lane; only this summary
-  (summary-17). main's red CI was fixed by #247, #252 and #257.
+- Open at the time of writing (2026-12-03 04:20 UTC): only this summary (summary-18); #307-#317
+  are merged. main's red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
@@ -922,7 +1053,9 @@ None of the rows is a proven edge.
   `panel-cycle-1.md`, `infl-memory-xc-1.md`, `w54-lomo-1.md`, `panel-lomo-2.md`,
   `acf-rule-1.md`, `panel-tdrop-1.md`, `w66-capital-1.md`,
   `commod-flip-1.md`, `panel-dk-size-1.md`, `chf-drop-1.md`, `lomo-null-1.md`,
-  `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; every gate in
+  `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
+  `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
+  `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
