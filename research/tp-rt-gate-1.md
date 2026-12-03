@@ -7,17 +7,23 @@ relative bond excess returns, W66's return design, the S null. Branch `tp-rt-gat
 no change to the gym, the daily runner or the live strategies. Train only: no curve or return
 after 2025-09.
 
-- Card [`cards/tp-rt-gate-1.md`](cards/tp-rt-gate-1.md), pushed before any number (309ec7f).
+- Card [`cards/tp-rt-gate-1.md`](cards/tp-rt-gate-1.md), pushed before any number (309ec7f, 08:06:16 UTC; the card's own
+  "about 08:10" is an estimate written before the commit and left unchanged, as the card is frozen).
   Gate id W78 (W77 is wide-48's, merged as #324 during this lane).
 - Code `research/lib/tprtgate1.py` and offline tests `tests/test_tprtgate1.py` (4) pushed before
   the dry run (951d328). It imports `affinetp1` (the frozen #309 model, `realtime_tp10`,
   `country_data`, `excess_returns`), `inflmemxc1` (W66's outcome, rows, fit, shifts), `wide39`
   (S null), `hhcredit1` (IAAFT) and `panelnull` (diagnostic) unchanged.
 - Dry run [`results/tp-realtime-return-dry.md`](results/tp-realtime-return-dry.md) (8c667eb):
-  every design check held. One real run, no code change in between or after:
+  every design check held. One real run, no code change in between (after review only the
+  scratch file's naming changed, below):
   [`results/tp-realtime-return.md`](results/tp-realtime-return.md) (98c2e0c).
 - The real-time and full-span TP series were computed once by the dry run and kept in a scratch
-  file outside the repo; the real run read that file (same code, deterministic fits).
+  file outside the repo. After review its name is keyed to `tprtgate1.snapshot_key()`, the sha256
+  of `affinetp1.py`, `zccurve1.py` and the zero-curve cache snapshot:
+  `161dada16be0353559cbbfa60ce076bddc63b6a532926ae97bc2ed153e40d0cb` (the code and cache used by
+  both runs; neither changed after them, so the outputs stand without a rerun). The real run read that file (same code, deterministic
+  fits).
 
 ## Design (the card's)
 
@@ -46,8 +52,9 @@ DK t -0.35, 1,351 rows; rank 26 of 41 earlier-dose calendars and 27 of 41 IAAFT 
 gating); shared-phase S null (1,000 draws, seed 7879): percentile 40.9, P(|t| >= 2) 24.4%, 95%
 |t| 3.34. FAIL on sign, t, both ranks and the S kill.**
 
-Nulls: shifted SD 1.92, median +1.99, 55% past |2| (t_k is +2 to +4 for k 25..69, where the
-within-country rho_k of the dose with its shift is +0.29 to +0.02, then turns negative); IAAFT SD
+Nulls: shifted SD 1.92, median +1.99, 55% past |2| (t_k is +1.9 to +4.0 for k 25..69, with
+the within-country rho_k of the dose with its shift +0.30 to -0.03, then t_k falls; rho_k stays near
+0 until k 87 and is negative from k 89); IAAFT SD
 1.30, median -0.08, 15% past |2|. The S null is very wide (24% of draws past |2|): a persistent
 level dose on four countries and an overlapping 12-month outcome.
 
@@ -80,7 +87,7 @@ the bottom.
 earn more over bills in the next year: t -0.35, at the 41st percentile of an S null whose 95% |t|
 is 3.34.** The cells agree in having |t| well inside that band, except the 1995-2007 half (t
 -3.29, wrong sign; the early real-time months are the noisiest, tp-realtime-1's R3) and the
-per-country time-series fits (CH +4.13, US +3.40), which are uncalibrated single-series DK/NW t
+per-country time-series fits (CH +4.13, US +3.40), which are uncalibrated single-series NW t
 on a slow level dose (no S null; a likely cause, not checked: in each country both series drift with the long
 fall in yields), so they read as shown, not as evidence.
 
@@ -108,8 +115,8 @@ positive than real-time 60% (**right**: +2.57 against -0.35).
 - Four countries, 29 years of rows, an overlapping 12-month outcome: low power (card: Power 0). The
   S null is the yardstick; at 24.4% past |2| the plain DK t would mislead here.
 - The shifted family uses W66's offsets (k 25..103) on a dose that starts in 1995: each shifted fit
-  loses up to 412 early rows. Its strong positive lean for k 25..69 coincides with positive rho_k
-  (0.29 to 0.02), i.e. shifted doses that still carry the true dose.
+  loses up to 412 early rows. Its strong positive lean for k 25..69 coincides with rho_k of
+  +0.30 to -0.03 (mostly positive), i.e. in large part shifted doses that still carry the true dose.
 
 ## Count
 

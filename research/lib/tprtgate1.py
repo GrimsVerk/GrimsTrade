@@ -15,6 +15,7 @@ Month index: `wide27.mi`, y * 12 + month - 1. TP in pp, returns in % (sums over 
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -44,7 +45,7 @@ SEED_SP_FS = 7880
 N_SP = 1000
 TP_MAX = 5.0  # shown cell 7: dose months with abs RT TP10 above this (pp) left out
 MIN_ROWS = 600  # dry-run design check
-SCRATCH = Path(os.environ.get("TMPDIR", "/tmp")) / "tp-rt-gate-1-tp.json"
+SCRATCH_DIR = Path(os.environ.get("TMPDIR", "/tmp"))
 
 Panel = dict[str, dict[int, float]]
 
@@ -112,10 +113,31 @@ def country_tp(c: str) -> dict[str, dict[int, float]]:  # pragma: no cover - nee
     return {"rt": rt, "fs": out["tp10"], "zx": zero_excess(run, yd, short)}
 
 
+def snapshot_key() -> str:  # pragma: no cover - needs the cache
+    """sha256 of the model code (affinetp1.py, zccurve1.py) and every file of the zero-curve cache
+    snapshot (zccurve1.root(), the BoE zip's extraction folder `x` left out), by relative path."""
+    import zccurve1 as zc
+
+    h = hashlib.sha256()
+    for f in (HERE / "affinetp1.py", HERE / "zccurve1.py"):
+        h.update(f.name.encode() + b"\0" + f.read_bytes())
+    root = zc.root()
+    for f in sorted(p for p in root.rglob("*") if p.is_file()):
+        rel = f.relative_to(root)
+        if "x" in rel.parts[:-1]:
+            continue
+        h.update(str(rel).encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
 def load_tp() -> dict[str, dict[str, dict[int, float]]]:  # pragma: no cover - needs the cache
-    """Per country TP series; computed once and kept in a scratch file outside the repo."""
-    if SCRATCH.exists():
-        raw = json.loads(SCRATCH.read_text())
+    """Per country TP series; computed once and kept in a scratch file outside the repo, named by
+    `snapshot_key`, so a changed model or cache never reuses old series."""
+    key = snapshot_key()
+    print(f"snapshot sha256 {key}", flush=True)
+    scratch = SCRATCH_DIR / f"tp-rt-gate-1-tp-{key[:16]}.json"
+    if scratch.exists():
+        raw = json.loads(scratch.read_text())
         return {
             c: {k: {int(m): v for m, v in s.items()} for k, s in d.items()} for c, d in raw.items()
         }
@@ -123,7 +145,7 @@ def load_tp() -> dict[str, dict[str, dict[int, float]]]:  # pragma: no cover - n
     for c in PANEL:
         print(f"fitting {c} ...", flush=True)
         out[c] = country_tp(c)
-    SCRATCH.write_text(json.dumps(out))
+    scratch.write_text(json.dumps(out))
     return out
 
 
