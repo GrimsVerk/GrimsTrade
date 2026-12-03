@@ -8,11 +8,13 @@ dose: (a) own IAAFT, (b) shifted calendars with clean offsets (linear, circular)
 shared-phase null of the four doses for the max over four countries.
 
     uv run python -I research/lib/tpcountry1.py   # the one run -> results/tp-country-1.md
+    POSTHOC=1 uv run python -I research/lib/tpcountry1.py   # post hoc cells (not carded)
 """
 
 from __future__ import annotations
 
 import math
+import os
 import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -260,15 +262,78 @@ def main() -> None:  # pragma: no cover - needs the cache
     _write(lines)
 
 
-def _write(lines: Sequence[str]) -> None:  # pragma: no cover - output
-    out = RESULTS / "tp-country-1.md"
+def posthoc() -> None:  # pragma: no cover - needs the cache
+    """Post hoc (after the card's run, not carded): what the per-country cells are made of."""
+    import hhcredit1
+    import tprtgate1 as tg
+
+    _, ex, ly, sr = ix.load()
+    tp = tg.load_tp()
+    rt = {c: tp[c]["rt"] for c in PANEL}
+    fs = {c: tp[c]["fs"] for c in PANEL}
+    a, z = ix.ROWS
+    rows = {c: ix.rows_for({c: ex[c]}, {c: rt[c]}, a, z) for c in PANEL}
+    spread = {
+        c: {m: ly[c][m + 1] - sr[c][m + 1] for m in ly[c] if m + 1 in ly[c] and m + 1 in sr[c]}
+        for c in PANEL
+    }
+    lines: list[str] = []
+
+    def say(s: str = "") -> None:
+        print(s, flush=True)
+        lines.append(s)
+
+    say("Post hoc, after the card's run (not carded, not part of the reading rule).")
+    say()
+    say(
+        "| Country | W78 cell | + own term spread (10y - 3m, m+1) | term spread as the dose | "
+        "rows < 2008 | rows >= 2008 | no controls | full-span TP10 dose | corr(RT TP, spread) |"
+    )
+    say("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for c in PANEL:
+        d = {c: rt[c]}
+        r = rows[c]
+        t0 = ix.fit(r, d)[1]
+        sp = ix.FitSpec(extra=({c: spread[c]},))
+        t1 = ix.fit(r, d, 0, sp)[1]
+        rs = ix.rows_for({c: ex[c]}, {c: spread[c]}, a, z)
+        rs = [x for x in rs if int(x[1]) in rt[c]]
+        t2 = ix.fit(rs, {c: spread[c]})[1]
+        t3 = ix.fit([x for x in r if int(x[1]) < ix.HALF], d)[1]
+        t4 = ix.fit([x for x in r if int(x[1]) >= ix.HALF], d)[1]
+        t5 = ix.fit(r, d, 0, ix.FitSpec(controls=False))[1]
+        rf = ix.rows_for({c: ex[c]}, {c: fs[c]}, a, z)
+        t6, n6 = ix.fit(rf, {c: fs[c]})[1:]
+        ms = [int(x[1]) for x in r if int(x[1]) in spread[c]]
+        rho = float(np.corrcoef([rt[c][m] for m in ms], [spread[c][m] for m in ms])[0, 1])
+        say(
+            f"| {c} | {t0:+.2f} | {t1:+.2f} | {t2:+.2f} | {t3:+.2f} | {t4:+.2f} | {t5:+.2f} | "
+            f"{t6:+.2f} ({n6}) | {rho:+.2f} |"
+        )
+    say()
+    say(f"Own IAAFT null of the cell with the term spread as control ({N_A} draws, same seeds):")
+    say()
+    for i, c in enumerate(PANEL):
+        sp = ix.FitSpec(extra=({c: spread[c]},))
+        t1 = ix.fit(rows[c], {c: rt[c]}, 0, sp)[1]
+        sur = hhcredit1.surrogates({c: rt[c]}, N_A, SEED_A + i)
+        v = np.array([ix.fit(rows[c], s, 0, sp)[1] for s in sur])
+        v = v[~np.isnan(v)]
+        q = float(np.quantile(v, 0.95))
+        say(f"- {c}: t {t1:+.2f}, P(t >= it) {share_ge(list(v), t1):.1%}, 95% t {q:+.2f}")
+    _write(lines, "tp-country-1-posthoc.md")
+
+
+def _write(lines: Sequence[str], name: str = "tp-country-1.md") -> None:  # pragma: no cover
+    out = RESULTS / name
     out.write_text(
-        "# tp-country-1: run output\n\n"
+        f"# tp-country-1: {'post hoc output' if 'posthoc' in name else 'run output'}\n\n"
         "Lane tp-country-1, card `research/cards/tp-country-1.md`; produced by "
-        "`research/lib/tpcountry1.py` (the one run). Statistics only.\n\n" + "\n".join(lines) + "\n"
+        f"`research/lib/tpcountry1.py` ({'POSTHOC=1' if 'posthoc' in name else 'the one run'}). "
+        "Statistics only.\n\n" + "\n".join(lines) + "\n"
     )
     print(f"wrote {out}")
 
 
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    posthoc() if os.environ.get("POSTHOC") else main()
