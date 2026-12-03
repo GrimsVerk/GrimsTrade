@@ -367,6 +367,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- IN FLIGHT w63-si-1 (2026-12-03, branch `w63-si-1`): DEEPER (outcome-swap-1) on W63's design: SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept); card `research/cards/w63-si-1.md`.
 
 ## Lane queue (each from `main`)
 
