@@ -113,3 +113,14 @@ def test_rejections_counts_fixed_and_bootstrap_tests() -> None:
     t = np.array([2.5, -2.1, 1.0, -3.0])
     r = ds.rejections(t, {"t2": 2.0, "FB": 2.26}, np.array([2.6, 2.0, 0.5, 3.5]))
     assert r == {"t2": 75.0, "FB": 50.0, "WB": 50.0}
+
+
+def test_eff_periods_counts_equal_and_concentrated_leverage() -> None:
+    pm = ds.onehot(np.repeat(np.arange(10), 3), 10)
+    flat = np.ones((30, 1))
+    e, top = ds.eff_periods(flat, pm)
+    assert abs(e[0] - 10) < 1e-12 and abs(top[0] - 0.1) < 1e-12
+    one = np.zeros((30, 1))
+    one[:3] = 1.0
+    e, top = ds.eff_periods(one, pm)
+    assert abs(e[0] - 1) < 1e-12 and top[0] == 1.0

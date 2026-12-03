@@ -463,7 +463,7 @@ def report() -> str:  # pragma: no cover - needs the cache
             f"median {np.median(corr):+.3f}, max abs {np.max(np.abs(corr)):.3f}; draws with abs "
             f"corr >= {LEAK}: {int(z['leak'].sum())} (none dropped if 0).",
             "",
-            "Size (% rejecting under the null; label of the best correction in the last column):",
+            "Size (% rejecting under the null; bold: mis-sized, >= 7.3%):",
             "",
             "| cell | t2 | z | FB | FBs | T1 | Tk | WB | null SD of t | null 95% abs t |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -500,7 +500,9 @@ def report() -> str:  # pragma: no cover - needs the cache
             + ", ".join(f"{c} {size_label(size[c][best])}" for c in CELLS)
             + ".",
             "",
-            "Power cost (card line 5 points against SA, where the correction keeps size): "
+            "Power minus SA, points (card: a cost when SA is more than 5 points above a correction "
+            "that keeps size; a positive value in a cell where the test is oversized is size, not "
+            "power): "
             + "; ".join(
                 f"{k}: "
                 + ", ".join(
@@ -560,11 +562,62 @@ def report() -> str:  # pragma: no cover - needs the cache
     return "\n".join(L) + "\n"
 
 
+def eff_periods(xt: np.ndarray, pm: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Per column of xt (n, s): (1 / sum of squared period shares of sum xt^2, largest period
+    share): how many periods carry the dose's leverage after the controls (post hoc)."""
+    h = pm.T @ (xt * xt)
+    h = h / h.sum(axis=0)
+    return 1 / (h * h).sum(axis=0), h.max(axis=0)
+
+
+def posthoc_report() -> str:  # pragma: no cover - needs the cache
+    """Post hoc (after the card's run, not carded): leverage concentration by period."""
+    lines = [
+        f"# dk-smallt-1: post hoc diagnostic (after the card's run, not carded), "
+        f"{datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+        "Effective periods = 1 / sum_t h_t^2, h_t = period t's share of sum x~^2 (the dose after "
+        "controls and dummies); a few heavy periods make the DK variance rest on few scores, "
+        "the usual small-cluster problem. Medians over the 2,000 draws (10% / 90% in brackets).",
+        "",
+        "| Design | T | real dose: eff. periods / top share | S: eff. periods | S: top share | "
+        "I: eff. periods | I: top share |",
+        "|---|---:|---|---|---|---|---|",
+    ]
+    for name in DESIGNS:
+        d = load_design(name)
+        sb = d.sub
+        q, pm = sb.q, onehot(sb.p0, sb.np_)
+        xr = g5.row_values(d.p, d.grid[:, :, None], 0)
+        xs = g5.row_values(d.p, s_doses(d, N_DRAWS), 0)
+        xi = np.random.default_rng([LANE_SEED, d.idx, 1]).standard_normal(xs.shape)
+
+        def res(x: np.ndarray, q: np.ndarray = q) -> np.ndarray:
+            out: np.ndarray = x - q @ (q.T @ x)
+            return out
+
+        er, tr = eff_periods(res(xr), pm)
+        es, ts = eff_periods(res(xs), pm)
+        ei, ti = eff_periods(res(xi), pm)
+
+        def m(v: np.ndarray, k: int = 1) -> str:
+            a, b, c = np.quantile(v, [0.5, 0.1, 0.9])
+            return f"{a:.{k}f} ({b:.{k}f} / {c:.{k}f})"
+
+        lines.append(
+            f"| {name} | {d.t_periods} | {er[0]:.1f} / {tr[0]:.2f} | {m(es)} | {m(ts, 2)} | "
+            f"{m(ei)} | {m(ti, 2)} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "real":
         (RESULTS / "dk-smallt-1-real.md").write_text(real_report())
     elif argv[0] == "run":
         run(argv[1])
+    elif argv[0] == "posthoc":
+        (RESULTS / "dk-smallt-1-posthoc.md").write_text(posthoc_report())
     elif argv[0] == "report":
         (RESULTS / "dk-smallt-1.md").write_text(report())
     else:
