@@ -360,6 +360,8 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- era-break-1 (lane, started 2026-12-03 07:30 UTC): WIDER (era-fix-1) other era breaks (1973,
+  1980) on the post-1950 JST world designs, NONE vs DUM; card `research/cards/era-break-1.md`.
 
 ## Lane queue (each from `main`)
 
