@@ -342,7 +342,8 @@ queue give the item):
 - DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
 - DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
-- WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
+- DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
+- WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
@@ -573,7 +574,10 @@ summary-18 itself.
    2-lag DK floor), real outcome S 18.8 / SI 10.1 / normal-score dose 18.7 / iid dose 8.9%; without
    1920, 1921, 1947 16.5% (31st percentile of pseudo-episode drops); synthetic common factor, AR(1)
    and permuted-year outcomes 11-13%: the real outcome's year order meeting a common-timing dose;
-   follow-ups in `research/w38-anatomy-2.md` (the same outcome swap for W50, W63); the small-T /
+   the same outcome swap for W50, W63: DONE (outcome-swap-1, do not redo; descriptive): W50 'outcome-panel x
+   common-timing driven, like W38' (real outcome S 11.0 / SI 7.4 / iid dose 7.2%, iid outcome S 7.0%), W63
+   'outcome-panel driven, not common timing (weak)' (real outcome S 11.0 / SI 13.0 / iid dose 7.3%, iid
+   outcome S 9.3%); follow-ups in `research/outcome-swap-1.md`; the small-T /
    fixed-b DK correction: DONE (dk-smallt-1, #313, do not redo; descriptive, nothing re-scored):
    on W38 / W39 / W53 designs an iid dose on an iid outcome rejects 8.4 / 6.0 / 5.9% at |t| >= 2,
    5.8 / 5.4 / 5.1% with fixed-b (`forward._ref`, 2.243 / 2.050 / 2.059), 5.2 / 5.5 / 5.4% with a
