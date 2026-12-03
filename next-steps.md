@@ -360,6 +360,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- w73-power-1 (lane, 2026-12-03 07:35 UTC): DEEPER power of W73's full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design (planted common links tau 1-4); card `research/cards/w73-power-1.md`.
 
 ## Lane queue (each from `main`)
 
