@@ -639,3 +639,6 @@ w66-capital-1 (W66's capital part by episode and source).
    and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+17. In flight (wide-44, 2026-12-03): W72 `storage-premium` (wide-22 E2, score 5; theory of
+   storage: crude stocks vs their five-year norm against WTI futures excess returns 1996-2023,
+   replication natural gas), card `research/cards/wide-44.md`. Do not start it again.
