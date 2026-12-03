@@ -274,7 +274,8 @@ stays open (queue 14(g1)). Follow-ups (g1) nested-surrogate size and power and (
 on W38, W39, W41, W50, W63 (done, #305).
 
 Merged after summary-16 (#290, 22:26 UTC); summary-17 folds them into
-`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,368 tries,
+`research/SUMMARY.md`, "Verdicts of 2026-12-02 (late evening)", and regenerates BAR: 5,368 tries
+(54 new, 53 of them distinct; one duplicate, see SUMMARY),
 N 1,178, N_eff 534, z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed;
 68 gates, four kill-only passes, each killed by its replication; bar 0.10 / 127 = 0.00079 (W42,
 W52, W67 unused).

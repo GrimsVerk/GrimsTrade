@@ -160,3 +160,9 @@ favoured "both" 6-12%: 9.7-12.8% on O69, none on O68; power at 1x 15-35%: O68 12
 - WIDER: the same size grid on the post-1950 JST world designs (W62/W65's one-year outcomes,
   ordinary earlier-dose calendars, 66-69 rows), to see whether the bond-minus-bill / equity
   split in NW-t size holds after 1950.
+
+**Correction (2026-12-03, UTC; summary-17 review, #306).** Reading 1 above says that on O68 "F,
+I, B, SQ at most 1.2%". Its own size table says otherwise for I: the IAAFT rule reaches 2.8% (O68,
+AR 0.70, no step; `results/annual-size-1.md`). Read: T at most 3.1%, I at most 2.8%, F, B and SQ
+at most 1.2%. Every rule on O68 is still under the nominal 4.9%, so the reading ("every rule is
+conservative") and nothing else changes. The line above is left as written.

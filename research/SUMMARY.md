@@ -180,7 +180,8 @@ and run this repo; open pull requests are listed under "Still open".
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
 - **The bar for a new rule is measured, and rebuilds on any computer.** 5,368 tries logged
-  (54 new since summary-16's 5,314; the register reads every pushed branch, open ones
+  (54 new since summary-16's 5,314, 53 of them distinct; one duplicate, see the late-evening BAR
+  note; the register reads every pushed branch, open ones
   included), worth between 11 and 534 independent shots depending on how they are counted; the
   bar uses the cautious 534. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
@@ -341,9 +342,11 @@ and run this repo; open pull requests are listed under "Still open".
   in the mean return, not the vol, and survives within frequency (post hoc: COM8 against 14
   monthly series t -2.93; CCY4 against 4 daily FX series t -2.57). Re-entries after big run-ups
   from the trough and jump-like re-entries pay more, which points the other way; FX carry is about a quarter of
-  CCY4's gap. Book side: COM8's loss sits in the re-entry-specific part (Q_RND -0.073, t -2.0),
-  which leans on PPI natural gas (without it -0.047, t -1.67; post hoc); CCY4's gain is extra
-  share plus a cheaper override, not re-entry timing. T8 reads "mixed" for both groups under
+  CCY4's gap. Book side (T7): by the card's rule COM8 reads "own-vol timing" and CCY4's "less
+  own-vol" is not supported; compared with REST21, COM8's loss sits in the re-entry-specific
+  part (Q_RND gap -0.073, t -2.00; COM8's own Q_RND -0.023 against REST21 +0.050), which leans
+  on PPI natural gas (without it -0.047, t -1.67; post hoc); CCY4's gain is extra share plus a
+  cheaper override, not re-entry timing. T8 reads "mixed" for both groups under
   the card's joint rule (the code had printed "supports" for COM8; a correction row is
   appended). Re-entries cluster in time (60-63% within 45 days of another member's), so the t
   values overstate. No verdict change.
@@ -356,7 +359,8 @@ and run this repo; open pull requests are listed under "Still open".
   against the card line 5.9%, 1.7-6.0% for the others. Calendar-year permutation and independent
   timing per market keep "both" at 1.2-4.4%: the excess comes from slow doses that keep their
   real cross-market timing meeting the outcome panel's shared episodes. No feedback (Stambaugh)
-  bias of note. This qualifies gate-null-5 (#259): its 2.9-3.6% holds for synthetic in-phase
+  bias of note (the card's bias rule fired on its first clause; traced post hoc to the
+  real-start conditioning, not feedback). This qualifies gate-null-5 (#259): its 2.9-3.6% holds for synthetic in-phase
   AR(2) doses, not for W53's own dose. W53 (killed by R53) sits at the 8.3rd percentile of its S
   null and would fail a calibrated threshold (|t| 2.71 against 3.47). No verdict changes.
   **Lead decision after review** (`docs/DECISIONS.md`, reversible by the owner): for panel
@@ -388,7 +392,8 @@ and run this repo; open pull requests are listed under "Still open".
   needed); R69 not run. The IAAFT null is very wide (SD 3.95, 62% of surrogates past |2|): with
   a dose this persistent the NW t says little and the surrogate rank decides (about p 0.07,
   resolved only to 1/41); the forward calendars echo or mirror the real pairing, so their rank 1
-  says little too. The shown cells are all positive (interwar +0.30), but they pair two
+  says little too. The shown cells are all positive (interwar +0.30). The term-spread cells
+  (corr of the dose with the term spread +0.62; slope with the spread t +3.75) pair two
   persistent series on the same rows, so on this null they show neither the channel nor
   information beyond the price. A new mechanism. Counts after W68 and W69: **127 / 29 / 66, four
   kill-only passes, each killed by replication; bar 0.10 / 127 = 0.00079** (`gate-null.md`).
@@ -406,7 +411,8 @@ and run this repo; open pull requests are listed under "Still open".
 - annual-size-1 (#302, methods, simulation, descriptive): **on the pre-1939 JST world gate
   designs whether the NW t means anything depends on the outcome more than on the dose.** With
   synthetic AR(1) doses (phi 0.70-0.95) on the real outcomes, W68's equity-minus-bond design is
-  conservative under every rule (t at most 3.1%, rank rules at most 1.2%); on W69's slow
+  conservative under every rule (t at most 3.1%, the IAAFT rule at most 2.8%, the forward,
+  "both" and status-quo rules at most 1.2%); on W69's slow
   bond-minus-bill design |t| >= 2 in 28-50% of nulls (a spurious-regression design where the t
   is no evidence), the outcome-forward calendar alone is oversized (7.1-11.0%), IAAFT keeps its
   size (3.8-5.0%, "both" 3.1-4.0%), and the status-quo acf rule is over the line in one
@@ -449,7 +455,7 @@ and run this repo; open pull requests are listed under "Still open".
   were carded before #284, so **none is re-scored**; none passed, so the kill-only condition
   could not have changed them.
 - `BAR.md` regenerated by this update in the order `research/register/README.md` states:
-  5,368 tries (54 new since summary-16), N 1,178, N_eff 534, z 4.72 (rows through 2026-12-02
+  5,368 tries (54 new since summary-16, 53 of them distinct; one duplicate, see below), N 1,178, N_eff 534, z 4.72 (rows through 2026-12-02
   23:21 UTC; summary-17, after merging main with #303-#305; the register reads open
   branches too). One panel-dk-size-1 note row contains `|t|`, whose bars split the markdown
   table, so the register reads its kind as "t"; it has no Sharpe, so N and the bar are
