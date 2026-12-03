@@ -315,7 +315,7 @@ itself. All lanes listed as in flight by summary-16 (#284, #292, #293, #295, #29
 as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 panel-snull-2.
 
 Merged after summary-17 (#306); summary-18 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (night, #307-#317)", and regenerates BAR: 5,395 tries (27 new), N 1,178, N_eff 534,
+2026-12-03 (night, #307-#317)", and regenerates BAR: 5,396 tries (28 new, one summary-18's note row), N 1,178, N_eff 534,
 z 4.72. Counts after: 127 mechanisms, 29 tested by a strategy, none passed; 74 gates, five
 kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 127 =
 0.00079 (W42, W52, W67 unused). Lead calls and not-adopted proposals: "Open decisions" items 5-9.
