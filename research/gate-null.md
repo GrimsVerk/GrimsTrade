@@ -970,10 +970,11 @@ reproduces annual-size-1 exactly; no real dose used) under two remedies applied 
 (true, 40 outcome-forward calendars, 40 IAAFT surrogates): DUM, a 1914 dose-year dummy; DEM, dose
 and outcome demeaned within era. On W69's design with the aligned 1914 step (favoured sign),
 "both" falls from 9.7-12.8% to 1.8-3.4% (DUM) / 1.8-3.9% (DEM), the status quo from 11-19% to
-3.3-4.2%; no other cell is lifted over 7.3%. Neither remedy fixes the slow outcome itself (W69
+3.3-4.2%; for "both" or the status quo no other cell is lifted over 7.3% (the forward
+rule and t alone are, on the step cells' other sign, and W68's |t| >= 2 doubles to 6.0-12.4%). Neither remedy fixes the slow outcome itself (W69
 design: |t| >= 2 still 20-44%, the forward rule still 8.2-11.3% at phi >= 0.9), so IAAFT must
 still gate. Power cost of "both" (no remedy minus remedy, same draws): material in 5 of 24 cells,
-the W68 design with the step at 2x (+9.6 to +12.9: the planted effect steps with the dose and the
+the W68 design with the step at 2x (+9.6 to +12.9 DUM / +9.2 to +12.8 DEM: the planted effect steps with the dose and the
 remedy discards it) and W68 phi 0.70 at 1x (+6.2 DUM, +5.7 DEM); gains of 2-4.5 points on the
 W68 design with the step at 1x and 21-26 points on W69's design without a step at 1x. Card's
 reading: fixes size with a material cost, so **proposed only** for gates whose dry run shows the

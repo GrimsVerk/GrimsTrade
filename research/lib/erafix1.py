@@ -168,6 +168,11 @@ def reproduce(rows: Sequence[tuple[a.Cell, Mapping[str, float]]],
     return bad
 
 
+def _plain(c: a.Cell) -> str:
+    """Cell name without table pipes (for text inside a markdown cell)."""
+    return f"{c.design} AR {c.phi:.2f} step {c.step:+.1f}"
+
+
 def assess(
     rows: Sequence[tuple[a.Cell, Mapping[str, float]]], rule: str, mode: str
 ) -> dict[str, object]:
@@ -182,10 +187,10 @@ def assess(
                 continue
             before, after = o[f"none:{rule}_{sg:+d}"], o[f"{mode}:{rule}_{sg:+d}"]
             if before <= LINE < after:
-                tag = f"{a.label(c)} b{'>' if sg > 0 else '<'}0: {before:.1f} -> {after:.1f}"
+                tag = f"{_plain(c)} b{'>' if sg > 0 else '<'}0: {before:.1f} -> {after:.1f}"
                 (border if after - a.se(after, o["n"]) <= LINE else lifted).append(tag)
     pset = [(c, o) for c, o in pw if c.step == 0 or c.design == "O68"]
-    costs = [(o[f"cost:{mode}:{rule}"], f"{a.label(c)} {c.size:.0f}x") for c, o in pset]
+    costs = [(o[f"cost:{mode}:{rule}"], f"{_plain(c)} {c.size:.0f}x") for c, o in pset]
     worst = max(costs)
     fixes = max(target) <= LINE and not lifted
     cheap = worst[0] <= COST_LINE

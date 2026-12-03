@@ -7,7 +7,8 @@ Card [`cards/era-fix-1.md`](cards/era-fix-1.md) pushed before any number (25b505
 `research/lib/erafix1.py` (imports `annualsize1`, copies nothing) and six offline tests
 `tests/test_erafix1.py` pushed before the first run (349119a). Numbers:
 [`results/era-fix-1.md`](results/era-fix-1.md) and `results/era-fix-1.json` (one run,
-2026-12-03 02:48 UTC, about 90 s). No download: cached JST R6 only (0 bytes new).
+2026-12-03 02:48 UTC, about 90 s; regenerated after review with a label fix in the
+reading-rule table, JSON byte-identical, numbers unchanged). No download: cached JST R6 only (0 bytes new).
 
 **Synthetic AR(1) doses only.** No real dose is used at all (no cell R, so annual-size-1's cell R
 alignment leak cannot arise). The outcomes are the gates' real ones, rebuilt by
@@ -33,7 +34,7 @@ alignment leak cannot arise). The outcomes are the gates' real ones, rebuilt by
 ## Result
 
 **Size on the W69-design step cells, favoured sign b > 0** (NONE / DUM / DEM, %, phi 0.70 -> 0.95;
-MC SE about 0.3-0.7):
+MC SE about 0.3-1.1):
 
 | Rule | NONE | DUM | DEM |
 |---|---:|---:|---:|
@@ -45,17 +46,21 @@ MC SE about 0.3-0.7):
 | **SQ (acf rule)** | **11.2-19.3** | **3.4-4.0** | **3.3-4.2** |
 
 The other sign on these cells moves from 0.0-0.1% (B) to 2.2-4.1% (DUM) and 2.3-4.5% (DEM): the
-remedies make the step cells symmetric, as the no-step cells are.
+remedies make the step cells symmetric, as the no-step cells are. On that other sign the
+forward rule F rises from 0.1-1.1% to 5.8-10.2% (DUM) / 6.1-10.7% (DEM), over the line at phi
+>= 0.8 (7.7-10.7%), and T from 0.1-1.7% to 10.1-21.7%: the same oversize as the no-step cells,
+now on both signs.
 
-**Size elsewhere** (no cell lifted over the line by either remedy, for B or SQ):
+**Size elsewhere** (for B and SQ, the card's rules, no cell is lifted over the line by either
+remedy; F and T are lifted on the step cells' other sign, above, and O68's |t| >= 2 doubles):
 
 - O69 no step: B 3.1-4.0 -> 2.6-4.5 (DUM) / 2.7-4.7 (DEM); SQ 3.9-8.2 -> 4.5-5.9 / 4.5-6.3
   (annual-size-1's borderline 8.2% cell falls to 5.9 / 6.3); F 7.1-11.0 -> 5.8-11.3 /
   5.4-11.2 (still oversized at phi >= 0.9, 8.2-11.3%; at the line, 7.1-7.4%, at phi 0.80); I up to 7.0% at phi 0.95, b < 0 (both remedies; just
   under the line); |t| >= 2 27.8-50.4 -> 21.6-44.2 / 20.3-41.2 (the NW t is still no evidence).
-- O68 (all cells): B, F and SQ stay <= 1.9%; I <= 4.5%; T rises from 0.1-3.1% to 2.9-6.6%
-  (|t| >= 2 from 0.5-6.0% to 6.0-12.4%): the remedies make O68's t less conservative, not
-  oversized by the one-sided line, and the rank rules absorb it.
+- O68 (all cells): B, F and SQ stay <= 1.9%; I <= 4.5%. The t itself loosens: |t| >= 2 doubles
+  from 0.5-6.0% to 6.0-12.4% (oversized against the nominal 5%), one-sided T rises from 0.1-3.1%
+  to 2.9-6.6% (under the 7.3% line); the rank rules absorb it.
 
 **Power cost** (NONE minus remedy, rule B, the gate's sign; points, paired SE 1.3-1.9;
 positive = the remedy loses power):
@@ -76,9 +81,9 @@ Power levels (B, NONE -> DUM): O68 no step 1x 24-41% -> 24-35%; O68 step 1x 12-2
 points; worst +12.7 DUM, +12.2 DEM); on O69 without a step SQ gains less at 1x (14-21 points).
 
 **The card's reading rule** (computed in the results file): for B and for SQ, both remedies fix
-size (O69 step favoured-sign max 3.4% DUM, 3.9% DEM for B; 4.0% / 4.2% for SQ; nothing lifted
-elsewhere) but cost material power in 5 of 24 power-cost cells (the four O68 step 2x cells,
-+9.6 to +12.9, and O68 phi 0.70 no step 1x, +6.2 DUM / +5.7 DEM, about 4 paired SE over zero and
+size (O69 step favoured-sign max 3.4% DUM, 3.9% DEM for B; 4.0% / 4.2% for SQ; for B and SQ nothing
+lifted elsewhere) but cost material power in 5 of 24 power-cost cells (the four O68 step 2x cells,
++9.6 to +12.9 DUM / +9.2 to +12.8 DEM, and O68 phi 0.70 no step 1x, +6.2 DUM / +5.7 DEM, about 4 paired SE over zero and
 within one SE of the line). Reading: **fixes size with a material cost: proposed only for gates
 whose dry run shows the 1914 FLAG on the easy side**; worst costs 12.9 (DUM) and 12.8 (DEM)
 points are within 2, so **DUM** is preferred (card rule).
@@ -95,15 +100,15 @@ points are within 2, so **DUM** is preferred (card rule).
    annual-size-1's proposal (IAAFT gates at every acf) stands with or without the remedy.
 3. **The cost is where the effect itself is era-shaped.** On O68 with the step, a planted effect
    on a stepped dose carries a between-era step in the outcome; the remedies throw that away by
-   construction (T falls from 96-99% to 63-78% at 2x), costing B 10-13 points at 2x, while at 1x
+   construction (T falls from 96-99% to 63-78% at 2x), costing B 9-13 points at 2x, while at 1x
    they gain 2-4.5 points (NONE's forward placebos lean against the gate's sign there, median
    +0.45..+0.61; the remedies centre them). No remedy can tell an era step in a real effect from
    an era shift in the outcome; this is the price of the size fix, not a flaw of one remedy.
-4. **On the slow outcome without a step, the remedies gain 21-25 points at 1x** (O69): removing
+4. **On the slow outcome without a step, the remedies gain 21-26 points at 1x** (O69): removing
    the outcome's 1.27 SD era shift narrows both null families (forward SD 1.82-3.00 -> 1.75-2.48,
    IAAFT SD 1.79-3.05 -> 1.61-2.30) and a planted within-era effect stands out. On O68 they widen
-   both families slightly (forward +0.05-0.12, IAAFT +0.14-0.18), which is the +6 points at phi
-   0.70.
+   both families slightly (forward +0.05-0.12, IAAFT +0.14-0.18), consistent with the +6 points
+   at phi 0.70 (not shown to be its cause).
 5. **No verdict changes.** W68 and W69 stay FAIL; R68 and R69 stay not run; no real dose was fitted
    with or without a remedy.
 
@@ -129,6 +134,9 @@ phi 0.70 and gone at 0.90; on O69 the remedies gain); O68 step gains +5-15: +2-4
 - One real outcome history per design (sizes are conditional on it); AR(1) Gaussian doses and
   one step shape (a permanent level step from 1914); the remedies absorb exactly that shape. A
   ramp, a step at another year, or a step only in some countries would leave a residue.
+- The forward fits partial the era by dose year only, so the outcome's own 1914 shift (at outcome
+  year t+k+2) stays in them; this makes the forward family slightly conservative under a remedy,
+  not liberal.
 - The IAAFT surrogates are of the raw (stepped) dose, as the gates draw them; surrogates of the
   within-era dose were not tried.
 - The acf rule (SQ) reads the raw dose's acf1; under a remedy the fitted dose is the within-era

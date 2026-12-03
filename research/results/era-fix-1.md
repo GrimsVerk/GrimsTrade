@@ -117,10 +117,10 @@ Cost = NONE minus remedy, same draws (positive = the remedy loses power). O69 st
 
 | Rule | Remedy | O69 step b > 0 max (min) | lifted elsewhere | borderline | worst cost (cell) | material cells | fixes size | no material cost | reading |
 |---|---|---:|---|---|---|---:|---|---|---|
-| B | DUM | 3.4 (1.8) | none | none | +12.9 (O68 | AR 0.70 | +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
-| B | DEM | 3.9 (1.8) | none | none | +12.8 (O68 | AR 0.80 | +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
-| SQ | DUM | 4.0 (3.4) | none | none | +12.7 (O68 | AR 0.80 | +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
-| SQ | DEM | 4.2 (3.3) | none | none | +12.2 (O68 | AR 0.80 | +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
+| B | DUM | 3.4 (1.8) | none | none | +12.9 (O68 AR 0.70 step +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
+| B | DEM | 3.9 (1.8) | none | none | +12.8 (O68 AR 0.80 step +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
+| SQ | DUM | 4.0 (3.4) | none | none | +12.7 (O68 AR 0.80 step +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
+| SQ | DEM | 4.2 (3.3) | none | none | +12.2 (O68 AR 0.80 step +1.5 2x) | 5 of 24 | yes | no | proposed only for gates with the 1914 FLAG (easy side) |
 
 - Rule B: preferred remedy by the card's rule: **DUM**.
 - Rule SQ: preferred remedy by the card's rule: **DUM**.

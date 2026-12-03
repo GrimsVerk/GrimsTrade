@@ -638,8 +638,8 @@ w66-capital-1 (W66's capital part by episode and source).
    (l1) DONE (era-fix-1, #307, do not redo): a 1914 dose-year dummy (DUM) or within-era demeaning
    (DEM) in every fit (true, forward calendars, IAAFT surrogates), on annual-size-1's AR cells and
    seeds: W69-design step cells, favoured sign, 'both' 9.7-12.8% -> 1.8-3.4% (DUM) / 1.8-3.9% (DEM),
-   status quo 11-19% -> 3.3-4.2%; no other cell lifted; power cost material in 5 of 24 cells (W68
-   design with the step at 2x, +9.6 to +12.9; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
+   status quo 11-19% -> 3.3-4.2%; for 'both' or the status quo no other cell lifted; power cost material in 5 of 24 cells (W68
+   design with the step at 2x, +9.6 to +12.9 DUM / +9.2 to +12.8 DEM; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
    the W69 design without a step at 1x. Proposed only (not adopted): for a pre-1939 JST world gate
    whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
    Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
