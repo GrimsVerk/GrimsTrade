@@ -355,7 +355,9 @@ queue give the item):
 - DONE (tp-rt-gate-1, not yet folded by a summary; do not redo): W78 `tp-realtime-return` fails: the real-time ACM TP10 (R4) on the four countries' relative OECD 10-year excess m+3..m+14, t -0.35, ranks 26/41 and 27/41, S percentile 40.9 (95% abs t 3.34); full-span dose shown +2.57, just under its own S 95% abs t 2.58; ts-carry's mechanism; 77 gates. `research/tp-rt-gate-1.md`.
 - DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
 - WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
-- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
+- DONE (tp-country-1, not yet folded by a summary; do not redo; descriptive, no gate, no count): W78's seen per-country cells calibrated: CH +4.13 and US +3.40 are 'unusual' (own IAAFT P(t >= obs) 0.8% / 1.8%, above every clean shifted calendar), and so is the max over four (joint shared-phase P(max t >= 4.13) 1.9%); not trend drift (+ trend: +4.16 / +3.13). Post hoc: the own term spread as control takes them to +1.25 / +0.94 (ordinary); the spread alone gives +2.4 to +5.5 in all four: the cells are the term spread's time-series predictability (ts-carry's mechanism), not the TP. `research/tp-country-1.md`.
+- WIDER (tp-country-1): a carded time-series gate of the local term spread on the local 10-year excess (next 12 months) on unseen data (zc-widen-1's JP zeros from 1986-07, US McCulloch-Kwon 1946-1991), own IAAFT and clean circular shifts gating; ts-carry's mechanism; low prior (relative versions W76, W78 failed; ts-carry dead on TLT).
+- DEEPER (tp-country-1, method): give shown single-series NW t on slow doses an own-IAAFT percentile beside them as a standing record convention.
 - DONE (zc-widen-1, data only): JP zeros bootstrapped from MoF 1974- (10y 1986-07-), US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (monthly averages); `research/zc-widen-1.md`. ECB AAA and Norges Bank zero: robots.txt disallows Anthropic agents (manual download by a person only).
 - WIDER (zc-widen-1): the uniformly zero-priced curve panel is now five countries (CA, CH, GB, US + JP bootstrapped, 10y legs from 1986-07): W76 `curve-carry` / W74's ACM TP on five, fresh card (S-null condition), knowing W74/W76.
 - WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
@@ -394,9 +396,6 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
-- `tp-country-1` (DEEPER, usage run lead 3): calibration of W78's seen single-country cells (CH +4.13,
-  US +3.40) under own-IAAFT, clean shifted calendars and a joint max-over-four null; no gate;
-  card `research/cards/tp-country-1.md`.
 
 ## Lane queue (each from `main`)
 
