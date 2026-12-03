@@ -458,7 +458,7 @@ both merged since (#331, #330).
 ### Merged after summary-19 (#327)
 
 summary-20 folds them into `research/SUMMARY.md`, "Verdicts of 2026-12-03 (late morning,
-#330-#336)", and regenerates BAR: 5,437 tries (13 new since 5,424, one summary-20's note row), N
+#330-#336)", and regenerates BAR: 5,438 tries (14 new since 5,424, one summary-20's note row), N
 1,178, N_eff 534, z 4.72 (unchanged). Counts after: 127 mechanisms, 29 tested by a strategy, none
 passed; 78 gates (W79 added), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
