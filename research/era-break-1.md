@@ -58,7 +58,7 @@ at 30%)
 | X71eb, 1980 | b < 0 | 2.1-3.8 | 3.2-4.0 | 0.8-3.1 | 2.1-4.0 | 3.5-4.7 | 0.8-4.0 |
 | **X71bb, 1980** | b > 0 | **20.7-30.4** | 2.3-3.8 | **9.5-20.8** | **24.2-30.6** | 3.5-5.8 | **12.1-20.9** |
 
-The other side under NONE is <= 1.9% (B and SQ) everywhere: no design broke on its "other"
+The other side under NONE is <= 2.0% (B and SQ) everywhere: no design broke on its "other"
 side (unlike O65 at 1984). Under the right dummy the other side rises to 1.6-4.2% (B) / 2.5-5.5%
 (SQ): the dummy makes the step cells symmetric, as era-fix-1 found at 1914. The wrong dummy
 breaks the other side at 1973: D80 on a 1973 step gives O62 b < 0 B 6.2-9.5% / SQ 6.7-9.5%,
@@ -70,11 +70,11 @@ X71bb's t alone passes 34-49% and IAAFT alone 13-17% under NONE, but "both" stay
 earlier-dose calendars hold: E 4.2-7.4%). X71eb at 1973: T 11-13%, I 8.5-10.0%, B 4.2-5.7%.
 
 **No-step cells under the dummies** (both signs, all five designs): B <= 4.3% and SQ <= 6.9%
-under D73 and D80 (NONE <= 4.4 / 6.3); no cell lifted over 7.3% for B or SQ. The NW t loosens a
+under D73 and D80 (NONE <= 4.4 / 6.4); no cell lifted over 7.3% for B or SQ. The NW t loosens a
 little (O71 |t| >= 2 6.6-10.9% -> 9.6-13.0%), as at 1914; X71bb's E stays oversized at high phi
 under every variant (up to 9.9% NONE, 8.9 D73, 10.7 D80).
 
-**Power cost of the dummy on no-step cells** (NONE minus dummy, b > 0, paired SE 0.9-1.3;
+**Power cost of the dummy on no-step cells** (NONE minus dummy, b > 0, paired SE 0.2-1.3 (1.1-1.2 at the material cells);
 phi 0.30 -> 0.95):
 
 | Design, planted | B power NONE | cost B, D73 | cost B, D80 | cost SQ, D80 |
@@ -110,7 +110,7 @@ more because the planted effect steps with the dose: D80 on the 1980 step costs 
   are at 1973 and both are false alarms on designs that are elevated but under the line (X71eb
   -1.51: B max 5.7; X71bb +2.57: B max 5.7, SQ 6.6, with t alone 34-49%). No dangerous
   design-year was missed. Every cell over 4.9% (B or SQ) is on the side the era-dummy t names;
-  the other side stays <= 1.9%. With the five 1984 design-years from #312 scored by the same
+  the other side stays <= 2.0%. With the five 1984 design-years from #312 scored by the same
   rule (not new evidence) the screen is 13 of 15 (O65 at 1984, +1.47, broke E but not B / SQ:
   a correct "no").
 
@@ -125,7 +125,8 @@ more because the planted effect steps with the dose: D80 on the 1980 step costs 
 2. **The right dummy fixes it; a wrong dummy is worse than none.** D80 restores size wherever
    1980 was dangerous. But D73 on a 1980 step leaves O62 at B 8.8-16.6% (worse than NONE's
    7.0-9.2%) and lifts O65 and O71 to SQ 8.1% / 7.8%; D80 on a 1973 step breaks the other side
-   on O62 (B up to 9.5%) and X71bb (SQ up to 12.3%). The dummy only helps if its year is the
+   on O62 (B up to 9.5%) and X71bb (SQ up to 12.3%) and O65 / O71 SQ up to 8.0 / 8.8% (their
+   favoured side). The dummy only helps if its year is the
    dose's own step year, so it cannot be applied "just in case" at a list of famous dates.
 3. **Cost.** On a dose without a step, D80 is nearly free on the one-year designs (within
    +-3.5 points) and costs 9-11 points only on O71 at 2x with phi >= 0.9. Where the effect
@@ -152,7 +153,8 @@ yes (<= 1.9 for D80); 5-10 points on O71 somewhere: yes at 2x (+9.0 / +10.6), no
 
 - For a post-1950 annual world gate, the dry run prints the era-dummy t at 1973, 1980 and the
   half-sample cut, and the dose's own step at each (outcome-only plus the dose's level shift).
-  If the dose steps at Y (same sign as the era-dummy t at Y, |era-dummy t| >= 1.5), read a
+  If the dose steps at Y (same sign as the era-dummy t at Y, |era-dummy t| >= 1.5; the 1.5 is beyond the card's rule,
+  post hoc), read a
   kill-only pass on that side as an 8-30% false-pass risk (O62 / X71bb at 1980), and run the
   Y dummy in every fit as a shown cell. As a gating rule: only for a Y chosen from the dose's
   own dry run (never a list of dates), with the cost on stepped effects stated.

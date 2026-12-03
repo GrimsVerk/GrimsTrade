@@ -192,10 +192,10 @@ def reproduce(
 ) -> list[str]:
     """Mismatches between NONE on the no-step cells and size-post1950-1's no-step rows."""
     ref = {
-        (o["design"], round(float(o["phi"]), 2), float(o["size"])): o  # type: ignore[arg-type]
+        (o["design"], round(float(str(o["phi"])), 2), float(str(o["size"]))): o
         for o in old
-        if float(o["step"]) == 0.0
-    }  # type: ignore[arg-type]
+        if float(str(o["step"])) == 0.0
+    }
     bad = []
     for c, o in rows:
         if c.year != 0:
@@ -251,7 +251,8 @@ def assess(
             for r in ("B", "SQ")
             for s in (-1, 1)
         )
-        lifted, border = [], []
+        lifted: list[str] = []
+        border: list[str] = []
         for c, o in nul:
             if c.year not in (0, y):
                 continue

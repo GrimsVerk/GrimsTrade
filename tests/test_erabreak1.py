@@ -70,3 +70,43 @@ def test_step_cells_get_their_own_seed_and_a_step() -> None:
     a = eb.ar1_step_year(np.random.default_rng(0), years, 2, 0.5, 1.5, 1980)
     b = eb.ar1_step_year(np.random.default_rng(0), years, 2, 0.5, 1.5, 0)
     np.testing.assert_allclose(a - b, 1.5 * (years >= 1980)[:, None] * np.ones((1, 2)))
+
+
+def _rows(bad_none: float, bad_dum: float, cost: float) -> list[tuple[eb.Cell, dict[str, float]]]:
+    """One design: every rate 3%, except NONE (and D80) on the 1980 step cells, favoured b > 0."""
+    rows: list[tuple[eb.Cell, dict[str, float]]] = []
+    for y in (0, *eb.BREAKS):
+        for phi in sp.PHIS:
+            o = {"n": 2000.0}
+            for m in eb.MODES:
+                for r in ("B", "SQ"):
+                    for sg in ("-1", "+1"):
+                        o[f"{m}:{r}_{sg}"] = 3.0
+            if y == 1980:
+                o["none:B_+1"] = o["none:SQ_+1"] = bad_none
+                o["d1980:B_+1"] = o["d1980:SQ_+1"] = bad_dum
+            rows.append((eb.Cell("O62", phi, y), o))
+    for phi in sp.PHIS:
+        p = {"n": 1000.0}
+        for m in eb.MODES[1:]:
+            for r in ("B", "SQ"):
+                p[f"cost:{m}:{r}"] = cost
+                p[f"cost_se:{m}:{r}"] = 1.0
+        rows.append((eb.Cell("O62", phi, 0, 1.0, 1000), p))
+    return rows
+
+
+def test_reading_rule_labels() -> None:
+    fav = {("O62", 1973): 1, ("O62", 1980): 1}
+    res = eb.assess(_rows(9.0, 3.0, 1.0), fav)
+    assert res["1973"]["verdict"] == "no danger"
+    assert res["1980"]["verdict"] == "dangerous, DUM fixes, cheap"
+    res = eb.assess(_rows(9.0, 3.0, 6.0), fav)
+    assert res["1980"]["verdict"] == "dangerous, DUM fixes with a material cost"
+    res = eb.assess(_rows(9.0, 8.0, 1.0), fav)
+    assert res["1980"]["verdict"] == "dangerous, DUM does not fix"
+    # a dummy that lifts a sized cell over the line is reported
+    rows = _rows(3.0, 9.0, 1.0)
+    res = eb.assess(rows, fav)
+    assert res["1980"]["verdict"] == "no danger"
+    assert len(res["1980"]["lifted"]) == 12
