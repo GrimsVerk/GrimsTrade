@@ -239,6 +239,15 @@ def outcome_lines(d: Design) -> str:
             f"{d.gate_note}")  # fmt: skip
 
 
+def era_dummy_t(d: Design, year: int = STEP_YEAR) -> float:
+    """Post hoc (after the run, outcome-only, no dose): NW t of the dummy 1[dose year >= year]
+    in the gate's own regression (outcome on dummy plus the gate's controls), the sign a
+    1984 dose step is pulled towards once the controls are partialled out."""
+    x0 = d.gate[0]
+    x = (np.arange(x0, d.gate[1] + 1) >= year).astype(float)[:, None]
+    return float(t_stats(d.true, x, x0, d.lags)[0])
+
+
 EXPECTED_ROWS = {"O62": 69, "O65": 66, "O71": 66, "X71eb": 66, "X71bb": 66}
 
 
@@ -397,6 +406,22 @@ def main(arg: str, workers: int = 4) -> None:  # pragma: no cover - needs the ca
     check = [outcome_lines(d) for d in ds]
     print("\n".join(check))
     if arg == "check":
+        return
+    if arg == "posthoc":
+        lines = [
+            "# size-post1950-1, post hoc (after the run): era-dummy t of each outcome design",
+            "",
+            "NW t of 1[dose year >= 1984] in each gate's own regression (outcome on the dummy and "
+            "the gate's controls, the gate's lags); outcome-only, no dose. Added after the run to "
+            "explain which sign the 1984 dose step favours; it changes no number of the run.",
+            "",
+            "| Outcome | raw era shift (SD) | era-dummy t |",
+            "|---|---:|---:|",
+            *(f"| {d.name} | {d.extra['y_shift']:+.2f} | {era_dummy_t(d):+.2f} |" for d in ds),
+        ]
+        text = "\n".join(lines) + "\n"
+        (RESULTS / "size-post1950-1-posthoc.md").write_text(text)
+        print(text)
         return
     _DS.update({d.name: d for d in ds})
     todo = cells(ds)

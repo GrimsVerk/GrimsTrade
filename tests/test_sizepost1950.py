@@ -72,3 +72,11 @@ def test_null_rates_are_percentages_and_a_planted_effect_raises_power() -> None:
     assert null["B_+1"] <= min(null["F_+1"], null["I_+1"]) <= null["T_+1"]
     power = sp.run_cell(d, sp.Cell("O71", 0.5, 0.0, 2.0, 60), batch=30)
     assert power["T_+1"] > null["T_+1"] + 20
+
+
+def test_era_dummy_t_is_the_gates_fit_of_a_1984_dummy_dose() -> None:
+    d, _ = _design(3)
+    y3, ctrl, _ = _toy(3)
+    dummy = {y: float(y >= 1984) for y in range(1909, 2017)}
+    _, t, _ = w36.fit(list(range(1951, 2017)), dummy, y3, ctrl, h=2, lags=3)
+    assert math.isclose(sp.era_dummy_t(d), t, rel_tol=1e-9)
