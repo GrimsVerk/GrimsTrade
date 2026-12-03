@@ -263,19 +263,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W70 `inflation-uncertainty-curve` (zc-curve-1, counted under W24's mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates per country (both gating, pooled acf1 0.966); shared-phase descriptive percentile; #284 extra kill condition, fails | not used (earlier only) | t -2.49 (predicted > 0), rank 41 of 41; surrogate rank 40; shared-phase percentile 1.5 | no: wrong sign; #284 S-null condition fails too |
 | W71 `contraction-prevalence` (wide-43, counted under W38's mechanism) | k = 3..42 years, earlier only (gating); 40 IAAFT surrogates shown (acf1 0.38; phase shown) | not used (earlier only) | t +1.58 (predicted > 0), rank 4 of 41; surrogate rank 4 | no: t < 2 and rank; R71 not run |
 | W74 `inflation-uncertainty-tp-level` (affine-tp-1, counted under W24's mechanism) | k = 61..139 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, pooled acf1 0.980); #284 S-null kill (95% \|t\| 3.20) | not used (earlier only) | t +0.54 (predicted > 0), rank 21 of 41; surrogate rank 18; shared-phase percentile 64.1 | no: fails t, both ranks and the S-null condition; no replication sample |
+| W76 `curve-carry` (wide-47, counted under `ts-carry`'s mechanism) | k = 25..103 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, pooled acf1 0.921); #284 S-null kill (95% \|t\| 2.99) | not used (earlier only) | t +2.67 (predicted > 0), rank 1 of 41; surrogate rank 1; shared-phase percentile 96.1 | no: fails the S-null condition alone (t 2.67 <= 2.99); kill-only; R76 not run |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **69 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **70 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), affine-tp-1 W74 (W24's mechanism); W42, W52 and W67 are unused, W72 and W73 belong to lanes still in review: **127 mechanisms, 29 tested by a strategy, 69 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), affine-tp-1 W74 (W24's mechanism), wide-47 W76 (`ts-carry`'s mechanism); W42, W52 and W67 are unused, W72, W73 and W75 belong to lanes still in review: **127 mechanisms, 29 tested by a strategy, 70 gates,
 family bar p < 0.10 / 127 = 0.00079**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W74, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W74, W76, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
 W45 and W53, all kill-only), and each was killed by its replication (R32, R36, R45, R53).
 
@@ -1012,3 +1013,19 @@ pseudo-episode drops of the same shape). Card's label: **outcome-panel driven, n
 alone**. The true slope's best adjacent outcome-year pair (1920-1921, 58% of b) sits at the 86.7th
 percentile of lomo-null-1's 60 matched null fits (**ordinary**; post hoc (not carded) 90.4th against 197 matched S
 draws, past the card's 90 line: would read 'unusual'; no label rests on it). No verdict or count changes.
+
+## wide-47: W76 carry of a duration-neutral 5y-10y zero-curve trade (2026-12-03)
+
+W76 `curve-carry` (next-steps 16(h2); the trade's own carry as the dose for its relative return,
+**zero curves only** (CA, CH, GB, US), one pricing convention, after #303's lesson) **fails on
+#284's S-null condition alone**: b +0.749% over twelve months per pp a year of relative carry,
+DK t +2.67, 1,614 rows 1991-2024; rank 1 of 41 clean earlier-dose calendars (k 25..103) and 1 of
+41 IAAFT surrogates (both gating, acf1 0.921), but the shared-phase S null puts t at its 96.1th
+percentile with **P(|t| >= 2) 18.7% and 95% |t| 2.99**. On `main`, the first gate whose verdict the #284
+condition decided: without it W76 would have been a kill-only pass (then R76 on the par
+countries). Shown: no controls t +1.00, 2008-2024 +0.76, Fama-MacBeth +0.74. The shifted family
+is wide (SD 1.78, 40% past |2|) on this four-country, 12-month overlapping outcome. Counted under
+`ts-carry`'s mechanism: **127 mechanisms (unchanged), 29 tested by a strategy, none passed; 70
+gates (69 on `main` after W74, #309, plus W76; W72, W73, W75 add when they land), four kill-only
+passes, each killed by its replication; family bar p < 0.10 / 127 = 0.00079.** Record
+`wide-47.md`.
