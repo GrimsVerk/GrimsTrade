@@ -205,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 77 gates, five
+- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 78 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -297,16 +297,92 @@ and run this repo; open pull requests are listed under "Still open".
   (#314, W27's mechanism by the lead's call) and W76 `curve-carry` (#316, `ts-carry`'s
   mechanism; failed on #284's S-null condition alone), and R76 on the par-priced countries
   (#319, run after W76's fail; not confirmed), W77 `employment-turnover` (#324, W38's
-  mechanism by the lead's call) and W78 `tp-realtime-return` (#329, `ts-carry`'s mechanism); all
+  mechanism by the lead's call), W78 `tp-realtime-return` (#329, `ts-carry`'s mechanism) and W79
+  `term-spread-unseen` (#332, `ts-carry`'s mechanism; failed on its US leg); all
   but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  W78). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W79). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-03 (late morning, #330-#336)
+
+Six merged PRs: one gate (W79, counted under `ts-carry`'s mechanism) and five methods lanes
+(all descriptive, no verdict or count change, nothing adopted). Counts after W79, checked against
+`gate-null.md` on main: **127 mechanisms, 29 tested by a strategy, none passed; 78 gates, five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 127 =
+0.00079**. W42, W52 and W67 are unused.
+
+- tp-country-1 (#330, methods, descriptive; no gate, no count): **card's label: W78's seen
+  per-country cells CH (t +4.13) and US (t +3.40) are "unusual", and so is the panel.** Own IAAFT
+  P(t >= obs) 0.8% (CH) and 1.8% (US); no clean shifted calendar (linear or circular) reaches
+  either t; max over the four countries under a joint shared-phase null P(max t >= 4.13) 1.9%;
+  not trend drift (with a linear trend CH +4.16, US +3.13). CA (+0.60) and GB (+1.25) ordinary.
+  Post hoc (not carded): with the country's own term spread as a control CH falls to +1.25 and US
+  to +0.94, both ordinary under own IAAFT; the spread alone gives t +2.4 to +5.5 in all four
+  countries. So the cells show the term spread's time-series predictability (`ts-carry`'s
+  mechanism), not the model term premium. The cells were seen and picked as the largest of four:
+  the labels only feed the queue. W78 stays failed.
+- era-screen-1 (#331, methods, simulation): **card's verdict: the era-dummy screen holds, its
+  threshold moves to |t| 1.0 (in-sample).** A +1.5 AR-SD synthetic dose step at break years 1960,
+  1965, ..., 2005 on the five post-1950 JST world designs (50 design-years, 2,000 draws per null
+  cell, no remedy; the 1980 cells reproduce era-break-1's NONE rows exactly): 18 of 50
+  design-years dangerous, all on the side the era-dummy t's sign names. AUC of |era-dummy t| 0.969
+  (cluster SE 0.018); the standardized step ties (0.950); raw shift (0.795) and calendar margin
+  (0.859) worse. None dangerous below |t| 1.0 (0 of 25), 4 of 10 at 1.0-1.5; the post hoc 1.5
+  (#320) misses 4 (|t| 1.13-1.48, two borderline) with 1 false alarm; at 1.0, 7 false alarms of
+  25 flags. The threshold is picked on the same 50 design-years it is scored on, which share five
+  outcome histories (the cluster SE is crude); the out-of-sample check is a follow-up. Proposed,
+  **not adopted** (Open decision 7 stays open). No verdict changes.
+- spread-unseen-1 (#332): **W79 `term-spread-unseen` fails on the US leg** (tp-country-1's WIDER
+  follow-up: own term spread y10 - y1 on zero curves predicting the own 10-year zero excess over
+  cash, m+2..m+13, OLS NW 18, on two samples this repo had not fitted, joined by a conjunction:
+  both must pass). US McCulloch-Kwon 1952-01 .. 1990-01 (457 rows): t +1.70, rank 1 of 41 clean
+  earlier-only shifted calendars and 7 of 41 IAAFT surrogates (gating, acf1 0.917): fail. JP
+  bootstrapped MoF zeros 1986-07 .. 2024-08 (458 rows): t +3.16, ranks 1 and 1 of 41 (acf1
+  0.976): passes its leg, #272 regime line FLAG (easy side). The card's conjunction decided the
+  verdict (a JP-only gate would have been a kill-only pass); a leg is not a gate and licenses nothing. Not a
+  panel (43 common months), so no #284 S kill. Shown, uncalibrated: two-country stack t +2.62.
+  Low prior on a tradable edge. Counted under `ts-carry`'s mechanism (as W76, W78); 78 gates.
+- sapower-1 (#333, methods, descriptive; no new fit): **size-adjusted power of W73's rule
+  variants, from w73-power-1's cached draws** (one t margin per rule, set so at most 5% of the
+  tau-0 draws pass; at margin 0 every rule reproduces w73-power-1 draw by draw). At tau 3 (S /
+  IAAFT outer doses, PS / PI): of the IAAFT rank's raw 18.2 / 18.5 points, 11.2 / 18.0 are t
+  alone's oversize; its equal-size cost 7.0 (bootstrap SE 2.9) / 0.5 (2.3): moderate in PS, cheap
+  in PI (larger read: moderate, not firm). The S kill at equal size costs 2.0 / 0.2 against t
+  alone (the card's (b) - (c) is 0 by construction; cheap: its raw 6-9 points are size correction); the shifted family 1.7 / 2.0 (cheap). The
+  full rule cannot reach 5% by its t margin (the ranks alone pass 3.7 / 4.0% of tau-0 draws) and
+  stays weak (36.7 / 38.0%). t + S (sized line: S 95% minus 0.38-0.53) is the best sized variant,
+  +6.7 (2.2 SE) / +2.3 (1.0 SE) over the full rule. Nothing proposed or adopted; W73 stays killed
+  by R73.
+- si-swap-2 (#334, methods, descriptive): **card's labels: W39, W41 and W41n "unresolved" (no
+  S excess to attribute); SI = S on the real outcome in all three, so SI > S holds in 1 of 6
+  panel designs (W63 only): not common, no max(S, SI) kill line proposed.** outcome-swap-1's
+  S / SI / iid dose x real / iid outcome swap with 2,000 draws per cell: P(|t| >= 2) for S on the
+  real outcome W39 5.1%, W41 4.5%, W41n 9.2% (SI 5.1 / 5.0 / 10.8%); W39 and W41 sit at 4.5-7.2%
+  in every cell. W41n's design oversizes by itself (iid dose x iid outcome 7.8%, S x iid 11.0%;
+  about 31 annual periods with DK 2 lags); its SI 10.8% is on W63's side but not resolved (2 SE
+  1.9 points). Tally of the six panel designs: S > SI on W38 and W50, SI > S on W63, SI = S on
+  W39, W41, W41n. W39, W41 and W41n stay failed.
+- era-oos-1 (#336, methods, simulation): **card's verdict: era-screen-1's frozen |era-dummy t|
+  >= 1.0 screen holds out of sample, on a weak test.** 116 design-years not used to pick it
+  (+0.75 and +1.0 AR-SD steps on the five post-1950 designs; +1.5 SD on the pre-1939 annual
+  designs O68 / O69 at break years 1895-1930; 1,000 draws per null cell): 31 dangerous, 0 missed,
+  26 false alarms of 57 flags; AUC 0.946 / 0.981 / 1.000; all 31 on the side the dummy t's sign
+  names. Weak because 25 of the 31 catches are in-sample dangerous design-years with the same t
+  (guaranteed by era-screen-1's result) and the other 6 sit at |t| >= 2.35; the lowest dangerous
+  |t| is 1.41, so the test does not separate 1.0 from 1.25. The post hoc "calendar rank <= 12"
+  refinement misses one (borderline) and saves 8 false alarms: not proposed. Proposed only,
+  **not adopted** (Open decision 7 stays open). No verdict changes.
+- `BAR.md` regenerated by this update in the order `research/register/README.md` states, after
+  pushing this update's note row and merging main with #336: 5,438 tries (14 new since
+  summary-19's 5,424, one of them summary-20's own note row), N 1,178, N_eff 534, z 4.72
+  (unchanged; rows through 2026-12-03 08:42 UTC). `moments.jsonl` and
+  `trials.json` did not change.
 
 ## Verdicts of 2026-12-03 (morning, #319-#329)
 
@@ -1151,8 +1227,9 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); era-screen-1
-  running, possibly tp-country-1; #307-#329 are merged. main's
+- Open at the time of writing (2026-12-03 08:55 UTC): this summary (summary-20), no other lane;
+  #307-#334 and #336 are merged. Run lead 3 ended at
+  the weekly reset 2026-12-03 09:00 UTC (handoff in `next-steps.md`). main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -1195,7 +1272,8 @@ None of the rows is a proven edge.
   `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
-  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`, `tp-rt-gate-1.md`; every gate in
+  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`, `tp-rt-gate-1.md`, `tp-country-1.md`, `era-screen-1.md`,
+  `spread-unseen-1.md`, `sapower-1.md`, `si-swap-2.md`, `era-oos-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
