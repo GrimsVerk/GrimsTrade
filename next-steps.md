@@ -361,8 +361,13 @@ queue give the item):
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
 - DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
-- DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
-- DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
+- DEEPER (w73-power-1): size-adjusted power of W73's rule variants (thresholds set to 5% size under S / IAAFT nulls), to separate the IAAFT rank's and S kill's power cost from their size correction.
+- DEEPER (w73-power-1): planted links at lags 6 and 12 months (and a 12-month moving-average link), to see whether the shifted family's power cost stays under 1 point.
+- WIDER (w73-power-1): the same power grid on #317's proposed second common-dose design (equal-weight world series, NW), beside its size grid.
+- DONE (dk-bspec-1, do not redo): the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature (AR(2) shape, AR(24), low-frequency band alone, long memory, near-unit root); post hoc: B's power is weighted toward the real outcome's sharp long-cycle peaks, mainly the 122-month bin (ratio R 1.80); dose-independent DK floor near 7% (iid outcome). `research/dk-bspec-1.md`.
+- DEEPER (dk-bspec-1): R as a predictor of the S null's 95% |t| across past panel gates (W38, W53, W56, W73, W76), carded, descriptive.
+- DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
+- WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
 - DONE (wide-48, not yet folded by a summary): W77 `employment-turnover` (community ecology's Bray-Curtis turnover of 13 BLS supersector employment shares, own-detrended, on French Mkt-RF m+2..m+13) fails: t +1.42, ranks 8/41 shifted and 7/41 phase; with 12-month employment growth as a control t -0.77 (corr -0.63): the cycle, not reallocation. Record recommends W38's mechanism (127 unchanged; card's call 128): 76 gates. Reviewer: confirm the mechanism call.
 - WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
@@ -806,6 +811,15 @@ summary-18 itself.
    W73's lean +1.46 ordinary under S/I, unusual under AR. Follow-ups in
    `research/common-dose-size-1.md`. Open: (m2) WIDER: a hold-out read of W73's exact rule on months after 2025-10 only, carded
    with a fixed read date (not a gate).
+   (m3) DONE (w73-power-1, do not redo): power of W73's rule variants with planted lag-0 links
+   (tau x W73's real SE) on #317's S / IAAFT doses: at tau 3 the full rule passes 28.9 / 31.6%
+   (weak); S kill costs 7.5 / 6.2 points (moderate), the shifted family 0.5 (cheap), the IAAFT
+   rank 18 over the oversized t alone (about 2 on top of the S kill); on the real B the full rule passes from tau 3.00.
+   Follow-ups in `research/w73-power-1.md`.
+   (m4) DONE (dk-bspec-1, do not redo; descriptive): the DK t's oversize for B-spectrum doses is
+   not low-frequency power, long memory or a near-unit root; post hoc, B's power is weighted
+   toward the outcome's sharp long-cycle peaks (mainly the 122-month bin; R 1.80); the S kill
+   handles it. `research/dk-bspec-1.md`.
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
