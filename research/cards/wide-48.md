@@ -1,6 +1,6 @@
 # wide-48 card: gate W77 `employment-turnover`, compositional turnover of US employment (ecology's beta diversity) as a reallocation-risk premium on the US market
 
-Lane `wide-48` (WIDER), written 2026-12-03 (about 08:12 UTC), **before any number of the gate
+Lane `wide-48` (WIDER), written 2026-12-03 (about 07:49 UTC; pushed 57933e1), **before any number of the gate
 was computed**: the BLS employment file was downloaded and its coverage read (which series start
 when), but no share, turnover, dose, return or dose-outcome statistic has been computed. Gate id
 **W77** (W76 wide-47; W42, W52, W67 stay unused).
