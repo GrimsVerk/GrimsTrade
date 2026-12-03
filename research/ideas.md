@@ -767,3 +767,11 @@ Count after this run: 127 mechanisms (unchanged), 29 tested by a strategy, none 
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | tp-realtime-return | Bond risk premia (Adrian, Crump and Moench 2013 affine term premium) as a predictor of bond excess returns across countries, real-time parameters (tp-realtime-1's R4) | dead (gate W78, tp-rt-gate-1; t -0.35, ranks 26/41 and 27/41, S pct 40.9) | [card](cards/tp-rt-gate-1.md) | Country's relative OECD 10-year par excess over the 3-month rate, m+3..m+14 (W66's design), on its real-time ACM TP10 (refitted each month on the zero curves up to it, >= 120 months) demeaned across CA, CH, GB, US; c12 + c36, dummies, DK 18, 1,351 rows 1995-12..2024-07: b -0.167% per pp, t -0.35; S null 95% abs t 3.34 (24.4% of draws past abs 2). Shown: full-span TP dose (look-ahead in its level) t +2.57 at its own S percentile 98.3, 95% abs t 2.58 (would also fail the kill); 1995-2007 -3.29; Fama-MacBeth +1.36; per country CH +4.13, US +3.40 (single-series NW, uncalibrated). Do not redo on these four countries. [record](tp-rt-gate-1.md) |
+
+## spread-unseen-1: the own term spread on unseen zero-curve samples (gate W79, `ts-carry`'s mechanism)
+
+Count after this run: 127 mechanisms (unchanged), 29 tested by a strategy, none passed; 78 gates (W79 on top of main's 77 after W78, #329), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.00079.
+
+| Idea | Field | Status | Card | Note |
+|---|---|---|---|---|
+| term-spread-unseen | Bond risk premia (Fama and Bliss 1987; Campbell and Shiller 1991): the own term spread predicting the own long bond's excess return, time series | dead (gate W79, spread-unseen-1; US t +1.70, IAAFT rank 7/41; JP t +3.16, ranks 1/41 and 1/41; both had to pass) | [card](cards/spread-unseen-1.md) | Own 10-year zero excess over cash, m+2..m+13, on own y10 - y1 (zeros), NW 18; US McCulloch-Kwon 1952-1990 fails t (1952-1970 -0.22, 1971-1990 +1.73), JP bootstrapped MoF zeros 1986-2024 passes every condition (halves +1.64 / +2.05, #272 regime line FLAG). Low prior on a tradable edge (the spread-timed TLT book, `ts-carry`, is dead). [result](results/spread-unseen-1.md), [record](spread-unseen-1.md) |
