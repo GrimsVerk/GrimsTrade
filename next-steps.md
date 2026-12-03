@@ -233,6 +233,9 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 7. Not adopted, open: era-fix-1's (#307) 1914 dose-year dummy in every fit (true, forward
    calendars, IAAFT surrogates) for pre-1939 JST world gates whose dry run shows the easy-side
    1914 FLAG, gating with "both" (proposed by the card's reading rule; trigger untested, 16(l1a)).
+   era-break-1 adds (post-1950, proposed only): a 1980 dose step is dangerous on two of five
+   designs and the 1980 dummy fixes it, but a dummy at the wrong year is worse than none, so any
+   adopted form should take the dummy year from the dose's own dry-run step, never a date list.
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
@@ -335,7 +338,10 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
-- WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
+- DONE (era-break-1, not yet folded by a summary): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM: 1973 no danger (max 'both' 5.7%); 1980 dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 21-30%), a 1980 dummy fixes it (<= 3.8 / 5.8%) with a material cost in 2 of 36 no-step cells (W71 design 2x, high phi); a wrong-year dummy is worse than none; era-dummy screen 8 of 10. Proposed only (decision 7 stays open; record `research/era-break-1.md`).
+- DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
+- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
+- WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
 - WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
 - WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - WIDER (affine-tp-1): more keyless zero curves (ECB AAA, Norges Bank, bootstrapped JGB) to widen the cross-section.
@@ -360,8 +366,6 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
-- era-break-1 (lane, started 2026-12-03 07:30 UTC): WIDER (era-fix-1) other era breaks (1973,
-  1980) on the post-1950 JST world designs, NONE vs DUM; card `research/cards/era-break-1.md`.
 
 ## Lane queue (each from `main`)
 

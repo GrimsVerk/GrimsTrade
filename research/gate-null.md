@@ -1048,6 +1048,25 @@ of null draws with a full t in [1, 2), and as often under a planted effect (13.9
 lead. Proposed
 only: an era-dummy t line in post-1950 dry runs. W62, W65, W71 stay FAIL.
 
+## Post-1950 JST world gates: a 1980 dose step is dangerous, 1973 is not; only a dummy at the dose's own year helps (era-break-1, 2026-12-03)
+
+**Method note, no verdict changes, no count change, nothing adopted.** `era-break-1.md` (card
+`cards/era-break-1.md`) put synthetic AR(1) doses (phi 0.30-0.95; no real dose used) with an
+upward step from 1973 or from 1980 against size-post1950-1's five post-1950 designs, each draw
+fitted with no remedy, a 1973 dose-year dummy and a 1980 dose-year dummy in every fit (no-remedy
+no-step rows reproduce size-post1950-1 exactly). Favoured side = sign of the era-dummy t.
+(1) 1973: no design over 7.3% for "both" or the acf-rule status quo (max 5.7 / 6.6% on the
+bond-minus-bill design; elevated over 4.9% on the two auxiliary designs). (2) 1980: W62's design
+SQ 8.1-9.3%, bond minus bill "both" 20.7-30.4%; the 1980 dummy brings every cell to "both"
+<= 3.8%, SQ <= 5.8% (both signs) and lifts no cell; on doses without a step it costs within
++-3.5 points on the one-year designs and 9-11 points on W71's design at 2x with phi >= 0.9; where
+the effect itself steps with the dose it costs 6-32 points. (3) A dummy at the wrong year is
+worse than none (1973 dummy on a 1980 step: W62 design "both" 8.8-16.6%; 1980 dummy on a 1973
+step breaks the other side, up to 12.3%). (4) The era-dummy screen (|t| >= 1.5) was right on 8 of
+10 design-years (two false alarms at 1973, both elevated; none missed). Proposed only: the dry
+run prints the era-dummy t at 1973, 1980 and the half cut beside the dose's own step there; a
+dummy only at the dose's own step year. W62, W65, W71 stay FAIL.
+
 ## Count after W72 (wide-44, 2026-12-03; on `main` after W70, W71 and W74, #303/#304/#309; counted under W22's mechanism)
 
 W72 `storage-premium` (wide-22's E2, score 5; the theory of storage: thin inventories mean a
