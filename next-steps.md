@@ -360,6 +360,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- par-carry-1 (DEEPER, lead 3, 2026-12-03 07:30 UTC): queue 16(h2a), R76 par-country curve carry (JP SE DE NO) with the S-null condition; card `research/cards/par-carry-1.md`.
 
 ## Lane queue (each from `main`)
 
