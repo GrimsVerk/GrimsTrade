@@ -609,7 +609,7 @@ w66-capital-1 (W66's capital part by episode and source).
    dose fails on the sign (t -2.49, ranks 41/41 and 40/41), the negative largely an artefact of
    mixing zero (roll-down) and par pricing (all as par t -0.24). Open: (h1) DEEPER: an affine
    term-premium level estimate (ACM-style) on the cached zero curves (CA, CH, GB, US) and the dose
-   against the model TP level, Wright's actual claim, card first; (h2) WIDER: the 5y-10y trade
+   against the model TP level, Wright's actual claim, card first; in flight as lane affine-tp-1 (W74, card `research/cards/affine-tp-1.md`); (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
