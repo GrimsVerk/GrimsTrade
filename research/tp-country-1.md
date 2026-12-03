@@ -43,9 +43,10 @@ P(max_i t_i >= 4.13) 1.9%** (with the second >= 3.40: 0.2%); the null max's medi
 countries (the doses' shared phases, and four outcomes that share the world bond cycle).
 **Panel label: unusual.**
 
-The card's suspected cause (both series drift with the long fall in yields) is not it: a linear
+W78's record's suggested cause (`tp-rt-gate-1.md`, 'a likely cause, not checked'; repeated by this
+card: both series drift with the long fall in yields) is not it: a linear
 trend leaves CH (+4.16) and US (+3.13) about where they were, and the doses are not trend-bound
-(rho_k reaches -0.35 to -0.65 within the tried offsets; both shifted families were available for
+(rho_k reaches -0.44 to -0.65 within the tried offsets; both shifted families were available for
 all four countries).
 
 ## Post hoc (after the run; not carded, not in the reading rule)
@@ -64,8 +65,8 @@ With the country's own term spread as a control, CH falls to +1.25 (own IAAFT P 
 the same rows (uncalibrated, seen now). So the unusual per-country TP cells are the old
 time-series result that a steep curve predicts bond excess returns (Fama-Bliss, Campbell-Shiller;
 `ts-carry`'s mechanism), read through a model TP that correlates +0.45 to +0.80 with the spread.
-The model TP adds nothing beyond the spread in any country; in CA and GB its partial t is
-negative.
+Post hoc, with one control choice, the model TP adds nothing beyond the spread in any country; in
+CA and GB its partial t is negative.
 
 ## Reading (card's rule)
 
@@ -99,6 +100,9 @@ duration timing rule, and every series here shares the world bond cycle (null t 
   not a better one; the nulls' 95% |t| (2.6-3.3) show its oversize.
 - The post hoc term-spread split is one control choice (OECD 10y minus the 3-month rate at m+1,
   W78's cell 6 spread, own level); not a calibrated cell.
+- The joint null zero-fills CH's months before its 1997-12 start (as the S-null code does). It
+  barely moves CH: joint-null 95% t +2.34 and P(t >= 4.13) 0.7%, against own IAAFT +2.39 and
+  0.8%. The panel label also holds with independent draws (P(max >= 4.13) 2.5%).
 
 ## Do not redo
 

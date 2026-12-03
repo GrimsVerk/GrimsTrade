@@ -91,6 +91,11 @@ per-country time-series fits (CH +4.13, US +3.40), which are uncalibrated single
 on a slow level dose (no S null; a likely cause, not checked: in each country both series drift with the long
 fall in yields), so they read as shown, not as evidence.
 
+Later check (tp-country-1, #330, 2026-12-03): the per-country cells are unusual under own IAAFT
+(CH P 0.8%, US 1.8%) and a linear trend leaves them (+4.16 / +3.13), so 'drift' is not the cause;
+post hoc, the own term spread as a control takes them to +1.25 / +0.94. The line above is left as
+written.
+
 The **full-span** TP dose, which knows the later sample through the VAR's estimated long-run mean
 (tp-realtime-1), gives t +2.57, at its own S percentile 98.3 but just under that null's 95% |t|
 (2.58). It would have failed the #284 kill too, by 0.01, and it is not a series a reader had. The
