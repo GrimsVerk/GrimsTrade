@@ -188,7 +188,6 @@ def jp_zero(par: Curve | None = None) -> Curve:  # pragma: no cover - needs the 
 def us_tnc_raw() -> Curve:  # pragma: no cover - needs the cache
     """All TNC end-of-month spot curves (bond-equivalent, as printed), latest dated snapshot."""
     import xlrd
-
     from snaps import latest_dated
 
     d = latest_dated(zc.root().parents[1] / "zc-widen-1", need="us") / "us"
@@ -274,7 +273,6 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"mean zero {12 * statistics.fmean(tz[m] for m in ms):+.2f}%/yr, "
         f"par {12 * statistics.fmean(tp[m] for m in ms):+.2f}%/yr"
     )
-
 
     # US: Treasury TNC vs the Fed's GSW curve (both month-end zero curves)
     raw = us_tnc_raw()
