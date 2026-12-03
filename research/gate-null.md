@@ -274,19 +274,20 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | R76, replication-type test of W76 on the par countries (par-carry-1, `cards/par-carry-1.md`; run after W76's fail, W76's full gate incl. the S kill) | k = 25..103 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, pooled acf1 0.833); #284 S-null kill (95% \|t\| 2.69) | not used (earlier only) | t +1.25 (predicted > 0), rank 12 of 41; surrogate rank 9; shared-phase percentile 82.4 | no: fails t, both ranks and the S-null condition; not confirmed; W76 stays dead |
 | W77 `employment-turnover` (wide-48, counted under W38's mechanism) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.939; IAAFT shown) | not used (earlier only) | t +1.42 (predicted > 0), rank 8 of 41; surrogate rank 7 | no: t < 2 and both ranks (row added by tp-rt-gate-1 from `wide-48.md`) |
 | W78 `tp-realtime-return` (tp-rt-gate-1, counted under `ts-carry`'s mechanism) | k = 25..103 months (odd), earlier only (W66's offsets); 40 IAAFT surrogates per country (both gating, pooled acf1 0.883); #284 S-null kill (95% \|t\| 3.34) | not used (earlier only) | t -0.35 (predicted > 0), rank 26 of 41; surrogate rank 27; shared-phase percentile 40.9 | no: wrong sign, both ranks and the S kill; full-span TP dose (shown, look-ahead) t +2.57 at its own S percentile 98.3, 95% \|t\| 2.58 |
+| W79 `term-spread-unseen` (spread-unseen-1, counted under `ts-carry`'s mechanism; two single series, passes only if both pass) | k = 25..103 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, acf1 US 0.917, JP 0.976); no S kill (not a panel); #272 regime line US n/a, JP FLAG (easy side) | not used (earlier only) | US t +1.70 (predicted > 0), rank 1 of 41; surrogate rank 7. JP t +3.16, rank 1 of 41; surrogate rank 1 | no: the US leg fails t and the IAAFT rank; the JP leg passes all its conditions (a JP-only gate would have been a kill-only pass) |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
 gate passes" section leans on the old step 7; with 13 winters it is kill-only.
 
-The table holds all **77 gates** of the family count (`parked-gates-1.md`, "Family count";
+The table holds all **78 gates** of the family count (`parked-gates-1.md`, "Family count";
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), affine-tp-1 W74 (W24's mechanism), wide-44 W72 (W22's mechanism), wide-45 W73 (W38's mechanism) and its replication R73, wide-46 W75 (W27's mechanism), wide-47 W76 (`ts-carry`'s mechanism), par-carry-1 R76 (`ts-carry`'s mechanism, after W76's fail), wide-48 W77 (W38's mechanism), tp-rt-gate-1 W78 (`ts-carry`'s mechanism); W42, W52 and W67 are unused: **127 mechanisms, 29 tested by a strategy, 77 gates,
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), affine-tp-1 W74 (W24's mechanism), wide-44 W72 (W22's mechanism), wide-45 W73 (W38's mechanism) and its replication R73, wide-46 W75 (W27's mechanism), wide-47 W76 (`ts-carry`'s mechanism), par-carry-1 R76 (`ts-carry`'s mechanism, after W76's fail), wide-48 W77 (W38's mechanism), tp-rt-gate-1 W78 (`ts-carry`'s mechanism), spread-unseen-1 W79 (`ts-carry`'s mechanism); W42, W52 and W67 are unused: **127 mechanisms, 29 tested by a strategy, 78 gates,
 family bar p < 0.10 / 127 = 0.00079**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
-weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W72, W73, W74, W75, W76, W77, W78, W18 and the replications R32, R36, R45, R53 and R73, and the post-fail confirmation R76 (summary-6 added the
+weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W72, W73, W74, W75, W76, W77, W78, W79, W18 and the replications R32, R36, R45, R53 and R73, and the post-fail confirmation R76 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Five passed (W32, W36,
 W45, W53 and W73, all kill-only), and each was killed by its replication (R32, R36, R45, R53, R73).
 
@@ -1227,6 +1228,22 @@ bond risk premium predicting bond excess returns, as W76): **127 mechanisms (unc
 by a strategy, none passed; 77 gates (main's 76 plus W78), five kill-only passes (W32, W36, W45,
 W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.** Record
 `tp-rt-gate-1.md`.
+
+## Count after W79 (spread-unseen-1, 2026-12-03; on `main` after W78, #329; counted under `ts-carry`'s mechanism)
+
+W79 `term-spread-unseen` (tp-country-1's WIDER follow-up; the own term spread y10 - y1 on zero
+curves predicting the own 10-year zero's excess return over cash, m+2..m+13, OLS NW 18, on two
+samples this repo had not fitted, as two single series joined by a conjunction: both must pass)
+**fails**: US McCulloch-Kwon 1952-01 .. 1990-01 (457 rows) b +3.42% over twelve months per pp,
+**t +1.70**, rank 1 of 41 shifted (k 25..103, clean) and **7 of 41 IAAFT** (gating, acf1 0.917):
+fail; JP bootstrapped MoF zeros 1986-07 .. 2024-08 (458 rows) b +3.46, **t +3.16**, ranks 1 and
+1 of 41 (acf1 0.976): pass, with the #272 regime line FLAG (easy side; US n/a). Shown: US
+1952-1970 -0.22, 1971-1990 +1.73, + c12 +2.89, y5 - y1 +2.39; JP halves +1.64 / +2.05, without
+1986-1990 +4.07; two-country stack +2.62 (uncalibrated). The card's conjunction decided the
+verdict (a JP-only gate would have been a kill-only pass). Counted under `ts-carry`'s mechanism
+(as W76, W78): **127 mechanisms (unchanged), 29 tested by a strategy, none passed; 78 gates
+(main's 77 plus W79), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; family bar p < 0.10 / 127 = 0.00079.** Record `spread-unseen-1.md`.
 
 ## A common world dose: W73's full rule keeps its size on its own design; the DK t alone is oversized for B-spectrum doses, the shifted family alone for every slow common dose (common-dose-size-1, 2026-12-03)
 

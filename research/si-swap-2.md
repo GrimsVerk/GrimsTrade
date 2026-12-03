@@ -25,7 +25,7 @@ passed before any cell was read.
    excess for the label to explain).
 2. **SI = S on the real outcome in all three** (SI 5.1 / 5.0 / 10.8% vs S 5.1 / 4.5 / 9.2%;
    95% |t| SI 2.00 / 2.00 / 2.47 vs S 2.00 / 1.97 / 2.41). W41n's +1.6 points is SI's side, as
-   W63, but inside 2 SE (1.8).
+   W63, but inside 2 SE (1.9).
 3. **Tally: 'SI > S' in 1 of 6 designs** (W63; W38 and W50 S > SI; W39, W41, W41n SI = S):
    **not common** by the card's rule (>= 3 of 6). **No max(S, SI) kill line is proposed**; the
    S-null kill condition stays as adopted. In 5 of 6 designs S is at least as strict as SI.
@@ -78,7 +78,7 @@ Signs balanced in every cell (largest one-sided share 5.6%, W41n SI x O0 t <= -2
 - **W41n**: the design's own DK floor is high (iid x iid 7.8%), and S on an iid outcome reaches
   11.0%: the dose's persistence with about 31 annual periods and DK 2 lags oversizes a little by
   itself, whatever the outcome; the real outcome does not add (S x O0 9.2%). SI's 10.8% on the
-  real outcome is the same side as W63's SI premium but not resolved (2 SE 1.8 points); the
+  real outcome is the same side as W63's SI premium but not resolved (2 SE 1.9 points); the
   95% |t| difference (+0.06, bootstrap SE 0.08) is nil. W41n's true t (-1.27) is far inside any
   of these nulls' 95% |t|.
 - **For the S-null kill condition**: an SI null would be the stricter one only on W63's design
