@@ -248,6 +248,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
 9. Not adopted, open: tp-realtime-1's (#315) R4: any future gate or trade on a model term premium
    takes real-time (expanding, >= 120 months) ACM parameters as its gate cell, full-span shown
    beside.
+   Applied as a card's own choice by tp-rt-gate-1 (W78, real-time t -0.35, full-span shown +2.57,
+   which would also have failed the S kill by 0.01): no verdict turned on it yet.
 10. Lead call (run lead 3, 2026-12-03), reversible by the owner: zc-widen-1 (#326, in review at
    the time of writing) found that the ECB data API and the robots.txt of data.norges-bank.no
    disallow Anthropic/Claude agents. No agent downloads from hosts whose robots.txt disallows
@@ -363,7 +365,7 @@ queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
 - DONE (#320 era-break-1; summary-19): WIDER (era-fix-1): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM.
 - DONE (#321 outcome-swap-1; summary-19): WIDER (w38-anatomy-2): the same outcome swap (S vs SI, iid vs real outcome) for W50 and W63.
-- WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
+- DONE (#329 tp-rt-gate-1; summary-19): WIDER (affine-tp-1, tp-realtime-1): the real-time model TP as a predictor of the four countries' relative bond excess returns, W66's return design, S null.
 - DONE (#326 zc-widen-1; summary-19): WIDER (affine-tp-1): more keyless zero curves to widen the cross-section: JP bootstrapped from MoF 1974-, US Treasury TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008-; ECB AAA and Norges Bank zero not fetched (robots.txt disallows Anthropic agents; Open decision 10).
 - DEEPER (size-post1950-1): the era-dummy dry-run line on every past annual world gate, and how well it predicts step-cell false passes.
 - DEEPER (size-post1950-1): era-fix-1's DUM at a 1984 cut on the O62 / X71eb / X71bb step cells (size) and no-step cells (power).
@@ -391,16 +393,17 @@ summary-18 itself.
 
 Lead 3 kept the two lead calls of the night as defaults: "Open decisions" item 5 (W72
 `storage-premium` counted under W22's mechanism) and item 6 (W75 `rule-intensity` under W27's),
-both reversible by the owner and still open for the owner (reversing both makes 129 mechanisms).
+both reversible by the owner and still open for the owner (reversing both makes 129 mechanisms;
+with item 11 reversed too, 130).
 Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7, nw-fixedb-1 (#325) to item 8. Two new lead calls,
 both reversible by the owner: item 10 (no agent downloads from hosts whose robots.txt disallows
 Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new gates until the
 owner decides) and item 11 (W77 counted under W38's mechanism).
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (morning, #319-#326, #328)", and regenerates BAR: 5,424 tries (28 new, one summary-19's note row), N 1,178,
+2026-12-03 (morning, #319-#329)", and regenerates BAR: 5,424 tries (28 new, one summary-19's note row), N 1,178,
 N_eff 534, z 4.72. Counts after: 127 mechanisms,
-29 tested by a strategy, none passed; 76 gates (R76 and W77 added), five kill-only passes (W32, W36,
+29 tested by a strategy, none passed; 77 gates (R76, W77 and W78 added), five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
 - #319 par-carry-1: R76 (W76's full gate on the par countries JP SE DE NO, run after W76's fail) fails (t +1.25, ranks 12/41 and 9/41, S 95% abs t 2.69): not confirmed; curve carry closed on the keyless zero and par panels; ts-carry's mechanism, 75 gates.
 - #320 era-break-1: a 1973 step no danger (max 'both' 5.7%); a 1980 step dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 20.7-30.4%); the 1980 dummy fixes it (<= 3.8 / 5.8%), material cost in 2 of 36 no-step cells; a wrong-year dummy is worse than none; proposed only (decision 7).
@@ -411,6 +414,7 @@ W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W
 - #325 nw-fixedb-1: on the single-series annual NW gate designs fixed-b takes about 1 point off the one-year small-T floor (W62 8.5 -> 7.35%, W65 8.2 -> 7.0%), not W71's overlap (10.9 -> 9.3%) or W69's slow outcome (50 -> 47%); in the full rules it moves size <= 0.75 points; nothing proposed (bears on decision 8).
 - #326 zc-widen-1 (data only): JP zeros bootstrapped (1974-; 10y 1986-07-), US TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (levels only); zero-priced panel now five countries; ECB AAA and Norges Bank not fetched (robots.txt; decision 10).
 - #328 w63-si-1: on W63's design SI is stricter than S on the real outcome (fresh draws 12.2 vs 10.4%, 95% abs t 2.56 vs 2.36), but the SI premium belongs to the real path (synthetic persistent outcome SI 10.6 < S 12.0%); no SI kill line proposed.
+- #329 tp-rt-gate-1: W78 `tp-realtime-return` (real-time ACM TP10 on the four countries' relative 10-year excess, W66's design) fails (t -0.35, ranks 26/41 and 27/41, S 95% abs t 3.34); full-span shown +2.57 (just under its own S 2.58); ts-carry's mechanism (card's call), 77 gates.
 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
@@ -438,8 +442,12 @@ and 14.1% past abs 2):
 - WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
 - DEEPER (w63-si-1): what in W63's real outcome path makes SI stricter than S: IAAFT and volatility-clustered synthetic outcomes per market, and leave-one-episode-out cuts of the real outcome, SI vs S, 5,000 draws.
 - WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
+- DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
+- WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
+- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
 
-Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): tp-rt-gate-1 (running), and summary-19 itself.
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
+PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
 
 ## Lane queue (each from `main`)
 
@@ -804,7 +812,9 @@ Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): tp-rt
    hoc P / Q split: P dynamics 1.02-1.04 in CH, GB, US; in CA P, Q and the basis offset, driven
    by its 1990s); rolling 120 months explodes in CA/GB; US RT vs published ACM 0.71 (FS 0.96).
    Recommendation (not adopted): any future gate on a model TP takes real-time parameters as its
-   gate cell; follow-ups in `research/tp-realtime-1.md`;
+   gate cell; follow-ups in `research/tp-realtime-1.md`; (h1b) DONE (tp-rt-gate-1, do not redo):
+   W78 real-time ACM TP10 as a predictor of the four countries' relative 10-year excess (W66's
+   design) fails, t -0.35, S 95% abs t 3.34; full-span shown +2.57; `research/tp-rt-gate-1.md`;
    (h2) WIDER: the 5y-10y trade
    (`zccurve1.trade`, one pricing for all countries) as the outcome for a non-inflation dose;
    DONE (wide-47, #316, do not redo): W76 `curve-carry` (the trade's own carry, zero curves CA CH

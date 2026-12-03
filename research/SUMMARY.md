@@ -205,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 76 gates, five
+- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 77 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -296,24 +296,26 @@ and run this repo; open pull requests are listed under "Still open".
   mechanism by the lead's call), W73 with R73 (#311, W38's mechanism), W75 `rule-intensity`
   (#314, W27's mechanism by the lead's call) and W76 `curve-carry` (#316, `ts-carry`'s
   mechanism; failed on #284's S-null condition alone), and R76 on the par-priced countries
-  (#319, run after W76's fail; not confirmed) and W77 `employment-turnover` (#324, W38's
-  mechanism by the lead's call); all but W53 and W73 failed at the gate. W42 and W52 are
+  (#319, run after W76's fail; not confirmed) W77 `employment-turnover` (#324, W38's
+  mechanism by the lead's call) and W78 `tp-realtime-return` (#329, `ts-carry`'s mechanism); all
+  but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  W77). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W78). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-03 (morning, #319-#326, #328)
+## Verdicts of 2026-12-03 (morning, #319-#329)
 
-Nine merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
-more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's call),
+Ten merged PRs: three gates (R76, a confirmation test of W76 run after W76's fail, counted as
+one more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's
+call; W78, under `ts-carry`'s mechanism),
 six methods lanes (all descriptive, no verdict or count change, nothing adopted) and one data
-lane. Counts after W77, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a
-strategy, none passed; 76 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
+lane. Counts after W78, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a
+strategy, none passed; 77 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
 its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
 
 - par-carry-1 (#319): **R76 fails (t +1.25 < 2), "not confirmed" by the card's reading rule;
@@ -411,6 +413,17 @@ its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
   S 8.0%, both under the line), so SI's extra strictness comes from the one real path (episodes,
   fat tails or volatility bursts; not isolated). The S kill rule stays as is. W63 stays failed
   (true t -0.70).
+- tp-rt-gate-1 (#329): **W78 `tp-realtime-return` fails on sign, t, both ranks and the S kill**
+  (tp-realtime-1's R4 applied as the card's own choice: the real-time ACM TP10, expanding fits of
+  at least 120 months, relative across CA, CH, GB and the US, as a predictor of W66's relative
+  OECD 10-year excess over the 3-month rate over m+3..m+14; 1,351 rows 1995-2024): b -0.167% per
+  pp, DK t -0.35, rank 26 of 41 shifted calendars and 27 of 41 IAAFT surrogates (both gating, acf1
+  0.883); S null percentile 40.9, P(|t| >= 2) 24.4%, 95% |t| 3.34. The full-span TP dose (shown,
+  look-ahead in its level) gives t +2.57, just under its own S null's 95% |t| 2.58, so it would
+  have failed too; the second time a real-time re-estimation turned an ACM-TP cell around on this
+  panel (W74's cell 7). 1995-2007 t -3.29 (wrong sign); per-country single-series t's (CH +4.13,
+  US +3.40) are uncalibrated. No replication sample. Counted under `ts-carry`'s mechanism (the
+  card's call, agreed at review); 77 gates.
 - zc-widen-1 (#326, data only, no hypothesis tested): **more keyless zero curves.** JP zeros
   bootstrapped from MoF's constant-maturity yields (2y and 5y from 1974-09, 10y from 1986-07; par
   rebuilt from the zeros matches to 2e-14 pp), US Treasury TNC month-end spot rates from 1976 (vs
@@ -1138,8 +1151,8 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); tp-rt-gate-1
-  running; #307-#326 and #328 are merged. main's
+- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); era-screen-1
+  running, possibly tp-country-1; #307-#329 are merged. main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -1182,7 +1195,7 @@ None of the rows is a proven edge.
   `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
-  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`; every gate in
+  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`, `tp-rt-gate-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
