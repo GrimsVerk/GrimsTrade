@@ -51,6 +51,7 @@ MIN_CELL = 24
 GROUPS = ("P", "Q", "S")
 GROUPS2 = ("VL", "S")
 EXPAND = {"VL": ("P", "Q"), "P": ("P",), "Q": ("Q",), "S": ("S",)}
+SHOWN3 = ("P", "Q", "S3")  # result keys of the three-group split (S3: its S value)
 TP_MAX = 5.0  # shown robustness: months with abs TP10 above this (pp) left out
 # R1-R3 bars (card)
 R1_DIFF_CORR, R1_DIFF_GAP = 0.80, 0.50
@@ -254,7 +255,7 @@ def country_fits(c: str) -> dict:  # pragma: no cover - needs the cache
     roll: Series = {}
     roll_eigq: Series = {}
     fb: Series = {}
-    comp: dict[str, Series] = {k: {} for k in ("B", *GROUPS, *GROUPS2)}
+    comp: dict[str, Series] = {k: {} for k in ("B", *SHOWN3, *GROUPS2)}
     first = min(STARTS) - 1
     if not DRY:
         for i in range(first, len(run)):
@@ -268,9 +269,10 @@ def country_fits(c: str) -> dict:  # pragma: no cover - needs the cache
                 f = fit_on_x(x[: i + 1], rx[:i], r[: i + 1], fs.mean, fs.w)
                 fb[m] = tp10_one(f, x[i])
                 comp["B"][m] = rt[m] - fb[m]
-                for gs in (GROUPS, GROUPS2):
-                    for g, v in split_gap(fs, f, x[i], gs).items():
-                        comp[g][m] = v
+                for g, v in split_gap(fs, f, x[i], GROUPS).items():
+                    comp[g if g != "S" else "S3"][m] = v
+                for g, v in split_gap(fs, f, x[i], GROUPS2).items():
+                    comp[g][m] = v
     return {
         "run": run,
         "fs": fs,
@@ -303,8 +305,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     acm = at.acm_published()
     say("## Reproduction and identity checks (card)")
     say()
-    say("| Country | run | FS TP10 mean / SD (pp) | #309 | fixed-basis identity max abs (pp) |")
-    say("|---|---|---|---|---:|")
+    say(
+        "| Country | run | FS TP10 mean / SD (pp) | #309 | fixed-basis identity max abs (pp) | "
+        "FS max abs eig Phi / Phi^Q |"
+    )
+    say("|---|---|---|---|---:|---|")
     ok = True
     for c in at.PANEL:
         d = fits[c]
@@ -315,7 +320,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         ok &= d["ident"] <= IDENTITY_TOL
         say(
             f"| {c} | {ym(d['run'][0])} .. {ym(d['run'][-1])} ({len(d['run'])}) | "
-            f"{mu:+.2f} / {sd:.2f} | {e[0]:+.2f} / {e[1]:.2f} | {d['ident']:.1e} |"
+            f"{mu:+.2f} / {sd:.2f} | {e[0]:+.2f} / {e[1]:.2f} | {d['ident']:.1e} | "
+            f"{at.max_eig(d['fs'].phi):.4f} / {max_eig_q(d['fs']):.4f} |"
         )
     whole = compare(fits["US"]["fs_tp"], acm, -(10**9), 10**9)
     ok &= abs(round(whole["corr"], 3) - REPRO_H2[0]) <= 0.001
@@ -480,7 +486,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         "to the mean gap); shares of the gap's mean square E[c g] / E[g^2] (sum to 1)."
     )
     r2: dict[str, str] = {}
-    for title, keys in (("Read (card R2)", ("B", *GROUPS2)), ("Shown", ("B", *GROUPS))):
+    for title, keys in (("Read (card R2)", ("B", *GROUPS2)), ("Shown", ("B", *SHOWN3))):
         say()
         say(f"{title}:")
         say()
