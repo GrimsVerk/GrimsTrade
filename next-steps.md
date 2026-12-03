@@ -240,6 +240,7 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    adopted form should take the dummy year from the dose's own dry-run step, never a date list.
    era-screen-1 adds (proposed only): over break years 1960-2005 the screen's threshold should be
    abs era-dummy t >= 1.0 (in-sample, chosen on the scoring grid), not the post hoc 1.5 (AUC 0.969; nothing dangerous below 1.0, 1.5 misses 4 of 18).
+   era-oos-1 adds (proposed only): 1.0 held out of sample (0 of 31 dangerous missed on +0.75 / +1.0 SD steps and on the pre-1939 O68 / O69 designs; 26 false alarms of 57 flags; weak test: 25 of the 31 were in-sample dangerous design-years with the same t, and none of the other 6 is near the cut); the 'calendar rank <= 12' refinement is dropped.
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
@@ -424,6 +425,7 @@ queue give the item; par-carry-1 also extends 16(h2b), now with two four-country
 and 14.1% past abs 2):
 - DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
 - DONE (era-screen-1; folded by summary-20): the era-dummy screen as a curve over break years 1960-2005 (50 design-years on the five post-1950 designs, +1.5 SD aligned dose step, 2,000 nulls/cell): 18 dangerous, all on the side the era-dummy t's sign names; abs era-dummy t predicts danger with AUC 0.969 (standardized step ties, raw shift and calendar margin worse); none dangerous below abs t 1.0, 4 of 10 at 1.0-1.5; the post hoc 1.5 misses 4 (abs t 1.13-1.48). Verdict: screen holds, threshold moves to 1.0 (in-sample; out-of-sample check is the DEEPER follow-up below; 7 false alarms of 25 flags). Proposed only (decision 7 stays open; record `research/era-screen-1.md`).
+- DONE (era-oos-1; folded by summary-20): out-of-sample check of era-screen-1's frozen screens on 116 design-years not used to pick them (+0.75 / +1.0 SD steps on the five post-1950 designs; +1.5 SD on the pre-1939 O68 / O69 designs at Y 1895-1930; 1,000 nulls/cell): 31 dangerous; R1 'abs era-dummy t >= 1.0' misses none (26 false alarms of 57 flags), AUC 0.946 / 0.981 / 1.000; the 'calendar rank <= 12' refinement misses one (X71bb 1975 at +1.0, borderline) and saves 8 false alarms: holds but not proposed. Verdict: 1.0 holds out of sample (weak test: set A reuses the histories, set B has no case near the cut; lowest dangerous abs t 1.41). Proposed only (decision 7 stays open; record `research/era-oos-1.md`).
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
 - DONE (#328 w63-si-1; summary-19): DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus persistent synthetic outcomes; no SI kill line proposed.
 - DONE (si-swap-2; folded by summary-20): WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n: no S excess in any (real outcome S 5.1 / 4.5 / 9.2%, 2,000 draws), all three 'unresolved'; W41n's design oversized by itself (iid x iid 7.8%, S x iid 11.0%).
@@ -456,7 +458,7 @@ both merged since (#331, #330).
 ### Merged after summary-19 (#327)
 
 summary-20 folds them into `research/SUMMARY.md`, "Verdicts of 2026-12-03 (late morning,
-#330-#334)", and regenerates BAR: 5,437 tries (13 new since 5,424, one summary-20's note row), N
+#330-#336)", and regenerates BAR: 5,437 tries (13 new since 5,424, one summary-20's note row), N
 1,178, N_eff 534, z 4.72 (unchanged). Counts after: 127 mechanisms, 29 tested by a strategy, none
 passed; 78 gates (W79 added), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
@@ -465,10 +467,11 @@ replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
 - #332 spread-unseen-1: W79 `term-spread-unseen` (own y10 - y1 zero spread on own 10-year zero excess, m+2..m+13, NW 18; US McCulloch-Kwon 1952-1990 and JP bootstrapped zeros 1986-2024, both must pass) fails on the US leg (t +1.70, ranks 1/41 shifted and 7/41 IAAFT); JP passes its leg (t +3.16, ranks 1/41 and 1/41; #272 regime line FLAG); ts-carry's mechanism, 78 gates.
 - #333 sapower-1 (methods, descriptive): size-adjusted power on W73's design at tau 3 (PS / PI): of the IAAFT rank's raw 18.2 / 18.5 points, 11.2 / 18.0 are t alone's oversize (equal-size cost 7.0 / 0.5: moderate in PS, cheap in PI); S kill 2.0 / 0.2 against t alone (cheap); full rule weak (36.7 / 38.0%); t + S the best sized variant (+6.7 / +2.3 over the full rule); nothing adopted.
 - #334 si-swap-2 (methods, descriptive): W39, W41, W41n have no S excess on the real outcome (S 5.1 / 4.5 / 9.2%, 2,000 draws): 'unresolved' all three; SI = S in all three, so SI > S in 1 of 6 panel designs (W63 only): not common, no max(S, SI) kill line proposed.
-
+- #336 era-oos-1 (methods, simulation): era-screen-1's frozen abs era-dummy t >= 1.0 screen out of sample (116 design-years: +0.75 / +1.0 SD steps on the five post-1950 designs, +1.5 SD on the pre-1939 O68 / O69 designs): 0 of 31 dangerous missed, 26 false alarms of 57 flags; weak test (25 of the 31 catches guaranteed by the in-sample result, the other 6 at abs t >= 2.35; lowest dangerous abs t 1.41); the 'calendar rank <= 12' refinement misses one and saves 8 false alarms: not proposed; proposed only (decision 7).
 Open follow-ups from these records (not run; full text in each record; the DONE lines they
 close stay in the list above, marked "folded by summary-20"):
-- DEEPER (era-screen-1; era-oos-1 running, results pushed, no PR at 08:45 UTC): out-of-sample check of the 1.0 threshold (and the post hoc 'calendar rank of the pure step <= 12' refinement) on smaller steps (+0.75, +1.0 SD) and on era-fix-1's pre-1939 annual designs (break years 1900-1930); card first.
+- DEEPER (era-oos-1): a hard out-of-sample case for the 1.0 cut: new outcome histories with design-years near abs t 1.0-1.5 (post-1950 panel designs with DK t, joined with the WIDER item below, or pre-1939 single-country JST outcomes); card first, 1.0 frozen.
+- DEEPER (era-oos-1): a ramp / partial dose step (spread over 3-5 years) at the same design-years, R1 frozen.
 - WIDER (era-screen-1): the same curve on the post-1950 panel designs with DK t (W38 / W59), joined with era-break-1's WIDER panel follow-up.
 - DEEPER (sapower-1): size-adjust the rank cuts too (randomised rank cut or the placebo p-value as a continuous margin) so every variant sits at exactly 5%, then re-read the IAAFT and shifted costs.
 - DEEPER (sapower-1): t + S with the S line at the S null's own 90 / 95 / 97.5% abs t (needs the nested S t's per draw: one rerun of w73-power-1's cells storing them), to see whether a usable (not oracle) S line reaches t alone's sized power.
@@ -480,8 +483,8 @@ close stay in the list above, marked "folded by summary-20"):
 - DEEPER (spread-unseen-1, method): when may a lane card a conjunction of single-series gates instead of a panel? Here it alone decided W79's verdict (a JP-only gate would have been a kill-only pass); write the convention down before the next multi-sample single-series card.
 - DEEPER (tp-country-1, method): give shown single-series NW t on slow doses an own-IAAFT percentile beside them as a standing record convention.
 
-Lanes in flight at the time of writing (summary-20, 2026-12-03 08:45 UTC): era-oos-1 (era-screen-1's
-out-of-sample follow-up; results pushed on its branch, no PR yet) and summary-20 itself.
+Lanes in flight at the time of writing (summary-20, 2026-12-03 08:55 UTC): none apart from
+summary-20 itself (era-oos-1, the last research lane of the run, merged as #336).
 
 **Handoff.** Run lead 3 ended at the weekly reset 2026-12-03 09:00 UTC (plus wrap-up); next lead:
 start from the follow-up list; owner calls waiting: Open decisions 3, 5-11.
