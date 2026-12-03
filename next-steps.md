@@ -357,8 +357,8 @@ queue give the item):
 - WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71); check annual-size-1 first.
 - DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
-- DEEPER (wide-47): a fresh carded par-country carry gate (JP, SE, DE, NO) with the S-null condition (queue 16(h2a)).
 - DEEPER (wide-47): why the DK t is oversized with four countries; a cross-section-size grid under the S null (queue 16(h2b)).
+- DEEPER (par-carry-1): curve value (relative 5y-10y slope) as a carded gate with the S null, zero four and par four as gate and replication (queue 16(h2c); post hoc from two shown cells, low prior).
 - WIDER (wide-47): further keyless historical zero curves before 1990 for a longer carry panel.
 - DEEPER (common-dose-size-1): power of the full rule vs "t + IAAFT" and "t + IAAFT + S" on W73's design.
 - DEEPER (common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) (AR(2) doses matched to B's acf).
@@ -734,7 +734,14 @@ summary-18 itself.
    GB US only, ts-carry's mechanism): t +2.67, ranks 1/41 shifted and 1/41 IAAFT, but S-null
    percentile 96.1 with 95% abs t 2.99: FAIL on #284's condition alone; no controls t +1.00,
    2008-2024 +0.76; R76 (par JP SE DE NO) not run; follow-ups in `research/wide-47.md` ((h2a)
-   DEEPER: a fresh carded par-country carry gate; (h2b) method: DK size with four countries);
+   DEEPER: a fresh carded par-country carry gate, DONE (par-carry-1, do not redo: R76 on JP SE DE
+   NO, par pricing, W76's full gate: t +1.25, ranks 12/41 and 9/41, S 95% abs t 2.69: FAIL, not
+   confirmed; curve carry closed on the keyless zero and par panels; record `research/par-carry-1.md`);
+   (h2b) method: DK size with four countries, now with two four-country S nulls 18.7% and 14.1%
+   past abs 2; (h2c) DEEPER, post hoc and low prior: curve value (relative 5y-10y slope; W76 cell 6
+   t +2.89, R76 cell 6 t +4.48, both shown) as its own carded gate with the S null, one panel the
+   gate and the other its replication fixed in advance, with a control separating slope from the
+   trade's own mean reversion);
    (h3) parked: a hold-out read of W70's post hoc flattener sign on post-2025-09 data only.
    (i) DONE (w66-capital-1, #296, do not redo): W66's and W63's capital part split into
    3-month-rate and spread parts (Shapley on the par-bond rebuild), attributed by calendar year
