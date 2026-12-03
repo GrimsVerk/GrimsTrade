@@ -1190,6 +1190,23 @@ tested by a strategy, none passed; 75 gates (main's 74 plus R76), five kill-only
 W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 = 0.00079.** Record
 `par-carry-1.md`.
 
+## Count after W77 (wide-48, 2026-12-03; on `main` after R76, #319; counted under W38's mechanism)
+
+W77 `employment-turnover` (community ecology's compositional turnover, the Bray-Curtis
+dissimilarity of relative abundances, on 13 BLS supersector employment shares between m and
+m - 12, own-detrended in logs over 60 months; read as Lilien's reallocation risk, b > 0) on
+French Mkt-RF over m+2 .. m+13, controls c12, c1, rv, NW 12, 849 rows 1954-01 .. 2024-09 **fails**:
+b +4.29% per unit of D (+2.0% per SD), t +1.42; rank 8 of 41 earlier-dose calendars (k 25..103)
+and 7 of 41 phase surrogates (both gating, acf1 0.939; IAAFT 7 of 41 shown). Shifted family SD
+1.54, 30% past |2| (a wave in k on a 12-month overlapping outcome). The dose correlates -0.63 with
+12-month employment growth and with that growth as a control the slope turns negative (t -0.77):
+turnover carries the countercyclical premium, not a separate reallocation premium (Abraham and
+Katz 1986). 1954-1988 t +2.37, 1989-2024 +0.09. The card counted a new mechanism with the option
+to reassign; the record recommends **W38 `consumption-cycle`'s mechanism**: **127 mechanisms
+(unchanged), 29 tested by a strategy, none passed; 76 gates (main's 75 plus W77), five kill-only
+passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 127 =
+0.00079** (with the card's call instead: 128 mechanisms, bar 0.00078). Record `wide-48.md`.
+
 ## A common world dose: W73's full rule keeps its size on its own design; the DK t alone is oversized for B-spectrum doses, the shifted family alone for every slow common dose (common-dose-size-1, 2026-12-03)
 
 `common-dose-size-1.md` (card `cards/common-dose-size-1.md`, next-steps 16(m1), PR #317) re-ran
