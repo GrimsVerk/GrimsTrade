@@ -635,7 +635,14 @@ w66-capital-1 (W66's capital part by episode and source).
    no evidence on a slow outcome (bond minus bill: abs t >= 2 in 28-50% of AR nulls), the
    outcome-forward calendar is oversized there (7-11%), IAAFT and "both" keep size (AR 3.1-5.0%),
    and a 1914 dose step lined up with the outcome's era shift makes "both" pass 10-13% of nulls.
-   Open: (l1) IN PROGRESS (lane era-fix-1, card `research/cards/era-fix-1.md`) DEEPER: an era remedy (a 1914 dummy in every fit, or within-era demeaning of dose
-   and outcome) simulated on annual-size-1's bond-minus-bill step cells for size and on the
-   no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
+   (l1) DONE (era-fix-1, #307, do not redo): a 1914 dose-year dummy (DUM) or within-era demeaning
+   (DEM) in every fit (true, forward calendars, IAAFT surrogates), on annual-size-1's AR cells and
+   seeds: W69-design step cells, favoured sign, 'both' 9.7-12.8% -> 1.8-3.4% (DUM) / 1.8-3.9% (DEM),
+   status quo 11-19% -> 3.3-4.2%; no other cell lifted; power cost material in 5 of 24 cells (W68
+   design with the step at 2x, +9.6 to +12.9; W68 design phi 0.70 1x +6.2), gains of 21-26 points on
+   the W69 design without a step at 1x. Proposed only (not adopted): for a pre-1939 JST world gate
+   whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
+   Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
+   the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
+   false passes, W69's 1.27 SD did); (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
