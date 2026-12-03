@@ -261,7 +261,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    read); refresh by hand only. Owner: keep or reverse; decide whether the eu1/eu8 ECB loaders
    and the #303 Norges Bank cache stay in use. Question for the owner: is any daily-runner path
    affected (the lead did not check the runner; summary-19's grep found neither host named under
-   `src/` or `.github/`, which is not a full check)?
+   `src/` or `.github/`, which is not a full check; the #327 reviewer found the daily workflow runs
+   only `grimstrade.run_daily` and `src/` imports nothing from `research/lib`, also not a full check)?
 11. Lead call at review of #324 (2026-12-03), reversible by the owner: W77 `employment-turnover`
    is counted under W38's mechanism (business cycle), not as a new one (the card counted a new
    mechanism, with the option to reassign it if the cycle-control cell showed the dose to be the
