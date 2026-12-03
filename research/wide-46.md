@@ -5,9 +5,27 @@ Research run wide-46, 2026-12-03 (WIDER lane, from about 03:00 UTC). Branch `wid
 data (38 KB in the local cache `wide-46/fedreg/2026-12-03/`, nothing raw in git), no change to
 the gym, the daily runner or the live strategies.
 
-Card [`cards/wide-46.md`](cards/wide-46.md) pushed before any number (d3c44e1). Code
+Card [`cards/wide-46.md`](cards/wide-46.md) pushed before any number (d3c44e1, committed
+2026-12-03 03:12:42 UTC; the card's own "about 03:15 UTC" is a slip, git's time stands). Code
 `research/lib/wide46.py` and five offline tests `tests/test_wide46.py` pushed before the first
 run (aeef2fd).
+
+Card corrections (the card stays frozen; read it with these):
+- Its coverage line on the `significant` flag is garbled ("1 in 96 (1995) to 486 (2016) a
+  year, 0 on 332-1,644"). It should read: RULE documents with `significant` = 1 numbered 96
+  (1995) to 486 (2016) a year; with `significant` = 0, 332 (1995) to 1,644 (1998); the rest
+  have the flag null.
+- Its "No earlier gate uses regulatory output" overstates the case: W27 `congress-workload`
+  defined its own dose as how much law moves through the floor, "taxes, spending, regulation",
+  so regulation was already in W27's channel. See the count below.
+- Its pick table left out `news-novelty` (wide-23 C5, score 4 with Not killed 0), which wide-44's
+  table had listed: set aside because the narrative-news channel died in W34 on the same corpus
+  and years.
+- Why the market and not sectors: wide-15's X9 named sector funds (XLF, XLV, XLE). The card
+  gated the aggregate count on the market in the house single-series form (W45 / W61 / W72), the
+  only design that needs no agency-to-industry mapping (a mapping would add choices before any
+  count is read) and that the cached French data cover from 1926. The sector cross-section is
+  untested and stays open (follow-up below).
 
 ## Dry run (before the real run; no b or t)
 
@@ -45,8 +63,9 @@ horizons, halves and windows. Table: [`results/rule-intensity.md`](results/rule-
 
 Post hoc reading (not a test): the only positive leanings are the slow ones (12-month horizon
 t +1.13, 12-month window t +1.03), the reading a slow regulatory-burden premium would give, but
-both sit inside the shifted null's 5/95% band (-1.49/+1.32) and neither was the gate; with about
-20 years of one country's data a slow dose has few independent swings. Not a lead.
+neither was the gate and **no null was computed for these cells** (the gate's shifted null,
+5/95% -1.49/+1.32, is for the 3-month cell only; slower cells have wider nulls); with about 20
+years of one country's data a slow dose has few independent swings. Not a lead.
 
 ## Verdict and count
 
