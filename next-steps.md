@@ -678,8 +678,18 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    whose dry run shows the 1914 easy-side FLAG, add the dummy to every fit and gate with 'both'.
    Open: (l1a) DEEPER: the trigger (synthetic outcomes with era shifts 0-1.5 SD, NONE vs DUM) to set
    the outcome-shift threshold for switching the dummy on (post hoc: W68's 0.38 SD shift gave no
-   false passes, W69's 1.27 SD did); (l2) WIDER: the same size grid on the post-1950 JST
-   world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
+   false passes, W69's 1.27 SD did; post-1950 O62 shows false passes with a raw shift of 0.00 SD:
+   the (l1a) trigger should be tested on the era-dummy t, not the raw shift; post hoc, five designs,
+   size-post1950-1); (l2) WIDER: the same size grid on the post-1950 JST world designs
+   (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows): DONE
+   (size-post1950-1, #312, do not redo): rules keep size on W62/W65/W71's designs (SQ <= 4.3%);
+   bond-minus-bill on W71's rows abs t >= 2 24-43% at phi >= 0.8 (split holds in degree, card
+   label 'partly'); a 1984 dose step on the card-favoured side (sign of the raw outcome shift):
+   O62 (b > 0, raw +0.002 SD) SQ 7.8-9.0%, bond minus bill (b > 0) 'both' 7.5-12.7%, equity minus
+   bond (b < 0) 'both' 9.7-11.8%, O71 and O65 (b < 0) sized; O65's other sign b > 0 broke (E
+   6.9-8.3%); post hoc, the era-dummy t names the side that breaks in all five designs; W71's half
+   pattern is ordinary (15-20% of nulls with full t 1-2). Follow-ups in
+   `research/size-post1950-1.md`.
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
    storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months

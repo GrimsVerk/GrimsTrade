@@ -1015,6 +1015,33 @@ alone**. The true slope's best adjacent outcome-year pair (1920-1921, 58% of b) 
 percentile of lomo-null-1's 60 matched null fits (**ordinary**; post hoc (not carded) 90.4th against 197 matched S
 draws, past the card's 90 line: would read 'unusual'; no label rests on it). No verdict or count changes.
 
+## Post-1950 JST world gates: the rules keep size; a bond-minus-bill outcome and an aligned 1984 step do not (size-post1950-1, 2026-12-03)
+
+**Method note, no verdict changes, no count change, nothing adopted.** `size-post1950-1.md` (card
+`cards/size-post1950-1.md`) simulated synthetic AR(1) doses (phi 0.30-0.95, with or without an
+upward step from 1984; no real dose used, not even resampled) against the real outcome designs of
+W62, W65 and W71 and two auxiliary W71-shaped designs (equity minus bond, bond minus bill), with
+the gates' ordinary earlier-dose calendars and IAAFT; 2,000 nulls and 1,000 planted controls per
+cell. (1) Without a step every rule keeps size on the three gate designs (acf-rule status quo
+<= 4.3%, "both" <= 3.1%, one-sided t <= 5.7%). (2) annual-size-1's split holds after 1950 in
+degree (card label "partly"): on W71's rows a bond-minus-bill outcome gives abs t >= 2 in
+23.8-43.3% of nulls at phi >= 0.8 (equity minus bond 9.5-12.0%, equity over bills 6.6-10.8%); the
+earlier-dose rule alone is oversized there at phi 0.90-0.95 (7.8-9.9%), "both" and the acf rule
+keep size. (3) A 1984 dose step, by the card's favoured sign (sign of the raw outcome shift):
+W62's design (b > 0, raw +0.002 SD, by a hair) SQ 7.8-9.0%; equity minus bond (b < 0) "both"
+9.7-11.8%; bond minus bill (b > 0) t 56-69% / "both" 7.5-12.7%; W71's design (b < 0) unharmed;
+W65's design card-favoured b < 0 all rules <= 0.8%, but its other sign b > 0 broke (E 6.9-8.3%,
+oversized at phi >= 0.70; I up to 7.6%; "both" and SQ sized): the card's screen misnamed O65.
+Post hoc (five designs): the NW t of a 1984 dummy in each gate's own regression (+1.87, +1.47,
+-0.58, -1.89, +3.08) names the side that breaks in all five; post-1950 O62 shows false passes
+with a raw shift of 0.00 SD, so era-fix-1's (l1a) trigger should be tested on the era-dummy t,
+not the raw shift. (4) Power at the failed gates' slopes is
+low on the one-year designs ("both" 13-20%, earlier-dose rule 16-23%); on W71's design 23-48% /
+33-54%. (5) W71's half-sample pattern (one half t >= 2, the other negative) appears in 14.7-20.3%
+of null draws with a full t in [1, 2), and as often under a planted effect (13.9-18.3%): not a
+lead. Proposed
+only: an era-dummy t line in post-1950 dry runs. W62, W65, W71 stay FAIL.
+
 ## Count after W72 (wide-44, 2026-12-03; on `main` after W70, W71 and W74, #303/#304/#309; counted under W22's mechanism)
 
 W72 `storage-premium` (wide-22's E2, score 5; the theory of storage: thin inventories mean a
