@@ -10,6 +10,12 @@ Added here:
   when it priced JP as par bonds): par yields linearly interpolated at every half year, discount
   factors stripped one half year at a time, zero yields reported continuously compounded (the
   convention of `zccurve1.zero_return`). Maturities 1-9 years from 1974-09, 10 years from 1986-07.
+- US Treasury TNC (Treasury Nominal Coupon-Issue) yield curve, end-of-month spot rates
+  0.5-100 years by 0.5, 1976-01 on (U.S. Treasury, Office of Economic Policy; eleven files
+  `tnceom_<yy>_<yy>.xls[x]` from home.treasury.gov `/system/files/226/`). Spot rates are on a
+  bond-equivalent (semiannual) basis; the loader converts them to continuous compounding. A
+  second US zero curve next to the Fed's GSW curve (different fit: Treasury's HQM-style spline),
+  fitted at month ends, from 1976.
 
 Not added (record `research/zc-widen-1.md`): ECB euro-area AAA curve and Norges Bank's full
 zero-coupon set (both hosts' robots.txt disallow Anthropic's agent tokens; files deleted unused),
@@ -34,6 +40,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+import long_x as lx  # noqa: E402
 import zccurve1 as zc  # noqa: E402
 from wide27 import mi, ym  # noqa: E402
 
@@ -86,6 +93,52 @@ def par_from_zeros(zeros: Mapping[float, float], n: float) -> float:
     return 200.0 * (1.0 - ds[-1]) / sum(ds)
 
 
+def semi_to_cont(y: float) -> float:
+    """Semiannually compounded yield (%) to continuously compounded (%)."""
+    return 200.0 * math.log1p(y / 200.0)
+
+
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def parse_tnc_rows(rows: Sequence[Sequence[object]]) -> Curve:
+    """Treasury TNC end-of-month sheet: a row of years (each over its January column), a
+    'Maturity' row of month names, then one row per maturity (years in column 0, a blank column,
+    one column per month). Returns {month index: {maturity: yield %}} exactly as printed
+    (bond-equivalent); blank cells (months not yet published) are skipped."""
+    years: list[int | None] = []
+    cols: dict[int, int] = {}  # column -> month index
+    out: Curve = {}
+    for r in rows:
+        cells = [str(c).strip() for c in r]
+        if not cells:
+            continue
+        if not cols and any(len(c) in (4, 6) and c[:4].isdigit() and c[:2] in ("19", "20")
+                            for c in cells[1:]):  # fmt: skip
+            cur: int | None = None
+            years = []
+            for c in cells:
+                if c[:4].isdigit() and len(c) in (4, 6):
+                    cur = int(c[:4])
+                years.append(cur)
+            continue
+        if cells[0].lower().startswith("maturity"):
+            for j, c in enumerate(cells):
+                if c[:3] in MONTHS and j < len(years) and years[j] is not None:
+                    cols[j] = mi(int(years[j] or 0), MONTHS.index(c[:3]) + 1)
+            continue
+        if not cols:
+            continue
+        n = zc._float(cells[0])
+        if n is None or n <= 0:
+            continue
+        for j, m in cols.items():
+            v = zc._float(cells[j]) if j < len(cells) else None
+            if v is not None:
+                out.setdefault(m, {})[n] = v
+    return dict(sorted(out.items()))
+
+
 def corr(a: Sequence[float], b: Sequence[float]) -> float:
     return statistics.correlation(a, b) if len(a) > 2 else float("nan")
 
@@ -129,6 +182,37 @@ def jp_zero(par: Curve | None = None) -> Curve:  # pragma: no cover - needs the 
             g[1.0] = z[1.0]
         if g:
             out[m] = g
+    return out
+
+
+def us_tnc_raw() -> Curve:  # pragma: no cover - needs the cache
+    """All TNC end-of-month spot curves (bond-equivalent, as printed), latest dated snapshot."""
+    import xlrd
+
+    from snaps import latest_dated
+
+    d = latest_dated(zc.root().parents[1] / "zc-widen-1", need="us") / "us"
+    out: Curve = {}
+    for p in sorted(d.glob("tnceom_*")):
+        if p.suffix == ".xlsx":
+            rows: list[list[object]] = [list(r) for r in lx.xlsx_rows(p, "Sheet1")]
+        else:
+            sh = xlrd.open_workbook(str(p)).sheet_by_index(0)
+            rows = [sh.row_values(i) for i in range(sh.nrows)]
+        out.update(parse_tnc_rows(rows))
+    return dict(sorted(out.items()))
+
+
+def us_tnc(raw: Curve | None = None) -> Curve:  # pragma: no cover - needs the cache
+    """TNC month-end zero curve on `zccurve1.ZERO_GRID` plus 0.5y, continuously compounded."""
+    raw = us_tnc_raw() if raw is None else raw
+    out: Curve = {}
+    for m, c in raw.items():
+        cc = {n: semi_to_cont(v) for n, v in c.items()}
+        g = zc.on_grid(cc)
+        if 0.5 in cc:
+            g[0.5] = cc[0.5]
+        out[m] = g
     return out
 
 
@@ -189,6 +273,34 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"corr zero vs par {corr([tz[m] for m in ms], [tp[m] for m in ms]):.3f}; "
         f"mean zero {12 * statistics.fmean(tz[m] for m in ms):+.2f}%/yr, "
         f"par {12 * statistics.fmean(tp[m] for m in ms):+.2f}%/yr"
+    )
+
+
+    # US: Treasury TNC vs the Fed's GSW curve (both month-end zero curves)
+    raw = us_tnc_raw()
+    tnc = us_tnc(raw)
+    gsw = zc.curve("US")[1]
+    print("\n| US TNC zero | span |\n|---|---|")
+    for n in (0.5, 2.0, 5.0, 10.0):
+        print(f"| {n:g}y | {zc.span(tnc, n, first=mi(1970, 1))} |")
+    print("\n| overlap with GSW (month-end, to 2025-09) | months | level corr | change corr | "
+          "mean TNC - GSW pp | same, TNC as printed (semiannual) |")  # fmt: skip
+    print("|---|---:|---:|---:|---:|---:|")
+    for n in (2.0, 5.0, 10.0):
+        x = {m: c[n] for m, c in tnc.items() if n in c and m <= mi(2025, 9)}
+        xr = {m: c[n] for m, c in raw.items() if n in c and m <= mi(2025, 9)}
+        y = {m: c[n] for m, c in gsw.items() if n in c}
+        k, lv, dc, md = overlap(x, y)
+        md_raw = overlap(xr, y)[3]
+        print(f"| {n:g}y | {k} | {lv:.4f} | {dc:.4f} | {md:+.3f} | {md_raw:+.3f} |")
+    rf_us = {m: c[0.5] for m, c in tnc.items() if 0.5 in c}
+    a, b = zc.trade(tnc, "zero", 10.0, 5.0, rf_us), zc.trade(gsw, "zero", 10.0, 5.0, rf_us)
+    ms = [m for m in sorted(set(a) & set(b)) if m <= mi(2025, 9)]
+    print(
+        f"\n10y-5y zero trade (TNC 0.5y as cash), {ym(ms[0])} .. {ym(ms[-1])}, {len(ms)} months: "
+        f"corr TNC vs GSW {corr([a[m] for m in ms], [b[m] for m in ms]):.3f}; "
+        f"mean TNC {12 * statistics.fmean(a[m] for m in ms):+.2f}%/yr, "
+        f"GSW {12 * statistics.fmean(b[m] for m in ms):+.2f}%/yr"
     )
 
 
