@@ -325,24 +325,27 @@ def main() -> None:  # pragma: no cover - needs the cache
                 worst = max(worst, abs(par_from_zeros(z, n) - par_at_halves(c)[n]))
     print(f"\nround trip max |par rebuilt - par| at quoted tenors: {worst:.2e} pp")
 
-    print("\n| decade | zero - par 2y | 5y | 10y | months |\n|---|---:|---:|---:|---:|")
+    print(
+        "\n| decade | zero - par 2y (both continuous) | 5y | 10y | months |"
+        "\n|---|---:|---:|---:|---:|"
+    )
     for d0 in (1970, 1980, 1990, 2000, 2010, 2020):
         ms = [m for m in zero if d0 <= int(ym(m)[:4]) < d0 + 10]
         row = []
         for n in (2.0, 5.0, 10.0):
-            v = [zero[m][n] - par[m][n] for m in ms if n in zero[m] and n in par[m]]
+            v = [zero[m][n] - semi_to_cont(par[m][n]) for m in ms if n in zero[m] and n in par[m]]
             row.append(f"{statistics.fmean(v):+.3f}" if v else "-")
         print(f"| {d0}s | {' | '.join(row)} | {len(ms)} |")
 
     print("\n| overlap (month-end) | months | level corr | change corr | mean diff pp |")
     print("|---|---:|---:|---:|---:|")
     z5 = {m: c[5.0] for m, c in zero.items() if 5.0 in c}
-    p5 = {m: c[5.0] for m, c in par.items() if 5.0 in c}
+    p5 = {m: semi_to_cont(c[5.0]) for m, c in par.items() if 5.0 in c}
     rb = _riksbank_jp5()
     for lab, x, y in (
-        ("JP zero 5y vs MoF par 5y", z5, p5),
+        ("JP zero 5y vs MoF par 5y (continuous)", z5, p5),
         ("JP zero 5y vs Riksbank JP 5y benchmark", z5, rb),
-        ("MoF par 5y vs Riksbank JP 5y benchmark", p5, rb),
+        ("MoF par 5y (continuous) vs Riksbank JP 5y benchmark", p5, rb),
     ):
         n, lv, dc, md = overlap(x, y)
         print(f"| {lab} | {n} | {lv:.4f} | {dc:.4f} | {md:+.3f} |")
