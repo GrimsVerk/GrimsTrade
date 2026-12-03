@@ -232,9 +232,8 @@ def dry(cs: Sequence[Country]) -> list[str]:  # pragma: no cover - needs the cac
     from gatenull6 import dry_run_line, regime_flag
 
     out = ["# spread-unseen-1 dry run (W79 `term-spread-unseen`)", ""]
-    out.append(
-        f"Clean shifts (k = {SHIFTS[0]} .. {SHIFTS[-1]}, {len(SHIFTS)}): {all(clean_shift(k) for k in SHIFTS)}."
-    )
+    clean = all(clean_shift(k) for k in SHIFTS)
+    out.append(f"Clean shifts (k = {SHIFTS[0]} .. {SHIFTS[-1]}, {len(SHIFTS)}): {clean}.")
     out.append("")
     for c in cs:
         s = [c.dose[m] for m in c.rows]
@@ -246,9 +245,12 @@ def dry(cs: Sequence[Country]) -> list[str]:  # pragma: no cover - needs the cac
         out += [
             f"## {c.name}",
             "",
-            f"- Rows {len(c.rows)}, {mstr(c.rows[0])} .. {mstr(c.rows[-1])}; dose from {mstr(min(c.dose))}.",
-            f"- S: mean {np.mean(s):.3f} pp, SD {np.std(s, ddof=1):.3f}; y: mean {np.mean(yy):.3f}%, SD {np.std(yy, ddof=1):.3f}.",
-            f"- acf1 of S on the gate rows {a1:.3f}: IAAFT {'gating' if a1 >= 0.8 else 'not gating'}; IAAFT rounds used {used}.",
+            f"- Rows {len(c.rows)}, {mstr(c.rows[0])} .. {mstr(c.rows[-1])}; "
+            f"dose from {mstr(min(c.dose))}.",
+            f"- S: mean {np.mean(s):.3f} pp, SD {np.std(s, ddof=1):.3f}; "
+            f"y: mean {np.mean(yy):.3f}%, SD {np.std(yy, ddof=1):.3f}.",
+            f"- acf1 of S on the gate rows {a1:.3f}: IAAFT "
+            f"{'gating' if a1 >= 0.8 else 'not gating'}; IAAFT rounds used {used}.",
             f"- Shifted fits keep {min(kept):.3f} .. {max(kept):.3f} of the gate rows.",
             f"- {dry_run_line('W79 ' + c.name, rf, SIGN)}",
             "",
@@ -284,13 +286,15 @@ def real(cs: Sequence[Country]) -> list[str]:  # pragma: no cover - needs the ca
         out += [
             f"## {c.name}: {'passes' if ok else 'fails'}",
             "",
-            f"b {b:+.3f}% over twelve months per pp of spread ({b * sd:+.3f}% per SD of {sd:.3f} pp), "
+            f"b {b:+.3f}% over twelve months per pp of spread "
+            f"({b * sd:+.3f}% per SD of {sd:.3f} pp), "
             f"NW t {t:+.2f}, {n} rows; rank {r_sh} of 41 shifted, {r_su} of 41 IAAFT "
             f"({'gating' if gating else 'not gating'}, acf1 {a1:.3f}).",
             "",
-            f"Shifted t: median {np.median(shv):+.2f}, SD {np.std(shv, ddof=1):.2f}, share > +2 "
-            f"{np.mean(shv > 2):.2f}, share |t| >= 2 {np.mean(np.abs(shv) >= 2):.2f}. IAAFT t: median "
-            f"{np.median(suv):+.2f}, SD {np.std(suv, ddof=1):.2f}, share > +2 {np.mean(suv > 2):.2f}.",
+            f"Shifted t: median {np.median(shv):+.2f}, SD {np.std(shv, ddof=1):.2f}, "
+            f"share > +2 {np.mean(shv > 2):.2f}, share |t| >= 2 {np.mean(np.abs(shv) >= 2):.2f}. "
+            f"IAAFT t: median {np.median(suv):+.2f}, SD {np.std(suv, ddof=1):.2f}, "
+            f"share > +2 {np.mean(suv > 2):.2f}.",
             "",
             "Shifted t by k: "
             + ", ".join(f"{k}:{v:+.2f}" for k, v in zip(SHIFTS, sh, strict=True)),
@@ -301,9 +305,8 @@ def real(cs: Sequence[Country]) -> list[str]:  # pragma: no cover - needs the ca
         rho = []
         for k in (25, 49, 73, 97):
             ms = [m for m in c.rows if m - k in c.dose]
-            rho.append(
-                f"k {k}: {np.corrcoef([c.dose[m] for m in ms], [c.dose[m - k] for m in ms])[0, 1]:+.2f}"
-            )
+            r = np.corrcoef([c.dose[m] for m in ms], [c.dose[m - k] for m in ms])[0, 1]
+            rho.append(f"k {k}: {r:+.2f}")
         lo, hi = SPANS[c.name]
         mid = mi(1971, 1) if c.name == "US" else mi(2005, 1)
         h1 = [m for m in c.rows if m < mid]
@@ -353,12 +356,12 @@ def real(cs: Sequence[Country]) -> list[str]:  # pragma: no cover - needs the ca
             xs.append([c.dose[m], 1.0, float(i == 1)])
             ps.append(m)
     bs, ts = nw(np.array(ys), np.array(xs), np.array(ps))
-    cells.append(
-        f"| 7. Two-country stack (country dummy, NW 18 on month sums) | {bs:+.3f} | {ts:+.2f} | {len(ys)} |"
-    )
+    lab7 = "7. Two-country stack (country dummy, NW 18 on month sums)"
+    cells.append(f"| {lab7} | {bs:+.3f} | {ts:+.2f} | {len(ys)} |")
     w = all(verdicts)
+    vu, vj = ("pass" if v else "fail" for v in verdicts)
     out += [
-        f"## W79: {'PASSES (kill-only)' if w else 'fails'} (US {'pass' if verdicts[0] else 'fail'}, JP {'pass' if verdicts[1] else 'fail'})",
+        f"## W79: {'PASSES (kill-only)' if w else 'fails'} (US {vu}, JP {vj})",
         "",
         "| Cell (% over twelve months per pp of spread) | b | t | rows |",
         "|---|---:|---:|---:|",
