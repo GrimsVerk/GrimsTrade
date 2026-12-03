@@ -205,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 74 gates, five
+- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 75 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -295,15 +295,86 @@ and run this repo; open pull requests are listed under "Still open".
   `inflation-uncertainty-tp-level` (#309, W24's mechanism), W72 `storage-premium` (#310, W22's
   mechanism by the lead's call), W73 with R73 (#311, W38's mechanism), W75 `rule-intensity`
   (#314, W27's mechanism by the lead's call) and W76 `curve-carry` (#316, `ts-carry`'s
-  mechanism; failed on #284's S-null condition alone); all but W53 and W73 failed at the gate. W42 and W52 are
+  mechanism; failed on #284's S-null condition alone), and R76 on the par-priced countries
+  (#319, run after W76's fail; not confirmed); all but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  W76). New candidates must pass two filters first: not announced, not driven by price (#109).
+  R76). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-03 (morning, #319-#323)
+
+Five merged PRs: one gate (R76, a confirmation test of W76 run after W76's fail, counted as one
+more gate under `ts-carry`'s mechanism) and four methods lanes (all descriptive, no verdict or
+count change, nothing adopted). Counts after R76, checked against `gate-null.md` on main: **127
+mechanisms, 29 tested by a strategy, none passed; 75 gates, five kill-only passes (W32, W36, W45,
+W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are
+unused.
+
+- par-carry-1 (#319): **R76 fails (t +1.25 < 2), "not confirmed" by the card's reading rule;
+  curve carry as a dose is closed on the keyless zero and par panels.** W76's full five-condition
+  gate (S kill included) on the par-priced countries JP, SE, DE, NO, one pricing for all, run
+  after W76's fail on markets W76 did not use (W76's verdict could not flip either way): b +0.396%
+  over twelve months per pp a year of relative carry, DK t +1.25, 1,616 rows 1991-2024; rank 12 of
+  41 clean shifted calendars and 9 of 41 IAAFT surrogates (both gating, acf1 0.833); S null
+  percentile 82.4, P(|t| >= 2) 14.1%, 95% |t| 2.69 (the four-country DK t is oversized again). b
+  is half W76's (+0.75); 2008-2024 +0.40, no controls +0.51, carry against its own past -0.17;
+  per country JP +2.50, NO -1.34, SE -1.35. Par carry barely moves with the slope (corr -0.05;
+  W76's zero carry -0.52), so "not confirmed" is partly "a different carry measure" (the record's
+  caveat; both cards fixed the measure in advance). Shown, post hoc, not leads: pooled eight
+  countries t +3.02 (adds W76's own rows, no S null); value dose (relative 5y-10y par slope) t
+  +4.48 (W76's same cell +2.89; no S null). Counted under `ts-carry`'s mechanism; 75 gates.
+- era-break-1 (#320, methods, simulation): **card's rule: 1973 "no danger"; 1980 "dangerous, DUM
+  fixes with a material cost"** on size-post1950-1's five post-1950 JST world designs (synthetic
+  AR(1) doses on the real outcomes; NONE reproduces #312's no-step rows exactly). A dose step at
+  1980 breaks W62's design on the favoured side (B 7.0-9.2%, SQ 8.1-9.3%) and wrecks bond minus
+  bill (B 20.7-30.4%, SQ 24.2-30.6%; bonds lost to bills until about 1981, era-dummy t +4.66); at
+  1973 no design-year is over 7.3% (max B 5.7, SQ 6.6). The 1980 dummy brings every dangerous cell
+  to B <= 3.8% and SQ <= 5.8% on both signs and lifts no cell; its power cost on no-step cells is
+  material in 2 of 36 (W71's design at 2x, phi 0.90 and 0.95: +9.0 / +10.6 points B). **A dummy
+  at the wrong year is worse than none** (a 1973 dummy on a 1980 step leaves W62's design at B
+  8.8-16.6%; a 1980 dummy on a 1973 step breaks the other side, B up to 9.5% on W62's design and
+  SQ up to 12.3% on bond minus bill). Era-dummy screen (|t| >= 1.5, a post hoc threshold) 8 of 10
+  right; both misses are false alarms at 1973 on elevated designs, and its sign named the side of
+  every elevated cell. Proposed, **not adopted** (Open decision 7 stays open): the dummy year from
+  the dose's own dry-run step, never a list of dates. No verdict changes.
+- outcome-swap-1 (#321, methods, descriptive): **card's labels: W50 "outcome-panel x
+  common-timing driven, like W38"; W63 "outcome-panel driven, not common timing (weak)".**
+  P(|t| >= 2) for S / SI / iid doses on the real outcome: W50 11.0 / 7.4 / 7.2%, W63 11.0 / 13.0
+  / 7.3%; S doses on an iid outcome W50 7.0%, W63 9.3%; DK floor (iid dose, iid outcome) 7.8% /
+  7.1% (W38 8.1%). W50's excess needs the real outcome meeting a dose with the real cross-market
+  phase pattern (W38's pattern, smaller); in W63 shared timing does not matter (SI >= S),
+  consistent with the dose's persistence (acf1 0.72; iid dose 7.3%), not isolated. For W63 an SI
+  null would be stricter than S (95% |t| 2.62 against 2.36); nothing adopted. W50 and W63 stay
+  failed.
+- w73-power-1 (#322, methods, simulation): **card's labels at a planted tau = 3 (on W73's real
+  SE): the full rule is "weak" (28.9% on S doses, 31.6% on IAAFT doses); the S kill costs
+  "moderate" (7.5 / 6.2 points), the shifted family "cheap" (0.5), the IAAFT rank "expensive"
+  (18.2 / 18.5 over the oversized t alone).** Planted lag-0 links on #317's S and IAAFT doses
+  (1,000 draws, 1,000 nested S draws; tau 0 reproduces #317 to 3e-14). On these doses tau 3 is a
+  mean t of about 2.4, and the rule needs t above about 3.1 (the S 95%). Once the S kill is in,
+  the IAAFT rank costs about 2 points (t + S alone is sized, 2.2 / 2.9%, and passes 31.6 / 33.2%
+  at tau 3). On the real B (one world) the full rule passes from tau 3.00; W73's t +3.42 was 0.42
+  above that line. Costs are raw, not size-adjusted. Nothing proposed (the card drops the shifted
+  family only if it is expensive). W73 stays killed by R73.
+- dk-bspec-1 (#323, methods, simulation, descriptive): **by the card's rule no named dose feature
+  carries the DK t's oversize for B-spectrum doses** on W73's design (10,000 draws per cell): G
+  (B's periodogram, random phases) 22.6% past |2|, S 21.3%, AR(1) 8.0%; gap closure AR(2) -0.08,
+  AR(24) +0.26, long memory -0.05, near-unit root -0.29 (3.8%, below nominal); B's slow half and
+  fast half each carry the whole gap (+0.96, +1.02). The card's "interaction" label did not fire:
+  an iid outcome gives 6.9-7.7% for every dose, a dose-independent DK floor of about 7%. Post hoc
+  (not card labels): the oversize comes from where B's power sits against the outcome's sharp
+  long-cycle peaks, mainly the 122-month bin (22% of B's power, at 3.2x the outcome's smoothed
+  periodogram); the ratio R is 1.80 for the real B, about 0.9-1.0 for AR(1), AR(2) and long
+  memory; draws with B's spectrum in expectation and random amplitudes are as oversized (21.6%).
+  The S null keeps B's amplitudes and draws the phases, which is why the #284 S kill restores size.
+  Proposed, **not adopted**: a descriptive R line in the dry run of common-dose panel cards. W73
+  stays killed by R73.
+BARLINE
 
 ## Verdicts of 2026-12-03 (night, #307-#317)
 
@@ -1013,8 +1084,9 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 04:20 UTC): only this summary (summary-18); #307-#317
-  are merged. main's red CI was fixed by #247, #252 and #257.
+- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); #324 wide-48
+  (W77) in review; zc-widen-1, w63-si-1 and nw-fixedb-1 running; #307-#323 are merged. main's
+  red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
@@ -1055,7 +1127,8 @@ None of the rows is a proven edge.
   `commod-flip-1.md`, `panel-dk-size-1.md`, `chf-drop-1.md`, `lomo-null-1.md`,
   `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
-  `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`; every gate in
+  `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
+  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
