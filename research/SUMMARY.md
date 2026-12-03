@@ -307,11 +307,11 @@ and run this repo; open pull requests are listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-03 (morning, #319-#324, #326)
+## Verdicts of 2026-12-03 (morning, #319-#326)
 
-Seven merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
+Eight merged PRs: two gates (R76, a confirmation test of W76 run after W76's fail, counted as one
 more gate under `ts-carry`'s mechanism; W77, counted under W38's mechanism by the lead's call),
-four methods lanes (all descriptive, no verdict or count change, nothing adopted) and one data
+five methods lanes (all descriptive, no verdict or count change, nothing adopted) and one data
 lane. Counts after W77, checked against `gate-null.md` on main: **127 mechanisms, 29 tested by a
 strategy, none passed; 76 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
 its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
@@ -388,6 +388,18 @@ its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
   reversible by the owner** (the card counted a new mechanism, with the option to reassign it if
   the cycle cell showed the dose to be the cycle; reversing makes 128 mechanisms, bar 0.00078);
   76 gates.
+- nw-fixedb-1 (#325, methods, simulation, descriptive): **card's rule: no correction meets the
+  proposal condition; nothing proposed** (single-series annual NW gate designs W62, W65, W68,
+  W69, W71; annual-size-1's and size-post1950-1's draws regenerated exactly). Max size over AR
+  nulls for abs t >= 2 / fixed-b / wild bootstrap / block wild bootstrap: W62 8.5 / 7.35 / 4.9 /
+  5.8%, W65 8.2 / 7.0 / 5.6 / 5.7%, W71 10.9 / 9.3 / 7.7 / 5.4%, W69 50.4 / 46.8 / 37.1 / 19.4%;
+  W68 conservative (t2 <= 6.0%). Fixed-b takes about 1 point off the one-year designs' small-T
+  floor (W65 sized, W62 0.05 over the line) and barely touches W71's 3-year overlap or W69's slow
+  outcome; the block bootstrap sizes W71 but costs material power in 20 of 26 cells; nothing sizes
+  W69's bare t (its placebo rules do). In the gates' full rules a fixed-b cut moves size by <= 0.75
+  and power by <= 1.9 points: the placebo ranks bind. Bearing on Open decision 8 (fixed-b for
+  panels): no reason to adopt it as a gate change here; at most a displayed cut on short samples.
+  W70 (a DK panel gate) out of scope. No verdict could change.
 - zc-widen-1 (#326, data only, no hypothesis tested): **more keyless zero curves.** JP zeros
   bootstrapped from MoF's constant-maturity yields (2y and 5y from 1974-09, 10y from 1986-07; par
   rebuilt from the zeros matches to 2e-14 pp), US Treasury TNC month-end spot rates from 1976 (vs
@@ -1115,8 +1127,8 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); #325 nw-fixedb-1
-  in review; w63-si-1 and tp-rt-gate-1 running; #307-#324 and #326 are merged. main's
+- Open at the time of writing (2026-12-03 08:20 UTC): this summary (summary-19); #328 w63-si-1
+  in review; tp-rt-gate-1 running; #307-#326 are merged. main's
   red CI was fixed by #247, #252 and #257.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
@@ -1159,7 +1171,7 @@ None of the rows is a proven edge.
   `w38-sweden-1.md`, `annual-size-1.md`, `zc-curve-1.md`, `panel-snull-2.md`; 2026-12-03:
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
-  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`; every gate in
+  `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,

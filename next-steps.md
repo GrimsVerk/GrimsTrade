@@ -374,9 +374,7 @@ queue give the item):
 - WIDER (wide-46): agency-level final rules mapped to industries, industry minus market (queue 18(a)).
 - DEEPER (wide-46): Federal Register annual page counts from 1936 as a pre-1995 sample (queue 18(b)).
 - DEEPER (dk-smallt-1): FBe (fixed-b on the dose's effective periods) on the other panel designs, SK's conservatism on W53, a tighter leak rule for S nulls of slow doses.
-- WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71): DONE (nw-fixedb-1, do not redo; descriptive): on the gates' designs (annual-size-1 / size-post1950-1 draws regenerated exactly) abs t >= 2 vs fixed-b vs wild vs block wild bootstrap, max over AR nulls: W62 8.5 / 7.35 / 4.9 / 5.8%, W65 8.2 / 7.0 / 5.6 / 5.7%, W71 10.9 / 9.3 / 7.7 / 5.4%, W69 50.4 / 46.8 / 37.1 / 19.4%, W68 conservative (<= 6.0%); fixed-b only partly corrects the one-year floor (sizes W65, not W62), not W71's 3-year overlap nor W69's slow outcome; the block bootstrap sizes W71 but costs material power in 20 of 26 cells; in the gates' full rules a fixed-b cut moves size <= 0.75 and power <= 1.9 points (the placebo ranks bind); proposal condition not met; W70 is a DK panel gate (out of scope). Follow-ups in `research/nw-fixedb-1.md`.
-- DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
-- WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
+- DONE (#325 nw-fixedb-1; summary-19): WIDER (dk-smallt-1): fixed-b / wild bootstrap on the single-series annual NW gates (W62, W68-W71).
 - DEEPER (tp-realtime-1): a stabilised real-time TP (anchored long-run mean or Bauer-Rudebusch-Wu bias correction), then the RT-FS gap again.
 - WIDER (tp-realtime-1): the full-span vs real-time check for other full-sample gate inputs (NS lambda, detrending bases, HP-filter doses).
 - DONE (#319 par-carry-1; summary-19): DEEPER (wide-47): a fresh carded par-country carry gate (JP, SE, DE, NO) with the S-null condition (queue 16(h2a)).
@@ -394,13 +392,13 @@ summary-18 itself.
 Lead 3 kept the two lead calls of the night as defaults: "Open decisions" item 5 (W72
 `storage-premium` counted under W22's mechanism) and item 6 (W75 `rule-intensity` under W27's),
 both reversible by the owner and still open for the owner (reversing both makes 129 mechanisms).
-Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7. Two new lead calls,
+Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7, nw-fixedb-1 (#325) to item 8. Two new lead calls,
 both reversible by the owner: item 10 (no agent downloads from hosts whose robots.txt disallows
 Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new gates until the
 owner decides) and item 11 (W77 counted under W38's mechanism).
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (morning, #319-#324, #326)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
+2026-12-03 (morning, #319-#326)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
 N_eff 534, z 4.72. Counts after: 127 mechanisms,
 29 tested by a strategy, none passed; 76 gates (R76 and W77 added), five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
@@ -410,6 +408,7 @@ W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W
 - #322 w73-power-1: at a planted tau 3 W73's full rule passes 28.9 / 31.6% (weak); S kill costs 7.5 / 6.2 points (moderate), shifted family 0.5 (cheap), IAAFT rank 18 over the oversized t alone (about 2 on top of S).
 - #323 dk-bspec-1: the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature; post hoc: B's power sits on the outcome's sharp long-cycle peaks (R 1.80); DK floor about 7%; an R dry-run line proposed, not adopted.
 - #324 wide-48: W77 `employment-turnover` (BLS supersector employment turnover, Lilien's reallocation risk) fails (t +1.42, ranks 8/41 and 7/41); with the cycle control t -0.77; W38's mechanism (lead's call, reversible: decision 11), 76 gates.
+- #325 nw-fixedb-1: on the single-series annual NW gate designs fixed-b takes about 1 point off the one-year small-T floor (W62 8.5 -> 7.35%, W65 8.2 -> 7.0%), not W71's overlap (10.9 -> 9.3%) or W69's slow outcome (50 -> 47%); in the full rules it moves size <= 0.75 points; nothing proposed (bears on decision 8).
 - #326 zc-widen-1 (data only): JP zeros bootstrapped (1974-; 10y 1986-07-), US TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (levels only); zero-priced panel now five countries; ECB AAA and Norges Bank not fetched (robots.txt; decision 10).
 
 Open follow-ups from these records (not run; full text in each record; those already in the
@@ -434,8 +433,10 @@ and 14.1% past abs 2):
 - WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
 - DEEPER (zc-widen-1): curve-trade sensitivity to the fitting method (US TNC vs GSW 10y-5y trade corr only 0.86 while levels agree to 0.9996): rerun W76's US leg on TNC as a descriptive check.
 - DEEPER (zc-widen-1): GSW 10y before 1971-08 is a parameter extrapolation in `zccurve1.curve('US')` (Fed publishes SVENY10 from 1971-08); check before pre-1971 US use.
+- DEEPER (nw-fixedb-1): a sieve / AR-residual bootstrap of the outcome on W69's and the post-war bond-minus-bill design (low prior: the placebo rules already size them).
+- WIDER (nw-fixedb-1): the same four tests on a common-dose world-mean NW design (common-dose-size-1's equal-weight world series).
 
-Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #325 nw-fixedb-1 (in review), w63-si-1 and tp-rt-gate-1 (running), and summary-19 itself.
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #328 w63-si-1 (in review), tp-rt-gate-1 (running), and summary-19 itself.
 
 ## Lane queue (each from `main`)
 
