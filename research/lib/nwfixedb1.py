@@ -88,7 +88,7 @@ def boot_reject(t0: np.ndarray, tb: np.ndarray) -> np.ndarray:
     """Two-sided 5% bootstrap test: 1 + #(abs t* >= abs t) <= 0.05 (B + 1)."""
     with np.errstate(invalid="ignore"):
         k = (np.abs(tb) >= np.abs(t0)[:, None]).sum(axis=1)
-    out: np.ndarray = (1 + k) <= 0.05 * (tb.shape[1] + 1)
+    out: np.ndarray = ((1 + k) <= 0.05 * (tb.shape[1] + 1)) & np.isfinite(t0)
     return out
 
 
