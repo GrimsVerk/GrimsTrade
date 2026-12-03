@@ -360,6 +360,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- wide-48 (WIDER, lead 3, from about 07:40 UTC): gate W77 `employment-turnover` (Bray-Curtis turnover of US industry employment shares, community ecology x Lilien reallocation risk) on French Mkt-RF; card `research/cards/wide-48.md`.
 
 ## Lane queue (each from `main`)
 
