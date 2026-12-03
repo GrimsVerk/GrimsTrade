@@ -236,6 +236,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    era-break-1 adds (post-1950, proposed only): a 1980 dose step is dangerous on two of five
    designs and the 1980 dummy fixes it, but a dummy at the wrong year is worse than none, so any
    adopted form should take the dummy year from the dose's own dry-run step, never a date list.
+   era-screen-1 adds (proposed only): over break years 1960-2005 the screen's threshold should be
+   abs era-dummy t >= 1.0, not the post hoc 1.5 (AUC 0.969; nothing dangerous below 1.0, 1.5 misses 4 of 18).
 8. Not adopted, open: dk-smallt-1's (#313) fixed-b critical value (`forward._ref`, 2.24 at T 30,
    2.05 at T 88) in place of 2 for the t condition of new panel gates, beside the S kill; the
    lane's own suggestion, outside the card's rule (the card's proposal condition was not met).
@@ -340,7 +342,9 @@ queue give the item):
 - DEEPER (era-fix-1): the remedy's trigger on synthetic outcome era shifts 0-1.5 SD, tested on the era-dummy t (queue 16(l1a)).
 - DONE (era-break-1, not yet folded by a summary): other era breaks (1973, 1980) on the post-1950 JST world designs, NONE vs DUM: 1973 no danger (max 'both' 5.7%); 1980 dangerous on W62's design (SQ 8.1-9.3%) and bond minus bill ('both' 21-30%), a 1980 dummy fixes it (<= 3.8 / 5.8%) with a material cost in 2 of 36 no-step cells (W71 design 2x, high phi); a wrong-year dummy is worse than none; era-dummy screen 8 of 10. Proposed only (decision 7 stays open; record `research/era-break-1.md`).
 - DEEPER (era-break-1): the dummy year's tolerance (dose steps 1978-1982 or a 1979-1983 ramp against a 1980 dummy) on W62's and the bond-minus-bill designs.
-- DEEPER (era-break-1): the era-dummy screen as a curve (step-cell false passes against |era-dummy t| over break years 1960-2005), to replace the post hoc 1.5.
+- DONE (era-screen-1, not yet folded by a summary): the era-dummy screen as a curve over break years 1960-2005 (50 design-years on the five post-1950 designs, +1.5 SD aligned dose step, 2,000 nulls/cell): 18 dangerous, all on the side the era-dummy t's sign names; abs era-dummy t predicts danger with AUC 0.969 (standardized step ties, raw shift and calendar margin worse); none dangerous below abs t 1.0, 4 of 10 at 1.0-1.5; the post hoc 1.5 misses 4 (abs t 1.13-1.48). Verdict: screen holds, threshold moves to 1.0 (7 false alarms of 25 flags). Proposed only (decision 7 stays open; record `research/era-screen-1.md`).
+- DEEPER (era-screen-1): out-of-sample check of the 1.0 threshold (and the post hoc 'calendar rank of the pure step <= 12' refinement) on smaller steps (+0.75, +1.0 SD) and on era-fix-1's pre-1939 annual designs (break years 1900-1930); card first.
+- WIDER (era-screen-1): the same curve on the post-1950 panel designs with DK t (W38 / W59), joined with era-break-1's WIDER panel follow-up.
 - WIDER (era-break-1): a 1980 step on the post-1950 JST panel designs with DK t (W38 / W59), joined with size-post1950-1's panel follow-up.
 - DEEPER (outcome-swap-1): on W63's design, SI vs S on the real outcome with 5,000 draws plus an AR-persistent iid-outcome column (overlap kept): is 'persistent dose x persistent outcome' W63's source, and should an SI kill line (95% abs t 2.62 vs S 2.36) sit beside S for persistent doses on few markets?
 - WIDER (outcome-swap-1): the same S / SI / iid x real / iid outcome swap for W39, W41, W41n (cached), to map 'common timing' designs (W38, W50) against designs where shared timing does not matter (W63; consistent with the dose's persistence, not isolated).
@@ -381,7 +385,6 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
-- era-screen-1 (in flight, 2026-12-03): the era-dummy screen as a curve over break years 1960-2005 on the post-1950 designs (card `research/cards/era-screen-1.md`).
 
 ## Lane queue (each from `main`)
 
