@@ -449,6 +449,7 @@ and 14.1% past abs 2):
 
 Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
+- si-swap-2 (lead 3, WIDER methods; in flight): the S / SI / iid x real / iid outcome swap for W39, W41, W41n and the 'SI > S common?' tally (card `research/cards/si-swap-2.md`); PR expected by 09:20 UTC.
 
 ## Lane queue (each from `main`)
 
