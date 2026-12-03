@@ -29,7 +29,9 @@ shifted family, the IAAFT rank?
   #317's inner seeds, N_IN = 1,000 nested S draws (the timing check projected about 8 minutes
   per cell with 2 single-thread processes, so the card's N_IN = 1,000 held). tau 0, 1, 2, 3, 4.
 - **PB (anchor, one world):** D = the real B; W73's observed fit removed first (y0 = y - b_hat x
-  B(m)), then beta_tau x B planted, tau 0..6 by 0.25 and 3.419069; W73's own seeds.
+  B(m)), then beta_tau x B planted, tau 0..6 by 0.25 and 3.419069; W73's own seeds (PB starts
+  from a conditional null: b = 0 exactly on the real B, so tau 0 has t = 0 by construction; a
+  single world, not a random null).
 - **Reproduction:** tau = 0 equals #317's stored draws (largest |diff| in t, S 95%, IAAFT t,
   shifted t: 2.8e-14 PS, 3.4e-14 PI); PB at tau = 3.419069 gives W73's numbers exactly (b
   +21.062, t +3.419, ranks 1 and 1, S 95% 2.929).
@@ -80,21 +82,22 @@ t alone 2.00, t + IAAFT 2.75, t + IAAFT + S 3.00, t + both ranks 3.00, **full ru
    power cost; the numbers show it adds little of either once "t + IAAFT + S" is in place
    (size 1.7 -> 1.6, 2.4 -> 2.1). "t + IAAFT + S" keeps size (1.7%, 2.4% at tau = 0, <= 7.3%).
    The card proposes dropping the shifted family only if it is expensive, so nothing is proposed.
-4. **IAAFT cost: expensive** (> 10 points): 18.2 (PS), 18.5 (PI) at tau = 3. Most of it is the
-   price of fixing the oversized t alone (9.8 / 11.8% false passes at tau = 0 against 4.4 / 4.7%
-   with IAAFT): without the IAAFT rank (or the S kill) the rule is not sized for B-spectrum
-   doses, so this cost is not avoidable by dropping the rank. A size-adjusted comparison was not
-   carded (follow-up).
+4. **IAAFT cost: expensive** (> 10 points): 18.2 / 18.5 at tau 3 against t alone, which is
+   oversized (9.8 / 11.8% at tau 0 vs 4.4 / 4.7). The size gap accounts for at most 5-7 of those
+   points; the rest is power loss that only a size-adjusted comparison can separate (follow-up).
+   Once the S kill is in, the IAAFT rank costs little: t + S (= (g), since S 95% >= 2.26 in every
+   draw) is sized (2.2 / 2.9%) and passes 31.6 / 33.2% at tau 3, 2.2 / 1.1 points above
+   t + IAAFT + S.
 5. **PB:** on the real B the full rule passes from tau = 3.00 (t + IAAFT from 2.75); W73's own
    t +3.42 was 0.42 above that line. Single world, no rate.
 
 Guess against outcome: full-rule power 30-50% (got 29-32%, at the bottom); S cost 8-15 (got
-6-8.7, moderate); shifted cost 5-10 (got 0.5, cheap: wrong); IAAFT cost < 5 (got 18: wrong,
-because t alone is oversized); PB passes from 3.0-3.5 (got 3.0).
+6-8.7, moderate); shifted cost 5-10 (got 0.5, cheap: wrong); IAAFT cost < 5 (got 18 against t alone:
+wrong; about 2 on top of S); PB passes from 3.0-3.5 (got 3.0).
 
-**No verdict or count change:** W73 stays killed by R73; counts as on `main` after summary-18
-(127 mechanisms, 29 tested by a strategy, none passed; 74 gates, five kill-only passes; bar
-0.00079).
+**No verdict or count change:** W73 stays killed by R73; counts as on `main` after par-carry-1
+(#319): 127 mechanisms, 29 tested by a strategy, none passed; 75 gates, five kill-only passes;
+bar 0.00079.
 
 ## Limits
 
@@ -104,7 +107,7 @@ because t alone is oversized); PB passes from 3.0-3.5 (got 3.0).
   about 0.8 tau. Costs between rules are paired on the same draws and do not depend on this.
 - Costs are raw (not size-adjusted): rules with different sizes are compared at their own size.
 - S / IAAFT planted doses stay partly aligned with the real B (r0 SD 0.24, #317); leak-free
-  rates are within 2.2 points of all-draw rates in every cell.
+  rates are within 2.3 points of all-draw rates in every cell.
 
 ## Do not redo
 
