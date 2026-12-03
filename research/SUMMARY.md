@@ -406,7 +406,7 @@ its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
   past |2| against S 10.42% (+1.80 points, 2 SE 1.42); 95% |t| on all draws 2.56 against 2.36. An
   AR(1)-matched synthetic outcome changes nothing (S 9.1 / SI 9.3%); a spectral outcome (each
   market's own periodogram) lifts S to 12.0% but SI only to 10.6% (SI below S, the reverse of the
-  real outcome); the iid dose stays at 6.2-7.0% in every column. Post hoc, no synthetic outcome
+  real outcome); the iid dose stays at 6.1-7.0% in every column. Post hoc, no synthetic outcome
   with the real linear auto- or cross-spectrum gives SI near 12.4% (shared-phase outcome: SI 9.1 >
   S 8.0%, both under the line), so SI's extra strictness comes from the one real path (episodes,
   fat tails or volatility bursts; not isolated). The S kill rule stays as is. W63 stays failed
