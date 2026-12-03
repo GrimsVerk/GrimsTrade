@@ -70,3 +70,20 @@ def test_q3_needs_all_three_conditions() -> None:
     assert w.q3("SI stricter", src, 12.0, 11.0).startswith("favours")
     assert w.q3("SI stricter", src, 10.0, 11.0).startswith("SI premium tied")
     assert w.q3("SI = S", src, 12.0, 11.0).startswith("no SI line")
+
+
+def test_joint_spectral_shared_keeps_cross_spectrum() -> None:
+    rng = np.random.default_rng(5)
+    x = rng.standard_normal((200, 3))
+    x[:, 1] += np.roll(x[:, 0], 2)
+    s = w.joint_spectral_paths(np.random.default_rng(6), x, 4, shared=True)
+    v = x - x.mean(axis=0)
+    f = np.fft.rfft(v, axis=0)
+    for r in s:
+        g = np.fft.rfft(r, axis=0)
+        assert np.allclose(np.abs(g), np.abs(f))
+        assert np.allclose(g[:, 0] * np.conj(g[:, 1]), f[:, 0] * np.conj(f[:, 1]))
+    ind = w.joint_spectral_paths(np.random.default_rng(6), x, 2, shared=False)
+    gi = np.fft.rfft(ind[0], axis=0)
+    assert np.allclose(np.abs(gi), np.abs(f))
+    assert not np.allclose(gi[:, 0] * np.conj(gi[:, 1]), f[:, 0] * np.conj(f[:, 1]))

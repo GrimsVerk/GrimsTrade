@@ -10,7 +10,8 @@ The controls stay the real ones.
 Imports (no copies): `outcomeswap1`, `panelsnull2`, `paneldksize1`, `inflmemxc1`, `hhcredit1`.
 No download: cached files only (untrusted downloads: run with `python -I`).
 
-    uv run python -I research/lib/w63si1.py   # -> research/results/w63-si-1.md
+    uv run python -I research/lib/w63si1.py          # -> research/results/w63-si-1.md
+    uv run python -I research/lib/w63si1.py posthoc  # -> results/w63-si-1-posthoc.md
 """
 
 from __future__ import annotations
@@ -81,6 +82,23 @@ def spectral_paths(rng: np.random.Generator, x: np.ndarray, n: int) -> np.ndarra
     if t % 2 == 0:
         th[:, -1] = 0.0
     out: np.ndarray = np.fft.irfft(f[None, :] * np.exp(1j * th), n=t, axis=1)
+    return out
+
+
+def joint_spectral_paths(
+    rng: np.random.Generator, x: np.ndarray, n: int, shared: bool = True
+) -> np.ndarray:
+    """(n, t, m) phase-randomised surrogates of the columns of x (t, m), each demeaned. shared:
+    one random phase per frequency and draw for all columns (every auto- and cross-covariance,
+    same-period and lead-lag, kept); else one per column (only the autocovariances kept)."""
+    v = np.asarray(x, dtype=float) - np.asarray(x, dtype=float).mean(axis=0)
+    t, m = v.shape
+    f = np.fft.rfft(v, axis=0)  # (nf, m)
+    th = rng.uniform(0, 2 * np.pi, (n, f.shape[0], 1 if shared else m))
+    th[:, 0] = 0.0
+    if t % 2 == 0:
+        th[:, -1] = 0.0
+    out: np.ndarray = np.fft.irfft(f[None, :, :] * np.exp(1j * th), n=t, axis=1)
     return out
 
 
@@ -369,7 +387,98 @@ def run() -> str:  # pragma: no cover - needs the cache
     return "\n".join(L) + "\n"
 
 
+def posthoc() -> str:  # pragma: no cover - needs the cache
+    """Post hoc (after the card's run; not carded). On the common span of the seven real monthly
+    relative series (the last first month to the common last month): O3c independent phases per
+    market (O3 on the common span) and O4 one shared phase per frequency for all markets (keeps the
+    real cross-market auto- and cross-covariances, random timing against the dose). The same dose
+    draws as the card's run (same streams, 5,000 each)."""
+    import inflmemxc1 as im
+    import paneldksize1 as pdk
+    import panelsnull2 as ps2
+
+    t_start = time.time()
+    gi = ps2.GATES.index("W63")
+    g = ps2.load_gate("W63")
+    mk, p0, grid, mask = ps2.dose_grid(g.dose)
+    rows = list(g.rows)
+    _, real = os1.outcome_maker("W63")
+    rel = im.relative(real, im.GATE)
+    k0 = max(min(rel[c]) for c in im.GATE)
+    k1 = min(max(rel[c]) for c in im.GATE)
+    xm = np.array([[rel[c][k] for c in im.GATE] for k in range(k0, k1 + 1)])
+    rix = {c: np.array([j for j, r in enumerate(rows) if r[0] == c]) for c in im.GATE}
+    wins = {c: np.array([im.window(int(rows[j][1])) for j in rix[c]]) for c in im.GATE}
+    assert all(wins[c].min() >= k0 and wins[c].max() <= k1 for c in im.GATE)
+    rng_s = np.random.default_rng([ps2.SEED, gi, 1])
+    rng_si = np.random.default_rng([os1.LANE_SEED, gi, 1])
+    rng_iid = np.random.default_rng([os1.LANE_SEED, gi, 4])
+    rng_o = {"O3c": np.random.default_rng([*LANE, 4]), "O4": np.random.default_rng([*LANE, 5])}
+    outs = ("O3c", "O4")
+    ts = {(d, o): np.full(N_DRAWS, np.nan) for d in DOSES for o in outs}
+    for a in range(0, N_DRAWS, CHUNK):
+        n = CHUNK
+        xs = [
+            pdk.shared_phase(rng_s, grid, mask, ps2.BATCH, demeaned=g.demeaned)
+            for _ in range(n // ps2.BATCH)
+        ]
+        xd = {
+            "S": np.concatenate(xs, axis=2),
+            "SI": pdk.shared_phase(rng_si, grid, mask, n, demeaned=True, shared=False),
+            "iid": os1.iid_dose(rng_iid, mask, n),
+        }
+        ys = {}
+        for o in outs:
+            pth = joint_spectral_paths(rng_o[o], xm, n, shared=o == "O4")
+            y = np.empty((n, len(rows)))
+            for j, c in enumerate(im.GATE):
+                y[:, rix[c]] = window_sums(pth[:, :, j], k0, wins[c][:, 0], wins[c][:, 1])
+            ys[o] = y
+        for s0 in range(0, n, 100):
+            dd = {d: ps2.grid_doses(mk, p0, xd[d][:, :, s0 : s0 + 100], mask) for d in DOSES}
+            for jj in range(len(dd["S"])):
+                for o in outs:
+                    rr = os1.swap_y(rows, ys[o][s0 + jj])
+                    for d in DOSES:
+                        ts[(d, o)][a + s0 + jj] = g.fit(rr, dd[d][jj], 0)[1]
+        print(f"posthoc {a + n}/{N_DRAWS} {time.time() - t_start:.0f}s", flush=True)
+    rng_b = np.random.default_rng([*LANE, 19])
+    L = [
+        f"# w63-si-1: post hoc outcome cells, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+        "Post hoc (after the card's run; not carded). Common span of the seven real monthly "
+        f"relative series: months {k0 // 12}-{k0 % 12 + 1:02d} to {k1 // 12}-{k1 % 12 + 1:02d} "
+        f"({k1 - k0 + 1} months; every row's window inside). O3c: independent phases per market "
+        "(O3 on this span). O4: one shared phase per frequency for all seven markets (keeps every "
+        "real cross-market auto- and cross-covariance; random timing against the dose). Same "
+        "dose draws as the card's run. 5,000 draws per cell; controls real.",
+        "",
+        "| dose | outcome | P(abs t >= 2) % (MC SE) | P(t <= -2) / P(t >= 2) | SD t | "
+        "95% abs t (boot SE) |",
+        "|---|---|---|---|---:|---|",
+    ]
+    for d in DOSES:
+        for o in outs:
+            t = ts[(d, o)]
+            t = t[np.isfinite(t)]
+            p = p2(t)
+            bold = "**" if p >= LINE else ""
+            L.append(
+                f"| {d} | {o} | {bold}{p:.1f}{bold} ({mc_se(p, len(t)):.2f}) | "
+                f"{100 * float((t <= -2).mean()):.1f} / {100 * float((t >= 2).mean()):.1f} | "
+                f"{t.std(ddof=1):.2f} | {float(np.quantile(np.abs(t), 0.95)):.2f} "
+                f"({boot_q_se(rng_b, t):.3f}) |"
+            )
+    L += ["", f"Run time {time.time() - t_start:.0f} s on one core."]
+    return "\n".join(L) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
+    if list(argv) == ["posthoc"]:
+        txt = posthoc()
+        (OUT.parent / "w63-si-1-posthoc.md").write_text(txt)
+        print(txt)
+        return
     txt = run()
     OUT.write_text(txt)
     print(txt)
