@@ -78,8 +78,9 @@ max(B, SQ) > 7.3%) gives the same picture: AUC 0.961, no cell over the line belo
   1980-1995 years drive the top). era-break-1's "1.58 dangerous, 2.57 not" is the exception
   (the bond-minus-bill outcome around 1970-1975), not the rule.
 
-**Verdict (card rule 2): screen holds, threshold moves to 1.0** (AUC 0.969 >= 0.85; t\* = 1.0
-outside 1.25-1.75). P3 ties P1; P2 and P4 are worse.
+**Verdict (card rule 2): screen holds, threshold moves to 1.0** (in-sample: t\* is picked on the
+same 50 design-years it is scored on; AUC 0.969 >= 0.85; t\* = 1.0 outside 1.25-1.75; not yet
+checked out of sample). P3 ties P1; P2 and P4 are worse.
 
 ## Reading (descriptive)
 
@@ -132,7 +133,8 @@ dangerous ones); 10-20 dangerous, most on X71bb: 18 yes, but X71bb has 6, X71eb 
   threshold (the false-pass rate scales with the step), and a ramp or a step at a year near Y
   was not run (era-break-1's tolerance follow-up).
 - t\* is chosen on the same grid it is scored on (in-sample); the 0.25 grid makes 1.0 the largest
-  safe value, the true cut lies somewhere in 1.0-1.13.
+  safe value; on these labels the cut could sit anywhere in 1.0-1.13 (one borderline design-year
+  sets 1.13).
 - Gaussian AR(1) doses; post-1950 world designs only (no panel / DK t designs).
 
 ## Follow-ups (not run)
