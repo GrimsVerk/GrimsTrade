@@ -449,6 +449,7 @@ and 14.1% past abs 2):
 
 Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
 PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
+- In flight: spread-unseen-1 (WIDER, gate W79): own term spread on own 10-year zero excess, US McCulloch-Kwon 1952-1990 and JP bootstrapped zeros 1986-2024 (unseen samples), card `research/cards/spread-unseen-1.md`; PR by 09:20 UTC.
 
 ## Lane queue (each from `main`)
 
