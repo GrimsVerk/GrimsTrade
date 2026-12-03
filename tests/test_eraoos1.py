@@ -53,7 +53,9 @@ def test_pre1939_cell_and_predictors_run() -> None:
     assert p["rows_before"] + p["rows_after"] == len(d.true.t)
 
 
-def _dy(p1: float, rank: float, dang: bool, sev: float = 9.0, bl: bool = False) -> dict:
+def _dy(
+    p1: float, rank: float, dang: bool, sev: float = 9.0, bl: bool = False
+) -> dict[str, object]:
     return {"design": "X", "year": 0, "P1": p1, "rank_cal": rank, "dangerous": dang,
             "borderline": bl, "severity": sev}  # fmt: skip
 
