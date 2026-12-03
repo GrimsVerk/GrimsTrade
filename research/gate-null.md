@@ -1121,3 +1121,20 @@ in 8 of 9 nested cells (1.8-6.4%; W53 real 7.8%, 5.2% without the aligned draws)
 met the card's proposal condition; the lane's own suggestion (judge the t condition against the
 fixed-b value instead of 2, beside the kill condition) is not adopted. No gate verdict or count
 changes. Record `dk-smallt-1.md`.
+
+## Model term premia: real-time parameters give a different series; full-span TP levels carry look-ahead through the VAR (tp-realtime-1, 2026-12-03)
+
+**Method note, descriptive only; nothing re-scored.** `tp-realtime-1.md` (card
+`cards/tp-realtime-1.md`, affine-tp-1's follow-up 1). affine-tp-1's ACM 10-year term premium
+re-estimated month by month (expanding window, first value at month 120: CA 1995-12, CH 1997-12,
+GB and US 1994-12) against the same model on the whole span, to 2025-09 (CH 2025-07): the card's
+rule reads **"different series" in all
+four** (decade mean gaps -1.5 to -3.4 pp in the 1990s, +0.5 to +0.9 pp in the 2010s; whole-span
+level correlations 0.15-0.61; 12-month changes 0.59-0.91). The gap is VAR / price-of-risk drift
+(R2: the VAR and prices of risk together carry it, not the short-rate loadings). The shown,
+post-hoc P / Q split puts it in the P dynamics (the VAR's estimated long-run mean and
+persistence) in CH, GB and US; in CA the risk-neutral dynamics and the PC basis also matter,
+offsetting, driven by its 1990s. A rolling 120-month window is worse (explosive in CA through
+Phi^Q, in GB mostly through the P-VAR). US real-time against the published ACM: 0.71,
+full-span 0.96. This is consistent with W74's real-time cell flipping sign. **Recommendation (not adopted): a future gate on a model TP level takes
+real-time parameters as its gate cell, with full-span shown.** W74 stays FAIL; counts unchanged.
