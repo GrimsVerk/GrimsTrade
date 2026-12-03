@@ -375,6 +375,10 @@ queue give the item):
 - DEEPER (dk-bspec-1): a frequency-domain or fixed-b long-run variance on the G / GR cells: does any HAC choice fix B-spectrum doses without the S kill?
 - WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
 - WIDER (common-dose-size-1): the same size grid on a second common-dose world design (equal-weight world series, NW).
+- DONE (wide-48, not yet folded by a summary): W77 `employment-turnover` (community ecology's Bray-Curtis turnover of 13 BLS supersector employment shares, own-detrended, on French Mkt-RF m+2..m+13) fails: t +1.42, ranks 8/41 shifted and 7/41 phase; with 12-month employment growth as a control t -0.77 (corr -0.63): the cycle, not reallocation. Record recommends W38's mechanism (127 unchanged; card's call 128): 76 gates. Reviewer: confirm the mechanism call.
+- WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
+- DEEPER (wide-48, method): card the cycle control in the gate cell for any macro dose with |corr| > 0.5 with employment growth in the dry run; W77's slopes flip sign with it.
+- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; FRED graph CSV bot-blocked today: try ALFRED or the BLS productivity API).
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
