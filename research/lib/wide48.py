@@ -223,7 +223,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     def cell(
         label: str, sp: Spec, d: Mapping[int, float] = dose, drop: set[int] | None = None
     ) -> None:
-        rr = {m: v for m, v in build(mkt, daily, sp).items() if m in d}
+        base = replace(sp, ctrl=tuple(k for k in sp.ctrl if k != "eg"))
+        rr = {m: v for m, v in build(mkt, daily, base).items() if m in d}
         if "eg" in sp.ctrl:
             rr = {m: (y, {**c, "eg": eg[m]}) for m, (y, c) in rr.items() if m in eg}
         cells.append((label, *fit(drop_rows(rr, drop or set()), d, sp)))
