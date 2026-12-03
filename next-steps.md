@@ -449,10 +449,13 @@ and 14.1% past abs 2):
 - WIDER (w63-si-1): S vs SI on the real outcome for W39, W41, W41n (joins outcome-swap-1's WIDER item); if SI > S on the real path is common, card a 'max(S, SI) 95% abs t on the gate's own outcome' kill line then (not proposed now).
 - DEEPER (tp-rt-gate-1): W78's design with the stabilised real-time TP (anchored long-run mean or BRW bias correction), card first; low prior (the full-span cell misses the S kill too). Joins tp-realtime-1's DEEPER item.
 - WIDER (tp-rt-gate-1): the real-time TP gate on a wider cross-section once zc-widen-1's curves (JP, IL) are merged.
-- DEEPER (tp-rt-gate-1): a single-series S null for W78's per-country cells (CH +4.13, US +3.40, uncalibrated).
+- DONE (tp-country-1, not yet folded by a summary; do not redo; descriptive, no gate, no count): W78's seen per-country cells calibrated: CH +4.13 and US +3.40 are 'unusual' (own IAAFT P(t >= obs) 0.8% / 1.8%, above every clean shifted calendar), and so is the max over four (joint shared-phase P(max t >= 4.13) 1.9%); not trend drift (+ trend: +4.16 / +3.13). Post hoc: the own term spread as control takes them to +1.25 / +0.94 (ordinary); the spread alone gives +2.4 to +5.5 in all four: the cells are the term spread's time-series predictability (ts-carry's mechanism), not the TP. `research/tp-country-1.md`.
+- WIDER (tp-country-1): a carded time-series gate of the local term spread on the local 10-year excess (next 12 months) on unseen data (zc-widen-1's JP zeros from 1986-07, US McCulloch-Kwon 1946-1991), own IAAFT and clean circular shifts gating; ts-carry's mechanism; low prior (relative versions W76, W78 failed; ts-carry dead on TLT).
+- DEEPER (tp-country-1, method): give shown single-series NW t on slow doses an own-IAAFT percentile beside them as a standing record convention.
 
 Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): era-screen-1 (running;
-PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself.
+PR expected about 09:15 UTC), possibly tp-country-1, and summary-19 itself. tp-country-1 is done
+(#330, record `research/tp-country-1.md`).
 - era-screen-1: PR #331 open (DONE line above).
 
 ## Lane queue (each from `main`)
