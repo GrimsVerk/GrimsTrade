@@ -360,6 +360,7 @@ queue give the item):
 
 Lanes in flight at the time of writing (summary-18, 2026-12-03 04:20 UTC): none apart from
 summary-18 itself.
+- dk-bspec-1 (lead 3, DEEPER, from common-dose-size-1): why the DK t is oversized for B-spectrum doses but not AR(1) on W73's design (AR(2), AR(24), spectrum-matched, band, long-memory, near-unit-root doses). Card `research/cards/dk-bspec-1.md`.
 
 ## Lane queue (each from `main`)
 
