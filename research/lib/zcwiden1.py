@@ -21,6 +21,10 @@ Added here:
   month-end zero yields, continuously compounded, 0-40 years (tax-adjusted cubic spline).
   Academic, not official; free to reproduce with citation of the working paper. The loader
   splices at 1985-08 (file 2 from there). Extends the US zero curve back before GSW (1961).
+- IL Bank of Israel nominal zero-coupon government curve, 1-15 years, 2008-01 on (SDMX API
+  `edge.boi.gov.il`, dataflow ZCM, series `ZC_TSB_ZND_<nn>Y_MA`): **monthly averages**, not
+  month-ends (unfit for monthly returns; fine for levels and slopes), compounding as published
+  (not confirmed). A new country; no other IL curve is cached to check it against.
 
 Not added (record `research/zc-widen-1.md`): ECB euro-area AAA curve and Norges Bank's full
 zero-coupon set (both hosts' robots.txt disallow Anthropic's agent tokens; files deleted unused),
@@ -35,6 +39,8 @@ pure functions, tested offline (`tests/test_zcwiden1.py`).
 
 from __future__ import annotations
 
+import csv
+import io
 import math
 import statistics
 import sys
@@ -168,6 +174,25 @@ def parse_mk(text: str) -> Curve:
     return out
 
 
+def parse_boi_csv(text: str, prefix: str = "ZC_TSB_ZND_") -> Curve:
+    """Bank of Israel SDMX csv: {month: {maturity: yield %}} for series `<prefix><nn>Y_MA`."""
+    rd = csv.reader(io.StringIO(text.lstrip("\ufeff")))
+    hdr = next(rd)
+    ic, ip, iv = hdr.index("SERIES_CODE"), hdr.index("TIME_PERIOD"), hdr.index("OBS_VALUE")
+    out: Curve = {}
+    for r in rd:
+        if len(r) <= max(ic, ip, iv) or not r[ic].startswith(prefix):
+            continue
+        rest = r[ic][len(prefix) :]
+        if not (rest.endswith("Y_MA") and rest[:-4].isdigit()) or len(r[ip]) != 7:
+            continue
+        v = zc._float(r[iv])
+        if v is not None:
+            m = mi(int(r[ip][:4]), int(r[ip][5:7]))
+            out.setdefault(m, {})[float(int(rest[:-4]))] = v
+    return dict(sorted(out.items()))
+
+
 def corr(a: Sequence[float], b: Sequence[float]) -> float:
     return statistics.correlation(a, b) if len(a) > 2 else float("nan")
 
@@ -267,6 +292,14 @@ def us_mk(raw: tuple[Curve, Curve] | None = None) -> Curve:  # pragma: no cover 
                 g[zc.ONE if n == 0.083 else n] = c[n]
         out[m] = g
     return out
+
+
+def il_zero() -> Curve:  # pragma: no cover - needs the cache
+    """Bank of Israel nominal zero curve, monthly averages, latest dated snapshot."""
+    from snaps import latest_dated
+
+    d = latest_dated(zc.root().parents[1] / "zc-widen-1", need="il") / "il"
+    return parse_boi_csv((d / "zcm.csv").read_text(encoding="utf-8-sig"))
 
 
 def _riksbank_jp5() -> dict[int, float]:  # pragma: no cover - needs the cache
@@ -376,6 +409,12 @@ def main() -> None:  # pragma: no cover - needs the cache
             y = {m: c[n] for m, c in other.items() if n in c}
             k, lv, dc, md = overlap(x, y)
             print(f"| vs {lab} {n:g}y | {k} | {lv:.4f} | {dc:.4f} | {md:+.3f} |")
+
+    il = il_zero()
+    print("\n| IL zero (monthly average) | span | mean % to 2025-09 |\n|---|---|---:|")
+    for n in (1.0, 2.0, 5.0, 10.0, 15.0):
+        v = [c[n] for m, c in il.items() if n in c and m <= mi(2025, 9)]
+        print(f"| {n:g}y | {zc.span(il, n, first=mi(2000, 1))} | {statistics.fmean(v):.2f} |")
 
 
 if __name__ == "__main__":  # pragma: no cover

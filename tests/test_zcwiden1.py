@@ -115,3 +115,19 @@ def test_parse_mk_reads_records_and_drops_missing_maturities() -> None:
     assert list(c) == [mi(1946, 12), mi(1947, 1)]
     assert c[mi(1946, 12)] == {0.0: 0.177, 0.083: 0.325, 2.0: 0.954}  # 10y -88.888 dropped
     assert c[mi(1947, 1)][10.0] == 1.824
+
+
+BOI_TEXT = (
+    "SERIES_CODE,FREQ,NOMINAL_REAL,TIME_PERIOD,OBS_VALUE\n"
+    "ZC_TSB_ZND_02Y_MA,M,N,2024-01,3.78\n"
+    "ZC_TSB_ZRD_02Y_MA,M,R,2024-01,1.18\n"
+    "ZC_TSB_ZND_10Y_MA,M,N,2024-01,4.10\n"
+    "ZC_TSB_ZND_10Y_MA,M,N,2024-02,\n"
+    "EXP_EXB_ZD_10Y_MA,M,_Z,2024-01,2.62\n"
+)
+
+
+def test_parse_boi_csv_keeps_nominal_zero_series_only() -> None:
+    c = w.parse_boi_csv(BOI_TEXT)
+    assert c == {mi(2024, 1): {2.0: 3.78, 10.0: 4.10}}
+    assert w.parse_boi_csv(BOI_TEXT, prefix="ZC_TSB_ZRD_") == {mi(2024, 1): {2.0: 1.18}}
