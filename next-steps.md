@@ -394,7 +394,7 @@ Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new ga
 owner decides) and item 11 (W77 counted under W38's mechanism).
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
-2026-12-03 (morning, #319-#324)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
+2026-12-03 (morning, #319-#324, #326)", and regenerates BAR: 5,420 tries (24 new, one summary-19's note row), N 1,178,
 N_eff 534, z 4.72. Counts after: 127 mechanisms,
 29 tested by a strategy, none passed; 76 gates (R76 and W77 added), five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W52, W67 unused).
@@ -404,6 +404,7 @@ W45, W53, W73), each killed by its replication; bar 0.10 / 127 = 0.00079 (W42, W
 - #322 w73-power-1: at a planted tau 3 W73's full rule passes 28.9 / 31.6% (weak); S kill costs 7.5 / 6.2 points (moderate), shifted family 0.5 (cheap), IAAFT rank 18 over the oversized t alone (about 2 on top of S).
 - #323 dk-bspec-1: the B-spectrum DK oversize (22.6% vs AR(1) 8.0%) is carried by no named dose feature; post hoc: B's power sits on the outcome's sharp long-cycle peaks (R 1.80); DK floor about 7%; an R dry-run line proposed, not adopted.
 - #324 wide-48: W77 `employment-turnover` (BLS supersector employment turnover, Lilien's reallocation risk) fails (t +1.42, ranks 8/41 and 7/41); with the cycle control t -0.77; W38's mechanism (lead's call, reversible: decision 11), 76 gates.
+- #326 zc-widen-1 (data only): JP zeros bootstrapped (1974-; 10y 1986-07-), US TNC 1976-, US McCulloch-Kwon 1946-1991, Israel 2008- (levels only); zero-priced panel now five countries; ECB AAA and Norges Bank not fetched (robots.txt; decision 10).
 
 Open follow-ups from these records (not run; full text in each record; those already in the
 queue give the item; par-carry-1 also extends 16(h2b), now with two four-country S nulls 18.7%
@@ -428,8 +429,7 @@ and 14.1% past abs 2):
 - DEEPER (zc-widen-1): curve-trade sensitivity to the fitting method (US TNC vs GSW 10y-5y trade corr only 0.86 while levels agree to 0.9996): rerun W76's US leg on TNC as a descriptive check.
 - DEEPER (zc-widen-1): GSW 10y before 1971-08 is a parameter extrapolation in `zccurve1.curve('US')` (Fed publishes SVENY10 from 1971-08); check before pre-1971 US use.
 
-Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #325 nw-fixedb-1 and
-#326 zc-widen-1 (in review), w63-si-1 and tp-rt-gate-1 (running), and summary-19 itself.
+Lanes in flight at the time of writing (summary-19, 2026-12-03 08:20 UTC): #325 nw-fixedb-1 (in review), w63-si-1 and tp-rt-gate-1 (running), and summary-19 itself.
 
 ## Lane queue (each from `main`)
 
