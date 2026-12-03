@@ -107,3 +107,10 @@ def test_rank_and_pass_rule() -> None:
     assert not w.passes(1.0, 2.6, 3, None, 2.5)
     assert w.passes(1.0, 2.6, 2, None, 2.5)  # IAAFT shown only
     assert not w.passes(-1.0, 2.6, 1, 1, 2.0)
+
+
+def test_filled_grid_carries_forward_and_fits_keep_defined_months() -> None:
+    b = {1: 0.2, 2: 0.4, 5: 0.6, 6: 0.1, 9: 0.9}
+    f, ms = w.filled(b, 2, 6)
+    assert ms == [2, 3, 4, 5, 6] and f == {2: 0.4, 3: 0.4, 4: 0.4, 5: 0.6, 6: 0.1}
+    assert w.only(f, b) == {2: 0.4, 5: 0.6, 6: 0.1}

@@ -284,6 +284,25 @@ def contiguous(b: Mapping[int, float], m0: int, m1: int) -> list[int]:
     return ms
 
 
+def filled(b: Mapping[int, float], m0: int, m1: int) -> tuple[dict[int, float], list[int]]:
+    """(B on every month from its first to its last defined month in m0..m1, with an undefined
+    month carrying the last defined value forward; those months). Used only as the contiguous
+    grid of the surrogate and S nulls (fix after the dry run, before any b or t: the real-time
+    vintages of 2014-07 .. 2014-10 are stale, so B is undefined there); every fit keeps only the
+    months where B itself is defined."""
+    ms = sorted(m for m in b if m0 <= m <= m1)
+    out: dict[int, float] = {}
+    last = b[ms[0]]
+    for m in range(ms[0], ms[-1] + 1):
+        last = b.get(m, last)
+        out[m] = last
+    return out, list(range(ms[0], ms[-1] + 1))
+
+
+def only(sd: Mapping[int, float], b: Mapping[int, float]) -> dict[int, float]:
+    return {m: v for m, v in sd.items() if m in b}
+
+
 def iaaft_doses(b: Mapping[int, float], months: Sequence[int], m: int, seed: int) -> list[Series]:
     x = np.array([b[k] for k in months])
     s = gatenull2.iaaft_surrogates(np.random.default_rng(seed), x, m)
@@ -457,15 +476,16 @@ def main() -> None:  # pragma: no cover - needs the cache
     vint = {c: load(hur_id(c)) for c in ECON}
     fl = gate_flags(vint)
     b, nflags = prevalence(fl)
-    months = contiguous(b, GATE_FIRST, GATE_LAST)
+    bfill, months = filled(b, GATE_FIRST, GATE_LAST)
+    gap = [m for m in months if m not in b]
     dose = common(b)
     rets, rf = hh.load_rets(0)
     eu = hh.usd_excess(rets, rf)
     spec = Spec()
     rows = base_rows(eu, dose, spec)
-    bv = np.array([b[m] for m in months])
+    bv = np.array([b[m] for m in months if m in b])
     sd_b = float(bv.std(ddof=1))
-    a1, a12 = acf(b, months, 1), acf(b, months, 12)
+    a1, a12 = acf(bfill, months, 1), acf(bfill, months, 12)
     iaaft_gates = a1 >= 0.8
     now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
     lines = [f"# W73 `contraction-prevalence-monthly` (wide-45), run {now} UTC"]
@@ -487,7 +507,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     mk = sorted({r[0] for r in rows})
     lines += [
         "",
-        f"Gate months {len(months)} ({ym(months[0])} .. {ym(months[-1])}, contiguous); rows "
+        f"Gate months {len(months) - len(gap)} ({ym(months[0])} .. {ym(months[-1])}; B undefined "
+        f"in {len(gap)}: {', '.join(ym(m) for m in gap) or 'none'}, filled forward for the "
+        "surrogate and S grids only); rows "
         f"{len(rows)} market-months, {len(mk)} markets; rows per market: "
         + ", ".join(f"{i} {sum(1 for r in rows if r[0] == i)}" for i in MARKETS)
         + ".",
@@ -496,7 +518,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         + ", ".join(f"{ym(m)[:4]} {nflags[m]}" for m in months if m % 12 == 0)
         + f"; first B month {ym(min(b))}.",
         "",
-        f"B over the gate months: mean {bv.mean():.3f}, SD {sd_b:.3f}, lag-1 acf {a1:+.3f}, "
+        f"B over the defined gate months: mean {bv.mean():.3f}, SD {sd_b:.3f}; on the filled "
+        f"grid lag-1 acf {a1:+.3f}, "
         f"lag-12 acf {a12:+.3f}; |end - start| / SD {abs(bv[-1] - bv[0]) / sd_b:.2f}. "
         f"**IAAFT family {'gates (acf1 >= 0.8)' if iaaft_gates else 'shown only (acf1 < 0.8)'}.**",
         "",
@@ -523,13 +546,15 @@ def main() -> None:  # pragma: no cover - needs the cache
     pl = [fit(rows, dose, spec, k) for k in SHIFTS]
     pt = [p[1] for p in pl]
     r_shift = rank_high(t, pt)
-    st = [fit(rows, common(sd), spec)[1] for sd in iaaft_doses(b, months, N_SURR, SEED)]
+    st = [
+        fit(rows, common(only(sd, b)), spec)[1] for sd in iaaft_doses(bfill, months, N_SURR, SEED)
+    ]
     r_surr = rank_high(t, st)
-    sx = s_doses(b, months, N_S, S_SEED)
+    sx = s_doses(bfill, months, N_S, S_SEED)
     s_t = []
     for j in range(N_S):
         sd = dict(zip(months, sx[:, j].tolist(), strict=True))
-        s_t.append(fit(rows, common(sd), spec)[1])
+        s_t.append(fit(rows, common(only(sd, b)), spec)[1])
     sa = np.array(s_t)
     s_q = s95(s_t)
     s_pct = 100.0 * float(np.mean(sa <= t))
