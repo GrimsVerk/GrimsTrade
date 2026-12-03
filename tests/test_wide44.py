@@ -78,3 +78,11 @@ def test_planted_negative_dose_is_found_and_ranked() -> None:
     assert w.neg_rank(t, ts) == 1
     assert w.passes_neg(b, t, 1, None) and not w.passes_neg(-b, -t, 1, None)
     assert not w.passes_neg(b, t, 3, None) and not w.passes_neg(b, t, 1, 3)
+
+
+def test_common_month_end_uses_last_day_both_quoted() -> None:
+    a = [(date(2000, 2, 28), 10.0), (date(2000, 2, 29), 11.0)]
+    b = [(date(2000, 2, 28), 12.0)]
+    fa, fb = w.month_ends_common(a, b)
+    assert fa == {mi(2000, 2): 10.0} and fb == {mi(2000, 2): 12.0}
+    assert w.month_ends(a)[mi(2000, 2)] == 11.0  # the gate's rule: each series' own last quote

@@ -60,6 +60,20 @@ def month_ends(daily: Sequence[tuple[date, float]]) -> dict[int, float]:
     return out
 
 
+def month_ends_common(
+    a: Sequence[tuple[date, float]], b: Sequence[tuple[date, float]]
+) -> tuple[dict[int, float], dict[int, float]]:
+    """Both series on the last day of each month on which both are quoted (the card's wording;
+    post-review check, not the gate's code path)."""
+    da, db = dict(a), dict(b)
+    last: dict[int, date] = {}
+    for d in sorted(set(da) & set(db)):
+        last[mi(d.year, d.month)] = d
+    fa = {m: da[d] if da[d] > 0 else math.nan for m, d in last.items()}
+    fb = {m: db[d] if db[d] > 0 else math.nan for m, d in last.items()}
+    return fa, fb
+
+
 def month_end_days(daily: Sequence[tuple[date, float]]) -> dict[int, int]:
     """Month index -> day of month of the last quote (for the roll-identity dry-run check)."""
     out: dict[int, int] = {}
@@ -352,7 +366,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     cells: list[tuple[str, float, float, int]] = []
 
     def cell(label: str, sp: Spec, d: Mapping[int, float] = dose, extra: bool = False) -> None:
-        rr = {m: v for m, v in build(r, sp, {"q": lag(q, 1)} if extra else None).items() if m in d}
+        rr = {m: v for m, v in build(r, sp, {"q": lag(q, -1)} if extra else None).items() if m in d}
         cells.append((label, *fit(rr, d, sp)))
 
     a, z = ROWS
@@ -368,7 +382,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     from wide30 import detrend
 
     cell("Dose minus its own mean over m-60 .. m-1", spec, detrend(dose))
-    qq = lag(q, 1)
+    qq = lag(q, -1)
     cm = [m for m in rows if m in qq]
     chan = float(np.corrcoef([dose[m] for m in cm], [qq[m] for m in cm])[0, 1])
     rep = None
@@ -428,5 +442,39 @@ def main() -> None:  # pragma: no cover - needs the cache
     print(text)
 
 
+def review_checks() -> None:  # pragma: no cover - needs the cache
+    """Post-review (2026-12-03), not gating: (2) the gate rule with month ends on the last day
+    both contracts are quoted, as the card words it (the gate used each series' own last quote);
+    the months where the two differ; ranks against the same placebo families."""
+    import gatenull2
+
+    c1, c2 = read_xls("RCLC1d.xls"), read_xls("RCLC2d.xls")
+    dose = norm_dose(weekly_to_monthly(read_xls("WCESTUS1w.xls")))
+    o1, o2 = month_ends(c1), month_ends(c2)
+    k1, k2 = month_ends_common(c1, c2)
+    d1, d2 = dict(c1), dict(c2)
+    own = {}
+    for d in sorted(d1):
+        own.setdefault(mi(d.year, d.month), [None, None])[0] = d
+    for d in sorted(d2):
+        own.setdefault(mi(d.year, d.month), [None, None])[1] = d
+    differ = [ym(m) for m, (x, y) in sorted(own.items()) if x != y and ROWS[0] - 12 <= m]
+    spec = Spec()
+    r = futures_returns(k1, k2)
+    rows = {m: v for m, v in build(r, spec).items() if m in dose}
+    bb, t, nn = fit(rows, dose, spec)
+    rs = neg_rank(t, [fit(rows, dose, spec, k)[1] for k in SHIFTS])
+    endgap = abs(dose[max(dose)] - dose[min(dose)]) / float(np.std(list(dose.values()), ddof=1))
+    fam = "iaaft" if endgap > 1 else "phase"
+    ru = neg_rank(
+        t, [fit(rows, x, spec)[1] for x in gatenull2.surrogate_doses(dose, fam, N_SURR, SEED)]
+    )
+    print(f"months whose own last quotes differ (from {ym(ROWS[0] - 12)}): {differ}")
+    ro = futures_returns(o1, o2)
+    changed = sum(1 for m in r if abs(r[m] - ro.get(m, math.nan)) > 1e-12)
+    print(f"returns changed: {changed}")
+    print(f"common-last-day gate: b {bb:+.3f}, t {t:+.3f}, rows {nn}, ranks {rs} / {ru} ({fam})")
+
+
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    review_checks() if sys.argv[1:] == ["review"] else main()

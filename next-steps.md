@@ -661,10 +661,11 @@ as are #302 annual-size-1, #303 zc-curve-1 (W70), #304 wide-43 (W71) and #305 pa
    no-step cells for power cost, card first; (l2) WIDER: the same size grid on the post-1950 JST
    world designs (W62/W65's one-year outcomes, ordinary earlier-dose calendars, 66-69 rows).
 17. DONE (wide-44, #310, do not redo): W72 `storage-premium` (wide-22 E2, score 5; theory of
-   storage, a new mechanism) fails: WTI futures excess return (EIA contract 2 into contract 1)
+   storage, counted under W22's `hedging-pressure` mechanism by the lead at review) fails: WTI futures excess return (EIA contract 2 into contract 1)
    over m+2..m+4 on US crude stocks ex SPR vs their same-month five-year norm, 333 months
    1996-2023, t -0.28 (predicted < 0), ranks 25/41 shifted and 13/41 phase (gating, acf1 0.96);
-   R72 (natural gas) not run; counts 128/29/69, bar 0.10/128 = 0.00078. `lending-standards`
+   R72 (natural gas) not run; counts 127/29/69 (gates: main's count + 1 at merge), bar
+   0.10/127 = 0.00079; review fixes: basis cell t -0.56, corr +0.46; common-last-day t -0.35. `lending-standards`
    (wide-32 V2) set aside on the card: fails F1 as scored, premium reading is W39/W38's.
    Open: (a) WIDER: GHR's cross-sectional inventory sort across storable commodities (needs
    keyless futures for metals/grains and shorts; parked on data); (b) DEEPER (methods): the

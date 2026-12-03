@@ -272,8 +272,8 @@ The table holds all **69 gates** of the family count (`parked-gates-1.md`, "Fami
 family after summary-6's correction: 101 mechanisms, 29 tested by a strategy, 28 gates;
 panic-words-1 adds W34, wide-21 adds W35, wide-22 adds W36 and its replication R36, wide-23
 adds W37, jst-gates-1 W38 and W39, wide-24 W40, wide-25 W41, wide-26 W43 and the first gate of
-wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), wide-44 W72; W42, W52 and W67 are unused: **128 mechanisms, 29 tested by a strategy, 69 gates,
-family bar p < 0.10 / 128 = 0.00078**; the "Count after" paragraphs below give each step):
+wide-8's W18, wide-27 W44, w41-neg-1 W41n, wide-28 W45 and its replication R45, wide-29 W46, wide-30 W47, wide-31 W48 and W49, patent-gate-1 W50, wide-32 W51, hh-credit-1 W53 (W51's mechanism) and its replication R53, corp-credit-1 W54, house-price-1 W55, house-value-1 W56 (W55's mechanism), wide-33 W57 and W58, wide-34 W59 (W38's mechanism), wide-35 W60 and W61, wide-36 W62, infl-memory-xc-1 W63 (W60's mechanism), wide-37 W64, wide-38 W65 (W62's mechanism), wide-39 W66 (W24's mechanism), wide-41 W68 (W51's mechanism), wide-42 W69, zc-curve-1 W70 (W24's mechanism), wide-43 W71 (W38's mechanism), wide-44 W72 (W22's mechanism); W42, W52 and W67 are unused: **127 mechanisms, 29 tested by a strategy, 69 gates,
+family bar p < 0.10 / 127 = 0.00079**; the "Count after" paragraphs below give each step):
 the 11 through survey-7 (ann-1, wide-6 x 2, wide-7 x 3, wide-8 x 2, wide-9 x 2, survey-7), W20-W26,
 weather-1 and weather-2, W27-W41, W41n, W43, W44, W45, W46, W47, W48, W49, W50, W51, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65, W66, W68, W69, W70, W71, W72, W18 and the replications R32, R36, R45 and R53 (summary-6 added the
 `seasonal-20y`, weather-2 and R32 rows from their write-ups, 2026-11-25). Four passed (W32, W36,
@@ -964,7 +964,7 @@ them, 4.6%), 3.4, 2.4, 3.9, 3.2, 4.2% for the others. So #284's size problem is 
 large for slow doses on the 21-market relative-return panel (W53, W56), present for W38's short
 war-time JST panel, small or absent otherwise. No verdict or count changes.
 
-## Count after W72 (wide-44, 2026-12-03; on `main` after W70 and W71, #303/#304)
+## Count after W72 (wide-44, 2026-12-03; on `main` after W70 and W71, #303/#304; counted under W22's mechanism)
 
 W72 `storage-premium` (wide-22's E2, score 5; the theory of storage: thin inventories mean a
 higher futures risk premium, Gorton, Hayashi and Rouwenhorst 2013) **fails**: WTI futures excess
@@ -973,10 +973,17 @@ stocks ex SPR (EIA weekly) minus their same-month five-year norm, controls own p
 realised variance, NW 3, 333 months 1996-03..2023-11: b -4.19% over three months per unit of D
 (-0.40% per SD of 0.096), t -0.28 (predicted b < 0), rank 25 of 41 earlier-dose calendars and 13
 of 41 phase surrogates (both gating, dose acf1 0.96; IAAFT 21 shown). Every shown cell is inside
-|t| 0.75 (with the basis control +0.07; halves -0.06 / +0.17). The shifted null leaned toward the
+|t| 0.75 (with the basis control -0.56 after the review fix of 2026-12-03, first published +0.07 from a one-month-early basis; halves -0.06 / +0.17). The shifted null leaned toward the
 predicted sign (median -0.71) and both era lines flagged the easy side (stocks higher and returns
-lower after 2009 and after 2014-07); the true t did not use it. R72 (natural gas) not run. A new
-mechanism (no gate before used physical inventories or a commodity futures premium) and one gate
-row: **128 mechanisms, 29 tested by a strategy, none passed; 69 gates, four kill-only passes
-(W32, W36, W45, W53), each killed by its replication; family bar p < 0.10 / 128 = 0.00078.**
-W42, W52 and W67 are unused. Record `wide-44.md`.
+lower after 2009 and after 2014-07); the true t did not use it. R72 (natural gas) not run. With
+month ends on the last day both contracts are quoted (the card's wording; the code took each
+series' own last quote, 8 months differ) b -5.07, t -0.35, ranks 25 and 13 (post-review check, not
+re-gated). **Counted under W22's mechanism** (`hedging-pressure`, wide-11: Keynes-Hicks normal
+backwardation, hedgers pay speculators; lead's decision at review, 2026-12-03, reversible by the
+owner): the card's channel is that premium with a new dose, physical stocks. The card and the
+first version of this paragraph called it a new mechanism and said no gate had used physical
+inventories or a commodity futures premium; that was wrong: W48 used goods inventories and W22
+tested a futures premium. One gate row: **127 mechanisms (unchanged), 29 tested by a strategy,
+none passed; 69 gates, four kill-only passes (W32, W36, W45, W53), each killed by its
+replication; family bar p < 0.10 / 127 = 0.00079.** W42, W52 and W67 are unused. If W73 (#311)
+or W74 (#309) land first, the gate count is main's plus one. Record `wide-44.md`.

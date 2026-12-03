@@ -27,7 +27,8 @@ offline tests `tests/test_wide44.py` pushed before the first run (0cdc69e, 02:55
   and AI agents (and BoE IADB disallows `/boeapps/iadb`). `river-freight` fails its own size
   check; `crackdown-shock`, `fraud-revelation`, `jackpot-substitution` lack keyless dated data.
 - **Picked `storage-premium`** (wide-22 E2, score 5 kept: cause 1, dose 2, post-sample 1,
-  power 0, unseen 1, not killed 1, F2 -1). New mechanism: the theory of storage (Kaldor, Working,
+  power 0, unseen 1, not killed 1, F2 -1). Argued on the card as a new mechanism (counted under
+  W22's at review, see "Verdict and count"): the theory of storage (Kaldor, Working,
   Brennan; Gorton, Hayashi and Rouwenhorst 2013: thin stocks, a higher futures risk premium).
   Nearest family members, each different on the card: `ts-carry` (carry is a price; W72's dose is
   a physical quantity), the `oil` rule and screens (price paths), W48 `inventory-build` (macro
@@ -80,9 +81,10 @@ month later than crude because it is monthly and published about two months on),
 **FAIL** (t > -2; both ranks far from 2). IAAFT surrogates (shown): rank 21 of 41.
 
 Shown cells (not gating): horizon 1 month t -0.18, 6 months -0.14, 12 months -0.07; no controls
--0.21; **with the basis at entry +0.07**; 1996-2009 -0.06, 2010-2023 +0.17; without 2014-06..2017-12
+-0.21; **with the basis at entry -0.56** (review fix, 2026-12-03: first published +0.07, from a
+basis read one month early, `lag(q, 1)` instead of `lag(q, -1)`); 1996-2009 -0.06, 2010-2023 +0.17; without 2014-06..2017-12
 -0.11; without 2019-10..2020-12 +0.02; dose minus its own 60-month mean +0.75 (wrong sign).
-Channel check: corr(D(m), basis at the end of m+1) **+0.57**: high stocks do go with contango, as
+Channel check: corr(D(m), basis at the end of m+1) **+0.46** (review fix; first published +0.57): high stocks do go with contango, as
 storage theory's first link says, but the stock level adds nothing to the future's return over
 the next three months here, with or without the curve.
 
@@ -98,14 +100,38 @@ R72 (natural gas) not run; no gas b or t was computed.
 W72 `storage-premium` is dead on 1996-2023 WTI: the theory-of-storage premium, measured by
 physical crude stocks against their seasonal five-year norm, does not show in the next three
 months of the front futures' excess return (t -0.28), at any horizon from 1 to 12 months, in
-either half, or outside the two glut episodes. A new mechanism and one gate row: **128
-mechanisms, 29 tested by a strategy, none passed; 69 gates, four kill-only passes (W32, W36, W45,
-W53), each killed by its replication; family bar p < 0.10 / 128 = 0.00078.** W42, W52, W67 unused.
+either half, or outside the two glut episodes.
+
+**Count (lead's decision at review, 2026-12-03; the owner may reverse it):** W72 is counted under
+**W22's mechanism** (`hedging-pressure`, wide-11: Keynes-Hicks normal backwardation, hedgers pay
+speculators a premium). The card's channel sentence ("hedgers' price risk that speculators must
+absorb is larger when stocks are thin") and its Keynes / Hicks citation are that mechanism with a
+new dose, physical stocks. The card (frozen) and the first version of this record called it a new
+mechanism and said no earlier gate used physical inventories or a commodity futures premium; that
+sentence was wrong: W48 used goods inventories and W22 tested a futures premium. An argument for a
+separate mechanism (Gorton, Hayashi and Rouwenhorst 2013 find inventories, not hedgers'
+positions, carry the premium: storage vs positions) was considered at review but was not written
+down on the card, so it does not count. One gate row: **127 mechanisms (unchanged), 29 tested by a
+strategy, none passed; 69 gates (on `main` after W71; main's count + 1 if W73 #311 or W74 #309
+land first), four kill-only passes (W32, W36, W45, W53), each killed by its replication; family
+bar p < 0.10 / 127 = 0.00079.** W42, W52, W67 unused.
 
 Limits, said plainly: one commodity and power 0 (the card's score); GHR's strongest evidence is
 cross-sectional across 31 commodities, which this gate does not test; the EIA futures series end
 in April 2024; the weekly stocks are the latest vintage (EIA revises weekly estimates little, but
 the first prints are not used).
+
+Review disclosures (2026-12-03):
+- **Month ends.** The code takes each series' own last quote of the month; the card says the last
+  day on which both contracts are quoted. They differ in 8 months (1996-03, 1997-07, 1997-11,
+  2000-02, 2000-06, 2002-09, 2006-06, 2011-05; 14 monthly returns change). With the card's rule
+  (`wide44.py review`, a post-review check; the gate is not re-run or re-scored): b -5.069,
+  t -0.345, 333 rows, ranks 25 and 13 of 41: the same verdict.
+- **Partial month.** The 6- and 12-month cells reach outcome month 2024-04, which ends at the last
+  EIA quote (2024-04-05); the gate's 3-month outcomes end 2024-03.
+- **Dry-run output** was not committed before the real run (it was saved to a scratch file and
+  its lines are reprinted at the head of the result); the surrogate role (gating at acf1 >= 0.8)
+  and family (end-gap rule) are mechanical in the code, so no choice was made after seeing them.
 
 **Do not redo:** crude inventories vs their five-year norm as a WTI futures premium dose at 1-12
 months (levels, own-60-month-demeaned, with or without the basis).
@@ -115,7 +141,7 @@ months (levels, own-60-month-demeaned, with or without the basis).
 - WIDER: the cross-sectional form GHR actually report (sort storable commodities by normalised
   inventories, long thin / short ample), on keyless inventory series for several commodities;
   needs futures returns for metals and grains that no keyless source here holds, and shorts
-  (B7): parked unless such data appear. Counted under W72.
+  (B7): parked unless such data appear. Counted under W22's mechanism (as W72).
 - DEEPER (methods): W72's earlier-dose null leaned toward the predicted sign (median -0.71) on a
   dose with acf1 0.96 and two flagged era cuts, the configuration gate-null-4/6 describe for
   single-series gates; how often the current rule passes the favoured sign on such a dose (its own
@@ -131,4 +157,5 @@ agent, 2 s apart, cache `wide-44/eia/2026-12-03/` (2.0 MB): RCLC1d.xls (sha256 a
 RCLC2d.xls (749032e4...), RNGC1d.xls (69b144f8...), RNGC2d.xls (4429b579...), WCESTUS1w.xls
 (34c18c92...), N5020US2m.xls (a7e812b2...), MCESTUS1m.xls (0021437d..., not used). Code
 `research/lib/wide44.py`, tests `tests/test_wide44.py`, result `results/storage-premium.md`,
-tries rows 2026-12-03 02:52 (note) and 02:56 (screen).
+tries rows 2026-12-03 02:52 (note) and 02:56 (screen), plus two review note rows at 03:12 (basis
+correction and month-end check; count under W22's mechanism).
