@@ -59,7 +59,7 @@ def test_detrend_uses_only_past_window() -> None:
 def test_shifted_doses_are_clean_for_every_shift() -> None:
     for k in w.SHIFTS:
         for m in (w.ROWS[0], w.ROWS[1]):
-            assert w.own_outcome_end(m, k) < m + 2  # placebo outcome ends before the gate's
+            assert w.own_outcome_end(m, k) <= m - 12  # placebo outcome ends before the gate's
             lo, hi = w.payroll_span(m, k)
             assert hi <= m - 25 and lo == m - k - 72
 

@@ -15,7 +15,8 @@ git), no change to the gym, the daily runner or the live strategies. Train only:
 - Output [`results/employment-turnover.md`](results/employment-turnover.md) (dry run:
   [`results/employment-turnover-dry.md`](results/employment-turnover-dry.md)).
 - One process note: the first real invocation stopped with a KeyError in shown cell 7 (the
-  extra control was passed to `wide28.build`) **before printing anything**; the cell was fixed
+  extra control was passed to `wide28.build`) **before printing any gate statistic** (only the
+  dry-run header lines had printed); the cell was fixed
   (6d67837) and the run repeated. No gate code changed; nothing was seen between the two.
 
 ## Mechanism and pick
@@ -60,7 +61,7 @@ employment falls, as Abraham and Katz (1986) argued. rho_k -0.21 .. +0.09. Regim
 41 shifted calendars and 7 of 41 phase surrogates (gating); IAAFT (shown) 7 of 41. FAIL on the t
 condition and both ranks.** (Kill-only in any case: smallest rank p 1/41 = 0.024 against the bar.)
 
-Nulls: shifted SD 1.54, median -0.29, 30% past |2| (a wave in k: t_k +2.3 to +2.5 at k 43-51 and
+Nulls: shifted SD 1.54, median -0.29, 30% past |2| (a wave in k: t_k +2.2 to +2.5 at k 43-51 and
 -2.2 to -2.7 at k 65-77, with rho_k only -0.04 .. -0.13: the 12-month overlapping outcome on a slow
 dose, as in W46/W76); phase SD 1.25, 10% past |2|; IAAFT SD 0.98, 3%.
 
@@ -85,8 +86,8 @@ employment growth, and what it carries about future returns is the countercyclic
 (returns are high after employment falls), not a separate reallocation premium: the Abraham-Katz
 objection to Lilien holds here too. The effect also sits in 1954-1988 (t +2.37) and is absent
 after (t +0.09). The level dose (cell 8, t +2.18) and the 6-month horizon (cell 2, +2.12) are
-alternatives looked at after the fact (forking paths) and are not a pass; cell 7 removes them in
-the same way. Nothing here is a lead.
+alternatives looked at after the fact (forking paths) and are not a pass; cell 7 was run on the gate specification only; whether the cycle control also
+removes cells 2 and 8 was not checked. Nothing here is a lead.
 
 **Mechanism count (recommendation for the reviewer).** The card counted a new mechanism, with
 the option to reassign it to W38's if cell 7 showed the dose to be the cycle. It does, so this
@@ -102,8 +103,9 @@ pass).
 
 ## Caveats
 
-- Current-vintage CES data, not as-known (benchmark revisions move levels a little and shares
-  less; the dose is a 12-month share change, so a benchmark wedge enters at most one window).
+- Current-vintage CES data, not as-known: benchmark revisions move a few months of shares
+  slightly; seasonal factors in the current vintage are estimated with later data (two-sided);
+  the 12-month share change mostly cancels them.
 - Thirteen supersectors: a coarse "species list". Finer industries (CES three-digit, 1990 on)
   would raise measured turnover and might separate reallocation from the cycle better; not tried.
 - The gating surrogate family is phase, not IAAFT, by the card's |end - start| / SD rule (0.24
@@ -126,4 +128,5 @@ by its replication; family bar p < 0.10 / 127 = 0.00079.
   employment growth above 0.5 in the dry run) should card the cycle control in the gate cell, not
   as a shown cell; W77's no-control and with-control slopes have opposite signs.
 - Parked from the pick: C2 `goodwin-cycle` (Lotka-Volterra phase of labour share and employment;
-  needs the quarterly labour share, FRED graph CSV was bot-blocked from this machine today).
+  needs the quarterly labour share; FRED graph CSV bot-blocked today; the card's C2 row words this
+  as "bot-blocked from this machine today": the card is frozen, read it as "bot-blocked today").
