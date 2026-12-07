@@ -158,7 +158,16 @@ and run this repo; open pull requests are listed under "Still open".
   than 20 years, the rule-C vs rule-X gap is expected to favour the fast book by about
   0.015-0.03 per market even without edge, mostly from rule X's short-history handicap and
   partly from rule C's in-sample k; a rule-C pass within that distance of the line is no
-  evidence, and a rule-X fail within it is only weak evidence against the fast book. **Why the fast cap costs** (#269): after a fast-volatility spike the
+  evidence, and a rule-X fail within it is only weak evidence against the fast book. Trend is
+  not it either (trend-dgp-1, #386, post hoc, methods): fitted monthly trends on the same GJR
+  (an AR(1) or a two-state switching drift) give an expected pooled gap of +0.021 / +0.024, and
+  block bootstraps of the real returns +0.022 / +0.016, against the real +0.048; none reaches
+  the card's 0.026 line for "a material part beyond history length" (the switching drift's wider
+  spread puts the real gap at its 90th percentile, "reproduces" by the card, but its centre
+  stays low). History length, volatility dependence, trends and the returns' own
+  within-year dependence all fall short, so **the lead closed the rule-C vs rule-X explanation
+  line** (rule X stays the headline rule, the reworded reading note stands; one low-priority
+  "order beyond a year" check stays queued). **Why the fast cap costs** (#269): after a fast-volatility spike the
   sleeve's next one to six months are not worse than after other days (non-US 23, calm days, 3
   months +0.53%, SE 0.60), and in weak trends they are better; the risk after a spike really is
   higher (realised vol 1.7-1.8 times sigma52, post hoc), so a cut gives up return at the normal
@@ -209,8 +218,8 @@ and run this repo; open pull requests are listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,611 tries logged
-  (23 new since summary-25's 5,588; the register reads every pushed branch, open ones
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,642 tries logged
+  (31 new since summary-26's 5,611; the register reads every pushed branch, open ones
   included), worth between 11 and 539 independent shots depending on how they are counted; the
   bar uses the cautious 539. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
@@ -234,7 +243,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 134 mechanisms counted, 29 tested by a strategy, none passed; 94 gates, five
+- **Borrowed ideas: 136 mechanisms counted, 29 tested by a strategy, none passed; 98 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -306,7 +315,14 @@ and run this repo; open pull requests are listed under "Still open".
   cluster bound, #362) as the headline. Both numbers carry failed pre-stated checks (both lean
   the reading low), and the calibrated one is post hoc with no bootstrap. Nothing about any
   single mechanism (several of the 8 could each still carry 1%), about effects that differ
-  across gates, or about effects near 0.5%. tally-3 (#380, post hoc, descriptive) extended the
+  across gates, or about effects near 0.5%. tally-joint-1 (#385, post hoc, descriptive) drew
+  every gate on its own span with phases from one joint draw: no variant passes both checks (it
+  keeps the marginals but loses part of the dependence), and uncalibrated it gives 0.84% (MC
+  0.81-0.88%). **Lead's call: the headline for the eight is about 0.84-0.91% at 95%** (that
+  0.84% and tally-2's calibrated 0.91%), confirming "about 0.8-0.9%"; W38 / W39 drawn jointly
+  show no dependence (0.84% either way), so **S1, 1.00% (W57 bounded against the five), replaces
+  tally-2's S2 (1.10-1.13%, the "1.1-1.3%" above) as the "nothing assumed" reading**; for sets
+  that mix event and continuous doses the IR yardstick below stays the headline. tally-3 (#380, post hoc, descriptive) extended the
   tally. **Bond panels** (W63, W66, W70, W76, R76, W78, one joint draw): the six fails rule out
   a common partial R^2 of **about 1.7% (1.5-1.8%) or more at 95%** (lead's headline; joint
   1.66%, simulation band 1.51-1.77%, zero-fill sensitivity 1.59%, r90 1.34%); each bond gate is
@@ -361,7 +377,14 @@ and run this repo; open pull requests are listed under "Still open".
   its controls block-permuted within the regimes cut at 2009-01) holds size where those
   families and the status quo fail (D46 step 3.5 / 4.8% against 16.6%; largest 7.8% against a
   7.5% line, one borderline cell), with 8-15 points more power on the weekly designs and 4-8
-  less on the slow monthly one; not adopted (lead's call), a confirmatory run is queued.
+  less on the slow monthly one; not adopted (lead's call). Its confirmatory run (#378, fresh seed,
+  one fixed cut at 2009-01 for every gate, W88's design added, 3,000 nulls a cell) settles it:
+  TN alone sits at the line on the dip cells (D46f 7.7%, D46 7.4%, SE 0.5) and in the full rule
+  holds size but gains nothing on the weekly designs and costs 6.4 points of power on D46, so
+  **TN is not adopted in any form, nor the kill-only K** (lead's call, per the card). Post hoc,
+  the gate as it stands (shifted plus surrogate legs) is **oversized on D46's 2009 step (10.2%)
+  and dip (9.4%)** against the 7.5% line; regime-null-4 (#388, open) sizes K and a gating
+  regime flag for doses with a 2009 step.
   Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -392,7 +415,9 @@ and run this repo; open pull requests are listed under "Still open".
   `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), W88 `dealer-cushion`
   (#364, W9's mechanism), W89 `foreign-tide` (#367, W23's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
   `duration-sink` (#365, new), W93 `fear-quake` (#370, new), W95 `vault-flow` (#381, W23's
-  mechanism) and W96 `wage-cover` (#381, new), each counting by
+  mechanism) and W96 `wage-cover` (#381, new), W97 `shelter-share` (#387, new), W98
+  `starts-gap` (#387, W36's mechanism), W101 `invest-rate` (#390, W48's mechanism) and W102
+  `public-capital` (#390, new), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
@@ -401,9 +426,9 @@ and run this repo; open pull requests are listed under "Still open".
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 134 = 0.00075 (counted again by summary-26 in `gate-null.md` on main: its
-  verdict table's 79 rows through W79 and R64, plus W80-W91, W93, W95 and W96 in the count
-  sections, the last "Count after W95 and W96"). wide-57 (#370) closed one direction: methods from other sciences
+  test: p < 0.10 / 136 = 0.00074 (counted again by summary-27 in `gate-null.md` on main: its
+  verdict table's 79 rows through W79 and R64, plus W80-W91, W93, W95-W98, W101 and W102 in the
+  count sections, the last "Count after W101 and W102"). wide-57 (#370) closed one direction: methods from other sciences
   applied to the book's own prices (each is a transform of the asset's own price, and each
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
@@ -506,7 +531,10 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
   distribution nearest the median session, so a mid-month extra (TLT's December one) no longer
   hides a missing regular row or widens the window. On `paper-trail` (bars to 2026-12-04)
   unchanged: TLT 2026-12 MISSING (exit 1). **Not wired into the runner: an owner decision**
-  ("Open decisions for the owner", item (e)). Review follow-up before wiring: a ticker that turns
+  ("Open decisions for the owner", item (e); note by summary-27: under the owner's rule of
+  2026-12-07 technical items like this one are the agents' call, and #400 owner-list-1, open
+  at the time of writing, replaces that list with `next-steps.md`'s "Needs the owner's hands"
+  and re-labels the wiring as decided by the agents). Review follow-up before wiring: a ticker that turns
   "not checked" still exits 0 (eng-divcheck-3, #384, open, proposes its own exit code).
 - `BAR.md` regenerated by this update (register, estimate, register) on main after #382:
   5,611 tries (23 new since summary-25's 5,588, open branches included), N 1,189, N_eff 539,
