@@ -1265,6 +1265,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
 
+- DONE halving-score-1 (PR #397; `research/halving-score-1.md`, card `cards/halving-score-1.md`):
+  the one forward score of the halving rule's fourth BTC window, 2025-10-19..2026-10-18 (not
+  scored before). Frozen `halving-alone` on BTC, gym fees, cash 0; window score close to close.
+  Coin Metrics (the card's data) and cached Coinbase 1-minute closes agree within 0.1 point:
+  rule +2.9%, `tsmom12` -21.4%, `bh` -23.5%; F1 and F2 pass: **not contradicted** (kill-only).
+  BTC peaked 535 days after the halving; the twin gap is the four weeks before `tsmom12`'s
+  exit. Idea `halving`'s one held-out look is spent (6 `heldout` rows); a stated protocol
+  deviation (held-out look for a failed-train idea). Counts: no change proposed (`halving` is
+  not in the borrowed-ideas family). Follow-ups: ETH on the same window (shown only, DEEPER);
+  next unseen window about 2029-10.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale

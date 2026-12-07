@@ -1,6 +1,6 @@
 # halving-score-1: the one forward score of BTC's 2025-10-19..2026-10-18 halving window
 
-Written 2026-12-07 ~21:20 UTC, lane `halving-score-1`, before any price of the window was read
+Written 2026-12-07 (pushed 21:00 UTC, commit 37ee4a40; the header first said "~21:20", a wrong guess corrected after the run), lane `halving-score-1`, before any price of the window was read
 or printed by this lane. Research only: fake money, cached keyless data, no change to the gym,
 the daily runner or the live strategies.
 
