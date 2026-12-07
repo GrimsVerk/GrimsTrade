@@ -1267,6 +1267,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   #387, #388. `gate-null.md`'s "Count after W95 and W96" read "94 gates plus W95 and W96)"
   (a dropped "(main's 92"); fixed at review (text only, totals unchanged).
 
+- DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
+  construction, nine candidates screened on data and look-ahead before any number; two gated,
+  both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
+  risk, annual FRED, today's vintage): t -1.42 with the predicted sign, but rank 41/41 shifted (all
+  40 earlier calendars more negative) and 4/41 phase; detrended, quarterly and 2002-2025 cells
+  have the other sign. W98 `starts-gap` (housing starts as known, Philadelphia Fed RTDSM
+  vintages, against their own ten years): t -0.17, ranks 36/41 and 15/41. Downloads 1.8 MB.
+  Card's counting proposal: W97 new, W98 under W36's mechanism.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W97 counted
+    new (housing-composition risk, Piazzesi-Schneider-Tuzel); W98 counted under W36's mechanism
+    (output-gap channel). On main after #381-#383 (134 mechanisms, 94 gates): 135 mechanisms, 29
+    tested by a strategy, 96 gates, five kill-only passes, bar 0.10 / 135 = 0.00074. The
+    durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
+    on it.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
