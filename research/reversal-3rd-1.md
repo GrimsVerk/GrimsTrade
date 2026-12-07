@@ -5,8 +5,8 @@ Lane `reversal-3rd-1` (WIDER, replication), 2026-12-07 UTC, desktop run. Branch 
 keyless data, no change to the gym, the daily runner or the live strategies.
 
 Card [`cards/reversal-3rd-1.md`](cards/reversal-3rd-1.md) pushed before any number (c3b6039,
-10:09 UTC); code `research/lib/reversal3rd1.py`, 9 offline tests `tests/test_reversal3rd1.py`, the
-dry run's counts and synthetic power added to the card before the real run (4234e18, 10:13).
+10:11 UTC); code `research/lib/reversal3rd1.py`, 9 offline tests `tests/test_reversal3rd1.py`, the
+dry run's counts and synthetic power added to the card before the real run (4234e18, 10:14; dry run about 10:13).
 One real run at 10:14, no code change after it. Output:
 [`results/reversal-3rd-1.md`](results/reversal-3rd-1.md).
 
