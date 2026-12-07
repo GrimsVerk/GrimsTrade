@@ -1,6 +1,6 @@
 # rulec-speed-1: how much does rule C (in-sample k) flatter a fast own-vol book on short histories? Synthetic series
 
-Lane `rulec-speed-1` (DEEPER, methods; fastcap-twin-1 follow-up), card written 2026-12-07 ~15:05
+Lane `rulec-speed-1` (DEEPER, methods; fastcap-twin-1 follow-up), card written 2026-12-07 ~14:55
 UTC **before any number of this lane was computed** (no synthetic series simulated, no book
 built, no Sharpe printed; the commit time is the record). Seen before writing: the records of
 kfair-1 (#267), fastcap-nonstock-1 (#347), fastcap-twin-1 (#358, branch `fastcap-twin-1`, in
