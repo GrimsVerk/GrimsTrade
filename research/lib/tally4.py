@@ -193,7 +193,7 @@ def fr(r: float) -> str:
 
 
 def fi(x: float) -> str:
-    return "> 3" if math.isinf(x) else f"{x:.3f}"
+    return "not reached" if math.isinf(x) else f"{x:.3f}"
 
 
 def r_levels(f: np.ndarray, ir: Sequence[float] = IR) -> dict[str, float]:
@@ -259,7 +259,9 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     per: dict[str, Any] = {}
     L += ["## The map: each gate's r on the IR yardstick", "",
           "delta = mean planted shift of the DK t (paired, t(0) - t(r)); Y = distinct DK periods "
-          "/ periods per year; kappa = slope of delta on sqrt(r / (1 - r)); IR = delta / sqrt(Y).",
+          "/ periods per year; kappa = slope of delta on sqrt(r / (1 - r)); IR = delta / sqrt(Y). "
+          "Above 'grid top passed from IR' a gate's pass rate is held at its r 4% value, so a "
+          "single-gate IR50 / IR95 'not reached' means not reached within the simulated grid.",
           "", "| Gate | set | draws | rows | Y (span) | mean t at r 0 | delta at r 1% | kappa "
           "(max gap) | " + " | ".join(f"IR at r {100 * r:g}%" for r in SHOW_R) + " | "
           + " | ".join(f"r at IR {x:g}" for x in SHOW_IR) + " | grid top passed from IR | "
