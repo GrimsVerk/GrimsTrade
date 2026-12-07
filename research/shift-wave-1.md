@@ -1,6 +1,6 @@
 # shift-wave-1: the wave in k is what a slow dose looks like on a 12-month outcome, and the own-norm step makes it only partly; the shifted rank alone is 2.0-3.6 times its nominal size on own-normed slow doses (W80's spectrum: 10.6-11.4%), smaller than for the same series as a level; "both" keeps its size (1.5-3.8%)
 
-Methods lane `shift-wave-1`, 2026-12-07 (UTC, about 06:55-07:45; DEEPER, simulation, descriptive;
+Methods lane `shift-wave-1`, 2026-12-07 (UTC, about 06:55-07:40; DEEPER, simulation, descriptive;
 cloud container). Branch `shift-wave-1` (from `main` 3bbcc80). From wide-49's follow-up "DEEPER
 (method): the wave in k of the shifted family". Research only: no strategy, no gate, **no verdict
 or count change, nothing adopted**. No download: the cloud cache as wide-49 left it (French
@@ -59,8 +59,8 @@ the 60-month window.
   harmonics, periods 80 and 40 months of k) and the primary **WA = A x sqrt(LF)**, the size of
   the slow movement in t units. Nested IAAFT rank (40 surrogates of the draw's own dose) on the
   first 1,000 draws of every N arm and of SD.
-- **Draws**: 4,000 per cell-arm (MC SE 0.3 points at 4.9%, 0.4 at 7.3%, 0.6-0.7 at 15-25%); nested
-  IAAFT 1,000 (0.6-0.8). Seeds `default_rng([8007, design, generator])`.
+- **Draws**: 4,000 per cell-arm (MC SE 0.3 points at 4.9%, 0.4 at 7.3%, 0.6-0.7 at 15-25%);
+  nested IAAFT 1,000 (0.6-0.8). Seeds `default_rng([8007, design, generator])`.
 - **Code check before any draw**: on the real doses the batched fitter equals `wide28.fit` at
   the true calendar and all 40 shifts to 5e-13 (D80, D80h1, D51); W80's gate t -1.20 and its 40
   published shifted t and W51's t -0.416 reproduce; `own_norm` rebuilds W80's dose from ln V.
@@ -89,8 +89,8 @@ The other designs (rank <= 2 of 41, N / L; then the N arms' gate-level rates):
 | D51 (406 rows, 12-month) | - | 13.3 / 15.1 | 17.7 / 21.9 | 17.8 / 22.6 | 7.5-7.7 | **5.9-6.4** | 3.3-3.8 |
 
 The mirror side (rank from the bottom) agrees within MC noise (largest gap 2.4 points, D51 AR
-0.96 level arm, 2.7 SE of the difference, one of 27; for the Gaussian generators the two sides
-are equal in expectation by symmetry). Other shift sets, N arms on D80 and D51: near half
+0.96 level arm, 2.7 SE of the difference, the largest of 27 cell-arms; for the Gaussian
+generators the two sides are equal in expectation by symmetry). Other shift sets, N arms on D80 and D51: near half
 (k 25..63, rank 1 of 21, nominal 4.8) 12.3-28.2%; far half (k 65..103) 9.2-27.8%; FAR40
 (k 125..203, rank <= 2 of 41) 7.3-23.0%. On these two designs none is closer to nominal than
 the standard family in a persistent cell (a tie at phi 0.90: 9.8% both); on the 1-month
@@ -118,13 +118,13 @@ median +0.74, max +3.30):
    for a random walk; larger in 84-96% of paired draws), because the level dose's 40 shifted
    copies are near-copies of one another (mean correlation among the shifted t +0.77 to +0.89):
    an offset, not a wave. But the step is not needed for a wave. Level doses with a memory of
-   one to three years wave as much (median WA 0.88 at phi 0.90, 0.75 at 0.96, against the N
-   arms' 0.75-0.94), and a **white-noise** dose already gives 0.69-0.74 on the 12-month outcome
-   (R1 0.79, LF 0.6) against 0.30 on the 1-month outcome (R1 -0.04, LF 0.09). The wave belongs
-   to "a dose whose memory is shorter than the span of the shifts, on an overlapping outcome";
-   the own-norm step is one way to get such a dose from a trending series. The overlap adds
-   smoothness (R1 0.94 against 0.82-0.85 on the 1-month outcome) and about a fifth to WA for
-   persistent doses.
+   about one to two years (phi 0.90, 0.96) wave as much (median WA 0.88 and 0.75, against the
+   N arms' 0.75-0.94), and a **white-noise** dose already gives 0.69-0.74 on the 12-month
+   outcome (R1 0.79, LF 0.6) against 0.30 on the 1-month outcome (R1 -0.04, LF 0.09). The wave
+   belongs to a dose whose memory is shorter than the span of the shifts; the own-norm step is
+   one way to get such a dose from a trending series. The overlap adds smoothness (R1 0.94
+   against 0.82-0.85 on the 1-month outcome) and about a fifth to WA for persistent doses, and
+   for a memoryless dose it makes the whole wave.
 2. **Is W80's wave ordinary? In size yes; by the card's rule not on all four statistics.** Its
    WA (1.31) is at the 85th / 82nd percentile of the IV-N arm / the SD cell, A at the 82nd /
    78th, R1 at the 36th / 37th: inside the central 90%. **LF (0.98) is at the 96.5th / 96.7th**,
@@ -162,9 +162,9 @@ median +0.74, max +3.30):
    and 1.8-2.7% on the 1-month outcome, but **5.9-6.4% on W51's 406 rows** (mirror side
    6.3-7.7%; above 4.9% by more than 2 MC SE; the NW t alone passes 7.5-7.7% there, abs t >= 2
    in 15-17%, and the shifted rank removes little).
-   With the nested IAAFT rank as well ("both", which the rule already requires for these
-   doses, acf 0.94-0.97): **1.5-3.5% on D80, 3.3-3.8% on D51** (MC SE 0.4-0.6), mirror side
-   1.7-4.4%. The IAAFT rank alone is at 4.1-5.5% (mirror 3.8-6.2%), nominal within noise.
+   With the nested IAAFT rank as well ("both", which the rule already requires for every N
+   arm but white noise: acf 0.89-0.97): **1.5-3.5% on D80, 3.3-3.8% on D51** (MC SE 0.4-0.6),
+   mirror side 1.7-4.4%. The IAAFT rank alone is at 4.1-5.5% (mirror 3.8-6.2%), nominal within noise.
    Beside (post hoc): the NW 12 t itself is wide on W80's design for a dose with W80's
    spectrum, SD 1.19 and abs t >= 2 in 8.7-9.1% of null draws. W80's own 40 IAAFT surrogates
    (rebuilt exactly: SD 0.94, one of 40 past abs 2, rank 39 of 41) were a narrow sample of that
@@ -180,8 +180,8 @@ median +0.74, max +3.30):
    4.9% step.
 
 **Verdict (2026-12-07).** The own-norm detrending produces the wave **partly**: it turns the
-offset family of a trending series into a wave family, but any dose with a memory of a few
-years shows the same wave on a 12-month overlapping outcome, a white-noise dose a smaller one.
+offset family of a trending series into a wave family, but any dose with a memory of a year
+or two shows the same wave on a 12-month overlapping outcome, a white-noise dose a smaller one.
 The shifted rank **is mis-sized** on such doses, by a factor of 2.0-3.6 (10.6-11.4% against 4.9%
 for W80's own spectrum), and would be worse without the step. A visible wave is not the
 warning sign: tight families are. The rule as it stands ("both" for acf >= 0.8) passes 1.5-3.8%
