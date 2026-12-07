@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6; updated 2026-12-03)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-07)
 
 The live rule is `tsmom12`: hold an asset only while its price is above where it was a year ago,
 otherwise cash. "Sharpe" below means return per unit of risk (higher is better). Agents now merge
@@ -179,9 +179,8 @@ and run this repo; open pull requests are listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,368 tries logged
-  (54 new since summary-16's 5,314, 53 of them distinct; one duplicate, see the late-evening BAR
-  note; the register reads every pushed branch, open ones
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,450 tries logged
+  (12 new since summary-20's 5,438; the register reads every pushed branch, open ones
   included), worth between 11 and 534 independent shots depending on how they are counted; the
   bar uses the cautious 534. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
@@ -205,7 +204,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 127 mechanisms counted, 29 tested by a strategy, none passed; 78 gates, five
+- **Borrowed ideas: 128 mechanisms counted, 29 tested by a strategy, none passed; 79 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -298,16 +297,65 @@ and run this repo; open pull requests are listed under "Still open".
   mechanism; failed on #284's S-null condition alone), and R76 on the par-priced countries
   (#319, run after W76's fail; not confirmed), W77 `employment-turnover` (#324, W38's
   mechanism by the lead's call), W78 `tp-realtime-return` (#329, `ts-carry`'s mechanism) and W79
-  `term-spread-unseen` (#332, `ts-carry`'s mechanism; failed on its US leg); all
+  `term-spread-unseen` (#332, `ts-carry`'s mechanism; failed on its US leg); 2026-12-07 (cloud
+  lead) added W80 `output-variability` (#338, a new mechanism by its card; the lead's call,
+  reversible by the owner; 127 if counted under W38's or W44's); all
   but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 127 = 0.00079 (these counts checked against `gate-null.md` on main, after
-  W79). New candidates must pass two filters first: not announced, not driven by price (#109).
+  test: p < 0.10 / 128 = 0.00078 (these counts checked against `gate-null.md` on main, after
+  W80). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-07 (cloud lead, #337-#341)
+
+A lead in a cloud container ran while the desktop was off: lanes re-fetched their inputs into a
+cloud cache on 2026-12-07 (not the desktop's pinned snapshots; each record reproduces one
+earlier number first). Four merged PRs: one engineering lane, one gate (W80, counted as a new
+mechanism by its card; the lead's call, reversible by the owner), one methods lane (descriptive,
+no verdict or count change, nothing adopted) and the cloud lead's handoff note (#340). Counts
+after W80, checked against `gate-null.md` on main: **128 mechanisms, 29 tested by a strategy,
+none passed; 79 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; bar 0.10 / 128 = 0.00078** (127 and 0.00079 if W80 is counted under W38's or W44's
+mechanism). W42, W52 and W67 are unused.
+
+- eng-rows-1 (#337, engineering; Lane queue 5(h)): **`tests/test_tries_rows.py` fails on a
+  `research/tries.md` row that does not have eleven cells.** No escape is supported (both
+  parsers split a backslash-bar too), so the rule in the `tries.md` header and
+  `research/README.md` is "no vertical bar inside a cell: `abs(t)` or words". Sixteen old rows
+  are misshapen, not one (a wide-36 screen, panel-tdrop-1 and panel-dk-size-1 notes; none with a
+  Sharpe, so N and the bar are unaffected); they stay as logged, listed by id in the test. Found
+  beside it, open: the daily count of visible research tries reads fourteen panel-tdrop-1 rows
+  as one key (13 low on `tries.md` alone, 0.25-0.5%, the lenient direction); whether to fix it
+  is the lead's or owner's call. No parser changed, no row edited.
+- wide-49 (#338): **W80 `output-variability` fails on the sign** (cardiology's loss of
+  heart-rate variability, read as the macro-volatility premium: the as-known SD of twelve monthly
+  changes of US industrial production, ALFRED vintages 1927 on, minus its own past 60-month
+  mean, predicted b > 0, with the cycle as a control in the gate cell; French Mkt-RF m+2..m+13,
+  NW 12, 1,011 rows 1940-2024). t -1.20, ranks 41 of 41 shifted calendars and 39 of 41 IAAFT
+  surrogates (acf1 0.959). Without the cycle control t -0.44; 1940-1982 -2.63, 1983-2024 +0.96
+  (noted only); the crash claim itself shows nothing (t -0.64). W51's gate reproduced from the
+  re-fetched files first (t -0.416 against -0.42). Twelve of the lane's thirteen scored
+  mechanisms were a tested one in other words or failed a filter. Do not redo W80 with other
+  windows or horizons.
+- shift-wave-1 (#339, methods, simulation): **card's verdict: the 60-month own-norm step makes
+  the wave in k of the shifted family only partly, and the shifted rank alone is mis-sized on
+  persistent doses; "both" keeps its size.** Null doses on W80's real rows (and the same rows
+  with a 1-month outcome, and W51's 406 rows), with and without the step, 27 cell-arms x 4,000
+  draws: level doses with a memory of a year or two wave as much, and a white-noise dose already
+  waves on the 12-month outcome. Rank <= 2 of 41 passes 9.8-17.4% of null draws on W80's design
+  (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum) and 6.7-7.5% even for white noise;
+  "both" (with the IAAFT rank) 1.5-3.8% everywhere. No shift set tried is sized. W80's own wave
+  is ordinary in size (82nd-85th percentile). No rule, verdict or count change; proposed only: a
+  wave in k is the expected look of a slow dose on an overlapping outcome, and the shifted rank
+  is never rank / 41 there.
+- `BAR.md` regenerated by this update in the order `research/register/README.md` states, on main
+  faec799: 5,450 tries (12 new since summary-20's 5,438, wide-50's rows included: the
+  register reads every pushed branch), N 1,178, N_eff 534, z 4.72 (unchanged; rows through
+  2026-12-07 08:16 UTC). `moments.jsonl` and `trials.json` did not change.
 
 ## Verdicts of 2026-12-03 (late morning, #330-#336)
 
@@ -1225,12 +1273,14 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
-  3.5-19 h late): the 2026-12-01 slot started 2026-12-02 17:41 UTC and passed, as did every
+  3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-03 08:55 UTC): this summary (summary-20), no other lane;
-  #307-#334 and #336 are merged. Run lead 3 ended at
-  the weekly reset 2026-12-03 09:00 UTC (handoff in `next-steps.md`). main's
-  red CI was fixed by #247, #252 and #257.
+- Open at the time of writing (2026-12-07 09:30 UTC): this summary (summary-21) and #341
+  wide-50 (W81 `capacity-drop`, failing on the sign; to be folded here once merged); #337-#340
+  are merged. The desktop lead runs the lanes since the cloud lead's handoff (2026-12-07 08:30
+  UTC, `next-steps.md`). CI's `check` job on main hit its 15-minute limit once on 2026-12-07
+  (the re-run passed): lane eng-ci-3 raises it to 30 minutes (open); until then a timed-out
+  job is re-run once.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
@@ -1273,7 +1323,8 @@ None of the rows is a proven edge.
   `era-fix-1.md`, `w38-anatomy-2.md`, `affine-tp-1.md`, `size-post1950-1.md`, `wide-44.md` to
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
   `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`, `tp-rt-gate-1.md`, `tp-country-1.md`, `era-screen-1.md`,
-  `spread-unseen-1.md`, `sapower-1.md`, `si-swap-2.md`, `era-oos-1.md`; every gate in
+  `spread-unseen-1.md`, `sapower-1.md`, `si-swap-2.md`, `era-oos-1.md`; 2026-12-07 (cloud):
+  `wide-49.md`, `shift-wave-1.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,

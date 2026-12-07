@@ -589,6 +589,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (shift-wave-1): a dependence-corrected shifted p-value (effective number of placebos from the family's own smoothness), sized on this lane's stored design first; low priority while "both" holds.
   - WIDER (shift-wave-1; needs the desktop cache): the same paired study on a panel DK design with an own-normed dose (W39, W55, W56).
 
+## Desktop lead 2026-12-07
+
+- DONE summary-21 (summary lane; branch `summary-21`): folded #337 eng-rows-1, #338 wide-49 (W80
+  fails) and #339 shift-wave-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07 (cloud lead,
+  #337-#341)"; counts 128 / 29 / 79 gates, bar 0.10 / 128 = 0.00078, W80 as a new mechanism by
+  the lead's call, reversible by the owner), regenerated `BAR.md` (5,450 tries, N_eff 534,
+  z 4.72 unchanged), fixed #339's review nits in the shift-wave-1 record (7.1-7.2%, "persistent
+  doses", the wave-size split marked post hoc; the card left as pushed) and added a
+  shift-wave-1 section to `gate-null.md`. The cloud lead's open follow-ups are now Lane queue 19.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
@@ -1069,3 +1079,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (b) DEEPER (data): Federal Register annual page counts from 1936 against annual US returns as
    a pre-1995 sample for this family. Data: `federalregister.gov/api/v1/documents/facets/monthly`
    answers scripts (robots.txt disallows only site search and account paths).
+19. From the cloud lead 2026-12-07 (#337-#341; full text in "Cloud lead 2026-12-07" and the records):
+   (a) Engineering, lead or owner call (needs the daily dry run): `ledger._visible_research` reads
+   fourteen panel-tdrop-1 rows as one key (13 low on `tries.md` alone, the lenient direction).
+   (b) Engineering: CI's `check` job hit its 15-minute limit once on main (2026-12-07); lane
+   eng-ci-3 raises it to 30 minutes (open at summary-21's writing).
+   (c) WIDER (wide-49): M3 `order-bullwhip` if a keyless pre-1992 orders and shipments series
+   exists (W48's mechanism). M6 and M8 are taken by wide-50 (#341).
+   (d) DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0
+   to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+   (e) DEEPER (shift-wave-1, low priority while "both" holds): a dependence-corrected shifted
+   p-value (effective number of placebos from the family's smoothness), sized on its stored draws.
+   (f) WIDER (shift-wave-1; desktop cache): the same paired study on a panel DK design with an
+   own-normed dose (W39, W55, W56).
+   (g) Lanes that waited on Shiller's file (not reachable from the cloud) can use the desktop's
+   cached copy. `data.nber.org`'s robots.txt disallows every agent (not only in the cloud): NBER
+   files stay manual downloads (queue 1, 3(c)); BLS keeps queue 4's contact-e-mail caveat.
