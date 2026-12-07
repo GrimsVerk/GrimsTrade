@@ -1209,6 +1209,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the line is no evidence, and a rule-X fail within it is only weak evidence against the fast
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
+
 - DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
   yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
   gate's implied position** (planted DK t shift / sqrt(years)). On it W41 (IR 1.40 at r 1%, the
