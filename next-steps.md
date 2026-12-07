@@ -598,6 +598,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   z 4.72 unchanged), fixed #339's review nits in the shift-wave-1 record (7.1-7.2%, "persistent
   doses", the wave-size split marked post hoc; the card left as pushed) and added a
   shift-wave-1 section to `gate-null.md`. The cloud lead's open follow-ups are now Lane queue 19.
+- DONE shift-wave-2 (DEEPER methods lane, PR #342; `research/shift-wave-2.md`): shift-wave-1's
+  paired study on the panel DK designs of W39, W55, W56 (27 cell-arms x 2,000 null draws). The
+  shifted rank alone is mis-sized for slow doses (13-23% on W55 / W56, up to 12.8% on W39); the
+  gate's own-norm step lowers it only where it shortens the memory (W39, W55; not W56); wave
+  partly. The full adopted panel rule (both ranks + #284 S kill) passes 0.8-3.3% everywhere; the
+  S kill is what sizes W56's real-dose surrogates (10.2% -> 3.3%). No rule change proposed;
+  nothing re-scored.
+  - DEEPER (shift-wave-2): power of the full panel rule against a planted slope on these designs,
+    with and without the nested S kill; card first.
+  - DEEPER (shift-wave-2): synthetic panel doses with a common factor across markets (between
+    the independent arms and S), where T and TB leave the line on W55 / W56.
+  - WIDER (shift-wave-2, low priority): the same paired study on W53 / W54 if a future gate uses
+    such a dose.
 
 ## Lane queue (each from `main`)
 
