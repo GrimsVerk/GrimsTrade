@@ -1,6 +1,6 @@
 # fastcap-nonstock-1: the fast cap and the re-share timetable on single bond, FX and commodity markets, pooled
 
-Lane `fastcap-nonstock-1` (DEEPER, Lane queue item 11, open (a)), card written 2026-12-07 ~10:10
+Lane `fastcap-nonstock-1` (DEEPER, Lane queue item 11, open (a)), card written 2026-12-07 ~09:50
 UTC **before any number of this lane was computed** (no trial run of any book below, no crash
 calendar drawn, no data loaded beyond listing which cached files exist; the commit time is the
 record). Seen before writing: the records, cards and code of fastcap-1 (#253), reshare-1 (#256),
