@@ -722,11 +722,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
   on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
   15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
-  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
-    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
-    the dot-com bust).
-  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
-    two independent eras).
+  - DROPPED (lead's call after #359): DEEPER (combo-3, post hoc): breadth counted on risk
+    assets only (havens excluded), own card, judged out of universe first; expect a tie
+    (rebound gain and crash loss cancelled even in the dot-com bust). Reason: with no havens
+    at all (#359, breadth-ind-1) the switch lost more (-0.081, z -2.61), so the premise is
+    gone; reopen only with a new reason.
+  - DONE (#359, breadth-ind-1, dead): WIDER (combo-3): the breadth switch on the French 10 US
+    industries 1927-2025 (no havens, two independent eras).
   - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
     six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
@@ -845,6 +847,38 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
   - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
     answers from Actions.
+- DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
+  fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
+  in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
+  8 of 41 phase; without 2008-09 .. 2009-06 t -0.29. W89 not used (no other candidate above 3),
+  returned unused to the lead. Lead's call: W88 under W9's mechanism (not new): 131 mechanisms,
+  29 tested by a strategy, 88 gates, five kill-only passes, bar 0.00076.
+  - WIDER (wide-54): the TFF premia are spent; the next wide lane needs a dose outside the COT
+    reports (N2 yen carry, N10 dollar, N11 rate bets stay parked: W22 / W86 / W87's argument).
+  - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
+    post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
+    centre on the weekly TFF designs.
+- DONE fastcap-twin-1 (DEEPER methods lane, PR #358; `research/fastcap-twin-1.md`): a
+  share-matched rule-X slow twin (reentry-placebo-1's bracketing grid mix) for #347's fast cap on
+  the 26 non-stock markets. **Real cost, not "holds less"**: at the fast book's own share D
+  -0.057 (SE 0.035, -1.62 SE) against #347's -0.062; the share gap is worth +0.006 (12% of the
+  0.048 C-X gap); the reverse match (-0.048) and the first-two-years cut (-0.039) agree. Post
+  hoc: 70% of the C-X gap is the commodity ETFs, where rule C's in-sample k flatters the fast
+  book's own Sharpe (+0.068 against +0.020 for sigma52). 12 robustness rows; nothing re-scored.
+  - DEEPER (fastcap-twin-1, low priority, methods): size rule C's in-sample flattery by forecast
+    speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
+    books.
+
+- DONE breadth-ind-1 (WIDER/DEEPER lane, PR #359; `research/breadth-ind-1.md`): combo-3's
+  breadth switch `bw-ew`, unchanged, on the French 10 US industries 1927-2025 (no havens). Dead by
+  its card: -0.081 Sharpe vs `tsmom12` (SE 0.031, z -2.61; bills -2.67), behind in 5 of 5 era
+  blocks and both independent eras, slow-bear insurance lost in 4 of 5 (breadth stays above a
+  third through the front of each bear); the rebound gain does not appear (182 days after each
+  trough the switch equals `tsmom12`). Counts unchanged (robustness row; 2 baseline rows).
+  Follow-ups: drop combo-3 follow-up 1 (haven-aware breadth) unless it gets a new reason
+  (DROPPED, lead's call; marked in combo-3's entry above);
+  optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
+  insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
 - DONE eng-divcheck-1 (engineering, decision support; no try logged; runner untouched):
   `scripts/check-distributions.py`, an offline check that learns each ETF's distribution cadence
   from its own stored history (cadence, paying months, session-of-month window) and flags an
@@ -854,6 +888,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     exits 1)? Not done here; needs the owner's yes and the daily dry run.
   - CODE (low priority): match a distribution that slips across a month end to the month it
     belongs to; today it counts for the calendar month of its ex-date only.
+  - CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
+    extra) counts as that month's distribution, so once it is stored a still-absent
+    session-1 row shows as "present, late" (exit 0); match the window's distribution only.
 
 ## Lane queue (each from `main`)
 
