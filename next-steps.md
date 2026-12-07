@@ -807,6 +807,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (no new fit). Cut back to the full rule's own size by a randomised S-rank cut, proposal 2 is
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
+- DONE shift-wave-3 (DEEPER methods lane, PR #361; `research/shift-wave-3.md`; Lane queue
+  19(d)): the 0.8 line for "both" on short 12-month overlapping designs (W51's 406 rows, its
+  last 300 / 200, 300 rows 1950-1974; AR(1) null doses phi 0-0.8, own-norm and level; 40
+  cell-arms x 4,000). "t >= 2 and shifted" passes 1.9-5.2% below the line (0 of 32 cell-arms
+  over 4.88% at 2 SE), "both" 1.5-3.9%; the short designs are not worse. The line holds; "both"
+  below it would cost 1.2-3.6 points of power (R^2 1%) for no size. No rule change; nothing
+  re-scored.
+  - DEEPER (shift-wave-3, low priority): the same size check on a 3-month overlapping outcome
+    with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
+  - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
+    design.
 
 ## Lane queue (each from `main`)
 
