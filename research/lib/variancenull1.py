@@ -539,6 +539,43 @@ def markdown(doc: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
+POSTHOC_LAGS = (3, 6, 12, 24)
+
+
+def posthoc() -> None:  # pragma: no cover - needs the cache and the run's files
+    """Post hoc (not on the card): the same null doses (same streams) on V with NW lags 3, 6, 12,
+    24: P(t <= -2) and the SD of t; lag 3 must equal the stored t."""
+    from dataclasses import replace
+
+    data = load()
+    out = out_dir()
+    v = data["designs"]["V"]
+    phi = round(data["check"]["acf1"], 3)
+    real = data["real"]
+    res: dict[str, Any] = {}
+    for gen in GENERATORS:
+        rng = np.random.default_rng([SEED, GENERATORS.index(gen)])
+        stored = _cell(out, gen)["V__t0"]
+        ts: dict[int, list[np.ndarray]] = {k: [] for k in POSTHOC_LAGS}
+        for _ in range(DRAWS // BATCH):
+            doses = null_doses(rng, gen, len(real), BATCH, phi, real)
+            for k in POSTHOC_LAGS:
+                ts[k].append(fit_t(replace(v, lags=k), doses)[:, 0])
+        t = {k: np.concatenate(x) for k, x in ts.items()}
+        if not np.allclose(t[3], stored, atol=1e-9):
+            raise SystemExit(f"{gen}: regenerated doses do not reproduce the stored t")
+        res[gen] = {
+            str(k): {
+                "T": [round(x, 2) for x in rate(t[k] <= -2)],
+                "sd": round(float(t[k].std(ddof=1)), 3),
+                "q": round(float(np.quantile(t[k], T_REF)), 2),
+            }
+            for k in POSTHOC_LAGS
+        }
+    (RESULTS / "variance-null-1-posthoc.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
 def main() -> None:  # pragma: no cover
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "check":
@@ -550,6 +587,8 @@ def main() -> None:  # pragma: no cover
         run(gens)
     elif cmd == "report":
         report()
+    elif cmd == "posthoc":
+        posthoc()
     else:
         raise SystemExit(__doc__)
 
