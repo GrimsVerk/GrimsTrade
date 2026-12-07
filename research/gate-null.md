@@ -1281,3 +1281,26 @@ mechanism (the cycle is controlled inside the gate cell): **128 mechanisms, 29 t
 strategy, none passed; 79 gates (main's 78 plus W80), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 128 = 0.00078** (if the reviewer
 counts it under W38's or W44's mechanism instead: 127, bar 0.00079). Record `wide-49.md`.
+
+## Count after W81 (wide-50, 2026-12-07; on `main` after W80, #338, and shift-wave-1; cloud run; counted under W36's mechanism)
+
+W81 `capacity-drop` (traffic flow's capacity drop, read as a kink in the output-gap premium:
+H(m) = max(G(m), 0) beside G(m), G = capacity utilisation in manufacturing minus its own past
+120-month mean, as known at the end of m+1 from the Philadelphia Fed real-time vintage labelled
+m+1; predicted b_H < 0) on French Mkt-RF over m+2 .. m+13, controls c12, c1, rv and the gap
+itself, NW 12, 543 rows 1979-07 .. 2024-09 **fails on the sign**: b_H +1.69% per point (+2.31%
+per SD), t +1.00; -t rank 28 of 41 earlier-dose calendars (k 25..103) and 27 of 41 phase
+surrogates (both gating, acf1 0.958; IAAFT 30 of 41 and pair-shifted 17 of 41 shown). Shifted
+family SD 0.51, median +0.80, all 40 at or above -0.01 (tight and off-centre: a shifted hinge
+beside the current gap); pair-shifted (hinge and gap both moved) SD 1.35, median +1.43; phase SD
+1.45, 20% past abs 2; IAAFT SD 1.37. The linear gap alone t -0.55; 2009-2024 -1.53; long sample
+1966-2024 +1.77; today's revised series +0.06; wide-49's 90th-percentile hinge +0.21 (42 active
+rows, 7 spells); a 20% fall within the year is rarer, not more frequent, above the norm (t
+-1.74). H > 0 in 61% of the rows, six spells. #272 regime line: no flag. wide-49's other carried
+candidate, M8 `forecaster-switching`, was filtered on the card (F1 and F2), not gated. W80's
+result file was rebuilt byte for byte from the cache first. Counted under W36's mechanism (the
+card's call: a kink is a shape of the output-gap premium; wide-22's Q1 `kingman-bottleneck` was
+the same nonlinearity, filtered as W36's channel): **128 mechanisms (127 if W80 is counted under
+W38's or W44's), 29 tested by a strategy, none passed; 80 gates (main's 79 plus W81), five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10
+/ 128 = 0.00078**. Record `wide-50.md`.
