@@ -297,7 +297,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   `fut_fin_txt_{YYYY}.zip`). Weekly from 1992-10, twice monthly before; shutdowns delayed some
   releases (2013-10, 2018-12 .. 2019-03, 2025-10 on).
 - **Licence:** US government work, public domain. **US runner:** yes.
-- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52); cached under `cftc/` in the research
+- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52), W86 and W87 (wide-53, TFF VIX and Treasury futures); cached under `cftc/` in the research
   cache.
 
 ## 6. Volatility, on-chain, sentiment, news, order books

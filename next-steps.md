@@ -771,6 +771,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (reversal-3rd-1, low priority): only if wanted, a wider EM sample from the OECD MEI
     share prices (47 countries from the 1950s) via a dated manual download from the OECD Data
     Explorer (the API is behind a Cloudflare challenge, FRED unreachable from this machine).
+- DONE wide-53 (WIDER lane, PR #353): twelve mechanisms on when to hold or reduce risk from
+  unused fields (hydraulics, nephrology, fisheries science, dendrochronology, fire science,
+  volcanology, toxicology, entomology, aerodynamics, electrochemistry) plus wide-52's M3 and M7,
+  scored before any number (`research/cards/wide-53.md`); two gated, both dead on the sign: W86
+  `vol-seller-load` (leveraged funds' net short in VIX futures to SPY's next four weeks: t -0.78,
+  ranks 6/41 shifted, 29/41 IAAFT) and W87 `basis-load` (wide-52's M3, leveraged funds' Treasury
+  net short to TLT variance: t -0.77, ranks 23/41, 27/41; variance null sizing unverified).
+  Lead's call after review (reversible by the owner): W86 and W87 under W22's mechanism (a net
+  position in one COT market, as W85). Counts: 131 / 29 / 87 gates (main's 85 plus W86, W87), bar
+  0.10 / 131 = 0.00076. Record `research/wide-53.md`.
+  - WIDER (wide-53): N4 `dealer-cushion` (TFF dealers' net in E-mini S&P to SPY return, score 4,
+    cached, unseen); N3 `position-concentration` still parked.
+  - DEEPER (wide-53, method, for variance-null-1 / shift-wave): W87's IAAFT family three times
+    as wide as its shifted family on a dose with acf 0.995; W86's shifted family entirely below
+    zero on a return outcome with rho_k at most 0.21.
 
 - DONE summary-22 (summary lane; branch `summary-22`): folded #341-#352 into
   `research/SUMMARY.md` ("Verdicts of 2026-12-07 (desktop lead, #341-#352)"; wide-50 folded

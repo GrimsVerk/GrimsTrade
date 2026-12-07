@@ -1407,3 +1407,22 @@ gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its repli
 bar p < 0.10 / 131 = 0.00076.** The counting calls (W80, W82, W83, W84 new; W81 under W36's, W85
 under W22's) are the lead's, reversible by the owner. The design table at the top of this file
 lists gates through W79, plus R64; W80-W85 are in their count sections.
+## Count after W86 and W87 (wide-53, 2026-12-07; on `main` after W81, W84 and W85 and R64, #341, #349, #350; desktop run; W86 and W87 under W22's mechanism, lead's call)
+
+W86 `vol-seller-load` (hydraulics' water hammer / crowded volatility selling: SPY log return over
+T+7 .. T+35 on leveraged funds' (long - short) / open interest in VIX futures, CFTC TFF; controls
+rv4, rv52, c4, c52; NW 4; 848 weekly rows 2008-09 .. 2025-09; predicted b > 0) **fails on the
+sign**: b -0.026, t -0.78; rank of t 6 of 41 earlier-dose calendars (k 27..105 weeks; all 40
+shifted t negative, median -1.28) and 29 of 41 IAAFT surrogates (both gating, acf1 0.966; phase 34
+shown); #272 regime line (mid-sample cut 2017-01-01) no flag. W87 `basis-load` (wide-52's M3,
+liquefaction / the Treasury basis trade: ln realised variance of daily TLT returns over T+7 ..
+T+35 on leveraged funds' net short / open interest summed over the Treasury note and bond
+futures; same controls; NW 4; 886 rows 2008-06 .. 2025-09; predicted b > 0; variance outcome,
+null sizing unverified) **fails on the sign**: b -0.18, t -0.77; rank 23 of 41 shifted and 27 of
+41 IAAFT (both gating, acf1 0.995; phase 27 shown); IAAFT SD 1.93 against shifted 0.59 (rho_k
+0.56-0.89). Inputs from the desktop cache (no download; cached Yahoo files only). Lead's
+call after review (reversible by the owner): both under W22's mechanism (a net position in one
+COT market, as W85). **131 mechanisms, 29 tested by a strategy, none passed; 87 gates (main's 85
+after W81, W84, W85 and R64, plus W86 and W87), five kill-only passes (W32, W36, W45, W53, W73),
+each killed by its replication; family bar p < 0.10 / 131 = 0.00076**.
+Record `wide-53.md`.
