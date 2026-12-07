@@ -392,8 +392,8 @@ main's.
   years (material by the card in 23 of 24 short cells), +0.005 to +0.011 at 50. Post hoc: it is
   the constant k, not the share matching. Built from these tables after the run (no SE), #347's
   26 markets would carry an expected pooled G of about +0.013 of the +0.047 seen; the four short
-  commodity ETFs' real gaps (+0.15 to +0.27) are unusual against their own random-sign null,
-  and #347's 50-year currencies also show +0.040. **No verdict in any record changes**
+  commodity ETFs' real gaps (+0.15 to +0.27) are unusual by the card (98th-100th percentile of
+  their planted-edge runs, 94th-99th of their own random-sign null), and #347's 50-year currencies also show +0.040. **No verdict in any record changes**
   (fastcap-stocks-1's K3 margin, 0.003, is under the expected bias, but that book is dead on
   K4). Caveat from the record: under the null rule X's fast book sits below zero (point
   estimate), so part of the gap may be rule X's monthly re-solved k handicapping the fast book
@@ -404,7 +404,7 @@ main's.
 - wide-57 (#370): **W93 `fear-quake` fails** (the Hill index of the 25 largest of 252 daily VIX
   rises, seismology's Gutenberg-Richter b-value read as a jump-tail premium, to SPY's next four
   weeks, 1994-2025, predicted b > 0: t +1.21; rank 1 of 41 shifted, whose null leans away,
-  median -0.63, and 8 of 41 phase surrogates, gating; halves 1994-2009 +0.33 and 2010-2025
+  median -0.63, and 8 of 41 phase surrogates, gating; IAAFT 12 of 41, shown; halves 1994-2009 +0.33 and 2010-2025
   +0.45, so much of the slope is the level step between them; with ln VVIX as a control +0.56).
   Counted as a new mechanism (lead's call; the reviewer's option was W11's). W94 not used. The
   brief's other directions (critical slowing, Omori, entropy, Hurst on the book's own prices)
