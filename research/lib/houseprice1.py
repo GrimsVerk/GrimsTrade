@@ -36,13 +36,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpcredit1 as cc  # noqa: E402
 import hhcredit1 as h  # noqa: E402
 import hhcredit1_r53 as r53  # noqa: E402
+from snaps import HOUSE_PRICE_ALFRED_PIN  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
 R55 = bool(os.environ.get("R55"))
-ALFRED_DIR = "house-price-1/alfred/2026-12-02"
+ALFRED_DIR = HOUSE_PRICE_ALFRED_PIN
 FIRST_VINTAGE = "2014-06-08"
 FIRST_D = h.qi(2014, 2)  # first decision quarter with an as-known vintage
 SEED = 5555
