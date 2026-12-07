@@ -722,11 +722,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
   on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
   15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
-  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
-    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
-    the dot-com bust).
-  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
-    two independent eras).
+  - DROPPED (lead's call after #359): DEEPER (combo-3, post hoc): breadth counted on risk
+    assets only (havens excluded), own card, judged out of universe first; expect a tie
+    (rebound gain and crash loss cancelled even in the dot-com bust). Reason: with no havens
+    at all (#359, breadth-ind-1) the switch lost more (-0.081, z -2.61), so the premise is
+    gone; reopen only with a new reason.
+  - DONE (#359, breadth-ind-1, dead): WIDER (combo-3): the breadth switch on the French 10 US
+    industries 1927-2025 (no havens, two independent eras).
   - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
     six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
@@ -867,6 +869,44 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
     books.
 
+- DONE breadth-ind-1 (WIDER/DEEPER lane, PR #359; `research/breadth-ind-1.md`): combo-3's
+  breadth switch `bw-ew`, unchanged, on the French 10 US industries 1927-2025 (no havens). Dead by
+  its card: -0.081 Sharpe vs `tsmom12` (SE 0.031, z -2.61; bills -2.67), behind in 5 of 5 era
+  blocks and both independent eras, slow-bear insurance lost in 4 of 5 (breadth stays above a
+  third through the front of each bear); the rebound gain does not appear (182 days after each
+  trough the switch equals `tsmom12`). Counts unchanged (robustness row; 2 baseline rows).
+  Follow-ups: drop combo-3 follow-up 1 (haven-aware breadth) unless it gets a new reason
+  (DROPPED, lead's call; marked in combo-3's entry above);
+  optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
+  insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
+
+- DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
+  gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
+  engineering, navigation, marketing science, haematology, ergonomics, petroleum engineering,
+  palaeontology, virology) plus wide-12's D4, scored before any number (`research/cards/wide-55.md`);
+  two gated, both dead: W90 `hoard-cost` (as-known real 10-year yield to gold's next month,
+  1975-2025: t -0.61, wrong sign, ranks 6/41 shifted, 34/41 phase) and W91 `duration-sink` (the
+  Fed's Treasuries over 10 years / marketable debt to TLT's four weeks, 2004-2025: t -1.88, ranks
+  10/41 shifted, 2/41 IAAFT; regime line flags the easy side, all of it after 2015). Counts by the
+  lead's call after review: W90 under `ts-carry`'s mechanism, W91 new; from main after #364
+  (131 / 88): 132 mechanisms, 29 tested by a strategy, none passed; 90 gates, five kill-only
+  passes; bar 0.10 / 132 = 0.00076. One new download (MSPD table 1, fiscaldata, 0.7 MB).
+  Record `research/wide-55.md`.
+  - WIDER (wide-55): P3 `refinery-flow` (Swiss gold exports to Asia, score 3, new host); D4 and
+    `bill-share` are W91's mechanism now (do not gate as new).
+  - DEEPER (wide-55, for regime-null-1): W90 and W91 as designs whose shifted families lie
+    entirely on one side (W90 median -1.88 on fifty years of gold; W91 rho_k 0.81-0.98).
+
+- DONE eng-pins-1 (engineering, Lane queue 5 (g) "Left"; no try logged): every folder pinned by
+  date now has one constant in `research/lib/snaps.py` (`FRENCH_PIN`, `SHILLER_PIN`, `CBOE_PIN`,
+  `FEAR_GREED_PIN`, `PHILLY_RTDSM_PIN`, and `FRENCH_WIDE49_PIN` for wide-50's `french/2026-12-07`),
+  used by 32 research modules (wide54 swapped at review) instead of the spelled-out paths; `tests/test_cache_picks.py` now
+  fails on a dated literal under any of those top-level folders (also `("cboe", "<date>")` tuples
+  and call arguments). Pure refactor: old and new module ASTs are equal once the pins are inlined
+  and path joins flattened; no `src/` change. Not covered: lane-owned copies
+  (`data-long-4/french/2026-11-24`, `french-gsy/2026-11-18`, `wide-26/french/...`) and
+  `f"french/{SNAP}"` in `wide49_fetch.py` (the writer).
+
 - DONE tally-1 (WIDER / meta lane, PR #362; `research/tally-1.md`): panel-power-1's evidence
   tally. Eight failed panel gates with a one-year outcome (W38, W39, W53, W54, W55, W56, W57, W59;
   new PS power runs for W38, W54, W57, W59) under a common partial R^2 r: the run of fails is
@@ -920,7 +960,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
    `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
    `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
-   spelled out; same treatment if wanted. New (summary-16): (h) a literal `|` inside a
+   spelled out; same treatment if wanted. DONE 2026-12-07 (eng-pins-1; see "Desktop lead
+   2026-12-07"). New (summary-16): (h) a literal `|` inside a
    `research/tries.md` cell splits the row in the register (one wide-36 `cycle-sync` row,
    `|mean exp(i theta)|` and `|t| < 1.3`, is read with kind "mean exp(i theta)", a period of
    "of 17 countries' phases ..." and an end of "< 1.3; ..."; a screen without a Sharpe, so N

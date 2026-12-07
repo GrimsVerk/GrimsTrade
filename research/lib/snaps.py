@@ -16,6 +16,12 @@ DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 # folders on purpose (not the latest one), so a rerun reproduces the recorded numbers. Name every
 # pinned folder here, once; `tests/test_cache_picks.py` fails on a hard-coded copy elsewhere.
 YAHOO_1D_PIN = "yahoo-1d/2026-11-12"
+FRENCH_PIN = "french/2026-11-12"  # Ken French's factor and industry files
+FRENCH_WIDE49_PIN = "french/2026-12-07"  # factor files fetched by wide-49, read by wide-50
+SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
+CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
+FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
+PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:

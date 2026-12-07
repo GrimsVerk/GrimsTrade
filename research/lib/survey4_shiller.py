@@ -15,11 +15,12 @@ import sys
 from pathlib import Path
 
 import xlrd  # type: ignore[import-untyped]
+from snaps import SHILLER_PIN
 
 
 def main() -> None:
     root = Path(sys.argv[1]).expanduser()
-    book = xlrd.open_workbook(str(root / "shiller" / "2026-11-12" / "ie_data.xls"))
+    book = xlrd.open_workbook(str(root / SHILLER_PIN / "ie_data.xls"))
     sheet = book.sheet_by_name("Data")
     rows = []
     for i in range(sheet.nrows):

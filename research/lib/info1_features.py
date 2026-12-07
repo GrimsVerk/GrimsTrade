@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import macro
-from snaps import YAHOO_1D_PIN
+from snaps import CBOE_PIN, FEAR_GREED_PIN, YAHOO_1D_PIN
 
 if TYPE_CHECKING:  # rl_env pulls in the source registry; keep it out of test imports
     from rl_env import Table
@@ -181,7 +181,7 @@ def _num(row: dict[str, str], *keys: str) -> float:
 
 
 def cboe_index(name: str, col: str) -> Obs:
-    p = root() / "cboe" / "2026-11-12" / f"{name}_History.csv"
+    p = root() / CBOE_PIN / f"{name}_History.csv"
     ds, vs = [], []
     with p.open() as f:
         for row in csv.DictReader(f):
@@ -272,7 +272,7 @@ def coinmetrics(asset: str, metric: str) -> Obs:
 
 
 def fear_greed() -> Obs:
-    raw = json.loads((root() / "fear-greed" / "2026-11-12" / "fng.json").read_text())
+    raw = json.loads((root() / FEAR_GREED_PIN / "fng.json").read_text())
     m = {utc_day(float(r["timestamp"]) * 1000): float(r["value"]) for r in raw["data"]}
     ds = sorted(m)
     return ds, np.array([m[d] for d in ds])
