@@ -110,18 +110,18 @@ Nulls: shifted SD 0.78, **median +1.34** (range -0.41 .. +2.31; 6 of 40 shifted 
   input for the stock dial.
 - **The 2009 regime flag and the shifted null say the same thing.** Dealers were less short and
   SPY rose after the crisis; any slow dose that moved with that shift "predicts" SPY's return,
-  which is why the shifted family leans positive (median +1.34; at 27-43 weeks the shifted doses
-  still correlate +0.28 to +0.50 with the true one). The rank against it is the guard that
+  which is likely why the shifted family leans positive (median +1.34; at 27-43 weeks the
+  shifted doses still correlate +0.28 to +0.50 with the true one). The rank against it is the guard that
   worked here (#248's case, a post-2009 break seen through a slow dose).
 - **Dealers are the short side, not the inventory holder.** They were net short in 88% of rows,
   the mirror of asset managers' long (cell 9 is roughly the gate's mirror, -1.61). The card's
   prior (dealers' index futures hedge swap and option books rather than hold inventory) fits:
-  the futures position is not their risk.
+  the futures position is likely not their risk (not tested here).
 - **The variance cell** (t -2.37: the more net long the dealers, the calmer the next month
   beyond past variance) is one shown cell, a variance outcome whose null sizing on this design
-  is unverified, seen after the fact: **noted only, post hoc**; it is the same direction as
-  W86's dealer-side reading and may be the options-hedging channel (dealers long gamma in calm
-  markets). Not a lead without its own card and new data.
+  is unverified, seen after the fact: **noted only, post hoc**; it may be the options-hedging
+  channel (dealers long gamma in calm markets; untested). Not a lead without its own card and
+  new data.
 
 **Guesses against results.** Dealers net short in most rows (**right**, 88%); acf above 0.9
 (**right**, 0.969), but surrogates gated by the phase family, not IAAFT as the card's wording
@@ -142,13 +142,13 @@ is gone, -0.29); pass 2% (no pass).
 
 ## Count
 
-**Proposed: W88 under W9's mechanism** (`dealer-backlog`: the Grossman-Miller premium paid to a
-liquidity provider holding an imbalance); reviewer options new (the intermediary-inventory
-premium on the equity index) or W22's (a group's net position in one COT market, as W85-W87).
-Lead decides. **After this lane, under W9's or W22's: 131 mechanisms, 29 tested by a strategy,
-none passed; 88 gates (87 plus W88), five kill-only passes (W32, W36, W45, W53, W73), each killed
-by its replication; family bar p < 0.10 / 131 = 0.00076.** Counted new: 132 mechanisms, bar
-0.10 / 132 = 0.00076. W89 not used (returned to the lead).
+**Lead's call after review (reversible by the owner): W88 counted under W9's mechanism**
+(`dealer-backlog`: the Grossman-Miller premium paid to a liquidity provider holding an
+imbalance), not new; the card's proposal, against the reviewer options new (the
+intermediary-inventory premium on the equity index) or W22's (a group's net position in one COT
+market, as W85-W87). **After this lane: 131 mechanisms, 29 tested by a strategy, none passed; 88
+gates (87 plus W88), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; family bar p < 0.10 / 131 = 0.00076.** W89 not used: returned unused to the lead.
 
 ## Follow-ups
 

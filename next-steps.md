@@ -832,8 +832,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
   fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
   in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
-  8 of 41 phase; without 2008-09 .. 2009-06 t -0.29. W89 not used (no other candidate above 3).
-  Card proposes W88 under W9's mechanism (lead decides): 131 mechanisms, 88 gates, bar 0.00076.
+  8 of 41 phase; without 2008-09 .. 2009-06 t -0.29. W89 not used (no other candidate above 3),
+  returned unused to the lead. Lead's call: W88 under W9's mechanism (not new): 131 mechanisms,
+  29 tested by a strategy, 88 gates, five kill-only passes, bar 0.00076.
   - WIDER (wide-54): the TFF premia are spent; the next wide lane needs a dose outside the COT
     reports (N2 yen carry, N10 dollar, N11 rate bets stay parked: W22 / W86 / W87's argument).
   - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
