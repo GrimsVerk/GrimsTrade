@@ -611,6 +611,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the independent arms and S), where T and TB leave the line on W55 / W56.
   - WIDER (shift-wave-2, low priority): the same paired study on W53 / W54 if a future gate uses
     such a dose.
+- DONE eng-ci-3 (both OPEN items of "Cloud lead 2026-12-07"; engineering, no try logged): CI's
+  `check` job `timeout-minutes` 15 -> 30 (green runs 8.8-13.2 min; suite not split). The daily
+  count keys a misshapen tries row (more cells than its table's; register rows by their `line`)
+  on its whole stripped line (`ledger._table_rows` / `_register_rows`, test in
+  `tests/test_stats.py`, entry in `docs/DECISIONS.md`). Count over every branch with
+  `paper-trail`'s floor: +30, the stable figure (5,448 -> 5,478 at the time; absolute counts
+  depend on the refs present): +27 visible keys, all panel-tdrop-1 (28 whole lines replace one cut
+  key; 13 are 22:30 re-logs of 22:08 rows, counted twice because the key includes the time cell,
+  as in the register), and +3 old cut keys that stay in the append-only floor (lead's call, strict
+  direction). Daily dry run: only the "strategies tried" count in the three reports and
+  30 more floor lines (all Sharpe null) differ. Register N and bar unchanged.
+  Follow-up (optional): splitting the CI suite if runs approach 30 min.
 
 - DONE fall-split-1 (#345, DEEPER, descriptive; item 11 (f1)/(f2), do not redo): #276's re-entry
   phase gap split by the asset's fall before the rule's exit (peak over 24 months to exit, in
@@ -638,6 +650,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     outcome with persistent controls (shift-wave-1's machinery); W83 sat at rank 1 shifted, 3
     phase.
   - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
+- DONE fastcap-nonstock-1 (#347; Lane queue 11 open (a), do not redo): the 10-day EWMA cap and
+  the 42-weekday re-share on 26 single non-stock daily markets (3 US Treasuries, 8 floating FX, 3
+  euro govt bond ETFs, 12 single-commodity ETFs), own volatility-scaled crash calendars, rule X at
+  0.66: **dead, both books**. Fast cap K3 (D -0.062, SE 0.035, -1.78 SE; crash loss per unit share
+  0.61 of slow own-vol's, less lost than its twin through the rebound; 11 of 26 ahead); under rule C it would pass all four
+  (D -0.015, 16 of 26). Re-share K1 (0.88) and K3 (-1.51 SE). Cost concentrated in government
+  bonds (US Treasuries -0.24, 0 of 3 ahead, both k rules). 25 tries rows, no mechanism or gate.
+  Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair
+  (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
+  FX + commodities only (chosen after seeing classes) needs new markets and its own card.
 
 - DONE reversal-3rd-1 (WIDER replication, PR #350; queue 16(a) / 14(h)): R64, wide-37's carded
   shown skip-year country reversal (dose s-5..s-2, W64's three conditions unchanged) on a third
