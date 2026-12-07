@@ -946,7 +946,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   assumption); the doses in the
   21-market panel correlate up to +0.67. Up to 5 of 8 could still carry r = 1% alone.
   Descriptive; nothing re-scored, no count change.
-  - DEEPER (tally-1; launched as lane `tally-2`): joint simulation of the P cluster (one planted r in all five quarterly doses
+  - DEEPER (tally-1; done as lane `tally-2`, PR #372, whose headline supersedes the range): joint simulation of the P cluster (one planted r in all five quarterly doses
     at once) to replace the 0.69-1.77% range with one number.
   - WIDER (tally-1): add W41, W41n, W50, W63 (panel-snull-2 loaders, need a `g5.Panel` adapter)
     and the bond panels W66 / W70 / W76 / R76 / W78 to the tally.
@@ -1006,6 +1006,41 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     D200's LN80 / J70 cells sit at 4.5-4.8% against 4.88%.
   - DEEPER (shift-wave-4, low priority): the phase family as the nested rank on W72's design.
 
+- DONE wide-57 (WIDER lane, PR #370; `research/wide-57.md`): twelve methods from other sciences
+  (seismology, ecology, epidemiology, hydrology, information theory) as timing doses; the
+  brief's price-based directions are F2 fails here and each already has a record. W93
+  `fear-quake` (Gutenberg-Richter b-value / Hill index of the VIX's daily rises -> SPY four-week
+  return, jump-tail premium reading) **fails**: t +1.21, rank 1 of 41 shifted (null leaning
+  away, median -0.63), 8 of 41 phase; halves +0.33 / +0.45; ln VVIX control +0.56. W94 returned
+  unused to the lead. Lead's call: W93 new (jump-tail premium, not W11's); on main after #365
+  and #367: 133 mechanisms, 29 tested by a strategy, 92 gates, five kill-only passes, bar 0.00075.
+  - WIDER (wide-57): the direction "methods from other sciences applied to the book's own
+    prices" is closed (lead's call: no further lanes); A3 credit-slowing stays parked as W61's
+    mechanism.
+  - DEEPER (wide-57, methods): order-statistic doses (Hill, quantiles, maxima of a trailing
+    window) move in steps (37% zero weekly changes in W93's); calibrate phase / IAAFT surrogates
+    on synthetic step doses, as #272 did for spike doses.
+
+- DONE tally-2 (DEEPER / meta lane, PR #372; `research/tally-2.md`): tally-1's joint follow-up.
+  One joint simulation of the five quarterly-dose gates on the 21-market panel (W53, W54, W55,
+  W56, W59; one Fourier phase per frequency across all five, panel-power-1's PS fitter, rule (d),
+  1,000 joint draws), combined with W38, W39, W57: a common partial R^2 of **about 0.8-0.9% is
+  ruled out at 95% (card rule 0.81%; post hoc marginal-calibrated ~0.9%), about 1.1-1.3% with
+  nothing assumed about W38/W39/W57** (r90 0.61%), superseding tally-1's 0.69-1.77% as the
+  headline; the five's t's correlate up to +0.82 and P(all five fail) is 3 times the independent
+  value at r 1%. Two pre-stated checks
+  failed (zero fill dilutes the dose correlation, fixed post hoc by a filled draw J2: 0.83%; both
+  draws give W56 / W59 more power than their own runs); with the five marginals set to tally-1's
+  (post hoc) 0.89-0.91%; bounding the three outside gates 1.10-1.13% (1.26% calibrated).
+  Descriptive; nothing re-scored, no count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review): the headline cites both numbers as
+    above; the PS model (real outcome fixed, doses drawn) is accepted and the "outcomes
+    simulated" variant is dropped (it needs an unvalidated outcome-noise model); counts
+    unchanged (132 mechanisms, 91 gates, bar 0.00076).
+  - DEEPER (tally-2): a joint draw that passes both the cross-correlation and the marginal-power
+    checks (per-gate spans, jointly drawn phases), so the calibration is not needed.
+  - DEEPER (tally-2): joint simulation of the JST pair W38 / W39 (worth up to 0.3 points of r95).
+
 - DONE rulec-speed-1 (#369, DEEPER methods, synthetic; fastcap-twin-1 follow-up, do not redo):
   rule C (in-sample constant k) against rule X on synthetic iid / GARCH / GARCH-with-slow-level
   series, null and SR 0.3 drift, 10-50 scored years, EWMA 10/21/63 and sigma52 books, 200 draws a
@@ -1020,8 +1055,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     commit is acceptable (append-only applies to committed rows; disclosed). Convention note
     ADOPTED as reading guidance (descriptive, not a rule change): for fast-vs-slow pairs on fewer
     than 20 years, a rule-C check is expected to favour the fast book by about 0.015-0.03 per
-    market; a rule-C pass within that distance of the line is no evidence. Counts unchanged (132
-    mechanisms, 91 gates, bar 0.00076).
+    market; a rule-C pass within that distance of the line is no evidence. Counts unchanged by
+    this lane (main after #370: 133 mechanisms, 92 gates, bar 0.00075).
   - DEEPER (rulec-speed-1, low priority): why rule X's monthly k costs the fast book Sharpe under
     the null on short histories (longer warm-up, rolling window, yearly re-solve; same cells).
   - DEEPER (rulec-speed-1): a DGP where returns co-move with volatility (time-varying edge or

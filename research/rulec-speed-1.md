@@ -207,5 +207,5 @@ constant k, not the share matching; no old verdict can change through it.
   the headline): for fast-vs-slow pairs on fewer than 20 years, a rule-C check is expected to
   favour the fast book by about 0.015-0.03 per market; a rule-C pass within that distance of the
   line is no evidence.
-- Nothing re-scored; counts unchanged (main: 132 mechanisms, 91 gates, bar 0.10 / 132 =
-  0.00076).
+- Nothing re-scored; counts unchanged by this lane (main after #370: 133 mechanisms, 92 gates,
+  bar 0.10 / 133 = 0.00075).

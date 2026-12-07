@@ -1478,3 +1478,19 @@ flow price pressure on one US asset class), not new; W92 returned unused to the 
 mechanisms, 29 tested by a strategy, none passed; 91 gates (main's 90 after W90 and W91, plus
 W89), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar
 p < 0.10 / 132 = 0.00076.** Record `wide-56.md`.
+
+## Count after W93 (wide-57, 2026-12-07; on `main` after W89 (wide-56, #367); desktop run; W93 new, lead's call)
+
+W93 `fear-quake` (seismology's Gutenberg-Richter b-value, estimated as the Hill index of the 25
+largest of 252 daily VIX log rises, read as a jump-tail premium: SPY log return over T+1 .. T+29
+on that index; controls rv4, rv52, c4, c52; NW 4; 1,652 weekly rows 1994-02 .. 2025-09;
+predicted b > 0) **fails on the t and the surrogate rank**: b +0.018, t +1.21; rank of t 1 of
+41 earlier-dose calendars (k 27..105 weeks; shifted median -0.63, SD 0.78) and 8 of 41 phase
+surrogates (both gating, acf1 0.972, end gap 0.44; IAAFT 12 shown); #272 regime line at the
+2009 cut FLAG easy side (2017 cut no flag, shown); halves 1994-2009 +0.33, 2010-2025 +0.45.
+R93 (EFA and EEM) not run. W94 not used. Inputs from the desktop cache (no download; cached
+Yahoo files only). Lead's call after review (reversible by the owner): W93 counted as a new
+mechanism (the jump-tail premium read from the VIX's tail shape, not W11's critical slowing);
+W94 returned unused to the lead. **133 mechanisms, 29 tested by a strategy, none passed; 92
+gates (main's 91 after W90, W91 and W89, plus W93), five kill-only passes (W32, W36, W45, W53,
+W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Record `wide-57.md`.
