@@ -26,13 +26,13 @@ import harness
 import macro
 import numpy as np
 from harness import DATA, ERAS, STRESS, TRAIN_END, TRAIN_LAST_BAR, UNIVERSE, Panel, View, Weights
+from snaps import COINMETRICS_PIN
 
 from grimstrade import gym, report
 from grimstrade.data import CRYPTO, ETF, Bar
 from grimstrade.strategies import ts_momentum
 
 IDEA = "breadth-book-1"
-CM_SNAPSHOT = "2026-11-13"
 LS_YAHOO = Path("downloads") / "ls-trend-1" / "yahoo"
 LONG = (date(2008, 1, 2), TRAIN_END)
 COIN = (date(2020, 1, 1), TRAIN_END)
@@ -128,7 +128,7 @@ def cm_rows(folder: Path) -> list[dict[str, str | None]]:
 def prep_coins(k: int = 10) -> list[str]:
     """The coin list from 2019 data only (cached), then bars for the chosen coins."""
     cache = derived() / "cm2019.json"
-    root = macro.cache_root() / "coinmetrics" / "full" / CM_SNAPSHOT / "assets"
+    root = macro.cache_root() / COINMETRICS_PIN / "assets"
     if not cache.exists():
         px: dict[str, dict[str, float]] = {}
         cap: dict[str, dict[str, float]] = {}

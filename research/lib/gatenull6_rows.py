@@ -32,6 +32,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+from snaps import FED_H41_PIN, PHILLY_SPF_PIN  # noqa: E402
 
 TOL = 0.01  # rebuilt t must be within this of the stored (two-decimal) t
 
@@ -212,9 +213,7 @@ def w23() -> GateRows:  # pragma: no cover - needs the cache
     import wide12_custody as w
     import wide12_events as ev
 
-    h = ev.read_h41(
-        macro.cache_root() / "fed-ddp" / "h41-2026-11-19" / "H41.zip", ev.SERIES, w.LAST
-    )
+    h = ev.read_h41(macro.cache_root() / FED_H41_PIN / "H41.zip", ev.SERIES, w.LAST)
     z = w11.zscores(ev.flows(h))
     hist = _harness().load_history("train", syms=w.GATE_ASSETS + w.SHOWN)
     px = {a: w11.Closes({b.date: b.close for b in bars}) for a, bars in hist.items()}
@@ -241,7 +240,7 @@ def w24() -> GateRows:  # pragma: no cover - needs the cache
     import wide12_events as ev
     import wide12_spf as w
 
-    book = macro.cache_root() / "philly-spf" / "2026-11-19" / "Dispersion_1.xlsx"
+    book = macro.cache_root() / PHILLY_SPF_PIN / "Dispersion_1.xlsx"
     d10 = ev.quarter_column(ev.read_xlsx_sheet(book, "CPI10"), "CPI10_D1")
     d10 = {q: v for q, v in d10.items() if ev.entry_target(q) <= w.LAST}
     z10 = ev.zscores_q(d10)
