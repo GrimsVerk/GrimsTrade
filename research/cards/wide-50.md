@@ -1,7 +1,9 @@
 # wide-50 card: one of wide-49's two carried candidates gated (W81 `capacity-drop`: traffic flow's capacity drop as a kink in the utilisation premium, real-time manufacturing capacity utilisation on the US market); ten mechanisms from unused fields scored (part B, below)
 
-Lane `wide-50` (WIDER, cloud lead 2026-12-07), part A written 2026-12-07 08:00-08:15 UTC,
-**before any return or dose-outcome number was read or computed**. What had been read by then:
+Lane `wide-50` (WIDER, cloud lead 2026-12-07), part A written 2026-12-07 07:50-08:01 UTC
+(pushed b58d9513 at 08:00:48 UTC; its first time stamp, "08:00-08:15", was a slip), part B added
+and pushed before the gate's dry run, **before any return or dose-outcome number was read or
+computed**. What had been read by then:
 
 - robots.txt of `www.philadelphiafed.org` (only `/api/`, the error pages and search are
   disallowed) and, by wide-49 the same day, of `fred.stlouisfed.org` and `alfred.stlouisfed.org`;
@@ -215,3 +217,113 @@ independent variation is left for b_H, and the number of spells above the norm (
 the real sample size. The linear part is a mechanism whose only pass was killed by its
 replication. **Guess: t of b_H between -1.5 and +1.5, rank in the middle third; the linear gap
 alone (cell 3) negative with abs t under 2; pass 3%.**
+
+## Part B: eleven mechanisms from fields no wide lane used (scored before any price; none gated here)
+
+Written 2026-12-07 after part A and **before the gate's code was run on any return**. Nothing was
+fetched for part B before the scores were fixed; the repo was searched for each candidate's
+terms (`ideas.md`, `tries.md`, records, cards). `[memory]` marks a literature fact not checked
+today.
+
+**Fields.** Earlier wide lanes drew on the fields listed on `cards/wide-49.md` plus wide-49's
+own twelve (physiology, insurance mathematics, control engineering as a macro mechanism, soil
+science, traffic flow, forestry, evolutionary game theory, epidemiology of information spread,
+immunology, acoustics, optics, central-bank linguistics). Picked here, none of them the source
+of a scored or gated mechanism before: **infrastructure engineering (public works), scheduling
+theory, coding theory, sedimentology, geomorphology, bibliometrics, ethology, anaesthesiology,
+naval architecture, pharmacodynamics (drug tolerance; wide-4 used the dosing schedule of
+pharmacokinetics only) and the thermodynamics of computation.** Looked at and dropped because
+the field was used: sleep science (wide-20's filtered set), conflict studies (W25 and wide-12's
+parked D3), military spending as a war-risk meter (D3's premium with another meter).
+
+### The mechanisms (claim, why, dose and source, dating, outcome)
+
+- **P1 `public-capital`** (infrastructure engineering: public works are an input shared by every
+  firm; Aschauer 1989; Belo and Yu, Journal of Monetary Economics 2013 `[memory]`). Claim: when
+  government invests fast in its capital stock, private capital becomes more productive and more
+  exposed to aggregate risk, so **the market's expected excess return is higher after a high
+  rate of government investment** (the opposite sign of private investment, W48's class). A
+  priced risk, F1 (b). Dose: gross government investment relative to the government capital
+  stock (BEA national accounts and fixed assets, through FRED; quarterly from 1947), against its
+  own past five years. Dating: by the ALFRED vintage as of the end of the quarter after (the
+  advance estimate appears about a month after the quarter). Outcome: French Mkt-RF over the
+  next four quarters.
+- **P2 `maturity-wall`** (scheduling theory: lateness is driven by how many jobs share a
+  deadline, not by the total work). Claim: when a large share of corporate debt falls due within
+  a year, firms must refinance whatever the market's state (rollover risk; He and Xiong 2012;
+  Almeida et al. 2012 `[memory]`), equity is riskier and **the premium is higher**. Dose: the
+  short-term share of non-financial corporate debt (Fed Z.1 through FRED, quarterly), against
+  its own past five years. Dating: Z.1 appears about ten weeks after the quarter; entry at the
+  end of the following quarter; ALFRED vintages where they exist. Outcome: French Mkt-RF, next
+  four quarters. Known risk: the short share is counter-cyclical (Chen, Xu and Yang 2021
+  `[memory]`), so the cycle control belongs in the gate cell.
+- **P3 `liquidity-redundancy`** (coding theory: redundancy lets a message survive noise, and a
+  code run below the needed redundancy fails abruptly). Claim: firms' liquid assets against
+  their short-term liabilities are the economy's redundancy; a thin buffer means shocks
+  propagate, a high premium. Literature: Greenwood 2005 (the share of corporate investment going
+  into liquid assets predicts low returns, read as timing `[memory]`). Dose: liquid assets over
+  short-term liabilities of non-financial corporations (Z.1 through FRED, quarterly). Outcome:
+  French Mkt-RF; predicted b < 0 on the buffer.
+- **P4 `coin-resuspension`** (sedimentology: a storm resuspends old sediment; old layers are
+  otherwise buried and inert). Claim: bitcoin that has not moved for a year is buried supply;
+  when old coins move again, long-term holders are selling, a flow that weighs on the price over
+  the following weeks. F1 (a): the selling itself is not announced. Dose: weekly fall of the
+  share of supply last active more than a year ago (Coin Metrics community API, if the tier
+  carries an active-supply metric: info-1 found `mcap_sply_act` missing from it). Dating:
+  on-chain data are final the next day. Outcome: BTC over the next four weeks, controls for the
+  past 4- and 12-week return (old holders sell into rallies).
+- **P5 `tightening-threshold`** (geomorphology: landslides start when rainfall intensity and
+  duration together pass a threshold; Caine 1980 `[memory]`). Claim: financial accidents follow
+  when the size and the length of a rate-rise cycle together pass a threshold, so returns are low
+  after intense, long tightening. Dose: the rise of the policy rate over the past 24 months, by
+  country (BIS policy-rate file, 38 central banks). Outcome: country stock returns.
+- **P6 `capital-age`** (bibliometrics: obsolescence, the half-life of a literature; Burton and
+  Kebler 1960 `[memory]`). Claim: an old capital stock is the trace of years of low investment,
+  made when required returns were high; expected returns are high while the stock is old. Dose:
+  the average age of private fixed assets (BEA, annual from 1925). Outcome: French Mkt-RF, next
+  year.
+- **P7 `sentinel-calls`** (ethology: sentinels call more when danger is near). Claim: the number
+  of central-bank speeches is the sentinels' calling rate; a surge marks policy risk, a premium
+  over the following months. Dose: monthly count of speeches (the BIS collection of central
+  bankers' speeches, from 1997, or the Fed Board's own list). Outcome: French Mkt-RF, next three
+  months.
+- **P8 `duration-half-time`** (anaesthesiology: the context-sensitive half-time; recovery takes
+  longer the longer the infusion ran). Claim: the longer the average unemployment spell, the
+  slower the recovery, and the longer the bad-times premium stays. Dose: mean duration of
+  unemployment (BLS through FRED, monthly from 1948) against its own past. Outcome: French
+  Mkt-RF, next twelve months.
+- **P9 `free-surface`** (naval architecture: liquid free to slosh in half-filled tanks lowers a
+  ship's stability). Claim: the share of the financial system's liabilities that can run
+  (short-term, uninsured) is its free surface; a high share means a small shock capsizes, a
+  crash-risk premium (Krishnamurthy and Vissing-Jorgensen 2015 `[memory]`). Dose: runnable
+  liabilities over GDP (Z.1 through FRED, quarterly). Outcome: French Mkt-RF.
+- **P10 `stimulus-tolerance`** (pharmacodynamics: tachyphylaxis, a repeated dose gives a weaker
+  response). Claim: each further round of the same policy stimulus moves markets less. Dose:
+  the number of earlier easing announcements in the cycle. Outcome: the market's reaction to the
+  next one.
+- **P11 `difficulty-drop`** (thermodynamics of computation: computing has an energy cost, and a
+  computer whose output is worth less than its energy is switched off). Claim: a fall of
+  bitcoin's mining difficulty marks the exit of the marginal miners, whose forced coin sales are
+  then over; returns are higher in the following weeks. Dose: the difficulty change at each
+  adjustment (Coin Metrics community API). Outcome: BTC over the next four weeks.
+
+### Score (wide-11's filters, wide-10's six points; before any number)
+
+| # | F1 not announced | F2 not price-driven | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Nearest tested mechanism |
+|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|
+| P1 `public-capital` | pass (b): a premium | with controls (state and local budgets follow the cycle, which prices lead) | 1 (appropriations are law) | 2 | 1 (Belo and Yu's sample ends 2010) | 0 (about 310 quarters, fewer after norms and shifts) | 1 | 1 (no gate on public capital; W48 is private investment with the opposite sign) | -1 | **5** | new; W48 `inventory-build` (q-theory) the nearest |
+| P2 `maturity-wall` | pass (b) | with controls (firms pick maturities by the yield curve; the short share follows the cycle) | 1 (repayment dates are contracts; wide-12's D4 scored 0 because there the Treasury's choice was the mechanism) | 2 | 0 (no source for the equity premium) | 0 (about 290 quarters) | 1 | 1 | -1 | **4** | new; W38's if the cycle carries it |
+| P4 `coin-resuspension` | pass (a) | with controls (old holders sell into rallies) | 0 | 2 | 0 | 1 (weekly, 2012 on) | 1 | 1 (exchange-flow and hash-rate screens of info-1 are other doses) | -1 | **4** | new for coins; data in doubt |
+| P3 `liquidity-redundancy` | pass (b) | with controls | 0 | 2 | 1 (Greenwood 2005, sample to 2003) | 0 | 1 | 0 (corporate choices as timing: W46, W47, W48 dead) | -1 | 3 | W46 `ipo-heat` |
+| P7 `sentinel-calls` | pass (b) | with controls (officials speak more after market stress) | 0 | 2 | 0 | 1 (about 340 months) | 1 | 0 (workload counts as policy-risk meters: W27, W75; wide-49's M13) | -1 | 3 | W27 `congress-workload` |
+| P8 `duration-half-time` | pass (b) | with controls | 0 | 2 | 0 | 1 | 1 | 0 (unemployment as the bad-times dose: W71, W73 and its replication) | -1 | 3 | W73 |
+| P9 `free-surface` | pass (b) | with controls | 0 | 2 | 1 | 0 | 1 | 0 (credit booms and scarce intermediary capital: W68, W39) | -1 | 3 | W68 `credit-boom-breadth` |
+| P11 `difficulty-drop` | pass (a) | with controls (hash rate follows price) | 1 (the protocol sets the adjustment) | 2 | 0 | 1 | 0 (`hash_growth` screened by info-1 and slow-1) | 0 (wide-1's C4 killed; wide-15's X6 and X7 scored 0 and 1 because the adjustment keeps issuance steady) | -1 | 3 | wide-1 C4 |
+| P6 `capital-age` | pass (b) | with controls | 0 | 2 | 0 | 0 (about 100 annual rows, a very slow dose) | 1 | 0 (q-theory in other words: W48) | -1 | 2 | W48 `inventory-build` |
+| P5 `tightening-threshold` | **fail**: rate decisions are announced, and low returns after them would be a mispricing, not a premium (wide-20's P10 logic) | fails for bonds (a transform of a yield) | - | - | - | - | - | `fed-hiking` (dead, tested by a strategy) | - | filtered | `fed-hiking` |
+| P10 `stimulus-tolerance` | **fail**: announced doses, and the response is the price move on the day | - | - | - | - | - (a handful of rounds) | - | - | - | filtered | W20 `fed-purchase-flow` |
+
+Tie rule (wide-10): fewest data fetches, then the higher prior. **Top: P1 (5).** P2 and P4 tie
+at 4; P2 has the surer data (one FRED series against a metric the community tier may not
+carry), so the data reality check is done for **P1 and P2** (in the record, coverage only),
+with one availability probe for P4. No part B candidate is gated in this lane.
