@@ -96,7 +96,7 @@ Bold: material (mean above 0.013 and above 2 SE). Part A, pooled:
   in-sample k adds +0.007 a pair at 10-19 years (not material in any short cell), while the
   monthly expanding k takes about +0.021. The lead's adopted reading guidance (a rule-C check on
   fewer than 20 years favours the fast book by about 0.015-0.03 per market against rule X) is
-  unchanged in size; only its attribution moves.
+  unchanged in size; only its attribution moves (reworded by the lead, see "Lead's calls").
 
 ## Readings by the card
 
@@ -110,12 +110,27 @@ Bold: material (mean above 0.013 and above 2 SE). Part A, pooled:
 - **Old verdicts: none changes** (stated in advance). Rule X stays the headline; nothing here
   re-scores a record.
 
+## Lead's calls (Desktop lead 2026-12-07, after review; reversible by the owner)
+
+- The adopted rule-C reading note (rulec-speed-1) is **reworded**, as descriptive guidance, not
+  a rule: "for fast-vs-slow pairs on fewer than 20 years, the rule-C vs rule-X gap is expected to
+  favour the fast book by about 0.015-0.03 per market even without edge, mostly from rule X's
+  short-history handicap (rulec-speed-2) and partly from rule C's in-sample k; a rule-C pass
+  within that distance of the line is no evidence, and a rule-X fail within it is only weak
+  evidence against the fast book".
+- Rule X stays the headline rule (`docs/DECISIONS.md`, 2026-12-02); no rule change.
+- Counts unchanged by this lane. Main after #381: 134 mechanisms, 94 gates, bar 0.10 / 134 =
+  0.00075 (the "133 / 92" of older entries is stale; committed `tries.md` rows not edited).
+
 ## Card against run (deviations and disclosures)
 
 - None in models, books, variants, draws (100 a market and model in A; 100 a cell in B, no switch
   needed: run 19:11-19:46 UTC, one run, `--log`) or readings.
 - `garch` 10 years: 2 of 100 series had no 5-year scored window and were dropped (counted in the
-  JSON); every other cell kept 100.
+  JSON); every other part-B cell kept 100.
+- Part A, `gjr` on WEAT: 4 of 100 simulated series gave no 5-year scored window and were dropped
+  (WEAT's `kept` 96 in the JSON; the pooled draws average the other 25 markets for those 4
+  draws); every other market and model kept 100.
 - X-hist3's longer series gives the same sleeve returns in the scored window as the base series
   (checked per draw: max difference 0).
 - The card's real pooled number: rulec-speed-1 quoted +0.047; the exact mean of #347's 26
@@ -161,4 +176,4 @@ not remove the handicap.
   fairer rule X on short histories).
 - Note for the lead (no rule change proposed): the adopted reading guidance stands in size; its
   wording "rule C flatters" could say "the gap between the rules favours the fast book", since
-  most of it is rule X's handicap.
+  most of it is rule X's handicap. Done: see "Lead's calls" above.

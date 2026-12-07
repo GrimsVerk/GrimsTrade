@@ -1165,8 +1165,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     or a block bootstrap of the real returns, for the real C-X gaps.
   - DEEPER (rulec-speed-2, low priority): why a noisy unbiased expanding k costs Sharpe under the
     null; a k shrunk toward a cross-market prior as a fairer rule X on short histories.
-  - Lead to decide (wording only): the adopted rule-C reading guidance stands in size; most of
-    the gap is rule X's handicap, not rule C's flattery.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the adopted
+    rule-C reading note is reworded (descriptive guidance, not a rule): "for fast-vs-slow pairs
+    on fewer than 20 years, the rule-C vs rule-X gap is expected to favour the fast book by
+    about 0.015-0.03 per market even without edge, mostly from rule X's short-history handicap
+    (rulec-speed-2) and partly from rule C's in-sample k; a rule-C pass within that distance of
+    the line is no evidence, and a rule-X fail within it is only weak evidence against the fast
+    book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
+    gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
 ## Lane queue (each from `main`)
 
