@@ -74,14 +74,18 @@ G `fc-ewma10` in the other DGPs (mean over draws; SE 0.003-0.011):
   window's return signs. A planned-share constant k (`fastcap1.solve_k` on the window's own
   forecast sigmas, no return sign) gives the same flattery (`iid` null 10 y: F +0.049 against
   +0.048; `garch-slow` planted 10 y: +0.044 against +0.047; 30 y: +0.019 against +0.020; G within
-  0.004 everywhere). Under the null the rule-X fast book's mean Sharpe is below 0 by more than its
-  costs (`iid` 10 y: -0.063, rule C -0.015; sigma52 -0.021 against +0.002), so part of the gap is
-  a handicap of the monthly re-solved k on few years, not only a gain of the in-sample one. Why the
+  0.004 everywhere). Under the null the rule-X fast book's mean Sharpe is below 0 (`iid` 10 y:
+  -0.063, rule C -0.015; sigma52 -0.021 against +0.002; SE about 0.03 each, so these levels are
+  not established, only the paired difference F is; the review's zero-cost rerun of the same 100
+  draws gave X fast -0.051, so costs are about 0.012 of it), so part of the gap may be a handicap
+  of the monthly re-solved k on few years, not only a gain of the in-sample one. Why the
   re-solves cost more for the fast forecast is not decomposed here (its sigma distribution is
   wider and more skewed, so a k solved on one to a few years of it moves more).
-- **Speed and length.** In all but one cell the order of F is EWMA 10 > EWMA 21 > EWMA 63 >
-  sigma52 (the exception: `garch-slow` null at 16 y, sigma52 +0.018 above EWMA 63 +0.015), and F falls with length roughly like 1 / years. Rule X's fast book holds a little less
-  than the target (0.645-0.675) and less than the slow book (0.666-0.709), as on #347's markets
+- **Speed and length.** In all but two cells the order of F is EWMA 10 > EWMA 21 > EWMA 63 >
+  sigma52 (the exceptions: `garch-slow` null at 16 y, sigma52 +0.018 above EWMA 63 +0.015;
+  `garch` null at 10 y, sigma52 +0.023 above EWMA 63 +0.020), and F falls with length roughly
+  like 1 / years. Rule X's fast book holds a little less than the target (0.645-0.677) and less
+  than the slow book (0.666-0.709), as on #347's markets
   (0.640 against 0.685).
 - **The four ETFs (`real4`).** On each ETF's own absolute returns with random signs, expected G
   is +0.013 to +0.031 (null) and +0.015 to +0.019 (planted), SD 0.05-0.10. The real G (CANE +0.268,
@@ -121,7 +125,7 @@ the 23 indices: 30 years; US-A: 50); "within noise" adds 2 SD / sqrt(N).
 |---|---|---|---|---|---|---|---|
 | fastcap-1 (#253) `fc-ewma10`, `fc-range10` | six 28.7 y (one sleeve); US-A 63 y | twin only (fast books X) | K3 kills (six d -0.182, SE 0.073: 0.109 short of -1 SE); K2 crash (not covered) | against the fast book (twin F +0.009 at 30 y) | no (0.009 < 0.109) | no (+0.009 + 2 x 0.022 = 0.053 < 0.109) | d -0.147, still K3 |
 | reshare-1 (#256) `rs-42` | six 28.7 y; US-A shown | both | K3 kills (d -0.063, SE 0.054; 0.009 below the line) | G `rs-42` about 0 (-0.003 at 30 y) | no | **yes in principle** (2 x 0.030 = 0.060 > 0.009) | -1.32 SE: deeper, no change |
-| fastcap-stocks-1 (#266) `fc-ewma10` | 23 non-US indices, mostly about 30 y | both | K4 kills (8 of 23, 9 needed); K3 holds by 0.003 (D -0.029, SE 0.032) | toward the fast book (G +0.007) | K3 **could flip to a kill** (0.003 < 0.007); K4 kill can only deepen by bias; verdict (dead) unchanged | K4: yes (one market) | 9 of 23 under X (the count went the other way: noise) |
+| fastcap-stocks-1 (#266) `fc-ewma10` | 23 non-US indices, mostly about 30 y | both | K4 kills (8 of 23, 9 needed); K3 holds by 0.003 (D -0.029, SE 0.032) | toward the fast book (G +0.007) | K3 **could flip to a kill** (0.003 < 0.007); K4 kill can only deepen by bias; verdict (dead) unchanged | K4: yes (one market) | 9 of 23 under X (the count went the other way: noise); K3 holds under X (D -0.029, -0.91 SE; C minus X +0.001, SE 0.006) |
 | fastcap-stocks-1 `rs-42` | same | both | K1 kills (crash, not covered); K3 holds by 0.005 | about 0 | no | yes (2 x 0.030 / sqrt 23 = 0.013 > 0.005); verdict dead on K1 | K1, K3, K4 under X |
 | calm-drag-2 (#269) `gc-ewma10` (fast cap only on weak-trend spikes) | 23 non-US indices | both | G1 kills (D -0.004, needs +0.019: 0.023 short) | toward the gated book (at most G `fc-ewma10`) | no (a kill that X can only deepen) | no | not re-scored |
 | conformal-1 `aci-main` (no k) | six, US-A | twin only (weekly sigma52) | K1, K2 kill (breaches, drawdown: not covered); K3 holds (d -0.000) | against ACI (twin F +0.009) | no | no | K3 +0.047 for ACI under X |
@@ -138,8 +142,11 @@ gaps +0.15 to +0.27.
 ## Card against run (deviations and disclosures)
 
 - None in DGPs, books, draws (200 a cell, `iid` 100; the timing run gave about 26 minutes with 4
-  workers, under the card's 60-minute switch), seeds, quantities or readings. No series dropped
-  (all 5,200 kept).
+  workers, under the card's 60-minute switch), quantities or readings. No series dropped
+  (all 7,600 kept).
+- Seeds (noted in review): the code seeds each draw with `SeedSequence([20261207, cell, draw])`
+  rather than `SeedSequence(20261207).spawn(...)`; equally reproducible and fixed before the run,
+  but not the card's wording.
 - The first launch failed before any computation (the shell lacked `/usr/bin/time`); relaunched
   unchanged. Run 14:58-15:29 UTC, one run, `--log`.
 - **Post hoc, not on the card:** the planted-share check (`lib/rulecspeed1_posthoc.py`, 100 draws
@@ -179,8 +186,8 @@ constant k, not the share matching; no old verdict can change through it.
 ## Follow-ups
 
 - DEEPER (methods, low priority): why rule X's monthly re-solved k costs the fast book Sharpe
-  under the null (X's fast book is below 0 by more than its costs at 10 years): a rule-X variant
-  with a longer warm-up, a rolling instead of an expanding window, or k re-solved yearly, on the
+  under the null (X's fast book is below 0 at 10 years, point estimate, SE about 0.03): a
+  rule-X variant with a longer warm-up, a rolling instead of an expanding window, or k re-solved yearly, on the
   same synthetic cells. Would say whether rule X can be made fairer to fast forecasts on short
   histories.
 - DEEPER (methods): the real C-X gap is three to four times the synthetic expectation on #347's
@@ -190,3 +197,15 @@ constant k, not the share matching; no old verdict can change through it.
 - Convention note for the lead: rule X stays the right headline. For a fast-vs-slow pair on
   fewer than 20 years a rule-C check is expected to favour the fast book by about 0.015-0.03 per
   market, so a rule-C pass within that of the line is no evidence.
+
+## Lead calls (desktop lead, 2026-12-07)
+
+- The post hoc `note` row rewritten (`|` -> `/` in its cell keys) before its first commit is
+  acceptable: append-only applies to committed rows, and the rewrite is disclosed above. Git
+  history has no version of that row with vertical bars.
+- **Convention note adopted as reading guidance** (descriptive, not a rule change; rule X stays
+  the headline): for fast-vs-slow pairs on fewer than 20 years, a rule-C check is expected to
+  favour the fast book by about 0.015-0.03 per market; a rule-C pass within that distance of the
+  line is no evidence.
+- Nothing re-scored; counts unchanged (main: 132 mechanisms, 91 gates, bar 0.10 / 132 =
+  0.00076).

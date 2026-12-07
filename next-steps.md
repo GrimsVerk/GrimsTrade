@@ -1003,6 +1003,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   +0.047 gap; the four ETFs' real gaps sit at the 94th-100th percentile. No old verdict can
   change through it (fastcap-stocks-1's K3 margin 0.003 is under the bias, but that book is dead
   on K4).
+  - Lead's calls (rulec-speed-1): the post hoc note row rewritten (`|` -> `/`) before its first
+    commit is acceptable (append-only applies to committed rows; disclosed). Convention note
+    ADOPTED as reading guidance (descriptive, not a rule change): for fast-vs-slow pairs on fewer
+    than 20 years, a rule-C check is expected to favour the fast book by about 0.015-0.03 per
+    market; a rule-C pass within that distance of the line is no evidence. Counts unchanged (132
+    mechanisms, 91 gates, bar 0.00076).
   - DEEPER (rulec-speed-1, low priority): why rule X's monthly k costs the fast book Sharpe under
     the null on short histories (longer warm-up, rolling window, yearly re-solve; same cells).
   - DEEPER (rulec-speed-1): a DGP where returns co-move with volatility (time-varying edge or
