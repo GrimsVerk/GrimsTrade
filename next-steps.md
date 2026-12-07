@@ -857,6 +857,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
     centre on the weekly TFF designs.
 
+- DONE wide-57 (WIDER lane, PR #370; `research/wide-57.md`): twelve methods from other sciences
+  (seismology, ecology, epidemiology, hydrology, information theory) as timing doses; the
+  brief's price-based directions are F2 fails here and each already has a record. W93
+  `fear-quake` (Gutenberg-Richter b-value / Hill index of the VIX's daily rises -> SPY four-week
+  return, jump-tail premium reading) **fails**: t +1.21, rank 1 of 41 shifted (null leaning
+  away, median -0.63), 8 of 41 phase; halves +0.33 / +0.45; ln VVIX control +0.56. W94 not used.
+  Count proposed: W93 new (132 mechanisms, 89 gates, bar 0.00076); lead decides.
+  - WIDER (wide-57): "other sciences on prices" is spent; a next lane needs a non-price state
+    variable with a premium reading (A3 credit-slowing stays parked as W61's mechanism).
+  - DEEPER (wide-57, methods): order-statistic doses (Hill, quantiles, maxima of a trailing
+    window) move in steps (37% zero weekly changes in W93's); calibrate phase / IAAFT surrogates
+    on synthetic step doses, as #272 did for spike doses.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale

@@ -1442,3 +1442,19 @@ under W9's mechanism (`dealer-backlog`, the Grossman-Miller premium), not new; W
 unused to the lead. **131 mechanisms, 29 tested by a strategy, none passed; 88 gates (main's 87
 plus W88), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 131 = 0.00076.** Record `wide-54.md`.
+
+## Count after W93 (wide-57, 2026-12-07; on `main` after W88, #364; desktop run; W93 new by the card's proposal, lead decides)
+
+W93 `fear-quake` (seismology's Gutenberg-Richter b-value, estimated as the Hill index of the 25
+largest of 252 daily VIX log rises, read as a jump-tail premium: SPY log return over T+1 .. T+29
+on that index; controls rv4, rv52, c4, c52; NW 4; 1,652 weekly rows 1994-02 .. 2025-09;
+predicted b > 0) **fails on the t and the surrogate rank**: b +0.018, t +1.21; rank of t 1 of
+41 earlier-dose calendars (k 27..105 weeks; shifted median -0.63, SD 0.78) and 8 of 41 phase
+surrogates (both gating, acf1 0.972, end gap 0.44; IAAFT 12 shown); #272 regime line at the
+2009 cut FLAG easy side (2017 cut no flag, shown); halves 1994-2009 +0.33, 2010-2025 +0.45.
+R93 (EFA and EEM) not run. W94 not used. Inputs from the desktop cache (no download; cached
+Yahoo files only). **If counted new (the card's proposal): 132 mechanisms, 29 tested by a
+strategy, none passed; 89 gates (main's 88 plus W93), five kill-only passes (W32, W36, W45, W53,
+W73), each killed by its replication; family bar p < 0.10 / 132 = 0.00076**; under W11's
+mechanism: 131 mechanisms, 89 gates, bar 0.00076. wide-55 and wide-56 (open) add their gates in
+the lead's merge order. Record `wide-57.md`.
