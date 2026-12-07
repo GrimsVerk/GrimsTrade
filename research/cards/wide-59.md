@@ -1,6 +1,6 @@
 # wide-59 card: housing as consumption and as construction, two state variables screened on data and look-ahead before any number; gates W97 `shelter-share` (does the share of consumption spent on housing, Piazzesi, Schneider and Tuzel's composition-risk state, forecast the US market's next-month excess return?) and W98 `starts-gap` (do housing starts as known, against their own past ten years, forecast it?)
 
-Lane `wide-59` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (20:14-20:30 UTC), **before
+Lane `wide-59` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (20:00-20:15 UTC; pushed 67a7806 at 20:15:37 UTC, the first commit of branch `wide-59`), **before
 any dose-outcome number was read or computed and before any dose value of either gate was
 printed**. Gate ids **W97** and **W98** (held by the lead for this lane).
 
