@@ -13,6 +13,7 @@ ranks, wave statistics of the family across k, and (N arms) a nested IAAFT rank.
     SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D80h1
     SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D51
     SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py report    # -> results/
+    SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py posthoc   # post hoc lines
 
 The pure functions (top) read no file, price or network; randomness comes only from the
 `numpy.random.Generator` passed in.
@@ -663,10 +664,103 @@ def markdown(doc: Mapping[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+THIN = (25, 39, 53, 67, 81, 95)  # post hoc: shifts further apart than the 12-month overlap
+
+
+def dose_memory(
+    gen: str, n: int, seed: Sequence[int], real: np.ndarray | None = None
+) -> dict[str, Any]:
+    """Post hoc, dose side only: mean lag-1 autocorrelation and mean correlation rho_k of the
+    row months' dose with its own shifted copies, over the first batch of a cell's draws."""
+    far = gen in PHI
+    n_raw = n + (KMAX_FAR if far else KMAX) + (0 if gen == "SD" else WINDOW)
+    raw = raw_batch(np.random.default_rng(list(seed)), gen, n_raw, BATCH, real)
+    out = {}
+    for arm, d in arms_of(gen, raw).items():
+        x0 = lagged(d, n, 0)
+        z0 = (x0 - x0.mean(axis=0)) / x0.std(axis=0)
+
+        def rho(k: int, d: np.ndarray = d, z0: np.ndarray = z0) -> float:
+            xk = lagged(d, n, k)
+            return float(((xk - xk.mean(axis=0)) / xk.std(axis=0) * z0).mean())
+
+        rk = [rho(k) for k in SHIFTS]
+        out[arm] = {
+            "acf1": round(rho(1), 3),
+            "rho_min": [int(SHIFTS[int(np.argmin(rk))]), round(min(rk), 3)],
+            "rho_25": round(rk[0], 3),
+        }
+    return out
+
+
+def posthoc() -> None:  # pragma: no cover - needs the run's files
+    """Post hoc lines (not on the card), from the stored per-draw statistics: the thinned family,
+    the rough number of independent placebos, the doses' memory, and where W80's real 1-month
+    family sits."""
+    out = out_dir()
+    data = load()
+    real = json.loads((out / "shift-wave-1-real.json").read_text())
+    obs1 = observed(real["checks"]["D80h1"]["ts"])
+    thin = [SHIFTS.index(k) for k in THIN]
+    lines = [
+        "# shift-wave-1: post hoc lines (not on the card)",
+        "",
+        "From the stored per-draw statistics of the one run; `research/lib/shiftwave1.py posthoc`.",
+        "Thinned family: k = 25, 39, 53, 67, 81, 95 (rank 1 of 7, nominal 14.3%). Independent",
+        "placebos (rough): 1 / P(rank 1 of 41) - 1. Dose memory: mean over the cell's first 200",
+        "draws of the lag-1 autocorrelation and of rho_k (row months against the shifted copy).",
+        "",
+        "| Cell / arm | thinned, rank 1 of 7 (MC SE) | over nominal | rank <= 2 of 41 over nominal"
+        " | independent placebos (rough) | dose acf1 | rho_k at 25 | lowest rho_k (at k) |",
+        "|---|---:|---:|---:|---:|---:|---:|---|",
+    ]
+    pct = []
+    for design in DESIGNS:
+        des = data["designs"][design]
+        for gen in CELLS[design]:
+            res = _cell(out, design, gen)
+            seed = (SEED, DESIGNS.index(design), GENERATORS.index(gen))
+            mem = dose_memory(gen, des.n, seed, data["real"].get(gen))
+            for arm, cell in res.items():
+                t0, ts = cell["t0"], cell["ts"]
+                top = rank_top(t0, ts)
+                p7, se7 = rate_se(float((rank_top(t0, ts[:, thin]) == 1).sum()), len(t0))
+                p1 = float((top == 1).mean())
+                m = mem[arm]
+                lines.append(
+                    f"| {design}/{gen}/{arm} | {100 * p7:.1f} ({100 * se7:.1f}) | {7 * p7:.2f} | "
+                    f"{float((top <= 2).mean()) / NOMINAL:.2f} | {1 / p1 - 1:.1f} | "
+                    f"{m['acf1']:+.3f} | {m['rho_25']:+.2f} | {m['rho_min'][1]:+.2f} "
+                    f"({m['rho_min'][0]}) |"
+                )
+                if design == "D80h1":
+                    ws = {**wave_stats(ts), "median": np.median(ts, axis=1), "max": ts.max(axis=1)}
+                    pct.append(
+                        f"| {design}/{gen}/{arm} | "
+                        + " | ".join(f"{percentile_of(v, ws[k]):.1f}" for k, v in obs1.items())
+                        + " |"
+                    )
+    lines += [
+        "",
+        "W80's real dose against the 1-month outcome (the D80h1 code check's family): "
+        + ", ".join(f"{k} {v:.2f}" for k, v in obs1.items())
+        + ". Percentile among the draws:",
+        "",
+        "| Cell / arm | " + " | ".join(obs1) + " |",
+        "|---|" + "---:|" * len(obs1),
+        *pct,
+        "",
+    ]
+    (RESULTS / "shift-wave-1-posthoc.md").write_text("\n".join(lines))
+    print("\n".join(lines))
+
+
 if __name__ == "__main__":  # pragma: no cover
     if len(sys.argv) > 2 and sys.argv[1] == "run":
         run(sys.argv[2], tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ())
     elif len(sys.argv) > 1 and sys.argv[1] == "report":
         report()
+    elif len(sys.argv) > 1 and sys.argv[1] == "posthoc":
+        posthoc()
     else:
         raise SystemExit(__doc__)
