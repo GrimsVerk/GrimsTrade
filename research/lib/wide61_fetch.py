@@ -1,4 +1,4 @@
-"""Lane wide-61: fetch the inputs of gates W101 `invest-rate` and W102 `public-capital` into the cache.
+"""Lane wide-61: fetch the inputs of gates W101 `invest-rate` and W102 `public-capital`.
 
 - Philadelphia Fed real-time data set, quarterly vintages of real business fixed investment
   (`rinvbfQvQd.xlsx`) and real output (`routputQvQd.xlsx`) -> `wide-61/phil/2026-12-07/`
