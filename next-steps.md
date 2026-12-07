@@ -697,6 +697,38 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-up (lead's call, small): allow one fetch of `cumMvMd.xlsx` (about 1 MB; robots.txt
     read by wide-50) plus FRED `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
     re-run `research/lib/wide50.py` and compare `results/capacity-drop.md` with the record.
+- DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
+  study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
+  IAAFT of W83's dose, linear trend, random walk; ln RV, level RV, no-variance-control
+  designs). The full gate rule is sized (2.1-3.5% stationary; at the nominal level for trending
+  doses, 5.0% TR, 4.2% RW), the phase rank is not mis-sized (4.7-6.2%), the shifted rank alone is 9-25%, and the NW t is not sized for persistent
+  doses (P(t <= -2) 6.4% at W83's acf, 4.5% for W83's spectrum; NW 24 still 4.3%). Skew is not
+  the cause (level RV is better sized). No rule change; W83 unchanged.
+  - OWNER (open proposal, not adopted; lead's call, variance-null-1 card rule 3(d)): card's
+    proposal as written: a stricter t for variance gates with a persistent dose, at the
+    generator's 2.28% quantile (-2.51 AR, -2.36 IV, so about abs 2.4-2.5). Lane's view beside it:
+    (a) also holds (G 2.1-3.5%), so the full rule already keeps its size through the ranks; the
+    stricter bar matters mainly for t read alone (shown cells).
+  - Lead's call (variance-null-1, reversible by the owner): (e) phase-only rejected (trend dose
+    9.4%; the shifted rank brings the rule back to 5.0%): keep "both". Its power study is not
+    queued.
+  - DEEPER (variance-null-1, conditional): detrended surrogates for trending doses (phase and
+    IAAFT both 9.5% on a linear trend); only if a future variance gate's dose has end gap > 1.
+- DONE combo-3 (#352, DEEPER, do not redo): a diagnosis of where each logged block fails, then
+  two state-switched combinations (`research/combo-3.md`): `bw-ew` (`tsmom12` while a third or
+  less of the book is in trend, equal weight otherwise; deep-1's untested `breadth-gate`) and
+  `bw-ov` (that book under the `own_vol_70` rule). **Both dead, killed by the card's insurance
+  rule**: `bw-ew` +0.012 vs `tsmom12` (SE 0.062, z 0.19; 2008 window -21.2% vs -3.6%, because
+  TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
+  on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
+  15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
+  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
+    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
+    the dot-com bust).
+  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
+    two independent eras).
+  - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
+    six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
 - DONE panel-power-1 (DEEPER methods lane; PR #348; Lane queue 14(g1) power part and
   shift-wave-2's power follow-up; descriptive, no verdict or count change, nothing adopted):
