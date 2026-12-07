@@ -358,6 +358,9 @@ def summarise(r: Mapping[str, np.ndarray]) -> dict[str, dict[str, float]]:
             row[f"single_{lab}"] = float(100 * passes(t0, fam, sg).mean())
             row[f"both_{lab}"] = float(100 * passes(t0, fam, sg, r["PH"]).mean())
             row[f"rank_{lab}"] = float(100 * (rank_pred(t0, fam, sg) <= 2).mean())
+            # post hoc (not on the card): the t judged against the family's own median
+            cen = (sg * (t0 - med) >= 2) & (rank_pred(t0, fam, sg) <= 2)
+            row[f"cent_{lab}"] = float(100 * cen.mean())
         row["w86_pattern"] = float(100 * ((med <= -1.28) & (fam < 0).all(axis=1)).mean())
         row["med_le_128"] = float(100 * (med <= -1.28).mean())
         out[f] = row
@@ -531,6 +534,37 @@ def sim_report() -> str:  # pragma: no cover - needs the cache
     return "\n".join(lines)
 
 
+def posthoc_report() -> str:  # pragma: no cover - needs the cache
+    """Post hoc (not on the card): the same draws (same seeds) with the centred rule
+    sign * (t - median of the family) >= 2 and rank <= 2 within the family."""
+    lines = [
+        "# regime-null-1, post hoc: centred t against each family (not on the card)",
+        "",
+        "Written after `regime-null-1-sim.md` had been seen. Same seeds, so the same draws as the",
+        "card's tables. Rule: s (t - median of the family's 40 placebo t) >= 2 and rank <= 2 of 41",
+        "within the family (#248's remedy A applied to each family). Rates in %.",
+        "",
+        "| Design | Cell | F0 b<0 / b>0 | F1 | F2 | B |",
+        "|---|---|---|---|---|---|",
+    ]
+    for loader in (design_d86, design_d58, design_d46):
+        d, dose = loader()
+        real = grid_dose(dose, d.g0, int(d.c.max())) if d.name == "D86" else None
+        cells = CELLS + ([Cell("R", 1000)] if d.name == "D86" else []) + POWER
+        for cell in cells:
+            sm = summarise(run_cell(d, cell, real))
+            if cell.name in ("P-", "P+"):
+                lab = "neg" if cell.name == "P-" else "pos"
+                vals = [f"{sm[f]['cent_' + lab]:.1f}" for f in FAMS]
+            else:
+                vals = [f"{sm[f]['cent_neg']:.1f} / {sm[f]['cent_pos']:.1f}" for f in FAMS]
+            lines.append(f"| {d.name} | {cell.name} | " + " | ".join(vals) + " |")
+            print(d.name, cell.name, "done", flush=True)
+    lines.append("")
+    lines.append("P- / P+ rows: pass rate on the planted sign (power).")
+    return "\n".join(lines)
+
+
 def main(arg: str) -> None:  # pragma: no cover - needs the cache
     RESULTS.mkdir(exist_ok=True)
     if arg == "real":
@@ -539,8 +573,11 @@ def main(arg: str) -> None:  # pragma: no cover - needs the cache
     elif arg == "sim":
         text = sim_report()
         (RESULTS / "regime-null-1-sim.md").write_text(text + "\n")
+    elif arg == "posthoc":
+        text = posthoc_report()
+        (RESULTS / "regime-null-1-posthoc.md").write_text(text + "\n")
     else:
-        raise SystemExit("usage: regimenull1.py real|sim")
+        raise SystemExit("usage: regimenull1.py real|sim|posthoc")
     print(text)
 
 
