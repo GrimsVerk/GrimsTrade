@@ -650,6 +650,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     outcome with persistent controls (shift-wave-1's machinery); W83 sat at rank 1 shifted, 3
     phase.
   - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
+- DONE fastcap-nonstock-1 (#347; Lane queue 11 open (a), do not redo): the 10-day EWMA cap and
+  the 42-weekday re-share on 26 single non-stock daily markets (3 US Treasuries, 8 floating FX, 3
+  euro govt bond ETFs, 12 single-commodity ETFs), own volatility-scaled crash calendars, rule X at
+  0.66: **dead, both books**. Fast cap K3 (D -0.062, SE 0.035, -1.78 SE; crash loss per unit share
+  0.61 of slow own-vol's, less lost than its twin through the rebound; 11 of 26 ahead); under rule C it would pass all four
+  (D -0.015, 16 of 26). Re-share K1 (0.88) and K3 (-1.51 SE). Cost concentrated in government
+  bonds (US Treasuries -0.24, 0 of 3 ahead, both k rules). 25 tries rows, no mechanism or gate.
+  Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair
+  (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
+  FX + commodities only (chosen after seeing classes) needs new markets and its own card.
 - DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
   study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
   IAAFT of W83's dose, linear trend, random walk; ln RV, level RV, no-variance-control
