@@ -215,8 +215,9 @@ def pinned_literals(tree: ast.AST) -> list[int]:
             if PINNED.search(n.value):
                 out.append(n.lineno)
             continue
-        parts = _parts(n)
-        if parts and any(_ANYWHERE.search(s) or _START.match(s) for s in _joined(parts)):
+        if not isinstance(n, ast.expr) or not (parts := _parts(n)):
+            continue
+        if any(_ANYWHERE.search(s) or _START.match(s) for s in _joined(parts)):
             out.append(n.lineno)
     return out
 
