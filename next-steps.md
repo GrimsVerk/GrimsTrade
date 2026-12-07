@@ -860,7 +860,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE eng-pins-1 (engineering, Lane queue 5 (g) "Left"; no try logged): every folder pinned by
   date now has one constant in `research/lib/snaps.py` (`FRENCH_PIN`, `SHILLER_PIN`, `CBOE_PIN`,
   `FEAR_GREED_PIN`, `PHILLY_RTDSM_PIN`, and `FRENCH_WIDE49_PIN` for wide-50's `french/2026-12-07`),
-  used by 31 research modules instead of the spelled-out paths; `tests/test_cache_picks.py` now
+  used by 32 research modules (wide54 swapped at review) instead of the spelled-out paths; `tests/test_cache_picks.py` now
   fails on a dated literal under any of those top-level folders (also `("cboe", "<date>")` tuples
   and call arguments). Pure refactor: old and new module ASTs are equal once the pins are inlined
   and path joins flattened; no `src/` change. Not covered: lane-owned copies
