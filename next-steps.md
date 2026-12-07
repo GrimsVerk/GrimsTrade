@@ -661,6 +661,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
   FX + commodities only (chosen after seeing classes) needs new markets and its own card.
 
+- DONE wide-53 (WIDER lane, PR #353): twelve mechanisms on when to hold or reduce risk from
+  unused fields (hydraulics, nephrology, fisheries science, dendrochronology, fire science,
+  volcanology, toxicology, entomology, aerodynamics, electrochemistry) plus wide-52's M3 and M7,
+  scored before any number (`research/cards/wide-53.md`); two gated, both dead on the sign: W86
+  `vol-seller-load` (leveraged funds' net short in VIX futures to SPY's next four weeks: t -0.78,
+  ranks 6/41 shifted, 29/41 IAAFT) and W87 `basis-load` (wide-52's M3, leveraged funds' Treasury
+  net short to TLT variance: t -0.77, ranks 23/41, 27/41; variance null sizing unverified).
+  Counts by the card's call (lead decides; W22's is the reviewer option for both): 133 / 29 / 86
+  gates with #341 and #349, bar 0.10 / 133 = 0.00075. Record `research/wide-53.md`.
+  - WIDER (wide-53): N4 `dealer-cushion` (TFF dealers' net in E-mini S&P to SPY return, score 4,
+    cached, unseen); N3 `position-concentration` still parked.
+  - DEEPER (wide-53, method, for variance-null-1 / shift-wave): W87's IAAFT family three times
+    as wide as its shifted family on a dose with acf 0.995; W86's shifted family entirely below
+    zero on a return outcome with rho_k at most 0.21.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
