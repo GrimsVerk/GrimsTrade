@@ -29,6 +29,7 @@ import long_macro as lm  # noqa: E402
 import long_macro_fetch as mf  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_build as lxb  # noqa: E402
+from snaps import SHILLER_PIN  # noqa: E402
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
@@ -112,7 +113,7 @@ def us_yields() -> dict[str, Series]:
     """Shiller monthly: dividend yield D/P and earnings yield E/P (percent), US, 1871 on."""
     import xlrd  # type: ignore[import-untyped]
 
-    p = mf.lxf.cache_root() / "shiller" / "2026-11-12" / "ie_data.xls"
+    p = mf.lxf.cache_root() / SHILLER_PIN / "ie_data.xls"
     sheet = xlrd.open_workbook(str(p)).sheet_by_name("Data")
     dp: Series = []
     ep: Series = []

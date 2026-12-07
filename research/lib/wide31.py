@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from snaps import FRENCH_PIN  # noqa: E402
 from wide27 import acf1, null_stats, parse_factors, ym  # noqa: E402
 from wide27 import mi as mi  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
@@ -44,8 +45,8 @@ RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 INVENTORY = "wide-31/fred/2026-12-02/INVCMRMTSPL.csv"
 FDIC_DIR = "wide-31/fdic/2026-12-02"
-FACTORS = "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip"
-DAILY = "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip"
+FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
+DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 
 LAST = mi(2025, 10)
 SHIFTS = tuple(range(25, 104, 2))

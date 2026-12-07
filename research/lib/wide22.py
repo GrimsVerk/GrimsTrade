@@ -31,12 +31,13 @@ import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
 import wide22_events as ev  # noqa: E402
+from snaps import FRENCH_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 LAST = date(2025, 10, 31)  # lane rule: nothing after this date is read
 EIA_REL = "wide-22/2026-11-25/eia/T07.06.csv"
-FRENCH_REL = "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip"
+FRENCH_REL = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 LAGS = 3
 POST = 2011 * 12  # 2011-01: first usage month after the paper's sample
 

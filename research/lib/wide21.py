@@ -30,6 +30,7 @@ import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
 import wide21_events as ev  # noqa: E402
+from snaps import SHILLER_PIN  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -39,7 +40,7 @@ LAST = date(2025, 10, 31)  # lane rule: nothing after this date is read
 SNAP = "2026-11-25"
 SILSO = "https://www.sidc.be/SILSO/INFO/snmtotcsv.php"
 SILSO_REL = f"wide-21/silso/{SNAP}/SN_m_tot_V2.0.csv"
-SHILLER = "shiller/2026-11-12/ie_data.xls"
+SHILLER = f"{SHILLER_PIN}/ie_data.xls"
 
 XFn = Callable[[int], float]
 YFn = Callable[[int], float]
