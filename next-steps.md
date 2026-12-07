@@ -897,6 +897,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (DROPPED, lead's call; marked in combo-3's entry above);
   optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
   insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
+- DONE eng-divcheck-1 (engineering, decision support; no try logged; runner untouched):
+  `scripts/check-distributions.py`, an offline check that learns each ETF's distribution cadence
+  from its own stored history (cadence, paying months, session-of-month window) and flags an
+  expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
+  2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
+  - OWNER: wire it into the daily runner or a workflow (a problem line / scoreboard note when it
+    exits 1)? Not done here; needs the owner's yes and the daily dry run.
+  - CODE (low priority): match a distribution that slips across a month end to the month it
+    belongs to; today it counts for the calendar month of its ex-date only.
+  - CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
+    extra) counts as that month's distribution, so once it is stored a still-absent
+    session-1 row shows as "present, late" (exit 0); match the window's distribution only.
 
 - DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
   gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
@@ -951,6 +963,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
   - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
     design.
+- DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
+  unused fields, no positioning-report dose, all on a held asset's return; W89 `foreign-tide`
+  (Treasury TIC: foreigners' net purchases of US stocks over gross, known three months late ->
+  next month's US Mkt-RF, 1985-12 .. 2023-03) **fails on the sign**: t -1.11, rank 38 of 41
+  shifted, 36 of 41 IAAFT. Lead's call: W89 under W23's mechanism (foreign capital flow price
+  pressure), one gate, no mechanism: 132 mechanisms, 29 tested by a strategy, 91 gates (after
+  wide-55's W90 / W91), five kill-only passes, bar 0.00076. W92 returned unused to the lead.
+  - WIDER (wide-56): M4 `vault-flow` (central banks' gold purchases -> gold, score 4) if a
+    keyless history of official gold reserves exists; card first.
+  - OWNER (wide-56, parked by the lead): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
+    contact e-mail in the User-Agent under SEC's access policy; only with an approved bot address.
+
 - DONE regime-null-2 (DEEPER methods lane, PR #371; `research/regime-null-2.md`): a null for
   the t itself (regime-null-1's follow-up): the dose kept fixed, outcome and controls
   block-permuted within the regimes cut at 2009-01, pass if the true t beats all but 2/41 of 399
