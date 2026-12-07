@@ -73,7 +73,8 @@ Power at r2 1% for b > 0: HG t alone 64.9, shifted only 58.3, **full rule 51.1**
   true t's null. By the card's letter "steps matter" for it in QG (21.4 against G's 18.5), but QG's
   acf is also higher (0.992 against 0.973), so that difference is not attributable to steps
   (reading, post hoc). With t >= 2 the shifted family alone stays under the lines in the
-  synthetic cells but **not for the real dose (R 8.0%, b > 0 8.6%)**: the surrogate family is
+  synthetic cells but **not for the real dose (R 8.0%, b > 0 8.6%; block SE about 2 points,
+  see Reading)**: the surrogate family is
   what keeps W93-like gates at size, as #207's "both for acf >= 0.8" intends.
 - Full rule conservative by the card's line: no.
 
@@ -87,7 +88,14 @@ Power at r2 1% for b > 0: HG t alone 64.9, shifted only 58.3, **full rule 51.1**
   true t SD of 1.53 and t >= 2 alone in 10% of draws per sign (synthetic 5-8%), and both
   surrogate families widen with it (SD 1.47). That is what the synthetic doses miss (the real
   dose's level shifts and heavy weeks, not its zero changes; descriptive, not tested). The
-  rotations are correlated, so R's rates carry a wider error than 1,399 independent draws.
+  rotations are correlated, so R's rates carry a wider error than 1,399 independent draws:
+  the true t's acf over the offset is 0.88 at 10 weeks and 0.33 at 50, and a block SE over
+  offsets (batch means and circular block bootstrap, blocks of 50-350 offsets; post hoc, added
+  at review from the raw arrays) is about **1.2-1.7 points for the full rule's 4.6%** (binomial
+  0.4), **1.3-2.2 for t + shifted only's 8.0%**, 2.1-2.7 for t alone's 10.0%, 1.3-1.8 for
+  phase rank-only's 5.4%: about 100-200 independent draws' worth. So R's full rule sits about
+  one SE under the 5.9% line and R's shifted-only rate about one SE above it; neither is a firm
+  distance from the line on its own.
 - **A W93-like gate has low power**: on the real dose the full rule detects r2 1% only 34% of the
   time (51% on HG), because the surrogate family is as wide as the real dose's t. A W93 fail
   rules out large effects, not one of 1%.
@@ -113,8 +121,14 @@ for the synthetic cells, 3.2-3.8%; R 4.6%); power about 40-50% (HG 51%, R 34%).
   places).
 - The shifted-family "steps matter" flag in QG is confounded with acf (stated above, post hoc).
 
+## Lead's call (after review)
+
+No protocol change. The 8.0% shifted-only false-pass rate on the real step dose (about one block
+SE above the 5.9% line) supports keeping the surrogate family gating for doses with acf1 >= 0.8,
+as now.
+
 ## What this changes in the record
 
-Nothing in any verdict or count (meta lane): **133 mechanisms, 92 gates, bar 0.10 / 133 =
-0.00075, unchanged**. Answers wide-57's open question: step doses from trailing order statistics
+Nothing in any verdict or count (meta lane): counts **unchanged by this lane (main after #381:
+134 / 94 / 0.00075)**. Answers wide-57's open question: step doses from trailing order statistics
 need no other surrogate family.

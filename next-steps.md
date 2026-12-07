@@ -1118,7 +1118,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   about right (rank-only 4.4-5.8%) and steps move them by at most 1 point against a smooth dose
   at the same acf; the shifted family alone is liberal (rank-only 17-23%; with t >= 2, 8.0% on
   the real dose), so the surrogate family is what keeps such gates sized. Power at r2 1%: 51%
-  (synthetic), 34% (real dose). Counts unchanged (133 / 92, bar 0.00075).
+  (synthetic), 34% (real dose). Counts unchanged by this lane (main after #381: 134 / 94 /
+  0.00075). R's rotations are correlated: block SE about 1.2-1.7 points for its 4.6%, about 2
+  for its 8.0% (review, post hoc). Lead's call: no protocol change; the 8.0% shifted-only rate
+  on the real step dose supports keeping the surrogate family gating for acf1 >= 0.8 doses, as
+  now.
   - DEEPER (step-dose-1): why W93's real dose has a wider NW t (SD 1.53, t >= 2 alone 10% per
     sign) than the synthetic step doses (1.25): its level shifts or heavy weeks, not its steps.
   - DEEPER (step-dose-1): the same check for monthly step doses (trailing 120-month DFA / Hill
