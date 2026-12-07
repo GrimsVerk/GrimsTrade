@@ -1188,6 +1188,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
 
+- DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
+  construction, nine candidates screened on data and look-ahead before any number; two gated,
+  both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
+  risk, annual FRED, today's vintage): t -1.42 with the predicted sign, but rank 41/41 shifted (all
+  40 earlier calendars more negative) and 4/41 phase; detrended, quarterly and 2002-2025 cells
+  have the other sign. W98 `starts-gap` (housing starts as known, Philadelphia Fed RTDSM
+  vintages, against their own ten years): t -0.17, ranks 36/41 and 15/41. Downloads 1.8 MB.
+  Card's counting: W97 new, W98 under W36's mechanism (135 / 96 / 0.00074 as proposed; 134 / 96
+  if W97 goes under W96's or W38's): the lead decides.
+  - WIDER (wide-59, optional): durables share of PCE (Yogo 2006) only if W97 is counted new and
+    the composition class is wanted once more; W97's result argues against it.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
