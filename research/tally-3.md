@@ -1,4 +1,4 @@
-# tally-3: the six failed bond panels jointly rule out a common partial R^2 of about 1.7% or more (95%); in equity the carded r95 falls to 0.18%, but W41's sparse event dose carries it alone (a yardstick artifact); without W41 (post hoc) 0.62-0.66%, 1.10% with the bounds
+# tally-3: the six failed bond panels jointly rule out a common partial R^2 of about 1.7% (1.5-1.8%) or more at 95%; equity carded 0.18%, driven by W41's sparse event dose alone, so not read as a common-r bound; working figure about 0.6-0.7% without W41 (post hoc), 1.1% with dependence bounded
 
 WIDER / meta lane `tally-3`, 2026-12-07 (UTC; descriptive, **post hoc by construction**; desktop
 cache). Branch `tally-3` (from `main` cc4c187), PR #380. tally-1's (#362) and tally-2's (#372)
@@ -16,6 +16,19 @@ new per-draw summaries 9.4 MB in the local cache (`tally-3/`).
   1,000 draws per equity gate, 1,000 joint draws for the bond set (J2 main, J paired), nothing
   cut. Up to 6 processes of 2 BLAS threads (one extra process started when one finished; never more
   than 6 at once), about 30 minutes, about 1.4 GB RSS in all at the peak (W41 about 0.5 GB).
+
+## Lead's calls (desktop lead, 2026-12-07)
+
+- **Bond headline:** the six failed bond panels jointly rule out a common partial R^2 of **about
+  1.7% (1.5-1.8%) at 95%** (J2 1.66%, MC 1.51-1.77%, J 1.59%; r90 1.34%).
+- **Equity, citing both:** carded 0.18%, **driven by W41's sparse event dose alone, so not read as
+  a common-r bound**; working figure **about 0.6-0.7% without W41 (post hoc), 1.1% with
+  dependence bounded**. The "without W41" figures were chosen after the rates and stay labelled
+  post hoc.
+- **Sparse event doses (W41-like) stay out of common-r tallies** until the sparse-event yardstick
+  follow-up (DEEPER below) is done. Equity and bond are not pooled.
+- **Counts unchanged by this lane:** main after #381 has 134 mechanisms, 94 gates, bar
+  0.10 / 134 = 0.00075.
 
 ## Question
 
@@ -98,8 +111,9 @@ S4 (2,000 resamples of whole joint draws): r95 5-95% 1.51-1.77%, r90 1.27-1.40%.
 of the six passes | r 0) 11.8%. The gates' t's across joint draws correlate from -0.36 (W63-W76,
 W66-R76, W70-W76) to +0.33 (R76-W78), +0.26 (W63-W66), +0.24 (W76-R76); W66-W70 (the same dose
 on two outcomes) only -0.05. With several negative pairs, the joint run of six fails is slightly
-*less* likely than independence says at r >= 1%, so the joint r95 (1.66%) sits below the
-independent one (1.85%).
+*less* likely than independence says at r >= 1% (within simulation noise at r 1%: 0.177 vs
+0.188; clearer at r 2%: 0.022 vs 0.035), so the joint r95 (1.66%) sits below the independent
+one (1.85%).
 
 ## Reading (by the card's rules, post hoc throughout)
 

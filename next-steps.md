@@ -1160,8 +1160,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   dose carries it alone (single-gate r95 0.24%; r 0.25% = a 3.5-point six-month effect per event
   month): a yardstick artifact, not proposed as headline. Post hoc without W41: **0.62%**
   (calibrated 0.66%, every outside dependence bounded 1.10%). Not pooled. Counts unchanged.
-  - Lead to decide: which equity number to cite (the lane suggests "about 0.6-0.7%, 1.1% with the
-    bounds", without W41), and whether W41-type event doses stay in common-r tallies.
+  - Lead's calls (Desktop lead 2026-12-07, after review): bond cited as **about 1.7% (1.5-1.8%)
+    at 95%**; equity cites both: carded 0.18%, driven by W41's sparse event dose alone, so not
+    read as a common-r bound; working figure about 0.6-0.7% without W41 (post hoc), 1.1% with
+    dependence bounded. Sparse event doses (W41-like) stay out of common-r tallies until the
+    sparse-event yardstick follow-up below is done; equity and bond not pooled. Counts unchanged
+    (main after #381: 134 mechanisms, 94 gates, bar 0.00075).
   - DEEPER (tally-3): an effect-size yardstick for sparse event doses (per-event effect in outcome
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
