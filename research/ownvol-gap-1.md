@@ -96,12 +96,14 @@ difference beyond the documented small ones is when the rule can start.
 
 1. **The live paper book is not running own-vol yet, and will not until about 2027-01.** Until
    then `own_vol_70` is `tsmom12` at 70%, the book that on 1994-2025 has Sharpe 1.05 and worst
-   loss 27.7%, the same Sharpe as `tsmom12` itself. Its forward record for 2025-11..2026-12 is a
-   record of the fixed-70% book, and should be read that way. This was written down
+   loss 27.7%, the same Sharpe as `tsmom12` itself. Its forward record (the scoreboard, from
+   2026-11-25, the book's first decision) up to 2026-12 is a record of the fixed-70% book, and
+   so is the paper-trail's hindsight backtest of `own_vol_70` on the stored bars (from 2024-12);
+   both should be read that way. This was written down
    (DECISIONS 2026-11-24, "Until 2027-01 the book holds `tsmom12` at 70%"), but the C2 choice was
    made on the research form's numbers (1.20 / 15%).
-2. Options, for the owner to choose (none done here): (a) keep it, and label the first 14
-   months of the book's record "fixed 70%, own-vol not yet active"; (b) bridge the gap: give
+2. Options, for the owner to choose (none done here): (a) keep it, and label the book's
+   record to 2026-12 (its first five weeks) "fixed 70%, own-vol not yet active"; (b) bridge the gap: give
    the month's sigma for 2025-11 onward from the same research sleeve that made `PRIOR`
    (extending it month by month needs the research price cache, which can no longer be
    refreshed from Yahoo), or from the stored bars with a shorter window until 52 weeks exist
