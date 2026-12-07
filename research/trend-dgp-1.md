@@ -59,10 +59,12 @@ volatility models (+0.014 / +0.015).
 ## What it shows (descriptive)
 
 - **The same markets are unexplained in every model.** Real G above its own 95th percentile in
-  all four arms (and in both of rulec-speed-2's models): UST10 (+0.118; arms +0.004 to +0.018),
-  UST30 (+0.098), FX-GBP (+0.121), FX-SEK (+0.082), USO (+0.112) and CPER (+0.234); in three of
-  four also FX-CHF and FX-NOK. Below the 5th percentile: IBGS (-0.235) in all four, FX-AUD
-  (-0.075) in three. The US bond group (real +0.073) is at the 100th percentile of every arm;
+  all four arms: UST10 (+0.118; arms +0.004 to +0.018), UST30 (+0.098), FX-GBP (+0.121), FX-SEK
+  (+0.082), USO (+0.112) and CPER (+0.234); all but USO also in both of rulec-speed-2's models
+  (USO at the 87th percentile of its `gjr-edge`); in three of four arms also FX-CHF and FX-NOK.
+  Below the 5th percentile: IBGS (-0.235) in all four (and in rulec-speed-2's `gjr`; 6th
+  percentile of its `gjr-edge`), FX-AUD (-0.075) in three. (Corrected at review: the first
+  version said all six were above the 95th in both of rulec-speed-2's models.) The US bond group (real +0.073) is at the 100th percentile of every arm;
   the euro bond group (real -0.061) at the 0th-3rd. The real gaps are more spread out than every
   arm's (cross-market SD 0.109 against 0.065-0.085; 82nd-95th percentile).
 - **Those markets are not the ones with the strongest fitted trends.** UST2, FX-JPY and FX-NZD
@@ -128,8 +130,10 @@ AR(1) latent drift and two-state switching drift, fitted per market on 21-sessio
 rulec-speed-2's GJR-GARCH-t, and stationary block bootstraps of each market's real returns (mean
 block 252 sessions; Politis-White on squared returns), 60 draws a market and arm on #347's 26
 markets: expected pooled G +0.021 / +0.024 / +0.022 / +0.016 against the real +0.048, none at the
-0.026 line; the fitted trend sleeves earn more than the real one. UST10, UST30, FX-GBP, FX-SEK,
-USO and CPER (high) and IBGS (low) are outliers in every model tried so far.
+0.026 line; the fitted trend sleeves earn more than the real one. UST10, UST30, FX-GBP, FX-SEK
+and CPER (high) are outliers in all six models tried so far (these four arms and rulec-speed-2's
+`gjr` and `gjr-edge`); USO (high) and IBGS (low) in five of six (rulec-speed-2's `gjr-edge`: 87th
+and 6th percentile).
 
 ## Follow-ups
 
@@ -144,3 +148,35 @@ USO and CPER (high) and IBGS (low) are outliers in every model tried so far.
   of about 0.015-0.03 per market on short histories without edge) is not contradicted; on the 26
   real markets the excess over the expectation sits in a handful of bond, currency and commodity
   series, not spread evenly.
+
+## Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner)
+
+- The rule-C vs rule-X explanation line closes after this lane: history length (rulec-speed-1,
+  +0.013), volatility dependence (rulec-speed-2, +0.014 / +0.015), fitted trends and a block
+  bootstrap of the real returns (this lane, +0.016 to +0.024) all fall short of the real pooled G
+  (+0.048). Rule X stays the headline rule; the reworded reading note (rulec-speed-2's lead's
+  calls) stands.
+- Only the cheap "order beyond a year" check (per market, real G against G with the two halves
+  swapped or time-reversed) stays queued, LOW priority. The early-k check and the outlier
+  divergence follow-up above are not queued; no trend-dgp-2.
+- Counts unchanged (4 `note` rows; no variant, gate or mechanism). On main after #387 (wide-59),
+  by `gate-null.md`: 135 mechanisms, 29 tested by a strategy, none passed; 96 gates, five
+  kill-only passes; bar 0.10 / 135 = 0.00074.
+
+## Review checks (2026-12-07, independent reviewer)
+
+- Push order: card pushed 20:15:24 UTC, results 20:37:22. The daily-fit version of the code
+  (a72c4bb, 20:11) wrote the fits file only after all 26 markets and `time` / `run` read that
+  file, so the stopped daily fit could not have fed a book: the switch to 21-session sums was
+  decided on returns only, as disclosed.
+- Daily-fit arm (not carded, shown only): both trend models fitted on daily returns for UST10,
+  FX-GBP, UST2 and FX-JPY (30 draws each) give per-market G at or below the monthly-fit arms
+  (AR +0.010 / +0.006 / -0.001 / +0.018 against +0.004 / +0.009 / +0.010 / +0.046; switching
+  +0.006 / -0.001 / +0.003 / +0.012 against +0.009 / +0.015 / +0.016 / +0.057). A daily-fit arm
+  would not have raised the expected G toward the 0.026 line; if anything it would have moved
+  `ar-drift` / `ms-drift` toward "does not reproduce". Not a material forking path for the
+  conclusion.
+- Re-run of one market per arm (first 20 of the 60 draws: `ar-drift` FX-GBP, `ms-drift` UST10,
+  `sb-252` CPER, `sb-pw` IBGS) within 1 MC SE of the published means; the four pooled G's,
+  percentiles, outlier lists and trend-strength numbers recomputed from the JSON match the
+  tables.
