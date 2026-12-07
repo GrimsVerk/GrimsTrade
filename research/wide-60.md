@@ -30,7 +30,8 @@ request to any Yahoo host.**
 **Count carried in** (`gate-null.md` on `main` at launch, recounted): **134 mechanisms, 29
 tested by a strategy, none passed; 94 gates, five kill-only passes (W32, W36, W45, W53, W73),
 each killed by its replication; bar 0.10 / 134 = 0.00075.** wide-59 (#387, W97 and W98) was not
-yet on `main`.
+yet on `main` at launch; it merged during the lane (main after #387: 135 mechanisms, 96 gates, bar
+0.00074, recounted at the merge of `origin/main` into this branch).
 
 ## Step 1. Screen on data and look-ahead (before any number)
 
@@ -114,7 +115,7 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
   agreeing. But it is one series in one market; the nearest earlier calendars come within 0.3 of
   the true t; the dry run flagged the 2009 cut on the easy side; and post hoc the relation is
   t +2.41 in 1965-2008 and t -1.77 in 2009-2025. A kill-only pass does not reach the family bar
-  (smallest rank p 1/41 = 0.024 against 0.10 / 135 = 0.00074): nothing changes in the book. As
+  (smallest rank p 1/41 = 0.024 against 0.10 / 136 = 0.00074): nothing changes in the book. As
   with the five earlier kill-only passes, it needs a replication fixed before it is run (below).
 - **W100 `noncore-funding`: dead.** The noncore share of bank funding does not forecast the US
   market's next month beyond what its own earlier values and its surrogates do; the as-known
@@ -148,13 +149,11 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
   assets as the price of risk; reviewer options W39's `bank-capital-premium` or W51's credit-boom
   mechanism); **W100 under W99's mechanism** (the same risk appetite read from the funding side;
   reviewer option W39's for both).
-- As proposed, on today's `main`: **135 mechanisms, 29 tested by a strategy, none passed; 96
-  gates (main's 94 plus W99 and W100), six kill-only passes (W32, W36, W45, W53, W73, W99), five
-  killed by their replications, W99 unreplicated; bar 0.10 / 135 = 0.00074.** After wide-59
-  (#387) as the lead called it (W97 new, W98 under W36): **136 mechanisms, 98 gates, six
-  kill-only passes, bar 0.10 / 136 = 0.00074.** If W99 goes under W39's or W51's mechanism: one
-  mechanism fewer (134 / 96 on today's `main`, 135 / 98 after #387; bar 0.00075 / 0.00074). The
-  lead decides.
+- As proposed, on `main` after wide-59 (#387; 135 mechanisms, 96 gates): **136 mechanisms, 29
+  tested by a strategy, none passed; 98 gates (plus W99 and W100), six kill-only passes (W32,
+  W36, W45, W53, W73, W99), five killed by their replications, W99 unreplicated; bar 0.10 / 136 =
+  0.00074.** If W99 goes under W39's or W51's mechanism: 135 mechanisms, 98 gates, bar 0.00074.
+  The lead decides.
 
 ## Follow-ups (not done here)
 

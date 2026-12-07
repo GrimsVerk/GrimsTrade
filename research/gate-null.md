@@ -1512,10 +1512,31 @@ line (cut 2001-08-01) no flag, 2009 cut FLAG easy side. No replication fixed for
 Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Lead's call after review
 (reversible by the owner): W95 under W23's mechanism (official reserve managers' flow pressure
 on a reserve asset, as W89), W96 new (labour-share / operating-leverage premium).
-**134 mechanisms, 29 tested by a strategy, none passed; 94 gates plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+**134 mechanisms, 29 tested by a strategy, none passed; 94 gates (main's 92 plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
 
-## Count after W99 and W100 (wide-60, 2026-12-07; proposal on `main` after W95 and W96 (wide-58, #381); desktop run; W99 new, W100 under W99's mechanism, the lead decides)
+## Count after W97 and W98 (wide-59, 2026-12-07; on `main` after W95 and W96 (wide-58, #381); desktop run; W97 new, W98 under W36's mechanism, lead's call)
+
+W97 `shelter-share` (housing composition risk, Piazzesi, Schneider and Tuzel 2007: French Mkt-RF
+of month m+2 on ln(PCE housing / PCE) of the latest year known by June of Y+1, FRED annual,
+today's vintage; controls c12, c1, rv; NW 2; 944 monthly rows 1947-01 .. 2025-08; predicted
+b < 0) **fails**: b -1.42, t -1.42 with the predicted sign, but rank of t 41 of 41 earlier-dose
+calendars (all 40 more negative, -1.70 .. -2.83; shifted median -2.27, SD 0.30) and 4 of 41
+phase surrogates (gating, acf1 0.996, end gap 0.61; IAAFT 8 shown); regime lines no flag. A slow
+level whose old values "forecast" better than its current one; detrended +1.02, quarterly
+housing-and-utilities +2.27 and 2002-2025 +0.39 have the other sign. W98 `starts-gap` (the
+housing cycle as an output-gap meter: French Mkt-RF of month m+2 on ln of the three-month mean of
+housing starts minus its prior 120-month mean, as known from Philadelphia Fed RTDSM vintages;
+controls c12, c1, rv; NW 2; 529 monthly rows 1981-08 .. 2025-08; predicted b < 0) **fails**:
+t -0.17; rank 36 of 41 shifted (median -0.94, SD 0.76) and 15 of 41 IAAFT (gating, acf1 0.991,
+end gap 1.30; phase 20 shown); permits -0.03, today's HOUST -0.10. No replication fixed for
+either. Downloads 1.8 MB (FRED; Philadelphia Fed); no Yahoo request. Lead's call after review
+(reversible by the owner): W97 new (housing-composition risk, Piazzesi, Schneider and Tuzel),
+W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
+and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 135 = 0.00074.** Record `wide-59.md`.
+
+## Count after W99 and W100 (wide-60, 2026-12-07; proposal on `main` after W97 and W98 (wide-59, #387); desktop run; W99 new, W100 under W99's mechanism, the lead decides)
 
 W99 `bank-safe-share` (intermediary balance-sheet quantities: French Mkt-RF of month m+2 on
 ln(Treasury and agency securities / bank credit) of month m minus its mean over m-120 .. m-1, H.8
@@ -1529,7 +1550,8 @@ of 41 IAAFT surrogates (gating, acf1 0.998, end gap 1.89; phase 1 shown); regime
 design on (large time deposits + borrowings) / (deposits + borrowings), 409 rows 1991-08 ..
 2025-08; predicted b < 0) **fails**: t -1.44; rank 16 of 41 shifted (median -0.90, SD 0.75) and 5
 of 41 IAAFT (gating, acf1 0.998, end gap 1.76; phase 8 shown); regime lines FLAG (easy side).
-Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Proposal: **135 mechanisms, 29 tested by a
-strategy, none passed; 96 gates (main's 94 plus W99 and W100), six kill-only passes (W32, W36,
-W45, W53, W73, W99), five killed by their replications, W99 unreplicated; family bar p < 0.10 /
-135 = 0.00074** (136 / 98 after wide-59, #387). Record `wide-60.md`.
+Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Proposal: **136 mechanisms, 29 tested by a
+strategy, none passed; 98 gates (main's 96 after W97 and W98, plus W99 and W100), six kill-only
+passes (W32, W36, W45, W53, W73, W99), five killed by their replications, W99 unreplicated;
+family bar p < 0.10 / 136 = 0.00074.** If W99 goes under W39's or W51's mechanism: 135
+mechanisms, 98 gates, bar 0.00074. Record `wide-60.md`.

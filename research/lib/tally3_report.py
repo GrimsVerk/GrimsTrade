@@ -177,7 +177,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
           f"fixed): 5 / 50 / 95% {fmt_r(eb[0])} / {fmt_r(eb[1])} / {fmt_r(eb[2])}."]  # fmt: skip
     # bond combined
     L += ["", f"## Bond set: {', '.join(bd)} (one joint draw; W66 and W70 share their dose)", ""]
-    js["bond"] = {}
+    js["bond_readings"] = {}  # the gate list stays in js["bond"] (tally-4 fix)
     for v, pb in pbv.items():
         br = bond_readings(pb)
         size0 = {n: float(x[0].mean()) for n, x in pb.items()}
@@ -223,5 +223,5 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
             L += ["S4 (2,000 resamples of whole joint draws): r95 5 / 50 / 95% "
                   + " / ".join(fmt_r(x) for x in ent["boot_r95"]) + "; r90 "
                   + " / ".join(fmt_r(x) for x in ent["boot_r90"]) + ".", ""]  # fmt: skip
-        js["bond"][v] = ent
+        js["bond_readings"][v] = ent
     return "\n".join(L) + "\n", js
