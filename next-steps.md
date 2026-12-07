@@ -978,7 +978,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
   - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
     design.
-- DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
+- [folded: summary-24] DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
   unused fields, no positioning-report dose, all on a held asset's return; W89 `foreign-tide`
   (Treasury TIC: foreigners' net purchases of US stocks over gross, known three months late ->
   next month's US Mkt-RF, 1985-12 .. 2023-03) **fails on the sign**: t -1.11, rank 38 of 41
@@ -990,7 +990,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - OWNER (wide-56, parked by the lead): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
     contact e-mail in the User-Agent under SEC's access policy; only with an approved bot address.
 
-- DONE regime-null-2 (DEEPER methods lane, PR #371; `research/regime-null-2.md`): a null for
+- [folded: summary-24] DONE regime-null-2 (DEEPER methods lane, PR #371; `research/regime-null-2.md`): a null for
   the t itself (regime-null-1's follow-up): the dose kept fixed, outcome and controls
   block-permuted within the regimes cut at 2009-01, pass if the true t beats all but 2/41 of 399
   draws (TN). On regime-null-1's designs plus two no-break twins TN holds size where SQ, F2 and B
@@ -1008,17 +1008,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     market and regime.
   - DEEPER (regime-null-2, low): a mechanical regime cut instead of a fixed 2009-01-01.
 
-- DONE summary-24 (summary lane; branch `summary-24`): folded #357 ownvol-gap-1, #358
+- DONE summary-24 (summary lane; branch `summary-24`, PR #374): folded #357 ownvol-gap-1, #358
   fastcap-twin-1, #359 breadth-ind-1, #360 regime-null-1, #361 shift-wave-3, #362 tally-1, #363
-  yahoo-alt-1, #364 wide-54, #365 wide-55, #366 eng-pins-1 and #368 eng-divcheck-1 into
-  `research/SUMMARY.md` ("Verdicts of 2026-12-07 (desktop lead, afternoon, #357-#368)", "What we
-  know now", "Still open", "Open decisions for the owner": data sources split into (a)-(e), new
-  `own_vol_70` forward-record item, counting calls). Counts checked by counting `gate-null.md`
-  (verdict table 79 rows through W79 and R64, plus W80-W88, W90, W91): **132 mechanisms, 29
-  tested by a strategy, none passed; 90 gates, five kill-only passes, bar 0.10 / 132 = 0.00076**.
-  Regenerated `BAR.md` (5,575 tries, N 1,189, N_eff 539, z 4.72 unchanged). Open and not folded:
-  #367 wide-56, #369 rulec-speed-1, #370 wide-57, #371 regime-null-2, #372 tally-2, #373
-  shift-wave-4.
+  yahoo-alt-1, #364 wide-54, #365 wide-55, #366 eng-pins-1, #367 wide-56, #368 eng-divcheck-1
+  and #371 regime-null-2 into `research/SUMMARY.md` ("Verdicts of 2026-12-07 (desktop lead,
+  afternoon, #357-#371)", "What we know now", "Still open", "Open decisions for the owner": data
+  sources split into (a)-(e), new `own_vol_70` forward-record item, a project contact address
+  for SEC-type hosts, counting calls). Counts checked by counting `gate-null.md` (verdict table
+  79 rows through W79 and R64, plus W80-W91 in the count sections): **132 mechanisms, 29 tested
+  by a strategy, none passed; 91 gates, five kill-only passes, bar 0.10 / 132 = 0.00076**.
+  Regenerated `BAR.md` (5,585 tries, N 1,189, N_eff 539, z 4.72 unchanged). Open and not folded: #369
+  rulec-speed-1, #370 wide-57, #372 tally-2, #373 shift-wave-4.
 
 ## Lane queue (each from `main`)
 
