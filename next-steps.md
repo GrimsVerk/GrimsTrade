@@ -1095,6 +1095,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- DONE wide-58 (WIDER lane, PR #381; `research/wide-58.md`): two non-price state variables
+  screened on data and look-ahead before any number, both gated, both dead. W95 `vault-flow`
+  (world official gold holdings in ounces, IMF IL, 12-month change as known -> gold's next-month
+  return): t -1.05 (wrong sign), ranks 36/41 shifted and 29/41 phase. W96 `wage-cover` (wage and
+  salary disbursements over PCE, ten-year detrend, a labour-share / operating-leverage premium ->
+  US Mkt-RF next month): t -0.00, ranks 20/41 shifted and 24/41 IAAFT. Downloads 5.6 MB (IMF
+  SDMX, keyless; FRED). Counting proposal: W95 under W23's, W96 new (lead decides); as proposed
+  134 mechanisms, 94 gates, bar 0.00075. wide-56's M4 `vault-flow` follow-up is done.
+  - WIDER (wide-58, low priority): W96 as known, from ALFRED vintages of A576RC1 and PCE (the
+    vintage caveat only; not a redo of the gate's choices).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale

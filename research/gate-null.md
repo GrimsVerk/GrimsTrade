@@ -1494,3 +1494,22 @@ mechanism (the jump-tail premium read from the VIX's tail shape, not W11's criti
 W94 returned unused to the lead. **133 mechanisms, 29 tested by a strategy, none passed; 92
 gates (main's 91 after W90, W91 and W89, plus W93), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Record `wide-57.md`.
+
+## Count after W95 and W96 (wide-58, 2026-12-07; on `main` after W93 (wide-57, #370); desktop run; counting proposed, the lead decides)
+
+W95 `vault-flow` (silo engineering's Janssen curve / official-sector flow pressure on gold: gold's
+next-month return ln(G(m+2) / G(m+1)), datahub monthly average, on ln(H(m-3) / H(m-15)), H world
+official gold holdings in fine troy ounces, IMF IL `RGV_REVS`; controls c1, c12, v12; NW 2; 608
+monthly rows 1975-01 .. 2025-08; predicted b > 0) **fails on the sign**: b -0.173, t -1.05; rank
+of t 36 of 41 earlier-dose calendars (k 25..103 months; shifted median +0.22, SD 1.22) and 29 of
+41 phase surrogates (gating, acf1 0.968, end gap 0.78; IAAFT 35 shown); regime line (mid-sample
+cut 2000-01-01) FLAG easy side, 2009 cut no flag. W96 `wage-cover` (plant physiology's
+source-sink ratio / labour-share premium: French Mkt-RF of month m+2 on ln(wages / PCE) of m-1
+minus its trailing 120-month mean, FRED A576RC1 and PCE; controls c12, c1, rv; NW 2; 577 monthly
+rows 1977-08 .. 2025-08; predicted b > 0) **fails**: t -0.00; rank 20 of 41 shifted (median
+-0.20, SD 0.75) and 24 of 41 IAAFT (gating, acf1 0.960, end gap 2.02; phase 17 shown); regime
+line (cut 2001-08-01) no flag, 2009 cut FLAG easy side. No replication fixed for either.
+Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Proposal: W95 under W23's
+mechanism, W96 new. **As proposed: 134 mechanisms, 29 tested by a strategy, none passed; 94 gates
+(main's 92 plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
