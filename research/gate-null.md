@@ -275,6 +275,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W77 `employment-turnover` (wide-48, counted under W38's mechanism) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.939; IAAFT shown) | not used (earlier only) | t +1.42 (predicted > 0), rank 8 of 41; surrogate rank 7 | no: t < 2 and both ranks (row added by tp-rt-gate-1 from `wide-48.md`) |
 | W78 `tp-realtime-return` (tp-rt-gate-1, counted under `ts-carry`'s mechanism) | k = 25..103 months (odd), earlier only (W66's offsets); 40 IAAFT surrogates per country (both gating, pooled acf1 0.883); #284 S-null kill (95% \|t\| 3.34) | not used (earlier only) | t -0.35 (predicted > 0), rank 26 of 41; surrogate rank 27; shared-phase percentile 40.9 | no: wrong sign, both ranks and the S kill; full-span TP dose (shown, look-ahead) t +2.57 at its own S percentile 98.3, 95% \|t\| 2.58 |
 | W79 `term-spread-unseen` (spread-unseen-1, counted under `ts-carry`'s mechanism; two single series, passes only if both pass) | k = 25..103 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, acf1 US 0.917, JP 0.976); no S kill (not a panel); #272 regime line US n/a, JP FLAG (easy side) | not used (earlier only) | US t +1.70 (predicted > 0), rank 1 of 41; surrogate rank 7. JP t +3.16, rank 1 of 41; surrogate rank 1 | no: the US leg fails t and the IAAFT rank; the JP leg passes all its conditions (a JP-only gate would have been a kill-only pass) |
+| R64, replication-type test of W64's carded shown skip-year cell (dose s-5..s-2) on a third sample: eight emerging markets outside JST and P21, USD price returns, 175 market-years 2003-2024 (reversal-3rd-1, `cards/reversal-3rd-1.md`; run after W64's fail, W64's three conditions unchanged) | 1,000 calendar-year permutations (gating, seed 3764) plus a tercile book with a circular block bootstrap (gating) | not used (permutation) | t -0.96 (predicted < 0), percentile 46.6 (null centre t -0.89, 5% -2.86); book Sharpe -0.03, z -0.25 | no: fails all three conditions; the skip-year lead is closed (not replicated); W64 stays dead |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -1329,3 +1330,65 @@ tested by a strategy, none passed; 81 gates (main's 79 plus W82 and W83; 82 with
 #341, open), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 130 = 0.00077** (if the lead counts W82 under W38's cycle mechanism: 129,
 bar 0.00078). Record `wide-51.md`.
+
+## Count after W84 and W85 (wide-52, 2026-12-07; on `main` after W82 and W83, #344; desktop run; W84 new, W85 under W22's mechanism, lead's call)
+
+W84 `leverage-load` (structural engineering's buckling load: ln realised variance of daily BTC
+returns over the 28 days after Friday f on the mean Binance BTCUSDT perpetual funding rate over
+the 28 days to f, annualised; controls rv4, rv52, c4, c52; NW 4; 249 weekly rows 2021-01 ..
+2025-10; predicted b > 0) **fails on the shifted rank with the predicted sign**: b +1.22 per unit
+of annual funding, t +2.46; rank of t 4 of 41 earlier-dose calendars (k 9..48 weeks, short
+because the funding files start 2020-01; k 12-14 weeks give t +2.73 .. +2.93) and 2 of 41 IAAFT
+surrogates (both gating, acf1 0.953; phase 2 shown); #272 regime line at a mid-sample cut
+(2023-01-01) FLAG (easy side). W85 `crowding-load` (avalanche science's slab load / Brunnermeier,
+Nagel and Pedersen's crowding: ln realised variance of daily GLD returns over T+7 .. T+35 on
+abs(non-commercial net) / open interest in COMEX gold futures, CFTC legacy COT; same controls; NW
+4; 1,020 weekly rows 2005-11 .. 2025-09; predicted b > 0) **fails on the sign**: b -0.72, t
+-2.13, rank 41 of 41 in both gating families (k 27..105 weeks; IAAFT, acf1 0.941; phase 36
+shown); without controls +2.26 (crowding coincides with up-trends); the opposite sign is post
+hoc, noted only. The first gates with variance outcomes on assets the book holds besides US
+stocks. Inputs from the desktop cache (no download). Lead's call after review (reversible by the owner): W84 a new
+mechanism, as the card proposed; W85 under W22's mechanism (speculators' net position mirrors
+hedgers' net position; same COT family, as W72). **131 mechanisms, 29 tested by a strategy,
+none passed; 83 gates (main's 81 plus W84 and W85; 84 with wide-50's W81, #341, open), five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 /
+131 = 0.00076.** Record `wide-52.md`.
+## Count after R64 (reversal-3rd-1, 2026-12-07; on `main` after W82 and W83 (wide-51); desktop run; counted under W64's mechanism)
+
+R64 runs wide-37's carded, shown skip-year cell of W64 `country-reversal` (relative log return
+over s-5..s-2, year and market dummies, DK 2, 1,000 calendar-year permutations, tercile book
+with a block-4 bootstrap; all three conditions unchanged) on a third sample: the eight cached
+emerging-market indices outside both JST 1880-1977 and the French panel P21 (Brazil, India,
+Indonesia, Israel, Korea, Malaysia, Mexico, Taiwan), USD price returns, 175 market-years, outcome
+years 2003-2024. It **fails all three conditions**: b -0.039, t -0.96, the real t at the 46.6th
+percentile of the permutation null (centre -0.89, 5th percentile -2.86, naive t <= -2 a 16.3%
+test); book Sharpe -0.03, z -0.25. Power fixed on the card before the run: 20% to pass at the
+JST slope, 9% at half. Kill-only and run after W64's fail, like R76: the skip-year lead is
+closed. **130 mechanisms (unchanged), 29 tested by a strategy, none passed; 82 gates (main's 81
+plus R64; more once wide-50's W81, #341, and wide-52's W84 and W85, #349, merge; both open), five kill-only passes (W32, W36, W45, W53, W73),
+each killed by its replication; family bar p < 0.10 / 130 = 0.00077** (unchanged). Record
+`reversal-3rd-1.md`.
+## Count after W81 (wide-50, 2026-12-07; on `main` after W82 and W83, #344; cloud run; counted under W36's mechanism)
+
+W81 `capacity-drop` (traffic flow's capacity drop, read as a kink in the output-gap premium:
+H(m) = max(G(m), 0) beside G(m), G = capacity utilisation in manufacturing minus its own past
+120-month mean, as known at the end of m+1 from the Philadelphia Fed real-time vintage labelled
+m+1; predicted b_H < 0) on French Mkt-RF over m+2 .. m+13, controls c12, c1, rv and the gap
+itself, NW 12, 543 rows 1979-07 .. 2024-09 **fails on the sign**: b_H +1.69% per point (+2.31%
+per SD), t +1.00; -t rank 28 of 41 earlier-dose calendars (k 25..103) and 27 of 41 phase
+surrogates (both gating, acf1 0.958; IAAFT 30 of 41 and pair-shifted 17 of 41 shown). Shifted
+family SD 0.51, median +0.80, all 40 at or above -0.01 (tight and off-centre: a shifted hinge
+beside the current gap); pair-shifted (hinge and gap both moved) SD 1.35, median +1.43; phase SD
+1.45, 20% past abs 2; IAAFT SD 1.37. The linear gap alone t -0.55; 2009-2024 -1.53; long sample
+1966-2024 +1.77; today's revised series +0.06; wide-49's 90th-percentile hinge +0.21 (42 active
+rows, 7 spells); a 20% fall within the year is rarer, not more frequent, above the norm (t
+-1.74). H > 0 in 61% of the rows, six spells. #272 regime line: no flag. wide-49's other carried
+candidate, M8 `forecaster-switching`, was filtered on the card (F1 and F2), not gated. W80's
+result file was rebuilt byte for byte from the cache first. Counted under W36's mechanism (the
+card's call: a kink is a shape of the output-gap premium; wide-22's Q1 `kingman-bottleneck` was
+the same nonlinearity, filtered as W36's channel): **130 mechanisms (unchanged; 129 if W82 is
+counted under W38's), 29 tested by a strategy, none passed; 82 gates (main's 81 after W82 and W83,
+#344, plus W81), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 130 = 0.00077** (pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1
+(R64), open). First written on the cloud's main as 128 mechanisms / 80 gates; counts updated by the
+desktop lead after merging main on 2026-12-07. Record `wide-50.md`.
