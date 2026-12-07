@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+import snaps  # noqa: E402
 from wide11_events import dropped, report_date  # noqa: E402
 from wide27 import null_stats  # noqa: E402
 from wide28 import Spec, fit  # noqa: E402
@@ -41,7 +42,7 @@ from wide28 import Spec, fit  # noqa: E402
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 LAST_DAY = date(2025, 10, 31)  # train cut
-YAHOO = "yahoo-1d/2026-11-12"
+YAHOO = snaps.YAHOO_1D_PIN
 FUND_DIR = "binance/futures/um/monthly/fundingRate"
 COT_DIR = "cftc/legacy"
 GOLD, YEN = "088691", "097741"
