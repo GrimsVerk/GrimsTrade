@@ -1,6 +1,6 @@
 # wide-55 card: twelve mechanisms on the book's non-US-stock assets (long Treasuries, gold, bitcoin) from fields no wide lane used, scored before any number; gates W90 `hoard-cost` (does the as-known real 10-year yield forecast gold's return?) and W91 `duration-sink` (does the Fed's holding of long Treasuries forecast TLT's return?)
 
-Lane `wide-55` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (14:40-15:00 UTC), **before any
+Lane `wide-55` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (14:20-14:40 UTC; pushed ce09b18 at 14:40:04 UTC, stamp fixed before any number), **before any
 price, return, yield, dose or dose-outcome number of either gate was read or computed**. What
 had been read: coverage only (file names, first and last dates, column and series names; no
 value) of the cached datahub monthly gold file, the FRED `DGS10` and ALFRED `CPIAUCSL` cache
