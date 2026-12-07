@@ -187,6 +187,33 @@ def report() -> str:  # pragma: no cover - needs the run's files
         + ", ".join(f"{g} {v:+.1f}" for g, v in gain.items())
         + f" -> **{'proposed' if prop else 'not proposed'}**."
     )
+    lines += [
+        "",
+        "## Post hoc (not on the card; same stored draws, no new fit)",
+        "",
+        "Oracle line: t alone judged against a fixed line set on the r = 0 draws of the same "
+        "cell (one-sided 5% and 2.5% quantile of t), i.e. t alone at its true size if the "
+        "design's null were known. Power at r = 0.5 / 1 / 2%; beside it the median nested S "
+        "95% abs t at r = 0 and 1% (the per-draw S null widens as the planted link grows).",
+        "",
+        "| Gate | cell | line 5% | power 5% | line 2.5% | power 2.5% | S 95% r 0 / 1% |",
+        "|---|---|---:|---|---:|---|---|",
+    ]
+    for g in pp.GATES:
+        for c in ("PS", "PI"):
+            z = pp.load_cell(g, c)
+            if not z:
+                continue
+            t = z["t"]
+            row = [g, c]
+            for a in (0.05, 0.025):
+                cr = float(np.quantile(t[0], a))
+                pw = [100 * float(np.mean(t[i] <= cr)) for i in (2, 3, 4)]
+                row += [f"{cr:+.2f}", " / ".join(f"{x:.1f}" for x in pw)]
+                doc[f"{g} {c} oracle {a}"] = {"line": cr, "power": pw}
+            ss = [float(np.nanmedian(z["s95"][i])) for i in (0, 3)]
+            row.append(f"{ss[0]:.2f} / {ss[1]:.2f}")
+            lines.append("| " + " | ".join(row) + " |")
     doc["card"] = {"full_r1": full, "underpowered": under, "p2_size": sized, "p2_gain": gain,
                    "p2_proposed": prop}  # fmt: skip
     (pp.RESULTS / "panel-power-1.json").write_text(json.dumps(doc, indent=1, default=float))
