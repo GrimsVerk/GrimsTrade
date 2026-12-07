@@ -879,7 +879,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Nothing re-scored, no count change.
   - LAUNCHED (lead 2026-12-07) as lane `regime-null-2` (DEEPER): a null for the t: real dose
     fixed, outcome (with controls) block-resampled within regime blocks (2009-01 cut); card
-    first; size on D46's step and dip and D58's dip.
+    first; size on D46's step and dip and D58's dip. DONE (#371; see "DONE regime-null-2" below).
   - CODE (regime-null-1; lead 2026-12-07: ADOPTED in principle, descriptive only; small
     engineering lane): a dry-run line, the dose's mean over the largest-shift span before the
     gate window against its gate-row mean (SD units), with the window-rotation median beside the
@@ -974,6 +974,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     keyless history of official gold reserves exists; card first.
   - OWNER (wide-56, parked by the lead): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
     contact e-mail in the User-Agent under SEC's access policy; only with an approved bot address.
+
+- DONE regime-null-2 (DEEPER methods lane, PR #371; `research/regime-null-2.md`): a null for
+  the t itself (regime-null-1's follow-up): the dose kept fixed, outcome and controls
+  block-permuted within the regimes cut at 2009-01, pass if the true t beats all but 2/41 of 399
+  draws (TN). On regime-null-1's designs plus two no-break twins TN holds size where SQ, F2 and B
+  fail (D46 step 3.5 / 4.8% against SQ 16.6, dip 5.7 against 12.1, D86 step 4.5 against 8.0;
+  max 7.8% over 34 cell-signs, D86f R, borderline); power against SQ +8 to +15 on weekly
+  designs, -4 to -8 on the monthly one. Proposal only (replace the t >= 2 line by TN for slow
+  single-series doses with a fixed cut); nothing re-scored, no count change; the lead decides.
+  - Lead's call (regime-null-2): TN NOT adopted now. Adoption needs the confirmatory run below
+    and a fixed, pre-stated rule for the regime cut. The kill-only variant (TN beside the status
+    quo) was not sized: not adopted. Counts unchanged (132 mechanisms, 90 gates, bar 0.00076).
+  - DEEPER (regime-null-2): confirmatory TN run with a fresh seed plus W88's design and the
+    gate's phase / IAAFT legs; decide the D86f R borderline. Card first. QUEUED (lead
+    2026-12-07) as lane `regime-null-3`, next window.
+  - DEEPER (regime-null-2): TN on the panel DK designs (W39 / W55 / W56), resampling within
+    market and regime.
+  - DEEPER (regime-null-2, low): a mechanical regime cut instead of a fixed 2009-01-01.
 
 ## Lane queue (each from `main`)
 
@@ -1132,7 +1150,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
    is a test case: the current rule errs toward b > 0 there, 5.1%) was sized by regime-null-1
    (#360): none meets the bar, a break moves the true t itself; the t-null runs as lane
-   `regime-null-2`; (b) a smoothing gate for new cards: run
+   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run queued as
+   `regime-null-3`); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
