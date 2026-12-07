@@ -315,8 +315,17 @@ and run this repo; open pull requests are listed under "Still open".
   number is driven by W41's sparse binary event dose alone (2.3% of rows; r 0.25% there is a
   3.5-point six-month effect per event month), so it is **not read as a common-r bound**; the
   working figure is **about 0.6-0.7% without W41 (post hoc; 0.62%, calibrated 0.66%), 1.1% with
-  every outside dependence bounded**. Sparse event doses (W41-like) stay out of common-r tallies
-  until an effect-size yardstick for event doses exists; equity and bond are not pooled. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  every outside dependence bounded**. Sparse event doses (W41-like) stay out of common-r
+  tallies; equity and bond are not pooled. **On an information-ratio yardstick** (tally-4, #383,
+  post hoc, descriptive; the annual IR of each gate's implied position, from cached draws) W41
+  re-enters without carrying the reading (removing it raises the equity figure by 10%, under the
+  card's 25% line): the eleven failed equity panels jointly rule out a **common annual IR of
+  about 0.26 or more at 95%, 0.33-0.36 with the outside dependence bounded** (0.29 without W41),
+  and the six bond panels **about 0.39 or more**. Lead's call: cite both yardsticks; for sets that
+  mix event and continuous doses the common-IR reading is the headline, the common-r readings
+  stay beside it for comparison. Caveat until a DK-lag robustness check is done: a finite-lag DK
+  can overstate slow-dose gates' IR at a given r. A common IR is gross, in sample, and gives
+  long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -400,10 +409,10 @@ and run this repo; open pull requests are listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-07 (desktop lead, evening, #377-#382)
+## Verdicts of 2026-12-07 (desktop lead, evening, #377-#383)
 
-The desktop lead merged five PRs after summary-25 (#375): one wide lane with two gates (W95,
-W96, both failed), three methods or meta lanes (descriptive, nothing re-scored; one reading note
+The desktop lead merged six PRs after summary-25 (#375): one wide lane with two gates (W95,
+W96, both failed), four methods or meta lanes (descriptive, nothing re-scored; one reading note
 reworded) and one engineering fix. Counting calls by the lead, reversible by the owner: W95
 under W23's mechanism, W96 new. **Counts, by counting `gate-null.md` on main (summary-26): the
 verdict table has 79 rows (78 gates through W79, plus R64); the count sections after it add 15
@@ -449,8 +458,8 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
   persistence; W41 alone gives 0.24%, a 3.5-point six-month effect per event month at r 0.25%),
   **so not read as a common-r bound; working figure about 0.6-0.7% without W41** (post hoc:
   0.62%, calibrated 0.66%), **1.1% with dependence bounded**. Sparse event doses (W41-like) stay
-  out of common-r tallies until the event-dose yardstick follow-up is done (tally-4, #383,
-  open); equity and bond are not pooled. Nothing about any single mechanism; no verdict or count
+  out of common-r tallies; equity and bond are not pooled. The event-dose yardstick follow-up is
+  done (tally-4, #383, below). Nothing about any single mechanism; no verdict or count
   change. Record `research/tally-3.md`.
 - rulec-speed-2 (#382, methods, post hoc): **(A)** GJR-GARCH-t with a leverage effect, and the
   same with a drift tied to volatility level and shocks, fitted per market to #347's 26 markets
@@ -471,6 +480,25 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
   distance of the line is no evidence, and a rule-X fail within it is only weak evidence against
   the fast book". Rule X stays the headline rule; nothing re-scored. Record
   `research/rulec-speed-2.md`.
+- tally-4 (#383, meta, post hoc, descriptive; no re-simulation, cached draws only): **an
+  information-ratio yardstick for event and continuous doses.** IR of a gate = its mean planted
+  DK t shift over the square root of its distinct years (the implied position's annual gross
+  Sharpe). At r 1% W41's IR is 1.40 against 0.26-0.51 for every other gate, which is why it
+  carried tally-3's r reading. Check R (the same draws reproduce tally-2's 0.81% and tally-3's
+  0.18%, 0.62% and 1.66%) passes. **Equity, eleven gates with W41 in: a common annual IR of
+  about 0.26 or more ruled out at 95%** (IR90 0.22; resampling band 0.257-0.266), **0.33-0.36
+  with the outside dependence bounded**, 0.29 without W41; leave one out: no gate carries it
+  (W39 +20%, W41 +10%, line 25%), so by the card event doses can enter tallies on this
+  yardstick. **Bond, six gates: about 0.39 or more** (0.42 if independent). In r units the
+  equity 0.26 is a different r per gate (W41 0.04%, about a 1.3-point six-month effect per event
+  month; quarterly five and W50 0.27-0.44%; W39 1.0%). **Lead's calls: cite both yardsticks;
+  for mixed event / continuous sets the common-IR reading is the headline** (equity about 0.26,
+  0.33-0.36 bounded; bond about 0.39), the common-r readings beside it (tally-2's 0.81%;
+  tally-3's equity 0.18% as carded, about 0.6-0.7% without W41, 1.1% bounded; bond about 1.7%);
+  **caveat until the DK-lag robustness follow-up is done**: a finite-lag DK can overstate
+  slow-dose gates' IR at a given r. Also fixed tally-3's report bug (bond gate list overwritten
+  in its JSON; no number changed) and added one post hoc Limits line to `tally-3.md`. No verdict
+  or count change. Record `research/tally-4.md`.
 - eng-divcheck-2 (#377, engineering, offline): **the distribution check's same-month fix.** A
   month's regular distribution in `scripts/check-distributions.py` must now lie in its calendar
   month and within 7 calendar days of the learned session window, and learning uses each month's
