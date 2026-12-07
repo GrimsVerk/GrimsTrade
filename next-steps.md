@@ -1210,6 +1210,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
+- DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
+  nine candidates screened on data and look-ahead before any number; two gated, both dead.
+  W101 `invest-rate` (real business fixed investment over real output as known, Philadelphia Fed
+  RTDSM quarterly vintages, against its own ten years; Cochrane 1991 q-theory, predicted b < 0):
+  t -0.54, ranks 31/41 shifted and 17/41 phase; halves +1.88 / -2.84 (post hoc: sign flips);
+  Cochrane's level on today's data -1.42 (shown only). W102 `public-capital` (government
+  investment over the prior year's government stock, FRED revised; Belo and Yu 2013, predicted
+  b > 0): t -0.05, ranks 4/41 shifted (narrow, all-negative null) and 18/41 IAAFT; 2011-2025
+  -1.60. Downloads 0.5 MB. Card's counting: W101 under W48's mechanism, W102 new (135 / 96 /
+  0.00074 on main at launch; 136 / 98 with #387 as proposed): the lead decides.
+  - No WIDER follow-up in this pool: the physical side is close to spent for single-series US
+    gates (most meters are W36's or W48's). A cross-country investment-rate panel only if a lead
+    appears.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
