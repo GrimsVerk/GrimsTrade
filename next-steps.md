@@ -1236,7 +1236,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     skip young tickers.
   - Lead's call (review of #384): a month counted on a late/off-window row keeps exiting 3;
     otherwise an extra near the window would hide a gap at exit 0.
-  - CODE (eng-divcheck-3 review, before wiring; was "low priority"): months before a learned
+  - DONE (fix below). CODE (eng-divcheck-3 review, before wiring; was "low priority"): months before a learned
     move are not checked at all, and `_move` fires without a real move on "nth weekday"
     calendars (SPY/QQQ's own: the 3rd Friday drifts over sessions 11-15 from year to year).
     Synthetic 3rd-Friday quarterly records, no move planted, show a "pay date moved" summary at
@@ -1248,6 +1248,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     assert "earlier months are not checked" would change). Also: on clean 3rd-Friday records
     the 4/5 window plus one session of slack notes "early" rows (exit 3) at about half of the
     record lengths when the record starts in 2024; expect SPY/QQQ exit 3 notes from ~2027-28.
+  - DONE eng-divcheck-3 review fix (same PR, commit 89a79ef): months before a learned move are
+    checked against the window learned from them (`Cadence.before`; noted "before the move"),
+    and a move also needs those earlier months to fit a window of their own (a fuzz record had
+    an old window of sessions 8-21, from two months plus an extra-only one, that let an extra
+    stand in for a gap). Tests: review case F (gap 2023-05, move from 2024-01: exit 1), the
+    scattered-earlier-months record, the 3 moved-pay-date tests now assert earlier months are
+    checked, and a seeded 400-record fuzz against #377's script (git 2acbae0): no record #377
+    flags exits 0 (all 6 new or changed tests fail on bd3dc79). Own fuzz, 9000 records, no move
+    planted: 1 -> 0 none, 1 -> 3 16 (unchecked), 0 -> 1 126, every one a month with no regular
+    row; with moves planted (20%), each 1 -> 0 record is a #377 false MISSING on a row paid on the
+    new calendar. Still about 4% of no-move records print a false "pay date moved" summary
+    (harmless to the exit code now). On paper-trail: TLT 2026-12 MISSING, exit 1, unchanged.
+  - CODE (eng-divcheck-3 review, before SPY/QQQ notes appear ~2027-28): model "nth weekday"
+    payers as a calendar-day offset from an anchor weekday (SPY: the 3rd Friday, Thursday when
+    that Friday is a holiday as on 2026-06-18; QQQ: the Monday after the 3rd Friday, which is the
+    3rd Monday in Sep 2026 and the 4th in its other months, so "same weekday-of-month" alone
+    does not fit QQQ), with per-month session windows, and run `_move` in offset units. Not done
+    here: not cheap (per-month windows, holiday mapping, move detection in new units).
 
 ## Lane queue (each from `main`)
 
