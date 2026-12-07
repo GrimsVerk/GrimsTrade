@@ -28,7 +28,7 @@ import json
 import math
 import sys
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -230,7 +230,8 @@ def run_a(name: str) -> None:  # pragma: no cover - needs the cache
     gap0 = float(np.nanmax(np.abs(z["t0"] - t_c[0, :n])))
     gap1 = float(np.nanmax(np.abs(z["t1"] - t_c[i1, :n])))
     np.savez(cache_dir() / f"A-{name}.npz", gap0=gap0, gap1=gap1, lags=p.lags, per_year=ppy,
-             nb_A2=nblocks["A2"], nb_A3=nblocks["A3"], n_periods=s.np_, **z)  # fmt: skip
+             nb_A2=nblocks["A2"], nb_A3=nblocks["A3"], n_periods=s.np_,
+             distinct=len(np.unique(s.p0)), rows=len(s.keep), **z)  # fmt: skip
     print(
         f"{name}: n {n}, A0 gaps {gap0:.1e} / {gap1:.1e}, lags {p.lags}, blocks "
         f"A2 {nblocks['A2']} A3 {nblocks['A3']}, median V ratio "
@@ -501,6 +502,261 @@ def t3_like_draws(name: str) -> dict[str, np.ndarray]:  # pragma: no cover - nee
             for k in zs[0].files}  # fmt: skip
 
 
+# ------------------------------------------------------------------ report
+
+MAPS = ("T4", *VARIANTS)  # T4 = tally-4's own-lag map
+MAP_NAME = {"T4": "tally-4 (own lags L)", "A1": "A1 Bartlett 2L + 1",
+            "A2": "A2 annual blocks", "A3": "A3 blocks covering L + 1"}  # fmt: skip
+EQ11 = t4.EQUITY
+BOND6 = t4.BOND
+JST = ("W38", "W39", "W41n", "W41")  # tally-3's E-S group
+
+
+@dataclass
+class TG:
+    """One gate in the IR tally: grid, planted t and rule (d) passes (R, N), years, rho per map."""
+
+    name: str
+    grid: tuple[float, ...]
+    t: np.ndarray
+    passes: np.ndarray
+    years: float
+    rows: int
+    rho: dict[str, np.ndarray]
+
+
+def level(f: np.ndarray, lv: float = 0.05) -> float:
+    return t4.first_below(f, lv)
+
+
+def tallies(mix: Mapping[str, np.ndarray], added: Sequence[str]) -> dict[str, Any]:
+    """Every IR reading of tally-4 on one map, plus the additions (independent)."""
+    q = {n: 1 - m.mean(axis=1) for n, m in mix.items()}
+    f5 = t4.fail_joint([mix[n] for n in t4.FIVE]).mean(axis=1)
+    ind11 = (*t4.OUT3, *t4.NEW)
+    add_eq = [n for n in ADD_EQ if n in added]
+    add_b = [n for n in ADD_BOND if n in added]
+
+    def eq(five: np.ndarray, gates: Sequence[str]) -> np.ndarray:
+        out = five.copy()
+        for n in gates:
+            out = out * q[n]
+        return out
+
+    def jst_min(extra: Sequence[str] = ()) -> np.ndarray:
+        out: np.ndarray = np.minimum.reduce([q[n] for n in (*JST, *extra)])
+        return out
+
+    jst_add = [n for n in ("W64", "R53") if n in add_eq]
+    rest_add = [n for n in add_eq if n not in jst_add]
+    cur = {
+        "equity main (eleven)": eq(f5, ind11),
+        "equity E-S1 (eleven)": f5 * jst_min() * np.minimum(q["W57"], q["W50"]),
+        "equity E-S2 (eleven)": np.minimum.reduce([f5, q["W57"], q["W50"]]) * jst_min(),
+        "equity without W41 (ten)": eq(f5, [n for n in ind11 if n != "W41"]),
+        "equity with additions": eq(f5, (*ind11, *add_eq)),
+        "equity with additions, E-S2": eq(np.minimum.reduce([f5, q["W57"], q["W50"]])
+                                          * jst_min(jst_add), rest_add),
+        "equity with additions, without W41": eq(f5, [n for n in (*ind11, *add_eq)
+                                                      if n != "W41"]),
+    }  # fmt: skip
+    fb = t4.fail_joint([mix[n] for n in BOND6]).mean(axis=1)
+    cur["bond J2 six"] = fb
+    cur["bond six, independent"] = np.prod([q[n] for n in BOND6], axis=0)
+    cur["bond with W74"] = eq(fb, add_b)
+    out: dict[str, Any] = {k: {"IR90": level(f, 0.10), "IR95": level(f)} for k, f in cur.items()}
+    loo: dict[str, dict[str, float]] = {}
+    for tag, gates in (("equity main (eleven)", ()), ("equity with additions", add_eq)):
+        d = {}
+        for n in (*EQ11, *gates):
+            if n in t4.FIVE:
+                five = t4.fail_joint([mix[m] for m in t4.FIVE if m != n]).mean(axis=1)
+                d[n] = level(eq(five, (*ind11, *gates)))
+            else:
+                d[n] = level(eq(f5, [m for m in (*ind11, *gates) if m != n]))
+        loo[tag] = d
+    for tag, gates in (("bond J2 six", ()), ("bond with W74", add_b)):
+        d = {}
+        for n in (*BOND6, *gates):
+            if n in BOND6:
+                fbl = t4.fail_joint([mix[m] for m in BOND6 if m != n]).mean(axis=1)
+                d[n] = level(eq(fbl, gates))
+            else:
+                d[n] = level(fb)
+        loo[tag] = d
+    out["loo"] = loo
+    out["carried"] = {k: [n for n, v in d.items() if v > (1 + LOO_RULE) * out[k]["IR95"]]
+                      for k, d in loo.items()}  # fmt: skip
+    return out
+
+
+def load_tg(name: str, t4js: Mapping[str, Any]) -> TG:  # pragma: no cover - needs the cache
+    a = np.load(cache_dir() / f"A-{name}.npz")
+    if name in ADDED:
+        z = t3_like_draws(name)
+        grid, passes = tuple(t2.R2), t2.rule_d(z, 2)
+        yrs, rows = float(a["distinct"]) / PER_YEAR[name], int(a["rows"])
+    elif name in t4.FIVE:
+        z, grid = t2.load_joint(name, "J"), tuple(t2.R2)
+        passes = t2.rule_d(z, t2.need(name))
+    elif name in t4.BOND:
+        z, grid = t3.load_draws(f"{name}-J2"), tuple(t3.R2)
+        passes = t2.rule_d(z, t3.need(name))
+    elif name in t4.NEW:
+        z, grid = t3.load_draws(f"{name}-PS"), tuple(t3.R2)
+        passes = t2.rule_d(z, t3.need(name))
+    else:
+        z, grid = t2.load_outside(name), tuple(t2.R1)
+        passes = t2.rule_d(z, t2.need(name))
+    if name not in ADDED:
+        pg = t4js["per_gate"][name]
+        yrs, rows = float(pg["years"]), int(pg["rows"])
+    n = len(a["v"])
+    rho = {"T4": np.ones(n), **{k: np.sqrt(a["v"] / a[k]) for k in VARIANTS}}
+    return TG(name, grid, z["t"], passes, yrs, rows, rho)
+
+
+def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cache
+    from datetime import UTC, datetime
+
+    t4js = json.loads((RESULTS / "tally-4.json").read_text())
+    okb = json.loads((cache_dir() / "check-ok.json").read_text())
+    added = [n for n in ADDED if okb.get(n)]
+    gs = {n: load_tg(n, t4js) for n in (*EQ11, *BOND6, *added)}
+    n5 = min(gs[n].t.shape[1] for n in t4.FIVE)
+    nb = min(gs[n].t.shape[1] for n in BOND6)
+    ncut = {n: n5 if n in t4.FIVE else nb if n in BOND6 else gs[n].t.shape[1] for n in gs}
+    js: dict[str, Any] = {"added": added, "per_gate": {}, "maps": {}}
+    mixes: dict[str, dict[str, np.ndarray]] = {m: {} for m in MAPS}
+    ir1: dict[str, dict[str, float]] = {}
+    for n, g in gs.items():
+        a = np.load(cache_dir() / f"A-{n}.npz")
+        pg: dict[str, Any] = {"lags": int(a["lags"]), "A0_gap_r0": float(a["gap0"]),
+                              "A0_gap_r1": float(a["gap1"]), "nb_A2": int(a["nb_A2"]),
+                              "nb_A3": int(a["nb_A3"]), "years": g.years, "rows": g.rows,
+                              "draws": ncut[n]}  # fmt: skip
+        for k in VARIANTS:
+            pg[f"V_ratio_{k}"] = float(np.median(a[k] / a["v"]))
+        t = g.t[:, : ncut[n]]
+        ir1[n] = {}
+        for m in MAPS:
+            dl = delta_scaled(t, g.rho[m][: ncut[n]])
+            mp = t4.ir_map(dl, g.grid, g.years)
+            mixes[m][n] = t4.mixed(g.passes[:, : ncut[n]], mp)
+            irr = float(np.interp(0.1, np.sqrt(g.grid), dl) / math.sqrt(g.years))
+            ir1[n][m] = irr
+            pg[f"IR_r1_{m}"] = irr
+            pg[f"IR95_{m}"] = t4.first_at(mixes[m][n].mean(axis=1), 0.95)
+        if n in ADDED:
+            pr = g.passes.mean(axis=1)
+            pg["power"] = {str(r): float(np.interp(math.sqrt(r), np.sqrt(g.grid), pr))
+                           for r in (0.0, 0.005, 0.01, 0.02, 0.04)}  # fmt: skip
+            pg["mean_t0"] = float(np.nanmean(g.t[0]))
+            pg["r50"] = t3.r_level(list(pr), 0.5)
+        js["per_gate"][n] = pg
+    for m in MAPS:
+        js["maps"][m] = tallies(mixes[m], added)
+    # check T: the tally-4 map reproduces tally-4's readings
+    t4m = js["maps"]["T4"]
+    pairs = {
+        "equity main": (t4m["equity main (eleven)"]["IR95"], t4js["equity"][
+            "main: eleven gates, W41 in (J five x six independent)"]["IR95"]),
+        "E-S1": (t4m["equity E-S1 (eleven)"]["IR95"], t4js["equity"]["E-S1 bounds"]["IR95"]),
+        "E-S2": (t4m["equity E-S2 (eleven)"]["IR95"], t4js["equity"]["E-S2 bounds"]["IR95"]),
+        "without W41": (t4m["equity without W41 (ten)"]["IR95"], t4js["equity"][
+            "without W41 (J five x five independent)"]["IR95"]),
+        "bond J2": (t4m["bond J2 six"]["IR95"], t4js["bond"]["J2 joint (counted)"]["IR95"]),
+        "bond independent": (t4m["bond six, independent"]["IR95"], t4js["bond"][
+            "independent product of the same marginals"]["IR95"]),
+    }  # fmt: skip
+    ok_t = all(abs(a - b) < 1e-9 for a, b in pairs.values())
+    js["check_T"] = {k: list(v) for k, v in pairs.items()}
+    js["check_T_ok"] = ok_t
+    # proposal
+    moves = {m: {k: js["maps"][m][k]["IR95"] / t4m[k]["IR95"] - 1
+                 for k in ("equity main (eleven)", "bond J2 six")} for m in VARIANTS}  # fmt: skip
+    keep = all(abs(moves[m][k]) < 0.10 for m in ("A1", "A3") for k in moves[m])
+    js["moves"] = moves
+    js["proposal"] = "T4" if keep else "A1"
+    prop = js["proposal"]
+
+    def fi(x: float) -> str:
+        return t4.fi(x)
+
+    gap_a0 = max(max(p["A0_gap_r0"], p["A0_gap_r1"]) for p in js["per_gate"].values())
+    js["check_A0_gap"] = gap_a0
+    L = [f"# tally-5: results, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
+         "Post hoc, descriptive (card `cards/tally-5.md`). IR = delta / sqrt(years) of each gate's "
+         "implied position; delta re-weighted per draw by sqrt(V_gate / V_alt) (A1 Bartlett lags "
+         "2L + 1; A2 non-overlapping annual blocks; A3 non-overlapping blocks of whole years "
+         "covering L + 1 periods). Rule (d) (W74) / (d') (R53, W64, R64) pass booleans per draw.",
+         "", "## Check A0 and check T", "",
+         "Check A0 (regenerated draws, own-lag V, reproduce every cached t at r 0 and r 1%): "
+         f"largest gap {gap_a0:.1e} over {len(gs)} gates: "
+         f"**{'passes' if gap_a0 < TOL_A0 else 'FAILS'}**.",
+         "", "Check T (this lane's tally code on tally-4's map reproduces tally-4's IR95s): "
+         + "; ".join(f"{k} {fi(a)} vs {fi(b)}" for k, (a, b) in pairs.items())
+         + f": **{'passes' if ok_t else 'FAILS'}**.", "",
+         "## A: the map per gate", "",
+         "| Gate | L | blocks A2 / A3 | V ratio A1 / A2 / A3 (median) | IR at r 1%: T4 | A1 | A2 | "
+         "A3 | single-gate IR95: T4 | A1 | A2 | A3 |",
+         "|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+    for n, pg in js["per_gate"].items():
+        few = " (few)" if min(pg["nb_A2"], pg["nb_A3"]) < FEW_BLOCKS else ""
+        L.append(f"| {n} | {pg['lags']} | {pg['nb_A2']} / {pg['nb_A3']}{few} | "
+                 + " / ".join(f"{pg[f'V_ratio_{k}']:.2f}" for k in VARIANTS) + " | "
+                 + " | ".join(f"{pg[f'IR_r1_{m}']:.3f}" for m in MAPS) + " | "
+                 + " | ".join(fi(pg[f"IR95_{m}"]) for m in MAPS) + " |")  # fmt: skip
+    L += ["", "Blocks are counted over each gate's DK period span (empty blocks add 0).", "",
+          "## Tallies on each map (IR95; IR90 in brackets)", "",
+          "| Reading | " + " | ".join(MAP_NAME[m] for m in MAPS) + " |",
+          "|---|" + "---:|" * len(MAPS)]  # fmt: skip
+    for k in js["maps"]["T4"]:
+        if k in ("loo", "carried"):
+            continue
+        L.append(f"| {k} | " + " | ".join(
+            f"{fi(js['maps'][m][k]['IR95'])} ({fi(js['maps'][m][k]['IR90'])})" for m in MAPS)
+            + " |")  # fmt: skip
+    L += [
+        "",
+        "Moves against tally-4's map (equity main, bond J2): "
+        + "; ".join(
+            f"{m} {100 * moves[m]['equity main (eleven)']:+.1f}% / "
+            f"{100 * moves[m]['bond J2 six']:+.1f}%"
+            for m in VARIANTS
+        )
+        + f". **Card rule -> proposed headline map: {MAP_NAME[prop]}** (the lead decides).",
+        "",
+    ]
+    L += ["## Leave one out (25% line)", ""]
+    for m in sorted({"T4", prop}):
+        for k, d in js["maps"][m]["loo"].items():
+            base = js["maps"][m][k]["IR95"]
+            L.append(
+                f"- {MAP_NAME[m]}, {k} (IR95 {fi(base)}): "
+                + "; ".join(f"{n} {fi(v)} ({100 * (v / base - 1):+.0f}%)" for n, v in d.items())
+                + f". **Carried by: {', '.join(js['maps'][m]['carried'][k]) or 'no single gate'}.**"
+            )
+    L += [
+        "",
+        "## B: the additions per gate",
+        "",
+        "| Gate | rule | rows | Y | mean t at r 0 | power r 0 | 0.5% | **1%** | 2% | 4% | r50 | "
+        "IR at r 1% | single-gate IR95 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for n in added:
+        pg = js["per_gate"][n]
+        pw = pg["power"]
+        L.append(
+            f"| {n} | {'d' if n == 'W74' else 'd-prime'} | {pg['rows']:,} | {pg['years']:.1f} | "
+            f"{pg['mean_t0']:+.2f} | "
+            + " | ".join(f"{100 * pw[r]:.1f}" for r in pw)
+            + f" | {t4.fr(pg['r50'])} | {pg['IR_r1_T4']:.3f} | {fi(pg['IR95_T4'])} |"
+        )
+    return "\n".join(L) + "\n", js
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     cmd = argv[0]
     if cmd == "a":
@@ -511,6 +767,11 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     elif cmd == "check":
         md = check_b()
         (RESULTS / "tally-5-check.md").write_text(md)
+        print(md)
+    elif cmd == "report":
+        md, js = report()
+        (RESULTS / "tally-5.md").write_text(md)
+        (RESULTS / "tally-5.json").write_text(json.dumps(js, indent=1))
         print(md)
     elif cmd == "run":
         run_b(argv[1])
