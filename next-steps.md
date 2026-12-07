@@ -1247,8 +1247,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   sections): **134 mechanisms, 29 tested by a strategy, none passed; 94 gates, five kill-only
   passes; bar 0.10 / 134 = 0.00075**. Regenerated `BAR.md`: 5,611 tries (23 new), N 1,189,
   N_eff 539, z 4.72 unchanged. Not folded (open at the time): #376, #378, #384, #385, #386,
-  #387, #388. Noticed, not edited (not this lane's file): `gate-null.md`'s "Count after W95 and
-  W96" reads "94 gates plus W95 and W96)" (a dropped "(main's 92"); the total 94 is right.
+  #387, #388. `gate-null.md`'s "Count after W95 and W96" read "94 gates plus W95 and W96)"
+  (a dropped "(main's 92"); fixed at review (text only, totals unchanged).
 
 ## Lane queue (each from `main`)
 

@@ -324,7 +324,7 @@ and run this repo; open pull requests are listed under "Still open".
   and the six bond panels **about 0.39 or more**. Lead's call: cite both yardsticks; for sets that
   mix event and continuous doses the common-IR reading is the headline, the common-r readings
   stay beside it for comparison. Caveat until a DK-lag robustness check is done: a finite-lag DK
-  can overstate slow-dose gates' IR at a given r. A common IR is gross, in sample, and gives
+  can overstate slow-dose gates' IR at a given r, which would make the IR95 readings conservative. A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
@@ -470,7 +470,7 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
   tested). **(B)** Under the null an oracle constant k splits the 10-19-year pair gap into
   **+0.007 rule C flattery and +0.021 rule X handicap on average**; the card's per-cell reading
   is "mixed" (handicap material in 6 of 12 short cells, 8 needed; rule C's part in none).
-  **Lead's calls** (summary brief and record): the average split is the robust finding, the
+  **Lead's calls (2026-12-07)**: the average split is the robust finding, the
   6-of-12 count is fragile, and the card reading is partial support for the handicap; the four
   rule-X variants (3-year warm-up, 3 more years, 3-year rolling, yearly re-solve) change nothing
   material. The rule-C reading note is reworded (descriptive guidance, not a rule): "for
