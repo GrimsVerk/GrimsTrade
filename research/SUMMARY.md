@@ -205,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 131 mechanisms counted, 29 tested by a strategy, none passed; 85 gates, five
+- **Borrowed ideas: 131 mechanisms counted, 29 tested by a strategy, none passed; 87 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -265,7 +265,10 @@ and run this repo; open pull requests are listed under "Still open".
   `docs/DECISIONS.md`). **A failed panel gate is weaker evidence than it looks** (#348): the
   full panel rule detects a true partial R^2 of 1% only 32-55% of the time (80% power needs
   1.8-3.8%), so a long run of panel fails rules out large effects, not small ones; each new
-  panel gate card now states its design's MDE (descriptive, lead's call, reversible by the owner). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  panel gate card now states its design's MDE (descriptive, lead's call, reversible by the owner).
+  At matched size #284's proposal 2 (shifted + S rank) is not more powerful than the adopted
+  rule (#355: 4.6-11.7 points behind at r = 1% with a randomised S-rank cut, -3.3 to +4.8 with a
+  stricter t line); the adopted rule stays. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -305,7 +308,8 @@ and run this repo; open pull requests are listed under "Still open".
   lead) added W80 `output-variability` (#338, a new mechanism by its card; the lead's call,
   reversible by the owner); the desktop lead the same day W81 `capacity-drop` (#341, W36's
   mechanism), W82 `serial-test-exit` and W83 `slow-variance-load` (#344, both new), W84
-  `leverage-load` (#349, new) and W85 `crowding-load` (#349, W22's mechanism), each counting by
+  `leverage-load` (#349, new), W85 `crowding-load` (#349, W22's mechanism) and W86
+  `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
@@ -314,21 +318,21 @@ and run this repo; open pull requests are listed under "Still open".
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 131 = 0.00076 (these counts checked against `gate-null.md` on main, after
-  W81-W85 and R64; section "Count on main after summary-22"). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W81-W87 and R64; section "Count after W86 and W87"). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-07 (desktop lead, #341-#352)
+## Verdicts of 2026-12-07 (desktop lead, #341-#355)
 
-The desktop lead took over from the cloud lead at 08:30 UTC and merged eleven PRs: five gates
-(W81, W82, W83, W84, W85) and one replication (R64), all failed; four methods lanes
+The desktop lead took over from the cloud lead at 08:30 UTC and merged thirteen PRs: seven gates
+(W81, W82, W83, W84, W85, W86, W87) and one replication (R64), all failed; five methods lanes
 (descriptive, nothing re-scored; one descriptive card line adopted), two strategy lanes (fastcap-nonstock-1, combo-3), one
 engineering lane. Counting calls by the lead, each reversible by the owner: W82, W83 and W84 new
-mechanisms; W81 under W36's, W85 under W22's, R64 under W64's. Counts after all six, checked
-against `gate-null.md` on main (its section "Count on main after summary-22"): **131
-mechanisms, 29 tested by a strategy, none passed; 85 gates, five kill-only passes (W32, W36,
-W45, W53, W73), each killed by its replication; bar 0.10 / 131 = 0.00076** (combo-3 combines
-blocks already counted: no new mechanism). W42, W52 and W67 are unused. Lanes make no new
+mechanisms; W81 under W36's, W85, W86 and W87 under W22's, R64 under W64's. Counts after all
+eight, checked against `gate-null.md` on main (its section "Count after W86 and W87", on top of
+"Count on main after summary-22"): **131 mechanisms, 29 tested by a strategy, none passed; 87
+gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
+0.10 / 131 = 0.00076** (combo-3 combines blocks already counted: no new mechanism). W42, W52 and W67 are unused. Lanes make no new
 Yahoo Finance requests (its robots.txt disallows all agents; see Decisions).
 
 - wide-50 (#341, cloud run, merged by the desktop lead): **W81 `capacity-drop` fails on the
@@ -392,10 +396,25 @@ Yahoo Finance requests (its robots.txt disallows all agents; see Decisions).
   insurance rule: `bw-ew` +0.012 against `tsmom12` (z 0.19) but -21.2% in the 2008 window
   against -3.6%, because (post hoc) TLT and GLD stayed in trend and kept breadth at a half; `bw-ov` +0.025
   (z 0.29). No mechanism or gate; held-out year unspent.
+- wide-53 (#353): **W86 `vol-seller-load` fails on the sign** (leveraged funds' net in VIX
+  futures as a share of open interest, CFTC TFF, to SPY's log return over the next four weeks,
+  predicted b > 0 (crowded volatility selling, low premium next): b -0.026, t -0.78, ranks 6 of
+  41 shifted and 29 of 41 IAAFT, 848 weekly rows 2008-2025) and **W87 `basis-load` fails on the
+  sign** (wide-52's M3: leveraged funds' net short in Treasury note and bond futures to TLT's
+  next four weeks' variance, predicted b > 0: b -0.18, t -0.77, ranks 23 and 27 of 41; variance
+  null sizing unverified). Both under W22's mechanism (a net position in one COT market, as W85;
+  the lead's call, reversible by the owner). Desktop cache only, cached Yahoo files read as
+  cached. Record `research/wide-53.md`.
+- p2-size-1 (#355, methods, from panel-power-1's stored draws, no new fit): **at matched size
+  #284's proposal 2 is not more powerful than the adopted panel rule.** Cut back to the full
+  rule's size by a randomised S-rank cut it is 4.6-11.7 points behind at r = 1% (W39 / W55 / W56
+  / W53); with a stricter t line instead, -3.3 to +4.8 (no material difference; the two
+  matchings disagree, so the gap's size is fragile). Its raw gain in #348 was its larger size.
+  Keep the adopted rule; proposal 2 is dropped. Record `research/p2-size-1.md`.
 - `BAR.md` regenerated by this update in the order `research/register/README.md` states
-  (register, estimate, register), on main 8d64e6a: 5,518 tries (68 new since summary-21's
-  5,450), N 1,187, N_eff 538, z 4.72 (unchanged; rows through 2026-12-07 10:55 UTC).
-  `moments.jsonl` and `trials.json` regenerated with it.
+  (register, estimate, register), on main 71b2d48 (summary-23): 5,520 tries (2 new since
+  summary-22's 5,518), N 1,187, N_eff 538, z 4.72 (unchanged; rows through 2026-12-07 11:02
+  UTC). `moments.jsonl` and `trials.json` unchanged by the regeneration.
 
 ## Verdicts of 2026-12-07 (cloud lead, #337-#340)
 
@@ -1363,11 +1382,11 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07, after #352): this summary (summary-22); running:
-  wide-53 (W86-W87). Queued follow-ups: a size-matched check of #284's proposal 2 against the
-  full panel rule (panel-power-1), a share-matched twin for fastcap-nonstock-1's rule X, the
-  breadth switch on the French 10 US industries (combo-3), and a design size check for W84's
-  short earlier-dose family (wide-52). #337-#352 are merged. The desktop lead runs the lanes
+- Open at the time of writing (2026-12-07, after #355): this summary (summary-23). Queued
+  follow-ups: a share-matched twin for fastcap-nonstock-1's rule X, the breadth switch on the
+  French 10 US industries (combo-3), a design size check for W84's short earlier-dose family
+  (wide-52), and wide-53's N4 `dealer-cushion` and its family-width note (W87's IAAFT family
+  three times as wide as its shifted one). #337-#355 are merged. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
@@ -1399,7 +1418,7 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   dose, a stricter t bar for shown cells, at about abs 2.4-2.5 instead of 2. The full rule
   already keeps its size through the ranks, so it matters for t read alone.
 - **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83 and W84 counted as new
-  mechanisms; W85 under W22's (and W81 under W36's, R64 under W64's). Counting W80 and W82 under
+  mechanisms; W85, W86 and W87 under W22's (and W81 under W36's, R64 under W64's). Counting W80 and W82 under
   W38's cycle mechanism, for example, would give 129 mechanisms and a bar of 0.10 / 129 =
   0.00078.
 
