@@ -59,8 +59,9 @@ the true t is beyond all but 2/41 of 399 null draws on the predicted side.
 - **BP**: per regime, a random circular offset, blocks of L rows in random order; every row once,
   so each regime's means of y and z are kept exactly. **SB**: stationary bootstrap within each
   regime (circular, geometric blocks, mean L), with replacement.
-- L = 13 weekly rows (D86, D58), 24 monthly rows (D46); D86's 17 pre-2009 rows form one block plus
-  a remainder (no merging). B = 399 draws per group of 100 sims (shared by the group's sims).
+- L = 13 weekly rows (D86, D58), 24 monthly rows (D46); D86's pre-2009 regime has 13 rows (17
+  calendar weeks), so it is exactly one block of 13 (no merging, no remainder) and its null draws
+  are only its 13 circular rotations. B = 399 draws per group of 100 sims (shared by the group's sims).
 - **TN**: at most 18 of 399 draws at or beyond the true t on the predicted side (p <= 2/41).
   **TN+t**: and s t >= 2. **TN+F0**: and rank <= 2 of 41 among the shifted calendars.
   Comparators on the same doses: **SQ** (s t >= 2 and shifted rank <= 2 of 41), regime-null-1's
@@ -177,7 +178,7 @@ against it. True t reproduce the gates (-0.78, +1.16, -1.09). Nothing changes.
   larger than binomial; with ten groups per cell the effect is small but not measured.
 - D86f's borderline cell is R (W86's real dose IAAFT-resampled) on the flattened outcome; why the
   flat twin of D86 runs about 1-2 points hotter than D86 under TN (G 5.3 / 4.6 against 3.3 / 3.8)
-  was not traced (D86's pre-cut regime has only 17 crisis rows, one block plus a remainder).
+  was not traced (D86's pre-cut regime has only 13 crisis rows, a single block).
 - One seed; the borderline cell would need a second run (fresh seed) to be decided.
 
 ## Proposals (for the lead; descriptive, not adopted)
@@ -206,3 +207,25 @@ against it. True t reproduce the gates (-0.78, +1.16, -1.09). Nothing changes.
   cells (seed 7201).
 
 Rows logged in `tries.md`: 2 `note` (Parts A/B, Part C).
+
+## Review check (2026-12-07, PR reviewer; outside the card)
+
+The committed code reproduces D46 S and D86f R exactly (SQ, F2, B, TN BP; seed 7201). An
+independent re-implementation of TN BP (own block permutation, same `nw_t_cols`, 1,000 sims x
+399 draws) with fresh seeds: D46 S 3.3 / 5.2% (record 3.5 / 4.8), D86 R 5.0 / 4.8 (4.3 / 4.1),
+and D86f R over four seeds 7.9 / 5.1, 7.7 / 6.9, 6.1 / 7.3, 7.3 / 7.2 (record 7.8 / 5.9; MC SE
+about 0.8 each). D86f R b < 0 pools to about 7.4% over the five runs: at the 7.5% line, so the
+borderline is real (about 1.5 times the nominal 4.88%), not a seed-7201 fluke. The reading
+stands. Correction in review: D86's pre-2009 regime has 13 rows, not 17 (17 is its calendar
+weeks, regime-null-1's figure).
+
+## Lead calls (desktop lead, 2026-12-07)
+
+- **TN is not adopted now.** Adoption would need (a) the confirmatory run (fresh seed, W88's
+  design added, the gate's phase / IAAFT legs, deciding the D86f R borderline) and (b) a fixed,
+  pre-stated rule for the regime cut. The confirmatory run is queued as lane `regime-null-3`
+  (next window); card first.
+- **Kill-only variant** (TN as an extra kill beside the status quo): not sized here, so not
+  adopted.
+- Nothing re-scored; counts unchanged (main: 132 mechanisms, 90 gates, bar 0.10 / 132 =
+  0.00076).
