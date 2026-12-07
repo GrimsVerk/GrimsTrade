@@ -1,6 +1,6 @@
 # Wide 52: thirteen mechanisms on outcomes beyond US stocks (coins, gold, bonds, currencies) from structural engineering, avalanche science, geotechnical engineering, electrical circuits, levee engineering, hydrogeology, fracture mechanics, horology, endocrinology, quantum information, apiculture, crowd dynamics and ornithology, scored before any price; two gated on the quantity of risk (W84 `leverage-load` fails on the shifted rank, 4 of 41, with t +2.46 and surrogate rank 2; W85 `crowding-load` fails, wrong sign)
 
-Lane `wide-52` (WIDER, desktop lead), 2026-12-07 (UTC, about 09:50-10:25). Branch `wide-52` (from
+Lane `wide-52` (WIDER, desktop lead), 2026-12-07 (UTC, about 09:50-10:40). Branch `wide-52` (from
 `main` f33a2f1; `main` eca34cc, with wide-51 #344, merged in before the record), PR #349 into
 `main`. Research only: fake money, keyless public data, no change to the gym, the daily runner
 or the live strategies. Train only: nothing after 2025-10-31 read. **No download**: every input
@@ -61,16 +61,18 @@ into a cascade. Claim: the higher BTC perpetual funding over the past four weeks
 bitcoin's realised variance over the next four weeks beyond its own past variance (b > 0).
 
 **Rule (frozen).** Friday rows 2021-01-01 .. 2025-10-03. Dose F(f): mean Binance BTCUSDT funding
-over the card's interval (f - 28 d, f + 1 d) UTC, annualised (86-87 payments a window: the
-interval as written runs 28 days and 16 hours, two payments more than "four weeks"; kept as
-frozen). Outcome: ln of the summed squared daily BTC log returns over days f+1 .. f+28 (Yahoo
+over the card's interval (f - 28 d, f + 1 d) UTC, annualised (86 payments a window; 87 in 126 of 297
+windows, where the f-28 00:00 payment's calc_time is a few ms late and so falls inside the open
+interval: the interval as written runs 28 days and 16 hours, two payments more than "four
+weeks"; kept as frozen). Outcome: ln of the summed squared daily BTC log returns over days f+1 .. f+28 (Yahoo
 `BTC-USD`). Controls rv4, rv52 (ln RV of the past 28 and 364 days), c4, c52; NW 4. Pass: b > 0, t
 >= 2, rank of t <= 2 of 41 earlier-dose calendars (k 9..48 weeks, shorter than usual because the
 funding files start 2020-01) and of 41 surrogates (gating if acf >= 0.8).
 
 **Dry run.** 249 rows, every shifted dose defined. F: SD 0.165 (annual rate), lag-1 acf 0.953
 (surrogates gate), end gap 1.08, so **IAAFT** gates (phase shown). corr(F, c52) +0.58,
-corr(F, rv4) +0.39. rho_k 0.47 at 9 weeks, 0.26 at 13, near 0 from 17 on. 38% of payments sit at
+corr(F, rv4) +0.39. rho_k 0.47 at 9 weeks, 0.26 at 13, near 0 at 17-25 weeks, +0.09..+0.18 at 26-39, near 0
+from 40. 38% of payments sit at
 the 0.01% default rate, 13% are negative; the smoothing screen's class "stale" is that default
 rate (29% of 8-hourly changes zero), not smoothing. **Regime line (cut 2023-01-01, mid-sample;
 the #272 cut 2009 lies before every row): FLAG (easy side)**: dose and outcome both fell after
@@ -198,7 +200,9 @@ small (**negative**, not small: -2.69), pass 6% (no pass).
 - W84 rests on 249 weekly rows, 2021-2025: one leverage cycle; its shifted family uses k 9..48
   weeks (the funding files start 2020-01), shorter than the monthly gates' offsets, and the card
   said in advance that this makes rank 1-2 harder. The funding interval as written runs 28 days
-  and 16 hours (86-87 payments), not exactly four weeks; frozen and kept.
+  and 16 hours (86 payments; 87 in 126 of 297 windows, where the f-28 00:00 payment's calc_time
+  is a few ms late and so falls inside the open interval), not exactly four weeks; frozen and
+  kept.
 - W84's prices are Yahoo's `BTC-USD` UTC-day closes, not the gym's exchange bars; one venue's
   funding (Binance), the largest perpetual venue in the sample.
 - W85's surrogate series treats 165 irregular gaps (pre-1992 twice-monthly reports, shutdowns)
@@ -207,27 +211,33 @@ small (**negative**, not small: -2.69), pass 6% (no pass).
 - Both outcomes are ln realised variance with overlapping four-week windows; the card states
   why the placebo families are valid for it (they keep the outcome's persistence and replace
   only the dose); the families' SD (1.0-1.5) shows the NW t is oversized, as for W83.
+- Two departures from the card's non-gating lines, set in the code before the run: W84 cell 5
+  uses the mean of the absolute payment rates, not abs(F) as carded (abs(F), computed after the
+  run by review: b +1.200, t +2.40; 8 gate rows have F < 0); W85's dry run printed corr(C, rv4)
+  +0.128 instead of the carded corr(C, rv52) (+0.137, computed after the run by review). Neither
+  changes a verdict.
+- The card's tally "four fail F1 / F2 outright" should read six (M4, M6, M8 on F1; M9, M10, M12
+  on F2); the table on the card is right, the sentence under it is not.
+- Data terms: Binance files are used for derived statistics only (`docs/data-sources.md` 1.1);
+  CFTC COT reports are US government work, public domain (entry added to
+  `docs/data-sources.md`); Yahoo daily files as the repo's standing cache.
 
 ## Count
 
-W84 and W85 counted as **new mechanisms** by the card's call (lead decides: W84 could be read as
-wide-1's E4 "leverage is the predator of calm prices", killed by info-1's return screen; W85 as
-W22's hedging-pressure mechanism on the same COT family). **On `main` after #344: 132 mechanisms,
-29 tested by a strategy, none passed; 83 gates (main's 81 plus W84 and W85; 84 with wide-50's
-W81, #341, open), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
-replication; family bar p < 0.10 / 132 = 0.00076.** If both are counted under old mechanisms:
-130, bar 0.00077.
+**Lead's call after review (reversible by the owner):** W84 is a **new mechanism**, as the card
+proposed; W85 is counted **under W22's mechanism** (speculators' net position is the mirror of
+hedgers' net position, W22's hedging pressure; the same COT family, as W72 was counted under
+W22's). **On `main` after #344: 131 mechanisms, 29 tested by a strategy, none passed; 83 gates
+(main's 81 plus W84 and W85; 84 with wide-50's W81, #341, open), five kill-only passes (W32, W36,
+W45, W53, W73), each killed by its replication; family bar p < 0.10 / 131 = 0.00076.** (The
+card and this lane's first count notes carried both as new: 132; superseded.)
 
 ## Follow-ups
 
 - **Do not redo** W84 or W85 with other windows, horizons, venues, shifts or doses (the cells
   were seen). Do not gate the opposite sign of W85 or BNP's skewness on these gold rows.
-- **Lead call (W84)**: W84 failed on one of three rank conditions with b, t and the surrogate
-  ranks passing. By the protocol it is dead. Whether it earns a fresh, carded kill-only test on
-  data it never saw is the lead's decision; the candidate is BitMEX XBTUSD funding 2016-05 ..
-  2020-12 (one keyless host, years before W84's rows; BitMEX was the dominant venue then), same
-  rule, rows 2018-2020 only. Not run here: it would be a new window after the fact unless the
-  lead cards it.
+- **Parked (W84, lead's call)**: no test of W84 on BitMEX XBTUSD funding 2016-2020 or any other
+  window chosen after the fail; that would be a rescue. W84 is dead as it stands.
 - **DEEPER (method)**: size of a short earlier-dose family (k 9..48 weeks) on a slow weekly dose
   with a persistent variance outcome (W84's design), with shift-wave-1's machinery; joins
   wide-51's open item on variance outcomes (W83).
@@ -236,5 +246,6 @@ replication; family bar p < 0.10 / 132 = 0.00076.** If both are counted under ol
 - Parked with the reason: M5 (data, power), M13 (outcome not held, fetches), M11 (data);
   filtered: M4, M6, M8 (F1), M9, M10, M12 (F2).
 
-Rows logged in `tries.md`: 2 `screen` (W84 and W85 with their cells), 3 `note` (the pick, the
-count, a corrected count after #344 merged during the lane).
+Rows logged in `tries.md`: 2 `screen` (W84 and W85 with their cells), 4 `note` (the pick, the
+count, a corrected count after #344 merged during the lane, and the count after the lead's
+calls: W84 new, W85 under W22's).

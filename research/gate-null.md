@@ -1330,7 +1330,7 @@ tested by a strategy, none passed; 81 gates (main's 79 plus W82 and W83; 82 with
 family bar p < 0.10 / 130 = 0.00077** (if the lead counts W82 under W38's cycle mechanism: 129,
 bar 0.00078). Record `wide-51.md`.
 
-## Count after W84 and W85 (wide-52, 2026-12-07; on `main` after W82 and W83, #344; desktop run; two new mechanisms by the card's call)
+## Count after W84 and W85 (wide-52, 2026-12-07; on `main` after W82 and W83, #344; desktop run; W84 new, W85 under W22's mechanism, lead's call)
 
 W84 `leverage-load` (structural engineering's buckling load: ln realised variance of daily BTC
 returns over the 28 days after Friday f on the mean Binance BTCUSDT perpetual funding rate over
@@ -1346,8 +1346,9 @@ abs(non-commercial net) / open interest in COMEX gold futures, CFTC legacy COT; 
 -2.13, rank 41 of 41 in both gating families (k 27..105 weeks; IAAFT, acf1 0.941; phase 36
 shown); without controls +2.26 (crowding coincides with up-trends); the opposite sign is post
 hoc, noted only. The first gates with variance outcomes on assets the book holds besides US
-stocks. Inputs from the desktop cache (no download). **132 mechanisms, 29 tested by a strategy,
+stocks. Inputs from the desktop cache (no download). Lead's call after review (reversible by the owner): W84 a new
+mechanism, as the card proposed; W85 under W22's mechanism (speculators' net position mirrors
+hedgers' net position; same COT family, as W72). **131 mechanisms, 29 tested by a strategy,
 none passed; 83 gates (main's 81 plus W84 and W85; 84 with wide-50's W81, #341, open), five
 kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 /
-132 = 0.00076** (if the lead counts W84 under wide-1's E4 and W85 under W22's: 130, bar
-0.00077). Record `wide-52.md`.
+131 = 0.00076.** Record `wide-52.md`.

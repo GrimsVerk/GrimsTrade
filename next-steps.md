@@ -666,11 +666,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   of risk of assets the book holds, both dead: W84 `leverage-load` (BTC perpetual funding to the
   next four weeks' BTC variance beyond past variance: t +2.46, IAAFT rank 2/41, but shifted rank
   4/41, the 12-14-week calendars beat it) and W85 `crowding-load` (speculators' absolute net in
-  gold futures to GLD variance: wrong sign, t -2.13, ranks 41/41). Counts: 132 / 29 / 83 gates
-  (84 with W81), bar 0.10 / 132 = 0.00076. Record `research/wide-52.md`.
-  - Lead call (wide-52): W84 new mechanism or wide-1's E4; W85 new or W22's (card: both new).
-  - Lead call (wide-52): whether W84's near miss earns a carded kill-only test on unseen years
-    (BitMEX XBTUSD funding 2016-2020, rows 2018-2020); by the protocol it is dead as it stands.
+  gold futures to GLD variance: wrong sign, t -2.13, ranks 41/41). Lead's call after review
+  (reversible by the owner): W84 new, W85 under W22's mechanism. Counts: 131 / 29 / 83 gates
+  (84 with W81), bar 0.10 / 131 = 0.00076. Record `research/wide-52.md`.
+  - Parked (wide-52, lead's call): no W84 test on BitMEX funding 2016-2020 or any other window
+    chosen after the fail (a rescue).
   - DEEPER (wide-52, method): size of a short earlier-dose family (k 9..48 weeks) on a slow
     weekly dose with a persistent variance outcome; joins wide-51's variance-outcome item.
   - WIDER (wide-52): M3 `basis-load` (TFF leveraged funds' Treasury net short to TLT variance,
