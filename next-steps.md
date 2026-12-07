@@ -1188,6 +1188,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
 
+- DONE rulec-speed-2 (#382, DEEPER methods, post hoc; rulec-speed-1 follow-up, do not redo):
+  (A) GJR-GARCH-t with leverage, and the same with a drift tied to volatility level and shocks,
+  fitted per market to #347's 26 markets and simulated on their own dates (100 draws): pooled
+  expected G +0.014 / +0.015 against the real +0.048 (99th / 96th percentile), currencies +0.004 /
+  +0.011 against +0.041: neither reproduces the real gaps; 9 of 26 real gaps above their own 95th
+  percentile. (B) Under the null an oracle constant k splits the pair C-X gap at 10-19 years into
+  about +0.007 rule C flattery and +0.021 rule X handicap (K*-X material in 6 of 12 short cells,
+  C-K* in none: "mixed" by the card); 3-year warm-up, 3 more years of history, 3-year rolling
+  window, yearly re-solve: no material change. Nothing re-scored; counts unchanged.
+  - DEEPER (rulec-speed-2): a trend DGP (regime-switching or AR drift) fitted to the 26 markets,
+    or a block bootstrap of the real returns, for the real C-X gaps.
+  - DEEPER (rulec-speed-2, low priority): why a noisy unbiased expanding k costs Sharpe under the
+    null; a k shrunk toward a cross-market prior as a fairer rule X on short histories.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the adopted
+    rule-C reading note is reworded (descriptive guidance, not a rule): "for fast-vs-slow pairs
+    on fewer than 20 years, the rule-C vs rule-X gap is expected to favour the fast book by
+    about 0.015-0.03 per market even without edge, mostly from rule X's short-history handicap
+    (rulec-speed-2) and partly from rule C's in-sample k; a rule-C pass within that distance of
+    the line is no evidence, and a rule-X fail within it is only weak evidence against the fast
+    book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
+    gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
+
 - DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
   construction, nine candidates screened on data and look-ahead before any number; two gated,
   both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
