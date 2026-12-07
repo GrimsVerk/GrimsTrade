@@ -808,6 +808,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
 
+- DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
+  gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
+  engineering, navigation, marketing science, haematology, ergonomics, petroleum engineering,
+  palaeontology, virology) plus wide-12's D4, scored before any number (`research/cards/wide-55.md`);
+  two gated, both dead: W90 `hoard-cost` (as-known real 10-year yield to gold's next month,
+  1975-2025: t -0.61, wrong sign, ranks 6/41 shifted, 34/41 phase) and W91 `duration-sink` (the
+  Fed's Treasuries over 10 years / marketable debt to TLT's four weeks, 2004-2025: t -1.88, ranks
+  10/41 shifted, 2/41 IAAFT; regime line flags the easy side, all of it after 2015). Counts by the
+  card's call (lead decides; W90's reviewer option `ts-carry`'s): 133 / 29 / 89 gates, bar
+  0.10 / 133 = 0.00075. Record `research/wide-55.md`.
+  - WIDER (wide-55): P3 `refinery-flow` (Swiss gold exports to Asia, score 3, new host); D4 and
+    `bill-share` are W91's mechanism now (do not gate as new).
+  - DEEPER (wide-55, for regime-null-1): W90 and W91 as designs whose shifted families lie
+    entirely on one side (W90 median -1.88 on fifty years of gold; W91 rho_k 0.81-0.98).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
