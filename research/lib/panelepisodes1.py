@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import hhcredit1 as hc  # noqa: E402
 import panelnull as pn  # noqa: E402
+from snaps import HOUSE_PRICE_ALFRED_PIN  # noqa: E402
 from wide25 import mi  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -46,7 +47,7 @@ EPISODES = (
 
 # W55 `house-price` (house-price-1, #261 merged): rebuilt from its cached files; identical to
 # houseprice1.doses on main. Q<ISO2>R628BIS, 3-year 100 x log change.
-W55_DIR = "house-price-1/alfred/2026-12-02"
+W55_DIR = HOUSE_PRICE_ALFRED_PIN
 W55_FIRST_VINTAGE = "2014-06-08"
 W55_FIRST_D = hc.qi(2014, 2)
 

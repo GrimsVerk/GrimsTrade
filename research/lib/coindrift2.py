@@ -28,6 +28,7 @@ import harness  # noqa: E402
 import stats  # noqa: E402
 from coindrift2_core import CARD_COINS, EXCLUDE, cm_bars, pick_coins  # noqa: E402
 from harness import OOU_COINS, TRAIN_START, UNIVERSE, Panel  # noqa: E402
+from snaps import COINMETRICS_PIN  # noqa: E402
 
 from grimstrade import gym  # noqa: E402
 from grimstrade.data import CRYPTO, ETF, Bar  # noqa: E402
@@ -54,7 +55,7 @@ def load_coins() -> dict[str, list[Bar]]:
     i = (PICK_DAY - book.day0).days
     coins = pick_coins(book.names, book.elig[i], cap30[i - 1], EXCLUDE)
     assert tuple(coins) == CARD_COINS, f"pick differs from the card: {coins}"
-    root = macro.cache_root() / "coinmetrics" / "full" / bb.CM_SNAPSHOT / "assets"
+    root = macro.cache_root() / COINMETRICS_PIN / "assets"
     hist: dict[str, list[Bar]] = {}
     for a in coins:
         series = [
