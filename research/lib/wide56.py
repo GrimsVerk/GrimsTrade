@@ -51,7 +51,7 @@ Flows = dict[int, dict[int, float]]  # month index -> column number -> amount
 
 
 def _amount(s: str) -> float:
-    s = s.strip().replace(",", "")
+    s = s.strip().strip('"').replace(",", "")
     if s in ("", "n.a.", "*", "-"):
         return 0.0
     return float(s)

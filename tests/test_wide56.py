@@ -15,7 +15,7 @@ from wide27 import mi  # type: ignore[import-not-found]  # noqa: E402
 
 
 def _row(code: str, ym: str, vals: list[float]) -> str:
-    return "\t".join(["Grand Total", code, ym, *[f"{v:,.0f}" for v in vals]]) + "\r\n"
+    return "\t".join(["Grand Total", code, ym, *[f'"{v:,.0f}"' for v in vals]]) + "\r\n"
 
 
 def test_parse_tic_reads_one_code_and_columns() -> None:
