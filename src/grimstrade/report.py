@@ -12,7 +12,7 @@ import math
 import re
 import statistics
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -103,6 +103,75 @@ def deflate(scores: Sequence[Score], trials: Trials) -> list[Score]:
     return out
 
 
+# Books whose record opens with a stretch in which their rule is not yet active (DECISIONS
+# 2026-12-07): book -> (label of that stretch, test on a decision's `reason` that the rule is
+# active). `own_vol_70` holds `tsmom12` at a fixed 70% ("no sigma yet", "warm-up") until its own
+# 52-week sigma exists; from then on every decision reads "(sigma 12.3%, k ...)". The reports
+# show that stretch as its own row and count the book's record from its first active decision.
+# Reports only: the rule and the record (`live_results`, state, reconcile) are unchanged.
+WARM_UP: dict[str, tuple[str, Callable[[str], bool]]] = {
+    "own_vol_70": ("fixed 70%", lambda reason: "(sigma " in reason),
+}
+
+
+def fixed_name(book: str) -> str:
+    """The row of a `WARM_UP` book's stretch before its rule was active."""
+    return f"{book} ({WARM_UP[book][0]})"
+
+
+def is_fixed(name: str) -> bool:
+    return any(name == fixed_name(b) for b in WARM_UP)
+
+
+def rule_starts(
+    counted: Sequence[tuple[datetime, Mapping[str, Any]]],
+) -> dict[str, datetime | None]:
+    """Per `WARM_UP` book in the record (`counted` = `ledger.in_force(root)[0]`): the time from
+    which its first decision with the rule active counts, None while it has none. Everything
+    from then on is the book's record, a later decision without it included (none is expected:
+    once the sigma exists it stays)."""
+    out: dict[str, datetime | None] = {}
+    for t, row in counted:
+        book = row["strategy"]
+        if book not in WARM_UP or out.get(book) is not None:
+            continue
+        active = WARM_UP[book][1]
+        out[book] = t if active(str(row.get("reason", ""))) else None
+    return out
+
+
+def before(history: History, day: date) -> History:
+    """The stored bars dated before `day`."""
+    return {s: [b for b in bars if b.date < day] for s, bars in history.items()}
+
+
+def book_results(root: Path, history: History) -> dict[str, Result]:
+    """`live_results` as the reports show them: each `WARM_UP` book split in two (DECISIONS
+    2026-12-07). `fixed_name(book)` is its own record up to the end of the day before its rule
+    became active (all of it while the rule is not yet active); `book` is its record from its
+    first decision with the rule active, restarted with fresh cash then (`restarted`), and is
+    absent until that decision exists. The fixed stretch never enters the book's Sharpe."""
+    results = live_results(root, history)
+    counted = ledger.in_force(root)[0]
+    starts = {b: t for b, t in rule_starts(counted).items() if b in results}
+    if not starts:
+        return results
+    divs = data.load_dividends(root)
+    cash = rates.steps(rates.load(root), live=True)
+    for book, start in starts.items():
+        full = results.pop(book)
+        if start is None:
+            results[fixed_name(book)] = full
+            continue
+        early = [Decision(t, row["weights"]) for t, row in counted
+                 if row["strategy"] == book and t < start]  # fmt: skip
+        if early:
+            cut = before(history, start.date())
+            results[fixed_name(book)] = gym.simulate(early, cut, dividends=divs, rates=cash)
+        results[book] = restarted(counted, history, book, start, divs, cash)
+    return results
+
+
 def live_results(root: Path, history: History) -> dict[str, Result]:
     by_strategy: dict[str, list[Decision]] = {}
     # A decision counts from when it reached the record (its commit), see `ledger.in_force`.
@@ -179,7 +248,7 @@ def table(scores: list[Score], beaten: Mapping[str, tuple[int, int]] | None = No
         if beaten is not None:
             beats = " {} of {} |".format(*beaten[s.name]) if s.name in beaten else " - |"
         lines.append(
-            f"| {plain_name(s.name)} | {s.start or '-'} | {s.days} | {s.equity:,.0f} "
+            f"| {row_name(s.name)} | {s.start or '-'} | {s.days} | {s.equity:,.0f} "
             f"| {s.total_return:+.1%} "
             f"|{beats} {sharpe_cell(s)} | {dsr} | {s.max_drawdown:.1%} | {s.turnover:.2f} |"
         )
@@ -201,6 +270,12 @@ def yardsticks_beaten(
     for t, row in counted:
         began.setdefault(row["strategy"], t)
     benches = [b for b in BENCHMARKS if b in began]
+    # A `WARM_UP` book is judged from its rule's start; its fixed stretch is not judged.
+    for book, start in rule_starts(counted).items():
+        if start is None:
+            began.pop(book, None)
+        else:
+            began[book] = start
     out = {}
     for s in scores:
         if s.name in BENCHMARKS or s.name not in began:
@@ -366,6 +441,40 @@ def plain_name(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]", "_", name)[:40]
 
 
+def row_name(name: str) -> str:
+    """`plain_name`, except a `WARM_UP` book's fixed stretch keeps its label."""
+    return name if is_fixed(name) else plain_name(name)
+
+
+def warm_up_note(root: Path, label: Callable[[str], str] = row_name) -> list[str]:
+    """One paragraph per `WARM_UP` book in the record: what its fixed row is and where its
+    record starts (DECISIONS 2026-12-07). `label` names a row as the page shows it."""
+    counted = ledger.in_force(root)[0]
+    out = []
+    for book, start in rule_starts(counted).items():
+        since = next(t for t, row in counted if row["strategy"] == book).date()
+        if start is None:
+            stretch = f"its whole record so far, since {since}"
+            record = "none yet: it starts at the book's first decision with an active sigma"
+            held, exists = "holds", "exists"
+        else:
+            stretch = f"{since} to {start.date() - timedelta(days=1)}"
+            record = f"from {start.date()}, its first decision with an active sigma"
+            held, exists = "held", "existed"
+        out += [
+            "",
+            f'**"{label(book)}" {held} a fixed 70% until its own volatility estimate '
+            f"{exists}.** It holds `tsmom12` at 70% until 52 weeks of its own `tsmom12` returns "
+            "give it a "
+            f'sigma (about 2027-01; DECISIONS 2026-11-24). The row "{label(fixed_name(book))}" '
+            f"is that stretch ({stretch}), shown apart: it is not the own-vol rule, has no "
+            "deflated Sharpe and is not judged against the yardsticks. The own-vol record "
+            f'(row "{label(book)}", restarted with fresh cash) counts {record} '
+            "(DECISIONS 2026-12-07).",
+        ]
+    return out
+
+
 def count_tries(root: Path, repo: Path) -> Trials:
     """All strategies tried: registered ones, live ones not yet registered, the research lane's
     (visible or recorded), with the research variants' Sharpes. Read-only."""
@@ -375,7 +484,12 @@ def count_tries(root: Path, repo: Path) -> Trials:
 
 
 def live_scores(root: Path, history: History, trials: Trials) -> list[Score]:
-    return deflate([score(n, r) for n, r in live_results(root, history).items()], trials)
+    """The rows of the scoreboard (`book_results`). A `WARM_UP` book's fixed stretch is scored
+    but not deflated, and is left out of the spread of Sharpes the others are deflated with."""
+    scores = [score(n, r) for n, r in book_results(root, history).items()]
+    return deflate([s for s in scores if not is_fixed(s.name)], trials) + [
+        s for s in scores if is_fixed(s.name)
+    ]
 
 
 def render(root: Path, history: History, repo: Path = Path(".")) -> str:
@@ -398,6 +512,7 @@ def render(root: Path, history: History, repo: Path = Path(".")) -> str:
         footnote(trials),
         "",
         LIVE_TIMING_NOTE,
+        *warm_up_note(root),
     ]
     changed = code_changes(root)
     if changed:
@@ -475,14 +590,40 @@ def backtest_scores(
     cash: gym.Rates = (),
 ) -> list[Score]:
     results = backtest_results(history, start=start, dividends=dividends, cash=cash)
-    return deflate([score(n, r) for n, r in results.items()], trials)
+    fixed = still_fixed(history)
+    return deflate(
+        [score(fixed_name(n) if n in fixed else n, r) for n, r in results.items()], trials
+    )
+
+
+def still_fixed(history: History) -> set[str]:
+    """The `WARM_UP` books whose rule is not active on the last stored day (asked once, at that
+    day's DECIDE_AT): their replay over the stored bars never left the fixed stretch, since the
+    rule, once active, stays active. A book that raises is not named."""
+    from grimstrade.strategies import LIVE
+
+    lasts = [b[-1].date for b in history.values() if b]
+    if not lasts:
+        return set()
+    at = datetime.combine(max(lasts), gym.DECIDE_AT, tzinfo=UTC)
+    out = set()
+    for book, (_, active) in WARM_UP.items():
+        try:
+            if book in LIVE and not active(LIVE[book](data.visible_history(history, at))[1]):
+                out.add(book)
+        except Exception:  # noqa: BLE001, S112 - the replay leaves a broken book out anyway
+            continue
+    return out
 
 
 def _left_out(scores: Sequence[Score]) -> list[str]:
     """A note naming live strategies missing from a backtest table (they raised in the replay)."""
     from grimstrade.strategies import LIVE
 
-    missing = sorted(set(LIVE) - {s.name for s in scores})
+    shown = {s.name for s in scores} | {
+        b for b in WARM_UP if fixed_name(b) in {s.name for s in scores}
+    }
+    missing = sorted(set(LIVE) - shown)
     return [f"Left out, the replay raised an error: {', '.join(missing)}.", ""] if missing else []
 
 
@@ -525,6 +666,15 @@ def render_backtest(root: Path, history: History, repo: Path = Path(".")) -> str
         "",
         footnote(trials),
     ]
+    fixed = sorted(n for n in (s.name for s in full) if is_fixed(n))
+    if fixed:
+        out += [
+            "",
+            "Rows marked fixed 70%: the book holds `tsmom12` at a fixed 70% until its own "
+            "volatility estimate exists, so this replay never ran the own-vol rule: "
+            + ", ".join(fixed)
+            + " (DECISIONS 2026-12-07).",
+        ]
     return "\n".join(out) + "\n"
 
 
