@@ -1210,6 +1210,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
+- DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
+  risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
+  two gated. W99 `bank-safe-share` (H.8 Treasury and agency securities / bank credit against its
+  own ten years, predicted b > 0): **kill-only pass, unreplicated**: t +2.71, rank 1/41 shifted
+  and 1/41 IAAFT; as known (ALFRED 2000-) +2.87; but the 2009 regime line flags the easy side and,
+  post hoc, 1965-2008 t +2.41 against 2009-2025 t -1.77. W100 `noncore-funding` (large time
+  deposits plus borrowings over deposits plus borrowings, Hahm-Shin-Shin): dead, t -1.44, ranks
+  16/41 and 5/41. Downloads 8.6 MB (FRED, ALFRED). Card's counting proposal: W99 new
+  (intermediary balance-sheet quantities), W100 under W99's mechanism; reviewer option W39's.
+  - DEEPER (wide-60, needed before W99 can count for anything): replication R99 carded first:
+    another country's monthly bank government-securities share against its market, pre-2008
+    rows gating and post-2008 shown (check the source's robots and terms first; the ECB portal
+    disallows scripts).
+  - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
+    quarterly) as a quarterly design, under W99's mechanism if W99 is counted new.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale

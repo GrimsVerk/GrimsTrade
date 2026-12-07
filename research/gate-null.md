@@ -1514,3 +1514,22 @@ Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Lead's call after 
 on a reserve asset, as W89), W96 new (labour-share / operating-leverage premium).
 **134 mechanisms, 29 tested by a strategy, none passed; 94 gates plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
+
+## Count after W99 and W100 (wide-60, 2026-12-07; proposal on `main` after W95 and W96 (wide-58, #381); desktop run; W99 new, W100 under W99's mechanism, the lead decides)
+
+W99 `bank-safe-share` (intermediary balance-sheet quantities: French Mkt-RF of month m+2 on
+ln(Treasury and agency securities / bank credit) of month m minus its mean over m-120 .. m-1, H.8
+all commercial banks, FRED today's vintage; controls c12, c1, rv; NW 2; 721 monthly rows 1965-08
+.. 2025-08; predicted b > 0) **passes kill-only**: b +2.31, t +2.71; rank of t 1 of 41
+earlier-dose calendars (k 25..103 months; shifted median +0.56, SD 0.78, max +2.41 at k 25) and 1
+of 41 IAAFT surrogates (gating, acf1 0.998, end gap 1.89; phase 1 shown); regime line at
+1995-08 no flag, **at 2009 FLAG (easy side)**; as known (ALFRED, 2000-2025) +2.87. **Unreplicated**
+(no replication fixed on the card). Post hoc (not carded): 1965-2008 t +2.41, 2009-2025 t -1.77
+(rank 41 of 41). W100 `noncore-funding` (Hahm, Shin and Shin's noncore liabilities: the same
+design on (large time deposits + borrowings) / (deposits + borrowings), 409 rows 1991-08 ..
+2025-08; predicted b < 0) **fails**: t -1.44; rank 16 of 41 shifted (median -0.90, SD 0.75) and 5
+of 41 IAAFT (gating, acf1 0.998, end gap 1.76; phase 8 shown); regime lines FLAG (easy side).
+Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Proposal: **135 mechanisms, 29 tested by a
+strategy, none passed; 96 gates (main's 94 plus W99 and W100), six kill-only passes (W32, W36,
+W45, W53, W73, W99), five killed by their replications, W99 unreplicated; family bar p < 0.10 /
+135 = 0.00074** (136 / 98 after wide-59, #387). Record `wide-60.md`.
