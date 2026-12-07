@@ -1,6 +1,6 @@
 # wide-57 card: twelve methods from other sciences (seismology, ecology, epidemiology, hydrology, information theory, climate science) as timing doses for the live trend book, scored before any number; one gate, W93 `fear-quake` (does a heavier upper tail of the VIX's daily jumps, the Gutenberg-Richter b-value of the fear gauge, forecast a higher SPY return?); W94 not used
 
-Lane `wide-57` (WIDER, desktop lead, run 7-10 Dec 2026), written 2026-12-07 (15:05-15:35 UTC;
+Lane `wide-57` (WIDER, desktop lead, run 7-10 Dec 2026), written 2026-12-07 (14:55-14:59 UTC by the commit clock; first pushed a507ba8 at 14:59 UTC, header time fixed after, no rule text changed;
 pushed in the first commit of branch `wide-57`), **before any price, return, variance, dose or
 dose-outcome number was read or computed**. What had been read: coverage only (first dates and
 row counts, no value): Cboe `VIX_History.csv` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
