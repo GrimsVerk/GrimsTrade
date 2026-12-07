@@ -946,7 +946,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   assumption); the doses in the
   21-market panel correlate up to +0.67. Up to 5 of 8 could still carry r = 1% alone.
   Descriptive; nothing re-scored, no count change.
-  - DEEPER (tally-1; launched as lane `tally-2`): joint simulation of the P cluster (one planted r in all five quarterly doses
+  - DEEPER (tally-1; done as lane `tally-2`, PR #372, whose headline supersedes the range): joint simulation of the P cluster (one planted r in all five quarterly doses
     at once) to replace the 0.69-1.77% range with one number.
   - WIDER (tally-1): add W41, W41n, W50, W63 (panel-snull-2 loaders, need a `g5.Panel` adapter)
     and the bond panels W66 / W70 / W76 / R76 / W78 to the tally.
@@ -1020,6 +1020,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (wide-57, methods): order-statistic doses (Hill, quantiles, maxima of a trailing
     window) move in steps (37% zero weekly changes in W93's); calibrate phase / IAAFT surrogates
     on synthetic step doses, as #272 did for spike doses.
+
+- DONE tally-2 (DEEPER / meta lane, PR #372; `research/tally-2.md`): tally-1's joint follow-up.
+  One joint simulation of the five quarterly-dose gates on the 21-market panel (W53, W54, W55,
+  W56, W59; one Fourier phase per frequency across all five, panel-power-1's PS fitter, rule (d),
+  1,000 joint draws), combined with W38, W39, W57: a common partial R^2 of **about 0.8-0.9% is
+  ruled out at 95% (card rule 0.81%; post hoc marginal-calibrated ~0.9%), about 1.1-1.3% with
+  nothing assumed about W38/W39/W57** (r90 0.61%), superseding tally-1's 0.69-1.77% as the
+  headline; the five's t's correlate up to +0.82 and P(all five fail) is 3 times the independent
+  value at r 1%. Two pre-stated checks
+  failed (zero fill dilutes the dose correlation, fixed post hoc by a filled draw J2: 0.83%; both
+  draws give W56 / W59 more power than their own runs); with the five marginals set to tally-1's
+  (post hoc) 0.89-0.91%; bounding the three outside gates 1.10-1.13% (1.26% calibrated).
+  Descriptive; nothing re-scored, no count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review): the headline cites both numbers as
+    above; the PS model (real outcome fixed, doses drawn) is accepted and the "outcomes
+    simulated" variant is dropped (it needs an unvalidated outcome-noise model); counts
+    unchanged (132 mechanisms, 91 gates, bar 0.00076).
+  - DEEPER (tally-2): a joint draw that passes both the cross-correlation and the marginal-power
+    checks (per-gate spans, jointly drawn phases), so the calibration is not needed.
+  - DEEPER (tally-2): joint simulation of the JST pair W38 / W39 (worth up to 0.3 points of r95).
 
 ## Lane queue (each from `main`)
 
