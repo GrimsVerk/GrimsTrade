@@ -117,3 +117,11 @@ def test_stack_matches_and_fill_restores_partner() -> None:
     assert np.allclose(f[6:10, 2], z[6:10, 0] / sd1 * sd2, rtol=1e-6)
     # gate 1's market B rows 0..5 undefined and gate 2 undefined there too: stays zero
     assert np.all(f[:6, 1] == 0.0)
+
+
+def test_calibrate_keeps_ratio() -> None:
+    f5 = np.array([0.9, 0.3, 0.0])
+    f5i = np.array([0.9, 0.1, 0.0])
+    p = [np.array([0.0, 0.5, 1.0]), np.array([0.1, 0.5, 1.0])]
+    out = t2.calibrate(f5, f5i, p)
+    assert np.allclose(out, [0.9, min(0.25 * 3.0, 1.0), 0.0])

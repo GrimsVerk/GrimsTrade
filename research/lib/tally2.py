@@ -58,6 +58,14 @@ TALLY1 = {
     "W56": (3.1, 18.1, 31.5, 51.4),
     "W59": (2.7, 31.1, 53.8, 81.3),
 }
+# tally-1's rule (d) rates (0..1) of the five on its R grid (results/tally-1.json, PR #362)
+TALLY1_D = {
+    "W53": (0.036, 0.151, 0.227, 0.358, 0.583, 0.871),
+    "W54": (0.015, 0.142, 0.23, 0.391, 0.637, 0.896),
+    "W55": (0.016, 0.144, 0.238, 0.432, 0.699, 0.913),
+    "W56": (0.031, 0.119, 0.181, 0.315, 0.514, 0.83),
+    "W59": (0.027, 0.176, 0.311, 0.538, 0.813, 0.985),
+}
 
 
 # ------------------------------------------------------------------ pure pieces
@@ -199,6 +207,16 @@ def combine(f5: np.ndarray, p_out: Mapping[str, np.ndarray], reading: str) -> np
         out = np.minimum(f5, q["W57"]) * np.minimum(q["W38"], q["W39"])
     else:
         raise ValueError(reading)
+    return out
+
+
+def calibrate(f5: np.ndarray, f5i: np.ndarray, p_t1: Sequence[np.ndarray]) -> np.ndarray:
+    """Post hoc (after check 5 failed): the five's all-fail curve with tally-1's marginals,
+    prod(1 - p_t1) times the simulated joint / independent ratio f5 / f5i (f5 where f5i is 0),
+    capped at 1."""
+    base = np.prod([1.0 - p for p in p_t1], axis=0)
+    ratio = np.divide(f5, f5i, out=np.ones_like(f5), where=f5i > 0)
+    out: np.ndarray = np.where(f5i > 0, np.minimum(base * ratio, 1.0), f5)
     return out
 
 
@@ -423,8 +441,8 @@ def fmt_r(r: float) -> str:
     return "> 4%" if math.isinf(r) else f"{100 * r:.2f}%"
 
 
-def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cache
-    cells = {n: load_joint(n) for n in JOINT}
+def report_variant(variant: str) -> tuple[list[str], dict[str, Any]]:  # pragma: no cover
+    cells = {n: load_joint(n, variant) for n in JOINT}
     ns = {n: c["t"].shape[1] for n, c in cells.items()}
     nmin = min(ns.values())
     cells = {n: {k: (v[:, :nmin] if v.ndim > 1 else v) for k, v in c.items()}
@@ -434,11 +452,11 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     po = {n: rule_d(c, need(n)) for n, c in oc.items()}
     rd = readings(pj, po)
     j: dict[str, Any] = {"joint": list(JOINT), "n_joint": nmin, "r2": list(R2), "r1": list(R1)}
-    L = [f"# tally-2: results, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
-         f"Card `research/cards/tally-2.md`. {nmin:,} joint draws of the five quarterly doses "
+    L = [f"## Variant {variant}", "",
+         f"{nmin:,} joint draws of the five quarterly doses "
          "(one Fourier phase per frequency across all five gates), panel-power-1's PS fitter per "
          "gate, full rule (d). Rates in %.", "",
-         "## Marginal rule (d) power per gate on the joint draws (tally-1's in brackets)", "",
+         "### Marginal rule (d) power per gate on the joint draws (tally-1's in brackets)", "",
          "| Design | " + " | ".join(f"r {100 * r:g}%" for r in R2) + " |",
          "|---|" + "---:|" * len(R2)]  # fmt: skip
     j["rates"] = {}
@@ -475,7 +493,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
         f"(independent would be {100 * (1 - rd['F5_ind'][0]):.1f}%)."]  # fmt: skip
     j["any_pass_r0"] = float(any0.mean())
     # dependence of t and passes
-    L += ["", "## Dependence across the five (pairwise correlation across draws)", "",
+    L += ["", "### Dependence across the five (pairwise correlation across draws)", "",
           "| Pair | t at r 0 | t at r 1% | pass (d) at r 1% |", "|---|---:|---:|---:|"]  # fmt: skip
     i1 = R2.index(0.01)
     j["dep"] = {}
@@ -487,7 +505,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
             j["dep"][f"{a}-{b}"] = [c0, c1, cp]
             L.append(f"| {a}-{b} | {c0:+.2f} | {c1:+.2f} | {cp:+.2f} |")
     # F5
-    L += ["", "## The five: P(all five fail | r), joint against independent", "",
+    L += ["", "### The five: P(all five fail | r), joint against independent", "",
           "| | " + " | ".join(f"r {100 * r:g}%" for r in R2) + " |",
           "|---|" + "---:|" * len(R2),
           "| F5 joint (counted) | " + " | ".join(f"{x:.4f}" for x in rd["F5"]) + " |",
@@ -499,7 +517,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
           + " |"]  # fmt: skip
     j["F5"], j["F5_ind"] = rd["F5"].tolist(), rd["F5_ind"].tolist()
     # readings
-    L += ["", "## F(r) over all eight and r90 / r95", "",
+    L += ["", "### F(r) over all eight and r90 / r95", "",
           "| Reading | " + " | ".join(f"r {100 * r:g}%" for r in SHOW_R) + " | r90 | r95 |",
           "|---|" + "---:|" * len(SHOW_R) + "---:|---:|"]  # fmt: skip
     labels = {
@@ -517,9 +535,30 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
         L.append(f"| {lab} | " + " | ".join(f"{x:.4f}" for x in vals)
                  + f" | {fmt_r(rd[k]['r90'])} | {fmt_r(rd[k]['r95'])} |")  # fmt: skip
         j["readings"][k] = {"F": vals, **rd[k]}
+    # post hoc (after check 5): marginals calibrated to tally-1's
+    p_out = {k: on_fine(v.mean(axis=1), R1) for k, v in po.items()}
+    cal = calibrate(on_fine(rd["F5"], R2), on_fine(rd["F5_ind"], R2),
+                    [on_fine(TALLY1_D[n], R1) for n in JOINT])  # fmt: skip
+    L += ["", "### Post hoc (after check 5 failed): the five's marginals calibrated to tally-1's",
+          "", "tally-1's five marginals, times this variant's simulated joint / independent "
+          "ratio of P(all five fail); no bootstrap.", "",
+          "| Reading | " + " | ".join(f"r {100 * r:g}%" for r in SHOW_R) + " | r90 | r95 |",
+          "|---|" + "---:|" * len(SHOW_R) + "---:|---:|"]  # fmt: skip
+    j["calibrated"] = {}
+    cal_rows = (
+        ("five alone, calibrated", cal),
+        ("main, calibrated", combine(cal, p_out, "main")),
+        ("S2, calibrated", combine(cal, p_out, "S2")),
+    )
+    for k, f in cal_rows:
+        vals = [float(f[R_FINE.index(r)]) for r in SHOW_R]
+        r90, r95 = first_below(f, 0.10), first_below(f, 0.05)
+        L.append(f"| {k} | " + " | ".join(f"{x:.4f}" for x in vals)
+                 + f" | {fmt_r(r90)} | {fmt_r(r95)} |")  # fmt: skip
+        j["calibrated"][k] = {"F": vals, "r90": r90, "r95": r95}
     b = boot(pj, po)
     j["boot"] = b
-    L += ["", f"## S4: Monte Carlo error ({N_BOOT:,} bootstrap resamples; whole joint draws "
+    L += ["", f"### S4: Monte Carlo error ({N_BOOT:,} bootstrap resamples; whole joint draws "
           "resampled; 5 / 50 / 95%)", "", "| Reading | r90 | r95 | r95 5-95% width |",
           "|---|---|---|---:|"]  # fmt: skip
     for k in ("main", "S2"):
@@ -531,6 +570,20 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     L += ["", f"MC error target (main r95 5-95% width <= 0.20 points): "
           f"**{'met' if w <= 0.002 + 1e-12 else 'NOT met'}** ({100 * w:.2f})."]  # fmt: skip
     j["target_met"] = bool(w <= 0.002 + 1e-12)
+    return L, j
+
+
+def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cache
+    L = [f"# tally-2: results, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
+         "Card `research/cards/tally-2.md` (with its addendum). J2 = post hoc filled joint draw "
+         "(passes check 3; the headline if checks 4 and 5 pass), J = the card's zero-filled joint "
+         "draw (check 3 failed: dilutes W55-W56 and W53-W56). Paired: same phase, IAAFT and "
+         "nested-S streams.", ""]  # fmt: skip
+    j: dict[str, Any] = {}
+    for v in ("J2", "J"):
+        lv, jv = report_variant(v)
+        L += [*lv, ""]
+        j[v] = jv
     return "\n".join(L) + "\n", j
 
 
