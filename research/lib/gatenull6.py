@@ -9,6 +9,10 @@ Part B: a cheap regime-shift diagnostic (the dose's and the outcome's post-2008 
 flag a gate whose predicted sign agrees with the favoured sign), run over the single-series
 gates as a descriptive table.
 
+Since #360 (lane eng-dryline-1): `pre_window_check` and `dry_run_line(..., pre=...)` add
+regime-null-1's pre-window sentence (dose gap before the window, window-rotation median t beside
+the shifted median). Descriptive only, never part of a verdict.
+
     uv run python -I research/lib/gatenull6.py calib   # dose-only calibration (no outcome)
     uv run python -I research/lib/gatenull6.py real    # reproduce W58 with the fast statistic
     uv run python -I research/lib/gatenull6.py sim1 <cell> <outdir>  # one Part A cell
