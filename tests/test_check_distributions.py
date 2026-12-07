@@ -1,0 +1,144 @@
+"""The offline check for missing ETF distributions (eng-divcheck-1,
+`scripts/check-distributions.py`).
+
+Small synthetic records: every weekday is a session; a monthly payer goes ex on the first session
+of each month but January, a quarterly one on the 15th session of Mar/Jun/Sep/Dec.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+
+import pytest
+
+from grimstrade.data import Dividend
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check-distributions.py"
+
+
+def _script() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("check_distributions", SCRIPT)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod  # its dataclasses look the module up while it loads
+    spec.loader.exec_module(mod)
+    return mod
+
+
+cd = _script()
+
+
+def weekdays(start: date, end: date) -> list[date]:
+    out, d = [], start
+    while d <= end:
+        if d.weekday() < 5:
+            out.append(d)
+        d += timedelta(days=1)
+    return out
+
+
+SESSIONS = weekdays(date(2023, 1, 2), date(2025, 6, 30))
+
+
+def nth_session(year: int, month: int, n: int, sessions: list[date] = SESSIONS) -> date:
+    return [d for d in sessions if (d.year, d.month) == (year, month)][n - 1]
+
+
+def monthly(sessions: list[date] = SESSIONS) -> list[Dividend]:
+    months = sorted({(d.year, d.month) for d in sessions})
+    return [Dividend(nth_session(y, m, 1, sessions), 0.3) for y, m in months if m != 1]
+
+
+def quarterly(sessions: list[date] = SESSIONS) -> list[Dividend]:
+    months = sorted({(d.year, d.month) for d in sessions})
+    return [Dividend(nth_session(y, m, 15, sessions), 1.8) for y, m in months if m % 3 == 0]
+
+
+def statuses(r: Any) -> dict[tuple[int, int], str]:
+    return {f.month: f.status for f in r.findings}
+
+
+def test_monthly_complete_record_has_nothing_missing() -> None:
+    r = cd.check("TLT", SESSIONS, monthly())
+    assert r.learned and not r.missing
+    assert "monthly" in r.summary and "none learned for Jan" in r.summary
+    assert (2024, 1) not in statuses(r)  # a learned skip is not expected
+    assert set(statuses(r).values()) == {"present"}
+
+
+def test_quarterly_learns_its_months_and_window() -> None:
+    r = cd.check("SPY", SESSIONS, quarterly())
+    assert r.learned and not r.missing
+    assert "quarterly (Mar Jun Sep Dec)" in r.summary and "session 15" in r.summary
+    assert sorted(m for _, m in statuses(r)) == [3, 3, 3, 6, 6, 6, 9, 9, 12, 12]
+
+
+def test_gap_in_the_middle_is_flagged() -> None:
+    divs = [d for d in monthly() if d.ex_date != nth_session(2024, 5, 1)]
+    r = cd.check("TLT", SESSIONS, divs)
+    assert [f.month for f in r.missing] == [(2024, 5)]
+    assert "2024-05-01" in r.missing[0].note
+
+
+def test_latest_month_flagged_only_after_the_grace() -> None:
+    sessions = weekdays(date(2023, 1, 2), date(2025, 6, 5))  # June: sessions 1-4
+    divs = [d for d in monthly(sessions) if d.ex_date < date(2025, 6, 1)]
+    r = cd.check("TLT", sessions, divs)
+    assert [f.month for f in r.missing] == [(2025, 6)]  # window session 1 + 3 sessions grace
+    early = cd.check("TLT", sessions[:-1], divs)  # only 2 sessions after the window
+    assert not early.missing and statuses(early)[(2025, 6)] == "pending"
+    assert not cd.check("TLT", sessions, divs, grace=4).missing
+
+
+def test_late_but_present_is_not_missing() -> None:
+    late = nth_session(2024, 9, 5)
+    divs = [d for d in monthly() if d.ex_date != nth_session(2024, 9, 1)] + [Dividend(late, 0.3)]
+    r = cd.check("TLT", SESSIONS, divs)
+    assert not r.missing
+    sept = next(f for f in r.findings if f.month == (2024, 9))
+    assert sept.status == "present" and sept.note.startswith("late")
+
+
+def test_irregular_ticker_is_not_checked() -> None:
+    days = [(2023, 2, 7), (2023, 3, 1), (2023, 7, 19), (2023, 8, 2), (2024, 1, 10), (2024, 9, 4)]
+    divs = [Dividend(date(*t), 0.5) for t in days]
+    r = cd.check("QQQ", SESSIONS, divs)
+    assert not r.learned and not r.findings and "irregular" in r.summary
+
+
+def test_too_little_history_and_no_distributions_are_not_checked() -> None:
+    few = cd.check("SPY", SESSIONS, quarterly()[:3])
+    assert not few.learned and "too little history" in few.summary
+    none = cd.check("GLD", SESSIONS, [])
+    assert not none.learned and "nothing expected" in none.summary
+
+
+def _write_root(root: Path, tlt: list[Dividend]) -> None:
+    bars = root / "data" / "bars"
+    bars.mkdir(parents=True)
+    rows = "".join(f"{d},90,91,89,90,1000\n" for d in SESSIONS)
+    for sym in ("SPY", "TLT"):
+        (bars / f"{sym}.csv").write_text("date,open,high,low,close,volume\n" + rows)
+    lines = [f"SPY,{d.ex_date},{d.amount}" for d in quarterly()]
+    lines += [f"TLT,{d.ex_date},{d.amount}" for d in tlt]
+    (root / "data" / "dividends.csv").write_text(
+        "symbol,ex_date,amount\n" + "\n".join(lines) + "\n"
+    )
+
+
+def test_main_exit_codes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    good, bad = tmp_path / "good", tmp_path / "bad"
+    _write_root(good, monthly())
+    assert cd.main(["--root", str(good)]) == 0
+    assert "Result: no missing distribution." in capsys.readouterr().out
+    _write_root(bad, [d for d in monthly() if d.ex_date != nth_session(2025, 6, 1)])
+    assert cd.main(["--root", str(bad)]) == 1
+    out = capsys.readouterr().out
+    assert "MISSING 2025-06" in out and "TLT 2025-06" in out
+    (bad / "data" / "dividends.csv").write_text("symbol,ex_date,amount\nTLT,2025-06-02\n")
+    assert cd.main(["--root", str(bad)]) == 2

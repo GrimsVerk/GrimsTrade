@@ -845,6 +845,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
   - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
     answers from Actions.
+- DONE eng-divcheck-1 (engineering, decision support; no try logged; runner untouched):
+  `scripts/check-distributions.py`, an offline check that learns each ETF's distribution cadence
+  from its own stored history (cadence, paying months, session-of-month window) and flags an
+  expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
+  2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
+  - OWNER: wire it into the daily runner or a workflow (a problem line / scoreboard note when it
+    exits 1)? Not done here; needs the owner's yes and the daily dry run.
+  - CODE (low priority): match a distribution that slips across a month end to the month it
+    belongs to; today it counts for the calendar month of its ex-date only.
 
 ## Lane queue (each from `main`)
 
