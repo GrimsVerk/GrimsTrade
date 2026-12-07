@@ -7,35 +7,44 @@ has passed, plus a grace period, with no stored row. It reads only local files o
 ref: no network, and it is not wired into the runner, the workflows or the scoreboard.
 
 How it learns, per ETF (crypto pays nothing and is skipped):
-- cadence: the median gap between stored ex-dates, matched to monthly, quarterly, semiannual or
-  annual, and only if at least 2/3 of the gaps lie within half to one and a half periods, and
-  (beyond monthly) at least 3/4 of the paying months share one phase (e.g. Mar/Jun/Sep/Dec);
+- cadence: the median gap between the first stored ex-dates of the paying months (one per month,
+  so extras do not shorten it), matched to monthly, quarterly, semiannual or annual, and only if
+  at least 2/3 of the gaps lie within half to one and a half periods, and (beyond monthly) at
+  least 3/4 of the paying months share one phase (e.g. Mar/Jun/Sep/Dec);
 - expected months: the months of that phase, minus any the record shows skipped in every one of
   at least two fully stored years (TLT pays no January distribution);
-- the window: the session of the month (1 = first stored bar of the month) of each fully stored
-  paying month's regular distribution, lowest to highest, from at least 3 such months. A month's
-  regular one is its distribution nearest the median session of the months' first distributions;
-  a month whose nearest one is still more than 5 sessions off that median (it holds only an
-  extra, its regular row being absent) is left out of the window, and if more than a quarter of
-  the months are left out the ticker counts as irregular.
-Too few distributions, no clear cadence or a window wider than 5 sessions: the report says so and
-checks nothing for that ticker. It never guesses one.
+- the window (eng-divcheck-3): learned only from fully stored expected months that hold exactly
+  one distribution (a month with two holds an extra, and which one is regular is unclear), from
+  at least 3 such months. The window is the narrowest run of sessions of the month (1 = first
+  stored bar of the month) that holds at least 4/5 of those months' ex-dates. So up to one month
+  in five (a late regular row, or an extra whose month lacks its regular row) is left out and
+  cannot widen the window for every other month, as the old lowest-to-highest window let it do.
+  Four or fewer such months: nothing is left out. A run wider than 5 sessions is irregular.
+- a moved pay date: if, from some month on, at least 3 months fit a window of their own, the
+  first of them lies in it, and at least 3/4 of the (at least 3) earlier months lie more than
+  one session outside it, the fund changed its calendar there. The window is then learned from
+  that month on (the earliest such month, so as much recent history as fits), the summary says
+  so, and earlier months are not checked. Until 3 months on the new calendar are fully stored,
+  its months are flagged MISSING (their rows lie off the old window): a person should look.
+Too few distributions, no clear cadence or an irregular window: the report says so and checks
+nothing for that ticker. It never guesses one. A ticker that stores distributions but is not
+checked is listed under "Needs a look" (exit 3): a later gap there would go unflagged.
 
 A month counts as checked once the record holds a bar in an earlier month (so its first session
 is known). Only a distribution near the window counts as the month's regular one: in the same
 calendar month and at most `TOLERANCE` (7) calendar days before the window's first session or
 after its last. An extra outside that range (TLT's mid-December distribution, 17-18 days after
-its session-1 window) does not hide an absent regular row (eng-divcheck-2). The month is MISSING
-when no stored ex-date lies in that range and the record holds at least `grace` sessions after
-the window's last session. The ticker's newest stored bar is "now".
+its session-1 window) does not hide an absent regular row (eng-divcheck-2). An extra within that
+range cannot be told from a late regular row: the month counts as present, but a counted row more
+than one session off the window is noted "late" or "early" and listed under "Needs a look"
+(exit 3). The month is MISSING when no stored ex-date lies in that range and the record holds at
+least `grace` sessions after the window's last session. The ticker's newest stored bar is "now".
 Known limit: a distribution that slips into the next calendar month counts for that month only.
 
 Run (the default ref is the local `origin/paper-trail`; fetch it first, this script does not):
   git fetch origin paper-trail
   uv run python -I scripts/check-distributions.py [--ref REF | --root DIR] [--grace N]
-Exit 0: nothing missing; 1: at least one missing distribution; 2: the record could not be read.
 """
-
 from __future__ import annotations
 
 import argparse
@@ -46,6 +55,8 @@ from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from fractions import Fraction
+from math import ceil
 from pathlib import Path
 from statistics import median
 
@@ -53,10 +64,28 @@ from grimstrade import data
 from grimstrade.data import Dividend
 
 REPO = Path(__file__).resolve().parents[1]
+EXIT_CODES = """\
+exit codes:
+  0  nothing missing, and every ticker that stores distributions was checked
+  1  at least one missing distribution (MISSING lines; may also list "Needs a look" items)
+  2  the record could not be read
+  3  nothing missing, but something needs a look: a ticker that stores distributions could not
+     be checked (too little history, irregular cadence or timing), or a month was counted on a
+     row more than one session off the learned window (a late or early regular row, or an
+     extra standing in for an absent regular row)"""
 GRACE = 3  # sessions after the window's last session before a missing row is flagged
 MIN_DIVIDENDS = 4  # fewer stored distributions: no cadence learned
-MIN_WINDOWS = 3  # fully stored paying months needed to learn the window
-MAX_SPREAD = 5  # sessions between the earliest and latest learned ex-date: wider is irregular
+MIN_WINDOWS = 3  # fully stored single-distribution months needed to learn the window
+MAX_SPREAD = 5  # sessions from the window's first to its last: wider is irregular
+# Share of the learning months the window must hold. 4/5 leaves out at most one month in five
+# (an odd late row, or an extra-only month near the window) and none of four or fewer; a larger
+# share would let a single odd month among five widen the window again, a smaller one would cut
+# more of the natural spread of an "nth weekday" calendar. It does cut a little: SPY's ex-dates
+# fall on sessions 13-15 and its one session-13 month is left out (window 14-15); the late/early
+# note's one session of slack and the unchanged last session (grace counts from it) make that
+# harmless.
+KEEP = Fraction(4, 5)
+MOVED_OUT = Fraction(3, 4)  # share of the months before a move that must lie off its window
 # Calendar days a stored ex-date may lie before the window's first session or after its last and
 # still count as the month's regular distribution. The window is counted in stored sessions, so
 # weekends and exchange holidays already shift with it; the slack covers what sessions do not: a
@@ -88,10 +117,26 @@ class TickerReport:
     learned: bool
     summary: str
     findings: list[Finding] = field(default_factory=list)
+    pays: bool = True  # stores at least one distribution
 
     @property
     def missing(self) -> list[Finding]:
         return [f for f in self.findings if f.status == "missing"]
+
+    @property
+    def off_window(self) -> list[Finding]:
+        """Months counted on a row more than one session off the learned window."""
+        return [f for f in self.findings if f.status == "present" and f.note]
+
+    @property
+    def needs_look(self) -> list[str]:
+        """Items a person should look at although nothing is missing (exit 3)."""
+        if not self.learned:
+            return [f"{self.symbol} (stores distributions, not checked)"] if self.pays else []
+        return [
+            f"{self.symbol} {f.month[0]}-{f.month[1]:02d} ({f.note.split(':')[0]} row counted)"
+            for f in self.off_window
+        ]
 
 
 @dataclass(frozen=True)
@@ -101,7 +146,9 @@ class Cadence:
     skipped: dict[int, int]  # month -> fully stored years without a distribution
     lo: int  # window: first and last session of the month, 1-based
     hi: int
-    seen: dict[Month, int]  # fully stored paying month -> session of its first distribution
+    learned_from: int  # fully stored single-distribution months the window was learned from
+    since: Month | None = None  # first month of a moved calendar; earlier months not checked
+    before: tuple[int, int] | None = None  # the window before the move
 
 
 def _by_month(sessions: Sequence[date]) -> dict[Month, list[date]]:
@@ -120,7 +167,10 @@ def learn(sessions: Sequence[date], divs: Sequence[Dividend]) -> Cadence | str:
     if len(divs) < MIN_DIVIDENDS:
         return f"only {len(divs)} distribution(s) stored: too little history, not checked"
     dates = sorted(d.ex_date for d in divs)
-    gaps = [(b - a).days for a, b in zip(dates, dates[1:], strict=False)]
+    firsts = sorted({_month(d): d for d in reversed(dates)}.values())  # one per paying month
+    gaps = [(b - a).days for a, b in zip(firsts, firsts[1:], strict=False)]
+    if not gaps:
+        return "all stored distributions in one month: too little history, not checked"
     mid = median(gaps)
     period = min(PERIODS, key=lambda p: abs(mid / (p * 30.44) - 1))
     nominal = period * 30.44
@@ -147,31 +197,61 @@ def learn(sessions: Sequence[date], divs: Sequence[Dividend]) -> Cadence | str:
     if not expected:
         return "no month with a distribution in every stored year: not checked"
 
-    # Each fully stored paying month's sessions with a distribution; its regular one is the one
-    # nearest the median of the months' first distributions, so a second (extra) distribution in
-    # the month does not move the window, and a month holding only an extra is left out.
-    in_month: dict[Month, list[int]] = {}
+    # The window is learned from fully stored expected months with exactly one distribution, in
+    # time order (a month with two holds an extra; which one is regular is unclear).
+    in_month: dict[Month, list[date]] = {}
     for d in dates:
         m = _month(d)
         if m in complete and m[1] in expected:
-            in_month.setdefault(m, []).append(_session_of_month(months[m], d))
-    if len(in_month) < MIN_WINDOWS:
-        return f"only {len(in_month)} fully stored paying month(s): window not learned, not checked"
-    mid_session = median(v[0] for v in in_month.values())
-    nearest = {m: min(v, key=lambda i: abs(i - mid_session)) for m, v in in_month.items()}
-    seen = {m: i for m, i in nearest.items() if abs(i - mid_session) <= MAX_SPREAD}
-    if len(seen) < 0.75 * len(nearest):
+            in_month.setdefault(m, []).append(d)
+    single = [
+        (m, _session_of_month(months[m], v[0])) for m, v in sorted(in_month.items()) if len(v) == 1
+    ]
+    if len(single) < MIN_WINDOWS:
         return (
-            f"irregular timing ({len(nearest) - len(seen)} of {len(nearest)} months have no "
-            f"distribution near session {mid_session:g}): not checked"
+            f"only {len(single)} fully stored paying month(s) with a single distribution: "
+            "window not learned, not checked"
         )
-    idx = list(seen.values())
-    if len(idx) < MIN_WINDOWS:
-        return f"only {len(idx)} fully stored paying month(s): window not learned, not checked"
-    lo, hi = min(idx), max(idx)
+    k = _move(single)
+    lo, hi = _core([i for _, i in single[k:]])
     if hi - lo > MAX_SPREAD:
-        return f"irregular timing (ex-dates on session {lo} to {hi} of the month): not checked"
-    return Cadence(period, expected, skipped, lo, hi, seen)
+        return (
+            f"irregular timing (4/5 of {len(single)} months' ex-dates span sessions {lo} to "
+            f"{hi} of the month, no later run of 3 or more months fits a window): not checked"
+        )
+    if k == 0:
+        return Cadence(period, expected, skipped, lo, hi, len(single))
+    before = _core([i for _, i in single[:k]])
+    return Cadence(period, expected, skipped, lo, hi, len(single) - k, single[k][0], before)
+
+
+def _core(idx: Sequence[int]) -> tuple[int, int]:
+    """The narrowest run of sessions `lo`-`hi` that holds at least `KEEP` of `idx` (ties: the run
+    holding more of them, then the earlier one)."""
+    vals = sorted(idx)
+    need = ceil(KEEP * len(vals))
+    runs = [
+        (vals[j + need - 1] - vals[j], -sum(vals[j] <= v <= vals[j + need - 1] for v in vals), j)
+        for j in range(len(vals) - need + 1)
+    ]
+    j = min(runs)[2]
+    return vals[j], vals[j + need - 1]
+
+
+def _move(single: Sequence[tuple[Month, int]]) -> int:
+    """Index of the first month on a moved calendar, or 0. A move at `k`: the months from `k` on
+    (at least `MIN_WINDOWS`) fit a window no wider than `MAX_SPREAD`, month `k` lies in it, and at
+    least `MOVED_OUT` of the (at least `MIN_WINDOWS`) earlier months lie more than one session
+    outside it. The earliest such `k` keeps the most recent history."""
+    idx = [i for _, i in single]
+    for k in range(MIN_WINDOWS, len(idx) - MIN_WINDOWS + 1):
+        lo, hi = _core(idx[k:])
+        if hi - lo > MAX_SPREAD or not lo <= idx[k] <= hi:
+            continue
+        outside = sum(1 for i in idx[:k] if i < lo - 1 or i > hi + 1)
+        if outside >= MOVED_OUT * k:
+            return k
+    return 0
 
 
 def _weekdays_after(d: date, n: int) -> date:
@@ -211,9 +291,11 @@ def check(
     sessions = sorted(sessions)
     divs = sorted(divs, key=lambda d: d.ex_date)
     if not sessions:
-        return TickerReport(symbol, False, "no stored bars: not checked")
+        return TickerReport(symbol, False, "no stored bars: not checked", pays=bool(divs))
     if not divs:
-        return TickerReport(symbol, False, "no distribution stored: nothing expected, not checked")
+        return TickerReport(
+            symbol, False, "no distribution stored: nothing expected, not checked", pays=False
+        )
     cad = learn(sessions, divs)
     if isinstance(cad, str):
         return TickerReport(symbol, False, cad)
@@ -224,7 +306,7 @@ def check(
     last = len(sessions) - 1
     findings = []
     for m in order[1:]:  # the first stored month may start mid-month
-        if m[1] not in cad.expected:
+        if m[1] not in cad.expected or (cad.since is not None and m < cad.since):
             continue
         ms = months[m]
         in_month = [d for d in divs if _month(d.ex_date) == m]
@@ -237,17 +319,15 @@ def check(
             span = str(window[0]) if len(window) == 1 else f"{window[0]} to {window[-1]}"
         deadline = pos[ms[0]] + cad.hi - 1 + grace
         if found:
-            # Late or early against the window learned from the other months, so that an odd
-            # month does not widen its own yardstick; one session of slack for holidays.
+            # Late or early against the learned window (an odd month does not widen it, see
+            # `_core`), with one session of slack for holidays. Such a row may be a late regular
+            # one or an extra standing in for an absent regular row: listed under "Needs a look".
             i = _session_of_month(ms, found[0].ex_date)
-            others = [v for k, v in cad.seen.items() if k != m] or [cad.lo, cad.hi]
-            lo, hi = min(others), max(others)
-            usual = f"session {lo}" if lo == hi else f"sessions {lo}-{hi}"
             note = ""
-            if i > hi + 1:
-                note = f"late: {found[0].ex_date} is session {i}, other months {usual}"
-            elif i < lo - 1:
-                note = f"early: {found[0].ex_date} is session {i}, other months {usual}"
+            if i > cad.hi + 1:
+                note = f"late: {found[0].ex_date} is session {i}, learned window {when}"
+            elif i < cad.lo - 1:
+                note = f"early: {found[0].ex_date} is session {i}, learned window {when}"
             findings.append(Finding(m, "present", note))
         elif deadline <= last:
             exp = f"expected on {when}" + (f" ({span})" if span else "")
@@ -287,7 +367,17 @@ def _describe(cad: Cadence, findings: Sequence[Finding]) -> str:
     when = f"session {cad.lo}" if cad.lo == cad.hi else f"sessions {cad.lo}-{cad.hi}"
     counts = Counter(f.status for f in findings)
     tally = ", ".join(f"{counts[s]} {s}" for s in ("present", "missing", "pending") if counts[s])
-    return f"{PERIODS[cad.period]} ({months}{skips}), ex-date on {when} of the month; {tally}"
+    moved = ""
+    if cad.since is not None and cad.before is not None:
+        lo, hi = cad.before
+        old = f"session {lo}" if lo == hi else f"sessions {lo}-{hi}"
+        moved = (
+            f"; pay date moved: window learned from {cad.since[0]}-{cad.since[1]:02d} on "
+            f"({cad.learned_from} months; {old} before), earlier months not checked"
+        )
+    return (
+        f"{PERIODS[cad.period]} ({months}{skips}), ex-date on {when} of the month{moved}; {tally}"
+    )
 
 
 def report(reports: Sequence[TickerReport], source: str, grace: int) -> str:
@@ -304,14 +394,24 @@ def report(reports: Sequence[TickerReport], source: str, grace: int) -> str:
                 lines.append(f"     {tag} {f.month[0]}-{f.month[1]:02d}: {f.note}")
     missing = [f"{r.symbol} {f.month[0]}-{f.month[1]:02d}" for r in reports for f in r.missing]
     unchecked = [r.symbol for r in reports if not r.learned]
+    look = [item for r in reports for item in r.needs_look]
     lines.append("")
     if missing:
         lines.append(f"Result: {len(missing)} missing distribution(s): {', '.join(missing)}.")
     else:
         lines.append("Result: no missing distribution.")
+    if look:
+        lines.append(f"Needs a look: {len(look)} item(s): {'; '.join(look)}.")
     if unchecked:
         lines.append(f"Not checked (see above): {', '.join(unchecked)}.")
     return "\n".join(lines)
+
+
+def exit_code(reports: Sequence[TickerReport]) -> int:
+    """1 if anything is missing, else 3 if anything needs a look, else 0 (see `EXIT_CODES`)."""
+    if any(r.missing for r in reports):
+        return 1
+    return 3 if any(r.needs_look for r in reports) else 0
 
 
 def check_root(root: Path, grace: int = GRACE) -> list[TickerReport]:
@@ -340,7 +440,11 @@ def export_ref(ref: str, dest: Path) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0] if __doc__ else None)
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=EXIT_CODES,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     src = ap.add_mutually_exclusive_group()
     src.add_argument("--ref", default="origin/paper-trail", help="local git ref of the record")
     src.add_argument("--root", type=Path, help="a data root (data/dividends.csv, data/bars/)")
@@ -359,7 +463,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"cannot read the record: {e}", file=sys.stderr)
         return 2
     print(report(reports, source, args.grace))
-    return 1 if any(r.missing for r in reports) else 0
+    return exit_code(reports)
 
 
 if __name__ == "__main__":
