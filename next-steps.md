@@ -585,7 +585,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   wave is ordinary in size (82nd-85th percentile), unusually clean (LF at the 97th).
   Proposed only: record convention (a wave is expected, the shifted rank is never rank / 41 on
   an overlapping outcome); do not move the shifts.
-  - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+  - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first. CLOSED 2026-12-07: holds (shift-wave-3, #361).
   - DEEPER (shift-wave-1): a dependence-corrected shifted p-value (effective number of placebos from the family's own smoothness), sized on this lane's stored design first; low priority while "both" holds.
   - WIDER (shift-wave-1; needs the desktop cache): the same paired study on a panel DK design with an own-normed dose (W39, W55, W56).
 - DONE wide-50 (WIDER; 2026-12-07 about 07:50-08:35 UTC; cloud; record `research/wide-50.md`,
@@ -722,11 +722,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
   on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
   15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
-  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
-    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
-    the dot-com bust).
-  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
-    two independent eras).
+  - DROPPED (lead's call after #359): DEEPER (combo-3, post hoc): breadth counted on risk
+    assets only (havens excluded), own card, judged out of universe first; expect a tie
+    (rebound gain and crash loss cancelled even in the dot-com bust). Reason: with no havens
+    at all (#359, breadth-ind-1) the switch lost more (-0.081, z -2.61), so the premise is
+    gone; reopen only with a new reason.
+  - DONE (#359, breadth-ind-1, dead): WIDER (combo-3): the breadth switch on the French 10 US
+    industries 1927-2025 (no havens, two independent eras).
   - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
     six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
@@ -866,6 +868,101 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (fastcap-twin-1, low priority, methods): size rule C's in-sample flattery by forecast
     speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
     books.
+- DONE regime-null-1 (DEEPER methods lane, PR #360; `research/regime-null-1.md`; Lane queue
+  13(a)'s open half and wide-53's follow-up (ii)): W86's all-negative shifted null is the dose's
+  pre-window regime (2006-2008, +3.28 SD) paired with the 2008-2010 crisis rows (shifted median
+  -1.55 on the 77 rows before 2010-09, +0.59 after; -0.34 with the dose kept inside the window).
+  Placebo families that keep the regime alignment (window rotation, regime-block rotation) and
+  #248's dummy were sized on W86's, W58's and the W46-shape designs: none meets the card's bar
+  (D46 step 9.8% favoured for block rotation; status quo 15.8%). They fix the rank, not the t:
+  a break moves the true t itself. Post hoc, centring the t on the family does not help either.
+  Nothing re-scored, no count change.
+  - LAUNCHED (lead 2026-12-07) as lane `regime-null-2` (DEEPER): a null for the t: real dose
+    fixed, outcome (with controls) block-resampled within regime blocks (2009-01 cut); card
+    first; size on D46's step and dip and D58's dip.
+  - CODE (regime-null-1; lead 2026-12-07: ADOPTED in principle, descriptive only; small
+    engineering lane): a dry-run line, the dose's mean over the largest-shift span before the
+    gate window against its gate-row mean (SD units), with the window-rotation median beside the
+    shifted median; never a kill or pass condition. Not implemented yet.
+  - DEEPER (low, regime-null-1): that pre-window gap over the single-series gates already in
+    the record, descriptive.
+
+- DONE breadth-ind-1 (WIDER/DEEPER lane, PR #359; `research/breadth-ind-1.md`): combo-3's
+  breadth switch `bw-ew`, unchanged, on the French 10 US industries 1927-2025 (no havens). Dead by
+  its card: -0.081 Sharpe vs `tsmom12` (SE 0.031, z -2.61; bills -2.67), behind in 5 of 5 era
+  blocks and both independent eras, slow-bear insurance lost in 4 of 5 (breadth stays above a
+  third through the front of each bear); the rebound gain does not appear (182 days after each
+  trough the switch equals `tsmom12`). Counts unchanged (robustness row; 2 baseline rows).
+  Follow-ups: drop combo-3 follow-up 1 (haven-aware breadth) unless it gets a new reason
+  (DROPPED, lead's call; marked in combo-3's entry above);
+  optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
+  insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
+- DONE eng-divcheck-1 (engineering, decision support; no try logged; runner untouched):
+  `scripts/check-distributions.py`, an offline check that learns each ETF's distribution cadence
+  from its own stored history (cadence, paying months, session-of-month window) and flags an
+  expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
+  2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
+  - OWNER: wire it into the daily runner or a workflow (a problem line / scoreboard note when it
+    exits 1)? Not done here; needs the owner's yes and the daily dry run.
+  - CODE (low priority): match a distribution that slips across a month end to the month it
+    belongs to; today it counts for the calendar month of its ex-date only.
+  - CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
+    extra) counts as that month's distribution, so once it is stored a still-absent
+    session-1 row shows as "present, late" (exit 0); match the window's distribution only.
+
+- DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
+  gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
+  engineering, navigation, marketing science, haematology, ergonomics, petroleum engineering,
+  palaeontology, virology) plus wide-12's D4, scored before any number (`research/cards/wide-55.md`);
+  two gated, both dead: W90 `hoard-cost` (as-known real 10-year yield to gold's next month,
+  1975-2025: t -0.61, wrong sign, ranks 6/41 shifted, 34/41 phase) and W91 `duration-sink` (the
+  Fed's Treasuries over 10 years / marketable debt to TLT's four weeks, 2004-2025: t -1.88, ranks
+  10/41 shifted, 2/41 IAAFT; regime line flags the easy side, all of it after 2015). Counts by the
+  lead's call after review: W90 under `ts-carry`'s mechanism, W91 new; from main after #364
+  (131 / 88): 132 mechanisms, 29 tested by a strategy, none passed; 90 gates, five kill-only
+  passes; bar 0.10 / 132 = 0.00076. One new download (MSPD table 1, fiscaldata, 0.7 MB).
+  Record `research/wide-55.md`.
+  - WIDER (wide-55): P3 `refinery-flow` (Swiss gold exports to Asia, score 3, new host); D4 and
+    `bill-share` are W91's mechanism now (do not gate as new).
+  - DEEPER (wide-55, for regime-null-1): W90 and W91 as designs whose shifted families lie
+    entirely on one side (W90 median -1.88 on fifty years of gold; W91 rho_k 0.81-0.98).
+
+- DONE eng-pins-1 (engineering, Lane queue 5 (g) "Left"; no try logged): every folder pinned by
+  date now has one constant in `research/lib/snaps.py` (`FRENCH_PIN`, `SHILLER_PIN`, `CBOE_PIN`,
+  `FEAR_GREED_PIN`, `PHILLY_RTDSM_PIN`, and `FRENCH_WIDE49_PIN` for wide-50's `french/2026-12-07`),
+  used by 32 research modules (wide54 swapped at review) instead of the spelled-out paths; `tests/test_cache_picks.py` now
+  fails on a dated literal under any of those top-level folders (also `("cboe", "<date>")` tuples
+  and call arguments). Pure refactor: old and new module ASTs are equal once the pins are inlined
+  and path joins flattened; no `src/` change. Not covered: lane-owned copies
+  (`data-long-4/french/2026-11-24`, `french-gsy/2026-11-18`, `wide-26/french/...`) and
+  `f"french/{SNAP}"` in `wide49_fetch.py` (the writer).
+
+- DONE tally-1 (WIDER / meta lane, PR #362; `research/tally-1.md`): panel-power-1's evidence
+  tally. Eight failed panel gates with a one-year outcome (W38, W39, W53, W54, W55, W56, W57, W59;
+  new PS power runs for W38, W54, W57, W59) under a common partial R^2 r: the run of fails is
+  0.013 likely at r = 1% if the gates are independent, 0.21 under the cluster bound (any
+  dependence within the shared outcome panels). Headline: a common r is ruled out at 95% from
+  0.69-1.77% upward (0.69% if independent, 1.77% under the cluster bound; 3.34% with no
+  assumption); the doses in the
+  21-market panel correlate up to +0.67. Up to 5 of 8 could still carry r = 1% alone.
+  Descriptive; nothing re-scored, no count change.
+  - DEEPER (tally-1; launched as lane `tally-2`): joint simulation of the P cluster (one planted r in all five quarterly doses
+    at once) to replace the 0.69-1.77% range with one number.
+  - WIDER (tally-1): add W41, W41n, W50, W63 (panel-snull-2 loaders, need a `g5.Panel` adapter)
+    and the bond panels W66 / W70 / W76 / R76 / W78 to the tally.
+  - DEEPER (tally-1, own card): a pooled reading of the gates' t's rather than pass / fail.
+
+- DONE shift-wave-3 (DEEPER methods lane, PR #361; `research/shift-wave-3.md`; Lane queue
+  19(d)): the 0.8 line for "both" on short 12-month overlapping designs (W51's 406 rows, its
+  last 300 / 200, 300 rows 1950-1974; AR(1) null doses phi 0-0.8, own-norm and level; 40
+  cell-arms x 4,000). "t >= 2 and shifted" passes 1.9-5.2% below the line (0 of 32 cell-arms
+  over 4.88% at 2 SE), "both" 1.5-3.9%; the short designs are not worse. The line holds; "both"
+  below it would cost 1.2-3.6 points of power (R^2 1%) for no size. No rule change; nothing
+  re-scored.
+  - DEEPER (shift-wave-3, low priority): the same size check on a 3-month overlapping outcome
+    with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
+  - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
+    design.
 
 - DONE shift-wave-4 (DEEPER methods lane, PR #373; `research/shift-wave-4.md`; shift-wave-3's
   follow-up): the 0.8 line on W72's (333 rows) and W75's (249 rows) real 3-month overlapping
@@ -917,7 +1014,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
    `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
    `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
-   spelled out; same treatment if wanted. New (summary-16): (h) a literal `|` inside a
+   spelled out; same treatment if wanted. DONE 2026-12-07 (eng-pins-1; see "Desktop lead
+   2026-12-07"). New (summary-16): (h) a literal `|` inside a
    `research/tries.md` cell splits the row in the register (one wide-36 `cycle-sync` row,
    `|mean exp(i theta)|` and `|t| < 1.3`, is read with kind "mean exp(i theta)", a period of
    "of 17 countries' phases ..." and an end of "< 1.3; ..."; a screen without a Sharpe, so N
@@ -1031,9 +1129,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    benchmark; whether every panel gate shows them is open decision 1 above). Single-series
    gates: the cheap diagnostic is done and **adopted** (#272, gate-null-6: `gatenull6.regime_flag`
    / `dry_run_line`; every new single-series gate prints it in its dry run and shows it on the
-   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); still open: a placebo family that
+   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); a placebo family that
    keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
-   is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
+   is a test case: the current rule errs toward b > 0 there, 5.1%) was sized by regime-null-1
+   (#360): none meets the bar, a break moves the true t itself; the t-null runs as lane
+   `regime-null-2`; (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
@@ -1371,6 +1471,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    exists (W48's mechanism). M6 and M8 are taken by wide-50 (#341).
    (d) DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0
    to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+   CLOSED 2026-12-07: holds (shift-wave-3, #361).
    (e) DEEPER (shift-wave-1, low priority while "both" holds): a dependence-corrected shifted
    p-value (effective number of placebos from the family's smoothness), sized on its stored draws.
    (f) IN FLIGHT (#342 shift-wave-2): WIDER (shift-wave-1; desktop cache): the same paired study on a panel DK design with an

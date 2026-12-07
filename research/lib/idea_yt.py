@@ -27,6 +27,7 @@ import numpy as np
 import stats
 import testkit
 from harness import UNIVERSE, View, Weights
+from snaps import FEAR_GREED_PIN
 
 from grimstrade.data import CRYPTO
 
@@ -219,7 +220,7 @@ def y10_level(level: float) -> Callable[[date], bool]:
 
 
 def fng_step() -> macro.Step:
-    path = macro.cache_root() / "fear-greed" / "2026-11-12" / "fng.json"
+    path = macro.cache_root() / FEAR_GREED_PIN / "fng.json"
     rows = json.loads(path.read_text())["data"]
     pts = sorted(
         (datetime.fromtimestamp(int(r["timestamp"]), harness.UTC).date(), float(r["value"]))

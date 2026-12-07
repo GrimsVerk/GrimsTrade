@@ -31,6 +31,7 @@ import trend_1926 as t26  # noqa: E402
 import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import FRENCH_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -38,7 +39,6 @@ LAST = date(2025, 10, 31)
 FIRST_YEAR, LAST_YEAR = 1925, 1963
 GATE = (1927 * 12 + 6, 1963 * 12 + 11)  # dose months 1927-07 .. 1963-12
 HALF = 1945 * 12 + 11  # 1945-12: last month of the first half
-FRENCH_SNAP = "2026-11-12"
 LAGS = 3
 
 
@@ -125,7 +125,7 @@ def load_counts() -> dict[int, dict[str, int]]:
 
 
 def load_market() -> dict[int, tuple[float, float]]:
-    path = cache_root() / "french" / FRENCH_SNAP / "F-F_Research_Data_Factors_daily_CSV.zip"
+    path = cache_root() / FRENCH_PIN / "F-F_Research_Data_Factors_daily_CSV.zip"
     fac = t26.parse_factors(t26._lines(path), LAST)
     return ev.monthly_market({d: v[0] for d, v in fac.items() if d.year < 1966})
 
