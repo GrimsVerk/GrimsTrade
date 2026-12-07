@@ -33,6 +33,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull4  # noqa: E402
 import hhcredit1 as hc  # noqa: E402
+from snaps import CORP_CREDIT_ALFRED_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SHIFTS = hc.SHIFTS  # 13..52 quarters, W53's family
@@ -546,7 +547,7 @@ def load_w54() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - n
     """W54 `corp-credit`'s dose and rows (corp-credit-1, PR #258), rebuilt here from its cached
     ALFRED files with hhcredit1's functions (corpcredit1.doses: Q<ISO2>NAM770A, as-known from
     2016Q2, lagged first vintage before), so this branch does not depend on #258."""
-    folder = hc.cache() / "corp-credit-1/alfred/2026-12-02"
+    folder = hc.cache() / CORP_CREDIT_ALFRED_PIN
     x = {}
     for c in hc.MARKETS:
         v: dict[str, hc.Series] = {}
