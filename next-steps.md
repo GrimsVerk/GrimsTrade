@@ -829,6 +829,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Engineering (cheap): a comment or test in `own_vol.py` stating that `plan()` returns the
     target for months inside `PRIOR` (replays of `LIVE["own_vol_70"]` before 2025-11 are fixed 70%).
   - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
+- DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
+  unused fields, no positioning-report dose, all on a held asset's return; W89 `foreign-tide`
+  (Treasury TIC: foreigners' net purchases of US stocks over gross, known three months late ->
+  next month's US Mkt-RF, 1985-12 .. 2023-03) **fails on the sign**: t -1.11, rank 38 of 41
+  shifted, 36 of 41 IAAFT. W92 not used (returned to the lead). Proposed new (reviewer option
+  W23's); lead decides.
+  - WIDER (wide-56): M4 `vault-flow` (central banks' gold purchases -> gold, score 4) if a
+    keyless history of official gold reserves exists; card first.
+  - OWNER/lead (wide-56): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
+    contact e-mail in the User-Agent under SEC's access policy; only with an approved bot address.
 
 ## Lane queue (each from `main`)
 
