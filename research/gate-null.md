@@ -1261,3 +1261,23 @@ convention). W73's shifted lean +1.46 is ordinary under S/I nulls (9-11% of draw
 and unusual under AR nulls (2-4%). Surrogates of B stay partly aligned with B (r0 SD 0.24, no
 near-copies); the AR cells give the same reading. Descriptive: no verdict or count change,
 nothing adopted.
+
+## Count after W80 (wide-49, 2026-12-07; on `main` after W79, #332; cloud run; a new mechanism by the card's call)
+
+W80 `output-variability` (physiology's loss of heart-rate variability, read as the
+macro-volatility premium: D(m) = ln of the SD of the twelve monthly log changes of US industrial
+production, as known at the end of m+1 from the ALFRED vintage of that month-end, minus its
+past 60-month mean; predicted b > 0) on French Mkt-RF over m+2 .. m+13, controls c12, c1, rv and
+the cycle (twelve-month production growth, same vintage) **in the gate cell**, NW 12, 1,011 rows
+1940-07 .. 2024-09 **fails on the sign**: b -3.36% per unit of D (-1.76% per SD), t -1.20; rank
+41 of 41 earlier-dose calendars (k 25..103) and 39 of 41 IAAFT surrogates (both gating, acf1
+0.959; phase 33 of 41 shown). Shifted family SD 1.32, median +0.74, 23% past abs 2 (a wave in k,
++2.3 to +3.3 at k 39..55, as in W46, W76, W77); IAAFT SD 0.94. Without the cycle control t
+-0.44, without controls -0.31; 1940-1982 -2.63, 1983-2024 +0.96; today's revised series -0.73;
+a 20% fall within the year is not rarer after high variability (t -0.64). #272 regime line FLAG
+(easy side for b > 0; moot). Inputs fetched in the cloud on 2026-12-07; W51's gate reproduced
+from the re-fetched files first (t -0.416 against the published -0.42). The card counts a new
+mechanism (the cycle is controlled inside the gate cell): **128 mechanisms, 29 tested by a
+strategy, none passed; 79 gates (main's 78 plus W80), five kill-only passes (W32, W36, W45, W53,
+W73), each killed by its replication; family bar p < 0.10 / 128 = 0.00078** (if the reviewer
+counts it under W38's or W44's mechanism instead: 127, bar 0.00079). Record `wide-49.md`.
