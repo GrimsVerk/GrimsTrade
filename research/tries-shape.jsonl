@@ -389,3 +389,6 @@
 {"excess_kurtosis":9.2285,"row":"| 2026-12-07 10:35 | combo-3 | bw-ew@idx | robustness | train | 1962-01-02 | 2025-11-09 | 0.68 | +5790.6% | 29.8% | 1.80 |","sharpe_weekly":0.6345,"skew":-1.0779,"weeks":3331}
 {"excess_kurtosis":18.2182,"row":"| 2026-12-07 10:35 | combo-3 | ov-tsmom12@idx | baseline | train | 1962-01-02 | 2025-11-09 | 0.72 | +999.5% | 22.1% | 1.59 |","sharpe_weekly":0.6584,"skew":-1.6739,"weeks":3331}
 {"excess_kurtosis":25.0463,"row":"| 2026-12-07 10:35 | combo-3 | bw-ov@idx | robustness | train | 1962-01-02 | 2025-11-09 | 0.66 | +1134.4% | 28.1% | 1.30 |","sharpe_weekly":0.5992,"skew":-2.0419,"weeks":3331}
+{"excess_kurtosis":11.6197,"row":"| 2026-12-07 14:13 | breadth-ind-1 | tsmom12@F25-ind10 | baseline | train | 1927-07-02 | 2025-10-30 | 0.94 | +1246898.5% | 32.4% | 2.72 |","sharpe_weekly":0.9338,"skew":-0.9113,"weeks":5130}
+{"excess_kurtosis":6.8542,"row":"| 2026-12-07 14:13 | breadth-ind-1 | equal-weight@F25-ind10 | baseline | train | 1927-07-02 | 2025-10-30 | 0.70 | +2533155.1% | 81.7% | 0.20 |","sharpe_weekly":0.7054,"skew":-0.4042,"weeks":5130}
+{"excess_kurtosis":8.3545,"row":"| 2026-12-07 14:13 | breadth-ind-1 | bw-ew@F25-ind10 | robustness | train | 1927-07-02 | 2025-10-30 | 0.86 | +1994507.0% | 42.8% | 1.60 |","sharpe_weekly":0.8626,"skew":-0.7567,"weeks":5130}
