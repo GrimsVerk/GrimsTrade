@@ -127,6 +127,10 @@ def parse_prob(rows: Sequence[Sequence[object]]) -> dict[str, Surveys]:
     return out
 
 
+def qlab(q: Q) -> str:
+    return f"{q[0]}Q{q[1]}"
+
+
 def transform(s: Mapping[Q, float], f: Callable[[float], float]) -> Surveys:
     return {q: f(v) for q, v in s.items()}
 
@@ -173,10 +177,13 @@ def main() -> None:  # pragma: no cover - needs the cache
     g104 = Gate("W104", "anxious-index", rows, d104, SEED104, SHIFTS, spec, +1, m_label,
                 lambda m: m_end(m + 1))  # fmt: skip
     cuts = (date(2001, 7, 1), date(2009, 1, 1))
-    span = f"SPF surveys {min(c1)} .. {max(c1)} ({len(c1)}); French Mkt-RF to {m_label(max(mkt))}"
+    span = (
+        f"SPF surveys {qlab(min(c1))} .. {qlab(max(c1))} ({len(c1)}); French Mkt-RF to "
+        f"{m_label(max(mkt))}"
+    )
     head103 = [span, *dose_head(g103, cuts, ("c12", "rv"))]
     head104 = [
-        f"SPF RECESS2 surveys {min(r2)} .. {max(r2)} ({len(r2)})",
+        f"SPF RECESS2 surveys {qlab(min(r2))} .. {qlab(max(r2))} ({len(r2)})",
         *dose_head(g104, cuts, ("c12", "rv")),
         "corr(W103 dose, W104 dose) on gate rows "
         f"{np.corrcoef([d103[m] for m in rows], [d104[m] for m in rows])[0, 1]:+.3f}",
