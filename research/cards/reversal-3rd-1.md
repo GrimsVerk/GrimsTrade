@@ -151,3 +151,15 @@ permute functions, imported, not edited) and offline tests `tests/test_reversal3
 before the real run. Modes: `dry` (counts, data checks, synthetic power), `run` (the card's run,
 writes `research/results/reversal-3rd-1.md`). One `screen` row for R64 in `tries.md`, one
 `robustness` row for the shown cells, a `note` row for the power check.
+
+## Dry run (added before the real run; counts and synthetic power only, no real return tested)
+
+`reversal3rd1.py dry`, 2026-12-07 ~10:40 UTC. Data checks: no rebase found; one listed jump kept
+(BR 1999-01-15, +0.288 log, the day after the real devaluation); hyperinflation drops BR 1994,
+MX 1995 (both before the years read), ID 1998. Years read 1997-2024 (6 markets in 1997, 7 in
+1998, 8 from 1999). **175 rows, 22 outcome years 2003-2024**, 21-22 per market (ID from 2004).
+**Synthetic power** (i.i.d. normal relative returns, SD 0.30, on this exact presence mask, 200
+draws, 200 permutations each): at the JST slope b -0.065: condition 1 met 67%, condition 2 27%,
+condition 3 40%, **all three 20%**; at half of it (b -0.0325): 45% / 15% / 20%, **all three 9%**.
+Condition 1 alone is badly oversized on 22 years (the market-dummy bias), so condition 2 does the
+work. A fail is therefore weak evidence; the kill-only reading above stands as fixed.
