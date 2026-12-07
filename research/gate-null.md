@@ -275,6 +275,7 @@ backward shifts of a dose that prices can move, and whether the verdict could fl
 | W77 `employment-turnover` (wide-48, counted under W38's mechanism) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.939; IAAFT shown) | not used (earlier only) | t +1.42 (predicted > 0), rank 8 of 41; surrogate rank 7 | no: t < 2 and both ranks (row added by tp-rt-gate-1 from `wide-48.md`) |
 | W78 `tp-realtime-return` (tp-rt-gate-1, counted under `ts-carry`'s mechanism) | k = 25..103 months (odd), earlier only (W66's offsets); 40 IAAFT surrogates per country (both gating, pooled acf1 0.883); #284 S-null kill (95% \|t\| 3.34) | not used (earlier only) | t -0.35 (predicted > 0), rank 26 of 41; surrogate rank 27; shared-phase percentile 40.9 | no: wrong sign, both ranks and the S kill; full-span TP dose (shown, look-ahead) t +2.57 at its own S percentile 98.3, 95% \|t\| 2.58 |
 | W79 `term-spread-unseen` (spread-unseen-1, counted under `ts-carry`'s mechanism; two single series, passes only if both pass) | k = 25..103 months (odd), earlier only, clean offsets; 40 IAAFT surrogates per country (both gating, acf1 US 0.917, JP 0.976); no S kill (not a panel); #272 regime line US n/a, JP FLAG (easy side) | not used (earlier only) | US t +1.70 (predicted > 0), rank 1 of 41; surrogate rank 7. JP t +3.16, rank 1 of 41; surrogate rank 1 | no: the US leg fails t and the IAAFT rank; the JP leg passes all its conditions (a JP-only gate would have been a kill-only pass) |
+| R64, replication-type test of W64's carded shown skip-year cell (dose s-5..s-2) on a third sample: eight emerging markets outside JST and P21, USD price returns, 175 market-years 2003-2024 (reversal-3rd-1, `cards/reversal-3rd-1.md`; run after W64's fail, W64's three conditions unchanged) | 1,000 calendar-year permutations (gating, seed 3764) plus a tercile book with a circular block bootstrap (gating) | not used (permutation) | t -0.96 (predicted < 0), percentile 46.6 (null centre t -0.89, 5% -2.86); book Sharpe -0.03, z -0.25 | no: fails all three conditions; the skip-year lead is closed (not replicated); W64 stays dead |
 
 W23-W26 rows sit on branches made after this one (`wide-12`, `wide-13`); the facts are read
 from their write-ups. weather-2 (#117) uses winter derangements (allowed) but its "bar, if the
@@ -1352,3 +1353,18 @@ hedgers' net position; same COT family, as W72). **131 mechanisms, 29 tested by 
 none passed; 83 gates (main's 81 plus W84 and W85; 84 with wide-50's W81, #341, open), five
 kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 /
 131 = 0.00076.** Record `wide-52.md`.
+## Count after R64 (reversal-3rd-1, 2026-12-07; on `main` after W82 and W83 (wide-51); desktop run; counted under W64's mechanism)
+
+R64 runs wide-37's carded, shown skip-year cell of W64 `country-reversal` (relative log return
+over s-5..s-2, year and market dummies, DK 2, 1,000 calendar-year permutations, tercile book
+with a block-4 bootstrap; all three conditions unchanged) on a third sample: the eight cached
+emerging-market indices outside both JST 1880-1977 and the French panel P21 (Brazil, India,
+Indonesia, Israel, Korea, Malaysia, Mexico, Taiwan), USD price returns, 175 market-years, outcome
+years 2003-2024. It **fails all three conditions**: b -0.039, t -0.96, the real t at the 46.6th
+percentile of the permutation null (centre -0.89, 5th percentile -2.86, naive t <= -2 a 16.3%
+test); book Sharpe -0.03, z -0.25. Power fixed on the card before the run: 20% to pass at the
+JST slope, 9% at half. Kill-only and run after W64's fail, like R76: the skip-year lead is
+closed. **130 mechanisms (unchanged), 29 tested by a strategy, none passed; 82 gates (main's 81
+plus R64; more once wide-50's W81, #341, and wide-52's W84 and W85, #349, merge; both open), five kill-only passes (W32, W36, W45, W53, W73),
+each killed by its replication; family bar p < 0.10 / 130 = 0.00077** (unchanged). Record
+`reversal-3rd-1.md`.

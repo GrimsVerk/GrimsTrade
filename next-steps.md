@@ -687,6 +687,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     weekly dose with a persistent variance outcome; joins wide-51's variance-outcome item.
   - WIDER (wide-52): M3 `basis-load` (TFF leveraged funds' Treasury net short to TLT variance,
     score 4, cached, unseen); M7 `position-concentration` (top-4 traders' share, cached, unseen).
+- DONE reversal-3rd-1 (WIDER replication, PR #350; queue 16(a) / 14(h)): R64, wide-37's carded
+  shown skip-year country reversal (dose s-5..s-2, W64's three conditions unchanged) on a third
+  sample, the eight cached emerging-market indices outside JST and P21 (BR, ID, IL, IN, KR, MX,
+  MY, TW; USD price returns, 175 market-years 2003-2024): **fails all three**, t -0.96 at the
+  46.6th permutation percentile, book Sharpe -0.03. Power fixed on the card: about 20% at the
+  JST slope. The skip-year lead is closed. JST after 1977 judged not fresh (same markets and
+  years as P21 except Portugal). One more gate under W64's mechanism: 130 / 29 / 82 gates (more
+  once #341's W81 and #349's W84 / W85 merge), bar unchanged. Record `research/reversal-3rd-1.md`.
+  - Decided (lead, review of #350): query1.finance.yahoo.com's robots.txt disallows all agents
+    (read 2026-12-07), so **no new Yahoo requests by lanes**; existing caches stay readable; the
+    daily runner's use of Yahoo is flagged to the owner. The lane had made 17 probe requests
+    (16 other indices plus ^BSESN as a check) before reading it, then stopped.
+  - WIDER (reversal-3rd-1, low priority): only if wanted, a wider EM sample from the OECD MEI
+    share prices (47 countries from the 1950s) via a dated manual download from the OECD Data
+    Explorer (the API is behind a Cloudflare challenge, FRED unreachable from this machine).
 
 ## Lane queue (each from `main`)
 
@@ -914,7 +929,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
    as a shown (non-gating) cell, gives t -2.80, book Sharpe +0.19 (z +1.67); its own permutation
-   null (pct 2.7) and the lead reading are post hoc; needs a third sample (item 16(a)).
+   null (pct 2.7) and the lead reading are post hoc. Third sample DONE (reversal-3rd-1, #350:
+   R64 fails on eight emerging markets, t -0.96; lead closed).
    (i) DONE (panel-lomo-2, do not redo): leave-one-market/decade-out and every 1/2/3-market
    drop on W53's, W56's and W55's leaning bands. No by the card's rule: W54's trio (HK, ES, IE)
    carries W53 yes, W56 no (no HK in its panel; ES + IE -2.15 vs line -1.85), W55 yes; FC
@@ -1010,10 +1026,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (not as-known; the as-known `ICNSA` check flips the sign, t -1.05); the smoothing screen
    flags 8 of 12 JST credit-to-GDP series after 1985 (W65) and DEU, FRA, JPN (1950-84) and ESP,
    NOR, PRT (1985-2020) JST real GDP (W62). Open:
-   (a) WIDER, from wide-37 (#282): the skip-year (s-5..s-2) country reversal on a third sample
-   (markets outside JST and the 21-market panel, if a keyless long annual index set exists),
-   card first, with wide-37's permutation null and book bar (its t -2.80, book Sharpe +0.19,
-   z +1.67 on JST 1880-1977 is a shown cell; the lead reading is post hoc; same as 14(h));
+   (a) DONE (reversal-3rd-1, #350, do not redo): R64, the skip-year (s-5..s-2) country
+   reversal on eight emerging markets outside JST and P21 (USD, 2003-2024) fails all three
+   conditions (t -0.96, permutation pct 46.6, book Sharpe -0.03); the lead is closed;
    (b) DEEPER, method, from wide-37: the size of the calendar-year permutation null on panels
    with war gaps, against a block permutation that keeps runs of years together;
    (c) DEEPER, from wide-36 (#278): the cross-section of synchronisation (are out-of-phase
