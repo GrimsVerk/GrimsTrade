@@ -654,7 +654,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the 42-weekday re-share on 26 single non-stock daily markets (3 US Treasuries, 8 floating FX, 3
   euro govt bond ETFs, 12 single-commodity ETFs), own volatility-scaled crash calendars, rule X at
   0.66: **dead, both books**. Fast cap K3 (D -0.062, SE 0.035, -1.78 SE; crash loss per unit share
-  0.61 of slow own-vol's, net rebound gain; 11 of 26 ahead); under rule C it would pass all four
+  0.61 of slow own-vol's, less lost than its twin through the rebound; 11 of 26 ahead); under rule C it would pass all four
   (D -0.015, 16 of 26). Re-share K1 (0.88) and K3 (-1.51 SE). Cost concentrated in government
   bonds (US Treasuries -0.24, 0 of 3 ahead, both k rules). 25 tries rows, no mechanism or gate.
   Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair

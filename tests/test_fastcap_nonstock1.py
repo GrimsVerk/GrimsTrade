@@ -111,3 +111,27 @@ def test_rule_x_no_lookahead(fn: ModuleType) -> None:
     for k in s1:
         assert np.array_equal(s1[k][: i + 1], s2[k][: i + 1], equal_nan=True), k
         assert not np.array_equal(s1[k], s2[k], equal_nan=True), k
+
+
+def test_judged_per_share_kills_each_alone(fn: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
+    """judged(): K1/K2 on the per-share sums (not the raw ones), K3 on D/SE, K4 on the count."""
+
+    def run(fc_m: dict[str, float], d: float = -0.01, pos: int = 12) -> dict[str, bool]:
+        pairs = {f"{v} - slow-d": {"D": d, "se": 0.02, "pos": pos} for v in fn.TESTED}
+        monkeypatch.setattr(fn.fs, "pool", lambda ms, k4, check=True: {"pairs": pairs,
+                                                                         "kills": {}})  # fmt: skip
+        m = SimpleNamespace(m={"slow-d": mk(0.8, 0.8, -0.4), "fc-ewma10": fc_m,
+                               "rs-42": mk(0.8, 0.4, -0.2)})  # fmt: skip
+        got: dict[str, bool] = fn.judged([m], 10, check=False)["kills"]["fc-ewma10"]
+        return got
+
+    assert not any(run(mk(0.5, 0.35, -0.2)).values())  # per share 0.70 of the twin's, K2 holds
+    # raw loss 0.45 < 0.75 x 0.8, but per share 0.9 > 0.75 x 1.0: K1 kills on its own
+    got = run(mk(0.5, 0.45, -0.2))
+    assert got["K1"] and sum(got.values()) == 1
+    got = run(mk(0.5, 0.35, -0.3))  # crash + rebound per share -0.6 < the twin's -0.5
+    assert got["K2"] and sum(got.values()) == 1
+    got = run(mk(0.5, 0.35, -0.2), d=-0.03)
+    assert got["K3"] and sum(got.values()) == 1
+    got = run(mk(0.5, 0.35, -0.2), pos=9)
+    assert got["K4"] and sum(got.values()) == 1

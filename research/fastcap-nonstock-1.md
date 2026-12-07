@@ -12,7 +12,8 @@ untouched. Card (pushed at 09:52 UTC before any number; its clock line was corre
 [`results/fastcap-nonstock-1.md`](results/fastcap-nonstock-1.md) (+ `.json`). Code:
 `lib/fastcap_nonstock1.py` (imports `fastcap1.py`, `reshare1.py`, `kfair1.py`,
 `fastcap_stocks1.py`, `pooled2.py`, none edited); tests `tests/test_fastcap_nonstock1.py`. One
-run.
+run (with `--log`); before it, one loader check that printed only each series' first day, last
+day and length.
 
 **What is new.** fastcap-stocks-1 (#266) put the fast (10-day EWMA) cap and the 42-weekday
 re-share on 23 single non-US stock indices (dead narrowly) and could not say whether the six's
@@ -27,14 +28,15 @@ K1/K2 per unit of mean share).
 ## The answer on one screen
 
 **Dead by the card's kill rule, both books.** The fast cap does on bonds, FX and commodities what
-it did on stocks: it cuts the crash loss per unit of exposure to 0.61 of slow own-vol's and keeps
-a net gain through the rebound. But it gives up more Sharpe here (pooled D -0.062, SE 0.035,
+it did on stocks: it cuts the crash loss per unit of exposure to 0.61 of slow own-vol's and loses
+less than its twin through the rebound. But it gives up more Sharpe here (pooled D -0.062, SE 0.035,
 -1.78 SE: **K3 kills**). The re-share timetable holds more in the falls (**K1 kills**, 0.88) and
 is also behind on Sharpe (**K3**, -1.51 SE). The fast cap's verdict **turns on the k rule**:
 under the in-sample constant k (rule C, the labelled check) it passes all four conditions (D
--0.015, SE 0.030; 16 of 26 ahead). Most of the cost is on the **US Treasuries** (-0.24 a market,
-0 of 3 ahead, under both k rules). All books target a mean daily share of 0.66; 26 markets, 292
-own-calendar crash windows, 1964-2025 (the ETFs from 2010-2015):
+-0.015, SE 0.030; 16 of 26 ahead). Most of the cost is on government bonds, above all the **US
+Treasuries** (-0.24 a market, 0 of 3 ahead, under both k rules; about 45% of the summed d under
+X). All books target a mean daily share of 0.66; 26 markets, 292
+own-calendar crash windows, 1964-2025 (the ETFs from 2007-2015):
 
 | Non-stock 26 (`ns26`, deciding, rule X) | `fc-ewma10` | `rs-42` | Slow twin `slow-d` | `plain` (full slot, shown) |
 |---|---:|---:|---:|---:|
@@ -130,8 +132,13 @@ where the cap failed, and a risk dial cannot clear `register/BAR.md`).
   in euros, the rest in US dollars.
 - The per-unit-of-share division is a linear approximation of exposure (the convention's point
   3); the raw sums are beside it and give the same K1/K2 outcomes on `ns26`.
-- After the run, three lines of `lib/fastcap_nonstock1.py` were reformatted for the linter (no
-  change in logic) before the code was committed.
+- The run was started from the uncommitted module; while it ran (after the module was loaded),
+  three lines of `lib/fastcap_nonstock1.py` were reformatted for the linter (a ternary and two
+  line breaks, no change in logic) and the code was committed (09:54 UTC); the run wrote its
+  tables and tries rows at 09:56. A re-run of the committed code by the lead's reviewer is
+  byte-identical.
+- `judged()` (the per-share K1/K2 pooling) has an offline test of each kill condition alone,
+  added after the review (`tests/test_fastcap_nonstock1.py`).
 
 ## Counts
 
@@ -146,7 +153,8 @@ approached; `register/BAR.md` not edited.
 - Markets share shocks (the dollar, the 1979-81 and 2022 rate shocks, 2008, 2020): 26 markets are
   far fewer independent samples. The joint bootstrap keeps that correlation; crash sums carry no
   SE.
-- The commodity and euro bond ETFs cover only 2010-2025; the long histories are the US Treasuries
+- The commodity ETFs cover only 2007-2025 (scored starts 2007-2015) and the euro bond ETFs
+  2010-2025; the long histories are the US Treasuries
   (from 1964-1982) and the currencies (from 1975-1981), so the older years weigh on few markets.
 - `fc-ewma10`'s kill is on K3 at -1.78 SE under rule X; under rule C it passes. The convention
   decides (X), and the record does not reverse it; the k-rule sensitivity is itself a finding.
@@ -158,8 +166,8 @@ fastcap-1's 10-day EWMA cap, with or without reshare-1's 42-weekday re-share, on
 non-stock daily markets (3 US Treasuries, 8 floating currencies, 3 euro govt bond ETFs, 12
 single-commodity ETFs; baskets and US bond ETFs shown) with volatility-scaled own crash
 calendars, rule X at 0.66: dead (fast cap K3, D -0.062, -1.78 SE, though it passes under rule C;
-re-share K1 0.88 and K3). Crash loss per unit share 0.61 of slow own-vol's with a net rebound
-gain; Sharpe cost concentrated in government bonds (US Treasuries -0.24, 0 of 3 ahead).
+re-share K1 0.88 and K3). Crash loss per unit share 0.61 of slow own-vol's and less lost than
+the twin through the rebound; Sharpe cost concentrated in government bonds (US Treasuries -0.24, 0 of 3 ahead).
 
 ## Follow-ups
 
