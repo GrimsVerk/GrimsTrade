@@ -611,6 +611,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the independent arms and S), where T and TB leave the line on W55 / W56.
   - WIDER (shift-wave-2, low priority): the same paired study on W53 / W54 if a future gate uses
     such a dose.
+- DONE eng-ci-3 (both OPEN items of "Cloud lead 2026-12-07"; engineering, no try logged): CI's
+  `check` job `timeout-minutes` 15 -> 30 (green runs 8.8-13.2 min; suite not split). The daily
+  count keys a misshapen tries row (more cells than its table's; register rows by their `line`)
+  on its whole stripped line (`ledger._table_rows` / `_register_rows`, test in
+  `tests/test_stats.py`, entry in `docs/DECISIONS.md`). Count over every branch with
+  `paper-trail`'s floor: +30, the stable figure (5,448 -> 5,478 at the time; absolute counts
+  depend on the refs present): +27 visible keys, all panel-tdrop-1 (28 whole lines replace one cut
+  key; 13 are 22:30 re-logs of 22:08 rows, counted twice because the key includes the time cell,
+  as in the register), and +3 old cut keys that stay in the append-only floor (lead's call, strict
+  direction). Daily dry run: only the "strategies tried" count in the three reports and
+  30 more floor lines (all Sharpe null) differ. Register N and bar unchanged.
+  Follow-up (optional): splitting the CI suite if runs approach 30 min.
 
 - DONE fall-split-1 (#345, DEEPER, descriptive; item 11 (f1)/(f2), do not redo): #276's re-entry
   phase gap split by the asset's fall before the rule's exit (peak over 24 months to exit, in
