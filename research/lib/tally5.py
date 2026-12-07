@@ -51,11 +51,12 @@ ADDED = (*ADD_EQ, *ADD_BOND)
 PER_YEAR = {**t4.PER_YEAR, "R53": 1, "W64": 1, "R64": 1, "W74": 12}
 RECORD = {"R53": (0.73, 415), "W64": (-0.54, 1056), "R64": (-0.96, 175), "W74": (0.54, 1636)}
 SIGN = {"R53": -1, "W64": -1, "R64": -1, "W74": 1}  # the gates' predicted sides
-# y flip of the adapters: none. R53 / W64 / R64 are predicted < 0 (the fitter's side). W74 is
-# predicted > 0, but tally-3's code passes its SIGN (+1 for the bond gates) as panel_from_capture's
-# flip, so its six bond gates were fitted on the unflipped outcome (planted on the negative side);
-# W74 follows its siblings on the joint draw (the mirror of the whole joint test).
-FLIP = {"R53": 1, "W64": 1, "R64": 1, "W74": 1}
+# y flip of the adapters (the fitter tests the negative side): R53 / W64 / R64 are predicted < 0,
+# no flip; W74 is predicted > 0, y -> -y (card). Found on the way: tally-3's code passes its SIGN
+# (+1 for its bond gates and W41, -1 for W41n) as panel_from_capture's flip, so those gates were
+# fitted on the mirror side of their prediction; with W74 off the joint draw (check B1 fails)
+# W74 takes the card's side.
+FLIP = {"R53": 1, "W64": 1, "R64": 1, "W74": -1}
 LOO_RULE = 0.25
 FEW_BLOCKS = 10
 TOL_A0 = 1e-8
@@ -364,6 +365,9 @@ def load_added(name: str) -> Added:  # pragma: no cover - needs the cache
 def w74_map(w66: pp.Design, w74: pp.Design) -> Callable[[np.ndarray], np.ndarray]:
     """W66 doses (G66, M66, S) -> W74's grid: its four markets re-demeaned, on its months, NaN off
     its mask."""
+    miss = [c for c in w74.p.markets if c not in w66.p.markets]
+    if miss:
+        raise RuntimeError(f"W66's dose has no {', '.join(miss)} (demeaned across its gate panel)")
     cols = [w66.p.markets.index(c) for c in w74.p.markets]
     o = w74.p.q0 - w66.p.q0
     g74 = w74.grid.shape[0]
@@ -384,7 +388,8 @@ def added_source(  # pragma: no cover - needs the cache
 ) -> tuple[pp.Design, int, Callable[[int], np.ndarray]]:
     g = load_added(name)
     n = 1000
-    if name == "W74":
+    b1 = json.loads((cache_dir() / "check-ok.json").read_text()).get("B1", False)
+    if name == "W74" and b1:
         ok = json.loads((t3.cache_dir() / "check-ok.json").read_text())
         jb = t3.BondJoint(tuple(n_ for n_ in t3.BOND if ok.get(n_)))
         f = w74_map(jb.gates["W66"].design, g.design)
@@ -469,7 +474,7 @@ def check_b() -> str:  # pragma: no cover - needs the cache
 def run_b(name: str) -> None:  # pragma: no cover - needs the cache
     """1,000 PS draws (W74: tally-3's J2 joint batches through W66's dose), rule (d) summaries."""
     ok = json.loads((cache_dir() / "check-ok.json").read_text())
-    if not ok.get(name) or (name == "W74" and not ok.get("B1")):
+    if not ok.get(name):  # W74 without B1: own PS draws, independent (card)
         raise SystemExit(f"{name} did not pass its checks")
     d, n, gen = added_source(name)
     gi = 10 + ADDED.index(name)
