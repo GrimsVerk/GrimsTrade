@@ -1,6 +1,6 @@
 # rulec-speed-2: do volatility-dependent returns explain the real rule-C gap, and is rule X's monthly k a handicap? (post hoc, methods)
 
-Lane `rulec-speed-2` (DEEPER, methods; rulec-speed-1 follow-up), card written 2026-12-07 ~19:40
+Lane `rulec-speed-2` (DEEPER, methods; rulec-speed-1 follow-up), card written 2026-12-07 ~19:10
 UTC **before any number of this lane's test was computed**: no synthetic book was built and no
 rule-C or rule-X Sharpe of a simulated series was printed. Done before the card, and allowed by
 it: (1) the model parameters below were fitted to the 26 markets' returns (fitting looks at
