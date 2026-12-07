@@ -59,6 +59,7 @@ WEEKS_PER_YEAR = 365.25 / 7
 YEARS = (5, 10, 20, 32)  # record lengths in the per-record-length table
 RHOS = (0.0, 0.5, 0.9)  # average correlation between trials (appendix A.3 of the DSR paper)
 MIN_WINDOW_ROWS = 20  # windows with fewer selectable Sharpes are left out of the spread table
+COLUMNS = 11  # cells of a `research/tries.md` row: time .. Turnover/yr (its header line)
 _Z = NormalDist()
 
 
@@ -109,19 +110,30 @@ def line_hash(line: str) -> str:
     return hashlib.sha256(line.encode()).hexdigest()[:16]
 
 
+def cells(line: str) -> list[str]:
+    """The cells of a `research/tries.md` table line, split at every `|` (no escapes)."""
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def misshapen(line: str) -> bool:
+    """A table line whose cell count is not the table's. A literal `|` inside a cell (`|t|`)
+    splits it, so every later cell is read one column off (`tests/test_tries_rows.py`)."""
+    return len(cells(line)) != COLUMNS
+
+
 def parse(line: str, occurrence: int) -> Try | None:
     """The try in a `research/tries.md` row (columns: time, idea, variant, kind, period, from,
     to, Sharpe, ...); None if the row has fewer than eight cells or no date."""
-    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-    if len(cells) < 8 or cells[0][:2] != "20":
+    row = cells(line)
+    if len(row) < 8 or row[0][:2] != "20":
         return None
     try:
-        sharpe: float | None = float(cells[7])
+        sharpe: float | None = float(row[7])
     except ValueError:
         sharpe = None
     if sharpe is not None and not math.isfinite(sharpe):
         sharpe = None
-    time, idea, variant, kind, period, start, end = cells[:7]
+    time, idea, variant, kind, period, start, end = row[:7]
     ident = f"{line_hash(line)}-{occurrence}"
     return Try(ident, line, time, idea, variant, kind, period, start, end, sharpe)
 

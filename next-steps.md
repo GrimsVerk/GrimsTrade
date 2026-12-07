@@ -495,9 +495,22 @@ start from the follow-up list; owner calls waiting: Open decisions 3, 5-11.
 The owner's desktop is off; this session runs in a cloud container without `<cache_root>` and
 without access to data hosts, so only lanes that need neither can run here. Branch
 `claude/cloud-container-continuation-rq7pv3` (the only branch this session may push).
-- IN FLIGHT: eng-rows-1 = Lane queue 5(h): a test that flags `research/tries.md` rows with the
-  wrong number of cells, and the note on how to write an absolute value in a row.
-- Left for a lead on the desktop: every research follow-up above (all need the cache).
+- DONE eng-rows-1 = Lane queue 5(h): `tests/test_tries_rows.py` fails on a `research/tries.md`
+  row that does not have eleven cells (`register.cells`, `register.misshapen`, `COLUMNS`); the
+  note for row writers is in the `tries.md` header and `research/README.md`. Assumption: no
+  escape is supported (both parsers split a backslash-bar too), so the rule is "no vertical bar
+  inside a cell: `abs(t)` or words". No parser changed, no row edited, no try logged.
+- Found by it: sixteen rows are misshapen, not one (cycle-sync 1, panel-tdrop-1 14,
+  panel-dk-size-1 1; all notes without a Sharpe, so the register's N and the bar are unaffected).
+  They stay as logged, listed by id in the test.
+- OPEN (needs the desktop: a daily-runner change needs the dry run): the daily count
+  (`ledger._visible_research`, distinct (idea, variant) over every kind) reads the fourteen
+  panel-tdrop-1 rows as ONE key, because their Variant cells are equal up to the first bar: the
+  count of visible research tries is 13 low (5,265 distinct keys in `tries.md` instead of
+  5,278). Small (0.25%) and in the lenient direction. A fix would key a misshapen row on its
+  whole line; lead's or owner's call.
+- Left for a lead on the desktop: every research follow-up above (all need the cache), and
+  queue 5's "other pinned folders" (cannot be checked without the cache).
 
 ## Lane queue (each from `main`)
 
@@ -543,6 +556,7 @@ without access to data hosts, so only lanes that need neither can run here. Bran
    "of 17 countries' phases ..." and an end of "< 1.3; ..."; a screen without a Sharpe, so N
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
+   DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
 6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
    wanted.
