@@ -214,7 +214,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 132 mechanisms counted, 29 tested by a strategy, none passed; 91 gates, five
+- **Borrowed ideas: 133 mechanisms counted, 29 tested by a strategy, none passed; 92 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -282,7 +282,10 @@ and run this repo; open pull requests are listed under "Still open".
   common partial R^2 on all eight from somewhere between 0.69% and 1.77% upward at 95% (0.69%
   if the gates were independent, 1.77% under any dependence within their shared outcome
   panels; the range is the finding); nothing about any single mechanism (up to 5-6 of the 8
-  could each still carry 1%) or about effects near 0.5%. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  could each still carry 1%) or about effects near 0.5%. tally-2 (#372, merged after this
+  summary's fold, to be folded by summary-25) supersedes that range as the headline: about
+  0.8-0.9% ruled out at 95% from one joint simulation, about 1.1-1.3% with nothing assumed about
+  W38, W39 and W57. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -337,18 +340,19 @@ and run this repo; open pull requests are listed under "Still open".
   `leverage-load` (#349, new), W85 `crowding-load` (#349, W22's mechanism) and W86
   `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), W88 `dealer-cushion`
   (#364, W9's mechanism), W89 `foreign-tide` (#367, W23's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
-  `duration-sink` (#365, new), each counting by
+  `duration-sink` (#365, new) and W93 `fear-quake` (#370, new; merged after summary-24's fold,
+  details in summary-25), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
-  unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate) and W92
-  (wide-56 returned it).
+  unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate), W92
+  (wide-56 returned it) and W94 (wide-57 returned it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 132 = 0.00076 (these counts checked against `gate-null.md` on main, after
-  W81-W91 and R64; section "Count after W89": its verdict table's 79 rows through W79 and R64,
-  plus W80-W91). New candidates must pass two filters first: not announced, not driven by price (#109).
+  test: p < 0.10 / 133 = 0.00075 (these counts checked against `gate-null.md` on main, after
+  W81-W91, W93 and R64; section "Count after W93": its verdict table's 79 rows through W79 and
+  R64, plus W80-W91 and W93). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
@@ -363,7 +367,10 @@ new. Counts, checked against `gate-null.md` on main (section "Count after W89"; 
 table there holds 79 gates through W79 and R64, the count sections add W80-W91): **132
 mechanisms, 29 tested by a strategy, none passed; 91 gates, five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 132 = 0.00076.** No other PR of the
-afternoon adds a gate or a mechanism. W42, W52, W67 and W92 are unused.
+afternoon adds a gate or a mechanism. After this fold #370 wide-57 merged (W93 `fear-quake`
+fails, t +1.21; a new mechanism by the lead's call): on main now **133 mechanisms, 29 tested,
+92 gates, five kill-only passes, bar 0.10 / 133 = 0.00075** ("Count after W93"); folded by
+summary-25. W42, W52, W67 and W92 are unused.
 
 - ownvol-gap-1 (#357, diagnostic): **the gap between research own-vol (1.19-1.20 Sharpe, worst
   loss 15.1%) and hedge-books-1's replay of the live `own_vol_70` (1.05, 27.7%) is a replay
@@ -1526,9 +1533,10 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07, after #368): this summary (summary-24); open PRs
-  #369 rulec-speed-1, #370 wide-57 (W93 `fear-quake`), #372 tally-2, not folded here; #373
-  shift-wave-4 merged after this fold, to be folded by summary-25. Queued follow-ups: `regime-null-3` (confirmatory run of #371's t-null), the
+- Open at the time of writing (2026-12-07, after #368): this summary (summary-24); open PR
+  #369 rulec-speed-1, not folded here.
+- Next summary: #370 wide-57 (W93), #372 tally-2 and #373 shift-wave-4 merged after this fold,
+  to be folded by summary-25 (only W93's count is applied here). Queued follow-ups: `regime-null-3` (confirmatory run of #371's t-null), the
   pre-window dry-run line (regime-null-1, adopted in principle), a comment or test in
   `own_vol.py` on `plan()`'s replay behaviour, the distribution check's same-month fix, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
@@ -1593,11 +1601,11 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
 - **variance-null-1 proposal (d)** (#351, not adopted): for variance gates with a persistent
   dose, a stricter t bar for shown cells, at about abs 2.4-2.5 instead of 2. The full rule
   already keeps its size through the ranks, so it matters for t read alone.
-- **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83, W84 and W91 counted
+- **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83, W84, W91 and W93 counted
   as new mechanisms; W85, W86 and W87 under W22's, W88 under W9's, W89 under W23's, W90 under
   `ts-carry`'s (and
   W81 under W36's, R64 under W64's). Counting W80 and W82 under W38's cycle mechanism, for
-  example, would give 130 mechanisms and a bar of 0.10 / 130 = 0.00077.
+  example, would give 131 mechanisms and a bar of 0.10 / 131 = 0.00076.
 
 ## Where to read more
 
