@@ -47,3 +47,5 @@ W80's real dose against the 1-month outcome (the D80h1 code check's family): A 1
 | D80h1/AR99/L | 96.5 | 75.8 | 82.0 | 96.6 | 67.7 | 94.8 |
 | D80h1/RW/N | 81.0 | 70.9 | 73.7 | 81.1 | 76.1 | 92.8 |
 | D80h1/RW/L | 99.5 | 70.6 | 81.8 | 99.4 | 61.9 | 97.8 |
+
+W80's own 40 IAAFT surrogates rebuilt (seed 4980): SD 0.94, 2.5% past abs 2, min -2.35, max +1.92, rank of the true t 39 of 41. The SD cell's 4,000 surrogates of the same dose: SD 1.19, 8.7% past abs 2; of its 100 blocks of 40, 4% have an SD at or below W80's (5 / 50 / 95% of the block SD: 0.95 / 1.20 / 1.38).

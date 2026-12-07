@@ -751,6 +751,26 @@ def posthoc() -> None:  # pragma: no cover - needs the run's files
         *pct,
         "",
     ]
+    # W80's own 40 IAAFT surrogates (wide49: seed [4980, 1]) through the batched fitter, beside
+    # the SD cell's 4,000 surrogates of the same dose
+    des, real_d = data["designs"]["D80"], data["real"]["SD"]
+    own = g2.iaaft_surrogates(np.random.default_rng([4980, 1]), real_d, N_SURR)
+    t = fit_family(des, np.column_stack([real_d, own]), (0,))[:, 0]
+    sd_t0 = _cell(out, "D80", "SD")["S"]["t0"]
+    blocks = sd_t0.reshape(-1, N_SURR).std(axis=1, ddof=1)
+    own_sd = float(t[1:].std(ddof=1))
+    lines += [
+        f"W80's own 40 IAAFT surrogates rebuilt (seed 4980): SD {own_sd:.2f}, "
+        f"{100 * float(np.mean(np.abs(t[1:]) >= 2)):.1f}% past abs 2, min {t[1:].min():+.2f}, max "
+        f"{t[1:].max():+.2f}, rank of the true t {int(1 + (t[1:] > t[0]).sum())} of 41. The SD "
+        f"cell's 4,000 surrogates of the same dose: SD {sd_t0.std(ddof=1):.2f}, "
+        f"{100 * float(np.mean(np.abs(sd_t0) >= 2)):.1f}% past abs 2; of its 100 blocks of 40, "
+        f"{100 * float(np.mean(blocks <= own_sd)):.0f}% have an SD at or below W80's "
+        f"(5 / 50 / 95% of the block SD: "
+        + " / ".join(f"{v:.2f}" for v in np.quantile(blocks, [0.05, 0.5, 0.95]))
+        + ").",
+        "",
+    ]
     (RESULTS / "shift-wave-1-posthoc.md").write_text("\n".join(lines))
     print("\n".join(lines))
 
