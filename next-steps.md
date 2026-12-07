@@ -1284,6 +1284,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
 
+- DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
+  #347's 26 markets, fitted monthly trends on rulec-speed-2's GJR (AR(1) drift, switching drift)
+  give expected pooled rule-C gap G +0.021 / +0.024 and stationary block bootstraps of the real
+  returns +0.022 (mean block 252) / +0.016 (Politis-White), against the real +0.048; none reaches
+  the 0.026 line; the trend sleeves earn more than the real one. Readings: `ar-drift` partly,
+  `ms-drift` reproduces (wider spread, not a moved centre), both bootstraps do not. UST10, UST30,
+  FX-GBP, FX-SEK and CPER (high) are outliers in all six models so far, USO (high) and IBGS
+  (low) in five of six (not in rulec-speed-2's `gjr-edge`; corrected at review). Nothing
+  re-scored; counts unchanged (4 note rows).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the rule-C vs
+    rule-X explanation line closes after this lane (history length, volatility dependence,
+    trends and a block bootstrap all fall short of the real +0.048); rule X stays the headline
+    rule; the reworded reading note stands. No trend-dgp-2; the early-k and outlier-divergence
+    follow-ups are not queued. Counts unchanged (main after #387: 135 mechanisms, 29 tested by a
+    strategy, 96 gates, five kill-only passes, bar 0.00074).
+  - DEEPER (trend-dgp-1, LOW priority; the only C-X item still queued): order beyond a year: per
+    market, real G against G with the two halves of the history swapped or time-reversed.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
