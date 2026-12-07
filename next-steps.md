@@ -575,11 +575,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   own-norm step makes the wave **partly** (it turns the offset family of a trending series into
   a wave, 1.5-2.4 times the level arm's slow-wave size, but level doses with a memory of a year
   or two wave as much and a white-noise dose already waves on a 12-month outcome). The
-  shifted rank alone **is mis-sized** on such doses: rank <= 2 of 41 in 9.8-17.4% of null draws
+  shifted rank alone **is mis-sized** on persistent doses: rank <= 2 of 41 in 9.8-17.4% of null draws
   (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum), 6.7-7.5% even for a white-noise
   dose on the 12-month outcome (4.4% on a 1-month outcome); the step lowers it against the
   level dose (by 2.0-8.8 points). A big wave goes with a better-sized rank, a tight family with
-  a worse one. With t >= 2: 2.0-4.6% on W80's design, 5.9-6.4% on W51's 406 rows; **"both" (with
+  a worse one (post hoc: the split by wave size is not on the card). With t >= 2: 2.0-4.6% on W80's design, 5.9-6.4% on W51's 406 rows; **"both" (with
   the IAAFT rank) 1.5-3.8% everywhere: no rule change, no verdict or count change, nothing
   adopted.** No other shift set (inside the window, beyond it, k 125..203) is sized. W80's own
   wave is ordinary in size (82nd-85th percentile), unusually clean (LF at the 97th).

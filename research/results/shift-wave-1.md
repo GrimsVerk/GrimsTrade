@@ -68,7 +68,7 @@ brackets; nominal 4.9% for rank <= 2 of 41 and 4.8% for rank 1 of 21.
 
 ## Wave statistics of the shifted family (5 / 50 / 95% over draws)
 
-| Cell / arm | WA | A | LF | R1 | family median | family max | mean corr among shifted t | corr(true t, t_k): min at k, max at k | rank <= 2: high-WA half / low-WA half |
+| Cell / arm | WA | A | LF | R1 | family median | family max | mean corr among shifted t | corr(true t, t_k): min at k, max at k | rank <= 2: high-WA half / low-WA half (post hoc, not on the card) |
 |---|---|---|---|---|---|---|---:|---|---|
 | D80/WN/N | 0.35 / 0.74 / 1.23 | 0.65 / 0.97 / 1.39 | 0.23 / 0.61 / 0.86 | 0.59 / 0.79 / 0.90 | -0.47 / +0.01 / +0.46 | +1.12 / +1.92 / +2.91 | +0.03 | -0.19 at 61, +0.19 at 81 | 4.2 (0.5) / 9.1 (0.6) |
 | D80/WN/L | 0.33 / 0.69 / 1.15 | 0.63 / 0.94 / 1.33 | 0.20 / 0.58 / 0.84 | 0.59 / 0.78 / 0.89 | -0.68 / +0.00 / +0.65 | +0.94 / +1.86 / +2.94 | +0.11 | -0.10 at 63, +0.18 at 81 | 4.2 (0.5) / 10.2 (0.7) |

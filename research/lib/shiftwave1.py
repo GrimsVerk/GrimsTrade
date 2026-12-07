@@ -602,7 +602,7 @@ def markdown(doc: Mapping[str, Any]) -> str:
         "## Wave statistics of the shifted family (5 / 50 / 95% over draws)",
         "",
         "| Cell / arm | WA | A | LF | R1 | family median | family max | mean corr among shifted t"
-        " | corr(true t, t_k): min at k, max at k | rank <= 2: high-WA half / low-WA half |",
+        " | corr(true t, t_k): min at k, max at k | rank <= 2: high-WA half / low-WA half (post hoc, not on the card) |",
         "|---|---|---|---|---|---|---|---:|---|---|",
     ]
 

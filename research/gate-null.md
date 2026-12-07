@@ -1281,3 +1281,27 @@ mechanism (the cycle is controlled inside the gate cell): **128 mechanisms, 29 t
 strategy, none passed; 79 gates (main's 78 plus W80), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 128 = 0.00078** (if the reviewer
 counts it under W38's or W44's mechanism instead: 127, bar 0.00079). Record `wide-49.md`.
+
+## The wave in k: what a slow dose looks like on a 12-month outcome; the shifted rank alone is mis-sized on persistent doses, "both" keeps its size (shift-wave-1, 2026-12-07)
+
+`shift-wave-1.md` (card `cards/shift-wave-1.md`, wide-49's DEEPER follow-up, PR #339; cloud,
+simulation, no download) replaced the dose by null doses on W80's real rows (D80: 1,011 rows,
+12-month outcome, NW 12), the same rows with a 1-month outcome (D80h1, a constructed contrast)
+and W51's 406 rows (D51), each raw series once with W80's 60-month own-norm step (N) and once as
+a level (L): white noise, AR(1) 0.90 / 0.96 / 0.99, a random walk, IAAFT surrogates of W80's ln V
+and of its real dose; 27 cell-arms x 4,000 draws, nested IAAFT rank on 1,000. **The own-norm
+step makes the wave only partly**: it turns the offset family of a near-unit-root series into a
+wave (slow-wave size WA 1.5-2.4 times the level arm's), but level doses with a memory of a year
+or two wave as much and a white-noise dose already waves on the 12-month outcome (WA 0.74
+against 0.30 on the 1-month one). W80's own wave is ordinary in size (WA at the 82nd-85th
+percentile), unusually clean (LF at the 97th). **The shifted rank alone (rank <= 2 of 41) is
+mis-sized on persistent doses**: 9.8-17.4% on D80 for own-normed doses (2.0-3.6 times nominal;
+10.6-11.4% for W80's spectrum), 13.3-17.8% on D51, and 6.7-7.5% even for a white-noise dose on the
+12-month outcome (4.4% on the 1-month outcome); the step lowers it against the level arm by
+2.0-8.8 points. With t >= 2: 2.0-4.6% on D80, 5.9-6.4% on D51. **"Both" (with the IAAFT rank)
+1.5-3.8% in every cell**; the IAAFT rank alone 4.1-5.5%. No other shift set (near half, far half,
+k 125..203) is sized. Post hoc (not carded): the rate is about twice as high in the draws with
+the smaller wave (a tight family is the bad case), and the 40 calendars act like about 9
+independent placebos for W80's spectrum. Descriptive: no verdict or count change, no rule change,
+nothing adopted; proposed only: a wave in k is the expected look of a slow dose on an
+overlapping outcome, and the shifted rank is never rank / 41 there.
