@@ -1,4 +1,4 @@
-# tally-2: simulated jointly, the eight failed panel gates rule out a common partial R^2 of 0.81% or more at 95% (0.61% at 90%); with the five marginals set to tally-1's (post hoc) 0.89-0.91%
+# tally-2: simulated jointly, the eight failed panel gates rule out a common partial R^2 of about 0.8-0.9% at 95% (card rule 0.81%; post hoc marginal-calibrated ~0.9%), about 1.1-1.3% with nothing assumed about W38/W39/W57
 
 DEEPER / meta lane `tally-2`, 2026-12-07 (UTC; descriptive; desktop cache). Branch `tally-2`
 (from `main` 94f8c35), PR #372. tally-1's (#362) DEEPER follow-up 1. Research only: no strategy,
@@ -14,7 +14,22 @@ adopted**. No download (0 bytes); new per-draw summaries 6.3 MB in the local cac
   [`results/tally-2-check-J2.md`](results/tally-2-check-J2.md) (J2).
 - Tables: [`results/tally-2.md`](results/tally-2.md), every number in `results/tally-2.json`.
   1,000 joint draws per variant, nothing cut; 10 processes of 3 BLAS threads, about 7 minutes,
-  under 0.25 GB each.
+  under 0.25 GB each (about 0.74 GB in all). That is more than the addendum's up to 6 processes
+  of 2 threads: the lane stopped its own first 6 runs by their PIDs and restarted them as 10.
+  Batches are seeded and checkpointed (finished batches kept), so the restart changes no draw.
+
+## Lead's calls (desktop lead, 2026-12-07)
+
+- **Headline, citing both:** the eight failed panel gates rule out a common partial R^2 of
+  **about 0.8-0.9% at 95% (card rule 0.81%; post hoc marginal-calibrated ~0.9%), about 1.1-1.3%
+  with nothing assumed about W38/W39/W57**. This supersedes tally-1's range 0.69-1.77% as the
+  headline. Both numbers carry a failed pre-stated check (J fails check 3; J and J2 fail
+  check 5); the calibrated one is post hoc (after the rates) and has no bootstrap.
+- **Error model:** the PS model (real outcome fixed, doses drawn) is accepted. The "real doses
+  fixed, outcomes simulated" variant is dropped, not a follow-up: it needs an outcome-noise
+  model this repo has not validated.
+- **Counts unchanged:** nothing re-scored; main stays at 132 mechanisms, 91 gates, bar 0.00076
+  (after #367).
 
 ## Question
 
@@ -97,7 +112,8 @@ no extension.
 1. **One number:** with the dependence among the five quarterly gates simulated, the run of
    eight fails rules out a common partial R^2 of **r >= 0.81% at 95% and r >= 0.61% at 90%**
    (the addendum's rule: J2 failed check 5, so J's main reading is the headline; J2 gives 0.83 /
-   0.61%, the same within MC error). This replaces tally-1's range 0.69-1.77%: it sits near the
+   0.61%, the same within MC error; the lead's headline cites it with the calibrated ~0.9%, see
+   Lead's calls). This replaces tally-1's range 0.69-1.77%: it sits near the
    independent end, because a cluster bound throws away four of five tests while the simulated
    dependence costs only a factor 1.5-3 in P(all fail) at r 0.5-1%.
 2. **How firm it is:** the remaining assumption is the independence of W38, W39 and W57 from the
@@ -130,7 +146,7 @@ Not guessed: check 3 failing for J, check 5 failing for both.
   rate), the calibrated reading is post hoc (after check 5, after the rates).
 - **PS error model:** the real outcome is fixed and the doses are drawn (panel-power-1's cell);
   the lead's "real doses fixed, outcomes simulated" variant needs a validated outcome-noise model
-  and was not run. Each gate has its own planted term (y + beta_i D_i), not one world with all
+  and was not run (dropped by the lead's call). Each gate has its own planted term (y + beta_i D_i), not one world with all
   five effects in one outcome.
 - **Outside the joint draw:** W38, W39 (JST annual panel) and W57 (annual July-June dose on the
   same markets) enter as independent in the main reading; S1 / S2 bound them.
