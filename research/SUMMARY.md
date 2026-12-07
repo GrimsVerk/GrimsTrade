@@ -310,7 +310,7 @@ and run this repo; open pull requests are listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-07 (cloud lead, #337-#341)
+## Verdicts of 2026-12-07 (cloud lead, #337-#340)
 
 A lead in a cloud container ran while the desktop was off: lanes re-fetched their inputs into a
 cloud cache on 2026-12-07 (not the desktop's pinned snapshots; each record reproduces one
@@ -329,8 +329,8 @@ mechanism). W42, W52 and W67 are unused.
   are misshapen, not one (a wide-36 screen, panel-tdrop-1 and panel-dk-size-1 notes; none with a
   Sharpe, so N and the bar are unaffected); they stay as logged, listed by id in the test. Found
   beside it, open: the daily count of visible research tries reads fourteen panel-tdrop-1 rows
-  as one key (13 low on `tries.md` alone, 0.25-0.5%, the lenient direction); whether to fix it
-  is the lead's or owner's call. No parser changed, no row edited.
+  as one key (13 low on `tries.md` alone, 0.25-0.5%, the lenient direction); the lead's call
+  (key a misshapen row on its whole line) is taken in eng-ci-3 (pending merge). No parser changed, no row edited.
 - wide-49 (#338): **W80 `output-variability` fails on the sign** (cardiology's loss of
   heart-rate variability, read as the macro-volatility premium: the as-known SD of twelve monthly
   changes of US industrial production, ALFRED vintages 1927 on, minus its own past 60-month
@@ -346,9 +346,10 @@ mechanism). W42, W52 and W67 are unused.
   persistent doses; "both" keeps its size.** Null doses on W80's real rows (and the same rows
   with a 1-month outcome, and W51's 406 rows), with and without the step, 27 cell-arms x 4,000
   draws: level doses with a memory of a year or two wave as much, and a white-noise dose already
-  waves on the 12-month outcome. Rank <= 2 of 41 passes 9.8-17.4% of null draws on W80's design
-  (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum) and 6.7-7.5% even for white noise;
-  "both" (with the IAAFT rank) 1.5-3.8% everywhere. No shift set tried is sized. W80's own wave
+  waves on the 12-month outcome. Rank <= 2 of 41 passes 9.8-17.4% of null draws for own-normed
+  persistent doses on W80's design (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum;
+  level arms up to 26.2%) and 6.7-7.5% even for white noise; "both" (with the IAAFT rank)
+  1.5-3.8% in every own-norm cell. No shift set tried is sized. W80's own wave
   is ordinary in size (82nd-85th percentile). No rule, verdict or count change; proposed only: a
   wave in k is the expected look of a slow dose on an overlapping outcome, and the shifted rank
   is never rank / 41 there.
@@ -1275,11 +1276,12 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07 09:30 UTC): this summary (summary-21) and #341
-  wide-50 (W81 `capacity-drop`, failing on the sign; to be folded here once merged); #337-#340
-  are merged. The desktop lead runs the lanes since the cloud lead's handoff (2026-12-07 08:30
+- Open at the time of writing (2026-12-07 09:30 UTC): this summary (summary-21), #341
+  wide-50 (W81 `capacity-drop`, failing on the sign; to be folded here once merged) and #342
+  shift-wave-2 (shift-wave-1's study on panel own-norm doses, card first); in flight: eng-ci-3
+  (the CI timeout and the daily-count re-key), wide-51 and fall-split-1; #337-#340 are merged. The desktop lead runs the lanes since the cloud lead's handoff (2026-12-07 08:30
   UTC, `next-steps.md`). CI's `check` job on main hit its 15-minute limit once on 2026-12-07
-  (the re-run passed): lane eng-ci-3 raises it to 30 minutes (open); until then a timed-out
+  (the re-run passed): eng-ci-3 raises it to 30 minutes (in flight); until then a timed-out
   job is re-run once.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is

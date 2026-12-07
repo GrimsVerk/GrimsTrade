@@ -1288,18 +1288,19 @@ counts it under W38's or W44's mechanism instead: 127, bar 0.00079). Record `wid
 simulation, no download) replaced the dose by null doses on W80's real rows (D80: 1,011 rows,
 12-month outcome, NW 12), the same rows with a 1-month outcome (D80h1, a constructed contrast)
 and W51's 406 rows (D51), each raw series once with W80's 60-month own-norm step (N) and once as
-a level (L): white noise, AR(1) 0.90 / 0.96 / 0.99, a random walk, IAAFT surrogates of W80's ln V
-and of its real dose; 27 cell-arms x 4,000 draws, nested IAAFT rank on 1,000. **The own-norm
+a level (L): white noise, AR(1) 0.90 / 0.96 / 0.99, a random walk, IAAFT surrogates of W80's ln
+V; plus one direct cell of IAAFT surrogates of W80's real dose (SD, no N / L pair); 27 cell-arms
+x 4,000 draws, nested IAAFT rank on 1,000. **The own-norm
 step makes the wave only partly**: it turns the offset family of a near-unit-root series into a
 wave (slow-wave size WA 1.5-2.4 times the level arm's), but level doses with a memory of a year
 or two wave as much and a white-noise dose already waves on the 12-month outcome (WA 0.74
 against 0.30 on the 1-month one). W80's own wave is ordinary in size (WA at the 82nd-85th
 percentile), unusually clean (LF at the 97th). **The shifted rank alone (rank <= 2 of 41) is
-mis-sized on persistent doses**: 9.8-17.4% on D80 for own-normed doses (2.0-3.6 times nominal;
-10.6-11.4% for W80's spectrum), 13.3-17.8% on D51, and 6.7-7.5% even for a white-noise dose on the
+mis-sized on persistent doses**: 9.8-17.4% on D80 for own-normed persistent doses (2.0-3.6 times
+nominal; 10.6-11.4% for W80's spectrum; level arms up to 26.2%), 13.3-17.8% on D51 (own-norm), and 6.7-7.5% even for a white-noise dose on the
 12-month outcome (4.4% on the 1-month outcome); the step lowers it against the level arm by
 2.0-8.8 points. With t >= 2: 2.0-4.6% on D80, 5.9-6.4% on D51. **"Both" (with the IAAFT rank)
-1.5-3.8% in every cell**; the IAAFT rank alone 4.1-5.5%. No other shift set (near half, far half,
+1.5-3.8% in every own-norm cell**; the IAAFT rank alone 4.1-5.5%. No other shift set (near half, far half,
 k 125..203) is sized. Post hoc (not carded): the rate is about twice as high in the draws with
 the smaller wave (a tight family is the bad case), and the 40 calendars act like about 9
 independent placebos for W80's spectrum. Descriptive: no verdict or count change, no rule change,
