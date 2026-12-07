@@ -921,9 +921,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     on TLT's missing 2026-12-01 distribution (SUMMARY, Decisions).
   - CODE (low priority): match a distribution that slips across a month end to the month it
     belongs to; today it counts for the calendar month of its ex-date only.
-  - CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
-    extra) counts as that month's distribution, so once it is stored a still-absent
-    session-1 row shows as "present, late" (exit 0); fix: match only distributions near the
+  - DONE by eng-divcheck-2 (PR #377, entry below). CODE (eng-divcheck-1, review): a second
+    distribution in the same month (TLT's mid-December extra) counts as that month's
+    distribution, so once it is stored a still-absent session-1 row shows as "present, late" (exit 0); fix: match only distributions near the
     learned window (lead 2026-12-07). Needed before the check is relied on.
 
 - [folded: summary-24] DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
@@ -1124,6 +1124,33 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     0.00075.
   - WIDER (wide-58, low priority): W96 as known, from ALFRED vintages of A576RC1 and PCE (the
     vintage caveat only; not a redo of the gate's choices).
+
+- DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
+  eng-divcheck-1's review fix in `scripts/check-distributions.py`. A month's regular distribution
+  must now lie in its calendar month and within `TOLERANCE` = 7 calendar days of the learned
+  session window (sessions already absorb weekends and holidays; the slack covers a missing bar
+  or a row a few sessions off; TLT's December extras are 17-18 days after its session-1 window).
+  Learning also picks each month's distribution nearest the median session, so an extra-only
+  month no longer widens the window (before: TLT would turn "irregular timing, not checked").
+  On `origin/paper-trail` as of 2026-12-04's bars: unchanged, TLT 2026-12 MISSING (exit 1); SPY,
+  QQQ December pending; GLD pays none. With the 2025-12-01 row removed in a scratch copy, TLT
+  2025-12 is flagged (the 2025-12-19 extra listed as not counted); the old code stopped checking
+  TLT. Tests: extra-only month flagged, regular plus extra normal, weekend-shifted 15th not
+  flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands).
+  - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
+    the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
+    central 90% of sessions) would keep it tight.
+  - divcheck-2 merged; wiring into the runner remains an OWNER decision (with the TLT
+    2026-12-01 missing distribution).
+  - CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
+    timing or cadence) still exits 0, with only a "Not checked" line. Seen in a review with
+    synthetic data: a monthly fund that moves its pay date for more than a quarter of the
+    months, or one with extras in a third of its months (the cadence step: median gap 18
+    days), stops being checked, so a later real gap goes unflagged. Before wiring, give an
+    unchecked ticker that pays distributions its own exit code or problem line. Also, an extra
+    within 5 sessions of the window in a month whose regular row is absent is learned as
+    regular: it widens the window and the month shows "present, late/early" (exit 0), as before
+    #377.
 
 ## Lane queue (each from `main`)
 

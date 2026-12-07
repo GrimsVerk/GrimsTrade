@@ -12,14 +12,22 @@ How it learns, per ETF (crypto pays nothing and is skipped):
   (beyond monthly) at least 3/4 of the paying months share one phase (e.g. Mar/Jun/Sep/Dec);
 - expected months: the months of that phase, minus any the record shows skipped in every one of
   at least two fully stored years (TLT pays no January distribution);
-- the window: the session of the month (1 = first stored bar of the month) on which the first
-  distribution of a fully stored month fell, lowest to highest, from at least 3 such months.
+- the window: the session of the month (1 = first stored bar of the month) of each fully stored
+  paying month's regular distribution, lowest to highest, from at least 3 such months. A month's
+  regular one is its distribution nearest the median session of the months' first distributions;
+  a month whose nearest one is still more than 5 sessions off that median (it holds only an
+  extra, its regular row being absent) is left out of the window, and if more than a quarter of
+  the months are left out the ticker counts as irregular.
 Too few distributions, no clear cadence or a window wider than 5 sessions: the report says so and
 checks nothing for that ticker. It never guesses one.
 
 A month counts as checked once the record holds a bar in an earlier month (so its first session
-is known). It is MISSING when no stored ex-date falls in that calendar month and the record holds
-at least `grace` sessions after the window's last session. The ticker's newest stored bar is "now".
+is known). Only a distribution near the window counts as the month's regular one: in the same
+calendar month and at most `TOLERANCE` (7) calendar days before the window's first session or
+after its last. An extra outside that range (TLT's mid-December distribution, 17-18 days after
+its session-1 window) does not hide an absent regular row (eng-divcheck-2). The month is MISSING
+when no stored ex-date lies in that range and the record holds at least `grace` sessions after
+the window's last session. The ticker's newest stored bar is "now".
 Known limit: a distribution that slips into the next calendar month counts for that month only.
 
 Run (the default ref is the local `origin/paper-trail`; fetch it first, this script does not):
@@ -49,6 +57,14 @@ GRACE = 3  # sessions after the window's last session before a missing row is fl
 MIN_DIVIDENDS = 4  # fewer stored distributions: no cadence learned
 MIN_WINDOWS = 3  # fully stored paying months needed to learn the window
 MAX_SPREAD = 5  # sessions between the earliest and latest learned ex-date: wider is irregular
+# Calendar days a stored ex-date may lie before the window's first session or after its last and
+# still count as the month's regular distribution. The window is counted in stored sessions, so
+# weekends and exchange holidays already shift with it; the slack covers what sessions do not: a
+# missing stored bar, a regular row a few sessions off its usual slot (4 days late is noted as
+# "late", not lost) and a holiday next to a weekend. One week, because a row a full week or more
+# off its slot is not the regular one, and the extras the record holds lie well outside it
+# (TLT's December extras, 2024-12-18 and 2025-12-19, are 17-18 days after its session-1 window).
+TOLERANCE = 7
 PERIODS = {1: "monthly", 3: "quarterly", 6: "semiannual", 12: "annual"}
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -131,14 +147,24 @@ def learn(sessions: Sequence[date], divs: Sequence[Dividend]) -> Cadence | str:
     if not expected:
         return "no month with a distribution in every stored year: not checked"
 
-    first_in_month: dict[Month, date] = {}
+    # Each fully stored paying month's sessions with a distribution; its regular one is the one
+    # nearest the median of the months' first distributions, so a second (extra) distribution in
+    # the month does not move the window, and a month holding only an extra is left out.
+    in_month: dict[Month, list[int]] = {}
     for d in dates:
-        first_in_month.setdefault(_month(d), d)
-    seen = {
-        m: _session_of_month(months[m], d)
-        for m, d in first_in_month.items()
-        if m in complete and m[1] in expected
-    }
+        m = _month(d)
+        if m in complete and m[1] in expected:
+            in_month.setdefault(m, []).append(_session_of_month(months[m], d))
+    if len(in_month) < MIN_WINDOWS:
+        return f"only {len(in_month)} fully stored paying month(s): window not learned, not checked"
+    mid_session = median(v[0] for v in in_month.values())
+    nearest = {m: min(v, key=lambda i: abs(i - mid_session)) for m, v in in_month.items()}
+    seen = {m: i for m, i in nearest.items() if abs(i - mid_session) <= MAX_SPREAD}
+    if len(seen) < 0.75 * len(nearest):
+        return (
+            f"irregular timing ({len(nearest) - len(seen)} of {len(nearest)} months have no "
+            f"distribution near session {mid_session:g}): not checked"
+        )
     idx = list(seen.values())
     if len(idx) < MIN_WINDOWS:
         return f"only {len(idx)} fully stored paying month(s): window not learned, not checked"
@@ -154,6 +180,27 @@ def _weekdays_after(d: date, n: int) -> date:
         if d.weekday() < 5:
             n -= 1
     return d
+
+
+def _session_date(month_sessions: Sequence[date], k: int) -> date:
+    """The date of session `k` (1-based) of a month, counted on in weekdays past its newest
+    stored bar when the month is not stored that far yet."""
+    if k <= len(month_sessions):
+        return month_sessions[k - 1]
+    return _weekdays_after(month_sessions[-1], k - len(month_sessions))
+
+
+def regular(
+    month_sessions: Sequence[date], divs: Sequence[Dividend], lo: int, hi: int
+) -> list[Dividend]:
+    """The month's stored distributions that can be its regular one: in its calendar month and
+    at most `TOLERANCE` calendar days off the window (sessions `lo` to `hi`), nearest first."""
+    start = _session_date(month_sessions, lo) - timedelta(days=TOLERANCE)
+    end = _session_date(month_sessions, hi) + timedelta(days=TOLERANCE)
+    m = _month(month_sessions[0])
+    near = [d for d in divs if _month(d.ex_date) == m and start <= d.ex_date <= end]
+    mid = (lo + hi) / 2
+    return sorted(near, key=lambda d: abs(_session_of_month(month_sessions, d.ex_date) - mid))
 
 
 def check(
@@ -180,7 +227,9 @@ def check(
         if m[1] not in cad.expected:
             continue
         ms = months[m]
-        found = [d for d in divs if _month(d.ex_date) == m]
+        in_month = [d for d in divs if _month(d.ex_date) == m]
+        found = regular(ms, in_month, cad.lo, cad.hi)
+        extra = [d for d in in_month if d not in found]
         window = ms[cad.lo - 1 : cad.hi]
         when = f"session {cad.lo}" if cad.lo == cad.hi else f"sessions {cad.lo}-{cad.hi}"
         span = ""
@@ -202,12 +251,16 @@ def check(
             findings.append(Finding(m, "present", note))
         elif deadline <= last:
             exp = f"expected on {when}" + (f" ({span})" if span else "")
+            outside = ""
+            if extra:
+                listed = ", ".join(str(d.ex_date) for d in extra)
+                outside = f" within {TOLERANCE} days (outside it, not counted: {listed})"
             findings.append(
                 Finding(
                     m,
                     "missing",
                     f"{exp}; grace of {grace} sessions ended {sessions[deadline]}, newest bar "
-                    f"{sessions[-1]}; no stored row",
+                    f"{sessions[-1]}; no stored row{outside}",
                 )
             )
         else:
