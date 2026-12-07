@@ -18,11 +18,11 @@ Yahoo host**, by the lead's rule of 2026-12-07; Cboe VIX history cached 2026-11-
   real run at 10:37:36).
 - One dry run, one real run; no code changed between them.
 
-**Count carried in** (`gate-null.md`, "Count after W82 and W83", `main`; #349's count note of
-10:40 with the lead's calls; #341): main 130 mechanisms, 81 gates; with #349 (W84 new, W85 under
-W22's) and #341 (W81 under W36's): **131 mechanisms, 29 tested by a strategy, none passed; 84
-gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
-0.10 / 131 = 0.00076.**
+**Count carried in** (`gate-null.md` on `main` after #341 wide-50, #349 wide-52 and #350
+reversal-3rd-1, all merged during this lane: W81 under W36's, W84 new, W85 under W22's, R64 under
+W64's): **131 mechanisms, 29 tested by a strategy, none passed; 85 gates, five kill-only passes
+(W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 131 = 0.00076.** (The card,
+written while #341 and #349 were open, carried 84 gates; R64 was not in it.)
 
 ## Step 1. Twelve mechanisms, scored before any number
 
@@ -202,10 +202,10 @@ the claim); the return cell near zero (**right**, -0.74); pass 4% (no pass).
 
 W86 and W87 counted as **new mechanisms** by the card's call (lead decides: either may be
 counted under W22's mechanism, as the lead counted W85: speculators' or leveraged funds' net
-position in one COT market). **After this lane, with #341 and #349 as the lead called them: 133
-mechanisms, 29 tested by a strategy, none passed; 86 gates, five kill-only passes (W32, W36, W45,
-W53, W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Both under
-W22's: 131, bar 0.00076. On `main` alone after this lane: 132 mechanisms, 83 gates.
+position in one COT market). **After this lane: 133 mechanisms, 29 tested by a
+strategy, none passed; 87 gates (main's 85 plus W86 and W87), five kill-only passes (W32, W36,
+W45, W53, W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Both
+under W22's: 131, bar 0.00076.
 
 ## Follow-ups
 
@@ -225,5 +225,5 @@ W22's: 131, bar 0.00076. On `main` alone after this lane: 132 mechanisms, 83 gat
 - Parked with the reason: N8 (same load as N1, E4's class), N9 (seen), N5 (wide-15's argument);
   filtered: N6, N10, N12 (F1), N7, N11 (F2).
 
-Rows logged in `tries.md`: 2 `screen` (W86 and W87 with their cells), 2 `note` (the pick, the
-count).
+Rows logged in `tries.md`: 2 `screen` (W86 and W87 with their cells), 3 `note` (the pick, the
+count, a corrected count after #341, #349 and #350 merged during the lane).

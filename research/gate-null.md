@@ -1368,7 +1368,31 @@ closed. **130 mechanisms (unchanged), 29 tested by a strategy, none passed; 82 g
 plus R64; more once wide-50's W81, #341, and wide-52's W84 and W85, #349, merge; both open), five kill-only passes (W32, W36, W45, W53, W73),
 each killed by its replication; family bar p < 0.10 / 130 = 0.00077** (unchanged). Record
 `reversal-3rd-1.md`.
-## Count after W86 and W87 (wide-53, 2026-12-07; on `main` after W82 and W83, with #341 and #349 open; desktop run; two new mechanisms by the card's call)
+## Count after W81 (wide-50, 2026-12-07; on `main` after W82 and W83, #344; cloud run; counted under W36's mechanism)
+
+W81 `capacity-drop` (traffic flow's capacity drop, read as a kink in the output-gap premium:
+H(m) = max(G(m), 0) beside G(m), G = capacity utilisation in manufacturing minus its own past
+120-month mean, as known at the end of m+1 from the Philadelphia Fed real-time vintage labelled
+m+1; predicted b_H < 0) on French Mkt-RF over m+2 .. m+13, controls c12, c1, rv and the gap
+itself, NW 12, 543 rows 1979-07 .. 2024-09 **fails on the sign**: b_H +1.69% per point (+2.31%
+per SD), t +1.00; -t rank 28 of 41 earlier-dose calendars (k 25..103) and 27 of 41 phase
+surrogates (both gating, acf1 0.958; IAAFT 30 of 41 and pair-shifted 17 of 41 shown). Shifted
+family SD 0.51, median +0.80, all 40 at or above -0.01 (tight and off-centre: a shifted hinge
+beside the current gap); pair-shifted (hinge and gap both moved) SD 1.35, median +1.43; phase SD
+1.45, 20% past abs 2; IAAFT SD 1.37. The linear gap alone t -0.55; 2009-2024 -1.53; long sample
+1966-2024 +1.77; today's revised series +0.06; wide-49's 90th-percentile hinge +0.21 (42 active
+rows, 7 spells); a 20% fall within the year is rarer, not more frequent, above the norm (t
+-1.74). H > 0 in 61% of the rows, six spells. #272 regime line: no flag. wide-49's other carried
+candidate, M8 `forecaster-switching`, was filtered on the card (F1 and F2), not gated. W80's
+result file was rebuilt byte for byte from the cache first. Counted under W36's mechanism (the
+card's call: a kink is a shape of the output-gap premium; wide-22's Q1 `kingman-bottleneck` was
+the same nonlinearity, filtered as W36's channel): **130 mechanisms (unchanged; 129 if W82 is
+counted under W38's), 29 tested by a strategy, none passed; 82 gates (main's 81 after W82 and W83,
+#344, plus W81), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 130 = 0.00077** (pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1
+(R64), open). First written on the cloud's main as 128 mechanisms / 80 gates; counts updated by the
+desktop lead after merging main on 2026-12-07. Record `wide-50.md`.
+## Count after W86 and W87 (wide-53, 2026-12-07; on `main` after W81, W84 and W85 and R64, #341, #349, #350; desktop run; two new mechanisms by the card's call)
 
 W86 `vol-seller-load` (hydraulics' water hammer / crowded volatility selling: SPY log return over
 T+7 .. T+35 on leveraged funds' (long - short) / open interest in VIX futures, CFTC TFF; controls
@@ -1383,7 +1407,7 @@ null sizing unverified) **fails on the sign**: b -0.18, t -0.77; rank 23 of 41 s
 41 IAAFT (both gating, acf1 0.995; phase 27 shown); IAAFT SD 1.93 against shifted 0.59 (rho_k
 0.56-0.89). Inputs from the desktop cache (no download; cached Yahoo files only). Both counted
 new by the card's call (lead decides; reviewer option for each: W22's mechanism, as W85).
-**After #341 and #349 as the lead called them: 133 mechanisms, 29 tested by a strategy, none
-passed; 86 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its
-replication; family bar p < 0.10 / 133 = 0.00075** (both under W22's: 131, bar 0.00076; on
-`main` alone: 132 mechanisms, 83 gates). Record `wide-53.md`.
+**133 mechanisms, 29 tested by a strategy, none passed; 87 gates (main's 85 after W81, W84,
+W85 and R64, plus W86 and W87), five kill-only passes (W32, W36, W45, W53, W73), each killed by
+its replication; family bar p < 0.10 / 133 = 0.00075** (both under W22's: 131, bar 0.00076).
+Record `wide-53.md`.
