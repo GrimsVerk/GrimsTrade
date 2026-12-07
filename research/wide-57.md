@@ -18,7 +18,9 @@ well under 1 GB.
 - Output [`results/fear-quake.md`](results/fear-quake.md) (dry run:
   [`results/wide-57-dry.md`](results/wide-57-dry.md), pushed 1385a0c at 15:02:00 UTC, before the
   real run at 15:02:05).
-- One dry run, one real run; no code changed between them.
+- One dry run, one real run; no code changed between them. After review the Cboe path was
+  routed through `snaps.CBOE_PIN` (main's pin test; the same folder): a rerun wrote identical
+  output files.
 
 **Count carried in** (`main` at 94f8c35, after #364): **131 mechanisms, 29 tested by a
 strategy, none passed; 88 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
