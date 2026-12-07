@@ -400,6 +400,89 @@ and run this repo; open pull requests are listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
+## Verdicts of 2026-12-07 (desktop lead, evening, #377-#382)
+
+The desktop lead merged five PRs after summary-25 (#375): one wide lane with two gates (W95,
+W96, both failed), three methods or meta lanes (descriptive, nothing re-scored; one reading note
+reworded) and one engineering fix. Counting calls by the lead, reversible by the owner: W95
+under W23's mechanism, W96 new. **Counts, by counting `gate-null.md` on main (summary-26): the
+verdict table has 79 rows (78 gates through W79, plus R64); the count sections after it add 15
+gates (W80, W81, W82, W83, W84, W85, W86, W87, W88, W89, W90, W91, W93, W95, W96); five rows
+read "pass (kill-only)" (W32, W36, W45, W53, W73), each killed by its replication, and no gate
+after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, W91, W93, W96),
+29 tested by a strategy, none passed; 94 gates, five kill-only passes; bar 0.10 / 134 =
+0.00075.** W42, W52, W67, W92 and W94 are unused. Records written before #381 merged quote
+133 / 92 (left as written; rulec-speed-2's record calls that stale).
+
+- wide-58 (#381): **W95 `vault-flow` and W96 `wage-cover` both fail.** W95: the world official
+  sector's gold holdings in ounces (IMF International Liquidity, 12-month change, three months'
+  delay) to gold's next-month return, 608 monthly rows 1975-2025, predicted b > 0: b -0.173,
+  **t -1.05 (wrong sign)**, rank 36 of 41 shifted and 29 of 41 phase surrogates (gating); every
+  shown cell negative, though the mid-sample regime flag favoured b > 0. W96: wage and salary
+  disbursements over PCE, minus its trailing ten-year mean, to the US market's next-month excess
+  return, 577 rows 1977-2025, predicted b > 0: **t -0.00**, rank 20 of 41 shifted and 24 of 41
+  IAAFT (gating); no shown cell reaches abs t 1.6, the halves have opposite signs. Both doses
+  use today's revised vintages (no IMF vintage history exists; an ALFRED rerun of W96 is a low
+  follow-up); no replication fixed for either. **Lead's calls: W95 under W23's mechanism**
+  (official reserve managers' flow pressure on a reserve asset, as W89; +1 gate), **W96 new**
+  (labour-share / operating-leverage premium; +1 mechanism, +1 gate). Downloads 5.6 MB (IMF
+  SDMX, keyless; FRED); no Yahoo request. Record `research/wide-58.md`.
+- step-dose-1 (#379, methods): **step doses do not break the surrogate families.** On W93's
+  1,652 real SPY rows (the statistic reproduces W93 exactly), null step doses (Hill of iid t4
+  and of GARCH-t daily values, a single order statistic, a trailing maximum) and W93's own dose
+  rotated (real steps, random timing): the full single-series rule false-passes 3.2-3.8%
+  (synthetic) and 4.6% (rotated; the rotations are correlated, block SE about 1.2-1.7 points,
+  post hoc at review) against a 5.9% line: not material, nothing proposed. Phase and IAAFT rank
+  alone 4.4-5.8%, steps moving them by at most 1 point against a smooth dose of the same acf.
+  The shifted family alone is liberal (rank alone 17-23%; with t >= 2 under the lines on the
+  synthetic doses but 8.0% on the rotated real dose, block SE about 1.3-2.2). Power at r2 1%:
+  full rule 51% (synthetic), 34% (real dose), so a W93-like fail rules out large effects, not
+  1%. **Lead's call: no protocol change**; the 8.0% shifted-only rate on the real step dose
+  (about one block SE above the line) supports keeping the surrogate family gating for doses
+  with acf1 >= 0.8, as now. Answers wide-57's open question. Record `research/step-dose-1.md`.
+- tally-3 (#380, meta, post hoc, descriptive): tally-1 / tally-2 extended to W41, W41n, W50
+  (equity) and to the six bond panels W63, W66, W70, W76, R76, W78 as their own set (one joint
+  draw); all nine adapters reproduce their gates. **Lead's calls: bond, about 1.7% (1.5-1.8%)**
+  ruled out at 95% (joint 1.66%, band 1.51-1.77%, zero-fill 1.59%; r90 1.34%; the joint run of
+  six fails is slightly less likely than independence, several gate pairs co-move negatively).
+  **Equity cites both: carded 0.18%, driven by W41's sparse event dose alone** (2.3% of rows, no
+  persistence; W41 alone gives 0.24%, a 3.5-point six-month effect per event month at r 0.25%),
+  **so not read as a common-r bound; working figure about 0.6-0.7% without W41** (post hoc:
+  0.62%, calibrated 0.66%), **1.1% with dependence bounded**. Sparse event doses (W41-like) stay
+  out of common-r tallies until the event-dose yardstick follow-up is done (tally-4, #383,
+  open); equity and bond are not pooled. Nothing about any single mechanism; no verdict or count
+  change. Record `research/tally-3.md`.
+- rulec-speed-2 (#382, methods, post hoc): **(A)** GJR-GARCH-t with a leverage effect, and the
+  same with a drift tied to volatility level and shocks, fitted per market to #347's 26 markets
+  and simulated on their own dates, **do not reproduce the real rule-C minus rule-X gaps**
+  (expected pooled +0.014 / +0.015 against the real +0.048, 99th / 96th percentile; currencies
+  +0.004 / +0.011 against +0.041; 9 of 26 real gaps above their own model 95th percentile; real
+  gaps also more dispersed). The record points to trend, absent from both models (a pattern, not
+  tested). **(B)** Under the null an oracle constant k splits the 10-19-year pair gap into
+  **+0.007 rule C flattery and +0.021 rule X handicap on average**; the card's per-cell reading
+  is "mixed" (handicap material in 6 of 12 short cells, 8 needed; rule C's part in none).
+  **Lead's calls** (summary brief and record): the average split is the robust finding, the
+  6-of-12 count is fragile, and the card reading is partial support for the handicap; the four
+  rule-X variants (3-year warm-up, 3 more years, 3-year rolling, yearly re-solve) change nothing
+  material. The rule-C reading note is reworded (descriptive guidance, not a rule): "for
+  fast-vs-slow pairs on fewer than 20 years, the rule-C vs rule-X gap is expected to favour the
+  fast book by about 0.015-0.03 per market even without edge, mostly from rule X's
+  short-history handicap and partly from rule C's in-sample k; a rule-C pass within that
+  distance of the line is no evidence, and a rule-X fail within it is only weak evidence against
+  the fast book". Rule X stays the headline rule; nothing re-scored. Record
+  `research/rulec-speed-2.md`.
+- eng-divcheck-2 (#377, engineering, offline): **the distribution check's same-month fix.** A
+  month's regular distribution in `scripts/check-distributions.py` must now lie in its calendar
+  month and within 7 calendar days of the learned session window, and learning uses each month's
+  distribution nearest the median session, so a mid-month extra (TLT's December one) no longer
+  hides a missing regular row or widens the window. On `paper-trail` (bars to 2026-12-04)
+  unchanged: TLT 2026-12 MISSING (exit 1). **Not wired into the runner: an owner decision**
+  ("Open decisions for the owner", item (e)). Review follow-up before wiring: a ticker that turns
+  "not checked" still exits 0 (eng-divcheck-3, #384, open, proposes its own exit code).
+- `BAR.md` regenerated by this update (register, estimate, register) on main after #382:
+  5,611 tries (23 new since summary-25's 5,588, open branches included), N 1,189, N_eff 539,
+  z 4.72 (unchanged; rows through 2026-12-07 20:35 UTC).
+
 ## Verdicts of 2026-12-07 (desktop lead, late afternoon, #369-#373)
 
 The desktop lead merged four PRs that summary-24 (#374) did not fold: one gate (W93, failed),
