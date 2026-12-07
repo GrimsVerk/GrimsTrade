@@ -963,6 +963,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
   - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
     design.
+- DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
+  unused fields, no positioning-report dose, all on a held asset's return; W89 `foreign-tide`
+  (Treasury TIC: foreigners' net purchases of US stocks over gross, known three months late ->
+  next month's US Mkt-RF, 1985-12 .. 2023-03) **fails on the sign**: t -1.11, rank 38 of 41
+  shifted, 36 of 41 IAAFT. Lead's call: W89 under W23's mechanism (foreign capital flow price
+  pressure), one gate, no mechanism: 132 mechanisms, 29 tested by a strategy, 91 gates (after
+  wide-55's W90 / W91), five kill-only passes, bar 0.00076. W92 returned unused to the lead.
+  - WIDER (wide-56): M4 `vault-flow` (central banks' gold purchases -> gold, score 4) if a
+    keyless history of official gold reserves exists; card first.
+  - OWNER (wide-56, parked by the lead): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
+    contact e-mail in the User-Agent under SEC's access policy; only with an approved bot address.
 
 ## Lane queue (each from `main`)
 
