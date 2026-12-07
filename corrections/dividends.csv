@@ -1,0 +1,2 @@
+symbol,ex_date,amount,pay_date,source,accessed,reason
+TLT,2026-12-01,0.325283,2026-12-04,https://www.ishares.com/us/products/239454/ishares-20%20-year-treasury-bond-etf,2026-12-07,"issuer's distributions table (source = the page's own URL): ex-date and record date 2026-12-01, payable 2026-12-04, total 0.325283 per share (all income); the runner's source never listed it (yahoo-alt-1, eng-divcheck-1); read from yahoo-alt-1's copy of the page fetched 2026-12-07 14:12 UTC, no new request (eng-divwire-1)"
