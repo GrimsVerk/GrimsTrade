@@ -746,8 +746,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `vol-seller-load` (leveraged funds' net short in VIX futures to SPY's next four weeks: t -0.78,
   ranks 6/41 shifted, 29/41 IAAFT) and W87 `basis-load` (wide-52's M3, leveraged funds' Treasury
   net short to TLT variance: t -0.77, ranks 23/41, 27/41; variance null sizing unverified).
-  Counts by the card's call (lead decides; W22's is the reviewer option for both): 133 / 29 / 87
-  gates (main's 85 plus W86, W87), bar 0.10 / 133 = 0.00075. Record `research/wide-53.md`.
+  Lead's call after review (reversible by the owner): W86 and W87 under W22's mechanism (a net
+  position in one COT market, as W85). Counts: 131 / 29 / 87 gates (main's 85 plus W86, W87), bar
+  0.10 / 131 = 0.00076. Record `research/wide-53.md`.
   - WIDER (wide-53): N4 `dealer-cushion` (TFF dealers' net in E-mini S&P to SPY return, score 4,
     cached, unseen); N3 `position-concentration` still parked.
   - DEEPER (wide-53, method, for variance-null-1 / shift-wave): W87's IAAFT family three times

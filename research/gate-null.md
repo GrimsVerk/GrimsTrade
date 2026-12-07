@@ -1392,7 +1392,7 @@ counted under W38's), 29 tested by a strategy, none passed; 82 gates (main's 81 
 family bar p < 0.10 / 130 = 0.00077** (pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1
 (R64), open). First written on the cloud's main as 128 mechanisms / 80 gates; counts updated by the
 desktop lead after merging main on 2026-12-07. Record `wide-50.md`.
-## Count after W86 and W87 (wide-53, 2026-12-07; on `main` after W81, W84 and W85 and R64, #341, #349, #350; desktop run; two new mechanisms by the card's call)
+## Count after W86 and W87 (wide-53, 2026-12-07; on `main` after W81, W84 and W85 and R64, #341, #349, #350; desktop run; W86 and W87 under W22's mechanism, lead's call)
 
 W86 `vol-seller-load` (hydraulics' water hammer / crowded volatility selling: SPY log return over
 T+7 .. T+35 on leveraged funds' (long - short) / open interest in VIX futures, CFTC TFF; controls
@@ -1405,9 +1405,9 @@ T+35 on leveraged funds' net short / open interest summed over the Treasury note
 futures; same controls; NW 4; 886 rows 2008-06 .. 2025-09; predicted b > 0; variance outcome,
 null sizing unverified) **fails on the sign**: b -0.18, t -0.77; rank 23 of 41 shifted and 27 of
 41 IAAFT (both gating, acf1 0.995; phase 27 shown); IAAFT SD 1.93 against shifted 0.59 (rho_k
-0.56-0.89). Inputs from the desktop cache (no download; cached Yahoo files only). Both counted
-new by the card's call (lead decides; reviewer option for each: W22's mechanism, as W85).
-**133 mechanisms, 29 tested by a strategy, none passed; 87 gates (main's 85 after W81, W84,
-W85 and R64, plus W86 and W87), five kill-only passes (W32, W36, W45, W53, W73), each killed by
-its replication; family bar p < 0.10 / 133 = 0.00075** (both under W22's: 131, bar 0.00076).
+0.56-0.89). Inputs from the desktop cache (no download; cached Yahoo files only). Lead's
+call after review (reversible by the owner): both under W22's mechanism (a net position in one
+COT market, as W85). **131 mechanisms, 29 tested by a strategy, none passed; 87 gates (main's 85
+after W81, W84, W85 and R64, plus W86 and W87), five kill-only passes (W32, W36, W45, W53, W73),
+each killed by its replication; family bar p < 0.10 / 131 = 0.00076**.
 Record `wide-53.md`.

@@ -71,7 +71,7 @@ rv52, c4, c52; NW 4. Earlier-dose calendars k 27..105 weeks (odd); 40 surrogates
 and 2018-2019 shutdown windows drop rows from those placebo fits, as in W85). Leveraged funds net
 short in 92% of rows. V: SD 0.115 on the gate rows, lag-1 acf 0.966 (surrogates gate), end gap
 2.25, so **IAAFT** gates (phase shown). corr(V, c52) -0.12 (more short after rallies), corr(V,
-rv4) +0.25 (more short after calm months). rho_k 0.13-0.21 at 27-53 weeks, near 0 beyond.
+rv4) +0.25 (more short after calm months). rho_k 0.11-0.21 at 27-53 weeks, near 0 beyond.
 Smoothing screen: class "raw". Regime line (mid-sample cut 2017-01-01): no flag; at the #272 cut
 2009-01-01 n/a (13 rows before it).
 
@@ -125,8 +125,8 @@ Nulls: shifted SD 0.52, **every one of the 40 shifted t negative** (median -1.28
 leveraged funds' net short in Treasury futures is mostly the cash-futures basis trade financed in
 repo; a margin or haircut rise forces the cash bonds out at once (March 2020). Claim: a larger
 net short as a share of open interest forecasts higher TLT variance over the next four weeks
-beyond past variance (b > 0). **A variance outcome: its null sizing is unverified** (lane
-variance-null-1).
+beyond past variance (b > 0). **A variance outcome: its null sizing is unverified on this
+design** (variance-null-1 (#351) sized W83's monthly design (full rule 2.1-3.5%, NW t oversized) but not W87's weekly design with dose acf 0.995).
 
 **Rule (frozen).** TFF report dates 2008-06-17 .. 2025-09-23. Dose B(T) = -(leveraged funds long
 - short) / OI summed over the 2-, 5-, 10-year, bond, ultra-bond (from 2010-03) and ultra-10-year
@@ -175,15 +175,15 @@ phase SD 1.74 (20%).
   variance outcome. The IAAFT family is wide (SD 1.93; 35% of placebo t past abs 2), the shifted
   family narrow (SD 0.59), because shifted doses up to two years back still correlate 0.56-0.89
   with the true one. The true t sits mid-pack in both, so the verdict does not depend on which
-  width is right; the sizing itself is the open question of lane variance-null-1.
+  width is right; the sizing is unverified on this design: variance-null-1 (#351) sized W83's monthly design (full rule 2.1-3.5%, NW t oversized) but not W87's weekly design with dose acf 0.995.
 
 **Guesses against results.** W86: t between -1.5 and +2.0 (**right**, -0.78); leveraged funds
 net short in most rows (**right**, 92%); the dose's correlations, written for the signed V as
 "positive with c52, negative with rv4", were **wrong in sign** (-0.12 and +0.25), while the
 stories in the card's words (more short after rallies and after calm) are what the signed
 numbers show; the variance cell negative (**wrong**: +1.87); pass 5% (no pass). W87: t between
--1.0 and +2.0 (**right**, -0.77); the cell without 2020 weaker than the gate (**right**: -1.35, further from
-the claim); the return cell near zero (**right**, -0.74); pass 4% (no pass).
+-1.0 and +2.0 (**right**, -0.77); the cell without 2020 weaker than the gate (**moot**: the gate is on the wrong side; without
+2020 the slope is more negative, -1.35); the return cell near zero (**right**, -0.74); pass 4% (no pass).
 
 ## Caveats
 
@@ -200,12 +200,11 @@ the claim); the return cell near zero (**right**, -0.74); pass 4% (no pass).
 
 ## Count
 
-W86 and W87 counted as **new mechanisms** by the card's call (lead decides: either may be
-counted under W22's mechanism, as the lead counted W85: speculators' or leveraged funds' net
-position in one COT market). **After this lane: 133 mechanisms, 29 tested by a
-strategy, none passed; 87 gates (main's 85 plus W86 and W87), five kill-only passes (W32, W36,
-W45, W53, W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Both
-under W22's: 131, bar 0.00076.
+W86 and W87 counted under W22's mechanism (lead's call after review, reversible by the owner;
+the card proposed both as new): speculators' or leveraged funds' net position in one COT market,
+as W85. **After this lane: 131 mechanisms, 29 tested by a strategy, none passed; 87 gates (main's
+85 plus W86 and W87), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; family bar p < 0.10 / 131 = 0.00076.**
 
 ## Follow-ups
 
@@ -225,5 +224,6 @@ under W22's: 131, bar 0.00076.
 - Parked with the reason: N8 (same load as N1, E4's class), N9 (seen), N5 (wide-15's argument);
   filtered: N6, N10, N12 (F1), N7, N11 (F2).
 
-Rows logged in `tries.md`: 2 `screen` (W86 and W87 with their cells), 3 `note` (the pick, the
-count, a corrected count after #341, #349 and #350 merged during the lane).
+Rows logged in `tries.md`: 2 `screen` (W86 and W87 with their cells), 4 `note` (the pick, the
+count, a corrected count after #341, #349 and #350 merged during the lane, the count after the
+lead's calls).
