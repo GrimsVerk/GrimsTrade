@@ -961,6 +961,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   re-scored.
   - DEEPER (shift-wave-3, low priority): the same size check on a 3-month overlapping outcome
     with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
+    CLOSED 2026-12-07: holds (shift-wave-4, #373).
   - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
     design.
 - DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
@@ -992,6 +993,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (regime-null-2): TN on the panel DK designs (W39 / W55 / W56), resampling within
     market and regime.
   - DEEPER (regime-null-2, low): a mechanical regime cut instead of a fixed 2009-01-01.
+
+- DONE shift-wave-4 (DEEPER methods lane, PR #373; `research/shift-wave-4.md`; shift-wave-3's
+  follow-up): the 0.8 line on W72's (333 rows) and W75's (249 rows) real 3-month overlapping
+  designs (AR(1) null doses phi 0-0.8 + 0.9, own-norm and level; 20 cell-arms x 4,000).
+  "t >= 2 and shifted" passes 1.9-4.7% below the line on the favoured sign (0 of 16 over 5% at
+  2 SE), "both" 1.7-3.4%; W75's AR 0.7 cells 4.0-4.1%: W75 was gated on a sized rule (and its
+  wrong-sign fail could not be turned by size anyway). Optional: skewed / spiky doses on D200
+  hold too (3.3-4.8% against 4.88%). "Both" below the line would cost 2-5 points of power. No
+  rule change; nothing re-scored.
+  - DEEPER (shift-wave-4, low priority): skewed / spiky doses on a 3-month design (W75's rows);
+    D200's LN80 / J70 cells sit at 4.5-4.8% against 4.88%.
+  - DEEPER (shift-wave-4, low priority): the phase family as the nested rank on W72's design.
 
 - DONE rulec-speed-1 (#369, DEEPER methods, synthetic; fastcap-twin-1 follow-up, do not redo):
   rule C (in-sample constant k) against rule X on synthetic iid / GARCH / GARCH-with-slow-level
