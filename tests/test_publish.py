@@ -1,6 +1,7 @@
 """data-exit-1: private record files with public digests (`grimstrade.publish`), offline."""
 
 import hashlib
+import hmac
 import subprocess
 from pathlib import Path
 
@@ -15,8 +16,8 @@ DAY7 = b"2026-12-07,3.0,3.0,3.0,3.0,0.0\n"
 
 
 def git(repo: Path, *args: str) -> None:
-    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c",
-                    "commit.gpgsign=false", *args], cwd=repo, check=True, capture_output=True)  # fmt: skip
+    cmd = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+    subprocess.run([*cmd, *args], cwd=repo, check=True, capture_output=True)
 
 
 @pytest.fixture
@@ -41,7 +42,9 @@ def run(root: Path, *lines: bytes) -> None:
         f.write(b"".join(lines))
 
 
-def test_a_day_moves_vendor_rows_to_the_store_and_leaves_digests(trail: Path, tmp_path: Path) -> None:
+def test_a_day_moves_vendor_rows_to_the_store_and_leaves_digests(
+    trail: Path, tmp_path: Path
+) -> None:
     store = tmp_path / "private"
     assert publish.overlay(trail, store, [BARS]) == {}  # first day: nothing stored yet
     run(trail, DAY4)
@@ -50,7 +53,9 @@ def test_a_day_moves_vendor_rows_to_the_store_and_leaves_digests(trail: Path, tm
     assert (trail / BARS).read_bytes() == HEAD
     assert publish.guard(trail, [BARS]) == []
     digest = (trail / publish.digest_path(BARS)).read_text()
-    assert digest == hashlib.sha256(DAY4.rstrip(b"\n")).hexdigest() + "\n"
+    key = bytes.fromhex((store / publish.KEY).read_text())
+    assert digest == hmac.new(key, DAY4.rstrip(b"\n"), hashlib.sha256).hexdigest() + "\n"
+    assert digest != hashlib.sha256(DAY4.rstrip(b"\n")).hexdigest() + "\n"  # keyed
     assert b"2026-12-04" not in digest.encode()
     assert (store / BARS).read_bytes() == HEAD + DAY4
     commit(trail)
@@ -76,6 +81,16 @@ def test_a_lost_store_stops_the_record(trail: Path, tmp_path: Path) -> None:
     (store / BARS).unlink()
     with pytest.raises(publish.StoreRefused, match="no copy"):
         publish.overlay(trail, store, [BARS])
+
+
+def test_a_lost_key_stops_the_record(trail: Path, tmp_path: Path) -> None:
+    store = tmp_path / "private"
+    stored_one_day(trail, store)
+    (store / publish.KEY).unlink()
+    with pytest.raises(publish.StoreRefused, match="no digest key"):
+        publish.overlay(trail, store, [BARS])
+    with pytest.raises(publish.StoreRefused, match="no digest key"):
+        publish.split(trail, store, [BARS])
 
 
 def test_a_changed_or_short_store_stops_the_record_before_writing(

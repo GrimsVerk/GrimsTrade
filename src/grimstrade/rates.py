@@ -153,19 +153,21 @@ def lacking(since: date, now: datetime, have: set[date]) -> list[date]:
 
 
 def fetch(
-    since: date, now: datetime, get: sources.Get
+    since: date, now: datetime, get: sources.Get, use_yahoo: bool = True
 ) -> tuple[list[tuple[str, Rate]], list[str], bool]:
     """The rates from `since` on, each with its source; what failed; whether any source answered.
     Yahoo `^IRX` first; the Treasury only for settled weekdays Yahoo lacks (Yahoo down or late,
-    or a holiday). Yahoo's rate wins for a day both have."""
+    or a holiday). Yahoo's rate wins for a day both have. `use_yahoo=False` (the market-data
+    secret is set, data-exit-1): the Treasury only."""
     found: dict[date, tuple[str, Rate]] = {}
     failed = []
     answered = False
-    try:
-        found = {r.date: (YAHOO, r) for r in yahoo(since, now, get)}
-        answered = True
-    except Exception as e:  # noqa: BLE001 - the Treasury is there for exactly this
-        failed.append(f"yahoo ^IRX: {e}")
+    if use_yahoo:
+        try:
+            found = {r.date: (YAHOO, r) for r in yahoo(since, now, get)}
+            answered = True
+        except Exception as e:  # noqa: BLE001 - the Treasury is there for exactly this
+            failed.append(f"yahoo ^IRX: {e}")
     if lacking(since, now, set(found)):
         try:
             for r in treasury(since, now, get):
