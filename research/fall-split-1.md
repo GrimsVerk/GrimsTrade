@@ -22,8 +22,9 @@ higher prior skew) do not pay differently in the phase. COM8 and CCY4 do not exi
 smaller or larger falls than REST21, and re-weighting to REST21's fall mix leaves their gaps
 where they are. Their skews differ from REST21 in opposite directions (COM8 right-skewed, CCY4
 left-skewed), as the card expected, and controlling for skew moves neither gap. The flip shows
-in every bin of either mark.** By the card's rules the overall label is "neither" for three of
-the four cells. The fourth, CCY4 by fall size, gets "flip located at high F" from the location
+in every bin except COM8's middle skew bin (carried by one series, see below) and is weak in
+CCY4's bottom fall bin (-0.13, t -0.60).** By the card's rules the overall label is
+"neither" for three of the four cells. The fourth, CCY4 by fall size, gets "flip located at high F" from the location
 rule, but the middle bin is the worst one and the label does not hold within frequency, so it
 is weak.
 
@@ -31,7 +32,7 @@ is weak.
 |---|---|---|
 | (f1) F-A: deep vs shallow fall, 33 series | no dependence shown (g_hi - g_lo +0.081, t +0.80) | (same pooled test) |
 | (f1) F-B composition | no (within frequency: no) | no (within frequency: no) |
-| (f1) F-C location | not located (misses the half rule by 0.003) | flip located at high F (within frequency: not located) |
+| (f1) F-C location | not located (misses the half rule by 0.002) | flip located at high F (within frequency: not located) |
 | (f1) overall | **neither** | **fall-size effect** by the rule; fragile (see below) |
 | (f2) K-A: high vs low prior skew, 33 series | no dependence shown (+0.021, t +0.20) | (same pooled test) |
 | (f2) K-B composition | no (within frequency: no) | no (within frequency: no) |
@@ -64,14 +65,17 @@ re-entries: 0.754 and 1.248 sd.
 | top, within frequency | -0.770 (t -2.23) | -0.480 (t -1.55) | (monthly REST +0.366; daily FX4 +0.311) |
 
   REST21's own phase gap grows with the fall (bottom +0.08, top +0.42), while COM8's stays
-  flat (-0.34, -0.39, -0.40). The difference is smaller after shallow falls, where REST21 earns
-  little in the phase anyway. For COM8 the bottom contrast (-0.416) is just under half of the
-  top one (-0.827 / 2 = -0.414), so the card's "located" rule misses by 0.003. That is a
+  flat (-0.34, -0.39, -0.40). After shallow falls the contrast is small in both groups (COM8
+  -0.42, t -1.39; CCY4 -0.13, t -0.60), largely because REST21 itself earns little there
+  (+0.08); the flip is clear after medium and deep falls. For COM8 the bottom contrast
+  (-0.4156) is just under half of the top one (-0.827 / 2 = -0.4137), so the card's "located"
+  rule misses by 0.002. That is a
   knife edge, not a finding. For CCY4 the location rule passes, but the middle bin is the most
   negative (-1.05), so the flip is not concentrated in deep falls. Against the four daily FX
   series (the within-frequency contrast), CCY4's bottom bin is *above* them (+0.27) and the
   top bin is not separated (t -1.55). Daily FX4 itself has a negative bottom-bin gap (-0.32).
-  So the "located" label for CCY4 depends on mixing monthly bonds into the reference. Read:
+  So the "located" label for CCY4 depends on mixing the 14 monthly series (13 bonds and
+  FX-EUR) into the reference. Read:
   in no group does the phase gap after shallow falls go clearly to REST21's level, and the
   flip after medium and deep falls is there in both groups.
 
@@ -89,8 +93,10 @@ exit month (>= 60 months needed). Cut points -0.287 and +0.128.
   +0.396). Adding Kbar to the cross-series fit: d_COM8 -0.647 -> -0.552, d_CCY4 -0.614 ->
   -0.719, beta -0.18 (t -0.87). Bins: COM8 is below REST21 in the low-skew bin (-0.99,
   t -2.44) and in the high-skew bin (-0.79, t -3.25), but above it in the middle bin (+0.25,
-  t +0.28; the middle bin's mean rests on a few series with 2-7 re-entries there, e.g. crude, steel, gold). CCY4 has 66% of its re-entries in the
-  low-skew bin (-0.67, t -2.89) and only one series in the top bin. Not located for either.
+  t +0.28). The middle bin's mean is carried by PPI-steel (+6.32 on 2 re-entries); without it
+  the other seven COM8 series average -0.23, below REST21's +0.338. CCY4 has 66% of its
+  re-entries in the low-skew bin (-0.67, t -2.89) and only one series in the top bin. Not
+  located for either.
 - Note on the bin weights: the overlap is poor (CCY4 w_top 0.01; COM8 45% in the top bin), so
   the standardised gaps lean on few series per bin. The cross-series regression does not need
   overlap and says the same.
@@ -119,15 +125,16 @@ right-skewed series), not a lead for a rule.
 
 ## Reading
 
-- **What this rules out.** #276 suggested the phase might pay only after deep falls, in assets
-  that rebound. It does not: within a series the fall size does not matter (t +0.80), the
-  commodity groups do not fall differently before the exit, and REST21's own gap is positive
-  after medium and deep falls alike. The flip is not about how far the asset had fallen when
-  the rule stepped out, and not about the asset's skew. Together with commod-flip-1 (not vol,
-  not V-shaped rebounds, not jumps, not carry), the episode-level marks tried so far all fail
-  to explain it.
+- **What this does not show.** #276 suggested the phase might pay only after deep falls, in
+  assets that rebound. The within-series test shows no dependence (t +0.80; REST21 alone
+  similar), though REST21's bin means rise with the fall (+0.08 / +0.41 / +0.42); and the
+  commodity groups do not fall differently before the exit. The flip is not explained by how
+  far the asset had fallen when the rule stepped out, nor by the asset's skew. Together with
+  commod-flip-1 (not vol, not V-shaped rebounds, not jumps, not carry), the episode-level
+  marks tried so far all fail to explain it.
 - **What is left.** The flip is an asset-class difference in the mean return in the first
-  half year after the 12-month return turns positive, present across fall sizes, skews,
+  half year after the 12-month return turns positive, present across fall sizes and skews
+  (except COM8's middle skew bin, carried by PPI-steel, and weak in CCY4's bottom fall bin),
   run-ups and jumps. commod-flip-1's untested candidate (mean reversion in commodity prices
   at 1-2 year horizons, follow-up (f3)) is still open, and it needs data not used here.
 - **Nothing here argues for a rule** or for changing `own_vol_70`.
@@ -146,6 +153,10 @@ right-skewed series), not a lead for a rule.
   standardisation and regression conditions with the within-frequency (i) contrast, as the
   card says ("the same conditions with these contrasts").
 - The post hoc check ran right after the run (about 09:37 UTC).
+- Review of #345 (text fixes): the reproduction guard's bare `assert` became a `RuntimeError`
+  and the run was repeated; the results files came out byte for byte the same. The (f1)
+  `tries.md` row's knife-edge margin was corrected from 0.003 to 0.002 before the row reached
+  main (the lead allowed this one edit).
 
 ## Counts
 
@@ -157,7 +168,7 @@ hoc (lean effect against Kbar / Fbar). No strategy, no try that counts toward th
 
 - Series as units; Welch SEs ignore shared calendars, and COM8 / CCY4 re-entries cluster in
   time (#297: 60-63% within 45 days of another member's). With 4 and 8 series, t >= 2 is a low
-  bar, and per-bin values rest on 5-15 re-entries a series.
+  bar, and per-bin values rest on typically 5-15 re-entries a series for F; K bins often fewer.
 - PPI commodity series are partly smoothed (smooth-screen-1), which shrinks measured falls and
   can bias skew; gold (not smoothed) behaves like the group.
 - Daily months need >= 15 steps; monthly and daily skews are both on monthly returns, so the

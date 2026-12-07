@@ -182,7 +182,8 @@ def run() -> dict[str, Any]:
     for e in eps:
         mk = marks(e)
         row = per_series(e, mk)
-        assert abs(row["g_raw"] - a276[e.name]["g_raw"]) < 1e-9, e.name  # reproduction guard
+        if abs(row["g_raw"] - a276[e.name]["g_raw"]) >= 1e-9:  # reproduction guard
+            raise RuntimeError(f"{e.name}: g_raw does not reproduce #276")
         row["group"] = cf.group_of(e.name, e.group)
         row["monthly"] = e.monthly
         row["d66"], row["Q_RND"] = pl[e.name]["d66"], pl[e.name]["Q_RND"]
