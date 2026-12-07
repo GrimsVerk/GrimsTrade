@@ -434,6 +434,107 @@ and run this repo; open pull requests are listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
+## Verdicts of 2026-12-07 (desktop lead, night, #378, #384-#387, #390)
+
+The desktop lead merged six PRs after summary-26 (#389): two wide lanes with two gates each
+(W97, W98, W101, W102, all failed), three methods or meta lanes (descriptive or confirmatory,
+nothing re-scored; one explanation line closed, one proposal not adopted) and one engineering
+change. Counting calls by the lead, reversible by the owner: W97 new, W98 under W36's
+mechanism, W101 under W48's, W102 new. **Counts, by counting `gate-null.md` on main
+(summary-27): the verdict table has 79 rows (78 gates through W79, plus R64); the count
+sections after it add 19 gates (W80-W91, W93, W95, W96, W97, W98, W101, W102); five rows read
+"pass (kill-only)" (W32, W36, W45, W53, W73), each killed by its replication, and no gate after
+the table passed. 136 mechanisms (134 after summary-26, plus W97 and W102), 29 tested by a
+strategy, none passed; 98 gates, five kill-only passes; bar 0.10 / 136 = 0.00074.** W42, W52,
+W67, W92 and W94 are unused; W99-W100 (wide-60, #391) and W103-W104 (wide-62, #394) are held by
+open PRs. Records written before #387 or #390 merged quote 134 / 94 / 0.00075 or 135 / 96
+(left as written; regime-null-3's and tally-joint-1's undated "counts unchanged" lines get a
+dated count update by summary-27).
+
+- wide-59 (#387): housing as consumption and as construction; nine candidates screened on data
+  and look-ahead before any number, two gated, **both fail.** W97 `shelter-share` (the housing
+  share of PCE, Piazzesi, Schneider and Tuzel 2007 composition risk; annual FRED, today's
+  vintage; US market's excess return, 944 monthly rows 1947-2025, predicted b < 0): **t -1.42
+  with the predicted sign, but rank 41 of 41 shifted** (all 40 earlier calendars more negative:
+  a slow level whose old values "forecast" better than its current one) and 4 of 41 phase
+  (gating); detrended, quarterly and 2002-2025 cells have the other sign. W98 `starts-gap`
+  (housing starts as known, Philadelphia Fed RTDSM vintages, against their own ten years; 529
+  rows 1981-2025, predicted b < 0): **t -0.17**, ranks 36 of 41 shifted and 15 of 41 IAAFT
+  (gating). No replication fixed for either. **Lead's calls: W97 new** (housing-composition
+  risk; +1 mechanism, +1 gate), **W98 under W36's mechanism** (the output-gap channel; +1 gate);
+  the durables-share follow-up (Yogo 2006) is dropped. Downloads 1.8 MB (FRED, Philadelphia
+  Fed); no Yahoo request. Record `research/wide-59.md`.
+- wide-61 (#390): the real economy's physical side; nine candidates screened, two gated, **both
+  fail.** W101 `invest-rate` (real business fixed investment over real output as known, RTDSM
+  quarterly vintages, against its own ten years; Cochrane 1991 q-theory, 616 rows 1974-2025,
+  predicted b < 0): **t -0.54**, ranks 31 of 41 shifted and 17 of 41 phase (gating); halves
+  +1.88 / -2.84 (post hoc: the sign flips). W102 `public-capital` (government investment over
+  the prior year's government stock, FRED revised; Belo and Yu 2013, 832 rows 1956-2025,
+  predicted b > 0): **t -0.05**, ranks 4 of 41 shifted (a narrow, all-negative null) and 18 of
+  41 IAAFT (gating); 2011-2025 -1.60. No replication fixed. **Lead's calls: W101 under W48's
+  mechanism** (q-theory investment; +1 gate), **W102 new** (public capital as a shared input;
+  +1 mechanism, +1 gate). W102's dose may be re-sourced from primary BEA tables (FRED exit
+  lane); the verdict is not expected to change. No further WIDER follow-up in this pool: the
+  physical side is close to spent for single-series US gates. Downloads 0.5 MB. Record
+  `research/wide-61.md`.
+- regime-null-3 (#378, confirmatory methods): regime-null-2's t-null (TN; the dose fixed, the
+  outcome and its controls block-permuted within regimes) under one pre-stated cut list (2009-01
+  for every gate), fresh seed 7301, 3,000 nulls a cell, W88's design added and the gate's own
+  surrogate legs sized. **Verdict under the card: not proposed.** TN alone sits at the line on
+  the dip cells (D46f 7.7%, D46 7.4%, SE 0.5; D86f, regime-null-2's borderline cell, is now
+  under it at 7.0 / 7.1%). In the full rule TN-both holds size (at most 4.4%) but gains nothing
+  on the weekly designs and loses 6.4 points of power on D46; the kill-only K (status quo plus
+  TN) loses 6.9 there. **Lead's calls: TN is not adopted in any form, K is not adopted; the gate
+  stays as it is.** Post hoc, and taken seriously: the status-quo full rule (SQ-both) is
+  **oversized on D46's 2009 step (10.2%) and dip (9.4%)** against the 7.5% line (D88's step
+  7.0%, D86's 6.3%); queued and running as regime-null-4 (#388, open): K and a gating #272
+  regime flag for doses with a 2009 step, on the panel DK designs and the real rows of the slow
+  monthly gates. No download, no count change. Record `research/regime-null-3.md`.
+- trend-dgp-1 (#386, methods, post hoc): on #347's 26 markets, fitted monthly trends on
+  rulec-speed-2's GJR (`ar-drift`, AR(1) drift; `ms-drift`, a two-state switching drift;
+  half-lives 5-16 months) and stationary block bootstraps of the real returns (mean block 252
+  days; Politis-White) give **expected pooled rule-C gaps of +0.021, +0.024, +0.022 and +0.016
+  against the real +0.048**; none reaches the card's 0.026 line. Card readings: `ar-drift`
+  partly, `ms-drift` reproduces (a wider spread, not a moved centre), both bootstraps do not;
+  the trend arms' sleeves earn more than the real one, so the trends are not too weak. UST10,
+  UST30, FX-GBP, FX-SEK and CPER are outliers in all six models so far. **Lead's calls: the
+  rule-C vs rule-X explanation line closes** (history length, volatility dependence, trends and
+  a block bootstrap all fall short); rule X stays the headline rule; the reworded reading note
+  stands; no trend-dgp-2, and only a low-priority "order beyond a year" check (halves swapped or
+  time-reversed per market) stays queued. Counts unchanged. Record `research/trend-dgp-1.md`.
+- tally-joint-1 (#385, meta, post hoc, descriptive): tally-2's follow-ups 1 and 2. Every gate
+  drawn as a shared-phase surrogate on its own span, phases re-fitted from one joint union draw
+  (J3), for the five quarterly gates and W38 / W39 / W41n. **No variant passes both checks**: J3
+  keeps the marginals (W56 / W59 back to their own runs; W53 off by 3.2 SE) but loses part of
+  the dependence (W55-W56 +0.31 against +0.67); smoothing the phases keeps the dependence and
+  wrecks the marginals. J3, no calibration: **r95 0.84% (MC 0.81-0.88%), r90 0.65%** for
+  tally-2's eight; W38 / W39 drawn jointly change nothing (dose correlation -0.000, t +0.05).
+  **Lead's calls: the common-r headline for tally-2's eight continuous-dose gates is "about
+  0.84-0.91% at 95%"** (J3 uncalibrated 0.84%, tally-2 calibrated 0.91%), confirming "about
+  0.8-0.9%"; **S1 (1.00%, W57 bounded against the five) replaces S2 (1.10-1.13%) as the
+  "nothing assumed" reading**, W57 being the only independence assumption left; **the IR
+  yardstick (tally-4) stays the headline for mixed event / continuous sets.** Follow-ups: a
+  surrogate family local in time that keeps dependence and marginals together; a second union
+  stream for W53 / W54's 3-SE gap. Counts unchanged. Record `research/tally-joint-1.md`.
+- eng-divcheck-3 (#384, engineering, offline; runner untouched): **#377's review items in the
+  distribution check.** A new exit 3 "needs a look" (nothing missing, but a ticker that stores
+  distributions is not checked, or a month was counted on a row more than one session off the
+  learned window), exit codes 0/1/2/3 documented; the window is learned only from fully stored
+  months with one distribution, as the narrowest run of sessions holding 4/5 of them; the
+  cadence uses one ex-date per paying month; a moved pay date is learned from the month it
+  moves, with earlier months checked against their own window (review fix; a 400-record seeded
+  fuzz against #377's script: no record #377 flags exits 0). On `paper-trail` (bars to
+  2026-12-04): TLT 2026-12 MISSING (exit 1), as before; SPY window 14-15, QQQ 15-16. **Still not
+  wired into the runner**; under the owner's rule of 2026-12-07 wiring is the agents' call
+  (#400, open, queues it as a warning plus the TLT repair). Known limits before wiring: exit 3
+  fires for a young ETF with fewer than 4 stored distributions; about 4% of no-move records print
+  a false "pay date moved" summary (harmless to the exit code); "nth weekday" payers (SPY, QQQ)
+  may show exit 3 notes from about 2027-28 until they are modelled as offsets from an anchor
+  weekday (queued). No try logged.
+- `BAR.md` regenerated by this update (register, estimate, register) on main after #385:
+  5,642 tries (31 new since summary-26's 5,611, open branches included), N 1,189, N_eff 539,
+  z 4.72 (unchanged; rows through 2026-12-07 21:11 UTC).
+
 ## Verdicts of 2026-12-07 (desktop lead, evening, #377-#383)
 
 The desktop lead merged six PRs after summary-25 (#375): one wide lane with two gates (W95,
