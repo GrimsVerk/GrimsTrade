@@ -585,7 +585,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   wave is ordinary in size (82nd-85th percentile), unusually clean (LF at the 97th).
   Proposed only: record convention (a wave is expected, the shifted rank is never rank / 41 on
   an overlapping outcome); do not move the shifts.
-  - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+  - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first. CLOSED 2026-12-07: holds (shift-wave-3, #361).
   - DEEPER (shift-wave-1): a dependence-corrected shifted p-value (effective number of placebos from the family's own smoothness), sized on this lane's stored design first; low priority while "both" holds.
   - WIDER (shift-wave-1; needs the desktop cache): the same paired study on a panel DK design with an own-normed dose (W39, W55, W56).
 - DONE wide-50 (WIDER; 2026-12-07 about 07:50-08:35 UTC; cloud; record `research/wide-50.md`,
@@ -939,6 +939,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (tally-1): add W41, W41n, W50, W63 (panel-snull-2 loaders, need a `g5.Panel` adapter)
     and the bond panels W66 / W70 / W76 / R76 / W78 to the tally.
   - DEEPER (tally-1, own card): a pooled reading of the gates' t's rather than pass / fail.
+
+- DONE shift-wave-3 (DEEPER methods lane, PR #361; `research/shift-wave-3.md`; Lane queue
+  19(d)): the 0.8 line for "both" on short 12-month overlapping designs (W51's 406 rows, its
+  last 300 / 200, 300 rows 1950-1974; AR(1) null doses phi 0-0.8, own-norm and level; 40
+  cell-arms x 4,000). "t >= 2 and shifted" passes 1.9-5.2% below the line (0 of 32 cell-arms
+  over 4.88% at 2 SE), "both" 1.5-3.9%; the short designs are not worse. The line holds; "both"
+  below it would cost 1.2-3.6 points of power (R^2 1%) for no size. No rule change; nothing
+  re-scored.
+  - DEEPER (shift-wave-3, low priority): the same size check on a 3-month overlapping outcome
+    with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
+  - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
+    design.
 
 ## Lane queue (each from `main`)
 
@@ -1435,6 +1447,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    exists (W48's mechanism). M6 and M8 are taken by wide-50 (#341).
    (d) DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0
    to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+   CLOSED 2026-12-07: holds (shift-wave-3, #361).
    (e) DEEPER (shift-wave-1, low priority while "both" holds): a dependence-corrected shifted
    p-value (effective number of placebos from the family's smoothness), sized on its stored draws.
    (f) IN FLIGHT (#342 shift-wave-2): WIDER (shift-wave-1; desktop cache): the same paired study on a panel DK design with an
