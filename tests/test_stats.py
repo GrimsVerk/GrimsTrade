@@ -1,5 +1,6 @@
 """Deflated Sharpe and the count of strategies tried (the record's plus the research lane's)."""
 
+import json
 import math
 import subprocess
 from datetime import UTC, date, datetime, timedelta
@@ -265,6 +266,28 @@ def test_the_committed_register_counts_its_tries(tmp_path: Path) -> None:
     _branch_with_tries(tmp_path, "register-1", register + "\n", ledger.RESEARCH_REGISTER)
     assert ledger.research_tries(tmp_path) == 3  # a, b, c: the same (idea, variant) once
     assert ledger.research_sharpes(tmp_path) == [0.4]  # train variants only, as for tables
+
+
+def test_misshapen_tries_rows_are_keyed_on_their_whole_line(tmp_path: Path) -> None:
+    """eng-ci-3 (2026-12-07): fourteen panel-tdrop-1 rows had a literal `|` in their Variant
+    cell (`|t_true|`) and were equal up to it, so the count read them as ONE (idea, variant).
+    A row whose cell count is not its table's is keyed on its whole line; well-formed rows keep
+    their keys (the held-out repeat of kelly half is still no new try)."""
+    bad = "| 11-12T02:00 | drops | halving: s*t <= |t_true|/2, W{} | variant | train | 2020 | 2023 "
+    bad += "|  | 1 | 1 | 1 |\n"
+    tries = TRIES_REAL + bad.format(53) + bad.format(56) + bad.format(56)
+    _research(tmp_path, tries=tries, ideas="")
+    # kelly full, half, buy-hold, and the two distinct misshapen rows (the repeat counts once).
+    assert ledger.research_tries(tmp_path) == 3 + 2
+    # The register keeps each row's whole line; its misshapen rows are keyed the same way, so a
+    # row in both the table and the register is one try, not two.
+    register = "\n".join(
+        json.dumps({"idea": "drops", "variant": "halving: s*t <=", "line": bad.format(n).strip()})
+        for n in (53, 56, 57)
+    )
+    (tmp_path / ledger.RESEARCH_REGISTER).parent.mkdir(parents=True)
+    (tmp_path / ledger.RESEARCH_REGISTER).write_text(register + "\n")
+    assert ledger.research_tries(tmp_path) == 3 + 3
 
 
 def test_research_sharpes_are_train_variants_only(tmp_path: Path) -> None:

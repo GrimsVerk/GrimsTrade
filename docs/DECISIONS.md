@@ -2,6 +2,18 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-07 (desktop lead's call, built by lane `eng-ci-3`; reversible by the owner): **the
+  daily count keys a misshapen tries row on its whole line.** A `research/tries.md` row whose cell
+  count is not its table's (eleven; `register.misshapen`), and a register row whose `line` is
+  misshapen, gets its whole stripped line as its variant in `ledger._visible_research`, so two
+  distinct misshapen rows are never merged; well-formed rows keep their (idea, variant) exactly.
+  Why: a literal `|` inside a cell cut the Variant cell at the bar, and fourteen panel-tdrop-1
+  rows equal up to it counted as ONE try (eng-rows-1). Strict direction: on 2026-12-07 the count
+  over every branch rose by 30 (27 more visible keys, plus the three old cut keys that stay in the
+  append-only `ledger/research_tries.jsonl` on `paper-trail` and keep counting, a small
+  over-count accepted rather than editing the record). The register's own ids, N and the bar are
+  unchanged (`grimstrade.register` keys tries by line hash already). Rows stay as logged.
+
 - 2026-12-02 (lead decision after the review of PR #284, written down by lane `panel-dk-size-1`;
   reversible by the owner): **for panel gates (cross-country panels with a Driscoll-Kraay t)
   whose cards are committed after #284 is merged; cards committed earlier are old records and are
