@@ -856,7 +856,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
     post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
     centre on the weekly TFF designs.
-
 - DONE regime-null-1 (DEEPER methods lane, PR #360; `research/regime-null-1.md`; Lane queue
   13(a)'s open half and wide-53's follow-up (ii)): W86's all-negative shifted null is the dose's
   pre-window regime (2006-2008, +3.28 SD) paired with the 2008-2010 crisis rows (shifted median
@@ -866,12 +865,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (D46 step 9.8% favoured for block rotation; status quo 15.8%). They fix the rank, not the t:
   a break moves the true t itself. Post hoc, centring the t on the family does not help either.
   Nothing re-scored, no count change.
-  - DEEPER (regime-null-1): a null for the t: real dose fixed, outcome (with controls)
-    block-resampled within regime blocks (2009-01 cut); card first; size on D46's step and dip
-    and D58's dip.
-  - PROPOSAL (regime-null-1, lead's call): a descriptive dry-run line, the dose's mean over the
-    largest-shift span before the gate window against its gate-row mean (SD units), with the
-    window-rotation median beside the shifted median; never a kill or pass condition.
+  - LAUNCHED (lead 2026-12-07) as lane `regime-null-2` (DEEPER): a null for the t: real dose
+    fixed, outcome (with controls) block-resampled within regime blocks (2009-01 cut); card
+    first; size on D46's step and dip and D58's dip.
+  - CODE (regime-null-1; lead 2026-12-07: ADOPTED in principle, descriptive only; small
+    engineering lane): a dry-run line, the dose's mean over the largest-shift span before the
+    gate window against its gate-row mean (SD units), with the window-rotation median beside the
+    shifted median; never a kill or pass condition. Not implemented yet.
   - DEEPER (low, regime-null-1): that pre-window gap over the single-series gates already in
     the record, descriptive.
 
@@ -1027,9 +1027,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    benchmark; whether every panel gate shows them is open decision 1 above). Single-series
    gates: the cheap diagnostic is done and **adopted** (#272, gate-null-6: `gatenull6.regime_flag`
    / `dry_run_line`; every new single-series gate prints it in its dry run and shows it on the
-   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); still open: a placebo family that
+   record, descriptive only, `docs/DECISIONS.md` 2026-12-02); a placebo family that
    keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
-   is a test case: the current rule errs toward b > 0 there, 5.1%); (b) a smoothing gate for new cards: run
+   is a test case: the current rule errs toward b > 0 there, 5.1%) was sized by regime-null-1
+   (#360): none meets the bar, a break moves the true t itself; the t-null runs as lane
+   `regime-null-2`; (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus

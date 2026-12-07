@@ -32,12 +32,12 @@ designs (W86's, W58's, #248's W46 shape), with planted nulls:
    shifted median is -1.55 (38 of 40 negative); on the 771 rows from 2010-09 it is +0.59. With
    the dose kept inside the window (F1) the median is -0.34 and W86's true t ranks 25 of 41
    (F0: 6). Under random timing (cell R) W86's pattern (median <= -1.28, all 40 negative)
-   occurs in 3.0% of draws: the alignment, not chance. It is not a slow pattern inside
-   2008-2025, and not the post-2009 rally as such.
+   occurs in 3.0% of draws (MC SE 0.5): rare without the real alignment, which fits the split
+   above. It is not a slow pattern inside 2008-2025, and not the post-2009 rally as such.
 2. **No family qualifies under the card's bar.** F1 and F2 fail on D86's step (8.5% / 1.1%)
    and on D46's step and dip (F2 9.8% and 11.9% favoured); B fails on D46 (S 6.6 / 6.5, D
-   11.3 / 2.4, G 6.5 / 5.6) and is borderline on D86's G (5.2%). F2 is the only one inside the
-   lines on D58 except a borderline ratio (S 0.7 / 4.0 against the 3.4 ratio line).
+   11.3 / 2.4, G 6.5 / 5.6) and is borderline on D86's G (5.2%). On D58, B is inside the lines
+   and F2 is too except a borderline ratio (S 0.7 / 4.0 against the 3.4 ratio line).
 3. **Why a regime-keeping family is not enough.** F2 does what it was built for: on D46's step
    the rank-only rate for the favoured sign falls from 29.3% (F0) to 16.7%, about the no-break
    level (19.7%). But the step also moves the **true t** toward the favoured side, and for
@@ -52,8 +52,9 @@ designs (W86's, W58's, #248's W46 shape), with planted nulls:
    smaller one on the weekly designs (D86 7.2% / 1.0%, D58 0.6% / 5.0%). On D86 a synthetic
    step at 2009-01 reproduces W86's lean direction (F0 median -0.61, F1 +0.02).
 6. **No verdict changes**, nothing re-scored; W86 stays dead (wrong sign; on rows from
-   2010-09 its t is +0.16, also no pass). Power: F1 / F2 / B within +-2 points of F0 everywhere
-   at the card's planted sizes.
+   2010-09 its t is +0.16, also no pass). Power: F1 / F2 within -1.7 .. +2.4 points of F0, B
+   within -0.9 .. +4.1, at the card's planted sizes (MC SE of a mean of two 500-draw rates
+   about 1.5 points).
 
 ## Part 1: the real gates (descriptive)
 
@@ -85,7 +86,8 @@ Each reproduction matches the gate's own code (W86 -0.784949, shifted t to 8e-14
 Synthetic doses on a regular grid (no shutdown gaps), Gaussian AR(1) at the design's phi (D86
 0.966, D58 0.68, D46 0.98), independent of the outcome; S adds a -1 SD step from 2009-01, D a
 -1 SD dip over 2009-2013; R (D86) is W86's real dose IAAFT-resampled with random timing; power
-cells plant R^2 1% (weekly) or 5% (D46). 1,000 nulls per cell, 500 per power sign. False passes
+cells plant R^2 1% (weekly) or 5% (D46). 1,000 nulls per cell, 500 per power sign (MC SE of a
+rate: about 0.7 points at 5%, 1.1 at 15%; 2.2 at 40% with 500). False passes
 in %, single form (t on the predicted side past 2, rank <= 2 of 41 within the family), b < 0 /
 b > 0. Full tables (medians, "both" with phase, rank-only): `results/regime-null-1-sim.md`.
 
@@ -111,10 +113,11 @@ synthetic dose); D46 S F0 -0.47 (#248: -0.48), F1 -0.71, F2 -0.99, B +0.29; D58 
 of draws, with all 40 negative in 3.0% (F1: 3.5% and 1.9%).
 
 **Bar (card).** (1) break cells favoured <= 4.9% and the larger sign <= 2 x the smaller + 2;
-(2) G both signs <= 4.9%; (3) power within 5 points of F0. F1: fails (1) on D86 S, D58 S (ratio),
-D46 S and D; fails (2) on D46. F2: fails (1) on D86 S (= F1), D46 S and D, borderline on D58 S
-(4.0 against a ratio line of 3.4); passes (2) and (3). B: fails (1) on D46 S and D, (2) on D46
-and borderline on D86 (5.2%). **None qualifies; no family is proposed.**
+(2) G both signs <= 4.9%; (3) power within 5 points of F0. F1: fails (1) on D86 S, D58 S
+(5.0%, and the ratio), D46 S and D; fails (2) on D46. F2: fails (1) on D86 S (= F1), D46 S and
+D, borderline on D58 S (4.0 against a ratio line of 3.4); passes (2) and (3). B: fails (1) on
+D46 S and D, (2) on D46 and borderline on D86 (5.2%). **None qualifies; no family is
+proposed.**
 
 ## Post hoc: the t centred on each family (not on the card)
 
@@ -141,14 +144,15 @@ moves the true t up by that much. Post hoc, descriptive, nothing proposed.
 
 ## What this changes in the record
 
-Nothing in any verdict or count (131 mechanisms, 29 tested by a strategy, 87 gates, five
-kill-only passes, bar 0.00076). It closes the open half of Lane queue 13(a) as far as the card
-reached: a placebo family that keeps the regime alignment fixes the rank but not the size,
-because a break shifts the true t itself; #248's pre-registered guard (replication in another
-period) stays the one that works. It explains W86's leaning null: a dose series that starts
-before the gate window carries its pre-window regime into the first k rows of every shifted
-calendar; when those rows are a crisis (2008-09 .. 2010-08 here), the family leans. wide-53 was
-right that the lean made a pass harder for W86's claim (b > 0) and did not bear on its verdict.
+Nothing in any verdict or count (no change; on main after #364: 131 mechanisms, 29 tested by a
+strategy, 88 gates, five kill-only passes, bar 0.00076). It closes the open half of Lane queue
+13(a) as far as the card reached: a placebo family that keeps the regime alignment fixes the
+rank but not the size, because a break shifts the true t itself; #248's pre-registered guard
+(replication in another period) stays the one that works. It explains W86's leaning null: a dose
+series that starts before the gate window carries its pre-window regime into the first k rows of
+every shifted calendar; when those rows are a crisis (2008-09 .. 2010-08 here), the family
+leans. wide-53 was right that the lean made a pass harder for W86's claim (b > 0) and did not
+bear on its verdict.
 
 ## Guess against result
 
@@ -173,25 +177,46 @@ right that the lean made a pass harder for W86's claim (b > 0) and did not bear 
   is the card's measure.
 - Part 1's W86 split at 2010-09-01 was fixed on the card; any further split would be post hoc.
 
-## Proposals (for the lead; descriptive, not adopted)
+## Proposals (for the lead; descriptive)
 
-- **Dry-run line**: print the dose's mean over the largest-shift span before the gate window
-  against its gate-row mean (SD units), and the F1 (window-rotation) median beside the shifted
-  median. A gap of 1 SD or more marks a shifted family that imports a pre-window regime (W86:
-  +3.28 SD, medians -1.28 against -0.34). Descriptive only, like #272's line; it never changes a
-  verdict.
+- **Dry-run line** (adopted in principle by the lead, see "Lead calls"; not implemented
+  here): print the dose's mean over the largest-shift span before the gate window against its
+  gate-row mean (SD units), and the F1 (window-rotation) median beside the shifted median.
+  A gap of 1 SD or more marks a shifted family that imports a pre-window regime (W86: +3.28 SD,
+  medians -1.28 against -0.34). Descriptive only, like #272's line; it never changes a verdict.
 - Not proposed: F1, F2 or B as gating families (none meets the bar).
 
 ## Follow-ups
 
-- **DEEPER**: a null for the **t** rather than for the rank: keep the real dose and resample
-  the outcome (with its controls) in blocks **within** regime blocks (2009-01 cut), so the
-  outcome's regime means stay where they are and the true dose's alignment with them is kept
-  while the timing inside each regime is random. That puts the break's share of t into the
-  null's centre, which no dose-side family here could. Card first; size it on D46's S and D
-  cells and D58's D cell, where every family and the centred rule failed.
+- **DEEPER** (launched by the lead 2026-12-07 as lane `regime-null-2`): a null for the **t**
+  rather than for the rank: keep the real dose and resample the outcome (with its controls) in
+  blocks **within** regime blocks (2009-01 cut), so the outcome's regime means stay where they
+  are and the true dose's alignment with them is kept while the timing inside each regime is
+  random. That puts the break's share of t into the null's centre, which no dose-side family
+  here could. Card first; size it on D46's S and D cells and D58's D cell, where every family
+  and the centred rule failed.
 - **DEEPER (low)**: the pre-window gap line over the single-series gates already in the record
   (as gate-null-6's Part B did for #272's flag), descriptive.
 - **Do not redo**: the F0 / F1 / F2 / B comparison on D86, D58 and D46 with these cells.
 
-Rows logged in `tries.md`: 3 `note` (Part 1, Part 2, the post hoc check).
+Rows logged in `tries.md`: 3 `note` (Part 1, Part 2, the post hoc check). Two slips in those
+rows (append-only, left as logged): Part 1's start date should be W46's 1991-01, and Part 2's
+"power within 2 pts" is -1.7 .. +4.1 (line 6 above).
+
+## Review check (2026-12-07, PR reviewer; outside the card)
+
+The card's cells re-run with the committed code reproduce the tables exactly (D46 G / S / D,
+D86 G / S / R, seed 7101). With another seed (424242, 1,000 draws) the headline cells move by
+about 1-3.5 points: D46 S F0 19.3 / 0.8, F2 13.4 / 0.8, B 8.4 / 5.8; D46 D F0 13.7, F2 11.2,
+B 9.5 / 2.2; D86 S F0 6.3 / 0.7, F1 9.1 / 0.9. Every family still fails the bar on D46; the reading
+stands.
+
+## Lead calls (desktop lead, 2026-12-07)
+
+- **Dry-run line: adopted in principle, descriptive only.** Every new single-series gate's dry
+  run will print the dose's mean over the largest-shift span before the gate window against its
+  gate-row mean (SD units), with the window-rotation (F1) median beside the shifted median. It
+  is never a pass or kill condition and changes no verdict. Implementation is queued for a
+  small engineering lane; not done in this PR.
+- **DEEPER follow-up launched now** as lane `regime-null-2`: a t-null with the real dose fixed
+  and the outcome (with its controls) block-resampled within regime blocks cut at 2009-01.
