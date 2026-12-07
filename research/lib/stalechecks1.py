@@ -34,6 +34,7 @@ import harness  # noqa: E402
 import insure1709 as m9  # noqa: E402
 import insure1870 as ins  # noqa: E402
 import jstautocorr as ja  # noqa: E402
+from snaps import SHILLER_PIN  # noqa: E402
 
 IDEA = "stale-checks-1"
 OUT = harness.RESEARCH / "results" / "stale-checks-1.md"
@@ -559,9 +560,7 @@ def main(argv: Sequence[str]) -> None:
             f"{dj_path}` (needs pdftoppm, magick, "
             "tesseract; the PDF is NBER WP 2985 from www.nber.org)"
         )
-    sh = shiller_tr(
-        ja.shiller_monthly(root / "shiller" / "2026-11-12" / "ie_data.xls"), A_FIRST, A_LAST
-    )
+    sh = shiller_tr(ja.shiller_monthly(root / SHILLER_PIN / "ie_data.xls"), A_FIRST, A_LAST)
     dj = load_schwert(dj_path)
     a = part_a(sh, dj)
     b = part_b()

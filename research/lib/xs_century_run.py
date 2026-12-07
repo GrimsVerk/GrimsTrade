@@ -27,13 +27,14 @@ import long_x as lx  # noqa: E402
 import long_x_build as lb  # noqa: E402
 import xs_century as xc  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import FRENCH_PIN  # noqa: E402
 
 from grimstrade import returnstore as rs  # noqa: E402
 
 IDEA = "xs-century-1"
 LAST = date(2025, 10, 1)  # last month (October 2025)
 FX_FLOAT = date(1973, 3, 1)
-FRENCH = "french/2026-11-12"
+FRENCH = FRENCH_PIN
 BOND_LAG, FX_SPOT_LAG, RATE_LAG, PPI_LAG = 3, 2, 3, 3
 COST = {"bond": 0.0005, "fx": 0.0005, "com": 0.0010}
 HML_C, UMD_C, UMD_C_MIT, BORROW = 0.0005, 0.0065, 0.0034, 0.005
