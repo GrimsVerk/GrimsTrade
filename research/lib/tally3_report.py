@@ -127,7 +127,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
 
     for n in eq:
         row(n, "equity", pe[n], cells[n]["t"])
-    nb = {v: min((c["t"].shape[1] for c in bj[v].values() if c), default=0) for v in bj}
+    nb = {v: min((c["t"].shape[1] if c else 0) for c in bj[v].values()) for v in bj}
     pbv: dict[str, dict[str, np.ndarray]] = {}
     for v in ("J2", "J"):
         if not nb[v]:
