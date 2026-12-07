@@ -1,6 +1,6 @@
 # wide-61 card: the real economy's physical side, screened on data and look-ahead before any number; gates W101 `invest-rate` (does the business fixed-investment rate as known, against its own past ten years, forecast the US market's next-month excess return? Cochrane's production-based reading) and W102 `public-capital` (does the government investment rate, Belo and Yu's public-capital state, forecast it?)
 
-Lane `wide-61` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (20:30-20:50 UTC), **before
+Lane `wide-61` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (20:25-20:39 UTC; pushed bddd119 at 20:38:56 UTC, the first commit of branch `wide-61`), **before
 any dose-outcome number was read or computed and before any dose value of either gate was
 printed**. Gate ids **W101** and **W102** (held by the lead for this lane). The sibling lane
 wide-60 works the financial-plumbing pool; this lane stays on physical activity.
