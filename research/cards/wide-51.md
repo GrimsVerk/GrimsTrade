@@ -1,6 +1,6 @@
 # wide-51 card: twelve mechanisms from fields no wide lane used, cross-pollinated with computational maths, scored before any price; gates W82 `serial-test-exit` (does an as-known labour-market test tell the trend rule's false exits from real ones?) and W83 `slow-variance-load` (does as-known real activity forecast the market's variance beyond its own past variance?)
 
-Lane `wide-51` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (09:32-09:55 UTC), **before
+Lane `wide-51` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (09:20-09:33 UTC; pushed 8f7d697 at 09:33:55 UTC; its first time stamp, "09:32-09:55", was a slip, fixed before any number), **before
 any price, return, variance, dose or dose-outcome number was read or computed**. What had been
 read: the coverage of three cached files (first and last dates and counts only, no value): the
 ALFRED vintage files of `UNRATE` (801 vintages 1960-03-15 .. 2026-11-06, observations 1948-01 ..
