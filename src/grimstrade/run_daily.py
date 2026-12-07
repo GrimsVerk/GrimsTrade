@@ -172,7 +172,7 @@ def run(
             problems.append(str(e))
             print(f"{sym}: FAILED {e}", file=sys.stderr)
 
-    problems += _dividends(root, get, key)
+    problems += _dividends(root, get, key, now)
     problems += _rates(root, now, get, use_yahoo=key is None)
     problems += _overdue(root, now)
     problems += _etf_holes(root)
@@ -227,7 +227,9 @@ def run(
     return problems
 
 
-def _dividends(root: Path, get: sources.Get, key: str | None = None) -> list[str]:
+def _dividends(
+    root: Path, get: sources.Get, key: str | None = None, now: datetime | None = None
+) -> list[str]:
     """Append each ETF's distributions not stored yet (Yahoo, keyless; the licensed vendor with
     the market-data `key`). Each run asks for the whole stored span, so a failed or late answer
     is caught up by the next run; a refused distribution (no session on its day, far too large)
@@ -242,7 +244,7 @@ def _dividends(root: Path, get: sources.Get, key: str | None = None) -> list[str
             if key is None:
                 fetched = sources.yahoo_dividends(ticker, bars[0].date, get)
             else:
-                fetched = marketdata.dividends(ticker, bars[0].date, get)
+                fetched = marketdata.dividends(ticker, bars[0].date, get, now)
         except Exception as e:  # noqa: BLE001 - one bad answer must not stop the run
             out.append(f"{sym}: dividends not fetched: {e}")
             print(f"{sym}: dividends FAILED {e}", file=sys.stderr)

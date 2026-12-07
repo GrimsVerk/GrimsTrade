@@ -9,7 +9,7 @@ branch gets instead, per private file, is `data/digests/<file>.sha256`: one keye
 lives only in the private store (`KEY`), because a plain hash of a public price row could be
 checked against the vendor's data by anyone holding it, and a licence may count that as data
 "that can be used to identify" the vendor's (docs/data-sources.md). The lines themselves live
-in a private store (`--private DIR`, an Actions cache of this repo, like the intraday store;
+in a private store (`--private DIR`, an Actions cache of this repo, like the hourly-bar store;
 nobody outside can download it).
 
 A day in the job, with the secret set:

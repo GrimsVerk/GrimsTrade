@@ -1,0 +1,175 @@
+"""data-exit-1: the licensed data path behind MARKETDATA_API_KEY, offline (fixture answers)."""
+
+import json
+from collections.abc import Iterator
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+from test_run_daily import DAY0, fake_market
+
+from grimstrade import data, intraday, ledger, marketdata, rates, run_daily, sources
+
+FIXTURES = Path(__file__).parent / "fixtures"
+SECRET = "KEYID123:SECRETXYZ"
+
+
+@pytest.fixture(autouse=True)
+def no_headers() -> Iterator[None]:
+    """`authorize` registers headers module-wide: never let them leak into other tests."""
+    saved = dict(sources.HEADERS)
+    yield
+    sources.HEADERS.clear()
+    sources.HEADERS.update(saved)
+
+
+def fixture(name: str) -> bytes:
+    return (FIXTURES / name).read_bytes()
+
+
+def test_the_switch_is_off_without_the_secret() -> None:
+    assert marketdata.key({}) is None
+    assert marketdata.key({"MARKETDATA_API_KEY": ""}) is None  # how Actions passes an unset one
+    assert marketdata.key({"MARKETDATA_API_KEY": f" {SECRET}\n"}) == SECRET
+
+
+def test_credentials_go_in_headers_for_the_vendor_host_only() -> None:
+    marketdata.authorize(SECRET)
+    assert sources.HEADERS == {
+        "data.alpaca.markets": {"APCA-API-KEY-ID": "KEYID123", "APCA-API-SECRET-KEY": "SECRETXYZ"}
+    }
+    with pytest.raises(ValueError, match="not shown") as bad:
+        marketdata.authorize("onlyonepart")
+    assert "onlyonepart" not in str(bad.value)
+
+
+def test_daily_bars_are_consolidated_split_adjusted_and_dated_by_session() -> None:
+    urls: list[str] = []
+
+    def get(url: str) -> bytes:
+        urls.append(url)
+        return fixture("alpaca_bars_1day.json")
+
+    now = datetime(2026, 12, 7, 3, 40, tzinfo=UTC)
+    bars = marketdata.daily("SPY", date(2026, 12, 3), get, now)
+    assert [b.date for b in bars] == [date(2026, 12, 3), date(2026, 12, 4)]
+    assert bars[-1] == data.Bar(date(2026, 12, 4), 726.1, 729.0, 724.95, 728.08, 51234567.0)
+    (url,) = urls
+    assert url.startswith("https://data.alpaca.markets/v2/stocks/SPY/bars?timeframe=1Day")
+    assert "adjustment=split" in url and "feed=sip" in url
+    assert "end=2026-12-07T03:20:00Z" in url  # the free plan's SIP lag
+    assert "KEYID" not in url and "SECRET" not in url
+
+
+def test_pages_are_followed() -> None:
+    page1 = {"bars": [{"t": "2026-12-03T05:00:00Z", "o": 1, "h": 1, "l": 1, "c": 1, "v": 1}],
+             "next_page_token": "abc"}  # fmt: skip
+    page2 = {"bars": [{"t": "2026-12-04T05:00:00Z", "o": 2, "h": 2, "l": 2, "c": 2, "v": 1}],
+             "next_page_token": None}  # fmt: skip
+
+    def get(url: str) -> bytes:
+        return json.dumps(page2 if "page_token=abc" in url else page1).encode()
+
+    assert len(marketdata.daily("SPY", date(2026, 12, 1), get)) == 2
+
+
+def test_an_error_answer_or_a_refused_sip_request_fails_the_source() -> None:
+    def refused(url: str) -> bytes:
+        return b'{"message": "subscription does not permit querying recent SIP data"}'
+
+    with pytest.raises(ValueError, match="subscription"):
+        marketdata.daily("SPY", date(2026, 12, 1), refused)
+
+
+def test_dividends_are_per_unit_on_the_ex_date_and_none_from_the_future() -> None:
+    def get(url: str) -> bytes:
+        assert "types=cash_dividend" in url and "symbols=TLT" in url
+        return fixture("alpaca_corporate_actions.json")
+
+    now = datetime(2026, 12, 7, 3, 40, tzinfo=UTC)
+    divs = marketdata.dividends("TLT", date(2026, 10, 1), get, now)
+    # The 2026-12-31 ex-date is announced but has not happened; the other symbol is ignored.
+    assert divs == [
+        data.Dividend(date(2026, 11, 2), 0.3123),
+        data.Dividend(date(2026, 12, 1), 0.325283),
+    ]
+
+
+def test_hourly_bars_by_open_time() -> None:
+    def get(url: str) -> bytes:
+        assert "timeframe=1Hour" in url and "feed=sip" in url
+        return fixture("alpaca_bars_1hour.json")
+
+    now = datetime(2026, 12, 5, 3, 0, tzinfo=UTC)
+    rows = marketdata.hourly("QQQ", datetime(2026, 12, 4, 15, 0, tzinfo=UTC), now, get)
+    assert [r[0].hour for r in rows] == [15, 16]
+    assert rows[0][1:] == (654.0, 655.5, 653.2, 655.1, 1200.0)
+
+
+def test_licensed_sources_ask_no_yahoo_and_no_stooq() -> None:
+    table = sources.licensed_sources(marketdata.daily_source(SECRET))
+    assert set(table) == set(sources.SOURCES)
+    names = {s.__name__ for choices in table.values() for s, _ in choices}
+    assert names == {"kraken", "coinbase", "alpaca"}
+    assert table["SPY"] == [(table["QQQ"][0][0], "SPY")]
+
+
+# --- the daily run with the secret set ---
+
+
+def alpaca_market(url: str) -> bytes:
+    """Alpaca for ETFs (daily bars like the Stooq fixture, one TLT payout), the Treasury for
+    the bill rate, Kraken for crypto (from `fake_market`); every Yahoo or Stooq call fails the
+    test."""
+    assert "yahoo" not in url and "stooq" not in url, url
+    days = [DAY0 + timedelta(days=i) for i in range(60)]
+    if "data.alpaca.markets/v2/stocks" in url:
+        bars = [{"t": f"{d}T05:00:00Z", "o": 50 + i, "h": 51 + i, "l": 49 + i, "c": 50.5 + i,
+                 "v": 1000} for i, d in enumerate(days) if d.weekday() < 5]  # fmt: skip
+        return json.dumps({"bars": bars, "next_page_token": None}).encode()
+    if "corporate-actions" in url:
+        sym = url.split("symbols=")[1].split("&")[0]
+        pay = [{"symbol": sym, "rate": 0.25, "ex_date": "2026-10-28"}] if sym == "TLT" else []
+        return json.dumps({"corporate_actions": {"cash_dividends": pay}}).encode()
+    if "home.treasury.gov" in url:
+        rows = [f"{d:%m/%d/%Y},3.90,3.95" for d in reversed(days) if d.weekday() < 5]
+        return (
+            "Date,13 WEEKS BANK DISCOUNT,13 WEEKS COUPON EQUIVALENT\n" + "\n".join(rows)
+        ).encode()
+    return fake_market(url)
+
+
+def test_a_licensed_run_takes_no_yahoo_and_publishes_no_closes(tmp_path: Path) -> None:
+    first = datetime(2026, 11, 2, 22, 30, tzinfo=UTC)
+    problems = run_daily.run(tmp_path, first, alpaca_market, tmp_path, key=SECRET)
+    assert problems == []
+    assert data.load(tmp_path, "SPY")[-1].close == pytest.approx(50.5 + (first.date() - DAY0).days)
+    sources_log = [json.loads(x) for x in (tmp_path / data.SOURCES_LOG).read_text().splitlines()]
+    by_symbol = {e["symbol"]: e["source"] for e in sources_log}
+    assert by_symbol["SPY"] == "alpaca" and by_symbol["BTC"] == "kraken"
+    assert by_symbol[rates.SYMBOL] == rates.TREASURY
+    assert data.load_dividends(tmp_path)["TLT"] == [data.Dividend(date(2026, 10, 28), 0.25)]
+    rows = ledger.decisions(tmp_path)
+    assert rows and all("prices" not in r and r["data_through"] for r in rows)
+
+
+def test_without_the_secret_the_run_is_as_before(tmp_path: Path) -> None:
+    first = datetime(2026, 11, 2, 22, 30, tzinfo=UTC)
+    assert run_daily.run(tmp_path, first, fake_market, tmp_path) == []
+    assert all("prices" in r for r in ledger.decisions(tmp_path))
+    assert sources.HEADERS == {}
+
+
+def test_the_licensed_hourly_path_reads_alpaca_not_yahoo(tmp_path: Path) -> None:
+    now = datetime(2026, 12, 5, 3, 0, tzinfo=UTC)
+
+    def get(url: str) -> bytes:
+        if "data.alpaca.markets" in url:
+            return fixture("alpaca_bars_1hour.json")
+        if "yahoo" in url:
+            raise AssertionError(url)
+        raise OSError("blocked")
+
+    out = intraday.collect(tmp_path, now, get, key=SECRET)
+    assert out["etf-1h/QQQ"] == "+3"
+    assert all(v.startswith("error") for k, v in out.items() if not k.startswith("etf-1h"))
