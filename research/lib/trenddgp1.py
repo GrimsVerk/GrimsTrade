@@ -26,7 +26,7 @@ import math  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
 from concurrent.futures import ProcessPoolExecutor  # noqa: E402
-from datetime import UTC, date, datetime  # noqa: E402
+from datetime import UTC, datetime  # noqa: E402
 from pathlib import Path  # noqa: E402
 from typing import Any  # noqa: E402
 
@@ -70,10 +70,11 @@ def kalman_ll(r: np.ndarray, h: np.ndarray, m: float, phi: float, q: float) -> f
     return ll
 
 
-def fit_ar(r: np.ndarray, h: np.ndarray) -> dict[str, float]:
-    """QML (Kalman filter, Gaussian errors with the GJR variance h) of the AR(1) latent drift;
-    fitted in percent units. phi = 1 - exp(lk), q = exp(lq); three starts (drift half-lives of
-    about 21, 126 and 504 sessions); L-BFGS-B."""
+def fit_ar(r: np.ndarray, h: np.ndarray, per: int = 1) -> dict[str, float]:
+    """QML (Kalman filter, Gaussian errors with the GJR variance h) of the AR(1) latent drift
+    on returns of `per` sessions each; fitted in percent units. phi = 1 - exp(lk), q = exp(lq);
+    three starts (drift half-lives of about 21, 126 and 504 sessions); L-BFGS-B. Half-life in
+    periods."""
     from scipy.optimize import minimize
 
     x, hh = 100.0 * r, 1e4 * h
@@ -87,8 +88,8 @@ def fit_ar(r: np.ndarray, h: np.ndarray) -> dict[str, float]:
 
     best = None
     vbar = float(hh.mean())
-    for hl in (21, 126, 504):
-        k0 = 1 - 0.5 ** (1 / hl)
+    for hl in (21 / per, 126 / per, 504 / per):
+        k0 = 1 - 0.5 ** (1 / max(hl, 1.0))
         # start: stationary drift SD 2% of the daily noise SD
         q0 = (0.02**2 * vbar) * (1 - (1 - k0) ** 2)
         p0 = np.array([float(x.mean()), math.log(k0), math.log(q0)])
@@ -107,13 +108,15 @@ def fit_ar(r: np.ndarray, h: np.ndarray) -> dict[str, float]:
         "phi": phi,
         "q": q,
         "half_life": math.log(0.5) / math.log(phi) if phi > 0 else 0.0,
-        "sd_mu_ann": sd_mu * 252,
+        "sd_mu_ann": sd_mu * 252 / per,
         "ll": -float(best.fun),
         "lr": 2 * (-float(best.fun) - ll0),
     }
 
 
-def hamilton_ll(r: np.ndarray, h: np.ndarray, mu: tuple[float, float], p11: float, p22: float):
+def hamilton_ll(
+    r: np.ndarray, h: np.ndarray, mu: tuple[float, float], p11: float, p22: float
+) -> tuple[float, float]:
     """Log-likelihood of a two-state Markov-switching mean (states 0, 1, stay probabilities p11,
     p22) with Gaussian errors of variance h (given); stationary start. Returns (ll, P(state 1))."""
     pi1 = (1 - p11) / (2 - p11 - p22)  # stationary probability of state 1
@@ -136,11 +139,11 @@ def hamilton_ll(r: np.ndarray, h: np.ndarray, mu: tuple[float, float], p11: floa
     return ll, pi1
 
 
-def fit_ms(r: np.ndarray, h: np.ndarray) -> dict[str, float]:
+def fit_ms(r: np.ndarray, h: np.ndarray, per: int = 1) -> dict[str, float]:
     """MLE (Hamilton filter, Gaussian errors with the GJR variance h) of a two-state switching
     drift; fitted in percent units; stay probabilities via logits; three starts (regime mean
     durations about 21, 126 and 504 sessions, drifts mean +/- 0.1 daily SD); L-BFGS-B. State 1
-    is the one with the higher drift."""
+    is the one with the higher drift. Returns of `per` sessions each; durations in periods."""
     from scipy.optimize import minimize
 
     x, hh = 100.0 * r, 1e4 * h
@@ -152,7 +155,7 @@ def fit_ms(r: np.ndarray, h: np.ndarray) -> dict[str, float]:
         return -hamilton_ll(x, hh, (m0, m1), p11, p22)[0]
 
     best = None
-    for dur in (21, 126, 504):
+    for dur in (max(21 / per, 2.0), 126 / per, 504 / per):
         lg = math.log((1 - 1 / dur) / (1 / dur))
         p0 = np.array([float(x.mean()) - 0.1 * sd, float(x.mean()) + 0.1 * sd, lg, lg])
         bnds = [(-5, 5), (-5, 5), (0.0, 12.0), (0.0, 12.0)]
@@ -176,6 +179,35 @@ def fit_ms(r: np.ndarray, h: np.ndarray) -> dict[str, float]:
         "pi_up": pi_up,
         "ll": -float(best.fun),
         "lr": 2 * (-float(best.fun) - ll0),
+    }
+
+
+PER = 21  # sessions per period of the trend fits (about a month)
+
+
+def to_periods(r: np.ndarray, h: np.ndarray, per: int = PER) -> tuple[np.ndarray, np.ndarray]:
+    """Non-overlapping sums of `per` daily returns and of the GJR variances (the tail that does
+    not fill a period is dropped)."""
+    n = len(r) // per * per
+    return r[:n].reshape(-1, per).sum(1), h[:n].reshape(-1, per).sum(1)
+
+
+def ar_daily(p: dict[str, float], per: int = PER) -> dict[str, float]:
+    """Period AR(1) drift to the daily simulation: daily drift = period drift / per, phi_d =
+    phi^(1/per) (same half-life in sessions), q_d keeps the stationary SD of the daily drift."""
+    phi_d = p["phi"] ** (1 / per)
+    sd_d = math.sqrt(p["q"] / (1 - p["phi"] ** 2)) / per
+    return {"m": p["m"] / per, "phi": phi_d, "q": sd_d**2 * (1 - phi_d**2)}
+
+
+def ms_daily(p: dict[str, float], per: int = PER) -> dict[str, float]:
+    """Period switching drift to the daily simulation: drifts / per, mean durations x per."""
+    return {
+        "mu_up": p["mu_up"] / per,
+        "mu_dn": p["mu_dn"] / per,
+        "p_up": 1 - (1 - p["p_up"]) / per,
+        "p_dn": 1 - (1 - p["p_dn"]) / per,
+        "pi_up": p["pi_up"],
     }
 
 
@@ -293,7 +325,10 @@ def job(j: tuple[int, int, int]) -> dict[str, Any] | None:
     n = len(days) - 1
     nclip = 0
     if arm in ("ar-drift", "ms-drift"):
-        d = drift_ar(f["ar"], n, rng) if arm == "ar-drift" else drift_ms(f["ms"], n, rng)
+        if arm == "ar-drift":
+            d = drift_ar(ar_daily(f["ar"]), n, rng)
+        else:
+            d = drift_ms(ms_daily(f["ms"]), n, rng)
         r, nclip = sim_trend(f["gjr"], d, rng)
     else:
         real = px[1:] / px[:-1] - 1
@@ -446,22 +481,27 @@ def tries_rows(res: dict[str, Any]) -> list[str]:
 # --- main ---
 
 
-def do_fit() -> dict[str, Any]:
+def do_fit(daily: bool = False) -> dict[str, Any]:
     out = {}
     for name, grp, _days, px in r2.load26():
         r = px[1:] / px[:-1] - 1
         g = r2.fit_gjr(r)
         h = gjr_h_real(r, g)
-        ar = fit_ar(r, h)
-        ms = fit_ms(r, h)
+        rm, hm = to_periods(r, h)
+        ar = fit_ar(rm, hm, PER)
+        ms = fit_ms(rm, hm, PER)
         pw = pw_block(r * r)
         pw_r = pw_block(r)
         out[name] = {"group": grp, "n": len(r), "gjr": g, "ar": ar, "ms": ms, "pw": pw,
                      "pw_r": pw_r}  # fmt: skip
+        if daily:  # shown only (not simulated): the same fits on daily returns
+            out[name]["ar_daily_fit"] = fit_ar(r, h)
+            out[name]["ms_daily_fit"] = fit_ms(r, h)
         print(
             name,
-            json.dumps({k: round(v, 6) for k, v in {**ar, **{f"ms_{a}": b for a, b in ms.items()}}
-                        .items()}),  # fmt: skip
+            json.dumps(
+                {k: round(v, 6) for k, v in {**ar, **{f"ms_{a}": b for a, b in ms.items()}}.items()}
+            ),  # fmt: skip
             f"pw {pw:.1f} pw_r {pw_r:.1f}",
             flush=True,
         )
@@ -474,10 +514,11 @@ def main() -> None:
     ap.add_argument("--draws", type=int, default=100)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--log", action="store_true")
+    ap.add_argument("--daily", action="store_true", help="fit: also the daily fits (shown only)")
     a = ap.parse_args()
     fits_p = RESEARCH / "results" / f"{IDEA}-fits.json"
     if a.what == "fit":
-        fits_p.write_text(json.dumps(do_fit(), indent=1))
+        fits_p.write_text(json.dumps(do_fit(a.daily), indent=1))
         return
     markets = r2.load26()
     fits = json.loads(fits_p.read_text())
@@ -490,7 +531,10 @@ def main() -> None:
         return
     t0 = time.time()
     jobs = [
-        (mi, ai, di) for ai in range(len(ARMS)) for mi in range(len(markets)) for di in range(a.draws)
+        (mi, ai, di)
+        for ai in range(len(ARMS))
+        for mi in range(len(markets))
+        for di in range(a.draws)
     ]
     with ProcessPoolExecutor(
         max_workers=a.workers, initializer=_init, initargs=(fits, markets)
