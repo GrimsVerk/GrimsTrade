@@ -1,6 +1,6 @@
 # wide-56 card: fourteen mechanisms on the live book's assets from fields and doses no wide lane used (no positioning reports), scored before any number; one gate, W89 `foreign-tide` (do foreigners' net purchases of US stocks, as published by the Treasury's TIC system, forecast the US market's return?); W92 not used
 
-Lane `wide-56` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (14:40-14:58 UTC; pushed in
+Lane `wide-56` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (14:40-14:48 UTC; pushed f7e3e93 at 14:48:53 UTC in
 the first commit of branch `wide-56`), **before any price, return, flow, auction or dose-outcome
 number was read or computed**. What had been read: coverage only. (1) The Treasury's TIC file
 `s1_globl.txt` (U.S. transactions with foreigners in long-term securities, by type and country;
