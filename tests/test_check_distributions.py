@@ -142,3 +142,17 @@ def test_main_exit_codes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> 
     assert "MISSING 2025-06" in out and "TLT 2025-06" in out
     (bad / "data" / "dividends.csv").write_text("symbol,ex_date,amount\nTLT,2025-06-02\n")
     assert cd.main(["--root", str(bad)]) == 2
+
+
+def test_a_skip_needs_two_fully_stored_years() -> None:
+    sessions = weekdays(date(2023, 1, 2), date(2024, 6, 28))  # one full January (2024)
+    r = cd.check("TLT", sessions, monthly(sessions))
+    assert "none learned for Jan" not in r.summary
+    assert [f.month for f in r.missing] == [(2024, 1)]
+
+
+def test_sessions_are_the_stored_bars_not_weekdays() -> None:
+    sessions = [d for d in weekdays(date(2023, 1, 2), date(2025, 6, 5)) if d != date(2025, 6, 3)]
+    divs = [d for d in monthly(sessions) if d.ex_date < date(2025, 6, 1)]
+    r = cd.check("TLT", sessions, divs)  # June 2, 4, 5 stored: grace not over (4 weekdays would be)
+    assert not r.missing and statuses(r)[(2025, 6)] == "pending"
