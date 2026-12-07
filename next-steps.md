@@ -1197,7 +1197,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   tally-2's eight; leans low, so with tally-2's calibrated ~0.9% it brackets **about
   0.84-0.91%**. **W38 / W39 drawn jointly change nothing** (dose correlation -0.000, t +0.05;
   0.84% either way): only W57's independence remains (S1 1.00%). Counts unchanged.
-  - Lead's call wanted: headline "about 0.84-0.91%", with S2 (1.10-1.13%) replaced by S1 (1.00%).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the common-r
+    headline for tally-2's eight continuous-dose gates is "about 0.84-0.91% at 95% (J3
+    uncalibrated 0.84%, tally-2 calibrated 0.91%)", confirming tally-2's "about 0.8-0.9%"; S1
+    (1.00%, W57 bounded against the five) replaces S2 (1.10-1.13%) as the "nothing assumed"
+    reading, since W38 / W39 drawn jointly show no dependence (W57 is the only independence
+    assumption left). The IR yardstick (tally-4) stays the headline for mixed event / continuous
+    sets. Counts unchanged (main: 134 mechanisms, 94 gates, bar 0.00075).
   - DEEPER (tally-joint-1): a surrogate family local in time (pairwise-overlap draw, block or
     wavelet surrogates) that could keep dependence and marginals together; a second union stream
     for W53 / W54 to settle their 3-SE gap.

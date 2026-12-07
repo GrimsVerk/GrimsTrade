@@ -19,6 +19,16 @@ local cache (`tally-joint-1/`).
   `results/tally-joint-1.json`. 1,000 joint draws per cluster and variant, nothing cut. 6
   processes of 2 BLAS threads, about 5 minutes per variant, under 0.1 GB each.
 
+## Lead's calls (Desktop lead 2026-12-07, after review; reversible by the owner)
+
+- **Common-r headline for tally-2's eight continuous-dose gates: about 0.84-0.91% at 95%** (J3
+  uncalibrated 0.84%, tally-2's calibrated J2 0.91%), confirming tally-2's "about 0.8-0.9%".
+- **S1 (1.00%, W57 bounded against the five) replaces tally-2's S2 (1.10-1.13%) as the "nothing
+  assumed" reading:** W38 / W39 drawn jointly show no dependence (dose correlation -0.000, t
+  correlation +0.05, r95 unchanged), so W57 is the only independence assumption left.
+- The IR yardstick (tally-4) stays the headline for mixed event / continuous dose sets.
+- Counts unchanged (main: 134 mechanisms, 94 gates, bar 0.10 / 134 = 0.00075).
+
 ## Question
 
 tally-2 drew the five quarterly gates on one 280-quarter calendar: its J2 draw kept all ten
@@ -134,7 +144,12 @@ about 0.1 (**right**: 0.07). Not guessed: that J3s smoothing could not pass both
 - PS error model (real outcome fixed, doses drawn) and each gate's own planted term, as tally-2;
   W57 outside the joint draws (independent; S1 bounds it).
 - W53's (b) gap is attributed to Monte Carlo disagreement on the grounds that its law equals its
-  own run's by construction; a second union stream for W53 was not run.
+  own run's by construction; a second union stream for W53 was not run. (Review: on the real
+  filled quarterly stack, batch 0, J3's phase minus the union phase is the same in every draw
+  for W53 and W54 to 1e-14, so their J3 dose law is exactly the own run's and the gap cannot be
+  a construction bias; at r 2% W53's mean t is -4.30 against -4.12 in the own run, at r 0
+  -0.10 against +0.04, a stream-wide shift shared with tally-2's J / J2, t correlation +0.99 /
+  +0.98.)
 
 ## Do not redo
 
@@ -149,8 +164,8 @@ tally-2's eight under rule (d), PS cell, 1,000 joint draws per cluster.
   not need a common frequency grid); test it on the same two checks.
 - **DEEPER:** a second union stream for W53 / W54 (1,000 draws) to settle whether their 3-SE gap
   to the own runs is MC noise in tally-2's stream or in the own runs.
-- **Lead's call wanted:** whether the eight-gate headline becomes "about 0.84-0.91%" with S2
-  replaced by S1 (1.00%) now that W38 / W39 need no bound.
+- Lead's call on the eight-gate headline: made, see "Lead's calls" above (about 0.84-0.91%,
+  S1 replaces S2).
 
 ## Rows in `tries.md`
 
