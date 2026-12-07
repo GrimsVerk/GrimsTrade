@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import inspect
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -27,7 +28,9 @@ from pathlib import Path
 from typing import Any
 
 from grimstrade import (
+    corrections,
     data,
+    divcheck,
     gym,
     intraday,
     ledger,
@@ -68,7 +71,7 @@ def check_record(root: Path, now: datetime) -> None:
     # A line a crash cut short: refused here, before anything is written, not by a crash later.
     # (`data/sources.jsonl` is only ever appended to, never read by a run.)
     for rel in (ledger.DECISIONS, ledger.TRIES, ledger.RESEARCH_FLOOR, ledger.PROBLEMS,
-                data.REVISIONS):  # fmt: skip
+                ledger.CORRECTIONS, data.REVISIONS):  # fmt: skip
         ledger.check_lines(root, rel)
     # Appending is all it takes to add a row by hand, and the append-only check has nothing to
     # say about an append. What no run would write: rows `data.load` refuses (a second row for a
@@ -164,6 +167,8 @@ def run(
             print(f"{sym}: FAILED {e}", file=sys.stderr)
 
     problems += _dividends(root, get)
+    problems += corrections.apply_dividends(root, repo, now)
+    _distribution_check(root)
     problems += _rates(root, now, get)
     problems += _overdue(root, now)
     problems += _etf_holes(root)
@@ -236,6 +241,20 @@ def _dividends(root: Path, get: sources.Get) -> list[str]:
         if added:
             print(f"{sym}: +{added} dividends (yahoo)")
     return out
+
+
+def _distribution_check(root: Path) -> None:
+    """Print the distribution check's lines (`divcheck.run_lines`) in the run's log: WARNING for
+    a missing or off-window distribution or a paying ETF it cannot check, NOTE for a young ETF.
+    Never a problem line and never a stop: the run goes on and its exit code is unchanged
+    whatever the check finds (eng-divwire-1). On GitHub Actions each warning is also an
+    annotation on the run's page."""
+    actions = os.environ.get("GITHUB_ACTIONS") == "true"
+    for line in divcheck.run_lines(root):
+        print(line)
+        if actions and line.startswith(divcheck.WARNING):
+            text = line.removeprefix(divcheck.WARNING).strip().replace("%", "%25")
+            print(f"::warning title=Distribution check::{text}")
 
 
 def _rates(root: Path, now: datetime, get: sources.Get) -> list[str]:

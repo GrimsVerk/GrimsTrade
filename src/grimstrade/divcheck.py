@@ -423,6 +423,49 @@ def report(reports: Sequence[TickerReport], source: str, grace: int) -> str:
     return "\n".join(lines)
 
 
+WARNING = "WARNING distribution check:"
+NOTE = "NOTE distribution check:"
+
+
+def run_lines(root: Path, grace: int = GRACE) -> list[str]:
+    """The daily run's lines for the record under `root` (eng-divwire-1): a WARNING per missing
+    month, per month counted on an off-window row and per paying ticker with at least
+    `MIN_DIVIDENDS` stored distributions that could not be checked; a NOTE per young ticker
+    (fewer stored: exit 3 for too little history is expected there, not a fault); a WARNING if
+    the record cannot be read (exit 2); then one summary line with the exit code the command
+    line would give. Never raises: nothing here may stop the run."""
+    try:
+        stored = data.load_dividends(root)
+        reports = check_root(root, grace)
+    except Exception as e:  # noqa: BLE001 - the check must never stop the run
+        return [f"{WARNING} could not read the record ({e!r}); not checked", "distribution "
+                "check: exit 2 (could not read the record)"]  # fmt: skip
+    lines = []
+    for r in reports:
+        for f in r.missing:
+            lines.append(f"{WARNING} {r.symbol} {f.month[0]}-{f.month[1]:02d} MISSING: {f.note}")
+        for f in r.off_window:
+            lines.append(f"{WARNING} {r.symbol} {f.month[0]}-{f.month[1]:02d} {f.note}")
+        if not r.learned and r.pays:
+            n = len(stored.get(r.symbol, []))
+            if n < MIN_DIVIDENDS:
+                lines.append(
+                    f"{NOTE} {r.symbol} stores {n} distribution(s), fewer than {MIN_DIVIDENDS}: "
+                    "too little history to check yet"
+                )
+            else:
+                lines.append(f"{WARNING} {r.symbol} not checked: {r.summary}")
+    warnings = sum(line.startswith(WARNING) for line in lines)
+    notes = len(lines) - warnings
+    checked = sum(r.learned for r in reports)
+    pending = sum(f.status == "pending" for r in reports for f in r.findings)
+    lines.append(
+        f"distribution check: exit {exit_code(reports)}; {warnings} warning(s), {notes} note(s); "
+        f"{checked} ticker(s) checked, {pending} month(s) not due yet"
+    )
+    return lines
+
+
 def exit_code(reports: Sequence[TickerReport]) -> int:
     """1 if anything is missing, else 3 if anything needs a look, else 0 (see `EXIT_CODES`)."""
     if any(r.missing for r in reports):
