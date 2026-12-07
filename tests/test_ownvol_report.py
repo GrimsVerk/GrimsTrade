@@ -115,7 +115,7 @@ def test_the_scoreboard_says_the_record_has_not_started(tmp_path: Path) -> None:
     text = report.render(tmp_path, history, tmp_path)
     assert "| own_vol_70 (fixed 70%) |" in text
     assert not any(x.startswith("| own_vol_70 |") for x in text.splitlines())
-    assert "none yet" in text and '"own_vol_70" holds a fixed 70%' in text
+    assert "has not started" in text and '"own_vol_70" holds a fixed 70%' in text
 
 
 def test_the_yardsticks_restart_at_the_rule_start(tmp_path: Path) -> None:

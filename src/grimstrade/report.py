@@ -455,11 +455,11 @@ def warm_up_note(root: Path, label: Callable[[str], str] = row_name) -> list[str
         since = next(t for t, row in counted if row["strategy"] == book).date()
         if start is None:
             stretch = f"its whole record so far, since {since}"
-            record = "none yet: it starts at the book's first decision with an active sigma"
+            record = "has not started: it starts at the book's first decision with an active sigma"
             held, exists = "holds", "exists"
         else:
             stretch = f"{since} to {start.date() - timedelta(days=1)}"
-            record = f"from {start.date()}, its first decision with an active sigma"
+            record = f"counts from {start.date()}, its first decision with an active sigma"
             held, exists = "held", "existed"
         out += [
             "",
@@ -469,7 +469,7 @@ def warm_up_note(root: Path, label: Callable[[str], str] = row_name) -> list[str
             f'sigma (about 2027-01; DECISIONS 2026-11-24). The row "{label(fixed_name(book))}" '
             f"is that stretch ({stretch}), shown apart: it is not the own-vol rule, has no "
             "deflated Sharpe and is not judged against the yardsticks. The own-vol record "
-            f'(row "{label(book)}", restarted with fresh cash) counts {record} '
+            f'(row "{label(book)}", restarted with fresh cash) {record} '
             "(DECISIONS 2026-12-07).",
         ]
     return out
