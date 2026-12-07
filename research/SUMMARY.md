@@ -142,12 +142,23 @@ and run this repo; open pull requests are listed under "Still open".
   constant in-sample k) favours a fast own-vol book over rule X on 10-19-year histories even
   with no edge: the fast-minus-sigma52 difference is flattered by +0.012 to +0.042 (+0.005 to
   +0.011 at 50 years). That explains about +0.013 (post hoc, no SE) of #347's +0.047 rule-C
-  minus rule-X gap; no verdict in any record changes. Reading note adopted by the lead
-  (descriptive, not a rule; rule X stays the headline): for fast-vs-slow pairs on fewer than
-  20 years a rule-C check is expected to favour the fast book by about 0.015-0.03 per market,
-  so a rule-C pass within that distance of the line is no evidence. Part of the gap may be
-  rule X handicapping the fast book (its monthly re-solved k on few years) rather than rule C
-  flattering it; the record leaves that undecomposed. **Why the fast cap costs** (#269): after a fast-volatility spike the
+  minus rule-X gap; no verdict in any record changes. rulec-speed-2 (#382, post hoc, methods)
+  split that synthetic gap with an oracle constant k: over the 12 short cells (10-19 years) it
+  averages **+0.007 from rule C's in-sample k and +0.021 from rule X's short-history handicap**
+  (the monthly expanding k costing the fast book Sharpe); that average split is the robust
+  finding (lead's call), while the card's per-cell count (handicap material in 6 of 12 short
+  cells, 8 needed; rule C's part in none) reads "mixed", partial support for the handicap,
+  and the 6-of-12 count is fragile. A 3-year warm-up, 3 more years of history, a 3-year rolling
+  window or a yearly re-solve do not remove the handicap. Volatility-dependent models
+  (GJR-GARCH-t, with and without a volatility-tied drift, fitted to #347's 26 markets) do not
+  reproduce the real gaps (expected pooled +0.014 / +0.015 against the real +0.048, 99th / 96th
+  percentile; currencies +0.004 / +0.011 against +0.041); the record names trend, absent from
+  both models, as the remaining candidate. Reading note adopted by the lead (descriptive, not a
+  rule; rule X stays the headline), **reworded after #382**: for fast-vs-slow pairs on fewer
+  than 20 years, the rule-C vs rule-X gap is expected to favour the fast book by about
+  0.015-0.03 per market even without edge, mostly from rule X's short-history handicap and
+  partly from rule C's in-sample k; a rule-C pass within that distance of the line is no
+  evidence, and a rule-X fail within it is only weak evidence against the fast book. **Why the fast cap costs** (#269): after a fast-volatility spike the
   sleeve's next one to six months are not worse than after other days (non-US 23, calm days, 3
   months +0.53%, SE 0.60), and in weak trends they are better; the risk after a spike really is
   higher (realised vol 1.7-1.8 times sigma52, post hoc), so a cut gives up return at the normal
@@ -198,8 +209,8 @@ and run this repo; open pull requests are listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,588 tries logged
-  (3 new since summary-24's 5,585; the register reads every pushed branch, open ones
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,611 tries logged
+  (23 new since summary-25's 5,588; the register reads every pushed branch, open ones
   included), worth between 11 and 539 independent shots depending on how they are counted; the
   bar uses the cautious 539. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
@@ -223,7 +234,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 133 mechanisms counted, 29 tested by a strategy, none passed; 92 gates, five
+- **Borrowed ideas: 134 mechanisms counted, 29 tested by a strategy, none passed; 94 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -295,7 +306,17 @@ and run this repo; open pull requests are listed under "Still open".
   cluster bound, #362) as the headline. Both numbers carry failed pre-stated checks (both lean
   the reading low), and the calibrated one is post hoc with no bootstrap. Nothing about any
   single mechanism (several of the 8 could each still carry 1%), about effects that differ
-  across gates, or about effects near 0.5%. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  across gates, or about effects near 0.5%. tally-3 (#380, post hoc, descriptive) extended the
+  tally. **Bond panels** (W63, W66, W70, W76, R76, W78, one joint draw): the six fails rule out
+  a common partial R^2 of **about 1.7% (1.5-1.8%) or more at 95%** (lead's headline; joint
+  1.66%, simulation band 1.51-1.77%, zero-fill sensitivity 1.59%, r90 1.34%); each bond gate is
+  weak alone (15-38% power at r 1%), so the set says little below about 1.3%. **Equity**, citing
+  both (lead's call): adding W41, W41n and W50 to tally-2's eight gives 0.18% as carded, but that
+  number is driven by W41's sparse binary event dose alone (2.3% of rows; r 0.25% there is a
+  3.5-point six-month effect per event month), so it is **not read as a common-r bound**; the
+  working figure is **about 0.6-0.7% without W41 (post hoc; 0.62%, calibrated 0.66%), 1.1% with
+  every outside dependence bounded**. Sparse event doses (W41-like) stay out of common-r tallies
+  until an effect-size yardstick for event doses exists; equity and bond are not pooled. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -319,7 +340,15 @@ and run this repo; open pull requests are listed under "Still open".
   1.5-3.9%), and on the 3-month overlapping designs of W72 (333 rows) and W75 (249 rows) too
   (#373: 1.9-4.7%, "both" 1.7-3.4%; W75 was gated on a sized rule; skewed and spiky doses on a
   200-row 12-month design 3.3-4.8% against 4.88%, under the line with little room); no rule
-  change. A null for the t itself (#371: the real dose kept, the outcome and
+  change. **Step-shaped doses** (trailing Hill / order statistic / maximum over 252 daily bars,
+  as W93's, 37% zero weekly changes) do not break the surrogate families (#379, methods): on
+  W93's real SPY rows the full single-series rule false-passes 3.2-3.8% (synthetic step doses)
+  and 4.6% (W93's own dose rotated; block SE about 1.2-1.7 points) against a 5.9% line; phase
+  and IAAFT rank alone are about right (4.4-5.8%), steps moving them by at most 1 point; the
+  shifted family alone is liberal (rank alone 17-23%; with t >= 2, 8.0% on the real dose, about
+  one block SE above the line). Lead's call: no protocol change; that 8.0% supports (does not
+  show) keeping the surrogate family gating for doses with acf1 >= 0.8, as now. A W93-like gate
+  has low power (34% at r2 1% on the real dose). A null for the t itself (#371: the real dose kept, the outcome and
   its controls block-permuted within the regimes cut at 2009-01) holds size where those
   families and the status quo fail (D46 step 3.5 / 4.8% against 16.6%; largest 7.8% against a
   7.5% line, one borderline cell), with 8-15 points more power on the weekly designs and 4-8
@@ -353,7 +382,8 @@ and run this repo; open pull requests are listed under "Still open".
   `leverage-load` (#349, new), W85 `crowding-load` (#349, W22's mechanism) and W86
   `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), W88 `dealer-cushion`
   (#364, W9's mechanism), W89 `foreign-tide` (#367, W23's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
-  `duration-sink` (#365, new) and W93 `fear-quake` (#370, new), each counting by
+  `duration-sink` (#365, new), W93 `fear-quake` (#370, new), W95 `vault-flow` (#381, W23's
+  mechanism) and W96 `wage-cover` (#381, new), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
@@ -362,9 +392,9 @@ and run this repo; open pull requests are listed under "Still open".
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 133 = 0.00075 (counted again by summary-25 in `gate-null.md` on main: its
-  verdict table's 79 rows through W79 and R64, plus W80-W91 and W93 in the count sections, the
-  last "Count after W93"). wide-57 (#370) closed one direction: methods from other sciences
+  test: p < 0.10 / 134 = 0.00075 (counted again by summary-26 in `gate-null.md` on main: its
+  verdict table's 79 rows through W79 and R64, plus W80-W91, W93, W95 and W96 in the count
+  sections, the last "Count after W95 and W96"). wide-57 (#370) closed one direction: methods from other sciences
   applied to the book's own prices (each is a transform of the asset's own price, and each
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
