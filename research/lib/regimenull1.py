@@ -134,8 +134,18 @@ def design_d86() -> tuple[Design, dict[int, float]]:  # pragma: no cover - needs
     z = np.column_stack([np.ones(len(ms))] + [[rows[int(m)][1][k] for m in ms] for k in w.CTRL])
     g0 = max(int(ms.min()) - max(SHIFTS_W) - 52, min(v86))
     d = Design(
-        "D86", ms, y, z, 4, SHIFTS_W, wk(date(2009, 1, 1)), wk(date(2013, 12, 31)),
-        0.966, 0.01, 1, g0,
+        "D86",
+        ms,
+        y,
+        z,
+        4,
+        SHIFTS_W,
+        wk(date(2009, 1, 1)),
+        wk(date(2013, 12, 31)),
+        0.966,
+        0.01,
+        1,
+        g0,
     )
     return d, v86
 
@@ -150,8 +160,18 @@ def design_d58() -> tuple[Design, dict[int, float]]:  # pragma: no cover - needs
     if len(dose) != len(x):
         raise ValueError("W58 dose: more than one date per week")
     d = Design(
-        "D58", c, des.y, des.z, 4, SHIFTS_W, wk(date(2009, 1, 1)), wk(date(2013, 12, 31)),
-        0.68, 0.01, -1, int(c.min()) - max(SHIFTS_W) - 52,
+        "D58",
+        c,
+        des.y,
+        des.z,
+        4,
+        SHIFTS_W,
+        wk(date(2009, 1, 1)),
+        wk(date(2013, 12, 31)),
+        0.68,
+        0.01,
+        -1,
+        int(c.min()) - max(SHIFTS_W) - 52,
     )
     return d, dose
 
@@ -163,8 +183,18 @@ def design_d46() -> tuple[Design, dict[int, float]]:  # pragma: no cover - needs
     gates = {g.gid: g for g in gatenull4.load_gates()}
     g = gates["W46"]
     d = Design(
-        "D46", oc.months, oc.y, oc.z, oc.lags, SHIFTS_M, mi(2009, 1), mi(2013, 12),
-        0.98, 0.05, -1, int(oc.months.min()) - max(SHIFTS_M) - 52,
+        "D46",
+        oc.months,
+        oc.y,
+        oc.z,
+        oc.lags,
+        SHIFTS_M,
+        mi(2009, 1),
+        mi(2013, 12),
+        0.98,
+        0.05,
+        -1,
+        int(oc.months.min()) - max(SHIFTS_M) - 52,
     )
     return d, dict(g.dose)
 
@@ -429,9 +459,7 @@ def w86_decomposition(
         f"{(np.mean(pre) - on.mean()) / sd:+.2f} SD of the gate-row dose",
     ]
     for lab, mask in (("rows from 2010-09-01", late), ("rows before 2010-09-01", ~late)):
-        r = real_families(
-            d.c[mask], d.y[mask], d.z[mask], d.lags, dose, d.shifts, d.cut
-        )
+        r = real_families(d.c[mask], d.y[mask], d.z[mask], d.lags, dose, d.shifts, d.cut)
         out.append(
             f"- {lab} ({int(mask.sum())} rows): true t {r['t'][0]:+.2f}; F0 median "
             f"{np.nanmedian(r['F0']):+.2f} ({int((r['F0'] < 0).sum())} of 40 negative); F1 median "
