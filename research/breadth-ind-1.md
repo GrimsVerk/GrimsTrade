@@ -64,8 +64,9 @@ descriptive):
 | 182 days after the trough: `tsmom12` = `bw-ew` | -3.3 | +0.5 | -0.4 | +0.3 | 0.0 |
 | 182 days after: equal weight | +62.0 | +39.7 | +35.6 | +11.1 | +54.1 |
 
-The atlas 2b split on the industries (out-of-trend industries, equal weighted, Friday to
-Friday, per unit, % a year; above bills in brackets; share of Fridays per state):
+The atlas 2b split on the industries (descriptive, listed on the card under "Reported, not
+bars"; out-of-trend industries, equal weighted, Friday to Friday, per unit, % a year; above
+bills in brackets; share of Fridays per state):
 
 | State (share) | 1927-2025 | 1927-61 | 1962-2001 | 2002-25 |
 |---|---:|---:|---:|---:|
@@ -75,6 +76,9 @@ Friday, per unit, % a year; above bills in brackets; share of Fridays per state)
 | in-trend industries, on | +13.9 (+10.7) | +18.3 (+17.1) | +13.0 (+7.3) | +9.6 (+7.9) |
 
 ### What it says
+
+The verdict (bars and kill) is the card's. The mechanism readings in points 1-3 below are post
+hoc: drawn from the descriptive tables above after the result was known, not tested.
 
 1. **The havens were not the whole problem.** On a haven-free stock book the switch still
    gives up the slow-bear insurance (1929-32 -39.4 against -23.5; 2000-02 -20.1 against -13.3;
@@ -107,13 +111,16 @@ Friday, per unit, % a year; above bills in brackets; share of Fridays per state)
 breadth on the six) loses its motivation: its premise was that the switch works where the
 breadth count is not polluted by havens, and here, with no havens, it does not. No change to
 the live rule or the paper books. Counts: no new mechanism, no gate, no new pick (the switch's
-row here is `robustness`; the two `baseline` rows add 2 to the register's selectable count).
+row here is `robustness`; the two `baseline` rows add 2 to the register's selectable count:
+N 1,187 to 1,189, N_eff about +0.9 at rho 0.55, z needed 4.7176 to 4.7181, so the bar stays
+z >= 4.72 and does not move materially).
 
 ### Follow-ups
 
 1. (Close) combo-3 follow-up 1 (haven-aware breadth on the six): recommend dropping it; this
    test removed the havens and the switch lost more, not less. If anyone still wants it, it
-   needs a new reason, not this one.
+   needs a new reason, not this one. Lead's call after review: dropped (next-steps.md,
+   combo-3's entry).
 2. (DEEPER, descriptive, cheap) The 1962-2025 "off"-week rebound of out-of-trend industries
    (+14.6 / +11.7% a year per unit) is the cost of `tsmom12`'s late buy-back already known
    (SUMMARY: "it buys back late"); a check that it is the same weeks as insure-1's "after the
