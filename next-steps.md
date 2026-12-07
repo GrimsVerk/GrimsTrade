@@ -539,9 +539,30 @@ desktop lanes. A desktop lead may run beside it: do not reuse the lane names bel
   - WIDER: M6 `capacity-drop` (score 5; a hinge of FRED `TCU`, 1967 on; W36's mechanism, low prior).
   - WIDER: M8 `forecaster-switching` on the Livingston Survey (Philadelphia Fed; about 146 surveys, kill-only; settle F1 on the card first).
   - WIDER: M3 `order-bullwhip` if a keyless pre-1992 orders and shipments series exists on an allowed host (W48's mechanism).
-  - DEEPER (method): the wave in k of the shifted family on single-series gates with a 60-month-detrended slow dose and a 12-month outcome (W46, W77, W80): a planted-null size study, and whether shifts should stop short of the detrending window.
+  - DEEPER (method): the wave in k of the shifted family: DONE, shift-wave-1 below.
   - DEEPER (cloud data, owner or lead): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
   - Parked with the reason: M2 `underwriting-cycle` (`api.bls.gov` blocked), M9 `narrative-r0` (`wikimedia.org` blocked), M4, M7, M13 (score 3 or less), M5 (sign unclear); filtered M10, M11, M12.
+- DONE shift-wave-1 (DEEPER methods lane, cloud, 2026-12-07 about 06:55-07:40 UTC; wide-49's
+  "wave in k" follow-up; simulation, no download; record `research/shift-wave-1.md`, card
+  `research/cards/shift-wave-1.md`, code `research/lib/shiftwave1.py`): on W80's real rows (and
+  the same rows with a 1-month outcome, and W51's rows) the dose was replaced by null doses
+  with and without the 60-month own-norm step, 27 cell-arms x 4,000 draws. **Verdict**: the
+  own-norm step makes the wave **partly** (it turns the offset family of a trending series into
+  a wave, 1.5-2.4 times the level arm's slow-wave size, but level doses with a memory of a year
+  or two wave as much and a white-noise dose already waves on a 12-month outcome). The
+  shifted rank alone **is mis-sized** on such doses: rank <= 2 of 41 in 9.8-17.4% of null draws
+  (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum), 6.7-7.5% even for a white-noise
+  dose on the 12-month outcome (4.4% on a 1-month outcome); the step lowers it against the
+  level dose (by 2.0-8.8 points). A big wave goes with a better-sized rank, a tight family with
+  a worse one. With t >= 2: 2.0-4.6% on W80's design, 5.9-6.4% on W51's 406 rows; **"both" (with
+  the IAAFT rank) 1.5-3.8% everywhere: no rule change, no verdict or count change, nothing
+  adopted.** No other shift set (inside the window, beyond it, k 125..203) is sized. W80's own
+  wave is ordinary in size (82nd-85th percentile), unusually clean (LF at the 97th).
+  Proposed only: record convention (a wave is expected, the shifted rank is never rank / 41 on
+  an overlapping outcome); do not move the shifts.
+  - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+  - DEEPER (shift-wave-1): a dependence-corrected shifted p-value (effective number of placebos from the family's own smoothness), sized on this lane's stored design first; low priority while "both" holds.
+  - WIDER (shift-wave-1; needs the desktop cache): the same paired study on a panel DK design with an own-normed dose (W39, W55, W56).
 - IN FLIGHT wide-50 (WIDER; started 2026-12-07 07:50 UTC; branch `wide-50`): part A cards and gates ONE of wide-49's carried candidates (M6 `capacity-drop` or M8 `forecaster-switching`; the choice and its reason go on `research/cards/wide-50.md`, pushed before any outcome number); part B scores about ten mechanisms from fields no wide lane used, none gated. Record `research/wide-50.md`.
 
 ## Lane queue (each from `main`)
