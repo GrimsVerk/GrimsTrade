@@ -1210,6 +1210,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
+- DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
+  yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
+  gate's implied position** (planted DK t shift / sqrt(years)). On it W41 (IR 1.40 at r 1%, the
+  others 0.26-0.51) no longer carries the equity tally: **eleven equity gates with W41 in rule out
+  a common IR of about 0.26 or more at 95%** (bounds 0.33-0.36; without W41 0.29; leave one out
+  largest W39 +20%, W41 +10%, under the card's 25% line). Bond (secondary) 0.39. Also fixed
+  tally-3's report bug (`js["bond"]` overwritten; JSON regenerated, all numbers unchanged) and
+  added one post hoc Limits line to `tally-3.md`. Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): cite both
+    yardsticks; for panel sets that mix event and continuous doses the common-IR reading is the
+    headline ("equity: common IR >= ~0.26 ruled out at 95%, 0.33-0.36 with dependence bounded;
+    bond: >= ~0.39"), the common-r readings kept beside them for comparability (tally-2 0.81%;
+    tally-3 equity 0.18% carded / about 0.6-0.7% without W41 / 1.1% bounded; bond about 1.7%).
+    Caveat until the DK-lag follow-up below is done: a finite-lag DK can overstate slow-dose
+    gates' IR at a given r. Counts unchanged (main after #381: 134 mechanisms, 94 gates, bar
+    0.00075).
+  - DEEPER (tally-4): IR map robust to the DK lag choice for the slow-dose gates (longer Bartlett
+    window or non-overlapping annual position returns).
+  - WIDER (tally-4): tally-3's open additions (W64, R64, W74, R53) enter directly on IR.
+
 - DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
   #347's 26 markets, fitted monthly trends on rulec-speed-2's GJR (AR(1) drift, switching drift)
   give expected pooled rule-C gap G +0.021 / +0.024 and stationary block bootstraps of the real
