@@ -542,6 +542,7 @@ desktop lanes. A desktop lead may run beside it: do not reuse the lane names bel
   - DEEPER (method): the wave in k of the shifted family on single-series gates with a 60-month-detrended slow dose and a 12-month outcome (W46, W77, W80): a planted-null size study, and whether shifts should stop short of the detrending window.
   - DEEPER (cloud data, owner or lead): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
   - Parked with the reason: M2 `underwriting-cycle` (`api.bls.gov` blocked), M9 `narrative-r0` (`wikimedia.org` blocked), M4, M7, M13 (score 3 or less), M5 (sign unclear); filtered M10, M11, M12.
+- IN FLIGHT wide-50 (WIDER; started 2026-12-07 07:50 UTC; branch `wide-50`): part A cards and gates ONE of wide-49's carried candidates (M6 `capacity-drop` or M8 `forecaster-switching`; the choice and its reason go on `research/cards/wide-50.md`, pushed before any outcome number); part B scores about ten mechanisms from fields no wide lane used, none gated. Record `research/wide-50.md`.
 
 ## Lane queue (each from `main`)
 
