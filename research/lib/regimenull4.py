@@ -412,10 +412,13 @@ def one_gate(
     st = bool(step_mask(dx, brk, c, cut, window)[0])
     fl = bool(flag_mask(dx, dy, sign, c, cut)[0])
     tn_pass = p <= 2 / 41
+    na = pre_n < MIN_SIDE or post_n < MIN_SIDE
+    dxs = "n/a" if na else f"{dx[0]:+.2f}"
+    dys = "n/a" if na else f"{dy[0]:+.2f}"
     return (
         f"| {gid} | {len(c)} ({pre_n} / {post_n}) | {t0[0]:+.2f} | {np.median(nl):+.2f} | "
-        f"{p:.3f} | {'pass' if tn_pass else '**fail: K kills**'} | {dx[0]:+.2f} | "
-        f"{dy[0]:+.2f} | {c[brk[0]] // 12}-{c[brk[0]] % 12 + 1:02d} | {'yes' if st else 'no'} | "
+        f"{p:.3f} | {'pass' if tn_pass else '**fail: K kills**'} | {dxs} | "
+        f"{dys} | {c[brk[0]] // 12}-{c[brk[0]] % 12 + 1:02d} | {'yes' if st else 'no'} | "
         f"{'FLAG' if fl else 'no'} | {'**kills**' if st and fl else 'no change'} |"
     )
 
