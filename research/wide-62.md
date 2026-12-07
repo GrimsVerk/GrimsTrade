@@ -149,9 +149,12 @@ of negative real-output growth in the quarter after the survey quarter; controls
   disagreement as uncertainty on inflation and bonds, or W44's data-uncertainty premium);
   **W104 under W36's mechanism** (the counter-cyclical / output-gap premium through a survey
   probability of a downturn; reviewer option new).
-- As proposed: **136 mechanisms, 29 tested by a strategy, none passed; 98 gates (main's 96 plus
-  W103 and W104), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
-  bar 0.10 / 136 = 0.00074.** If W103 goes under W24's or W44's mechanism: 135 mechanisms, 98
+- Main moved while the lane ran: #390 (wide-61, W101 under W48's mechanism, W102 new) took
+  `main` to 136 mechanisms and 98 gates (merged into this branch before the PR was marked ready;
+  the card's carried-in count, 135 / 96, was right at launch). As proposed, on that main:
+  **137 mechanisms, 29 tested by a strategy, none passed; 100 gates (main's 98 plus W103 and
+  W104), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
+  0.10 / 137 = 0.00073.** If W103 goes under W24's or W44's mechanism: 136 mechanisms, 100
   gates, bar 0.00074. The lead decides.
 
 ## Follow-ups (not done here)

@@ -1137,12 +1137,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   2025-12 is flagged (the 2025-12-19 extra listed as not counted); the old code stopped checking
   TLT. Tests: extra-only month flagged, regular plus extra normal, weekend-shifted 15th not
   flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands).
-  - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
+  - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
   - divcheck-2 merged; wiring into the runner remains an OWNER decision (with the TLT
     2026-12-01 missing distribution).
-  - CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
+  - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
     timing or cadence) still exits 0, with only a "Not checked" line. Seen in a review with
     synthetic data: a monthly fund that moves its pay date for more than a quarter of the
     months, or one with extras in a third of its months (the cadence step: median gap 18
@@ -1187,6 +1187,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (tally-3): an effect-size yardstick for sparse event doses (per-event effect in outcome
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
+- DONE tally-joint-1 (DEEPER / meta lane, PR #385; descriptive, post hoc by construction;
+  `research/tally-joint-1.md`): tally-2's follow-ups 1 and 2. Every gate drawn as a shared-phase
+  surrogate on its own span, phases re-fitted from a joint union draw (J3), for the five quarterly
+  gates and W38 / W39 / W41n. **No variant passes both checks:** J3 keeps the marginals (W56 / W59
+  back to their own runs; W53 off by 3.2 SE, same law by construction) but loses part of the
+  dependence (W55-W56 +0.31 against +0.67); smoothing the phases (J3s8) keeps the dependence and
+  wrecks the marginals. **J3, no calibration: r95 0.84% (MC 0.81-0.88%), r90 0.65%** for
+  tally-2's eight; leans low, so with tally-2's calibrated ~0.9% it brackets **about
+  0.84-0.91%**. **W38 / W39 drawn jointly change nothing** (dose correlation -0.000, t +0.05;
+  0.84% either way): only W57's independence remains (S1 1.00%). Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the common-r
+    headline for tally-2's eight continuous-dose gates is "about 0.84-0.91% at 95% (J3
+    uncalibrated 0.84%, tally-2 calibrated 0.91%)", confirming tally-2's "about 0.8-0.9%"; S1
+    (1.00%, W57 bounded against the five) replaces S2 (1.10-1.13%) as the "nothing assumed"
+    reading, since W38 / W39 drawn jointly show no dependence (W57 is the only independence
+    assumption left). The IR yardstick (tally-4) stays the headline for mixed event / continuous
+    sets. Counts unchanged (main: 134 mechanisms, 94 gates, bar 0.00075).
+  - DEEPER (tally-joint-1): a surrogate family local in time (pairwise-overlap draw, block or
+    wavelet surrogates) that could keep dependence and marginals together; a second union stream
+    for W53 / W54 to settle their 3-SE gap.
 
 - [folded: summary-26] DONE rulec-speed-2 (#382, DEEPER methods, post hoc; rulec-speed-1 follow-up, do not redo):
   (A) GJR-GARCH-t with leverage, and the same with a drift tied to volatility level and shocks,
@@ -1209,6 +1229,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the line is no evidence, and a rule-X fail within it is only weak evidence against the fast
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
+- DONE regime-null-3 (DEEPER methods lane, confirmatory, PR #378; `research/regime-null-3.md`):
+  regime-null-2's t-null (TN) under a fixed cut list K = (2009-01-01) for every gate, fresh seed
+  7301, 3,000 nulls a cell, W88's design added, the gate's phase / IAAFT legs sized. Verdict
+  under the card: **not proposed**. TN alone sits at the line on the dip cells (D46f D 7.7%,
+  D46 D 7.4%; SE 0.5); D86f R comes in under it (7.0 / 7.1%). In the full rule TN-both holds
+  size (max 4.4%) but gains nothing on the weekly designs and loses 6.4 points on D46; the
+  kill-only K (SQ-both and TN) loses 6.9 there. Post hoc: the status-quo full rule SQ-both is
+  oversized on D46's 2009 step (10.2%) and dip (9.4%). Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review): per the card, TN is not adopted in
+    any form and K is not adopted; the gate stays as it is. The post hoc SQ-both oversize
+    (10.2% / 9.4% on D46's step / dip) is taken seriously: queued as the next lane
+    `regime-null-4` (below). Counts unchanged (134 mechanisms, 94 gates, bar 0.00075).
+  - DEEPER (regime-null-3): K on the panel DK designs and on the real rows of the slow monthly
+    gates, or a cheaper kill for that class (the #272 flag made gating when the dose has a 2009
+    step); card first. QUEUED (lead 2026-12-07) as lane `regime-null-4`: size K and, as the
+    cheaper alternative, a gating #272 regime flag for doses with a 2009 step, on the panel DK
+    designs and the real rows of the slow monthly gates.
+  - DEEPER (regime-null-3, low): a dose-derived cut (one change point in the dose, fixed rule)
+    sized on the dip cells, per-sim index maps, fewer sims.
 
 - [folded: summary-26] DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
   yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
@@ -1264,6 +1303,99 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     tested by a strategy, 96 gates, five kill-only passes, bar 0.10 / 135 = 0.00074. The
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
+- DONE eng-divcheck-3 (engineering, offline; no try logged; runner untouched; PR #384):
+  #377's review items in `scripts/check-distributions.py`. (1) New exit 3 "needs a look" (nothing
+  missing, but a ticker that stores distributions is not checked, or a month was counted on a row
+  more than one session off the learned window), with a "Needs a look:" result line; exit codes
+  0/1/2/3 are in the docstring and `--help`. (2) The window is learned only from fully stored
+  months with exactly one distribution, as the narrowest run of sessions holding 4/5 of them, so
+  up to one month in five (a late regular row, or an extra-only month near the window) cannot
+  widen it for every other month; four or fewer months: nothing left out. An extra within 7 days
+  of the window still cannot be told from a late regular row: that month counts as present, noted
+  late/early, and exits 3. (3) The cadence uses one ex-date per paying month, so extras in a third
+  of the months no longer break it. (4) A moved pay date: if from some month on at least 3 months
+  fit their own window and at least 3/4 of the (at least 3) earlier months lie more than a session
+  outside it, the window is learned from that month on, the summary says "pay date moved", and
+  earlier months are not checked; until 3 months on the new calendar are fully stored they show
+  as MISSING (exit 1). Old vs new on synthetic records: scattered pay dates and gaps in a third of
+  the months, exit 0 -> 3; extras in a third of the months, not checked -> learned (gaps flagged);
+  an extra-only month on session 4 widened the window to 1-4 and hid a later gap (exit 0) -> window
+  1, gap MISSING; moved last 4 months, 4 false MISSING -> learned; moved last 10/12, not checked
+  (exit 0) -> learned. On `origin/paper-trail` (bars to 2026-12-04): TLT 2026-12 MISSING (exit 1)
+  as before; SPY window 14-15 (was 13-15; its one session-13 month left out, deadline unchanged),
+  QQQ 15-16 (was 14-16); GLD pays none. Counts unchanged. Still not wired into the runner (OWNER).
+  - OWNER (when wiring): exit 3 also fires for a newly added ETF with fewer than 4 stored
+    distributions (too little history) until it has some; treat 3 as a note, not a failure, or
+    skip young tickers.
+  - Lead's call (review of #384): a month counted on a late/off-window row keeps exiting 3;
+    otherwise an extra near the window would hide a gap at exit 0.
+  - DONE (fix below). CODE (eng-divcheck-3 review, before wiring; was "low priority"): months before a learned
+    move are not checked at all, and `_move` fires without a real move on "nth weekday"
+    calendars (SPY/QQQ's own: the 3rd Friday drifts over sessions 11-15 from year to year).
+    Synthetic 3rd-Friday quarterly records, no move planted, show a "pay date moved" summary at
+    some record lengths (e.g. a record starting 2024 from 2027-09 on). In a 3000-record fuzz
+    (monthly/quarterly/semiannual, nth-weekday or fixed-session, one dropped row, random extras)
+    181 records showed a false move and 60 that exited 1 on main (a real gap) exit 0 here, the gap
+    lying before the "move". Checking months before `since` against the old window
+    (`Cadence.before`) instead of skipping them takes that to 0 in the same fuzz (3 tests that
+    assert "earlier months are not checked" would change). Also: on clean 3rd-Friday records
+    the 4/5 window plus one session of slack notes "early" rows (exit 3) at about half of the
+    record lengths when the record starts in 2024; expect SPY/QQQ exit 3 notes from ~2027-28.
+  - DONE eng-divcheck-3 review fix (same PR, commit 89a79ef): months before a learned move are
+    checked against the window learned from them (`Cadence.before`; noted "before the move"),
+    and a move also needs those earlier months to fit a window of their own (a fuzz record had
+    an old window of sessions 8-21, from two months plus an extra-only one, that let an extra
+    stand in for a gap). Tests: review case F (gap 2023-05, move from 2024-01: exit 1), the
+    scattered-earlier-months record, the 3 moved-pay-date tests now assert earlier months are
+    checked, and a seeded 400-record fuzz against #377's script (git 2acbae0): no record #377
+    flags exits 0 (all 6 new or changed tests fail on bd3dc79). Own fuzz, 9000 records, no move
+    planted: 1 -> 0 none, 1 -> 3 16 (unchecked), 0 -> 1 126, every one a month with no regular
+    row; with moves planted (20%), each 1 -> 0 record is a #377 false MISSING on a row paid on the
+    new calendar. Still about 4% of no-move records print a false "pay date moved" summary
+    (harmless to the exit code now). On paper-trail: TLT 2026-12 MISSING, exit 1, unchanged.
+  - CODE (eng-divcheck-3 review, before SPY/QQQ notes appear ~2027-28): model "nth weekday"
+    payers as a calendar-day offset from an anchor weekday (SPY: the 3rd Friday, Thursday when
+    that Friday is a holiday as on 2026-06-18; QQQ: the Monday after the 3rd Friday, which is the
+    3rd Monday in Sep 2026 and the 4th in its other months, so "same weekday-of-month" alone
+    does not fit QQQ), with per-month session windows, and run `_move` in offset units. Not done
+    here: not cheap (per-month windows, holiday mapping, move detection in new units).
+
+- DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
+  #347's 26 markets, fitted monthly trends on rulec-speed-2's GJR (AR(1) drift, switching drift)
+  give expected pooled rule-C gap G +0.021 / +0.024 and stationary block bootstraps of the real
+  returns +0.022 (mean block 252) / +0.016 (Politis-White), against the real +0.048; none reaches
+  the 0.026 line; the trend sleeves earn more than the real one. Readings: `ar-drift` partly,
+  `ms-drift` reproduces (wider spread, not a moved centre), both bootstraps do not. UST10, UST30,
+  FX-GBP, FX-SEK and CPER (high) are outliers in all six models so far, USO (high) and IBGS
+  (low) in five of six (not in rulec-speed-2's `gjr-edge`; corrected at review). Nothing
+  re-scored; counts unchanged (4 note rows).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the rule-C vs
+    rule-X explanation line closes after this lane (history length, volatility dependence,
+    trends and a block bootstrap all fall short of the real +0.048); rule X stays the headline
+    rule; the reworded reading note stands. No trend-dgp-2; the early-k and outlier-divergence
+    follow-ups are not queued. Counts unchanged (main after #387: 135 mechanisms, 29 tested by a
+    strategy, 96 gates, five kill-only passes, bar 0.00074).
+  - DEEPER (trend-dgp-1, LOW priority; the only C-X item still queued): order beyond a year: per
+    market, real G against G with the two halves of the history swapped or time-reversed.
+
+- DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
+  nine candidates screened on data and look-ahead before any number; two gated, both dead.
+  W101 `invest-rate` (real business fixed investment over real output as known, Philadelphia Fed
+  RTDSM quarterly vintages, against its own ten years; Cochrane 1991 q-theory, predicted b < 0):
+  t -0.54, ranks 31/41 shifted and 17/41 phase; halves +1.88 / -2.84 (post hoc: sign flips);
+  Cochrane's level on today's data -1.42 (shown only). W102 `public-capital` (government
+  investment over the prior year's government stock, FRED revised; Belo and Yu 2013, predicted
+  b > 0): t -0.05, ranks 4/41 shifted (narrow, all-negative null) and 18/41 IAAFT; 2011-2025
+  -1.60. Downloads 0.5 MB. Card's counting proposal: W101 under W48's mechanism, W102 new.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W101 counted
+    under W48's mechanism (q-theory investment); W102 counted new (public capital, Belo and Yu
+    2013). On main after #387 (135 mechanisms, 96 gates): 136 mechanisms, 29 tested by a
+    strategy, 98 gates, five kill-only passes, bar 0.10 / 136 = 0.00074. W102's dose came from
+    FRED; lane fred-exit-1 (owner rule 2026-12-07) may re-source it from primary BEA tables, the
+    verdict is not expected to change.
+  - No WIDER follow-up in this pool: the physical side is close to spent for single-series US
+    gates (most meters are W36's or W48's). A cross-country investment-rate panel only if a lead
+    appears.
 
 - DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
   risk-premium states, eleven candidates screened on data and look-ahead before any number; two
@@ -1273,7 +1405,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   and 24/41 phase. W104 `anxious-index` (mean probability of a fall in real output next quarter,
   counter-cyclical premium): t +0.20, ranks 29/41 and 19/41; without 2008-09 .. 2009-06 -0.10.
   Downloads 0.82 MB. Card's counting proposal: W103 new (options W24's or W44's), W104 under
-  W36's mechanism; as proposed 136 mechanisms, 98 gates, bar 0.00074. Follow-ups: none (the
+  W36's mechanism; as proposed, on main after #390 (136 / 98): 137 mechanisms, 100 gates, bar
+  0.10 / 137 = 0.00073. Follow-ups: none (the
   Livingston expected-growth candidate is W104's reading at half the frequency: not recommended).
 
 ## Lane queue (each from `main`)
@@ -1433,8 +1566,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
    is a test case: the current rule errs toward b > 0 there, 5.1%) was sized by regime-null-1
    (#360): none meets the bar, a break moves the true t itself; the t-null runs as lane
-   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run queued as
-   `regime-null-3`); (b) a smoothing gate for new cards: run
+   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run `regime-null-3`
+   done, #378: TN not proposed, K not adopted; `regime-null-4` queued for SQ-both's oversize on
+   slow monthly doses with a 2009 step); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
