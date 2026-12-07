@@ -22,6 +22,7 @@ SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
+YALE_IMM_PIN = "data-wide-2/yale/2026-11-25"  # Yale ICF files (IMM Totaldata.csv); never committed
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:
