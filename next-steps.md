@@ -37,6 +37,93 @@ no owner action left), and sites that refuse scripts (fetched by the CoS browser
 the terms allow). A lane adds an entry here only when it needs the owner's hands, for example
 data-exit-1 if its Yahoo exit design needs a new account or an Actions secret.
 
+## Fetch list for the CoS browser agent
+
+Owner ruling 2026-12-07 (`docs/DECISIONS.md`): sites that refuse scripts are fetched by the
+Chief of Staff's browser agent, by hand in a browser, where the site's terms allow it; lanes
+never fetch these hosts themselves. Save every file under
+`<cache_root>/manual-2026-12-07/<source>/` (the cache root from `local.toml`; never committed)
+and add a line per file to `<cache_root>/manual-2026-12-07/MANIFEST.txt`: source, URL, file
+name, size, sha256, UTC time. **Downloads are delayed** (2026-12-07: the browser extension is
+not connected), so every lane below stays parked until its files are in the manifest. Worked
+out from the records that name each source (lane `owner-list-1`, from the records and the
+cached NBER chapter page, no network); most wanted first.
+
+1. `nber/` NBER Macrohistory m11005, American railroad stock prices, the RAW index
+   (01/1855-07/1914, 12/1914-01/1937). URLs:
+   `https://data.nber.org/databases/macrohistory/rectdata/11/m11005.dat` and
+   `https://data.nber.org/databases/macrohistory/rectdata/11/docs/m11005.txt`. Save as
+   `m11005.dat` and `m11005.txt`, and ALSO copy both to `<cache_root>/e4-indep-1/nber/`, where
+   `research/rail-1.md` (steps 1-2) and `research/lib/rail1.py` expect them (about 40 KB).
+   Why: rail-1 (#242) ran no rule because the cached m11005a is Macaulay's smoothed curve; the
+   raw index is the only unspent pre-1871 US stock series (Lane queue 3(c), own-vol's clean
+   independent stock data, 8(b)). Low value (about 14 years of one market). Parked until there.
+2. `nber/` NBER Macrohistory m13033a, US long-term government bond yield 1919-1944. URLs:
+   `https://data.nber.org/databases/macrohistory/rectdata/13/m13033a.dat` and
+   `https://data.nber.org/databases/macrohistory/rectdata/13/docs/m13033a.txt`. Save as
+   `m13033a.dat`, `m13033a.txt`. Why: invest-rescore-1's DEEPER follow-up (a clean monthly US
+   long-bond yield 1919-1944 lets the bond sleeve back into 1927-1953 for a full (b);
+   `research/invest-rescore-1.md`, data-long-1's source table). Low value.
+3. `finra/` FINRA margin statistics, page
+   `https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics`: the
+   monthly margin-statistics spreadsheet linked there (debit balances in customers' securities
+   margin accounts, full history). Save the file under its own name plus the page as
+   `margin-statistics-page.html`; read the site's terms of use first. Why: wide-29 Q3
+   `margin-leverage` (score 4, parked on data: finra.org blocks scripts, `research/wide-29.md`
+   item 2) and parked-gates-1's Y5 source (`research/parked-gates-1.md`; W33 was gated on the
+   Z.1 substitute and is dead, do not redo it). Parked until there.
+4. `worldbank/` World Bank Commodity Price Data ("Pink Sheet"), monthly prices:
+   `https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx`
+   (CC BY 4.0; `research/lib/long_x_fetch.py` `PINK`). Save as `CMO-Historical-Data-Monthly.xlsx`
+   and copy to `<cache_root>/data-long-3/worldbank/2026-12-07/`, where `long_x.parse_pink`
+   reads it. Why: metals and softs from 1960 as monthly averages (data-long-3), platinum back to
+   the 1970s for survey-8's metal idea, a second long gold beside the datahub series
+   (asset-ledger-1). Parked until there.
+5. `measuringworth/` MeasuringWorth, the Dow Jones Industrial Average dataset page
+   (`https://www.measuringworth.com/datasets/DJA/`) and its terms: save the page and any terms
+   page as text (`dja-page.txt`, `terms.txt`). Download the daily DJIA file only if the terms
+   allow this use (the footer read by stale-checks-1: "may be used for non-profit educational
+   purposes if proper credit is given"; nothing on downloads). Why: stale-checks-1 (#220) took
+   its point series from an OCR of Schwert's appendix because MeasuringWorth's terms were
+   unclear (`research/stale-checks-1.md`, Lane queue 7(b)). A cross-check only; low value.
+6. `parlgov/` ParlGov licence: the Harvard Dataverse dataset page
+   `https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/2VZ5ZC`, its
+   "Terms" tab, saved as `dataverse-terms.txt` (no data file needed: wide-25's
+   `view_cabinet.csv` is cached). Why: wide-25 (#221) and w41-neg-1 used ParlGov but its licence
+   was never read (bot challenge), so nothing ParlGov-derived may be committed beyond statistics
+   until it is (`research/wide-25.md` "Data terms", Lane queue 7(c)).
+7. `nber/` NBER Macrohistory chapter IV (prices), single commodities that start before 1890
+   (27 series; ids from the chapter page cached by data-wide-2): m04001a m04002 m04003 m04005
+   m04006a m04007 m04008 m04009 m04009a m04009aa m04011a m04012a m04012b m04013a m04015a
+   m04016a m04017 m04092a m04101a m04115 m04117a m04118b m04142a m04142c m04149 m04161 m04181.
+   Per id: `https://data.nber.org/databases/macrohistory/rectdata/04/<id>.dat` and
+   `.../rectdata/04/docs/<id>.txt`, saved under the same names in `nber/ch04/`. Why:
+   data-wide-2's rank 3 (a single-commodity trend pool 1841-1912, before the 1913 PPI groups
+   pooled-2 used; `research/data-wide-2.md`). No lane is carded yet, so last priority. The 59
+   further single-commodity series that start 1890-1903 (mostly the BLS wholesale block) are left
+   until a carded lane asks for them.
+8. `oecd/` OECD Main Economic Indicators share prices, dataflow
+   `OECD.SDD.STES,DSD_STES@DF_FINMARK` (OECD Data Explorer, "Financial market" data; measure
+   share prices, monthly, every reference area, full history), exported as CSV
+   `oecd-mei-share-prices.csv` (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
+   emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
+   wanted"). Last priority.
+
+Dropped (no record needs them; say so if a lane later does):
+- Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
+  1804-1914): only listed in data-wide-2's source table (row 12), not ranked, no lane or follow-up
+  asks for it (Sweden is in JST and the BIS sets already).
+- IMF IFS via DBnomics (exchange rates, bond yields, share prices): data-wide-2 rank 7 suggests
+  devaluation episodes, but the insurance on floating FX is done (#222, exposure only) and an
+  emerging-currency pool would first need a peg classification nobody has; no lane asks for it.
+  If one does, IMF's own data portal by hand, not DBnomics (its robots.txt disallows all).
+- NBER chapters XI/XIII non-US bonds (data-wide-2 rank 8) and CBOE SPXTR (Lane queue 6): no
+  record or lane needs them (BoE consols, Norges Bank and JST bonds cover the bond insurance
+  tests, #219, #225).
+- Yale ICF files: not a browser item. som.yale.edu answered scripts (data-wide-2's source table)
+  and data-wide-2's cache holds the files the Yale lanes start from; a lane that needs a missing
+  section (the IMM Railways, Banks or Misc sections) reads robots.txt and the terms first.
+
 ## Landing lead 1 (2026-11-24): clear the PR backlog
 
 - DONE #115: engineering PRs #13 #27 #29 #30 #32 #61 #67 #14 #15 landed in one merge
@@ -1339,9 +1426,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   to the owner re-labelled "decided by the agents 2026-12-07" in place, with the lane doing it
   (eng-runner-1 #395, eng-ownvol-1 #396, data-exit-1, eng-divcheck-3 #384, the queued divcheck
   wiring and FRED exit); Yale blockers struck (Lane queue 1, 2, 3(a), 8(b)), Yale lanes queued
-  after the manual downloads land; `insider-tell` and `strike-idleness` unparked (project
+  (no browser download needed for them); `insider-tell` and `strike-idleness` unparked (project
   contact from the private folder); manual-download items marked as fetched by the CoS browser
-  agent. `docs/DECISIONS.md`: four dated entries; SUMMARY's "Open decisions for the owner"
+  agent; new "## Fetch list for the CoS browser agent" (8 items with URL, file and why; Riksbank,
+  IFS, NBER non-US bonds, CBOE SPXTR dropped as unneeded). `docs/DECISIONS.md`: four dated entries; SUMMARY's "Open decisions for the owner"
   replaced by a pointer; `local.toml.example` notes `contact.toml`.
   - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
@@ -1351,11 +1439,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
    NYSE 1815-1870 reads raw, the clean pre-1871 US stock series, smooth-screen-1). **Unblocked
-   2026-12-07**: the owner accepted Yale's terms (`docs/DECISIONS.md`). Queued after the manual
-   downloads land: data-wide-2 ranks 1 and 2 (the IMM stocks with their own crash calendar; the
+   2026-12-07**: the owner accepted Yale's terms (`docs/DECISIONS.md`). Queued (the Yale files
+   themselves need no browser download: see "Fetch list for the CoS browser agent"): data-wide-2 ranks 1 and 2 (the IMM stocks with their own crash calendar; the
    sovereign-bond pool, Yale IMM bonds) and the raw Yale NYSE 1815-1870 months. Manual NBER
    downloads, low value: raw m11005 (railroads) and m13033a (US long-bond yield 1919-1944)
-   (being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
+   (being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   parked until the files are there ("Fetch list for the CoS browser agent")).
 2. Closed tonight, do not redo: `e4` (contradicted on pre-1927 stocks, #198: no longer a lead;
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
    rank 2, which ~~wait on the owner's ruling~~ are unblocked since 2026-12-07, queue 1), real-rate FX value and
@@ -1365,7 +1454,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
 3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) ~~only
    after the owner rules on the Yale terms~~ (unblocked 2026-12-07; queued after the manual downloads land, queue 1); Norges Bank bonds and BoE consols done (#219), JST
-   bonds (#225), floating FX (#222): the insurance there is exposure only; (c) the US railroad stocks 1857-1870 (NBER: manual download; being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest) are the
+   bonds (#225), floating FX (#222): the insurance there is exposure only; (c) the US railroad stocks 1857-1870 (NBER: manual download; being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   parked until the files are there ("Fetch list for the CoS browser agent")) are the
    only unspent pre-1871 US stock months. rail-1 (#242): the cached m11005a is Macaulay's
    SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index m11005 must be downloaded by
    hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
@@ -1399,7 +1489,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
    DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
-6. Data, ~~owner only~~ (2026-12-07: where the terms allow, being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest): World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
+6. Data, ~~owner only~~ (2026-12-07: the Pink Sheet and NBER ch. IV are on the "Fetch list for
+   the CoS browser agent"; Riksbank, IFS/OECD via DBnomics, NBER non-US bonds and CBOE SPXTR
+   dropped there, no record needs them; where the terms allow, being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   parked until the files are there ("Fetch list for the CoS browser agent")): World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
    commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: ~~manual browser download if
    wanted~~ (see above).
 7. New from lead 2's lanes:
@@ -1416,9 +1509,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    or a dated source (PatentsView bulk, > 1 GB). See `research/patent-1.md`.
    (b) MeasuringWorth's DJIA could replace stale-checks-1's OCR series (#220) only with
    permission for scripted use (owner; since 2026-12-07 the licence is checked and the file
-   being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
+   being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   parked until the files are there ("Fetch list for the CoS browser agent")).
    (c) ParlGov's licence was not read (Dataverse bot challenge): check it in a browser before
-   redistributing anything derived from it (#221) (licence being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
+   redistributing anything derived from it (#221) (licence being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   parked until the files are there ("Fetch list for the CoS browser agent")).
 8. From lead 3's lanes:
    (a) P2 `approval-mood` (wide-28) is parked: the only keyless approval source found
    (presidency.ucsb.edu) disallows AI agents in robots.txt.
@@ -1428,7 +1523,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (c) The cached NICS CSV (BuzzFeed News compilation) stops at 2023-09; later months are only
    in the FBI's monthly PDF (not needed: W45 is closed).
    (d) Q3 `margin-leverage` (wide-29, scored 4) is parked: finra.org serves scripts a Cloudflare
-   block page; FINRA margin statistics would need a manual download (being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
+   block page; FINRA margin statistics would need a manual download (being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   parked until the files are there ("Fetch list for the CoS browser agent")).
    (e) gate-family-1 (#234): any new kill-only gate on a slow, persistent monthly dose may have
    a false-pass rate well above nominal under the current rank rule (post hoc: 3 passes in the 10
    such gates implies 10% or more; #207 measured 5.4-19% rank-only) (#207's proposal, not
