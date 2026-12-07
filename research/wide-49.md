@@ -145,8 +145,9 @@ past abs 2; phase SD 1.19, 5%.
   sign is absent on the gate and on ten of the thirteen shown cells (present on 5b, on the
   level dose and, weakly, on the crash cell). Without any control the slope is flat (t -0.31).
 - **The cycle control matters in the direction wide-48 found.** Variability is high when
-  production falls (corr -0.46 with G), and returns are high after production falls. Leaving
-  the cycle out (cell 3) moves the slope up from -1.20 to -0.44; what is left of variability
+  production falls (corr -0.46 with G), and returns lean high after production falls (G's own
+  slope in the gate cell has t -1.50: the sign, not a significant effect; reviewer's rerun).
+  Leaving the cycle out (cell 3) moves the dose's t from -1.20 to -0.44; what is left of variability
   beyond the cycle leans the other way. Nothing here is a separate premium.
 - **The negative lean is not a lead either.** As a b < 0 claim the gate's t is -1.20, the most
   negative of the 41 shifted calendars but only third from the bottom of 41 among the IAAFT
