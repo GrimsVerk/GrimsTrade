@@ -599,6 +599,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   doses", the wave-size split marked post hoc; the card left as pushed) and added a
   shift-wave-1 section to `gate-null.md`. The cloud lead's open follow-ups are now Lane queue 19.
 
+- DONE wide-51 (WIDER lane, PR #344): twelve mechanisms from unused fields scored before any
+  price (`research/cards/wide-51.md`); two gated, both dead: W82 `serial-test-exit` (the as-known
+  unemployment gap inside trend-negative months, wrong sign, t +0.43) and W83
+  `slow-variance-load` (as-known production growth forecasting market variance beyond past
+  variance, t -1.54, rank 1/41 shifted but 3/41 phase). Counts if both are new: 130 / 29 / 81
+  gates (82 with W81), bar 0.10 / 130 = 0.00077. Record `research/wide-51.md`.
+  - Lead call (wide-51): W82 new mechanism or W38's cycle (card: new, a diagnostic of the
+    rule's exits, not a premium slope).
+  - DEEPER (wide-51, method): size check of the shifted and phase families for a variance
+    outcome with persistent controls (shift-wave-1's machinery); W83 sat at rank 1 shifted, 3
+    phase.
+  - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale

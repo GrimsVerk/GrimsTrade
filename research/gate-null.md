@@ -1306,3 +1306,25 @@ the smaller wave (a tight family is the bad case), and the 40 calendars act like
 independent placebos for W80's spectrum. Descriptive: no verdict or count change, no rule change,
 nothing adopted; proposed only: a wave in k is the expected look of a slow dose on an
 overlapping outcome, and the shifted rank is never rank / 41 there.
+
+## Count after W82 and W83 (wide-51, 2026-12-07; on `main` after W80, #338; desktop run; two new mechanisms by the card's call)
+
+W82 `serial-test-exit` (medical screening's serial test applied to the trend rule's exits: inside
+months whose US market total return over the past twelve months is negative, French Mkt-RF over
+m+2 .. m+4 on the as-known unemployment rate minus its own 12-month mean, ALFRED vintage of the
+end of m+1; controls c12, c1, rv; NW 3 in calendar months; 176 rows in 24 spells 1960-03 ..
+2023-02; predicted b < 0) **fails on the sign**: b +0.73% per point, t +0.43; -t rank 18 of 41
+earlier-dose calendars and 27 of 41 phase surrogates (both gating, acf1 0.862; IAAFT 28 shown).
+Livermore's binary form -1.58 (noted only); the all-months slope +2.65 has the countercyclical
+premium's sign (a shown cell, not a finding). W83 `slow-variance-load` (multigrid's coarse-grid
+correction / GARCH-MIDAS: ln realised variance of daily Mkt-RF over m+2 .. m+4 on twelve-month
+as-known INDPRO growth, controls rv, rv12, c12, c1, NW 3, 1,020 rows 1940-07 .. 2025-06; predicted
+b < 0; the first gate with a variance outcome) **fails on the t and the surrogate rank with the
+predicted sign**: b -0.0058 per point of growth, t -1.54; -t rank 1 of 41 shifted (SD 0.97) and 3
+of 41 phase surrogates (both gating, acf1 0.953; IAAFT 5 shown); without controls -3.16, so past
+variance carries most of what production growth tells; post-sample 2011-2025 +0.12. #272 regime
+lines: no flag on either. Inputs from the desktop cache (no download). **130 mechanisms, 29
+tested by a strategy, none passed; 81 gates (main's 79 plus W82 and W83; 82 with wide-50's W81,
+#341, open), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 130 = 0.00077** (if the lead counts W82 under W38's cycle mechanism: 129,
+bar 0.00078). Record `wide-51.md`.
