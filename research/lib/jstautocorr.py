@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import insure1 as i1  # noqa: E402
 import insure1870 as ins  # noqa: E402
+from snaps import SHILLER_PIN  # noqa: E402
 
 OUT = HERE.parent / "results" / "jst-autocorr-1.md"
 DOWN = UP = 0.25
@@ -483,7 +484,7 @@ def main(argv: Sequence[str]) -> None:
     try:
         import long_macro_build as lmb
 
-        sp = lmb.mf.lxf.cache_root() / "shiller" / "2026-11-12" / "ie_data.xls"
+        sp = lmb.mf.lxf.cache_root() / SHILLER_PIN / "ie_data.xls"
         sa = shiller_annual(shiller_monthly(sp))
         us = jst["eq_tr"]["USA"]
         for y0, y1 in ((1872, 1926), (1927, 1965), (1966, 2020)):

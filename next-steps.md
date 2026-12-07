@@ -897,6 +897,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (wide-55, for regime-null-1): W90 and W91 as designs whose shifted families lie
     entirely on one side (W90 median -1.88 on fifty years of gold; W91 rho_k 0.81-0.98).
 
+- DONE eng-pins-1 (engineering, Lane queue 5 (g) "Left"; no try logged): every folder pinned by
+  date now has one constant in `research/lib/snaps.py` (`FRENCH_PIN`, `SHILLER_PIN`, `CBOE_PIN`,
+  `FEAR_GREED_PIN`, `PHILLY_RTDSM_PIN`, and `FRENCH_WIDE49_PIN` for wide-50's `french/2026-12-07`),
+  used by 32 research modules (wide54 swapped at review) instead of the spelled-out paths; `tests/test_cache_picks.py` now
+  fails on a dated literal under any of those top-level folders (also `("cboe", "<date>")` tuples
+  and call arguments). Pure refactor: old and new module ASTs are equal once the pins are inlined
+  and path joins flattened; no `src/` change. Not covered: lane-owned copies
+  (`data-long-4/french/2026-11-24`, `french-gsy/2026-11-18`, `wide-26/french/...`) and
+  `f"french/{SNAP}"` in `wide49_fetch.py` (the writer).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
@@ -935,7 +945,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
    `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
    `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
-   spelled out; same treatment if wanted. New (summary-16): (h) a literal `|` inside a
+   spelled out; same treatment if wanted. DONE 2026-12-07 (eng-pins-1; see "Desktop lead
+   2026-12-07"). New (summary-16): (h) a literal `|` inside a
    `research/tries.md` cell splits the row in the register (one wide-36 `cycle-sync` row,
    `|mean exp(i theta)|` and `|t| < 1.3`, is read with kind "mean exp(i theta)", a period of
    "of 17 countries' phases ..." and an end of "< 1.3; ..."; a screen without a Sharpe, so N

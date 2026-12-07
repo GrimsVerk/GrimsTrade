@@ -30,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from snaps import FRENCH_PIN  # noqa: E402
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 from wide46 import acf1_of, drop_rows, first_day, passes_pos, pos_rank, rho_k  # noqa: E402
@@ -37,8 +38,8 @@ from wide46 import acf1_of, drop_rows, first_day, passes_pos, pos_rank, rho_k  #
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 BLS = "wide-48/bls/2026-12-03"
-FACTORS = "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip"
-DAILY = "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip"
+FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
+DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 SECTORS = (
     "CES1000000001",
     "CES2000000001",
