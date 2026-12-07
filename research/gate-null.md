@@ -1494,3 +1494,44 @@ mechanism (the jump-tail premium read from the VIX's tail shape, not W11's criti
 W94 returned unused to the lead. **133 mechanisms, 29 tested by a strategy, none passed; 92
 gates (main's 91 after W90, W91 and W89, plus W93), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Record `wide-57.md`.
+
+## Count after W95 and W96 (wide-58, 2026-12-07; on `main` after W93 (wide-57, #370); desktop run; W95 under W23's mechanism, W96 new, lead's call)
+
+W95 `vault-flow` (silo engineering's Janssen curve / official-sector flow pressure on gold: gold's
+next-month return ln(G(m+2) / G(m+1)), datahub monthly average, on ln(H(m-3) / H(m-15)), H world
+official gold holdings in fine troy ounces, IMF IL `RGV_REVS`; controls c1, c12, v12; NW 2; 608
+monthly rows 1975-01 .. 2025-08; predicted b > 0) **fails on the sign**: b -0.173, t -1.05; rank
+of t 36 of 41 earlier-dose calendars (k 25..103 months; shifted median +0.22, SD 1.22) and 29 of
+41 phase surrogates (gating, acf1 0.968, end gap 0.78; IAAFT 35 shown); regime line (mid-sample
+cut 2000-01-01) FLAG easy side, 2009 cut no flag. W96 `wage-cover` (plant physiology's
+source-sink ratio / labour-share premium: French Mkt-RF of month m+2 on ln(wages / PCE) of m-1
+minus its trailing 120-month mean, FRED A576RC1 and PCE; controls c12, c1, rv; NW 2; 577 monthly
+rows 1977-08 .. 2025-08; predicted b > 0) **fails**: t -0.00; rank 20 of 41 shifted (median
+-0.20, SD 0.75) and 24 of 41 IAAFT (gating, acf1 0.960, end gap 2.02; phase 17 shown); regime
+line (cut 2001-08-01) no flag, 2009 cut FLAG easy side. No replication fixed for either.
+Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Lead's call after review
+(reversible by the owner): W95 under W23's mechanism (official reserve managers' flow pressure
+on a reserve asset, as W89), W96 new (labour-share / operating-leverage premium).
+**134 mechanisms, 29 tested by a strategy, none passed; 94 gates (main's 92 plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
+
+## Count after W97 and W98 (wide-59, 2026-12-07; on `main` after W95 and W96 (wide-58, #381); desktop run; W97 new, W98 under W36's mechanism, lead's call)
+
+W97 `shelter-share` (housing composition risk, Piazzesi, Schneider and Tuzel 2007: French Mkt-RF
+of month m+2 on ln(PCE housing / PCE) of the latest year known by June of Y+1, FRED annual,
+today's vintage; controls c12, c1, rv; NW 2; 944 monthly rows 1947-01 .. 2025-08; predicted
+b < 0) **fails**: b -1.42, t -1.42 with the predicted sign, but rank of t 41 of 41 earlier-dose
+calendars (all 40 more negative, -1.70 .. -2.83; shifted median -2.27, SD 0.30) and 4 of 41
+phase surrogates (gating, acf1 0.996, end gap 0.61; IAAFT 8 shown); regime lines no flag. A slow
+level whose old values "forecast" better than its current one; detrended +1.02, quarterly
+housing-and-utilities +2.27 and 2002-2025 +0.39 have the other sign. W98 `starts-gap` (the
+housing cycle as an output-gap meter: French Mkt-RF of month m+2 on ln of the three-month mean of
+housing starts minus its prior 120-month mean, as known from Philadelphia Fed RTDSM vintages;
+controls c12, c1, rv; NW 2; 529 monthly rows 1981-08 .. 2025-08; predicted b < 0) **fails**:
+t -0.17; rank 36 of 41 shifted (median -0.94, SD 0.76) and 15 of 41 IAAFT (gating, acf1 0.991,
+end gap 1.30; phase 20 shown); permits -0.03, today's HOUST -0.10. No replication fixed for
+either. Downloads 1.8 MB (FRED; Philadelphia Fed); no Yahoo request. Lead's call after review
+(reversible by the owner): W97 new (housing-composition risk, Piazzesi, Schneider and Tuzel),
+W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
+and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 135 = 0.00074.** Record `wide-59.md`.
