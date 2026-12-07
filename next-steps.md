@@ -1229,6 +1229,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (tally-4): IR map robust to the DK lag choice for the slow-dose gates (longer Bartlett
     window or non-overlapping annual position returns).
   - WIDER (tally-4): tally-3's open additions (W64, R64, W74, R53) enter directly on IR.
+
 - DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
   nine candidates screened on data and look-ahead before any number; two gated, both dead.
   W101 `invest-rate` (real business fixed investment over real output as known, Philadelphia Fed
