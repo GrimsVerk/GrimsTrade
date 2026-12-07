@@ -154,7 +154,7 @@ writes `research/results/reversal-3rd-1.md`). One `screen` row for R64 in `tries
 
 ## Dry run (added before the real run; counts and synthetic power only, no real return tested)
 
-`reversal3rd1.py dry`, 2026-12-07 ~10:40 UTC. Data checks: no rebase found; one listed jump kept
+`reversal3rd1.py dry`, 2026-12-07 ~10:13 UTC. Data checks: no rebase found; one listed jump kept
 (BR 1999-01-15, +0.288 log, the day after the real devaluation); hyperinflation drops BR 1994,
 MX 1995 (both before the years read), ID 1998. Years read 1997-2024 (6 markets in 1997, 7 in
 1998, 8 from 1999). **175 rows, 22 outcome years 2003-2024**, 21-22 per market (ID from 2004).
