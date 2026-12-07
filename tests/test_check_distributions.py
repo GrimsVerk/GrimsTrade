@@ -156,3 +156,53 @@ def test_sessions_are_the_stored_bars_not_weekdays() -> None:
     divs = [d for d in monthly(sessions) if d.ex_date < date(2025, 6, 1)]
     r = cd.check("TLT", sessions, divs)  # June 2, 4, 5 stored: grace not over (4 weekdays would be)
     assert not r.missing and statuses(r)[(2025, 6)] == "pending"
+
+
+# eng-divcheck-2: only a distribution near the learned window counts as the month's regular one.
+
+
+def test_extra_outside_the_window_does_not_hide_a_missing_regular_row() -> None:
+    extra = nth_session(2024, 12, 12)  # mid-December extra, 15 days after session 1
+    divs = [d for d in monthly() if d.ex_date != nth_session(2024, 12, 1)]
+    r = cd.check("TLT", SESSIONS, [*divs, Dividend(extra, 0.1)])
+    assert r.learned and "session 1 of the month" in r.summary  # the extra-only month is left out
+    assert [f.month for f in r.missing] == [(2024, 12)]
+    assert str(extra) in r.missing[0].note and "not counted" in r.missing[0].note
+
+
+def test_regular_row_with_an_extra_is_a_normal_month() -> None:
+    extras = [Dividend(nth_session(y, 12, 12), 0.1) for y in (2023, 2024)]
+    r = cd.check("TLT", SESSIONS, monthly() + extras)
+    assert r.learned and not r.missing and "session 1 of the month" in r.summary
+    dec = next(f for f in r.findings if f.month == (2024, 12))
+    assert dec.status == "present" and dec.note == ""
+
+
+def test_weekend_shifted_regular_date_is_not_flagged() -> None:
+    # Pays on the 15th, moved to the next Monday when the 15th is a weekend: the session of the
+    # month and the calendar day both move, and the regular row still counts.
+    def on_15th(y: int, m: int) -> date:
+        d = date(y, m, 15)
+        return d + timedelta(days=(7 - d.weekday()) % 7 if d.weekday() >= 5 else 0)
+
+    months = sorted({(d.year, d.month) for d in SESSIONS})
+    divs = [Dividend(on_15th(y, m), 0.3) for y, m in months]
+    shifted = [d.ex_date for d in divs if d.ex_date.day != 15]
+    assert date(2024, 6, 17) in shifted  # Sat 15 June 2024 -> Mon 17 June
+    r = cd.check("TLT", SESSIONS, divs)
+    assert r.learned and not r.missing
+    assert all(
+        statuses(r)[(d.year, d.month)] == "present" for d in shifted if d.month > 1 or d.year > 2023
+    )
+
+
+def test_tolerance_is_seven_calendar_days_around_the_window() -> None:
+    oct24 = [d for d in SESSIONS if (d.year, d.month) == (2024, 10)]  # Tue 1 Oct 2024 = session 1
+    rows = [Dividend(oct24[0] + timedelta(days=n), 0.3) for n in (7, 8)]
+    assert cd.TOLERANCE == 7
+    assert cd.regular(oct24, rows, 1, 1) == rows[:1]  # 8 Oct counts, 9 Oct does not
+    # Before the window: sessions 10-12 (14-16 Oct); 7 Oct is 7 days before session 10.
+    early = [Dividend(date(2024, 10, n), 0.3) for n in (4, 7)]
+    assert cd.regular(oct24, early, 10, 12) == early[1:]
+    # Another calendar month never counts, however close.
+    assert cd.regular(oct24, [Dividend(date(2024, 9, 30), 0.3)], 1, 1) == []
