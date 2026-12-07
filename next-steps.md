@@ -714,6 +714,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     queued.
   - DEEPER (variance-null-1, conditional): detrended surrogates for trending doses (phase and
     IAAFT both 9.5% on a linear trend); only if a future variance gate's dose has end gap > 1.
+- DONE combo-3 (#352, DEEPER, do not redo): a diagnosis of where each logged block fails, then
+  two state-switched combinations (`research/combo-3.md`): `bw-ew` (`tsmom12` while a third or
+  less of the book is in trend, equal weight otherwise; deep-1's untested `breadth-gate`) and
+  `bw-ov` (that book under the `own_vol_70` rule). **Both dead, killed by the card's insurance
+  rule**: `bw-ew` +0.012 vs `tsmom12` (SE 0.062, z 0.19; 2008 window -21.2% vs -3.6%, because
+  TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
+  on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
+  15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
+  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
+    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
+    the dot-com bust).
+  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
+    two independent eras).
+  - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
+    six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
 - DONE panel-power-1 (DEEPER methods lane; PR #348; Lane queue 14(g1) power part and
   shift-wave-2's power follow-up; descriptive, no verdict or count change, nothing adopted):
