@@ -1,6 +1,6 @@
 # wide-53 card: twelve mechanisms on when to hold or reduce risk in the live trend book, from fields no wide lane used, cross-pollinated with computational maths, scored before any number; gates W86 `vol-seller-load` (does speculators' net short in VIX futures forecast lower SPY returns?) and W87 `basis-load` (wide-52's M3: does leveraged funds' net short in Treasury futures forecast TLT's variance?)
 
-Lane `wide-53` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (10:25-10:45 UTC), **before
+Lane `wide-53` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (10:25-10:34 UTC; pushed ab19a7b at 10:34:06 UTC), **before
 any price, return, variance, dose or dose-outcome number was read or computed**. What had been
 read: coverage only (first and last report dates, counts of report dates, market names, column
 names; no value) of the cached CFTC Traders in Financial Futures (TFF) futures-only zips
