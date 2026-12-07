@@ -1330,7 +1330,7 @@ tested by a strategy, none passed; 81 gates (main's 79 plus W82 and W83; 82 with
 family bar p < 0.10 / 130 = 0.00077** (if the lead counts W82 under W38's cycle mechanism: 129,
 bar 0.00078). Record `wide-51.md`.
 
-## Count after W81 (wide-50, 2026-12-07; on `main` after W80, #338, and shift-wave-1; cloud run; counted under W36's mechanism)
+## Count after W81 (wide-50, 2026-12-07; on `main` after W82 and W83, #344; cloud run; counted under W36's mechanism)
 
 W81 `capacity-drop` (traffic flow's capacity drop, read as a kink in the output-gap premium:
 H(m) = max(G(m), 0) beside G(m), G = capacity utilisation in manufacturing minus its own past
@@ -1348,7 +1348,9 @@ rows, 7 spells); a 20% fall within the year is rarer, not more frequent, above t
 candidate, M8 `forecaster-switching`, was filtered on the card (F1 and F2), not gated. W80's
 result file was rebuilt byte for byte from the cache first. Counted under W36's mechanism (the
 card's call: a kink is a shape of the output-gap premium; wide-22's Q1 `kingman-bottleneck` was
-the same nonlinearity, filtered as W36's channel): **128 mechanisms (127 if W80 is counted under
-W38's or W44's), 29 tested by a strategy, none passed; 80 gates (main's 79 plus W81), five
-kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10
-/ 128 = 0.00078**. Record `wide-50.md`.
+the same nonlinearity, filtered as W36's channel): **130 mechanisms (unchanged; 129 if W82 is
+counted under W38's), 29 tested by a strategy, none passed; 82 gates (main's 81 after W82 and W83,
+#344, plus W81), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 130 = 0.00077** (pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1
+(R64), open). First written on the cloud's main as 128 mechanisms / 80 gates; counts updated by the
+desktop lead after merging main on 2026-12-07. Record `wide-50.md`.

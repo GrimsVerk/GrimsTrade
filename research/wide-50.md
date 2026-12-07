@@ -170,6 +170,12 @@ W44's), **29 tested by a strategy, none passed; 80 gates** (main's 79 plus W81),
 passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 128 =
 **0.00078**.
 
+Updated after merging main (desktop lead, 2026-12-07, on takeover): main had moved to 130
+mechanisms and 81 gates (W82 and W83, wide-51, #344). W81 stays under W36's mechanism, so **130
+mechanisms (129 if W82 is counted under W38's), 29 tested by a strategy, none passed; 82 gates**
+(main's 81 plus W81), five kill-only passes, each killed by its replication; family bar p < 0.10 /
+130 = **0.00077** (pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1 (R64), open).
+
 ## Part B. Eleven mechanisms from unused fields, scored before any price
 
 Claims, doses, sources, dating and outcomes are on the card, one paragraph each; scores by

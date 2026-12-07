@@ -801,7 +801,7 @@ Count after this run: 130 mechanisms (W82 and W83 new, lead's call as the card p
 
 ## wide-50: traffic flow (wide-49's M6 gated), infrastructure engineering, scheduling theory, coding theory, sedimentology, geomorphology, bibliometrics, ethology, anaesthesiology, naval architecture, pharmacodynamics, thermodynamics of computation (`wide-50.md`, card `cards/wide-50.md`; cloud run)
 
-Count after this run: 128 mechanisms (W81 under W36's; 127 if W80 is counted under W38's or W44's), 29 tested by a strategy, none passed; 80 gates (W81 on top of main's 79), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 128 = 0.00078.
+Count after this run: 130 mechanisms (W81 under W36's, unchanged; 129 if W82 is counted under W38's), 29 tested by a strategy, none passed; 82 gates (W81 on top of main's 81 after W82 and W83, #344; pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1 (R64), open), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 130 = 0.00077 (first written as 128 / 80 on the cloud's main).
 
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|

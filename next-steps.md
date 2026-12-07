@@ -685,6 +685,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair
   (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
   FX + commodities only (chosen after seeing classes) needs new markets and its own card.
+- #341 wide-50 taken over by the desktop lead at 10:30 UTC (main merged in, counts updated,
+  desktop reproduction: not run). Counts after W81 (under W36's mechanism): 130 mechanisms
+  (unchanged; 129 if W82 is counted under W38's), 29 tested by a strategy, 82 gates (main's 81
+  plus W81), bar 0.10 / 130 = 0.00077; first written as 128 / 80 on the cloud's main. The
+  reproduction could not run without a download: the gate's dose is the Philadelphia Fed
+  real-time workbook `cumMvMd.xlsx` (manufacturing capacity utilisation, vintages 1979-08 on),
+  which is not in the desktop cache; FRED `TCU` feeds only shown cell 10, and the gate also
+  reads `CUMFNS` (cell 9) and French files under `french/2026-12-07/` (the desktop has
+  `french/2026-11-12/`, months to 2025-12). Nothing fetched; the record's cloud numbers stand.
+  - Follow-up (lead's call, small): allow one fetch of `cumMvMd.xlsx` (about 1 MB; robots.txt
+    read by wide-50) plus FRED `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
+    re-run `research/lib/wide50.py` and compare `results/capacity-drop.md` with the record.
 
 ## Lane queue (each from `main`)
 
