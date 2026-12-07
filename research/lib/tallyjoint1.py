@@ -179,7 +179,7 @@ def marg_z(a: float, na: int, b: float, nb: int) -> float:
 def b_pass(zs: Sequence[float]) -> tuple[bool, int, float]:
     """Check (b): every abs z <= 3 and the count of abs z > 2 at most 0.05 n + 2 SD."""
     n = len(zs)
-    k = sum(abs(z) > 2 for z in zs)
+    k = int(sum(abs(z) > 2 for z in zs))
     lim = 0.0455 * n + 2 * math.sqrt(n * 0.0455 * 0.9545)
     return all(abs(z) <= 3 for z in zs) and k <= lim, k, lim
 
@@ -408,7 +408,7 @@ def marginals(variant: str) -> tuple[str, dict[str, Any]]:  # pragma: no cover
         "",
     ]
     js["check_b"] = {"ok": ok, "n_over_2": k, "limit": lim, "size_ok": size_ok}
-    (cache_dir() / f"check-b-{variant}.json").write_text(json.dumps(js))
+    (cache_dir() / f"check-b-{variant}.json").write_text(json.dumps(js, default=float))
     return "\n".join(L) + "\n", js
 
 
