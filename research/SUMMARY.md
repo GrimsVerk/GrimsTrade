@@ -103,7 +103,12 @@ and run this repo; open pull requests are listed under "Still open".
   calm spells at twice the variance, so cutting then removes risk, not return (risk channel
   +0.024 a market); it gains in falls `tsmom12` is still in and pays some back in rebounds and
   calm markets. On the commodity currencies, whose trends pay while volatile, it loses (-0.123 a
-  market, through the mean channel). It now trades as a paper book, `own_vol_70` (#135).
+  market, through the mean channel). It now trades as a paper book, `own_vol_70` (#135), but
+  **that book holds a fixed 70% until its own 52-week sigma exists, about 2027-01** (#357,
+  `docs/DECISIONS.md` 2026-11-24): hedge-books-1's replay of the live module (1.05, worst loss
+  27.7% on 1994-2025) was that fixed-70% `tsmom12`, not own-vol; with its inputs present the
+  live code gives the research form's 1.20 / 15.1% (the module matches the rule). Its forward
+  record from 2026-11-25 is a fixed-70% record until then (owner decision below).
   **A faster dial does not fix the fast-crash weakness; three tries are dead, each for its own
   reason** (six assets 1997-2025, each against slow own-vol at the same average share, US
   1930-1993 agreeing). An adaptive-conformal loss cap is calibrated on average but misses 21-38%
@@ -118,7 +123,11 @@ and run this repo; open pull requests are listed under "Still open".
   the rebound (crash loss 0.72 of slow own-vol's), but the calm-day drag (2.2 points a year)
   still decides: pooled d -0.029 (SE 0.032), ahead in 8 of 23 markets where 9 were needed; the
   re-share is level on Sharpe but cuts only 23% of the crash loss (25% needed). The drag is not
-  only coins, but smaller without them (-0.03 a market against -0.13 on the six). Resetting
+  only coins, but smaller without them (-0.03 a market against -0.13 on the six). On 26 single
+  non-stock daily markets (Treasuries, FX, euro bond ETFs, commodities) the fast cap is dead too
+  (#347, D -0.062), and at the fast book's own share the cost is real, not "holds less" (#358:
+  D -0.057, SE 0.035, against a share-matched twin, pooled; the share gap explains +0.006; by
+  class only US Treasuries and bonds together are clearly below zero). Resetting
   own-vol daily or weekly instead of monthly changes nothing (US 1930-1993 +0.005, SE 0.013;
   41 markets -0.003, SE 0.003; #263). Caveat for this whole line: every book in #256, #263 and
   #266, and the slow own-vol twins in #251 and #253 (whose fast and conformal books used an
@@ -180,10 +189,10 @@ and run this repo; open pull requests are listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,518 tries logged
-  (68 new since summary-21's 5,450; the register reads every pushed branch, open ones
-  included), worth between 11 and 538 independent shots depending on how they are counted; the
-  bar uses the cautious 538. A new rule must beat `tsmom12` at z >= 4.72, which is
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,575 tries logged
+  (55 new since summary-23's 5,520; the register reads every pushed branch, open ones
+  included), worth between 11 and 539 independent shots depending on how they are counted; the
+  bar uses the cautious 539. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
   in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
@@ -205,7 +214,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 131 mechanisms counted, 29 tested by a strategy, none passed; 87 gates, five
+- **Borrowed ideas: 132 mechanisms counted, 29 tested by a strategy, none passed; 90 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -268,7 +277,12 @@ and run this repo; open pull requests are listed under "Still open".
   panel gate card now states its design's MDE (descriptive, lead's call, reversible by the owner).
   At matched size #284's proposal 2 (shifted + S rank) is not more powerful than the adopted
   rule (#355: 4.6-11.7 points behind at r = 1% with a randomised S-rank cut, -3.3 to +4.8 with a
-  stricter t line); the adopted rule stays. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  stricter t line); the adopted rule stays. **Together the failed panel gates say more than
+  each alone** (#362, descriptive): the eight failed one-year panel gates jointly rule out a
+  common partial R^2 on all eight from somewhere between 0.69% and 1.77% upward at 95% (0.69%
+  if the gates were independent, 1.77% under any dependence within their shared outcome
+  panels; the range is the finding); nothing about any single mechanism (up to 5-6 of the 8
+  could each still carry 1%) or about effects near 0.5%. On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -281,7 +295,15 @@ and run this repo; open pull requests are listed under "Still open".
   single-series weekly doses dominated by one spike (W58), a lean of the shifted null toward
   the predicted sign is ordinary too (14.9% of nulls) and the rule keeps its size (2.9-4.3%;
   #272); every new single-series gate now prints a descriptive regime-shift line in its dry run
-  (`docs/DECISIONS.md`).
+  (`docs/DECISIONS.md`). W86's all-negative shifted null was its dose's pre-window regime
+  (+3.28 SD) paired with the 2008-09 crisis rows (#360); no regime-keeping placebo family
+  (rotation inside the window or inside regime blocks, or #248's dummy) restores size, because
+  a break moves the true t, not only the placebos. A second descriptive dry-run line (the
+  dose's pre-window mean against its gate-row mean, the window-rotation median beside the
+  shifted median) is adopted in principle by the lead (reversible by the owner), not yet
+  implemented. On 12-month overlapping single-series designs of 200-406 rows the 0.8 line for
+  "both" holds (#361: "t >= 2 and shifted" passes 1.9-5.2% of null doses below it, "both"
+  1.5-3.9%); no rule change.
   Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -309,18 +331,115 @@ and run this repo; open pull requests are listed under "Still open".
   reversible by the owner); the desktop lead the same day W81 `capacity-drop` (#341, W36's
   mechanism), W82 `serial-test-exit` and W83 `slow-variance-load` (#344, both new), W84
   `leverage-load` (#349, new), W85 `crowding-load` (#349, W22's mechanism) and W86
-  `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), each counting by
+  `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), W88 `dealer-cushion`
+  (#364, W9's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
+  `duration-sink` (#365, new), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
-  unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
+  unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate); W89, returned
+  unused by wide-54, is on main unused (open wide-56 takes it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 131 = 0.00076 (these counts checked against `gate-null.md` on main, after
-  W81-W87 and R64; section "Count after W86 and W87"). New candidates must pass two filters first: not announced, not driven by price (#109).
+  test: p < 0.10 / 132 = 0.00076 (these counts checked against `gate-null.md` on main, after
+  W81-W91 and R64; section "Count after W90 and W91": its verdict table's 79 rows through W79
+  and R64, plus W80-W88, W90 and W91). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-07 (desktop lead, afternoon, #357-#368)
+
+The desktop lead merged eleven PRs after summary-23: three gates in two wide lanes (W88, W90, W91), all failed;
+five methods or diagnostic lanes (descriptive, nothing re-scored; one dry-run line adopted in
+principle), one strategy lane (breadth-ind-1, dead), one engineering survey and two engineering
+lanes. Counting calls by the lead, each reversible by the owner: W88 under W9's mechanism, W90
+under `ts-carry`'s, W91 new. Counts, checked against `gate-null.md` on main (section "Count
+after W90 and W91"; the verdict table there holds 79 gates through W79 and R64, the count
+sections add W80-W88, W90 and W91): **132 mechanisms, 29 tested by a strategy, none passed; 90
+gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
+0.10 / 132 = 0.00076.** No other PR of the afternoon adds a gate or a mechanism. W42, W52, W67
+and W89 are unused on main (open #367 wide-56 takes W89).
+
+- ownvol-gap-1 (#357, diagnostic): **the gap between research own-vol (1.19-1.20 Sharpe, worst
+  loss 15.1%) and hedge-books-1's replay of the live `own_vol_70` (1.05, 27.7%) is a replay
+  artifact.** `own_vol.py`'s `plan()` returns the 70% target for every month inside `PRIOR`
+  ("no sigma yet"), so the replay was `tsmom12` at a fixed 70% (identical daily returns). With
+  its inputs present the live code gives 1.205-1.212 / 14.9-15.1% against the research form's
+  1.204 / 15.1%; the engines agree exactly. **The live module matches the rule, but the live
+  paper book is in that fixed-70% state itself until its own 52-week sigma exists, about
+  2027-01** (owner decision below). hedge-books-1's `own_vol_70` row reads "fixed 70%"; its
+  kills are unlikely to move. Record `research/ownvol-gap-1.md`.
+- fastcap-twin-1 (#358, methods): **the fast cap's rule-X cost on the 26 non-stock markets is
+  real at equal share, not "holds less".** Against a share-matched slow twin D -0.057 (SE 0.035,
+  -1.62 SE) where #347 had -0.062; the share gap is worth +0.006, 12% of the 0.048 gap between
+  rule C and rule X; the reverse match (-0.048) and dropping the first two years (-0.039)
+  agree. That is the pooled reading; by class only US Treasuries (-0.236, SE 0.056, 0 of 3
+  ahead) and bonds together (-0.162, -3.33 SE) are clearly below zero (currencies -0.014,
+  commodities -0.033). Post hoc: 70% of the C-X gap is four short commodity ETFs, where rule C's
+  in-sample k flatters the fast book's own Sharpe. #347's verdicts stand. Record
+  `research/fastcap-twin-1.md`.
+- breadth-ind-1 (#359): **the breadth switch is dead on a book with no havens too.** combo-3's
+  `bw-ew`, unchanged, on the French 10 US industries 1927-2025: -0.081 Sharpe against `tsmom12`
+  (SE 0.031, z -2.61), behind in all five era blocks and both independent eras, slow-bear
+  insurance lost in 4 of 5 (breadth stays above a third through the front of each bear); the
+  rebound gain it was built for does not appear (182 days after each trough it equals
+  `tsmom12`). combo-3's follow-up 1 (breadth on risk assets only) is **dropped** (lead's call):
+  with no havens at all the switch lost more. No mechanism or gate. Record
+  `research/breadth-ind-1.md`.
+- regime-null-1 (#360, methods): **W86's leaning shifted null is its dose's pre-window regime
+  (+3.28 SD before the window) paired with the 2008-2010 crisis rows** (shifted median -1.55 on
+  the 77 rows before 2010-09, +0.59 after; -0.34 with the dose kept inside the window). No
+  regime-keeping placebo family (window rotation, regime-block rotation, #248's dummy) meets the
+  card's bar on W86's, W58's or the W46-shape designs: they fix the rank, not the t. Nothing
+  re-scored. **Lead's call (reversible by the owner): the descriptive pre-window dry-run line
+  is adopted in principle** (never a pass or kill condition; implementation queued for a small
+  engineering lane). Follow-up running as `regime-null-2` (a t-null from within-regime block
+  resampling). Record `research/regime-null-1.md`.
+- shift-wave-3 (#361, methods): **the 0.8 line for "both" holds on short 12-month overlapping
+  designs** (W51's 406 rows, its last 300 and 200, 300 rows 1950-1974; AR(1) null doses phi
+  0-0.8): "t >= 2 and shifted" passes 1.9-5.2% (0 of 32 cell-arms over 4.88% at 2 SE), "both"
+  1.5-3.9%; extending "both" below the line would cost 1.2-3.6 points of power for no size. No
+  rule change; closes Lane queue 19(d) as "holds". Record `research/shift-wave-3.md`.
+- tally-1 (#362, meta, descriptive): **the eight failed one-year panel gates (W38, W39, W53-W57,
+  W59) jointly rule out a common partial R^2 from somewhere between 0.69% and 1.77% upward at
+  95%** (the range is the headline: 0.69% if independent, 1.77% under the cluster bound, 3.34%
+  with no assumption; at r = 1% the run of fails has probability 0.013 to 0.21). Up to 5-6 of
+  the 8 could still each carry r = 1%. Nothing re-scored, no mechanism resurrected. Follow-up
+  running as `tally-2` (one joint simulation for the range). Record `research/tally-1.md`.
+- yahoo-alt-1 (#363, engineering survey, no runner change): **for the bill rate a keyless
+  source the terms allow exists (the Treasury CSV, with Fed H.15 as fallback); for daily bars,
+  distributions and hourly bars none was found** that robots.txt and the terms allow and a
+  script can reach. The runner's Stooq fallback is robots-disallowed and never served a stored
+  row; FRED's terms forbid scraping and storing. TLT's 2026-12-01 distribution is missing from
+  the record (Yahoo's answer lacks it). Owner decisions below. Record
+  `docs/yahoo-alternatives.md`.
+- wide-54 (#364): **W88 `dealer-cushion` fails** (dealers' net position / open interest in
+  E-mini S&P 500 futures, CFTC TFF, to SPY's next four weeks, predicted b > 0: t +1.42, ranks 20
+  of 41 shifted and 8 of 41 phase; without 2008-09 .. 2009-06 t -0.29). Under W9's mechanism
+  (the Grossman-Miller premium; lead's call). W89 not used: no other candidate scored above 3.
+  The TFF premia are spent. Desktop cache, cached Yahoo files read as cached. Record
+  `research/wide-54.md`.
+- wide-55 (#365): **W90 `hoard-cost` fails on the sign** (as-known real 10-year yield to gold's
+  next month, 1975-2025, predicted b > 0: t -0.61, ranks 6 of 41 shifted, 34 of 41 phase; every
+  shifted t below zero, the 1980-2001 gold bear with high real yields) and **W91
+  `duration-sink` fails** (the Fed's Treasuries over 10 years / marketable debt held by the
+  public to TLT's next four weeks, 2004-2025, predicted b < 0: t -1.88, ranks 10 of 41 shifted,
+  2 of 41 IAAFT; the whole slope after 2015, the regime line flags the easy side). W90 under
+  `ts-carry`'s mechanism, W91 new (lead's calls). One small keyless download (MSPD, 0.7 MB).
+  Record `research/wide-55.md`.
+- eng-pins-1 (#366, engineering, pure refactor): every date-pinned cache folder is named once in
+  `research/lib/snaps.py`; `tests/test_cache_picks.py` fails on a dated literal elsewhere. No
+  `src/` change.
+- eng-divcheck-1 (#368, engineering): **an offline check for missing ETF distributions**
+  (`scripts/check-distributions.py`; learns each ETF's cadence and ex-date window from its own
+  stored history). On the 2026-12-07 record it flags TLT 2026-12 as missing. Not wired into the
+  runner or a workflow (owner decision below). Known gap: a month counts as present if any
+  distribution is stored for it, so TLT's mid-December second distribution would hide a missing
+  2026-12-01 row; the fix is to match only distributions near the learned window (queued).
+- `BAR.md` regenerated by this update (register, estimate, register) on main after #368:
+  5,575 tries (55 new since summary-23's 5,520, open branches included), N 1,189, N_eff 539,
+  z 4.72 (unchanged; rows through 2026-12-07 15:18 UTC).
 
 ## Verdicts of 2026-12-07 (desktop lead, #341-#355)
 
@@ -1382,18 +1501,20 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07, after #355): this summary (summary-23). Queued
-  follow-ups: a share-matched twin for fastcap-nonstock-1's rule X, the breadth switch on the
-  French 10 US industries (combo-3), a design size check for W84's short earlier-dose family
-  (wide-52), and wide-53's N4 `dealer-cushion` and its family-width note (W87's IAAFT family
-  three times as wide as its shifted one). #337-#355 are merged. The desktop lead runs the lanes
+- Open at the time of writing (2026-12-07, after #368): this summary (summary-24); open PRs
+  #367 wide-56 (W89 `foreign-tide`), #369 rulec-speed-1, #370 wide-57 (W93 `fear-quake`),
+  #371 regime-null-2, #372 tally-2, #373 shift-wave-4, not folded here. Queued follow-ups: the
+  pre-window dry-run line (regime-null-1, adopted in principle), a comment or test in
+  `own_vol.py` on `plan()`'s replay behaviour, the distribution check's same-month fix, a
+  design size check for W84's short earlier-dose family (wide-52), W87's family-width note
+  (wide-53). #337-#366 and #368 are merged. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
-- Live: 12 books trade fake money daily, `own_vol_70` included (#135). The record is days old:
-  description only.
+- Live: 12 books trade fake money daily, `own_vol_70` included (#135; it holds a fixed 70%
+  until its own sigma exists, about 2027-01, #357). The record is days old: description only.
 
 ## Decisions
 
@@ -1409,18 +1530,44 @@ None of the rows is a proven edge.
 
 Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 2026-12-07"):
 
-- **Yahoo Finance.** query1.finance.yahoo.com's robots.txt disallows all agents (read
-  2026-12-07). Lanes stopped new requests (cached files stay readable), but the daily runner
-  still fetches ETF prices, dividends and the `^IRX` rate from it (`src/grimstrade/sources.py` (also via `rates.py` for `^IRX`),
-  `yahoo()` and `yahoo_dividends()`; hourly ETF bars in `intraday.py`): keep it, or move the
-  runner to another source.
+- **Yahoo Finance and the runner's data sources.** query1.finance.yahoo.com's robots.txt
+  disallows all agents (read 2026-12-07). Lanes stopped new requests (cached files stay
+  readable), but the daily runner still fetches ETF prices, dividends and the `^IRX` rate from
+  it (`src/grimstrade/sources.py` (also via `rates.py` for `^IRX`), `yahoo()` and
+  `yahoo_dividends()`; hourly ETF bars in `intraday.py`). The survey (#363,
+  `docs/yahoo-alternatives.md`) splits it into:
+  (a) **remove the Stooq fallback** (a runner change, needs the owner's go): its robots.txt
+  disallows scripts, it answers with a bot check and never served a stored row, yet the runner
+  asked it on 4 of the 8 runs 2026-11-30 to 2026-12-07 (4 requests);
+  (b) **bill rate**: the Treasury CSV as primary (already coded as the fallback; public domain,
+  robots allow all) with Fed H.15 as its fallback; the record's rate source would change midway
+  (gap about 0.01 points);
+  (c) **prices, distributions, hourly bars**: no keyless source found that robots.txt and the
+  terms allow; keep Yahoo knowingly, or a free-account API with its key in an Actions secret,
+  after checking its licence for republishing bars on the public `paper-trail` branch;
+  (d) **FRED / ALFRED**: their terms forbid scraping and to store, cache or archive their
+  content, while research lanes cache ALFRED vintages (for example W90's CPI): decide whether
+  that use stays;
+  (e) **TLT's 2026-12-01 distribution is missing** from `paper-trail`'s `data/dividends.csv`
+  (Yahoo's answer lacks it; not a failed fetch). #368's offline `scripts/check-distributions.py`
+  flags it: wire that check into the runner or a workflow (a problem line or scoreboard note on
+  a miss)? Before relying on it, it needs its same-month fix (TLT's mid-December distribution
+  would otherwise hide the missing 2026-12-01 row).
+- **The `own_vol_70` forward record** (#357). The live book holds a fixed 70% ("no sigma yet")
+  until its own 52-week sigma exists, about 2027-01 (`docs/DECISIONS.md` 2026-11-24), so its
+  record from 2026-11-25 is a fixed-70% `tsmom12` record, not the own-vol rule chosen on the
+  research numbers. Options: (a) keep it and label that stretch "fixed 70%, own-vol not yet
+  active"; (b) bridge the gap with a sigma for the months from 2025-11 (a rule change: needs its
+  own card and tests); (c) count the book's forward Sharpe only from the first month with an
+  active sigma. So far that is under two weeks of record (since 2026-11-25), about five weeks
+  by the time the own sigma exists.
 - **variance-null-1 proposal (d)** (#351, not adopted): for variance gates with a persistent
   dose, a stricter t bar for shown cells, at about abs 2.4-2.5 instead of 2. The full rule
   already keeps its size through the ranks, so it matters for t read alone.
-- **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83 and W84 counted as new
-  mechanisms; W85, W86 and W87 under W22's (and W81 under W36's, R64 under W64's). Counting W80 and W82 under
-  W38's cycle mechanism, for example, would give 129 mechanisms and a bar of 0.10 / 129 =
-  0.00078.
+- **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83, W84 and W91 counted
+  as new mechanisms; W85, W86 and W87 under W22's, W88 under W9's, W90 under `ts-carry`'s (and
+  W81 under W36's, R64 under W64's). Counting W80 and W82 under W38's cycle mechanism, for
+  example, would give 130 mechanisms and a bar of 0.10 / 130 = 0.00077.
 
 ## Where to read more
 
@@ -1449,9 +1596,11 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   `spread-unseen-1.md`, `sapower-1.md`, `si-swap-2.md`, `era-oos-1.md`; 2026-12-07 (cloud):
   `wide-49.md`, `shift-wave-1.md`; 2026-12-07 (desktop): `wide-50.md` to `wide-52.md`,
   `shift-wave-2.md`, `fall-split-1.md`, `fastcap-nonstock-1.md`, `panel-power-1.md`,
-  `reversal-3rd-1.md`, `variance-null-1.md`, `combo-3.md`; every gate in
+  `reversal-3rd-1.md`, `variance-null-1.md`, `combo-3.md`, `wide-53.md` to `wide-55.md`,
+  `p2-size-1.md`, `ownvol-gap-1.md`, `fastcap-twin-1.md`, `breadth-ind-1.md`,
+  `regime-null-1.md`, `shift-wave-3.md`, `tally-1.md`, `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
-  #257, #264, #283.
+  #257, #264, #283, #346, #366, #368.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
   `gate-null-2.md`, `data-wide-2.md`, `rl-7.md`, `insure-1709-1.md`, `jst-gates-1.md`,
