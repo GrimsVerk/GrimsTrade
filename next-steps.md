@@ -15,6 +15,28 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
   register counts branches).
 - Public repo: no personal detail about the owner in files, commits or PR texts.
 
+## Needs the owner's hands
+
+Who decides (owner 2026-12-07): GrimsTrade is managed by the agents. Everything technical, the
+live daily runner included, is the agents' to decide and do properly (card or design note, dry
+run, fresh review). The owner is asked only for what only he can do (an account, a GitHub admin
+setting, a payment, a personal preference), and every such request is in this ONE list, with the
+exact action wanted. Older entries below that put a technical item to the owner ("OWNER", "for
+the owner", "owner: keep or reverse", "reversible by the owner") are agent items since
+2026-12-07: the open ones are re-labelled where they stand ("decided by the agents
+2026-12-07"), nothing deleted, and a later agent PR may revise any call with its reasons.
+
+1. GitHub repo setting (needs admin): in GrimsVerk/GrimsTrade, Settings > General > Pull
+   Requests, untick "Automatically delete head branches". Why: the tries register counts lane
+   branches, and until the setting is off the lead re-pushes every merged lane branch (Night
+   lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
+
+Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the Yale ICF terms
+(accepted), the contact for hosts that require one (a project address in the private folder;
+no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
+the terms allow). A lane adds an entry here only when it needs the owner's hands, for example
+data-exit-1 if its Yahoo exit design needs a new account or an Actions secret.
+
 ## Landing lead 1 (2026-11-24): clear the PR backlog
 
 - DONE #115: engineering PRs #13 #27 #29 #30 #32 #61 #67 #14 #15 landed in one merge
@@ -95,15 +117,16 @@ since (research files only, nothing in `src/`): expect clean merges, but re-run 
 #161's two open findings are strict xfails (next engineering lane, queue item 2).
 
 **Repo setting:** GitHub auto-deletes merged head branches (`delete_branch_on_merge`); until the
-owner turns it off, re-push each lane branch right after merging it
+owner turns it off (now in "Needs the owner's hands", item 1), re-push each lane branch right after merging it
 (`git push origin <sha>:refs/heads/<lane>`). AGENTS.md's "`gh pr merge --rebase --delete-branch`"
-line conflicts with that (owner/CoS to settle).
+line conflicts with that (owner/CoS to settle; agents' to settle since 2026-12-07).
 
 **Privacy (CoS):** commit with `TZ=UTC`; all dates in files and PR text in UTC; neutral framing.
 
 **Notes for the owner/CoS (not acted on):**
 - `research/lib/long_x_fetch._get` (on main, older) sends a browser-like user agent to Yahoo;
   review of #174 flagged it as at odds with the no-evasion rule. Decide whether to change it.
+  (Agent item since 2026-12-07; moot while no lane makes new Yahoo requests, lead 2026-12-07.)
 - data-long-4 cached the JST Macrohistory R6 file (CC BY-NC-SA) from a plain script fetch made
   before the site began to 403 scripts; local cache only, nothing committed; the loader now
   treats it as a hand download (`--jst <path>`).
@@ -149,16 +172,20 @@ FRED not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #240
 (summary-13, #243, covers #238-#240). No PR open, no lane running. Next lead: a short
 summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-4, 7 (b)-(c) and 8.
 
-**For the owner (decisions, not acted on):**
+**For the owner (decisions, not acted on):** (2026-12-07: the Yale item is ruled by the owner; the others are agent items, see "Needs the owner's hands" at the top)
 - Yale ICF data (London Investor's Monthly Manual 1869-1929, NYSE 1815-1925, St Petersburg):
   terms: "supplied solely for academic research purposes; any commercial use or redistribution
   without the authorization of the authors and the International Center for Finance at Yale is
   prohibited". Cached locally by data-wide-2, counts
-  only. No rule test may use them until the owner decides or Yale authorizes (#206).
+  only. ~~No rule test may use them until the owner decides or Yale authorizes (#206).~~ Owner
+  ruling 2026-12-07: terms accepted; rule tests allowed as non-commercial research (fake money,
+  only statistics published), raw files never committed or redistributed, Yale ICF cited in
+  records (`docs/DECISIONS.md`).
 - robots.txt: data.nber.org, api.db.nomics.world and Riksbank `*.xls` disallow scripts. The lead
   ruled no exemption for API hosts (DBnomics cache deleted, #206). Earlier lanes (data-long-1,
   e4-indep-1) fetched a few data.nber.org files by script before this was noticed; NBER files
-  are manual-download only from now on.
+  are manual-download only from now on (since 2026-12-07 fetched by the CoS browser agent where
+  the terms allow, never by lanes).
 - gate-null-2 (#207) PROPOSES (not adopted): for gate doses with lag-1 acf >= 0.8, a pass must
   also rank <= 2 of 41 among 40 phase-randomised surrogates (IAAFT for skewed doses), on top of the
   shifted calendars. "Both" beat surrogates alone by a margin within noise, and the 0.8 threshold
@@ -218,7 +245,8 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    rules in a pair; exposure statement for crash/drawdown conditions; margin or both rules for
    count conditions); old records not re-scored. Where: `docs/DECISIONS.md`,
    `research/protocol.md` (last section) (lane conventions-1).
-3. Owner: the Yale ICF ruling (Lane queue item 1).
+3. ~~Owner: the Yale ICF ruling (Lane queue item 1).~~ Ruled by the owner 2026-12-07: Yale's terms
+   accepted (`docs/DECISIONS.md`); the Yale lanes are queued (Lane queue 1, 3(a)).
 4. Resolved itself (scheduled run started 17:41 and passed; the Chief of Staff followed it): the
    daily run (`.github/workflows/daily.yml`, cron 22:30 UTC) had started 3.5-12.5 h late and the
    2026-12-01 slot had not started by 17:05 UTC on 2026-12-02.
@@ -227,11 +255,13 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    mechanism; a storage-vs-positions argument, Gorton, Hayashi and Rouwenhorst 2013, was considered
    at review but is not on the card, so it does not count). Owner: keep
    or reverse (reversing makes 128 mechanisms, bar 0.10 / 128). Kept as the default by run lead 3
-   (2026-12-03 morning), reversible by the owner; still open for the owner.
+   (2026-12-03 morning), reversible by the owner; still open for the owner. Decided by the agents 2026-12-07
+   (counting calls are the agents'): the call stands.
 6. Lead call at review of #314 (2026-12-03), reversible by the owner: W75 `rule-intensity` is
    counted under W27's mechanism (policy-risk premium), by the same standard as W72. Owner: keep
    or reverse (with item 5 reversed too, 129 mechanisms). Kept as the default by run lead 3
-   (2026-12-03 morning), reversible by the owner; still open for the owner.
+   (2026-12-03 morning), reversible by the owner; still open for the owner. Decided by the agents 2026-12-07
+   (counting calls are the agents'): the call stands.
 7. Not adopted, open: era-fix-1's (#307) 1914 dose-year dummy in every fit (true, forward
    calendars, IAAFT surrogates) for pre-1939 JST world gates whose dry run shows the easy-side
    1914 FLAG, gating with "both" (proposed by the card's reading rule; trigger untested, 16(l1a)).
@@ -266,11 +296,14 @@ empty `$sha`; restored, PR reopened and merged. Check the sha is set before
    affected (the lead did not check the runner; summary-19's grep found neither host named under
    `src/` or `.github/`, which is not a full check; the #327 reviewer found the daily workflow runs
    only `grimstrade.run_daily` and `src/` imports nothing from `research/lib`, also not a full check)?
+   Decided by the agents 2026-12-07 (technical): the lead's call stands (no agent fetches from those
+   hosts; the eu1/eu8 fetch paths stay unused); a full check of the runner's hosts is an agent
+   follow-up.
 11. Lead call at review of #324 (2026-12-03), reversible by the owner: W77 `employment-turnover`
    is counted under W38's mechanism (business cycle), not as a new one (the card counted a new
    mechanism, with the option to reassign it if the cycle-control cell showed the dose to be the
    cycle; that cell flipped the sign, t -0.77). Owner: keep or reverse (reversing makes 128
-   mechanisms, bar 0.10 / 128 = 0.00078).
+   mechanisms, bar 0.10 / 128 = 0.00078). Decided by the agents 2026-12-07: the call stands.
 
 ## Run lead 2 2026-12-02 (evening; handoff)
 
@@ -312,7 +345,7 @@ reversible by the owner; entries in `docs/DECISIONS.md`):
    new single-series gate (#272).
 
 "Open decisions" above: items 1 and 2 are done (decisions 1 and 2 here); item 3 (Yale ICF) is
-still the owner's; item 4 (the daily run) was handled by the Chief of Staff.
+still the owner's (ruled 2026-12-07: terms accepted); item 4 (the daily run) was handled by the Chief of Staff.
 
 Lead call on panel-dk-size-1 (#284), decided 2026-12-02 after its review: (1) the true t's
 percentile in a shared-phase surrogate (S) null beside the DK t (descriptive) and (2) the S
@@ -488,7 +521,8 @@ Lanes in flight at the time of writing (summary-20, 2026-12-03 08:55 UTC): none 
 summary-20 itself (era-oos-1, the last research lane of the run, merged as #336).
 
 **Handoff.** Run lead 3 ended at the weekly reset 2026-12-03 09:00 UTC (plus wrap-up); next lead:
-start from the follow-up list; owner calls waiting: Open decisions 3, 5-11.
+start from the follow-up list; owner calls waiting: Open decisions 3, 5-11. (2026-12-07: 3 ruled by the owner; 5, 6, 10, 11
+decided by the agents, the calls stand; 7-9 stay not adopted.)
 
 ## Cloud lead 2026-12-07 (cloud container; run until the weekly reset Thu 10 Dec 09:00 UTC)
 
@@ -540,7 +574,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   keys as read today and 5,308 if a misshapen row were keyed on its whole line (27 more; the
   22:30 rows mostly repeat the 22:08 rows with another time). Small (0.25-0.5%) and in the
   lenient direction. Measured on main and this branch only (other branches and the recorded
-  floor on `paper-trail` not read). Whether and how to fix it is the lead's or owner's call.
+  floor on `paper-trail` not read). Whether and how to fix it is the lead's or owner's call. (Decided by the agents: fixed by
+  eng-ci-3, `docs/DECISIONS.md` 2026-12-07.)
 - Left for a lead on the desktop: every research follow-up above (all need the cache), and
   queue 5's "other pinned folders" (cannot be checked without the cache).
 - DONE wide-49 (WIDER, Lane queue 4; 2026-12-07 about 06:05-06:50 UTC; first research lane in the
@@ -565,7 +600,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: M8 `forecaster-switching` on the Livingston Survey: DONE, F1 settled by wide-50 below (filtered, not gated).
   - WIDER: M3 `order-bullwhip` if a keyless pre-1992 orders and shipments series exists on an allowed host (W48's mechanism).
   - DEEPER (method): the wave in k of the shifted family: DONE, shift-wave-1 below.
-  - DEEPER (cloud data, owner or lead): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
+  - DEEPER (cloud data, owner or lead; the agents' call since 2026-12-07): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
   - Parked with the reason: M2 `underwriting-cycle` (`api.bls.gov` blocked), M9 `narrative-r0` (`wikimedia.org` blocked), M4, M7, M13 (score 3 or less), M5 (sign unclear); filtered M10, M11, M12.
 - DONE shift-wave-1 (DEEPER methods lane, cloud, 2026-12-07 about 06:55-07:40 UTC; wide-49's
   "wave in k" follow-up; simulation, no download; record `research/shift-wave-1.md`, card
@@ -704,7 +739,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   doses, 5.0% TR, 4.2% RW), the phase rank is not mis-sized (4.7-6.2%), the shifted rank alone is 9-25%, and the NW t is not sized for persistent
   doses (P(t <= -2) 6.4% at W83's acf, 4.5% for W83's spectrum; NW 24 still 4.3%). Skew is not
   the cause (level RV is better sized). No rule change; W83 unchanged.
-  - OWNER (open proposal, not adopted; lead's call, variance-null-1 card rule 3(d)): card's
+  - AGENTS (decided by the agents 2026-12-07: stays not adopted; reopen only with a card. Was: OWNER (open
+    proposal, not adopted; lead's call, variance-null-1 card rule 3(d))): card's
     proposal as written: a stricter t for variance gates with a persistent dose, at the
     generator's 2.28% quantile (-2.51 AR, -2.36 IV, so about abs 2.4-2.5). Lane's view beside it:
     (a) also holds (G 2.1-3.5%), so the full rule already keeps its size through the ranks; the
@@ -769,7 +805,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   once #341's W81 and #349's W84 / W85 merge), bar unchanged. Record `research/reversal-3rd-1.md`.
   - Decided (lead, review of #350): query1.finance.yahoo.com's robots.txt disallows all agents
     (read 2026-12-07), so **no new Yahoo requests by lanes**; existing caches stay readable; the
-    daily runner's use of Yahoo is flagged to the owner. The lane had made 17 probe requests
+    daily runner's use of Yahoo is flagged to the owner (an agent item since 2026-12-07: the Yahoo
+    exit design is lane data-exit-1). The lane had made 17 probe requests
     (16 other indices plus ^BSESN as a check) before reading it, then stopped.
   - WIDER (reversal-3rd-1, low priority): only if wanted, a wider EM sample from the OECD MEI
     share prices (47 countries from the 1950s) via a dated manual download from the OECD Data
@@ -799,12 +836,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   strategy, 85 gates, five kill-only passes, bar 0.10 / 131 = 0.00076**. The earlier count
   lines in this section (wide-51, wide-52, reversal-3rd-1, #341) were written before the others
   merged; that section is the reconciled figure.
-  - OWNER (open): Yahoo Finance's robots.txt disallows all agents; lanes stopped, but the daily
+  - AGENTS (decided by the agents 2026-12-07: the runner leaves Yahoo; Stooq out and the bill rate in lane
+    eng-runner-1, PR #395; the exit design for prices, distributions and hourly bars in lane
+    data-exit-1. Was: OWNER (open)): Yahoo Finance's robots.txt disallows all agents; lanes stopped, but the daily
     runner still fetches ETF prices, dividends and `^IRX` from it (`src/grimstrade/sources.py`,
     `intraday.py`): keep or move. (Split into parts (a)-(e) by yahoo-alt-1 and eng-divcheck-1,
     below, and in SUMMARY's "Open decisions for the owner", summary-24.)
-  - OWNER (open): variance-null-1 proposal (d), above.
-  - OWNER (reversible): the lead's counting calls of 2026-12-07 (W80, W82, W83, W84 new; W85
+  - AGENTS (decided by the agents 2026-12-07: not adopted. Was: OWNER (open)): variance-null-1 proposal (d), above.
+  - AGENTS (decided by the agents 2026-12-07: the calls stand. Was: OWNER (reversible)): the lead's counting calls of 2026-12-07 (W80, W82, W83, W84 new; W85
     under W22's, W81 under W36's, R64 under W64's). Later the same day: W86, W87 under W22's
     (#353), W88 under W9's (#364), W90 under `ts-carry`'s, W91 new (#365),
     W89 under W23's (#367), W93 new (#370).
@@ -829,7 +868,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   70% (identical daily returns). With its inputs present the live code gives 1.205-1.212 /
   14.9-15.1% against the research form's 1.204 / 15.1%: the live module matches the rule; the
   engines agree exactly. 10 `robustness` rows, no count change.
-  - OWNER (decide): the live paper book itself is in that fixed-70% state ("no sigma yet") until
+  - AGENTS (decided by the agents 2026-12-07: options (a) and (c), label the fixed-70% stretch and count the
+    forward record from the first month with an active sigma, in lane eng-ownvol-1, PR #396,
+    reports only. Was: OWNER (decide)): the live paper book itself is in that fixed-70% state ("no sigma yet") until
     its own 52-week sigma exists, about 2027-01 (DECISIONS 2026-11-24). Options: (a) keep it and
     label that stretch of its forward record "fixed 70%, own-vol not yet active"; (b) bridge the
     gap with a sigma for the months from 2025-11 (a rule change: own card and tests); (c) count
@@ -844,13 +885,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   forbid scraping and storing. Daily bars, distributions, hourly bars: no keyless source that
   robots.txt and the terms allow and a script can reach (Stooq, api.nasdaq.com, WSJ robots-
   disallowed; Cboe blocks scripts; iShares terms forbid robots; SSGA xlsx covers SPY only).
-  - OWNER: for bars/distributions/hourly, keep Yahoo knowingly or take a free-account API (Alpaca
+  - AGENTS (decided by the agents 2026-12-07: exit design in lane data-exit-1; any account it needs goes to
+    "Needs the owner's hands". Was: OWNER): for bars/distributions/hourly, keep Yahoo knowingly or take a free-account API (Alpaca
     free plan first, key in an Actions secret), after reading its licence on republishing bars on
     `paper-trail`.
-  - OWNER (go needed; then CODE): remove the Stooq fallback (robots disallow all; never served a
+  - AGENTS (decided by the agents 2026-12-07: Stooq out, Treasury primary with H.15 fallback, in lane
+    eng-runner-1, PR #395. Was: OWNER (go needed; then CODE)): remove the Stooq fallback (robots disallow all; never served a
     row, but the runner requested it on 4 of the 8 runs 2026-11-30 to 2026-12-07, 4 requests);
     Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
-  - OWNER (summary-24, from yahoo-alt-1's FRED row): FRED / ALFRED terms forbid scraping and to
+  - AGENTS (decided by the agents 2026-12-07: FRED / ALFRED exit, queued as a lane. Was: OWNER (summary-24,
+    from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
   - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
@@ -916,7 +960,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   from its own stored history (cadence, paying months, session-of-month window) and flags an
   expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
   2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
-  - OWNER: wire it into the daily runner or a workflow (a problem line / scoreboard note when it
+  - AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
+    blind spots in eng-divcheck-3, PR #384. Was: OWNER): wire it into the daily runner or a
+    workflow (a problem line / scoreboard note when it
     exits 1)? Not done here; needs the owner's yes and the daily dry run. Part of the owner item
     on TLT's missing 2026-12-01 distribution (SUMMARY, Decisions).
   - CODE (low priority): match a distribution that slips across a month end to the month it
@@ -990,7 +1036,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   wide-55's W90 / W91), five kill-only passes, bar 0.00076. W92 returned unused to the lead.
   - WIDER (wide-56): M4 `vault-flow` (central banks' gold purchases -> gold, score 4) if a
     keyless history of official gold reserves exists; card first.
-  - OWNER (wide-56, parked by the lead): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
+  - UNPARKED 2026-12-07, queued as a lane (SEC contact: the project address from the private
+    folder's `contact.toml`, `docs/DECISIONS.md`). Was: OWNER (wide-56, parked by the lead): M5 `insider-tell` (SEC insider data sets -> US market, score 4) needs a
     contact e-mail in the User-Agent under SEC's access policy; only with an approved bot address.
 
 - [folded: summary-24] DONE regime-null-2 (DEEPER methods lane, PR #371; `research/regime-null-2.md`): a null for
@@ -1136,11 +1183,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   QQQ December pending; GLD pays none. With the 2025-12-01 row removed in a scratch copy, TLT
   2025-12 is flagged (the 2025-12-19 extra listed as not counted); the old code stopped checking
   TLT. Tests: extra-only month flagged, regular plus extra normal, weekend-shifted 15th not
-  flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands).
+  flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands; an agent item since 2026-12-07:
+  wiring as a warning plus the TLT repair, queued).
   - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
-  - divcheck-2 merged; wiring into the runner remains an OWNER decision (with the TLT
+  - divcheck-2 merged; wiring into the runner remains an OWNER decision (decided by the agents 2026-12-07: a
+    warning plus the TLT repair, queued) (with the TLT
     2026-12-01 missing distribution).
   - CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
     timing or cadence) still exits 0, with only a "Not checked" line. Seen in a review with
@@ -1284,21 +1333,39 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
 
+- DONE owner-list-1 (docs lane; no try logged, no code): owner-facing lists brought in line with
+  the owner's rulings of 2026-12-07. New "## Needs the owner's hands" near the top (Who decides;
+  one entry: the GitHub "Automatically delete head branches" setting); every technical item put
+  to the owner re-labelled "decided by the agents 2026-12-07" in place, with the lane doing it
+  (eng-runner-1 #395, eng-ownvol-1 #396, data-exit-1, eng-divcheck-3 #384, the queued divcheck
+  wiring and FRED exit); Yale blockers struck (Lane queue 1, 2, 3(a), 8(b)), Yale lanes queued
+  after the manual downloads land; `insider-tell` and `strike-idleness` unparked (project
+  contact from the private folder); manual-download items marked as fetched by the CoS browser
+  agent. `docs/DECISIONS.md`: four dated entries; SUMMARY's "Open decisions for the owner"
+  replaced by a pointer; `local.toml.example` notes `contact.toml`.
+  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
+    (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
+    Yale lanes once the manual-download manifest lists the files.
+
 ## Lane queue (each from `main`)
 
-1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
-   NYSE 1815-1870 reads raw, the clean pre-1871 US stock series, smooth-screen-1). Manual NBER
-   downloads, low value: raw m11005 (railroads) and m13033a (US long-bond yield 1919-1944).
+1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
+   NYSE 1815-1870 reads raw, the clean pre-1871 US stock series, smooth-screen-1). **Unblocked
+   2026-12-07**: the owner accepted Yale's terms (`docs/DECISIONS.md`). Queued after the manual
+   downloads land: data-wide-2 ranks 1 and 2 (the IMM stocks with their own crash calendar; the
+   sovereign-bond pool, Yale IMM bonds) and the raw Yale NYSE 1815-1870 months. Manual NBER
+   downloads, low value: raw m11005 (railroads) and m13033a (US long-bond yield 1919-1944)
+   (being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
 2. Closed tonight, do not redo: `e4` (contradicted on pre-1927 stocks, #198: no longer a lead;
    the clean keyless independent monthly stock data are nearly used up, apart from the Yale IMM stocks, data-wide-2
-   rank 2, which wait on the owner's ruling), real-rate FX value and
+   rank 2, which ~~wait on the owner's ruling~~ are unblocked since 2026-12-07, queue 1), real-rate FX value and
    sleeve swaps of #170's book (#197 kill rules), the RL line for price-only inputs (#209), the
    calm-drag split (#203), JST source timing (#204), the gate-null size study (#207), W36-W41, W41n (#229), W43, W18, W44, W45 (`arms-fear`: kill-only pass, killed by R45, wide-28), W46 (`ipo-heat`: fails, wide-29), W47 (`payout-ratio`: fails, wide-30), W48 (`inventory-build`: wrong sign, wide-31), W49 (`bank-births`: fails, wide-31), W50 (`patent-surge`: fails, patent-gate-1), W51 (`card-credit`: fails, wide-32), W53 (`hh-credit`: household credit across 21 markets, kill-only pass, killed by R53 on JST 1880-1977, hh-credit-1; with W51 the household-credit mechanism is closed), W54 (`corp-credit`: BIS corporate credit across 21 markets, fails t -1.20, corp-credit-1), W55 (`house-price`: BIS real house-price growth across 21 markets, fails t -1.37, house-price-1), W56 (`house-value`: IHPD price-to-income gap, fails t -2.24 ranks 11/41 and 4/41, house-value-1), W57 (`deficit-premium`: current-account balance vs its own past five years across 21 markets, wrong sign t +1.91, wide-33), W58 (`settlement-fails`: NY Fed Treasury fails on TLT, wrong sign t +1.16, wide-33), the off-centre shifted null of slow panel doses (gate-null-5: ordinary, size kept, no remedy needed), the five-episode drop of the W53-W55 shifted nulls (#262), own-vol reset frequency (#263), the fast cap and re-share on single stock markets (#266), the insurance
    on long bonds and floating FX (#219, #222, #225: exposure only) and the stale checks (#220); own_vol_70 on the pre-1927 independent stocks (#231: not shown, D -0.007, upper bound +0.028); the fast-crash risk dials: adaptive-conformal cap (#251), fast daily loss cap with 5/10/21-day half-lives and weekly resets (#253), fixed-timetable re-share after the fast cut with N 21/42/63 (#256); `ecy-trend`'s train rescore and part attribution (#250, #254) and `cape-infl-trend` (dead); the smoothing screen (#246); the shared-break null study (#248). The previous
    night's do-not-redo list is in the night-lead 2026-11-24/25 section above and in SUMMARY.
-3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) only
-   after the owner rules on the Yale terms; Norges Bank bonds and BoE consols done (#219), JST
-   bonds (#225), floating FX (#222): the insurance there is exposure only; (c) the US railroad stocks 1857-1870 (NBER: manual download) are the
+3. DEEPER next: (a) a sovereign-bond pool (Yale IMM bonds) or the IMM stocks with its own crash calendar (data-wide-2 rank 1) ~~only
+   after the owner rules on the Yale terms~~ (unblocked 2026-12-07; queued after the manual downloads land, queue 1); Norges Bank bonds and BoE consols done (#219), JST
+   bonds (#225), floating FX (#222): the insurance there is exposure only; (c) the US railroad stocks 1857-1870 (NBER: manual download; being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest) are the
    only unspent pre-1871 US stock months. rail-1 (#242): the cached m11005a is Macaulay's
    SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index m11005 must be downloaded by
    hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
@@ -1309,7 +1376,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
-   skip it unless the owner provides a generic project contact.
+   ~~skip it unless the owner provides a generic project contact.~~ UNPARKED 2026-12-07, queued as
+   a lane: the contact is the project address in `<private_dir>/contact.toml` (key
+   `contact_email`), read only from there, never printed, logged or committed (`docs/DECISIONS.md`).
 5. Engineering (from #250, #252, #264; (a), (b), (d), (e) done in eng-latest-1, #264; (c), (f),
    (g) done in eng-ci-2, #283). Open: (b') optional: a fresh eu-2..eu-8c fee run on today's gym
    with the fixed `eu2.fixed_fees` (needs `eu1_data.py build` and run files; a NEW measurement
@@ -1330,9 +1399,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
    DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
-6. Data, owner only: World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
-   commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: manual browser download if
-   wanted.
+6. Data, ~~owner only~~ (2026-12-07: where the terms allow, being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest): World Bank Pink Sheet and CBOE SPXTR (403 to scripts), NBER ch. IV
+   commodities and non-US bonds, IFS/OECD via DBnomics, Riksbank: ~~manual browser download if
+   wanted~~ (see above).
 7. New from lead 2's lanes:
    (a) ~~`patent-surge` parked on data~~: gated as W50 in patent-gate-1 (PR #244, 2026-12-02)
    under the lead's fixed-lag convention (count of year t usable from 1 July t+1;
@@ -1346,19 +1415,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    lead/owner decision to accept a fixed release lag (count of year t usable from ~1 April t+1)
    or a dated source (PatentsView bulk, > 1 GB). See `research/patent-1.md`.
    (b) MeasuringWorth's DJIA could replace stale-checks-1's OCR series (#220) only with
-   permission for scripted use (owner).
+   permission for scripted use (owner; since 2026-12-07 the licence is checked and the file
+   being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
    (c) ParlGov's licence was not read (Dataverse bot challenge): check it in a browser before
-   redistributing anything derived from it (#221).
+   redistributing anything derived from it (#221) (licence being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
 8. From lead 3's lanes:
    (a) P2 `approval-mood` (wide-28) is parked: the only keyless approval source found
    (presidency.ucsb.edu) disallows AI agents in robots.txt.
    (b) Own-vol's clean independent stock data left (#231): a US-only pool before 1871 (NBER
    railroads: NOT cached after all, the cached m11005a is smoothed; see 3(c), rail-1) and Yale ICF; the GIP NYSE 1815-1925 index is Yale ICF data
-   (data-wide-2 row 3), so it too waits on the owner's ruling.
+   (data-wide-2 row 3), so it too ~~waits on the owner's ruling~~ is unblocked since 2026-12-07 (queue 1).
    (c) The cached NICS CSV (BuzzFeed News compilation) stops at 2023-09; later months are only
    in the FBI's monthly PDF (not needed: W45 is closed).
    (d) Q3 `margin-leverage` (wide-29, scored 4) is parked: finra.org serves scripts a Cloudflare
-   block page; FINRA margin statistics would need a manual download.
+   block page; FINRA margin statistics would need a manual download (being fetched by the CoS browser agent 2026-12-07; lanes start after the manifest).
    (e) gate-family-1 (#234): any new kill-only gate on a slow, persistent monthly dose may have
    a false-pass rate well above nominal under the current rank rule (post hoc: 3 passes in the 10
    such gates implies 10% or more; #207 measured 5.4-19% rank-only) (#207's proposal, not
@@ -1788,4 +1858,5 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    own-normed dose (W39, W55, W56).
    (g) Lanes that waited on Shiller's file (not reachable from the cloud) can use the desktop's
    cached copy. `data.nber.org`'s robots.txt disallows every agent (not only in the cloud): NBER
-   files stay manual downloads (queue 1, 3(c)); BLS keeps queue 4's contact-e-mail caveat.
+   files stay manual downloads (queue 1, 3(c); since 2026-12-07 fetched by the CoS browser agent);
+   BLS keeps queue 4's contact-e-mail caveat (resolved 2026-12-07: the project contact, queue 4).
