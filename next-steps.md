@@ -921,7 +921,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     on TLT's missing 2026-12-01 distribution (SUMMARY, Decisions).
   - CODE (low priority): match a distribution that slips across a month end to the month it
     belongs to; today it counts for the calendar month of its ex-date only.
-  - CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
+  - DONE by eng-divcheck-2 (see its entry below). CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
     extra) counts as that month's distribution, so once it is stored a still-absent
     session-1 row shows as "present, late" (exit 0); fix: match only distributions near the
     learned window (lead 2026-12-07). Needed before the check is relied on.
@@ -1094,6 +1094,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (rulec-speed-1): a DGP where returns co-move with volatility (time-varying edge or
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
+
+- DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; branch `divcheck-2`):
+  eng-divcheck-1's review fix in `scripts/check-distributions.py`. A month's regular distribution
+  must now lie in its calendar month and within `TOLERANCE` = 7 calendar days of the learned
+  session window (sessions already absorb weekends and holidays; the slack covers a missing bar
+  or a row a few sessions off; TLT's December extras are 17-18 days after its session-1 window).
+  Learning also picks each month's distribution nearest the median session, so an extra-only
+  month no longer widens the window (before: TLT would turn "irregular timing, not checked").
+  On `origin/paper-trail` as of 2026-12-04's bars: unchanged, TLT 2026-12 MISSING (exit 1); SPY,
+  QQQ December pending; GLD pays none. With the 2025-12-01 row removed in a scratch copy, TLT
+  2025-12 is flagged (the 2025-12-19 extra listed as not counted); the old code stopped checking
+  TLT. Tests: extra-only month flagged, regular plus extra normal, weekend-shifted 15th not
+  flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands).
+  - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
+    the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
+    central 90% of sessions) would keep it tight.
 
 ## Lane queue (each from `main`)
 
