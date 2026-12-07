@@ -772,6 +772,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     share prices (47 countries from the 1950s) via a dated manual download from the OECD Data
     Explorer (the API is behind a Cloudflare challenge, FRED unreachable from this machine).
 
+- DONE summary-22 (summary lane; branch `summary-22`): folded #341-#352 into
+  `research/SUMMARY.md` ("Verdicts of 2026-12-07 (desktop lead, #341-#352)"; wide-50 folded
+  there, the cloud section stays #337-#340), updated "What we know now" (panel-power line,
+  skip-year lead closed, counts), added "Open decisions for the owner" under Decisions,
+  regenerated `BAR.md` (5,518 tries, N 1,187, N_eff 538, z 4.72 unchanged) and appended
+  "Count on main after summary-22" to `gate-null.md`: **131 mechanisms, 29 tested by a
+  strategy, 85 gates, five kill-only passes, bar 0.10 / 131 = 0.00076**. The earlier count
+  lines in this section (wide-51, wide-52, reversal-3rd-1, #341) were written before the others
+  merged; that section is the reconciled figure.
+  - OWNER (open): Yahoo Finance's robots.txt disallows all agents; lanes stopped, but the daily
+    runner still fetches ETF prices, dividends and `^IRX` from it (`src/grimstrade/sources.py`,
+    `intraday.py`): keep or move.
+  - OWNER (open): variance-null-1 proposal (d), above.
+  - OWNER (reversible): the lead's counting calls of 2026-12-07 (W80, W82, W83, W84 new; W85
+    under W22's, W81 under W36's, R64 under W64's).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
