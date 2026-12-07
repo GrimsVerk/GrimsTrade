@@ -542,14 +542,14 @@ desktop lanes. A desktop lead may run beside it: do not reuse the lane names bel
   - DEEPER (method): the wave in k of the shifted family: DONE, shift-wave-1 below.
   - DEEPER (cloud data, owner or lead): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
   - Parked with the reason: M2 `underwriting-cycle` (`api.bls.gov` blocked), M9 `narrative-r0` (`wikimedia.org` blocked), M4, M7, M13 (score 3 or less), M5 (sign unclear); filtered M10, M11, M12.
-- DONE shift-wave-1 (DEEPER methods lane, cloud, 2026-12-07 about 06:55-07:45 UTC; wide-49's
+- DONE shift-wave-1 (DEEPER methods lane, cloud, 2026-12-07 about 06:55-07:40 UTC; wide-49's
   "wave in k" follow-up; simulation, no download; record `research/shift-wave-1.md`, card
   `research/cards/shift-wave-1.md`, code `research/lib/shiftwave1.py`): on W80's real rows (and
   the same rows with a 1-month outcome, and W51's rows) the dose was replaced by null doses
   with and without the 60-month own-norm step, 27 cell-arms x 4,000 draws. **Verdict**: the
   own-norm step makes the wave **partly** (it turns the offset family of a trending series into
-  a wave, 1.5-2.4 times the level arm's slow-wave size, but level doses with a memory of one to
-  three years wave as much and a white-noise dose already waves on a 12-month outcome). The
+  a wave, 1.5-2.4 times the level arm's slow-wave size, but level doses with a memory of a year
+  or two wave as much and a white-noise dose already waves on a 12-month outcome). The
   shifted rank alone **is mis-sized** on such doses: rank <= 2 of 41 in 9.8-17.4% of null draws
   (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum), 6.7-7.5% even for a white-noise
   dose on the 12-month outcome (4.4% on a 1-month outcome); the step lowers it against the
