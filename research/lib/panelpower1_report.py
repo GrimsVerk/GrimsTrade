@@ -47,13 +47,18 @@ def cell_tables(name: str, cell: str, doc: dict[str, Any]) -> list[str]:  # prag
     n = z["t"].shape[1]
     rl = pp.rules(z)
     grid = pp.R_GRID
+    beyond = (
+        " (beyond the card: the card runs W53 in PS only)" if (name, cell) == ("W53", "PI") else ""
+    )
     out = [
-        f"**{cell}** ({n:,} draws; MC SE in brackets)",
+        f"**{cell}** ({n:,} draws; MC SE in brackets){beyond}",
         "",
         "| Rule | " + " | ".join(f"r {pct(r)}" for r in grid) + " | MDE 50% | MDE 80% |",
         "|---|" + "---:|" * (len(grid) + 2),
     ]
     d: dict[str, Any] = {"n": n}
+    if beyond:
+        d["note"] = beyond.strip(" ()")
     for k in RULES:
         rates = [pp.rate(rl[k][i]) for i in range(len(grid))]
         m50 = pp.interp_r([x[0] for x in rates], grid, 50)
@@ -122,8 +127,9 @@ def report() -> str:  # pragma: no cover - needs the run's files
             eff = ", ".join(
                 f"r {pct(r)}: {math.sqrt(r / (1 - r)) * pb['sd_y']:.2f}" for r in pp.R_GRID[1:]
             )
+            unit = "one-year log excess return" if name == "W39" else "100 x one-year return"
             lines += [
-                f"Outcome residual SD {pb['sd_y']:.2f} (100 x one-year return); planted 1-SD dose "
+                f"Outcome residual SD {pb['sd_y']:.2f} ({unit}); planted 1-SD dose "
                 f"effect in those units: {eff}. Real fit: b {pb['b_hat']:+.3f}, t "
                 f"{pb['real_t']:+.2f}, partial R^2 {100 * pb['real_partial_r2']:.2f}%.",
                 "",

@@ -1,4 +1,4 @@
-# panel-power-1: results (2026-12-07 10:15 UTC)
+# panel-power-1: results (2026-12-07 10:33 UTC)
 
 Card `research/cards/panel-power-1.md`; code `research/lib/panelpower1.py`. Pass rates (%) on the predicted side b < 0 with a planted lag-0 slope of partial R^2 r against the real outcome (net of the k = 0 controls and dummies). r = 0 is the size. Nested S: 1,000 draws per planted dose; IAAFT 40 per market, 30 rounds. W39's halves, no-suspect and bootstrap conditions left out (upper bound).
 
@@ -6,7 +6,7 @@ Sharpe-like units: annual information ratio of a linear one-year timing position
 
 ## W39
 
-Outcome residual SD 0.21 (100 x one-year return); planted 1-SD dose effect in those units: r 0.25%: 0.01, r 0.5%: 0.01, r 1%: 0.02, r 2%: 0.03, r 4%: 0.04. Real fit: b +0.002, t +0.17, partial R^2 0.00%.
+Outcome residual SD 0.21 (one-year log excess return); planted 1-SD dose effect in those units: r 0.25%: 0.01, r 0.5%: 0.01, r 1%: 0.02, r 2%: 0.03, r 4%: 0.04. Real fit: b +0.002, t +0.17, partial R^2 0.00%.
 
 **PS** (1,000 draws; MC SE in brackets)
 
@@ -238,7 +238,7 @@ Leak-free draws (abs corr with the real dose < 0.3): 549.
 | (a) t alone | 8.0 | 30.2 | 43.7 | 60.7 | 86.5 | 98.2 |
 | (d) **full rule** | 1.6 | 8.9 | 16.8 | 30.1 | 56.6 | 86.5 |
 
-**PI** (500 draws; MC SE in brackets)
+**PI** (500 draws; MC SE in brackets) (beyond the card: the card runs W53 in PS only)
 
 | Rule | r 0% | r 0.25% | r 0.5% | r 1% | r 2% | r 4% | MDE 50% | MDE 80% |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

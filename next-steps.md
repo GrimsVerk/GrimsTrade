@@ -655,13 +655,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   shift-wave-2's power follow-up; descriptive, no verdict or count change, nothing adopted):
   planted lag-0 slope on the real designs of W39, W55, W56, W53. Full panel rule at partial R^2
   1% (information ratio about 0.10 per market-year): 54.5 / 43.2 / 31.5 / 35.8%; MDE(80%)
-  1.8-3.8%: **underpowered at realistic sizes** by the card. Most of the gap to t alone is t's
-  oversize (8.6-18.2% at r 0); the S kill's own null widens with a true link (up to 12 points).
+  1.8-3.8%: **underpowered at realistic sizes** by the card. Post hoc (not on the card): most of the gap to t alone is
+  t's oversize (8.6-18.2% at r 0); the S kill's own null widens with a true link (up to 12 points).
   Proposed: each new panel gate card states the rule's MDE on its own design; #284's proposal 2
   passes the card's bar by the letter but mostly via its larger size (treat as untested). Do
   not redo (record lists it). Follow-ups: DEEPER size-matched proposal 2 vs full rule (stored
   draws); DEEPER S kill with the planted term partialled out; DEEPER lag-4/8 links on W55 / W56;
-  WIDER a carded evidence tally across the failed panel gates.
+  WIDER, beyond the card (the card excluded pooling from this lane's options): a carded evidence
+  tally across the failed panel gates.
 
 ## Lane queue (each from `main`)
 

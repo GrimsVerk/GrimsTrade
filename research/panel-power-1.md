@@ -1,4 +1,4 @@
-# panel-power-1: the adopted panel rule is underpowered at partial R^2 1% (full rule 32-55% on W39 / W55 / W56, 36% on W53); most of the gap to t alone is t's oversize, and the S kill's own null widens with a true link
+# panel-power-1: the adopted panel rule is underpowered at partial R^2 1% (full rule 32-55% on W39 / W55 / W56, 36% on W53); (post hoc) most of the gap to t alone is t's oversize, and the S kill's own null widens with a true link
 
 Methods lane `panel-power-1`, 2026-12-07 (UTC; DEEPER, simulation, descriptive; desktop cache).
 Branch `panel-power-1` (from `main` f33a2f1), PR #348. From Lane queue 14(g1) and shift-wave-2's
@@ -38,10 +38,10 @@ of the gate's own dose) cannot see a realistic effect on these designs?
 - **Effect size:** per draw, beta gives the planted term partial R^2 r against the real outcome
   net of the k = 0 controls and dummies; r 0, 0.25, 0.5, 1, 2, 4%. In Sharpe-like units a
   linear one-year timing position per market has an annual information ratio of about 0.050,
-  0.071, 0.100, 0.141, 0.196 (r 0.25-4%), before costs. In outcome units a 1-SD dose moves the
+  0.071, 0.100, 0.140, 0.196 (r 0.25-4%), before costs. In outcome units a 1-SD dose moves the
   one-year relative return by sqrt(r / (1 - r)) x the residual SD: at r = 1% 1.25, 1.34 and
-  1.43 percentage points on W55, W56, W53 (residual SD 12.5, 13.4, 14.3) and 0.021 log points
-  on W39 (residual SD 0.21).
+  1.43 percentage points on W55, W56, W53 (residual SD 12.5, 13.4, 14.3) and 0.021 in log-return units (about 2.1 percentage points) on W39 (residual SD 0.21, one-year
+  log excess return).
 - **Cells:** PS (main) = shared-phase surrogates of the real dose on the earlier lanes' streams,
   1,000 draws (r = 0 reproduces their stored t to 3e-14); PI = independent-phase surrogates
   (#284's SI streams, reproduced to 7e-16; W39 a lane seed), 500 draws; PB = the real dose
@@ -79,8 +79,8 @@ observed effect sits below the 2.75% its own dose needs, consistent with its S-k
 
 1. **Underpowered at realistic sizes: yes** (card rule 1: 2 of 3 main designs below 50% at
    r = 1%). Full rule at r = 1%: W39 54.5% (adequate), W55 43.2% (weak), W56 31.5% (weak); W53
-   35.8% (weak). The rule finds r = 1% (an information ratio of about 0.10 per market-year) about
-   one time in three on the 21-market quarterly designs; 80% power needs r of 1.8% (W39) to
+   35.8% (weak). The rule finds r = 1% (an information ratio of about 0.10 per market-year) about one time in
+   three on W56 and W53 (31.5 / 35.8%), 43% on W55; 80% power needs r of 1.8% (W39) to
    3.8% (W56), an information ratio of 0.13-0.19.
 2. **Costs** (card rule 2, raw, PS): W39 every stage cheap (<= 4 points). W55 shifted and IAAFT
    moderate (5.5, 7.2), **S kill expensive (12.4)**. W56 shifted and IAAFT moderate (6.2, 5.7),
@@ -89,8 +89,10 @@ observed effect sits below the 2.75% its own dose needs, consistent with its S-k
    moderate); PI's S kill costs 1.4 (W39), 10.2 (W55), 16.2 (W56).
 3. **Proposal 2: sized (3.2-5.9% at r = 0; W53 exactly at the 5.9% line) and +6.6 / +6.1 points
    over the full rule on W55 / W56 (W39 +2.1), so by the card's letter it is proposed** (not
-   adopted). Caveat that weakens it (strict reading): its gain comes mostly from its larger size,
-   not from better discrimination. Rank <= 2 of 41 among S surrogates is a one-sided test at
+   adopted). Caveat that weakens it (strict reading): its gain appears to come mostly from its larger
+   size, not from better discrimination; the lead's review checked this post hoc (S rank 1 of 41,
+   about one-sided 2.4%: sizes 1.8 / 3.0 / 3.8% against the full rule's 1.6 / 3.1 / 3.6%, power
+   at r = 1% 35.4 / 25.1 / 30.7% against 43.2 / 31.5 / 35.8% on W55 / W56 / W53). Rank <= 2 of 41 among S surrogates is a one-sided test at
    about 4.9%; the S kill is a two-sided 95% line, a one-sided test at about 2.5%. At r = 0 (f)
    passes 4.9 / 5.9% on W56 / W53 against (d)'s 3.1 / 3.6%. A size-matched comparison (first
    follow-up) should come before the lead weighs it.
@@ -114,7 +116,8 @@ observed effect sits below the 2.75% its own dose needs, consistent with its S-k
 - **The per-draw S null widens with the link:** the median nested S 95% abs t goes from 2.63 to
   2.96 (W55), 3.59 to 4.05 (W56) and 3.07 to 3.32 (W53) between r = 0 and 1%: shared-phase
   surrogates of a slow dose stay partly aligned with it and pick up part of the planted effect.
-  That costs the kill 0-12 points against the oracle line at the same level (W56 44.2 vs 32.1,
+  That costs the kill 0-12 points against the oracle line at the same level on W55 / W56 / W53
+  (W56 44.2 vs 32.1,
   W55 50.8 vs 44.9, W53 39.8 vs 36.5, W39 none). A real gate's S null is computed against the
   real outcome, so the same widening applies whenever the effect is real.
 
@@ -131,7 +134,10 @@ W56 and W53's 2.75; W39 0.65%).
 
 ## Limits
 
-- One outcome path per design (the real one). A lag-0 linear link only; a link at longer lags
+- One outcome path per design (the real one). The lagged-return controls (own excess 12 / 36
+  months; W39's controls) keep their real values and are not moved by the planted term, which
+  slightly overstates power. r is the planted term's variance share by construction; the sample
+  partial R^2 of a draw averages about r, with the median below it. A lag-0 linear link only; a link at longer lags
   leaks more into the shifted calendars and would raise the shifted cost (w73-power-1's
   follow-up, still open).
 - PS planted doses are surrogates of the real dose, so a slice of each draw stays aligned with
@@ -172,7 +178,8 @@ doses (r 0-6% by 0.05%).
   difference; tells whether a cheaper kill keeps the size.
 - **DEEPER:** links at lags 4 and 8 quarters (and a 12-month moving-average link) on W55 / W56,
   to price the shifted family when the link reaches the earlier calendars.
-- **WIDER:** an evidence tally across the failed panel gates: with power about 0.3-0.55 per gate
+- **WIDER, beyond the card (the card excluded pooling from this lane's options):** an evidence
+  tally across the failed panel gates: with power about 0.3-0.55 per gate
   at r = 1%, the chance that ten independent gates with r = 1% all fail is small; a carded
   pooled reading (not a re-scoring) would say which effect sizes the run of fails excludes.
 
