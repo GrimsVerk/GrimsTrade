@@ -69,9 +69,10 @@ C-X gap, late: +0.039. Markets with under 5 late years (kept): none.
 
 | Book vs twin | Crash loss ratio (raw) | Crash + rebound book | twin |
 |---|---:|---:|---:|
-| fc-ewma10 | 0.57 | -4.598 | -8.113 |
-| rs-42 | 0.86 | -7.530 | -8.829 |
-| fc-sm | 0.71 | -5.764 | -8.113 |
+| fc-ewma10 vs slow-sm | 0.64 | -4.598 | -7.129 |
+| fc-ewma10 vs slow-d | 0.57 | -4.598 | -8.113 |
+| rs-42 vs slow-smrs | 0.86 | -7.530 | -8.829 |
+| fc-sm vs slow-d | 0.71 | -5.764 | -8.113 |
 
 ## Slow rule-X grid, pooled (mean over markets)
 
