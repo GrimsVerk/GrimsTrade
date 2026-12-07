@@ -1427,7 +1427,22 @@ after W81, W84, W85 and R64, plus W86 and W87), five kill-only passes (W32, W36,
 each killed by its replication; family bar p < 0.10 / 131 = 0.00076**.
 Record `wide-53.md`.
 
-## Count after W89 (wide-56, 2026-12-07; on `main` after W86 and W87, #353; desktop run; W89 proposed new, lead decides)
+## Count after W88 (wide-54, 2026-12-07; on `main` after W86 and W87, #353; desktop run; W88 under W9's mechanism, lead's call)
+
+W88 `dealer-cushion` (wide-53's N4, nephrology's saturating clearance / the Grossman-Miller
+inventory premium: SPY log return over T+7 .. T+35 on dealers' (long - short) / open interest in
+E-mini S&P 500 futures, CFTC TFF 13874A; controls rv4, rv52, c4, c52; NW 4; 886 weekly rows
+2008-06 .. 2025-09; predicted b > 0) **fails**: b +0.040, t +1.42; rank of t 20 of 41
+earlier-dose calendars (k 27..105 weeks; shifted median +1.34, SD 0.78) and 8 of 41 phase
+surrogates (both gating, acf1 0.969, end gap 0.96; IAAFT 5 shown); #272 regime line (mid-sample
+cut 2017-01-01) no flag, at the 2009 cut FLAG easy side (shown); without 2008-09 .. 2009-06 t
+-0.29. R88 (CME Bitcoin dealers -> BTC) not run. W89 not used. Inputs from the desktop cache (no
+download; cached Yahoo files only). Lead's call after review (reversible by the owner): W88
+under W9's mechanism (`dealer-backlog`, the Grossman-Miller premium), not new; W89 returned
+unused to the lead. **131 mechanisms, 29 tested by a strategy, none passed; 88 gates (main's 87
+plus W88), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 131 = 0.00076.** Record `wide-54.md`.
+## Count after W89 (wide-56, 2026-12-07; on `main` after W88 (wide-54, #364); desktop run; W89 under W23's mechanism, lead's call)
 
 W89 `foreign-tide` (irrigation engineering's routed wave / persistent cross-border flow pressure:
 French Mkt-RF of month m+2 on foreigners' net purchases of US corporate stocks over their gross
@@ -1437,8 +1452,10 @@ predicted b > 0) **fails on the sign**: b -10.6 % per unit of D, t -1.11; rank o
 earlier-dose calendars (k 25..103 months; shifted median -0.30, SD 0.81) and 36 of 41 IAAFT
 surrogates (gating, acf1 0.915, end gap 2.21; phase 33 shown); #272 regime line (mid-sample cut
 2005-01-01) no flag. R89 not run. W92 not used. One download (TIC file, 3.2 MB); no Yahoo
-request. Proposed new (no gate read a foreign flow into stocks; reviewer option W23's mechanism).
-**If counted new: 132 mechanisms, 29 tested by a strategy, none passed; 88 gates (main's 87 plus
-W89), five kill-only passes (W32, W36, W45, W53, W73); family bar p < 0.10 / 132 = 0.00076.**
-Under W23's: 131 mechanisms, 88 gates, bar 0.00076. Gates of parallel lanes (W88, W90, W91) are
-added by the lead. Record `wide-56.md`.
+request. The card proposed new (no earlier gate read a foreign flow into stocks). Lead's call after
+review (reversible by the owner): W89 under W23's mechanism (`custody-selling`, foreign capital
+flow price pressure on one US asset class), not new; W92 returned unused to the lead. **131
+mechanisms, 29 tested by a strategy, none passed; 89 gates (main's 88 after W88, plus W89), five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 /
+131 = 0.00076.** wide-55's W90 / W91 (#365, not on `main` at this merge) are added by whichever
+lands second. Record `wide-56.md`.

@@ -67,9 +67,9 @@ calendars (k 25..103 months, odd) and, if acf1 >= 0.8, of 41 surrogates (seed 56
 
 **Dry run** (`results/wide-56-dry.md`): D 1977-05 .. 2023-03 (551 months), SD 0.035 (gate rows
 mean +0.0095, SD 0.026; D > 0 in 70% of rows); acf1 0.915, end gap 2.21: **IAAFT surrogates,
-gating**; 448 gate rows, all 40 shifted doses defined on each; corr(D, c12) +0.22 (return
-chasing, as guessed), corr(D, rv) +0.03; rho_k from -0.03 to +0.32 (highest at k 47-51 and
-97-99 months). #272 regime line: at the mid-sample cut 2005-01-01 the dose falls 0.48 SD and the
+gating**; 448 gate rows, all 40 shifted doses defined on each; corr(D, c12) +0.22 (positive,
+as guessed; return chasing is one reading), corr(D, rv) +0.03; rho_k from -0.03 to +0.32
+(highest at k 47-51 and 97-99 months). #272 regime line: at the mid-sample cut 2005-01-01 the dose falls 0.48 SD and the
 outcome rises 0.02 SD, favours b < 0: no flag; at the 2009 cut (shown) also b < 0, no flag.
 Smoothing screen on D: class mild (3a), acf1 of first differences +0.36, as a three-month sum
 makes it by construction.
@@ -91,32 +91,39 @@ without the 2008-09 crisis -1.25; flow scaled by the 12-month mean of gross -1.1
 rows from 1977 -0.57; Total Europe alone -1.28. Cell 7 (M3, foreigners' net purchases of
 Treasuries, no predicted sign): +1.63.
 
+**Timing caveat (review).** The release lag used (six to seven weeks) is the modern monthly
+TIC press-release schedule; the lane did not check when the 1977-1990s months were first public
+(then in the Treasury Bulletin), so "the extra margin covers the older Bulletin schedule" (card)
+is unverified, and the early rows may not be strictly as known, besides the vintage caveat
+(today's revised amounts). Either would favour a pass, not the wrong-sign fail seen.
+
 **Reading (post hoc, descriptive).** No sign that known foreign buying is followed by higher US
 returns; the lean is the other way in the first half and in most cells, and the second half is
 positive but weak (t +0.78), so neither a persistent-flow premium nor its reverse is shown. The
-dose chases the market (corr with c12 +0.22), which fits Bohn and Tesar's return chasing more
-than a hidden-flow premium. The Treasury-flow cell's +1.63 is one of eleven shown cells and was
-killed in other words before any number (W23); it is not a lead.
+dose follows the market's past year (corr with c12 +0.22); reading that as Bohn and Tesar's
+return chasing rather than a hidden-flow premium is interpretation, not tested here. The
+Treasury-flow cell's +1.63 is one of eleven shown cells and was killed in other words before any
+number (W23); it is not a lead.
 
 ## Counting
 
-- **Proposed: new** (cross-border portfolio flow pressure on the US stock market; no earlier
-  gate read a foreign flow into stocks). Reviewer option: W23's mechanism (foreign demand for one
-  US asset class as a persistent flow), as the lead counted the TFF gates under W22. The lead
-  decides.
-- After this lane (on top of `main` at launch; W88 from wide-54 and W90 / W91 from wide-55 are
-  added by the lead): counted new, **132 mechanisms, 29 tested by a strategy, 88 gates, five
-  kill-only passes, bar 0.10 / 132 = 0.00076**; under W23's, 131 mechanisms, 88 gates, bar
-  0.00076.
+- The card proposed new (cross-border portfolio flow pressure on the US stock market; no earlier
+  gate read a foreign flow into stocks), with W23's mechanism as the reviewer option. **Lead's
+  call after review (reversible by the owner): W89 under W23's mechanism** (`custody-selling`:
+  foreign capital flow price pressure on one US asset class), as the TFF gates went under W22's.
+  It adds one gate and no mechanism. W92 returned unused to the lead.
+- After this lane (on `main` after W88, wide-54 #364): **131 mechanisms, 29 tested by a
+  strategy, none passed; 89 gates, five kill-only passes, bar 0.10 / 131 = 0.00076.** wide-55's
+  W90 / W91 (#365) are added by whichever lands second.
 
 ## Follow-ups
 
 - WIDER: M4 `vault-flow` (central banks' gold purchases to gold's return, score 4) if a keyless
   history of official gold reserves exists (IMF's new data portal or a static file); one fetch,
   card first.
-- WIDER (owner/lead call): M5 `insider-tell` (score 4) needs SEC's insider-transaction data sets;
-  SEC's access policy asks for a contact e-mail in the User-Agent, which lane rules forbid. Only
-  with a project bot address the owner approves.
+- OWNER (parked, lead's call): M5 `insider-tell` (score 4) needs SEC's insider-transaction data
+  sets; SEC's access policy asks for a contact e-mail in the User-Agent, which lane rules forbid.
+  Only with a project bot address the owner approves.
 - DEEPER (low priority): none. The TIC file stops at the February 2023 series break; extending
   W89 past it would be a redo after the number (card's "do not redo").
 
