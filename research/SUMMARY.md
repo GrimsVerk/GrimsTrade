@@ -1613,14 +1613,16 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07, after #368): this summary (summary-24); open PR
-  #369 rulec-speed-1, not folded here.
-- Next summary: #370 wide-57 (W93), #372 tally-2 and #373 shift-wave-4 merged after this fold,
-  to be folded by summary-25 (only W93's count is applied here). Queued follow-ups: `regime-null-3` (confirmatory run of #371's t-null), the
-  pre-window dry-run line (regime-null-1, adopted in principle), a comment or test in
-  `own_vol.py` on `plan()`'s replay behaviour, the distribution check's same-month fix, a
+- Open at the time of writing (2026-12-07, after #374): this summary (summary-25) and three
+  draft PRs, not folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1,
+  adopted in principle), #377 eng-divcheck-2 (the distribution check's same-month fix) and
+  #378 regime-null-3 (confirmatory run of #371's t-null).
+- Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
-  (wide-53). #337-#368 and #371 are merged. The desktop lead runs the lanes
+  (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
+  passes both of tally-2's failed checks and a joint JST W38 / W39 draw (tally-2), why rule X
+  costs a fast book on short histories and a DGP where returns co-move with volatility
+  (rulec-speed-1). #337-#374 are merged and folded. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
@@ -1717,6 +1719,7 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   `reversal-3rd-1.md`, `variance-null-1.md`, `combo-3.md`, `wide-53.md` to `wide-55.md`,
   `p2-size-1.md`, `ownvol-gap-1.md`, `fastcap-twin-1.md`, `breadth-ind-1.md`,
   `regime-null-1.md`, `shift-wave-3.md`, `tally-1.md`, `wide-56.md`, `regime-null-2.md`,
+  `rulec-speed-1.md`, `wide-57.md`, `tally-2.md`, `shift-wave-4.md`,
   `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283, #346, #366, #368.
