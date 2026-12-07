@@ -5471,3 +5471,28 @@ Never edit or delete a row.
 | 2026-12-07 09:38 | wide-51 | count note (not a try): W82 and W83 counted as new mechanisms (card's call; lead may count W82 under W38's cycle): 130 mechanisms, 29 tested by a strategy, none passed; 81 gates on main plus this lane (82 with wide-50's open W81), five kill-only passes; bar 0.10 / 130 = 0.00077 | note | train | - | - | - | - | - | - |
 | 2026-12-07 09:39 | shift-wave-2 | methods study, size (simulation; card research/cards/shift-wave-2.md pushed first; real rows, outcome, controls, DK lags and 40 shifts of W39 (1,285 rows, DK 2, k 5..44 y), W55 (2,500 rows, DK 6, k 13..52 q) and W56 (2,615 rows); code check: vectorised DK t = each gate's own fit at k 0 and all shifts to 2e-14, first 1,000 S draws = stored to 3e-14); null doses N = the gate's own step (W39 minus 10-year mean then z, W55 12-quarter change, W56 minus 40-quarter mean; then demeaned by quarter) and L = the raw level, from the same raw draw (white noise, AR(1) with calendar memory of monthly 0.96 / 0.99, random walk, independent markets), plus S shared-phase surrogates of the real dose; 27 cell-arms x 2,000 draws; nested IAAFT rank (40) and nested S kill (400); predicted side b < 0: shifted rank alone 13.1-23.0% on W55 / W56 slow arms and S (nominal 4.88), 8.0-8.2% for W56 white noise, W39 4.8-12.8% (S 8.8); the own-norm step lowers it by 2.7-6.5 points for A99 / RW on W39 and W55 (beyond 2 paired SE), not on W56 (+0.2..+0.5); t <= -2 2.6-5.6% in synthetic arms, S 2.9 / 8.0 / 18.9%; t + both ranks 2.0-3.6% synthetic, S 2.5 / 4.2 / 10.2%; full adopted rule (+ S kill) 0.8-3.3% everywhere (W56 S 3.3, SE 0.4); card rule 3 (proposal trigger) not met; rule 4 wave: partly (WA ratio N / L 0.99-1.66); real families: W39 unusually smooth (LF 99.8th pct of S), W55 unusually tight (A 6th-9th), W56 ordinary; descriptive, no verdict or count change, nothing adopted | note | train | 1925-01-01 | 2025-09-30 | - | - | - | - |
 | 2026-12-07 09:39 | shift-wave-2 | post hoc line from the same stored draws (not on the card): within a cell-arm the half of the draws with the smaller slow-wave size WA has about twice the shifted-rank rate of the other half (W55 A99-N 19.8 vs 9.2%, W56 A99-N 23.8 vs 11.9%, W39 RW-N 11.9 vs 4.6%), as shift-wave-1 found on W80's design; descriptive only | note | train | 1925-01-01 | 2025-09-30 | - | - | - | - |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@ns26 | baseline | train | 1964-02-01 | 2025-10-31 | 0.22 | +30.4% | 23.7% | 0.18 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@ns26 | variant | train | 1964-02-01 | 2025-10-31 | 0.16 | +11.0% | 12.4% | 1.86 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@ns26 | variant | train | 1964-02-01 | 2025-10-31 | 0.19 | +26.1% | 22.1% | 1.58 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | plain@ns26 | robustness | train | 1964-02-01 | 2025-10-31 | 0.26 | +47.3% | 36.1% | 0.00 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d-C@ns26 | robustness | train | 1964-02-01 | 2025-10-31 | 0.24 | +30.1% | 23.9% | 0.19 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10-C@ns26 | robustness | train | 1964-02-01 | 2025-10-31 | 0.22 | +19.5% | 13.8% | 2.01 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42-C@ns26 | robustness | train | 1964-02-01 | 2025-10-31 | 0.21 | +22.9% | 15.9% | 1.55 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@usb3 | robustness | train | 1964-02-01 | 2025-10-31 | 0.49 | +87.8% | 11.0% | 0.19 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@usb3 | robustness | train | 1964-02-01 | 2025-10-31 | 0.25 | +12.5% | 9.9% | 2.06 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@usb3 | robustness | train | 1964-02-01 | 2025-10-31 | 0.39 | +54.1% | 12.8% | 1.48 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@fx8 | robustness | train | 1975-04-01 | 2025-10-31 | 0.15 | +40.3% | 21.1% | 0.17 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@fx8 | robustness | train | 1975-04-01 | 2025-10-31 | 0.13 | +12.6% | 12.0% | 1.50 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@fx8 | robustness | train | 1975-04-01 | 2025-10-31 | 0.15 | +36.3% | 19.2% | 1.18 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@egb3 | robustness | train | 2010-02-01 | 2025-10-31 | 0.52 | +25.9% | 7.1% | 0.19 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@egb3 | robustness | train | 2010-02-01 | 2025-10-31 | 0.44 | +23.5% | 7.2% | 3.50 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@egb3 | robustness | train | 2010-02-01 | 2025-10-31 | 0.46 | +24.1% | 7.1% | 3.14 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@com12 | robustness | train | 2007-01-01 | 2025-10-31 | 0.12 | +11.0% | 30.5% | 0.18 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@com12 | robustness | train | 2007-01-01 | 2025-10-31 | 0.08 | +0.9% | 19.1% | 1.65 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@com12 | robustness | train | 2007-01-01 | 2025-10-31 | 0.11 | -0.1% | 31.2% | 1.49 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@baskets | robustness | train | 2008-03-01 | 2025-10-31 | 0.14 | +18.2% | 29.7% | 0.19 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@baskets | robustness | train | 2008-03-01 | 2025-10-31 | 0.03 | +1.6% | 22.5% | 1.74 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@baskets | robustness | train | 2008-03-01 | 2025-10-31 | 0.13 | +19.9% | 27.9% | 1.54 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | slow-d@us-etf | robustness | train | 2004-09-01 | 2025-10-31 | 0.65 | +32.5% | 10.9% | 0.21 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | fc-ewma10@us-etf | robustness | train | 2004-09-01 | 2025-10-31 | 0.52 | +26.1% | 8.2% | 3.89 |
+| 2026-12-07 09:56 | fastcap-nonstock-1 | rs-42@us-etf | robustness | train | 2004-09-01 | 2025-10-31 | 0.56 | +30.3% | 8.0% | 3.54 |
