@@ -135,19 +135,21 @@ Shown cells (not gating; full table in `results/fear-quake.md`):
 
 ## Counting
 
-- **Proposed: W93 as a new mechanism** (a jump-tail premium read off the fear gauge's own tail
-  shape; no gate or strategy in the record priced tail shape), lead decides. Reviewer options:
-  under W11 `critical-slowing` (an early-warning statistic of a volatility path).
-- After this lane, counted new: **132 mechanisms, 29 tested by a strategy, none passed; 89 gates
-  (main's 88 plus W93), five kill-only passes, each killed by its replication; bar 0.10 / 132 =
-  0.00076**. Under W11: 131 mechanisms, 89 gates, bar 0.00076. W94 returned unused. (wide-55 and
-  wide-56, open, add W89-W91 in whatever order the lead merges.)
+- Card's proposal: W93 as a new mechanism (a jump-tail premium read off the fear gauge's own
+  tail shape; no gate or strategy in the record priced tail shape); reviewer option: under W11
+  `critical-slowing` (an early-warning statistic of a volatility path).
+- **Lead's call after review (reversible by the owner): W93 counted as a new mechanism** (the
+  jump-tail premium read from the VIX's tail shape, not W11's critical slowing): +1 mechanism,
+  +1 gate. **132 mechanisms, 29 tested by a strategy, none passed; 89 gates (main's 88 plus
+  W93), five kill-only passes, each killed by its replication; bar 0.10 / 132 = 0.00076.** W94
+  returned unused to the lead. The direction "methods from other sciences applied to the book's
+  own prices" is closed: no further lanes on it.
 
 ## Follow-ups
 
-- **WIDER:** the "other sciences on prices" directions are spent in this repo (F2, and every one
-  has a record). What is left needs a non-price state variable with a premium reading; the
-  credit-spread CSD (A3) is W61 again and should stay parked.
+- **WIDER:** the direction "methods from other sciences applied to the book's own prices" is
+  closed (lead's call: no further lanes; F2, and every one has a record). The credit-spread CSD
+  (A3) is W61 again and stays parked.
 - **DEEPER (methods):** a weekly dose built from an order statistic of a trailing window (Hill,
   quantiles, maxima) moves in steps (37% zero weekly changes here); phase and IAAFT surrogates
   are smooth. Check whether the surrogate families are sized right for such step doses (a small
