@@ -3,10 +3,12 @@
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
 - 2026-12-07 (desktop lead's call, built by lane `eng-ci-3`; reversible by the owner): **the
-  daily count keys a misshapen tries row on its whole line.** A `research/tries.md` row whose cell
-  count is not its table's (eleven; `register.misshapen`), and a register row whose `line` is
-  misshapen, gets its whole stripped line as its variant in `ledger._visible_research`, so two
-  distinct misshapen rows are never merged; well-formed rows keep their (idea, variant) exactly.
+  daily count keys a misshapen tries row on its whole line.** A `research/tries.md` row with more
+  cells than its table's header (eleven), and a register row whose `line` has more than eleven,
+  gets its whole stripped line as its variant in `ledger._visible_research`, so two distinct
+  misshapen rows are never merged; well-formed rows keep their (idea, variant) exactly. "More",
+  not "other than": a bar can only add cells, every misshapen row on record (13 or 15 cells) is
+  covered, and narrower test tables keep their keys.
   Why: a literal `|` inside a cell cut the Variant cell at the bar, and fourteen panel-tdrop-1
   rows equal up to it counted as ONE try (eng-rows-1). Strict direction: on 2026-12-07 the count
   over every branch rose by 30 (27 more visible keys, plus the three old cut keys that stay in the

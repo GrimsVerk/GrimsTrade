@@ -220,7 +220,7 @@ def _register_rows(repo: Path) -> list[dict[str, str]]:
             sharpe = r.get("sharpe")
             row_line = r.get("line")
             variant = str(r.get("variant") or "")
-            if isinstance(row_line, str) and _misshapen(row_line):
+            if isinstance(row_line, str) and _split_by_a_bar(row_line):
                 variant = row_line.strip()  # its key is its whole line, as in `_table_rows`
             rows.append(
                 {
@@ -234,11 +234,14 @@ def _register_rows(repo: Path) -> list[dict[str, str]]:
     return rows
 
 
-def _misshapen(line: str) -> bool:
+def _split_by_a_bar(line: str) -> bool:
+    """A register row with more cells than the tries table's eleven (`register.COLUMNS`): a
+    literal `|` inside a cell. Only more: fewer cells cannot come from a bar, and a test fixture
+    with a narrower table must keep its keys, as `_table_rows` does."""
     # Imported here: `register` imports this module (and reads its names) at its own top.
     from grimstrade import register
 
-    return register.misshapen(line)
+    return len(register.cells(line)) > register.COLUMNS
 
 
 def _cells(line: str) -> list[str]:
@@ -253,10 +256,10 @@ def _table_rows(text: str, tries: bool = False) -> list[dict[str, str]]:
     """Data rows of every markdown table, keyed by lower-cased header. A header is the row just
     above a `|---|` separator; it stays in force across blank lines until the next header.
 
-    `tries`: the table is `research/tries.md`'s. A row whose cell count is not its header's (a
-    literal `|` inside a cell; for the real eleven-cell header this is `register.misshapen`) gets
-    its whole stripped line as its variant: its cells are read a column off from that bar on, and
-    two distinct such rows whose variants agree up to the bar must not merge into one try
+    `tries`: the table is `research/tries.md`'s. A row with more cells than its header (a literal
+    `|` inside a cell; every such row on record is `register.misshapen`, none has fewer) gets its
+    whole stripped line as its variant: its cells are read a column off from that bar on, and two
+    distinct such rows whose variants agree up to the bar must not merge into one try
     (docs/DECISIONS.md, 2026-12-07). Well-formed rows keep their (idea, variant)."""
     lines = [line.strip() for line in text.splitlines()]
     rows: list[dict[str, str]] = []
@@ -272,7 +275,7 @@ def _table_rows(text: str, tries: bool = False) -> list[dict[str, str]]:
             header = [c.lower() for c in cells]
         elif header is not None:
             row = dict(zip(header, cells, strict=False))
-            if tries and len(cells) != len(header):
+            if tries and len(cells) > len(header):
                 row["variant"] = s
             rows.append(row)
     return rows
