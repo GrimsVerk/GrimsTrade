@@ -829,6 +829,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Engineering (cheap): a comment or test in `own_vol.py` stating that `plan()` returns the
     target for months inside `PRIOR` (replays of `LIVE["own_vol_70"]` before 2025-11 are fixed 70%).
   - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
+- DONE yahoo-alt-1 (engineering survey, PR #363; `docs/yahoo-alternatives.md`; no runner change,
+  no try logged): keyless alternatives for what the runner takes from Yahoo. Bill rate: the
+  Treasury CSV (public domain, robots allow) can be primary, Fed H.15 as fallback; FRED's terms
+  forbid scraping and storing. Daily bars, distributions, hourly bars: no keyless source that
+  robots.txt and the terms allow and a script can reach (Stooq, api.nasdaq.com, WSJ robots-
+  disallowed; Cboe blocks scripts; iShares terms forbid robots; SSGA xlsx covers SPY only).
+  - OWNER: for bars/distributions/hourly, keep Yahoo knowingly or take a free-account API (Alpaca
+    free plan first), after reading its licence on republishing bars on `paper-trail`.
+  - CODE (yahoo-alt-1): remove the Stooq fallback (robots disallow all; never served a row, but
+    the runner requests it on every run with no new Yahoo session, about half of them);
+    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
+  - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
+    the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
+    line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
+  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
+    answers from Actions.
 - DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
   fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
   in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
