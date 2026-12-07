@@ -1210,6 +1210,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
+- DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
+  yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
+  gate's implied position** (planted DK t shift / sqrt(years)). On it W41 (IR 1.40 at r 1%, the
+  others 0.26-0.51) no longer carries the equity tally: **eleven equity gates with W41 in rule out
+  a common IR of about 0.26 or more at 95%** (bounds 0.33-0.36; without W41 0.29; leave one out
+  largest W39 +20%, W41 +10%, under the card's 25% line). Bond (secondary) 0.39. Also fixed
+  tally-3's report bug (`js["bond"]` overwritten; JSON regenerated, all numbers unchanged) and
+  added one post hoc Limits line to `tally-3.md`. Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): cite both
+    yardsticks; for panel sets that mix event and continuous doses the common-IR reading is the
+    headline ("equity: common IR >= ~0.26 ruled out at 95%, 0.33-0.36 with dependence bounded;
+    bond: >= ~0.39"), the common-r readings kept beside them for comparability (tally-2 0.81%;
+    tally-3 equity 0.18% carded / about 0.6-0.7% without W41 / 1.1% bounded; bond about 1.7%).
+    Caveat until the DK-lag follow-up below is done: a finite-lag DK can overstate slow-dose
+    gates' IR at a given r. Counts unchanged (main after #381: 134 mechanisms, 94 gates, bar
+    0.00075).
+  - DEEPER (tally-4): IR map robust to the DK lag choice for the slow-dose gates (longer Bartlett
+    window or non-overlapping annual position returns).
+  - WIDER (tally-4): tally-3's open additions (W64, R64, W74, R53) enter directly on IR.
+
 - DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
   construction, nine candidates screened on data and look-ahead before any number; two gated,
   both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
@@ -1220,7 +1240,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Card's counting proposal: W97 new, W98 under W36's mechanism.
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W97 counted
     new (housing-composition risk, Piazzesi-Schneider-Tuzel); W98 counted under W36's mechanism
-    (output-gap channel). On main after #381/#382 (134 mechanisms, 94 gates): 135 mechanisms, 29
+    (output-gap channel). On main after #381-#383 (134 mechanisms, 94 gates): 135 mechanisms, 29
     tested by a strategy, 96 gates, five kill-only passes, bar 0.10 / 135 = 0.00074. The
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
