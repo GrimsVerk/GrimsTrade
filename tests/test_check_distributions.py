@@ -8,6 +8,8 @@ of each month but January, a quarterly one on the 15th session of Mar/Jun/Sep/De
 from __future__ import annotations
 
 import importlib.util
+import random
+import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -322,8 +324,9 @@ def test_moved_pay_date_is_learned_from_recent_history(n: int, since: tuple[int,
     assert r.learned and not r.missing and cd.exit_code([r]) == 0
     assert "ex-date on session 10 of the month" in r.summary
     assert f"pay date moved: window learned from {since[0]}-{since[1]:02d} on" in r.summary
-    assert "session 1 before" in r.summary
-    assert min(f.month for f in r.findings) == since  # earlier months are not checked
+    assert "session 1 before, earlier months checked against it" in r.summary
+    early = [f for f in r.findings if f.month < since]  # checked against the old window
+    assert early and all(f.status == "present" and f.note == "" for f in early)
     # A gap after the move is flagged (with 4 moved months a gap would leave only 2 fully stored
     # months on the new calendar: too new to learn, see the next test).
     if n == 4:
@@ -353,3 +356,96 @@ def test_main_exit_code_3_and_help(tmp_path: Path, capsys: pytest.CaptureFixture
         cd.main(["--help"])
     out = capsys.readouterr().out
     assert "exit codes:" in out and "  3  nothing missing, but something needs a look" in out
+
+
+# eng-divcheck-3 review: a move read from noise must never hide an earlier gap.
+
+
+def test_gap_before_a_move_is_still_flagged() -> None:
+    # Review case F: a monthly payer on session 1 with a gap in 2023-05, then a real move to
+    # session 4 from 2024-01. #377 exits 1 (2023-05 MISSING); skipping the months before the move
+    # turned that into exit 0. They are now checked against the old window.
+    moved = {(d.year, d.month) for d in SESSIONS if (d.year, d.month) >= (2024, 1)}
+    divs = [d for d in on_session(4, moved) if d.ex_date != nth_session(2023, 5, 1)]
+    r = cd.check("TLT", SESSIONS, divs)
+    assert "pay date moved: window learned from 2024-02 on" in r.summary
+    assert [f.month for f in r.missing] == [(2023, 5)]
+    assert "session 1 (before the move)" in r.missing[0].note and cd.exit_code([r]) == 1
+
+
+def test_scattered_earlier_months_are_not_a_move() -> None:
+    # A "move" needs the earlier months to fit a window of their own: here they do not (sessions
+    # 8, 8 and an extra-only month on 21), so the whole history is used and the gap is flagged.
+    sessions = weekdays(date(2019, 9, 25), date(2021, 8, 10))
+    rows = [
+        ("2019-12-11", 0.3), ("2019-12-16", 0.1), ("2020-03-11", 0.3), ("2020-06-10", 0.3),
+        ("2020-09-29", 0.1), ("2020-12-04", 0.3), ("2021-03-04", 0.3), ("2021-06-04", 0.3),
+    ]  # fmt: skip
+    divs = [Dividend(date.fromisoformat(d), a) for d, a in rows]
+    r = cd.check("SPY", sessions, divs)
+    assert "moved" not in r.summary and [f.month for f in r.missing] == [(2020, 9)]
+
+
+def _old_script() -> ModuleType:
+    """The script as of #377 (commit 2acbae0), from git history."""
+    src = subprocess.run(
+        ["git", "-C", str(SCRIPT.parents[1]), "show", "2acbae0:scripts/check-distributions.py"],
+        capture_output=True,
+        text=True,
+    )
+    if src.returncode != 0:
+        pytest.skip("git history with #377's script not available")
+    mod = ModuleType("check_distributions_377")
+    mod.__file__ = str(SCRIPT)  # it finds the repo from its own path
+    sys.modules[mod.__name__] = mod
+    exec(compile(src.stdout, "check_distributions_377", "exec"), mod.__dict__)
+    return mod
+
+
+def _fuzz_record(rng: random.Random) -> tuple[list[date], list[Dividend]]:
+    """A random record with no move: monthly, quarterly or semiannual; a fixed session or an
+    nth weekday (plus 0 or 3 days, as SPY's 3rd Friday and QQQ's Monday after it); random extras
+    (amount 0.1) and usually one dropped row."""
+    start = date(rng.randint(2019, 2024), rng.randint(1, 12), rng.randint(1, 28))
+    sessions = weekdays(start, start + timedelta(days=rng.randint(500, 2200)))
+    by_month: dict[tuple[int, int], list[date]] = {}
+    for d in sessions:
+        by_month.setdefault((d.year, d.month), []).append(d)
+    period = rng.choice([1, 1, 3, 3, 6])
+    phase, skip_jan = rng.randrange(period), period == 1 and rng.random() < 0.5
+    fixed = rng.randint(1, 15) if rng.random() < 0.5 else 0
+    w, n, off = rng.randrange(5), rng.randint(1, 3), rng.choice([0, 0, 3])
+    divs = set()
+    for (y, m), ms in sorted(by_month.items()):
+        if (m - 1) % period != phase or (skip_jan and m == 1):
+            continue
+        if fixed:
+            day = ms[min(fixed, len(ms)) - 1]
+        else:
+            first = date(y, m, 1)
+            anchor = first + timedelta(days=(w - first.weekday()) % 7 + 7 * (n - 1) + off)
+            day = next((s for s in ms if s >= anchor), ms[-1])
+        divs.add(Dividend(day, 0.3))
+        if rng.random() < 0.08:
+            divs.add(Dividend(ms[rng.randrange(len(ms))], 0.1))
+    out = sorted(divs, key=lambda d: d.ex_date)
+    if out and rng.random() < 0.7:
+        out.pop(rng.randrange(len(out)))
+    return sessions, out
+
+
+def test_fuzz_no_record_flagged_by_377_passes_now() -> None:
+    # Seeded, fast: 400 records with no planted move. None that #377 flags (exit 1) may exit 0
+    # here (review: skipping months before a noise "move" did that to 60 of 3000). Exit 3 is
+    # allowed (visible). In a 9000-record run of the same generator: 0 records 1 -> 0, 16
+    # 1 -> 3 (unchecked), 126 0 -> 1, all of them a month with no regular row (#377 counted an
+    # extra or missed the gap).
+    old = _old_script()
+    rng = random.Random(384)
+    flagged = 0
+    for _ in range(400):
+        sessions, divs = _fuzz_record(rng)
+        if old.check("TLT", sessions, divs).missing:
+            flagged += 1
+            assert cd.exit_code([cd.check("TLT", sessions, divs)]) != 0, (sessions[0], divs)
+    assert flagged > 100  # the generator does plant gaps

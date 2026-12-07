@@ -21,11 +21,14 @@ How it learns, per ETF (crypto pays nothing and is skipped):
   cannot widen the window for every other month, as the old lowest-to-highest window let it do.
   Four or fewer such months: nothing is left out. A run wider than 5 sessions is irregular.
 - a moved pay date: if, from some month on, at least 3 months fit a window of their own, the
-  first of them lies in it, and at least 3/4 of the (at least 3) earlier months lie more than
-  one session outside it, the fund changed its calendar there. The window is then learned from
+  first of them lies in it, the (at least 3) earlier months fit a window of their own too, and
+  at least 3/4 of them lie more than one session outside the new one, the fund changed its
+  calendar there. The window is then learned from
   that month on (the earliest such month, so as much recent history as fits), the summary says
-  so, and earlier months are not checked. Until 3 months on the new calendar are fully stored,
-  its months are flagged MISSING (their rows lie off the old window): a person should look.
+  so, and earlier months are checked against the window learned from them (so a move read from
+  noise, e.g. an "nth weekday" calendar drifting across sessions, cannot hide an earlier gap).
+  Until 3 months on the new calendar are fully stored, its months are flagged MISSING (their rows
+  lie off the old window): a person should look.
 Too few distributions, no clear cadence or an irregular window: the report says so and checks
 nothing for that ticker. It never guesses one. A ticker that stores distributions but is not
 checked is listed under "Needs a look" (exit 3): a later gap there would go unflagged.
@@ -148,8 +151,8 @@ class Cadence:
     lo: int  # window: first and last session of the month, 1-based
     hi: int
     learned_from: int  # fully stored single-distribution months the window was learned from
-    since: Month | None = None  # first month of a moved calendar; earlier months not checked
-    before: tuple[int, int] | None = None  # the window before the move
+    since: Month | None = None  # first month of a moved calendar
+    before: tuple[int, int] | None = None  # the window before the move, for months before `since`
 
 
 def _by_month(sessions: Sequence[date]) -> dict[Month, list[date]]:
@@ -241,13 +244,17 @@ def _core(idx: Sequence[int]) -> tuple[int, int]:
 
 def _move(single: Sequence[tuple[Month, int]]) -> int:
     """Index of the first month on a moved calendar, or 0. A move at `k`: the months from `k` on
-    (at least `MIN_WINDOWS`) fit a window no wider than `MAX_SPREAD`, month `k` lies in it, and at
-    least `MOVED_OUT` of the (at least `MIN_WINDOWS`) earlier months lie more than one session
-    outside it. The earliest such `k` keeps the most recent history."""
+    (at least `MIN_WINDOWS`) fit a window no wider than `MAX_SPREAD`, month `k` lies in it, the
+    (at least `MIN_WINDOWS`) earlier months fit one too (they are checked against it), and at
+    least `MOVED_OUT` of them lie more than one session outside the new one. The earliest such
+    `k` keeps the most recent history."""
     idx = [i for _, i in single]
     for k in range(MIN_WINDOWS, len(idx) - MIN_WINDOWS + 1):
         lo, hi = _core(idx[k:])
         if hi - lo > MAX_SPREAD or not lo <= idx[k] <= hi:
+            continue
+        olo, ohi = _core(idx[:k])
+        if ohi - olo > MAX_SPREAD:
             continue
         outside = sum(1 for i in idx[:k] if i < lo - 1 or i > hi + 1)
         if outside >= MOVED_OUT * k:
@@ -307,27 +314,32 @@ def check(
     last = len(sessions) - 1
     findings = []
     for m in order[1:]:  # the first stored month may start mid-month
-        if m[1] not in cad.expected or (cad.since is not None and m < cad.since):
+        if m[1] not in cad.expected:
             continue
+        # Months before a moved calendar are checked against the window they were paid on, so a
+        # move read from noise can never hide a gap (eng-divcheck-3 review).
+        old = cad.since is not None and cad.before is not None and m < cad.since
+        lo, hi = cad.before if old and cad.before is not None else (cad.lo, cad.hi)
         ms = months[m]
         in_month = [d for d in divs if _month(d.ex_date) == m]
-        found = regular(ms, in_month, cad.lo, cad.hi)
+        found = regular(ms, in_month, lo, hi)
         extra = [d for d in in_month if d not in found]
-        window = ms[cad.lo - 1 : cad.hi]
-        when = f"session {cad.lo}" if cad.lo == cad.hi else f"sessions {cad.lo}-{cad.hi}"
+        window = ms[lo - 1 : hi]
+        when = f"session {lo}" if lo == hi else f"sessions {lo}-{hi}"
+        when += " (before the move)" if old else ""
         span = ""
         if window:
             span = str(window[0]) if len(window) == 1 else f"{window[0]} to {window[-1]}"
-        deadline = pos[ms[0]] + cad.hi - 1 + grace
+        deadline = pos[ms[0]] + hi - 1 + grace
         if found:
             # Late or early against the learned window (an odd month does not widen it, see
             # `_core`), with one session of slack for holidays. Such a row may be a late regular
             # one or an extra standing in for an absent regular row: listed under "Needs a look".
             i = _session_of_month(ms, found[0].ex_date)
             note = ""
-            if i > cad.hi + 1:
+            if i > hi + 1:
                 note = f"late: {found[0].ex_date} is session {i}, learned window {when}"
-            elif i < cad.lo - 1:
+            elif i < lo - 1:
                 note = f"early: {found[0].ex_date} is session {i}, learned window {when}"
             findings.append(Finding(m, "present", note))
         elif deadline <= last:
@@ -374,7 +386,7 @@ def _describe(cad: Cadence, findings: Sequence[Finding]) -> str:
         old = f"session {lo}" if lo == hi else f"sessions {lo}-{hi}"
         moved = (
             f"; pay date moved: window learned from {cad.since[0]}-{cad.since[1]:02d} on "
-            f"({cad.learned_from} months; {old} before), earlier months not checked"
+            f"({cad.learned_from} months; {old} before, earlier months checked against it)"
         )
     return (
         f"{PERIODS[cad.period]} ({months}{skips}), ex-date on {when} of the month{moved}; {tally}"
