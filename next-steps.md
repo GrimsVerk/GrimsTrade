@@ -1095,6 +1095,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- DONE rulec-speed-2 (#382, DEEPER methods, post hoc; rulec-speed-1 follow-up, do not redo):
+  (A) GJR-GARCH-t with leverage, and the same with a drift tied to volatility level and shocks,
+  fitted per market to #347's 26 markets and simulated on their own dates (100 draws): pooled
+  expected G +0.014 / +0.015 against the real +0.048 (99th / 96th percentile), currencies +0.004 /
+  +0.011 against +0.041: neither reproduces the real gaps; 9 of 26 real gaps above their own 95th
+  percentile. (B) Under the null an oracle constant k splits the pair C-X gap at 10-19 years into
+  about +0.007 rule C flattery and +0.021 rule X handicap (K*-X material in 6 of 12 short cells,
+  C-K* in none: "mixed" by the card); 3-year warm-up, 3 more years of history, 3-year rolling
+  window, yearly re-solve: no material change. Nothing re-scored; counts unchanged.
+  - DEEPER (rulec-speed-2): a trend DGP (regime-switching or AR drift) fitted to the 26 markets,
+    or a block bootstrap of the real returns, for the real C-X gaps.
+  - DEEPER (rulec-speed-2, low priority): why a noisy unbiased expanding k costs Sharpe under the
+    null; a k shrunk toward a cross-market prior as a fairer rule X on short histories.
+  - Lead to decide (wording only): the adopted rule-C reading guidance stands in size; most of
+    the gap is rule X's handicap, not rule C's flattery.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
