@@ -1109,7 +1109,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   tally-2 and wide-56 132 / 91, bar 0.00076) left as written, the drift noted in SUMMARY.
   Regenerated `BAR.md`: 5,588 tries (3 new), N 1,189, N_eff 539, z 4.72 unchanged. Not folded
   (open drafts at the time): #376 eng-dryline-1, #377 eng-divcheck-2, #378 regime-null-3.
-- DONE wide-58 (WIDER lane, PR #381; `research/wide-58.md`): two non-price state variables
+- [folded: summary-26] DONE wide-58 (WIDER lane, PR #381; `research/wide-58.md`): two non-price state variables
   screened on data and look-ahead before any number, both gated, both dead. W95 `vault-flow`
   (world official gold holdings in ounces, IMF IL, 12-month change as known -> gold's next-month
   return): t -1.05 (wrong sign), ranks 36/41 shifted and 29/41 phase. W96 `wage-cover` (wage and
@@ -1125,7 +1125,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (wide-58, low priority): W96 as known, from ALFRED vintages of A576RC1 and PCE (the
     vintage caveat only; not a redo of the gate's choices).
 
-- DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
+- [folded: summary-26] DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
   eng-divcheck-1's review fix in `scripts/check-distributions.py`. A month's regular distribution
   must now lie in its calendar month and within `TOLERANCE` = 7 calendar days of the learned
   session window (sessions already absorb weekends and holidays; the slack covers a missing bar
@@ -1152,7 +1152,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     regular: it widens the window and the month shows "present, late/early" (exit 0), as before
     #377.
 
-- DONE step-dose-1 (DEEPER methods lane, PR #379; `research/step-dose-1.md`): wide-57's
+- [folded: summary-26] DONE step-dose-1 (DEEPER methods lane, PR #379; `research/step-dose-1.md`): wide-57's
   question whether the single-series placebo families are sized for step doses (trailing
   Hill / order statistic / maximum over 252 daily bars; W93's dose had 37% zero weekly changes).
   Against W93's real SPY rows: the full rule false-passes 3.2-3.8% (synthetic step doses) and
@@ -1170,7 +1170,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (step-dose-1): the same check for monthly step doses (trailing 120-month DFA / Hill
     on monthly data, as W60 / W63) if another such gate is carded.
 
-- DONE tally-3 (WIDER / meta lane, PR #380; `research/tally-3.md`): tally-1 / tally-2's WIDER
+- [folded: summary-26] DONE tally-3 (WIDER / meta lane, PR #380; `research/tally-3.md`): tally-1 / tally-2's WIDER
   follow-up, post hoc and descriptive. All nine adapters reproduce their gates (W41, W41n, W50;
   bond W63, W66, W70, W76, R76, W78). **Bond panels (one joint draw, J2): a common partial R^2 of
   r >= 1.66% is ruled out at 95%** (r90 1.34%; MC 1.51-1.77%; independent 1.85%). **Equity:** as
@@ -1188,7 +1188,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
 
-- DONE rulec-speed-2 (#382, DEEPER methods, post hoc; rulec-speed-1 follow-up, do not redo):
+- [folded: summary-26] DONE rulec-speed-2 (#382, DEEPER methods, post hoc; rulec-speed-1 follow-up, do not redo):
   (A) GJR-GARCH-t with leverage, and the same with a drift tied to volatility level and shocks,
   fitted per market to #347's 26 markets and simulated on their own dates (100 draws): pooled
   expected G +0.014 / +0.015 against the real +0.048 (99th / 96th percentile), currencies +0.004 /
@@ -1217,13 +1217,72 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   size (max 4.4%) but gains nothing on the weekly designs and loses 6.4 points on D46; the
   kill-only K (SQ-both and TN) loses 6.9 there. Post hoc: the status-quo full rule SQ-both is
   oversized on D46's 2009 step (10.2%) and dip (9.4%). Counts unchanged.
-  - DECIDE (lead, regime-null-3): accept a 6.9-point power cost on slow monthly doses for K
-    (fixes SQ-both's 10.2% / 9.4% on D46 S / D), or leave the gate as it is.
+  - Lead's calls (Desktop lead 2026-12-07, after review): per the card, TN is not adopted in
+    any form and K is not adopted; the gate stays as it is. The post hoc SQ-both oversize
+    (10.2% / 9.4% on D46's step / dip) is taken seriously: queued as the next lane
+    `regime-null-4` (below). Counts unchanged (134 mechanisms, 94 gates, bar 0.00075).
   - DEEPER (regime-null-3): K on the panel DK designs and on the real rows of the slow monthly
     gates, or a cheaper kill for that class (the #272 flag made gating when the dose has a 2009
-    step); card first.
+    step); card first. QUEUED (lead 2026-12-07) as lane `regime-null-4`: size K and, as the
+    cheaper alternative, a gating #272 regime flag for doses with a 2009 step, on the panel DK
+    designs and the real rows of the slow monthly gates.
   - DEEPER (regime-null-3, low): a dose-derived cut (one change point in the dose, fixed rule)
     sized on the dip cells, per-sim index maps, fewer sims.
+
+- [folded: summary-26] DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
+  yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
+  gate's implied position** (planted DK t shift / sqrt(years)). On it W41 (IR 1.40 at r 1%, the
+  others 0.26-0.51) no longer carries the equity tally: **eleven equity gates with W41 in rule out
+  a common IR of about 0.26 or more at 95%** (bounds 0.33-0.36; without W41 0.29; leave one out
+  largest W39 +20%, W41 +10%, under the card's 25% line). Bond (secondary) 0.39. Also fixed
+  tally-3's report bug (`js["bond"]` overwritten; JSON regenerated, all numbers unchanged) and
+  added one post hoc Limits line to `tally-3.md`. Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): cite both
+    yardsticks; for panel sets that mix event and continuous doses the common-IR reading is the
+    headline ("equity: common IR >= ~0.26 ruled out at 95%, 0.33-0.36 with dependence bounded;
+    bond: >= ~0.39"), the common-r readings kept beside them for comparability (tally-2 0.81%;
+    tally-3 equity 0.18% carded / about 0.6-0.7% without W41 / 1.1% bounded; bond about 1.7%).
+    Caveat until the DK-lag follow-up below is done: a finite-lag DK can overstate slow-dose
+    gates' IR at a given r. Counts unchanged (main after #381: 134 mechanisms, 94 gates, bar
+    0.00075).
+  - DEEPER (tally-4): IR map robust to the DK lag choice for the slow-dose gates (longer Bartlett
+    window or non-overlapping annual position returns).
+  - WIDER (tally-4): tally-3's open additions (W64, R64, W74, R53) enter directly on IR.
+
+- DONE summary-26 (summary lane; branch `summary-26`, PR #389): folded #377 eng-divcheck-2,
+  #379 step-dose-1, #380 tally-3, #381 wide-58, #382 rulec-speed-2 and #383 tally-4 (merged
+  while the lane ran) into `research/SUMMARY.md` ("Verdicts of 2026-12-07 (desktop lead,
+  evening, #377-#383)", "What we know now", "Still open", "Open decisions for the owner"
+  extended only: item (e) notes #377 merged and the exit-code question for unchecked tickers
+  if the check is wired; the counting-calls item adds W95 / W96). Lead's calls applied: W95
+  under W23's, W96 new; step-dose-1 no protocol change (the 8% shifted-only rate "supports"
+  keeping the surrogate family gating for acf1 >= 0.8); tally-3 bond about 1.7% (1.5-1.8%),
+  equity 0.18% carded (W41-driven, not a common-r bound), about 0.6-0.7% without W41, 1.1%
+  bounded; tally-4 cite both yardsticks, common IR the headline for mixed sets (equity about
+  0.26, 0.33-0.36 bounded; bond about 0.39) with the DK-lag caveat; rulec-speed-2 average split
+  +0.007 / +0.021 robust, 6-of-12 count fragile, card reading partial support for the handicap,
+  reading note reworded; divcheck not wired (owner). Counts by counting `gate-null.md` on main
+  (verdict table 79 rows through W79 and R64, plus 15 gates W80-W91, W93, W95, W96 in the count
+  sections): **134 mechanisms, 29 tested by a strategy, none passed; 94 gates, five kill-only
+  passes; bar 0.10 / 134 = 0.00075**. Regenerated `BAR.md`: 5,611 tries (23 new), N 1,189,
+  N_eff 539, z 4.72 unchanged. Not folded (open at the time): #376, #378, #384, #385, #386,
+  #387, #388. `gate-null.md`'s "Count after W95 and W96" read "94 gates plus W95 and W96)"
+  (a dropped "(main's 92"); fixed at review (text only, totals unchanged).
+
+- DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
+  construction, nine candidates screened on data and look-ahead before any number; two gated,
+  both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
+  risk, annual FRED, today's vintage): t -1.42 with the predicted sign, but rank 41/41 shifted (all
+  40 earlier calendars more negative) and 4/41 phase; detrended, quarterly and 2002-2025 cells
+  have the other sign. W98 `starts-gap` (housing starts as known, Philadelphia Fed RTDSM
+  vintages, against their own ten years): t -0.17, ranks 36/41 and 15/41. Downloads 1.8 MB.
+  Card's counting proposal: W97 new, W98 under W36's mechanism.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W97 counted
+    new (housing-composition risk, Piazzesi-Schneider-Tuzel); W98 counted under W36's mechanism
+    (output-gap channel). On main after #381-#383 (134 mechanisms, 94 gates): 135 mechanisms, 29
+    tested by a strategy, 96 gates, five kill-only passes, bar 0.10 / 135 = 0.00074. The
+    durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
+    on it.
 
 ## Lane queue (each from `main`)
 
@@ -1382,8 +1441,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
    is a test case: the current rule errs toward b > 0 there, 5.1%) was sized by regime-null-1
    (#360): none meets the bar, a break moves the true t itself; the t-null runs as lane
-   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run queued as
-   `regime-null-3`); (b) a smoothing gate for new cards: run
+   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run `regime-null-3`
+   done, #378: TN not proposed, K not adopted; `regime-null-4` queued for SQ-both's oversize on
+   slow monthly doses with a 2009 step); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
