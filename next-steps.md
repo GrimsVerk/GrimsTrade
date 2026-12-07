@@ -845,6 +845,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
   - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
     answers from Actions.
+- DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
+  fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
+  in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
+  8 of 41 phase; without 2008-09 .. 2009-06 t -0.29. W89 not used (no other candidate above 3),
+  returned unused to the lead. Lead's call: W88 under W9's mechanism (not new): 131 mechanisms,
+  29 tested by a strategy, 88 gates, five kill-only passes, bar 0.00076.
+  - WIDER (wide-54): the TFF premia are spent; the next wide lane needs a dose outside the COT
+    reports (N2 yen carry, N10 dollar, N11 rate bets stay parked: W22 / W86 / W87's argument).
+  - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
+    post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
+    centre on the weekly TFF designs.
 - DONE fastcap-twin-1 (DEEPER methods lane, PR #358; `research/fastcap-twin-1.md`): a
   share-matched rule-X slow twin (reentry-placebo-1's bracketing grid mix) for #347's fast cap on
   the 26 non-stock markets. **Real cost, not "holds less"**: at the fast book's own share D
