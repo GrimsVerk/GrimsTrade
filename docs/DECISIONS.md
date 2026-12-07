@@ -2,6 +2,33 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-07 (agents' call under the owner's rule of 2026-12-07, built by lane `eng-ownvol-1`;
+  answers the `own_vol_70` forward-record item of ownvol-gap-1, #357): **the reports show
+  `own_vol_70`'s fixed-70% stretch apart and count its own-vol record from its first decision
+  with an active sigma.** Reports only (`report.py`, `weekly.py`): the rule (`own_vol.py`, its
+  fingerprint), the record branch, `report.live_results`, `state/portfolio.json` and the daily
+  reconcile are unchanged. (1) Label: while the book's decisions read "no sigma yet" or
+  "warm-up", its row in `scoreboard.md`, `weekly.md` and `backtest.md` is "own_vol_70 (fixed
+  70%)" (weekly: "Trend at a fixed 70% (own-vol not active yet)"), with a note saying what the
+  stretch is. That row is scored (return, Sharpe, drawdown) but has no deflated Sharpe, is not
+  in the spread of Sharpes the other rows are deflated with, is not judged against the
+  yardsticks and is not counted among the weekly page's judged strategies. (2) Record start:
+  **the in-force time of the book's first decision whose reason shows an active sigma**
+  ("(sigma x%, k ...)", a kept share included), not the first whole month with a sigma. From
+  then on the row `own_vol_70` is the book restarted with fresh cash at that time (as the
+  yardsticks are, `report.restarted`), and its yardsticks restart there too; the fixed row is
+  the book's own record to the end of the day before. Everything after the start counts, a later
+  decision without a sigma included (none is expected: the sigma window only moves forward). Why
+  the first decision, not the first whole month: the share is set per month from a sigma that
+  either exists for the whole month or not at all, so in normal running the first active
+  decision is the month's first decision and the two definitions coincide; they differ only
+  when a decision was missed or the code changed mid-month, and then the rule truly runs from
+  that decision, so dropping its days would throw away real record for nothing (the forward
+  Sharpe is a daily measure and needs no month alignment). The backtest replay over the stored
+  bars (from 2024-12) is labelled fixed 70% while the book has no sigma on the last stored day
+  (the replay then never had one). Tested in `tests/test_ownvol_report.py` (sigma starting
+  mid-month). Counts unchanged: no try, gate or mechanism.
+
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
   effect** from one PS run of `research/lib/panelpower1.py` (planted lag-0 slope on shared-phase
