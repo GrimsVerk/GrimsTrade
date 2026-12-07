@@ -599,7 +599,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   rows 1979-2024, b_H +1.69% per point, t +1.00 against predicted b_H < 0; -t ranks 28/41
   shifted and 27/41 phase (both gating; IAAFT 30/41 shown). Linear gap alone t -0.55; wide-49's
   own threshold +0.21. Counted under W36's mechanism (wide-22's Q1 `kingman-bottleneck` was the
-  same idea): 128 mechanisms, **80 gates**, bar 0.10 / 128 = 0.00078. W80's result file rebuilt
+  same idea): first written as 128 mechanisms / 80 gates on the cloud's main; on today's main (after #344, #349, #350) W81 makes 131 mechanisms (unchanged by W81), **85 gates**, bar 0.10 / 131 = 0.00076 (the record and gate-null's wide-50 section give the 130 / 82 count at the 4f0cb57 merge; summary-22 reconciles). W80's result file rebuilt
   byte for byte from the cache first. Do not redo W81 with other knots, norms or horizons; do
   not gate M8 as a contrarian sentiment dose.
 - wide-50 part B: eleven mechanisms from fields no wide lane used (infrastructure engineering,
