@@ -220,7 +220,8 @@ def run_cell(d: r2.Design, cell: str, real: np.ndarray | None) -> dict[str, np.n
     regs = cut_regimes(d.c, cut_positions(d))
     f0 = r2.family_index(d.c, "F0", d.shifts, d.cut) - d.g0
     k = len(d.shifts)
-    acc: dict[str, list[np.ndarray]] = {q: [] for q in ("t", "F0", "PH", "IA", "acf1", "egap", "BP")}
+    keys = ("t", "F0", "PH", "IA", "acf1", "egap", "BP")
+    acc: dict[str, list[np.ndarray]] = {q: [] for q in keys}
     for grp in range(math.ceil(sims / GROUP)):
         s = min(GROUP, sims - grp * GROUP)
         x = r2.cell_doses(d, cell, rng, s, real)
@@ -359,7 +360,9 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
         lines += [
             f"## {name}",
             "",
-            "| Cell | n | " + " | ".join(RULES) + " | gating % | IAAFT fam % | mean t | null median |",
+            "| Cell | n | "
+            + " | ".join(RULES)
+            + " | gating % | IAAFT fam % | mean t | null median |",
             "|---|---:|" + "---|" * len(RULES) + "---:|---:|---:|---:|",
         ]
         forced: list[str] = []
@@ -384,11 +387,13 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
                 size[(name, cell)] = rr
                 cs = [f"{rr[q][0]:.1f} / {rr[q][1]:.1f}" for q in RULES]
                 forced.append(
-                    f"| {cell} | " + " | ".join(f"{rr[q][0]:.1f} / {rr[q][1]:.1f}" for q in FORCED)
+                    f"| {cell} | "
+                    + " | ".join(f"{rr[q][0]:.1f} / {rr[q][1]:.1f}" for q in FORCED)
                     + " |"
                 )
             lines.append(
-                f"| {cell} | {n} | " + " | ".join(cs)
+                f"| {cell} | {n} | "
+                + " | ".join(cs)
                 + f" | {gat:.0f} | {fam:.0f} | {mt:+.2f} | {mc:+.2f} |"
             )
         if name in power:
@@ -407,10 +412,8 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
         ]
     lines += ["## Largest null rates (TN, TN-both; SE at the rate)", ""]
     for rule in ("TN", "TN-both", "SQ-both"):
-        top = sorted(
-            ((v[i], dn, cl, i) for (dn, cl), rr in size.items() for v in [rr[rule]] for i in (0, 1)),
-            reverse=True,
-        )[:4]
+        vals = [(rr[rule][i], dn, cl, i) for (dn, cl), rr in size.items() for i in (0, 1)]
+        top = sorted(vals, reverse=True)[:4]
         lines.append(
             f"- {rule}: "
             + "; ".join(
@@ -434,7 +437,8 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
     ]
     for dn, pw in power.items():
         lines.append(
-            f"| {dn} | " + " | ".join(f"{pw[q]:.1f}" for q in (*RULES, *FORCED))
+            f"| {dn} | "
+            + " | ".join(f"{pw[q]:.1f}" for q in (*RULES, *FORCED))
             + f" | {pw['TN-both'] - pw['SQ-both']:+.1f} |"
         )
     lines += ["", "## Adoption rule (card, section 4)", "", *verdict(size, power), ""]
