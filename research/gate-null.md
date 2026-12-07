@@ -1462,3 +1462,19 @@ W90 under `ts-carry`'s mechanism (wide-1 grouped the real rate for GLD with spot
 W91 a new mechanism (duration supply). **132 mechanisms, 29 tested by a strategy, none passed; 90
 gates (main's 88 after W88, plus W90 and W91), five kill-only passes (W32, W36, W45, W53, W73),
 each killed by its replication; family bar p < 0.10 / 132 = 0.00076.** Record `wide-55.md`.
+## Count after W89 (wide-56, 2026-12-07; on `main` after W90 and W91 (wide-55, #365); desktop run; W89 under W23's mechanism, lead's call)
+
+W89 `foreign-tide` (irrigation engineering's routed wave / persistent cross-border flow pressure:
+French Mkt-RF of month m+2 on foreigners' net purchases of US corporate stocks over their gross
+trading, summed over flow months m-4 .. m-2, Treasury TIC S `s1_globl.txt` Grand Total, row m
+entering at the end of m+1; controls c12, c1, rv; NW 2; 448 monthly rows 1985-12 .. 2023-03;
+predicted b > 0) **fails on the sign**: b -10.6 % per unit of D, t -1.11; rank of t 38 of 41
+earlier-dose calendars (k 25..103 months; shifted median -0.30, SD 0.81) and 36 of 41 IAAFT
+surrogates (gating, acf1 0.915, end gap 2.21; phase 33 shown); #272 regime line (mid-sample cut
+2005-01-01) no flag. R89 not run. W92 not used. One download (TIC file, 3.2 MB); no Yahoo
+request. The card proposed new (no earlier gate read a foreign flow into stocks). Lead's call after
+review (reversible by the owner): W89 under W23's mechanism (`custody-selling`, foreign capital
+flow price pressure on one US asset class), not new; W92 returned unused to the lead. **132
+mechanisms, 29 tested by a strategy, none passed; 91 gates (main's 90 after W90 and W91, plus
+W89), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar
+p < 0.10 / 132 = 0.00076.** Record `wide-56.md`.
