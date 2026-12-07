@@ -17,7 +17,9 @@ factors from the desktop cache. **No request to any Yahoo host.**
   [`results/wide-56-dry.md`](results/wide-56-dry.md), pushed 277b219 before the real run). The
   first dry-run attempt stopped on quoted amounts in the file (a parser error, before any value
   was used); the parser fix went into the dry-run commit. One dry run, one real run; no code
-  changed between them.
+  changed between them. After the real run, at the review's merge of `main`, the French paths
+  were switched to `snaps.FRENCH_PIN` (eng-pins-1's test; the same folder); the re-run gives
+  byte-identical result files.
 
 **Count carried in** (brief, `main` at launch): **131 mechanisms, 29 tested by a strategy, none
 passed; 87 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its
@@ -112,9 +114,8 @@ number (W23); it is not a lead.
   call after review (reversible by the owner): W89 under W23's mechanism** (`custody-selling`:
   foreign capital flow price pressure on one US asset class), as the TFF gates went under W22's.
   It adds one gate and no mechanism. W92 returned unused to the lead.
-- After this lane (on `main` after W88, wide-54 #364): **131 mechanisms, 29 tested by a
-  strategy, none passed; 89 gates, five kill-only passes, bar 0.10 / 131 = 0.00076.** wide-55's
-  W90 / W91 (#365) are added by whichever lands second.
+- After this lane (on `main` after W90 and W91, wide-55 #365): **132 mechanisms, 29 tested by
+  a strategy, none passed; 91 gates, five kill-only passes, bar 0.10 / 132 = 0.00076.**
 
 ## Follow-ups
 

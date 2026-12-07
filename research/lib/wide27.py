@@ -27,11 +27,12 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+from snaps import FRENCH_PIN, PHILLY_RTDSM_PIN  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-EMPLOY = "philly-rtdsm/2026-11-12/employmvmd.xlsx"
-FACTORS = "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip"
+EMPLOY = f"{PHILLY_RTDSM_PIN}/employmvmd.xlsx"
+FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 N_SURR = 40
