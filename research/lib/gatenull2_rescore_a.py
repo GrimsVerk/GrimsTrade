@@ -39,6 +39,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2 as g  # noqa: E402
 import harness  # noqa: E402
+from snaps import FED_H41_PIN, PHILLY_SPF_PIN  # noqa: E402
 
 OUTDIR = Path(__file__).resolve().parents[1] / "results" / "gate-null-2-rescore"
 TMP = Path(tempfile.mkdtemp(prefix="gatenull2-a-"))
@@ -256,9 +257,7 @@ def w23() -> dict[str, Any]:
 
     w11 = mod.w11
     t, sh, sur = via_main(mod, w11, w11, "SHIFTS_W22", w11, "zscores", dict_builder)
-    h = mod.ev.read_h41(
-        mod.macro.cache_root() / "fed-ddp" / "h41-2026-11-19" / "H41.zip", mod.ev.SERIES, mod.LAST
-    )
+    h = mod.ev.read_h41(mod.macro.cache_root() / FED_H41_PIN / "H41.zip", mod.ev.SERIES, mod.LAST)
     z = w11.zscores(mod.ev.flows(h))
     return record(
         "W23", t, sh, sur, [z[d] for d in sorted(z)],
@@ -271,7 +270,7 @@ def w24() -> dict[str, Any]:
 
     ev = mod.ev
     t, sh, sur = via_main(mod, mod.w11, ev, "SHIFTS_W24", ev, "zscores_q", dict_builder)
-    book = mod.macro.cache_root() / "philly-spf" / "2026-11-19" / "Dispersion_1.xlsx"
+    book = mod.macro.cache_root() / PHILLY_SPF_PIN / "Dispersion_1.xlsx"
     d10 = ev.quarter_column(ev.read_xlsx_sheet(book, "CPI10"), "CPI10_D1")
     d10 = {q: v for q, v in d10.items() if ev.entry_target(q) <= mod.LAST}
     z = ev.zscores_q(d10)
