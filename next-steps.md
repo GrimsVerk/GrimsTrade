@@ -1095,6 +1095,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- DONE step-dose-1 (DEEPER methods lane, PR #379; `research/step-dose-1.md`): wide-57's
+  question whether the single-series placebo families are sized for step doses (trailing
+  Hill / order statistic / maximum over 252 daily bars; W93's dose had 37% zero weekly changes).
+  Against W93's real SPY rows: the full rule false-passes 3.2-3.8% (synthetic step doses) and
+  4.6% (W93's own dose rotated), line 5.9%: not material, no proposal. Phase and IAAFT are both
+  about right (rank-only 4.4-5.8%) and steps move them by at most 1 point against a smooth dose
+  at the same acf; the shifted family alone is liberal (rank-only 17-23%; with t >= 2, 8.0% on
+  the real dose), so the surrogate family is what keeps such gates sized. Power at r2 1%: 51%
+  (synthetic), 34% (real dose). Counts unchanged (133 / 92, bar 0.00075).
+  - DEEPER (step-dose-1): why W93's real dose has a wider NW t (SD 1.53, t >= 2 alone 10% per
+    sign) than the synthetic step doses (1.25): its level shifts or heavy weeks, not its steps.
+  - DEEPER (step-dose-1): the same check for monthly step doses (trailing 120-month DFA / Hill
+    on monthly data, as W60 / W63) if another such gate is carded.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
