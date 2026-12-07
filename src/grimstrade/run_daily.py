@@ -242,8 +242,9 @@ def _rates(root: Path, now: datetime, get: sources.Get) -> list[str]:
     """Append the T-bill rates not stored yet: from the first stored bar on the first run, then
     from the day after the newest stored rate. The Treasury first, the Fed's H.15 for sessions
     the Treasury lacks (DECISIONS, 2026-12-07, bill rate from the Treasury and the Fed; no Yahoo
-    request); each stored row's source goes in `data/sources.jsonl`. Only when no source answered is it a problem line; the gym carries
-    the last known rate forward meanwhile (DECISIONS, 2026-11-18, cash interest)."""
+    request); each stored row's source goes in `data/sources.jsonl`. Only when no source
+    answered is it a problem line; the gym carries the last known rate forward meanwhile
+    (DECISIONS, 2026-11-18, cash interest)."""
     stored = rates.load(root)
     if stored:
         since = stored[-1].date + timedelta(days=1)
