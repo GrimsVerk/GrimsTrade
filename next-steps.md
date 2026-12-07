@@ -880,6 +880,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
   insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
 
+- DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
+  gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
+  engineering, navigation, marketing science, haematology, ergonomics, petroleum engineering,
+  palaeontology, virology) plus wide-12's D4, scored before any number (`research/cards/wide-55.md`);
+  two gated, both dead: W90 `hoard-cost` (as-known real 10-year yield to gold's next month,
+  1975-2025: t -0.61, wrong sign, ranks 6/41 shifted, 34/41 phase) and W91 `duration-sink` (the
+  Fed's Treasuries over 10 years / marketable debt to TLT's four weeks, 2004-2025: t -1.88, ranks
+  10/41 shifted, 2/41 IAAFT; regime line flags the easy side, all of it after 2015). Counts by the
+  lead's call after review: W90 under `ts-carry`'s mechanism, W91 new; from main after #364
+  (131 / 88): 132 mechanisms, 29 tested by a strategy, none passed; 90 gates, five kill-only
+  passes; bar 0.10 / 132 = 0.00076. One new download (MSPD table 1, fiscaldata, 0.7 MB).
+  Record `research/wide-55.md`.
+  - WIDER (wide-55): P3 `refinery-flow` (Swiss gold exports to Asia, score 3, new host); D4 and
+    `bill-share` are W91's mechanism now (do not gate as new).
+  - DEEPER (wide-55, for regime-null-1): W90 and W91 as designs whose shifted families lie
+    entirely on one side (W90 median -1.88 on fifty years of gold; W91 rho_k 0.81-0.98).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
