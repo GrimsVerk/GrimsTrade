@@ -156,3 +156,22 @@ own loaders). New per-draw summaries (a few MB) in the local cache `tally-joint-
 `research/lib/tallyjoint1.py`, offline tests `tests/test_tallyjoint1.py`, pushed before the first
 run. Record `research/tally-joint-1.md`; results `research/results/tally-joint-1.md` / `.json`,
 checks `research/results/tally-joint-1-check.md`. Tries: `note` rows only.
+
+## Addendum (20:22 UTC, after check (a) failed for J3, J3s1 and J3s2, before any rate is read)
+
+**Check (a) failed for all three pre-stated variants** on one pair, W55-W56 (real +0.666; J3
++0.305, J3s1 +0.463, J3s2 +0.528), and for J3 also on W53-W56 (+0.264 against +0.411); every
+other quarterly pair and all three JST pairs pass ([`results/tally-joint-1-check.md`](../results/tally-joint-1-check.md)).
+The loss is larger than the card guessed, also for W55 (260 of 280 quarters): the cause is the
+misalignment of the own and union frequency grids (an own frequency k / G_i falls between union
+bins and mixes the two nearest, whose phases are independent), not mainly the span ratio; it
+shrinks as neighbouring union phases co-move (h = 1, 2). The JST real dose correlations are about
+zero (W38-W39 -0.000, W38-W41n +0.061, W39-W41n -0.038): their dependence is the shared outcome
+only.
+
+As pre-stated, **J3 is run** (all eight gates, 1,000 draws) and reported with (a) failed. **Post
+hoc (this addendum):** J3s(h) with h = 4, then 8 union bins is checked on (a) alone; the smallest
+passing h is run beside J3 on the same per-gate seeds (union stream [3625, 60, h, batch]). It is
+the headline **only if it also passes (b) and size**; otherwise the lane reports that no variant
+of this family passes both checks and gives J3 (and the closest variant) as bounds on either
+side, with no calibration. If neither h passes (a), nothing more is run.
