@@ -174,3 +174,14 @@ note. Shown cells are reported in the gate row and the results file, not as sepa
   98 gates, bar 0.10 / 136 = 0.00074**; on today's `main` alone, 135 / 96 / 0.00074.
 - Do not redo after the fact: no other windows, horizons, doses, scalings, delays or vintages once
   a gate number is seen; shown cells are shown, not gates.
+
+## Addendum before any number (2026-12-07, about 20:55 UTC; data coverage only)
+
+The fetch showed that ALFRED holds no vintage of W100's three series before their H.8 renaming:
+the first month-end vintages are **2012-08** for `LTDACBM027SBOG` and `DPSACBM027SBOG` and
+**2019-08** for `H8B3094NCBAM` (found by bisection on HTTP status codes; no value read). W99's
+three series have vintages from 2000-01, as carded. So W100's shown cell 2 (as known, the full
+noncore share) covers rows **2019-07 .. 2025-08** only, and a cell **2c** is added: large time
+deposits over deposits as known (vintages from 2012-08, rows 2012-07 .. 2025-08), next to today's
+same ratio on the same rows. The gate itself (today's series) is unchanged. No dose or outcome
+number had been computed when this was written.

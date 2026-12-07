@@ -206,6 +206,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     d99, d100 = gap_dose(x99), gap_dose(x100)
     ak99 = asknown({s: vint[s] for s in safe_ids}, safe_share)
     ak100 = asknown({s: vint[s] for s in nc_ids}, noncore_share)
+    ak100b = asknown({s: vint[s] for s in nc_ids[:2]}, ltd_share)  # vintages from 2012-08
 
     spec99 = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=ROWS99[0], last=ROWS99[1])
     rows99 = build(mkt, daily, spec99)
@@ -234,6 +235,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"FRED H.8 x months {m_label(min(x100))} .. {m_label(max(x100))} ({len(x100)})",
         *dose_head(g100, (date(2008, 8, 1), date(2009, 1, 1)), ("c12", "rv")),
         ak_line(ak100, d100),
+        "large time deposits / deposits "
+        + ak_line(ak100b, gap_dose(combine({s: p100[s] for s in nc_ids[:2]}, ltd_share))),
     ]
 
     RESULTS.mkdir(exist_ok=True)
@@ -246,13 +249,18 @@ def main() -> None:  # pragma: no cover - needs the cache
         return
 
     def cells(g: Gate, rows: dict, spec: Spec, ak: Series, alt: Series, alt_name: str,
-              x: Series, cut: int) -> list[str]:  # fmt: skip
+              x: Series, cut: int, ak_alt: Series | None = None) -> list[str]:  # fmt: skip
         c: list[str] = []
         s12 = replace(spec, h=12, lags=12)
         c.append(f"1. horizon 12 months, NW 12: {cell(g, build(mkt, daily, s12), spec=s12)}")
-        rak = keep(rows, AK_FIRST, 10**9)
+        rak = keep(rows, min(ak), 10**9)
         c.append(f"2. as known (ALFRED), rows {m_label(min(ak))} on: {cell(g, rak, dose=ak)}; "
                  f"2b. today's dose, same rows: {cell(g, rak)}")  # fmt: skip
+        if ak_alt:
+            ra = keep(rows, min(ak_alt), 10**9)
+            c.append(f"2c. {alt_name} as known (ALFRED), rows {m_label(min(ak_alt))} on: "
+                     f"{cell(g, ra, dose=ak_alt)}; today's {alt_name}, same rows: "
+                     f"{cell(g, ra, dose=gap_dose(alt))}")  # fmt: skip
         c.append(f"3. {alt_name}: {cell(g, dose=gap_dose(alt))}")
         c.append(f"4. no controls: {cell(g, spec=replace(spec, ctrl=()))}")
         c.append(
@@ -269,7 +277,7 @@ def main() -> None:  # pragma: no cover - needs the cache
                 "all securities / bank credit", x99, mi(1995, 8))  # fmt: skip
     r100 = run_gate(g100)
     c100 = cells(g100, rows100, spec100, ak100, combine(p100, ltd_share),
-                 "large time deposits / deposits", x100, mi(2008, 8))  # fmt: skip
+                 "large time deposits / deposits", x100, mi(2008, 8), ak100b)  # fmt: skip
 
     for g, r, head, cs, fname in (
         (g99, r99, head99, c99, "bank-safe-share.md"),

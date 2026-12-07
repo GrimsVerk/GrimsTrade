@@ -4,7 +4,8 @@
   monthly: `INVEST`, `USGSEC`, `LOANS` (1947 on; W99), `LTDACBM027SBOG`, `DPSACBM027SBOG`,
   `H8B3094NCBAM` (1973 on; W100).
 - ALFRED vintages of the same six series, dated the last day of each month 2000-01 .. 2025-09
-  (12 vintages a request) -> `wide-60/alfred/2026-12-07/` (shown cell 2, as known).
+  (12 vintages a request; from 2012-08 for large time deposits and deposits, 2019-08 for
+  borrowings, their first vintages) -> `wide-60/alfred/2026-12-07/` (shown cell 2, as known).
 
 robots.txt read 2026-12-07: `fred.stlouisfed.org` and `alfred.stlouisfed.org` allow every agent
 except graph images, graph landing pages and search (crawl delays 1 s and 2 s, kept). curl's
@@ -35,6 +36,9 @@ SAFE_IDS = ("INVEST", "USGSEC", "LOANS")
 NONCORE_IDS = ("LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM")
 IDS = SAFE_IDS + NONCORE_IDS
 FIRST_V = (2000, 1)
+# ALFRED's first month-end vintage per series (bisected 2026-12-07 on HTTP status, no values):
+# the H.8 series W100 reads were renamed later, so their vintages start later.
+FIRST_BY_ID = {"LTDACBM027SBOG": (2012, 8), "DPSACBM027SBOG": (2012, 8), "H8B3094NCBAM": (2019, 8)}
 LAST_V = (2025, 9)
 BATCH = 12  # alfredgraph.csv takes at most 12 series per request (wide-32)
 
@@ -68,7 +72,7 @@ def main() -> None:  # pragma: no cover - network
             print(rel, (root / rel).stat().st_size, flush=True)
             time.sleep(1.5)
     for sid in IDS:
-        for chunk in batches(vintage_dates()):
+        for chunk in batches(vintage_dates(FIRST_BY_ID.get(sid, FIRST_V))):
             rel = f"{ALFRED_DIR}/{sid}_{chunk[0]}_{chunk[-1]}.csv"
             if (root / rel).exists():
                 continue
