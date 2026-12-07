@@ -599,6 +599,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   doses", the wave-size split marked post hoc; the card left as pushed) and added a
   shift-wave-1 section to `gate-null.md`. The cloud lead's open follow-ups are now Lane queue 19.
 
+- DONE fall-split-1 (#345, DEEPER, descriptive; item 11 (f1)/(f2), do not redo): #276's re-entry
+  phase gap split by the asset's fall before the rule's exit (peak over 24 months to exit, in
+  trailing 3-year sd) and by its prior 120-month skew, on #276's 33 series: neither explains the
+  COM8 / CCY4 flip. Within series deep-minus-shallow +0.08 (t 0.80), high-minus-low skew +0.02
+  (t 0.20); no composition (falls alike: COM8 0.97, CCY4 1.09 vs 1.10 sd; skews differ in
+  opposite directions, COM8 +0.46, CCY4 -0.67 vs -0.08, but re-weighting or a skew control moves
+  neither gap); the flip shows in every bin except COM8's middle skew bin (carried by PPI-steel)
+  and is weak in CCY4's bottom fall bin (-0.13, t -0.60). CCY4 by fall gets "located at high F"
+  by the card's rule, weak (middle bin worst, not within frequency). Post hoc: series skew vs #279's d66
+  (-0.63; within REST21 -0.46), description only. `research/fall-split-1.md`.
+  - DEEPER (fall-split-1): (f3) is now the main open candidate (commodity mean reversion after a
+    trend turn on futures data, spot vs roll), card on new data.
+  - WIDER (fall-split-1): the same fall / skew split on the Ken French 10 industries (energy vs
+    the other nine; in the cache), weak (one commodity-linked series).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
@@ -737,10 +752,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    is extra share (+0.025, t 3.2) plus a cheaper override (+0.009 vs -0.038, t +2.60), not
    re-entry timing. All t: series as units, shared calendars (60-63% of COM8 / CCY4
    re-entries fall within 45 days of another member's). Roll yield untested (spot data).
-   Still open from main's (f): (f1) the split by the size of the fall before the exit and
-   (f2) the split by the asset's skew were NOT tested (T3 split by run-up from the trough,
-   not by the prior fall); (f3) commodity mean reversion after a trend turn on futures data
-   (spot vs roll), carded on new data.
+   From main's (f): (f1) the split by the size of the fall before the exit and (f2) the split
+   by the asset's skew DONE by fall-split-1 (#345, descriptive, do not redo): neither explains
+   the flip (within-series t 0.80 / 0.20, no composition; the flip shows in every bin except
+   COM8's middle skew bin, carried by PPI-steel, and is weak in CCY4's bottom fall bin; CCY4
+   "located at high fall" by the card's rule, weak); still open: (f3) commodity mean reversion
+   after a trend turn on futures data (spot vs roll), carded on new data.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
