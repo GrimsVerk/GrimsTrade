@@ -667,7 +667,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   rule**: `bw-ew` +0.012 vs `tsmom12` (SE 0.062, z 0.19; 2008 window -21.2% vs -3.6%, because
   TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
   on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
-  16 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
+  15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
   - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
     judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
     the dot-com bust).

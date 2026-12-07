@@ -76,14 +76,19 @@ result is partly circular; the out-of-universe sets are the honest part.
 [`cards/combo-3.md`](cards/combo-3.md), pushed (0e542ca) before any number; script
 `lib/combo3.py` committed (ab71daa) before its one logged run. Before that commit one plumbing
 run with `DRY=1` (last 120 days, nothing logged) checked that the script finishes; its output
-went to `/dev/null` and its result file was deleted unread.
+went to `/dev/null` and its result file was deleted unread. The card's header time "~11:05 UTC"
+is a typo: 0e542ca was committed 10:32:34 UTC and pushed 10:32:36 UTC, before the run.
 
 ## Step 3: result (one logged run, 2026-12-07 10:34-10:35 UTC)
 
-Numbers: [`results/combo-3.json`](results/combo-3.json). 16 rows in `tries.md`: 2 `variant`
-(`bw-ew`, `bw-ov`), 4 `baseline` (`ov-tsmom12` on each set), 10 `robustness` (both books out
-of universe, three books with T-bill cash). `tsmom12`, equal weight and `tsmom12` with bills
-are re-scores of logged rows (`log=False`); they reproduce their logged Sharpe (1.05, 0.88).
+Numbers: [`results/combo-3.json`](results/combo-3.json). 15 rows in `tries.md`: 2 `variant`
+(`bw-ew`, `bw-ov`), 4 `baseline` (`ov-tsmom12` on each set), 9 `robustness` (both books on the
+three out-of-universe sets, three books with T-bill cash). `tsmom12`, equal weight and `tsmom12`
+with bills are re-scores of logged rows (`log=False`); the first two reproduce their logged
+Sharpe (1.05, 0.88); `tsmom12` with bills was not checked against combo-2's logged 1.08. The
+bills runs reuse the own-vol shares solved from the cash-0 base runs (the same for B and its
+twin). The code applies the bills reading only to bar 1 and the kill rule, while the card asks
+for both readings on every bar; nothing passes, so this has no effect.
 wide-19's `cred-xs` re-scored with `log=False` reproduces 1.09.
 
 **Verdict: both combinations fail the card and are killed by its insurance rule. The breadth
@@ -137,14 +142,15 @@ stocks -0.9 (2000-09), +1.5, +0.7, +0.5; bonds and gold within +-0.7. A and `cre
 1. **The diagnosis was right about the gain and wrong about the state that guards it.** The
    switch earns what the atlas promised in rebounds (covid +53.5 against +30.8; after the 2018
    coin winter +39.4 against +4.9; coins in 2017-21 +8.1 points a year). But the "off" state
-   did not catch 2008. Post hoc (a re-read of the switch's own breadth, no new try): from
-   January 2008 to March 2009 TLT and GLD stayed in trend while SPY and QQQ fell, so two of four
-   eligible assets were in trend (breadth 1/2 > 1/3) on 61 of 74 Fridays, and the book held
+   did not catch 2008. Post hoc (a re-read of the switch's own breadth, no new try): in
+   the 2008 crisis window (2007-10-09..2009-03-09) TLT and GLD stayed in trend while SPY and QQQ
+   fell, so two of four eligible assets were in trend (breadth 1/2 > 1/3) on 61 of 74 Fridays, and the book held
    equal weight, stocks included, through the crash (-21.2%, equal weight's -20.5%). **The
    havens that rally in a crash count as breadth exactly when it matters.** In the dot-com bust
-   the switch was "off" on 97 of 134 Fridays (no haven was eligible until TLT in 2003) and held
-   (-31.8 against -27.7). In 2022 it held equal weight until spring (16 of 41 Fridays, coins and
-   stocks still in trend), -16.6 against -13.5.
+   the switch was "off" on 96 of 133 Fridays (no haven was eligible until TLT in 2003) and held
+   (-31.8 against -27.7). In 2022 it held equal weight until spring (16 of 40 Fridays, coins and
+   stocks still in trend), -16.6 against -13.5. (Friday counts inside each protocol window,
+   post hoc, from the script's `breadth()`.)
 2. **Net, the rebound gain and the crash loss cancel**, the same arithmetic as every earlier
    re-entry rule (insure-1, fast-reentry, `e4`): +0.012 Sharpe with an SE of 0.062, behind in
    2000-09 and 2022-25, ahead in 2010-16 and 2017-21 (the coin years). It is `cred-xs` again
