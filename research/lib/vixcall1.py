@@ -26,6 +26,7 @@ import harness  # noqa: E402
 import insure3 as i3  # noqa: E402
 import insure4 as i4  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import CBOE_PIN  # noqa: E402
 
 IDEA = "vix-call-1"
 COST = i3.COST  # 2 bps a side, as tsmom12
@@ -33,7 +34,7 @@ DRAG = 0.005  # robustness: 0.50 points a year for VIX option bid-ask
 BLOCK, BLOCK_SIDE = i4.BLOCK, i4.BLOCK_SIDE
 BAR_Z = i4.BAR_Z  # research/register/BAR.md, rows through 2026-11-24 20:01
 MISSED_SHARE = 0.5  # trend-missed fall: in at the peak and share avoided below this
-VIX_FILE = ("cboe", "2026-11-12", "VIX_History.csv")
+VIX_FILE = (CBOE_PIN, "VIX_History.csv")
 OUT = harness.RESEARCH / "results" / "vix-call-1.md"
 TRIES = harness.RESEARCH / "tries.md"
 
