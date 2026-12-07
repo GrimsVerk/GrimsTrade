@@ -816,6 +816,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `gate-null.md`'s "Count after W86 and W87"). Regenerated `BAR.md` (5,520 tries, N 1,187,
   N_eff 538, z 4.72 unchanged).
 
+- DONE ownvol-gap-1 (DEEPER diagnostic, PR #357; `research/ownvol-gap-1.md`): the gap between
+  the research own-vol (1.19-1.20 Sharpe, worst loss 15.1%) and hedge-books-1's replay of the
+  live `own_vol_70` (1.05, 27.7%) is a replay artifact: `own_vol.py` `plan()` (lines 162-179)
+  returns the 70% target for every month inside `PRIOR`, so the replay is `tsmom12` at a fixed
+  70% (identical daily returns). With its inputs present the live code gives 1.205-1.212 /
+  14.9-15.1% against the research form's 1.204 / 15.1%: the live module matches the rule; the
+  engines agree exactly. 10 `robustness` rows, no count change.
+  - OWNER (decide): the live paper book itself is in that fixed-70% state ("no sigma yet") until
+    its own 52-week sigma exists, about 2027-01 (DECISIONS 2026-11-24): keep and relabel its
+    forward record, or bridge the sigma gap (a rule change with its own card).
+  - Engineering (cheap): a comment or test in `own_vol.py` stating that `plan()` returns the
+    target for months inside `PRIOR` (replays of `LIVE["own_vol_70"]` before 2025-11 are fixed 70%).
+  - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
