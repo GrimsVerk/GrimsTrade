@@ -1210,6 +1210,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
+- IN PROGRESS trend-dgp-1 (DEEPER methods lane, PR #386; card `research/cards/trend-dgp-1.md`):
+  trend DGPs (AR(1) and switching drift on rulec-speed-2's GJR) and a stationary block bootstrap
+  of the real returns against #347's real rule-C gap on its 26 markets; post hoc, nothing
+  re-scored.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
