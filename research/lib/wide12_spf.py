@@ -24,6 +24,7 @@ import harness  # noqa: E402
 import macro  # noqa: E402
 import wide11_events as w11  # noqa: E402
 import wide12_events as ev  # noqa: E402
+from snaps import PHILLY_SPF_PIN  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "inflation-disagreement.md"
 DRY = bool(os.environ.get("DRY"))
@@ -42,7 +43,7 @@ def qlabel(q: int) -> str:
 
 
 def main() -> None:
-    book = macro.cache_root() / "philly-spf" / "2026-11-19" / "Dispersion_1.xlsx"
+    book = macro.cache_root() / PHILLY_SPF_PIN / "Dispersion_1.xlsx"
     d10 = ev.quarter_column(ev.read_xlsx_sheet(book, "CPI10"), "CPI10_D1")
     d1 = ev.quarter_column(ev.read_xlsx_sheet(book, "CPI"), "CPI_D1(T+4)")
     # Train only: drop surveys released after the last train bar (entry after LAST).

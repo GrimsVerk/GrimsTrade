@@ -26,7 +26,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import smoothscreen1 as ss  # noqa: E402
-from snaps import FRENCH_PIN, SHILLER_PIN, YAHOO_1D_PIN  # noqa: E402
+from snaps import (  # noqa: E402
+    DAMODARAN_PIN,
+    DATA_LONG3_YAHOO_PIN,
+    DATA_LONG4_ALFRED_PIN,
+    DATA_LONG4_FRENCH_PIN,
+    DATA_WIDE2_YALE_PIN,
+    FRENCH_GSY_PIN,
+    FRENCH_PIN,
+    INSURE2_RAW_PIN,
+    SHILLER_PIN,
+    YAHOO_1D_PIN,
+)
 
 RESULTS = HERE.parent / "results"
 LAST_YM = 2025 * 12 + 9  # 2025-10: nothing later is screened (held-out year from 2025-11-11)
@@ -531,7 +542,7 @@ def load_oecd_shares(root: Path) -> list[Item]:
     import long_x as lx
 
     out = []
-    folder = root / "data-long-4/alfred/2025-11-10"
+    folder = root / DATA_LONG4_ALFRED_PIN
     for f in sorted(folder.glob("SPASTT01*M661N.csv")):
         cc = f.stem[8:10]
         s = lx.parse_alfred(f.read_text())
@@ -553,9 +564,7 @@ def load_oecd_shares(root: Path) -> list[Item]:
 def load_french_intl(root: Path) -> list[Item]:
     import long_macro as lm
 
-    data = lm.read_french_zip(
-        root / "data-long-4/french/2026-11-24/F-F_International_Countries.zip"
-    )
+    data = lm.read_french_zip(root / DATA_LONG4_FRENCH_PIN / "F-F_International_Countries.zip")
     out = []
     for cc, d in sorted(data.items()):
         m: Any = d["monthly"]
@@ -613,7 +622,7 @@ def load_french_us(root: Path) -> list[Item]:
         ("30", "30m/30_Industry_Portfolios_CSV.zip"),
         ("49", "49m/49_Industry_Portfolios_CSV.zip"),
     ):
-        head, rows = _french_rows(root / "french-gsy/2026-11-18" / f)
+        head, rows = _french_rows(root / FRENCH_GSY_PIN / f)
         for j, n in enumerate(head):
             rd = {}
             for k, v in rows.items():
@@ -671,8 +680,8 @@ def load_yahoo(root: Path) -> list[Item]:
     seen = set()
     folders = [
         ("Yahoo", root / YAHOO_1D_PIN),
-        ("Yahoo intl", root / "insure-2/raw-2026-11-18/yahoo"),
-        ("Yahoo", root / "data-long-3/yahoo/2026-11-24"),
+        ("Yahoo intl", root / INSURE2_RAW_PIN / "yahoo"),
+        ("Yahoo", root / DATA_LONG3_YAHOO_PIN),
     ]
     for grp, folder in folders:
         if not folder.exists():
@@ -699,7 +708,7 @@ def load_yahoo(root: Path) -> list[Item]:
 def load_damodaran(root: Path) -> list[Item]:
     import xlrd
 
-    sh = xlrd.open_workbook(str(root / "damodaran/2026-11-18/histretSP.xls")).sheet_by_name(
+    sh = xlrd.open_workbook(str(root / DAMODARAN_PIN / "histretSP.xls")).sheet_by_name(
         "Returns by year"
     )
     head = sh.row_values(19)
@@ -762,7 +771,7 @@ def load_yale(root: Path) -> list[Item]:
     import datawide2 as dw
     import xlrd
 
-    y = root / "data-wide-2/yale/2026-11-25"
+    y = root / DATA_WIDE2_YALE_PIN
     sh = xlrd.open_workbook(str(y / "SPSENYSE18651917ind.xls")).sheet_by_index(0)
     a = dw.parse_spse_nyse([sh.row_values(i) for i in range(sh.nrows)])
     ny = dw.parse_yale_nyse((y / "Price-Weighted-Index-Returns-2020-08-20.xls").read_text())
