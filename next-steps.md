@@ -1095,7 +1095,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
-- DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; branch `divcheck-2`):
+- DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
   eng-divcheck-1's review fix in `scripts/check-distributions.py`. A month's regular distribution
   must now lie in its calendar month and within `TOLERANCE` = 7 calendar days of the learned
   session window (sessions already absorb weekends and holidays; the slack covers a missing bar
