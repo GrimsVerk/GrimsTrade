@@ -554,10 +554,13 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         chk.write_text(chk.read_text() + "\n" + text)
         print(text)
     elif cmd == "report":
-        text, j = report(variant)
-        (RESULTS / "tally-joint-1.md").write_text(text)
-        (RESULTS / "tally-joint-1.json").write_text(json.dumps(j, indent=1, default=str) + "\n")
-        print(text)
+        texts, js = [], {}
+        for v in variant.split(","):  # e.g. J3,J3s8
+            text, js[v] = report(v)
+            texts.append(text)
+        (RESULTS / "tally-joint-1.md").write_text("\n".join(texts))
+        (RESULTS / "tally-joint-1.json").write_text(json.dumps(js, indent=1, default=str) + "\n")
+        print("\n".join(texts))
     else:
         raise SystemExit(f"unknown command {cmd}")
 
