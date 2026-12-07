@@ -33,12 +33,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
 import hhcredit1 as h  # noqa: E402
+from snaps import CORP_CREDIT_ALFRED_PIN  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
-ALFRED_DIR = "corp-credit-1/alfred/2026-12-02"
+ALFRED_DIR = CORP_CREDIT_ALFRED_PIN
 SEED = 5454
 
 

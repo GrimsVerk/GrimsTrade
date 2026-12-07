@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import macro
-from snaps import CBOE_PIN, FEAR_GREED_PIN, YAHOO_1D_PIN
+from snaps import CBOE_PC_PIN, CBOE_PIN, COINMETRICS_PIN, FEAR_GREED_PIN, YAHOO_1D_PIN
 
 if TYPE_CHECKING:  # rl_env pulls in the source registry; keep it out of test imports
     from rl_env import Table
@@ -196,7 +196,7 @@ def cboe_index(name: str, col: str) -> Obs:
 
 
 def cboe_pc(name: str) -> Obs:
-    p = root() / "cboe-pc" / "2026-11-13" / f"{name}.csv"
+    p = root() / CBOE_PC_PIN / f"{name}.csv"
     ds, vs = [], []
     with p.open() as f:
         for row in csv.reader(f):
@@ -261,7 +261,7 @@ def deribit_daily(kind: str, inst: str) -> Obs:
 
 
 def coinmetrics(asset: str, metric: str) -> Obs:
-    p = root() / "coinmetrics" / "full" / "2026-11-13" / "assets" / asset / "page-000.json"
+    p = root() / COINMETRICS_PIN / "assets" / asset / "page-000.json"
     rows = json.loads(p.read_text())["data"]
     ds, vs = [], []
     for r in rows:
