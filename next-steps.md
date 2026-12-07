@@ -807,6 +807,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (no new fit). Cut back to the full rule's own size by a randomised S-rank cut, proposal 2 is
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
+- DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
+  fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
+  in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
+  8 of 41 phase; without 2008-09 .. 2009-06 t -0.29. W89 not used (no other candidate above 3).
+  Card proposes W88 under W9's mechanism (lead decides): 131 mechanisms, 88 gates, bar 0.00076.
+  - WIDER (wide-54): the TFF premia are spent; the next wide lane needs a dose outside the COT
+    reports (N2 yen carry, N10 dollar, N11 rate bets stay parked: W22 / W86 / W87's argument).
+  - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
+    post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
+    centre on the weekly TFF designs.
 
 ## Lane queue (each from `main`)
 
