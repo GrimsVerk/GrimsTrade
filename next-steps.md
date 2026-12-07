@@ -856,6 +856,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
     post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
     centre on the weekly TFF designs.
+- DONE fastcap-twin-1 (DEEPER methods lane, PR #358; `research/fastcap-twin-1.md`): a
+  share-matched rule-X slow twin (reentry-placebo-1's bracketing grid mix) for #347's fast cap on
+  the 26 non-stock markets. **Real cost, not "holds less"**: at the fast book's own share D
+  -0.057 (SE 0.035, -1.62 SE) against #347's -0.062; the share gap is worth +0.006 (12% of the
+  0.048 C-X gap); the reverse match (-0.048) and the first-two-years cut (-0.039) agree. Post
+  hoc: 70% of the C-X gap is the commodity ETFs, where rule C's in-sample k flatters the fast
+  book's own Sharpe (+0.068 against +0.020 for sigma52). 12 robustness rows; nothing re-scored.
+  - DEEPER (fastcap-twin-1, low priority, methods): size rule C's in-sample flattery by forecast
+    speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
+    books.
 - DONE regime-null-1 (DEEPER methods lane, PR #360; `research/regime-null-1.md`; Lane queue
   13(a)'s open half and wide-53's follow-up (ii)): W86's all-negative shifted null is the dose's
   pre-window regime (2006-2008, +3.28 SD) paired with the 2008-2010 crisis rows (shifted median
