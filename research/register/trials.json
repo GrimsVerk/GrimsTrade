@@ -173,15 +173,15 @@
       20
     ]
   ],
-  "rows_backfilled": 1604,
+  "rows_backfilled": 1617,
   "rows_backfilled_by_source": {
     "curve": 1126,
     "harness": 87,
     "live": 12,
-    "logged": 391
+    "logged": 404
   },
-  "rows_backfilled_selectable": 472,
-  "sample_series": 428,
+  "rows_backfilled_selectable": 474,
+  "sample_series": 430,
   "seed": 20261118,
   "sensitivity_one_per_family": {
     "cluster_sharpe_mean": 1.0862,
@@ -211,8 +211,8 @@
   "shape": {
     "excess_kurtosis_median": 8.978,
     "excess_kurtosis_p90": 17.427,
-    "series": 484,
-    "skew_median": -0.021,
+    "series": 486,
+    "skew_median": -0.023,
     "skew_p10": -1.032
   },
   "windows": {

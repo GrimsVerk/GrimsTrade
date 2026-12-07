@@ -76,6 +76,7 @@
 {"excess_kurtosis":10.2074,"id":"0bc7f18dcb37c38b-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.93,"sharpe_weekly":0.9415,"skew":-0.3397,"source":"curve","variant":"plant-mlp-0.05-s5","weeks":1348}
 {"excess_kurtosis":12.6438,"id":"0bd2b6e740cc13b5-1","idea":"halving-2","kind":"baseline","sharpe_logged":1.1,"sharpe_weekly":1.0565,"skew":1.6361,"source":"logged","variant":"tsmom12@BTC","weeks":746}
 {"excess_kurtosis":15.9578,"id":"0c3f4f677d416aee-1","idea":"trend-1926","kind":"baseline","sharpe_logged":1.05,"sharpe_weekly":0.9876,"skew":-0.7937,"source":"curve","variant":"tsmom12@F-NoDur","weeks":1799}
+{"excess_kurtosis":6.456,"id":"0c57e003b0e56730-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.21,"sharpe_weekly":1.2481,"skew":0.035,"source":"logged","variant":"live-noprior","weeks":1656}
 {"excess_kurtosis":8.7429,"id":"0c6bc0965f70cf3e-1","idea":"seasonal-20y","kind":"robustness","sharpe_logged":0.32,"sharpe_weekly":0.3261,"skew":-1.0203,"source":"logged","variant":"hold@geo-Belgium","weeks":810}
 {"excess_kurtosis":12.0147,"id":"0c729165d45603b5-1","idea":"baselines","kind":"baseline","sharpe_logged":0.24,"sharpe_weekly":0.226,"skew":-0.7512,"source":"harness@512ae2ce13e2","variant":"vol-calm@GSPC","weeks":1620}
 {"excess_kurtosis":7.0115,"id":"0c892fa17a591bd4-1","idea":"deep-1-meta","kind":"variant","sharpe_logged":1.08,"sharpe_weekly":1.103,"skew":0.0875,"source":"curve","variant":"meta","weeks":1657}
@@ -186,6 +187,7 @@
 {"excess_kurtosis":5.4458,"id":"1d54beb9ac1a84d7-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.46,"sharpe_weekly":0.4632,"skew":-0.1079,"source":"curve","variant":"hold-10bps@F-Utils","weeks":1799}
 {"excess_kurtosis":11.317,"id":"1d62090aae7a8c69-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.92,"sharpe_weekly":0.9245,"skew":-0.272,"source":"curve","variant":"plant-mlp-0.02-s8","weeks":1348}
 {"excess_kurtosis":13.6571,"id":"1d9ada5d4d754923-1","idea":"trend-tune-surface","kind":"variant","sharpe_logged":1.03,"sharpe_weekly":1.0481,"skew":0.1673,"source":"curve","variant":"L05-w","weeks":1657}
+{"excess_kurtosis":10.2188,"id":"1d9b4382143dc27f-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.05,"sharpe_weekly":1.0756,"skew":0.0945,"source":"logged","variant":"live-replay","weeks":1656}
 {"excess_kurtosis":7.4976,"id":"1dc37c4a320a1fe3-1","idea":"seasonal-20y","kind":"robustness","sharpe_logged":0.21,"sharpe_weekly":0.2083,"skew":-0.0976,"source":"logged","variant":"hold@geo-Singapore","weeks":984}
 {"excess_kurtosis":5.1203,"id":"1dcc8edb0b46bea2-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.75,"sharpe_weekly":0.6927,"skew":-0.4608,"source":"curve","variant":"hold-late@F62-Manuf","weeks":2086}
 {"excess_kurtosis":11.2368,"id":"1e11fc2dadfeab94-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.98,"sharpe_weekly":0.9743,"skew":0.0933,"source":"curve","variant":"plant-mlp-0.00-s8","weeks":1348}
@@ -241,6 +243,7 @@
 {"excess_kurtosis":10.5305,"id":"25535e934e74e9f5-1","idea":"rl-4-control","kind":"control","sharpe_logged":0.97,"sharpe_weekly":0.9728,"skew":-0.0077,"source":"curve","variant":"ppo3-0.00-s2","weeks":1348}
 {"excess_kurtosis":10.7583,"id":"2567fa1750946420-1","idea":"rl-4-control","kind":"control","sharpe_logged":1.04,"sharpe_weekly":1.0424,"skew":0.0827,"source":"curve","variant":"ppo3-warm-0.10-s6","weeks":1348}
 {"excess_kurtosis":10.8691,"id":"25986a07b2b495cb-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.98,"sharpe_weekly":0.9855,"skew":0.0122,"source":"curve","variant":"plant-lin-0.10-s7","weeks":1348}
+{"excess_kurtosis":6.456,"id":"25a59bbe2ef96842-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.21,"sharpe_weekly":1.2481,"skew":0.035,"source":"logged","variant":"research-engine-noprior-shares","weeks":1656}
 {"excess_kurtosis":22.7002,"id":"25bd29f6fc7f7318-1","idea":"baselines","kind":"baseline","sharpe_logged":0.24,"sharpe_weekly":0.2333,"skew":-1.7679,"source":"harness@512ae2ce13e2","variant":"sma200@FTSE","weeks":2131}
 {"excess_kurtosis":10.6985,"id":"25f20df1b10ea57a-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.91,"sharpe_weekly":0.92,"skew":-0.3807,"source":"curve","variant":"plant-mlp-0.05-s4","weeks":1348}
 {"excess_kurtosis":7.6402,"id":"2633bea76865e423-1","idea":"baselines","kind":"baseline","sharpe_logged":0.41,"sharpe_weekly":0.4148,"skew":-0.9001,"source":"harness@512ae2ce13e2","variant":"sma200@N225","weeks":3122}
@@ -587,6 +590,7 @@
 {"excess_kurtosis":10.2398,"id":"5c12ff7e76185b3d-1","idea":"rl-4-control","kind":"control","sharpe_logged":0.96,"sharpe_weekly":0.9622,"skew":-0.2257,"source":"curve","variant":"ppo3-0.05-s1","weeks":1348}
 {"excess_kurtosis":13.2389,"id":"5c2baaf631cbd46a-1","idea":"coin-cap","kind":"variant","sharpe_logged":1.02,"sharpe_weekly":1.0521,"skew":-0.5802,"source":"curve","variant":"cap10-rest","weeks":1657}
 {"excess_kurtosis":19.9105,"id":"5c5b7dd5e438259c-1","idea":"bbwp","kind":"robustness","sharpe_logged":0.27,"sharpe_weekly":0.2705,"skew":-1.6757,"source":"curve","variant":"bbwp-and@FTSE","weeks":2131}
+{"excess_kurtosis":8.3545,"id":"5c6f6cd4c9b2ba37-1","idea":"breadth-ind-1","kind":"robustness","sharpe_logged":0.86,"sharpe_weekly":0.8626,"skew":-0.7567,"source":"logged","variant":"bw-ew@F25-ind10","weeks":5130}
 {"excess_kurtosis":35.5233,"id":"5c75aac8a74497ae-1","idea":"month-end-bonds","kind":"baseline","sharpe_logged":0.6,"sharpe_weekly":0.5825,"skew":-0.4796,"source":"curve","variant":"constant@LQD","weeks":1214}
 {"excess_kurtosis":7.3053,"id":"5c99cdb56d4ac3fa-1","idea":"deep-1-switch","kind":"robustness","sharpe_logged":0.56,"sharpe_weekly":0.5543,"skew":-0.9356,"source":"curve","variant":"switch@etf","weeks":1275}
 {"excess_kurtosis":10.1828,"id":"5c99f33a02c69f99-1","idea":"hedge-books-1","kind":"variant","sharpe_logged":1.05,"sharpe_weekly":1.0719,"skew":0.0972,"source":"logged","variant":"hedge-pair","weeks":1656}
@@ -710,6 +714,7 @@
 {"excess_kurtosis":10.2488,"id":"7165d6508391cfb2-1","idea":"rl-4-control","kind":"control","sharpe_logged":0.96,"sharpe_weekly":0.9647,"skew":0.021,"source":"curve","variant":"ppo3-warm-0.05-s3","weeks":1348}
 {"excess_kurtosis":11.8794,"id":"718ae5a71ec6a41e-1","idea":"trend-1926","kind":"baseline","sharpe_logged":0.83,"sharpe_weekly":0.8366,"skew":-0.6767,"source":"curve","variant":"tsmom12@F-HiTec","weeks":1799}
 {"excess_kurtosis":12.0139,"id":"71906dcbb9a3c30c-1","idea":"trend-tune-surface","kind":"variant","sharpe_logged":1.02,"sharpe_weekly":1.0329,"skew":0.72,"source":"curve","variant":"and-06-18","weeks":1657}
+{"excess_kurtosis":10.7804,"id":"71a6bbebb5da03ef-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.05,"sharpe_weekly":1.0689,"skew":0.0533,"source":"logged","variant":"live-sleeve100","weeks":1656}
 {"excess_kurtosis":8.5639,"id":"71bf7e05635496c9-1","idea":"combo-3","kind":"baseline","sharpe_logged":0.48,"sharpe_weekly":0.4701,"skew":-1.3054,"source":"logged","variant":"ov-tsmom12@etf","weeks":1275}
 {"excess_kurtosis":10.2141,"id":"71e0d279b0646fbb-1","idea":"trend-tune-surface","kind":"variant","sharpe_logged":1.0,"sharpe_weekly":1.0053,"skew":0.1483,"source":"curve","variant":"L10-d","weeks":1657}
 {"excess_kurtosis":5.1346,"id":"721dd17925227cef-1","idea":"seasonal-20y","kind":"robustness","sharpe_logged":0.41,"sharpe_weekly":0.4134,"skew":-0.7521,"source":"logged","variant":"hold@geo-France","weeks":867}
@@ -1126,6 +1131,7 @@
 {"excess_kurtosis":33.3497,"id":"b481c560c410e972-1","idea":"halving-2","kind":"baseline","sharpe_logged":0.39,"sharpe_weekly":0.3634,"skew":3.6444,"source":"logged","variant":"tsmom12@LTC","weeks":605}
 {"excess_kurtosis":6.2324,"id":"b4879845f5055244-1","idea":"contagion-catchup","kind":"baseline","sharpe_logged":0.55,"sharpe_weekly":0.5643,"skew":-0.654,"source":"curve","variant":"EW@etf21","weeks":1350}
 {"excess_kurtosis":4.2415,"id":"b497c15f62d31168-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.8,"sharpe_weekly":0.7619,"skew":-0.4044,"source":"curve","variant":"hold-10bps@F62-Mkt","weeks":2086}
+{"excess_kurtosis":10.2188,"id":"b49eb0a6035527a4-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.05,"sharpe_weekly":1.0756,"skew":0.0945,"source":"logged","variant":"fixed70","weeks":1656}
 {"excess_kurtosis":9.7256,"id":"b4b8631d86930298-1","idea":"tax-drain","kind":"robustness","sharpe_logged":0.72,"sharpe_weekly":0.6702,"skew":-1.1517,"source":"curve","variant":"drain@idx","weeks":3331}
 {"excess_kurtosis":7.6323,"id":"b4c1099044827705-1","idea":"fed-hiking","kind":"robustness","sharpe_logged":0.34,"sharpe_weekly":0.3394,"skew":-0.5821,"source":"curve","variant":"hike-and@FTSE","weeks":2131}
 {"excess_kurtosis":3.338,"id":"b4d6be79ec208c1a-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.82,"sharpe_weekly":0.7676,"skew":-0.1848,"source":"curve","variant":"hold-late@F62-Hlth","weeks":2086}
@@ -1197,6 +1203,7 @@
 {"excess_kurtosis":10.8228,"id":"c01c42b2d3b30bab-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.98,"sharpe_weekly":0.9735,"skew":0.0797,"source":"curve","variant":"plant-lin-0.02-s0","weeks":1348}
 {"excess_kurtosis":7.3725,"id":"c0863d6de1f5e652-1","idea":"xtsmom","kind":"robustness","sharpe_logged":0.51,"sharpe_weekly":0.5058,"skew":-1.0305,"source":"curve","variant":"xtsmom-b6@etf","weeks":1275}
 {"excess_kurtosis":5.2801,"id":"c1023fa4a82f2b58-1","idea":"seasonal-20y","kind":"robustness","sharpe_logged":0.98,"sharpe_weekly":0.9902,"skew":-0.7671,"source":"logged","variant":"tsmom12@US-ind10","weeks":4189}
+{"excess_kurtosis":6.5443,"id":"c10bc23f78d034bc-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.2,"sharpe_weekly":1.2399,"skew":0.012,"source":"logged","variant":"research-ov","weeks":1656}
 {"excess_kurtosis":13.6008,"id":"c14b13c0b721a29a-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.79,"sharpe_weekly":0.8001,"skew":0.0595,"source":"curve","variant":"tsmom12-10bps@F-Durbl","weeks":1799}
 {"excess_kurtosis":6.4319,"id":"c159f476c3817a95-1","idea":"risk_parity","kind":"robustness","sharpe_logged":0.83,"sharpe_weekly":0.8908,"skew":-0.5381,"source":"logged","variant":"lag-e0-c0","weeks":1657}
 {"excess_kurtosis":12.6223,"id":"c1783d939ab76f4e-1","idea":"wide-18","kind":"variant","sharpe_logged":0.88,"sharpe_weekly":0.8907,"skew":0.0634,"source":"logged","variant":"vclock12","weeks":1657}
@@ -1294,6 +1301,7 @@
 {"excess_kurtosis":26.5772,"id":"ceb3ccaaf27a08e1-1","idea":"buy_hold_btc","kind":"robustness","sharpe_logged":0.87,"sharpe_weekly":0.8398,"skew":2.6177,"source":"logged","variant":"sched-0300","weeks":1657}
 {"excess_kurtosis":26.5772,"id":"cf6126aae13ad25a-1","idea":"buy_hold_btc","kind":"robustness","sharpe_logged":0.87,"sharpe_weekly":0.8398,"skew":2.6177,"source":"logged","variant":"lag-e0-c0","weeks":1657}
 {"excess_kurtosis":8.3488,"id":"cf79b5e2793423e6-1","idea":"trend-1926","kind":"baseline","sharpe_logged":0.73,"sharpe_weekly":0.6832,"skew":-0.8371,"source":"curve","variant":"tsmom12@F62-Manuf","weeks":2086}
+{"excess_kurtosis":10.2188,"id":"cfd7e45f4bc29fba-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.05,"sharpe_weekly":1.0756,"skew":0.0945,"source":"logged","variant":"research-engine-fixed70","weeks":1656}
 {"excess_kurtosis":5.2698,"id":"cfd98a682535dfb7-1","idea":"equal_weight","kind":"robustness","sharpe_logged":1.01,"sharpe_weekly":1.0455,"skew":-0.0065,"source":"logged","variant":"lag-e5-c5","weeks":1657}
 {"excess_kurtosis":3.5646,"id":"d02de527103a7976-1","idea":"risk_parity","kind":"robustness","sharpe_logged":1.43,"sharpe_weekly":1.4479,"skew":-0.2937,"source":"logged","variant":"lag-e2-c2@coin","weeks":722}
 {"excess_kurtosis":6.2534,"id":"d03ea4710d5a63e6-1","idea":"trend-1926","kind":"baseline","sharpe_logged":0.59,"sharpe_weekly":0.5842,"skew":-0.263,"source":"curve","variant":"hold@F-Shops","weeks":1799}
@@ -1466,6 +1474,7 @@
 {"excess_kurtosis":3.2289,"id":"e9cba3531101e633-1","idea":"trend-1926","kind":"baseline","sharpe_logged":0.61,"sharpe_weekly":0.5916,"skew":-0.2258,"source":"curve","variant":"hold@F62-Durbl","weeks":2086}
 {"excess_kurtosis":6.0506,"id":"e9e8f29cc58d4568-1","idea":"vol-echo","kind":"baseline","sharpe_logged":0.63,"sharpe_weekly":0.6861,"skew":-0.6586,"source":"curve","variant":"constant@SPY","weeks":1657}
 {"excess_kurtosis":17.1447,"id":"e9f79d4d7f920a86-1","idea":"trend-1926","kind":"robustness","sharpe_logged":1.04,"sharpe_weekly":1.0212,"skew":-1.0692,"source":"curve","variant":"tsmom12-late@F-ind10","weeks":1799}
+{"excess_kurtosis":6.5464,"id":"e9ff55a4696aa6c5-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.2,"sharpe_weekly":1.2406,"skew":0.0173,"source":"logged","variant":"live-prioraware","weeks":1656}
 {"excess_kurtosis":11.5272,"id":"ea0d44c0ff9f9666-1","idea":"xtsmom","kind":"variant","sharpe_logged":1.05,"sharpe_weekly":1.0738,"skew":0.2362,"source":"curve","variant":"xtsmom","weeks":1657}
 {"excess_kurtosis":8.461,"id":"ea1bad05bcb66f03-1","idea":"preset_middle","kind":"robustness","sharpe_logged":1.37,"sharpe_weekly":1.3649,"skew":-0.4148,"source":"logged","variant":"lag-e0-c5@coin","weeks":722}
 {"excess_kurtosis":2.8982,"id":"ea2b46000d407659-1","idea":"eu-1","kind":"robustness","sharpe_logged":0.9,"sharpe_weekly":0.9278,"skew":-0.4265,"source":"curve","variant":"tsmom12@QQQ","weeks":722}
@@ -1488,6 +1497,7 @@
 {"excess_kurtosis":9.4675,"id":"ec4512b868e923bf-1","idea":"preset_middle","kind":"robustness","sharpe_logged":1.41,"sharpe_weekly":1.3981,"skew":-0.5286,"source":"logged","variant":"lag-e5-c0@coin","weeks":722}
 {"excess_kurtosis":24.4722,"id":"ec5f4026151af4dd-1","idea":"seasonal-20y","kind":"robustness","sharpe_logged":0.11,"sharpe_weekly":0.1138,"skew":-2.2843,"source":"logged","variant":"seasonal-20y-alone@geo-Spain","weeks":693}
 {"excess_kurtosis":4.4187,"id":"ecab63773d9f3f26-1","idea":"eu-1","kind":"baseline","sharpe_logged":0.76,"sharpe_weekly":0.7784,"skew":-0.1914,"source":"curve","variant":"equal-weight@eu6-S-2000","weeks":1348}
+{"excess_kurtosis":11.6197,"id":"ecf011dc7cd006fc-1","idea":"breadth-ind-1","kind":"baseline","sharpe_logged":0.94,"sharpe_weekly":0.9338,"skew":-0.9113,"source":"logged","variant":"tsmom12@F25-ind10","weeks":5130}
 {"excess_kurtosis":11.185,"id":"ed137e46a275aae7-1","idea":"rl-2","kind":"robustness","sharpe_logged":0.91,"sharpe_weekly":0.9214,"skew":-0.2967,"source":"curve","variant":"res-mlp-chain-s1","weeks":1348}
 {"excess_kurtosis":10.9237,"id":"ed43b0e6b626e714-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.93,"sharpe_weekly":0.939,"skew":-0.4111,"source":"curve","variant":"plant-mlp-0.10-s4","weeks":1348}
 {"excess_kurtosis":17.5903,"id":"ed7d779e1f8eb79d-1","idea":"halving-2","kind":"baseline","sharpe_logged":0.62,"sharpe_weekly":0.6037,"skew":2.5234,"source":"logged","variant":"tsmom12@LZ","weeks":605}
@@ -1506,6 +1516,7 @@
 {"excess_kurtosis":10.5296,"id":"f099ae13b0fe7c5b-1","idea":"rl-2","kind":"robustness","sharpe_logged":0.99,"sharpe_weekly":0.9818,"skew":0.1446,"source":"curve","variant":"res-mlp-chain-s7","weeks":1348}
 {"excess_kurtosis":10.7141,"id":"f0dddd8981a18f85-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.96,"sharpe_weekly":0.9661,"skew":0.0051,"source":"curve","variant":"plant-mlp-0.00-s0","weeks":1348}
 {"excess_kurtosis":10.7319,"id":"f131c277b3a20483-1","idea":"rl-3-control","kind":"control","sharpe_logged":1.02,"sharpe_weekly":1.0254,"skew":-0.1299,"source":"curve","variant":"plant-lin-0.20-s7","weeks":1348}
+{"excess_kurtosis":6.5464,"id":"f142b75aebe249bf-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.2,"sharpe_weekly":1.2406,"skew":0.0173,"source":"logged","variant":"research-engine-prioraware-shares","weeks":1656}
 {"excess_kurtosis":6.4302,"id":"f167fc6e0202ac8b-1","idea":"risk_parity","kind":"robustness","sharpe_logged":0.83,"sharpe_weekly":0.8896,"skew":-0.5332,"source":"logged","variant":"sched-0300","weeks":1657}
 {"excess_kurtosis":3.5463,"id":"f16a7b67bdc5fdd7-1","idea":"trend3","kind":"robustness","sharpe_logged":0.55,"sharpe_weekly":0.5537,"skew":-0.576,"source":"curve","variant":"trend3-sma200@GDAXI","weeks":1923}
 {"excess_kurtosis":10.3763,"id":"f186e342f9d40d4a-1","idea":"rl-3-control","kind":"control","sharpe_logged":0.98,"sharpe_weekly":0.9868,"skew":-0.042,"source":"curve","variant":"plant-mlp-0.10-s1","weeks":1348}
@@ -1532,6 +1543,7 @@
 {"excess_kurtosis":7.6402,"id":"f4fc8430f4ec6dc3-1","idea":"trend3","kind":"robustness","sharpe_logged":0.41,"sharpe_weekly":0.4148,"skew":-0.9001,"source":"curve","variant":"trend3-sma200@N225","weeks":3122}
 {"excess_kurtosis":70.5149,"id":"f506571b4867419b-1","idea":"crypto_mean_reversion","kind":"robustness","sharpe_logged":0.09,"sharpe_weekly":0.0752,"skew":-2.4919,"source":"logged","variant":"lag-e0-c0","weeks":1657}
 {"excess_kurtosis":8.5359,"id":"f5191a5a489d625a-1","idea":"preset_middle","kind":"robustness","sharpe_logged":1.43,"sharpe_weekly":1.4115,"skew":-0.4152,"source":"logged","variant":"sched-0300@coin","weeks":722}
+{"excess_kurtosis":6.5443,"id":"f530ffe6b9d8c532-1","idea":"ownvol-gap-1","kind":"robustness","sharpe_logged":1.2,"sharpe_weekly":1.2399,"skew":0.012,"source":"logged","variant":"live-engine-research-shares","weeks":1656}
 {"excess_kurtosis":3.4465,"id":"f557d74aad8b560a-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.91,"sharpe_weekly":0.861,"skew":-0.317,"source":"curve","variant":"equal-weight-50bps@F62-ind10","weeks":2086}
 {"excess_kurtosis":9.2126,"id":"f5716c4616943ec8-1","idea":"ts_momentum","kind":"robustness","sharpe_logged":1.08,"sharpe_weekly":1.1135,"skew":-0.4908,"source":"logged","variant":"lag-e2-c2","weeks":1657}
 {"excess_kurtosis":0.8267,"id":"f5c7c03cafa543b9-1","idea":"hedge-books-1","kind":"robustness","sharpe_logged":0.74,"sharpe_weekly":0.7836,"skew":-0.4721,"source":"logged","variant":"book/vol_target_spy","weeks":1656}
@@ -1542,6 +1554,7 @@
 {"excess_kurtosis":11.2313,"id":"f695514f84ac21dc-1","idea":"seasonal-20y","kind":"robustness","sharpe_logged":0.21,"sharpe_weekly":0.214,"skew":-1.3139,"source":"logged","variant":"tsmom12@geo-Belgium","weeks":810}
 {"excess_kurtosis":3.2296,"id":"f6fd61dfb686e8be-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.61,"sharpe_weekly":0.5909,"skew":-0.2256,"source":"curve","variant":"hold-50bps@F62-Durbl","weeks":2086}
 {"excess_kurtosis":7.7721,"id":"f71e3a5c208d0af1-1","idea":"rl-1","kind":"robustness","sharpe_logged":0.37,"sharpe_weekly":0.3499,"skew":-1.0053,"source":"curve","variant":"ppo-lin@idx","weeks":1348}
+{"excess_kurtosis":6.8542,"id":"f73c33a7bc1f055c-1","idea":"breadth-ind-1","kind":"baseline","sharpe_logged":0.7,"sharpe_weekly":0.7054,"skew":-0.4042,"source":"logged","variant":"equal-weight@F25-ind10","weeks":5130}
 {"excess_kurtosis":6.6699,"id":"f73d520ceaa65fc6-1","idea":"xs_momentum","kind":"robustness","sharpe_logged":1.27,"sharpe_weekly":1.2468,"skew":0.9526,"source":"logged","variant":"lag-e5-c5@coin","weeks":722}
 {"excess_kurtosis":4.8563,"id":"f7d94d09b6abce0d-1","idea":"trend-tune","kind":"robustness","sharpe_logged":0.54,"sharpe_weekly":0.5375,"skew":-0.8871,"source":"curve","variant":"wf-pooled@etf","weeks":1275}
 {"excess_kurtosis":3.1461,"id":"f8815b07cfe6ec27-1","idea":"trend-1926","kind":"robustness","sharpe_logged":0.78,"sharpe_weekly":0.7207,"skew":-0.2011,"source":"curve","variant":"hold-late@F62-Shops","weeks":2086}
