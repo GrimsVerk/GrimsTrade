@@ -490,11 +490,12 @@ summary-20 itself (era-oos-1, the last research lane of the run, merged as #336)
 **Handoff.** Run lead 3 ended at the weekly reset 2026-12-03 09:00 UTC (plus wrap-up); next lead:
 start from the follow-up list; owner calls waiting: Open decisions 3, 5-11.
 
-## Cloud lead 2026-12-07 (cloud container; no data cache, package registries only)
+## Cloud lead 2026-12-07 (cloud container; run until the weekly reset Thu 10 Dec 09:00 UTC)
 
-The owner's desktop is off; this session runs in a cloud container without `<cache_root>` and
-without access to data hosts, so only lanes that need neither can run here. Branch
-`claude/cloud-container-continuation-rq7pv3` (the only branch this session may push).
+A lead in a cloud container while the desktop is off. Until 06:00 UTC it had no cache and no
+data hosts (eng-rows-1 below). Since then: an own cache rebuilt by its lanes (not the desktop's
+pinned snapshots) and 20 allowed data hosts; lanes push their own branches and open PRs like
+desktop lanes. A desktop lead may run beside it: do not reuse the lane names below.
 - DONE eng-rows-1 = Lane queue 5(h): `tests/test_tries_rows.py` fails on a `research/tries.md`
   row that does not have eleven cells (`register.cells`, `register.misshapen`, `COLUMNS`); the
   note for row writers is in the `tries.md` header and `research/README.md`. Assumption: no
