@@ -856,6 +856,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
     post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
     centre on the weekly TFF designs.
+- DONE regime-null-2 (DEEPER methods lane, PR #371; `research/regime-null-2.md`): a null for
+  the t itself (regime-null-1's follow-up): the dose kept fixed, outcome and controls
+  block-permuted within the regimes cut at 2009-01, pass if the true t beats all but 2/41 of 399
+  draws (TN). On regime-null-1's designs plus two no-break twins TN holds size where SQ, F2 and B
+  fail (D46 step 3.5 / 4.8% against SQ 16.6, dip 5.7 against 12.1, D86 step 4.5 against 8.0;
+  max 7.8% over 34 cell-signs, D86f R, borderline); power against SQ +8 to +15 on weekly
+  designs, -4 to -8 on the monthly one. Proposal only (replace the t >= 2 line by TN for slow
+  single-series doses with a fixed cut); nothing re-scored, no count change; the lead decides.
+  - DEEPER (regime-null-2): confirmatory TN run with a fresh seed plus W88's design and the
+    gate's phase / IAAFT legs; decide the D86f R borderline. Card first.
+  - DEEPER (regime-null-2): TN on the panel DK designs (W39 / W55 / W56), resampling within
+    market and regime.
+  - DEEPER (regime-null-2, low): a mechanical regime cut instead of a fixed 2009-01-01.
 
 ## Lane queue (each from `main`)
 
