@@ -613,6 +613,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     trend turn on futures data, spot vs roll), card on new data.
   - WIDER (fall-split-1): the same fall / skew split on the Ken French 10 industries (energy vs
     the other nine; in the cache), weak (one commodity-linked series).
+- DONE wide-51 (WIDER lane, PR #344): twelve mechanisms from unused fields scored before any
+  price (`research/cards/wide-51.md`); two gated, both dead: W82 `serial-test-exit` (the as-known
+  unemployment gap inside trend-negative months, wrong sign, t +0.43) and W83
+  `slow-variance-load` (as-known production growth forecasting market variance beyond past
+  variance, t -1.54, rank 1/41 shifted but 3/41 phase). Counts: 130 / 29 / 81
+  gates (82 with W81), bar 0.10 / 130 = 0.00077. Record `research/wide-51.md`.
+  - Lead's call after review (wide-51): W82 and W83 both new mechanisms, as the card proposed
+    (strict direction, reversible by the owner).
+  - DEEPER (wide-51, method): size check of the shifted and phase families for a variance
+    outcome with persistent controls (shift-wave-1's machinery); W83 sat at rank 1 shifted, 3
+    phase.
+  - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
 
 ## Lane queue (each from `main`)
 
