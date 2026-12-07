@@ -214,7 +214,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 132 mechanisms counted, 29 tested by a strategy, none passed; 90 gates, five
+- **Borrowed ideas: 132 mechanisms counted, 29 tested by a strategy, none passed; 91 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -303,7 +303,11 @@ and run this repo; open pull requests are listed under "Still open".
   shifted median) is adopted in principle by the lead (reversible by the owner), not yet
   implemented. On 12-month overlapping single-series designs of 200-406 rows the 0.8 line for
   "both" holds (#361: "t >= 2 and shifted" passes 1.9-5.2% of null doses below it, "both"
-  1.5-3.9%); no rule change.
+  1.5-3.9%); no rule change. A null for the t itself (#371: the real dose kept, the outcome and
+  its controls block-permuted within the regimes cut at 2009-01) holds size where those
+  families and the status quo fail (D46 step 3.5 / 4.8% against 16.6%; largest 7.8% against a
+  7.5% line, one borderline cell), with 8-15 points more power on the weekly designs and 4-8
+  less on the slow monthly one; not adopted (lead's call), a confirmatory run is queued.
   Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -332,34 +336,34 @@ and run this repo; open pull requests are listed under "Still open".
   mechanism), W82 `serial-test-exit` and W83 `slow-variance-load` (#344, both new), W84
   `leverage-load` (#349, new), W85 `crowding-load` (#349, W22's mechanism) and W86
   `vol-seller-load` and W87 `basis-load` (#353, both W22's mechanism), W88 `dealer-cushion`
-  (#364, W9's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
+  (#364, W9's mechanism), W89 `foreign-tide` (#367, W23's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
   `duration-sink` (#365, new), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
-  unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate); W89, returned
-  unused by wide-54, is on main unused (open wide-56 takes it).
+  unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate) and W92
+  (wide-56 returned it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
   test: p < 0.10 / 132 = 0.00076 (these counts checked against `gate-null.md` on main, after
-  W81-W91 and R64; section "Count after W90 and W91": its verdict table's 79 rows through W79
-  and R64, plus W80-W88, W90 and W91). New candidates must pass two filters first: not announced, not driven by price (#109).
+  W81-W91 and R64; section "Count after W89": its verdict table's 79 rows through W79 and R64,
+  plus W80-W91). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-07 (desktop lead, afternoon, #357-#368)
+## Verdicts of 2026-12-07 (desktop lead, afternoon, #357-#371)
 
-The desktop lead merged eleven PRs after summary-23: three gates in two wide lanes (W88, W90, W91), all failed;
-five methods or diagnostic lanes (descriptive, nothing re-scored; one dry-run line adopted in
-principle), one strategy lane (breadth-ind-1, dead), one engineering survey and two engineering
-lanes. Counting calls by the lead, each reversible by the owner: W88 under W9's mechanism, W90
-under `ts-carry`'s, W91 new. Counts, checked against `gate-null.md` on main (section "Count
-after W90 and W91"; the verdict table there holds 79 gates through W79 and R64, the count
-sections add W80-W88, W90 and W91): **132 mechanisms, 29 tested by a strategy, none passed; 90
-gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
-0.10 / 132 = 0.00076.** No other PR of the afternoon adds a gate or a mechanism. W42, W52, W67
-and W89 are unused on main (open #367 wide-56 takes W89).
+The desktop lead merged thirteen PRs after summary-23: four gates in three wide lanes (W88, W89,
+W90, W91), all failed; six methods or diagnostic lanes (descriptive, nothing re-scored; one
+dry-run line adopted in principle, one proposal not adopted), one strategy lane (breadth-ind-1,
+dead), one engineering survey and two engineering lanes. Counting calls by the lead, each
+reversible by the owner: W88 under W9's mechanism, W89 under W23's, W90 under `ts-carry`'s, W91
+new. Counts, checked against `gate-null.md` on main (section "Count after W89"; the verdict
+table there holds 79 gates through W79 and R64, the count sections add W80-W91): **132
+mechanisms, 29 tested by a strategy, none passed; 91 gates, five kill-only passes (W32, W36,
+W45, W53, W73), each killed by its replication; bar 0.10 / 132 = 0.00076.** No other PR of the
+afternoon adds a gate or a mechanism. W42, W52, W67 and W92 are unused.
 
 - ownvol-gap-1 (#357, diagnostic): **the gap between research own-vol (1.19-1.20 Sharpe, worst
   loss 15.1%) and hedge-books-1's replay of the live `own_vol_70` (1.05, 27.7%) is a replay
@@ -428,6 +432,27 @@ and W89 are unused on main (open #367 wide-56 takes W89).
   2 of 41 IAAFT; the whole slope after 2015, the regime line flags the easy side). W90 under
   `ts-carry`'s mechanism, W91 new (lead's calls). One small keyless download (MSPD, 0.7 MB).
   Record `research/wide-55.md`.
+- wide-56 (#367): **W89 `foreign-tide` fails on the sign** (foreigners' net purchases of US
+  stocks over their gross trading, Treasury TIC, summed over three flow months and used only
+  once published, to the US market's excess return the month after, 1985-12 .. 2023-03,
+  predicted b > 0: t -1.11, ranks 38 of 41 shifted and 36 of 41 IAAFT; every shown cell on the
+  full rows negative). Under W23's mechanism (foreign capital flow pressure on one US asset
+  class; lead's call; the card proposed new). W92 not used. No positioning-report dose (the TFF
+  premia are spent); one keyless download (TIC, 3.2 MB). M5 `insider-tell` is parked for the
+  owner: SEC's access policy asks for a contact e-mail in the User-Agent, which lane rules
+  forbid. Record `research/wide-56.md`.
+- regime-null-2 (#371, methods): **a null for the t itself holds size where every placebo
+  family failed.** With the real dose kept and the outcome and its controls block-permuted
+  within the regimes cut at 2009-01 (rule TN: the true t beyond all but 2/41 of 399 draws), the
+  break's share of t sits in the null's centre: D46 step 3.5 / 4.8% (status quo 16.6 / 1.2),
+  dip 5.7 / 1.5% (12.1), D86 step 4.5 / 2.8% (8.0 / 0.4); largest rate 7.8% on the record's seed
+  (D86f cell R, against the 7.5% line: borderline; about 7.4% pooled over seeds by the lead's
+  review). Power against the status quo +8 to +15 points on the weekly designs, -4 to -8 on the
+  slow monthly one (not "costly" by the card). W86, W58 and W46 stay dead. **Lead's call: not
+  adopted now**; adoption needs a confirmatory run (fresh seed, W88's design, the gate's phase /
+  IAAFT legs, the borderline cell) and a pre-stated rule for the regime cut: queued as
+  `regime-null-3`. The kill-only variant was not sized: not adopted. Record
+  `research/regime-null-2.md`.
 - eng-pins-1 (#366, engineering, pure refactor): every date-pinned cache folder is named once in
   `research/lib/snaps.py`; `tests/test_cache_picks.py` fails on a dated literal elsewhere. No
   `src/` change.
@@ -1502,12 +1527,12 @@ live code versions (#166).
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
 - Open at the time of writing (2026-12-07, after #368): this summary (summary-24); open PRs
-  #367 wide-56 (W89 `foreign-tide`), #369 rulec-speed-1, #370 wide-57 (W93 `fear-quake`),
-  #371 regime-null-2, #372 tally-2, #373 shift-wave-4, not folded here. Queued follow-ups: the
+  #369 rulec-speed-1, #370 wide-57 (W93 `fear-quake`), #372 tally-2, #373 shift-wave-4, not
+  folded here. Queued follow-ups: `regime-null-3` (confirmatory run of #371's t-null), the
   pre-window dry-run line (regime-null-1, adopted in principle), a comment or test in
   `own_vol.py` on `plan()`'s replay behaviour, the distribution check's same-month fix, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
-  (wide-53). #337-#366 and #368 are merged. The desktop lead runs the lanes
+  (wide-53). #337-#368 and #371 are merged. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
@@ -1561,11 +1586,16 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   own card and tests); (c) count the book's forward Sharpe only from the first month with an
   active sigma. So far that is under two weeks of record (since 2026-11-25), about five weeks
   by the time the own sigma exists.
+- **A project contact address for data hosts that ask for one** (#367, parked by the lead):
+  wide-56's M5 `insider-tell` (score 4) needs SEC's insider-transaction data sets, and SEC's
+  access policy asks for a contact e-mail in the User-Agent, which lane rules forbid; only with
+  a project bot address the owner approves (BLS has the same caveat, Lane queue 4).
 - **variance-null-1 proposal (d)** (#351, not adopted): for variance gates with a persistent
   dose, a stricter t bar for shown cells, at about abs 2.4-2.5 instead of 2. The full rule
   already keeps its size through the ranks, so it matters for t read alone.
 - **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83, W84 and W91 counted
-  as new mechanisms; W85, W86 and W87 under W22's, W88 under W9's, W90 under `ts-carry`'s (and
+  as new mechanisms; W85, W86 and W87 under W22's, W88 under W9's, W89 under W23's, W90 under
+  `ts-carry`'s (and
   W81 under W36's, R64 under W64's). Counting W80 and W82 under W38's cycle mechanism, for
   example, would give 130 mechanisms and a bar of 0.10 / 130 = 0.00077.
 
@@ -1598,7 +1628,8 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   `shift-wave-2.md`, `fall-split-1.md`, `fastcap-nonstock-1.md`, `panel-power-1.md`,
   `reversal-3rd-1.md`, `variance-null-1.md`, `combo-3.md`, `wide-53.md` to `wide-55.md`,
   `p2-size-1.md`, `ownvol-gap-1.md`, `fastcap-twin-1.md`, `breadth-ind-1.md`,
-  `regime-null-1.md`, `shift-wave-3.md`, `tally-1.md`, `docs/yahoo-alternatives.md`; every gate in
+  `regime-null-1.md`, `shift-wave-3.md`, `tally-1.md`, `wide-56.md`, `regime-null-2.md`,
+  `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283, #346, #366, #368.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
