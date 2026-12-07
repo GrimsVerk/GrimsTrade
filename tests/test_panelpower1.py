@@ -2,20 +2,20 @@
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import gatenull5 as g5  # noqa: E402
-import panelpower1 as pp  # noqa: E402
+g5: Any = importlib.import_module("gatenull5")
+pp: Any = importlib.import_module("panelpower1")
 
 
-def toy_panel(
-    seed: int = 0, nq: int = 60, nm: int = 5, lags: int = 3
-) -> tuple[g5.Panel, np.ndarray]:
+def toy_panel(seed: int = 0, nq: int = 60, nm: int = 5, lags: int = 3) -> tuple[Any, np.ndarray]:
     rng = np.random.default_rng(seed)
     mask = np.ones((nq, nm), dtype=bool)
     mask[:10, 0] = False
