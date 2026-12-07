@@ -976,8 +976,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   re-scored.
   - DEEPER (shift-wave-3, low priority): the same size check on a 3-month overlapping outcome
     with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
+    CLOSED 2026-12-07: holds (shift-wave-4, #373).
   - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
     design.
+    CLOSED 2026-12-07: holds on D200 (shift-wave-4, #373).
 - [folded: summary-24] DONE wide-56 (WIDER lane, PR #367; `research/wide-56.md`): fourteen mechanisms from fourteen
   unused fields, no positioning-report dose, all on a held asset's return; W89 `foreign-tide`
   (Treasury TIC: foreigners' net purchases of US stocks over gross, known three months late ->
@@ -1008,6 +1010,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     market and regime.
   - DEEPER (regime-null-2, low): a mechanical regime cut instead of a fixed 2009-01-01.
 
+- DONE shift-wave-4 (DEEPER methods lane, PR #373; `research/shift-wave-4.md`; shift-wave-3's
+  follow-up): the 0.8 line on W72's (333 rows) and W75's (249 rows) real 3-month overlapping
+  designs (AR(1) null doses phi 0-0.8 + 0.9, own-norm and level; 20 cell-arms x 4,000).
+  "t >= 2 and shifted" passes 1.9-4.7% below the line on the favoured sign (0 of 16 over 5% at
+  2 SE), "both" 1.7-3.4%; W75's AR 0.7 cells 4.0-4.1%: W75 was gated on a sized rule (and its
+  wrong-sign fail could not be turned by size anyway). Optional: skewed / spiky doses on D200
+  hold too (3.3-4.8% against 4.88%). "Both" below the line would cost 2-5 points of power. No
+  rule change; nothing re-scored.
+  - DEEPER (shift-wave-4, low priority): skewed / spiky doses on a 3-month design (W75's rows);
+    D200's LN80 / J70 cells sit at 4.5-4.8% against 4.88%.
+  - DEEPER (shift-wave-4, low priority): the phase family as the nested rank on W72's design.
+
 - DONE summary-24 (summary lane; branch `summary-24`, PR #374): folded #357 ownvol-gap-1, #358
   fastcap-twin-1, #359 breadth-ind-1, #360 regime-null-1, #361 shift-wave-3, #362 tally-1, #363
   yahoo-alt-1, #364 wide-54, #365 wide-55, #366 eng-pins-1, #367 wide-56, #368 eng-divcheck-1
@@ -1018,7 +1032,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   79 rows through W79 and R64, plus W80-W91 in the count sections): **132 mechanisms, 29 tested
   by a strategy, none passed; 91 gates, five kill-only passes, bar 0.10 / 132 = 0.00076**.
   Regenerated `BAR.md` (5,585 tries, N 1,189, N_eff 539, z 4.72 unchanged). Open and not folded: #369
-  rulec-speed-1, #370 wide-57, #372 tally-2, #373 shift-wave-4.
+  rulec-speed-1, #370 wide-57, #372 tally-2. #373 shift-wave-4 merged after the fold; to be
+  folded by summary-25.
 
 ## Lane queue (each from `main`)
 

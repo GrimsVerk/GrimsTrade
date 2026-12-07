@@ -1527,8 +1527,8 @@ live code versions (#166).
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
 - Open at the time of writing (2026-12-07, after #368): this summary (summary-24); open PRs
-  #369 rulec-speed-1, #370 wide-57 (W93 `fear-quake`), #372 tally-2, #373 shift-wave-4, not
-  folded here. Queued follow-ups: `regime-null-3` (confirmatory run of #371's t-null), the
+  #369 rulec-speed-1, #370 wide-57 (W93 `fear-quake`), #372 tally-2, not folded here; #373
+  shift-wave-4 merged after this fold, to be folded by summary-25. Queued follow-ups: `regime-null-3` (confirmatory run of #371's t-null), the
   pre-window dry-run line (regime-null-1, adopted in principle), a comment or test in
   `own_vol.py` on `plan()`'s replay behaviour, the distribution check's same-month fix, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
