@@ -922,8 +922,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CODE (low priority): match a distribution that slips across a month end to the month it
     belongs to; today it counts for the calendar month of its ex-date only.
   - DONE by eng-divcheck-2 (PR #377, entry below). CODE (eng-divcheck-1, review): a second
-    distribution in the same month (TLT's mid-December extra) counts as that month's distribution, so once it is stored a still-absent
-    session-1 row shows as "present, late" (exit 0); fix: match only distributions near the
+    distribution in the same month (TLT's mid-December extra) counts as that month's
+    distribution, so once it is stored a still-absent session-1 row shows as "present, late" (exit 0); fix: match only distributions near the
     learned window (lead 2026-12-07). Needed before the check is relied on.
 
 - [folded: summary-24] DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
@@ -1125,6 +1125,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
+  - divcheck-2 merged; wiring into the runner remains an OWNER decision (with the TLT
+    2026-12-01 missing distribution).
+  - CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
+    timing or cadence) still exits 0, with only a "Not checked" line. Seen in a review with
+    synthetic data: a monthly fund that moves its pay date for more than a quarter of the
+    months, or one with extras in a third of its months (the cadence step: median gap 18
+    days), stops being checked, so a later real gap goes unflagged. Before wiring, give an
+    unchecked ticker that pays distributions its own exit code or problem line. Also, an extra
+    within 5 sessions of the window in a month whose regular row is absent is learned as
+    regular: it widens the window and the month shows "present, late/early" (exit 0), as before
+    #377.
 
 ## Lane queue (each from `main`)
 
