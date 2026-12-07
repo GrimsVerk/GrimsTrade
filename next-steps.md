@@ -651,6 +651,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     phase.
   - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
 
+- DONE wide-52 (WIDER lane, PR #349): thirteen mechanisms on outcomes beyond US stocks from
+  unused fields scored before any price (`research/cards/wide-52.md`); two gated on the quantity
+  of risk of assets the book holds, both dead: W84 `leverage-load` (BTC perpetual funding to the
+  next four weeks' BTC variance beyond past variance: t +2.46, IAAFT rank 2/41, but shifted rank
+  4/41, the 12-14-week calendars beat it) and W85 `crowding-load` (speculators' absolute net in
+  gold futures to GLD variance: wrong sign, t -2.13, ranks 41/41). Counts: 132 / 29 / 83 gates
+  (84 with W81), bar 0.10 / 132 = 0.00076. Record `research/wide-52.md`.
+  - Lead call (wide-52): W84 new mechanism or wide-1's E4; W85 new or W22's (card: both new).
+  - Lead call (wide-52): whether W84's near miss earns a carded kill-only test on unseen years
+    (BitMEX XBTUSD funding 2016-2020, rows 2018-2020); by the protocol it is dead as it stands.
+  - DEEPER (wide-52, method): size of a short earlier-dose family (k 9..48 weeks) on a slow
+    weekly dose with a persistent variance outcome; joins wide-51's variance-outcome item.
+  - WIDER (wide-52): M3 `basis-load` (TFF leveraged funds' Treasury net short to TLT variance,
+    score 4, cached, unseen); M7 `position-concentration` (top-4 traders' share, cached, unseen).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
