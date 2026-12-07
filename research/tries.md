@@ -42,6 +42,12 @@ Never edit or delete a row.
   of T-bills x sqrt(12); period `train` = 1927-01..1989-12, `oos` = 1990-01..2025-10 (both fixed
   on the card in `invest-1.md`, neither is the protocol's held-out year); Return is total, not
   per year; Turnover/yr = sum of |weight changes| in stocks and bonds per year.
+- Cells (added 2026-12-07, eng-rows-1): a row has eleven cells, and the register and the daily
+  count split a row at every vertical bar. Never write a vertical bar inside a cell: `abs(t)` or
+  words, not bars around `t` (a backslash before the bar does not help). A bar splits the cell and
+  every later cell is read one column off. `tests/test_tries_rows.py` fails on a row with another
+  cell count. Sixteen note rows of 2026-12-02 (cycle-sync, panel-tdrop-1, panel-dk-size-1) were
+  logged with bars before that test; they stay as logged and are listed in it.
 
 | UTC time | Idea | Variant | Kind | Period | From | To | Sharpe | Return | Max DD | Turnover/yr |
 |---|---|---|---|---|---|---|---:|---:|---:|---:|

@@ -342,6 +342,8 @@ stop 2026-11-12 08:40 UTC. Started 2026-11-11 23:05 UTC, cut off by the usage li
 - `cards/<idea>.md`: hypothesis card: claim, why, test, pass bar. Written before results.
 - `protocol.md`: the test rules, fixed before any test.
 - `tries.md`: every backtest variant ever run, train or held-out. Appended by the harness.
+  A row has eleven cells: no vertical bar inside a cell (`abs(t)`, not bars around `t`;
+  `tests/test_tries_rows.py`).
 - `results/`: what each test showed, one file per idea, ending in a dated verdict.
 - `lib/`: research scripts. `data/`: price caches (git-ignored).
 
