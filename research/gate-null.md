@@ -1536,7 +1536,7 @@ W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested 
 and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 135 = 0.00074.** Record `wide-59.md`.
 
-## Count after W101 and W102 (wide-61, 2026-12-07; on `main` after W95 and W96 (wide-58, #381); desktop run; card: W101 under W48's mechanism, W102 new, the lead decides)
+## Count after W101 and W102 (wide-61, 2026-12-07; on `main` after W97 and W98 (wide-59, #387); desktop run; W101 under W48's mechanism, W102 new, lead's call)
 
 W101 `invest-rate` (production-based q-theory, Cochrane 1991: French Mkt-RF of month m+2 on
 ln(real business fixed investment / real output) minus its prior 40 quarters, as known from
@@ -1549,8 +1549,9 @@ before), FRED today's vintage; controls c12, c1, rv; NW 2; 832 monthly rows 1956
 predicted b > 0) **fails**: t -0.05; rank 4 of 41 shifted (most positive = 1; a narrow,
 all-negative null: median -0.47, SD 0.22) and 18 of 41 IAAFT (gating, acf1 0.995, end gap 2.29;
 phase 24 shown); regime lines no flag; 2011-2025 -1.60. No replication fixed for either.
-Downloads 0.5 MB (FRED; Philadelphia Fed); no Yahoo request. As proposed (the lead decides):
-**135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W101 and W102),
+Downloads 0.5 MB (FRED; Philadelphia Fed); no Yahoo request. Lead's call after review
+(reversible by the owner): W101 under W48's mechanism (q-theory: investment reveals the cost of
+capital), W102 new (public capital as a shared input, Belo and Yu 2013).
+**136 mechanisms, 29 tested by a strategy, none passed; 98 gates (main's 96 plus W101 and W102),
 five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar
-p < 0.10 / 135 = 0.00074** (136 mechanisms, 98 gates with #387 as its card proposes). Record
-`wide-61.md`.
+p < 0.10 / 136 = 0.00074.** Record `wide-61.md`.

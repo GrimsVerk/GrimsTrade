@@ -126,6 +126,9 @@ year's stock is out (from October of year(q*)), FRED today's vintage; controls c
   agrees (-0.50).
 - Cochrane's level (cell 2) and Belo and Yu's own I/K use today's capital stocks, which are
   revised and appear about nine months after the year `[memory]`.
+- W102's dose came from FRED; the run's FRED-use review (lane fred-exit-1, owner rule
+  2026-12-07: only uses the terms allow) may re-source it from primary BEA tables; the verdict is
+  not expected to change.
 
 ## Counting
 
@@ -134,11 +137,14 @@ year's stock is out (from October of year(q*)), FRED today's vintage; controls c
   is the most cyclical part of output and many physical-activity doses honestly belong under
   W36's output-gap premium); **W102 new** (public capital as a shared input raising private
   firms' risk exposure; reviewer option W48's).
-- As proposed, on `main` at launch: **135 mechanisms, 29 tested by a strategy, none passed; 96
-  gates (main's 94 plus W101 and W102), five kill-only passes (W32, W36, W45, W53, W73), each
-  killed by its replication; bar 0.10 / 135 = 0.00074.** With #387 (wide-59) merged as its card
-  proposes: 136 mechanisms, 98 gates, bar 0.10 / 136 = 0.00074. If W102 goes under W48's: no new
-  mechanism. The lead decides.
+- **Lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W101 counted
+  under W48's mechanism** (q-theory: firms' investment reveals their cost of capital): +1 gate, no
+  mechanism. **W102 counted as a new mechanism** (public capital as a shared input, Belo and Yu
+  2013): +1 mechanism, +1 gate.
+- On `main` after W97 and W98 (wide-59, #387; unchanged by #378 and #389): 135 mechanisms, 96
+  gates. After this lane: **136 mechanisms, 29 tested by a strategy, none passed; 98 gates
+  (main's 96 plus W101 and W102), five kill-only passes (W32, W36, W45, W53, W73), each killed by
+  its replication; bar 0.10 / 136 = 0.00074.**
 - Honest note on the pool: of nine physical-side candidates, seven were short, look-ahead-bound
   or already one of W36's / W48's meters. The physical side is close to spent as a source of
   single-series US market-timing gates.
