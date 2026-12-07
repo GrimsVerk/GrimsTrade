@@ -1073,6 +1073,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   0.8-0.9%, 1.1-1.3% with nothing assumed about W38/W39/W57; supersedes tally-1's headline),
   #373 shift-wave-4.
 
+- DONE rulec-speed-1 (#369, DEEPER methods, synthetic; fastcap-twin-1 follow-up, do not redo):
+  rule C (in-sample constant k) against rule X on synthetic iid / GARCH / GARCH-with-slow-level
+  series, null and SR 0.3 drift, 10-50 scored years, EWMA 10/21/63 and sigma52 books, 200 draws a
+  cell, plus the four short commodity ETFs' own volatility with random signs. Rule C flatters the
+  fast book's own Sharpe by +0.03..+0.06 at 10-13 years (+0.01 at 50) even with no edge; pair G
+  (fast minus sigma52) +0.012..+0.042 at 10-19 years, material (0.013) in 23 of 24 short cells;
+  it is the constant k, not the share matching (post hoc). It explains about +0.013 of #347's
+  +0.047 gap; the four ETFs' real gaps sit at the 94th-100th percentile. No old verdict can
+  change through it (fastcap-stocks-1's K3 margin 0.003 is under the bias, but that book is dead
+  on K4).
+  - Lead's calls (rulec-speed-1): the post hoc note row rewritten (`|` -> `/`) before its first
+    commit is acceptable (append-only applies to committed rows; disclosed). Convention note
+    ADOPTED as reading guidance (descriptive, not a rule change): for fast-vs-slow pairs on fewer
+    than 20 years, a rule-C check is expected to favour the fast book by about 0.015-0.03 per
+    market; a rule-C pass within that distance of the line is no evidence. Counts unchanged by
+    this lane (main after #370: 133 mechanisms, 92 gates, bar 0.00075).
+  - DEEPER (rulec-speed-1, low priority): why rule X's monthly k costs the fast book Sharpe under
+    the null on short histories (longer warm-up, rolling window, yearly re-solve; same cells).
+  - DEEPER (rulec-speed-1): a DGP where returns co-move with volatility (time-varying edge or
+    leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
+    currencies: mean G +0.040)?
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
