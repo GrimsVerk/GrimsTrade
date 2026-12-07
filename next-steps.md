@@ -523,6 +523,8 @@ Items 7-9 stay not adopted and open; era-break-1 (#320) adds to item 7, nw-fixed
 both reversible by the owner: item 10 (no agent downloads from hosts whose robots.txt disallows
 Claude agents; the Norges Bank files cached by zc-curve-1 are not used in new gates until the
 owner decides) and item 11 (W77 counted under W38's mechanism).
+(2026-12-07: items 5, 6, 10 and 11 decided by the agents, the calls stand; see the items in
+"Open decisions for the lead/owner" above.)
 
 Merged after summary-18 (#318); summary-19 folds them into `research/SUMMARY.md`, "Verdicts of
 2026-12-03 (morning, #319-#329)", and regenerates BAR: 5,424 tries (28 new, one summary-19's note row), N 1,178,
@@ -1509,7 +1511,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   replaced by a pointer; `local.toml.example` notes `contact.toml`.
   - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
-    Yale lanes once the manual-download manifest lists the files.
+    Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 
 ## Lane queue (each from `main`)
 
@@ -1584,8 +1586,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    lead/owner decision to accept a fixed release lag (count of year t usable from ~1 April t+1)
    or a dated source (PatentsView bulk, > 1 GB). See `research/patent-1.md`.
    (b) MeasuringWorth's DJIA could replace stale-checks-1's OCR series (#220) only with
-   permission for scripted use (owner; since 2026-12-07 the licence is checked and the file
-   being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
+   permission for scripted use (owner; since 2026-12-07 the terms are read and the file
+   fetched, if they allow it, by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
    parked until the files are there ("Fetch list for the CoS browser agent")).
    (c) ParlGov's licence was not read (Dataverse bot challenge): check it in a browser before
    redistributing anything derived from it (#221) (licence being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
