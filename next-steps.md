@@ -837,10 +837,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   disallowed; Cboe blocks scripts; iShares terms forbid robots; SSGA xlsx covers SPY only).
   - OWNER: for bars/distributions/hourly, keep Yahoo knowingly or take a free-account API (Alpaca
     free plan first), after reading its licence on republishing bars on `paper-trail`.
-  - CODE (yahoo-alt-1): remove the Stooq fallback (robots disallow all; never served a row);
+  - CODE (yahoo-alt-1): remove the Stooq fallback (robots disallow all; never served a row, but
+    the runner requests it on every run with no new Yahoo session, about half of them);
     Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
   - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
-    the 2026-12-07 run; no dividend row was added since 2026-11-25. Yahoo lag or a failing fetch?
+    the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
+    line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
   - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
     answers from Actions.
 

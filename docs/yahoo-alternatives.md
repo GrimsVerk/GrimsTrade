@@ -45,7 +45,7 @@ disallowed for `User-agent: *`.
 | Source | Covers | robots.txt | Terms (automated use; storing; publishing) | Key | Test result | History | Adjustment / units | Timeliness seen | Failure modes | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Yahoo chart API (today) | 1, 2, 3 (^IRX), 4 | disallow all | database/archive and redistribution forbidden (DECISIONS 2026-11-13) | no | not requested (lead rule) | decades | raw split-adjusted OHLC; dividends per unit, 3 decimals | bars by the next 03:4x UTC run | unofficial; 429 without browser-like UA | in use; robots conflict |
-| Stooq CSV (`sources.py` fallback) | 1 | **disallow all** (only Bingbot, Googlebot allowed) | not read (robots already excludes it) | no | not requested; 2026-11-12 probe got a JavaScript bot check | decades | believed split+dividend adjusted (unverified) | - | bot check; robots | **exclude; remove the fallback** (it never served a stored row: 0 `stooq` lines in `data/sources.jsonl`) |
+| Stooq CSV (`sources.py` fallback) | 1 | **disallow all** (only Bingbot, Googlebot allowed) | not read (robots already excludes it) | no | not requested here; 2026-11-12 probe got a JavaScript bot check; **the runner itself asks it** whenever Yahoo has no new session (4 requests on 4 of the 8 runs 2026-11-30 to 2026-12-07, each answered with the bot-check page from Actions) | decades | believed split+dividend adjusted (unverified) | - | bot check; robots | **exclude; remove the fallback** (it never served a stored row: 0 `stooq` lines in `data/sources.jsonl`) |
 | US Treasury Daily Bill Rates CSV (`home.treasury.gov`) | 3 | allow all | US government work; site policy page sets no reuse limit | no | 200, 19 KB, 230 rows for 2026 | one CSV per year (start year not checked) | "13 WEEKS BANK DISCOUNT", same convention as ^IRX, 2 decimals | latest row 2026-12-03 at 14:33 UTC Mon 2026-12-07: **Fri 2026-12-04 not yet published** | late days; no row on bond-market holidays when ^IRX prints | **use as primary** (already coded as the fallback) |
 | Fed H.15 (`federalreserve.gov`, release page and Data Download Program CSV) | 3 | no robots.txt (404) | Federal Reserve Board data, public domain | no | release page 200: 3-month secondary market 4.22 on 2026-12-03 (Treasury 4.22, Yahoo 4.213) | DDP: daily since 1954 | secondary-market discount basis (the series FRED calls DTB3), 2 decimals | one business day behind by design (H.15 posts the prior day at 16:15 ET) | DDP series id must be picked once in its form | **fallback for 3** |
 | FRED / ALFRED (`fredgraph.csv?id=DTB3`) | 3 | allow (crawl-delay 1 s; 2 s on ALFRED) | **forbids** scraping ("Don't do any data mining, scraping or extraction") and to "store, cache, or archive" FRED content; the API needs a key | no for CSV | robots answered only to urllib's default UA (generic UA timed out) | 1954 on | as H.15 | as H.15, plus FRED's own lag | CDN resets some User-Agents | exclude for the runner (use H.15 at the source instead) |
@@ -66,8 +66,11 @@ Checks against the record (cached files on `paper-trail`, read as they are; no n
   ex-dates, largest amount gap 0.00048 (Yahoo rounds to 3 decimals). iShares vs the record's TLT
   rows (23 ex-dates 2024-12-18 to 2026-11-02): same ex-dates, largest gap 0.00047. The issuer page
   also had TLT's 2026-12-01 ex-date (0.325283), which the record does not have yet (all stored
-  dividends were written in one commit on 2026-11-25; none since). Why is not established here
-  (Yahoo slow to list it, or the run's dividend fetch failing): a follow-up.
+  dividends were written in one commit on 2026-11-25; none since). Not a failed fetch (review
+  check): no run logged a dividend problem (`ledger/problems.jsonl` has never existed on
+  `paper-trail`; no `dividends FAILED` line in the Actions logs 2026-11-30 to 2026-12-07), and
+  TLT's bars run to 2026-12-04, so `append_dividends` did not hold it back. Yahoo's answer did not
+  list it. Whether Yahoo lists it late (the next run then catches up) or never: a follow-up.
 - **Bill rate.** Record (Yahoo ^IRX) vs Treasury, 2026, 231 common days: Yahoo minus Treasury
   mean -0.013, median -0.010, largest 0.063 percentage points; 92.6% within 0.03 (DECISIONS
   2026-11-24 found the same on its own span). Days only Yahoo has in 2026: 2026-10-12 and
@@ -94,7 +97,8 @@ Checks against the record (cached files on `paper-trail`, read as they are; no n
    from the same free-account API). `INTRADAY_COLLECT=off` turns off all series, crypto included:
    a per-series switch would be a small code change.
 5. **Remove the Stooq fallback now** in a runner change: robots.txt disallows it for scripts, it
-   shows a bot check, and it never served a stored row.
+   shows a bot check, and it never served a stored row, yet `fetch_from` asks it on every run that
+   finds no new session at Yahoo (weekends, holidays, a second run the same day).
 
 Caveat: all tests ran from a local machine; the runner fetches from GitHub Actions (US IPs), where
 a host can answer differently (both ways).
