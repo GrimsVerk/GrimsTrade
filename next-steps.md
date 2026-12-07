@@ -1137,12 +1137,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   2025-12 is flagged (the 2025-12-19 extra listed as not counted); the old code stopped checking
   TLT. Tests: extra-only month flagged, regular plus extra normal, weekend-shifted 15th not
   flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands).
-  - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
+  - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
   - divcheck-2 merged; wiring into the runner remains an OWNER decision (with the TLT
     2026-12-01 missing distribution).
-  - CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
+  - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
     timing or cadence) still exits 0, with only a "Not checked" line. Seen in a review with
     synthetic data: a monthly fund that moves its pay date for more than a quarter of the
     months, or one with extras in a third of its months (the cadence step: median gap 18
@@ -1187,6 +1187,33 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (tally-3): an effect-size yardstick for sparse event doses (per-event effect in outcome
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
+
+- DONE eng-divcheck-3 (engineering, offline; no try logged; runner untouched; PR #384):
+  #377's review items in `scripts/check-distributions.py`. (1) New exit 3 "needs a look" (nothing
+  missing, but a ticker that stores distributions is not checked, or a month was counted on a row
+  more than one session off the learned window), with a "Needs a look:" result line; exit codes
+  0/1/2/3 are in the docstring and `--help`. (2) The window is learned only from fully stored
+  months with exactly one distribution, as the narrowest run of sessions holding 4/5 of them, so
+  up to one month in five (a late regular row, or an extra-only month near the window) cannot
+  widen it for every other month; four or fewer months: nothing left out. An extra within 7 days
+  of the window still cannot be told from a late regular row: that month counts as present, noted
+  late/early, and exits 3. (3) The cadence uses one ex-date per paying month, so extras in a third
+  of the months no longer break it. (4) A moved pay date: if from some month on at least 3 months
+  fit their own window and at least 3/4 of the (at least 3) earlier months lie more than a session
+  outside it, the window is learned from that month on, the summary says "pay date moved", and
+  earlier months are not checked; until 3 months on the new calendar are fully stored they show
+  as MISSING (exit 1). Old vs new on synthetic records: scattered pay dates and gaps in a third of
+  the months, exit 0 -> 3; extras in a third of the months, not checked -> learned (gaps flagged);
+  an extra-only month on session 4 widened the window to 1-4 and hid a later gap (exit 0) -> window
+  1, gap MISSING; moved last 4 months, 4 false MISSING -> learned; moved last 10/12, not checked
+  (exit 0) -> learned. On `origin/paper-trail` (bars to 2026-12-04): TLT 2026-12 MISSING (exit 1)
+  as before; SPY window 14-15 (was 13-15; its one session-13 month left out, deadline unchanged),
+  QQQ 15-16 (was 14-16); GLD pays none. Counts unchanged. Still not wired into the runner (OWNER).
+  - OWNER (when wiring): exit 3 also fires for a newly added ETF with fewer than 4 stored
+    distributions (too little history) until it has some; treat 3 as a note, not a failure, or
+    skip young tickers.
+  - CODE (eng-divcheck-3, low priority): months before a learned move are not checked at all;
+    they could be checked against the old window if a gap there ever matters.
 
 ## Lane queue (each from `main`)
 
