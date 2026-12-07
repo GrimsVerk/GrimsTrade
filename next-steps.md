@@ -1117,6 +1117,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   US Mkt-RF next month): t -0.00, ranks 20/41 shifted and 24/41 IAAFT. Downloads 5.6 MB (IMF
   SDMX, keyless; FRED). Counting proposal: W95 under W23's, W96 new (lead decides); as proposed
   134 mechanisms, 94 gates, bar 0.00075. wide-56's M4 `vault-flow` follow-up is done.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W95 counted
+    under W23's mechanism (official reserve managers' flow pressure on a reserve asset, as W89);
+    W96 counted new (labour-share / operating-leverage premium). On main after #370: 134
+    mechanisms, 29 tested by a strategy, 94 gates, five kill-only passes, bar 0.10 / 134 =
+    0.00075.
   - WIDER (wide-58, low priority): W96 as known, from ALFRED vintages of A576RC1 and PCE (the
     vintage caveat only; not a redo of the gate's choices).
 

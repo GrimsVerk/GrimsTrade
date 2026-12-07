@@ -84,16 +84,32 @@ NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
 - Neither was replicated (none fixed: no independent sample). Both are kill-only gates; with
   both failing, nothing changes in the book.
 
-## Counting (proposal; the lead decides)
+## Limits
 
-- **W95: proposed under W23's mechanism** (`custody-selling`: official reserve managers' slow,
-  price-insensitive demand for a reserve asset as flow pressure; W89 was counted there).
-  Reviewer option: new (a physical commodity bought in the market, not a custody holding).
-- **W96: proposed new** (labour-share / operating-leverage premium; no gate read the wage share).
-  Reviewer option: W38's (`consumption-cycle`).
-- As proposed: **134 mechanisms, 29 tested by a strategy, none passed; 94 gates, five kill-only
-  passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 134 = 0.00075.**
-  If both go under old mechanisms: 133 mechanisms, 94 gates, bar 0.00075.
+- **Revised data, not as known.** Both doses use today's vintages. The IMF IL series is revised
+  as late reporters fill in and as reveals are booked (IL vintages exist only from 2026-01), so
+  the World total for month m-3 may hold amounts not yet published at the decision; FRED's
+  A576RC1 and PCE are revised NIPA (annual and comprehensive revisions). A revision is unlikely
+  to turn W96's t -0.00 or W95's wrong-sign t -1.05 into a pass, but neither gate is as-known.
+  An ALFRED rerun of W96 is a follow-up below; no IMF vintage history exists to rerun W95.
+- **W95's three-month delay** covers IFS's usual release lag of about two months for the large
+  reporters `[memory]`; whether it covers every country in the World aggregate at every date
+  since 1975 was not checked (late reporters and the IMF's own estimates for non-reporters are
+  not dated in the file). Shown cell 7 (one month less delay) has the same sign.
+- No replication sample for either (see the card).
+
+## Counting
+
+- Card's proposal: W95 under W23's mechanism (reviewer option new); W96 new (reviewer option
+  W38's).
+- **Lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W95 counted
+  under W23's mechanism** (`custody-selling`: official reserve managers' flow pressure on a
+  reserve asset; W89 went there too): +1 gate, no mechanism. **W96 counted as a new mechanism**
+  (the labour-share / operating-leverage premium): +1 mechanism, +1 gate.
+- On `main` after W93 (wide-57, #370): 133 mechanisms, 92 gates. After this lane: **134
+  mechanisms, 29 tested by a strategy, none passed; 94 gates (main's 92 plus W95 and W96), five
+  kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 134 =
+  0.00075.**
 
 ## Follow-ups (not done here)
 

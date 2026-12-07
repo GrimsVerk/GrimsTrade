@@ -1495,7 +1495,7 @@ W94 returned unused to the lead. **133 mechanisms, 29 tested by a strategy, none
 gates (main's 91 after W90, W91 and W89, plus W93), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Record `wide-57.md`.
 
-## Count after W95 and W96 (wide-58, 2026-12-07; on `main` after W93 (wide-57, #370); desktop run; counting proposed, the lead decides)
+## Count after W95 and W96 (wide-58, 2026-12-07; on `main` after W93 (wide-57, #370); desktop run; W95 under W23's mechanism, W96 new, lead's call)
 
 W95 `vault-flow` (silo engineering's Janssen curve / official-sector flow pressure on gold: gold's
 next-month return ln(G(m+2) / G(m+1)), datahub monthly average, on ln(H(m-3) / H(m-15)), H world
@@ -1509,7 +1509,8 @@ minus its trailing 120-month mean, FRED A576RC1 and PCE; controls c12, c1, rv; N
 rows 1977-08 .. 2025-08; predicted b > 0) **fails**: t -0.00; rank 20 of 41 shifted (median
 -0.20, SD 0.75) and 24 of 41 IAAFT (gating, acf1 0.960, end gap 2.02; phase 17 shown); regime
 line (cut 2001-08-01) no flag, 2009 cut FLAG easy side. No replication fixed for either.
-Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Proposal: W95 under W23's
-mechanism, W96 new. **As proposed: 134 mechanisms, 29 tested by a strategy, none passed; 94 gates
-(main's 92 plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Lead's call after review
+(reversible by the owner): W95 under W23's mechanism (official reserve managers' flow pressure
+on a reserve asset, as W89), W96 new (labour-share / operating-leverage premium).
+**134 mechanisms, 29 tested by a strategy, none passed; 94 gates plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
