@@ -603,8 +603,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   count keys a misshapen tries row (more cells than its table's; register rows by their `line`)
   on its whole stripped line (`ledger._table_rows` / `_register_rows`, test in
   `tests/test_stats.py`, entry in `docs/DECISIONS.md`). Count over every branch with
-  `paper-trail`'s floor: +30 (5,448 -> 5,478 at the time; +27 visible keys, +3 old cut keys in the
-  append-only floor). Daily dry run: only the "strategies tried" count in the three reports and
+  `paper-trail`'s floor: +30, the stable figure (5,448 -> 5,478 at the time; absolute counts
+  depend on the refs present): +27 visible keys, all panel-tdrop-1 (28 whole lines replace one cut
+  key; 13 are 22:30 re-logs of 22:08 rows, counted twice because the key includes the time cell,
+  as in the register), and +3 old cut keys that stay in the append-only floor (lead's call, strict
+  direction). Daily dry run: only the "strategies tried" count in the three reports and
   30 more floor lines (all Sharpe null) differ. Register N and bar unchanged.
   Follow-up (optional): splitting the CI suite if runs approach 30 min.
 

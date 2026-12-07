@@ -6,15 +6,20 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   daily count keys a misshapen tries row on its whole line.** A `research/tries.md` row with more
   cells than its table's header (eleven), and a register row whose `line` has more than eleven,
   gets its whole stripped line as its variant in `ledger._visible_research`, so two distinct
-  misshapen rows are never merged; well-formed rows keep their (idea, variant) exactly. "More",
-  not "other than": a bar can only add cells, every misshapen row on record (13 or 15 cells) is
-  covered, and narrower test tables keep their keys.
+  misshapen rows are never merged; well-formed rows, and rows with fewer cells, keep their
+  (idea, variant) exactly. "More cells than the header", not the literal "not eleven" (lead's
+  call): a bar can only add cells, every misshapen row on record (13 or 15 cells) is covered, so
+  on real data both rules give the same keys, and narrower test tables keep theirs.
   Why: a literal `|` inside a cell cut the Variant cell at the bar, and fourteen panel-tdrop-1
-  rows equal up to it counted as ONE try (eng-rows-1). Strict direction: on 2026-12-07 the count
-  over every branch rose by 30 (27 more visible keys, plus the three old cut keys that stay in the
-  append-only `ledger/research_tries.jsonl` on `paper-trail` and keep counting, a small
-  over-count accepted rather than editing the record). The register's own ids, N and the bar are
-  unchanged (`grimstrade.register` keys tries by line hash already). Rows stay as logged.
+  rows equal up to it counted as ONE try (eng-rows-1). Strict direction. On 2026-12-07 the count
+  over every branch with the record's floor rose by 30, the stable figure (absolute counts depend
+  on the refs present): +27 visible keys, all panel-tdrop-1 (28 distinct whole lines replace one
+  cut key; cycle-sync and panel-dk-size-1 swap one key for one), plus the three old cut keys,
+  which stay in the append-only `ledger/research_tries.jsonl` on `paper-trail` and keep counting
+  (lead's call: a small over-count accepted rather than editing the record). Thirteen of the 28
+  lines are the 22:30 re-logs of 22:08 rows: a misshapen row's key includes its time cell, so they
+  count twice, as the register (which counts by line hash) does too. The register's own ids, N
+  and the bar are unchanged. Rows stay as logged.
 
 - 2026-12-02 (lead decision after the review of PR #284, written down by lane `panel-dk-size-1`;
   reversible by the owner): **for panel gates (cross-country panels with a Driscoll-Kraay t)
