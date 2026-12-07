@@ -673,6 +673,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   draws); DEEPER S kill with the planted term partialled out; DEEPER lag-4/8 links on W55 / W56;
   WIDER, beyond the card (the card excluded pooling from this lane's options): a carded evidence
   tally across the failed panel gates.
+- DONE wide-52 (WIDER lane, PR #349): thirteen mechanisms on outcomes beyond US stocks from
+  unused fields scored before any price (`research/cards/wide-52.md`); two gated on the quantity
+  of risk of assets the book holds, both dead: W84 `leverage-load` (BTC perpetual funding to the
+  next four weeks' BTC variance beyond past variance: t +2.46, IAAFT rank 2/41, but shifted rank
+  4/41, the 12-14-week calendars beat it) and W85 `crowding-load` (speculators' absolute net in
+  gold futures to GLD variance: wrong sign, t -2.13, ranks 41/41). Lead's call after review
+  (reversible by the owner): W84 new, W85 under W22's mechanism. Counts: 131 / 29 / 83 gates
+  (84 with W81), bar 0.10 / 131 = 0.00076. Record `research/wide-52.md`.
+  - Parked (wide-52, lead's call): no W84 test on BitMEX funding 2016-2020 or any other window
+    chosen after the fail (a rescue).
+  - DEEPER (wide-52, method): size of a short earlier-dose family (k 9..48 weeks) on a slow
+    weekly dose with a persistent variance outcome; joins wide-51's variance-outcome item.
+  - WIDER (wide-52): M3 `basis-load` (TFF leveraged funds' Treasury net short to TLT variance,
+    score 4, cached, unseen); M7 `position-concentration` (top-4 traders' share, cached, unseen).
 
 ## Lane queue (each from `main`)
 

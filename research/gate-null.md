@@ -1329,3 +1329,26 @@ tested by a strategy, none passed; 81 gates (main's 79 plus W82 and W83; 82 with
 #341, open), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 130 = 0.00077** (if the lead counts W82 under W38's cycle mechanism: 129,
 bar 0.00078). Record `wide-51.md`.
+
+## Count after W84 and W85 (wide-52, 2026-12-07; on `main` after W82 and W83, #344; desktop run; W84 new, W85 under W22's mechanism, lead's call)
+
+W84 `leverage-load` (structural engineering's buckling load: ln realised variance of daily BTC
+returns over the 28 days after Friday f on the mean Binance BTCUSDT perpetual funding rate over
+the 28 days to f, annualised; controls rv4, rv52, c4, c52; NW 4; 249 weekly rows 2021-01 ..
+2025-10; predicted b > 0) **fails on the shifted rank with the predicted sign**: b +1.22 per unit
+of annual funding, t +2.46; rank of t 4 of 41 earlier-dose calendars (k 9..48 weeks, short
+because the funding files start 2020-01; k 12-14 weeks give t +2.73 .. +2.93) and 2 of 41 IAAFT
+surrogates (both gating, acf1 0.953; phase 2 shown); #272 regime line at a mid-sample cut
+(2023-01-01) FLAG (easy side). W85 `crowding-load` (avalanche science's slab load / Brunnermeier,
+Nagel and Pedersen's crowding: ln realised variance of daily GLD returns over T+7 .. T+35 on
+abs(non-commercial net) / open interest in COMEX gold futures, CFTC legacy COT; same controls; NW
+4; 1,020 weekly rows 2005-11 .. 2025-09; predicted b > 0) **fails on the sign**: b -0.72, t
+-2.13, rank 41 of 41 in both gating families (k 27..105 weeks; IAAFT, acf1 0.941; phase 36
+shown); without controls +2.26 (crowding coincides with up-trends); the opposite sign is post
+hoc, noted only. The first gates with variance outcomes on assets the book holds besides US
+stocks. Inputs from the desktop cache (no download). Lead's call after review (reversible by the owner): W84 a new
+mechanism, as the card proposed; W85 under W22's mechanism (speculators' net position mirrors
+hedgers' net position; same COT family, as W72). **131 mechanisms, 29 tested by a strategy,
+none passed; 83 gates (main's 81 plus W84 and W85; 84 with wide-50's W81, #341, open), five
+kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 /
+131 = 0.00076.** Record `wide-52.md`.
