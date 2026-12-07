@@ -667,11 +667,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   MY, TW; USD price returns, 175 market-years 2003-2024): **fails all three**, t -0.96 at the
   46.6th permutation percentile, book Sharpe -0.03. Power fixed on the card: about 20% at the
   JST slope. The skip-year lead is closed. JST after 1977 judged not fresh (same markets and
-  years as P21 except Portugal). One more gate under W64's mechanism: 130 / 29 / 82 gates (83
-  with W81), bar unchanged. Record `research/reversal-3rd-1.md`.
-  - Lead to decide (reversal-3rd-1): query1.finance.yahoo.com's robots.txt disallows all agents
-    (read 2026-12-07); the project's Yahoo caches came from that host. The lane made 17 probe
-    requests before reading it, then stopped. Should lanes fetch from Yahoo again?
+  years as P21 except Portugal). One more gate under W64's mechanism: 130 / 29 / 82 gates (more
+  once #341's W81 and #349's W84 / W85 merge), bar unchanged. Record `research/reversal-3rd-1.md`.
+  - Decided (lead, review of #350): query1.finance.yahoo.com's robots.txt disallows all agents
+    (read 2026-12-07), so **no new Yahoo requests by lanes**; existing caches stay readable; the
+    daily runner's use of Yahoo is flagged to the owner. The lane had made 17 probe requests
+    (16 other indices plus ^BSESN as a check) before reading it, then stopped.
   - WIDER (reversal-3rd-1, low priority): only if wanted, a wider EM sample from the OECD MEI
     share prices (47 countries from the 1950s) via a dated manual download from the OECD Data
     Explorer (the API is behind a Cloudflare challenge, FRED unreachable from this machine).

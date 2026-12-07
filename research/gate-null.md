@@ -1343,6 +1343,6 @@ percentile of the permutation null (centre -0.89, 5th percentile -2.86, naive t 
 test); book Sharpe -0.03, z -0.25. Power fixed on the card before the run: 20% to pass at the
 JST slope, 9% at half. Kill-only and run after W64's fail, like R76: the skip-year lead is
 closed. **130 mechanisms (unchanged), 29 tested by a strategy, none passed; 82 gates (main's 81
-plus R64; 83 with wide-50's W81, #341, open), five kill-only passes (W32, W36, W45, W53, W73),
+plus R64; more once wide-50's W81, #341, and wide-52's W84 and W85, #349, merge; both open), five kill-only passes (W32, W36, W45, W53, W73),
 each killed by its replication; family bar p < 0.10 / 130 = 0.00077** (unchanged). Record
 `reversal-3rd-1.md`.

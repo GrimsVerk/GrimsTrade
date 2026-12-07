@@ -32,9 +32,16 @@ end-of-December FX), December-to-December CPI ratio > 1.5 dropped (jstgates1's r
 book holds 2 markets per leg. The sample is fresh in markets, not in calendar years (it overlaps
 P21's years and shares global shocks).
 
-Changes from wide-37 (on the card before the run): USD price returns instead of local excess over
-the bill (no keyless bill or CPI for every market; the US bill cancels in relative returns; no
-dividends, which if anything understates the loser leg).
+Changes from wide-37 (both on the card before the run): (1) USD price returns instead of local
+excess over the bill (no keyless bill or CPI for every market; the US bill cancels in relative
+returns; no dividends, which if anything understates the loser leg); (2) the return matrix (and
+so the permutation null) starts at the first year with at least 6 markets (1997), and wide-37's
+war / closure / interpolation drop list does not apply (only the hyperinflation rule is kept).
+
+Notes on the card (frozen, corrected here): insure-2's Yahoo cache has **24** files, the 8
+emerging markets plus 16 others, all P21 markets (the card said 17 others). The card's family bar
+"0.10 / 128 = 0.00078" was stale (main's SUMMARY lagged); this record uses main's gate-null count,
+130 mechanisms, 0.00077.
 
 ## Result: fails all three conditions
 
@@ -79,8 +86,9 @@ sits at the null's centre, not between the null and JST.
 
 R64 counts as **one more gate under W64's mechanism** (as R32, R36, R45, R53, R73 and R76 were
 counted under theirs), a post-fail confirmation like R76: **130 mechanisms (unchanged), 29 tested
-by a strategy, none passed; 82 gates (main's 81 after W82 and W83, plus R64; 83 with wide-50's
-W81, #341, if merged first), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+by a strategy, none passed; 82 gates (main's 81 after W82 and W83, plus R64; more once the
+open gate PRs merge: wide-50's W81, #341, and wide-52's W84 and W85, #349; those may also add
+mechanisms and lower the bar), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; family bar p < 0.10 / 130 = 0.00077** (unchanged). Rows in `tries.md`: one `note`
 (power), one `screen` (R64), one `robustness` (shown cells).
 
@@ -94,8 +102,10 @@ is closed (not replicated).
   fetched but not used, too short), by `research/lib/reversal3rd1_fetch.py`, write-once with
   manifest lines. Runtime: dry run 13 s (most of it the power simulation), real run under 1 s.
 - **Yahoo robots.txt:** query1.finance.yahoo.com's robots.txt disallows all agents (read
-  2026-12-07). This lane made 17 monthly-chart probe requests for other indices before reading
-  it (start and end dates only, files deleted, nothing used), then no more. The insure-2 cache
+  2026-12-07). This lane made 17 monthly-chart probe requests (16 other indices plus India's
+  ^BSESN as a check; start and end dates only, files deleted, nothing used) before reading it,
+  then no more. **Lead's call (review of #350): no new Yahoo requests by lanes**; the daily
+  runner's use is flagged to the owner. The insure-2 cache
   this test reads (and other lanes' Yahoo caches) was fetched from the same host; whether
   further Yahoo fetches are allowed is a decision for the lead (see `next-steps.md`).
 - The FRED graph CSV (for OECD share prices with longer EM history) reset or timed out from this
