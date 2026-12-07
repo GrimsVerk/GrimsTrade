@@ -173,22 +173,23 @@ and run this repo; open pull requests are listed under "Still open".
   premium (Lamont 1998; t +0.80 on 1991-2023, #240). 2026-12-02 adds one: aggregate inventory
   growth (Jones and Tuzel 2013; wrong sign on 1991-2024, t -0.29 after publication, #245).
   Its evening adds two: the 3-5-year reversal of country equity markets (Richards 1997), out of
-  sample on JST 1880-1977 (t -0.54, tercile book Sharpe -0.10, #282), and inflation uncertainty
+  sample on JST 1880-1977 (t -0.54, tercile book Sharpe -0.10, #282; its shown skip-year form also fails on
+  eight emerging markets 2003-2024, t -0.96, #350: that lead is closed), and inflation uncertainty
   in term premia (Wright 2011) as long memory of inflation, on US long bonds (t -0.62, #275) and
   across seven other countries' bonds (t -0.70, #281), and as inflation uncertainty itself on
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,450 tries logged
-  (12 new since summary-20's 5,438; the register reads every pushed branch, open ones
-  included), worth between 11 and 534 independent shots depending on how they are counted; the
-  bar uses the cautious 534. A new rule must beat `tsmom12` at z >= 4.72, which is
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,518 tries logged
+  (68 new since summary-21's 5,450; the register reads every pushed branch, open ones
+  included), worth between 11 and 538 independent shots depending on how they are counted; the
+  bar uses the cautious 538. A new rule must beat `tsmom12` at z >= 4.72, which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
   in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
   checkout (#108, #111); the store keeps one series per live code version (#158, #166). The
   closest results stay below it: `halving-alone` +0.23 (z about 3.2-3.6, #137), about at the
-  3.26 the bar would be if tries were counted by clusters, the coin rebalance band (z 2.76,
+  3.27 the bar would be if tries were counted by clusters, the coin rebalance band (z 2.76,
   #145) and the century long-short style book in alpha form (z 2.75, #170). Re-scored in alpha
   form, none of 341 stored series reaches the bar; the 2 above 3.29 are known artefacts (#154).
 - **The bar is out of reach for every class we can test, and the one exception failed on costs**
@@ -204,7 +205,7 @@ and run this repo; open pull requests are listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 128 mechanisms counted, 29 tested by a strategy, none passed; 79 gates, five
+- **Borrowed ideas: 131 mechanisms counted, 29 tested by a strategy, none passed; 85 gates, five
   kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -261,7 +262,10 @@ and run this repo; open pull requests are listed under "Still open".
   failed a calibrated threshold, |t| 2.71 against 3.47). The lead adopted, for panel gates
   carded after #284, the S-null percentile beside the DK t and |t| beyond the S null's 95%
   quantile as an extra kill condition (kill-only, never adds a pass; past gates not re-scored;
-  `docs/DECISIONS.md`). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  `docs/DECISIONS.md`). **A failed panel gate is weaker evidence than it looks** (#348): the
+  full panel rule detects a true partial R^2 of 1% only 32-55% of the time (80% power needs
+  1.8-3.8%), so a long run of panel fails rules out large effects, not small ones; each new
+  panel gate card now states its design's MDE (descriptive, lead's call). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -299,16 +303,99 @@ and run this repo; open pull requests are listed under "Still open".
   mechanism by the lead's call), W78 `tp-realtime-return` (#329, `ts-carry`'s mechanism) and W79
   `term-spread-unseen` (#332, `ts-carry`'s mechanism; failed on its US leg); 2026-12-07 (cloud
   lead) added W80 `output-variability` (#338, a new mechanism by its card; the lead's call,
-  reversible by the owner; 127 if counted under W38's or W44's); all
+  reversible by the owner); the desktop lead the same day W81 `capacity-drop` (#341, W36's
+  mechanism), W82 `serial-test-exit` and W83 `slow-variance-load` (#344, both new), W84
+  `leverage-load` (#349, new) and W85 `crowding-load` (#349, W22's mechanism), each counting by
+  the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
+  emerging markets, run after W64's fail; not confirmed); all
   but W53 and W73 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), and W67 (wide-40 ran no gate).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 128 = 0.00078 (these counts checked against `gate-null.md` on main, after
-  W80). New candidates must pass two filters first: not announced, not driven by price (#109).
+  test: p < 0.10 / 131 = 0.00076 (these counts checked against `gate-null.md` on main, after
+  W81-W85 and R64; section "Count on main after summary-22"). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-07 (desktop lead, #341-#352)
+
+The desktop lead took over from the cloud lead at 08:30 UTC and merged eleven PRs: five gates
+(W81, W82, W83, W84, W85) and one replication (R64), all failed; four methods lanes
+(descriptive, nothing re-scored; one descriptive card line adopted), one strategy lane, one
+engineering lane. Counting calls by the lead, each reversible by the owner: W82, W83 and W84 new
+mechanisms; W81 under W36's, W85 under W22's, R64 under W64's. Counts after all six, checked
+against `gate-null.md` on main (its section "Count on main after summary-22"): **131
+mechanisms, 29 tested by a strategy, none passed; 85 gates, five kill-only passes (W32, W36,
+W45, W53, W73), each killed by its replication; bar 0.10 / 131 = 0.00076** (combo-3 combines
+blocks already counted: no new mechanism). W42, W52 and W67 are unused. Lanes make no new
+Yahoo Finance requests since 10:25 UTC (its robots.txt disallows all agents; see Decisions).
+
+- wide-50 (#341, cloud run, merged by the desktop lead): **W81 `capacity-drop` fails on the
+  sign** (traffic flow's capacity drop read as a kink in the output-gap premium: the positive
+  part of real-time manufacturing capacity utilisation minus its past 120-month mean, predicted
+  b_H < 0, beside the gap itself; French Mkt-RF m+2..m+13, NW 12, 543 rows 1979-2024). t +1.00,
+  ranks 28 of 41 shifted calendars and 27 of 41 phase surrogates; the linear gap alone t -0.55.
+  Counted under W36's mechanism (a kink is a shape of the output-gap premium). The desktop could
+  not reproduce it without a download (Philadelphia Fed real-time workbook not cached); the
+  cloud numbers stand, one small fetch to re-run it is queued for the lead.
+- shift-wave-2 (#342, methods, simulation): **on the panel designs of W39, W55 and W56 the
+  shifted rank alone is mis-sized for slow doses (13-23% on W55 / W56), the full adopted panel
+  rule keeps its size (0.8-3.3%).** The own-norm step lowers the shifted rank's size only where
+  it shortens the dose's memory (W39, W55); #284's S kill is what sizes W56's real-dose
+  surrogates (10.2% -> 3.3%). No rule change.
+- wide-51 (#344): **W82 `serial-test-exit` fails on the sign** (the as-known unemployment gap
+  inside trend-negative months, predicted b < 0: t +0.43, ranks 18 and 27 of 41) and **W83
+  `slow-variance-load` fails on the t and the phase rank** (twelve-month as-known production
+  growth forecasting the next three months' market variance beyond past variance, the first
+  variance-outcome gate: t -1.54 against the needed -2, rank 1 of 41 shifted but 3 of 41 phase;
+  without the variance controls -3.16, so past variance carries most of it). Both new
+  mechanisms by the lead's call, as the card proposed.
+- fall-split-1 (#345, descriptive): **neither the depth of the fall before the exit nor the
+  series' skew explains why the re-entry phase gap flips sign on commodities** (within series
+  deep-minus-shallow +0.08, t 0.80; high-minus-low skew +0.02, t 0.20; the flip shows in almost
+  every bin). The main open candidate is now commodity mean reversion after a trend turn on
+  futures data (card on new data).
+- eng-ci-3 (#346, engineering): **CI's `check` job limit 15 -> 30 minutes; the daily count keys
+  a misshapen tries row on its whole line** (+30 strategies tried in the reports' count, all
+  panel-tdrop-1 lines and three old cut keys; lead's calls, strict direction). Register N and
+  bar unchanged.
+- fastcap-nonstock-1 (#347): **the 10-day volatility cap and the timed re-share are dead on 26
+  non-stock daily markets** (Treasuries, floating FX, euro government bond ETFs, single
+  commodities). Fast cap D -0.062 against slow own-vol (SE 0.035), 11 of 26 ahead; it would pass
+  all four rules under the one-k rule C (D -0.015), a 0.047 gap between k rules that is larger
+  than kfair-1's maximum and is queued as a methods check. The cost sits in government bonds.
+- panel-power-1 (#348, methods): **the full panel gate rule detects a true partial R^2 of 1%
+  only 32-55% of the time** (W39 / W55 / W56 / W53: 54.5 / 43.2 / 31.5 / 35.8%; 80% power needs
+  1.8-3.8%), so a panel fail means "no effect above the design's MDE", not "no effect".
+  **Adopted (lead's call, descriptive only)**: each new panel gate card states its design's MDE;
+  never a pass or kill condition. #284's proposal 2 (shifted + S rank) is not adopted: its pass
+  rate rests mostly on its larger size, so a size-matched check comes first.
+- wide-52 (#349): **W84 `leverage-load` fails on the shifted rank** (BTC perpetual funding
+  forecasting the next four weeks' BTC variance beyond past variance: t +2.46, IAAFT rank 2 of
+  41, but 4 of 41 shifted, the 12-14-week calendars beat it) and **W85 `crowding-load` fails on
+  the sign** (speculators' absolute net position in gold futures to GLD variance: t -2.13, ranks
+  41 of 41). W84 new, W85 under W22's mechanism (the lead's calls). No W84 re-test on other
+  windows (a rescue).
+- reversal-3rd-1 (#350): **R64, the skip-year country reversal on a third sample (eight
+  emerging-market indices, 175 market-years 2003-2024), fails all three conditions** (t -0.96 at
+  the 46.6th permutation percentile, book Sharpe -0.03; power on the card about 20%). One more
+  gate under W64's mechanism. **The skip-year reversal lead is closed.**
+- variance-null-1 (#351, methods, simulation): **on W83's variance design the full gate rule
+  keeps its size (2.1-3.5%; 5.0% / 4.2% for trending doses), the phase rank is sized, the
+  shifted rank alone is not (9-25%), and the NW t read alone is oversized for persistent doses**
+  (P(t <= -2) 6.4% at W83's acf). Proposal (d), a stricter t (about abs 2.4-2.5) for variance
+  gates with a persistent dose, is open for the owner; (e) phase-only rejected by the lead (keep
+  "both"). W83 unchanged.
+- combo-3 (#352): **the breadth switch is dead** (`tsmom12` while a third or less of the book is
+  in trend, equal weight otherwise, alone and under the own-vol rule). Killed by the card's
+  insurance rule: `bw-ew` +0.012 against `tsmom12` (z 0.19) but -21.2% in the 2008 window
+  against -3.6%, because TLT and GLD stayed in trend and kept breadth at a half; `bw-ov` +0.025
+  (z 0.29). No mechanism or gate; held-out year unspent.
+- `BAR.md` regenerated by this update in the order `research/register/README.md` states
+  (register, estimate, register), on main 8d64e6a: 5,518 tries (68 new since summary-21's
+  5,450), N 1,187, N_eff 538, z 4.72 (unchanged; rows through 2026-12-07 10:55 UTC).
+  `moments.jsonl` and `trials.json` regenerated with it.
 
 ## Verdicts of 2026-12-07 (cloud lead, #337-#340)
 
@@ -1276,13 +1363,13 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07 09:30 UTC): this summary (summary-21), #341
-  wide-50 (W81 `capacity-drop`, failing on the sign; to be folded here once merged) and #342
-  shift-wave-2 (shift-wave-1's study on panel own-norm doses, card first); in flight: eng-ci-3
-  (the CI timeout and the daily-count re-key), wide-51 and fall-split-1; #337-#340 are merged. The desktop lead runs the lanes since the cloud lead's handoff (2026-12-07 08:30
-  UTC, `next-steps.md`). CI's `check` job on main hit its 15-minute limit once on 2026-12-07
-  (the re-run passed): eng-ci-3 raises it to 30 minutes (in flight); until then a timed-out
-  job is re-run once.
+- Open at the time of writing (2026-12-07, after #352): this summary (summary-22); running:
+  wide-53 (W86-W87). Queued follow-ups: a size-matched check of #284's proposal 2 against the
+  full panel rule (panel-power-1), a share-matched twin for fastcap-nonstock-1's rule X, the
+  breadth switch on the French 10 US industries (combo-3), and a design size check for W84's
+  short earlier-dose family (wide-52). #337-#352 are merged. The desktop lead runs the lanes
+  since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
+  minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
@@ -1300,6 +1387,21 @@ is one "if you care most about X, pick Y" table. Example (2007-2025, no look-ahe
 target aimed at 70% held 61% on average, grew 13.8% a year with a worst loss of 15.7%, against
 17.6% and 24.6% for a fixed 70%; holding the six grew most (27% a year) with a 47% worst loss.
 None of the rows is a proven edge.
+
+Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 2026-12-07"):
+
+- **Yahoo Finance.** query1.finance.yahoo.com's robots.txt disallows all agents (read
+  2026-12-07). Lanes stopped new requests (cached files stay readable), but the daily runner
+  still fetches ETF prices, dividends and the `^IRX` rate from it (`src/grimstrade/sources.py`,
+  `yahoo()` and `yahoo_dividends()`; hourly ETF bars in `intraday.py`): keep it, or move the
+  runner to another source.
+- **variance-null-1 proposal (d)** (#351, not adopted): for variance gates with a persistent
+  dose, a stricter t bar for shown cells, at about abs 2.4-2.5 instead of 2. The full rule
+  already keeps its size through the ranks, so it matters for t read alone.
+- **The lead's counting calls of 2026-12-07** (reversible): W80, W82, W83 and W84 counted as new
+  mechanisms; W85 under W22's (and W81 under W36's, R64 under W64's). Counting W80 and W82 under
+  W38's cycle mechanism, for example, would give 129 mechanisms and a bar of 0.10 / 129 =
+  0.00078.
 
 ## Where to read more
 
@@ -1326,7 +1428,9 @@ None of the rows is a proven edge.
   `wide-47.md`, `dk-smallt-1.md`, `tp-realtime-1.md`, `common-dose-size-1.md`, `par-carry-1.md`, `era-break-1.md`,
   `outcome-swap-1.md`, `w73-power-1.md`, `dk-bspec-1.md`, `wide-48.md`, `zc-widen-1.md`, `nw-fixedb-1.md`, `w63-si-1.md`, `tp-rt-gate-1.md`, `tp-country-1.md`, `era-screen-1.md`,
   `spread-unseen-1.md`, `sapower-1.md`, `si-swap-2.md`, `era-oos-1.md`; 2026-12-07 (cloud):
-  `wide-49.md`, `shift-wave-1.md`; every gate in
+  `wide-49.md`, `shift-wave-1.md`; 2026-12-07 (desktop): `wide-50.md` to `wide-52.md`,
+  `shift-wave-2.md`, `fall-split-1.md`, `fastcap-nonstock-1.md`, `panel-power-1.md`,
+  `reversal-3rd-1.md`, `variance-null-1.md`, `combo-3.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,

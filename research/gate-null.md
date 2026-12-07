@@ -1392,3 +1392,18 @@ counted under W38's), 29 tested by a strategy, none passed; 82 gates (main's 81 
 family bar p < 0.10 / 130 = 0.00077** (pending: #349 wide-52 (W84, W85) and #350 reversal-3rd-1
 (R64), open). First written on the cloud's main as 128 mechanisms / 80 gates; counts updated by the
 desktop lead after merging main on 2026-12-07. Record `wide-50.md`.
+
+## Count on main after summary-22 (2026-12-07; on `main` 8d64e6a, after #341-#352; reconciliation only, no new gate)
+
+The count sections above were written by lanes running side by side, each against the main it
+saw, so their totals differ (W82 and W83: 81 gates "82 with W81"; W84 and W85: 83 "84 with W81";
+R64: 82; W81: 82, pending W84, W85 and R64). On main after all of them merged: the cloud lead's
+79 gates after W80 (#338), plus W81 (#341, under W36's mechanism), W82 and W83 (#344, both new),
+W84 (#349, new), W85 (#349, under W22's mechanism) and R64 (#350, under W64's mechanism). No
+other merged PR of the day adds a gate or a mechanism (shift-wave-2, fall-split-1, eng-ci-3,
+fastcap-nonstock-1, panel-power-1, variance-null-1, combo-3; combo-3 combines blocks already
+counted). **131 mechanisms (128 + W82, W83, W84), 29 tested by a strategy, none passed; 85
+gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family
+bar p < 0.10 / 131 = 0.00076.** The counting calls (W80, W82, W83, W84 new; W81 under W36's, W85
+under W22's) are the lead's, reversible by the owner. The design table at the top of this file
+lists gates through W79 only; W80-W85 are in their count sections.
