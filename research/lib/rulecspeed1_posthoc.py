@@ -84,7 +84,7 @@ def main() -> None:
     res: dict[str, Any] = {"draws": a.draws, "cells": {}}
     for c in CELLS:
         rows = [o for j, o in zip(jobs, outs, strict=True) if j[2:] == c and o is not None]
-        res["cells"]["|".join(map(str, c))] = rc.summarise(rows)
+        res["cells"]["/".join(map(str, c))] = rc.summarise(rows)
     now = datetime.now(UTC).strftime("%Y-%m-%d %H:%M")
     L = ["# rulec-speed-1 post hoc: realised-share match (C) against planned-share constant k (C')",
          "", f"Generated {now} UTC by `research/lib/rulecspeed1_posthoc.py`, {a.draws} draws a "
