@@ -1234,8 +1234,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - OWNER (when wiring): exit 3 also fires for a newly added ETF with fewer than 4 stored
     distributions (too little history) until it has some; treat 3 as a note, not a failure, or
     skip young tickers.
-  - CODE (eng-divcheck-3, low priority): months before a learned move are not checked at all;
-    they could be checked against the old window if a gap there ever matters.
+  - Lead's call (review of #384): a month counted on a late/off-window row keeps exiting 3;
+    otherwise an extra near the window would hide a gap at exit 0.
+  - CODE (eng-divcheck-3 review, before wiring; was "low priority"): months before a learned
+    move are not checked at all, and `_move` fires without a real move on "nth weekday"
+    calendars (SPY/QQQ's own: the 3rd Friday drifts over sessions 11-15 from year to year).
+    Synthetic 3rd-Friday quarterly records, no move planted, show a "pay date moved" summary at
+    some record lengths (e.g. a record starting 2024 from 2027-09 on). In a 3000-record fuzz
+    (monthly/quarterly/semiannual, nth-weekday or fixed-session, one dropped row, random extras)
+    181 records showed a false move and 60 that exited 1 on main (a real gap) exit 0 here, the gap
+    lying before the "move". Checking months before `since` against the old window
+    (`Cadence.before`) instead of skipping them takes that to 0 in the same fuzz (3 tests that
+    assert "earlier months are not checked" would change). Also: on clean 3rd-Friday records
+    the 4/5 window plus one session of slack notes "early" rows (exit 3) at about half of the
+    record lengths when the record starts in 2024; expect SPY/QQQ exit 3 notes from ~2027-28.
 
 ## Lane queue (each from `main`)
 
