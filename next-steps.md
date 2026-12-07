@@ -1006,6 +1006,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     D200's LN80 / J70 cells sit at 4.5-4.8% against 4.88%.
   - DEEPER (shift-wave-4, low priority): the phase family as the nested rank on W72's design.
 
+- DONE wide-57 (WIDER lane, PR #370; `research/wide-57.md`): twelve methods from other sciences
+  (seismology, ecology, epidemiology, hydrology, information theory) as timing doses; the
+  brief's price-based directions are F2 fails here and each already has a record. W93
+  `fear-quake` (Gutenberg-Richter b-value / Hill index of the VIX's daily rises -> SPY four-week
+  return, jump-tail premium reading) **fails**: t +1.21, rank 1 of 41 shifted (null leaning
+  away, median -0.63), 8 of 41 phase; halves +0.33 / +0.45; ln VVIX control +0.56. W94 returned
+  unused to the lead. Lead's call: W93 new (jump-tail premium, not W11's); on main after #365
+  and #367: 133 mechanisms, 29 tested by a strategy, 92 gates, five kill-only passes, bar 0.00075.
+  - WIDER (wide-57): the direction "methods from other sciences applied to the book's own
+    prices" is closed (lead's call: no further lanes); A3 credit-slowing stays parked as W61's
+    mechanism.
+  - DEEPER (wide-57, methods): order-statistic doses (Hill, quantiles, maxima of a trailing
+    window) move in steps (37% zero weekly changes in W93's); calibrate phase / IAAFT surrogates
+    on synthetic step doses, as #272 did for spike doses.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
