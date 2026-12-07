@@ -298,7 +298,7 @@ def analyse(ms: list[Mkt]) -> dict[str, Any]:
                         ("slow-d", "slow-sm", "fc-ewma10", "slow-d-C", "fc-ewma10-C")}  # fmt: skip
     cs = res["sums"]
     res["crash"] = {
-        v: {"ratio": cs[v]["crash_loss"] / cs[t]["crash_loss"],
+        f"{v} vs {t}": {"ratio": cs[v]["crash_loss"] / cs[t]["crash_loss"],
             "cr_book": cs[v]["crash_rebound"], "cr_twin": cs[t]["crash_rebound"]}
         for v, t in (("fc-ewma10", "slow-sm"), ("fc-ewma10", "slow-d"), ("rs-42", "slow-smrs"),
                      ("fc-sm", "slow-d"))
