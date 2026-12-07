@@ -1512,7 +1512,7 @@ line (cut 2001-08-01) no flag, 2009 cut FLAG easy side. No replication fixed for
 Downloads 5.6 MB (IMF SDMX, keyless; FRED); no Yahoo request. Lead's call after review
 (reversible by the owner): W95 under W23's mechanism (official reserve managers' flow pressure
 on a reserve asset, as W89), W96 new (labour-share / operating-leverage premium).
-**134 mechanisms, 29 tested by a strategy, none passed; 94 gates plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
+**134 mechanisms, 29 tested by a strategy, none passed; 94 gates (main's 92 plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
 
 ## Count after W97 and W98 (wide-59, 2026-12-07; on `main` after W95 and W96 (wide-58, #381); desktop run; W97 new, W98 under W36's mechanism, lead's call)
