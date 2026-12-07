@@ -1,6 +1,6 @@
 # wide-52 card: thirteen mechanisms on outcomes beyond US stocks (coins, gold, bonds, currencies) from fields no wide lane used, cross-pollinated with computational maths, scored before any price; gates W84 `leverage-load` (does the price of coin leverage forecast bitcoin's variance beyond its own past variance?) and W85 `crowding-load` (does speculators' one-sided crowding in gold futures forecast gold's variance?)
 
-Lane `wide-52` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (09:58-10:20 UTC), **before
+Lane `wide-52` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (09:50-10:00 UTC; pushed bb80cfb at 10:00:33 UTC; its first time stamp, "09:58-10:20", was a slip, fixed before any number), **before
 any price, return, variance, dose or dose-outcome number was read or computed**. What had been
 read: coverage only (first and last dates, file and column names, no value) of the cached files
 named under "Data": the Yahoo daily files of GLD (2004-11-18 .. 2026-11-12) and BTC-USD
