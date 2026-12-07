@@ -478,10 +478,10 @@ def report() -> str:  # pragma: no cover - needs the run's files
         lines += [
             "",
             "Paired N minus L (points, paired SE): R; T; median WA ratio N / L; "
-            "P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm.",
+            "P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm (post hoc).",
             "",
             "| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | "
-            "R low-WA / high-WA half (N) |",
+            "R low-WA / high-WA half (N, post hoc) |",
             "|---|---|---|---:|---:|---|",
         ]
         for gen in GENS:

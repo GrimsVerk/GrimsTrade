@@ -1,4 +1,4 @@
-# shift-wave-2: results (2026-12-07 09:36 UTC)
+# shift-wave-2: results (2026-12-07 09:57 UTC)
 
 Card `research/cards/shift-wave-2.md`; code `research/lib/shiftwave2.py`. Rates in % of 2,000 draws per cell-arm, predicted side b < 0 (mirror in brackets); nominal of the shifted rank 4.88%. R shifted rank alone; T t <= -2 (DK); TR T and the shifted rank; TB T and both ranks; FULL TB and abs t above the nested S 95% (400).
 
@@ -16,9 +16,9 @@ Card `research/cards/shift-wave-2.md`; code `research/lib/shiftwave2.py`. Rates 
 | RW-N | 1.000 | 0.83 | 5.9 | 2.05 | 8.2 (7.4) | 3.2 (2.6) | 3.1 (2.3) | 2.5 (1.8) | 2.1 (1.4) | 0.68 / 0.97 / 0.53 / 0.75 |
 | RW-L | 1.000 | 0.94 | 9.5 | 2.39 | 12.8 (12.4) | 5.3 (4.2) | 3.5 (2.9) | 3.1 (2.6) | 2.2 (2.1) | 0.59 / 0.74 / 0.66 / 0.81 |
 
-Paired N minus L (points, paired SE): R; T; median WA ratio N / L; P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm.
+Paired N minus L (points, paired SE): R; T; median WA ratio N / L; P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm (post hoc).
 
-| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | R low-WA / high-WA half (N) |
+| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | R low-WA / high-WA half (N, post hoc) |
 |---|---|---|---:|---:|---|
 | WN | -0.3 (0.4) | +0.0 (0.3) | 0.97 | 47% | 5.2 / 4.3 |
 | A96 | -0.6 (0.5) | -0.1 (0.4) | 0.96 | 44% | 7.1 / 4.4 |
@@ -47,9 +47,9 @@ Real family of W39 (true t +0.17): WA 1.02, A 1.09, LF 0.87, R1 0.90, median +0.
 | RW-N | 1.000 | 0.90 | 9.8 | 2.42 | 14.6 (16.7) | 4.8 (5.1) | 4.1 (4.6) | 2.9 (3.8) | 1.5 (2.1) | 0.88 / 0.96 / 0.86 / 0.93 |
 | RW-L | 1.000 | 0.97 | 8.0 | 2.30 | 21.1 (21.9) | 4.0 (3.9) | 2.9 (2.6) | 2.0 (1.8) | 0.8 (0.9) | 0.53 / 0.59 / 0.82 / 0.92 |
 
-Paired N minus L (points, paired SE): R; T; median WA ratio N / L; P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm.
+Paired N minus L (points, paired SE): R; T; median WA ratio N / L; P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm (post hoc).
 
-| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | R low-WA / high-WA half (N) |
+| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | R low-WA / high-WA half (N, post hoc) |
 |---|---|---|---:|---:|---|
 | WN | -0.4 (0.7) | -0.7 (0.5) | 1.15 | 74% | 9.5 / 4.2 |
 | A96 | -1.3 (0.9) | +0.1 (0.6) | 1.16 | 69% | 16.5 / 9.6 |
@@ -78,9 +78,9 @@ Real family of W55 (true t -1.37): WA 0.41, A 0.55, LF 0.54, R1 0.89, median -0.
 | RW-N | 1.000 | 0.94 | 10.0 | 2.43 | 18.9 (18.4) | 4.7 (5.2) | 4.1 (4.2) | 2.9 (3.0) | 1.7 (1.5) | 0.76 / 0.86 / 0.81 / 0.92 |
 | RW-L | 1.000 | 0.96 | 9.6 | 2.36 | 18.5 (17.8) | 5.1 (4.5) | 3.5 (3.6) | 2.8 (2.2) | 1.2 (0.9) | 0.59 / 0.68 / 0.78 / 0.91 |
 
-Paired N minus L (points, paired SE): R; T; median WA ratio N / L; P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm.
+Paired N minus L (points, paired SE): R; T; median WA ratio N / L; P(WA_N > WA_L); R in the low-WA / high-WA half of the N arm (post hoc).
 
-| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | R low-WA / high-WA half (N) |
+| Generator | R: N - L | T: N - L | WA ratio | P(WA_N > WA_L) | R low-WA / high-WA half (N, post hoc) |
 |---|---|---|---:|---:|---|
 | WN | +0.3 (0.4) | +0.3 (0.3) | 1.01 | 51% | 9.6 / 6.9 |
 | A96 | +0.2 (0.7) | +0.6 (0.5) | 1.01 | 53% | 19.0 / 8.7 |

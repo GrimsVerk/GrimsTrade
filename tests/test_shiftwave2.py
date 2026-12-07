@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import shiftwave2 as sw  # noqa: E402
+import shiftwave2 as sw  # type: ignore[import-not-found]  # noqa: E402
 
 
 def test_phi_matches_calendar_memory() -> None:

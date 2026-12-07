@@ -1,7 +1,7 @@
 # shift-wave-2: on panel DK designs with an own-normed dose the shifted rank alone is mis-sized (13-23% on W55 / W56, up to 12.8% on W39), the own-norm step helps only where it shortens the dose's memory, and the full adopted panel rule keeps its size everywhere (0.8-3.3%); no rule change
 
 Methods lane `shift-wave-2`, 2026-12-07 (UTC; DEEPER, simulation, descriptive; desktop cache).
-Branch `shift-wave-2` (from `main` faec799), PR #342. Follow-up of shift-wave-1 (#339): "the same
+Branch `shift-wave-2` (from `main` faec799; `main` merged in at 627ea8f after #344), PR #342. Follow-up of shift-wave-1 (#339): "the same
 paired study on a panel DK design with an own-normed dose (W39, W55, W56)". Research only: no
 strategy, no gate, **nothing re-scored, no verdict or count change, nothing adopted**. No
 download (0 bytes); per-draw arrays (27 npz files, about 30 MB) stay in the local cache
@@ -11,7 +11,7 @@ download (0 bytes); per-draw arrays (27 npz files, about 30 MB) stay in the loca
 - Code `research/lib/shiftwave2.py` and offline tests `tests/test_shiftwave2.py` (7), pushed
   before the run (bb92a31; a typing-only fix followed). Code check before any draw
   [`results/shift-wave-2-check.md`](results/shift-wave-2-check.md).
-- One run (three worker processes, one per gate, 1.5-3.5 minutes each); tables
+- One run (three worker processes, one per gate, 1.5-3.5 minutes each; the card said one or two; seeds are per cell-arm, so no effect); tables
   [`results/shift-wave-2.md`](results/shift-wave-2.md), every number in
   `results/shift-wave-2.json`. **No cell was cut.**
 
@@ -121,7 +121,7 @@ WN: R N - L within 0.4 points everywhere; WA ratio 0.97 / 1.15 / 1.01.
    but not under the real-dose S arm of W55 (8.0%) and W56 (18.9%). TR is over the line only for
    W56's S arm (13.1%; W55's S 5.9%, at it); TB only for W56's S arm (**10.2%**). There the nested
    S kill does the work (10.2% -> 3.3%), as #284 found. In the synthetic arms, where the markets
-   are independent, the kill is not needed for size (TB 2.0-3.6%) and costs 0.2-1.8 points of
+   are independent, the kill is not needed for size (TB 2.0-3.6%) and costs 0.2-1.9 points of
    false passes (power not measured).
 3. **Proposal trigger: not met.** No N, S or persistent-level cell-arm has FULL over 5.9% (none
    over 3.3%). **No rule change is proposed.** By the card, the TB excess in W56's S arm, removed
@@ -159,7 +159,7 @@ Guess against result. S arm reproduces #284 / panel-snull-2 (**right**: 5.1 / 16
 Synthetic T 3-7% (**right**: 2.6-5.6%), P(abs t >= 2) 7-14% (**partly**: 5.1-11.1%). R mis-sized
 in every A99 / RW cell-arm at 10-25% (**right** for W55 / W56, 14.5-21.1%; **wrong** for W39,
 6.8-12.8%, A99-N not over the line). N lower than L for RW (**right** for W39 and W55, **wrong**
-for W56). WN 5-7% on the quarterly designs (**right** for W55, **wrong** for W56: 8.0-8.2%). TB
+for W56). WN 5-7% on the quarterly designs (**nearly** for W55: 6.9-7.25%, WN-L just over 7; **wrong** for W56: 8.0-8.2%). TB
 under 5.9% in the synthetic arms (**right**: 2.0-3.6%) and over it in W56's S arm (**right**:
 10.2%). FULL <= 3% everywhere (**nearly**: W56's S arm 3.3%). No rule change (**right**). Rule 4
 partly (**right**).
@@ -197,7 +197,7 @@ doses from white noise, AR(1) with calendar memory of monthly 0.96 / 0.99 and a 
 ## Follow-ups (not run)
 
 - **DEEPER** (power): the full panel rule's power against a planted slope on these designs, with
-  and without the nested S kill, to price the 0.2-1.8 points (synthetic) and 6.9 points (W56's S
+  and without the nested S kill, to price the 0.2-1.9 points (synthetic) and 6.9 points (W56's S
   arm) the kill removes; card first.
 - **DEEPER**: synthetic doses with a common factor across markets (between the independent arms
   and S), to find where on that axis T and TB leave the line on W55 / W56.
