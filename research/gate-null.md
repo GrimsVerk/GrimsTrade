@@ -1535,3 +1535,21 @@ either. Downloads 1.8 MB (FRED; Philadelphia Fed); no Yahoo request. Lead's call
 W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
 and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 135 = 0.00074.** Record `wide-59.md`.
+
+## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W97 and W98 (wide-59, #387); desktop run; card proposes W103 new, W104 under W36's mechanism; the lead decides)
+
+W103 `profit-disagreement` (an uncertainty premium measured by forecaster disagreement, Anderson,
+Ghysels and Juergens 2009: French Mkt-RF of month m+2 on ln of the SPF interquartile range of
+next-quarter corporate-profit growth forecasts, a quarterly step entering one month after the
+survey quarter (1990Q2 from 1990-08); controls c12, c1, rv; NW 2; 578 monthly rows 1977-07 ..
+2025-08; predicted b > 0) **fails**: t -0.13; rank 33 of 41 shifted (median +0.39, SD 0.93) and 24
+of 41 phase (gating, acf1 0.834, end gap 0.19; IAAFT 19 shown); real-output disagreement -0.58,
+12 months -0.56. W104 `anxious-index` (the counter-cyclical premium through the SPF mean
+probability of negative real-output growth next quarter, RECESS2; same design and rows; predicted
+b > 0) **fails**: t +0.20; rank 29 of 41 shifted (median +0.61, SD 0.94; k 45..61 at +1.1..+2.6,
+the opposite phase of an eight-to-nine-year survey cycle) and 19 of 41 IAAFT (gating, acf1 0.926,
+end gap 1.18; phase 19 shown); without 2008-09 .. 2009-06 -0.10. No replication fixed for either.
+Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. As proposed: **136 mechanisms, 29 tested
+by a strategy, none passed; 98 gates (main's 96 plus W103 and W104), five kill-only passes (W32,
+W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 136 = 0.00074** (135
+mechanisms if W103 goes under W24's or W44's). Record `wide-62.md`.
