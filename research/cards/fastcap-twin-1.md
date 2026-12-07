@@ -1,7 +1,7 @@
 # fastcap-twin-1: is fastcap-nonstock-1's rule-X Sharpe cost "holds less" or a real cost? A share-matched twin
 
 Lane `fastcap-twin-1` (DEEPER; fastcap-nonstock-1 follow-up, #347), card written 2026-12-07
-~14:25 UTC **before any number of this lane was computed** (no grid book built, no twin mixed, no
+~14:10 UTC (clock line corrected from "~14:25" in a second commit, still before any number) **before any number of this lane was computed** (no grid book built, no twin mixed, no
 Sharpe or share printed; only the cached files were listed and copied; the commit time is the
 record). Seen before writing: the record, card, tables and code of fastcap-nonstock-1 (#347), the
 records of kfair-1 (#267) and reentry-placebo-1 (#279, its share-matched twin design), the k
