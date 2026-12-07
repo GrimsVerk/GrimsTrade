@@ -575,11 +575,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   own-norm step makes the wave **partly** (it turns the offset family of a trending series into
   a wave, 1.5-2.4 times the level arm's slow-wave size, but level doses with a memory of a year
   or two wave as much and a white-noise dose already waves on a 12-month outcome). The
-  shifted rank alone **is mis-sized** on such doses: rank <= 2 of 41 in 9.8-17.4% of null draws
+  shifted rank alone **is mis-sized** on persistent doses: rank <= 2 of 41 in 9.8-17.4% of null draws
   (2.0-3.6 times nominal; 10.6-11.4% for W80's own spectrum), 6.7-7.5% even for a white-noise
   dose on the 12-month outcome (4.4% on a 1-month outcome); the step lowers it against the
   level dose (by 2.0-8.8 points). A big wave goes with a better-sized rank, a tight family with
-  a worse one. With t >= 2: 2.0-4.6% on W80's design, 5.9-6.4% on W51's 406 rows; **"both" (with
+  a worse one (post hoc: the split by wave size is not on the card). With t >= 2: 2.0-4.6% on W80's design, 5.9-6.4% on W51's 406 rows; **"both" (with
   the IAAFT rank) 1.5-3.8% everywhere: no rule change, no verdict or count change, nothing
   adopted.** No other shift set (inside the window, beyond it, k 125..203) is sized. W80's own
   wave is ordinary in size (82nd-85th percentile), unusually clean (LF at the 97th).
@@ -613,6 +613,78 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
 - Cloud data facts found by wide-50 (2026-12-07): blocked by the proxy: `coinmetrics.io` (the API host `community-api.coinmetrics.io` is reachable and has no robots.txt); the Philadelphia Fed's real-time workbooks and Livingston files are reachable (robots.txt disallows `/api/` and search only).
 - OPEN (needs the desktop: a workflow change needs the daily dry run): CI's `check` job on `main` hit its 15-minute `timeout-minutes` once on 2026-12-07 (3bbcc80; green runs take 8-13 minutes, the re-run passed in 13): raise the limit in `ci.yml` or split the suite.
+
+## Desktop lead 2026-12-07
+
+- DONE summary-21 (summary lane; branch `summary-21`): folded #337 eng-rows-1, #338 wide-49 (W80
+  fails) and #339 shift-wave-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07 (cloud lead,
+  #337-#340)", to become #337-#341 once wide-50 is folded in; counts 128 / 29 / 79 gates, bar 0.10 / 128 = 0.00078, W80 as a new mechanism by
+  the lead's call, reversible by the owner), regenerated `BAR.md` (5,450 tries, N_eff 534,
+  z 4.72 unchanged), fixed #339's review nits in the shift-wave-1 record (7.1-7.2%, "persistent
+  doses", the wave-size split marked post hoc; the card left as pushed) and added a
+  shift-wave-1 section to `gate-null.md`. The cloud lead's open follow-ups are now Lane queue 19.
+- DONE shift-wave-2 (DEEPER methods lane, PR #342; `research/shift-wave-2.md`): shift-wave-1's
+  paired study on the panel DK designs of W39, W55, W56 (27 cell-arms x 2,000 null draws). The
+  shifted rank alone is mis-sized for slow doses (13-23% on W55 / W56, up to 12.8% on W39); the
+  gate's own-norm step lowers it only where it shortens the memory (W39, W55; not W56); wave
+  partly. The full adopted panel rule (both ranks + #284 S kill) passes 0.8-3.3% everywhere; the
+  S kill is what sizes W56's real-dose surrogates (10.2% -> 3.3%). No rule change proposed;
+  nothing re-scored.
+  - DEEPER (shift-wave-2): power of the full panel rule against a planted slope on these designs,
+    with and without the nested S kill; card first.
+  - DEEPER (shift-wave-2): synthetic panel doses with a common factor across markets (between
+    the independent arms and S), where T and TB leave the line on W55 / W56.
+  - WIDER (shift-wave-2, low priority): the same paired study on W53 / W54 if a future gate uses
+    such a dose.
+- DONE eng-ci-3 (both OPEN items of "Cloud lead 2026-12-07"; engineering, no try logged): CI's
+  `check` job `timeout-minutes` 15 -> 30 (green runs 8.8-13.2 min; suite not split). The daily
+  count keys a misshapen tries row (more cells than its table's; register rows by their `line`)
+  on its whole stripped line (`ledger._table_rows` / `_register_rows`, test in
+  `tests/test_stats.py`, entry in `docs/DECISIONS.md`). Count over every branch with
+  `paper-trail`'s floor: +30, the stable figure (5,448 -> 5,478 at the time; absolute counts
+  depend on the refs present): +27 visible keys, all panel-tdrop-1 (28 whole lines replace one cut
+  key; 13 are 22:30 re-logs of 22:08 rows, counted twice because the key includes the time cell,
+  as in the register), and +3 old cut keys that stay in the append-only floor (lead's call, strict
+  direction). Daily dry run: only the "strategies tried" count in the three reports and
+  30 more floor lines (all Sharpe null) differ. Register N and bar unchanged.
+  Follow-up (optional): splitting the CI suite if runs approach 30 min.
+
+- DONE fall-split-1 (#345, DEEPER, descriptive; item 11 (f1)/(f2), do not redo): #276's re-entry
+  phase gap split by the asset's fall before the rule's exit (peak over 24 months to exit, in
+  trailing 3-year sd) and by its prior 120-month skew, on #276's 33 series: neither explains the
+  COM8 / CCY4 flip. Within series deep-minus-shallow +0.08 (t 0.80), high-minus-low skew +0.02
+  (t 0.20); no composition (falls alike: COM8 0.97, CCY4 1.09 vs 1.10 sd; skews differ in
+  opposite directions, COM8 +0.46, CCY4 -0.67 vs -0.08, but re-weighting or a skew control moves
+  neither gap); the flip shows in every bin except COM8's middle skew bin (carried by PPI-steel)
+  and is weak in CCY4's bottom fall bin (-0.13, t -0.60). CCY4 by fall gets "located at high F"
+  by the card's rule, weak (middle bin worst, not within frequency). Post hoc: series skew vs #279's d66
+  (-0.63; within REST21 -0.46), description only. `research/fall-split-1.md`.
+  - DEEPER (fall-split-1): (f3) is now the main open candidate (commodity mean reversion after a
+    trend turn on futures data, spot vs roll), card on new data.
+  - WIDER (fall-split-1): the same fall / skew split on the Ken French 10 industries (energy vs
+    the other nine; in the cache), weak (one commodity-linked series).
+- DONE wide-51 (WIDER lane, PR #344): twelve mechanisms from unused fields scored before any
+  price (`research/cards/wide-51.md`); two gated, both dead: W82 `serial-test-exit` (the as-known
+  unemployment gap inside trend-negative months, wrong sign, t +0.43) and W83
+  `slow-variance-load` (as-known production growth forecasting market variance beyond past
+  variance, t -1.54, rank 1/41 shifted but 3/41 phase). Counts: 130 / 29 / 81
+  gates (82 with W81), bar 0.10 / 130 = 0.00077. Record `research/wide-51.md`.
+  - Lead's call after review (wide-51): W82 and W83 both new mechanisms, as the card proposed
+    (strict direction, reversible by the owner).
+  - DEEPER (wide-51, method): size check of the shifted and phase families for a variance
+    outcome with persistent controls (shift-wave-1's machinery); W83 sat at rank 1 shifted, 3
+    phase.
+  - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
+- DONE fastcap-nonstock-1 (#347; Lane queue 11 open (a), do not redo): the 10-day EWMA cap and
+  the 42-weekday re-share on 26 single non-stock daily markets (3 US Treasuries, 8 floating FX, 3
+  euro govt bond ETFs, 12 single-commodity ETFs), own volatility-scaled crash calendars, rule X at
+  0.66: **dead, both books**. Fast cap K3 (D -0.062, SE 0.035, -1.78 SE; crash loss per unit share
+  0.61 of slow own-vol's, less lost than its twin through the rebound; 11 of 26 ahead); under rule C it would pass all four
+  (D -0.015, 16 of 26). Re-share K1 (0.88) and K3 (-1.51 SE). Cost concentrated in government
+  bonds (US Treasuries -0.24, 0 of 3 ahead, both k rules). 25 tries rows, no mechanism or gate.
+  Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair
+  (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
+  FX + commodities only (chosen after seeing classes) needs new markets and its own card.
 
 ## Lane queue (each from `main`)
 
@@ -752,10 +824,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    is extra share (+0.025, t 3.2) plus a cheaper override (+0.009 vs -0.038, t +2.60), not
    re-entry timing. All t: series as units, shared calendars (60-63% of COM8 / CCY4
    re-entries fall within 45 days of another member's). Roll yield untested (spot data).
-   Still open from main's (f): (f1) the split by the size of the fall before the exit and
-   (f2) the split by the asset's skew were NOT tested (T3 split by run-up from the trough,
-   not by the prior fall); (f3) commodity mean reversion after a trend turn on futures data
-   (spot vs roll), carded on new data.
+   From main's (f): (f1) the split by the size of the fall before the exit and (f2) the split
+   by the asset's skew DONE by fall-split-1 (#345, descriptive, do not redo): neither explains
+   the flip (within-series t 0.80 / 0.20, no composition; the flip shows in every bin except
+   COM8's middle skew bin, carried by PPI-steel, and is weak in CCY4's bottom fall bin; CCY4
+   "located at high fall" by the card's rule, weak); still open: (f3) commodity mean reversion
+   after a trend turn on futures data (spot vs roll), carded on new data.
 12. From `ecy-trend` (#250, #254): (a) part-by-part attribution of `ecy-tilt` against 60/40;
    (b) the real-bond-yield tilt inside trend in other markets (needs keyless monthly yields and
    CPI); (c) `ry10-trend` alone, low prior.
@@ -1094,3 +1168,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (b) DEEPER (data): Federal Register annual page counts from 1936 against annual US returns as
    a pre-1995 sample for this family. Data: `federalregister.gov/api/v1/documents/facets/monthly`
    answers scripts (robots.txt disallows only site search and account paths).
+19. From the cloud lead 2026-12-07 (#337-#341; full text in "Cloud lead 2026-12-07" and the records):
+   (a) IN FLIGHT (eng-ci-3; lead's call: key a misshapen row on its whole line; needs the daily
+   dry run): `ledger._visible_research` reads fourteen panel-tdrop-1 rows as one key (13 low on
+   `tries.md` alone, the lenient direction).
+   (b) IN FLIGHT (eng-ci-3): CI's `check` job hit its 15-minute limit once on main (2026-12-07);
+   eng-ci-3 raises it to 30 minutes.
+   (c) WIDER (wide-49): M3 `order-bullwhip` if a keyless pre-1992 orders and shipments series
+   exists (W48's mechanism). M6 and M8 are taken by wide-50 (#341).
+   (d) DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0
+   to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
+   (e) DEEPER (shift-wave-1, low priority while "both" holds): a dependence-corrected shifted
+   p-value (effective number of placebos from the family's smoothness), sized on its stored draws.
+   (f) IN FLIGHT (#342 shift-wave-2): WIDER (shift-wave-1; desktop cache): the same paired study on a panel DK design with an
+   own-normed dose (W39, W55, W56).
+   (g) Lanes that waited on Shiller's file (not reachable from the cloud) can use the desktop's
+   cached copy. `data.nber.org`'s robots.txt disallows every agent (not only in the cloud): NBER
+   files stay manual downloads (queue 1, 3(c)); BLS keeps queue 4's contact-e-mail caveat.

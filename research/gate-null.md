@@ -1282,6 +1282,54 @@ strategy, none passed; 79 gates (main's 78 plus W80), five kill-only passes (W32
 W73), each killed by its replication; family bar p < 0.10 / 128 = 0.00078** (if the reviewer
 counts it under W38's or W44's mechanism instead: 127, bar 0.00079). Record `wide-49.md`.
 
+## The wave in k: what a slow dose looks like on a 12-month outcome; the shifted rank alone is mis-sized on persistent doses, "both" keeps its size (shift-wave-1, 2026-12-07)
+
+`shift-wave-1.md` (card `cards/shift-wave-1.md`, wide-49's DEEPER follow-up, PR #339; cloud,
+simulation, no download) replaced the dose by null doses on W80's real rows (D80: 1,011 rows,
+12-month outcome, NW 12), the same rows with a 1-month outcome (D80h1, a constructed contrast)
+and W51's 406 rows (D51), each raw series once with W80's 60-month own-norm step (N) and once as
+a level (L): white noise, AR(1) 0.90 / 0.96 / 0.99, a random walk, IAAFT surrogates of W80's ln
+V; plus one direct cell of IAAFT surrogates of W80's real dose (SD, no N / L pair); 27 cell-arms
+x 4,000 draws, nested IAAFT rank on 1,000. **The own-norm
+step makes the wave only partly**: it turns the offset family of a near-unit-root series into a
+wave (slow-wave size WA 1.5-2.4 times the level arm's), but level doses with a memory of a year
+or two wave as much and a white-noise dose already waves on the 12-month outcome (WA 0.74
+against 0.30 on the 1-month one). W80's own wave is ordinary in size (WA at the 82nd-85th
+percentile), unusually clean (LF at the 97th). **The shifted rank alone (rank <= 2 of 41) is
+mis-sized on persistent doses**: 9.8-17.4% on D80 for own-normed persistent doses (2.0-3.6 times
+nominal; 10.6-11.4% for W80's spectrum; level arms up to 26.2%), 13.3-17.8% on D51 (own-norm), and 6.7-7.5% even for a white-noise dose on the
+12-month outcome (4.4% on the 1-month outcome); the step lowers it against the level arm by
+2.0-8.8 points. With t >= 2: 2.0-4.6% on D80, 5.9-6.4% on D51. **"Both" (with the IAAFT rank)
+1.5-3.8% in every own-norm cell**; the IAAFT rank alone 4.1-5.5%. No other shift set (near half, far half,
+k 125..203) is sized. Post hoc (not carded): the rate is about twice as high in the draws with
+the smaller wave (a tight family is the bad case), and the 40 calendars act like about 9
+independent placebos for W80's spectrum. Descriptive: no verdict or count change, no rule change,
+nothing adopted; proposed only: a wave in k is the expected look of a slow dose on an
+overlapping outcome, and the shifted rank is never rank / 41 there.
+
+## Count after W82 and W83 (wide-51, 2026-12-07; on `main` after W80, #338; desktop run; two new mechanisms by the card's call)
+
+W82 `serial-test-exit` (medical screening's serial test applied to the trend rule's exits: inside
+months whose US market total return over the past twelve months is negative, French Mkt-RF over
+m+2 .. m+4 on the as-known unemployment rate minus its own 12-month mean, ALFRED vintage of the
+end of m+1; controls c12, c1, rv; NW 3 in calendar months; 176 rows in 24 spells 1960-03 ..
+2023-02; predicted b < 0) **fails on the sign**: b +0.73% per point, t +0.43; -t rank 18 of 41
+earlier-dose calendars and 27 of 41 phase surrogates (both gating, acf1 0.862; IAAFT 28 shown).
+Livermore's binary form -1.58 (noted only); the all-months slope +2.65 has the countercyclical
+premium's sign (a shown cell, not a finding). W83 `slow-variance-load` (multigrid's coarse-grid
+correction / GARCH-MIDAS: ln realised variance of daily Mkt-RF over m+2 .. m+4 on twelve-month
+as-known INDPRO growth, controls rv, rv12, c12, c1, NW 3, 1,020 rows 1940-07 .. 2025-06; predicted
+b < 0; the first gate with a variance outcome) **fails on the t and the surrogate rank with the
+predicted sign**: b -0.0058 per point of growth, t -1.54; -t rank 1 of 41 shifted (SD 0.97) and 3
+of 41 phase surrogates (both gating, acf1 0.953; IAAFT 5 shown); without controls -3.16, so past
+variance carries most of what production growth tells; post-sample 2011-2025 +0.12. #272 regime
+lines: no flag on either; W83's shifts favour the predicted side (dose shift -0.23 SD, under the
+0.25 threshold). Both counted new by the lead's call, as the card proposed. Inputs from the desktop cache (no download). **130 mechanisms, 29
+tested by a strategy, none passed; 81 gates (main's 79 plus W82 and W83; 82 with wide-50's W81,
+#341, open), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 130 = 0.00077** (if the lead counts W82 under W38's cycle mechanism: 129,
+bar 0.00078). Record `wide-51.md`.
+
 ## Count after W81 (wide-50, 2026-12-07; on `main` after W80, #338, and shift-wave-1; cloud run; counted under W36's mechanism)
 
 W81 `capacity-drop` (traffic flow's capacity drop, read as a kink in the output-gap premium:
