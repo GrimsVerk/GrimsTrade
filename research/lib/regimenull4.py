@@ -279,7 +279,7 @@ def run_design(name: str) -> None:  # pragma: no cover - needs the cache
             continue
         t1 = time.time()
         r = run_cell(d, cell, real)
-        np.savez(f, **r)
+        np.savez(f, **r)  # type: ignore[arg-type]
         print(name, cell, f"{time.time() - t1:.0f}s", flush=True)
 
 
@@ -380,9 +380,9 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
     lines += ["Status quo (SQ-both) over the line: " + ("; ".join(sq_over) or "none"), ""]
     for rule in SHOWN:
         ov = [1 for rr in size.values() for i in (0, 1) if rr[rule][i] > SIZE_LINE]
-        cs = [pw["SQ-both"] - pw[rule] for pw in power.values()]
+        costs = [pw["SQ-both"] - pw[rule] for pw in power.values()]
         lines.append(
-            f"Shown {rule}: cells over the line {len(ov)}; largest power cost {max(cs):.1f}"
+            f"Shown {rule}: cells over the line {len(ov)}; largest power cost {max(costs):.1f}"
         )
     return "\n".join(lines) + "\n"
 
@@ -438,10 +438,31 @@ def past_report() -> str:  # pragma: no cover - needs the cache
     ]
     gs = {g.gid: g for g in gatenull4.load_gates()}
     cut = r2.mi(2009, 1)
+    stored = {"W32": -3.71, "W36": -2.31, "W45": 3.50, "W79 JP": 3.16}
     for gid in ("W36", "W45"):
         g = gs[gid]
         x = gatenull4._x(g.dose, g.months)
         lines.append(one_gate(gid, g.months, g.y, g.z, x, g.lags, g.sign, cut, 24, 24))
+    import gatenull6_rows as g6r
+
+    w = g6r.w32()  # TLT m+2..m+4 on the drought dose, intercept only, NW 3
+    c32 = np.array([r2.mi(d.year, d.month) for d in w.dates])
+    z1 = np.ones((len(c32), 1))
+    lines.append(one_gate("W32", c32, w.y, z1, np.asarray(w.dose), 3, w.sign, cut, 24, 24))
+    import spreadunseen1 as su
+
+    jp = su.build("JP", su.jp_curve())  # 12-month bond excess on the spread, NW 18
+    cj = np.array(jp.rows)
+    yj = np.array([jp.y[m] for m in jp.rows])
+    xj = np.array([jp.dose[m] for m in jp.rows])
+    zj = np.ones((len(cj), 1))
+    lines.append(one_gate("W79 JP", cj, yj, zj, xj, su.LAGS, su.SIGN, cut, 24, 24))
+    lines += [
+        "",
+        "Stored t (gate records): "
+        + ", ".join(f"{k} {v:+.2f}" for k, v in stored.items())
+        + ". W53, W73: panel gates, both fixes undefined (n/a).",
+    ]
     return "\n".join(lines) + "\n"
 
 
