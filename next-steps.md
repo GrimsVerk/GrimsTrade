@@ -650,6 +650,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     outcome with persistent controls (shift-wave-1's machinery); W83 sat at rank 1 shifted, 3
     phase.
   - WIDER (wide-51, low prior): a variance outcome on TLT or coins with macro / on-chain doses.
+- DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
+  study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
+  IAAFT of W83's dose, linear trend, random walk; ln RV, level RV, no-variance-control
+  designs). The full gate rule is sized (2.1-3.5% stationary, 4.2-5.0% trending), the phase rank
+  is sized (4.7-6.2%), the shifted rank alone is 9-25%, and the NW t is not sized for persistent
+  doses (P(t <= -2) 6.4% at W83's acf, 4.5% for W83's spectrum; NW 24 still 4.3%). Skew is not
+  the cause (level RV is better sized). No rule change; W83 unchanged.
+  - Proposal for the owner (not adopted, variance-null-1): in variance-outcome gates with a
+    persistent dose, read a shown cell's t against about abs 2.5, not 2.
+  - DEEPER (variance-null-1): power of "both" + t against phase rank + t on W83's design with a
+    planted slope (prices the "phase-only" option the card's rule (e) raised); card first.
+  - DEEPER (variance-null-1, conditional): detrended surrogates for trending doses (phase and
+    IAAFT both 9.5% on a linear trend); only if a future variance gate's dose has end gap > 1.
 
 ## Lane queue (each from `main`)
 
