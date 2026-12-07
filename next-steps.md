@@ -1095,6 +1095,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- DONE regime-null-3 (DEEPER methods lane, confirmatory, PR #378; `research/regime-null-3.md`):
+  regime-null-2's t-null (TN) under a fixed cut list K = (2009-01-01) for every gate, fresh seed
+  7301, 3,000 nulls a cell, W88's design added, the gate's phase / IAAFT legs sized. Verdict
+  under the card: **not proposed**. TN alone sits at the line on the dip cells (D46f D 7.7%,
+  D46 D 7.4%; SE 0.5); D86f R comes in under it (7.0 / 7.1%). In the full rule TN-both holds
+  size (max 4.4%) but gains nothing on the weekly designs and loses 6.4 points on D46; the
+  kill-only K (SQ-both and TN) loses 6.9 there. Post hoc: the status-quo full rule SQ-both is
+  oversized on D46's 2009 step (10.2%) and dip (9.4%). Counts unchanged.
+  - DECIDE (lead, regime-null-3): accept a 6.9-point power cost on slow monthly doses for K
+    (fixes SQ-both's 10.2% / 9.4% on D46 S / D), or leave the gate as it is.
+  - DEEPER (regime-null-3): K on the panel DK designs and on the real rows of the slow monthly
+    gates, or a cheaper kill for that class (the #272 flag made gating when the dose has a 2009
+    step); card first.
+  - DEEPER (regime-null-3, low): a dose-derived cut (one change point in the dose, fixed rule)
+    sized on the dip cells, per-sim index maps, fewer sims.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
