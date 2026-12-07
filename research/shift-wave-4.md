@@ -2,7 +2,7 @@
 
 Methods lane `shift-wave-4`, 2026-12-07 (UTC, about 15:00-15:30; DEEPER, simulation, descriptive;
 desktop cache). Branch `shift-wave-4` (from `main` 0c3b8fa), PR #373. Follow-up of
-shift-wave-3 (#361, in review): "the same size check for a 3-month overlapping outcome (NW 3) on
+shift-wave-3 (#361, merged during this lane): "the same size check for a 3-month overlapping outcome (NW 3) on
 short rows, the design of W72 (333 rows) and W75 (249 rows, acf 0.72, gated on TS alone)".
 Research only: no strategy, no gate, **nothing re-scored, no verdict or count change, nothing
 adopted**. No download (0 bytes); cached files read as they are (wide-44's EIA files, wide-46's
