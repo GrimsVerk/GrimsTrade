@@ -115,7 +115,7 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
   agreeing. But it is one series in one market; the nearest earlier calendars come within 0.3 of
   the true t; the dry run flagged the 2009 cut on the easy side; and post hoc the relation is
   t +2.41 in 1965-2008 and t -1.77 in 2009-2025. A kill-only pass does not reach the family bar
-  (smallest rank p 1/41 = 0.024 against 0.10 / 136 = 0.00074): nothing changes in the book. As
+  (smallest rank p 1/41 = 0.024 against 0.10 / 137 = 0.00073): nothing changes in the book. As
   with the five earlier kill-only passes, it needs a replication fixed before it is run (below).
 - **W100 `noncore-funding`: dead.** The noncore share of bank funding does not forecast the US
   market's next month beyond what its own earlier values and its surrogates do; the as-known
@@ -142,6 +142,8 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
   descriptive by rule; for W99 the post hoc split above is the honest reading.
 - No replication was fixed on the card for either gate (no cached bank balance-sheet series for
   another market).
+- FRED / ALFRED use is under review by a separate lane (fred-exit-1; owner rule 2026-12-07:
+  only uses the terms allow); no action here, the verdicts are not expected to change.
 
 ## Counting
 
@@ -149,11 +151,13 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
   assets as the price of risk; reviewer options W39's `bank-capital-premium` or W51's credit-boom
   mechanism); **W100 under W99's mechanism** (the same risk appetite read from the funding side;
   reviewer option W39's for both).
-- As proposed, on `main` after wide-59 (#387; 135 mechanisms, 96 gates): **136 mechanisms, 29
-  tested by a strategy, none passed; 98 gates (plus W99 and W100), six kill-only passes (W32,
-  W36, W45, W53, W73, W99), five killed by their replications, W99 unreplicated; bar 0.10 / 136 =
-  0.00074.** If W99 goes under W39's or W51's mechanism: 135 mechanisms, 98 gates, bar 0.00074.
-  The lead decides.
+- **Lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W99 counted new
+  (intermediary risk appetite read from bank portfolio composition); W100 under W99's
+  mechanism.** On `main` after wide-61 (#390; 136 mechanisms, 98 gates): **137 mechanisms, 29
+  tested by a strategy, none passed; 100 gates, six kill-only passes (W32, W36, W45, W53, W73,
+  W99): five killed by their replications, W99 pending its replication R99 (queued as a lane,
+  carded before any number: another country's bank government-securities share against that
+  market, pre-2008 rows gating); bar 0.10 / 137 = 0.00073.** Nothing changes in the book.
 
 ## Follow-ups (not done here)
 
@@ -166,6 +170,6 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
   replication sample after 2008 would be expected to fail under the regulatory reading, so a
   pre-2008 foreign sample is the fair test, with the post-2008 rows a shown cell.
 - WIDER: S4 broker-dealer asset growth (Adrian, Moench and Shin; Z.1 quarterly 1952-), only as
-  a quarterly design and under W99's mechanism if W99 is counted new.
+  a quarterly design and under W99's mechanism (W99 counted new, lead's call).
 - DEEPER for W100: none. Do not redo W99 or W100 with other windows, shares, detrending lengths,
   horizons, vintages or sub-periods; the post hoc split is shown, not a gate.
