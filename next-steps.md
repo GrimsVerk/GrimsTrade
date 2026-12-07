@@ -563,7 +563,7 @@ desktop lanes. A desktop lead may run beside it: do not reuse the lane names bel
   - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
   - DEEPER (shift-wave-1): a dependence-corrected shifted p-value (effective number of placebos from the family's own smoothness), sized on this lane's stored design first; low priority while "both" holds.
   - WIDER (shift-wave-1; needs the desktop cache): the same paired study on a panel DK design with an own-normed dose (W39, W55, W56).
-- DONE wide-50 (WIDER; 2026-12-07 about 07:50-08:45 UTC; cloud; record `research/wide-50.md`,
+- DONE wide-50 (WIDER; 2026-12-07 about 07:50-08:35 UTC; cloud; record `research/wide-50.md`,
   card `research/cards/wide-50.md`): of wide-49's two carried candidates, **M8
   `forecaster-switching` is filtered on the card** (F1: a published survey and a contrarian
   mispricing, wide-20's P10 logic; F2 as a story; as a low-premium state it is W45's class,

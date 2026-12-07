@@ -1,6 +1,6 @@
 # Wide 50: one carried candidate gated (W81 `capacity-drop`, a kink in the utilisation premium on real-time data: fails, wrong sign), the other filtered (M8); eleven mechanisms from infrastructure engineering, scheduling theory, coding theory, sedimentology, geomorphology, bibliometrics, ethology, anaesthesiology, naval architecture, pharmacodynamics and the thermodynamics of computation scored before any price
 
-Lane `wide-50` (WIDER, cloud lead), 2026-12-07 (UTC, about 07:50-08:45). Branch `wide-50` (from
+Lane `wide-50` (WIDER, cloud lead), 2026-12-07 (UTC, about 07:50-08:35). Branch `wide-50` (from
 `main` 3bbcc80; `main` 478a6f2, shift-wave-1, merged in before the record), PR into `main`.
 Research only: fake money, keyless public data, no change to the gym, the daily runner or the
 live strategies. Train only: no return after 2025-10. Inputs fetched in the cloud container on
@@ -40,8 +40,8 @@ Full reasoning on the card. In short:
   the series' own ten-year norm instead (the critical density of the fundamental diagram sits
   mid-range; the utilisation rate at which price pressure was found to start was about the
   long-run mean). The series is manufacturing utilisation (monthly from 1948) and the dose is
-  read as known from the Philadelphia Fed's real-time vintages (1979-08 on; ALFRED has `TCU`
-  vintages from 1996 only).
+  read as known from the Philadelphia Fed's real-time vintages (1979-08 on; ALFRED has no
+  `TCU` vintage at 1990-12-31, one at 1996-12-31).
 - **A precedent wide-49 did not cite**: wide-22's Q1 `kingman-bottleneck` is the same
   nonlinearity near the ceiling, filtered there as a duplicate of W36's channel, with the class
   "parked with W36". W81 is therefore a test inside a dead class, run because the carried
@@ -173,7 +173,8 @@ passes (W32, W36, W45, W53, W73), each killed by its replication; family bar p <
 ## Part B. Eleven mechanisms from unused fields, scored before any price
 
 Claims, doses, sources, dating and outcomes are on the card, one paragraph each; scores by
-wide-11's filters and wide-10's six points. None is gated in this lane.
+wide-11's filters and wide-10's six points. None is gated in this lane. The literature facts
+behind them are from memory (marked `[memory]` on the card), not checked today.
 
 | # | Candidate (field) | Score | Counts under | Status after this lane |
 |---|---|---:|---|---|
