@@ -1137,12 +1137,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   2025-12 is flagged (the 2025-12-19 extra listed as not counted); the old code stopped checking
   TLT. Tests: extra-only month flagged, regular plus extra normal, weekend-shifted 15th not
   flagged, 7/8-day tolerance edges. Still not wired into the runner (OWNER item above stands).
-  - CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
+  - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
   - divcheck-2 merged; wiring into the runner remains an OWNER decision (with the TLT
     2026-12-01 missing distribution).
-  - CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
+  - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
     timing or cadence) still exits 0, with only a "Not checked" line. Seen in a review with
     synthetic data: a monthly fund that moves its pay date for more than a quarter of the
     months, or one with extras in a third of its months (the cadence step: median gap 18
@@ -1283,6 +1283,62 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     tested by a strategy, 96 gates, five kill-only passes, bar 0.10 / 135 = 0.00074. The
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
+- DONE eng-divcheck-3 (engineering, offline; no try logged; runner untouched; PR #384):
+  #377's review items in `scripts/check-distributions.py`. (1) New exit 3 "needs a look" (nothing
+  missing, but a ticker that stores distributions is not checked, or a month was counted on a row
+  more than one session off the learned window), with a "Needs a look:" result line; exit codes
+  0/1/2/3 are in the docstring and `--help`. (2) The window is learned only from fully stored
+  months with exactly one distribution, as the narrowest run of sessions holding 4/5 of them, so
+  up to one month in five (a late regular row, or an extra-only month near the window) cannot
+  widen it for every other month; four or fewer months: nothing left out. An extra within 7 days
+  of the window still cannot be told from a late regular row: that month counts as present, noted
+  late/early, and exits 3. (3) The cadence uses one ex-date per paying month, so extras in a third
+  of the months no longer break it. (4) A moved pay date: if from some month on at least 3 months
+  fit their own window and at least 3/4 of the (at least 3) earlier months lie more than a session
+  outside it, the window is learned from that month on, the summary says "pay date moved", and
+  earlier months are not checked; until 3 months on the new calendar are fully stored they show
+  as MISSING (exit 1). Old vs new on synthetic records: scattered pay dates and gaps in a third of
+  the months, exit 0 -> 3; extras in a third of the months, not checked -> learned (gaps flagged);
+  an extra-only month on session 4 widened the window to 1-4 and hid a later gap (exit 0) -> window
+  1, gap MISSING; moved last 4 months, 4 false MISSING -> learned; moved last 10/12, not checked
+  (exit 0) -> learned. On `origin/paper-trail` (bars to 2026-12-04): TLT 2026-12 MISSING (exit 1)
+  as before; SPY window 14-15 (was 13-15; its one session-13 month left out, deadline unchanged),
+  QQQ 15-16 (was 14-16); GLD pays none. Counts unchanged. Still not wired into the runner (OWNER).
+  - OWNER (when wiring): exit 3 also fires for a newly added ETF with fewer than 4 stored
+    distributions (too little history) until it has some; treat 3 as a note, not a failure, or
+    skip young tickers.
+  - Lead's call (review of #384): a month counted on a late/off-window row keeps exiting 3;
+    otherwise an extra near the window would hide a gap at exit 0.
+  - DONE (fix below). CODE (eng-divcheck-3 review, before wiring; was "low priority"): months before a learned
+    move are not checked at all, and `_move` fires without a real move on "nth weekday"
+    calendars (SPY/QQQ's own: the 3rd Friday drifts over sessions 11-15 from year to year).
+    Synthetic 3rd-Friday quarterly records, no move planted, show a "pay date moved" summary at
+    some record lengths (e.g. a record starting 2024 from 2027-09 on). In a 3000-record fuzz
+    (monthly/quarterly/semiannual, nth-weekday or fixed-session, one dropped row, random extras)
+    181 records showed a false move and 60 that exited 1 on main (a real gap) exit 0 here, the gap
+    lying before the "move". Checking months before `since` against the old window
+    (`Cadence.before`) instead of skipping them takes that to 0 in the same fuzz (3 tests that
+    assert "earlier months are not checked" would change). Also: on clean 3rd-Friday records
+    the 4/5 window plus one session of slack notes "early" rows (exit 3) at about half of the
+    record lengths when the record starts in 2024; expect SPY/QQQ exit 3 notes from ~2027-28.
+  - DONE eng-divcheck-3 review fix (same PR, commit 89a79ef): months before a learned move are
+    checked against the window learned from them (`Cadence.before`; noted "before the move"),
+    and a move also needs those earlier months to fit a window of their own (a fuzz record had
+    an old window of sessions 8-21, from two months plus an extra-only one, that let an extra
+    stand in for a gap). Tests: review case F (gap 2023-05, move from 2024-01: exit 1), the
+    scattered-earlier-months record, the 3 moved-pay-date tests now assert earlier months are
+    checked, and a seeded 400-record fuzz against #377's script (git 2acbae0): no record #377
+    flags exits 0 (all 6 new or changed tests fail on bd3dc79). Own fuzz, 9000 records, no move
+    planted: 1 -> 0 none, 1 -> 3 16 (unchecked), 0 -> 1 126, every one a month with no regular
+    row; with moves planted (20%), each 1 -> 0 record is a #377 false MISSING on a row paid on the
+    new calendar. Still about 4% of no-move records print a false "pay date moved" summary
+    (harmless to the exit code now). On paper-trail: TLT 2026-12 MISSING, exit 1, unchanged.
+  - CODE (eng-divcheck-3 review, before SPY/QQQ notes appear ~2027-28): model "nth weekday"
+    payers as a calendar-day offset from an anchor weekday (SPY: the 3rd Friday, Thursday when
+    that Friday is a holiday as on 2026-06-18; QQQ: the Monday after the 3rd Friday, which is the
+    3rd Monday in Sep 2026 and the 4th in its other months, so "same weekday-of-month" alone
+    does not fit QQQ), with per-month session windows, and run `_move` in offset units. Not done
+    here: not cheap (per-month windows, holiday mapping, move detection in new units).
 
 - DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
   #347's 26 markets, fitted monthly trends on rulec-speed-2's GJR (AR(1) drift, switching drift)
