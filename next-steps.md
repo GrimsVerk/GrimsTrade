@@ -1095,6 +1095,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- IN PROGRESS summary-25 (summary lane; branch `summary-25`): fold #369 rulec-speed-1, #370 wide-57,
+  #372 tally-2, #373 shift-wave-4 (and anything merged meanwhile) into `research/SUMMARY.md`;
+  recount `gate-null.md`; regenerate `BAR.md`.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
