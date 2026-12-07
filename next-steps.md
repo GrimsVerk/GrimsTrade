@@ -593,10 +593,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - DONE eng-ci-3 (both OPEN items of "Cloud lead 2026-12-07"; engineering, no try logged): CI's
   `check` job `timeout-minutes` 15 -> 30 (green runs 8.8-13.2 min; suite not split). The daily
-  count keys a misshapen tries row (cell count not its table's; register rows by their `line`)
+  count keys a misshapen tries row (more cells than its table's; register rows by their `line`)
   on its whole stripped line (`ledger._table_rows` / `_register_rows`, test in
   `tests/test_stats.py`, entry in `docs/DECISIONS.md`). Count over every branch with
-  `paper-trail`'s floor: 5,441 -> 5,471 (+27 visible keys, +3 old cut keys that stay in the
+  `paper-trail`'s floor: +30 (5,448 -> 5,478 at the time; +27 visible keys, +3 old cut keys in the
   append-only floor). Daily dry run: only the "strategies tried" count in the three reports and
   30 more floor lines (all Sharpe null) differ. Register N and bar unchanged.
   Follow-up (optional): splitting the CI suite if runs approach 30 min.
