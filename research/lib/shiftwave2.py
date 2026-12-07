@@ -91,7 +91,8 @@ def own_step(name: str, r: np.ndarray) -> np.ndarray:
         past = (cs[w : w + g] - cs[0:g]) / w
         return cur - past
     if name == "W55":  # 12-quarter log change
-        return cur - r[w - 12 : w - 12 + g]
+        diff: np.ndarray = cur - r[w - 12 : w - 12 + g]
+        return diff
     if name == "W56":  # minus the mean of q-39 .. q (40 values, current included)
         cs = np.cumsum(np.concatenate([np.zeros_like(r[:1]), r]), axis=0)
         mean40 = (cs[w + 1 : w + 1 + g] - cs[w + 1 - 40 : w + 1 - 40 + g]) / 40
@@ -513,8 +514,8 @@ def report() -> str:  # pragma: no cover - needs the run's files
             lines.append(f"- {c}: " + " / ".join(f"{pc[k]:.1f}" for k in ("WA", "A", "LF", "R1")))
         lines.append("")
     hits = rule3(full)
-    ratio = {f"{n} {g}": doc[f"{n} {g} pair"]["ratio"] for n in GATES for g in ("A99", "RW")}
-    share = {f"{n} {g}": doc[f"{n} {g} pair"]["share"] for n in GATES for g in ("A99", "RW")}
+    ratios = {f"{n} {g}": doc[f"{n} {g} pair"]["ratio"] for n in GATES for g in ("A99", "RW")}
+    shares = {f"{n} {g}": doc[f"{n} {g} pair"]["share"] for n in GATES for g in ("A99", "RW")}
     close = False
     for n in GATES:
         nmed = [doc[f"{n} {g}-N"]["med_WA"] for g in ("A99", "RW")]
@@ -522,7 +523,7 @@ def report() -> str:  # pragma: no cover - needs the run's files
             lv = doc[f"{n} {g}-L"]["med_WA"]
             if any(abs(lv - x) <= 0.2 * x for x in nmed):
                 close = True
-    r4 = rule4(ratio, share, close)
+    r4 = rule4(ratios, shares, close)
     lines += [
         "## Card rules",
         "",
