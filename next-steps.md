@@ -490,6 +490,15 @@ summary-20 itself (era-oos-1, the last research lane of the run, merged as #336)
 **Handoff.** Run lead 3 ended at the weekly reset 2026-12-03 09:00 UTC (plus wrap-up); next lead:
 start from the follow-up list; owner calls waiting: Open decisions 3, 5-11.
 
+## Cloud lead 2026-12-07 (cloud container; no data cache, package registries only)
+
+The owner's desktop is off; this session runs in a cloud container without `<cache_root>` and
+without access to data hosts, so only lanes that need neither can run here. Branch
+`claude/cloud-container-continuation-rq7pv3` (the only branch this session may push).
+- IN FLIGHT: eng-rows-1 = Lane queue 5(h): a test that flags `research/tries.md` rows with the
+  wrong number of cells, and the note on how to write an absolute value in a row.
+- Left for a lead on the desktop: every research follow-up above (all need the cache).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
