@@ -162,6 +162,13 @@ co-moving" (**wrong**: t correlation -0.05 despite the shared dose). Check E all
 - Inherits tally-1's / tally-2's / panel-power-1's limits: PS error model (real outcome fixed,
   doses drawn), lag-0 linear plant, real controls not moved, each gate its own planted term, and
   tally-2's own failed checks inside F8 (its calibrated curve shown).
+- **Added by tally-4 (post hoc, no number changed):** the joint-below-independent bond result
+  (J2 1.66% against 1.85%) rests on the common-phase draw keeping cross-country spectra
+  conditional on fixed outcomes: each draw gives every dose column one common phase per frequency
+  while every gate's real outcome stays fixed, so the negative t correlations come from how the
+  drawn doses line up against the same fixed outcomes, and a draw that also moved the outcomes,
+  or kept only within-country spectra, could put the joint fail share at or above the
+  independent product.
 
 ## Do not redo
 
