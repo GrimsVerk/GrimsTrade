@@ -159,11 +159,17 @@ median +0.74, max +3.30):
    the 12-month outcome and 48 on the 1-month outcome (rough, post hoc: 1 / P(rank 1) - 1).
 4. **At the gate's level the rule holds on W80's design and "both" holds everywhere.** With
    t >= 2 the shifted rank passes 2.0-4.6% of null doses on D80 (N arms; the t alone 2.4-6.2%)
-   and 1.8-2.7% on the 1-month outcome, but **5.9-6.4% on W51's 406 rows** (above 4.9% by more
-   than 2 MC SE; the NW t alone passes 7.5-7.7% there and the shifted rank removes little).
+   and 1.8-2.7% on the 1-month outcome, but **5.9-6.4% on W51's 406 rows** (mirror side
+   6.3-7.7%; above 4.9% by more than 2 MC SE; the NW t alone passes 7.5-7.7% there, abs t >= 2
+   in 15-17%, and the shifted rank removes little).
    With the nested IAAFT rank as well ("both", which the rule already requires for these
    doses, acf 0.94-0.97): **1.5-3.5% on D80, 3.3-3.8% on D51** (MC SE 0.4-0.6), mirror side
    1.7-4.4%. The IAAFT rank alone is at 4.1-5.5% (mirror 3.8-6.2%), nominal within noise.
+   Beside (post hoc): the NW 12 t itself is wide on W80's design for a dose with W80's
+   spectrum, SD 1.19 and abs t >= 2 in 8.7-9.1% of null draws. W80's own 40 IAAFT surrogates
+   (rebuilt exactly: SD 0.94, one of 40 past abs 2, rank 39 of 41) were a narrow sample of that
+   null: only 4% of blocks of 40 surrogates are that narrow. A family of 40 measures its own
+   width poorly (5 / 95% of the block SD: 0.95 / 1.38); the rank is what it is for.
 5. **No other choice of shifts is sized.** Stopping short of the window (near half) is worse
    than the full family (12-28% at rank 1 of 21), the far half no better (9-28%), and shifts
    beyond two windows (FAR40) are 7.3-23.0% for own-normed doses and 8.8-36.5% for level doses
@@ -222,7 +228,8 @@ points, **wrong** on D51: 5.9-6.4%), "both" under 3% (**roughly**: 1.5-3.8%), IA
 - WA is one definition of "wave" (two harmonics); A, LF and R1 are shown beside it. Reading
   rule 2 asks four statistics to sit inside a 90% band each, which a null family fails fairly
   often; W80 fails it on LF by 1.5 points of percentile.
-- "Independent placebos" and the thinned family are post hoc and rough.
+- "Independent placebos", the thinned family and the rebuilt W80 surrogate family are post
+  hoc; the first is rough.
 - The 40-minute compute limit was read as wall time (20.5 minutes on three workers; 53
   CPU-minutes).
 
