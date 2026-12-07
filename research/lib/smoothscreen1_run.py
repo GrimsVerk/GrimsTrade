@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import smoothscreen1 as ss  # noqa: E402
-from snaps import YAHOO_1D_PIN  # noqa: E402
+from snaps import FRENCH_PIN, SHILLER_PIN, YAHOO_1D_PIN  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 LAST_YM = 2025 * 12 + 9  # 2025-10: nothing later is screened (held-out year from 2025-11-11)
@@ -131,7 +131,7 @@ def cut(d: dict[int, float], lo: int | None = None, hi: int | None = None) -> di
 def load_shiller(root: Path) -> list[Item]:
     import xlrd  # type: ignore[import-untyped]
 
-    sh = xlrd.open_workbook(str(root / "shiller/2026-11-12/ie_data.xls")).sheet_by_name("Data")
+    sh = xlrd.open_workbook(str(root / SHILLER_PIN / "ie_data.xls")).sheet_by_name("Data")
     p: dict[int, float] = {}
     tr: dict[int, float] = {}
     gs: dict[int, float] = {}
@@ -600,7 +600,7 @@ def _french_rows(z: Path, member_hint: str = "") -> tuple[list[str], dict[int, l
 
 def load_french_us(root: Path) -> list[Item]:
     out = []
-    head, rows = _french_rows(root / "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip")
+    head, rows = _french_rows(root / FRENCH_PIN / "F-F_Research_Data_Factors_CSV.zip")
     im, irf = head.index("Mkt-RF"), head.index("RF")
     mk = {}
     for k, v in rows.items():
@@ -631,7 +631,7 @@ def load_french_us(root: Path) -> list[Item]:
                 )
             )
     # daily: market and the 10 industries (insure-1, pooled-1)
-    head, rows = _french_rows(root / "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip")
+    head, rows = _french_rows(root / FRENCH_PIN / "F-F_Research_Data_Factors_daily_CSV.zip")
     im, irf = head.index("Mkt-RF"), head.index("RF")
     days = sorted(k for k in rows if date(k // 10000, k // 100 % 100, k % 100) <= LAST_DAY)
     lev, cur = [], 1.0
@@ -640,7 +640,7 @@ def load_french_us(root: Path) -> list[Item]:
         lev.append(cur)
     dd = [date(k // 10000, k // 100 % 100, k % 100) for k in days]
     out.append(daily_item("French US", "Market daily", dd, lev))
-    head, rows = _french_rows(root / "french/2026-11-12/10_Industry_Portfolios_daily_CSV.zip")
+    head, rows = _french_rows(root / FRENCH_PIN / "10_Industry_Portfolios_daily_CSV.zip")
     days = sorted(k for k in rows if date(k // 10000, k // 100 % 100, k % 100) <= LAST_DAY)
     dd = [date(k // 10000, k // 100 % 100, k % 100) for k in days]
     for j, n in enumerate(head):
