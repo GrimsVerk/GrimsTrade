@@ -561,8 +561,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the file sits on blocked `img1.wsimg.com`); blocked by the proxy: `api.bls.gov`,
   `wikimedia.org`, `www.acli.com`.
 - Open follow-ups from wide-49 (not run; full text in the record):
-  - WIDER: M6 `capacity-drop` (score 5; a hinge of FRED `TCU`, 1967 on; W36's mechanism, low prior).
-  - WIDER: M8 `forecaster-switching` on the Livingston Survey (Philadelphia Fed; about 146 surveys, kill-only; settle F1 on the card first).
+  - WIDER: M6 `capacity-drop`: DONE, gated as W81 by wide-50 below (fails, wrong sign).
+  - WIDER: M8 `forecaster-switching` on the Livingston Survey: DONE, F1 settled by wide-50 below (filtered, not gated).
   - WIDER: M3 `order-bullwhip` if a keyless pre-1992 orders and shipments series exists on an allowed host (W48's mechanism).
   - DEEPER (method): the wave in k of the shifted family: DONE, shift-wave-1 below.
   - DEEPER (cloud data, owner or lead): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
@@ -588,6 +588,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (shift-wave-1): the 0.8 line for "both" on overlapping outcomes: doses with acf 0 to 0.8 on short 12-month designs (200-400 rows), "t >= 2 and shifted" against "both"; card first.
   - DEEPER (shift-wave-1): a dependence-corrected shifted p-value (effective number of placebos from the family's own smoothness), sized on this lane's stored design first; low priority while "both" holds.
   - WIDER (shift-wave-1; needs the desktop cache): the same paired study on a panel DK design with an own-normed dose (W39, W55, W56).
+- DONE wide-50 (WIDER; 2026-12-07 about 07:50-08:35 UTC; cloud; record `research/wide-50.md`,
+  card `research/cards/wide-50.md`): of wide-49's two carried candidates, **M8
+  `forecaster-switching` is filtered on the card** (F1: a published survey and a contrarian
+  mispricing, wide-20's P10 logic; F2 as a story; as a low-premium state it is W45's class,
+  score 3) and **M6 is gated as W81 `capacity-drop`**, with the knot moved before any outcome
+  from the own past 90th percentile (active in one to five spells: no test) to the ten-year
+  norm, on manufacturing capacity utilisation as known (Philadelphia Fed real-time vintages,
+  1979-08 on). **W81 fails on the sign**: hinge beside the gap, French Mkt-RF m+2..m+13, 543
+  rows 1979-2024, b_H +1.69% per point, t +1.00 against predicted b_H < 0; -t ranks 28/41
+  shifted and 27/41 phase (both gating; IAAFT 30/41 shown). Linear gap alone t -0.55; wide-49's
+  own threshold +0.21. Counted under W36's mechanism (wide-22's Q1 `kingman-bottleneck` was the
+  same idea): first written as 128 mechanisms / 80 gates on the cloud's main; on today's main (after #344, #349, #350) W81 makes 131 mechanisms (unchanged by W81), **85 gates**, bar 0.10 / 131 = 0.00076 (the record and gate-null's wide-50 section give the 130 / 82 count at the 4f0cb57 merge; summary-22 reconciles). W80's result file rebuilt
+  byte for byte from the cache first. Do not redo W81 with other knots, norms or horizons; do
+  not gate M8 as a contrarian sentiment dose.
+- wide-50 part B: eleven mechanisms from fields no wide lane used (infrastructure engineering,
+  scheduling theory, coding theory, sedimentology, geomorphology, bibliometrics, ethology,
+  anaesthesiology, naval architecture, pharmacodynamics, thermodynamics of computation), scored
+  before any price, none gated; eight are a tested mechanism in other words or fail a filter.
+- Open follow-ups from wide-50 (not run; full text in the record):
+  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: FRED `A782RC1Q027SBEA` quarterly 1947 on and `K1GTOTL1ES000` annual 1925 on; ALFRED vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
+  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, FRED `BOGZ1FL104140006Q`, usable from 1952; ALFRED vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
+  - DEEPER (method): gates whose dose is a transform of a variable that stays in the regression (a kink, an interaction): the plain shifted family was tight and off-centre on W81 (SD 0.51, all 40 at or above -0.01), the pair-shifted one wider and off-centre too (SD 1.35, median +1.43); a planted-null size study with shift-wave-1's machinery, and the pair shift as the carded family for such gates.
+  - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
+- Cloud data facts found by wide-50 (2026-12-07): blocked by the proxy: `coinmetrics.io` (the API host `community-api.coinmetrics.io` is reachable and has no robots.txt); the Philadelphia Fed's real-time workbooks and Livingston files are reachable (robots.txt disallows `/api/` and search only).
+- OPEN (needs the desktop: a workflow change needs the daily dry run): CI's `check` job on `main` hit its 15-minute `timeout-minutes` once on 2026-12-07 (3bbcc80; green runs take 8-13 minutes, the re-run passed in 13): raise the limit in `ci.yml` or split the suite.
 
 ## Desktop lead 2026-12-07
 
@@ -660,6 +685,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair
   (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
   FX + commodities only (chosen after seeing classes) needs new markets and its own card.
+- #341 wide-50 taken over by the desktop lead at 10:30 UTC (main merged in, counts updated,
+  desktop reproduction: not run). Counts after W81 (under W36's mechanism): 130 mechanisms
+  (unchanged; 129 if W82 is counted under W38's), 29 tested by a strategy, 82 gates (main's 81
+  plus W81), bar 0.10 / 130 = 0.00077; first written as 128 / 80 on the cloud's main. The
+  reproduction could not run without a download: the gate's dose is the Philadelphia Fed
+  real-time workbook `cumMvMd.xlsx` (manufacturing capacity utilisation, vintages 1979-08 on),
+  which is not in the desktop cache; FRED `TCU` feeds only shown cell 10, and the gate also
+  reads `CUMFNS` (cell 9) and French files under `french/2026-12-07/` (the desktop has
+  `french/2026-11-12/`, months to 2025-12). Nothing fetched; the record's cloud numbers stand.
+  - Follow-up (lead's call, small): allow one fetch of `cumMvMd.xlsx` (about 1 MB; robots.txt
+    read by wide-50) plus FRED `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
+    re-run `research/lib/wide50.py` and compare `results/capacity-drop.md` with the record.
 
 - DONE panel-power-1 (DEEPER methods lane; PR #348; Lane queue 14(g1) power part and
   shift-wave-2's power follow-up; descriptive, no verdict or count change, nothing adopted):
