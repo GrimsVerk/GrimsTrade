@@ -292,7 +292,7 @@ def check(variant: str) -> str:  # pragma: no cover - needs the cache
             d = cl.designs[n]
             ex = expect.get(n)
             ok = ex is None or abs(d.real_t - ex) < 1e-3
-            ok_all &= ok
+            ok_all &= bool(ok)
             L.append(f"| {n} | {len(d.p.y):,} | {o} | {d.grid.shape[0]} | {d.real_t:+.4f} | "
                      f"{'-' if ex is None else f'{ex:+.3f}'} {'ok' if ok else 'NO'} |")  # fmt: skip
         real = {n: cl.on_union(n, cl.designs[n].grid) for n in cl.names}
@@ -314,7 +314,7 @@ def check(variant: str) -> str:  # pragma: no cover - needs the cache
                                              cl.on_union(b_, dd[b_][:, :, k]))
                                 for k in range(dd[a].shape[2])])  # fmt: skip
                 ok = abs(sim.mean() - rr) <= TOL_A
-                ok_all &= ok
+                ok_all &= bool(ok)
                 pairs[f"{a}-{b_}"] = [rr, float(sim.mean())]
                 j2m = j2.get(f"{a}-{b_}", [math.nan, math.nan])[1]
                 rows_a.append(f"| {a}-{b_} | {common:,} | {rr:+.3f} | {sim.mean():+.3f} | "
@@ -325,7 +325,7 @@ def check(variant: str) -> str:  # pragma: no cover - needs the cache
           "", f"| Pair | common cells | real | {variant} mean | 5-95% | tally-2 J2 mean | "
           f"within {TOL_A} |", "|---|---:|---:|---:|---|---:|---|", *rows_a,
           "", f"Checks 1 and (a) pass: **{'yes' if ok_all else 'NO'}**.", ""]  # fmt: skip
-    (cache_dir() / f"check-a-{variant}.json").write_text(json.dumps({"ok": ok_all, **pairs}))
+    (cache_dir() / f"check-a-{variant}.json").write_text(json.dumps({"ok": bool(ok_all), **pairs}))
     return "\n".join(L) + "\n"
 
 
@@ -396,7 +396,7 @@ def marginals(variant: str) -> tuple[str, dict[str, Any]]:  # pragma: no cover
             zs.append(z)
             cells.append(f"{100 * a:.1f} ({100 * b:.1f}) / {z:+.1f}")
         zs_all += zs
-        size_ok &= pj[0].mean() <= 0.05
+        size_ok &= bool(pj[0].mean() <= 0.05)
         js[n] = {"joint": (100 * pj.mean(axis=1)).tolist(), "z": zs, "n": [nj, no]}
         L.append(f"| {n} | {nj:,} / {no:,} | " + " | ".join(cells) + " |")
     ok, k, lim = b_pass(zs_all)
