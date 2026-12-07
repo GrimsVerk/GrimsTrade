@@ -1406,4 +1406,4 @@ counted). **131 mechanisms (128 + W82, W83, W84), 29 tested by a strategy, none 
 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family
 bar p < 0.10 / 131 = 0.00076.** The counting calls (W80, W82, W83, W84 new; W81 under W36's, W85
 under W22's) are the lead's, reversible by the owner. The design table at the top of this file
-lists gates through W79 only; W80-W85 are in their count sections.
+lists gates through W79, plus R64; W80-W85 are in their count sections.

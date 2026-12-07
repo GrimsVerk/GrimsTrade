@@ -265,7 +265,7 @@ and run this repo; open pull requests are listed under "Still open".
   `docs/DECISIONS.md`). **A failed panel gate is weaker evidence than it looks** (#348): the
   full panel rule detects a true partial R^2 of 1% only 32-55% of the time (80% power needs
   1.8-3.8%), so a long run of panel fails rules out large effects, not small ones; each new
-  panel gate card now states its design's MDE (descriptive, lead's call). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
+  panel gate card now states its design's MDE (descriptive, lead's call, reversible by the owner). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
   #298's rule, just (91st percentile; Sweden), and that weight is Sweden's dose and returns
@@ -322,14 +322,14 @@ and run this repo; open pull requests are listed under "Still open".
 
 The desktop lead took over from the cloud lead at 08:30 UTC and merged eleven PRs: five gates
 (W81, W82, W83, W84, W85) and one replication (R64), all failed; four methods lanes
-(descriptive, nothing re-scored; one descriptive card line adopted), one strategy lane, one
+(descriptive, nothing re-scored; one descriptive card line adopted), two strategy lanes (fastcap-nonstock-1, combo-3), one
 engineering lane. Counting calls by the lead, each reversible by the owner: W82, W83 and W84 new
 mechanisms; W81 under W36's, W85 under W22's, R64 under W64's. Counts after all six, checked
 against `gate-null.md` on main (its section "Count on main after summary-22"): **131
 mechanisms, 29 tested by a strategy, none passed; 85 gates, five kill-only passes (W32, W36,
 W45, W53, W73), each killed by its replication; bar 0.10 / 131 = 0.00076** (combo-3 combines
 blocks already counted: no new mechanism). W42, W52 and W67 are unused. Lanes make no new
-Yahoo Finance requests since 10:25 UTC (its robots.txt disallows all agents; see Decisions).
+Yahoo Finance requests (its robots.txt disallows all agents; see Decisions).
 
 - wide-50 (#341, cloud run, merged by the desktop lead): **W81 `capacity-drop` fails on the
   sign** (traffic flow's capacity drop read as a kink in the output-gap premium: the positive
@@ -352,13 +352,13 @@ Yahoo Finance requests since 10:25 UTC (its robots.txt disallows all agents; see
   without the variance controls -3.16, so past variance carries most of it). Both new
   mechanisms by the lead's call, as the card proposed.
 - fall-split-1 (#345, descriptive): **neither the depth of the fall before the exit nor the
-  series' skew explains why the re-entry phase gap flips sign on commodities** (within series
+  series' skew explains why the re-entry phase gap flips sign on commodities and commodity currencies (COM8, CCY4; CCY4's fall-size label by the rule is fragile)** (within series
   deep-minus-shallow +0.08, t 0.80; high-minus-low skew +0.02, t 0.20; the flip shows in almost
   every bin). The main open candidate is now commodity mean reversion after a trend turn on
   futures data (card on new data).
 - eng-ci-3 (#346, engineering): **CI's `check` job limit 15 -> 30 minutes; the daily count keys
   a misshapen tries row on its whole line** (+30 strategies tried in the reports' count, all
-  panel-tdrop-1 lines and three old cut keys; lead's calls, strict direction). Register N and
+  panel-tdrop-1 lines and three old cut keys; lead's calls, strict direction, reversible by the owner). Register N and
   bar unchanged.
 - fastcap-nonstock-1 (#347): **the 10-day volatility cap and the timed re-share are dead on 26
   non-stock daily markets** (Treasuries, floating FX, euro government bond ETFs, single
@@ -368,9 +368,9 @@ Yahoo Finance requests since 10:25 UTC (its robots.txt disallows all agents; see
 - panel-power-1 (#348, methods): **the full panel gate rule detects a true partial R^2 of 1%
   only 32-55% of the time** (W39 / W55 / W56 / W53: 54.5 / 43.2 / 31.5 / 35.8%; 80% power needs
   1.8-3.8%), so a panel fail means "no effect above the design's MDE", not "no effect".
-  **Adopted (lead's call, descriptive only)**: each new panel gate card states its design's MDE;
+  **Adopted (lead's call, reversible by the owner; descriptive only)**: each new panel gate card states its design's MDE;
   never a pass or kill condition. #284's proposal 2 (shifted + S rank) is not adopted: its pass
-  rate rests mostly on its larger size, so a size-matched check comes first.
+  rate appears to rest mostly on its larger size, so a size-matched check comes first.
 - wide-52 (#349): **W84 `leverage-load` fails on the shifted rank** (BTC perpetual funding
   forecasting the next four weeks' BTC variance beyond past variance: t +2.46, IAAFT rank 2 of
   41, but 4 of 41 shifted, the 12-14-week calendars beat it) and **W85 `crowding-load` fails on
@@ -390,7 +390,7 @@ Yahoo Finance requests since 10:25 UTC (its robots.txt disallows all agents; see
 - combo-3 (#352): **the breadth switch is dead** (`tsmom12` while a third or less of the book is
   in trend, equal weight otherwise, alone and under the own-vol rule). Killed by the card's
   insurance rule: `bw-ew` +0.012 against `tsmom12` (z 0.19) but -21.2% in the 2008 window
-  against -3.6%, because TLT and GLD stayed in trend and kept breadth at a half; `bw-ov` +0.025
+  against -3.6%, because (post hoc) TLT and GLD stayed in trend and kept breadth at a half; `bw-ov` +0.025
   (z 0.29). No mechanism or gate; held-out year unspent.
 - `BAR.md` regenerated by this update in the order `research/register/README.md` states
   (register, estimate, register), on main 8d64e6a: 5,518 tries (68 new since summary-21's
@@ -1392,7 +1392,7 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
 
 - **Yahoo Finance.** query1.finance.yahoo.com's robots.txt disallows all agents (read
   2026-12-07). Lanes stopped new requests (cached files stay readable), but the daily runner
-  still fetches ETF prices, dividends and the `^IRX` rate from it (`src/grimstrade/sources.py`,
+  still fetches ETF prices, dividends and the `^IRX` rate from it (`src/grimstrade/sources.py` (also via `rates.py` for `^IRX`),
   `yahoo()` and `yahoo_dividends()`; hourly ETF bars in `intraday.py`): keep it, or move the
   runner to another source.
 - **variance-null-1 proposal (d)** (#351, not adopted): for variance gates with a persistent
