@@ -961,6 +961,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   re-scored.
   - DEEPER (shift-wave-3, low priority): the same size check on a 3-month overlapping outcome
     with short rows (W72's 333, W75's 249 rows; W75 gated on TS alone at acf 0.72).
+    CLOSED 2026-12-07: holds (shift-wave-4, #373).
   - DEEPER (shift-wave-3, low priority): skewed or spiky doses below 0.8 on a short 12-month
     design.
 
