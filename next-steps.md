@@ -663,14 +663,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
   study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
   IAAFT of W83's dose, linear trend, random walk; ln RV, level RV, no-variance-control
-  designs). The full gate rule is sized (2.1-3.5% stationary, 4.2-5.0% trending), the phase rank
-  is sized (4.7-6.2%), the shifted rank alone is 9-25%, and the NW t is not sized for persistent
+  designs). The full gate rule is sized (2.1-3.5% stationary; at the nominal level for trending
+  doses, 5.0% TR, 4.2% RW), the phase rank is not mis-sized (4.7-6.2%), the shifted rank alone is 9-25%, and the NW t is not sized for persistent
   doses (P(t <= -2) 6.4% at W83's acf, 4.5% for W83's spectrum; NW 24 still 4.3%). Skew is not
   the cause (level RV is better sized). No rule change; W83 unchanged.
-  - Proposal for the owner (not adopted, variance-null-1): in variance-outcome gates with a
-    persistent dose, read a shown cell's t against about abs 2.5, not 2.
-  - DEEPER (variance-null-1): power of "both" + t against phase rank + t on W83's design with a
-    planted slope (prices the "phase-only" option the card's rule (e) raised); card first.
+  - OWNER (open proposal, not adopted; lead's call, variance-null-1 card rule 3(d)): card's
+    proposal as written: a stricter t for variance gates with a persistent dose, at the
+    generator's 2.28% quantile (-2.51 AR, -2.36 IV, so about abs 2.4-2.5). Lane's view beside it:
+    (a) also holds (G 2.1-3.5%), so the full rule already keeps its size through the ranks; the
+    stricter bar matters mainly for t read alone (shown cells).
+  - Lead's call (variance-null-1, reversible by the owner): (e) phase-only rejected (trend dose
+    9.4%; the shifted rank brings the rule back to 5.0%): keep "both". Its power study is not
+    queued.
   - DEEPER (variance-null-1, conditional): detrended surrogates for trending doses (phase and
     IAAFT both 9.5% on a linear trend); only if a future variance gate's dose has end gap > 1.
 

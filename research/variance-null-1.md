@@ -1,4 +1,4 @@
-# variance-null-1: on W83's variance design the full gate rule keeps its size (2.1-3.5% for stationary null doses, 4.2-5.0% for trending ones) and the phase rank is sized (4.7-6.2%), but the NW t is not (P(t <= -2) 6.4% at W83's acf, 4.5% for W83's spectrum; longer NW lags do not fix it) and the shifted rank alone is 9-25%; skew is not the cause; no rule change
+# variance-null-1: on W83's variance design the full gate rule keeps its size (2.1-3.5% for stationary null doses; at the nominal level for trending ones, 5.0% TR, 4.2% RW) and the phase rank is not mis-sized (4.7-6.2%), but the NW t is not (P(t <= -2) 6.4% at W83's acf, 4.5% for W83's spectrum; longer NW lags do not fix it) and the shifted rank alone is 9-25%; skew is not the cause; no rule change
 
 Methods lane `variance-null-1`, 2026-12-07 (UTC; DEEPER, simulation, descriptive; desktop).
 Branch `variance-null-1` (from `main` eca34cc), PR #351. Follow-up of wide-51 (#344): "the size
@@ -45,8 +45,9 @@ Rank rates against 4.88%; mis-sized above 7.3%, "clearly" if still above after m
 mis-sized above 3.42%. Mirror side (b > 0) the same within MC error (`results/variance-null-1.md`).
 Null widths: the median SD of a draw's 40 shifted t is 0.85 (AR), 0.37 (RW) against an SD of the
 true t of 1.30 and 2.67: the shifted family is too narrow for persistent doses, as on return
-designs. The phase and IAAFT families track the true t's width (1.25 / 1.26 against 1.30 in AR;
-1.85 against 2.35 in TR).
+designs. The phase and IAAFT families track the true t's width for the stationary doses (1.25 / 1.26
+against 1.30 in AR) but not for the trending ones, where they are too narrow as well (1.85
+against 2.35 in TR, 2.36 against 2.67 in RW): TR is where P, I and F leave the line.
 
 **Skew (VL against V, paired):** the level outcome is not worse; it is a little better sized: T
 1.3 / 4.2 / 3.0% (WN / AR / IV), 1.1-2.2 points below V (paired SE 0.4-0.6); P 3.5-5.0%; G
@@ -54,11 +55,14 @@ designs. The phase and IAAFT families track the true t's width (1.25 / 1.26 agai
 
 **Persistent controls (V0 against V, paired):** dropping rv and rv12 inflates the t and the
 shifted rank (AR: T 20.0%, +13.6 points, SE 0.8; S 19.0%, +5.5; IV: T 7.5%, S 13.1%), while P, F
-and G move by about 1 point or less for the stationary doses (G 2.0-3.5%). The variance controls absorb
-most of the outcome's persistence; what is left still widens the t on V.
+and G move by about 1 point or less for the stationary doses (G 2.0-3.5%). By the card's rule 4
+(beyond 2 paired SE) **the variance controls change the size** of S in every null dose, of T in
+all but WN, and, by small amounts, of F for IV (-1.1, SE 0.5); P for IV (-1.0, SE 0.5) and G for
+AR (+0.8, SE 0.4) sit at 2 SE, not beyond. The variance controls absorb most of the outcome's
+persistence; what is left still widens the t on V.
 
 **Post hoc (not on the card): longer NW lags do not fix the t.** The same doses on V with NW 3, 6,
-12, 24: P(t <= -2) 6.4 / 5.4 / 4.8 / 4.3% (AR), 4.6 / 4.0 / 3.9 / 3.9% (IV), 2.3-2.6% (WN),
+12, 24: P(t <= -2) 6.4 / 5.4 / 4.8 / 4.3% (AR), 4.5 / 4.0 / 3.9 / 3.9% (IV), 2.3-2.6% (WN),
 24.6-32.3% (TR, RW); the t value that is beaten 2.28% of the time is -2.51 / -2.44 / -2.38 /
 -2.36 (AR) and -2.36 .. -2.28 (IV). A persistent dose against a persistent residual has a t null
 wider than NW's at any of these lags on 1,020 monthly rows.
@@ -70,31 +74,39 @@ wider than NW's at any of these lags on 1,020 monthly rows.
   phase or IAAFT family by end gap) carries over to variance outcomes as is. On the trending
   doses G is 5.0% (TR) and 4.2% (RW): at the nominal level, not above the 7.3% line.
 - **(b) Log outcome required: no** (VL clearly mis-sized in 0 of WN, AR, IV).
-- **(c) Surrogate rank not enough: no** (P sized for AR and IV).
+- **(c) Surrogate rank not enough: no** (P not clearly mis-sized in AR or IV).
 - **(d) t bar too low: fires.** T is clearly mis-sized on V for AR (6.4%, SE 0.6) and, just,
-  for IV (4.5%, SE 0.5; 4.5 - 1.0 = 3.5 > 3.42). Proposal (for the owner, not adopted): in
-  variance-outcome gates with a persistent dose, read the t against the generator's 2.28%
-  quantile (about -2.4 to -2.5, from the table) when the t is read alone, i.e. **shown cells past
-  abs 2 are not notable below about abs 2.5**. The gate rule itself needs no change: the ranks
-  bring G down to 2.1-3.5%.
-- **(e) Phase-only: fires as written, but not recommended.** S is clearly mis-sized for AR and IV
-  while P and G are sized there, so on stationary doses the shifted rank only costs power (phase
+  for IV (4.5%, SE 0.5; 4.5 - 1.0 = 3.5 > 3.42). **Card's proposal as written (for the owner,
+  not adopted):** a stricter t for variance gates with a persistent dose, at the generator's
+  2.28% quantile (-2.51 AR, -2.36 IV, so about abs 2.4-2.5). This lane's own view, beside it: (a)
+  also holds (G 2.1-3.5%), so the full rule already keeps its size through the ranks; the
+  stricter bar matters mainly for t read alone (shown cells).
+- **(e) Phase-only: fires as written, but not recommended.** The code read the card's "P and G
+  are sized there" as: S clearly mis-sized in AR or IV, and in both AR and IV P not clearly
+  mis-sized and G at or below 4.88%. S is clearly mis-sized for AR and IV while P is not and G is
+  sized there, so on stationary doses the shifted rank only costs power (phase
   rank with t: 3.8% AR, 4.0% IV). The trending doses show why it stays: the phase family
   is mis-sized for TR (P 9.5%, phase with t 9.4%) and the end-gap switch to IAAFT does not fix it
   (F 9.8%); the shifted rank is what brings "both" back to 5.0%. Dropping the shifted rank would
   trade the trend guard for power on stationary doses; this record recommends keeping "both"
-  (shift-wave-1 kept it for the same reason on return designs). A power comparison is a
-  follow-up.
+  (shift-wave-1 kept it for the same reason on return designs).
 
 ## W83 (descriptive; its verdict does not change)
 
 W83's card rule is the only one that can move it, and nothing here re-runs it. Its shifted rank 1
 of 41 is the kind of event the shifted family gives a persistent null dose 9-14% of the time
 (S for IV and AR); its phase rank 3 of 41 was a fail under a phase family that this study finds
-sized (4.7-6.2%). Its t -1.54 is beaten (t <= -1.54) by 12.1% of AR null doses and 9.4% of IV
-null doses on V. Its shown cells past abs 2 (no rv12 -2.08, revised dose -2.03, level RV -2.24)
-lie inside the null's 2.28% quantile for persistent doses (-2.36 / -2.51 on V; -2.09 / -2.26 on
-VL): they were rightly "noted only". W83 stays dead.
+not mis-sized (4.7-6.2%). Its t -1.54 is beaten (t <= -1.54) by 12.1% of AR null doses and 9.4% of IV
+null doses on V. Its shown cells past abs 2: no rv12 -2.08 and revised dose -2.03 lie inside V's
+2.28% quantile for persistent doses (-2.36 IV, -2.51 AR); level RV -2.24 lies inside AR's VL
+quantile (-2.26) but just past IV's (-2.09). They were noted only under W83's own rule, which
+this does not change. W83 stays dead.
+
+## Lead's calls (after a fresh review that reproduced code and numbers to 1e-12; reversible by the owner)
+
+- (d) goes to the owner as an **open proposal, not adopted**.
+- (e) phase-only is **rejected** (trend dose: phase rank with t 9.4%; the shifted rank brings the
+  rule back to 5.0%): keep "both". The power study of (e) is **not queued**.
 
 ## Guesses against results
 
@@ -117,6 +129,9 @@ VL): they were rightly "noted only". W83 stays dead.
   the nominal level, and other trend shapes (a break, a slow cycle) were not tried.
 - Rates are on the predicted side; the mirror side and the two-side mean agree within MC error.
 - 2,000 draws: MC SE 0.3-0.6 points at 2-7%, about 1 point at 25-30%.
+- The card listed `shiftwave1` among the imports; the code does not import it (it reuses
+  `gatenull2`'s surrogates and NW t, `wide51`'s rows and `wide28.fit` for the check, and writes
+  its own small fitter on shift-wave-1's pattern).
 
 ## Rows logged
 
@@ -125,12 +140,10 @@ no count change.
 
 ## Follow-ups
 
-- **DEEPER (method)**: power of "both" + t against phase rank + t on W83's design with a planted
-  slope (stationary doses), to price proposal (e)'s trade; card first.
 - **DEEPER (method)**: why the surrogate families fail on a linearly trending dose (TR) on this
   design, and whether a detrended surrogate (surrogate of the dose's residual around its line,
   trend added back) restores the size; only if a future variance gate's dose has end gap > 1.
 - **DEEPER (method, cheap)**: the same size table for the next variance-outcome gate's own design
   (other asset, other controls), run before its gate as a dry-run line; the code takes a design.
-- Proposal for the owner (not adopted): (d) read the t of variance-outcome cells against about
-  abs 2.5, not 2, when the dose is persistent.
+- Open proposal for the owner (not adopted, lead's call): (d) a stricter t (about abs 2.4-2.5)
+  for variance gates with a persistent dose, mainly for t read alone (shown cells).
