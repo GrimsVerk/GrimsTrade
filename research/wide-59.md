@@ -141,7 +141,7 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
   new mechanism** (housing-composition risk in the SDF, Piazzesi, Schneider and Tuzel 2007): +1
   mechanism, +1 gate. **W98 counted under W36's mechanism** (the output-gap channel): +1 gate, no
   mechanism.
-- On `main` after W95 and W96 (wide-58, #381; unchanged by #382): 134 mechanisms, 94 gates. After
+- On `main` after W95 and W96 (wide-58, #381; unchanged by #382 and #383): 134 mechanisms, 94 gates. After
   this lane: **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
   and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
   0.10 / 135 = 0.00074.**
