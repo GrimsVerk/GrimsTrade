@@ -1,6 +1,6 @@
 # Wide 49: thirteen mechanisms from physiology, insurance mathematics, control engineering, soil science, traffic flow, forestry, evolutionary game theory, epidemiology of information, immunology, acoustics, optics and central-bank linguistics, scored before any price; the top one gated (W80 `output-variability`, fails, wrong sign)
 
-Lane `wide-49` (WIDER, cloud lead), 2026-12-07 (UTC, 06:05-06:45). Branch `wide-49` (from `main`
+Lane `wide-49` (WIDER, cloud lead), 2026-12-07 (UTC, about 06:05-06:50). Branch `wide-49` (from `main`
 829905f), PR into `main`. Research only: fake money, keyless public data, no change to the gym,
 the daily runner or the live strategies. Train only: no return after 2025-10.
 

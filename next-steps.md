@@ -517,7 +517,7 @@ without access to data hosts, so only lanes that need neither can run here. Bran
   floor on `paper-trail` not read). Whether and how to fix it is the lead's or owner's call.
 - Left for a lead on the desktop: every research follow-up above (all need the cache), and
   queue 5's "other pinned folders" (cannot be checked without the cache).
-- DONE wide-49 (WIDER, Lane queue 4; 2026-12-07 06:05-06:45 UTC; first research lane in the
+- DONE wide-49 (WIDER, Lane queue 4; 2026-12-07 about 06:05-06:50 UTC; first research lane in the
   cloud: allowed list of 20 data hosts, empty cache rebuilt by the lanes): thirteen mechanisms
   from fields no wide lane used (physiology, insurance mathematics, control engineering, soil
   science, traffic flow, forestry, evolutionary game theory, epidemiology of information,
