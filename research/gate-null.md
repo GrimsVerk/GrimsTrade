@@ -1536,7 +1536,27 @@ W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested 
 and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 135 = 0.00074.** Record `wide-59.md`.
 
-## Count after W99 and W100 (wide-60, 2026-12-07; proposal on `main` after W97 and W98 (wide-59, #387); desktop run; W99 new, W100 under W99's mechanism, the lead decides)
+## Count after W101 and W102 (wide-61, 2026-12-07; on `main` after W97 and W98 (wide-59, #387); desktop run; W101 under W48's mechanism, W102 new, lead's call)
+
+W101 `invest-rate` (production-based q-theory, Cochrane 1991: French Mkt-RF of month m+2 on
+ln(real business fixed investment / real output) minus its prior 40 quarters, as known from
+Philadelphia Fed RTDSM quarterly vintages; controls c12, c1, rv; NW 2; 616 monthly rows 1974-05 ..
+2025-08; predicted b < 0) **fails**: t -0.54; rank 31 of 41 shifted (median -1.30, SD 0.73) and
+17 of 41 phase (gating, acf1 0.984, end gap 0.26; IAAFT 13 shown); regime line (cut 2000-01-01)
+no flag, 2009 cut FLAG easy side; halves +1.88 / -2.84. W102 `public-capital` (Belo and Yu 2013:
+French Mkt-RF of month m+2 on ln(gross government investment / government net stock of the year
+before), FRED today's vintage; controls c12, c1, rv; NW 2; 832 monthly rows 1956-05 .. 2025-08;
+predicted b > 0) **fails**: t -0.05; rank 4 of 41 shifted (most positive = 1; a narrow,
+all-negative null: median -0.47, SD 0.22) and 18 of 41 IAAFT (gating, acf1 0.995, end gap 2.29;
+phase 24 shown); regime lines no flag; 2011-2025 -1.60. No replication fixed for either.
+Downloads 0.5 MB (FRED; Philadelphia Fed); no Yahoo request. Lead's call after review
+(reversible by the owner): W101 under W48's mechanism (q-theory: investment reveals the cost of
+capital), W102 new (public capital as a shared input, Belo and Yu 2013).
+**136 mechanisms, 29 tested by a strategy, none passed; 98 gates (main's 96 plus W101 and W102),
+five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar
+p < 0.10 / 136 = 0.00074.** Record `wide-61.md`.
+
+## Count after W99 and W100 (wide-60, 2026-12-07; on `main` after W101 and W102 (wide-61, #390); desktop run; W99 new, W100 under W99's mechanism, lead's call)
 
 W99 `bank-safe-share` (intermediary balance-sheet quantities: French Mkt-RF of month m+2 on
 ln(Treasury and agency securities / bank credit) of month m minus its mean over m-120 .. m-1, H.8
@@ -1550,8 +1570,11 @@ of 41 IAAFT surrogates (gating, acf1 0.998, end gap 1.89; phase 1 shown); regime
 design on (large time deposits + borrowings) / (deposits + borrowings), 409 rows 1991-08 ..
 2025-08; predicted b < 0) **fails**: t -1.44; rank 16 of 41 shifted (median -0.90, SD 0.75) and 5
 of 41 IAAFT (gating, acf1 0.998, end gap 1.76; phase 8 shown); regime lines FLAG (easy side).
-Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Proposal: **136 mechanisms, 29 tested by a
-strategy, none passed; 98 gates (main's 96 after W97 and W98, plus W99 and W100), six kill-only
-passes (W32, W36, W45, W53, W73, W99), five killed by their replications, W99 unreplicated;
-family bar p < 0.10 / 136 = 0.00074.** If W99 goes under W39's or W51's mechanism: 135
-mechanisms, 98 gates, bar 0.00074. Record `wide-60.md`.
+Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Lead's call after review (reversible by the
+owner): W99 new (intermediary risk appetite read from bank portfolio composition), W100 under
+W99's mechanism. **137 mechanisms, 29 tested by a strategy, none passed; 100 gates (main's 98
+after W101 and W102, plus W99 and W100), six kill-only passes (W32, W36, W45, W53, W73, W99): five
+killed by their replications, W99 pending its replication R99 (queued as a lane, carded before
+any number: another country's bank government-securities share against that market, pre-2008
+rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
+not reach the bar: nothing changes in the book. Record `wide-60.md`.
