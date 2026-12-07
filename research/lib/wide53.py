@@ -568,7 +568,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     # W86 real run and cells
     res = run_gate(g86)
     cells: list[tuple[str, float, float, int]] = []
-    vix_px = parse_cboe((root / "cboe/2026-11-12/VIX_History.csv").read_text())
+    vix_px = parse_cboe((root / snaps.CBOE_PIN / "VIX_History.csv").read_text())
 
     def lnvix(t: date) -> dict[str, float] | None:
         i = vix_px.idx_le(t)
