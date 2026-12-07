@@ -1109,6 +1109,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   tally-2 and wide-56 132 / 91, bar 0.00076) left as written, the drift noted in SUMMARY.
   Regenerated `BAR.md`: 5,588 tries (3 new), N 1,189, N_eff 539, z 4.72 unchanged. Not folded
   (open drafts at the time): #376 eng-dryline-1, #377 eng-divcheck-2, #378 regime-null-3.
+- DONE wide-58 (WIDER lane, PR #381; `research/wide-58.md`): two non-price state variables
+  screened on data and look-ahead before any number, both gated, both dead. W95 `vault-flow`
+  (world official gold holdings in ounces, IMF IL, 12-month change as known -> gold's next-month
+  return): t -1.05 (wrong sign), ranks 36/41 shifted and 29/41 phase. W96 `wage-cover` (wage and
+  salary disbursements over PCE, ten-year detrend, a labour-share / operating-leverage premium ->
+  US Mkt-RF next month): t -0.00, ranks 20/41 shifted and 24/41 IAAFT. Downloads 5.6 MB (IMF
+  SDMX, keyless; FRED). Counting proposal: W95 under W23's, W96 new (lead decides); as proposed
+  134 mechanisms, 94 gates, bar 0.00075. wide-56's M4 `vault-flow` follow-up is done.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W95 counted
+    under W23's mechanism (official reserve managers' flow pressure on a reserve asset, as W89);
+    W96 counted new (labour-share / operating-leverage premium). On main after #370: 134
+    mechanisms, 29 tested by a strategy, 94 gates, five kill-only passes, bar 0.10 / 134 =
+    0.00075.
+  - WIDER (wide-58, low priority): W96 as known, from ALFRED vintages of A576RC1 and PCE (the
+    vintage caveat only; not a redo of the gate's choices).
 
 - DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
   eng-divcheck-1's review fix in `scripts/check-distributions.py`. A month's regular distribution
