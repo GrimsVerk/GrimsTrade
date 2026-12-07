@@ -51,6 +51,7 @@ ROWS100 = (mi(1991, 8), mi(2025, 8))
 AK_FIRST = mi(2000, 1)  # first row with an ALFRED vintage (dated 2000-02-29)
 CRISIS = (mi(2008, 9), mi(2009, 6))
 WIN = 120
+BOR_UNIT = 1e-3  # FRED serves borrowings in USD millions, the other H.8 series in billions
 STALE = 1  # as known: the vintage's newest month must be m or m-1
 
 Series = dict[int, float]
@@ -79,7 +80,7 @@ def all_sec_share(v: Mapping[str, float]) -> float | None:
 def noncore_share(v: Mapping[str, float]) -> float | None:
     """W100: (large time deposits + borrowings) / (deposits + borrowings)."""
     try:
-        bor = v["H8B3094NCBAM"]
+        bor = v["H8B3094NCBAM"] * BOR_UNIT
         return (v["LTDACBM027SBOG"] + bor) / (v["DPSACBM027SBOG"] + bor)
     except (KeyError, ZeroDivisionError):
         return None

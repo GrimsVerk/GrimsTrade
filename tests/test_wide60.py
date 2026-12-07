@@ -19,7 +19,7 @@ from wide27 import mi  # type: ignore[import-not-found]  # noqa: E402
 def test_shares() -> None:
     assert w.safe_share({"USGSEC": 30.0, "INVEST": 40.0, "LOANS": 60.0}) == pytest.approx(0.3)
     assert w.all_sec_share({"USGSEC": 30.0, "INVEST": 40.0, "LOANS": 60.0}) == pytest.approx(0.4)
-    v = {"LTDACBM027SBOG": 10.0, "DPSACBM027SBOG": 90.0, "H8B3094NCBAM": 10.0}
+    v = {"LTDACBM027SBOG": 10.0, "DPSACBM027SBOG": 90.0, "H8B3094NCBAM": 10_000.0}  # millions
     assert w.noncore_share(v) == pytest.approx(0.2)
     assert w.ltd_share(v) == pytest.approx(1 / 9)
     assert w.safe_share({"USGSEC": 1.0}) is None
