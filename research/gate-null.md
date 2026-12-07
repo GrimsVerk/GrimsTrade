@@ -1442,3 +1442,23 @@ under W9's mechanism (`dealer-backlog`, the Grossman-Miller premium), not new; W
 unused to the lead. **131 mechanisms, 29 tested by a strategy, none passed; 88 gates (main's 87
 plus W88), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 131 = 0.00076.** Record `wide-54.md`.
+
+## Count after W90 and W91 (wide-55, 2026-12-07; on `main` after W88, #364; desktop run; W90 under `ts-carry`'s mechanism, W91 new, lead's call)
+
+W90 `hoard-cost` (rheology's yield stress / gold's opportunity cost: gold's next-month return
+ln(G(m+2) / G(m+1)), datahub monthly average, on the as-known real 10-year yield, DGS10 minus the
+ALFRED CPI y/y; controls c1, c12, v12; NW 2; 608 monthly rows 1975-01 .. 2025-08; predicted
+b > 0) **fails on the sign**: t -0.61; rank 6 of 41 earlier-dose calendars (k 25..103 months; all
+40 shifted t negative, median -1.88) and 34 of 41 phase surrogates (both gating, acf1 0.983, end
+gap 0.45; IAAFT 28 shown); regime line (cut 2000-01-01) no flag, favours b < 0. W91
+`duration-sink` (semiconductor physics' depletion region / duration supply: TLT's four-week return
+on the Fed's Treasuries over 10 years, H.4.1, over marketable debt held by the public, MSPD;
+controls rv4, rv52, c4, c52; NW 4; 1,084 weekly rows 2004-12 .. 2025-09; predicted b < 0)
+**fails**: t -1.88; rank 10 of 41 shifted (k 27..105 weeks; rho_k 0.81-0.98, all 40 negative,
+median -1.53) and 2 of 41 IAAFT (both gating, acf1 1.000; phase 3 shown); regime line (cut
+2015-01-01) FLAG (easy side); before 2015 +0.47, from 2015 -4.13. One new download: MSPD table 1
+(fiscaldata.treasury.gov, keyless, 0.7 MB). Lead's call after review (reversible by the owner):
+W90 under `ts-carry`'s mechanism (wide-1 grouped the real rate for GLD with spot carry), not new;
+W91 a new mechanism (duration supply). **132 mechanisms, 29 tested by a strategy, none passed; 90
+gates (main's 88 after W88, plus W90 and W91), five kill-only passes (W32, W36, W45, W53, W73),
+each killed by its replication; family bar p < 0.10 / 132 = 0.00076.** Record `wide-55.md`.
