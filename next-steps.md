@@ -1152,6 +1152,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     regular: it widens the window and the month shows "present, late/early" (exit 0), as before
     #377.
 
+- DONE step-dose-1 (DEEPER methods lane, PR #379; `research/step-dose-1.md`): wide-57's
+  question whether the single-series placebo families are sized for step doses (trailing
+  Hill / order statistic / maximum over 252 daily bars; W93's dose had 37% zero weekly changes).
+  Against W93's real SPY rows: the full rule false-passes 3.2-3.8% (synthetic step doses) and
+  4.6% (W93's own dose rotated), line 5.9%: not material, no proposal. Phase and IAAFT are both
+  about right (rank-only 4.4-5.8%) and steps move them by at most 1 point against a smooth dose
+  at the same acf; the shifted family alone is liberal (rank-only 17-23%; with t >= 2, 8.0% on
+  the real dose), so the surrogate family is what keeps such gates sized. Power at r2 1%: 51%
+  (synthetic), 34% (real dose). Counts unchanged by this lane (main after #381: 134 / 94 /
+  0.00075). R's rotations are correlated: block SE about 1.2-1.7 points for its 4.6%, about 2
+  for its 8.0% (review, post hoc). Lead's call: no protocol change; the 8.0% shifted-only rate
+  on the real step dose supports keeping the surrogate family gating for acf1 >= 0.8 doses, as
+  now.
+  - DEEPER (step-dose-1): why W93's real dose has a wider NW t (SD 1.53, t >= 2 alone 10% per
+    sign) than the synthetic step doses (1.25): its level shifts or heavy weeks, not its steps.
+  - DEEPER (step-dose-1): the same check for monthly step doses (trailing 120-month DFA / Hill
+    on monthly data, as W60 / W63) if another such gate is carded.
+
 - DONE tally-3 (WIDER / meta lane, PR #380; `research/tally-3.md`): tally-1 / tally-2's WIDER
   follow-up, post hoc and descriptive. All nine adapters reproduce their gates (W41, W41n, W50;
   bond W63, W66, W70, W76, R76, W78). **Bond panels (one joint draw, J2): a common partial R^2 of
