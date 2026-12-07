@@ -807,6 +807,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (no new fit). Cut back to the full rule's own size by a randomised S-rank cut, proposal 2 is
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
+- DONE summary-23 (summary lane; branch `summary-23`): folded #353 wide-53 (W86, W87 fail on
+  the sign; both under W22's mechanism, lead's call, reversible by the owner) and #355 p2-size-1
+  (proposal 2 not more powerful at matched size; adopted rule kept) into `research/SUMMARY.md`
+  ("Verdicts of 2026-12-07 (desktop lead, #341-#355)"), updated the counts there, in "What we
+  know now", "Still open" and the owner's counting-call item: **131 mechanisms, 29 tested by a
+  strategy, none passed; 87 gates, five kill-only passes, bar 0.10 / 131 = 0.00076** (as
+  `gate-null.md`'s "Count after W86 and W87"). Regenerated `BAR.md` (5,520 tries, N 1,187,
+  N_eff 538, z 4.72 unchanged).
 
 ## Lane queue (each from `main`)
 
