@@ -103,8 +103,8 @@ difference beyond the documented small ones is when the rule can start.
    (DECISIONS 2026-11-24, "Until 2027-01 the book holds `tsmom12` at 70%"), but the C2 choice was
    made on the research form's numbers (1.20 / 15%).
 2. Options, for the owner to choose (none done here): (a) keep it, and label the book's
-   record to 2026-12 (its first five weeks) "fixed 70%, own-vol not yet active"; (b) bridge the gap: give
-   the month's sigma for 2025-11 onward from the same research sleeve that made `PRIOR`
+   record to 2026-12 (its first five weeks) "fixed 70%, own-vol not yet active"; (b) bridge
+   the gap: give the month's sigma for 2025-11 onward from the same research sleeve that made `PRIOR`
    (extending it month by month needs the research price cache, which can no longer be
    refreshed from Yahoo), or from the stored bars with a shorter window until 52 weeks exist
    (a rule change: needs its own card and tests); (c) count this book's forward Sharpe only
