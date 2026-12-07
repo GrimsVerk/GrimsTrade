@@ -1210,10 +1210,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
 
-- IN PROGRESS trend-dgp-1 (DEEPER methods lane, PR #386; card `research/cards/trend-dgp-1.md`):
-  trend DGPs (AR(1) and switching drift on rulec-speed-2's GJR) and a stationary block bootstrap
-  of the real returns against #347's real rule-C gap on its 26 markets; post hoc, nothing
-  re-scored.
+- DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
+  #347's 26 markets, fitted monthly trends on rulec-speed-2's GJR (AR(1) drift, switching drift)
+  give expected pooled rule-C gap G +0.021 / +0.024 and stationary block bootstraps of the real
+  returns +0.022 (mean block 252) / +0.016 (Politis-White), against the real +0.048; none reaches
+  the 0.026 line; the trend sleeves earn more than the real one. Readings: `ar-drift` partly,
+  `ms-drift` reproduces (wider spread, not a moved centre), both bootstraps do not. UST10, UST30,
+  FX-GBP, FX-SEK, USO, CPER (high) and IBGS (low) are outliers in every model so far. Nothing
+  re-scored; counts unchanged (4 note rows).
+  - DEEPER (trend-dgp-1): test order beyond a year: per market, real G against G with the two
+    halves of the history swapped or time-reversed; and whether rule X's early k differs from the
+    full-sample k mostly in the outlier markets.
+  - DEEPER (trend-dgp-1, low priority): where in time the outlier markets' C and X fast books
+    diverge.
 
 ## Lane queue (each from `main`)
 
