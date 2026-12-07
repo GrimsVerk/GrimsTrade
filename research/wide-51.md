@@ -1,6 +1,6 @@
 # Wide 51: twelve mechanisms from medical screening, numerical analysis, optimal transport, computational geometry, glaciology, nuclear physics, tribology, archaeology, percolation theory, allometry, fluid dynamics and computational topology, scored before any price; two gated (W82 `serial-test-exit` fails, wrong sign; W83 `slow-variance-load` fails, predicted sign but t -1.54 and surrogate rank 3)
 
-Lane `wide-51` (WIDER, desktop lead), 2026-12-07 (UTC, about 09:24-09:50). Branch `wide-51` (from
+Lane `wide-51` (WIDER, desktop lead), 2026-12-07 (UTC; card written 09:20-09:33, record to about 09:50). Branch `wide-51` (from
 `main` faec799; `main` f33a2f1, summary-21, merged in before the record), PR #344 into `main`.
 Research only: fake money, keyless public data, no change to the gym, the daily runner or the
 live strategies. Train only: no return after 2025-10. **No download**: every input came from the
@@ -14,7 +14,8 @@ cached 2026-11-12).
 - Output [`results/serial-test-exit.md`](results/serial-test-exit.md) and
   [`results/slow-variance-load.md`](results/slow-variance-load.md) (dry run:
   [`results/wide-51-dry.md`](results/wide-51-dry.md)).
-- One dry run, one real run; no code changed between them.
+- One dry run, one real run; no code changed between them. After review, one off-by-one in a dry-run count's month range
+  (`out_rows` stopped at 2025-05) was fixed; rerun, all three output files are byte-identical.
 
 **Count carried in** (`gate-null.md`, "Count after W80", `main`): 128 mechanisms, 29 tested by a
 strategy, none passed; 79 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
@@ -132,9 +133,9 @@ c12, c1; NW 3. Pass as W82.
 
 **Dry run.** 1,020 rows, every dose as known (lag 0 in 1,175 of 1,185 months). G: SD 9.9 (7.3
 on the gate rows), lag-1 acf 0.953, end gap 0.09, gating family **phase** (IAAFT shown).
-corr(G, rv12) -0.20. Regime line (#272, cut 2009): no flag (the outcome's post-2008 shift is
-+0.58 SD, the dose's -0.23 SD; together they favour b < 0, but the product rule did not fire);
-cut 1984 shown, no flag. Smoothing screen on the latest INDPRO log changes: class "smoothed"
+corr(G, rv12) -0.20. Regime line (#272, cut 2009): no flag, but only just: the shifts favour
+b < 0, the predicted side (outcome +0.58 SD, dose -0.23 SD); the flag needs abs(dose shift) >=
+0.25 SD. Cut 1984 shown: also favours b < 0, dose shift -0.14 SD, no flag. Smoothing screen on the latest INDPRO log changes: class "smoothed"
 (acf1 +0.49, VR(6) 2.14): monthly production growth is persistent by nature (orders and
 inventories), not a graduated series; the dose is a twelve-month change in any case.
 
@@ -169,8 +170,9 @@ Nulls: shifted SD 0.97, median -0.36, 3% past abs 2; phase SD 1.10, 10%; IAAFT S
 
 - **The slow component is small and mostly already in past variance.** Without any control
   weak growth goes with clearly higher variance (cell 4, t -3.16: Schwert's fact); with the
-  three-month and twelve-month past variances in the regression about two thirds of the slope is
-  gone and t is -1.54. That is short of the gate, although the sign is right and it sits at the
+  gate's controls (the three-month and twelve-month past variances, and also c12 and c1, which
+  cell 4 drops too) about two thirds of the slope is gone and t is -1.54; without rv12 alone
+  (cell 3) the slope is -0.0078, t -2.08. That is short of the gate, although the sign is right and it sits at the
   bottom of the shifted family: the phase family (SD 1.10) puts it third.
 - **The few cells past abs 2** (no rv12 -2.08, revised dose -2.03, level RV -2.24) are the gate
   with a weaker control or another scale: **noted only**; the post-sample rows have no slope at
@@ -182,7 +184,7 @@ Nulls: shifted SD 0.97, median -0.36, 3% past abs 2; phase SD 1.10, 10%; IAAFT S
   production growth tells.
 
 **Guesses against results.** W82: the card guessed t between -2.0 and +1.0 (**right**, +0.43), a
-rank in the lower half (**wrong**: 18 and 27 of 41, the middle), the all-months cell near zero
+rank in the lower half (**mixed**: 18 of 41 shifted is in the lower half, 27 of 41 phase is not), the all-months cell near zero
 or positive (**right**, +2.65), pass 4% (no pass). W83: t between -3.0 and 0 (**right**, -1.54),
 pass 10% (no pass), the return cell flat (**wrong**: t -1.69).
 
@@ -198,10 +200,15 @@ pass 10% (no pass), the return cell flat (**wrong**: t -1.69).
 - W83's outcome is US market variance; the live book's coins and bonds were not looked at.
 - Both gates use overlapping three-month outcomes with NW 3; the persistent doses (acf 0.86 and
   0.95) widen the surrogate families (SD 1.0-1.5), as earlier single-series gates found.
+- Dating: the dose reads the vintage of the decision day itself (the end of m+1), as the card
+  and W80 did, while the protocol's macro as-of rule says the vintage current on d - 1. Under
+  d - 1 (reviewer's rerun) W83's t is -1.61 (17 INDPRO months differ); W82 is unchanged. No
+  verdict moves.
 
 ## Count
 
-W82 and W83 counted as **new mechanisms** (the card's call: W82 is a diagnostic test of the trend
+W82 and W83 counted as **new mechanisms** (the card's call, confirmed as the lead's call after
+review, strict direction, reversible by the owner: W82 is a diagnostic test of the trend
 rule's exits inside trend-negative months, not a premium slope; W83 is the first gate on the
 quantity of risk). **130 mechanisms, 29 tested by a strategy, none passed; 81 gates** (main's 79
 plus W82 and W83; 82 with wide-50's open W81), five kill-only passes (W32, W36, W45, W53, W73),
@@ -224,8 +231,9 @@ twelve candidates, the count).
 - **WIDER**: W83 on other assets (TLT variance on inflation or production, coin variance on
   on-chain activity) would be new outcomes; the US-market result suggests past variance absorbs
   macro information, so a low prior.
-- **DEEPER (method)**: a variance outcome with persistent controls is a new gate shape here; a
-  planted-null size check of the shifted and phase families for it (shift-wave-1's machinery)
-  would tell whether rank 1 of 41 shifted with rank 3 phase is ordinary.
+- **DEEPER (method)**: shift-wave-1 (`gate-null.md`, "The wave in k") found the shifted rank
+  alone mis-sized for persistent doses, so W83's shifted rank 1 of 41 carries little weight. The
+  open part is the size of the phase rank for a variance outcome with persistent controls (a
+  planted-null check with shift-wave-1's machinery).
 - Parked from the pick, with the reason: M7, M3, M8, M10, M4, M6, M9 (a tested mechanism in
   other words); filtered: M5 (F1), M11, M12 (F2).

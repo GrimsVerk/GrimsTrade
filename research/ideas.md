@@ -789,6 +789,10 @@ Count after this run: 128 mechanisms (W80 a new mechanism by the card's call; 12
 | wide-49-parked-set | Control engineering, central-bank linguistics, forestry, epidemiology of information spread | parked (scored 2-3) | - | M4 `policy-gain` (three or four regimes; W24's class), M13 `fomc-novelty` (priced on the day; text channel dead, W34), M7 `building-rotation` (about five cycles), M9 `narrative-r0` (`wikimedia.org` blocked in the cloud; W34). |
 | wide-49-filtered-set | Immunology, acoustics, optics / astrometry | filtered (wide-49) | - | M10 `crash-immunity` (F2: a transform of the price path, W64 in other words), M11 `cycle-beats` (F1: phases need two-sided filters), M12 `gdi-parallax` (F1: a published statistic read as news). |
 
+## wide-51: medical screening, numerical analysis, optimal transport, computational geometry, glaciology, nuclear physics, tribology, archaeology, percolation theory, allometry, fluid dynamics, computational topology (`wide-51.md`, card `cards/wide-51.md`; desktop run)
+
+Count after this run: 130 mechanisms (W82 and W83 new, lead's call as the card proposed; 129 if W82 is counted under W38's), 29 tested by a strategy, none passed; 81 gates (W82, W83 on top of main's 79; 82 with wide-50's W81, #341), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar 0.10 / 130 = 0.00077.
+
 | Idea | Field | Status | Card | Note |
 |---|---|---|---|---|
 | serial-test-exit | Medical screening (serial testing raises specificity) x Growth-Trend Timing (Livermore 2016) and fundamental against non-fundamental falls | dead (gate W82, wide-51; wrong sign, t +0.43, ranks 18/41 shifted and 27/41 phase) | [card](cards/wide-51.md) | Score 4 of twelve candidates. Inside trend-negative months (US market total return over m-10..m+1 below zero), French Mkt-RF over m+2..m+4 on the as-known unemployment rate minus its 12-month mean (ALFRED), 176 rows in 24 spells 1960-2023. Binary form -1.58 noted only; all months +2.65 (countercyclical sign, not a finding). Do not redo. |

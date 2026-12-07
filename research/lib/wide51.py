@@ -454,7 +454,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     u, lag_u, pre_u = asknown_dose(ur, mi(1949, 1), LAST_DOSE, gap12)
     base82 = build(mkt, daily, SPEC82)
     rows82 = subset(base82, lambda m: out.get(m) == 1 and m in lag_u)
-    out_rows = [m for m in range(*W82_ROWS) if out.get(m) == 1]
+    out_rows = [m for m in range(W82_ROWS[0], W82_ROWS[1] + 1) if out.get(m) == 1]
     r_u = float(np.corrcoef([u[m] for m in rows82], [rows82[m][1]["c12"] for m in rows82])[0, 1])
     ur_lat = ur.latest()
     head82 = [
