@@ -193,9 +193,15 @@ def _parts(n: ast.AST) -> list[ast.expr] | None:
 
 
 def _joined(parts: list[ast.expr]) -> list[str]:
-    """The paths the string parts spell, joined from each part on (to the next non-string)."""
+    """The paths the string parts spell, joined from each part on (to the next non-string).
+
+    A join starts only at the first part or after a non-string (the cache root), so a lane's own
+    `root / "wide-26" / "french" / "<date>"` does not count as `french/<date>`."""
     out = []
     for i in range(len(parts)):
+        prev = parts[i - 1] if i else None
+        if isinstance(prev, ast.Constant) and isinstance(prev.value, str):
+            continue
         bits = []
         for p in parts[i:]:
             if not (isinstance(p, ast.Constant) and isinstance(p.value, str)):
@@ -212,7 +218,8 @@ def pinned_literals(tree: ast.AST) -> list[int]:
     out = []
     for n in ast.walk(tree):
         if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in skip:
-            if PINNED.search(n.value):
+            # lstrip: an f-string piece after `{root}` starts with "/" (`f"{root}/french/<date>"`)
+            if PINNED.search(n.value.lstrip("/")):
                 out.append(n.lineno)
             continue
         if not isinstance(n, ast.expr) or not (parts := _parts(n)):
@@ -293,11 +300,13 @@ def test_scanner_catches_the_patterns() -> None:
         "v = root / 'fred/api/latest/DGS10/2026-11-13.json'\n"
         "w = root / 'fred/api/latest/DGS10' / name\n"
         "x = root / 'ecb-2026-11-18' / name\n"
+        "y = root / 'wide-26' / 'french' / '2026-11-25' / 'F.zip'\n"
+        "z = f'{root}/coinmetrics/full/2026-11-13/assets'\n"
     )
     tree = ast.parse(code)
     assert sorted(line for line, _ in flagged(tree)) == [1, 2, 2, 3]
-    # m, n, o: lane folders other lanes read have pins since eng-pins-2; q, t: a lane's own copy
-    want = [5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 21, 22, 24]
+    # m, n, o: lane folders other lanes read have pins since eng-pins-2; q, t, y: a lane's own copy
+    want = [5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 21, 22, 24, 26]
     assert sorted(set(pinned_literals(tree))) == want
 
 
