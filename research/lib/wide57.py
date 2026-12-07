@@ -32,13 +32,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+import snaps  # noqa: E402
 import wide53 as w  # noqa: E402
 from wide27 import null_stats  # noqa: E402
 from wide28 import fit  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-CBOE = "cboe/2026-11-12"
+CBOE = snaps.CBOE_PIN  # cboe/2026-11-12, the run's snapshot
 SEED93 = 5393
 K, WIN = 25, 252
 W93_FIRST, W93_LAST = date(1994, 2, 4), date(2025, 9, 26)
