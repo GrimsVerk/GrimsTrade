@@ -1218,7 +1218,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   largest W39 +20%, W41 +10%, under the card's 25% line). Bond (secondary) 0.39. Also fixed
   tally-3's report bug (`js["bond"]` overwritten; JSON regenerated, all numbers unchanged) and
   added one post hoc Limits line to `tally-3.md`. Counts unchanged.
-  - Lead to decide: whether tally headlines switch from common r to common IR, or cite both.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): cite both
+    yardsticks; for panel sets that mix event and continuous doses the common-IR reading is the
+    headline ("equity: common IR >= ~0.26 ruled out at 95%, 0.33-0.36 with dependence bounded;
+    bond: >= ~0.39"), the common-r readings kept beside them for comparability (tally-2 0.81%;
+    tally-3 equity 0.18% carded / about 0.6-0.7% without W41 / 1.1% bounded; bond about 1.7%).
+    Caveat until the DK-lag follow-up below is done: a finite-lag DK can overstate slow-dose
+    gates' IR at a given r. Counts unchanged (main after #381: 134 mechanisms, 94 gates, bar
+    0.00075).
   - DEEPER (tally-4): IR map robust to the DK lag choice for the slow-dose gates (longer Bartlett
     window or non-overlapping annual position returns).
   - WIDER (tally-4): tally-3's open additions (W64, R64, W74, R53) enter directly on IR.

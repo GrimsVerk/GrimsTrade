@@ -15,6 +15,19 @@ tally-3.
 - Also in this lane: tally-3's report bug fixed (5034c8d) and one Limits sentence added to
   [`tally-3.md`](tally-3.md) (5907725), both below.
 
+## Lead's calls (Desktop lead 2026-12-07, after review; reversible by the owner)
+
+- **Cite both yardsticks.** For panel sets that mix event and continuous doses the **common-IR
+  reading is the headline**: equity: a common IR of **about 0.26 or more is ruled out at 95%,
+  0.33-0.36 with the outside dependence bounded**; bond: **about 0.39 or more**. The common-r
+  readings stay beside them for comparability with tally-2 / tally-3: tally-2's eight 0.81%;
+  tally-3 equity 0.18% as carded (W41-driven, not read as a common-r bound), about 0.6-0.7%
+  without W41 (post hoc), 1.1% with dependence bounded; bond about 1.7% (J2 1.66%).
+- **Caveat until the DK-lag robustness follow-up (DEEPER below) is done:** a finite-lag DK can
+  overstate slow-dose gates' IR at a given r (second Limits item).
+- Counts unchanged by this lane: main after #381 has 134 mechanisms, 94 gates, bar
+  0.10 / 134 = 0.00075.
+
 ## Question
 
 On a yardstick that puts a sparse 0/1 event dose and a slow continuous dose on one footing, which
@@ -140,7 +153,9 @@ W39, not W41, is the strongest on IR). Without W41 within 15% of the all-in figu
   model** (real outcome fixed, doses drawn, lag-0 linear plant), measured through the DK t with
   each gate's own Bartlett lags; a finite-lag DK long-run variance can understate it for slow
   doses on overlapping outcomes, which would overstate those gates' IR at a given r (and so make
-  their contribution to the tally look stronger than it is).
+  their contribution to the tally look weaker than it is: a true common IR would sit at a larger
+  r for them, where they pass more often, so the IR95 readings would be conservative; sign
+  corrected in review).
 - **Y counts distinct DK periods** (W38: 30 distinct years over a 44-year span; W39 88 over 96;
   W41n 28 over 38); the span would lower those gates' IR at a given r by up to about 17%.
 - **Grid top:** above r 4% a gate's pass rate is held at its 4% value; both IR95 readings lie
@@ -176,7 +191,7 @@ six J2) from the cached draws.
 - **WIDER:** tally-3's still-open additions (W64, R64, W74 on the joint bond draw; R53) enter
   directly on the IR yardstick; the day / week panels need their own fitter.
 - **Lead's decision:** whether tally headlines switch from common r to common IR (this lane's
-  equity 0.26, bond 0.39), or cite both.
+  equity 0.26, bond 0.39), or cite both. Done: see "Lead's calls" above.
 
 ## Rows in `tries.md`
 
