@@ -517,7 +517,7 @@ without access to data hosts, so only lanes that need neither can run here. Bran
   floor on `paper-trail` not read). Whether and how to fix it is the lead's or owner's call.
 - Left for a lead on the desktop: every research follow-up above (all need the cache), and
   queue 5's "other pinned folders" (cannot be checked without the cache).
-- IN FLIGHT wide-49 (WIDER, Lane queue 4; started 2026-12-07 06:25 UTC; the cloud now has an
+- IN FLIGHT wide-49 (WIDER, Lane queue 4; started 2026-12-07 about 06:05 UTC; the cloud now has an
   allowed list of 20 data hosts and an empty cache rebuilt by the lanes): about twelve
   mechanisms from fields no wide lane used, scored before any price; the top gateable one
   carded as W80 (card pushed before any outcome number) and gated; record

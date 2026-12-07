@@ -1,6 +1,6 @@
 # wide-49 card: thirteen mechanisms from fields no wide lane used, scored before any price; gate W80 `output-variability` (physiology's loss of variability: as-known variability of US industrial production as a premium on the US market)
 
-Lane `wide-49` (WIDER, cloud lead 2026-12-07), written 2026-12-07 (about 06:30 UTC), **before any
+Lane `wide-49` (WIDER, cloud lead 2026-12-07), written 2026-12-07 (06:10-06:19 UTC; pushed 1a48d74 at 06:19:05 UTC), **before any
 price, return or dose-outcome number was read or computed**. What had been read: the robots.txt
 of six hosts, and coverage probes (HTTP status, row count, first and last date; no value printed
 or used) of the files named under "Data reality check". Gate id **W80** (W79 was
