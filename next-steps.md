@@ -802,6 +802,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - OWNER (open): variance-null-1 proposal (d), above.
   - OWNER (reversible): the lead's counting calls of 2026-12-07 (W80, W82, W83, W84 new; W85
     under W22's, W81 under W36's, R64 under W64's).
+- DONE p2-size-1 (small DEEPER methods lane, PR #355; `research/p2-size-1.md`): #284's proposal
+  2 against the adopted full panel rule at matched size, from panel-power-1's stored PS draws
+  (no new fit). Cut back to the full rule's own size by a randomised S-rank cut, proposal 2 is
+  4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
+  -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
 
 ## Lane queue (each from `main`)
 
