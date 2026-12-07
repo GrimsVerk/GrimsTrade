@@ -807,6 +807,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (no new fit). Cut back to the full rule's own size by a randomised S-rank cut, proposal 2 is
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
+- DONE yahoo-alt-1 (engineering survey, PR #363; `docs/yahoo-alternatives.md`; no runner change,
+  no try logged): keyless alternatives for what the runner takes from Yahoo. Bill rate: the
+  Treasury CSV (public domain, robots allow) can be primary, Fed H.15 as fallback; FRED's terms
+  forbid scraping and storing. Daily bars, distributions, hourly bars: no keyless source that
+  robots.txt and the terms allow and a script can reach (Stooq, api.nasdaq.com, WSJ robots-
+  disallowed; Cboe blocks scripts; iShares terms forbid robots; SSGA xlsx covers SPY only).
+  - OWNER: for bars/distributions/hourly, keep Yahoo knowingly or take a free-account API (Alpaca
+    free plan first), after reading its licence on republishing bars on `paper-trail`.
+  - CODE (yahoo-alt-1): remove the Stooq fallback (robots disallow all; never served a row);
+    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
+  - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
+    the 2026-12-07 run; no dividend row was added since 2026-11-25. Yahoo lag or a failing fetch?
+  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
+    answers from Actions.
 
 ## Lane queue (each from `main`)
 
