@@ -5563,3 +5563,6 @@ Never edit or delete a row.
 | 2026-12-07 14:44 | fastcap-twin-1 | fc-ewma10-C@ns26-late | robustness | train | 1966-02-01 | 2025-10-31 | 0.24 | +22.2% | 12.8% | 2.04 |
 | 2026-12-07 14:44 | fastcap-twin-1 | slow-d-C@ns26-late | robustness | train | 1966-02-01 | 2025-10-31 | 0.25 | +28.8% | 22.9% | 0.19 |
 | 2026-12-07 14:44 | fastcap-twin-1 | slow-sm@ns26-late | robustness | train | 1966-02-01 | 2025-10-31 | 0.23 | +25.9% | 21.0% | 0.20 |
+| 2026-12-07 14:13 | breadth-ind-1 | tsmom12@F25-ind10 | baseline | train | 1927-07-02 | 2025-10-30 | 0.94 | +1246898.5% | 32.4% | 2.72 |
+| 2026-12-07 14:13 | breadth-ind-1 | equal-weight@F25-ind10 | baseline | train | 1927-07-02 | 2025-10-30 | 0.70 | +2533155.1% | 81.7% | 0.20 |
+| 2026-12-07 14:13 | breadth-ind-1 | bw-ew@F25-ind10 | robustness | train | 1927-07-02 | 2025-10-30 | 0.86 | +1994507.0% | 42.8% | 1.60 |

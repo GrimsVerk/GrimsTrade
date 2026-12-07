@@ -722,11 +722,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
   on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
   15 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
-  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
-    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
-    the dot-com bust).
-  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
-    two independent eras).
+  - DROPPED (lead's call after #359): DEEPER (combo-3, post hoc): breadth counted on risk
+    assets only (havens excluded), own card, judged out of universe first; expect a tie
+    (rebound gain and crash loss cancelled even in the dot-com bust). Reason: with no havens
+    at all (#359, breadth-ind-1) the switch lost more (-0.081, z -2.61), so the premise is
+    gone; reopen only with a new reason.
+  - DONE (#359, breadth-ind-1, dead): WIDER (combo-3): the breadth switch on the French 10 US
+    industries 1927-2025 (no havens, two independent eras).
   - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
     six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
@@ -866,6 +868,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (fastcap-twin-1, low priority, methods): size rule C's in-sample flattery by forecast
     speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
     books.
+
+- DONE breadth-ind-1 (WIDER/DEEPER lane, PR #359; `research/breadth-ind-1.md`): combo-3's
+  breadth switch `bw-ew`, unchanged, on the French 10 US industries 1927-2025 (no havens). Dead by
+  its card: -0.081 Sharpe vs `tsmom12` (SE 0.031, z -2.61; bills -2.67), behind in 5 of 5 era
+  blocks and both independent eras, slow-bear insurance lost in 4 of 5 (breadth stays above a
+  third through the front of each bear); the rebound gain does not appear (182 days after each
+  trough the switch equals `tsmom12`). Counts unchanged (robustness row; 2 baseline rows).
+  Follow-ups: drop combo-3 follow-up 1 (haven-aware breadth) unless it gets a new reason
+  (DROPPED, lead's call; marked in combo-3's entry above);
+  optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
+  insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
 
 ## Lane queue (each from `main`)
 
