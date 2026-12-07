@@ -185,8 +185,8 @@ or two shows the same wave on a 12-month overlapping outcome, a white-noise dose
 The shifted rank **is mis-sized** on such doses, by a factor of 2.0-3.6 (10.6-11.4% against 4.9%
 for W80's own spectrum), and would be worse without the step. A visible wave is not the
 warning sign: tight families are. The rule as it stands ("both" for acf >= 0.8) passes 1.5-3.8%
-of null doses in every cell here, so **no gate verdict and no rule is touched**; W80 stays dead
-on its sign.
+of null doses in every own-norm cell here, so **no gate verdict and no rule is touched**; W80
+stays dead on its sign.
 
 Guess against result. Rule 1 "partly" with ratios 1.5-2.5 at phi 0.99 and the random walk
 (**right**: 1.52, 2.42), smaller for IV (**wrong**: 1.69, between them), the phi 0.96 level
