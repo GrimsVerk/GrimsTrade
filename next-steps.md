@@ -1011,7 +1011,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     market and regime.
   - DEEPER (regime-null-2, low): a mechanical regime cut instead of a fixed 2009-01-01.
 
-- DONE shift-wave-4 (DEEPER methods lane, PR #373; `research/shift-wave-4.md`; shift-wave-3's
+- [folded: summary-25] DONE shift-wave-4 (DEEPER methods lane, PR #373; `research/shift-wave-4.md`; shift-wave-3's
   follow-up): the 0.8 line on W72's (333 rows) and W75's (249 rows) real 3-month overlapping
   designs (AR(1) null doses phi 0-0.8 + 0.9, own-norm and level; 20 cell-arms x 4,000).
   "t >= 2 and shifted" passes 1.9-4.7% below the line on the favoured sign (0 of 16 over 5% at
@@ -1023,7 +1023,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     D200's LN80 / J70 cells sit at 4.5-4.8% against 4.88%.
   - DEEPER (shift-wave-4, low priority): the phase family as the nested rank on W72's design.
 
-- DONE wide-57 (WIDER lane, PR #370; `research/wide-57.md`): twelve methods from other sciences
+- [folded: summary-25] DONE wide-57 (WIDER lane, PR #370; `research/wide-57.md`): twelve methods from other sciences
   (seismology, ecology, epidemiology, hydrology, information theory) as timing doses; the
   brief's price-based directions are F2 fails here and each already has a record. W93
   `fear-quake` (Gutenberg-Richter b-value / Hill index of the VIX's daily rises -> SPY four-week
@@ -1038,7 +1038,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     window) move in steps (37% zero weekly changes in W93's); calibrate phase / IAAFT surrogates
     on synthetic step doses, as #272 did for spike doses.
 
-- DONE tally-2 (DEEPER / meta lane, PR #372; `research/tally-2.md`): tally-1's joint follow-up.
+- [folded: summary-25] DONE tally-2 (DEEPER / meta lane, PR #372; `research/tally-2.md`): tally-1's joint follow-up.
   One joint simulation of the five quarterly-dose gates on the 21-market panel (W53, W54, W55,
   W56, W59; one Fourier phase per frequency across all five, panel-power-1's PS fitter, rule (d),
   1,000 joint draws), combined with W38, W39, W57: a common partial R^2 of **about 0.8-0.9% is
@@ -1073,7 +1073,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   0.8-0.9%, 1.1-1.3% with nothing assumed about W38/W39/W57; supersedes tally-1's headline),
   #373 shift-wave-4.
 
-- DONE rulec-speed-1 (#369, DEEPER methods, synthetic; fastcap-twin-1 follow-up, do not redo):
+- [folded: summary-25] DONE rulec-speed-1 (#369, DEEPER methods, synthetic; fastcap-twin-1 follow-up, do not redo):
   rule C (in-sample constant k) against rule X on synthetic iid / GARCH / GARCH-with-slow-level
   series, null and SR 0.3 drift, 10-50 scored years, EWMA 10/21/63 and sigma52 books, 200 draws a
   cell, plus the four short commodity ETFs' own volatility with random signs. Rule C flatters the
@@ -1095,6 +1095,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- DONE summary-25 (summary lane; branch `summary-25`, PR #375): folded #369 rulec-speed-1, #370
+  wide-57, #372 tally-2 and #373 shift-wave-4 into `research/SUMMARY.md` ("Verdicts of
+  2026-12-07 (desktop lead, late afternoon, #369-#373)", "What we know now", "Still open").
+  Lead's calls applied: tally-2's "about 0.8-0.9% (card 0.81%; calibrated ~0.9%), about
+  1.1-1.3% with nothing assumed about W38/W39/W57" is the headline; rulec-speed-1's reading note
+  (rule-C pass within 0.015-0.03 of the line on < 20 years is no evidence; part of the gap may
+  be rule X's handicap); wide-57 closes "other-science methods on the book's own prices";
+  shift-wave-3's two follow-ups closed (holds). Counts by counting `gate-null.md` on main
+  (verdict table 79 rows through W79 and R64, plus 13 gates W80-W91 and W93 in the count
+  sections): **133 mechanisms, 29 tested by a strategy, none passed; 92 gates, five kill-only
+  passes; bar 0.10 / 133 = 0.00075**; records written before #370 (regime-null-2 132 / 90,
+  tally-2 and wide-56 132 / 91, bar 0.00076) left as written, the drift noted in SUMMARY.
+  Regenerated `BAR.md`: 5,588 tries (3 new), N 1,189, N_eff 539, z 4.72 unchanged. Not folded
+  (open drafts at the time): #376 eng-dryline-1, #377 eng-divcheck-2, #378 regime-null-3.
 - DONE eng-dryline-1 (#376, engineering, shared gate tooling): regime-null-1's pre-window line
   (#360, adopted in principle, descriptive only) built into `gatenull6.dry_run_line` as an
   optional `pre=` (from `gatenull6.pre_window_check`): dose gap over the largest-shift span before
