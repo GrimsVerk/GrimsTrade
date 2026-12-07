@@ -81,6 +81,13 @@ def equity_readings(pe: Mapping[str, np.ndarray], c8: Mapping[str, np.ndarray]) 
     curves["E-S2 bounds on tally-2's S2"] = np.minimum(c8["S2"] / den, q["W50"]) * jst
     s2c = c8["S2, calibrated"] / den
     curves["E-S2 on tally-2's calibrated S2 (post hoc)"] = np.minimum(s2c, q["W50"]) * jst
+    # post hoc (after the rates): W41's sparse binary dose makes a given r a very large
+    # per-event effect, so W41 alone carries the main reading; the set without it
+    q2 = q["W41n"] * q["W50"]
+    curves["post hoc: without W41 (tally-2 J main x W41n x W50)"] = c8["main"] * q2
+    curves["post hoc: without W41, calibrated"] = c8["main, calibrated"] * q2
+    curves["post hoc: without W41, E-S2 bounds"] = np.minimum(c8["S2"] / den, q["W50"]) * (
+        np.minimum.reduce([c8["W38"], c8["W39"], q["W41n"]]))  # fmt: skip
     for k, f in curves.items():
         out["curves"][k] = f
         out[k] = r_of(f)

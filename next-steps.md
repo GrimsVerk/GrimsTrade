@@ -1095,6 +1095,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     leverage-effect GARCH): does that, not history length, drive the real C-X gap (#347's 50-year
     currencies: mean G +0.040)?
 
+- DONE tally-3 (WIDER / meta lane, PR #380; `research/tally-3.md`): tally-1 / tally-2's WIDER
+  follow-up, post hoc and descriptive. All nine adapters reproduce their gates (W41, W41n, W50;
+  bond W63, W66, W70, W76, R76, W78). **Bond panels (one joint draw, J2): a common partial R^2 of
+  r >= 1.66% is ruled out at 95%** (r90 1.34%; MC 1.51-1.77%; independent 1.85%). **Equity:** as
+  carded, adding W41 / W41n / W50 to tally-2's eight gives 0.18%, but W41's sparse binary event
+  dose carries it alone (single-gate r95 0.24%; r 0.25% = a 3.5-point six-month effect per event
+  month): a yardstick artifact, not proposed as headline. Post hoc without W41: **0.62%**
+  (calibrated 0.66%, every outside dependence bounded 1.10%). Not pooled. Counts unchanged.
+  - Lead to decide: which equity number to cite (the lane suggests "about 0.6-0.7%, 1.1% with the
+    bounds", without W41), and whether W41-type event doses stay in common-r tallies.
+  - DEEPER (tally-3): an effect-size yardstick for sparse event doses (per-event effect in outcome
+    SD or the position's information ratio), then re-read the equity tally with W41 in.
+  - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
