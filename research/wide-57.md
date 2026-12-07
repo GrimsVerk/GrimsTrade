@@ -140,8 +140,9 @@ Shown cells (not gating; full table in `results/fear-quake.md`):
   `critical-slowing` (an early-warning statistic of a volatility path).
 - **Lead's call after review (reversible by the owner): W93 counted as a new mechanism** (the
   jump-tail premium read from the VIX's tail shape, not W11's critical slowing): +1 mechanism,
-  +1 gate. **132 mechanisms, 29 tested by a strategy, none passed; 89 gates (main's 88 plus
-  W93), five kill-only passes, each killed by its replication; bar 0.10 / 132 = 0.00076.** W94
+  +1 gate. On `main` after wide-55 (#365: W90 under `ts-carry`'s, W91 new; 132 mechanisms, 90
+  gates): **133 mechanisms, 29 tested by a strategy, none passed; 91 gates (main's 90 plus W93),
+  five kill-only passes, each killed by its replication; bar 0.10 / 133 = 0.00075.** W94
   returned unused to the lead. The direction "methods from other sciences applied to the book's
   own prices" is closed: no further lanes on it.
 

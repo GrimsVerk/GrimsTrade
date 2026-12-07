@@ -970,8 +970,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `fear-quake` (Gutenberg-Richter b-value / Hill index of the VIX's daily rises -> SPY four-week
   return, jump-tail premium reading) **fails**: t +1.21, rank 1 of 41 shifted (null leaning
   away, median -0.63), 8 of 41 phase; halves +0.33 / +0.45; ln VVIX control +0.56. W94 returned
-  unused to the lead. Lead's call: W93 new (jump-tail premium, not W11's): 132 mechanisms, 29
-  tested by a strategy, 89 gates, five kill-only passes, bar 0.00076.
+  unused to the lead. Lead's call: W93 new (jump-tail premium, not W11's); on main after #365:
+  133 mechanisms, 29 tested by a strategy, 91 gates, five kill-only passes, bar 0.00075.
   - WIDER (wide-57): the direction "methods from other sciences applied to the book's own
     prices" is closed (lead's call: no further lanes); A3 credit-slowing stays parked as W61's
     mechanism.
