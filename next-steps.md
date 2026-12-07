@@ -897,6 +897,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (DROPPED, lead's call; marked in combo-3's entry above);
   optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
   insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
+- DONE eng-divcheck-1 (engineering, decision support; no try logged; runner untouched):
+  `scripts/check-distributions.py`, an offline check that learns each ETF's distribution cadence
+  from its own stored history (cadence, paying months, session-of-month window) and flags an
+  expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
+  2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
+  - OWNER: wire it into the daily runner or a workflow (a problem line / scoreboard note when it
+    exits 1)? Not done here; needs the owner's yes and the daily dry run.
+  - CODE (low priority): match a distribution that slips across a month end to the month it
+    belongs to; today it counts for the calendar month of its ex-date only.
+  - CODE (eng-divcheck-1, review): a second distribution in the same month (TLT's mid-December
+    extra) counts as that month's distribution, so once it is stored a still-absent
+    session-1 row shows as "present, late" (exit 0); match the window's distribution only.
 
 - DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
   gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
