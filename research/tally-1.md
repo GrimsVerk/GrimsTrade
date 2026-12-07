@@ -1,4 +1,4 @@
-# tally-1: the eight failed panel gates jointly rule out a common partial R^2 of 0.69% or more if independent (95%), but only 1.77% or more under any dependence within their shared outcome panels; up to 5-6 of the 8 could each carry r = 1% alone
+# tally-1: the eight failed panel gates jointly rule out a common partial R^2 somewhere from 0.69% to 1.77% or more (95%): 0.69% if independent, 1.77% under any dependence within their shared outcome panels; up to 5-6 of the 8 could each carry r = 1% alone
 
 WIDER / meta lane `tally-1`, 2026-12-07 (UTC; descriptive; desktop cache). Branch `tally-1`
 (from `main` 71b2d48), PR #362. panel-power-1's (#348) WIDER follow-up. Research only: no
@@ -90,10 +90,11 @@ r = 2%.
 
 ## Reading (by the card's rules)
 
-1. **A common effect of r >= 0.69% on all eight designs is jointly ruled out at 95% (0.53% at 90%)
-   if the gates were independent.** They are not; under the cluster bound, which allows any
-   dependence within the two shared outcome panels, only **r >= 1.77% (1.45% at 90%)** is ruled
-   out; without any assumption, r >= 3.34%. At r = 1% the observed run has probability 0.013
+1. **Headline: a common effect on all eight designs is jointly ruled out at 95% from somewhere
+   between r = 0.69% and 1.77% upward (the range, not either end, is the finding).** r >= 0.69%
+   (0.53% at 90%) if the gates were independent. They are not; under the cluster bound, which
+   allows any dependence within the two shared outcome panels, only **r >= 1.77% (1.45% at 90%)**
+   is ruled out; without any assumption, r >= 3.34%. At r = 1% the observed run has probability 0.013
    (independent) to 0.21 (cluster bound).
 2. **Sensitivities move little:** each gate's own (pre-#284) rule with W53's pass gives r95 0.79%;
    counting the left-out W73 pass as a pass with zero power (the most conservative) 1.20%;
@@ -122,9 +123,11 @@ to +0.4 points (**about right, a little more**: +0.51 at 95%).
 
 - **Dependence is bounded, not modelled.** Reading 1 assumes independent gates; the doses share
   one outcome panel and correlate up to +0.67. The honest summary is the range 0.69-1.77% (r95).
+  The cluster bound still treats the two outcome panels (P and J) as independent of each other,
+  though they overlap in markets and years; only the no-assumption reading (3.34%) drops that.
 - **Common effect only.** A single r on every predicted side is a strong alternative; reading 5 is
   the only heterogeneous reading.
-- **Eight of about 25 panel gates.** Left-out fails would tighten the tally; the one left-out pass
+- **Eight of the 29 panel gates the card lists** (15 without a loader, 6 on days to weeks). Left-out fails would tighten the tally; the one left-out pass
   (W73) is S2. The set was chosen by loader availability, not outcome.
 - Power inherits panel-power-1's limits: lag-0 linear link, real controls not moved by the planted
   term (slightly overstates power), PS surrogates partly aligned with the real dose (leak-free
@@ -140,9 +143,9 @@ W57, W59 (panel-power-1's grid; W39 / W53 / W55 / W56 are panel-power-1's), and 
 tally across these eight under the independent, cluster-bound and no-assumption readings with the
 card's sensitivities.
 
-## Follow-ups (not run)
+## Follow-ups (not run here)
 
-- **DEEPER:** a joint simulation of the P cluster (one planted r in all five quarterly doses at
+- **DEEPER (launched as lane `tally-2`):** a joint simulation of the P cluster (one planted r in all five quarterly doses at
   once, real outcome, the doses' joint shared-phase surrogates) to replace the 0.69-1.77% range
   with one number.
 - **WIDER:** extend G with W41, W41n, W50, W63 (panel-snull-2 loaders; need a `g5.Panel` adapter

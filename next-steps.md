@@ -871,11 +871,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   tally. Eight failed panel gates with a one-year outcome (W38, W39, W53, W54, W55, W56, W57, W59;
   new PS power runs for W38, W54, W57, W59) under a common partial R^2 r: the run of fails is
   0.013 likely at r = 1% if the gates are independent, 0.21 under the cluster bound (any
-  dependence within the shared outcome panels). A common r >= 0.69% is ruled out at 95% if
-  independent, r >= 1.77% under the cluster bound (3.34% with no assumption); the doses in the
+  dependence within the shared outcome panels). Headline: a common r is ruled out at 95% from
+  0.69-1.77% upward (0.69% if independent, 1.77% under the cluster bound; 3.34% with no
+  assumption); the doses in the
   21-market panel correlate up to +0.67. Up to 5 of 8 could still carry r = 1% alone.
   Descriptive; nothing re-scored, no count change.
-  - DEEPER (tally-1): joint simulation of the P cluster (one planted r in all five quarterly doses
+  - DEEPER (tally-1; launched as lane `tally-2`): joint simulation of the P cluster (one planted r in all five quarterly doses
     at once) to replace the 0.69-1.77% range with one number.
   - WIDER (tally-1): add W41, W41n, W50, W63 (panel-snull-2 loaders, need a `g5.Panel` adapter)
     and the bond panels W66 / W70 / W76 / R76 / W78 to the tally.
