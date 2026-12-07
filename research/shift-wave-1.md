@@ -146,12 +146,13 @@ median +0.74, max +3.30):
    The step **improves** the size against the level arm: by 2.0, 5.6 and 8.8 points at phi
    0.96, 0.99 and the random walk and by 2.5 for surrogates of ln V (all beyond 2 paired SE);
    at white noise and phi 0.90 the difference is within noise. The overlap alone costs size: a
-   white-noise dose is at 6.7-7.5% on the 12-month outcome (mean of the two sides 7.1-7.3%, at
+   white-noise dose is at 6.7-7.5% on the 12-month outcome (mean of the two sides 7.1-7.2%, at
    the line) and at 4.4% on the 1-month outcome. The D80h1 level cells (12.9% at phi 0.96,
    18.0% at 0.99) agree with gate-null-2's 10-19% at phi 0.95-0.99 on its synthetic next-month
    design.
-   Within a cell a **large wave goes with a better-sized rank**: the rate is about twice as
-   high in the half of the draws with the smaller WA (IV-N 16.2% against 6.5%; SD 15.2% against
+   Within a cell (post hoc: the split of the draws by WA is not on the card) a **large wave
+   goes with a better-sized rank**: the rate is about twice as high in the half of the draws
+   with the smaller WA (IV-N 16.2% against 6.5%; SD 15.2% against
    6.0%; AR 0.99 N 22.6% against 11.0%). A tight family (near-copies) is the bad case; a family
    that swings covers more of the null's range. Rank 1 alone is almost as frequent as rank <= 2
    (IV-N 10.5% against 11.4%): the 40 calendars act like about 9 independent placebos for
@@ -182,7 +183,7 @@ median +0.74, max +3.30):
 **Verdict (2026-12-07).** The own-norm detrending produces the wave **partly**: it turns the
 offset family of a trending series into a wave family, but any dose with a memory of a year
 or two shows the same wave on a 12-month overlapping outcome, a white-noise dose a smaller one.
-The shifted rank **is mis-sized** on such doses, by a factor of 2.0-3.6 (10.6-11.4% against 4.9%
+The shifted rank **is mis-sized** on persistent doses, by a factor of 2.0-3.6 (10.6-11.4% against 4.9%
 for W80's own spectrum), and would be worse without the step. A visible wave is not the
 warning sign: tight families are. The rule as it stands ("both" for acf >= 0.8) passes 1.5-3.8%
 of null doses in every own-norm cell here, so **no gate verdict and no rule is touched**; W80
