@@ -517,11 +517,30 @@ without access to data hosts, so only lanes that need neither can run here. Bran
   floor on `paper-trail` not read). Whether and how to fix it is the lead's or owner's call.
 - Left for a lead on the desktop: every research follow-up above (all need the cache), and
   queue 5's "other pinned folders" (cannot be checked without the cache).
-- IN FLIGHT wide-49 (WIDER, Lane queue 4; started 2026-12-07 about 06:05 UTC; the cloud now has an
-  allowed list of 20 data hosts and an empty cache rebuilt by the lanes): about twelve
-  mechanisms from fields no wide lane used, scored before any price; the top gateable one
-  carded as W80 (card pushed before any outcome number) and gated; record
-  `research/wide-49.md`.
+- DONE wide-49 (WIDER, Lane queue 4; 2026-12-07 06:05-06:45 UTC; first research lane in the
+  cloud: allowed list of 20 data hosts, empty cache rebuilt by the lanes): thirteen mechanisms
+  from fields no wide lane used (physiology, insurance mathematics, control engineering, soil
+  science, traffic flow, forestry, evolutionary game theory, epidemiology of information,
+  immunology, acoustics, optics, central-bank linguistics), scored before any price; twelve are
+  a tested mechanism in other words or fail a filter. **W80 `output-variability`** (as-known
+  variability of US industrial production, ALFRED vintages 1927 on, cycle control in the gate
+  cell, French Mkt-RF m+2..m+13, 1,011 rows 1940-2024) **fails on the sign**: t -1.20, ranks
+  41/41 shifted and 39/41 IAAFT. New mechanism by the card's call: 128 mechanisms, 79 gates,
+  bar 0.10 / 128 = 0.00078 (127 if the lead counts it under W38's or W44's). W51's gate
+  reproduced from re-fetched files first (t -0.416 against -0.42). Record
+  `research/wide-49.md`. Do not redo W80 with other windows or horizons.
+- Cloud data facts found by wide-49 (2026-12-07): FRED and ALFRED answer `curl`'s default
+  User-Agent only; `data.nber.org` is on the allowed list but its robots.txt disallows every
+  agent (not fetched); Shiller's `ie_data.xls` is not reachable (`www.econ.yale.edu` resets,
+  the file sits on blocked `img1.wsimg.com`); blocked by the proxy: `api.bls.gov`,
+  `wikimedia.org`, `www.acli.com`.
+- Open follow-ups from wide-49 (not run; full text in the record):
+  - WIDER: M6 `capacity-drop` (score 5; a hinge of FRED `TCU`, 1967 on; W36's mechanism, low prior).
+  - WIDER: M8 `forecaster-switching` on the Livingston Survey (Philadelphia Fed; about 146 surveys, kill-only; settle F1 on the card first).
+  - WIDER: M3 `order-bullwhip` if a keyless pre-1992 orders and shipments series exists on an allowed host (W48's mechanism).
+  - DEEPER (method): the wave in k of the shifted family on single-series gates with a 60-month-detrended slow dose and a 12-month outcome (W46, W77, W80): a planted-null size study, and whether shifts should stop short of the detrending window.
+  - DEEPER (cloud data, owner or lead): lanes that need Shiller's file, the NBER macrohistory series or BLS wait for the desktop or a wider allowed list.
+  - Parked with the reason: M2 `underwriting-cycle` (`api.bls.gov` blocked), M9 `narrative-r0` (`wikimedia.org` blocked), M4, M7, M13 (score 3 or less), M5 (sign unclear); filtered M10, M11, M12.
 
 ## Lane queue (each from `main`)
 
