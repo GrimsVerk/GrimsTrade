@@ -496,7 +496,8 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
   0.33-0.36 bounded; bond about 0.39), the common-r readings beside it (tally-2's 0.81%;
   tally-3's equity 0.18% as carded, about 0.6-0.7% without W41, 1.1% bounded; bond about 1.7%);
   **caveat until the DK-lag robustness follow-up is done**: a finite-lag DK can overstate
-  slow-dose gates' IR at a given r. Also fixed tally-3's report bug (bond gate list overwritten
+  slow-dose gates' IR at a given r (the record's Limits, sign corrected in review: that would
+  make the IR95 readings conservative). Also fixed tally-3's report bug (bond gate list overwritten
   in its JSON; no number changed) and added one post hoc Limits line to `tally-3.md`. No verdict
   or count change. Record `research/tally-4.md`.
 - eng-divcheck-2 (#377, engineering, offline): **the distribution check's same-month fix.** A
@@ -1754,16 +1755,23 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-07, after #374): this summary (summary-25) and three
-  draft PRs, not folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1,
-  adopted in principle), #377 eng-divcheck-2 (the distribution check's same-month fix) and
-  #378 regime-null-3 (confirmatory run of #371's t-null).
+- Open at the time of writing (2026-12-07, after #383): this summary (summary-26) and, not
+  folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1, adopted in
+  principle), #378 regime-null-3 (confirmatory run of #371's t-null), #384 eng-divcheck-3 (the
+  distribution check's blind spots: exit 3, robust window, moved calendar), #385 tally-joint-1
+  (own-span joint draw for the panel tally), #386 trend-dgp-1 (trend DGPs and a block bootstrap
+  against the real rule-C gap), #387 wide-59 (W97, W98) and #388 regime-null-4.
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
   passes both of tally-2's failed checks and a joint JST W38 / W39 draw (tally-2), why rule X
   costs a fast book on short histories and a DGP where returns co-move with volatility
-  (rulec-speed-1). #337-#374 are merged and folded. The desktop lead runs the lanes
+  (rulec-speed-1); added by summary-26: an ALFRED (as-known) rerun of W96 (wide-58), why W93's
+  real dose has a wider t than synthetic step doses and the same check for monthly step doses
+  (step-dose-1), W64 / R64 / W74 / R53 in the bond tally (tally-3, on the IR yardstick per
+  tally-4), a DK-lag-robust IR map (tally-4), why a noisy expanding k costs Sharpe (rulec-speed-2;
+  its trend-DGP follow-up is #386), a robust learned window in the distribution check
+  (eng-divcheck-2; in #384). #337-#383 are merged and folded. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
@@ -1808,7 +1816,10 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   (Yahoo's answer lacks it; not a failed fetch). #368's offline `scripts/check-distributions.py`
   flags it: wire that check into the runner or a workflow (a problem line or scoreboard note on
   a miss)? Before relying on it, it needs its same-month fix (TLT's mid-December distribution
-  would otherwise hide the missing 2026-12-01 row).
+  would otherwise hide the missing 2026-12-01 row). Update (summary-26): the same-month fix is
+  merged (#377; TLT 2026-12 still MISSING, exit 1), and the check is still not wired. If it is
+  wired, decide also how the runner treats a ticker the check cannot judge ("not checked",
+  which still exits 0 on main; #384 eng-divcheck-3, open, proposes its own exit code 3).
 - **The `own_vol_70` forward record** (#357). The live book holds a fixed 70% ("no sigma yet")
   until its own 52-week sigma exists, about 2027-01 (`docs/DECISIONS.md` 2026-11-24), so its
   record from 2026-11-25 is a fixed-70% `tsmom12` record, not the own-vol rule chosen on the
@@ -1828,7 +1839,9 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   as new mechanisms; W85, W86 and W87 under W22's, W88 under W9's, W89 under W23's, W90 under
   `ts-carry`'s (and
   W81 under W36's, R64 under W64's). Counting W80 and W82 under W38's cycle mechanism, for
-  example, would give 131 mechanisms and a bar of 0.10 / 131 = 0.00076.
+  example, would give 131 mechanisms and a bar of 0.10 / 131 = 0.00076. Added by summary-26:
+  W96 counted new and W95 under W23's mechanism (#381); with W96 the example above gives 132
+  mechanisms, bar 0.00076.
 
 ## Where to read more
 
@@ -1860,10 +1873,11 @@ Open decisions for the owner (each recorded in `next-steps.md`, "Desktop lead 20
   `reversal-3rd-1.md`, `variance-null-1.md`, `combo-3.md`, `wide-53.md` to `wide-55.md`,
   `p2-size-1.md`, `ownvol-gap-1.md`, `fastcap-twin-1.md`, `breadth-ind-1.md`,
   `regime-null-1.md`, `shift-wave-3.md`, `tally-1.md`, `wide-56.md`, `regime-null-2.md`,
-  `rulec-speed-1.md`, `wide-57.md`, `tally-2.md`, `shift-wave-4.md`,
+  `rulec-speed-1.md`, `wide-57.md`, `tally-2.md`, `shift-wave-4.md`, `wide-58.md`,
+  `step-dose-1.md`, `tally-3.md`, `rulec-speed-2.md`, `tally-4.md`,
   `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
-  #257, #264, #283, #346, #366, #368.
+  #257, #264, #283, #346, #366, #368, #377.
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
   `gate-null-2.md`, `data-wide-2.md`, `rl-7.md`, `insure-1709-1.md`, `jst-gates-1.md`,
