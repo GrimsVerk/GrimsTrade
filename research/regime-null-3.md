@@ -35,9 +35,9 @@ between list dates strictly inside the row window; no date inside, one regime), 
    status-quo rule, surrogate leg included) is **10.2%** on D46's step and **9.4%** on its dip
    (b < 0; SQ without the leg 16.1 and 14.2): the surrogate leg cuts the step's false passes
    by a third but leaves them over the line. Next: D88's step 7.0%, D86's step 6.3%.
-4. **TN's power gain does not survive the gate's other legs.** TN alone beats SQ by 14-16
-   points on the weekly designs (D86 53.0 against 38.9, D88 54.0 against 38.1); TN-both is
-   within -1.9 .. +1.0 of SQ-both there (D86 32.2 / 34.1, D86f 35.6 / 35.2, D88 29.5 / 31.1,
+4. **TN's power gain does not survive the gate's other legs.** TN alone beats SQ by 8-16
+   points on the weekly designs (D86 53.0 against 38.9, D88 54.0 against 38.1; D58, D86f +8);
+   TN-both is within -1.9 .. +1.0 of SQ-both there (D86 32.2 / 34.1, D86f 35.6 / 35.2, D88 29.5 / 31.1,
    D58 53.7 / 52.7) and **-6.4 on D46** (20.4 / 26.9), -3.9 on D46f. The shifted rank and the surrogate leg,
    not the t line, set the weekly power of the full rule.
 5. **K (SQ-both and TN, kill-only)** fixes the status quo's size failures (max 4.4%, D46 D) but
@@ -73,11 +73,11 @@ between list dates strictly inside the row window; no date inside, one regime), 
 
 Bold: over 7.5%. Italic: within 1 SE of 7.5% (borderline). The surrogate leg gated in 100% of
 sims on the persistent designs (acf1 >= 0.8) and in none on D58 (phi 0.68), so on D58 SQ-both =
-SQ. Gating family IAAFT in 45-62% of the synthetic doses, about 1% of the R doses (W86's and
+SQ. Gating family IAAFT in 45-59% of the synthetic doses, about 1% of the R doses (W86's and
 W88's real doses have end gaps below 1, so phase gates). The forced-family variants (phase or
 IAAFT always gating; in the results file) differ from the gate's choice by at most 0.8 points
 in any null cell of the persistent designs; on D58, where the leg does not gate, forcing it
-would lower the rates by 0-1.1 points and power by 4-5 points.
+would lower the rates by 0.1-1.8 points and power by 4-5 points.
 
 **Replication of regime-null-2 on fresh draws** (seed 7301 against 7201, 3,000 against 1,000
 sims): TN alone D46 S 3.5 / 5.6 (record 3.5 / 4.8), D46 D 7.4 / 2.0 (5.7 / 1.5), D46f D
@@ -115,6 +115,17 @@ D46 PS by sign: SQ-both 46.8 (favoured b < 0) / 10.3, TN-both 23.0 / 10.7.
   alone would give verdict 2 ("size-safe, costly") and K would still not be proposed: the
   outcome "nothing proposed" does not hinge on the borderline cell.
 
+## Lead's calls (Desktop lead 2026-12-07, after review)
+
+- Per the card, **TN is not adopted in any form** (neither replacing the t line nor as an extra
+  kill) and **K is not adopted**: the gate stays as it is.
+- The status-quo full rule's oversize (SQ-both 10.2% / 9.4% on D46's step / dip, b < 0; the
+  rates were reported under the card's section 4, the reading is post hoc) is taken seriously:
+  queued as the next lane **`regime-null-4`** (DEEPER, card first): size K and, as a cheaper
+  alternative, a gating #272 regime flag for doses with a 2009 step, on the panel DK designs and
+  the real rows of the slow monthly gates.
+- Counts unchanged: 134 mechanisms, 94 gates, bar 0.10 / 134 = 0.00075.
+
 ## Reading (the lines below beyond the card are post hoc)
 
 - **The confirmatory run does not confirm TN alone as size-safe**: the dip cells, which
@@ -139,7 +150,8 @@ D46 PS by sign: SQ-both 46.8 (favoured b < 0) / 10.3, TN-both 23.0 / 10.7.
 
 - TN alone's largest cell D86f R 6.5-8.5%: **wrong cell**; D86f R 7.0 / 7.1, the largest is
   D46f D 7.7. P(S1) 50%: failed by 0.2 points.
-- TN-both 1-3 points below TN: **more** (1.5-5 points below; max 4.4%). P(S2 | S1) 85%: S2 met.
+- TN-both 1-3 points below TN: **wider** (0.1-5.3 points below, 0.5-5.3 where the leg gates;
+  max 4.4%). P(S2 | S1) 85%: S2 met.
 - SQ-both over 7.5% on D46 step 10-15% and dip 7-11%: right (10.2, 9.4).
 - Power TN-both - SQ-both weekly +5 to +15: **wrong** (-1.9 to +1.0); D46 / D46f -3 to -9:
   right (-6.4, -3.9). P(P met) 40%: failed.
@@ -180,7 +192,8 @@ D46 PS by sign: SQ-both 46.8 (favoured b < 0) / 10.3, TN-both 23.0 / 10.7.
 
 - **DEEPER**: K on the panel DK designs and on the real gate rows of the slow monthly gates
   (the class where SQ-both is oversized), card first; or a cheaper kill for that class
-  (e.g. the #272 flag made gating only when the dose has a 2009 step).
+  (e.g. the #272 flag made gating only when the dose has a 2009 step). QUEUED (lead
+  2026-12-07) as lane `regime-null-4`.
 - **DEEPER (low)**: a dose-derived cut (one change point in the dose, fixed rule) sized on the
   dip cells, with per-sim index maps on a smaller sim count.
 - **Do not redo**: TN / TN-both / SQ-both / K under BP with cut list (2009-01-01) on D86, D58,
