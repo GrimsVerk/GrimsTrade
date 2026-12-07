@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import p2size1 as ps  # noqa: E402
+ps: Any = importlib.import_module("p2size1")
+pp: Any = importlib.import_module("panelpower1")
 
 
 def test_matched_prob_hits_size_exactly() -> None:
@@ -37,7 +40,7 @@ def test_matched_c_and_reading() -> None:
         "rP": np.ones((1, 4), dtype=int),
     }
     assert ps.matched_c(z, 0.25) == 2.51
-    res = {g: {"r": {"0.01": {"D_fm": v}}} for g, v in zip(ps.pp.GATES, (6, 5, -1, 0), strict=True)}
+    res = {g: {"r": {"0.01": {"D_fm": v}}} for g, v in zip(pp.GATES, (6, 5, -1, 0), strict=True)}
     assert ps.reading(res) == "recommend proposal 2"
     res["W53"]["r"]["0.01"]["D_fm"] = -5
     assert ps.reading(res) == "no material difference"
