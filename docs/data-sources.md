@@ -288,6 +288,18 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Probe 2026-11-12:** `HEAD ROUTPUTQvQd.xlsx` -> 200, 245 KB.
 - **Verdict: LATER** (ALFRED covers this more conveniently).
 
+### 5.5 CFTC Commitments of Traders (legacy and TFF, futures only)
+- **What:** weekly positions by trader category (legacy: commercial / non-commercial /
+  non-reportable, with top-4 and top-8 concentration; TFF: dealers, asset managers, leveraged
+  funds, other) for every US futures market, as of Tuesday, released the following Friday.
+- **Access:** yearly zip files without a key, `https://www.cftc.gov/files/dea/history/`
+  (`deacot1986_2016.zip`, `deacot{YYYY}.zip`; TFF `fin_fut_txt_2006_2016.zip`,
+  `fut_fin_txt_{YYYY}.zip`). Weekly from 1992-10, twice monthly before; shutdowns delayed some
+  releases (2013-10, 2018-12 .. 2019-03, 2025-10 on).
+- **Licence:** US government work, public domain. **US runner:** yes.
+- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52); cached under `cftc/` in the research
+  cache.
+
 ## 6. Volatility, on-chain, sentiment, news, order books
 
 ### 6.1 Cboe index history (VIX, VIX9D, VIX3M, VVIX, SKEW)

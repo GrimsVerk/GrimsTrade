@@ -2,6 +2,17 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
+  reversible by the owner): **every new panel gate card states its design's minimum detectable
+  effect** from one PS run of `research/lib/panelpower1.py` (planted lag-0 slope on shared-phase
+  surrogates of the gate's own dose, nested S 1,000; the partial R^2 at which the full panel rule
+  reaches 50% and 80% power, and its pass rate at r = 1%). **Descriptive only: no pass or kill
+  condition, never changes a verdict**; old records are not re-scored. Why: on W39 / W55 / W56 /
+  W53 the full rule passes 54.5 / 43.2 / 31.5 / 35.8% at partial R^2 1% (MDE at 80% power
+  1.8-3.8%), so a fail reads as "no effect above the MDE", not "no effect"
+  (`research/panel-power-1.md`). #284's proposal 2 (shifted + S rank) is **not adopted**; a
+  size-matched check against the full rule is queued first.
+
 - 2026-12-07 (desktop lead's call, built by lane `eng-ci-3`; reversible by the owner): **the
   daily count keys a misshapen tries row on its whole line.** A `research/tries.md` row with more
   cells than its table's header (eleven), and a register row whose `line` has more than eleven,
