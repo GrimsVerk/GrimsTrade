@@ -661,6 +661,47 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
   FX + commodities only (chosen after seeing classes) needs new markets and its own card.
 
+- DONE panel-power-1 (DEEPER methods lane; PR #348; Lane queue 14(g1) power part and
+  shift-wave-2's power follow-up; descriptive, no verdict or count change, nothing adopted):
+  planted lag-0 slope on the real designs of W39, W55, W56, W53. Full panel rule at partial R^2
+  1% (information ratio about 0.10 per market-year): 54.5 / 43.2 / 31.5 / 35.8%; MDE(80%)
+  1.8-3.8%: **underpowered at realistic sizes** by the card. Post hoc (not on the card): most of the gap to t alone is
+  t's oversize (8.6-18.2% at r 0); the S kill's own null widens with a true link (up to 12 points).
+  Proposed: each new panel gate card states the rule's MDE on its own design; #284's proposal 2
+  passes the card's bar by the letter but mostly via its larger size (treat as untested). Do
+  not redo (record lists it). Follow-ups: DEEPER size-matched proposal 2 vs full rule (stored
+  draws); DEEPER S kill with the planted term partialled out; DEEPER lag-4/8 links on W55 / W56;
+  WIDER, beyond the card (the card excluded pooling from this lane's options): a carded evidence
+  tally across the failed panel gates.
+- DONE wide-52 (WIDER lane, PR #349): thirteen mechanisms on outcomes beyond US stocks from
+  unused fields scored before any price (`research/cards/wide-52.md`); two gated on the quantity
+  of risk of assets the book holds, both dead: W84 `leverage-load` (BTC perpetual funding to the
+  next four weeks' BTC variance beyond past variance: t +2.46, IAAFT rank 2/41, but shifted rank
+  4/41, the 12-14-week calendars beat it) and W85 `crowding-load` (speculators' absolute net in
+  gold futures to GLD variance: wrong sign, t -2.13, ranks 41/41). Lead's call after review
+  (reversible by the owner): W84 new, W85 under W22's mechanism. Counts: 131 / 29 / 83 gates
+  (84 with W81), bar 0.10 / 131 = 0.00076. Record `research/wide-52.md`.
+  - Parked (wide-52, lead's call): no W84 test on BitMEX funding 2016-2020 or any other window
+    chosen after the fail (a rescue).
+  - DEEPER (wide-52, method): size of a short earlier-dose family (k 9..48 weeks) on a slow
+    weekly dose with a persistent variance outcome; joins wide-51's variance-outcome item.
+  - WIDER (wide-52): M3 `basis-load` (TFF leveraged funds' Treasury net short to TLT variance,
+    score 4, cached, unseen); M7 `position-concentration` (top-4 traders' share, cached, unseen).
+- DONE reversal-3rd-1 (WIDER replication, PR #350; queue 16(a) / 14(h)): R64, wide-37's carded
+  shown skip-year country reversal (dose s-5..s-2, W64's three conditions unchanged) on a third
+  sample, the eight cached emerging-market indices outside JST and P21 (BR, ID, IL, IN, KR, MX,
+  MY, TW; USD price returns, 175 market-years 2003-2024): **fails all three**, t -0.96 at the
+  46.6th permutation percentile, book Sharpe -0.03. Power fixed on the card: about 20% at the
+  JST slope. The skip-year lead is closed. JST after 1977 judged not fresh (same markets and
+  years as P21 except Portugal). One more gate under W64's mechanism: 130 / 29 / 82 gates (more
+  once #341's W81 and #349's W84 / W85 merge), bar unchanged. Record `research/reversal-3rd-1.md`.
+  - Decided (lead, review of #350): query1.finance.yahoo.com's robots.txt disallows all agents
+    (read 2026-12-07), so **no new Yahoo requests by lanes**; existing caches stay readable; the
+    daily runner's use of Yahoo is flagged to the owner. The lane had made 17 probe requests
+    (16 other indices plus ^BSESN as a check) before reading it, then stopped.
+  - WIDER (reversal-3rd-1, low priority): only if wanted, a wider EM sample from the OECD MEI
+    share prices (47 countries from the 1950s) via a dated manual download from the OECD Data
+    Explorer (the API is behind a Cloudflare challenge, FRED unreachable from this machine).
 - DONE wide-53 (WIDER lane, PR #353): twelve mechanisms on when to hold or reduce risk from
   unused fields (hydraulics, nephrology, fisheries science, dendrochronology, fire science,
   volcanology, toxicology, entomology, aerodynamics, electrochemistry) plus wide-52's M3 and M7,
@@ -902,7 +943,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    sample on JST 1880-1977, fails (t -0.54 at the 59th percentile of a calendar-year
    permutation null; tercile book Sharpe -0.10). Skipping the last year (s-5..s-2), carded
    as a shown (non-gating) cell, gives t -2.80, book Sharpe +0.19 (z +1.67); its own permutation
-   null (pct 2.7) and the lead reading are post hoc; needs a third sample (item 16(a)).
+   null (pct 2.7) and the lead reading are post hoc. Third sample DONE (reversal-3rd-1, #350:
+   R64 fails on eight emerging markets, t -0.96; lead closed).
    (i) DONE (panel-lomo-2, do not redo): leave-one-market/decade-out and every 1/2/3-market
    drop on W53's, W56's and W55's leaning bands. No by the card's rule: W54's trio (HK, ES, IE)
    carries W53 yes, W56 no (no HK in its panel; ES + IE -2.15 vs line -1.85), W55 yes; FC
@@ -998,10 +1040,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (not as-known; the as-known `ICNSA` check flips the sign, t -1.05); the smoothing screen
    flags 8 of 12 JST credit-to-GDP series after 1985 (W65) and DEU, FRA, JPN (1950-84) and ESP,
    NOR, PRT (1985-2020) JST real GDP (W62). Open:
-   (a) WIDER, from wide-37 (#282): the skip-year (s-5..s-2) country reversal on a third sample
-   (markets outside JST and the 21-market panel, if a keyless long annual index set exists),
-   card first, with wide-37's permutation null and book bar (its t -2.80, book Sharpe +0.19,
-   z +1.67 on JST 1880-1977 is a shown cell; the lead reading is post hoc; same as 14(h));
+   (a) DONE (reversal-3rd-1, #350, do not redo): R64, the skip-year (s-5..s-2) country
+   reversal on eight emerging markets outside JST and P21 (USD, 2003-2024) fails all three
+   conditions (t -0.96, permutation pct 46.6, book Sharpe -0.03); the lead is closed;
    (b) DEEPER, method, from wide-37: the size of the calendar-year permutation null on panels
    with war gaps, against a block permutation that keeps runs of years together;
    (c) DEEPER, from wide-36 (#278): the cross-section of synchronisation (are out-of-phase
