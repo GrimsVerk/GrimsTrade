@@ -53,7 +53,7 @@ RECORD = {"R53": (0.73, 415), "W64": (-0.54, 1056), "R64": (-0.96, 175), "W74": 
 SIGN = {"R53": -1, "W64": -1, "R64": -1, "W74": 1}  # the gates' predicted sides
 # y flip of the adapters (the fitter tests the negative side): R53 / W64 / R64 are predicted < 0,
 # no flip; W74 is predicted > 0, y -> -y (card). Found on the way: tally-3's code passes its SIGN
-# (+1 for its bond gates and W41, -1 for W41n) as panel_from_capture's flip, so those gates were
+# (+1 for its bond gates, W41 and W50, -1 for W41n) as panel_from_capture's flip, so those were
 # fitted on the mirror side of their prediction; with W74 off the joint draw (check B1 fails)
 # W74 takes the card's side.
 FLIP = {"R53": 1, "W64": 1, "R64": 1, "W74": -1}

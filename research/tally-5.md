@@ -169,6 +169,42 @@ gate carries either (**right**). Not foreseen: check B1 failing (W66's dose leav
   lag-0 linear plant, the bond draw's conditioning on fixed outcomes, Y counting distinct DK
   periods, the grid top at 4%).
 
+## Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner)
+
+- **Headline map:** tally-4's map stays the headline map, with the range of the robust maps
+  beside it: equity 0.257-0.271, bond 0.386-0.414 (A1 to A3, A2 included).
+- **Equity headline:** stays about **0.26** (rule (d) set), with "0.22 with R53 / W64 / R64 added,
+  optimistic (rule (d'))" beside it (W74 is a bond gate and enters only the bond reading).
+- **Bond headline:** becomes about **0.38** with W74 (rule (d), entered as independent; 0.39
+  without it).
+- **Mirror-side finding:** queued as lane `tally-6` (measure on W41 with the same draws planted
+  on the other side; fix the convention in tally-3's code; report whether any tally-3 / tally-4
+  number moves).
+- **Counts unchanged** (main: 135 mechanisms, 29 tested by a strategy, 96 gates, five kill-only
+  passes, bar 0.10 / 135 = 0.00074; recount if #390 merged first).
+
+## Review checks (independent reviewer, 2026-12-07)
+
+- Re-weighting exact: on R53, W41, W63 and W74 (5 draws each, r 1% and r 4%), refitting the
+  planted outcome by least squares and computing V on A1 / A2 / A3 from its own residuals gives
+  the lane's re-weighted shift to 2e-15 (relative); V is unchanged by the plant (3e-16); the
+  regenerated t match the cached t (4e-14).
+- All IR95s of the tallies (A0 map and A1-A3, with and without the additions, E-S2, without W41)
+  and both leave-one-out lists recomputed with a separate script from the cache: equal to the
+  results JSON (largest gap 6e-17). R53 and W74 adapters re-run: t +0.726442 / +0.543913 (W74
+  on the flipped panel -0.543913), rows 415 / 1,636, W74's shifted calendars to 2e-15.
+- **Correction to the mirror-side finding:** tally-3's card lists W50 among the gates predicted
+  positive, and its code's `SIGN` gives W50 +1 too, so **W50 was also planted on the mirror
+  side**: all nine tally-3 gates (W41, W41n, W50 and the six bond gates), not only W41, W41n and
+  the bond gates. The symmetry argument holds in law only where each market's dose marginal is
+  symmetric (the PS draw rank-remaps to the real values; the fixed Nyquist phase is negligible):
+  W41's 0/1 dose is the extreme (per-market skew median 7.5), but W41n (up to 4.1 in one market),
+  W78 (-3.2 in one market) and W66 / W70 (median +0.44) are skewed too, so `tally-6` should
+  check more than W41.
+- A0 and T were recorded in the same commit as the IR95s (the card asks for A0 before any robust
+  number; the B checks were pushed before the power runs). No consequence here (A0 gap 0, T
+  exact).
+
 ## Do not redo
 
 The robust IR maps (A1 / A2 / A3) for the 17 tally-4 gates and the four additions from
@@ -177,16 +213,15 @@ r 0-4%); the equity-with-additions and bond-with-W74 IR tallies above.
 
 ## Follow-ups (not run)
 
-- **DEEPER:** quantify tally-3's mirror-side plant (W41: planted positive on the flipped outcome
-  vs the stored negative plant, same draws) and say whether any tally-3 / tally-4 number moves.
+- **DEEPER (queued as lane `tally-6`):** quantify tally-3's mirror-side plant (W41: planted
+  positive on the flipped outcome vs the stored negative plant, same draws), fix the convention in
+  tally-3's code, and say whether any tally-3 / tally-4 number moves.
 - **DEEPER:** shifted-calendar conditions for R53 / W64 / R64 (earlier-dose calendars as W53's
   k = 13..52 analogue) so they enter on rule (d), not the upper-bound (d').
 - **WIDER:** a joint bond draw that includes W74's own four-country dose as a column (a new joint
   draw for all seven; the stored six would be re-run), instead of W74 independent.
 - **WIDER (still open):** the day / week panels need their own fitter.
-- **Lead's decision:** headline map (proposal: tally-4's, range beside it) and whether the
-  equity headline cites the with-additions 0.22 (optimistic, rule (d')) or keeps 0.26 with 0.22
-  beside it.
+- **Lead's decision:** taken, see "Lead's calls" below.
 
 ## Rows in `tries.md`
 
