@@ -8,7 +8,8 @@ series with no link to the outcome: arm N = raw series minus its past 60-month m
 the same raw series as a level. Per draw: the true-calendar t, the 40 shifted t (k 25..103),
 ranks, wave statistics of the family across k, and (N arms) a nested IAAFT rank.
 
-    SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D80   # per design
+    SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D80 WN,AR90,AR96,IV
+    SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D80 AR99,RW,SD
     SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D80h1
     SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py run D51
     SW1_OUT=<scratch dir> uv run python -I research/lib/shiftwave1.py report    # -> results/
@@ -454,15 +455,19 @@ def out_dir() -> Path:  # pragma: no cover
     return Path(p)
 
 
-def run(design: str) -> None:  # pragma: no cover - needs the cache
+def run(design: str, gens: Sequence[str] = ()) -> None:  # pragma: no cover - needs the cache
+    """One design's cells (all, or the named generators: the run is split over processes)."""
     data = load()
     des = data["designs"][design]
     out = out_dir()
-    if design == "D80":
+    gens = gens or CELLS[design]
+    if any(g not in CELLS[design] for g in gens):
+        raise SystemExit(f"{design} has the cells {CELLS[design]}")
+    if design == "D80" and gens[0] == CELLS[design][0]:
         (out / "shift-wave-1-real.json").write_text(
             json.dumps({"checks": data["checks"], "level": data["level"]})
         )
-    for gen in CELLS[design]:
+    for gen in gens:
         t0 = time.time()
         seed = (SEED, DESIGNS.index(design), GENERATORS.index(gen))
         res = simulate(des, gen, seed, real=data["real"].get(gen))
@@ -660,7 +665,7 @@ def markdown(doc: Mapping[str, Any]) -> str:
 
 if __name__ == "__main__":  # pragma: no cover
     if len(sys.argv) > 2 and sys.argv[1] == "run":
-        run(sys.argv[2])
+        run(sys.argv[2], tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else ())
     elif len(sys.argv) > 1 and sys.argv[1] == "report":
         report()
     else:
