@@ -28,7 +28,7 @@ from datetime import UTC, date, datetime
 
 import macro
 import numpy as np
-from snaps import latest_dated
+from snaps import FRENCH_PIN, latest_dated
 
 ROOT = macro.cache_root()
 RESULT = macro.RESEARCH / "results" / "combo-2-longrun.md"
@@ -37,7 +37,7 @@ LAST: Month = (2025, 10)  # last whole month before the train period ends (2025-
 
 
 def french() -> tuple[dict[Month, float], dict[Month, float]]:
-    z = zipfile.ZipFile(ROOT / "french" / "2026-11-12" / "F-F_Research_Data_Factors_CSV.zip")
+    z = zipfile.ZipFile(ROOT / FRENCH_PIN / "F-F_Research_Data_Factors_CSV.zip")
     text = z.read(z.namelist()[0]).decode("latin1")
     mkt: dict[Month, float] = {}
     rf: dict[Month, float] = {}

@@ -35,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from snaps import FRENCH_PIN  # noqa: E402
 from wide27 import acf1, mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, fit  # noqa: E402
 from wide30 import detrend, passes_pos, pos_rank  # noqa: E402
@@ -43,7 +44,7 @@ RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 CPI = "data-long-4/alfred/2025-11-10/CPIAUCNS.csv"
 DGS10 = "data-long-3/alfred/2025-11-10/DGS10.csv"
-FACTORS = "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip"
+FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 
 LAST = mi(2025, 10)  # last return month (train)
 CPI_LAST = mi(2025, 9)
@@ -57,7 +58,7 @@ ROWS = (mi(1991, 1), mi(2024, 9))
 REP = (mi(1964, 1), mi(1989, 9))
 CTRL = ("c12", "c1", "rv")
 ICSA = "wide-35/fred/2026-12-02/ICSA.csv"
-DAILY = "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip"
+DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 SEED61 = 2761
 REP61 = (mi(1973, 1), mi(1989, 9))
 
