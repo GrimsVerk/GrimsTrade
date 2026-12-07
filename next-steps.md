@@ -660,6 +660,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-ups: (i) DEEPER methods check: why rule C and X differ by 0.047 on this same-rule pair
   (kfair-1's max was 0.026; realised share 0.64 vs 0.685, short ETF histories); (ii) low prior:
   FX + commodities only (chosen after seeing classes) needs new markets and its own card.
+- DONE combo-3 (#352, DEEPER, do not redo): a diagnosis of where each logged block fails, then
+  two state-switched combinations (`research/combo-3.md`): `bw-ew` (`tsmom12` while a third or
+  less of the book is in trend, equal weight otherwise; deep-1's untested `breadth-gate`) and
+  `bw-ov` (that book under the `own_vol_70` rule). **Both dead, killed by the card's insurance
+  rule**: `bw-ew` +0.012 vs `tsmom12` (SE 0.062, z 0.19; 2008 window -21.2% vs -3.6%, because
+  TLT and GLD stayed in trend and kept breadth at 1/2), `bw-ov` +0.025 vs the same own-vol rule
+  on `tsmom12` (z 0.29), out of universe 1 of 3. `bw-ew` and wide-19's `cred-xs` correlate 0.97.
+  16 tries rows, 2 picks (combination family 11), no mechanism or gate. Held-out year unspent.
+  - DEEPER (combo-3, post hoc): breadth counted on risk assets only (havens excluded), own card,
+    judged out of universe first; expect a tie (rebound gain and crash loss cancelled even in
+    the dot-com bust).
+  - WIDER (combo-3): the breadth switch on the French 10 US industries 1927-2025 (no havens,
+    two independent eras).
+  - Check (combo-3): the research own-vol form gives 1.19 / worst loss 15.1% at cash 0 on the
+    six, hedge-books-1's replay of the live `own_vol_70` module 1.05 / 27.7%: find why.
 
 ## Lane queue (each from `main`)
 
