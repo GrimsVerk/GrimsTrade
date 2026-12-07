@@ -1515,7 +1515,7 @@ on a reserve asset, as W89), W96 new (labour-share / operating-leverage premium)
 **134 mechanisms, 29 tested by a strategy, none passed; 94 gates plus W95 and W96), five kill-only passes (W32, W36, W45, W53, W73), each killed by its
 replication; family bar p < 0.10 / 134 = 0.00075.** Record `wide-58.md`.
 
-## Count after W97 and W98 (wide-59, 2026-12-07; on `main` after W95 and W96 (wide-58, #381); desktop run; card: W97 new, W98 under W36's mechanism, the lead decides)
+## Count after W97 and W98 (wide-59, 2026-12-07; on `main` after W95 and W96 (wide-58, #381); desktop run; W97 new, W98 under W36's mechanism, lead's call)
 
 W97 `shelter-share` (housing composition risk, Piazzesi, Schneider and Tuzel 2007: French Mkt-RF
 of month m+2 on ln(PCE housing / PCE) of the latest year known by June of Y+1, FRED annual,
@@ -1530,7 +1530,8 @@ housing starts minus its prior 120-month mean, as known from Philadelphia Fed RT
 controls c12, c1, rv; NW 2; 529 monthly rows 1981-08 .. 2025-08; predicted b < 0) **fails**:
 t -0.17; rank 36 of 41 shifted (median -0.94, SD 0.76) and 15 of 41 IAAFT (gating, acf1 0.991,
 end gap 1.30; phase 20 shown); permits -0.03, today's HOUST -0.10. No replication fixed for
-either. Downloads 1.8 MB (FRED; Philadelphia Fed); no Yahoo request. As proposed (the lead
-decides): **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
+either. Downloads 1.8 MB (FRED; Philadelphia Fed); no Yahoo request. Lead's call after review
+(reversible by the owner): W97 new (housing-composition risk, Piazzesi, Schneider and Tuzel),
+W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
 and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 family bar p < 0.10 / 135 = 0.00074.** Record `wide-59.md`.

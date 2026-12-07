@@ -31,9 +31,9 @@ are on the card.
 
 | # | Candidate | Data | Look-ahead | Decision |
 |---|---|---|---|---|
-| S1 | `shelter-share` (Piazzesi, Schneider and Tuzel 2007) | FRED annual PCE housing / PCE 1929-2024 (no monthly housing-only series) | revised NIPA, today's vintage | **W97** |
+| S1 | `shelter-share` (Piazzesi, Schneider and Tuzel 2007) | FRED annual PCE housing / PCE 1929-2025 (no monthly housing-only series) | revised NIPA, today's vintage | **W97** |
 | S2 | `starts-gap` (housing cycle, output-gap premium) | Philadelphia Fed RTDSM vintages 1968-, real time from 1973 | **as known** | **W98** |
-| S3 | durables share (Yogo 2006) | FRED PCEDG 1959- | revised NIPA | follow-up (S1's composition class) |
+| S3 | durables share (Yogo 2006) | FRED PCEDG 1959- | revised NIPA | not gated (S1's composition class; follow-up dropped after review) |
 | S4 | world trade volume (CPB) | monthly from 1991 | heavy revisions | not gated: short; W36's channel |
 | S5 | freight (Cass 1990-, Baltic not keyless) | short | - | parked duplicate of W36 (wide-22 T1) |
 | S6 | SLOOS | quarterly 1990- | low | parked (wide-32, wide-44) |
@@ -109,13 +109,26 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
   pre-1947 years are a later reconstruction never available in real time; they enter only
   earlier-dose calendars and surrogates, not gate rows (rows from 1947). A revision is unlikely
   to move t -1.42 past every one of the shifted calendars, whose t's share the same vintage.
+- **W97's June rule is not checked against first-publication dates (review).** Since 2023 the
+  NIPA annual update comes in late September `[memory]`, so "entry after the annual revision"
+  holds only to 2022; the year's first estimate (late January, and the monthly underlying PCE
+  detail) is still out before the end-of-July entry. In the early decades the annual housing
+  line first appeared in the July national-income issue of the Survey of Current Business
+  `[memory]`, about at the row's entry, not safely before it. Unverified either way; with
+  today's vintage and a fail on every rank, the verdict does not depend on it.
+- **step-dose-1 studied a daily step dose** (W93's SPY rows), not a monthly series with annual
+  steps; carrying its "the full rule keeps its size" finding to W97 is an extension, not a result.
 - **W97's surrogates are drawn on the monthly step series** (smooth surrogates of an annual
   step), as step-dose-1 studied; the shifted family, which keeps the steps, decides here anyway
   (rank 41).
 - **W98 is as known** from vintage 1973-02 (the RTDSM vintage of m+1, taken as of the middle of
   m+1, before the row enters at its end). Shutdown vintages (1995-12, 2013-10, 2019-01, 2025-10 ..
   2026-03) carry a two-month lag, allowed by the card's staleness rule. Shown cells 2, 3 and 8
-  use today's series.
+  use today's series. Review recount of the vintage label minus its last observed month: 1 in
+  694 vintages; 2 in 8 (1995-12, 1996-01, 2013-10, 2019-01, 2019-02, 2025-10, 2026-02, 2026-03);
+  3 in 3 (2013-11, 2025-11, 2026-01); 4 in 1 (2025-12). The card's list missed 1996-01, 2019-02
+  and the lag-3 vintages. A lag of 3 is L = m-2 for row m, inside the staleness rule; the lag-4
+  vintage serves a row after 2025-08. No gate row breaks the rule.
 - No monthly housing-only PCE series is on FRED, so W97's dose is annual (Piazzesi, Schneider and
   Tuzel's own frequency); the quarterly cell includes utilities.
 
@@ -124,15 +137,20 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
 - Card's proposal: **W97 new** (housing-composition risk; reviewer options W96's or W38's
   mechanism); **W98 under W36's mechanism** (the output-gap / counter-cyclical premium through
   another activity meter, as W81; reviewer option new).
-- As proposed: **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus
-  W97 and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
-  bar 0.10 / 135 = 0.00074.** If W97 goes under W96's or W38's mechanism: 134 mechanisms, 96
-  gates, bar 0.00075. The lead decides.
+- **Lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W97 counted as a
+  new mechanism** (housing-composition risk in the SDF, Piazzesi, Schneider and Tuzel 2007): +1
+  mechanism, +1 gate. **W98 counted under W36's mechanism** (the output-gap channel): +1 gate, no
+  mechanism.
+- On `main` after W95 and W96 (wide-58, #381; unchanged by #382): 134 mechanisms, 94 gates. After
+  this lane: **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
+  and W98), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
+  0.10 / 135 = 0.00074.**
 
 ## Follow-ups (not done here)
 
-- WIDER: S3 durables share (Yogo 2006) only if the lead counts W97 new and wants the composition
-  class probed once more; the W97 result (slow level, sign turning after 2001) argues against
-  spending a gate. A cross-country housing-starts panel (OECD) only if a lead appears; none did.
+- WIDER: S3 durables share (Yogo 2006) **dropped** (lead's call after review: W97's result, a
+  slow level whose sign turns after 2001 and in the detrended and quarterly forms, argues against
+  spending a gate on the composition class again). A cross-country housing-starts panel (OECD)
+  only if a lead appears; none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, detrending lengths,
   frequencies, vintages or housing aggregates.
