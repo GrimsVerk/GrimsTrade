@@ -1,6 +1,7 @@
 # wide-58 card: two non-price state variables, screened on data and look-ahead before any number; gates W95 `vault-flow` (does the world official sector's past year of gold buying, in ounces, forecast gold's next-month return?) and W96 `wage-cover` (does the share of consumption paid by wages, a labour-share / operating-leverage premium state, forecast the US market's next-month excess return?)
 
-Lane `wide-58` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (19:05-19:25 UTC), **before
+Lane `wide-58` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (19:03-19:09 UTC; pushed 7be0204 at 19:09:29 UTC, the first commit of branch
+`wide-58`), **before
 any dose-outcome number was read or computed** and before any dose value of either gate was
 printed. Gate ids **W95** and **W96** (held by the lead for this lane).
 
