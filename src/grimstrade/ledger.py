@@ -218,16 +218,30 @@ def _register_rows(repo: Path) -> list[dict[str, str]]:
             if not isinstance(r, dict) or not isinstance(r.get("idea"), str):
                 continue
             sharpe = r.get("sharpe")
+            row_line = r.get("line")
+            variant = str(r.get("variant") or "")
+            if isinstance(row_line, str) and _split_by_a_bar(row_line):
+                variant = row_line.strip()  # its key is its whole line, as in `_table_rows`
             rows.append(
                 {
                     "idea": r["idea"],
-                    "variant": str(r.get("variant") or ""),
+                    "variant": variant,
                     "kind": str(r.get("kind") or "variant"),
                     "period": str(r.get("period") or "train"),
                     "sharpe": "" if sharpe is None else str(sharpe),
                 }
             )
     return rows
+
+
+def _split_by_a_bar(line: str) -> bool:
+    """A register row with more cells than the tries table's eleven (`register.COLUMNS`): a
+    literal `|` inside a cell. Only more: fewer cells cannot come from a bar, and a test fixture
+    with a narrower table must keep its keys, as `_table_rows` does."""
+    # Imported here: `register` imports this module (and reads its names) at its own top.
+    from grimstrade import register
+
+    return len(register.cells(line)) > register.COLUMNS
 
 
 def _cells(line: str) -> list[str]:
@@ -238,9 +252,15 @@ def _is_separator(cells: list[str]) -> bool:
     return all(c and set(c) <= set("-: ") for c in cells)
 
 
-def _table_rows(text: str) -> list[dict[str, str]]:
+def _table_rows(text: str, tries: bool = False) -> list[dict[str, str]]:
     """Data rows of every markdown table, keyed by lower-cased header. A header is the row just
-    above a `|---|` separator; it stays in force across blank lines until the next header."""
+    above a `|---|` separator; it stays in force across blank lines until the next header.
+
+    `tries`: the table is `research/tries.md`'s. A row with more cells than its header (a literal
+    `|` inside a cell; every such row on record is `register.misshapen`, none has fewer) gets its
+    whole stripped line as its variant: its cells are read a column off from that bar on, and two
+    distinct such rows whose variants agree up to the bar must not merge into one try
+    (docs/DECISIONS.md, 2026-12-07). Well-formed rows keep their (idea, variant)."""
     lines = [line.strip() for line in text.splitlines()]
     rows: list[dict[str, str]] = []
     header: list[str] | None = None
@@ -254,12 +274,15 @@ def _table_rows(text: str) -> list[dict[str, str]]:
         if nxt.startswith("|") and _is_separator(_cells(nxt)):
             header = [c.lower() for c in cells]
         elif header is not None:
-            rows.append(dict(zip(header, cells, strict=False)))
+            row = dict(zip(header, cells, strict=False))
+            if tries and len(cells) > len(header):
+                row["variant"] = s
+            rows.append(row)
     return rows
 
 
 def _variant_rows(repo: Path) -> list[dict[str, str]]:
-    tables = [r for t in _research_texts(repo, RESEARCH_TRIES) for r in _table_rows(t)]
+    tables = [r for t in _research_texts(repo, RESEARCH_TRIES) for r in _table_rows(t, tries=True)]
     return tables + _register_rows(repo)
 
 
