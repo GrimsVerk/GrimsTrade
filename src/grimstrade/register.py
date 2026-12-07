@@ -117,7 +117,7 @@ def cells(line: str) -> list[str]:
 
 def misshapen(line: str) -> bool:
     """A table line whose cell count is not the table's. A literal `|` inside a cell (`|t|`)
-    splits it, so every later cell is read one column off (`tests/test_tries_rows.py`)."""
+    splits it, so every later cell is read a column off per bar (`tests/test_tries_rows.py`)."""
     return len(cells(line)) != COLUMNS
 
 

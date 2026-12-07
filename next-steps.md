@@ -500,15 +500,21 @@ without access to data hosts, so only lanes that need neither can run here. Bran
   note for row writers is in the `tries.md` header and `research/README.md`. Assumption: no
   escape is supported (both parsers split a backslash-bar too), so the rule is "no vertical bar
   inside a cell: `abs(t)` or words". No parser changed, no row edited, no try logged.
-- Found by it: sixteen rows are misshapen, not one (cycle-sync 1, panel-tdrop-1 14,
-  panel-dk-size-1 1; all notes without a Sharpe, so the register's N and the bar are unaffected).
-  They stay as logged, listed by id in the test.
+- Found by it: sixteen rows of `tries.md` are misshapen, not one (cycle-sync 1, a screen;
+  panel-tdrop-1 14 and panel-dk-size-1 1, notes; none with a Sharpe, so the register's N and the
+  bar are unaffected). They stay as logged, listed by id in the test. The register
+  (`research/register/tries.jsonl`) holds 30 misshapen rows: those sixteen and fourteen
+  panel-tdrop-1 rows stamped 2026-12-02 22:30 that are not in main's `tries.md` (the test does
+  not see them; none has a Sharpe either).
 - OPEN (needs the desktop: a daily-runner change needs the dry run): the daily count
   (`ledger._visible_research`, distinct (idea, variant) over every kind) reads the fourteen
-  panel-tdrop-1 rows as ONE key, because their Variant cells are equal up to the first bar: the
-  count of visible research tries is 13 low (5,265 distinct keys in `tries.md` instead of
-  5,278). Small (0.25%) and in the lenient direction. A fix would key a misshapen row on its
-  whole line; lead's or owner's call.
+  panel-tdrop-1 rows as ONE key, because their Variant cells are equal up to the first bar: on
+  `tries.md` alone the count of visible research tries is 13 low (5,265 distinct keys instead
+  of 5,278). The function also reads the register: over `tries.md` plus the register, 5,281
+  keys as read today and 5,308 if a misshapen row were keyed on its whole line (27 more; the
+  22:30 rows mostly repeat the 22:08 rows with another time). Small (0.25-0.5%) and in the
+  lenient direction. Measured on main and this branch only (other branches and the recorded
+  floor on `paper-trail` not read). Whether and how to fix it is the lead's or owner's call.
 - Left for a lead on the desktop: every research follow-up above (all need the cache), and
   queue 5's "other pinned folders" (cannot be checked without the cache).
 
