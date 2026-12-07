@@ -134,3 +134,29 @@ cached per-gate draws of panel-power-1 / tally-1. New per-draw summaries (a few 
 cache `tally-2/`. CPU only. Code `research/lib/tally2.py`, offline tests `tests/test_tally2.py`,
 pushed before the first run. Record `research/tally-2.md`; results `research/results/tally-2.md`
 and `.json`. Tries: `note` rows only (no strategy or gate try).
+
+## Addendum (15:10 UTC, after check 3, before any rate is read)
+
+**Check 3 failed for the card's joint draw (J):** the mean drawn dose correlation is W55-W56
++0.44 (real +0.67) and W53-W56 +0.31 (real +0.41); the other eight pairs pass
+([`results/tally-2-check.md`](../results/tally-2-check.md)). Cause: the five gates start in
+different quarters (W56 119 quarters after W53); zero-filling the undefined cells before the
+phase draw spreads each gate's cross-product over the whole calendar, so on the cells where two
+gates are both read the drawn correlation shrinks by about the square root of the overlap share
+(W53-W56: 0.41 x sqrt(161 / 280) = 0.31, as observed). J therefore keeps only part of the
+dependence and would sit between independence and the truth.
+
+**Post hoc variant J2 (`fill_stack`, code and test pushed before any rate):** the undefined
+cells of each gate's market column are filled, for the phase draw only, with the best linear
+prediction of that gate's standardised dose from the other gates' doses for the same market at
+that quarter (coefficients from the real pooled 5 x 5 dose correlation matrix of reading 4), zero
+where no other gate is defined; defined cells, the rank remap and the per-gate demeaning are
+unchanged, and J2 uses the same phase, IAAFT and nested-S streams as J (paired draws). Check 3 on
+J2 passes for all ten pairs (W55-W56 +0.664 against +0.666, W53-W56 +0.414 against +0.411;
+[`results/tally-2-check-J2.md`](../results/tally-2-check-J2.md)).
+
+**Headline:** J2's main reading, **if J2 also passes checks 4 and 5** (size, marginals equal to
+tally-1's); otherwise J's main reading, with check 3's failure stated. J's readings are reported
+in full either way (as the card's pre-stated design), and the J-J2 difference is the size of
+the dependence correction. Processes: up to 6 at once (J and J2, each under 0.3 GB, two BLAS
+threads for the J2 runs; total RSS < 2 GB), instead of the card's 3.

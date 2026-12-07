@@ -73,22 +73,20 @@ def joint_phase(
     masks: Sequence[np.ndarray],
     offsets: Sequence[int],
     s: int,
+    z: np.ndarray | None = None,
 ) -> list[np.ndarray]:
     """Joint shared-phase surrogates: gate i's grid (G_i, M_i) sits at rows offsets[i] ..
     offsets[i] + G_i of one calendar. Every market column of every gate, minus its mean and zero
     where undefined, gets one random Fourier phase per frequency common to all columns; each
     gate's part is read at its defined cells, rank-remapped per market to its own real values and
     demeaned by period over its own markets. Returns [(G_i, M_i, s)]. With one gate at offset 0
-    this is `paneldksize1.shared_phase(rng, grid, mask, s)` on the same stream."""
+    this is `paneldksize1.shared_phase(rng, grid, mask, s)` on the same stream. z: a given
+    stacked (G, sum M) input in place of the zero-filled one (post hoc variant J2, `fill_stack`)."""
     g = max(o + gr.shape[0] for o, gr in zip(offsets, grids, strict=True))
     cols = [gr.shape[1] for gr in grids]
-    z = np.zeros((g, sum(cols)))
     c0 = np.cumsum([0, *cols])
-    for i, (gr, mk, o) in enumerate(zip(grids, masks, offsets, strict=True)):
-        for m in range(gr.shape[1]):
-            d = mk[:, m]
-            if d.any():
-                z[o + np.flatnonzero(d), c0[i] + m] = gr[d, m] - gr[d, m].mean()
+    if z is None:
+        z = stack(grids, masks, offsets)[0]
     f = np.fft.rfft(z, axis=0)
     th = rng.uniform(0, 2 * np.pi, (f.shape[0], 1, s))
     th[0] = 0.0
@@ -110,6 +108,58 @@ def joint_phase(
             np.put_along_axis(v, order, np.broadcast_to(srt[:, None], (len(idx), s)), axis=0)
             res[idx, m, :] = v
         out.append(g5.demean_masked(res, mk))
+    return out
+
+
+def stack(
+    grids: Sequence[np.ndarray], masks: Sequence[np.ndarray], offsets: Sequence[int]
+) -> tuple[np.ndarray, np.ndarray]:
+    """(z, defined): every gate's market columns side by side on one calendar, each minus its
+    mean over its defined cells, zero where undefined; defined (G, sum M) booleans."""
+    g = max(o + gr.shape[0] for o, gr in zip(offsets, grids, strict=True))
+    cols = [gr.shape[1] for gr in grids]
+    z = np.zeros((g, sum(cols)))
+    dz = np.zeros((g, sum(cols)), dtype=bool)
+    c0 = np.cumsum([0, *cols])
+    for i, (gr, mk, o) in enumerate(zip(grids, masks, offsets, strict=True)):
+        for m in range(gr.shape[1]):
+            d = mk[:, m]
+            if d.any():
+                z[o + np.flatnonzero(d), c0[i] + m] = gr[d, m] - gr[d, m].mean()
+                dz[o + np.flatnonzero(d), c0[i] + m] = True
+    return z, dz
+
+
+def fill_stack(
+    z: np.ndarray, defined: np.ndarray, col_gate: Sequence[int], col_market: Sequence[str],
+    corr: np.ndarray,
+) -> np.ndarray:  # fmt: skip
+    """Post hoc variant J2 (after check 3 failed, before any rate): each undefined cell of column
+    c (gate i, market m) gets the best linear prediction of gate i's standardised dose from the
+    other gates' standardised doses for market m defined at that period (coefficients from the
+    real pooled gate correlation matrix `corr`), times c's own SD; zero where no other gate is
+    defined. Defined cells are unchanged. Zero filling dilutes the cross-gate correlation where
+    the gates' spans differ; the prediction keeps the cross-covariance in the filled cells."""
+    out = z.copy()
+    nc = z.shape[1]
+    sd = np.array([z[defined[:, c], c].std() if defined[:, c].any() else 0.0 for c in range(nc)])
+    by_m: dict[tuple[str, int], int] = {(col_market[c], col_gate[c]): c for c in range(nc)}
+    coef_cache: dict[tuple[int, tuple[int, ...]], np.ndarray] = {}
+    for c in range(nc):
+        if sd[c] == 0:
+            continue
+        i, m = col_gate[c], col_market[c]
+        others = [(j, by_m[(m, j)]) for j in sorted(set(col_gate)) if j != i and (m, j) in by_m]
+        for t in np.flatnonzero(~defined[:, c]):
+            av = [(j, cj) for j, cj in others if defined[t, cj] and sd[cj] > 0]
+            if not av:
+                continue
+            key = (i, tuple(j for j, _ in av))
+            if key not in coef_cache:
+                ja = list(key[1])
+                coef_cache[key] = np.linalg.solve(corr[np.ix_(ja, ja)], corr[ja, i])
+            zz = np.array([z[t, cj] / sd[cj] for _, cj in av])
+            out[t, c] = sd[c] * float(coef_cache[key] @ zz)
     return out
 
 
@@ -196,10 +246,32 @@ class Joint:  # pragma: no cover - needs the cache
         self.offsets = [q0s[n] - self.q0 for n in JOINT]
         self.union = sorted({m for v in self.markets.values() for m in v})
 
-    def batch(self, bi: int, s: int = BATCH) -> dict[str, np.ndarray]:
+    def real_corr(self) -> np.ndarray:
+        """Pooled real dose correlation of the five (tally-1's reading 4 matrix)."""
+        real = {n: self.on_union(n, self.designs[n].grid) for n in JOINT}
+        c = np.eye(len(JOINT))
+        for i, a in enumerate(JOINT):
+            for k, b in enumerate(JOINT):
+                if i < k:
+                    c[i, k] = c[k, i] = pair_corr(real[a], real[b])
+        return c
+
+    def filled(self) -> np.ndarray:
+        if not hasattr(self, "_filled"):
+            ds = [self.designs[n] for n in JOINT]
+            z, dfd = stack([d.grid for d in ds], [d.p.mask for d in ds], self.offsets)
+            cg = [i for i, n in enumerate(JOINT) for _ in self.markets[n]]
+            cm = [m for n in JOINT for m in self.markets[n]]
+            self._filled = fill_stack(z, dfd, cg, cm, self.real_corr())
+        return self._filled
+
+    def batch(self, bi: int, s: int = BATCH, variant: str = "J") -> dict[str, np.ndarray]:
+        """Joint doses of batch bi; variant 'J' (card: zero fill) or 'J2' (post hoc: filled);
+        both on the same phase stream (paired)."""
         rng = np.random.default_rng([SEED, 1, bi])
         ds = [self.designs[n] for n in JOINT]
-        out = joint_phase(rng, [d.grid for d in ds], [d.p.mask for d in ds], self.offsets, s)
+        z = self.filled() if variant == "J2" else None
+        out = joint_phase(rng, [d.grid for d in ds], [d.p.mask for d in ds], self.offsets, s, z)
         return dict(zip(JOINT, out, strict=True))
 
     def on_union(self, name: str, x: np.ndarray) -> np.ndarray:
@@ -223,10 +295,11 @@ def cache_dir() -> Path:  # pragma: no cover - needs the cache
     return c
 
 
-def check() -> str:  # pragma: no cover - needs the cache
+def check(variant: str = "J") -> str:  # pragma: no cover - needs the cache
     """Checks 2 (real t) and 3 (dependence kept on the first 200 joint draws)."""
     jt = Joint()
-    L = [f"# tally-2: checks before any rate, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
+    L = [f"# tally-2: checks before any rate ({variant}), {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+         "",
          "## Check 2: real t of each loaded design against the recorded t", "",
          "| Design | rows | first quarter offset | real t (vectorised) | recorded | ok |",
          "|---|---:|---:|---:|---:|---|"]  # fmt: skip
@@ -240,7 +313,7 @@ def check() -> str:  # pragma: no cover - needs the cache
     real = {n: jt.on_union(n, jt.designs[n].grid) for n in JOINT}
     draws: dict[str, list[np.ndarray]] = {n: [] for n in JOINT}
     for bi in range(8):
-        b = jt.batch(bi)
+        b = jt.batch(bi, variant=variant)
         for n in JOINT:
             draws[n].append(b[n])
     dz = {n: np.concatenate(v, axis=2) for n, v in draws.items()}
@@ -260,12 +333,13 @@ def check() -> str:  # pragma: no cover - needs the cache
             L.append(f"| {a}-{b_} | {rr:+.3f} | {sim.mean():+.3f} | {np.quantile(sim, 0.05):+.2f} "
                      f"to {np.quantile(sim, 0.95):+.2f} | {'yes' if ok else 'NO'} |")  # fmt: skip
     L += ["", f"All pass: **{'yes' if ok_all else 'NO'}**."]
-    (cache_dir() / "check-pairs.json").write_text(json.dumps(pairs, indent=1))
+    (cache_dir() / f"check-pairs-{variant}.json").write_text(json.dumps(pairs, indent=1))
     return "\n".join(L) + "\n"
 
 
-def run(name: str, b0: int, b1: int) -> None:  # pragma: no cover - needs the cache
-    """Joint batches b0 .. b1 - 1 for one gate (each batch's joint doses regenerated here)."""
+def run(name: str, b0: int, b1: int, variant: str = "J") -> None:  # pragma: no cover
+    """Joint batches b0 .. b1 - 1 for one gate (each batch's joint doses regenerated here); the
+    IAAFT and nested S streams are the same for both variants (paired)."""
     jt = Joint()
     d = jt.designs[name]
     gi = JOINT.index(name)
@@ -273,10 +347,10 @@ def run(name: str, b0: int, b1: int) -> None:  # pragma: no cover - needs the ca
     out = cache_dir()
     t0 = time.time()
     for bi in range(b0, b1):
-        f = out / f"{name}-J-{bi:03d}.npz"
+        f = out / f"{name}-{variant}-{bi:03d}.npz"
         if f.exists():
             continue
-        dz = jt.batch(bi)[name]
+        dz = jt.batch(bi, variant=variant)[name]
         w0 = pp.row0(d, dz)
         sw = pp.resid_sd(d.p, w0)
         betas = np.vstack([pp.beta_for(r, sy, sw) for r in R2])
@@ -284,11 +358,11 @@ def run(name: str, b0: int, b1: int) -> None:  # pragma: no cover - needs the ca
         rng_s = np.random.default_rng([SEED, gi, bi, 2])
         z = pp.batch_stats(d, dz, betas, rng_i, rng_s, pp.N_IN)
         np.savez(f, betas=betas, sd_w=sw, **z)
-        print(f"{name} joint batch {bi} {time.time() - t0:.0f}s", flush=True)
+        print(f"{name} {variant} batch {bi} {time.time() - t0:.0f}s", flush=True)
 
 
-def load_joint(name: str) -> dict[str, np.ndarray]:  # pragma: no cover - needs the cache
-    fs = sorted(cache_dir().glob(f"{name}-J-[0-9][0-9][0-9].npz"))
+def load_joint(name: str, variant: str = "J") -> dict[str, np.ndarray]:  # pragma: no cover
+    fs = sorted(cache_dir().glob(f"{name}-{variant}-[0-9][0-9][0-9].npz"))
     zs = [np.load(f) for f in fs]
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)
             for k in zs[0].files}  # fmt: skip
@@ -463,10 +537,12 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     cmd = argv[0]
     if cmd == "check":
-        (RESULTS / "tally-2-check.md").write_text(check())
-        print((RESULTS / "tally-2-check.md").read_text())
+        v = argv[1] if len(argv) > 1 else "J"
+        f = RESULTS / ("tally-2-check.md" if v == "J" else f"tally-2-check-{v}.md")
+        f.write_text(check(v))
+        print(f.read_text())
     elif cmd == "run":
-        run(argv[1], int(argv[2]), int(argv[3]))
+        run(argv[1], int(argv[2]), int(argv[3]), argv[4] if len(argv) > 4 else "J")
     elif cmd == "report":
         text, j = report()
         (RESULTS / "tally-2.md").write_text(text)

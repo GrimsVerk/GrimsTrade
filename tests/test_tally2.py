@@ -96,3 +96,24 @@ def test_readings_joint_vs_independent() -> None:
     rd = t2.readings(pj, po)
     assert np.allclose(rd["F5"], (u >= 0.3).mean())
     assert np.allclose(rd["F5_ind"], (u >= 0.3).mean() ** 2)
+
+
+def test_stack_matches_and_fill_restores_partner() -> None:
+    grid, mask = toy(3, nq=30, nm=2)
+    g2 = grid.copy() * 2.0
+    m2 = mask.copy()
+    m2[:10] = False  # gate 2 starts 10 periods later
+    g2[~m2] = np.nan
+    z, dfd = t2.stack([grid, g2], [mask, m2], [0, 0])
+    a = t2.joint_phase(np.random.default_rng(1), [grid, g2], [mask, m2], [0, 0], 3)
+    b = t2.joint_phase(np.random.default_rng(1), [grid, g2], [mask, m2], [0, 0], 3, z)
+    assert all(np.allclose(np.nan_to_num(x), np.nan_to_num(y)) for x, y in zip(a, b, strict=True))
+    corr = np.array([[1.0, 1.0 - 1e-9], [1.0 - 1e-9, 1.0]])
+    f = t2.fill_stack(z, dfd, [0, 0, 1, 1], ["A", "B", "A", "B"], corr)
+    assert np.array_equal(f[dfd], z[dfd])  # defined cells unchanged
+    # gate 2's market A, rows 6..9 (gate 1 defined there): prediction = partner scaled by SDs
+    sd1 = z[dfd[:, 0], 0].std()
+    sd2 = z[dfd[:, 2], 2].std()
+    assert np.allclose(f[6:10, 2], z[6:10, 0] / sd1 * sd2, rtol=1e-6)
+    # gate 1's market B rows 0..5 undefined and gate 2 undefined there too: stays zero
+    assert np.all(f[:6, 1] == 0.0)
