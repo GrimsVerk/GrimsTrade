@@ -31,6 +31,7 @@ import trend_1926 as t  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
+from snaps import INSURE2_RAW_PIN  # noqa: E402
 
 from grimstrade.data import ETF  # noqa: E402
 
@@ -220,7 +221,7 @@ def era_section(primary: list[i1.Series]) -> tuple[str, dict[str, str]]:
 
 # --- step 2: outside the US ---
 
-RAW = "insure-2/raw-2026-11-18"
+RAW = INSURE2_RAW_PIN
 IDEA = "insure-2"
 PRIMARY_GEO = {
     "N225": "Japan", "GSPTSE": "Canada", "FTSE": "UK", "AORD": "Australia", "HSI": "HongKong",

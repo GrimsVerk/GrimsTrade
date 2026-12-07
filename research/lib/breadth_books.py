@@ -24,10 +24,10 @@ import macro  # noqa: E402
 import stats  # noqa: E402
 from breadth_xs import lag, logret, roll_corr, roll_mean, roll_median, roll_std  # noqa: E402
 from harness import TRAIN_END, TRAIN_LAST_BAR, TRIES  # noqa: E402
+from snaps import COINMETRICS_PIN  # noqa: E402
 
 EPOCH = date(1970, 1, 1)
 CM_START = date(2010, 7, 1)
-CM_SNAPSHOT = "2026-11-13"
 ERAS_CRYPTO = [(2010, 2016), (2017, 2021), (2022, 2025)]
 ERAS_TRAD = [(1994, 1999), (2000, 2009), (2010, 2016), (2017, 2021), (2022, 2025)]
 
@@ -46,7 +46,7 @@ def cm_panel(last: date = TRAIN_LAST_BAR) -> dict[str, np.ndarray]:
     path = derived() / ("cm-panel.npz" if last == TRAIN_LAST_BAR else f"cm-panel-{last}.npz")
     if path.exists():
         return dict(np.load(path, allow_pickle=False))
-    root = macro.cache_root() / "coinmetrics" / "full" / CM_SNAPSHOT / "assets"
+    root = macro.cache_root() / COINMETRICS_PIN / "assets"
     n_days = (last - CM_START).days + 1
     cols: dict[str, list[np.ndarray]] = {k: [] for k in ("px", "mc", "vol", "addr")}
     names: list[str] = []
