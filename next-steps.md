@@ -1170,6 +1170,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (step-dose-1): the same check for monthly step doses (trailing 120-month DFA / Hill
     on monthly data, as W60 / W63) if another such gate is carded.
 
+- DONE tally-3 (WIDER / meta lane, PR #380; `research/tally-3.md`): tally-1 / tally-2's WIDER
+  follow-up, post hoc and descriptive. All nine adapters reproduce their gates (W41, W41n, W50;
+  bond W63, W66, W70, W76, R76, W78). **Bond panels (one joint draw, J2): a common partial R^2 of
+  r >= 1.66% is ruled out at 95%** (r90 1.34%; MC 1.51-1.77%; independent 1.85%). **Equity:** as
+  carded, adding W41 / W41n / W50 to tally-2's eight gives 0.18%, but W41's sparse binary event
+  dose carries it alone (single-gate r95 0.24%; r 0.25% = a 3.5-point six-month effect per event
+  month): a yardstick artifact, not proposed as headline. Post hoc without W41: **0.62%**
+  (calibrated 0.66%, every outside dependence bounded 1.10%). Not pooled. Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review): bond cited as **about 1.7% (1.5-1.8%)
+    at 95%**; equity cites both: carded 0.18%, driven by W41's sparse event dose alone, so not
+    read as a common-r bound; working figure about 0.6-0.7% without W41 (post hoc), 1.1% with
+    dependence bounded. Sparse event doses (W41-like) stay out of common-r tallies until the
+    sparse-event yardstick follow-up below is done; equity and bond not pooled. Counts unchanged
+    (main after #381: 134 mechanisms, 94 gates, bar 0.00075).
+  - DEEPER (tally-3): an effect-size yardstick for sparse event doses (per-event effect in outcome
+    SD or the position's information ratio), then re-read the equity tally with W41 in.
+  - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
