@@ -1386,6 +1386,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     designs and the real rows of the slow monthly gates.
   - DEEPER (regime-null-3, low): a dose-derived cut (one change point in the dose, fixed rule)
     sized on the dip cells, per-sim index maps, fewer sims.
+- DONE eng-pins-2 (engineering, Lane queue 5 (g) follow-up after eng-pins-1; no try logged):
+  21 more pins in `research/lib/snaps.py`: the other shared folders read at a fixed date
+  (`PHILLY_SPF_PIN`, `FED_H41_PIN`, `DATAHUB_GOLD_PIN`, `DAMODARAN_PIN`, `COINMETRICS_PIN`,
+  `CBOE_PC_PIN`, `TREASURY_DTS_PIN`, `ECB_PIN`, `FRED_DGS10_PIN`, `FRENCH_GSY_PIN`) and the lane
+  folders that other lanes read (`DATA_LONG3_*`, `DATA_LONG4_*`, `DATA_WIDE1_USGS_PIN`,
+  `DATA_WIDE2_YALE_PIN`, `INSURE2_RAW_PIN`, `CORP_CREDIT_ALFRED_PIN`, `HOUSE_PRICE_ALFRED_PIN`,
+  `HH_CREDIT_FRED_PIN`, `PARKED_GATES_CLIMDIV_PIN`); 36 research modules use them. Pure refactor:
+  all 36 module ASTs equal old once pins are inlined and path joins flattened, and cached-data
+  readers (`long_check.damodaran`, `onchain.load`, `halving2_core.load_rows`) hash the same; no
+  `src/` change (no runner path is dated). `tests/test_cache_picks.py` now builds its patterns
+  from every `*_PIN` in snaps.py (a new pin is checked automatically). Not covered (follow-ups):
+  - The writers still spell their own date (`long_x_fetch.SNAP`/`VINTAGE`,
+    `long_macro_fetch.SNAP`, `fetch_insure2`, `parkedgates1.SNAP`, `wide49_fetch.SNAP`); a test
+    that each writer's date equals its snaps pin would keep them in step.
+  - Dates held in a variable are invisible to the scan (e.g. the old `CM_SNAPSHOT` pattern).
+  - Lane folders read only by their own lane (`wide-NN/...`, `zc-curve-1`, `affine-tp-1`, ...)
+    stay named once in that lane's module, by design.
+  - Lead's call (Desktop lead 2026-12-07, after review): the scope rule is accepted. A lane-owned
+    folder gets a snaps pin once another lane reads it; until then it stays named once in its
+    own module.
 
 - [folded: summary-26] DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
   yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each

@@ -30,11 +30,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
+from snaps import DATA_LONG4_FRENCH_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 PARLGOV = "wide-25/parlgov/2026-11-25/view_cabinet.csv"
-FRENCH_INTL = "data-long-4/french/2026-11-24/F-F_International_Countries.zip"
+FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
 
 DOSED = {
     "AUS": "Austrlia.Dat", "AUT": "Austria.Dat", "BEL": "Belgium.Dat", "CAN": "Canada.Dat",
