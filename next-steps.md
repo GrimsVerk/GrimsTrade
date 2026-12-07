@@ -1188,6 +1188,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
 
+- DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
+  yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
+  gate's implied position** (planted DK t shift / sqrt(years)). On it W41 (IR 1.40 at r 1%, the
+  others 0.26-0.51) no longer carries the equity tally: **eleven equity gates with W41 in rule out
+  a common IR of about 0.26 or more at 95%** (bounds 0.33-0.36; without W41 0.29; leave one out
+  largest W39 +20%, W41 +10%, under the card's 25% line). Bond (secondary) 0.39. Also fixed
+  tally-3's report bug (`js["bond"]` overwritten; JSON regenerated, all numbers unchanged) and
+  added one post hoc Limits line to `tally-3.md`. Counts unchanged.
+  - Lead to decide: whether tally headlines switch from common r to common IR, or cite both.
+  - DEEPER (tally-4): IR map robust to the DK lag choice for the slow-dose gates (longer Bartlett
+    window or non-overlapping annual position returns).
+  - WIDER (tally-4): tally-3's open additions (W64, R64, W74, R53) enter directly on IR.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
