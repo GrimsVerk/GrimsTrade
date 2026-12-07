@@ -845,6 +845,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
   - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
     answers from Actions.
+- DONE fastcap-twin-1 (DEEPER methods lane, PR #358; `research/fastcap-twin-1.md`): a
+  share-matched rule-X slow twin (reentry-placebo-1's bracketing grid mix) for #347's fast cap on
+  the 26 non-stock markets. **Real cost, not "holds less"**: at the fast book's own share D
+  -0.057 (SE 0.035, -1.62 SE) against #347's -0.062; the share gap is worth +0.006 (12% of the
+  0.048 C-X gap); the reverse match (-0.048) and the first-two-years cut (-0.039) agree. Post
+  hoc: 70% of the C-X gap is the commodity ETFs, where rule C's in-sample k flatters the fast
+  book's own Sharpe (+0.068 against +0.020 for sigma52). 12 robustness rows; nothing re-scored.
+  - DEEPER (fastcap-twin-1, low priority, methods): size rule C's in-sample flattery by forecast
+    speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
+    books.
 
 ## Lane queue (each from `main`)
 
