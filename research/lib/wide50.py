@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from snaps import FRENCH_WIDE49_PIN  # noqa: E402
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import neg_rank, passes_neg  # noqa: E402
@@ -38,8 +39,8 @@ from wide50_fetch import FRED_DIR, PHIL_DIR  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-FACTORS = "french/2026-12-07/F-F_Research_Data_Factors_CSV.zip"
-DAILY = "french/2026-12-07/F-F_Research_Data_Factors_daily_CSV.zip"
+FACTORS = f"{FRENCH_WIDE49_PIN}/F-F_Research_Data_Factors_CSV.zip"
+DAILY = f"{FRENCH_WIDE49_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 SHIFTS = tuple(range(25, 104, 2))
 N_SURR = 40
 SEED = 5081

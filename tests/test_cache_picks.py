@@ -4,14 +4,18 @@ The shared data cache holds dated snapshot folders (`yahoo-1d/2026-11-12`) next 
 (`yahoo-1d/combo2-spgsci`). A loader that takes the last-sorted entry (`sorted(...)[-1]`,
 `max(... .glob(...))`) or walks a folder (`iterdir()`) can silently pick a named folder or a
 different snapshot; invest-1 broke that way (#264). `snaps.latest_dated` picks the latest DATED
-snapshot, and `snaps.YAHOO_1D_PIN` names the pinned one.
+snapshot, and `snaps.YAHOO_1D_PIN` names the pinned one. The other folders pinned by date
+(`french/`, `shiller/`, `cboe/`, `fear-greed/`, `philly-rtdsm/`) have their own constants there
+too (`snaps.FRENCH_PIN`, ...; eng-pins-1).
 
 This test scans `src/` and `research/` (syntax tree, so comments and strings don't count) and
 fails on any such pattern that is not on the allowlist below. Allowed uses walk folders that are
 not snapshot picks (symbol lists, every asset of one pinned snapshot) and carry their reason.
 Known gaps (review these by eye): a pick split over two statements (`xs = sorted(...)` then
 `xs[-1]`), `list(x.glob(...))[-1]`, `os.walk`, and pinned paths built from parts the scan can't
-read (`Path("yahoo-1d") / "2026-..."`, `f"yahoo-1d/{SNAP}"`).
+read (`Path("yahoo-1d") / "2026-..."`, `f"yahoo-1d/{SNAP}"`, `"french" / snap`). Pinned-folder
+literals count only for the top-level cache folders below (a lane's own copy such as
+`data-long-4/french/<date>` is its own snapshot and is not checked).
 """
 
 from __future__ import annotations
@@ -91,8 +95,14 @@ ALLOWED: list[tuple[str, str, str]] = [
     ),
 ]
 
-PINNED = re.compile(r"yahoo-1d/\d{4}-\d{2}-\d{2}")
-DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# Top-level cache folders whose dated snapshots are named once, in `research/lib/snaps.py`.
+PIN_FOLDERS = ("yahoo-1d", "french", "shiller", "cboe", "fear-greed", "philly-rtdsm")
+_TOP = "|".join(re.escape(f) for f in PIN_FOLDERS if f != "yahoo-1d")
+# yahoo-1d anywhere in a path (as before); the others only as a top-level folder, so a lane's own
+# `data-long-4/french/<date>` or `wide-26/french/<date>` copy does not count.
+_D = r"\d{4}-\d{2}-\d{2}"
+PINNED = re.compile(rf"yahoo-1d/{_D}|(?<![\w./-])(?:{_TOP})/{_D}")
+DATE = re.compile(_D)
 
 
 def _name(call: ast.Call) -> str | None:
@@ -139,24 +149,35 @@ def _docstrings(tree: ast.AST) -> set[int]:
     return ids
 
 
+def _folder(node: ast.AST) -> bool:
+    """A string constant naming one of PIN_FOLDERS (yahoo-1d also at the end of a longer path)."""
+    if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+        return False
+    v = node.value.rstrip("/")
+    return v in PIN_FOLDERS or v.endswith("yahoo-1d")
+
+
+def _date(node: ast.AST) -> bool:
+    return isinstance(node, ast.Constant) and DATE.fullmatch(str(node.value)) is not None
+
+
 def pinned_literals(tree: ast.AST) -> list[int]:
-    """Lines that spell a dated `yahoo-1d` folder in code (docstrings and comments excluded)."""
+    """Lines that spell a dated pinned folder in code (docstrings and comments excluded)."""
     skip = _docstrings(tree)
     out = []
     for n in ast.walk(tree):
         if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in skip:
             if PINNED.search(n.value):
                 out.append(n.lineno)
+        elif isinstance(n, (ast.Tuple, ast.List, ast.Call)):
+            parts = n.args if isinstance(n, ast.Call) else n.elts
+            if any(_folder(a) and _date(b) for a, b in zip(parts, parts[1:], strict=False)):
+                out.append(n.lineno)
         elif isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div):
             left, right = n.left, n.right
             if isinstance(left, ast.BinOp) and isinstance(left.op, ast.Div):
                 left = left.right
-            if (
-                isinstance(left, ast.Constant)
-                and str(left.value).rstrip("/").endswith("yahoo-1d")
-                and isinstance(right, ast.Constant)
-                and DATE.fullmatch(str(right.value))
-            ):
+            if _folder(left) and _date(right):
                 out.append(n.lineno)
     return out
 
@@ -193,14 +214,17 @@ def test_every_allowed_use_has_a_reason() -> None:
     assert all(reason.strip() for _, _, reason in ALLOWED)
 
 
-def test_pinned_yahoo_snapshot_is_named_once() -> None:
+def test_pinned_snapshots_are_named_once() -> None:
     hits = [
         f"{rel}:{line}"
         for rel, _, tree in _sources()
         if rel != "research/lib/snaps.py"
         for line in pinned_literals(tree)
     ]
-    assert not hits, "use snaps.YAHOO_1D_PIN instead of a dated yahoo-1d path:\n" + "\n".join(hits)
+    assert not hits, (
+        "use the snaps pin (YAHOO_1D_PIN, FRENCH_PIN, SHILLER_PIN, ...) instead of a dated path "
+        "to a pinned folder:\n" + "\n".join(hits)
+    )
 
 
 def test_scanner_catches_the_patterns() -> None:
@@ -212,7 +236,16 @@ def test_scanner_catches_the_patterns() -> None:
         "e = root / 'yahoo-1d' / '2026-11-12'\n"
         "f = 'yahoo-1d/2026-11-12/SPY.json'\n"
         "g = root / 'yahoo-1d' / name\n"
+        "h = root / 'french' / '2026-11-12' / 'F.zip'\n"
+        "i = 'shiller/2026-11-12/ie_data.xls'\n"
+        "j = root / 'cboe/2026-11-12/VIX_History.csv'\n"
+        "k = ('fear-greed', '2026-11-12', 'fng.json')\n"
+        "l = root.joinpath('philly-rtdsm', '2026-11-12')\n"
+        "m = 'data-long-4/french/2026-11-24/F.zip'\n"
+        "n = root / 'data-long-4/french' / '2026-11-24'\n"
+        "o = 'french-gsy/2026-11-18'\n"
+        "p = root / FRENCH_PIN / 'F.zip'\n"
     )
     tree = ast.parse(code)
     assert sorted(line for line, _ in flagged(tree)) == [1, 2, 2, 3]
-    assert sorted(set(pinned_literals(tree))) == [5, 6]
+    assert sorted(set(pinned_literals(tree))) == [5, 6, 8, 9, 10, 11, 12]

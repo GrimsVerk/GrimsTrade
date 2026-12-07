@@ -144,8 +144,8 @@ moves the true t up by that much. Post hoc, descriptive, nothing proposed.
 
 ## What this changes in the record
 
-Nothing in any verdict or count (no change; on main after #364: 131 mechanisms, 29 tested by a
-strategy, 88 gates, five kill-only passes, bar 0.00076). It closes the open half of Lane queue
+Nothing in any verdict or count (no change; on main after wide-55: 132 mechanisms, 29 tested by
+a strategy, 90 gates, five kill-only passes, bar 0.00076). It closes the open half of Lane queue
 13(a) as far as the card reached: a placebo family that keeps the regime alignment fixes the
 rank but not the size, because a break shifts the true t itself; #248's pre-registered guard
 (replication in another period) stays the one that works. It explains W86's leaning null: a dose

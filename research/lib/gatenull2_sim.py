@@ -21,6 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2 as g  # noqa: E402
+from snaps import FRENCH_PIN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PHIS = [0.0, 0.5, 0.8, 0.9, 0.95, 0.98, 0.99]
@@ -42,7 +43,7 @@ def cache_dir() -> Path:
 def french_mkt() -> np.ndarray:
     """French Mkt-RF monthly (percent), 1926-07..2025-10, from the cached factors zip."""
     cfg = json.loads((ROOT / "research" / "macro.local.json").read_text())
-    p = Path(cfg["cache_root"]).expanduser() / "french" / "2026-11-12"
+    p = Path(cfg["cache_root"]).expanduser() / FRENCH_PIN
     with zipfile.ZipFile(p / "F-F_Research_Data_Factors_CSV.zip") as z:
         text = z.read(z.namelist()[0]).decode("latin-1")
     out = []
