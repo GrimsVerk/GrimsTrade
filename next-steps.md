@@ -492,10 +492,35 @@ start from the follow-up list; owner calls waiting: Open decisions 3, 5-11.
 
 ## Cloud lead 2026-12-07 (cloud container; run until the weekly reset Thu 10 Dec 09:00 UTC)
 
-A lead in a cloud container while the desktop is off. Until 06:00 UTC it had no cache and no
-data hosts (eng-rows-1 below). Since then: an own cache rebuilt by its lanes (not the desktop's
-pinned snapshots) and 20 allowed data hosts; lanes push their own branches and open PRs like
-desktop lanes. A desktop lead may run beside it: do not reuse the lane names below.
+**HANDOFF to the desktop lead (written 2026-12-07 08:30 UTC).** The cloud lead starts NO new
+lane from now on: the desktop lead takes over the run. State:
+- Merged by the cloud lead today (each after a fresh review, CI on `main` green): #337
+  eng-rows-1, #338 wide-49 (W80 `output-variability` fails), #339 shift-wave-1 (methods).
+- STILL RUNNING in the cloud, expect it within the hour: lane `wide-50` (branch `wide-50`,
+  pushed; W81 `capacity-drop` gated and failing on the sign, eleven further mechanisms scored,
+  none gated). It opens a PR to `main`; the cloud lead has it reviewed and merges it, then
+  re-pushes the head branch. If that PR is still open at 10:30 UTC, the desktop lead takes it
+  over (review, merge).
+- Nothing else is running. Lane names used by the cloud lead (do not reuse): eng-rows-1,
+  wide-49, shift-wave-1, wide-50. Gate numbers used: W80, W81.
+- Not done, left for the desktop lead: a summary lane (summary-21: fold #337-#339 and wide-50
+  into `research/SUMMARY.md`, regenerate BAR; W80 counted as a new mechanism by its card, the
+  lead's call and reversible; the review nits of #339: "7.1-7.3%" is 7.1-7.2, "such doses"
+  should read "persistent doses", the high/low-wave split is not on the card, no
+  `gate-null.md` section), the follow-ups listed below, and the OPEN items below.
+- OPEN (needs the desktop: a workflow change needs the daily dry run): CI's `check` job on
+  `main` hit its 15-minute `timeout-minutes` once on 2026-12-07 (3bbcc80; green runs take 8-13
+  minutes, the re-run passed in 13): raise the limit in `ci.yml` or split the suite. Until
+  then: on a timeout cancel, re-run the failed job once.
+- Cloud data facts: the cloud lanes re-fetched their inputs on 2026-12-07 into a cloud cache
+  (not the desktop's pinned snapshots; each record says so and reproduces one earlier number
+  first: W51 came out identical). FRED / ALFRED answer only `curl` with its default
+  User-Agent. `data.nber.org`'s robots.txt disallows everything. Shiller's file was not
+  reachable from the cloud.
+
+Background: a lead in a cloud container while the desktop was off. Until 06:00 UTC it had no
+cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by its lanes and
+20 allowed data hosts; lanes pushed their own branches and opened PRs like desktop lanes.
 - DONE eng-rows-1 = Lane queue 5(h): `tests/test_tries_rows.py` fails on a `research/tries.md`
   row that does not have eleven cells (`register.cells`, `register.misshapen`, `COLUMNS`); the
   note for row writers is in the `tries.md` header and `research/README.md`. Assumption: no
