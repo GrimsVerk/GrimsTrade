@@ -1358,6 +1358,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (trend-dgp-1, LOW priority; the only C-X item still queued): order beyond a year: per
     market, real G against G with the two halves of the history swapped or time-reversed.
 
+- DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
+  nine candidates screened on data and look-ahead before any number; two gated, both dead.
+  W101 `invest-rate` (real business fixed investment over real output as known, Philadelphia Fed
+  RTDSM quarterly vintages, against its own ten years; Cochrane 1991 q-theory, predicted b < 0):
+  t -0.54, ranks 31/41 shifted and 17/41 phase; halves +1.88 / -2.84 (post hoc: sign flips);
+  Cochrane's level on today's data -1.42 (shown only). W102 `public-capital` (government
+  investment over the prior year's government stock, FRED revised; Belo and Yu 2013, predicted
+  b > 0): t -0.05, ranks 4/41 shifted (narrow, all-negative null) and 18/41 IAAFT; 2011-2025
+  -1.60. Downloads 0.5 MB. Card's counting proposal: W101 under W48's mechanism, W102 new.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W101 counted
+    under W48's mechanism (q-theory investment); W102 counted new (public capital, Belo and Yu
+    2013). On main after #387 (135 mechanisms, 96 gates): 136 mechanisms, 29 tested by a
+    strategy, 98 gates, five kill-only passes, bar 0.10 / 136 = 0.00074. W102's dose came from
+    FRED; lane fred-exit-1 (owner rule 2026-12-07) may re-source it from primary BEA tables, the
+    verdict is not expected to change.
+  - No WIDER follow-up in this pool: the physical side is close to spent for single-series US
+    gates (most meters are W36's or W48's). A cross-country investment-rate panel only if a lead
+    appears.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
