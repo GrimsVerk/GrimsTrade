@@ -807,7 +807,55 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (no new fit). Cut back to the full rule's own size by a randomised S-rank cut, proposal 2 is
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
+- DONE summary-23 (summary lane; branch `summary-23`): folded #353 wide-53 (W86, W87 fail on
+  the sign; both under W22's mechanism, lead's call, reversible by the owner) and #355 p2-size-1
+  (proposal 2 not more powerful at matched size; adopted rule kept) into `research/SUMMARY.md`
+  ("Verdicts of 2026-12-07 (desktop lead, #341-#355)"), updated the counts there, in "What we
+  know now", "Still open" and the owner's counting-call item: **131 mechanisms, 29 tested by a
+  strategy, none passed; 87 gates, five kill-only passes, bar 0.10 / 131 = 0.00076** (as
+  `gate-null.md`'s "Count after W86 and W87"). Regenerated `BAR.md` (5,520 tries, N 1,187,
+  N_eff 538, z 4.72 unchanged).
 
+- DONE ownvol-gap-1 (DEEPER diagnostic, PR #357; `research/ownvol-gap-1.md`): the gap between
+  the research own-vol (1.19-1.20 Sharpe, worst loss 15.1%) and hedge-books-1's replay of the
+  live `own_vol_70` (1.05, 27.7%) is a replay artifact: `own_vol.py` `plan()` (lines 162-179)
+  returns the 70% target for every month inside `PRIOR`, so the replay is `tsmom12` at a fixed
+  70% (identical daily returns). With its inputs present the live code gives 1.205-1.212 /
+  14.9-15.1% against the research form's 1.204 / 15.1%: the live module matches the rule; the
+  engines agree exactly. 10 `robustness` rows, no count change.
+  - OWNER (decide): the live paper book itself is in that fixed-70% state ("no sigma yet") until
+    its own 52-week sigma exists, about 2027-01 (DECISIONS 2026-11-24): keep and relabel its
+    forward record, or bridge the sigma gap (a rule change with its own card).
+  - Engineering (cheap): a comment or test in `own_vol.py` stating that `plan()` returns the
+    target for months inside `PRIOR` (replays of `LIVE["own_vol_70"]` before 2025-11 are fixed 70%).
+  - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
+- DONE yahoo-alt-1 (engineering survey, PR #363; `docs/yahoo-alternatives.md`; no runner change,
+  no try logged): keyless alternatives for what the runner takes from Yahoo. Bill rate: the
+  Treasury CSV (public domain, robots allow) can be primary, Fed H.15 as fallback; FRED's terms
+  forbid scraping and storing. Daily bars, distributions, hourly bars: no keyless source that
+  robots.txt and the terms allow and a script can reach (Stooq, api.nasdaq.com, WSJ robots-
+  disallowed; Cboe blocks scripts; iShares terms forbid robots; SSGA xlsx covers SPY only).
+  - OWNER: for bars/distributions/hourly, keep Yahoo knowingly or take a free-account API (Alpaca
+    free plan first), after reading its licence on republishing bars on `paper-trail`.
+  - CODE (yahoo-alt-1): remove the Stooq fallback (robots disallow all; never served a row, but
+    the runner requests it on every run with no new Yahoo session, about half of them);
+    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
+  - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
+    the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
+    line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never?
+  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
+    answers from Actions.
+- DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
+  fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
+  in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
+  8 of 41 phase; without 2008-09 .. 2009-06 t -0.29. W89 not used (no other candidate above 3),
+  returned unused to the lead. Lead's call: W88 under W9's mechanism (not new): 131 mechanisms,
+  29 tested by a strategy, 88 gates, five kill-only passes, bar 0.00076.
+  - WIDER (wide-54): the TFF premia are spent; the next wide lane needs a dose outside the COT
+    reports (N2 yen carry, N10 dollar, N11 rate bets stay parked: W22 / W86 / W87's argument).
+  - DEEPER (wide-54, methods): W86 and W88's shifted families lean to the side the slow dose's
+    post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
+    centre on the weekly TFF designs.
 - DONE wide-55 (WIDER lane, PR #365): twelve mechanisms on the book's non-US-stock assets (TLT,
   gold, BTC) from unused fields (rheology, semiconductor physics, metallurgy, gemmology, chemical
   engineering, navigation, marketing science, haematology, ergonomics, petroleum engineering,
@@ -816,8 +864,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   1975-2025: t -0.61, wrong sign, ranks 6/41 shifted, 34/41 phase) and W91 `duration-sink` (the
   Fed's Treasuries over 10 years / marketable debt to TLT's four weeks, 2004-2025: t -1.88, ranks
   10/41 shifted, 2/41 IAAFT; regime line flags the easy side, all of it after 2015). Counts by the
-  card's call (lead decides; W90's reviewer option `ts-carry`'s): 133 / 29 / 89 gates, bar
-  0.10 / 133 = 0.00075. Record `research/wide-55.md`.
+  lead's call after review: W90 under `ts-carry`'s mechanism, W91 new; from main after #364
+  (131 / 88): 132 mechanisms, 29 tested by a strategy, none passed; 90 gates, five kill-only
+  passes; bar 0.10 / 132 = 0.00076. One new download (MSPD table 1, fiscaldata, 0.7 MB).
+  Record `research/wide-55.md`.
   - WIDER (wide-55): P3 `refinery-flow` (Swiss gold exports to Asia, score 3, new host); D4 and
     `bill-share` are W91's mechanism now (do not gate as new).
   - DEEPER (wide-55, for regime-null-1): W90 and W91 as designs whose shifted families lie

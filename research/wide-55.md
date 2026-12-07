@@ -20,7 +20,9 @@ to the gym, the daily runner or the live strategies. Train only: nothing after 2
 
 **Count carried in** (launch brief, `main` 71b2d48): 131 mechanisms, 29 tested by a strategy, none
 passed; 87 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
-bar 0.10 / 131 = 0.00076.
+bar 0.10 / 131 = 0.00076. Main moved during the lane: #364 (wide-54) merged W88 under W9's
+mechanism, so main before this PR has 131 mechanisms and 88 gates (merged into this branch at
+review).
 
 ## Disclosures (before the dry run)
 
@@ -173,10 +175,11 @@ saw the same). Dead by the card. No replication was fixed (none available).
 - Both shifted families sit entirely on one side of zero (W90: 39 of 40 below -0.2; W91: all 40
   below -1.1), on a gold outcome over fifty years and on a bond outcome over twenty: the regime
   case of #248 / regime-null-1 again, on non-stock outcomes. Two more designs for regime-null-1.
-- **Count (card's call, lead decides): W90 and W91 new mechanisms: 133 mechanisms, 29 tested by
-  a strategy, none passed; 89 gates, five kill-only passes; bar 0.10 / 133 = 0.00075.** Reviewer
-  option: W90 under `ts-carry`'s mechanism (wide-1 grouped "the real rate for GLD" with spot
-  carry): 132, bar 0.00076.
+- **Count (lead's call after review, reversible by the owner): W90 under `ts-carry`'s mechanism
+  (wide-1 grouped "the real rate for GLD" with spot carry), not new; W91 a new mechanism
+  (duration supply). From main after #364 (131 mechanisms, 88 gates): 132 mechanisms, 29 tested
+  by a strategy, none passed; 90 gates, five kill-only passes; bar 0.10 / 132 = 0.00076.** (The
+  card's own call, both new, would have given 133 and 0.00075; superseded.)
 
 ## Follow-ups
 

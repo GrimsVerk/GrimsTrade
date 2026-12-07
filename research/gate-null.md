@@ -1427,7 +1427,23 @@ after W81, W84, W85 and R64, plus W86 and W87), five kill-only passes (W32, W36,
 each killed by its replication; family bar p < 0.10 / 131 = 0.00076**.
 Record `wide-53.md`.
 
-## Count after W90 and W91 (wide-55, 2026-12-07; on `main` 71b2d48; desktop run; two new mechanisms by the card's call)
+## Count after W88 (wide-54, 2026-12-07; on `main` after W86 and W87, #353; desktop run; W88 under W9's mechanism, lead's call)
+
+W88 `dealer-cushion` (wide-53's N4, nephrology's saturating clearance / the Grossman-Miller
+inventory premium: SPY log return over T+7 .. T+35 on dealers' (long - short) / open interest in
+E-mini S&P 500 futures, CFTC TFF 13874A; controls rv4, rv52, c4, c52; NW 4; 886 weekly rows
+2008-06 .. 2025-09; predicted b > 0) **fails**: b +0.040, t +1.42; rank of t 20 of 41
+earlier-dose calendars (k 27..105 weeks; shifted median +1.34, SD 0.78) and 8 of 41 phase
+surrogates (both gating, acf1 0.969, end gap 0.96; IAAFT 5 shown); #272 regime line (mid-sample
+cut 2017-01-01) no flag, at the 2009 cut FLAG easy side (shown); without 2008-09 .. 2009-06 t
+-0.29. R88 (CME Bitcoin dealers -> BTC) not run. W89 not used. Inputs from the desktop cache (no
+download; cached Yahoo files only). Lead's call after review (reversible by the owner): W88
+under W9's mechanism (`dealer-backlog`, the Grossman-Miller premium), not new; W89 returned
+unused to the lead. **131 mechanisms, 29 tested by a strategy, none passed; 88 gates (main's 87
+plus W88), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
+family bar p < 0.10 / 131 = 0.00076.** Record `wide-54.md`.
+
+## Count after W90 and W91 (wide-55, 2026-12-07; on `main` after W88, #364; desktop run; W90 under `ts-carry`'s mechanism, W91 new, lead's call)
 
 W90 `hoard-cost` (rheology's yield stress / gold's opportunity cost: gold's next-month return
 ln(G(m+2) / G(m+1)), datahub monthly average, on the as-known real 10-year yield, DGS10 minus the
@@ -1440,8 +1456,9 @@ on the Fed's Treasuries over 10 years, H.4.1, over marketable debt held by the p
 controls rv4, rv52, c4, c52; NW 4; 1,084 weekly rows 2004-12 .. 2025-09; predicted b < 0)
 **fails**: t -1.88; rank 10 of 41 shifted (k 27..105 weeks; rho_k 0.81-0.98, all 40 negative,
 median -1.53) and 2 of 41 IAAFT (both gating, acf1 1.000; phase 3 shown); regime line (cut
-2015-01-01) FLAG (easy side); before 2015 +0.47, from 2015 -4.13. Both counted new by the card's
-call (lead decides; reviewer option for W90: `ts-carry`'s). **After this lane: 133 mechanisms, 29
-tested by a strategy, none passed; 89 gates, five kill-only passes (W32, W36, W45, W53, W73), each
-killed by its replication; family bar p < 0.10 / 133 = 0.00075** (W90 under `ts-carry`'s: 132,
-bar 0.00076). Record `wide-55.md`.
+2015-01-01) FLAG (easy side); before 2015 +0.47, from 2015 -4.13. One new download: MSPD table 1
+(fiscaldata.treasury.gov, keyless, 0.7 MB). Lead's call after review (reversible by the owner):
+W90 under `ts-carry`'s mechanism (wide-1 grouped the real rate for GLD with spot carry), not new;
+W91 a new mechanism (duration supply). **132 mechanisms, 29 tested by a strategy, none passed; 90
+gates (main's 88 after W88, plus W90 and W91), five kill-only passes (W32, W36, W45, W53, W73),
+each killed by its replication; family bar p < 0.10 / 132 = 0.00076.** Record `wide-55.md`.
