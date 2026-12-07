@@ -45,6 +45,7 @@ Run (the default ref is the local `origin/paper-trail`; fetch it first, this scr
   git fetch origin paper-trail
   uv run python -I scripts/check-distributions.py [--ref REF | --root DIR] [--grace N]
 """
+
 from __future__ import annotations
 
 import argparse
