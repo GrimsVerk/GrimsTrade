@@ -867,6 +867,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     speed on synthetic short series (10-19 years); matters only for old rule-C records of fast
     books.
 
+- DONE shift-wave-4 (DEEPER methods lane, PR #373; `research/shift-wave-4.md`; shift-wave-3's
+  follow-up): the 0.8 line on W72's (333 rows) and W75's (249 rows) real 3-month overlapping
+  designs (AR(1) null doses phi 0-0.8 + 0.9, own-norm and level; 20 cell-arms x 4,000).
+  "t >= 2 and shifted" passes 1.9-4.7% below the line on the favoured sign (0 of 16 over 5% at
+  2 SE), "both" 1.7-3.4%; W75's AR 0.7 cells 4.0-4.1%: W75 was gated on a sized rule (and its
+  wrong-sign fail could not be turned by size anyway). Optional: skewed / spiky doses on D200
+  hold too (3.3-4.8% against 4.88%). "Both" below the line would cost 2-5 points of power. No
+  rule change; nothing re-scored.
+  - DEEPER (shift-wave-4, low priority): skewed / spiky doses on a 3-month design (W75's rows);
+    D200's LN80 / J70 cells sit at 4.5-4.8% against 4.88%.
+  - DEEPER (shift-wave-4, low priority): the phase family as the nested rank on W72's design.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
