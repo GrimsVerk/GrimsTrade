@@ -808,6 +808,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   4.6-11.7 points behind at r = 1% (W39 / W55 / W56 / W53); with a stricter t line instead,
   -3.3 to +4.8 (no material difference). Not recommended; adopted rule kept; nothing re-scored.
 
+- DONE breadth-ind-1 (WIDER/DEEPER lane, PR #359; `research/breadth-ind-1.md`): combo-3's
+  breadth switch `bw-ew`, unchanged, on the French 10 US industries 1927-2025 (no havens). Dead by
+  its card: -0.081 Sharpe vs `tsmom12` (SE 0.031, z -2.61; bills -2.67), behind in 5 of 5 era
+  blocks and both independent eras, slow-bear insurance lost in 4 of 5 (breadth stays above a
+  third through the front of each bear); the rebound gain does not appear (182 days after each
+  trough the switch equals `tsmom12`). Counts unchanged (robustness row; 2 baseline rows).
+  Follow-ups: drop combo-3 follow-up 1 (haven-aware breadth) unless it gets a new reason;
+  optional descriptive check that the 1962-2025 "off"-week rebound of out-of-trend industries is
+  insure-1's late buy-back. Do not redo the switch on other stock panels or thresholds.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
