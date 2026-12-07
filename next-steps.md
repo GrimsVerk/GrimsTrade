@@ -857,6 +857,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     post-2009 shift favours; check whether the #272 regime line predicts the shifted null's
     centre on the weekly TFF designs.
 
+- DONE tally-2 (DEEPER / meta lane, PR #372; `research/tally-2.md`): tally-1's joint follow-up.
+  One joint simulation of the five quarterly-dose gates on the 21-market panel (W53, W54, W55,
+  W56, W59; one Fourier phase per frequency across all five, panel-power-1's PS fitter, rule (d),
+  1,000 joint draws), combined with W38, W39, W57: a common partial R^2 of **0.81% or more is ruled
+  out at 95% (0.61% at 90%)**, replacing tally-1's 0.69-1.77%; the five's t's correlate up to
+  +0.82 and P(all five fail) is 3 times the independent value at r 1%. Two pre-stated checks
+  failed (zero fill dilutes the dose correlation, fixed post hoc by a filled draw J2: 0.83%; both
+  draws give W56 / W59 more power than their own runs); with the five marginals set to tally-1's
+  (post hoc) 0.89-0.91%; bounding the three outside gates 1.10-1.13% (1.26% calibrated).
+  Descriptive; nothing re-scored, no count change.
+  - DEEPER (tally-2): a joint draw that passes both the cross-correlation and the marginal-power
+    checks (per-gate spans, jointly drawn phases), so the calibration is not needed.
+  - DEEPER (tally-2): joint simulation of the JST pair W38 / W39 (worth up to 0.3 points of r95).
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
