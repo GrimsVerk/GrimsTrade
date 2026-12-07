@@ -1209,6 +1209,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the line is no evidence, and a rule-X fail within it is only weak evidence against the fast
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
+- DONE regime-null-3 (DEEPER methods lane, confirmatory, PR #378; `research/regime-null-3.md`):
+  regime-null-2's t-null (TN) under a fixed cut list K = (2009-01-01) for every gate, fresh seed
+  7301, 3,000 nulls a cell, W88's design added, the gate's phase / IAAFT legs sized. Verdict
+  under the card: **not proposed**. TN alone sits at the line on the dip cells (D46f D 7.7%,
+  D46 D 7.4%; SE 0.5); D86f R comes in under it (7.0 / 7.1%). In the full rule TN-both holds
+  size (max 4.4%) but gains nothing on the weekly designs and loses 6.4 points on D46; the
+  kill-only K (SQ-both and TN) loses 6.9 there. Post hoc: the status-quo full rule SQ-both is
+  oversized on D46's 2009 step (10.2%) and dip (9.4%). Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review): per the card, TN is not adopted in
+    any form and K is not adopted; the gate stays as it is. The post hoc SQ-both oversize
+    (10.2% / 9.4% on D46's step / dip) is taken seriously: queued as the next lane
+    `regime-null-4` (below). Counts unchanged (134 mechanisms, 94 gates, bar 0.00075).
+  - DEEPER (regime-null-3): K on the panel DK designs and on the real rows of the slow monthly
+    gates, or a cheaper kill for that class (the #272 flag made gating when the dose has a 2009
+    step); card first. QUEUED (lead 2026-12-07) as lane `regime-null-4`: size K and, as the
+    cheaper alternative, a gating #272 regime flag for doses with a 2009 step, on the panel DK
+    designs and the real rows of the slow monthly gates.
+  - DEEPER (regime-null-3, low): a dose-derived cut (one change point in the dose, fixed rule)
+    sized on the dip cells, per-sim index maps, fewer sims.
 
 - [folded: summary-26] DONE tally-4 (DEEPER / meta lane, PR #383; `research/tally-4.md`): tally-3's sparse-event
   yardstick follow-up, post hoc, cached draws only. Yardstick: **annual information ratio of each
@@ -1422,8 +1441,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    keeps the outcome's regime alignment (#248; gate-null-6's cell P, a spike pinned at 2008-09,
    is a test case: the current rule errs toward b > 0 there, 5.1%) was sized by regime-null-1
    (#360): none meets the bar, a break moves the true t itself; the t-null runs as lane
-   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run queued as
-   `regime-null-3`); (b) a smoothing gate for new cards: run
+   `regime-null-2` (done, #371: holds size, not adopted; confirmatory run `regime-null-3`
+   done, #378: TN not proposed, K not adopted; `regime-null-4` queued for SQ-both's oversize on
+   slow monthly doses with a 2009 step); (b) a smoothing gate for new cards: run
    `research/lib/smoothscreen1.py` on any new series before its first rule, and treat flagged
    ones as smoothed (gap plus an AR-preserving null) or leave them out (#246).
    JST credit to GDP (jst-credit-smooth-1, #287): no benchmark interpolation in tloans/thh/tbus
