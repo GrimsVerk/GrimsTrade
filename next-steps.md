@@ -2367,6 +2367,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
     shifts); expect a null.~~ Closed by the lead's call (class closed).
 
+- DONE recount-1 (reconciliation, no try; `research/gate-null.md` "Current counts (recount-1,
+  2026-12-08)", one `note` row in `research/tries.md`): the count statements written by #405,
+  #410-#413, #416, #418-#421, #423 and #424 against the main each saw are superseded by one
+  recount on main 141ad1c3, using the lead's calls as written in each record: **141 mechanisms,
+  30 tested by a strategy, none passed; 111 gates; seven kill-only passes, six killed by their
+  replications, W111 open (pending R111); bar 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** N
+  for a new pick: 1,236 by the register's rule (search rows not counted), 1,484 with the search
+  rows at their stated N as accepted for osap-bar-1 (+208) and aqr-century-bar-1 (+40); N_eff
+  560 / 673, z 4.73 / 4.79. Every earlier count line of 2026-12-08 in this section (e.g. 140 /
+  106, 140 / 107, 138 / 105) is stale; quote these numbers.
+  - Card vs lead disagreements (lead's call used): W103 (card new; W24's), R106 (card no gate;
+    one gate), W111 (card new; W27's).
+  - For summary-28: regenerate `BAR.md` (main shows N 1,189 from 00:30) and fold the counts.
+  - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
+    duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
+    also dedup lines that git merges duplicated, or a test could flag a repeated note row.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
