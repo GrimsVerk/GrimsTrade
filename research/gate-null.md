@@ -1633,3 +1633,22 @@ drift); reviewer options: `ann-1`'s mechanism or bond time-series momentum. **As
 mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passes (W32, W36, W45,
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
 0.00072.** Record `policy-surprise-1.md`.
+
+## Count after W110 (fed-text-1, 2026-12-08; on `main` after R99 (r99-1, #405), with W105 as proposed in #410; desktop run; proposed under W105's mechanism, the lead decides)
+
+W110 `fed-text-tone` (central-bank text, a new input class; wide-11's F1 waived by the lead for
+information-class lanes, channel on the card; F2 not waived): the 20-year constant-maturity par
+bond excess return (Treasury par curve) over days +2..+20 after each scheduled FOMC statement, on
+the change in the statement's tone against the previous scheduled statement; tone = (H - D) /
+(H + D) from a noun-direction word list fixed on the card before any count (no language model);
+statements fetched from federalreserve.gov (public domain) and dated by their release; 222 events
+1994-03-22 .. 2025-09-17; OLS, HC1 **fails**: b -0.002, t -0.01 (predicted b < 0); rank 37 of 41
+shifted FOMC calendars (doses carried; median -1.09, SD 1.50) and 27 of 41 same-weekday non-FOMC
+draws (median -0.50, SD 0.92). Dose acf1 -0.20: no surrogate family. Regime line no flag. Shown
+cells all abs(t) <= 1.39. Post hoc: backward-shifted windows (the weeks before the statement)
+give t down to -5.1: the tone follows the bond's earlier move; for a dose fixed at a date,
+backward shifts are not a null (a lesson for later text cards; the verdict does not depend on it).
+Downloads 15 MB; no Yahoo request; no FRED. Proposed: W110 under W105's mechanism (policy-news
+drift). **As proposed, with W105 new: 138 mechanisms, 29 tested by a strategy, none passed; 105
+gates (main's 103 after R99, plus W105 and W110), six kill-only passes, all six killed by their
+replications; family bar p < 0.10 / 138 = 0.00072.** Record `fed-text-1.md`.

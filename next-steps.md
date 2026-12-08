@@ -1885,6 +1885,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
 
+- DONE fed-text-1 (WIDER, new input class: central-bank text; PR #420; `research/fed-text-1.md`;
+  F1 waived by the lead): (A) calendar of FOMC statements (247, 1994-2026) and minutes (270)
+  dated by real release (statements by release URL date; minutes by the Board's "Released"
+  label or the USMPD minutes date; never the meeting day) in
+  `research/results/fed-text-1-calendar.csv`; 239 statement texts fetched from federalreserve.gov
+  (public domain, 15 MB, cache only). (B) W110 `fed-text-tone`: tone change of 222 scheduled
+  statements (fixed word list on the card, no language model) against the 20-year par bond
+  excess return over days +2..+20: **fails**, t -0.01, ranks 37/41 and 27/41; shown cells abs(t)
+  <= 1.39. Post hoc: the tone follows the bond's move in the weeks before the statement.
+  Proposal: W110 under W105's mechanism; with W105 new 138 / 105 / 0.00072.
+  - Lesson (for any text-dose card): backward-shifted placebo windows are not a null for a dose
+    fixed at a date; use forward shifts beyond the true window or same-weekday draws.
+  - WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
+    shifts); expect a null.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
