@@ -8,7 +8,8 @@ robots.txt read 2026-12-08: `www.philadelphiafed.org` disallows `/api/`, error p
 only. Terms read 2026-12-08 ("Online Terms of Use and Privacy Notice", /about-us/privacy-notice):
 "The content provided on this website may be used for informational, educational, and research
 purposes only"; no clause on caching or scripted access. Research use only; the raw file is never
-committed. Generic User-Agent (no contact e-mail). No FRED or ALFRED host is contacted (fred-exit-1).
+committed. Generic User-Agent (no contact e-mail). No FRED or ALFRED host is contacted
+(fred-exit-1).
 
     uv run python -I research/lib/moneygrowth1_fetch.py
 """

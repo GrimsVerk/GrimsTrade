@@ -236,7 +236,7 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     RESULTS.mkdir(exist_ok=True)
     if DRY:
-        out = ["# money-growth-1 dry run (doses, nulls, regime lines, screens; no dose-outcome fit)",
+        out = ["# money-growth-1 dry run (doses, nulls, regime lines; no dose-outcome fit)",
                "", "## W106 `money-growth`", "", *[f"- {x}" for x in head], "",
                "## R106 (JST, 17 countries other than the US)", "",
                *[f"- {x}" for x in rhead], ""]  # fmt: skip
