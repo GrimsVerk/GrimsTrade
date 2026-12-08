@@ -1,13 +1,14 @@
-"""yale-bonds-1: trend's crash insurance on London-quoted sovereign bonds 1869-1926 (Yale ICF IMM).
+"""p1-bonds-1: trend's crash insurance on London-quoted sovereign bonds 1869-1926 (dataset P1).
 
-    uv run python -I research/lib/yalebonds1.py before            # threshold counts only
-    uv run python -I research/lib/yalebonds1.py run [--log] [--worlds N] [--check-worlds N]
+    uv run python -I research/lib/p1bonds1.py before            # threshold counts only
+    uv run python -I research/lib/p1bonds1.py run [--log] [--worlds N] [--check-worlds N]
 
-Card: research/cards/yale-bonds-1.md. Data: Yale School of Management, International Center for
-Finance (Yale ICF), London Investor's Monthly Manual clean file `Totaldata.csv` (cached by
-data-wide-2, pinned as `snaps.DATA_WIDE2_YALE_PIN`; non-commercial research use, never committed or
-redistributed; only statistics leave the cache). Short rate for check 1: Bank of England, "A
-millennium of macroeconomic data" v3.1 (OGL v3), jst-autocorr-2's cached long CSV.
+Card: research/cards/p1-bonds-1.md. Data: private dataset P1's sovereign bond file (monthly
+London quotes; academic, non-commercial research use, never committed or redistributed; only
+statistics leave the cache). Its location is read from the private registry: `datasets.toml`
+under `private_dir` of the gitignored `local.toml`, paths relative to the cache root. Short rate
+for check 1: Bank of England, "A millennium of macroeconomic data" v3.1 (OGL v3), jst-autocorr-2's
+cached long CSV.
 
 Country indices: chained medians of sterling government-bond total returns (price plus one month
 of the nominal coupon). The rule, episodes, scores, tests, fixed/rotation controls and the AR(1) /
@@ -21,9 +22,11 @@ from __future__ import annotations
 import csv
 import io
 import math
+import os
 import re
 import statistics
 import sys
+import tomllib
 import zipfile
 from collections import defaultdict
 from collections.abc import Callable, Sequence
@@ -40,9 +43,8 @@ import harness  # noqa: E402
 import insure1 as i1  # noqa: E402
 import insure1709 as i17  # noqa: E402
 import insurebonds1 as ib  # noqa: E402
-import snaps  # noqa: E402
 
-IDEA = "yale-bonds-1"
+IDEA = "p1-bonds-1"
 ym, ym_str = i17.ym, i17.ym_str
 Levels = dict[int, float]
 
@@ -72,7 +74,7 @@ JST16 = {
     "SWE",
     "USA",
 }
-OUT = harness.RESEARCH / "results" / "yale-bonds-1.md"
+OUT = harness.RESEARCH / "results" / "p1-bonds-1.md"
 COUPON = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 
 
@@ -122,10 +124,31 @@ def parse_rows(rows: Sequence[dict[str, str]] | object) -> list[Quote]:
     return out
 
 
+def p1_bonds(config: Path = harness.ROOT / "local.toml") -> tuple[str, str]:
+    """Private dataset P1's bond file as (zip path relative to the cache root, CSV member), from
+    the private registry `<private_dir>/datasets.toml` (`[P1] bonds_zip`, `bonds_member`);
+    `private_dir` comes from the gitignored local.toml (relative to that file). No source name or
+    path is kept in the public repo."""
+    if not config.exists():
+        raise SystemExit(f"{config} missing: copy local.toml.example to local.toml and edit it")
+    pdir = tomllib.loads(config.read_text()).get("private_dir")
+    reg = (config.parent / os.path.expanduser(str(pdir)) / "datasets.toml") if pdir else None
+    if reg is None or not reg.exists():
+        raise SystemExit(
+            f"private registry not found ({reg}): set private_dir in {config.name} to the folder "
+            "that holds datasets.toml"
+        )
+    p1 = tomllib.loads(reg.read_text()).get("P1", {})
+    if "bonds_zip" not in p1 or "bonds_member" not in p1:
+        raise SystemExit(f"{reg} has no [P1] bonds_zip / bonds_member")
+    return str(p1["bonds_zip"]), str(p1["bonds_member"])
+
+
 def load_quotes(root: Path | None = None) -> list[Quote]:
     root = root or i17.cache_root()
-    with zipfile.ZipFile(root / snaps.DATA_WIDE2_YALE_PIN / "Totaldata.zip") as z:
-        text = io.TextIOWrapper(z.open("Totaldata.csv"), encoding="utf-8", errors="replace")
+    rel, member = p1_bonds()
+    with zipfile.ZipFile(root / rel) as z:
+        text = io.TextIOWrapper(z.open(member), encoding="utf-8", errors="replace")
         return parse_rows(csv.DictReader(text))
 
 
@@ -696,12 +719,11 @@ def setup() -> tuple[
 
 
 HEADER = [
-    "# yale-bonds-1: crash insurance of monthly `tsmom12` on London-quoted sovereign bonds "
-    "1869-1926",
+    "# p1-bonds-1: crash insurance of monthly `tsmom12` on London-quoted sovereign bonds 1869-1926",
     "",
-    "Card: `cards/yale-bonds-1.md`. Written by `lib/yalebonds1.py`. Data: Yale ICF, London "
-    "Investor's Monthly Manual (International Center for Finance at the Yale School of "
-    "Management; non-commercial research use, raw data never committed). Only derived "
+    "Card: `cards/p1-bonds-1.md`. Written by `lib/p1bonds1.py`. Data: private dataset P1 "
+    "(sovereign bond file, monthly London quotes; academic, non-commercial research use, raw "
+    "data never committed). Only derived "
     "statistics appear here. Country index = chained median of sterling government-bond "
     "monthly total returns (price plus c/12), months with at least 3 securities; log points = "
     "100 x natural log, rule minus holding. Cash earns 0 unless a row says otherwise.",
@@ -720,7 +742,7 @@ def before(log: bool) -> None:
             f"before scoring (card), holding levels only: {len(segs)} segments in "
             f"{len({s.series for s in segs})} countries; falls:linked clusters at "
             f"25/20/15/10/7.5/5% {c}; threshold {cnts[j].d:.1%} "
-            f"(research/results/yale-bonds-1.md)"
+            f"(research/results/p1-bonds-1.md)"
         )
         if f"| {IDEA} | before scoring" not in harness.TRIES.read_text():
             with harness.TRIES.open("a") as f:
@@ -733,7 +755,7 @@ def run(log: bool, worlds: int, check_worlds: int) -> None:
     d = cnts[j].d
     prim = evaluate("Primary", segs, levels, d, worlds)
     print(sum_row(prim), flush=True)
-    res: list[tuple[str, Result, list[i17.Seg]]] = [("tsmom12m@yale-bonds-pool", prim, segs)]
+    res: list[tuple[str, Result, list[i17.Seg]]] = [("tsmom12m@p1-bonds-pool", prim, segs)]
 
     cash = boe_cash()
     segs_c = pool_segs(levels, cash)
@@ -750,24 +772,24 @@ def run(log: bool, worlds: int, check_worlds: int) -> None:
             f"{lab} (own threshold rule: {LADDER[cj]:.1%}) ", sg, lv, LADDER[cj], check_worlds
         )
         print(sum_row(r), flush=True)
-        res.append((f"tsmom12m@yale-bonds-{key}", r, sg))
+        res.append((f"tsmom12m@p1-bonds-{key}", r, sg))
     sg = pool_segs(levels, drop=frozenset(JST16))
     r = evaluate("Check 5: new countries only (no JST-16, no US)", sg, levels, d, check_worlds)
-    res.append(("tsmom12m@yale-bonds-new-countries", r, sg))
+    res.append(("tsmom12m@p1-bonds-new-countries", r, sg))
     for k in (j - 1, j + 1):
         if 0 <= k < len(LADDER):
             r = evaluate(f"Check 6: d = {LADDER[k]:.1%}", segs, levels, LADDER[k], check_worlds)
-            res.append((f"tsmom12m@yale-bonds-d{LADDER[k]:.3f}", r, segs))
+            res.append((f"tsmom12m@p1-bonds-d{LADDER[k]:.3f}", r, segs))
     sg = pool_segs(levels, lag=1)
     r = evaluate("Check 7: signal one month older", sg, levels, d, check_worlds, lag=1)
-    res.append(("tsmom12m@yale-bonds-lag1", r, sg))
+    res.append(("tsmom12m@p1-bonds-lag1", r, sg))
     for key, lab, lo, hi in (
         ("era1", "Check 8a: 1869-1899", FIRST, ym(1899, 12)),
         ("era2", "Check 8b: 1899-1926 (1899 warm-up)", ym(1899, 1), LAST),
     ):
         sg = pool_segs(levels, lo=lo, hi=hi)
         r = evaluate(lab, sg, levels, d, check_worlds)
-        res.append((f"tsmom12m@yale-bonds-{key}", r, sg))
+        res.append((f"tsmom12m@p1-bonds-{key}", r, sg))
     for _, r, _ in res[4:]:
         print(sum_row(r), flush=True)
 
@@ -824,7 +846,7 @@ def run(log: bool, worlds: int, check_worlds: int) -> None:
     if log:
         now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
         rows = [tries_row(now, v, sg) for v, _, sg in res]
-        rows.append(tries_row(now, "tsmom12m@yale-bonds-cash-discount", segs_c, cash=True))
+        rows.append(tries_row(now, "tsmom12m@p1-bonds-cash-discount", segs_c, cash=True))
         print("rows logged:", append_rows(rows))
 
 

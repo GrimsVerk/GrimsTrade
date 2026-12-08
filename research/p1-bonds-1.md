@@ -1,17 +1,18 @@
-# yale-bonds-1: does trend's crash insurance show timing on London-quoted sovereign bonds 1869-1926?
+# p1-bonds-1: does trend's crash insurance show timing on London-quoted sovereign bonds 1869-1926?
 
-Lane `yale-bonds-1`, 2026-12-07 (UTC). Branch `yale-bonds-1`, PR #399. Research only: fake money,
+Lane `p1-bonds-1`, 2026-12-07 (UTC), PR #399. Research only: fake money,
 data already in the local cache (no download), no change to the gym, the daily runner or the
-live strategies. Card: [`cards/yale-bonds-1.md`](cards/yale-bonds-1.md) (commit 1f0f7fb, before
+live strategies. Card: [`cards/p1-bonds-1.md`](cards/p1-bonds-1.md) (commit 1f0f7fb, before
 any number). Before-scoring threshold counts on holding levels only: commit 7010a58 (pushed
-before any rule position was computed). Tables: [`results/yale-bonds-1.md`](results/yale-bonds-1.md).
-Code: `lib/yalebonds1.py` (reuses `insure1709`, `insure1` and `insurebonds1` unchanged), tests
-`tests/test_yalebonds1.py`.
+before any rule position was computed). Tables: [`results/p1-bonds-1.md`](results/p1-bonds-1.md).
+Code: `lib/p1bonds1.py` (reuses `insure1709`, `insure1` and `insurebonds1` unchanged), tests
+`tests/test_p1bonds1.py`.
 
-**Data: Yale ICF.** London Investor's Monthly Manual clean file (`Totaldata.csv`), International
-Center for Finance at the Yale School of Management (Yale ICF), cached by data-wide-2 on
-2026-11-25 and pinned as `snaps.DATA_WIDE2_YALE_PIN` (the card's `YALE_IMM_PIN`, renamed to the eng-pins-2 pin of the same folder when main was merged). Used under the owner's ruling of 2026-12-07:
-non-commercial research use; the raw file is never committed or redistributed; only code, the
+**Data: private dataset P1** (its sovereign bond file of monthly London quotes, cached locally on
+2026-11-25; the code reads its location from the private registry, `datasets.toml` under
+`private_dir` of the gitignored `local.toml`). Redacted 2026-12-08 under the owner's data rule
+(CoS 05:36 UTC): P1 is never named on GitHub, and the lane id is now `p1-bonds-1`. Used under the
+owner's ruling of 2026-12-07: non-commercial research use; the raw file is never committed or redistributed; only code, the
 card, this record and derived statistics (counts, shares, p-values, fall dates and depths of
 country indices) are committed. Check 1's short rate: Bank of England, "A millennium of
 macroeconomic data" v3.1 (Open Government Licence v3.0), read from jst-autocorr-2's cache.
@@ -54,7 +55,7 @@ mean per-fall S of the rule minus the mean over 1,000 random rotations of its po
 BB = share of synthetic worlds (each segment's own mean, sd and lag-1 acf; or its own returns
 in 3-month blocks), run through the same rule and fall rule, with G at least the observed one.
 Checks 2-4 apply the card's threshold rule to their own indices. Full tables, every fall and the
-before-scoring table: `results/yale-bonds-1.md`.)
+before-scoring table: `results/p1-bonds-1.md`.)
 
 - **What the falls are.** Defaults, wars and the post-war inflation, by borrower: Costa Rica
   1873-74, the 1875-77 cluster (Turkey, Egypt, Hungary, Russia, Argentina, Costa Rica; 9
@@ -112,15 +113,16 @@ before-scoring table: `results/yale-bonds-1.md`.)
 - **Effective sample.** 13 clusters, 12 with I != 0, from 31 countries. The decisive timing
   statistic pools 41 falls, and two clusters hold more than half of them. The nulls keep no
   cross-country co-movement, which errs toward "timing shown", as #225 stated. The cluster-weighted and
-  leave-two-out readings (post hoc) and the AAFT reference are all far above the null medians, so
-  the verdict does not rest on that independence. A p of 0.000 in 1,000 worlds is not a claim of
+  leave-two-out readings (post hoc) and the AAFT reference are all far above the null medians. The
+  reviewer's cluster-level test (below) resamples whole clusters: the verdict survives it
+  against the card's AR1/BB nulls, but with margins of p 0.01-0.05, not 0.000. A p of 0.000 in 1,000 worlds is not a claim of
   that precision: it says the observed G is outside every world drawn.
 - **Data.** London sterling quotes of sovereign, colonial and state loans: what a London holder
   earned, not the local market. Chained medians of 3+ loans damp but do not remove redemptions,
   conversions and stale quotes (4 months above 0.4 in log terms in the scored primary segments:
   Turkey 3, Costa Rica 1, both default countries;
   check 4 with thin months has implausible book totals, so read it for its fall counts only).
-  **Totaldata has no government-bond late prices for 1908-1914**: every segment ends in 1907
+  **P1's file has no government-bond late prices for 1908-1914**: every segment ends in 1907
   and restarts in 1915 (scored from 1916-03). So 1914 is not in the sample. Defaulted loans are
   credited their nominal coupon in the primary. Price only and the printed-yield flag are the
   bounds, and both keep the verdict.
@@ -137,10 +139,48 @@ before-scoring table: `results/yale-bonds-1.md`.)
   live rule. The project bar (`register/BAR.md`) is quoted for scale only and no gate id was
   taken.
 
+## Review: cluster-level test (independent reviewer, 2026-12-08; description, after the results)
+
+The card's nulls draw each country independently, while two clusters hold 23 of the 41 falls.
+The reviewer treated the 13 linked clusters as the units: per-fall gap g = S_rule minus the mean
+S over the 1,000 rotations, averaged within each cluster; the null worlds re-run with 1,000
+worlds each (AR1 seed 0, BB seed 1, AAFT seed 3, as in `null_gaps` and `posthoc`); a cluster
+bootstrap (20,000 draws of 13 clusters with replacement, seed 11) of G fall-weighted (the card's
+G) and cluster-weighted (mean of cluster means). Combined p = share of draws where (bootstrap G
+minus observed G) plus a random null world's G reaches the observed G (cluster uncertainty on
+the observed side, the null's spread on the other). Reviewer's script, not committed; every
+input is in this module.
+
+| Run | Clusters with g > 0 | g above BB median (sign p) | Cluster bootstrap 5% (fall-wt / cluster-wt) | Combined p vs AR1 / BB / AAFT, fall-weighted | Same, cluster-weighted |
+|---|---|---|---|---|---|
+| Primary (d 20%, 13 clusters) | 10 of 13 | 10 of 13 (0.046) | +0.19 / +0.09 | 0.003 / 0.008 / 0.048 | 0.024 / 0.044 / 0.154 |
+| Check 7, signal one month older | 11 of 13 | 11 of 13 (0.011) | +0.20 / +0.17 | 0.000 / 0.001 / 0.021 | 0.001 / 0.002 / 0.027 |
+| Check 2, price only (card rule: d 15%, 10 clusters) | 6 of 10 | 6 of 10 (0.38) | +0.11 / -0.11 | 0.000 / 0.000 / 0.001 | 0.21 / 0.28 / 0.48 |
+| Price only at d 20% (7 clusters) | 5 of 7 | 5 of 7 (0.23) | +0.17 / -0.09 | 0.000 / 0.000 / 0.001 | 0.15 / 0.19 / 0.35 |
+
+Null medians / 95th percentiles of G, primary: AR1 +0.049 / +0.124, BB +0.061 / +0.157, AAFT
++0.134 / +0.225. Leaving out any one cluster, primary G stays between +0.25 and +0.34.
+
+- **Primary: holds at the cluster level against the card's deciding nulls (AR1, BB), thinly.**
+  All three cluster-level readings are below 0.05; the equal-weight ones only just (0.046,
+  0.044). Against AAFT (post hoc, whole acf kept) only the fall-weighted reading passes.
+- **Price only is weaker at the cluster level.** Without coupons the falls merge into fewer,
+  bigger clusters (7-10), and at equal cluster weights the timing is not significant (two or
+  three clusters have g at or below -0.3). Fall-weighted it still passes. So the
+  card's "price only keeps the verdict" holds for the card's test, not for an equal-weight
+  cluster test.
+- **Coupons on defaulted loans do not flatter the rule's timing.** The primary's 41 falls scored
+  on price-only returns (same peak and trough months): S rule / fixed / rotations 0.83 / 0.53 /
+  0.51, G +0.323 (primary +0.286). On price only's own calendar G shrinks to +0.227 (d 15%) or
+  +0.266 (d 20%), mostly because the calendar changes.
+- Reading: "timing beyond autocorrelation" stands on the card's test and survives cluster
+  resampling, but 13 clusters carry it and the cluster-level p is 0.01-0.05. The
+  cross-country joint-resampling null is the follow-up that decides how much is left.
+
 ## What it adds to the SUMMARY claim
 
-Proposed wording (for the summary lane): "On London-quoted sovereign bonds 1870-1926 (Yale ICF
-Investor's Monthly Manual, 31 borrowers, falls of 20%+ that are defaults, wars and the post-war
+Proposed wording (for the summary lane): "On London-quoted sovereign bonds 1870-1926 (private
+dataset P1, 31 borrowers, falls of 20%+ that are defaults, wars and the post-war
 inflation), `tsmom12` lost less than holding in 12 of 13 clustered falls. It avoided 0.56 of
 each fall against 0.30 for the same exposure, far beyond AR(1), block-bootstrap and AAFT worlds
 (G +0.29 against medians +0.05 to +0.13). The verdict survives price only, a default flag, new
@@ -148,31 +188,38 @@ countries only and a one-month-older signal. Bond insurance is exposure only on 
 falls (#219, #225) but shows timing on credit slides, as on stocks; as on stocks, it is handed
 back in the rebound (#399)."
 
+**Lead's call after review (applied by the summary lane):** the SUMMARY bond line becomes "Bond
+insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign credit slides
+(private dataset P1, 13 clusters) trend shows timing beyond autocorrelation, handed back in the rebound
+(#399)". One sample, a sterling holder, 13 clusters, cluster-level p 0.01-0.05 (review above).
+
 ## Counting proposal (the lead decides)
 
 `tsmom12` is the bar strategy, already counted: **no new mechanism, no gate; the counts stay as
-on main** (137 mechanisms, 29 tested by a strategy, 100 gates, bar 0.10 / 137 = 0.00073 in
-`gate-null.md` when main was merged into this branch; the lead recounts on merge). The rows are `insure-check` rows: one before-scoring
-note, the primary and 10 check rows (idea `yale-bonds-1`).
+on main** (139 mechanisms, 30 tested by a strategy, 105 gates after #411, bar
+0.10 / 139 = 0.00072, when main was merged into this branch). **Lead's call: counts unchanged**
+(`tsmom12` is the bar strategy). The rows are `insure-check` rows: one before-scoring
+note, the primary and 10 check rows (logged under the old lane id; a naming note row of 2026-12-08 points them to `p1-bonds-1`).
 
 ## Follow-ups
 
-- DEEPER: the same card on the IMM **corporate and railway bonds** (Totaldata has 364k
-  corporate-bond rows; the CoS's Railways section is now cached). Does the timing on credit
+- DEEPER (methods), FIRST (lead's call): a cross-country joint-resampling null that keeps the
+  co-movement of falls (resample calendar months jointly across countries). The pooled nulls
+  treat falls as independent; the review's cluster-level p of 0.01-0.05 makes this the check
+  that decides how much timing is left.
+- DEEPER: the same card on P1's **corporate and railway bonds** (the file has 364k
+  corporate-bond rows; P1's railway file is now cached too). Does the timing on credit
   slides hold for private credit, or only for sovereigns? Card first, and a calendar from that
   pool's own falls.
 - DEEPER: split the sovereign pool by **default status**, with a hindsight-free default list
-  dated as London knew it, for example IMM notes or the Council of Foreign Bondholders reports.
+  dated as London knew it, for example notes printed in the source or the Council of Foreign Bondholders reports.
   Is the timing all in default slides, or also in war and inflation falls of non-defaulters?
-- DEEPER (methods): a cross-country block null that keeps the co-movement of falls (resample
-  calendar months jointly across countries). The post hoc cluster readings suggest it will not
-  change the verdict, but it is the null this pooled design lacks.
 - WIDER: `e4` and own-vol (rule X) on this pool, each with its own card. own-vol was killed on
   rate-driven bonds (#159); credit slides are a different test.
 
 ## Logged
 
-`tries.md`: 12 rows of idea `yale-bonds-1`. One `note` (the before-scoring counts) and 11
-`insure-check` rows: the primary (`tsmom12m@yale-bonds-pool`, statistics of check 9's
+`tries.md`: 12 rows logged 2026-12-07 under the old lane id, plus a naming note row of 2026-12-08 (idea `p1-bonds-1`) that points them to private dataset P1. One `note` (the before-scoring counts) and 11
+`insure-check` rows: the primary (`tsmom12m@p1-bonds-pool`, statistics of check 9's
 equal-slot book), checks 2-8 and the cash-at-discount book (check 1). Null worlds, rotations,
 the fixed control and the post hoc descriptions are re-scorings: no rows. No download.

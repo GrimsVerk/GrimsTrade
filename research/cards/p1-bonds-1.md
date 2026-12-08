@@ -1,27 +1,28 @@
-# Card yale-bonds-1: does trend's crash insurance show timing on London-quoted sovereign bonds 1869-1926?
+# Card p1-bonds-1: does trend's crash insurance show timing on London-quoted sovereign bonds 1869-1926?
 
-Lane `yale-bonds-1`, written 2026-12-07 21:15-21:35 UTC, **before any number of this test was
+*Redacted 2026-12-08 under the owner's data rule (CoS 05:36 UTC): the source is named only as
+"private dataset P1"; its name, citation, file and folder names are removed, the lane id is
+renamed. Nothing else in the card is changed (the original is commit 1f0f7fb).*
+
+Lane `p1-bonds-1`, written 2026-12-07 21:15-21:35 UTC, **before any number of this test was
 computed** (no country index, return, fall count, autocorrelation, rule position or episode on
-the pool). Branch `yale-bonds-1`. Research only: fake money, data already in the local cache,
+the pool). PR #399. Research only: fake money, data already in the local cache,
 no download, no change to the gym, the daily runner or the live strategies. Train data only
 (everything is before 1927).
 
-**Data and its terms.** Yale School of Management, International Center for Finance (Yale ICF),
-London Investor's Monthly Manual (IMM) clean file `Totaldata.csv` (cached by data-wide-2 on
-2026-11-25, pinned as `snaps.YALE_IMM_PIN`). Yale ICF supplies the data for academic research
-only; commercial use or redistribution is prohibited without the authors' and Yale ICF's
-authorization. The owner's ruling of 2026-12-07: non-commercial research use for rule tests is
-allowed, raw files are never committed or redistributed, Yale ICF is cited. So the raw file stays
-in the cache; only code, this card, the record and derived summary statistics (counts, shares,
-p-values, per-fall dates and depths of country indices) are committed. Cite: Yale ICF, London
-Stock Exchange data (Investor's Monthly Manual), som.yale.edu, International Center for Finance
-at the Yale School of Management.
+**Data and its terms.** Private dataset P1: its sovereign bond file of monthly London quotes
+(cached locally on 2026-11-25; its location is in the private registry). P1 is supplied for
+academic research only; commercial use or redistribution is prohibited. The owner's ruling of
+2026-12-07: non-commercial research use for rule tests is allowed, raw files are never committed
+or redistributed. So the raw file stays in the cache; only code, this card, the record and
+derived summary statistics (counts, shares, p-values, per-fall dates and depths of country
+indices) are committed.
 
 ## Question
 
 The bond line of the SUMMARY: "On bonds and floating currencies no timing is shown: where the
 insurance holds, it is what holding less gives" (Norway and consols #219, floating FX #222, JST
-annual bonds in 14 countries #225). Those rest on few falls (11, 10 and 12 effective). The IMM
+annual bonds in 14 countries #225). Those rest on few falls (11, 10 and 12 effective). The P1
 pool is the largest unspent bond sample (data-wide-2 rank 1): every government loan quoted in
 London 1869-1929, about 77 borrowers, with a default-and-war calendar (1875-76 Turkey and
 Egypt, Peru, Argentina 1890-91, Greece 1893-97, 1914, 1920-21) that differs from the post-1927
@@ -32,14 +33,14 @@ keep each country's autocorrelation (so: not exposure only)?**
 ## What had been seen when this was written
 
 - data-wide-2 (#206): its record text and source table, including its counts of 25% falls in
-  IMM bond indices (82 falls; 32 with 3+ quoted bonds a month; price only, chained medians, all
+  P1 bond indices (82 falls; 32 with 3+ quoted bonds a month; price only, chained medians, all
   years 1869-1929), its list of named defaults, and "62 monthly moves above 40%" in the thin
   indices. Not seen: any return, autocorrelation, threshold count below 25%, or anything with a
   coupon in it.
 - insure-bonds-1 (#219), insure-jstbonds-1 (#225) and their cards and results; the SUMMARY bond
   bullet; #222's one-line result. Their design is reused here (below).
-- The raw file's structure only (lane `yale-bonds-1`, this session, no prices aggregated):
-  Totaldata has 216,458 government-bond rows; 207,492 are quoted in sterling (GBP), the rest in
+- The raw file's structure only (lane `p1-bonds-1`, this session, no prices aggregated):
+  the file has 216,458 government-bond rows; 207,492 are quoted in sterling (GBP), the rest in
   USD, INR, ATS, DEM, ARS and others; 99.4% of the names carry a coupon as "x.xx%" ("Venezuela
   1.50% Bond"); `CapitalPar` is 100 or blank for 99% of the sterling rows (median late price
   101.5 and 88: quoted per 100 nominal), a few odd par values (16, 10, 102.5, ...) look quoted
@@ -80,7 +81,7 @@ keep each country's autocorrelation (so: not exposure only)?**
   the accrual is in the price and drops at the ex-coupon month; then a month here can carry a
   small spurious dip, damped by the median). **Known bias, stated now:** a loan in default pays
   no coupon, and this formula still credits it. Check 2 (price only) is the lower bound; check
-  3 credits the coupon only in months where the IMM prints a yield (`YieldInvt` filled), a rough
+  3 credits the coupon only in months where the source prints a yield (`YieldInvt` filled), a rough
   default flag that is not documented as such.
 - **Country index:** for each ISO and month, the median of the log total returns of that
   country's securities with a pair in that month, chained (data-wide-2's construction, with the
@@ -166,8 +167,8 @@ worse means the bond line stays "exposure only", now on the largest bond pool sc
 
 Not a pick: no rule is selected, nothing is tuned, one configuration decides. The project-wide
 bar (`register/BAR.md`) is quoted for scale only. `tries.md` (kind `insure-check`, idea
-`yale-bonds-1`): a before-scoring `note` row with the threshold counts, one row for the primary
-(`tsmom12m@yale-bonds-pool`: Sharpe, total return, worst drawdown and flips a country-year of the
+`p1-bonds-1`): a before-scoring `note` row with the threshold counts, one row for the primary
+(`tsmom12m@p1-bonds-pool`: Sharpe, total return, worst drawdown and flips a country-year of the
 equal-slot book of check 9, cash at 0), one row per check. Rotations, null worlds and the fixed
 control are re-scorings and get no rows. Counting proposal (the lead decides): no new mechanism
 and no gate (`tsmom12` is the bar strategy, already counted); the mechanism, gate and bar counts
