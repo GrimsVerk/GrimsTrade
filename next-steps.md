@@ -852,6 +852,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   industry (conditional p 0.21; joint-null percentile 21%). Industry beyond consumer borderline (conditional p 0.020, joint
   5.06th percentile; card's weaker reading: not established). Proposed SUMMARY wording: W114 and W117 are one survey-confidence
   signal; W114 is not a separate consumer-sentiment result; "industry carries more" only as borderline. No count change.
+  Lead's note (review): R114 (#480) and R117 (#491) killed W114 and W117 since; the joint null stands as a description of
+  2006-2025, and the SUMMARY wording becomes "W114 and W117 were one survey-confidence signal; both were killed by their
+  replications (R114, R117)".
   - DEEPER: W114's replication on the other EC countries with both doses and these two-dose nulls; lead-lag projection check.
 - DONE ec-industry-1 (WIDER follow-up of W114, PR #482; `research/ec-industry-1.md`): the EC industry confidence
   indicator (Q2 - Q4 + Q5) / 3 in W114's design. **Kill-only PASS**: b -0.65 % a month per SD, DK t -4.91,

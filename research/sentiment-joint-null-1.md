@@ -16,6 +16,13 @@ the card's rule (when the two nulls disagree, the weaker reading) it is not esta
 W117 are one survey-confidence signal; W114's pass is not a separate consumer-sentiment result.
 No count changes.**
 
+**Lead's note (review, 2026-12-08, after this record was written):** R114 (#480) killed W114 and
+R117 (#491) killed W117 in their replications (both PRs in review, not yet merged). The joint
+null above stands as a description of the 2006-2025 sample, but both gates are now killed, so
+the SUMMARY wording proposed below is replaced by: **"W114 and W117 were one survey-confidence
+signal; both were killed by their replications (R114, R117)."** The longer wording below is kept
+as this lane's original proposal, for the record only.
+
 ## What was run (the card's, unchanged)
 
 - **The regression:** W117's cell 4. On the 2,486 rows where both doses exist (11 countries, dose
@@ -93,13 +100,25 @@ No count changes.**
   W114 and W117 remain one mechanism (survey confidence as a contrarian predictor of country
   returns), with two gates, both kill-only passes, not independent. The count carried in
   (`gate-null.md` on `main`) is unchanged.
-- **Proposed SUMMARY wording** (kill-only, weaker only): "W114 (consumer) and W117 (industry) are
+- **Proposed SUMMARY wording** (superseded by the Lead's note above; kept for the record): "W114 (consumer) and W117 (industry) are
   one survey-confidence signal. In one regression with calibrated nulls, consumer confidence adds
   nothing beyond industry confidence (p 0.21). Industry's part beyond consumer is borderline
   (p 0.020 conditional, 5th percentile joint). So W114 is not a separate consumer-sentiment
   result, and the pattern reads as a business-cycle survey signal in a short sample (2006-2025;
   weak or reversed for industry in 1985-2005)." Do not cite the two passes as two results, and do
   not cite "industry carries more of it" without "borderline".
+
+## Review checks (2026-12-08, after merging main)
+
+- Card a116af96 unchanged since its push, before the code (aa87db1d) and results (f6ceb7a9)
+  commits.
+- Reduced re-run: three of the twenty chunks per null (0, 7, 13; 1,500 draws each) recomputed
+  from their seeds are identical to the saved chunks; on those 1,500 draws (with the rounded real
+  t) the joint percentiles are 5.33% (industry) and 21.1% (consumer), the conditional p 0.019
+  and 0.212, against 5.06%, 21.3%, 0.020 and 0.208 on all 10,000. The report rebuilt from the
+  saved chunks matches `results/sentiment-joint-null-1.md` line for line.
+- The run used 8 worker processes, above the evening burst's 3-4 worker cap (about a minute of
+  CPU); noted, no effect on the numbers.
 
 ## Limits
 
