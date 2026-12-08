@@ -41,19 +41,19 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Market-data account (data-exit-1, PR #398). **Do not set the secret yet: switch on only
+2. Market-data account (data-exit-1, PR #398). **Do not set the secrets yet: switch on only
    after #398 AND the licence fix for published state are merged** (the lead says when; today's
-   `state/portfolio.json` and reports would publish numbers that recalculate the vendor's closes,
-   which its licence forbids). Then: create a
-   free **Alpaca paper-only account** (alpaca.markets, "Sign up", e-mail only; no brokerage
-   account, no funding, no paid plan: the free "Basic" market data plan is the default). In its
-   paper dashboard generate an API key (the API Key ID and the Secret Key are shown together,
-   the secret only once). Then in GrimsVerk/GrimsTrade, Settings > Secrets and variables >
-   Actions > New repository secret: name `MARKETDATA_API_KEY`, value `<API Key ID>:<Secret Key>`
-   (the two joined by one colon, no spaces). Nothing else to set. Why: Yahoo's robots.txt
-   disallows scripts and its terms forbid the database the record builds; with the secret set,
-   the daily job takes ETF bars, distributions and ETF hours from Alpaca (licence read,
-   `docs/data-sources.md`, "The runner's data path") and keeps vendor numbers off `paper-trail`.
+   `state/portfolio.json` and reports would publish numbers that recalculate the source's
+   closes, which its licence and the rule "downloaded data never goes on GitHub" forbid). Then:
+   open the private market-data account (see the private registry: which one, the sign-up
+   steps; free, no funding, no paid plan) and generate its API key (a key id and a secret key,
+   shown together, the secret only once). In GrimsVerk/GrimsTrade, Settings > Secrets and
+   variables > Actions > New repository secret, twice: `MARKETDATA_API_KEY` = `<key id>:<secret
+   key>` (joined by one colon, no spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in
+   the private registry. Nothing else to set. Why: the keyless ETF source disallows scripts and
+   its terms forbid the database the record builds; with the secrets set, the daily job takes
+   ETF bars, distributions and ETF hours from private data source P2 (`docs/data-sources.md`,
+   "The runner's data path") and keeps downloaded numbers off `paper-trail`.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the Yale ICF terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
@@ -1711,45 +1711,42 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (inputs-map-1, queue 5): `news-uncertainty-count` (BBD core terms on cached American
     Stories 1925-1963; W34 already seen on the same corpus).
 - DONE data-exit-1 (engineering, PR #398; design note `docs/data-sources.md`, "The runner's data
-  path"; no try logged, counts unchanged): a dormant licensed data path behind ONE Actions secret,
-  `MARKETDATA_API_KEY`. With it: ETF daily bars (SIP, split-adjusted), distributions (corporate
-  actions, ex-date) and ETF hours from Alpaca's free Basic plan (`marketdata.py`; credentials only
-  as request headers); crypto from Kraken/Coinbase as before; the bill rate from the Treasury and
-  H.15 (#395); no Yahoo, no Stooq. Vendor numbers leave `paper-trail` from the switch day: bars,
-  dividends and revisions go to a private Actions cache (`record-private-*`), the branch gets
-  per-line HMAC digests (`publish.py` overlay / split / guard; the run refuses a store that does not
-  match), decision lines drop `prices`. Licences read for Alpaca, Tiingo, Massive, Twelve Data,
-  EODHD, Marketstack (Alpaca chosen: its 6(c) is the only written permission for derived output;
-  Tiingo runner-up); issuer distribution files ruled out (SSGA consent clause, BlackRock robot ban,
-  no Invesco file). Without the secret: dry run byte-identical to `main` (same 80 requests, same
-  files; only the live tries count moved). The owner's ask is item 2 of "Needs the owner's hands".
-  - AGENTS (land order): #395 (eng-runner-1) and #398 overlap in `rates.py`, `sources.py`,
-    `run_daily.py`; #395 landed first and `main` is merged into #398 (review 2026-12-08: #398's
-    Yahoo-off switch for the rate dropped, #395's Treasury + H.15 path serves both modes). #403
+  path"; no try logged, counts unchanged): a dormant licensed data path behind the Actions secret
+  `MARKETDATA_API_KEY` (endpoints in `MARKETDATA_API_CONFIG`). With it: ETF daily bars
+  (consolidated, split-adjusted), distributions (per unit, ex-date) and ETF hours from private data
+  source P2's free tier (`marketdata.py`; credentials only as unredirected request headers; source
+  id `p2`); crypto from the exchanges as before; the bill rate from the Treasury and H.15 (#395); no
+  keyless ETF source. Downloaded numbers leave `paper-trail` from the switch day: bars, dividends
+  and revisions go to a private Actions cache (`record-private-*`), the branch gets per-line HMAC
+  digests (`publish.py` overlay / split / guard; the run refuses a store that does not match; the
+  commit waits until GitHub confirms the store was saved), decision lines drop `prices`. Six
+  vendors' free tiers compared (private registry); issuer distribution files ruled out. Without the
+  secret: dry run byte-identical to `main`. The owner's ask is item 2 of "Needs the owner's hands".
+  - AGENTS (land order): #395 (eng-runner-1) landed first and `main` is merged into #398 (review
+    2026-12-08: the rate's switch dropped, #395's Treasury + H.15 path serves both modes). #403
     (eng-divwire-1) conflicts with #398 in `run_daily.py` (the `_dividends`/`_rates` calls; keep
-    both: #398's `key, now` arguments plus #403's `_corrections` and `_distribution_check`).
-    Not merged 03:50-05:00 UTC.
-  - AGENTS (first run with the secret): check that Alpaca serves `feed=sip` to a paper-only
-    account (its paper-trading page says IEX only; the FAQ says historical SIP is free once 15
-    min old). If refused, the ETF fetch fails loudly (no IEX fallback): then add Tiingo as the
-    vendor (one token; same switch).
-  - REQUIRED BEFORE THE SECRET IS SET (review of #398, 2026-12-08; a lane, then the owner's
-    switch): Alpaca's "Market Data" includes any derived data that "can be used to identify,
-    recalculate ... regardless of form, delay, aggregation", and Redistribution covers "derived,
-    delayed" forms, so a delay fixes nothing. In private mode (a) `state/portfolio.json` must not
-    publish cash, units or equity (buy_hold_spy's (equity - cash) / units is the vendor's close,
+    both: #398's `key, now` arguments plus #403's `_corrections` and `_distribution_check`), and
+    its new log lines need the no-downloaded-numbers rule below. Merge under the runner merge rule.
+  - AGENTS (first run with the secrets): check that P2 serves its consolidated feed to a free
+    account (one P2 page says single-exchange only, another that consolidated history is free once
+    15 min old). If refused, the ETF fetch fails loudly (no single-exchange fallback): then switch
+    to the runner-up vendor (private registry; same secrets).
+  - REQUIRED BEFORE THE SECRETS ARE SET (review of #398, 2026-12-08; a lane, then the owner's
+    switch), required by P2's licence (derived data that can recalculate its data is its data,
+    "regardless of form, delay, aggregation", so a delay fixes nothing) AND by the owner rule
+    "downloaded data never goes on GitHub". In private mode (a) `state/portfolio.json` must not
+    publish cash, units or equity (buy_hold_spy's (equity - cash) / units is the stored close,
     shown exactly in the review's dry run; cash/units changes give fill prices = opens; cash jumps
     give distributions); (b) the reports must not publish daily USD equity or returns of any book
     (with the units already public, buy_hold_spy's whole-dollar equity gives each close to about
     5 cents; books with known weights give the other assets): keep them in the private store and
     publish only coarse aggregates at a slow cadence (the lead decides which); the same for the
-    crypto books (Kraken's terms forbid redistributing its prices); (c) messages that quote vendor
-    numbers, in `ledger/problems.jsonl` AND in the public Actions log: `data.append` jump (open,
-    previous close), `append_dividends` (amount, previous close), `reconcile` fill price; (d) a
-    rule in DECISIONS: no Alpaca data (private store, ETF hours) ever feeds the RL/ML work
-    (agreement 9(i): no use "to train, fine-tune, evaluate or distill any AI Tool"); (e) read the
-    free plan's Product T&Cs (6(c) is "subject to any restriction in the applicable Product T&Cs
-    or Third-Party Agreements"; 7(b) puts direct-licence checks on us), not read yet.
+    crypto books; (c) messages that quote downloaded numbers, in `ledger/problems.jsonl` AND in the
+    public Actions log: `data.append` jump (open, previous close), `append_dividends` (amount,
+    previous close), `reconcile` fill price; (d) a rule in DECISIONS: no P2 data (private store,
+    ETF hours) ever feeds the RL/ML work (its licence bars training or evaluating any AI tool);
+    (e) read P2's product terms (private registry), not read yet; (f) the licence's deletion duty
+    on termination clashes with "never delete data": owner's call before any termination.
   - DEEPER (private mode): build the store-rebuild correction (refetch, keep lines whose digests
     match); until then a lost store (7 days without a run) stops the record.
 

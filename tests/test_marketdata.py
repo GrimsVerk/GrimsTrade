@@ -21,6 +21,7 @@ CONFIG = {
     "dividends": f"https://{HOST}/distributions?symbol={{symbol}}&start={{start}}&end={{end}}",
     "key_header": "X-Key-Id",
     "secret_header": "X-Secret-Key",
+    "dividends_field": "items",
 }
 
 
@@ -151,7 +152,7 @@ def p2_market(url: str) -> bytes:
     if url.startswith(f"https://{HOST}/distributions"):
         sym = url.split("symbol=")[1].split("&")[0]
         pay = [{"symbol": sym, "rate": 0.25, "ex_date": "2026-10-28"}] if sym == "TLT" else []
-        return json.dumps({"corporate_actions": {"cash": pay}}).encode()
+        return json.dumps({"items": {"cash": pay}}).encode()
     if "home.treasury.gov" in url:
         rows = [f"{d:%m/%d/%Y},3.90,3.95" for d in reversed(days) if d.weekday() < 5]
         return (

@@ -8,7 +8,8 @@ Its endpoints come from the secret `MARKETDATA_API_CONFIG` (`CONFIG`), a JSON ob
 - `daily`, `hourly`, `dividends`: https URL templates on one host, each with `{symbol}`, `{start}`
   and `{end}` (the daily and hourly ones ask for consolidated bars, split-adjusted, not
   dividend-adjusted: the convention the record has used since 2026-11-11);
-- `key_header`, `secret_header`: the request header names the two halves of the key go in.
+- `key_header`, `secret_header`: the request header names the two halves of the key go in;
+- `dividends_field`: the answer's field that holds the distributions.
 Until the key is set every caller keeps its old source. With it, the daily runner takes from
 P2, per ETF: daily bars (`daily_source`), cash distributions per unit on their ex-date
 (`dividends`) and 1-hour bars (`hourly`).
@@ -39,7 +40,7 @@ SECRET = "MARKETDATA_API_KEY"
 CONFIG = "MARKETDATA_API_CONFIG"
 NAME = "p2"  # the source name in data/sources.jsonl and the run's log
 TEMPLATES = ("daily", "hourly", "dividends")
-HEADER_NAMES = ("key_header", "secret_header")
+NAMES = ("key_header", "secret_header", "dividends_field")
 LAG = timedelta(minutes=20)  # the free tier: consolidated data only up to 15 minutes ago
 PAGES = 20  # pages followed per request at most (a page holds up to 10,000 bars)
 
@@ -62,7 +63,7 @@ def endpoints(environ: Mapping[str, str] = os.environ) -> dict[str, str]:
         raise bad
     out = {}
     hosts = set()
-    for name in (*TEMPLATES, *HEADER_NAMES):
+    for name in (*TEMPLATES, *NAMES):
         value = cfg.get(name)
         if not (isinstance(value, str) and value.strip()):
             raise bad
@@ -156,7 +157,7 @@ def dividends(ticker: str, since: date, get: Get, now: datetime | None = None) -
     today = (now or datetime.now(UTC)).date()
     url = _url("dividends", ticker, since.isoformat(), today.isoformat())
     out = []
-    for r in _pages(url, get, "corporate_actions"):
+    for r in _pages(url, get, endpoints()["dividends_field"]):
         if r.get("symbol") != ticker or "ex_date" not in r:
             continue
         rate = float(r.get("rate") or 0)
