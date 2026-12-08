@@ -1824,6 +1824,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     is decided (DECISIONS 2026-12-07); drop it from the owner list when folding #396, and word
     the start as "from its first decision with an active sigma" (SUMMARY now says "first active
     month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
+- DONE money-growth-1 (WIDER, PR #411; `research/money-growth-1.md`): money supply as a gate
+  (owner theme; inputs-map-1 sketch 4; F1 waived by the lead). W106 `money-growth` (US M2 12-month
+  growth minus its previous ten years, as known from the Philadelphia Fed real-time vintages, the
+  Board's H.6 numbers; French Mkt-RF of m+2; predicted b > 0): t +0.08, ranks 10/41 shifted and
+  25/41 IAAFT: FAIL. R106 (JST broad money, 15 countries other than the US, outcome t+2): t -1.09,
+  wrong sign, rank 32/41: clean kill. Real time cannot reach the sketch's 1959-1993 gating years
+  (first usable vintage 1973Q1); those years are shown cells only. No FRED / ALFRED file
+  (fred-exit-1); download 0.72 MB. Card's counting: W106 new, R106 no gate (reviewer options
+  W99's or W51's).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the
+    Philadelphia Fed Real-Time Data Set is an allowed vintage source (its own product under its
+    own terms, "may be used for informational, educational, and research purposes only"; not
+    FRED content); W106 counted new (money growth as a priced liquidity state; distinct from
+    W99's bank-portfolio composition and W51's credit cycles); R106 counts as one gate, as R64
+    and R99. On main after #405 (R99; 137 / 103): 138 mechanisms, 29 tested by a strategy, 105
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 138 = 0.00072
+    (add #410's gate if it merges first).
+  - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
+    noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
 - DONE strike-idleness-1 (WIDER, Lane queue 4, PR #413; `research/strike-idleness-1.md`, card
   `cards/strike-idleness-1.md`): gate **W108 `strike-idleness`** (wide-20 P12). BLS major work
   stoppages, days idle over the past twelve published months against the ten latest published
@@ -1837,9 +1856,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   move to `src/grimstrade/` for SEC EDGAR (insider-tell).
   - Lead's call (Desktop lead 2026-12-07, after review, reversible by the owner): W108 counted
     under W96's mechanism (labour's claim on output as a priced risk), 0 mechanisms, +1 gate. On
-    main after #405 R99 (137 mechanisms, 103 gates; #410, #411, #412 not yet merged): 137
-    mechanisms, 29 tested by a strategy, 104 gates, six kill-only passes (all six killed by their
-    replications), bar 0.10 / 137 = 0.00073.
+    main after #411 (W106, R106; 138 mechanisms, 105 gates; #410, #412 not yet merged): 138
+    mechanisms, 29 tested by a strategy, 106 gates, six kill-only passes (all six killed by their
+    replications), bar 0.10 / 138 = 0.00072.
 
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
