@@ -36,24 +36,24 @@ from snaps import (  # noqa: E402
 TOL = 1e-9
 API = p8path("<P8>/api/latest/{sid}/2026-11-13.json")  # P8 API copies (backfill, 2026-11-13)
 COPIES: list[tuple[str, list[str]]] = [
-    (API, ["DFF", "DGS10", "DGS2", "DGS30", "DGS3MO", "FEDFUNDS", "T10Y2Y", "T10Y3M", "WALCL",
-           "M2SL", "DTWEXBGS", "INDPRO", "CPIAUCSL", "PAYEMS", "DCOILWTICO"]),
+    (API, ["H.15 RIFSPFF_N.D", "H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY02_N.B", "H.15 RIFLGFCY30_N.B", "H.15 RIFLGFCM03_N.B", "H.15 RIFSPFF_N.M", "H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B", "H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B", "H.4.1 RESPPMA_N.WW",
+           "H.6 M2.M", "H.10 JRXWTFB_N.B", "G.17 IP.B50001.S", "BLS CUSR0000SA0", "BLS CES0000000001", "EIA RWTC"]),
     (DATA_LONG3_P8V_PIN + "/{sid}.csv",
-     ["DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30", "DTB3", "GS1", "GS2", "GS5",
-      "GS7", "GS10", "GS20", "GS30", "TB3MS", "DEXJPUS", "DEXUSUK", "DEXSZUS", "DEXCAUS",
-      "DEXUSEU", "DEXUSAL", "DEXUSNZ", "DEXSDUS", "DEXNOUS", "PPIACO", "WPU01", "WPU012",
+     ["H.15 RIFLGFCY01_N.B", "H.15 RIFLGFCY02_N.B", "H.15 RIFLGFCY05_N.B", "H.15 RIFLGFCY07_N.B", "H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY20_N.B", "H.15 RIFLGFCY30_N.B", "H.15 RIFSGFSM03_N.B", "H.15 RIFLGFCY01_N.M", "H.15 RIFLGFCY02_N.M", "H.15 RIFLGFCY05_N.M",
+      "H.15 RIFLGFCY07_N.M", "H.15 RIFLGFCY10_N.M", "H.15 RIFLGFCY20_N.M", "H.15 RIFLGFCY30_N.M", "H.15 RIFSGFSM03_N.M", "H.10 RXI_N.B.JA", "H.10 RXI$US_N.B.UK", "H.10 RXI_N.B.SZ", "H.10 RXI_N.B.CA",
+      "H.10 RXI$US_N.B.EU", "H.10 RXI$US_N.B.AL", "H.10 RXI$US_N.B.NZ", "H.10 RXI_N.B.SD", "H.10 RXI_N.B.NO", "BLS WPU00000000", "WPU01", "WPU012",
       "WPU0121", "WPU013", "WPU0211", "WPU051", "WPU0531", "WPU0561", "WPU10", "WPU101",
-      "WPU102", "WPU1022", "DCOILWTICO"]),
-    (DATA_LONG4_P8V_PIN + "/{sid}.csv", ["CPIAUCNS"]),
+      "WPU102", "WPU1022", "EIA RWTC"]),
+    (DATA_LONG4_P8V_PIN + "/{sid}.csv", ["BLS CUUR0000SA0"]),
     (PARKED_GATES_P8_PIN + "/{sid}.csv",
-     ["BOGZ1FL663067003Q", "BOGZ1LM893064105Q", "DGS10", "CPIUFDSL"]),
+     ["Z.1 FL663067003.Q", "Z.1 LM893064105.Q", "H.15 RIFLGFCY10_N.B", "BLS CUSR0000SAF1"]),
     (p8path("wide-58/<P8>/<P8>-{sid}.csv"), ["PRS85006173"]),
     (p8path("wide-60/<P8>/2026-12-07/{sid}.csv"),
-     ["INVEST", "USGSEC", "LOANS", "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM"]),
-    (p8path("wide-35/<P8>/2026-12-02/{sid}.csv"), ["ICSA", "ICNSA"]),
-    (p8path("wide-59/<P8>/2026-12-07/{sid}.csv"), ["HOUST", "PERMIT"]),
+     ["H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM", "H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM"]),
+    (p8path("wide-35/<P8>/2026-12-02/{sid}.csv"), ["ETA 539 initial claims SA", "ETA 539 initial claims NSA"]),
+    (p8path("wide-59/<P8>/2026-12-07/{sid}.csv"), ["Census NRC starts total SAAR", "Census NRC permits total SAAR"]),
     # the newest vintage column (2025-11-30) of wide-32's last P8 vintage file
-    (p8path("wide-32/<P8V>/2026-12-02/{sid}_2024-12-31_2025-11-30.csv"), ["REVOLSL"]),
+    (p8path("wide-32/<P8V>/2026-12-02/{sid}_2024-12-31_2025-11-30.csv"), ["G.19 DTCTLR.M"]),
 ]  # fmt: skip
 
 

@@ -4,7 +4,7 @@ research/cards/wide-59.md).
 Both: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing); controls
 c12, c1, rv; NW 2; predicted b < 0.
 
-W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (P8 annual DHSGRC1A027NBEA / PCECA), Y(m) the
+W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (P8 annual BEA DHSGRC annual / BEA DPCERC annual), Y(m) the
 largest year Y with June of Y+1 <= m. Rows 1947-01 .. 2025-08.
 
 W98: in the Philadelphia Fed real-time vintage labelled m+1, L = the last observed month (<= m,
@@ -192,7 +192,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     def p8(sid: str) -> dict[date, float]:
-        # p8-resource-1: HOUST, PERMIT from Census; the BEA series still read the P8 copy
+        # p8-resource-1: Census NRC starts total SAAR, Census NRC permits total SAAR from Census; the BEA series still read the P8 copy
         return parse_p8_csv(p8sub.read_copy(root, f"{P8}/{sid}.csv"))
 
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -201,8 +201,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
 
     # ---- W97
-    hous, hutl, pce = annual(p8("DHSGRC1A027NBEA")), annual(p8("DHUTRC1A027NBEA")), annual(
-        p8("PCECA"))  # fmt: skip
+    hous, hutl, pce = annual(p8("BEA DHSGRC annual")), annual(p8("BEA DHUTRC annual")), annual(
+        p8("BEA DPCERC annual"))  # fmt: skip
     share = {y: hous[y] / pce[y] for y in hous if y in pce}
     share_hu = {y: hutl[y] / pce[y] for y in hutl if y in pce}
     d97 = shelter_dose(share)
@@ -247,7 +247,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c97.append(f"2. detrended (minus the previous ten years): "
                f"{cell(g97, dose=shelter_dose(share, detrend=10))}")  # fmt: skip
     c97.append(f"3. no controls: {cell(g97, spec=replace(spec97, ctrl=()))}")
-    hq, pq = p8("DHUTRC1Q027SBEA"), p8("PCEC")
+    hq, pq = p8("BEA DHUTRC quarterly"), p8("BEA DPCERC quarterly")
     qshare = {d: hq[d] / pq[d] for d in hq if d in pq and mi(d.year, d.month) + 2 <= LAST_DOSE}
     c97.append(f"4. quarterly housing-and-utilities share (1959 on): "
                f"{cell(g97, dose=quarterly_dose(qshare))}")  # fmt: skip
@@ -268,9 +268,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     c98.append(
         f"1. horizon 12 months, NW 12: {cell(g98, build(mkt, daily, spec12b), spec=spec12b)}"
     )
-    houst, permit = monthly(p8("HOUST")), monthly(p8("PERMIT"))
-    c98.append(f"2. today's P8 HOUST: {cell(g98, dose=today_gap(houst))}")
-    c98.append(f"3. today's P8 PERMIT: {cell(g98, dose=today_gap(permit))}")
+    houst, permit = monthly(p8("Census NRC starts total SAAR")), monthly(p8("Census NRC permits total SAAR"))
+    c98.append(f"2. today's P8 Census NRC starts total SAAR: {cell(g98, dose=today_gap(houst))}")
+    c98.append(f"3. today's P8 Census NRC permits total SAAR: {cell(g98, dose=today_gap(permit))}")
     c98.append(f"4. no controls: {cell(g98, spec=replace(spec98, ctrl=()))}")
     c98.append(
         f"5. rows 1981-08 .. 2003-07: {cell(g98, keep(rows98, 0, mi(2003, 7)))}; rows 2003-08 .. "
@@ -283,7 +283,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c98.append(f"7. as-known 12-month change: {cell(g98, dose=asknown(vint, change=True))}")
     spec_l = replace(spec98, first=ROWS98_LONG[0], last=ROWS98_LONG[1])
     c98.append(
-        f"8. today's HOUST, rows 1977-10 .. 2025-08: "
+        f"8. today's Census NRC starts total SAAR, rows 1977-10 .. 2025-08: "
         f"{cell(g98, build(mkt, daily, spec_l), dose=today_gap(houst), spec=spec_l)}"
     )
 

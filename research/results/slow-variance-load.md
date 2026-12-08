@@ -3,9 +3,9 @@
 Card: `research/cards/wide-51.md`. Code: `research/lib/wide51.py`. One real run. Inputs:
 desktop cache (P8 vintages cached 2026-11-12, French factors cached 2026-11-12).
 
-- INDPRO vintages from 1927-01-26; first-vintage months 0; lag counts {0: 1175, 1: 10}
+- G.17 IP.B50001.S vintages from 1927-01-26; first-vintage months 0; lag counts {0: 1175, 1: 10}
 - corr(G, rv12) on gate rows -0.202
-- smoothing screen (INDPRO latest vintage 1919-2025, log changes): n 1281, acf1 +0.49, acf2 +0.19, VR(6) 2.14, zero share 0.02, class smoothed (1c 3a)
+- smoothing screen (G.17 IP.B50001.S latest vintage 1919-2025, log changes): n 1281, acf1 +0.49, acf2 +0.19, VR(6) 2.14, zero share 0.02, class smoothed (1c 3a)
 - dose 1927-01 .. 2025-09: 1185 months, contiguous True; SD 9.917; on gate rows mean +2.547, SD 7.349
 - lag-1 acf 0.953; |end - start| / SD 0.09; surrogate family phase; gating True
 - gate rows 1020 (1940-07 .. 2025-06); all 40 shifts defined True

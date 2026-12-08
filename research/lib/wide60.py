@@ -5,7 +5,7 @@ Both: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timi
 c12, c1, rv; NW 2; D(m) = ln x(m) minus the mean of ln x over m-120 .. m-1 (H.8, all commercial
 banks, P8 today's series).
 
-W99: x = USGSEC / (INVEST + LOANS); predicted b > 0; rows 1965-08 .. 2025-08.
+W99: x = H.8 B1003NCBAM / (H.8 B1002NCBAM + H.8 B1020NCBAM); predicted b > 0; rows 1965-08 .. 2025-08.
 W100: x = (LTD + BOR) / (DEP + BOR); predicted b < 0; rows 1991-08 .. 2025-08.
 
     DRY=1 uv run python -I research/lib/wide60.py   # dose heads, rho_k, regime lines, screens
@@ -65,7 +65,7 @@ Combine = Callable[[Mapping[str, float]], float | None]
 def safe_share(v: Mapping[str, float]) -> float | None:
     """W99: Treasury and agency securities over bank credit."""
     try:
-        return v["USGSEC"] / (v["INVEST"] + v["LOANS"])
+        return v["H.8 B1003NCBAM"] / (v["H.8 B1002NCBAM"] + v["H.8 B1020NCBAM"])
     except (KeyError, ZeroDivisionError):
         return None
 
@@ -73,7 +73,7 @@ def safe_share(v: Mapping[str, float]) -> float | None:
 def all_sec_share(v: Mapping[str, float]) -> float | None:
     """W99 cell 3: all securities over bank credit."""
     try:
-        return v["INVEST"] / (v["INVEST"] + v["LOANS"])
+        return v["H.8 B1002NCBAM"] / (v["H.8 B1002NCBAM"] + v["H.8 B1020NCBAM"])
     except (KeyError, ZeroDivisionError):
         return None
 
@@ -81,8 +81,8 @@ def all_sec_share(v: Mapping[str, float]) -> float | None:
 def noncore_share(v: Mapping[str, float]) -> float | None:
     """W100: (large time deposits + borrowings) / (deposits + borrowings)."""
     try:
-        bor = v["H8B3094NCBAM"] * BOR_UNIT
-        return (v["LTDACBM027SBOG"] + bor) / (v["DPSACBM027SBOG"] + bor)
+        bor = v["H.8 B3094NCBAM"] * BOR_UNIT
+        return (v["H.8 B1072NCBAM"] + bor) / (v["H.8 B1058NCBAM"] + bor)
     except (KeyError, ZeroDivisionError):
         return None
 
@@ -90,7 +90,7 @@ def noncore_share(v: Mapping[str, float]) -> float | None:
 def ltd_share(v: Mapping[str, float]) -> float | None:
     """W100 cell 3: large time deposits over deposits."""
     try:
-        return v["LTDACBM027SBOG"] / v["DPSACBM027SBOG"]
+        return v["H.8 B1072NCBAM"] / v["H.8 B1058NCBAM"]
     except (KeyError, ZeroDivisionError):
         return None
 
@@ -201,8 +201,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     with zipfile.ZipFile(root / DAILY) as z:
         daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
 
-    safe_ids, nc_ids = ("INVEST", "USGSEC", "LOANS"), ("LTDACBM027SBOG", "DPSACBM027SBOG",
-                                                       "H8B3094NCBAM")  # fmt: skip
+    safe_ids, nc_ids = ("H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM"), ("H.8 B1072NCBAM", "H.8 B1058NCBAM",
+                                                       "H.8 B3094NCBAM")  # fmt: skip
     p99 = {s: p8(s) for s in safe_ids}
     p100 = {s: p8(s) for s in nc_ids}
     x99, x100 = combine(p99, safe_share), combine(p100, noncore_share)
@@ -226,7 +226,7 @@ def main() -> None:  # pragma: no cover - needs the cache
                 f"{m_label(max(ak))} ({len(ak)}); corr with today's dose {c:+.3f} on {n} shared "
                 f"months")  # fmt: skip
 
-    vlab = sorted(vint["INVEST"])
+    vlab = sorted(vint["H.8 B1002NCBAM"])
     head99 = [
         f"P8 H.8 x months {m_label(min(x99))} .. {m_label(max(x99))} ({len(x99)}); P8 vintage "
         f"vintages {m_label(vlab[0])} .. {m_label(vlab[-1])} ({len(vlab)}); French Mkt-RF to "

@@ -82,7 +82,7 @@ def test_fall_is_min_of_return_and_zero() -> None:
 
 def test_month_end_values_take_the_last_day_with_a_value() -> None:
     ev = _ev()
-    text = "observation_date,DGS10\n2025-01-30,4.0\n2025-01-31,.\n2025-02-03,4.5\n2025-11-03,9\n"
+    text = "observation_date,H.15 RIFLGFCY10_N.B\n2025-01-30,4.0\n2025-01-31,.\n2025-02-03,4.5\n2025-11-03,9\n"
     daily = ev.parse_p8_daily(text, date(2025, 10, 31))
     assert date(2025, 11, 3) not in daily and date(2025, 1, 31) not in daily
     m = ev.month_end_values(daily)

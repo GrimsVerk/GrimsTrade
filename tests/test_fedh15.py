@@ -64,9 +64,9 @@ def test_load_keys_by_p8_id_and_dates_months_like_p8(tmp_path: Path) -> None:
     folder = tmp_path / fedh15.DIR / "2026-12-08"
     folder.mkdir(parents=True)
     (folder / fedh15.NAME).write_bytes(BODY)
-    got = fedh15.load(tmp_path, "2026-12-08", ["DGS10", "GS10"])
-    assert got["DGS10"] == {date(2025, 1, 2): 4.57}
-    assert got["GS10"] == {date(2024, 12, 1): 4.39, date(2025, 1, 1): 4.63}
+    got = fedh15.load(tmp_path, "2026-12-08", ["H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY10_N.M"])
+    assert got["H.15 RIFLGFCY10_N.B"] == {date(2025, 1, 2): 4.57}
+    assert got["H.15 RIFLGFCY10_N.M"] == {date(2024, 12, 1): 4.39, date(2025, 1, 1): 4.63}
 
 
 def test_every_mapped_name_has_a_known_frequency() -> None:

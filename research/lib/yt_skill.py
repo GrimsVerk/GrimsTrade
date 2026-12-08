@@ -94,8 +94,8 @@ def _macro_steps() -> dict[str, macro.Step]:
 
     return {
         "sentiment_pct": macro.vintage_feature(macro.vintage_records(CONSUMER_SENTIMENT), pct),
-        "wti_chg182": macro.market_feature(macro.market_records("DCOILWTICO"), chg(182, True)),
-        "dgs10_chg91": macro.market_feature(macro.market_records("DGS10"), chg(91, False)),
+        "wti_chg182": macro.market_feature(macro.market_records("EIA RWTC"), chg(182, True)),
+        "dgs10_chg91": macro.market_feature(macro.market_records("H.15 RIFLGFCY10_N.B"), chg(91, False)),
         "fng": yt.fng_step(),
     }
 

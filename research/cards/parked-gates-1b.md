@@ -12,14 +12,14 @@ Seen before this card: W32's gate and shown cells (all 2002-2025), W33's result.
 
 ## R32: drought and the 10-year yield, 1962-2002
 
-**Data (keyless, P8 graph CSV, one snapshot each into `parked-gates-1/<P8>/`).** `DGS10`
-(10-year Treasury constant-maturity yield, daily from 1962-01-02, percent) and `CPIUFDSL` (CPI
+**Data (keyless, P8 graph CSV, one snapshot each into `parked-gates-1/<P8>/`).** `H.15 RIFLGFCY10_N.B`
+(10-year Treasury constant-maturity yield, daily from 1962-01-02, percent) and `BLS CUSR0000SAF1` (CPI
 food, seasonally adjusted, monthly from 1947; mechanism cell only). Same PDSI file as W32.
 
 **Dose.** D(m) = -PDSI(m), as W32.
 
-**Outcome.** y(m) = DGS10 on the last day with a value on or before the last day of m+4, minus
-DGS10 on the last day with a value on or before the last day of m+1 (percentage points; both
+**Outcome.** y(m) = H.15 RIFLGFCY10_N.B on the last day with a value on or before the last day of m+4, minus
+H.15 RIFLGFCY10_N.B on the last day with a value on or before the last day of m+1 (percentage points; both
 days inside their months, else the row is dropped). Same timing as W32 (PDSI month m is posted
 in the first ten days of m+1; the yield at the end of m+1 is after that).
 

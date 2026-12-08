@@ -137,7 +137,7 @@ class Betas:
 def build() -> tuple[list[date], dict[str, np.ndarray]]:
     etfs = {s: Etf(s) for s in SYMS}
     betas = Betas(etfs)
-    bill, two, ten = lagged("DGS3MO"), lagged("DGS2"), lagged("DGS10")
+    bill, two, ten = lagged("H.15 RIFLGFCM03_N.B"), lagged("H.15 RIFLGFCY02_N.B"), lagged("H.15 RIFLGFCY10_N.B")
     cls_of = {s: c for c, m in CLASSES.items() for s in m}
     weeks = fridays()
     shape = (len(weeks), len(SYMS))

@@ -8,7 +8,7 @@ try: no strategy is chosen, the gym is not used. Inputs from the data cache (`ca
 research/macro.local.json), read as data only:
 
 - US stocks: Fama-French market return (Mkt-RF + RF) and the 1-month T-bill (RF), monthly.
-- 10-year Treasury: P8 DGS10 (daily, from 1962), month-end yield; the month's return of a
+- 10-year Treasury: P8 H.15 RIFLGFCY10_N.B (daily, from 1962), month-end yield; the month's return of a
   10-year par bond bought at last month's yield (coupon carry plus the price change).
 - Gold: datahub monthly gold price (a monthly average, no yield), from 1833.
 - S&P GSCI: Yahoo `^SPGSCI` monthly closes (from 1985), fetched keyless into the cache.
@@ -55,7 +55,7 @@ def french() -> tuple[dict[Month, float], dict[Month, float]]:
 def dgs10() -> dict[Month, float]:
     """Month-end 10-year yield (fraction). From the Board's H.15 since p8-resource-1, cut at the
     last day of the P8 copy it replaced (equal on every day, research/p8-resource-1.md)."""
-    obs = p8sub.series("DGS10", p8sub.COPY_LAST["p8-api"]["DGS10"], ROOT)
+    obs = p8sub.series("H.15 RIFLGFCY10_N.B", p8sub.COPY_LAST["p8-api"]["H.15 RIFLGFCY10_N.B"], ROOT)
     out: dict[Month, float] = {}
     for d, v in obs:
         out[(d.year, d.month)] = v / 100  # last one in the month wins
@@ -171,7 +171,7 @@ def main() -> None:
         "",
         'Card: `combo-2.md`, step 2, "1970s-style co-falls". Not a test and not a try: monthly '
         "data, no gym, no costs. Gate at month end: US stocks' (Fama-French market) and a "
-        "10-year Treasury's (from P8 DGS10, par bond) 12-month total returns both <= 0; "
+        "10-year Treasury's (from P8 H.15 RIFLGFCY10_N.B, par bond) 12-month total returns both <= 0; "
         "returns of the next month, % a year (mean monthly x 12). Gold: monthly average price, "
         "no yield. GSCI: Yahoo `^SPGSCI` (from 1985), a price index; the trend-gated column adds "
         "the T-bill to it as the collateral a futures fund earns (DBC's construction), and holds "

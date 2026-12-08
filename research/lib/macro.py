@@ -3,14 +3,14 @@
 The rule (research/protocol.md, "Macro tests"): a number may be used at the decision on day `d`
 only if it was public before `d`, that is, from the day after it became public.
 
-- Revised series (P8 vintages: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL): a record
+- Revised series (P8 vintages: BLS CES0000000001, H.6 M2.M, BLS CUSR0000SA0, BLS LNS14000000, G.17 IP.B50001.S, H.4.1 RESPPMA_N.WW): a record
   became public on its `realtime_start`. The feature on day `d` is computed from the vintage that
   was current on `d - 1`: for each observation, the record with `realtime_start <= d - 1 <=
   realtime_end`. Today's revised numbers are never used.
-- Before a series' first P8 vintage (WALCL: 2011-07-07) there is no record of what was
+- Before a series' first P8 vintage (H.4.1 RESPPMA_N.WW: 2011-07-07) there is no record of what was
   known. Those observations take their value from the first vintage and count as public
   `FIRST_VINTAGE_LAG` days after the observation date (later than the real release).
-- Market series that are not revised (DFF, DGS10, T10Y2Y, lower-grade corporate minus ten-year
+- Market series that are not revised (H.15 RIFSPFF_N.D, H.15 RIFLGFCY10_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, lower-grade corporate minus ten-year
 Treasury spread (P16 a, P8 copy), ...): the observation for day
   `x` counts as public on `x`, so it is used from `x + 1` (the brief's rule; P8 posts daily
   rates the next business day, and fills come at the next open after that).
@@ -43,11 +43,11 @@ CONFIG = RESEARCH / "macro.local.json"
 FAR = date(9999, 12, 31)
 DAY = timedelta(days=1)
 
-VINTAGED = ("PAYEMS", "M2SL", "CPIAUCSL", "UNRATE", "INDPRO", "WALCL")
+VINTAGED = ("BLS CES0000000001", "H.6 M2.M", "BLS CUSR0000SA0", "BLS LNS14000000", "G.17 IP.B50001.S", "H.4.1 RESPPMA_N.WW")
 # Days after the observation date at which an observation older than the first vintage counts
-# as public. Monthly series are dated the 1st of the month and come out mid-next-month; WALCL
+# as public. Monthly series are dated the 1st of the month and come out mid-next-month; H.4.1 RESPPMA_N.WW
 # (Wednesday) comes out the next day. Both lags are longer than the real ones.
-FIRST_VINTAGE_LAG = {"WALCL": 7}
+FIRST_VINTAGE_LAG = {"H.4.1 RESPPMA_N.WW": 7}
 MONTHLY_LAG = 45
 
 # Bitcoin halvings (block heights 210,000 / 420,000 / 630,000 / 840,000). The schedule is fixed
@@ -107,7 +107,7 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
     """An unrevised daily series: the value for day x is public on x (used from x + 1).
     The public-domain series in `p8sub.COPY_LAST["p8-api"]` (H.15 rates and spreads, H.10,
     H.4.1, EIA oil) come from their publishers since p8-resource-1, cut at the old P8 copy's
-    last day (equal on every day except P8's own spreads: T10Y2Y on 3 of 12,609 days, T10Y3M on
+    last day (equal on every day except P8's own spreads: H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B on 3 of 12,609 days, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B on
     2 of 11,218; research/p8-resource-1.md). Third-party series held as P8 copies (two corporate
     spreads, P16 a and b; the implied-volatility index, P10 a) still read the retired copy (kept,
     not used for new work); `series` may be their public label ('... (P10 a, P8 copy)')."""
@@ -203,7 +203,7 @@ def yoy(snap: dict[date, float], obs: list[date]) -> float:
 
 
 def yoy_weekly(snap: dict[date, float], obs: list[date]) -> float:
-    """Growth over 52 weeks of a weekly series (WALCL), percent."""
+    """Growth over 52 weeks of a weekly series (H.4.1 RESPPMA_N.WW), percent."""
     last = obs[-1]
     i = bisect.bisect_right(obs, last - timedelta(days=364)) - 1
     if i < 0 or (last - obs[i]).days > 371:
@@ -266,28 +266,28 @@ class Features:
     """All macro features, loaded once. Attributes are `Step`s indexed by decision day."""
 
     def __init__(self) -> None:
-        dff = market_records("DFF")
+        dff = market_records("H.15 RIFSPFF_N.D")
         self.dff30 = market_feature(dff, rolling_mean(30))  # fed funds, 30-day mean, percent
         self.dff_chg182 = lagged_change(self.dff30, 182)
-        cpi = vintage_records("CPIAUCSL")
+        cpi = vintage_records("BLS CUSR0000SA0")
         self.cpi_yoy = vintage_feature(cpi, yoy)
         self.real_ff = combine(self.dff30, self.cpi_yoy, lambda a, b: a - b)
         self.real_ff_chg365 = lagged_change(self.real_ff, 365)
-        self.curve = market_feature(market_records("T10Y2Y"), last_value)
+        self.curve = market_feature(market_records("H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B"), last_value)
         self.curve_min365 = window_min(self.curve, 365)
         self.baa20 = market_feature(
             market_records("lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)"),
             rolling_mean(20),
         )
         self.baa_rise = combine(self.baa20, window_min(self.baa20, 365), lambda a, b: a - b)
-        self.m2_yoy = vintage_feature(vintage_records("M2SL"), yoy)
+        self.m2_yoy = vintage_feature(vintage_records("H.6 M2.M"), yoy)
         self.real_m2 = combine(self.m2_yoy, self.cpi_yoy, lambda a, b: a - b)
-        self.walcl_yoy = vintage_feature(vintage_records("WALCL"), yoy_weekly)
+        self.walcl_yoy = vintage_feature(vintage_records("H.4.1 RESPPMA_N.WW"), yoy_weekly)
         # inputs listed for the RL agent (scored, not traded)
-        self.unrate_rise = vintage_feature(vintage_records("UNRATE"), change_3m)
-        self.indpro_yoy = vintage_feature(vintage_records("INDPRO"), yoy)
-        self.payems_yoy = vintage_feature(vintage_records("PAYEMS"), yoy)
-        self.dgs10 = market_feature(market_records("DGS10"), last_value)
+        self.unrate_rise = vintage_feature(vintage_records("BLS LNS14000000"), change_3m)
+        self.indpro_yoy = vintage_feature(vintage_records("G.17 IP.B50001.S"), yoy)
+        self.payems_yoy = vintage_feature(vintage_records("BLS CES0000000001"), yoy)
+        self.dgs10 = market_feature(market_records("H.15 RIFLGFCY10_N.B"), last_value)
         self.iv = market_feature(
             market_records("US equity implied-volatility index (P10 a, P8 copy)"), last_value
         )

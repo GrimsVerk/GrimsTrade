@@ -48,7 +48,7 @@ OUT = RESEARCH / "results" / "pooled-2.md"
 OUT_PLUMB = RESEARCH / "results" / "pooled-2-plumbing.md"
 JUDGED = ("USB3", "GOV9", "FX9")
 GROUPS = (*JUDGED, "COM8")
-US_BONDS = {"UST2": ("DGS2", 2.0), "UST10": ("DGS10", 10.0), "UST30": ("DGS30", 30.0)}
+US_BONDS = {"UST2": ("H.15 RIFLGFCY02_N.B", 2.0), "UST10": ("H.15 RIFLGFCY10_N.B", 10.0), "UST30": ("H.15 RIFLGFCY30_N.B", 30.0)}
 FX_DAILY = ["JPY", "GBP", "CHF", "CAD", "AUD", "NZD", "SEK", "NOK"]
 GOV = ["JP", "GB", "CH", "CA", "DE", "AU", "NZ", "SE", "NO"]
 PPI = [
@@ -100,7 +100,7 @@ def _ord(ds: list[date]) -> np.ndarray:
 def load_bonds() -> list[Spec]:
     import long_x_build as lb
 
-    bill = lb.p8v("DTB3")
+    bill = lb.p8v("H.15 RIFSGFSM03_N.B")
     bd = _ord([d for d, _ in bill])
     bv = np.array([v for _, v in bill])
     out = []

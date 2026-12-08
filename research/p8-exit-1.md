@@ -59,26 +59,26 @@ P8's series notes; "third party" = a non-US-government owner whose own terms app
 
 | Cache folder | Series (count) | Original publisher | Status of the data at its publisher | Read by (records; gates) |
 |---|---|---|---|---|
-| `<P8>/api/latest`, `<P8>/api/vintages` | DFF, FEDFUNDS, DGS3MO, DGS2, DGS10, DGS30, T10Y2Y, T10Y3M (H.15; the spreads computed by P8), WALCL (H.4.1), M2SL (H.6), DTWEXBGS (H.10), INDPRO (G.17), RRPONTSYD (NY Fed), CPIAUCSL, PAYEMS, UNRATE (BLS), DCOILWTICO (EIA); **lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy) (publisher E), US equity implied-volatility index (P10 a, P8 copy) (publisher F), US consumer sentiment survey index (P18, P8 copy) (publisher G)**; 7 vintage sets (21 series) | Fed Board, NY Fed, BLS, EIA; third party in bold | public domain except the bold ones | `macro.py` (macro-1, info-1, rl-1, wide-27, wide-55 and others), `invest1` (ecy-parts-1, invest-rescore-1), `combo2_longrun` (combo-2), `wide53` (R87, not run: W87 failed) |
-| `data-long-3/<P8V>/2025-11-10` | DGS1-DGS30, DTB3, GS1-GS30, TB3MS (H.15); DEX*, EXGEUS (H.10); WPU*, PPIACO (BLS); DCOILWTICO, WTISPLC; **INTDSR*, INTGST* (publisher B); IR3TIB01*, IRLTLT01*, IRSTCI01* (publisher A); PCOPPUSDM and other commodity prices (publisher B)** (91 files) | Fed Board, BLS, EIA; publisher B and publisher A | mixed | `long_x`/`long_x_build` and everything built on them: data-long-3 panels, `pooled2` (pooled-2 asset panel and the rule tests on it), `xs_century_run`, ts-carry family (W76, W78, W79, R76), `assetledger1`, `smoothscreen1_run`, `ticktier1`, `acfrule1`, `dfagrid1`, JST and panel lanes through `long_macro_build` |
-| `data-long-4/<P8V>/2025-11-10` | CPIAUCNS (BLS); **xxxCPIALLMINMEI (publisher A CPI), SPASTT01* (publisher A share prices)** (22) | BLS; publisher A | mixed | `long_macro_build`: infl-memory-xc-1 (W63), JST gates (W38, W39), wide-36..wide-43 (W62, W64, W65, W68, W69, W71), panel lanes |
+| `<P8>/api/latest`, `<P8>/api/vintages` | H.15 RIFSPFF_N.D, H.15 RIFSPFF_N.M, H.15 RIFLGFCM03_N.B, H.15 RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B, H.15 RIFLGFCY30_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B (H.15; the spreads computed by P8), H.4.1 RESPPMA_N.WW (H.4.1), H.6 M2.M (H.6), H.10 JRXWTFB_N.B (H.10), G.17 IP.B50001.S (G.17), NY Fed overnight reverse repo total (P8 copy) (NY Fed), BLS CUSR0000SA0, BLS CES0000000001, BLS LNS14000000 (BLS), EIA RWTC (EIA); **lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy) (publisher E), US equity implied-volatility index (P10 a, P8 copy) (publisher F), US consumer sentiment survey index (P18, P8 copy) (publisher G)**; 7 vintage sets (21 series) | Fed Board, NY Fed, BLS, EIA; third party in bold | public domain except the bold ones | `macro.py` (macro-1, info-1, rl-1, wide-27, wide-55 and others), `invest1` (ecy-parts-1, invest-rescore-1), `combo2_longrun` (combo-2), `wide53` (R87, not run: W87 failed) |
+| `data-long-3/<P8V>/2025-11-10` | H.15 RIFLGFCY01_N.B-H.15 RIFLGFCY30_N.B, H.15 RIFSGFSM03_N.B, H.15 RIFLGFCY01_N.M-H.15 RIFLGFCY30_N.M, H.15 RIFSGFSM03_N.M (H.15); DEX*, G.5 monthly German mark rate (P8 copy) (H.10); WPU*, BLS WPU00000000 (BLS); EIA RWTC, spliced monthly WTI spot price (P8 copy); **INTDSR*, INTGST* (publisher B); IR3TIB01*, IRLTLT01*, IRSTCI01* (publisher A); PCOPPUSDM and other commodity prices (publisher B)** (91 files) | Fed Board, BLS, EIA; publisher B and publisher A | mixed | `long_x`/`long_x_build` and everything built on them: data-long-3 panels, `pooled2` (pooled-2 asset panel and the rule tests on it), `xs_century_run`, ts-carry family (W76, W78, W79, R76), `assetledger1`, `smoothscreen1_run`, `ticktier1`, `acfrule1`, `dfagrid1`, JST and panel lanes through `long_macro_build` |
+| `data-long-4/<P8V>/2025-11-10` | BLS CUUR0000SA0 (BLS); **xxxCPIALLMINMEI (publisher A CPI), SPASTT01* (publisher A share prices)** (22) | BLS; publisher A | mixed | `long_macro_build`: infl-memory-xc-1 (W63), JST gates (W38, W39), wide-36..wide-43 (W62, W64, W65, W68, W69, W71), panel lanes |
 | `hh-credit-1/<P8V>`, `hh-credit-1/<P8>` | **Q..HAM770A, BIS household credit to GDP** (22 x vintages) | BIS | third party | hh-credit-1 (W53, kill-only pass killed by R53), jst-credit-smooth-1, irish-dose-1, gate-null-5, panel lanes (panel-episodes-1, panel-lomo-2, ...) |
 | `corp-credit-1/<P8V>`, `corp-credit-1/<P8>` | **Q..NAM770A, BIS corporate credit to GDP** | BIS | third party | corp-credit-1 (W54, R54), w54-lomo-1, panel lanes, gate-null-5 |
 | `house-price-1/<P8V>`, `house-price-1/<P8>` | **Q..R628BIS, BIS real house prices** | BIS | third party | house-price-1 (W55), house-value-1 (W56), panel-episodes-1, panel-lomo-2 |
 | `irish-dose-1/2026-12-02` | **CPMNACNSAB1GQIE (Eurostat, Irish GDP)** | Eurostat | third party | irish-dose-1 (no gate) |
 | `patent-gate-1/<P8>` | **utility patent grants (P14, P8 copy) (publisher C)** (21) | publisher C | third party | patent-gate-1 (W50) |
-| `parked-gates-1/<P8>` | BOGZ1FL663067003Q, BOGZ1LM893064105Q (Z.1); DGS10 (H.15); CPIUFDSL (BLS) | Fed Board, BLS | public domain | parked-gates-1: W33 (Z.1), R32 (DGS10, CPIUFDSL; W32 itself reads NOAA); gate-null-2 and gate-null-6 re-scores |
+| `parked-gates-1/<P8>` | Z.1 FL663067003.Q, Z.1 LM893064105.Q (Z.1); H.15 RIFLGFCY10_N.B (H.15); BLS CUSR0000SAF1 (BLS) | Fed Board, BLS | public domain | parked-gates-1: W33 (Z.1), R32 (H.15 RIFLGFCY10_N.B, BLS CUSR0000SAF1; W32 itself reads NOAA); gate-null-2 and gate-null-6 re-scores |
 | `r99-1/<P8>` | **INTGSTCAM193N (publisher B, Canada bill rate)**: the one data file, fetched 2026-12-07/08, after the owner's 2026-12-07 rule; IR3TTS01CAM156N and TBSMCAN are two saved P8 HTML pages, no data | publisher B | third party | r99-1 (`r99.py`; R99 failed, and its verdict holds without the bill: t +0.29) |
 | `wide-22/2026-11-25/<P8>` | **US electricity output index (P15 n, P8 copy), US electricity output index, later segment (P15 o, P8 copy) (publisher D)** | publisher D | third party (free at its publisher's site) | wide-22: R36 (W36 kill-only pass killed by R36) |
-| `wide-31/<P8>` | INVCMRMTSPL (BEA) | BEA | public domain | wide-31 (W48) |
-| `wide-32/<P8V>`, `wide-32/<P8>-ca` | REVOLSL vintages (G.19); **BPBLTT01..Q188S (publisher A current account)** | Fed Board; publisher A | mixed | wide-32 (W51), shift-wave-1/3/4, wide-49, wide-50, gate-null-6 |
-| `wide-35/<P8>` | ICSA, ICNSA (Labor Department) | DOL | public domain | wide-35 (W61) |
+| `wide-31/<P8>` | BEA real manufacturing and trade inventories (P8 copy) (BEA) | BEA | public domain | wide-31 (W48) |
+| `wide-32/<P8V>`, `wide-32/<P8>-ca` | G.19 DTCTLR.M vintages (G.19); **BPBLTT01..Q188S (publisher A current account)** | Fed Board; publisher A | mixed | wide-32 (W51), shift-wave-1/3/4, wide-49, wide-50, gate-null-6 |
+| `wide-35/<P8>` | ETA 539 initial claims SA, ETA 539 initial claims NSA (Labor Department) | DOL | public domain | wide-35 (W61) |
 | `wide-45/<P8V>`, `<P8>-latest`, `<P8>-lrun` | **LRHUTTTT*, LMUNRRTT*, LRUNTTTT* (publisher A unemployment)** (275 files) | publisher A | third party | wide-45 (W73, kill-only pass killed by R73), common-dose-size-1, dk-bspec-1, w73-power-1 |
-| `wide-58/<P8>` | A576RC1, PCE (BEA), PRS85006173 (BLS) | BEA, BLS | public domain | wide-58 (W95, W96) |
-| `wide-59/<P8>` | DHSGRC1A027NBEA, DHUTRC1A027NBEA, DHUTRC1Q027SBEA, PCEC, PCECA (BEA), HOUST, PERMIT (Census) | BEA, Census | public domain | wide-59 (W97, W98) |
-| `wide-60/<P8>`, `wide-60/<P8V>` | INVEST, USGSEC, LOANS, LTDACBM027SBOG, DPSACBM027SBOG, H8B3094NCBAM (H.8) + vintages | Fed Board | public domain | wide-60 (W99, an unreplicated kill-only pass; W100) |
-| `wide-61/<P8>` | GDP, GDPC1, PNFI, PNFIC1, A782RC1Q027SBEA, K1GTOTL1ES000, K1NTOTL1ES000 (BEA) | BEA | public domain | wide-61 (W101, W102) |
-| not in the shared cache (lane-local) | INDPRO + vintages, REVOLSL vintages (wide-49); CUMFNS, TCU (wide-50) | Fed Board (G.17, G.19) | public domain | wide-49 (W80), wide-50 (W81) |
+| `wide-58/<P8>` | BEA A576RC, BEA DPCERC monthly (BEA), PRS85006173 (BLS) | BEA, BLS | public domain | wide-58 (W95, W96) |
+| `wide-59/<P8>` | BEA DHSGRC annual, BEA DHUTRC annual, BEA DHUTRC quarterly, BEA DPCERC quarterly, BEA DPCERC annual (BEA), Census NRC starts total SAAR, Census NRC permits total SAAR (Census) | BEA, Census | public domain | wide-59 (W97, W98) |
+| `wide-60/<P8>`, `wide-60/<P8V>` | H.8 B1002NCBAM, H.8 B1003NCBAM, H.8 B1020NCBAM, H.8 B1072NCBAM, H.8 B1058NCBAM, H.8 B3094NCBAM (H.8) + vintages | Fed Board | public domain | wide-60 (W99, an unreplicated kill-only pass; W100) |
+| `wide-61/<P8>` | BEA A191RC quarterly, BEA A191RX quarterly, BEA A008RC quarterly, BEA A008RX quarterly, BEA A782RC quarterly, BEA government net capital stock annual, BEA private nonresidential net capital stock annual (BEA) | BEA | public domain | wide-61 (W101, W102) |
+| not in the shared cache (lane-local) | G.17 IP.B50001.S + vintages, G.19 DTCTLR.M vintages (wide-49); G.17 CAPUTL.B00004.S, G.17 CAPUTL.B50001.S (wide-50) | Fed Board (G.17, G.19) | public domain | wide-49 (W80), wide-50 (W81) |
 | saved pages, robots files | P8 HTML pages and robots.txt copies in 9 folders | - | - | none (scouting) |
 
 Allowed under the terms? **No row is**: every one is P8 Content held in a cache (p). The
@@ -101,7 +101,7 @@ H.15 values that are public domain at the Board).
   stubbed to fail the test); other hosts pass; the set of code files that name a P8 host is
   frozen (a new one fails the test), and each of them that fetches carries the guard.
 - `research/lib/fedh15.py` (tested in `tests/test_fedh15.py`): H.15 from the Board's own release
-  zip, keyed by the old P8 ids (`DGS10` -> `RIFLGFCY10_N.B`, `DFF` -> `RIFSPFF_N.D`, `GS10` ->
+  zip, keyed by the old P8 ids (`H.15 RIFLGFCY10_N.B` -> `RIFLGFCY10_N.B`, `H.15 RIFSPFF_N.D` -> `RIFSPFF_N.D`, `H.15 RIFLGFCY10_N.M` ->
   `RIFLGFCY10_N.M` re-dated to the first of the month, ...), so a lane swaps its loader in one line.
 
 ## 4. Reproduction from the primary source
@@ -113,28 +113,28 @@ last day.
 
 | P8 copy | Series | H.15 name | First | Last | Both | P8 only | H.15 only | Max diff |
 |---|---|---|---|---|---:|---:|---:|---:|
-| `<P8>` | DGS10 | RIFLGFCY10_N.B | 1962-01-02 | 2026-11-10 | 16200 | 0 | 0 | 0.0000 |
-| `<P8>` | DGS2 | RIFLGFCY02_N.B | 1976-06-01 | 2026-11-10 | 12608 | 0 | 0 | 0.0000 |
-| `<P8>` | DGS30 | RIFLGFCY30_N.B | 1977-02-15 | 2026-11-10 | 12430 | 0 | 0 | 0.0000 |
-| `<P8>` | DGS3MO | RIFLGFCM03_N.B | 1981-09-01 | 2026-11-10 | 11298 | 0 | 0 | 0.0000 |
-| `<P8>` | DFF | RIFSPFF_N.D | 1954-07-01 | 2026-11-11 | 26432 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS1 | RIFLGFCY01_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS2 | RIFLGFCY02_N.B | 1976-06-01 | 2025-11-07 | 12357 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS5 | RIFLGFCY05_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS7 | RIFLGFCY07_N.B | 1969-07-01 | 2025-11-07 | 14079 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS10 | RIFLGFCY10_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS20 | RIFLGFCY20_N.B | 1962-01-02 | 2025-11-07 | 14260 | 0 | 0 | 0.0000 |
-| `data-long-3` | DGS30 | RIFLGFCY30_N.B | 1977-02-15 | 2025-11-07 | 12179 | 0 | 0 | 0.0000 |
-| `data-long-3` | DTB3 | RIFSGFSM03_N.B | 1954-01-04 | 2025-11-07 | 17955 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS1 | RIFLGFCY01_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS2 | RIFLGFCY02_N.M | 1976-06-01 | 2025-10-01 | 593 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS5 | RIFLGFCY05_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS7 | RIFLGFCY07_N.M | 1969-07-01 | 2025-10-01 | 676 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS10 | RIFLGFCY10_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS20 | RIFLGFCY20_N.M | 1953-04-01 | 2025-10-01 | 790 | 0 | 0 | 0.0000 |
-| `data-long-3` | GS30 | RIFLGFCY30_N.M | 1977-02-01 | 2025-10-01 | 585 | 0 | 0 | 0.0000 |
-| `data-long-3` | TB3MS | RIFSGFSM03_N.M | 1934-01-01 | 2025-10-01 | 1102 | 0 | 0 | 0.0000 |
-| `parked-gates-1` | DGS10 | RIFLGFCY10_N.B | 1962-01-02 | 2026-11-23 | 16208 | 0 | 0 | 0.0000 |
+| `<P8>` | H.15 RIFLGFCY10_N.B | RIFLGFCY10_N.B | 1962-01-02 | 2026-11-10 | 16200 | 0 | 0 | 0.0000 |
+| `<P8>` | H.15 RIFLGFCY02_N.B | RIFLGFCY02_N.B | 1976-06-01 | 2026-11-10 | 12608 | 0 | 0 | 0.0000 |
+| `<P8>` | H.15 RIFLGFCY30_N.B | RIFLGFCY30_N.B | 1977-02-15 | 2026-11-10 | 12430 | 0 | 0 | 0.0000 |
+| `<P8>` | H.15 RIFLGFCM03_N.B | RIFLGFCM03_N.B | 1981-09-01 | 2026-11-10 | 11298 | 0 | 0 | 0.0000 |
+| `<P8>` | H.15 RIFSPFF_N.D | RIFSPFF_N.D | 1954-07-01 | 2026-11-11 | 26432 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY01_N.B | RIFLGFCY01_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY02_N.B | RIFLGFCY02_N.B | 1976-06-01 | 2025-11-07 | 12357 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY05_N.B | RIFLGFCY05_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY07_N.B | RIFLGFCY07_N.B | 1969-07-01 | 2025-11-07 | 14079 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY10_N.B | RIFLGFCY10_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY20_N.B | RIFLGFCY20_N.B | 1962-01-02 | 2025-11-07 | 14260 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY30_N.B | RIFLGFCY30_N.B | 1977-02-15 | 2025-11-07 | 12179 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFSGFSM03_N.B | RIFSGFSM03_N.B | 1954-01-04 | 2025-11-07 | 17955 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY01_N.M | RIFLGFCY01_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY02_N.M | RIFLGFCY02_N.M | 1976-06-01 | 2025-10-01 | 593 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY05_N.M | RIFLGFCY05_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY07_N.M | RIFLGFCY07_N.M | 1969-07-01 | 2025-10-01 | 676 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY10_N.M | RIFLGFCY10_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY20_N.M | RIFLGFCY20_N.M | 1953-04-01 | 2025-10-01 | 790 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFLGFCY30_N.M | RIFLGFCY30_N.M | 1977-02-01 | 2025-10-01 | 585 | 0 | 0 | 0.0000 |
+| `data-long-3` | H.15 RIFSGFSM03_N.M | RIFSGFSM03_N.M | 1934-01-01 | 2025-10-01 | 1102 | 0 | 0 | 0.0000 |
+| `parked-gates-1` | H.15 RIFLGFCY10_N.B | RIFLGFCY10_N.B | 1962-01-02 | 2026-11-23 | 16208 | 0 | 0 | 0.0000 |
 
 All 22 copies equal the Board's file on every day, with no day missing on either side. So any
 computation that reads only these series, truncated at the same last day, gives the same numbers
@@ -218,12 +218,12 @@ fetchers excluded):
   read site; only the re-source checker may pass).
 - DEEPER (cheap, Board release files, public domain): swap `long_x` (data-long-3) H.15 series to
   `fedh15` (truncate at 2025-11-07) and the H.10 FX series to the Board's H.10 release file; Z.1
-  for W33 (re-run W33: Z.1 only); H.8 for W100; G.17/G.19 for W80/W81 and W51's REVOLSL
+  for W33 (re-run W33: Z.1 only); H.8 for W100; G.17/G.19 for W80/W81 and W51's G.19 DTCTLR.M
   (current values; the vintages need P8-vintage-free sources: Philadelphia Fed RTDSM where it covers
   the series, otherwise the record gets the quarantine note of section 5).
 - WIDER (public domain, other agencies): BEA (W48, W95-W98, W101, W102; BEA's API needs a free
-  registered UserID, so check its bulk table downloads first), Census (HOUST, PERMIT), Labor
-  Department claims (W61), BLS (CPIUFDSL for R32, PPI, CPI; BLS needs the project contact in
+  registered UserID, so check its bulk table downloads first), Census (Census NRC starts total SAAR, Census NRC permits total SAAR), Labor
+  Department claims (W61), BLS (BLS CUSR0000SAF1 for R32, PPI, CPI; BLS needs the project contact in
   `<private_dir>/contact.toml`, which exists; this record first called it absent because the
   main clone's relative `private_dir` does not resolve from a lane worktree), EIA (oil).
 - WIDER (third party, read the publisher's terms first): BIS data portal (W53-W56, panels), publisher A

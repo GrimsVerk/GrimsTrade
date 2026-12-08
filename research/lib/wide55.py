@@ -2,7 +2,7 @@
 research/cards/wide-55.md).
 
 W90: gold's next-month return ln(G(m+2) / G(m+1)) (datahub monthly average) on the as-known real
-10-year yield R(m) = DGS10 - CPI y/y (P8 vintage); controls c1, c12, v12; NW 2. Predicted
+10-year yield R(m) = H.15 RIFLGFCY10_N.B - CPI y/y (P8 vintage); controls c1, c12, v12; NW 2. Predicted
 b > 0.
 
 W91: TLT log return from the first bar >= W+2 to the first bar >= W+30 on D(W) = the Fed's
@@ -128,9 +128,9 @@ def px_month_rows(px: Px, first: int, last: int) -> Rows:
 
 
 def real_yield_parts(first: int, last: int) -> tuple[dict[int, float], dict[int, float]]:
-    """(DGS10 as known at m_end, CPI y/y of the vintage current on m_end - 1), percent."""
-    dgs = macro.market_feature(macro.market_records("DGS10"), macro.last_value)
-    cpi = macro.vintage_feature(macro.vintage_records("CPIAUCSL"), macro.yoy)
+    """(H.15 RIFLGFCY10_N.B as known at m_end, CPI y/y of the vintage current on m_end - 1), percent."""
+    dgs = macro.market_feature(macro.market_records("H.15 RIFLGFCY10_N.B"), macro.last_value)
+    cpi = macro.vintage_feature(macro.vintage_records("BLS CUSR0000SA0"), macro.yoy)
     nom, inf = {}, {}
     for m in range(first, last + 1):
         a, b = dgs.at(m_end(m)), cpi.at(m_end(m))
@@ -364,7 +364,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     rows_h3 = gold_rows(gold, mi(1975, 1), mi(2025, 6), h=3)
     c90.append(f"1. horizon 3 months, NW 4: {cell(g90, rows_h3, spec=replace(spec90, lags=4))}")
     c90.append(f"2. no controls: {cell(g90, spec=replace(spec90, ctrl=()))}")
-    c90.append(f"3. DGS10 alone as dose: {cell(g90, dose=nom)}")
+    c90.append(f"3. H.15 RIFLGFCY10_N.B alone as dose: {cell(g90, dose=nom)}")
     c90.append(f"4. inflation alone as dose (predicted b < 0): {cell(g90, dose=inf)}")
     early = {m: v for m, v in rows90.items() if m <= mi(1999, 12)}
     late = {m: v for m, v in rows90.items() if m >= mi(2000, 1)}

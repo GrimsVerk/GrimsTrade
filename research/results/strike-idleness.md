@@ -1,6 +1,6 @@
 # W108 `strike-idleness` (strike-idleness-1; card research/cards/strike-idleness-1.md)
 
-Code `research/lib/strike1.py`, one real run. Inputs: BLS work stoppages flat files under `<cache>/strike-idleness-1/` (retrieved 2026-12-08; source U.S. Bureau of Labor Statistics; BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov), cached French factors and P8 UNRATE (no Yahoo file).
+Code `research/lib/strike1.py`, one real run. Inputs: BLS work stoppages flat files under `<cache>/strike-idleness-1/` (retrieved 2026-12-08; source U.S. Bureau of Labor Statistics; BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov), cached French factors and P8 BLS LNS14000000 (no Yahoo file).
 
 ## Dry run (as pushed before the real run)
 

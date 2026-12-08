@@ -555,7 +555,7 @@ def w51() -> GateRows:  # pragma: no cover - needs the cache
     root = cache_root()
     vint = w.load_vintages()
     if not vint:
-        raise FileNotFoundError("P8 vintage REVOLSL vintages not in the cache")
+        raise FileNotFoundError("P8 vintage G.19 DTCTLR.M vintages not in the cache")
     first = vint[w.month_end(w.FIRST_E)]
     with zipfile.ZipFile(root / w.FACTORS) as z:
         mkt = wide27.parse_factors(z.read(z.namelist()[0]).decode("latin-1"))

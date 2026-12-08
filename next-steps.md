@@ -839,7 +839,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   anaesthesiology, naval architecture, pharmacodynamics, thermodynamics of computation), scored
   before any price, none gated; eight are a tested mechanism in other words or fail a filter.
 - Open follow-ups from wide-50 (not run; full text in the record):
-  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `A782RC1Q027SBEA` quarterly 1947 on and `K1GTOTL1ES000` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
+  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `BEA A782RC quarterly` quarterly 1947 on and `BEA government net capital stock annual` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
   - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 `BOGZ1FL104140006Q`, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
   - DEEPER (method): gates whose dose is a transform of a variable that stays in the regression (a kink, an interaction): the plain shifted family was tight and off-centre on W81 (SD 0.51, all 40 at or above -0.01), the pair-shifted one wider and off-centre too (SD 1.35, median +1.43); a planted-null size study with shift-wave-1's machinery, and the pair shift as the carded family for such gates.
   - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
@@ -941,11 +941,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   plus W81), bar 0.10 / 130 = 0.00077; first written as 128 / 80 on the cloud's main. The
   reproduction could not run without a download: the gate's dose is the Philadelphia Fed
   real-time workbook `cumMvMd.xlsx` (manufacturing capacity utilisation, vintages 1979-08 on),
-  which is not in the desktop cache; P8 `TCU` feeds only shown cell 10, and the gate also
-  reads `CUMFNS` (cell 9) and French files under `french/2026-12-07/` (the desktop has
+  which is not in the desktop cache; P8 `G.17 CAPUTL.B50001.S` feeds only shown cell 10, and the gate also
+  reads `G.17 CAPUTL.B00004.S` (cell 9) and French files under `french/2026-12-07/` (the desktop has
   `french/2026-11-12/`, months to 2025-12). Nothing fetched; the record's cloud numbers stand.
   - Follow-up (lead's call, small): allow one fetch of `cumMvMd.xlsx` (about 1 MB; robots.txt
-    read by wide-50) plus P8 `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
+    read by wide-50) plus P8 `G.17 CAPUTL.B00004.S` and `G.17 CAPUTL.B50001.S` with `research/lib/wide50_fetch.py`, then
     re-run `research/lib/wide50.py` and compare `results/capacity-drop.md` with the record.
 - DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
   study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
@@ -1384,7 +1384,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     W96 counted new (labour-share / operating-leverage premium). On main after #370: 134
     mechanisms, 29 tested by a strategy, 94 gates, five kill-only passes, bar 0.10 / 134 =
     0.00075.
-  - WIDER (wide-58, low priority): W96 as known, from P8 vintages of A576RC1 and PCE (the
+  - WIDER (wide-58, low priority): W96 as known, from P8 vintages of BEA A576RC and BEA DPCERC monthly (the
     vintage caveat only; not a redo of the gate's choices).
 
 - [folded: summary-26] DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
@@ -1789,7 +1789,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     counts toward N; F2 not waived; not retroactive. "Text channel dead (W34)" read as "one weak
     test (W34)" (note appended to `research/panic-words-1.md`). Queued in this order:
   - WIDER (inputs-map-1, queue 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day
-    change of the 2-year yield (primary source: US Treasury daily par yield curve, not P8 DGS2,
+    change of the 2-year yield (primary source: US Treasury daily par yield curve, not P8 H.15 RIFLGFCY02_N.B,
     which lane p8-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
     `derived/survey-2/fomc.csv` (drop 2025-12-10, held-out year); kill-only.
   - WIDER (inputs-map-1, queue 2): `money-growth-gate`: real M2 growth as known, 1959-1993
@@ -2517,8 +2517,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `snaps.old_variant`. No number changed in any results file (51 checked); insure3, insure4,
   ivcall1 and e4indep1 re-run byte-identical, smoothscreen1_run identical to main's re-run after
   relabelling; daily dry run main vs branch identical. One `note` row in `tries.md`.
-  - FOLLOW-UP: open publishers' series under P8 mnemonics (T10Y2Y, T10Y3M, UNRATE, PAYEMS,
-    WTISPLC, EXGEUS, RRPONTSYD, BEA ids such as A576RC1 and PCEC, BIS ids Q..HAM770A) still
+  - FOLLOW-UP: open publishers' series under P8 mnemonics (H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B, BLS LNS14000000, BLS CES0000000001,
+    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids Q..HAM770A) still
     carry P8's ids; relabel them with their publishers' own names if the CoS wants that too
     (cache file names are P8 ids, so code needs registry lookups like `p8_copy`).
   - FOLLOW-UP: smooth-screen-1's committed results predate p8-resource-1: a re-run (main or this
@@ -2532,7 +2532,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the User-Agent), Labor Department claims, Census housing, EIA oil; 99.7 MB downloaded. Checked
   once against every cached P8 copy (71): 51 equal on every date; the rest differ only by
   publisher revisions after the copy (PPI 2025-05..08, M2, payrolls, G.17 history, G.19 from
-  2016), P8's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
+  2016), P8's own rounding of H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B/H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B (5 days), 2 newest claims weeks, 743 oil days in
   one P8 vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
   series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
   bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
@@ -2545,10 +2545,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     vintages retired".
   - WIDER: BEA series via the CoS browser (fetch list item 12); third-party re-source where the
     terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
-    hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
+    hand; G.5 monthly German mark rate (P8 copy) (EUR before 1999) and spliced monthly WTI spot price (P8 copy) have no primary route here.
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
     decides the existing direct cache of that index and macro.py's US equity implied-volatility index (P10 a) feature.
-  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 P8 API copy).
+  - Not switched yet (lane-specific): `wide33b`, `wide53` (H.15 RIFLGFCY10_N.B P8 API copy).
 - [folded: summary-28] DONE data-hunt-check-1 (data check, no try; `research/data-hunt-check-1.md`, PR see branch
   `data-hunt-check-1`): an outside agent's 38-row dataset list was checked at the sources.
   **Open and new:** the German six-exchange stock database 1871-1914 (CC BY-SA 4.0; monthly
@@ -2820,7 +2820,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    any changed `src/grimstrade/strategies/*` or `signals.py` file; the full checks still run
    only on `main`. (f) `tests/test_cache_picks.py` fails on `sorted(...)[-1]`, `max/min` over a
    folder listing and `iterdir()/listdir()/scandir()` in `src/` and `research/` unless the line
-   is on its allowlist with a reason (wide33b's DGS10 pick now uses `latest_dated`, same file).
+   is on its allowlist with a reason (wide33b's H.15 RIFLGFCY10_N.B pick now uses `latest_dated`, same file).
    (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
    `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
    `shiller/`, `p10/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
@@ -3121,8 +3121,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    `fincycle-sync` (synchronisation of JST credit-to-GDP cycles, world equity minus bonds), W66
    (inflation uncertainty, AR(4) residual SD, on W63's panel; with W24, inflation uncertainty as
    a term-premium dose on bond excess returns is closed, US or this panel, 3 or 12 months).
-   Notes: W60 left unused by wide-34 was taken by wide-35; W61 used today's revised `ICSA`
-   (not as-known; the as-known `ICNSA` check flips the sign, t -1.05); the smoothing screen
+   Notes: W60 left unused by wide-34 was taken by wide-35; W61 used today's revised `ETA 539 initial claims SA`
+   (not as-known; the as-known `ETA 539 initial claims NSA` check flips the sign, t -1.05); the smoothing screen
    flags 8 of 12 JST credit-to-GDP series after 1985 (W65) and DEU, FRA, JPN (1950-84) and ESP,
    NOR, PRT (1985-2020) JST real GDP (W62). Open:
    (a) DONE (reversal-3rd-1, #350, do not redo): R64, the skip-year (s-5..s-2) country

@@ -83,34 +83,34 @@ def root(tmp_path: Path) -> Path:
 
 
 def test_h15_daily_monthly_and_spread(root: Path) -> None:
-    assert p8sub.load("DGS10", root) == {date(2025, 1, 2): 4.57, date(2025, 1, 3): 4.60}
+    assert p8sub.load("H.15 RIFLGFCY10_N.B", root) == {date(2025, 1, 2): 4.57, date(2025, 1, 3): 4.60}
     # monthly average re-dated to the first of the month, as P8 dates it
-    assert p8sub.load("FEDFUNDS", root) == {date(2024, 12, 1): 4.48, date(2025, 1, 1): 4.33}
-    # P8's spread = DGS10 - DGS2 on days both exist, rounded to 2 decimals
-    assert p8sub.load("T10Y2Y", root) == {date(2025, 1, 2): 0.32, date(2025, 1, 3): 0.33}
+    assert p8sub.load("H.15 RIFSPFF_N.M", root) == {date(2024, 12, 1): 4.48, date(2025, 1, 1): 4.33}
+    # P8's spread = H.15 RIFLGFCY10_N.B - H.15 RIFLGFCY02_N.B on days both exist, rounded to 2 decimals
+    assert p8sub.load("H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B", root) == {date(2025, 1, 2): 0.32, date(2025, 1, 3): 0.33}
 
 
 def test_board_package_scale_and_redate(root: Path) -> None:
     # H.8 package in millions -> P8's billions; the period dated on the first of the month
-    got = p8sub.load("INVEST", root)
+    got = p8sub.load("H.8 B1002NCBAM", root)
     assert got == pytest.approx({date(2025, 1, 1): 5000.0, date(2025, 2, 1): 5100.5})
     # Z.1 quarter-end -> first day of the quarter
-    assert p8sub.load("BOGZ1FL663067003Q", root) == {
+    assert p8sub.load("Z.1 FL663067003.Q", root) == {
         date(2025, 1, 1): 123.0,
         date(2025, 4, 1): 125.5,
     }
 
 
 def test_bls_drops_annual_average(root: Path) -> None:
-    assert p8sub.load("CPIAUCNS", root) == {date(2024, 12, 1): 315.605, date(2025, 1, 1): 317.671}
-    assert p8sub.load("CPIAUCSL", root) == {date(2025, 1, 1): 317.0}
+    assert p8sub.load("BLS CUUR0000SA0", root) == {date(2024, 12, 1): 315.605, date(2025, 1, 1): 317.671}
+    assert p8sub.load("BLS CUSR0000SA0", root) == {date(2025, 1, 1): 317.0}
 
 
 def test_csv_text_round_trips_through_old_parser_and_cuts(root: Path) -> None:
-    text = p8sub.csv_text("DGS10", date(2025, 1, 2), root)
-    assert text.splitlines()[0] == "observation_date,DGS10"
+    text = p8sub.csv_text("H.15 RIFLGFCY10_N.B", date(2025, 1, 2), root)
+    assert text.splitlines()[0] == "observation_date,H.15 RIFLGFCY10_N.B"
     assert lx.parse_p8v(text) == [(date(2025, 1, 2), 4.57)]
-    assert lx.parse_p8v(p8sub.csv_text("CPIAUCNS", None, root)) == [
+    assert lx.parse_p8v(p8sub.csv_text("BLS CUUR0000SA0", None, root)) == [
         (date(2024, 12, 1), 315.605),
         (date(2025, 1, 1), 317.671),
     ]
@@ -215,9 +215,9 @@ def test_long_x_build_reads_primary_for_public_ids(
 
     monkeypatch.setattr(lb, "root", lambda: root)
     # patch the module object long_x_build holds (a test elsewhere may re-import p8sub)
-    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], "DGS10", date(2025, 1, 2))
-    assert lb.p8v("DGS10") == [(date(2025, 1, 2), 4.57)]
-    assert lb.has("DGS10")
+    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], "H.15 RIFLGFCY10_N.B", date(2025, 1, 2))
+    assert lb.p8v("H.15 RIFLGFCY10_N.B") == [(date(2025, 1, 2), 4.57)]
+    assert lb.has("H.15 RIFLGFCY10_N.B")
     # a third-party id with no retired file left fails clearly
     assert not lb.has("IRLTLT01USM156N")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):

@@ -76,7 +76,7 @@ def ledger(s: cd.Ser, lo: date, hi: date, part: np.ndarray, bills: bool) -> Ledg
 
 
 def load_ust30(bill: Mapping[date, float]) -> cd.Ser:
-    """pooled-2's 30-year Treasury (data-long-3's exact par-bond rebuild of `DGS30`), traded by
+    """pooled-2's 30-year Treasury (data-long-3's exact par-bond rebuild of `H.15 RIFLGFCY30_N.B`), traded by
     insure-1's paper series (trend-1926 bars, `trend_tune.paper`, 2 bps a side)."""
     import insure1 as i1
     import insure3 as i3
@@ -88,7 +88,7 @@ def load_ust30(bill: Mapping[date, float]) -> cd.Ser:
 
     from grimstrade.data import ETF
 
-    y = p2._tail_after_gap(lb.p8v("DGS30"))
+    y = p2._tail_after_gap(lb.p8v("H.15 RIFLGFCY30_N.B"))
     rets = [(d, x) for d, x in lx.bond_returns(y, 30.0) if d <= LAST]
     sym = "AL1-UST30"
     UNIVERSE[sym] = ETF  # research process only; src/ is untouched

@@ -1,7 +1,7 @@
 """Federal Reserve Board H.15 (Selected Interest Rates) from the Board's own release file.
 
 The primary source for the Treasury yields and money-market rates lanes used to take from P8
-(`DGS10`, `DGS2`, `DTB3`, `DFF`, ...; p8-exit-1, DECISIONS 2026-12-08). One zip,
+(`H.15 RIFLGFCY10_N.B`, `H.15 RIFLGFCY02_N.B`, `H.15 RIFSGFSM03_N.B`, `H.15 RIFSPFF_N.D`, ...; p8-exit-1, DECISIONS 2026-12-08). One zip,
 `releases/h15/data/FRB_h15_xml.zip` (about 4 MB), holds every H.15 series since 1954 as SDMX XML.
 www.federalreserve.gov has no robots.txt (404, read 2026-12-08); the Board's site policy
 (https://www.federalreserve.gov/disclaimer.htm): "Unless otherwise indicated, information on
@@ -34,25 +34,25 @@ UA = "research-script"  # generic, no contact
 # The release dates a monthly value on its month's last day; `load` re-dates it to the first, as
 # P8 does.
 P8_TO_H15 = {
-    "DGS1": "RIFLGFCY01_N.B",
-    "DGS2": "RIFLGFCY02_N.B",
-    "DGS3MO": "RIFLGFCM03_N.B",
-    "DGS5": "RIFLGFCY05_N.B",
-    "DGS7": "RIFLGFCY07_N.B",
-    "DGS10": "RIFLGFCY10_N.B",
-    "DGS20": "RIFLGFCY20_N.B",
-    "DGS30": "RIFLGFCY30_N.B",
-    "DTB3": "RIFSGFSM03_N.B",
-    "DFF": "RIFSPFF_N.D",  # every calendar day, as P8's DFF
+    "H.15 RIFLGFCY01_N.B": "RIFLGFCY01_N.B",
+    "H.15 RIFLGFCY02_N.B": "RIFLGFCY02_N.B",
+    "H.15 RIFLGFCM03_N.B": "RIFLGFCM03_N.B",
+    "H.15 RIFLGFCY05_N.B": "RIFLGFCY05_N.B",
+    "H.15 RIFLGFCY07_N.B": "RIFLGFCY07_N.B",
+    "H.15 RIFLGFCY10_N.B": "RIFLGFCY10_N.B",
+    "H.15 RIFLGFCY20_N.B": "RIFLGFCY20_N.B",
+    "H.15 RIFLGFCY30_N.B": "RIFLGFCY30_N.B",
+    "H.15 RIFSGFSM03_N.B": "RIFSGFSM03_N.B",
+    "H.15 RIFSPFF_N.D": "RIFSPFF_N.D",  # every calendar day, as P8's H.15 RIFSPFF_N.D
     # monthly averages
-    "GS1": "RIFLGFCY01_N.M",
-    "GS2": "RIFLGFCY02_N.M",
-    "GS5": "RIFLGFCY05_N.M",
-    "GS7": "RIFLGFCY07_N.M",
-    "GS10": "RIFLGFCY10_N.M",
-    "GS20": "RIFLGFCY20_N.M",
-    "GS30": "RIFLGFCY30_N.M",
-    "TB3MS": "RIFSGFSM03_N.M",
+    "H.15 RIFLGFCY01_N.M": "RIFLGFCY01_N.M",
+    "H.15 RIFLGFCY02_N.M": "RIFLGFCY02_N.M",
+    "H.15 RIFLGFCY05_N.M": "RIFLGFCY05_N.M",
+    "H.15 RIFLGFCY07_N.M": "RIFLGFCY07_N.M",
+    "H.15 RIFLGFCY10_N.M": "RIFLGFCY10_N.M",
+    "H.15 RIFLGFCY20_N.M": "RIFLGFCY20_N.M",
+    "H.15 RIFLGFCY30_N.M": "RIFLGFCY30_N.M",
+    "H.15 RIFSGFSM03_N.M": "RIFSGFSM03_N.M",
 }
 
 

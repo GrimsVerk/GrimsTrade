@@ -78,7 +78,7 @@ For each dose (D, then A) and each outcome y, C, K, Kr, Ks:
 5. **Per country**: (a) exact FWL contribution of each country's rows to the pooled b_K, b_Kr,
    b_Ks, also split into return months before 2020 and 2020-2025; (b) the country's own fit
    (its relative outcome on its dose, c12, c36, constant, NW 18 via the same DK code): t.
-6. **W60 analogue (US, descriptive)**: W60's own outcome (end-of-month DGS10, French RF) is not
+6. **W60 analogue (US, descriptive)**: W60's own outcome (end-of-month H.15 RIFLGFCY10_N.B, French RF) is not
    in this cache; shown instead the US publisher A rebuild (local excess, not relative) on the US DFA
    dose (own-detrended, not demeaned), rows 1991-01..2024-07, outcome m+3..m+14, c12, c36,
    constant, NW 18: b and t for y, K, Kr, Ks and the 2021-2023 FWL share. Labelled an analogue.

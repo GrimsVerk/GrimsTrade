@@ -27,7 +27,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
     parts = {
         s: monthly(parse_p8_csv((root / f"{w.P8}/{s}.csv").read_text()), 10**9)
-        for s in ("INVEST", "USGSEC", "LOANS")
+        for s in ("H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM")
     }
     d = w.gap_dose(w.combine(parts, w.safe_share))
     with zipfile.ZipFile(root / w.FACTORS) as z:

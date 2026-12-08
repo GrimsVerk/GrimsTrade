@@ -113,7 +113,7 @@ def load_french(root: Path) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _p8(root: Path, sid: str) -> list[tuple[date, float]]:
-    """CPIAUCSL (BLS) and DGS10 (H.15) from their publishers since p8-resource-1, cut at the
+    """BLS CUSR0000SA0 (BLS) and H.15 RIFLGFCY10_N.B (H.15) from their publishers since p8-resource-1, cut at the
     old P8 copy's last observation (equal on every date, research/p8-resource-1.md)."""
     if sid in p8sub.COPY_LAST["p8-api"]:
         return p8sub.series(sid, p8sub.COPY_LAST["p8-api"][sid], root)
@@ -182,10 +182,10 @@ def load() -> Raw:
     E[last_e + 1 :] = E[last_e]  # stale earnings after Shiller's last value (card)
     CPI = sh["CPI"].copy()
     k47 = mi(1947, 1)
-    CPI[k47:] = month_mean(_p8(root, "CPIAUCSL"))[k47:]
+    CPI[k47:] = month_mean(_p8(root, "BLS CUSR0000SA0"))[k47:]
     y = sh["GS10"] / 100
     k62 = mi(1962, 1)
-    y[k62:] = month_last(_p8(root, "DGS10"))[k62:] / 100
+    y[k62:] = month_last(_p8(root, "H.15 RIFLGFCY10_N.B"))[k62:] / 100
     realtr = sh["realtr"].copy()
     realtr[cut + 1 :] = NAN
     return Raw(P=P, E=E, CPI=CPI, y=y, rf=rf, S=S, B=bond_returns(y), realtr=realtr)

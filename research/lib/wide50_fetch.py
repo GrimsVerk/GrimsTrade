@@ -3,7 +3,7 @@
 - Philadelphia Fed real-time data set, capacity utilisation in manufacturing, monthly vintages
   1979:M8 on, each with the history from 1948 -> `wide-50/phil/2026-12-07/cumMvMd.xlsx` (the
   dose, as known).
-- P8 `CUMFNS` (manufacturing) and `TCU` (total industry), today's series ->
+- P8 `G.17 CAPUTL.B00004.S` (manufacturing) and `G.17 CAPUTL.B50001.S` (total industry), today's series ->
   `wide-50/<P8>/2026-12-07/` (shown cells only).
 - Ken French's factor files are read from `french/2026-12-07/` (fetched by wide-49's fetcher
   on the same day; fetched here only if missing).
@@ -40,7 +40,7 @@ PHIL_URL = (
 )
 PHIL_FILES = ("cumMvMd.xlsx",)
 P8_URL = "https://p8.invalid/graph.csv?id={sid}"
-P8_IDS = ("CUMFNS", "TCU")
+P8_IDS = ("G.17 CAPUTL.B00004.S", "G.17 CAPUTL.B50001.S")
 AGENT = "research-script"  # generic; the Philadelphia Fed answers it, P8 does not
 
 

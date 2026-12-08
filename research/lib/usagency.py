@@ -3,17 +3,17 @@
 Replaces the P8 copies of five public-domain US series, keyed by the old P8 id; files are
 cached under `<cache_root>/<folder>/<snap>/`:
 
-- ICSA, ICNSA: Labor Department, Employment and Training Administration (ETA 539 national
+- ETA 539 initial claims SA, ETA 539 initial claims NSA: Labor Department, Employment and Training Administration (ETA 539 national
   weekly claims). `dol-eta/<snap>/claims-us.xml`, from a POST of
   `level=us&strtdate=1967&enddate=<year>&filetype=xml` to
   https://oui.doleta.gov/unemploy/wkclaims/report.asp (the national form on
   https://oui.doleta.gov/unemploy/claims.asp).
-- HOUST: Census Bureau, New Residential Construction, starts.
+- Census NRC starts total SAAR: Census Bureau, New Residential Construction, starts.
   `census-nrc/<snap>/starts_cust.xlsx`, https://www.census.gov/construction/nrc/xls/starts_cust.xlsx
-- PERMIT: Census Bureau, New Residential Construction, permits.
+- Census NRC permits total SAAR: Census Bureau, New Residential Construction, permits.
   `census-nrc/<snap>/permits_cust.xlsx`,
   https://www.census.gov/construction/nrc/xls/permits_cust.xlsx
-- DCOILWTICO: Energy Information Administration, RWTC (Cushing WTI spot, daily).
+- EIA RWTC: Energy Information Administration, RWTC (Cushing WTI spot, daily).
   `eia/<snap>/RWTCd.xls`, https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls
 
 robots.txt (read 2026-12-08, generic User-Agent): oui.doleta.gov serves an empty robots.txt (200,
@@ -35,8 +35,8 @@ Terms (read 2026-12-08):
   claims tables are works of the US Government (17 U.S.C. 105: no copyright). Cite "U.S.
   Department of Labor, Employment and Training Administration".
 
-Units, as P8: claims in persons (number), week ending Saturday; HOUST and PERMIT thousands of
-units, seasonally adjusted annual rate, dated the first of the month; DCOILWTICO dollars per
+Units, as P8: claims in persons (number), week ending Saturday; Census NRC starts total SAAR and Census NRC permits total SAAR thousands of
+units, seasonally adjusted annual rate, dated the first of the month; EIA RWTC dollars per
 barrel, business days.
 
     uv run python research/lib/usagency.py fetch     # write-once, today's snapshot
@@ -60,13 +60,13 @@ EIA_URL = "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls"
 
 # P8 id -> (cache folder, file name)
 FILES = {
-    "ICSA": ("dol-eta", "claims-us.xml"),
-    "ICNSA": ("dol-eta", "claims-us.xml"),
-    "HOUST": ("census-nrc", "starts_cust.xlsx"),
-    "PERMIT": ("census-nrc", "permits_cust.xlsx"),
-    "DCOILWTICO": ("eia", "RWTCd.xls"),
+    "ETA 539 initial claims SA": ("dol-eta", "claims-us.xml"),
+    "ETA 539 initial claims NSA": ("dol-eta", "claims-us.xml"),
+    "Census NRC starts total SAAR": ("census-nrc", "starts_cust.xlsx"),
+    "Census NRC permits total SAAR": ("census-nrc", "permits_cust.xlsx"),
+    "EIA RWTC": ("eia", "RWTCd.xls"),
 }
-CENSUS_SHEET = {"HOUST": "Seasonally Adjusted", "PERMIT": "Seasonally Adjusted"}  # annual rate
+CENSUS_SHEET = {"Census NRC starts total SAAR": "Seasonally Adjusted", "Census NRC permits total SAAR": "Seasonally Adjusted"}  # annual rate
 
 
 def _num(text: str | None) -> float | None:
@@ -80,7 +80,7 @@ def _num(text: str | None) -> float | None:
 
 def parse_dol(body: bytes, seasonal: bool) -> dict[date, float]:
     """{week ending (Saturday): initial claims} from the ETA 539 national XML report.
-    `seasonal` True -> seasonally adjusted (ICSA), False -> not adjusted (ICNSA)."""
+    `seasonal` True -> seasonally adjusted (ETA 539 initial claims SA), False -> not adjusted (ETA 539 initial claims NSA)."""
     root = ET.fromstring(body)
     if not root.tag.startswith("r539cyNational"):
         raise ValueError(f"dol: not the national ETA 539 report ({root.tag})")
@@ -146,11 +146,11 @@ def path(root: Path, snap: str, p8_id: str) -> Path:
 def load(root: Path, snap: str, p8_id: str) -> dict[date, float]:
     """{date: value} for one old P8 id from the cached primary file of snapshot `snap`."""
     p = path(root, snap, p8_id)
-    if p8_id in ("ICSA", "ICNSA"):
-        return parse_dol(p.read_bytes(), seasonal=p8_id == "ICSA")
+    if p8_id in ("ETA 539 initial claims SA", "ETA 539 initial claims NSA"):
+        return parse_dol(p.read_bytes(), seasonal=p8_id == "ETA 539 initial claims SA")
     if p8_id in CENSUS_SHEET:
         return parse_census(long_x.xlsx_rows(p, CENSUS_SHEET[p8_id]))
-    if p8_id == "DCOILWTICO":
+    if p8_id == "EIA RWTC":
         return parse_eia(p.read_bytes())
     raise KeyError(p8_id)
 
@@ -166,10 +166,10 @@ def fetch(snap: str) -> None:  # pragma: no cover - network
     form = {"level": "us", "final_yr": str(year + 1), "strtdate": "1967", "enddate": str(year)}
     form["filetype"] = "xml"
     jobs: list[tuple[str, str, bytes | None]] = [
-        ("ICSA", DOL_URL, urllib.parse.urlencode(form).encode()),
-        ("HOUST", CENSUS_URL.format(name="starts_cust.xlsx"), None),
-        ("PERMIT", CENSUS_URL.format(name="permits_cust.xlsx"), None),
-        ("DCOILWTICO", EIA_URL, None),
+        ("ETA 539 initial claims SA", DOL_URL, urllib.parse.urlencode(form).encode()),
+        ("Census NRC starts total SAAR", CENSUS_URL.format(name="starts_cust.xlsx"), None),
+        ("Census NRC permits total SAAR", CENSUS_URL.format(name="permits_cust.xlsx"), None),
+        ("EIA RWTC", EIA_URL, None),
     ]
     for fid, url, data in jobs:
         p = path(root, snap, fid)

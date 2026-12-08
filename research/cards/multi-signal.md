@@ -57,7 +57,7 @@ of 10-40 markets, and info-1 / rl-3 found no weekly input above IC ~0.05 on this
 - `sigma_i`: annualised standard deviation of daily log returns over the last 365 calendar days
   (at least 120 bars; 252 or 365 bars a year by asset clock).
 - External inputs (keyless; P8's public P8's graph CSV serves the same series as the cached
-  copy): 3-month T-bill `DGS3MO` and 10-year Treasury `DGS10`, the value for day x used from
+  copy): 3-month T-bill `H.15 RIFLGFCM03_N.B` and 10-year Treasury `H.15 RIFLGFCY10_N.B`, the value for day x used from
   x + 1. Crypto funding: Binance USDT-margined perpetual funding (`data.binance.vision`, cached),
   from 2020-01. BitMEX (from 2016) refused a plain client (403); not worked around.
 
@@ -69,8 +69,8 @@ of 10-40 markets, and info-1 / rl-3 found no weekly input above IC ~0.05 on this
    Needs 5.5 years of bars: three assets qualify only from 2008-01.
 2. **`carry`** (Koijen et al., return if prices stay the same, per year, above cash):
    SPY, QQQ: trailing 365-day distribution yield (log adjusted minus log raw return over 365
-   days) minus `DGS3MO` (backward-looking proxy for the futures-implied yield); TLT: `DGS10`
-   minus `DGS3MO` (roll-down left out); GLD: minus `DGS3MO` (lease rate taken as 0); BTC, ETH:
+   days) minus `H.15 RIFLGFCM03_N.B` (backward-looking proxy for the futures-implied yield); TLT: `H.15 RIFLGFCY10_N.B`
+   minus `H.15 RIFLGFCM03_N.B` (roll-down left out); GLD: minus `H.15 RIFLGFCM03_N.B` (lease rate taken as 0); BTC, ETH:
    minus the mean Binance perpetual funding rate of the last 7 days, annualised (the perp basis
    is the coin's convenience yield minus financing). Score `carry / sigma_i` (inverse-vol, as the
    global carry factor weights classes). Coins enter from 2020-01-08.

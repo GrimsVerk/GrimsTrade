@@ -2,7 +2,7 @@
 research/cards/wide-49.md).
 
 Physiology's loss of variability on US industrial production: V(m) = SD of the twelve monthly
-log changes of `INDPRO` as known at the end of month m+1 (P8 vintage of that month-end);
+log changes of `G.17 IP.B50001.S` as known at the end of month m+1 (P8 vintage of that month-end);
 dose D(m) = ln V(m) minus the mean of ln V over m-60 .. m-1, each from its own vintage. Entry
 at the end of m+1; outcome French Mkt-RF over m+2 .. m+13; controls c12, c1, rv
 (`wide28.build`) and the cycle G(m) = twelve-month log growth of production in the same
@@ -238,8 +238,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         repro()
         return
     mkt, daily = load_market()
-    vint = load_vintages(P8V_DIR, "INDPRO")
-    cur = parse_p8((cache_root() / P8_DIR / "INDPRO.csv").read_text())
+    vint = load_vintages(P8V_DIR, "G.17 IP.B50001.S")
+    cur = parse_p8((cache_root() / P8_DIR / "G.17 IP.B50001.S.csv").read_text())
     m0, m1 = mi(1926, 12), ROWS[1]
     v, g, lag = asknown(vint, m0, m1)
     dose = dose_from(v)

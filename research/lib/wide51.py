@@ -288,7 +288,7 @@ def load() -> tuple[dict[str, Vint], dict[int, float], dict[int, float], dict[in
     root = cache_root()
     vint = {
         s: parse_vint(json.loads((root / VINT_DIR / f"{s}.json").read_text()))
-        for s in ("UNRATE", "INDPRO")
+        for s in ("BLS LNS14000000", "G.17 IP.B50001.S")
     }
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt, rf = parse_monthly(z.read(z.namelist()[0]).decode("latin-1"))
@@ -448,7 +448,7 @@ def replicate(
 
 def main() -> None:  # pragma: no cover - needs the cache
     vint, mkt, rf, daily = load()
-    ur, ip = vint["UNRATE"], vint["INDPRO"]
+    ur, ip = vint["BLS LNS14000000"], vint["G.17 IP.B50001.S"]
     out = {m: o for m in range(mi(1927, 7), LAST - 3) if (o := trend_out(mkt, rf, m)) is not None}
 
     # W82
@@ -459,7 +459,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     r_u = float(np.corrcoef([u[m] for m in rows82], [rows82[m][1]["c12"] for m in rows82])[0, 1])
     ur_lat = ur.latest()
     head82 = [
-        f"French months {ym(min(mkt))} .. {ym(max(mkt))}; UNRATE vintages from {ur.first_day()}",
+        f"French months {ym(min(mkt))} .. {ym(max(mkt))}; BLS LNS14000000 vintages from {ur.first_day()}",
         f"trend-negative months in {ym(W82_ROWS[0])} .. {ym(W82_ROWS[1])}: {len(out_rows)} in "
         f"{spells(out_rows)} spells; share of all months "
         f"{len(out_rows) / (W82_ROWS[1] - W82_ROWS[0] + 1):.2f}",
@@ -467,7 +467,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         "months: " + str({k: list(lag_u.values()).count(k) for k in sorted(set(lag_u.values()))}),
         f"corr(U, c12) on gate rows {r_u:+.3f}",
         screen_line(
-            "UNRATE latest vintage 1948-2025, first differences",
+            "BLS LNS14000000 latest vintage 1948-2025, first differences",
             [ur_lat[m] for m in sorted(ur_lat) if m <= LAST],
             "yield",
         ),
@@ -481,11 +481,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     ip_lat = ip.latest()
     r_g = float(np.corrcoef([g[m] for m in rows83], [rows83[m][1]["rv12"] for m in rows83])[0, 1])
     head83 = [
-        f"INDPRO vintages from {ip.first_day()}; first-vintage months {pre_g}; lag counts "
+        f"G.17 IP.B50001.S vintages from {ip.first_day()}; first-vintage months {pre_g}; lag counts "
         + str({k: list(lag_g.values()).count(k) for k in sorted(set(lag_g.values()))}),
         f"corr(G, rv12) on gate rows {r_g:+.3f}",
         screen_line(
-            "INDPRO latest vintage 1919-2025, log changes",
+            "G.17 IP.B50001.S latest vintage 1919-2025, log changes",
             [ip_lat[m] for m in sorted(ip_lat) if m <= LAST],
             "price",
         ),
@@ -553,7 +553,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         LAST_DOSE,
         lambda r, ll: -x if (x := gap12(r, ll, log=True)) is not None else None,
     )
-    c82("13. Production form: minus the gap of 100 ln INDPRO to its 12-month mean", SPEC82, p_ip)
+    c82("13. Production form: minus the gap of 100 ln G.17 IP.B50001.S to its 12-month mean", SPEC82, p_ip)
     rep82 = "not run (the gate failed)"
     if res["pass"]:
         p_old, _, _ = asknown_dose(

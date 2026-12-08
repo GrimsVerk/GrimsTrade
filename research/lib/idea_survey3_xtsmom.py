@@ -40,9 +40,9 @@ _steps: dict[int, macro.Step] = {}
 
 
 def bond_step(lookback: int) -> macro.Step:
-    """Trailing return of the 10-year par bond from `DGS10`, usable from the day after."""
+    """Trailing return of the 10-year par bond from `H.15 RIFLGFCY10_N.B`, usable from the day after."""
     if lookback not in _steps:
-        recs = [x for x in macro.market_records("DGS10") if x.obs <= TRAIN_LAST_BAR]
+        recs = [x for x in macro.market_records("H.15 RIFLGFCY10_N.B") if x.obs <= TRAIN_LAST_BAR]
         days = [x.obs for x in recs]
         tr = r.trailing(days, r.bond_returns(days, [x.value for x in recs]), lookback)
         _steps[lookback] = macro.Step(r.usable_from(days), tr)

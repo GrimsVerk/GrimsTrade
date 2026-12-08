@@ -7,7 +7,7 @@ D(m) = ln(H(m-3) / H(m-15)), H = world official gold holdings in fine troy ounce
 
 W96: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing) on
 D(m) = ln s(m-1) minus the mean of ln s over m-120 .. m-1, s = wage and salary disbursements
-(P8 A576RC1) over PCE; controls c12, c1, rv; NW 2. Predicted b > 0.
+(P8 BEA A576RC) over BEA DPCERC monthly; controls c12, c1, rv; NW 2. Predicted b > 0.
 
 Gate machinery (ranks, nulls, dry-run head) comes from `wide55.py`; the fit from `wide28.fit`.
 
@@ -59,7 +59,7 @@ RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED95, SEED96 = 5695, 5696
-P8_WAGES = p8path("wide-58/<P8>/<P8>-A576RC1.csv")
+P8_WAGES = p8path("wide-58/<P8>/<P8>-BEA A576RC.csv")
 P8_PCE = p8path("wide-58/<P8>/<P8>-PCE.csv")
 P8_LSHARE = p8path("wide-58/<P8>/<P8>-PRS85006173.csv")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
@@ -188,7 +188,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     g96 = Gate("W96", "wage-cover", rows96, d96, SEED96, SHIFTS, spec96, 1, m_label,
                lambda m: m_end(m + 1))  # fmt: skip
     head96 = [
-        f"P8 A576RC1 / PCE months {m_label(min(share))} .. {m_label(max(share))} "
+        f"P8 BEA A576RC / BEA DPCERC monthly months {m_label(min(share))} .. {m_label(max(share))} "
         f"({len(share)}); French Mkt-RF to {m_label(max(mkt))}",
         *dose_head(g96, (date(2001, 8, 1), date(2009, 1, 1)), ("c12", "rv")),
     ]

@@ -68,7 +68,7 @@ MEI_CPI = [
 SHARES = [
     f"SPASTT01{c}M661N" for c in ("US", "JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO")
 ]
-P8V_IDS = ["CPIAUCNS", *MEI_CPI, *SHARES]
+P8V_IDS = ["BLS CUUR0000SA0", *MEI_CPI, *SHARES]
 
 
 def plan() -> list[tuple[str, str]]:
