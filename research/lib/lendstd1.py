@@ -35,10 +35,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
+from snaps import DW3_JKP_PIN, FRENCH_PIN  # noqa: E402
+
 RESULTS = HERE.parent / "results"
 SNAP = "lending-standards-1/2026-12-08"
-JKP = "data-wide-3/jkp/2026-12-08"
-FRENCH = "french/2026-11-12"
+JKP = DW3_JKP_PIN
+FRENCH = FRENCH_PIN
 US_CODE = "SUBLPDCILS_N.Q"
 US_SMALL = "SUBLPDCISS_N.Q"
 JP_CODE = "DLLSLPPB"
