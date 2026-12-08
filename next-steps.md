@@ -862,8 +862,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   combinations all below trend net (C1 US z -2.77, XUS -2.46; trend plus C1: US -1.55, XUS -1.28).
   Even gross nothing reaches 3.19 (best: trend plus C1 ex US, z +3.00). Orig. Signif. 0 factors as
   the empirical null: 0 difference-form passes; alpha form full sample 1 of 34 at 4.78. Li-Ji
-  effective N 47 (US) and 49 (XUS) of 140. Counting proposal (lead decides): N + 312 (three
-  `search` rows 140 / 140 / 26 + 6 variants; bar after z 4.83 at rho 0.55); mechanisms and gates
+  effective N 47 (US) and 49 (XUS) of 140. Counting (lead's call, register re-run on the branch):
+  the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
+  **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
   unchanged. Follow-ups: none on this evidence.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and

@@ -9,25 +9,25 @@ re-run is not added, changed live code is a new series (the old one stays as its
 record) and the estimate uses one series per live strategy; robustness-only curves are
 not stored by default (`research/register/README.md`, register-7).
 
-Rows through 2026-12-08 16:53. Remote branches with a `research/tries.md`: 369.
+Rows through 2026-12-08 17:10. Remote branches with a `research/tries.md`: 372.
 
 ## Counts
 
 | What | Count |
 |---|---:|
-| Distinct tries, project-wide (`research/register/tries.jsonl`, exact duplicates counted once) | **5,787** |
-| Families (the `Idea` column) | 552 |
-| Tries without a Sharpe | 1,409 |
-| Selectable tries (`variant` or `baseline`, period `train`) | 1,188 |
-| Search rows (`search`), counted at their stated N | 6 rows, N 248 |
+| Distinct tries, project-wide (`research/register/tries.jsonl`, exact duplicates counted once) | **5,818** |
+| Families (the `Idea` column) | 555 |
+| Tries without a Sharpe | 1,417 |
+| Selectable tries (`variant` or `baseline`, period `train`) | 1,195 |
+| Search rows (`search`), counted at their stated N | 9 rows, N 554 |
 | Live strategies | 12 (lines of `ledger/tries.jsonl` on the remote `paper-trail`) |
-| **N for a new pick** (selectable + search at stated N + live) | **1,448** |
+| **N for a new pick** (selectable + search at stated N + live) | **1,761** |
 | Exact duplicate rows ignored (identical in every cell; kept in the register) | 42 |
 | Tries whose shape the harness logged (`research/tries-shape.jsonl`) | 410 (61 selectable) |
 
-By kind: robustness 2,826, variant 721, note 607, control 542, baseline 493, screen 316, insure-check 202, t_true 28, replication 25, live-check 19, search 6, mean exp(i theta) 1, t 1.
+By kind: robustness 2,842, variant 727, note 610, control 543, baseline 494, screen 317, insure-check 202, t_true 28, replication 25, live-check 19, search 9, mean exp(i theta) 1, t 1.
 
-## The bar for a new pick at N = 1,448
+## The bar for a new pick at N = 1,761
 
 Deflated Sharpe, difference form (Bailey and Lopez de Prado 2014, as in
 `research/dsr-1.md`): a new rule's Sharpe edge d over the current bar (`tsmom12`), with
@@ -37,19 +37,19 @@ Correlated trials count as N_eff = rho + (1 - rho) N (appendix A.3); rho and the
 
 | Trials counted as | N | DSR 0.95: z needed | Edge, close rule (SE 0.065) | Edge, far rule (SE 0.12) | Bonferroni: p below | Bonferroni: z |
 |---|---:|---:|---:|---:|---:|---:|
-| independent | 1,448 | 5.00 | +0.33 | +0.60 | 3.5e-05 | 3.98 |
-| measured rho 0.55 (A.3, at most 10 per family) | 656 | 4.78 | +0.31 | +0.57 | 7.6e-05 | 3.79 |
-| ONC 2 clusters in 213, scaled to N | 14 | 3.37 | +0.22 | +0.40 | 3.7e-03 | 2.68 |
+| independent | 1,761 | 5.06 | +0.33 | +0.61 | 2.8e-05 | 4.03 |
+| measured rho 0.55 (A.3, at most 10 per family) | 798 | 4.84 | +0.31 | +0.58 | 6.3e-05 | 3.84 |
+| ONC 2 clusters in 213, scaled to N | 17 | 3.46 | +0.22 | +0.42 | 3.0e-03 | 2.75 |
 | ONC 2 clusters, sample only | 2.0 | 2.16 | +0.14 | +0.26 | 2.5e-02 | 1.96 |
-| uncapped sample of 333: rho 0.59 (A.3, register-2) | 599 | 4.75 | +0.31 | +0.57 | 8.3e-05 | 3.76 |
+| uncapped sample of 333: rho 0.59 (A.3, register-2) | 728 | 4.81 | +0.31 | +0.58 | 6.9e-05 | 3.81 |
 
 SE: a rule close to `tsmom12` on the primary test (six assets,
 1994-02-01..2025-11-09), and a far one (review-1's SE against equal weight).
 A card on other data or another comparator uses its own SE with the z column.
 
-**The bar for a new pick: N = 656 effectively independent trials (measured rho 0.55 (A.3, at most 10 per family)): z >= 4.78, an edge over `tsmom12` of +0.31 (close rule) to +0.57 (far rule) on the primary test; Bonferroni p <= 7.6e-05.**
+**The bar for a new pick: N = 798 effectively independent trials (measured rho 0.55 (A.3, at most 10 per family)): z >= 4.84, an edge over `tsmom12` of +0.31 (close rule) to +0.58 (far rule) on the primary test; Bonferroni p <= 6.3e-05.**
 
-The measured count is a range, not one number: 14 (ONC 2 clusters in 213, scaled to N) to 656 (measured rho 0.55 (A.3, at most 10 per family)) effectively independent trials. The bar takes the cautious end. At the other end it would be z >= 3.37 (+0.22 close rule), so a result with z between 3.37 and 4.78 is one where the counting method decides (review-2, section 1b). The close and far SEs stand for rules correlated about
+The measured count is a range, not one number: 17 (ONC 2 clusters in 213, scaled to N) to 798 (measured rho 0.55 (A.3, at most 10 per family)) effectively independent trials. The bar takes the cautious end. At the other end it would be z >= 3.46 (+0.22 close rule), so a result with z between 3.46 and 4.84 is one where the counting method decides (review-2, section 1b). The close and far SEs stand for rules correlated about
 0.93 and 0.77 with `tsmom12`; a less correlated rule has a larger SE (about 0.25 if
 uncorrelated) and uses the z column (review-2, section 1a).
 
@@ -57,7 +57,7 @@ uncorrelated) and uses the z column (review-2, section 1a).
 
 From `research/register/trials.json` and `research/register/moments.jsonl`, written by
 `uv run --with numpy python research/register2.py all` (card `research/register-2.md`).
-Tries with a measured record length, skew and kurtosis: 1,587 rows (441 of the 1,188 selectable) and 12 live strategies,
+Tries with a measured record length, skew and kurtosis: 1,587 rows (441 of the 1,195 selectable) and 12 live strategies,
 from the shape the harness logs with each row (`research/tries-shape.jsonl`), the
 research harness (baselines re-simulated, each matching its logged Sharpe) and the
 equity curves the harness saved when the try was logged. Their weekly returns are committed in `research/register/returns/` (1,542 series, 86 family files, 4.9 MB; card `research/register-4.md`), so `register2.py estimate` rebuilds both files on any checkout.
@@ -80,7 +80,7 @@ Shape of the weekly returns of the measured selectable and live tries: skew medi
 
 ## The bar per record length
 
-At N = 656. Edge over `tsmom12`: the SEs above are for the primary test's 1,657 weeks and scale with 1 / sqrt(weeks) (same correlation with
+At N = 798. Edge over `tsmom12`: the SEs above are for the primary test's 1,657 weeks and scale with 1 / sqrt(weeks) (same correlation with
 `tsmom12` assumed). Against zero: annual Sharpe for a deflated Sharpe of 0.95 on weekly
 returns (Bailey and Lopez de Prado 2014, eq. 2 with skew and kurtosis), trials' Sharpes
 spread with variance 0.141 (the larger of the clusters' and the selectable
@@ -88,25 +88,25 @@ variants' spread). With 2 clusters the clusters' variance rests on 2 numbers, so
 
 | Years | Weeks | Edge, close rule | Edge, far rule | Against zero: normal | median shape | fat tail (p10 skew, p90 kurtosis) |
 |---:|---:|---:|---:|---:|---:|---:|
-| 5 | 261 | +0.78 | +1.44 | 2.15 | 2.23 | 2.41 |
-| 10 | 522 | +0.55 | +1.02 | 1.70 | 1.74 | 1.83 |
-| 20 | 1,044 | +0.39 | +0.72 | 1.55 | 1.57 | 1.62 |
-| 32 | 1,670 | +0.31 | +0.57 | 1.47 | 1.48 | 1.52 |
+| 5 | 261 | +0.79 | +1.46 | 2.18 | 2.26 | 2.44 |
+| 10 | 522 | +0.56 | +1.03 | 1.73 | 1.76 | 1.85 |
+| 20 | 1,044 | +0.40 | +0.73 | 1.57 | 1.59 | 1.65 |
+| 32 | 1,670 | +0.31 | +0.58 | 1.49 | 1.51 | 1.55 |
 
 ## Against zero
 
-Selectable variants' annual Sharpes: mean 0.74, variance 0.103
+Selectable variants' annual Sharpes: mean 0.73, variance 0.109
 (the project-wide spread; cautious, since it mixes data sets).
 Annual Sharpe a new rule needs for a deflated Sharpe of 0.95 against zero (normal
 returns; fat tails need more):
 
 | Trials counted as | N | Luck alone, SR0 | Needed, 32 years | 10 years | 5 years |
 |---|---:|---:|---:|---:|---:|
-| independent | 1,448 | 1.08 | 1.37 | 1.60 | 2.24 |
-| measured rho 0.55 (A.3, at most 10 per family) | 656 | 1.01 | 1.30 | 1.53 | 2.14 |
-| ONC 2 clusters in 213, scaled to N | 14 | 0.55 | 0.85 | 1.07 | 1.51 |
+| independent | 1,761 | 1.13 | 1.42 | 1.65 | 2.26 |
+| measured rho 0.55 (A.3, at most 10 per family) | 798 | 1.05 | 1.35 | 1.57 | 2.16 |
+| ONC 2 clusters in 213, scaled to N | 17 | 0.60 | 0.89 | 1.12 | 1.55 |
 | ONC 2 clusters, sample only | 2.0 | 0.17 | 0.46 | 0.69 | 0.97 |
-| uncapped sample of 333: rho 0.59 (A.3, register-2) | 599 | 1.00 | 1.29 | 1.52 | 2.13 |
+| uncapped sample of 333: rho 0.59 (A.3, register-2) | 728 | 1.05 | 1.34 | 1.57 | 2.15 |
 
 ## Spread per test window
 
