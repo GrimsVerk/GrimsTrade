@@ -48,6 +48,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 import ecindustry1 as ei  # noqa: E402
 import sentimenteu1 as s1  # noqa: E402
 from sentimenteu1 import Mon, Row, m_label, mi  # noqa: E402
+from snaps import DW3_JKP_PIN  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -173,9 +174,7 @@ class Inputs:  # pragma: no cover - needs the cache
             )
             for c in CODES
         }
-        zj = zipfile.ZipFile(
-            root / "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
-        )
+        zj = zipfile.ZipFile(root / DW3_JKP_PIN / "all_countries_mkt_monthly_vw_cap.zip")
         lines = zj.read(zj.namelist()[0]).decode().splitlines()
         jk, jk0 = parse_jkp(lines, MIN_STOCKS), parse_jkp(lines, 0)
         loc = {c: j for c, j, _ in COUNTRIES} | W114_JKP

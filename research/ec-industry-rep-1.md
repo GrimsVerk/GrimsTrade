@@ -17,6 +17,15 @@ percentile of the joint cross-country null. Conditions 3 and 4 are missed. By th
 one missed condition kills W117. W114's mechanism (survey confidence as a contrarian predictor of
 country returns) now has no live gate: W114 was killed by R114, W117 by R117.**
 
+**Lead's call at review: R117 counts as a gate (+1, under W114's mechanism, no new mechanism),
+although its main number was visible before the card.** Disclosure: R114's post-hoc industry
+cell (the same computation: rows, b, t, rank and null percentile all equal) was seen by this lane
+before its card was written, and the card says so at the top. The call rests on two points.
+Every gating item is copied from W117's card or R114's card (both pushed before any of their
+numbers), so nothing could be tuned to the known number. And a known number could only have
+confirmed the kill that R114's post-hoc cell already showed; it could not have made a pass.
+W117 reads "killed by R117"; W114's mechanism has no live gate.
+
 ## Not a blind test (stated on the card before the run)
 
 R114's card (#480) did not pre-register the industry dose, so this lane ran R117 rather than
@@ -28,8 +37,8 @@ null percentile match R114's post-hoc row exactly (2,873 rows, b -0.45, t -2.02,
 15.9%). Every gating item is copied from W117's card or, where the new countries force it, from
 R114's card, which was pushed before any R114 number. So no choice could follow the known number.
 What R117 adds is the carded verdict and the carded shown cells (two-dose cell, unadjusted dose,
-F2, bridge, common-row calendars), which were not in R114's post-hoc cell. The lead decides
-whether to count a gate whose main number was public before its card.
+F2, bridge, common-row calendars), which were not in R114's post-hoc cell. The lead counts it
+as a gate (verdict paragraph above).
 
 ## The test (the card's, unchanged)
 
@@ -142,8 +151,9 @@ markets over the same years, the slope is about two-thirds the size and its stan
 dead. W114's mechanism has no live gate. One R117 row was added to `gate-null.md`, and no count
 section (per the brief). Two `note` rows in `tries.md` (pick and gate). Count carried in: the last
 count section on `main` 3f94d4dd is R111's (141 mechanisms / 112 gates / bar 0.10/141 = 0.00071).
-Gates since then (W113-W118, R114) are recounted by the summary lane. The lead also decides
-whether R117 counts as a pre-registered gate, given that its main number was known before its card.
+Gates since then (W113-W118, R114) are recounted by the summary lane. The lead's call at review:
+R117 counts as a gate although its main number was known before its card (reasons in the verdict
+paragraph).
 
 ## Data and requests
 
