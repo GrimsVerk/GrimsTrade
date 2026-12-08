@@ -667,6 +667,8 @@ def in_force(root: Path) -> tuple[list[tuple[datetime, dict[str, Any]]], int]:
     # the file into lines that could disagree with it.
     for raw, at in _lines_recorded(root / DECISIONS):
         row: dict[str, Any] = json.loads(raw)
+        if row.get("kind") == "close":  # a closed book's final line: no decision
+            continue
         if "weights" not in row:  # a private-mode line: its weights are in the opened record
             opened = _OPENED.get(row.get("commitment", ""))
             if opened is None:

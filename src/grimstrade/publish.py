@@ -370,6 +370,35 @@ def decision_record(
     return record
 
 
+CLOSE = "close"  # the `kind` of a book's final private line
+
+
+def close_record(
+    strategy: str, time: str, data_through: Mapping[str, str], last: str
+) -> dict[str, Any]:
+    """The record a book's final line commits to when it leaves LIVE in private mode (CoS
+    rulings 2026-12-08 22:22 and 22:32 UTC): its name, the time, the bars the run saw and the
+    commitment of its last decision, so the closed track record is pinned for good."""
+    return {"strategy": strategy, "time": time, "kind": CLOSE,
+            "data_through": dict(sorted(data_through.items())), "last": last}  # fmt: skip
+
+
+def closings(root: Path, live: Iterable[str]) -> list[tuple[str, str]]:
+    """[(book, commitment of its last decision)] for every book with private lines that is not
+    in `live` and has no close line yet."""
+    live = set(live)
+    last: dict[str, str] = {}
+    closed: set[str] = set()
+    for row in ledger.decisions(root):
+        if "commitment" not in row:
+            continue
+        if row.get("kind") == CLOSE:
+            closed.add(row["strategy"])
+        else:
+            last[row["strategy"]] = row["commitment"]
+    return [(b, c) for b, c in last.items() if b not in live and b not in closed]
+
+
 def seen_at(history: data.History, row: Mapping[str, Any]) -> dict[str, list[data.Bar]]:
     """The bars a decision line saw: visible at its time, up to its `data_through` dates."""
     through = row["data_through"]
@@ -400,14 +429,25 @@ def reopen(
     discrete = frozenset(discrete)
     opened: dict[str, dict[str, Any]] = {}
     problems = []
+    last: dict[str, str] = {}
     for row in ledger.decisions(root):
         c = row.get("commitment")
         if c is None:
             continue
         name, t = row["strategy"], row["time"]
         salt = decision_salt(secret, name, t)
+        if row.get("kind") == CLOSE:  # rebuilt from the ledger alone; never replayed
+            rec = close_record(name, t, row["data_through"], last.get(name, ""))
+            if commit(salt, rec) == c:
+                opened[c] = rec
+            else:
+                problems.append(f"{name}: the close line of {t} does not reopen")
+            continue
+        last[name] = c
         if known and c in known and commit(salt, known[c]) == c:
             opened[c] = dict(known[c])
+            continue
+        if name not in strategies:  # a closed (or closing) book: no longer replayed
             continue
         try:
             weights, reason = strategies[name](seen_at(history, row))
@@ -500,6 +540,57 @@ def scrub(text: str) -> str:
     """`text` without the numbers a downloaded price could be recalculated from (private mode:
     problem lines, decision reasons and the run's log are public)."""
     return _TOKEN.sub(_hide, text)
+
+
+# --- generic public failure messages (CoS ruling 2026-12-08 22:32 UTC, (b); private-publish-3) ---
+#
+# In private mode a public problem line or a failure in the Actions log says what kind of thing
+# failed and for which instrument or book, nothing more: no count (a fill count marks a band
+# crossing), no day, no amount, no quoted exception. The detail is rebuilt on the desktop, into the
+# private ledger's `verify.jsonl` (`grimstrade.desktop`); nothing public carries it.
+
+GENERIC_TAIL = "(detail in the private ledger)"
+
+
+def generic(line: str, books: Iterable[str] = (), symbols: Iterable[str] = data.UNIVERSE) -> str:
+    """The public form of one problem or failure line in private mode."""
+    from grimstrade import reconcile
+
+    head = line.strip()
+    if head.startswith(reconcile.PREFIX):
+        return f"{reconcile.PREFIX}: a check of the record failed {GENERIC_TAIL}"
+    first = re.split(r"[\s:]", head, maxsplit=1)[0]
+    if first in set(books):
+        return f"{first}: a problem with this book's decision {GENERIC_TAIL}"
+    if first.startswith("data/"):  # a digest line naming a file
+        first = Path(first).stem.split("__")[-1]
+    if first in set(symbols):
+        return f"{first}: a data problem {GENERIC_TAIL}"
+    if first in ("rates", "dividends", "corrections"):
+        return f"{first}: a data problem {GENERIC_TAIL}"
+    return f"a problem in the run {GENERIC_TAIL}"
+
+
+class Generic(io.TextIOBase):
+    """A text stream that passes on only the generic form of each line (private mode: the
+    Actions log's failure stream is public)."""
+
+    def __init__(self, inner: TextIO, books: Iterable[str] = ()) -> None:
+        self.inner, self.books, self.buf = inner, tuple(books), ""
+
+    def write(self, s: str) -> int:
+        self.buf += s
+        *lines, self.buf = self.buf.split("\n")
+        for line in lines:
+            if line.strip():
+                self.inner.write(generic(line, self.books) + "\n")
+        return len(s)
+
+    def flush(self) -> None:
+        if self.buf.strip():
+            self.inner.write(generic(self.buf, self.books))
+        self.buf = ""
+        self.inner.flush()
 
 
 class Scrubbed(io.TextIOBase):

@@ -244,6 +244,12 @@ def run(
         ledger.write_decision(root, now, name, weights, seen, reason, fingerprint(decide))
         print(f"{name}: {weights} ({reason})")
 
+    if key is not None:  # a book that left LIVE: one final commitment line, then nothing
+        for name, last in publish.closings(root, LIVE):
+            record = publish.close_record(name, ledger.iso(now), through, last)
+            c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
+            ledger.write_private_decision(root, now, name, seen, c, publish.CLOSE)
+            print(f"{name}: left the live set; close line committed")
     ledger.record_research(root, repo, now)
     # The source problems are saved even if the replay, the state write or the check raises.
     try:
@@ -274,8 +280,8 @@ def run(
         print(f"reconcile: {books} books, {n_new} new lines, {len(checked)} problems")
         problems += checked
     finally:
-        if private:
-            problems[:] = [publish.scrub(p) for p in problems]
+        if private:  # generic lines only; the detail is rebuilt in the private ledger
+            problems[:] = [publish.generic(p, LIVE) for p in problems]
         ledger.record_problems(root, now, problems)
     reports = root / "reports"
     reports.mkdir(parents=True, exist_ok=True)
@@ -521,10 +527,8 @@ def main(argv: list[str] | None = None) -> None:
         p.error("--fetch-cap must be a positive number of seconds")
     key = marketdata.key()
     salt: str | None = None
-    if key is not None:  # private mode: the Actions log is public too
-        sys.stdout = publish.Scrubbed(sys.stdout)
-        sys.stderr = publish.Scrubbed(sys.stderr)
-        try:
+    if key is not None:
+        try:  # these messages name a secret, never its value
             salt = publish.salt_secret()
         except ValueError as e:
             print(f"REFUSING TO RUN: {e}", file=sys.stderr)
@@ -534,6 +538,9 @@ def main(argv: list[str] | None = None) -> None:
                   f"{publish.SALT_SECRET} is not (docs/data-sources.md, 'The switch')",
                   file=sys.stderr)  # fmt: skip
             sys.exit(2)
+        # Private mode: the Actions log is public too.
+        sys.stdout = publish.Scrubbed(sys.stdout)
+        sys.stderr = publish.Generic(sys.stderr, LIVE)  # failures: generic lines only
     if args.intraday is not None:
         if key is None:
             collect_intraday(args.intraday, args.root, datetime.now(UTC))

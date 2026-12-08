@@ -290,17 +290,19 @@ def test_a_revised_bar_is_a_problem_line_without_numbers(record: tuple[Path, Pat
     trail, code = record
     day = date(2026, 11, 5)
     now = PRIVATE_RUNS[-1] + timedelta(days=1)
+    # The detail, as the desktop's private ledger gets it (`publish.compare`): file and day only.
+    detail = publish.compare(trail, SALT)  # before the run: nothing revised yet
+    assert detail == []
     problems = daily_job(trail, code, now, SECRET, market({day: 0.37}))
-    revised = [p for p in problems if "digest differs" in p]
-    assert {p.split(":")[0] for p in revised} == {
-        f"{s} 2026-11-05" for s in ("SPY", "QQQ", "GLD", "TLT")
-    }
-    assert not any(NUMBER.search(p.split(":", 1)[1]) for p in revised)
+    # The public lines are generic (private-publish-3, ruling (b)): the instrument, no day.
+    generic = {f"{s}: a data problem {publish.GENERIC_TAIL}" for s in ("SPY", "QQQ", "GLD", "TLT")}
+    assert generic <= set(problems)
+    assert not any(NUMBER.search(p) or "2026" in p for p in problems)
     # The revised version gets its own digest line (append-only), so the next run is quiet.
     spy = (trail / publish.digest_path(data.bars_path(Path(), "SPY"))).read_text()
     assert spy.count("2026-11-05 ") == 2
     again = daily_job(trail, code, now + timedelta(days=1), SECRET, market({day: 0.37}))
-    assert not [p for p in again if "digest differs" in p]
+    assert not generic & set(again)
 
 
 def test_without_the_secret_nothing_changes(tmp_path: Path) -> None:
@@ -393,3 +395,74 @@ def test_the_first_collector_run_continues_the_newest_rescued_store(tmp_path: Pa
     assert "intraday-200-1" in (base / "crypto-1h" / "XBTUSD.csv").read_text()
     assert (rescued / "crypto-1h" / "XBTUSD.csv").exists()  # copied, never moved
     assert "seeded_from" not in desktop.collect(base, now + timedelta(hours=1), get, rescued)
+
+
+# --- private-publish-3: close lines and generic failure lines ---
+
+
+def test_a_book_that_leaves_live_gets_one_close_line_then_nothing(
+    record: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from grimstrade.strategies import DISCRETE
+
+    trail, code = record
+    live = {k: v for k, v in run_daily.LIVE.items() if k != "risk_parity"}
+    monkeypatch.setattr(run_daily, "LIVE", live)
+    now = PRIVATE_RUNS[-1] + timedelta(days=1)
+    assert daily_job(trail, code, now, SECRET, market()) == []
+    rows = [r for r in ledger.decisions(trail) if r["strategy"] == "risk_parity"]
+    assert rows[-1]["kind"] == publish.CLOSE
+    assert [r.get("kind") for r in rows].count(publish.CLOSE) == 1
+    assert set(rows[-1]) == {"time", "strategy", "kind", "data_through", "commitment"}
+    # The close commitment opens from the ledger alone and pins the last decision.
+    opened, unopened = publish.reopen(trail, SALT, data.load_all(trail), live, DISCRETE)
+    assert unopened == []
+    assert opened[rows[-1]["commitment"]]["last"] == rows[-2]["commitment"]
+    # Then nothing: later runs write no line for the closed book.
+    assert daily_job(trail, code, now + timedelta(days=1), SECRET, market()) == []
+    assert [r for r in ledger.decisions(trail) if r["strategy"] == "risk_parity"] == rows
+
+
+def test_public_failure_lines_are_generic() -> None:
+    from grimstrade.strategies import LIVE
+
+    tail = publish.GENERIC_TAIL
+    cases = {
+        "reconcile risk_parity: state: 3 fills, the replay has 4": f"reconcile: a check of the "
+        f"record failed {tail}",
+        "ts_momentum: ZeroDivisionError at 0.53": f"ts_momentum: a problem with this book's "
+        f"decision {tail}",
+        "data/bars/SPY.csv: every re-fetched row differs from its digest": f"SPY: a data "
+        f"problem {tail}",
+        "SPY 2026-11-05: the source's row differs (digest differs)": f"SPY: a data problem {tail}",
+        "TLT: dividends not fetched: p2: the request failed (HTTP 500)": f"TLT: a data problem "
+        f"{tail}",
+        "rates not fetched: treasury: HTTP 503": f"rates: a data problem {tail}",
+        "Traceback (most recent call last):": f"a problem in the run {tail}",
+    }
+    for line, want in cases.items():
+        assert publish.generic(line, LIVE) == want
+
+
+def test_a_reconcile_failure_publishes_no_count(
+    record: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Ruling (b): the inverting review's case, "N fills, the replay has M", becomes a generic
+    line in `ledger/problems.jsonl` and in the Actions log's failure stream."""
+    from grimstrade import reconcile
+
+    trail, code = record
+    monkeypatch.setattr(reconcile, "check_state", lambda *a, **k: [
+        "reconcile sixty_forty: state: 17 fills, the replay has 18"])  # fmt: skip
+    problems = daily_job(trail, code, PRIVATE_RUNS[-1] + timedelta(days=1), SECRET, market())
+    assert problems == [f"reconcile: a check of the record failed {publish.GENERIC_TAIL}"]
+    last = json.loads((trail / ledger.PROBLEMS).read_text().splitlines()[-1])
+    assert last["problems"] == problems
+    import io
+
+    sink = io.StringIO()
+    stream = publish.Generic(sink, run_daily.LIVE)
+    stream.write("FAILED reconcile sixty_forty: 17 fills, the replay has 18\nsixty_")
+    stream.write("forty: FAILED weights 0.61\n")
+    stream.flush()
+    assert "17" not in sink.getvalue() and "0.61" not in sink.getvalue()

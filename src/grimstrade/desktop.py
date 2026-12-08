@@ -56,7 +56,18 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from grimstrade import data, intraday, ledger, marketdata, publish, rates, report, sources, weekly
+from grimstrade import (
+    data,
+    intraday,
+    ledger,
+    marketdata,
+    publish,
+    rates,
+    reconcile,
+    report,
+    sources,
+    weekly,
+)
 from grimstrade.strategies import DISCRETE, LIVE
 
 LOCAL = Path(__file__).resolve().parents[2] / "local.toml"
@@ -255,6 +266,8 @@ def rebuild(
         "state_matches_runner": publish.commitment(salt, state) == last["state"],
         "row_problems": publish.compare(root, salt),
         "unopened": unopened,
+        # The detail the public problem lines leave out (private-publish-3): the record checks.
+        "reconcile": reconcile.check_state(root, results, state=state),
     }
     (out / "state.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
     daily = out / "daily"

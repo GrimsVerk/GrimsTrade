@@ -228,31 +228,63 @@ def check_decision(r: Mapping[str, object]) -> list[str]:
     allowed = {"time", "strategy", "kind", "data_through", "commitment", "state", "code",
                "code_hash"}  # fmt: skip
     bad = [f"field {k}" for k in set(r) - allowed]
+    kind = "discrete" if r["strategy"] in DISCRETE else "continuous"
     ok = (
-        TIME.match(str(r["time"])) and r["strategy"] in LIVE and dates_of(r["data_through"])
-        and is_hex(r["commitment"], 64) and is_hex(r.get("code_hash", "0"))
-        and is_hex(r.get("code", "0"))
-        and r["kind"] == ("discrete" if r["strategy"] in DISCRETE else "continuous")
+        TIME.match(str(r["time"])) and isinstance(r["strategy"], str)
+        and dates_of(r["data_through"]) and is_hex(r["commitment"], 64)
+        and is_hex(r.get("code_hash", "0")) and is_hex(r.get("code", "0"))
+        and (r["kind"] == kind and r["strategy"] in LIVE
+             or r["kind"] == publish.CLOSE and "state" not in r and "code_hash" not in r)
     )  # fmt: skip
     if "state" in r:
         ok = ok and r["kind"] == "discrete" and bool(LABEL.match(str(r["state"])))
     return bad if ok else [*bad, f"a value in {sorted(r)}"]
 
 
+BAND = re.compile(r"^([+-]\d{1,3}) to ([+-]\d{1,3})%$")
+PERIOD = {"M": re.compile(r"^\d{4}-\d{2}$"), "Q": re.compile(r"^\d{4}-Q[1-4]$")}
+
+
+def tables(text: str) -> list[tuple[str, list[str], list[list[str]]]]:
+    """[(kind "M"/"Q", header, rows)] of the public summary's tables."""
+    out: list[tuple[str, list[str], list[list[str]]]] = []
+    block: list[str] = []
+    for line in [*text.splitlines(), ""]:
+        if line.startswith("|"):
+            block.append(line)
+            continue
+        if block:
+            header = [c.strip() for c in block[0].strip("|").split("|")]
+            rows = [[c.strip() for c in r.strip("|").split("|")] for r in block[2:]]
+            kind = "Q" if header[1:] and PERIOD["Q"].match(header[1]) else "M"
+            out.append((kind, header, rows))
+            block = []
+    return out
+
+
 def check_monthly(text: str) -> list[str]:
-    """The public summary: prose, then one table of months x books, each cell a whole percent
-    or '-'. Outside the table no number but a year or a month name's year."""
+    """The public summary (private-publish-3): prose, then a quarterly table (5-point bands,
+    books with a P2 instrument) and a monthly one (whole percent, books of coins and cash only).
+    Each cell is its period's figure or '-'. Outside the tables no number at all."""
     bad = []
-    rows = [x for x in text.splitlines() if x.startswith("|")]
-    header = [c.strip() for c in rows[0].strip("|").split("|")]
-    assert header[0] == "Strategy" and all(re.match(r"^\d{4}-\d{2}$", c) for c in header[1:])
-    for row in rows[2:]:
-        cells = [c.strip() for c in row.strip("|").split("|")]
-        bad += [c for c in cells[1:] if not (c == "-" or PCT.match(c))]
-        name = cells[0].removesuffix(" (yardstick)")  # a fixed plain name, never a figure
-        bad += [] if name in weekly.PLAIN.values() or name in LIVE else [cells[0]]
+    for kind, header, rows in tables(text):
+        assert header[0] == "Strategy" and all(PERIOD[kind].match(c) for c in header[1:])
+        for cells in rows:
+            name = cells[0].removesuffix(" (yardstick)")  # a fixed plain name, never a figure
+            book = next((b for b, p in weekly.PLAIN.items() if p == name), name)
+            bad += [] if book in weekly.PLAIN or book in LIVE else [cells[0]]
+            if weekly.schedule(book)[0] != kind:
+                bad.append(f"{cells[0]} in the {kind} table")
+            for c in cells[1:]:
+                if c == "-":
+                    continue
+                m = BAND.match(c)
+                if kind == "M":
+                    bad += [] if PCT.match(c) else [c]
+                elif not m or int(m[2]) - int(m[1]) != weekly.BAND or int(m[1]) % weekly.BAND:
+                    bad.append(c)
     prose = "\n".join(x for x in text.splitlines() if not x.startswith("|"))
-    bad += [n for n in re.findall(r"\d[\d.,]*", prose) if not re.match(r"^\d{4}$", n)]
+    bad += re.findall(r"\d[\d.,]*", prose)
     return bad
 
 
@@ -319,6 +351,12 @@ def test_the_allowlist_catches_what_it_must() -> None:
     assert check_monthly(table) == []
     assert check_monthly(table.replace("+3%", "+3.2%")) == ["+3.2%"]
     assert check_monthly(table + "\nAs of the week to 2026-12-04: 1.07\n") != []
+    quarter = ("# Q\n\nText.\n\n| Strategy | 2026-Q4 |\n|---|---:|\n"
+               "| Hold the US stock market (SPY) (yardstick) | +5 to +10% |\n")  # fmt: skip
+    assert check_monthly(quarter) == []
+    assert check_monthly(quarter.replace("+5 to +10%", "+6%")) == ["+6%"]  # whole percent
+    assert check_monthly(quarter.replace("+5 to +10%", "+5 to +7%")) == ["+5 to +7%"]
+    assert check_monthly(quarter.replace("2026-Q4", "2026-12")) != []  # SPY is not monthly
 
 
 def test_a_continuous_line_holds_no_number_to_invert(trails: tuple[Path, Path]) -> None:
@@ -406,25 +444,22 @@ def test_a_discrete_label_says_only_which_side_of_its_threshold() -> None:
 # --- 6. yardsticks ---
 
 
-def test_the_yardsticks_publish_monthly_whole_percent_only(trails: tuple[Path, Path]) -> None:
-    """Buy and hold: equity = price. Their public figures are the whole-percent month cells, no
-    finer: the summary's table has one column per calendar month and nothing else numeric."""
+def test_the_yardsticks_publish_only_what_the_schedule_allows(trails: tuple[Path, Path]) -> None:
+    """Buy and hold: equity = price. The coin yardstick (public prices only) has whole-percent
+    month cells; the ETF yardsticks only quarterly 5-point bands, and none before a complete
+    quarter of private record (this record has none: the switch is late in November)."""
     one, _ = trails
     text = (one / "reports" / "weekly.md").read_text()
     assert check_monthly(text) == []
-    rows = {r.split("|")[1].strip(): r for r in text.splitlines() if r.startswith("| ")}
-    yard = [r for name, r in rows.items() if "(yardstick)" in name]
-    assert len(yard) == len(BENCHMARKS)
-    header = next(x for x in text.splitlines() if x.startswith("| Strategy"))
-    months = [c.strip() for c in header.strip("|").split("|")[1:]]
-    assert "2026-12" in months and "2027-01" not in months  # January is not complete
-    for r in yard:
-        cells = [c.strip() for c in r.strip("|").split("|")[1:]]
-        assert cells[months.index("2026-12")] != "-"
-    # Whole percent: of a month-end price known to the reader exactly, the month's cell leaves
-    # an interval 1% of the price wide (+-0.5%); nothing public narrows it.
-    assert all(PCT.match(c.strip()) or c.strip() == "-" for r in yard
-               for c in r.strip("|").split("|")[2:])  # fmt: skip
+    found = {kind: (header, rows) for kind, header, rows in tables(text)}
+    header, rows = found["M"]
+    assert "2026-12" in header and "2027-01" not in header  # January is not complete
+    btc = next(r for r in rows if r[0].startswith(weekly.PLAIN["buy_hold_btc"]))
+    assert btc[header.index("2026-12")] != "-"
+    names = [r[0] for r in rows]
+    for b in BENCHMARKS:
+        assert any(n.startswith(weekly.PLAIN[b]) for n in names) == (b in weekly.P2_FREE)
+    assert "Q" not in found  # no complete private quarter yet
 
 
 # --- 7. opening a commitment ---
