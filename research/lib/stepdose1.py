@@ -173,13 +173,14 @@ class Design:
 
 
 def load() -> tuple[Design, np.ndarray, dict[int, float], dict]:  # pragma: no cover
+    import snaps
     import wide53 as w
     import wide57 as w57
 
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    vix = w.parse_cboe((root / w57.CBOE / "VIX_History.csv").read_text())
+    vix = w.parse_p10((root / snaps.p10_index("VIX")).read_text())
     spy = w.yahoo(root, "SPY")  # the cached file, read as cached; no request
     d93, when93 = w57.weekly(w57.daily_stat(vix, w57.hill))
     rows = w57.rows_from([spy], when93, w57.W93_FIRST, w57.W93_LAST)

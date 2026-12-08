@@ -247,7 +247,7 @@ def parse_mof(text: str) -> dict[date, dict[float, float]]:
     return out
 
 
-def parse_swea(text: str) -> dict[date, float]:
+def parse_p11(text: str) -> dict[date, float]:
     """Riksbank SWEA observations JSON: [{date, value}, ...]."""
     return {
         date.fromisoformat(o["date"]): float(o["value"])
@@ -386,12 +386,12 @@ def curve(cc: str) -> tuple[str, Curve]:  # pragma: no cover - needs the cache
             0.25: "SETB3MBENCH",
         }
         return "par", _stack(
-            {n: month_end(parse_swea(_read(f"se/{s}.json"))) for n, s in ids.items()}
+            {n: month_end(parse_p11(_read(f"se/{s}.json"))) for n, s in ids.items()}
         )
     if cc == "DE":
         ids = {5.0: "DEGVB5Y", 10.0: "DEGVB10Y"}
         return "par", _stack(
-            {n: month_end(parse_swea(_read(f"se/{s}.json"))) for n, s in ids.items()}
+            {n: month_end(parse_p11(_read(f"se/{s}.json"))) for n, s in ids.items()}
         )
     if cc == "NO":
         p = root() / "no" / "government-bonds-synthetic-business-day.xlsx"

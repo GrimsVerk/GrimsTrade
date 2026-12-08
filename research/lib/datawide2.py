@@ -203,7 +203,7 @@ def parse_imm_rows(
     return out
 
 
-def parse_yale_nyse(text: str, column: str = "2020 Index Returns") -> Monthly:
+def parse_p1_nyse(text: str, column: str = "2020 Index Returns") -> Monthly:
     """Goetzmann-Ibbotson-Peng NYSE price-weighted index 1815-1925 (a CSV file named .xls)."""
     names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     mon = {m: i for i, m in enumerate(names, 1)}

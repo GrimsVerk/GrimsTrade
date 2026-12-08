@@ -34,7 +34,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import wide53 as w  # noqa: E402
-from snaps import CBOE_PIN  # noqa: E402
+from snaps import p10_index  # noqa: E402
 from wide11_events import dropped  # noqa: E402
 from wide27 import null_stats  # noqa: E402
 from wide28 import fit  # noqa: E402
@@ -123,7 +123,7 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     res = w.run_gate(g)
     cells: list[tuple[str, float, float, int]] = []
-    vix_px = w.parse_cboe((root / CBOE_PIN / "VIX_History.csv").read_text())
+    vix_px = w.parse_p10((root / p10_index("VIX")).read_text())
 
     def lnvix(t: date) -> dict[str, float] | None:
         i = vix_px.idx_le(t)

@@ -3,13 +3,13 @@
     uv run python research/lib/rail1.py before        # card's before-scoring table only
     uv run --with xlrd python research/lib/rail1.py run [--log]
 
-Card: research/cards/rail-1.md (with its amendment). Data: NBER Macrohistory m11005 (Macaulay
-1938, American railroad stock prices, 01/1855-), read from
-the pinned hand download `<cache_root>/<snaps.MANUAL_NBER_PIN>/m11005.dat` (data.nber.org
+Card: research/cards/rail-1.md (with its amendment). Data: publisher D (private dataset P15)
+series m11005 (Macaulay 1938, American railroad stock prices, 01/1855-), read from
+the pinned hand download `<cache_root>/<snaps.p15_manual_dir()>/m11005.dat` (the host
 disallows scripts; rail-2). The own-vol path reads the byte-identical copy in
-`<cache_root>/e4-indep-1/nber/` through the shared `e4indep1_data.nber`; both must carry
+`<cache_root>/<e4indep1_data.rect_dir()>/` through the shared `e4indep1_data.p15`; both must carry
 `SHA256`. The cached m11005a is a smoothed curve (lag-1 acf +0.96) and is refused by
-`check_raw`. Only levels 1857-01 (FIRST_YM, NBER doc: 1855-1856 are an unreliable unweighted
+`check_raw`. Only levels 1857-01 (FIRST_YM, P15 doc: 1855-1856 are an unreliable unweighted
 splice) to 1870-12 are used (card addendum `cards/rail-2.md`).
 
 Test 1 reuses `insure1709` unchanged (rule, episodes, controls, rotations, AR(1) and block
@@ -51,8 +51,8 @@ OUT = harness.RESEARCH / "results" / "rail-1.md"
 OUT_JSON = harness.RESEARCH / "results" / "rail-1.json"
 UK_K, UK_N = 7, 7  # insure-1709-1 (#212): UK shares 1710-1866, 25% falls lost less
 # lo = first return month: `load_segs` bases it on the level of the month before (FIRST_YM)
-RAIL = ei.Spec("US", "P4", f"nber:{SID}", GAP, date(1857, 2, 1), date(1870, 12, 1))
-RAIL5 = ei.Spec("US-RR", "P4", f"nber:{SID}", GAP, date(1857, 2, 1), date(1870, 12, 1))
+RAIL = ei.Spec("US", "P4", f"p15:{SID}", GAP, date(1857, 2, 1), date(1870, 12, 1))
+RAIL5 = ei.Spec("US-RR", "P4", f"p15:{SID}", GAP, date(1857, 2, 1), date(1870, 12, 1))
 PERIOD = iu.Period(
     "rail", "Macaulay railroads (value-weighted, time-averaged)", 0, LAST_YM, False, "averaged"
 )
@@ -66,21 +66,21 @@ Levels = dict[int, float]
 def levels(root: Path, last: int = LAST_YM, sid: str = SID, sha: str | None = SHA256) -> Levels:
     """Levels {ym: value} of `sid` from FIRST_YM up to `last` (ym = year * 12 + month - 1).
 
-    Read from the pinned hand download; the copy the own-vol path reads (`ed.nber`) must be
+    Read from the pinned hand download; the copy the own-vol path reads (`ed.p15`) must be
     the same file (`sha`: both copies must carry it; None skips the check, tests only)."""
-    path = root / snaps.MANUAL_NBER_PIN / f"{sid}.dat"
-    twin = root / "e4-indep-1" / "nber" / f"{sid}.dat"
+    path = root / snaps.p15_manual_dir() / f"{sid}.dat"
+    twin = root / ed.rect_dir() / f"{sid}.dat"
     for p in (path, twin):
         if not p.exists():
             raise FileNotFoundError(
-                f"{p} missing: download {ed.NBER_URL.format(sid=sid)} (and docs/{sid}.txt) by "
-                "hand in a browser; data.nber.org disallows scripts"
+                f"{p} missing: the CoS browser agent downloads P15 file {sid}.dat (and its doc) "
+                "by hand; the host disallows scripts"
             )
     digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (path, twin)}
     if len(digests) != 1 or (sha is not None and digests != {sha}):
         raise ValueError(f"{path} and {twin} differ or do not match the pinned sha256")
     text = path.read_text(encoding="latin-1")
-    lev = {m: v for m, v in ed.parse_nber(text).items() if FIRST_YM <= m <= last}
+    lev = {m: v for m, v in ed.parse_p15(text).items() if FIRST_YM <= m <= last}
     check_raw(lev)
     return lev
 

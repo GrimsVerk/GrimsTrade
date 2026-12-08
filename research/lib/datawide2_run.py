@@ -21,7 +21,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datawide2 as dw  # noqa: E402
-from snaps import DATA_WIDE2_YALE_PIN  # noqa: E402
+from snaps import p1_file  # noqa: E402
+
+from grimstrade import privdata  # noqa: E402
 
 OUT = dw.ROOT / "research" / "results"
 
@@ -54,10 +56,9 @@ def load_all() -> dict[str, list[dw.Monthly]]:
     w2 = root / "data-wide-2"
     src: dict[str, list[dw.Monthly]] = {}
 
-    # Yale ICF
-    y = root / DATA_WIDE2_YALE_PIN
-    with zipfile.ZipFile(y / "Totaldata.zip") as z:
-        text = z.read("Totaldata.csv").decode("utf-8", errors="replace")
+    # private dataset P1
+    with zipfile.ZipFile(root / p1_file("bonds_zip")) as z:
+        text = z.read(privdata.text("P1", "bonds_member")).decode("utf-8", errors="replace")
     rows = list(csv.DictReader(io.StringIO(text)))
     src["Yale IMM government bonds 1869-1929"] = dw.parse_imm_rows(rows, "Government Bond")
     src["Yale IMM common stocks 1869-1929 (file truncated)"] = dw.parse_imm_rows(
@@ -71,10 +72,10 @@ def load_all() -> dict[str, list[dw.Monthly]]:
     )
     import xlrd  # dev dependency
 
-    sh = xlrd.open_workbook(str(y / "SPSENYSE18651917ind.xls")).sheet_by_index(0)
+    sh = xlrd.open_workbook(str(root / p1_file("spse_index"))).sheet_by_index(0)
     spse = dw.parse_spse_nyse([sh.row_values(i) for i in range(sh.nrows)])
     src["Yale St Petersburg SE 1865-1917"] = [spse[1]]
-    nyse = dw.parse_yale_nyse((y / "Price-Weighted-Index-Returns-2020-08-20.xls").read_text())
+    nyse = dw.parse_p1_nyse((root / p1_file("nyse_index")).read_text())
     src["Yale NYSE 1815-1925"] = [nyse]
 
     # Norges Bank HMS

@@ -1,6 +1,6 @@
 """insure-3 (research/lib/insure3.py): data alignment, the trend rule without look-ahead, the mix.
 
-- CBOE and Yahoo parsers keep nothing after the cut-off, whatever the file holds.
+- P10 and Yahoo parsers keep nothing after the cut-off, whatever the file holds.
 - `align` carries the last level over a missing session and refuses a missing first day.
 - `splice` joins two total-return series on the joining day's own return.
 - Bills accrue the yield seen before the session, per calendar day.
@@ -70,7 +70,7 @@ def _level(n: int) -> list[float]:
 
 def test_parsers_cut_at_last(ins: ModuleType) -> None:
     text = "DATE,PPUT\n10/30/2025,10.0\n10/31/2025,11.0\n11/03/2025,12.0\nbad,line\n"
-    got = ins.parse_cboe(text)
+    got = ins.parse_p10(text)
     assert got == {date(2025, 10, 30): 10.0, date(2025, 10, 31): 11.0}
     ts = [int(datetime(2025, 10, d, 14, 30, tzinfo=UTC).timestamp()) for d in (30, 31)]
     ts.append(int(datetime(2025, 11, 3, 14, 30, tzinfo=UTC).timestamp()))

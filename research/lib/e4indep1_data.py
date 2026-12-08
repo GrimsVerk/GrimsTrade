@@ -3,9 +3,10 @@
 Pure parsing plus one polite fetch; no rule, no statistic. Raw files stay in the local cache
 (`<cache_root>/e4-indep-1/`), never in git.
 
-- NBER Macrohistory, chapter XI (securities markets), rectangular files
-  `https://data.nber.org/databases/macrohistory/rectdata/11/<id>.dat`, lines "YYYY MM value"
-  with "." for a missing month. Keyless; the NBER asks for attribution.
+- Publisher D (private dataset P15; terms unread), chapter XI (securities markets),
+  rectangular files `<id>.dat` held in the cache folder named in the private registry
+  (`[P15] rect_dir`, `grimstrade.privdata`), lines "YYYY MM value" with "." for a missing month.
+  No scripted fetch: the host's robots.txt disallows scripts, and P15 gets no new downloads.
 - Shiller `ie_data.xls` (already cached by earlier lanes; `wide21_events.parse_shiller`).
 - Kenneth R. French, international country files (cached by data-long-4): column `Mkt`,
   value-weight USD return with dividends, in percent.
@@ -28,9 +29,9 @@ from pathlib import Path
 
 from snaps import DATA_LONG4_FRENCH_PIN, SHILLER_PIN
 
-NBER_URL = "https://data.nber.org/databases/macrohistory/rectdata/11/{sid}.dat"
-NBER_DOC = "https://data.nber.org/databases/macrohistory/rectdata/11/docs/{sid}.txt"
-NBER_IDS = ("m11025a", "m11012a", "m11012b", "m11012c", "m11023a", "m11023b", "m11024")
+from grimstrade import privdata
+
+P15_IDS = ("m11025a", "m11012a", "m11012b", "m11012c", "m11023a", "m11023b", "m11024")
 UA = "research-script/1.0 (keyless public data)"
 SHILLER = f"{SHILLER_PIN}/ie_data.xls"
 FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
@@ -47,8 +48,8 @@ def month_of(k: int) -> date:
     return date(k // 12, k % 12 + 1, 1)
 
 
-def parse_nber(text: str) -> dict[int, float]:
-    """{month index: level} from an NBER rectdata file; "." and non-positive values skipped."""
+def parse_p15(text: str) -> dict[int, float]:
+    """{month index: level} from a P15 rectangular file; "." and non-positive values skipped."""
     out: dict[int, float] = {}
     for line in text.splitlines():
         p = line.split()
@@ -156,23 +157,16 @@ def shiller_total(root: Path, cut: date) -> dict[int, float]:
     return out
 
 
-def nber(root: Path, sid: str) -> dict[int, float]:
-    return parse_nber((root / "e4-indep-1" / "nber" / f"{sid}.dat").read_text(encoding="latin-1"))
+def rect_dir() -> str:
+    """P15's held chapter XI copies, relative to the cache root (`[P15] rect_dir`)."""
+    return privdata.text("P15", "rect_dir")
 
 
-def fetch(root: Path, ids: Iterable[str] = NBER_IDS) -> None:
-    """Fetch the NBER files once (2 s between calls); existing files are kept."""
-    d = root / "e4-indep-1" / "nber"
-    d.mkdir(parents=True, exist_ok=True)
-    for sid in ids:
-        for url, suf in ((NBER_URL, ".dat"), (NBER_DOC, ".txt")):
-            f = d / f"{sid}{suf}"
-            if f.exists():
-                continue
-            out = subprocess.run(
-                ["curl", "-sS", "-f", "-m", "60", "-A", UA, url.format(sid=sid)],
-                check=True,
-                capture_output=True,
-            )
-            f.write_bytes(out.stdout)
-            time.sleep(2)
+def p15(root: Path, sid: str) -> dict[int, float]:
+    return parse_p15((root / rect_dir() / f"{sid}.dat").read_text(encoding="latin-1"))
+
+
+def fetch(root: Path, ids: Iterable[str] = P15_IDS) -> None:
+    """Retired: P15 gets no new downloads (private registry ruling 2026-12-08) and its host
+    disallows scripts. The held files stay in the cache; nothing is fetched."""
+    raise SystemExit(f"P15 ({len(tuple(ids))} files): private dataset, no scripted fetch")

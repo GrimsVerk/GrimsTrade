@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import harness  # noqa: E402
 import numpy as np  # noqa: E402
+import snaps  # noqa: E402
 from survey5_live import (  # noqa: E402
     LAST_MONTH,
     Month,
@@ -135,9 +136,9 @@ def fund(root: Path, t: str, rf: Series) -> Series:
     return {k: v for k, v in s.items() if FIRST.get(t, (0, 0)) <= k <= LAST.get(t, LAST_MONTH)}
 
 
-def cboe(root: Path, name: str, rf: Series) -> Series:
+def p10(root: Path, name: str, rf: Series) -> Series:
     last: dict[Month, float] = {}
-    with (root / "downloads" / "survey-6" / "cboe" / f"{name}.csv").open() as f:
+    with (root / "downloads" / "survey-6" / snaps.p10_folder() / f"{name}.csv").open() as f:
         for row in csv.DictReader(f):
             d = datetime.strptime(row["DATE"], "%m/%d/%Y").date()
             if row[name]:
@@ -384,7 +385,7 @@ def main() -> None:
     out += ["", "## 4. CBOE option-writing indexes (paper: no fees, no costs)", "",
             "| Index | Window | Months | Sharpe | VFINX | Gap | Corr VFINX | Max DD | VFINX DD |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
-    idx = {n: cboe(root, n, rf) for n in INDEXES}
+    idx = {n: p10(root, n, rf) for n in INDEXES}
     for n, s in idx.items():
         for label, w in (
             ("own file", (min(s), LAST_MONTH)),

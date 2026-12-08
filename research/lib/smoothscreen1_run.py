@@ -31,12 +31,12 @@ from snaps import (  # noqa: E402
     DATA_LONG3_YAHOO_PIN,
     DATA_LONG4_ALFRED_PIN,
     DATA_LONG4_FRENCH_PIN,
-    DATA_WIDE2_YALE_PIN,
     FRENCH_GSY_PIN,
     FRENCH_PIN,
     INSURE2_RAW_PIN,
     SHILLER_PIN,
     YAHOO_1D_PIN,
+    p1_file,
 )
 
 RESULTS = HERE.parent / "results"
@@ -235,7 +235,7 @@ def load_schwert(root: Path) -> list[Item]:
     ]
 
 
-NBER = {
+P15_SERIES = {  # publisher D (private dataset P15), chapter XI
     "m11005a": ("US railroads (Macaulay)", [("1857-1870", 1857, 1870), ("1871-1929", 1871, 1929)]),
     "m11007": ("US NYSE common stocks (Frickey)", [("1902-1923", 1902, 1923)]),
     "m11012a": ("GB industrial shares (end month)", [("1867-1914", 1867, 1914)]),
@@ -254,15 +254,15 @@ NBER = {
 }
 
 
-def load_nber(root: Path) -> list[Item]:
+def load_p15(root: Path) -> list[Item]:
     import e4indep1_data as ed
 
     out = []
-    for sid, (name, pers) in NBER.items():
-        f = root / "e4-indep-1/nber" / f"{sid}.dat"
+    for sid, (name, pers) in P15_SERIES.items():
+        f = root / ed.rect_dir() / f"{sid}.dat"
         if not f.exists():
             continue
-        d = ed.parse_nber(f.read_text())
+        d = ed.parse_p15(f.read_text())
         refs: list[tuple[str, bool]] = []
         if sid in ("m11005a", "m11025a", "m11007"):
             refs = [
@@ -767,14 +767,13 @@ def december(it: Item, group: str, name: str) -> Item:
     return Item(group, name, "A", "price", lev, [("all", 0, 3000)])
 
 
-def load_yale(root: Path) -> list[Item]:
+def load_p1(root: Path) -> list[Item]:
     import datawide2 as dw
     import xlrd
 
-    y = root / DATA_WIDE2_YALE_PIN
-    sh = xlrd.open_workbook(str(y / "SPSENYSE18651917ind.xls")).sheet_by_index(0)
+    sh = xlrd.open_workbook(str(root / p1_file("spse_index"))).sheet_by_index(0)
     a = dw.parse_spse_nyse([sh.row_values(i) for i in range(sh.nrows)])
-    ny = dw.parse_yale_nyse((y / "Price-Weighted-Index-Returns-2020-08-20.xls").read_text())
+    ny = dw.parse_p1_nyse((root / p1_file("nyse_index")).read_text())
     note = "Yale ICF: screen statistic only (owner ruling on the terms pending)"
     return [
         Item(
@@ -816,7 +815,7 @@ def load_pooled_indices(root: Path) -> list[Item]:
 LOADERS: list[tuple[str, Callable[[Path], list[Item]]]] = [
     ("Shiller", load_shiller),
     ("Schwert", load_schwert),
-    ("NBER", load_nber),
+    ("NBER", load_p15),
     ("BoE", load_boe),
     ("Norges Bank", load_norges),
     ("SNB", load_snb),
@@ -829,7 +828,7 @@ LOADERS: list[tuple[str, Callable[[Path], list[Item]]]] = [
     ("Yahoo", load_yahoo),
     ("Damodaran", load_damodaran),
     ("JST", load_jst),
-    ("Yale ICF", load_yale),
+    ("Yale ICF", load_p1),
 ]
 
 

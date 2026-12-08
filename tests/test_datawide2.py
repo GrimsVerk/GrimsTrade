@@ -120,9 +120,9 @@ def test_labelled_columns_yields_and_the_cut() -> None:
     assert dw.find_col(rows, "GOV") == 1
 
 
-def test_yale_files() -> None:
+def test_p1_files() -> None:
     dw = _dw()
-    nyse = dw.parse_yale_nyse(
+    nyse = dw.parse_p1_nyse(
         '"","2015 Index Returns","2020 Index Returns"\n"Feb-1815",-0.02,-0.1\n"Mar-1815",0.0,0.5\n'
     )
     assert nyse.months == [dw.ym(1815, 2), dw.ym(1815, 3)] and math.isclose(nyse.level[1], 135.0)

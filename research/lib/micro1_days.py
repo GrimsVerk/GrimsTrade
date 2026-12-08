@@ -2,7 +2,8 @@
 
     .venv/bin/python -I research/lib/micro1_days.py <cache root>
 
-Reads `<cache root>/alpaca/1m-sip/<SYM>/<YYYY-MM>.json` and `<cache root>/coinbase/1m/<pair>/
+Reads `<cache root>/<P2 minute_dir>/<SYM>/<YYYY-MM>.json` (private dataset P2; the folder comes from
+`<private_dir>/datasets.toml`, `private_dir` from the repo's gitignored `local.toml`) and `<cache root>/coinbase/1m/<pair>/
 <year>/*.json` (downloaded files: untrusted, so this script runs isolated and uses only the
 standard library and numpy) and writes `<cache root>/derived/micro-1/days.csv`, one row per
 asset and day, train period only. Nothing here is committed.
@@ -14,6 +15,7 @@ import csv
 import json
 import math
 import sys
+import tomllib
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -104,11 +106,19 @@ def tidy(ts: list[int], o: list[float], c: list[float]) -> tuple[np.ndarray, ...
     return t, np.array(o, float)[idx], np.array(c, float)[idx]
 
 
-def load_alpaca(root: Path, sym: str) -> tuple[np.ndarray, ...]:
+def p2_minute_dir() -> str:
+    """`[P2] minute_dir` of the private registry (stdlib only: this script runs isolated)."""
+    local = Path(__file__).resolve().parents[2] / "local.toml"
+    pdir = tomllib.loads(local.read_text()).get("private_dir", "")
+    reg = local.parent / Path(str(pdir)).expanduser() / "datasets.toml"
+    return str(tomllib.loads(reg.read_text())["P2"]["minute_dir"])
+
+
+def load_p2(root: Path, sym: str) -> tuple[np.ndarray, ...]:
     ts: list[int] = []
     o: list[float] = []
     c: list[float] = []
-    for f in sorted((root / "alpaca" / "1m-sip" / sym).glob("*.json")):
+    for f in sorted((root / p2_minute_dir() / sym).glob("*.json")):
         if f.stem > TRAIN_LAST.strftime("%Y-%m"):
             continue
         pages = json.loads(f.read_text())
@@ -153,7 +163,7 @@ def main(root: Path) -> None:
                     day_stats(ts, o, c, False, FULL_DAY), day_stats(ts, o, c, True, SESSION)
                 )
             else:
-                ts, o, c = load_alpaca(root, sym)
+                ts, o, c = load_p2(root, sym)
                 sess = day_stats(ts, o, c, True, SESSION)
                 table = rows(sess, sess)
             kept = [(d, v) for d, v in table if d <= TRAIN_LAST]

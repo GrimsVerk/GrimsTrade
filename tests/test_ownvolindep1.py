@@ -60,7 +60,7 @@ def test_build_concatenates_frozen_runs(
     np = pytest.importorskip("numpy")
     segs = _segs(ed, 200, 70, 1)
     monkeypatch.setattr(ei, "load_segs", lambda root, s, gap_all=None: segs)
-    spec = ei.Spec("X", "P4", "nber:x", 1)
+    spec = ei.Spec("X", "P4", "p15:x", 1)
     ms, shares = ov.build(Path("."), [spec])
     assert len(ms) == 1
     runs = [qc.run_monthly("X", "P4", s.months, np.array(s.r), 1, ei.COST) for s in segs]

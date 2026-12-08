@@ -12,7 +12,8 @@ Writes (raw files are untrusted data: parsed as JSON / CSV / zip only, never exe
   `<cache_root>/derived/survey-6/<TICKER>.csv` (date, close, adjclose);
 - `<cache_root>/downloads/survey-6/french/<name>.zip` (Ken French data library);
 - `<cache_root>/downloads/survey-6/aqr/<name>.xlsx` (AQR data sets);
-- `<cache_root>/downloads/survey-6/cboe/<name>.csv` (CBOE strategy benchmark indexes).
+- `<cache_root>/downloads/survey-6/<P10 lane_folder>/<name>.csv` (private dataset P10's strategy
+  benchmark indexes; held, no new downloads since the private registry ruling of 2026-12-08).
 """
 
 from __future__ import annotations
@@ -58,8 +59,6 @@ AQR = {
     "qmj": "Quality-Minus-Junk-Factors-Monthly.xlsx",
 }
 AQR_URL = "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/{f}"
-CBOE = ["BXM", "PUT"]
-CBOE_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{n}_History.csv"
 
 
 def yahoo(root: Path, tickers: list[str]) -> None:
@@ -111,7 +110,6 @@ def yahoo(root: Path, tickers: list[str]) -> None:
 def files(root: Path) -> None:
     jobs = [("french", n, FRENCH_URL.format(f=f), ".zip") for n, f in FRENCH.items()]
     jobs += [("aqr", n, AQR_URL.format(f=f), ".xlsx") for n, f in AQR.items()]
-    jobs += [("cboe", n, CBOE_URL.format(n=n), ".csv") for n in CBOE]
     for sub, name, url, ext in jobs:
         d = root / "downloads" / "survey-6" / sub
         d.mkdir(parents=True, exist_ok=True)

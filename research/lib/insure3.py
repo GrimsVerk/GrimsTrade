@@ -31,7 +31,7 @@ import harness  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import YAHOO_1D_PIN  # noqa: E402
+from snaps import YAHOO_1D_PIN, p10_folder  # noqa: E402
 
 from grimstrade.data import ETF, Bar  # noqa: E402
 
@@ -56,7 +56,7 @@ TRIES = harness.RESEARCH / "tries.md"
 # --- parsing (untrusted downloads, data only) ---
 
 
-def parse_cboe(text: str, last: date = LAST) -> dict[date, float]:
+def parse_p10(text: str, last: date = LAST) -> dict[date, float]:
     out: dict[date, float] = {}
     for line in text.splitlines()[1:]:
         cells = line.split(",")
@@ -304,7 +304,8 @@ def calendar_sharpe(r: np.ndarray, days: Sequence[date]) -> float:
 def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any]]:
     root = cache_root()
     raw = root / RAW
-    cboe = {n: parse_cboe((raw / "cboe" / f"{n}.csv").read_text()) for n in ("PPUT", *SIDE)}
+    sub = p10_folder()
+    p10 = {n: parse_p10((raw / sub / f"{n}.csv").read_text()) for n in ("PPUT", *SIDE)}
     tr_y = parse_yahoo(json.loads((raw / "yahoo" / "SP500TR.json").read_text()))
     yd = root / YAHOO_1D_PIN
     gspc = parse_yahoo(json.loads((yd / "^GSPC.json").read_text()))
@@ -327,7 +328,7 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
         "from": common[0], "to": common[-1],
     }  # fmt: skip
     # warm-up sessions: the TR index's own days before BASE; window: PPUT's days
-    pput = cboe["PPUT"]
+    pput = p10["PPUT"]
     win = sorted(d for d in pput if BASE <= d <= LAST)
     warm = sorted(d for d in tr if WARM <= d < BASE)
     full = warm + win
@@ -350,7 +351,7 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
         "trend@cash0": rule, "mix@cash0": mix(days, rule, r_pp),
     }  # fmt: skip
     for n in SIDE:
-        lv = cboe[n]
+        lv = p10[n]
         first = max(SIDE_FIRST.get(n, min(lv)), min(lv))
         # first full month: from the last session of the month the index starts in
         nxt = date(first.year + first.month // 12, first.month % 12 + 1, 1)
@@ -428,12 +429,12 @@ def tries_rows(days: list[date], s: dict[str, np.ndarray], chk: dict[str, Any]) 
         ("tsmom12-spx-tr-bills@insure3", "trend", "robustness", f"{chk['trend_flips_yr']:.2f}"),
         ("tsmom12-spx-tr-cash0@insure3", "trend@cash0", "robustness",
          f"{chk['trend_flips_yr']:.2f}"),
-        ("cboe-pput@insure3", "PPUT", "baseline", "12.00"),
+        ("p10-pput@insure3", "PPUT", "baseline", "12.00"),
         ("mix50-tsmom12-pput-bills@insure3", "mix", "robustness", "-"),
         ("mix50-tsmom12-pput-cash0@insure3", "mix@cash0", "robustness", "-"),
     ]  # fmt: skip
     for n in SIDE:
-        spec.append((f"cboe-{n.lower()}@insure3", n, "baseline", "12.00"))
+        spec.append((f"p10-{n.lower()}@insure3", n, "baseline", "12.00"))
     out = []
     for var, key, kind, turn in spec:
         r = s[key]
