@@ -2497,10 +2497,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE inputs-wide-1 (data survey, PR #436; `research/inputs-wide-1.md`): non-price inputs with a
   long real-time history. Open and cached (`~/data/grimstrade/inputs-wide-1/2026-12-08/`, manifest,
   never committed): Dallas Fed real-time OECD database (money and industrial production as printed
-  in MEI, 147 vintages 1962-1998, 13 money countries), Philadelphia Fed manufacturing survey
+  in MEI, up to 147 vintages 1962-1998, 23 money countries), Philadelphia Fed manufacturing survey
   (1968-, unadjusted answers unrevised), EC business and consumer surveys (1985-, 12-17 countries
-  from the 1980s, CC BY 4.0), FOMC Record of Policy Actions 1967-1992 (Board; release lag 90 / 45 /
-  about 30 days), CFO Survey expected S&P returns (2001-); TANKAN needs the BoJ API (use notice unread). Not
+  from the 1980s, CC BY 4.0), FOMC Record of Policy Actions 1967-1992 (272 PDFs; Board; release lag 90 / 45 /
+  about 30 days), CFO Survey expected S&P returns (2001-); TANKAN needs the BoJ API (use notice unread). 209 MB in all. Not
   free or unreadable: Z1-Z15 (private file). No free pre-1988 futures-implied policy path; no
   digitised COT before 1986. No statistic, no gate, counts unchanged.
   - WIDER: gate card on EC consumer confidence before country returns, 2006-2025 gating (sample
