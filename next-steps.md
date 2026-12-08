@@ -1774,7 +1774,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the start as "from its first decision with an active sigma" (SUMMARY now says "first active
     month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
 
-- DONE eng-latecron-1 (engineering audit of the live daily runner, PR #PRNUM;
+- DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
   unchanged, runner and workflow unchanged): late starts of `daily.yml` keep the record honest
   (decision stamped with the real start, bars closed by then, fills at the first open after; 0 of 48
