@@ -1578,3 +1578,19 @@ killed by their replications, W99 pending its replication R99 (queued as a lane,
 any number: another country's bank government-securities share against that market, pre-2008
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
+
+## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391) and #408; desktop run; proposed new, the lead decides)
+
+W105 `policy-surprise-drift` (market-implied policy surprises, a new input class; wide-11's F1
+waived by the lead for information-class lanes): 20-year constant-maturity par bond excess
+return (US Treasury par curve, minus the 3-month bill's carry) summed over days +2 .. +20 after
+each scheduled FOMC day, on the day-0 change of the 2-year par yield; OLS, HC1; 253 events
+1994-02-04 .. 2025-09-17; predicted b < 0. **Fails**: b +0.014 % per pp, t +0.00; rank 24 of 41
+shifted FOMC calendars (k = +-3 .. +-41 sessions, odd, whole event moved; median -0.26, SD 1.06,
+min -2.00) and 31 of 41 same-weekday non-FOMC draws (both gating; median -0.69, SD 0.80, min
+-2.72). Dose acf1 +0.06: no surrogate family. Regime line no flag. Shown cells all abs(t) <= 1.14.
+Downloads 0 bytes (all inputs cached); no Yahoo request; no FRED. Proposed: W105 new (policy-news
+drift); reviewer options: `ann-1`'s mechanism or bond time-series momentum. **As proposed: 138
+mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passes (W32, W36, W45,
+W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
+0.00072.** Record `policy-surprise-1.md`.
