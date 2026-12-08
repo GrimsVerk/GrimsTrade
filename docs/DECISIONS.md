@@ -4,7 +4,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
 
 - 2026-12-07 (desktop lead's call after the review of PR #360, built by lane `eng-dryline-1`;
   reversible by the owner): **Pre-window dry-run line: adopted in principle 2026-12-07 (#360),
-  implemented (this PR); descriptive only.** For every new single-series gate the dry run passes
+  implemented (PR #376); descriptive only.** For every new single-series gate the dry run passes
   `pre=gatenull6.pre_window_check(dose, rows, shifts, ts_shift, fit_t)` to `dry_run_line`, which
   appends one sentence to the #272 line: the dose's mean over the largest-shift span before the
   first gate row against its gate-row mean (in gate-row SD), the shifted family's median t and the
