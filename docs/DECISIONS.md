@@ -30,18 +30,24 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   FRED host. The live runner never used FRED (its bill rate: eng-runner-1, Treasury + H.15 file).
   (2) **No new use** of the cached FRED-origin files (about 1,000 files, 76 MB, 25 folders;
   `research/fred-exit-1.md` section 2): no new record, gate, replication, tally or lane reads them.
-  (3) They are **deleted by 2026-12-31**, each folder earlier as soon as its replacement from the
-  publisher is cached and checked; until then they are read only to check replacements and to
-  recompute results already published. This is a known, time-limited breach, chosen because
-  deleting today would break shared panels and tools running lanes use and leave about forty
-  records unreproducible before any replacement exists; it ends on that date. (4) **Recorded
-  verdicts stand** as historical results. The 22 cached copies of H.15 series equal the Board's
-  release file on every day (`research/fred-exit-1.md` section 4); records that read third-party
-  series via FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged
-  there, and none of the current claims rests on one (W53 and W73, the kill-only passes among
-  them, were killed by their replications); W99, an unreplicated kill-only pass on H.8 copies
-  held from FRED (public domain at the Board), is re-sourced and re-run first. From 2027-01-01 a record whose FRED inputs were not
-  re-sourced reads "inputs deleted under fred-exit-1; not reproducible from the cache". (5) Series
+  (3) **Quarantined from merge, deleted by 2026-12-10** (lead's call at review, replacing the
+  lane's proposal to keep them until 2026-12-31: the owner's rule is never to keep a disallowed
+  use knowingly, so no deliberate breach period). No code path reads the FRED-origin folders
+  except a single re-source checker that compares a publisher's replacement with the cached copy
+  as reproduction proof; the read-side gate in code is a follow-up lane (readers listed in
+  `research/fred-exit-1.md` section 5) and until then the rule holds by instruction. By
+  2026-12-10 (before the weekly reset) every FRED-origin file and everything derived from one is
+  deleted, replaced or not; re-sourcing lanes run before then, public-domain primary sources first
+  (Board H.15/H.8/Z.1/G.17/G.19/H.10, BEA, Census, BLS, DOL, EIA, Treasury), third-party
+  publishers only after their own terms are read. (4) **Recorded verdicts stand** as historical
+  records; none is re-scored. The 22 cached copies of H.15 series equal the Board's release file
+  on every day (`research/fred-exit-1.md` section 4); records that read third-party series via
+  FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged there, and
+  none of the current claims rests on one (W53 and W73, the kill-only passes among them, were
+  killed by their replications). W99 is dead already (R99 failed, PR #405); its verdict rested on
+  H.8 copies held from FRED and ALFRED, and no W99 re-run is planned. A record whose inputs are
+  not re-sourced by 2026-12-10 gets an appended dated note "inputs deleted under fred-exit-1; not
+  reproducible from the cache". (5) Series
   come from their publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL,
   EIA; third-party publishers only after their own terms are read). Rule and Limits line for
   lanes: `docs/data-sources.md`, "FRED and ALFRED".

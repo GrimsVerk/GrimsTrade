@@ -17,7 +17,7 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 - Data: never FRED or ALFRED (any host on `stlouisfed.org`, CSV or API; their terms forbid
   caching). Take each series from its publisher; rule, publisher table and Limits lines in
   `docs/data-sources.md`, "FRED and ALFRED" (fred-exit-1, DECISIONS 2026-12-08). Cached FRED files
-  get no new use and are deleted by 2026-12-31.
+  are quarantined (only a re-source checker reads them) and deleted by 2026-12-10.
 
 ## Needs the owner's hands
 
@@ -986,7 +986,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
     **Done by fred-exit-1 (PR #406, DECISIONS 2026-12-08)**: FRED/ALFRED retired, no code requests
-    them, cached FRED files deleted by 2026-12-31 (see the fred-exit-1 entry under "Desktop lead
+    them, cached FRED files quarantined and deleted by 2026-12-10 (see the fred-exit-1 entry under "Desktop lead
     2026-12-07").
   - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
@@ -1782,24 +1782,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   feeding about forty records; third-party series among them (BIS, OECD, IMF, WIPO, NBER,
   Eurostat, Moody's, Cboe, U. Michigan) are flagged. New loader `research/lib/fedh15.py` (Board's
   H.15 release zip): all 22 cached FRED copies of H.15 series equal it on every day. Cached FRED
-  files: no new use; deleted by 2026-12-31 (each folder earlier once re-sourced); verdicts stand.
-  - DEEPER (fred-exit-1, first): W99 (wide-60, an unreplicated kill-only pass) reads H.8 copies
-    from FRED/ALFRED: re-take H.8 from the Board's release file and re-run W99 from it before
-    R99, so the pass does not rest on FRED copies (H.8 is public domain; vintages via ALFRED have
-    no Board equivalent, so the "as known" cell needs another route or is dropped).
-  - DEEPER (fred-exit-1): swap `long_x`'s H.15 series to `fedh15` (truncate at 2025-11-07) and its
-    H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip) and re-run it; H.8 for
-    W99/W100; G.17/G.19 current values for W80/W81/W51.
-  - WIDER (fred-exit-1): BEA, Census, Labor Department, EIA and BLS replacements for W48, W61,
-    W95-W98, W101, W102, R32 (BLS needs `contact.toml`, absent 2026-12-08); third-party
-    publishers (BIS, OECD, IMF, WIPO, NBER, Eurostat) after reading their terms, with a look at
-    whether their revision archives can stand in for ALFRED vintages (W53-W56, W73, W80).
+  files: lead's call at review (replaces the lane's 2026-12-31 transition; the owner's rule is
+  never to keep a disallowed use knowingly): **quarantined from merge** (no code reads them except
+  a re-source checker comparing a replacement with the cached copy) and **deleted by 2026-12-10**
+  with everything derived from them; verdicts stand as historical records (no re-scoring). W99 is
+  dead already (R99 failed, #405); its verdict rested on FRED-held H.8 and ALFRED copies; no W99
+  re-run.
+  - CODE (fred-exit-1, first, before 2026-12-10): the quarantine gate in code: a `fredexit` check
+    at each read site of a FRED-origin folder that raises outside the re-source checker (about
+    thirty read sites; reader list in `research/fred-exit-1.md` section 5; `macro.py` alone covers
+    about ninety importers). Until it lands, no lane runs a module from that list.
+  - DEEPER (fred-exit-1, before 2026-12-10): swap `long_x`'s H.15 series to `fedh15` (truncate at
+    2025-11-07) and its H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip)
+    and re-run it; H.8 for W100; G.17/G.19 current values for W80/W81/W51.
+  - WIDER (fred-exit-1, before 2026-12-10): BEA, Census, Labor Department, EIA and BLS replacements
+    for W48, W61, W95-W98, W101, W102, R32 (BLS reads the contact from
+    `<private_dir>/contact.toml`, which exists; a lane worktree needs an absolute `private_dir` in
+    its own `local.toml`); third-party publishers (BIS, OECD, IMF, WIPO, NBER, Eurostat) only after
+    reading their terms, with a look at whether their revision archives can stand in for ALFRED
+    vintages (W53-W56, W73, W80).
   - CODE (fred-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users before
-    2026-12-31 (no free publisher route known; Cboe's own VIX file is cached under `cboe/`).
-  - CLEANUP (fred-exit-1, on 2026-12-31): delete every remaining FRED-origin file and the derived
-    files built from them (finding rule in `research/fred-exit-1.md` section 6); records not
-    re-sourced then get the line "inputs deleted under fred-exit-1; not reproducible from the
-    cache" (summary lane).
+    2026-12-10 (no free publisher route known; Cboe's own VIX file is cached under `cboe/`).
+  - CLEANUP (fred-exit-1, on 2026-12-10, before the weekly reset): delete every remaining
+    FRED-origin file (shared cache and lane-local caches) and the derived files built from them
+    (finding rule in `research/fred-exit-1.md` section 6); records not re-sourced then get an
+    appended dated note "inputs deleted under fred-exit-1; not reproducible from the cache".
 
 ## Lane queue (each from `main`)
 

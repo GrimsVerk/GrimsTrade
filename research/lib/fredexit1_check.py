@@ -2,11 +2,11 @@
 
     uv run python research/lib/fredexit1_check.py
 
-Reads the FRED-origin files named below (read-only, under the transition rule in DECISIONS
-2026-12-08) and the H.15 release zip `fed-h15/2026-12-08/` (`fedh15.py`). For each pair: days in
-both, days in only one (up to the FRED file's last day), and the largest absolute difference.
-A gate that read only these series reproduces exactly from H.15 when every common value is
-equal and no FRED-only day falls in its window. Prints a Markdown table.
+Reads the FRED-origin files named below (read-only; the re-source checker that the quarantine
+in DECISIONS 2026-12-08 allows) and the H.15 release zip `fed-h15/2026-12-08/` (`fedh15.py`).
+For each pair: days in both, days in only one (up to the FRED file's last day), and the largest
+absolute difference. A gate that read only these series reproduces exactly from H.15 when every
+common value is equal and no FRED-only day falls in its window. Prints a Markdown table.
 """
 
 from __future__ import annotations
