@@ -226,7 +226,7 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,785 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,787 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,448 (1,188 selectable tries, 248 from six `search` rows, 12 live books), worth
@@ -505,7 +505,7 @@ mechanisms, 30 tested by a strategy, none passed; 112 gates; seven kill-only pas
 by their replications; family bar p < 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** None of
 these PRs added a count section to `gate-null.md`; `tries.md` gained four `note` rows only
 (labels-2's naming note and dose-rebuild-1's three re-runs). **Pick bar: N 1,448, N_eff 656,
-z 4.78** (register re-run by summary-29: 5,785 distinct tries, N unchanged).
+z 4.78** (register re-run by summary-29: 5,787 distinct tries, N unchanged).
 
 ### Gates re-run on publisher data (no verdict changes)
 
@@ -532,19 +532,18 @@ z 4.78** (register re-run by summary-29: 5,785 distinct tries, N unchanged).
   Portuguese securities regulator's files, data by Costa, Mata and Justino; free use with the
   source named, no commercial use). A script could not download them (the links open a web app),
   so the CoS browser agent downloaded them by hand: 8 of the 9 files, the methodology note still
-  missing. What
-  they hold: weekly prices, bids, offers, par and shares for every listed share line 1900-1974
+  missing. What they hold: weekly prices, bids, offers, par and shares for every listed share line 1900-1974
   (41-152 a year), then only a 14-65-firm sample to 1987; only 20% of firm-weeks have a trade,
-  29% a quote only, 51% neither. A weekly total-return index runs 1900-2014, with a 10-week gap in
-  1914 and the 1974-1977 closure bridged by one step. Value: 74 years of one small market, about
-  10-25 independent observations; at best a cleaner negative, under 0.2% power at the pick bar.
+  29% a quote only, 51% neither. A weekly total-return index runs 1900-2014, with the 8-week closure of
+  1914 and the 1974-1977 closure bridged by one step. Value: 74 years of one small market, N_eff
+  about 10-25 share lines; at best a cleaner negative, at most 0.12% power at the pick bar.
   One sketch (`lisbon-mom-1900`, momentum across firms) waits behind a coverage audit; no card.
 
 ### Data and rule changes
 
 - **Guard test against downloaded data (#425, data-audit-1):** an audit of `main`,
   `paper-trail` and the open branches found a few small downloaded files on `main` (5.1 KB) and
-  the stored daily bars, dividends and rates on `paper-trail` (0.35 MB). The new test
+  the stored daily bars, dividends and rates on `paper-trail` (about 0.3 MB). The new test
   `tests/test_no_downloaded_data.py` fails on any data-like file outside our own results, any
   file above 1 MB (except the two tries logs) and any CSV with price-bar headers; the eight
   existing small files pass by content hash until synthetic fixtures replace them.
@@ -556,8 +555,8 @@ z 4.78** (register re-run by summary-29: 5,785 distinct tries, N unchanged).
   full record is rebuilt on the desktop into a private ledger, checked against digests the
   runner publishes, and never committed; agents never read it. The hourly price store moved to
   a desktop job; the GitHub hourly steps are switched off. The no-key daily dry run is
-  byte-identical to main. Still to do: install the desktop timers; the owner sets the two
-  secrets when the lead says so ("Needs the owner's hands", item 2).
+  byte-identical to main. Still to do: install the desktop timers; the owner's two secrets
+  ("Needs the owner's hands", item 2) were asked of the owner on 2026-12-08 and are not set yet.
 - **Names to plain-words labels (#445, the copy of #442, labels-2):** the current tree names the
   retired aggregator only as P8, and private sources' own series codes and file ids appear as
   plain-words labels with the id (for example "US equity implied-volatility index (P10 a)");
@@ -2308,8 +2307,8 @@ live code versions (#166).
   (p8-resource-1); correlations measured from the cache instead of an assumed rho and the
   data map in the bar's difference form (data-value-1); `paper-trail`'s stored downloaded bars
   under the owner's rule 2 (cache-rescue-1; the guard test and the private record mode are now
-  merged, #425, #444); added by summary-29: install the desktop timers and, when the lead says
-  so, the owner's two market-data secrets (data-exit-2); synthetic, neutrally named fixtures in
+  merged, #425, #444); added by summary-29: install the desktop timers and the owner's two
+  market-data secrets (data-exit-2; asked of the owner on 2026-12-08, not set yet); synthetic, neutrally named fixtures in
   place of the eight grandfathered files (data-audit-1); P8 mnemonics of open publishers'
   series relabelled if the CoS wants it, and smooth-screen-1's results refreshed (labels-2);
   W100's shown as-known cell from the Board's weekly H.8 archive (dose-rebuild-1); a gate card
@@ -2345,10 +2344,10 @@ target aimed at 70% held 61% on average, grew 13.8% a year with a worst loss of 
 None of the rows is a proven edge.
 
 Needs the owner's hands: one list near the top of `next-steps.md` ("## Needs the owner's
-hands"), two entries: a GitHub admin setting (stop deleting merged head branches) and, only when
-the lead says so, the two Actions secrets of the existing market-data account (P2; the dormant
-path is merged as #430 and the licence fix for published state as #444, the private record
-mode; the lead says when to set them). Since 2026-12-07 the agents decide everything technical, the daily runner
+hands"), two entries: a GitHub admin setting (stop deleting merged head branches) and the two Actions
+secrets of the existing market-data account (P2; the dormant path is merged as #430 and the
+licence fix for published state as #444, the private record mode; asked of the owner on
+2026-12-08, not set yet). Since 2026-12-07 the agents decide everything technical, the daily runner
 included (owner's "Who decides", `docs/DECISIONS.md`); the former owner items are agent items,
 each kept in `next-steps.md` with its full text. Done this run: P9 out and the bill rate from
 the Treasury with H.15 as fallback (#395); the P8 exit and re-sourcing (#406, #414); the
