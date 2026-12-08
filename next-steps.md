@@ -177,24 +177,10 @@ cached NBER chapter page, no network); most wanted first.
    individual stocks in an era no published signal was fitted on (sketch `german-mom-1871` in
    `research/ideas.md`). Scripts cannot get them: the host resets TLS from this machine, and its
    robots.txt gives named AI crawlers `Disallow: /` (`User-agent: *` may fetch the bitstreams).
-   Nine files fetched by a person in a browser are within that; the CoS decides.
-14. `nber/` (data-hunt-check-1) NBER Macrohistory, at most 20 files on data.nber.org, most valuable
-   first. Save NBER's terms page `https://www.nber.org/terms-and-conditions` as `nber-terms.txt`
-   first (it answered 502/504 to this lane; see the P15 note in `research/data-hunt-check-1.md`).
-   Per id: `https://data.nber.org/databases/macrohistory/rectdata/<ch>/<id>.dat` and
-   `.../rectdata/<ch>/docs/<id>.txt` into `nber/ch<ch>/`.
-   Batch A (10 series, 20 files): ch 13 m13018 (Berlin private discount rate 1876-1939: the German
-   test's short rate), ch 11 m11020 (German 3.5% government bond prices 1877-1925), ch 13 m13028a
-   (German bond yields 1870-1913), ch 11 m11021 (French 3% rentes 1873-1940), ch 13 m13027 (French
-   security yields 1898-1939), ch 11 m11019 (GB fixed-interest price index 1867-1914), ch 13
-   m13028b, m13028c (Berlin bond yields 1924-1935), ch 13 m13034a, m13034b (GB fixed-interest
-   yield index 1919-1934). The GB consol series (m11017a/b, m13041a-c) are left out because the
-   cached Bank of England consols cover them.
-   Batch B (5 series, 10 files; these replace item 7 for a first pass): ch 04 m04001a (Chicago
-   wheat 1841-1944), m04006a (cotton 1870-1945), m04008 (Chicago hogs 1858-1940), m04015a (Lake
-   copper 1860-1912), m04011a (Philadelphia pig iron 1842-1914). One series each from grains,
-   softs, livestock, base metals and iron, for a first single-commodity trend pool before 1913
-   (data-wide-2 rank 3). Corn (m04005) is left out because it moves with wheat.
+   Nine files fetched by a person in a browser are within that. **Awaiting CoS decision (robots
+   blocks AI crawlers).**
+14. (data-hunt-check-1) Browser fetch list for private dataset P15, kept in the private notes
+   (30 files: 10 bond/rate series, 5 commodity series).
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2454,12 +2440,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   unverified). It cannot be fetched by script (TLS reset; AI crawlers are named in robots.txt),
   so it is fetch-list item 13. DFIH Paris is open for visible pages, but its bulk export needs
   an account, so it is not used. SNB `histz_rd` (Confederation yields at month end 1899-1990) is
-  cached in `<cache_root>/data-hunt-check-1/2026-12-08/snb/`. **NBER:** 14 (not 17) non-US bond
-  series exist; 15 series in two batches are on fetch-list item 14. **Private or unreleased:**
-  X1-X9; the proposed registry rows are in `<private_dir>/data-hunt-check-1.md`, which the lead
-  commits. Best candidate: `german-mom-1871` (sketch in `research/ideas.md`, no card).
-  - Lead's call: registry row P15 (NBER via FRED, "private until terms read") against the
-    public NBER fetch items 1, 2, 7 and 14. NBER's terms pages answered 502/504 today.
+  cached in `<cache_root>/data-hunt-check-1/2026-12-08/snb/`. **Private dataset P15 (publisher
+  D):** 14 (not 17) non-US bond series exist; 15 series in two batches are on fetch-list item 14
+  (private notes). **Private or unreleased:** X1-X9; the proposed registry rows are in
+  `<private_dir>/data-hunt-check-1.md`, which the lead commits. Best candidate: `german-mom-1871` (sketch in `research/ideas.md`, no card).
+  - Lead's call (review of PR #431): P15 is private until its terms are read, so item 14's file
+    list moved to the private notes. Publisher D's terms pages answered 502/504 today.
+  - Item 13 awaits a CoS decision: the German host's robots.txt blocks named AI crawlers site-wide.
   - Lead's call (private file): X1 needs a browser read of its publisher's terms before it can be
     ruled open. The browser item is in the private file only.
   - WIDER: once item 13 is on disk, a coverage-only audit (exits, duplicates, stale prices) and a
