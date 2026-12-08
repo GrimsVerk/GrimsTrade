@@ -249,6 +249,167 @@ def load_releases(root: Path) -> dict[int, dict[str, Series]]:  # pragma: no cov
     return out
 
 
+# --- comparison ---
+
+P8_IDS = {"LTD": "LTDACBM027SBOG", "DEP": "DPSACBM027SBOG", "BOR": "H8B3094NCBAM"}
+P8_SCALE = {"LTD": 1.0, "DEP": 1.0, "BOR": 1000.0}  # P8 served borrowings in USD millions
+PUBLISHED = {"2": ("+5.1201", "+2.02", 74), "2c": ("+1.1459", "+0.62", 158)}
+
+
+def as_p8_units(av: Mapping[str, Mapping[int, Series]]) -> dict[str, dict[int, Series]]:
+    """Archive vintages per line (billions) -> per P8 id in the units wide-60's combine
+    functions expect (borrowings in millions)."""
+    return {
+        P8_IDS[k]: {v: {j: x * P8_SCALE[k] for j, x in s.items()} for v, s in vs.items()}
+        for k, vs in av.items()
+    }
+
+
+def input_match(
+    p8v: Mapping[int, Series],
+    arch: Mapping[int, Series],
+    printed: Mapping[int, set[int]],
+    scale: float = 1.0,
+) -> dict[str, object]:
+    """Compare P8 vintage values with archive vintage values (both in the same units after
+    `scale` divides the P8 side) over (vintage month, obs month) pairs in both; split by whether
+    the vintage month's own release prints the obs month."""
+    out: dict[str, object] = {}
+    for part in ("printed", "older"):
+        n = eq = 0
+        worst = (0.0, -1, -1)
+        for v in sorted(set(p8v) & set(arch)):
+            for j in sorted(set(p8v[v]) & set(arch[v])):
+                if (j in printed.get(v, set())) != (part == "printed"):
+                    continue
+                a, b = p8v[v][j] / scale, arch[v][j]
+                n += 1
+                eq += abs(a - b) < 0.05 + 1e-9
+                r = abs(a - b) / abs(b) if b else float("inf")
+                if r > worst[0]:
+                    worst = (r, v, j)
+        out[part] = {"pairs": n, "equal": eq, "max_rel": worst[0], "at": worst[1:]}
+    return out
+
+
+def _lab(m: int) -> str:
+    y, mo = divmod(m, 12)
+    return f"{y}-{mo + 1:02d}"
+
+
+def match_line(name: str, st: Mapping[str, object]) -> str:
+    parts = []
+    for part in ("printed", "older"):
+        d = st[part]
+        assert isinstance(d, dict)
+        at = d["at"]
+        where = f" (vintage {_lab(at[0])}, month {_lab(at[1])})" if at[0] >= 0 else ""
+        parts.append(
+            f"{part}: {d['pairs']} pairs, equal at 0.1 bn {d['equal']}, "
+            f"max rel diff {d['max_rel']:.4f}{where}"
+        )
+    return f"{name}: " + "; ".join(parts)
+
+
+def main() -> None:  # pragma: no cover - needs the cache
+    import zipfile
+
+    import p8sub
+    import wide60 as w
+    from doserebuild1 import match_stats, stats_line
+    from wide27 import parse_factors
+    from wide28 import Spec, build, parse_daily
+    from wide55 import Gate, cell, m_end, m_label
+    from wide58 import keep, monthly, parse_p8_csv
+
+    from grimstrade.cache import cache_root
+
+    root = cache_root()
+    rel = load_releases(root)
+    parsed = sum(1 for r in rel.values() if all(k in r for k in LINES))
+    av = {k: archive_vintages(rel, k) for k in LINES}
+    printed = {k: {v: printed_by(rel, v, k) for v in rel} for k in LINES}
+    arch = as_p8_units(av)
+
+    vint: dict[str, dict[int, Series]] = {}
+    for p in sorted((root / w.P8V).glob("*.csv")):
+        for sid, v in w.parse_p8v(p.read_text()).items():
+            vint.setdefault(sid, {}).update(v)
+
+    head = [
+        f"archive: {len(rel)} sampled releases (last release of each month "
+        f"{_lab(min(rel))} .. {_lab(max(rel))}), all three lines parsed in {parsed}",
+    ]
+    for k in LINES:
+        sid = P8_IDS[k]
+        pv = vint.get(sid, {})
+        head.append(
+            match_line(
+                f"input {k} (P8 vintages {_lab(min(pv))} .. {_lab(max(pv))}, {len(pv)})",
+                input_match(pv, av[k], printed[k], P8_SCALE[k]),
+            )
+        )
+
+    nc = tuple(P8_IDS[k] for k in ("LTD", "DEP", "BOR"))
+    ak_p8 = w.asknown({s: vint[s] for s in nc}, w.noncore_share)
+    ak_ar = w.asknown({s: arch[s] for s in nc}, w.noncore_share)
+    akb_p8 = w.asknown({s: vint[s] for s in nc[:2]}, w.ltd_share)
+    akb_ar = w.asknown({s: arch[s] for s in nc[:2]}, w.ltd_share)
+    first2, first2c = min(ak_p8), min(akb_p8)
+    ak_ar_rows = {m: x for m, x in ak_ar.items() if m >= first2}
+    akb_ar_rows = {m: x for m, x in akb_ar.items() if m >= first2c}
+    head += [
+        f"archive as-known noncore dose: {_lab(min(ak_ar))} .. {_lab(max(ak_ar))} ({len(ak_ar)}"
+        f" months; {sum(1 for m in ak_ar if m < first2)} before the published cell's first row "
+        f"{_lab(first2)}, not regressed)",
+        f"archive as-known large time / deposits dose: {_lab(min(akb_ar))} .. "
+        f"{_lab(max(akb_ar))} ({len(akb_ar)} months; "
+        f"{sum(1 for m in akb_ar if m < first2c)} before {_lab(first2c)}, not regressed)",
+        stats_line("dose match, cell 2 (P8-based vs archive, cell rows)",
+                   match_stats(ak_p8, ak_ar_rows)),
+        stats_line("dose match, cell 2c (P8-based vs archive, cell rows)",
+                   match_stats(akb_p8, akb_ar_rows)),
+    ]  # fmt: skip
+
+    def p8(sid: str) -> Series:
+        return monthly(parse_p8_csv(p8sub.read_copy(root, f"{w.P8}/{sid}.csv")), 10**9)
+
+    p100 = {s: p8(s) for s in nc}
+    d100 = w.gap_dose(w.combine(p100, w.noncore_share))
+    alt = w.gap_dose(w.combine({s: p100[s] for s in nc[:2]}, w.ltd_share))
+    with zipfile.ZipFile(root / w.FACTORS) as z:
+        mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
+    with zipfile.ZipFile(root / w.DAILY) as z:
+        daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
+    spec = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=w.ROWS100[0], last=w.ROWS100[1])
+    rows = build(mkt, daily, spec)
+    g = Gate("W100", "noncore-funding", rows, d100, w.SEED100, w.SHIFTS, spec, -1, m_label,
+             lambda m: m_end(m + 1))  # fmt: skip
+    r2 = keep(rows, first2, 10**9)
+    r2c = keep(rows, first2c, 10**9)
+    cells = [
+        f"2. as known, archive vintages, rows {_lab(first2)} on: {cell(g, r2, dose=ak_ar_rows)}"
+        f" (published, P8 vintages: b {PUBLISHED['2'][0]}, t {PUBLISHED['2'][1]}, n "
+        f"{PUBLISHED['2'][2]}); re-run on P8 vintages: {cell(g, r2, dose=ak_p8)}; 2b. today's "
+        f"dose, same rows: {cell(g, r2)}",
+        f"2c. large time deposits / deposits as known, archive vintages, rows {_lab(first2c)} "
+        f"on: {cell(g, r2c, dose=akb_ar_rows)} (published, P8 vintages: b {PUBLISHED['2c'][0]}, "
+        f"t {PUBLISHED['2c'][1]}, n {PUBLISHED['2c'][2]}); re-run on P8 vintages: "
+        f"{cell(g, r2c, dose=akb_p8)}; today's, same rows: {cell(g, r2c, dose=alt)}",
+    ]
+    out = ["# h8-cell-1: W100 as-known cells 2 and 2c from the Board's H.8 release archive", "",
+           "Card research/cards/h8-cell-1.md; code research/lib/h8cell1.py (wide-60's frozen "
+           "`asknown` and cell path). Archive pages under `<cache>/h8-cell-1/` (sha256 manifest). "
+           "Shown cells only; W100's verdict is not re-decided.", "",
+           "## Inputs and dose match", "", *[f"- {x}" for x in head], "",
+           "## Cells (shown, not gating)", "", *[f"- {x}" for x in cells], ""]  # fmt: skip
+    res = HERE.parent / "results" / "h8-cell-1.md"
+    res.write_text("\n".join(out))
+    print("\n".join(out))
+
+
 if __name__ == "__main__":  # pragma: no cover
     if sys.argv[1:] == ["fetch"]:
         fetch()
+    else:
+        main()
