@@ -1632,6 +1632,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
 
+- DONE tally-6 (DEEPER / meta lane, PR #409; `research/tally-6.md`): tally-3's y flip was
+  reversed (its predicted sign passed as the flip), so all nine tally-3 gates were planted and
+  tested on the mirror side. Fixed (`tally3.flip_of`, a side check, known-effect tests) and re-run
+  on the same seeded draws (checks exact). Correct side is slightly weaker (about -2 points of
+  power at r 1%; W41n -6, W66 -3; W41 unchanged, saturated). **No headline moves by more than
+  10%:** bond J2 r95 1.66% -> 1.73% (J sensitivity 1.59% -> 1.75%, +10.1%, so the range reads
+  1.6-1.8%), equity without W41 0.62% -> 0.64%, tally-4 equity IR95 0.262 -> 0.265, bond 0.393 ->
+  0.401, tally-5 equity with additions 0.223 -> 0.227, bond with W74 0.376 -> 0.380, tally-joint-1
+  unchanged. Dated correction notes appended in tally-3 / tally-4 / tally-5 / tally-joint-1.
+  Counts unchanged.
+  - For the lead: whether the headlines quote the corrected values (proposal: bond "about 1.7%
+    (1.6-1.8%)", equity IR "about 0.26" (0.265), bond IR "about 0.38" with W74 (0.380)).
+  - DEEPER (small): re-run tally-joint-1's W41n J3s8 draws on the correct side (fallback only).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
