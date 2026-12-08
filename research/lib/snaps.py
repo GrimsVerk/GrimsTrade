@@ -30,6 +30,7 @@ DAMODARAN_PIN = "damodaran/2026-11-18"  # Damodaran's histretSP.xls
 COINMETRICS_PIN = "coinmetrics/full/2026-11-13"  # Coin Metrics community pages (assets/<coin>/)
 CBOE_PC_PIN = "cboe-pc/2026-11-13"  # Cboe put/call ratio histories
 TREASURY_DTS_PIN = "treasury/dts-2026-11-18"  # Daily Treasury Statement pages
+TREASURY_CURVE_PIN = "treasury/2026-11-12"  # daily par yield curve, one CSV a year
 ECB_PIN = "ecb-2026-11-18"  # ECB yield-curve files read by eu-8
 FRED_DGS10_PIN = "fred/api/latest/DGS10/2026-11-13.json"  # one FRED file read as pinned (wide-53)
 FRENCH_GSY_PIN = "french-gsy/2026-11-18"  # extra daily French files fetched by gsy

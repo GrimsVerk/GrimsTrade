@@ -2,7 +2,7 @@
 
 Lane `policy-surprise-1` (WIDER, desktop lead 2026-12-08; a new input class: market-implied
 policy surprises, the first sketch of `inputs-map-1`, PR #408, rank 1 of its untested classes).
-Written 2026-12-08 (00:45-01:05 UTC), **before any dose or outcome number of this test was
+Written 2026-12-08 (00:30-00:43 UTC; pushed in 3cc61d47), **before any dose or outcome number of this test was
 computed**. Gate id **W105** (next free number after W97-W104; the lead named it).
 
 What had been read before this card (coverage only: dates, row counts, column names, no
