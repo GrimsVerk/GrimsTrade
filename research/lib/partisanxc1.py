@@ -457,14 +457,155 @@ def dose_report(cabs: Mapping[str, Cab]) -> str:  # pragma: no cover - needs the
     return "\n".join(lines)
 
 
+def participation(rows: Sequence[Row]) -> float:
+    """Participation ratio of the two-way-demeaned outcome across countries, on the months
+    where every country of the rows has a row: (sum eig)^2 / sum eig^2 of the correlation."""
+    cs = sorted({r[0] for r in rows})
+    by: dict[int, dict[str, float]] = {}
+    y, _, _, m = design(rows, ())
+    ci = np.unique([r[0] for r in rows], return_inverse=True)[1]
+    e = demean_fe(y, [ci, m])[:, 0]
+    for r, v in zip(rows, e, strict=True):
+        by.setdefault(r[1], {})[r[0]] = float(v)
+    full = [[d[c] for c in cs] for d in by.values() if len(d) == len(cs)]
+    if len(full) < 24:
+        return math.nan
+    ev = np.linalg.eigvalsh(np.corrcoef(np.array(full).T))
+    return float(ev.sum() ** 2 / (ev**2).sum())
+
+
+def line(name: str, f: Fit) -> str:
+    return f"| {name} | {fmt(f.b, 3)} | {fmt(12 * f.b, 2)} | {fmt(f.t)} | {f.n} | {f.months} |"
+
+
+def fmt(v: float, d: int = 2) -> str:
+    return "nan" if math.isnan(v) else f"{v:+.{d}f}"
+
+
+def run(cabs: Mapping[str, Cab]) -> str:  # pragma: no cover - needs the cache
+    rets = load_rets()
+    usd, loc, usdx = rets["usd"], rets["loc"], rets["usdx"]
+    ctrls = {
+        cc: {m: c for m in usd[cc] if (c := controls_at(m, usd[cc], usdx[cc])) is not None}
+        for cc in COUNTRIES
+    }
+    L = {cc: monthly(cabs, cc, left_share) for cc in COUNTRIES}
+    P = {cc: monthly(cabs, cc, position) for cc in COUNTRIES}
+    PM = {cc: monthly(cabs, cc, pm_left) for cc in COUNTRIES}
+    rows = make_rows(L, usd, ctrls)
+    keys = {(r[0], r[1]) for r in rows}
+    out = [f"# PX1 results (partisan-xc-1), run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
+    out.append(
+        f"Primary rows: {len(rows)} country-months, {len({r[1] for r in rows})} months, "
+        f"{len({r[0] for r in rows})} countries, dose months {ym(min(r[1] for r in rows))} .. {ym(max(r[1] for r in rows))}."
+    )
+    per = {cc: sum(1 for r in rows if r[0] == cc) for cc in COUNTRIES}
+    out.append("Rows per country: " + ", ".join(f"{c} {n}" for c, n in per.items()) + ".")
+    out.append(
+        f"Participation ratio of the two-way-demeaned 12-month outcome (balanced months): {participation(rows):.2f} of {len(per)}."
+    )
+    d = np.array([r[3] for r in rows])
+    out.append(
+        f"Dose on the rows: mean {d.mean():.3f}, SD {d.std():.3f}, share of rows with L > 0.5 {np.mean(d > 0.5):.3f}."
+    )
+    if DRY:
+        return "\n".join(out)
+    prim = fit(rows)
+    out += [
+        "",
+        "## Primary",
+        "",
+        "| cell | b (% a month per unit L) | b x 12 (% a year) | DK t | rows | months |",
+        "|---|---:|---:|---:|---:|---:|",
+        line("PX1 primary (two-way FE, r12 r1 dp, DK 12)", prim),
+    ]
+    cal = []
+    cal_n = []
+    for s in SHIFTS:
+        rs = [r for r in make_rows(L, usd, ctrls, shift=s) if (r[0], r[1]) in keys]
+        f = fit(rs)
+        cal.append(f.t)
+        cal_n.append(f.n)
+    rk = rank_high(prim.t, cal)
+    sur = surrogate_doses(rows, N_S)
+    ts = fit_many(rows, sur)
+    q95 = float(np.quantile(ts, 0.95))
+    qa = float(np.quantile(np.abs(ts), 0.95))
+    pct = float(np.mean(ts >= prim.t))
+    out += ["", "## Gate conditions", ""]
+    c1, c2, c3 = prim.b > 0, prim.t >= 2, rk <= 2
+    c4 = prim.t > q95 and abs(prim.t) > qa
+    out.append(f"1. b > 0: {fmt(prim.b, 3)} -> {'yes' if c1 else 'NO'}")
+    out.append(f"2. DK t >= 2: {fmt(prim.t)} -> {'yes' if c2 else 'NO'}")
+    out.append(
+        f"3. rank of t among 41 (40 earlier-dose calendars s = 25..103 odd, most positive = 1): {rk} -> {'yes' if c3 else 'NO'}"
+    )
+    out.append(
+        f"4. shared-phase joint null (1,000 draws, seed {SEED}): share of draws with t >= true {pct:.3f}; null 95% quantile {q95:+.2f}, 95% |t| quantile {qa:.2f} -> {'yes' if c4 else 'NO'}"
+    )
+    ok = c1 and c2 and c3 and c4
+    out.append("")
+    out.append(f"**PX1: {'KILL-ONLY PASS' if ok else 'FAIL'}**")
+    out += [
+        "",
+        f"Calendar t: median {np.median(cal):+.2f}, min {min(cal):+.2f}, max {max(cal):+.2f}; rows per calendar {min(cal_n)}..{max(cal_n)}.",
+        f"Joint null t: median {np.median(ts):+.2f}, SD {np.std(ts):.2f}, 5% {np.quantile(ts, 0.05):+.2f}; P(|t| >= 2) {np.mean(np.abs(ts) >= 2):.3f}.",
+    ]
+    # shown cells
+    out += [
+        "",
+        "## Shown cells (never gating)",
+        "",
+        "| cell | b (% a month per unit dose) | b x 12 | t | rows | months |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    out.append(line("1 no controls", fit(rows, ctrl=())))
+    out.append(line("2 local-currency returns", fit(make_rows(L, loc, ctrls))))
+    out.append(line("3 continuous position (10 - lr) / 10", fit(make_rows(P, usd, ctrls))))
+    out.append(line("4 prime minister's party left (1/0)", fit(make_rows(PM, usd, ctrls))))
+    for k, lg in ((1, 1), (6, 6), (24, 24)):
+        out.append(line(f"5 k = {k} (DK {lg})", fit(make_rows(L, usd, ctrls, k=k), lags=lg)))
+    out.append(line("6a dose months 1976-1999", fit([r for r in rows if r[1] < HALF])))
+    out.append(line("6b dose months 2000-2022", fit([r for r in rows if r[1] >= HALF])))
+    out.append(line("8 month effects only", fit(rows, fe="month")))
+    out.append(line("9 dose months from 1983-01", fit([r for r in rows if r[1] >= SURVEY])))
+    out.append(
+        line(
+            "10 without 2008-2009",
+            fit([r for r in rows if not mi(2008, 1) <= r[1] <= mi(2009, 12)]),
+        )
+    )
+    out += [
+        "",
+        "Cell 7, each country alone (NW t, 12 lags, constant, no controls):",
+        "",
+        "| country | b | t | rows |",
+        "|---|---:|---:|---:|",
+    ]
+    npos = nvar = 0
+    for cc in COUNTRIES:
+        rc = [r for r in rows if r[0] == cc]
+        if len({r[3] for r in rc}) < 2:
+            out.append(f"| {cc} | no variation | | {len(rc)} |")
+            continue
+        f = fit(rc, ctrl=(), fe="none")
+        nvar += 1
+        npos += f.b > 0
+        out.append(f"| {cc} | {fmt(f.b, 3)} | {fmt(f.t)} | {f.n} |")
+    out.append(f"\nb > 0 in {npos} of {nvar} countries with variation.")
+    return "\n".join(out)
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     cabs = load_cabs()
     if argv[:1] == ["dose"]:
         print(dose_report(cabs))
         return
-    raise SystemExit("run mode not written yet")
+    text = run(cabs)
+    print(text)
+    if not DRY:
+        (RESULTS / "partisan-xc-1.md").write_text(text + "\n")
 
 
 if __name__ == "__main__":  # pragma: no cover
     main(sys.argv[1:])
-    _ = (UTC, datetime)
