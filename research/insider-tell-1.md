@@ -36,9 +36,9 @@ fails with a message naming them.
   printed: no filing, issuer or person.
 
 **Count carried in** (`gate-null.md` on `main` at launch: 137 mechanisms, 100 gates; on `main`
-at the merge, after wide-62's W103 and W104 (#394), recounted): **137 mechanisms, 29 tested by a
-strategy, none passed; 102 gates, six kill-only passes (W32, W36, W45, W53, W73, W99); bar
-0.10 / 137 = 0.00073.**
+at the merge, after wide-62's W103 and W104 (#394) and R99 (#405), recounted): **137 mechanisms,
+29 tested by a strategy, none passed; 103 gates, six kill-only passes (W32, W36, W45, W53, W73,
+W99), all six killed by their replications; bar 0.10 / 137 = 0.00073.**
 
 ## The gate (as frozen on the card)
 
@@ -101,10 +101,10 @@ The card proposed W107 as a new mechanism (reviewer option: W46 `ipo-heat`'s mec
 market timing through issuance). **Lead's call after review (Desktop lead 2026-12-07, reversible
 by the owner): W107 counted as a new mechanism** (insiders' private information on corporate cash
 flows, read from their own-money trades; distinct from W46's issuance timing): +1 mechanism, +1
-gate. Recounted on the merged head (main after #394 and #388; #405 R99, #410 W105 and #411
-W106 / R106 not merged): **138 mechanisms, 29 tested by a strategy, none passed; 103 gates, six
-kill-only passes (W99 pending R99); bar 0.10 / 138 = 0.00072.** If #405, #410 or #411 merge
-first, the one merging later recounts.
+gate. Recounted on the merged head (main after #405 R99, #388, #401, #407; #410 W105 and #411
+W106 / R106 not merged): **138 mechanisms, 29 tested by a strategy, none passed; 104 gates, six
+kill-only passes, all killed by their replications; bar 0.10 / 138 = 0.00072.** If #410 or #411
+merge first, the one merging later recounts.
 
 ## Follow-ups
 
