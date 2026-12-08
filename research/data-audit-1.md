@@ -96,6 +96,19 @@ manifest (hash-only metadata: add them to the own-result paths in their PRs), an
 corrections file (a correction row is vendor data; keep it in the private store instead).
 `paper-trail` is not covered by CI: there the split's `guard` step is the check.
 
+Update after merging `main` (2026-12-08, fresh review). Those branches have merged, and the test
+now passes on `main` as follows: the series manifest, the release-date calendar, the sources log
+and the state-digest file are allowed by path as metadata (each justified in the test; a metadata
+CSV must carry a sha256 column, and the price-bar header check still applies); the 3 synthetic
+feed fixtures (now named by id) and the one-row dividend correction are allowed by content hash.
+The correction row is a real value read by hand from an issuer page: allowed only so the test
+passes; whether it moves to the private store is the lead's call. A fourth check was added: no
+tracked text line names a private source. The names are read from the private registry's `[guard]`
+table (plus every URL host in that registry), so the test names none; without `local.toml` (CI) it
+skips and says why. Rows of the two append-only tries logs written before the guard are exempt;
+later rows are checked. On the pre-review copy of one record it flags the private host in its
+requests line. A name in a commit message is out of a tree test's reach.
+
 ### 4. Follow-up lane `names-to-ids-1`
 
 Replaces the names of non-open sources on `main` with their registry ids (current files only, no

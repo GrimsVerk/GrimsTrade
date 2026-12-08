@@ -16,14 +16,27 @@ A changed file gets a new hash and fails again, so nothing new can hide behind a
 
 A new fixture must be synthetic (made-up numbers in the vendor's shape). To add one, put its
 sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; never add real rows.
+
+4. No tracked text file names a private source (owner data rule 3). The names are private too, so
+   they are not in this file: they come from the `[guard]` table of the private registry
+   (`<private_dir>/datasets.toml`, via `grimstrade.privdata`) plus every URL host in that registry.
+   Without `local.toml` or that table (CI) the check skips and says why. Commit messages and branch
+   names are out of reach of a tree test (the push hook covers those).
 """
 
 import gzip
 import hashlib
+import re
 import subprocess
+import tomllib
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
+from urllib.parse import urlsplit
 
 import pytest
+
+from grimstrade import data, privdata, publish
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -78,6 +91,21 @@ OWN_PATHS = {
     ".claude/settings.json",  # tool config
 }
 
+# Metadata, not data: these files describe downloads (where from, when, how many rows, digests)
+# and hold no downloaded values. Allowed by path; the price-bar header check still applies, and a
+# CSV here must carry a sha256 column (`test_metadata_csvs_are_manifests`).
+METADATA_PATHS = {
+    # paper-trail provenance log: source, first/last day and row count per run (no values).
+    data.SOURCES_LOG.as_posix(): "sources log",
+    # digests of the private-mode state files (publish.allowed_paths; hashes only).
+    publish.STATE_DIGESTS.as_posix(): "state digests",
+    # cache manifest of a retired source (P8): id, publisher, cache path, URL, bytes, sha256.
+    "research/p8-resource-1-manifest.csv": "download manifest",
+    # release calendar of a public-domain central-bank publisher: meeting and release dates, page
+    # URL, bytes, sha256. Dates are our own release-dating work; no page text is stored.
+    "research/results/fed-text-1-calendar.csv": "release calendar with digests",
+}
+
 MAX_BYTES = 1_000_000
 BIG_OK = {"research/tries.md", "research/register/tries.jsonl"}  # append-only logs
 
@@ -93,6 +121,13 @@ GRANDFATHERED = {
     "e1b459ec88efd2e60afcc6eebb92de2e5c73af7201cb8f791fa22535d1619308": "synthetic, vendor-named",
     "d62f21c6cdaa32fa94736fe1b2b14237592d1661a7bd93adb868c23220f77420": "synthetic",
     "2a43716a24ff3bdd8fa92605046be8b40198c0ac94d41527203063f680387c5f": "synthetic",
+    # Added after main moved (merge of 2026-12-08). Three made-up market-feed fixtures (round
+    # numbers) for the dormant private-store path, and one hand-read dividend correction row (the
+    # runner's documented correction path; real value, flagged in data-audit-1 for the lead).
+    "49ed027b97455e2cbe3ea9ff7a99f5fdf4d25bcc65a7d94328456f974e9945e5": "synthetic",
+    "c0989a294e1d711f180373848c49656dea9d3d31b6181f44efa2f13471e37eda": "synthetic",
+    "96011582aa456d5b16248d26b1b3da46386027b856f3004a8ef978882b3013f2": "synthetic",
+    "20abfab7be806b45368ca05b5c4cdfb95fb09d2b6668091841704f37849a4ab4": "real row (correction)",
 }
 
 
@@ -119,7 +154,7 @@ def data_like(path: str) -> bool:
 
 
 def own(path: str) -> bool:
-    if path in OWN_PATHS:
+    if path in OWN_PATHS or path in METADATA_PATHS:
         return True
     s = suffix(path)
     return any(path.startswith(pre) and s in ok for pre, ok in OWN_AREAS)
@@ -176,6 +211,96 @@ def test_no_big_file() -> None:
 def test_no_price_bar_csv() -> None:
     bad = bar_csvs(tracked())
     assert not bad, f"CSV files with price-bar headers: {bad}"
+
+
+def test_metadata_csvs_are_manifests() -> None:
+    for p in METADATA_PATHS:
+        if suffix(p) == ".csv" and (ROOT / p).is_file():
+            cols = {c.strip().lower() for c in header(p).split(",")}
+            assert "sha256" in cols, f"{p} is allowed as a manifest but has no sha256 column"
+
+
+# --- 4. private source names ---------------------------------------------------------------
+
+# Append-only logs: rows up to this line were written before the guard (2026-12-08) and may not
+# be edited (research/README.md); later rows are checked like every other file.
+LOG_CHECKED_FROM = {"research/tries.md": 5844, "research/register/tries.jsonl": 5824}
+
+
+def _strings(x: Any) -> Iterator[str]:
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
+
+
+def name_patterns(registry: dict[str, Any]) -> list[re.Pattern[str]]:
+    """Whole-word patterns from the registry's `[guard]` table plus every URL host in it."""
+    g = registry["guard"]
+    hosts = {urlsplit(s).hostname for s in _strings(registry) if s.startswith(("http:", "https:"))}
+    word = r"(?<![\w-]){}(?![\w-])"
+    pats = [re.compile(word.format(re.escape(w)), re.I) for w in g.get("words", [])]
+    pats += [re.compile(word.format(re.escape(h)), re.I) for h in sorted(h for h in hosts if h)]
+    pats += [re.compile(word.format(re.escape(w))) for w in g.get("case_words", [])]
+    pats += [re.compile(p) for p in g.get("patterns", [])]
+    return pats
+
+
+def private_registry() -> dict[str, Any]:
+    try:
+        path = privdata.registry_path()
+    except privdata.PrivateDataError as e:
+        pytest.skip(f"private-name check needs the private registry: {e}")
+    if not path.exists():
+        pytest.skip("private-name check needs the private registry (datasets.toml not found)")
+    with path.open("rb") as f:
+        reg = tomllib.load(f)
+    if not isinstance(reg.get("guard"), dict):
+        pytest.skip("private-name check: the private registry has no [guard] table")
+    return reg
+
+
+def named(paths: list[str], pats: list[re.Pattern[str]]) -> list[str]:
+    """`path:line` for each tracked text line that matches a private name (names not shown)."""
+    hits = []
+    for p in paths:
+        raw = (ROOT / p).read_bytes()
+        if b"\0" in raw[:8192]:
+            continue
+        start = LOG_CHECKED_FROM.get(p, 1)
+        for i, line in enumerate(raw.decode("utf-8", "replace").splitlines(), 1):
+            if i >= start and any(pat.search(line) for pat in pats):
+                hits.append(f"{p}:{i}")
+    return hits
+
+
+def test_no_private_source_named() -> None:
+    pats = name_patterns(private_registry())
+    bad = named(tracked(), pats)
+    assert not bad, (
+        "lines naming a private source (owner data rule 3; use the id and a plain-words label "
+        f"from the private registry): {bad}"
+    )
+
+
+def test_name_check_matches_whole_words(tmp_path: Path) -> None:
+    reg = {
+        "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
+        "guard": {"words": ["Acme Data"], "case_words": ["ZQX"], "patterns": [r"\bq\d{4}\b"]},
+    }
+    pats = name_patterns(reg)
+
+    def hit(s: str) -> bool:
+        return any(p.search(s) for p in pats)
+
+    assert hit("- requests: 12 to feed.example-vendor.test, robots.txt read")
+    assert hit("source: acme data, monthly") and hit("the ZQX index") and hit("series q1234")
+    assert not hit("zqx is lower case") and not hit("ZQXY") and not hit("q12345")
+    assert not hit("feed.example-vendor.tested") and not hit("acme database")
 
 
 def test_rules_catch_examples(tmp_path: Path) -> None:
