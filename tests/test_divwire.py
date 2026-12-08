@@ -253,12 +253,11 @@ def test_the_runner_applies_a_correction_and_checks_the_note_file(tmp_path: Path
 
 
 def test_the_committed_corrections_parse_and_name_their_source() -> None:
-    # Ships with no data row (lead, review of #403): each row lands in its own PR once its
-    # figure is confirmed from an allowed source. Whatever rows there are must parse.
     repo = Path(__file__).resolve().parents[1]
-    path = repo / corrections.DIVIDENDS
-    assert path.read_text().splitlines()[0] == ",".join(corrections.DIVIDEND_FIELDS)
     rows = corrections.load_dividends(repo)
+    assert rows, "corrections/dividends.csv is empty"
     for r in rows:
         assert r["source"].startswith("https://") and r["accessed"] >= r["ex_date"]
+    tlt = [r for r in rows if r["symbol"] == "TLT" and r["ex_date"] == date(2026, 12, 1)]
+    assert tlt and tlt[0]["amount"] == 0.325283 and tlt[0]["pay_date"] == date(2026, 12, 4)
     assert json.dumps([str(r) for r in rows])  # plain values only

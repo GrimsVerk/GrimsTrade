@@ -194,17 +194,19 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
   runner writes the record, so every row in it comes from code reviewed on `main`, and the note
   dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
-  row would; strategies do not see distributions, so no decision changes). **Ships with no data
-  row** (lead's call, review of PR #403): TLT's 2026-12-01 distribution (the issuer's figure is
-  0.325283 per share, pay date 2026-12-04) has no allowed source yet. BlackRock's terms forbid
-  automated access; Nasdaq's quote API and Data Link are disallowed by robots.txt; the Alpaca
-  account's licence forbids redistribution and feeding its data to AI tools; no US press release
-  was found, and SEC filings show fund distributions only in the periodic reports, months later.
-  The CoS browser agent confirms it on the issuer page where BlackRock's terms allow that, else
-  the owner reads the one figure (next-steps fetch list, item 9); the row then lands in its own
-  small PR with its dry run. Until then the daily distribution check warns that TLT 2026-12 is
-  MISSING. The figure was first read from a copy of the issuer page fetched by script, which was
-  not an allowed use; that copy is deleted and is not a source.
+  row would; strategies do not see distributions, so no decision changes). First use: TLT
+  2026-12-01, 0.325283 per share, all income, record date 2026-12-01, pay date 2026-12-04, from
+  the issuer's distribution table on its TLT product page, read on 2026-12-08 05:44 UTC by the
+  Chief of Staff's browser agent, by eye, with no scraping or automated download (owner ruling
+  2026-12-07: sites that refuse scripts are read through the browser agent). No allowed scripted
+  source existed: BlackRock's terms forbid automated access; Nasdaq's quote API and Data Link are
+  disallowed by robots.txt; the Alpaca account's licence forbids redistribution and feeding its
+  data to AI tools; no US press release was found, and SEC filings show fund distributions only
+  in the periodic reports, months later. The figure had first been read from a copy of the issuer
+  page fetched by script, which was not an allowed use; that copy is deleted and is not the
+  source. In the dry run of 2026-12-08 the row raises `sixty_forty` by 15.60 USD (+0.16%),
+  `risk_parity` 12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book (`own_vol_70`'s
+  yardstick column stays "-" until its own-vol record starts, #396).
   (2) The daily run calls `grimstrade.divcheck` (ex `scripts/check-distributions.py`, which
   stays as its command line) after the distributions and corrections are stored, and prints
   `WARNING distribution check: ...` (missing month, off-window row, a paying ETF with at least 4
