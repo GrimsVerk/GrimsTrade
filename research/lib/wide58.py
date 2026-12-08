@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+import fredsub  # noqa: E402
 from snaps import FRENCH_PIN  # noqa: E402
 from wide27 import parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
@@ -228,7 +229,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c96.append(f"3. no controls: {cell(g96, spec=replace(spec96, ctrl=()))}")
     lsh = {
         d: v
-        for d, v in parse_fred_csv((root / FRED_LSHARE).read_text()).items()
+        for d, v in parse_fred_csv(fredsub.read_copy(root, FRED_LSHARE)).items()  # BLS
         if mi(d.year, d.month) + 2 <= LAST_DOSE
     }
     c96.append(f"4. BLS labour share, 40-quarter detrend: {cell(g96, dose=lshare_dose(lsh))}")

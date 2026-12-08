@@ -217,15 +217,29 @@ def _open_interest(symbol: str, path: Path, now: datetime, get: Get) -> list[Row
     return kraken_open_interest(symbol, since, now, get)
 
 
-def collect(base: Path, now: datetime, get: Get) -> dict[str, str]:
-    """Run every series once; returns {series: "+N" or "error: ..."} and never raises."""
+def _licensed_1h(ticker: str, path: Path, now: datetime, get: Get, key: str) -> list[Row]:
+    from grimstrade import marketdata  # here: intraday stays importable on its own
+
+    last = last_key(path, "open_time")
+    since = parse(last) - RECHECK if last else now - timedelta(days=30)
+    marketdata.authorize(key)
+    return [_bar(*bar) for bar in marketdata.hourly(ticker, since, now, get)]
+
+
+def collect(base: Path, now: datetime, get: Get, key: str | None = None) -> dict[str, str]:
+    """Run every series once; returns {series: "+N" or "error: ..."} and never raises. With the
+    market-data `key` (data-exit-1), the ETF hours come from the licensed vendor, not Yahoo."""
     jobs: list[tuple[str, list[str], str, Callable[[], list[Row]]]] = []
     for p in CRYPTO:
         path = base / "crypto-1h" / f"{p}.csv"
         fetch_cb: Callable[[], list[Row]] = partial(_crypto, p, path, now, get)
         jobs.append((f"crypto-1h/{p}", BAR_FIELDS, "open_time", fetch_cb))
     for t in ETFS:
-        jobs.append((f"etf-1h/{t}", BAR_FIELDS, "open_time", partial(yahoo_1h, t, get)))
+        if key is None:
+            etf: Callable[[], list[Row]] = partial(yahoo_1h, t, get)
+        else:
+            etf = partial(_licensed_1h, t, base / "etf-1h" / f"{t}.csv", now, get, key)
+        jobs.append((f"etf-1h/{t}", BAR_FIELDS, "open_time", etf))
     for s in PERPS:
         jobs.append((f"funding/{s}", FUNDING_FIELDS, "time", partial(kraken_funding, s, get)))
         oi_path = base / "open-interest" / f"{s}.csv"
