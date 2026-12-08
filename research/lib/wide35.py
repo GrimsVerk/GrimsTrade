@@ -35,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+import fredsub  # noqa: E402
 from snaps import DATA_LONG3_ALFRED_PIN, DATA_LONG4_ALFRED_PIN, FRENCH_PIN  # noqa: E402
 from wide27 import acf1, mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, fit  # noqa: E402
@@ -230,9 +231,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    cpi_s = lx.parse_alfred((root / CPI).read_text())
+    cpi_s = lx.parse_alfred(fredsub.read_copy(root, CPI))  # fred-resource-1: BLS
     cpi = {k_of(d): v for d, v in cpi_s if k_of(d) <= CPI_LAST}
-    y_s = lx.parse_alfred((root / DGS10).read_text())
+    y_s = lx.parse_alfred(fredsub.read_copy(root, DGS10))  # fred-resource-1: H.15
     me = lx.month_end(y_s)
     bond = {k_of(d): r * 100.0 for d, r in lx.bond_returns(me, 10.0, monthly=True)}
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -385,7 +386,7 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    weekly = lx.parse_alfred((root / ICSA).read_text())
+    weekly = lx.parse_alfred(fredsub.read_copy(root, ICSA))  # fred-resource-1: DOL
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / DAILY) as z:
@@ -517,14 +518,15 @@ def review_checks() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    cpi = {k_of(d): v for d, v in lx.parse_alfred((root / CPI).read_text()) if k_of(d) <= CPI_LAST}
+    cpi_t = fredsub.read_copy(root, CPI)  # fred-resource-1: BLS
+    cpi = {k_of(d): v for d, v in lx.parse_alfred(cpi_t) if k_of(d) <= CPI_LAST}
     dose = detrend(rolling(seasonal_adjust(inflation(cpi)), "dfa"))
     rows = [m for m in range(ROWS[0], ROWS[1] + 1) if m in dose]
     for k in (25, 27, 29, 37, 39):
         a = np.array([dose[m] for m in rows])
         b = np.array([dose[m - k] for m in rows])
         print(f"W60 rho_k k={k}: {np.corrcoef(a, b)[0, 1]:+.3f}")
-    nsa = lx.parse_alfred((root / ICSA.replace("ICSA", "ICNSA")).read_text())
+    nsa = lx.parse_alfred(fredsub.read_copy(root, ICSA.replace("ICSA", "ICNSA")))
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / DAILY) as z:

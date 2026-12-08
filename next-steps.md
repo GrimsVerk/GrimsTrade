@@ -45,8 +45,8 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Market-data secrets (data-exit-1 PR #398, data-exit-2). **Only after #398 AND data-exit-2
-   (the licence fix: nothing downloaded on GitHub, no recalculable numbers in public) are both
+2. Market-data secrets (data-exit-1, merged as #430; data-exit-2, PR #427). **Only after data-exit-2
+   (the licence fix: nothing downloaded on GitHub, no recalculable numbers in public) is
    merged; the lead says when.** The free market-data account and its key already exist (the key
    files are on the desktop; the private registry says which account). In GrimsVerk/GrimsTrade,
    Settings > Secrets and variables > Actions > New repository secret, twice:
@@ -150,11 +150,21 @@ cached NBER chapter page, no network); most wanted first.
    first. For first-published values (the lead's rule) also save the archived weekly releases
    as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
    asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
-
 11. DONE `ishares/` TLT's distribution of ex-date 2026-12-01, confirmed by the CoS browser
    agent by eye on the iShares TLT product page at 2026-12-08 05:44 UTC (no scraping): ex-date and
    record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
    return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
+
+12. `bea/` BEA NIPA and fixed-asset tables (fred-resource-1): apps.bea.gov's robots.txt
+   disallows scripts on the data paths (`/national/`), and the API needs a registered key. Save
+   the "Download" CSVs of NIPA Tables 2.4.5 (PCE by type, monthly and annual: housing and
+   utilities, PCE), 2.6 (personal income: wages and salaries, monthly), 1.1.5 and 1.1.6 (GDP,
+   real GDP, quarterly), 5.3.5 and 5.3.6 (private nonresidential fixed investment) and 5.7.5
+   (private inventories), plus Fixed Assets Table 4.1 (net stock, nonresidential), from
+   `https://apps.bea.gov/iTable/` (read BEA's terms page first; public domain, cite BEA). Why:
+   re-source the BEA series the records took from FRED (wide-31 W48 / gate-null-4, wide-58 W95
+   W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined FRED copies; ids and records in
+   `research/fred-resource-1.md` section 2. Parked until there.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2397,6 +2407,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
     duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
     also dedup lines that git merges duplicated, or a test could flag a repeated note row.
+
+- DONE fred-resource-1 (data compliance, PR #414, builds on #406; `research/fred-resource-1.md`,
+  manifest `research/fred-resource-1-manifest.csv`; no try row, counts unchanged): 67 FRED ids
+  re-taken from their publishers through `research/lib/fredsub.py` (keyed by the FRED id): Board
+  package zips (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1; H.15), BLS flat files (project contact in
+  the User-Agent), Labor Department claims, Census housing, EIA oil; 99.7 MB downloaded. Checked
+  once against every cached FRED copy (71): 51 equal on every date; the rest differ only by
+  publisher revisions after the copy (PPI 2025-05..08, M2, payrolls, G.17 history, G.19 from
+  2016), FRED's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
+  one ALFRED vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
+  series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
+  bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
+  revisions). The FRED copies are kept, not used (owner data rule); record section 7 lists
+  the folders no code reads any more and those still read for inputs not re-sourced.
+  - DEEPER: ALFRED vintages from primary archives (record section 5): W100 from the H.8 release
+    archive (W99 is dead, no re-run), W51 family from the G.19 archive, macro.py's vintages (the
+    Philadelphia Fed real-time data set, open, or release archives; card first: vintage dates
+    shift); until rebuilt their as-known cells are "not reproducible from primary sources:
+    vintages retired".
+  - WIDER: BEA series via the CoS browser (fetch list item 12); third-party re-source where the
+    terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
+    hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
+  - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
+    decides the existing direct cache of that index and macro.py's VIX feature.
+  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
 
 ## Lane queue (each from `main`)
 
