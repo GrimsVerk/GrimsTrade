@@ -1,4 +1,4 @@
-"""Lane strike-idleness-1: fetch the BLS work-stoppages flat files (gate W108's dose) into the cache.
+"""Lane strike-idleness-1: fetch the BLS work-stoppages flat files (gate W108's dose) to the cache.
 
 BLS asks automated clients for contact information (www.bls.gov/bls/pss.htm, read 2026-12-08:
 "BLS also reserves the right to block robots that do not contain information that can be used to
@@ -16,8 +16,8 @@ agent; `download.bls.gov/robots.txt` answers 404 (no rules). BLS material is pub
 ask that you cite the Bureau of Labor Statistics as the source"). No API, no key: a few bulk flat
 files from `download.bls.gov/pub/time.series/ws/`, one request every 3 s.
 
-    uv run python -I research/lib/strike1_fetch.py            # the ws directory listing (names, sizes)
-    uv run python -I research/lib/strike1_fetch.py get        # the flat files -> <cache>/strike-idleness-1/
+    uv run python -I research/lib/strike1_fetch.py      # the ws directory listing (names)
+    uv run python -I research/lib/strike1_fetch.py get  # the flat files -> <cache>
 """
 
 from __future__ import annotations
