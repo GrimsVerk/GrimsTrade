@@ -124,7 +124,7 @@ def test_threshold_rule_picks_largest_rung_with_enough_clusters(m: ModuleType) -
 
 
 def test_book_view_averages_scored_countries(m: ModuleType) -> None:
-    import insure1709 as i17
+    i17 = sys.modules["insure1709"]  # loaded by the module under test
 
     a = i17.Seg("A", [0, 1, 2], np.array([0.0, 0.10, -0.10]), np.ones(3), np.zeros(3))
     b = i17.Seg("B", [1, 2], np.array([0.0, 0.20]), np.zeros(2), np.zeros(2))
