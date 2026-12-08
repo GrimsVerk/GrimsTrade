@@ -23,12 +23,12 @@ def _ev() -> Any:
 def test_negative_words_strip_sense_and_skip_blank() -> None:
     ev = _ev()
     rows = [
-        {"Entry": "ABANDON", "Negativ": "Negativ"},
-        {"Entry": "FALL#1", "Negativ": "Negativ"},
-        {"Entry": "FALL#2", "Negativ": "Negativ"},
-        {"Entry": "GAIN", "Negativ": ""},
+        {"Word": "ABANDON", "Neg": "Neg"},
+        {"Word": "FALL#1", "Neg": "Neg"},
+        {"Word": "FALL#2", "Neg": "Neg"},
+        {"Word": "GAIN", "Neg": ""},
     ]
-    assert ev.negative_words(rows) == frozenset({"abandon", "fall"})
+    assert ev.negative_words(rows, "Word", "Neg") == frozenset({"abandon", "fall"})
 
 
 def test_scan_day_prefers_edition_then_file_name() -> None:

@@ -1,6 +1,6 @@
 # Gate W-new `news-pessimism-day`: result
 
-Card: `research/cards/news-pessimism-day-1.md`. Script: `research/lib/newspess1.py`. Data: American Stories (Dell et al. 2023, CC BY 4.0) daily word counts (`news-pessimism-day-counts.csv`); Harvard IV-4 Negativ list (not committed); US market from Ken French's daily file. b in basis points of next-session return per SD of z.
+Card: `research/cards/news-pessimism-day-1.md`. Script: `research/lib/newspess1.py`. Data: American Stories (Dell et al. 2023, CC BY 4.0) daily word counts (`news-pessimism-day-counts.csv`); negative words from private dataset P20, a published general-purpose negative-word dictionary (2,005 words; not committed); US market from Ken French's daily file. b in basis points of next-session return per SD of z.
 
 **Gate (2525 rows, sessions 1927-05-03 .. 1936-05-18):** b = -8.15 bp per unit z (z SD 1.029 on the rows; acf1 +0.297), Newey-West t -2.11; rank 2 of 41 (most negative = 1). **PASS (kill-only).**
 

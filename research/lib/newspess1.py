@@ -25,6 +25,8 @@ from pathlib import Path
 
 import numpy as np
 
+from grimstrade import privdata
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import newspess1_events as ev  # noqa: E402
 import trend_1926 as t26  # noqa: E402
@@ -41,8 +43,8 @@ END = date(1963, 12, 31)
 HALF = date(1945, 12, 31)
 LAGS = 5
 WORKERS = 6
-DICT_DIR = "news-pessimism-day-1/2026-12-08"
-HIV4 = "pys/pysentiment2-0.1.1/pysentiment2/static/HIV-4.csv"
+# The word list is private dataset P20 (a published general-purpose negative-word dictionary,
+# 2,005 words): its file and column names live in the private registry, `[P20]`.
 
 
 def _corpus() -> Path:
@@ -54,7 +56,11 @@ def _counts() -> Path:
 
 
 def neg_words() -> frozenset[str]:
-    return ev.read_negative_words(str(cache_root() / DICT_DIR / HIV4))
+    return ev.read_negative_words(
+        str(cache_root() / privdata.text("P20", "word_list")),
+        privdata.text("P20", "entry_column"),
+        privdata.text("P20", "category_column"),
+    )
 
 
 # ---------------------------------------------------------------- counting
@@ -258,7 +264,8 @@ def main() -> None:
         "",
         "Card: `research/cards/news-pessimism-day-1.md`. Script: `research/lib/newspess1.py`."
         " Data: American Stories (Dell et al. 2023, CC BY 4.0) daily word counts"
-        " (`news-pessimism-day-counts.csv`); Harvard IV-4 Negativ list (not committed); US market"
+        " (`news-pessimism-day-counts.csv`); negative words from private dataset P20, a published"
+        " general-purpose negative-word dictionary (2,005 words; not committed); US market"
         " from Ken French's daily file. b in basis points of next-session return per SD of z.",
         "",
         f"**Gate ({n} rows, sessions {first} .. {last}):** b = {b * 100:+.2f} bp per unit z"

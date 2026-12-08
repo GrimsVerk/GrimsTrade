@@ -21,21 +21,20 @@ and statistics, never article text.
   4.0), 39 year files 1925-1963 already in the cache from panic-words-1 (31.5 GB; no new corpus
   download). Every scan carries its Library of Congress publication date (`edition.date`); 0 scans
   dropped for a missing or out-of-year date in all 39 years.
-- **Word list: Harvard IV-4 "Negativ"** (General Inquirer; 2,005 distinct words after removing
-  sense suffixes), read from the `HIV-4.csv` shipped in the MIT-licensed PyPI sdist
-  pysentiment2 0.1.1 (sha256 ec1a3c5b...e1185), cached under
-  `<cache>/news-pessimism-day-1/2026-12-08/` with a sha256 manifest, never committed. Licence
-  finding: the General Inquirer's own hosts no longer resolve; no licence text found; posted
-  publicly without terms and redistributed under MIT/BSD. Stated plainly (review): the copy
-  used comes from an MIT-licensed package; **the original list's own licence is unknown**. The
-  lane read it as open by the Goyal-Welch precedent; whether that meets the data rule (free for
-  anyone, terms allow our use; unsure means private) is for the lead and the CoS to rule.
+- **Word list: private dataset P20, a published general-purpose negative-word dictionary**
+  (2,005 distinct words after removing sense suffixes), read from the dictionary's spreadsheet
+  shipped in an MIT-licensed package from the public Python package index (file names and sha256
+  in the private registry), cached under `<cache>/news-pessimism-day-1/2026-12-08/` with a sha256
+  manifest, never committed. Licence finding: the dictionary's own hosts no longer resolve; no
+  licence text found; posted publicly without terms and redistributed under MIT/BSD. The package
+  licence covers only the package code; **the list's own licence is unknown**, so the lead ruled
+  it private under "unsure means private" (P20; relabel note at the end).
   **Loughran-McDonald not used**: its page says "free for use in academic research; for
   commercial licenses, please contact us", not an open licence by the owner's test.
 - **Outcome:** Ken French's daily market (pinned `french/2026-11-12`), Mkt-RF + RF. No daily
   volume for these years is held in an open source: no volume control.
-- Downloads this lane: the pysentiment2 sdist (about 1 MB), one robots.txt and one terms page
-  of the Loughran-McDonald host. Two General Inquirer hosts did not resolve (no request reached
+- Downloads this lane: the P20 package (about 1 MB), one robots.txt and one terms page of the
+  Loughran-McDonald host. Two of the dictionary's own hosts did not resolve (no request reached
   them).
 
 ## Dry run (counts only, before the real run)
@@ -62,7 +61,7 @@ rows; about 5-10%.
 ## What came out (one real run, 22:26 UTC)
 
 **Verdict: kill-only PASS, unreplicated, on 1927-05 .. 1936-05 only. On days when US local
-newspapers' financial articles used more Harvard IV-4 negative words, the US market did worse on
+newspapers' financial articles used more negative words (P20), the US market did worse on
 the next session: -8.15 bp per SD of the pessimism score (Newey-West t -2.11, rank 2 of 41
 earlier-dose calendars), after controlling for the last five sessions' returns, 60-session
 volatility, weekday and January. Borderline on every condition (t just past -2, rank exactly 2),
@@ -147,3 +146,10 @@ recounts.
 - DEEPER (post hoc): the all-article dose on its full 1927-1963 span (cell 3 used the gate rows
   only, as coded before the run; the dry-run text above says it covers the whole span, which is
   true of the dose but not of the cell as run).
+
+_Relabel note (2026-12-08, after the result; lead 2's ruling under the owner's rule "unsure means
+private"): the word list is private dataset P20, "a published general-purpose negative-word
+dictionary (2,005 words)". Its names, file names, package name, category name and hash were
+replaced by the id and the label in this record, the card, the code, the result file, the tries
+rows, ideas.md, next-steps.md and the PR text. The result was re-run offline after the change:
+numbers unchanged._

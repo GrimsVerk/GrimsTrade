@@ -36,24 +36,24 @@ texts, any dose, or any dose-outcome number of this test was computed**. Gate id
 - inputs-map-1 (#408): W34 downgraded to "one weak test"; text inputs must use counts fixed on
   the card or a model with an earlier cut-off. **No language model reads the texts**: code
   counts tokens; the agent sees only aggregate counts and statistics.
-- Literature (from memory): Tetlock (JF 2007): WSJ "Abreast of the Market" pessimism (Harvard
-  IV-4 negative and weak words), 1984-1999, one SD predicts about -8 bp on the Dow next day,
+- Literature (from memory): Tetlock (JF 2007): WSJ "Abreast of the Market" pessimism (the negative and
+  weak words of a general-purpose dictionary), 1984-1999, one SD predicts about -8 bp on the Dow next day,
   reversed within a week. Garcia (JF 2013): NYT financial columns 1905-2005, positive and
   negative word fractions predict next-day DJIA returns, concentrated in recessions. Garcia's
   sample covers these years with another newspaper: **seen era**, so kill-only.
 
 ## Text, dictionary and counting (frozen)
 
-- **Dictionary: Harvard IV-4 "Negativ" (General Inquirer).** Source file: `HIV-4.csv` inside the
-  PyPI sdist `pysentiment2-0.1.1.tar.gz` (sha256
-  ec1a3c5b8a53fb4beb8ad8d8b591c28ea13163a452fd044d698fba29d97e1185; package licence MIT), kept
-  under `<cache>/news-pessimism-day-1/` with a sha256 manifest, **never committed**. Words: every
-  `Entry` whose `Negativ` cell is non-empty, lower-cased, the sense suffix `#n` removed, unique.
-  Exact token match (no stemming, no inflection added), as the list stands.
-  **Licence finding:** the General Inquirer's own hosts no longer resolve and no licence text
-  could be found; the lists were posted publicly without stated terms and are redistributed in
-  MIT- and BSD-licensed packages: open by the Goyal-Welch precedent ("no licence, posted
-  publicly: OPEN"). **Loughran-McDonald is not used:** its page states "free for use in academic
+- **Dictionary: private dataset P20, a published general-purpose negative-word dictionary
+  (2,005 words).** Source file: the dictionary's spreadsheet inside a package from the public
+  Python package index (package licence MIT; file names and sha256 in the private registry),
+  kept under `<cache>/news-pessimism-day-1/` with a sha256 manifest, **never committed**. Words:
+  every entry whose negative-category cell is non-empty, lower-cased, the sense suffix `#n`
+  removed, unique. Exact token match (no stemming, no inflection added), as the list stands.
+  **Licence finding:** the dictionary's own hosts no longer resolve and no licence text could
+  be found; the lists were posted publicly without stated terms and are redistributed in MIT-
+  and BSD-licensed packages. (Ruled after the result: the list's own licence is unknown, so it
+  is private, P20; see the relabel note at the end.) **Loughran-McDonald is not used:** its page states "free for use in academic
   research; for commercial licenses, please contact us", which is not an open licence by the
   owner's test (and fed-text-1 left it out for the same reason).
 - **Text of an article:** headline + article (panic-words-1's `clean`: lower case, line-end
@@ -156,3 +156,10 @@ recounted at the record.
 
 Do not redo after the fact: no other word lists, filters, standardisation windows, lags,
 dating rules or placebo steps once the gate number is seen; shown cells are shown, not gates.
+
+_Relabel note (2026-12-08, after the result; lead 2's ruling under the owner's rule "unsure means
+private"): the word list's own licence is unknown (the package's MIT licence covers only the
+package code), so it is private dataset P20, "a published general-purpose negative-word
+dictionary (2,005 words)". Its names, file names, package name, category name and hash were
+replaced by the id and the label in this card; nothing else changed: same list, same rules, same
+numbers. The card first pushed at ac30f20d named the list; that history is not rewritten._

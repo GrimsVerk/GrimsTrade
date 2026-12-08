@@ -35,20 +35,21 @@ RECESSIONS: list[tuple[tuple[int, int], tuple[int, int]]] = [
 ]
 
 
-def negative_words(rows: Iterable[Mapping[str, str]]) -> frozenset[str]:
-    """Harvard IV-4 Negativ: entries with a non-empty Negativ cell, lower case, '#n' removed."""
+def negative_words(rows: Iterable[Mapping[str, str]], entry: str, category: str) -> frozenset[str]:
+    """The dictionary's negative words (P20): entries with a non-empty `category` cell, lower case,
+    the sense suffix '#n' removed. Column names come from the private registry."""
     out = set()
     for r in rows:
-        if (r.get("Negativ") or "").strip():
-            w = (r.get("Entry") or "").split("#", 1)[0].strip().lower()
+        if (r.get(category) or "").strip():
+            w = (r.get(entry) or "").split("#", 1)[0].strip().lower()
             if w:
                 out.add(w)
     return frozenset(out)
 
 
-def read_negative_words(path: str) -> frozenset[str]:
+def read_negative_words(path: str, entry: str, category: str) -> frozenset[str]:
     with open(path, encoding="latin-1", newline="") as f:
-        return negative_words(csv.DictReader(f))
+        return negative_words(csv.DictReader(f), entry, category)
 
 
 def scan_day(obj: Mapping[str, Any], name: str) -> date | None:
