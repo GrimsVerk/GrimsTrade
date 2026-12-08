@@ -138,3 +138,11 @@ ECB data API host: no agent calls `data-api.ecb.europa.eu` (its robots.txt disal
 CoS ruling 2026-12-08). This lane saved only its robots.txt (the 301 answer and the followed copy, in
 `robots/`); no data file in this lane's cache came from that host (manifest hosts checked), so nothing
 here needs quarantine.
+
+## Status updates
+
+- 2026-12-08 (lead, after the 11:42 UTC data ruling): Z1 is the OECD Main Economic Indicators
+  Original Release Data and Revisions Database. OECD data is now ruled open with attribution, so
+  Z1 is no longer "private until its terms are read" and may be named (cite the OECD). Direct OECD
+  downloads are by hand only: no agent (browser agent included) fetches from OECD hosts; a person
+  downloads the files and they land in the cache like other hand downloads.
