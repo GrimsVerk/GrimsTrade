@@ -94,3 +94,21 @@ def test_corr_common() -> None:
     r, g, n = sv.corr_common(a, {1: 2.0, 2: 3.0, 3: 5.0}, 0, 5)
     assert n == 3 and math.isclose(r, 1.0) and math.isclose(g, -1.0)
     assert math.isnan(sv.corr_common(a, {1: 1.0}, 0, 5)[0])
+
+
+SPACED = """
+TABLE 4 (continued) :     Con sumer opinion on economic and financial conditions (s.a.)
+                   M in.       Ave.       M ax.
+                   Date Value       Date Value   M ar   Apr   M ay
+SAVINGS       E U( c )   03-09 -30,0 -10,0 05-00 0,0   1,0 2,0 3,0
+(Question 11)   BE ( c )   03-09 -30. 0 -10.0 05-00 0.0   4,5 5,5 6,5
+UNEMPLOYMENT    EU27
+                   02-13 -1.0 -2.0 05-00 3.0   -1.0 -2.0 -3.0
+(Question 7)    BE   03-09 -30.0 -10.0 05-00 0.0   7.0 8.0 9. 5
+"""
+
+
+def test_letter_spaced_text_and_decimal_commas() -> None:
+    b = sv.parse_release(SPACED, 2021, 5)
+    assert b["Q11"]["BE"] == 6.5 and b["Q7"]["BE"] == 9.5
+    assert sv.parse_release(SPACED, 2021, 4)["Q11"]["BE"] == 5.5

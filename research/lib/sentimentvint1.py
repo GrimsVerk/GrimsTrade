@@ -38,47 +38,61 @@ def mi(y: int, m: int) -> int:
     return y * 12 + m - 1
 
 
+def _flat(line: str) -> str:
+    """Lower case without spaces: some releases' text comes out letter-spaced ('Con sumer')."""
+    return re.sub(r"\s+", "", line).lower()
+
+
 def _is_consumer_heading(line: str) -> bool:
-    s = line.lower()
+    s = _flat(line)
     return (
-        "table" in s
-        and ("survey of consumers" in s or "consumer opinion on economic and financial" in s)
+        s.startswith("table")
+        and ("surveyofconsumers" in s or "consumeropiniononeconomicandfinancial" in s)
         and "quarterly" not in s
     )
 
 
 def _is_table_heading(line: str) -> bool:
-    return bool(re.match(r"\s*TABLE\s*\d", line, flags=re.I))
+    return bool(re.match(r"table\d", _flat(line)))
+
+
+_MONTH_RE = re.compile(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)")
 
 
 def _header_months(line: str) -> list[int]:
-    out = []
-    for tok in re.findall(r"[A-Za-z]{3,5}\.?", line):
-        k = tok[:3].lower()
-        if k in _MONTHS and tok.lower().rstrip(".") not in ("value", "date", "max", "min", "ave"):
-            out.append(_MONTHS[k])
-    return out
+    """Month columns of a header line (at least three month names, else none)."""
+    s = re.sub(r"(min|max|value|date|ave|since)", " ", _flat(line))
+    out = [_MONTHS[k] for k in _MONTH_RE.findall(s)]
+    return out if len(out) >= 3 else []
+
+
+def _norm(line: str) -> str:
+    """Decimal commas and split decimals ('-21. 8') back to plain numbers."""
+    line = re.sub(r"\bE ([UA])\b", r"E\1", line)  # letter-spaced 'E U', 'E A'
+    line = re.sub(r"\(\s*([a-z])\s*\)", r"(\1)", line)  # footnote marks '( c )'
+    line = re.sub(r"(\d),(\d)", r"\1.\2", line)
+    return re.sub(r"(\d)\. (\d)", r"\1.\2", line)
 
 
 _ROW = re.compile(
-    r"^(?P<label>.*?)\s(?P<geo>EU|EA|Euro area|[A-Z]{2})(?:\s*\([a-z]\))?\s+(?P<rest>[-\d:.\s]+[\d:])\s*$"  # noqa: E501
+    r"^(?P<label>.*?)\s(?P<geo>EU\d*|EA\d*|Euro area|[A-Z]{2})(?:\s*\([a-z]\))?\s+(?P<rest>[-\d:.\s]+[\d:])\s*$"  # noqa: E501
 )
 
 
-_EU_BARE = re.compile(r"^(?P<label>.*?)\s+EU\s*(?:\([a-z]\))?\s*$")
+_EU_BARE = re.compile(r"^(?P<label>.*?)\s+EU\d*\s*(?:\([a-z]\))?\s*$")
 
 
 def _classify(label: str, new_style: bool) -> str | None:
-    s = re.sub(r"\s+", " ", label).upper()
-    q = re.search(r"\(QUESTION (\d+)\)", s)
+    s = _flat(label).upper()
+    q = re.search(r"\(QUESTION(\d+)\)", s)
     if q:
         return "Q" + q.group(1)
     if new_style:
         return "CCI_NEW" if "CONFIDENCE" in s and "INDICATOR" in s else None
-    comp = "COMPONENT OF THE" in s
-    if "CONSUMER CONFIDENCE INDICATOR" in s.replace(
-        "COMPONENT OF THE CONSUMER CONFIDENCE INDICATOR", ""
-    ) or (s.startswith("CONSUMER CONFIDENCE") and not comp):
+    comp = "COMPONENTOFTHE" in s
+    if "CONSUMERCONFIDENCEINDICATOR" in s.replace(
+        "COMPONENTOFTHECONSUMERCONFIDENCEINDICATOR", ""
+    ) or (s.startswith("CONSUMERCONFIDENCE") and not comp):
         return "CCI"
     if not comp:
         return None
@@ -86,7 +100,7 @@ def _classify(label: str, new_style: bool) -> str | None:
         return "Q7"
     if "SAVING" in s:
         return "Q11"
-    if "GENERAL ECONOMIC" in s:
+    if "GENERALECONOMIC" in s:
         return "Q4"
     if "FINANCIAL" in s:
         return "Q2"
@@ -131,7 +145,7 @@ def _parse_page(
         return
     col_from_right = hdr[::-1].index(month)  # the last column holding that month
     blocks: list[tuple[list[str], dict[str, list[str]]]] = []
-    for ln in seg:
+    for ln in map(_norm, seg):
         e = _EU_BARE.match(ln)
         if e:  # an EU row whose numbers sit on a later line (footnote marks): a block starts
             blocks.append(([e.group("label")], {}))
@@ -139,7 +153,7 @@ def _parse_page(
         m = _ROW.match(ln)
         if m and re.search(r"\d", m.group("rest")):
             geo = m.group("geo")
-            if geo == "EU" or not blocks:
+            if geo.startswith("EU") or not blocks:
                 blocks.append(([], {}))
             blocks[-1][0].append(m.group("label"))
             blocks[-1][1][geo] = re.findall(_NUM, m.group("rest"))
@@ -188,7 +202,9 @@ def parse_all() -> tuple[
     head: dict[str, Mon] = {c: {} for c in COUNTRIES}
     second: dict[str, Mon] = {c: {} for c in COUNTRIES}
     notes: list[str] = []
-    for p in sorted(release_dir().glob("*.pdf")):
+    alt = release_dir().parent / "releases-alt"
+    for p0 in sorted(release_dir().glob("*.pdf")):
+        p = alt / p0.name if (alt / p0.name).exists() else p0
         y, m = int(p.stem[:4]), int(p.stem[5:7])
         txt = pdf_text(p)
         b = parse_release(txt, y, m)

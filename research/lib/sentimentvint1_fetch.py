@@ -140,6 +140,14 @@ class Fetch:  # pragma: no cover - network
         return data
 
 
+# a month whose first-ranked link is not the table file (checked by page count): the other link,
+# stored under releases-alt/ (the first file is kept, never deleted)
+ALT = {
+    (2024, 5): NEW + "/document/download/5d90af81-10d7-4ecb-8bff-4077f3a1444d_en"
+    "?filename=bcs_2024_05_statistical_annex_en_0.pdf",
+}
+
+
 def main(argv: list[str]) -> None:  # pragma: no cover - network
     out = (
         Path(argv[1])
@@ -169,6 +177,8 @@ def main(argv: list[str]) -> None:  # pragma: no cover - network
     (out / "plan.json").write_text(
         json.dumps({f"{y}-{m:02d}": u for (y, m), u in sorted(plan.items())}, indent=0)
     )
+    for (y, m), url in ALT.items():
+        f.get(url, f"releases-alt/{y}-{m:02d}.pdf")
     # the old host first (fast), the rate-limited host after
     for (y, m), url in sorted(plan.items(), key=lambda kv: (not kv[1].startswith(OLD), kv[0])):
         f.get(url, f"releases/{y}-{m:02d}.pdf")
