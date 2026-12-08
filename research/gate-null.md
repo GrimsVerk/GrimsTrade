@@ -1579,7 +1579,29 @@ any number: another country's bank government-securities share against that mark
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
 
-## Count after W106 (money-growth-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; card: W106 new, R106 its replication, the lead decides)
+## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W99 and W100 (wide-60, #391); desktop run; W103 under W24's mechanism, W104 under W36's mechanism, lead's call)
+
+W103 `profit-disagreement` (an uncertainty premium measured by forecaster disagreement, Anderson,
+Ghysels and Juergens 2009: French Mkt-RF of month m+2 on ln of the SPF interquartile range of
+next-quarter corporate-profit growth forecasts, a quarterly step entering one month after the
+survey quarter (1990Q2 from 1990-08); controls c12, c1, rv; NW 2; 578 monthly rows 1977-07 ..
+2025-08; predicted b > 0) **fails**: t -0.13; rank 33 of 41 shifted (median +0.39, SD 0.93) and 24
+of 41 phase (gating, acf1 0.834, end gap 0.19; IAAFT 19 shown); real-output disagreement -0.58,
+12 months -0.56. W104 `anxious-index` (the counter-cyclical premium through the SPF mean
+probability of negative real-output growth next quarter, RECESS2; same design and rows; predicted
+b > 0) **fails**: t +0.20; rank 29 of 41 shifted (median +0.61, SD 0.94; k 45..61 at +1.1..+2.6,
+the opposite phase of an eight-to-nine-year survey cycle) and 19 of 41 IAAFT (gating, acf1 0.926,
+end gap 1.18; phase 19 shown); without 2008-09 .. 2009-06 -0.10. No replication fixed for either.
+Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. The card proposed W103 new; lead's call
+after review (Desktop lead 2026-12-07, reversible by the owner): W103 under W24's mechanism
+(forecaster disagreement as a priced state; profit-growth rather than inflation disagreement is a
+different variable, the same mechanism), W104 under W36's mechanism (counter-cyclical / output-gap
+premium): 0 mechanisms, +2 gates. **137 mechanisms, 29 tested by a strategy, none passed; 102
+gates (main's 100 after W99 and W100, plus W103 and W104), six kill-only passes (W32, W36, W45,
+W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 =
+0.00073.** Record `wide-62.md`.
+
+## Count after W106 (money-growth-1, 2026-12-08; on `main` after W103 and W104 (wide-62, #394); desktop run; card: W106 new, R106 its replication, the lead decides)
 
 W106 `money-growth` (F1 waived by the lead for this information-class lane: French Mkt-RF of
 month m+2 on US M2 12-month growth minus its previous 120 months, as known from the Philadelphia
@@ -1591,6 +1613,6 @@ flag; without 2020-03 .. 2021-12 -1.11. R106 (JST broad money growth minus its p
 outcome years 1925-2020 without 1939-1946) **clean kill**: t -1.09 against predicted b > 0, rank
 32 of 41 shifted, bootstrap p 0.870. Download 0.72 MB (Philadelphia Fed); no FRED / ALFRED file;
 no Yahoo request. As proposed (the lead decides): **138 mechanisms, 29 tested by a strategy, none
-passed; 101 gates (main's 100 plus W106), six kill-only passes (W32, W36, W45, W53, W73, W99),
-five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 = 0.00072** (under
-W99's or W51's mechanism: 137 / 101 / 0.00073). Record `money-growth-1.md`.
+passed; 103 gates (main's 102 after W103 and W104, plus W106), six kill-only passes (W32, W36,
+W45, W53, W73, W99), five killed by their replications, W99 pending R99; family bar p < 0.10 /
+138 = 0.00072** (under W99's or W51's mechanism: 137 / 103 / 0.00073). Record `money-growth-1.md`.

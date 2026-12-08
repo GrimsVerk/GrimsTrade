@@ -176,10 +176,11 @@ stands against it:
   noncore funding is the other half of the same liability side) or W51's (credit cycles). The
   `liquidity` strategy was never a gate and holds no mechanism of its own.
 - R106 is W106's replication: no new gate, no new mechanism.
-- **As proposed: 138 mechanisms, 29 tested by a strategy, none passed; 101 gates (main's 100 plus
-  W106), six kill-only passes (W32, W36, W45, W53, W73, W99), five killed by their replications,
-  W99 pending R99; family bar 0.10 / 138 = 0.00072.** Under W99's or W51's mechanism: 137
-  mechanisms, 101 gates, bar 0.00073. The lead decides.
+- **As proposed, on `main` after W103 and W104 (wide-62, #394: 137 mechanisms, 102 gates): 138
+  mechanisms, 29 tested by a strategy, none passed; 103 gates (plus W106), six kill-only passes
+  (W32, W36, W45, W53, W73, W99), five killed by their replications, W99 pending R99; family bar
+  0.10 / 138 = 0.00072.** Under W99's or W51's mechanism: 137 mechanisms, 103 gates, bar
+  0.00073. The lead decides.
 
 ## Follow-ups (not done here)
 
