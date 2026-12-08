@@ -1640,6 +1640,45 @@ W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 /
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
 
+## Count after W107 (insider-tell-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411) and bsv-bar-1 (#416); desktop run; W107 a new mechanism, lead's call)
+
+W107 `insider-tell` (insiders' private information, Seyhun 1988, Lakonishok and Lee 2001: French
+Mkt-RF of month m+2 on the net purchase ratio (P - S) / (P + S) of original Form 4 filings filed
+in months m-2 .. m, P / S = filings with an open-market purchase / sale row, SEC insider
+transactions data sets, filing-date dated; controls c12, c1, rv; NW 2; 182 monthly rows 2010-07 ..
+2025-08; earlier-dose calendars k 13 .. 52 months because the data start in 2006; predicted b > 0)
+**fails**: b +2.35, t +0.86 with the predicted sign; rank of t 17 of 41 earlier-dose calendars
+(shifted median -0.18, SD 2.01, max +5.38 at k 16) and 14 of 41 phase surrogates (gating, acf1
+0.910, end gap 0.02; IAAFT 9 shown); regime line at 2018-02 no flag. Cells: value-weighted ratio
+-2.45 and detrended -1.51 (the other sign), all rows 2006-03 .. 2025-08 +0.02, the protocol's k
+25 .. 103 family on 131 rows t +0.45, rank 16. No replication fixed. Downloads 888 MB (SEC bulk
+zips; project contact from the private folder, never printed); no Yahoo request. The card
+proposed W107 new (reviewer option W46's mechanism); lead's call after review (Desktop lead
+2026-12-07, reversible by the owner): W107 a new mechanism (insiders' private information on
+corporate cash flows, read from their own-money trades; distinct from W46 `ipo-heat`'s issuance
+timing): +1 mechanism, +1 gate. Recounted on the merged head (main after #405 R99, #411 W106 /
+R106 and #416 bsv-bar-1, whose BAB counts new and tested by a strategy (its tries count note,
+2026-12-08 05:31); #410 W105 not merged): **140 mechanisms, 30 tested by a strategy, none passed;
+106 gates (main's 105 after W106 and R106, plus W107), six kill-only passes (W32, W36, W45, W53,
+W73, W99), all six killed by their replications; family bar p < 0.10 / 140 = 0.00071.** If #410
+merges first, the one merging later recounts. Record `insider-tell-1.md`.
+
+## Count after W108 (strike-idleness-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411) and bsv-bar-1 (#416, BAB new); desktop run; W108 under W96's mechanism, lead's call)
+
+W108 `strike-idleness` (labour sociology: French Mkt-RF of month m+2 on ln(1 + BLS major
+work-stoppage days idle over m-12 .. m-1) minus the mean of ln(1 + annual days idle) over the ten
+latest published years; controls c12, c1, rv; NW 2; 421 rows 1990-08 .. 2025-08; predicted b > 0)
+**fails**: t +0.02; rank 18 of 41 shifted (median -0.17, SD 1.02) and 21 of 41 IAAFT (gating,
+acf1 0.975, end gap 1.05; phase 22 shown); regime lines no flag at 2008-02, FLAG (easy side) at
+the shown 2009 cut; the long annual step dose on 708 rows from 1966-09 has t +0.86. Downloads
+167 KB (BLS flat files, project contact from the private folder); no Yahoo request. The card
+proposed W108 under W96's mechanism (reviewer option new: labour-conflict / distribution risk);
+lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W108 under W96's
+mechanism (labour's claim on output as a priced risk): 0 mechanisms, +1 gate. **139 mechanisms,
+30 tested by a strategy, none passed; 106 gates (main's 105 after W106, R106 and bsv-bar-1, plus
+W108), six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their
+replications; family bar p < 0.10 / 139 = 0.00072.** Record `strike-idleness-1.md`.
+
 ## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411) and bsv-bar-1 (#416); desktop run; W105 counted new, lead's call)
 
 W105 `policy-surprise-drift` (market-implied policy surprises, a new input class; wide-11's F1

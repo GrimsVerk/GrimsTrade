@@ -1,5 +1,5 @@
-"""The offline check for missing ETF distributions (eng-divcheck-1,
-`scripts/check-distributions.py`).
+"""The offline check for missing ETF distributions (eng-divcheck-1; `grimstrade.divcheck`, run
+by hand as `scripts/check-distributions.py`, and in the daily run since eng-divwire-1).
 
 Small synthetic records: every weekday is a session; a monthly payer goes ex on the first session
 of each month but January, a quarterly one on the 15th session of Mar/Jun/Sep/Dec.
@@ -7,7 +7,6 @@ of each month but January, a quarterly one on the 15th session of Mar/Jun/Sep/De
 
 from __future__ import annotations
 
-import importlib.util
 import random
 import subprocess
 import sys
@@ -18,21 +17,13 @@ from typing import Any
 
 import pytest
 
+from grimstrade import divcheck
 from grimstrade.data import Dividend
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check-distributions.py"
 
 
-def _script() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("check_distributions", SCRIPT)
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod  # its dataclasses look the module up while it loads
-    spec.loader.exec_module(mod)
-    return mod
-
-
-cd = _script()
+cd = divcheck
 
 
 def weekdays(start: date, end: date) -> list[date]:
@@ -449,3 +440,14 @@ def test_fuzz_no_record_flagged_by_377_passes_now() -> None:
             flagged += 1
             assert cd.exit_code([cd.check("TLT", sessions, divs)]) != 0, (sessions[0], divs)
     assert flagged > 100  # the generator does plant gaps
+
+
+def test_script_is_the_module_command_line(tmp_path: Path) -> None:
+    # scripts/check-distributions.py stays the documented command (eng-divwire-1 moved the logic
+    # into grimstrade.divcheck so the daily run can import it).
+    out = subprocess.run(
+        [sys.executable, "-I", str(SCRIPT), "--root", str(tmp_path)],
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode == 0 and "Result: no missing distribution." in out.stdout
