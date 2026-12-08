@@ -210,11 +210,27 @@ idealised record, the starting schedule failing, the real-code record and its su
   private mode `own_vol_70` stays in its fixed stretch in the reports (as in #483; not touched).
 - An inverting review of this PR before the go, then the owner's three secrets.
 
-## Inverting review 2 (fresh reviewer, 2026-12-08 night; in progress)
+## Inverting review 2 (fresh reviewer, 2026-12-08 night)
 
 Offline only (`unshare -rn`), fake keys, a placeholder host, synthetic prices; nothing under the
 key folder or the private ledger opened; no P2 request. Scratch scripts are not committed.
-Findings are added here as they come.
+
+**Verdict: NOT READY for the secrets.** Two leaks under 1 point remain that the runner's check
+cannot see: labels combined with the quarterly bands (finding 3, 0.17 points in 1 of 300
+idealised two-year records, month-end labels only) and the withheld cell's dash (finding 2, the
+dash names the withheld band: 0.54 points). Both need a CoS decision (proposals below). Two
+leaks are fixed on the branch: the quarter that straddles the switch (finding 1, 0.03-0.21
+points, about 2% of switch quarters) and changed cells (finding 4).
+
+| Attack | tightest bound reached (points) | status |
+|---|---|---|
+| 1. the LP's own model: the switch quarter | 0.03 (a week of private returns), 0.21 (switch a month before the quarter end) | fixed |
+| 1. stronger weights, crypto months, spans over 12 months, books sharing one ETF | nothing beyond the record's 1.11 raw / 1.5 after the check; the shared-ETF case is where cells get withheld, see 2 | - |
+| 2. a withheld cell's dash | 0.54 (2 of 4 withheld cells under 1) | open (keyed decoys proposed) |
+| 3. labels plus quarterly bands | 0.17 (labels alone 1.64) | open (three options) |
+| 4. a revised row, a reopen failure, a closed book: two versions of a cell | about the revision's effect on the cell (hundredths of a point), by reasoning | fixed (cells frozen) |
+| 5. rule kind: a continuous rule passed off as discrete | 0.17 by construction (a 120-step ladder), needs a code change | open (strict xfail tests) |
+| 6. deployment | fails closed for the table; an infeasible LP freezes the page; public mode now installs scipy | notes |
 
 **Finding 1 (attack 1, the LP's own model): the quarter that contains the switch.** The runner's
 LP treats every month as unknown, but the months before the switch are public (the frozen bars on
@@ -321,7 +337,7 @@ into the known part from the true path; a reader with daily weights sees differe
 a quarter would get the restarted book's weights for its last months (`weights.get(base)`); it
 cannot happen in private mode today (the rule start is read from a `reason` private lines lack).
 
-**Public mode, main vs branch** (2bd41a9f vs 361bfadd; fresh local clones of `paper-trail`,
+**Public mode, main vs branch** (2bd41a9f vs the branch's code at 52693d1a, `src` as at its head; fresh local clones of `paper-trail`,
 offline, fixed clock 2026-12-09T04:00Z, every request refused, the branch's code export as
 `repo` for both): on the tip (afa9f9a2) and one run back (6cef9cbe, the new bars served from
 the tip's files, decisions written): working trees, stdout, stderr, problem lines and requests
