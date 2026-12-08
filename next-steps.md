@@ -2502,12 +2502,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Reinhold 2010, 1904-1910). No published 12-1 momentum, reversal or dividend-yield sort on German
   shares before 1900, and no trading-signal test on the CFS database itself, was found. Proposal
   (the lead decides): primary window from the audit's start month to 1899-12; 1900-1914 reported
-  as a replication. Power for 24 years: mechanism-bar MDE80 IR 0.89. A 41-item coverage and
-  terminal-outcome checklist (exits classed from the notes, cross-listing dedup, stale prices,
-  dividends and Stückzinsen, the 1914-06 stop, delisting sensitivity range, go/no-go) runs before
-  any card. One robots breach reported in the record (one page from a repository that disallows
+  as a replication. Power for 23-24 years: mechanism-bar MDE80 IR about 0.9. A 44-item coverage
+  and terminal-outcome checklist (exits classed from the notes, cross-listing dedup by name code,
+  stale prices, dividends and Stückzinsen, rights issues, the 1914-06 stop, delisting sensitivity
+  range, go/no-go) runs before any card; it was made concrete from the files' documentation after
+  the owner's hand download (`<cache_root>/manual-2026-12-08/goethe-de/`; structure scan only, no
+  returns). Warning: the notes give a reason for only about a hundred exits, so most endings will
+  have no recorded outcome. One robots breach reported in the record (one page from a repository that disallows
   Claude agents, read before its robots file; no further request).
-  - DEEPER: when the owner's files land, one lane runs the checklist, then the card or parks it.
+  - DEEPER: `german-audit-1` runs the checklist on the files now on disk, then the card or parks it.
+  - Open: the Stückzinsen convention and the year a dividend row belongs to are not in the shipped
+    documents (Eube 1998 / Weigt 2005 via a library route).
 
 ## Lane queue (each from `main`)
 

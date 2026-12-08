@@ -1,4 +1,4 @@
-# german-lit-1: 12-1 momentum on Berlin shares 1900-1914 is already published (from other data); 1876-1899 and the CFS database itself are untested for any trading signal; a 41-item audit checklist for the files once they land
+# german-lit-1: 12-1 momentum on Berlin shares 1900-1914 is already published (from other data); 1876-1899 and the CFS database itself are untested for any trading signal; a 44-item audit checklist, made concrete from the files' own documentation
 
 Lane `german-lit-1`, 2026-12-08 (UTC). Branch `german-lit-1` (from `main` 579486be).
 A literature check and an audit design only, for the sketch `german-mom-1871` in
@@ -24,8 +24,12 @@ so by data-value-1's arithmetic it can pass the mechanism bar only if the effect
 published size. The 1900-1914 part can serve as a replication of the 2025 paper on different
 data, labelled as such.
 
-Second part: a checklist (41 items, below) that a later lane runs on the files before any card:
-counts only, no returns.
+Second part: a checklist (44 items, below) that a later lane (`german-audit-1`) runs on the
+files before any card: counts only, no returns. The owner downloaded the nine files by hand
+during this lane, so the checklist uses the files' own documentation (column layout, codes,
+notes vocabulary). Its main warning: the notes file records a reason for only about a hundred
+exits, so most firms that stop being quoted will have no recorded outcome, and the delisting
+assumption will matter.
 
 ## Part 1: literature check
 
@@ -97,7 +101,7 @@ A search cannot prove absence: German-language theses and the two CFS books (Eub
 
 Power, by data-value-1's formulas (t = IR sqrt(Y) / 1.08; mechanism bar z 3.19, pick bar 4.73;
 arithmetic only): MDE80 for 24 years (1876-1899) is IR 0.89 at the mechanism bar and 1.23 at
-the pick bar. Chance to pass the mechanism bar: 1% at IR 0.20, 7% at 0.37, 18% at 0.50 (for
+the pick bar (with the documented start, first holding month 1877-01, 23 years: 0.91). Chance to pass the mechanism bar: 1% at IR 0.20, 7% at 0.37, 18% at 0.50 (for
 28 years from 1872: 1%, 8%, 23%; for the full 43.5 years: 2%, 18%, 45%). The 1900-1914 Berlin
 estimate above is far larger than these IRs, but published effects shrink, so the card should
 not plan on it.
@@ -110,39 +114,122 @@ statistic over 1871-1914, the card must say that 1900-1914 is a used window.
 
 ## Part 2: coverage and terminal-outcome audit (checklist for a later lane)
 
-Runs once the owner's nine files are on disk, before any card. **Counts and data properties
-only: no returns of any portfolio, no signal-sorted statistic.** Raw rows are never printed
-into an agent's context or committed (owner data rules); the code prints counts, shares and
-lists of firm ids. The output is a record `research/<lane>.md` with the tables named below.
-Every threshold is fixed here, before the files are seen; a change needs a dated note saying why.
+Runs on the owner's nine files, before any card. **Counts and data properties only: no returns
+of any portfolio, no signal-sorted statistic.** Raw rows are never printed into an agent's
+context or committed (owner data rules); the code prints counts, shares and lists of firm
+codes. The output is a record `research/<lane>.md` with the tables named below. Every threshold
+is fixed here, before any price value was looked at (this lane read the documentation and ran
+a structure-only scan, below); a change needs a dated note saying why.
 
-### A. Intake and documentation (5)
+### What the files' documentation settles (read 2026-12-08, after the owner's download)
 
-- [ ] A1. Files: nine (six exchange workbooks, notes PDF "Anmerkungen", two description files,
-  per data-hunt-check-1) in the owner's manual-download folder under `<cache_root>`. Write
-  `manifest.jsonl` (name, bytes, sha256); compare sizes with data-hunt-check-1 (Berlin 2.8 MB,
-  Frankfurt 1.0 MB, the other four 0.5-0.65 MB, notes 1.5 MB). Never delete or move them.
+Source: "Historische Geld- und Kapitalmarktdatenbank des Center for Financial Studies"
+(Eube, Weigt, Müller), CC BY-SA 4.0, Goethe University repository
+(`https://fif.hebis.de/xmlui/handle/123456789/58`, downloaded by the owner by hand; no agent
+accessed the host). Files read: `Datenbankbeschreibung.pdf` (database description),
+`datadescr.doc` (sheet layout; a byte-identical second copy is kept), `Anmerkungen.pdf` (notes,
+56 pages). The six workbooks were opened only for a structure scan (sheet names, headers, row
+codes, year range, cell-type counts); no price, dividend or capital value was printed, except
+that the scan's list of text-cell types showed two bare price tokens with no firm or date (a
+slip; no further values). Scan scripts sit in the lead's scratch folder.
+
+- **Universe.** A full census, not a sample: "sämtliche Stammaktien deutscher Gesellschaften,
+  die an den genannten Plätzen notiert waren" (all ordinary shares of German companies quoted on
+  the six exchanges, quoted). Preference shares ("Prioritäts- und Stamm-Prioritätsaktien") and
+  foreign shares are excluded. "1831 Titel" across the six exchanges, cross-listings counted
+  once per exchange; "ca. 300.000 Kurse" (quoted).
+- **Price.** Month-end ("Ultimokurse"); if no list or no price that day, at most two exchange
+  days from month end, "oder andernfalls kein Kurs vermerkt" (otherwise blank). Only prices
+  from actual trades: no bid, ask or estimated quotes, "da mit Tax- bzw. Geld- oder Briefkursen
+  in der damaligen Zeit erheblicher Mißbrauch betrieben wurde" (quoted). So a blank is a month
+  with no trade (or no source), not a bid quote.
+- **Units.** After 1875 prices are in percent of par; earlier quotes in Thaler, Gulden or Mark
+  banco were converted to percent; insurance shares quoted in Mark per share after 1875 and
+  partly paid capital were converted too. The notes still show a few series switching to Mark per
+  share late (for example a liquidation "Kurs ab Nov. 1912 in Mark/Stück", quoted).
+- **Coverage in time.** "Relativ lückenlose Zahlenreihen liegen für alle sechs Finanzplätze ab
+  etwa 1876 vor"; 1871-1875 are "noch äußerst lückenhaft, zumal eine einheitliche Währung erst
+  ab 1876 galt" (quoted); the layout note is titled "Rohdaten 1875-1914".
+- **Exits.** The description says firms left "durch Liquidation, Konkurs oder Fusion" (quoted),
+  and that each firm's notes hold capital changes, name changes and mergers. It has no
+  terminal-return field and no exit code.
+- **Layout** (datadescr.doc). One workbook per exchange, 13 sheets (industries). Column 0
+  `MONAT`, column 1 `JAHR`; row 0 holds the series codes from column 2 on. A code is exchange
+  letter (B Berlin, F Frankfurt, H Hamburg, K Köln, L Leipzig, M München) + industry letter (B
+  banks, S insurance, T transport, E electrical, M machinery, I metals, G mining, H construction
+  and land, C chemicals and rubber, P paper, glass and ceramics, A breweries, X other, L textiles
+  and leather) + the firm's name code (example given: `FBADCA`). Rows with `MONAT` 1-12 are
+  prices; `MONAT` 77 = capital in 100,000 Mark, 88 = dividend in percent, 99 = the number of the
+  firm's note in the notes file, numbered in descending order (the last note gets 1).
+- **Notes file columns.** Name, Kürzel (name code), Bra. (industry), one column per exchange
+  (marks where the firm was quoted), Jahr, KE/KH (capital increase / decrease, thousand Mark),
+  NAK (new capital), EZQ, BZV (subscription ratio), DivB (dividend entitlement date), EMA,
+  EMBK (issue prices), Sonstiges (free text). EZQ, EMA and EMBK are not expanded in the files
+  (probably paid-in share and issue prices to shareholders and to the bank syndicate; the audit
+  lane confirms from the rows). No word on Stückzinsen anywhere in the three documents.
+- **Structure scan (counts only).** Years 1870-1914 on every exchange. Series columns: Berlin
+  939, Frankfurt 326, Hamburg 195, Köln 126, Leipzig 156, München 101 (1,843, including three
+  `XXXXXXXXXX` placeholders in Köln and three bare headers `BE`, `BA`, `LG`; the description
+  says 1,831). Hamburg's insurance and Köln's metals sheets are empty. München repeats `MPMANZ`
+  and `MPLITHART` in two sheets. Distinct name codes after the two-letter prefix: about 1,380;
+  about 1,097 appear on one exchange, about 290 on two to six. Numeric price cells: 348,276;
+  Berlin also holds 34,167 cells stored as text with a decimal comma (prices, dividends and
+  capital), which a parser must convert; the other five workbooks have none.
+- **Notes vocabulary** (word counts in the extracted text; one firm row per code, about 1,156
+  detected): "Erster Kurs" 225 (entry dates), "Zusammenlegung" 59 (share consolidations),
+  "Notiz" 28 (mostly "Notiz eingestellt", quotation stopped, often with no reason), "Fusion" 23,
+  "Übernahme"/"übernommen" 14, "Liquidation" 12 (plus "Teilliquidation"), "verstaatlicht" 11
+  (railways, with terms such as "1880 verstaatlicht zu 166,5%"), "Sanierung" 7, "Mark/Stück" 5,
+  "Konkurs" 3. Terms appear as exchange ratios ("Aktientausch 3:2 (ADB:DB)"), cash in percent of
+  par ("Übernahme durch die Stadt Köln zu ca. 250%") or repayment shares ("Rückzahlung ca.
+  93%", "Konkurs 1902 47,50% Rückzahlung") (all quoted). **So the notes give a reason for
+  roughly a hundred exits.** The 1870s Gründerkrise failures (about 100 failed Berlin IPOs of
+  1870-83 alone, Burhop, Chambers and Cheffins 2016) are mostly not described. Most endings in
+  the price files will be class 9 (no note), and items C5 and I2 will decide whether a card is
+  worth writing.
+
+### A. Intake and documentation (6)
+
+- [ ] A1. Files: `<cache_root>/manual-2026-12-08/goethe-de/`: `Berlin.xls`, `Frankfurt.xls`,
+  `Hamburg.xls`, `Koeln.xls`, `Leipzig.xls`, `Muenchen.xls`, `Anmerkungen.pdf`,
+  `Datenbankbeschreibung.pdf`, `datadescr.doc` (and an identical copy), with the owner's
+  `MANIFEST.txt` (bytes, sha256). Re-hash and compare before use; stop on any mismatch. Never
+  delete, move or rename them.
 - [ ] A2. Licence: record the licence text shipped with the files (CC BY-SA 4.0 per the
   repository page). Cite "Historische Geld- und Kapitalmarktdatenbank, Center for Financial
   Studies (compiled by Eube and Weigt)". No derived firm-level table is committed (owner rule 2;
   ShareAlike would also bind it).
-- [ ] A3. From the description files, write down before parsing: price unit (percent of par or
-  Mark per share), which quote is the month-end value (last trade, settlement price, bid or
-  ask), quote-type flags (traded / bid "G" / ask "B" / nominal, if present), missing-value codes,
-  the dividend unit and the year it refers to (fiscal or payment year), the capital unit.
+- [ ] A3. Settled by the documentation (above): traded month-end prices only (within two
+  exchange days, else blank), percent of par, capital in 100,000 Mark (row 77), dividend in
+  percent (row 88). Still open, to settle from the notes before any return: which year a row-88
+  dividend belongs to (fiscal year of the profit, or year of payment), and the list of series
+  that switch to Mark per share (grep "Mark/Stück", "M/Stück", "für 360 M" style notes); those
+  months are converted back to percent of par or the series is cut at the switch.
 - [ ] A4. Stückzinsen: find whether share quotes are flat or exclude accrued dividend interest
   that the buyer paid, per exchange and period (the 2024 survey snippet says the Eube-Weigt
-  index ignored it). Record the rule and its source page; it decides the return formula in F2.
-- [ ] A5. Parse all six workbooks (13 industry tabs each). Report series counts per exchange
-  and tab, firm-months with a price, and total data points against the repository's "about
-  700,000"; report the firm count against data-hunt-check-1's unverified 1,459.
+  index ignored it). The three shipped documents say nothing about it, so the source must be a
+  contemporary exchange rule or Eube (1998) / Weigt (2005) via a library. Until settled, F2's
+  flat formula is the primary and the record says the convention is unverified.
+- [ ] A5. Parse all six workbooks (13 sheets each) with `xlrd` (it is in the project's
+  environment): column 0 `MONAT`, column 1 `JAHR`, codes in row 0 from column 2; `MONAT` 1-12
+  price, 77 capital, 88 dividend, 99 note number. Convert text cells with a decimal comma
+  (Berlin: 34,167 such cells) to numbers; any other text cell is listed by code and year and set
+  to missing. Report series per exchange and sheet, price firm-months, and totals against the
+  description ("1831 Titel", "ca. 300.000 Kurse") and data-hunt-check-1's unverified 1,459.
+- [ ] A6. Header hygiene: drop the three `XXXXXXXXXX` placeholder columns (Köln) and the bare
+  headers `BE`, `BA`, `LG` after checking they hold no values; for codes repeated inside one
+  workbook (München `MPMANZ`, `MPLITHART`) check the two columns agree month by month and keep
+  one; list codes whose industry letter is not the sheet's own (for example an `MP` code in
+  München's "Sonst" sheet).
 
 ### B. Universe and coverage (6)
 
 - [ ] B1. Per exchange and month: firms with a valid month-end price. Per year: first quotes
   (entries) and last quotes before 1914-06 (endings).
-- [ ] B2. 1871-1875: the GESIS record calls these years very incomplete (search snippet). Report
-  firms per month in 1871-1875 separately; no extrapolation.
+- [ ] B2. 1870-1875: the description calls these years "noch äußerst lückenhaft" with no single
+  currency before 1876. Report firms per month in 1870-1875 separately; they never enter the
+  primary window (first formation month 1876-12 at the earliest, so the first holding month is
+  1877-01 at the earliest).
 - [ ] B3. Entries: a firm enters the eligible universe only after 13 consecutive valid
   month-ends (12-1 signal plus the holding month); its first quoted month never counts as a
   return. Count entries per year and compare with the Berlin IPO counts of Burhop, Chambers and
@@ -165,15 +252,21 @@ Every threshold is fixed here, before the files are seen; a change needs a dated
 
 - [ ] C1. List every deduplicated firm whose last valid price is before 1914-06. For each,
   search the notes PDF and record one class: (1) name change or conversion: the series
-  continues (chain to the successor series); (2) merger into a firm in the database, with terms;
+  continues (chain to the successor series; in the notes: "firmiert", "neue Firma", slash codes
+  such as `CÖLMIND/KÖL` or `DREBV/`); (2) merger into a firm in the database, with terms;
   (3) merger or takeover without terms, or into an unlisted firm; (4) voluntary liquidation;
   (5) bankruptcy ("Konkurs"); (6) nationalisation (Prussian railways 1879-1884 and any other
   state purchase), with terms if given; (7) moved: still quoted on another of the six exchanges
   (not a firm exit; D2 handles it); (8) capital reorganisation ("Sanierung", "Zusammenlegung")
-  with the series continuing after a break; (9) no note found.
+  with the series continuing after a break; (9) no note found, or only "Notiz eingestellt"
+  (quotation stopped) with no reason. Search the firm's whole note text (the "Sonstiges" cell
+  spans several lines), keyed by name code; key words as listed in "Notes vocabulary" above.
 - [ ] C2. Report exit counts by class, exchange and year; the 1879-1884 railway exits apart.
-- [ ] C3. Terminal values, fixed now. Class 1 and 8: no exit (adjust per G1). Class 2 and 6
-  with terms: value of what holders received (acquirer shares at the next month-end price, state
+- [ ] C3. Terminal values, fixed now. A documented repayment or price in the notes ("Rückzahlung
+  ca. 40%", "verstaatlicht zu 125%", "Konkurs ... 47,50% Rückzahlung", partial liquidation
+  payments in Mark per share) is used as the terminal value in percent of par, booked in the
+  month given (or the month after the last price if no month is given). Otherwise: Class 1 and
+  8: no exit (adjust per G1). Class 2 and 6 with terms: value of what holders received (acquirer shares at the next month-end price, state
   bonds at their quoted price, or cash), at the month of the last quote. Class 3: last price
   (0%), sensitivity -30%. Class 4: last price, sensitivity -30%. Class 5: -100%, sensitivity
   -50%. Class 9: base -30% (roughly Shumway's 1997 performance-delisting mean for US stocks
@@ -192,14 +285,15 @@ Every threshold is fixed here, before the files are seen; a change needs a dated
   the reviewer) from the notes; report agreement. Below 80%, the classification rules are
   rewritten and C1 is redone before any card.
 
-### D. Cross-listed duplicates (5)
+### D. Cross-listed duplicates (6)
 
-- [ ] D1. Match firms across the six exchanges. Keys: normalised name (drop legal-form words
-  "Actien-Gesellschaft", "AG", "A.-G.", "Gesellschaft"; fold umlauts and old spellings such as
-  C/K and "Cöln"/"Köln"), industry tab, share capital (the same firm has the same capital on
-  every exchange), dividend history (identical). Same firm if the names match after
-  normalising and capital agrees in at least 90% of overlapping years, or dividends agree in
-  all overlapping years. Fuzzy name matches go to a review list.
+- [ ] D1. Match firms across the six exchanges by the name code: the column code minus its
+  two-letter prefix (`BBADCA`, `FBADCA` and `LBADCA` are one firm, `ADCA`). The structure scan
+  finds about 290 codes on two to six exchanges. Check each multi-exchange code: the industry
+  letter agrees, capital (row 77) agrees in at least 90% of overlapping years, dividends (row 88)
+  agree in all overlapping years. Disagreements go to a review list (a reused code for two
+  firms, or a data error). Then look for the same firm under two codes (slash codes, renamed
+  firms): same normalised name in the notes, or identical capital and dividend histories.
 - [ ] D2. One quote per firm: a fixed home exchange for the firm's whole life, Berlin if it was
   quoted in Berlin in at least half of its listed months (Berlin was the dominant exchange),
   else the exchange with the most valid month-ends. Never mix exchanges inside one return or
@@ -211,7 +305,11 @@ Every threshold is fixed here, before the files are seen; a change needs a dated
   for a wrong match or a different share line.
 - [ ] D5. Share lines: the database holds ordinary shares; flag names with "Prioritäts",
   "Vorzugs", "Genuss" or "junge Aktien" and exclude preference, profit-share and not-yet-merged
-  new-share lines from the universe. Report counts.
+  new-share lines from the universe; the notes also show "Lit. A" / "Lit. B" share lines
+  (7 mentions) and conversions into preference shares ("in Vz.Akt. umgewandelt"). Report counts.
+- [ ] D6. Cross-check the price files against the notes' exchange marks: for each name code,
+  the exchanges with a price column against the exchanges marked in the notes row. List codes
+  with a column but no notes row, a notes row but no column, or different exchange sets.
 
 ### E. Stale prices (4)
 
@@ -219,8 +317,9 @@ Every threshold is fixed here, before the files are seen; a change needs a dated
   Report the share of stale firm-months per exchange and year, by market-cap tercile (counts,
   no returns), and the run-length distribution.
 - [ ] E2. Eligibility: a firm-month is excluded from formation and holding if the price is part
-  of a run of 3 or more equal month-ends, or if the price is a bid- or ask-only quote (where A3
-  finds flags). A firm-year with more than half of its month-ends stale is excluded.
+  of a run of 3 or more equal month-ends. A firm-year with more than half of its month-ends
+  stale or blank is excluded. (The database holds traded prices only, so there are no bid or
+  ask quotes to drop; a blank month is "no trade or no source" and is never filled.)
 - [ ] E3. Report how many firms and firm-months E2 removes, per year, and whether removal is
   concentrated in small firms or the non-Berlin exchanges.
 - [ ] E4. If, after E2, more than 20% of eligible firm-months in the primary window are still
@@ -245,10 +344,10 @@ Every threshold is fixed here, before the files are seen; a change needs a dated
 - [ ] F5. Report dividend coverage: share of eligible firm-years with a recorded dividend, per
   exchange and decade.
 
-### G. Capital changes and price breaks (3)
+### G. Capital changes and price breaks (4)
 
-- [ ] G1. From the notes: capital increases at par or above, reductions, share consolidations
-  ("Zusammenlegung"). Where par per share or quote basis changes, adjust the series so a return
+- [ ] G1. From the notes (columns Jahr, KE/KH, NAK, and "Zusammenlegung" text, 59 mentions):
+  capital increases, reductions, share consolidations ("Zusammenlegung", for example "2:1"). Where par per share or quote basis changes, adjust the series so a return
   across the change is economic. Record each adjustment.
 - [ ] G2. Unexplained jumps: list firm-months with an absolute monthly log price change above
   0.7 (about +100% or -50%); match each to a note. Unmatched jumps are checked for unit or
@@ -256,6 +355,12 @@ Every threshold is fixed here, before the files are seen; a change needs a dated
   Report counts.
 - [ ] G3. Market cap = price (in percent of par) x capital, for size terciles in reporting and
   for the value-weight sensitivity; report its coverage.
+- [ ] G4. Rights issues: most capital increases in the notes were offered to shareholders at a
+  subscription ratio (BZV) and issue price (EMA) below the market price, so the ex-rights month
+  shows a price drop that is not a loss. Check whether the price series are adjusted (the
+  description does not say). If not, compute the theoretical ex-rights factor from BZV and EMA
+  and the last price before the issue, in the month of the issue (DivB dates help place it);
+  increases with no BZV or EMA are listed, not guessed. Report counts.
 
 ### H. War stop and calendar (3)
 
@@ -283,12 +388,15 @@ parks `german-mom-1871`.
 
 ## Rules followed
 
-- No request to the database's host; no file of it on this machine. No `claude -p`, no sudo,
-  no GPU. One CPU process at a time.
+- No request to the database's host by this lane. The files on this machine were downloaded by
+  the owner by hand (lead's message, 2026-12-08); this lane read the three documentation files
+  and ran a structure-only scan (no returns, no signal, no price values shown, except the two
+  bare tokens noted above). No `claude -p`, no sudo, no GPU. One CPU process at a time.
 - Robots.txt read for the fetched hosts; one breach on the Caltech repository (one page,
   before reading its robots file, which disallows Claude agents), reported above.
-- Nothing downloaded into the data cache; three paper PDFs were extracted to text in the lead's
-  scratch folder. Nothing committed but this record and the two status lines.
+- Nothing downloaded into the data cache by this lane; three paper PDFs and the database's
+  documentation were extracted to text in the lead's scratch folder. Nothing deleted. Nothing
+  committed but this record and the two status lines.
 
 ## Follow-ups
 
