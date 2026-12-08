@@ -23,17 +23,17 @@ re-based at merge (hh-credit-1, #255, adds W53 and R53 under W51's mechanism).
   cells (2008-2010 carries a large part; as-known rows 2016-2024 the opposite sign) are known to
   me. The household and corporate doses co-move in some booms (Spain, Ireland), so W53's result
   is a prior I cannot unsee; the shown cell "with W53's dose as a control" (below) separates them.
-- `fred.stlouisfed.org/robots.txt` (crawl delay 1 s; `fredgraph.csv`, `/series/` allowed) and
-  `alfred.stlouisfed.org/robots.txt` (crawl delay 2 s; `alfredgraph.csv`, `/series` allowed),
+- P8's robots.txt (crawl delay 1 s; P8's graph CSV, `/series/` allowed) and
+  P8's robots.txt (crawl delay 2 s; P8's vintage CSV, `/series` allowed),
   read 2026-12-02 13:37 UTC.
-- FRED series page `QUSNAM770A`: "Total Credit to Non-Financial Corporations, Adjusted for
+- P8 series page `QUSNAM770A`: "Total Credit to Non-Financial Corporations, Adjusted for
   Breaks, for United States", BIS, percentage of GDP, quarterly.
-- `fredgraph.csv?id=Q<ISO2>NAM770A` for the 22 markets, curl's default UA, 1.5 s apart: **only
+- `P8 graph CSV?id=Q<ISO2>NAM770A` for the 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter: US
   1947Q4, IT 1960Q4, JP 1964Q4, CA 1969Q1, FI and DE 1970Q4, NO 1975Q1, GB 1976Q1, AU and FR
   1977Q4, BE, ES and SE 1980Q4, HK and NL 1990Q4, SG 1991Q1, DK 1994Q4, AT 1995Q4, NZ 1998Q2,
   CH 1999Q4, IE 2002Q1, MY 2006Q1; last 2026Q1 for all; no gaps (count = span).
-- ALFRED series pages for the same 22 ids: **vintages 2016-06-06 .. 2026-09-14 for every
+- P8 vintage series pages for the same 22 ids: **vintages 2016-06-06 .. 2026-09-14 for every
   country** (as for the household series); nothing before.
 - JST R6 (cached by data-long-4): the header has `tbus` (bank loans to business), `thh`,
   `tloans`, `gdp`, `eq_tr`, `bill_rate`. **Counts only**: country-years with a three-year change
@@ -62,11 +62,11 @@ carries the country's own past 12- and 36-month relative returns and country dum
 As W53's card, with the series id changed:
 
 - **Credit**: BIS total credit to non-financial corporations, adjusted for breaks, % of GDP,
-  FRED/ALFRED `Q<ISO2>NAM770A` (bank loans, bonds and cross-border credit). C(i, q) = value for
+  P8 `Q<ISO2>NAM770A` (bank loans, bonds and cross-border credit). C(i, q) = value for
   quarter q.
 - **Decision dates**: the last day of each calendar quarter d.
-- **As-known from 2016Q2**: for d = 2016Q2 .. 2025Q3 the ALFRED vintage known on the last day of
-  d (`alfredgraph.csv`, at most 12 vintage dates per request, 2.5 s apart); L(i, d) = its last
+- **As-known from 2016Q2**: for d = 2016Q2 .. 2025Q3 the P8 vintage known on the last day of
+  d (P8's vintage CSV, at most 12 vintage dates per request, 2.5 s apart); L(i, d) = its last
   quarter with a value.
 - **Before 2016Q2 there are no vintages**: the first vintage (2016-06-06) with a conservative lag
   L(i, d) = d - 3 quarters. Those rows carry revisions up to 2016 and are **not as-known**; the
@@ -121,12 +121,12 @@ R53 used (different variable, same equity outcomes): independent of W54's years,
 
 ## Shown, not gating
 
-- **With W53's household dose as a control** (D_hh from hh-credit-1's cached ALFRED vintages,
+- **With W53's household dose as a control** (D_hh from hh-credit-1's cached P8 vintages,
   same dating, rows where both exist): does the corporate dose say anything household credit
   does not?
 - Without rows whose outcome overlaps 2008-2010 (d = 2007Q1 .. 2010Q3).
 - As-known rows only (d = 2016Q2 .. 2024Q3).
-- Latest-vintage dose (ALFRED 2025-11-30), L = d - 2 for every d.
+- Latest-vintage dose (P8 vintage 2025-11-30), L = d - 2 for every d.
 - Local-currency returns; USD excess over the US bill (not relative).
 - No controls; no market dummies.
 - Halves: d = 1978Q1 .. 2000Q4 and 2001Q1 .. 2024Q3.

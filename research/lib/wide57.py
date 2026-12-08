@@ -2,7 +2,8 @@
 research/cards/wide-57.md).
 
 W93: SPY log return from the first bar >= T+1 to the first bar >= T+29 on D(T) = the Hill
-index (k = 25) of the positive daily log changes of the VIX close among the 252 VIX bars ending
+index (k = 25) of the positive daily log changes of the US equity implied-volatility index (P10 a)
+close among the 252 US equity implied-volatility index (P10 a) bars ending
 at T (the Gutenberg-Richter b-value is 1 / D); controls rv4, rv52, c4, c52 of SPY; NW 4 over
 weeks. Predicted b > 0 (a heavier upper tail of fear jumps carries a jump-tail premium).
 R93 (only after a pass): the same dose, outcome the mean of EFA's and EEM's returns.
@@ -30,6 +31,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from snaps import IV_INDEX, VOLVOL_INDEX  # noqa: E402
+
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import snaps  # noqa: E402
@@ -39,7 +42,6 @@ from wide28 import fit  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-CBOE = snaps.CBOE_PIN  # cboe/2026-11-12, the run's snapshot
 SEED93 = 5393
 K, WIN = 25, 252
 W93_FIRST, W93_LAST = date(1994, 2, 4), date(2025, 9, 26)
@@ -126,11 +128,11 @@ def rows_from(
     return out
 
 
-def parse_vvix(text: str, last: date = w.LAST_DAY) -> w.Px:
+def parse_volvol(text: str, last: date = w.LAST_DAY) -> w.Px:
     days, c = [], []
     for row in csv.DictReader(io.StringIO(text)):
         d = datetime.strptime(row["DATE"], "%m/%d/%Y").date()
-        v = row.get("VVIX", "")
+        v = row.get(snaps.p10_name(VOLVOL_INDEX), "")
         if d <= last and v not in ("", ".") and (not days or d > days[-1]):
             days.append(d)
             c.append(float(v))
@@ -168,9 +170,14 @@ def report(
         "research/lib/wide53.py", "research/lib/wide57.py (helpers of wide53.py)"
     )
     old = "CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new"
-    new = "Cboe VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached"
+    new = (
+        "US equity implied-volatility index (P10 a) and implied-volatility-of-volatility index "
+        "(P10 b) histories cached 2026-11-12; Yahoo daily files cached"
+    )
     text = text.replace(old, new)
-    old2 = "Yahoo request; Cboe VIX history cached 2026-11-12), read"
+    old2 = (
+        "Yahoo request; US equity implied-volatility index (P10 a) history cached 2026-11-12), read"
+    )
     return text.replace(old2, "2026-11-12, read as cached, no new Yahoo request), read")
 
 
@@ -178,22 +185,26 @@ def main() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    vix = w.parse_cboe((root / CBOE / "VIX_History.csv").read_text())
-    vvix = parse_vvix((root / CBOE / "VVIX_History.csv").read_text())
+    iv = w.parse_p10((root / snaps.p10_index(IV_INDEX)).read_text())
+    volvol = parse_volvol((root / snaps.p10_index(VOLVOL_INDEX)).read_text())
     spy = w.yahoo(root, "SPY")
 
-    d93, when93 = weekly(daily_stat(vix, hill))
+    d93, when93 = weekly(daily_stat(iv, hill))
     rows93 = rows_from([spy], when93, W93_FIRST, W93_LAST)
-    cv, nv = corr_level(d93, rows93, when93, vix)
-    cvv, nvv = corr_level(d93, rows93, when93, vvix)
+    cv, nv = corr_level(d93, rows93, when93, iv)
+    cvv, nvv = corr_level(d93, rows93, when93, volvol)
     head = [
-        f"VIX bars {len(vix.days)} ({vix.days[0]} .. {vix.days[-1]}); VVIX bars {len(vvix.days)} "
-        f"({vvix.days[0]} .. {vvix.days[-1]}); SPY bars {len(spy.days)} "
+        f"US equity implied-volatility index (P10 a) bars {len(iv.days)} ({iv.days[0]} .. "
+        f"{iv.days[-1]}); implied-volatility-of-volatility index (P10 b) bars {len(volvol.days)} "
+        f"({volvol.days[0]} .. {volvol.days[-1]}); SPY bars {len(spy.days)} "
         f"({spy.days[0]} .. {spy.days[-1]})",
-        f"corr(D, ln VIX at T) {cv:+.3f} ({nv} rows); corr(D, ln VVIX at T) {cvv:+.3f} "
+        f"corr(D, ln US equity implied-volatility index (P10 a) at T) {cv:+.3f} ({nv} rows); "
+        f"corr(D, ln implied-volatility-of-volatility index (P10 b) at T) {cvv:+.3f} "
         f"({nvv} rows)",
         w.screen_line(
-            "weekly Hill index of VIX rises, first differences", [d93[m] for m in sorted(d93)]
+            "weekly Hill index of US equity implied-volatility index (P10 a) rises, first "
+            "differences",
+            [d93[m] for m in sorted(d93)],
         ),
     ]
     g = w.Gate("W93", "fear-quake", rows93, d93, SEED93, head)
@@ -226,28 +237,33 @@ def main() -> None:  # pragma: no cover - needs the cache
             rr = {m: x for m, x in rr.items() if not drop(when93[m])}
         cells.append((label, *fit(rr, d, sp)))
 
-    d13, _ = weekly(daily_stat(vix, lambda x: hill(x, 13)))
-    d50, _ = weekly(daily_stat(vix, lambda x: hill(x, 50)))
-    dsk, _ = weekly(daily_stat(vix, skew))
+    d13, _ = weekly(daily_stat(iv, lambda x: hill(x, 13)))
+    d50, _ = weekly(daily_stat(iv, lambda x: hill(x, 50)))
+    dsk, _ = weekly(daily_stat(iv, skew))
     dspy, _ = weekly(daily_stat(spy, hill, loss=True))  # keyed by the same week index
     cell("1. Horizon 1 week (bars T+1 .. T+8; NW 0)", replace(SPEC, lags=0), end=8)
     cell("2. Horizon 13 weeks (T+1 .. T+92; NW 12)", replace(SPEC, lags=12), end=92)
     cell("3. No rv52", replace(SPEC, ctrl=("rv4", "c4", "c52")))
     cell("4. No controls", replace(SPEC, ctrl=()))
     cell(
-        "5. ln VIX at T added as a control",
-        replace(SPEC, ctrl=(*w.CTRL, "lnvix")),
-        extra=level_at(vix, "lnvix"),
+        "5. ln US equity implied-volatility index (P10 a) at T added as a control",
+        replace(SPEC, ctrl=(*w.CTRL, "lniv")),
+        extra=level_at(iv, "lniv"),
     )
     cell(
-        "6. ln VVIX at T added as a control (rows from 2007-03)",
-        replace(SPEC, ctrl=(*w.CTRL, "lnvvix")),
+        "6. ln implied-volatility-of-volatility index (P10 b) at T added as a control (rows from "
+        "2007-03)",
+        replace(SPEC, ctrl=(*w.CTRL, "lnvolvol")),
         first=date(2007, 3, 2),
-        extra=level_at(vvix, "lnvvix"),
+        extra=level_at(volvol, "lnvolvol"),
     )
     cell("7. k = 13", d=d13)
     cell("8. k = 50", d=d50)
-    cell("9. A10: skewness of 252 daily VIX log changes as the dose", d=dsk)
+    cell(
+        "9. A10: skewness of 252 daily US equity implied-volatility index (P10 a) log changes as "
+        "the dose",
+        d=dsk,
+    )
     cell("10. Price-tail twin: Hill (k 25) of 252 daily SPY log losses as the dose", d=dspy)
     cell("11a. Rows 1994-02 .. 2009-12", last=date(2009, 12, 31))
     cell("11b. Rows 2010-01 .. 2025-09", first=date(2010, 1, 1))

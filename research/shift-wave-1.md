@@ -4,7 +4,7 @@ Methods lane `shift-wave-1`, 2026-12-07 (UTC, about 06:55-07:40; DEEPER, simulat
 cloud container). Branch `shift-wave-1` (from `main` 3bbcc80). From wide-49's follow-up "DEEPER
 (method): the wave in k of the shifted family". Research only: no strategy, no gate, **no verdict
 or count change, nothing adopted**. No download: the cloud cache as wide-49 left it (French
-factors, ALFRED `INDPRO` and `REVOLSL` vintages, fetched 2026-12-07).
+factors, P8 vintage `INDPRO` and `REVOLSL` vintages, fetched 2026-12-07).
 
 - Card [`cards/shift-wave-1.md`](cards/shift-wave-1.md), pushed before any number (8c62874,
   07:00 UTC).

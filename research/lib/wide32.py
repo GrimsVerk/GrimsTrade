@@ -1,7 +1,7 @@
 """Lane wide-32, gate W51 `card-credit` (research/cards/wide-32.md, pushed before any number).
 
 Does the US market earn less in the twelve months after fast revolving-credit growth? Dose:
-in the ALFRED vintage of `REVOLSL` known at the end of month e, 12-month log growth of the
+in the P8 vintage of `REVOLSL` known at the end of month e, 12-month log growth of the
 last observed month L minus its mean over L-60 .. L-1. Before the first vintage (1996-12-06)
 the first vintage is used with L = e - 3. Outcome French Mkt-RF over e+1 .. e+12; controls
 c12 (e-11 .. e), c1 (e), rv (e-2 .. e). Predicted b < 0: ranks are taken on -t.
@@ -9,7 +9,7 @@ c12 (e-11 .. e), c1 (e), rv (e-2 .. e). Predicted b < 0: ranks are taken on -t.
 Implementation: wide28's builder enters a row at the end of m'+1, so the dose is re-indexed
 to m' = e - 1; every window in the card then matches wide28's (y over m'+2 .. m'+13 etc.).
 
-    FETCH=1 uv run python -I research/lib/wide32.py  # ALFRED vintages -> cache (2 s apart)
+    FETCH=1 uv run python -I research/lib/wide32.py  # P8 vintages -> cache (2 s apart)
     DRY=1 uv run python -I research/lib/wide32.py    # counts, acf, end mismatch only
     uv run python -I research/lib/wide32.py          # the one real run -> results/card-credit.md
 """
@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import acf1, null_stats, parse_factors, rank_high, ym  # noqa: E402
 from wide27 import mi as mi  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
@@ -40,10 +40,10 @@ from wide28 import Spec, build, fit, parse_daily  # noqa: E402
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
-ALFRED_DIR = "wide-32/alfred/2026-12-02"
+P8V_DIR = p8path("wide-32/<P8V>/2026-12-02")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
-URL = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={ids}&vintage_date={dates}"
+URL = "https://p8.invalid/vintages.csv?id={ids}&vintage_date={dates}"
 
 SID = "REVOLSL"
 FIRST_VINTAGE = "1996-12-06"
@@ -61,7 +61,7 @@ REP_FIRST, REP_LAST = mi(1974, 4), mi(1989, 12)
 HALF = mi(2008, 1)
 GFC = (mi(2008, 7), mi(2010, 12))
 COVID = (mi(2020, 3), mi(2021, 6))
-BATCH = 12  # alfredgraph.csv returns at most 12 series per request
+BATCH = 12  # P8 vintage CSV returns at most 12 series per request
 
 
 def month_end(e: int) -> str:
@@ -75,7 +75,7 @@ def vintage_dates() -> list[str]:
 
 
 def parse_vintages(text: str) -> dict[str, dict[int, float]]:
-    """alfredgraph.csv with columns REVOLSL_yyyymmdd -> {yyyy-mm-dd: {month index: value}}."""
+    """P8 vintage CSV with columns REVOLSL_yyyymmdd -> {yyyy-mm-dd: {month index: value}}."""
     rows = list(csv.reader(io.StringIO(text)))
     head = rows[0]
     out: dict[str, dict[int, float]] = {}
@@ -156,9 +156,13 @@ def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
 
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
+
+    refuse(URL)
+
     from grimstrade.cache import cache_root
 
-    out = cache_root() / ALFRED_DIR
+    out = cache_root() / P8V_DIR
     out.mkdir(parents=True, exist_ok=True)
     dates = vintage_dates()
     for i in range(0, len(dates), BATCH):
@@ -176,7 +180,7 @@ def load_vintages() -> dict[str, dict[int, float]]:  # pragma: no cover - needs 
     from grimstrade.cache import cache_root
 
     vint: dict[str, dict[int, float]] = {}
-    for p in sorted((cache_root() / ALFRED_DIR).glob(f"{SID}_*.csv")):
+    for p in sorted((cache_root() / P8V_DIR).glob(f"{SID}_*.csv")):
         vint.update(parse_vintages(p.read_text()))
     return vint
 
@@ -268,7 +272,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         "Card: `research/cards/wide-32.md`. Code: `research/lib/wide32.py`. One real run.",
         "Row months below are the card's decision month e (the code's m' plus 1).",
         "",
-        f"- ALFRED vintages {len(vint)}; e - L counts {lagcount}.",
+        f"- P8 vintages {len(vint)}; e - L counts {lagcount}.",
         f"- Dose defined e {ym(full[0] + 1)} .. {ym(full[-1] + 1)}; SD {dv.std(ddof=1):.4f}; "
         f"gate rows {nn}.",
         f"- Lag-1 acf {acf:.3f}; |end - start| / SD {endgap:.2f}; surrogates `{family}`, "

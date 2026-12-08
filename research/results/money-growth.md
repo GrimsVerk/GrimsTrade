@@ -1,6 +1,6 @@
 # W106 `money-growth` (money-growth-1; card research/cards/money-growth-1.md)
 
-Code `research/lib/moneygrowth1.py`, one real run. Input: Philadelphia Fed Real-Time Data Set, M2 (`<cache>/money-growth-1/phil/2026-12-08/`; the Board's H.6 numbers as known), cached French factors (no Yahoo file, no FRED / ALFRED file).
+Code `research/lib/moneygrowth1.py`, one real run. Input: Philadelphia Fed Real-Time Data Set, M2 (`<cache>/money-growth-1/phil/2026-12-08/`; the Board's H.6 numbers as known), cached French factors (no Yahoo file, no P8 file).
 
 ## Dry run (as pushed before the real run)
 

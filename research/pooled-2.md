@@ -68,7 +68,7 @@ the 15th decimal (+0.0629480, +0.0216657).
    foreign bonds, `FX-EUR`, PPI and gold (36-month own-vol sigma).
 3. Lags: the weekly signal reads Thursday's H.15 yield or the previous week's H.10 rate, and
    own-vol's sigma skips the last week. Monthly gap 1 for averaged series and 2 for PPI. Strict
-   OECD publication gap of 3 (check): `e4` +0.001, `vt-own-70-x` -0.013 on the judged pool.
+   publisher A publication gap of 3 (check): `e4` +0.001, `vt-own-70-x` -0.013 on the judged pool.
 4. Excess over the bill, cash at the bill, signals on the excess-return level. FX signals on
    spot only (check): `e4` +0.019, `vt-own-70-x` -0.006.
 5. 29 series, no nested ones; 21 judged.

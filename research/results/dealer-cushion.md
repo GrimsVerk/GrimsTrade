@@ -2,7 +2,7 @@
 
 Card: `research/cards/wide-54.md`. Code: `research/lib/wide54.py (helpers of wide53.py)`. One real run. Inputs:
 desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new
-Yahoo request; Cboe VIX history cached 2026-11-12), read to 2025-10-31.
+Yahoo request; US equity implied-volatility index (P10 a) history cached 2026-11-12), read to 2025-10-31.
 
 - TFF E-mini S&P 500 reports 991 (2006-06-13 .. 2025-09-23); SPY bars 8247 (1993-01-29 .. 2025-10-31)
 - share of gate rows with dealers net long 0.12
@@ -43,5 +43,5 @@ Shifted t_k: 27: +1.21, 29: +2.29, 31: +2.31, 33: +1.87, 35: +2.03, 37: +1.96, 3
 | 8. S&P 500 consolidated (13874+) dealers as the dose | -0.0122 | -0.49 | 782 |
 | 9. Asset managers' net / OI as the dose (predicted b < 0) | -0.0503 | -1.61 | 886 |
 | 10. Bond twin: Treasury dealers' net -> TLT (inventory reading b < 0) | +0.0334 | +0.43 | 886 |
-| 11. ln VIX added as a control | +0.0406 | +1.44 | 886 |
+| 11. ln US equity implied-volatility index (P10 a) added as a control | +0.0406 | +1.44 | 886 |
 | 12. Variance cell: ln RV of SPY (no predicted sign; ln-variance units) | -1.0896 | -2.37 | 886 |

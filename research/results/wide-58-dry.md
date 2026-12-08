@@ -2,7 +2,7 @@
 
 ## W95 `vault-flow`
 
-- IMF IL RGV_REVS World months 1957-01 .. 2025-08 (824); countries-only (GX010) 824
+- publisher B gold holdings World months 1957-01 .. 2025-08 (824); countries-only (GX010) 824
 - dose 1958-04 .. 2025-08: 809 periods, gaps > 1 0; SD 0.0129; on gate rows mean -0.0003, SD 0.0109
 - lag-1 acf 0.968; |end - start| / SD 0.78; surrogate family phase; gating True
 - gate rows 608 (1975-01 .. 2025-08); rows with all 40 shifted doses defined 608
@@ -14,7 +14,7 @@
 
 ## W96 `wage-cover`
 
-- FRED A576RC1 / PCE months 1959-01 .. 2025-08 (800); French Mkt-RF to 2025-10
+- P8 A576RC1 / PCE months 1959-01 .. 2025-08 (800); French Mkt-RF to 2025-10
 - dose 1969-01 .. 2025-08: 680 periods, gaps > 1 0; SD 0.0280; on gate rows mean -0.0257, SD 0.0264
 - lag-1 acf 0.960; |end - start| / SD 2.02; surrogate family iaaft; gating True
 - gate rows 577 (1977-08 .. 2025-08); rows with all 40 shifted doses defined 577

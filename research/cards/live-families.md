@@ -57,8 +57,8 @@ Families, members and matched holdings (the plain index fund an investor would h
 equal weight of those members' matched holdings in the same month (so the comparison follows
 membership). Each member is also shown alone.
 
-Context, not families: CBOE BXM (buy-write) and PUT (put-write) indexes from the keyless CBOE
-files (BXM from 2002-04, PUT daily from 2007-02; the PUT file's earlier years are a handful of
+Context, not families: buy-write index (P10 i) (buy-write) and put-write index (P10 k) (put-write) indexes from the keyless P10
+files (buy-write index (P10 i) from 2002-04, put-write index (P10 k) daily from 2007-02; the put-write index (P10 k) file's earlier years are a handful of
 scattered points, not usable), against VFINX. Index = paper: no fees, no costs.
 
 Published factors (long-short paper portfolios, no fees), Ken French and AQR data libraries,
@@ -87,7 +87,7 @@ The **live counterpart** is fixed now too, by what the paper claims:
 | dividend | (D/P carry 0.36, long-short) | IR against its holding |
 | FX carry | currency carry 0.68 | Sharpe above bills |
 | merger arb | 0.57 (after costs) | Sharpe above bills |
-| option writing | PUT gap to S&P +0.33 | gap to its holding |
+| option writing | put-write index (P10 k) gap to S&P +0.33 | gap to its holding |
 | risk parity | gap to 60/40 +0.13 | gap to its holding (VBINX) |
 | trend | 1.41 (survey-5) | Sharpe above bills (survey-5: AQMIX 0.29, TC 0.19) |
 | tail hedge, gold miners, defensive sectors | none | - |
@@ -112,7 +112,7 @@ Per family composite and per member, over its live months to 2025-10:
    and over the family composite's live months; correlation of the factor with the family's
    active return (composite minus matched); the code's kept = family IR / today's Sharpe in S
    (a second view; the write-up's h uses the printed Sharpe and the live counterpart above).
-7. CBOE indexes: Sharpe, gap to VFINX, correlation, drawdowns, over the file and after 2007-06.
+7. P10 indexes: Sharpe, gap to VFINX, correlation, drawdowns, over the file and after 2007-06.
 
 ## Reading rules (fixed now; descriptive, no pass or fail)
 

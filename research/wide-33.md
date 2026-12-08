@@ -45,11 +45,11 @@ offline in `tests/test_wide33.py` and `tests/test_wide33b.py`. Results:
   vintages: values are today's. Coverage is thin for some euro markets (Austria and Ireland from
   2005, Belgium 2002, Japan 1996, Australia 1989). `data.worldbank.org` (not used) serves a
   Cloudflare challenge.
-- **IMF WEO**: the April 2004, 2005 and 2006 full-database `.xls` files answer at
-  `www.imf.org/external/pubs/ft/weo/<year>/01/data/WEOApr<year>all.xls`; every other year tried
+- **publisher B's outlook database**: the April 2004, 2005 and 2006 full-database `.xls` files answer at
+  publisher B's yearly April outlook file; every other year tried
   (1999-2003, 2008-2025) is 404 there, and the newer download pages 404 too. Only 2005 was
   fetched (3 MB), for the revision check. A lane wanting as-known WEO vintages would need the
-  new IMF data portal (`api.imf.org` answered 502 to robots.txt today).
+  new publisher B data portal (its API host answered 502 to robots.txt today).
 - **NY Fed Markets API** (`markets.newyorkfed.org`, no robots.txt): `/api/pd/get/all/timeseries.csv`
   gives every primary-dealer series in one 27 MB CSV (1998-01-28 .. 2026-11-18); the current
   series list only names today's keys (old keys such as `PDFASUFDA` appear only in the data).
@@ -119,7 +119,7 @@ Fail.**
 | Entry a week later | +0.274 | +0.72 | 1020 |
 | Fails to receive | +0.474 | +1.30 | 1021 |
 | IEF | +0.171 | +1.01 | 1021 |
-| Par 10-year proxy (FRED DGS10) | +0.215 | +1.06 | 1021 |
+| Par 10-year proxy (P8 DGS10) | +0.215 | +1.06 | 1021 |
 | From 2009-05-01 (fails charge) | +0.279 | +0.92 | 753 |
 | Without 2008-09 .. 2009-04 | -0.010 | -0.05 | 986 |
 | Without 2020-03 .. 2020-06 | +0.373 | +1.15 | 1004 |

@@ -7,7 +7,7 @@ Card: [`cards/regime-null-4.md`](cards/regime-null-4.md) (pushed before any numb
 Code: `research/lib/regimenull4.py` (reuses `regimenull2.py` / `regimenull3.py`), offline tests
 `tests/test_regimenull4.py` (5). Numbers: [`results/regime-null-4-sim.md`](results/regime-null-4-sim.md),
 [`results/regime-null-4-past.md`](results/regime-null-4-past.md). **No download**: Ritter IPO,
-Shiller, FRED, FDIC, Philadelphia Fed, French factors and the TLT / zero-curve inputs as the gate
+Shiller, P8, FDIC, Philadelphia Fed, French factors and the TLT / zero-curve inputs as the gate
 lanes cached them; the research price cache copied from another lane's worktree; **no request to
 any Yahoo host**. CPU only, BLAS threads 1, six processes of about 0.3 GB RSS, about 25 minutes
 of wall time.

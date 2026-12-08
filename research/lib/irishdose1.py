@@ -2,9 +2,9 @@
 
 Descriptive only, no gate: is Ireland's weight in W53 `hh-credit`'s (k 27-33) and W54
 `corp-credit`'s (k 24-37) leaning shifted bands an artefact of Ireland's 2015 GDP level jump?
-Ireland's BIS credit-to-GDP ratios (`QIEHAM770A`, `QIENAM770A`, every ALFRED vintage) are
+Ireland's BIS credit-to-GDP ratios (`QIEHAM770A`, `QIENAM770A`, every P8 vintage) are
 rescaled to a denominator without the jump: ratio_alt(t) = ratio(t) * GDP4(t) / DEN(t), with
-GDP4 the four-quarter sum of Ireland's nominal GDP (FRED/ALFRED `CPMNACNSAB1GQIE`, the vintage of
+GDP4 the four-quarter sum of Ireland's nominal GDP (P8 `CPMNACNSAB1GQIE`, the vintage of
 the same date as the ratio's vintage) and DEN one of three variants (card):
 
 - V1 (primary) GNI* splice: DEN = GDP4 up to 2014Q4; after, GDP4(2014Q4) times the growth of
@@ -61,7 +61,7 @@ PARTLY = 0.75  # below this (and not below ARTEFACT): "partly"
 @dataclass(frozen=True)
 class GateDef:
     name: str
-    series: str  # ALFRED id prefix of Ireland's ratio
+    series: str  # P8 vintage id prefix of Ireland's ratio
     folder: str
     band: tuple[int, ...]
     check: tuple[float, float, float, int, int]  # t, shifted median, SD, rank, rows (record)
@@ -72,7 +72,7 @@ GATES = (
     GateDef(
         "W53",
         "QIEHAM770A",
-        hc.ALFRED_DIR,
+        hc.P8V_DIR,
         tuple(range(27, 34)),
         (-2.71, -0.91, 1.20, 1, 3114),
         (
@@ -229,6 +229,10 @@ def label(base_share: float, share: float) -> str:
 def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
+
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
+
+    refuse(hc.URL)
 
     out = hc.cache() / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)

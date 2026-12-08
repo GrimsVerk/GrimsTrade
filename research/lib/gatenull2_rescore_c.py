@@ -26,6 +26,7 @@ import parkedgates1 as pg  # noqa: E402
 import parkedgates1_events as ev  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
+from snaps import p8path  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "gate-null-2-rescore"
 Col = Callable[[str, int], float]
@@ -82,7 +83,7 @@ def r32() -> None:
     pdsi = ev.parse_pdsi(pg._read(f"climdiv/{pg.SNAP}/climdiv-pdsist-v1.0.0-20261105"), pg.LAST)
     d = ev.drought_dose(pdsi)
     ye = ev.month_end_values(
-        ev.parse_fred_daily(pg._read(f"fred/{pg.SNAP}/{pg.DGS10}.csv"), pg.LAST)
+        ev.parse_p8_daily(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.DGS10}.csv")), pg.LAST)
     )
     rep = list(range(e17.month_index(date(1962, 1, 1)), e17.month_index(date(2002, 3, 1)) + 1))
 
@@ -102,8 +103,8 @@ def r32() -> None:
 
 
 def w33(px: dict[str, e13.Closes]) -> None:
-    recv = ev.parse_fred(pg._read(f"fred/{pg.SNAP}/{pg.RECV}.csv"), pg.LAST)
-    mv = ev.parse_fred(pg._read(f"fred/{pg.SNAP}/{pg.MV}.csv"), pg.LAST)
+    recv = ev.parse_p8(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.RECV}.csv")), pg.LAST)
+    mv = ev.parse_p8(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.MV}.csv")), pg.LAST)
     sq = ev.susceptible_dose(recv, mv)
     s3 = ev.monthly_known(sq, 3)
     months = list(range(e17.month_index(date(1965, 1, 1)), e17.month_index(date(2025, 9, 1)) + 1))

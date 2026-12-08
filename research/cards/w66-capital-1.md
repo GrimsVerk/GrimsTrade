@@ -20,7 +20,7 @@ country attribution of the pooled slopes, the same for W63's dose.
 
 ## Data, rows, doses (unchanged)
 
-`inflmemxc1.load()` (BIS CPI; OECD IRLTLT01 10-year yields and 3-month rates, ALFRED cache; no
+`inflmemxc1.load()` (BIS CPI; publisher A IRLTLT01 10-year yields and 3-month rates, P8 vintage cache; no
 new download). Seven countries JP, GB, CH, CA, DE, SE, NO; W66's 2,461 gate rows m = 1991-01 ..
 2024-07 (W63's stale rule); outcome months m+3..m+14; gate spec (own relative excess 12/36
 months, country dummies, DK by month, 18 lags) through `inflmemxc1.fit`. Doses: **D** (W66:
@@ -79,7 +79,7 @@ For each dose (D, then A) and each outcome y, C, K, Kr, Ks:
    b_Ks, also split into return months before 2020 and 2020-2025; (b) the country's own fit
    (its relative outcome on its dose, c12, c36, constant, NW 18 via the same DK code): t.
 6. **W60 analogue (US, descriptive)**: W60's own outcome (end-of-month DGS10, French RF) is not
-   in this cache; shown instead the US OECD rebuild (local excess, not relative) on the US DFA
+   in this cache; shown instead the US publisher A rebuild (local excess, not relative) on the US DFA
    dose (own-detrended, not demeaned), rows 1991-01..2024-07, outcome m+3..m+14, c12, c36,
    constant, NW 18: b and t for y, K, Kr, Ks and the 2021-2023 FWL share. Labelled an analogue.
 

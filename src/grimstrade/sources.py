@@ -11,6 +11,7 @@ import json
 import math
 import sys
 import time
+import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
@@ -27,6 +28,10 @@ USER_AGENT = "grimstrade/0.1 (paper trading research)"
 # second or two. Scripts with large downloads call `http_get` without a cap.
 REQUEST_CAP = 90.0
 SOCKET_TIMEOUT = 30.0
+# Extra request headers per host (`http_get`): empty unless the market-data secret is set, when
+# `marketdata.authorize` puts the vendor's credentials here, so they never appear in a URL, a
+# log line or an error message (data-exit-1).
+HEADERS: dict[str, dict[str, str]] = {}
 
 
 def http_get(
@@ -42,7 +47,12 @@ def http_get(
     trickling the status line or headers; `urlopen` reads those before this can check, under
     the per-operation socket timeout only."""
     deadline = None if cap is None else clock() + cap
+    host = urllib.parse.urlsplit(url).hostname or ""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    # Unredirected: urllib copies a request's ordinary headers onto a redirect to any host (even
+    # plain http), which would hand the vendor's credentials to wherever a redirect points.
+    for name, value in HEADERS.get(host, {}).items():
+        req.add_unredirected_header(name, value)
     with urllib.request.urlopen(req, timeout=SOCKET_TIMEOUT) as resp:
         chunks = []
         while chunk := resp.read1(1 << 16):
@@ -194,13 +204,25 @@ Source = Callable[[str, date, Get], list[Bar]]
 SOURCES: dict[str, list[tuple[Source, str]]] = {
     "BTC": [(kraken, "XBTUSD"), (coinbase, "BTC-USD")],
     "ETH": [(kraken, "ETHUSD"), (coinbase, "ETH-USD")],
-    # One source only: Stooq, the fallback until 2026-12-07, is disallowed by its robots.txt and
+    # One source only: P9, the fallback until 2026-12-07, is disallowed by its robots.txt and
     # was removed (DECISIONS, 2026-12-07). Yahoo failing is a problem line; nothing else is asked.
     "SPY": [(yahoo, "SPY")],
     "QQQ": [(yahoo, "QQQ")],
     "GLD": [(yahoo, "GLD")],
     "TLT": [(yahoo, "TLT")],
 }
+
+
+def licensed_sources(daily: Source) -> dict[str, list[tuple[Source, str]]]:
+    """The sources with the market-data secret set (data-exit-1, docs/data-sources.md): crypto
+    from the exchanges as before, each ETF from the licensed vendor's `daily` only. No Yahoo, no
+    P9 (robots.txt disallows both for scripts)."""
+    return {
+        sym: [s for s in SOURCES[sym] if s[0] in (kraken, coinbase)]
+        if UNIVERSE[sym] == CRYPTO
+        else [(daily, sym)]
+        for sym in SOURCES
+    }
 
 
 def check_sane(bars: list[Bar]) -> None:
@@ -243,7 +265,13 @@ def skipped_day(symbol: str, since: date, bars: list[Bar], continues: bool) -> s
 
 
 def fetch_from(
-    symbol: str, since: date, now: datetime, get: Get = http_get, *, continues: bool = True
+    symbol: str,
+    since: date,
+    now: datetime,
+    get: Get = http_get,
+    *,
+    continues: bool = True,
+    table: dict[str, list[tuple[Source, str]]] | None = None,
 ) -> tuple[str, list[Bar]]:
     """Settled, sane bars from `since` on, and the name of the source that gave them: the first
     one that has any. A source that answers with nothing new is not trusted on that alone: the
@@ -251,11 +279,12 @@ def fetch_from(
     answer that leaves out a day (`skipped_day`; `continues`: `since` is the day after the newest
     stored bar) is not taken either while another source may have the day; if none has, the
     first such answer is returned (the store keeps what comes before the missing day and the run
-    says why the rest was refused). Raises if every source fails."""
+    says why the rest was refused). Raises if every source fails. `table`: the sources to ask
+    (default SOURCES; `licensed_sources` when the market-data secret is set)."""
     errors = []
     nothing_new_from = None
     gapped: tuple[str, list[Bar]] | None = None
-    for source, ticker in SOURCES[symbol]:
+    for source, ticker in (SOURCES if table is None else table)[symbol]:
         try:
             bars = settled(source(ticker, since, get), UNIVERSE[symbol], now)
             check_sane(bars)

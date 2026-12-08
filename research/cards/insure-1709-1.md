@@ -49,7 +49,7 @@ than an autocorrelation-preserving null allows?**
     companies, cap-weighted, end month)** in the window used here. The exact splice month is
     checked after this card (below).
   - M10 (long rates): spliced consol yield 1753-2015; sources Neal (1990) "Yield on 3% consols
-    1753-1823", note "**End month data**"; Odlyzko (2014) 1823-1860 and NBER Macrohistory
+    1753-1823", note "**End month data**"; Odlyzko (2014) 1823-1860 and publisher D
     1852-1888 (timing not stated).
   - M9 (short rates): spliced discount rate on prime short-term paper 1718-2005; East India
     bonds 1718-1797 quarterly (6-month rate), Heim and Mirowski 1780-1825, Overend Gurney /
@@ -63,7 +63,7 @@ than an autocorrelation-preserving null allows?**
 
 ## Overlap and window (fixed now)
 
-- UK stocks are scored from 1867 on (e4-indep-1 used NBER GB industrial shares from 1867;
+- UK stocks are scored from 1867 on (e4-indep-1 used publisher D GB industrial shares from 1867;
   data-wide-2's `SEEN[("stock", "GBR")]` starts 1867; JST UK from 1870). **Shares: every month
   up to and including 1866-12.** Consols: no scored UK bond series before 1960 (`SEEN`), but
   JST carries UK bond returns from 1870; the same cut **1866-12** is used, which also keeps the
@@ -89,7 +89,7 @@ than an autocorrelation-preserving null allows?**
   shares Neal (to the splice month, at the latest 1824-12; **thin**: 3 shares, though the most
   traded of their day), Acheson et al. (from the splice month; **broad**: 681 companies,
   cap-weighted); both documented **end month**. Consols: Neal 1753-1823 (end month), Odlyzko /
-  NBER 1823-1866 (timing not stated). The splice month is identified after this card as the
+  publisher D 1823-1866 (timing not stated). The splice month is identified after this card as the
   first month where the spliced column's monthly change matches the Acheson cap-weighted column
   (and no longer Neal's) to 1e-6, read from the BoE workbook's M13 sheet; if that is
   ambiguous, 1825-03 (Acheson's base month) is used.

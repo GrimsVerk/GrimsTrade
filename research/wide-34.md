@@ -148,7 +148,7 @@ seeing the position signs: not tried. **W60 is unused.**
 ## Ideas for next lanes
 
 1. WIDER: the IHPD's RHPI and RPDI together give a **real housing affordability** state
-   (mortgage payment on the price-to-income ratio needs a rate: JST/FRED long rates by country),
+   (mortgage payment on the price-to-income ratio needs a rate: JST/P8 long rates by country),
    but W55/W56 closed house-price levels and growth: low prior, check overlap first.
 2. WIDER: the **positive shifted lean at k 24-27 quarters** here and W57's positive sign are both
    post hoc; not a card.

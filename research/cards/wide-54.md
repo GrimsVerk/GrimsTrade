@@ -10,7 +10,7 @@ Futures (TFF) futures-only zips (`cftc/tff/`): E-mini S&P 500 (13874A) 2006-06-1
 (097741), dollar index (098662), Eurodollar (132741) and S&P 500 annual dividend index (43874A,
 from 2017-06-27) by name and count; the TFF column names (`Dealer_`, `Asset_Mgr_`,
 `Lev_Money_`, `Other_Rept_`, `NonRept_Positions_Long_All` / `_Short_All`); and file names in
-the cache (`yahoo-1d/2026-11-12/`, `blockchain-com/`, `cboe/`, `fred/api/latest/`). Gate ids
+the cache (`yahoo-1d/2026-11-12/`, `blockchain-com/`, `p10/`, `<P8>/api/latest/`). Gate ids
 **W88** and **W89** (reserved by the lead for this lane); **W89 is not used** (below).
 
 ## Fields
@@ -83,7 +83,7 @@ T+3; outcomes start at the first bar dated >= T+7).
   return.
 - **N6 `event-pressure`** (sleep science: Borbely's two-process model, homeostatic pressure
   builds and is discharged in sleep; object: the two-process model's fast and slow components).
-  The ratio of 9-day to 30-day implied volatility (Cboe VIX9D / VIX, cached) is the price of
+  The ratio of 9-day to 30-day implied volatility (nine-day implied-volatility index (P10 e) / US equity implied-volatility index (P10 a), cached) is the price of
   very near-term event risk; claim: when near-term pressure is high, SPY earns a higher return
   over the next four weeks (a short-dated crash premium, b > 0). Outcome: SPY return.
 - **N7 `treasury-cushion`** (hematology: blood banks hold days of supply, and a shortage or glut
@@ -127,11 +127,11 @@ N1 keeps wide-53's score, re-checked against the same rule.
 
 | # | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Filter / nearest tested mechanism |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|
-| N1 `dealer-cushion` | pass (b): inventory premium | with controls (dealers' index futures hedge swap and option books, which follow the index) | 0 (no obligation to hold index futures) | 2 | 1 (He, Kelly and Manela's sample ends 2012 `[memory]`) | 0 (about 885 weekly rows, about 220 non-overlapping four-week windows) | 1 (info-1 used TFF leveraged funds and asset managers only; W86's cell 5 used dealers in VIX futures, a different market) | 1 (W9 `dealer-backlog`, the same Grossman-Miller premium, died on Treasuries at a five-session horizon; reviewer option: 0, killed in other words) | -1 | **4** | **gated as W88**; nearest: W9's mechanism |
+| N1 `dealer-cushion` | pass (b): inventory premium | with controls (dealers' index futures hedge swap and option books, which follow the index) | 0 (no obligation to hold index futures) | 2 | 1 (He, Kelly and Manela's sample ends 2012 `[memory]`) | 0 (about 885 weekly rows, about 220 non-overlapping four-week windows) | 1 (info-1 used TFF leveraged funds and asset managers only; W86's cell 5 used dealers in US equity implied-volatility index (P10 a) futures, a different market) | 1 (W9 `dealer-backlog`, the same Grossman-Miller premium, died on Treasuries at a five-session horizon; reviewer option: 0, killed in other words) | -1 | **4** | **gated as W88**; nearest: W9's mechanism |
 | N7 `treasury-cushion` | pass (b) | with controls | 0 | 2 | 0 | 0 | 1 | **0**: `dealer-treasury-position` (dead: overlap, the term spread with a minus sign) and W9 on Treasuries | -1 | 2 | shown as W88's cell 10 only |
 | N12 `coin-dealer-cushion` | pass (b) | with controls (dealers hedge the coin's basis, which follows price) | 0 | 2 | 1 | 0 (rows 2020-04 .. 2025-09 after the 105-week shift margin: about 70 non-overlapping windows) | 1 | 1 | -1 | 4 | same mechanism as N1: **R88**, not a second gate |
-| N2 `yen-carry-load` | pass (a): the unwind is not public before the window | with controls (carry shorts follow USD/JPY's trend) | 0 | 2 | 1 (BNP's sample ends 2006) | 0 | 1 (wide-52 named yen COT only as R85, never run) | **0**: W86 (leveraged funds' carry-type short in VIX futures to SPY's return, dead on the sign) and W22 / W85 (speculators' net in one COT market) | -1 | 3 | not gated: killed in other words |
-| N6 `event-pressure` | pass (b) | with controls (implied vol follows SPY's own moves) | 0 | 1 (a ratio of two option prices, not the premium itself) | 0 | 0 | **0** (info-1's `vix_term`, VIX / VIX3M) | 1 | -1 | 1 | seen in other words |
+| N2 `yen-carry-load` | pass (a): the unwind is not public before the window | with controls (carry shorts follow USD/JPY's trend) | 0 | 2 | 1 (BNP's sample ends 2006) | 0 | 1 (wide-52 named yen COT only as R85, never run) | **0**: W86 (leveraged funds' carry-type short in US equity implied-volatility index (P10 a) futures to SPY's return, dead on the sign) and W22 / W85 (speculators' net in one COT market) | -1 | 3 | not gated: killed in other words |
+| N6 `event-pressure` | pass (b) | with controls (implied vol follows SPY's own moves) | 0 | 1 (a ratio of two option prices, not the premium itself) | 0 | 0 | **0** (info-1's `iv_term`, US equity implied-volatility index (P10 a) / three-month implied-volatility index (P10 c)) | 1 | -1 | 1 | seen in other words |
 | N9 `dividend-hedge` | pass (b) | with controls | 0 | 0 (no stated path from dividend risk to SPY's return) | 1 | 0 (2017-06 on; after shifts about 80 windows) | 1 | 1 | -1 | 2 | not gated |
 | N10 `dollar-load` | pass (a) | with controls (dollar longs follow the dollar's trend) | 0 | 2 | 0 | 0 | 1 | **0**: W22 / W85 (speculators' net in one COT market); `usd_13w` in info-1 | -1 | 2 | not gated |
 | N11 `rate-bet-load` | pass (a) | with controls (rate bets follow yields: the asset's own price) | 0 | 2 | 0 | 0 (Eurodollar ends 2023) | 1 | **0**: W22, W87 (leveraged funds' Treasury net, dead) | -1 | 2 | not gated |
@@ -158,7 +158,7 @@ inventory risk). **W89 is not used**: no other candidate scores above 3, and the
   bar dated >= T+7 (wide-11's timing), after the release.
 - **Prices**: Yahoo daily files cached 2026-11-12 (`yahoo-1d/2026-11-12/`), adjusted close of SPY,
   QQQ, TLT, BTC-USD, read to 2025-10-31. **No new request to any Yahoo host** (lead's rule of
-  2026-12-07); only these cached files. Cboe `VIX_History.csv` (cached 2026-11-12) for one shown
+  2026-12-07); only these cached files. P10 `the US equity implied-volatility index (P10 a) file` (cached 2026-11-12) for one shown
   cell.
 - Code: `research/lib/wide54.py`, reusing `wide53.py`'s helpers (price windows, controls, TFF
   parsing, net share, gate run) so the design is W86's with the dose swapped.
@@ -196,7 +196,7 @@ inventory risk). **W89 is not used**: no other candidate scores above 3, and the
   in 13874A as the dose (the other side; info-1's `cot_am`, seen; predicted b < 0). 10. The bond
   twin (N7, killed in other words; descriptive): dealers' net / OI summed over the 2-, 5-, 10-year
   and bond futures (042601, 044601, 043602, 020601), TLT's return and controls; the inventory
-  reading predicts b < 0 (more futures short, more cash inventory). 11. ln VIX close (last <= T)
+  reading predicts b < 0 (more futures short, more cash inventory). 11. ln US equity implied-volatility index (P10 a) close (last <= T)
   added as a control. 12. Variance cell: ln RV of SPY over the same window (descriptive; no
   predicted sign; variance null sizing unverified).
 - **R88 (kill-only replication, only if W88 passes; fixed now):** N12. Dealers' net / OI in CME

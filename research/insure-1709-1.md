@@ -108,7 +108,7 @@ rule's. AR1/BB: share of 1,000 synthetic worlds whose gap G is at least the obse
   shares; -0.55 for consols, i.e. the rule beat holding outside falls too) and is shown only
   for completeness.
 - **Consols.** Price = 1/yield, a perpetuity. The yield sources are Neal (end month) 1753-1823
-  and then Odlyzko and the NBER (timing not stated). Four falls (the Seven Years' War, the
+  and then Odlyzko and publisher D (timing not stated). Four falls (the Seven Years' War, the
   American war, 1792-98, 1802-03); the rule lost less in all four, but the share avoided equals
   fixed exposure: no timing on consol prices. With coupon accrual (total return), S is 0.66
   against 0.29 fixed and 0.26 random (p_rot 0.016). That is a description only: the accrual
@@ -116,7 +116,7 @@ rule's. AR1/BB: share of 1,000 synthetic worlds whose gap G is at least the obse
 - **Monthly, not weekly.** The gym's rule decides weekly; this one decides at month-ends,
   which delays exits by up to a month. That biases against the rule in fast falls (1720).
 - **Window.** Shares and consols stop at 1866-12. UK stocks were scored from 1867 (e4-indep-1:
-  NBER GB industrial shares; data-wide-2's `SEEN`), JST from 1870. data-wide-2's fall counts on
+  publisher D GB industrial shares; data-wide-2's `SEEN`), JST from 1870. data-wide-2's fall counts on
   these series were not read by this lane.
 
 ## Logged

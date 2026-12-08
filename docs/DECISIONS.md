@@ -2,6 +2,32 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
+  `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
+  gate cards committed after this entry; no past gate is re-scored; counts unchanged.
+  **Scope** (only the sized designs): one outcome series; monthly rows with a 3- or 12-month
+  outcome, or weekly rows; dose lag-1 acf on the gate rows >= 0.9; at least 24 gate rows on each
+  side of 2009-01-01. **Gates with a 1-month outcome stay on the status-quo rule (SQ-both) until a
+  lane sizes (b) there.** **Rule:** a gate in scope that passes SQ-both fails if both hold:
+  (STEP) |Delta_x| >= 0.5 and the dose's least-squares single mean break over the gate rows (each
+  segment at least 15% of the rows) lies within 24 months (104 weeks) of 2009-01-01; (FLAG)
+  #272's regime line at 2009-01-01 flags on the predicted side: |Delta_x| >= 0.25, |Delta_y| >=
+  0.10 and sign(Delta_x Delta_y) = the predicted sign. Delta = (mean on rows from 2009-01-01 minus
+  mean on earlier rows) / SD over all gate rows; x the dose, y the outcome. The record prints STEP,
+  FLAG and the break date (helper: `gatenull6.regime_step_check`, printed by `dry_run_line(..., step=...)`; lane eng-stepflag-1). Kill-only: it never adds a pass. Code:
+  `research/lib/regimenull4.py` (`step_mask`, `flag_mask`, `ls_break`). **Why:** on the sized
+  class (D46, D46f, M44, M47, M48, M49, D88, M43, M72, M77, M79J) it keeps every null rate at or
+  under 7.5% (largest 7.0%, D88 S, where it never acts; M44 S 6.5% on two seeds) at a power cost of
+  at most 4.4 points (W72's rows), while SQ-both reaches 9.0-13.5% on 2009-step nulls. **Accepted
+  cost:** when a real effect comes with a 2009 dose step, (b) costs much more power (PS cells: M44
+  29.8 -> 19.3, M47 26.3 -> 14.6, M77 PS- 76.5 -> 44.0); such an effect cannot be told apart from
+  a regime artifact by these gates, and the rule accepts that. **Limits:** not sized on 1-month
+  outcomes (hence the scope); weekly gates whose rows start in 2008 are untouched (the break
+  trim puts the earliest break past the 104-week window, so STEP never fires); one seed per newly
+  sized design (D88, M43, M72, M77, M79J; M44 and M49 on two). Records: `research/regime-null-4.md`,
+  `research/regime-null-5.md`.
+  Clarification (desktop lead, review of eng-stepflag-1): on weekly rows "from 2009-01-01" means
+  from the grid week of the cut (`regimenull2.wk`, Saturday 2008-12-27), as in the sized code.
 - 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
   now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
   17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the
@@ -26,7 +52,42 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   `money-growth-gate`, `fed-text-tone` (after data-wide-3 finds an allowed source for statement
   texts dated by release), `return-expectations`, `news-uncertainty-count`. For
   `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
-  FRED DGS2 (FRED use under review by lane `fred-exit-1`).
+  P8 DGS2 (P8 use under review by lane `p8-exit-1`).
+
+- 2026-12-08 (decided by the agents, lane `p8-exit-1`, under the owner's rule of 2026-12-07
+  "P8: stop downloads its terms forbid; use primary sources ... Your call how to treat existing
+  cached P8 inputs; record it"): **P8 are retired as a data source.** The P8
+  Services Terms of Use (P8's terms page) cover P8, its vintage archive, the graph CSVs
+  and the keyed API alike and forbid, without the Bank's written consent, to "Store, cache, or
+  archive any portion of the P8 Services or P8 Content ... or incorporate any P8 Content
+  in any database, compilation, archive, cache, or other medium" (Prohibitions (p); API terms
+  (l)). Every lane caches what it reads, so there is no allowed P8 route here; robots.txt (which
+  allows the CSVs) was never the issue. (1) **No request** to any P8's hosts host: every
+  old fetcher calls `research/lib/p8exit.refuse` first, `scripts/backfill/<P8 backfill>.py` and the P8
+  plans in `small.py` are removed, and `tests/test_p8exit.py` fails on new code that names a
+  P8 host. The live runner never used P8 (its bill rate: eng-runner-1, Treasury + H.15 file).
+  (2) **No new use** of the cached P8-origin files (about 1,000 files, 76 MB, 25 folders;
+  `research/p8-exit-1.md` section 2): no new record, gate, replication, tally or lane reads them.
+  (3) **Kept, not used: quarantined on disk from merge.** Nothing is deleted (owner's rule
+  2026-12-08, "never delete data", which cancels the deletion first planned for 2026-12-31 by the
+  lane and then for 2026-12-10 by the lead). The P8-origin files and everything derived from
+  them stay on disk; no code path reads them except a single re-source checker that compares a
+  publisher's replacement with the cached copy as reproduction proof; no fetch, no new gate,
+  replication or re-run on them. The read-side gate in code is a follow-up lane (readers and the
+  quarantine inventory in `research/p8-exit-1.md` section 6); until then the rule holds by
+  instruction. Re-sourcing lanes take the series from the publishers, public-domain primary
+  sources first (Board H.15/H.8/Z.1/G.17/G.19/H.10, BEA, Census, BLS, DOL, EIA, Treasury),
+  third-party publishers only after their own terms are read. (4) **Recorded verdicts stand** as
+  historical records; none is re-scored. The 22 cached copies of H.15 series equal the Board's release file
+  on every day (`research/p8-exit-1.md` section 4); records that read third-party series via
+  P8 (BIS, publishers A-D, Eurostat, publishers E-G) are flagged there, and
+  none of the current claims rests on one (W53 and W73, the kill-only passes among them, were
+  killed by their replications). W99 is dead already (R99 failed, PR #405); its verdict rested on
+  H.8 copies held from P8, and no W99 re-run is planned. A record whose inputs are
+  P8 copies not yet re-sourced gets an appended dated note "inputs are P8 copies
+  quarantined under p8-exit-1 (kept, not used); not re-run". (5) Series come from their
+  publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL, EIA; third-party publishers only after their own terms are read). Rule and Limits line for
+  lanes: `docs/data-sources.md`, "Private dataset P8".
 
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
@@ -39,15 +100,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   2026-12-07" where they stand. Data sources: only as robots.txt and the terms allow; otherwise
   another free source or an allowed way; a disallowed use is never kept.
 
-- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **Yale ICF data (International
-  Center for Finance at Yale: London Investor's Monthly Manual, NYSE 1815-1925, St Petersburg)
-  may be used for rule tests.** The owner accepts Yale's terms ("supplied solely for academic
+- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **P1 data (International
+  Center for Finance at P1: London listings, NYSE 1815-1925, St Petersburg)
+  may be used for rule tests.** The owner accepts P1's terms ("supplied solely for academic
   research purposes; any commercial use or redistribution without the authorization of the
-  authors and the International Center for Finance at Yale is prohibited") on these conditions:
+  authors and the P1's publisher is prohibited") on these conditions:
   use is non-commercial research only (fake-money rule tests; only statistics are published);
   raw files are never committed or redistributed (local cache only); every record that uses the
-  data cites Yale ICF as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
-  the owner decides"). The Yale lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
+  data cites P1 as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
+  the owner decides"). The P1 lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
   are queued.
 
 - 2026-12-07 (owner ruling via the Chief of Staff, written down by lane `owner-list-1`): **a
@@ -114,10 +175,10 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   mid-month). Counts unchanged: no try, gate or mechanism.
 
 - 2026-12-07 (lane `eng-runner-1`, agents' call under the owner's 2026-12-07 rule; source
-  change noted for the record): **the ETF bars have no fallback source any more: the Stooq
-  fallback is removed.** Why: `stooq.com/robots.txt` disallows every agent but two search
+  change noted for the record): **the ETF bars have no fallback source any more: the P9
+  fallback is removed.** Why: P9's robots.txt disallows every agent but two search
   engines, and the runner asked it on every run that found no new session at Yahoo (it answered
-  Actions with a bot-check page and never served a stored row: 0 `stooq` lines in
+  Actions with a bot-check page and never served a stored row: 0 P9 lines in
   `data/sources.jsonl`; yahoo-alt-1, `docs/yahoo-alternatives.md`). A disallowed use is not kept.
   Failure policy unchanged (2026-11-25 entry, `run_daily` docstring): Yahoo failing for an ETF is
   one problem line (`SPY: all sources failed: yahoo: ...`), nothing is stored for it, the rest
@@ -133,7 +194,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   Treasury: `home.treasury.gov` robots.txt "Allow: /", a US government work (public domain), the
   site policy sets no reuse limit. Fed: `www.federalreserve.gov` has no robots.txt (404); the
   Board's website policy: "information on Board's website is in the public domain and may be
-  copied and distributed without permission. Please cite to the Board as the source". FRED is
+  copied and distributed without permission. Please cite to the Board as the source". P8 is
   not used (its terms forbid scraping and storing), nor the Data Download Program (its custom
   builder was retired 2026-11-12, its packages go 2027-03-31, the pages 2027-07-01).
   - Convention: the **bank discount rate of the 13-week (3-month) bill, in percent**, as `^IRX`
@@ -168,6 +229,54 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     2026-12-04 (Treasury and H.15 not yet published on 2026-12-07 at 21:00 UTC: both can lag a
     business day or more; the gym carries the last rate forward meanwhile). Days only the
     Treasury has: bond-market sessions with the stock market closed (2025-01-09, 2026-04-03).
+
+- 2026-12-07 (agents' call, owner rule 2026-12-07; lane `eng-divwire-1`): **dividend
+  corrections, and the distribution check in the daily run.**
+  (1) The record is written only by the runner. A distribution its source never gives (TLT's
+  2026-12-01 ex-date: Yahoo's answer lacked it) is corrected by a row in
+  `corrections/dividends.csv` on `main`
+  (`symbol,ex_date,amount,pay_date,source,accessed,reason`), added through a reviewed PR like any
+  code. How to add one: verify the amount, ex-date and pay date from a source whose robots.txt
+  AND terms allow the way it is read (owner rule 2026-12-07): the issuer's published data, read
+  by script only where its terms allow scripts, else by the CoS browser agent where they allow
+  that (next-steps "Fetch list for the CoS browser agent"); never from a copy someone fetched by
+  script against the terms; a row lands only once its figure is confirmed that way. Put the
+  source's URL in `source` and the date read in `accessed`, run
+  `uv run pytest tests/test_divwire.py`, and do the daily dry run on a local copy of
+  `paper-trail` to show the row and the score changes.
+  The next daily run (`grimstrade.corrections`) applies each row once: stored if the record has no
+  row for that day and it passes the fetched rows' checks (`data.dividend_problem`); not stored if
+  a row for that day exists (a stored row is never rewritten; a wrong stored amount stays and is
+  only noted) or a check refuses it (also a problem line); waits while its ex-date is after the
+  newest stored bar. Each applied row, stored or not, gets one dated line in the append-only
+  `ledger/corrections.jsonl` (run time, row, source, outcome), checked like the other ledger
+  files; a row with such a line is never applied again, so a correction cannot be applied twice.
+  The runner's own fetch runs first, so a source that lists the day the same night
+  wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
+  runner writes the record, so every row in it comes from code reviewed on `main`, and the note
+  dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
+  row would; strategies do not see distributions, so no decision changes). First use: TLT
+  2026-12-01, 0.325283 per share, all income, record date 2026-12-01, pay date 2026-12-04, from
+  the issuer's distribution table on its TLT product page, read on 2026-12-08 05:44 UTC by the
+  Chief of Staff's browser agent, by eye, with no scraping or automated download (owner ruling
+  2026-12-07: sites that refuse scripts are read through the browser agent). No allowed scripted
+  source existed: BlackRock's terms forbid automated access; Nasdaq's quote API and Data Link are
+  disallowed by robots.txt; the P2 account's licence forbids redistribution and feeding its
+  data to AI tools; no US press release was found, and SEC filings show fund distributions only
+  in the periodic reports, months later. The figure had first been read from a copy of the issuer
+  page fetched by script, which was not an allowed use; that copy is deleted and is not the
+  source. In the dry run of 2026-12-08 the row raises `sixty_forty` by 15.60 USD (+0.16%),
+  `risk_parity` 12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book (`own_vol_70`'s
+  yardstick column stays "-" until its own-vol record starts, #396).
+  (2) The daily run calls `grimstrade.divcheck` (ex `scripts/check-distributions.py`, which
+  stays as its command line) after the distributions and corrections are stored, and prints
+  `WARNING distribution check: ...` (missing month, off-window row, a paying ETF with at least 4
+  stored distributions it cannot check, or a record it cannot read) or `NOTE distribution
+  check: ...` (a young ETF, fewer than 4 stored: exit 3 expected) lines and a summary line with
+  the command line's exit code; on Actions each warning is also a `::warning::` annotation.
+  Never a problem line, never a stop: the run's exit code does not depend on it. Why not a
+  problem line: a missing distribution is fixed by a correction, not by the next run, and a red
+  run every night until then would hide real source failures.
 
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
@@ -271,8 +380,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
 
 - 2026-12-02 (run lead's call, the owner may reverse; applied first by lane `patent-gate-1`,
   W50 `patent-surge`): **a fixed, conservative release lag may stand in for missing as-known
-  vintages, for annual count series that are not revised in substance.** For FRED release 486
-  (US utility patents by country of first inventor, annual 1992-2020; ALFRED's first vintage is
+  vintages, for annual count series that are not revised in substance.** For P8's patent release (P14 data)
+  (US utility patents by country of first inventor, annual 1992-2020; P8's vintage first vintage is
   2021-03-19 for the whole history, so no vintages exist): the count for year t is usable from
   **1 July of year t+1** (wider than the ~3-month lag the first vintage suggests); a robustness
   row uses 1 January t+2. Why: grants are public weekly in the Official Gazette and annual

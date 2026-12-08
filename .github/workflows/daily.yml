@@ -26,6 +26,19 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # data-exit-1/-2 (docs/data-sources.md, "The runner's data path"): the Actions secret
+    # MARKETDATA_API_KEY switches ETF bars and distributions to private data source P2 (its
+    # endpoints in the secret MARKETDATA_API_CONFIG) and the record to private mode: every
+    # downloaded row since the switch day is re-fetched on each run and never saved on GitHub
+    # (the branch gets keyed digests only), and the public state and reports carry no figure a
+    # price could be recalculated from. Not set: every "private" step below is skipped and the
+    # job runs exactly as before.
+    # INTRADAY_ON_GITHUB: "no" (data-exit-2): the hourly store moved to the desktop collector
+    # (grimstrade.desktop), which starts from the last rescued cache entry; the steps below stay
+    # in place, skipped, until the lead removes them. "yes" turns them back on.
+    env:
+      PRIVATE_RECORD: ${{ secrets.MARKETDATA_API_KEY != '' }}
+      INTRADAY_ON_GITHUB: "no"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,11 +64,26 @@ jobs:
         run: scripts/check-trail-activity.sh trail
       - name: Run
         id: run
+        env:
+          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
+          MARKETDATA_API_CONFIG: ${{ secrets.MARKETDATA_API_CONFIG }}
         run: uv run --no-dev python -m grimstrade.run_daily --root trail
+      # The re-fetched rows leave trail/ (nothing downloaded is kept); their digests stay.
+      - name: Put the downloaded record files back as the branch has them
+        id: private-split
+        if: always() && env.PRIVATE_RECORD == 'true' && steps.run.outcome != 'skipped'
+        env:
+          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
+        run: uv run --no-dev python -m grimstrade.publish split --root trail
       - name: Commit the record
-        if: always() && steps.run.outcome != 'skipped'
+        if: >-
+          always() && steps.run.outcome != 'skipped'
+          && (env.PRIVATE_RECORD != 'true' || steps.private-split.outcome == 'success')
         working-directory: trail
         run: |
+          if [ "$PRIVATE_RECORD" = true ]; then
+            (cd .. && uv run --no-dev python -m grimstrade.publish guard --root trail)
+          fi
           git add -A
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "Daily run $(date -u +%Y-%m-%dT%H:%MZ)"
@@ -71,7 +99,7 @@ jobs:
       # rolling either way. The repository variable INTRADAY_COLLECT=off turns it off.
       - name: Restore the intraday store
         id: intraday-restore
-        if: "!cancelled() && vars.INTRADAY_COLLECT != 'off'"
+        if: "!cancelled() && vars.INTRADAY_COLLECT != 'off' && env.INTRADAY_ON_GITHUB == 'yes'"
         continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -91,6 +119,8 @@ jobs:
         if: "!cancelled() && steps.intraday-store.outputs.ok == 'yes'"
         continue-on-error: true
         timeout-minutes: 5
+        env:
+          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }} # private mode: no ETF hours
         run: uv run --no-dev python -m grimstrade.run_daily --root trail --intraday intraday
       - name: Save the intraday store
         if: "!cancelled() && steps.intraday.outcome == 'success'"

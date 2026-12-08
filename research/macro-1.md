@@ -48,7 +48,7 @@ their bar. The held-out year was not looked at.
 different reason than trading rules. A model can use them to know which regime it is in (high or
 low rates, inflation or not, curve inverted or not), which no price feature tells it. Keep:
 the fed funds level and its 6-month change, the real policy rate, the 10y-2y curve, the Baa
-spread, real M2 growth, the unemployment rise (Sahm-like), CPI inflation, the 10-year yield, VIX,
+spread, real M2 growth, the unemployment rise (Sahm-like), CPI inflation, the 10-year yield, US equity implied-volatility index (P10 a),
 and days since the last halving (for coins). Do not expect them to forecast next month's return:
 scored alone (`results/macro-skill.md`), none has a rank correlation above 0.17 with the next
 28 days of SPY, TLT, GLD or BTC. 11 of 68 feature-asset pairs have |t| above 2 where luck gives
@@ -58,10 +58,10 @@ from today's revised data would leak the future.
 
 ## What was built
 
-- `lib/macro.py`: the macro layer. ALFRED vintages for the six revised series (CPI, M2, payrolls,
+- `lib/macro.py`: the macro layer. P8 vintages for the six revised series (CPI, M2, payrolls,
   unemployment, industrial production, Fed balance sheet): a feature on day `d` comes from the
   vintage current on `d - 1`, never from today's revised numbers. Market series (fed funds,
-  Treasury yields, curve, Baa spread, VIX) are used from the day after the observation. Before
+  Treasury yields, curve, Baa spread, US equity implied-volatility index (P10 a)) are used from the day after the observation. Before
   WALCL's first vintage (2011-07-07) its values count as public a week late. Standard library
   only. Cache path in `research/macro.local.json` (git-ignored; copy the `.example`) or
   `GRIMSTRADE_DATA`.
@@ -128,7 +128,7 @@ a window picked from the same data could give, which is the second reason not to
   1972-07 and M2 before 1980-02, with the earliest vintage's values (the first prints are not on
   record).
 - FEDFUNDS (monthly) is not used; DFF (daily) is.
-- Not used yet: the Treasury curve files, Shiller, Ken French, Cboe beyond VIX, Coin Metrics,
+- Not used yet: the Treasury curve files, Shiller, Ken French, beyond US equity implied-volatility index (P10 a), Coin Metrics,
   Fear & Greed, Deribit. They are inputs for later work.
 
 ## Status (2026-11-13)

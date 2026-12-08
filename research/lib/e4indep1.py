@@ -43,7 +43,7 @@ D41, SE41 = 0.063, 0.041  # pooled-1's 41 stock markets (#142)
 class Spec:
     market: str
     group: str
-    source: str  # "shiller", "shiller-tr", "nber:<id>", "french:<member>"
+    source: str  # "shiller", "shiller-tr", "p15:<id>", "french:<member>"
     gap: int
     lo: date | None = None
     hi: date | None = None
@@ -51,13 +51,13 @@ class Spec:
 
 PRIMARY = [
     Spec("US", "P4", "shiller", 1, None, ed.CUT),
-    Spec("GB", "P4", "nber:m11012a", 0, None, ed.CUT),
-    Spec("GB", "P4", "nber:m11012b", 0, None, ed.CUT),
-    Spec("GB", "P4", "nber:m11012c", 0, None, ed.CUT),
-    Spec("DE", "P4", "nber:m11023a", 1, None, ed.CUT),
-    Spec("DE", "P4", "nber:m11023b", 1, None, ed.CUT),
-    Spec("FR", "P4", "nber:m11024", 0, None, date(1914, 7, 1)),
-    Spec("FR", "P4", "nber:m11024", 1, date(1919, 1, 1), ed.CUT),
+    Spec("GB", "P4", "p15:GB industrial share index (P15 f)", 0, None, ed.CUT),
+    Spec("GB", "P4", "p15:GB industrial share index, second segment (P15 g)", 0, None, ed.CUT),
+    Spec("GB", "P4", "p15:GB industrial share index, third segment (P15 h)", 0, None, ed.CUT),
+    Spec("DE", "P4", "p15:DE stock price index (P15 i)", 1, None, ed.CUT),
+    Spec("DE", "P4", "p15:DE stock price index, later basket (P15 j)", 1, None, ed.CUT),
+    Spec("FR", "P4", "p15:FR stock price index (P15 k)", 0, None, date(1914, 7, 1)),
+    Spec("FR", "P4", "p15:FR stock price index (P15 k)", 1, date(1919, 1, 1), ed.CUT),
 ]
 SECONDARY = [
     Spec("DK", "N5", "french:Denmark.Dat", 0),
@@ -83,7 +83,7 @@ def load_segs(root: Path, s: Spec, gap_all: int | None = None) -> list[ed.Seg]:
     elif s.source == "shiller-tr":
         lv = ed.shiller_total(root, ed.month_of(hi) if hi is not None else ed.LAST)
     else:
-        lv = ed.nber(root, s.source.split(":", 1)[1])
+        lv = ed.p15(root, s.source.split(":", 1)[1])
     # levels: the first return of a run needs the level of the month before `lo`
     lo_lv = None if lo is None else lo - 1
     return [

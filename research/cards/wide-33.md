@@ -3,15 +3,15 @@
 Lane wide-33, written 2026-12-02 (about 17:05 UTC), **before any return was read and before any
 dose was computed for this rule** (card pushed first; the commit time is in git). Field:
 international macroeconomics (external balances). Reopens wide-32's parked V1 `deficit-premium`
-(scored 6, the best-scored untried mechanism in `research/ideas.md`; parked because FRED's OECD
-MEI current-account series end 2013-14 and the OECD API blocks scripts). Gate **W57** (W57 and
+(scored 6, the best-scored untried mechanism in `research/ideas.md`; parked because P8's publisher A
+MEI current-account series end 2013-14 and publisher A API blocks scripts). Gate **W57** (W57 and
 W58 reserved for this lane by the run lead; W52 unused; W56 may be #265's), replication **R57**
 fixed below. Card B (`cards/wide-33b.md`) is the lane's second gate, W58.
 
 ## What was seen before this card (disclosed)
 
 - `api.worldbank.org/robots.txt`: 404 (no rules); `data.worldbank.org` (another host, not used)
-  answers with a Cloudflare challenge. `www.imf.org/robots.txt`: 404.
+  answers with a Cloudflare challenge. publisher B's robots.txt: 404.
 - World Bank API, indicator `BN.CAB.XOKA.GD.ZS` (current account balance, % of GDP, WDI,
   `lastupdated` 2026-11-11), one request per market for the 21 Ken French international markets,
   3 s apart (several answered 502 and were retried), cached under
@@ -21,7 +21,7 @@ fixed below. Card B (`cards/wide-33b.md`) is the lane's second gate, W58.
   MY 1974-2025, NL 1967-2025, NZ 2000-2025, NO 1975-2025, SG 1972-2025, ES 1975-2025, SE
   1970-2025, CH 1977-2025, GB 1970-2025. One value was seen by a `head` on the format
   (Australia 2025, about -2.8). No change, dose or return was computed.
-- IMF WEO April 2005 full database (`WEOApr2005all.xls`, the only older vintage file found at a
+- publisher B's outlook database April 2005 full database (`WEOApr2005all.xls`, the only older vintage file found at a
   script-readable address; the 2004 and 2006 files also exist, other years 404) cached under
   `wide-33/weo/` for the revision check below: not opened yet.
 - Ken French international country returns (cached by data-long-4): read by other lanes

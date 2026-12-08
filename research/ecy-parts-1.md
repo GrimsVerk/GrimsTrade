@@ -4,7 +4,7 @@ Lane `ecy-parts-1` (DEEPER), 2026-12-02, PR #254. Card: `cards/ecy-parts-1.md` (
 pushed 13:14 UTC, before any number). Tables: `results/ecy-parts-1.md`. Code:
 `research/lib/ecyparts1.py` (calls `research/lib/invest1.py` unchanged). Tests:
 `tests/test_ecyparts1.py` (15, offline). 19 rows in `tries.md` (16 `robustness`, 3 `variant`),
-idea `ecy-parts-1`. No download (0 bytes): cached Shiller, French, FRED and Yahoo files only.
+idea `ecy-parts-1`. No download (0 bytes): cached Shiller, French, P8 and Yahoo files only.
 Held-out year not loaded. Research only, fake money.
 
 ## Why
@@ -148,7 +148,7 @@ Descriptive (not logged): rank correlation of `p(ecy)` with `p(infl10 - y)` 0.67
   closely with `tsmom12-m`'s). Reported as the letter says, flagged here.
 - `p` printed as 0.000 in the results table means fewer than 1 in 2,000 draws (< 0.001).
 - Cache: as in #250, `GRIMSTRADE_DATA` pointed at a symlinked view (job tmp dir,
-  `ecy-parts-1-cache`) with `shiller`, `french`, `fred` and `yahoo-1d/2026-11-12`, because
+  `ecy-parts-1-cache`) with `shiller`, `french`, `<P8>` and `yahoo-1d/2026-11-12`, because
   invest1's `_latest()` picks the last-sorted `yahoo-1d` folder, which lacks `^GSPC`.
   `invest1.py` is not changed. The reproduction guard confirms the inputs.
 

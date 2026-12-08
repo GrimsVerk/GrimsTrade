@@ -93,11 +93,11 @@ def main() -> None:
     L += ["", "## What the ensembles do (six assets, out of sample)", "",
           "Slot = weight as a multiple of an equal slot (1/number of eligible assets).", "",
           "| Strategy | Avg cash | Avg coins | Slot when 12m trend up | Slot when down | "
-          "Corr(risk held, VIX) | Avg weekly change |", "|---|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+          "Corr(risk held, US equity implied-volatility index (P10 a)) | Avg weekly change |", "|---|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
     rows = [("tsmom12", first["behaviour_tsmom12"])] + [(v, e["behaviour"]) for v, e in ev.items()]
     for v, b in rows:
         L.append(f"| `{v}` | {b['cash']:.0%} | {b['coins']:.0%} | {b['slot_up']:.2f} | "
-                 f"{b['slot_down']:.2f} | {b['corr_risk_vix']:+.2f} | {b['weekly_change']:.1%} |")  # fmt: skip
+                 f"{b['slot_down']:.2f} | {b['corr_risk_iv']:+.2f} | {b['weekly_change']:.1%} |")  # fmt: skip
     L += ["", "## Pass bar", ""]
     for v, e in ev.items():
         L.append(f"- `{v}`: " + ("**passes**" if e["passed"] else "fails") + " ("

@@ -175,8 +175,8 @@ yet**: +1 mechanism (138), tested by a strategy (30), no gate (not a gate test).
 - Survivorship of markets: BSV's 1800-1900 universe is the markets whose data survive (mostly
   the UK, US, France and a few others); markets that failed (for example Russian, Chinese or
   German bonds and stocks in wars and hyperinflations) are absent or truncated.
-- Data splicing: early series splice several historical sources (survey-9: GFD,
-  Dimson-Marsh-Staunton, Jorda-Schularick-Taylor, OECD, Bloomberg); averaged or stale early
+- Data splicing: early series splice several historical sources (survey-9: paid historical
+  databases, Jorda-Schularick-Taylor, publisher A, a terminal vendor); averaged or stale early
   prices raise autocorrelation, which flatters trend and momentum.
 - Look-ahead: whether each signal used only information public at the time (for example
   dividend yields and real yields with publication lags) cannot be checked from the premia;

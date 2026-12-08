@@ -12,12 +12,12 @@ rule, and how many independent decades does any answer rest on?
 
 Monthly, decisions at each month end `t`, the new weights earn month `t+1`.
 
-- **Stocks:** US market total return, Ken French `Mkt-RF + RF` (CRSP value-weighted,
+- **Stocks:** US market total return, Ken French `Mkt-RF + RF` (commercial-database value-weighted,
   month-end to month-end), 1926-07 onward.
 - **Bonds:** a constant-maturity 10-year par Treasury, return computed from yields:
   `r = y(t-1)/12 + price change of a 10-year par bond (coupon y(t-1)) repriced at y(t) with
   9 11/12 years left`. Yields: Shiller's `GS10` before 1962 (monthly *averages*: smooths bond
-  returns by about half a month; train period only), FRED `DGS10` last daily value of each
+  returns by about half a month; train period only), P8 `DGS10` last daily value of each
   month from 1962 (month-end, clean).
 - **Cash:** French `RF` (1-month T-bill), earned on whatever is not in stocks or bonds.
 - **Gold:** no keyless monthly gold history before 2000 in the cache (and the price was fixed
@@ -25,7 +25,7 @@ Monthly, decisions at each month end `t`, the new weights earn month `t+1`.
 - **Valuation:** Shiller `ie_data.xls` (P, E, CPI from 1871; ends 2023-09). After that, P is the
   monthly average of `^GSPC` daily closes (Shiller's own definition of P), and E stays at its
   last known value (stale earnings: the 10-year average moves little in two years; disclosed).
-- **CPI:** Shiller's CPI to 1946-12, FRED `CPIAUCSL` (latest values, rarely revised) from 1947.
+- **CPI:** Shiller's CPI to 1946-12, P8 `CPIAUCSL` (latest values, rarely revised) from 1947.
 
 The cache holds data into 2026. Nothing after 2025-10 is loaded: the protocol's held-out year
 (2025-11-11 .. 2026-11-09) is not touched by this run.
@@ -237,7 +237,7 @@ turned that kind of warning into a better Sharpe after 1990.
 - **Inputs.** Prices of SPY, IEF/TLT, GLD and cash (T-bill interest, which the investing book
   needs more than the trading book does: it may sit in cash for years). Valuation and CPI with
   the lags of this card, from a small monthly file the runner can read without keys (Shiller's
-  sheet stopped in 2023, so a maintained source is needed first: FRED keyless CSV is blocked for
+  sheet stopped in 2023, so a maintained source is needed first: P8 keyless CSV is blocked for
   our client; a monthly file committed by a person or an agent is the simple route).
 - **Judged on years.** Its scoreboard shows rolling 1-, 3- and 10-year returns and drawdowns
   next to 60/40 and `tsmom12-m`, and says plainly that a year of paper results proves nothing at

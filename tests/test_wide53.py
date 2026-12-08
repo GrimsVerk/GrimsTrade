@@ -26,15 +26,15 @@ def _tff_row(code: str, d: str, lev_l: int, lev_s: int, oi: int) -> dict[str, st
 
 def test_tff_dates_parse_in_both_formats_and_shutdown_or_late_reports_are_dropped() -> None:
     rows = [
-        _tff_row(w.VIX, "2012-01-10", 10, 30, 100),
-        _tff_row(w.VIX, "1/17/2012 12:00:00 AM", 10, 50, 100),
-        _tff_row(w.VIX, "2013-10-08", 1, 2, 10),  # shutdown window
-        _tff_row(w.VIX, "2025-11-04", 1, 2, 10),  # after the train cut
+        _tff_row(w.IV, "2012-01-10", 10, 30, 100),
+        _tff_row(w.IV, "1/17/2012 12:00:00 AM", 10, 50, 100),
+        _tff_row(w.IV, "2013-10-08", 1, 2, 10),  # shutdown window
+        _tff_row(w.IV, "2025-11-04", 1, 2, 10),  # after the train cut
         _tff_row("999999", "2012-01-10", 1, 2, 10),  # other market
     ]
-    pos = w.parse_tff(rows, (w.VIX,))
-    assert sorted(pos[w.VIX]) == [date(2012, 1, 10), date(2012, 1, 17)]
-    dose, when = w.net_share(pos, (w.VIX,))
+    pos = w.parse_tff(rows, (w.IV,))
+    assert sorted(pos[w.IV]) == [date(2012, 1, 10), date(2012, 1, 17)]
+    dose, when = w.net_share(pos, (w.IV,))
     assert math.isclose(dose[w.wk(date(2012, 1, 10))], -0.2)
     assert math.isclose(dose[w.wk(date(2012, 1, 17))], -0.4)
     assert when[w.wk(date(2012, 1, 17))] == date(2012, 1, 17)

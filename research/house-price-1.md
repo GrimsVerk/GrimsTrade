@@ -26,8 +26,8 @@ the first run (14:14 UTC). Tests `tests/test_houseprice1.py` (4, offline). Resul
 [`results/house-price.md`](results/house-price.md).
 
 - **Dose.** x(i, d) = 100 [ln P(i, L) - ln P(i, L - 12 quarters)], P = BIS residential property
-  prices, real (CPI-deflated), Index 2010=100 (FRED/ALFRED `Q<ISO2>R628BIS`), both quarters from
-  the vintage known at the end of decision quarter d. From 2014Q2 the ALFRED vintage of that day
+  prices, real (CPI-deflated), Index 2010=100 (P8 `Q<ISO2>R628BIS`), both quarters from
+  the vintage known at the end of decision quarter d. From 2014Q2 the P8 vintage of that day
   (L = its last quarter); before, the first vintage (2014-06-08) with L = d - 3 (not as-known).
   D = x minus the cross-market mean at d. Log growth, because index levels with a 2010 base are
   not comparable across countries.
@@ -46,8 +46,8 @@ the first run (14:14 UTC). Tests `tests/test_houseprice1.py` (4, offline). Resul
 ### Dry run (counts only, 14:19 UTC)
 
 2,500 market-quarters, d 1978Q1 .. 2024Q3 (outcomes 1978-04 .. 2025-09); 882 as-known, 1,618
-from the lagged first vintage. **The first ALFRED vintage holds much shorter histories than
-today's FRED series**: today every market but HK, AT, SG (and MY) starts by 1971, but the
+from the lagged first vintage. **The first P8 vintage holds much shorter histories than
+today's P8 series**: today every market but HK, AT, SG (and MY) starts by 1971, but the
 2014-06-08 vintage starts AU 2003Q3, DE 2003Q1, BE, FI and IE 2005Q1, FR 1996Q1, ES and NL 1995,
 IT 1990, NO 1992, HK 1993, DK 1971 (rows only from 1991Q4: its early French returns), NZ 1979;
 only CA, CH, GB, JP and the US have rows before 1989. So before 2001 the gate has 660 rows
@@ -118,17 +118,17 @@ it" was moot: it does not move it.
 
 ## Data access notes
 
-- `fred.stlouisfed.org/robots.txt` (crawl delay 1 s) and `alfred.stlouisfed.org/robots.txt`
-  (crawl delay 2 s) read 2026-12-02 14:08 UTC; `/series`, `fredgraph.csv`, `alfredgraph.csv`
+- P8's robots.txt (crawl delay 1 s) and P8's robots.txt
+  (crawl delay 2 s) read 2026-12-02 14:08 UTC; `/series`, P8's graph CSV, P8's vintage CSV
   allowed. curl's default User-Agent throughout.
-- Requests: 1 FRED series page, 22 `fredgraph.csv` (1.5 s apart; only dates and counts printed
-  before the card), 22 ALFRED series pages (2.5 s apart), 84 `alfredgraph.csv` (21 markets x 4
+- Requests: 1 P8 series page, 22 P8's graph CSV (1.5 s apart; only dates and counts printed
+  before the card), 22 P8 vintage series pages (2.5 s apart), 84 P8's vintage CSV (21 markets x 4
   batches of up to 12 vintage dates, 2.5 s apart). All answered 200.
-- **ALFRED vintages of the BIS real residential property price series run 2014-06-08 ..
-  2026-10-29 (BE, HK, IE: 2026-11-26) for every country**; nothing earlier. FRED ids
+- **P8 vintages of the BIS real residential property price series run 2014-06-08 ..
+  2026-10-29 (BE, HK, IE: 2026-11-26) for every country**; nothing earlier. P8 ids
   `Q<ISO2>R628BIS` exist for all 22 markets (first quarter IT 1947Q1 .. SG 1998Q1; last 2026Q2,
   JP 2025Q4), no gaps. The nominal series is `Q<ISO2>N628BIS` (not used).
-- BIS statistics via FRED (attribution: Bank for International Settlements); Ken French Data
+- BIS statistics via P8 (attribution: Bank for International Settlements); Ken French Data
   Library; household vintages reused from hh-credit-1's cache (not re-downloaded); JST R6 (CC
   BY-NC-SA, data-long-4's cache; header and availability counts only). Raw files in the local
   cache under `house-price-1/` (3.6 MB); only statistics are committed.
@@ -147,9 +147,9 @@ family bar p < 0.10 / 120 = 0.00083.** Rows in `tries.md`: 1 `screen` (W55), 11 
 1. **Do not redo**: BIS real residential property-price growth as a cross-country return
    predictor (W55), with other windows, horizons, lags or today's vintage.
 2. **WIDER**: a housing *valuation level* (price-to-rent or price-to-income gaps, as Borio and
-   Lowe) rather than growth. Keyless quarterly sources are the obstacle: OECD's API serves
+   Lowe) rather than growth. Keyless quarterly sources are the obstacle: publisher A's API serves
    scripts a Cloudflare challenge (next-steps 9a), and JST's `housing_rent_yd` is annual. A lane
-   should first check whether FRED/ALFRED carries any OECD or BIS price-to-rent series with
+   should first check whether P8 carries any publisher A or BIS price-to-rent series with
    vintages.
 3. **DEEPER**: gate-null-5 asked whether the shifted lean is an echo; W55 adds a third slow BIS
    panel dose whose lean is not an echo (corr(t_k, rho_k) +0.62, the anti-echo sign). Pooling

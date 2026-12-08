@@ -383,7 +383,7 @@ def analyse(markets: list[qc.Mkt], as_is: bool = False, **kw: Any) -> dict[str, 
 def main() -> None:
     import long_x_build as lb
 
-    bill = lb.alfred("DTB3")
+    bill = lb.p8v("DTB3")
     eq = equity_markets(bill)
     eq0 = equity_markets(None)
     ne = nonequity_markets()

@@ -3,7 +3,7 @@
 Methods lane `common-dose-size-1`, 2026-12-03 (UTC; DEEPER, simulation, descriptive). Branch
 `common-dose-size-1` (from `main` 3985b0c), PR #317. next-steps 16(m1), from wide-45 (#311).
 Research only: no strategy, no gate, **no verdict or count change, nothing adopted**. No new
-download (W73's cached ALFRED vintages and French returns).
+download (W73's cached P8 vintages and French returns).
 
 Card [`cards/common-dose-size-1.md`](cards/common-dose-size-1.md) pushed before any number
 (7acadf4); code `research/lib/commondosesize1.py` and offline tests

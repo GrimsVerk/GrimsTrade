@@ -8,14 +8,14 @@ Window 1986-06-30..2025-10-31 (9907 sessions). Falls: zigzag 15% / 15% on hold's
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | hold | 11.13% | +0.00 | 0.50 (0.17) | 55.3% | +0.0 | 0.00 | nan | nan |
 | trend | 10.75% | +0.37 | 0.58 (0.17) | 33.0% | +17.0 | 0.56 | 0.022 | 1.05 |
-| PPUT | 7.98% | +3.14 | 0.41 (0.17) | 42.0% | +11.1 | 0.37 | 0.283 | 1.60 |
+| protective-put index (P10 g) | 7.98% | +3.14 | 0.41 (0.17) | 42.0% | +11.1 | 0.37 | 0.283 | 1.60 |
 | mix | 9.45% | +1.68 | 0.54 (0.17) | 28.6% | +14.2 | 0.47 | 0.118 | 1.25 |
 | trend@cash0 | 10.19% | +0.93 | 0.55 (0.17) | 34.3% | +16.5 | 0.55 | 0.056 | 1.12 |
 | mix@cash0 | 9.17% | +1.95 | 0.52 (0.17) | 29.1% | +14.0 | 0.46 | 0.140 | 1.29 |
 
 ## Every 15% fall
 
-| Peak | Trough | Days | hold loss | trend loss | PPUT loss | mix loss |
+| Peak | Trough | Days | hold loss | trend loss | protective-put index (P10 g) loss | mix loss |
 |---|---|---:|---:|---:|---:|---:|
 | 1987-08-25 | 1987-10-19 | 55 | -33.0% | -33.0% | -11.0% | -21.9% |
 | 1990-07-16 | 1990-10-11 | 87 | -19.2% | -7.6% | -17.0% | -12.4% |
@@ -37,7 +37,7 @@ Window 1986-06-30..2025-10-31 (9907 sessions). Falls: zigzag 15% / 15% on hold's
 
 ## By kind of fall: mean share avoided / mean net of the next 365 days (log pts)
 
-| Subset | Falls | hold | trend | PPUT | mix |
+| Subset | Falls | hold | trend | protective-put index (P10 g) | mix |
 |---|---:|---:|---:|---:|---:|
 | named fast: 1987, 2020 | 2 | 0.00 / +0.0 | 0.23 / -12.3 | 0.70 / +5.4 | 0.48 / -3.1 |
 | <= 92 days | 10 | 0.00 / +0.0 | 0.52 / -3.5 | 0.41 / -3.1 | 0.47 / -3.1 |
@@ -47,22 +47,22 @@ Window 1986-06-30..2025-10-31 (9907 sessions). Falls: zigzag 15% / 15% on hold's
 
 Named fast falls, loss peak -> trough:
 
-- 1987-08-25..1987-10-19 (55 days): hold -33.0%, trend -33.0%, PPUT -11.0%, mix -21.9%
-- 2020-02-19..2020-03-23 (33 days): hold -33.8%, trend -19.8%, PPUT -11.8%, mix -15.9%
+- 1987-08-25..1987-10-19 (55 days): hold -33.0%, trend -33.0%, protective-put index (P10 g) -11.0%, mix -21.9%
+- 2020-02-19..2020-03-23 (33 days): hold -33.8%, trend -19.8%, protective-put index (P10 g) -11.8%, mix -15.9%
 
 ## Side table (each index from its first full month)
 
-### PUT, 2007-01-31..2025-10-31 (0 sessions carried)
+### put-write index (P10 k), 2007-01-31..2025-10-31 (0 sessions carried)
 
 | Series | CAGR | Gap to hold, pts/yr | Sharpe above bills (SE) | Worst loss | Mean loss avoided per fall, log pts | Mean share avoided | Insurance cost | Premium P |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | hold | 10.80% | +0.00 | 0.54 (0.25) | 55.3% | +0.0 | 0.00 | nan | nan |
 | trend | 9.24% | +1.56 | 0.60 (0.25) | 26.6% | +16.5 | 0.52 | 0.094 | 1.16 |
-| PPUT | 8.16% | +2.64 | 0.53 (0.25) | 42.0% | +11.3 | 0.39 | 0.233 | 1.40 |
+| protective-put index (P10 g) | 8.16% | +2.64 | 0.53 (0.25) | 42.0% | +11.3 | 0.39 | 0.233 | 1.40 |
 | mix | 8.80% | +1.99 | 0.61 (0.25) | 28.6% | +14.0 | 0.46 | 0.142 | 1.24 |
-| PUT | 6.84% | +3.96 | 0.44 (0.24) | 37.1% | +10.0 | 0.33 | 0.394 | 1.68 |
+| put-write index (P10 k) | 6.84% | +3.96 | 0.44 (0.24) | 37.1% | +10.0 | 0.33 | 0.394 | 1.68 |
 
-| Peak | Trough | Days | hold loss | trend loss | PPUT loss | mix loss | PUT loss |
+| Peak | Trough | Days | hold loss | trend loss | protective-put index (P10 g) loss | mix loss | put-write index (P10 k) loss |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 2007-10-09 | 2008-10-27 | 384 | -44.6% | -13.9% | -30.8% | -22.6% | -26.9% |
 | 2008-11-04 | 2008-11-20 | 16 | -25.0% | +0.0% | -11.5% | -5.8% | -18.5% |
@@ -75,17 +75,17 @@ Named fast falls, loss peak -> trough:
 | 2022-08-16 | 2022-10-12 | 57 | -16.7% | +0.5% | -12.4% | -6.2% | -10.2% |
 | 2025-02-19 | 2025-04-08 | 48 | -18.7% | -17.2% | -10.8% | -14.0% | -15.0% |
 
-### BXM, 2002-03-28..2025-10-31 (0 sessions carried)
+### buy-write index (P10 i), 2002-03-28..2025-10-31 (0 sessions carried)
 
 | Series | CAGR | Gap to hold, pts/yr | Sharpe above bills (SE) | Worst loss | Mean loss avoided per fall, log pts | Mean share avoided | Insurance cost | Premium P |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | hold | 9.94% | +0.00 | 0.51 (0.22) | 55.3% | +0.0 | 0.00 | nan | nan |
 | trend | 9.24% | +0.70 | 0.61 (0.22) | 26.6% | +18.4 | 0.60 | 0.038 | 1.07 |
-| PPUT | 7.39% | +2.55 | 0.47 (0.22) | 42.0% | +11.0 | 0.37 | 0.232 | 1.42 |
+| protective-put index (P10 g) | 7.39% | +2.55 | 0.47 (0.22) | 42.0% | +11.0 | 0.37 | 0.232 | 1.42 |
 | mix | 8.41% | +1.53 | 0.58 (0.22) | 28.6% | +14.8 | 0.49 | 0.103 | 1.19 |
-| BXM | 5.80% | +4.14 | 0.36 (0.21) | 40.1% | +8.9 | 0.31 | 0.467 | 1.85 |
+| buy-write index (P10 i) | 5.80% | +4.14 | 0.36 (0.21) | 40.1% | +8.9 | 0.31 | 0.467 | 1.85 |
 
-| Peak | Trough | Days | hold loss | trend loss | PPUT loss | mix loss | BXM loss |
+| Peak | Trough | Days | hold loss | trend loss | protective-put index (P10 g) loss | mix loss | buy-write index (P10 i) loss |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 2002-03-28 | 2002-07-23 | 117 | -30.1% | -1.7% | -19.1% | -10.6% | -23.5% |
 | 2002-08-22 | 2002-10-09 | 48 | -19.1% | +0.2% | -15.8% | -8.0% | -11.6% |
@@ -100,17 +100,17 @@ Named fast falls, loss peak -> trough:
 | 2022-08-16 | 2022-10-12 | 57 | -16.7% | +0.5% | -12.4% | -6.2% | -11.4% |
 | 2025-02-19 | 2025-04-08 | 48 | -18.7% | -17.2% | -10.8% | -14.0% | -15.5% |
 
-### CLL, 2008-08-29..2025-10-31 (44 sessions carried)
+### collar index (P10 j), 2008-08-29..2025-10-31 (44 sessions carried)
 
 | Series | CAGR | Gap to hold, pts/yr | Sharpe above bills (SE) | Worst loss | Mean loss avoided per fall, log pts | Mean share avoided | Insurance cost | Premium P |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | hold | 12.38% | +0.00 | 0.62 (0.26) | 46.4% | +0.0 | 0.00 | nan | nan |
 | trend | 10.47% | +1.91 | 0.68 (0.27) | 26.6% | +16.2 | 0.55 | 0.118 | 1.18 |
-| PPUT | 10.00% | +2.39 | 0.67 (0.27) | 26.5% | +11.8 | 0.42 | 0.202 | 1.31 |
+| protective-put index (P10 g) | 10.00% | +2.39 | 0.67 (0.27) | 26.5% | +11.8 | 0.42 | 0.202 | 1.31 |
 | mix | 10.34% | +2.05 | 0.73 (0.27) | 18.2% | +14.1 | 0.48 | 0.145 | 1.22 |
-| CLL | 6.82% | +5.56 | 0.48 (0.26) | 25.5% | +14.4 | 0.49 | 0.386 | 1.60 |
+| collar index (P10 j) | 6.82% | +5.56 | 0.48 (0.26) | 25.5% | +14.4 | 0.49 | 0.386 | 1.60 |
 
-| Peak | Trough | Days | hold loss | trend loss | PPUT loss | mix loss | CLL loss |
+| Peak | Trough | Days | hold loss | trend loss | protective-put index (P10 g) loss | mix loss | collar index (P10 j) loss |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 2008-08-29 | 2008-10-27 | 59 | -33.6% | +0.1% | -13.0% | -6.5% | -13.4% |
 | 2008-11-04 | 2008-11-20 | 16 | -25.0% | +0.0% | -11.5% | -5.8% | +1.2% |
@@ -123,17 +123,17 @@ Named fast falls, loss peak -> trough:
 | 2022-08-16 | 2022-10-12 | 57 | -16.7% | +0.5% | -12.4% | -6.2% | -13.4% |
 | 2025-02-19 | 2025-04-08 | 48 | -18.7% | -17.2% | -10.8% | -14.0% | -12.8% |
 
-### VXTH, 2006-03-31..2025-10-31 (0 sessions carried)
+### tail-hedge index (P10 h), 2006-03-31..2025-10-31 (0 sessions carried)
 
 | Series | CAGR | Gap to hold, pts/yr | Sharpe above bills (SE) | Worst loss | Mean loss avoided per fall, log pts | Mean share avoided | Insurance cost | Premium P |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | hold | 10.99% | +0.00 | 0.55 (0.24) | 55.3% | +0.0 | 0.00 | nan | nan |
 | trend | 9.50% | +1.49 | 0.61 (0.25) | 26.6% | +16.5 | 0.52 | 0.091 | 1.16 |
-| PPUT | 8.31% | +2.68 | 0.54 (0.24) | 42.0% | +11.3 | 0.39 | 0.237 | 1.42 |
+| protective-put index (P10 g) | 8.31% | +2.68 | 0.54 (0.24) | 42.0% | +11.3 | 0.39 | 0.237 | 1.42 |
 | mix | 9.01% | +1.99 | 0.62 (0.25) | 28.6% | +14.0 | 0.46 | 0.142 | 1.25 |
-| VXTH | 10.29% | +0.70 | 0.58 (0.24) | 43.3% | +11.9 | 0.36 | 0.059 | 1.10 |
+| tail-hedge index (P10 h) | 10.29% | +0.70 | 0.58 (0.24) | 43.3% | +11.9 | 0.36 | 0.059 | 1.10 |
 
-| Peak | Trough | Days | hold loss | trend loss | PPUT loss | mix loss | VXTH loss |
+| Peak | Trough | Days | hold loss | trend loss | protective-put index (P10 g) loss | mix loss | tail-hedge index (P10 h) loss |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 2007-10-09 | 2008-10-27 | 384 | -44.6% | -13.9% | -30.8% | -22.6% | -29.4% |
 | 2008-11-04 | 2008-11-20 | 16 | -25.0% | +0.0% | -11.5% | -5.8% | -24.1% |
@@ -149,5 +149,5 @@ Named fast falls, loss peak -> trough:
 ## Data checks
 
 - Built S&P 500 total return (price + Shiller dividends) against Yahoo `^SP500TR`, 1988-01-04..2025-10-31: daily correlation 0.9996, CAGR gap -0.15 points a year (the built series is used only before 1988-01-04).
-- PPUT sessions in the window without an S&P level (carried): 0; PPUT gaps: 0.
+- protective-put index (P10 g) sessions in the window without an S&P level (carried): 0; protective-put index (P10 g) gaps: 0.
 - Trend: in the market 82% of sessions, 1.12 flips a year.

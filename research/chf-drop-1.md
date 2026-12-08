@@ -123,7 +123,7 @@ carries" 20% (no); family "Switzerland's" 10% (no); W66 S percentile without CH 
   only for W66).
 - The half-way rule reads t, not b: dropping DE halves W66's b only to -4.23 (t -0.94) because
   the remaining panel is noisier. Everything else inherits W63's and W66's caveats (BIS CPI
-  vintage with DE and JP rebasing, 0.1 rounding, the stale rule, OECD monthly-average yields).
+  vintage with DE and JP rebasing, 0.1 rounding, the stale rule, publisher A monthly-average yields).
 
 ## Count
 
@@ -136,7 +136,7 @@ the true t are #293 panel-tdrop-1's (credited; reproduced here).
 
 ## Data size
 
-No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, OECD long and short rates via ALFRED).
+No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via P8 vintage).
 Runtime 40 seconds (16 panels x 1,081 fits).
 
 ## Follow-up ideas (not run)

@@ -217,14 +217,17 @@ def _open_interest(symbol: str, path: Path, now: datetime, get: Get) -> list[Row
     return kraken_open_interest(symbol, since, now, get)
 
 
-def collect(base: Path, now: datetime, get: Get) -> dict[str, str]:
-    """Run every series once; returns {series: "+N" or "error: ..."} and never raises."""
+def collect(base: Path, now: datetime, get: Get, etf_hours: bool = True) -> dict[str, str]:
+    """Run every series once; returns {series: "+N" or "error: ..."} and never raises.
+    `etf_hours=False` leaves the ETF hours out: the daily job in private mode (data-exit-2; the
+    licensed vendor's rows may not be kept on GitHub, an Actions cache included, nor feed the RL
+    work) and the desktop collector (`grimstrade.desktop`; Yahoo's robots.txt disallows scripts)."""
     jobs: list[tuple[str, list[str], str, Callable[[], list[Row]]]] = []
     for p in CRYPTO:
         path = base / "crypto-1h" / f"{p}.csv"
         fetch_cb: Callable[[], list[Row]] = partial(_crypto, p, path, now, get)
         jobs.append((f"crypto-1h/{p}", BAR_FIELDS, "open_time", fetch_cb))
-    for t in ETFS:
+    for t in ETFS if etf_hours else ():
         jobs.append((f"etf-1h/{t}", BAR_FIELDS, "open_time", partial(yahoo_1h, t, get)))
     for s in PERPS:
         jobs.append((f"funding/{s}", FUNDING_FIELDS, "time", partial(kraken_funding, s, get)))

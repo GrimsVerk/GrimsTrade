@@ -18,8 +18,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import p8sub  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import latest_dated  # noqa: E402
+from snaps import latest_dated, p8path  # noqa: E402
 from stats import sharpe_diff_boot  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -111,8 +112,14 @@ def load_french(root: Path) -> tuple[np.ndarray, np.ndarray]:
     return mkt, rf
 
 
-def _fred(root: Path, sid: str) -> list[tuple[date, float]]:
-    d = json.loads(latest_dated(root / "fred" / "api" / "latest" / sid, ".json").read_text())
+def _p8(root: Path, sid: str) -> list[tuple[date, float]]:
+    """CPIAUCSL (BLS) and DGS10 (H.15) from their publishers since p8-resource-1, cut at the
+    old P8 copy's last observation (equal on every date, research/p8-resource-1.md)."""
+    if sid in p8sub.COPY_LAST["p8-api"]:
+        return p8sub.series(sid, p8sub.COPY_LAST["p8-api"][sid], root)
+    d = json.loads(
+        latest_dated(root / p8path("<P8>") / "api" / "latest" / sid, ".json").read_text()
+    )
     return [(date.fromisoformat(o["date"]), float(o["value"])) for o in d["observations"]
             if o["value"] not in (".", "")]  # fmt: skip
 
@@ -175,10 +182,10 @@ def load() -> Raw:
     E[last_e + 1 :] = E[last_e]  # stale earnings after Shiller's last value (card)
     CPI = sh["CPI"].copy()
     k47 = mi(1947, 1)
-    CPI[k47:] = month_mean(_fred(root, "CPIAUCSL"))[k47:]
+    CPI[k47:] = month_mean(_p8(root, "CPIAUCSL"))[k47:]
     y = sh["GS10"] / 100
     k62 = mi(1962, 1)
-    y[k62:] = month_last(_fred(root, "DGS10"))[k62:] / 100
+    y[k62:] = month_last(_p8(root, "DGS10"))[k62:] / 100
     realtr = sh["realtr"].copy()
     realtr[cut + 1 :] = NAN
     return Raw(P=P, E=E, CPI=CPI, y=y, rf=rf, S=S, B=bond_returns(y), realtr=realtr)

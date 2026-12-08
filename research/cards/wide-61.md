@@ -15,7 +15,7 @@ What had been read before this card (coverage only; dates and counts, no values)
   1959Q1). Each vintage's last observation is the quarter before its label (two quarters in
   vintage 2025Q4, the shutdown; investment in vintage 1965Q4 ends 1965Q2, output 1965Q3).
   Printed: vintage labels, first and last observed quarters, counts. No value.
-- **FRED graph CSVs** (`fred.stlouisfed.org/robots.txt` read 2026-12-07: all agents allowed except
+- **P8 graph CSVs** (P8's robots.txt read 2026-12-07: all agents allowed except
   graph images and search pages; crawl delay 1 s kept): gross government investment
   `A782RC1Q027SBEA`, private nonresidential fixed investment `PNFI`, nominal `GDP`, real `GDPC1`
   (1947Q1 .. 2026Q3, 319 quarters each, none missing); government net stock `K1GTOTL1ES000` and
@@ -26,7 +26,7 @@ What had been read before this card (coverage only; dates and counts, no values)
   No Yahoo file is used; **no request to any Yahoo host**.
 
 Downloads (under `<cache>/wide-61/`, not committed, by `research/lib/wide61_fetch.py`): two RTDSM
-files 487 KB; seven FRED CSVs 30 KB. **Total 0.5 MB.**
+files 487 KB; seven P8 CSVs 30 KB. **Total 0.5 MB.**
 
 ## Brief and spent directions
 
@@ -49,12 +49,12 @@ was scored 5 by wide-50 (P1 `public-capital`, "new, WIDER follow-up") and never 
 
 | # | Candidate | Data (keyless, robots, length) | Look-ahead risk | Decision |
 |---|---|---|---|---|
-| S1 | `invest-rate`: real business fixed investment over real output, against its own past ten years (Cochrane 1991, production-based) | RTDSM quarterly vintages 1965Q4 on, every vintage from 1947Q1 or 1959; FRED PNFI, GDP, private net stock today's | **as known** (vintages); advance GDP about a month after the quarter | **gated as W101** |
-| S2 | `public-capital`: gross government investment over the government capital stock (Belo and Yu 2013) | FRED quarterly 1947 on, annual stock 1925 on; ALFRED vintages of the investment series only from 2012-13 (wide-50) | revised; government investment was first published apart from government consumption in the 1996 comprehensive revision `[memory]`, so before 1996 the series is a later construction | **gated as W102**, today's vintage, with the stock a year behind |
-| S3 | inventory-to-sales ratio (FRED `ISRATIO` 1992 on; real M&T ratio 1967 on) | short or 1967 on | revised | not gated: inventory q-theory, W48's dose class (inventory growth) |
-| S4 | new orders over shipments of durables (Jones and Tuzel, RFS 2013) | FRED NAICS series from 1992 only | revised | not gated: short; W48's mechanism |
+| S1 | `invest-rate`: real business fixed investment over real output, against its own past ten years (Cochrane 1991, production-based) | RTDSM quarterly vintages 1965Q4 on, every vintage from 1947Q1 or 1959; P8 PNFI, GDP, private net stock today's | **as known** (vintages); advance GDP about a month after the quarter | **gated as W101** |
+| S2 | `public-capital`: gross government investment over the government capital stock (Belo and Yu 2013) | P8 quarterly 1947 on, annual stock 1925 on; P8 vintages of the investment series only from 2012-13 (wide-50) | revised; government investment was first published apart from government consumption in the 1996 comprehensive revision `[memory]`, so before 1996 the series is a later construction | **gated as W102**, today's vintage, with the stock a year behind |
+| S3 | inventory-to-sales ratio (P8 `ISRATIO` 1992 on; real M&T ratio 1967 on) | short or 1967 on | revised | not gated: inventory q-theory, W48's dose class (inventory growth) |
+| S4 | new orders over shipments of durables (Jones and Tuzel, RFS 2013) | P8 NAICS series from 1992 only | revised | not gated: short; W48's mechanism |
 | S5 | light-vehicle sales (`TOTALSA` 1976 on) | keyless, 50 years | seasonal factors revised | not gated: a durable-spending cycle meter, W36's / W38's premium |
-| S6 | rail carloads, truck tonnage | FRED from 2000 only | low | not gated: short; freight parked under W36 |
+| S6 | rail carloads, truck tonnage | P8 from 2000 only | low | not gated: short; freight parked under W36 |
 | S7 | non-energy mining output (IP metal mining; USGS annual minerals) | keyless | revised IP | not gated: an INDPRO component with no premium reading of its own |
 | S8 | business formation (Census BFS) | 2004 on | back-filled before 2018 (wide-28 P5) | not gated: short, look-ahead |
 | S9 | natural-disaster damage (NOAA billion-dollar disasters 1980 on) | keyless while hosted; the database was retired in 2025 `[memory]` | **high**: events are selected by later, CPI-adjusted cost estimates (a threshold set ex post); dates known, costs not | not gated: look-ahead; rare-disaster channel W30 dead |
@@ -126,7 +126,7 @@ market's own past return and volatility are controls.
 
 ## W102 `public-capital` (frozen)
 
-- **Rate.** s(q) = A782RC1Q027SBEA(q) (SAAR) / K1GTOTL1ES000(year(q) - 1) (FRED, today's vintage).
+- **Rate.** s(q) = A782RC1Q027SBEA(q) (SAAR) / K1GTOTL1ES000(year(q) - 1) (P8, today's vintage).
 - **Usable at row m** if the last month of q is <= m-1 (advance GDP about a month after the
   quarter) and m >= October of year(q) (the fixed-asset stock of year Y appears around late
   September of Y+1 `[memory]`). D(m) = ln s(q*), q* the latest usable quarter (a step series that

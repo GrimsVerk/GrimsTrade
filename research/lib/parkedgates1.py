@@ -26,10 +26,12 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datawide1 as dw  # noqa: E402
 import harness  # noqa: E402
+import p8sub  # noqa: E402
 import parkedgates1_events as ev  # noqa: E402
 import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
+from snaps import p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -41,7 +43,7 @@ CLIMDIV = (
     "https://www.ncei.noaa.gov/monitoring-content/data/us/climdiv/monthly/current/"
     "climdiv-pdsist-v1.0.0-20261105"
 )
-FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
+P8 = "https://p8.invalid/graph.csv?id={id}"
 RECV, MV = "BOGZ1FL663067003Q", "BOGZ1LM893064105Q"
 DGS10, FOOD = "DGS10", "CPIUFDSL"  # R32 (cards/parked-gates-1b.md)
 UA = "Mozilla/5.0 (daily-bar research script)"
@@ -52,8 +54,11 @@ YFn = Callable[[str, int], float]
 
 
 def _get(url: str) -> bytes:
-    """GET with a generic User-Agent; FRED's graph CSV times out under urllib from this
+    """GET with a generic User-Agent; P8's graph CSV times out under urllib from this
     machine (2026-11-25), so curl with its default User-Agent is the fallback."""
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
+
+    refuse(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -73,14 +78,21 @@ def fetch() -> None:
     if not (root / rel).exists():
         cache.write_once(root, rel, _get(CLIMDIV), CLIMDIV)
     for sid in (RECV, MV, DGS10, FOOD):
-        rel = f"parked-gates-1/fred/{SNAP}/{sid}.csv"
+        rel = p8path(f"parked-gates-1/<P8>/{SNAP}/{sid}.csv")
         if not (root / rel).exists():
-            url = FRED.format(id=sid)
+            url = P8.format(id=sid)
             cache.write_once(root, rel, _get(url), url)
     print("fetched into", root / "parked-gates-1")
 
 
 def _read(rel: str) -> str:
+    """A cached file of this lane. The four P8 copies (`<P8>/<SNAP>/<id>.csv`: Z.1 for W33,
+    H.15 and BLS CPI for R32) come from their publishers since p8-resource-1, cut at the old
+    copy's last observation (`p8sub.COPY_LAST`; equal on every date; see
+    research/p8-resource-1.md)."""
+    sid = rel.removeprefix(p8path(f"<P8>/{SNAP}/")).removesuffix(".csv")
+    if rel.startswith(p8path("<P8>/")) and sid in p8sub.COPY_LAST["parked-gates-1"]:
+        return p8sub.copy_text("parked-gates-1", sid, dw.cache_root())
     return (dw.cache_root() / "parked-gates-1" / rel).read_text(encoding="utf-8", errors="replace")
 
 
@@ -212,8 +224,8 @@ def drought_inflation(px: dict[str, e13.Closes]) -> None:
 
 
 def margin_susceptibles(px: dict[str, e13.Closes]) -> None:
-    recv = ev.parse_fred(_read(f"fred/{SNAP}/{RECV}.csv"), LAST)
-    mv = ev.parse_fred(_read(f"fred/{SNAP}/{MV}.csv"), LAST)
+    recv = ev.parse_p8(_read(p8path(f"<P8>/{SNAP}/{RECV}.csv")), LAST)
+    mv = ev.parse_p8(_read(p8path(f"<P8>/{SNAP}/{MV}.csv")), LAST)
     sq = ev.susceptible_dose(recv, mv)
     s3 = ev.monthly_known(sq, 3)
     s6 = ev.monthly_known(sq, 6)
@@ -282,7 +294,7 @@ def margin_susceptibles(px: dict[str, e13.Closes]) -> None:
         "",
         "Rule: `research/cards/parked-gates-1.md` (pushed before this ran). Script",
         "`research/lib/parkedgates1.py`. s = ln(broker receivables from customers / equities",
-        "market value) minus its 40-quarter mean (Z.1 via FRED, today's vintage), known from",
+        "market value) minus its 40-quarter mean (Z.1 via P8, today's vintage), known from",
         "3 months after the quarter end. y = GSPC log return over month m+1 on F = min(r(m), 0),",
         "s, F s, c = GSPC return over months m-12..m-1, F c. Newey-West t, 3 lags. b3 = F s.",
         "",
@@ -337,8 +349,8 @@ def margin_susceptibles(px: dict[str, e13.Closes]) -> None:
 def replication(px: dict[str, e13.Closes]) -> None:
     pdsi = ev.parse_pdsi(_read(f"climdiv/{SNAP}/climdiv-pdsist-v1.0.0-20261105"), LAST)
     d = ev.drought_dose(pdsi)
-    ye = ev.month_end_values(ev.parse_fred_daily(_read(f"fred/{SNAP}/{DGS10}.csv"), LAST))
-    cpi = ev.parse_fred_monthly(_read(f"fred/{SNAP}/{FOOD}.csv"), LAST)
+    ye = ev.month_end_values(ev.parse_p8_daily(_read(p8path(f"<P8>/{SNAP}/{DGS10}.csv")), LAST))
+    cpi = ev.parse_p8_monthly(_read(p8path(f"<P8>/{SNAP}/{FOOD}.csv")), LAST)
     mi = e17.month_index
 
     def span(a: date, b: date) -> list[int]:

@@ -37,8 +37,8 @@ for it in the cache.
 | Class | Assets (returns) | Value | Momentum | Carry | Lag (months of data a signal may not see) |
 |---|---|---|---|---|---|
 | US stock selection | Ken French monthly factors | **HML** (Fama-French 1993, as published) | **UMD** (`Mom`, Carhart 1997 / Jegadeesh-Titman, as published) | - | the factors are portfolios; no signal is computed here |
-| Government bonds, country selection | 10: US 10y rebuilt from `GS10` (monthly average) minus the US bill (`us_short()`), and `GOV10-<cc>` for JP, GB, CH, CA, DE, AU, NZ, SE, NO (local excess over the local 3m rate, data-long-3's `panel()`) | AMP: 5-year change in the 10y yield, y(L) - y(L-60) (yield rose most = cheap = long) | AMP: compound excess return over the 11 months ending at min(t-2, L) | KMPV (term-spread approximation): y10(L) - y3m(L) | OECD inputs available at the start of m+3 (data-long-3): **L = t-3** |
-| Currencies vs USD | 9: `FX-<cur>` (JPY, GBP, CHF, CAD, EUR, AUD, NZD, SEK, NOK; carry-inclusive excess, USD-funded) | AMP define it as the 5-year change in PPP; no CPI is cached, so **spot proxy** (a stated deviation, AMP's commodity form): log(mean spot over months L-65..L-54) - log(spot at L) | 11 months ending at L (= AMP's 12-1) | KMPV: i_f(L3) - i_us(L3) | spot **L = t-2** (H.10 weekly, DEM averaged); rates L3 = t-3 (OECD) |
+| Government bonds, country selection | 10: US 10y rebuilt from `GS10` (monthly average) minus the US bill (`us_short()`), and `GOV10-<cc>` for JP, GB, CH, CA, DE, AU, NZ, SE, NO (local excess over the local 3m rate, data-long-3's `panel()`) | AMP: 5-year change in the 10y yield, y(L) - y(L-60) (yield rose most = cheap = long) | AMP: compound excess return over the 11 months ending at min(t-2, L) | KMPV (term-spread approximation): y10(L) - y3m(L) | publisher A inputs available at the start of m+3 (data-long-3): **L = t-3** |
+| Currencies vs USD | 9: `FX-<cur>` (JPY, GBP, CHF, CAD, EUR, AUD, NZD, SEK, NOK; carry-inclusive excess, USD-funded) | AMP define it as the 5-year change in PPP; no CPI is cached, so **spot proxy** (a stated deviation, AMP's commodity form): log(mean spot over months L-65..L-54) - log(spot at L) | 11 months ending at L (= AMP's 12-1) | KMPV: i_f(L3) - i_us(L3) | spot **L = t-2** (H.10 weekly, DEM averaged); rates L3 = t-3 (publisher A) |
 
 FX starts in 1973-03 (floating; data-long-3's advice): no FX return or signal before 1973-03 is
 used. A sleeve is live in month t when at least **4 assets** have both the signal and the
@@ -144,7 +144,7 @@ looks like alpha).
 - `research/lib/xs_century.py` (pure functions: rank weights, vol scaling, alpha statistics;
   tests `tests/test_xs_century.py`, offline, synthetic data) and `research/lib/xs_century_run.py`
   (reads the cache, runs the book once, writes `research/results/xs-century-1.md` with
-  statistics only: no prices, no return series, OECD/IMF-derived data not committed).
+  statistics only: no prices, no return series, publisher A/publisher B-derived data not committed).
 - Rows in `research/tries.md`: the primary as `variant` (idea `xs-century-1`), R1-R7 as
   `robustness`, the comparator as `baseline`. Sharpe there: monthly excess returns x sqrt(12)
   (stated in the Variant cell). No `ledger/tries.jsonl` line: the gym cannot hold shorts

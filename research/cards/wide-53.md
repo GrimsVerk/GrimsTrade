@@ -1,10 +1,10 @@
-# wide-53 card: twelve mechanisms on when to hold or reduce risk in the live trend book, from fields no wide lane used, cross-pollinated with computational maths, scored before any number; gates W86 `vol-seller-load` (does speculators' net short in VIX futures forecast lower SPY returns?) and W87 `basis-load` (wide-52's M3: does leveraged funds' net short in Treasury futures forecast TLT's variance?)
+# wide-53 card: twelve mechanisms on when to hold or reduce risk in the live trend book, from fields no wide lane used, cross-pollinated with computational maths, scored before any number; gates W86 `vol-seller-load` (does speculators' net short in US equity implied-volatility index (P10 a) futures forecast lower SPY returns?) and W87 `basis-load` (wide-52's M3: does leveraged funds' net short in Treasury futures forecast TLT's variance?)
 
 Lane `wide-53` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (10:25-10:34 UTC; pushed ab19a7b at 10:34:06 UTC), **before
 any price, return, variance, dose or dose-outcome number was read or computed**. What had been
 read: coverage only (first and last report dates, counts of report dates, market names, column
 names; no value) of the cached CFTC Traders in Financial Futures (TFF) futures-only zips
-(`cftc/tff/`, 2006-2025): VIX futures (code 1170E1) 2006-08-29 .. 2025-12-30, 980 report dates;
+(`cftc/tff/`, 2006-2025): US equity implied-volatility index (P10 a) futures (code 1170E1) 2006-08-29 .. 2025-12-30, 980 report dates;
 2-, 5-, 10-year notes and the bond (042601, 044601, 043602, 020601) 2006-06-13 .. 2025-12-30,
 1,021 each; ultra bond (020604) from 2010-03-02; ultra 10-year (043607) from 2016-03-08; E-mini
 S&P 500 (13874A) from 2006-06-13; the column names (`Dealer_`, `Asset_Mgr_`, `Lev_Money_`,
@@ -55,19 +55,19 @@ on this design has not been measured).
 - **N1 `vol-seller-load`** (hydraulics: when a valve closes on a moving column of water the
   pressure surge is proportional to the velocity of the flow that must stop, Joukowsky's
   dP = rho c dv; computational object: the method of characteristics, whose surge amplitude
-  scales with the flow to be reversed). Translated: speculators who sell VIX futures are a
+  scales with the flow to be reversed). Translated: speculators who sell US equity implied-volatility index (P10 a) futures are a
   flow of volatility insurance into the equity market; when volatility rises they must buy
   back (margin calls by exchange rule, stop-outs, the daily rebalancing of inverse and
-  leveraged VIX products by prospectus), and their dealers hedge that buying by selling stock
+  leveraged US equity implied-volatility index (P10 a) products by prospectus), and their dealers hedge that buying by selling stock
   index futures, so the surge in a sell-off scales with the short to be covered (February 2018
   `[memory]`). As a premium: when insurance supply is crowded, crash risk is cheaply insured
   and the equity premium earned over the next weeks is low. **Claim: the larger leveraged
-  funds' net short in VIX futures as a share of open interest, the lower SPY's return over the
+  funds' net short in US equity implied-volatility index (P10 a) futures as a share of open interest, the lower SPY's return over the
   next four weeks, beyond its own past returns and variance (predicted b > 0 on the signed net
-  / OI: more short, lower return).** Dose: CFTC TFF, VIX futures (1170E1), `Lev_Money_Positions`
+  / OI: more short, lower return).** Dose: CFTC TFF, US equity implied-volatility index (P10 a) futures (1170E1), `Lev_Money_Positions`
   long minus short over `Open_Interest_All`, report date T (Tuesday), released Friday T+3.
   Outcome: SPY log return. Finance twins: Brunnermeier, Nagel and Pedersen (2008) on crowded
-  speculative positions and crashes `[memory]`; Cheng (2019, "The VIX premium") on VIX futures
+  speculative positions and crashes `[memory]`; Cheng (2019, "The US equity implied-volatility index (P10 a) premium") on US equity implied-volatility index (P10 a) futures
   and hedging demand `[memory]`. **Gated as W86.**
 - **N2 `basis-load`** (wide-52's M3, geotechnical engineering: pore pressure under cyclic load
   builds until effective stress reaches zero and the sand liquefies; object: the pore-pressure
@@ -106,7 +106,7 @@ on this design has not been measured).
   realised variance was last high (dryness) forecasts lower SPY returns. Outcome: SPY return.
 - **N8 `accelerating-build`** (volcanology: Voight's failure-forecast method, the inverse rate
   of a precursor falls linearly to zero before an eruption; object: inverse-rate extrapolation).
-  Claim: when the growth of VIX-futures open interest accelerates (its inverse rate falls), the
+  Claim: when the growth of implied-volatility-futures open interest accelerates (its inverse rate falls), the
   short-volatility trade is building toward a blow-off; SPY returns are lower over the next four
   weeks. Outcome: SPY return.
 - **N9 `therapeutic-margin`** (toxicology: the therapeutic index, toxic dose over effective dose;
@@ -125,7 +125,7 @@ on this design has not been measured).
   lower SPY returns when high. Outcome: SPY return.
 - **N12 `battery-depth`** (electrochemistry: a battery near empty delivers less and degrades;
   object: a coulomb-counting state-of-charge estimator). Claim: the Fed's overnight reverse-repo
-  balance (FRED `RRPONTSYD`, cached) is the system's liquidity buffer; once it is near empty,
+  balance (P8 `RRPONTSYD`, cached) is the system's liquidity buffer; once it is near empty,
   balance-sheet run-off and Treasury cash builds drain bank reserves directly, and SPY and BTC
   earn less over the next month. Outcome: SPY, BTC returns.
 
@@ -139,7 +139,7 @@ score. N2 and N3 keep wide-52's scores, re-checked against the same rule.
 
 | # | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Filter / nearest tested mechanism |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|
-| N1 `vol-seller-load` | pass (b): an insurance-supply premium; the covering flow is not public before the window (a) | with controls (vol sellers add after calm and rallies: c4, c52, rv4, rv52) | 0 (margin calls and ETP rebalancing are contract, but the dose measures leveraged funds, whose unwinds are choices; as W85 scored) | 2 | 1 (BNP's sample ends 2006; Cheng's about 2015 `[memory]`) | 0 (rows 2008-09 .. 2025-09: about 880 weekly rows, about 220 non-overlapping four-week windows) | 1 (info-1 used TFF leveraged funds and asset managers only in SPY, QQQ, TLT, BTC, ETH futures; VIX futures positioning is in no run: `1170E1` and "VIX FUTURES" appear only in `vix-call-1` and survey-6, about prices) | 1 (no killed mechanism has an insurance-supply dose; reviewer option: W22's mechanism, as the lead counted W85, since the dose is speculators' net position in one COT market) | -1 | **4** | **new**: first gate of volatility-insurance supply on a held asset's return |
+| N1 `vol-seller-load` | pass (b): an insurance-supply premium; the covering flow is not public before the window (a) | with controls (vol sellers add after calm and rallies: c4, c52, rv4, rv52) | 0 (margin calls and ETP rebalancing are contract, but the dose measures leveraged funds, whose unwinds are choices; as W85 scored) | 2 | 1 (BNP's sample ends 2006; Cheng's about 2015 `[memory]`) | 0 (rows 2008-09 .. 2025-09: about 880 weekly rows, about 220 non-overlapping four-week windows) | 1 (info-1 used TFF leveraged funds and asset managers only in SPY, QQQ, TLT, BTC, ETH futures; US equity implied-volatility index (P10 a) futures positioning is in no run: `1170E1` and "US equity implied-volatility index (P10 a) FUTURES" appear only in `iv-call-1` and survey-6, about prices) | 1 (no killed mechanism has an insurance-supply dose; reviewer option: W22's mechanism, as the lead counted W85, since the dose is speculators' net position in one COT market) | -1 | **4** | **new**: first gate of volatility-insurance supply on a held asset's return |
 | N2 `basis-load` | pass (b): quantity of risk | with controls (TFF leveraged funds include trend followers who short bond futures in bond bear markets) | 1 (repo haircuts and futures margins by contract) | 2 | 0 (Barth and Kahn 2021, Schrimpf et al. 2020 `[memory]`) | 0 (about 225 non-overlapping windows) | 1 (computed by no run; wide-52 left it unseen) | 1 (W85 / W22 are a premium and gold crowding; reviewer option: W22's, as W85) | -1 | **4** | new (wide-52's carried M3) |
 | N4 `dealer-cushion` | pass (b): inventory premium | with controls (dealers' futures hedge their swap and option books, which follow the index) | 0 (no obligation in index futures) | 2 | 1 (He, Kelly and Manela's sample ends 2012 `[memory]`) | 0 | 1 (info-1 did not use TFF dealers) | 1 (`intermediary-capital-ratio` and `dealer-treasury-position` are listed-only in `ideas.md`; `dealer-backlog` is Treasuries over five sessions) | -1 | **4** | new; not gated (lower prior: dealers' index futures are hedges of other books, so the futures position is not their inventory risk) |
 | N3 `position-concentration` | pass (b) | with controls (the largest shorts are swap dealers hedging, scaled with the trend) | 0 | 2 | 0 | 0 | 1 | 1 | -1 | 3 | new; parked unseen (wide-52's score; prior below N2's) |
@@ -171,17 +171,17 @@ tested mechanism; two more score 2.
 - **Prices**: Yahoo daily files cached 2026-11-12 (`yahoo-1d/2026-11-12/`), adjusted close of SPY,
   TLT, QQQ (and IWM, EFA, EEM for R86), read to 2025-10-31. **No new request to any Yahoo host**
   (lead's rule of 2026-12-07: the host's robots.txt disallows agents); only these cached files.
-  Cboe `VIX_History.csv` (cached 2026-11-12) for one shown cell.
-- **R87 only (after a pass)**: CFTC legacy COT zips `cftc/legacy/` and FRED `DGS10` (cached
-  `fred/api/latest/`).
+  P10 `the US equity implied-volatility index (P10 a) file` (cached 2026-11-12) for one shown cell.
+- **R87 only (after a pass)**: CFTC legacy COT zips `cftc/legacy/` and P8 `DGS10` (cached
+  `<P8>/api/latest/`).
 
 ## W86 `vol-seller-load` (frozen)
 
 - **Rows.** TFF report dates T (Tuesday as-of date; holiday weeks use the report's own date) from
   **2008-09-02** (the first report date whose every earlier-dose calendar, 105 weeks back, lies
-  inside the VIX futures series that starts 2006-08-29) to **2025-09-23** (outcome ends by
+  inside the US equity implied-volatility index (P10 a) futures series that starts 2006-08-29) to **2025-09-23** (outcome ends by
   2025-10-31), shutdown dates dropped. Weekly index = the week of T.
-- **Dose.** V(T) = (Lev long - Lev short) / OI in VIX futures (1170E1). Defined for every report
+- **Dose.** V(T) = (Lev long - Lev short) / OI in US equity implied-volatility index (P10 a) futures (1170E1). Defined for every report
   date from 2006-08-29.
 - **Outcome.** y(T) = ln(SPY adjusted close at the first bar dated >= T+35 / at the first bar
   dated >= T+7); NaN if the exit bar is later than T+42.
@@ -206,8 +206,8 @@ tested mechanism; two more score 2.
 - **Shown cells (not gating).** 1. Horizon 1 week (bars T+7 .. T+14; NW 0). 2. Horizon 13 weeks
   (T+7 .. T+98; NW 12). 3. No rv52. 4. No controls. 5. Dealers' net / OI as the dose (the other
   side; predicted b < 0). 6. Rows 2008-09 .. 2017-03 / 2017-04 .. 2025-09. 7a. Without rows
-  2017-12 .. 2018-03 (the inverse-VIX product collapse); 7b. without rows 2020-01 .. 2020-04.
-  8. ln VIX close (last <= T) added as a control. 9. Variance cell: ln RV of SPY over the same
+  2017-12 .. 2018-03 (the inverse-implied-volatility product collapse); 7b. without rows 2020-01 .. 2020-04.
+  8. ln US equity implied-volatility index (P10 a) close (last <= T) added as a control. 9. Variance cell: ln RV of SPY over the same
   window, predicted b < 0 (descriptive; variance null sizing unverified). 10. QQQ return in place
   of SPY.
 - **R86 (kill-only replication, only if W86 passes; fixed now):** the same rule with the outcome
@@ -244,7 +244,7 @@ tested mechanism; two more score 2.
 - **R87 (kill-only replication, only if W87 passes; fixed now):** years W87 never sees. Legacy COT
   non-commercial net short / OI summed over 020601, 043602, 044601, 042601 (the closest
   pre-2006 proxy of leveraged funds), report dates 1994-01-04 .. 2006-05-30; outcome ln of the
-  sum of squared daily changes of FRED `DGS10` from the first day >= T+7 to the first day >=
+  sum of squared daily changes of P8 `DGS10` from the first day >= T+7 to the first day >=
   T+35; controls rv4, rv52 (same on DGS10 changes), c4, c52 (4- and 52-week changes of DGS10);
   NW 4; shifted k 27..105 and IAAFT (seed 5387) ranks, same pass rule. W87 stands only if R87
   passes.

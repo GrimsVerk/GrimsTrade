@@ -1,0 +1,362 @@
+"""Private record mode (data-exit-2; docs/data-sources.md, "The runner's data path").
+
+Dormant until the Actions secret `MARKETDATA_API_KEY` is set (`marketdata.key`). With it set,
+nothing downloaded is persisted on GitHub any more (owner rule 2026-12-08 and CoS ruling 05:55:
+no downloaded data on GitHub in any form, caches and logs included), and the public record
+carries none of our own numbers from which a downloaded price could be recalculated.
+
+The downloaded record files (`PRIVATE`: the six bar files, the distributions, the revision log
+and the bill rates) stop growing on `paper-trail` on the switch day and stay as they are (their
+history is not rewritten). Every run **re-fetches** the rows since then: the run starts from the
+frozen public files, so its usual "fetch from the day after the newest stored row" asks for the
+whole stretch since the switch, and appends it under the record checkout for the run alone.
+Nothing re-fetched is saved anywhere on GitHub: after the run, `split` puts each public file
+back as the branch has it, and `guard`, in the commit step, refuses a commit while any of them
+differs.
+
+What the branch gets instead, per private file, is `data/digests/<file>.sha256`: append-only
+lines `<row key> <HMAC-SHA-256 of the row> [<seen>]`, one per row version first used (the row
+key is its date; `SYMBOL:ex_date` for distributions; `seen` is when a bill rate was first stored,
+our own time stamp, which the replay needs to credit interest honestly). The HMAC key is derived
+from the market-data secret (`digest_key`), so nobody without it can test a guessed price
+against a digest (a plain hash could identify the vendor's rows), while the owner's desktop,
+which holds the same key, can check the runner's work (`grimstrade.desktop ledger`). Each run
+compares what it re-fetched with the newest digest of each row (`compare`): a source that
+revised a row, or dropped one it served before, is a problem line naming the file and the day,
+never a number; the revised version gets its own digest line, so revisions stay visible for good.
+
+The public state and reports change too (licence finding of #398's review): `public_state`
+keeps per book only the day it was marked and its number of fills (no cash, units or equity);
+`ledger/state-digests.jsonl` gets one keyed digest of the detailed state per run (`commitment`),
+so the private ledger the desktop rebuilds can be checked against what the runner computed;
+problem lines, decision reasons and the run's log pass through `scrub`, which replaces every
+number that is not a date, a time or a small count.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import hmac
+import io
+import json
+import re
+import subprocess
+import sys
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from datetime import date, datetime
+from pathlib import Path
+from typing import Any, TextIO
+
+from grimstrade import data, rates
+
+DIGESTS = Path("data/digests")
+STATE_DIGESTS = Path("ledger/state-digests.jsonl")
+LABEL = b"grimstrade record digest v1\x00"
+PUBLIC_STATE_KEYS = frozenset({"marked_on", "fills"})
+
+
+def private_paths(symbols: Iterable[str] = data.UNIVERSE) -> list[Path]:
+    """The record files that hold downloaded rows: frozen on the public branch in private mode."""
+    bars = [data.bars_path(Path(), s) for s in symbols]
+    return [*bars, data.DIVIDENDS, data.REVISIONS, rates.RATES]
+
+
+PRIVATE = private_paths()
+
+
+class StoreRefused(Exception):
+    """The private split can't be done safely; nothing may be committed."""
+
+
+@dataclass(frozen=True)
+class Digest:
+    key: str  # the row's date (`SYMBOL:ex_date` for distributions, `line<n>` for revisions)
+    mac: str
+    seen: str = ""  # bill rates only: when the row was first stored
+
+
+def digest_key(secret: str) -> bytes:
+    """The HMAC key, derived from the market-data secret (`<key id>:<secret key>`). One-way: a
+    digest reveals nothing of the secret. A new secret starts a new digest key (`compare` then
+    says every row differs: a record break to note in DECISIONS)."""
+    return hashlib.sha256(LABEL + secret.encode()).digest()
+
+
+def digest_path(rel: Path) -> Path:
+    return DIGESTS / f"{rel.as_posix().replace('/', '__')}.sha256"
+
+
+def _mac(key: bytes, line: bytes) -> str:
+    return hmac.new(key, line, hashlib.sha256).hexdigest()
+
+
+def _read(path: Path) -> bytes:
+    return path.read_bytes() if path.exists() else b""
+
+
+def published(root: Path, rel: Path) -> bytes:
+    """`rel` as the record branch's newest commit has it (b"" if absent there)."""
+    out = subprocess.run(
+        ["git", "--no-replace-objects", "show", f"HEAD:{rel.as_posix()}"],
+        cwd=root,
+        capture_output=True,
+        check=False,
+    )
+    return out.stdout if out.returncode == 0 else b""
+
+
+def row_key(rel: Path, line: bytes, index: int) -> str | None:
+    """The key a row is digested under; None for a CSV header."""
+    if rel == data.REVISIONS:
+        return f"line{index}"
+    cells = line.decode().split(",")
+    if rel == data.DIVIDENDS:
+        return None if cells[0] == data.DIVIDEND_FIELDS[0] else f"{cells[0]}:{cells[1]}"
+    return None if cells[0] == "date" else cells[0]
+
+
+def digests(root: Path, rel: Path) -> list[Digest]:
+    out = []
+    for line in _read(root / digest_path(rel)).decode().splitlines():
+        parts = line.split()
+        if len(parts) >= 2:
+            out.append(Digest(parts[0], parts[1], parts[2] if len(parts) > 2 else ""))
+    return out
+
+
+def private_rows(root: Path, rel: Path, key: bytes) -> list[tuple[Digest, bytes]]:
+    """The rows of `rel` past the branch's version, with their digests. Raises StoreRefused if
+    the file no longer starts with the branch's version (the run never rewrites a row)."""
+    text, public = _read(root / rel), published(root, rel)
+    if not text.startswith(public):
+        raise StoreRefused(f"{rel}: the run changed lines the branch already has")
+    extra = text[len(public) :]
+    if extra and not extra.endswith(b"\n"):
+        raise StoreRefused(f"{rel}: a row was cut short")
+    out = []
+    base = public.count(b"\n")
+    for i, line in enumerate(extra.split(b"\n")[:-1]):
+        k = row_key(rel, line, base + i)
+        if k is None:
+            continue
+        seen = line.decode().split(",")[2] if rel == rates.RATES else ""
+        out.append((Digest(k, _mac(key, line), seen), line))
+    return out
+
+
+def _label(rel: Path, k: str) -> str:
+    if rel == data.DIVIDENDS:
+        sym, _, day = k.partition(":")
+        return f"{sym} distribution {day}"
+    if rel == rates.RATES:
+        return f"rates {k}"
+    if rel == data.REVISIONS:
+        return f"revisions {k}"
+    return f"{rel.stem} {k}"
+
+
+def _group(k: str) -> str:
+    return k.rpartition(":")[0]
+
+
+def compare(root: Path, secret: str, paths: Iterable[Path] = PRIVATE) -> list[str]:
+    """Problem lines for re-fetched rows that differ from the newest digest of their key, and
+    for keys the record digested before that today's answer no longer has (inside the span it
+    does cover). Names the file and the day only, never a number."""
+    key = digest_key(secret)
+    out = []
+    for rel in paths:
+        latest = {d.key: d for d in digests(root, rel)}
+        if not latest or rel == data.REVISIONS:
+            continue
+        have = {d.key: d.mac for d, _ in private_rows(root, rel, key)}
+        both = [k for k in have if k in latest]
+        changed = [k for k in both if have[k] != latest[k].mac]
+        if len(both) >= 3 and len(changed) == len(both):
+            out.append(f"{rel}: every re-fetched row differs from its digest: was the market-data "
+                       "key changed? (digests are keyed by it; a record break, see "
+                       "docs/data-sources.md)")  # fmt: skip
+            continue
+        top: dict[str, str] = {}
+        for k in have:
+            top[_group(k)] = max(top.get(_group(k), k), k)
+        missing = [k for k in latest if k not in have and k < top.get(_group(k), "")]
+        out += [f"{_label(rel, k)}: the source's row differs from the one the record used "
+                "before (digest differs); this run uses today's" for k in changed]  # fmt: skip
+        out += [f"{_label(rel, k)}: the source no longer lists a row the record used before"
+                for k in missing]  # fmt: skip
+    return out
+
+
+def first_seen(root: Path) -> dict[date, datetime]:
+    """When each bill rate since the switch was first stored (from its first digest line): a
+    re-fetched rate keeps that time, so the replay credits interest from when it was known."""
+    out: dict[date, datetime] = {}
+    for d in digests(root, rates.RATES):
+        if d.seen and (day := date.fromisoformat(d.key)) not in out:
+            out[day] = datetime.fromisoformat(d.seen.replace("Z", "+00:00"))
+    return out
+
+
+def split(root: Path, secret: str, paths: Iterable[Path] = PRIVATE) -> dict[str, int]:
+    """After the run: append a digest line for each re-fetched row version not digested yet,
+    and put every private file back as the branch has it. Returns {file: new digest lines}."""
+    key = digest_key(secret)
+    out: dict[str, int] = {}
+    for rel in paths:
+        work = root / rel
+        if not work.exists():
+            continue
+        rows = private_rows(root, rel, key)
+        latest = {d.key: d.mac for d in digests(root, rel)}
+        new = []
+        for d, _ in rows:
+            if latest.get(d.key) != d.mac:
+                new.append(d)
+                latest[d.key] = d.mac
+        if new:
+            dest = root / digest_path(rel)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("a") as f:
+                f.write("".join(" ".join(x for x in (d.key, d.mac, d.seen) if x) + "\n"
+                                for d in new))  # fmt: skip
+        out[rel.as_posix()] = len(new)
+        public = published(root, rel)
+        if public:
+            work.write_bytes(public)
+        else:
+            work.unlink()
+    return out
+
+
+def public_state(detailed: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+    """The public `state/portfolio.json` in private mode: no cash, units or equity (from those,
+    with the public weights, a close or a fill price can be recalculated)."""
+    return {
+        book: {k: v for k, v in row.items() if k in PUBLIC_STATE_KEYS}
+        for book, row in detailed.items()
+    }
+
+
+def commitment(secret: str, detailed: Mapping[str, Any]) -> str:
+    """A keyed digest of the detailed state (canonical JSON): the desktop's rebuild of the
+    private ledger must give the same."""
+    text = json.dumps(detailed, indent=2, sort_keys=True) + "\n"
+    return _mac(digest_key(secret), text.encode())
+
+
+def allowed_paths(paths: Iterable[Path] = PRIVATE) -> frozenset[str]:
+    """Every path a private-mode commit may add or change: the run's own ledger, state and
+    report files, the sources log and the digest files of the private record files. Anything
+    else (a new file under `data/`, a stray copy of a downloaded file) is refused by `guard`."""
+    from grimstrade import ledger, run_daily
+
+    own = [*ledger.APPEND_ONLY, ledger.WITNESS, STATE_DIGESTS, data.SOURCES_LOG]
+    own += [Path(p) for p in run_daily.WRITTEN_EACH_RUN]
+    own += [digest_path(rel) for rel in paths]
+    return frozenset(p.as_posix() for p in own)
+
+
+def touched(root: Path) -> list[str]:
+    """The paths `git add -A` would stage under `root`: changed, deleted and new files (each
+    untracked file on its own, ignored ones excepted, as `add -A` skips those too)."""
+    out = subprocess.run(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    ).stdout.decode()
+    return sorted({entry[3:] for entry in out.split("\0") if len(entry) > 3})
+
+
+def guard(root: Path, paths: Iterable[Path] = PRIVATE) -> list[str]:
+    """Before the commit: the private files that differ from the branch's version, any other
+    path the commit would touch that is not in `allowed_paths`, and a public state that holds
+    more than `PUBLIC_STATE_KEYS` (must be none)."""
+    paths = list(paths)
+    left = [rel.as_posix() for rel in paths if _read(root / rel) != published(root, rel)]
+    allowed = allowed_paths(paths)
+    left += [f"{p} (not a path a private-mode commit may touch)" for p in touched(root)
+             if p not in allowed and p not in left]  # fmt: skip
+    state = root / "state" / "portfolio.json"
+    if state.exists():
+        rows = json.loads(state.read_text())
+        if any(set(row) - PUBLIC_STATE_KEYS for row in rows.values()):
+            left.append("state/portfolio.json (holds cash, units or equity)")
+    return left
+
+
+# A date, a time or a date-time is kept; every other number is replaced unless it is a whole
+# number under 100 (counts: "3 sessions", "+1 bars"). Decimals and percentages always go. A number
+# glued to a letter, an underscore or a dot is a number too (`SPY512.34`, `px_512.34`, `x.512`):
+# only a digit before it means the scan is inside a number it has already dealt with.
+_TOKEN = re.compile(
+    r"(?<!\d)\d{4}-\d{2}(?:-\d{2})?(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?"
+    r"|(?<!\d)\d{2}:\d{2}(?::\d{2})?(?!\d)"
+    r"|(?<!\d)[+-]?\.?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][+-]?\d+)?%?"
+)
+_DATE = re.compile(r"\d{4}-\d{2}|\d{2}:\d{2}")
+
+
+def _hide(m: re.Match[str]) -> str:
+    s = m.group(0)
+    if _DATE.match(s):
+        return s
+    plain = s.lstrip("+-")
+    if plain.isdigit() and int(plain) < 100:
+        return s
+    return "<n>"
+
+
+def scrub(text: str) -> str:
+    """`text` without the numbers a downloaded price could be recalculated from (private mode:
+    problem lines, decision reasons and the run's log are public)."""
+    return _TOKEN.sub(_hide, text)
+
+
+class Scrubbed(io.TextIOBase):
+    """A text stream that scrubs each line before passing it on (the public Actions log)."""
+
+    def __init__(self, inner: TextIO) -> None:
+        self.inner, self.buf = inner, ""
+
+    def write(self, s: str) -> int:
+        self.buf += s
+        *lines, self.buf = self.buf.split("\n")
+        for line in lines:
+            self.inner.write(scrub(line) + "\n")
+        return len(s)
+
+    def flush(self) -> None:
+        if self.buf:
+            self.inner.write(scrub(self.buf))
+            self.buf = ""
+        self.inner.flush()
+
+
+def main(argv: list[str] | None = None) -> None:
+    from grimstrade import marketdata
+
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("step", choices=["split", "guard"])
+    p.add_argument("--root", type=Path, default=Path("trail"))
+    args = p.parse_args(argv)
+    try:
+        if args.step == "split":
+            secret = marketdata.key()
+            if secret is None:
+                print("REFUSING: split needs the market-data secret", file=sys.stderr)
+                sys.exit(2)
+            print(f"re-fetched rows put back, digests added: {split(args.root, secret)}")
+        elif left := guard(args.root):
+            print(f"REFUSING TO COMMIT: private files differ from the branch: {left}")
+            sys.exit(2)
+    except StoreRefused as e:
+        print(f"REFUSING: {e} (docs/data-sources.md, 'The runner's data path')", file=sys.stderr)
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

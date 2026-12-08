@@ -6,7 +6,7 @@ card from the literature? Per gate: base, drop all five episodes, drop one at a 
 t and the 40 shifted t (k = 13..52) on the kept rows; a random pseudo-episode benchmark
 (seed 5656, 200 draws); and the rho_k table (`panelnull`).
 
-No download: cached ALFRED files and French returns through `hhcredit1` / `gatenull5`
+No download: cached P8 vintage files and French returns through `hhcredit1` / `gatenull5`
 (imported, not edited). W55's dose is rebuilt from house-price-1's cached files; identical to
 houseprice1.doses on main (#261 merged). The cached files are untrusted downloads: run with
 `python -I`. One generator (SEED) is shared sequentially across the gates and benchmarks.
@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import hhcredit1 as hc  # noqa: E402
 import panelnull as pn  # noqa: E402
-from snaps import HOUSE_PRICE_ALFRED_PIN  # noqa: E402
+from snaps import HOUSE_PRICE_P8V_PIN  # noqa: E402
 from wide25 import mi  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -47,7 +47,7 @@ EPISODES = (
 
 # W55 `house-price` (house-price-1, #261 merged): rebuilt from its cached files; identical to
 # houseprice1.doses on main. Q<ISO2>R628BIS, 3-year 100 x log change.
-W55_DIR = HOUSE_PRICE_ALFRED_PIN
+W55_DIR = HOUSE_PRICE_P8V_PIN
 W55_FIRST_VINTAGE = "2014-06-08"
 W55_FIRST_D = hc.qi(2014, 2)
 

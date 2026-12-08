@@ -2,7 +2,8 @@
 before this script's first run).
 
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files
-(FRED release 486 `fredgraph.csv` per country, Ken French international country returns) are
+(P8 graph CSVs per country of P8's patent release (P14 data), Ken French international country
+returns) are
 untrusted downloads: run with `python -I`.
 
 Gate W50:  `uv run python -I research/lib/patentgate1.py`   (DRY=1: counts only)
@@ -30,12 +31,12 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
-from snaps import DATA_LONG4_FRENCH_PIN  # noqa: E402
+from snaps import DATA_LONG4_FRENCH_PIN, PATENT_GRANTS, p8_copy, p8path  # noqa: E402
 from wide25 import excess, mi, null_stats, parse_block, wsum, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
-FRED_DIR = "patent-gate-1/fred/2026-12-02"
+P8_DIR = p8path("patent-gate-1/<P8>/2026-12-02")
 FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
 
 MARKETS = {
@@ -63,8 +64,8 @@ Row = tuple[str, int, float, float, float]
 # --- parsing and dose ---
 
 
-def parse_fred(text: str) -> dict[int, float]:
-    """{year: value} from a FRED `fredgraph.csv` (header `observation_date,<id>`); '.' or empty
+def parse_p8(text: str) -> dict[int, float]:
+    """{year: value} from a P8 graph CSV (header `observation_date,<id>`); '.' or empty
     values are missing."""
     out: dict[int, float] = {}
     rd = csv.reader(io.StringIO(text))
@@ -231,8 +232,8 @@ def cache() -> Path:
 
 
 def load_counts() -> Counts:
-    d = cache() / FRED_DIR
-    return {c: parse_fred((d / f"PATENT4N{c}UTILITY.csv").read_text()) for c in MARKETS}
+    d = cache() / P8_DIR
+    return {c: parse_p8((d / f"{p8_copy(PATENT_GRANTS, c=c)}.csv").read_text()) for c in MARKETS}
 
 
 def load_rets(block: int = 0) -> dict[str, dict[int, float]]:

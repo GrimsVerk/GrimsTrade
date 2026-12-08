@@ -15,7 +15,7 @@ second gate (W45 not used).
   value and no revision was computed.
 - Ken French `F-F_Research_Data_Factors_CSV.zip` (cached 2026-11-12): file name only; other
   lanes have read the US market from it many times, never against a revision dose.
-- No probe of any patent series returned data (USPTO pages 404, ALFRED reset the connection;
+- No probe of any patent series returned data (USPTO pages 404, P8 vintage reset the connection;
   step 2, O1).
 
 ## Hypothesis

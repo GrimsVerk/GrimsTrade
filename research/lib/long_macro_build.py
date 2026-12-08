@@ -2,7 +2,7 @@
 
     uv run python -I research/lib/long_macro_build.py
 
-Reads only cached files (`long_macro_fetch.py`; data-long-3's ALFRED files and spot rates;
+Reads only cached files (`long_macro_fetch.py`; data-long-3's P8 vintage files and spot rates;
 Shiller's file of 2026-11-12), cut at 2025-10-31. Writes `research/results/data-long-4.md` and
 `.json` (statistics only: no index levels, yields or rates). No signal, rule or strategy
 statistic is computed (research/data-long-4.md).
@@ -29,7 +29,7 @@ import long_macro as lm  # noqa: E402
 import long_macro_fetch as mf  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_build as lxb  # noqa: E402
-from snaps import SHILLER_PIN  # noqa: E402
+from snaps import SHILLER_PIN, p8path  # noqa: E402
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
@@ -69,8 +69,13 @@ def policy_rate(area: str) -> Series:
     return _bis("policy-monthly.csv").get(area, [])
 
 
-def alfred4(sid: str) -> Series:
-    return lx.parse_alfred((root() / f"alfred/{mf.VINTAGE}/{sid}.csv").read_text())
+def p8v4(sid: str) -> Series:
+    """data-long-4's P8 vintage 2025-11-10. US CPI (CPIAUCNS) comes from BLS since
+    p8-resource-1, cut at the vintage's last month; the third-party series still read the retired
+    P8 file (research/p8-resource-1.md)."""
+    if sid in lxb.p8sub.COPY_LAST["data-long-4"]:
+        return lx.parse_p8v(lxb.p8sub.copy_text("data-long-4", sid, lxb.root()))
+    return lx.parse_p8v((root() / p8path(f"<P8V>/{mf.VINTAGE}/{sid}.csv")).read_text())
 
 
 @cache
@@ -216,14 +221,14 @@ def cpi_checks() -> dict[str, Any]:
             "unbroken_from": span(lx.consecutive(m))["start"],
         }
         if a in MEI_ID:
-            mei = alfred4(MEI_ID[a])
+            mei = p8v4(MEI_ID[a])
             row["mei"] = span(mei)
             if q:  # MEI quarterly is dated the quarter's first month, as BIS's repeats
                 row["vs_mei_yoy"] = compare(lm.yoy(lm.quarter_ends(m)), lm.yoy(mei))
             else:
                 row["vs_mei_yoy"] = compare(lm.yoy(m), lm.yoy(mei))
         if a == "US":
-            row["vs_bls_yoy"] = compare(lm.yoy(m), lm.yoy(alfred4("CPIAUCNS")))
+            row["vs_bls_yoy"] = compare(lm.yoy(m), lm.yoy(p8v4("CPIAUCNS")))
         if a in lm.JST_ISO.values():
             ann = cpi(a, annual=True)
             row["vs_jst_yoy"] = compare(_annual_change(ann), _annual_change(jst("cpi", a)))
@@ -249,9 +254,9 @@ def policy_checks() -> dict[str, Any]:
         cc = "EZ" if a == "XM" else a
         sid = f"IR3TIB01{cc}M156N"
         if lxb.has(sid):
-            o = lxb.alfred(sid)
-            row["oecd3m"] = span(o)
-            row["vs_oecd3m"] = compare(p, o)
+            o = lxb.p8v(sid)
+            row["puba3m"] = span(o)
+            row["vs_puba3m"] = compare(p, o)
         if a in lm.JST_ISO.values():
             row["jst_stir"] = span(jst("stir", a), "%Y")
         out[a] = row
@@ -297,7 +302,7 @@ def jst_coverage() -> dict[str, Any]:
 
 
 def share_coverage() -> dict[str, Any]:
-    return {s: span(alfred4(s)) for s in mf.SHARES}
+    return {s: span(p8v4(s)) for s in mf.SHARES}
 
 
 def real_fx_coverage() -> dict[str, Any]:
@@ -321,7 +326,8 @@ def render(res: dict[str, Any]) -> str:
     L.append("## Consumer prices (BIS long CPI)\n")
     L.append(
         "| Area | Monthly from | Unbroken from | to | Months | Quarterly? | Gaps | Annual from | "
-        "vs OECD MEI 12m infl. corr / mean abs gap (n) | vs JST annual infl. corr / mean abs gap |"
+        "vs publisher A 12m infl. corr / mean abs gap (n) | "
+        "vs JST annual infl. corr / mean abs gap |"
     )
     L.append("|---|---|---|---|---:|---|---:|---|---|---|")
     for a, r in res["cpi"].items():
@@ -342,13 +348,13 @@ def render(res: dict[str, Any]) -> str:
     )
     L.append("## Policy rates (BIS)\n")
     L.append(
-        "| Area | From | Unbroken from | to | Months | Gaps | OECD 3m from | "
-        "vs OECD 3m: corr / mean gap (n) | JST short rate |"
+        "| Area | From | Unbroken from | to | Months | Gaps | publisher A 3m from | "
+        "vs publisher A 3m: corr / mean gap (n) | JST short rate |"
     )
     L.append("|---|---|---|---|---:|---:|---|---|---|")
     for a, r in res["policy"].items():
-        v = r.get("vs_oecd3m")
-        o = r.get("oecd3m", {}).get("start", "-")
+        v = r.get("vs_puba3m")
+        o = r.get("puba3m", {}).get("start", "-")
         js = r.get("jst_stir")
         jt = f"{js['start']}-{js['end']}" if js else "-"
         vv = f"{_c(v)} / {_c(v, 'mean_gap', '+.2f')} ({v['n']})" if v else "-"
@@ -394,7 +400,7 @@ def render(res: dict[str, Any]) -> str:
     for v, row in res["jst"].items():
         cells = [f"{row[a]['start']}-{row[a]['end']}" if row[a]["n"] else "-" for a in areas]
         L.append(f"| {v} | " + " | ".join(cells) + " |")
-    L.append("\n## OECD MEI share price indices (monthly averages, ALFRED vintage 2025-11-10)\n")
+    L.append("\n## publisher A share price indices (monthly averages, P8 vintage 2025-11-10)\n")
     L.append("| Series | From | to | Months |")
     L.append("|---|---|---|---:|")
     for s, sp in res["shares"].items():

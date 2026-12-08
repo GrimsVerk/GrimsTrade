@@ -17,12 +17,12 @@ itself. **Does Ireland's band share go when the ratio's denominator has no jump?
 
 ## Outside fact, checked from data (not assumed)
 
-Data read before this card (no fit, no outcome): FRED/ALFRED `CPMNACNSAB1GQIE` (Ireland's GDP at
+Data read before this card (no fit, no outcome): P8 `CPMNACNSAB1GQIE` (Ireland's GDP at
 current prices, not seasonally adjusted, EUR million, Eurostat) and CSO PxStat table NA001
-(modified GNI, GNI*), both keyless (robots.txt read: alfred/fred allow with crawl delay 2 s /
+(modified GNI, GNI*), both keyless (robots.txt read: <P8V>/<P8> allow with crawl delay 2 s /
 1 s; data.cso.ie allows all; ws.cso.ie has no robots.txt). In the latest vintage, GDP grows
 +35.8% in 2015 (calendar-year sums; +9.7% in 2014, +1.4% in 2016); 2014 GDP 200,398 matches
-NA001. The ALFRED GDP vintages of 2016-06-06 and 2016-06-30 show 2015Q4 four-quarter growth of
+NA001. The P8 vintage GDP vintages of 2016-06-06 and 2016-06-30 show 2015Q4 four-quarter growth of
 +13.5%; from 2016-09-30 on, +32.4% (the July 2016 revision). Ireland's BIS household ratio
 moves the same way between those vintages (2015Q4: 69.7% of GDP in June 2016, 58.5% from
 September 2016; 2014Q4 84.1 / 82.4). So the jump enters the as-known ratio in the 2016-09-30
@@ -30,13 +30,13 @@ vintage, and same-date GDP vintages track what the ratio's denominator held.
 
 ## Fixed here before any number
 
-- **Gates**: W53 exactly as hh-credit-1 (`gatenull5.load_real` logic: `QxxHAM770A` ALFRED
+- **Gates**: W53 exactly as hh-credit-1 (`gatenull5.load_real` logic: `QxxHAM770A` P8 vintage
   vintages, as-known from 2016Q2, first vintage at L = d - 3 before) and W54 exactly as
   corp-credit-1 (`w54lomo1.load_x`: `QxxNAM770A`). Reproduction checks: W53 t -2.71, median
   -0.91, SD 1.20, rank 1, 3,114 rows; W54 t -1.20, median -1.21, SD 1.34, rank 21, 3,077 rows.
   If one does not reproduce, that gate stops and the lane says so.
 - **Bands** (as on the records): W53 k 27-33, W54 k 24-37.
-- **Only Ireland's ratio changes.** For every ALFRED vintage v of Ireland's ratio:
+- **Only Ireland's ratio changes.** For every P8 vintage v of Ireland's ratio:
   ratio_alt_v(t) = ratio_v(t) x GDP4_v(t) / DEN_v(t), GDP4_v the four-quarter sum of the GDP
   vintage of the same date (else the latest GDP vintage before it). Quarters after the GDP
   vintage's last quarter take its last factor; quarters before its first (GDP starts 1995Q1,
@@ -107,4 +107,4 @@ weakens in V1 (55%).
 Code `research/lib/irishdose1.py` (pushed with this card, before its first run), tests
 `tests/test_irishdose1.py`, results `research/results/irish-dose-1.md`, record
 `research/irish-dose-1.md`, `note` rows in `research/tries.md`, next-steps item 14 note.
-Downloads: the GDP vintages (4 ALFRED requests) and NA001, about 0.2 MB.
+Downloads: the GDP vintages (4 P8 vintage requests) and NA001, about 0.2 MB.

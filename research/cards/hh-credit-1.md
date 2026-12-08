@@ -15,19 +15,19 @@ record.
 
 ## What was seen before this card (disclosed)
 
-- `fred.stlouisfed.org/robots.txt` (crawl delay 1 s; `fredgraph.csv` and `/series/` allowed) and
-  `alfred.stlouisfed.org/robots.txt` (crawl delay 2 s; `alfredgraph.csv` and `/series` allowed),
+- P8's robots.txt (crawl delay 1 s; P8's graph CSV and `/series/` allowed) and
+  P8's robots.txt (crawl delay 2 s; P8's vintage CSV and `/series` allowed),
   read 2026-12-02 13:13 UTC.
-- FRED series pages `QUSHAM770A` ("Total Credit to Households and NPISHs, Adjusted for Breaks,
+- P8 series pages `QUSHAM770A` ("Total Credit to Households and NPISHs, Adjusted for Breaks,
   for United States", BIS, % of GDP, quarterly, end of quarter, not seasonally adjusted) and
-  `HDTGPDUSQ163N` (IMF Financial Soundness Indicators, household debt to GDP; **not used**:
+  `HDTGPDUSQ163N` (publisher B Financial Soundness Indicators, household debt to GDP; **not used**:
   short and not BIS).
-- `fredgraph.csv?id=Q<ISO2>HAM770A` for 22 markets, curl's default UA, 1.5 s apart: **only
+- `P8 graph CSV?id=Q<ISO2>HAM770A` for 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter:
   US 1947Q4, IT 1960Q4, JP 1964Q4, GB 1966Q4, CA 1969Q1, FI and DE 1970Q4, NO 1975Q1, AU and FR
   1977Q4, BE, ES and SE 1980Q4, HK, NL and NZ 1990Q4, SG 1991Q1, DK 1994Q4, AT 1995Q4, CH
   1999Q4, IE 2002Q1, MY 2006Q1; last 2026Q1 for all (vintage of 2026-11).
-- ALFRED series pages for the same 22 ids: **vintages run 2016-06-06 .. 2026-09-14 for every
+- P8 vintage series pages for the same 22 ids: **vintages run 2016-06-06 .. 2026-09-14 for every
   country**; nothing before.
 - JST R6 (cached by data-long-4): the header has `thh`, `gdp`, `eq_tr`, `bill_rate` (names only).
 - Ken French international country returns (cached 2026-11-24) and US factors (cached
@@ -51,10 +51,10 @@ country dummies; the shifted placebo calendars use earlier doses only.
 ## Data (keyless) and dating
 
 - **Credit**: BIS total credit to households and NPISHs, adjusted for breaks, % of GDP, via
-  FRED/ALFRED `Q<ISO2>HAM770A`. HH(i, q) = the value for quarter q.
+  P8 `Q<ISO2>HAM770A`. HH(i, q) = the value for quarter q.
 - **Decision dates**: the last day of each calendar quarter d.
-- **As-known from 2016Q2**: for d from 2016Q2 to 2025Q3 the dose uses the ALFRED vintage known
-  on the last day of d (`alfredgraph.csv`, at most 12 vintage dates per request, 2.5 s apart);
+- **As-known from 2016Q2**: for d from 2016Q2 to 2025Q3 the dose uses the P8 vintage known
+  on the last day of d (P8's vintage CSV, at most 12 vintage dates per request, 2.5 s apart);
   L(i, d) = its last quarter with a value (BIS publishes with a delay of about two quarters).
 - **Before 2016Q2 there are no vintages**: the dose uses the **first vintage (2016-06-06) with
   a conservative lag L(i, d) = d - 3 quarters** (one quarter more than BIS's usual delay of
@@ -62,7 +62,7 @@ country dummies; the shifted placebo calendars use earlier doses only.
   before 2016Q2 are not as-known**; the "as-known rows only" cell shows the gate without them.
 - **Returns**: Ken French international country returns, block 1 ("Value-Weight Dollar
   Returns"), column `Mkt`, for the 21 French markets (`wide25.parse_block`; -99.99 missing);
-  the **US** from French's US factors, Mkt-RF + RF (CRSP value weight, USD). Months up to
+  the **US** from French's US factors, Mkt-RF + RF (commercial-database value-weight, USD). Months up to
   **2025-10** only (train cut).
 - Markets: the 22 above. Malaysia's French returns end 2001-10 and its credit starts 2006: no
   rows, and it is left out of the demeaning too (it never has a row).
@@ -130,7 +130,7 @@ Pass: b < 0, t <= -2, -t among the 2 highest of 41.
 - **Without 2008-2010**: rows whose twelve-month outcome window overlaps 2008-01 .. 2010-12
   (d = 2007Q1 .. 2010Q3) dropped.
 - As-known rows only (d = 2016Q2 .. 2024Q3).
-- Latest-vintage dose (ALFRED vintage as of 2025-11-30) with L = d - 2 for every d: what the
+- Latest-vintage dose (P8 vintage as of 2025-11-30) with L = d - 2 for every d: what the
   revisions and the lag do.
 - Local-currency returns (block 2, "Value-Weight Local Returns"; the US the same as USD).
 - USD excess over the US one-month bill (French RF), not relative to the other markets: y =

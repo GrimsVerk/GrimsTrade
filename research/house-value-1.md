@@ -21,12 +21,12 @@ as-known rows (2013Q4-2024Q3) have the wrong sign (t +0.97).
 
 ## Data search (the first question of the task)
 
-- **FRED/ALFRED**: robots.txt of both read 2026-12-02 16:26 UTC (crawl delays 1 s and 2 s;
-  `/searchresults` and `/search` disallowed, so FRED's search was not used). The tag page
+- **P8**: robots.txt of both read 2026-12-02 16:26 UTC (crawl delays 1 s and 2 s;
+  `/searchresults` and `/search` disallowed, so P8's search was not used). The tag page
   `tags/series?t=price-to-rent` does not exist (falls back to popular series); `source?soid=14`
-  is not OECD. **No OECD price-to-rent or price-to-income series was found on FRED/ALFRED** by
-  the allowed pages; FRED's BIS property-price series (W55) carry neither rent nor income. The
-  OECD API was not tried (Cloudflare challenge for scripts, next-steps 9a).
+  is not publisher A. **No publisher A price-to-rent or price-to-income series was found on P8** by
+  the allowed pages; P8's BIS property-price series (W55) carry neither rent nor income. The
+  publisher A API was not tried (Cloudflare challenge for scripts, next-steps 9a).
 - **Dallas Fed International House Price Database (IHPD)** (Mack and Martinez-Garcia 2011,
   Dallas Fed Globalization WP 99): `www.dallasfed.org/robots.txt` read 16:27 UTC (disallows
   `/api/`, `/Search`, `/forms/`; no crawl delay; 2 s kept). The page
@@ -49,7 +49,7 @@ as-known rows (2013Q4-2024Q3) have the wrong sign (t +0.97).
   the card only sheet names, headers and per-country first/last quarters with counts were
   printed.
 - Reused (not re-downloaded): French international and US factor returns (data-long-4 / french
-  caches), hh-credit-1's and house-price-1's ALFRED vintages for the control cells.
+  caches), hh-credit-1's and house-price-1's P8 vintages for the control cells.
 
 ## Card, rule and design
 

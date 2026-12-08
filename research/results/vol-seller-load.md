@@ -2,11 +2,11 @@
 
 Card: `research/cards/wide-53.md`. Code: `research/lib/wide53.py`. One real run. Inputs:
 desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new
-Yahoo request; Cboe VIX history cached 2026-11-12), read to 2025-10-31.
+Yahoo request; US equity implied-volatility index (P10 a) history cached 2026-11-12), read to 2025-10-31.
 
-- TFF VIX reports 950 (2006-08-29 .. 2025-09-23); SPY bars 8247 (1993-01-29 .. 2025-10-31)
+- TFF US equity implied-volatility index (P10 a) reports 950 (2006-08-29 .. 2025-09-23); SPY bars 8247 (1993-01-29 .. 2025-10-31)
 - share of gate rows with leveraged funds net short 0.92
-- smoothing screen (VIX futures lev net / OI, weekly, first differences): n 949, acf1 +0.01, acf2 -0.08, VR(6) 0.84, zero share 0.00, class raw (-)
+- smoothing screen (US equity implied-volatility index (P10 a) futures lev net / OI, weekly, first differences): n 949, acf1 +0.01, acf2 -0.08, VR(6) 0.84, zero share 0.00, class raw (-)
 - dose 2006-09-01 .. 2025-09-26: 950 weeks, gaps > 1 week 7; SD 0.1607; on gate rows mean -0.1642, SD 0.1148
 - lag-1 acf 0.966; |end - start| / SD 2.25; surrogate family iaaft; gating True
 - gate rows 848 (2008-09-05 .. 2025-09-26); rows with all 40 shifted doses defined 557
@@ -41,6 +41,6 @@ Shifted t_k: 27: -1.96, 29: -2.29, 31: -2.07, 33: -2.04, 35: -2.20, 37: -2.24, 3
 | 6b. Rows 2017-04 .. 2025-09 | +0.0197 | +0.50 | 432 |
 | 7a. Without rows 2017-12 .. 2018-03 | -0.0255 | -0.78 | 831 |
 | 7b. Without rows 2020-01 .. 2020-04 | -0.0256 | -0.79 | 831 |
-| 8. ln VIX added as a control | -0.0254 | -0.78 | 848 |
+| 8. ln US equity implied-volatility index (P10 a) added as a control | -0.0254 | -0.78 | 848 |
 | 9. Variance cell: ln RV of SPY (predicted b < 0) | +0.9045 | +1.87 | 848 |
 | 10. QQQ return in place of SPY | -0.0342 | -0.82 | 848 |

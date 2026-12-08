@@ -2,8 +2,8 @@
 before this script's first run).
 
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files
-(World Bank API JSON per market, IMF WEO April 2005 `.xls`, Ken French international country
-returns) are untrusted downloads: run with `python -I`.
+(World Bank API JSON per market, publisher B's outlook database April 2005 `.xls`, Ken French
+international country returns) are untrusted downloads: run with `python -I`.
 
 Gate W57:  `uv run python -I research/lib/wide33.py`   (DRY=1: counts and revision check only)
 Output:    research/results/deficit-premium.md

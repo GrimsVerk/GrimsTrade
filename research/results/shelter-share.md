@@ -4,7 +4,7 @@ Code `research/lib/wide59.py`, one real run. Inputs under `<cache>/wide-59/` (do
 
 ## Dry run (as pushed before the real run)
 
-- FRED annual housing / PCE years 1929 .. 2025 (97); French Mkt-RF to 2025-10
+- P8 annual housing / PCE years 1929 .. 2025 (97); French Mkt-RF to 2025-10
 - dose 1930-06 .. 2025-08: 1143 periods, gaps > 1 0; SD 0.1206; on gate rows mean -1.9506, SD 0.1128
 - lag-1 acf 0.996; |end - start| / SD 0.61; surrogate family phase; gating True
 - gate rows 944 (1947-01 .. 2025-08); rows with all 40 shifted doses defined 944

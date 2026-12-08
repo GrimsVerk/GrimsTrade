@@ -4,7 +4,7 @@ Lane `wide-51` (WIDER, desktop lead), 2026-12-07 (UTC; card written 09:20-09:33,
 `main` faec799; `main` f33a2f1, summary-21, merged in before the record), PR #344 into `main`.
 Research only: fake money, keyless public data, no change to the gym, the daily runner or the
 live strategies. Train only: no return after 2025-10. **No download**: every input came from the
-desktop cache (ALFRED vintage files of `UNRATE` and `INDPRO` and the French factor files, all
+desktop cache (P8 vintage files of `UNRATE` and `INDPRO` and the French factor files, all
 cached 2026-11-12).
 
 - Card [`cards/wide-51.md`](cards/wide-51.md), pushed before any number (8f7d697, 09:33:55
@@ -61,7 +61,7 @@ above its own 12-month mean (b < 0). Practitioner source: Livermore's Growth-Tre
 
 **Rule (frozen).** Rows: months m with a negative total return of the French market over m-10 ..
 m+1 (the `tsmom12` state at the entry, the end of m+1), 1960-02 .. 2025-06. Dose U(m): the
-unemployment rate of the last month <= m in the ALFRED vintage of the end of m+1 minus that
+unemployment rate of the last month <= m in the P8 vintage of the end of m+1 minus that
 vintage's mean over the last twelve months. Outcome Mkt-RF over m+2 .. m+4; controls c12, c1, rv;
 NW 3 in calendar months. Pass: b < 0, t <= -2, -t rank <= 2 of 41 earlier-dose calendars (k
 25..103), and of 41 surrogates (acf >= 0.8).
@@ -127,7 +127,7 @@ is higher than its own past variance predicts (b < 0 on growth). For the book th
 input to the own-vol dial, not a return forecast.
 
 **Rule (frozen).** Rows 1940-07 .. 2025-06, all months. Dose G(m): twelve-month log growth of
-`INDPRO` in the ALFRED vintage of the end of m+1 (W80's cycle control). Outcome: ln of the sum of
+`INDPRO` in the P8 vintage of the end of m+1 (W80's cycle control). Outcome: ln of the sum of
 squared daily Mkt-RF over m+2 .. m+4. Controls rv (three months to m+1), rv12 (twelve months),
 c12, c1; NW 3. Pass as W82.
 
@@ -195,7 +195,7 @@ pass 10% (no pass), the return cell flat (**wrong**: t -1.69).
   `tsmom12` on SPY.
 - The unemployment rate is rounded to 0.1 point; its revisions are seasonal-factor revisions only
   (cell 9: the revised series gives the same sign).
-- The ALFRED files are the desktop's cache of 2026-11-12 (FRED API JSON); real-time periods were
+- The P8 vintage files are the desktop's cache of 2026-11-12 (P8 API JSON); real-time periods were
   read as published, not checked against printed releases.
 - W83's outcome is US market variance; the live book's coins and bonds were not looked at.
 - Both gates use overlapping three-month outcomes with NW 3; the persistent doses (acf 0.86 and

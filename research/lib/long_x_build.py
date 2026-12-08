@@ -25,7 +25,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import long_x as lx  # noqa: E402
 import long_x_fetch as fx  # noqa: E402
-from snaps import YAHOO_1D_PIN  # noqa: E402
+import p8sub  # noqa: E402
+from snaps import YAHOO_1D_PIN, p8path  # noqa: E402
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
@@ -35,13 +36,26 @@ def root() -> Path:
     return fx.cache_root()
 
 
-def alfred(sid: str) -> Series:
-    p = root() / f"data-long-3/alfred/{fx.VINTAGE}/{sid}.csv"
-    return lx.parse_alfred(p.read_text())
+def p8v(sid: str) -> Series:
+    """The series data-long-3 read from its P8 vintage 2025-11-10. Public-domain US series
+    (H.15, H.10, BLS PPI, EIA oil) come from their publishers since p8-resource-1, cut at the
+    vintage's last observation (`p8sub.COPY_LAST`); the third-party ones, EXGEUS and WTISPLC
+    still read the retired P8 file (kept, not used for new work)
+    (research/p8-resource-1.md)."""
+    if sid in p8sub.COPY_LAST["data-long-3"]:
+        return lx.parse_p8v(p8sub.copy_text("data-long-3", sid, root()))
+    p = root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}/{sid}.csv")
+    if not p.exists():
+        raise FileNotFoundError(
+            f"{sid}: retired P8 copy missing and not re-sourced (research/p8-resource-1.md)"
+        )
+    return lx.parse_p8v(p.read_text())
 
 
 def has(sid: str) -> bool:
-    return (root() / f"data-long-3/alfred/{fx.VINTAGE}/{sid}.csv").exists()
+    if sid in p8sub.COPY_LAST["data-long-3"]:
+        return True
+    return (root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}/{sid}.csv")).exists()
 
 
 def yahoo(path: Path) -> Series:
@@ -115,10 +129,11 @@ FOREIGN_10Y = ["JP", "GB", "CH", "CA", "DE", "AU", "NZ", "SE", "NO"]
 
 
 def short_rate(cc: str) -> tuple[Series, list[tuple[str, date, date]]]:
-    """Monthly 3-month rate by priority: OECD 3m interbank, OECD call money, IMF T-bill, IMF
-    discount rate. Returns the merged series and which source covers which span."""
+    """Monthly 3-month rate by priority: publisher A 3m interbank, publisher A call money,
+    publisher B T-bill, publisher B discount rate. Returns the merged series and which source
+    covers which span."""
     ids = [f"IR3TIB01{cc}M156N", f"IRSTCI01{cc}M156N", f"INTGST{cc}M193N", f"INTDSR{cc}M193N"]
-    parts = [alfred(i) if has(i) else [] for i in ids]
+    parts = [p8v(i) if has(i) else [] for i in ids]
     merged = lx.first_available(*parts)
     used: list[tuple[str, date, date]] = []
     src = {d: next(i for i, p in zip(ids, parts, strict=True) if d in dict(p)) for d, _ in merged}
@@ -131,39 +146,39 @@ def short_rate(cc: str) -> tuple[Series, list[tuple[str, date, date]]]:
 
 
 def us_short() -> Series:
-    return lx.first_available(alfred("IR3TIB01USM156N"), alfred("TB3MS"))
+    return lx.first_available(p8v("IR3TIB01USM156N"), p8v("TB3MS"))
 
 
 def fx_spot_month_end(cur: str) -> tuple[Series, bool]:
     """Month-end USD per unit; EUR before 1999 is the mark's monthly AVERAGE (EXGEUS)."""
     if cur == "EUR":
-        eur = lx.month_end(lx.usd_per_unit(alfred("DEXUSEU"), per_usd=False))
-        dem = lx.usd_per_unit(alfred("EXGEUS"), per_usd=True)
+        eur = lx.month_end(lx.usd_per_unit(p8v("DEXUSEU"), per_usd=False))
+        dem = lx.usd_per_unit(p8v("EXGEUS"), per_usd=True)
         return lx.splice_eur(dem, eur), True
     sid = FX_ID[cur]
-    return lx.month_end(lx.usd_per_unit(alfred(sid), lx.FX_QUOTE[sid][1])), False
+    return lx.month_end(lx.usd_per_unit(p8v(sid), lx.FX_QUOTE[sid][1])), False
 
 
 def panel() -> list[Entry]:
     out: list[Entry] = []
     for name, (sid, m) in US_BONDS.items():
-        ys = lx.month_end(alfred(sid))
+        ys = lx.month_end(p8v(sid))
         r = lx.bond_returns(lx.consecutive(ys), m, monthly=True)
-        out.append(Entry(name, "rates", r, f"ALFRED {sid} month-end", False, "h15-daily"))
-    gs = lx.bond_returns(lx.consecutive(alfred("GS10")), 10.0, monthly=True)
+        out.append(Entry(name, "rates", r, f"P8 vintage {sid} month-end", False, "h15-daily"))
+    gs = lx.bond_returns(lx.consecutive(p8v("GS10")), 10.0, monthly=True)
     out.append(
         Entry(
             "UST10-avg",
             "rates",
             gs,
-            "ALFRED GS10 (monthly average)",
+            "P8 vintage GS10 (monthly average)",
             True,
             "h15-monthly",
             "1953-04 on; check series for the averaging error",
         )
     )
     for cc in FOREIGN_10Y:
-        ys = lx.consecutive(alfred(f"IRLTLT01{cc}M156N"))
+        ys = lx.consecutive(p8v(f"IRLTLT01{cc}M156N"))
         loc = lx.bond_returns(ys, 10.0, monthly=True)
         sr, _ = short_rate("DE" if cc == "DE" else cc)
         srd = dict(sr)
@@ -174,9 +189,9 @@ def panel() -> list[Entry]:
                 f"GOV10-{cc}",
                 "rates",
                 ex,
-                f"ALFRED IRLTLT01{cc}M156N (OECD, average)",
+                f"P8 vintage IRLTLT01{cc}M156N (publisher A, average)",
                 True,
-                "oecd-monthly",
+                "puba-monthly",
                 "local-currency excess over the local 3m rate (a hedged return)",
             )
         )
@@ -197,7 +212,7 @@ def panel() -> list[Entry]:
                 f"FX-{cur}",
                 "fx",
                 [(d, x) for d, _, x in rows],
-                f"ALFRED {'EXGEUS+DEXUSEU' if cur == 'EUR' else FX_ID[cur]}",
+                f"P8 vintage {'EXGEUS+DEXUSEU' if cur == 'EUR' else FX_ID[cur]}",
                 avg,
                 "h10-daily",
                 "carry-inclusive excess return, long the currency, USD-funded"
@@ -205,25 +220,25 @@ def panel() -> list[Entry]:
             )
         )
     for name, sid in PPI.items():
-        px = lx.consecutive(alfred(sid))
+        px = lx.consecutive(p8v(sid))
         out.append(
             Entry(
                 name,
                 "commodity",
                 lx.simple_returns(px),
-                f"ALFRED {sid} (BLS PPI)",
+                f"P8 vintage {sid} (BLS PPI)",
                 False,
                 "ppi",
                 "spot price index, no roll or collateral",
             )
         )
-    wti = lx.consecutive(alfred("WTISPLC"))
+    wti = lx.consecutive(p8v("WTISPLC"))
     out.append(
         Entry(
             "WTI-avg",
             "commodity",
             lx.simple_returns(wti),
-            "ALFRED WTISPLC",
+            "P8 vintage WTISPLC",
             True,
             "h15-monthly",
             "monthly average spot; no roll or collateral",
@@ -263,7 +278,7 @@ def pair(a: Series, b: Series, per_year: int, since: date | None = None) -> dict
 
 
 def daily_bond(sid: str, m: float) -> Series:
-    return lx.bond_returns(alfred(sid), m)
+    return lx.bond_returns(p8v(sid), m)
 
 
 def blend(*ss: Series) -> Series:
@@ -301,7 +316,7 @@ def validate_bonds() -> dict[str, Any]:
             "weekly": pair(compound_by(s, week_key), compound_by(e, week_key), 52),
         }
     # exact repricing against the duration-convexity approximation, 10y month-end 1962-2025
-    ys = lx.consecutive(lx.month_end(alfred("DGS10")))
+    ys = lx.consecutive(lx.month_end(p8v("DGS10")))
     ex = lx.bond_returns(ys, 10.0, monthly=True)
     ap = [
         (d1, lx.bond_step_duration(y0, y1, 10.0, 1 / 12))
@@ -309,11 +324,11 @@ def validate_bonds() -> dict[str, Any]:
     ]
     out["exact vs duration-convexity, 10y monthly"] = pair(ex, ap, 12)
     # monthly-average yields (GS10) against month-end yields (DGS10): the averaging error
-    gs = lx.bond_returns(lx.consecutive(alfred("GS10")), 10.0, monthly=True)
+    gs = lx.bond_returns(lx.consecutive(p8v("GS10")), 10.0, monthly=True)
     out["GS10 average vs DGS10 month-end"] = pair(gs, ex, 12)
-    # OECD US long rate (the input type of the foreign bonds) against DGS10 month-end
-    oe = lx.bond_returns(lx.consecutive(alfred("IRLTLT01USM156N")), 10.0, monthly=True)
-    out["OECD US 10y average vs DGS10 month-end"] = pair(oe, ex, 12)
+    # publisher A US long rate (the input type of the foreign bonds) against DGS10 month-end
+    oe = lx.bond_returns(lx.consecutive(p8v("IRLTLT01USM156N")), 10.0, monthly=True)
+    out["publisher A US 10y average vs DGS10 month-end"] = pair(oe, ex, 12)
     out["damodaran"] = damodaran_check(ex)
     return out
 
@@ -368,7 +383,7 @@ def validate_fx() -> dict[str, Any]:
 def validate_commodities() -> dict[str, Any]:
     r = root()
     out: dict[str, Any] = {}
-    wti_d = alfred("DCOILWTICO")
+    wti_d = p8v("DCOILWTICO")
     me = lx.simple_returns(lx.month_end(wti_d))
     # PPI prices refer to the Tuesday of the week with the 13th: last WTI quote on or before 13th
     mid: dict[date, float] = {}
@@ -376,20 +391,20 @@ def validate_commodities() -> dict[str, Any]:
         if d.day <= 13:
             mid[d.replace(day=1)] = v
     mid_r = lx.simple_returns(lx.consecutive(sorted(mid.items())))
-    ppi = lx.simple_returns(lx.consecutive(alfred("WPU0561")))
-    avg = lx.simple_returns(lx.consecutive(alfred("WTISPLC")))
+    ppi = lx.simple_returns(lx.consecutive(p8v("WPU0561")))
+    avg = lx.simple_returns(lx.consecutive(p8v("WTISPLC")))
     out["PPI crude vs WTI mid-month (day <= 13)"] = pair(ppi, mid_r, 12)
     out["PPI crude vs WTI month-end"] = pair(ppi, me, 12)
     out["WTI monthly average (WTISPLC) vs WTI month-end"] = pair(avg, me, 12)
     uso = compound_by(etf_returns(r / YH / "USO.json"), month_key)[1:]
     out["WTI month-end spot vs USO (front futures fund)"] = pair(me, uso, 12)
-    imf_cu = lx.simple_returns(lx.consecutive(alfred("PCOPPUSDM")))
-    out["PPI primary nonferrous vs IMF copper (average)"] = pair(
-        lx.simple_returns(lx.consecutive(alfred("WPU1022"))), imf_cu, 12
+    pubb_cu = lx.simple_returns(lx.consecutive(p8v("PCOPPUSDM")))
+    out["PPI primary nonferrous vs publisher B copper (average)"] = pair(
+        lx.simple_returns(lx.consecutive(p8v("WPU1022"))), pubb_cu, 12
     )
-    imf_w = lx.simple_returns(lx.consecutive(alfred("PWHEAMTUSDM")))
-    out["PPI wheat vs IMF wheat (average)"] = pair(
-        lx.simple_returns(lx.consecutive(alfred("WPU0121"))), imf_w, 12
+    pubb_w = lx.simple_returns(lx.consecutive(p8v("PWHEAMTUSDM")))
+    out["PPI wheat vs publisher B wheat (average)"] = pair(
+        lx.simple_returns(lx.consecutive(p8v("WPU0121"))), pubb_w, 12
     )
     return out
 
@@ -464,8 +479,8 @@ def correlations(p: Sequence[Entry], since: date = date(1977, 3, 1)) -> dict[str
 
 def coverage() -> list[dict[str, Any]]:
     rows = []
-    for p in sorted((root() / f"data-long-3/alfred/{fx.VINTAGE}").glob("*.csv")):
-        s = lx.parse_alfred(p.read_text())
+    for p in sorted((root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}")).glob("*.csv")):
+        s = lx.parse_p8v(p.read_text())
         rows.append(
             {
                 "id": p.stem,
@@ -569,8 +584,8 @@ def render(res: dict[str, Any]) -> str:
             L.append(f"| {k} | {_f(v, '+.3f')} |")
     L += [
         "",
-        "## Short-rate sources used for carry (priority: OECD 3m, OECD call money, IMF "
-        "T-bill, IMF discount rate)",
+        "## Short-rate sources used for carry (priority: publisher A 3m, publisher A call money, "
+        "publisher B T-bill, publisher B discount rate)",
         "",
         "| Country | Source: span |",
         "|---|---|",
@@ -579,7 +594,7 @@ def render(res: dict[str, Any]) -> str:
         L.append(f"| {cc} | " + "; ".join(f"{i}: {a[:7]}..{b[:7]}" for i, a, b in used) + " |")
     L += [
         "",
-        "## Coverage of the cached ALFRED files (vintage 2025-11-10, cut at 2025-10-31)",
+        "## Coverage of the cached P8 vintage files (vintage 2025-11-10, cut at 2025-10-31)",
         "",
         "| Series | First | Last | Observations |",
         "|---|---|---|---:|",

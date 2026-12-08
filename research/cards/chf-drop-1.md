@@ -28,7 +28,7 @@ families.
 
 ## Data, doses, rows (unchanged code paths)
 
-`inflmemxc1.load()` (BIS CPI; OECD 10-year yields and 3-month rates via the ALFRED cache; no
+`inflmemxc1.load()` (BIS CPI; publisher A 10-year yields and 3-month rates via the P8 vintage cache; no
 new download). Own doses exactly as the gates built them: W63 `detrend(inflmemxc1.country_stats(
 cpi, "dfa"))`, W66 `detrend(wide39.country_unc(cpi))`. `research/lib/wide39.py` and
 `research/lib/inflmemxc1.py` are imported unchanged; a new module `research/lib/chfdrop1.py`

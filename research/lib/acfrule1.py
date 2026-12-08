@@ -267,12 +267,10 @@ def us_load() -> tuple[dict[str, dict[int, float]], dict[str, object]]:  # pragm
 
     root = cache_root()
     cpi = {
-        w.k_of(d): v
-        for d, v in lx.parse_alfred((root / w.CPI).read_text())
-        if w.k_of(d) <= w.CPI_LAST
+        w.k_of(d): v for d, v in lx.parse_p8v((root / w.CPI).read_text()) if w.k_of(d) <= w.CPI_LAST
     }
     a = rolling_modes(w.seasonal_adjust(w.inflation(cpi)))
-    y_s = lx.parse_alfred((root / w.DGS10).read_text())
+    y_s = lx.parse_p8v((root / w.DGS10).read_text())
     me = lx.month_end(y_s)
     bond = {w.k_of(d): r * 100.0 for d, r in lx.bond_returns(me, 10.0, monthly=True)}
     with zipfile.ZipFile(root / w.FACTORS) as z:

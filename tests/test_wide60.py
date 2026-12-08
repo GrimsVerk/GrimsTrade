@@ -37,7 +37,7 @@ def test_gap_dose_uses_current_month_and_previous_ten_years() -> None:
     assert mi(1962, 6) not in d2 and mi(1965, 3) not in d2 and mi(1972, 7) not in d2
 
 
-def test_parse_alfred_and_asknown_take_vintage_of_next_month() -> None:
+def test_parse_p8v_and_asknown_take_vintage_of_next_month() -> None:
     months = [(1990 + i // 12, i % 12 + 1) for i in range(12 * 12)]
     head = "observation_date,A_20011031,B_20011031,A_20011130,B_20011130"
     lines = [head]
@@ -47,7 +47,7 @@ def test_parse_alfred_and_asknown_take_vintage_of_next_month() -> None:
         a_nov = "" if ref > mi(2001, 10) else f"{math.exp(0.002 * ref + 0.1):.10f}"
         b = "1.0" if ref <= mi(2001, 10) else ""
         lines.append(f"{y}-{mo:02d}-01,{a_oct},{b},{a_nov},{b}")
-    v = w.parse_alfred("\n".join(lines))
+    v = w.parse_p8v("\n".join(lines))
     assert set(v) == {"A", "B"}
     assert max(v["A"][mi(2001, 10)]) == mi(2001, 9)
     assert max(v["A"][mi(2001, 11)]) == mi(2001, 10)

@@ -5,7 +5,7 @@ Canada's market excess return of month m+2 (row m enters at the end of m+1, W99'
 D(m) = ln x(m) minus the mean of ln x over m-120 .. m-1 (wide60.gap_dose, unchanged), x =
 Government of Canada securities / total Canadian-dollar assets, chartered banks, month-end (Bank
 of Canada C3). Outcome: French international `Canada.Dat` value-weight local market return minus
-the Canadian bill rate of the month before / 12 (IMF IFS on FRED, then BoC V122531). Controls
+the Canadian bill rate of the month before / 12 (publisher B on P8, then BoC V122531). Controls
 c12, c1, rv (rv from the three monthly squared excess returns: no keyless daily index); NW 2;
 gate rows m <= 2008-12; predicted b > 0. Machinery wide28.build / fit and wide55.Gate /
 run_gate, unchanged.
@@ -32,11 +32,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import mi  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
-from wide58 import keep, parse_fred_csv  # noqa: E402
+from wide58 import keep, parse_p8_csv  # noqa: E402
 from wide60 import combine, gap_dose, level_dose  # noqa: E402
 
 RESULTS = HERE.parent / "results"
@@ -45,7 +45,7 @@ SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months (W99's)
 SEED = 5799
 C3 = "r99-1/boc/C3_MONTHLY.csv"
 TB_BOC = "r99-1/boc/V122531.csv"
-TB_IFS = "r99-1/fred/INTGSTCAM193N.csv"
+TB_PUBB = p8path("r99-1/<P8>/INTGSTCAM193N.csv")
 INTL = "r99-1/french/F-F_International_Countries.zip"
 DAILY_US = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 GATE_LAST = mi(2008, 12)  # gate rows m <= 2008-12; the gate's dose ends there too
@@ -95,11 +95,11 @@ def parse_local_mkt(text: str, block: str = LOCAL_BLOCK) -> Series:
     return out
 
 
-def bill_rate(ifs: Mapping[int, float], boc: Mapping[int, float]) -> Series:
-    """Canadian T-bill rate (% a year): IFS where present, BoC V122531 for later months."""
-    last_ifs = max(ifs)
-    out = dict(ifs)
-    out.update({m: v for m, v in boc.items() if m > last_ifs})
+def bill_rate(pubb: Mapping[int, float], boc: Mapping[int, float]) -> Series:
+    """Canadian T-bill rate (% a year): publisher B where present, BoC V122531 for later months."""
+    last_pubb = max(pubb)
+    out = dict(pubb)
+    out.update({m: v for m, v in boc.items() if m > last_pubb})
     return out
 
 
@@ -136,14 +136,14 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
     c3 = parse_valet((root / C3).read_text(encoding="utf-8-sig"))
     tb_boc = parse_valet((root / TB_BOC).read_text(encoding="utf-8-sig"))["V122531"]
-    tb_ifs = {mi(d.year, d.month): v for d, v in
-              parse_fred_csv((root / TB_IFS).read_text()).items()}  # fmt: skip
+    tb_pubb = {mi(d.year, d.month): v for d, v in
+              parse_p8_csv((root / TB_PUBB).read_text()).items()}  # fmt: skip
     with zipfile.ZipFile(root / INTL) as z:
         mkt = parse_local_mkt(z.read("Canada.Dat").decode("latin-1"))
     with zipfile.ZipFile(root / DAILY_US) as z:
         daily_us = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
 
-    bill = bill_rate(tb_ifs, tb_boc)
+    bill = bill_rate(tb_pubb, tb_boc)
     e = excess(mkt, bill)
     daily = as_daily(e)
     x = combine({k: c3[k] for k in ("V37324", "V36885")}, gov_share)
@@ -166,8 +166,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     head = [
         f"C3 x months {m_label(min(x))} .. {m_label(max(x))} ({len(x)}); credit-denominator x "
         f"{m_label(min(x2))} .. {m_label(max(x2))} ({len(x2)}); local Mkt {m_label(min(mkt))} .. "
-        f"{m_label(max(mkt))} ({len(mkt)}); bill IFS {m_label(min(tb_ifs))} .. "
-        f"{m_label(max(tb_ifs))}, BoC V122531 {m_label(min(tb_boc))} .. {m_label(max(tb_boc))}",
+        f"{m_label(max(mkt))} ({len(mkt)}); bill publisher B {m_label(min(tb_pubb))} .. "
+        f"{m_label(max(tb_pubb))}, BoC V122531 {m_label(min(tb_boc))} .. {m_label(max(tb_boc))}",
         f"gate rows with a dose: {m_label(used[0])} .. {m_label(used[-1])} ({len(used)}); all "
         f"rows with a dose: {m_label(used_all[0])} .. {m_label(used_all[-1])} ({len(used_all)})",
         "gate (rows <= 2008-12, dose to 2008-12):",
@@ -204,7 +204,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
     out = ["# R99 `bank-safe-share` on Canada (r99-1; card research/cards/r99-1.md)", "",
            "Code `research/lib/r99.py`, one real run. Inputs under `<cache>/r99-1/` "
-           "(Bank of Canada Valet, FRED IFS bill, French international countries; downloaded "
+           "(Bank of Canada Valet, P8 publisher B bill, French international countries; "
+           "downloaded "
            "2026-12-07/08) and the cached US French daily factors (cell 4). No Yahoo file.", "",
            "## Dry run (as pushed before the real run)", "", *[f"- {h}" for h in head], "",
            "## Gate (rows <= 2008-12)", "", *[f"- {h}" for h in result_block(g, r)], "",

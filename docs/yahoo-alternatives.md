@@ -2,7 +2,7 @@
 
 Status: done 2026-12-07. The plan ("Why" to "Method") was pushed before the first request
 (commit cf3e3e9); the findings and the recommendation follow it. Recommendations 1 (bill rate:
-Treasury primary, H.15 fallback) and 5 (remove Stooq) were built by eng-runner-1 the same day
+Treasury primary, H.15 fallback) and 5 (remove P9) were built by eng-runner-1 the same day
 (DECISIONS, 2026-12-07); 2-4 stay open.
 
 ## Why
@@ -35,8 +35,8 @@ BTC and ETH come from Kraken and Coinbase and are out of scope.
 - Per candidate: what it covers of needs 1-4, history length, adjustment (raw / split / dividend),
   timeliness (when a session's value appears), failure modes (bot checks, rate limits, format
   changes), terms (automated use, storing, publishing on the public record branch).
-- Candidates named in the brief: Stooq, US Treasury (bill rates), FRED (DTB3), Nasdaq Data Link
-  free tier, Alpha Vantage, issuer pages for ETF distributions. Others added if found keyless.
+- Candidates named in the brief: P9, US Treasury (bill rates), P8 (DTB3), a paid data platform's
+  free tier, a free-key quote API, issuer pages for ETF distributions. Others added if found keyless.
 
 ## Findings
 
@@ -47,20 +47,20 @@ disallowed for `User-agent: *`.
 | Source | Covers | robots.txt | Terms (automated use; storing; publishing) | Key | Test result | History | Adjustment / units | Timeliness seen | Failure modes | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Yahoo chart API (today) | 1, 2, 3 (^IRX), 4 | disallow all | database/archive and redistribution forbidden (DECISIONS 2026-11-13) | no | not requested (lead rule) | decades | raw split-adjusted OHLC; dividends per unit, 3 decimals | bars by the next 03:4x UTC run | unofficial; 429 without browser-like UA | in use; robots conflict |
-| Stooq CSV (`sources.py` fallback) | 1 | **disallow all** (only Bingbot, Googlebot allowed) | not read (robots already excludes it) | no | not requested here; 2026-11-12 probe got a JavaScript bot check; **the runner itself asks it** whenever Yahoo has no new session (4 requests on 4 of the 8 runs 2026-11-30 to 2026-12-07, each answered with the bot-check page from Actions) | decades | believed split+dividend adjusted (unverified) | - | bot check; robots | **exclude; remove the fallback** (it never served a stored row: 0 `stooq` lines in `data/sources.jsonl`) |
+| P9 CSV (`sources.py` fallback) | 1 | **disallow all** (only Bingbot, Googlebot allowed) | not read (robots already excludes it) | no | not requested here; 2026-11-12 probe got a JavaScript bot check; **the runner itself asks it** whenever Yahoo has no new session (4 requests on 4 of the 8 runs 2026-11-30 to 2026-12-07, each answered with the bot-check page from Actions) | decades | believed split+dividend adjusted (unverified) | - | bot check; robots | **exclude; remove the fallback** (it never served a stored row: 0 P9 lines in `data/sources.jsonl`) |
 | US Treasury Daily Bill Rates CSV (`home.treasury.gov`) | 3 | allow all | US government work; site policy page sets no reuse limit | no | 200, 19 KB, 230 rows for 2026 | one CSV per year (start year not checked) | "13 WEEKS BANK DISCOUNT", same convention as ^IRX, 2 decimals | latest row 2026-12-03 at 14:33 UTC Mon 2026-12-07: **Fri 2026-12-04 not yet published** | late days; no row on bond-market holidays when ^IRX prints | **use as primary** (already coded as the fallback) |
-| Fed H.15 (`federalreserve.gov`, release page and Data Download Program CSV) | 3 | no robots.txt (404) | Federal Reserve Board data, public domain | no | release page 200: 3-month secondary market 4.22 on 2026-12-03 (Treasury 4.22, Yahoo 4.213) | DDP: daily since 1954 | secondary-market discount basis (the series FRED calls DTB3), 2 decimals | one business day behind by design (H.15 posts the prior day at 16:15 ET) | DDP series id must be picked once in its form | **fallback for 3** |
-| FRED / ALFRED (`fredgraph.csv?id=DTB3`) | 3 | allow (crawl-delay 1 s; 2 s on ALFRED) | **forbids** scraping ("Don't do any data mining, scraping or extraction") and to "store, cache, or archive" FRED content; the API needs a key | no for CSV | robots answered only to urllib's default UA (generic UA timed out) | 1954 on | as H.15 | as H.15, plus FRED's own lag | CDN resets some User-Agents | exclude for the runner (use H.15 at the source instead) |
-| Nasdaq Data Link (`data.nasdaq.com`) | 1, 2 | **disallow** `/api/*.csv`, `*.json`, `*.xml` | - | yes | not requested | - | - | - | - | exclude (key and robots) |
+| Fed H.15 (`federalreserve.gov`, release page and Data Download Program CSV) | 3 | no robots.txt (404) | Federal Reserve Board data, public domain | no | release page 200: 3-month secondary market 4.22 on 2026-12-03 (Treasury 4.22, Yahoo 4.213) | DDP: daily since 1954 | secondary-market discount basis (the series P8 calls DTB3), 2 decimals | one business day behind by design (H.15 posts the prior day at 16:15 ET) | DDP series id must be picked once in its form | **fallback for 3** |
+| P8 (`P8 graph CSV?id=DTB3`) | 3 | allow (crawl-delay 1 s; 2 s on P8 vintage) | **forbids** scraping ("Don't do any data mining, scraping or extraction") and to "store, cache, or archive" P8 content; the API needs a key | no for CSV | robots answered only to urllib's default UA (generic UA timed out) | 1954 on | as H.15 | as H.15, plus P8's own lag | CDN resets some User-Agents | exclude for the runner (use H.15 at the source instead) |
+| A paid data platform's API | 1, 2 | **disallow** `/api/*.csv`, `*.json`, `*.xml` | - | yes | not requested | - | - | - | - | exclude (key and robots) |
 | nasdaq.com quote API (`api.nasdaq.com`) | 1, 2, 4 (today only) | **disallow all** | - | no | not requested | - | - | - | - | exclude |
-| Alpha Vantage | 1, 2 | no robots.txt | - | **yes** (docs: `apikey` required; daily adjusted is premium) | not requested | - | - | - | - | exclude (key) |
-| Cboe delayed quotes / index history (`cdn.cboe.com` -> `cdn-api.cboe.com`) | 1, 3 (IRX), 4 | no robots.txt (S3 403) | website terms: one copy for personal non-commercial use; no storing "in an electronic retrieval system", no publishing; reuse of Cboe data needs a signed licence | no | 307 to `cdn-api`, then **403 Cloudflare "you have been blocked"** | - | - | - | Cloudflare bot block | exclude |
+| A free-key quote API | 1, 2 | no robots.txt | - | **yes** (docs: `apikey` required; daily adjusted is premium) | not requested | - | - | - | - | exclude (key) |
+| P10 delayed quotes / index history (`P10's file host` -> `the file host's CDN.p10.com`) | 1, 3 (IRX), 4 | no robots.txt (S3 403) | website terms: one copy for personal non-commercial use; no storing "in an electronic retrieval system", no publishing; reuse of P10 data needs a signed licence | no | 307 to `the file host's CDN`, then **403 Cloudflare "you have been blocked"** | - | - | - | Cloudflare bot block | exclude |
 | WSJ / MarketWatch CSV download | 1 | **disallow all** | - | no | not requested | - | - | - | - | exclude |
 | SSGA historical distributions xlsx (SPY; SPDR funds) | 2 (SPY) | allowed | no clause on automated access; "may not be reproduced, copied or transmitted ... without ... express written consent" | no | 200, 588 KB xlsx, 13.5k rows, all SPDR funds | SPY from 1993-03-19, 136 ex-dates | per unit, 6 decimals; ex, record and pay date; income and capital gains columns | newest SPY row 2026-09-18 (next ex-date due mid-December: delay after an ex-date unknown) | one large file for 4 numbers a year; layout may change | usable for SPY; terms unclear for publishing |
 | iShares product page (TLT) | 2 (TLT) | allowed (only `*.dl`, search, sign-on disallowed) | BlackRock terms **forbid** "any robot, spider ... automatic device ... to search, monitor or copy this Website" without permission; personal non-commercial use only | no | 200, 2.1 MB HTML; distributions embedded as JSON (`dataPointsByNameMap.exDate` ...) | TLT from 2002-09-03, 292 ex-dates | per unit, 6 decimals; income, capital gains, return of capital | **2026-12-01 ex-date listed; the record still lacked it after the 2026-12-07 03:43 UTC run** | scraping a 2 MB page; layout may change | exclude for automation (terms) |
 | Invesco (QQQ) | 2 (QQQ) | allowed for pages; the data host `dng-api.invesco.com` answers 401 to robots.txt | not read | no | product page has no download link; numbers come from an undocumented internal API, not requested | - | - | - | - | no documented keyless file found |
 | GLD | 2 | - | - | - | - | - | GLD pays no distributions | - | - | nothing needed |
-| Free-account APIs (Alpaca free plan, Tiingo, Polygon/Massive, Twelve Data, EODHD, FMP, Finnhub) | 1, 2, 4 | - | vendor licences; most forbid redistribution | **yes** | not requested (keys excluded by the brief) | Alpaca: SIP history from 2016, minute bars | raw bars, corporate actions as separate events (Alpaca) | - | key in Actions secrets; account terms | outside this survey; see recommendation |
+| Free-account APIs (P2's free plan and six other vendors) | 1, 2, 4 | - | vendor licences; most forbid redistribution | **yes** | not requested (keys excluded by the brief) | P2: SIP history from 2016, minute bars | raw bars, corporate actions as separate events (P2) | - | key in Actions secrets; account terms | outside this survey; see recommendation |
 
 Checks against the record (cached files on `paper-trail`, read as they are; no new Yahoo request):
 
@@ -82,14 +82,14 @@ Checks against the record (cached files on `paper-trail`, read as they are; no n
 
 1. **Bill rate (need 3): drop Yahoo, no loss.** Make the Treasury CSV primary (already coded,
    public domain, robots allow all) and add Fed H.15 (Data Download Program CSV, public domain)
-   as the fallback for days the Treasury is late. FRED is not a good fallback for the runner: its
+   as the fallback for days the Treasury is late. P8 is not a good fallback for the runner: its
    terms forbid scraping and storing. Mind that the record's `rates.csv` would change source mid-way
    (gap ~0.01 points, logged per row in `sources.jsonl` as today).
 2. **Daily bars (need 1): no keyless source found that robots.txt allows, the terms allow and a
-   script can reach.** Stooq and the Nasdaq/WSJ endpoints are robots-disallowed, Cboe blocks
+   script can reach.** P9 and the Nasdaq/WSJ endpoints are robots-disallowed, P10 blocks
    scripts, the rest need a key. The owner chooses between (a) keeping Yahoo knowingly (robots
    and terms conflict, as now) and (b) a free-account official API with the key in an Actions
-   secret (Alpaca's free plan is the candidate `docs/data-sources.md` 3.2 already names). Either
+   secret (P2's free plan is the candidate `docs/data-sources.md` 3.2 already names). Either
    way the public `paper-trail` branch republishes vendor bars; most vendor licences forbid that,
    so (b) needs its licence read for exactly that point before sign-up.
 3. **Distributions (need 2): no complete keyless set.** SPY from the SSGA xlsx works (terms
@@ -98,7 +98,7 @@ Checks against the record (cached files on `paper-trail`, read as they are; no n
 4. **Hourly bars (need 4): none keyless.** If Yahoo goes, the ETF hourly series stops (or comes
    from the same free-account API). `INTRADAY_COLLECT=off` turns off all series, crypto included:
    a per-series switch would be a small code change.
-5. **Remove the Stooq fallback now** in a runner change: robots.txt disallows it for scripts, it
+5. **Remove the P9 fallback now** in a runner change: robots.txt disallows it for scripts, it
    shows a bot check, and it never served a stored row, yet `fetch_from` asks it on every run that
    finds no new session at Yahoo (weekends, holidays, a second run the same day).
 
@@ -108,9 +108,9 @@ a host can answer differently (both ways).
 ## Requests made
 
 robots.txt was read first on every host. Counts include robots.txt and terms pages.
-stooq.com 1, home.treasury.gov 3, fred.stlouisfed.org 3 (one timed out), alfred.stlouisfed.org 1,
-data.nasdaq.com 1, api.nasdaq.com 1, www.nasdaq.com 1, www.alphavantage.co 2, www.cboe.com 4,
-cdn.cboe.com 3, cdn-api.cboe.com 2, www.ssga.com 5, www.invesco.com 3, dng-api.invesco.com 1,
+P9's host 1, home.treasury.gov 3, P8's host 3 (one timed out), P8's host 1,
+data.nasdaq.com 1, api.nasdaq.com 1, www.nasdaq.com 1, www.alphavantage.co 2, www.p10.com 4,
+P10's file host 3, the file host's CDN.p10.com 2, www.ssga.com 5, www.invesco.com 3, dng-api.invesco.com 1,
 www.ishares.com 2, www.blackrock.com 1, www.federalreserve.gov 2, www.spdrgoldshares.com 1,
 www.wsj.com 1, www.marketwatch.com 1. No Yahoo host. Downloads about 3 MB in all, kept in a
 scratch folder, nothing committed. Generic User-Agent, no contact address.

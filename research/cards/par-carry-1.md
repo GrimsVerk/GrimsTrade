@@ -48,17 +48,17 @@ on that trade, relative to the other three, over the next twelve months after a 
 
 ## Sample and data (zc-curve-1's cache; `research/lib/zccurve1.py`; no new download)
 
-- **JP** (Ministry of Finance JGB par yields), **SE** (Riksbank SWEA benchmark par yields
-  SEGVB5YC / SEGVB10YC), **DE** (Riksbank SWEA foreign benchmarks DEGVB5Y / DEGVB10Y), **NO**
+- **JP** (Ministry of Finance JGB par yields), **SE** (P11 benchmark par yields
+  SEGVB5YC / SEGVB10YC), **DE** (P11 foreign benchmarks DEGVB5Y / DEGVB10Y), **NO**
   (Norges Bank synthetic par yields to 2018-12, generic yields from 2019-01, spliced as
   zc-curve-1's loader does; gaps 1986-11/12): the four countries `zccurve1.curve` returns as
   `"par"`. 5-year and 10-year month-end yields; returns to **2025-09**.
 - **Short rate**: W66's cached 3-month rate per country (`inflmemxc1.load()`'s sr), the rate of the
   month before, as W70 and W76.
-- Known faults (inherited, carded here so they are not post hoc excuses): Riksbank benchmark
+- Known faults (inherited, carded here so they are not post hoc excuses): P11 benchmark
   switches (a switch moves the quoted yield and shows up as a one-month jump in the par rebuild,
-  in SE and DE); DE's 1987-1990 yields rounded to 0.1 pp (early controls); DE's SWEA series are
-  third-party (Refinitiv) data whose reuse terms were not checked (zc-curve-1). A fail is read as
+  in SE and DE); DE's 1987-1990 yields rounded to 0.1 pp (early controls); DE's P11 series are
+  third-party (commercial vendor) data whose reuse terms were not checked (zc-curve-1). A fail is read as
   "not confirmed on the par sample", not explained away by these faults; a pass gets a data-fault
   check (below) before it is read as a lead.
 

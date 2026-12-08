@@ -17,7 +17,7 @@ Statistics only, train window (nothing after 2025-10-31). Method and reading:
 | SHY vs 1y/2y | 2002-07..2025-10 | 280 | 0.957 | 0.50% | -0.10% | 1.2% / 1.5% | 4.1% / 5.4% |
 | exact vs duration-convexity, 10y monthly | 1962-02..2025-10 | 765 | 1.000 | 0.04% | -0.00% | 7.8% / 7.9% | 26.1% / 26.3% |
 | GS10 average vs DGS10 month-end | 1962-02..2025-10 | 765 | 0.731 | 5.42% | -0.04% | 6.7% / 7.8% | 25.1% / 26.1% |
-| OECD US 10y average vs DGS10 month-end | 1962-02..2025-09 | 764 | 0.731 | 5.42% | -0.04% | 6.7% / 7.8% | 25.1% / 26.1% |
+| publisher A US 10y average vs DGS10 month-end | 1962-02..2025-09 | 764 | 0.731 | 5.42% | -0.04% | 6.7% / 7.8% | 25.1% / 26.1% |
 
 ## Bonds, weekly (Friday weeks)
 
@@ -61,8 +61,8 @@ Damodaran's T-bond return, 1963-2024): corr 0.988, mean gap
 | PPI crude vs WTI month-end | 1986-02..2025-08 | 475 | 0.545 | 35.23% | -0.85% | 36.9% / 36.9% | 88.0% / 86.3% |
 | WTI monthly average (WTISPLC) vs WTI month-end | 1986-02..2025-10 | 477 | 0.756 | 24.71% | -1.67% | 33.2% / 36.8% | 87.6% / 86.3% |
 | WTI month-end spot vs USO (front futures fund) | 2006-05..2025-10 | 234 | 0.917 | 15.53% | +10.04% | 38.9% / 35.4% | 86.3% / 97.9% |
-| PPI primary nonferrous vs IMF copper (average) | 1990-02..2025-06 | 425 | 0.748 | 13.94% | -2.70% | 12.0% / 20.4% | 51.8% / 64.4% |
-| PPI wheat vs IMF wheat (average) | 1990-02..2025-06 | 425 | 0.808 | 14.47% | +0.83% | 23.3% / 23.4% | 69.0% / 69.7% |
+| PPI primary nonferrous vs publisher B copper (average) | 1990-02..2025-06 | 425 | 0.748 | 13.94% | -2.70% | 12.0% / 20.4% | 51.8% / 64.4% |
+| PPI wheat vs publisher B wheat (average) | 1990-02..2025-06 | 425 | 0.808 | 14.47% | +0.83% | 23.3% / 23.4% | 69.0% / 69.7% |
 
 ## The panel (monthly series for the next lane)
 
@@ -117,7 +117,7 @@ Damodaran's T-bond return, 1963-2024): corr 0.988, mean gap
 | fx-rates | +0.048 |
 | rates-rates | +0.519 |
 
-## Short-rate sources used for carry (priority: OECD 3m, OECD call money, IMF T-bill, IMF discount rate)
+## Short-rate sources used for carry (priority: publisher A 3m, publisher A call money, publisher B T-bill, publisher B discount rate)
 
 | Country | Source: span |
 |---|---|
@@ -132,7 +132,7 @@ Damodaran's T-bond return, 1963-2024): corr 0.988, mean gap
 | DE | INTDSRDEM193N: 1950-01..1959-12; IR3TIB01DEM156N: 1960-01..2025-09 |
 | EZ | IR3TIB01EZM156N: 1994-01..2025-09 |
 
-## Coverage of the cached ALFRED files (vintage 2025-11-10, cut at 2025-10-31)
+## Coverage of the cached P8 vintage files (vintage 2025-11-10, cut at 2025-10-31)
 
 | Series | First | Last | Observations |
 |---|---|---|---:|

@@ -26,7 +26,7 @@ but as pharmacokinetics, queueing and control).
 
 | # | Field x tool | Mechanism | Dose | Data (keyless) |
 |---|---|---|---|---|
-| D1 `custody-selling` | international reserve management x a reserve manager defending a currency | Foreign central banks keep most dollar reserves as Treasuries in custody at the New York Fed. To defend their currency they sell dollars, so they must sell Treasuries: a price-insensitive seller, unannounced (interventions are mostly secret), and persistent (a defence lasts weeks to months). Last month's net selling means selling continues, so Treasury prices should be lower over the next 4 weeks; net buying (reserve accumulation) the mirror | 4-week log change of marketable Treasuries held in custody for foreign official accounts (Fed H.4.1 memo item, Wednesday level, released Thursday afternoon), as a z against its previous 156 weeks | FRED series `WMTSECL1` (one CSV) |
+| D1 `custody-selling` | international reserve management x a reserve manager defending a currency | Foreign central banks keep most dollar reserves as Treasuries in custody at the New York Fed. To defend their currency they sell dollars, so they must sell Treasuries: a price-insensitive seller, unannounced (interventions are mostly secret), and persistent (a defence lasts weeks to months). Last month's net selling means selling continues, so Treasury prices should be lower over the next 4 weeks; net buying (reserve accumulation) the mirror | 4-week log change of marketable Treasuries held in custody for foreign official accounts (Fed H.4.1 memo item, Wednesday level, released Thursday afternoon), as a z against its previous 156 weeks | P8 series `WMTSECL1` (one CSV) |
 | D2 `inflation-disagreement` | survey methodology x forecaster dispersion as a measure of uncertainty | Long bonds pay a term premium for inflation risk; the premium should be larger when inflation is more uncertain (Wright 2011, international panel). Disagreement among professional forecasters measures that uncertainty without using bond prices | Interquartile dispersion of next-year inflation forecasts in the Survey of Professional Forecasters, quarterly | Philadelphia Fed dispersion file (one xlsx) |
 | D3 `geopolitical-premium` | conflict studies x a newspaper-count index | Rare-disaster risk premium: when the perceived chance of war is high, stocks are priced to earn more afterwards | Caldara-Iacoviello geopolitical-threats index | One xls file (no reader installed) |
 | D4 `debt-maturity-supply` | public debt management x preferred habitat | The more duration the Treasury makes the public hold, the higher the bond risk premium (Greenwood and Vayanos 2014) | Maturity-weighted share of marketable debt, monthly | Fiscal Data monthly statement of the public debt (one endpoint, many pages) |
@@ -76,8 +76,8 @@ here (not in the count).
 
 ### Data access (checked 2026-11-19, before any number was cut by it)
 
-The FRED web endpoints (`fredgraph.csv`, `/data/*.txt`) refuse automated fetches from this
-machine (stream reset, timeout), and the FRED API needs a key. The same series comes keyless
+The P8 web endpoints (P8's graph CSV, `/data/*.txt`) refuse automated fetches from this
+machine (stream reset, timeout), and the P8 API needs a key. The same series comes keyless
 from the Federal Reserve Board's Data Download Program as the whole H.4.1 release:
 `https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip` (9.1 MB zip,
 one SDMX XML of 127 MB; stored under the cache root of `research/macro.local.json` at

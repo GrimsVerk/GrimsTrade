@@ -44,7 +44,8 @@ THIN, BROAD = "thin", "broad"
 
 # Equity price source periods of the RORE appendix (Tables 19-35): (first year, name).
 SOURCES: dict[str, list[tuple[int, str]]] = {
-    "AUS": [(1870, "IMM London listings"), (1882, "Brailsford et al. (to 1935)"),
+    "AUS": [(1870, "London listings in a historical periodical"),
+            (1882, "Brailsford et al. (to 1935)"),
             (1936, "Brailsford et al. (1936-)"), (2009, "NERA"),
             (2014, "ASX 200")],
     "BEL": [(1870, "Buelens SCOB (to 1914)"), (1915, "Buelens SCOB (1915-)")],
@@ -53,7 +54,7 @@ SOURCES: dict[str, list[tuple[int, str]]] = {
     "DEU": [(1870, "Ronge top-30"), (1890, "Eube all-share"), (1914, "Ronge top-30 (2)"),
             (1960, "Gielen"), (1991, "DAX"), (1996, "CDAX")],
     "DNK": [(1873, "Green microdata"), (1901, "yearbook selection"),
-            (1914, "yearbook all-share price index"), (1923, "LoN/UN/IMF price index"),
+            (1914, "yearbook all-share price index"), (1923, "LoN/UN/publisher B price index"),
             (2000, "MSCI"), (2002, "OMXCGI")],
     "ESP": [(1900, "Madrid microdata (Moore)"), (1927, "Madrid microdata (BdE archive)"),
             (1941, "IGBM")],

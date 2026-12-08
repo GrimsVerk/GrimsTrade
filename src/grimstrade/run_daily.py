@@ -17,20 +17,27 @@ import argparse
 import hashlib
 import inspect
 import json
+import os
 import sys
 import time
 from collections import Counter
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from itertools import groupby
 from pathlib import Path
 from typing import Any
 
 from grimstrade import (
+    corrections,
     data,
+    divcheck,
     gym,
     intraday,
     ledger,
+    marketdata,
+    publish,
     rates,
     reconcile,
     report,
@@ -60,7 +67,12 @@ def check_record(root: Path, now: datetime) -> None:
     ledger.check_history(root, now)
     bars = [data.bars_path(root, sym).relative_to(root) for sym in data.UNIVERSE]
     record = (data.REVISIONS, data.SOURCES_LOG, data.DIVIDENDS, rates.RATES)
-    for rel in (*ledger.APPEND_ONLY, *bars, *record):
+    # The digests of the private record files and of the detailed state (private mode,
+    # data-exit-2; none exist without the secret).
+    digests = sorted(p.relative_to(root) for p in (root / publish.DIGESTS).glob("*.sha256"))
+    if (root / publish.STATE_DIGESTS).exists():
+        digests.append(publish.STATE_DIGESTS)
+    for rel in (*ledger.APPEND_ONLY, *bars, *record, *digests):
         ledger.refuse_links(root, rel)
         ledger.check_append_only(root / rel)
     for name in WRITTEN_EACH_RUN:  # a link here would swallow what the run writes
@@ -68,7 +80,7 @@ def check_record(root: Path, now: datetime) -> None:
     # A line a crash cut short: refused here, before anything is written, not by a crash later.
     # (`data/sources.jsonl` is only ever appended to, never read by a run.)
     for rel in (ledger.DECISIONS, ledger.TRIES, ledger.RESEARCH_FLOOR, ledger.PROBLEMS,
-                data.REVISIONS):  # fmt: skip
+                ledger.CORRECTIONS, data.REVISIONS):  # fmt: skip
         ledger.check_lines(root, rel)
     # Appending is all it takes to add a row by hand, and the append-only check has nothing to
     # say about an append. What no run would write: rows `data.load` refuses (a second row for a
@@ -132,15 +144,26 @@ def run(
     repo: Path = Path("."),
     fetch_cap: float | None = FETCH_CAP,
     clock: Callable[[], float] = time.monotonic,
+    key: str | None = None,
 ) -> list[str]:
     """One daily run. Returns the list of data problems (empty if all went well).
 
     `repo` is the code checkout, whose `research/` files (on every branch but the record's) count
     towards the number of strategies tried. `fetch_cap` (seconds by `clock`; None: no cap) limits
-    all fetching together: a fetch after it fails like a source that is down."""
+    all fetching together: a fetch after it fails like a source that is down. `key`: the
+    market-data secret (`marketdata.key`); None (today) keeps every source and every output as
+    it was. With it (private mode, data-exit-1 and data-exit-2, docs/data-sources.md): ETF bars
+    and distributions come from the licensed vendor (the bill rate from the Treasury and H.15
+    either way); every downloaded row since the switch day is re-fetched (the frozen public
+    files are where the fetch starts) and checked against its digest (`publish.compare`);
+    decision lines leave out the closes and their reasons are scrubbed of numbers; the public
+    state and reports carry no cash, units, equity or daily returns (`publish.public_state`,
+    `weekly.render_public`)."""
+    private = key is not None
     check_record(root, now)
     if fetch_cap is not None:
         get = sources.Budget(get, fetch_cap, clock)
+    table = None if key is None else sources.licensed_sources(marketdata.daily_source(key))
 
     problems = []
     for sym in data.UNIVERSE:
@@ -151,7 +174,9 @@ def run(
             else now.date() - timedelta(days=BOOTSTRAP_DAYS)
         )
         try:
-            source, bars = sources.fetch_from(sym, since, now, get, continues=bool(stored))
+            source, bars = sources.fetch_from(
+                sym, since, now, get, continues=bool(stored), table=table
+            )
             before = len(stored)
             try:
                 added = data.append(root, sym, bars)
@@ -163,11 +188,20 @@ def run(
             problems.append(str(e))
             print(f"{sym}: FAILED {e}", file=sys.stderr)
 
-    problems += _dividends(root, get)
-    problems += _rates(root, now, get)
+    problems += _dividends(root, get, key, now)
+    # Private mode applies no hand corrections: their log carries amounts on the public branch
+    # and a stored correction would not survive `publish.split` (data-exit-2 follow-up); the
+    # distributions after the switch come from the licensed source.
+    if key is None:
+        problems += _corrections(root, repo, now)
+    _distribution_check(root)
+    problems += _rates(root, now, get, publish.first_seen(root) if private else None)
     problems += _overdue(root, now)
     problems += _etf_holes(root)
-    problems += _revisions(root, now, get)
+    if key is None:
+        problems += _revisions(root, now, get, table)
+    else:  # every re-fetched row is checked against its digest instead
+        problems += publish.compare(root, key)
     history = data.load_all(root)
     seen = data.visible_history(history, now)
     through = {s: b[-1].date.isoformat() for s, b in seen.items() if b}
@@ -185,7 +219,11 @@ def run(
             problems.append(f"{name}: {e}")
             print(f"{name}: FAILED {e}", file=sys.stderr)
             continue
-        ledger.write_decision(root, now, name, weights, seen, reason, fingerprint(decide))
+        if private:
+            reason = publish.scrub(reason)
+        ledger.write_decision(
+            root, now, name, weights, seen, reason, fingerprint(decide), prices=key is None
+        )
         print(f"{name}: {weights} ({reason})")
 
     ledger.record_research(root, repo, now)
@@ -195,11 +233,21 @@ def run(
         state = {name: state_row(r) for name, r in results.items()}
         state_path = root / "state" / "portfolio.json"
         state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+        if key is None:
+            state_path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
+        else:  # the detailed state stays in memory; the branch gets its keyed digest
+            public = publish.public_state(state)
+            state_path.write_text(json.dumps(public, indent=2, sort_keys=True) + "\n")
+            ledger._append(root / publish.STATE_DIGESTS, {
+                "time": ledger.iso(now), "state": publish.commitment(key, state),
+                "data_through": through})  # fmt: skip
         # The record just written, checked against the rules (`grimstrade.reconcile`): a failure
         # is a problem line like a failed source, so the run exits 1 and the record is committed.
         new_lines = ledger.decisions(root)[lines_before:]
-        checked = reconcile.check_state(root, results)
+        if key is None:
+            checked = reconcile.check_state(root, results)
+        else:
+            checked = reconcile.check_state(root, results, state=state)
         checked += reconcile.check_lines(new_lines, data.load_all(root), LIVE)
         for line in checked:
             print(f"FAILED {line}", file=sys.stderr)
@@ -207,26 +255,40 @@ def run(
         print(f"reconcile: {books} books, {n_new} new lines, {len(checked)} problems")
         problems += checked
     finally:
+        if private:
+            problems[:] = [publish.scrub(p) for p in problems]
         ledger.record_problems(root, now, problems)
     reports = root / "reports"
     reports.mkdir(parents=True, exist_ok=True)
-    (reports / "scoreboard.md").write_text(report.render(root, history, repo))
-    (reports / "backtest.md").write_text(report.render_backtest(root, history, repo))
-    (reports / "weekly.md").write_text(weekly.render(root, history, repo))
+    if key is None:
+        (reports / "scoreboard.md").write_text(report.render(root, history, repo))
+        (reports / "backtest.md").write_text(report.render_backtest(root, history, repo))
+        (reports / "weekly.md").write_text(weekly.render(root, history, repo))
+    else:
+        (reports / "scoreboard.md").write_text(weekly.PRIVATE_STUB.format(what="scoreboard"))
+        (reports / "backtest.md").write_text(weekly.PRIVATE_STUB.format(what="backtests"))
+        (reports / "weekly.md").write_text(weekly.render_public(root, history, repo))
     return problems
 
 
-def _dividends(root: Path, get: sources.Get) -> list[str]:
-    """Append each ETF's distributions not stored yet (Yahoo, keyless). Each run asks for the
-    whole stored span, so a failed or late answer is caught up by the next run; a refused
-    distribution (no session on its day, far too large) is a problem line on every run."""
+def _dividends(
+    root: Path, get: sources.Get, key: str | None = None, now: datetime | None = None
+) -> list[str]:
+    """Append each ETF's distributions not stored yet (Yahoo, keyless; the licensed vendor with
+    the market-data `key`). Each run asks for the whole stored span, so a failed or late answer
+    is caught up by the next run; a refused distribution (no session on its day, far too large)
+    is a problem line on every run."""
     out = []
+    name = "yahoo" if key is None else marketdata.NAME
     for sym, ticker in sources.DIVIDEND_TICKERS.items():
         bars = data.load(root, sym)
         if not bars:
             continue
         try:
-            fetched = sources.yahoo_dividends(ticker, bars[0].date, get)
+            if key is None:
+                fetched = sources.yahoo_dividends(ticker, bars[0].date, get)
+            else:
+                fetched = marketdata.dividends(ticker, bars[0].date, get, now)
         except Exception as e:  # noqa: BLE001 - one bad answer must not stop the run
             out.append(f"{sym}: dividends not fetched: {e}")
             print(f"{sym}: dividends FAILED {e}", file=sys.stderr)
@@ -234,17 +296,48 @@ def _dividends(root: Path, get: sources.Get) -> list[str]:
         added, refused = data.append_dividends(root, sym, fetched, bars)
         out += refused
         if added:
-            print(f"{sym}: +{added} dividends (yahoo)")
+            print(f"{sym}: +{added} dividends ({name})")
     return out
 
 
-def _rates(root: Path, now: datetime, get: sources.Get) -> list[str]:
+def _corrections(root: Path, repo: Path, now: datetime) -> list[str]:
+    """Apply the reviewed corrections on `main` (`grimstrade.corrections`) not applied yet. A
+    failure is a problem line, never a stop."""
+    try:
+        return corrections.apply_dividends(root, repo, now)
+    except Exception as e:  # noqa: BLE001 - one bad correction must not stop the run
+        print(f"corrections: FAILED {e}", file=sys.stderr)
+        return [f"corrections: not applied: {e}"]
+
+
+def _distribution_check(root: Path) -> None:
+    """Print the distribution check's lines (`divcheck.run_lines`) in the run's log: WARNING for
+    a missing or off-window distribution or a paying ETF it cannot check, NOTE for a young ETF.
+    Never a problem line and never a stop: the run goes on and its exit code is unchanged
+    whatever the check finds (eng-divwire-1). On GitHub Actions each warning is also an
+    annotation on the run's page."""
+    actions = os.environ.get("GITHUB_ACTIONS") == "true"
+    try:
+        lines = divcheck.run_lines(root)
+    except Exception as e:  # noqa: BLE001 - run_lines never raises; belt and braces
+        lines = [f"{divcheck.WARNING} the check raised {e!r}; not checked"]
+    for line in lines:
+        print(line)
+        if actions and line.startswith(divcheck.WARNING):
+            text = line.removeprefix(divcheck.WARNING).strip().replace("%", "%25")
+            print(f"::warning title=Distribution check::{text}")
+
+
+def _rates(
+    root: Path, now: datetime, get: sources.Get, seen: dict[Any, datetime] | None = None
+) -> list[str]:
     """Append the T-bill rates not stored yet: from the first stored bar on the first run, then
     from the day after the newest stored rate. The Treasury first, the Fed's H.15 for sessions
     the Treasury lacks (DECISIONS, 2026-12-07, bill rate from the Treasury and the Fed; no Yahoo
     request); each stored row's source goes in `data/sources.jsonl`. Only when no source
     answered is it a problem line; the gym carries the last known rate forward meanwhile
-    (DECISIONS, 2026-11-18, cash interest)."""
+    (DECISIONS, 2026-11-18, cash interest). `seen` (private mode): when each re-fetched rate was
+    first stored; such a rate keeps that time, not this run's."""
     stored = rates.load(root)
     if stored:
         since = stored[-1].date + timedelta(days=1)
@@ -253,6 +346,8 @@ def _rates(root: Path, now: datetime, get: sources.Get) -> list[str]:
         since = min(firsts) if firsts else now.date() - timedelta(days=BOOTSTRAP_DAYS)
     try:
         found, failed, answered = rates.fetch(since, now, get)
+        if seen:
+            found = [(s, replace(r, seen=seen.get(r.date, r.seen))) for s, r in found]
         for f in failed:
             print(f"rates: FAILED {f}", file=sys.stderr)
         if not answered:
@@ -333,7 +428,12 @@ def _etf_holes(root: Path, recent: int = 10) -> list[str]:
     return out
 
 
-def _revisions(root: Path, now: datetime, get: sources.Get) -> list[str]:
+def _revisions(
+    root: Path,
+    now: datetime,
+    get: sources.Get,
+    table: dict[str, list[tuple[sources.Source, str]]] | None = None,
+) -> list[str]:
     """Ask each symbol's first-choice source again for the last few stored days and log what it
     now says differently (a bar is stored soon after its close; sources correct theirs later).
     Best effort: a failure here is not a data problem, the ingest above already reported those.
@@ -346,7 +446,7 @@ def _revisions(root: Path, now: datetime, get: sources.Get) -> list[str]:
         stored = data.load(root, sym)
         if not stored:
             continue
-        source, ticker = sources.SOURCES[sym][0]
+        source, ticker = (sources.SOURCES if table is None else table)[sym][0]
         since = stored[-1].date - timedelta(days=data.REVISION_DAYS)
         try:
             again = data.settled(source(ticker, since, get), data.UNIVERSE[sym], now)
@@ -400,14 +500,30 @@ def main(argv: list[str] | None = None) -> None:
     args = p.parse_args(argv)
     if not args.fetch_cap > 0:
         p.error("--fetch-cap must be a positive number of seconds")
+    key = marketdata.key()
+    if key is not None:  # private mode: the Actions log is public too
+        sys.stdout = publish.Scrubbed(sys.stdout)
+        sys.stderr = publish.Scrubbed(sys.stderr)
     if args.intraday is not None:
-        collect_intraday(args.intraday, args.root, datetime.now(UTC))
+        if key is None:
+            collect_intraday(args.intraday, args.root, datetime.now(UTC))
+        else:  # no ETF hours: P2 rows may not be kept on GitHub (an Actions cache included)
+            collect = partial(intraday.collect, etf_hours=False)
+            collect_intraday(args.intraday, args.root, datetime.now(UTC), collect=collect)
+        sys.stdout.flush()
         return
     try:
-        problems = run(args.root, datetime.now(UTC), repo=args.repo, fetch_cap=args.fetch_cap)
+        now = datetime.now(UTC)
+        if key is None:  # no secret: the call as it always was
+            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap)
+        else:
+            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap, key=key)
     except ledger.LedgerTampered as e:
         print(f"REFUSING TO RUN: {e}", file=sys.stderr)
         sys.exit(2)
+    finally:
+        sys.stdout.flush()
+        sys.stderr.flush()
     if problems:
         sys.exit(1)
 

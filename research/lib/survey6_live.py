@@ -4,7 +4,7 @@ nothing selected.
     uv run --with openpyxl python -I research/lib/survey6_live.py <cache_root>
 
 Reads the live fund series written by `survey5_fetch.py` and `survey6_fetch.py`, the Ken French
-and AQR factor files and the CBOE index files from the cache (data only), appends one
+and AQR factor files and the P10 index files from the cache (data only), appends one
 `live-check` row per family composite to `tries.md` and writes
 `research/results/live-families.md`. No month after 2025-10 of any series is read.
 """
@@ -23,9 +23,10 @@ from pathlib import Path
 from statistics import NormalDist
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-
 import harness  # noqa: E402
 import numpy as np  # noqa: E402
+import snaps  # noqa: E402
+from snaps import BUY_WRITE, PUT_WRITE  # noqa: E402
 from survey5_live import (  # noqa: E402
     LAST_MONTH,
     Month,
@@ -74,7 +75,7 @@ FIRST: dict[str, Month] = {
     "VDIGX": (2003, 1),  # a utilities fund until 2002-12-06, dividend growth from then
     "GATEX": (1988, 1),  # index calls and puts "since 1988"; single-stock calls before
 }
-INDEXES = {"BXM": "VFINX", "PUT": "VFINX"}  # CBOE strategy indexes (no fees), context
+INDEXES = {BUY_WRITE: "VFINX", PUT_WRITE: "VFINX"}  # P10 strategy indexes (no fees), context
 
 CRASHES: dict[str, tuple[Month, Month]] = {
     "2000-04..2002-09": ((2000, 4), (2002, 9)),
@@ -135,9 +136,11 @@ def fund(root: Path, t: str, rf: Series) -> Series:
     return {k: v for k, v in s.items() if FIRST.get(t, (0, 0)) <= k <= LAST.get(t, LAST_MONTH)}
 
 
-def cboe(root: Path, name: str, rf: Series) -> Series:
+def p10(root: Path, name: str, rf: Series) -> Series:
     last: dict[Month, float] = {}
-    with (root / "downloads" / "survey-6" / "cboe" / f"{name}.csv").open() as f:
+    with (
+        root / "downloads" / "survey-6" / snaps.p10_folder() / f"{snaps.p10_name(name)}.csv"
+    ).open() as f:
         for row in csv.DictReader(f):
             d = datetime.strptime(row["DATE"], "%m/%d/%Y").date()
             if row[name]:
@@ -380,11 +383,11 @@ def main() -> None:
         *member_lines,
     ]
 
-    # 4. CBOE strategy indexes (no fees)
-    out += ["", "## 4. CBOE option-writing indexes (paper: no fees, no costs)", "",
+    # 4. P10 strategy indexes (no fees)
+    out += ["", "## 4. P10 option-writing indexes (paper: no fees, no costs)", "",
             "| Index | Window | Months | Sharpe | VFINX | Gap | Corr VFINX | Max DD | VFINX DD |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
-    idx = {n: cboe(root, n, rf) for n in INDEXES}
+    idx = {n: p10(root, n, rf) for n in INDEXES}
     for n, s in idx.items():
         for label, w in (
             ("own file", (min(s), LAST_MONTH)),

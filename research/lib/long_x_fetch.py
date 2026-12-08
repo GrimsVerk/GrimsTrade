@@ -8,10 +8,10 @@ Keyless public sources only. Every file is written once through `grimstrade.cach
 committed. The cache root is `research/macro.local.json` (git-ignored, copy the `.example`) or
 GRIMSTRADE_DATA.
 
-- ALFRED (St. Louis Fed), vintage 2025-11-10: each series as it was known on that day, so no
+- P8 vintage (P8's publisher), vintage 2025-11-10: each series as it was known on that day, so no
   observation of the held-out year (from 2025-11-11) and no later revision is ever on disk.
-  `alfred/<vintage>/<ID>.csv`. Plain fredgraph.csv did not answer from this machine (2026-11-18
-  and 2026-11-24); ALFRED's graph CSV did.
+  `<P8V>/<vintage>/<ID>.csv`. Plain P8 graph CSV did not answer from this machine (2026-11-18
+  and 2026-11-24); P8's vintage graph CSV did.
 - World Bank Pink Sheet monthly history (CC BY 4.0) is NOT fetched by this script: its CDN
   refused the script's agent (HTTP 403, 2026-11-24) and answers browsers. Download `PINK` by
   hand in a browser into `<cache_root>/data-long-3/worldbank/<date>/CMO-Historical-Data-
@@ -32,12 +32,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from snaps import p8path  # noqa: E402
+
 from grimstrade import cache  # noqa: E402
 
 VINTAGE = "2025-11-10"
 SNAP = "2026-11-24"
 UA = "Mozilla/5.0 (daily-bar research script)"
-ALFRED = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={id}&vintage_date={v}"
+P8V = "https://p8.invalid/vintages.csv?id={id}&vintage_date={v}"
 PINK = (
     "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/"
     "related/CMO-Historical-Data-Monthly.xlsx"
@@ -53,22 +55,22 @@ RATES_US = [
     "DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30",
     "GS1", "GS2", "GS5", "GS7", "GS10", "GS20", "GS30", "DTB3", "TB3MS",
 ]  # fmt: skip
-# Fed H.10 noon buying rates in New York (daily). The daily mark (DEXGEUS) is not on ALFRED
+# Fed H.10 noon buying rates in New York (daily). The daily mark (DEXGEUS) is not on P8 vintage
 # (404) nor in the Fed's H.10 package; EXGEUS is its monthly average, 1971-01 to 2001-12.
 FX = [
     "DEXJPUS", "DEXUSUK", "DEXSZUS", "DEXCAUS", "EXGEUS", "DEXUSEU",
     "DEXUSAL", "DEXUSNZ", "DEXSDUS", "DEXNOUS",
 ]  # fmt: skip
-# OECD Main Economic Indicators via FRED: 3-month interbank, call money, 10y government
+# publisher A's indicator set via P8: 3-month interbank, call money, 10y government
 COUNTRIES = ["JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO", "US"]
-OECD = (
+PUB_A = (
     [f"IR3TIB01{c}M156N" for c in COUNTRIES]
     + [f"IRSTCI01{c}M156N" for c in COUNTRIES]
     + [f"IRLTLT01{c}M156N" for c in COUNTRIES]
 )
-# IMF International Financial Statistics via FRED (monthly; fill the OECD short-rate gaps
+# publisher B's financial statistics via P8 (monthly; fill publisher A short-rate gaps
 # before the mid-1980s): discount rate, Treasury bill rate (money market INTMMR*: 404)
-IMF = [
+PUB_B = [
     f"{k}{c}M193N"
     for k in ("INTDSR", "INTGST")
     for c in ("JP", "GB", "CH", "CA", "DE", "AU", "NZ", "SE", "NO", "US")
@@ -81,8 +83,8 @@ COMMOD = [
     "PPIACO", "WPU01", "WPU012", "WPU0121", "WPU013", "WPU051", "WPU0531", "WPU0561",
     "WPU10", "WPU101", "WPU102", "WPU1022", "WTISPLC", "DCOILWTICO",
 ]  # fmt: skip
-# IMF Primary Commodity Prices via FRED (monthly averages, from 1990): cross-checks only
-IMF_PCPS = ["POILWTIUSDM", "PCOPPUSDM", "PWHEAMTUSDM", "PMAIZMTUSDM", "PNGASUSUSDM"]
+# publisher B's commodity prices via P8 (monthly averages, from 1990): cross-checks only
+PUB_B_PCPS = ["POILWTIUSDM", "PCOPPUSDM", "PWHEAMTUSDM", "PMAIZMTUSDM", "PNGASUSUSDM"]
 YAHOO_ETFS = ["FXE", "FXY", "FXB", "FXF", "FXC", "FXA"]
 
 
@@ -95,7 +97,10 @@ def cache_root() -> Path:
 
 
 def _get(url: str, tries: int = 3) -> bytes:
-    # The St. Louis Fed's CDN resets requests with browser-like or "research script" agents
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
+
+    refuse(url)
+    # The P8's publisher's CDN resets requests with browser-like or "research script" agents
     # (seen 2026-11-24) and answers urllib's default agent; Yahoo wants a browser-like one.
     headers = {"User-Agent": UA} if "yahoo" in url else {}
     for k in range(tries):
@@ -112,8 +117,8 @@ def _get(url: str, tries: int = 3) -> bytes:
 
 def plan() -> list[tuple[str, str]]:
     out = [
-        (f"data-long-3/alfred/{VINTAGE}/{s}.csv", ALFRED.format(id=s, v=VINTAGE))
-        for s in RATES_US + FX + OECD + COMMOD + IMF + IMF_PCPS
+        (p8path(f"data-long-3/<P8V>/{VINTAGE}/{s}.csv"), P8V.format(id=s, v=VINTAGE))
+        for s in RATES_US + FX + PUB_A + COMMOD + PUB_B + PUB_B_PCPS
     ]
     out += [(f"data-long-3/yahoo/{SNAP}/{t}.json", YAHOO.format(t=t)) for t in YAHOO_ETFS]
     return out

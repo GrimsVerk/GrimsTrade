@@ -25,8 +25,8 @@ Code `research/lib/wide59.py`, one real run. Inputs under `<cache>/wide-59/` (do
 ## Shown cells (not gating)
 
 - 1. horizon 12 months, NW 12: b -2.6434, t -0.50, n 518
-- 2. today's FRED HOUST: b -0.0643, t -0.10, n 529
-- 3. today's FRED PERMIT: b -0.0169, t -0.03, n 529
+- 2. today's P8 HOUST: b -0.0643, t -0.10, n 529
+- 3. today's P8 PERMIT: b -0.0169, t -0.03, n 529
 - 4. no controls: b -0.1566, t -0.22, n 529
 - 5. rows 1981-08 .. 2003-07: b -0.5750, t -0.37, n 264; rows 2003-08 .. 2025-08: b +0.1049, t +0.14, n 265
 - 6. without 2008-09 .. 2009-06: b +0.0817, t +0.12, n 519

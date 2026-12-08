@@ -30,8 +30,8 @@ series whose dose is set by something outside markets.
 ## Already in the project (not repeated)
 
 From `docs/data-sources.md` on branch `data-search-1` and the wide/survey lanes: exchange
-bars, funding and open interest, FRED/ALFRED, Treasury yield curve and auctions
-(fiscaldata), NY Fed operations, CFTC COT, Cboe put/call, Ken French, Shiller, Coin Metrics,
+bars, funding and open interest, P8, Treasury yield curve and auctions
+(fiscaldata), NY Fed operations, CFTC COT, P10 put/call, Ken French, Shiller, Coin Metrics,
 blockchain.com hash rate, Fear & Greed, GDELT events (30 files probed), GFZ Kp/Ap, NHC
 hurricane tracks, CPC ENSO, Wikimedia pageviews, DefiLlama stablecoins.
 
@@ -64,7 +64,7 @@ No score uses any price or return.
 | 5 | **EPU daily (Baker-Bloom-Davis)** `policyuncertainty.com/media/All_Daily_Policy_Data.csv` | free, cite; static file | daily 1985- | daily | 1 day | **2** | **1**: "uncertainty" coverage rises after market falls; heavily studied (fails "unseen") | low | 3 | 0.8 | 1 | 7.2 |
 | 6 | **USGS ComCat earthquakes** `earthquake.usgs.gov/fdsnws/event/1/query` (CSV/GeoJSON) | US public domain; documented FDSN API, 20,000 events per query | 1900- (M >= 6; complete globally from about 1963 `[memory]`); M >= 5 complete from 1973 | event, minutes | minutes; magnitudes revised later (`updated` column) | **2**: not schedulable or forecastable | **2**: geophysics | low | 3 | 1 | 0.5 | 6.0 |
 | 7 | **US Treasury TIC** `ticdata.treasury.gov/.../slt_table1.txt` | US public domain; static text | SLT 2011-, older TIC S 1977- | monthly | about 6-7 weeks | **1**: the month's flow is past when released; next month's is unknown | **1**: foreign buying follows yields | low | 3 | 1 | 1 | 6.0 |
-| 8 | **IMF official gold and reserves (IL, MFS)** `api.imf.org/external/sdmx/2.1/` | IMF terms, free with attribution `[memory]`; SDMX keyless (dataflow list fetched; data query not tried) | IFS international liquidity 1950s- `[memory]`; monthly vintages since 2026-01 listed | monthly | 1-2 months | **1**: a central bank's buying is not announced; persistence carries it forward | **1**: some paused on price spikes (2024): controls | medium (SDMX keys) | 3 | 0.9 | 1 | 5.4 |
+| 8 | **publisher B official gold and reserves (IL, MFS)** publisher B's SDMX endpoint | publisher B terms, free with attribution `[memory]`; SDMX keyless (dataflow list fetched; data query not tried) | publisher B international liquidity 1950s- `[memory]`; monthly vintages since 2026-01 listed | monthly | 1-2 months | **1**: a central bank's buying is not announced; persistence carries it forward | **1**: some paused on price spikes (2024): controls | medium (SDMX keys) | 3 | 0.9 | 1 | 5.4 |
 | 9 | **Delphi Epidata FluView** `api.delphi.cmu.edu/epidata/fluview/` (JSON) | CDC data US public domain; Delphi API free, key optional (anonymous rate limit) `[memory]` | US national ILI 1997-w40-; **each weekly issue kept** (`issues=`), so as-of reads are exact | weekly | about 1 week, then revised | **1**: the flu season is a calendar fact; only the deviation from the seasonal norm is unscheduled | **2**: epidemiology | low | 3 | 0.9 | 0.5 | 4.1 |
 | 10 | **EIA NUC_STATUS** `eia.gov/opendata/bulk/NUC_STATUS.zip` (bulk JSON lines) | US public domain; bulk files meant for download, no key (the v2 API needs one) | daily 2007- by plant and US total | daily | about 1 day | **1**: unplanned trips are unscheduled, refuelling outages are planned and seasonal; the file does not flag which (NRC reason codes are blocked, row 25) | **2**: reactor trips are engineering events | low | 2 | 1 | 0.5 | 3.0 |
 | 11 | **SNB balance sheet** `data.snb.ch/api/cube/snbbipo/data/csv/en` | free, cite SNB; keyless API | monthly 1996- (intervention quarterly since 2020) | monthly | about 1 month | **1** | **1**: leans against the franc; the SNB invests reserves partly in US equities | low | 3 | 1 | 0.5 | 3.0 |
@@ -76,7 +76,7 @@ No score uses any price or return.
 | 17 | **OpenSanctions (OFAC SDN and others)** `data.opensanctions.org` | CC BY-NC 4.0 (non-commercial: fits this project) | listing dates partly back to the 1990s; reliable `first_seen` only recently | daily | 1 day | **2** | **2** | medium | 1 | 0.7 | 0.5 | 1.4 |
 | 18 | **openFDA enforcement / recalls** `api.fda.gov` | CC0; keyless 1,000 requests a day | 2004- (enforcement 2012-) | event | days | **2** | **2** | low | 1 | 1 | 0.25 | 1.0 |
 | 19 | **DefiLlama hacks** `api.llama.fi/hacks` (JSON) | free open API; no key (other endpoints paid: `/raises` answered 402) | 2011- (1,367 events; under 10 a year before 2018, 359 in 2026) | event | days; curated and back-filled, no vintages | **2**: hacks are not announced | **1**: the sum stolen scales with token prices and value locked: controls | low | 0.5 | 0.6 | 1 | 0.9 (best reach for BTC/ETH) |
-| 20 | **IMF PortWatch chokepoints** ArcGIS `services9.arcgis.com/weJ1QsnbMYJlCHdG/.../Daily_Chokepoints_Data` | IMF data, free with attribution `[unverified]`; public ArcGIS REST, 2,000 rows a page | daily 2019- (28 chokepoints, transits by vessel type, capacity); daily port calls (5.95 M rows); disruptions list (132) | daily, updated weekly | 4-10 days | **2**: attacks and closures are unscheduled | **2**: transit counts are not set by asset prices | medium | 0.5 | 0.9 | 0.5 | 0.9 |
+| 20 | **publisher B's port-call tracker chokepoints** ArcGIS `services9.arcgis.com/weJ1QsnbMYJlCHdG/.../Daily_Chokepoints_Data` | publisher B data, free with attribution `[unverified]`; public ArcGIS REST, 2,000 rows a page | daily 2019- (28 chokepoints, transits by vessel type, capacity); daily port calls (5.95 M rows); disruptions list (132) | daily, updated weekly | 4-10 days | **2**: attacks and closures are unscheduled | **2**: transit counts are not set by asset prices | medium | 0.5 | 0.9 | 0.5 | 0.9 |
 | 21 | **NY Fed repo / standing repo take-up** `markets.newyorkfed.org/api/rp/` (host known from wide-10; new series) | free, keyless | 2019- for current operations | daily | same day | **2**: take-up is the banks' choice on the day | **1**: follows repo-rate spikes (not an asset's own price) | low | 0.5 | 1 | 0.5 | 0.75 |
 | 22 | **CISA KEV** `cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv` | US public domain | 2021-11- | event (daily adds) | same day | **2** | **2** | low | 0.5 | 1 | 0.25 | 0.5 |
 | 23 | **IODA internet outages** `api.ioda.inetintel.cc.gatech.edu/v2/` | academic, free for research `[memory]` | events API answers back to 2012 ranges, depth unverified | event | hours | **2** | **2** | medium | 0.5 | 0.7 | 0.25 | 0.35 |
@@ -100,13 +100,13 @@ FIRMS (fires; weather lane anyway), NASA Earthdata (Black Marble night lights), 
 Terrorism Database.
 
 **Paid (listed, never bought; prices from memory, not verified tonight):** DefiLlama Pro API
-(about 300 USD a month; `/raises` answered 402), Glassnode (about 30-800 USD a month by tier),
+(about 300 USD a month; `/raises` answered 402), a paid on-chain vendor (about 30-800 USD a month by tier),
 Kpler / Vortexa ship and cargo tracking (enterprise, five figures a year), MarineTraffic API
 (from about 100 USD a month), Baltic Exchange freight indices (subscription), RavenPack news
 analytics (enterprise), Spire Maritime AIS (enterprise).
 
 **Excluded by the filters before any download:** Wikipedia pageviews and Google Trends
-(attention follows price: F2), ICI fund flows and ETF shares outstanding (flows follow returns:
+(attention follows price: F2), P7 fund flows and ETF shares outstanding (flows follow returns:
 F2), FINRA margin debt (F2), BoJ ETF purchases (bought on down mornings: F2), SPR releases and
 OPEC meetings (announced: F1), index changes (published lists: F1), US Mint coin sales (follow
 price: F2), weather and climate (another lane).
@@ -199,6 +199,6 @@ looked at against prices, or carded. Literature checks are still to do.
 10. **Chokepoint closures and the shipping/oil premium (DBC).** Dose: Suez/Bab el-Mandeb/Hormuz
     transits below their 1-year norm; pure F1/F2 for attacks; under 7 years of history, so a
     lead at most, never a gate before 2027.
-11. **Central-bank gold buying and GLD.** IMF monthly official gold holdings (dataflow `IL`
+11. **Central-bank gold buying and GLD.** publisher B monthly official gold holdings (dataflow `IL`
     keyless, not yet queried); persistence makes last month's buying a forecast of this
     month's flow; F2 with controls (some buyers paused on price spikes).

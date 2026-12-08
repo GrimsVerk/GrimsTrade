@@ -130,5 +130,5 @@ recorded (averaged within the period, or stale), rather than on information a tr
 ## Not done here
 
 No new full records, no new data source beyond the cached files and Schwert's appendix OCR, no
-Yale ICF data, no data.nber.org, no MeasuringWorth. No change to `insure1709`/`insure1870`
+P1 data, no publisher D's data host, no MeasuringWorth. No change to `insure1709`/`insure1870`
 behaviour (at most an optional argument with the old default). No gate ids are taken.

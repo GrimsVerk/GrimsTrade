@@ -20,7 +20,7 @@ more than prices and macro did.** Descriptive only: no backtest, held-out year n
 
 - **What was measured.** 23 inputs, each look-ahead safe (CFTC report: used 4 days after its
   Tuesday date, shutdown weeks dropped; markets the day after; crypto two days after; tested in
-  `tests/test_info1_asof.py`): COT positioning (5), Cboe options and volatility (7, incl.
+  `tests/test_info1_asof.py`): COT positioning (5), P10 options and volatility (7, incl.
   put/call), crypto derivatives (4), on-chain beyond rl-2 (3), crypto Fear & Greed, and
   cross-asset 13-week moves (3). Same target and period as `rl-3-inputs.md` (the coming week's
   risk-adjusted return, six assets, 2000-2025 where the data exists).
@@ -41,7 +41,7 @@ more than prices and macro did.** Descriptive only: no backtest, held-out year n
   - Overlap with the trend inputs is low for COT, options and cross-asset (|corr| 0.10-0.31). So
     they are new information, just with almost no weekly forecasting power. Coin inputs overlap
     a lot (0.5-0.76): Fear & Greed, Puell, funding and basis largely restate the coin's recent trend.
-- **How sure.** Sure for the long series (COT, SKEW, VRP, dollar, oil: 1,300+ weeks, chance level
+- **How sure.** Sure for the long series (COT, tail-skew index (P10 f), VRP, dollar, oil: 1,300+ weeks, chance level
   ~0.03). A real IC of 0.10 would stand three chance levels clear, and none comes near. Not sure
   for the coin derivatives and on-chain inputs (5-8 years, two coins): a true 0.10 could hide
   there, but this data cannot show it. More coins (the Binance set has 30 perps) would be the
@@ -90,7 +90,7 @@ publication, as `lib/macro.py`):
   2025-09-30..end. Assumption, noted: release dates outside those windows were on schedule
   (holiday weeks shift a Friday release to Monday at worst; +4 days covers Monday only for
   reports usable from the Friday after anyway, since the next decision is Friday `t + 10`).
-- **Market series** (Cboe indexes, Yahoo closes, put/call ratios, AAII): an observation dated
+- **Market series** (P10 indexes, Yahoo closes, put/call ratios, AAII): an observation dated
   `x` is used from `x + 1` (Thursday's value at the Friday decision). AAII publishes Thursday
   for the week to Wednesday: used from Friday.
 - **Crypto** (Binance funding and premium, Deribit funding and DVOL, Fear & Greed, Coin
@@ -126,11 +126,11 @@ Own-asset inputs (each asset gets its own market's number):
 Common inputs (one number per Friday, the same for every asset; their IC may have a different
 sign per asset, which the per-asset slopes below allow):
 
-- **Options / volatility (Cboe)**: `vix_term` = log(VIX / VIX3M); `vix_term6` = log(VIX / VIX6M);
-  `skew_z` = (SKEW - mean of the last 252 observations) / sd; `vvix_vix` = log(VVIX / VIX);
-  `vrp` = VIX - 100 x SPY's 21-day realised vol (annualised close-to-close, SPY bars of the
-  table visible at the decision). Put/call: `pc_total`, `pc_equity` = 10-day mean of Cboe's
-  total and equity put/call ratios (if Cboe's free history downloads; it covers about
+- **Options / volatility (P10)**: `iv_term` = log(US equity implied-volatility index (P10 a) / three-month implied-volatility index (P10 c)); `iv_term6` = log(US equity implied-volatility index (P10 a) / six-month implied-volatility index (P10 d));
+  `skew_z` = (tail-skew index (P10 f) - mean of the last 252 observations) / sd; `volvol_iv` = log(implied-volatility-of-volatility index (P10 b) / US equity implied-volatility index (P10 a));
+  `vrp` = US equity implied-volatility index (P10 a) - 100 x SPY's 21-day realised vol (annualised close-to-close, SPY bars of the
+  table visible at the decision). Put/call: `pc_total`, `pc_equity` = 10-day mean of P10's
+  total and equity put/call ratios (if P10's free history downloads; it covers about
   2006-2019).
 - **Sentiment**: `aaii_bull_bear` = AAII bulls - bears, 4-week mean (only if the file downloads
   without an account or bot check); `fng` = crypto Fear & Greed index (alternative.me) 7-day
@@ -195,7 +195,7 @@ into the cache (write-once, manifest), never committed.
 
 ## Status (2026-11-13 ~08:05 UTC)
 
-**Done:** card; `scripts/fetch_info1.py` (CFTC legacy + TFF 1986-2025, Cboe put/call; AAII
+**Done:** card; `scripts/fetch_info1.py` (CFTC legacy + TFF 1986-2025, P10 put/call; AAII
 refused, 403); `lib/info1_features.py` (23 inputs, as-of tests); `lib/info1_ic.py`; table
 `results/info-1.md`; 23 `screen` rows in `tries.md`; this write-up. Held-out year untouched.
 Usage at the end: weekly 14%, session 8% (the stop was 20% / 92%).

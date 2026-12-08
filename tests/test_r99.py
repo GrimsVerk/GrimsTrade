@@ -48,9 +48,9 @@ def test_parse_local_mkt_takes_the_local_block_only_and_drops_missing() -> None:
 
 
 def test_bill_splice_and_excess_use_the_month_before() -> None:
-    ifs = {mi(2017, 3): 0.6, mi(2017, 4): 1.2}
+    pubb = {mi(2017, 3): 0.6, mi(2017, 4): 1.2}
     boc = {mi(2017, 4): 9.9, mi(2017, 5): 2.4}
-    bill = r99.bill_rate(ifs, boc)
+    bill = r99.bill_rate(pubb, boc)
     assert bill == {mi(2017, 3): 0.6, mi(2017, 4): 1.2, mi(2017, 5): 2.4}
     e = r99.excess({mi(2017, 4): 1.0, mi(2017, 5): 1.0, mi(2017, 3): 5.0}, bill)
     assert e[mi(2017, 4)] == pytest.approx(1.0 - 0.05)

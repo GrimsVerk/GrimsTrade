@@ -12,14 +12,14 @@ kind of crash, and does a 50/50 mix cover trend's fast-crash weakness?
 
 ## Data (keyless, plain requests, no bot-block evasion)
 
-- **PPUT**, CBOE S&P 500 5% Put Protection Index: long the S&P 500 (total return), plus a
+- **protective-put index (P10 g)**, P10 S&P 500 5% Put Protection Index: long the S&P 500 (total return), plus a
   one-month put 5% out of the money bought each month (third Friday). Daily from 1986-06-30.
-  `https://cdn.cboe.com/api/global/us_indices/daily_prices/PPUT_History.csv` (307 redirect to
-  `cdn-api.cboe.com`, then 200 to a plain request; probed 2026-11-24).
-- Side set (same source, same check): **PUT** (PutWrite; daily only from 2007-01, 7 scattered
-  points before, as survey-6 found), **BXM** (BuyWrite, from 2002-03), **CLL** (95-110 collar,
-  from 2008-08), **VXTH** (S&P 500 plus VIX calls, a tail hedge, from 2006-04). `SPXTR` is
-  refused (403): recorded, not retried. No other CBOE tail index is tried.
+  P10's file host (307 redirect to
+  `the file host's CDN.p10.com`, then 200 to a plain request; probed 2026-11-24).
+- Side set (same source, same check): **put-write index (P10 k)** (put writing; daily only from 2007-01, 7 scattered
+  points before, as survey-6 found), **buy-write index (P10 i)** (BuyWrite, from 2002-03), **collar index (P10 j)** (95-110 collar,
+  from 2008-08), **tail-hedge index (P10 h)** (S&P 500 plus US equity implied-volatility index (P10 a) calls, a tail hedge, from 2006-04). `SPXTR` is
+  refused (403): recorded, not retried. No other P10 tail index is tried.
 - **S&P 500 total return**: Yahoo `^SP500TR` daily (from 1988-01-04), fetched with period2 =
   2025-11-01 like insure-2. Before 1988 (needed for 1985-07..1987-12: the rule needs a year of
   history before its first decision): the cached Yahoo `^GSPC` price index plus Shiller's
@@ -28,23 +28,23 @@ kind of crash, and does a 50/50 mix cover trend's fast-crash weakness?
   against `^SP500TR` over 1988-2025, CAGR gap and daily correlation.
 - **Bills**: cached Yahoo `^IRX` (13-week bill yield), accrued per calendar day (yield / 365).
 - Nothing after **2025-10-31** is kept: the fetch script drops later rows before it writes the
-  CBOE files into the data cache (they come as whole files), so no held-out bar
+  P10 files into the data cache (they come as whole files), so no held-out bar
   (after 2025-11-10) is ever stored or parsed. The probe on 2026-11-24 printed the last two
   lines of each file (2026 levels) to check the format; nothing from them is used.
 - Terms of use: raw index levels stay in the data cache (git-ignored). Only derived statistics
   are committed. The terms found are quoted in `research/insure-3.md`.
 
-## Series (window 1986-07-01..2025-10-31, daily closes, one per trading day of PPUT)
+## Series (window 1986-07-01..2025-10-31, daily closes, one per trading day of protective-put index (P10 g))
 
 1. **hold**: S&P 500 total return.
 2. **trend**: `tsmom12` on the S&P 500 total return exactly as the record defines it
    (`trend_tune.paper`, grid (12,)): on each Friday, hold if the 365-day log return of the
    closes visible before the decision is above 0, else cash; the position applies from the
    next session to the next Friday; eligible after a year of bars; 2 bps a side (the gym's ETF
-   cost). Primary: idle cash earns bills (PPUT is always invested, and Sharpe is above bills).
+   cost). Primary: idle cash earns bills (protective-put index (P10 g) is always invested, and Sharpe is above bills).
    Robustness: cash at 0 (the gym's rule).
-3. **PPUT** as published (no fees added; the index carries none).
-4. **mix**: 50% trend (cash at bills) and 50% PPUT, rebalanced to 50/50 at each month's last
+3. **protective-put index (P10 g)** as published (no fees added; the index carries none).
+4. **mix**: 50% trend (cash at bills) and 50% protective-put index (P10 g), rebalanced to 50/50 at each month's last
    close.
 
 ## Measures
@@ -66,7 +66,7 @@ kind of crash, and does a 50/50 mix cover trend's fast-crash weakness?
 
 ## Side table (wider, descriptive)
 
-PUT, BXM, CLL, VXTH next to hold, trend, PPUT and mix, each from its first full month to
+put-write index (P10 k), buy-write index (P10 i), collar index (P10 j), tail-hedge index (P10 h) next to hold, trend, protective-put index (P10 g) and mix, each from its first full month to
 2025-10 (hold and trend on the same window as each): CAGR, Sharpe, worst loss, loss in each
 15% fall inside that window, insurance cost. Not part of the answer rules below; a context row.
 
@@ -74,7 +74,7 @@ PUT, BXM, CLL, VXTH next to hold, trend, PPUT and mix, each from its first full 
 
 - **Cheaper insurance** over the window: the lower insurance cost (lead's measure); if P points
   the other way, the answer says "depends on the measure".
-- **Per kind of crash**: in 1987 and in 2020 separately, which of trend and PPUT lost less; for
+- **Per kind of crash**: in 1987 and in 2020 separately, which of trend and protective-put index (P10 g) lost less; for
   the fast (<= 92 days) and slower cuts, the mean share avoided of each.
 - **Mix covers trend's fast-crash weakness** if in both 1987 and 2020 the mix lost less than
   trend, and its full-window insurance cost is no higher than trend's. "Partly" if only the
@@ -85,7 +85,7 @@ PUT, BXM, CLL, VXTH next to hold, trend, PPUT and mix, each from its first full 
 
 ## Rows and bar
 
-- `research/tries.md`, idea `insure-3`: one row per series (hold and PPUT `baseline`; trend,
+- `research/tries.md`, idea `insure-3`: one row per series (hold and protective-put index (P10 g) `baseline`; trend,
   mix and the cash-at-0 forms `robustness`; side indices `baseline`), Sharpe in the file's
   convention (daily calendar, 365, zero rf). No selectable claim.
 - The project-wide bar (`research/register/BAR.md`, rows through 2026-11-24 20:01): 3,855

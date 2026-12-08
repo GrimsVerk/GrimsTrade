@@ -12,7 +12,7 @@ Seen before this card: W32's gate and shown cells (all 2002-2025), W33's result.
 
 ## R32: drought and the 10-year yield, 1962-2002
 
-**Data (keyless, FRED graph CSV, one snapshot each into `parked-gates-1/fred/`).** `DGS10`
+**Data (keyless, P8 graph CSV, one snapshot each into `parked-gates-1/<P8>/`).** `DGS10`
 (10-year Treasury constant-maturity yield, daily from 1962-01-02, percent) and `CPIUFDSL` (CPI
 food, seasonally adjusted, monthly from 1947; mechanism cell only). Same PDSI file as W32.
 

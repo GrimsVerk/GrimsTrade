@@ -34,7 +34,7 @@ by `lib/datawide3_run.py`.
 
 What it does **not** add: a free source of US single stocks with delistings, international single
 stocks or broad futures 1970s+ at the instrument level was not found. JKP's and OSAP's stock-level
-data come from CRSP/Compustat (WRDS subscription); the free files are portfolio and factor
+data come from commercial databases (a subscription platform); the free files are portfolio and factor
 returns built from them, which is what this lane cached. Single-stock work stays out of reach
 without a paid licence (not surveyed here).
 
@@ -78,7 +78,7 @@ new chance of a pass. Say so in each card.
   `aqr-century-bar-1`, `jkp-bar-1`, `osap-bar-1` (OSAP placebos as an empirical null),
   `policy-text-1` (descriptive calendar of FOMC statements and minutes by real release date,
   joined to the surprises; feeds `fed-text-tone`).
-- Fetch-list items 9 (Goyal-Welch) and 10 (ICI flows) accepted for the CoS browser agent.
+- Fetch-list items 9 (Goyal-Welch) and 10 (P7 flows) accepted for the CoS browser agent.
 - SEC EDGAR bulk fundamentals unparked: `contact.toml` exists; the contact rule works once the
   lane's `local.toml` has an absolute `private_dir` (a relative one resolves from the main clone
   only).
@@ -100,7 +100,7 @@ found. "Script" = robots.txt allows the path and no terms clause forbids a scrip
 |---|---|---|---|---|---|---|---|
 | 1 | Baltussen, Swinkels, van Vliet, "Global factor premiums" (JFE 2021), raw series; EUR data repository on Figshare, record 14237024 | century multi-asset | 30 monthly series 1800-01..2016-12 (EQ, FI, COM, FX, MA blocks per factor) | Figshare record: "CC BY 4.0"; description: "When using the data for commercial purpose or in commercial outings of any form explicit consent from the authors is required" and cite the paper ([record](https://api.figshare.com/v2/articles/14237024)). Our use is non-commercial research, so no consent is needed (review 2026-12-08). Figshare policy: "The content can be bulk- downloaded or mined using the Figshare API, depending on the licenses" ([policies](https://info.figshare.com/user-guide/figshare-policies/#data-access)) | api.figshare.com and ndownloader.figshare.com serve none (404); the DataverseNL copy (doi 10.34894/H7Y5UQ) is `Disallow: /`, not used | script (API) | cached, 0.9 MB |
 | 2 | Jensen, Kelly, Pedersen global factor data (jkpfactors.com) | broad factors, international | 153 factors x 71 countries monthly vw_cap; 5 regions; market return of 95 countries daily and monthly; 1926-01..2025-12 | "Data is licensed under CC BY-NC 4.0"; the download page: "You can also read this file directly in your code" ([data](https://jkpfactors.com/data)) | jkpfactors.com `Disallow:` (empty: all allowed); data.jkpfactors.com none | script | cached, 62.6 MB (the daily all-factor file, 570 MB, not fetched) |
-| 3 | Open Source Asset Pricing (Chen, Zimmermann), release 2026.10 on Hugging Face | US stock signals | 212 predictors (+114 placebos): long-short and portfolio returns monthly 1926-01..2025-12, daily 1926-01-02..2025-12-31 | Hugging Face dataset card `license: cc-by-4.0` ([dataset](https://huggingface.co/datasets/OpenSourceAP/CrossSection)); site: "LINK TO DATA (Hugging Face)" ([data](https://www.openassetpricing.com/data/)) | huggingface.co `Allow: /`; openassetpricing.com only `/wp-admin/` | script | cached, 281.5 MB; firm-level signal files (1.9 GB each, keyed by CRSP permno) not fetched |
+| 3 | Open Source Asset Pricing (Chen, Zimmermann), release 2026.10 on Hugging Face | US stock signals | 212 predictors (+114 placebos): long-short and portfolio returns monthly 1926-01..2025-12, daily 1926-01-02..2025-12-31 | Hugging Face dataset card `license: cc-by-4.0` ([dataset](https://huggingface.co/datasets/OpenSourceAP/CrossSection)); site: "LINK TO DATA (Hugging Face)" ([data](https://www.openassetpricing.com/data/)) | huggingface.co `Allow: /`; openassetpricing.com only `/wp-admin/` | script | cached, 281.5 MB; firm-level signal files (1.9 GB each, keyed by a commercial database's firm id) not fetched |
 | 4 | AQR data library: Century of Factor Premia; Value and Momentum Everywhere (portfolios, factors, original paper); HML Devil monthly and daily; Momentum Indices; BAB daily | multi-asset factor premia | Century: 44 series monthly 1926-07..2026-02; VME portfolios 48 series 1967-2026; VME factors 22 series 1972-2026; HML Devil and BAB daily, 29 countries, 1926/1930-2026; momentum indices 7 series 1980-2026 | Terms of Use: "You may not reproduce, modify, copy, alter in any way, distribute, sell, resell, transmit, transfer, license, assign or publish any information obtained from this Website without AQR's express prior written consent"; no clause on automated access ([terms](https://www.aqr.com/Terms-of-Use)). Each data-set page offers a public "Download" link with no click-through and says the data are "provided merely to provide a framework to assist in the implementation of an investor's own analysis" ([example](https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly)): download and local use for our own research only, nothing derived beyond statistics published (review 2026-12-08) | none served (redirects to the home page) | script (local use only) | cached, 62.6 MB (BAB and QMJ monthly, TSMOM and Commodities for the Long Run were already cached by survey-5/-6 and data-wide-2) |
 | 5 | Hou, Xue, Zhang q5 factors (global-q.org) | US factors | 6 factors monthly 1967-01..2025-12 and daily | no terms page found (review 2026-12-08: the factors page has no terms, copyright or use-of-data text and links to none) | `Disallow: /ajax/`, `/apps/` only | script | cached, 0.9 MB |
 | 6 | Fed Board: Kim-Wright three-factor term structure (feds200533), TIPS yield curve (feds200805), FOMC calendar pages 1993-2026 | yield curve / term premium; central-bank text | KW: 40 daily series 1990-01-02..2026-11-27; TIPS: 126 daily series 1999-2026; calendars: 194 statement dates 1997-2026, 270 minutes dates 1993-2026, 276 minutes "Released <date>" labels | US government work, public domain (as read by yahoo-alt-1) | none served (404) | script | cached, 24.6 MB (the GSW nominal curve and ACM were cached before: zc-curve-1, affine-tp-1) |
@@ -119,8 +119,8 @@ found. "Script" = robots.txt allows the path and no terms clause forbids a scrip
 |---|---|---|---|
 | Goyal-Welch(-Zafirov) predictor data to 2025 (Amit Goyal's site, Google Drive / Sheets) | century predictors, US 1871- | the files sit on Google Drive; downloads go through `drive.usercontent.google.com`, whose robots.txt is `Disallow: /` | **browser** (fetch list) |
 | Goyal-Saretto option factor returns and other option data on the same site | options | same Google Drive route | browser if a lane asks (not listed yet) |
-| ICI weekly and monthly fund flows | flows | `www.ici.org` answers 403 even to robots.txt; first-published values need the archived weekly releases | **browser** (fetch list) |
-| University of Michigan consumer survey (sca.isr.umich.edu) | survey | host did not answer; may not be republished (lead); `UMCSENT` is in the FRED cache already | not fetched |
+| P7 weekly and monthly fund flows | flows | P7's host answers 403 even to robots.txt; first-published values need the archived weekly releases | **browser** (fetch list) |
+| publisher G's consumer survey | survey | host did not answer; may not be republished (lead); `US consumer sentiment survey index (P18, P8 copy)` is in the P8 cache already | not fetched |
 | JPX investor-type trading (weekly xlsx) | positioning | robots allows all; no terms page found; the page lists only recent weeks (yearly archive pages not probed) | follow-up |
 | Cleveland Fed inflation expectations (xlsx), Atlanta Fed market probability tracker | yield curve; policy expectations | robots allow; terms not read in this lane | follow-up |
 | SEC EDGAR bulk fundamentals (companyfacts, financial statement data sets) | fundamentals, US firms incl. delisted, 2009- | needs the project contact. The lane wrongly read `contact.toml` as missing: it exists in the private folder; the lane worktree's `local.toml` had no `private_dir`, and the main clone's `private_dir` is relative to the main clone, so it does not resolve from a lane worktree. A lane sets an absolute `private_dir` in its own `local.toml` | **unparked** (lead, 2026-12-08) |
@@ -129,7 +129,7 @@ found. "Script" = robots.txt allows the path and no terms clause forbids a scrip
 | HistData FX 1-minute | intraday | robots allows; terms page 404; downloads are a form post | not fetched |
 | NSE India, TWSE, Warsaw GPW daily all-stock files | international single stocks with delistings | NSE robots redirects (anti-bot site); TWSE timed out; GPW robots allows all but no terms page found | follow-up (GPW first) |
 | Zenodo, Mendeley Data, Harvard Dataverse replication packages | various | Zenodo allows `/api/records/*/files` (crawl delay 10 s); Mendeley disallows `/api/`; Harvard Dataverse answered 202 (bot check); DataverseNL `Disallow: /`. No package picked in this lane | follow-up per package |
-| JKP and OSAP stock-level data | single stocks | WRDS subscription (paid, not surveyed) | out of scope |
+| JKP and OSAP stock-level data | single stocks | a subscription platform (paid, not surveyed) | out of scope |
 
 ## Data cards (one per cached source)
 
@@ -213,8 +213,8 @@ figshare.com 1, info.figshare.com 1, datarepository.eur.nl 1 (no answer), datave
 dataverse.harvard.edu 1, zenodo.org 1, data.mendeley.com 1, www.federalreserve.gov 34,
 www.philadelphiafed.org 7, www.newyorkfed.org 5, www.frbsf.org 9, www.policyuncertainty.com 7,
 www.ecb.europa.eu 5, data-api.ecb.europa.eu 1, www.cftc.gov 13, publicreporting.cftc.gov 1,
-www.mof.go.jp 6, data.bis.org 9, www.bis.org 2, www.ici.org 1, www.jpx.co.jp 3, www.naaim.org 1,
-www.clevelandfed.org 2, www.atlantafed.org 1, sca.isr.umich.edu 1 (no answer),
+www.mof.go.jp 6, data.bis.org 9, www.bis.org 2, P7's host 1, www.jpx.co.jp 3, www.naaim.org 1,
+www.clevelandfed.org 2, www.atlantafed.org 1, publisher G's host 1 (no answer),
 www.dukascopy.com 2, datafeed.dukascopy.com 1, public.bitmex.com 2,
 s3-eu-west-1.amazonaws.com 1, www.bitmex.com 1, www.gate.io 1, download.gatedata.org 1,
 www.sec.gov 1 (robots only), www.nseindia.com 1, nsearchives.nseindia.com 1, www.bseindia.com 1,

@@ -12,7 +12,7 @@
   },
   {
    "market": "GB",
-   "source": "nber:m11012a",
+   "source": "p15:GB industrial share index (P15 f)",
    "first": "1867-08",
    "last": "1914-06",
    "returns": 563,
@@ -22,7 +22,7 @@
   },
   {
    "market": "GB",
-   "source": "nber:m11012b",
+   "source": "p15:GB industrial share index, second segment (P15 g)",
    "first": "1919-02",
    "last": "1924-12",
    "returns": 71,
@@ -32,7 +32,7 @@
   },
   {
    "market": "GB",
-   "source": "nber:m11012c",
+   "source": "p15:GB industrial share index, third segment (P15 h)",
    "first": "1925-02",
    "last": "1927-06",
    "returns": 29,
@@ -42,7 +42,7 @@
   },
   {
    "market": "DE",
-   "source": "nber:m11023a",
+   "source": "p15:DE stock price index (P15 i)",
    "first": "1870-02",
    "last": "1913-12",
    "returns": 527,
@@ -52,7 +52,7 @@
   },
   {
    "market": "DE",
-   "source": "nber:m11023b",
+   "source": "p15:DE stock price index, later basket (P15 j)",
    "first": "1924-02",
    "last": "1927-06",
    "returns": 41,
@@ -62,7 +62,7 @@
   },
   {
    "market": "FR",
-   "source": "nber:m11024",
+   "source": "p15:FR stock price index (P15 k)",
    "first": "1899-02",
    "last": "1914-07",
    "returns": 186,
@@ -72,7 +72,7 @@
   },
   {
    "market": "FR",
-   "source": "nber:m11024",
+   "source": "p15:FR stock price index (P15 k)",
    "first": "1919-02",
    "last": "1927-06",
    "returns": 101,

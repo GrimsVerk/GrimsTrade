@@ -19,7 +19,7 @@ the largest). Nothing here makes them a lead: the reading rule only labels them 
 
 ## Design (the card's)
 
-W78's per-country cell: local OECD 10-year par excess over the 3-month rate summed over
+W78's per-country cell: local publisher A 10-year par excess over the 3-month rate summed over
 m+3 .. m+14, on the country's own real-time ACM TP10 level, c12 + c36 on local excess, constant,
 NW 18 lags, rows 1991-01 .. 2024-07 where the dose exists (CA 344, CH 319, GB 356, US 356). All
 four seen t reproduced exactly (CA +0.60, CH +4.13, GB +1.25, US +3.40). Nulls replace only the
@@ -98,7 +98,7 @@ duration timing rule, and every series here shares the world bond cycle (null t 
   slow cycle, which the shared-phase draws only partly carry through the doses' cross-correlation.
   NW 18 on a 12-month overlapping outcome with about 320-356 rows is the cell's own statistic,
   not a better one; the nulls' 95% |t| (2.6-3.3) show its oversize.
-- The post hoc term-spread split is one control choice (OECD 10y minus the 3-month rate at m+1,
+- The post hoc term-spread split is one control choice (publisher A 10y minus the 3-month rate at m+1,
   W78's cell 6 spread, own level); not a calibrated cell.
 - The joint null zero-fills CH's months before its 1997-12 start (as the S-null code does). It
   barely moves CH: joint-null 95% t +2.34 and P(t >= 4.13) 0.7%, against own IAAFT +2.39 and

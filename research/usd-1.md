@@ -207,7 +207,7 @@ the screen already counted. Outcomes, named now:
   1. `coins` on the protocol's six other coins (LTC, XRP, BCH, ETC, XLM, DASH; gym bars and
      opens, slow-1's target exactly) instead of the Coin Metrics book.
   2. `before` from 1974 only (the dollar floats; no back-calculated index values).
-  3. `before` with the Fed's major-currencies index (`DTWEXM`) in place of DXY, if FRED's
+  3. `before` with the Fed's major-currencies index (`DTWEXM`) in place of DXY, if P8's
      keyless download serves it (to `<cache_root>/downloads/usd-1/`); dropped and said if not.
   4. `markets` and `coins` with the Fed's broad index (`DTWEXBGS`, from 2006). For both Fed
      series a value counts as public 7 days after its date (the H.10 release was weekly).
@@ -246,7 +246,7 @@ under `<cache_root>/derived/usd-1/`.
   `markets` 22,563 cells on 1,336 Fridays (to 2025-08-08); `coins` 30,307 cells on 433 Fridays
   (2017-04-28 .. 2025-08-08, about 33 quarters), 292 coins; the protocol's six coins 2,010 cells.
   The dollar series has no missing Friday from 1971-04-09.
-- **Robustness row 3 is dropped.** FRED did not serve the Fed's old major-currencies index to a
+- **Robustness row 3 is dropped.** P8 did not serve the Fed's old major-currencies index to a
   plain keyless request (one timeout from the script, one connection reset from `curl` sent
   with the repo's usual `fetch.py` client string). A third attempt, with a browser's client
   string, was stopped by the session's permission check before it was sent, and rightly:
@@ -254,7 +254,7 @@ under `<cache_root>/derived/usd-1/`.
   "keyless public download". Nothing was downloaded; nothing was tried after that. The check
   that Yahoo's early DXY values are sound therefore rests on row 2 (`before` from 1974) and on
   the file having about 250 closes in every year from 1971. Getting `DTWEXM` properly (the
-  Fed's own H.10 download page, or the FRED API with the owner's key) is listed for the owner.
+  Fed's own H.10 download page, or the P8 API with the owner's key) is listed for the owner.
 - Details the card left open, fixed in the code before the run: p is the share of rotations
   with S at least as large (slow-1's convention, no +1); `coins` gets the pooled walk-forward
   slope only (a slope per coin on 292 coins is noise); `-resid` needs 26 cells for any asset, not

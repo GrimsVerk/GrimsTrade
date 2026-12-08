@@ -107,13 +107,19 @@ SNAPS = ROOT / "research/lib/snaps.py"
 
 
 def snaps_pins() -> dict[str, str]:
-    """The `NAME_PIN = "..."` constants of snaps.py, read from its syntax tree."""
+    """The `NAME_PIN = "..."` constants of snaps.py, read from its syntax tree. A P8 pin is
+    `p8path("<P8>/...")` (folder names from the private registry); its template counts."""
     out: dict[str, str] = {}
     for n in ast.parse(SNAPS.read_text(encoding="utf-8")).body:
-        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Constant):
+        if not isinstance(n, ast.Assign):
+            continue
+        val = n.value
+        if isinstance(val, ast.Call) and getattr(val.func, "id", "") == "p8path" and val.args:
+            val = val.args[0]
+        if isinstance(val, ast.Constant):
             for tgt in n.targets:
                 if isinstance(tgt, ast.Name) and tgt.id.endswith("_PIN"):
-                    out[tgt.id] = str(n.value.value)
+                    out[tgt.id] = str(val.value)
     return out
 
 
@@ -285,7 +291,7 @@ def test_scanner_catches_the_patterns() -> None:
         "g = root / 'yahoo-1d' / name\n"
         "h = root / 'french' / '2026-11-12' / 'F.zip'\n"
         "i = 'shiller/2026-11-12/ie_data.xls'\n"
-        "j = root / 'cboe/2026-11-12/VIX_History.csv'\n"
+        "j = root / 'damodaran/2026-11-18/histretSP.xls'\n"
         "k = ('fear-greed', '2026-11-12', 'fng.json')\n"
         "l = root.joinpath('philly-rtdsm', '2026-11-12')\n"
         "m = 'data-long-4/french/2026-11-24/F.zip'\n"
@@ -297,8 +303,8 @@ def test_scanner_catches_the_patterns() -> None:
         "s = 'insure-2/raw-2026-11-18/yahoo'\n"
         "t = root / 'wide-22/2026-11-25/eia'\n"
         "u = (root / 'coinmetrics' / 'full' / '2026-11-13' / 'assets').exists()\n"
-        "v = root / 'fred/api/latest/DGS10/2026-11-13.json'\n"
-        "w = root / 'fred/api/latest/DGS10' / name\n"
+        "v = root / '<P8>/api/latest/DGS10/2026-11-13.json'\n"
+        "w = root / '<P8>/api/latest/DGS10' / name\n"
         "x = root / 'ecb-2026-11-18' / name\n"
         "y = root / 'wide-26' / 'french' / '2026-11-25' / 'F.zip'\n"
         "z = f'{root}/coinmetrics/full/2026-11-13/assets'\n"

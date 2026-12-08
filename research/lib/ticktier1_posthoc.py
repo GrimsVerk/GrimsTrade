@@ -76,7 +76,7 @@ def era_null(bill: list[tuple[date, float]], reps: int = REPS) -> dict[str, list
 def main() -> None:
     import long_x_build as lb
 
-    bill = lb.alfred("DTB3")
+    bill = lb.p8v("DTB3")
     s = tt.analyse(tt.equity_markets(bill) + tt.nonequity_markets(), post=NO_2022)["sum"]
     null = era_null(bill)
     L = [

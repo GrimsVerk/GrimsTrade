@@ -33,7 +33,7 @@ counted under W60's mechanism (a second dose, as W53 under W51).
   zero monthly changes gives no dose), minus its own past 60-month mean, demeaned across the
   countries by month. CPI of month m is used at the end of m+1 (every one of these countries
   publishes within m+1; `long_macro.available` codes the 1st of m+2).
-- Outcome: the OECD monthly-average 10-year yield rebuilt as a par bond, minus the local 3-month
+- Outcome: publisher A monthly-average 10-year yield rebuilt as a par bond, minus the local 3-month
   rate (`long_x_build`'s `GOV10-<cc>`, data-long-3), relative to the other countries' mean,
   months **m+3 .. m+14** (averaged yields need data-long-2's one-month gap).
 - Controls own relative excess 12 and 36 months to entry, country dummies; Driscoll-Kraay t by
@@ -128,9 +128,9 @@ on monthly CPI at a twelve-month horizon, relative or absolute.
 
 ## Caveats
 
-- The outcome is built from monthly-average yields (OECD), smoothed and half a month late; the
+- The outcome is built from monthly-average yields (publisher A), smoothed and half a month late; the
   one-month gap removes the overlap with entry but leaves the averaging noise. Long rates are the
-  2025-11-10 vintage (OECD revises them rarely).
+  2025-11-10 vintage (publisher A revises them rarely).
 - BIS CPI is today's vintage of not seasonally adjusted indices (the treatment W60 and
   data-long-4 used). The card called it not revised in substance; that is wrong for at least
   two panel countries. Germany's rebasing to 2020 = 100 (published in early 2023) revised the
@@ -145,7 +145,7 @@ on monthly CPI at a twelve-month horizon, relative or absolute.
   in persistence are small (D's SD 0.076 against the exponent's 0.13), so power is limited.
   Wright's own dose was survey-based inflation uncertainty, not persistence; this lane tests
   W60's dose, not Wright's.
-- The 3-month rate is OECD interbank or call money (IMF T-bill or discount rate in early years),
+- The 3-month rate is publisher A interbank or call money (publisher B T-bill or discount rate in early years),
   not a T-bill everywhere.
 
 ## Count
@@ -156,5 +156,5 @@ family bar p < 0.10 / 125 = 0.0008.**
 
 ## Data size
 
-No new download (0 bytes): BIS CPI (data-long-4), OECD long and short rates via ALFRED
+No new download (0 bytes): BIS CPI (data-long-4), publisher A long and short rates via P8 vintage
 (data-long-3). Runtime about 9 seconds.

@@ -5,8 +5,8 @@ Lane `wide-59` (WIDER, desktop lead), 2026-12-07 (UTC, about 20:00-20:25). Branc
 change to the gym, the daily runner or the live strategies. Train only: no dose month after
 2025-08, French data read to 2025-10. **Downloads 1.8 MB** to `<cache>/wide-59/` (not committed;
 `research/lib/wide59_fetch.py`): Philadelphia Fed RTDSM housing-starts vintages (1.77 MB) and
-seven FRED graph CSVs (47 KB); scratch probes of the same files (about 1.8 MB) in the lead's
-scratch dir. robots.txt read for both hosts (FRED: all allowed but graph images and search,
+seven P8 graph CSVs (47 KB); scratch probes of the same files (about 1.8 MB) in the lead's
+scratch dir. robots.txt read for both hosts (P8: all allowed but graph images and search,
 crawl delay 1 s; philadelphiafed.org: `/api/`, error pages and search disallowed). Generic
 User-Agent. Cached: French factors. **No Yahoo file and no request to any Yahoo host.**
 
@@ -31,9 +31,9 @@ are on the card.
 
 | # | Candidate | Data | Look-ahead | Decision |
 |---|---|---|---|---|
-| S1 | `shelter-share` (Piazzesi, Schneider and Tuzel 2007) | FRED annual PCE housing / PCE 1929-2025 (no monthly housing-only series) | revised NIPA, today's vintage | **W97** |
+| S1 | `shelter-share` (Piazzesi, Schneider and Tuzel 2007) | P8 annual PCE housing / PCE 1929-2025 (no monthly housing-only series) | revised NIPA, today's vintage | **W97** |
 | S2 | `starts-gap` (housing cycle, output-gap premium) | Philadelphia Fed RTDSM vintages 1968-, real time from 1973 | **as known** | **W98** |
-| S3 | durables share (Yogo 2006) | FRED PCEDG 1959- | revised NIPA | not gated (S1's composition class; follow-up dropped after review) |
+| S3 | durables share (Yogo 2006) | P8 PCEDG 1959- | revised NIPA | not gated (S1's composition class; follow-up dropped after review) |
 | S4 | world trade volume (CPB) | monthly from 1991 | heavy revisions | not gated: short; W36's channel |
 | S5 | freight (Cass 1990-, Baltic not keyless) | short | - | parked duplicate of W36 (wide-22 T1) |
 | S6 | SLOOS | quarterly 1990- | low | parked (wide-32, wide-44) |
@@ -44,7 +44,7 @@ are on the card.
 ## Step 2. W97 `shelter-share`
 
 French Mkt-RF of month m+2 (row m enters at the end of m+1) on D(m) = ln s(Y), s = PCE housing
-over total PCE (FRED annual `DHSGRC1A027NBEA` / `PCECA`), Y the latest year known by June of Y+1;
+over total PCE (P8 annual `DHSGRC1A027NBEA` / `PCECA`), Y the latest year known by June of Y+1;
 controls c12, c1, rv; NW 2; 944 rows 1947-01 .. 2025-08; predicted b < 0 (a low housing share,
 high composition risk, a high premium).
 
@@ -104,7 +104,7 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
 ## Limits
 
 - **W97 is revised data, not as known.** The housing share uses today's NIPA vintage (annual and
-  comprehensive revisions, which also re-measure housing services `[memory]`); ALFRED holds older vintages of the annual series, not checked. The June-of-Y+1
+  comprehensive revisions, which also re-measure housing services `[memory]`); P8 vintage holds older vintages of the annual series, not checked. The June-of-Y+1
   delay covers the advance Q4 release (late January) and the July annual revision `[memory]`, but
   pre-1947 years are a later reconstruction never available in real time; they enter only
   earlier-dose calendars and surrogates, not gate rows (rows from 1947). A revision is unlikely
@@ -129,7 +129,7 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
   3 in 3 (2013-11, 2025-11, 2026-01); 4 in 1 (2025-12). The card's list missed 1996-01, 2019-02
   and the lag-3 vintages. A lag of 3 is L = m-2 for row m, inside the staleness rule; the lag-4
   vintage serves a row after 2025-08. No gate row breaks the rule.
-- No monthly housing-only PCE series is on FRED, so W97's dose is annual (Piazzesi, Schneider and
+- No monthly housing-only PCE series is on P8, so W97's dose is annual (Piazzesi, Schneider and
   Tuzel's own frequency); the quarterly cell includes utilities.
 
 ## Counting
@@ -150,7 +150,7 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
 
 - WIDER: S3 durables share (Yogo 2006) **dropped** (lead's call after review: W97's result, a
   slow level whose sign turns after 2001 and in the detrended and quarterly forms, argues against
-  spending a gate on the composition class again). A cross-country housing-starts panel (OECD)
+  spending a gate on the composition class again). A cross-country housing-starts panel (publisher A)
   only if a lead appears; none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, detrending lengths,
   frequencies, vintages or housing aggregates.

@@ -6,7 +6,7 @@ leave one market out (21), leave one decade out (4, by decision quarter), cumula
 drops (up to 5), one re-demeaned cell, an exact FWL decomposition of the band's slopes by
 market, decade and year, and the adopted `panelnull.diagnostic_block`.
 
-No download: W54's cached ALFRED files and French returns through `gatenull5` / `hhcredit1`
+No download: W54's cached P8 vintage files and French returns through `gatenull5` / `hhcredit1`
 (imported, not edited). The cached files are untrusted downloads: run with `python -I`.
 
     uv run python -I research/lib/w54lomo1.py   # -> results/w54-lomo-1.md
@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hhcredit1 as hc  # noqa: E402
 import panelepisodes1 as pe  # noqa: E402
 import panelnull as pn  # noqa: E402
-from snaps import CORP_CREDIT_ALFRED_PIN  # noqa: E402
+from snaps import CORP_CREDIT_P8V_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 BAND = tuple(range(24, 38))  # the 14 shifts with t_k <= -2 on W54's record
@@ -40,7 +40,7 @@ DECADES = (
     ("2010-2024", hc.qi(2010, 1), hc.qi(2024, 3)),
 )
 MAX_CUM = 5
-W54_DIR = CORP_CREDIT_ALFRED_PIN
+W54_DIR = CORP_CREDIT_P8V_PIN
 CHECK = (-1.20, -1.21, 1.34, 21, 3077)  # t, shifted median, SD, rank, rows (corp-credit-1)
 
 

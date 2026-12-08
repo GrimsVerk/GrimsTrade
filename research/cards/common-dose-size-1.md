@@ -30,7 +30,7 @@ absolute outcome with market dummies and DK t, nor the S kill nested per null dr
 
 ## Data and code
 
-No new download. W73's cached inputs only (ALFRED vintages in the cache's `wide-45/`, French
+No new download. W73's cached inputs only (P8 vintages in the cache's `wide-45/`, French
 returns). Code `research/lib/commondosesize1.py`, offline tests `tests/test_commondosesize1.py`.
 Imported from `wide45` (not copied): vintages, `gate_flags`, `prevalence`, `filled`, `only`,
 `common`, `base_rows`, `fit`, `Spec`, `SHIFTS`, `iaaft_doses`, `s_doses`, `acf`, `rank_high`,

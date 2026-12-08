@@ -204,8 +204,8 @@ def test_the_record_says_which_source_each_bar_came_from(tmp_path: Path) -> None
 
 
 def test_a_browser_check_page_is_an_error_not_data() -> None:
-    """Audit D6: on 2026-11-12 stooq.com answered with HTTP 200 and a JavaScript "verify your
-    browser" page. Stooq is no longer asked (robots.txt; DECISIONS, 2026-12-07); the same page
+    """Audit D6: on 2026-11-12 P9's host answered with HTTP 200 and a JavaScript "verify your
+    browser" page. P9 is no longer asked (robots.txt; DECISIONS, 2026-12-07); the same page
     from Yahoo, the ETFs' only source, must fail too, not pass as data."""
     page = (
         b'<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><noscript>This site '

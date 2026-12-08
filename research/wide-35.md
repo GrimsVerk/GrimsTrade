@@ -46,12 +46,12 @@ signed channel (wide-31's S6 convention).
 |---:|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---:|
 | K1 `inflation-memory` | the long memory of US inflation (DFA exponent, the hydrologist's Hurst exponent of the Nile, Hurst 1951; DFA, Peng et al. 1994) sets how long an inflation shock lasts; the more persistent, the more inflation risk a long nominal bond carries, so the term premium and later bond excess returns are higher (Cogley and Sargent 2002/2005 on drifting persistence; Wright 2011 on inflation uncertainty and term premia, sample to 2009 `[memory]`) | pass (b): a premium | pass (CPI does not follow bond prices; the gate still carries the bond's own past returns) | 1 | 2 | 1 (2010-2024 after Wright's sample) | 1 (CPI from 1913, daily 10-year yield from 1962; 1964-1989 for a replication) | 1 | 1, with a risk: persistent inflation came with high yields (1970s-80s), so it may be the yield-level family (`ts-value`, `mortgage-convexity`) in disguise; shown with the yield change as a control | 0 | **7** | 2% |
 | K2 `claims-slowing` | critical slowing down of the labour market: rising lag-1 autocorrelation of weekly initial claims (detrended in a 52-week window) before a recession (ecology early-warning signals; Scheffer et al. 2009, Dakos et al. 2012) | only on a premium reading (shocks that last longer carry a higher premium, b > 0); the ecology reading (a crash warning in public data, b < 0) fails F1 | with controls (claims and the market both follow the cycle) | 0 (two opposite signed channels) | 2 | 1 | 1 (claims weekly from 1967) | 1 | 1 (wide-6 tested CSD on prices only) | -1 | 5 | 1% |
-| K3 `cycle-sync` | phase synchronisation of national business cycles (Kuramoto order parameter, coupled oscillators): a synchronised world diversifies worse, so the world equity premium is higher | pass (b) | with controls | 1 | 2 | 1 | 0 (one world series; OECD CLIs are heavily revised, as-known only via ALFRED in recent years; the cycle phase needs a two-sided filter) | 1 | 1 | -1 | 5 | 1% |
+| K3 `cycle-sync` | phase synchronisation of national business cycles (Kuramoto order parameter, coupled oscillators): a synchronised world diversifies worse, so the world equity premium is higher | pass (b) | with controls | 1 | 2 | 1 | 0 (one world series; publisher A CLIs are heavily revised, as-known only via P8 vintage in recent years; the cycle phase needs a two-sided filter) | 1 | 1 | -1 | 5 | 1% |
 | K4 `contraction-prevalence` | epidemiological prevalence: the share of the 21 markets' economies with rising unemployment as a global bad-times dose for the world premium | pass (b) | with controls | 1 | 2 | 1 | 1 | 1 | 0 (the countercyclical premium of W38 / W59, counted another way; both dead) | -1 | 5 | 1% |
 | K5 `drawdown-prevalence`, `omori-reentry`, `hurst-returns`, `flicker-returns` | the suggested directions on prices | - | fail (transforms of price paths) | - | - | - | - | - | - | - | filtered | - |
 
 **Picked by the rule: K1 `inflation-memory`** (score 7) as **W60**. K2-K4 tie at 5; the
-tie-break (fewest data fetches) goes to K2 (one keyless FRED file), to be gated as W61 only if
+tie-break (fewest data fetches) goes to K2 (one keyless P8 file), to be gated as W61 only if
 time allows after W60 and only with the premium sign (b > 0) fixed on its own card.
 
 ## Step 3. W60 `inflation-memory` gate
@@ -68,7 +68,7 @@ phase or IAAFT by the end-mismatch test; the rule section governs (phase, |end -
 
 ### Data
 
-No new download, so no new host: `CPIAUCNS` (data-long-4's ALFRED vintage 2025-11-10) and
+No new download, so no new host: `CPIAUCNS` (data-long-4's P8 vintage 2025-11-10) and
 `DGS10` (data-long-3's), French factors (2026-11-12). The NSA CPI-U is not revised, so the
 latest vintage is the as-known value; CPI for m is used from the end of m+1.
 
@@ -137,10 +137,10 @@ more offline tests pushed before the first run (145ec87). Result:
 
 ### Data
 
-One new keyless download (host `fred.stlouisfed.org`, robots.txt read first: all robots
-allowed, crawl delay 1 s; two files 2 s apart): `ICSA` and `ICNSA` `fredgraph.csv`, 112,586
-bytes in all, cached under `wide-35/fred/2026-12-02/` (hashes on the card). `ICNSA` was not used
-(the card names why). `ICSA` is the 2026-12-02 vintage, not as-known for any row: each week's seasonally adjusted value uses factors re-estimated up to five years after the week, and the spring-2026 revision (after the 2025-11-30 cut) rewrote about 2021-2025. This departs from `protocol.md`'s macro rule (revised series from ALFRED vintages); the gate fails, so it cannot have produced a pass. A post-review check on the unrevised `ICNSA` with a past-only seasonal adjustment is shown in Step 4. **Smoothing screen** on weekly log ICSA levels: `raw` in
+One new keyless download (host P8's host, robots.txt read first: all robots
+allowed, crawl delay 1 s; two files 2 s apart): `ICSA` and `ICNSA` P8's graph CSV, 112,586
+bytes in all, cached under `wide-35/<P8>/2026-12-02/` (hashes on the card). `ICNSA` was not used
+(the card names why). `ICSA` is the 2026-12-02 vintage, not as-known for any row: each week's seasonally adjusted value uses factors re-estimated up to five years after the week, and the spring-2026 revision (after the 2025-11-30 cut) rewrote about 2021-2025. This departs from `protocol.md`'s macro rule (revised series from P8 vintages); the gate fails, so it cannot have produced a pass. A post-review check on the unrevised `ICNSA` with a past-only seasonal adjustment is shown in Step 4. **Smoothing screen** on weekly log ICSA levels: `raw` in
 all four periods (acf1 of weekly changes -0.32, -0.21, -0.20 in 1967-2019; +0.32 in 2020-2025,
 VR6 1.50, the pandemic jump and its decay, still `raw` by the card thresholds).
 

@@ -2,12 +2,12 @@
 research/cards/wide-58.md).
 
 W95: gold's next-month return ln(G(m+2) / G(m+1)) (datahub monthly average, W90's outcome) on
-D(m) = ln(H(m-3) / H(m-15)), H = world official gold holdings in fine troy ounces (IMF IL
+D(m) = ln(H(m-3) / H(m-15)), H = world official gold holdings in fine troy ounces (publisher B gold
 `RGV_REVS`, country G001); controls c1, c12, v12; NW 2. Predicted b > 0.
 
 W96: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing) on
 D(m) = ln s(m-1) minus the mean of ln s over m-120 .. m-1, s = wage and salary disbursements
-(FRED A576RC1) over PCE; controls c12, c1, rv; NW 2. Predicted b > 0.
+(P8 A576RC1) over PCE; controls c12, c1, rv; NW 2. Predicted b > 0.
 
 Gate machinery (ranks, nulls, dry-run head) comes from `wide55.py`; the fit from `wide28.fit`.
 
@@ -33,7 +33,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+import p8sub  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import (  # noqa: E402
@@ -52,15 +53,15 @@ from wide55 import (  # noqa: E402
     run_gate,
 )
 
+from grimstrade import privdata  # noqa: E402
+
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED95, SEED96 = 5695, 5696
-IMF_WORLD = "wide-58/imf/rgv-G001.csv"
-IMF_COUNTRIES = "wide-58/imf/rgv-GX010.csv"
-FRED_WAGES = "wide-58/fred/fred-A576RC1.csv"
-FRED_PCE = "wide-58/fred/fred-PCE.csv"
-FRED_LSHARE = "wide-58/fred/fred-PRS85006173.csv"
+P8_WAGES = p8path("wide-58/<P8>/<P8>-A576RC1.csv")
+P8_PCE = p8path("wide-58/<P8>/<P8>-PCE.csv")
+P8_LSHARE = p8path("wide-58/<P8>/<P8>-PRS85006173.csv")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 LAST_DOSE = mi(2025, 8)  # no dose month after the last gate row is read
@@ -68,7 +69,7 @@ LAST_DOSE = mi(2025, 8)  # no dose month after the last gate row is read
 # --- inputs ---
 
 
-def parse_imf(text: str, first: int = mi(1957, 1), last: int = LAST_DOSE) -> dict[int, float]:
+def parse_pubb(text: str, first: int = mi(1957, 1), last: int = LAST_DOSE) -> dict[int, float]:
     """Month index -> holdings (fine troy ounces, millions), monthly part of the series only."""
     csv.field_size_limit(10**7)
     out: dict[int, float] = {}
@@ -80,7 +81,7 @@ def parse_imf(text: str, first: int = mi(1957, 1), last: int = LAST_DOSE) -> dic
     return out
 
 
-def parse_fred_csv(text: str) -> dict[date, float]:
+def parse_p8_csv(text: str) -> dict[date, float]:
     out: dict[date, float] = {}
     for r in csv.reader(text.splitlines()[1:]):
         if len(r) == 2 and r[1] not in ("", "."):
@@ -158,8 +159,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     # ---- W95
-    hw = parse_imf((root / IMF_WORLD).read_text())
-    hc = parse_imf((root / IMF_COUNTRIES).read_text())
+    hw = parse_pubb((root / privdata.text("P13", "gold_world")).read_text())
+    hc = parse_pubb((root / privdata.text("P13", "gold_countries")).read_text())
     d95 = vault_dose(hw)
     gold = parse_gold((root / GOLD_FILE).read_text())
     spec95 = Spec(h=1, lags=2, ctrl=("c1", "c12", "v12"), first=0, last=10**9)
@@ -167,14 +168,15 @@ def main() -> None:  # pragma: no cover - needs the cache
     g95 = Gate("W95", "vault-flow", rows95, d95, SEED95, SHIFTS, spec95, 1, m_label,
                lambda m: m_end(m))  # fmt: skip
     head95 = [
-        f"IMF IL RGV_REVS World months {m_label(min(hw))} .. {m_label(max(hw))} ({len(hw)}); "
+        f"publisher B gold holdings World months {m_label(min(hw))} .. {m_label(max(hw))} "
+        f"({len(hw)}); "
         f"countries-only (GX010) {len(hc)}",
         *dose_head(g95, (date(2000, 1, 1), date(2009, 1, 1)), ("c12", "v12")),
     ]
 
     # ---- W96
-    wages = monthly(parse_fred_csv((root / FRED_WAGES).read_text()))
-    pce = monthly(parse_fred_csv((root / FRED_PCE).read_text()))
+    wages = monthly(parse_p8_csv((root / P8_WAGES).read_text()))
+    pce = monthly(parse_p8_csv((root / P8_PCE).read_text()))
     share = {k: wages[k] / pce[k] for k in wages if k in pce}
     d96 = wage_dose(share)
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -186,7 +188,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     g96 = Gate("W96", "wage-cover", rows96, d96, SEED96, SHIFTS, spec96, 1, m_label,
                lambda m: m_end(m + 1))  # fmt: skip
     head96 = [
-        f"FRED A576RC1 / PCE months {m_label(min(share))} .. {m_label(max(share))} "
+        f"P8 A576RC1 / PCE months {m_label(min(share))} .. {m_label(max(share))} "
         f"({len(share)}); French Mkt-RF to {m_label(max(mkt))}",
         *dose_head(g96, (date(2001, 8, 1), date(2009, 1, 1)), ("c12", "rv")),
     ]
@@ -228,7 +230,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c96.append(f"3. no controls: {cell(g96, spec=replace(spec96, ctrl=()))}")
     lsh = {
         d: v
-        for d, v in parse_fred_csv((root / FRED_LSHARE).read_text()).items()
+        for d, v in parse_p8_csv(p8sub.read_copy(root, P8_LSHARE)).items()  # BLS
         if mi(d.year, d.month) + 2 <= LAST_DOSE
     }
     c96.append(f"4. BLS labour share, 40-quarter detrend: {cell(g96, dose=lshare_dose(lsh))}")

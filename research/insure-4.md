@@ -9,7 +9,7 @@ before any number). Tables: [`results/insure-4.md`](results/insure-4.md). Code:
 
 ## The answer on one screen
 
-**Rule: when `tsmom12` says in, hold the S&P 500 as CBOE's PPUT (index plus a monthly 5%
+**Rule: when `tsmom12` says in, hold the S&P 500 as protective-put index (P10 g) (index plus a monthly 5%
 out-of-the-money put); when out, bills. It is worse than `tsmom12` on Sharpe (0.47 against
 0.58, paired z -1.67: "worse than `tsmom12`" by the card's rule, just past the -1.645 line) and
 far from the bar (z >= 4.70). It does add the fast-crash cover trend lacks and has by far the
@@ -20,18 +20,18 @@ nearly the whole price of holding the puts always, not half of it.**
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Hold S&P 500 (total return) | 11.1% | - | 0.50 (0.17) | 55% | - | - | - |
 | `tsmom12` (cash at bills) | 10.8% | 0.37 | 0.58 (0.17) | 33% | 0.56 | **0.02** | 1.05 |
-| PPUT alone | 8.0% | 3.14 | 0.41 (0.17) | 42% | 0.37 | 0.28 | 1.60 |
-| **PPUT while trend is in, bills when out** | **7.8%** | **3.29** | **0.47 (0.17)** | **19%** | **0.73** | **0.15** | **1.32** |
+| protective-put index (P10 g) alone | 8.0% | 3.14 | 0.41 (0.17) | 42% | 0.37 | 0.28 | 1.60 |
+| **protective-put index (P10 g) while trend is in, bills when out** | **7.8%** | **3.29** | **0.47 (0.17)** | **19%** | **0.73** | **0.15** | **1.32** |
 | same, 10 bps a side per switch | 7.7% | 3.38 | 0.46 | 19% | 0.73 | 0.16 | 1.33 |
 | same, idle cash at 0 | 7.3% | 3.83 | 0.42 | 23% | 0.71 | 0.18 | 1.38 |
 
 Paired Sharpe test against `tsmom12` (above bills, stationary bootstrap of daily excess
 returns, 2,000 draws, seed 0): d = -0.110, SE 0.066, **z -1.67** (mean block 21 sessions);
-block 63: SE 0.063, z -1.74. Robustness: 10 bps a side z -1.80, cash at 0 z -2.39. Against PPUT
+block 63: SE 0.063, z -1.74. Robustness: 10 bps a side z -1.80, cash at 0 z -2.39. Against protective-put index (P10 g)
 alone +0.06 (z +0.70), against holding -0.03 (z -0.26): no difference shown.
 
-- **Fast crashes: covered.** 1987 -11.0% (trend -33.0%, PPUT -11.0%: trend was fully in, so
-  the rule is PPUT); 2020 -6.4% (trend -19.8%, PPUT -11.8%: trend got out partway and the puts
+- **Fast crashes: covered.** 1987 -11.0% (trend -33.0%, protective-put index (P10 g) -11.0%: trend was fully in, so
+  the rule is protective-put index (P10 g)); 2020 -6.4% (trend -19.8%, protective-put index (P10 g) -11.8%: trend got out partway and the puts
   covered the part it was in). The rule lost less than `tsmom12` in both, so by the card it
   "adds fast-crash cover". Also in the other falls where trend stayed in: 1998 -12% (trend
   -19%), 2010 -8% (-16%), 2011 -11% (-19%), 2025 -11% (-17%). In the slow bear markets it is
@@ -42,15 +42,15 @@ alone +0.06 (z +0.70), against holding -0.03 (z -0.26): no difference shown.
   Net of the year after each low it is no better than trend (mean -0.1 against +0.3 log points).
 - **Why the prior was wrong.** The card expected the put bill to scale with the time in the
   market (70-75% by the card, measured 82%), i.e. roughly 2 points a year. It cost more: CAGR
-  3.29 points behind holding, 2.9 behind `tsmom12`, slightly more than PPUT held always (3.14).
-  Diagnostic (computed after the run, no row): PPUT's log return minus holding's was about
+  3.29 points behind holding, 2.9 behind `tsmom12`, slightly more than protective-put index (P10 g) held always (3.14).
+  Diagnostic (computed after the run, no row): protective-put index (P10 g)'s log return minus holding's was about
   -3.3 points a year while trend was in and -1.1 while it was out (rates per year spent in each
   state; as contributions to the full-period gap of -2.87 they are -2.67 and -0.20, review of
   #165). The puts pay off mainly in bear markets, which is when trend is already out; holding
   them only while invested keeps the time where they bleed fastest, while they bled less,
   about a third the rate, while trend was out. Trend and puts insure the same slow falls twice, and only the fast falls are not
   doubled.
-- **What it buys.** Worst loss 19% (trend 33%, PPUT 42%, holding 55%) and CAGR / worst loss 0.42
+- **What it buys.** Worst loss 19% (trend 33%, protective-put index (P10 g) 42%, holding 55%) and CAGR / worst loss 0.42
   against trend's 0.33. That is a lower-risk profile, not a better one: the Sharpe is lower.
   Whether trend held at a lower fixed exposure (or vol-targeted) reaches the same worst loss
   at a higher CAGR was not tested here (see Next).
@@ -61,7 +61,7 @@ alone +0.06 (z +0.70), against holding -0.03 (z -0.26): no difference shown.
   The Sharpe verdict rests on z -1.67, just past the card's -1.645 line at block 21 (-1.74 at
   block 63): "worse" is the card's label, but "no better, likely worse" is the honest reading.
   Every robustness form is worse still. Nothing near a positive z, let alone 4.70.
-- **PPUT is an index.** No fees, no bid-ask on the puts: a real put buyer pays more. Entering
+- **protective-put index (P10 g) is an index.** No fees, no bid-ask on the puts: a real put buyer pays more. Entering
   mid-month buys the put the index bought at its last roll (third Friday), marked at its price;
   its strike can then be far from 5% out of the money. Only 13 of the 44 switches fell on a
   roll Friday. The 10 bps-a-side robustness (a rough allowance for the put's spread when
@@ -69,19 +69,19 @@ alone +0.06 (z +0.70), against holding -0.03 (z -0.26): no difference shown.
   index.
 - **No look-ahead.** The in/out state is insure-3's `tsmom12` (the record's rule): decided at a
   Friday's close from closes up to it, applied from the next session; the switch happens at
-  PPUT's closing level that Friday. Tests: changing every S&P 500 price after a decision Friday
-  leaves positions and returns through the next Friday unchanged; PPUT's levels never move a
-  position; with the plain total return in place of PPUT the rule equals insure-3's `tsmom12`
+  protective-put index (P10 g)'s closing level that Friday. Tests: changing every S&P 500 price after a decision Friday
+  leaves positions and returns through the next Friday unchanged; protective-put index (P10 g)'s levels never move a
+  position; with the plain total return in place of protective-put index (P10 g) the rule equals insure-3's `tsmom12`
   (also asserted on the real data in the run).
 - **Order of steps.** Card pushed (a33e2ed), then script and tests pushed (c35d99b), then the
   one run (ab284f2). The one-line diagnostic above was computed after the run and is labelled
   so. insure3.py gained one line (`chk["pos"]`, the window positions); its results are unchanged.
-- **Data and terms.** As insure-3: raw CBOE and Yahoo levels stay in the git-ignored cache;
+- **Data and terms.** As insure-3: raw P10 and Yahoo levels stay in the git-ignored cache;
   only statistics are committed.
 
 ## Count and bar
 
-- `tries.md`: 3 rows, idea `insure-4`: `tsmom12-pput-bills@insure4` (`variant`, train; file
+- `tries.md`: 3 rows, idea `insure-4`: `tsmom12-protput-bills@insure4` (`variant`, train; file
   convention Sharpe 0.75 against insure-3's `tsmom12` row 0.80), and the two robustness forms.
   Baselines already have insure-3 rows.
 - Bar (BAR.md, rows through 2026-11-24 20:01): 3,855 tries, N 1,083 for a new pick, N_eff 500,

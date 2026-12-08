@@ -183,7 +183,7 @@ there (the only later change is a ruff-required ternary). Family count unchanged
   Journal of Empirical Finance 13(1), pp. 1-23, DOI 10.1016/j.jempfin.2005.06.001 (Crossref).
   `[pages read]` pp. 1-14 of the authors' accepted version
   (<https://personal.lse.ac.uk/yuan/papers/lunar.pdf>).
-  - 48 countries, January 1973 to July 2001 (Datastream). A full-moon period is the full-moon
+  - 48 countries, January 1973 to July 2001 (a commercial database). A full-moon period is the full-moon
     day plus N days either side (N = 7: the 15-day window; N = 3: the 7-day window); new-moon
     periods likewise.
   - Equal-weighted global portfolio: new-moon minus full-moon periods 40.3 bps per lunar cycle

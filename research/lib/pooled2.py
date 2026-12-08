@@ -5,7 +5,7 @@ pooled-1's 41 equity markets. Card: research/cards/pooled-2.md. Engine: pooled2_
     uv run python -I research/lib/pooled2.py --log           # the one real run (+ tries rows)
 
 Data (read-only, nothing after 2025-10-31 parsed): the data-long-3 cache through
-`long_x_build` (ALFRED daily yields, bills and H.10 rates; `panel()` for the monthly series),
+`long_x_build` (P8 vintage daily yields, bills and H.10 rates; `panel()` for the monthly series),
 datahub gold (`long_gold`), and pooled-1's equity inputs through `pooled1.load_all()` (Ken French,
 insure-2's Yahoo indices, `research/data/adj/<ETF>.csv`, git-ignored). Cache root from
 `research/macro.local.json` (git-ignored) or GRIMSTRADE_DATA.
@@ -100,12 +100,12 @@ def _ord(ds: list[date]) -> np.ndarray:
 def load_bonds() -> list[Spec]:
     import long_x_build as lb
 
-    bill = lb.alfred("DTB3")
+    bill = lb.p8v("DTB3")
     bd = _ord([d for d, _ in bill])
     bv = np.array([v for _, v in bill])
     out = []
     for name, (sid, mat) in US_BONDS.items():
-        y = _tail_after_gap(lb.alfred(sid))
+        y = _tail_after_gap(lb.p8v(sid))
         y = [(d, v) for d, v in y if d.toordinal() >= bd[0]]
         r = lx.bond_returns(y, mat)
         lv = [100.0]
@@ -135,7 +135,7 @@ def load_fx_daily() -> list[Spec]:
     out = []
     for cur in FX_DAILY:
         sid = lb.FX_ID[cur]
-        spot = [(d, v) for d, v in lx.usd_per_unit(lb.alfred(sid), lx.FX_QUOTE[sid][1])]
+        spot = [(d, v) for d, v in lx.usd_per_unit(lb.p8v(sid), lx.FX_QUOTE[sid][1])]
         spot = [(d, v) for d, v in spot if d >= FLOAT_FROM]
         fr = dict(lb.short_rate(lb.CC[cur])[0])
         steps = []
@@ -649,7 +649,7 @@ def main() -> None:
     for label, kw, sets in (
         ("costs x2", {"cost_mult": 2.0}, ("judged", "COM8")),
         ("FX signal on spot only", {"spot_signal": True}, ("judged", "FX9")),
-        ("GOV10 gap 3 (strict OECD publication)", {"gov_gap": 3}, ("judged", "GOV9")),
+        ("GOV10 gap 3 (strict publisher A publication)", {"gov_gap": 3}, ("judged", "GOV9")),
     ):
         pdx = point_D(run_specs(specs, **kw))
         for s in sets:

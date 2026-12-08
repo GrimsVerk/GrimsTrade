@@ -1,7 +1,7 @@
 # jst-credit-smooth-1 results (run 2026-12-02 22:10 UTC)
 
 Card: `research/cards/jst-credit-smooth-1.md`. Code: `research/lib/jstcreditsmooth1.py`.
-JST R6 (CC BY-NC-SA 4.0): statistics only. BIS via FRED (cached 2026-12-02, latest
+JST R6 (CC BY-NC-SA 4.0): statistics only. BIS via P8 (cached 2026-12-02, latest
 vintage). Annual BIS = Q4 unless stated. Credit/GDP in % of GDP.
 
 ## 1. Linearity: share of years that are interpolated years (near-linear runs >= 2)

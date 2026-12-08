@@ -8,7 +8,7 @@ balance sheets.
 
 What had been read before this card (coverage only; dates, counts and file sizes, no values):
 
-- **FRED graph CSVs** (`fred.stlouisfed.org/robots.txt` read 2026-12-07: every agent allowed
+- **P8 graph CSVs** (P8's robots.txt read 2026-12-07: every agent allowed
   except graph images, the graph landing page, search and widgets; crawl delay 1 s kept), probes
   to the lead's scratch dir (prefixed `wide-60`): `INVEST` (securities in bank credit), `USGSEC`
   (Treasury and agency securities), `LOANS` (loans and leases in bank credit), `BUSLOANS` (C&I
@@ -16,9 +16,9 @@ What had been read before this card (coverage only; dates, counts and file sizes
   1973-); `LTDACBM027SBOG` (large time deposits), `DPSACBM027SBOG` (deposits),
   `H8B3094NCBAM` (borrowings), `CASACBM027SBOG` (cash assets), monthly 1973-01 .. 2026-10 (646
   each); `COMPAPER` (commercial paper, weekly 2001-01 ..); Z.1 `BOGZ1FL664090005Q`,
-  `BOGZ1FL664190005Q` (security brokers and dealers, quarterly 1945Q4 .. 2026Q2). Two FRED series
+  `BOGZ1FL664190005Q` (security brokers and dealers, quarterly 1945Q4 .. 2026Q2). Two P8 series
   pages read for their titles only.
-- **ALFRED** (`alfred.stlouisfed.org/robots.txt` read: as FRED, crawl delay 2 s kept): vintages of
+- **P8 vintage** (P8's robots.txt read: as P8, crawl delay 2 s kept): vintages of
   `INVEST`, `LOANS` at 1985-01-31, 1995-01-31 (empty: no vintage yet), 2000-01-31 (history
   1973-01 .. 1999-12), 2005-01-31 (1947-01 .. 2004-12), 2010-01-31 (1947-01 .. 2009-12). So the
   vintage dated the last day of month m+1 holds month m. Printed: column names, first and last
@@ -27,7 +27,7 @@ What had been read before this card (coverage only; dates, counts and file sizes
   wide-59). No Yahoo file is used; **no request to any Yahoo host**.
 
 Downloads planned (under `<cache>/wide-60/`, not committed, by `research/lib/wide60_fetch.py`):
-six FRED CSVs (about 0.1 MB) and ALFRED monthly vintages 2000-01-31 .. 2025-09-30 of the same six
+six P8 CSVs (about 0.1 MB) and P8 vintage monthly vintages 2000-01-31 .. 2025-09-30 of the same six
 series (12 vintages a request, about 160 requests, a few MB). Sizes go in the record.
 
 ## Brief and spent directions
@@ -35,9 +35,9 @@ series (12 vintages a request, about 160 requests, a few MB). Sizes go in the re
 The financial system's plumbing and balance sheets, as state variables with a risk-premium
 reading. Grepped `gate-null.md`, `ideas.md`, the wide records and cards on 2026-12-07 for H.8,
 bank credit, loans and leases, securities, commercial paper, money-market fund, MMF, bid-to-cover,
-auction, tail, maturity, bill share, margin debt, FINRA, mutual-fund flow, ICI, deposit, M2,
+auction, tail, maturity, bill share, margin debt, FINRA, mutual-fund flow, P7, deposit, M2,
 reserves, TGA, repo, SLOOS, issuance, Greenwood, Vayanos, C&I. Spent and not redone: margin debt
-(W33 `margin-susceptibles`; wide-29 Q3 data-blocked), fund flows (wide-30 Q5, ICI not keyless),
+(W33 `margin-susceptibles`; wide-29 Q3 data-blocked), fund flows (wide-30 Q5, P7 not keyless),
 money-market fund assets (wide-56 M12, filtered as "cash on the sidelines"), Treasury auction
 bid-to-cover (W9, W88 and wide-56 M2: the inventory premium), debt maturity and the bill share
 (W91, wide-55 P8), the Fed's balance sheet and M2 (`liquidity`, W91), foreign custody and TIC
@@ -52,9 +52,9 @@ survey (parked by wide-32 and wide-44), Treasury settlement fails (W58). Nobody 
 
 | # | Candidate | Data (keyless, robots, length) | Look-ahead risk | Decision |
 |---|---|---|---|---|
-| S1 | `bank-safe-share`: Treasury and agency securities over bank credit, against its own past ten years (banks' flight to safe assets) | FRED H.8 monthly 1947-01 .. (958 months) | revised (benchmarks, break adjustment); ALFRED vintages from 2000-01, so as known 2000- only; month m out in the H.8 release in the second week of m+1 `[memory]`, inside the vintage dated the end of m+1 (checked, dates only) | **W99** |
-| S2 | `noncore-funding`: large time deposits plus borrowings over deposits plus borrowings, against its own past ten years (Hahm, Shin and Shin's noncore liabilities) | FRED H.8 monthly 1973-01 .. (646 months) | as S1 | **W100** |
-| S3 | commercial paper volume / the financing mix (Kashyap, Stein and Wilcox 1993 `[memory]`) | FRED `COMPAPER` weekly from 2001 only | low | not gated: short (< 25 years) |
+| S1 | `bank-safe-share`: Treasury and agency securities over bank credit, against its own past ten years (banks' flight to safe assets) | P8 H.8 monthly 1947-01 .. (958 months) | revised (benchmarks, break adjustment); P8 vintages from 2000-01, so as known 2000- only; month m out in the H.8 release in the second week of m+1 `[memory]`, inside the vintage dated the end of m+1 (checked, dates only) | **W99** |
+| S2 | `noncore-funding`: large time deposits plus borrowings over deposits plus borrowings, against its own past ten years (Hahm, Shin and Shin's noncore liabilities) | P8 H.8 monthly 1973-01 .. (646 months) | as S1 | **W100** |
+| S3 | commercial paper volume / the financing mix (Kashyap, Stein and Wilcox 1993 `[memory]`) | P8 `COMPAPER` weekly from 2001 only | low | not gated: short (< 25 years) |
 | S4 | broker-dealer asset growth (Adrian, Moench and Shin 2010 `[memory]`) | Z.1 quarterly 1945Q4 .. | revised Z.1, today's vintage | not gated: quarterly (the brief asks for a monthly state); follow-up, and S1's mechanism |
 | S5 | Treasury auction tails | fiscaldata 1979-; a tail needs the when-issued yield, not keyless | - | not gated: data; bid-to-cover killed in other words (W9, W88) |
 | S6 | excess bond premium (Gilchrist and Zakrajsek 2012 `[memory]`) | Fed CSV monthly 1973- `[memory]`, not probed | **look-ahead**: the premium is a residual re-estimated on the full sample at each release `[memory]` | not gated: look-ahead; a credit-spread price, not a balance-sheet quantity |
@@ -94,7 +94,7 @@ follows the credit cycle), so the market's own past return and volatility are co
   (h = 1). **Controls** (wide-28's): c12 = sum of Mkt-RF over m-10 .. m+1; c1 = Mkt-RF of m+1;
   rv = ln of the summed squared daily Mkt-RF over m-1 .. m+1; constant. **NW t, 2 lags.**
 - **Dose from the H.8 month m** (published in the second week of m+1, before the row's entry),
-  **today's FRED series** in the gate (revised data; the as-known ALFRED dose is shown cell 2).
+  **today's P8 series** in the gate (revised data; the as-known P8 vintage dose is shown cell 2).
 - **Detrended form, frozen:** D(m) = ln x(m) minus the mean of ln x(u) over u = m-120 .. m-1 (all
   121 months present), x the share. The shares have long one-way drifts (banks' war-era
   Treasuries in 1947, deregulation of large CDs in 1973), so the level is a shown cell, not the
@@ -118,13 +118,13 @@ follows the credit cycle), so the market's own past return and volatility are co
 ## W99 `bank-safe-share` (frozen)
 
 - **Share.** x(m) = USGSEC(m) / (INVEST(m) + LOANS(m)): Treasury and agency securities over bank
-  credit (securities plus loans and leases), all commercial banks, seasonally adjusted, FRED
+  credit (securities plus loans and leases), all commercial banks, seasonally adjusted, P8
   today's vintage.
 - **Dose.** D(m) as above, defined from 1957-01. **Predicted b > 0.**
 - **Rows.** m from **1965-08** (the first m whose D(m - 103) is defined) to **2025-08**. Seed
   **5699**. Mid-sample regime cut **1995-08-01**.
 - **Shown cells (not gating).** 1. Horizon 12 months (Mkt-RF of m+2 .. m+13), NW 12. 2. As known:
-  D(m) from the ALFRED vintage dated the last day of m+1 (the newest month in that vintage must be
+  D(m) from the P8 vintage dated the last day of m+1 (the newest month in that vintage must be
   m or m-1, used as "x(m)"), rows 2000-01 .. 2025-08; and today's dose on the same rows (2b). 3.
   All securities: INVEST / (INVEST + LOANS) as x. 4. No controls. 5. Rows 1965-08 .. 1995-07 /
   1995-08 .. 2025-08. 6. Without rows 2008-09 .. 2009-06. 7. Level: ln x(m).
@@ -135,12 +135,12 @@ follows the credit cycle), so the market's own past return and volatility are co
 
 - **Share.** x(m) = (LTD(m) + BOR(m)) / (DEP(m) + BOR(m)): LTD large time deposits
   (`LTDACBM027SBOG`), DEP deposits (`DPSACBM027SBOG`), BOR borrowings (`H8B3094NCBAM`), all
-  commercial banks, FRED today's vintage (deposits seasonally adjusted; borrowings as FRED serves
+  commercial banks, P8 today's vintage (deposits seasonally adjusted; borrowings as P8 serves
   them).
 - **Dose.** D(m) as above, defined from 1983-01. **Predicted b < 0.**
 - **Rows.** m from **1991-08** to **2025-08**. Seed **5700**. Mid-sample regime cut
   **2008-08-01**.
-- **Shown cells (not gating).** 1. Horizon 12 months, NW 12. 2. As known from ALFRED (as W99's
+- **Shown cells (not gating).** 1. Horizon 12 months, NW 12. 2. As known from P8 vintage (as W99's
   cell 2), rows 2000-01 .. 2025-08; 2b today's dose on the same rows. 3. Large time deposits only:
   LTD / DEP as x. 4. No controls. 5. Rows 1991-08 .. 2008-07 / 2008-08 .. 2025-08. 6. Without rows
   2008-09 .. 2009-06. 7. Level: ln x(m).
@@ -177,7 +177,7 @@ note. Shown cells are reported in the gate row and the results file, not as sepa
 
 ## Addendum before any number (2026-12-07, about 20:55 UTC; data coverage only)
 
-The fetch showed that ALFRED holds no vintage of W100's three series before their H.8 renaming:
+The fetch showed that P8 vintage holds no vintage of W100's three series before their H.8 renaming:
 the first month-end vintages are **2012-08** for `LTDACBM027SBOG` and `DPSACBM027SBOG` and
 **2019-08** for `H8B3094NCBAM` (found by bisection on HTTP status codes; no value read). W99's
 three series have vintages from 2000-01, as carded. So W100's shown cell 2 (as known, the full

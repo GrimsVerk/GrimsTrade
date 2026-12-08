@@ -5,7 +5,7 @@ Do a country's 10-year government bonds earn more over local bills, relative to 
 countries' bonds, in the twelve months after its inflation shows more long memory than theirs?
 Dose: the DFA-1 exponent of trailing-seasonally-adjusted monthly CPI inflation over 120 months,
 minus its own past 60-month mean, demeaned across countries by month. Row m uses CPI through m,
-enters at the end of m+1; outcome: relative excess return months m+3 .. m+14 (averaged OECD
+enters at the end of m+1; outcome: relative excess return months m+3 .. m+14 (averaged publisher A
 yields need the one-month gap). Predicted b > 0 (ranks on t).
 
     DRY=1 uv run python -I research/lib/inflmemxc1.py   # counts, acf, screen, regime lines
@@ -250,7 +250,7 @@ def load() -> tuple[Panel, Panel, Panel, Panel]:  # pragma: no cover - needs the
     sr: Panel = {}
     for c in WITH_US:
         cpi[c] = {mi(d.year, d.month): v for d, v in lmb.cpi(c) if mi(d.year, d.month) <= CPI_LAST}
-        ys = lx.consecutive(lxb.alfred(f"IRLTLT01{c}M156N"))
+        ys = lx.consecutive(lxb.p8v(f"IRLTLT01{c}M156N"))
         short = lxb.us_short() if c == "US" else lxb.short_rate(c)[0]
         s = {mi(d.year, d.month): v for d, v in short}
         bond = lx.bond_returns(ys, 10.0, monthly=True)

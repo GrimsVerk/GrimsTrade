@@ -46,13 +46,13 @@ cross-asset momentum (bond-to-stock lead-lag; `xtsmom` dead, survey-3); Goyal-We
 2024 (survey-2026-11 item 14); Kelly-Malamud-Zhou and Nagel's reply (survey-2026-11 items 22,
 23); Etula et al. "dash for cash" (survey-2026-11 E3); Greenwood-Vayanos duration supply
 (wide-12 D4); Cieslak-Morse-Vissing-Jorgensen (`fomc-cycle`); GPR index (W25); foreign official
-custody flows (W23); COT hedging pressure (W22); Z.1 margin receivables (W33); ICI fund flows,
+custody flows (W23); COT hedging pressure (W22); Z.1 margin receivables (W33); P7 fund flows,
 ETF shares outstanding, FINRA margin debt (filtered F2 by `data-wide-1.md`); EPU daily
 (`data-wide-1.md` row 5, scored 3, "heavily studied, fails unseen"); news-implied volatility
 (wide-15 X10, filtered); the Fed balance sheet, M2, credit spread, curve inversion, real rate,
 oil, 10-year yield gates (`macro-1`, `yt-1`, all dead); `ts-carry` (stock and bond carry, dead);
 `rebalance-pressure` (month-end stock/bond leader, dead); `dealer-backlog` (auction dealer
-share, dead); `vix`, `vrp`, `usd_13w` (screened in `info-1`/`slow-1`; `usd-1`).
+share, dead); `iv`, `vrp`, `usd_13w` (screened in `info-1`/`slow-1`; `usd-1`).
 
 ## What is new, item by item
 
@@ -117,8 +117,8 @@ Returns", Journal of Finance 69(6), 2014; Adrian, Moench and Shin, NY Fed Staff 
   (AEM); the **level** of broker-dealer leverage predicts low future returns on stocks,
   Treasuries and corporate bonds, also out of sample (AMS).
 - Data: Z.1 security brokers and dealers, total assets and liabilities, quarterly from 1952,
-  keyless via FRED's graph CSV (as W33 did); published about ten weeks after the quarter and
-  revised (real-time vintages: ALFRED, partly).
+  keyless via P8's graph CSV (as W33 did); published about ten weeks after the quarter and
+  revised (real-time vintages: P8 vintage, partly).
 - Post-sample: about 2013-2025 (about 50 quarters). Pre-sample: 1952-1967 for AEM's 1968 start.
 - F1 pass (b); F2 with controls (dealer assets are marked to market). Haddad-Muir (I2): weak in
   equities. Power: one quarterly series, about 30 unseen years: **dead on power.**
@@ -212,8 +212,8 @@ pp. 347-387.** `[abstract]`
 ### (e) Carry and term structure beyond carry-2 / carry-3
 
 No 2022-2026 time-series carry or term-structure predictor for the six assets turned up that
-is not `ts-carry` (stock and bond carry, dead), the curve gates (dead), the VIX term structure
-(`vix_term` in `info-1`) or crypto funding (`carry-2`/`carry-3`, held-out fail). Du-Hebert-Li
+is not `ts-carry` (stock and bond carry, dead), the curve gates (dead), the US equity implied-volatility index (P10 a) term structure
+(`iv_term` in `info-1`) or crypto funding (`carry-2`/`carry-3`, held-out fail). Du-Hebert-Li
 (I6) is the one new term-structure paper, and it reduces to the term spread. Commodity basis
 and currency carry need assets the gym does not hold. **Nothing new listed.**
 
@@ -259,10 +259,10 @@ that variant).
 **M2. Bianchi, Buchner and Tamoni, "Bond Risk Premiums with Machine Learning", RFS 34(2), 2021,
 pp. 1046-1089; corrigendum with Hoogteijling, RFS 34(2), 2021, pp. 1090-1103.** `[abstract,
 search summary]`
-- Claim: neural networks on 128 FRED-MD series plus forward rates predict bond excess returns
+- Claim: neural networks on 128 P8-MD series plus forward rates predict bond excess returns
   out of sample. The corrigendum: the original used data not available in real time; with
   real-time macro data the out-of-sample gain shrinks, and only the neural net stays significant.
-- Data: FRED-MD vintages (monthly since 1999, keyless) `[memory]`. Target: TLT, a single timing
+- Data: P8-MD vintages (monthly since 1999, keyless) `[memory]`. Target: TLT, a single timing
   signal. Closest tries: `ml-linear`, `ml-gbm` and the other `ml-*` (dead), `slow-1` (49
   inputs at 4 and 13 weeks, none passes), `y10`, `yield-curve`.
 - F2 fails for the forward-rate inputs (bond prices), passes for macro. **Dead on power**, and
@@ -281,7 +281,7 @@ vintages are used, so any card here must use vintages or the second lag, as Melo
   the same paper opened.
 - `biopen.bi.no` (AMP's open-access copy): DNS lookup failed from this machine.
 - `www.wu.ac.at` (Jeanneret-Sokolovski PDF): TLS error on a plain script fetch.
-- The fetch tool returns binary PDF for EDHEC, Manela's slides and NBER; text came from a
+- The fetch tool returns binary PDF for EDHEC, Manela's slides and publisher D; text came from a
   local `pdftotext` of the saved file.
 - Paywalled: RFS, JF, Management Science, QJE, JFE publisher pages. SSRN not tried (earlier
   surveys record 403).
@@ -295,13 +295,13 @@ vintages are used, so any card here must use vintages or the second lag, as Melo
 | 1 | `consumption-cycle` | M1 (JF 2020; WP 2022; JFE 2015) | pass (premium) | pass with controls (wealth feedback) | none (no consumption predictor tried) | JST `rconsbarro` 1870- (cached); Philly Fed real-time vintages | **1870-1946, 17 countries** (US after 2020 mostly in-sample for Favero et al.) | no: gate is kill-only (smallest p 0.048); pick: no | **top 1** (kill-only gate) |
 | 2 | `bank-capital-premium` | I2, I5 theory; JST `lev` (Jorda et al. 2021 used it for crises only) | pass (premium) | pass with controls (loan losses follow falls) | none; W33 is margin receivables | JST `lev` 1870- (cached) | no return test on this dose found (Baron-Muir used asset growth) | no: gate is kill-only (smallest p 0.024; slow, trending dose; Haddad-Muir expect little in equities); pick: no | **top 2** (kill-only gate) |
 | 3 | `credit-boom-leverage` | I3 (MS 2022), Baron-Xiong (QJE 2017), I1 (RFS 2022) | **contested** (premium vs neglected crash risk; wide-21 S11 filtered F1) | with controls | wide-21 S11 `paris-law-credit` (filtered F1) | JST `tloans`/`gdp`; BIS credit-to-GDP | 2016-2025 only | no (15-25 effective years) | parked (kill-only) |
-| 4 | `dealer-leverage` | I4 (JF 2014; NY Fed SR 422/625) | pass | with controls (assets marked to market) | W33 (same Z.1 table, other dose) | Z.1 via FRED, quarterly 1952- | 1952-1967, 2013-2025 | no (one quarterly series) | dead on power |
+| 4 | `dealer-leverage` | I4 (JF 2014; NY Fed SR 422/625) | pass | with controls (assets marked to market) | W33 (same Z.1 table, other dose) | Z.1 via P8, quarterly 1952- | 1952-1967, 2013-2025 | no (one quarterly series) | dead on power |
 | 5 | `intermediary-capital-ratio` | I5 (JFE 2017), I2 (JF 2021) | pass | **fail** (dealers' market equity) | `credit-spread` (dead) | authors' site `[memory]` | 2013-2025 | no | dead (filter, power) |
 | 6 | `dealer-treasury-position` | I6 (JFE 2023) | pass | with controls | `yield-curve`, `ts-carry` (the term spread with a minus sign) | NY Fed dealer positions, weekly | 2023- | no | dead (overlap) |
 | 7 | `rebalance-threshold` | R1 (NBER 2025/2026) | calendar part **fails** | threshold part **fails** | `rebalance-pressure`, `month-end-*` (dead) | SPY, TLT daily | 2023- | no (one-day effect, weekly book) | dead (filters, overlap) |
 | 8 | `gold-platinum` | L1 (JFE 2019; IJMF 2021) | pass | pass with controls (SPY); fail (GLD) | `oil` (dead) | platinum history not keyless before recent decades | about 2019-2025 | no (one global dose) | dead on power |
-| 9 | `commodity-currency` | L2 (WP 2023; MS 2025) | pass | pass with controls | none | commodity export prices (IMF); FX from data-long-4 | post-2021 | not applicable to the six; B7 | parked |
-| 10 | `ml-macro-bonds` | M2 (RFS 2021 + corrigendum) | pass | fail (forward rates) / pass (macro) | `ml-*`, `slow-1`, `y10` (dead) | FRED-MD vintages `[memory]` | post-2016 | no (single TLT signal) | dead on power |
+| 9 | `commodity-currency` | L2 (WP 2023; MS 2025) | pass | pass with controls | none | commodity export prices (publisher B); FX from data-long-4 | post-2021 | not applicable to the six; B7 | parked |
+| 10 | `ml-macro-bonds` | M2 (RFS 2021 + corrigendum) | pass | fail (forward rates) / pass (macro) | `ml-*`, `slow-1`, `y10` (dead) | P8-MD vintages `[memory]` | post-2016 | no (single TLT signal) | dead on power |
 | 11 | `principal-portfolios` | L3 (JF 2023) | pass | fail | `xtsmom`, `contagion-catchup`, `transfer-entropy`, `spillover` (dead) | yes | - | no | dead (overlap) |
 
 Not listed (no new mechanism or not a predictor): X1 business-news attention (contemporaneous),

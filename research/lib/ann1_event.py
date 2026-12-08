@@ -7,7 +7,8 @@ Inputs (read as data only, json.load):
 - `<cache_root>/derived/survey-2/fomc.csv`: day 0 of each scheduled meeting (statement day).
 - `<cache_root>/yahoo-1d/2026-11-12/<SYM>.json`: daily bars; opens are scaled by
   adjclose / close so every window is a total return.
-- `<cache_root>/alpaca/1m-sip/SPY/<YYYY-MM>.json`: SPY minute bars 2016 on (raw prices), for
+- `<cache_root>/<P2 minute_dir>/SPY/<YYYY-MM>.json` (private dataset P2; folder from the private
+  registry, `grimstrade.privdata`): SPY minute bars 2016 on (raw prices), for
   the 2 pm to 2 pm window (price = close of the last regular bar starting before 13:55 ET).
 
 No bar after 2025-11-09 (end of train) is read. Output: `research/results/ann-1.md`.
@@ -28,6 +29,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
+
+from grimstrade import privdata
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import macro  # noqa: E402
@@ -155,7 +158,7 @@ def load_yahoo(sym: str) -> Series:
 
 def minute_prices(days: Sequence[date]) -> dict[date, float]:
     """SPY price just before 13:55 ET on each of `days` from 2016 on (minute cache)."""
-    root = macro.cache_root() / "alpaca" / "1m-sip" / "SPY"
+    root = macro.cache_root() / privdata.text("P2", "minute_dir") / "SPY"
     months = sorted({(d.year, d.month) for d in days if d.year >= 2016})
     out: dict[date, float] = {}
     for y, m in months:

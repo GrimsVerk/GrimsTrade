@@ -1,11 +1,11 @@
-# Wide 53: twelve mechanisms on when to hold or reduce risk in the trend book, from hydraulics, nephrology, fisheries science, dendrochronology, fire science, volcanology, toxicology, entomology, aerodynamics and electrochemistry plus wide-52's two carried candidates, scored before any number; two gated, both dead on the sign (W86 `vol-seller-load`: speculators' net short in VIX futures does not forecast lower SPY returns, t -0.78; W87 `basis-load`: leveraged funds' Treasury net short does not forecast TLT variance, t -0.77)
+# Wide 53: twelve mechanisms on when to hold or reduce risk in the trend book, from hydraulics, nephrology, fisheries science, dendrochronology, fire science, volcanology, toxicology, entomology, aerodynamics and electrochemistry plus wide-52's two carried candidates, scored before any number; two gated, both dead on the sign (W86 `vol-seller-load`: speculators' net short in US equity implied-volatility index (P10 a) futures does not forecast lower SPY returns, t -0.78; W87 `basis-load`: leveraged funds' Treasury net short does not forecast TLT variance, t -0.77)
 
 Lane `wide-53` (WIDER, desktop lead), 2026-12-07 (UTC, about 10:25-10:55). Branch `wide-53`
 (from `main` 4f0cb57), PR #353 into `main`. Research only: fake money, keyless public data, no
 change to the gym, the daily runner or the live strategies. Train only: nothing after 2025-10-31
 read. **No download**: every input came from the desktop cache (CFTC TFF futures-only zips; the
 Yahoo daily files of SPY, TLT and QQQ cached 2026-11-12, read as cached: **no new request to any
-Yahoo host**, by the lead's rule of 2026-12-07; Cboe VIX history cached 2026-11-12).
+Yahoo host**, by the lead's rule of 2026-12-07; US equity implied-volatility index (P10 a) history cached 2026-11-12).
 
 - Card [`cards/wide-53.md`](cards/wide-53.md), pushed before any number (ab19a7b, 10:34:06 UTC;
   time stamp fixed in d78ba96 before any number).
@@ -34,11 +34,11 @@ filtered). Full table and reasons on the card.
 
 | # | Candidate (field x computational object) | Outcome | Score | Status |
 |---|---|---|---:|---|
-| N1 | `vol-seller-load` (hydraulics: water hammer, Joukowsky surge x TFF leveraged funds' net in VIX futures) | SPY return | **4** | **gated as W86: fails, wrong sign** |
+| N1 | `vol-seller-load` (hydraulics: water hammer, Joukowsky surge x TFF leveraged funds' net in US equity implied-volatility index (P10 a) futures) | SPY return | **4** | **gated as W86: fails, wrong sign** |
 | N2 | `basis-load` (wide-52's M3; geotechnical: liquefaction x TFF leveraged funds' Treasury net short) | TLT variance | **4** | **gated as W87: fails, wrong sign** |
 | N4 | `dealer-cushion` (nephrology: renal clearance, Michaelis-Menten saturation x TFF dealers' net in E-mini S&P; intermediary premium) | SPY return | 4 | not gated (tie broken by prior); cached, unseen |
 | N3 | `position-concentration` (wide-52's M7; fracture mechanics x top-4 share) | GLD, TLT variance | 3 | parked, unseen |
-| N8 | `accelerating-build` (volcanology: failure-forecast inverse rate x VIX-futures open interest) | SPY return | 2 | not gated; same load as N1, E4's class |
+| N8 | `accelerating-build` (volcanology: failure-forecast inverse rate x implied-volatility-futures open interest) | SPY return | 2 | not gated; same load as N1, E4's class |
 | N9 | `therapeutic-margin` (toxicology: therapeutic index x coin variance risk premium, DVOL) | BTC return | 2 | seen (info-1 `dvol_rv`) |
 | N5 | `miner-capitulation` (fisheries: catch per unit effort x miners' revenue per hash) | BTC return | 1 | filtered in other words (wide-15's issuance argument) |
 | N6 | `dormant-supply` (dendrochronology: Leslie age matrix x dormant coin supply) | BTC return | - | filtered F1 (public on-chain movement read as coming sales) |
@@ -54,16 +54,16 @@ and one variance gate (TLT).
 ## Step 2. W86 `vol-seller-load`
 
 **Mechanism.** Water hammer: when a valve closes, the pressure surge scales with the velocity
-of the flow that must stop. Speculators selling VIX futures are a flow of volatility insurance;
+of the flow that must stop. Speculators selling US equity implied-volatility index (P10 a) futures are a flow of volatility insurance;
 when volatility rises they must buy back (margin, stop-outs, daily rebalancing of inverse and
-leveraged VIX products), and their dealers hedge by selling index futures. As a premium: crowded
+leveraged US equity implied-volatility index (P10 a) products), and their dealers hedge by selling index futures. As a premium: crowded
 insurance supply means crash risk is cheaply insured and the equity premium earned next is low.
-Claim: the larger leveraged funds' net short in VIX futures as a share of open interest, the
+Claim: the larger leveraged funds' net short in US equity implied-volatility index (P10 a) futures as a share of open interest, the
 lower SPY's return over the next four weeks beyond its own past returns and variance (b > 0 on
 the signed net / OI).
 
 **Rule (frozen).** TFF report dates T 2008-09-02 .. 2025-09-23 (shutdown windows dropped).
-Dose V(T) = (leveraged funds long - short) / OI, VIX futures (1170E1). Outcome: SPY log return
+Dose V(T) = (leveraged funds long - short) / OI, US equity implied-volatility index (P10 a) futures (1170E1). Outcome: SPY log return
 from the first bar >= T+7 (after the Friday release) to the first bar >= T+35. Controls rv4,
 rv52, c4, c52; NW 4. Earlier-dose calendars k 27..105 weeks (odd); 40 surrogates (seed 5386).
 
@@ -95,22 +95,22 @@ Nulls: shifted SD 0.52, **every one of the 40 shifted t negative** (median -1.28
 | 5. Dealers' net / OI as the dose (predicted b < 0) | +0.0063 | +0.18 | 848 |
 | 6a. Rows 2008-09 .. 2017-03 | -0.0335 | -0.75 | 416 |
 | 6b. Rows 2017-04 .. 2025-09 | +0.0197 | +0.50 | 432 |
-| 7a. Without rows 2017-12 .. 2018-03 (inverse-VIX collapse) | -0.0255 | -0.78 | 831 |
+| 7a. Without rows 2017-12 .. 2018-03 (inverse-implied-volatility collapse) | -0.0255 | -0.78 | 831 |
 | 7b. Without rows 2020-01 .. 2020-04 | -0.0256 | -0.79 | 831 |
-| 8. ln VIX added as a control | -0.0254 | -0.78 | 848 |
+| 8. ln US equity implied-volatility index (P10 a) added as a control | -0.0254 | -0.78 | 848 |
 | 9. Variance cell: ln RV of SPY (predicted b < 0; ln-variance units) | +0.9045 | +1.87 | 848 |
 | 10. QQQ return in place of SPY | -0.0342 | -0.82 | 848 |
 
 **Reading.**
 
-- **A crowded short in VIX futures is not followed by weaker stock returns.** The slope is small
+- **A crowded short in US equity implied-volatility index (P10 a) futures is not followed by weaker stock returns.** The slope is small
   and on the wrong side in the gate and in nine of ten cells (only 2017-2025 is positive, t
-  +0.50); neither episode the story leans on (February 2018, March 2020) moves it, and the VIX
+  +0.50); neither episode the story leans on (February 2018, March 2020) moves it, and the US equity implied-volatility index (P10 a)
   level as a control changes nothing. For the live book: no volatility-positioning input for
   the stock dial.
 - **The shifted null sits entirely below zero** (all 40 earlier-dose calendars negative, median
   -1.28), though the true dose barely correlates with its own past at those offsets (rho_k at
-  most 0.21). A VIX short held one to two years earlier "predicts" lower four-week SPY returns
+  most 0.21). A US equity implied-volatility index (P10 a) short held one to two years earlier "predicts" lower four-week SPY returns
   now: a slow common pattern in the 2008-2025 rows (post hoc, descriptive). It would have made a
   rank pass easy for a negative claim and hard for this one; with the true t negative it does
   not bear on the verdict. Noted for the shifted-null work (Follow-ups).
@@ -189,7 +189,7 @@ numbers show; the variance cell negative (**wrong**: +1.87); pass 5% (no pass). 
 
 - Both gates use cached Yahoo adjusted closes (SPY, TLT, QQQ), not the gym's bars; the four-week
   windows start at T+7, three to four trading days after the Friday release (wide-11's timing).
-- TFF categories are the CFTC's classification of reporting traders; inverse and leveraged VIX
+- TFF categories are the CFTC's classification of reporting traders; inverse and leveraged US equity implied-volatility index (P10 a)
   products may sit in other categories than leveraged funds (cell 5 shows the dealers' side:
   flat). W87's dose counts contracts without duration weights and adds the ultra contracts when
   they list (2010, 2016): a level step the regime line partly reflects.
@@ -211,9 +211,9 @@ replication; family bar p < 0.10 / 131 = 0.00076.**
 - **Do not redo** W86 or W87 with other windows, horizons, doses, contracts or categories (the
   cells were seen). Do not gate the opposite sign of W86's variance cell on these rows.
 - **WIDER**: N4 `dealer-cushion` (TFF dealers' net in E-mini S&P futures to SPY's return, an
-  intermediary-inventory premium; score 4, cached, unseen: W86's cell 5 used dealers in VIX
+  intermediary-inventory premium; score 4, cached, unseen: W86's cell 5 used dealers in US equity implied-volatility index (P10 a)
   futures, a different market) and N3 `position-concentration` (still parked, unseen). The
-  TFF family has now been gated on VIX and Treasury futures; equity-index dealers are its last
+  TFF family has now been gated on US equity implied-volatility index (P10 a) and Treasury futures; equity-index dealers are its last
   unseen corner with a stated premium.
 - **DEEPER (method, for variance-null-1 / the shift-wave work)**: (i) W87's design, a dose with
   acf 0.995 on a persistent variance outcome, gives an IAAFT family three times as wide as the

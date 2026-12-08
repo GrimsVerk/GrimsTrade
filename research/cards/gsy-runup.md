@@ -49,7 +49,7 @@ carries information about the crash.
 
 ## Data
 
-- Ken French data library, value-weighted industry portfolios, dividends included (CRSP):
+- Ken French data library, value-weighted industry portfolios, dividends included (commercial database):
   - `49_Industry_Portfolios_CSV.zip` (monthly): replication only (closest to GSY's 48).
   - `30_Industry_Portfolios_CSV.zip`, `10_Industry_Portfolios_CSV.zip` (monthly): replication.
   - `30_Industry_Portfolios_daily_CSV.zip`: **primary book**.

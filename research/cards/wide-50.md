@@ -6,13 +6,13 @@ and pushed before the gate's dry run, **before any return or dose-outcome number
 computed**. What had been read by then:
 
 - robots.txt of `www.philadelphiafed.org` (only `/api/`, the error pages and search are
-  disallowed) and, by wide-49 the same day, of `fred.stlouisfed.org` and `alfred.stlouisfed.org`;
+  disallowed) and, by wide-49 the same day, of P8's host and P8's host;
 - the Philadelphia Fed's Livingston pages and its documentation of the discontinued stock-price
   forecasts (a text with the index level Livingston printed on each questionnaire 1952-1990; no
   forecast file was downloaded and nothing was computed from it);
 - the documentation of the Philadelphia Fed's real-time capacity-utilisation files;
-- **dose-only facts** (no price, no return): FRED `TCU` as fetched today, counted for how often
-  wide-49's hinge is active (below); coverage of FRED `CUMFNS`, `MCUMFN`, of ALFRED `TCU`
+- **dose-only facts** (no price, no return): P8 `TCU` as fetched today, counted for how often
+  wide-49's hinge is active (below); coverage of P8 `CUMFNS`, `MCUMFN`, of P8 vintage `TCU`
   vintages and of the real-time workbook `cumMvMd.xlsx` (column labels, first and last observed
   month per vintage, missing-cell counts; no value printed).
 
@@ -53,7 +53,7 @@ score; among the rest the higher score is picked.
 
 **M6 can be carded, but not with the threshold wide-49 wrote.** F1 passes as a premium (b), F2
 passes with controls, the data are reachable. Dose-only check of wide-49's wording ("a hinge of
-total capacity utilisation above its own past 90th percentile", FRED `TCU`, 1967 on):
+total capacity utilisation above its own past 90th percentile", P8 `TCU`, 1967 on):
 
 | Reading of "own past" | Rows | Months with the hinge active | Separate spells |
 |---|---:|---:|---:|
@@ -76,7 +76,7 @@ cell.
 
 Two more changes against wide-49's sketch, both for the sample: the series is **manufacturing**
 capacity utilisation (monthly from 1948; total industry starts 1967), and the dose is **as
-known** from the Philadelphia Fed's real-time data set (monthly vintages from August 1979; ALFRED
+known** from the Philadelphia Fed's real-time data set (monthly vintages from August 1979; P8 vintage
 has `TCU` vintages from 1996 only). Score with these facts: cause 1, dose 2, post-sample 1
 (Cooper and Priestley 2009 `[memory]`, sample to 2005: rows 2009-2024 shown), power 1 (543
 monthly rows; about seven spells above the norm expected), unseen 1, not killed 0 (the output-gap
@@ -134,7 +134,7 @@ premium; the kink is a shape of it, not a new cause): 128 mechanisms stay 128, b
 - **Outcome**: Ken French's monthly and daily Mkt-RF, `french/2026-12-07/` (fetched by wide-49's
   fetcher today, the same files W80 ran on). Last return month 2025-10 (`wide28.LAST`, train
   only).
-- Shown cells only: FRED `CUMFNS` and `TCU` as fetched 2026-12-07 (`wide-50/fred/2026-12-07/`).
+- Shown cells only: P8 `CUMFNS` and `TCU` as fetched 2026-12-07 (`wide-50/<P8>/2026-12-07/`).
 - **Reproduction before the gate** (the cloud brief's data rule): W80's published result file
   (`results/output-variability.md`) is rebuilt from the cache with wide-49's code; the
   difference is reported (it reads published statistics only).
@@ -186,8 +186,8 @@ surrogates (when gating).
 0.024, far above the bar 0.00078. A pass is a lead to replicate, never a strategy input.
 
 **Replication R81 (fixed now, run only after a pass, carded before its data is read):** the same
-rule on the manufacturing capacity-utilisation rates of the other G7 economies (OECD business
-tendency surveys, quarterly, through FRED) against the French country market returns.
+rule on the manufacturing capacity-utilisation rates of the other G7 economies (publisher A business
+tendency surveys, quarterly, through P8) against the French country market returns.
 
 ## Shown, not gating
 
@@ -196,8 +196,8 @@ W36's mechanism on this dose; predicted < 0). 4. Hinge without the linear gap. 5
 controls (H and G only). 6. Rows 1979-07 .. 2001-12 / 2002-01 .. 2024-09. 7. Post-sample: rows
 2009-01 .. 2024-09. 8. **Long sample** 1966-08 .. 2024-09 (rows before 1979-07 from the 1985-07
 vintage: look-ahead through revisions, and a monthly series the market did not have before
-1977). 9. **Current-vintage dose** (FRED `CUMFNS` as fetched 2026-12-07, L = m), gate rows.
-10. Total industry (FRED `TCU`, current vintage, gate rows): wide-49's series. 11. wide-49's
+1977). 9. **Current-vintage dose** (P8 `CUMFNS` as fetched 2026-12-07, L = m), gate rows.
+10. Total industry (P8 `TCU`, current vintage, gate rows): wide-49's series. 11. wide-49's
 threshold: max(G - q, 0) with q the 90th percentile of G over all earlier months of the dose
 series (at least 120), beside G; its count of active months and spells. 12. Knot at the median
 of G over all earlier months instead of at zero. 13. A 60-month norm. 14. Without rows
@@ -244,17 +244,17 @@ parked D3), military spending as a war-risk meter (D3's premium with another met
   exposed to aggregate risk, so **the market's expected excess return is higher after a high
   rate of government investment** (the opposite sign of private investment, W48's class). A
   priced risk, F1 (b). Dose: gross government investment relative to the government capital
-  stock (BEA national accounts and fixed assets, through FRED; quarterly from 1947), against its
-  own past five years. Dating: by the ALFRED vintage as of the end of the quarter after (the
+  stock (BEA national accounts and fixed assets, through P8; quarterly from 1947), against its
+  own past five years. Dating: by the P8 vintage as of the end of the quarter after (the
   advance estimate appears about a month after the quarter). Outcome: French Mkt-RF over the
   next four quarters.
 - **P2 `maturity-wall`** (scheduling theory: lateness is driven by how many jobs share a
   deadline, not by the total work). Claim: when a large share of corporate debt falls due within
   a year, firms must refinance whatever the market's state (rollover risk; He and Xiong 2012;
   Almeida et al. 2012 `[memory]`), equity is riskier and **the premium is higher**. Dose: the
-  short-term share of non-financial corporate debt (Fed Z.1 through FRED, quarterly), against
+  short-term share of non-financial corporate debt (Fed Z.1 through P8, quarterly), against
   its own past five years. Dating: Z.1 appears about ten weeks after the quarter; entry at the
-  end of the following quarter; ALFRED vintages where they exist. Outcome: French Mkt-RF, next
+  end of the following quarter; P8 vintages where they exist. Outcome: French Mkt-RF, next
   four quarters. Known risk: the short share is counter-cyclical (Chen, Xu and Yang 2021
   `[memory]`), so the cycle control belongs in the gate cell.
 - **P3 `liquidity-redundancy`** (coding theory: redundancy lets a message survive noise, and a
@@ -262,7 +262,7 @@ parked D3), military spending as a war-risk meter (D3's premium with another met
   their short-term liabilities are the economy's redundancy; a thin buffer means shocks
   propagate, a high premium. Literature: Greenwood 2005 (the share of corporate investment going
   into liquid assets predicts low returns, read as timing `[memory]`). Dose: liquid assets over
-  short-term liabilities of non-financial corporations (Z.1 through FRED, quarterly). Outcome:
+  short-term liabilities of non-financial corporations (Z.1 through P8, quarterly). Outcome:
   French Mkt-RF; predicted b < 0 on the buffer.
 - **P4 `coin-resuspension`** (sedimentology: a storm resuspends old sediment; old layers are
   otherwise buried and inert). Claim: bitcoin that has not moved for a year is buried supply;
@@ -290,13 +290,13 @@ parked D3), military spending as a war-risk meter (D3's premium with another met
 - **P8 `duration-half-time`** (anaesthesiology: the context-sensitive half-time; recovery takes
   longer the longer the infusion ran). Claim: the longer the average unemployment spell, the
   slower the recovery, and the longer the bad-times premium stays. Dose: mean duration of
-  unemployment (BLS through FRED, monthly from 1948) against its own past. Outcome: French
+  unemployment (BLS through P8, monthly from 1948) against its own past. Outcome: French
   Mkt-RF, next twelve months.
 - **P9 `free-surface`** (naval architecture: liquid free to slosh in half-filled tanks lowers a
   ship's stability). Claim: the share of the financial system's liabilities that can run
   (short-term, uninsured) is its free surface; a high share means a small shock capsizes, a
   crash-risk premium (Krishnamurthy and Vissing-Jorgensen 2015 `[memory]`). Dose: runnable
-  liabilities over GDP (Z.1 through FRED, quarterly). Outcome: French Mkt-RF.
+  liabilities over GDP (Z.1 through P8, quarterly). Outcome: French Mkt-RF.
 - **P10 `stimulus-tolerance`** (pharmacodynamics: tachyphylaxis, a repeated dose gives a weaker
   response). Claim: each further round of the same policy stimulus moves markets less. Dose:
   the number of earlier easing announcements in the cycle. Outcome: the market's reaction to the
@@ -324,6 +324,6 @@ parked D3), military spending as a war-risk meter (D3's premium with another met
 | P10 `stimulus-tolerance` | **fail**: announced doses, and the response is the price move on the day | - | - | - | - | - (a handful of rounds) | - | - | - | filtered | W20 `fed-purchase-flow` |
 
 Tie rule (wide-10): fewest data fetches, then the higher prior. **Top: P1 (5).** P2 and P4 tie
-at 4; P2 has the surer data (one FRED series against a metric the community tier may not
+at 4; P2 has the surer data (one P8 series against a metric the community tier may not
 carry), so the data reality check is done for **P1 and P2** (in the record, coverage only),
 with one availability probe for P4. No part B candidate is gated in this lane.

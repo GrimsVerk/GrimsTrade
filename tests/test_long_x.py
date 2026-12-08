@@ -25,7 +25,7 @@ def lx() -> ModuleType:
     return mod
 
 
-ALFRED = """observation_date,DGS10_20251110
+P8V = """observation_date,DGS10_20251110
 1962-01-02,4.06
 1962-01-03,.
 1962-01-04,4.03
@@ -35,17 +35,17 @@ ALFRED = """observation_date,DGS10_20251110
 """
 
 
-def test_alfred_drops_missing_and_cuts_before_heldout(lx: ModuleType) -> None:
-    s = lx.parse_alfred(ALFRED)
+def test_p8v_drops_missing_and_cuts_before_heldout(lx: ModuleType) -> None:
+    s = lx.parse_p8v(P8V)
     assert s == [(date(1962, 1, 2), 4.06), (date(1962, 1, 4), 4.03), (date(2025, 10, 31), 4.11)]
     assert max(d for d, _ in s) <= lx.LAST < date(2025, 11, 11)
 
 
-def test_alfred_rejects_bad_header_and_disorder(lx: ModuleType) -> None:
+def test_p8v_rejects_bad_header_and_disorder(lx: ModuleType) -> None:
     with pytest.raises(ValueError):
-        lx.parse_alfred("date,value\n2000-01-01,1\n")
+        lx.parse_p8v("date,value\n2000-01-01,1\n")
     with pytest.raises(ValueError):
-        lx.parse_alfred("observation_date,X\n2000-01-02,1\n2000-01-01,2\n")
+        lx.parse_p8v("observation_date,X\n2000-01-02,1\n2000-01-01,2\n")
 
 
 def test_month_end_and_consecutive(lx: ModuleType) -> None:
@@ -112,7 +112,7 @@ def test_available_dates(lx: ModuleType) -> None:
     assert lx.available("h10-daily", date(2025, 11, 3)) == date(2025, 11, 10)
     assert lx.available("h15-monthly", date(2025, 9, 1)) == date(2025, 10, 1)
     assert lx.available("pink-sheet", date(2025, 9, 1)) == date(2025, 10, 6)
-    assert lx.available("oecd-monthly", date(2025, 7, 1)) == date(2025, 10, 1)
+    assert lx.available("puba-monthly", date(2025, 7, 1)) == date(2025, 10, 1)
     with pytest.raises(ValueError):
         lx.available("nope", date(2025, 1, 1))
 

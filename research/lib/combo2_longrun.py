@@ -8,7 +8,7 @@ try: no strategy is chosen, the gym is not used. Inputs from the data cache (`ca
 research/macro.local.json), read as data only:
 
 - US stocks: Fama-French market return (Mkt-RF + RF) and the 1-month T-bill (RF), monthly.
-- 10-year Treasury: FRED DGS10 (daily, from 1962), month-end yield; the month's return of a
+- 10-year Treasury: P8 DGS10 (daily, from 1962), month-end yield; the month's return of a
   10-year par bond bought at last month's yield (coupon carry plus the price change).
 - Gold: datahub monthly gold price (a monthly average, no yield), from 1833.
 - S&P GSCI: Yahoo `^SPGSCI` monthly closes (from 1985), fetched keyless into the cache.
@@ -24,11 +24,12 @@ import csv
 import io
 import json
 import zipfile
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 
 import macro
 import numpy as np
-from snaps import DATAHUB_GOLD_PIN, FRENCH_PIN, latest_dated
+import p8sub
+from snaps import DATAHUB_GOLD_PIN, FRENCH_PIN
 
 ROOT = macro.cache_root()
 RESULT = macro.RESEARCH / "results" / "combo-2-longrun.md"
@@ -52,14 +53,12 @@ def french() -> tuple[dict[Month, float], dict[Month, float]]:
 
 
 def dgs10() -> dict[Month, float]:
-    """Month-end 10-year yield (fraction)."""
-    path = latest_dated(ROOT / "fred" / "api" / "latest" / "DGS10", ".json")
-    obs = json.loads(path.read_text())["observations"]
+    """Month-end 10-year yield (fraction). From the Board's H.15 since p8-resource-1, cut at the
+    last day of the P8 copy it replaced (equal on every day, research/p8-resource-1.md)."""
+    obs = p8sub.series("DGS10", p8sub.COPY_LAST["p8-api"]["DGS10"], ROOT)
     out: dict[Month, float] = {}
-    for o in obs:
-        if o["value"] not in (".", ""):
-            d = date.fromisoformat(o["date"])
-            out[(d.year, d.month)] = float(o["value"]) / 100  # last one in the month wins
+    for d, v in obs:
+        out[(d.year, d.month)] = v / 100  # last one in the month wins
     return out
 
 
@@ -172,7 +171,7 @@ def main() -> None:
         "",
         'Card: `combo-2.md`, step 2, "1970s-style co-falls". Not a test and not a try: monthly '
         "data, no gym, no costs. Gate at month end: US stocks' (Fama-French market) and a "
-        "10-year Treasury's (from FRED DGS10, par bond) 12-month total returns both <= 0; "
+        "10-year Treasury's (from P8 DGS10, par bond) 12-month total returns both <= 0; "
         "returns of the next month, % a year (mean monthly x 12). Gold: monthly average price, "
         "no yield. GSCI: Yahoo `^SPGSCI` (from 1985), a price index; the trend-gated column adds "
         "the T-bill to it as the collateral a futures fund earns (DBC's construction), and holds "

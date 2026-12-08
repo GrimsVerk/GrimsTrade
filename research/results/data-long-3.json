@@ -104,7 +104,7 @@
     "vol_b": 0.06514364653205157
    }
   },
-  "OECD US 10y average vs DGS10 month-end": {
+  "publisher A US 10y average vs DGS10 month-end": {
    "corr": 0.7310891663595376,
    "dd_a": 0.25085036076185707,
    "dd_b": 0.2609225927601956,
@@ -447,7 +447,7 @@
    "vol_a": 0.3692506386168695,
    "vol_b": 0.36904229059506627
   },
-  "PPI primary nonferrous vs IMF copper (average)": {
+  "PPI primary nonferrous vs publisher B copper (average)": {
    "corr": 0.748222199431992,
    "dd_a": 0.5182946229716832,
    "dd_b": 0.643673347322571,
@@ -461,7 +461,7 @@
    "vol_a": 0.1203868527143806,
    "vol_b": 0.20432190589049873
   },
-  "PPI wheat vs IMF wheat (average)": {
+  "PPI wheat vs publisher B wheat (average)": {
    "corr": 0.8082217092232152,
    "dd_a": 0.6898934638640943,
    "dd_b": 0.6965183659786418,
@@ -1247,7 +1247,7 @@
    "mean_pa": 0.01775607129122193,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXUSAL",
+   "source": "P8 vintage DEXUSAL",
    "timing": "h10-daily",
    "vol_pa": 0.10749418329356732
   },
@@ -1263,7 +1263,7 @@
    "mean_pa": 0.002197533078619773,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXCAUS",
+   "source": "P8 vintage DEXCAUS",
    "timing": "h10-daily",
    "vol_pa": 0.0660076309116488
   },
@@ -1279,7 +1279,7 @@
    "mean_pa": 0.005444892756047211,
    "months": 645,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXSZUS",
+   "source": "P8 vintage DEXSZUS",
    "timing": "h10-daily",
    "vol_pa": 0.11487795020966758
   },
@@ -1295,7 +1295,7 @@
    "mean_pa": 0.009807710953369384,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded; DEM monthly averages before 1999",
-   "source": "ALFRED EXGEUS+DEXUSEU",
+   "source": "P8 vintage EXGEUS+DEXUSEU",
    "timing": "h10-daily",
    "vol_pa": 0.09433752659247531
   },
@@ -1311,7 +1311,7 @@
    "mean_pa": 0.0074097901955267765,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXUSUK",
+   "source": "P8 vintage DEXUSUK",
    "timing": "h10-daily",
    "vol_pa": 0.09780724616945198
   },
@@ -1327,7 +1327,7 @@
    "mean_pa": -0.004656695368489899,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXJPUS",
+   "source": "P8 vintage DEXJPUS",
    "timing": "h10-daily",
    "vol_pa": 0.10946227264580166
   },
@@ -1343,7 +1343,7 @@
    "mean_pa": 0.007828654526105507,
    "months": 561,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXNOUS",
+   "source": "P8 vintage DEXNOUS",
    "timing": "h10-daily",
    "vol_pa": 0.10882917808737765
   },
@@ -1359,7 +1359,7 @@
    "mean_pa": 0.02135728195905051,
    "months": 622,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXUSNZ",
+   "source": "P8 vintage DEXUSNZ",
    "timing": "h10-daily",
    "vol_pa": 0.11788648401030717
   },
@@ -1375,7 +1375,7 @@
    "mean_pa": -0.002321380852508135,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "ALFRED DEXSDUS",
+   "source": "P8 vintage DEXSDUS",
    "timing": "h10-daily",
    "vol_pa": 0.10586949564899681
   },
@@ -1391,8 +1391,8 @@
    "mean_pa": 0.005299347395377868,
    "months": 674,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01AUM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01AUM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.06704029429654083
   },
   "GOV10-CA": {
@@ -1407,8 +1407,8 @@
    "mean_pa": 0.007962664397288162,
    "months": 848,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01CAM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01CAM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.05840266625002292
   },
   "GOV10-CH": {
@@ -1423,8 +1423,8 @@
    "mean_pa": 0.019970376218304404,
    "months": 643,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01CHM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01CHM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.05076756482275644
   },
   "GOV10-DE": {
@@ -1439,8 +1439,8 @@
    "mean_pa": 0.015667685893038838,
    "months": 832,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01DEM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01DEM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.04936698083853585
   },
   "GOV10-GB": {
@@ -1455,8 +1455,8 @@
    "mean_pa": 0.008907371020520107,
    "months": 788,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01GBM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01GBM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.06930602815356142
   },
   "GOV10-JP": {
@@ -1471,8 +1471,8 @@
    "mean_pa": 0.015586621347736938,
    "months": 440,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01JPM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01JPM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.045651663715016874
   },
   "GOV10-NO": {
@@ -1487,8 +1487,8 @@
    "mean_pa": 0.01669903611189507,
    "months": 488,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01NOM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01NOM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.05316568295231524
   },
   "GOV10-NZ": {
@@ -1503,8 +1503,8 @@
    "mean_pa": 0.010808916721522906,
    "months": 551,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01NZM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01NZM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.08385668100929222
   },
   "GOV10-SE": {
@@ -1519,8 +1519,8 @@
    "mean_pa": 0.025877265089457445,
    "months": 465,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01SEM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "P8 vintage IRLTLT01SEM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.06069650060764997
   },
   "PPI-all": {
@@ -1535,7 +1535,7 @@
    "mean_pa": 0.028341776541577636,
    "months": 1351,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED PPIACO (BLS PPI)",
+   "source": "P8 vintage PPIACO (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.044364629385604364
   },
@@ -1551,7 +1551,7 @@
    "mean_pa": 0.037312473438859385,
    "months": 1195,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU051 (BLS PPI)",
+   "source": "P8 vintage WPU051 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.0681643390732555
   },
@@ -1567,7 +1567,7 @@
    "mean_pa": 0.07756654491038878,
    "months": 943,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU0561 (BLS PPI)",
+   "source": "P8 vintage WPU0561 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.2683789758462656
   },
@@ -1583,7 +1583,7 @@
    "mean_pa": 0.028103853235154692,
    "months": 1351,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU01 (BLS PPI)",
+   "source": "P8 vintage WPU01 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.0997151976752719
   },
@@ -1599,7 +1599,7 @@
    "mean_pa": 0.03414959019489129,
    "months": 1195,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU012 (BLS PPI)",
+   "source": "P8 vintage WPU012 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.20735971980903278
   },
@@ -1615,7 +1615,7 @@
    "mean_pa": 0.045572755935571765,
    "months": 956,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU013 (BLS PPI)",
+   "source": "P8 vintage WPU013 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.15942594445163302
   },
@@ -1631,7 +1631,7 @@
    "mean_pa": 0.03268142151640763,
    "months": 1195,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU10 (BLS PPI)",
+   "source": "P8 vintage WPU10 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.037730447098726264
   },
@@ -1647,7 +1647,7 @@
    "mean_pa": 0.12247885272134698,
    "months": 703,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU0531 (BLS PPI)",
+   "source": "P8 vintage WPU0531 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.41039698853543294
   },
@@ -1663,7 +1663,7 @@
    "mean_pa": 0.035183604772051846,
    "months": 1195,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU102 (BLS PPI)",
+   "source": "P8 vintage WPU102 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.08107529434620372
   },
@@ -1679,7 +1679,7 @@
    "mean_pa": 0.04189214242361347,
    "months": 943,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU1022 (BLS PPI)",
+   "source": "P8 vintage WPU1022 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.10972065156564922
   },
@@ -1695,7 +1695,7 @@
    "mean_pa": 0.03552204874505465,
    "months": 1195,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU101 (BLS PPI)",
+   "source": "P8 vintage WPU101 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.061955334237595736
   },
@@ -1711,7 +1711,7 @@
    "mean_pa": 0.03516884336021433,
    "months": 943,
    "note": "spot price index, no roll or collateral",
-   "source": "ALFRED WPU0121 (BLS PPI)",
+   "source": "P8 vintage WPU0121 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.22235029293233177
   },
@@ -1727,7 +1727,7 @@
    "mean_pa": 0.0601264538059022,
    "months": 765,
    "note": "",
-   "source": "ALFRED DGS10 month-end",
+   "source": "P8 vintage DGS10 month-end",
    "timing": "h15-daily",
    "vol_pa": 0.07814031208446513
   },
@@ -1743,7 +1743,7 @@
    "mean_pa": 0.0552152612868264,
    "months": 870,
    "note": "1953-04 on; check series for the averaging error",
-   "source": "ALFRED GS10 (monthly average)",
+   "source": "P8 vintage GS10 (monthly average)",
    "timing": "h15-monthly",
    "vol_pa": 0.06389449583872259
   },
@@ -1759,7 +1759,7 @@
    "mean_pa": 0.051166245317867176,
    "months": 592,
    "note": "",
-   "source": "ALFRED DGS2 month-end",
+   "source": "P8 vintage DGS2 month-end",
    "timing": "h15-daily",
    "vol_pa": 0.028824791526098355
   },
@@ -1775,7 +1775,7 @@
    "mean_pa": 0.07713758323912846,
    "months": 584,
    "note": "",
-   "source": "ALFRED DGS30 month-end",
+   "source": "P8 vintage DGS30 month-end",
    "timing": "h15-daily",
    "vol_pa": 0.13462849521493436
   },
@@ -1791,7 +1791,7 @@
    "mean_pa": 0.05605056749844563,
    "months": 765,
    "note": "",
-   "source": "ALFRED DGS5 month-end",
+   "source": "P8 vintage DGS5 month-end",
    "timing": "h15-daily",
    "vol_pa": 0.05325802348243429
   },
@@ -1807,7 +1807,7 @@
    "mean_pa": 0.086202501053571,
    "months": 957,
    "note": "monthly average spot; no roll or collateral",
-   "source": "ALFRED WTISPLC",
+   "source": "P8 vintage WTISPLC",
    "timing": "h15-monthly",
    "vol_pa": 0.2897635549619354
   }

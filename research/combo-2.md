@@ -160,10 +160,10 @@ chop, stock-bond +).
 
 **1970s-style co-falls (description only, if the data reach).** DBC starts in 2006. For
 1962-2005 the cache has US stocks (Fama-French market and T-bill, monthly) and the 10-year
-Treasury yield (FRED DGS10, daily from 1962); a 10-year bond's monthly return is approximated
+Treasury yield (P8 DGS10, daily from 1962); a 10-year bond's monthly return is approximated
 from the yield (carry plus duration times the yield change, duration from the yield, par
 bond). The commodity side needs a long series: the S&P GSCI is not free, so the proxy is
-FRED's producer price index for all commodities (PPIACO, keyless graph CSV), a spot price
+P8's producer price index for all commodities (PPIACO, keyless graph CSV), a spot price
 index without roll yield or collateral (it is not what DBC earns). Gold (monthly, cache) as a
 second proxy. Same gate monthly (12-month stock and bond returns both at or below zero), same
 DBC trend condition on the proxy. Reported: months open, the proxy's mean return in them
@@ -212,7 +212,7 @@ bond's 12-month return positive through most of the inflation. In those months: 
 a year, the S&P GSCI price index -24.9% (from 1985; with collateral and its own trend, -17.9%),
 gold -2.7% (pegged until 1971, so the 1960s rows say nothing). No proxy earned in the gate
 months; the bill did. The data do not reach a broad commodity return for the 1970s (the GSCI
-history in the cache starts in 1985; FRED's commodity price index could not be fetched).
+history in the cache starts in 1985; P8's commodity price index could not be fetched).
 
 **Reading.** By the trend gate, "stocks and bonds fall together" is rare and is seen late;
 the partner that would have helped (commodities, 2021-22) did its work before the gate opened.

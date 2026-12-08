@@ -1,6 +1,6 @@
 """Pick the latest dated snapshot in the shared data cache.
 
-Snapshot folders (and FRED files) are named by their fetch date, `YYYY-MM-DD`. Other lanes add
+Snapshot folders (and P8 files) are named by their fetch date, `YYYY-MM-DD`. Other lanes add
 named folders next to them (e.g. `yahoo-1d/combo2-spgsci`), which sort after the dated ones;
 "last-sorted entry" therefore is not "latest snapshot". Only dated names count here.
 """
@@ -9,6 +9,24 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+
+from grimstrade import privdata
+
+
+def p8path(rel: str) -> str:
+    """`rel` with P8's cache folder names filled in from the private registry: `<P8V>` ->
+    `[P8] vintage_dir` (vintage copies), `<P8>` -> `[P8] dir` (latest copies). The P8 copies are
+    kept, not used for new work (p8-exit-1); only their old readers and checkers resolve them.
+    Without a private registry (CI, another machine) `rel` comes back unchanged, so a read of a
+    P8 copy then fails on the `<P8>` path while code that never touches the cache still runs."""
+    if "<P8" not in rel:
+        return rel
+    try:
+        vdir, ldir = privdata.text("P8", "vintage_dir"), privdata.text("P8", "dir")
+    except privdata.PrivateDataError:
+        return rel
+    return rel.replace("<P8V>", vdir).replace("<P8>", ldir)
+
 
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -19,7 +37,6 @@ YAHOO_1D_PIN = "yahoo-1d/2026-11-12"
 FRENCH_PIN = "french/2026-11-12"  # Ken French's factor and industry files
 FRENCH_WIDE49_PIN = "french/2026-12-07"  # factor files fetched by wide-49, read by wide-50
 SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
-CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
 # data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
@@ -43,26 +60,168 @@ FED_H41_PIN = "fed-ddp/h41-2026-11-19"  # Fed DDP H.4.1 release (H41.zip)
 DATAHUB_GOLD_PIN = "datahub-gold/2026-11-18"  # monthly gold price (monthly.csv)
 DAMODARAN_PIN = "damodaran/2026-11-18"  # Damodaran's histretSP.xls
 COINMETRICS_PIN = "coinmetrics/full/2026-11-13"  # Coin Metrics community pages (assets/<coin>/)
-CBOE_PC_PIN = "cboe-pc/2026-11-13"  # Cboe put/call ratio histories
 TREASURY_DTS_PIN = "treasury/dts-2026-11-18"  # Daily Treasury Statement pages
+TREASURY_CURVE_PIN = "treasury/2026-11-12"  # daily par yield curve, one CSV a year
 ECB_PIN = "ecb-2026-11-18"  # ECB yield-curve files read by eu-8
-FRED_DGS10_PIN = "fred/api/latest/DGS10/2026-11-13.json"  # one FRED file read as pinned (wide-53)
+P8_DGS10_PIN = p8path(
+    "<P8>/api/latest/DGS10/2026-11-13.json"
+)  # one P8 file read as pinned (wide-53)
 FRENCH_GSY_PIN = "french-gsy/2026-11-18"  # extra daily French files fetched by gsy
 # A lane's own dated folder is named once in that lane's module. When other lanes read it too, it
 # gets a pin here (eng-pins-2); the writer (fetch script) may still spell the date itself.
-DATA_LONG3_ALFRED_PIN = "data-long-3/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
+DATA_LONG3_P8V_PIN = p8path("data-long-3/<P8V>/2025-11-10")  # P8 vintage 2025-11-10
 DATA_LONG3_YAHOO_PIN = "data-long-3/yahoo/2026-11-24"
-DATA_LONG4_ALFRED_PIN = "data-long-4/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
+DATA_LONG4_P8V_PIN = p8path("data-long-4/<P8V>/2025-11-10")  # P8 vintage 2025-11-10
 DATA_LONG4_FRENCH_PIN = "data-long-4/french/2026-11-24"  # French international country files
 DATA_WIDE1_USGS_PIN = "data-wide-1/usgs/2026-11-19"
-DATA_WIDE2_YALE_PIN = "data-wide-2/yale/2026-11-25"
-CORP_CREDIT_ALFRED_PIN = "corp-credit-1/alfred/2026-12-02"  # W54's ALFRED files
+CORP_CREDIT_P8V_PIN = p8path("corp-credit-1/<P8V>/2026-12-02")  # W54's P8 vintage files
 INSURE2_RAW_PIN = "insure-2/raw-2026-11-18"  # insure-2's raw Yahoo and French files
-HOUSE_PRICE_ALFRED_PIN = "house-price-1/alfred/2026-12-02"  # W55's ALFRED files
-HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via FRED
+HOUSE_PRICE_P8V_PIN = p8path("house-price-1/<P8V>/2026-12-02")  # W55's P8 vintage files
+HH_CREDIT_P8_PIN = p8path("hh-credit-1/<P8>/2026-12-02")  # BIS household credit via P8
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
 # Hand downloads by the CoS browser agent (sites that refuse scripts), one folder per source.
-MANUAL_NBER_PIN = "manual-2026-12-07/nber"  # NBER Macrohistory m11005 (raw railroads), m13033a
+PARKED_GATES_P8_PIN = p8path("parked-gates-1/<P8>/2026-11-25")  # P8 copies (retired, p8-exit-1)
+
+
+# Private datasets (owner rule 2026-12-08): their pinned folders and file names are not named here
+# but in the private registry `<private_dir>/datasets.toml` (`grimstrade.privdata`), by id.
+
+
+def p1_file(key: str) -> str:
+    """A held P1 file of the 2026-11-25 snapshot, relative to the cache root: `bonds_zip` (the
+    clean all-securities file; member `bonds_member`), `nyse_index` (NYSE 1815-1925 price-weighted
+    index), `spse_index` (St Petersburg / NYSE 1865-1917 comparison)."""
+    return privdata.text("P1", key)
+
+
+def p15_manual_dir() -> str:
+    """Hand download of publisher D (P15) by the CoS browser agent (US railroad stock price index,
+    raw (P15 a), US long-term government bond yield (P15 m)), relative to
+    the cache root (`[P15] manual_dir`)."""
+    return privdata.text("P15", "manual_dir")
+
+
+# Public labels of P10's indices (names in the private registry, `[P10] names`; labels-2).
+IV_INDEX = "US equity implied-volatility index (P10 a)"
+VOLVOL_INDEX = "implied-volatility-of-volatility index (P10 b)"
+IV3M_INDEX = "three-month implied-volatility index (P10 c)"
+IV6M_INDEX = "six-month implied-volatility index (P10 d)"
+IV9D_INDEX = "nine-day implied-volatility index (P10 e)"
+TAIL_SKEW_INDEX = "tail-skew index (P10 f)"
+PROTECTIVE_PUT = "protective-put index (P10 g)"
+TAIL_HEDGE = "tail-hedge index (P10 h)"
+BUY_WRITE = "buy-write index (P10 i)"
+COLLAR = "collar index (P10 j)"
+PUT_WRITE = "put-write index (P10 k)"
+P10_LABELS = {
+    "a": IV_INDEX,
+    "b": VOLVOL_INDEX,
+    "c": IV3M_INDEX,
+    "d": IV6M_INDEX,
+    "e": IV9D_INDEX,
+    "f": TAIL_SKEW_INDEX,
+    "g": PROTECTIVE_PUT,
+    "h": TAIL_HEDGE,
+    "i": BUY_WRITE,
+    "j": COLLAR,
+    "k": PUT_WRITE,
+}
+# Short names of P10's strategy indices in try variant names (`p10-<short>@insure3`, ...).
+P10_SHORT = {
+    PROTECTIVE_PUT: "protput",
+    TAIL_HEDGE: "tailhedge",
+    BUY_WRITE: "buywrite",
+    COLLAR: "collar",
+    PUT_WRITE: "putwrite",
+}
+# Private publishers' series held as P8 copies (P8 ids in the private registry, `[P8] copies`).
+ELECTRICITY = "US electricity output index (P15 n, P8 copy)"
+ELECTRICITY_LATER = "US electricity output index, later segment (P15 o, P8 copy)"
+CONSUMER_SENTIMENT = "US consumer sentiment survey index (P18, P8 copy)"
+PATENT_GRANTS = "utility patent grants (P14, P8 copy)"
+
+_TAG = re.compile(r"\((P\d+)(?: ([a-z]))?(, P8 copy)?\)")
+
+
+def _tag(label: str) -> tuple[str, str, bool] | None:
+    """(id, letter, via P8) of a public label such as 'tail-hedge index (P10 h)', or None."""
+    m = _TAG.search(label)
+    return (m.group(1), m.group(2) or "", bool(m.group(3))) if m else None
+
+
+def p10_name(label: str) -> str:
+    """P10's own name of the index labelled `label` ('US equity implied-volatility index (P10 a)'),
+    from the private registry (`[P10] names`): file names and column headers of the held files.
+    A string without a P10 tag (e.g. 'CLOSE') comes back unchanged."""
+    t = _tag(label)
+    if not t or t[0] != "P10" or t[2]:
+        return label
+    return str(privdata.value("P10", "names")[t[1]])
+
+
+def p10_label(name: str) -> str:
+    """The public label of P10's own index name `name` (a file stem of a held copy); other names,
+    and every name without the private registry, come back unchanged."""
+    try:
+        names = privdata.value("P10", "names")
+    except privdata.PrivateDataError:
+        return name
+    for letter, own in names.items():
+        if own == name:
+            return P10_LABELS[letter]
+    return name
+
+
+def p15_file(label: str) -> str:
+    """P15's own file id of the series labelled `label` ('... (P15 a)'), from the private
+    registry (`[P15] series`). A string without a P15 tag comes back unchanged."""
+    t = _tag(label)
+    if not t or t[0] != "P15" or t[2]:
+        return label
+    return str(privdata.value("P15", "series")[t[1]])
+
+
+def p8_copy(label: str, **fmt: str) -> str:
+    """P8's series id of a private publisher's series held as a P8 copy, labelled
+    '... (P10 a, P8 copy)', from the private registry (`[P8] copies`, `{c}`-style fields filled
+    from `fmt`). A string without a P8-copy tag comes back unchanged."""
+    t = _tag(label)
+    if not t or not t[2]:
+        return label
+    key = f"{t[0]} {t[1]}".strip()
+    return str(privdata.value("P8", "copies")[key]).format(**fmt)
+
+
+def old_variant(var: str) -> str:
+    """A try variant name as the frozen tries rows spell it: labels-2 renamed P10's index names in
+    variant names (`protput`, `tailhedge`, ...); the old tokens are in the private registry
+    (`[P10] variant_tokens`). Without the registry `var` comes back unchanged."""
+    try:
+        tokens = privdata.value("P10", "variant_tokens")
+    except privdata.PrivateDataError:
+        return var
+    for new, old in tokens.items():
+        var = var.replace(new, str(old))
+    return var
+
+
+def p10_index(name: str) -> str:
+    """Held P10 daily index history labelled `name` ('US equity implied-volatility index (P10 a)',
+    ...), relative to the cache root (`[P10] index_dir`, the pinned 2026-11-12 snapshot, and
+    `index_file`)."""
+    fname = p10_name(name)
+    return f"{privdata.text('P10', 'index_dir')}/{privdata.text('P10', 'index_file', name=fname)}"
+
+
+def p10_ratio(kind: str) -> str:
+    """Held P10 put/call ratio history `kind` (total, equity, index), relative to the cache root
+    (`[P10] ratio_dir`, the pinned 2026-11-13 snapshot, and `ratio_file`)."""
+    return f"{privdata.text('P10', 'ratio_dir')}/{privdata.text('P10', 'ratio_file', kind=kind)}"
+
+
+def p10_folder() -> str:
+    """Sub-folder name of P10 files inside a lane's own raw folder (insure-3, survey-6)."""
+    return privdata.text("P10", "lane_folder")
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:

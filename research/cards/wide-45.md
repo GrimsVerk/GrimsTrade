@@ -24,15 +24,15 @@ the PRs land in. W42, W52 and W67 are unused.
   the other markets); the absolute USD excess over the US bill entered W53's shown cell "USD
   excess over US bill (not relative)" (on a household-credit dose). No unemployment dose has been
   set against this panel.
-- **The dose data, presence only.** FRED `LRHUTTTT<cc>M156S` (OECD harmonised unemployment rate,
+- **The dose data, presence only.** P8 `LRHUTTTT<cc>M156S` (publisher A harmonised unemployment rate,
   all persons, monthly, seasonally adjusted): first and last month and the observation count per
   economy, no value (one stray value was printed by a probe: the US rate of 1955-01, a month
   outside every window here). Monthly series: US, CA, JP from 1955-01; AU 1978-02; BE, DK, FR, GB,
   IE, IT, NL, SE 1983-01; ES 1986-04; FI 1988-01; NO 1989-01; DE 1991-01; AT 1993-01; no gaps. NZ
-  and CH have only quarterly series (1986, 1999); HK and SG have none. **ALFRED vintages exist from
+  and CH have only quarterly series (1986, 1999); HK and SG have none. **P8 vintages exist from
   2013-06-03 for all 17 monthly economies (no earlier vintage: 404 on 2013-06-02);** in that first
   vintage the last month is 2013-03 or 2013-04 for 15 of them and 2013-01 for GB and NO. For R73,
-  presence only: OECD registered-unemployment rates `LMUNRRTT<cc>M156S` start AT, GB 1955-01; DE
+  presence only: publisher A registered-unemployment rates `LMUNRRTT<cc>M156S` start AT, GB 1955-01; DE
   1969-01; CH, DK 1970-01; BE 1979-01 (NL 1988, NO 1995); HUR for US, CA, JP, AU as above.
 - **From general knowledge, before any number (an expectation, not a reading):** the share of
   economies with rising unemployment should spike in 1990-93, 2001-03, 2008-09 and 2020, and in
@@ -94,14 +94,14 @@ known from published data at the end of month m, the 21 equity markets earn more
 in months m+1..m+12. **Predicted sign: b > 0.** Ranks are on t (most positive ranks 1). A
 wrong-sign t passes nothing.
 
-## Data (keyless; FRED/ALFRED graph CSVs, robots.txt read, 2.5 s apart; train only)
+## Data (keyless; P8 graph CSVs, robots.txt read, 2.5 s apart; train only)
 
 - **Unemployment:** `LRHUTTTT<cc>M156S` for the **17 dose economies** AT, AU, BE, CA, DE, DK, ES,
-  FI, FR, GB, IE, IT, JP, NL, NO, SE, US (every economy of the panel with a monthly OECD
+  FI, FR, GB, IE, IT, JP, NL, NO, SE, US (every economy of the panel with a monthly publisher A
   harmonised series; NZ and CH have only quarterly series, HK and SG none: they stay in the
-  outcome panel but not in the dose). ALFRED vintages: the first (2013-06-03), every month-end
+  outcome panel but not in the dose). P8 vintages: the first (2013-06-03), every month-end
   2013-06-30 .. 2024-10-31, and 2025-11-30 (the last vintage this project's train rule allows:
-  nothing after 2025-11-30). Today's FRED latest files (fetched for coverage only) are not used.
+  nothing after 2025-11-30). Today's P8 latest files (fetched for coverage only) are not used.
 - **Equity:** `hhcredit1.load_rets(0)`, unchanged: Ken French international country files (USD,
   20 markets, Malaysia left out as in W53) plus the US (Mkt-RF + RF from the French factors), RF
   = the French one-month US bill; months to 2025-10.
@@ -110,7 +110,7 @@ wrong-sign t passes nothing.
 
 - **Flag:** f(i, m) = 1 if u(i, L) > u(i, L - 12) + 1e-9 (strictly higher than twelve months
   earlier, both from the same vintage), else 0; undefined if either month is missing.
-  - **As-known regime, dose months m = 2013-06 .. 2024-10:** the ALFRED vintage of the last day of
+  - **As-known regime, dose months m = 2013-06 .. 2024-10:** the P8 vintage of the last day of
     m; L = that vintage's last month for economy i; undefined if m - L > 6 (stale).
   - **Fixed-lag regime, m <= 2013-05:** the first vintage (2013-06-03) with **L = m - 4** for every
     economy (one month wider than the slowest lag in that first vintage, GB and NO at five months
@@ -166,9 +166,9 @@ Dose months **1971-05 .. 1983-05** (the last R73 outcome month is 1984-05; the g
 dose month is 1984-05 at the earliest, because flags need L - 12 >= 1983-01 with L = m - 4, so
 its first outcome month is 1984-06 at the earliest: the outcome windows are disjoint; a test
 checks).
-Economies: US, CA, JP, AU (harmonised rate, as above) and AT, GB, DE, CH, DK, BE (OECD registered
+Economies: US, CA, JP, AU (harmonised rate, as above) and AT, GB, DE, CH, DK, BE (publisher A registered
 unemployment rate `LMUNRRTT<cc>M156S`, a national administrative definition; only the sign of
-its 12-month change is used), all from the ALFRED vintage 2025-11-30, L = m - 4; B undefined with
+its 12-month change is used), all from the P8 vintage 2025-11-30, L = m - 4; B undefined with
 fewer than 6 flags (8 economies have flags from L = 1971-01). Outcome: the **US** market's USD
 excess over the bill (French factors), months m+1..m+12 (the French international panel starts
 1975-01, too late for 36-month controls), controls own c12, c36, constant, Newey-West 18 lags
@@ -212,7 +212,7 @@ on 1971-1983 is computed.
 
 ## Limits known now
 
-- Pre-2013 doses come from the 2013 vintage, not from what was published then (OECD harmonised
+- Pre-2013 doses come from the 2013 vintage, not from what was published then (publisher A harmonised
   rates are revised: seasonal factors, LFS re-benchmarks, Germany's 1991 start, Italy's and
   Spain's LFS redesigns); only the sign of a 12-month change is used, which revisions move less
   than levels. The as-known-only cell (9) has about 137 months.
@@ -231,5 +231,5 @@ returns is likely wide (W71's phase surrogates: SD 1.71), so the S 95% |t| is pr
 
 Dry run (`DRY=1`: counts, acf, rho_k, regime line; no b or t), then one real run. Code
 `research/lib/wide45.py` and offline tests `tests/test_wide45.py` pushed before the first run.
-New downloads about 1-2 MB (FRED/ALFRED CSVs) in the local cache `wide-45/`; statistics only in
+New downloads about 1-2 MB (P8 CSVs) in the local cache `wide-45/`; statistics only in
 the repo.

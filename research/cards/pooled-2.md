@@ -72,14 +72,14 @@ levels through the return dated t-1-g:
 
 | Series | Kind | g | Why |
 |---|---|---:|---|
-| `GOV10-*` (OECD monthly-average long rates) | averaged | 1 | data-long-2's one-month gap: the return of month t is built from the averages of t-1 and t, so the signal stops at t-2; the average of a month is computable from that month's market yields at its end. OECD publishes about 2 months later (`oecd-monthly`, start of m+3): a strict-publication check with g = 3 is reported, not deciding. |
+| `GOV10-*` (publisher A monthly-average long rates) | averaged | 1 | data-long-2's one-month gap: the return of month t is built from the averages of t-1 and t, so the signal stops at t-2; the average of a month is computable from that month's market yields at its end. publisher A publishes about 2 months later (`puba-monthly`, start of m+3): a strict-publication check with g = 3 is reported, not deciding. |
 | `FX-EUR` (mark monthly average before 1999, month-end euro after) | averaged | 1 | as above, applied to the whole series |
 | gold (datahub monthly, an average) | averaged | 1 | as above |
 | PPI commodities (point price near the 13th) | ppi | 2 | the return of month t runs from the price of t-1 to that of t; the decision must precede the t-1 pricing day (about the 7th-13th); PPI of month m is public about the 17th of m+1 (`available("ppi")`), so the last usable level is m = t-3 |
 
 Carry inside FX returns (foreign and US 3-month rates, monthly averages of the month before)
 and the bill inside bond excess returns are part of the return earned, not of the signal's
-information: a deposit or bill rate is known when it is struck. The OECD release lag of those
+information: a deposit or bill rate is known when it is struck. The publisher A release lag of those
 rates is a dataset lag. Check (reported, not deciding): FX signals on the spot-only index.
 
 **4. Excess returns and cash.** Every rule is compared on returns in excess of the US bill, with
@@ -97,7 +97,7 @@ collateral; a futures position's excess return would be spot plus roll yield, un
 
 | Group | Series | Data | Freq | Span (first; last 2025-10) |
 |---|---|---|---|---|
-| USB3 | UST2, UST10, UST30 (UST5 sits between: left out) | ALFRED `DGS2/10/30` daily, excess over `DTB3` | weekly | 1976-06, 1962-01, 1977-02 (the tail after the last gap over 14 days) |
+| USB3 | UST2, UST10, UST30 (UST5 sits between: left out) | P8 vintage `DGS2/10/30` daily, excess over `DTB3` | weekly | 1976-06, 1962-01, 1977-02 (the tail after the last gap over 14 days) |
 | GOV9 | GOV10 JP, GB, CH, CA, DE, AU, NZ, SE, NO | `panel()`, averaged | monthly | 1955-02 (CA) .. 1989-02 (JP) |
 | FX9 | JPY, GBP, CHF, CAD, AUD, NZD, SEK, NOK (daily H.10) and EUR (`panel()`, monthly) | carry-inclusive excess | weekly (8), monthly (EUR) | from 1973-03-01 (floating) or the first month both rates exist |
 | COM8 (shown, not judged) | PPI grains, livestock, coal, natgas, crude, steel, primary nonferrous; gold (datahub, from 1971-01) | spot | monthly | 1913/1926/1947/1967 on; gold 1971 |

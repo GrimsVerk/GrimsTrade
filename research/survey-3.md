@@ -30,7 +30,7 @@ Financial Economics 136(1), 2020, pp. 63-85, DOI 10.1016/j.jfineco.2019.02.011: 
 
 ## Verdict: fails train, every variant
 
-Bond signal: a 10-year par bond's trailing return from FRED `DGS10` (the paper used 5-year
+Bond signal: a 10-year par bond's trailing return from P8 `DGS10` (the paper used 5-year
 government bonds), as of the day before; the gate drops a `tsmom12` stock slot while that
 return is negative. Twin `tsmom12` (Sharpe 1.05). Family bar p < 0.10 / 61 = 0.00164.
 
@@ -88,7 +88,7 @@ Compared with my guess on the card: primary -0.05 to +0.03 on full train (got +0
   `tests/test_survey3.py` cover the bond return, the trailing window and the as-of rule.
 - The index and ETF sets use the US 10-year yield for every country (the paper used each
   country's own bonds); noted on the card.
-- The `DGS10` snapshot read is the cached FRED file of 2026-11-13, cut at 2025-11-10.
+- The `DGS10` snapshot read is the cached P8 file of 2026-11-13, cut at 2025-11-10.
 
 ## The remaining five survey-2 candidates (ranked note, no new tests)
 

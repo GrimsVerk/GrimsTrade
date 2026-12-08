@@ -20,8 +20,8 @@ Sources (probed 2026-11-24; spans as the probes showed, to be confirmed from the
    `endPeriod` keeps later months off the disk (monthly to 2025-09: October 2025 prints came
    out after 2025-11-10).
 2. **BIS central-bank policy rates** (`WS_CBPOL`), monthly, from 1946 (GB, CH, SE, JP) to 1986
-   (NO). Short rates are already cached (data-long-3: OECD 3-month interbank and call money,
-   IMF T-bill and discount rates from 1950-1964); the policy rate fills the earlier years and
+   (NO). Short rates are already cached (data-long-3: publisher A 3-month interbank and call money,
+   publisher B T-bill and discount rates from 1950-1964); the policy rate fills the earlier years and
    is a check.
 3. **Jorda-Schularick-Taylor Macrohistory Database R6** (annual 1870-2020, 18 countries, not
    NZ): CPI, short rate, long rate, equity dividend-price ratio (`eq_dp`), equity total and
@@ -30,8 +30,8 @@ Sources (probed 2026-11-24; spans as the probes showed, to be confirmed from the
    1975: GB, JP, CH, CA, DE, AU, NZ, SE, NO and 12 more): the value-weight market return in
    local currency with and without dividends, and annual value-weight averages of B/M, E/P,
    CE/P and dividend yield per country.
-5. **ALFRED vintage 2025-11-10**: US CPI `CPIAUCNS` (BLS, 1913), OECD MEI CPI
-   (`<ISO3>CPIALLMINMEI`, 1914-1955 on; ends 2021-2025) as a cross-check of BIS, OECD MEI share
+5. **P8 vintage 2025-11-10**: US CPI `CPIAUCNS` (BLS, 1913), publisher A CPI
+   (`<ISO3>CPIALLMINMEI`, 1914-1955 on; ends 2021-2025) as a cross-check of BIS, publisher A share
    price indices `SPASTT01<cc>M661N` (monthly averages, 1950s on).
 6. US dividend and earnings yields: Shiller's monthly file (already cached, 1871 on; no new
    fetch).
@@ -39,7 +39,7 @@ Sources (probed 2026-11-24; spans as the probes showed, to be confirmed from the
 Derived series and checks (method fixed now):
 
 - **Monthly CPI per economy** = BIS monthly index; AU and NZ flagged quarterly. Check: 12-month
-  inflation from BIS against OECD MEI over their common months (correlation, mean absolute
+  inflation from BIS against publisher A over their common months (correlation, mean absolute
   gap in points); same for US against `CPIAUCNS`.
 - **Monthly trailing dividend yield per country (1976 on)** from French's two files: price
   index P from the return without dividends, the month's dividend D(t) = (r_with - r_without)
@@ -48,7 +48,7 @@ Derived series and checks (method fixed now):
   1976-2020 (correlation of levels, mean gap).
 - **Annual earnings yield and B/M per country (1975 on)**: French's annual averages, as
   published; JST has no earnings.
-- **Policy rate**: BIS monthly; check against the cached OECD 3-month rate (correlation of
+- **Policy rate**: BIS monthly; check against the cached publisher A 3-month rate (correlation of
   levels, mean gap) where both exist.
 - `available()` timing for each kind (conservative): BIS monthly CPI of month m from the 1st of
   m+2; quarterly CPI from the 1st of the second month after the quarter [as coded, and stricter:
@@ -59,7 +59,7 @@ Derived series and checks (method fixed now):
   the end of each December); JST annual values of year t from 1 July of t+1.
 
 Terms: none of these licences clearly allows redistribution in an MIT repo (BIS: non-commercial
-redistribution; JST: CC BY-NC-SA 4.0; French and OECD: no redistribution grant; BLS CPI is
+redistribution; JST: CC BY-NC-SA 4.0; French and publisher A: no redistribution grant; BLS CPI is
 public domain but is kept with the rest for one convention). Only code and statistics are
 committed. Nothing after 2025-10-31 is parsed.
 
@@ -95,8 +95,8 @@ Tables: `results/data-long-4.md` (+ `.json`; statistics only, no levels).
 | | JP, DE, SE, XM | 1946-08, 1949-01, 1954-06, 1990-01 | 2025-09 | monthly | BIS | as above | SE quarterly 1918-03..1954-03 |
 | | AU, NZ | 1922-04, 1925-07 | 2025-Q3 | quarterly (repeated over the quarter's months) | BIS | as above | use `lm.quarter_ends` and `cpi-quarterly` timing |
 | CPI, annual | GB, SE, NO, others | 1661, 1830, 1865, 1913-1946 | 2024 | annual | BIS | as above | |
-| CPI, cross-check | 10 (no XM) | 1914-1955 | 2021-06 (JP) .. 2025-04 | monthly (AU, NZ quarterly) | OECD MEI via ALFRED, vintage 2025-11-10 | OECD terms, not committed | OECD stopped these; BIS is the series to use |
-| CPI, US | US | 1913-01 | 2025-09 | monthly | BLS `CPIAUCNS` via ALFRED | public domain (kept in the cache like the rest) | identical to BIS US |
+| CPI, cross-check | 10 (no XM) | 1914-1955 | 2021-06 (JP) .. 2025-04 | monthly (AU, NZ quarterly) | publisher A via P8 vintage, vintage 2025-11-10 | publisher A terms, not committed | publisher A stopped these; BIS is the series to use |
+| CPI, US | US | 1913-01 | 2025-09 | monthly | BLS `CPIAUCNS` via P8 vintage | public domain (kept in the cache like the rest) | identical to BIS US |
 | Policy rate | GB, CH, SE, JP | 1946-01 | 2025-10 | monthly | BIS `WS_CBPOL` | BIS, not committed | JP missing 1999-03..2000-07, 2001-04..2006-02, 2013-05..2016-08 (quantity targets) |
 | | DE | 1948-07 | 1998-12 | monthly | BIS | | then XM from 1999-01 |
 | | US, CA, AU, NZ, NO | 1954-07, 1960-07, 1976-04, 1985-01, 1986-03 | 2025-10 | monthly | BIS | | |
@@ -104,7 +104,7 @@ Tables: `results/data-long-4.md` (+ `.json`; statistics only, no levels).
 | B/M, E/P, CE/P, D/P (value-weight averages) | same 9 | 1975 (CA 1977, NZ 1988) | 2025 (row t = December t-1) | annual | French | as above | |
 | US D/P, E/P | US | 1871-01 | 2023-06 | monthly | Shiller `ie_data.xls` (cache of 2026-11-12) | not committed (earlier lanes) | the cached file stops at 2023-06 for D and E; a fresh download would extend it |
 | JST R6: CPI, short and long rate, eq_dp, equity and bond returns | US, JP, GB, CH, CA, DE, AU, SE, NO (no NZ) | 1870 (eq_dp CH 1900, JP 1886, NO 1880; CA none) | 2020 | annual | Jorda-Schularick-Taylor Macrohistory Database R6 | CC BY-NC-SA 4.0; not committed | not fetched by the script (403 to urllib's default agent); the cached copy is this lane's own plain curl download (curl's default agent) from the source probes, made before the 403 was seen; reproduce by downloading in a browser and `long_macro_fetch.py --jst <path>`; cite Jorda, Schularick and Taylor (2017) |
-| Share price index | 11 (EZ, NO from 1986) | 1950-1967 | 2025-09 | monthly average | OECD MEI `SPASTT01<cc>M661N` via ALFRED | OECD terms; not committed | price only, averaged |
+| Share price index | 11 (EZ, NO from 1986) | 1950-1967 | 2025-09 | monthly average | publisher A `SPASTT01<cc>M661N` via P8 vintage | publisher A terms; not committed | price only, averaged |
 | Real exchange rate input | 9 currencies | 1971-01 | 2025-10 | monthly | data-long-3 month-end spot x BIS CPI as known at month end (AUD, NZD: quarterly CPI from its availability) | derived, not committed | EUR before 1999 = mark (monthly average) with German CPI |
 
 Not used, but open-licence fallbacks if BIS ever goes away: national statistics offices (UK ONS
@@ -115,12 +115,12 @@ query, so they were not fetched.
 
 ## Checks (method fixed in the plan; tables in `results/data-long-4.md`)
 
-- **CPI.** BIS 12-month inflation against OECD MEI over 300-1,300 common months: correlation
+- **CPI.** BIS 12-month inflation against publisher A over 300-1,300 common months: correlation
   0.991-1.000, mean absolute gap 0.00-0.12 points except GB (0.51) and NO (0.20); the source of the UK gap
   (which index each splices in which years) was not examined. US: identical to BLS `CPIAUCNS`. Against JST's annual CPI:
   0.96-1.00 except DE (0.89; BIS annual DE starts 1924, after the hyperinflation; the
   residual years were not examined).
-- **Policy rates** against the cached OECD 3-month rate: correlation 0.93-0.998, mean gap
+- **Policy rates** against the cached publisher A 3-month rate: correlation 0.93-0.998, mean gap
   -0.5 to +0.1 points (policy below the 3-month rate, as expected), except DE 1960-1998 (0.88,
   -1.0 points: BIS's German series is the discount rate to 1978, the Lombard rate 1979-1984
   and the repo rate from 1985, so it is a different instrument in the early years).
@@ -164,7 +164,7 @@ query, so they were not fetched.
 - Equity value and carry across countries: `dividend_yield(cc)` monthly from 1975 (9 markets)
   plus US from Shiller; `french_ratios(cc)` for B/M or E/P annually; JST `eq_dp` for a
   1900-1975 annual extension. The equity returns themselves: French's country market returns
-  (in the same files) or the OECD share price indices (price only, averaged).
+  (in the same files) or publisher A share price indices (price only, averaged).
 - Inflation-adjusted bonds or real carry: BIS CPI with the cached long and short rates.
 
 ## Logged

@@ -1,11 +1,357 @@
 # Data sources for GrimsTrade
 
+## The runner's data path (design, lanes `data-exit-1` 2026-12-07 and `data-exit-2` 2026-12-08)
+
+Status: built and **dormant**. Nothing changes until the Actions secret `MARKETDATA_API_KEY` is
+set; with it absent the daily job runs exactly as before (dry runs below). Setting it switches
+the ETF source to P2 **and** the record to private mode (data-exit-2): from then on nothing
+downloaded is persisted on GitHub, the runner re-fetches what it needs on every run, and the
+public record carries only our own computed numbers, none from which a price can be
+recalculated; the detailed ledger is rebuilt privately on the owner's desktop. The two go
+together on purpose: the keyless ETF source is disallowed anyway, and the switch day is the one
+clean break for both. Why it exists: the
+keyless source the runner uses for ETF bars disallows scripts in its robots.txt and its terms
+forbid building a database from its data (lead call 2026-12-07; DECISIONS 2026-11-13), and
+yahoo-alt-1 found no keyless allowed source for ETF daily bars. The owner's rule of 2026-12-07:
+data sources only as robots.txt and the terms allow, never keep a disallowed use. So this is the
+allowed setup, ready for the owner to switch on with one account.
+
+Owner rules of 2026-12-08 that shape it: never delete data; downloaded data never goes on GitHub
+(`paper-trail` included); a source that is not fully free and open is never named on GitHub,
+only by its opaque id. The account-and-key feed here is **private data source P2**: its name,
+host, endpoints, plan and licence text are in the private registry, not in this repo.
+
+### What the runner needs and where each comes from
+
+| Need | Today (secret absent) | With `MARKETDATA_API_KEY` |
+|---|---|---|
+| ETF daily bars SPY, QQQ, GLD, TLT (raw, split-adjusted, not dividend-adjusted) | today's keyless sources (`sources.SOURCES`) | **P2**, free tier: consolidated daily bars, split-adjusted, each request ending 20 min before now (the free tier serves consolidated history only for requests ending 15+ min ago). No keyless ETF source. |
+| ETF distributions (per unit, ex-date) | today's keyless source | **P2**: cash distributions per unit on the ex-date; ex-dates after today are left out. |
+| BTC, ETH daily bars | the crypto exchanges (keyless) | unchanged |
+| 13-week T-bill rate | US Treasury Daily Bill Rates CSV, Fed H.15 for days the Treasury lacks (#395) | unchanged (both public domain) |
+| ETF 1-hour bars (collected, never read by trading or scoring) | today's keyless source | **not collected** (data-exit-2: P2 rows may not sit in an Actions cache nor feed the RL work; Yahoo disallows scripts) |
+| crypto 1-hour bars, futures funding and open interest | the crypto exchanges (keyless) | unchanged |
+
+Fund issuers' distribution files were checked by yahoo-alt-1 and are not usable for all three
+payers (a consent clause, a ban on automated reading in the terms, no documented file; GLD pays
+none), so this design fetches **nothing** from any issuer site. SEC filings are no daily route
+either (semi-annual, weeks late). So distributions come from the same licensed source as the
+bars, whose licence covers automated use.
+
+### Why P2 (licences read 2026-12-07; robots.txt of every host read first)
+
+Six free tiers of account-and-key vendors were compared (the comparison is in the private
+registry). P2 was chosen because its licence is the only one that says in writing what may be
+done with results derived from its data. In short (exact clauses in the private registry):
+- personal, non-commercial use; storing allowed while the agreement runs;
+- no redistribution of its market data, which includes any derived data that can be used to
+  identify or recalculate it, in any form, delayed or aggregated;
+- own outputs (analyses, signals, research) may be used and published for any lawful purpose if
+  they contain none of its data and cannot be used to identify, recalculate, reverse engineer or
+  substitute for it, subject to any restriction in its product terms (not read yet);
+- its data must not be made available to AI tools nor used to train, fine-tune, evaluate or
+  distill any AI tool or machine-learning model;
+- on termination, stored copies must be deleted within a few business days.
+
+The runner-up (another vendor's free tier, also in the registry) is the switch if P2's
+consolidated feed is refused. The crypto exchanges' terms let their prices be fetched for our own
+use but forbid redistribution, so the private record below covers crypto bars too.
+
+Points to watch, each checked on the first run with the secret:
+- **Consolidated feed for a free account.** One P2 page says free accounts get only a
+  single-exchange feed, another that consolidated history is free once 15+ min old. The code asks
+  for the consolidated feed only and has **no single-exchange fallback** (such bars have other
+  opens and closes). If refused, the ETF fetch fails like a source that is down (problem lines,
+  nothing stored), and the fix is the runner-up vendor (follow-up), not the single-exchange feed.
+- **AI tools**: P2's data must not reach AI tools or ML training. P2 rows exist only inside a
+  running job (the runner on GitHub, the desktop's rebuild); no agent reads them, research and
+  the RL work never use them, and no log carries a number from them (`publish.scrub`).
+- **Termination** clashes with the owner's rule "never delete data": the licence would require
+  deleting the private store within days of closing the account. Owner's call before any
+  termination; the account is free and need never be closed.
+### What is stored where (private mode, data-exit-2, 2026-12-08)
+
+The CoS ruling of 2026-12-08 05:55 (rule 2 covers Actions caches, artifacts, releases and logs:
+no downloaded data persisted on GitHub in any form; transient use inside a running job is fine)
+replaced #398's private Actions-cache store. The runner now **re-fetches** what it needs on each
+run and persists only what we compute. All downloaded rows count, the free ones too (the
+Treasury and H.15 rates, the exchanges' crypto bars, the distributions): only our own computed
+numbers stay public.
+
+| File on `paper-trail` | Public mode (secret absent, today) | Private mode (secret set) |
+|---|---|---|
+| `data/bars/*.csv` (six symbols), `data/dividends.csv`, `data/revisions.jsonl`, `data/rates.csv` | appended each run | **frozen** as they are on the switch day (history not rewritten, nothing removed). Each run re-fetches every row since then into its own checkout, uses it, and puts the file back (`publish split`); nothing re-fetched is saved anywhere |
+| `data/digests/<file>.sha256` | - | append-only, `<day> <HMAC> [<seen>]` per row version first used (row key `SYMBOL:ex_date` for distributions); `seen`, rates only, is when the rate was first stored (our own time stamp) |
+| `ledger/state-digests.jsonl` | - | append-only, one line per run: time, `data_through`, HMAC of the detailed state |
+| `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | weights, `data_through`, reason scrubbed of numbers (`publish.scrub`); no `prices` |
+| `ledger/problems.jsonl`, the Actions log | as now | scrubbed: a number that is not a date, a time or a count under 100 becomes `<n>`, also when glued to a letter, an underscore or a dot (`SPY512.34`, `px_512.34`) |
+| `state/portfolio.json` | cash, units, equity, marked_on, fills per book | `marked_on` and `fills` only |
+| `reports/weekly.md` | dollars, weekly and total returns | `weekly.render_public`, below |
+| `reports/scoreboard.md`, `reports/backtest.md` | full | a short page pointing to the private ledger |
+| `data/sources.jsonl` | dates and source ids | the same (each run logs the re-fetched span: first day, last day, rows, source) |
+
+**Digests.** The HMAC key is derived from the market-data secret (`publish.digest_key`:
+SHA-256 of a fixed label and the secret), so the runner and the owner's desktop share it with no
+further secret, and nobody without it can test a guessed price against a digest (a plain hash
+could "identify" the vendor's rows). Each run compares what it re-fetched with the newest digest
+of each row (`publish.compare`): a revised row, or a row the source no longer lists, is a problem
+line naming the file and the day, no number; the revised version gets its own digest line, so
+the next run is quiet and the revision stays on record. If every row differs at once, it says so
+in one line (the secret was changed: a record break to note in DECISIONS; a new secret starts a
+new digest key). Rates keep the time they were first stored (`publish.first_seen`), so the replay
+credits interest from when a rate was known, as before.
+
+**Checking the public record without vendor data.** The promise "decided before the outcome"
+is unchanged: decisions are public, timestamped and committed before any outcome. The outcomes
+(the books' values) are a pure function of the public decisions, the public commit times and the
+downloaded rows the digests list. So anyone with access to the same sources can re-fetch and
+recompute every result; the owner's desktop does it every day (below) and checks the detailed
+state against the runner's keyed digest of it. What can no longer be checked from the branch
+alone: the exact prices (they are not on GitHub, by rule), and revisions smaller than a changed
+row (a digest says "changed", not by how much; volume is part of the row, so a volume revision
+also shows).
+
+**The public weekly summary** (`weekly.render_public`): as of the last Friday (it changes once a
+week), each book's rank, its lead or lag on holding the US stock market (SPY) over the same time
+in **whole percentage points**, how many of the four yardsticks it beats and how sure we are (the
+deflated Sharpe in words, without its number); crypto books included. No dollar figure, no daily
+or weekly return, no return of a single asset. What it still gives away, said plainly: a book
+that was all in cash for a stretch, compared with SPY, gives SPY's return over the stretch to
+within half a point, so a reader could estimate a weekly SPY close to about 0.5% from it and the
+frozen public bars. That is far coarser than any free delayed quote and is the lead's "coarse,
+slow aggregates" bar; if the CoS wants it stricter, drop the points and keep the ranks.
+
+**The test** (`tests/test_private_record.py`, synthetic answers only): a switch day in public
+mode and a week of private runs, committed like the job does. Nothing downloaded is committed
+after the switch day; the state attack of #398's review ((equity - cash) / units) has nothing to
+work on; and no number in anything committed after the switch (state, reports, decisions with
+their reasons, problem lines, sources log, digests) equals or comes within 0.01% of any
+downloaded price, rate or distribution. The same attack on a public-mode record recovers the
+close to the cent, so the attacker does work.
+
+### The daily job in private mode (`.github/workflows/daily.yml`)
+
+1. Check out `paper-trail` into `trail/` (unchanged); the record checks run on the frozen files
+   and the append-only digest files.
+2. Run (unchanged command; the secrets as environment variables). Each symbol's fetch starts the
+   day after the newest frozen row, so it brings the whole stretch since the switch day: one P2
+   request per ETF for bars (a page holds 10,000), one for its distributions; Kraken (720 daily
+   bars, Coinbase as fallback) for crypto; the Treasury (one CSV per year, H.15 for gaps) for the
+   rate. The usual checks, decisions, replay and reconcile then run on the full record. Revision
+   checks come from the digests (`compare`); the old `_revisions` step (which logs prices) is
+   skipped. Output streams are scrubbed (`publish.Scrubbed`).
+3. `publish split` (always, after the run): digest lines for new row versions, every downloaded
+   file back as the branch has it. Refuses (exit 2) if the run changed a frozen row.
+4. Commit only if split succeeded and `publish guard` finds no downloaded file changed, no path
+   outside its allowlist (`publish.allowed_paths`: the run's ledger, state and report files, the
+   sources log and the private files' digests; a new file anywhere else, under `data/` included,
+   would be picked up by `git add -A` and is refused), and no cash, units or equity in the public
+   state.
+5. The hourly steps are switched off (`INTRADAY_ON_GITHUB: "no"`, below). Turned back on, they
+   would take no ETF hours in private mode: P2 rows may not sit in an Actions cache, and nothing
+   from P2 may feed the RL work. P2's hourly path of #398 is removed.
+
+**Rate limits.** P2's free tier: 200 requests a minute, and consolidated history only for
+requests ending 15+ minutes ago (each request ends 20 minutes before now). A run sends about ten
+P2 requests (twenty with the desktop's rebuild, at another hour); `marketdata` keeps 0.35 s
+between two P2 requests (at most about 170 a minute) even when a request pages. The re-fetch grows
+by one row per ETF per day: one page lasts about 40 years.
+
+**Known limits.** A split in an ETF after the switch day: P2 adjusts its whole history, the
+re-fetched rows then jump against the frozen ones and `data.append` refuses them (the same guard
+as today); it needs a documented correction (a DECISIONS note and a new frozen point), not yet
+built. Kraken serves 720 daily bars: about two years after the switch the crypto re-fetch falls to
+Coinbase (300 per page, paged by date) or needs one more source. A decision counts from its
+commit time in the desktop's rebuild but from its own time stamp during the run (`in_force`);
+fills are at the next open, so this changes nothing unless a run commits across a crypto
+midnight.
+
+### The private ledger (CoS ruling (c)): rebuilt on the desktop
+
+Two ways were weighed. (1) The runner pushes the detailed state and reports to a new private
+repository with a fine-grained token secret. (2) A desktop job rebuilds them from the public
+record and the sources on the desktop. **Chosen: (2)**, because:
+- no new repository, no token: a write token to a private repository, held by a public
+  repository's Actions, is a standing exposure (any compromised action or workflow change on
+  `main` could read or write it), and the owner would have to create and rotate it;
+- it adds no owner step beyond the two secrets already needed: the desktop reads the same
+  market-data key from the local key file and derives the same digest key;
+- it is honest: the ledger is rebuilt from the public record with the runner's own code and
+  checked against the runner's keyed state digest (`verify.jsonl` says whether it matched and
+  lists revised rows); a mismatch makes the job exit 1;
+- it is resumable: the whole ledger is rebuilt each time from the record, so days the desktop was
+  off need no catch-up, and any machine with the key file can do it.
+The cost: the owner's detailed view is as fresh as the desktop's last run (daily at 07:15 UTC and
+at boot if missed), and it lives only on the desktop's disk.
+
+`python -m grimstrade.desktop ledger` (`src/grimstrade/desktop.py`) keeps everything under
+`<cache root>/private-ledger/` and **nothing in any repository** (review of #427: the detailed
+state lets a close be recalculated, so it is not committed anywhere, the private repository
+included, where agents read):
+- `trail.git`: a bare mirror of `paper-trail`, fetched read-only. Git runs with no user or
+  system config (no identity, no URL rewrite, no credential helper), no prompt, SSH disabled and
+  only the https and local transports allowed; a GitHub remote in SSH form is read over anonymous
+  https (`desktop.public_url`; the record branch is public). Nothing is ever committed or pushed.
+- `runs/<run time>/`: each run clones the branch tip into a **new dated folder** and re-fetches
+  into it exactly the rows the digests list (`restore`; rates with their first-seen times).
+  These folders are never cleaned, reset or deleted (owner data rule 1: downloaded rows are never
+  deleted, scratch included), so every rebuild's re-fetched rows stay on disk, dated. A run
+  folder is about 1.5 MB today (mostly the public research-tries log), so about 0.6 GB a year.
+- next to them, from the runner's replay: `state.json` (cash, units, equity per book),
+  `daily/<run date>.json`, the full `scoreboard.md`, `backtest.md` and `weekly.md`, and
+  `verify.jsonl` (append-only). These are our own numbers, recomputable from the run folders.
+Its log (the systemd journal) is scrubbed like the runner's.
+
+**Agents never read `<cache root>/private-ledger/` (plain code only).** It holds P2 rows and
+numbers from which P2 prices can be recalculated. Like every P2 row (CoS ruling 2026-12-08
+05:55), it is read only by plain code (this job, the runner, plain backtests); no agent lists,
+opens, prints or summarises a file in it, and nothing from it goes into a prompt, a log, a model
+or a repository. The owner reads it himself. (This is part of the lane rules: AGENTS.md, "This
+project".)
+
+### Installing the desktop jobs (after this PR is merged; not done by the PR)
+
+`scripts/desktop/install-timers.sh [CHECKOUT]` writes two systemd **user** units (no sudo) and
+enables them. The checkout it points at (a clone on `main`, kept up to date with `git pull`)
+needs a gitignored `local.toml` with:
+- `[cache] root`: the data cache root (`~/data/grimstrade` on the desktop). The jobs write only
+  under it: `intraday-desktop/` and `private-ledger/`.
+- `[marketdata] env_file`: the market-data key file outside every repository, mode 600
+  (`MARKETDATA_API_KEY=<key id>:<secret key>`, or the key id and the secret key on two lines whose
+  names end in `_KEY_ID` and `_SECRET_KEY`). Read only by the ledger job, never printed.
+- `[marketdata] config_file`: the endpoints as one JSON object (the value of the
+  `MARKETDATA_API_CONFIG` secret, from the private registry), in a file in the private folder.
+  A relative path is relative to `local.toml`.
+The hourly collector needs only `[cache] root` (keyless exchanges). Neither job needs a git
+identity, an SSH key or a write token, and neither job pulls code. Whoever installs them checks
+first that `local.toml` has the three keys; the key file and the config file are made by the
+owner's side (the CoS), never by a lane, and no agent opens them.
+
+### The hourly store moves off GitHub (CoS ruling (d))
+
+`python -m grimstrade.desktop intraday`, hourly by a systemd user timer: crypto hours, futures
+funding and open interest (`grimstrade.intraday`, keyless exchanges, unchanged code) into
+`<cache root>/intraday-desktop/`. No ETF hours: Yahoo's robots.txt disallows scripts (no new
+Yahoo request anywhere), and P2's may not feed the RL work. Gaps while the desktop is off are
+accepted and logged (`collect-log.jsonl`: a `gap` entry with its length); each series asks its
+source from its newest stored row on, so a gap inside the source's window is filled by the next
+run (crypto hours from Coinbase and open interest from Kraken Futures are paged forward from the
+newest stored row; funding comes back for the last 12 months Kraken Futures serves); a longer one
+stays a gap.
+`scripts/desktop/install-timers.sh` installs both timers (user units, no sudo,
+`Persistent=true`).
+
+The first collector run seeds the folder with a copy of the newest rescued GitHub entry
+(`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`), so every series continues
+where the GitHub collection stopped.
+
+**The switch, and the rescue order.** This PR sets `INTRADAY_ON_GITHUB: "no"` in `daily.yml`
+(job `env`): the GitHub-side hourly steps stay in the file, skipped, and no new cache entry is
+written after it merges. It also removes the one-off `cache-rescue.yml`. Order, so that no entry
+is ever lost (CoS, 2026-12-08: every entry is rescued to `~/data/grimstrade/` before any
+removal):
+1. Before merging: `gh cache list --key intraday-`; every key newer than the last one under
+   `~/data/grimstrade/actions-cache-rescue/` is rescued first with `cache-rescue.yml` (still on
+   `main` until this merges) and verified (tar and manifest hashes; each file extends the
+   previous entry's). Done on 2026-12-08 for `intraday-48013811327-1` (the 07:48 run's entry;
+   `VERIFY-2026-12-08-intraday-48013811327-1.txt` there). Merge only when no daily run is queued
+   or running (runner merge rule), and re-check the list right before.
+2. Merge; install the desktop timers from `main` (`scripts/desktop/install-timers.sh`).
+3. The lead deletes the GitHub cache entries and the encrypted rescue artifacts once the desktop
+   collector has run; the rescued copies on disk are never deleted (owner rule 1).
+
+### Proposal: AGENTS.md's append-only rule (not changed by this PR)
+
+AGENTS.md says: "Never rewrite lines in `ledger/` or rows in `data/bars/` on the `paper-trail`
+branch. Append only." In private mode `data/bars/` stops growing, so the rule needs new words.
+Proposed:
+
+> Never rewrite lines in `ledger/` or rows in `data/` on the `paper-trail` branch: they are only
+> ever appended to. In private mode (docs/data-sources.md) the downloaded files in `data/` (bars,
+> distributions, revisions, rates) are frozen at the switch day and get no new rows at all;
+> their replacement, `data/digests/` and `ledger/state-digests.jsonl`, is append-only. Never
+> commit a downloaded row to any branch.
+
+### Failure policy
+
+- A source answer that fails: a problem line, the run goes on; because every run re-fetches the
+  whole stretch, the next run has the day again. No silent fallback to a keyless or
+  single-exchange source while the secret is set.
+- A malformed secret or a missing or malformed `MARKETDATA_API_CONFIG`: the run stops with an
+  error that shows neither value.
+- A re-fetched row that differs from its digest, or is gone: a problem line without numbers; the
+  run uses today's row (there is no stored copy to prefer, by rule).
+- A run that changed a frozen row, or left a downloaded file changed: `split` or `guard` refuses
+  and nothing is committed that day.
+- The desktop's rebuild that does not match the runner's digest: `verify.jsonl` says so and the
+  job exits 1; the lead looks at it (revised rows are listed in the same line).
+
+### The switch
+
+Two secrets: `MARKETDATA_API_KEY` = `<key id>:<secret key>` of the private market-data account
+(the job derives `PRIVATE_RECORD` from this one alone), and `MARKETDATA_API_CONFIG` = P2's
+endpoints as one JSON object (`marketdata.endpoints`; the value is in the private registry). No
+third secret: the private ledger needs no token (above). The run steps get both as environment
+variables; `marketdata.authorize` registers the key as request headers for the configured host
+only (`sources.HEADERS`, unredirected), so it never appears in a URL, a log line or an error
+message. Removing the key switches back to public mode on the next run: the frozen files would
+then grow again from the switch day, missing the private stretch, so switching back is a record
+break to note in DECISIONS, not a free toggle. The desktop's `local.toml` needs a `[marketdata]`
+section (`local.toml.example`) naming the existing key file and the endpoint file.
+
+### Dry run (2026-12-07, re-run 2026-12-08 by the review; local, offline, nothing pushed)
+
+Scratch clones of `paper-trail` (tip "Daily run 2026-12-07T03:43Z"), fixed clock
+2026-12-07T21:30Z, a frozen mirror of the repo's branches (the tries count reads them). Run A:
+`main`'s code, secret absent, recorded answers replayed (every request to the disallowed keyless
+hosts refused locally instead of sent). Run B: this branch's code, secret absent, the same
+answers. Result: the same requests in the same order; stdout, stderr, the hourly store and every
+record file byte-identical (checked against `main` before and after #395). Run C: this branch,
+secret set to a dummy value, P2 answers synthesized (no P2 request): ETFs stored from `p2`, the
+rate from the Treasury, decisions without `prices`, `guard` empty, and the commits touched only
+digests, `sources.jsonl`, ledger, state and reports, never a bar file; a bar line injected after
+`split` made `guard` refuse (exit 2), a changed private line made `overlay` refuse.
+
+### Dry runs of data-exit-2 (2026-12-08; local, offline, nothing pushed)
+
+Scratch clones of `paper-trail` (tip "Daily run 2026-12-07T03:43Z"), fixed clock. **A/B** (secret
+absent, clock 2026-12-08T04:00Z, every request refused locally, so the fetch, failure, replay,
+state, reconcile and report paths run with no new data): `main` (35f7b7e5) and this branch gave
+byte-identical stdout, stderr, request lists and record files. This exercises no append path;
+the synthetic tests cover those. **C** (this branch, dummy secret, synthetic answers that continue
+each stored series: P2 at a placeholder host, Kraken, the Treasury; nothing sent; two daily
+cycles run, split, guard, commit): no problems, `guard` empty, commits touched no downloaded file,
+public state keys `fills` and `marked_on` only, no `prices` in decisions. Leak scan over the
+commits' added lines and the scrubbed log (8,731 and 507 numbers): 1 and 0 within 0.01% of a
+synthetic price or rate; traced to integers in other lanes' research-tries text (a PR number,
+"658 months"), not prices. A first scan over whole files flagged 15: the pre-switch public
+decision lines (their `prices`, the frozen keyless-era closes the synthetic series start from).
+The desktop rebuild of the private ledger from the second commit: `state_matches_runner` true, no
+row problems.
+
+**Re-run after the #427 review fixes** (2026-12-08; fresh anonymous clone of `paper-trail`, tip
+"Daily run 2026-12-08T07:50Z", never pushed; every run inside `unshare -rn`, so no network at
+all; fixed clocks). **A/B** (secret absent, clock 2026-12-09T04:00Z, every request refused):
+`main` (2371f679) and this branch (115b5ba1), each from its own clone with the same refs, gave
+byte-identical stdout, stderr, request lists and record files. **C** (dummy key, synthetic
+answers, two daily cycles): no problems, `guard` empty, no downloaded file touched, public state
+`fills` and `marked_on` only, no `prices`; 757 and 493 numbers in the commits' added lines plus
+the scrubbed log, 0 within 0.01% of a synthetic price or rate (also 0 among decimals glued to
+letters); a stray copy of a bar file dropped under `data/bars/` after `split` was refused by
+`guard`. Two desktop rebuilds (`record_checkout` from the local clone, then `rebuild`) both
+matched the runner's digest, each in its own dated run folder, both kept with their re-fetched
+rows.
+
+## Data scout catalogue (data-search-1, 2026-11-12)
+
 Data scout run `data-search-1`, 2026-11-12. Every "probe" line is a real fetch made that day from
 a local test machine, not a GitHub runner. GitHub Actions runners have US IPs; where that
 matters it says so. No keys, accounts or payments were used.
 
 ## Summary for the owner (read this first)
 
+- **2026-12-08: P8 are retired** (their terms forbid caching): take each series
+  from its publisher; see "Private dataset P8" in section 5. P8 advice below is history.
 - **Yes, there is much more free data.** The biggest win is **1-minute crypto bars**: free and
   keyless, BTC back to 2012 (Bitstamp), 2013 (Bitfinex), 2015 (Coinbase), and hundreds of coins
   since 2017 (Binance bulk files). For BTC that is ~6 million bars instead of ~4,000 daily ones.
@@ -15,18 +361,18 @@ matters it says so. No keys, accounts or payments were used.
   months**, so we should start saving it daily **now**, or lose it.
 - **Stock/ETF intraday is the hard part.** Free and keyless: Yahoo hourly bars for the last ~2
   years only (a rolling window, so again: start saving now). Longer minute history (since 2016)
-  needs a free Alpaca account, which only you can create.
+  needs a free P2 account, which only you can create.
 - **Long daily history is easy**: S&P 500 since 1927 (Yahoo), factor returns since 1926 (Ken
-  French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and VIX since 1990 (FRED).
-- **Macro without cheating**: FRED's sister site ALFRED gives each number **as it was known on a
+  French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and US equity implied-volatility index (P10 a) since 1990 (P8).
+- **Macro without cheating**: P8's sister site P8 vintage gives each number **as it was known on a
   past date** (keyless, verified). That lets the agent use macro data with no look-ahead.
-- **Two warnings.** (1) Stooq, the former backup ETF source, shows a JavaScript bot check and its
+- **Two warnings.** (1) P9, the former backup ETF source, shows a JavaScript bot check and its
   robots.txt disallows scripts: the fallback was removed from `sources.py` on 2026-12-07. (2) The repo is public; most exchange data
   terms forbid re-publishing raw data. Big raw files should live in a local, git-ignored cache that
   a script can rebuild, not in git.
 - **Nothing here needs money.** Cheap paid options are listed at the end for you to decide.
 - **Recommended first three to add**: (1) intraday bars (Coinbase 1-min crypto + Yahoo hourly ETFs),
-  (2) crypto funding rates and open interest, (3) FRED/ALFRED macro with vintages.
+  (2) crypto funding rates and open interest, (3) P8 macro with vintages.
 
 ## How to read the entries
 
@@ -136,7 +482,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ### 2.1 Yahoo chart API (already used)
 - **What:** `query1.finance.yahoo.com/v8/finance/chart`. Assets: all ETFs, stocks, indexes (`^GSPC`,
-  `^DJI`, `^IXIC`, `^VIX`, ...), FX, futures.
+  `^DJI`, `^IXIC`, P10 a's symbol, ...), FX, futures.
 - **History:** `^GSPC` firstTradeDate 1927-12-30 (verified in the response metadata).
 - **Access:** unofficial; returns 429 to clients without a browser-like User-Agent (probe with a
   plain curl client -> 429). The existing `sources.py` fetcher already handles this.
@@ -146,9 +492,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Verdict: ADD (cheap)** more symbols: indexes back to 1927 for the long-horizon investing agent,
   plus the BACKLOG ETFs (IWM, EFA, ...). Adjusted closes for dividends come from the same call.
 
-### 2.2 Stooq
-- **Probe 2026-11-12:** `stooq.com/q/d/l/?s=^spx&i=d` -> 200 but the body is an HTML page "This site
-  requires JavaScript to verify your browser". Stooq has added a bot check.
+### 2.2 P9
+- **Probe 2026-11-12:** P9's CSV endpoint for the S&P 500 -> 200 but the body is an HTML page "This site
+  requires JavaScript to verify your browser". P9 has added a bot check.
 - **Verdict: excluded.** robots.txt disallows all agents but two search engines. The ETF fallback
   in `sources.py` was **removed 2026-12-07** (eng-runner-1; DECISIONS of that day); it had never
   served a stored row.
@@ -170,8 +516,8 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   may have stopped).
 - **Verdict: LATER (investing agent)**, monthly only, and possibly no longer updated.
 
-### 2.5 FRED daily market series
-- FRED (keyless `fredgraph.csv?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `VIXCLS`
+### 2.5 P8 daily market series (RETIRED 2026-12-08: see "Private dataset P8" in section 5)
+- P8 (keyless `P8 graph CSV?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `US equity implied-volatility index (P10 a, P8 copy)`
   from 1990-01-02 (verified), `DTWEXBGS` dollar index, `DCOILWTICO` oil, gold was removed. See 5.1.
 
 ## 3. Intraday ETF / stock history
@@ -184,9 +530,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Verdict: ADD (first wave), time-sensitive.** Every day we don't save it, a day of history
   falls out of the window. Hourly SPY/QQQ/GLD/TLT is ~2 KB/day in total.
 
-### 3.2 Alpaca market data (free account needed)
+### 3.2 P2 market data (free account needed)
 - **What:** official API, US stocks and ETFs, minute bars from 2016, trades and quotes. Free plan:
-  IEX feed live, full SIP history older than 15 minutes.
+  single-exchange feed live, full SIP history older than 15 minutes.
 - **Key:** yes (free account; **owner must sign up**, keys go in Actions secrets as BACKLOG says).
 - **Cost:** free plan; paid "Algo Trader Plus" ~99 USD/month (from memory, not needed).
 - **US runner:** yes. **Licence:** for own use, no redistribution.
@@ -204,7 +550,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   history. Terms forbid redistribution.
 
 ### 3.4 Others noted, not probed
-- Polygon.io / Massive, Tiingo IEX intraday, Twelve Data: all need a (free) key; free tiers are
+- Three other free-account vendors: all need a (free) key; free tiers are
   short (about 2 years) or rate-limited. See paid list.
 
 ## 4. Crypto derivatives (funding, open interest, basis, implied vol)
@@ -234,7 +580,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ### 4.3 Deribit public API (funding, DVOL implied volatility)
 - **What:** `get_funding_rate_history` (BTC-PERPETUAL, hourly), `get_volatility_index_data` (DVOL,
-  the crypto VIX, hourly/daily), plus options chains and historical volatility.
+  the crypto US equity implied-volatility index (P10 a), hourly/daily), plus options chains and historical volatility.
 - **Probes 2026-11-12:** funding for 2021-01-01 -> 200 with hourly rows; for 2019-07-01 and
   2020-01-01 -> 200 with rows; for 2019-01-01 -> 200 but empty (history starts in H1 2019). DVOL for 2021-04-01 -> 200 with hourly OHLC (~86).
 - **Key / Cost:** none / free. **US runner:** unknown; Deribit excludes US customers, public API
@@ -255,31 +601,75 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ## 5. Macro
 
-### 5.1 FRED (keyless CSV)
-- **What:** St. Louis Fed database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
-  (`M2SL`, `WALCL`), credit (`BAA10Y`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), VIX (`VIXCLS`).
-- **Access:** `fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>`; no key; be polite (~1 req/s).
+### Private dataset P8 (rule since 2026-12-08, p8-exit-1)
+
+**Do not use P8** (P8's host, P8's host, P8's host,
+CSV or keyed API). Their terms forbid storing, caching or archiving any P8 content without the
+P8's publisher's written consent (Prohibitions (p), API terms (l)); this project caches everything
+it reads. Code is locked: `research/lib/p8exit.refuse` and `tests/test_p8exit.py`. Decision
+and the cached P8 files (kept, not used: quarantined on disk from 2026-12-08, never deleted;
+only a re-source checker may read them): `docs/DECISIONS.md` 2026-12-08; terms, quarantine
+inventory, readers to gate and follow-ups: `research/p8-exit-1.md`.
+
+Take each series from its publisher (the P8 series notes name it; read that host's robots.txt
+and terms before the first fetch):
+
+| P8 series family | Publisher's own file |
+|---|---|
+| H.15 rates (`DGS*`, `GS*`, `DTB3`, `TB3MS`, `DFF`) | Board release zip `www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`; loader `research/lib/fedh15.py` (P8 ids mapped; equality checked) |
+| Other Board releases (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1) | the release's own data file on `www.federalreserve.gov/releases/...` (public domain, cite the Board; the Data Download Program's packages end 2027-03-31) |
+| BLS (CPI, payrolls, PPI) | `download.bls.gov` flat files; needs the project contact (`contact.toml`) |
+| BEA (GDP, PCE, fixed assets) | BEA's interactive-table downloads or its API (the API needs a registered UserID) |
+| Census, Treasury, Labor Department, EIA | the agency's own release files |
+| Third party (BIS, publishers A-D, Eurostat, publishers E-G, ICE, S&P) | the publisher's site under its own terms, or not at all |
+
+**Loader (p8-resource-1, 2026-12-08):** `research/lib/p8sub.py` serves 67 old P8 ids from
+their publishers, keyed by the P8 id (`p8sub.load("DGS10")`, `p8sub.csv_text(id, last)` for
+parsers of the old CSVs): Board package zips (`fedboard.py`: H.4.1, H.6, H.8, H.10, G.17, G.19,
+Z.1; H.15 in `fedh15.py`), BLS flat files (`blsflat.py`; project contact from `contact.toml` in
+the User-Agent), Labor Department claims, Census housing, EIA oil (`usagency.py`). Mapping,
+terms and the check against the old copies: `research/p8-resource-1.md`; primary files and
+sha256: `research/p8-resource-1-manifest.csv`. BEA is not covered (robots.txt of apps.bea.gov
+disallows the data paths; the API needs a registered key).
+
+Real-time vintages (P8's vintage point) have no general replacement: the Philadelphia Fed Real-Time
+Data Set (5.4) covers some US series; elsewhere a gate needs the publisher's own revision
+archive or is designed without vintages.
+
+Limits line template for a record (use the line that fits):
+
+- `Limits (data source): <series> from <publisher> (<file or URL>, fetched <date>), not via P8 (p8-exit-1).`
+- A record whose P8-origin inputs are not yet re-sourced (appended, dated):
+  `Limits (data source): inputs are P8 copies quarantined under p8-exit-1 (kept, not used); not re-run.`
+
+No fetch, new gate, replication or re-run on the quarantined P8 copies: only a re-source
+checker (comparing a publisher's replacement with the cached copy) may read them.
+
+### 5.1 P8 (keyless CSV) - RETIRED 2026-12-08, see "Private dataset P8" above
+- **What:** P8's publisher database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
+  (`M2SL`, `WALCL`), credit (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), US equity implied-volatility index (P10 a) (`US equity implied-volatility index (P10 a, P8 copy)`).
+- **Access:** P8's host; no key; be polite (~1 req/s).
 - **Licence:** US-government series (Treasury, Fed, BLS, BEA) are public domain: committing them is
-  fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, Cboe VIX): keep those
+  fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, US equity implied-volatility index (P10 a)): keep those
   out of git.
 - **US runner:** yes. **Reliability:** high.
-- **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `VIXCLS` -> 200, from 1990-01-02.
-- **Verdict: ADD (first wave)** together with 5.2.
+- **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `US equity implied-volatility index (P10 a, P8 copy)` -> 200, from 1990-01-02.
+- **Verdict (2026-11-12): ADD (first wave)** together with 5.2. **Superseded 2026-12-08: do not use** (terms forbid caching).
 
-### 5.2 ALFRED vintages (keyless CSV) - the no-look-ahead version of FRED
-- **What:** every past version of each FRED series, as it was published on a given date.
-- **Access:** `alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&vintage_date=2020-04-01`.
+### 5.2 P8 vintages (keyless CSV) - RETIRED 2026-12-08, see "Private dataset P8" above
+- **What:** every past version of each P8 series, as it was published on a given date.
+- **Access:** P8's host.
   No key needed for the CSV (the JSON API does need a free key).
 - **Probe 2026-11-12:** that URL -> 200, 17 KB, column `PAYEMS_20200401`, rows from 1939.
-- **Verdict: ADD (first wave).** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
+- **Verdict (2026-11-12): ADD (first wave); superseded 2026-12-08: do not use.** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
   time T must use the vintage as of T. Daily market rates (`DFF`, `DGS10`) are not revised, so
-  plain FRED plus "first seen" timestamps is enough for those.
+  plain P8 plus "first seen" timestamps is enough for those.
 
 ### 5.3 US Treasury daily yield curve
 - **What:** official par yield curve, 1-month to 30-year, daily since 1990.
 - **Probe 2026-11-12:** 1990 CSV from home.treasury.gov -> 200, 14 KB, `12/31/1990 ... 8.08` (10y).
 - **Licence:** public domain. **US runner:** yes.
-- **Verdict: LATER** (FRED's `DGS*` series carry the same numbers more simply).
+- **Verdict: LATER** (P8's `DGS*` series carry the same numbers more simply).
 - **Daily Treasury Bill Rates** (same site, `type=daily_treasury_bill_rates`): **USED** since
   2026-11-24 (fallback), since 2026-12-07 the cash rate's **primary** source ("13 WEEKS BANK
   DISCOUNT"); the Fed's H.15 release zip (`www.federalreserve.gov/releases/h15/data/
@@ -289,7 +679,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 ### 5.4 Philadelphia Fed Real-Time Data Set
 - **What:** quarterly vintages of GDP, etc. since 1965, as Excel.
 - **Probe 2026-11-12:** `HEAD ROUTPUTQvQd.xlsx` -> 200, 245 KB.
-- **Verdict: LATER** (ALFRED covers this more conveniently).
+- **Verdict: LATER** (P8 vintage covers this more conveniently).
 
 ### 5.5 CFTC Commitments of Traders (legacy and TFF, futures only)
 - **What:** weekly positions by trader category (legacy: commercial / non-commercial /
@@ -300,16 +690,16 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   `fut_fin_txt_{YYYY}.zip`). Weekly from 1992-10, twice monthly before; shutdowns delayed some
   releases (2013-10, 2018-12 .. 2019-03, 2025-10 on).
 - **Licence:** US government work, public domain. **US runner:** yes.
-- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52), W86 and W87 (wide-53, TFF VIX and Treasury futures); cached under `cftc/` in the research
+- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52), W86 and W87 (wide-53, TFF US equity implied-volatility index (P10 a) and Treasury futures); cached under `cftc/` in the research
   cache.
 
 ## 6. Volatility, on-chain, sentiment, news, order books
 
-### 6.1 Cboe index history (VIX, VIX9D, VIX3M, VVIX, SKEW)
-- **Probe 2026-11-12:** `cdn.cboe.com/.../VIX_History.csv` -> 307 redirect behind Cloudflare; not
-  followed (it would need a browser-like client). FRED `VIXCLS` (5.1) gives VIX daily since 1990
-  keyless; Yahoo has `^VIX`, `^VIX3M`, `^VVIX`, `^SKEW`.
-- **Verdict: use FRED/Yahoo for VIX; LATER** for the term structure (VIX3M/VIX ratio is a known
+### 6.1 P10 index history (US equity implied-volatility index (P10 a), nine-day implied-volatility index (P10 e), three-month implied-volatility index (P10 c), implied-volatility-of-volatility index (P10 b), tail-skew index (P10 f))
+- **Probe 2026-11-12:** `P10's file host/.../the US equity implied-volatility index (P10 a) file` -> 307 redirect behind Cloudflare; not
+  followed (it would need a browser-like client). P8 `US equity implied-volatility index (P10 a, P8 copy)` (5.1) gives US equity implied-volatility index (P10 a) daily since 1990
+  keyless; Yahoo has the symbols of P10 a, c, b and f.
+- **Verdict: use P8/Yahoo for US equity implied-volatility index (P10 a); LATER** for the term structure (three-month implied-volatility index (P10 c)/US equity implied-volatility index (P10 a) ratio is a known
   risk-off signal).
 
 ### 6.2 Coin Metrics Community API (on-chain)
@@ -361,24 +751,24 @@ Prices are from memory, **not verified today**; check before paying.
 
 | Source | Price (approx.) | Adds over free |
 |---|---|---|
-| Databento (pay-as-you-go, signup credit) | a few USD for SPY/QQQ 1-min since 2018 | official exchange data, clean ETF minute bars |
+| A pay-as-you-go vendor (signup credit) | a few USD for SPY/QQQ 1-min since 2018 | official exchange data, clean ETF minute bars |
 | FirstRate Data (one-off bundles) | ~100-200 USD one-off | ETF 1-min history back to 2000s |
-| Polygon/Massive Starter | ~29 USD/month | 5 years of stock/ETF minute bars, simple API |
-| Tiingo Power | ~30 USD/month | 30+ years EOD, IEX intraday, news |
+| A paid vendor's starter plan | ~29 USD/month | 5 years of stock/ETF minute bars, simple API |
+| Another paid vendor's plan | ~30 USD/month | 30+ years EOD, single-exchange intraday, news |
 | Tardis.dev | from ~50 USD/month | tick-level order books for crypto |
 
-Free-with-account (no money, but the owner must sign up): Alpaca (3.2), FRED API key (JSON
-access), Tiingo free, Polygon free (2 years, 5 calls/min).
+Free-with-account (no money, but the owner must sign up): P2 (3.2), P8 API key (JSON
+access), two other vendors' free tiers (2 years, 5 calls/min).
 
 ## 8. Ranking for GrimsTrade (RL first)
 
 1. Crypto 1-minute bars: Coinbase (1.2) for BTC/ETH/more, Binance archive (1.1) for breadth.
 2. Crypto funding and open interest: Kraken Futures (4.1, start saving now), Binance archive (4.2).
-3. Macro with vintages: FRED + ALFRED (5.1, 5.2).
-4. ETF hourly bars from Yahoo (3.1, start saving now); ETF minute bars from Alpaca (3.2, needs
+3. Macro with vintages: P8 + P8 vintage (5.1, 5.2).
+4. ETF hourly bars from Yahoo (3.1, start saving now); ETF minute bars from P2 (3.2, needs
    account).
 5. Long daily history: Yahoo indexes from 1927 (2.1), Ken French factors from 1926 (2.3).
-6. Implied vol: Deribit DVOL (4.3), VIX family (6.1).
+6. Implied vol: Deribit DVOL (4.3), US equity implied-volatility index (P10 a) family (6.1).
 7. On-chain: Coin Metrics (6.2).
 8. Sentiment/news: Fear & Greed (6.4), GDELT (6.5).
 9. Order books: none free (6.6).
@@ -419,22 +809,22 @@ Shared rules for all three:
 - Append-only: rows keyed by (symbol, timestamp); new rows only; a changed past value goes to
   `revisions.jsonl`.
 
-**3. Macro with vintages (FRED + ALFRED).**
-- What: daily `DFF`, `DGS2`, `DGS10`, `T10Y2Y`, `BAA10Y`, `VIXCLS`; weekly `WALCL`; monthly `M2SL`,
+**3. Macro with vintages (P8 + P8 vintage).**
+- What: daily `DFF`, `DGS2`, `DGS10`, `T10Y2Y`, `lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, `US equity implied-volatility index (P10 a, P8 copy)`; weekly `WALCL`; monthly `M2SL`,
   `CPIAUCSL`, `PAYEMS`.
 - Why: the macro/cycle lane in BACKLOG; slow features for the investing agent and regime inputs
   for RL.
 - Size: under 5 MB total including vintages; US-government series may be committed (public domain);
-  `VIXCLS` (Cboe-owned) stays in the local cache.
-- No look-ahead: monthly series are backfilled from ALFRED so each observation's value is the one
+  `US equity implied-volatility index (P10 a, P8 copy)` (P10-owned) stays in the local cache.
+- No look-ahead: monthly series are backfilled from P8 vintage so each observation's value is the one
   published at that time, with `available_at` = its release date; the daily job stores each new
   value with the date it first appeared. Daily market rates use the observation date + 1 day
-  (FRED posts them the next morning).
+  (P8 posts them the next morning).
 - Append-only: a later revision is a new row (new vintage), never an edit.
 
 ## 10. Code requests (for a later `src/` session)
 
-- ~~Check the Stooq fallback~~: removed 2026-12-07 (robots.txt; see 2.2).
+- ~~Check the P9 fallback~~: removed 2026-12-07 (robots.txt; see 2.2).
 - Test once from an Actions runner whether `data.binance.vision`, `api.hyperliquid.xyz` and
   `www.deribit.com` answer from US IPs (a tiny `workflow_dispatch` job); this doc could not.
 
@@ -443,22 +833,21 @@ Shared rules for all three:
 Lane `data-long-3` (record `research/data-long-3.md`, code `research/lib/long_x*.py`). Keyless,
 cached under `<cache_root>/data-long-3/`, nothing raw committed.
 
-- **ALFRED graph CSV works where FRED's does not.** `alfred.stlouisfed.org/graph/alfredgraph.csv?
-  id=<ID>&vintage_date=2025-11-10` answered for 80+ series; `fred.stlouisfed.org/graph/fredgraph.csv`
-  reset or timed out (as on 2026-11-18). The St. Louis Fed CDN reset requests with browser-like or
+- **P8 vintage graph CSV works where P8's does not.** P8's host answered for 80+ series; P8's host
+  reset or timed out (as on 2026-11-18). The P8's publisher CDN reset requests with browser-like or
   "research script" User-Agents and answered urllib's default one. A fixed `vintage_date` gives
   the series as known that day: nothing from the held-out year, no later revision.
 - **Rates:** Fed H.15 constant maturity daily `DGS1..DGS30` (1962 on; 2y 1976, 30y 1977), monthly
-  averages `GS*` (1953), bills `DTB3`/`TB3MS` (1954/1934); OECD MEI monthly 3-month interbank,
+  averages `GS*` (1953), bills `DTB3`/`TB3MS` (1954/1934); publisher A monthly 3-month interbank,
   call money and long-term government rates for JP, GB, CH, CA, DE, EZ, AU, NZ, SE, NO, US
-  (1955-2002 on); IMF IFS T-bill and discount rates as gap fillers (1950s on). US public domain
-  (Fed); OECD and IMF under their own terms (attribution; keep out of git).
+  (1955-2002 on); publisher B T-bill and discount rates as gap fillers (1950s on). US public domain
+  (Fed); publisher A and publisher B under their own terms (attribution; keep out of git).
 - **Currencies:** Fed H.10 daily noon rates, 8 G10 currencies from 1971-01, euro from 1999-01.
-  The daily mark (`DEXGEUS`) is not on ALFRED and not in the Fed's H.10 package; only the monthly
+  The daily mark (`DEXGEUS`) is not on P8 vintage and not in the Fed's H.10 package; only the monthly
   average `EXGEUS` (1971-2001). H.10 is a weekly release: a day's rate is public the next Monday.
 - **Commodities:** BLS PPI commodity indices (all commodities 1913, groups 1926/1947, natural
   gas 1967): mid-month point prices, revised 4 months after release; WTI monthly average
-  `WTISPLC` (1946) and daily `DCOILWTICO` (1986); IMF commodity prices from 1990.
+  `WTISPLC` (1946) and daily `DCOILWTICO` (1986); publisher B commodity prices from 1990.
 - **Blocked for scripts:** World Bank Pink Sheet xlsx (HTTP 403; CC BY 4.0, monthly from 1960;
   download by hand in a browser, the parser exists), Bundesbank API (JavaScript bot check), LBMA
   gold JSON (403).

@@ -7,12 +7,12 @@ keyless data only (no new download).
 
 ## Why
 
-rail-1 (PR #242) found that the cached NBER railroad file m11005a is Macaulay's two-sided
+rail-1 (PR #242) found that the cached publisher D railroad file US railroad stock price index, smoothed (P15 b) is Macaulay's two-sided
 graduated curve (lag-1 acf of monthly log changes +0.96, against +0.26..0.40 for raw averaged
 indices, Schwert 1990). A two-sided smoother puts later prices into each month: any trend
 result on it would carry look-ahead. Earlier records found averaging or unexplained
 autocorrelation one series at a time (data-long-2: Shiller GS10 interpolated before 1953-04,
-datahub gold a monthly average and one annual value repeated before 1960; data-long-3: OECD
+datahub gold a monthly average and one annual value repeated before 1960; data-long-3: publisher A
 long rates and GS10 are monthly averages; stale-checks-1 #220: Shiller/Cowles 1885-1925 acf
 +0.250 against Schwert's month-end Dow +0.015; jst-autocorr-1/2 #192 #204: early JST annual
 equity acf +0.14..0.19 of unknown origin; insure-1709-1: BoE shares +0.25..+0.50 by source
@@ -34,8 +34,8 @@ at its native frequency, by source period where a record names one:
    Shiller's monthly bond return column if present.
 2. **Schwert (1990) Dow Jones month-end composite**, 1885-1925 (stale-checks-1's transcription):
    the point-sampled reference for item 1 and item 3.
-3. **NBER Macrohistory ch. XI files cached by e4-indep-1**: m11005a (US railroads, Macaulay),
-   m11007, m11012a/b/c (GB), m11023a/b (DE), m11024, m11025a (FR): whole span and the part
+3. **publisher D ch. XI files cached by e4-indep-1**: US railroad stock price index, smoothed (P15 b) (US railroads, Macaulay),
+   US common stock index (P15 e), GB industrial share index segments (P15 f, g, h) (GB), DE stock price indices (P15 i, j) (DE), FR stock price index (P15 k), US all-common-stock index (P15 l) (FR): whole span and the part
    before 1927-07 that e4-indep-1 / ownvol-indep-1 scored.
 4. **Bank of England "millennium" monthly sheet** (insure-1709-1 / jst-autocorr-2 caches):
    spliced share index (by insure-1709-1's source periods), consol yield (Neal to 1823, after),
@@ -49,10 +49,10 @@ at its native frequency, by source period where a record names one:
 8. **datahub gold monthly**: 1833-1970 and 1971-2025-10.
 9. **data-long-3 panel** (`long_x_build.panel()` as pooled-2 scored it, plus raw inputs): US
    bond returns rebuilt from month-end DGS (UST2/5/10/30) and from GS10 (UST10-avg); GOV10 of 9
-   countries (OECD monthly averages); FX of 9 currencies (month-end H.10 spot; EUR before 1999 =
+   countries (publisher A monthly averages); FX of 9 currencies (month-end H.10 spot; EUR before 1999 =
    monthly-average mark); 12 BLS PPI indices (mid-month point prices); WTI monthly average and
    daily WTI.
-10. **data-long-4**: OECD MEI share price indices `SPASTT01<cc>M661N` (monthly averages);
+10. **data-long-4**: publisher A share price indices `SPASTT01<cc>M661N` (monthly averages);
     French international country market returns (month-end), 21 countries.
 11. **Ken French US**: monthly market (Mkt-RF + RF) 1926-07..; monthly 10/30/49 industries;
     daily 10 industries and 30 industries; daily market.
@@ -61,10 +61,10 @@ at its native frequency, by source period where a record names one:
 13. **Damodaran `histretSP.xls`**, annual: S&P TR, T-bill, T-bond, Baa, real estate, gold.
 14. **JST R6 annual** (data-long-4's copy), 18 countries: `eq_tr`, `eq_capgain`, `bond_tr`,
     `housing_tr`; periods 1871-1965 and 1966-2020.
-15. **Yale ICF** NYSE 1815-1925 (Goetzmann-Ibbotson-Peng) and the St Petersburg / NYSE
+15. **P1** NYSE 1815-1925  and the St Petersburg / NYSE
     1865-1917 indices: **screen statistics only**, no rule, no fall count (the owner's ruling on
-    Yale's terms is pending; a data-quality statistic is not a rule test, and it is committed
-    only as a summary number). The IMM country indices are not screened here (hundreds of thin
+    P1's terms is pending; a data-quality statistic is not a rule test, and it is committed
+    only as a summary number). The P1 country indices are not screened here (hundreds of thin
     chained-median series; data-wide-2 already flags stale quotes and jumps there).
 
 Out of scope (stated, not screened): crypto exchange bars (one calendar since 2010, printed
@@ -96,8 +96,8 @@ and also on month-end levels. A period needs 24 changes (annual: 20) to be class
    series moves before the reference: what a two-sided smoother gives); **lag** = corr(x_{t+1},
    ref_t) (the series follows the reference: trailing averaging or stale prices). CI 1.96/sqrt(n).
    Pairs fixed now: Shiller P and Cowles era vs Schwert Dow (1885-1925); Shiller P vs French
-   market (1926-07..); m11005a vs Schwert Dow and vs Shiller; GB NBER vs BoE share index; datahub
-   gold vs GLD month-end (2004-12..); GS10-based UST10-avg vs month-end UST10; OECD share price
+   market (1926-07..); US railroad stock price index, smoothed (P15 b) vs Schwert Dow and vs Shiller; GB publisher D vs BoE share index; datahub
+   gold vs GLD month-end (2004-12..); GS10-based UST10-avg vs month-end UST10; publisher A share price
    averages vs French country month-end returns (same country); AQR commodities vs PPI all
    commodities (1913-..); JST US `eq_capgain` vs Shiller December-to-December; JST GB vs BoE
    December-to-December; Norges Bank stocks (annual Dec-Dec) vs JST NO; Yahoo `^GSPC` month-end
@@ -139,7 +139,7 @@ a DEEPER lane.
 
 ## Self-check (not a pass/fail of a hypothesis)
 
-The rules must put the known cases where the records put them: m11005a smoothed (1a); Schwert's
+The rules must put the known cases where the records put them: US railroad stock price index, smoothed (P15 b) smoothed (1a); Schwert's
 Dow raw; Shiller P 1885-1925 mildly averaged and Working-consistent; datahub gold 1833-1970
 stale; Shiller GS10 before 1953-04 interpolated (1d). If one of them lands elsewhere, the
 miss is reported as a weakness of the thresholds; the thresholds are **not** changed after

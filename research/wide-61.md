@@ -5,8 +5,8 @@ Lane `wide-61` (WIDER, desktop lead), 2026-12-07 (UTC, about 20:25-21:00). Branc
 change to the gym, the daily runner or the live strategies. Train only: no dose month after
 2025-08, French data read to 2025-10. **Downloads 0.5 MB** to `<cache>/wide-61/` (not committed;
 `research/lib/wide61_fetch.py`): Philadelphia Fed RTDSM quarterly vintages of real business fixed
-investment and real output (487 KB) and seven FRED graph CSVs (30 KB). robots.txt read for both
-hosts (FRED: all allowed but graph images and search, crawl delay 1 s; philadelphiafed.org:
+investment and real output (487 KB) and seven P8 graph CSVs (30 KB). robots.txt read for both
+hosts (P8: all allowed but graph images and search, crawl delay 1 s; philadelphiafed.org:
 `/api/`, error pages and search disallowed). Generic User-Agent. Cached: French factors. **No
 Yahoo file and no request to any Yahoo host.** The sibling lane wide-60 worked the
 financial-plumbing pool; this lane stayed on physical activity.
@@ -35,8 +35,8 @@ unspent P1. Grepped terms and the full table are on the card.
 
 | # | Candidate | Data | Look-ahead | Decision |
 |---|---|---|---|---|
-| S1 | `invest-rate` (Cochrane 1991; Goyal-Welch `ik`) | RTDSM quarterly vintages 1965Q4-, FRED PNFI, GDP, private stock | **as known** | **W101** |
-| S2 | `public-capital` (Belo and Yu 2013) | FRED quarterly 1947-, annual stock 1925- | revised; no separate series in real time before 1996 `[memory]` | **W102** |
+| S1 | `invest-rate` (Cochrane 1991; Goyal-Welch `ik`) | RTDSM quarterly vintages 1965Q4-, P8 PNFI, GDP, private stock | **as known** | **W101** |
+| S2 | `public-capital` (Belo and Yu 2013) | P8 quarterly 1947-, annual stock 1925- | revised; no separate series in real time before 1996 `[memory]` | **W102** |
 | S3 | inventory-to-sales ratio | 1967- / 1992- | revised | W48's class |
 | S4 | new orders / shipments (Jones and Tuzel 2013) | 1992- only | revised | short; W48's |
 | S5 | light-vehicle sales | 1976- | low | W36's / W38's premium |
@@ -78,7 +78,7 @@ rows 1974-05 .. 2025-08; predicted b < 0 (a high investment rate, a low cost of 
 
 French Mkt-RF of month m+2 on D(m) = ln(gross government investment of quarter q* / government
 net stock of year(q*) - 1), q* the latest quarter whose last month is <= m-1 and whose prior
-year's stock is out (from October of year(q*)), FRED today's vintage; controls c12, c1, rv; NW 2;
+year's stock is out (from October of year(q*)), P8 today's vintage; controls c12, c1, rv; NW 2;
 832 rows 1956-05 .. 2025-08; predicted b > 0.
 
 - Dry run: D 1947-10 .. 2025-08 (935 months), acf1 0.995, end gap 2.29, so IAAFT gates (phase
@@ -112,7 +112,7 @@ year's stock is out (from October of year(q*)), FRED today's vintage; controls c
 - **W102 is revised data, not as known.** Today's NIPA and fixed-asset vintages; government
   investment was first published apart from government consumption in the 1996 comprehensive
   revision `[memory]`, so rows before 1996 read a series no investor had (cell 5 keeps only the
-  rows after). ALFRED holds vintages of the investment series only from 2012-13 (wide-50); not
+  rows after). P8 vintage holds vintages of the investment series only from 2012-13 (wide-50); not
   used.
 - **W102's dose is scaled by 1,000** (investment in billions over a stock in millions): a constant
   added to ln s, which moves no b, t or rank; the dry run's mean -9.60 reads as ln(0.068). The
@@ -126,7 +126,7 @@ year's stock is out (from October of year(q*)), FRED today's vintage; controls c
   agrees (-0.50).
 - Cochrane's level (cell 2) and Belo and Yu's own I/K use today's capital stocks, which are
   revised and appear about nine months after the year `[memory]`.
-- W102's dose came from FRED; the run's FRED-use review (lane fred-exit-1, owner rule
+- W102's dose came from P8; the run's P8-use review (lane p8-exit-1, owner rule
   2026-12-07: only uses the terms allow) may re-source it from primary BEA tables; the verdict is
   not expected to change.
 
@@ -152,7 +152,7 @@ year's stock is out (from October of year(q*)), FRED today's vintage; controls c
 ## Follow-ups (not done here)
 
 - WIDER: none in this pool with long keyless as-known data. A cross-country investment-rate panel
-  (OECD quarterly national accounts) would be the only new power, and only if a lead appears;
+  (publisher A quarterly national accounts) would be the only new power, and only if a lead appears;
   none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, detrending lengths, levels,
   horizons, vintages, investment aggregates (equipment, structures, I/K) or government levels.

@@ -378,8 +378,8 @@
    "note": "stale-checks-1 transcription of Schwert (1990) appendix; point reference"
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11005a US railroads (Macaulay)",
+   "group": "publisher D ch. XI",
+   "series": "US railroad stock price index, smoothed (P15 b) US railroads (Macaulay)",
    "freq": "M",
    "kind": "price",
    "period": "1857-1870",
@@ -422,8 +422,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11005a US railroads (Macaulay)",
+   "group": "publisher D ch. XI",
+   "series": "US railroad stock price index, smoothed (P15 b) US railroads (Macaulay)",
    "freq": "M",
    "kind": "price",
    "period": "1871-1929",
@@ -484,8 +484,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11007 US NYSE common stocks (Frickey)",
+   "group": "publisher D ch. XI",
+   "series": "US common stock index (P15 e) US NYSE common stocks (Frickey)",
    "freq": "M",
    "kind": "price",
    "period": "1902-1923",
@@ -541,8 +541,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11012a GB industrial shares (end month)",
+   "group": "publisher D ch. XI",
+   "series": "GB industrial share index (P15 f) GB industrial shares (end month)",
    "freq": "M",
    "kind": "price",
    "period": "1867-1914",
@@ -589,8 +589,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11012b GB industrials 1919-24 (end month, mid-month 1923-)",
+   "group": "publisher D ch. XI",
+   "series": "GB industrial share index, second segment (P15 g) GB industrials 1919-24 (end month, mid-month 1923-)",
    "freq": "M",
    "kind": "price",
    "period": "1919-1924",
@@ -629,8 +629,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11012c GB industrials 1925-34 (mid-month)",
+   "group": "publisher D ch. XI",
+   "series": "GB industrial share index, third segment (P15 h) GB industrials 1925-34 (mid-month)",
    "freq": "M",
    "kind": "price",
    "period": "1925-1934",
@@ -668,8 +668,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11023a DE stock prices 1870-1913",
+   "group": "publisher D ch. XI",
+   "series": "DE stock price index (P15 i) DE stock prices 1870-1913",
    "freq": "M",
    "kind": "price",
    "period": "1870-1889",
@@ -705,8 +705,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11023a DE stock prices 1870-1913",
+   "group": "publisher D ch. XI",
+   "series": "DE stock price index (P15 i) DE stock prices 1870-1913",
    "freq": "M",
    "kind": "price",
    "period": "1890-1913",
@@ -744,8 +744,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11023b DE stock prices 1924-35",
+   "group": "publisher D ch. XI",
+   "series": "DE stock price index, later basket (P15 j) DE stock prices 1924-35",
    "freq": "M",
    "kind": "price",
    "period": "1924-1935",
@@ -781,8 +781,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11024 FR stock prices",
+   "group": "publisher D ch. XI",
+   "series": "FR stock price index (P15 k) FR stock prices",
    "freq": "M",
    "kind": "price",
    "period": "1898-1914",
@@ -820,8 +820,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11024 FR stock prices",
+   "group": "publisher D ch. XI",
+   "series": "FR stock price index (P15 k) FR stock prices",
    "freq": "M",
    "kind": "price",
    "period": "1919-1939",
@@ -859,8 +859,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11025a US Cowles / S&P all common",
+   "group": "publisher D ch. XI",
+   "series": "US all-common-stock index (P15 l) US Cowles / S&P all common",
    "freq": "M",
    "kind": "price",
    "period": "1871-1925",
@@ -916,8 +916,8 @@
    "note": ""
   },
   {
-   "group": "NBER ch. XI",
-   "series": "m11025a US Cowles / S&P all common",
+   "group": "publisher D ch. XI",
+   "series": "US all-common-stock index (P15 l) US Cowles / S&P all common",
    "freq": "M",
    "kind": "price",
    "period": "1926-1956",
@@ -1239,7 +1239,7 @@
    "series": "consol yield",
    "freq": "M",
    "kind": "yield",
-   "period": "Odlyzko / NBER",
+   "period": "Odlyzko / publisher D",
    "span": "1823-01..1866-12",
    "n": 528,
    "acf1": 0.0443,
@@ -2992,7 +2992,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED DGS2 month-end"
+   "note": "P8 vintage DGS2 month-end"
   },
   {
    "group": "data-long-3",
@@ -3029,7 +3029,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DGS5 month-end"
+   "note": "P8 vintage DGS5 month-end"
   },
   {
    "group": "data-long-3",
@@ -3066,7 +3066,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DGS10 month-end"
+   "note": "P8 vintage DGS10 month-end"
   },
   {
    "group": "data-long-3",
@@ -3103,7 +3103,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DGS30 month-end"
+   "note": "P8 vintage DGS30 month-end"
   },
   {
    "group": "data-long-3",
@@ -3152,7 +3152,7 @@
     "3a",
     "3b"
    ],
-   "note": "ALFRED GS10 (monthly average); averaged"
+   "note": "P8 vintage GS10 (monthly average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3191,7 +3191,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01JPM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01JPM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3230,7 +3230,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01GBM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01GBM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3267,7 +3267,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED IRLTLT01CHM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01CHM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3306,7 +3306,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01CAM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01CAM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3345,7 +3345,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01DEM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01DEM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3384,7 +3384,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01AUM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01AUM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3423,7 +3423,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01NZM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01NZM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3462,7 +3462,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01SEM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01SEM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3501,7 +3501,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01NOM156N (OECD, average); averaged"
+   "note": "P8 vintage IRLTLT01NOM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3538,7 +3538,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXJPUS"
+   "note": "P8 vintage DEXJPUS"
   },
   {
    "group": "data-long-3",
@@ -3575,7 +3575,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXUSUK"
+   "note": "P8 vintage DEXUSUK"
   },
   {
    "group": "data-long-3",
@@ -3612,7 +3612,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXSZUS"
+   "note": "P8 vintage DEXSZUS"
   },
   {
    "group": "data-long-3",
@@ -3649,7 +3649,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXCAUS"
+   "note": "P8 vintage DEXCAUS"
   },
   {
    "group": "data-long-3",
@@ -3688,7 +3688,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED EXGEUS+DEXUSEU; averaged"
+   "note": "P8 vintage EXGEUS+DEXUSEU; averaged"
   },
   {
    "group": "data-long-3",
@@ -3725,7 +3725,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXUSAL"
+   "note": "P8 vintage DEXUSAL"
   },
   {
    "group": "data-long-3",
@@ -3762,7 +3762,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXUSNZ"
+   "note": "P8 vintage DEXUSNZ"
   },
   {
    "group": "data-long-3",
@@ -3799,7 +3799,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXSDUS"
+   "note": "P8 vintage DEXSDUS"
   },
   {
    "group": "data-long-3",
@@ -3836,7 +3836,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXNOUS"
+   "note": "P8 vintage DEXNOUS"
   },
   {
    "group": "data-long-3",
@@ -3878,7 +3878,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED PPIACO (BLS PPI)"
+   "note": "P8 vintage PPIACO (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -3917,7 +3917,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED WPU01 (BLS PPI)"
+   "note": "P8 vintage WPU01 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -3957,7 +3957,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU012 (BLS PPI)"
+   "note": "P8 vintage WPU012 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -3994,7 +3994,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED WPU0121 (BLS PPI)"
+   "note": "P8 vintage WPU0121 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4031,7 +4031,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED WPU013 (BLS PPI)"
+   "note": "P8 vintage WPU013 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4070,7 +4070,7 @@
    "flags": [
     "2"
    ],
-   "note": "ALFRED WPU051 (BLS PPI)"
+   "note": "P8 vintage WPU051 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4109,7 +4109,7 @@
    "flags": [
     "2"
    ],
-   "note": "ALFRED WPU0531 (BLS PPI)"
+   "note": "P8 vintage WPU0531 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4149,7 +4149,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU0561 (BLS PPI)"
+   "note": "P8 vintage WPU0561 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4192,7 +4192,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU10 (BLS PPI)"
+   "note": "P8 vintage WPU10 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4235,7 +4235,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU101 (BLS PPI)"
+   "note": "P8 vintage WPU101 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4277,7 +4277,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU102 (BLS PPI)"
+   "note": "P8 vintage WPU102 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4317,7 +4317,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU1022 (BLS PPI)"
+   "note": "P8 vintage WPU1022 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4356,7 +4356,7 @@
    "flags": [
     "2"
    ],
-   "note": "ALFRED WTISPLC; averaged"
+   "note": "P8 vintage WTISPLC; averaged"
   },
   {
    "group": "PPI",
@@ -4401,7 +4401,7 @@
    "note": "BLS mid-month point price"
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DCOILWTICO WTI daily",
    "freq": "D",
    "kind": "price",
@@ -4438,7 +4438,7 @@
    "note": ""
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DGS10 daily (level)",
    "freq": "D",
    "kind": "yield",
@@ -4477,7 +4477,7 @@
    "note": ""
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DEXJPUS daily (level)",
    "freq": "D",
    "kind": "price",
@@ -4516,7 +4516,7 @@
    "note": ""
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DEXUSUK daily (level)",
    "freq": "D",
    "kind": "price",
@@ -4553,7 +4553,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices AU (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4602,7 +4602,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices CA (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4651,7 +4651,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices CH (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4700,7 +4700,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices DE (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4749,7 +4749,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices EZ (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4788,7 +4788,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices GB (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4837,7 +4837,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices JP (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4886,7 +4886,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices NO (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4935,7 +4935,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices NZ (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -4984,7 +4984,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices SE (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -5033,7 +5033,7 @@
    "note": ""
   },
   {
-   "group": "OECD MEI",
+   "group": "publisher A",
    "series": "share prices US (monthly avg)",
    "freq": "M",
    "kind": "price",
@@ -15055,7 +15055,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "SKEW",
+   "series": "tail-skew index (P10 f)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15094,7 +15094,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "SKEW",
+   "series": "tail-skew index (P10 f)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15283,7 +15283,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX",
+   "series": "US equity implied-volatility index (P10 a)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15320,7 +15320,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX",
+   "series": "US equity implied-volatility index (P10 a)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15357,7 +15357,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX3M",
+   "series": "three-month implied-volatility index (P10 c)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15394,7 +15394,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX3M",
+   "series": "three-month implied-volatility index (P10 c)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15431,7 +15431,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX9D",
+   "series": "nine-day implied-volatility index (P10 e)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15468,7 +15468,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX9D",
+   "series": "nine-day implied-volatility index (P10 e)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15505,7 +15505,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VVIX",
+   "series": "implied-volatility-of-volatility index (P10 b)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15544,7 +15544,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VVIX",
+   "series": "implied-volatility-of-volatility index (P10 b)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -22995,8 +22995,8 @@
    "note": ""
   },
   {
-   "group": "Yale ICF",
-   "series": "NYSE 1815-1925 (GIP)",
+   "group": "P1",
+   "series": "NYSE 1815-1925 (P1)",
    "freq": "M",
    "kind": "price",
    "period": "1815-1870",
@@ -23029,11 +23029,11 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "Yale ICF: screen statistic only (owner ruling on the terms pending)"
+   "note": "P1: screen statistic only (owner ruling on the terms pending)"
   },
   {
-   "group": "Yale ICF",
-   "series": "NYSE 1815-1925 (GIP)",
+   "group": "P1",
+   "series": "NYSE 1815-1925 (P1)",
    "freq": "M",
    "kind": "price",
    "period": "1871-1925",
@@ -23075,10 +23075,10 @@
    ],
    "class": "raw",
    "flags": [],
-   "note": "Yale ICF: screen statistic only (owner ruling on the terms pending)"
+   "note": "P1: screen statistic only (owner ruling on the terms pending)"
   },
   {
-   "group": "Yale ICF",
+   "group": "P1",
    "series": "NYSE (SPSE comparison, USD)",
    "freq": "M",
    "kind": "price",
@@ -23112,10 +23112,10 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "Yale ICF: screen statistic only (owner ruling on the terms pending)"
+   "note": "P1: screen statistic only (owner ruling on the terms pending)"
   },
   {
-   "group": "Yale ICF",
+   "group": "P1",
    "series": "St Petersburg SE (USD)",
    "freq": "M",
    "kind": "price",
@@ -23149,7 +23149,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "Yale ICF: screen statistic only (owner ruling on the terms pending)"
+   "note": "P1: screen statistic only (owner ruling on the terms pending)"
   }
  ],
  "errors": []

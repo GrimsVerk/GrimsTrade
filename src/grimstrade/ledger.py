@@ -4,6 +4,8 @@
   last bar date seen per asset, reason, commit of the code that decided).
 - `ledger/tries.jsonl`: one line per strategy ever tried, live or dead (for the deflated Sharpe).
 - `ledger/problems.jsonl`: one line per run that reported problems, with what they were.
+- `ledger/corrections.jsonl`: one line per correction from `corrections/` on main the runner
+  applied to the record's data (`grimstrade.corrections`), dated, with its source and outcome.
 - `ledger/research_tries.jsonl`: every research-lane try ever seen (idea, variant, Sharpe), so none
   can disappear from the count.
 
@@ -30,11 +32,12 @@ DECISIONS = Path("ledger/decisions.jsonl")
 TRIES = Path("ledger/tries.jsonl")
 RESEARCH_FLOOR = Path("ledger/research_tries.jsonl")
 PROBLEMS = Path("ledger/problems.jsonl")
+CORRECTIONS = Path("ledger/corrections.jsonl")
 # Rewrites of the record branch that a person accepted (scripts/check-trail-activity.sh), and
 # what the last run could check of the branch's history (not append-only: one line, rewritten).
 ACCEPTED_REWRITES = Path("ledger/acknowledged-rewrites.txt")
 WITNESS = Path("state/witness.txt")
-APPEND_ONLY = (DECISIONS, TRIES, RESEARCH_FLOOR, PROBLEMS, ACCEPTED_REWRITES)
+APPEND_ONLY = (DECISIONS, TRIES, RESEARCH_FLOOR, PROBLEMS, ACCEPTED_REWRITES, CORRECTIONS)
 
 
 class LedgerTampered(Exception):
@@ -74,8 +77,12 @@ def write_decision(
     seen: History,
     reason: str,
     code_hash: str | None = None,
+    prices: bool = True,
 ) -> dict[str, Any]:
-    entry = {
+    """Append one decision line. `prices=False` (the market-data secret is set, data-exit-1):
+    the line leaves out the closes it saw, which are vendor numbers; `data_through` and the
+    digests on the record branch say which bars they were."""
+    entry: dict[str, Any] = {
         "time": iso(time),
         "strategy": strategy,
         "weights": dict(weights),
@@ -83,6 +90,8 @@ def write_decision(
         "data_through": {s: b[-1].date.isoformat() for s, b in seen.items() if b},
         "reason": reason,
     }
+    if not prices:
+        del entry["prices"]
     # Which code decided: the commit the daily job runs (GitHub sets GITHUB_SHA). A strategy can
     # change under the same name; this is what lets a reader see where its record really starts.
     code = os.environ.get("GITHUB_SHA")
@@ -151,6 +160,15 @@ def record_problems(root: Path, now: datetime, problems: Iterable[str]) -> None:
     found = list(problems)
     if found:
         _append(root / PROBLEMS, {"time": iso(now), "problems": found})
+
+
+def record_correction(root: Path, entry: Mapping[str, Any]) -> None:
+    """One dated line in `ledger/corrections.jsonl` (`grimstrade.corrections`)."""
+    _append(root / CORRECTIONS, entry)
+
+
+def corrections(root: Path) -> list[dict[str, Any]]:
+    return _read(root / CORRECTIONS)
 
 
 def problem_runs(root: Path) -> list[dict[str, Any]]:

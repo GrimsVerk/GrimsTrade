@@ -87,6 +87,6 @@ def test_vintage_dates_and_batches() -> None:
     assert all(len(x) <= wf.BATCH for x in b) and sum(len(x) for x in b) == len(d)
 
 
-def test_parse_fred() -> None:
+def test_parse_p8() -> None:
     text = "observation_date,INDPRO\n1919-01-01,4.8\n1919-02-01,.\n1919-03-01,4.5\n"
-    assert w.parse_fred(text) == {w.mi(1919, 1): 4.8, w.mi(1919, 3): 4.5}
+    assert w.parse_p8(text) == {w.mi(1919, 1): 4.8, w.mi(1919, 3): 4.5}

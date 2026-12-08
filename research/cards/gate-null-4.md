@@ -19,7 +19,7 @@ effect of a shared break in the outcome on the null's centre and on the two sign
 
 No new download. Cached inputs only: French factors (monthly, daily; 2026-11-12), and the
 gates' own cached doses (W44 Philadelphia Fed vintages, W46 Ritter IPOs, W47 Shiller, W48
-FRED inventories, W49 FDIC births; W36 EIA and W45 NICS as context gates that span 2008 on a
+P8 inventories, W49 FDIC births; W36 EIA and W45 NICS as context gates that span 2008 on a
 different window). Code `research/lib/gatenull4.py` (pure functions; offline tests in
 `tests/test_gatenull4.py`), reusing each gate's own builder and `fit` (wide27/28/29/30/31).
 

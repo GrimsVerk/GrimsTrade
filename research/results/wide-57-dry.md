@@ -1,9 +1,9 @@
 # wide-57 dry run (W93): no outcome statistic
 
 ## W93
-VIX bars 9049 (1990-01-02 .. 2025-10-31); VVIX bars 4887 (2006-03-06 .. 2025-10-31); SPY bars 8247 (1993-01-29 .. 2025-10-31)
-corr(D, ln VIX at T) -0.020 (1652 rows); corr(D, ln VVIX at T) +0.318 (1015 rows)
-smoothing screen (weekly Hill index of VIX rises, first differences): n 1817, acf1 -0.06, acf2 -0.02, VR(6) 0.82, zero share 0.37, class stale (2)
+US equity implied-volatility index (P10 a) bars 9049 (1990-01-02 .. 2025-10-31); implied-volatility-of-volatility index (P10 b) bars 4887 (2006-03-06 .. 2025-10-31); SPY bars 8247 (1993-01-29 .. 2025-10-31)
+corr(D, ln US equity implied-volatility index (P10 a) at T) -0.020 (1652 rows); corr(D, ln implied-volatility-of-volatility index (P10 b) at T) +0.318 (1015 rows)
+smoothing screen (weekly Hill index of US equity implied-volatility index (P10 a) rises, first differences): n 1817, acf1 -0.06, acf2 -0.02, VR(6) 0.82, zero share 0.37, class stale (2)
 dose 1991-01-04 .. 2025-10-31: 1818 weeks, gaps > 1 week 0; SD 0.1077; on gate rows mean +0.4442, SD 0.1087
 lag-1 acf 0.972; |end - start| / SD 0.44; surrogate family phase; gating True
 gate rows 1652 (1994-02-04 .. 2025-09-26); rows with all 40 shifted doses defined 1652

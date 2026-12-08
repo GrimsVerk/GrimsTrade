@@ -19,7 +19,7 @@ and no CPI after 2025-09.
 ## Result 1 (the card's argument, written before any number): no honest fresh tradable outcome
 
 A term premium is, by definition, the long bond's expected excess return over rolling bills. On
-this panel (one long yield, the OECD 10-year, and one 3-month rate per country) every position
+this panel (one long yield, publisher A 10-year, and one 3-month rate per country) every position
 that Wright's level claim implies pays the realised relative 10-year excess over bills, which is
 W66's outcome y:
 
@@ -115,8 +115,8 @@ carrying almost all of W66 (**right**: -0.20 of -6.24), reading rule met by neit
   estimate per country would need a full yield curve (not cached). So Result 2 rules out a raw
   relative-spread relation, not Wright's model-based one.
 - Carry is the par bond's yield over the 3-month rate (roll-down is zero by construction in the
-  rebuild and sits in K). OECD yields are monthly averages; the 3-month rate is interbank or
-  call money (IMF T-bill or discount rate in early years).
+  rebuild and sits in K). publisher A yields are monthly averages; the 3-month rate is interbank or
+  call money (publisher B T-bill or discount rate in early years).
 - Everything inherits W66's caveats (BIS CPI vintage with DE and JP rebasing, 0.1 rounding,
   the stale rule, seven countries, about 205 (2,461 / 12) non-overlapping country-years). The outcome panel
   and its relation to D were seen in W63 and W66; only the spread level, carry/capital split
@@ -137,7 +137,7 @@ seven-country panel; any "tradable term-premium level" outcome built from monthl
 
 ## Data size
 
-No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, OECD long and short rates via ALFRED).
+No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via P8 vintage).
 Runtime 17 seconds (9 cells x 1,041 fits: the true fit, 40 shifted, 1,000 shared-phase).
 
 ## Follow-up ideas (not run)
