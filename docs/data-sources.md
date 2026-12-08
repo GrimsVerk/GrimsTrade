@@ -329,6 +329,19 @@ decision lines (their `prices`, the frozen keyless-era closes the synthetic seri
 The desktop rebuild of the private ledger from the second commit: `state_matches_runner` true, no
 row problems.
 
+**Re-run after the #427 review fixes** (2026-12-08; fresh anonymous clone of `paper-trail`, tip
+"Daily run 2026-12-08T07:50Z", never pushed; every run inside `unshare -rn`, so no network at
+all; fixed clocks). **A/B** (secret absent, clock 2026-12-09T04:00Z, every request refused):
+`main` (2371f679) and this branch (115b5ba1), each from its own clone with the same refs, gave
+byte-identical stdout, stderr, request lists and record files. **C** (dummy key, synthetic
+answers, two daily cycles): no problems, `guard` empty, no downloaded file touched, public state
+`fills` and `marked_on` only, no `prices`; 757 and 493 numbers in the commits' added lines plus
+the scrubbed log, 0 within 0.01% of a synthetic price or rate (also 0 among decimals glued to
+letters); a stray copy of a bar file dropped under `data/bars/` after `split` was refused by
+`guard`. Two desktop rebuilds (`record_checkout` from the local clone, then `rebuild`) both
+matched the runner's digest, each in its own dated run folder, both kept with their re-fetched
+rows.
+
 ## Data scout catalogue (data-search-1, 2026-11-12)
 
 Data scout run `data-search-1`, 2026-11-12. Every "probe" line is a real fetch made that day from
