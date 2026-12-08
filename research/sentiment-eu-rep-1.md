@@ -104,10 +104,12 @@ the joint null, and the pass line was fixed before the run.
 
 ## Counting (the lead decides)
 
-R114 is one more gate (as R32, R36, R45, R53, R73, R99, R111), with no new mechanism. W114 is
-killed by its replication. If W114 is counted as the lead proposed in #461, the kill-only passes
-become eight, all eight killed by their replications. As the brief asks, `gate-null.md` gets only
-the R114 row; the lead does the count. Two `note` rows in `tries.md` (pick and gate).
+R114 is one more gate under W114's mechanism (consumer sentiment as a contrarian predictor of
+country returns, counted new by the lead at W114's review), with no new mechanism, as R32, R36,
+R45, R53, R73, R99 and R111 were. W114 is killed by its replication, so every kill-only pass so
+far has been killed by its replication. Per the brief and the lead's current practice, `gate-null.md`
+gets only the R114 row and no count section; the summary lane recounts. Two `note` rows in
+`tries.md` (pick and gate).
 
 ## Data and requests
 
