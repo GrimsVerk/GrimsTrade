@@ -180,3 +180,103 @@ def render(root: Path, history: History, repo: Path = Path(".")) -> str:
         "Details: `scoreboard.md`. Backtests (hindsight, not evidence): `backtest.md`.",
     ]
     return "\n".join(lines) + "\n"
+
+
+# --- private mode (data-exit-2; docs/data-sources.md, "The runner's data path") ---
+
+PRIVATE_STUB = (
+    "# The {what}\n\n"
+    "Kept private since the record switched to the licensed price feed: its daily figures in "
+    "dollars would let anyone recalculate the feed's prices, which its licence forbids "
+    "publishing. The owner reads the full version in the private ledger, rebuilt from this "
+    "branch and the feed (docs/data-sources.md, \"The runner's data path\"). The public summary "
+    "is `weekly.md`.\n"
+)
+YARDSTICK = "buy_hold_spy"  # the yardstick every strategy is measured against in public
+
+
+def week_end(day: date) -> date:
+    """The last Friday on or before `day`: the public summary moves once a week."""
+    return day - timedelta(days=(day.weekday() - 4) % 7)
+
+
+def points(x: float) -> str:
+    """A return difference in whole percentage points, in words."""
+    n = round(100 * x)
+    if n == 0:
+        return "level"
+    return f"{abs(n)} point{'s' * (abs(n) != 1)} {'ahead' if n > 0 else 'behind'}"
+
+
+def plain_sureness(dsr: float | None, ahead: bool = True) -> str:
+    """`sureness` without the number in brackets."""
+    return sureness(dsr, ahead).split(" (")[0]
+
+
+def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
+    """The public weekly summary in private mode: as of the last Friday, each book's rank, its
+    lead or lag on holding the US stock market in whole percentage points, how many yardsticks
+    it beats and how sure we are, in words. No dollars, no daily figures, no returns of a single
+    asset (each of those would let a reader recalculate the licensed prices)."""
+    results = report.book_results(root, history)
+    marks = [r.equity[-1][0] for r in results.values() if r.equity]
+    title = "# Weekly summary"
+    if not marks:
+        return f"{title}\n\nNo trading days recorded yet.\n"
+    end = week_end(max(marks))
+    starts = {n: r.equity[0][0] for n, r in results.items() if r.equity}
+    books = [n for n in results if n in starts and starts[n] <= end]
+    if YARDSTICK not in books or not books:
+        return f"{title}\n\nThe first weekly figures come after the first full week.\n"
+    trials = report.count_tries(root, repo)
+    scores = {s.name: s for s in report.live_scores(root, history, trials)}
+    beaten = report.yardsticks_beaten(root, history, list(scores.values()))
+    spy = results[YARDSTICK]
+
+    def lead(name: str) -> float:
+        r = results[name]
+        start = starts[name] - timedelta(days=1)
+        return (equity_on(r, end) / r.start_cash - 1) - change(spy, start, end)
+
+    def total(name: str) -> float:
+        return equity_on(results[name], end) / results[name].start_cash - 1
+
+    ranked = sorted(books, key=total, reverse=True)
+    lines = [
+        f"{title}: as of {end:%A %d %B %Y}",
+        "",
+        "Fake money on real prices, after trading fees and slippage. This page changes once a "
+        "week and shows no dollar figures: the record's prices come from a licensed feed whose "
+        "licence forbids publishing anything they could be recalculated from. Each strategy is "
+        "compared with simply holding the US stock market (SPY) over the same time, rounded to "
+        "whole percentage points.",
+        "",
+        "| Rank | Strategy | Against holding the US stock market | Beats yardsticks* | How sure** |",
+        "|---:|---|---|---|---|",
+    ]
+    for i, name in enumerate(ranked, 1):
+        plain = PLAIN.get(name, report.plain_name(name))
+        if name in BENCHMARKS:
+            vs = "the yardstick itself" if name == YARDSTICK else points(lead(name))
+            lines.append(f"| {i} | {plain} (yardstick) | {vs} | - | - |")
+            continue
+        if report.is_fixed(name):
+            lines.append(f"| {i} | {plain} | {points(lead(name))} | - | not judged |")
+            continue
+        won, of = beaten.get(name, (0, 0))
+        s = scores.get(name)
+        sure = plain_sureness(s.dsr if s else None, of > 0 and won == of)
+        lines.append(f"| {i} | {plain} | {points(lead(name))} | {won} of {of} | {sure} |")
+    week = [r for r in ledger.problem_runs(root) if r["time"][:10] > (end - timedelta(days=7)).isoformat()]
+    if week:
+        lines += ["", f"**Note:** {len(week)} run{'s' * (len(week) != 1)} that week reported "
+                  "problems (a price source or a strategy failing); see `ledger/problems.jsonl`."]  # fmt: skip
+    lines += [
+        "",
+        "\\* Yardsticks: holding the US stock market, holding Bitcoin, 60/40, equal parts; each "
+        "started afresh when the strategy started.  ",
+        "\\*\\* Whether its return for the risk taken is more than luck, allowing for every "
+        f"strategy we have tried ({trials.count}). Real money is only discussed after 6 months, "
+        "beating every yardstick, with strong evidence.",
+    ]
+    return "\n".join(lines) + "\n"

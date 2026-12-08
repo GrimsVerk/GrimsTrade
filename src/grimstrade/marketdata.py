@@ -5,14 +5,19 @@ registry and reach the run through Actions secrets.
 
 Dormant until the Actions secret `MARKETDATA_API_KEY` is set (`key`), as `<key id>:<secret key>`.
 Its endpoints come from the secret `MARKETDATA_API_CONFIG` (`CONFIG`), a JSON object:
-- `daily`, `hourly`, `dividends`: https URL templates on one host, each with `{symbol}`, `{start}`
-  and `{end}` (the daily and hourly ones ask for consolidated bars, split-adjusted, not
-  dividend-adjusted: the convention the record has used since 2026-11-11);
+- `daily`, `dividends`: https URL templates on one host, each with `{symbol}`, `{start}` and
+  `{end}` (the daily one asks for consolidated bars, split-adjusted, not dividend-adjusted: the
+  convention the record has used since 2026-11-11); an `hourly` entry is allowed and unused;
 - `key_header`, `secret_header`: the request header names the two halves of the key go in;
 - `dividends_field`: the answer's field that holds the distributions.
 Until the key is set every caller keeps its old source. With it, the daily runner takes from
-P2, per ETF: daily bars (`daily_source`), cash distributions per unit on their ex-date
-(`dividends`) and 1-hour bars (`hourly`).
+P2, per ETF: daily bars (`daily_source`) and cash distributions per unit on their ex-date
+(`dividends`). No 1-hour bars (data-exit-2): P2 rows may not be kept on GitHub, an Actions cache
+included, nor feed the RL work the hourly store is for.
+
+Rate limit: P2's free tier allows 200 requests a minute. A run asks about ten (each ETF's bars
+since the switch day, one page of up to 10,000 bars, and its distributions); `_get` still keeps
+`MIN_INTERVAL` between two requests, so even a run that pages to `PAGES` stays under it.
 
 P2's free tier serves consolidated history only for requests that end at least 15 minutes ago,
 so every request ends `LAG` before now. No single-exchange fallback: such bars have other opens
@@ -27,6 +32,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import time
 import urllib.parse
 from collections.abc import Callable, Mapping
 from datetime import UTC, date, datetime, timedelta
@@ -39,10 +45,22 @@ Get = Callable[[str], bytes]
 SECRET = "MARKETDATA_API_KEY"
 CONFIG = "MARKETDATA_API_CONFIG"
 NAME = "p2"  # the source name in data/sources.jsonl and the run's log
-TEMPLATES = ("daily", "hourly", "dividends")
+TEMPLATES = ("daily", "dividends")
 NAMES = ("key_header", "secret_header", "dividends_field")
 LAG = timedelta(minutes=20)  # the free tier: consolidated data only up to 15 minutes ago
 PAGES = 20  # pages followed per request at most (a page holds up to 10,000 bars)
+MIN_INTERVAL = 0.35  # seconds between two P2 requests: at most ~170 a minute, under the 200
+_last = [float("-inf")]  # when the previous P2 request was sent (time.monotonic)
+
+
+def _get(get: Get, url: str) -> bytes:
+    wait = _last[0] + MIN_INTERVAL - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    try:
+        return get(url)
+    finally:
+        _last[0] = time.monotonic()
 
 
 def key(environ: Mapping[str, str] = os.environ) -> str | None:
@@ -108,7 +126,7 @@ def _pages(url: str, get: Get, field: str) -> list[Any]:
     out: list[Any] = []
     token = None
     for _ in range(PAGES):
-        payload = json.loads(get(url + (f"&page_token={token}" if token else "")))
+        payload = json.loads(_get(get, url + (f"&page_token={token}" if token else "")))
         if not isinstance(payload, dict):
             raise ValueError(f"{NAME}: the answer is not an object")
         if "message" in payload and field not in payload:  # the error shape
@@ -166,17 +184,3 @@ def dividends(ticker: str, since: date, get: Get, now: datetime | None = None) -
         if since <= (d := date.fromisoformat(r["ex_date"])) <= today:
             out.append(Dividend(d, rate))
     return sorted(set(out), key=lambda x: x.ex_date)
-
-
-def hourly(
-    ticker: str, since: datetime, now: datetime, get: Get
-) -> list[tuple[datetime, float, float, float, float, float]]:
-    """1-hour bars opening from `since` on, as (open time, open, high, low, close, volume). An
-    hour with no trades is left out, never filled."""
-    out = []
-    for r in _pages(_url("hourly", ticker, _iso(since), _iso(now - LAG)), get, "bars"):
-        t = datetime.fromisoformat(str(r["t"]).replace("Z", "+00:00")).astimezone(UTC)
-        if t >= since:
-            o, h, lo, c = (_price(r, f) for f in ("o", "h", "l", "c"))
-            out.append((t, o, h, lo, c, float(r.get("v") or 0)))
-    return sorted(out)

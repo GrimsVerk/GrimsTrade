@@ -26,13 +26,18 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # data-exit-1 (docs/data-sources.md, "The runner's data path"): the Actions secret
-    # MARKETDATA_API_KEY switches ETF bars, distributions and ETF hours to private data source P2
-    # (its endpoints in the secret MARKETDATA_API_CONFIG), and keeps its numbers off paper-trail
-    # (a private Actions cache holds them; the branch gets their digests). Not set: every
-    # "private" step below is skipped and the job runs exactly as before.
+    # data-exit-1/-2 (docs/data-sources.md, "The runner's data path"): the Actions secret
+    # MARKETDATA_API_KEY switches ETF bars and distributions to private data source P2 (its
+    # endpoints in the secret MARKETDATA_API_CONFIG) and the record to private mode: every
+    # downloaded row since the switch day is re-fetched on each run and never saved on GitHub
+    # (the branch gets keyed digests only), and the public state and reports carry no figure a
+    # price could be recalculated from. Not set: every "private" step below is skipped and the
+    # job runs exactly as before.
+    # INTRADAY_ON_GITHUB: "no" stops the hourly collection here once the desktop collector runs
+    # (grimstrade.desktop) and cache-rescue-1 has verified its rescue of the stored entries.
     env:
       PRIVATE_RECORD: ${{ secrets.MARKETDATA_API_KEY != '' }}
+      INTRADAY_ON_GITHUB: "yes"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,55 +61,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TRAIL_REVIEWED_UNTIL: ${{ vars.TRAIL_REVIEWED_UNTIL }}
         run: scripts/check-trail-activity.sh trail
-      - name: Restore the private record store
-        id: private-restore
-        if: env.PRIVATE_RECORD == 'true'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: private
-          key: record-private-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: record-private-
-      # Refuses (and so skips the run) unless the store matches the digests on paper-trail.
-      - name: Put the private record files under trail/
-        if: env.PRIVATE_RECORD == 'true'
-        run: uv run --no-dev python -m grimstrade.publish overlay --root trail --private private
       - name: Run
         id: run
         env:
           MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
           MARKETDATA_API_CONFIG: ${{ secrets.MARKETDATA_API_CONFIG }}
         run: uv run --no-dev python -m grimstrade.run_daily --root trail
-      - name: Move the private record files out of trail/
+      # The re-fetched rows leave trail/ (nothing downloaded is kept); their digests stay.
+      - name: Put the downloaded record files back as the branch has them
         id: private-split
         if: always() && env.PRIVATE_RECORD == 'true' && steps.run.outcome != 'skipped'
-        run: uv run --no-dev python -m grimstrade.publish split --root trail --private private
-      # Saved before the record is pushed: digests on paper-trail always have their lines here.
-      - name: Save the private record store
-        id: private-save
-        if: always() && steps.private-split.outcome == 'success'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: private
-          key: record-private-${{ github.run_id }}-${{ github.run_attempt }}
-      # actions/cache/save only warns when a save fails (service down, entry reserved), so its
-      # step succeeds anyway: ask GitHub that the entry exists before digests are pushed for it.
-      - name: Confirm the private record store was saved
-        id: private-saved
-        if: always() && steps.private-save.outcome == 'success'
         env:
-          GH_TOKEN: ${{ github.token }}
-          KEY: record-private-${{ github.run_id }}-${{ github.run_attempt }}
-        run: |
-          n=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --limit 5 --json key \
-            --jq "map(select(.key == \"$KEY\")) | length")
-          if [ "$n" != 1 ]; then
-            echo "::error::The private record store $KEY was not saved; not committing today."
-            exit 1
-          fi
+          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
+        run: uv run --no-dev python -m grimstrade.publish split --root trail
       - name: Commit the record
         if: >-
           always() && steps.run.outcome != 'skipped'
-          && (env.PRIVATE_RECORD != 'true' || steps.private-saved.outcome == 'success')
+          && (env.PRIVATE_RECORD != 'true' || steps.private-split.outcome == 'success')
         working-directory: trail
         run: |
           if [ "$PRIVATE_RECORD" = true ]; then
@@ -125,7 +98,7 @@ jobs:
       # rolling either way. The repository variable INTRADAY_COLLECT=off turns it off.
       - name: Restore the intraday store
         id: intraday-restore
-        if: "!cancelled() && vars.INTRADAY_COLLECT != 'off'"
+        if: "!cancelled() && vars.INTRADAY_COLLECT != 'off' && env.INTRADAY_ON_GITHUB == 'yes'"
         continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -146,8 +119,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         env:
-          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
-          MARKETDATA_API_CONFIG: ${{ secrets.MARKETDATA_API_CONFIG }}
+          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }} # private mode: no ETF hours
         run: uv run --no-dev python -m grimstrade.run_daily --root trail --intraday intraday
       - name: Save the intraday store
         if: "!cancelled() && steps.intraday.outcome == 'success'"
