@@ -849,6 +849,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   under W114's mechanism: +1 gate, no new mechanism. No count section added. Review: F2 cell ranks 3/41 (calendars wide).
   - DEEPER (replication): W114's planned replication on the other EC countries, run with both doses.
   - DEEPER: shared-phase joint null for the two-dose regression; as-published vintage check incl. industry.
+- DONE ideas-triage-2 (meta, reading and arithmetic only; `research/ideas-triage-2.md`): eight card candidates ready today.
+  CARD-NEXT: (1) R117, W117's frozen design on R114's 16 EC countries (mandatory; N_eff about 51, power 0.11 at IR 0.3);
+  (2) `partisan-xc`, partisan government and country returns, ParlGov x French international 1975-2025 (N_eff about 120,
+  power 0.44 at IR 0.3; the lead rules new vs W27's first; ParlGov data still to fetch, robots first); (3) `tankan-xc`,
+  TANKAN as first published before Japan's 12-month return (W117's second replication; 0.11); (4) `beige-book-tone` only if
+  counted new. Listed: swiss-consumer, news-pessimism-day, accruals-agg, short-interest-agg. month-end-bonds left out (F1).
+  W114 family: most informative next = R117, then TANKAN; no third consumer panel after R114. Lead's call: R117, partisan-xc
+  and tankan-xc launched now; beige-book-tone waits; counting on each card (same economic channel as an earlier gate: under
+  it, else new). Counts unchanged; no tries row.
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
@@ -2187,31 +2196,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     105 gates; #410, #412 not yet merged): 139 mechanisms, 30 tested by a strategy, 106 gates, six
     kill-only passes (all six killed by their replications), bar 0.10 / 139 = 0.00072.
 
-- [folded: summary-28] DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
-  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
-  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
-  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
-  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
-  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
-  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
-  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
-    free and allowed by its terms) would justify a new card in this class; a data question first.
-  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
-    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
-    (bond time-series momentum's class, mostly spent).
-
-- [folded: summary-28] DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
-  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
-  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
-  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
-  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
-  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
-  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
-  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
-    free and allowed by its terms) would justify a new card in this class; a data question first.
-  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
-    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
-    (bond time-series momentum's class, mostly spent).
 - [folded: summary-28] DONE p8-exit-1 (data compliance, PR #406; `research/p8-exit-1.md`, card
   `research/cards/p8-exit-1.md`; DECISIONS 2026-12-08; no try logged, counts unchanged): **P8
   and P8 vintage are retired.** Their terms (P8's terms page) forbid storing or
@@ -2971,6 +2955,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
 - DONE 2026-12-08 maturity-wall-1 (PR #471; card pushed first): gate W116 `maturity-wall` FAILED, clean kill. The Board Z.1 short-term share of non-financial corporate debt against its own past five years, dated by each quarter's first listed Z.1 release, on next-year Mkt-RF with c12/c1/rv, term-spread and IP-growth controls: t -0.10, 708 rows 1965-2024, ranks 17/41 shifted and 23/41 phase; rule (b) in scope, does not act; real-time check on the 39 archived releases (2016-2026) b < 0. Z.1 revisions are large (first-release share against today corr 0.75). Lead's call: new mechanism (corporate rollover risk; not W38's, W46's or W91's); +1 gate, +1 mechanism; the summary lane recounts. Record `research/maturity-wall-1.md`.
   - LESSON for Z.1 gates on today's vintage: on the archived rows the same gate moves from t -0.26 (real-time) to -2.05 (today's values); 39 archived release files cached under `<cache>/maturity-wall-1/z1-archive/2026-12-08/`.
+- DONE 2026-12-08 ledger-consistency-1 (report-only audit; `research/ledger-consistency-1.md`, code
+  `research/lib/ledgerconsistency1.py`, tests `tests/test_ledgerconsistency1.py`; no card, no try,
+  counts unchanged): the headline counts recount mechanically from `gate-null.md` alone and match
+  (141 mechanisms, 30 tested by a strategy, 112 gates, seven kill-only passes); verdict words agree
+  for every gate across `gate-null.md`, `tries.md` rows and records. Register 5,818 distinct
+  research tries against the ledger's 5,880: two documented rules, the 62 fully accounted for.
+  Applied: two stale copies of the policy-surprise-1 DONE entry removed here.
+  - Lead's calls at review: the recount is a tool, not a gate (gate PRs land without count
+    sections; the test only checks recount >= last stated count); proposals 1 (merge the W105
+    headings) and 4 (note rows for early gates) declined, history stays; proposals 2 and 3 go to
+    the next summary lane as appends (a fresh complete verdict table with its count section; a
+    status line appended to `gate-power.md`).
+  - SUMMARY LANE: gates on main with a `tries.md` row but no `gate-null.md` entry yet (W112 and
+    W114 at review; `unlisted_gates` in the script lists them) must get one in the next count
+    section. Recount on main 7733302c: 143 / 30 / 116; with W112 and W114, 145 / 118.
+  - CODE (low priority): the daily reports call about 5,900 logged tries of any kind "strategies
+    tried"; "tries logged, of any kind" would be exact.
 
 ## Lane queue (each from `main`)
 
