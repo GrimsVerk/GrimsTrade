@@ -28,6 +28,10 @@ local cache (`tally-joint-1/`).
   correlation +0.05, r95 unchanged), so W57 is the only independence assumption left.
 - The IR yardstick (tally-4) stays the headline for mixed event / continuous dose sets.
 - Counts unchanged (main: 134 mechanisms, 94 gates, bar 0.10 / 134 = 0.00075).
+- Count update (summary-27, 2026-12-08): the totals above were main's when this record was
+  written; main after #387 (wide-59), #390 (wide-61) and #391 (wide-60) has 137 mechanisms, 29
+  tested by a strategy, none passed; 100 gates, six kill-only passes (W99 pending its
+  replication); bar 0.10 / 137 = 0.00073. This record's own counts are unchanged.
 
 ## Question
 

@@ -9,21 +9,21 @@ re-run is not added, changed live code is a new series (the old one stays as its
 record) and the estimate uses one series per live strategy; robustness-only curves are
 not stored by default (`research/register/README.md`, register-7).
 
-Rows through 2026-12-07 20:35. Remote branches with a `research/tries.md`: 288.
+Rows through 2026-12-08 00:30. Remote branches with a `research/tries.md`: 308.
 
 ## Counts
 
 | What | Count |
 |---|---:|
-| Distinct tries, project-wide (`research/register/tries.jsonl`) | **5,611** |
-| Families (the `Idea` column) | 510 |
-| Tries without a Sharpe | 1,299 |
+| Distinct tries, project-wide (`research/register/tries.jsonl`) | **5,656** |
+| Families (the `Idea` column) | 523 |
+| Tries without a Sharpe | 1,327 |
 | Selectable tries (`variant` or `baseline`, period `train`) | 1,177 |
 | Live strategies | 12 (lines of `ledger/tries.jsonl` on the remote `paper-trail`) |
 | **N for a new pick** (selectable + live) | **1,189** |
-| Tries whose shape the harness logged (`research/tries-shape.jsonl`) | 404 (61 selectable) |
+| Tries whose shape the harness logged (`research/tries-shape.jsonl`) | 410 (61 selectable) |
 
-By kind: robustness 2,795, variant 686, control 541, baseline 514, note 511, screen 315, insure-check 175, t_true 28, replication 25, live-check 19, mean exp(i theta) 1, t 1.
+By kind: robustness 2,798, variant 687, control 541, note 539, baseline 516, screen 315, insure-check 186, t_true 28, replication 25, live-check 19, mean exp(i theta) 1, t 1.
 
 ## The bar for a new pick at N = 1,189
 
@@ -55,7 +55,7 @@ uncorrelated) and uses the z column (review-2, section 1a).
 
 From `research/register/trials.json` and `research/register/moments.jsonl`, written by
 `uv run --with numpy python research/register2.py all` (card `research/register-2.md`).
-Tries with a measured record length, skew and kurtosis: 1,617 rows (474 of the 1,177 selectable) and 12 live strategies,
+Tries with a measured record length, skew and kurtosis: 1,623 rows (477 of the 1,177 selectable) and 12 live strategies,
 from the shape the harness logs with each row (`research/tries-shape.jsonl`), the
 research harness (baselines re-simulated, each matching its logged Sharpe) and the
 equity curves the harness saved when the try was logged. Their weekly returns are committed in `research/register/returns/` (1,542 series, 86 family files, 4.9 MB; card `research/register-4.md`), so `register2.py estimate` rebuilds both files on any checkout.

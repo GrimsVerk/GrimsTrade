@@ -173,14 +173,14 @@
       20
     ]
   ],
-  "rows_backfilled": 1617,
+  "rows_backfilled": 1623,
   "rows_backfilled_by_source": {
     "curve": 1126,
     "harness": 87,
     "live": 12,
-    "logged": 404
+    "logged": 410
   },
-  "rows_backfilled_selectable": 474,
+  "rows_backfilled_selectable": 477,
   "sample_series": 430,
   "seed": 20261118,
   "sensitivity_one_per_family": {
@@ -209,11 +209,11 @@
     "weeks": 722
   },
   "shape": {
-    "excess_kurtosis_median": 8.978,
+    "excess_kurtosis_median": 8.99,
     "excess_kurtosis_p90": 17.427,
-    "series": 486,
+    "series": 489,
     "skew_median": -0.023,
-    "skew_p10": -1.032
+    "skew_p10": -1.034
   },
   "windows": {
     "1994-2025": {
