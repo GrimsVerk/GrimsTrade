@@ -1284,6 +1284,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
 
+- DONE yale-bonds-1 (DEEPER, lane queue 3(a), PR #399; `research/yale-bonds-1.md`): monthly
+  `tsmom12` insurance on London-quoted sovereign bonds 1870-1926 (Yale ICF IMM, sterling
+  government loans, chained-median country total-return indices, 31 countries, 54 segments;
+  raw data stay in the cache, pinned as `snaps.YALE_IMM_PIN`). Pool calendar = linked clusters
+  of country falls at d 20% (from holding counts): 41 falls, 13 clusters. Card verdict **"Holds,
+  timing beyond autocorrelation (not exposure only)"**: 12 of 13 clusters lost less (one
+  tie), S 0.56 against 0.30 fixed exposure, G +0.286 against AR1/BB medians +0.05/+0.06 (p 0.000,
+  1,000 worlds). It survives price only, a default flag, new countries only, a one-month-older
+  signal and both neighbouring thresholds; handed back in the rebound. The falls are credit and
+  war slides, so the bond line would read "exposure only on rate falls, timing on credit slides".
+  Counting proposal: no new mechanism or gate (135 / 29 / 96, bar unchanged). IMM Totaldata has
+  no government-bond prices for 1908-1914.
+  - DEEPER (yale-bonds-1): the same card on IMM corporate and railway bonds (private credit).
+  - DEEPER (yale-bonds-1): sovereign pool split by default status, from a hindsight-free
+    default list dated as London knew it.
+  - DEEPER (yale-bonds-1, methods): a cross-country block null that keeps the co-movement of
+    falls (the pooled nulls treat falls as independent).
+  - WIDER (yale-bonds-1): `e4` and own-vol (rule X) on this pool, each with its own card.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
