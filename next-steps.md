@@ -58,6 +58,7 @@ cached NBER chapter page, no network); most wanted first.
    Why: rail-1 (#242) ran no rule because the cached m11005a is Macaulay's smoothed curve; the
    raw index is the only unspent pre-1871 US stock series (Lane queue 3(c), own-vol's clean
    independent stock data, 8(b)). Low value (about 14 years of one market). Parked until there.
+   FETCHED 2026-12-07 (manual-2026-12-07/nber/); used by rail-2 (#407).
 2. `nber/` NBER Macrohistory m13033a, US long-term government bond yield 1919-1944. URLs:
    `https://data.nber.org/databases/macrohistory/rectdata/13/m13033a.dat` and
    `https://data.nber.org/databases/macrohistory/rectdata/13/docs/m13033a.txt`. Save as
@@ -1572,6 +1573,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 
+- DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
+  (#242) run as written on the RAW NBER railroad index m11005 (hand download, pinned
+  `snaps.MANUAL_NBER_PIN`; FIRST_YM 1857-01 from the NBER doc; addendum `cards/rail-2.md` before
+  any number). Raw file not smoothed: lag-1 acf +0.240 (166 pairs), lag-2 -0.063, sd 0.041
+  (m11005a: +0.961). Insurance: **Too few falls** (one 25% fall 1858-1870, 1864-04 to 1865-04,
+  lost less: I +14, S +0.46; p_rot 0.295, p_AR 0.560). Own-vol: **P4+ not confirmed, not
+  contradicted** (D -0.002, SE 0.019, upper +0.029; P4 -0.007/0.021). Pooled pre-1871 count
+  (description) 8 of 8. The 1857 panic (at least 39%) lies inside the 12-month warm-up, not
+  scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
+  - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
+    score the 1857 panic); the independent pre-1927 own-vol pool is spent.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
@@ -1598,7 +1611,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
    `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`); first set
    `FIRST_YM` from `docs/m11005.txt` (the raw file starts 1855, Schwert's series 1857). Low
-   value: about 14 years of one market, "too few falls" expected.
+   value: about 14 years of one market, "too few falls" expected. DONE rail-2 (#407): raw file
+   fetched by hand; insurance Too few falls (1 fall), own-vol P4+ not confirmed, not contradicted.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
