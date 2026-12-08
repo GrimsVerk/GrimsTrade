@@ -837,6 +837,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
+  fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
+  path and through an independent implementation that does not call the code under check (side
+  from the record, outcome from the gate's own code, fresh DK t, ranks, rule (d) and tally; outer
+  dose rebuilt). The two agree exactly (0 of 10,000 rule (d) booleans differ, t gap 2e-14); all
+  ten adapters sit on their predicted side against their records. J3s8 main r95 0.84% unchanged;
+  J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
+  - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
+
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
