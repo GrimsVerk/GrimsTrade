@@ -1640,7 +1640,7 @@ W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 /
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
 
-## Count after W107 (insider-tell-1, 2026-12-08; on `main` after R99 (r99-1, #405); desktop run; W107 a new mechanism, lead's call)
+## Count after W107 (insider-tell-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411); desktop run; W107 a new mechanism, lead's call)
 
 W107 `insider-tell` (insiders' private information, Seyhun 1988, Lakonishok and Lee 2001: French
 Mkt-RF of month m+2 on the net purchase ratio (P - S) / (P + S) of original Form 4 filings filed
@@ -1656,8 +1656,8 @@ zips; project contact from the private folder, never printed); no Yahoo request.
 proposed W107 new (reviewer option W46's mechanism); lead's call after review (Desktop lead
 2026-12-07, reversible by the owner): W107 a new mechanism (insiders' private information on
 corporate cash flows, read from their own-money trades; distinct from W46 `ipo-heat`'s issuance
-timing): +1 mechanism, +1 gate. Recounted on the merged head (main after #405 R99, #388, #401,
-#407; #410 W105 and #411 W106 / R106 not merged): **138 mechanisms, 29 tested by a strategy,
-none passed; 104 gates (main's 103 after R99, plus W107), six kill-only passes (W32, W36, W45,
-W53, W73, W99), all six killed by their replications; family bar p < 0.10 / 138 = 0.00072.** If
-#410 or #411 merge first, the one merging later recounts. Record `insider-tell-1.md`.
+timing): +1 mechanism, +1 gate. Recounted on the merged head (main after #405 R99 and #411 W106
+/ R106; #410 W105 not merged): **139 mechanisms, 29 tested by a strategy, none passed; 106 gates
+(main's 105 after W106 and R106, plus W107), six kill-only passes (W32, W36, W45, W53, W73, W99),
+all six killed by their replications; family bar p < 0.10 / 139 = 0.00072.** If #410 merges
+first, the one merging later recounts. Record `insider-tell-1.md`.
