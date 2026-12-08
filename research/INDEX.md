@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 320 records. Where a record is unclear the row says "see record".
+title and answer section; 322 records. Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -23,7 +23,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 134 fail, 89 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked.
+Counts in this index: 134 fail, 91 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked.
 
 ## Themes
 
@@ -32,8 +32,8 @@ Counts in this index: 134 fail, 89 data, 51 tool, 25 killed, 10 pass, 8 open, 3 
 - [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (83)
 - [Text and news](#text-and-news) (4)
 - [Old and historical markets](#old-and-historical-markets) (22)
-- [Data surveys](#data-surveys) (20)
-- [Engineering and rules](#engineering-and-rules) (81)
+- [Data surveys](#data-surveys) (21)
+- [Engineering and rules](#engineering-and-rules) (82)
 
 ## Trend and timing
 
@@ -312,6 +312,7 @@ Literature surveys and data hunts: what exists, what is free and open, what was 
 | [data-value-1](data-value-1.md) | 2026-12-08 | Which data class we lack would make a pass likely? | None at the pick bar; three classes give a fair chance at the mechanism bar. | data | - | #402 |
 | [data-wide-3](data-wide-3.md) | 2026-12-08 | Which free data libraries and new kinds of input can be cached? | 514 MB from 14 sources cached and pinned. | data | - | #401 |
 | [data-wide-4](data-wide-4.md) | 2026-12-08 | Is there a free monthly panel of 20+ countries from 1900? | No; near-misses are private or browser-only. | data | - | #438 |
+| [ideas-triage-1](ideas-triage-1.md) | 2026-12-08 | Which of about 80 untested ideas earn a card now? | Four earn a card, two need a data check first; most are dead gates in other words or failed the filters. | data | - | #468 |
 | [inputs-map-1](inputs-map-1.md) | 2026-12-08 | Which kinds of input have been tested and which not? | Most kinds are tested and every one has failed so far; gaps listed. | data | - | #408 |
 | [inputs-wide-1](inputs-wide-1.md) | 2026-12-08 | Which non-price inputs have a long real-time history? | Money as first printed for many countries before 1999 fills the one real gap. | data | - | #436 |
 | [p8-resource-1](p8-resource-1.md) | 2026-12-08 | Can the public-domain US series be re-taken from their publishers? | Yes: one loader maps each old id to its publisher. | data | - | #414 |
@@ -403,3 +404,4 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [regime-null-5](regime-null-5.md) | 2026-12-08 | Does rule (b) hold both adoption lines on pooled seeds? | Yes: it qualifies for adoption. | tool | - | #422 |
 | [replicate-old-1](replicate-old-1.md) | 2026-12-08 | Do six older gate records reproduce from their committed code and the cache? | Yes: all six reproduce exactly; no verdict can change. | tool | - | #455 |
 | [tally-6](tally-6.md) | 2026-12-08 | Does fixing tally-3's mirror-side plant move the headlines? | By 0-6%; the headlines stay. | data | - | #409 |
+| [tally-joint-2](tally-joint-2.md) | 2026-12-08 | Does tally-joint-1's fallback joint draw change when re-run on the correct side, checked by independent code? | Independent code agrees exactly; only the side reading moves (0.69% to 0.71%). | data | - | #457 |

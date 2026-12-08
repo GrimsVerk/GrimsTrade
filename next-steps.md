@@ -2811,8 +2811,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   1,448, N_eff 656, z 4.78 unchanged. Eight entries here marked `[folded: summary-29]`. No try
   logged. Open drafts at the time of the fold, for summary-30: #450-#454.
 - records-index-1 (2026-12-08, DONE, PR open): `research/INDEX.md`, one plain-language row per research
-  record (320), grouped in seven themes, each with date of first commit, what it asked, what it found,
-  a verdict word (134 fail, 89 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked), gate ids and PR;
+  record (322), grouped in seven themes, each with date of first commit, what it asked, what it found,
+  a verdict word (134 fail, 91 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked), gate ids and PR;
   linked by one line at the top of `research/SUMMARY.md`. No statistic, no card, no try. Follow-ups:
   each new record lane adds its own row to INDEX.md (summary lanes check it); rows marked "see record"
   (gate-power, era-break-1, survey-7b) could get a sharper line.
