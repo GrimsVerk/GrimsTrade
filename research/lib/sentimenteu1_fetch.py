@@ -40,7 +40,11 @@ PER_GEO: tuple[tuple[str, str], ...] = tuple(
 
 
 def main(argv: list[str]) -> None:  # pragma: no cover - network
-    out = Path(argv[1]) if len(argv) > 1 else Path.home() / "data/grimstrade/sentiment-eu-1/2026-12-08"
+    out = (
+        Path(argv[1])
+        if len(argv) > 1
+        else Path.home() / "data/grimstrade/sentiment-eu-1/2026-12-08"
+    )
     f = Fetcher(out)
     for url, rel in FILES + PER_GEO:
         f.fetch(url, rel)
