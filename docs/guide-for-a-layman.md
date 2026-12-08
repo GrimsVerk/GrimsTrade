@@ -21,9 +21,10 @@ before quoting (`research/SUMMARY.md`, "Lessons").
 - **The first priority is an honest record**: no peeking at the future, no rewritten history,
   every try counted. "A worse but honest result beats a better one we can't trust"
   (`docs/VISION.md`, priority 1).
-- The rule that currently does best and runs live is `tsmom12`: hold an asset while its price
-  is above where it was a year ago, otherwise hold cash (`research/SUMMARY.md`, first lines;
-  `research/protocol.md`, "Baselines and plain twins").
+- The live rule, and the plain rule every new idea must beat, is `tsmom12`: hold an asset while
+  its price is above where it was a year ago, otherwise hold cash (`research/SUMMARY.md`, first
+  lines; `research/protocol.md`, "Baselines and plain twins"). Being the bar does not make it a
+  proven edge (section 4).
 
 ## 2. How an idea becomes a test
 
@@ -34,7 +35,7 @@ The path, from cheapest to most expensive. Most ideas die early, and that is the
    slowly. Ideas from other fields often turn out to be an old idea in new words
    (`research/wide-1.md`, "What was done"). A candidate is scored and passed through two filters
    before anything is computed: F1 "not announced" (the market cannot simply price it in advance)
-   and F2 "not price-driven" (the input is not just the asset's own recent prices)
+   and F2 "not price-driven" (the input must not be driven by the asset's own recent prices)
    (`research/wide-11.md`, "The filters"). F1 is waived for one class of information inputs, which
    must state an economic channel instead; F2 is never waived (`docs/DECISIONS.md`, 2026-12-08,
    inputs-map-1).
@@ -81,8 +82,9 @@ The project keeps two counts, each giving a bar:
   full strategy, none passed** (`research/gate-null.md`, "Count after R111"). The next strategy
   test must reach p < 0.10 / 141 = **0.00071** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
-- **The pick bar, per try.** The register collects every try from every pushed branch: **5,781
-  distinct tries**, of which the ones that could have been picked, plus search rows at their
+- **The pick bar, per try.** The register collects every try from every pushed branch: about
+  **5,800 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
+  of which the ones that could have been picked, plus search rows at their
   stated size, plus **12 live strategies**, give **N = 1,448** for a new pick
   (`research/register/BAR.md`, "Counts"). Tries are correlated (average correlation 0.55), so
   they count as **N_eff = 656** effectively independent trials. To pass, a new rule needs
@@ -115,8 +117,9 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 
 **Why that is still useful:**
 
-- **It tells you what not to trade.** Without the replication step, seven chance results would
-  have looked like discoveries. The procedure caught every one (`research/gate-null.md`, "First
+- **It tells you what not to trade.** Without the replication step, seven gate passes that did
+  not hold up on new data would have looked like discoveries. The replication step stopped every
+  one (`research/gate-null.md`, "First
   pass, and what the procedure did with it": "Keep the replication step for every future pass").
 - **It explains what the simple rule really does.** `tsmom12` is crash insurance, not an edge: it
   earns about what holding the same assets earns, loses less in long bear markets, and pays for
@@ -155,8 +158,9 @@ can have looked at (`docs/forward-registry.md`, "Why").
 
 **What it does not prove:**
 
-- **Not skill, yet.** The scheduled daily runs counted so far begin on 2026-11-12
-  (`docs/DECISIONS.md`, 2026-12-08, eng-latecron-1). The graduation bar asks for at least six
+- **Not skill, yet.** The record is only weeks old: the late-start audit counted 26 scheduled
+  daily runs, 2026-11-12 to 2026-12-07 (`research/eng-latecron-1.md`, section 1;
+  `docs/DECISIONS.md`, 2026-12-08, eng-latecron-1). The graduation bar asks for at least six
   months of forward paper trading, beating the yardsticks after costs, and a deflated Sharpe
   significant given the number of strategies tried, before real money is even discussed
   (`docs/DESIGN.md`, "Graduation bar"). How long a record must be: even five years of weekly
@@ -186,9 +190,11 @@ data that arrives after the freeze (`docs/forward-registry.md`; `docs/DECISIONS.
   the registry is present).
 - **Dated by when it was known.** A number is used only from the day after it became public;
   revised series use the vintage that was current then (`research/protocol.md`, "Macro tests").
-- **No language model reads old text for a test.** A model trained later has, in effect, read the
-  future, so text inputs are word counts fixed on the card in advance (`research/inputs-map-1.md`,
-  row 7; `research/fed-text-1.md`).
+- **No language model that has read the future scores old text.** A model trained after the test
+  period has, in effect, read the outcome, so a text input is a word or count measure fixed on the
+  card in advance, or text read by a model whose training cut-off precedes the test period
+  (`research/cards/inputs-map-1.md`, rules; `research/SUMMARY.md`, "Data and rule changes of the
+  run"; an example: `research/fed-text-1.md`).
 
 ## 7. Glossary (30 terms)
 
@@ -268,9 +274,10 @@ Each term in one or two sentences, with the file that defines it.
 27. **Rule (b).** A kill-only check, adopted 2026-12-08 for new single-series gates in a defined
     scope: a gate that passes SQ-both fails if STEP and FLAG both hold. `docs/DECISIONS.md`
     (2026-12-08, first entry), `research/protocol.md`, `research/regime-null-5.md`.
-28. **STEP and FLAG.** STEP: the dose has a large mean break (at least 0.5 SD) within 24 months
-    of 2009-01-01. FLAG: the dose's and the outcome's post-2008 shifts alone favour the predicted
-    sign. `docs/DECISIONS.md` (2026-12-08), `research/gate-null.md` ("Crisis-dominated weekly
+28. **STEP and FLAG.** STEP: the dose's mean from 2009-01-01 on differs from its earlier mean by
+    at least 0.5 SD, and its best single mean break lies within 24 months of 2009-01-01. FLAG:
+    the dose's and the outcome's shifts at 2009-01-01 (at least 0.25 and 0.10 SD) alone point to
+    the predicted sign. `docs/DECISIONS.md` (2026-12-08), `research/gate-null.md` ("Crisis-dominated weekly
     doses ..."), helper `gatenull6.regime_step_check`.
 29. **Private id.** An opaque label (P1, P2, ...) for a data source that is not fully free and
     open; the name itself never appears in the repo. `docs/data-sources.md` (first section),
