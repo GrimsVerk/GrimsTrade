@@ -1750,6 +1750,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `tsmom12` (uncorrelated books need more there), and with the class's own placebo null width.
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
+- DONE regime-null-4 (DEEPER methods lane, PR #388; `research/regime-null-4.md`): two kill-only
+  fixes for the status-quo full rule's (SQ-both) oversize on slow monthly doses with a 2009 step,
+  card first, seed 7401, designs D46, D46f and the real rows of W44, W47, W48, W49 (3,000 sims a
+  null cell). SQ-both is over the line on every real-row step (10.5-13.6%) and dip (8.8-10.7%),
+  b < 0. (a) K = SQ-both and TN: size max 5.1%, but power -5.1 to -7.6 points on five of six
+  designs (fails). (b) SQ-both and not (STEP and #272 FLAG), STEP a dose-only 2009-step rule
+  (card section 1): size max 6.8% (M44 step), power -3.2 to -4.4. **Verdict under the card: (b)
+  proposed** (narrow margins on both lines). Past passes: (b) changes none of W32, W36, W45,
+  W79 JP; (a) would kill only W79's JP leg (TN p 0.054). No gate code, DECISIONS or count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review): (b) is **not adopted yet**: both
+    margins are narrow (size 6.8%, 1.5 SE under the line; power cost 4.4, 0.6 points under) and
+    the card's class was only partly sized. Adoption waits for lane `regime-null-5` (below) and
+    happens then only if both lines hold on the pooled seeds. K not adopted. Panel designs out of
+    scope (accepted). Counts unchanged (main after #394: 137 mechanisms, 102 gates, bar
+    0.10 / 137 = 0.00073).
+  - DEEPER (regime-null-4): QUEUED (lead 2026-12-07) as lane `regime-null-5`, card first: a
+    second seed of (b) on W44's and W49's rows (M44, M49; the narrow size / power margins), and
+    (b) sized on the weekly designs (D86, D88, D86f) and on W43, W72, W77 and W79's US / JP legs,
+    with W80-W104 screened for the class. Adopt (b) only if size 7.5% and power 5 points hold on
+    the pooled seeds.
+  - DEEPER (regime-null-4, low): panel analogues (per-market TN within regime, a pooled flag) on
+    W39, W55, W56.
 
 - DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
   risk-premium states, eleven candidates screened on data and look-ahead before any number; two
