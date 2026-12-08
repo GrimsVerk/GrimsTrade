@@ -353,7 +353,12 @@ def main() -> None:  # pragma: no cover - needs the cache
         hinge(g_all),
         g_all,
     )
-    cell("9. Current-vintage dose (P8 G.17 CAPUTL.B00004.S 2026-12-07, L = m)", SPEC, hinge(cur_gap), cur_gap)
+    cell(
+        "9. Current-vintage dose (P8 G.17 CAPUTL.B00004.S 2026-12-07, L = m)",
+        SPEC,
+        hinge(cur_gap),
+        cur_gap,
+    )
     tcu = latest(cur_t)
     cell("10. Total industry (P8 G.17 CAPUTL.B50001.S, current vintage)", SPEC, hinge(tcu), tcu)
     q90 = past_quantile(gap, 0.9)

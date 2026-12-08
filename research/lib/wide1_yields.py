@@ -76,8 +76,10 @@ def q1() -> list[str]:
         "| Auction | Period | Sessions A-4 .. A | Sessions A+1 .. A+5 | Sessions A-9 .. A-5 |",
         "|---|---|---:|---:|---:|",
     ]
-    for label, series, n, lo, hi in (("30-year bond", "H.15 RIFLGFCY30_N.B", 30, 25, 99),
-                                     ("10-year note", "H.15 RIFLGFCY10_N.B", 10, 9, 11)):  # fmt: skip
+    for label, series, n, lo, hi in (
+        ("30-year bond", "H.15 RIFLGFCY30_N.B", 30, 25, 99),
+        ("10-year note", "H.15 RIFLGFCY10_N.B", 10, 9, 11),
+    ):
         days, ret = bond(series, n)
         rows = []
         for a in auction_days(lo, hi):
@@ -105,7 +107,10 @@ def q2() -> list[str]:
         "Average day |",
         "|---|---|---:|---:|---:|",
     ]
-    for label, series, n in (("10-year", "H.15 RIFLGFCY10_N.B", 10), ("30-year", "H.15 RIFLGFCY30_N.B", 30)):
+    for label, series, n in (
+        ("10-year", "H.15 RIFLGFCY10_N.B", 10),
+        ("30-year", "H.15 RIFLGFCY30_N.B", 30),
+    ):
         days, ret = bond(series, n)
         for name, p0, p1 in PERIODS:
             inside = np.array([p0 <= d <= p1 for d in days]) & ~np.isnan(ret)
@@ -244,7 +249,8 @@ def main() -> None:
     out += [
         'Definitions fixed in `wide-1.md` ("Step 4") before this data was read. Descriptive: no '
         "rule is selected, nothing is logged in `tries.md`. Bond returns are an approximation "
-        "from P8 constant-maturity yields (`H.15 RIFLGFCY10_N.B` from 1962, `H.15 RIFLGFCY30_N.B` from 1977), close to "
+        "from P8 constant-maturity yields (`H.15 RIFLGFCY10_N.B` from 1962, "
+        "`H.15 RIFLGFCY30_N.B` from 1977), close to "
         'close. "Unseen" = before 2003-08, when our TLT and IEF tests start. One deviation '
         "from the definition: carry is booked per calendar day elapsed (yield x days / 365), "
         "not as yield / 252 per session, so weekends are handled; the average is the same.",

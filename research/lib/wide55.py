@@ -2,7 +2,8 @@
 research/cards/wide-55.md).
 
 W90: gold's next-month return ln(G(m+2) / G(m+1)) (datahub monthly average) on the as-known real
-10-year yield R(m) = H.15 RIFLGFCY10_N.B - CPI y/y (P8 vintage); controls c1, c12, v12; NW 2. Predicted
+10-year yield R(m) = H.15 RIFLGFCY10_N.B - CPI y/y (P8 vintage); controls c1, c12, v12; NW 2.
+Predicted
 b > 0.
 
 W91: TLT log return from the first bar >= W+2 to the first bar >= W+30 on D(W) = the Fed's
@@ -128,7 +129,8 @@ def px_month_rows(px: Px, first: int, last: int) -> Rows:
 
 
 def real_yield_parts(first: int, last: int) -> tuple[dict[int, float], dict[int, float]]:
-    """(H.15 RIFLGFCY10_N.B as known at m_end, CPI y/y of the vintage current on m_end - 1), percent."""
+    """(H.15 RIFLGFCY10_N.B as known at m_end, CPI y/y of the vintage current on m_end - 1),
+    percent."""
     dgs = macro.market_feature(macro.market_records("H.15 RIFLGFCY10_N.B"), macro.last_value)
     cpi = macro.vintage_feature(macro.vintage_records("BLS CUSR0000SA0"), macro.yoy)
     nom, inf = {}, {}

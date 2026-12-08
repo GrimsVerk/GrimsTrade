@@ -4,7 +4,8 @@ research/cards/wide-59.md).
 Both: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing); controls
 c12, c1, rv; NW 2; predicted b < 0.
 
-W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (P8 annual BEA DHSGRC annual / BEA DPCERC annual), Y(m) the
+W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (P8 annual BEA DHSGRC annual / BEA DPCERC
+annual), Y(m) the
 largest year Y with June of Y+1 <= m. Rows 1947-01 .. 2025-08.
 
 W98: in the Philadelphia Fed real-time vintage labelled m+1, L = the last observed month (<= m,
@@ -192,7 +193,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     def p8(sid: str) -> dict[date, float]:
-        # p8-resource-1: Census NRC starts total SAAR, Census NRC permits total SAAR from Census; the BEA series still read the P8 copy
+        # p8-resource-1: Census NRC starts total SAAR, Census NRC permits total SAAR from Census;
+        # the BEA series still read the P8 copy
         return parse_p8_csv(p8sub.read_copy(root, f"{P8}/{sid}.csv"))
 
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -268,7 +270,10 @@ def main() -> None:  # pragma: no cover - needs the cache
     c98.append(
         f"1. horizon 12 months, NW 12: {cell(g98, build(mkt, daily, spec12b), spec=spec12b)}"
     )
-    houst, permit = monthly(p8("Census NRC starts total SAAR")), monthly(p8("Census NRC permits total SAAR"))
+    houst, permit = (
+        monthly(p8("Census NRC starts total SAAR")),
+        monthly(p8("Census NRC permits total SAAR")),
+    )
     c98.append(f"2. today's P8 Census NRC starts total SAAR: {cell(g98, dose=today_gap(houst))}")
     c98.append(f"3. today's P8 Census NRC permits total SAAR: {cell(g98, dose=today_gap(permit))}")
     c98.append(f"4. no controls: {cell(g98, spec=replace(spec98, ctrl=()))}")

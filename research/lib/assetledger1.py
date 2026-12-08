@@ -76,8 +76,9 @@ def ledger(s: cd.Ser, lo: date, hi: date, part: np.ndarray, bills: bool) -> Ledg
 
 
 def load_ust30(bill: Mapping[date, float]) -> cd.Ser:
-    """pooled-2's 30-year Treasury (data-long-3's exact par-bond rebuild of `H.15 RIFLGFCY30_N.B`), traded by
-    insure-1's paper series (trend-1926 bars, `trend_tune.paper`, 2 bps a side)."""
+    """pooled-2's 30-year Treasury (data-long-3's exact par-bond rebuild of
+    `H.15 RIFLGFCY30_N.B`), traded by insure-1's paper series (trend-1926 bars,
+    `trend_tune.paper`, 2 bps a side)."""
     import insure1 as i1
     import insure3 as i3
     import long_x as lx

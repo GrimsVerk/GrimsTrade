@@ -21,8 +21,12 @@ def main() -> None:
     f = macro.features()
     print(f"features loaded in {time.time() - t0:.1f}s")
     days = [date(1995, 1, 3) + timedelta(days=173 * k) for k in range(60)]
-    for series, fn in (("BLS CUSR0000SA0", macro.yoy), ("H.6 M2.M", macro.yoy), ("H.4.1 RESPPMA_N.WW", macro.yoy_weekly),
-                       ("BLS LNS14000000", macro.change_3m)):  # fmt: skip
+    for series, fn in (
+        ("BLS CUSR0000SA0", macro.yoy),
+        ("H.6 M2.M", macro.yoy),
+        ("H.4.1 RESPPMA_N.WW", macro.yoy_weekly),
+        ("BLS LNS14000000", macro.change_3m),
+    ):
         recs = macro.vintage_records(series)
         step = macro.vintage_feature(recs, fn)
         bad = 0
@@ -37,7 +41,10 @@ def main() -> None:
     for d in days:
         prior = [r for r in t10 if r.obs < d]
         bad += prior[-1].value != f.curve.at(d)
-    print(f"H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B: {len(days) - bad}/{len(days)} dates use the last observation before the day")
+    print(
+        f"H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B: {len(days) - bad}/{len(days)} dates use the "
+        "last observation before the day"
+    )
     for d in (date(2000, 6, 30), date(2008, 9, 30), date(2022, 9, 30)):
         print(d, {k: round(v.at(d), 2) for k, v in vars(f).items() if isinstance(v, macro.Step)})
 

@@ -1,10 +1,12 @@
 """Lane wide-49: fetch the inputs of gate W80 `output-variability` into the cache (cloud run).
 
 - Ken French's monthly and daily factor files -> `french/2026-12-07/` (the outcome).
-- P8 `G.17 IP.B50001.S`, today's series -> `wide-49/<P8>/2026-12-07/G.17 IP.B50001.S.csv` (shown cell 7).
+- P8 `G.17 IP.B50001.S`, today's series -> `wide-49/<P8>/2026-12-07/G.17 IP.B50001.S.csv` (shown
+cell 7).
 - P8 vintage `G.17 IP.B50001.S`, one vintage per month-end 1927-01 .. 2024-10, twelve a request ->
   `wide-49/<P8V>/2026-12-07/` (the dose, as known).
-- P8 vintage `G.19 DTCTLR.M`, wide-32's vintage dates -> `wide-49/<P8V>-revolsl/2026-12-07/` (only to
+- P8 vintage `G.19 DTCTLR.M`, wide-32's vintage dates -> `wide-49/<P8V>-revolsl/2026-12-07/` (only
+to
   reproduce W51's published gate t from re-fetched data before the gate).
 
 robots.txt of the three hosts read 2026-12-07 (crawl delays 1 s P8, 2 s P8 vintage kept). P8

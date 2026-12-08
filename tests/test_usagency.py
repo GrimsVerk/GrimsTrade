@@ -95,6 +95,8 @@ def test_load_by_p8_id(tmp_path: Path) -> None:
     (c / "starts_cust.xlsx").write_bytes(_xlsx("Seasonally Adjusted", [["36892", "1500"]]))
     assert usagency.load(tmp_path, snap, "ETA 539 initial claims SA") == {date(2001, 1, 6): 2222.0}
     assert usagency.load(tmp_path, snap, "ETA 539 initial claims NSA")[date(2001, 1, 13)] == 3333.0
-    assert usagency.load(tmp_path, snap, "Census NRC starts total SAAR") == {date(2001, 1, 1): 1500.0}
+    assert usagency.load(tmp_path, snap, "Census NRC starts total SAAR") == {
+        date(2001, 1, 1): 1500.0
+    }
     with pytest.raises(KeyError):
         usagency.load(tmp_path, snap, "GDP")

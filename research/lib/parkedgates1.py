@@ -403,7 +403,8 @@ def replication(px: dict[str, e13.Closes]) -> None:
         "# Drought and the 10-year yield, 1962-2002 (parked-gates-1, R32: replication of W32)",
         "",
         "Rule: `research/cards/parked-gates-1b.md` (pushed after W32's result, before this ran).",
-        "Dose D(m) = -PDSI(m), contiguous US. y = H.15 RIFLGFCY10_N.B at the end of month m+4 minus H.15 RIFLGFCY10_N.B at",
+        "Dose D(m) = -PDSI(m), contiguous US. y = H.15 RIFLGFCY10_N.B at the end of month m+4 "
+        "minus H.15 RIFLGFCY10_N.B at",
         "the end of month m+1 (percentage points). Newey-West t, 3 lags, one row a dose month.",
         "",
         "## Gate",

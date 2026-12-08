@@ -9,11 +9,13 @@ Gate inputs checked (no gate is re-run or re-scored):
 
 - W33 `margin-susceptibles` (parked-gates-1): Z.1 receivables and market value -> the dose
   `susceptible_dose` and its 3- and 6-month known versions.
-- R32 (parked-gates-1b): H.15 RIFLGFCY10_N.B month-end yields and BLS CUSR0000SAF1, as the gate parses them.
+- R32 (parked-gates-1b): H.15 RIFLGFCY10_N.B month-end yields and BLS CUSR0000SAF1, as the gate
+parses them.
 - pooled-2 (`pooled2.load_bonds`, `load_fx_daily`): the US bond and G10 FX specs every pooled-2
   rule test reads (ts-carry family W76/W78/W79, R76 and the other pooled-2 rows).
 Plus the other switched loaders: every data-long-3 id (`long_x_build.p8v`), data-long-4
-BLS CUUR0000SA0, `macro.py`'s H.15 RIFSPFF_N.D / H.15 RIFLGFCY10_N.B / H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B features, `combo2_longrun.dgs10`.
+BLS CUUR0000SA0, `macro.py`'s H.15 RIFSPFF_N.D / H.15 RIFLGFCY10_N.B / H.15 RIFLGFCY10_N.B minus
+RIFLGFCY02_N.B features, `combo2_longrun.dgs10`.
 """
 
 from __future__ import annotations

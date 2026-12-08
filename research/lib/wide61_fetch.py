@@ -4,9 +4,12 @@
   (`rinvbfQvQd.xlsx`) and real output (`routputQvQd.xlsx`) -> `wide-61/phil/2026-12-07/`
   (W101's dose, as known).
 - P8 graph CSVs, today's series -> `wide-61/<P8>/2026-12-07/`: gross government investment
-  (`BEA A782RC quarterly`, quarterly) and the government net capital stock (`BEA government net capital stock annual`, annual)
-  (W102's dose); private nonresidential fixed investment (`BEA A008RC quarterly`), nominal GDP (`BEA A191RC quarterly`), the private
-  nonresidential net stock (`BEA private nonresidential net capital stock annual`), real business fixed investment (`BEA A008RX quarterly`) and real
+  (`BEA A782RC quarterly`, quarterly) and the government net capital stock (`BEA government net
+  capital stock annual`, annual)
+  (W102's dose); private nonresidential fixed investment (`BEA A008RC quarterly`), nominal GDP (`BEA
+  A191RC quarterly`), the private
+  nonresidential net stock (`BEA private nonresidential net capital stock annual`), real business
+  fixed investment (`BEA A008RX quarterly`) and real
   GDP (`BEA A191RX quarterly`) (W101's shown cells).
 
 robots.txt read 2026-12-07: P8's host allows every agent except graph images and

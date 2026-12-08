@@ -39,7 +39,8 @@ def root() -> Path:
 def p8v(sid: str) -> Series:
     """The series data-long-3 read from its P8 vintage 2025-11-10. Public-domain US series
     (H.15, H.10, BLS PPI, EIA oil) come from their publishers since p8-resource-1, cut at the
-    vintage's last observation (`p8sub.COPY_LAST`); the third-party ones, G.5 monthly German mark rate (P8 copy) and spliced monthly WTI spot price (P8 copy)
+    vintage's last observation (`p8sub.COPY_LAST`); the third-party ones, G.5 monthly German mark
+    rate (P8 copy) and spliced monthly WTI spot price (P8 copy)
     still read the retired P8 file (kept, not used for new work)
     (research/p8-resource-1.md)."""
     if sid in p8sub.COPY_LAST["data-long-3"]:
@@ -101,6 +102,7 @@ US_BONDS = {
 }
 FX_LINES = ["JPY", "GBP", "CHF", "CAD", "EUR", "AUD", "NZD", "SEK", "NOK"]
 FX_ID = {c: k for k, (c, _) in lx.FX_QUOTE.items()}
+EUR_DEM = "G.5 monthly German mark rate (P8 copy)+H.10 RXI$US_N.B.EU"  # EUR before and after 1999
 CC = {
     "JPY": "JP",
     "GBP": "GB",
@@ -150,7 +152,8 @@ def us_short() -> Series:
 
 
 def fx_spot_month_end(cur: str) -> tuple[Series, bool]:
-    """Month-end USD per unit; EUR before 1999 is the mark's monthly AVERAGE (G.5 monthly German mark rate (P8 copy))."""
+    """Month-end USD per unit; EUR before 1999 is the mark's monthly AVERAGE (G.5 monthly German
+    mark rate (P8 copy))."""
     if cur == "EUR":
         eur = lx.month_end(lx.usd_per_unit(p8v("H.10 RXI$US_N.B.EU"), per_usd=False))
         dem = lx.usd_per_unit(p8v("G.5 monthly German mark rate (P8 copy)"), per_usd=True)
@@ -212,7 +215,7 @@ def panel() -> list[Entry]:
                 f"FX-{cur}",
                 "fx",
                 [(d, x) for d, _, x in rows],
-                f"P8 vintage {'G.5 monthly German mark rate (P8 copy)+H.10 RXI$US_N.B.EU' if cur == 'EUR' else FX_ID[cur]}",
+                "P8 vintage " + (EUR_DEM if cur == "EUR" else FX_ID[cur]),
                 avg,
                 "h10-daily",
                 "carry-inclusive excess return, long the currency, USD-funded"
@@ -323,10 +326,12 @@ def validate_bonds() -> dict[str, Any]:
         for (_, y0), (d1, y1) in zip(ys, ys[1:], strict=False)
     ]
     out["exact vs duration-convexity, 10y monthly"] = pair(ex, ap, 12)
-    # monthly-average yields (H.15 RIFLGFCY10_N.M) against month-end yields (H.15 RIFLGFCY10_N.B): the averaging error
+    # monthly-average yields (H.15 RIFLGFCY10_N.M) against month-end yields (H.15 RIFLGFCY10_N.B):
+    # the averaging error
     gs = lx.bond_returns(lx.consecutive(p8v("H.15 RIFLGFCY10_N.M")), 10.0, monthly=True)
     out["H.15 RIFLGFCY10_N.M average vs H.15 RIFLGFCY10_N.B month-end"] = pair(gs, ex, 12)
-    # publisher A US long rate (the input type of the foreign bonds) against H.15 RIFLGFCY10_N.B month-end
+    # publisher A US long rate (the input type of the foreign bonds) against H.15 RIFLGFCY10_N.B
+    # month-end
     oe = lx.bond_returns(lx.consecutive(p8v("IRLTLT01USM156N")), 10.0, monthly=True)
     out["publisher A US 10y average vs H.15 RIFLGFCY10_N.B month-end"] = pair(oe, ex, 12)
     out["damodaran"] = damodaran_check(ex)
@@ -334,7 +339,8 @@ def validate_bonds() -> dict[str, Any]:
 
 
 def damodaran_check(ex: Series) -> dict[str, Any]:
-    """Calendar-year 10y return from H.15 RIFLGFCY10_N.B month-end against Damodaran's T-bond, 1963-2024."""
+    """Calendar-year 10y return from H.15 RIFLGFCY10_N.B month-end against Damodaran's T-bond,
+    1963-2024."""
     try:
         import long_check  # type: ignore[import-not-found]
 
@@ -395,7 +401,9 @@ def validate_commodities() -> dict[str, Any]:
     avg = lx.simple_returns(lx.consecutive(p8v("spliced monthly WTI spot price (P8 copy)")))
     out["PPI crude vs WTI mid-month (day <= 13)"] = pair(ppi, mid_r, 12)
     out["PPI crude vs WTI month-end"] = pair(ppi, me, 12)
-    out["WTI monthly average (spliced monthly WTI spot price (P8 copy)) vs WTI month-end"] = pair(avg, me, 12)
+    out["WTI monthly average (spliced monthly WTI spot price (P8 copy)) vs WTI month-end"] = pair(
+        avg, me, 12
+    )
     uso = compound_by(etf_returns(r / YH / "USO.json"), month_key)[1:]
     out["WTI month-end spot vs USO (front futures fund)"] = pair(me, uso, 12)
     pubb_cu = lx.simple_returns(lx.consecutive(p8v("PCOPPUSDM")))
@@ -547,7 +555,8 @@ def render(res: dict[str, Any]) -> str:
     d = res["bonds"]["damodaran"]
     if "corr" in d:
         L += [
-            "Damodaran cross-check (calendar-year 10y return from H.15 RIFLGFCY10_N.B month-end against",
+            "Damodaran cross-check (calendar-year 10y return from H.15 RIFLGFCY10_N.B month-end "
+            "against",
             f"Damodaran's T-bond return, {d['years']}): corr {_f(d['corr'])}, mean gap",
             f"{_f(d['mean_gap'] * 100, '+.2f')} pts, mean abs gap "
             f"{_f(d['mean_abs_gap'] * 100, '.2f')} pts, largest {_f(d['max_abs_gap'] * 100, '.2f')}"

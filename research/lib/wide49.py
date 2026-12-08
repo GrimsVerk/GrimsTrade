@@ -32,11 +32,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from snaps import p8_id, p8path  # noqa: E402
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import parse_vintages  # noqa: E402
 from wide46 import acf1_of, drop_rows, first_day, passes_pos, pos_rank, rho_k  # noqa: E402
-from snaps import p8_id, p8path  # noqa: E402
 from wide48 import detrend  # noqa: E402
 from wide49_fetch import FRENCH_DIR, P8_DIR, P8V_DIR, REVOLSL_DIR, month_end  # noqa: E402
 

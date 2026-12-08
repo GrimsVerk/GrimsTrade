@@ -1,7 +1,8 @@
 """Federal Reserve Board H.15 (Selected Interest Rates) from the Board's own release file.
 
 The primary source for the Treasury yields and money-market rates lanes used to take from P8
-(`H.15 RIFLGFCY10_N.B`, `H.15 RIFLGFCY02_N.B`, `H.15 RIFSGFSM03_N.B`, `H.15 RIFSPFF_N.D`, ...; p8-exit-1, DECISIONS 2026-12-08). One zip,
+(`H.15 RIFLGFCY10_N.B`, `H.15 RIFLGFCY02_N.B`, `H.15 RIFSGFSM03_N.B`, `H.15 RIFSPFF_N.D`, ...;
+p8-exit-1, DECISIONS 2026-12-08). One zip,
 `releases/h15/data/FRB_h15_xml.zip` (about 4 MB), holds every H.15 series since 1954 as SDMX XML.
 www.federalreserve.gov has no robots.txt (404, read 2026-12-08); the Board's site policy
 (https://www.federalreserve.gov/disclaimer.htm): "Unless otherwise indicated, information on

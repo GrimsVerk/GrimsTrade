@@ -52,15 +52,39 @@ YAHOO = (
 
 # Fed H.15 Treasury constant maturity and bills
 RATES_US = [
-    "H.15 RIFLGFCY01_N.B", "H.15 RIFLGFCY02_N.B", "H.15 RIFLGFCY05_N.B", "H.15 RIFLGFCY07_N.B", "H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY20_N.B", "H.15 RIFLGFCY30_N.B",
-    "H.15 RIFLGFCY01_N.M", "H.15 RIFLGFCY02_N.M", "H.15 RIFLGFCY05_N.M", "H.15 RIFLGFCY07_N.M", "H.15 RIFLGFCY10_N.M", "H.15 RIFLGFCY20_N.M", "H.15 RIFLGFCY30_N.M", "H.15 RIFSGFSM03_N.B", "H.15 RIFSGFSM03_N.M",
-]  # fmt: skip
-# Fed H.10 noon buying rates in New York (daily). The daily mark (H.10 daily German mark rate (P8 copy)) is not on P8 vintage
-# (404) nor in the Fed's H.10 package; G.5 monthly German mark rate (P8 copy) is its monthly average, 1971-01 to 2001-12.
+    "H.15 RIFLGFCY01_N.B",
+    "H.15 RIFLGFCY02_N.B",
+    "H.15 RIFLGFCY05_N.B",
+    "H.15 RIFLGFCY07_N.B",
+    "H.15 RIFLGFCY10_N.B",
+    "H.15 RIFLGFCY20_N.B",
+    "H.15 RIFLGFCY30_N.B",
+    "H.15 RIFLGFCY01_N.M",
+    "H.15 RIFLGFCY02_N.M",
+    "H.15 RIFLGFCY05_N.M",
+    "H.15 RIFLGFCY07_N.M",
+    "H.15 RIFLGFCY10_N.M",
+    "H.15 RIFLGFCY20_N.M",
+    "H.15 RIFLGFCY30_N.M",
+    "H.15 RIFSGFSM03_N.B",
+    "H.15 RIFSGFSM03_N.M",
+]
+# Fed H.10 noon buying rates in New York (daily). The daily mark (H.10 daily German mark rate (P8
+# copy)) is not on P8 vintage
+# (404) nor in the Fed's H.10 package; G.5 monthly German mark rate (P8 copy) is its monthly
+# average, 1971-01 to 2001-12.
 FX = [
-    "H.10 RXI_N.B.JA", "H.10 RXI$US_N.B.UK", "H.10 RXI_N.B.SZ", "H.10 RXI_N.B.CA", "G.5 monthly German mark rate (P8 copy)", "H.10 RXI$US_N.B.EU",
-    "H.10 RXI$US_N.B.AL", "H.10 RXI$US_N.B.NZ", "H.10 RXI_N.B.SD", "H.10 RXI_N.B.NO",
-]  # fmt: skip
+    "H.10 RXI_N.B.JA",
+    "H.10 RXI$US_N.B.UK",
+    "H.10 RXI_N.B.SZ",
+    "H.10 RXI_N.B.CA",
+    "G.5 monthly German mark rate (P8 copy)",
+    "H.10 RXI$US_N.B.EU",
+    "H.10 RXI$US_N.B.AL",
+    "H.10 RXI$US_N.B.NZ",
+    "H.10 RXI_N.B.SD",
+    "H.10 RXI_N.B.NO",
+]
 # publisher A's indicator set via P8: 3-month interbank, call money, 10y government
 COUNTRIES = ["JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO", "US"]
 PUB_A = (
@@ -80,9 +104,21 @@ PUB_B = [
 # all commodities, farm products, grains, wheat, slaughter livestock, coal, natural gas, crude
 # petroleum, metals, iron and steel, nonferrous metals, primary nonferrous metals
 COMMOD = [
-    "BLS WPU00000000", "WPU01", "WPU012", "WPU0121", "WPU013", "WPU051", "WPU0531", "WPU0561",
-    "WPU10", "WPU101", "WPU102", "WPU1022", "spliced monthly WTI spot price (P8 copy)", "EIA RWTC",
-]  # fmt: skip
+    "BLS WPU00000000",
+    "WPU01",
+    "WPU012",
+    "WPU0121",
+    "WPU013",
+    "WPU051",
+    "WPU0531",
+    "WPU0561",
+    "WPU10",
+    "WPU101",
+    "WPU102",
+    "WPU1022",
+    "spliced monthly WTI spot price (P8 copy)",
+    "EIA RWTC",
+]
 # publisher B's commodity prices via P8 (monthly averages, from 1990): cross-checks only
 PUB_B_PCPS = ["POILWTIUSDM", "PCOPPUSDM", "PWHEAMTUSDM", "PMAIZMTUSDM", "PNGASUSUSDM"]
 YAHOO_ETFS = ["FXE", "FXY", "FXB", "FXF", "FXC", "FXA"]

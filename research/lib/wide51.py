@@ -459,7 +459,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     r_u = float(np.corrcoef([u[m] for m in rows82], [rows82[m][1]["c12"] for m in rows82])[0, 1])
     ur_lat = ur.latest()
     head82 = [
-        f"French months {ym(min(mkt))} .. {ym(max(mkt))}; BLS LNS14000000 vintages from {ur.first_day()}",
+        f"French months {ym(min(mkt))} .. {ym(max(mkt))}; BLS LNS14000000 vintages from "
+        f"{ur.first_day()}",
         f"trend-negative months in {ym(W82_ROWS[0])} .. {ym(W82_ROWS[1])}: {len(out_rows)} in "
         f"{spells(out_rows)} spells; share of all months "
         f"{len(out_rows) / (W82_ROWS[1] - W82_ROWS[0] + 1):.2f}",
@@ -481,7 +482,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     ip_lat = ip.latest()
     r_g = float(np.corrcoef([g[m] for m in rows83], [rows83[m][1]["rv12"] for m in rows83])[0, 1])
     head83 = [
-        f"G.17 IP.B50001.S vintages from {ip.first_day()}; first-vintage months {pre_g}; lag counts "
+        f"G.17 IP.B50001.S vintages from {ip.first_day()}; first-vintage months {pre_g}; "
+        "lag counts "
         + str({k: list(lag_g.values()).count(k) for k in sorted(set(lag_g.values()))}),
         f"corr(G, rv12) on gate rows {r_g:+.3f}",
         screen_line(
@@ -553,7 +555,11 @@ def main() -> None:  # pragma: no cover - needs the cache
         LAST_DOSE,
         lambda r, ll: -x if (x := gap12(r, ll, log=True)) is not None else None,
     )
-    c82("13. Production form: minus the gap of 100 ln G.17 IP.B50001.S to its 12-month mean", SPEC82, p_ip)
+    c82(
+        "13. Production form: minus the gap of 100 ln G.17 IP.B50001.S to its 12-month mean",
+        SPEC82,
+        p_ip,
+    )
     rep82 = "not run (the gate failed)"
     if res["pass"]:
         p_old, _, _ = asknown_dose(

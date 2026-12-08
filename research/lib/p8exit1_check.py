@@ -29,9 +29,42 @@ API = p8path("<P8>/api/latest/{sid}/2026-11-13.json")  # P8 API copies of 2026-1
 LONG3 = DATA_LONG3_P8V_PIN + "/{sid}.csv"  # P8 vintage 2025-11-10 (data-long-3)
 PG = PARKED_GATES_P8_PIN + "/{sid}.csv"  # P8 graph CSV copies (parked-gates-1)
 PAIRS = [
-    (API, ["H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY02_N.B", "H.15 RIFLGFCY30_N.B", "H.15 RIFLGFCM03_N.B", "H.15 RIFSPFF_N.D"]),
-    (LONG3, ["H.15 RIFLGFCY01_N.B", "H.15 RIFLGFCY02_N.B", "H.15 RIFLGFCY05_N.B", "H.15 RIFLGFCY07_N.B", "H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY20_N.B", "H.15 RIFLGFCY30_N.B", "H.15 RIFSGFSM03_N.B"]),
-    (LONG3, ["H.15 RIFLGFCY01_N.M", "H.15 RIFLGFCY02_N.M", "H.15 RIFLGFCY05_N.M", "H.15 RIFLGFCY07_N.M", "H.15 RIFLGFCY10_N.M", "H.15 RIFLGFCY20_N.M", "H.15 RIFLGFCY30_N.M", "H.15 RIFSGFSM03_N.M"]),
+    (
+        API,
+        [
+            "H.15 RIFLGFCY10_N.B",
+            "H.15 RIFLGFCY02_N.B",
+            "H.15 RIFLGFCY30_N.B",
+            "H.15 RIFLGFCM03_N.B",
+            "H.15 RIFSPFF_N.D",
+        ],
+    ),
+    (
+        LONG3,
+        [
+            "H.15 RIFLGFCY01_N.B",
+            "H.15 RIFLGFCY02_N.B",
+            "H.15 RIFLGFCY05_N.B",
+            "H.15 RIFLGFCY07_N.B",
+            "H.15 RIFLGFCY10_N.B",
+            "H.15 RIFLGFCY20_N.B",
+            "H.15 RIFLGFCY30_N.B",
+            "H.15 RIFSGFSM03_N.B",
+        ],
+    ),
+    (
+        LONG3,
+        [
+            "H.15 RIFLGFCY01_N.M",
+            "H.15 RIFLGFCY02_N.M",
+            "H.15 RIFLGFCY05_N.M",
+            "H.15 RIFLGFCY07_N.M",
+            "H.15 RIFLGFCY10_N.M",
+            "H.15 RIFLGFCY20_N.M",
+            "H.15 RIFLGFCY30_N.M",
+            "H.15 RIFSGFSM03_N.M",
+        ],
+    ),
     (PG, ["H.15 RIFLGFCY10_N.B"]),
 ]
 

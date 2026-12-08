@@ -3,7 +3,8 @@
 Replaces the P8 copies of five public-domain US series, keyed by the old P8 id; files are
 cached under `<cache_root>/<folder>/<snap>/`:
 
-- ETA 539 initial claims SA, ETA 539 initial claims NSA: Labor Department, Employment and Training Administration (ETA 539 national
+- ETA 539 initial claims SA, ETA 539 initial claims NSA: Labor Department, Employment and Training
+Administration (ETA 539 national
   weekly claims). `dol-eta/<snap>/claims-us.xml`, from a POST of
   `level=us&strtdate=1967&enddate=<year>&filetype=xml` to
   https://oui.doleta.gov/unemploy/wkclaims/report.asp (the national form on
@@ -35,7 +36,8 @@ Terms (read 2026-12-08):
   claims tables are works of the US Government (17 U.S.C. 105: no copyright). Cite "U.S.
   Department of Labor, Employment and Training Administration".
 
-Units, as P8: claims in persons (number), week ending Saturday; Census NRC starts total SAAR and Census NRC permits total SAAR thousands of
+Units, as P8: claims in persons (number), week ending Saturday; Census NRC starts total SAAR and
+Census NRC permits total SAAR thousands of
 units, seasonally adjusted annual rate, dated the first of the month; EIA RWTC dollars per
 barrel, business days.
 
@@ -66,7 +68,10 @@ FILES = {
     "Census NRC permits total SAAR": ("census-nrc", "permits_cust.xlsx"),
     "EIA RWTC": ("eia", "RWTCd.xls"),
 }
-CENSUS_SHEET = {"Census NRC starts total SAAR": "Seasonally Adjusted", "Census NRC permits total SAAR": "Seasonally Adjusted"}  # annual rate
+CENSUS_SHEET = {
+    "Census NRC starts total SAAR": "Seasonally Adjusted",
+    "Census NRC permits total SAAR": "Seasonally Adjusted",
+}  # annual rate
 
 
 def _num(text: str | None) -> float | None:
@@ -80,7 +85,8 @@ def _num(text: str | None) -> float | None:
 
 def parse_dol(body: bytes, seasonal: bool) -> dict[date, float]:
     """{week ending (Saturday): initial claims} from the ETA 539 national XML report.
-    `seasonal` True -> seasonally adjusted (ETA 539 initial claims SA), False -> not adjusted (ETA 539 initial claims NSA)."""
+    `seasonal` True -> seasonally adjusted (ETA 539 initial claims SA), False -> not adjusted
+    (ETA 539 initial claims NSA)."""
     root = ET.fromstring(body)
     if not root.tag.startswith("r539cyNational"):
         raise ValueError(f"dol: not the national ETA 539 report ({root.tag})")

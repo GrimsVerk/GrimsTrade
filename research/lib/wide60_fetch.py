@@ -1,7 +1,8 @@
 """Lane wide-60: fetch the inputs of gates W99 `bank-safe-share` and W100 `noncore-funding`.
 
 - P8 graph CSVs, today's series -> `wide-60/<P8>/2026-12-07/`: H.8 all commercial banks,
-  monthly: `H.8 B1002NCBAM`, `H.8 B1003NCBAM`, `H.8 B1020NCBAM` (1947 on; W99), `H.8 B1072NCBAM`, `H.8 B1058NCBAM`,
+  monthly: `H.8 B1002NCBAM`, `H.8 B1003NCBAM`, `H.8 B1020NCBAM` (1947 on; W99), `H.8 B1072NCBAM`,
+  `H.8 B1058NCBAM`,
   `H.8 B3094NCBAM` (1973 on; W100).
 - P8 vintages of the same six series, dated the last day of each month 2000-01 .. 2025-09
   (12 vintages a request; from 2012-08 for large time deposits and deposits, 2019-08 for
@@ -40,7 +41,11 @@ IDS = SAFE_IDS + NONCORE_IDS
 FIRST_V = (2000, 1)
 # P8's vintage first month-end vintage per series (bisected 2026-12-07 on HTTP status, no values):
 # the H.8 series W100 reads were renamed later, so their vintages start later.
-FIRST_BY_ID = {"H.8 B1072NCBAM": (2012, 8), "H.8 B1058NCBAM": (2012, 8), "H.8 B3094NCBAM": (2019, 8)}
+FIRST_BY_ID = {
+    "H.8 B1072NCBAM": (2012, 8),
+    "H.8 B1058NCBAM": (2012, 8),
+    "H.8 B3094NCBAM": (2019, 8),
+}
 LAST_V = (2025, 9)
 BATCH = 12  # P8 vintage CSV takes at most 12 series per request (wide-32)
 

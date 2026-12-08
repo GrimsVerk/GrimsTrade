@@ -5,7 +5,8 @@ Both: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timi
 c12, c1, rv; NW 2; D(m) = ln x(m) minus the mean of ln x over m-120 .. m-1 (H.8, all commercial
 banks, P8 today's series).
 
-W99: x = H.8 B1003NCBAM / (H.8 B1002NCBAM + H.8 B1020NCBAM); predicted b > 0; rows 1965-08 .. 2025-08.
+W99: x = H.8 B1003NCBAM / (H.8 B1002NCBAM + H.8 B1020NCBAM); predicted b > 0; rows 1965-08 ..
+2025-08.
 W100: x = (LTD + BOR) / (DEP + BOR); predicted b < 0; rows 1991-08 .. 2025-08.
 
     DRY=1 uv run python -I research/lib/wide60.py   # dose heads, rho_k, regime lines, screens
@@ -32,7 +33,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import p8sub  # noqa: E402
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import FRENCH_PIN, p8_id, p8path  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
@@ -194,22 +195,24 @@ def main() -> None:  # pragma: no cover - needs the cache
     vint: dict[str, Vintages] = {}
     for p in sorted((root / P8V).glob("*.csv")):
         for sid, v in parse_p8v(p.read_text()).items():
-            vint.setdefault(sid, {}).update(v)
+            vint.setdefault(sid, {}).update(v)  # keyed by P8's own id (file header)
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / DAILY) as z:
         daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
 
-    safe_ids, nc_ids = ("H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM"), ("H.8 B1072NCBAM", "H.8 B1058NCBAM",
-                                                       "H.8 B3094NCBAM")  # fmt: skip
+    safe_ids, nc_ids = (
+        ("H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM"),
+        ("H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM"),
+    )
     p99 = {s: p8(s) for s in safe_ids}
     p100 = {s: p8(s) for s in nc_ids}
     x99, x100 = combine(p99, safe_share), combine(p100, noncore_share)
     d99, d100 = gap_dose(x99), gap_dose(x100)
-    ak99 = asknown({s: vint[s] for s in safe_ids}, safe_share)
-    ak100 = asknown({s: vint[s] for s in nc_ids}, noncore_share)
-    ak100b = asknown({s: vint[s] for s in nc_ids[:2]}, ltd_share)  # vintages from 2012-08
+    ak99 = asknown({s: vint[p8_id(s)] for s in safe_ids}, safe_share)
+    ak100 = asknown({s: vint[p8_id(s)] for s in nc_ids}, noncore_share)
+    ak100b = asknown({s: vint[p8_id(s)] for s in nc_ids[:2]}, ltd_share)  # vintages from 2012-08
 
     spec99 = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=ROWS99[0], last=ROWS99[1])
     rows99 = build(mkt, daily, spec99)
@@ -226,7 +229,7 @@ def main() -> None:  # pragma: no cover - needs the cache
                 f"{m_label(max(ak))} ({len(ak)}); corr with today's dose {c:+.3f} on {n} shared "
                 f"months")  # fmt: skip
 
-    vlab = sorted(vint["H.8 B1002NCBAM"])
+    vlab = sorted(vint[p8_id("H.8 B1002NCBAM")])
     head99 = [
         f"P8 H.8 x months {m_label(min(x99))} .. {m_label(max(x99))} ({len(x99)}); P8 vintage "
         f"vintages {m_label(vlab[0])} .. {m_label(vlab[-1])} ({len(vlab)}); French Mkt-RF to "

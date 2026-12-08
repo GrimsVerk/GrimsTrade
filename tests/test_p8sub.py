@@ -83,11 +83,18 @@ def root(tmp_path: Path) -> Path:
 
 
 def test_h15_daily_monthly_and_spread(root: Path) -> None:
-    assert p8sub.load("H.15 RIFLGFCY10_N.B", root) == {date(2025, 1, 2): 4.57, date(2025, 1, 3): 4.60}
+    assert p8sub.load("H.15 RIFLGFCY10_N.B", root) == {
+        date(2025, 1, 2): 4.57,
+        date(2025, 1, 3): 4.60,
+    }
     # monthly average re-dated to the first of the month, as P8 dates it
     assert p8sub.load("H.15 RIFSPFF_N.M", root) == {date(2024, 12, 1): 4.48, date(2025, 1, 1): 4.33}
-    # P8's spread = H.15 RIFLGFCY10_N.B - H.15 RIFLGFCY02_N.B on days both exist, rounded to 2 decimals
-    assert p8sub.load("H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B", root) == {date(2025, 1, 2): 0.32, date(2025, 1, 3): 0.33}
+    # P8's spread = H.15 RIFLGFCY10_N.B - H.15 RIFLGFCY02_N.B on days both exist, rounded to 2
+    # decimals
+    assert p8sub.load("H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B", root) == {
+        date(2025, 1, 2): 0.32,
+        date(2025, 1, 3): 0.33,
+    }
 
 
 def test_board_package_scale_and_redate(root: Path) -> None:
@@ -102,7 +109,10 @@ def test_board_package_scale_and_redate(root: Path) -> None:
 
 
 def test_bls_drops_annual_average(root: Path) -> None:
-    assert p8sub.load("BLS CUUR0000SA0", root) == {date(2024, 12, 1): 315.605, date(2025, 1, 1): 317.671}
+    assert p8sub.load("BLS CUUR0000SA0", root) == {
+        date(2024, 12, 1): 315.605,
+        date(2025, 1, 1): 317.671,
+    }
     assert p8sub.load("BLS CUSR0000SA0", root) == {date(2025, 1, 1): 317.0}
 
 

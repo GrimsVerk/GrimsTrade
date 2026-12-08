@@ -113,13 +113,12 @@ def load_french(root: Path) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _p8(root: Path, sid: str) -> list[tuple[date, float]]:
-    """BLS CUSR0000SA0 (BLS) and H.15 RIFLGFCY10_N.B (H.15) from their publishers since p8-resource-1, cut at the
-    old P8 copy's last observation (equal on every date, research/p8-resource-1.md)."""
+    """BLS CUSR0000SA0 (BLS) and H.15 RIFLGFCY10_N.B (H.15) from their publishers since
+    p8-resource-1, cut at the old P8 copy's last observation (equal on every date,
+    research/p8-resource-1.md)."""
     if sid in p8sub.COPY_LAST["p8-api"]:
         return p8sub.series(sid, p8sub.COPY_LAST["p8-api"][sid], root)
-    d = json.loads(
-        latest_dated(root / p8path(f"<P8>/api/latest/{sid}"), ".json").read_text()
-    )
+    d = json.loads(latest_dated(root / p8path(f"<P8>/api/latest/{sid}"), ".json").read_text())
     return [(date.fromisoformat(o["date"]), float(o["value"])) for o in d["observations"]
             if o["value"] not in (".", "")]  # fmt: skip
 

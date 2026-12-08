@@ -81,7 +81,12 @@ SOURCES: dict[str, Source] = {
         "Federal Reserve Board (H.15)", "h15", "RIFSPFF_N.M", redate="m", url=H15_URL
     ),
     # P8's own spreads of two H.15 yields (P8 computes them; we compute the same difference)
-    "H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B": Source("Federal Reserve Board (H.15), difference", "diff", "H.15 RIFLGFCY10_N.B-H.15 RIFLGFCY02_N.B", url=H15_URL),
+    "H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B": Source(
+        "Federal Reserve Board (H.15), difference",
+        "diff",
+        "H.15 RIFLGFCY10_N.B-H.15 RIFLGFCY02_N.B",
+        url=H15_URL,
+    ),
     "H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B": Source(
         "Federal Reserve Board (H.15), difference",
         "diff",
@@ -232,7 +237,13 @@ for _rel, _ids in _WP.items():
     for _i in _ids:
         SOURCES[_i] = Source("BLS (PPI)", "bls", _i, _rel, url=BLS + _rel)
 # Labor Department, Census, EIA: filled from usagency.py when that module is present.
-AGENCY_IDS = ("ETA 539 initial claims SA", "ETA 539 initial claims NSA", "Census NRC starts total SAAR", "Census NRC permits total SAAR", "EIA RWTC")
+AGENCY_IDS = (
+    "ETA 539 initial claims SA",
+    "ETA 539 initial claims NSA",
+    "Census NRC starts total SAAR",
+    "Census NRC permits total SAAR",
+    "EIA RWTC",
+)
 
 
 def _root() -> Path:
@@ -309,17 +320,56 @@ def csv_text(p8_id: str, last: date | None = None, root: Path | None = None) -> 
 COPY_LAST: dict[str, dict[str, date]] = {
     "data-long-3": {
         **dict.fromkeys(
-            ("H.15 RIFLGFCY01_N.B", "H.15 RIFLGFCY02_N.B", "H.15 RIFLGFCY05_N.B", "H.15 RIFLGFCY07_N.B", "H.15 RIFLGFCY10_N.B", "H.15 RIFLGFCY20_N.B", "H.15 RIFLGFCY30_N.B", "H.15 RIFSGFSM03_N.B", "H.10 RXI_N.B.JA",
-             "H.10 RXI$US_N.B.UK", "H.10 RXI_N.B.SZ", "H.10 RXI_N.B.CA", "H.10 RXI$US_N.B.EU", "H.10 RXI$US_N.B.AL", "H.10 RXI$US_N.B.NZ", "H.10 RXI_N.B.SD",
-             "H.10 RXI_N.B.NO"),
+            (
+                "H.15 RIFLGFCY01_N.B",
+                "H.15 RIFLGFCY02_N.B",
+                "H.15 RIFLGFCY05_N.B",
+                "H.15 RIFLGFCY07_N.B",
+                "H.15 RIFLGFCY10_N.B",
+                "H.15 RIFLGFCY20_N.B",
+                "H.15 RIFLGFCY30_N.B",
+                "H.15 RIFSGFSM03_N.B",
+                "H.10 RXI_N.B.JA",
+                "H.10 RXI$US_N.B.UK",
+                "H.10 RXI_N.B.SZ",
+                "H.10 RXI_N.B.CA",
+                "H.10 RXI$US_N.B.EU",
+                "H.10 RXI$US_N.B.AL",
+                "H.10 RXI$US_N.B.NZ",
+                "H.10 RXI_N.B.SD",
+                "H.10 RXI_N.B.NO",
+            ),
             date(2025, 11, 7),
         ),
         **dict.fromkeys(
-            ("H.15 RIFLGFCY01_N.M", "H.15 RIFLGFCY02_N.M", "H.15 RIFLGFCY05_N.M", "H.15 RIFLGFCY07_N.M", "H.15 RIFLGFCY10_N.M", "H.15 RIFLGFCY20_N.M", "H.15 RIFLGFCY30_N.M", "H.15 RIFSGFSM03_N.M"), date(2025, 10, 1)
+            (
+                "H.15 RIFLGFCY01_N.M",
+                "H.15 RIFLGFCY02_N.M",
+                "H.15 RIFLGFCY05_N.M",
+                "H.15 RIFLGFCY07_N.M",
+                "H.15 RIFLGFCY10_N.M",
+                "H.15 RIFLGFCY20_N.M",
+                "H.15 RIFLGFCY30_N.M",
+                "H.15 RIFSGFSM03_N.M",
+            ),
+            date(2025, 10, 1),
         ),
         **dict.fromkeys(
-            ("BLS WPU00000000", "WPU01", "WPU012", "WPU0121", "WPU013", "WPU0211", "WPU051", "WPU0531",
-             "WPU0561", "WPU10", "WPU101", "WPU102", "WPU1022"),
+            (
+                "BLS WPU00000000",
+                "WPU01",
+                "WPU012",
+                "WPU0121",
+                "WPU013",
+                "WPU0211",
+                "WPU051",
+                "WPU0531",
+                "WPU0561",
+                "WPU10",
+                "WPU101",
+                "WPU102",
+                "WPU1022",
+            ),
             date(2025, 8, 1),
         ),
         "EIA RWTC": date(2025, 11, 3),
@@ -345,7 +395,7 @@ COPY_LAST: dict[str, dict[str, date]] = {
         "EIA RWTC": date(2026, 11, 11),
         "BLS CUSR0000SA0": date(2026, 10, 1),
     },
-}  # fmt: skip
+}
 
 
 def copy_text(copy: str, p8_id: str, root: Path | None = None) -> str:
@@ -356,16 +406,33 @@ def copy_text(copy: str, p8_id: str, root: Path | None = None) -> str:
 # The retired P8 copies (CSV files, cache-relative) that lane modules read through `read_copy`,
 # with the P8 id and the copy's last observation.
 COPY_FILES: dict[str, tuple[str, date]] = {
-    **{p8path(f"wide-60/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
-       for i in ("H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM", "H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM")},
-    **{p8path(f"wide-35/<P8>/2026-12-02/{i}.csv"): (i, date(2026, 11, 21))
-       for i in ("ETA 539 initial claims SA", "ETA 539 initial claims NSA")},
-    **{p8path(f"wide-59/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
-       for i in ("Census NRC starts total SAAR", "Census NRC permits total SAAR")},
+    **{
+        p8path(f"wide-60/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
+        for i in (
+            "H.8 B1002NCBAM",
+            "H.8 B1003NCBAM",
+            "H.8 B1020NCBAM",
+            "H.8 B1072NCBAM",
+            "H.8 B1058NCBAM",
+            "H.8 B3094NCBAM",
+        )
+    },
+    **{
+        p8path(f"wide-35/<P8>/2026-12-02/{i}.csv"): (i, date(2026, 11, 21))
+        for i in ("ETA 539 initial claims SA", "ETA 539 initial claims NSA")
+    },
+    **{
+        p8path(f"wide-59/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
+        for i in ("Census NRC starts total SAAR", "Census NRC permits total SAAR")
+    },
     p8path("wide-58/<P8>/<P8>-PRS85006173.csv"): ("PRS85006173", date(2026, 7, 1)),
-    **{p8path(f"{DATA_LONG3_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-3"].items()},
-    **{p8path(f"{DATA_LONG4_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-4"].items()},
-}  # fmt: skip
+    **{
+        p8path(f"{DATA_LONG3_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-3"].items()
+    },
+    **{
+        p8path(f"{DATA_LONG4_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-4"].items()
+    },
+}
 
 
 def read_copy(root: Path, rel: str) -> str:

@@ -3,7 +3,8 @@
 - Philadelphia Fed real-time data set, capacity utilisation in manufacturing, monthly vintages
   1979:M8 on, each with the history from 1948 -> `wide-50/phil/2026-12-07/cumMvMd.xlsx` (the
   dose, as known).
-- P8 `G.17 CAPUTL.B00004.S` (manufacturing) and `G.17 CAPUTL.B50001.S` (total industry), today's series ->
+- P8 `G.17 CAPUTL.B00004.S` (manufacturing) and `G.17 CAPUTL.B50001.S` (total industry), today's
+series ->
   `wide-50/<P8>/2026-12-07/` (shown cells only).
 - Ken French's factor files are read from `french/2026-12-07/` (fetched by wide-49's fetcher
   on the same day; fetched here only if missing).

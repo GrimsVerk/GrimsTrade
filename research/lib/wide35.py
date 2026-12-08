@@ -11,7 +11,8 @@ m+13. Predicted b > 0 (ranks on t).
     uv run python -I research/lib/wide35.py         # the one real run -> results/
 
 W61 `claims-slowing` (card research/cards/wide-35b.md): the lag-1 autocorrelation of weekly
-log initial claims (ETA 539 initial claims SA) around a linear trend inside the last 52 weeks released by the end of
+log initial claims (ETA 539 initial claims SA) around a linear trend inside the last 52 weeks
+released by the end of
 m+1, minus its mean over the previous 60 months; outcome French Mkt-RF m+2 .. m+13; b > 0.
 
     DRY=1 uv run python -I research/lib/wide35.py w61
@@ -514,8 +515,9 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
 
 
 def review_checks() -> None:  # pragma: no cover - needs the cache
-    """Post-review diagnostics (shown, not gating): W60 rho_k at the top shifts; W61 on ETA 539 initial claims NSA
-    with a past-only seasonal adjustment (as-known: ETA 539 initial claims NSA is not revised)."""
+    """Post-review diagnostics (shown, not gating): W60 rho_k at the top shifts; W61 on ETA 539
+    initial claims NSA with a past-only seasonal adjustment (as-known: ETA 539 initial claims NSA
+    is not revised)."""
     import long_x as lx
     from wide27 import parse_factors
     from wide28 import build as build_mkt
