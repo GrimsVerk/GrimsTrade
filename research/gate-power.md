@@ -111,3 +111,10 @@ Single process, numpy only, light (< 1 GB). About 10 x 200 x 81 regressions per 
 ## Verdict
 
 (Filled in after the runs.)
+
+## Status (2026-12-08, lane gate-power-2)
+
+This lane was cut off on 2026-11-19 after W25 (`results/gate-power-w25.md`); the other gates were
+not run here. The per-gate table was finished by lane `gate-power-2` with the tally lanes' method
+(planted partial R^2 r, not this card's f in vol units): record
+[`gate-power-2.md`](gate-power-2.md), table [`results/gate-power.md`](results/gate-power.md).
