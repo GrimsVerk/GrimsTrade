@@ -1850,3 +1850,4 @@ replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested 
 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
+| W-new (lead assigns) | #478 (fed-record-tone-1) | proposed under W105's mechanism (policy-news drift), as W110: fed-text-1's frozen word list on the FOMC Record of Policy Actions 1967-1992 (directive's first paragraph, tone change vs the previous release, printed release dates), 10-year par bond excess return days +2..+20; fails (t -0.64, forward-shift rank 5 of 41, same-weekday rank 8 of 41); count section left to the summary lane | 142 | 30 | 115 |
