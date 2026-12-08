@@ -129,6 +129,16 @@ cached NBER chapter page, no network); most wanted first.
    first. For first-published values (the lead's rule) also save the archived weekly releases
    as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
    asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
+11. `bea/` BEA NIPA and fixed-asset tables (fred-resource-1): apps.bea.gov's robots.txt
+   disallows scripts on the data paths (`/national/`), and the API needs a registered key. Save
+   the "Download" CSVs of NIPA Tables 2.4.5 (PCE by type, monthly and annual: housing and
+   utilities, PCE), 2.6 (personal income: wages and salaries, monthly), 1.1.5 and 1.1.6 (GDP,
+   real GDP, quarterly), 5.3.5 and 5.3.6 (private nonresidential fixed investment) and 5.7.5
+   (private inventories), plus Fixed Assets Table 4.1 (net stock, nonresidential), from
+   `https://apps.bea.gov/iTable/` (read BEA's terms page first; public domain, cite BEA). Why:
+   re-source the BEA series the records took from FRED (wide-31 W48 / gate-null-4, wide-58 W95
+   W96, wide-59 W97, wide-61 W101 W102) before their FRED copies are deleted; ids and records in
+   `research/fred-resource-1.md` section 2. Parked until there.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -1908,6 +1918,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
+
+- DONE fred-resource-1 (data compliance, PR #414, builds on #406; `research/fred-resource-1.md`,
+  manifest `research/fred-resource-1-manifest.csv`; no try row, counts unchanged): 67 FRED ids
+  re-taken from their publishers through `research/lib/fredsub.py` (keyed by the FRED id): Board
+  package zips (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1; H.15), BLS flat files (project contact in
+  the User-Agent), Labor Department claims, Census housing, EIA oil; 99.7 MB downloaded. Checked
+  once against every cached FRED copy (71): 51 equal on every date; the rest differ only by
+  publisher revisions after the copy (PPI 2025-05..08, M2, payrolls, G.17 history, G.19 from
+  2016), FRED's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
+  one ALFRED vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
+  series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
+  bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
+  revisions). Folders safe to delete after merge: record section 7.
+  - DEEPER: ALFRED vintages from primary archives (record section 5): macro.py from the
+    Philadelphia Fed RTDSM (card first: vintage dates shift), W99/W100 from the H.8 release
+    archive, W51 family from the G.19 archive; until rebuilt their as-known cells are "not
+    reproducible: vintages retired" once the folders go.
+  - WIDER: BEA series via the CoS browser (fetch list item 11); third-party re-source where the
+    terms allow (BIS, Eurostat; OECD once its terms page is read by hand); EXGEUS (EUR before
+    1999) and WTISPLC have no primary route here.
+  - Cboe: its terms read as forbidding storage; decide the `cboe/` cache and macro.py's VIX
+    (record section 6).
+  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
 
 ## Lane queue (each from `main`)
 

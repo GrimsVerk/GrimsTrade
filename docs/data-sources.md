@@ -278,6 +278,15 @@ and terms before the first fetch):
 | Census, Treasury, Labor Department, EIA | the agency's own release files |
 | Third party (BIS, OECD, IMF, WIPO, Eurostat, NBER, Moody's, Cboe, U. Michigan, ICE, S&P) | the publisher's site under its own terms, or not at all |
 
+**Loader (fred-resource-1, 2026-12-08):** `research/lib/fredsub.py` serves 67 old FRED ids from
+their publishers, keyed by the FRED id (`fredsub.load("DGS10")`, `fredsub.csv_text(id, last)` for
+parsers of the old CSVs): Board package zips (`fedboard.py`: H.4.1, H.6, H.8, H.10, G.17, G.19,
+Z.1; H.15 in `fedh15.py`), BLS flat files (`blsflat.py`; project contact from `contact.toml` in
+the User-Agent), Labor Department claims, Census housing, EIA oil (`usagency.py`). Mapping,
+terms and the check against the old copies: `research/fred-resource-1.md`; primary files and
+sha256: `research/fred-resource-1-manifest.csv`. BEA is not covered (robots.txt of apps.bea.gov
+disallows the data paths; the API needs a registered key).
+
 Real-time vintages (ALFRED's point) have no general replacement: the Philadelphia Fed Real-Time
 Data Set (5.4) covers some US series; elsewhere a gate needs the publisher's own revision
 archive or is designed without vintages.
