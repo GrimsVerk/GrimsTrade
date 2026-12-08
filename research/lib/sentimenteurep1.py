@@ -156,6 +156,8 @@ class Inputs:  # pragma: no cover - needs the cache
             self.pub_dose[cc] = main.get(f"{cc}.CONS", {})
         self.dose = {c: drop_filled(d, c) for c, d in self.raw_dose.items()}
         self.pub = {c: drop_filled(d, c) for c, d in self.pub_dose.items()}
+        # post hoc (lead's request after the run, W117 sibling): published SA industry confidence
+        self.indu: dict[str, Mon] = {cc: main.get(f"{cc}.INDU", {}) for cc in CODES}
         zj = zipfile.ZipFile(
             root / "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
         )
@@ -433,6 +435,60 @@ def run(inp: Inputs) -> str:  # pragma: no cover
     return "\n".join(out)
 
 
+def posthoc_indu(inp: Inputs) -> str:  # pragma: no cover
+    """POST HOC, not carded, never gating: the EC industry confidence indicator (published SA
+    (Q2 - Q4 + Q5) / 3, as W117 / ec-industry-1) as the dose, through R114's full machinery
+    (same rows rule, controls, calendars, joint null with seed 8114, rule (b)), on R114's 16."""
+    import gatenull6 as g6
+
+    rows = gate_rows(inp, doses=inp.indu)
+    b, t, n = fit(rows, CTRL, 12)
+    cal = [fit(gate_rows(inp, doses=inp.indu, shift=s), CTRL, 12)[1] for s in SHIFTS]
+    rk = s1.neg_rank(t, cal)
+    sn = s_null(inp.indu, rows, 12)
+    q05, q95a = float(np.quantile(sn, 0.05)), float(np.quantile(np.abs(sn), 0.95))
+    pct = float(np.mean(sn <= t)) * 100
+    dates, xs, ys = s1.mean_series(rows)
+    c1, c2, c3, c4 = b < 0, t <= -2, rk <= 2, (t < q05 and abs(t) > q95a)
+    sc = g6.regime_step_check(xs, ys, dates, SIGN, "monthly", 12, sq_both=c1 and c2 and c3 and c4)
+    c5 = sc.verdict != g6.B_KILLS
+    out = [
+        "## POST HOC shown cell (not carded, not gating, no verdict): EC industry confidence as the dose",
+        "",
+        "Added after the one real run at the lead's request (sibling gate W117, ec-industry-1, passed",
+        "kill-only on W114's 11 countries). R114's card was already pushed and is unchanged; this cell",
+        "decides nothing.",
+        "",
+        f"Rows {n}, countries {len({r[0] for r in rows})}; b {b:+.3f} % a month per SD, DK t {t:+.2f}; "
+        f"rank of t {rk} of 41 (calendar median {np.median(cal):+.2f}); joint null percentile {pct:.1f}% "
+        f"(5% quantile {q05:+.2f}, 95% |t| {q95a:.2f}); {g6.step_check_text(sc)}",
+        f"Would-be conditions under W114's rule (for reading only): 1 {c1}; 2 {c2}; 3 {c3}; 4 {c4}; 5 {c5}.",
+        "",
+        "| Cell | b per SD | b per 2 SD | DK t | rows |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for k in (1, 6, 24):
+        out.append(
+            cell_line(
+                f"industry, k = {k}", *fit(gate_rows(inp, doses=inp.indu, k=k), CTRL, lags_for(k))
+            )
+        )
+    out.append(
+        cell_line(
+            "industry, no controls, all 18",
+            *fit(gate_rows(inp, doses=inp.indu, ctrls=None, countries=CODES), (), 12),
+        )
+    )
+    neg = sum(
+        1
+        for c in PRIMARY
+        if (rc := [r for r in rows if r[0] == c]) and len(rc) >= 36 and fit(rc, CTRL, 12)[0] < 0
+    )
+    nc = sum(1 for c in PRIMARY if len([r for r in rows if r[0] == c]) >= 36)
+    out.append(f"\nCountries with b < 0 (each alone, >= 36 rows): {neg} of {nc}.")
+    return "\n".join(out)
+
+
 def main() -> None:  # pragma: no cover
     inp = Inputs()
     text = dry(inp)
@@ -457,5 +513,14 @@ def main() -> None:  # pragma: no cover
 if __name__ == "__main__":  # pragma: no cover
     if sys.argv[1:] == ["cover"]:
         print(coverage())
+    elif sys.argv[1:] == ["posthoc-indu"]:
+        txt = posthoc_indu(Inputs())
+        print(txt)
+        (RESULTS / "sentiment-eu-rep-1-posthoc-indu.md").write_text(
+            "# sentiment-eu-rep-1: POST HOC industry-confidence cell (not gating)\n\n"
+            "Code: `research/lib/sentimenteurep1.py posthoc-indu`. Statistics only.\n\n"
+            + txt
+            + "\n"
+        )
     else:
         main()

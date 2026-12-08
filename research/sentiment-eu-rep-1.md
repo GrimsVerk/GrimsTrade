@@ -102,6 +102,27 @@ the joint null, and the pass line was fixed before the run.
   bar. Both samples share the same 2008-09, 2011-12, 2020 and 2022 cycles, so even a pass would
   not have been an independent era.
 
+## POST HOC: the EC industry confidence indicator as the dose (not carded, not gating)
+
+The lead asked for this after the run: the sibling gate W117 (ec-industry-1, published SA
+industry confidence (Q2 - Q4 + Q5) / 3, same design) passed kill-only on W114's 11 countries.
+R114's card was already pushed, so the card is unchanged. The industry dose went through R114's
+full machinery on the same 16 countries, as a **labelled post-hoc shown cell that decides
+nothing** (`sentimenteurep1.py posthoc-indu`,
+[`results/sentiment-eu-rep-1-posthoc-indu.md`](results/sentiment-eu-rep-1-posthoc-indu.md)).
+
+- 2,873 rows: b -0.45 % a month per SD, DK t -2.02, **rank 15 of 41** (calendar median -0.80),
+  joint-null percentile **15.9%** (5% quantile -3.27, 95% |t| 3.95). Rule (b): STEP yes (dose
+  break 2008-12) and FLAG yes, but it does not act since conditions 3 and 4 already fail. Read
+  against W114's rule, it would miss conditions 3 and 4.
+- k = 1 / 6 / 24: t -1.47 / -1.96 / -2.00. No controls, all 18 countries: t -2.35. 13 of 16
+  countries have b < 0.
+- Reading: on the new countries the industry dose looks like the consumer dose, with a negative
+  slope and a weak t, and it is worse calibrated: the earlier-dose calendars are negative too
+  (median -0.80), so the true t does not stand out from them. This is not W117's replication. If
+  W117 needs one, it gets its own card before any number, and this cell, already seen, is a
+  reason to fix that card's country set and pass lines with care.
+
 ## Counting (the lead decides)
 
 R114 is one more gate under W114's mechanism (consumer sentiment as a contrarian predictor of
