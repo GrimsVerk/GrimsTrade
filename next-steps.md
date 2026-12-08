@@ -1926,6 +1926,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (a) WIDER Intl stock selection with international costs and JKP as the independent copy;
   (b) DEEPER measured turnover for trend plus styles on tradable series (shared with bsv-bar-1
   (a)); (c) DEEPER AQR vintage comparison (revision effect).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): counting
+    accepted: N + 43 (5 family `search` rows = 40, plus 3 `variant` rows); the duplicate series
+    ("All Macro Carry" = "All asset classes Carry") noted, the carded 40 stay in N; defensive
+    counts under the BAB mechanism (bsv-bar-1, #416), not twice; mechanisms and gates unchanged:
+    on main after #416 **139 mechanisms, 30 tested by a strategy, none passed; 105 gates; bar
+    0.10 / 139 = 0.00072** (`note` row in `research/tries.md`). Follow-ups: (a) Intl stock
+    selection is post hoc: its own card later, low priority; (b) covered by `bsv-turnover-1`
+    (running), no new lane; (c) noted only, not queued.
+  - Review (2026-12-08): re-run from cache reproduces C3 and three single series exactly; the
+    duplicate confirmed; publication years spot-checked (OSAP SignalDoc and the journals). Merged
+    main (tries.md and ideas.md: both sides kept, main's rows first).
 
 - DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
   (#242) run as written on the RAW NBER railroad index m11005 (hand download, pinned

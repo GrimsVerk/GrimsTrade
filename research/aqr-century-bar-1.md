@@ -61,7 +61,7 @@ Jobson-Korkie/Memmel; pick bar z >= 4.72, mechanism bar 3.18; cleaner negative d
 | Momentum | 9 | 1994-2014 | 0/0/0 | 0/0/0 | 0/0/0 | Intl stocks (-0.26, -0.07) | 1/6/2 | 3 of 9 |
 | Carry | 6 | 1985-2019 | 0/0/0 | 0/0/0 | 0/0/0 | Commodities (+0.56, +0.16) | 0/2/4 | 2 of 6 |
 | Defensive | 7 | 1985-2015 | 2/0/0 | 2/1/0 | 1/0/0 | Intl stocks (+2.77, +1.06) | 0/1/6 | 5 of 7 |
-| Multi-style | 9 | 1994-2019 | 1/0/0 | 2/2/1 | 0/0/0 | Intl stocks (+3.03, +1.14) | 0/2/7 | 5 of 9 |
+| Multi-style | 9 | 1994-2019 | 1/0/0 | 2/2/1 | 0/0/0 | Intl stocks (+3.03, +1.14; post hoc reading in 2 below) | 0/2/7 | 5 of 9 |
 | Combinations | 3 | 1994-2014 | 0/0/0 | 1/0/0 | 0/0/0 | C3 (+1.20, +0.16) | 0/1/2 | 0 of 3 |
 
 | Combination | Months | SR cand | SR TSMOM | rho | d | z 1x | z gross | z 2x | alpha IR (NW t) | Negative |
@@ -107,18 +107,35 @@ overlap 1985-2025 (R3, partly in-sample): best z +1.53 (Intl multi-style), none 
 4. **Same verdict as xs-century-1 (#170) with no construction choices of ours.** Stock momentum
    dies on costs again (US momentum gross z -0.76, 1x -2.80); what survives costs is small.
 
-## Counting proposal (the lead decides)
+## Counting (lead's call after review, Desktop lead 2026-12-07, reversible by the owner)
 
 - 19 rows in `tries.md`: 5 `baseline` (TSMOM series), 5 `search` (one per family, "counts as N
   tries": 9 + 9 + 6 + 7 + 9 = 40), 3 `variant` (C1-C3) and 6 `robustness` (gross and 2x of the
-  combinations). **N for the lane: 43** (40 + 3). Note: "All Macro Carry" and "All asset
-  classes Carry" are the same series in the file (maximum absolute difference 0; carry exists
-  only in the macro classes), so 39 distinct single series; the rows count 40 as the card fixed.
+  combinations). **Accepted as proposed: N + 43** (the 5 family `search` rows, 40, plus the 3
+  `variant` rows). Duplicate: "All Macro Carry" and "All asset classes Carry" are the same
+  series in the file (maximum absolute difference 0; carry exists only in the macro classes), so
+  39 distinct single series; the carded 40 stay in N, the duplicate is noted only.
 - **No new mechanism, no gate.** Value, momentum and carry are counted mechanisms; defensive
-  (low beta) is the BAB mechanism bsv-bar-1 proposes (+1 there); not counted twice. Counts
-  unchanged by this lane: main after #411 money-growth-1 has 138 mechanisms / 29 tested / 105
-  gates / bar 0.10 / 138 = 0.00072 (mechanism-bar z 3.19; the card's 3.18 changes no verdict,
-  the best z is +3.03); bsv-bar-1's proposal would make 139 / 30 / 0.00072.
+  (low beta) counts under the BAB mechanism, counted new by bsv-bar-1 (#416, merged); not
+  counted twice. Counts on main after #416 (recounted on the merged head): **139 mechanisms, 30
+  tested by a strategy, none passed; 105 gates; bar 0.10 / 139 = 0.00072** (mechanism-bar z
+  3.19; the card's 3.18 changes no verdict, the best z is +3.03). Count note in `tries.md`.
+
+## Review (2026-12-08)
+
+Independent review: push order checked (card 01:19 UTC, code 05:25:24, results 05:25:50; the
+module unchanged since). A re-run from the cache reproduces `C3` (z +1.195 at 1x, +2.762 gross),
+US stock momentum (z -2.803, gross -0.758), Intl multi-style (z +3.026) and currency carry
+(z -0.554) exactly; an independent plain-numpy Sharpe difference for `C3` matches (d +0.161).
+The duplicate carry series is confirmed (maximum absolute difference 0, same months).
+Publication years spot-checked: OSAP's SignalDoc gives Stattman 1980, Jegadeesh-Titman 1993,
+Frazzini-Pedersen 2014; Rouwenhorst 1998, Capaul-Rowley-Sharpe 1993, Asness-Liew-Stevens 1997,
+Okunev-White 2003, Erb-Harvey 2006, Fama 1984 and KMPV 2018 match the journals. Judgement
+left open: earlier international low-risk papers (Blitz and van Vliet 2007) would move Intl
+defensive's start to 2008 and lengthen its window (its z could move either way; not re-run,
+post hoc); the two strong cleaner negatives (US value, US momentum) rest on dates that are not
+in doubt. Merged main (tries.md and ideas.md: both sides
+kept, main's rows first).
 
 ## Limits
 
@@ -141,12 +158,13 @@ overlap 1985-2025 (R3, partly in-sample): best z +1.53 (Intl multi-style), none 
 - AQR's other cached sets (VME, HML Devil, BAB daily, momentum indices) overlap the Century
   series and were not scored.
 
-## Follow-ups
+## Follow-ups (lead's calls, Desktop lead 2026-12-07)
 
 - WIDER: international stock selection (defensive, multi-style) with international cost
-  estimates and the JKP country factors (`jkp-bar-1`) as an independent copy; post hoc, so a
-  new card.
-- DEEPER: measured turnover for a trend-plus-styles book on tradable series against the repo's
-  `tsmom12` (bsv-bar-1's follow-up (a)); the cost multiple, not the premium, decides it.
+  estimates and the JKP country factors (`jkp-bar-1`) as an independent copy. The idea is post
+  hoc: it needs its own card later; low priority.
+- DEEPER: measured turnover for a trend-plus-styles book (the cost multiple, not the premium,
+  decides it): covered by `bsv-turnover-1` (bsv-bar-1's follow-up, running); no new lane.
 - DEEPER: an AQR vintage comparison (an older Century download, if one exists in an archive
-  that allows it) to measure how much revision moves post-publication Sharpe ratios.
+  that allows it) to measure how much revision moves post-publication Sharpe ratios: noted
+  only, not queued.
