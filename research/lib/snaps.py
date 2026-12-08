@@ -22,6 +22,21 @@ SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
+# data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
+DW3_OSAP_PIN = "data-wide-3/osap/2026-12-08"  # Open Source Asset Pricing, release 2026.10
+DW3_JKP_PIN = "data-wide-3/jkp/2026-12-08"  # Jensen-Kelly-Pedersen global factor returns
+DW3_AQR_PIN = "data-wide-3/aqr/2026-12-08"  # AQR data library sets not cached before
+DW3_GLOBALQ_PIN = "data-wide-3/globalq/2026-12-08"  # Hou-Xue-Zhang q5 factors
+DW3_BSV_PIN = "data-wide-3/bsv/2026-12-08"  # Baltussen et al. factor premiums 1800-2016
+DW3_FED_PIN = "data-wide-3/fed/2026-12-08"  # Fed Board: Kim-Wright, TIPS curve, FOMC calendar pages
+DW3_PHILLY_PIN = "data-wide-3/philly/2026-12-08"  # Philadelphia Fed Livingston survey
+DW3_NYFED_PIN = "data-wide-3/nyfed/2026-12-08"  # NY Fed Survey of Consumer Expectations
+DW3_SFFED_PIN = "data-wide-3/sffed/2026-12-08"  # SF Fed news sentiment, policy surprises, USMPD
+DW3_EPU_PIN = "data-wide-3/epu/2026-12-08"  # Baker-Bloom-Davis EPU and EMV
+DW3_ECB_PIN = "data-wide-3/ecb/2026-12-08"  # ECB speeches, EA-MPD
+DW3_CFTC_PIN = "data-wide-3/cftc/2026-12-08"  # CFTC disaggregated COT, futures only
+DW3_MOF_PIN = "data-wide-3/mof/2026-12-08"  # Japan MOF weekly portfolio flows
+DW3_BIS_PIN = "data-wide-3/bis/2026-12-08"  # BIS credit, debt service, credit gap, global liquidity
 # Other shared top-level folders pinned by date (eng-pins-2).
 PHILLY_SPF_PIN = "philly-spf/2026-11-19"  # Survey of Professional Forecasters (Dispersion_1.xlsx)
 FED_H41_PIN = "fed-ddp/h41-2026-11-19"  # Fed DDP H.4.1 release (H41.zip)
@@ -47,6 +62,8 @@ INSURE2_RAW_PIN = "insure-2/raw-2026-11-18"  # insure-2's raw Yahoo and French f
 HOUSE_PRICE_ALFRED_PIN = "house-price-1/alfred/2026-12-02"  # W55's ALFRED files
 HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via FRED
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
+# Hand downloads by the CoS browser agent (sites that refuse scripts), one folder per source.
+MANUAL_NBER_PIN = "manual-2026-12-07/nber"  # NBER Macrohistory m11005 (raw railroads), m13033a
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:

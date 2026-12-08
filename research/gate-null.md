@@ -1601,7 +1601,24 @@ gates (main's 100 after W99 and W100, plus W103 and W104), six kill-only passes 
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 =
 0.00073.** Record `wide-62.md`.
 
-## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W103 and W104 (wide-62, #394); desktop run; W105 counted new, lead's call)
+## Count after R99 (r99-1, 2026-12-08; on `main` after W103 and W104 (wide-62, #394); desktop run; replication of W99, counted as a gate as R32, R36, R45, R53, R73 and R64 were (R64: verdict-table row and "main's 81 plus R64"), lead's call)
+
+R99, the replication of W99 `bank-safe-share` fixed on its card before any number (country by
+a carded rule: the most pre-2009 gate rows among keyless, script-allowed sources): Canada's
+local market excess return of month m+2 (French international `Canada.Dat` local value-weight
+return minus the IFS / BoC T-bill) on ln(Government of Canada securities / total Canadian-dollar
+assets of chartered banks, Bank of Canada C3) of month m minus its mean over m-120 .. m-1;
+controls c12, c1, rv (from monthly returns); NW 2; 374 monthly rows 1977-11 .. 2008-12; predicted
+b > 0) **fails**: b +0.36, t +0.60; rank of t 21 of 41 earlier-dose calendars (median +0.58, SD
+0.42) and 14 of 41 phase surrogates (gating, acf1 0.982, end gap 0.22; IAAFT 12 shown). **W99 is
+dead.** Post-2008 rows shown (decide nothing by the card): t +2.84, n 141, the other sign from
+the US's post hoc -1.77. Downloads 5.2 MB; no Yahoo request. **137 mechanisms, 29 tested by a
+strategy, none passed; 103 gates (main's 102 after W103 and W104, plus R99), six kill-only passes (W32, W36, W45, W53,
+W73, W99), all six killed by their replications; family bar p < 0.10 / 137 = 0.00073.** No new
+mechanism. The post-2008 Canadian cell is noted only, no lane (a search after a fail). Record
+`r99-1.md`.
+
+## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after R99 (r99-1, #405); desktop run; W105 counted new, lead's call)
 
 W105 `policy-surprise-drift` (market-implied policy surprises, a new input class; wide-11's F1
 waived by the lead for information-class lanes): 20-year constant-maturity par bond excess
@@ -1615,10 +1632,9 @@ Downloads 0 bytes (all inputs cached); no Yahoo request; no FRED. The card propo
 lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W105 counted **new**
 (policy-news drift: the weeks after a signed policy surprise; distinct from `ann-1`'s
 announcement-day premium, which is about the day itself): +1 mechanism, +1 gate. **138
-mechanisms, 29 tested by a strategy, none passed; 103 gates (main's 102 after W103 and W104, plus
-W105), six kill-only passes (W32, W36, W45, W53, W73, W99): five killed by their replications, W99
-pending R99; family bar p < 0.10 / 138 = 0.00072.** (If #405's R99 merges first, its gate adds
-one more.) Follow-up decided by the lead: one carded re-test `policy-surprise-2` under W105's
+mechanisms, 29 tested by a strategy, none passed; 104 gates (main's 103 after W103, W104 and R99,
+plus W105), six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their
+replications; family bar p < 0.10 / 138 = 0.00072.** Follow-up decided by the lead: one carded re-test `policy-surprise-2` under W105's
 mechanism with a cleaner surprise (USMPD / Bauer-Swanson 30-minute-window surprises, cached by
 data-wide-3, #401), allowed because W105's card named the measurement noise in its Limits before
 any number; it counts toward N; no further variants. Record `policy-surprise-1.md`.
