@@ -326,14 +326,16 @@ def breaks() -> None:
     # columns 3/4, forecast dated by target quarter) and with the March 2004 Summary, whose
     # December 2003 column is "based on the post-revision in March 2004 survey". Printed as
     # (file == March re-tab), (API == file), (API == March re-tab), march_ok.
+    gq = base_dir() / "long/dansa_tk3a/gq601101.txt"
+    if not gq.exists():
+        import zipfile
+
+        with zipfile.ZipFile(base_dir() / "long/dansa_tk3a.zip") as z:
+            z.extract("gq601101.txt", gq.parent)
     rows = {
         r[0]: r
         for r in (
-            line.split("\t")
-            for line in (base_dir() / "long/dansa_tk3a/gq601101.txt")
-            .read_bytes()
-            .decode("cp932", "replace")
-            .splitlines()
+            line.split("\t") for line in gq.read_bytes().decode("cp932", "replace").splitlines()
         )
         if r[0][:1].isdigit()
     }
