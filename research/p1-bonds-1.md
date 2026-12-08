@@ -196,8 +196,8 @@ insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 soverei
 ## Counting proposal (the lead decides)
 
 `tsmom12` is the bar strategy, already counted: **no new mechanism, no gate; the counts stay as
-on main** (137 mechanisms, 29 tested by a strategy, 103 gates after R99 (#405), bar
-0.10 / 137 = 0.00073, when main was merged into this branch). **Lead's call: counts unchanged**
+on main** (139 mechanisms, 30 tested by a strategy, 105 gates after #411, bar
+0.10 / 139 = 0.00072, when main was merged into this branch). **Lead's call: counts unchanged**
 (`tsmom12` is the bar strategy). The rows are `insure-check` rows: one before-scoring
 note, the primary and 10 check rows (logged under the old lane id; a naming note row of 2026-12-08 points them to `p1-bonds-1`).
 
