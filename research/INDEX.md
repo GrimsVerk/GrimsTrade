@@ -14,8 +14,9 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 
 **Verdict words.**
 
-- **pass**: the card's own claim held (often a narrow or descriptive claim). No strategy in this
-  index has cleared the project bar for a new pick.
+- **pass**: the card's own claim held (often a narrow or descriptive claim). A pass is not a new
+  pick: no strategy in this index has cleared the project bar, and every kill-only gate pass was
+  killed by its replication (those rows read "killed").
 - **fail**: did not meet the bar the card set before the run.
 - **killed**: a card's kill rule fired, or a first (kill-only) pass was killed by its replication.
 - **data**: a descriptive finding, a survey or data gathered; no pass/fail claim.
@@ -42,7 +43,7 @@ Rules on the live book: the 12-month trend rule, its variants, crash insurance, 
 | Record | Date | What it asked | What it found | Verdict | Gate | PR |
 |---|---|---|---|---|---|---|
 | [risk-map](risk-map.md) | 2026-11-12 | How big a drop and how much crypto go with each level of growth for the trend rule and its variants? | Every step up in growth came with a deeper drop; three presets, none of them skill. | data | - | #9 |
-| [breadth-1](breadth-1.md) | 2026-11-13 | Do weak signals pay on a wide book or at a higher frequency? | One coin-book turnover tilt passed the card's bar, but plain trend on one coin did about as well; frequency helped nowhere. | pass | - | #22 |
+| [breadth-1](breadth-1.md) | 2026-11-13 | Do weak signals pay on a wide book or at a higher frequency? | One coin-book turnover tilt passed the card's bar, but plain trend on one coin did about as well, and it did not survive dsr-1's project-wide correction; frequency helped nowhere. | pass | - | #22 |
 | [fm-1](fm-1.md) | 2026-11-13 | Do time-series foundation models know anything the trend rule does not? | No: their early edge was recall of pretraining years; on unseen years it vanishes. | fail | - | #25 |
 | [ideas-1](ideas-1.md) | 2026-11-13 | Do eight popular retail trading rules beat the plain 12-month trend rule? | None of the eight does. | fail | - | #20 |
 | [info-1](info-1.md) | 2026-11-13 | Do 23 inputs the trend rule lacks (positioning, options, crypto derivatives and others) forecast the week? | None reaches the useful level, in sample or walk-forward. | fail | - | #21 |
@@ -67,7 +68,7 @@ Rules on the live book: the 12-month trend rule, its variants, crash insurance, 
 | [eu-8](eu-8.md) | 2026-11-18 | Do cash interest and a stocks-plus-long-bond variant change which rule fits which investor? | Cash interest shrinks trend's cost; the stocks-and-bonds variant fails narrowly. | fail | - | #85 (c) |
 | [evo-1](evo-1.md) | 2026-11-18 | Can an evolutionary search find a trading rule that survives an honest correction? | Stopped: the search cannot find a planted rule at any setting. | killed | - | #44 |
 | [evo-2](evo-2.md) | 2026-11-18 | Does a narrower evolved-rule search find a calibrated planted rule? | It finds the plant in 1 of 3 fresh worlds (needs 2); stopped before any real data. | fail | - | #58 (c) |
-| [gsy-1](gsy-1.md) | 2026-11-18 | Does a 'Bubbles for Fama' run-up flag improve the trend rule? | The warning is real, but as an exit it adds almost nothing (weak pass on the letter). | pass | - | #55 (c) |
+| [gsy-1](gsy-1.md) | 2026-11-18 | Does a 'Bubbles for Fama' run-up flag improve the trend rule? | The warning is real, but as an exit it adds almost nothing (weak pass on the letter; did not survive dsr-1's project-wide correction). | pass | - | #55 (c) |
 | [insure-1](insure-1.md) | 2026-11-18 | Is 'trend is crash insurance' statistically solid on US stocks since 1927, and what does it cost? | The insurance is real and is timing, but it cost about as much growth as it saved and fails in fast crashes. | pass | - | #87 (c) |
 | [insure-2](insure-2.md) | 2026-11-18 | Is trend's insurance cheaper than holding less, per era and outside the US? | Yes, robustly, but not free: since 2002 it cost 1.3-1.5 log points of growth per point of loss avoided. | pass | - | #90 (c) |
 | [ls-trend-1](ls-trend-1.md) | 2026-11-18 | Is the missing crisis alpha the missing short side and the narrow universe? | Yes: long-short on a wide 34-ETF book reproduces the crash gains; both pieces are needed. | data | - | #83 |
