@@ -1764,6 +1764,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     is decided (DECISIONS 2026-12-07); drop it from the owner list when folding #396, and word
     the start as "from its first decision with an active sigma" (SUMMARY now says "first active
     month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
 
 ## Lane queue (each from `main`)
 
