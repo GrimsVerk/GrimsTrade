@@ -33,6 +33,11 @@ TRAIN_LAST_BAR = date(2025, 11, 10)
 
 
 def fetch() -> None:
+    # p0-held-copy-1: refuse before any folder, request or stamp, so that no empty raw-<date>
+    # folder can shadow the cached one in `newest_raw()`.
+    from p0held import refuse_rebuild
+
+    refuse_rebuild()
     now = datetime.now(UTC)
     out = e1.cache_root() / "eu-2" / f"raw-{now:%Y-%m-%d}" / "yahoo"
     out.mkdir(parents=True, exist_ok=True)

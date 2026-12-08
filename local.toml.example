@@ -16,6 +16,17 @@ private_dir = "/path/to/private/grimstrade"
 # Raw data cache for backfills and snapshots (never committed). ~300 GB budget.
 root = "~/data/grimstrade"
 
+[p0]
+# Private dataset P0 (the old price host's daily bars, `bars/` and `adj/`): held, frozen,
+# REPRODUCTION ONLY (re-run and verify past gates; never a new test, gate, feature or re-score;
+# never re-fetched). One dated copy of each version sits under `<cache root>/p0-held/` with a
+# sha256 manifest (research/p0-held-copy-1.md). `harness.bar_dirs()` reads the folders below;
+# for a symbol the first folder that has its file wins; a relative path is relative to the
+# cache root. Without this key the harness falls back to the old `research/data/`; with
+# neither it fails. The default is the version nearly every lane and gate used; for the one
+# lane that used the other version put "p0-held/<its version>" first (see the record).
+held_dir = ["p0-held/<version>", "p0-held/<extras date>", "p0-held/<extras date>"]
+
 [marketdata]
 # Market-data keys of private dataset P2 (free account), outside the repo, chmod 600. Never commit,
 # print or open them in an agent session. Read by scripts/backfill/minute_bars.py and the desktop
