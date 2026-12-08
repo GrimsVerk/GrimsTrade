@@ -42,6 +42,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import sentimenteu1 as s1  # noqa: E402
 from sentimenteu1 import Mon, Row, m_label, mi  # noqa: E402
+from snaps import DW3_JKP_PIN  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -158,9 +159,7 @@ class Inputs:  # pragma: no cover - needs the cache
         self.pub = {c: drop_filled(d, c) for c, d in self.pub_dose.items()}
         # post hoc (lead's request after the run, W117 sibling): published SA industry confidence
         self.indu: dict[str, Mon] = {cc: main.get(f"{cc}.INDU", {}) for cc in CODES}
-        zj = zipfile.ZipFile(
-            root / "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
-        )
+        zj = zipfile.ZipFile(root / DW3_JKP_PIN / "all_countries_mkt_monthly_vw_cap.zip")
         lines = zj.read(zj.namelist()[0]).decode().splitlines()
         jk = parse_jkp(lines, MIN_STOCKS)
         jk0 = parse_jkp(lines, 0)
