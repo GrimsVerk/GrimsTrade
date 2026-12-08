@@ -322,11 +322,13 @@ def test_the_family_capped_sample_sets_the_bar_and_the_uncapped_one_is_shown(
 
 S1 = (
     "| 2026-12-08 01:14 | bar-a | post-publication search, N = 208 predictors (counts as 208 "
-    "tries, proposal): bar cleared by 0 | search | train | 1974-01-01 | 2025-10-31 | - | - | - | - |"
+    "tries, proposal): bar cleared by 0 | search | train | 1974-01-01 | 2025-10-31 "
+    "| - | - | - | - |"
 )
 S2 = (
     "| 2026-12-08 05:25 | bar-b | family Value: N = 1,009 series (counts as 1,009 tries, "
-    "proposal); counts at z 1.645/3.18 0/0 | search | train | 1985-01-01 | 2025-10-31 | - | - | - | - |"
+    "proposal); counts at z 1.645/3.18 0/0 | search | train | 1985-01-01 | 2025-10-31 "
+    "| - | - | - | - |"
 )
 NOTE = "| 2026-12-08 00:47 | gate | count note (not a try) | note | train | - | - | - | - | - | - |"
 
