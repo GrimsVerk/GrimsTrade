@@ -2,6 +2,30 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
+  `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
+  gate cards committed after this entry; no past gate is re-scored; counts unchanged.
+  **Scope** (only the sized designs): one outcome series; monthly rows with a 3- or 12-month
+  outcome, or weekly rows; dose lag-1 acf on the gate rows >= 0.9; at least 24 gate rows on each
+  side of 2009-01-01. **Gates with a 1-month outcome stay on the status-quo rule (SQ-both) until a
+  lane sizes (b) there.** **Rule:** a gate in scope that passes SQ-both fails if both hold:
+  (STEP) |Delta_x| >= 0.5 and the dose's least-squares single mean break over the gate rows (each
+  segment at least 15% of the rows) lies within 24 months (104 weeks) of 2009-01-01; (FLAG)
+  #272's regime line at 2009-01-01 flags on the predicted side: |Delta_x| >= 0.25, |Delta_y| >=
+  0.10 and sign(Delta_x Delta_y) = the predicted sign. Delta = (mean on rows from 2009-01-01 minus
+  mean on earlier rows) / SD over all gate rows; x the dose, y the outcome. The record prints STEP,
+  FLAG and the break date (a dry-run helper in `gatenull6` is an open engineering follow-up). Kill-only: it never adds a pass. Code:
+  `research/lib/regimenull4.py` (`step_mask`, `flag_mask`, `ls_break`). **Why:** on the sized
+  class (D46, D46f, M44, M47, M48, M49, D88, M43, M72, M77, M79J) it keeps every null rate at or
+  under 7.5% (largest 7.0%, D88 S, where it never acts; M44 S 6.5% on two seeds) at a power cost of
+  at most 4.4 points (W72's rows), while SQ-both reaches 9.0-13.5% on 2009-step nulls. **Accepted
+  cost:** when a real effect comes with a 2009 dose step, (b) costs much more power (PS cells: M44
+  29.8 -> 19.3, M47 26.3 -> 14.6, M77 PS- 76.5 -> 44.0); such an effect cannot be told apart from
+  a regime artifact by these gates, and the rule accepts that. **Limits:** not sized on 1-month
+  outcomes (hence the scope); weekly gates whose rows start in 2008 are untouched (the break
+  trim puts the earliest break past the 104-week window, so STEP never fires); one seed per newly
+  sized design (D88, M43, M72, M77, M79J; M44 and M49 on two). Records: `research/regime-null-4.md`,
+  `research/regime-null-5.md`.
 - 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
   now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
   17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the

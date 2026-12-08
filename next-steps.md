@@ -2473,6 +2473,27 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     seven kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed; bar
     0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran R111 from cache: identical.
 
+- DONE regime-null-5 (DEEPER methods lane, PR #422; `research/regime-null-5.md`): rule (b)
+  (step-gated 2009 regime flag) on a second seed (7501) for M44 / M49, pooled with 7401, and sized on
+  D88, W43, W72, W77, W79 JP rows. Both card lines hold on the pooled seeds across the sized class:
+  largest size 7.0% (D88 S, where (b) cannot act: equals SQ-both), M44 S 6.5% pooled; largest power
+  cost 4.4 (W72), M49 3.9. **(b) qualifies for adoption under the card; the lead decides** (a
+  DECISIONS entry before any gate card uses it). Screen W80-W105: 19 of 24 in the class, 9 with
+  FRED-origin doses. W99: STEP not re-runnable (FRED retired). Counts unchanged (main after recount-1: 141 / 111 gates / 0.00071).
+  - DEEPER: size (b) on FRED-free 1-month designs (W89, W95, W98, W101, W104; weekly W85, W91, W93),
+    one seed, card first.
+  - DEEPER (low): weekly gates starting 2008 (W87, W88) are out of (b)'s reach (trim); oversize
+    7.0% stays under the line.
+  - Review note (after #414 fred-resource-1 merged): several FRED-origin screened-in doses now
+    have publisher routes (H.8 for W99 / W100, G.17 for W81, H.15 / BLS for W90; not BEA, not
+    ALFRED vintages), so "not re-runnable" in the record holds only until a lane rebuilds them.
+  - Lead's call (Desktop lead 2026-12-07, after review of #422, reversible by the owner): **(b)
+    adopted** (DECISIONS.md 2026-12-08; pointer in `research/protocol.md`) for gate cards
+    committed after the entry, nothing re-scored, counts unchanged; scope monthly rows with a 3-
+    or 12-month outcome or weekly rows; 1-month-outcome gates stay on SQ-both until sized; PS
+    power cost accepted. Follow-up (engineering): a `gatenull6` dry-run helper printing STEP,
+    FLAG and the break date.
+
 - DONE german-lit-1 (literature check and audit design, no card, no try; `research/german-lit-1.md`,
   PR see branch `german-lit-1`): for sketch `german-mom-1871`. **Verdict (b), partly done:** 12-1
   momentum on Berlin shares 1900-1914 is published (Braggion, Driessen and Moore 2025, RAPS;
