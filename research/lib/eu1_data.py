@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # for p0held under python -I
 RESEARCH = ROOT / "research"
 DATA = RESEARCH / "data"
 CONFIG = RESEARCH / "macro.local.json"
@@ -72,6 +73,9 @@ def cache_root() -> Path:
 
 
 def get(url: str) -> bytes:
+    from p0held import refuse as refuse_p0  # p0-held-copy-1: no request to the old price host
+
+    refuse_p0(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(5):
         try:

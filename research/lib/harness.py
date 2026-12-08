@@ -25,7 +25,9 @@ from __future__ import annotations
 import bisect
 import csv
 import fcntl
+import os
 import sys
+import tomllib
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -42,7 +44,9 @@ from grimstrade.data import CRYPTO, ETF, Bar, close_time  # noqa: E402
 from grimstrade.gym import DECIDE_AT, Decision  # noqa: E402
 
 RESEARCH = ROOT / "research"
-DATA = RESEARCH / "data"
+DATA = RESEARCH / "data"  # the old bar cache (and where runs/ and rl/ are written)
+LOCAL_CONFIG = ROOT / "local.toml"
+P0_HELD = "P0 is held, frozen, reproduction only; set [p0] held_dir"
 TRIES = RESEARCH / "tries.md"
 SHAPES = ROOT / tryshape.SHAPES  # weeks, skew, kurtosis of each logged row (register-3)
 STORE = ROOT / returnstore.STORE  # weekly returns of each logged train try (register-5)
@@ -118,19 +122,84 @@ Weights = dict[str, float]
 ResearchStrategy = Callable[["View"], Weights]
 
 
+def _held_dirs(config: Path) -> list[Path] | None:
+    """`[p0] held_dir` from the local config (one path or a list), or None when absent. A
+    relative path is relative to the cache root (`[cache] root`)."""
+    if not config.exists():
+        return None
+    with config.open("rb") as f:
+        cfg = tomllib.load(f)
+    raw = cfg.get("p0", {}).get("held_dir")
+    if raw is None:
+        return None
+    items = [raw] if isinstance(raw, str) else list(raw)
+    base = Path(os.path.expanduser(str(cfg.get("cache", {}).get("root", "."))))
+    return [base / Path(os.path.expanduser(str(x))) for x in items]
+
+
+def bar_dirs(config: Path | None = None) -> list[Path]:
+    """The folders the daily bars are read from, each with `bars/` and `adj/`; for a symbol the
+    first folder that has its file wins.
+
+    The bars (except the coins) are private dataset P0: held, frozen, reproduction only (re-run
+    and verify past gates; never a new test, gate, feature or re-score; never re-fetched). They
+    come from the held copy named by `[p0] held_dir` in local.toml (see local.toml.example);
+    without that key, from the old `research/data/` of this worktree if it has `bars/`; with
+    neither, this fails."""
+    held = _held_dirs(LOCAL_CONFIG if config is None else config)
+    if held is not None:
+        for d in held:
+            if not (d / "bars").is_dir() and not (d / "adj").is_dir():
+                raise FileNotFoundError(f"{P0_HELD}: {d} has no bars/ or adj/ folder")
+        return held
+    if (DATA / "bars").is_dir():
+        return [DATA]
+    raise FileNotFoundError(f"{P0_HELD} in local.toml (no {DATA / 'bars'} either)")
+
+
+def _bar_file(dirs: Sequence[Path], sub: str, sym: str) -> Path | None:
+    for d in dirs:
+        p = d / sub / f"{sym}.csv"
+        if p.exists():
+            return p
+    return None
+
+
+def _load_raw(dirs: Sequence[Path], sym: str) -> list[Bar]:
+    """Raw bars of `sym`, checked as `grimstrade.data.load` checks the live store (header and
+    field count, dates strictly increasing, no ETF bar on a weekend); [] when no folder has it."""
+    path = _bar_file(dirs, "bars", sym)
+    if path is None:
+        return []
+    bars = [
+        Bar(date.fromisoformat(r["date"]), float(r["open"]), float(r["high"]), float(r["low"]),
+            float(r["close"]), float(r["volume"]))
+        for r in data.read_rows(path, data.FIELDS)
+    ]  # fmt: skip
+    for before, b in zip(bars, bars[1:], strict=False):
+        if b.date <= before.date:
+            raise ValueError(f"{sym}: the stored bar for {b.date} is not after {before.date}")
+    if UNIVERSE.get(sym) == ETF and any(b.date.weekday() >= 5 for b in bars):
+        raise ValueError(f"{sym}: a stored bar on a weekend, when the market is closed")
+    return bars
+
+
 def load_history(
     period: str = "train", adjusted: bool = True, syms: Sequence[str] = SYMS
 ) -> dict[str, list[Bar]]:
-    """Bars from the research cache. `train` cuts everything after TRAIN_LAST_BAR."""
+    """Bars from the held copy (`bar_dirs`). `train` cuts everything after TRAIN_LAST_BAR."""
     if period not in ("train", "heldout"):
         raise ValueError(period)
-    hist = data.load_all(RESEARCH, syms, UNIVERSE)  # reads research/data/bars/<SYM>.csv
+    dirs = bar_dirs()
+    hist = {s: _load_raw(dirs, s) for s in syms}
     if adjusted:
         for s in syms:
-            if (DATA / "adj" / f"{s}.csv").exists():
-                hist[s] = _load_csv(DATA / "adj" / f"{s}.csv")
-    if not all(hist.values()):
-        raise FileNotFoundError("no price cache: run research/lib/fetch.py first")
+            adj = _bar_file(dirs, "adj", s)
+            if adj is not None:
+                hist[s] = _load_csv(adj)
+    missing = [s for s, bars in hist.items() if not bars]
+    if missing:
+        raise FileNotFoundError(f"no bars for {', '.join(missing)} in {dirs}. {P0_HELD}")
     if period == "train":
         hist = {s: [b for b in bars if b.date <= TRAIN_LAST_BAR] for s, bars in hist.items()}
     return hist
@@ -146,10 +215,10 @@ def _load_csv(path: Path) -> list[Bar]:
 
 
 def bill_rates(period: str = "train") -> gym.Rates:
-    """The 13-week T-bill rate (`^IRX`, research/data/bars/IRX.csv) as the gym takes it: each
-    session's rate is known from its close (the backtest rule of `grimstrade.rates.steps`).
-    `train` never reads a session after TRAIN_LAST_BAR."""
-    bars = data.load(RESEARCH, "IRX", UNIVERSE)
+    """The 13-week T-bill rate (`^IRX`, `bars/IRX.csv` of the held copy, P0) as the gym takes
+    it: each session's rate is known from its close (the backtest rule of
+    `grimstrade.rates.steps`). `train` never reads a session after TRAIN_LAST_BAR."""
+    bars = _load_raw(bar_dirs(), "IRX")
     if period == "train":
         bars = [b for b in bars if b.date <= TRAIN_LAST_BAR]
     return [(close_time(ETF, b.date), b.close / 100) for b in bars]
