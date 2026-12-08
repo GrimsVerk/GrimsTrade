@@ -42,3 +42,24 @@ Adapter t on the gate's predicted side (y negated for gates predicted positive, 
 Check 3 (J2, main) passes: **yes**.
 
 Gates entering: W41, W41n, W50, W63, W66, W70, W76, R76, W78; dropped: none.
+
+## S1 / S2: the new runs use tally-3's (and tally-joint-1's) draws
+
+| Draws | n (new / old) | sd_w max gap | betas max gap | t(r 0): max abs(new + old) | planted shift t(0) - t(r): max gap | S1 | S2 |
+|---|---|---:|---:|---:|---:|---|---|
+| W41-PS | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.1e-14 | yes | yes |
+| W41n-PS | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.7e-15 | yes | yes |
+| W50-PS | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 3.6e-15 | yes | yes |
+| W63-J2 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| W66-J2 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| W70-J2 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| W76-J2 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| R76-J2 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.7e-15 | yes | yes |
+| W78-J2 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.2e-15 | yes | yes |
+| W63-J | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| W66-J | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| W70-J | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.2e-15 | yes | yes |
+| W76-J | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 1.8e-15 | yes | yes |
+| R76-J | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.2e-15 | yes | yes |
+| W78-J | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.2e-15 | yes | yes |
+| W41n-J3 | 1,000 / 1,000 | 0.0e+00 | 0.0e+00 | 0.0e+00 | 2.7e-15 | yes | yes |
