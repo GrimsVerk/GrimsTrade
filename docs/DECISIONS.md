@@ -2,6 +2,20 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (desktop lead's call after the review of PR #408, lane `inputs-map-1`; owner theme
+  2026-12-08: test new kinds of input): **F1 (wide-11, "not announced") is waived for
+  information-class lanes taken from `research/inputs-map-1.md`.** Each such card must instead
+  (i) state the economic channel by which a public input could still predict (slow diffusion,
+  limits to arbitrage, a time-varying risk premium) and (ii) keep the placebo / shifted-calendar
+  gate and the family bar unchanged; every waived test counts toward N like any other. F2 is
+  not waived. Not retroactive: earlier F1 rejections stay as recorded. "Text channel dead
+  (W34)" is read from now on as "one weak test (W34)" (dated note appended to
+  `research/panic-words-1.md`; history not edited). Queue: `policy-surprise-drift`,
+  `money-growth-gate`, `fed-text-tone` (after data-wide-3 finds an allowed source for statement
+  texts dated by release), `return-expectations`, `news-uncertainty-count`. For
+  `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
+  FRED DGS2 (FRED use under review by lane `fred-exit-1`).
+
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
   decide and do properly (card or design note, the documented daily dry run for runner or
