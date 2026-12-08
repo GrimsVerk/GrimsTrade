@@ -837,6 +837,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
+  fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
+  path and through an independent implementation that does not call the code under check (side
+  from the record, outcome from the gate's own code, fresh DK t, ranks, rule (d) and tally; outer
+  dose rebuilt). The two agree exactly (0 of 10,000 rule (d) booleans differ, t gap 2e-14); all
+  ten adapters sit on their predicted side against their records. J3s8 main r95 0.84% unchanged;
+  J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
+  - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
+
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
@@ -856,6 +865,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-ups: a person checks the 2017 book's chapters (host unreachable) and the agent-closed hosts
   listed in the record; a data-hunt lane checks the Stockholm 1912- official lists (open archive,
   terms unread) as a second post-1925 stock-level era. Record `research/lit-small-mkts-1.md`.
+- ideas-triage-1 (2026-12-08, DONE, PR open): every untested row of `research/ideas.md` triaged in
+  `research/ideas-triage-1.md` (no statistic, no card, no tries row). 4 CARD-NEXT (Portuguese momentum, ideas.md L879,
+  audit first; lending-standards; maturity-wall; fraud-revelation), 2 NEEDS-DATA (month-end-bonds: open daily
+  non-US government yields; crackdown-shock: dated list); most others DUPLICATE of dead gates or LOW-VALUE.
+  Follow-ups: (a) check script terms of the Bank of Canada and Bank of Japan loan-officer surveys before a
+  lending-standards card; (b) stale rows (patent-surge, deficit-premium, public-capital, dealer-cushion,
+  basis-load, coin-top-exit, volume-screen) and inputs-map-1 line 70 (W6 never gated) for the next summary.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
