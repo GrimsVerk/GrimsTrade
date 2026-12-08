@@ -1803,8 +1803,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     Bauer-Swanson surprises.
   - Browser: Goyal-Welch predictors and ICI flows added to "Fetch list for the CoS browser
     agent" (items 9-10).
-  - For the lead: SEC EDGAR bulk fundamentals stay parked: `<private_dir>/contact.toml` is not
-    on this machine. Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
+  - Lead's calls (2026-12-08): lanes accepted in this order: `bsv-bar-1` (launched),
+    `aqr-century-bar-1`, `jkp-bar-1`, `osap-bar-1` (OSAP placebos as an empirical null),
+    `policy-text-1` (descriptive FOMC statement/minutes calendar by real release joined to the
+    surprises; feeds `fed-text-tone`). Fetch-list items 9 and 10 accepted for the CoS browser
+    agent. SEC EDGAR bulk fundamentals **unparked**: the lane's "contact.toml missing" was wrong;
+    the file exists in the private folder, but the main clone's `private_dir` is relative to the
+    main clone and a lane worktree's `local.toml` needs an absolute `private_dir`.
+  - Review (2026-12-08): terms re-read for AQR, Figshare/BSV, JKP, OSAP, CFTC; found terms for
+    SF Fed (Site Policies) and EPU (CC BY 4.0); none for global-q, only "All rights reserved"
+    for the Philadelphia Fed. No folder to delete.
+  - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
 
