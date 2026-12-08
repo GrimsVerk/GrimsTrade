@@ -9,21 +9,21 @@ re-run is not added, changed live code is a new series (the old one stays as its
 record) and the estimate uses one series per live strategy; robustness-only curves are
 not stored by default (`research/register/README.md`, register-7).
 
-Rows through 2026-12-07 21:11. Remote branches with a `research/tries.md`: 303.
+Rows through 2026-12-08 00:30. Remote branches with a `research/tries.md`: 308.
 
 ## Counts
 
 | What | Count |
 |---|---:|
-| Distinct tries, project-wide (`research/register/tries.jsonl`) | **5,642** |
-| Families (the `Idea` column) | 522 |
-| Tries without a Sharpe | 1,324 |
+| Distinct tries, project-wide (`research/register/tries.jsonl`) | **5,656** |
+| Families (the `Idea` column) | 523 |
+| Tries without a Sharpe | 1,327 |
 | Selectable tries (`variant` or `baseline`, period `train`) | 1,177 |
 | Live strategies | 12 (lines of `ledger/tries.jsonl` on the remote `paper-trail`) |
 | **N for a new pick** (selectable + live) | **1,189** |
 | Tries whose shape the harness logged (`research/tries-shape.jsonl`) | 410 (61 selectable) |
 
-By kind: robustness 2,798, variant 687, control 541, note 536, baseline 516, screen 315, insure-check 175, t_true 28, replication 25, live-check 19, mean exp(i theta) 1, t 1.
+By kind: robustness 2,798, variant 687, control 541, note 539, baseline 516, screen 315, insure-check 186, t_true 28, replication 25, live-check 19, mean exp(i theta) 1, t 1.
 
 ## The bar for a new pick at N = 1,189
 

@@ -1611,7 +1611,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bar 0.10 / 137 = 0.00073**. Dated "Count update
   (summary-27)" lines appended to `regime-null-3.md` and `tally-joint-1.md` (their undated
   134 / 94 / 0.00075 lines left as written). Regenerated `BAR.md` (register, estimate, register):
-  TRIES_PLACEHOLDER. Not folded (open at the time): #376, #388, #392, #394-#399, #401-#403.
+  5,656 tries (45 new since summary-26's 5,611), N 1,189,
+  N_eff 539, z 4.72 unchanged (rows through 2026-12-08 00:30 UTC). Not folded (open at the time): #376, #388, #392, #394-#399, #401-#403.
 
 ## Lane queue (each from `main`)
 
