@@ -241,6 +241,7 @@ market inside a pooled multi-market momentum card whose own power arithmetic cou
 - WIDER (if a pooled multi-era momentum card is ever drafted): Lisbon 1920-1973 adds about 19
   lines a month; its exits need the I2 delisting range on 100% of them, and the 1911 price unit
   and within-month staleness need rules.
-- Literature check for published cross-sectional work on these data: still owed (not done here).
+- Literature check for published cross-sectional work on these data: not done here; done since in
+  [lit-small-mkts-1.md](lit-small-mkts-1.md) (none found before 1988; 1926-1973 the new part).
 
 Counts unchanged: no mechanism, gate or bar change. No try logged.

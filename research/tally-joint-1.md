@@ -184,3 +184,12 @@ re-ran W41n's J3 draws on the same seeds on the correct side (and tally-3's W50 
 headline does not move** (J3 main r95 0.84%, r90 0.65%: W41n's outcome does not enter W38 / W39's
 draws); the side reading (without W41, W41n in the JST draw, W50) moves 0.66% -> 0.67%. The J3s8
 fallback still holds W41n's mirror-side draws (not a headline; not re-run).
+
+## Correction (tally-joint-2, 2026-12-08; appended, nothing above edited)
+
+The J3s8 fallback's W41n draws were still mirror side after tally-6. [`tally-joint-2`](tally-joint-2.md)
+re-ran them on the same seeds through the fixed code and through an independent implementation
+(identical: 0 of 10,000 rule (d) booleans differ). **J3s8's main reading does not move (0.84%);
+its side reading moves 0.69% -> 0.71%** (with W50's corrected own run); W41n's J3s8 check-(b) row
+goes from five cells beyond 2 SE to none, and J3s8 still fails check (b) through the other gates.
+The headline (J3, 0.84%) is unchanged.
