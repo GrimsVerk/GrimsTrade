@@ -31,6 +31,7 @@ GOOD = "| 2026-11-12 01:46 | baselines | bh-spy | baseline | train | 1994-02-01 
 # Hash part of the register id (first 16 hex digits of the stripped line's SHA-256) of each
 # misshapen row that was pushed before this test, with the text that holds the `|`.
 LOGGED_MISSHAPEN: dict[str, str] = {
+    "07292d37170ff6ea": "news-pessimism-day-1 pick note: one extra `-` cell (twelve cells)",
     "286209d1c6895130": "cycle-sync W62 (wide-36): `|mean exp(i theta)|` and `|t| < 1.3`",
     "3973c59b83195fde": "panel-tdrop-1 W53: `|t_true|/2`",
     "30ee389bcd79b510": "panel-tdrop-1 W56: `|t_true|/2`",
