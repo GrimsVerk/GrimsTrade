@@ -113,8 +113,9 @@ overlap 1985-2025 (R3, partly in-sample): best z +1.53 (Intl multi-style), none 
   only in the macro classes), so 39 distinct single series; the rows count 40 as the card fixed.
 - **No new mechanism, no gate.** Value, momentum and carry are counted mechanisms; defensive
   (low beta) is the BAB mechanism bsv-bar-1 proposes (+1 there); not counted twice. Counts
-  unchanged by this lane: main 137 mechanisms / 29 tested / 103 gates / bar 0.10 / 137 = 0.00073
-  (BSV's proposal would make 138 / 30 / 0.00072).
+  unchanged by this lane: main after #411 money-growth-1 has 138 mechanisms / 29 tested / 105
+  gates / bar 0.10 / 138 = 0.00072 (mechanism-bar z 3.19; the card's 3.18 changes no verdict,
+  the best z is +3.03); bsv-bar-1's proposal would make 139 / 30 / 0.00072.
 
 ## Limits
 
