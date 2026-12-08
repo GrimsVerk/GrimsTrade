@@ -1902,6 +1902,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
+- **bsv-bar-1 DONE (PR #416)**: BSV global factor premia 1800-2016 (24 class series + 6 MA
+  series, cached by data-wide-3) against BSV's own same-instrument Trend in the bar's
+  difference form, net of stated cost priors. 28 candidates, **none passes the pick bar**; 22 of
+  25 single premia have d < 0, 20 are strong cleaner negatives (d + 1.645 SE < 0).
+  `trend-plus-styles-ew` (equal weight of trend and all styles) is **near**: z +3.80 (mechanism
+  bar 3.18, pick 4.72), positive in both sub-samples, but z 4.72 needs costs under 0.48x the
+  priors and 3.18 fails above 1.33x; without seasonality z +3.49 (post hoc). Counting proposal:
+  BAB a new mechanism (138 / 30 tested / 103 gates / 0.00072), lead decides. Record
+  `research/bsv-bar-1.md`. Follow-ups: (a) WIDER "trend plus diversified styles" on tradable
+  series against the repo's `tsmom12` with measured turnover; (b) DEEPER measured turnover for
+  the rebuildable BSV signals (carry, trend) to replace the cost priors; (c) DEEPER overlap of
+  BSV post-1926 premia with `xs-century-1`'s book. Reads `snaps.DW3_BSV_PIN` (#401).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): family
+    mappings as proposed; BAB counted **new** (the register has no low-risk / low-beta /
+    defensive mechanism: low-vol and BAB appear only as `screen` rows of `multi-signal-screen`
+    and `breadth-screen`). On main after #411 (138 / 105): **139 mechanisms, 30 tested by a
+    strategy, none passed; 105 gates; bar 0.10 / 139 = 0.00072** (count note in `tries.md`).
+    Follow-ups queued in order: DEEPER `bsv-turnover-1` first (measured turnover for the
+    rebuildable signals, carry and trend, to replace the cost priors; decides whether the near
+    result survives); then, only if it survives, WIDER `trend-styles-tradable-1` (trend plus
+    diversified styles on tradable series against the repo's own `tsmom12`, measured
+    turnover); and the overlap measurement with `xs-century-1` before the two century tests
+    count as independent evidence.
 
 - DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
@@ -1919,6 +1942,32 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `run_daily` and `reconcile.check_lines`, one PR with tests and a DECISIONS entry
     (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
     about 1.6 bp.
+
+- DONE osap-bar-1 (PR #419; uses `DW3_OSAP_PIN` from data-wide-3, #401): OSAP 2026.10's 212
+  predictors and 114 placebos at the pick bar (difference form vs `tsmom12` on the US market above
+  bills, z 4.72). Post-publication net: 0 of 208 clear 4.72, 3.27 or even 1.645; placebos 0 of 113;
+  equal-weight combination of all predictors from the year after publication (1994-2025) net SR
+  0.47 vs 0.69, z -0.75 (gross z +2.23); category-balanced z -1.19. Average post-publication
+  predictor earns 0.05% a month net. Methods: the difference-form bar's false-pass rate on placebos
+  is 0; the alpha form passes 1-4% of placebos at z 4.72. Record `research/osap-bar-1.md`.
+  - Counting proposal (lead decides): N + 208 (one `search` row) + 2 (C1, C2 `variant` rows);
+    placebos a `control` row, not counted. Bar after: z 4.77 (rho 0.55) to 4.99 (independent).
+  - DEEPER (eng/register): make the register count a `search` row as its stated N.
+  - DEEPER (methods): size of the NW alpha z on OSAP placebos with bootstrapped nulls before any
+    alpha-form pass on published long-short portfolios is believed.
+  - Lead's calls (Desktop lead 2026-12-07, after review): counting accepted: N + 208 (one `search`
+    row stating N = 208) + 2 (C1, C2 `variant` rows); placebos one `control` row, not counted; the
+    full-sample screen a `screen` row, not a second family; mechanisms and gates unchanged (`note`
+    row in `research/tries.md`). Queued: eng lane `eng-register-n` (the register counts a `search`
+    row as one try today: make it honour the row's stated N; check `BAR.md`'s N and the bar z
+    after; Lane queue 5(i)). Queued (methods): alpha-form placebo calibration against
+    bootstrapped nulls before any alpha-form pass on published long-short portfolios is believed.
+    `jkp-bar-1` deprioritised (likely the same verdict); stays in the queue, and if run its card
+    pre-registers the placebo-style calibration (JKP's weakest factors as the empirical null; JKP
+    data are CC BY-NC, non-commercial; CoS ruling 2026-12-08: free and open for our use).
+  - Review (2026-12-08): full re-run from cache reproduces the result file exactly (only the
+    generated-at line differs); an independent pandas re-computation of C1, C2 and the placebo
+    and predictor counts matches. Merged main (tries.md: both sides kept, main's rows first).
 
 - DONE tally-6 (DEEPER / meta lane, PR #409; `research/tally-6.md`): tally-3's y flip was
   reversed (its predicted sign passed as the flip), so all nine tally-3 gates were planted and
@@ -1991,6 +2040,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
    DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
+   (i) `eng-register-n` (from osap-bar-1, #419; Desktop lead 2026-12-07): `register.py` counts
+   every row as one try, but a `search` row states how many tries it stands for (tries.md header;
+   osap-bar-1's row: N = 208). Make the register honour the stated N, regenerate, and check
+   `BAR.md`'s N and the bar z after (osap-bar-1 expects about z 4.77 at rho 0.55). Card first.
 6. Data, ~~owner only~~ (2026-12-07: the Pink Sheet and NBER ch. IV are on the "Fetch list for
    the CoS browser agent"; Riksbank, IFS/OECD via DBnomics, NBER non-US bonds and CBOE SPXTR
    dropped there, no record needs them; where the terms allow, being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
