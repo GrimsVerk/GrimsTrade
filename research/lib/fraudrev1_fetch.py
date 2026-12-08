@@ -112,7 +112,7 @@ def lists(root: Path, contact: str) -> None:  # pragma: no cover - network
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - network
     what = argv[1] if len(argv) > 1 else "policy"
     if what == "policy":
-        items = POLICY
+        items: Sequence[tuple[str, str]] = POLICY
     elif what == "lists":
         lists(cache_root(), read_contact())
         return
