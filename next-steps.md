@@ -1702,8 +1702,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   minus the IFS / BoC T-bill), W99's dose, lag, controls and gate unchanged, 374 rows 1977-11 ..
   2008-12: **FAIL, t +0.60, rank 21/41 shifted, 14/41 phase surrogates (gating). W99 is dead**,
   as W32, W36, W45, W53, W73. Post-2008 rows shown: t +2.84 (n 141), the other sign from the
-  US's -1.77; noted only. Downloads 5.2 MB. Proposed count: R99 one more gate, 137 mechanisms /
-  101 gates / bar 0.00073; six kill-only passes, each killed by its replication.
+  US's -1.77; noted only. Downloads 5.2 MB.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): R99 counts as
+    one more gate, as earlier replications did (R64 in `gate-null.md`'s verdict table and count
+    section, "main's 81 plus R64"); no new mechanism. W99 is killed by its replication: six
+    kill-only passes, all six killed by replication (W32, W36, W45, W53, W73, W99). On main after
+    #391 and #408 (137 mechanisms, 100 gates): 137 mechanisms, 29 tested by a strategy, 101
+    gates, bar 0.10 / 137 = 0.00073 (add wide-62's +2 gates if #394 merges first). The post-2008
+    Canadian result (t +2.84) is noted only, no lane (searching after a fail). The IFS bill came
+    from FRED: if fred-exit-1 (#406) merges first, `r99_fetch.py` needs its guard (the raw-return
+    check without the bill gives t +0.29, so the verdict does not hinge on it).
   - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
     for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
     and allowed sources for monthly bank and money series; Statistics Canada answers a bot

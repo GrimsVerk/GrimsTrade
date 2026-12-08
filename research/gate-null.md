@@ -1579,7 +1579,7 @@ any number: another country's bank government-securities share against that mark
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
 
-## Count after R99 (r99-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; replication of W99, counted as a gate as R32, R36, R45, R53 and R73 were)
+## Count after R99 (r99-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; replication of W99, counted as a gate as R32, R36, R45, R53, R73 and R64 were (R64: verdict-table row and "main's 81 plus R64"), lead's call)
 
 R99, the replication of W99 `bank-safe-share` fixed on its card before any number (country by
 a carded rule: the most pre-2009 gate rows among keyless, script-allowed sources): Canada's
@@ -1592,5 +1592,6 @@ b > 0) **fails**: b +0.36, t +0.60; rank of t 21 of 41 earlier-dose calendars (m
 dead.** Post-2008 rows shown (decide nothing by the card): t +2.84, n 141, the other sign from
 the US's post hoc -1.77. Downloads 5.2 MB; no Yahoo request. **137 mechanisms, 29 tested by a
 strategy, none passed; 101 gates (main's 100 plus R99), six kill-only passes (W32, W36, W45, W53,
-W73, W99), each killed by its replication; family bar p < 0.10 / 137 = 0.00073.** Record
+W73, W99), all six killed by their replications; family bar p < 0.10 / 137 = 0.00073.** No new
+mechanism. The post-2008 Canadian cell is noted only, no lane (a search after a fail). Record
 `r99-1.md`.
