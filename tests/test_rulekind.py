@@ -8,6 +8,8 @@ list to put it on, and every way a price can reach a weight makes the book conti
 import math
 from collections.abc import Callable
 
+import pytest
+
 from grimstrade import publish, rulekind
 from grimstrade.data import History
 from grimstrade.signals import daily_returns, realized_vol, trailing_return
@@ -158,3 +160,47 @@ def test_unreadable_code_is_continuous() -> None:
 
 def test_a_discrete_books_label_is_a_small_fraction() -> None:
     assert publish.state_label({"SPY": 1 / 3, "TLT": 1 / 3}) == "SPY 1/3, TLT 1/3"
+
+
+# Inverting review 2 (research/private-publish-3.md, finding 5): rules whose weights are many
+# levels chosen by many price comparisons. Each comparison is clean on its own, so the analysis
+# calls them discrete, yet the label publishes a 20-day return to a sixth of a point. Strict
+# xfail: the gap is documented here until the label constraints are in the LP or the number of
+# comparisons is bounded; whoever closes it removes the mark.
+
+
+def ladder(history: History) -> tuple[Weights, str]:
+    closes = [b.close for b in history["SPY"]]
+    r = closes[-1] / closes[-21] - 1
+    k = 0
+    for i in range(1, 120):
+        if r > (i - 60) / 600:
+            k = i
+    return {"SPY": k / 120}, "a ladder of thresholds"
+
+
+def bisection(history: History) -> tuple[Weights, str]:
+    closes = [b.close for b in history["SPY"]]
+    r = closes[-1] / closes[-21] - 1
+    lo, hi = 0, 120
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if r > (mid - 60) / 600:
+            lo = mid
+        else:
+            hi = mid
+    return {"SPY": lo / 120}, "a bisection"
+
+
+def list_of_tests(history: History) -> tuple[Weights, str]:
+    closes = [b.close for b in history["SPY"]]
+    r = closes[-1] / closes[-21] - 1
+    ok = [r > (i - 60) / 600 for i in range(121)]
+    return {"SPY": ok.index(False) / 120 if False in ok else 1.0}, "the first failing test"
+
+
+@pytest.mark.xfail(strict=True, reason="many clean comparisons make a fine level (finding 5)")
+@pytest.mark.parametrize("rule", [ladder, bisection, list_of_tests])
+def test_many_comparisons_are_continuous(rule: Callable[[History], tuple[Weights, str]]) -> None:
+    assert publish.state_label({"SPY": 37 / 120}) == "SPY 37/120"  # such a level is a label
+    assert rulekind.classify(rule) == rulekind.CONTINUOUS
