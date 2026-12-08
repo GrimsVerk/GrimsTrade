@@ -136,10 +136,10 @@ rows 1985-2025 +0.49, rows 2017-2025 -1.27 (104 rows).
   roll calls), and W41 `cabinet-collapse` (wide-25) cites it too. W111's channel 1 is the same
   premium; a newspaper count is a third dose, not a new mechanism (the standard of W75 under W27
   and W103 under W24). W27, W41 and W75 (all dead, b > 0 predicted) belonged on the card's
-  "seen before" list. **On main after #416 (139 / 30 / 105): 139 mechanisms, 30 tested by a
-  strategy, none passed; 106 gates, seven kill-only passes (W32, W36, W45, W53, W73, W99,
-  W111), six killed by their replications, W111 pending R111; family bar p < 0.10 / 139 =
-  0.00072.**
+  "seen before" list. **On main after #412 (140 / 30 / 106): 140 mechanisms, 30 tested by a
+  strategy, none passed; 107 gates, seven kill-only passes (W32, W36, W45, W53, W73, W99,
+  W111), six killed by their replications, W111 pending R111; family bar p < 0.10 / 140 =
+  0.00071.**
 - **Review re-run from cache** (no new cell, not a try): t +2.45 / +2.41 / +2.40 / +2.41 /
   +2.21 with NW 0 / 2 / 6 / 12 / 24 lags, rank 1 of 41 shifted calendars at every lag (NW 2 does
   not flatter); IAAFT 1 and phase 2 of 41 reproduced. Dose rho2/rho1 0.81, rho_12 0.31, one-year

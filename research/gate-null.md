@@ -1640,7 +1640,30 @@ W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 /
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
 
-## Count after W111 (news-uncertainty-1, 2026-12-08; on `main` after bsv-bar-1 (#416); desktop run; W111 under W27's mechanism, lead's call)
+## Count after W107 (insider-tell-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411) and bsv-bar-1 (#416); desktop run; W107 a new mechanism, lead's call)
+
+W107 `insider-tell` (insiders' private information, Seyhun 1988, Lakonishok and Lee 2001: French
+Mkt-RF of month m+2 on the net purchase ratio (P - S) / (P + S) of original Form 4 filings filed
+in months m-2 .. m, P / S = filings with an open-market purchase / sale row, SEC insider
+transactions data sets, filing-date dated; controls c12, c1, rv; NW 2; 182 monthly rows 2010-07 ..
+2025-08; earlier-dose calendars k 13 .. 52 months because the data start in 2006; predicted b > 0)
+**fails**: b +2.35, t +0.86 with the predicted sign; rank of t 17 of 41 earlier-dose calendars
+(shifted median -0.18, SD 2.01, max +5.38 at k 16) and 14 of 41 phase surrogates (gating, acf1
+0.910, end gap 0.02; IAAFT 9 shown); regime line at 2018-02 no flag. Cells: value-weighted ratio
+-2.45 and detrended -1.51 (the other sign), all rows 2006-03 .. 2025-08 +0.02, the protocol's k
+25 .. 103 family on 131 rows t +0.45, rank 16. No replication fixed. Downloads 888 MB (SEC bulk
+zips; project contact from the private folder, never printed); no Yahoo request. The card
+proposed W107 new (reviewer option W46's mechanism); lead's call after review (Desktop lead
+2026-12-07, reversible by the owner): W107 a new mechanism (insiders' private information on
+corporate cash flows, read from their own-money trades; distinct from W46 `ipo-heat`'s issuance
+timing): +1 mechanism, +1 gate. Recounted on the merged head (main after #405 R99, #411 W106 /
+R106 and #416 bsv-bar-1, whose BAB counts new and tested by a strategy (its tries count note,
+2026-12-08 05:31); #410 W105 not merged): **140 mechanisms, 30 tested by a strategy, none passed;
+106 gates (main's 105 after W106 and R106, plus W107), six kill-only passes (W32, W36, W45, W53,
+W73, W99), all six killed by their replications; family bar p < 0.10 / 140 = 0.00071.** If #410
+merges first, the one merging later recounts. Record `insider-tell-1.md`.
+
+## Count after W111 (news-uncertainty-1, 2026-12-08; on `main` after W107 (insider-tell-1, #412); desktop run; W111 under W27's mechanism, lead's call)
 
 W111 `news-uncertainty` (F1 waived by the lead for this information-class lane; F2 passes with
 controls: French Mkt-RF of month m+2 on the Baker-Bloom-Davis news-based EPU, a dictionary count
@@ -1654,10 +1677,10 @@ download, no network, no FRED / ALFRED file, no Yahoo request. Review re-run: t 
 +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 shifted at each. The card proposed W111 new; lead's
 call after review (Desktop lead 2026-12-07, reversible by the owner): W111 under W27's mechanism
 (the Pastor-Veronesi policy-risk premium; W75 was counted there as a second dose, W41 cites the
-same premium; a newspaper count is a third dose): 0 mechanisms, +1 gate. **139 mechanisms, 30
-tested by a strategy, none passed; 106 gates (main's 105 after #416, plus W111), seven kill-only
+same premium; a newspaper count is a third dose): 0 mechanisms, +1 gate. **140 mechanisms, 30
+tested by a strategy, none passed; 107 gates (main's 106 after #412, plus W111), seven kill-only
 passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications, W111 pending its
 replication R111 (mandatory before any further step; to be carded before any number: BBD country
-indices outside the US against each country's market excess return); family bar p < 0.10 / 139
-= 0.00072.** W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in
+indices outside the US against each country's market excess return); family bar p < 0.10 / 140
+= 0.00071.** W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in
 the book. Record `news-uncertainty-1.md`.

@@ -4,6 +4,8 @@
   last bar date seen per asset, reason, commit of the code that decided).
 - `ledger/tries.jsonl`: one line per strategy ever tried, live or dead (for the deflated Sharpe).
 - `ledger/problems.jsonl`: one line per run that reported problems, with what they were.
+- `ledger/corrections.jsonl`: one line per correction from `corrections/` on main the runner
+  applied to the record's data (`grimstrade.corrections`), dated, with its source and outcome.
 - `ledger/research_tries.jsonl`: every research-lane try ever seen (idea, variant, Sharpe), so none
   can disappear from the count.
 
@@ -30,11 +32,12 @@ DECISIONS = Path("ledger/decisions.jsonl")
 TRIES = Path("ledger/tries.jsonl")
 RESEARCH_FLOOR = Path("ledger/research_tries.jsonl")
 PROBLEMS = Path("ledger/problems.jsonl")
+CORRECTIONS = Path("ledger/corrections.jsonl")
 # Rewrites of the record branch that a person accepted (scripts/check-trail-activity.sh), and
 # what the last run could check of the branch's history (not append-only: one line, rewritten).
 ACCEPTED_REWRITES = Path("ledger/acknowledged-rewrites.txt")
 WITNESS = Path("state/witness.txt")
-APPEND_ONLY = (DECISIONS, TRIES, RESEARCH_FLOOR, PROBLEMS, ACCEPTED_REWRITES)
+APPEND_ONLY = (DECISIONS, TRIES, RESEARCH_FLOOR, PROBLEMS, ACCEPTED_REWRITES, CORRECTIONS)
 
 
 class LedgerTampered(Exception):
@@ -151,6 +154,15 @@ def record_problems(root: Path, now: datetime, problems: Iterable[str]) -> None:
     found = list(problems)
     if found:
         _append(root / PROBLEMS, {"time": iso(now), "problems": found})
+
+
+def record_correction(root: Path, entry: Mapping[str, Any]) -> None:
+    """One dated line in `ledger/corrections.jsonl` (`grimstrade.corrections`)."""
+    _append(root / CORRECTIONS, entry)
+
+
+def corrections(root: Path) -> list[dict[str, Any]]:
+    return _read(root / CORRECTIONS)
 
 
 def problem_runs(root: Path) -> list[dict[str, Any]]:
