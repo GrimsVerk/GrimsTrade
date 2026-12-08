@@ -1719,6 +1719,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
 
+- DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
+  risk-premium states, eleven candidates screened on data and look-ahead before any number; two
+  gated (Philadelphia Fed SPF, as known, quarterly step entering one month after the survey
+  quarter), both dead. W103 `profit-disagreement` (dispersion of next-quarter corporate-profit
+  growth forecasts, uncertainty premium): t -0.13 against a predicted b > 0, ranks 33/41 shifted
+  and 24/41 phase. W104 `anxious-index` (mean probability of a fall in real output next quarter,
+  counter-cyclical premium): t +0.20, ranks 29/41 and 19/41; without 2008-09 .. 2009-06 -0.10.
+  Downloads 0.82 MB. Card's counting proposal: W103 new (options W24's or W44's), W104 under
+  W36's mechanism; as proposed, on main after #390 (136 / 98): 137 mechanisms, 100 gates, bar
+  0.10 / 137 = 0.00073. Follow-ups: none (the
+  Livingston expected-growth candidate is W104's reading at half the frequency: not recommended).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W103 counted
+    under W24's mechanism (forecaster disagreement as a priced state; profit-growth vs inflation
+    disagreement is a different variable, the same mechanism); W104 counted under W36's mechanism
+    (counter-cyclical / output-gap premium). wide-62 adds 0 mechanisms, +2 gates. On main after
+    #391 (137 mechanisms, 100 gates): 137 mechanisms, 29 tested by a strategy, 102 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
