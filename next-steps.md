@@ -848,7 +848,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 lisbon-audit-1: pre-card coverage audit of the X1 Lisbon share lists 1900-1973 for lisbon-mom-1900 (GO/PARK by pre-stated thresholds); branch lisbon-audit-1
+- DONE lisbon-audit-1 (2026-12-08, PR #450; `research/lisbon-audit-1.md`): pre-card coverage
+  audit of the Lisbon full share list 1900-1973 for `lisbon-mom-1900`, thresholds pushed before
+  any number. **PARK proposed**: T5 fails (median 17 lines a month with a 12-1 signal and a
+  next-month price, rule 20; at least 9 in 81.7% of months, rule 90%), T6 narrowly (1960s exit
+  rate 1.4%, rule 1.5%); exits are visible and usable (T2: 75% of momentum-relevant line exits,
+  61% of firm exits, traded or quoted in their last 8 weeks), but none has a recorded outcome.
+  No return computed; counts unchanged. Follow-ups: lead's call on parking; Lisbon only as one
+  market in a pooled multi-era momentum card; literature check on these data still owed.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);

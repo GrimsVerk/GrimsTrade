@@ -678,6 +678,13 @@ def audit(years: dict[int, list[Block]]) -> tuple[dict[str, Any], list[Link]]:
         for t, ok in signals(prices[ln.cid], cal, pos, min_traded=3).items()
         if ok
     )
+    late = [n_ok[m] for m in holds if m >= mkey(1920, 1)]
+    out["post_hoc_T5_holding_1920_1973"] = {
+        "months": len(late),
+        "median": statistics.median(late),
+        "share_months_ge_9": _share(sum(c >= 9 for c in late), len(late)),
+        "share_months_ge_20": _share(sum(c >= 20 for c in late), len(late)),
+    }
     lc = [loose[m] for m in holds]
     out["post_hoc_T5_endpoints_only"] = {
         "median": statistics.median(lc),
