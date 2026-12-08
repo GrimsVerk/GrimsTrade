@@ -3,7 +3,7 @@
 Engineering lane (Lane queue 5(i); from recount-1 in `research/gate-null.md`). No strategy or gate
 tested, no try row, no past verdict re-scored. Changes `src/grimstrade/register.py` (counting only;
 the register file `research/register/tries.jsonl` keeps every id it had, as before) and
-regenerates `research/register/BAR.md` on `main` 63bccf92 plus every fetched remote branch.
+regenerates `research/register/BAR.md` on `main` 4bb9f923 plus every fetched remote branch.
 
 ## 1. The two rules
 
@@ -38,12 +38,12 @@ minute) still counts. `moments.jsonl` lines for an ignored id stay valid but are
 the measured rows. Reason: a configuration re-run on the same data in the same minute with the
 same numbers, or a row a merge copied, gives no extra chance to select; it is the same trial.
 
-## 2. The regenerated register (rows through 2026-12-08 10:41, 333 remote branches)
+## 2. The regenerated register (rows through 2026-12-08 11:03, 339 remote branches; main 4bb9f923)
 
 | | Before (main's rule, read-only, recount-1) | After |
 |---|---:|---:|
-| Register entries (`tries.jsonl` lines) | 5,822 | 5,822 (unchanged ids, file only grows) |
-| Distinct tries counted | 5,822 | 5,780 |
+| Register entries (`tries.jsonl` lines) | 5,822 | 5,823 (no id dropped; file only grows) |
+| Distinct tries counted | 5,822 | 5,781 (one row pushed since) |
 | Exact duplicates ignored | 0 | **42** |
 | Selectable rows | 1,224 | 1,188 |
 | Search rows, stated N | not counted | 6 rows, 248 |

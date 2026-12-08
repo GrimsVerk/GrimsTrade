@@ -181,6 +181,24 @@ cached NBER chapter page, no network); most wanted first.
    these by hand; no agent access to this host (browser agent included).**
 14. (data-hunt-check-1) Browser fetch list for private dataset P15, kept in the private notes
    (30 files: 10 bond/rate series, 5 commodity series).
+15. `statcan/` (data-wide-4) Statistics Canada table 10-10-0122-01, "Financial market
+   statistics, last Wednesday unless otherwise stated, Bank of Canada" (monthly, 71 series, from
+   1934; discontinued 2023; Open Government Licence - Canada). First read
+   `https://www150.statcan.gc.ca/robots.txt` in the browser: if it disallows Claude agents, stop
+   and note it (a person may fetch by hand). Otherwise save `10100122-eng.zip` from
+   `https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip` and the open.canada.ca catalogue
+   record page. Why: Canadian monthly bill, bond and bank rates from 1934 (`research/data-wide-4.md`).
+   Low priority; no lane carded.
+16. `waldenstrom-se/` (data-wide-4) **Owner by hand** (Dropbox's robots.txt disallows `/s/`, `/sh/`
+   for every agent, browser agent included). From the author's page
+   `https://sites.google.com/view/danielwaldenstrom/data-programs`: "Stock and bond returns
+   1901-2022" (folder link) and its appendix, "Bond yields 1856-2022" and its appendix,
+   "Monthly bond prices 1933-1948", "Monthly and weekly bond yields and prices 1933-1948"
+   (six links; save the page too). Why: Swedish monthly stock and bond legs before 1926 (no
+   licence stated; open by precedent, accepted by the lead 2026-12-08 as for Goyal-Welch;
+   `research/data-wide-4.md`). No lane carded.
+17. (data-wide-4) Private browser items Y1-Y3 (and Y6, low) are in the lane's private notes;
+   Y1-Y3 wait for a CoS ruling and stay private and unfetched until then.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2494,11 +2512,71 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     power cost accepted. Follow-up (engineering): a `gatenull6` dry-run helper printing STEP,
     FLAG and the break date.
 
+- DONE german-lit-1 (literature check and audit design, no card, no try; `research/german-lit-1.md`,
+  PR see branch `german-lit-1`): for sketch `german-mom-1871`. **Verdict (b), partly done:** 12-1
+  momentum on Berlin shares 1900-1914 is published (Braggion, Driessen and Moore 2025, RAPS;
+  hand-collected Berlin prices, not the CFS database; strong prewar momentum). Older small
+  studies found none (Bossaerts and Fohlin 2000, 1881-1913 annual residual momentum; Fohlin and
+  Reinhold 2010, 1904-1910). No published 12-1 momentum, reversal or dividend-yield sort on German
+  shares before 1900, and no trading-signal test on the CFS database itself, was found. Proposal
+  (adopted, fixed at 1877-01, see the lead's calls below): primary window to 1899-12; 1900-1914 reported
+  as a replication. Power for 23-24 years: mechanism-bar MDE80 IR about 0.9. A 44-item coverage
+  and terminal-outcome checklist (exits classed from the notes, cross-listing dedup by name code,
+  stale prices, dividends and Stückzinsen, rights issues, the 1914-06 stop, delisting sensitivity
+  range, go/no-go) runs before any card; it was made concrete from the files' documentation after
+  the owner's hand download (`<cache_root>/manual-2026-12-08/goethe-de/`; structure scan only, no
+  returns). Warning: the notes give a reason for only about a hundred exits, so most endings will
+  have no recorded outcome. One robots breach reported in the record (one page from a repository that disallows
+  Claude agents, read before its robots file; no further request).
+  - DEEPER: `german-audit-1` runs the checklist on the files now on disk, then the card or parks it.
+  - Open: the Stückzinsen convention and the year a dividend row belongs to are not in the shipped
+    documents (Eube 1998 / Weigt 2005 via a library route).
+  - Lead's calls (Desktop lead 2026-12-07, after review 2026-12-08): the card's PRIMARY window is
+    holding months 1877-01..1899-12 (out-of-sample for momentum); 1900-01..1914-06 is reported
+    separately as a replication of Braggion, Driessen and Moore (2025), not pooled, not gating.
+    The card waits for `german-audit-1`; a card is written only if the audit's go/no-go rules
+    pass, above all the unrecorded-exit share (C5) and the delisting-return sensitivity (C3, I2).
+
+- DONE german-audit-1 (coverage audit, no card, no try; `research/german-audit-1.md`, parser
+  `research/lib/germanstocks.py`, PR #437): ran the german-lit-1 checklist
+  on the owner's hand-downloaded files (hashes match; counts only, no return computed).
+  **NO-GO; `german-mom-1871` parked.** The database is survivor-built: 1,275 firms, only 143
+  endings before 1914-03 (5 in the 1870s); 0 of 141 Berlin firms first quoted in 1872 end within
+  five years (benchmark: half failed; B5 threshold 25%), 0 of 224 for 1870-83 and 0 of 190 for
+  1884-96. 104 of the 143 exits (73%; 65% in 1877-1899) have no recorded outcome (C5 stop at
+  50%). C8 blind re-classification 20/20. B4 start month would be 1888-01. Stückzinsen and the
+  dividend year stay unsettled. Coverage, stale-price, dividend and cross-listing tables in the
+  record.
+  - Reopen only with a source for the missing failures (1870s-1880s firm lists joined to these
+    prices), a hand-collection project.
+  - Lead's calls (Desktop lead 2026-12-07, at review): NO-GO accepted; sketch parked; reopen
+    only with a source for the failed 1870s/1880s firms (hand collection); the Leipzig June-1914
+    gap (107 series in June, none in July) is noted for any future use of these files.
+
+- DONE data-wide-4 (data survey, no try; `research/data-wide-4.md`, PR see branch `data-wide-4`):
+  fresh search for monthly multi-country history before 1970. **No free and open monthly panel of
+  20+ countries from 1900 exists**; the near-misses are private or unruled (Y1 an international
+  organisation's monthly statistics from 1948, browser only; Y2 a 70+-country FX and rates
+  collection to 1950, terms unclear; Y3 a 39-market monthly stock index set from the 1920s, only an
+  archive copy; Y4 an interwar 27-30-country set behind an account). Cached (open): BIS `WS_XRU`
+  exchange rates (192 economies; 11 monthly before 1950; before 1971 almost all pegs) and Kobe
+  MJ-MED (interwar Japan, JGB yields monthly 1928-1944). Fetch list items 15 (Statistics Canada
+  monthly rates 1934-) and 16 (Swedish monthly stocks and bonds, owner by hand). Private rows and
+  browser steps: `<private_dir>/data-wide-4.md` (the lead commits it).
+  - Lead 2026-12-08: "open by precedent" (author-posted, no licence) ACCEPTED as open for Kobe
+    MJ-MED and the Swedish files, matching the Goyal-Welch ruling. The Dropbox-hosted Swedish files
+    are fetched by the owner by hand (item 16; Dropbox robots blocks agents).
+  - Pending a CoS ruling, private until then: Y3 (archive copy of an author's unlicensed posting:
+    open?), Y1 (browser export; terms allow reuse but not bulk automated download), Y2 (terms
+    first).
+  - WIDER: `y3-audit-1` (if Y3 is ruled open and fetched: markets, months, gaps; statistics only).
+  - DEEPER (low): BIS FX as the open replacement for the quarantined FX history (data-long-3).
+
 - DONE eng-register-n (engineering, Lane queue 5(i); `research/eng-register-n.md`): the register
   now counts each `search` row at its stated N (`counts as <N> tries` in the Variant cell, the
   phrase all six existing rows use; a new search row without it stops the register) and counts
   rows identical in every cell once (kept in `tries.jsonl`, reported in `BAR.md`). `BAR.md`
-  regenerated (rows through 10:41): **N 1,448** (1,188 selectable + 248 search + 12 live), N_eff
+  regenerated (rows through 11:03): **N 1,448** (1,188 selectable + 248 search + 12 live), N_eff
   656, **pick bar z 4.78**; 42 exact duplicates ignored. Not 1,484: besides the six W105 note
   copies, 36 of the duplicates are identical selectable `baselines` re-runs (2026-11-12/13);
   keeping those as tries gives 1,484 / 673 / 4.79. No past verdict flips (no pick ever passed;
