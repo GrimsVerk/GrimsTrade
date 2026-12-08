@@ -837,7 +837,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 private-publish-2: private mode publishes no price-continuous fields (CoS ruling 17:30 UTC): book classes, state labels, salted commitments, monthly whole-percent performance, leak test; branch private-publish-2
+- private-publish-2 (2026-12-08, DONE, PR #483, not merged: needs an inverting review; private
+  mode stays off until the CoS passes the go): CoS ruling 17:30 UTC implemented in private mode
+  only (merges #467). Continuous books (ts_momentum, vol_target_spy, risk_parity,
+  preset_careful, own_vol_70) publish no per-day number; discrete books (buy_hold_btc,
+  buy_hold_spy, sixty_forty, equal_weight, xs_momentum, crypto_mean_reversion, preset_middle)
+  publish a state label; every book a salted sha256 commitment (records and salts in the desktop
+  private ledger); public summary monthly whole percent; state `marked_on` only. Leak tests
+  `tests/test_private_publish.py` (allowlist, non-interference, discrete threshold, yardsticks,
+  opening). Public-mode dry run byte-identical. Record `research/private-publish-2.md`.
+  Follow-ups: (a) inverting review incl. many label flips combined with the monthly cells;
+  (b) CoS: remedy for third-party checkability (openings to entitled parties); (c) in private
+  mode a live book's rule may not change in place (new name); (d) watch the reopen cost after
+  months of private days.
 
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code

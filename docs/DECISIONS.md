@@ -2,6 +2,23 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (private-publish-2, CoS ruling 17:30 UTC; runner change, private mode only, the
+  lead merges under the runner rule after an inverting review; private mode stays off until the
+  CoS passes the go): **in private mode nothing public is a continuous function of a P2 price.**
+  Books are classed (`strategies.DISCRETE` / `CONTINUOUS`). Per day a continuous book publishes
+  no weight, unit, cash, equity or reason; a discrete book publishes its state label (weights as
+  small fractions, `publish.state_label`, which refuses any other weight); every book publishes a
+  salted sha256 commitment of its full decision record (salt: HMAC under the key derived from the
+  market-data secret; record and salt kept in the desktop's private ledger, `openings.jsonl`;
+  opening recipe in docs/data-sources.md). The public state keeps `marked_on` only (no fill
+  count). The public summary is whole-percent returns per book and calendar month (yardsticks
+  too); no daily or weekly figure, rank, lead or sureness words. **Consequence:** the runner
+  replays by re-running each earlier private line's strategy and checking it against its
+  commitment, so a live book's rule may not change in place in private mode (a changed rule is
+  a new book). Supersedes review-444's whole-percent weights as the end state (the private
+  record still trades whole percent). Leak tests: `tests/test_private_publish.py`. Public mode
+  byte-identical (dry run in `research/private-publish-2.md`, which also says what the public
+  trail loses and proposes openings to entitled parties as the remedy for checkability).
 - 2026-12-08 (review-444, post-merge review of #444; runner change, the lead merges under the
   runner rule): **private mode trades and records whole-percent weights** (`publish.coarse`:
   each weight rounded down to 1%, the lost percents of the total given back to the largest
