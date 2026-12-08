@@ -34,8 +34,13 @@ TICKERS = [
     "DBV", "QSPIX",
 ]  # fmt: skip
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # for p0held under python -I
+
 
 def get(url: str) -> bytes:
+    from p0held import refuse as refuse_p0  # p0-held-copy-1: no request to the old price host
+
+    refuse_p0(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(4):
         try:
