@@ -1,7 +1,9 @@
 # Keyless alternatives to Yahoo Finance for the daily runner (yahoo-alt-1, 2026-12-07)
 
 Status: done 2026-12-07. The plan ("Why" to "Method") was pushed before the first request
-(commit cf3e3e9); the findings and the recommendation follow it.
+(commit cf3e3e9); the findings and the recommendation follow it. Recommendations 1 (bill rate:
+Treasury primary, H.15 fallback) and 5 (remove Stooq) were built by eng-runner-1 the same day
+(DECISIONS, 2026-12-07); 2-4 stay open.
 
 ## Why
 
