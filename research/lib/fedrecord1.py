@@ -607,7 +607,7 @@ def real() -> None:
     row("1", "dose: tone level", stat_pairs(data.c10, [(e.pos, e.level) for e in ev]))
     row("2", "20-year par bond (H.15 20-year; windows with data)", stat_pairs(data.c20, pairs))
     row("3", "1-year par bond", stat_pairs(data.c1, pairs))
-    fdays, mkt = ps.load_french()
+    fdays, mkt = ps.load_french(pc.cache_root())
     fidx = {d: i for i, d in enumerate(fdays)}
     cm = ps.cumsum0(np.concatenate([[np.nan], mkt[1:]]))
     xs = [e.dose for e in ev if data.days[e.pos] in fidx]
