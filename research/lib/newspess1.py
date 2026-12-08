@@ -158,7 +158,10 @@ def fit(
     ctrl: Sequence[str] = CTRL,
 ) -> tuple[float, float, int]:
     """(b, t, rows): y = a + b dose + controls, Newey-West 5 session lags.
-    The one code path for every cell, true and placebo."""
+    The one code path for every cell, true and placebo. Fewer than 30 rows: NaN (a cell with
+    no rows, e.g. a half outside the gate span)."""
+    if len(rows) < 30:
+        return math.nan, math.nan, len(rows)
     idx = np.array(rows)
     cols = [np.ones(len(idx)), dose[idx]] + [arr[c][idx] for c in ctrl]
     beta, tt, n = e11.ols_dk(cols, y[idx], idx, LAGS)
