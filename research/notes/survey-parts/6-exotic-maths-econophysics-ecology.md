@@ -244,7 +244,7 @@ Beyond D6 I found no out-of-sample, after-cost study of a Hurst-based momentum/m
 
 ### F3. Diks, Hommes, Wang (2019), "Critical slowing down as an early warning signal for financial crises?" `[opened: full text of the 2015 working-paper version]`
 - URL (working paper, opened): https://cendef.uva.nl/binaries/content/assets/subsites/amsterdam-school-of-economics/amsterdam-school-of-economics-research-institute/cendef/working-papers-2015/tipping.pdf ; published in Empirical Economics 57(4), 1201-1228, DOI 10.1007/s00181-018-1527-3 (publisher page not opened).
-- Sample: daily S&P 500, NASDAQ, Hang Seng (Datastream, May 1986 to May 2011), TED spread, VIX. Windows of 80 to 500 days before each event; rolling window half the sample; detrending bandwidth 10 (20 as a check).
+- Sample: daily S&P 500, NASDAQ, Hang Seng (a commercial database, May 1986 to May 2011), TED spread, VIX. Windows of 80 to 500 days before each event; rolling window half the sample; detrending bandwidth 10 (20 as a check).
 - Kendall tau for AR(1) / ACF(1) / variance (working-paper Table 2 and figures): 1987 S&P 500: 0.718 / 0.685 / 0.259. 2000 NASDAQ: 0.501 / 0.478 / 0.343. 2008 S&P 500: -0.503 / -0.470 / +0.354. 2008 TED spread: 0.699 / 0.705 / -0.441. 1997 Hang Seng: all three positive, between about 0.33 and 0.46. VIX 2008: 0.463 / 0.446 / -0.149 (variance not significant).
 - Conclusion (published abstract): evidence for critical slowing down before Black Monday 1987; mixed or insignificant for the later crises.
 - Critique: the analysed window ends at a crash date known in hindsight and is as short as 200 days; signs flip between series for the same crisis (2008). Together with F2, the autocorrelation half of the ecology toolkit does not carry over to markets.

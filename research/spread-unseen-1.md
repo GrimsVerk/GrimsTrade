@@ -75,7 +75,7 @@ and cannot change the verdict.
 raises t to +4.07. Two caveats, besides W79's failure, keep this from being a finding: the #272 regime line
 flags JP (the spread and the bond excess both fell after 2008, the side that favours b > 0;
 descriptive, never a kill), and the JP cash leg is the 1-year zero (the dose's own short end),
-so outcome and dose share y1. tp-country-1's post hoc OECD par cells (CA, CH, GB,
+so outcome and dose share y1. tp-country-1's post hoc publisher A par cells (CA, CH, GB,
 US 1995-2024) showed the same sign; JP is the first sample where a carded leg's conditions all
 held, but a leg is not a gate and licenses nothing.
 

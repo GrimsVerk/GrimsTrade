@@ -39,7 +39,7 @@ calendars (W13), survey methodology (W24, forecaster dispersion), computational 
 "heavily studied, fails unseen"; it is not listed again here), attention (wide-3,
 `attention-peak`). Searched in `research/` on 2026-11-24 for: aviation, airline, plane crash,
 lottery, jackpot, skyscraper, MY ratio, middle-aged, birth, fertil, daylight, Kamstra,
-Michigan, consumer sentiment, Malmendier, Chronicling, narrative, doomsday, shooting,
+publisher G, consumer sentiment, Malmendier, Chronicling, narrative, doomsday, shooting,
 Kaplanski. No hit, except `lottery` (an unrelated word in `rl-5.md`) and BLS work stoppages
 (data-wide-1: the BLS server answers scripts with 403).
 
@@ -85,7 +85,7 @@ lottery's Powerball CSV: draw dates, numbers and multipliers, **no jackpot colum
   population-weighted lifetime return (age pyramid x past returns) should predict demand.
 - **P10 `consumer-sentiment`** (survey psychology). High consumer confidence marks optimism
   that later corrects (Lemmon and Portniaguina, RFS 2006, sample to 2002 `[memory]`):
-  University of Michigan index, monthly from 1952, contrarian.
+  publisher G index, monthly from 1952, contrarian.
 - **P11 `skyscraper-index`** (economic history of building booms). Record-tall buildings are
   completed at the top of credit booms (Lawrence 1999 `[memory]`); a new record height signals
   a coming crash.
@@ -210,7 +210,7 @@ a strategy.** Held-out year untouched. Table: `results/air-disaster-mood.md`.
 - **The event list sees only a faint version of the published effect even in the paper's own
   years**: GSPC 1950-2007, 414 accidents, dose t -1.52 (rank 8 of 41 with its own placebos;
   binary -2.05), and no reversal there either (-1.23, the wrong sign). This list is not the
-  paper's (its criteria are unknown here, and it used CRSP, not a price index), so this is a
+  paper's (its criteria are unknown here, and it used a commercial database, not a price index), so this is a
   look, not a failed replication.
 - **Shown cells with |t| near 2 are noted only**: GLD +1.96 (a flight-to-gold reading) is 1 of
   13 shown cells; TLT, the other safe haven, has the wrong sign (-0.94).

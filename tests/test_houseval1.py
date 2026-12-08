@@ -37,7 +37,7 @@ def test_known_release_needs_label_lag_and_modified_date() -> None:
 def test_sheet_series_reads_named_columns_by_period() -> None:
     rows = [
         ["note"],
-        [" ", "Australia", "Austria?", "US", "Spain", "OECD"],
+        [" ", "Australia", "Austria?", "US", "Spain", "Aggregate"],
         ["1975:Q1", 50.0, 1.0, 40.0, None, 9.0],
         ["1975:Q2", 51.0, 1.0, 41.0, 30.0, 9.0],
         ["", None],
@@ -45,7 +45,7 @@ def test_sheet_series_reads_named_columns_by_period() -> None:
     s = hv.sheet_series(rows)
     assert s["AU"] == {h.qi(1975, 1): 50.0, h.qi(1975, 2): 51.0}
     assert s["ES"] == {h.qi(1975, 2): 30.0}
-    assert "OECD" not in s and set(s) == {"AU", "US", "ES"}
+    assert "Aggregate" not in s and set(s) == {"AU", "US", "ES"}
 
 
 def test_hp_gap_of_a_straight_line_is_zero_and_p2r_gap_sign() -> None:

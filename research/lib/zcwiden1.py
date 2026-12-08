@@ -304,10 +304,10 @@ def il_zero() -> Curve:  # pragma: no cover - needs the cache
     return parse_boi_csv((d / "zcm.csv").read_text(encoding="utf-8-sig"))
 
 
-def _riksbank_jp5() -> dict[int, float]:  # pragma: no cover - needs the cache
-    """Riksbank SWEA JP 5-year benchmark (zc-curve-1's cache, third-party source)."""
+def _p11_jp5() -> dict[int, float]:  # pragma: no cover - needs the cache
+    """P11 JP 5-year benchmark (zc-curve-1's cache, third-party source)."""
     p = zc.root() / "se" / "JPGVB5Y.json"
-    return zc.month_end(zc.parse_swea(p.read_text(encoding="utf-8")))
+    return zc.month_end(zc.parse_p11(p.read_text(encoding="utf-8")))
 
 
 def main() -> None:  # pragma: no cover - needs the cache
@@ -343,11 +343,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     print("|---|---:|---:|---:|---:|")
     z5 = {m: c[5.0] for m, c in zero.items() if 5.0 in c}
     p5 = {m: semi_to_cont(c[5.0]) for m, c in par.items() if 5.0 in c}
-    rb = _riksbank_jp5()
+    rb = _p11_jp5()
     for lab, x, y in (
         ("JP zero 5y vs MoF par 5y (continuous)", z5, p5),
-        ("JP zero 5y vs Riksbank JP 5y benchmark", z5, rb),
-        ("MoF par 5y (continuous) vs Riksbank JP 5y benchmark", p5, rb),
+        ("JP zero 5y vs P11 JP 5y benchmark", z5, rb),
+        ("MoF par 5y (continuous) vs P11 JP 5y benchmark", p5, rb),
     ):
         n, lv, dc, md = overlap(x, y)
         print(f"| {lab} | {n} | {lv:.4f} | {dc:.4f} | {md:+.3f} |")

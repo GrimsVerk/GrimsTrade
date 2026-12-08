@@ -230,12 +230,12 @@ second independent review (2026-11-12, 06:35 to 07:00 UTC); a third, narrow revi
 
 ### D6. The ETF fallback source does not work (medium, for "runs without anyone")
 
-- **What:** on 2026-11-12 `https://stooq.com/q/d/l/?s=spy.us&i=d` answered HTTP 200 with a
+- **What:** on 2026-11-12 P9's CSV endpoint for SPY answered HTTP 200 with a
   JavaScript "verify your browser" page instead of CSV. The code treats that as a failed source
   (good, and pinned by a test), so the ETFs have one working source. If Yahoo blocks GitHub's
   runners, ETF prices stop.
-- **Evidence:** live probe; `tests/test_audit_data.py::test_stooq_browser_check_page_is_an_error_not_data`.
-- **Proposed fix:** a second real ETF source. Alpaca's free data is in the BACKLOG; it needs a
+- **Evidence:** live probe; `tests/test_audit_data.py::test_a_browser_check_page_is_an_error_not_data`.
+- **Proposed fix:** a second real ETF source. P2's free data is in the BACKLOG; it needs a
   key stored as an Actions secret, which is the owner's call.
 
 ### L13. Old code can still write the record (medium, half fixed; second review)
@@ -612,8 +612,8 @@ running it before it was fixed.
 - **D5. The record did not say where a bar came from.** When Kraken fails the bar comes from
   Coinbase, another exchange with slightly other prices (2026-11-10 BTC: open 75,253.1 vs
   75,257.8, low 72,584.6 vs 72,643.5, about 8 basis points apart at worst). When Yahoo fails it
-  would come from Stooq, whose history is, as far as I know, dividend-adjusted where Yahoo's is
-  raw (unverified: Stooq is unreachable). Now every run appends to `data/sources.jsonl` which
+  would come from P9, whose history is, as far as I know, dividend-adjusted where Yahoo's is
+  raw (unverified: P9 is unreachable). Now every run appends to `data/sources.jsonl` which
   source supplied which days of which symbol. The runs before this fix used Kraken and
   Yahoo (the stored values match those sources' formats and my live probes).
   `tests/test_audit_data.py::test_the_record_says_which_source_each_bar_came_from`.

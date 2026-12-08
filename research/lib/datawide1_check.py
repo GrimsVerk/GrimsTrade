@@ -248,7 +248,7 @@ def portwatch() -> None:
             a = f["attributes"]
             per.setdefault(a["portname"], []).append(date.fromisoformat(a["date"]))
             rows += 1
-    say("## 7. IMF PortWatch daily chokepoint transits")
+    say("## 7. publisher B's port-call tracker daily chokepoint transits")
     say()
     say(f"Snapshot `{folder.name}`: {rows:,} rows, {len(per)} chokepoints.")
     say()

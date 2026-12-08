@@ -1,6 +1,7 @@
 """e4-indep-1 data and assembly (research/lib/e4indep1*.py; card research/cards/e4-indep-1.md).
 
-- NBER rectdata and French country files parse to the right months; "." and -99.99 are gaps.
+- Publisher D rectangular files and French country files parse to the right months; "." and
+  -99.99 are gaps.
 - A gap in the months splits a series into segments; returns are labelled by their end month.
 - A market's scored returns are its counted segments run by pooled-2's frozen monthly code,
   concatenated unchanged; segments too short to count are dropped.
@@ -40,10 +41,10 @@ def mods() -> tuple[Any, Any, Any]:
     return ed, ei, qc
 
 
-def test_parse_nber_skips_missing(mods: tuple[Any, Any, Any]) -> None:
+def test_parse_p15_skips_missing(mods: tuple[Any, Any, Any]) -> None:
     ed, _, _ = mods
     text = "1914    6 8.1300\n1914    7 7.6800\n1914    8 .\n1914   12 7.3500\nc comment\n"
-    lv = ed.parse_nber(text)
+    lv = ed.parse_p15(text)
     assert lv == {ed.mi(1914, 6): 8.13, ed.mi(1914, 7): 7.68, ed.mi(1914, 12): 7.35}
     segs = ed.segments(lv)
     assert [len(s) for s in segs] == [2, 1]
@@ -70,11 +71,14 @@ def test_parse_french_mkt_first_block_only(mods: tuple[Any, Any, Any]) -> None:
     assert out == {ed.mi(2025, 9): pytest.approx(0.015)}
 
 
-def test_build_concatenates_frozen_runs(mods: tuple[Any, Any, Any], tmp_path: Path) -> None:
+def test_build_concatenates_frozen_runs(
+    mods: tuple[Any, Any, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     ed, ei, qc = mods
     np = pytest.importorskip("numpy")
     rng = np.random.default_rng(1)
-    d = tmp_path / "e4-indep-1" / "nber"
+    monkeypatch.setattr(ed, "rect_dir", lambda: "pubd")
+    d = tmp_path / "pubd"
     d.mkdir(parents=True)
     lines = []
     lv = 100.0
@@ -86,10 +90,10 @@ def test_build_concatenates_frozen_runs(mods: tuple[Any, Any, Any], tmp_path: Pa
         for m in range(1, 13):
             lines.append(f"{y} {m:4d} {100 + m:.4f}")
     (d / "m99999.dat").write_text("\n".join(lines) + "\n")
-    spec = ei.Spec("ZZ", "P4", "nber:m99999", 1, None, ed.CUT)
+    spec = ei.Spec("ZZ", "P4", "p15:m99999", 1, None, ed.CUT)
     ms, log = ei.build(tmp_path, [spec])
     assert [row["counted"] for row in log] == [True, False]
-    seg = ed.seg_returns("ZZ", ed.segments(ed.nber(tmp_path, "m99999"))[0], 1)
+    seg = ed.seg_returns("ZZ", ed.segments(ed.p15(tmp_path, "m99999"))[0], 1)
     ref = qc.run_monthly("ZZ", "P4", seg.months, np.array(seg.r), 1, ei.COST)
     assert len(ms) == 1
     for r in ei.RULES2:

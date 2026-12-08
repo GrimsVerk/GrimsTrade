@@ -10,6 +10,10 @@
 
 Never edit them by hand. Cards: `research/register-1.md` to `research/register-4.md`.
 
+Counting (eng-register-n, `research/eng-register-n.md`): rows identical in every cell count once
+(kept in `tries.jsonl`, reported in `BAR.md`); a `search` row counts at the N its Variant cell
+states as `counts as <N> tries` (required; the register stops without it).
+
 ## The returns store (`returns/`, register-4)
 
 One gzip CSV per family (the register's `Idea`; the live strategies are `live`), one row per

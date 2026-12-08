@@ -2,6 +2,32 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
+  `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
+  gate cards committed after this entry; no past gate is re-scored; counts unchanged.
+  **Scope** (only the sized designs): one outcome series; monthly rows with a 3- or 12-month
+  outcome, or weekly rows; dose lag-1 acf on the gate rows >= 0.9; at least 24 gate rows on each
+  side of 2009-01-01. **Gates with a 1-month outcome stay on the status-quo rule (SQ-both) until a
+  lane sizes (b) there.** **Rule:** a gate in scope that passes SQ-both fails if both hold:
+  (STEP) |Delta_x| >= 0.5 and the dose's least-squares single mean break over the gate rows (each
+  segment at least 15% of the rows) lies within 24 months (104 weeks) of 2009-01-01; (FLAG)
+  #272's regime line at 2009-01-01 flags on the predicted side: |Delta_x| >= 0.25, |Delta_y| >=
+  0.10 and sign(Delta_x Delta_y) = the predicted sign. Delta = (mean on rows from 2009-01-01 minus
+  mean on earlier rows) / SD over all gate rows; x the dose, y the outcome. The record prints STEP,
+  FLAG and the break date (helper: `gatenull6.regime_step_check`, printed by `dry_run_line(..., step=...)`; lane eng-stepflag-1). Kill-only: it never adds a pass. Code:
+  `research/lib/regimenull4.py` (`step_mask`, `flag_mask`, `ls_break`). **Why:** on the sized
+  class (D46, D46f, M44, M47, M48, M49, D88, M43, M72, M77, M79J) it keeps every null rate at or
+  under 7.5% (largest 7.0%, D88 S, where it never acts; M44 S 6.5% on two seeds) at a power cost of
+  at most 4.4 points (W72's rows), while SQ-both reaches 9.0-13.5% on 2009-step nulls. **Accepted
+  cost:** when a real effect comes with a 2009 dose step, (b) costs much more power (PS cells: M44
+  29.8 -> 19.3, M47 26.3 -> 14.6, M77 PS- 76.5 -> 44.0); such an effect cannot be told apart from
+  a regime artifact by these gates, and the rule accepts that. **Limits:** not sized on 1-month
+  outcomes (hence the scope); weekly gates whose rows start in 2008 are untouched (the break
+  trim puts the earliest break past the 104-week window, so STEP never fires); one seed per newly
+  sized design (D88, M43, M72, M77, M79J; M44 and M49 on two). Records: `research/regime-null-4.md`,
+  `research/regime-null-5.md`.
+  Clarification (desktop lead, review of eng-stepflag-1): on weekly rows "from 2009-01-01" means
+  from the grid week of the cut (`regimenull2.wk`, Saturday 2008-12-27), as in the sized code.
 - 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
   now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
   17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the
@@ -54,7 +80,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   third-party publishers only after their own terms are read. (4) **Recorded verdicts stand** as
   historical records; none is re-scored. The 22 cached copies of H.15 series equal the Board's release file
   on every day (`research/fred-exit-1.md` section 4); records that read third-party series via
-  FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged there, and
+  FRED (BIS, publishers A-D, Eurostat, publishers E-G) are flagged there, and
   none of the current claims rests on one (W53 and W73, the kill-only passes among them, were
   killed by their replications). W99 is dead already (R99 failed, PR #405); its verdict rested on
   H.8 copies held from FRED and ALFRED, and no W99 re-run is planned. A record whose inputs are
@@ -74,15 +100,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   2026-12-07" where they stand. Data sources: only as robots.txt and the terms allow; otherwise
   another free source or an allowed way; a disallowed use is never kept.
 
-- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **Yale ICF data (International
-  Center for Finance at Yale: London Investor's Monthly Manual, NYSE 1815-1925, St Petersburg)
-  may be used for rule tests.** The owner accepts Yale's terms ("supplied solely for academic
+- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **P1 data (International
+  Center for Finance at P1: London listings, NYSE 1815-1925, St Petersburg)
+  may be used for rule tests.** The owner accepts P1's terms ("supplied solely for academic
   research purposes; any commercial use or redistribution without the authorization of the
-  authors and the International Center for Finance at Yale is prohibited") on these conditions:
+  authors and the P1's publisher is prohibited") on these conditions:
   use is non-commercial research only (fake-money rule tests; only statistics are published);
   raw files are never committed or redistributed (local cache only); every record that uses the
-  data cites Yale ICF as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
-  the owner decides"). The Yale lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
+  data cites P1 as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
+  the owner decides"). The P1 lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
   are queued.
 
 - 2026-12-07 (owner ruling via the Chief of Staff, written down by lane `owner-list-1`): **a
@@ -149,10 +175,10 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   mid-month). Counts unchanged: no try, gate or mechanism.
 
 - 2026-12-07 (lane `eng-runner-1`, agents' call under the owner's 2026-12-07 rule; source
-  change noted for the record): **the ETF bars have no fallback source any more: the Stooq
-  fallback is removed.** Why: `stooq.com/robots.txt` disallows every agent but two search
+  change noted for the record): **the ETF bars have no fallback source any more: the P9
+  fallback is removed.** Why: P9's robots.txt disallows every agent but two search
   engines, and the runner asked it on every run that found no new session at Yahoo (it answered
-  Actions with a bot-check page and never served a stored row: 0 `stooq` lines in
+  Actions with a bot-check page and never served a stored row: 0 P9 lines in
   `data/sources.jsonl`; yahoo-alt-1, `docs/yahoo-alternatives.md`). A disallowed use is not kept.
   Failure policy unchanged (2026-11-25 entry, `run_daily` docstring): Yahoo failing for an ETF is
   one problem line (`SPY: all sources failed: yahoo: ...`), nothing is stored for it, the rest
@@ -235,7 +261,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   Chief of Staff's browser agent, by eye, with no scraping or automated download (owner ruling
   2026-12-07: sites that refuse scripts are read through the browser agent). No allowed scripted
   source existed: BlackRock's terms forbid automated access; Nasdaq's quote API and Data Link are
-  disallowed by robots.txt; the Alpaca account's licence forbids redistribution and feeding its
+  disallowed by robots.txt; the P2 account's licence forbids redistribution and feeding its
   data to AI tools; no US press release was found, and SEC filings show fund distributions only
   in the periodic reports, months later. The figure had first been read from a copy of the issuer
   page fetched by script, which was not an allowed use; that copy is deleted and is not the

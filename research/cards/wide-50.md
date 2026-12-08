@@ -186,7 +186,7 @@ surrogates (when gating).
 0.024, far above the bar 0.00078. A pass is a lead to replicate, never a strategy input.
 
 **Replication R81 (fixed now, run only after a pass, carded before its data is read):** the same
-rule on the manufacturing capacity-utilisation rates of the other G7 economies (OECD business
+rule on the manufacturing capacity-utilisation rates of the other G7 economies (publisher A business
 tendency surveys, quarterly, through FRED) against the French country market returns.
 
 ## Shown, not gating

@@ -27,7 +27,7 @@ either way.
 
 ## Data
 
-zc-curve-1's cache (`zccurve1.curve`): JP (MoF par), SE (Riksbank benchmarks), DE (Riksbank
+zc-curve-1's cache (`zccurve1.curve`): JP (MoF par), SE (P11 benchmarks), DE (P11
 foreign benchmarks), NO (Norges Bank synthetic par to 2018-12, generic from 2019-01); W66's cached
 3-month rates (`inflmemxc1.load()`; DE from 1950, JP 1953, NO 1979, SE 1955). 5-year and 10-year
 month-end yields; trade months DE 1987-03, JP 1986-08, NO 1985-04, SE 1987-02, all to 2025-09.
@@ -105,9 +105,9 @@ The card guessed t between -1.0 and +2.5 (**right**: +1.25), shifted rank middle
   differences (corr with the slope -0.05); W76's zero carry was a different signal in that sense
   (corr -0.52 with the slope). "Not confirmed" is therefore partly "a different carry measure";
   the card fixed this measure in advance (W76's card did too).
-- Riksbank benchmark switches (SE, DE) are not checked switch by switch; the 5-SD jump count (DE 1,
+- P11 benchmark switches (SE, DE) are not checked switch by switch; the 5-SD jump count (DE 1,
   JP 1) and the winsorised cell (t +0.91) say they do not drive the result.
-- DE's Riksbank series are third-party (Refinitiv) data with unchecked reuse terms (zc-curve-1);
+- DE's P11 series are third-party (commercial vendor) data with unchecked reuse terms (zc-curve-1);
   statistics only are published here, no levels.
 - With four countries the relative outcome of one country is minus a third of the others' sum: the
   same thin cross-section as W76 (S null 14.1% past |2|).

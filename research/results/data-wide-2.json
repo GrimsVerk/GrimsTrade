@@ -1,7 +1,7 @@
 {
  "table": [
   {
-   "source": "Yale IMM government bonds 1869-1929",
+   "source": "P1 government bonds 1869-1929",
    "series": 77,
    "months": 32175,
    "new_market_years": 2666,
@@ -12,7 +12,7 @@
    "falls_pre1927": 82
   },
   {
-   "source": "Yale IMM common stocks 1869-1929 (file truncated)",
+   "source": "P1 common stocks 1869-1929 (file truncated)",
    "series": 50,
    "months": 20318,
    "new_market_years": 1382,
@@ -23,7 +23,7 @@
    "falls_pre1927": 78
   },
   {
-   "source": "Yale IMM government bonds, 3+ quotes a month",
+   "source": "P1 government bonds, 3+ quotes a month",
    "series": 49,
    "months": 15402,
    "new_market_years": 1271,
@@ -45,7 +45,7 @@
    "falls_pre1927": 4
   },
   {
-   "source": "Yale IMM common stocks, 3+ quotes a month",
+   "source": "P1 common stocks, 3+ quotes a month",
    "series": 23,
    "months": 8606,
    "new_market_years": 579,
@@ -78,7 +78,7 @@
    "falls_pre1927": 2
   },
   {
-   "source": "Yale NYSE 1815-1925",
+   "source": "P1 NYSE 1815-1925",
    "series": 1,
    "months": 1331,
    "new_market_years": 56,
@@ -89,7 +89,7 @@
    "falls_pre1927": 2
   },
   {
-   "source": "Yale St Petersburg SE 1865-1917",
+   "source": "P1 St Petersburg SE 1865-1917",
    "series": 1,
    "months": 597,
    "new_market_years": 50,
@@ -145,9 +145,9 @@
   }
  ],
  "detail": {
-  "Yale IMM government bonds 1869-1929": [
+  "P1 government bonds 1869-1929": [
    {
-    "name": "IMM Government Bond VEN",
+    "name": "P1 Government Bond VEN",
     "asset": "bond",
     "market": "VEN",
     "first": "1869-02",
@@ -161,7 +161,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Government Bond MUS",
+    "name": "P1 Government Bond MUS",
     "asset": "bond",
     "market": "MUS",
     "first": "1869-02",
@@ -175,7 +175,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond ATG",
+    "name": "P1 Government Bond ATG",
     "asset": "bond",
     "market": "ATG",
     "first": "1894-11",
@@ -189,7 +189,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond NZL",
+    "name": "P1 Government Bond NZL",
     "asset": "bond",
     "market": "NZL",
     "first": "1869-02",
@@ -203,7 +203,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond AUS",
+    "name": "P1 Government Bond AUS",
     "asset": "bond",
     "market": "AUS",
     "first": "1869-02",
@@ -217,7 +217,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ARG",
+    "name": "P1 Government Bond ARG",
     "asset": "bond",
     "market": "ARG",
     "first": "1869-02",
@@ -231,7 +231,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond GBR",
+    "name": "P1 Government Bond GBR",
     "asset": "bond",
     "market": "GBR",
     "first": "1869-02",
@@ -245,7 +245,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CAN",
+    "name": "P1 Government Bond CAN",
     "asset": "bond",
     "market": "CAN",
     "first": "1869-02",
@@ -259,7 +259,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond DNK",
+    "name": "P1 Government Bond DNK",
     "asset": "bond",
     "market": "DNK",
     "first": "1869-05",
@@ -273,7 +273,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond NLD",
+    "name": "P1 Government Bond NLD",
     "asset": "bond",
     "market": "NLD",
     "first": "1869-02",
@@ -287,7 +287,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond ZAF",
+    "name": "P1 Government Bond ZAF",
     "asset": "bond",
     "market": "ZAF",
     "first": "1869-02",
@@ -301,7 +301,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond GRE",
+    "name": "P1 Government Bond GRE",
     "asset": "bond",
     "market": "GRE",
     "first": "1869-02",
@@ -315,7 +315,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Government Bond IND",
+    "name": "P1 Government Bond IND",
     "asset": "bond",
     "market": "IND",
     "first": "1869-02",
@@ -329,7 +329,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond RUS",
+    "name": "P1 Government Bond RUS",
     "asset": "bond",
     "market": "RUS",
     "first": "1869-02",
@@ -343,7 +343,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond AUT",
+    "name": "P1 Government Bond AUT",
     "asset": "bond",
     "market": "AUT",
     "first": "1869-02",
@@ -357,7 +357,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond BRB",
+    "name": "P1 Government Bond BRB",
     "asset": "bond",
     "market": "BRB",
     "first": "1895-06",
@@ -371,7 +371,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond DEU",
+    "name": "P1 Government Bond DEU",
     "asset": "bond",
     "market": "DEU",
     "first": "1871-01",
@@ -385,7 +385,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond BEL",
+    "name": "P1 Government Bond BEL",
     "asset": "bond",
     "market": "BEL",
     "first": "1869-02",
@@ -399,7 +399,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond BOL",
+    "name": "P1 Government Bond BOL",
     "asset": "bond",
     "market": "BOL",
     "first": "1872-03",
@@ -413,7 +413,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond BRA",
+    "name": "P1 Government Bond BRA",
     "asset": "bond",
     "market": "BRA",
     "first": "1869-02",
@@ -427,7 +427,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond KEN",
+    "name": "P1 Government Bond KEN",
     "asset": "bond",
     "market": "KEN",
     "first": "1922-02",
@@ -441,7 +441,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond EGY",
+    "name": "P1 Government Bond EGY",
     "asset": "bond",
     "market": "EGY",
     "first": "1869-02",
@@ -455,7 +455,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Government Bond IRL",
+    "name": "P1 Government Bond IRL",
     "asset": "bond",
     "market": "IRL",
     "first": "1897-04",
@@ -469,7 +469,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond SDN",
+    "name": "P1 Government Bond SDN",
     "asset": "bond",
     "market": "SDN",
     "first": "1920-02",
@@ -483,7 +483,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond TZA",
+    "name": "P1 Government Bond TZA",
     "asset": "bond",
     "market": "TZA",
     "first": "1902-03",
@@ -497,7 +497,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond TUR",
+    "name": "P1 Government Bond TUR",
     "asset": "bond",
     "market": "TUR",
     "first": "1869-02",
@@ -511,7 +511,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond GUY",
+    "name": "P1 Government Bond GUY",
     "asset": "bond",
     "market": "GUY",
     "first": "1887-04",
@@ -525,7 +525,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond BGR",
+    "name": "P1 Government Bond BGR",
     "asset": "bond",
     "market": "BGR",
     "first": "1890-09",
@@ -539,7 +539,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond LKA",
+    "name": "P1 Government Bond LKA",
     "asset": "bond",
     "market": "LKA",
     "first": "1869-02",
@@ -553,7 +553,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CHN",
+    "name": "P1 Government Bond CHN",
     "asset": "bond",
     "market": "CHN",
     "first": "1877-07",
@@ -567,7 +567,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CHL",
+    "name": "P1 Government Bond CHL",
     "asset": "bond",
     "market": "CHL",
     "first": "1869-02",
@@ -581,7 +581,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond COL",
+    "name": "P1 Government Bond COL",
     "asset": "bond",
     "market": "COL",
     "first": "1869-02",
@@ -595,7 +595,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond CRI",
+    "name": "P1 Government Bond CRI",
     "asset": "bond",
     "market": "CRI",
     "first": "1871-07",
@@ -609,7 +609,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond CUB",
+    "name": "P1 Government Bond CUB",
     "asset": "bond",
     "market": "CUB",
     "first": "1869-02",
@@ -623,7 +623,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CZK",
+    "name": "P1 Government Bond CZK",
     "asset": "bond",
     "market": "CZK",
     "first": "1922-06",
@@ -637,7 +637,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ROU",
+    "name": "P1 Government Bond ROU",
     "asset": "bond",
     "market": "ROU",
     "first": "1869-02",
@@ -651,7 +651,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond POL",
+    "name": "P1 Government Bond POL",
     "asset": "bond",
     "market": "POL",
     "first": "1927-11",
@@ -665,7 +665,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond IDN",
+    "name": "P1 Government Bond IDN",
     "asset": "bond",
     "market": "IDN",
     "first": "1923-04",
@@ -679,7 +679,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ECU",
+    "name": "P1 Government Bond ECU",
     "asset": "bond",
     "market": "ECU",
     "first": "1869-02",
@@ -693,7 +693,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Government Bond FJI",
+    "name": "P1 Government Bond FJI",
     "asset": "bond",
     "market": "FJI",
     "first": "1881-06",
@@ -707,7 +707,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond FIN",
+    "name": "P1 Government Bond FIN",
     "asset": "bond",
     "market": "FIN",
     "first": "1915-02",
@@ -721,7 +721,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond FRA",
+    "name": "P1 Government Bond FRA",
     "asset": "bond",
     "market": "FRA",
     "first": "1869-02",
@@ -735,7 +735,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond GHA",
+    "name": "P1 Government Bond GHA",
     "asset": "bond",
     "market": "GHA",
     "first": "1902-08",
@@ -749,7 +749,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond GRD",
+    "name": "P1 Government Bond GRD",
     "asset": "bond",
     "market": "GRD",
     "first": "1892-09",
@@ -763,7 +763,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond GUA",
+    "name": "P1 Government Bond GUA",
     "asset": "bond",
     "market": "GUA",
     "first": "1869-04",
@@ -777,7 +777,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Government Bond USA",
+    "name": "P1 Government Bond USA",
     "asset": "bond",
     "market": "USA",
     "first": "1869-02",
@@ -791,7 +791,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond HKG",
+    "name": "P1 Government Bond HKG",
     "asset": "bond",
     "market": "HKG",
     "first": "1890-03",
@@ -805,7 +805,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond HON",
+    "name": "P1 Government Bond HON",
     "asset": "bond",
     "market": "HON",
     "first": "1869-02",
@@ -819,7 +819,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond HUN",
+    "name": "P1 Government Bond HUN",
     "asset": "bond",
     "market": "HUN",
     "first": "1872-02",
@@ -833,7 +833,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond ISL",
+    "name": "P1 Government Bond ISL",
     "asset": "bond",
     "market": "ISL",
     "first": "1922-03",
@@ -847,7 +847,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond NGA",
+    "name": "P1 Government Bond NGA",
     "asset": "bond",
     "market": "NGA",
     "first": "1906-08",
@@ -861,7 +861,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ITA",
+    "name": "P1 Government Bond ITA",
     "asset": "bond",
     "market": "ITA",
     "first": "1869-02",
@@ -875,7 +875,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond JAM",
+    "name": "P1 Government Bond JAM",
     "asset": "bond",
     "market": "JAM",
     "first": "1879-06",
@@ -889,7 +889,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond JPN",
+    "name": "P1 Government Bond JPN",
     "asset": "bond",
     "market": "JPN",
     "first": "1870-08",
@@ -903,7 +903,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond LBR",
+    "name": "P1 Government Bond LBR",
     "asset": "bond",
     "market": "LBR",
     "first": "1874-01",
@@ -917,7 +917,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond MEX",
+    "name": "P1 Government Bond MEX",
     "asset": "bond",
     "market": "MEX",
     "first": "1869-02",
@@ -931,7 +931,7 @@
     "falls_pre1927": 6
    },
    {
-    "name": "IMM Government Bond MNE",
+    "name": "P1 Government Bond MNE",
     "asset": "bond",
     "market": "MNE",
     "first": "1915-12",
@@ -945,7 +945,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond URY",
+    "name": "P1 Government Bond URY",
     "asset": "bond",
     "market": "URY",
     "first": "1871-12",
@@ -959,7 +959,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond MAR",
+    "name": "P1 Government Bond MAR",
     "asset": "bond",
     "market": "MAR",
     "first": "1869-02",
@@ -973,7 +973,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond NIC",
+    "name": "P1 Government Bond NIC",
     "asset": "bond",
     "market": "NIC",
     "first": "1887-04",
@@ -987,7 +987,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond NOR",
+    "name": "P1 Government Bond NOR",
     "asset": "bond",
     "market": "NOR",
     "first": "1877-01",
@@ -1001,7 +1001,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond PRY",
+    "name": "P1 Government Bond PRY",
     "asset": "bond",
     "market": "PRY",
     "first": "1872-01",
@@ -1015,7 +1015,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond IRN",
+    "name": "P1 Government Bond IRN",
     "asset": "bond",
     "market": "IRN",
     "first": "1915-02",
@@ -1029,7 +1029,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond PER",
+    "name": "P1 Government Bond PER",
     "asset": "bond",
     "market": "PER",
     "first": "1869-02",
@@ -1043,7 +1043,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond PRT",
+    "name": "P1 Government Bond PRT",
     "asset": "bond",
     "market": "PRT",
     "first": "1869-02",
@@ -1057,7 +1057,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond ZWE",
+    "name": "P1 Government Bond ZWE",
     "asset": "bond",
     "market": "ZWE",
     "first": "1924-06",
@@ -1071,7 +1071,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond SLV",
+    "name": "P1 Government Bond SLV",
     "asset": "bond",
     "market": "SLV",
     "first": "1891-02",
@@ -1085,7 +1085,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond DOM",
+    "name": "P1 Government Bond DOM",
     "asset": "bond",
     "market": "DOM",
     "first": "1869-12",
@@ -1099,7 +1099,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond SRB",
+    "name": "P1 Government Bond SRB",
     "asset": "bond",
     "market": "SRB",
     "first": "1898-02",
@@ -1113,7 +1113,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond THA",
+    "name": "P1 Government Bond THA",
     "asset": "bond",
     "market": "THA",
     "first": "1906-03",
@@ -1127,7 +1127,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond SLE",
+    "name": "P1 Government Bond SLE",
     "asset": "bond",
     "market": "SLE",
     "first": "1904-10",
@@ -1141,7 +1141,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond ESP",
+    "name": "P1 Government Bond ESP",
     "asset": "bond",
     "market": "ESP",
     "first": "1869-02",
@@ -1155,7 +1155,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Government Bond LCA",
+    "name": "P1 Government Bond LCA",
     "asset": "bond",
     "market": "LCA",
     "first": "1892-09",
@@ -1169,7 +1169,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond SGP",
+    "name": "P1 Government Bond SGP",
     "asset": "bond",
     "market": "SGP",
     "first": "1878-02",
@@ -1183,7 +1183,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond SWE",
+    "name": "P1 Government Bond SWE",
     "asset": "bond",
     "market": "SWE",
     "first": "1869-02",
@@ -1197,7 +1197,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond CHE",
+    "name": "P1 Government Bond CHE",
     "asset": "bond",
     "market": "CHE",
     "first": "1903-08",
@@ -1211,7 +1211,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond TTO",
+    "name": "P1 Government Bond TTO",
     "asset": "bond",
     "market": "TTO",
     "first": "1874-05",
@@ -1225,9 +1225,9 @@
     "falls_pre1927": 1
    }
   ],
-  "Yale IMM common stocks 1869-1929 (file truncated)": [
+  "P1 common stocks 1869-1929 (file truncated)": [
    {
-    "name": "IMM Common Stock RUS",
+    "name": "P1 Common Stock RUS",
     "asset": "stock",
     "market": "RUS",
     "first": "1869-02",
@@ -1241,7 +1241,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock GBR",
+    "name": "P1 Common Stock GBR",
     "asset": "stock",
     "market": "GBR",
     "first": "1869-02",
@@ -1255,7 +1255,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock CAN",
+    "name": "P1 Common Stock CAN",
     "asset": "stock",
     "market": "CAN",
     "first": "1869-02",
@@ -1269,7 +1269,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock EGY",
+    "name": "P1 Common Stock EGY",
     "asset": "stock",
     "market": "EGY",
     "first": "1869-02",
@@ -1283,7 +1283,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock AUS",
+    "name": "P1 Common Stock AUS",
     "asset": "stock",
     "market": "AUS",
     "first": "1869-02",
@@ -1297,7 +1297,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock NZL",
+    "name": "P1 Common Stock NZL",
     "asset": "stock",
     "market": "NZL",
     "first": "1869-02",
@@ -1311,7 +1311,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ROU",
+    "name": "P1 Common Stock ROU",
     "asset": "stock",
     "market": "ROU",
     "first": "1870-09",
@@ -1325,7 +1325,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock HKG",
+    "name": "P1 Common Stock HKG",
     "asset": "stock",
     "market": "HKG",
     "first": "1869-02",
@@ -1339,7 +1339,7 @@
     "falls_pre1927": 5
    },
    {
-    "name": "IMM Common Stock ZAF",
+    "name": "P1 Common Stock ZAF",
     "asset": "stock",
     "market": "ZAF",
     "first": "1869-02",
@@ -1353,7 +1353,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ARG",
+    "name": "P1 Common Stock ARG",
     "asset": "stock",
     "market": "ARG",
     "first": "1869-02",
@@ -1367,7 +1367,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Common Stock PER",
+    "name": "P1 Common Stock PER",
     "asset": "stock",
     "market": "PER",
     "first": "1915-08",
@@ -1381,7 +1381,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ESP",
+    "name": "P1 Common Stock ESP",
     "asset": "stock",
     "market": "ESP",
     "first": "1907-11",
@@ -1395,7 +1395,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock PRT",
+    "name": "P1 Common Stock PRT",
     "asset": "stock",
     "market": "PRT",
     "first": "1919-09",
@@ -1409,7 +1409,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock ETH",
+    "name": "P1 Common Stock ETH",
     "asset": "stock",
     "market": "ETH",
     "first": "1907-11",
@@ -1423,7 +1423,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock GRC",
+    "name": "P1 Common Stock GRC",
     "asset": "stock",
     "market": "GRC",
     "first": "1889-03",
@@ -1437,7 +1437,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock NGA",
+    "name": "P1 Common Stock NGA",
     "asset": "stock",
     "market": "NGA",
     "first": "1897-05",
@@ -1451,7 +1451,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock TUR",
+    "name": "P1 Common Stock TUR",
     "asset": "stock",
     "market": "TUR",
     "first": "1869-02",
@@ -1465,7 +1465,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Common Stock MUS",
+    "name": "P1 Common Stock MUS",
     "asset": "stock",
     "market": "MUS",
     "first": "1869-02",
@@ -1479,7 +1479,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Common Stock FRA",
+    "name": "P1 Common Stock FRA",
     "asset": "stock",
     "market": "FRA",
     "first": "1869-02",
@@ -1493,7 +1493,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock IRL",
+    "name": "P1 Common Stock IRL",
     "asset": "stock",
     "market": "IRL",
     "first": "1869-02",
@@ -1507,7 +1507,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock IND",
+    "name": "P1 Common Stock IND",
     "asset": "stock",
     "market": "IND",
     "first": "1869-02",
@@ -1521,7 +1521,7 @@
     "falls_pre1927": 6
    },
    {
-    "name": "IMM Common Stock BRA",
+    "name": "P1 Common Stock BRA",
     "asset": "stock",
     "market": "BRA",
     "first": "1869-02",
@@ -1535,7 +1535,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock IRN",
+    "name": "P1 Common Stock IRN",
     "asset": "stock",
     "market": "IRN",
     "first": "1869-02",
@@ -1549,7 +1549,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Common Stock MEX",
+    "name": "P1 Common Stock MEX",
     "asset": "stock",
     "market": "MEX",
     "first": "1869-02",
@@ -1563,7 +1563,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock AUT",
+    "name": "P1 Common Stock AUT",
     "asset": "stock",
     "market": "AUT",
     "first": "1872-06",
@@ -1577,7 +1577,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock USA",
+    "name": "P1 Common Stock USA",
     "asset": "stock",
     "market": "USA",
     "first": "1879-03",
@@ -1591,7 +1591,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock BOL",
+    "name": "P1 Common Stock BOL",
     "asset": "stock",
     "market": "BOL",
     "first": "1902-06",
@@ -1605,7 +1605,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock BEL",
+    "name": "P1 Common Stock BEL",
     "asset": "stock",
     "market": "BEL",
     "first": "1869-02",
@@ -1619,7 +1619,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock CHL",
+    "name": "P1 Common Stock CHL",
     "asset": "stock",
     "market": "CHL",
     "first": "1872-09",
@@ -1633,7 +1633,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock COL",
+    "name": "P1 Common Stock COL",
     "asset": "stock",
     "market": "COL",
     "first": "1893-08",
@@ -1647,7 +1647,7 @@
     "falls_pre1927": 6
    },
    {
-    "name": "IMM Common Stock VEN",
+    "name": "P1 Common Stock VEN",
     "asset": "stock",
     "market": "VEN",
     "first": "1874-03",
@@ -1661,7 +1661,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock URY",
+    "name": "P1 Common Stock URY",
     "asset": "stock",
     "market": "URY",
     "first": "1878-10",
@@ -1675,7 +1675,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock CRI",
+    "name": "P1 Common Stock CRI",
     "asset": "stock",
     "market": "CRI",
     "first": "1886-12",
@@ -1689,7 +1689,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Common Stock CUB",
+    "name": "P1 Common Stock CUB",
     "asset": "stock",
     "market": "CUB",
     "first": "1894-11",
@@ -1703,7 +1703,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock GUY",
+    "name": "P1 Common Stock GUY",
     "asset": "stock",
     "market": "GUY",
     "first": "1869-02",
@@ -1717,7 +1717,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock NLD",
+    "name": "P1 Common Stock NLD",
     "asset": "stock",
     "market": "NLD",
     "first": "1869-02",
@@ -1731,7 +1731,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock BGD",
+    "name": "P1 Common Stock BGD",
     "asset": "stock",
     "market": "BGD",
     "first": "1869-02",
@@ -1745,7 +1745,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock LUX",
+    "name": "P1 Common Stock LUX",
     "asset": "stock",
     "market": "LUX",
     "first": "1869-02",
@@ -1759,7 +1759,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock PHL",
+    "name": "P1 Common Stock PHL",
     "asset": "stock",
     "market": "PHL",
     "first": "1888-09",
@@ -1773,7 +1773,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ZWE",
+    "name": "P1 Common Stock ZWE",
     "asset": "stock",
     "market": "ZWE",
     "first": "1905-12",
@@ -1787,7 +1787,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ITA",
+    "name": "P1 Common Stock ITA",
     "asset": "stock",
     "market": "ITA",
     "first": "1869-02",
@@ -1801,7 +1801,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Common Stock PRY",
+    "name": "P1 Common Stock PRY",
     "asset": "stock",
     "market": "PRY",
     "first": "1890-06",
@@ -1815,7 +1815,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock SWE",
+    "name": "P1 Common Stock SWE",
     "asset": "stock",
     "market": "SWE",
     "first": "1869-02",
@@ -1829,7 +1829,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock SLV",
+    "name": "P1 Common Stock SLV",
     "asset": "stock",
     "market": "SLV",
     "first": "1907-08",
@@ -1843,7 +1843,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock GHA",
+    "name": "P1 Common Stock GHA",
     "asset": "stock",
     "market": "GHA",
     "first": "1882-02",
@@ -1857,7 +1857,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock LKA",
+    "name": "P1 Common Stock LKA",
     "asset": "stock",
     "market": "LKA",
     "first": "1897-05",
@@ -1871,7 +1871,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock IDN",
+    "name": "P1 Common Stock IDN",
     "asset": "stock",
     "market": "IDN",
     "first": "1915-02",
@@ -1885,7 +1885,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock MYS",
+    "name": "P1 Common Stock MYS",
     "asset": "stock",
     "market": "MYS",
     "first": "1906-04",
@@ -1899,7 +1899,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock ECU",
+    "name": "P1 Common Stock ECU",
     "asset": "stock",
     "market": "ECU",
     "first": "1920-02",
@@ -1913,7 +1913,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock TTO",
+    "name": "P1 Common Stock TTO",
     "asset": "stock",
     "market": "TTO",
     "first": "1926-03",
@@ -1927,9 +1927,9 @@
     "falls_pre1927": 0
    }
   ],
-  "Yale IMM government bonds, 3+ quotes a month": [
+  "P1 government bonds, 3+ quotes a month": [
    {
-    "name": "IMM Government Bond VEN",
+    "name": "P1 Government Bond VEN",
     "asset": "bond",
     "market": "VEN",
     "first": "1869-02",
@@ -1943,7 +1943,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond MUS",
+    "name": "P1 Government Bond MUS",
     "asset": "bond",
     "market": "MUS",
     "first": "1869-02",
@@ -1957,7 +1957,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond NZL",
+    "name": "P1 Government Bond NZL",
     "asset": "bond",
     "market": "NZL",
     "first": "1869-02",
@@ -1971,7 +1971,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond AUS",
+    "name": "P1 Government Bond AUS",
     "asset": "bond",
     "market": "AUS",
     "first": "1869-02",
@@ -1985,7 +1985,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ARG",
+    "name": "P1 Government Bond ARG",
     "asset": "bond",
     "market": "ARG",
     "first": "1869-02",
@@ -1999,7 +1999,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond GBR",
+    "name": "P1 Government Bond GBR",
     "asset": "bond",
     "market": "GBR",
     "first": "1869-02",
@@ -2013,7 +2013,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CAN",
+    "name": "P1 Government Bond CAN",
     "asset": "bond",
     "market": "CAN",
     "first": "1869-02",
@@ -2027,7 +2027,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond DNK",
+    "name": "P1 Government Bond DNK",
     "asset": "bond",
     "market": "DNK",
     "first": "1915-04",
@@ -2041,7 +2041,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond NLD",
+    "name": "P1 Government Bond NLD",
     "asset": "bond",
     "market": "NLD",
     "first": "1880-07",
@@ -2055,7 +2055,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond ZAF",
+    "name": "P1 Government Bond ZAF",
     "asset": "bond",
     "market": "ZAF",
     "first": "1869-02",
@@ -2069,7 +2069,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond GRE",
+    "name": "P1 Government Bond GRE",
     "asset": "bond",
     "market": "GRE",
     "first": "1885-06",
@@ -2083,7 +2083,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond IND",
+    "name": "P1 Government Bond IND",
     "asset": "bond",
     "market": "IND",
     "first": "1869-02",
@@ -2097,7 +2097,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond RUS",
+    "name": "P1 Government Bond RUS",
     "asset": "bond",
     "market": "RUS",
     "first": "1869-02",
@@ -2111,7 +2111,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond AUT",
+    "name": "P1 Government Bond AUT",
     "asset": "bond",
     "market": "AUT",
     "first": "1927-12",
@@ -2125,7 +2125,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond DEU",
+    "name": "P1 Government Bond DEU",
     "asset": "bond",
     "market": "DEU",
     "first": "1927-02",
@@ -2139,7 +2139,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond BEL",
+    "name": "P1 Government Bond BEL",
     "asset": "bond",
     "market": "BEL",
     "first": "1879-07",
@@ -2153,7 +2153,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond BRA",
+    "name": "P1 Government Bond BRA",
     "asset": "bond",
     "market": "BRA",
     "first": "1869-02",
@@ -2167,7 +2167,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond EGY",
+    "name": "P1 Government Bond EGY",
     "asset": "bond",
     "market": "EGY",
     "first": "1869-02",
@@ -2181,7 +2181,7 @@
     "falls_pre1927": 3
    },
    {
-    "name": "IMM Government Bond IRL",
+    "name": "P1 Government Bond IRL",
     "asset": "bond",
     "market": "IRL",
     "first": "1915-02",
@@ -2195,7 +2195,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond SDN",
+    "name": "P1 Government Bond SDN",
     "asset": "bond",
     "market": "SDN",
     "first": "1925-02",
@@ -2209,7 +2209,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond TUR",
+    "name": "P1 Government Bond TUR",
     "asset": "bond",
     "market": "TUR",
     "first": "1869-02",
@@ -2223,7 +2223,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond GUY",
+    "name": "P1 Government Bond GUY",
     "asset": "bond",
     "market": "GUY",
     "first": "1922-12",
@@ -2237,7 +2237,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond BGR",
+    "name": "P1 Government Bond BGR",
     "asset": "bond",
     "market": "BGR",
     "first": "1903-11",
@@ -2251,7 +2251,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond LKA",
+    "name": "P1 Government Bond LKA",
     "asset": "bond",
     "market": "LKA",
     "first": "1869-02",
@@ -2265,7 +2265,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CHN",
+    "name": "P1 Government Bond CHN",
     "asset": "bond",
     "market": "CHN",
     "first": "1885-10",
@@ -2279,7 +2279,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond CHL",
+    "name": "P1 Government Bond CHL",
     "asset": "bond",
     "market": "CHL",
     "first": "1869-04",
@@ -2293,7 +2293,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond COL",
+    "name": "P1 Government Bond COL",
     "asset": "bond",
     "market": "COL",
     "first": "1869-02",
@@ -2307,7 +2307,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond CRI",
+    "name": "P1 Government Bond CRI",
     "asset": "bond",
     "market": "CRI",
     "first": "1872-07",
@@ -2321,7 +2321,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond ROU",
+    "name": "P1 Government Bond ROU",
     "asset": "bond",
     "market": "ROU",
     "first": "1870-11",
@@ -2335,7 +2335,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond FIN",
+    "name": "P1 Government Bond FIN",
     "asset": "bond",
     "market": "FIN",
     "first": "1927-12",
@@ -2349,7 +2349,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond FRA",
+    "name": "P1 Government Bond FRA",
     "asset": "bond",
     "market": "FRA",
     "first": "1871-07",
@@ -2363,7 +2363,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond GHA",
+    "name": "P1 Government Bond GHA",
     "asset": "bond",
     "market": "GHA",
     "first": "1915-03",
@@ -2377,7 +2377,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond USA",
+    "name": "P1 Government Bond USA",
     "asset": "bond",
     "market": "USA",
     "first": "1869-02",
@@ -2391,7 +2391,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond HON",
+    "name": "P1 Government Bond HON",
     "asset": "bond",
     "market": "HON",
     "first": "1870-10",
@@ -2405,7 +2405,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond HUN",
+    "name": "P1 Government Bond HUN",
     "asset": "bond",
     "market": "HUN",
     "first": "1874-02",
@@ -2419,7 +2419,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond NGA",
+    "name": "P1 Government Bond NGA",
     "asset": "bond",
     "market": "NGA",
     "first": "1921-12",
@@ -2433,7 +2433,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ITA",
+    "name": "P1 Government Bond ITA",
     "asset": "bond",
     "market": "ITA",
     "first": "1869-02",
@@ -2447,7 +2447,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond JAM",
+    "name": "P1 Government Bond JAM",
     "asset": "bond",
     "market": "JAM",
     "first": "1884-02",
@@ -2461,7 +2461,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond JPN",
+    "name": "P1 Government Bond JPN",
     "asset": "bond",
     "market": "JPN",
     "first": "1905-04",
@@ -2475,7 +2475,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond MEX",
+    "name": "P1 Government Bond MEX",
     "asset": "bond",
     "market": "MEX",
     "first": "1890-09",
@@ -2489,7 +2489,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond URY",
+    "name": "P1 Government Bond URY",
     "asset": "bond",
     "market": "URY",
     "first": "1906-11",
@@ -2503,7 +2503,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond NOR",
+    "name": "P1 Government Bond NOR",
     "asset": "bond",
     "market": "NOR",
     "first": "1880-07",
@@ -2517,7 +2517,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond PER",
+    "name": "P1 Government Bond PER",
     "asset": "bond",
     "market": "PER",
     "first": "1871-02",
@@ -2531,7 +2531,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond PRT",
+    "name": "P1 Government Bond PRT",
     "asset": "bond",
     "market": "PRT",
     "first": "1870-01",
@@ -2545,7 +2545,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond THA",
+    "name": "P1 Government Bond THA",
     "asset": "bond",
     "market": "THA",
     "first": "1922-06",
@@ -2559,7 +2559,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond ESP",
+    "name": "P1 Government Bond ESP",
     "asset": "bond",
     "market": "ESP",
     "first": "1869-09",
@@ -2573,7 +2573,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Government Bond SGP",
+    "name": "P1 Government Bond SGP",
     "asset": "bond",
     "market": "SGP",
     "first": "1922-08",
@@ -2587,7 +2587,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Government Bond SWE",
+    "name": "P1 Government Bond SWE",
     "asset": "bond",
     "market": "SWE",
     "first": "1871-06",
@@ -2601,7 +2601,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Government Bond TTO",
+    "name": "P1 Government Bond TTO",
     "asset": "bond",
     "market": "TTO",
     "first": "1892-06",
@@ -2615,9 +2615,9 @@
     "falls_pre1927": 0
    }
   ],
-  "Yale IMM common stocks, 3+ quotes a month": [
+  "P1 common stocks, 3+ quotes a month": [
    {
-    "name": "IMM Common Stock RUS",
+    "name": "P1 Common Stock RUS",
     "asset": "stock",
     "market": "RUS",
     "first": "1874-11",
@@ -2631,7 +2631,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock GBR",
+    "name": "P1 Common Stock GBR",
     "asset": "stock",
     "market": "GBR",
     "first": "1869-02",
@@ -2645,7 +2645,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock CAN",
+    "name": "P1 Common Stock CAN",
     "asset": "stock",
     "market": "CAN",
     "first": "1869-02",
@@ -2659,7 +2659,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock EGY",
+    "name": "P1 Common Stock EGY",
     "asset": "stock",
     "market": "EGY",
     "first": "1869-02",
@@ -2673,7 +2673,7 @@
     "falls_pre1927": 2
    },
    {
-    "name": "IMM Common Stock AUS",
+    "name": "P1 Common Stock AUS",
     "asset": "stock",
     "market": "AUS",
     "first": "1869-02",
@@ -2687,7 +2687,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock NZL",
+    "name": "P1 Common Stock NZL",
     "asset": "stock",
     "market": "NZL",
     "first": "1869-02",
@@ -2701,7 +2701,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ZAF",
+    "name": "P1 Common Stock ZAF",
     "asset": "stock",
     "market": "ZAF",
     "first": "1869-02",
@@ -2715,7 +2715,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock ARG",
+    "name": "P1 Common Stock ARG",
     "asset": "stock",
     "market": "ARG",
     "first": "1869-09",
@@ -2729,7 +2729,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Common Stock TUR",
+    "name": "P1 Common Stock TUR",
     "asset": "stock",
     "market": "TUR",
     "first": "1873-03",
@@ -2743,7 +2743,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock FRA",
+    "name": "P1 Common Stock FRA",
     "asset": "stock",
     "market": "FRA",
     "first": "1869-02",
@@ -2757,7 +2757,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock IRL",
+    "name": "P1 Common Stock IRL",
     "asset": "stock",
     "market": "IRL",
     "first": "1869-02",
@@ -2771,7 +2771,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock IND",
+    "name": "P1 Common Stock IND",
     "asset": "stock",
     "market": "IND",
     "first": "1869-02",
@@ -2785,7 +2785,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock BRA",
+    "name": "P1 Common Stock BRA",
     "asset": "stock",
     "market": "BRA",
     "first": "1872-06",
@@ -2799,7 +2799,7 @@
     "falls_pre1927": 4
    },
    {
-    "name": "IMM Common Stock MEX",
+    "name": "P1 Common Stock MEX",
     "asset": "stock",
     "market": "MEX",
     "first": "1885-12",
@@ -2813,7 +2813,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock USA",
+    "name": "P1 Common Stock USA",
     "asset": "stock",
     "market": "USA",
     "first": "1883-03",
@@ -2827,7 +2827,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock CHL",
+    "name": "P1 Common Stock CHL",
     "asset": "stock",
     "market": "CHL",
     "first": "1878-07",
@@ -2841,7 +2841,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock COL",
+    "name": "P1 Common Stock COL",
     "asset": "stock",
     "market": "COL",
     "first": "1926-03",
@@ -2855,7 +2855,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock VEN",
+    "name": "P1 Common Stock VEN",
     "asset": "stock",
     "market": "VEN",
     "first": "1897-04",
@@ -2869,7 +2869,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock URY",
+    "name": "P1 Common Stock URY",
     "asset": "stock",
     "market": "URY",
     "first": "1888-02",
@@ -2883,7 +2883,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock NLD",
+    "name": "P1 Common Stock NLD",
     "asset": "stock",
     "market": "NLD",
     "first": "1873-05",
@@ -2897,7 +2897,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock GHA",
+    "name": "P1 Common Stock GHA",
     "asset": "stock",
     "market": "GHA",
     "first": "1901-07",
@@ -2911,7 +2911,7 @@
     "falls_pre1927": 0
    },
    {
-    "name": "IMM Common Stock LKA",
+    "name": "P1 Common Stock LKA",
     "asset": "stock",
     "market": "LKA",
     "first": "1902-11",
@@ -2925,7 +2925,7 @@
     "falls_pre1927": 1
    },
    {
-    "name": "IMM Common Stock IDN",
+    "name": "P1 Common Stock IDN",
     "asset": "stock",
     "market": "IDN",
     "first": "1926-04",
@@ -2939,9 +2939,9 @@
     "falls_pre1927": 0
    }
   ],
-  "Yale St Petersburg SE 1865-1917": [
+  "P1 St Petersburg SE 1865-1917": [
    {
-    "name": "Yale St Petersburg SE (USD)",
+    "name": "P1 St Petersburg SE (USD)",
     "asset": "stock",
     "market": "RUS",
     "first": "1865-01",
@@ -2955,9 +2955,9 @@
     "falls_pre1927": 4
    }
   ],
-  "Yale NYSE 1815-1925": [
+  "P1 NYSE 1815-1925": [
    {
-    "name": "Yale NYSE 1815-1925",
+    "name": "P1 NYSE 1815-1925",
     "asset": "stock",
     "market": "USA",
     "first": "1815-02",

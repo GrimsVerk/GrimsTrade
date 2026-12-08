@@ -83,7 +83,7 @@ same claim in other words on the US).
 - **CPI**: BIS long CPI, monthly, `long_macro_build.cpi(cc)` (data-long-4; not seasonally
   adjusted), months to **2025-09**, via `inflmemxc1.load()` unchanged. CPI of month m is used at
   the **end of m+1** (W63's dating).
-- **Bonds**: `inflmemxc1.load()` unchanged: OECD monthly-average 10-year yield (ALFRED
+- **Bonds**: `inflmemxc1.load()` unchanged: publisher A monthly-average 10-year yield (ALFRED
   2025-11-10), par-bond rebuild, minus the local 3-month rate of the month before
   (`long_x_build.panel()`'s `GOV10-<cc>`). Returns to 2025-09.
 - **Rebasing caveat (#281)**: today's vintage. Germany's rebasing to 2020 = 100 (2023) revised

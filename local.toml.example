@@ -8,21 +8,25 @@
 private_dir = "/path/to/private/grimstrade"
 # The same folder holds `contact.toml` (key `contact_email`): the project contact address for
 # hosts that require one in the User-Agent (SEC EDGAR, BLS). Read only from there; never print,
-# log or commit it (docs/DECISIONS.md, 2026-12-07).
+# log or commit it (docs/DECISIONS.md, 2026-12-07). It also holds `datasets.toml`: the folders, file
+# names and hosts of the private datasets (P1, P2, P10, ...), one section per id, read through
+# `grimstrade.privdata`; public code and records name those sources only by their id.
 
 [cache]
 # Raw data cache for backfills and snapshots (never committed). ~300 GB budget.
 root = "~/data/grimstrade"
 
 [marketdata]
-# The market-data account's key file (free account; private data source P2), outside the repo,
-# chmod 600. Never commit, print or open it in an agent session. Either one line
+# Market-data keys of private dataset P2 (free account), outside the repo, chmod 600. Never commit,
+# print or open them in an agent session. Read by scripts/backfill/minute_bars.py and the desktop
+# jobs (`grimstrade.desktop`); an older local.toml that still has the section under its earlier
+# name keeps working for the backfill (that name is in the private registry). Either one line
 # `MARKETDATA_API_KEY=<key id>:<secret key>`, or the key id and the secret key on two lines whose
-# names end in `_KEY_ID` and `_SECRET_KEY`. The desktop jobs (`grimstrade.desktop`) read it; the
-# daily runner gets the same key as the Actions secret MARKETDATA_API_KEY.
+# names end in `_KEY_ID` and `_SECRET_KEY`. The daily runner gets the same key as the Actions
+# secret MARKETDATA_API_KEY.
 env_file = "~/.config/grimstrade/marketdata.env"
 # P2's endpoints as one JSON object (the value of the Actions secret MARKETDATA_API_CONFIG; it is
-# in the private registry), in a file in the private folder.
+# in the private registry), in a file in the private folder. Read by `grimstrade.desktop ledger`.
 config_file = "/path/to/private/grimstrade/marketdata-config.json"
 
 # [fred] is gone: FRED/ALFRED are retired as a data source (fred-exit-1, DECISIONS 2026-12-08).

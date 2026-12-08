@@ -6,10 +6,10 @@ insurance measures. Follows insure-3 (`research/insure-3.md`, PR #160) and insur
 
 ## Question
 
-insure-3: `tsmom12` was much cheaper crash insurance than CBOE's PPUT (index puts), but puts won
+insure-3: `tsmom12` was much cheaper crash insurance than P10's PPUT (index puts), but puts won
 the fast crashes trend misses (1987, 2020, and the falls where trend stayed in: 1998, 2010, 2011,
 2025). insure-4: puts held only while trend is in cost nearly the full put bill (dead). In
-insure-3's side table CBOE's VXTH (S&P 500 plus a small sleeve of VIX calls) was the only option
+insure-3's side table P10's VXTH (S&P 500 plus a small sleeve of VIX calls) was the only option
 index whose insurance cost came near trend's, and it gained in March 2020 where trend lost.
 **Does a VIX-call overlay on top of `tsmom12` cover the fast crashes trend misses, at a cost
 below what it adds, and better than the matched-cost alternatives (less equity, or puts)?**
@@ -31,14 +31,14 @@ matched-cost alternative covers as well), or leave it "not killed, not shown".
 ## Data (no new fetch)
 
 insure-3's cache exactly (`research/lib/fetch_insure3.py`, raw files under the git-ignored data
-cache `insure-3/raw-2026-11-24/`, read-only): CBOE **VXTH** daily (2006-03-31..), CBOE **PPUT**
+cache `insure-3/raw-2026-11-24/`, read-only): P10 **VXTH** daily (2006-03-31..), P10 **PPUT**
 (for the matched-cost put alternative), S&P 500 total return (Yahoo `^SP500TR`), bills (Yahoo
-`^IRX`). Diagnostic only: CBOE `VIX_History.csv` already in the cache (`cboe/2026-11-12/`), for
+`^IRX`). Diagnostic only: P10 `the P10 VIX file` already in the cache (the held P10 folder (2026-11-12)/`), for
 the VIX level at each fall's peak. Nothing after **2025-10-31** is parsed (held-out year starts
-2025-11-10). CBOE terms: raw levels stay in the cache; only derived statistics are committed,
-as insure-3 and insure-4 did. No other CBOE index is fetched or tried.
+2025-11-10). P10 terms: raw levels stay in the cache; only derived statistics are committed,
+as insure-3 and insure-4 did. No other P10 index is fetched or tried.
 
-VXTH's rule (CBOE): the S&P 500 (total return) plus one-month 30-delta VIX calls bought at each
+VXTH's rule (P10): the S&P 500 (total return) plus one-month 30-delta VIX calls bought at each
 monthly VIX expiration, weight set by the VIX futures level: 0% at 15 or below, 1% above 15 to
 30, 0.5% above 30 to 50, 0% above 50. The weights were set with knowledge of 2008 (the index's
 history before its publication is a backfill); this is stated, not corrected.

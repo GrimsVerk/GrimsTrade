@@ -166,7 +166,7 @@ def test_a_crypto_answer_that_is_not_data_falls_back_to_the_second_source(junk: 
 
 @pytest.mark.parametrize("junk", YAHOO_JUNK.values(), ids=YAHOO_JUNK)
 def test_an_etf_answer_that_is_not_data_fails_and_no_other_host_is_asked(junk: bytes) -> None:
-    """Yahoo is the ETFs' only source since the Stooq fallback went (robots.txt; DECISIONS,
+    """Yahoo is the ETFs' only source since the P9 fallback went (robots.txt; DECISIONS,
     2026-12-07): a bad answer is a failure naming Yahoo, never a request elsewhere."""
     asked: list[str] = []
 
@@ -197,7 +197,7 @@ def test_yahoo_down_is_one_problem_line_per_etf_and_nothing_else_is_asked_for_ba
     assert etf == [f"{s}: all sources failed: yahoo: 429 Too Many Requests" for s in before]
     assert {s: data.bars_path(tmp_path, s).read_bytes() for s in before} == before
     hosts = {u.split("/")[2] for u in asked}
-    assert "stooq.com" not in hosts and hosts <= {
+    assert hosts <= {
         "query1.finance.yahoo.com", "api.kraken.com", "home.treasury.gov"
     }  # fmt: skip
     assert len(ledger.decisions(tmp_path, "buy_hold_btc")) == 2  # crypto still decided

@@ -112,7 +112,7 @@ Multiple testing: 15 family composites; Bonferroni one-sided 0.05/15 needs t >= 
 | risk-parity (survey-5) | AQRIX | VBINX | 2010-10 .. 2025-10 | 181 | 0.63 | 0.87 | -0.24 | -0.5% | -0.3 | 0.74 | 15% |
 | risk-parity (survey-5) | RPAR | VBINX | 2020-01 .. 2025-10 | 70 | 0.14 | 0.56 | -0.43 | -4.8% | -1.7 | 0.79 | 29% |
 
-## 4. CBOE option-writing indexes (paper: no fees, no costs)
+## 4. P10 option-writing indexes (paper: no fees, no costs)
 
 | Index | Window | Months | Sharpe | VFINX | Gap | Corr VFINX | Max DD | VFINX DD |
 |---|---|---:|---:|---:|---:|---:|---:|---:|

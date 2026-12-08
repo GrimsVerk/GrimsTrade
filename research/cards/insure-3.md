@@ -12,14 +12,14 @@ kind of crash, and does a 50/50 mix cover trend's fast-crash weakness?
 
 ## Data (keyless, plain requests, no bot-block evasion)
 
-- **PPUT**, CBOE S&P 500 5% Put Protection Index: long the S&P 500 (total return), plus a
+- **PPUT**, P10 S&P 500 5% Put Protection Index: long the S&P 500 (total return), plus a
   one-month put 5% out of the money bought each month (third Friday). Daily from 1986-06-30.
-  `https://cdn.cboe.com/api/global/us_indices/daily_prices/PPUT_History.csv` (307 redirect to
-  `cdn-api.cboe.com`, then 200 to a plain request; probed 2026-11-24).
+  P10's file host (307 redirect to
+  `the file host's CDN.p10.com`, then 200 to a plain request; probed 2026-11-24).
 - Side set (same source, same check): **PUT** (PutWrite; daily only from 2007-01, 7 scattered
   points before, as survey-6 found), **BXM** (BuyWrite, from 2002-03), **CLL** (95-110 collar,
   from 2008-08), **VXTH** (S&P 500 plus VIX calls, a tail hedge, from 2006-04). `SPXTR` is
-  refused (403): recorded, not retried. No other CBOE tail index is tried.
+  refused (403): recorded, not retried. No other P10 tail index is tried.
 - **S&P 500 total return**: Yahoo `^SP500TR` daily (from 1988-01-04), fetched with period2 =
   2025-11-01 like insure-2. Before 1988 (needed for 1985-07..1987-12: the rule needs a year of
   history before its first decision): the cached Yahoo `^GSPC` price index plus Shiller's
@@ -28,7 +28,7 @@ kind of crash, and does a 50/50 mix cover trend's fast-crash weakness?
   against `^SP500TR` over 1988-2025, CAGR gap and daily correlation.
 - **Bills**: cached Yahoo `^IRX` (13-week bill yield), accrued per calendar day (yield / 365).
 - Nothing after **2025-10-31** is kept: the fetch script drops later rows before it writes the
-  CBOE files into the data cache (they come as whole files), so no held-out bar
+  P10 files into the data cache (they come as whole files), so no held-out bar
   (after 2025-11-10) is ever stored or parsed. The probe on 2026-11-24 printed the last two
   lines of each file (2026 levels) to check the format; nothing from them is used.
 - Terms of use: raw index levels stay in the data cache (git-ignored). Only derived statistics

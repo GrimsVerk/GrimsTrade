@@ -3,9 +3,9 @@
 Lane `wide-58` (WIDER, desktop lead), 2026-12-07 (UTC, about 19:02-19:20). Branch `wide-58`
 (from `main` cc4c187), PR #381 into `main`. Research only: fake money, keyless public data, no
 change to the gym, the daily runner or the live strategies. Train only: nothing after
-2025-10-31 read. **Downloads 5.6 MB** to `<cache>/wide-58/` (not committed): IMF International
+2025-10-31 read. **Downloads 5.6 MB** to `<cache>/wide-58/` (not committed): publisher B International
 Liquidity `RGV_REVS` World and countries-only (1.1 MB each) and the IL structure (3.4 MB) from
-`api.imf.org` (keyless SDMX; its robots.txt answers 502, `data.imf.org/robots.txt` 404, so no
+publisher B's API host (keyless SDMX; its robots.txt answers 502, its data host's robots.txt 404, so no
 published rule; one request per file); FRED graph CSVs `A576RC1`, `PCE`, `PRS85006173` (35 KB;
 robots.txt allows, crawl delay kept). Cached: datahub monthly gold, French factors, Yahoo GLD
 (**no request to any Yahoo host**).
@@ -30,17 +30,17 @@ each killed by its replication; bar 0.10 / 133 = 0.00075.**
 
 | # | Candidate | Data | Look-ahead | Decision |
 |---|---|---|---|---|
-| S1 | `vault-flow` (wide-56's M4) | IMF IL gold volume, World, monthly 1957-01 .. 2026-10, keyless | revised series (IL vintages only from 2026-01); about two months' release lag | **W95** |
+| S1 | `vault-flow` (wide-56's M4) | publisher B gold gold volume, World, monthly 1957-01 .. 2026-10, keyless | revised series (IL vintages only from 2026-01); about two months' release lag | **W95** |
 | S2 | `wage-cover` (plant physiology's source-sink ratio x the labour-share premium) | FRED wages / PCE, monthly 1959- | revised NIPA; four weeks' release lag | **W96** |
 | S3 | wide-48's `goodwin-cycle` | FRED labour share | as S2 | not gated (S2's state in phase form); W96's cell 4 |
 | S4 | wide-20's `strike-idleness` | BLS refuses scripts | - | parked: data |
 | S5 | wide-56's `insider-tell` | SEC asks for a contact e-mail in the User-Agent | - | excluded by the lane rules |
-| S6 | official FX reserve accumulation to TLT | IMF IL | as S1 | killed in other words (W23) |
+| S6 | official FX reserve accumulation to TLT | publisher B gold | as S1 | killed in other words (W23) |
 
 ## Step 2. W95 `vault-flow`
 
 Gold's next-month return ln(G(m+2) / G(m+1)) (datahub monthly average, W90's outcome) on D(m) =
-ln(H(m-3) / H(m-15)), H the world official gold holdings in fine troy ounces (IMF IL `RGV_REVS`,
+ln(H(m-3) / H(m-15)), H the world official gold holdings in fine troy ounces (publisher B gold `RGV_REVS`,
 G001); controls c1, c12, v12; NW 2; 608 month-end rows 1975-01 .. 2025-08; predicted b > 0.
 
 - Dry run: D 1958-04 .. 2025-08 (809 months), acf1 0.968, end gap 0.78, so phase surrogates
@@ -86,15 +86,15 @@ NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
 
 ## Limits
 
-- **Revised data, not as known.** Both doses use today's vintages. The IMF IL series is revised
+- **Revised data, not as known.** Both doses use today's vintages. The publisher B gold series is revised
   as late reporters fill in and as reveals are booked (IL vintages exist only from 2026-01), so
   the World total for month m-3 may hold amounts not yet published at the decision; FRED's
   A576RC1 and PCE are revised NIPA (annual and comprehensive revisions). A revision is unlikely
   to turn W96's t -0.00 or W95's wrong-sign t -1.05 into a pass, but neither gate is as-known.
-  An ALFRED rerun of W96 is a follow-up below; no IMF vintage history exists to rerun W95.
-- **W95's three-month delay** covers IFS's usual release lag of about two months for the large
+  An ALFRED rerun of W96 is a follow-up below; no publisher B vintage history exists to rerun W95.
+- **W95's three-month delay** covers publisher B's usual release lag of about two months for the large
   reporters `[memory]`; whether it covers every country in the World aggregate at every date
-  since 1975 was not checked (late reporters and the IMF's own estimates for non-reporters are
+  since 1975 was not checked (late reporters and publisher B's own estimates for non-reporters are
   not dated in the file). Shown cell 7 (one month less delay) has the same sign.
 - No replication sample for either (see the card).
 
@@ -115,6 +115,6 @@ NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
 
 - WIDER: an as-known W96 with ALFRED vintages of A576RC1 and PCE (the vintage caveat is the gate's
   weakest point, though a revision is unlikely to turn t -0.00 into t 2). A labour-share panel
-  (OECD unit labour cost shares against French country returns) only if a lead appears; none did.
+  (publisher A unit labour cost shares against French country returns) only if a lead appears; none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, aggregates, delays or
   detrending lengths.

@@ -107,13 +107,8 @@ def whole_history() -> list[tuple[str, str]]:
                 f"real-time-data/data-files/xlsx/{f}",
             )
         )
-    for v in ["VIX", "VIX9D", "VIX3M", "VIX6M", "VVIX", "SKEW"]:
-        out.append(
-            (
-                f"cboe/{d}/{v}_History.csv",
-                f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{v}_History.csv",
-            )
-        )
+    # Private dataset P10's index histories (VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW) are held in the
+    # cache from 2026-11-12 and get no new downloads (private registry ruling 2026-12-08).
     for c in BLOCKCHAIN.split():
         out.append(
             (

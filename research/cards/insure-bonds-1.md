@@ -27,7 +27,7 @@ autocorrelation-preserving null allows?**
 - `tries.md`: no row scores a Norwegian bond before 1985 or a UK government bond 1867-1959. The
   only bond insurance rows are insure-1709-1's consols (1754-1866) and asset-ledger-1's 30-year
   Treasury rebuild (1978-2025, a note). data-wide-2's `SEEN`: bond USA 1871-2025, GBR from 1960,
-  NOR from 1985 (data-long-3, OECD 10-year long rate).
+  NOR from 1985 (data-long-3, publisher A 10-year long rate).
 - Norges Bank HMS `bond_yields.xlsx` (cached by data-wide-2): sheet names and text cells only.
   - A4 "Yields on most actively traded maturities of long-term government bonds, monthly
     (1822-2007)", Klovland (2004) pp. 177-180. Notes: "Averages of most representative quotations
@@ -45,7 +45,7 @@ autocorrelation-preserving null allows?**
   (Oct 1818-Dec 1986), column "NB discount rate".
 - BoE millennium workbook M10 (cached by insure-1709-1): header text only. Spliced consol yield
   1753-2015 corrected for Goschen's conversion, note "Mixture of end months and averages".
-  Sources: Neal (1990) 1753-1823 end month; Odlyzko (2014) 1823-1860; NBER macrohistory
+  Sources: Neal (1990) 1753-1823 end month; Odlyzko (2014) 1823-1860; publisher D
   1840-1852 and 1852-1888 (timing not stated); Klovland (1994) 1870-1914 corrected for Goschen,
   "Last Friday of month"; Capie and Webber 1870-1982 uncorrected, "Mixture of end month and
   averages".
@@ -107,9 +107,9 @@ autocorrelation-preserving null allows?**
     quotations abroad" is read as an average across markets of end-month quotes (if it is a
     time average, the per-period acf below picks it up; the nulls use it either way).
   - Consols: the splice months are identified after this card as insure-1709-1 did: the months
-    where the spliced column's monthly change matches the NBER 1852-1888 column, the Klovland
+    where the spliced column's monthly change matches publisher D 1852-1888 column, the Klovland
     1870-1914 column, or the Capie-Webber column to 1e-6 (M10 columns 6, 8, 7). Card default if
-    ambiguous: NBER to 1869-12 (C1, timing not stated), Klovland 1870-01..1914-12 (C2, last
+    ambiguous: publisher D to 1869-12 (C1, timing not stated), Klovland 1870-01..1914-12 (C2, last
     Friday of month), Capie-Webber 1915-01..1926-12 (C3, "mixture of end month and averages").
     1914-08..1914-12 (exchange closed) is flagged; it stays in.
 
@@ -231,5 +231,5 @@ lower. Added now, reported next to the card's verdicts and never instead of them
   values for 1843-1844 (the interpolation note concerns the annual averages), so period N2 and
   check 6 are void; the 1845-11..1848-03 run (29 months) is shorter than the 60-month minimum and
   is dropped. Consol splice: the Klovland column matches from 1866-01 (not 1870) to 1914-07,
-  nothing matches 1914-08..1915-01 (exchange closure), Capie-Webber from 1915-02; so C1 (NBER)
+  nothing matches 1914-08..1915-01 (exchange closure), Capie-Webber from 1915-02; so C1 (publisher D)
   has no month in the window and C3 starts at 1914-08.

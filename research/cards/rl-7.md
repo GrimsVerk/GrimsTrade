@@ -43,7 +43,7 @@ direction (learner better), two pre-registered learners.
 | GOV9 | 9 foreign 10-year bonds (monthly averages), 1955-1989 starts | excess of the local 3-month rate | 1 | 2 bps |
 | FX9 | 9 G10 currencies against USD, 1973.. | excess (carry included) | 1 | 3 bps |
 | COM8 | 7 BLS PPI commodity indices 1926-1967.., gold 1971.. | spot change, cash 0 | 2 (gold 1) | 10 bps |
-| P4 | US (Shiller) 1871-1927, GB, DE, FR before 1927-07 (NBER) | price, cash 0 | 1 (GB 0) | 2 bps |
+| P4 | US (Shiller) 1871-1927, GB, DE, FR before 1927-07 (publisher D) | price, cash 0 | 1 (GB 0) | 2 bps |
 | N5 | DK FI IE NO SE (French country files) 1975-1991.. | total return, USD | 0 | 2 bps |
 
 Gaps and costs are the earlier lanes' (daily-derived US bonds and currencies get g = 1

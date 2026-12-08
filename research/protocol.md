@@ -382,6 +382,15 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   the gate's own dose (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and adds a
   **kill-only** condition: the true |t| must also exceed that null's 95% |t| quantile on the
   predicted side (never adds a pass). Cards committed after #284 merges; past gates not re-scored.
+- **Single-series gates, regime-step kill (regime-null-5, #422; DECISIONS.md 2026-12-08, lead
+  decision, reversible by the owner):** rule (b), **kill-only**: in scope (monthly rows with a 3-
+  or 12-month outcome, or weekly rows; dose acf1 >= 0.9; >= 24 rows each side of 2009-01-01) a
+  gate that passes SQ-both fails if the dose's STEP at 2009 and #272's FLAG on the predicted side
+  both hold; the record prints STEP, FLAG and the break date. 1-month outcomes stay on SQ-both.
+  Exact text and limits in the DECISIONS entry. Cards committed after it; past gates not re-scored.
+  Helper (eng-stepflag-1): `gatenull6.regime_step_check(dose, outcome, rows, sign, freq,
+  horizon, sq_both)` decides scope and gives STEP, FLAG, the break date and (b)'s verdict;
+  the dry run prints it with `gatenull6.dry_run_line(..., step=...)`.
 
 ## Lesson note (added 2026-12-08, fed-text-1, #420; a lesson, not a rule)
 
@@ -392,3 +401,11 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   weeks, backward shifts t -2.6 .. -5.1), those placebo t's are not draws from a null. A card
   with such a dose should say how it treats backward shifts. No rule changes and no past gate is
   re-scored (W110's verdict rests on its true t, -0.01).
+
+## Register counting (added 2026-12-08, eng-register-n; engineering, no verdict re-scored)
+
+- **`search` rows count at their stated N** in the register's N for a new pick (selectable rows
+  + every `search` row's N + live strategies). A new `search` row states N in its Variant cell
+  exactly once as `counts as <N> tries`; the register stops on a `search` row without it.
+- **Exact duplicate rows count once** (identical in every cell); the register file keeps them
+  and `BAR.md` reports how many were ignored. Details and numbers: `research/eng-register-n.md`.

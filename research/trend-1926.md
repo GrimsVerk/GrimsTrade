@@ -121,11 +121,11 @@ Below is the card, unchanged.
 ### Data
 
 - **Market:** Ken French's daily `Mkt-RF + RF`: all US listed stocks, value-weighted, dividends
-  included (CRSP). File `F-F_Research_Data_Factors_daily_CSV.zip`.
+  included (commercial database). File `F-F_Research_Data_Factors_daily_CSV.zip`.
 - **Industries:** `10_Industry_Portfolios_daily_CSV.zip`, the value-weighted block: NoDur,
   Durbl, Manuf, Enrgy, HiTec, Telcm, Shops, Hlth, Utils, Other (consumer staples, consumer
   durables, manufacturing, energy, technology, telecoms, shops, health, utilities, the rest).
-  Dead companies are in (CRSP), so there is no survivor tilt.
+  Dead companies are in (commercial database), so there is no survivor tilt.
 - Both from the cache snapshot of 2026-11-12, read with `python -I`, never committed.
 - **Loaded: 1926-07-01 to 1961-12-31. Nothing later is parsed.** The protocol's S&P 500 index
   set starts 1962-01-02, so the two do not overlap, and the held-out year is not near.

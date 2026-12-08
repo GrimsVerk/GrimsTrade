@@ -312,12 +312,12 @@ matters it says so. No keys, accounts or payments were used.
   months**, so we should start saving it daily **now**, or lose it.
 - **Stock/ETF intraday is the hard part.** Free and keyless: Yahoo hourly bars for the last ~2
   years only (a rolling window, so again: start saving now). Longer minute history (since 2016)
-  needs a free Alpaca account, which only you can create.
+  needs a free P2 account, which only you can create.
 - **Long daily history is easy**: S&P 500 since 1927 (Yahoo), factor returns since 1926 (Ken
   French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and VIX since 1990 (FRED).
 - **Macro without cheating**: FRED's sister site ALFRED gives each number **as it was known on a
   past date** (keyless, verified). That lets the agent use macro data with no look-ahead.
-- **Two warnings.** (1) Stooq, the former backup ETF source, shows a JavaScript bot check and its
+- **Two warnings.** (1) P9, the former backup ETF source, shows a JavaScript bot check and its
   robots.txt disallows scripts: the fallback was removed from `sources.py` on 2026-12-07. (2) The repo is public; most exchange data
   terms forbid re-publishing raw data. Big raw files should live in a local, git-ignored cache that
   a script can rebuild, not in git.
@@ -443,9 +443,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Verdict: ADD (cheap)** more symbols: indexes back to 1927 for the long-horizon investing agent,
   plus the BACKLOG ETFs (IWM, EFA, ...). Adjusted closes for dividends come from the same call.
 
-### 2.2 Stooq
-- **Probe 2026-11-12:** `stooq.com/q/d/l/?s=^spx&i=d` -> 200 but the body is an HTML page "This site
-  requires JavaScript to verify your browser". Stooq has added a bot check.
+### 2.2 P9
+- **Probe 2026-11-12:** P9's CSV endpoint for the S&P 500 -> 200 but the body is an HTML page "This site
+  requires JavaScript to verify your browser". P9 has added a bot check.
 - **Verdict: excluded.** robots.txt disallows all agents but two search engines. The ETF fallback
   in `sources.py` was **removed 2026-12-07** (eng-runner-1; DECISIONS of that day); it had never
   served a stored row.
@@ -481,9 +481,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Verdict: ADD (first wave), time-sensitive.** Every day we don't save it, a day of history
   falls out of the window. Hourly SPY/QQQ/GLD/TLT is ~2 KB/day in total.
 
-### 3.2 Alpaca market data (free account needed)
+### 3.2 P2 market data (free account needed)
 - **What:** official API, US stocks and ETFs, minute bars from 2016, trades and quotes. Free plan:
-  IEX feed live, full SIP history older than 15 minutes.
+  single-exchange feed live, full SIP history older than 15 minutes.
 - **Key:** yes (free account; **owner must sign up**, keys go in Actions secrets as BACKLOG says).
 - **Cost:** free plan; paid "Algo Trader Plus" ~99 USD/month (from memory, not needed).
 - **US runner:** yes. **Licence:** for own use, no redistribution.
@@ -501,7 +501,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   history. Terms forbid redistribution.
 
 ### 3.4 Others noted, not probed
-- Polygon.io / Massive, Tiingo IEX intraday, Twelve Data: all need a (free) key; free tiers are
+- Three other free-account vendors: all need a (free) key; free tiers are
   short (about 2 years) or rate-limited. See paid list.
 
 ## 4. Crypto derivatives (funding, open interest, basis, implied vol)
@@ -572,7 +572,7 @@ and terms before the first fetch):
 | BLS (CPI, payrolls, PPI) | `download.bls.gov` flat files; needs the project contact (`contact.toml`) |
 | BEA (GDP, PCE, fixed assets) | BEA's interactive-table downloads or its API (the API needs a registered UserID) |
 | Census, Treasury, Labor Department, EIA | the agency's own release files |
-| Third party (BIS, OECD, IMF, WIPO, Eurostat, NBER, Moody's, Cboe, U. Michigan, ICE, S&P) | the publisher's site under its own terms, or not at all |
+| Third party (BIS, publishers A-D, Eurostat, publishers E-G, ICE, S&P) | the publisher's site under its own terms, or not at all |
 
 **Loader (fred-resource-1, 2026-12-08):** `research/lib/fredsub.py` serves 67 old FRED ids from
 their publishers, keyed by the FRED id (`fredsub.load("DGS10")`, `fredsub.csv_text(id, last)` for
@@ -601,7 +601,7 @@ checker (comparing a publisher's replacement with the cached copy) may read them
   (`M2SL`, `WALCL`), credit (`BAA10Y`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), VIX (`VIXCLS`).
 - **Access:** `fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>`; no key; be polite (~1 req/s).
 - **Licence:** US-government series (Treasury, Fed, BLS, BEA) are public domain: committing them is
-  fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, Cboe VIX): keep those
+  fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, P10 VIX): keep those
   out of git.
 - **US runner:** yes. **Reliability:** high.
 - **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `VIXCLS` -> 200, from 1990-01-02.
@@ -646,8 +646,8 @@ checker (comparing a publisher's replacement with the cached copy) may read them
 
 ## 6. Volatility, on-chain, sentiment, news, order books
 
-### 6.1 Cboe index history (VIX, VIX9D, VIX3M, VVIX, SKEW)
-- **Probe 2026-11-12:** `cdn.cboe.com/.../VIX_History.csv` -> 307 redirect behind Cloudflare; not
+### 6.1 P10 index history (VIX, VIX9D, VIX3M, VVIX, SKEW)
+- **Probe 2026-11-12:** `P10's file host/.../the P10 VIX file` -> 307 redirect behind Cloudflare; not
   followed (it would need a browser-like client). FRED `VIXCLS` (5.1) gives VIX daily since 1990
   keyless; Yahoo has `^VIX`, `^VIX3M`, `^VVIX`, `^SKEW`.
 - **Verdict: use FRED/Yahoo for VIX; LATER** for the term structure (VIX3M/VIX ratio is a known
@@ -702,21 +702,21 @@ Prices are from memory, **not verified today**; check before paying.
 
 | Source | Price (approx.) | Adds over free |
 |---|---|---|
-| Databento (pay-as-you-go, signup credit) | a few USD for SPY/QQQ 1-min since 2018 | official exchange data, clean ETF minute bars |
+| A pay-as-you-go vendor (signup credit) | a few USD for SPY/QQQ 1-min since 2018 | official exchange data, clean ETF minute bars |
 | FirstRate Data (one-off bundles) | ~100-200 USD one-off | ETF 1-min history back to 2000s |
-| Polygon/Massive Starter | ~29 USD/month | 5 years of stock/ETF minute bars, simple API |
-| Tiingo Power | ~30 USD/month | 30+ years EOD, IEX intraday, news |
+| A paid vendor's starter plan | ~29 USD/month | 5 years of stock/ETF minute bars, simple API |
+| Another paid vendor's plan | ~30 USD/month | 30+ years EOD, single-exchange intraday, news |
 | Tardis.dev | from ~50 USD/month | tick-level order books for crypto |
 
-Free-with-account (no money, but the owner must sign up): Alpaca (3.2), FRED API key (JSON
-access), Tiingo free, Polygon free (2 years, 5 calls/min).
+Free-with-account (no money, but the owner must sign up): P2 (3.2), FRED API key (JSON
+access), two other vendors' free tiers (2 years, 5 calls/min).
 
 ## 8. Ranking for GrimsTrade (RL first)
 
 1. Crypto 1-minute bars: Coinbase (1.2) for BTC/ETH/more, Binance archive (1.1) for breadth.
 2. Crypto funding and open interest: Kraken Futures (4.1, start saving now), Binance archive (4.2).
 3. Macro with vintages: FRED + ALFRED (5.1, 5.2).
-4. ETF hourly bars from Yahoo (3.1, start saving now); ETF minute bars from Alpaca (3.2, needs
+4. ETF hourly bars from Yahoo (3.1, start saving now); ETF minute bars from P2 (3.2, needs
    account).
 5. Long daily history: Yahoo indexes from 1927 (2.1), Ken French factors from 1926 (2.3).
 6. Implied vol: Deribit DVOL (4.3), VIX family (6.1).
@@ -766,7 +766,7 @@ Shared rules for all three:
 - Why: the macro/cycle lane in BACKLOG; slow features for the investing agent and regime inputs
   for RL.
 - Size: under 5 MB total including vintages; US-government series may be committed (public domain);
-  `VIXCLS` (Cboe-owned) stays in the local cache.
+  `VIXCLS` (P10-owned) stays in the local cache.
 - No look-ahead: monthly series are backfilled from ALFRED so each observation's value is the one
   published at that time, with `available_at` = its release date; the daily job stores each new
   value with the date it first appeared. Daily market rates use the observation date + 1 day
@@ -775,7 +775,7 @@ Shared rules for all three:
 
 ## 10. Code requests (for a later `src/` session)
 
-- ~~Check the Stooq fallback~~: removed 2026-12-07 (robots.txt; see 2.2).
+- ~~Check the P9 fallback~~: removed 2026-12-07 (robots.txt; see 2.2).
 - Test once from an Actions runner whether `data.binance.vision`, `api.hyperliquid.xyz` and
   `www.deribit.com` answer from US IPs (a tiny `workflow_dispatch` job); this doc could not.
 
@@ -790,16 +790,16 @@ cached under `<cache_root>/data-long-3/`, nothing raw committed.
   "research script" User-Agents and answered urllib's default one. A fixed `vintage_date` gives
   the series as known that day: nothing from the held-out year, no later revision.
 - **Rates:** Fed H.15 constant maturity daily `DGS1..DGS30` (1962 on; 2y 1976, 30y 1977), monthly
-  averages `GS*` (1953), bills `DTB3`/`TB3MS` (1954/1934); OECD MEI monthly 3-month interbank,
+  averages `GS*` (1953), bills `DTB3`/`TB3MS` (1954/1934); publisher A monthly 3-month interbank,
   call money and long-term government rates for JP, GB, CH, CA, DE, EZ, AU, NZ, SE, NO, US
-  (1955-2002 on); IMF IFS T-bill and discount rates as gap fillers (1950s on). US public domain
-  (Fed); OECD and IMF under their own terms (attribution; keep out of git).
+  (1955-2002 on); publisher B T-bill and discount rates as gap fillers (1950s on). US public domain
+  (Fed); publisher A and publisher B under their own terms (attribution; keep out of git).
 - **Currencies:** Fed H.10 daily noon rates, 8 G10 currencies from 1971-01, euro from 1999-01.
   The daily mark (`DEXGEUS`) is not on ALFRED and not in the Fed's H.10 package; only the monthly
   average `EXGEUS` (1971-2001). H.10 is a weekly release: a day's rate is public the next Monday.
 - **Commodities:** BLS PPI commodity indices (all commodities 1913, groups 1926/1947, natural
   gas 1967): mid-month point prices, revised 4 months after release; WTI monthly average
-  `WTISPLC` (1946) and daily `DCOILWTICO` (1986); IMF commodity prices from 1990.
+  `WTISPLC` (1946) and daily `DCOILWTICO` (1986); publisher B commodity prices from 1990.
 - **Blocked for scripts:** World Bank Pink Sheet xlsx (HTTP 403; CC BY 4.0, monthly from 1960;
   download by hand in a browser, the parser exists), Bundesbank API (JavaScript bot check), LBMA
   gold JSON (403).

@@ -35,7 +35,7 @@ doses from fields no wide lane used, and no overlap with wide-55 (parallel; its 
 | # | Candidate (field x object x dose) | Outcome | Score | Status |
 |---|---|---|---:|---|
 | M1 | `foreign-tide` (irrigation engineering: Muskingum routing x TIC foreigners' net purchases of US stocks over gross) | US market | **5** | **gated as W89: fails** |
-| M4 | `vault-flow` (silo engineering: Janssen's curve x central banks' gold purchases) | gold | 4 | parked: data (IMF statistics' new portal, keyless history not verified) |
+| M4 | `vault-flow` (silo engineering: Janssen's curve x central banks' gold purchases) | gold | 4 | parked: data (publisher B statistics' new portal, keyless history not verified) |
 | M5 | `insider-tell` (signals intelligence: traffic analysis x SEC aggregate insider trades) | US market | 4 | parked: data (1-2 GB; SEC asks for a contact e-mail in the User-Agent) |
 | M2 | `auction-concession` (orthopaedics: Wolff's law x Treasury auction bid-to-cover) | TLT | 3 | killed in other words (W9, W88: the inventory premium) |
 | M3 | `foreign-duration` (obstetrics: Fick transfer x TIC foreign net purchases of Treasuries) | TLT | 3 | killed in other words (W23); shown as W89's cell 7 on stocks |
@@ -120,7 +120,7 @@ number (W23); it is not a lead.
 ## Follow-ups
 
 - WIDER: M4 `vault-flow` (central banks' gold purchases to gold's return, score 4) if a keyless
-  history of official gold reserves exists (IMF's new data portal or a static file); one fetch,
+  history of official gold reserves exists (publisher B's new data portal or a static file); one fetch,
   card first.
 - OWNER (parked, lead's call): M5 `insider-tell` (score 4) needs SEC's insider-transaction data
   sets; SEC's access policy asks for a contact e-mail in the User-Agent, which lane rules forbid.

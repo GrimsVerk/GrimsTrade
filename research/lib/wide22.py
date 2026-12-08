@@ -235,7 +235,7 @@ def r36() -> None:
         "# R36: replication of W36 `grid-load-premium` on 1926-1955",
         "",
         "Card: `research/cards/wide-22b.md` (pushed after the W36 number, before this one)."
-        " Script: `research/lib/wide22.py r36`. Data: NBER Macrohistory electric power"
+        " Script: `research/lib/wide22.py r36`. Data: publisher D electric power"
         " production (FRED `M01128USM247NNBR` to 1938, `M0128AUSM247NNBR` from 1939, spliced on"
         " year-on-year growth); French monthly `Mkt-RF`.",
         "",
