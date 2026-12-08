@@ -2,14 +2,25 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from datetime import date
 from pathlib import Path
+from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
+LIB = Path(__file__).resolve().parents[1] / "research" / "lib"
 
-import datawide3 as dw  # noqa: E402
-import datawide3_fetch as fetch  # noqa: E402
+
+def _mod(name: str) -> Any:
+    sys.path.insert(0, str(LIB))
+    try:
+        return importlib.import_module(name)
+    finally:
+        sys.path.remove(str(LIB))
+
+
+dw = _mod("datawide3")
+fetch = _mod("datawide3_fetch")
 
 
 def test_parse_date_formats() -> None:
