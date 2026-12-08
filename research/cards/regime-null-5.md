@@ -31,7 +31,7 @@ Also, before this card: one 100-sim group each of M77, D88 and M44 cell G on a t
 
 FRED retirement (fred-exit-1, lane rules 01:00 UTC): no FRED-origin file is read. M48 (W48's
 rows, FRED INVCMRMTSPL) is **not re-run (FRED retired)**; its regime-null-4 numbers stand as
-recorded and enter the rule as recorded (section 4). Inputs here: private dataset P6 (registry id; source name removed after the 05:36 UTC data rule, design unchanged) and
+recorded and enter the rule as recorded (section 4). Inputs here: Philadelphia Fed RTDSM (ruled open, CoS 05:42 UTC) and
 French factors (M44), FDIC (M49), CFTC TFF and the cached Yahoo SPY file read as it is (D88; no
 request to any Yahoo host), NOAA nClimDiv and French industries (M43), EIA (M72), BLS CES json
 (M77), Japan MOF JGB curve (M79J). No download.
