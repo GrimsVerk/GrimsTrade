@@ -2629,6 +2629,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     unaffected (dry run: identical outputs, main vs branch).
   - Follow-up (low): `register2.py` family weights still read duplicates from `tries.jsonl`.
 
+- DONE inputs-wide-1 (data survey, PR #436; `research/inputs-wide-1.md`): non-price inputs with a
+  long real-time history. Open and cached (`~/data/grimstrade/inputs-wide-1/2026-12-08/`, manifest,
+  never committed): Dallas Fed real-time OECD database (money and industrial production as printed
+  in MEI, up to 147 vintages 1962-1998, 23 money countries), Philadelphia Fed manufacturing survey
+  (1968-, unadjusted answers unrevised), EC business and consumer surveys (1985-, 12-17 countries
+  from the 1980s, CC BY 4.0), FOMC Record of Policy Actions 1967-1992 (272 PDFs; Board; release lag 90 / 45 /
+  about 30 days), CFO Survey expected S&P returns (2001-); TANKAN needs the BoJ API (use notice unread). 209 MB in all. Not
+  free or unreadable: Z1-Z15 (private file). No free pre-1988 futures-implied policy path; no
+  digitised COT before 1986. No statistic, no gate, counts unchanged.
+  - WIDER: gate card on EC consumer confidence before country returns, 2006-2025 gating (sample
+    end of the published claim checked first); new mechanism.
+  - WIDER: `tankan-api-1` (descriptive: fetch TANKAN DIs by the BoJ API, record code breaks).
+  - DEEPER: Record-of-Policy-Actions release calendar (meeting + stated lag, spot-checked) before
+    any text gate on 1967-1992.
+  - Lead: `data-api.ecb.europa.eu/robots.txt` redirects to a file that disallows Claude agents;
+    data-wide-3 counted one request there. Check which cached file (if any) came from it.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
