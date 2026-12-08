@@ -1861,6 +1861,18 @@ W111. Review re-ran R111 from cache: identical output.
 |---|---|---|---|---|
 | W113 `survey-mfg` (survey-mfg-1, counted under W36's mechanism with W104, lead's call; +1 gate, no new mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (both gating, acf1 0.907; phase shown) | not used (earlier only) | t +0.67 (predicted < 0), rank 28 of 41; surrogate rank 27 | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
 
+## W115 `lending-standards` (lending-standards-1, #476, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W115 `lending-standards` (lending-standards-1, card label `WLS`; counted as a new mechanism, bank credit supply as a cash-flow signal, lead's call: no earlier gate tests lending standards or credit supply, and W39 (bank equity capital) and W38 (consumption) are other mechanisms; +1 gate, +1 mechanism; count section left to the summary lane) | joint earlier-dose calendars k = 8..47 quarters (40, both countries shifted together); joint block bootstrap (999, blocks of 4 quarters) | not used (earlier only) | pooled US + Japan b -1.02 % per SD, DK t -1.31 (predicted < 0), calendar rank 2 of 41, bootstrap p 0.113 | no: t above -2 and bootstrap p above 0.049 (pass needs all four); review re-ran it from cache, identical |
+
+## W116 `maturity-wall` (maturity-wall-1, #471, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W116 `maturity-wall` (maturity-wall-1, card label `maturity-wall`; counted as a new mechanism, corporate rollover risk, lead's call: no earlier gate tests the refinancing risk of corporate debt falling due, and W38 (a business-cycle consumption premium), W46 (firms timing equity issues) and W91 (Treasury duration supply on bond returns) are other channels; +1 gate, +1 mechanism; count section left to the summary lane) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.989, end gap 0.12; IAAFT shown) | not used (earlier only) | b -0.17 % per SD, NW t -0.10 (predicted > 0), rank 17 of 41; surrogate rank 23; real-time check on the 39 archived Z.1 releases b -0.35 (98 rows) | no: wrong sign, t, both ranks and the real-time condition; rule (b) in scope, does not act; review re-ran it from cache, identical |
+
 ## R114, replication of W114 `consumer-confidence-xc` (sentiment-eu-rep-1, #480, 2026-12-08)
 
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
