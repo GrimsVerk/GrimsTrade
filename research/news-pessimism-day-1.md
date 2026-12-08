@@ -1,4 +1,4 @@
-# news-pessimism-day-1: daily newspaper pessimism vs the next session's US market, 1927-1936 (gate "W-new (lead assigns)" `news-pessimism-day`)
+# news-pessimism-day-1: daily newspaper pessimism vs the next session's US market, 1927-1936 (gate W123 `news-pessimism-day`, card label "W-new")
 
 Lane news-pessimism-day-1, 2026-12-08 (desktop lead 2's evening burst). Branch
 `news-pessimism-day-1`, PR #495 into `main`. Research only: cached open data, no change to the
@@ -26,7 +26,10 @@ and statistics, never article text.
   pysentiment2 0.1.1 (sha256 ec1a3c5b...e1185), cached under
   `<cache>/news-pessimism-day-1/2026-12-08/` with a sha256 manifest, never committed. Licence
   finding: the General Inquirer's own hosts no longer resolve; no licence text found; posted
-  publicly without terms and redistributed under MIT/BSD: open by the Goyal-Welch precedent.
+  publicly without terms and redistributed under MIT/BSD. Stated plainly (review): the copy
+  used comes from an MIT-licensed package; **the original list's own licence is unknown**. The
+  lane read it as open by the Goyal-Welch precedent; whether that meets the data rule (free for
+  anyone, terms allow our use; unsure means private) is for the lead and the CoS to rule.
   **Loughran-McDonald not used**: its page says "free for use in academic research; for
   commercial licenses, please contact us", not an open licence by the owner's test.
 - **Outcome:** Ken French's daily market (pinned `french/2026-11-12`), Mkt-RF + RF. No daily
@@ -63,7 +66,10 @@ newspapers' financial articles used more Harvard IV-4 negative words, the US mar
 the next session: -8.15 bp per SD of the pessimism score (Newey-West t -2.11, rank 2 of 41
 earlier-dose calendars), after controlling for the last five sessions' returns, 60-session
 volatility, weekday and January. Borderline on every condition (t just past -2, rank exactly 2),
-nowhere near the family bar (smallest rank p 1/41 against 0.10/141 = 0.00071). Adopts nothing.**
+nowhere near the family bar (smallest rank p 1/41 against 0.10/141 = 0.00071). Adopts nothing.
+And two warnings that belong to the verdict: the next four sessions keep falling (-15 bp, t
+-1.67; no Tetlock reversal), and the dose itself follows the past five returns (t -5 to -11), so
+a non-linear echo of past returns, not a news channel, may carry the result.**
 
 Result file: `results/news-pessimism-day.md` (all 40 placebo t's); yearly counts:
 `results/news-pessimism-day-counts.csv` (our statistics of a CC BY 4.0 dataset; cite Dell et al.
@@ -113,6 +119,9 @@ the move).
 
 ## Replication (as fixed on the card, plus what the dry run showed)
 
+**Status (review, 2026-12-08): kill-only pass, UNREPLICATED; no replication commissioned. The
+lead decides whether to commission one; both options below are low-power.**
+
 The card fixed a replication on American Stories 1880-1922 if the gate passed, needing a daily
 US index for those years (none held; about 230 GB of corpus to download). Not started: the lead
 decides. A cheaper out-of-sample check exists in the same cache: **1936-1963**, where the card's
@@ -120,13 +129,14 @@ floor fails; a replication card would have to fix a lower floor (or weekly pooli
 number, and the thin financial coverage (median well under 20 articles a session after 1938)
 makes its power low.
 
-## Counting (proposal; the lead decides; no count section)
+## Counting (lead's call; no count section)
 
-Gate row added to `gate-null.md` as "W-new (lead assigns)". Proposal: a new mechanism (daily
-news-tone price pressure, Tetlock), not W34's monthly one-word fear contagion; or under W34's if
-the lead reads "newspaper words move prices" as one channel. Count on `main` at the card (lead's
-figures): 141 mechanisms; bar 0.10 / 141 = 0.00071. A pass under this design adds a kill-only
-pass, unreplicated.
+**Gate W123** (card label "W-new"; number given by the lead). **Lead's call: a new mechanism,
+"daily news-tone price pressure"** (Tetlock's daily channel), distinct from W34's monthly
+single-word panic share; W34's monthly result on the same corpus was already seen before this
+card (stated on the card). +1 mechanism, +1 gate, +1 kill-only pass (unreplicated). Count on
+`main` at the card (lead's figures): 141 mechanisms; bar 0.10 / 141 = 0.00071; the summary lane
+recounts.
 
 ## Follow-ups
 
