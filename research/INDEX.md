@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 318 records. Where a record is unclear the row says "see record".
+title and answer section; 320 records. Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -23,7 +23,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 134 fail, 88 data, 50 tool, 25 killed, 10 pass, 8 open, 3 parked.
+Counts in this index: 134 fail, 89 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked.
 
 ## Themes
 
@@ -31,9 +31,9 @@ Counts in this index: 134 fail, 88 data, 50 tool, 25 killed, 10 pass, 8 open, 3 
 - [Cross-section premia](#cross-section-premia) (14)
 - [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (83)
 - [Text and news](#text-and-news) (4)
-- [Old and historical markets](#old-and-historical-markets) (21)
+- [Old and historical markets](#old-and-historical-markets) (22)
 - [Data surveys](#data-surveys) (20)
-- [Engineering and rules](#engineering-and-rules) (80)
+- [Engineering and rules](#engineering-and-rules) (81)
 
 ## Trend and timing
 
@@ -282,6 +282,7 @@ Pre-1950 and pre-1900 markets, and the checks on old data.
 | [smooth-screen-1](smooth-screen-1.md) | 2026-12-02 | Which historical series are smoothed, averaged, interpolated or stale? | One past result (invest-1's pre-1953 bond yields) can carry look-ahead; the rest is listed. | data | - | #246 |
 | [german-audit-1](german-audit-1.md) | 2026-12-08 | Is the German 1870-1914 share database clean enough for a momentum test? | No: it records almost no firm exits; NO-GO, sketch parked. | parked | - | #437 |
 | [german-lit-1](german-lit-1.md) | 2026-12-08 | Has momentum on German shares before 1914 already been tested? | 1900-1914 momentum is published; 1876-1899 and the open database are untested; an audit checklist written. | data | - | #432 |
+| [lit-small-mkts-1](lit-small-mkts-1.md) | 2026-12-08 | Has any stock-level signal been published for Portuguese shares before 1988, or for small European markets before 1926? | None for Portuguese shares (only index momentum on monthly averages); the Dutch, Swiss, French and Belgian markets before 1926 are already tested. | data | - | #464 (c) |
 | [p1-bonds-1](p1-bonds-1.md) | 2026-12-08 | Does trend insurance show timing on UK-quoted sovereign bonds 1869-1926 (P1)? | Holds, with timing beyond autocorrelation: the first bond sample to show it. | pass | - | #399 |
 | [p1-stocks-1](p1-stocks-1.md) | 2026-12-08 | Does trend insurance show timing on UK-quoted equities 1869-1926 (P1)? | Holds only as lower exposure. | fail | - | #415 |
 | [rail-2](rail-2.md) | 2026-12-08 | Do rail-1's carded tests work on the raw railroad index (P15)? | Too few falls (one), as expected. | open | - | #407 |
@@ -400,4 +401,5 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [eng-stepflag-1](eng-stepflag-1.md) | 2026-12-08 | Can one helper apply rule (b) the same way on every gate? | Built (kill-only). | tool | - | #433 |
 | [p8-exit-1](p8-exit-1.md) | 2026-12-08 | Can P8 stay a data source under its terms? | No: retired; cached copies kept, not used. | tool | - | #406 |
 | [regime-null-5](regime-null-5.md) | 2026-12-08 | Does rule (b) hold both adoption lines on pooled seeds? | Yes: it qualifies for adoption. | tool | - | #422 |
+| [replicate-old-1](replicate-old-1.md) | 2026-12-08 | Do six older gate records reproduce from their committed code and the cache? | Yes: all six reproduce exactly; no verdict can change. | tool | - | #455 |
 | [tally-6](tally-6.md) | 2026-12-08 | Does fixing tally-3's mirror-side plant move the headlines? | By 0-6%; the headlines stay. | data | - | #409 |
