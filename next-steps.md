@@ -1903,6 +1903,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (eng/register): make the register count a `search` row as its stated N.
   - DEEPER (methods): size of the NW alpha z on OSAP placebos with bootstrapped nulls before any
     alpha-form pass on published long-short portfolios is believed.
+  - Lead's calls (Desktop lead 2026-12-07, after review): counting accepted: N + 208 (one `search`
+    row stating N = 208) + 2 (C1, C2 `variant` rows); placebos one `control` row, not counted; the
+    full-sample screen a `screen` row, not a second family; mechanisms and gates unchanged (`note`
+    row in `research/tries.md`). Queued: eng lane `eng-register-n` (the register counts a `search`
+    row as one try today: make it honour the row's stated N; check `BAR.md`'s N and the bar z
+    after; Lane queue 5(i)). Queued (methods): alpha-form placebo calibration against
+    bootstrapped nulls before any alpha-form pass on published long-short portfolios is believed.
+    The queued lane on private dataset P3 (provisional id, owner data rules 2026-12-08)
+    deprioritised (likely the same verdict); stays in the queue, and if run its card pre-registers
+    the placebo-style calibration (the set's weakest factors as the empirical null).
+  - Review (2026-12-08): full re-run from cache reproduces the result file exactly (only the
+    generated-at line differs); an independent pandas re-computation of C1, C2 and the placebo
+    and predictor counts matches. Merged main (tries.md: both sides kept, main's rows first).
 
 ## Lane queue (each from `main`)
 
@@ -1959,6 +1972,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
    DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
+   (i) `eng-register-n` (from osap-bar-1, #419; Desktop lead 2026-12-07): `register.py` counts
+   every row as one try, but a `search` row states how many tries it stands for (tries.md header;
+   osap-bar-1's row: N = 208). Make the register honour the stated N, regenerate, and check
+   `BAR.md`'s N and the bar z after (osap-bar-1 expects about z 4.77 at rho 0.55). Card first.
 6. Data, ~~owner only~~ (2026-12-07: the Pink Sheet and NBER ch. IV are on the "Fetch list for
    the CoS browser agent"; Riksbank, IFS/OECD via DBnomics, NBER non-US bonds and CBOE SPXTR
    dropped there, no record needs them; where the terms allow, being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay

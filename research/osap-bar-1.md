@@ -84,7 +84,14 @@ The card's main methods question was how often a placebo clears the repo's bar b
   card it changes nothing, and question 1 shows the alpha form passes placebos at 1-4%. Recorded as
   the one number a later alpha-form lane might look at, with that caveat.
 
-## Counting (proposal; the lead decides)
+## Counting (the lead's call)
+
+**Lead's call (Desktop lead 2026-12-07, after review):** counting accepted as proposed: N + 208 (the
+one `search` row, stating N = 208) + 2 (the C1 and C2 `variant` rows); the placebos one `control` row,
+not counted; the full-sample screen a `screen` row, not a second family; counts of mechanisms and
+gates unchanged. The register today counts a `search` row as one try, not its stated N: queued as the
+eng lane `eng-register-n` (make the register honour the row's N, then check `BAR.md`'s N and the
+bar z). Logged as a `note` row in `research/tries.md`. The proposal as the lane wrote it follows.
 
 Logged in `research/tries.md` (idea `osap-bar-1`, 11 rows):
 
@@ -132,13 +139,20 @@ Logged in `research/tries.md` (idea `osap-bar-1`, 11 rows):
 
 ## Follow-ups (not run)
 
+Lead's calls (Desktop lead 2026-12-07): `eng-register-n` queued (first item below); the alpha-form
+calibration against bootstrapped nulls queued as a methods follow-up, required before any alpha-form
+pass on published long-short portfolios is believed; the queued lane on private dataset P3
+(provisional id, owner data rules 2026-12-08) deprioritised (likely the same verdict), kept in the
+queue with the placebo-style calibration note.
+
 - DEEPER (methods, register): let the register count a `search` row as its stated N (this lane
   logged one; proposal above). Small eng lane, card first.
 - DEEPER (methods): before any alpha-form pass on published long-short portfolios is believed,
   compare it with the OSAP placebos' alpha distribution (here 4.4% of placebos pass at 4.72 full
   sample) and use the bootstrap SE for every series, not only z >= 3. A short methods lane could
   measure the NW alpha z's size on OSAP placebos with block-bootstrapped nulls.
-- WIDER: `jkp-bar-1` (JKP 153 factors x many countries) would add little beyond this: the same
-  verdict is expected (costs dominate, yardstick Sharpe above net factor Sharpes). If run, reuse
-  `osapbar1.py` and pre-register the placebo-style calibration on JKP's weakest factors.
+- WIDER: the queued lane on private dataset P3 (a many-country factor set; provisional id) would
+  add little beyond this: the same verdict is expected (costs dominate, yardstick Sharpe above net
+  factor Sharpes). If run, reuse `osapbar1.py` and pre-register the placebo-style calibration on
+  the set's weakest factors.
 - Not to redo: the post-publication count of OSAP 2026.10 predictors at the pick bar (this record).
