@@ -1578,3 +1578,21 @@ killed by their replications, W99 pending its replication R99 (queued as a lane,
 any number: another country's bank government-securities share against that market, pre-2008
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
+
+## Count after W107 (insider-tell-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; W107 proposed new, the lead decides)
+
+W107 `insider-tell` (insiders' private information, Seyhun 1988, Lakonishok and Lee 2001: French
+Mkt-RF of month m+2 on the net purchase ratio (P - S) / (P + S) of original Form 4 filings filed
+in months m-2 .. m, P / S = filings with an open-market purchase / sale row, SEC insider
+transactions data sets, filing-date dated; controls c12, c1, rv; NW 2; 182 monthly rows 2010-07 ..
+2025-08; earlier-dose calendars k 13 .. 52 months because the data start in 2006; predicted b > 0)
+**fails**: b +2.35, t +0.86 with the predicted sign; rank of t 17 of 41 earlier-dose calendars
+(shifted median -0.18, SD 2.01, max +5.38 at k 16) and 14 of 41 phase surrogates (gating, acf1
+0.910, end gap 0.02; IAAFT 9 shown); regime line at 2018-02 no flag. Cells: value-weighted ratio
+-2.45 and detrended -1.51 (the other sign), all rows 2006-03 .. 2025-08 +0.02, the protocol's k
+25 .. 103 family on 131 rows t +0.45, rank 16. No replication fixed. Downloads 888 MB (SEC bulk
+zips; project contact from the private folder, never printed); no Yahoo request. Proposal (the
+lead decides): W107 new (insiders' private information on corporate cash flows; reviewer option
+W46's mechanism). **As proposed: 138 mechanisms, 29 tested by a strategy, none passed; 101 gates
+(main's 100 plus W107), six kill-only passes (W32, W36, W45, W53, W73, W99); family bar p < 0.10 /
+138 = 0.00072** (recount at merge if W105 / W106 land first). Record `insider-tell-1.md`.

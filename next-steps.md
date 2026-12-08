@@ -1719,6 +1719,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
 
+- DONE `insider-tell-1` (WIDER, PR #412; `research/insider-tell-1.md`; wide-56's M5): W107
+  `insider-tell`, aggregate insider net buying (net purchase ratio of original Form 4 filings,
+  filing-date dated, SEC insider transactions data sets 2006-2025) against French Mkt-RF of m+2,
+  182 rows 2010-07 .. 2025-08: t +0.86 with the predicted sign, ranks 17/41 shifted (k 13..52,
+  wide null SD 2.01) and 14/41 phase: **dead**. Value-weighted and detrended cells have the other
+  sign; all rows 2006- t +0.02. Downloads 888 MB (79 SEC bulk zips, one request per 2 s at most;
+  the project contact read only from the private folder, never printed; a test checks it). Card's
+  counting proposal: W107 new (reviewer option W46's mechanism).
+  - Raw SEC data sets cached at `<cache>/sec/insider-tell-1/2026-12-08/` (2006q1 .. 2025q3); not
+    pinned in `snaps.py` (no other lane reads them). `research/lib/insidertell1_fetch.py` holds
+    the contact-file reader (`read_contact`) a BLS lane can reuse.
+  - No gate follow-up (other windows, owner types or horizons are W107 redos).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
