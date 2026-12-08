@@ -17,7 +17,8 @@ ps: Any = importlib.import_module("polsurp1")
 
 
 def sessions(n: int, first: date = date(2001, 1, 1)) -> list[date]:
-    out, d = [], first
+    out: list[date] = []
+    d = first
     while len(out) < n:
         if d.weekday() < 5:
             out.append(d)

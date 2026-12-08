@@ -252,7 +252,9 @@ def fomc_days(root: Path | None = None) -> list[date]:
 
 def load_french(root: Path | None = None) -> tuple[list[date], np.ndarray]:
     """French daily Mkt-RF (percent), sessions <= LAST."""
-    path = (root or macro.cache_root()) / snaps.FRENCH_PIN / "F-F_Research_Data_Factors_daily_CSV.zip"
+    path = (
+        (root or macro.cache_root()) / snaps.FRENCH_PIN / "F-F_Research_Data_Factors_daily_CSV.zip"
+    )
     z = zipfile.ZipFile(path)
     lines = z.read(z.namelist()[0]).decode("latin1").splitlines()
     days, mkt = [], []
@@ -405,7 +407,8 @@ def real() -> None:
         f"{np.nanstd(x, ddof=1):.3f} pp, acf1 {acf1(x):+.3f}.",
         f"- **Gate: 20-year par bond excess return, days +2 .. +20, on the day-0 2-year change: "
         f"b {b:+.3f} % per pp ({b / 10:+.3f} % per 10 bp), HC1 t {t:+.2f} (predicted b < 0).**",
-        f"- Family S (40 shifted calendars, k = +-3 .. +-41 odd): rank {rk_s} of 41; " + null_text(ts_s),
+        f"- Family S (40 shifted calendars, k = +-3 .. +-41 odd): rank {rk_s} of 41; "
+        + null_text(ts_s),
         f"- Family R (40 same-weekday draws, seed {SEED_R}; shortfall {short}): rank {rk_r} of 41; "
         + null_text(ts_r),
         f"- **Verdict: {verdict}.**",
@@ -439,7 +442,11 @@ def real() -> None:
     t0 = tdays[0]
     ev_tlt = [p for p in ev if ds.cv.days[p + 1] >= t0]
     xs, ys = outcome_other(ds, tdays, tr, ev_tlt)
-    row("3", f"TLT excess return (cached Yahoo), events from {ds.cv.days[ev_tlt[0]]}", ols_hc1(ys, xs))
+    row(
+        "3",
+        f"TLT excess return (cached Yahoo), events from {ds.cv.days[ev_tlt[0]]}",
+        ols_hc1(ys, xs),
+    )
     fdays, mkt = load_french()
     fr = np.concatenate([[np.nan], mkt[1:]])
     xs, ys = outcome_other(ds, fdays, fr, ev)
@@ -458,11 +465,16 @@ def real() -> None:
     def ctrl(p: int) -> list[float]:
         return [window_sum(ds.c20, p, -20, -1), ds.cv.y20[p - 1] - ds.cv.y3m[p - 1]]
 
-    row("9", "controls: own return -20 .. -1, 20y - 3m spread at day -1", stat(ds, ev, controls=ctrl))
+    row(
+        "9",
+        "controls: own return -20 .. -1, 20y - 3m spread at day -1",
+        stat(ds, ev, controls=ctrl),
+    )
     out.append("")
-    out.append("Largest abs(dose) events (dropped in cell 7): " + ", ".join(
-        f"{ds.cv.days[p]} ({ds.dose2[p]:+.2f})" for p in sorted(big)
-    ))
+    out.append(
+        "Largest abs(dose) events (dropped in cell 7): "
+        + ", ".join(f"{ds.cv.days[p]} ({ds.dose2[p]:+.2f})" for p in sorted(big))
+    )
     text = "\n".join(out) + "\n"
     RESULTS.write_text(text)
     print(text)
