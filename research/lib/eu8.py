@@ -34,6 +34,7 @@ import long_bond
 import numpy as np
 import stats
 from harness import TRAIN_END, TRAIN_LAST_BAR, Run
+from snaps import ECB_PIN
 
 from grimstrade import data, gym
 
@@ -44,7 +45,7 @@ US_START = eu6.US_START
 N_FAMILY = 12
 P_FAM = 0.10 / N_FAMILY
 ESTR_FROM = date(2019, 10, 1)
-ECB_DIR = "ecb-2026-11-18"
+ECB_DIR = ECB_PIN
 ECB_FILES = {
     "eonia_m.csv": "https://data-api.ecb.europa.eu/service/data/FM/"
     "M.U2.EUR.4F.MM.EONIA.HSTA?format=csvdata",

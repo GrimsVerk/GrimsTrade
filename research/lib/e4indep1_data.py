@@ -26,14 +26,14 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from snaps import SHILLER_PIN
+from snaps import DATA_LONG4_FRENCH_PIN, SHILLER_PIN
 
 NBER_URL = "https://data.nber.org/databases/macrohistory/rectdata/11/{sid}.dat"
 NBER_DOC = "https://data.nber.org/databases/macrohistory/rectdata/11/docs/{sid}.txt"
 NBER_IDS = ("m11025a", "m11012a", "m11012b", "m11012c", "m11023a", "m11023b", "m11024")
 UA = "research-script/1.0 (keyless public data)"
 SHILLER = f"{SHILLER_PIN}/ie_data.xls"
-FRENCH_INTL = "data-long-4/french/2026-11-24/F-F_International_Countries.zip"
+FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
 CUT = date(1927, 6, 1)  # last return month of the pre-1927 pool (the 41's first scored: 1927-07)
 LAST = date(2025, 10, 1)  # last return month of anything (held-out year from 2025-11-11)
 

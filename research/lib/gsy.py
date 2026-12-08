@@ -30,13 +30,13 @@ import harness  # noqa: E402
 import stats  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import FRENCH_PIN, YAHOO_1D_PIN  # noqa: E402
+from snaps import FRENCH_GSY_PIN, FRENCH_PIN, YAHOO_1D_PIN  # noqa: E402
 
 from grimstrade.data import ETF, Bar  # noqa: E402
 
 IDEA = "gsy-runup"
 FRENCH = FRENCH_PIN  # cached daily 10 industries and factors
-EXTRA = "french-gsy/2026-11-18"  # downloaded for this lane
+EXTRA = FRENCH_GSY_PIN  # downloaded for this lane
 LAST = date(2025, 11, 10)  # train runs never load a later bar
 LAST_MONTH = 202510  # last whole month before the held-out year
 THRESHOLDS = (1.0, 1.5)
