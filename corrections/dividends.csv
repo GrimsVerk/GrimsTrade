@@ -1,2 +1,2 @@
 symbol,ex_date,amount,pay_date,source,accessed,reason
-TLT,2026-12-01,0.325283,2026-12-04,https://www.ishares.com/us/products/239454/,2026-12-08,"issuer's distribution table, read 2026-12-08 on the page by the Chief of Staff's browser agent (no scraping, no automated download): ex-date and record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income"
+TLT,2026-12-01,0.325283,2026-12-04,"the issuer's public distribution notice, read by hand",2026-12-08,"issuer's distribution table, read 2026-12-08 on the page by the Chief of Staff's browser agent (no scraping, no automated download): ex-date and record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income"
