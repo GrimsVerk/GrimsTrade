@@ -1652,6 +1652,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   5,656 tries (45 new since summary-26's 5,611), N 1,189,
   N_eff 539, z 4.72 unchanged (rows through 2026-12-08 00:30 UTC). Not folded (open at the time): #376, #388, #392, #394-#399, #401-#403.
 
+- DONE halving-score-1 (PR #397; `research/halving-score-1.md`, card `cards/halving-score-1.md`):
+  the one forward score of the halving rule's fourth BTC window, 2025-10-19..2026-10-18 (not
+  scored before). Frozen `halving-alone` on BTC, gym fees, cash 0; window score close to close.
+  Coin Metrics (the card's data) and cached Coinbase 1-minute closes agree within 0.1 point:
+  rule +2.9%, `tsmom12` -21.4%, `bh` -23.5%; F1 and F2 pass: **not contradicted** (kill-only).
+  BTC peaked 535 days after the halving; the twin gap is the four weeks before `tsmom12`'s
+  exit. Idea `halving`'s one held-out look is spent (6 `heldout` rows); a stated protocol
+  deviation (held-out look for a failed-train idea).
+  - Lead's calls (lead, 2026-12-08, after review, reversible by the owner): the stated
+    protocol deviation is accepted (a held-out look for a failed-train idea, kill-only,
+    disclosed; the owner asked for the window to be scored as carded). The result is recorded
+    as **not contradicted, one episode, kill-only**; it cannot promote `halving` to an M3
+    candidate. Counts unchanged (mechanisms, gates, bar). The ETH shown-only follow-up is NOT
+    queued (it would be a second look at a spent window). The next unseen window, about
+    2029-10, stays a pointer only (no lane).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
