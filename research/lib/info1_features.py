@@ -22,7 +22,19 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import macro
-from snaps import COINMETRICS_PIN, FEAR_GREED_PIN, YAHOO_1D_PIN, p10_index, p10_ratio
+from snaps import (  # noqa: E402
+    COINMETRICS_PIN,
+    FEAR_GREED_PIN,
+    IV3M_INDEX,
+    IV6M_INDEX,
+    IV_INDEX,
+    TAIL_SKEW_INDEX,
+    VOLVOL_INDEX,
+    YAHOO_1D_PIN,
+    p10_index,
+    p10_name,
+    p10_ratio,
+)
 
 if TYPE_CHECKING:  # rl_env pulls in the source registry; keep it out of test imports
     from rl_env import Table
@@ -187,7 +199,7 @@ def p10_series(name: str, col: str) -> Obs:
         for row in csv.DictReader(f):
             try:
                 d = datetime.strptime(row["DATE"].strip(), "%m/%d/%Y").date()
-                x = float(row[col])
+                x = float(row[p10_name(col)])
             except (ValueError, KeyError):
                 continue
             ds.append(d)
@@ -388,23 +400,27 @@ def features(t: Table) -> dict[str, np.ndarray]:
     own("fng", {a: fg for a in COINS}, LAG_CRYPTO)
 
     # options / volatility (common)
-    vix = p10_series("VIX", "CLOSE")
+    iv = p10_series(IV_INDEX, "CLOSE")
     common(
-        "vix_term", align(vix, p10_series("VIX3M", "CLOSE"), lambda x, y: np.log(x / y)), LAG_MARKET
-    )
-    common(
-        "vix_term6",
-        align(vix, p10_series("VIX6M", "CLOSE"), lambda x, y: np.log(x / y)),
+        "iv_term",
+        align(iv, p10_series(IV3M_INDEX, "CLOSE"), lambda x, y: np.log(x / y)),
         LAG_MARKET,
     )
-    sk = p10_series("SKEW", "SKEW")
+    common(
+        "iv_term6",
+        align(iv, p10_series(IV6M_INDEX, "CLOSE"), lambda x, y: np.log(x / y)),
+        LAG_MARKET,
+    )
+    sk = p10_series(TAIL_SKEW_INDEX, TAIL_SKEW_INDEX)
     common("skew_z", (sk[0], roll_z(sk[1], 252, 200)), LAG_MARKET)
     common(
-        "vvix_vix", align(p10_series("VVIX", "VVIX"), vix, lambda x, y: np.log(x / y)), LAG_MARKET
+        "volvol_iv",
+        align(p10_series(VOLVOL_INDEX, VOLVOL_INDEX), iv, lambda x, y: np.log(x / y)),
+        LAG_MARKET,
     )
     spy = book_series(t, "SPY")
     rv_spy = (spy[0], realised_vol(spy[0], spy[1], 21, 252) * 100)
-    common("vrp", align(vix, rv_spy, lambda x, y: x - y), LAG_MARKET)
+    common("vrp", align(iv, rv_spy, lambda x, y: x - y), LAG_MARKET)
     for name in ("total", "equity"):
         ds, v = p10_pc(name)
         common(f"pc_{name}", (ds, roll_mean(v, 10)), LAG_MARKET)
@@ -446,10 +462,10 @@ CANDIDATES = [
     "hash_growth",
     "tx_growth",
     "fng",
-    "vix_term",
-    "vix_term6",
+    "iv_term",
+    "iv_term6",
     "skew_z",
-    "vvix_vix",
+    "volvol_iv",
     "vrp",
     "pc_total",
     "pc_equity",
@@ -458,10 +474,10 @@ CANDIDATES = [
     "hy_ief_13w",
 ]
 COMMON = {
-    "vix_term",
-    "vix_term6",
+    "iv_term",
+    "iv_term6",
     "skew_z",
-    "vvix_vix",
+    "volvol_iv",
     "vrp",
     "pc_total",
     "pc_equity",

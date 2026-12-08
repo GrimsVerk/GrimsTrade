@@ -1,10 +1,10 @@
-# Patent 1: P8 release 486 now answers scripts, but has no as-known vintages; `patent-surge` stays parked (no gate)
+# Patent 1: P8's patent release (P14 data) now answers scripts, but has no as-known vintages; `patent-surge` stays parked (no gate)
 
 Research run patent-1, 2026-11-26 (night run, WIDER lane, next-steps item 7(a)). Branch
 `patent-1` (from `main` c1030c7), PR into `main`. Research only: keyless public data, no key,
 no sign-up, no change to the gym, the daily runner or the live strategies.
 
-Task: wide-27's O1 `patent-surge` (scored 6) was parked because P8 release 486 ("U.S.
+Task: wide-27's O1 `patent-surge` (scored 6) was parked because P8's patent release (P14 data) ("U.S.
 Granted Patents by States, Territories, and Countries") did not answer scripts. Step 1 was to
 retry it; step 2 (a W47 gate) only if a vintage-dated (as-known) per-country series could be had.
 
@@ -42,9 +42,9 @@ P8's graph CSV, `/release` and `/series` are allowed. P8 vintage disallows only
 
 ## What the data are (format and coverage only; no price or return was read)
 
-- Release 486 holds 1,245 series. Per-country ids follow `PATENT4N<ISO2><TYPE>`, with TYPE one
-  of UTILITY, DESIGN, PLANT, REISSUE, TOTAL (e.g. `PATENT4NJPUTILITY`, `PATENT4NCNTOTAL`).
-- `PATENT4NJPUTILITY` is annual, 1992-2020 (29 observations). The last observation is 2020.
+- That release holds 1,245 series. Per-country ids end in a type, one
+  of UTILITY, DESIGN, PLANT, REISSUE, TOTAL (ids in the private registry).
+- `utility patent grants (P14, P8 copy)` is annual, 1992-2020 (29 observations). The last observation is 2020.
 - **P8's vintage real-time period for this series starts 2021-03-19** (next vintage 2021-05-21,
   the last P8 update). The whole 1992-2020 history entered P8 on one day in 2021: there is
   no vintage at which the market could have seen, say, the 2005 count. A vintage-dated
@@ -69,7 +69,7 @@ control for).
 ## Next
 
 1. 7(a) updated in `next-steps.md`: P8 answer scripts with curl's default UA;
-   release 486 is first-vintage 2021-03-19 for its whole history and ends in 2020. `patent-surge`
+   that release is first-vintage 2021-03-19 for its whole history and ends in 2020. `patent-surge`
    needs either an accepted fixed-lag convention (decision) or a dated source (PatentsView
    bulk, over 1 GB, dated by grant date, would also give a live feed).
 2. Other lanes that gave up on P8 "not answering" should retry with curl's default UA,

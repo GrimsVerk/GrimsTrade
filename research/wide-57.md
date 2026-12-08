@@ -1,17 +1,17 @@
-# Wide 57: twelve methods from other sciences as timing doses for the live trend book, scored before any number; one gated, dead (W93 `fear-quake`: a heavier upper tail of the VIX's daily jumps, the fear gauge's Gutenberg-Richter b-value, does not forecast SPY's four-week return, t +1.21, rank 8 of 41 phase surrogates; both halves near zero); W94 not used
+# Wide 57: twelve methods from other sciences as timing doses for the live trend book, scored before any number; one gated, dead (W93 `fear-quake`: a heavier upper tail of the US equity implied-volatility index (P10 a)'s daily jumps, the fear gauge's Gutenberg-Richter b-value, does not forecast SPY's four-week return, t +1.21, rank 8 of 41 phase surrogates; both halves near zero); W94 not used
 
 Lane `wide-57` (WIDER, desktop lead, run 7-10 Dec 2026), 2026-12-07 (UTC, about 14:55-15:15).
 Branch `wide-57` (from `main` 94f8c35), PR #370 into `main`. Research only: fake money, keyless
 public data, no change to the gym, the daily runner or the live strategies. Train only: nothing
-after 2025-10-31 read. **No download**: every input came from the desktop cache (P10 VIX and
-VVIX histories cached 2026-11-12; the Yahoo daily file of SPY cached 2026-11-12, read as cached:
+after 2025-10-31 read. **No download**: every input came from the desktop cache (US equity implied-volatility index (P10 a) and
+implied-volatility-of-volatility index (P10 b) histories cached 2026-11-12; the Yahoo daily file of SPY cached 2026-11-12, read as cached:
 **no new request to any Yahoo host**, by the lead's rule of 2026-12-07). CPU only, one process,
 well under 1 GB.
 
 - Card [`cards/wide-57.md`](cards/wide-57.md), pushed before any number (a507ba8, 14:59:43 UTC;
   its header time was corrected to the commit clock in d491163, no rule text changed).
 - Code `research/lib/wide57.py` (W88's design from `wide53.py` / `wide54.py` with the dose and
-  the timing swapped; outcome from the first bar >= T+1, since the VIX is known at T's close),
+  the timing swapped; outcome from the first bar >= T+1, since the US equity implied-volatility index (P10 a) is known at T's close),
   offline tests `tests/test_wide57.py` (4: the Hill estimator recovers a Pareto exponent, ignores
   non-positive values, the daily statistic uses only past bars, weekly keeps the week's last
   bar), pushed before the dry run (6e9c2e3).
@@ -37,14 +37,14 @@ series, dead), wide-17 Y10 flickering (F2), `omori-clock` and wide-24 Q3 (overla
 the book's own prices they are F2 fails in this repo (a transform of the asset's own price), and
 the brief's own filter (no rewording of realised-volatility or trend signals) agrees. Only the
 Gutenberg-Richter b-value was absent everywhere, and no tail, skewness or slowing statistic had
-been computed on the **VIX's own daily changes** (the VIX entered only as a level).
+been computed on the **US equity implied-volatility index (P10 a)'s own daily changes** (the US equity implied-volatility index (P10 a) entered only as a level).
 
 | # | Candidate (field x method x data) | Outcome | Score | Status / nearest old gate |
 |---|---|---|---:|---|
-| A1 | `fear-quake` (seismology: Gutenberg-Richter b-value by Aki's MLE = Hill index, k 25 of 252 daily VIX rises; jump-tail premium reading) | SPY return | **5** | **gated as W93: fails**; wide-18 P2, VIX-level inputs |
-| A10 | `fear-skew` (ecology: rising skewness before a transition, on VIX changes) | SPY return | 5 | same tail by moments: W93's cell 9 |
-| A3 | `credit-slowing` (ecology: CSD of daily BAA10Y changes, premium reading) | SPY return | 4 | not gated: W61's mechanism |
-| A2 | `fear-aftershock` (seismology: Omori-Utsu p of the VIX's excess after its largest spike) | SPY return | 3 | not gated: `omori-clock` |
+| A1 | `fear-quake` (seismology: Gutenberg-Richter b-value by Aki's MLE = Hill index, k 25 of 252 daily US equity implied-volatility index (P10 a) rises; jump-tail premium reading) | SPY return | **5** | **gated as W93: fails**; wide-18 P2, implied-volatility-level inputs |
+| A10 | `fear-skew` (ecology: rising skewness before a transition, on US equity implied-volatility index (P10 a) changes) | SPY return | 5 | same tail by moments: W93's cell 9 |
+| A3 | `credit-slowing` (ecology: CSD of daily lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy) changes, premium reading) | SPY return | 4 | not gated: W61's mechanism |
+| A2 | `fear-aftershock` (seismology: Omori-Utsu p of the US equity implied-volatility index (P10 a)'s excess after its largest spike) | SPY return | 3 | not gated: `omori-clock` |
 | A7 | `ordered-flow` (information theory: permutation entropy of TFF asset managers' flow, signed) | SPY return | 3 | not gated: W22, info-1 `cot_am` |
 | A4 | `curve-flicker` (ecology: bimodality of T10Y3M) | SPY return | - | F1 fail (public recession warning) |
 | A5 | `hash-slowing` (ecology: CSD of BTC hash rate) | BTC return | - | F1 fail (wide-54 N8's ground) |
@@ -59,8 +59,8 @@ in other words by W61.
 
 ## Step 2. W93 `fear-quake` (frozen on the card)
 
-SPY log return from the first bar >= T+1 to the first bar >= T+29 (T = the week's last VIX bar)
-on D(T) = Hill index (k 25) of the positive daily log changes of the VIX close among the 252 bars
+SPY log return from the first bar >= T+1 to the first bar >= T+29 (T = the week's last US equity implied-volatility index (P10 a) bar)
+on D(T) = Hill index (k 25) of the positive daily log changes of the US equity implied-volatility index (P10 a) close among the 252 bars
 ending at T; controls rv4, rv52, c4, c52 of SPY; NW 4; 1,652 weekly rows 1994-02-04 ..
 2025-09-26; predicted b > 0 (a heavier upper tail of fear jumps, a lower b-value, is a
 jump-tail risk the holder is paid for). Placebos: 40 earlier-dose calendars (k 27..105 weeks,
@@ -70,15 +70,15 @@ odd) and 40 surrogates (family by the end-gap rule), both gating when acf1 >= 0.
 
 - Dose 1991-01-04 .. 2025-10-31, 1,818 weeks, no gap; SD 0.108; mean on gate rows 0.444 (a tail
   exponent, the b-value for magnitudes M = log10 of the rise, near 2.3).
-- **corr(D, ln VIX at T) -0.02** (1,652 rows): the dose is not the VIX level, as the card argued
-  (the card guessed -0.6 to 0: wrong in size). corr(D, ln VVIX) +0.32 (1,015 rows), corr(D, c52)
+- **corr(D, ln US equity implied-volatility index (P10 a) at T) -0.02** (1,652 rows): the dose is not the US equity implied-volatility index (P10 a) level, as the card argued
+  (the card guessed -0.6 to 0: wrong in size). corr(D, ln implied-volatility-of-volatility index (P10 b)) +0.32 (1,015 rows), corr(D, c52)
   +0.23, corr(D, rv4) -0.08.
 - lag-1 acf 0.972; end gap 0.44 -> **phase** surrogates, gating. rho_k 0.52 at k 27 falling to
   0.10 at k 105 (the 252-bar window overlaps the shorter shifts).
 - `gatenull6` regime line at the #272 cut 2009-01-01: dose +0.83 SD after the cut, outcome +0.14
   SD, **FLAG (easy side)**; at 2017-01-01 (shown) no flag. Descriptive only.
 - `smoothscreen1` on the weekly dose: class `stale` (flag 2: 37% of weekly changes are exactly
-  zero). Expected from the estimator, not a data fault: the Hill index changes only when a VIX
+  zero). Expected from the estimator, not a data fault: the Hill index changes only when a US equity implied-volatility index (P10 a)
   rise enters or leaves the top 26 of the 252-bar window. The phase surrogates keep the dose's
   spectrum, not its steps; IAAFT is shown.
 
@@ -105,9 +105,9 @@ Shown cells (not gating; full table in `results/fear-quake.md`):
 |---|---:|
 | 1 week / 13 weeks | +1.17 / +1.24 |
 | no rv52 / no controls | +1.36 / +1.52 |
-| ln VIX added / ln VVIX added (2007-03 on, 970 rows) | +1.17 / +0.56 |
+| ln US equity implied-volatility index (P10 a) added / ln implied-volatility-of-volatility index (P10 b) added (2007-03 on, 970 rows) | +1.17 / +0.56 |
 | k 13 / k 50 | **+2.02** / +1.28 |
-| A10: skewness of VIX changes as the dose | -0.24 |
+| A10: skewness of US equity implied-volatility index (P10 a) changes as the dose | -0.24 |
 | price-tail twin: Hill of SPY's own daily losses | +1.51 |
 | rows 1994-2009 / 2010-2025 | **+0.33 / +0.45** |
 | without 2008-09 .. 2009-06 / without 2020-02 .. 06 | +1.57 / +1.29 |
@@ -118,8 +118,8 @@ Shown cells (not gating; full table in `results/fear-quake.md`):
 - **Dead.** The predicted sign shows throughout, but nowhere near the bar, and **both halves are
   near zero (+0.33, +0.45) while the full sample is +1.21**: much of the full-sample slope is the
   level step between the halves (the dose sits 0.83 SD higher after 2009, when SPY's four-week
-  return was also higher), which is what the regime line flagged on the easy side. With VVIX as a
-  control the slope halves (+0.56): what is left after 2007 travels with the price of VIX
+  return was also higher), which is what the regime line flagged on the easy side. With implied-volatility-of-volatility index (P10 b) as a
+  control the slope halves (+0.56): what is left after 2007 travels with the price of US equity implied-volatility index (P10 a)
   options.
 - **k 13 reaches t +2.02**: one of two shown k's, not a gate, and its phase rank was not drawn.
   Choosing it now would be the forking path the card forbids.
@@ -128,11 +128,11 @@ Shown cells (not gating; full table in `results/fear-quake.md`):
   plausible reason, and another reason not to read the Hill sign as a mechanism.
 - **The price-tail twin is no weaker** (+1.51 on SPY's own losses): the fear gauge's tail adds
   nothing the price's own tail does not have, and that twin is an F2 fail by construction.
-- **Variance cell, post hoc, noted only:** a heavier VIX-jump tail came with *lower* SPY
+- **Variance cell, post hoc, noted only:** a heavier implied-volatility-jump tail came with *lower* SPY
   variance over the next four weeks (t -2.05 with rv4 and rv52 as controls; ln-variance units,
   variance-null sizing unverified). Seismology's reading (a low b-value before the large event)
-  has the opposite sign. A heavy upper tail of VIX rises is most likely a calm year with a few
-  sharp spikes from a low base: the VVIX correlation and the post-2009 step fit that. Not a
+  has the opposite sign. A heavy upper tail of US equity implied-volatility index (P10 a) rises is most likely a calm year with a few
+  sharp spikes from a low base: the implied-volatility-of-volatility index (P10 b) correlation and the post-2009 step fit that. Not a
   candidate: seen, one cell of fourteen, no card.
 
 ## Counting
@@ -141,7 +141,7 @@ Shown cells (not gating; full table in `results/fear-quake.md`):
   tail shape; no gate or strategy in the record priced tail shape); reviewer option: under W11
   `critical-slowing` (an early-warning statistic of a volatility path).
 - **Lead's call after review (reversible by the owner): W93 counted as a new mechanism** (the
-  jump-tail premium read from the VIX's tail shape, not W11's critical slowing): +1 mechanism,
+  jump-tail premium read from the US equity implied-volatility index (P10 a)'s tail shape, not W11's critical slowing): +1 mechanism,
   +1 gate. On `main` after wide-55 (#365: W90 under `ts-carry`'s, W91 new) and wide-56 (#367:
   W89 under W23's): 132 mechanisms, 91 gates; after W93: **133 mechanisms, 29 tested by a
   strategy, none passed; 92 gates (main's 91 plus W93),

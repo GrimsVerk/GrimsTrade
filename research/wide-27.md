@@ -264,7 +264,7 @@ cells), 12 `note` rows (one per candidate scored but not gated).
 
 1. **O1 `patent-surge` is the best unmet candidate of this lane** (scored 6) and only needs
    data: a script-readable country-by-year table of US utility-patent grants by country of
-   first inventor. P8 release 486 ("U.S. Granted Patents by States, Territories, and
+   first inventor. P8's patent release (P14 data) ("U.S. Granted Patents by States, Territories, and
    Countries") carries the series; try P8 vintage/P8 graph CSV again on another night (both refused
    tonight) and date each annual count by its first vintage. The test would be the country's
    market against the other developed markets in the twelve months after the count is public,

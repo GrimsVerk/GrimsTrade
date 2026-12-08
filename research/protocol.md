@@ -236,7 +236,7 @@ vintages: a feature on day `d` is computed from the vintage current on `d - 1`, 
 today's revised numbers. Observations older than a series' first vintage (WALCL before
 2011-07-07) take the first vintage's value and count as public 7 days (weekly) or 45 days
 (monthly, from the 1st of the month) after the observation date. Unrevised market series (DFF,
-DGS10, T10Y2Y, BAA10Y, VIXCLS) are used from the day after the observation. Tests in
+DGS10, T10Y2Y, lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), US equity implied-volatility index (P10 a, P8 copy)) are used from the day after the observation. Tests in
 `tests/test_macro_asof.py` prove the rule on synthetic data, including a scrambled future.
 
 **Risk and safe assets.** A macro gate acts only on risk assets. Safe assets are TLT, GLD, IEF

@@ -20,7 +20,7 @@ new gate: counts unchanged. A reproduction check (step 5) is logged as a try row
 ## Plan (fixed before any number)
 
 1. Terms: quote the clauses that decide scripted CSV vs API, caching, research use, publishing
-   derived statistics and third-party series (`docs/data-sources.md`, "P8").
+   derived statistics and third-party series (`docs/data-sources.md`, "Private dataset P8").
 2. Inventory: every P8 use in code and every P8-origin folder in the cache: series id,
    original publisher, records and gates that read it, runner use, allowed or not
    (`research/p8-exit-1.md`).

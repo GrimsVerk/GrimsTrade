@@ -116,10 +116,10 @@ Multiple testing: 15 family composites; Bonferroni one-sided 0.05/15 needs t >= 
 
 | Index | Window | Months | Sharpe | VFINX | Gap | Corr VFINX | Max DD | VFINX DD |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BXM | own file (2002-04 .. 2025-10) | 283 | 0.43 | 0.59 | -0.17 | 0.88 | 36% | 51% |
-| BXM | after 2007-06 (2007-07 .. 2025-10) | 220 | 0.41 | 0.64 | -0.23 | 0.88 | 36% | 51% |
-| PUT | own file (2007-02 .. 2025-10) | 225 | 0.53 | 0.64 | -0.11 | 0.87 | 33% | 51% |
-| PUT | after 2007-06 (2007-07 .. 2025-10) | 220 | 0.54 | 0.64 | -0.10 | 0.87 | 33% | 51% |
+| buy-write index (P10 i) | own file (2002-04 .. 2025-10) | 283 | 0.43 | 0.59 | -0.17 | 0.88 | 36% | 51% |
+| buy-write index (P10 i) | after 2007-06 (2007-07 .. 2025-10) | 220 | 0.41 | 0.64 | -0.23 | 0.88 | 36% | 51% |
+| put-write index (P10 k) | own file (2007-02 .. 2025-10) | 225 | 0.53 | 0.64 | -0.11 | 0.87 | 33% | 51% |
+| put-write index (P10 k) | after 2007-06 (2007-07 .. 2025-10) | 220 | 0.54 | 0.64 | -0.10 | 0.87 | 33% | 51% |
 
 ## 5. Published factors: paper sample against later years and the live funds
 

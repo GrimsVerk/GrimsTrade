@@ -10,7 +10,8 @@ only if it was public before `d`, that is, from the day after it became public.
 - Before a series' first P8 vintage (WALCL: 2011-07-07) there is no record of what was
   known. Those observations take their value from the first vintage and count as public
   `FIRST_VINTAGE_LAG` days after the observation date (later than the real release).
-- Market series that are not revised (DFF, DGS10, T10Y2Y, BAA10Y, ...): the observation for day
+- Market series that are not revised (DFF, DGS10, T10Y2Y, lower-grade corporate minus ten-year
+Treasury spread (P16 a, P8 copy), ...): the observation for day
   `x` counts as public on `x`, so it is used from `x + 1` (the brief's rule; P8 posts daily
   rates the next business day, and fills come at the next open after that).
 
@@ -35,7 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p8sub  # noqa: E402
-from snaps import latest_dated, p8path  # noqa: E402
+from snaps import latest_dated, p8_copy, p8path  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
@@ -88,7 +89,8 @@ def _records(raw: Iterable[dict[str, str]]) -> list[Rec]:
 def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> list[Rec]:
     """P8 vintage records, plus a back-filled record for observations before the first vintage."""
     if raw is None:
-        path = cache_root() / p8path("<P8>") / "api" / "vintages" / f"{series}.json"
+        sid = p8_copy(series)  # a private publisher's series held as a P8 copy (labels-2)
+        path = cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json"
         raw = json.loads(path.read_text())["observations"]
     recs = _records(raw)
     first = min(r.start for r in recs)
@@ -106,15 +108,16 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
     The public-domain series in `p8sub.COPY_LAST["p8-api"]` (H.15 rates and spreads, H.10,
     H.4.1, EIA oil) come from their publishers since p8-resource-1, cut at the old P8 copy's
     last day (equal on every day except P8's own spreads: T10Y2Y on 3 of 12,609 days, T10Y3M on
-    2 of 11,218; research/p8-resource-1.md). BAA10Y, AAA10Y, VIXCLS (third-party publishers)
-    still read the retired copy (kept, not used for new work)."""
+    2 of 11,218; research/p8-resource-1.md). Third-party series held as P8 copies (two corporate
+    spreads, P16 a and b; the implied-volatility index, P10 a) still read the retired copy (kept,
+    not used for new work); `series` may be their public label ('... (P10 a, P8 copy)')."""
     if raw is None and series in p8sub.COPY_LAST["p8-api"]:
         raw = [
             {"date": (x := d.isoformat()), "value": repr(v), "realtime_start": x, "realtime_end": x}
             for d, v in p8sub.series(series, p8sub.COPY_LAST["p8-api"][series], cache_root())
         ]
     if raw is None:
-        folder = cache_root() / p8path("<P8>") / "api" / "latest" / series
+        folder = cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series)
         path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]
@@ -272,7 +275,10 @@ class Features:
         self.real_ff_chg365 = lagged_change(self.real_ff, 365)
         self.curve = market_feature(market_records("T10Y2Y"), last_value)
         self.curve_min365 = window_min(self.curve, 365)
-        self.baa20 = market_feature(market_records("BAA10Y"), rolling_mean(20))
+        self.baa20 = market_feature(
+            market_records("lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)"),
+            rolling_mean(20),
+        )
         self.baa_rise = combine(self.baa20, window_min(self.baa20, 365), lambda a, b: a - b)
         self.m2_yoy = vintage_feature(vintage_records("M2SL"), yoy)
         self.real_m2 = combine(self.m2_yoy, self.cpi_yoy, lambda a, b: a - b)
@@ -282,7 +288,9 @@ class Features:
         self.indpro_yoy = vintage_feature(vintage_records("INDPRO"), yoy)
         self.payems_yoy = vintage_feature(vintage_records("PAYEMS"), yoy)
         self.dgs10 = market_feature(market_records("DGS10"), last_value)
-        self.vix = market_feature(market_records("VIXCLS"), last_value)
+        self.iv = market_feature(
+            market_records("US equity implied-volatility index (P10 a, P8 copy)"), last_value
+        )
 
     # Hostile phases (True = step risk assets aside). NaN inputs count as "not hostile".
     def fed_hiking(self, d: date) -> bool:

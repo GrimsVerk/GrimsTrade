@@ -95,15 +95,122 @@ def p1_file(key: str) -> str:
 
 
 def p15_manual_dir() -> str:
-    """Hand download of publisher D (P15) by the CoS browser agent (m11005, m13033a), relative to
+    """Hand download of publisher D (P15) by the CoS browser agent (US railroad stock price index,
+    raw (P15 a), US long-term government bond yield (P15 m)), relative to
     the cache root (`[P15] manual_dir`)."""
     return privdata.text("P15", "manual_dir")
 
 
+# Public labels of P10's indices (names in the private registry, `[P10] names`; labels-2).
+IV_INDEX = "US equity implied-volatility index (P10 a)"
+VOLVOL_INDEX = "implied-volatility-of-volatility index (P10 b)"
+IV3M_INDEX = "three-month implied-volatility index (P10 c)"
+IV6M_INDEX = "six-month implied-volatility index (P10 d)"
+IV9D_INDEX = "nine-day implied-volatility index (P10 e)"
+TAIL_SKEW_INDEX = "tail-skew index (P10 f)"
+PROTECTIVE_PUT = "protective-put index (P10 g)"
+TAIL_HEDGE = "tail-hedge index (P10 h)"
+BUY_WRITE = "buy-write index (P10 i)"
+COLLAR = "collar index (P10 j)"
+PUT_WRITE = "put-write index (P10 k)"
+P10_LABELS = {
+    "a": IV_INDEX,
+    "b": VOLVOL_INDEX,
+    "c": IV3M_INDEX,
+    "d": IV6M_INDEX,
+    "e": IV9D_INDEX,
+    "f": TAIL_SKEW_INDEX,
+    "g": PROTECTIVE_PUT,
+    "h": TAIL_HEDGE,
+    "i": BUY_WRITE,
+    "j": COLLAR,
+    "k": PUT_WRITE,
+}
+# Short names of P10's strategy indices in try variant names (`p10-<short>@insure3`, ...).
+P10_SHORT = {
+    PROTECTIVE_PUT: "protput",
+    TAIL_HEDGE: "tailhedge",
+    BUY_WRITE: "buywrite",
+    COLLAR: "collar",
+    PUT_WRITE: "putwrite",
+}
+# Private publishers' series held as P8 copies (P8 ids in the private registry, `[P8] copies`).
+ELECTRICITY = "US electricity output index (P15 n, P8 copy)"
+ELECTRICITY_LATER = "US electricity output index, later segment (P15 o, P8 copy)"
+CONSUMER_SENTIMENT = "US consumer sentiment survey index (P18, P8 copy)"
+PATENT_GRANTS = "utility patent grants (P14, P8 copy)"
+
+_TAG = re.compile(r"\((P\d+)(?: ([a-z]))?(, P8 copy)?\)")
+
+
+def _tag(label: str) -> tuple[str, str, bool] | None:
+    """(id, letter, via P8) of a public label such as 'tail-hedge index (P10 h)', or None."""
+    m = _TAG.search(label)
+    return (m.group(1), m.group(2) or "", bool(m.group(3))) if m else None
+
+
+def p10_name(label: str) -> str:
+    """P10's own name of the index labelled `label` ('US equity implied-volatility index (P10 a)'),
+    from the private registry (`[P10] names`): file names and column headers of the held files.
+    A string without a P10 tag (e.g. 'CLOSE') comes back unchanged."""
+    t = _tag(label)
+    if not t or t[0] != "P10" or t[2]:
+        return label
+    return str(privdata.value("P10", "names")[t[1]])
+
+
+def p10_label(name: str) -> str:
+    """The public label of P10's own index name `name` (a file stem of a held copy); other names,
+    and every name without the private registry, come back unchanged."""
+    try:
+        names = privdata.value("P10", "names")
+    except privdata.PrivateDataError:
+        return name
+    for letter, own in names.items():
+        if own == name:
+            return P10_LABELS[letter]
+    return name
+
+
+def p15_file(label: str) -> str:
+    """P15's own file id of the series labelled `label` ('... (P15 a)'), from the private
+    registry (`[P15] series`). A string without a P15 tag comes back unchanged."""
+    t = _tag(label)
+    if not t or t[0] != "P15" or t[2]:
+        return label
+    return str(privdata.value("P15", "series")[t[1]])
+
+
+def p8_copy(label: str, **fmt: str) -> str:
+    """P8's series id of a private publisher's series held as a P8 copy, labelled
+    '... (P10 a, P8 copy)', from the private registry (`[P8] copies`, `{c}`-style fields filled
+    from `fmt`). A string without a P8-copy tag comes back unchanged."""
+    t = _tag(label)
+    if not t or not t[2]:
+        return label
+    key = f"{t[0]} {t[1]}".strip()
+    return str(privdata.value("P8", "copies")[key]).format(**fmt)
+
+
+def old_variant(var: str) -> str:
+    """A try variant name as the frozen tries rows spell it: labels-2 renamed P10's index names in
+    variant names (`protput`, `tailhedge`, ...); the old tokens are in the private registry
+    (`[P10] variant_tokens`). Without the registry `var` comes back unchanged."""
+    try:
+        tokens = privdata.value("P10", "variant_tokens")
+    except privdata.PrivateDataError:
+        return var
+    for new, old in tokens.items():
+        var = var.replace(new, str(old))
+    return var
+
+
 def p10_index(name: str) -> str:
-    """Held P10 daily index history `name` (VIX, VIX3M, ...), relative to the cache root
-    (`[P10] index_dir`, the pinned 2026-11-12 snapshot, and `index_file`)."""
-    return f"{privdata.text('P10', 'index_dir')}/{privdata.text('P10', 'index_file', name=name)}"
+    """Held P10 daily index history labelled `name` ('US equity implied-volatility index (P10 a)',
+    ...), relative to the cache root (`[P10] index_dir`, the pinned 2026-11-12 snapshot, and
+    `index_file`)."""
+    fname = p10_name(name)
+    return f"{privdata.text('P10', 'index_dir')}/{privdata.text('P10', 'index_file', name=fname)}"
 
 
 def p10_ratio(kind: str) -> str:

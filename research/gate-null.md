@@ -53,7 +53,7 @@ shows how wide the real null is:
 | Country's French USD market minus the other 20 over the six months after a ParlGov mid-term cabinet start (binary monthly dose), own excess 1/3/12-month controls, country dummies, Driscoll-Kraay 6 lags, 9,300 country-months 1976-2022, 18 countries, 171 event months (wide-25, W41) | 40 earlier-dose calendars, k = 25-103 months (odd) | 1.24 | 8% | upper side wide (median +0.14, 95% +2.26, max +3.39): shifts of 31-53 months lean positive, perhaps the 3-5 year election clock; random-month surrogates (shown) centred, SD 1.10, 5% |
 | US food industry (French 49 VW Food) minus 60-month beta x market, months m+2..m+4, on -PDSI of the Corn Belt (nClimDiv 361), Newey-West 3 lags, 786 months 1960-2025 (wide-26, W43, provisional id) | 40 calendars moved k = 13-89 months, both ways; 40 phase surrogates (both families: dose acf1 0.94) | 1.10 | 8% | persistent physical dose, centred (median +0.03, 5/95% -1.68/+1.52, extremes -2.28/+2.02); phase surrogates wider: SD 1.25, 15%, extremes -2.97/+2.65 |
 | Losing country's index next-session return minus the other cached markets on 1 per World Cup / Euro knockout elimination, market dummies, Driscoll-Kraay 5 days, 122,576 rows, 25 markets, 2006-2025 (wide-26, W18, record-closing) | 40 calendars moved 23k days, k = +-1..20, both ways | 0.87 | 0% | 74 sparse one-day events, dose acf1 -0.001: narrower than normal (median -0.20, 5/95% -1.20/+1.37, extremes -1.77/+2.00) |
-| Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of US utility patents (P8 release 486) minus the year's cross-country mean, controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 534 country-years 1993-2020, 20 markets (patent-gate-1, W50) | 12 earlier-dose calendars k = 2..13 years (annual data: too few for 40); 40 IAAFT surrogates per country (both gating) | 1.47 | 17% | 28 annual cross-sections with co-moving outcomes: wide (extremes -2.78 / +3.41, k 11 and k 9); IAAFT surrogates SD 1.28, 12%, extremes -4.21 / +2.19; dose acf1 -0.12 |
+| Country's French USD market minus the other French markets, July t+1..June t+2, on one-year log growth of US utility patents (P8's patent release (P14 data)) minus the year's cross-country mean, controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 534 country-years 1993-2020, 20 markets (patent-gate-1, W50) | 12 earlier-dose calendars k = 2..13 years (annual data: too few for 40); 40 IAAFT surrogates per country (both gating) | 1.47 | 17% | 28 annual cross-sections with co-moving outcomes: wide (extremes -2.78 / +3.41, k 11 and k 9); IAAFT surrogates SD 1.28, 12%, extremes -4.21 / +2.19; dose acf1 -0.12 |
 | Country's French USD market (US: commercial database) minus the other 20, twelve months after quarter d, on the three-year change of BIS household credit to GDP (P8, as-known from 2016Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,114 market-quarters 1978-2024, 21 markets (hh-credit-1, W53) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.20 | 18% | **off-centre toward the predicted sign** (median -0.91, 5/95% -2.50/+1.70, extremes -2.64/+1.85; k 27-33 all past -2): a slow wave across k, as W33/W39; IAAFT surrogates centred, SD 1.00, 5%, extremes -2.11/+2.23; dose acf1 0.98 |
 | JST local equity excess of year s+2 minus the other JST countries, on the three-year change of 100 thh/gdp demeaned by year, controls own relative excess (s+1; s-1..s+1), country dummies, DK by year 2 lags, 415 country-years, outcome years 1880-1977, 13 countries (hh-credit-1, R53) | 40 IAAFT surrogates per country | 1.02 | 5% | centred (median -0.40, 5/95% -1.62/+1.19, extremes -2.39/+2.19); dose acf1 0.81 |
 | Country's French USD market (US: commercial database) minus the other 20, twelve months after quarter d, on the three-year change of BIS credit to non-financial corporations to GDP (P8, as-known from 2016Q2, lagged first vintage before) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,077 market-quarters 1978-2024, 21 markets (corp-credit-1, W54) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.34 | 35% | **far off-centre toward the predicted sign** (median -1.21, 5/95% -3.44/+0.49, extremes -3.51/+0.58; k 24-37 all past -2, trough at k 33): the same 6-9-year wave as W53; IAAFT surrogates centred, SD 1.06, 2%, extremes -2.52/+1.83; dose acf1 0.94 |
@@ -501,7 +501,7 @@ another lane's gate, such as W50, lands first.)
 ## Count after W50 (patent-gate-1, 2026-12-02)
 
 W50 `patent-surge` (patent administration: a country's one-year growth of US utility-patent
-grants, P8 release 486, relative to the cross-country mean, usable from 1 July t+1 under the
+grants, P8's patent release (P14 data), relative to the cross-country mean, usable from 1 July t+1 under the
 run lead's fixed-lag convention (`docs/DECISIONS.md`, 2026-12-02: no as-known vintages exist);
 the country's French USD market minus the other French markets over the next twelve months,
 534 country-years 1993-2020) **fails**: b +2.44% per unit, t +0.39, rank 4 of 13 earlier-dose
@@ -1410,7 +1410,7 @@ lists gates through W79, plus R64; W80-W85 are in their count sections.
 ## Count after W86 and W87 (wide-53, 2026-12-07; on `main` after W81, W84 and W85 and R64, #341, #349, #350; desktop run; W86 and W87 under W22's mechanism, lead's call)
 
 W86 `vol-seller-load` (hydraulics' water hammer / crowded volatility selling: SPY log return over
-T+7 .. T+35 on leveraged funds' (long - short) / open interest in VIX futures, CFTC TFF; controls
+T+7 .. T+35 on leveraged funds' (long - short) / open interest in US equity implied-volatility index (P10 a) futures, CFTC TFF; controls
 rv4, rv52, c4, c52; NW 4; 848 weekly rows 2008-09 .. 2025-09; predicted b > 0) **fails on the
 sign**: b -0.026, t -0.78; rank of t 6 of 41 earlier-dose calendars (k 27..105 weeks; all 40
 shifted t negative, median -1.28) and 29 of 41 IAAFT surrogates (both gating, acf1 0.966; phase 34
@@ -1482,7 +1482,7 @@ p < 0.10 / 132 = 0.00076.** Record `wide-56.md`.
 ## Count after W93 (wide-57, 2026-12-07; on `main` after W89 (wide-56, #367); desktop run; W93 new, lead's call)
 
 W93 `fear-quake` (seismology's Gutenberg-Richter b-value, estimated as the Hill index of the 25
-largest of 252 daily VIX log rises, read as a jump-tail premium: SPY log return over T+1 .. T+29
+largest of 252 daily US equity implied-volatility index (P10 a) log rises, read as a jump-tail premium: SPY log return over T+1 .. T+29
 on that index; controls rv4, rv52, c4, c52; NW 4; 1,652 weekly rows 1994-02 .. 2025-09;
 predicted b > 0) **fails on the t and the surrogate rank**: b +0.018, t +1.21; rank of t 1 of
 41 earlier-dose calendars (k 27..105 weeks; shifted median -0.63, SD 0.78) and 8 of 41 phase
@@ -1490,7 +1490,7 @@ surrogates (both gating, acf1 0.972, end gap 0.44; IAAFT 12 shown); #272 regime 
 2009 cut FLAG easy side (2017 cut no flag, shown); halves 1994-2009 +0.33, 2010-2025 +0.45.
 R93 (EFA and EEM) not run. W94 not used. Inputs from the desktop cache (no download; cached
 Yahoo files only). Lead's call after review (reversible by the owner): W93 counted as a new
-mechanism (the jump-tail premium read from the VIX's tail shape, not W11's critical slowing);
+mechanism (the jump-tail premium read from the US equity implied-volatility index (P10 a)'s tail shape, not W11's critical slowing);
 W94 returned unused to the lead. **133 mechanisms, 29 tested by a strategy, none passed; 92
 gates (main's 91 after W90, W91 and W89, plus W93), five kill-only passes (W32, W36, W45, W53,
 W73), each killed by its replication; family bar p < 0.10 / 133 = 0.00075.** Record `wide-57.md`.

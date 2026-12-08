@@ -29,7 +29,7 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   - Bitcoin's ~4-year cycle around the halvings (2012, 2016, 2020, 2024): phase since the last
     halving as a signal. Warning: only ~3 full cycles of data, so very easy to fool ourselves;
     out-of-sample check is hard. Treat any result with deep suspicion.
-  - Credit spreads (`BAA10Y`, high-yield OAS) as a risk-off warning.
+  - Credit spreads (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, high-yield OAS) as a risk-off warning.
   Honesty traps: macro data is published late and revised (use release dates / P8 vintages,
   never today's revised numbers, or it is look-ahead); few cycles means few independent tests.
   Bar to beat: the 12-month trend rule, which already reacts to these cycles with a lag. P8

@@ -42,7 +42,7 @@ the trend rule on our book.
 - **Band width percentile** (card 1): says how stretched volatility is relative to the asset's
   own past; little overlap with the 12-month return on SPY (-0.11). Also covers the "squeeze"
   half of the claim, which a long-only rule cannot trade.
-- **Distance from the 52-week high** and the **sentiment percentile** (`UMCSENT`, P8 vintages,
+- **Distance from the 52-week high** and the **sentiment percentile** (`US consumer sentiment survey index (P18, P8 copy)`, P8 vintages,
   built look-ahead safe here): regime inputs. Sentiment had the strongest single link, to bonds
   (TLT rho +0.10, t = 2.0), likely through inflation.
 - **Oil 6-month change** and **10-year yield 3-month change**: regime inputs, both mildly negative
@@ -59,7 +59,7 @@ the trend rule on our book.
 - `lib/idea_yt.py`: the runner. Price gates are computed once per panel from each asset's own
   bars, a signal counting from the first bar after its week or month ends; `idea_yt.py check`
   proves every variant gives the same weights as `gym.backtest` (which sees only visible bars)
-  on five sample days. Macro inputs use `lib/macro.py`'s as-of rule: `UMCSENT` from P8 vintage
+  on five sample days. Macro inputs use `lib/macro.py`'s as-of rule: `US consumer sentiment survey index (P18, P8 copy)` from P8 vintage
   vintages, `DCOILWTICO` and `DGS10` from the day after. Fear & Greed from the day after.
 - `lib/yt_skill.py` -> `results/yt-skill.md`: the indicators scored alone against the next 28
   days of SPY, TLT, GLD and BTC (method of `macro_skill.py`).
@@ -136,7 +136,7 @@ robustness, indicator skill table, this write-up, `tries.md` notes, `ideas.md` r
 **Next (not started):**
 
 - RL agent: add days-since-breakout, band width percentile, distance from the 52-week high,
-  `UMCSENT` percentile (P8 vintages), oil 6-month change and 10-year 3-month change as inputs, with
+  `US consumer sentiment survey index (P18, P8 copy)` percentile (P8 vintages), oil 6-month change and 10-year 3-month change as inputs, with
   the as-of rules used here.
 - Card 3 on coins can only be judged by watching: the next breakout after a 50% fall starts the
   clock again; one more cycle is one more episode.

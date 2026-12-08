@@ -23,8 +23,8 @@ US stock months.
 
 ## Data
 
-- publisher D m11005a, "American railroad stock prices", F.R. Macaulay (1938), monthly
-  1857-01 to 1929-12, cached by e4-indep-1 at `<cache_root>/e4-indep-1/<P15 folder>/m11005a.dat`
+- publisher D US railroad stock price index, smoothed (P15 b), "American railroad stock prices", F.R. Macaulay (1938), monthly
+  1857-01 to 1929-12, cached by e4-indep-1 at `<cache_root>/e4-indep-1/<P15 folder>/US railroad stock price index, smoothed (P15 b).dat`
   (fetched by script on 2026-11-25, before the robots.txt rule for publisher D's data host was noticed;
   **no new fetch**: publisher D's data host disallows scripts). Used: levels 1857-01 to 1870-12 only (168
   levels, 167 monthly returns).
@@ -94,7 +94,7 @@ US stock months.
   `pooled_of` / `reading`. d = Sharpe(own-vol) - Sharpe(`tsmom12`) per market; D = equal-weight
   mean over markets; SE from the joint circular 12-month block bootstrap of calendar months
   (2,000 draws, seed 0).
-- Railroad spec: `Spec("US", "P4", "p15:m11005a", 1, None, 1870-12)`. **Gap g = 1**
+- Railroad spec: `Spec("US", "P4", "p15:US railroad stock price index, smoothed (P15 b)", 1, None, 1870-12)`. **Gap g = 1**
   (e4-indep-1's convention: 1 for time-averaged or undated observations; Schwert's evidence
   says averaged). 167 returns, about 154 scored months; sizing starts after 36 + 24 + g scored
   months, so about 93 sized months (60%).
@@ -131,27 +131,27 @@ own-vol P4+ upper bound below +0.022 would move the stock lean from "not contrad
 ## Amendment (2026-12-02 ~12:00 UTC, before any rule number): the cached file is smoothed
 
 The card's before-scoring step (lag-1 acf of the series) stopped the lane. The cached
-m11005a has a lag-1 acf of **+0.961** (lag 2 +0.911; 166 pairs) and a monthly sd of log changes
+US railroad stock price index, smoothed (P15 b) has a lag-1 acf of **+0.961** (lag 2 +0.911; 166 pairs) and a monthly sd of log changes
 of 0.017, the same in 1871-1900 (+0.964) and 1901-1929 (+0.970); over 1871-1925 its monthly
 changes correlate only 0.45 with Shiller's (whose sd is 0.033). Its levels move in smooth runs
 (1857: 21.0, 20.6, 20.0, 19.4, 18.7, ... 15.7; the 1857 panic is a gentle slide). The publisher D doc
 cites Macaulay's "The Smoothing of Time Series" (1931), and publisher D chapter XI index lists a
-separate raw series **m11005, 01/1855-07/1914, 12/1914-01/1937**, while m11005a stops in 1929.
-So m11005a is Macaulay's smoothed (graduated) curve, not the index Schwert (1990) describes
+separate raw series **US railroad stock price index, raw (P15 a), 01/1855-07/1914, 12/1914-01/1937**, while US railroad stock price index, smoothed (P15 b) stops in 1929.
+So US railroad stock price index, smoothed (P15 b) is Macaulay's smoothed (graduated) curve, not the index Schwert (1990) describes
 (lag-1 acf .40, sd .05 in 1857-1862). A two-sided smoother puts later prices into each month:
 any trend rule on it has look-ahead. **No test is run on it.** Seen beyond the card's list:
-the m11005a levels 1857-01 to 1862-12 and the statistics above; no rule position, fall
+the US railroad stock price index, smoothed (P15 b) levels 1857-01 to 1862-12 and the statistics above; no rule position, fall
 count or Sharpe.
 
-What changes for the next lane (when m11005 is downloaded by hand; nothing else changes): the
-deciding series is **m11005**, read from `<cache_root>/e4-indep-1/<P15 folder>/m11005.dat`, levels from
+What changes for the next lane (when US railroad stock price index, raw (P15 a) is downloaded by hand; nothing else changes): the
+deciding series is **US railroad stock price index, raw (P15 a)**, read from `<cache_root>/e4-indep-1/<P15 folder>/P15 a's data file`, levels from
 its first month (01/1855 per publisher D index; Schwert dates Macaulay's index from 1857, so the
-next lane must read `docs/m11005.txt` and use only the months that are Macaulay's index) to
+next lane must read `docs/the doc file of P15 a` and use only the months that are Macaulay's index) to
 1870-12. `lib/rail1.py` refuses any series whose lag-1 acf is 0.80 or more (`check_raw`).
 
 ## Addendum 2 (2026-12-08, lane rail-2, before any number on the raw file)
 
-The raw m11005 is now cached (hand download). The carded tests are run as written by lane
+The raw US railroad stock price index, raw (P15 a) is now cached (hand download). The carded tests are run as written by lane
 `rail-2`; the only changes (FIRST_YM 1857-01 from publisher D doc, the file pinned in
 `snaps.py`, the railroad `Spec`s starting at 1857-02) are listed in
 [`cards/rail-2.md`](rail-2.md).

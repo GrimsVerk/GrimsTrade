@@ -27,7 +27,7 @@ import numpy as np
 import stats
 import testkit
 from harness import UNIVERSE, View, Weights
-from snaps import FEAR_GREED_PIN
+from snaps import CONSUMER_SENTIMENT, FEAR_GREED_PIN
 
 from grimstrade.data import CRYPTO
 
@@ -137,7 +137,7 @@ def _sent_low() -> macro.Step:
             return math.nan
         return 1.0 if snap[obs[-1]] <= float(np.percentile(prev, 25)) else 0.0
 
-    return macro.vintage_feature(macro.vintage_records("UMCSENT"), low)
+    return macro.vintage_feature(macro.vintage_records(CONSUMER_SENTIMENT), low)
 
 
 _SENT: list[macro.Step] = []

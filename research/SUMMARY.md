@@ -66,7 +66,7 @@ listed under "Still open".
   just like the bottom (#94, #96, #103; per fall `e4` too, #178). Neither did faster risk
   dials (#251, #253, #256, #266; see the sizing item below).
 - **Fast-crash cover can be bought, but it has not paid.** Puts while trend is in cost about 2.9
-  points of growth a year against `tsmom12` (#165). VIX calls are the best cover tested for the
+  points of growth a year against `tsmom12` (#165). US equity implied-volatility index (P10 a) calls are the best cover tested for the
   falls trend misses (21.9 log points avoided per fall, against trend's 6.9), but over 2006-2025
   they were a net cost even with 2020 (Sharpe d -0.09 against `tsmom12`); 2020 is the only fall
   that comes near paying for them, and without it they cost about 4 points of growth a year
@@ -725,11 +725,11 @@ main's.
   not a rule change; rule X stays the headline): for fast-vs-slow pairs on fewer than 20 years
   a rule-C check is expected to favour the fast book by about 0.015-0.03 per market; a rule-C
   pass within that distance of the line is no evidence. Record `research/rulec-speed-1.md`.
-- wide-57 (#370): **W93 `fear-quake` fails** (the Hill index of the 25 largest of 252 daily VIX
+- wide-57 (#370): **W93 `fear-quake` fails** (the Hill index of the 25 largest of 252 daily US equity implied-volatility index (P10 a)
   rises, seismology's Gutenberg-Richter b-value read as a jump-tail premium, to SPY's next four
   weeks, 1994-2025, predicted b > 0: t +1.21; rank 1 of 41 shifted, whose null leans away,
   median -0.63, and 8 of 41 phase surrogates, gating; IAAFT 12 of 41, shown; halves 1994-2009 +0.33 and 2010-2025
-  +0.45, so much of the slope is the level step between them; with ln VVIX as a control +0.56).
+  +0.45, so much of the slope is the level step between them; with ln implied-volatility-of-volatility index (P10 b) as a control +0.56).
   Counted as a new mechanism (lead's call; the reviewer's option was W11's). W94 not used. The
   brief's other directions (critical slowing, Omori, entropy, Hurst on the book's own prices)
   are F2 fails here and each already has a record: **that direction is closed** (lead's call,
@@ -951,7 +951,7 @@ Yahoo Finance requests (its robots.txt disallows all agents; see Decisions).
   insurance rule: `bw-ew` +0.012 against `tsmom12` (z 0.19) but -21.2% in the 2008 window
   against -3.6%, because (post hoc) TLT and GLD stayed in trend and kept breadth at a half; `bw-ov` +0.025
   (z 0.29). No mechanism or gate; held-out year unspent.
-- wide-53 (#353): **W86 `vol-seller-load` fails on the sign** (leveraged funds' net in VIX
+- wide-53 (#353): **W86 `vol-seller-load` fails on the sign** (leveraged funds' net in US equity implied-volatility index (P10 a)
   futures as a share of open interest, CFTC TFF, to SPY's log return over the next four weeks,
   predicted b > 0 (crowded volatility selling, low premium next): b -0.026, t -0.78, ranks 6 of
   41 shifted and 29 of 41 IAAFT, 848 weekly rows 2008-2025) and **W87 `basis-load` fails on the
@@ -1768,7 +1768,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   mildly averaged, 461 raw, 1 too short. One past result could carry look-ahead: invest-1's train period used
   Shiller's GS10, a straight line between January values before 1953-04 (rescored in #250: the
   edge stays). Every other scored verdict is unaffected or would only get stronger.
-- Data fix (rail-1, #242): **the cached publisher D railroad file (m11005a) is Macaulay's smoothed
+- Data fix (rail-1, #242): **the cached publisher D railroad file (US railroad stock price index, smoothed (P15 b)) is Macaulay's smoothed
   curve, not the price index** (lag-1 autocorrelation +0.96, a two-sided smoother, so a trend rule
   on it has look-ahead). No rule was run; e4-indep-1 had listed it as cached but never ran a rule
   on it. The raw index needs a manual download; the code runs once it is there.
@@ -1881,7 +1881,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 - ownvol-indep-1 (#231): **own-vol on independent pre-1927 stocks: not shown, not
   contradicted** (D -0.007, SE 0.021, upper bound +0.028, below #110's +0.06; +0.010 with US
   dividends; five new markets 1975-2025 +0.010). See "What we know now".
-- patent-1 (#233): P8 release 486 now answers scripts, but has no as-known vintages (P8's vintage
+- patent-1 (#233): P8's patent release (P14 data) now answers scripts, but has no as-known vintages (P8's vintage
   real-time period starts 2021-03-19). **`patent-surge` stays parked**, no gate.
 - gate-family-1 (#234, descriptive): **three kill-only passes in 40 first gates is the card's
   "ordinary" band**: P(>= 3) 0.12 at #207's 3% false-pass rate (0.046 at 2%), 0.36-0.39 by the
@@ -1920,7 +1920,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 
 Night 5's verdicts, in short (records and this file's git history have the detail): the century
 long-short style book fails net of costs (#170, z 2.75); managing it by market volatility is
-dead (#179); a VIX-call overlay is dead (#167); Hedge across 16 books is killed (#175); the
+dead (#179); a implied-volatility-call overlay is dead (#167); Hedge across 16 books is killed (#175); the
 candidates from physics and control (#169), meteorology and actuarial work (#173), biology and
 climate (#171) and history and psychology (#176) all fail; the post-2009 trend break is
 inconclusive (#181); an Omori re-entry clock was not run, being a vol-calm re-entry in other
@@ -2005,8 +2005,8 @@ CoS browser agent where the terms allow.
 
 - Crash insurance: #87, #90 (`research/insure-2.md`); its gap to holding per series since 2002:
   #162 (`research/gap-2002-1.md`); what the calm drag is made of: #203 (`calm-drag-1.md`);
-  buy-back: #94, #96, #103; puts and VIX calls: #160, #165, #167 (`insure-3.md`, `insure-4.md`,
-  `vix-call-1.md`); the early annual data's autocorrelation: #192, #204 (`jst-autocorr-1.md`,
+  buy-back: #94, #96, #103; puts and US equity implied-volatility index (P10 a) calls: #160, #165, #167 (`insure-3.md`, `insure-4.md`,
+  `iv-call-1.md`); the early annual data's autocorrelation: #192, #204 (`jst-autocorr-1.md`,
   `jst-autocorr-2.md`).
 - Risk levels: #101, #105, #110 (`research/risk-menu.md`); own-vol paper book: #135.
 - Is the edge real? #74 (`research/dsr-1.md`), #78; live funds #91 (`research/survey-6.md`).
@@ -2047,7 +2047,7 @@ CoS browser agent where the terms allow.
   `w41-neg-1.md`, `wide-28.md`, `ownvol-indep-1.md`, `patent-1.md`, `gate-family-1.md`,
   `wide-29.md`, `gate-null-3.md`, `wide-30.md`;
   engineering in `docs/DECISIONS.md` and `docs/forward-registry.md`.
-- Night 5: `research/xs-century-1.md`, `vm-style-1.md`, `vix-call-1.md`, `hedge-books-1.md`,
+- Night 5: `research/xs-century-1.md`, `vm-style-1.md`, `iv-call-1.md`, `hedge-books-1.md`,
   `e4-anatomy-1.md`, `reentry-reconcile-1.md`, `ownvol-anatomy-1.md`, `rev-costloss-1.md`,
   `tick-tier-1.md`, `omori-1.md`, `insure-1870-1.md`, `evalue-forward-1.md`,
   `breadth-anatomy-1.md`, `wide-17.md` to `wide-20.md`, `survey-7b.md`, `data-long-4.md`,

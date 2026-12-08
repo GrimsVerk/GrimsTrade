@@ -37,6 +37,8 @@ from snaps import (  # noqa: E402
     SHILLER_PIN,
     YAHOO_1D_PIN,
     p1_file,
+    p10_label,
+    p15_file,
 )
 
 RESULTS = HERE.parent / "results"
@@ -236,18 +238,39 @@ def load_schwert(root: Path) -> list[Item]:
 
 
 P15_SERIES = {  # publisher D (private dataset P15), chapter XI
-    "m11005a": ("US railroads (Macaulay)", [("1857-1870", 1857, 1870), ("1871-1929", 1871, 1929)]),
-    "m11007": ("US NYSE common stocks (Frickey)", [("1902-1923", 1902, 1923)]),
-    "m11012a": ("GB industrial shares (end month)", [("1867-1914", 1867, 1914)]),
-    "m11012b": ("GB industrials 1919-24 (end month, mid-month 1923-)", [("1919-1924", 1919, 1924)]),
-    "m11012c": ("GB industrials 1925-34 (mid-month)", [("1925-1934", 1925, 1934)]),
-    "m11023a": (
+    "US railroad stock price index, smoothed (P15 b)": (
+        "US railroads (Macaulay)",
+        [("1857-1870", 1857, 1870), ("1871-1929", 1871, 1929)],
+    ),
+    "US common stock index (P15 e)": (
+        "US NYSE common stocks (Frickey)",
+        [("1902-1923", 1902, 1923)],
+    ),
+    "GB industrial share index (P15 f)": (
+        "GB industrial shares (end month)",
+        [("1867-1914", 1867, 1914)],
+    ),
+    "GB industrial share index, second segment (P15 g)": (
+        "GB industrials 1919-24 (end month, mid-month 1923-)",
+        [("1919-1924", 1919, 1924)],
+    ),
+    "GB industrial share index, third segment (P15 h)": (
+        "GB industrials 1925-34 (mid-month)",
+        [("1925-1934", 1925, 1934)],
+    ),
+    "DE stock price index (P15 i)": (
         "DE stock prices 1870-1913",
         [("1870-1889", 1870, 1889), ("1890-1913", 1890, 1913)],
     ),
-    "m11023b": ("DE stock prices 1924-35", [("1924-1935", 1924, 1935)]),
-    "m11024": ("FR stock prices", [("1898-1914", 1898, 1914), ("1919-1939", 1919, 1939)]),
-    "m11025a": (
+    "DE stock price index, later basket (P15 j)": (
+        "DE stock prices 1924-35",
+        [("1924-1935", 1924, 1935)],
+    ),
+    "FR stock price index (P15 k)": (
+        "FR stock prices",
+        [("1898-1914", 1898, 1914), ("1919-1939", 1919, 1939)],
+    ),
+    "US all-common-stock index (P15 l)": (
         "US Cowles / S&P all common",
         [("1871-1925", 1871, 1925), ("1926-1956", 1926, 1956)],
     ),
@@ -259,17 +282,21 @@ def load_p15(root: Path) -> list[Item]:
 
     out = []
     for sid, (name, pers) in P15_SERIES.items():
-        f = root / ed.rect_dir() / f"{sid}.dat"
+        f = root / ed.rect_dir() / f"{p15_file(sid)}.dat"
         if not f.exists():
             continue
         d = ed.parse_p15(f.read_text())
         refs: list[tuple[str, bool]] = []
-        if sid in ("m11005a", "m11025a", "m11007"):
+        if sid in (
+            "US railroad stock price index, smoothed (P15 b)",
+            "US all-common-stock index (P15 l)",
+            "US common stock index (P15 e)",
+        ):
             refs = [
                 ("Schwert|Dow Jones month-end|M", True),
                 ("Shiller|S&P composite price P|M", False),
             ]
-        if sid == "m11012a":
+        if sid == "GB industrial share index (P15 f)":
             refs = [("BoE|share index (spliced)|M", False)]
         out.append(
             Item(
@@ -688,7 +715,7 @@ def load_yahoo(root: Path) -> list[Item]:
         if not folder.exists():
             continue
         for f in sorted(folder.glob("*.json")):
-            name = f.stem.lstrip("^")
+            name = p10_label(f.stem.lstrip("^"))  # P10's indices by their public label
             if name in seen:
                 continue
             try:

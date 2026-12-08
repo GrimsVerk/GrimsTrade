@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 import patentgate1 as p  # type: ignore[import-not-found]  # noqa: E402
 
-CSV = "observation_date,PATENT4NXXUTILITY\n1992-01-01,100\n1993-01-01,.\n1994-01-01,250\n"
+CSV = "observation_date,PATENTSXX\n1992-01-01,100\n1993-01-01,.\n1994-01-01,250\n"
 
 
 def test_parse_p8_reads_years_and_skips_missing() -> None:

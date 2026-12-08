@@ -5,7 +5,7 @@ any change). Decided by the agents under the owner's rule of 2026-12-07 ("P8: st
 its terms forbid; use primary sources (Treasury, Fed, BLS, BEA) or an allowed route. Your call
 how to treat existing cached P8 inputs; record it."). No new mechanism, no gate, no try row:
 counts unchanged. Decision: `docs/DECISIONS.md` 2026-12-08. Rule for future lanes:
-`docs/data-sources.md`, "P8".
+`docs/data-sources.md`, "Private dataset P8".
 
 ## 1. What the terms allow (read 2026-12-08)
 
@@ -59,17 +59,17 @@ P8's series notes; "third party" = a non-US-government owner whose own terms app
 
 | Cache folder | Series (count) | Original publisher | Status of the data at its publisher | Read by (records; gates) |
 |---|---|---|---|---|
-| `<P8>/api/latest`, `<P8>/api/vintages` | DFF, FEDFUNDS, DGS3MO, DGS2, DGS10, DGS30, T10Y2Y, T10Y3M (H.15; the spreads computed by P8), WALCL (H.4.1), M2SL (H.6), DTWEXBGS (H.10), INDPRO (G.17), RRPONTSYD (NY Fed), CPIAUCSL, PAYEMS, UNRATE (BLS), DCOILWTICO (EIA); **BAA10Y, AAA10Y (publisher E), VIXCLS (publisher F), UMCSENT (publisher G)**; 7 vintage sets (21 series) | Fed Board, NY Fed, BLS, EIA; third party in bold | public domain except the bold ones | `macro.py` (macro-1, info-1, rl-1, wide-27, wide-55 and others), `invest1` (ecy-parts-1, invest-rescore-1), `combo2_longrun` (combo-2), `wide53` (R87, not run: W87 failed) |
+| `<P8>/api/latest`, `<P8>/api/vintages` | DFF, FEDFUNDS, DGS3MO, DGS2, DGS10, DGS30, T10Y2Y, T10Y3M (H.15; the spreads computed by P8), WALCL (H.4.1), M2SL (H.6), DTWEXBGS (H.10), INDPRO (G.17), RRPONTSYD (NY Fed), CPIAUCSL, PAYEMS, UNRATE (BLS), DCOILWTICO (EIA); **lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy) (publisher E), US equity implied-volatility index (P10 a, P8 copy) (publisher F), US consumer sentiment survey index (P18, P8 copy) (publisher G)**; 7 vintage sets (21 series) | Fed Board, NY Fed, BLS, EIA; third party in bold | public domain except the bold ones | `macro.py` (macro-1, info-1, rl-1, wide-27, wide-55 and others), `invest1` (ecy-parts-1, invest-rescore-1), `combo2_longrun` (combo-2), `wide53` (R87, not run: W87 failed) |
 | `data-long-3/<P8V>/2025-11-10` | DGS1-DGS30, DTB3, GS1-GS30, TB3MS (H.15); DEX*, EXGEUS (H.10); WPU*, PPIACO (BLS); DCOILWTICO, WTISPLC; **INTDSR*, INTGST* (publisher B); IR3TIB01*, IRLTLT01*, IRSTCI01* (publisher A); PCOPPUSDM and other commodity prices (publisher B)** (91 files) | Fed Board, BLS, EIA; publisher B and publisher A | mixed | `long_x`/`long_x_build` and everything built on them: data-long-3 panels, `pooled2` (pooled-2 asset panel and the rule tests on it), `xs_century_run`, ts-carry family (W76, W78, W79, R76), `assetledger1`, `smoothscreen1_run`, `ticktier1`, `acfrule1`, `dfagrid1`, JST and panel lanes through `long_macro_build` |
 | `data-long-4/<P8V>/2025-11-10` | CPIAUCNS (BLS); **xxxCPIALLMINMEI (publisher A CPI), SPASTT01* (publisher A share prices)** (22) | BLS; publisher A | mixed | `long_macro_build`: infl-memory-xc-1 (W63), JST gates (W38, W39), wide-36..wide-43 (W62, W64, W65, W68, W69, W71), panel lanes |
 | `hh-credit-1/<P8V>`, `hh-credit-1/<P8>` | **Q..HAM770A, BIS household credit to GDP** (22 x vintages) | BIS | third party | hh-credit-1 (W53, kill-only pass killed by R53), jst-credit-smooth-1, irish-dose-1, gate-null-5, panel lanes (panel-episodes-1, panel-lomo-2, ...) |
 | `corp-credit-1/<P8V>`, `corp-credit-1/<P8>` | **Q..NAM770A, BIS corporate credit to GDP** | BIS | third party | corp-credit-1 (W54, R54), w54-lomo-1, panel lanes, gate-null-5 |
 | `house-price-1/<P8V>`, `house-price-1/<P8>` | **Q..R628BIS, BIS real house prices** | BIS | third party | house-price-1 (W55), house-value-1 (W56), panel-episodes-1, panel-lomo-2 |
 | `irish-dose-1/2026-12-02` | **CPMNACNSAB1GQIE (Eurostat, Irish GDP)** | Eurostat | third party | irish-dose-1 (no gate) |
-| `patent-gate-1/<P8>` | **PATENT4N..UTILITY (publisher C)** (21) | publisher C | third party | patent-gate-1 (W50) |
+| `patent-gate-1/<P8>` | **utility patent grants (P14, P8 copy) (publisher C)** (21) | publisher C | third party | patent-gate-1 (W50) |
 | `parked-gates-1/<P8>` | BOGZ1FL663067003Q, BOGZ1LM893064105Q (Z.1); DGS10 (H.15); CPIUFDSL (BLS) | Fed Board, BLS | public domain | parked-gates-1: W33 (Z.1), R32 (DGS10, CPIUFDSL; W32 itself reads NOAA); gate-null-2 and gate-null-6 re-scores |
 | `r99-1/<P8>` | **INTGSTCAM193N (publisher B, Canada bill rate)**: the one data file, fetched 2026-12-07/08, after the owner's 2026-12-07 rule; IR3TTS01CAM156N and TBSMCAN are two saved P8 HTML pages, no data | publisher B | third party | r99-1 (`r99.py`; R99 failed, and its verdict holds without the bill: t +0.29) |
-| `wide-22/2026-11-25/<P8>` | **M01128USM247NNBR, M0128AUSM247NNBR (publisher D)** | publisher D | third party (free at its publisher's site) | wide-22: R36 (W36 kill-only pass killed by R36) |
+| `wide-22/2026-11-25/<P8>` | **US electricity output index (P15 n, P8 copy), US electricity output index, later segment (P15 o, P8 copy) (publisher D)** | publisher D | third party (free at its publisher's site) | wide-22: R36 (W36 kill-only pass killed by R36) |
 | `wide-31/<P8>` | INVCMRMTSPL (BEA) | BEA | public domain | wide-31 (W48) |
 | `wide-32/<P8V>`, `wide-32/<P8>-ca` | REVOLSL vintages (G.19); **BPBLTT01..Q188S (publisher A current account)** | Fed Board; publisher A | mixed | wide-32 (W51), shift-wave-1/3/4, wide-49, wide-50, gate-null-6 |
 | `wide-35/<P8>` | ICSA, ICNSA (Labor Department) | DOL | public domain | wide-35 (W61) |
@@ -170,7 +170,7 @@ now in force:
    (publisher C), W51 (publisher A current account), W53/R53, W54/R54, W55, W56 and the BIS panel lanes, W63
    and the data-long-4 consumers (publisher A CPI and share prices), W73/R73 and its follow-ups (publisher A),
    R36 (publisher D), r99-1 and the data-long-3 consumers (publisher B, publisher A), and any `macro.py` user of
-   BAA10Y, AAA10Y, VIXCLS or UMCSENT. No current claim rests on one of them: the two kill-only
+   lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy), US equity implied-volatility index (P10 a, P8 copy) or US consumer sentiment survey index (P18, P8 copy). No current claim rests on one of them: the two kill-only
    passes among them (W53, W73) were already killed by their replications, and no strategy passed.
 5. **W99** (wide-60) is dead already: R99 failed (PR #405, merged 2026-12-08). Its verdict rested
    on H.8 copies held from P8 (public domain at the Board, but P8 Content in our
@@ -231,8 +231,8 @@ fetchers excluded):
   commodity prices), publisher C (W50), publisher D (R36), Eurostat (irish-dose-1). Vintages:
   publisher A's MEI revisions database and BIS vintages, if any, decide whether the real-time gates can
   be rebuilt; otherwise those records get the quarantine note of section 5.
-- `macro.py` users: BAA10Y/AAA10Y (publisher E) and VIXCLS (publisher F) have no free publisher route known
-  here; drop them from `macro.py` (P10's own VIX history file is already cached under `p10/`,
+- `macro.py` users: lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)/top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy) (publisher E) and US equity implied-volatility index (P10 a, P8 copy) (publisher F) have no free publisher route known
+  here; drop them from `macro.py` (own US equity implied-volatility index (P10 a) history file is already cached under `p10/`,
   read under P10's terms as before).
 - NOTES (summary lane): append the section-5 note to each record whose P8 inputs are not
   re-sourced.

@@ -5,10 +5,13 @@
 
 Descriptive comparison on the S&P 500, 1986-07-01..2025-10-31: holding the total return,
 `tsmom12` on it (trend_tune.paper, exactly the record's rule; idle cash at bills, and at 0 as a
-check), P10's PPUT (5% out-of-the-money monthly puts on the index) and a 50/50 of trend and
-PPUT rebalanced each month. Measures per card: CAGR, Sharpe above bills, worst loss, the loss in
+check), protective-put index (P10 g) (5% out-of-the-money monthly puts on the index) and a 50/50 of
+trend and
+protective-put index (P10 g) rebalanced each month. Measures per card: CAGR, Sharpe above bills,
+worst loss, the loss in
 each 15% fall (insure-1's zigzag), the insurance cost (CAGR gap to holding / mean loss avoided per
-fall) and insure-1's pooled premium. Side table: PUT, BXM, CLL, VXTH on their own windows.
+fall) and insure-1's pooled premium. Side table: put-write index (P10 k), buy-write index (P10 i),
+collar index (P10 j), tail-hedge index (P10 h) on their own windows.
 Raw index levels stay in the data cache (P10 terms); only statistics go to
 research/results/insure-3.md. Nothing after 2025-10-31 is parsed. tries.md rows are written once.
 """
@@ -32,13 +35,26 @@ import harness  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import YAHOO_1D_PIN, p10_folder  # noqa: E402
+from snaps import (  # noqa: E402
+    BUY_WRITE,
+    COLLAR,
+    P10_SHORT,
+    PROTECTIVE_PUT,
+    PUT_WRITE,
+    TAIL_HEDGE,
+    YAHOO_1D_PIN,
+    old_variant,
+    p10_folder,
+    p10_name,
+)
 
 from grimstrade.data import ETF, Bar  # noqa: E402
 
 IDEA = "insure-3"
 LAST = date(2025, 10, 31)  # nothing later is parsed
-BASE = date(1986, 6, 30)  # PPUT's first level (100); returns from 1986-07-01
+BASE = date(
+    1986, 6, 30
+)  # protective-put index (P10 g)'s first level (100); returns from 1986-07-01
 WARM = date(1985, 1, 2)  # the rule needs a year of bars before its first decision
 SP500TR_FIRST = date(1988, 1, 4)
 FALL = (0.15, 0.15)  # zigzag down / up
@@ -46,8 +62,10 @@ FAST = 92  # calendar days peak -> trough
 REBOUND = 365
 COST = 0.0002  # the gym's ETF cost, one way
 RAW = f"insure-3/raw-{'2026-11-24'}"
-SIDE = ("PUT", "BXM", "CLL", "VXTH")
-SIDE_FIRST = {"PUT": date(2007, 1, 3)}  # PUT's file has 7 scattered points before 2007
+SIDE = (PUT_WRITE, BUY_WRITE, COLLAR, TAIL_HEDGE)
+SIDE_FIRST = {
+    PUT_WRITE: date(2007, 1, 3)
+}  # the put-write index's file has 7 scattered points before 2007
 NAMED_FAST = {"1987": (date(1987, 10, 1), date(1987, 12, 31)),
               "2020": (date(2020, 2, 1), date(2020, 4, 30))}  # fmt: skip
 OUT = harness.RESEARCH / "results" / "insure-3.md"
@@ -306,7 +324,10 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
     root = cache_root()
     raw = root / RAW
     sub = p10_folder()
-    p10 = {n: parse_p10((raw / sub / f"{n}.csv").read_text()) for n in ("PPUT", *SIDE)}
+    p10 = {
+        n: parse_p10((raw / sub / f"{p10_name(n)}.csv").read_text())
+        for n in (PROTECTIVE_PUT, *SIDE)
+    }
     tr_y = parse_yahoo(json.loads((raw / "yahoo" / "SP500TR.json").read_text()))
     yd = root / YAHOO_1D_PIN
     gspc = parse_yahoo(json.loads((yd / "^GSPC.json").read_text()))
@@ -328,9 +349,10 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
         "cagr_gap": float((b[-1] / b[0]) ** (1 / yrs) - (o[-1] / o[0]) ** (1 / yrs)),
         "from": common[0], "to": common[-1],
     }  # fmt: skip
-    # warm-up sessions: the TR index's own days before BASE; window: PPUT's days
-    pput = p10["PPUT"]
-    win = sorted(d for d in pput if BASE <= d <= LAST)
+    # warm-up sessions: the TR index's own days before BASE; window: protective-put index (P10 g)'s
+    # days
+    protput = p10[PROTECTIVE_PUT]
+    win = sorted(d for d in protput if BASE <= d <= LAST)
     warm = sorted(d for d in tr if WARM <= d < BASE)
     full = warm + win
     lvl, miss_tr = align(full, tr)
@@ -343,12 +365,12 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
     rule[0] = 0.0
     pos = pos[k:]
     rf = bill_returns(days, irx)
-    pp, miss_pp = align(days, pput)
+    pp, miss_pp = align(days, protput)
     r_pp = np.zeros(len(days))
     r_pp[1:] = pp[1:] / pp[:-1] - 1
     trend_tb = rule + (1 - pos) * rf
     series = {
-        "hold": hold, "trend": trend_tb, "PPUT": r_pp, "mix": mix(days, trend_tb, r_pp),
+        "hold": hold, "trend": trend_tb, PROTECTIVE_PUT: r_pp, "mix": mix(days, trend_tb, r_pp),
         "trend@cash0": rule, "mix@cash0": mix(days, rule, r_pp),
     }  # fmt: skip
     for n in SIDE:
@@ -367,7 +389,7 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
         r[idx + 1 :] = a[1:] / a[:-1] - 1
         series[n] = r
         chk[f"{n}_start"], chk[f"{n}_miss"] = start, miss
-    chk["miss_tr"], chk["miss_pput"] = miss_tr, miss_pp
+    chk["miss_tr"], chk["miss_protput"] = miss_tr, miss_pp
     chk["trend_flips_yr"] = float(np.abs(np.diff(pos)).sum() / ((days[-1] - days[0]).days / 365.25))
     chk["trend_in"] = float(pos[1:].mean())
     chk["pos"] = pos  # window positions (insure-4 reuses them)
@@ -426,11 +448,13 @@ def subset(ff: Sequence[Fall], names: Sequence[str], label: str) -> str:
 def logged(var: str, text: str) -> bool:
     """Whether variant `var` already has a row in tries.md. The `p10-` baselines were first logged
     under the source's own prefix (tries.md naming note, 2026-12-08), so any `<prefix>-<rest>`
-    with the same rest counts as logged: rows are written once."""
-    if f"| {var} |" in text:
-        return True
-    if var.startswith("p10-"):
-        return re.search(rf"\| [a-z0-9]+-{re.escape(var[4:])} \|", text) is not None
+    with the same rest counts as logged: rows are written once. Variant names renamed by labels-2
+    also count under their old spelling (`snaps.old_variant`)."""
+    for v in dict.fromkeys((var, old_variant(var))):
+        if f"| {v} |" in text:
+            return True
+        if v.startswith("p10-") and re.search(rf"\| [a-z0-9]+-{re.escape(v[4:])} \|", text):
+            return True
     return False
 
 
@@ -441,12 +465,12 @@ def tries_rows(days: list[date], s: dict[str, np.ndarray], chk: dict[str, Any]) 
         ("tsmom12-spx-tr-bills@insure3", "trend", "robustness", f"{chk['trend_flips_yr']:.2f}"),
         ("tsmom12-spx-tr-cash0@insure3", "trend@cash0", "robustness",
          f"{chk['trend_flips_yr']:.2f}"),
-        ("p10-pput@insure3", "PPUT", "baseline", "12.00"),
-        ("mix50-tsmom12-pput-bills@insure3", "mix", "robustness", "-"),
-        ("mix50-tsmom12-pput-cash0@insure3", "mix@cash0", "robustness", "-"),
+        ("p10-protput@insure3", PROTECTIVE_PUT, "baseline", "12.00"),
+        ("mix50-tsmom12-protput-bills@insure3", "mix", "robustness", "-"),
+        ("mix50-tsmom12-protput-cash0@insure3", "mix@cash0", "robustness", "-"),
     ]  # fmt: skip
     for n in SIDE:
-        spec.append((f"p10-{n.lower()}@insure3", n, "baseline", "12.00"))
+        spec.append((f"p10-{P10_SHORT[n]}@insure3", n, "baseline", "12.00"))
     out = []
     for var, key, kind, turn in spec:
         r = s[key]
@@ -462,7 +486,7 @@ def tries_rows(days: list[date], s: dict[str, np.ndarray], chk: dict[str, Any]) 
 
 def main() -> None:
     days, s, rf, chk = load()
-    names = ["hold", "trend", "PPUT", "mix", "trend@cash0", "mix@cash0"]
+    names = ["hold", "trend", PROTECTIVE_PUT, "mix", "trend@cash0", "mix@cash0"]
     rows, ff = stats_block(days, s, rf, names)
     md = [
         "# insure-3 results (generated by `research/lib/insure3.py`; do not edit)",
@@ -503,9 +527,10 @@ def main() -> None:
         sub = {k: v[lo:].copy() for k, v in s.items()}
         for v in sub.values():
             v[0] = 0.0
-        r2, f2 = stats_block(d, sub, rf[lo:], ["hold", "trend", "PPUT", "mix", n])
+        cols = ["hold", "trend", PROTECTIVE_PUT, "mix", n]
+        r2, f2 = stats_block(d, sub, rf[lo:], cols)
         md += [f"### {n}, {d[0]}..{d[-1]} ({chk[f'{n}_miss']} sessions carried)", "",
-               HEAD, *r2, "", *fall_table(f2, ["hold", "trend", "PPUT", "mix", n]), ""]  # fmt: skip
+               HEAD, *r2, "", *fall_table(f2, cols), ""]  # fmt: skip
     md += [
         "## Data checks",
         "",
@@ -513,8 +538,9 @@ def main() -> None:
         f"{chk['from']}..{chk['to']}: daily correlation {chk['corr']:.4f}, CAGR gap "
         f"{100 * chk['cagr_gap']:+.2f} points a year (the built series is used only before "
         f"{SP500TR_FIRST}).",
-        f"- PPUT sessions in the window without an S&P level (carried): {chk['miss_tr']}; "
-        f"PPUT gaps: {chk['miss_pput']}.",
+        "- protective-put index (P10 g) sessions in the window without an S&P level (carried): "
+        f"{chk['miss_tr']}; "
+        f"protective-put index (P10 g) gaps: {chk['miss_protput']}.",
         f"- Trend: in the market {chk['trend_in']:.0%} of sessions, "
         f"{chk['trend_flips_yr']:.2f} flips a year.",
         "",

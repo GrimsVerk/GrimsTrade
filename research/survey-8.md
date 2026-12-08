@@ -52,7 +52,7 @@ ETF shares outstanding, FINRA margin debt (filtered F2 by `data-wide-1.md`); EPU
 (wide-15 X10, filtered); the Fed balance sheet, M2, credit spread, curve inversion, real rate,
 oil, 10-year yield gates (`macro-1`, `yt-1`, all dead); `ts-carry` (stock and bond carry, dead);
 `rebalance-pressure` (month-end stock/bond leader, dead); `dealer-backlog` (auction dealer
-share, dead); `vix`, `vrp`, `usd_13w` (screened in `info-1`/`slow-1`; `usd-1`).
+share, dead); `iv`, `vrp`, `usd_13w` (screened in `info-1`/`slow-1`; `usd-1`).
 
 ## What is new, item by item
 
@@ -212,8 +212,8 @@ pp. 347-387.** `[abstract]`
 ### (e) Carry and term structure beyond carry-2 / carry-3
 
 No 2022-2026 time-series carry or term-structure predictor for the six assets turned up that
-is not `ts-carry` (stock and bond carry, dead), the curve gates (dead), the VIX term structure
-(`vix_term` in `info-1`) or crypto funding (`carry-2`/`carry-3`, held-out fail). Du-Hebert-Li
+is not `ts-carry` (stock and bond carry, dead), the curve gates (dead), the US equity implied-volatility index (P10 a) term structure
+(`iv_term` in `info-1`) or crypto funding (`carry-2`/`carry-3`, held-out fail). Du-Hebert-Li
 (I6) is the one new term-structure paper, and it reduces to the term spread. Commodity basis
 and currency carry need assets the gym does not hold. **Nothing new listed.**
 

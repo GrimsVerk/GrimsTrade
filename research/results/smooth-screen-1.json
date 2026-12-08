@@ -379,7 +379,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11005a US railroads (Macaulay)",
+   "series": "US railroad stock price index, smoothed (P15 b) US railroads (Macaulay)",
    "freq": "M",
    "kind": "price",
    "period": "1857-1870",
@@ -423,7 +423,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11005a US railroads (Macaulay)",
+   "series": "US railroad stock price index, smoothed (P15 b) US railroads (Macaulay)",
    "freq": "M",
    "kind": "price",
    "period": "1871-1929",
@@ -485,7 +485,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11007 US NYSE common stocks (Frickey)",
+   "series": "US common stock index (P15 e) US NYSE common stocks (Frickey)",
    "freq": "M",
    "kind": "price",
    "period": "1902-1923",
@@ -542,7 +542,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11012a GB industrial shares (end month)",
+   "series": "GB industrial share index (P15 f) GB industrial shares (end month)",
    "freq": "M",
    "kind": "price",
    "period": "1867-1914",
@@ -590,7 +590,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11012b GB industrials 1919-24 (end month, mid-month 1923-)",
+   "series": "GB industrial share index, second segment (P15 g) GB industrials 1919-24 (end month, mid-month 1923-)",
    "freq": "M",
    "kind": "price",
    "period": "1919-1924",
@@ -630,7 +630,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11012c GB industrials 1925-34 (mid-month)",
+   "series": "GB industrial share index, third segment (P15 h) GB industrials 1925-34 (mid-month)",
    "freq": "M",
    "kind": "price",
    "period": "1925-1934",
@@ -669,7 +669,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11023a DE stock prices 1870-1913",
+   "series": "DE stock price index (P15 i) DE stock prices 1870-1913",
    "freq": "M",
    "kind": "price",
    "period": "1870-1889",
@@ -706,7 +706,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11023a DE stock prices 1870-1913",
+   "series": "DE stock price index (P15 i) DE stock prices 1870-1913",
    "freq": "M",
    "kind": "price",
    "period": "1890-1913",
@@ -745,7 +745,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11023b DE stock prices 1924-35",
+   "series": "DE stock price index, later basket (P15 j) DE stock prices 1924-35",
    "freq": "M",
    "kind": "price",
    "period": "1924-1935",
@@ -782,7 +782,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11024 FR stock prices",
+   "series": "FR stock price index (P15 k) FR stock prices",
    "freq": "M",
    "kind": "price",
    "period": "1898-1914",
@@ -821,7 +821,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11024 FR stock prices",
+   "series": "FR stock price index (P15 k) FR stock prices",
    "freq": "M",
    "kind": "price",
    "period": "1919-1939",
@@ -860,7 +860,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11025a US Cowles / S&P all common",
+   "series": "US all-common-stock index (P15 l) US Cowles / S&P all common",
    "freq": "M",
    "kind": "price",
    "period": "1871-1925",
@@ -917,7 +917,7 @@
   },
   {
    "group": "publisher D ch. XI",
-   "series": "m11025a US Cowles / S&P all common",
+   "series": "US all-common-stock index (P15 l) US Cowles / S&P all common",
    "freq": "M",
    "kind": "price",
    "period": "1926-1956",
@@ -15055,7 +15055,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "SKEW",
+   "series": "tail-skew index (P10 f)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15094,7 +15094,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "SKEW",
+   "series": "tail-skew index (P10 f)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15283,7 +15283,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX",
+   "series": "US equity implied-volatility index (P10 a)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15320,7 +15320,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX",
+   "series": "US equity implied-volatility index (P10 a)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15357,7 +15357,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX3M",
+   "series": "three-month implied-volatility index (P10 c)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15394,7 +15394,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX3M",
+   "series": "three-month implied-volatility index (P10 c)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15431,7 +15431,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX9D",
+   "series": "nine-day implied-volatility index (P10 e)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15468,7 +15468,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VIX9D",
+   "series": "nine-day implied-volatility index (P10 e)",
    "freq": "M",
    "kind": "price",
    "period": "all",
@@ -15505,7 +15505,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VVIX",
+   "series": "implied-volatility-of-volatility index (P10 b)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -15544,7 +15544,7 @@
   },
   {
    "group": "Yahoo",
-   "series": "VVIX",
+   "series": "implied-volatility-of-volatility index (P10 b)",
    "freq": "M",
    "kind": "price",
    "period": "all",

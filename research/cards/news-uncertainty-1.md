@@ -75,7 +75,7 @@ Only dictionary/count measures fixed by their authors, no language model:
   so it is look-ahead for those years; it is shown only**, on all rows and on rows 2017-01 ..
   2025-08 (after the 2017 working paper), never gating.
 - **EMV fails F2** (the story is that it follows the market: articles on stock-market
-  volatility, scaled to the VIX `[memory: Baker, Bloom, Davis and Kost 2019]`): shown only.
+  volatility, scaled to the US equity implied-volatility index (P10 a) `[memory: Baker, Bloom, Davis and Kost 2019]`): shown only.
 
 ## Lead's waiver and the economic channel (F1 waived; F2 kept)
 

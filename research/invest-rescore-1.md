@@ -147,7 +147,7 @@ history differs from invest-1): `ecy-trend` against `tsmom12-m` +0.04 (p 0.136, 
 - DEEPER: which input carries `ecy-trend`'s train edge (CAPE yield, 10-year inflation, the bond
   yield, the trend overlay), each frozen in turn on the (b) inputs; if the yield adds nothing, a
   simpler `cape-infl-trend` would be the rule to park instead.
-- DEEPER, owner data: a clean monthly US long-bond yield 1919-1944 (publisher D m13033a, manual
+- DEEPER, owner data: a clean monthly US long-bond yield 1919-1944 (publisher D US long-term government bond yield (P15 m), manual
   download only) would let the bond sleeve back into 1927-1953 for a full (b).
 - WIDER: the same "is the series interpolated before date X" check for every other annual-
   to-monthly series a scored record used, if smooth-screen-1 (#246) left any out.

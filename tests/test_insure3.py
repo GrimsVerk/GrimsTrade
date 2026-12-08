@@ -69,7 +69,8 @@ def _level(n: int) -> list[float]:
 
 
 def test_parsers_cut_at_last(ins: ModuleType) -> None:
-    text = "DATE,PPUT\n10/30/2025,10.0\n10/31/2025,11.0\n11/03/2025,12.0\nbad,line\n"
+    head = "DATE,protective-put index (P10 g)\n"
+    text = head + "10/30/2025,10.0\n10/31/2025,11.0\n11/03/2025,12.0\nbad,line\n"
     got = ins.parse_p10(text)
     assert got == {date(2025, 10, 30): 10.0, date(2025, 10, 31): 11.0}
     ts = [int(datetime(2025, 10, d, 14, 30, tzinfo=UTC).timestamp()) for d in (30, 31)]
@@ -158,8 +159,8 @@ def test_falls_and_cost(ins: ModuleType) -> None:
 
 def test_renamed_baselines_count_as_logged(ins: ModuleType) -> None:
     """A `p10-` baseline already logged under its earlier source prefix is not logged again."""
-    text = "| t | insure-3 | src-pput@insure3 | baseline | train |\n"
-    assert ins.logged("p10-pput@insure3", text)
+    text = "| t | insure-3 | src-protput@insure3 | baseline | train |\n"
+    assert ins.logged("p10-protput@insure3", text)
     assert not ins.logged("p10-put@insure3", text)
     assert not ins.logged("hold-spx-tr@insure3", text)
     assert ins.logged("hold-spx-tr@insure3", text + "| t | insure-3 | hold-spx-tr@insure3 |\n")

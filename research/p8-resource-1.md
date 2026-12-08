@@ -270,7 +270,7 @@ no P8-free loader here reproduces yet. Primary vintage archives exist for each:
 | wide-60 H.8 vintages (`wide-60/<P8V>`) | W99 as-known cell, W100 | the Board's weekly H.8 release archive (`releases/h8/<date>/`) | not rebuilt: follow-up |
 | wide-32 REVOLSL vintages (`wide-32/<P8V>`) | W51, shift-wave-1/3/4, wide-49, wide-50, gate-null-6 | the Board's G.19 release archive (`releases/g19/<date>/`) | not rebuilt: follow-up |
 | wide-49 INDPRO vintages (lane-local) | W80 | the Philadelphia Fed Real-Time Data Set, or the Board's G.17 release archive | not rebuilt: follow-up |
-| UMCSENT vintages | macro.py users | third-party publisher | not this lane |
+| US consumer sentiment survey index (P18, P8 copy) vintages | macro.py users | third-party publisher | not this lane |
 
 Appended note, for the summary lane and each record above: these as-known (P8 vintages) cells rest on
 P8 copies that are kept, not used for new work. **They are "not reproducible from primary
@@ -296,9 +296,9 @@ private registry.
 | publisher B | international interest rates, commodity prices (data-long-3, r99-1) | not found (404) | unverified |
 | publisher C | patent counts (W50) | not found (404); its statistics database path is robots-disallowed | unverified, script route blocked |
 | publisher D | historical macro series (R36) | not found (redirect to 404) | unverified |
-| publisher E | BAA10Y, AAA10Y (`macro.py` spread feature, macro-1 family) | robots.txt 403 | unverified; no free route known |
-| publisher F | VIXCLS (`macro.py`) | read | personal, non-commercial use, one copy; storing in a retrieval system forbidden without consent: **not free and open**. The same terms govern a direct download of this index already in the cache (see the report to the lead) |
-| publisher G | UMCSENT (`macro.py` inputs) | host not reachable from the script | unverified; the run rules already say its survey data may not be republished |
+| publisher E | lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy) (`macro.py` spread feature, macro-1 family) | robots.txt 403 | unverified; no free route known |
+| publisher F | US equity implied-volatility index (P10 a, P8 copy) (`macro.py`) | read | personal, non-commercial use, one copy; storing in a retrieval system forbidden without consent: **not free and open**. The same terms govern a direct download of this index already in the cache (see the report to the lead) |
+| publisher G | US consumer sentiment survey index (P18, P8 copy) (`macro.py` inputs) | host not reachable from the script | unverified; the run rules already say its survey data may not be republished |
 
 ## 7. Cache folders: kept, not used
 
@@ -323,7 +323,7 @@ Folders still read by existing code for inputs not re-sourced (kept, not used fo
   W95-W97), `wide-61/<P8>`, `wide-31/<P8>` (BEA: W101, W102, W48, gate-null-4).
 - `<P8>/api/vintages`, `wide-60/<P8V>`, `wide-32/<P8V>`, wide-49's lane-local vintages: the
   as-known cells of section 5.
-- `<P8>/api/latest/` AAA10Y, BAA10Y, VIXCLS, UMCSENT, UNRATE, RRPONTSYD, and every third-party
+- `<P8>/api/latest/` top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy), lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), US equity implied-volatility index (P10 a, P8 copy), US consumer sentiment survey index (P18, P8 copy), UNRATE, RRPONTSYD, and every third-party
   folder (hh-credit-1, corp-credit-1, house-price-1, irish-dose-1, patent-gate-1, r99-1, wide-22,
   wide-32/<P8>-ca, wide-45).
 
@@ -338,7 +338,7 @@ Folders still read by existing code for inputs not re-sourced (kept, not used fo
 - WIDER: third-party re-source where the terms are free and open (BIS, Eurostat), each with its
   own reproduction check; publishers A-D, E and G once their terms are read by hand.
 - Publisher F: its terms forbid storing; the lead decides the existing direct-download cache of
-  that index and `macro.py`'s VIX feature (details in the report to the lead).
+  that index and `macro.py`'s US equity implied-volatility index (P10 a) feature (details in the report to the lead).
 - `long_x_build`: EUR before 1999 without EXGEUS (drop the pre-1999 EUR months or find a
   permitted DEM source), WTI monthly before 1986 without WTISPLC.
 - Refresh path: the DDP is being retired; a future refresh of `fedboard` should read each

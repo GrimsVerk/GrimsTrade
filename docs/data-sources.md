@@ -165,7 +165,7 @@ matters it says so. No keys, accounts or payments were used.
 ## Summary for the owner (read this first)
 
 - **2026-12-08: P8 are retired** (their terms forbid caching): take each series
-  from its publisher; see "P8" in section 5. P8 advice below is history.
+  from its publisher; see "Private dataset P8" in section 5. P8 advice below is history.
 - **Yes, there is much more free data.** The biggest win is **1-minute crypto bars**: free and
   keyless, BTC back to 2012 (Bitstamp), 2013 (Bitfinex), 2015 (Coinbase), and hundreds of coins
   since 2017 (Binance bulk files). For BTC that is ~6 million bars instead of ~4,000 daily ones.
@@ -177,7 +177,7 @@ matters it says so. No keys, accounts or payments were used.
   years only (a rolling window, so again: start saving now). Longer minute history (since 2016)
   needs a free P2 account, which only you can create.
 - **Long daily history is easy**: S&P 500 since 1927 (Yahoo), factor returns since 1926 (Ken
-  French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and VIX since 1990 (P8).
+  French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and US equity implied-volatility index (P10 a) since 1990 (P8).
 - **Macro without cheating**: P8's sister site P8 vintage gives each number **as it was known on a
   past date** (keyless, verified). That lets the agent use macro data with no look-ahead.
 - **Two warnings.** (1) P9, the former backup ETF source, shows a JavaScript bot check and its
@@ -296,7 +296,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ### 2.1 Yahoo chart API (already used)
 - **What:** `query1.finance.yahoo.com/v8/finance/chart`. Assets: all ETFs, stocks, indexes (`^GSPC`,
-  `^DJI`, `^IXIC`, `^VIX`, ...), FX, futures.
+  `^DJI`, `^IXIC`, P10 a's symbol, ...), FX, futures.
 - **History:** `^GSPC` firstTradeDate 1927-12-30 (verified in the response metadata).
 - **Access:** unofficial; returns 429 to clients without a browser-like User-Agent (probe with a
   plain curl client -> 429). The existing `sources.py` fetcher already handles this.
@@ -330,8 +330,8 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   may have stopped).
 - **Verdict: LATER (investing agent)**, monthly only, and possibly no longer updated.
 
-### 2.5 P8 daily market series (RETIRED 2026-12-08: see "P8" in section 5)
-- P8 (keyless `P8 graph CSV?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `VIXCLS`
+### 2.5 P8 daily market series (RETIRED 2026-12-08: see "Private dataset P8" in section 5)
+- P8 (keyless `P8 graph CSV?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `US equity implied-volatility index (P10 a, P8 copy)`
   from 1990-01-02 (verified), `DTWEXBGS` dollar index, `DCOILWTICO` oil, gold was removed. See 5.1.
 
 ## 3. Intraday ETF / stock history
@@ -394,7 +394,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ### 4.3 Deribit public API (funding, DVOL implied volatility)
 - **What:** `get_funding_rate_history` (BTC-PERPETUAL, hourly), `get_volatility_index_data` (DVOL,
-  the crypto VIX, hourly/daily), plus options chains and historical volatility.
+  the crypto US equity implied-volatility index (P10 a), hourly/daily), plus options chains and historical volatility.
 - **Probes 2026-11-12:** funding for 2021-01-01 -> 200 with hourly rows; for 2019-07-01 and
   2020-01-01 -> 200 with rows; for 2019-01-01 -> 200 but empty (history starts in H1 2019). DVOL for 2021-04-01 -> 200 with hourly OHLC (~86).
 - **Key / Cost:** none / free. **US runner:** unknown; Deribit excludes US customers, public API
@@ -415,7 +415,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ## 5. Macro
 
-### P8 (rule since 2026-12-08, p8-exit-1)
+### Private dataset P8 (rule since 2026-12-08, p8-exit-1)
 
 **Do not use P8** (P8's host, P8's host, P8's host,
 CSV or keyed API). Their terms forbid storing, caching or archiving any P8 content without the
@@ -459,18 +459,18 @@ Limits line template for a record (use the line that fits):
 No fetch, new gate, replication or re-run on the quarantined P8 copies: only a re-source
 checker (comparing a publisher's replacement with the cached copy) may read them.
 
-### 5.1 P8 (keyless CSV) - RETIRED 2026-12-08, see "P8" above
+### 5.1 P8 (keyless CSV) - RETIRED 2026-12-08, see "Private dataset P8" above
 - **What:** P8's publisher database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
-  (`M2SL`, `WALCL`), credit (`BAA10Y`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), VIX (`VIXCLS`).
+  (`M2SL`, `WALCL`), credit (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), US equity implied-volatility index (P10 a) (`US equity implied-volatility index (P10 a, P8 copy)`).
 - **Access:** P8's host; no key; be polite (~1 req/s).
 - **Licence:** US-government series (Treasury, Fed, BLS, BEA) are public domain: committing them is
-  fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, P10 VIX): keep those
+  fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, US equity implied-volatility index (P10 a)): keep those
   out of git.
 - **US runner:** yes. **Reliability:** high.
-- **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `VIXCLS` -> 200, from 1990-01-02.
+- **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `US equity implied-volatility index (P10 a, P8 copy)` -> 200, from 1990-01-02.
 - **Verdict (2026-11-12): ADD (first wave)** together with 5.2. **Superseded 2026-12-08: do not use** (terms forbid caching).
 
-### 5.2 P8 vintages (keyless CSV) - RETIRED 2026-12-08, see "P8" above
+### 5.2 P8 vintages (keyless CSV) - RETIRED 2026-12-08, see "Private dataset P8" above
 - **What:** every past version of each P8 series, as it was published on a given date.
 - **Access:** P8's host.
   No key needed for the CSV (the JSON API does need a free key).
@@ -504,16 +504,16 @@ checker (comparing a publisher's replacement with the cached copy) may read them
   `fut_fin_txt_{YYYY}.zip`). Weekly from 1992-10, twice monthly before; shutdowns delayed some
   releases (2013-10, 2018-12 .. 2019-03, 2025-10 on).
 - **Licence:** US government work, public domain. **US runner:** yes.
-- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52), W86 and W87 (wide-53, TFF VIX and Treasury futures); cached under `cftc/` in the research
+- **Used:** info-1 (screen), W22 (wide-11), W85 (wide-52), W86 and W87 (wide-53, TFF US equity implied-volatility index (P10 a) and Treasury futures); cached under `cftc/` in the research
   cache.
 
 ## 6. Volatility, on-chain, sentiment, news, order books
 
-### 6.1 P10 index history (VIX, VIX9D, VIX3M, VVIX, SKEW)
-- **Probe 2026-11-12:** `P10's file host/.../the P10 VIX file` -> 307 redirect behind Cloudflare; not
-  followed (it would need a browser-like client). P8 `VIXCLS` (5.1) gives VIX daily since 1990
-  keyless; Yahoo has `^VIX`, `^VIX3M`, `^VVIX`, `^SKEW`.
-- **Verdict: use P8/Yahoo for VIX; LATER** for the term structure (VIX3M/VIX ratio is a known
+### 6.1 P10 index history (US equity implied-volatility index (P10 a), nine-day implied-volatility index (P10 e), three-month implied-volatility index (P10 c), implied-volatility-of-volatility index (P10 b), tail-skew index (P10 f))
+- **Probe 2026-11-12:** `P10's file host/.../the US equity implied-volatility index (P10 a) file` -> 307 redirect behind Cloudflare; not
+  followed (it would need a browser-like client). P8 `US equity implied-volatility index (P10 a, P8 copy)` (5.1) gives US equity implied-volatility index (P10 a) daily since 1990
+  keyless; Yahoo has the symbols of P10 a, c, b and f.
+- **Verdict: use P8/Yahoo for US equity implied-volatility index (P10 a); LATER** for the term structure (three-month implied-volatility index (P10 c)/US equity implied-volatility index (P10 a) ratio is a known
   risk-off signal).
 
 ### 6.2 Coin Metrics Community API (on-chain)
@@ -582,7 +582,7 @@ access), two other vendors' free tiers (2 years, 5 calls/min).
 4. ETF hourly bars from Yahoo (3.1, start saving now); ETF minute bars from P2 (3.2, needs
    account).
 5. Long daily history: Yahoo indexes from 1927 (2.1), Ken French factors from 1926 (2.3).
-6. Implied vol: Deribit DVOL (4.3), VIX family (6.1).
+6. Implied vol: Deribit DVOL (4.3), US equity implied-volatility index (P10 a) family (6.1).
 7. On-chain: Coin Metrics (6.2).
 8. Sentiment/news: Fear & Greed (6.4), GDELT (6.5).
 9. Order books: none free (6.6).
@@ -624,12 +624,12 @@ Shared rules for all three:
   `revisions.jsonl`.
 
 **3. Macro with vintages (P8 + P8 vintage).**
-- What: daily `DFF`, `DGS2`, `DGS10`, `T10Y2Y`, `BAA10Y`, `VIXCLS`; weekly `WALCL`; monthly `M2SL`,
+- What: daily `DFF`, `DGS2`, `DGS10`, `T10Y2Y`, `lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, `US equity implied-volatility index (P10 a, P8 copy)`; weekly `WALCL`; monthly `M2SL`,
   `CPIAUCSL`, `PAYEMS`.
 - Why: the macro/cycle lane in BACKLOG; slow features for the investing agent and regime inputs
   for RL.
 - Size: under 5 MB total including vintages; US-government series may be committed (public domain);
-  `VIXCLS` (P10-owned) stays in the local cache.
+  `US equity implied-volatility index (P10 a, P8 copy)` (P10-owned) stays in the local cache.
 - No look-ahead: monthly series are backfilled from P8 vintage so each observation's value is the one
   published at that time, with `available_at` = its release date; the daily job stores each new
   value with the date it first appeared. Daily market rates use the observation date + 1 day

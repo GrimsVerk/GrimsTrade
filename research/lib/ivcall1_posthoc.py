@@ -1,11 +1,11 @@
-"""vix-call-1, post-hoc checks (run after the one run; no tries rows). Card: cards/vix-call-1.md.
+"""iv-call-1, post-hoc checks (run after the one run; no tries rows). Card: cards/iv-call-1.md.
 
-    uv run python -I research/lib/vixcall1_posthoc.py
+    uv run python -I research/lib/ivcall1_posthoc.py
 
 1. V1's log growth gap to `tsmom12` with the 2020 fall cut out, the cut extended by 0, 21, 63
    and 126 sessions past the trough (does the result depend on where the cut ends?).
 2. The leg's log return per year spent with trend in and with trend out.
-Prints only; the numbers are quoted in research/vix-call-1.md.
+Prints only; the numbers are quoted in research/iv-call-1.md.
 """
 
 from __future__ import annotations
@@ -18,17 +18,18 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insure3 as i3  # noqa: E402
-import vixcall1 as vc  # noqa: E402
+import ivcall1 as vc  # noqa: E402
+from snaps import TAIL_HEDGE  # noqa: E402
 
 
 def main() -> None:
     full_days, s3, _, chk = i3.load()
-    lo = full_days.index(chk["VXTH_start"])
+    lo = full_days.index(chk[f"{TAIL_HEDGE}_start"])
     days = full_days[lo:]
-    cut = {k: s3[k][lo:].copy() for k in ("hold", "trend", "VXTH")}
+    cut = {k: s3[k][lo:].copy() for k in ("hold", "trend", TAIL_HEDGE)}
     for v in cut.values():
         v[0] = 0.0
-    lg = vc.leg(cut["VXTH"], cut["hold"])
+    lg = vc.leg(cut[TAIL_HEDGE], cut["hold"])
     v1 = vc.overlay(cut["trend"], lg)
     a, b = days.index(date(2020, 2, 19)), days.index(date(2020, 3, 23))
     for extra in (0, 21, 63, 126):

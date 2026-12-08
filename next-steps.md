@@ -27,7 +27,7 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 - Public repo: no personal detail about the owner in files, commits or PR texts.
 - Data: never P8 (any host on P8's host, CSV or API; their terms forbid
   caching). Take each series from its publisher; rule, publisher table and Limits lines in
-  `docs/data-sources.md`, "P8" (p8-exit-1, DECISIONS 2026-12-08). Cached P8 files
+  `docs/data-sources.md`, "Private dataset P8" (p8-exit-1, DECISIONS 2026-12-08). Cached P8 files
   are kept, not used: quarantined on disk (only a re-source checker reads them), never deleted.
 
 ## Needs the owner's hands
@@ -76,20 +76,20 @@ not connected), so every lane below stays parked until its files are in the mani
 out from the records that name each source (lane `owner-list-1`, from the records and the
 cached publisher D chapter page, no network); most wanted first.
 
-1. `<P15 folder>/` publisher D m11005, American railroad stock prices, the RAW index
+1. `<P15 folder>/` publisher D US railroad stock price index, raw (P15 a), American railroad stock prices, the RAW index
    (01/1855-07/1914, 12/1914-01/1937). URLs:
    `<publisher D file>` and
    `<publisher D file>`. Save as
-   `m11005.dat` and `m11005.txt`, and ALSO copy both to `<cache_root>/e4-indep-1/<P15 folder>/`, where
+   `P15 a's data file` and `the doc file of P15 a`, and ALSO copy both to `<cache_root>/e4-indep-1/<P15 folder>/`, where
    `research/rail-1.md` (steps 1-2) and `research/lib/rail1.py` expect them (about 40 KB).
-   Why: rail-1 (#242) ran no rule because the cached m11005a is Macaulay's smoothed curve; the
+   Why: rail-1 (#242) ran no rule because the cached US railroad stock price index, smoothed (P15 b) is Macaulay's smoothed curve; the
    raw index is the only unspent pre-1871 US stock series (Lane queue 3(c), own-vol's clean
    independent stock data, 8(b)). Low value (about 14 years of one market). Parked until there.
    FETCHED 2026-12-07 (manual-2026-12-07/<P15 folder>/); used by rail-2 (#407).
-2. `<P15 folder>/` publisher D m13033a, US long-term government bond yield 1919-1944. URLs:
+2. `<P15 folder>/` publisher D US long-term government bond yield (P15 m), US long-term government bond yield 1919-1944. URLs:
    `<publisher D file>` and
    `<publisher D file>`. Save as
-   `m13033a.dat`, `m13033a.txt`. Why: invest-rescore-1's DEEPER follow-up (a clean monthly US
+   `US long-term government bond yield (P15 m).dat`, `US long-term government bond yield (P15 m).txt`. Why: invest-rescore-1's DEEPER follow-up (a clean monthly US
    long-bond yield 1919-1944 lets the bond sleeve back into 1927-1953 for a full (b);
    `research/invest-rescore-1.md`, data-long-1's source table). Low value.
 3. `finra/` FINRA margin statistics, page
@@ -121,9 +121,8 @@ cached publisher D chapter page, no network); most wanted first.
    was never read (bot challenge), so nothing ParlGov-derived may be committed beyond statistics
    until it is (`research/wide-25.md` "Data terms", Lane queue 7(c)).
 7. `<P15 folder>/` publisher D chapter IV (prices), single commodities that start before 1890
-   (27 series; ids from the chapter page cached by data-wide-2): m04001a m04002 m04003 m04005
-   m04006a m04007 m04008 m04009 m04009a m04009aa m04011a m04012a m04012b m04013a m04015a
-   m04016a m04017 m04092a m04101a m04115 m04117a m04118b m04142a m04142c m04149 m04161 m04181.
+   (27 series; ids from the chapter page cached by data-wide-2, listed in the private registry as
+   P15 x, `[P15] chapter4_ids`).
    Per id: `<publisher D file>>.dat` and
    the matching doc file, saved under the same names in `<P15 folder>/ch04/`. Why:
    data-wide-2's rank 3 (a single-commodity trend pool 1841-1912, before the 1913 PPI groups
@@ -236,7 +235,7 @@ Lead 1 (19:20-22:00 UTC) merged 26 PRs (#133-#165); lead 2 (23:20 UTC on) merged
 more (list below), each after a fresh review agent, review fixes applied before merging, head
 branch re-pushed after each merge. Verdicts: `research/SUMMARY.md` (night 5, #183).
 
-Lead 2 merged: #166 register-8, #167 vix-call-1, #168 e4-anatomy-1, #169 wide-18, #170
+Lead 2 merged: #166 register-8, #167 iv-call-1, #168 e4-anatomy-1, #169 wide-18, #170
 xs-century-1, #171 wide-17, #172 ownvol-anatomy-1, #173 wide-19, #174 data-long-4, #175
 hedge-books-1, #176 wide-20, #177 survey-7b, #178 reentry-reconcile-1, #179 vm-style-1, #180
 breadth-anatomy-1, #181 tick-tier-1, #182 rev-costloss-1, #183 summary-5 (SUMMARY night 5, BAR
@@ -336,7 +335,7 @@ w41-neg-1 (W41's negative side dead on JST 1921-1959, gate W41n; 111/29/41), #23
 ownvol-indep-1 (own-vol on independent pre-1927 stocks: not shown, not contradicted). SUMMARY
 night 6 covers through #231 (summary-11). Lead 3 stalled 00:20-08:10 UTC on an expired login
 (one review lost, no lane cut off). After 08:10 UTC (last weekly before the 09:00 reset) it merged
-#232 summary-11 (BAR regenerated: 4,555 tries, z 4.70), #233 patent-1 (item 7(a): P8 release 486
+#232 summary-11 (BAR regenerated: 4,555 tries, z 4.70), #233 patent-1 (item 7(a): P8's patent release (P14 data)
 answers scripts but has no as-known vintages; `patent-surge` stays parked), #234 gate-family-1
 (descriptive: 3 kill-only passes in 40 first gates is the card's "ordinary" band, P(>=3) 0.12 at a
 3% false-pass rate, 0.36-0.39 by the gates' own rank rules; all three passes are slow monthly US
@@ -373,7 +372,7 @@ summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-
 
 Merged 15 lane PRs by 13:50 UTC and summary-14 at 14:06 UTC, each after a fresh review (verdicts: `research/SUMMARY.md`, "Verdicts of
 2026-12-02"; summary-14 folds them in and regenerates BAR: 4,873 tries, z 4.71):
-- #242 rail-1: the cached publisher D railroad file m11005a is a smoothed curve; no rule run.
+- #242 rail-1: the cached publisher D railroad file US railroad stock price index, smoothed (P15 b) is a smoothed curve; no rule run.
 - #245 wide-31: W48 `inventory-build` (wrong sign) and W49 `bank-births` fail.
 - #247 eng-red-main: main's 23 red tests fixed (research imports leaked into `data.UNIVERSE`).
 - #246 smooth-screen-1: 606 series-periods screened; only invest-1's train period was at risk.
@@ -995,7 +994,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   unused fields (hydraulics, nephrology, fisheries science, dendrochronology, fire science,
   volcanology, toxicology, entomology, aerodynamics, electrochemistry) plus wide-52's M3 and M7,
   scored before any number (`research/cards/wide-53.md`); two gated, both dead on the sign: W86
-  `vol-seller-load` (leveraged funds' net short in VIX futures to SPY's next four weeks: t -0.78,
+  `vol-seller-load` (leveraged funds' net short in US equity implied-volatility index (P10 a) futures to SPY's next four weeks: t -0.78,
   ranks 6/41 shifted, 29/41 IAAFT) and W87 `basis-load` (wide-52's M3, leveraged funds' Treasury
   net short to TLT variance: t -0.77, ranks 23/41, 27/41; variance null sizing unverified).
   Lead's call after review (reversible by the owner): W86 and W87 under W22's mechanism (a net
@@ -1253,9 +1252,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-25] DONE wide-57 (WIDER lane, PR #370; `research/wide-57.md`): twelve methods from other sciences
   (seismology, ecology, epidemiology, hydrology, information theory) as timing doses; the
   brief's price-based directions are F2 fails here and each already has a record. W93
-  `fear-quake` (Gutenberg-Richter b-value / Hill index of the VIX's daily rises -> SPY four-week
+  `fear-quake` (Gutenberg-Richter b-value / Hill index of the US equity implied-volatility index (P10 a)'s daily rises -> SPY four-week
   return, jump-tail premium reading) **fails**: t +1.21, rank 1 of 41 shifted (null leaning
-  away, median -0.63), 8 of 41 phase; halves +0.33 / +0.45; ln VVIX control +0.56. W94 returned
+  away, median -0.63), 8 of 41 phase; halves +0.33 / +0.45; ln implied-volatility-of-volatility index (P10 b) control +0.56. W94 returned
   unused to the lead. Lead's call: W93 new (jump-tail premium, not W11's); on main after #365
   and #367: 133 mechanisms, 29 tested by a strategy, 92 gates, five kill-only passes, bar 0.00075.
   - WIDER (wide-57): the direction "methods from other sciences applied to the book's own
@@ -2060,8 +2059,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     exists; a lane worktree needs an absolute `private_dir` in its own `local.toml`); third-party
     publishers (BIS, publishers A-D, Eurostat) only after reading their terms, with a look
     at whether their revision archives can stand in for P8 vintages (W53-W56, W73, W80).
-  - CODE (p8-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users (no free
-    publisher route known; P10's own VIX file is cached under `p10/`).
+  - CODE (p8-exit-1): drop lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy), US equity implied-volatility index (P10 a, P8 copy), US consumer sentiment survey index (P18, P8 copy) from `macro.py` users (no free
+    publisher route known; own US equity implied-volatility index (P10 a) file is cached under `p10/`).
   - NOTES (p8-exit-1, summary lane): records whose P8 inputs are not re-sourced get an
     appended dated note "inputs are P8 copies quarantined under p8-exit-1 (kept, not
     used); not re-run". Nothing is deleted.
@@ -2159,10 +2158,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     main (tries.md and ideas.md: both sides kept, main's rows first).
 
 - DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
-  (#242) run as written on the RAW publisher D railroad index m11005 (hand download, pinned
+  (#242) run as written on the RAW publisher D railroad index US railroad stock price index, raw (P15 a) (hand download, pinned
   `snaps.p15_manual_dir()`; FIRST_YM 1857-01 from publisher D doc; addendum `cards/rail-2.md` before
   any number). Raw file not smoothed: lag-1 acf +0.240 (166 pairs), lag-2 -0.063, sd 0.041
-  (m11005a: +0.961). Insurance: **Too few falls** (one 25% fall 1858-1870, 1864-04 to 1865-04,
+  (US railroad stock price index, smoothed (P15 b): +0.961). Insurance: **Too few falls** (one 25% fall 1858-1870, 1864-04 to 1865-04,
   lost less: I +14, S +0.46; p_rot 0.295, p_AR 0.560). Own-vol: **P4+ not confirmed, not
   contradicted** (D -0.002, SE 0.019, upper +0.029; P4 -0.007/0.021). Pooled pre-1871 count
   (description) 8 of 8. The 1857 panic (at least 39%) lies inside the 12-month warm-up, not
@@ -2446,12 +2445,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   edited either). Kept named on purpose: working-paper and journal citations, other open data sets of
   the same institutions, open hosts, the old SPF sponsor, P8 ids and P8 (P8, later
   lane), the old price host.
-  - FOLLOW-UP (P8 lane, after #414): P8 names and series ids by the same method.
+  - FOLLOW-UP (P8 lane, after #414): P8 names and series ids by the same method. Done by labels-2.
   - FOLLOW-UP (any lane touching them): open PRs written before this rule (#398, #414, #427 and
     others) still name some of these sources in their diffs or bodies; check before merging.
   - FOLLOW-UP (low): publisher-specific series codes (P11 benchmark ids, publisher B gold and
     publisher A dataflow ids, publisher D `m1xxxx` ids) are kept like P8 ids; move them to the
     registry if the CoS rules that series codes count as names.
+- DONE labels-2 (engineering and records, PR #442, no try logged; CoS 11:38 and 11:42 rulings):
+  in the current tree (history untouched) private dataset P8 is named only "P8": names, hosts
+  (code keeps a SHA-256 digest; the old fetchers keep stand-in URLs on the reserved host
+  `p8.invalid`), cache folders (`<P8>` / `<P8V>` resolved by `snaps.p8path` from the registry),
+  modules and records (`p8sub`, `p8exit`, `p8-exit-1`, `p8-resource-1`). Private sources' own
+  series codes, file ids and index names are plain-words labels with the id: P10 a-k (index and
+  strategy-index names; constants `snaps.IV_INDEX` ... `snaps.PUT_WRITE`), P15 a-x (file ids),
+  P18 (consumer survey), P16 a/b and P14 copies held via P8; code resolves them through
+  `snaps.p10_name`, `p10_label`, `p15_file`, `p8_copy` (maps in `<private_dir>/datasets.toml`;
+  code-to-label table in the private file `labels-2-map.md`). Lane vix-call-1's files and module
+  are now iv-call-1 / `ivcall1`; its idea cell in `research/ideas.md` keeps the frozen name (the
+  runner counts ideas by name). Renamed try variant names find their frozen rows through
+  `snaps.old_variant`. No number changed in any results file (51 checked); insure3, insure4,
+  ivcall1 and e4indep1 re-run byte-identical, smoothscreen1_run identical to main's re-run after
+  relabelling; daily dry run main vs branch identical. One `note` row in `tries.md`.
+  - FOLLOW-UP: open publishers' series under P8 mnemonics (T10Y2Y, T10Y3M, UNRATE, PAYEMS,
+    WTISPLC, EXGEUS, RRPONTSYD, BEA ids such as A576RC1 and PCEC, BIS ids Q..HAM770A) still
+    carry P8's ids; relabel them with their publishers' own names if the CoS wants that too
+    (cache file names are P8 ids, so code needs registry lookups like `p8_copy`).
+  - FOLLOW-UP: smooth-screen-1's committed results predate p8-resource-1: a re-run (main or this
+    branch) changes six PPI rows and the oil row (publisher revisions); refresh in a lane that
+    re-scores it.
 
 - DONE p8-resource-1 (data compliance, PR #414, builds on #406; `research/p8-resource-1.md`,
   manifest `research/p8-resource-1-manifest.csv`; no try row, counts unchanged): 67 P8 ids
@@ -2475,7 +2496,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
     hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
-    decides the existing direct cache of that index and macro.py's VIX feature.
+    decides the existing direct cache of that index and macro.py's US equity implied-volatility index (P10 a) feature.
   - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 P8 API copy).
 - DONE data-hunt-check-1 (data check, no try; `research/data-hunt-check-1.md`, PR see branch
   `data-hunt-check-1`): an outside agent's 38-row dataset list was checked at the sources.
@@ -2653,7 +2674,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    2026-12-07**: the owner accepted P1's terms (`docs/DECISIONS.md`). Queued (the P1 files
    themselves need no browser download: see "Fetch list for the CoS browser agent"): data-wide-2 ranks 1 and 2 (the P1 stocks with their own crash calendar; the
    sovereign-bond pool, P1 bonds) and the raw P1 NYSE 1815-1870 months. Manual publisher D
-   downloads, low value: raw m11005 (railroads) and m13033a (US long-bond yield 1919-1944)
+   downloads, low value: raw US railroad stock price index, raw (P15 a) (railroads) and US long-term government bond yield (P15 m) (US long-bond yield 1919-1944)
    (being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
    parked until the files are there ("Fetch list for the CoS browser agent")).
 2. Closed tonight, do not redo: `e4` (contradicted on pre-1927 stocks, #198: no longer a lead;
@@ -2667,11 +2688,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    after the owner rules on the P1 terms~~ (unblocked 2026-12-07; queued, queue 1); Norges Bank bonds and BoE consols done (#219), JST
    bonds (#225), floating FX (#222): the insurance there is exposure only; (c) the US railroad stocks 1857-1870 (publisher D: manual download; being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay
    parked until the files are there ("Fetch list for the CoS browser agent")) are the
-   only unspent pre-1871 US stock months. rail-1 (#242): the cached m11005a is Macaulay's
-   SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index m11005 must be downloaded by
-   hand to `<cache_root>/e4-indep-1/<P15 folder>/m11005.dat` (+ `docs/m11005.txt`), then
+   only unspent pre-1871 US stock months. rail-1 (#242): the cached US railroad stock price index, smoothed (P15 b) is Macaulay's
+   SMOOTHED curve (lag-1 acf +0.96), not usable; the raw index US railroad stock price index, raw (P15 a) must be downloaded by
+   hand to `<cache_root>/e4-indep-1/<P15 folder>/P15 a's data file` (+ `docs/the doc file of P15 a`), then
    `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`); first set
-   `FIRST_YM` from `docs/m11005.txt` (the raw file starts 1855, Schwert's series 1857). Low
+   `FIRST_YM` from `docs/the doc file of P15 a` (the raw file starts 1855, Schwert's series 1857). Low
    value: about 14 years of one market, "too few falls" expected. DONE rail-2 (#407): raw file
    fetched by hand; insurance Too few falls (1 fall), own-vol P4+ not confirmed, not contradicted.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
@@ -2718,8 +2739,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    is still open: web.archive.org refused the lane's network (429), so the 2004/2008/2012
    PTMT snapshots were not compared with P8 (`research/patent-gate-1.md`). History: `patent-surge` (wide-27 O1, scored 6) was parked on data. 2026-11-26 (patent-1): P8
    and P8 vintage do answer scripts with curl's default User-Agent (the browser-like UA was reset
-   by the CDN), and P8's graph CSV gives release 486 per-country series
-   (`PATENT4N<ISO2>UTILITY`, annual 1992-2020). But P8's vintage first vintage is 2021-03-19 for the
+   by the CDN), and P8's graph CSV gives the per-country utility patent series
+   (P14, P8 copy; annual 1992-2020). But P8's vintage first vintage is 2021-03-19 for the
    whole history and the series ends in 2020: no as-known vintages, no live feed. Needs either a
    lead/owner decision to accept a fixed release lag (count of year t usable from ~1 April t+1)
    or a dated source (PatentsView bulk, > 1 GB). See `research/patent-1.md`.
@@ -2734,7 +2755,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    (a) P2 `approval-mood` (wide-28) is parked: the only keyless approval source found
    (presidency.ucsb.edu) disallows AI agents in robots.txt.
    (b) Own-vol's clean independent stock data left (#231): a US-only pool before 1871 (publisher D
-   railroads: NOT cached after all, the cached m11005a is smoothed; see 3(c), rail-1) and P1; the P1 NYSE 1815-1925 index is P1 data
+   railroads: NOT cached after all, the cached US railroad stock price index, smoothed (P15 b) is smoothed; see 3(c), rail-1) and P1; the P1 NYSE 1815-1925 index is P1 data
    (data-wide-2 row 3), so it too ~~waits on the owner's ruling~~ is unblocked since 2026-12-07 (queue 1).
    (c) The cached NICS CSV (BuzzFeed News compilation) stops at 2023-09; later months are only
    in the FBI's monthly PDF (not needed: W45 is closed).

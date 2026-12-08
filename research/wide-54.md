@@ -6,7 +6,7 @@ PR #364 into `main`. Research only: fake money, keyless public data, no change t
 daily runner or the live strategies. Train only: nothing after 2025-10-31 read. **No download**:
 every input came from the desktop cache (CFTC TFF futures-only zips; the Yahoo daily files of
 SPY, QQQ, TLT cached 2026-11-12, read as cached: **no new request to any Yahoo host**, by the
-lead's rule of 2026-12-07; P10 VIX history cached 2026-11-12).
+lead's rule of 2026-12-07; US equity implied-volatility index (P10 a) history cached 2026-11-12).
 
 - Card [`cards/wide-54.md`](cards/wide-54.md), pushed before any number (865af44, 14:36:35 UTC).
 - Code `research/lib/wide54.py` (W86's design from `wide53.py` with the dose swapped; its
@@ -38,7 +38,7 @@ reasons on the card.
 | N9 | `dividend-hedge` (ophthalmology x TFF dealers in S&P 500 dividend futures) | SPY return | 2 | not gated (no stated path; little power) |
 | N10 | `dollar-load` (seed science x TFF leveraged funds' net in dollar index futures) | GLD return | 2 | not gated; W22 / W85 |
 | N11 | `rate-bet-load` (speleology x TFF leveraged funds' net in Eurodollar futures) | TLT return | 2 | not gated; W22, W87 |
-| N6 | `event-pressure` (sleep science: two-process model x VIX9D / VIX) | SPY return | 1 | seen in other words (info-1's `vix_term`) |
+| N6 | `event-pressure` (sleep science: two-process model x nine-day implied-volatility index (P10 e) / US equity implied-volatility index (P10 a)) | SPY return | 1 | seen in other words (info-1's `iv_term`) |
 | N3 | `small-trader-load` (ichthyology: Vicsek order parameter x TFF non-reportables in E-mini) | SPY return | - | filtered F1 (contrarian reading of a public count) |
 | N4 | `fee-pressure` (urban economics: Vickrey bottleneck x on-chain fee share) | BTC return | - | filtered F1 (public on-chain number read as frenzy) |
 | N5 | `futures-saturation` (oncology: Gompertz growth x CME Bitcoin open interest) | BTC return | - | filtered F1 (public adoption news, no premium) |
@@ -96,7 +96,7 @@ Nulls: shifted SD 0.78, **median +1.34** (range -0.41 .. +2.31; 6 of 40 shifted 
 | 8. S&P 500 consolidated (13874+, from 2010-06) dealers as the dose | -0.0122 | -0.49 | 782 |
 | 9. Asset managers' net / OI as the dose (predicted b < 0) | -0.0503 | -1.61 | 886 |
 | 10. Bond twin: Treasury dealers' net -> TLT (inventory reading b < 0) | +0.0334 | +0.43 | 886 |
-| 11. ln VIX added as a control | +0.0406 | +1.44 | 886 |
+| 11. ln US equity implied-volatility index (P10 a) added as a control | +0.0406 | +1.44 | 886 |
 | 12. Variance cell: ln RV of SPY (ln-variance units; no predicted sign) | -1.0896 | -2.37 | 886 |
 
 **Reading.**
@@ -154,7 +154,7 @@ replication; family bar p < 0.10 / 131 = 0.00076.** W89 not used: returned unuse
 
 - **Do not redo** W88 with other windows, horizons, contracts, groups or sample cuts (the cells
   were seen). Do not gate the dealers' variance cell (cell 12) on these rows.
-- **WIDER**: the TFF family is now spent on its stated premia (leveraged funds in VIX and
+- **WIDER**: the TFF family is now spent on its stated premia (leveraged funds in US equity implied-volatility index (P10 a) and
   Treasury futures, dealers in E-mini); the remaining TFF ideas on the card (N2 yen carry, N10
   dollar, N11 rate bets) repeat W22 / W86 / W87's argument and should stay parked. A next wide
   lane needs a dose outside the COT reports (the card's F1 failures show what not to try: public

@@ -1,12 +1,12 @@
-# wide-57 card: twelve methods from other sciences (seismology, ecology, epidemiology, hydrology, information theory, climate science) as timing doses for the live trend book, scored before any number; one gate, W93 `fear-quake` (does a heavier upper tail of the VIX's daily jumps, the Gutenberg-Richter b-value of the fear gauge, forecast a higher SPY return?); W94 not used
+# wide-57 card: twelve methods from other sciences (seismology, ecology, epidemiology, hydrology, information theory, climate science) as timing doses for the live trend book, scored before any number; one gate, W93 `fear-quake` (does a heavier upper tail of the US equity implied-volatility index (P10 a)'s daily jumps, the Gutenberg-Richter b-value of the fear gauge, forecast a higher SPY return?); W94 not used
 
 Lane `wide-57` (WIDER, desktop lead, run 7-10 Dec 2026), written 2026-12-07 (14:55-14:59 UTC by the commit clock; first pushed a507ba8 at 14:59 UTC, header time fixed after, no rule text changed;
 pushed in the first commit of branch `wide-57`), **before any price, return, variance, dose or
 dose-outcome number was read or computed**. What had been read: coverage only (first dates and
-row counts, no value): P10 `the P10 VIX file` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
-CLOSE) and `the P10 VVIX file` (from 2006-03-06, columns DATE, VVIX), cached 2026-11-12; Yahoo
+row counts, no value): P10 `the US equity implied-volatility index (P10 a) file` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
+CLOSE) and `the implied-volatility-of-volatility index (P10 b) file` (from 2006-03-06, columns DATE, implied-volatility-of-volatility index (P10 b)), cached 2026-11-12; Yahoo
 daily files cached 2026-11-12 for SPY (from 1993-01-29), EFA (2001-08-27), EEM (2003-04-14);
-file names in `<P8>/api/latest/` (BAA10Y, T10Y3M, ...), `blockchain-com/`, `p10-ratio/`,
+file names in `<P8>/api/latest/` (lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), T10Y3M, ...), `blockchain-com/`, `p10-ratio/`,
 `cftc/tff/`. Gate ids **W93** and **W94** (reserved by the lead for this lane); **W94 is not
 used** (below).
 
@@ -18,7 +18,7 @@ or trend signal already tested. Searched on `main` (94f8c35) and on `origin/wide
 `origin/wide-56` (cards pushed): `research/wide-*.md`, `research/cards/wide-*.md`, `ideas.md`,
 `gate-null.md` (W1 .. W88), SUMMARY's mechanism list, for slowing, AC1, early warning, flicker,
 skewness, Omori, aftershock, Gutenberg, tail index, Hill, reproduction, contagion, permutation
-entropy, entropy, Hurst, DFA, Kolmogorov, runs, VVIX, SKEW, jump, Bollerslev, Todorov.
+entropy, entropy, Hurst, DFA, Kolmogorov, runs, implied-volatility-of-volatility index (P10 b), tail-skew index (P10 f), jump, Bollerslev, Todorov.
 
 | Direction (field) | In the record | Status |
 |---|---|---|
@@ -34,8 +34,8 @@ entropy, entropy, Hurst, DFA, Kolmogorov, runs, VVIX, SKEW, jump, Bollerslev, To
 | wide-56 (open): fourteen fields, none of the above methods | - | no overlap |
 
 **Gutenberg-Richter (the b-value) appears nowhere in the record**, and no tail, skewness or
-slowing statistic has been computed on the **VIX's own daily changes** (the VIX enters only as a
-level: info-1's inputs, #167's VIX calls, W88's cell 11). The untried ground is therefore the
+slowing statistic has been computed on the **US equity implied-volatility index (P10 a)'s own daily changes** (the US equity implied-volatility index (P10 a) enters only as a
+level: info-1's inputs, #167's US equity implied-volatility index (P10 a) calls, W88's cell 11). The untried ground is therefore the
 same tools on a state variable that is not the held asset's own price, with a signed channel
 that passes F1 (wide-11: a hidden flow, or a risk premium).
 
@@ -47,23 +47,23 @@ held asset unless said otherwise; every dose uses only bars dated on or before t
 - **A1 `fear-quake`** (seismology: the Gutenberg-Richter law, log10 N(>= M) = a - b M; Aki's
   1965 maximum-likelihood b-value, which for magnitudes M = log10 x is the Hill estimator of the
   tail exponent of x). Dose: the Hill index xi(T) of the 25 largest positive daily log changes of
-  the VIX close among the 252 bars ending at T (xi = 1 / b in natural-log units: a larger xi, a
-  heavier upper tail, a lower b-value). Data: P10 VIX history (cached). Two opposite readings:
+  the US equity implied-volatility index (P10 a) close among the 252 bars ending at T (xi = 1 / b in natural-log units: a larger xi, a
+  heavier upper tail, a lower b-value). Data: US equity implied-volatility index (P10 a) history (cached). Two opposite readings:
   seismology's (a falling b-value precedes the large event: a public crash warning, b < 0,
   fails F1) and the **jump-tail risk premium** (investors are paid for bearing the risk of large
   fear jumps; Bollerslev and Todorov 2011, Bollerslev, Todorov and Xu 2015, samples to about
   2013 `[memory]`): **a heavier upper tail of fear jumps, a higher SPY return over the next four
   weeks (b > 0)**. Outcome: SPY. Closest old gates: wide-18 P2 `tail-index` (on returns, not
-  run), info-1's VIX level inputs, W86 (VIX futures positioning). The Hill index is scale-free
-  (logs of ratios to the threshold), so it is not the VIX level or the realised volatility of
-  either series; ln VIX and ln VVIX are shown as extra controls. **Gated as W93.**
+  run), info-1's US equity implied-volatility index (P10 a) level inputs, W86 (US equity implied-volatility index (P10 a) futures positioning). The Hill index is scale-free
+  (logs of ratios to the threshold), so it is not the US equity implied-volatility index (P10 a) level or the realised volatility of
+  either series; ln US equity implied-volatility index (P10 a) and ln implied-volatility-of-volatility index (P10 b) are shown as extra controls. **Gated as W93.**
 - **A2 `fear-aftershock`** (seismology: the Omori-Utsu law, aftershock rate ~ (t + c)^-p). Dose:
-  the fitted decay exponent p of the VIX's excess over its 252-bar median after the largest VIX
+  the fitted decay exponent p of the US equity implied-volatility index (P10 a)'s excess over its 252-bar median after the largest US equity implied-volatility index (P10 a)
   jump of the trailing 26 weeks; slow decay (low p), lingering fear, a higher premium (b < 0 on
-  p). Data: VIX. Outcome: SPY. Closest: `omori-clock` (the fitted rate is a smoothed volatility
+  p). Data: US equity implied-volatility index (P10 a). Outcome: SPY. Closest: `omori-clock` (the fitted rate is a smoothed volatility
   plus time since the shock).
 - **A3 `credit-slowing`** (ecology: critical slowing down, Dakos et al. 2012). Dose: lag-1
-  autocorrelation of the detrended daily changes of the BAA-Treasury spread (P8 `BAA10Y`,
+  autocorrelation of the detrended daily changes of the BAA-Treasury spread (P8 `lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`,
   cached) in a 252-bar window; the premium reading (shocks that persist carry a higher premium,
   b > 0). Outcome: SPY. Closest: W61 `claims-slowing` (the same mechanism on claims, dead).
 - **A4 `curve-flicker`** (ecology: flickering between alternative stable states before a
@@ -90,7 +90,7 @@ held asset unless said otherwise; every dose uses only bars dated on or before t
   asset's daily returns; low entropy, predictable path (b > 0 for the trend book). Closest: wide-18
   `perm-entropy` (dead, overlap).
 - **A10 `fear-skew`** (ecology: skewness rises before a transition, Guttal and Jayaprakash
-  2008). Dose: skewness of the 252 daily VIX log changes ending at T; under A1's premium reading
+  2008). Dose: skewness of the 252 daily US equity implied-volatility index (P10 a) log changes ending at T; under A1's premium reading
   a more right-skewed fear gauge, a higher SPY return (b > 0). Closest: A1 (the same tail, by
   moments instead of the Hill estimator).
 - **A11 `yield-quake`** (seismology, as A1). Dose: the Hill index of the 25 largest daily rises
@@ -110,7 +110,7 @@ filtered whatever its score.
 
 | # | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Filter / nearest tested mechanism |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|
-| A1 `fear-quake` | pass (b): jump-tail premium (the warning reading fails and is not gated) | with controls (VIX jumps follow SPY falls) | 0 (two opposite readings) | 2 | 1 (BTX's samples end about 2013 `[memory]`) | 1 (rows 1994-2025: about 400 non-overlapping four-week windows) | 1 (no tail or b-value of VIX changes in the record) | 1 (wide-18 P2 was on returns and was never run; reviewer option 0 if read as "volatility in other words") | -1 | **5** | **gated as W93**; nearest: wide-18 P2, VIX level inputs |
+| A1 `fear-quake` | pass (b): jump-tail premium (the warning reading fails and is not gated) | with controls (US equity implied-volatility index (P10 a) jumps follow SPY falls) | 0 (two opposite readings) | 2 | 1 (BTX's samples end about 2013 `[memory]`) | 1 (rows 1994-2025: about 400 non-overlapping four-week windows) | 1 (no tail or b-value of US equity implied-volatility index (P10 a) changes in the record) | 1 (wide-18 P2 was on returns and was never run; reviewer option 0 if read as "volatility in other words") | -1 | **5** | **gated as W93**; nearest: wide-18 P2, US equity implied-volatility index (P10 a) level inputs |
 | A10 `fear-skew` | pass (b) | with controls | 0 | 2 | 1 | 1 | 1 | 1 | -1 | 5 | same tail as A1 by moments: **W93's shown cell 9**, not a second gate |
 | A3 `credit-slowing` | pass (b) on the premium reading only | with controls (spreads follow stocks) | 0 | 2 | 1 | 1 (daily from 1986) | 1 | **0**: W61's mechanism (critical slowing read as a persistence premium, dead) | -1 | 4 | not gated: killed in other words |
 | A11 `yield-quake` | pass (b) | **fail**: a transform of TLT's own yield | - | - | - | - | - | - | - | filtered | wide-18 P2 |
@@ -134,8 +134,8 @@ brief names are F2 fails in this repo, and the record has run or dismissed each 
 
 ## Data (cached on the desktop; no download)
 
-- P10 `the P10 VIX file` and `the P10 VVIX file` (the held P10 folder (2026-11-12)/`), read to 2025-10-31.
-  The VIX close of day d is known at d's close (decision at T's close, outcome starts at the next
+- P10 `the US equity implied-volatility index (P10 a) file` and `the implied-volatility-of-volatility index (P10 b) file` (the held P10 folder (2026-11-12)/`), read to 2025-10-31.
+  The US equity implied-volatility index (P10 a) close of day d is known at d's close (decision at T's close, outcome starts at the next
   bar's close, as the gym's next-open fill or later).
 - Yahoo daily files cached 2026-11-12 (`yahoo-1d/2026-11-12/`): adjusted close of SPY, EFA, EEM,
   read to 2025-10-31. **No new request to any Yahoo host** (lead's rule of 2026-12-07); only these
@@ -146,9 +146,9 @@ brief names are F2 fails in this repo, and the record has run or dismissed each 
 
 ## W93 `fear-quake` (frozen)
 
-- **Weeks.** Week index `wk` (Saturday to Friday, as wide-53). T(w) = the last VIX bar dated on
+- **Weeks.** Week index `wk` (Saturday to Friday, as wide-53). T(w) = the last US equity implied-volatility index (P10 a) bar dated on
   or before the Friday of week w.
-- **Dose.** x_i = ln(VIX close_i / VIX close_{i-1}) for the 252 VIX bars ending at T (bars
+- **Dose.** x_i = ln(US equity implied-volatility index (P10 a) close_i / US equity implied-volatility index (P10 a) close_{i-1}) for the 252 US equity implied-volatility index (P10 a) bars ending at T (bars
   i-251 .. i). Keep x > 0, sorted descending u_1 >= u_2 >= ...; with k = 25,
   **D(T) = xi(T) = (1/k) sum_{j=1..k} ln u_j - ln u_{k+1}** (Hill; the GR b-value is 1 / xi in
   natural-log units). Undefined if fewer than 26 positive changes (or u_{k+1} = 0 is impossible:
@@ -168,13 +168,13 @@ brief names are F2 fails in this repo, and the record has run or dismissed each 
   bar. A single-series gate, so #284's S-null kill and the panel MDE line do not apply.
 - **Dry run** (printed and pushed before the real run): rows, dose coverage and gaps, D's SD,
   acf, end gap, family, rho_k for every k, corr(D, c52) and corr(D, rv4) on the gate rows, plus
-  corr(D, ln VIX at T) and corr(D, ln VVIX at T) (rows where VVIX exists); the regime line
+  corr(D, ln US equity implied-volatility index (P10 a) at T) and corr(D, ln implied-volatility-of-volatility index (P10 b) at T) (rows where implied-volatility-of-volatility index (P10 b) exists); the regime line
   (`gatenull6.dry_run_line`, predicted sign +1) at the #272 cut **2009-01-01** (2017-01-01 shown
   beside it); the smoothing screen (`smoothscreen1`, kind `yield`) on the weekly D series.
 - **Shown cells (not gating).** 1. Horizon 1 week (bars T+1 .. T+8; NW 0). 2. Horizon 13 weeks
-  (T+1 .. T+92; NW 12). 3. No rv52. 4. No controls. 5. ln VIX at T added as a control. 6. ln VVIX
-  at T added as a control (rows from 2007-03 where VVIX has a year of history; the column is
-  `VVIX`, not `CLOSE`). 7. k = 13. 8. k = 50. 9. A10: skewness of the 252 daily VIX log changes
+  (T+1 .. T+92; NW 12). 3. No rv52. 4. No controls. 5. ln US equity implied-volatility index (P10 a) at T added as a control. 6. ln implied-volatility-of-volatility index (P10 b)
+  at T added as a control (rows from 2007-03 where implied-volatility-of-volatility index (P10 b) has a year of history; the column is
+  `implied-volatility-of-volatility index (P10 b)`, not `CLOSE`). 7. k = 13. 8. k = 50. 9. A10: skewness of the 252 daily US equity implied-volatility index (P10 a) log changes
   as the dose (predicted b > 0). 10. The price-tail twin (wide-18 P2's ground, descriptive):
   Hill index (k = 25) of the 252 daily SPY log losses (-r for r < 0) as the dose. 11. Rows
   1994-02 .. 2009-12 / 2010-01 .. 2025-09. 12. Without rows 2008-09 .. 2009-06. 13. Without rows
@@ -189,11 +189,11 @@ brief names are F2 fails in this repo, and the record has run or dismissed each 
 
 ## Guesses (before any number)
 
-- D's lag-1 acf above 0.9 (a 252-bar window moved by a week); surrogates gate. corr(D, ln VIX)
-  negative (when the VIX is high, its next rises are measured from a high base and are
+- D's lag-1 acf above 0.9 (a 252-bar window moved by a week); surrogates gate. corr(D, ln US equity implied-volatility index (P10 a))
+  negative (when the US equity implied-volatility index (P10 a) is high, its next rises are measured from a high base and are
   relatively smaller; calm years have the spikiest jumps), between -0.6 and 0; corr(D, rv4)
   likewise negative.
-- W93: t between -1.5 and +1.5; cell 5 (ln VIX control) close to the gate; cell 10 (SPY's own
+- W93: t between -1.5 and +1.5; cell 5 (ln US equity implied-volatility index (P10 a) control) close to the gate; cell 10 (SPY's own
   tail) of the same sign but weaker; P(pass) 3%.
 
 ## Counting

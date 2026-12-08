@@ -15,7 +15,7 @@ before 1965.
 ## Overlap check (done first)
 
 - **Not NVIX in disguise.** Manela and Moreira's NVIX (JFE 2017 `[memory]`) is a support-vector
-  regression of VIX on Wall Street Journal front-page n-grams, fitted to option prices and then
+  regression of US equity implied-volatility index (P10 a) on Wall Street Journal front-page n-grams, fitted to option prices and then
   back-cast; wide-15 filtered it as `news-text-vol` (X10, F2: a transform of option prices).
   P3 is a fixed one-word dictionary share in local US newspapers, never fitted to any price, and
   it predicts the opposite sign (NVIX: high text uncertainty, *higher* later returns, a

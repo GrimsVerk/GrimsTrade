@@ -120,7 +120,7 @@ fees are today's, not those paid over the whole life; the NAV already nets whate
 | Ticker | Fund | Type | First bar `[data]` | Inception, notes | Fee a year |
 |---|---|---|---|---|---|
 | GATEX | Gateway Fund (A) | mutual fund | 1980-01-02 | 1977-12-07 `[issuer]`; single-stock calls at launch, **S&P 500 index calls sold plus index puts bought "since 1988"** `[issuer]`. **Cut: from 1988-01.** | 0.94% net; 5.75% max load (not in NAV) `[issuer]` |
-| PBP | Invesco S&P 500 BuyWrite | ETF | 2007-12-27 | 2007-12-20 `[secondary]`; tracks P10 BXM | 0.29% `[secondary]` |
+| PBP | Invesco S&P 500 BuyWrite | ETF | 2007-12-27 | 2007-12-20 `[secondary]`; tracks buy-write index (P10 i) | 0.29% `[secondary]` |
 | XYLD | Global X S&P 500 Covered Call | ETF | 2013-06-24 | 2013-06-21 `[issuer]`; Recon/Horizons until 2018 | 0.60% `[issuer]` |
 | QYLD | Global X Nasdaq 100 Covered Call | ETF | 2013-12-12 | 2013-12-11 `[issuer]` | 0.60% `[issuer]` |
 
@@ -129,7 +129,7 @@ fees are today's, not those paid over the whole life; the NAV already nets whate
 | Ticker | Fund | Type | First bar `[data]` | Inception, notes | Fee a year |
 |---|---|---|---|---|---|
 | TAIL | Cambria Tail Risk | ETF | 2017-04-06 | 2017-04-06 `[issuer]`; Treasuries plus OTM S&P 500 puts | 0.59% `[issuer]` |
-| VIXY | ProShares VIX Short-Term Futures | ETF | 2011-01-04 | 2011-01-03 `[issuer]`; long 1-2 month VIX futures | 0.85% `[issuer]` |
+| VIXY | ProShares US equity implied-volatility index (P10 a) Short-Term Futures | ETF | 2011-01-04 | 2011-01-03 `[issuer]`; long 1-2 month US equity implied-volatility index (P10 a) futures | 0.85% `[issuer]` |
 | BTAL | AGF US Market Neutral Anti-Beta | ETF | 2011-09-13 | 2011-09-13 `[secondary]`; long low beta, short high beta; index until 2022-02, rules-based active since `[secondary]` | 1.40% net incl. short costs `[issuer]` |
 | SWAN | Amplify BlackSwan Growth & Treasury Core | ETF | 2018-11-06 | 2018-11-06 `[secondary]`; ~90% Treasuries + ~10% SPY LEAP calls | 0.49% `[secondary]` |
 
@@ -184,7 +184,7 @@ matched holding is itself live and net of its (small) fee.
 | Mom (UMD) | Ken French, `F-F_Momentum_Factor_CSV.zip` | 1927-01 | |
 | BAB (US and 23 countries) | AQR, "Betting Against Beta: Equity Factors, Monthly" | 1930-12 | "updated and extended version" of Frazzini-Pedersen 2014; "AQR reconstructs the full history each time" `[data]` |
 | QMJ (US and 23 countries) | AQR, "Quality Minus Junk: Factors, Monthly" | 1957-07 | same caveat `[data]` |
-| BXM, PUT | P10, P10's file host | BXM 2002-03-22, PUT daily 2007-02 | PUT's file has only 7 scattered points before 2007 `[data]`, so its backfilled years are not usable |
+| buy-write index (P10 i), put-write index (P10 k) | P10, P10's file host | buy-write index (P10 i) 2002-03-22, put-write index (P10 k) daily 2007-02 | put-write index (P10 k)'s file has only 7 scattered points before 2007 `[data]`, so its backfilled years are not usable |
 | TSMOM | AQR (survey-5) | 1985-01 | reused through survey-5's result, not recomputed |
 
 ### The published backtests, as printed (in-sample)
@@ -209,11 +209,11 @@ for long-short factors). No post-publication numbers were read.
 | FX carry | Koijen, Moskowitz, Pedersen and Vrugt, "Carry", JFE 127(2), 2018, 197-225 (accepted manuscript) `[paper]` | currencies 1983-11..2012-09 | currency carry 5.29%/yr, sd 7.80% | **0.68** stated |
 | FX carry | Lustig, Roussanov and Verdelhan, "Common risk factors in currency markets", RFS 24(11), 2011, 3731-3777 `[paper]` | 1983-11..2009-12 | HML_FX net of bid-ask 4.54%/yr, sd 9.05% | 0.50 stated (0.95 before bid-ask) |
 | merger arb | Mitchell and Pulvino, "Characteristics of risk and return in risk arbitrage", JF 56(6), 2001, 2135-2175 `[paper]` | 1963-1998 (4,750 deals) | index-manager series after costs 10.64%/yr, sd 7.74%; returns like selling index puts; beta 0.49 in down markets | **0.57** stated (commercial-database market 0.40) |
-| option writing | Whaley, "Return and risk of P10 Buy Write Monthly Index", Journal of Derivatives 10(2), 2002, 35-42 `[secondary]`: text not read | 1988-06..2001-12 | BXM 1.12%/month, sd 2.66; S&P 500 1.19%, sd 4.10 `[secondary, a search snippet: unverified]` | not found; ~0.9 vs ~0.65 if bills ~5%/yr (rough, unverified) |
-| option writing | Ennis Knupp + Associates, "Evaluating the performance characteristics of the P10 S&P 500 PutWrite Index", Dec 2008, for P10 `[paper]` | 1986-06..2008-10 (index launched 2007; mostly backfill) | PUT 10.32%/yr, sd 9.91%; S&P 500 8.77%, sd 15.39% | **0.63** vs S&P 0.30 stated (gap +0.33) |
+| option writing | Whaley, "Return and risk of P10 Buy Write Monthly Index", Journal of Derivatives 10(2), 2002, 35-42 `[secondary]`: text not read | 1988-06..2001-12 | buy-write index (P10 i) 1.12%/month, sd 2.66; S&P 500 1.19%, sd 4.10 `[secondary, a search snippet: unverified]` | not found; ~0.9 vs ~0.65 if bills ~5%/yr (rough, unverified) |
+| option writing | Ennis Knupp + Associates, "Evaluating the performance characteristics of the P10 S&P 500 PutWrite Index", Dec 2008, for P10 `[paper]` | 1986-06..2008-10 (index launched 2007; mostly backfill) | put-write index (P10 k) 10.32%/yr, sd 9.91%; S&P 500 8.77%, sd 15.39% | **0.63** vs S&P 0.30 stated (gap +0.33) |
 | risk parity | Asness, Frazzini and Pedersen, "Leverage aversion and risk parity", FAJ 68(1), 2012, 47-59 `[paper]` | 1926-01..2010-06 | risk parity 7.99%/yr excess, vol 15.08%; 60/40 4.65%, vol 11.68% | **0.53** vs 60/40 0.40 stated (gap +0.13) |
 | trend | Moskowitz, Ooi and Pedersen 2012 via AQR's TSMOM factor (survey-5) | 1985-01..2009-12 | | **1.41** (survey-5, today's data) |
-| tail hedge | Israelov, "Pathetic protection", Journal of Alternative Investments 21(3), 2019, 6-33 `[secondary]` | 1986-07..2016-05 | P10 PPUT (5% OTM puts on the S&P 500): alpha -1.8%/yr, beta 0.74; a plain stock/cash mix of equal return had ~60% higher Sharpe | no positive edge claimed: insurance has a cost |
+| tail hedge | Israelov, "Pathetic protection", Journal of Alternative Investments 21(3), 2019, 6-33 `[secondary]` | 1986-07..2016-05 | protective-put index (P10 g) (5% OTM puts on the S&P 500): alpha -1.8%/yr, beta 0.74; a plain stock/cash mix of equal return had ~60% higher Sharpe | no positive edge claimed: insurance has a cost |
 | gold miners, defensive sectors | no published long-short backtest used | | | - |
 
 Paper series computed by code (card): HML, Mom (UMD), RMW, CMA from Ken French; BAB and QMJ
@@ -285,7 +285,7 @@ either, so no reading changes.
    shallower drawdowns at the same Sharpe, not a higher one.
 2. **Strategies that sell insurance lagged their holding live.** Option writing lagged the
    S&P 500 by 0.20 Sharpe over 38 years (PBP, XYLD, QYLD -0.31 to -0.42); the paper indexes
-   themselves (no fees) lagged too: BXM -0.17 since 2002, PUT -0.10 since 2007. The PUT
+   themselves (no fees) lagged too: buy-write index (P10 i) -0.17 since 2002, put-write index (P10 k) -0.10 since 2007. The put-write index (P10 k)
    study's in-sample gap was +0.33. So the loss is the effect, not the fees.
 3. **Strategies that buy insurance cost a lot live.** The tail-hedge funds lost 0.5-0.8
    Sharpe a year (VIXY a mean of -47% a year, a 100% drawdown) and paid off in one window (2020, +46%).
@@ -316,7 +316,7 @@ version from today's data is in brackets where it has one.
 | dividend | (D/P carry 0.36) | - | IR 0.03 | 8% | decayed to nothing |
 | FX carry | 0.68 | - | -0.03 (CEW, long-only EM basket) | <0 | nothing (weak proxy: no G10 long-short fund survives) |
 | merger arb | 0.57 (after costs) | - | 0.40 | **70%** | kept most |
-| option writing | PUT gap +0.33 | BXM gap -0.17, PUT gap -0.10 (indexes) | gap -0.20 | <0 | reversed |
+| option writing | put-write index (P10 k) gap +0.33 | buy-write index (P10 i) gap -0.17, put-write index (P10 k) gap -0.10 (indexes) | gap -0.20 | <0 | reversed |
 | risk parity | gap to 60/40 +0.13 | - | gap -0.30 | <0 | reversed |
 | trend | 1.41 | 0.35 (survey-5) | 0.17 (composite; AQMIX 0.29) | **12% (21%)** | decayed to nothing (nearly) |
 
@@ -403,6 +403,6 @@ FX carry, more published return effects tested for a Sharpe edge.
   fund); its composite "gap" is not meaningful, its members are.
 - **Fees are today's.** NAVs net whatever was paid; A-share sales loads (MERFX, GATEX,
   INIVX) are not in NAV, so an investor who paid them got less.
-- **Paper numbers**: Whaley's BXM figures come from a search snippet (unverified); the
-  card's option-writing paper number is the PUT study's (read), whose window includes 16
+- **Paper numbers**: Whaley's buy-write index (P10 i) figures come from a search snippet (unverified); the
+  card's option-writing paper number is the put-write index (P10 k) study's (read), whose window includes 16
   months after launch.

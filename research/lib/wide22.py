@@ -31,7 +31,7 @@ import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
 import wide22_events as ev  # noqa: E402
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import ELECTRICITY, ELECTRICITY_LATER, FRENCH_PIN, p8_copy, p8path  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -206,10 +206,11 @@ def run() -> None:
 def r36() -> None:
     root = dw.cache_root()
     p1 = ev.parse_p8(
-        (root / p8path("wide-22/2026-11-25/<P8>/M01128USM247NNBR.csv")).read_text(), LAST
+        (root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY)}.csv")).read_text(), LAST
     )
     p2 = ev.parse_p8(
-        (root / p8path("wide-22/2026-11-25/<P8>/M0128AUSM247NNBR.csv")).read_text(), LAST
+        (root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY_LATER)}.csv")).read_text(),
+        LAST,
     )
     _, _, mkt = load()
     g = ev.splice_r36(p1, p2)
@@ -240,7 +241,7 @@ def r36() -> None:
         "",
         "Card: `research/cards/wide-22b.md` (pushed after the W36 number, before this one)."
         " Script: `research/lib/wide22.py r36`. Data: publisher D electric power"
-        " production (P8 `M01128USM247NNBR` to 1938, `M0128AUSM247NNBR` from 1939, spliced on"
+        " production (P8 copies of P15 n to 1938 and P15 o from 1939, spliced on"
         " year-on-year growth); French monthly `Mkt-RF`.",
         "",
         f"**R36 (usage months {ym(lo)} .. {ym(hi)}, {n} rows; outcome Mkt-RF of month m+3):**"

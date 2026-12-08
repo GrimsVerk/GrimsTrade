@@ -1,9 +1,9 @@
 # wide-53 dry run (W86, W87): no outcome statistic
 
 ## W86
-TFF VIX reports 950 (2006-08-29 .. 2025-09-23); SPY bars 8247 (1993-01-29 .. 2025-10-31)
+TFF US equity implied-volatility index (P10 a) reports 950 (2006-08-29 .. 2025-09-23); SPY bars 8247 (1993-01-29 .. 2025-10-31)
 share of gate rows with leveraged funds net short 0.92
-smoothing screen (VIX futures lev net / OI, weekly, first differences): n 949, acf1 +0.01, acf2 -0.08, VR(6) 0.84, zero share 0.00, class raw (-)
+smoothing screen (US equity implied-volatility index (P10 a) futures lev net / OI, weekly, first differences): n 949, acf1 +0.01, acf2 -0.08, VR(6) 0.84, zero share 0.00, class raw (-)
 dose 2006-09-01 .. 2025-09-26: 950 weeks, gaps > 1 week 7; SD 0.1607; on gate rows mean -0.1642, SD 0.1148
 lag-1 acf 0.966; |end - start| / SD 2.25; surrogate family iaaft; gating True
 gate rows 848 (2008-09-05 .. 2025-09-26); rows with all 40 shifted doses defined 557

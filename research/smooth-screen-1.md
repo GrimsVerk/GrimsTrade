@@ -30,7 +30,7 @@ filter).
 
 | Class (card thresholds) | Series-periods | Examples |
 |---|---:|---|
-| smoothed or interpolated | 45 | m11005a railroads (acf +0.97/+0.92, VR(6) 5.5, leads the Dow), Shiller GS10 and bond return before 1953-04 (+0.92, steps 0.92), BoE shares 1811-1825 (+0.50/+0.26, VR 2.7), BoE corporate bond yields 1854-1913 (steps 0.71), PPI steel/metals/all (+0.49..+0.59), JST housing (26 of 36), Damodaran real estate and T-bill |
+| smoothed or interpolated | 45 | US railroad stock price index, smoothed (P15 b) railroads (acf +0.97/+0.92, VR(6) 5.5, leads the Dow), Shiller GS10 and bond return before 1953-04 (+0.92, steps 0.92), BoE shares 1811-1825 (+0.50/+0.26, VR 2.7), BoE corporate bond yields 1854-1913 (steps 0.71), PPI steel/metals/all (+0.49..+0.59), JST housing (26 of 36), Damodaran real estate and T-bill |
 | stale | 43 | datahub gold 1833-1970 (95% zero months), publisher D FR 1899-1914 (31%, whole-number index), Norway bond yields (9-23%), consols 1914-1926 (10%), pegged FX (USD/GBP 13-22%, NOK/USD 49%), PPI crude/coal/natgas (8-33%), WTI-avg (40%), Shiller and BoE 1914 closure |
 | mildly averaged / lagged | 56 | Shiller P both eras (+0.27..+0.29, Working-consistent), datahub gold 1971- (+0.26), GOV10 9 of 9, publisher A share prices 11 of 11, GS10 after 1953 (+0.31), publisher D DE 1890-1913, Frickey, JST equity NOR/PRT/SWE before 1966 |
 | raw | 461 | Schwert's Dow (+0.02), all French daily and monthly US series, French country files (19 of 21), Yahoo indices and ETFs (most), FX month-end (8 of 9), UST rebuilds 5/10/30, JST equity and bonds (most), P1 NYSE 1815-1925 |
@@ -66,7 +66,7 @@ stale; a yield interpolated between Januaries reads interpolated (step share > 0
 
 | Known case | Expected | Screen | Agrees? |
 |---|---|---|---|
-| m11005a railroads 1857-1870 | smoothed | acf +0.97 / +0.92, VR(6) 5.46, steps 0.87; 1871-1929 also leads Schwert's Dow (lead +0.34, same-month +0.36) | yes |
+| US railroad stock price index, smoothed (P15 b) railroads 1857-1870 | smoothed | acf +0.97 / +0.92, VR(6) 5.46, steps 0.87; 1871-1929 also leads Schwert's Dow (lead +0.34, same-month +0.36) | yes |
 | Schwert Dow month-end 1885-1925 | raw | acf +0.02, VR(6) 1.11 | yes |
 | Shiller P 1885-1925 (Cowles) | mildly averaged, Working | acf +0.29 [Working-consistent], lag against the Dow +0.51, lead -0.02 (trailing averaging, no look-ahead) | **class "stale" in the letter**: the 1914 exchange closure is four unchanged months (Aug-Nov 1914), which trips the zero-run rule. Every averaging statistic reads as expected. Reported, thresholds not changed. |
 | datahub gold 1833-1970 | stale | 95% zero months (an annual value repeated) | yes |
@@ -82,10 +82,10 @@ listed as "stale" in the table and read as harmless below.
 | Series (period) | Key numbers | Reading | Scored by |
 |---|---|---|---|
 | Shiller GS10 and monthly bond return, 1871-1953-03 | acf +0.92 / +0.84, VR(6) 5.1, steps 0.92 | **interpolated** between January values (data-long-2): each month carries the next January's yield | **invest-1 (train 1927-1989)**; trend-where-long and eu-6 used only 1953-04 on |
-| publisher D m11005a US railroads, 1857-1929 | acf +0.97, lead +0.34 vs Dow | **two-sided graduation** (Macaulay; rail-1) | none (rail-1 ran no rule) |
+| publisher D US railroad stock price index, smoothed (P15 b) US railroads, 1857-1929 | acf +0.97, lead +0.34 vs Dow | **two-sided graduation** (Macaulay; rail-1) | none (rail-1 ran no rule) |
 | BoE shares, Gayer-Rostow-Schwartz 1811-03..1825-03 | acf +0.50 / +0.26, VR(6) 2.71, 6% zero | smoothed beyond within-month averaging (acf(2) 0.26 is what an AR(1) of 0.5 gives; Working averaging gives 0); construction "not stated" in insure-1709-1's sources | insure-1709-1 |
 | BoE corporate bond yields 1854-1913 | acf +0.60, steps 0.71 against 0.05 | interpolated | none (data-wide-2 fall counts only) |
-| publisher D m11012b GB 1919-1924 | acf +0.26 / +0.18, VR(6) 2.16, 7% zero, n 71 | short, borderline (1c only); end-month then mid-month figures | e4-indep-1, ownvol-indep-1, rl-7 (GB to 1927-06) |
+| publisher D GB industrial share index, second segment (P15 g) GB 1919-1924 | acf +0.26 / +0.18, VR(6) 2.16, 7% zero, n 71 | short, borderline (1c only); end-month then mid-month figures | e4-indep-1, ownvol-indep-1, rl-7 (GB to 1927-06) |
 | Norges Bank stocks 1914-1920 | acf +0.47 / +0.31, VR(6) 2.80, n 80 | wartime boom and bust in a thin market; not shown to be construction | none (jst-autocorr description) |
 | PPI all / metals / steel / nonferrous | acf +0.47..+0.59, acf(2) +0.20..+0.39, 12-24% zero, steel zero runs up to 40 months | sticky list prices (staleness that accumulates), not a published smoother | pooled-2 (steel: shown, not judged), rl-7, data-long-3 |
 | PPI crude / coal / natgas / grains / prim. nonferrous | 2.6-33% zero, crude runs of 31 months | administered and posted prices | pooled-2 (shown), rl-7 |
@@ -94,8 +94,8 @@ listed as "stale" in the table and read as harmless below.
 | Damodaran real estate, T-bill (annual) | acf +0.68, +0.93 | appraisal smoothing; bill yields are persistent by nature | none (data-long-2 cross-check only) |
 | Yahoo ^BVSP month-end 1993- | acf +0.37 / +0.32, VR(6) 2.45; daily raw (+0.03) | nominal index through Brazil's 1993-94 inflation, not smoothing | pooled-1 / insure-2 (weekly, daily data) |
 | datahub gold 1833-1970 | 95% zero | fixed or annual price | none after 1971 (trend-where-long, pooled-2, eu-6 start 1971-72) |
-| publisher D m11024 FR 1899-1914 | 31% zero, acf -0.13 | index printed as whole numbers (~1.3% per point), plus "adjusted slightly to have its annual averages the same as" an annual index (a two-sided benchmark, publisher D doc) | e4-indep-1, ownvol-indep-1, rl-7 (g 0) |
-| publisher D m11012c GB 1925-1934 | 12% zero | mid-month figures, coarse | e4-indep-1 etc. (to 1927-06) |
+| publisher D FR stock price index (P15 k) FR 1899-1914 | 31% zero, acf -0.13 | index printed as whole numbers (~1.3% per point), plus "adjusted slightly to have its annual averages the same as" an annual index (a two-sided benchmark, publisher D doc) | e4-indep-1, ownvol-indep-1, rl-7 (g 0) |
+| publisher D GB industrial share index, third segment (P15 h) GB 1925-1934 | 12% zero | mid-month figures, coarse | e4-indep-1 etc. (to 1927-06) |
 | Norges Bank bond yields 1822-1984 (A4) | 9-23% zero, runs to 14 months | quotations abroad, regulated market | insure-bonds-1 |
 | BoE consols 1914-08..1926-12 | 10% zero, run 5 | wartime controls | insure-bonds-1 (C3) |
 | USD/GBP 1791-1971, NOK/GBP 1819-1914, NOK/USD 1914-1970 | 13-49% zero; NOK/USD runs of 110 months, acf +0.41 (Table A2 is a monthly average) | pegs and metallic standards; NOK/USD also averaged | fx-peg-1 (filters pegs) |
@@ -133,7 +133,7 @@ countries above.
 | fx-peg-1 (#222) | USD/GBP and NOK pegs (stale); NOK/USD 1914- is a monthly average (acf +0.41) | **Unlikely**: the filter removes the pegged months, and the premium verdict already reads "not separable from autocorrelation". A rescore should give NOK/USD from 1914 a one-month gap. |
 | insure-1870-1 (#186), stale-checks-1 (#220), jst-gates-1, w41-neg-1, insure-jstbonds-1 | JST equity NOR/PRT/SWE before 1966 (mild); no JST equity or bond period is smoothed or stale at the card's annual thresholds | **No new information**: #192/#204 already require an AR-preserving null before 1966 and #220 ran the year-older signal. |
 | pooled-1 (#142), insure-1 / insure-2 | daily: ^TA125 (25% repeated closes 1992-2013, non-trading Fridays), ^N225 (20 filled days 1972-04), ^AORD, ^GSPC (one 3-day run), ^JKSE (acf +0.15 daily); ^BVSP monthly (inflation) | **Unlikely**: a repeated close carries no later information; weekly decisions; each is one of 41 markets. |
-| rail-1 (#242) | m11005a (smoothed) | No rule was run; confirmed. |
+| rail-1 (#242) | US railroad stock price index, smoothed (P15 b) (smoothed) | No rule was run; confirmed. |
 
 ## How sure
 
@@ -161,7 +161,7 @@ countries above.
    1914-1920 or any PPI commodity: treat them as smoothed (gap and an AR-preserving null), or
    leave them out.
 4. The P1 NYSE 1815-1870 reads raw (acf +0.10, CI includes 0): if the owner allows P1
-   data, it is the clean pre-1871 US stock series that m11005a is not.
+   data, it is the clean pre-1871 US stock series that US railroad stock price index, smoothed (P15 b) is not.
 
 ## Review fixes (2026-12-02)
 

@@ -87,7 +87,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   P8 copies not yet re-sourced gets an appended dated note "inputs are P8 copies
   quarantined under p8-exit-1 (kept, not used); not re-run". (5) Series come from their
   publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL, EIA; third-party publishers only after their own terms are read). Rule and Limits line for
-  lanes: `docs/data-sources.md`, "P8".
+  lanes: `docs/data-sources.md`, "Private dataset P8".
 
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
@@ -380,7 +380,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
 
 - 2026-12-02 (run lead's call, the owner may reverse; applied first by lane `patent-gate-1`,
   W50 `patent-surge`): **a fixed, conservative release lag may stand in for missing as-known
-  vintages, for annual count series that are not revised in substance.** For P8 release 486
+  vintages, for annual count series that are not revised in substance.** For P8's patent release (P14 data)
   (US utility patents by country of first inventor, annual 1992-2020; P8's vintage first vintage is
   2021-03-19 for the whole history, so no vintages exist): the count for year t is usable from
   **1 July of year t+1** (wider than the ~3-month lag the first vintage suggests); a robustness

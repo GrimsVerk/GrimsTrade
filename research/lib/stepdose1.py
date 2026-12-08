@@ -11,7 +11,8 @@ weeks against W93's real SPY outcome rows (as gate-null-6, #272, did for spike d
     uv run python -I research/lib/stepdose1.py report <dir>     # results/step-dose-1-sim.md
 
 Cells: G, H0, HG, QG, MG, R (nulls); HG-pow, R-pow (planted, r2 1%, sign +).
-Needs the cache (P10 VIX, the cached Yahoo SPY file read as cached) for everything but the pure
+Needs the cache (US equity implied-volatility index (P10 a), the cached Yahoo SPY file read as
+cached) for everything but the pure
 functions, which tests/test_stepdose1.py covers offline.
 """
 
@@ -28,6 +29,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from snaps import IV_INDEX  # noqa: E402
+
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 from gatenull4 import nw_t_cols, rank_pred  # noqa: E402
@@ -180,9 +183,9 @@ def load() -> tuple[Design, np.ndarray, dict[int, float], dict]:  # pragma: no c
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    vix = w.parse_p10((root / snaps.p10_index("VIX")).read_text())
+    iv = w.parse_p10((root / snaps.p10_index(IV_INDEX)).read_text())
     spy = w.yahoo(root, "SPY")  # the cached file, read as cached; no request
-    d93, when93 = w57.weekly(w57.daily_stat(vix, w57.hill))
+    d93, when93 = w57.weekly(w57.daily_stat(iv, w57.hill))
     rows = w57.rows_from([spy], when93, w57.W93_FIRST, w57.W93_LAST)
     weeks = np.array(sorted(d93))
     if (np.diff(weeks) != 1).any():

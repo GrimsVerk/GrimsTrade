@@ -43,13 +43,13 @@ are all outside).
 | Market | Series | Source | Observed | Gap g | Span (levels) |
 |---|---|---|---|---:|---|
 | US | S&P / Cowles composite price | Shiller `ie_data.xls` (cached) | monthly average | 1 | 1871-01..1927-06 (Aug-Nov 1914 closure carried flat by Shiller) |
-| GB | Index of industrial shares (RES Memo 47) | publisher D m11012a | end of month | 0 | 1867-07..1914-06 |
-| GB | Industrial securities (LCES) | publisher D m11012b | end of month to 1922, mid-month after | 0 | 1919-01..1924-12 |
-| GB | Industrial stocks (LCES) | publisher D m11012c | mid-month | 0 | 1925-01..1927-06 (too short: dropped by the rule below) |
-| DE | Stock price index (Vierteljahrshefte, Sonderheft 36) | publisher D m11023a | not stated | 1 | 1870-01..1913-12 |
-| DE | Stock price index, 329 stocks | publisher D m11023b | not stated | 1 | 1924-01..1927-06 (too short: dropped) |
-| FR | Stock price index (Soc. de Statistique de Paris) | publisher D m11024 | near end of month | 0 | 1899-01..1914-07 |
-| FR | same series, 1919 on (Indices generaux) | publisher D m11024 | not stated | 1 | 1919-01..1927-06 |
+| GB | Index of industrial shares (RES Memo 47) | publisher D GB industrial share index (P15 f) | end of month | 0 | 1867-07..1914-06 |
+| GB | Industrial securities (LCES) | publisher D GB industrial share index, second segment (P15 g) | end of month to 1922, mid-month after | 0 | 1919-01..1924-12 |
+| GB | Industrial stocks (LCES) | publisher D GB industrial share index, third segment (P15 h) | mid-month | 0 | 1925-01..1927-06 (too short: dropped by the rule below) |
+| DE | Stock price index (Vierteljahrshefte, Sonderheft 36) | publisher D DE stock price index (P15 i) | not stated | 1 | 1870-01..1913-12 |
+| DE | Stock price index, 329 stocks | publisher D DE stock price index, later basket (P15 j) | not stated | 1 | 1924-01..1927-06 (too short: dropped) |
+| FR | Stock price index (Soc. de Statistique de Paris) | publisher D FR stock price index (P15 k) | near end of month | 0 | 1899-01..1914-07 |
+| FR | same series, 1919 on (Indices generaux) | publisher D FR stock price index (P15 k) | not stated | 1 | 1919-01..1927-06 |
 
 publisher D, chapter XI, <publisher D file>
 (fetched 2026-11-25, 0.2 MB, kept in the local cache only). Each run of consecutive months is a

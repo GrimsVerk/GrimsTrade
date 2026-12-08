@@ -6,7 +6,7 @@ public data, no change to the gym, the daily runner or the live strategies. Trai
 return after 2025-10 is used.
 
 Task (run lead): card and run gate W50 for wide-27's O1 `patent-surge` (scored 6), parked since
-patent-1 because P8 release 486 has no as-known vintages. The lead decided (2026-12-02,
+patent-1 because P8's patent release (P14 data) has no as-known vintages. The lead decided (2026-12-02,
 `docs/DECISIONS.md`, the owner may reverse) that a fixed, conservative release lag may stand in
 for vintages: the count for year t is usable from 1 July t+1; robustness row from 1 January t+2.
 Before the gate: check how much the counts could have been revised.
@@ -52,7 +52,7 @@ Card `cards/patent-gate-1.md`, pushed before any return (e011e07, 11:57 UTC; hea
 corrected in bd73a37, no rule change). Code `lib/patentgate1.py`, tests
 `tests/test_patentgate1.py` (b3b59d5). Result table `results/patent-surge.md`.
 
-- Dose D(i, t): ln P(i, t) - ln P(i, t-1) of P8 `PATENT4N<ISO2>UTILITY` (P(i, t-1) >= 100),
+- Dose D(i, t): ln P(i, t) - ln P(i, t-1) of P8 the per-country utility patent series (P14, P8 copy) (P(i, t-1) >= 100),
   minus the year's mean over the countries with a value. 21 Ken French international markets.
 - Outcome: the country's French USD market (log) minus the mean of the other French markets,
   summed July t+1 .. June t+2. Controls: the same excess over the 12 and 36 months before entry;
@@ -113,7 +113,7 @@ killed by its replication.** Family bar p < 0.10 / 117 = 0.00085. Gate id W50 wa
 the run lead (W48-W49 are wide-31's). The card was written on main's 114 / 29 / 45 (bar
 0.10 / 115); re-based here when #245 landed during the lane.
 
-**Data terms.** P8 release 486 (P8's publisher; source USPTO), 21 CSV
+**Data terms.** P8's patent release (P14 data) (P8's publisher; source USPTO), 21 CSV
 files, 10 kB in total, cached under `patent-gate-1/<P8>/2026-12-02/`. Ken French Data Library
 international country returns (cached 2026-11-24 by data-long-4). Only statistics are
 committed. Download size for this lane: about 10 kB (plus a few HTML error pages and the USPTO

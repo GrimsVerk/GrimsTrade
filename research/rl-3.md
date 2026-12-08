@@ -85,7 +85,7 @@ rescued RL 2 on these inputs**. Both are limits, and the inputs bind first.
      long/short ratios (Binance `metrics`);
    - from minute bars (Coinbase, Bitstamp and Bitfinex for coins from 2011-2016; P2 SIP for
      ETFs from 2016): realised volatility, jumps, overnight against intraday returns;
-   - VIX term structure (VIX6M) and the reverse repo and 3-month curve (`RRPONTSYD`, `T10Y3M`).
+   - US equity implied-volatility index (P10 a) term structure (six-month implied-volatility index (P10 d)) and the reverse repo and 3-month curve (`RRPONTSYD`, `T10Y3M`).
    Funding and basis need shorting or futures in the gym to be used fully.
 3. **A structural point for the owner.** On this book even a perfect weekly forecast is worth
    little unless it is strong. The half-slot, long-only, coins-only-down action blocks many

@@ -15,6 +15,7 @@ import time
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlsplit
 
+from grimstrade import privdata
 from grimstrade.cache import cache_root, fetch_file, start_job
 from grimstrade.sources import http_get
 
@@ -33,6 +34,15 @@ def _skipped(url: str) -> bool:
     )
 
 
+def _p10_yahoo() -> list[str]:
+    """Yahoo symbols of private dataset P10's indices (private registry, `[P10] yahoo_symbols`,
+    in the old list order); none without the registry."""
+    try:
+        return [str(x) for x in privdata.value("P10", "yahoo_symbols")]
+    except privdata.PrivateDataError:
+        return []
+
+
 TODAY = datetime.now(UTC).date()
 NOW = int(time.time())
 YAHOO = [
@@ -41,11 +51,7 @@ YAHOO = [
     "^IXIC",
     "^RUT",
     "^NYA",
-    "^VIX",
-    "^VIX9D",
-    "^VIX3M",
-    "^VVIX",
-    "^SKEW",
+    *_p10_yahoo(),  # P10's indices a, e, c, b, f (symbols in the private registry)
     "^IRX",
     "^FVX",
     "^TNX",
@@ -120,7 +126,8 @@ def whole_history() -> list[tuple[str, str]]:
                 f"real-time-data/data-files/xlsx/{f}",
             )
         )
-    # Private dataset P10's index histories (VIX, VIX9D, VIX3M, VIX6M, VVIX, SKEW) are held in the
+    # Private dataset P10's index histories (P10 a-f: implied-volatility indices and the tail-skew
+    # index) are held in the
     # cache from 2026-11-12 and get no new downloads (private registry ruling 2026-12-08).
     for c in BLOCKCHAIN.split():
         out.append(
