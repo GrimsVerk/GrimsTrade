@@ -1010,6 +1010,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
   **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
   unchanged. Follow-ups: none on this evidence.
+- DONE 2026-12-08 h8-cell-1 (data compliance; `research/h8-cell-1.md`, code
+  `research/lib/h8cell1.py`, card `research/cards/h8-cell-1.md`): W100's shown as-known cells 2
+  and 2c rebuilt from the Board's weekly H.8 release archive (266 month-end releases
+  2003-08 .. 2025-09, 176 MB under `<cache>/h8-cell-1/`, sha256 manifest) instead of the P8
+  vintages. Printed months equal P8's vintage values; dose corr 0.999997 (cell 2) and 0.99965
+  (2c). Cell 2 t +2.02 (published +2.02), 2c t +0.65 (+0.62). One `note` row. **Verdict
+  unchanged (fail); counts unchanged.** No W100 number rests on P8 now. `NOTE.txt` written beside
+  the two RTDS error pages in `philly-rtdsm/2026-11-12/` (kept; no reader, so no fetch).
+  - CHECK: `scripts/backfill/small.py` still asks for the two wrong RTDS names; fix or drop
+    them and refuse non-zip bodies.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -2909,9 +2919,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   against -0.61, ranks 6 and 31 against 6 and 34. W81: the gating dose was never P8 (RTDS);
   shown cells 9 and 10 rebuilt from G.17; everything reproduces. **All three verdicts unchanged
   (fail); counts unchanged.** Downloads 2.5 MB, no new host.
-  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive.
+  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive (DONE: h8-cell-1).
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
-    (kept, not used; no reader).
+    (kept, not used; no reader). DONE: NOTE.txt beside them (h8-cell-1).
 
 - DONE summary-29 (summary lane; branch `summary-29`, PR #449): folded #425, #436, #441 and
   #443-#448 (#444 and #445 are the one-commit copies of #427 and #442, closed unmerged) into
