@@ -154,6 +154,13 @@ the all-fail readings of Result 2 are the right ones, and three to four more equ
 W121, R114 if merged) are waiting for a catch-up tally that would tighten the equity lines
 further.
 
+**Lead's note (review, 2026-12-08, after the lane's numbers; changes no number above).** Since the
+lane started, R114 (#480) killed W114 and R117 (#491) killed W117, so **both kill-only passes are
+dead and the pass sensitivity (Result 3) is superseded**: the all-fail readings of Result 2 are
+the ones to quote. W121 partisan-xc (#493, equity panel, fail), R117 and R114 belong to **tally-8**
+and are in none of this lane's numbers. W122 tankan-xc (#492) is Japan only (single market): no
+tally family.
+
 ## Reading (post hoc throughout)
 
 1. **Small tightening, no headline change beyond 10%.** One more fail with about 21% power at r
