@@ -2792,7 +2792,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
 
-- IN PROGRESS 2026-12-08 p0-held-copy-1: inventory and hold one dated copy of the P0 bars (manifest), point the harness at it, bar the rebuild path, re-run W27 byte-identical; branch p0-held-copy-1
+- DONE 2026-12-08 p0-held-copy-1 (no statistic, no card, no tries row; PR #470): the P0 bars of
+  the lane worktrees (93 worktrees, 5,756 copies, 197 names, 243 versions) held read-only under
+  `<cache root>/p0-held/` with a sha256 manifest; version A (2026-11-13T0138Z) is what every gate
+  used, version B (2026-11-13T0543Z) only ideas-1. `harness.bar_dirs()` reads `[p0] held_dir`
+  (local.toml; falls back to `research/data/`, else fails clearly); `fetch.py` and five other
+  research fetchers refuse the old host before any request (`research/lib/p0held.py`, tested
+  offline). W27/W28 re-ran byte-identical from a fresh worktree on the held copy. NICS and TIC S
+  hashed into the cache manifest. Record `research/p0-held-copy-1.md`.
+  - Lanes: set `[p0] held_dir = ["p0-held/2026-11-13T0138Z", "p0-held/2026-11-18", "p0-held/2026-11-24"]`
+    in the worktree's local.toml to re-run a bar-based gate.
+  - NEXT: eight libs still read `research/data/{bars,adj}` directly (list in the record);
+    eleven other cache folders hold raw responses of the same host (CoS: P0 too?); the private
+    registry needs a P0 entry (CoS); the runner and two scripts still call the host until the
+    runner switch.
 
 ## Lane queue (each from `main`)
 
