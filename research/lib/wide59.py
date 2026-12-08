@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+import fredsub  # noqa: E402
 from snaps import FRENCH_PIN  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
@@ -191,7 +192,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     def fred(sid: str) -> dict[date, float]:
-        return parse_fred_csv((root / f"{FRED}/{sid}.csv").read_text())
+        # fred-resource-1: HOUST, PERMIT from Census; the BEA series still read the FRED copy
+        return parse_fred_csv(fredsub.read_copy(root, f"{FRED}/{sid}.csv"))
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
