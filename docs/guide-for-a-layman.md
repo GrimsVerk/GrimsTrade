@@ -78,25 +78,25 @@ runs"). So every result is judged against how many ideas were tried, not on its 
 
 The project keeps two counts, each giving a bar:
 
-- **The family bar, per mechanism.** On `main` there are **141 mechanisms, 30 of them tested by a
-  full strategy, none passed** (`research/gate-null.md`, "Count after R111"). The next strategy
-  test must reach p < 0.10 / 141 = **0.00071** (same section; the rule's origin:
+- **The family bar, per mechanism.** On `main` there are **146 mechanisms, 30 of them tested by a
+  full strategy, none passed** (`research/gate-null.md`, "Count after summary-30"). The next
+  strategy test must reach p < 0.10 / 146 = **0.00068** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
 - **The pick bar, per try.** The register collects every try from every pushed branch: about
   **5,800 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
   of which the ones that could have been picked, plus search rows at their
-  stated size, plus **12 live strategies**, give **N = 1,448** for a new pick
+  stated size, plus **12 live strategies**, give **N = 1,761** for a new pick
   (`research/register/BAR.md`, "Counts"). Tries are correlated (average correlation 0.55), so
-  they count as **N_eff = 656** effectively independent trials. To pass, a new rule needs
-  **z >= 4.78** for a deflated Sharpe of 0.95: a Sharpe edge over `tsmom12` of about **+0.31**
-  for a rule close to it and **+0.57** for a rule far from it, on the 32-year primary test;
-  Bonferroni p <= 7.6e-05 (`research/register/BAR.md`, "The bar for a new pick at N = 1,448").
-  How the count is measured is itself uncertain (from 14 to 656 effective trials, by method); the
+  they count as **N_eff = 798** effectively independent trials. To pass, a new rule needs
+  **z >= 4.84** for a deflated Sharpe of 0.95: a Sharpe edge over `tsmom12` of about **+0.31**
+  for a rule close to it and **+0.58** for a rule far from it, on the 32-year primary test;
+  Bonferroni p <= 6.3e-05 (`research/register/BAR.md`, "The bar for a new pick at N = 1,761").
+  How the count is measured is itself uncertain (from 17 to 798 effective trials, by method); the
   bar takes the cautious end (same file, "How many independent trials").
 
 Why the gate needs **kill-only** and **replication** on top: a gate usually compares the true
 result with 40 placebos. The best it can say is "the true result beats all 40", a p of about
-0.024, far above 0.00071, and a design with about ten independent episodes cannot honestly claim
+0.024, far above 0.00068, and a design with about ten independent episodes cannot honestly claim
 more (`research/gate-null.md`, step 7). So a gate pass is not evidence; only a replication on
 independent data that also passes would be (`research/SUMMARY.md`, "Lessons").
 
@@ -106,18 +106,19 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 
 ## 4. What the record shows so far
 
-**Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after R111";
-`research/SUMMARY.md`, "Verdicts of 2026-12-08"):
+**Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
+summary-30"; `research/SUMMARY.md`, "Verdicts of 2026-12-08"):
 
-- 141 mechanisms written down, 30 tested by a full strategy, none passed.
-- 112 gates run. Seven passed kill-only (W32, W36, W45, W53, W73, W99, W111), and **all seven
-  were killed by their replications** (R32, R36, R45, R53, R73, R99, R111).
-- Seven passes in 112 gates at a rank p near 0.024 is "about what chance gives"
+- 146 mechanisms written down, 30 tested by a full strategy, none passed.
+- 125 gates run. Nine passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117), and
+  **all nine were killed by their replications** (R32, R36, R45, R53, R73, R99, R111, R114,
+  R117). W114 and W117 were one survey-confidence signal.
+- The first seven passes, at a rank p near 0.024 each, are "about what chance gives"
   (`research/SUMMARY.md`, "Lessons").
 
 **Why that is still useful:**
 
-- **It tells you what not to trade.** Without the replication step, seven gate passes that did
+- **It tells you what not to trade.** Without the replication step, nine gate passes that did
   not hold up on new data would have looked like discoveries. The replication step stopped every
   one (`research/gate-null.md`, "First
   pass, and what the procedure did with it": "Keep the replication step for every future pass").
@@ -229,15 +230,15 @@ Each term in one or two sentences, with the file that defines it.
     test one mechanism, and the count sets the family bar. `research/wide-1.md`,
     `research/gate-null.md` ("Current counts").
 12. **Family bar.** The p-value the next strategy test must beat: 0.10 divided by the number of
-    mechanisms (0.10 / 141 = 0.00071). `research/gate-null.md` ("Count after R111"),
+    mechanisms (0.10 / 146 = 0.00068). `research/gate-null.md` ("Count after summary-30"),
     `research/wide-6.md` ("Family count").
 13. **Register and N.** The register collects every try from every pushed branch; N for a new
     pick is the selectable tries plus search rows at their stated size plus live strategies
-    (1,448). `research/register/BAR.md`, `src/grimstrade/register.py`, `research/protocol.md`
+    (1,761). `research/register/BAR.md`, `src/grimstrade/register.py`, `research/protocol.md`
     ("Register counting").
 14. **N_eff.** The number of effectively independent trials once the correlation between tries is
-    allowed for (656 at average correlation 0.55). `research/register/BAR.md`.
-15. **Pick bar.** The z a new rule needs for a deflated Sharpe of 0.95 at N_eff (4.78), i.e. a
+    allowed for (798 at average correlation 0.55). `research/register/BAR.md`.
+15. **Pick bar.** The z a new rule needs for a deflated Sharpe of 0.95 at N_eff (4.84), i.e. a
     Sharpe that beats what the best of that many lucky tries would show. `research/register/BAR.md`,
     `research/dsr-1.md`.
 16. **Gate.** A cheap first test of whether the raw effect exists in the data, before any strategy;

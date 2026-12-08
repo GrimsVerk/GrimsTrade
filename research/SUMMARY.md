@@ -229,7 +229,7 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,818 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,853 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
@@ -533,7 +533,7 @@ landed without count sections (lead's call at #466); five gates (W112, W114, W11
 had a `tries.md` row but no `gate-null.md` entry, and summary-30 appended them, with a fresh
 complete verdict table of all 125 gates. **Pick bar: N 1,761, N_eff 798, z 4.84** (jkp-bar-1 moved it
 from N 1,448 and z 4.78 by counting its three `search` rows at their stated N; register re-run by
-summary-30: TRIESCOUNT distinct tries, N unchanged).
+summary-30: 5,853 distinct tries, N unchanged).
 
 ### Gates and replications (eleven fail; W114 and W117 passed kill-only, then died)
 
