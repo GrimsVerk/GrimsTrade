@@ -1,4 +1,4 @@
-# fed-record-tone-1: gate `fed-record-tone` (W-new, lead assigns), the real run
+# fed-record-tone-1: gate W120 `fed-record-tone` (card label W-new), the real run
 
 Card `research/cards/fed-record-tone-1.md`; written by `research/lib/fedrecord1.py real`.
 

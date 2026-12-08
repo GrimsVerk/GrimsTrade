@@ -206,3 +206,5 @@ count).
   formulas, dating rules or placebo steps once the gate number is seen; shown cells are shown,
   not gates. fed-text-1's closing of the class ("no more word lists, windows or tone formulas on
   FOMC texts") stands: this lane is the lead's one commissioned era test with the frozen list.
+
+_Mapping note (review, after the result; the card above is unchanged): the lead gave the gate id W120 for "W-new" and counted it under W105's mechanism, as W110 (+1 gate, no new mechanism)._

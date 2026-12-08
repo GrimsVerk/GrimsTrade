@@ -1,4 +1,4 @@
-# fed-record-tone-1: word-list tone of the FOMC Record of Policy Actions, 1967-1992 (gate `fed-record-tone`, W-new, lead assigns)
+# fed-record-tone-1: word-list tone of the FOMC Record of Policy Actions, 1967-1992 (gate W120 `fed-record-tone`)
 
 **Verdict: FAIL (kill-only gate). A Record whose directive reads more hawkish than the last one is
 not followed by weaker 10-year Treasury returns: t -0.64, rank 5 of 41 shifted calendars and 8
@@ -164,6 +164,13 @@ same-weekday draws; the Newey-West t at 0 lags equals HC1. `ruff`, `mypy` clean;
   30 tested by a strategy, none passed; 119 gates; bar 0.10 / 145 = 0.00069** (the summary lane
   recounts). Gate id: "W-new (lead assigns)". Row in `research/tries.md` (kind `note`, as
   W110's) and a pick note; one row in `research/gate-null.md`; no count section.
+- **Lead's call (review, 2026-12-08):** gate id **W120** (W119 is held for another PR); counted
+  under W105's mechanism (policy-news drift), as W110 is counted in `gate-null.md` (+1 gate, no
+  new mechanism). The card's "W-new" label is replaced by W120 in this branch's unmerged files
+  (the card keeps its pushed text plus a mapping note). On `main` at the review merge (after W117
+  under W114's mechanism and W118 under W83's, +1 gate each): 145 / 30 / 120; with W120 **145
+  mechanisms, 30 tested by a strategy, none passed; 121 gates; bar 0.10 / 145 = 0.00069** (the
+  summary lane recounts). Only the W120 gate row goes into `gate-null.md`; no count section.
 
 ## Follow-ups
 

@@ -1,4 +1,4 @@
-"""Lane fed-record-tone-1, gate "W-new (lead assigns)" `fed-record-tone` (card
+"""Lane fed-record-tone-1, gate W120 `fed-record-tone` (card label "W-new") (card
 research/cards/fed-record-tone-1.md, pushed before any number).
 
 fed-text-1's frozen word list (`fedtext1.pairs`, `fedtext1.tone`), unchanged, on the FOMC
@@ -578,7 +578,7 @@ def real() -> None:
     verdict = "PASS (kill-only, unreplicated)" if ok else "FAIL"
     x = np.array([e.dose for e in ev])
     out = [
-        "# fed-record-tone-1: gate `fed-record-tone` (W-new, lead assigns), the real run",
+        "# fed-record-tone-1: gate W120 `fed-record-tone` (card label W-new), the real run",
         "",
         "Card `research/cards/fed-record-tone-1.md`; written by `research/lib/fedrecord1.py real`.",
         "",
