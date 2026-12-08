@@ -65,7 +65,8 @@ def month_of(s: str) -> int | None:
     return mi(int(p[2]), MON[p[1].upper()])
 
 
-def _rows(text: Iterable[str]) -> Iterable[dict[str, str]]:
+def _rows(text: Iterable[str], bad: list[int]) -> Iterable[dict[str, str]]:
+    """Rows as dicts; a line with the wrong cell count is skipped and counted in bad[0]."""
     rd = csv.reader(text, delimiter="\t", quoting=csv.QUOTE_NONE)
     head = next(rd, None)
     if head is None:
@@ -73,6 +74,8 @@ def _rows(text: Iterable[str]) -> Iterable[dict[str, str]]:
     for r in rd:
         if len(r) == len(head):
             yield dict(zip(head, r, strict=True))
+        else:
+            bad[0] += 1
 
 
 def _num(s: str) -> float | None:
@@ -84,18 +87,20 @@ def _num(s: str) -> float | None:
 
 def quarter_counts(
     submission: Iterable[str], trans: Iterable[str], last: int = LAST_DOSE
-) -> tuple[Counts, int]:
+) -> tuple[Counts, int, int]:
     """Counts by filing month from one quarter's SUBMISSION and NONDERIV_TRANS tables (lines of
-    tab-separated text with a header); also the number of original Form 4 filings kept."""
+    tab-separated text with a header); also the number of original Form 4 filings kept and the
+    number of malformed lines skipped."""
+    bad = [0]
     sub: dict[str, int] = {}
-    for r in _rows(submission):
+    for r in _rows(submission, bad):
         if r.get("DOCUMENT_TYPE", "").strip() != "4":
             continue
         m = month_of(r.get("FILING_DATE", ""))
         if m is not None and m <= last:
             sub[r["ACCESSION_NUMBER"].strip()] = m
     flags: dict[str, list[float]] = {}  # acc -> [has P, has S, P value, S value]
-    for r in _rows(trans):
+    for r in _rows(trans, bad):
         acc = r.get("ACCESSION_NUMBER", "").strip()
         code = r.get("TRANS_CODE", "").strip()
         if acc not in sub or code not in ("P", "S"):
@@ -111,7 +116,7 @@ def quarter_counts(
         o = out[sub[acc]]
         for j in range(4):
             o[j] += f[j]
-    return out, len(sub)
+    return out, len(sub), bad[0]
 
 
 def merge(parts: Iterable[Counts]) -> Counts:
@@ -153,7 +158,7 @@ def trailing(
     return out
 
 
-def read_quarter(path: Path) -> tuple[Counts, int]:  # pragma: no cover - needs the cache
+def read_quarter(path: Path) -> tuple[Counts, int, int]:  # pragma: no cover - needs the cache
     with zipfile.ZipFile(path) as z:
         names = {Path(n).name.upper(): n for n in z.namelist()}
 
@@ -170,9 +175,10 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     root = cache_root()
     zips = sorted((root / SEC_DIR).glob("*_form345.zip"))
-    parts, filings = [], 0
+    parts, filings, bad = [], 0, 0
     for p in zips:
-        c, n = read_quarter(p)
+        c, n, nb = read_quarter(p)
+        bad += nb
         parts.append(c)
         filings += n
     counts = merge(parts)
@@ -193,7 +199,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"SEC insider data sets: {len(zips)} quarterly zips; {filings} original Form 4 filings "
         f"filed {m_label(min(counts))} .. {m_label(max(counts))} ({len(counts)} filing months; "
         f"months per year {min(per_year.values())} .. {max(per_year.values())}); French Mkt-RF to "
-        f"{m_label(max(mkt))}",
+        f"{m_label(max(mkt))}; malformed lines skipped {bad}",
         *dose_head(g, (date(2018, 2, 1),), ("c12", "rv")),
     ]
     RESULTS.mkdir(exist_ok=True)

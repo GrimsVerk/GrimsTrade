@@ -49,8 +49,9 @@ def test_month_of() -> None:
 
 
 def test_quarter_counts_by_filing_month_original_form4_filings() -> None:
-    c, n = w.quarter_counts(*_tables())
+    c, n, bad = w.quarter_counts(*_tables())
     assert n == 3  # a1, a2, a5 (a6 filed after 2025-08)
+    assert bad == 2  # "bad\tline" and the a5 row with an extra cell
     assert c[mi(2010, 2)] == [1.0, 1.0, 1000.0, 2000.0]  # a1 in Feb, not Jan
     assert c[mi(2010, 3)] == [1.0, 1.0, 0.0, 20.0]
     assert mi(2010, 1) not in c and mi(2025, 9) not in c
