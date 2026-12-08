@@ -1,4 +1,4 @@
-# cfo-survey-1: the CFO Survey's expected S&P 500 return before the next year's US excess return (gate `cfo-survey`): F2 can be met, the gate fails
+# cfo-survey-1: the CFO Survey's expected S&P 500 return before the next year's US excess return (gate W112 `cfo-survey`): F2 can be met, the gate fails
 
 **Verdict: FAIL.** The CFOs' expected return points the published way after Greenwood and
 Shleifer's sample (b < 0, NW t -3.21, first of 41 earlier-dose calendars), but it ranks only
@@ -6,7 +6,8 @@ Shleifer's sample (b < 0, NW t -3.21, first of 41 earlier-dose calendars), but i
 rule. It was kill-only anyway: about 13 effective years, smallest rank p 1/41 against a bar of
 0.00071.
 
-Lane `cfo-survey-1` (desktop lead 2, 2026-12-08 evening; inputs-wide-1's find 5). Branch
+Gate id **W112** (assigned by the lead at review; the card, pushed before the id was given,
+calls it `cfo-survey`). Lane `cfo-survey-1` (desktop lead 2, 2026-12-08 evening; inputs-wide-1's find 5). Branch
 `cfo-survey-1` from `main` e1ba0e5, PR #462. Research only: no strategy, nothing in any book.
 
 - Card [`cards/cfo-survey-1.md`](cards/cfo-survey-1.md), pushed 32a19ef before any number.
@@ -56,12 +57,16 @@ the outcome starts after they were public. wide-50 also asked about a stale prin
 
 **Hosts and terms.** `cfosurvey.fuqua.duke.edu`: robots.txt answers 404 (no file); no terms or
 use notice found on the host or by a web search for Fuqua website terms; public press material.
-Richmond Fed: robots as read by inputs-wide-1 (`/research/` allowed); terms allow
-non-commercial reproduction with credit. Data credited here: The CFO Survey, Duke University's
+Richmond Fed: robots as read by inputs-wide-1 (`/research/` allowed; the archive page fetched is
+under it, no query string); terms as quoted by inputs-wide-1: the Bank "hereby grants permission
+to reproduce written materials in which the Federal Reserve Bank of Richmond owns the copyright
+... provided however, that reproduction is not for the purpose of private and/or commercial gain
+and ... appropriately credited" (https://www.richmondfed.org/terms_and_conditions). This use is
+non-commercial research; no survey row is reproduced. Data credited here: The CFO Survey, Duke University's
 Fuqua School of Business and the Federal Reserve Banks of Richmond and Atlanta; historical data
 from the Duke CFO Global Business Outlook. No raw file committed.
 
-## Gate `cfo-survey` (the card's design, frozen)
+## Gate W112 `cfo-survey` (the card's design, frozen)
 
 X(m) = the mean one-year expected S&P 500 return of the latest wave public by the end of month
 m+1, minus its own design's mean (Duke 2001Q4-2019Q4; new survey from 2020Q3). Outcome French
@@ -127,6 +132,18 @@ Nulls: earlier-dose t's median +0.09, **SD 2.05**, 5-95% -2.53 .. +3.32 (from +3
   none passed; 112 gates, seven kill-only passes, all seven killed; bar 0.10 / 141 = 0.00071.
   As proposed: 142 mechanisms, 113 gates, no new kill-only pass, bar 0.10 / 142 = 0.00070.
 - One `note` row in `research/tries.md`.
+
+### Lead's calls (Desktop lead 2026-12-07, at review of #462; reversible by the owner)
+
+- Gate id **W112**.
+- **New mechanism, "survey return expectations"** (W34's panic words and W45's arms fear are
+  different mechanisms): +1 gate, +1 mechanism. Against main's R111 count (141 mechanisms, 112
+  gates, bar 0.10 / 141 = 0.00071) that gives 142 mechanisms, 113 gates, bar 0.10 / 142 =
+  0.00070, if nothing else merges first. No count section is appended to `gate-null.md` here:
+  several gate PRs merge at the same time, so a summary lane recounts and appends one section.
+- **F2 "with controls" is accepted** for this gate (c12, c1, rv fixed on the card).
+- Review re-ran the gate offline from the cache: identical output (t -3.21, shifted rank 1/41,
+  phase rank 4/41: FAIL).
 
 ## Tests
 

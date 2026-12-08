@@ -860,10 +860,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   F2 answered first: met **with controls** (CFO expectations follow the past year, t +2.77, so c12/c1/rv
   stay) and the waves can be dated from the survey's own documents at monthly resolution (65 of 97 by a
   dated release, 23 by the archive's release month plus one month, 9 pre-2004 by a fallback; no stale
-  base level: the answer is a percent). Gate `cfo-survey` (W number to assign): one-year expected S&P 500
+  base level: the answer is a percent). Gate W112 `cfo-survey`: one-year expected S&P 500
   return before Mkt-RF over the next 12 months, rows 2012-02..2024-08 (after Greenwood-Shleifer): b < 0,
   t -3.21, shifted rank 1/41, phase surrogates 4/41 (gating): **FAIL**. Greenwood-Shleifer's own years
-  t +0.73; all rows t -1.51. Proposed +1 gate, +1 mechanism (reviewer option: under W45/W34).
+  t +0.73; all rows t -1.51. Lead's call: +1 gate, +1 new mechanism (survey return expectations; W34
+  and W45 are other mechanisms), F2 met with controls accepted; count section left to a summary lane.
   - DEEPER (optional, no re-gating): exact release days 2014Q3-2019Q4 from Duke's dated news pages
     (robots and terms first), a dating audit only.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
