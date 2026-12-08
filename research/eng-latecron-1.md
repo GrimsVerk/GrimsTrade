@@ -38,7 +38,7 @@ exists**. A late slot is never "queued", so `gh run list` shows nothing while a 
   The gym uses fixed UTC session times (`data.ETF_OPEN_UTC` 13:30, `ETF_CLOSE_UTC` 21:00), which
   are on the safe side in both summer and winter. Weekends and holidays move the ETF columns to
   the next session.
-- **Crypto is unaffected unless a run is over 20 h late.** Any start from 00:15 D+1 to 00:00
+- **Crypto is unaffected unless a run is over 25.5 h late.** Any start from 00:15 D+1 to 00:00
   D+2 sees the same crypto bar (D) and fills at the same open (00:00 D+2). So a run 12-23 h late
   does *not* use a later crypto bar than a run in the usual window. It differs only from a
   truly on-time 22:30 run, which has not happened since 2026-11-11.
@@ -79,8 +79,8 @@ decisions moved to 03:30 UTC that day (weights recomputed on the stored bars). E
 | the other eight | 0.0 | unchanged |
 
 The median is 0.0 bp and the mean absolute difference 1.6 bp. The late starts cost the record
-nothing in honesty and very little in outcome: three fewer rebalancing fills in the two books that
-trade ETFs back to fixed weights. The sign of those differences is luck.
+nothing in honesty and very little in outcome: three fewer rebalancing fills in each of the two
+books that trade ETFs back to fixed weights. The sign of those differences is luck.
 
 ### Collisions and `concurrency`
 
@@ -141,6 +141,7 @@ UTC" holds). It is in `next-steps.md`, "Rules since 2026-11-24":
 2. Never merge while a daily run is queued or in progress (`gh run list --workflow daily.yml
    --limit 1`).
 3. Prefer merging soon after a scheduled run has finished. If today's run has not started and it
-   is 02:30-04:30 UTC, wait for it (an overdue slot is invisible to step 2; section 1).
+   is 02:30-04:30 UTC, wait for it (an overdue slot is invisible to step 2; section 1). Today's run
+   has happened once the newest `schedule` run's `createdAt` is after 22:30 UTC yesterday.
 4. After any such merge, check that the next scheduled run succeeds and that the new rows on
    paper-trail look sane. Revert at once if not.

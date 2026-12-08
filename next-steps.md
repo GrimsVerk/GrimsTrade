@@ -16,7 +16,9 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
   progress (`gh run list --workflow daily.yml --limit 1`); (3) prefer merging soon after a
   scheduled run finished; if today's run has not started and it is 02:30-04:30 UTC, wait for it
   (GitHub creates a late scheduled run only when it starts, so an overdue slot does not show in
-  (2)); (4) after any such merge, check that the next scheduled run succeeds and paper-trail's
+  (2); today's run has happened once the newest scheduled run's `createdAt` is after 22:30 UTC
+  yesterday: `gh run list --workflow daily.yml --event schedule --limit 1 --json createdAt`); (4)
+  after any such merge, check that the next scheduled run succeeds and paper-trail's
   new rows look sane; revert at once if not. Why: `daily.yml` (cron 22:30 UTC) starts late and
   irregularly, 02:01-06:13 UTC on 22 of 26 slots and up to 23 h late (`research/eng-latecron-1.md`).
 - Research records land when the result is written, negative ones too.
@@ -1781,7 +1783,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   late lines differ when re-run). Crypto: same bar and same fill for any start 00:15-24:00 UTC the
   next day. ETFs: a start after 13:30 UTC fills a session late; after ~21:15 it also sees the next
   ETF close. Of 26 slots, 2 fell outside the 00:15-13:30 window (12-02 17:41, 12-03 21:40): the
-  ETF close of 12-02 was never decided on. Replay against 03:30 starts: 9 of 12 books 0.0 bp,
+  ETF close of 12-02 was never decided on. Replay against 03:30 starts: 8 of 12 books 0.0 bp,
   equal_weight +16.4, sixty_forty -2.3, mean |diff| 1.6 bp. `concurrency` (group daily, no
   cancel-in-progress) is already set; a slot that meets the next one makes it skip (no new data),
   never decide twice. Merge rule (1)-(4) put into "Rules since 2026-11-24" above.
