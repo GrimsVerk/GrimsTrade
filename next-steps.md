@@ -2760,6 +2760,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: CoS retry of the foundational methodology note; literature check for published
     momentum work on these data.
 
+- DONE 2026-12-08 compliance-1 (lead, private findings in the CoS repo): nothing live reads private dataset P10 (live books, runner, reports, workflows, desktop jobs and gym do not); its readers are frozen research only, so the freeze breaks nothing. The last latent new-download path (`scripts/backfill/small.py` listing P10's indices) is removed. Private dataset P11 is ruled OPEN by the CoS (publisher's terms read; keyless, at most 5 calls a minute and 1,000 a day; cite the publisher and date; no raw rows committed). No model, RL or ML lane trained on P2.
+- WATCH: the unfrozen proposal `fomc-bond-drift@1` pins `research/lib/ann1_event.py`, which reads P2 minute bars. It may not be frozen as it is: either drop the minute window first, or run it as plain code with no agent reading P2 rows (lead's call when it comes up).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
