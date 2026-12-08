@@ -41,7 +41,7 @@ Full reasoning on the card. In short:
   mid-range; the utilisation rate at which price pressure was found to start was about the
   long-run mean). The series is manufacturing utilisation (monthly from 1948) and the dose is
   read as known from the Philadelphia Fed's real-time vintages (1979-08 on; P8 vintage has no
-  `TCU` vintage at 1990-12-31, one at 1996-12-31).
+  `G.17 CAPUTL.B50001.S` vintage at 1990-12-31, one at 1996-12-31).
 - **A precedent wide-49 did not cite**: wide-22's Q1 `kingman-bottleneck` is the same
   nonlinearity near the ceiling, filtered there as a duplicate of W36's channel, with the class
   "parked with W36". W81 is therefore a test inside a dead class, run because the carried
@@ -105,8 +105,8 @@ past abs 2; IAAFT SD 1.37, 12%; pair-shifted (H and G both at m - k) SD 1.35, me
 | 6b. Rows 2002-01 .. 2024-09 | +0.598 | +0.26 | 273 |
 | 7. Post-sample rows 2009-01 .. 2024-09 | -3.116 | -1.53 | 189 |
 | 8. Long sample 1966-08 .. 2024-09 (early rows from the 1985-07 vintage) | +1.929 | +1.77 | 698 |
-| 9. Current-vintage dose (P8 `CUMFNS` 2026-12-07, L = m) | +0.083 | +0.06 | 543 |
-| 10. Total industry (P8 `TCU`, current vintage) | +0.333 | +0.22 | 543 |
+| 9. Current-vintage dose (P8 `G.17 CAPUTL.B00004.S` 2026-12-07, L = m) | +0.083 | +0.06 | 543 |
+| 10. Total industry (P8 `G.17 CAPUTL.B50001.S`, current vintage) | +0.333 | +0.22 | 543 |
 | 11. wide-49's threshold: hinge above the past 90th percentile of G, beside G (42 active rows, 7 spells) | +0.742 | +0.21 | 526 |
 | 12. Knot at the past median of G | +1.169 | +0.81 | 526 |
 | 13. 60-month norm | +2.571 | +1.79 | 543 |
@@ -202,8 +202,8 @@ Eight of the eleven are a tested mechanism in other words or fail a filter, as i
 
 **Data reality in the cloud for the top two (2026-12-07; coverage only, no value read).**
 
-- **P1 `public-capital`.** P8 `A782RC1Q027SBEA` (title checked: gross government investment),
-  quarterly 1947-01 .. 2026-07, 319 rows, none missing; P8 `K1GTOTL1ES000` (current-cost net
+- **P1 `public-capital`.** P8 `BEA A782RC quarterly` (title checked: gross government investment),
+  quarterly 1947-01 .. 2026-07, 319 rows, none missing; P8 `BEA government net capital stock annual` (current-cost net
   stock of government fixed assets), annual 1925 .. 2024, 100 rows. **P8 vintage has vintages of the
   investment series only from 2012 or 2013** (none at the six dates tried from 1975-12-31 to
   2011-12-31, present at 2013-12-31), so an as-known dose covers about twelve years; `GCEC1`

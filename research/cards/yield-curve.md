@@ -26,7 +26,7 @@ The lead time is long and varies (6 to 24 months); markets often rise after an i
 
 ## Rule (fixed)
 
-Hostile when `T10Y2Y` was below 0 on any day of the last 365 days (the inversion and the year
+Hostile when `H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B` was below 0 on any day of the last 365 days (the inversion and the year
 after it, when the curve re-steepens).
 
 ## Variants (all that will be run)

@@ -11,8 +11,8 @@ computed**. What had been read by then:
   forecasts (a text with the index level Livingston printed on each questionnaire 1952-1990; no
   forecast file was downloaded and nothing was computed from it);
 - the documentation of the Philadelphia Fed's real-time capacity-utilisation files;
-- **dose-only facts** (no price, no return): P8 `TCU` as fetched today, counted for how often
-  wide-49's hinge is active (below); coverage of P8 `CUMFNS`, `MCUMFN`, of P8 vintage `TCU`
+- **dose-only facts** (no price, no return): P8 `G.17 CAPUTL.B50001.S` as fetched today, counted for how often
+  wide-49's hinge is active (below); coverage of P8 `G.17 CAPUTL.B00004.S`, `MCUMFN`, of P8 vintage `G.17 CAPUTL.B50001.S`
   vintages and of the real-time workbook `cumMvMd.xlsx` (column labels, first and last observed
   month per vintage, missing-cell counts; no value printed).
 
@@ -53,7 +53,7 @@ score; among the rest the higher score is picked.
 
 **M6 can be carded, but not with the threshold wide-49 wrote.** F1 passes as a premium (b), F2
 passes with controls, the data are reachable. Dose-only check of wide-49's wording ("a hinge of
-total capacity utilisation above its own past 90th percentile", P8 `TCU`, 1967 on):
+total capacity utilisation above its own past 90th percentile", P8 `G.17 CAPUTL.B50001.S`, 1967 on):
 
 | Reading of "own past" | Rows | Months with the hinge active | Separate spells |
 |---|---:|---:|---:|
@@ -77,7 +77,7 @@ cell.
 Two more changes against wide-49's sketch, both for the sample: the series is **manufacturing**
 capacity utilisation (monthly from 1948; total industry starts 1967), and the dose is **as
 known** from the Philadelphia Fed's real-time data set (monthly vintages from August 1979; P8 vintage
-has `TCU` vintages from 1996 only). Score with these facts: cause 1, dose 2, post-sample 1
+has `G.17 CAPUTL.B50001.S` vintages from 1996 only). Score with these facts: cause 1, dose 2, post-sample 1
 (Cooper and Priestley 2009 `[memory]`, sample to 2005: rows 2009-2024 shown), power 1 (543
 monthly rows; about seven spells above the norm expected), unseen 1, not killed 0 (the output-gap
 premium in other words: W36 passed kill-only and was killed by R36; W59 dead), F2 cost -1 =
@@ -105,7 +105,7 @@ lead; the gate cell holds past returns (c12, c1), the market's realised variance
 gap itself.
 
 **Earlier work searched** (`ideas.md`, `gate-null.md`, `SUMMARY.md`, `tries.md`, records and
-cards; terms: capacity utilisation / utilization, TCU, CUMFNS, output gap, hinge, kink,
+cards; terms: capacity utilisation / utilization, G.17 CAPUTL.B50001.S, G.17 CAPUTL.B00004.S, output gap, hinge, kink,
 threshold, traffic, NAIRCU, Kingman, Cooper, Priestley): no gate, screen or strategy on capacity
 utilisation or on a kink of any cycle measure. Nearest: W36 `grid-load-premium` (growth of
 industrial electricity sales, kill-only pass, killed by R36), W59 `income-growth`, W38
@@ -134,7 +134,7 @@ premium; the kink is a shape of it, not a new cause): 128 mechanisms stay 128, b
 - **Outcome**: Ken French's monthly and daily Mkt-RF, `french/2026-12-07/` (fetched by wide-49's
   fetcher today, the same files W80 ran on). Last return month 2025-10 (`wide28.LAST`, train
   only).
-- Shown cells only: P8 `CUMFNS` and `TCU` as fetched 2026-12-07 (`wide-50/<P8>/2026-12-07/`).
+- Shown cells only: P8 `G.17 CAPUTL.B00004.S` and `G.17 CAPUTL.B50001.S` as fetched 2026-12-07 (`wide-50/<P8>/2026-12-07/`).
 - **Reproduction before the gate** (the cloud brief's data rule): W80's published result file
   (`results/output-variability.md`) is rebuilt from the cache with wide-49's code; the
   difference is reported (it reads published statistics only).
@@ -196,8 +196,8 @@ W36's mechanism on this dose; predicted < 0). 4. Hinge without the linear gap. 5
 controls (H and G only). 6. Rows 1979-07 .. 2001-12 / 2002-01 .. 2024-09. 7. Post-sample: rows
 2009-01 .. 2024-09. 8. **Long sample** 1966-08 .. 2024-09 (rows before 1979-07 from the 1985-07
 vintage: look-ahead through revisions, and a monthly series the market did not have before
-1977). 9. **Current-vintage dose** (P8 `CUMFNS` as fetched 2026-12-07, L = m), gate rows.
-10. Total industry (P8 `TCU`, current vintage, gate rows): wide-49's series. 11. wide-49's
+1977). 9. **Current-vintage dose** (P8 `G.17 CAPUTL.B00004.S` as fetched 2026-12-07, L = m), gate rows.
+10. Total industry (P8 `G.17 CAPUTL.B50001.S`, current vintage, gate rows): wide-49's series. 11. wide-49's
 threshold: max(G - q, 0) with q the 90th percentile of G over all earlier months of the dose
 series (at least 120), beside G; its count of active months and spells. 12. Knot at the median
 of G over all earlier months instead of at zero. 13. A 60-month norm. 14. Without rows

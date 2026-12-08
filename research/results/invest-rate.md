@@ -25,8 +25,8 @@ Code `research/lib/wide61.py`, one real run. Inputs under `<cache>/wide-61/` (do
 ## Shown cells (not gating)
 
 - 1. horizon 12 months, NW 12: b -14.0843, t -0.54, n 605
-- 2. Cochrane's level ln(PNFI / private nonresidential stock of the year before), today's: b -3.2399, t -1.42, n 616
-- 3. today's nominal ln(PNFI / GDP) minus its previous 40 quarters: b -1.1300, t -0.50, n 616
+- 2. Cochrane's level ln(BEA A008RC quarterly / private nonresidential stock of the year before), today's: b -3.2399, t -1.42, n 616
+- 3. today's nominal ln(BEA A008RC quarterly / BEA A191RC quarterly) minus its previous 40 quarters: b -1.1300, t -0.50, n 616
 - 4. no controls: b -0.7192, t -0.32, n 616
 - 5. rows 1974-05 .. 1999-12: b +5.0312, t +1.88, n 308; rows 2000-01 .. 2025-08: b -9.7257, t -2.84, n 308
 - 6. without 2008-09 .. 2009-06: b -0.8829, t -0.38, n 606

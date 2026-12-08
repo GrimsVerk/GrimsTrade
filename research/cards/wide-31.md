@@ -9,7 +9,7 @@ replication **R48** fixed below. A second gate, W49 `bank-births`, has its own c
 
 ## What was seen before this card (disclosed)
 
-- P8 series `INVCMRMTSPL` (BEA real manufacturing and trade inventories, chained 2017
+- P8 series `BEA real manufacturing and trade inventories (P8 copy)` (BEA real manufacturing and trade inventories, chained 2017
   dollars, seasonally adjusted, monthly), downloaded 2026-12-02 11:56 UTC with P8's graph CSV
   (keyless; robots.txt read first: all robots allowed, crawl delay 1 s), 16,271 bytes, sha256
   `0152e943c727e3650db9a2904e5fdc7afa49faa149e9259b072c58d5ab2de713`. Seen: the header, the
@@ -43,7 +43,7 @@ realised variance; placebo calendars use earlier doses only.
 
 ## Data (keyless, cached under `wide-31/<P8>/2026-12-02/`)
 
-- `INVCMRMTSPL`, monthly I(m), 1967-01 .. 2026-09; months after **2025-10** are cut (train
+- `BEA real manufacturing and trade inventories (P8 copy)`, monthly I(m), 1967-01 .. 2026-09; months after **2025-10** are cut (train
   window). Latest vintage (the BEA re-bases chained dollars and revises growth rates in
   annual and benchmark revisions; first-release values are not used; see "Dating").
 - **Dating.** The BEA's real manufacturing and trade inventories for month m are published

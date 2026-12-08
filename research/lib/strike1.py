@@ -45,7 +45,7 @@ DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED = 5708
 WS = "strike-idleness-1/bls-ws/2026-12-08/ws.data.1.AllData"
-UNRATE = p8path("<P8>/api/latest/UNRATE/2026-11-13.json")
+UNEMPLOYMENT = p8path("<P8>/api/latest/BLS LNS14000000/2026-11-13.json")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 LAST_DOSE = mi(2025, 8)  # no dose row after the last gate row
@@ -197,7 +197,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"7. annual step dose, rows 1966-09 .. 2025-08: "
         f"{cell(g, build(mkt, daily, spec_l), dose=annual_dose(idle_a), spec=spec_l)}"
     )
-    gap = gap_series(parse_unrate((root / UNRATE).read_text()))
+    gap = gap_series(parse_unrate((root / UNEMPLOYMENT).read_text()))
     c.append(f"8. residual on the unemployment gap: {cell(g, dose=residualise(d, gap))}")
 
     out = ["# W108 `strike-idleness` (strike-idleness-1; card research/cards/strike-idleness-1.md)",
@@ -205,7 +205,7 @@ def main() -> None:  # pragma: no cover - needs the cache
            "files under `<cache>/strike-idleness-1/` (retrieved 2026-12-08; source U.S. Bureau "
            "of Labor Statistics; BLS.gov cannot vouch for the data or analyses derived from "
            "these data after the data have been retrieved from BLS.gov), cached French factors "
-           "and P8 UNRATE (no Yahoo file).", "",
+           "and P8 BLS LNS14000000 (no Yahoo file).", "",
            "## Dry run (as pushed before the real run)", "", *[f"- {x}" for x in head], "",
            "## Gate", "", *[f"- {x}" for x in result_block(g, r)], "",
            "## Shown cells (not gating)", "", *[f"- {x}" for x in c], "",

@@ -11,7 +11,7 @@ the PRs land in. W67 is unused.
 ## What was seen before this card (disclosed)
 
 - **No value of JST `unemp` has been read in this repo before** (grep of `research/`, `src/`,
-  `tests/` for `unemp`: only wide-35's K4 row and US `UNRATE` features in macro-1 / rl-1, which
+  `tests/` for `unemp`: only wide-35's K4 row and US `BLS LNS14000000` features in macro-1 / rl-1, which
   are US monthly, not JST). For this card: **presence only** of `unemp` and `eq_tr` by country
   (first and last year, missing years; no value). `unemp`: GBR, NLD 1870; DNK 1874; DEU 1887
   (missing 1940-45); USA 1890; FRA 1895 (missing 1914-20, 1940-49); AUS 1901; NOR 1904

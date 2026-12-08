@@ -6,7 +6,7 @@ dose-outcome number was read or computed**. What had been read: coverage only (f
 row counts, no value): P10 `the US equity implied-volatility index (P10 a) file` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
 CLOSE) and `the implied-volatility-of-volatility index (P10 b) file` (from 2006-03-06, columns DATE, implied-volatility-of-volatility index (P10 b)), cached 2026-11-12; Yahoo
 daily files cached 2026-11-12 for SPY (from 1993-01-29), EFA (2001-08-27), EEM (2003-04-14);
-file names in `<P8>/api/latest/` (lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), T10Y3M, ...), `blockchain-com/`, `p10-ratio/`,
+file names in `<P8>/api/latest/` (lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B, ...), `blockchain-com/`, `p10-ratio/`,
 `cftc/tff/`. Gate ids **W93** and **W94** (reserved by the lead for this lane); **W94 is not
 used** (below).
 
@@ -68,7 +68,7 @@ held asset unless said otherwise; every dose uses only bars dated on or before t
   b > 0). Outcome: SPY. Closest: W61 `claims-slowing` (the same mechanism on claims, dead).
 - **A4 `curve-flicker`** (ecology: flickering between alternative stable states before a
   transition; Sarle's bimodality coefficient). Dose: the bimodality coefficient of the daily
-  10-year less 3-month spread (P8 `T10Y3M`, cached) in a trailing year; read as a warning of a
+  10-year less 3-month spread (P8 `H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B`, cached) in a trailing year; read as a warning of a
   recession regime (b < 0 for SPY). Closest: macro-1's yield-curve card (dead).
 - **A5 `hash-slowing`** (ecology: critical slowing down). Dose: lag-1 AC1 and variance of
   detrended daily hash-rate growth (blockchain.com, cached) in a 26-week window; a mining network

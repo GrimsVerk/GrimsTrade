@@ -107,21 +107,21 @@ record's data line): sizing it would need re-sourced inputs first.
 
 | Gate | Record | Grid, rows, span | acf1 | Class | P8-origin dose |
 |---|---|---|---:|---|---|
-| W80 | wide-49 | monthly, 1,011, 1940-07..2024-09 | 0.959 | **in** | yes (P8 vintage INDPRO) |
-| W81 | wide-50 | monthly, 543, 1979-07..2024-09 | 0.958 | **in** | yes (CUMFNS / TCU copies, p8-exit-1) |
+| W80 | wide-49 | monthly, 1,011, 1940-07..2024-09 | 0.959 | **in** | yes (P8 vintage G.17 IP.B50001.S) |
+| W81 | wide-50 | monthly, 543, 1979-07..2024-09 | 0.958 | **in** | yes (G.17 CAPUTL.B00004.S / G.17 CAPUTL.B50001.S copies, p8-exit-1) |
 | W82 | wide-51 | monthly spells, 176, 1960-03..2023-02 | 0.862 | out (3) | - |
-| W83 | wide-51 | monthly, 1,020, 1940-07..2025-06 (variance outcome) | 0.953 | **in** | yes (P8 vintage INDPRO) |
+| W83 | wide-51 | monthly, 1,020, 1940-07..2025-06 (variance outcome) | 0.953 | **in** | yes (P8 vintage G.17 IP.B50001.S) |
 | W84 | wide-52 | weekly, 249, 2021-01..2025-10 | 0.953 | out (4: no row before 2009) | - |
 | W85 | wide-52 | weekly, 1,020, 2005-11..2025-09 (variance outcome) | 0.941 | **in** | no (CFTC COT) |
 | W86 | wide-53 | weekly, 848, 2008-09..2025-09 | 0.966 | out (4: 13 rows before 2009) | no |
 | W87 | wide-53 | weekly, 886, 2008-06..2025-09 (variance outcome) | 0.995 | **in** (28 rows before 2009) | no (CFTC TFF) |
 | W88 | wide-54 | weekly, 886, 2008-06..2025-09 | 0.969 | **in**: sized here (D88) | no |
 | W89 | wide-56 | monthly, 448, 1985-12..2023-03 | 0.915 | **in** | no (Treasury TIC) |
-| W90 | wide-55 | monthly, 608, 1975-01..2025-08 | 0.983 | **in** | yes (DGS10, P8 vintage CPI) |
+| W90 | wide-55 | monthly, 608, 1975-01..2025-08 | 0.983 | **in** | yes (H.15 RIFLGFCY10_N.B, P8 vintage CPI) |
 | W91 | wide-55 | weekly, 1,084, 2004-12..2025-09 | 1.000 | **in** | no (H.4.1 file, MSPD) |
 | W93 | wide-57 | weekly, 1,652, 1994-02..2025-09 | 0.972 | **in** | no (US equity implied-volatility index (P10 a)) |
 | W95 | wide-58 | monthly, 608, 1975-01..2025-08 | 0.968 | **in** | no (publisher B gold) |
-| W96 | wide-58 | monthly, 577, 1977-08..2025-08 | 0.960 | **in** | yes (A576RC1, PCE) |
+| W96 | wide-58 | monthly, 577, 1977-08..2025-08 | 0.960 | **in** | yes (BEA A576RC, BEA DPCERC monthly) |
 | W97 | wide-59 | monthly, 944, 1947-01..2025-08 | 0.996 | **in** | yes (BEA annual via P8) |
 | W98 | wide-59 | monthly, 529, 1981-08..2025-08 | 0.991 | **in** | no (Philadelphia Fed RTDSM) |
 | W99 | wide-60 | monthly, 721, 1965-08..2025-08 | 0.998 | **in** (kill-only pass, killed by R99) | yes (H.8 via P8) |

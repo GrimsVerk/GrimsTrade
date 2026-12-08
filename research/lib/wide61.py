@@ -9,8 +9,10 @@ than the middle of m+1 (vintage YYQn dated the middle of the quarter's second mo
 ln(RINVBF / ROUTPUT); L the last quarter in both (>= vintage quarter - 2); D(m) = r(L) minus the
 mean of r over L-40 .. L-1. Rows 1974-05 .. 2025-08.
 
-W102 (predicted b > 0): s(q) = gross government investment (P8 A782RC1Q027SBEA) / government net
-stock of year(q) - 1 (K1GTOTL1ES000); q usable at m if its last month <= m-1 and m >= October of
+W102 (predicted b > 0): s(q) = gross government investment (P8 BEA A782RC quarterly) / government
+net
+stock of year(q) - 1 (BEA government net capital stock annual); q usable at m if its last month <=
+m-1 and m >= October of
 year(q); D(m) = ln s(latest usable q). Rows 1956-05 .. 2025-08.
 
     DRY=1 uv run python -I research/lib/wide61.py   # dose heads, rho_k, regime lines, screens
@@ -196,7 +198,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     def p8(sid: str) -> dict[date, float]:
-        return parse_p8_csv((root / f"{P8}/{sid}.csv").read_text())
+        return parse_p8_csv((root / p8path(f"{P8}/{sid}.csv")).read_text())
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
@@ -218,7 +220,10 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
 
     # ---- W102
-    gi, kg = to_q(p8("A782RC1Q027SBEA")), {d.year: v for d, v in p8("K1GTOTL1ES000").items()}
+    gi, kg = (
+        to_q(p8("BEA A782RC quarterly")),
+        {d.year: v for d, v in p8("BEA government net capital stock annual").items()},
+    )
     s102 = rate_over_stock(gi, kg)
     d102 = quarter_dose(s102, stock=True)
     spec102 = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=ROWS102[0], last=ROWS102[1])
@@ -247,13 +252,15 @@ def main() -> None:  # pragma: no cover - needs the cache
     c101.append(
         f"1. horizon 12 months, NW 12: {cell(g101, build(mkt, daily, spec12), spec=spec12)}"
     )
-    pnfi, gdp = to_q(p8("PNFI")), to_q(p8("GDP"))
-    kp = {d.year: v for d, v in p8("K1NTOTL1ES000").items()}
+    pnfi, gdp = to_q(p8("BEA A008RC quarterly")), to_q(p8("BEA A191RC quarterly"))
+    kp = {d.year: v for d, v in p8("BEA private nonresidential net capital stock annual").items()}
     ik = quarter_dose(rate_over_stock(pnfi, kp), stock=True)
-    c101.append(f"2. Cochrane's level ln(PNFI / private nonresidential stock of the year before), "
+    c101.append(f"2. Cochrane's level ln(BEA A008RC quarterly / private nonresidential stock of "
+                "the year before), "
                 f"today's: {cell(g101, dose=ik)}")  # fmt: skip
     lr_nom = log_ratio(pnfi, gdp)
-    c101.append(f"3. today's nominal ln(PNFI / GDP) minus its previous 40 quarters: "
+    c101.append("3. today's nominal ln(BEA A008RC quarterly / BEA A191RC quarterly) minus its "
+                "previous 40 quarters: "
                 f"{cell(g101, dose=quarter_dose(lr_nom, False, detrended(lr_nom)))}")  # fmt: skip
     c101.append(f"4. no controls: {cell(g101, spec=replace(spec101, ctrl=()))}")
     c101.append(

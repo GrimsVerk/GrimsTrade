@@ -3,7 +3,7 @@
 Card: `research/cards/wide-31.md`. Code: `research/lib/wide31.py w48`. One real run.
 Row months below are the card's m (the code's m' minus 2).
 
-- INVCMRMTSPL months 1967-01 .. 2025-10: 706; dose SD 0.030; gate rows 403.
+- BEA real manufacturing and trade inventories (P8 copy) months 1967-01 .. 2025-10: 706; dose SD 0.030; gate rows 403.
 - Lag-1 acf 0.983; |end - start| / SD 0.94; surrogates `phase`, gating: True.
 - **Gate: b +32.551 % per unit of H over 12 months, t +0.58; rank of -t 26 of 41 (shifted), 29 of 41 (surrogates). Pass: False.**
 

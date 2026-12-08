@@ -132,7 +132,7 @@ short-rate" for D 45% (**not met**).
   discount rate in early years); Switzerland's policy-rate exit from negative rates in 2022-2023
   sits in the 3-month series. Everything else inherits W63's and W66's caveats (BIS CPI vintage
   with DE and JP rebasing, 0.1 rounding, the stale rule, seven countries).
-- The US cell is an analogue on publisher A rebuild (W60's own DGS10 and French RF outcome is not
+- The US cell is an analogue on publisher A rebuild (W60's own H.15 RIFLGFCY10_N.B and French RF outcome is not
   in this cache), local, not relative.
 - Shared-phase null re-implemented in #291 (from #284).
 

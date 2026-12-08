@@ -26,7 +26,7 @@ replication is **R106**, run whatever W106 shows (the brief asks for it as the R
   in the month before its dating month or the one before that (1973Q1 ends 1973-01, 2001Q1 ends
   2000-12, 2026Q4 ends 2026-09).
 - **Why not the Board's H.6 archive or P8 vintage.** p8-exit-1 (PR #406, draft) decides no new use
-  of cached P8 files, so the cached `M2SL` vintages are not read. The Board's own H.6
+  of cached P8 files, so the cached `H.6 M2.M` vintages are not read. The Board's own H.6
   web archive covers only recent releases `[memory]`; scanned older releases would need OCR.
   The Philadelphia Fed file is the Board's H.6 numbers, collected as they were known.
 - **JST Macrohistory R6** (cached `data-long-4/jst/JSTdatasetR6.xlsx`, CC BY-NC-SA 4.0): header
