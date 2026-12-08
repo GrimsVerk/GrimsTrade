@@ -845,7 +845,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   under W114's mechanism: +1 gate, no new mechanism. No count section added. Review: F2 cell ranks 3/41 (calendars wide).
   - DEEPER (replication): W114's planned replication on the other EC countries, run with both doses.
   - DEEPER: shared-phase joint null for the two-dose regression; as-published vintage check incl. industry.
-- IN PROGRESS 2026-12-08 tally-7: re-run the family tallies (r95/r90) with W112-W118 and R106b added; branch tally-7
+- DONE tally-7 (PR #490; `research/tally-7.md`): gates landed since tally-6 put into the tally families by their rules.
+  Only W115 and R106b enter (equity); W112 / W113 / W116 single-market, W118 variance outcome (pending), W119 pending,
+  W114 / W117 kill-only passes (sensitivity only). No reading moves by more than 10%: equity common r without W41
+  0.64% -> 0.61%, tally-2's eight x R106b 0.84% -> 0.79%, equity IR 0.265 -> 0.256, with additions 0.227 -> 0.220;
+  bond unchanged. W115 adds nothing (check E bounds it with the quarterly five). Passes counted: common r 1.36%.
+  - FOR THE SUMMARY LANE (lead decides): equity figures above; note the two passes beside them.
+  - WIDER: catch-up tally for panel fails landed between tally-5 and W112 (R106, R111, pooled W99-W111).
+  - DEEPER: re-read the passes sensitivity once R114 (#480) lands.
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
