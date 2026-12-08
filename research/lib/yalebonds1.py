@@ -833,10 +833,67 @@ def main(argv: Sequence[str]) -> None:
     cw = int(argv[argv.index("--check-worlds") + 1]) if "--check-worlds" in argv else CHECK_WORLDS
     if argv and argv[0] == "before":
         before("--log" in argv)
+    elif argv and argv[0] == "posthoc":
+        print("\n".join(posthoc(cw)))
     elif argv and argv[0] == "run":
         run("--log" in argv, worlds, cw)
     else:
         print(__doc__)
+
+
+# --- post hoc (written after the card's results were seen; description only, no rows) ---
+
+
+def posthoc(worlds: int = CHECK_WORLDS) -> list[str]:
+    """Three descriptions added after the run: (a) the per-fall gap weighted by linked cluster
+    and with the two largest clusters left out (the nulls treat falls as independent across
+    countries, which the clusters are not); (b) AAFT surrogates per segment (whole spectrum kept,
+    so real 12-month momentum is partly removed too; insure-bonds-1's description null);
+    (c) the pooled acf of the segments' monthly log returns at lags 1-12."""
+    _, levels, _, segs, cnts, j = setup()
+    d = cnts[j].d
+    ev = ib.evaluate("Primary", segs, d, d)
+    t = ev.t
+    g = t.rule.s_eps[0] - t.rot.s_eps.mean(axis=0)
+    key = {id(e): k for k, e in enumerate(ev.eps)}
+    linked = i1.link(ev.eps)
+    cg = [float(np.mean([g[key[id(e)]] for e in c])) for c in linked]
+    big = sorted(range(len(linked)), key=lambda k: -len(linked[k]))[:2]
+    rest = [g[key[id(e)]] for k, c in enumerate(linked) if k not in big for e in c]
+    out = [
+        f"(a) Per-fall gap G {g.mean():+.3f} over {len(g)} falls; mean of the {len(cg)} cluster "
+        f"means {np.mean(cg):+.3f} (cluster G above 0 in {sum(1 for x in cg if x > 0)} of "
+        f"{len(cg)}); without the two largest clusters "
+        f"({', '.join(str(len(linked[k])) for k in big)} falls) {np.mean(rest):+.3f} over "
+        f"{len(rest)} falls.",
+    ]
+    attach_raw(segs, levels, 0)
+    rng = np.random.default_rng(3)
+    gaps = np.full(worlds, np.nan)
+    raws = raws_of(segs)[0]
+    for w in range(worlds):
+        paths = [ib.aaft_path(rng, raw.x) for raw in raws]
+        gaps[w] = world_gap(raws, paths, rng, d, 0)
+    v = gaps[np.isfinite(gaps)]
+    out.append(
+        f"(b) AAFT surrogates ({worlds} worlds, seed 3): median G {q(gaps)}; share with G >= "
+        f"observed {float((v >= t.gap - 1e-12).mean()):.3f}."
+    )
+    xs = [np.log1p(s.r[1:]) for s in segs]
+    acfs = []
+    for lag in range(1, 13):
+        num = den = 0.0
+        for x in xs:
+            z = x - x.mean()
+            num += float((z[lag:] * z[:-lag]).sum())
+            den += float((z * z).sum())
+        acfs.append(num / den)
+    out.append(
+        "(c) Pooled acf of monthly log returns, lags 1-12: "
+        + ", ".join(f"{a:+.2f}" for a in acfs)
+        + "."
+    )
+    return out
 
 
 if __name__ == "__main__":
