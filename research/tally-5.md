@@ -181,8 +181,8 @@ gate carries either (**right**). Not foreseen: check B1 failing (W66's dose leav
   on the other side; fix the convention in tally-3's code; report whether any tally-3 / tally-4
   number moves).
 - **Counts unchanged** by this lane. Recount at review, #390 (wide-61) and #391 (wide-60) merged
-  first: main has 137 mechanisms, 29 tested by a strategy, none passed; 100 gates, five kill-only
-  passes; bar 0.10 / 137 = 0.00073.
+  first: main has 137 mechanisms, 29 tested by a strategy, none passed; 100 gates, six kill-only
+  passes (W99 pending R99); bar 0.10 / 137 = 0.00073.
 
 ## Review checks (independent reviewer, 2026-12-07)
 

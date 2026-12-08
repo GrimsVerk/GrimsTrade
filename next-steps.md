@@ -1550,8 +1550,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     A3). Equity headline stays about 0.26 (rule (d) set), with "0.22 with R53 / W64 / R64
     added, optimistic (rule (d'))" beside it. Bond headline becomes about 0.38 with W74 (rule
     (d), entered as independent; 0.39 without). Counts unchanged by this lane (recount at review,
-    #390 and #391 merged first: main 137 mechanisms, 29 tested by a strategy, 100 gates, five
-    kill-only passes, bar 0.10 / 137 = 0.00073).
+    #390 and #391 merged first: main 137 mechanisms, 29 tested by a strategy, 100 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073).
   - QUEUED lane `tally-6` (DEEPER, from the lead's calls): tally-3's code passes its `SIGN` as
     the y flip, the reverse of its stated convention (all nine tally-3 gates planted on the
     mirror side: W41, W41n, W50 and the six bond gates; W50 added at review). Measure on W41 with
