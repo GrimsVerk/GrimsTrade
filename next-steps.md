@@ -166,6 +166,21 @@ cached NBER chapter page, no network); most wanted first.
    re-source the BEA series the records took from FRED (wide-31 W48 / gate-null-4, wide-58 W95
    W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined FRED copies; ids and records in
    `research/fred-resource-1.md` section 2. Parked until there.
+13. `goethe-de/` (data-hunt-check-1, most valuable new item) German stock exchanges 1871-1914,
+   "Historische Geld- und Kapitalmarktdatenbank" (Center for Financial Studies; licence CC BY-SA
+   4.0, quoted in `research/data-hunt-check-1.md`). Nine files, about 7.7 MB, from the repository
+   page `https://fif.hebis.de/xmlui/handle/123456789/58`. Each file is
+   `https://fif.hebis.de/xmlui/bitstream/handle/123456789/58/<file>?sequence=<n>&isAllowed=y`:
+   Berlin.xls (4), Frankfurt.xls (5), Hamburg.xls (6), Koeln.xls (7), Leipzig.xls (8),
+   Muenchen.xls (9), Anmerkungen.pdf (1), Datenbankbeschreibung.pdf (2), datadescr.doc (3). Save
+   them under their own names plus the repository page as `repository-page.html`. Why: monthly
+   individual stocks in an era no published signal was fitted on (sketch `german-mom-1871` in
+   `research/ideas.md`). Scripts cannot get them: the host resets TLS from this machine, and its
+   robots.txt gives named AI crawlers `Disallow: /` (`User-agent: *` may fetch the bitstreams).
+   Nine files fetched by a person in a browser are within that. **CoS 2026-12-08 10:58: the owner fetches
+   these by hand; no agent access to this host (browser agent included).**
+14. (data-hunt-check-1) Browser fetch list for private dataset P15, kept in the private notes
+   (30 files: 10 bond/rate series, 5 commodity series).
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2061,6 +2076,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
     per country, fixed on its card. The card should say how it handles the common world factor
     (country EPU and country returns both co-move with the US).
+    DONE 2026-12-08 (r111-1, PR #428): R111 run as carded (19 non-US BBD country indices, JKP
+    country market returns in USD over the US bill, pooled, DK t): FAIL, t +1.47, rank 4/41;
+    W111 killed by its replication (see the DONE r111-1 entry below).
   - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
     measures.
 
@@ -2418,6 +2436,42 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
     decides the existing direct cache of that index and macro.py's VIX feature.
   - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
+- DONE data-hunt-check-1 (data check, no try; `research/data-hunt-check-1.md`, PR see branch
+  `data-hunt-check-1`): an outside agent's 38-row dataset list was checked at the sources.
+  **Open and new:** the German six-exchange stock database 1871-1914 (CC BY-SA 4.0; monthly
+  prices, dividends, share capital, a notes file on mergers; the firm count of 1,459 is
+  unverified). It cannot be fetched by script (TLS reset; AI crawlers are named in robots.txt),
+  so it is fetch-list item 13. DFIH Paris is open for visible pages, but its bulk export needs
+  an account, so it is not used. SNB `histz_rd` (Confederation yields at month end 1899-1990) is
+  cached in `<cache_root>/data-hunt-check-1/2026-12-08/snb/`. **Private dataset P15 (publisher
+  D):** 14 (not 17) non-US bond series exist; 15 series in two batches are on fetch-list item 14
+  (private notes). **Private or unreleased:** X1-X9; the proposed registry rows are in
+  `<private_dir>/data-hunt-check-1.md`, which the lead commits. Best candidate: `german-mom-1871` (sketch in `research/ideas.md`, no card).
+  - Lead's call (review of PR #431): P15 is private until its terms are read, so item 14's file
+    list moved to the private notes. Publisher D's terms pages answered 502/504 today.
+  - Item 13 awaits a CoS decision: the German host's robots.txt blocks named AI crawlers site-wide.
+  - Lead's call (private file): X1 needs a browser read of its publisher's terms before it can be
+    ruled open. The browser item is in the private file only.
+  - WIDER: once item 13 is on disk, a coverage-only audit (exits, duplicates, stale prices) and a
+    literature check, then a card. Blocked tracks (multi-country panels, non-price inputs) were
+    not continued.
+
+- DONE r111-1 (DEEPER, PR #428; `research/r111-1.md`): R111, the mandatory replication of W111
+  `news-uncertainty`, fixed on its card before any number: the Baker-Bloom-Davis news-based EPU
+  of all 19 non-US countries in `All_Country_Data.xlsx` (one fetch, robots 404, CC BY 4.0;
+  imputed months dropped), W111's dose, timing and controls, against each country's JKP market
+  excess return (USD over the US bill), pooled with country dummies, DK t by month; 5,791
+  country-months 1990-2025: **FAIL, t +1.47, rank 4/41 shifted (surrogates shown, ranks 6 and 5).
+  W111 is dead**, the seventh kill-only pass killed by its replication. With W111's US dose as a
+  control the country slope is t +0.53. Proposed: one more gate, no mechanism: 141 / 30 / 112,
+  bar 0.00071 (the lead decides).
+  - Follow-ups: none for W111 (dead; do not redo R111 with other countries, per-country files,
+    local returns, windows or horizons).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): R111 counts
+    as one gate under W27's mechanism (W111's), no new mechanism; W111 is killed by its
+    replication. Counts: **141 mechanisms, 30 tested by a strategy, none passed; 112 gates,
+    seven kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed; bar
+    0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran R111 from cache: identical.
 
 - DONE regime-null-5 (DEEPER methods lane, PR #422; `research/regime-null-5.md`): rule (b)
   (step-gated 2009 regime flag) on a second seed (7501) for M44 / M49, pooled with 7401, and sized on
