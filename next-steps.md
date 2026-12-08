@@ -848,7 +848,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 policy-calendar-1: per-meeting public-release calendar for the FOMC Record of Policy Actions 1967-1992 (documented vs rule-derived dates), text layers to cache, OCR quality per era; branch policy-calendar-1
+- policy-calendar-1 (2026-12-08, DONE, PR #460): release calendar of the FOMC Record of Policy
+  Actions 1967-1992 (`research/results/policy-calendar-1.csv`, record `research/policy-calendar-1.md`,
+  code `research/lib/policycal1.py`). 269 of 272 Records dated by the Board's press release printed
+  on the PDF, 3 rule-derived; 357 year-page rows (297 printed, 4 rule-derived, 56 calls/meetings
+  with no Record). Text layers in the cache; OCR good after rejoining line-end splits. fed-text-1's
+  word list applies as a new era with three conditions (record). Follow-ups: card `fed-record-tone`
+  only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
+  an open copy outside Z15 turns up.
 
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
