@@ -1,5 +1,5 @@
-"""yale-stocks-1: IMM equity filter, group map, pair rules, group index with two-month fills,
-cluster ids for the cluster-level timing test."""
+"""yale-stocks-1 (private dataset P1): equity filter, group map, pair rules, group index with
+two-month fills, cluster ids for the cluster-level timing test."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def parsed(m: ModuleType, rows: list[tuple[int, int, float, float, float]]) -> A
         equity=np.ones(n, dtype=bool),
         has_price=np.array([r[2] > 0 for r in rows]),
         filter_eq=np.ones(n, dtype=bool),
-        by_yale=np.zeros(n, dtype=bool),
+        by_type=np.zeros(n, dtype=bool),
     )
 
 

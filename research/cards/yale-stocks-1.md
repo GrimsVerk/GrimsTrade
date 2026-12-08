@@ -8,29 +8,26 @@ position or episode on the pool; the data step reported counts and shares only,
 already in the local cache, no download, no change to the gym, the daily runner or the live
 strategies. Train data only (everything is before 1930).
 
-**Data and its terms.** Yale School of Management, International Center for Finance (Yale ICF),
-London Investor's Monthly Manual (IMM) section files `Railways_new.csv`, `Banks_new.csv` and
-`Misc_new.csv` (browser download of 2026-12-07, pinned as `snaps.MANUAL_YALE_PIN`), plus the
-cleaned `Totaldata.csv` (data-wide-2, `snaps.DATA_WIDE2_YALE_PIN`) for its security `Type`. The
-owner's ruling of 2026-12-07: non-commercial research use for rule tests, raw files never
-committed or redistributed, Yale ICF cited. The zips are streamed; a compact parsed copy is
-written into the cache only; only code, this card, the records and derived statistics are
-committed. Cite: Yale ICF, London Stock Exchange data (Investor's Monthly Manual), International
-Center for Finance at the Yale School of Management.
+**Data and its terms.** Private dataset P1 (owner rule of 2026-12-08: data that is not fully
+free and open is not named, cited or linked in this public repo; its file locations come from the
+private data registry via `private_dir`). P1's three equity-section files and its cleaned
+security-type table are used. Non-commercial research use; raw files are never committed or
+redistributed; the files are streamed, a compact parsed copy is written into the cache only;
+only code, this card, the records and derived statistics are committed. *(Revised 2026-12-08
+after the owner's rule; the first pushed version of this card named the source.)*
 
-**The fourth file is not equity.** `Stocks_new.csv` (the brief's "IMM stocks") is the IMM's
-government-stocks section (industry code 1; page headings "Foreign Government Stocks", "Colonial
-Government Stocks", "British and Indian Government Stocks"; 220,072 rows, 1,330 ids, complete,
-not cut). In the IMM's language "stocks" are funds and loans. It is the bond pool of yale-bonds-1
-and is not used here. The equities are the ordinary shares and stocks in the other three sections.
+**The fourth file is not equity.** P1's government-stocks section (the brief's "stocks"; 220,072
+rows, complete, not cut) holds funds and loans: in the source's language "stocks" are funds and
+loans. It is the bond pool of yale-bonds-1 and is not used here. The equities are the ordinary
+shares and stocks in the other three sections.
 
 ## Question
 
 The stock line of the SUMMARY: "On stocks the insurance is real, and since 1927 the evidence is
 timing; on older stock data the timing is not shown" (annual JST 1870-1965 #186/#192, monthly UK
-1709-1866 #212, US 1885-1925 #220; all with the autocorrelation caveat of #204). The IMM equity
+1709-1866 #212, US 1885-1925 #220; all with the autocorrelation caveat of #204). The P1 equity
 pool is the largest unspent pre-1927 stock sample (data-wide-2 rank 1): every ordinary share
-quoted in London 1869-1929, about 5,100 equity securities (IMM ids, amendment A1), with a crash calendar of its own (1873,
+quoted in London 1869-1929, about 5,100 equity securities (source ids, amendment A1), with a crash calendar of its own (1873,
 1890 Baring, the 1895-96 mining boom and bust, 1900-01, 1907, 1914, 1920-21) that overlaps
 neither the post-1927 calendars nor #231's four markets in construction. **On this pool, does
 monthly `tsmom12` lose less than holding in the pool's own falls, and does it avoid more of each
@@ -41,11 +38,11 @@ the level of single falls and at the level of crash clusters?**
 
 - The data step (all of it, `results/yale-stocks-1-data.md`): rows, securities, equity shares,
   pairs by decade and section, yield and share-count coverage by decade, months with 5+
-  securities per group, the filter's agreement with Yale's `Type`. No return of any kind.
+  securities per group, the filter's agreement with the cleaned `Type`. No return of any kind.
 - yale-bonds-1 (PR #399): its card, code and record (bond pool, verdict "Holds, timing beyond
   autocorrelation" on credit and war slides). Its design is reused here.
 - The SUMMARY stock and bond lines; #231's record line (own-vol on independent pre-1927 stocks,
-  not shown); data-wide-2's source table.
+  not shown); data-wide-2's source table (as it stood).
 - General knowledge an agent cannot unlearn: London had sharp falls in 1873-74, 1890, 1896 (the
   "Kaffir" mining bust), 1907, 1914 (the exchange closed from 31 July 1914 to 4 January 1915) and
   1920-21; mining shares were far more volatile than banks or breweries. **Expectation, stated so
@@ -60,21 +57,21 @@ the level of single falls and at the level of crash clusters?**
   cash at 0 (`trend_where_long.signals` via `insure1709.build_seg`, code unchanged); 2 bps a side
   per flip.
 - Nothing else is tested. **Rule X (`kfair1.expanding_k_x`) and `own_vol_70` are not in this
-  card.** This IMM pool is the last unspent own-vol stock sample (#231), so own-vol on it gets its
+  card.** This P1 pool is the last unspent own-vol stock sample (#231), so own-vol on it gets its
   own card and lane (follow-up), with #231's paired-Sharpe design; it is not bundled here.
 
 ## Data, equity filter and total-return formula (fixed now)
 
-- **Sections:** Railways (IMM industry 3), Banks (2, banks and insurance) and Misc (4). Misc rows
+- **Sections:** Railways (source industry 3), Banks (2, banks and insurance) and Misc (4). Misc rows
   under municipal-loan headings (corporations, counties, city loans, public boards) are left out.
-- **Equity class:** Yale's cleaned `Type` = "Common Stock" where a `Totaldata.csv` row matches the
-  row on IMM id, month and late price (after A2: Railways 87.0%, Banks 88.7% of priced rows; Misc 3.6%,
-  because `Totaldata.csv` is cut at Excel's row limit); else the keyword filter in
+- **Equity class:** the cleaned `Type` = "Common Stock" where a row of P1's type table matches the
+  row on source id, month and late price (after A2: Railways 87.0%, Banks 88.7% of priced rows; Misc 3.6%,
+  because the type table is cut at Excel's row limit); else the keyword filter in
   `yalestocks1.is_equity` (no preference, debenture, bond, loan, mortgage, guaranteed, annuity,
-  rent charge, percent rate, right or option in the description). Where Yale classes, the filter
-  calls 74% of Yale's common-stock rows equity and 1.6% of the other rows. Check 5 uses the filter
+  rent charge, percent rate, right or option in the description). Where the table classes, the filter
+  calls 74% of its common-stock rows equity and 1.6% of the other rows. Check 5 uses the filter
   alone.
-- **Security:** one IMM id plus one description (an id can carry several lines).
+- **Security:** one source id plus one description (an id can carry several lines).
 - **Pairs:** two consecutive calendar months with a positive `pricemonthlate`; the same paid-up
   amount in both (a call on partly paid shares is not a return); price relative inside [1/3, 3]
   (outside is a unit change or a typo); a security quoted twice in a month is left out that month.
@@ -90,7 +87,7 @@ the level of single falls and at the level of crash clusters?**
   the securities' simple total returns (monthly rebalanced), chained. **A month counts only with
   at least 5 securities**; a month with fewer breaks the series. Check 4 uses the median
   (yale-bonds-1's construction).
-- **Groups (the series of the pool):** section x IMM page heading, by the fixed map in
+- **Groups (the series of the pool):** section x source page heading, by the fixed map in
   `yalestocks1.group_of`: Banks: banks, insurance; Railways: mixed list (to 1894), British,
   American, Indian, colonial, foreign, other; Misc: mines, breweries, trusts, land and finance,
   iron coal and steel, tramways, telegraphs, electric, gas and water, shipping and docks,
@@ -151,7 +148,7 @@ stock data the timing is not shown", now on the largest pre-1927 stock pool scor
 2. Price only (no dividend income) for every security.
 3. Income-complete era: months 1880-01 to 1926-12 only.
 4. Median instead of the equal-weighted mean in every group month.
-5. Keyword filter alone (no Yale `Type`).
+5. Keyword filter alone (no cleaned `Type`).
 6. Thresholds: the next larger and the next smaller rung.
 7. Stale check: signal one month older (`build_seg` lag 1).
 8. Eras: segments cut at 1869-1899 and 1899-1926.
@@ -175,10 +172,10 @@ The first before-scoring pass (holding levels only: segment list, lag-1 acf, fal
 counts on the ladder; no rule position, episode score or test) showed every group broken at
 1888-01, 1894-11 and 1907-12 to 1916-03. Two loader faults, found by counts only:
 
-- **A1, security key.** The IMM `id` is unique within a month in every section file (0 duplicate
+- **A1, security key.** The source `id` is unique within a month in every section file (0 duplicate
   id-months), but the card keyed a security by id plus description, and the transcribed
   descriptions change spelling over time (hundreds of ids in some months, e.g. 1883-01), which
-  broke pairs. A security is now the section plus the IMM id alone. The equity class stays per
+  broke pairs. A security is now the section plus the source id alone. The equity class stays per
   row (a pair needs both rows equity).
 - **A2, price column.** From 1908-01 to 1914-07 the files carry the month's late price in
   `pricemonthlastday` and leave `pricemonthlate` empty (Banks: 0.00 filled against 0.97-1.00).

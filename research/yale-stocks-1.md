@@ -11,13 +11,13 @@ Tables: [`results/yale-stocks-1.md`](results/yale-stocks-1.md); data step:
 (reuses `insure1709`, `insure1`, `insurebonds1` and `yalebonds1` unchanged), tests
 `tests/test_yalestocks1.py`.
 
-**Data: Yale ICF.** London Investor's Monthly Manual section files (Railways, Banks, Misc; browser
-download of 2026-12-07, pinned as `snaps.MANUAL_YALE_PIN`) and the cleaned `Totaldata.csv`
-(data-wide-2, `snaps.DATA_WIDE2_YALE_PIN`) for its security `Type`, International Center for
-Finance at the Yale School of Management. Used under the owner's ruling of 2026-12-07:
-non-commercial research use; raw files never committed or redistributed; the zips are streamed,
-a compact parsed copy lives in the cache only; agents saw statistics only, never raw rows. Check
-1's short rate: Bank of England, "A millennium of macroeconomic data" (OGL v3), as yale-bonds-1.
+**Data: private dataset P1** (owner rule of 2026-12-08: data that is not fully free and open is
+not named, cited or linked in this public repo; file locations come from the private data
+registry via `private_dir`). P1's three equity-section files (Railways, Banks, Misc) and its
+cleaned security-type table. Non-commercial research use; raw files never committed or
+redistributed; the files are streamed, a compact parsed copy lives in the cache only; agents saw
+statistics only, never raw rows. Check 1's short rate: Bank of England, "A millennium of
+macroeconomic data" (OGL v3), as yale-bonds-1.
 
 ## The answer on one screen
 
@@ -74,8 +74,8 @@ no larger rung; the next smaller rung is 20% (6a).
   timing. Post hoc, description only: the price-only and median indices choose a lower rung (10%)
   and many more falls, so those two checks score a different fall set, not only different
   returns.
-- **The equal-weighted IMM pool is smooth.** Holding the pooled index 1870-1926 has a monthly
-  Sharpe of 1.49 (cash at 0, dividends in) and a worst drawdown of 28%; #231's GB index (NBER) has
+- **The equal-weighted P1 pool is smooth.** Holding the pooled index 1870-1926 has a monthly
+  Sharpe of 1.49 (cash at 0, dividends in) and a worst drawdown of 28%; #231's GB index has
   `tsmom12` Sharpe 0.39 over 50.8 years (#231's own convention). An average of hundreds of monthly late prices, many
   stale or thin, damps month-to-month noise and lifts autocorrelation (segment lag-1 acf median
   +0.23, 30 of 39 above the noise line). That is exactly what the AR-preserving nulls absorb, and
@@ -83,22 +83,22 @@ no larger rung; the next smaller rung is 20% (6a).
   pooled index has only 6 falls even at 5% (3 of 6 lost less, 1 tie); Railways 7 of 8 and Misc
   6 of 11 (5 ties); description only.
 - **Against #231 (independent pre-1927 stocks: US, GB, DE, FR).** #231 tested own-vol, not crash
-  insurance, so the comparison is of data, not verdicts: its GB series is one NBER index; the IMM
+  insurance, so the comparison is of data, not verdicts: its GB series is one index; the P1
   pool rebuilds the London market from about 5,100 securities and gives the pre-1927 stock line
   its first constituent-level crash calendar. The two agree that pre-1927 London stocks do not
-  carry a trend effect beyond what autocorrelation gives. The IMM pool stays unspent for own-vol
+  carry a trend effect beyond what autocorrelation gives. The P1 pool stays unspent for own-vol
   (follow-up below).
 
 ## Data step and amendment A (what changed before any rule position)
 
-- `Stocks_new.csv` is the IMM's government-stocks section (not equity; 220,072 rows, complete):
+- P1's government-stocks section is not equity (220,072 rows, complete): it is
   the bond pool of yale-bonds-1. The equities are the ordinary shares of Railways, Banks and Misc.
-- `Totaldata.csv` has exactly 1,048,575 data rows (Excel's row limit): it is cut. The cut falls on
-  the corporate and equity rows: Yale's `Type` matches 87-89% of priced Railways and Banks rows
-  but 3.6% of Misc rows. Government bonds are nearly complete in it (215,511 of Stocks_new's
+- P1's cleaned type table has exactly 1,048,575 data rows (Excel's row limit): it is cut. The cut falls on
+  the corporate and equity rows: its `Type` matches 87-89% of priced Railways and Banks rows
+  but 3.6% of Misc rows. Government bonds are nearly complete in it (215,511 of the government section's
   220,072 id-months; 1,281 of 1,330 ids), so yale-bonds-1's input is not materially affected
   (4,561 id-months, 49 ids missing; not rescored here).
-- Amendment A (card, before any rule position): the IMM id is the security (A1); 1908-01 to
+- Amendment A (card, before any rule position): the source id is the security (A1); 1908-01 to
   1914-07 carry the late price in `pricemonthlastday` (A2); a paid-up value printed in one month
   only is not a call (A3); a two-month gap is filled from two-month pairs (A4). Two earlier
   before-scoring passes are disclosed in the card. Coverage after A: 802,182 one-month equity
@@ -119,21 +119,21 @@ no larger rung; the next smaller rung is 20% (6a).
 - **Counting proposal (the lead decides):** no new mechanism and no gate (`tsmom12` is the bar
   strategy, already counted); mechanism, gate and bar counts unchanged.
 - **Proposed SUMMARY wording** (for the summary lane): add to the stock line "London equities
-  1869-1926 (Yale ICF IMM, 27 falls in 10 clusters of 20 sector indices): 10 of 10 clusters; the
+  1869-1926 (private dataset P1, 27 falls in 10 clusters of 20 sector indices): 10 of 10 clusters; the
   timing gap beats AR-preserving worlds per fall but not per cluster (p 0.11): timing not shown
   (#415)".
 
 ## Follow-ups
 
-- DEEPER: `own_vol_70` (and rule X) on the IMM equity pool with #231's paired-Sharpe design: the
+- DEEPER: `own_vol_70` (and rule X) on the P1 equity pool with #231's paired-Sharpe design: the
   last unspent pre-1927 own-vol stock sample (its own card; the pooled index's smoothness needs a
   stale-price check first).
 - DEEPER: a stale-price-robust index (only securities with a month high different from the low,
   or with `lastbusiness` dated in the month) to see whether the timing gap or the autocorrelation
   moves; card the filter before any return.
-- DEEPER: the same card on IMM preference shares and debentures (corporate credit 1869-1929),
+- DEEPER: the same card on P1's preference shares and debentures (corporate credit 1869-1929),
   the pairing of yale-bonds-1's credit slides with company debt.
-- Data: if a complete `Totaldata.csv` (not cut at Excel's limit) is obtainable from Yale ICF by
-  the CoS browser agent, the keyword filter for Misc could be replaced by Yale's `Type`.
+- Data: if a complete copy of P1's type table (not cut at Excel's limit) is obtainable by the CoS
+  browser agent, the keyword filter for Misc could be replaced by the cleaned `Type`.
 
 Verdict date: 2026-12-08.

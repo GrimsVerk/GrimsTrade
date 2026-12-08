@@ -1,15 +1,15 @@
-"""yale-stocks-1: trend's crash insurance on London-quoted equities 1869-1929 (Yale ICF IMM).
+"""yale-stocks-1: trend's crash insurance on London-quoted equities 1869-1929 (private dataset P1).
 
     uv run python -I research/lib/yalestocks1.py data             # completeness, no returns
     uv run python -I research/lib/yalestocks1.py before [--log]   # threshold counts only
     uv run python -I research/lib/yalestocks1.py run [--log] [--worlds N] [--check-worlds N]
 
-Card: research/cards/yale-stocks-1.md. Data: Yale School of Management, International Center for
-Finance (Yale ICF), London Investor's Monthly Manual section files `Railways_new.csv`,
-`Banks_new.csv`, `Misc_new.csv` (browser download, pinned as `snaps.MANUAL_YALE_PIN`) and
-`Stocks_new.csv` (government stocks, cached by data-wide-2, `snaps.DATA_WIDE2_YALE_PIN`).
-Non-commercial research use; raw files are never committed or redistributed, the zips are streamed
-and only a compact parsed copy is written, into the cache. Only statistics leave the cache.
+Card: research/cards/yale-stocks-1.md. Data: private dataset P1 (not free and open: never named,
+cited or committed in this public repo). Its file paths come from the private file
+`<private_dir>/data-p1-files.toml` (`private_dir` from the gitignored `local.toml`): the three
+equity-section files and the cleaned security-type table, as paths under the cache root. The
+files are streamed; only a compact parsed copy is written, into the cache. Only statistics leave
+the cache.
 
 The rule, episodes, scores, tests, controls and null worlds are the code of `insure1709`,
 `insure1`, `insurebonds1` and `yalebonds1` (PR #399), unchanged; new here are the loader, the
@@ -40,7 +40,6 @@ import harness  # noqa: E402
 import insure1 as i1  # noqa: E402
 import insure1709 as i17  # noqa: E402
 import insurebonds1 as ib  # noqa: E402
-import snaps  # noqa: E402
 import yalebonds1 as yb  # noqa: E402
 
 IDEA = "yale-stocks-1"
@@ -48,9 +47,36 @@ ym, ym_str = i17.ym, i17.ym_str
 Levels = dict[int, float]
 
 SECTIONS = {"R": "Railways", "B": "Banks", "M": "Misc"}
-FILES = {"R": "Railways_new", "B": "Banks_new", "M": "Misc_new"}
-PARSED = "yale-stocks-1/quotes-v3.npz"  # under the cache root; derived, never committed
+PARSED = "yale-stocks-1/quotes-v4.npz"  # under the cache root; derived, never committed
 DATA_OUT = harness.RESEARCH / "results" / "yale-stocks-1-data.md"
+
+
+P1_FILES = "data-p1-files.toml"  # in private_dir: where P1's files sit under the cache root
+
+
+def p1_files(root: Path | None = None) -> tuple[list[Path], Path]:
+    """P1's three equity-section files (Railways, Banks, Misc, in that order) and its cleaned
+    security-type table, from `<private_dir>/data-p1-files.toml` (keys `equity_sections`, a list
+    of three paths, and `type_table`, paths under the cache root). Fails clearly when missing."""
+    import tomllib
+
+    root = root or i17.cache_root()
+    local = harness.RESEARCH.parent / "local.toml"
+    if not local.exists():
+        raise FileNotFoundError("local.toml missing: copy local.toml.example and set private_dir")
+    priv = Path(tomllib.loads(local.read_text()).get("private_dir", "")).expanduser()
+    if not priv.is_absolute():
+        priv = (local.parent / priv).resolve()
+    cfg_path = priv / P1_FILES
+    if not cfg_path.exists():
+        raise FileNotFoundError(f"{P1_FILES} not found in private_dir (see data registry, P1)")
+    cfg = tomllib.loads(cfg_path.read_text())
+    secs = [root / x for x in cfg["equity_sections"]]
+    if len(secs) != len(SECTIONS):
+        raise ValueError(f"{P1_FILES}: equity_sections needs {len(SECTIONS)} paths")
+    return secs, root / cfg["type_table"]
+
+
 MIN_SECS = 5  # securities with a valid pair for a group month to count
 MAX_REL = 3.0  # a price relative outside [1/3, 3] is a data break, not a return
 MAX_YIELD = 0.25  # printed yields above 25% a year are treated as missing
@@ -68,7 +94,7 @@ EXCLUDE_GROUP = "excluded"
 
 
 def is_equity(text: str, percent: str) -> bool:
-    """Keyword fallback for rows without a Yale `Type`: ordinary, deferred and founders' shares
+    """Keyword fallback for rows without a cleaned `Type`: ordinary, deferred and founders' shares
     and stocks; anything that names a fixed claim (preference, debenture, bond, loan, mortgage,
     guaranteed, annuity, rent charge, a percent rate), a right or an option is not equity."""
     try:
@@ -103,7 +129,7 @@ MISC_KEYS = (
 
 
 def group_of(sec: str, heading: str) -> str:
-    """Section code + group from the IMM page heading (`region`; Banks: `industrydes`)."""
+    """Section code + group from the source's page heading (`region`; Banks: `industrydes`)."""
     h = re.sub(r"[^A-Z ,&]", "", heading.upper())
     if sec == "B":
         return "B-insurance" if "INSURANCE" in h else "B-banks"
@@ -149,28 +175,28 @@ def yield_of(r: dict[str, str]) -> float:
 class Parsed:
     sec: np.ndarray  # section code (str)
     grp: np.ndarray  # group label (str)
-    sid: np.ndarray  # int code of (section, IMM id, description)
+    sid: np.ndarray  # int code of (section, source id)
     m: np.ndarray  # ym (int)
     price: np.ndarray
     paid: np.ndarray
     yld: np.ndarray
     shares: np.ndarray
-    equity: np.ndarray  # bool: Yale's Type where matched, else the keyword filter
+    equity: np.ndarray  # bool: the cleaned Type where matched, else the keyword filter
     has_price: np.ndarray  # bool
     filter_eq: np.ndarray  # bool: the keyword filter alone
-    by_yale: np.ndarray  # bool: class taken from Yale's Type
+    by_type: np.ndarray  # bool: class taken from the cleaned Type
 
 
-YaleTypes = dict[tuple[str, int, float], bool]
+TypeTable = dict[tuple[str, int, float], bool]
 
 
-def yale_types(root: Path | None = None) -> YaleTypes:
-    """(IMM id, month, late price) -> Yale's cleaned `Type` is "Common Stock", from
-    Totaldata.csv (cut at Excel's row limit, so it covers part of the rows only)."""
+def type_table(root: Path | None = None) -> TypeTable:
+    """(source id, month, late price) -> the cleaned `Type` is "Common Stock", from P1's
+    type table (cut at Excel's row limit, so it covers part of the rows only)."""
     root = root or i17.cache_root()
-    out: YaleTypes = {}
-    with zipfile.ZipFile(root / snaps.DATA_WIDE2_YALE_PIN / "Totaldata.zip") as zf:
-        text = io.TextIOWrapper(zf.open("Totaldata.csv"), encoding="utf-8", errors="replace")
+    out: TypeTable = {}
+    with zipfile.ZipFile(p1_files(root)[1]) as zf:
+        text = io.TextIOWrapper(zf.open(zf.namelist()[0]), encoding="utf-8", errors="replace")
         for r in csv.DictReader(text):
             if r["Type"] == "Government Bond":
                 continue
@@ -187,7 +213,7 @@ def yale_types(root: Path | None = None) -> YaleTypes:
 
 
 def parse_rows(
-    sec: str, rows: Iterable[dict[str, str]], yale: YaleTypes | None = None
+    sec: str, rows: Iterable[dict[str, str]], types: TypeTable | None = None
 ) -> dict[str, list[object]]:
     out: dict[str, list[object]] = defaultdict(list)
     for r in rows:
@@ -202,7 +228,7 @@ def parse_rows(
             p = num(r.get("pricemonthlastday"))
         out["sec"].append(sec)
         out["grp"].append(group_of(sec, head))
-        # amendment A1: one security = one IMM id (unique within a month in every section)
+        # amendment A1: one security = one source id (unique within a month in every section)
         out["sid"].append(f"{sec}{r.get('id')}")
         out["m"].append(m)
         out["price"].append(p)
@@ -211,9 +237,9 @@ def parse_rows(
         out["shares"].append(num(r.get("capitalnumshare")))
         filt = is_equity(desc, r.get("percentfrmsecdes") or "")
         yk = (r.get("id") or "", m, round(p, 4)) if p > 0 else None
-        yt = (yale or {}).get(yk) if yk else None
+        yt = (types or {}).get(yk) if yk else None
         out["filter_eq"].append(filt)
-        out["by_yale"].append(yt is not None)
+        out["by_type"].append(yt is not None)
         out["equity"].append(filt if yt is None else yt)
         out["has_price"].append(p > 0)
     return out
@@ -227,7 +253,7 @@ DTYPES: dict[str, Any] = {
     "equity": bool,
     "has_price": bool,
     "filter_eq": bool,
-    "by_yale": bool,
+    "by_type": bool,
 }
 
 
@@ -237,17 +263,18 @@ def parse_all(root: Path | None = None) -> Parsed:
     if path.exists():
         z = np.load(path, allow_pickle=False)
         return Parsed(**{k: z[k] for k in z.files})
-    yale = yale_types(root)
+    types = type_table(root)
     codes: dict[object, int] = {}  # security key -> int code (keeps memory small)
     parts: list[dict[str, np.ndarray]] = []
-    for sec, name in FILES.items():
-        with zipfile.ZipFile(root / snaps.MANUAL_YALE_PIN / f"{name}.csv.zip") as zf:
-            text = io.TextIOWrapper(zf.open(f"{name}.csv"), encoding="utf-8", errors="replace")
-            cols = parse_rows(sec, csv.DictReader(text), yale)
+    for sec, path in zip(SECTIONS, p1_files(root)[0], strict=True):
+        with zipfile.ZipFile(path) as zf:
+            member = zf.namelist()[0]
+            text = io.TextIOWrapper(zf.open(member), encoding="utf-8", errors="replace")
+            cols = parse_rows(sec, csv.DictReader(text), types)
         cols["sid"] = [codes.setdefault(k, len(codes)) for k in cols["sid"]]
         parts.append({k: np.array(v, dtype=DTYPES.get(k, float)) for k, v in cols.items()})
         del cols
-    del yale
+    del types
     p = Parsed(**{k: np.concatenate([q[k] for q in parts]) for k in parts[0]})
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez(path, **p.__dict__)
@@ -472,27 +499,27 @@ def data_report(p: Parsed, pr: Pairs) -> list[str]:
 
 
 def classifier_check(p: Parsed) -> list[str]:
-    """How the class was set: Yale's cleaned `Type` where a Totaldata.csv row matches (IMM id,
-    month, late price), else the keyword filter; and how the filter agrees with Yale."""
+    """How the class was set: the cleaned `Type` where a type-table row matches (source id,
+    month, late price), else the keyword filter; and how the filter agrees with it."""
     priced = p.has_price
-    yl = priced & p.by_yale
+    yl = priced & p.by_type
     out = [
-        'Equity class: Yale\'s cleaned `Type` ("Common Stock") where a Totaldata.csv row '
-        "matches on IMM id, month and late price; else the keyword filter. Totaldata.csv has "
+        'Equity class: the cleaned `Type` ("Common Stock") where a row of P1\'s type table '
+        "matches on source id, month and late price; else the keyword filter. The table has "
         "1,048,575 data rows, exactly Excel's row limit minus the header: the file is cut, so "
         "it covers part of the rows only.",
         "",
-        f"- Priced rows classed by Yale's Type: {yl.sum() / priced.sum():.3f} "
+        f"- Priced rows classed by the cleaned Type: {yl.sum() / priced.sum():.3f} "
         f"({int(yl.sum()):,} of {int(priced.sum()):,}).",
     ]
     for s_, name in SECTIONS.items():
         sel = priced & (p.sec == s_)
-        out.append(f"  - {name}: {(sel & p.by_yale).sum() / max(sel.sum(), 1):.3f}")
+        out.append(f"  - {name}: {(sel & p.by_type).sum() / max(sel.sum(), 1):.3f}")
     ce = yl & p.equity
     cn = yl & ~p.equity
     out += [
-        f"- Filter agreement where Yale classes: Yale common stock rows the filter calls equity "
-        f"{(ce & p.filter_eq).sum() / max(ce.sum(), 1):.3f}; Yale non-common rows the filter "
+        f"- Filter agreement where the table classes: common-stock rows the filter calls equity "
+        f"{(ce & p.filter_eq).sum() / max(ce.sum(), 1):.3f}; non-common rows the filter "
         f"calls equity {(cn & p.filter_eq).sum() / max(cn.sum(), 1):.3f}.",
         "",
     ]
@@ -503,11 +530,11 @@ def data_step(log: bool) -> None:
     p = parse_all()
     pr = pairs_of(p)
     text = [
-        "# yale-stocks-1: data step (IMM equity sections, completeness only)",
+        "# yale-stocks-1: data step (equity sections of private dataset P1, completeness only)",
         "",
         "Generated by `research/lib/yalestocks1.py data`. Counts and shares only: no return, "
-        "index level, fall or rule position. Data: Yale ICF, London Investor's Monthly Manual "
-        "(non-commercial research use; raw files stay in the cache).",
+        "index level, fall or rule position. Data: private dataset P1 (not named here; raw files "
+        "stay in the local cache, never committed).",
         "",
     ]
     text += data_report(p, pr)
@@ -694,9 +721,8 @@ def setup() -> Ctx:
 HEADER = [
     "# yale-stocks-1: crash insurance of monthly `tsmom12` on London-quoted equities 1869-1926",
     "",
-    "Card: `cards/yale-stocks-1.md`. Written by `lib/yalestocks1.py`. Data: Yale ICF, London "
-    "Investor's Monthly Manual (International Center for Finance at the Yale School of "
-    "Management; non-commercial research use, raw data never committed). Only derived "
+    "Card: `cards/yale-stocks-1.md`. Written by `lib/yalestocks1.py`. Data: private dataset P1 "
+    "(London equity sections; not named here, raw data never committed). Only derived "
     "statistics appear here. Group index = chained equal-weighted mean of ordinary-share monthly "
     "total returns (price plus printed yield / 12), months with at least 5 securities; log "
     "points = 100 x natural log, rule minus holding. Cash earns 0 unless a row says otherwise.",
