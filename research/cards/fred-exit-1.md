@@ -47,4 +47,5 @@ Downloads: robots.txt and terms of every new host read before the first fetch; <
 - Step 5: data-level check only (no gate re-run): the 22 cached FRED copies of H.15 series equal
   the Board's release file on every day. Gate re-runs are follow-ups.
 - Decision: DECISIONS 2026-12-08 (no new use; deleted by 2026-12-31; verdicts stand; third-party
-  inputs flagged).
+  inputs flagged). Replaced at review: kept, not used (quarantined on disk from merge, nothing
+  deleted, owner's rule 2026-12-08), W99 re-run dropped (R99 failed); see the record, section 5.

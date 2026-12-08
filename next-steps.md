@@ -28,7 +28,7 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 - Data: never FRED or ALFRED (any host on `stlouisfed.org`, CSV or API; their terms forbid
   caching). Take each series from its publisher; rule, publisher table and Limits lines in
   `docs/data-sources.md`, "FRED and ALFRED" (fred-exit-1, DECISIONS 2026-12-08). Cached FRED files
-  get no new use and are deleted by 2026-12-31.
+  are kept, not used: quarantined on disk (only a re-source checker reads them), never deleted.
 
 ## Needs the owner's hands
 
@@ -124,7 +124,6 @@ cached NBER chapter page, no network); most wanted first.
    `oecd-mei-share-prices.csv` (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
-
 9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
    Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
    the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
@@ -140,7 +139,12 @@ cached NBER chapter page, no network); most wanted first.
    first. For first-published values (the lead's rule) also save the archived weekly releases
    as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
    asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
-11. `bea/` BEA NIPA and fixed-asset tables (fred-resource-1): apps.bea.gov's robots.txt
+11. DONE `ishares/` TLT's distribution of ex-date 2026-12-01, confirmed by the CoS browser
+   agent by eye on the iShares TLT product page at 2026-12-08 05:44 UTC (no scraping): ex-date and
+   record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
+   return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
+
+12. `bea/` BEA NIPA and fixed-asset tables (fred-resource-1): apps.bea.gov's robots.txt
    disallows scripts on the data paths (`/national/`), and the API needs a registered key. Save
    the "Download" CSVs of NIPA Tables 2.4.5 (PCE by type, monthly and annual: housing and
    utilities, PCE), 2.6 (personal income: wages and salaries, monthly), 1.1.5 and 1.1.6 (GDP,
@@ -148,7 +152,7 @@ cached NBER chapter page, no network); most wanted first.
    (private inventories), plus Fixed Assets Table 4.1 (net stock, nonresidential), from
    `https://apps.bea.gov/iTable/` (read BEA's terms page first; public domain, cite BEA). Why:
    re-source the BEA series the records took from FRED (wide-31 W48 / gate-null-4, wide-58 W95
-   W96, wide-59 W97, wide-61 W101 W102) before their FRED copies are deleted; ids and records in
+   W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined FRED copies; ids and records in
    `research/fred-resource-1.md` section 2. Parked until there.
 
 Dropped (no record needs them; say so if a lane later does):
@@ -1024,9 +1028,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
     **Done by fred-exit-1 (PR #406, DECISIONS 2026-12-08)**: FRED/ALFRED retired, no code requests
-    them, cached FRED files deleted by 2026-12-31 (see the fred-exit-1 entry under "Desktop lead
-    2026-12-07").
-  - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
+    them, cached FRED files kept, not used (quarantined on disk; see the fred-exit-1 entry under
+    "Desktop lead 2026-12-07").
+  - IN PR #403 (eng-divwire-1; DONE once merged: the next daily run stores it through
+    `corrections/dividends.csv`, figure confirmed on the issuer page, fetch list item 11). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never? (#368's
     `scripts/check-distributions.py` flags it; see eng-divcheck-1.)
@@ -1089,7 +1094,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   from its own stored history (cadence, paying months, session-of-month window) and flags an
   expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
   2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
-  - AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
+  - IN PR #403 (eng-divwire-1; DONE once merged: WARNING/NOTE lines in the daily run; TLT repaired
+    through the new correction path). AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
     blind spots in eng-divcheck-3, PR #384. Was: OWNER): wire it into the daily runner or a
     workflow (a problem line / scoreboard note when it
     exits 1)? Not done here; needs the owner's yes and the daily dry run. Part of the owner item
@@ -1317,7 +1323,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
-  - divcheck-2 merged; wiring into the runner remains an OWNER decision (decided by the agents 2026-12-07: a
+  - IN PR #403 (eng-divwire-1). divcheck-2 merged; wiring into the runner remains an OWNER decision (decided by the agents 2026-12-07: a
     warning plus the TLT repair, queued) (with the TLT
     2026-12-01 missing distribution).
   - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
@@ -1523,7 +1529,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   as before; SPY window 14-15 (was 13-15; its one session-13 month left out, deadline unchanged),
   QQQ 15-16 (was 14-16); GLD pays none. Counts unchanged. Still not wired into the runner (OWNER; decided by the agents 2026-12-07: wiring
   as a warning plus the TLT repair, queued).
-  - AGENTS (decided by the agents 2026-12-07, for the queued wiring lane. Was: OWNER (when
+  - IN PR #403 (eng-divwire-1: a young ETF is a NOTE line, not a warning). AGENTS (decided by the agents 2026-12-07, for the queued wiring lane. Was: OWNER (when
     wiring)): exit 3 also fires for a newly added ETF with fewer than 4 stored
     distributions (too little history) until it has some; treat 3 as a note, not a failure, or
     skip young tickers.
@@ -1646,7 +1652,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   agent; new "## Fetch list for the CoS browser agent" (8 items with URL, file and why; Riksbank,
   IFS, NBER non-US bonds, CBOE SPXTR dropped as unneeded). `docs/DECISIONS.md`: four dated entries; SUMMARY's "Open decisions for the owner"
   replaced by a pointer; `local.toml.example` notes `contact.toml`.
-  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
+  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets; done: insider-tell-1, PR #412, W107) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 - DONE eng-runner-1 (engineering, live daily runner, PR #395; `research/cards/eng-runner-1.md`;
@@ -1766,8 +1772,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     wide-62 (#394; 137 mechanisms, 102 gates): 137 mechanisms, 29 tested by a strategy, 103
     gates, bar 0.10 / 137 = 0.00073. The post-2008
     Canadian result (t +2.84) is noted only, no lane (searching after a fail). The IFS bill came
-    from FRED: if fred-exit-1 (#406) merges first, `r99_fetch.py` needs its guard (the raw-return
-    check without the bill gives t +0.29, so the verdict does not hinge on it).
+    from FRED (the raw-return check without the bill gives t +0.29, so the verdict does not hinge
+    on it); fred-exit-1 (#406) added `r99_fetch.py`'s guard and lists `r99-1/fred/` in its
+    quarantine inventory (kept, not used).
   - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
     for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
     and allowed sources for monthly bank and money series; Statistics Canada answers a bot
@@ -1896,6 +1903,48 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (add #410's gate if it merges first).
   - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
     noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
+- DONE strike-idleness-1 (WIDER, Lane queue 4, PR #413; `research/strike-idleness-1.md`, card
+  `cards/strike-idleness-1.md`): gate **W108 `strike-idleness`** (wide-20 P12). BLS major work
+  stoppages, days idle over the past twelve published months against the ten latest published
+  years, French Mkt-RF of m+2, wide-28 / wide-59 design: **fails**, t +0.02, ranks 18/41 shifted
+  and 21/41 IAAFT (gating); the long annual cell (708 rows from 1966) t +0.86. The sketch's
+  "monthly from 1947" was wrong: monthly only from 1981 (gate rows 1990-08 .. 2025-08). BLS
+  fetched as bulk flat files (167 KB) with the project contact read only from
+  `<private_dir>/contact.toml`; a test checks a dummy contact never appears in output, logs,
+  files or errors. Card's counting proposal: under W96's mechanism (reviewer option new).
+  Follow-ups: none for this mechanism; the contact helper in `research/lib/strike1_fetch.py` can
+  move to `src/grimstrade/` for SEC EDGAR (insider-tell).
+  - Lead's call (Desktop lead 2026-12-07, after review, reversible by the owner): W108 counted
+    under W96's mechanism (labour's claim on output as a priced risk), 0 mechanisms, +1 gate. On
+    main after #411 (W106, R106) and #416 (bsv-bar-1; 139 mechanisms, 30 tested by a strategy,
+    105 gates; #410, #412 not yet merged): 139 mechanisms, 30 tested by a strategy, 106 gates, six
+    kill-only passes (all six killed by their replications), bar 0.10 / 139 = 0.00072.
+
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
+
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
 - DONE fred-exit-1 (data compliance, PR #406; `research/fred-exit-1.md`, card
   `research/cards/fred-exit-1.md`; DECISIONS 2026-12-08; no try logged, counts unchanged): **FRED
   and ALFRED are retired.** Their terms (https://fred.stlouisfed.org/legal/) forbid storing or
@@ -1907,24 +1956,60 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   feeding about forty records; third-party series among them (BIS, OECD, IMF, WIPO, NBER,
   Eurostat, Moody's, Cboe, U. Michigan) are flagged. New loader `research/lib/fedh15.py` (Board's
   H.15 release zip): all 22 cached FRED copies of H.15 series equal it on every day. Cached FRED
-  files: no new use; deleted by 2026-12-31 (each folder earlier once re-sourced); verdicts stand.
-  - DEEPER (fred-exit-1, first): W99 (wide-60, an unreplicated kill-only pass) reads H.8 copies
-    from FRED/ALFRED: re-take H.8 from the Board's release file and re-run W99 from it before
-    R99, so the pass does not rest on FRED copies (H.8 is public domain; vintages via ALFRED have
-    no Board equivalent, so the "as known" cell needs another route or is dropped).
+  files: **kept, not used** (owner's rule 2026-12-08, "never delete data", cancels the deletion
+  first planned by the lane for 2026-12-31 and then by the lead for 2026-12-10): quarantined on
+  disk from merge, with everything derived from them; no code reads them except a re-source
+  checker comparing a replacement with the cached copy; no fetch, no new gate, replication or
+  re-run on them. Verdicts stand as historical records (no re-scoring). W99 is dead already (R99
+  failed, #405); its verdict rested on FRED-held H.8 and ALFRED copies; no W99 re-run.
+  - CODE (fred-exit-1, first): the quarantine gate in code: a `fredexit` check at each read site
+    of a FRED-origin folder that raises outside the re-source checker (about thirty read sites;
+    reader list and quarantine inventory in `research/fred-exit-1.md` section 6; `macro.py` alone
+    covers about ninety importers). Until it lands, no lane runs a module from that list.
   - DEEPER (fred-exit-1): swap `long_x`'s H.15 series to `fedh15` (truncate at 2025-11-07) and its
-    H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip) and re-run it; H.8 for
-    W99/W100; G.17/G.19 current values for W80/W81/W51.
+    H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip) and re-run it; H.8
+    for W100; G.17/G.19 current values for W80/W81/W51.
   - WIDER (fred-exit-1): BEA, Census, Labor Department, EIA and BLS replacements for W48, W61,
-    W95-W98, W101, W102, R32 (BLS needs `contact.toml`, absent 2026-12-08); third-party
-    publishers (BIS, OECD, IMF, WIPO, NBER, Eurostat) after reading their terms, with a look at
-    whether their revision archives can stand in for ALFRED vintages (W53-W56, W73, W80).
-  - CODE (fred-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users before
-    2026-12-31 (no free publisher route known; Cboe's own VIX file is cached under `cboe/`).
-  - CLEANUP (fred-exit-1, on 2026-12-31): delete every remaining FRED-origin file and the derived
-    files built from them (finding rule in `research/fred-exit-1.md` section 6); records not
-    re-sourced then get the line "inputs deleted under fred-exit-1; not reproducible from the
-    cache" (summary lane).
+    W95-W98, W101, W102, R32 (BLS reads the contact from `<private_dir>/contact.toml`, which
+    exists; a lane worktree needs an absolute `private_dir` in its own `local.toml`); third-party
+    publishers (BIS, OECD, IMF, WIPO, NBER, Eurostat) only after reading their terms, with a look
+    at whether their revision archives can stand in for ALFRED vintages (W53-W56, W73, W80).
+  - CODE (fred-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users (no free
+    publisher route known; Cboe's own VIX file is cached under `cboe/`).
+  - NOTES (fred-exit-1, summary lane): records whose FRED inputs are not re-sourced get an
+    appended dated note "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not
+    used); not re-run". Nothing is deleted.
+
+- DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
+  gate (owner theme; inputs-map-1 class 7; F1 waived by the lead, F2 with controls). W111
+  `news-uncertainty` (Baker-Bloom-Davis news-based EPU, a dictionary count with no language
+  model, ln minus its previous 60 months; French Mkt-RF of m+2; 1,180 rows 1927-2025; predicted
+  b > 0): t +2.41, rank 1/41 shifted, IAAFT 1/41 shown: **PASS (kill-only), unreplicated**.
+  Eras 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's years) +2.70, 2013-2025 +1.53; 12 months
+  +1.23; 2009 regime FLAG (easy side). Shown only: EMV (fails F2) +1.67; SF Fed sentiment
+  (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
+  no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
+  W34's or W24's): the lead decides.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W111 counted
+    under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
+    Veronesi, JFE 2013, which W27 `congress-workload` named and W75 `rule-intensity` was
+    counted under as a second dose; W111's card cites the same premium; a newspaper count is a
+    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #420
+    (141 / 30 / 110): **141 mechanisms, 30 tested by a strategy, none passed; 111 gates, seven
+    kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications,
+    W111 pending R111; bar 0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran the
+    gate from cache: t +2.40 / +2.41 / +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 in each;
+    the dose's one-year root phi_12 0.91 (persistent beneath jitter, acf-rule-1's proposed flag,
+    not a rule): both surrogate families rank it 1 and 2 anyway. No other variants of W111.
+  - DEEPER (needed, next; the mandatory replication before any further step on W111): R111,
+    carded before any number: the same design on BBD country news indices outside the US (for
+    example UK, Canada, Germany, Japan; CC BY 4.0, not cached: one small fetch from
+    policyuncertainty.com, robots and terms read first) against each country's market excess
+    return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
+    per country, fixed on its card. The card should say how it handles the common world factor
+    (country EPU and country returns both co-move with the US).
+  - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
+    measures.
 
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
@@ -1961,6 +2046,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
+- **aqr-century-bar-1 DONE (PR #421)**: AQR's Century of Factor Premia (40 style series:
+  value, momentum, carry, defensive, multi-style in six asset classes and aggregates) plus 3
+  fixed inverse-vol combinations, each on the years after its style's first publication
+  (1985-2019 starts, to 2025-10) against AQR's own TSMOM of the same class, net of stated cost
+  priors. **43 fails, no near, no pass**; best Intl stock multi-style z +3.03 (2015-2025, gross
+  4.77; post hoc, US costs on Intl stocks); 2 strong and 14 cleaner negatives, 27 too short to
+  say; `C3` trend plus styles z +1.20 net (gross +2.76). N +43 proposed (5 family search rows +
+  3 variants); no new mechanism, no gate. Record `research/aqr-century-bar-1.md`. Follow-ups:
+  (a) WIDER Intl stock selection with international costs and JKP as the independent copy;
+  (b) DEEPER measured turnover for trend plus styles on tradable series (shared with bsv-bar-1
+  (a)); (c) DEEPER AQR vintage comparison (revision effect).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): counting
+    accepted: N + 43 (5 family `search` rows = 40, plus 3 `variant` rows); the duplicate series
+    ("All Macro Carry" = "All asset classes Carry") noted, the carded 40 stay in N; defensive
+    counts under the BAB mechanism (bsv-bar-1, #416), not twice; mechanisms and gates unchanged:
+    on main after #416 **139 mechanisms, 30 tested by a strategy, none passed; 105 gates; bar
+    0.10 / 139 = 0.00072** (`note` row in `research/tries.md`). Follow-ups: (a) Intl stock
+    selection is post hoc: its own card later, low priority; (b) covered by `bsv-turnover-1`
+    (running), no new lane; (c) noted only, not queued.
+  - Review (2026-12-08): re-run from cache reproduces C3 and three single series exactly; the
+    duplicate confirmed; publication years spot-checked (OSAP SignalDoc and the journals). Merged
+    main (tries.md and ideas.md: both sides kept, main's rows first).
 
 - DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
   (#242) run as written on the RAW NBER railroad index m11005 (hand download, pinned
@@ -1996,6 +2103,43 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     diversified styles on tradable series against the repo's own `tsmom12`, measured
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
+- DONE p1-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399 (merged);
+  `research/p1-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (private dataset P1,
+  Railways, Banks, Misc ordinary shares; 20 equal-weighted sector indices, 39 segments; the pool's
+  own calendar at d = 25%: 27 falls in 10 clusters). **"Holds only as lower exposure"**: 10 of 10
+  clusters and 27 of 27 falls lost less (S 0.59 against 0.32 fixed); the per-fall timing gap
+  beats AR1/BB worlds (p 0.010 / 0.018) but the carded cluster-level gap does not (p 0.093 /
+  0.108). Fragile both ways (d = 20%: timing; price only and medians: clearly exposure only).
+  P1's government-stocks section is not equity; P1's cleaned type table is cut at
+  Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
+  No count change proposed (13 insure-check rows, 1 note).
+  - Desktop lead 2026-12-07: SUMMARY wording for the next summary lane: "London equities
+    1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing beats
+    autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown." Follow-ups
+    queued in this order (1, then 2); preference shares and debentures noted only.
+  - DEEPER (p1-stocks-1), queued 1: the stale-price check of the P1 equity index (a
+    stale-price-robust index, securities traded in the month only), carded before any return.
+  - DEEPER (p1-stocks-1), queued 2: `own_vol_70` / rule X on the P1 equity pool with #231's
+    design (the last unspent pre-1927 own-vol stock sample), after queued 1.
+  - Noted only (not queued): the same card on P1 preference shares and debentures.
+  - Data (CoS browser agent, optional): a complete copy of P1's type table would replace the
+    keyword equity filter for Misc.
+
+- **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
+  rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
+  25 indices, 8 bond markets, 25 commodities, 10 currencies; FI and COM value; FI carry; five
+  cells keep priors). Trend T 2.4-2.8 (prior 3; matches a published 2.29 and Shiller's 2.29);
+  momentum 4.4-5.5 (prior 4), value 2.3-2.4 (prior 1), seasonal 13.7-15.9 (prior 10). Re-score
+  of `trend-plus-styles-ew` vs `trend-ew`: **z +2.86 (was +3.80): below the mechanism bar 3.19**;
+  post hoc no-seasonal +3.10, also below; with book volatility measured too z +0.28. Three
+  `robustness` rows, N and counts unchanged. Record `research/bsv-turnover-1.md`. Follow-ups:
+  none needed; `trend-styles-tradable-1` NOT recommended on this evidence (optional DEEPER: FX
+  carry turnover from primary short rates; cannot change the verdict).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): PR #416's
+    near result does **not** survive measured costs; `trend-styles-tradable-1` is **dropped**
+    (the queue entry under bsv-bar-1 above is superseded). Lesson: future trend-plus-styles
+    tests measure turnover **and** book volatility from the start. Counts unchanged
+    (robustness rows only; 139 / 30 tested / 105 gates); `tries.md` note row.
 
 - DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
@@ -2056,6 +2200,130 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     **0.261-0.275**, bond **0.396-0.422**. Counts unchanged.
   - DEEPER (small, queued): re-run tally-joint-1's J3s8 fallback with the corrected W41n draws.
 
+- cache-rescue-1 (2026-12-08, IN PROGRESS): downloaded data must not be kept on GitHub, caches
+  included. Before the intraday-store Actions caches (`intraday-<run>-<attempt>`, 9 entries, about
+  1.8 MiB each, append-only snapshots) are retired, copy every entry to the desktop data folder
+  and verify it (sha256, line counts, first/last timestamps, row counts against the daily logs'
+  per-series `+N`). New one-off `workflow_dispatch` workflow `cache-rescue.yml` (main only, no
+  secrets, read-only permissions): restores an exact key, never saves, and uploads the files only
+  ENCRYPTED to a one-time public key (1-day artifact; an artifact of a public repo is readable by
+  any signed-in user). After merge: dispatch, download, decrypt, verify; then the lead decides on
+  deleting the cache entries and artifacts, and removes the workflow.
+  - Found (report only): no releases; artifacts are gitleaks SARIF only; daily logs print computed
+    weights, not bars. The `paper-trail` branch holds downloaded daily bars, rates and dividends
+    under `data/` (rule 2): needs its own lane (runner re-fetches instead of storing).
+  - Follow-up: the daily job keeps saving a new intraday cache entry each run; changing where the
+    intraday store lives is a separate runner change.
+
+- DONE `insider-tell-1` (WIDER, PR #412; `research/insider-tell-1.md`; wide-56's M5): W107
+  `insider-tell`, aggregate insider net buying (net purchase ratio of original Form 4 filings,
+  filing-date dated, SEC insider transactions data sets 2006-2025) against French Mkt-RF of m+2,
+  182 rows 2010-07 .. 2025-08: t +0.86 with the predicted sign, ranks 17/41 shifted (k 13..52,
+  wide null SD 2.01) and 14/41 phase: **dead**. Value-weighted and detrended cells have the other
+  sign; all rows 2006- t +0.02. Downloads 888 MB (79 SEC bulk zips, one request per 2 s at most;
+  the project contact read only from the private folder, never printed; a test checks it). Card's
+  counting proposal: W107 new (reviewer option W46's mechanism).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W107 counted
+    as a new mechanism (insiders' private information on corporate cash flows; distinct from
+    W46 `ipo-heat`'s issuance timing): +1 mechanism, +1 gate. On main after #405 R99, #411
+    W106 / R106 and #416 bsv-bar-1 (139 mechanisms, 30 tested, 105 gates; #410 not merged): 140
+    mechanisms, 30 tested by a strategy, 106 gates, six kill-only passes (all killed by their
+    replications), bar 0.10 / 140 = 0.00071.
+  - Raw SEC data sets cached at `<cache>/sec/insider-tell-1/2026-12-08/` (2006q1 .. 2025q3); not
+    pinned in `snaps.py` (no other lane reads them). `research/lib/insidertell1_fetch.py` holds
+    the contact-file reader (`read_contact`) a BLS lane can reuse.
+  - No gate follow-up (other windows, owner types or horizons are W107 redos).
+
+- IN PR #403 eng-divwire-1 (engineering, live daily runner; no try logged; DONE once merged):
+  (1) `scripts/check-distributions.py` moved into
+  `grimstrade.divcheck` (the script stays its command line, same exit codes); the daily run calls
+  it after storing distributions and prints `WARNING distribution check:` lines (missing month,
+  off-window row, a paying ETF with 4+ stored distributions it cannot check, unreadable record;
+  also `::warning::` annotations on Actions), `NOTE distribution check:` for a young ETF (< 4
+  stored: exit 3 expected) and a summary line with the exit code; never a problem line or a stop.
+  (2) New documented correction path (`grimstrade.corrections`, `docs/DECISIONS.md` 2026-12-07,
+  `docs/DESIGN.md`): `corrections/dividends.csv` on main, applied once by the next run (stored
+  only if the record lacks that day and it passes `dividend_problem`; never rewrites a stored row),
+  with a dated line in the append-only `ledger/corrections.jsonl`. First row: TLT 2026-12-01,
+  0.325283, pay 2026-12-04, from the issuer's distribution table read on the page by the CoS
+  browser agent on 2026-12-08 (fetch list item 11, done; no scraping). Dry run on local clones of
+  paper-trail (network refused, nothing pushed): the row and its note appear, the check goes from
+  exit 1 (TLT 2026-12 MISSING) to exit 0; `sixty_forty` +15.60 USD (+0.16%), `risk_parity`
+  +12.57 (+0.14%), `equal_weight` +3.63 (+0.04%), other books and every yardstick column
+  unchanged. Counts unchanged.
+  - CHECK (after the first daily run on the merged code): `ledger/corrections.jsonl` on
+    paper-trail holds the TLT line with outcome "stored", and the run log shows
+    "distribution check: exit 0".
+  - CACHE: the script-fetched copies whose use the sites' terms did not allow (yahoo-alt-1's
+    issuer pages: iShares TLT, SSGA distributions page and xlsx, Cboe SPY history, two Invesco
+    pages) are deleted (lead, 2026-12-08). Nothing of them was committed.
+  - CODE (low priority): the run's distribution-check lines only reach the Actions log and
+    annotations; a line in `reports/scoreboard.md` would keep them on the record.
+
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W105 counted
+    new (policy-news drift; distinct from `ann-1`'s announcement-day premium, which is about the
+    day itself). On main after #411 (money-growth-1, W106 and R106) and #416 (bsv-bar-1, BAB new): 139
+    mechanisms, 30 tested, 105 gates; with W105: 140 mechanisms, 30 tested by a strategy, 106
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 140 =
+    0.00071. Follow-up decided: ONE carded re-test
+    `policy-surprise-2` (WIDER) under W105's mechanism with a cleaner surprise measure, the USMPD /
+    Bauer-Swanson 30-minute-window surprises cached by data-wide-3 (PR #401, merged); allowed
+    because W105's card named the measurement noise in its Limits before any number; it counts
+    toward N; no further variants.
+
+- DONE policy-surprise-2 (DEEPER, the one carded re-test of W105; PR #418;
+  `research/policy-surprise-2.md`): W109 `policy-surprise-drift-hf`, W105's outcome, window,
+  sign and 253 events on the USMPD 30-minute statement surprise (SF Fed `mps.R` method rebuilt
+  on train rows; cached by data-wide-3): **fails**, t -0.71 (predicted < 0), ranks 14/41 shifted
+  calendars and 12/41 same-weekday days (both with the true surprise carried to the placebo
+  day). Shown: Bauer-Swanson -0.90, day-0 reaction -2.37; power too low to see a drift as large
+  as the day-0 move (t about -0.5). Proposal: W109 under W105's mechanism (+0 / +1); with W105
+  as proposed, on main after R99: 138 / 105 / 0.00072. Downloads 0 bytes. The class is closed for daily outcomes
+  (lead's brief): no further surprise series, windows or maturities.
+  - Merge order: #418 contains #410 (policy-surprise-1); merge #410 first, or review it inside
+    #418.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W109 counted
+    under W105's mechanism (+0 / +1); W105 counted new (#410's call). On main after R99 (137 /
+    29 / 103 / 0.00073): 138 mechanisms, 29 tested by a strategy, 105 gates, six kill-only
+    passes (all killed), bar 0.10 / 138 = 0.00072 (#411-#413 not merged at review, not
+    included). Class closed for daily outcomes. The carried-dose placebo change is accepted
+    (carded before any number).
+
+- DONE fed-text-1 (WIDER, new input class: central-bank text; PR #420; `research/fed-text-1.md`;
+  F1 waived by the lead): (A) calendar of FOMC statements (247, 1994-2026) and minutes (270)
+  dated by real release (statements by release URL date; minutes by the Board's own
+  "Released" labels, all 270; never the meeting day) in
+  `research/results/fed-text-1-calendar.csv`; 239 statement texts fetched from federalreserve.gov
+  (public domain, 15 MB, cache only). (B) W110 `fed-text-tone`: tone change of 222 scheduled
+  statements (fixed word list on the card, no language model) against the 20-year par bond
+  excess return over days +2..+20: **fails**, t -0.01, ranks 37/41 and 27/41; shown cells abs(t)
+  <= 1.39. Post hoc: the tone follows the bond's move in the weeks before the statement.
+  Proposal: W110 under W105's mechanism; on main after #411 with W105 new: 139 / 107 / 0.00072.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W110 counted
+    under W105's mechanism (policy-news drift), +1 gate; W105 counted new as #410 proposes. On
+    main after #416 (139 / 30 / 105), plus W105 and W110: 140 mechanisms, 30 tested by a
+    strategy, 107 gates, six kill-only passes, all six killed by their replications, bar
+    0.10 / 140 = 0.00071 (108 gates if W109, #418, merges first). The class is closed: no more
+    word lists, windows or tone formulas on FOMC texts. The backward-shift lesson is a dated
+    lesson note in `research/protocol.md` (no rule change). The cached TLT file's host mention
+    stays as is until the CoS rules (data-audit-1).
+  - Lesson (for any text-dose card): backward-shifted placebo windows are not a null for a dose
+    fixed at a date; use forward shifts beyond the true window or same-weekday draws.
+  - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
+    shifts); expect a null.~~ Closed by the lead's call (class closed).
+
 - DONE fred-resource-1 (data compliance, PR #414, builds on #406; `research/fred-resource-1.md`,
   manifest `research/fred-resource-1-manifest.csv`; no try row, counts unchanged): 67 FRED ids
   re-taken from their publishers through `research/lib/fredsub.py` (keyed by the FRED id): Board
@@ -2069,11 +2337,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
   revisions). The FRED copies are kept, not used (owner data rule); record section 7 lists
   the folders no code reads any more and those still read for inputs not re-sourced.
-  - DEEPER: ALFRED vintages from primary archives (record section 5): W99/W100 from the H.8
-    release archive, W51 family from the G.19 archive, macro.py's vintages (private dataset P6
-    once ruled on, or release archives; card first: vintage dates shift); until rebuilt their
-    as-known cells are "not reproducible from primary sources: vintages retired".
-  - WIDER: BEA series via the CoS browser (fetch list item 11); third-party re-source where the
+  - DEEPER: ALFRED vintages from primary archives (record section 5): W100 from the H.8 release
+    archive (W99 is dead, no re-run), W51 family from the G.19 archive, macro.py's vintages (the
+    Philadelphia Fed real-time data set, open, or release archives; card first: vintage dates
+    shift); until rebuilt their as-known cells are "not reproducible from primary sources:
+    vintages retired".
+  - WIDER: BEA series via the CoS browser (fetch list item 12); third-party re-source where the
     terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
     hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
@@ -2110,7 +2379,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    fetched by hand; insurance Too few falls (1 fall), own-vol P4+ not confirmed, not contradicted.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
-   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
+   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (DONE 2026-12-08, strike-idleness-1, W108 dead; was still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    ~~skip it unless the owner provides a generic project contact.~~ UNPARKED 2026-12-07, queued as
    a lane: the contact is the project address in `<private_dir>/contact.toml` (key
