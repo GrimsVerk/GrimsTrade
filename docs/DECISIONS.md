@@ -2,6 +2,20 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (desktop lead's call after the review of PR #408, lane `inputs-map-1`; owner theme
+  2026-12-08: test new kinds of input): **F1 (wide-11, "not announced") is waived for
+  information-class lanes taken from `research/inputs-map-1.md`.** Each such card must instead
+  (i) state the economic channel by which a public input could still predict (slow diffusion,
+  limits to arbitrage, a time-varying risk premium) and (ii) keep the placebo / shifted-calendar
+  gate and the family bar unchanged; every waived test counts toward N like any other. F2 is
+  not waived. Not retroactive: earlier F1 rejections stay as recorded. "Text channel dead
+  (W34)" is read from now on as "one weak test (W34)" (dated note appended to
+  `research/panic-words-1.md`; history not edited). Queue: `policy-surprise-drift`,
+  `money-growth-gate`, `fed-text-tone` (after data-wide-3 finds an allowed source for statement
+  texts dated by release), `return-expectations`, `news-uncertainty-count`. For
+  `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
+  FRED DGS2 (FRED use under review by lane `fred-exit-1`).
+
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
   decide and do properly (card or design note, the documented daily dry run for runner or
@@ -59,6 +73,89 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   (`research/regime-null-1.md`). `pre_window_check` reproduces those three numbers exactly on
   W86 through wide53's own fit. Tests (`tests/test_gatenull6.py`) show wide53's and wide55's
   verdict code gives byte-identical results with and without the line.
+
+- 2026-12-07 (agents' call under the owner's rule of 2026-12-07, built by lane `eng-ownvol-1`;
+  answers the `own_vol_70` forward-record item of ownvol-gap-1, #357): **the reports show
+  `own_vol_70`'s fixed-70% stretch apart and count its own-vol record from its first decision
+  with an active sigma.** Reports only (`report.py`, `weekly.py`): the rule (`own_vol.py`, its
+  fingerprint), the record branch, `report.live_results`, `state/portfolio.json` and the daily
+  reconcile are unchanged. (1) Label: while the book's decisions read "no sigma yet" or
+  "warm-up", its row in `scoreboard.md`, `weekly.md` and `backtest.md` is "own_vol_70 (fixed
+  70%)" (weekly: "Trend at a fixed 70% (own-vol not active yet)"), with a note saying what the
+  stretch is. That row is scored (return, Sharpe, drawdown) but has no deflated Sharpe, is not
+  in the spread of Sharpes the other rows are deflated with, is not judged against the
+  yardsticks and is not counted among the weekly page's judged strategies. (2) Record start:
+  **the in-force time of the book's first decision whose reason shows an active sigma**
+  ("(sigma x%, k ...)", a kept share included), not the first whole month with a sigma. From
+  then on the row `own_vol_70` is the book restarted with fresh cash at that time (as the
+  yardsticks are, `report.restarted`), and its yardsticks restart there too; the fixed row is
+  the book's own record to the end of the day before. Everything after the start counts, a later
+  decision without a sigma included (none is expected: the sigma window only moves forward). Why
+  the first decision, not the first whole month: the share is set per month from a sigma that
+  either exists for the whole month or not at all, so in normal running the first active
+  decision is the month's first decision and the two definitions coincide; they differ only
+  when a decision was missed or the code changed mid-month, and then the rule truly runs from
+  that decision, so dropping its days would throw away real record for nothing (the forward
+  Sharpe is a daily measure and needs no month alignment). The backtest replay over the stored
+  bars (from 2024-12) is labelled fixed 70% while the book has no sigma on the last stored day
+  (the replay then never had one). Tested in `tests/test_ownvol_report.py` (sigma starting
+  mid-month). Counts unchanged: no try, gate or mechanism.
+
+- 2026-12-07 (lane `eng-runner-1`, agents' call under the owner's 2026-12-07 rule; source
+  change noted for the record): **the ETF bars have no fallback source any more: the Stooq
+  fallback is removed.** Why: `stooq.com/robots.txt` disallows every agent but two search
+  engines, and the runner asked it on every run that found no new session at Yahoo (it answered
+  Actions with a bot-check page and never served a stored row: 0 `stooq` lines in
+  `data/sources.jsonl`; yahoo-alt-1, `docs/yahoo-alternatives.md`). A disallowed use is not kept.
+  Failure policy unchanged (2026-11-25 entry, `run_daily` docstring): Yahoo failing for an ETF is
+  one problem line (`SPY: all sources failed: yahoo: ...`), nothing is stored for it, the rest
+  of the run goes on and the job exits 1; an empty Yahoo answer is "nothing new" and no other
+  host is asked; after two missed sessions the overdue line names the stall. Yahoo itself stays
+  the ETFs' only source until a replacement is decided (its robots.txt conflict is open, see
+  `next-steps.md`).
+
+- 2026-12-07 (lane `eng-runner-1`, same rule; replaces the source rules of the 2026-11-24 entry,
+  "second bill-rate source"; source change noted for the record): **the cash rate comes from the
+  US Treasury's Daily Treasury Bill Rates CSV (primary) and the Fed's H.15 (fallback); Yahoo
+  `^IRX` is no longer asked.** Why: the Yahoo chart API's robots.txt disallows all agents.
+  Treasury: `home.treasury.gov` robots.txt "Allow: /", a US government work (public domain), the
+  site policy sets no reuse limit. Fed: `www.federalreserve.gov` has no robots.txt (404); the
+  Board's website policy: "information on Board's website is in the public domain and may be
+  copied and distributed without permission. Please cite to the Board as the source". FRED is
+  not used (its terms forbid scraping and storing), nor the Data Download Program (its custom
+  builder was retired 2026-11-12, its packages go 2027-03-31, the pages 2027-07-01).
+  - Convention: the **bank discount rate of the 13-week (3-month) bill, in percent**, as `^IRX`
+    quoted it. Treasury column "13 WEEKS BANK DISCOUNT" (not the coupon equivalent beside it);
+    H.15 series `RIFSGFSM03_N.B`, "3-month Treasury bill secondary market rate, discount basis",
+    from the release file `releases/h15/data/FRB_h15_xml.zip` (about 4 MB, the release's whole
+    history; read as a stream, only status "A" observations). Stored as published (two
+    decimals); **no conversion**.
+  - Rules (`rates.fetch`): the Treasury first; H.15 only when the Treasury lacks a settled
+    weekday since the newest stored rate, and only for those days; the Treasury wins a day both
+    have. Problem lines as before with the roles swapped: `rates not fetched: ...` only when
+    neither answered; a session missing before the newest stored row while H.15 failed is said
+    ("a holiday, or a gap that stays"). Store format, settling, append-only and the per-row
+    source log (`"source":"treasury"` or `"h15"`) unchanged. Stored rows are never rewritten:
+    the record's `rates.csv` is Yahoo `^IRX` to 2026-12-04 (plus two Treasury days, 2025-01-09
+    and 2026-04-03) and Treasury/H.15 from the next session on.
+  - How the series agree (stored `^IRX` rows read from `paper-trail` as they are, no new Yahoo
+    request; Treasury CSVs 2024-2026 and the H.15 zip fetched 2026-12-07):
+
+    | a minus b | days (2024-12-11 to 2026-12-03) | mean | median | SD | largest | within 0.03 | within 0.05 |
+    |---|---|---|---|---|---|---|---|
+    | stored `^IRX` minus Treasury 13-wk discount | 492 | -0.0127 | -0.0100 | 0.0096 | 0.080 | 93.9% | 99.4% |
+    | stored `^IRX` minus H.15 3-month discount | 492 | -0.0127 | -0.0100 | 0.0096 | 0.080 | 93.9% | 99.4% |
+    | Treasury minus H.15 | 494 | 0 | 0 | 0 | 0 | 100% | 100% |
+    | stored `^IRX` minus Treasury coupon equivalent | 492 | -0.106 | -0.105 | 0.014 | 0.190 | 0% | 0% |
+
+    Level difference recorded: the new series sits **about 0.013 percentage points above**
+    `^IRX` (last 30 common days: 0.016), i.e. idle cash earns about 1.3 basis points a year
+    more from the switch on; small against every other assumption in the cash rate. The two new
+    sources are the same quotes (identical on every common day), so which one fills a day does
+    not matter. Days only `^IRX` had: Columbus and Veterans Day (bond market closed) and
+    2026-12-04 (Treasury and H.15 not yet published on 2026-12-07 at 21:00 UTC: both can lag a
+    business day or more; the gym carries the last rate forward meanwhile). Days only the
+    Treasury has: bond-market sessions with the stock market closed (2025-01-09, 2026-04-03).
 
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
@@ -370,7 +467,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     below) already uses the new share; a Friday's weights count once its ETF close is stored, so
     the late run due Thursday keeps the week before's (tests cover both); between resets the gym
     holds share x weights (1% band) instead of letting the share drift.
-- 2026-11-24 (second bill-rate source; #61 open question 3, decisions-1 A2c): The cash rate gets
+- 2026-11-24 (second bill-rate source; #61 open question 3, decisions-1 A2c; **source rules
+  replaced 2026-12-07**: Treasury primary, H.15 fallback, no Yahoo, see that entry): The cash rate gets
   a fallback: the US Treasury's Daily Treasury Bill Rates (home.treasury.gov, keyless, public
   domain, one CSV per year: `daily-treasury-rates.csv/<year>/all?type=daily_treasury_bill_rates`),
   column "13 WEEKS BANK DISCOUNT". The bank discount rate, not the coupon-equivalent column
@@ -442,7 +540,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   every backtest in the literature credits it; a book that sits in cash (e.g. trend models out
   of trend) looked worse than it would be. The rules, the same for the live record and backtests
   (`gym.simulate(rates=...)` is the one place interest is computed):
-  - Rate: Yahoo's `^IRX` daily close (keyless, the same chart API as the ETF bars), the 13-week
+  - Rate (sources since 2026-12-07: the Treasury and H.15, same convention; entry of that day):
+    Yahoo's `^IRX` daily close (keyless, the same chart API as the ETF bars), the 13-week
     bill's discount rate in percent, used as an annual rate. A discount rate is a little below
     the bill's true yield (about 0.1 percentage point at 4%), which roughly pays for a T-bill
     fund's fee: the cautious side. A rate below zero is used as zero (US brokers and bill funds
