@@ -98,10 +98,10 @@ rank 16 of 41.
 
 **W107: proposed new mechanism** (insiders' private information about corporate cash flows, read
 from their own-money trades; no gate read insider trades). Reviewer option: W46 `ipo-heat`'s
-mechanism (insiders' market timing through issuance). As proposed, on `main` at launch (137
-mechanisms, 100 gates): **138 mechanisms, 29 tested by a strategy, none passed; 101 gates, six
-kill-only passes; bar 0.10 / 138 = 0.00072** (W105, W106 held by parallel lanes may land first;
-recount at merge).
+mechanism (insiders' market timing through issuance). As proposed, on `main` at the merge of
+`origin/main` (137 mechanisms, 102 gates after wide-62's W103 and W104): **138 mechanisms, 29
+tested by a strategy, none passed; 103 gates, six kill-only passes; bar 0.10 / 138 = 0.00072**
+(W105, W106 held by parallel lanes may land first; recount then).
 
 ## Follow-ups
 

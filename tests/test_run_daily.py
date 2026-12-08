@@ -75,7 +75,9 @@ def test_daily_runs_build_an_append_only_record(tmp_path: Path) -> None:
     assert "Backtest" not in board
     backtest = (tmp_path / "reports" / "backtest.md").read_text()
     assert backtest.startswith("# Backtest (hindsight, NOT the record)")
-    assert all(f"| {name} |" in backtest for name in LIVE)
+    # A book still in its fixed stretch shows under its label (DECISIONS 2026-12-07).
+    shown = [report.fixed_name(n) if n in report.WARM_UP else n for n in LIVE]
+    assert all(f"| {name} |" in backtest for name in shown)
 
 
 def test_a_failing_source_is_reported_but_the_rest_still_runs(tmp_path: Path) -> None:
