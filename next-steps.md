@@ -876,7 +876,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   pricing t +0.21. Gate W124 (card label W-new); lead's call: NEW mechanism (slow diffusion of real-activity news),
   +1 mechanism, +1 gate. No count section; the summary lane recounts. Post-2009 cell (t +2.13) and backward
   shifts are post hoc, not leads. No follow-up proposed (do not redo).
-- IN PROGRESS 2026-12-08 register-redact-1: sha-keyed redaction of a now-private research key in the generated register (main) and the paper-trail research floor, built on trail-privacy-1 (#485); branch register-redact-1
+- IN PROGRESS 2026-12-08 register-redact-1: sha-keyed redaction of a now-private research key in the generated register (main) and the paper-trail research floor, built on trail-privacy-1 (#485); branch register-redact-1 (PR #501 draft; code, tests, regenerated register and DECISIONS pushed; remaining: dry runs, record research/register-redact-1.md, full suite, mark ready)
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
