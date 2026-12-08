@@ -187,7 +187,7 @@ Code: `research/lib/tankanapi1.py`, never run by tests. Steps, in order: `manife
   the end of the survey month to release: March, June and September surveys 1-3 days after
   (median 1; one September survey, 2010, one day before the month ended). December surveys
   15-18 days **before** the month ended (released on 13-16 December). Release time is always
-  8:50 a.m. JST, before the Tokyo open. Dates for the next 12 months are announced around the
+  8:50 a.m. JST, before the Japanese market opens. Dates for the next 12 months are announced around the
   end of June and December.
 - **Before 2004: no online release archive was found.** Early surveys were in other months: the
   FAQ chronology dates surveys to May 1974, May 1983, Nov. 1989 ("corresponding to the present
