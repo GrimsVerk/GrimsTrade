@@ -847,7 +847,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
   the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
   - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
-- IN PROGRESS 2026-12-08 ip-asknown-1: as-known industrial-production gate outside the US on the OECD MEI real-time vintages (W83 design); branch ip-asknown-1
+- ip-asknown-1 (2026-12-08, DONE, PR #475): W83 `slow-variance-load` outside the US on industrial
+  production as known in OECD Main Economic Indicators (Dallas Fed real-time vintages), 17 markets,
+  JKP daily returns, 2,034 rows 1986-11..1999-01: FAILS, wrong sign (DK t +0.24; calendar rank 32/41,
+  phase rank 24/41). Proposal: +1 gate under W83's mechanism, id W-new (lead assigns); gate row only
+  in gate-null.md. Record `research/ip-asknown-1.md`. No follow-ups in this class.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
