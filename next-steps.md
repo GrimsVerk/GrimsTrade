@@ -1594,6 +1594,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
 
+- DONE r99-1 (DEEPER, PR #405; `research/r99-1.md`): R99, the replication of W99
+  `bank-safe-share` fixed on its card before any number. Country by a carded rule (most
+  pre-2009 rows among keyless, script-allowed sources): Canada (Bank of Canada Valet chartered
+  bank assets: Government of Canada securities / total C$ assets; French local market return
+  minus the IFS / BoC T-bill), W99's dose, lag, controls and gate unchanged, 374 rows 1977-11 ..
+  2008-12: **FAIL, t +0.60, rank 21/41 shifted, 14/41 phase surrogates (gating). W99 is dead**,
+  as W32, W36, W45, W53, W73. Post-2008 rows shown: t +2.84 (n 141), the other sign from the
+  US's -1.77; noted only. Downloads 5.2 MB. Proposed count: R99 one more gate, 137 mechanisms /
+  101 gates / bar 0.00073; six kill-only passes, each killed by its replication.
+  - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
+    for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
+    and allowed sources for monthly bank and money series; Statistics Canada answers a bot
+    check; BoE IADB is robots-disallowed; Norges Bank bank balance sheets are annual only.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale

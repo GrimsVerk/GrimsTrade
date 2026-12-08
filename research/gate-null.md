@@ -1578,3 +1578,19 @@ killed by their replications, W99 pending its replication R99 (queued as a lane,
 any number: another country's bank government-securities share against that market, pre-2008
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
+
+## Count after R99 (r99-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; replication of W99, counted as a gate as R32, R36, R45, R53 and R73 were)
+
+R99, the replication of W99 `bank-safe-share` fixed on its card before any number (country by
+a carded rule: the most pre-2009 gate rows among keyless, script-allowed sources): Canada's
+local market excess return of month m+2 (French international `Canada.Dat` local value-weight
+return minus the IFS / BoC T-bill) on ln(Government of Canada securities / total Canadian-dollar
+assets of chartered banks, Bank of Canada C3) of month m minus its mean over m-120 .. m-1;
+controls c12, c1, rv (from monthly returns); NW 2; 374 monthly rows 1977-11 .. 2008-12; predicted
+b > 0) **fails**: b +0.36, t +0.60; rank of t 21 of 41 earlier-dose calendars (median +0.58, SD
+0.42) and 14 of 41 phase surrogates (gating, acf1 0.982, end gap 0.22; IAAFT 12 shown). **W99 is
+dead.** Post-2008 rows shown (decide nothing by the card): t +2.84, n 141, the other sign from
+the US's post hoc -1.77. Downloads 5.2 MB; no Yahoo request. **137 mechanisms, 29 tested by a
+strategy, none passed; 101 gates (main's 100 plus R99), six kill-only passes (W32, W36, W45, W53,
+W73, W99), each killed by its replication; family bar p < 0.10 / 137 = 0.00073.** Record
+`r99-1.md`.
