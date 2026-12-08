@@ -1,6 +1,0 @@
-{"corporate_actions": {"cash_dividends": [
-  {"id": "a1", "symbol": "TLT", "rate": 0.3123, "special": false, "foreign": false, "process_date": "2026-11-06", "ex_date": "2026-11-02", "record_date": "2026-11-02", "payable_date": "2026-11-06"},
-  {"id": "a2", "symbol": "TLT", "rate": 0.325283, "special": false, "foreign": false, "process_date": "2026-12-05", "ex_date": "2026-12-01", "record_date": "2026-12-01", "payable_date": "2026-12-05"},
-  {"id": "a3", "symbol": "TLT", "rate": 0.33, "special": false, "foreign": false, "process_date": "2027-01-06", "ex_date": "2026-12-31", "record_date": "2026-12-31", "payable_date": "2027-01-06"},
-  {"id": "a4", "symbol": "SPY", "rate": 1.9, "special": false, "foreign": false, "process_date": "2026-10-31", "ex_date": "2026-09-18", "record_date": "2026-09-18", "payable_date": "2026-10-31"}
-]}, "next_page_token": null}

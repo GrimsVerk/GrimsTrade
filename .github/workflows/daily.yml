@@ -27,10 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # data-exit-1 (docs/data-sources.md, "The runner's data path"): the Actions secret
-    # MARKETDATA_API_KEY switches ETF bars, distributions and ETF hours to the licensed vendor,
-    # the bill rate to the Treasury only, and keeps vendor numbers off paper-trail (a private
-    # Actions cache holds them; the branch gets their digests). Not set: every "private" step
-    # below is skipped and the job runs exactly as before.
+    # MARKETDATA_API_KEY switches ETF bars, distributions and ETF hours to private data source P2
+    # (its endpoints in the secret MARKETDATA_API_CONFIG), and keeps its numbers off paper-trail
+    # (a private Actions cache holds them; the branch gets their digests). Not set: every
+    # "private" step below is skipped and the job runs exactly as before.
     env:
       PRIVATE_RECORD: ${{ secrets.MARKETDATA_API_KEY != '' }}
     steps:
@@ -72,6 +72,7 @@ jobs:
         id: run
         env:
           MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
+          MARKETDATA_API_CONFIG: ${{ secrets.MARKETDATA_API_CONFIG }}
         run: uv run --no-dev python -m grimstrade.run_daily --root trail
       - name: Move the private record files out of trail/
         id: private-split
@@ -146,6 +147,7 @@ jobs:
         timeout-minutes: 5
         env:
           MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
+          MARKETDATA_API_CONFIG: ${{ secrets.MARKETDATA_API_CONFIG }}
         run: uv run --no-dev python -m grimstrade.run_daily --root trail --intraday intraday
       - name: Save the intraday store
         if: "!cancelled() && steps.intraday.outcome == 'success'"

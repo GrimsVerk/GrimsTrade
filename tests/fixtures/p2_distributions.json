@@ -1,0 +1,6 @@
+{"corporate_actions": {"cash": [
+  {"symbol": "TLT", "rate": 0.25, "ex_date": "2026-11-02"},
+  {"symbol": "TLT", "rate": 0.26, "ex_date": "2026-12-01"},
+  {"symbol": "TLT", "rate": 0.27, "ex_date": "2026-12-31"},
+  {"symbol": "SPY", "rate": 1.5, "ex_date": "2026-09-18"}
+]}, "next_page_token": null}

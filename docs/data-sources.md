@@ -1,67 +1,67 @@
 # Data sources for GrimsTrade
 
-## The runner's data path (design, lane `data-exit-1`, 2026-12-07)
+## The runner's data path (design, lane `data-exit-1`, 2026-12-07; vendor-neutral 2026-12-08)
 
 Status: built and **dormant**. Nothing changes until the Actions secret `MARKETDATA_API_KEY` is
-set; with it absent the daily job runs exactly as before (dry run below). Why it exists:
-`query1.finance.yahoo.com`'s robots.txt disallows all agents (lead call 2026-12-07) and Yahoo's
-terms forbid building a database from its data and redistributing it (DECISIONS 2026-11-13);
-`docs/yahoo-alternatives.md` (yahoo-alt-1) found no keyless allowed source for ETF daily bars. The
-owner's rule of 2026-12-07: data sources only as robots.txt and the terms allow, never keep a
-disallowed use. So this is the allowed setup, ready for the owner to switch on with one account.
+set; with it absent the daily job runs exactly as before (dry run below). Why it exists: the
+keyless source the runner uses for ETF bars disallows scripts in its robots.txt and its terms
+forbid building a database from its data (lead call 2026-12-07; DECISIONS 2026-11-13), and
+yahoo-alt-1 found no keyless allowed source for ETF daily bars. The owner's rule of 2026-12-07:
+data sources only as robots.txt and the terms allow, never keep a disallowed use. So this is the
+allowed setup, ready for the owner to switch on with one account.
+
+Owner rules of 2026-12-08 that shape it: never delete data; downloaded data never goes on GitHub
+(`paper-trail` included); a source that is not fully free and open is never named on GitHub,
+only by its opaque id. The account-and-key feed here is **private data source P2**: its name,
+host, endpoints, plan and licence text are in the private registry, not in this repo.
 
 ### What the runner needs and where each comes from
 
 | Need | Today (secret absent) | With `MARKETDATA_API_KEY` |
 |---|---|---|
-| ETF daily bars SPY, QQQ, GLD, TLT (raw, split-adjusted, not dividend-adjusted) | Yahoo chart API, Stooq fallback | **Alpaca Market Data API**, free Basic plan: `/v2/stocks/{sym}/bars?timeframe=1Day&adjustment=split&feed=sip`, each request ending 20 min before now (free plan: SIP history only if `end` is 15+ min old). No Stooq, no Yahoo. |
-| ETF distributions (per unit, ex-date) | Yahoo `events=div` | **Alpaca** corporate actions: `/v1/corporate-actions?types=cash_dividend`, `rate` on `ex_date`; ex-dates after today are left out. |
-| BTC, ETH daily bars | Kraken OHLC, Coinbase fallback (keyless) | unchanged |
-| 13-week T-bill rate | US Treasury Daily Bill Rates CSV, Fed H.15 for days the Treasury lacks (eng-runner-1, #395; no Yahoo) | unchanged (both public domain) |
-| ETF 1-hour bars (collected, never read by trading or scoring) | Yahoo 1h chart | **Alpaca** `timeframe=1Hour`, same feed and adjustment |
-| crypto 1-hour bars, Kraken Futures funding and open interest | Coinbase, Kraken Futures (keyless) | unchanged |
+| ETF daily bars SPY, QQQ, GLD, TLT (raw, split-adjusted, not dividend-adjusted) | today's keyless sources (`sources.SOURCES`) | **P2**, free tier: consolidated daily bars, split-adjusted, each request ending 20 min before now (the free tier serves consolidated history only for requests ending 15+ min ago). No keyless ETF source. |
+| ETF distributions (per unit, ex-date) | today's keyless source | **P2**: cash distributions per unit on the ex-date; ex-dates after today are left out. |
+| BTC, ETH daily bars | the crypto exchanges (keyless) | unchanged |
+| 13-week T-bill rate | US Treasury Daily Bill Rates CSV, Fed H.15 for days the Treasury lacks (#395) | unchanged (both public domain) |
+| ETF 1-hour bars (collected, never read by trading or scoring) | today's keyless source | **P2**, 1-hour bars, same feed and adjustment |
+| crypto 1-hour bars, futures funding and open interest | the crypto exchanges (keyless) | unchanged |
 
-Issuer distribution files (the brief's first choice for distributions) were checked by
-yahoo-alt-1 and are not usable for all three payers: SSGA's xlsx (SPY) says it "may not be
-reproduced, copied or transmitted ... without ... express written consent"; BlackRock's terms
-(TLT) forbid "any robot, spider ... automatic device ... to search, monitor or copy this
-Website"; Invesco (QQQ) publishes no documented file. GLD pays none. So no issuer allows
-scripted reading for all three payers (robots.txt alone is not enough: BlackRock's robots.txt
-allows the product pages, its terms do not), and this design fetches **nothing** from any
-issuer site (lane data-exit-1 made no request to ishares.com, ssga.com or invesco.com and cached
-nothing from them). SEC filings are no daily route either: fund reports list distributions
-semi-annually, weeks late. So distributions come from the same licensed vendor as the bars,
-whose licence covers automated use.
+Fund issuers' distribution files were checked by yahoo-alt-1 and are not usable for all three
+payers (a consent clause, a ban on automated reading in the terms, no documented file; GLD pays
+none), so this design fetches **nothing** from any issuer site. SEC filings are no daily route
+either (semi-annual, weeks late). So distributions come from the same licensed source as the
+bars, whose licence covers automated use.
 
-### Why Alpaca (licences read 2026-12-07; robots.txt of every host read first)
+### Why P2 (licences read 2026-12-07; robots.txt of every host read first)
 
-| Vendor, free plan | Automated daily use | Storing | Publishing derived results | Fit |
-|---|---|---|---|---|
-| **Alpaca** Basic (Master Market Data Services User Agreement, last updated 2026-10-19, linked from [alpaca.markets/disclosures/market-data](https://alpaca.markets/disclosures/market-data); [market data FAQ](https://docs.alpaca.markets/docs/market-data-faq)) | API made for it; 200 calls/min; SIP history since 2016 when `end` is 15+ min old | allowed while the agreement runs; delete "stored and historical copies" within 5 business days of termination | 6(b): an individual "may use Market Data solely for your personal, non-commercial purposes; ... you may not Redistribute Market Data." 6(c): "You may create and use Customer Output for any lawful purpose", Customer Output being works that "do not contain Market Data and cannot be used to identify, recalculate, reverse engineer or substitute for Market Data." | **chosen**: the only licence that says in writing what we may publish |
-| Tiingo free ([docs, permitted use](https://www.tiingo.com/documentation/general/overview)) | 50 req/h, 1,000/day; best data fit (raw OHLC, `divCash` on the ex-date, `splitFactor`, one token) | personal use | "For Basic and Power accounts, data is for internal and personal use only. You may not redistribute the data in any form." Derived results not addressed; the terms page answered 403 | runner-up (switch vendor if Alpaca's SIP entitlement fails) |
-| Massive (Polygon) Basic ([market data terms](https://massive.com/legal/market-data-terms-of-service)) | 5 calls/min, 2 years, end-of-day | "store" for "your own personal, non-business and non-commercial use" | 5(c): may not "Share, redistribute, publish ... make it available to anyone else" | unclear on publishing; history barely reaches the record's start |
-| Twelve Data Basic ([terms](https://twelvedata.com/terms)) | 800 credits/day | caching only "within permitted timeframes" | derived data allowed if it "cannot be reverse-engineered" | no: distributions not on the free plan |
-| EODHD free ([terms](https://eodhd.com/financial-apis/terms-conditions)) | 20 calls/day, 1 year | private, non-commercial | no "redistributing, displaying" | no: 1 year, no headroom |
-| Marketstack free ([pricing](https://marketstack.com/pricing)) | 100 requests/month | - | - | no: 100 a month is under the daily need |
+Six free tiers of account-and-key vendors were compared (the comparison is in the private
+registry). P2 was chosen because its licence is the only one that says in writing what may be
+done with results derived from its data. In short (exact clauses in the private registry):
+- personal, non-commercial use; storing allowed while the agreement runs;
+- no redistribution of its market data, which includes any derived data that can be used to
+  identify or recalculate it, in any form, delayed or aggregated;
+- own outputs (analyses, signals, research) may be used and published for any lawful purpose if
+  they contain none of its data and cannot be used to identify, recalculate, reverse engineer or
+  substitute for it, subject to any restriction in its product terms (not read yet);
+- its data must not be made available to AI tools nor used to train, fine-tune, evaluate or
+  distill any AI tool or machine-learning model;
+- on termination, stored copies must be deleted within a few business days.
 
-Crypto: Kraken's terms ([legal](https://www.kraken.com/legal), 2026-12-01) let its content, which
-includes "our pricing data", be used "only for approved purposes as permitted by us and for your
-own benefit" and forbid redistribution; its API page asks permission only for "non-personal
-commercial use of data from publicly accessible endpoints". Coinbase's Market Data Terms answered
-403 again (unread; unclear counts as no for publishing). Fetching both by script for our own use
-fits; publishing their raw prices does not, so the private record below covers crypto bars too.
+The runner-up (another vendor's free tier, also in the registry) is the switch if P2's
+consolidated feed is refused. The crypto exchanges' terms let their prices be fetched for our own
+use but forbid redistribution, so the private record below covers crypto bars too.
 
-Alpaca points to watch, each checked on the first run with the secret:
-- **SIP entitlement of a paper-only account.** Alpaca's paper-trading page says a paper-only
-  account is "only entitled to receive and make use of IEX market data", while the market-data FAQ
-  says historical SIP is free once `end` is 15+ min old. The code asks `feed=sip` only and has
-  **no IEX fallback** (IEX-only bars have other opens and closes than the consolidated tape). If
-  SIP is refused, the ETF fetch fails like a source that is down (problem lines, nothing stored),
-  and the fix is to switch the vendor to Tiingo (follow-up), not to accept IEX.
-- **AI tools** (agreement 9(i)): the vendor's data must not be fed to AI tools. The private store
-  lives only inside Actions caches of this repo; no agent reads it, and research never uses it.
-- **Termination**: if the account is closed, the private store must be deleted within 5 business
-  days (delete the `record-private-*` caches; the digests on `paper-trail` stay).
+Points to watch, each checked on the first run with the secret:
+- **Consolidated feed for a free account.** One P2 page says free accounts get only a
+  single-exchange feed, another that consolidated history is free once 15+ min old. The code asks
+  for the consolidated feed only and has **no single-exchange fallback** (such bars have other
+  opens and closes). If refused, the ETF fetch fails like a source that is down (problem lines,
+  nothing stored), and the fix is the runner-up vendor (follow-up), not the single-exchange feed.
+- **AI tools**: P2's data must not reach AI tools or ML training. The private store lives only
+  inside Actions caches of this repo; no agent reads it, research and the RL work never use it.
+- **Termination** clashes with the owner's rule "never delete data": the licence would require
+  deleting the private store within days of closing the account. Owner's call before any
+  termination; the account is free and need never be closed.
 - **Who can read the store.** A workflow run for a pull request can restore caches of the
   default branch, and a fork's pull request runs the fork's own workflow file. So "nobody outside
   can download it" holds only while pull requests are limited to collaborators (repo setting,
@@ -69,27 +69,29 @@ Alpaca points to watch, each checked on the first run with the secret:
 
 ### What is stored where (the record split)
 
-With the secret set, vendor numbers leave the public `paper-trail` branch from the switch day on:
+With the secret set, downloaded numbers leave the public `paper-trail` branch from the switch day
+on (owner rule 2026-12-08: downloaded data never goes on GitHub):
 
 | File | Today | With the secret |
 |---|---|---|
 | `data/bars/*.csv` (all six symbols), `data/dividends.csv`, `data/revisions.jsonl` | on `paper-trail` | frozen on `paper-trail` as they were on the switch day (history not rewritten); new lines go to the **private store**, an Actions cache `record-private-<run>-<attempt>` that nobody outside can download (same reasoning as the hourly store, DECISIONS 2026-11-13) |
 | `data/digests/<file>.sha256` | - | on `paper-trail`, append-only: one HMAC-SHA-256 per private line, in order |
 | `ledger/decisions.jsonl` | weights, `prices` (closes seen), `data_through`, reason | the same without `prices` |
-| `data/rates.csv` (Treasury, public domain), `data/sources.jsonl` (dates and source names), `ledger/*`, `state/*`, `reports/*` | on `paper-trail` | unchanged |
+| `data/rates.csv` (Treasury, public domain), `data/sources.jsonl` (dates and source ids; P2 is `p2`), `ledger/*`, `state/*`, `reports/*` | on `paper-trail` | unchanged **for now: `state/*` and `reports/*` must change before the switch** (below) |
 
 The digests are keyed (HMAC; the random key lives only in the private store as `digest.key`)
-because a plain hash of a price row could be checked against the vendor's data by anyone holding
-it, and Alpaca's Customer Output must not be usable "to identify" Market Data. What they still do:
-the private store can't be changed after the fact without the next run noticing, because each
-day's commit on `paper-trail` fixes the digests of the lines that run stored.
+because a plain hash of a price row could be checked against the source's data by anyone holding
+it, and P2's outputs must not be usable "to identify" its data. What they still do: the private
+store can't be changed after the fact without the next run noticing, because each day's commit
+on `paper-trail` fixes the digests of the lines that run stored.
 
 The daily job (`.github/workflows/daily.yml`, steps skipped when `PRIVATE_RECORD` is not `true`):
 1. restore the newest `record-private-` cache into `private/`;
 2. `python -m grimstrade.publish overlay`: put the private lines back under `trail/`, **refusing**
    (the run is skipped, the job fails) unless each private file continues the public file and its
    extra lines match the digests in order. Lines past the digests (a run whose push failed after
-   the store was saved) are dropped; the next fetch brings those days again;
+   the store was saved) are left out of today's run (they stay in the older cache entry); the next
+   fetch brings those days again;
 3. the run, unchanged, on the full record (every check and replay sees every bar);
 4. `publish split`: copy the private files into `private/`, append the digests of the new lines,
    put the public files back as the branch has them;
@@ -101,61 +103,58 @@ The daily job (`.github/workflows/daily.yml`, steps skipped when `PRIVATE_RECORD
 
 ### Failure policy
 
-- A vendor or exchange answer that fails: a problem line, the run goes on, the next run catches
-  up (unchanged rule). No silent fallback to Yahoo, Stooq or IEX while the secret is set.
-- A malformed secret (not `<key id>:<secret key>`): the run stops with an error that does not show
-  the value.
+- A source answer that fails: a problem line, the run goes on, the next run catches up
+  (unchanged rule). No silent fallback to a keyless or single-exchange source while the secret is
+  set.
+- A malformed secret (not `<key id>:<secret key>`) or a missing or malformed
+  `MARKETDATA_API_CONFIG`: the run stops with an error that shows neither value.
 - A private store that is missing, short, changed or without its key while digests exist: the
   record stops (overlay refuses) rather than run on doubtful bars. Recovery is a documented
-  correction, not built yet: rebuild the store by refetching the days from the vendor and keeping
-  only lines whose digests match; days that no longer match are listed and the owner-visible
-  report says so. GitHub deletes a cache entry not read for 7 days: a daily job that stops for a
-  week loses the store (the same exposure the hourly store accepts).
+  correction, not built yet: rebuild the store by refetching the days from P2 and keeping only
+  lines whose digests match; days that no longer match are listed and the owner-visible report
+  says so. GitHub deletes a cache entry not read for 7 days: a daily job that stops for a week
+  loses the store (the same exposure the hourly store accepts).
 
 ### Open points for the lead (technical; agents decide)
 
-- **Published state recalculates vendor prices: must be fixed before the secret is set**
-  (review of #398, 2026-12-08). The agreement's "Market Data" (section 1) is the vendor's data
-  "together with any data derived from either ... that can be used to identify, recalculate,
-  reverse engineer ... regardless of form, delay, aggregation, reformatting or combination with
-  other data", and "Redistribute" covers it "in any derived, delayed or reformatted form"; the
-  Customer Output definition is in section 1 too, and 6(c) allows it "subject to any restriction
-  in the applicable Product T&Cs or Third-Party Agreements" (the free plan's Product T&Cs are not
-  read yet). `state/portfolio.json` gives buy_hold_spy's close exactly ((equity - cash) / units;
-  the review's dry run with synthesized bars recovered the stored close to the cent), its
-  cash/units changes give fill prices (opens), cash jumps give distributions; the reports' daily
-  USD equity, with units already public, gives each close to about 5 cents. A publication delay
-  is no fix ("regardless of ... delay"). Required in private mode: no cash, units or equity in
-  the public state; no daily per-book USD equity or returns in the public reports (coarse
-  aggregates at a slow cadence only, the lead's call); crypto books likewise; no vendor number in
-  problem lines or the public Actions log (`data.append` jump, `append_dividends`, `reconcile`
-  fill price). Agreement 9(i) also forbids using the data "to train, fine-tune, evaluate or
-  distill any AI Tool": no Alpaca data feeds the RL work. Queued in `next-steps.md`.
+- **Published state recalculates P2's prices: must be fixed before the secret is set** (review
+  of #398, 2026-12-08), required both by P2's licence (derived data that can recalculate its
+  data counts as its data "regardless of form, delay, aggregation"; redistribution covers
+  "derived, delayed" forms, so a publication delay is no fix) and by the owner's rule that
+  downloaded data never goes on GitHub. `state/portfolio.json` gives buy_hold_spy's close exactly
+  ((equity - cash) / units; the review's dry run with synthesized bars recovered the stored close
+  to the cent), its cash/units changes give fill prices (opens), cash jumps give distributions;
+  the reports' daily USD equity, with units already public, gives each close to about 5 cents.
+  Required in private mode: no cash, units or equity in the public state; no daily per-book USD
+  equity or returns in the public reports (coarse aggregates at a slow cadence only, the lead's
+  call); crypto books likewise; no downloaded number in problem lines or the public Actions log
+  (`data.append` jump, `append_dividends`, `reconcile` fill price). No P2 data feeds the RL work.
+  Read P2's product terms (in the registry) before the switch. Queued in `next-steps.md`.
 
 ### The switch
 
-One secret, `MARKETDATA_API_KEY` = `<API key ID>:<secret key>` of an Alpaca paper-only account
-(Alpaca issues the two together; one secret keeps the switch single). The job derives
-`PRIVATE_RECORD` from whether it is set; the run steps get the value as an environment variable;
-`marketdata.authorize` registers it as request headers for `data.alpaca.markets` only
-(`sources.HEADERS`), so it never appears in a URL, a log line or an error message. Removing the
-secret switches everything back to today's path on the next run; the digests and frozen files
-stay on the branch, and the private store's lines would then be missing from the public bars,
-so switching back is a record break to note in DECISIONS, not a free toggle.
+Two secrets: `MARKETDATA_API_KEY` = `<key id>:<secret key>` of the private market-data account
+(issued together; the job derives `PRIVATE_RECORD` from this one alone), and
+`MARKETDATA_API_CONFIG` = P2's endpoints as one JSON object (`marketdata.endpoints`; the value to
+paste is in the private registry). The run steps get both as environment variables;
+`marketdata.authorize` registers the key as request headers for the configured host only
+(`sources.HEADERS`, unredirected), so it never appears in a URL, a log line or an error message.
+Removing the key switches everything back to today's path on the next run; the digests and
+frozen files stay on the branch, and the private store's lines would then be missing from the
+public bars, so switching back is a record break to note in DECISIONS, not a free toggle.
 
-### Dry run (2026-12-07, local, no Yahoo or Stooq request; nothing pushed to `paper-trail`)
+### Dry run (2026-12-07, re-run 2026-12-08 by the review; local, offline, nothing pushed)
 
-Two scratch clones of `paper-trail` (tip "Daily run 2026-12-07T03:43Z"), fixed clock
-2026-12-07T21:30Z. Run A: `main`'s code, secret absent, a fetcher that records every answer
-(Kraken, Coinbase, Kraken Futures, Treasury live; every Yahoo and Stooq request refused locally
-instead of sent). Run B: this branch's code, secret absent, the same answers replayed. Result:
-same 80 requests in the same order; stdout, stderr, the hourly store and every record file
-byte-identical, except the "strategies tried" count in the three reports (5677 vs 5678/5679),
-which reads the repo's branch list and moved because other lanes pushed branches between the
-two runs. Run C: this branch, secret set to a dummy value, Alpaca answers synthesized (no
-Alpaca request), two days with overlay, split, guard and a commit each: ETFs stored from
-`alpaca`, the rate from the Treasury only, decisions without `prices`, `guard` empty, and the
-commits touched only digests, `sources.jsonl`, ledger, state and reports, never a bar file.
+Scratch clones of `paper-trail` (tip "Daily run 2026-12-07T03:43Z"), fixed clock
+2026-12-07T21:30Z, a frozen mirror of the repo's branches (the tries count reads them). Run A:
+`main`'s code, secret absent, recorded answers replayed (every request to the disallowed keyless
+hosts refused locally instead of sent). Run B: this branch's code, secret absent, the same
+answers. Result: the same requests in the same order; stdout, stderr, the hourly store and every
+record file byte-identical (checked against `main` before and after #395). Run C: this branch,
+secret set to a dummy value, P2 answers synthesized (no P2 request): ETFs stored from `p2`, the
+rate from the Treasury, decisions without `prices`, `guard` empty, and the commits touched only
+digests, `sources.jsonl`, ledger, state and reports, never a bar file; a bar line injected after
+`split` made `guard` refuse (exit 2), a changed private line made `overlay` refuse.
 
 ## Data scout catalogue (data-search-1, 2026-11-12)
 
