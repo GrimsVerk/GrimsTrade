@@ -25,10 +25,14 @@ another lane's survey, free sources are data-wide-3's.
   (statements, minutes, the Beige Book); the standard news-uncertainty measures; and surveys of
   expected stock returns. Money supply was tried only once, in a weak form (a yes/no switch on
   six assets since 1994).
-- **Why these were never tried:** mostly because of the project's own filter, not because of
-  data. The filter rejects any input that is public and "priced on the day". That rules out
-  every one of the classes above before any test. Running them needs the lead to set that
-  filter aside for these lanes and let the placebo test do the guarding.
+- **Why these were never tried:** mostly the project's own screening, not missing data, but
+  not one filter alone. wide-11's F1 filter ("not announced") cleanly rejected the survey
+  readings (consumer sentiment, Livingston stock forecasts) and nowcasts. Central-bank text
+  passed F1 as a risk premium (Beige Book) or was "contested" (statement novelty); those were
+  parked on low scores ("priced on the day", "text channel dead (W34)"). News uncertainty was
+  dropped by F2 (NVIX is fitted to the VIX) or as "heavily studied" (EPU). Policy surprises
+  were never scored as a candidate. The lead has since waived F1 for these lanes; see "Lead's
+  calls" at the end.
 - **Top proposal:** a cheap test, on data already on disk, of whether bond prices keep drifting
   for weeks after a Fed meeting in the direction of the meeting's surprise. Don't expect any of
   the five proposals to change the book. The bar for a new pick is far above what published
@@ -54,12 +58,12 @@ another lane's survey, free sources are data-wide-3's.
 
 | Class | What was tested (gates, strategies, screens) | Verdict | Independent observations, free | Honestly untested |
 |---|---|---|---|---|
-| 1. Prices and their transforms (trend, momentum, vol, reversal, breadth, ML on price features) | Run 1 (14 literature ideas), run 2 (31 ML versions), RL 1-7, `fm-1` foundation models, trend tune, `e4`, own-vol and fast caps (#251, #253, #256, #266, #347), re-entry rules, breadth, reversal (W64, R64), `critical-slowing` W11, W82, W83, W93 (VIX tails), `deep-1`/`combo-*` blends; thousands of `tries.md` rows | Nothing beats `tsmom12`; `tsmom12` itself is crash insurance, not an edge (SUMMARY, first item). `ecy-trend`, `e4` parked or demoted | Rows are plentiful (US daily from 1926, 41+ stock markets, JST 17 countries from 1870); the binding count for timing is falls: 21 US falls of 25% or more since 1927, 19 effective in 13 developed markets since 1966 | Nothing material within the six-asset long-only book. Cross-sectional and long-short price signals need shorts (answer B7). This class is the most worked |
-| 2. Macro levels and vintages (as known against revised) | `macro-1` (real rate, Fed hiking, as-of macro features), `macro-skill` screen (68 feature-asset pairs), RL macro inputs; gates on as-known vintages: W80 output variability, W81 capacity drop, W82 unemployment, W83 INDPRO, W98 housing starts, W101 investment rate (ALFRED / Philadelphia RTDSM); on today's vintage: W96, W97, W102; revisions as a dose W44; JST panels W38, W59, W62, W65, W71, W73, W77; inflation memory and uncertainty W60, W63, W66, W70, W74 | All gates fail; W73 passed kill-only and was killed by its replication. `tp-realtime-1` showed full-span model inputs leak the future | ALFRED/RTDSM from the mid-1960s: about 600-800 monthly rows per series, acf1 0.94-0.998 in the records, so about 10-40 effective per dose; JST annual 17 countries 1870-2020, common shocks, about 100-300 country-years | **Macro surprises against a consensus** (released number minus the forecast; SPF medians are a free quarterly consensus); **nowcasts** (timestamped, from about 2011) `[memory]`; business surveys (ISM, PMI) not in the free cache. Levels and vintages themselves: well covered |
+| 1. Prices and their transforms (trend, momentum, vol, reversal, breadth, ML on price features) | Run 1 (14 literature ideas), run 2 (31 ML versions), RL 1-7, `fm-1` foundation models, trend tune, `e4`, own-vol and fast caps (#251, #253, #256, #266, #347), re-entry rules, breadth, reversal (W64, R64), `critical-slowing` W11 (W82, W83 and W93 have macro or VIX doses: classes 2 and 11), `deep-1`/`combo-*` blends; thousands of `tries.md` rows | Nothing beats `tsmom12`; `tsmom12` itself is crash insurance, not an edge (SUMMARY, first item). `ecy-trend`, `e4` parked or demoted | Rows are plentiful (US daily from 1926, 41+ stock markets, JST 17 countries from 1870); the binding count for timing is falls: 21 US falls of 25% or more since 1927, 19 effective in 13 developed markets since 1966 | Nothing material within the six-asset long-only book. Cross-sectional and long-short price signals need shorts (answer B7). This class is the most worked |
+| 2. Macro levels and vintages (as known against revised) | `macro-1` (real rate, Fed hiking, as-of macro features), `macro-skill` screen (68 feature-asset pairs), RL macro inputs; gates on as-known vintages: W80 output variability, W81 capacity drop, W82 unemployment, W83 INDPRO, W98 housing starts, W101 investment rate (ALFRED / Philadelphia RTDSM); on today's vintage: W96, W97, W102; revisions as a dose W44; JST panels W38, W59, W62, W65, W71, W73, W77; inflation memory and uncertainty W60, W63, W66, W70, W74 | All gates fail; W73 passed kill-only and was killed by its replication. `tp-realtime-1` showed full-span model inputs leak the future | ALFRED/RTDSM from the mid-1960s: about 600-800 monthly rows per series, acf1 0.94-0.998 in the records, so about 10-40 effective per dose; JST annual 17 countries 1870-2020, common shocks, about 100-300 country-years | **Macro surprises against a consensus** (released number minus the forecast; SPF medians are a free quarterly consensus); **nowcasts** (timestamped, from about 2011) `[memory]` (nowcast forms filtered F1: wide-15 X4, wide-22); business surveys (ISM, PMI) not in the free cache. Levels and vintages themselves: well covered |
 | 3. Money and credit aggregates (M1/M2, bank credit, household and corporate credit) | `liquidity` strategy (real M2 below zero; Fed balance sheet shrinking: 0.95 / 1.11 and 0.95 / 1.09 against 1.05 / 1.20); M2 as an RL and screen input; W51 card credit, W53 household credit (kill-only pass, killed), W54 corporate credit, W68 credit-boom breadth, W69 public-debt breadth, W33 margin receivables, W39 bank capital, W49 bank births, W60 dealer repo strain, W91 Fed duration holdings, W20 Fed purchases; W99 bank safe-asset share (H.8) and W100 noncore funding | All fail except **W99: kill-only pass (t +2.71, rank 1 of 41 both families), unreplicated**, post hoc 2009-2025 t -1.77 | M2 monthly from 1959 (FRED, ALFRED vintages cached), acf near 1, so about 10-20 effective in growth form; H.8 from 1973 (W99: acf1 0.998); JST credit 17 countries; JST broad and narrow money `[memory: columns money, narrowm; check the header]` | **Money growth as a gate** (a predictive regression with its own placebos) on long data: US M2 1959-2025 with vintages, or the JST money panel 1870-2020. Never run; M2 was only a 0/1 phase on six assets since 1994 (5-7 spells). Credit: covered; W99's R99 is queued |
 | 4. Yield-curve shape and term premium | `yield-curve` strategy (out a year after inversion: 1.13 / 1.17), `y10`, `term-tilt`, `ts-carry` (bond carry), W24 / W66 / W70 / W74 (inflation uncertainty on bonds and the curve), W76 curve carry (t +2.67, failed its S-null kill), W78 real-time term premium, W79 term spread on unseen US and Japan data, W90 real yield on gold, `tp-country-1`, `affine-tp-1` | All fail | US monthly from 1953, daily from 1962; about 8 inversions since 1968; JST long and short rates 17 countries from 1870; zero curves for four countries (zc-curve-1); acf1 0.92-0.98, about 10-40 effective per country | The **short end** as a policy-path meter (2-year minus fed funds; Engstrom and Sharpe's near-term forward spread) `[memory]`; **breakeven inflation** (TIPS from 1997). The slope, level and term premium themselves: well covered |
 | 5. Market-implied policy expectations (fed funds futures, OIS) | Nothing on expectations. Realised policy only: `fed-hiking`, `real-rate` (strategies); FOMC calendar: `ann-1` (day-0 premium dead after 2015), `fomc-cycle` (dead), `pre-fomc-drift` (dead, literature), `fomc-bond-drift` parked (forward only); `policy-gain` (wide-49 M4) parked; `rate-bet-load` (wide-54 N11, positioning in Eurodollar futures) not gated | No test of an expected-policy input exists | 256 scheduled FOMC statement days 1994-2025 are cached (`derived/survey-2/fomc.csv`; one, 2025-12-10, is in the held-out year); FRED DFF, FEDFUNDS, DGS3MO, DGS2 cached (2-year from 1976 `[memory]`). As events: about 250, independent enough; as a slow dose: about 20-40 effective | **Fed funds futures-implied path never tested; OIS never; policy surprises never** (the day's move of short yields on meeting days); the 2-year yield is used only as a bond-return input (data-long-3, pooled-2), never as a policy-path dose. Published dots (from 2012) never |
-| 6. Central-bank text (statements, minutes, Beige Book, speeches) | None tested. `beige-book-tone` (wide-25 P13) scored 3, parked ("priced on the day; narrative-text channel dead (W34)"); `fomc-novelty` (wide-49 M13, edit distance between statements) parked on the same grounds; `dissent-count` (wide-50 M8) called "killed in other words" by W66/W70/W74, which used no text | Never tested. The "text channel dead" reason rests on one gate (W34: one word in local newspapers 1925-1963), a different source and claim | About 250 FOMC statements since 1994; minutes released three weeks after the meeting since 2005 (about 165); Beige Book eight a year, public since 1983 (about 340) `[memory]`. None of the text is cached | **Everything**: statement tone or hawkishness with a fixed dictionary, statement-to-statement change, minutes, Beige Book tone, speeches, other central banks |
+| 6. Central-bank text (statements, minutes, Beige Book, speeches) | None tested. `beige-book-tone` (wide-25 P13) scored 3, parked ("priced on the day; narrative-text channel dead (W34)"); `fomc-novelty` (wide-49 M13, edit distance between statements) parked on the same grounds; `dissent-count` (wide-56 M8) called "killed in other words" by W66/W70/W74, which used no text | Never tested. The "text channel dead" reason rests on one gate (W34: one word in local newspapers 1925-1963), a different source and claim | About 250 FOMC statements since 1994; minutes released three weeks after the meeting since 2005 (about 165); Beige Book eight a year, public since 1983 (about 340) `[memory]`. None of the text is cached | **Everything**: statement tone or hawkishness with a fixed dictionary, statement-to-statement change, minutes, Beige Book tone, speeches, other central banks |
 | 7. News text and counts | W34 `panic-words` (share of articles with "panic", American Stories 1925-1963; fixed word, no model; wrong sign, t +1.19 against predicted < 0); W25 `act-haven` (GPR daily, a newspaper-count index; wrong sign); official-document counts W27 (roll calls), W75 (Federal Register rules); event counts W30, W31, W37, W40, W41; attention: `attention-peak` (Wikipedia views, coins; dead) | All fail | American Stories 1925-1963 cached (39 year files, 30 GB; the full set runs 1774-1963); GPR daily cached; GDELT only 30 daily files cached. A monthly text share with acf1 near 0.7-0.8 gives about 50-120 effective months per 40 years | **EPU in any form** (data-wide-1 row 5 scored 3, "heavily studied, fails unseen", never gated); **NVIX** filtered F2 (fitted to VIX); a dictionary uncertainty count on American Stories (fixed in advance, no model); GDELT tone; SF Fed news sentiment (listed, no return claim found); any topic-model or language-model measure (all untested, and contaminated if a model reads old text) |
 | 8. Survey expectations (SPF, Michigan, Livingston, AAII) | W24 (SPF 10-year CPI forecast dispersion on bond returns; dead); `gap` (Michigan sentiment inside trend, strategy: -0.09, 0 of 5 eras); `fng` (crypto Fear & Greed; dead); RL macro inputs | All fail | SPF quarterly from 1968, about 230 surveys (dispersion files cached); Michigan monthly from 1978 (UMCSENT cached, vintages too); Livingston semiannual from 1946, about 156; AAII weekly from 1987 (refused scripts, info-1). Persistent: tens effective each | **Survey expectations of stock returns** (Livingston stock forecasts, filtered F1 by wide-50 as "a mispricing read off a published number"; AAII not fetched); `consumer-sentiment` as a gate (wide-20 P10, filtered F1); **SPF recession probability**; Michigan inflation expectations; **SLOOS** lending standards (`lending-standards`, scored 5, parked: ECB portal refuses scripts, US alone a slow quarterly dose) |
 | 9. Positioning (CFTC COT) | Screens: info-1 (5 COT inputs, weekly IC; best -0.035), slow-1 (4 and 13 weeks); gates W22 hedging pressure, W85 gold crowding, W86 VIX-futures leveraged funds, W87 Treasury basis, W88 E-mini dealers | All fail; the COT 4-week change was the only screen input above chance, far below the useful level | Weekly from 1986 (legacy) and 2006 (TFF), cached; about 1,300+ weeks per input; slow-1: about 820 effective cells at 4 weeks, 340 at 13 | Rate-futures positioning (`rate-bet-load`, N11; a disguise of W22/W87); currency futures (no currency in the gym). Mostly covered |
@@ -72,14 +76,21 @@ another lane's survey, free sources are data-wide-3's.
 
 ## What the map says about the project's filters
 
-- **The untested classes are untested because of F1, not for lack of data.** wide-11's F1 accepts
-  an input only if it is an unscheduled flow or a risk premium. A public number that moves
-  prices "on the day" fails it. That is what parked the Beige Book (P13), statement novelty
-  (M13), consumer sentiment (P10), Livingston forecasts (M8) and lending standards (V2). An
-  expectations or text class is the owner's "quality of information" idea in its plainest form,
-  and it fails F1 by construction. So the owner's theme cannot be tested under F1 as written.
-  For the lanes below, the lead must decide whether to waive F1. The placebo gate and the
-  family bar stay as the guard.
+- **The untested classes are untested because of the screening, not for lack of data; F1 is
+  only part of it.** wide-11's F1 accepts an input only if it is a flow not public before the
+  window, or a risk premium; a public number read as news (a mispricing) fails it. F1 filtered
+  consumer sentiment (wide-20 P10), Livingston forecasts (wide-49 M8, filtered in wide-50, which
+  also failed it on F2) and nowcast forms (wide-15 X4, wide-22); lending standards (wide-32 V2)
+  fail F1 "on a strict reading" (wide-44) but were parked first on data. The rest were not F1
+  rejections: the Beige Book (wide-25 P13) **passed** F1 as a premium (b) and was parked on a
+  score of 3 (cause 0, "priced on release"; not killed 0, W34); statement novelty (wide-49 M13)
+  had F1 "contested" and was parked on a score of 3; NVIX (wide-15 X10) passed F1 (b) and failed
+  F2; EPU (data-wide-1 row 5) was scored 3 as "heavily studied, fails unseen"; policy surprises
+  were never scored. The common thread is the judgement that a public input is "priced on the
+  day", applied in F1 or in the cause point. An expectations or text class read as slow
+  diffusion is the owner's "quality of information" idea in its plainest form, and that reading
+  fails F1. The lead's waiver (below) covers it; the placebo gate and the family bar stay as the
+  guard.
 - **"Text channel dead (W34)" is a weak generalisation.** One gate on one English word in local
   newspapers, 1925-1963, came out with the wrong sign at t +1.19. That says little about
   central-bank text or uncertainty dictionaries. It should not park those classes.
@@ -107,13 +118,18 @@ Literature facts here are `[memory]` unless a record is cited; a lane must check
 
 ## Top five lanes (sketches, not cards; nothing was run)
 
-All five fail F1 as written, so each needs the lead's waiver first (above). Each is a gate
+Under F1 as written: `policy-surprise-drift` and `return-expectations` fail (slow diffusion
+or a mispricing read off a public number); `fed-text-tone` and `money-growth-gate` pass only in
+a premium reading (as P13 did); `news-uncertainty-count`, read as a risk premium, passes (b), as
+X10 did. The lead waived F1 for all five (Lead's calls, below). Each is a gate
 judged against its own placebos (`gate-null.md`), kill-only by step 7 unless it has more
 independent episodes than the bar needs. None of them can become a pick on its own: the bar
 for a new pick is z >= 4.72 (`register/BAR.md`).
 
 1. **`policy-surprise-drift`: Treasury drift after Fed surprises.** Dose: the change in the
-   2-year Treasury yield (FRED DGS2; the 3-month bill DGS3MO as a second, pre-stated dose) from
+   2-year Treasury yield (primary source: the US Treasury daily par yield curve, 2-year, by the
+   lead's call; FRED DGS2 only if lane fred-exit-1 clears FRED use; the 3-month bill as a
+   second, pre-stated dose from the same Treasury file) from
    the close before to the close after each scheduled FOMC statement day in
    `derived/survey-2/fomc.csv`. This is a free stand-in for a futures-implied surprise. It
    mixes in the day's other news, so the card names that bias. Outcome: TLT (or the 10-year par
@@ -143,8 +159,12 @@ for a new pick is z >= 4.72 (`register/BAR.md`).
    earlier-dose shifted placebos plus IAAFT surrogates, since the dose is persistent. Unseen
    data: Livingston before Greenwood-Shleifer's sample start and after its end
    `[memory: their sample covers 1963-2011 for several surveys]`. Kill-only: about 150
-   half-years, few independent. If AAII ever becomes reachable by an allowed route, a weekly
-   replication.
+   half-years, few independent. wide-50 found two problems the card must answer: the story
+   fails F2 (forecasters switch to the rule that paid lately, so the dose follows past returns;
+   not waived), and the base level printed on the questionnaire is two to six weeks older than
+   the answers, so the expected change holds the market's own move (a price-driven part); the
+   index changed several times and the Philadelphia Fed does not support the 1952-1990 series.
+   If AAII ever becomes reachable by an allowed route, a weekly replication.
 4. **`money-growth-gate`: M2 growth on unused years and other countries.** Dose: 12-month
    growth of real M2 as known (ALFRED M2SL vintages, cached; first-release values before
    vintages exist, disclosed), minus its own past 120-month mean. Outcome: French Mkt-RF of
@@ -179,3 +199,23 @@ for a new pick is z >= 4.72 (`register/BAR.md`).
 
 Unchanged: no mechanism gated or tested; one `note` row in `tries.md` (no Sharpe, not
 selectable, does not move N). Project counts on `main` at merge time are quoted above.
+
+## Lead's calls (Desktop lead 2026-12-07, after review of PR #408; owner theme 2026-12-08: test new kinds of input)
+
+- **F1 (wide-11) is waived for information-class lanes taken from this map.** Each such card
+  must instead (i) state the economic channel by which a public input could still predict
+  (slow diffusion, limits to arbitrage, a time-varying risk premium) and (ii) keep the
+  placebo / shifted-calendar gate and the family bar unchanged. Every waived test counts toward
+  N like any other. F2 is not waived. The waiver is not retroactive: earlier F1 rejections stay
+  as recorded.
+- **"Text channel dead (W34)" is downgraded to "one weak test (W34)"** in the records' reading,
+  by an appended dated note (`panic-words-1.md`), not by editing history.
+- **Lanes queued in this order:** `policy-surprise-drift`, `money-growth-gate`, `fed-text-tone`
+  (after data-wide-3 finds an allowed source for statement texts dated by release),
+  `return-expectations`, `news-uncertainty-count`. This replaces the P x O order above for
+  queueing only; the ranking table stays as scored.
+- **Data for `policy-surprise-drift`:** DGS2 is a FRED series and FRED use is under review by
+  lane fred-exit-1, so the primary source is the US Treasury daily par yield curve (2-year).
+- Review correction (same review): the first draft said every untested class was untested
+  because of F1 and that all five sketches fail F1; the records show F1 is only part of it
+  (see "What the map says about the project's filters"), corrected above.

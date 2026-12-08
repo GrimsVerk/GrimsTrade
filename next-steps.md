@@ -1636,20 +1636,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   class failed (100 gates, six kill-only passes, five killed, W99 pending R99). Never tested:
   market-implied policy expectations and surprises (fed funds futures / OIS / FOMC-day short-yield
   moves), central-bank text, EPU-type news uncertainty, survey expectations of stock returns;
-  money growth only as a 0/1 phase (`liquidity`). These classes are untested because of wide-11's
-  F1 filter ("public, priced on the day"), not for lack of data. No count change.
-  - LEAD'S CALL (inputs-map-1): waive F1 for information-class lanes (placebo gate and family
-    bar stay as the guard)? All five sketches below fail F1 as written.
-  - WIDER (inputs-map-1, rank 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day change
-    of DGS2 (DGS3MO second dose), 2017-2025 gating, cached data (`derived/survey-2/fomc.csv`;
-    drop 2025-12-10, held-out year); kill-only.
-  - WIDER (inputs-map-1, rank 2): `fed-text-tone`: FOMC statement tone change by a dictionary
-    fixed on the card (no language model); statement texts need a source (data-wide-3); Beige
-    Book as a separate gate.
-  - WIDER (inputs-map-1, ranks 3-5): `return-expectations` (Livingston stock forecasts),
-    `money-growth-gate` (M2 as known 1959-1993 gating; JST money panel as replication),
-    `news-uncertainty-count` (BBD core terms on cached American Stories 1925-1963; W34 already
-    seen on the same corpus, so ranked fifth).
+  money growth only as a 0/1 phase (`liquidity`). Untested because of the screening, not data:
+  F1 filtered the survey readings and nowcasts; text and uncertainty classes were parked on low
+  scores ("priced on the day", W34), F2 (NVIX) or "heavily studied" (EPU); policy surprises were
+  never scored (record corrected at review). No count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review of #408; owner theme 2026-12-08: test new
+    kinds of input; `docs/DECISIONS.md` 2026-12-08): F1 waived for information-class lanes from
+    this map; each card states the channel (slow diffusion, limits to arbitrage, a time-varying
+    premium) and keeps the placebo / shifted-calendar gate and family bar; every waived test
+    counts toward N; F2 not waived; not retroactive. "Text channel dead (W34)" read as "one weak
+    test (W34)" (note appended to `research/panic-words-1.md`). Queued in this order:
+  - WIDER (inputs-map-1, queue 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day
+    change of the 2-year yield (primary source: US Treasury daily par yield curve, not FRED DGS2,
+    which lane fred-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
+    `derived/survey-2/fomc.csv` (drop 2025-12-10, held-out year); kill-only.
+  - WIDER (inputs-map-1, queue 2): `money-growth-gate`: real M2 growth as known, 1959-1993
+    gating; JST money panel as replication.
+  - WIDER (inputs-map-1, queue 3): `fed-text-tone`: FOMC statement tone change by a dictionary
+    fixed on the card (no language model); waits on data-wide-3 finding an allowed source for
+    statement texts dated by release; Beige Book as a separate gate.
+  - WIDER (inputs-map-1, queue 4): `return-expectations` (Livingston stock forecasts; card must
+    answer wide-50's F2 and stale-base-level points).
+  - WIDER (inputs-map-1, queue 5): `news-uncertainty-count` (BBD core terms on cached American
+    Stories 1925-1963; W34 already seen on the same corpus).
 
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
   #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
