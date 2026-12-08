@@ -77,7 +77,7 @@ daily dry run (clock 2026-12-10T04:00Z) writes no migration line, no new correct
 to `ledger/research_tries.jsonl` (17 problem lines: the 11 refused fetches plus 6 "no new bar",
 expected after a second day without network).
 
-Full suite: see the PR.
+Full suite: 2,531 passed, 4 xfailed, 1 skipped; 2 failed in `tests/test_cache_picks.py`, pre-existing on main (research/lib files this change does not touch).
 
 ## Other ledgers (counts only)
 
