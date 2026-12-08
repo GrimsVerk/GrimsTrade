@@ -178,7 +178,9 @@ def load_inputs() -> dict[str, object]:  # pragma: no cover - needs the cache
     cons = read_xlsx_sheet(z.read(z.namelist()[0]), "CONSUMER MONTHLY")
     zm = zipfile.ZipFile(root / "inputs-wide-1/2026-12-08/ecfin-bcs/main_indicators_sa_nace2.zip")
     main = read_xlsx_sheet(zm.read("main_indicators_nace2.xlsx"), "MONTHLY")
-    fr = root / "data-long-4/french/2026-11-24"
+    from snaps import DATA_LONG4_FRENCH_PIN
+
+    fr = root / DATA_LONG4_FRENCH_PIN
     zw = zipfile.ZipFile(fr / "F-F_International_Countries.zip")
     zo = zipfile.ZipFile(fr / "F-F_International_Countries_Wout_Div.zip")
     ret_l, ret_lx, ret_d = {}, {}, {}
