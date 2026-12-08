@@ -198,7 +198,7 @@ Readers (the follow-up lane gates each read with a `p8exit` check that raises ou
 re-source checker; found by `grep -E '"(p8|p8v)|/<P8>|/<P8V>|_PIN'` over `research/lib`,
 fetchers excluded):
 
-- P8 API copies (`<P8>/api/latest`, `<P8>/api/vintages`, `snaps.P8_DGS10_PIN`): `macro.py`
+- P8 API copies (`<P8>/api/latest`, `<P8>/api/vintages`, `snaps.P8_UST10Y_PIN`): `macro.py`
   (two read sites; imported by about ninety modules, so gating it covers most of them),
   `invest1.py`, `combo2_longrun.py`, `wide33b.py`, `wide51.py`, `wide53.py`.
 - P8 vintage panels (`data-long-3/<P8V>`, `data-long-4/<P8V>`) and their derived panels:

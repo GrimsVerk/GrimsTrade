@@ -196,7 +196,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     def p8(sid: str) -> dict[date, float]:
-        return parse_p8_csv((root / f"{P8}/{sid}.csv").read_text())
+        return parse_p8_csv((root / p8path(f"{P8}/{sid}.csv")).read_text())
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))

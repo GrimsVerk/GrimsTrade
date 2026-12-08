@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import FRENCH_PIN, p8_id, p8path  # noqa: E402
 from wide27 import acf1, null_stats, parse_factors, rank_high, ym  # noqa: E402
 from wide27 import mi as mi  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
@@ -75,7 +75,7 @@ def vintage_dates() -> list[str]:
 
 
 def parse_vintages(text: str) -> dict[str, dict[int, float]]:
-    """P8 vintage CSV with columns REVOLSL_yyyymmdd -> {yyyy-mm-dd: {month index: value}}."""
+    """P8 vintage CSV with columns <P8 id>_yyyymmdd -> {yyyy-mm-dd: {month index: value}}."""
     rows = list(csv.reader(io.StringIO(text)))
     head = rows[0]
     out: dict[str, dict[int, float]] = {}
@@ -167,10 +167,10 @@ def fetch() -> None:  # pragma: no cover - network
     dates = vintage_dates()
     for i in range(0, len(dates), BATCH):
         chunk = dates[i : i + BATCH]
-        path = out / f"{SID}_{chunk[0]}_{chunk[-1]}.csv"
+        path = out / f"{p8_id(SID)}_{chunk[0]}_{chunk[-1]}.csv"
         if path.exists():
             continue
-        url = URL.format(ids=",".join([SID] * len(chunk)), dates=",".join(chunk))
+        url = URL.format(ids=",".join([p8_id(SID)] * len(chunk)), dates=",".join(chunk))
         subprocess.run(["curl", "-s", "-f", "-m", "120", "-o", str(path), url], check=True)
         print(path.name, path.stat().st_size)
         time.sleep(3)
@@ -180,7 +180,7 @@ def load_vintages() -> dict[str, dict[int, float]]:  # pragma: no cover - needs 
     from grimstrade.cache import cache_root
 
     vint: dict[str, dict[int, float]] = {}
-    for p in sorted((cache_root() / P8V_DIR).glob(f"{SID}_*.csv")):
+    for p in sorted((cache_root() / P8V_DIR).glob(f"{p8_id(SID)}_*.csv")):
         vint.update(parse_vintages(p.read_text()))
     return vint
 

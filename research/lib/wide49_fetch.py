@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 from wide27 import mi  # noqa: E402
 
 from grimstrade.cache import cache_root, write_once  # noqa: E402
@@ -72,10 +72,10 @@ def _curl(url: str) -> bytes:  # pragma: no cover - network
 
 def _vintages(root: Path, folder: str, sid: str, dates: list[str]) -> None:  # pragma: no cover
     for chunk in batches(dates):
-        rel = f"{folder}/{sid}_{chunk[0]}_{chunk[-1]}.csv"
+        rel = p8path(f"{folder}/{sid}_{chunk[0]}_{chunk[-1]}.csv")
         if (root / rel).exists():
             continue
-        url = P8V_URL.format(ids=",".join([sid] * len(chunk)), dates=",".join(chunk))
+        url = P8V_URL.format(ids=",".join([p8_id(sid)] * len(chunk)), dates=",".join(chunk))
         data = _curl(url)
         if not data.startswith(b"observation_date"):
             raise SystemExit(f"{rel}: unexpected answer {data[:80]!r}")

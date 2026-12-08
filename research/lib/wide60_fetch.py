@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade.cache import cache_root, write_once  # noqa: E402
 
@@ -70,18 +70,18 @@ def _curl(url: str) -> bytes:  # pragma: no cover - network
 def main() -> None:  # pragma: no cover - network
     root = cache_root()
     for sid in IDS:
-        rel = f"{P8_DIR}/{sid}.csv"
+        rel = p8path(f"{P8_DIR}/{sid}.csv")
         if not (root / rel).exists():
-            url = P8_URL.format(sid=sid)
+            url = P8_URL.format(sid=p8_id(sid))
             write_once(root, rel, _curl(url), url)
             print(rel, (root / rel).stat().st_size, flush=True)
             time.sleep(1.5)
     for sid in IDS:
         for chunk in batches(vintage_dates(FIRST_BY_ID.get(sid, FIRST_V))):
-            rel = f"{P8V_DIR}/{sid}_{chunk[0]}_{chunk[-1]}.csv"
+            rel = p8path(f"{P8V_DIR}/{sid}_{chunk[0]}_{chunk[-1]}.csv")
             if (root / rel).exists():
                 continue
-            url = P8V_URL.format(ids=",".join([sid] * len(chunk)), dates=",".join(chunk))
+            url = P8V_URL.format(ids=",".join([p8_id(sid)] * len(chunk)), dates=",".join(chunk))
             data = _curl(url)
             if not data.startswith(b"observation_date"):
                 raise SystemExit(f"{rel}: unexpected answer {data[:80]!r}")

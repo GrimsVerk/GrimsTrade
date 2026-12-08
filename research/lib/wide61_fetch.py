@@ -26,7 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade.cache import cache_root, write_once  # noqa: E402
 
@@ -76,7 +76,7 @@ def main() -> None:  # pragma: no cover - network
     for name in PHIL_FILES:
         _once(root, f"{PHIL_DIR}/{name}", PHIL_URL.format(name=name), AGENT, 2.0)
     for sid in P8_IDS:
-        _once(root, f"{P8_DIR}/{sid}.csv", P8_URL.format(sid=sid), None, 1.5)
+        _once(root, p8path(f"{P8_DIR}/{sid}.csv"), P8_URL.format(sid=p8_id(sid)), None, 1.5)
 
 
 if __name__ == "__main__":

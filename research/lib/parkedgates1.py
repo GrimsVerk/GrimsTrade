@@ -31,7 +31,7 @@ import parkedgates1_events as ev  # noqa: E402
 import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -80,7 +80,7 @@ def fetch() -> None:
     for sid in (RECV, MV, UST10Y, FOOD):
         rel = p8path(f"parked-gates-1/<P8>/{SNAP}/{sid}.csv")
         if not (root / rel).exists():
-            url = P8.format(id=sid)
+            url = P8.format(id=p8_id(sid))
             cache.write_once(root, rel, _get(url), url)
     print("fetched into", root / "parked-gates-1")
 

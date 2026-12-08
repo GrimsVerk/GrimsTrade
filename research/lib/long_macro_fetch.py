@@ -38,7 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import long_x_fetch as lxf  # noqa: E402
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -75,7 +75,7 @@ def plan() -> list[tuple[str, str]]:
     out = [(f"{DIR}/{rel}", url) for rel, url in BIS_FILES.items()]
     out += [(f"{DIR}/french/{SNAP}/{f}", FRENCH.format(f=f)) for f in FRENCH_FILES]
     out += [
-        (p8path(f"{DIR}/<P8V>/{VINTAGE}/{s}.csv"), lxf.P8V.format(id=s, v=VINTAGE)) for s in P8V_IDS
+        (p8path(f"{DIR}/<P8V>/{VINTAGE}/{s}.csv"), lxf.P8V.format(id=p8_id(s), v=VINTAGE)) for s in P8V_IDS
     ]
     return out
 

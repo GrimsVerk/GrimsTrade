@@ -103,7 +103,7 @@ def main(argv: list[str]) -> None:  # pragma: no cover - needs the cache
     rows = []
     for pattern, ids in COPIES:
         for sid in ids:
-            path = root / pattern.format(sid=sid)
+            path = root / p8path(pattern.format(sid=sid))
             if not path.exists():
                 rows.append({"copy": pattern.format(sid=sid), "sid": sid, "error": "no P8 copy"})
                 continue

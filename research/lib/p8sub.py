@@ -363,8 +363,8 @@ COPY_FILES: dict[str, tuple[str, date]] = {
     **{p8path(f"wide-59/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
        for i in ("Census NRC starts total SAAR", "Census NRC permits total SAAR")},
     p8path("wide-58/<P8>/<P8>-PRS85006173.csv"): ("PRS85006173", date(2026, 7, 1)),
-    **{f"{DATA_LONG3_P8V_PIN}/{i}.csv": (i, d) for i, d in COPY_LAST["data-long-3"].items()},
-    **{f"{DATA_LONG4_P8V_PIN}/{i}.csv": (i, d) for i, d in COPY_LAST["data-long-4"].items()},
+    **{p8path(f"{DATA_LONG3_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-3"].items()},
+    **{p8path(f"{DATA_LONG4_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-4"].items()},
 }  # fmt: skip
 
 
@@ -373,6 +373,7 @@ def read_copy(root: Path, rel: str) -> str:
     copy's last observation) when it is in `COPY_FILES`; otherwise the cached file itself, which
     fails clearly if that file is missing (third-party and BEA series; the P8 copies are kept,
     not used for new work)."""
+    rel = p8path(rel)  # labels-3: public keys in `rel` -> the copy's own file name
     if rel in COPY_FILES:
         sid, last = COPY_FILES[rel]
         return csv_text(sid, last, root)

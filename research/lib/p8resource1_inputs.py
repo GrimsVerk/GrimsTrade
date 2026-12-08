@@ -154,7 +154,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         from snaps import latest_dated
 
         path = latest_dated(
-            combo2_longrun.ROOT / p8path("<P8>") / "api" / "latest" / "H.15 RIFLGFCY10_N.B", ".json"
+            combo2_longrun.ROOT / p8path("<P8>/api/latest/H.15 RIFLGFCY10_N.B"), ".json"
         )
         out = {}
         for o in json.loads(path.read_text())["observations"]:

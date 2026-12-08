@@ -87,7 +87,7 @@ def out_dir() -> Path:
 
 def fed_path() -> Path:
     return (
-        macro.cache_root() / "downloads" / "usd-1" / p8path("<P8>-graph") / FED_STAMP / "H.10 major-currencies dollar index (P8 copy).csv"
+        macro.cache_root() / "downloads" / "usd-1" / p8path(f"<P8>-graph/{FED_STAMP}/H.10 major-currencies dollar index (P8 copy).csv")
     )
 
 

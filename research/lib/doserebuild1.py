@@ -197,14 +197,14 @@ def gate_line(gid: str, r: Mapping[str, object], sign: int) -> str:
 def w100(root: Path) -> list[str]:  # pragma: no cover - needs the cache
     import p8sub
     import wide60 as w
-    from snaps import FRENCH_PIN
+    from snaps import FRENCH_PIN, p8path
     from wide27 import mi, parse_factors
     from wide28 import Spec, build, parse_daily
     from wide55 import Gate, m_end, m_label, run_gate
     from wide58 import monthly, parse_p8_csv
 
     ids = ("H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM")
-    old = {s: monthly(parse_p8_csv((root / w.P8 / f"{s}.csv").read_text()), 10**9) for s in ids}
+    old = {s: monthly(parse_p8_csv((root / p8path(f"{w.P8}/{s}.csv")).read_text()), 10**9) for s in ids}
     new = {s: monthly(parse_p8_csv(p8sub.read_copy(root, f"{w.P8}/{s}.csv")), 10**9) for s in ids}
     d_old = w.gap_dose(w.combine(old, w.noncore_share))
     d_new = w.gap_dose(w.combine(new, w.noncore_share))

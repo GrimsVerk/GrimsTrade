@@ -48,8 +48,8 @@ from wide30 import detrend, passes_pos, pos_rank  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-CPI = f"{DATA_LONG4_P8V_PIN}/BLS CUUR0000SA0.csv"
-UST10Y = f"{DATA_LONG3_P8V_PIN}/H.15 RIFLGFCY10_N.B.csv"
+CPI = p8path(f"{DATA_LONG4_P8V_PIN}/BLS CUUR0000SA0.csv")
+UST10Y = p8path(f"{DATA_LONG3_P8V_PIN}/H.15 RIFLGFCY10_N.B.csv")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 
 LAST = mi(2025, 10)  # last return month (train)
@@ -64,6 +64,7 @@ ROWS = (mi(1991, 1), mi(2024, 9))
 REP = (mi(1964, 1), mi(1989, 9))
 CTRL = ("c12", "c1", "rv")
 CLAIMS_SA = p8path("wide-35/<P8>/2026-12-02/ETA 539 initial claims SA.csv")
+CLAIMS_NSA = p8path("wide-35/<P8>/2026-12-02/ETA 539 initial claims NSA.csv")
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 SEED61 = 2761
 REP61 = (mi(1973, 1), mi(1989, 9))
@@ -531,7 +532,7 @@ def review_checks() -> None:  # pragma: no cover - needs the cache
         a = np.array([dose[m] for m in rows])
         b = np.array([dose[m - k] for m in rows])
         print(f"W60 rho_k k={k}: {np.corrcoef(a, b)[0, 1]:+.3f}")
-    nsa = lx.parse_p8v(p8sub.read_copy(root, CLAIMS_SA.replace("ETA 539 initial claims SA", "ETA 539 initial claims NSA")))
+    nsa = lx.parse_p8v(p8sub.read_copy(root, CLAIMS_NSA))
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / DAILY) as z:

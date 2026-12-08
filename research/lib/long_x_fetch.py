@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -117,7 +117,7 @@ def _get(url: str, tries: int = 3) -> bytes:
 
 def plan() -> list[tuple[str, str]]:
     out = [
-        (p8path(f"data-long-3/<P8V>/{VINTAGE}/{s}.csv"), P8V.format(id=s, v=VINTAGE))
+        (p8path(f"data-long-3/<P8V>/{VINTAGE}/{s}.csv"), P8V.format(id=p8_id(s), v=VINTAGE))
         for s in RATES_US + FX + PUB_A + COMMOD + PUB_B + PUB_B_PCPS
     ]
     out += [(f"data-long-3/yahoo/{SNAP}/{t}.json", YAHOO.format(t=t)) for t in YAHOO_ETFS]
