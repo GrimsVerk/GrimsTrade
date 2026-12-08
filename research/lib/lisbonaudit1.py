@@ -360,7 +360,9 @@ def month_prices(line: Line) -> dict[int, float]:
     return out
 
 
-def signals(p: dict[int, float], cal: list[int], pos: dict[int, int]) -> dict[int, bool]:
+def signals(
+    p: dict[int, float], cal: list[int], pos: dict[int, int], min_traded: int = MIN_TRADED_MONTHS
+) -> dict[int, bool]:
     """Formation month t -> True if a 12-1 signal exists and P(t+1) is defined (False if the
     signal exists without a next-month price). Months without a signal are absent."""
     out: dict[int, bool] = {}
@@ -374,7 +376,7 @@ def signals(p: dict[int, float], cal: list[int], pos: dict[int, int]) -> dict[in
         win = cal[k - 12 : k + 1]
         if win[0] not in p or cal[k - 1] not in p:
             continue
-        if sum(1 for m in win if m in p) < MIN_TRADED_MONTHS:
+        if sum(1 for m in win if m in p) < min_traded:
             continue
         out[t] = cal[k + 1] in p
     return out
@@ -549,6 +551,7 @@ def audit(years: dict[int, list[Block]]) -> tuple[dict[str, Any], list[Link]]:
         "T4_next_month_share": _share(sum(n_ok.values()), total_sig),
         "T5_median": statistics.median(counts),
         "T5_share_months_ge_9": _share(sum(c >= 9 for c in counts), len(counts)),
+        "median_signals_without_next_month_condition": statistics.median([n_sig[m] for m in holds]),
         "min": min(counts),
         "months_ge_20": _share(sum(c >= 20 for c in counts), len(counts)),
         "terminal_dark_share": _share(dark, total_sig),
@@ -588,7 +591,7 @@ def audit(years: dict[int, list[Block]]) -> tuple[dict[str, Any], list[Link]]:
             "gap_days_trade": gap_t,
         }
 
-    line_exits, gaps, end73, at74 = [], 0, 0, 0
+    line_exits, gap_rows, gaps, end73, at74 = [], [], 0, 0, 0
     for ln in lines:
         if ln.last == 1974:
             at74 += 1
@@ -598,6 +601,7 @@ def audit(years: dict[int, list[Block]]) -> tuple[dict[str, Any], list[Link]]:
             continue
         if reappears(ln, lines):
             gaps += 1
+            gap_rows.append(exit_row([ln], leave_date(ln), ln.last))
             continue
         line_exits.append(exit_row([ln], leave_date(ln), ln.last))
 
@@ -662,6 +666,24 @@ def audit(years: dict[int, list[Block]]) -> tuple[dict[str, Any], list[Link]]:
             "by_decade": {str(d): dict(c) for d, c in sorted(dec.items())},
         }
 
+    g = summarise(gap_rows)
+    out["gap_exits_line"] = {
+        k: g[k] for k in ("final_exits", "relevant", "T2_relevant_trade_or_quote")
+    }
+    # POST HOC (added after the pre-stated numbers were seen; informs follow-ups only, no
+    # verdict): the T5 count under a looser filter that keeps only the three endpoint trades.
+    loose = Counter(
+        cal[pos[t] + 1]
+        for ln in lines
+        for t, ok in signals(prices[ln.cid], cal, pos, min_traded=3).items()
+        if ok
+    )
+    lc = [loose[m] for m in holds]
+    out["post_hoc_T5_endpoints_only"] = {
+        "median": statistics.median(lc),
+        "share_months_ge_9": _share(sum(c >= 9 for c in lc), len(lc)),
+        "share_months_ge_20": _share(sum(c >= 20 for c in lc), len(lc)),
+    }
     out["exits_line"] = summarise(line_exits) | {
         "gaps_reappear": gaps,
         "end_1973_leavers": end73,
