@@ -1625,6 +1625,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     terms first; the ECB portal disallows scripts).
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
+- DONE inputs-map-1 (meta lane, PR #408; `research/inputs-map-1.md`, card
+  `cards/inputs-map-1.md`): one table of 15 input classes, tested against untested. Every tested
+  class failed (100 gates, six kill-only passes, five killed, W99 pending R99). Never tested:
+  market-implied policy expectations and surprises (fed funds futures / OIS / FOMC-day short-yield
+  moves), central-bank text, EPU-type news uncertainty, survey expectations of stock returns;
+  money growth only as a 0/1 phase (`liquidity`). Untested because of the screening, not data:
+  F1 filtered the survey readings and nowcasts; text and uncertainty classes were parked on low
+  scores ("priced on the day", W34), F2 (NVIX) or "heavily studied" (EPU); policy surprises were
+  never scored (record corrected at review). No count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review of #408; owner theme 2026-12-08: test new
+    kinds of input; `docs/DECISIONS.md` 2026-12-08): F1 waived for information-class lanes from
+    this map; each card states the channel (slow diffusion, limits to arbitrage, a time-varying
+    premium) and keeps the placebo / shifted-calendar gate and family bar; every waived test
+    counts toward N; F2 not waived; not retroactive. "Text channel dead (W34)" read as "one weak
+    test (W34)" (note appended to `research/panic-words-1.md`). Queued in this order:
+  - WIDER (inputs-map-1, queue 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day
+    change of the 2-year yield (primary source: US Treasury daily par yield curve, not FRED DGS2,
+    which lane fred-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
+    `derived/survey-2/fomc.csv` (drop 2025-12-10, held-out year); kill-only.
+  - WIDER (inputs-map-1, queue 2): `money-growth-gate`: real M2 growth as known, 1959-1993
+    gating; JST money panel as replication.
+  - WIDER (inputs-map-1, queue 3): `fed-text-tone`: FOMC statement tone change by a dictionary
+    fixed on the card (no language model); waits on data-wide-3 finding an allowed source for
+    statement texts dated by release; Beige Book as a separate gate.
+  - WIDER (inputs-map-1, queue 4): `return-expectations` (Livingston stock forecasts; card must
+    answer wide-50's F2 and stale-base-level points).
+  - WIDER (inputs-map-1, queue 5): `news-uncertainty-count` (BBD core terms on cached American
+    Stories 1925-1963; W34 already seen on the same corpus).
 
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
   #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
@@ -1684,6 +1712,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `tsmom12` (uncorrelated books need more there), and with the class's own placebo null width.
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
+
+- DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
+  risk-premium states, eleven candidates screened on data and look-ahead before any number; two
+  gated (Philadelphia Fed SPF, as known, quarterly step entering one month after the survey
+  quarter), both dead. W103 `profit-disagreement` (dispersion of next-quarter corporate-profit
+  growth forecasts, uncertainty premium): t -0.13 against a predicted b > 0, ranks 33/41 shifted
+  and 24/41 phase. W104 `anxious-index` (mean probability of a fall in real output next quarter,
+  counter-cyclical premium): t +0.20, ranks 29/41 and 19/41; without 2008-09 .. 2009-06 -0.10.
+  Downloads 0.82 MB. Card's counting proposal: W103 new (options W24's or W44's), W104 under
+  W36's mechanism; as proposed, on main after #390 (136 / 98): 137 mechanisms, 100 gates, bar
+  0.10 / 137 = 0.00073. Follow-ups: none (the
+  Livingston expected-growth candidate is W104's reading at half the frequency: not recommended).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W103 counted
+    under W24's mechanism (forecaster disagreement as a priced state; profit-growth vs inflation
+    disagreement is a different variable, the same mechanism); W104 counted under W36's mechanism
+    (counter-cyclical / output-gap premium). wide-62 adds 0 mechanisms, +2 gates. On main after
+    #391 (137 mechanisms, 100 gates): 137 mechanisms, 29 tested by a strategy, 102 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073.
 
 - DONE eng-ownvol-1 (engineering, reports only, PR #396; no try logged, counts unchanged):
   `own_vol_70`'s fixed-70% stretch ("no sigma yet") is its own row "own_vol_70 (fixed 70%)" in
