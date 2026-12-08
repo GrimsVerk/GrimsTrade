@@ -148,3 +148,10 @@ deciding series is **m11005**, read from `<cache_root>/e4-indep-1/nber/m11005.da
 its first month (01/1855 per the NBER index; Schwert dates Macaulay's index from 1857, so the
 next lane must read `docs/m11005.txt` and use only the months that are Macaulay's index) to
 1870-12. `lib/rail1.py` refuses any series whose lag-1 acf is 0.80 or more (`check_raw`).
+
+## Addendum 2 (2026-12-08, lane rail-2, before any number on the raw file)
+
+The raw m11005 is now cached (hand download). The carded tests are run as written by lane
+`rail-2`; the only changes (FIRST_YM 1857-01 from the NBER doc, the file pinned in
+`snaps.py`, the railroad `Spec`s starting at 1857-02) are listed in
+[`cards/rail-2.md`](rail-2.md).
