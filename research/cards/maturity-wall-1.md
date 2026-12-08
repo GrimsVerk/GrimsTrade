@@ -86,7 +86,7 @@ of US corporate debt drifted down over the decades as bond markets deepened, tha
 paper collapsed in 2008 and firms drew credit lines, and that firms termed out their debt in
 2020-21. I know the US market's history in broad strokes (the 1970s bear markets, 1987, 2000-02,
 2008-09, 2020, 2022). No gate, try or record in `research/` uses this series' values (grep for
-`FL104140006`, `BOGZ1FL104140006Q`, `maturity-wall`: wide-50's coverage check and the ideas
+`FL104140006`, the P8 copy's series code, `maturity-wall`: wide-50's coverage check and the ideas
 rows only). Baker, Greenwood and Wurgler (2003) used issuance shares 1953-2000 for *bond*
 returns `[memory]`; I know of no published test of the *outstanding* short share on *stock*
 returns `[memory; not checked]`, so 1966-2024 is partly in published samples of nearby variables

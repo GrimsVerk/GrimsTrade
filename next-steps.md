@@ -2808,7 +2808,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
 
-- IN PROGRESS 2026-12-08 maturity-wall-1: card and kill-only test of the maturity-wall idea (Board Z.1 debt maturity data); branch maturity-wall-1
+- DONE 2026-12-08 maturity-wall-1 (PR #471; card pushed first): gate `maturity-wall` (W number from the lead) FAILED, clean kill. The Board Z.1 short-term share of non-financial corporate debt against its own past five years, dated by each quarter's first listed Z.1 release, on next-year Mkt-RF with c12/c1/rv, term-spread and IP-growth controls: t -0.10, 708 rows 1965-2024, ranks 17/41 shifted and 23/41 phase; rule (b) in scope, does not act; real-time check on the 39 archived releases (2016-2026) b < 0. Z.1 revisions are large (first-release share against today corr 0.75). Counting proposed +1 gate, +1 mechanism (lead decides). Record `research/maturity-wall-1.md`.
+  - LESSON for Z.1 gates on today's vintage: on the archived rows the same gate moves from t -0.26 (real-time) to -2.05 (today's values); 39 archived release files cached under `<cache>/maturity-wall-1/z1-archive/2026-12-08/`.
 
 ## Lane queue (each from `main`)
 
