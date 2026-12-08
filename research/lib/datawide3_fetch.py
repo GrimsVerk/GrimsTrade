@@ -96,6 +96,112 @@ SOURCES: dict[str, tuple[str, list[tuple[str, str]]]] = {
     ),
 }
 
+FED = "https://www.federalreserve.gov/"
+PHL = "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/livingston-survey/"
+SF = "https://www.frbsf.org/wp-content/uploads/"
+EPU = "https://www.policyuncertainty.com/media/"
+CFTC = "https://www.cftc.gov/files/dea/history/"
+MOF = "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/"
+BIS = "https://data.bis.org/static/bulk/"
+FOMC_YEARS = range(1993, 2021)  # fomchistorical<year>.htm; 2021 on are on fomccalendars.htm
+
+SOURCES |= {
+    "bsv": (
+        snaps.DW3_BSV_PIN,
+        [
+            (
+                "Baltussen_Swinkels_VanVliet_GlobalFactorPremiums_1800-2016_JFE.xlsx",
+                "https://ndownloader.figshare.com/files/26879918",
+            ),
+            ("figshare-record.json", "https://api.figshare.com/v2/articles/14237024"),
+        ],
+    ),
+    "fed": (
+        snaps.DW3_FED_PIN,
+        [
+            ("feds200533.csv", FED + "data/yield-curve-tables/feds200533.csv"),
+            ("feds200805.csv", FED + "data/yield-curve-tables/feds200805.csv"),
+            ("fomccalendars.htm", FED + "monetarypolicy/fomccalendars.htm"),
+            *[
+                (f"fomchistorical{y}.htm", f"{FED}monetarypolicy/fomchistorical{y}.htm")
+                for y in FOMC_YEARS
+            ],
+        ],
+    ),
+    "philly": (
+        snaps.DW3_PHILLY_PIN,
+        [
+            ("livingston-release-dates.xlsx", PHL + "livingston-release-dates.xlsx"),
+            *[
+                (f, PHL + "historical-data/" + f)
+                for f in ("medians.xlsx", "means.xlsx", "individualdata.xlsx")
+            ],
+        ],
+    ),
+    "nyfed": (
+        snaps.DW3_NYFED_PIN,
+        [
+            (
+                "frbny-sce-data.xlsx",
+                "https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/"
+                "frbny-sce-data.xlsx",
+            )
+        ],
+    ),
+    "sffed": (
+        snaps.DW3_SFFED_PIN,
+        [
+            (f, SF + f)
+            for f in (
+                "news_sentiment_data.xlsx",
+                "monetary-policy-surprises-data.xlsx",
+                "USMPD.xlsx",
+                "monetary-policy-surprises.zip",
+            )
+        ],
+    ),
+    "epu": (
+        snaps.DW3_EPU_PIN,
+        [
+            (f, EPU + f)
+            for f in (
+                "US_Policy_Uncertainty_Data.xlsx",
+                "Categorical_EPU_Data.xlsx",
+                "All_Daily_Policy_Data.csv",
+                "EMV_Data.xlsx",
+            )
+        ],
+    ),
+    "ecb": (
+        snaps.DW3_ECB_PIN,
+        [
+            (
+                "all_ECB_speeches.csv",
+                "https://www.ecb.europa.eu/press/key/shared/data/all_ECB_speeches.csv",
+            ),
+            ("Dataset_EA-MPD.xlsx", "https://www.ecb.europa.eu/pub/pdf/annex/Dataset_EA-MPD.xlsx"),
+        ],
+    ),
+    "cftc": (
+        snaps.DW3_CFTC_PIN,
+        [
+            ("fut_disagg_txt_hist_2006_2016.zip", CFTC + "fut_disagg_txt_hist_2006_2016.zip"),
+            *[
+                (f"fut_disagg_txt_{y}.zip", f"{CFTC}fut_disagg_txt_{y}.zip")
+                for y in range(2017, 2027)
+            ],
+        ],
+    ),
+    "mof": (snaps.DW3_MOF_PIN, [(f, MOF + f) for f in ("week.csv", "montha1.csv")]),
+    "bis": (
+        snaps.DW3_BIS_PIN,
+        [
+            (f"{d}_csv_flat.zip", f"{BIS}{d}_csv_flat.zip")
+            for d in ("WS_TC", "WS_DSR", "WS_CREDIT_GAP", "WS_GLI")
+        ],
+    ),
+}
+
 
 def cache_root() -> Path:
     cfg = tomllib.loads((ROOT / "local.toml").read_text())
