@@ -66,6 +66,7 @@ def test_dose_uses_no_later_month() -> None:
     g2 = {m: (v if m <= cut else -99.0 * v + 5.0) for m, v in g.items()}
     d2 = sm.same_month_gap(g2)
     assert all(d2[m] == d[m] for m in d if m <= cut)
+    assert any(d2[m] != d[m] for m in d if m > cut)  # the scramble does bite later
     c1, c2 = sm.change12(g), sm.change12(g2)
     assert all(c2[m] == c1[m] for m in c1 if m <= cut)
 

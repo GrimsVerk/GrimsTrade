@@ -1,4 +1,4 @@
-# survey-mfg-1: factory managers' six-months-ahead expectations before the US market's next-month excess return (gate `survey-mfg`)
+# survey-mfg-1: factory managers' six-months-ahead expectations before the US market's next-month excess return (gate W113 `survey-mfg`)
 
 **In plain words: no. When the Philadelphia Fed's factory managers were more optimistic about
 the next six months than usual, the US stock market did not do worse in the following month
@@ -10,7 +10,7 @@ Lane `survey-mfg-1` (desktop lead 2, 2026-12-08 evening; inputs-wide-1's find 2)
 `survey-mfg-1`, PR #453. Card `research/cards/survey-mfg-1.md` pushed (6d88400) before any
 number; code and tests pushed (`research/lib/surveymfg1.py`, `tests/test_surveymfg1.py`); dry run
 pushed (d2a34fb, `results/survey-mfg-1-dry.md`) before the one real run
-(`results/survey-mfg.md`). Gate id: not given in the brief; the lead assigns the W number.
+(`results/survey-mfg.md`). Gate id **W113** (the lead's, after review; the card left it open).
 
 ## Design (as carded)
 
@@ -73,14 +73,13 @@ seeing the data: not done, not proposed.
   inputs-wide-1's estimate; no power run was carded. The true t is on the other side of zero,
   so power is not what decides this verdict.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call after review)
 
-- **Proposed under W36's mechanism** (counter-cyclical / output-gap premium; W104 was counted
-  there): +1 gate, no mechanism. On `main` e1ba0e5 (after R111): 141 mechanisms, 30 tested by a
-  strategy, none passed; 112 gates. **As proposed: 141 mechanisms, 113 gates, seven kill-only
-  passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications; family bar
-  p < 0.10 / 141 = 0.00071.** The register counts only `variant` and `baseline` rows, so the
-  gate's `note` row leaves N for a new pick unchanged (1,448).
+- **W113, counted under W36's mechanism** (the counter-cyclical / output-gap premium), with W104
+  (the SPF reading of the same Campbell-Diebold channel): **+1 gate, no new mechanism**, as the
+  card proposed. Totals are not restated here: a summary lane recounts `gate-null.md` after the
+  parallel merges. The register counts only `variant` and `baseline` rows, so the gate's `note`
+  row leaves N for a new pick unchanged.
 
 ## Data, requests, limits
 
@@ -93,7 +92,7 @@ seeing the data: not done, not proposed.
 - Limits: release dates before about 2000 are not documented (cell 4 covers a delay of up to a
   month); the survey covers one Federal Reserve district's manufacturers; Campbell and Diebold
   read from the abstract only (full text not read).
-- Tries: one `note` row in `tries.md` (2026-12-08 16:53). Gate-null: one appended section.
+- Tries: one `note` row in `tries.md` (2026-12-08 16:53). Gate-null: one appended W113 gate row (no count section).
 
 ## Follow-ups
 
