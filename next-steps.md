@@ -1856,8 +1856,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W34's or W24's): the lead decides.
   - DEEPER (needed, next): R111 replication, carded before any number: the same design on BBD
     country news indices outside the US (UK, Canada, Germany, Japan; CC BY 4.0, not cached: one
-    small fetch from policyuncertainty.com) against the country's market excess return (JKP
-    country returns `snaps.DW3_JKP_PIN` or French international files).
+    small fetch from policyuncertainty.com) against the country's market excess return (French
+    international files, or the country returns of private dataset P3, provisional).
   - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
     measures.
 

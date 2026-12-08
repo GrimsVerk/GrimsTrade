@@ -64,7 +64,7 @@ def test_trailing_gap_gap_in_window_and_no_log() -> None:
 
 
 def test_keep_and_ranks_and_verdict() -> None:
-    rows = {m: (0.0, {}) for m in range(10)}
+    rows: dict[int, tuple[float, dict[str, float]]] = {m: (0.0, {}) for m in range(10)}
     assert sorted(nu.keep(rows, 2, 7, (4, 5))) == [2, 3, 6, 7]
     assert nu.pos_rank(2.0, [1.0, 3.0, math.nan]) == 2
     assert nu.neg_rank(-2.0, [-3.0, 1.0]) == 2

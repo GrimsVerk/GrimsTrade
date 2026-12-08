@@ -136,7 +136,8 @@ rows 1985-2025 +0.49, rows 2017-2025 -1.27 (104 rows).
   its past 60 months), outcome, controls and placebos on a non-US market the gate did not use:
   BBD's country news indices (for example the UK, Canada, Germany, Japan; CC BY 4.0 on the same
   site, not cached; the site's robots.txt returned 404 in data-wide-3) against the country's
-  market excess return (JKP country returns, `snaps.DW3_JKP_PIN`, or French international files).
+  market excess return (French international files, or the country returns of private dataset P3,
+  provisional).
   Pooled with country dummies or per country, fixed on its card. Not the American Stories count:
   it overlaps W111's 1927-1963 rows and is not independent.
 - Do not redo W111 with other windows, horizons, transforms, EPU categories, EMV trackers or
