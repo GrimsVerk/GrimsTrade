@@ -928,8 +928,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - AGENTS (decided by the agents 2026-12-07: the runner leaves Yahoo; Stooq out and the bill rate in lane
     eng-runner-1, PR #395; the exit design for prices, distributions and hourly bars in lane
     data-exit-1. Was: OWNER (open)): Yahoo Finance's robots.txt disallows all agents; lanes stopped, but the daily
-    runner still fetches ETF prices, dividends and `^IRX` from it (`src/grimstrade/sources.py`,
-    `intraday.py`): keep or move. (Split into parts (a)-(e) by yahoo-alt-1 and eng-divcheck-1,
+    runner still fetches ETF prices and dividends from it (`src/grimstrade/sources.py`,
+    `intraday.py`; `^IRX` no more since eng-runner-1): keep or move. (Split into parts (a)-(e) by yahoo-alt-1 and eng-divcheck-1,
     below, and in SUMMARY's "Open decisions for the owner", summary-24.)
   - AGENTS (decided by the agents 2026-12-07: not adopted. Was: OWNER (open)): variance-null-1 proposal (d), above.
   - AGENTS (decided by the agents 2026-12-07: the calls stand. Was: OWNER (reversible)): the lead's counting calls of 2026-12-07 (W80, W82, W83, W84 new; W85
@@ -975,7 +975,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - AGENTS (decided by the agents 2026-12-07: Stooq out, Treasury primary with H.15 fallback, in lane
     eng-runner-1, PR #395. Was: OWNER (go needed; then CODE)): remove the Stooq fallback (robots disallow all; never served a
     row, but the runner requested it on 4 of the 8 runs 2026-11-30 to 2026-12-07, 4 requests);
-    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
+    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch. (Stooq
+    removal and the bill rate: built in eng-runner-1, below; the intraday switch stays open.)
   - AGENTS (decided by the agents 2026-12-07: FRED / ALFRED exit, queued as a lane. Was: OWNER (summary-24,
     from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
@@ -984,8 +985,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never? (#368's
     `scripts/check-distributions.py` flags it; see eng-divcheck-1.)
-  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
-    answers from Actions.
+  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 answers
+    from Actions (the runner now uses the release zip, not the DDP; see eng-runner-1).
 - [folded: summary-24] DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
   fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
   in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
@@ -1603,6 +1604,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
+- DONE eng-runner-1 (engineering, live daily runner, PR #395; `research/cards/eng-runner-1.md`;
+  DECISIONS 2026-12-07, two entries; no try logged, counts unchanged): (a) the **Stooq fallback is
+  removed** (robots.txt disallows it): the ETFs have Yahoo only; Yahoo failing is one problem line
+  per ETF ("all sources failed: yahoo: ..."), no other host is asked, the run goes on and exits 1.
+  (b) The **cash rate comes from the Treasury's daily bill-rate CSV ("13 WEEKS BANK DISCOUNT")
+  first and the Fed's H.15 release zip (`RIFSGFSM03_N.B`, 3-month bill, discount basis) as
+  fallback**; Yahoo `^IRX` is no longer asked. Same convention as `^IRX`, no conversion. On
+  2024-12-11..2026-12-03 Treasury and H.15 are identical (494 days); stored `^IRX` sits 0.013
+  points below them on average (median 0.010, largest 0.080; 93.9% within 0.03): idle cash earns
+  about 1.3 bp a year more from the switch. Dry run on a copy of `paper-trail` in the PR.
+  - CHECK (eng-runner-1): on 2026-12-07 21:00 UTC neither the Treasury nor H.15 had published
+    2026-12-04 yet; a lag of a business day or more is now the normal case for the newest rate
+    (the gym carries the last one forward). Watch the next runs' `rates:` line; if the newest
+    rate often trails by more than two sessions, add an overdue line for the rate like `_overdue`.
+  - CHECK (eng-runner-1): the H.15 zip (about 4 MB) is fetched only on runs where the Treasury
+    lacks a settled session; whether it answers from Actions shows on the first such run.
 
 - [folded: summary-27] DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
   risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
