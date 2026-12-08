@@ -105,6 +105,9 @@ RELEASES = {
     for y in REVISION_YEARS
     for (yy, mm) in (((y - 1) % 100, 12), (y % 100, 3))
 }
+# March 2004 (the 2004 redesign): no December 2003 Summary in the online archive; the old-basis
+# December 2003 figure comes from the 2009 discontinuity file instead.
+RELEASES["release/tka0403.pdf"] = _summary_url(4, 3)
 
 
 def cache_root() -> Path:
@@ -277,6 +280,84 @@ def summary() -> None:
     print(f"{len(seen)} of {len(sel)} selected codes returned data")
 
 
+def _mfg_row(pdf: Path) -> list[float]:
+    """Numbers of the first 'Manufacturing' row on page 1 of a Summary (large enterprises first)."""
+    import re
+    import subprocess
+
+    txt = subprocess.run(
+        ["pdftotext", "-layout", "-f", "1", "-l", "1", str(pdf), "-"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    for line in txt.splitlines():
+        if line.startswith("Manufacturing"):
+            return [float(x) for x in re.findall(r"-?\d+", line)]
+    raise ValueError(f"no Manufacturing row in {pdf}")
+
+
+def breaks() -> None:
+    """Which basis does the API store for the December survey before each sample revision?
+
+    Result 2026-12-08 (research/tankan-api-1.md): the original December release, 2007-2026.
+
+    Large-manufacturer business-conditions DI only. Prints match flags, never a value.
+    Dec Summary row: Sept actual, Sept forecast, Dec actual, change, Dec forecast, change.
+    March Summary row: Dec actual, Dec forecast (both re-tabulated on the new sample), March
+    actual, change, March forecast, change. API: actual dated by survey quarter, forecast by
+    target quarter (checked against the March row).
+    """
+    api: dict[str, dict[int, float | None]] = {}
+    for f in sorted((base_dir() / "data").glob("getDataCode_*.json")):
+        for r in json.loads(f.read_text()).get("RESULTSET") or []:
+            v = r["VALUES"]
+            api[r["SERIES_CODE"]] = dict(zip(v["SURVEY_DATES"], v["VALUES"], strict=True))
+    act = api["TK99F1000601GCQ01000"]
+    fc = api["TK99F1000601GCQ11000"]
+    print("year  dec_orig==retab(act,fc)  api==orig(act,fc)  api==retab(act,fc)  march_ok")
+    # 2004: the December 2003 Summary is not in the online archive. Compare the API with the
+    # 2009 discontinuity file gq601101 (large enterprises; Manufacturing forecast/actual in
+    # columns 3/4, forecast dated by target quarter) and with the March 2004 Summary, whose
+    # December 2003 column is "based on the post-revision in March 2004 survey". Printed as
+    # (file == March re-tab), (API == file), (API == March re-tab), march_ok.
+    rows = {
+        r[0]: r
+        for r in (
+            line.split("\t")
+            for line in (base_dir() / "long/dansa_tk3a/gq601101.txt")
+            .read_bytes()
+            .decode("cp932", "replace")
+            .splitlines()
+        )
+        if r[0][:1].isdigit()
+    }
+    mar04 = _mfg_row(base_dir() / "release/tka0403.pdf")
+    o_a, o_f = float(rows["2003.04"][4]), float(rows["2004.01"][3])
+    a_a, a_f = act.get(200304), fc.get(200401)
+    print(
+        2004,
+        (o_a == mar04[0], o_f == mar04[1]),
+        (a_a == o_a, a_f == o_f),
+        (a_a == mar04[0], a_f == mar04[1]),
+        act.get(200401) == mar04[2] and fc.get(200402) == mar04[4],
+    )
+    for y in REVISION_YEARS:
+        dec = _mfg_row(base_dir() / f"release/tka{(y - 1) % 100:02d}12.pdf")
+        mar = _mfg_row(base_dir() / f"release/tka{y % 100:02d}03.pdf")
+        o_a, o_f = dec[2], dec[4]
+        r_a, r_f = mar[0], mar[1]
+        a_a, a_f = act.get((y - 1) * 100 + 4), fc.get(y * 100 + 1)
+        march_ok = act.get(y * 100 + 1) == mar[2] and fc.get(y * 100 + 2) == mar[4]
+        print(
+            y,
+            (o_a == r_a, o_f == r_f),
+            (a_a == o_a, a_f == o_f),
+            (a_a == r_a, a_f == r_f),
+            march_ok,
+        )
+
+
 if __name__ == "__main__":
     cmds = {
         "manifest-existing": manifest_existing,
@@ -286,6 +367,7 @@ if __name__ == "__main__":
         "select": select,
         "data": data,
         "summary": summary,
+        "breaks": breaks,
     }
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit("usage: tankanapi1.py " + "|".join(cmds))
