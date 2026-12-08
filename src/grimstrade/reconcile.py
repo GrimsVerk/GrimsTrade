@@ -204,11 +204,16 @@ def check_book(
     return out
 
 
-def check_state(root: Path, results: Mapping[str, Result]) -> list[str]:
+def check_state(
+    root: Path, results: Mapping[str, Result], state: Mapping[str, Any] | None = None
+) -> list[str]:
     """Check 1 for every book: `results` are the replay the run scored (`report.live_results`),
-    everything else is read back from the record under `root`."""
+    everything else is read back from the record under `root`. `state`: the detailed state as
+    the run computed it (private mode, where the public file holds no cash or units); None: read
+    it from the record."""
     try:
-        state = json.loads((root / "state" / "portfolio.json").read_text())
+        if state is None:
+            state = json.loads((root / "state" / "portfolio.json").read_text())
         history = data.load_all(root)
         dividends = data.load_dividends(root)
         cash_rates = rates.steps(rates.load(root), live=True)
