@@ -848,7 +848,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 labels-3: re-sourced P8-origin series keyed by publisher codes instead of P8 mnemonics (mechanical, no number changes); branch labels-3
+- DONE labels-3 (engineering and records, no try; record `research/labels-3.md`): open
+  publishers' series (Board, BLS, ETA, Census, EIA, BEA, NY Fed) are keyed in the current tree by
+  the publisher's own series code with the publisher named (`H.15 RIFLGFCY10_N.B`,
+  `BLS CUSR0000SA0`, `G.17 CAPUTL.B50001.S`, `EIA RWTC`, ...) or plain words, in text and code
+  alike; P8 copies are found through `snaps.p8path` / `p8_id` / `p8_key` (private `[P8.ids]`).
+  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's column `Rate GS10` kept. No number
+  changed; runner untouched; one `note` row in `tries.md`.
+  - LEAD: after merge, move the names in `<private_dir>/labels-3-guard-pending.toml` into the
+    registry's `[guard] case_words`.
+  - FOLLOW-UP: BIS and Eurostat ids in P8 form (hh-credit-1, corp-credit-1, house-price-1,
+    irish-dose-1 and their readers), publisher A/B ids in P8 form, P8 ids named only as card
+    candidates, and lower-case feature/variant names from P8 mnemonics (`walcl-and`,
+    `unrate_rise`, `dgs10`, `dff30`, ...; need `snaps.old_variant` tokens); record section 5.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
