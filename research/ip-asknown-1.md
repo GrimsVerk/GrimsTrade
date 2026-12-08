@@ -87,7 +87,10 @@ growth inside one issue across a base change, skipped and stale issues dropped),
 JKP data rule, outcome and controls of one row, the panel fit (slope, shift, month dummies),
 ranks and the pass rule, grid filling, multivariate phase surrogates (spectra and cross-correlation
 kept exactly), multivariate IAAFT (values kept, cross-correlation about kept), the crash-window
-filter. Full checks run before marking the PR ready (see the PR).
+filter. Full suite on the branch: ruff, format, mypy clean; pytest 2,531 passed. After merging
+`main` the JKP path uses the `snaps` pin `DW3_JKP_PIN` (same string; a re-run gave a byte-identical
+results file). `tests/test_cache_picks.py::test_pinned_snapshots_are_named_once` still fails on
+`main`'s own `lendstd1.py` (lines 40-41) and `sentimenteu1.py` (line 181), not on this lane's code.
 
 ## Count (proposal; the lead decides)
 

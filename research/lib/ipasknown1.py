@@ -39,11 +39,12 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 from gatepower import dk_fit  # noqa: E402
 from moneyasknown1 import Vintages, check_manifest, mi, parse_sheet  # noqa: E402
+from snaps import DW3_JKP_PIN  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 DALLAS = "inputs-wide-1/2026-12-08"
-JKP = "data-wide-3/jkp/2026-12-08"
+JKP = DW3_JKP_PIN
 JKP_FILE = "all_countries_mkt_daily_vw_cap.zip"
 # ISO3 -> (Dallas Fed folder, JKP location code)
 COUNTRIES = {
