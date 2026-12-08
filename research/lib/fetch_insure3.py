@@ -46,6 +46,9 @@ SP500TR = (
 
 
 def get(url: str) -> bytes:
+    from p0held import refuse as refuse_p0  # p0-held-copy-1: no request to the old price host
+
+    refuse_p0(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as resp:  # follows the 307 to the file host's CDN
         body: bytes = resp.read()
