@@ -2935,6 +2935,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     central Europe and Baltics) with JKP country returns; card first.
   - DEEPER: an as-published check of the dose against the Commission's press-release archive.
   - WIDER: the EC industry confidence indicator in the same design (its own gate).
+- DONE 2026-12-08 lending-standards-1 (PR #476): gate W115 (card label WLS) `lending-standards` FAILS. Pooled US (Board SLOOS, 1990-2025) + Japan (BoJ survey, 2000-2025), net tightening dated by release, JKP excess return over the next quarter: b -1.02 % per SD, DK t -1.31, calendar rank 2/41, joint bootstrap p 0.113; US 2012-2025 t +0.86. Terms: Board public domain, BoJ API open, Bank of Canada data open (Valet) but its pages refuse scripts (tier 2), so no Canada release dates. Record `research/lending-standards-1.md`. Lead's call at review: +1 gate, +1 new mechanism (bank credit supply as a cash-flow signal; no earlier gate tests lending standards or credit supply); the summary lane recounts.
+  - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
 
 ## Lane queue (each from `main`)
 
