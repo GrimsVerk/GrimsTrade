@@ -1872,6 +1872,7 @@ W111. Review re-ran R111 from cache: identical output.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | W116 `maturity-wall` (maturity-wall-1, card label `maturity-wall`; counted as a new mechanism, corporate rollover risk, lead's call: no earlier gate tests the refinancing risk of corporate debt falling due, and W38 (a business-cycle consumption premium), W46 (firms timing equity issues) and W91 (Treasury duration supply on bond returns) are other channels; +1 gate, +1 mechanism; count section left to the summary lane) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.989, end gap 0.12; IAAFT shown) | not used (earlier only) | b -0.17 % per SD, NW t -0.10 (predicted > 0), rank 17 of 41; surrogate rank 23; real-time check on the 39 archived Z.1 releases b -0.35 (98 rows) | no: wrong sign, t, both ranks and the real-time condition; rule (b) in scope, does not act; review re-ran it from cache, identical |
+
 ## W-new (lead assigns) `slow-variance-load` outside the US (ip-asknown-1, #475, 2026-12-08)
 
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
