@@ -1579,7 +1579,28 @@ any number: another country's bank government-securities share against that mark
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
 
-## Count after W108 (strike-idleness-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; proposed under W96's mechanism, the lead decides)
+## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W99 and W100 (wide-60, #391); desktop run; W103 under W24's mechanism, W104 under W36's mechanism, lead's call)
+
+W103 `profit-disagreement` (an uncertainty premium measured by forecaster disagreement, Anderson,
+Ghysels and Juergens 2009: French Mkt-RF of month m+2 on ln of the SPF interquartile range of
+next-quarter corporate-profit growth forecasts, a quarterly step entering one month after the
+survey quarter (1990Q2 from 1990-08); controls c12, c1, rv; NW 2; 578 monthly rows 1977-07 ..
+2025-08; predicted b > 0) **fails**: t -0.13; rank 33 of 41 shifted (median +0.39, SD 0.93) and 24
+of 41 phase (gating, acf1 0.834, end gap 0.19; IAAFT 19 shown); real-output disagreement -0.58,
+12 months -0.56. W104 `anxious-index` (the counter-cyclical premium through the SPF mean
+probability of negative real-output growth next quarter, RECESS2; same design and rows; predicted
+b > 0) **fails**: t +0.20; rank 29 of 41 shifted (median +0.61, SD 0.94; k 45..61 at +1.1..+2.6,
+the opposite phase of an eight-to-nine-year survey cycle) and 19 of 41 IAAFT (gating, acf1 0.926,
+end gap 1.18; phase 19 shown); without 2008-09 .. 2009-06 -0.10. No replication fixed for either.
+Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. The card proposed W103 new; lead's call
+after review (Desktop lead 2026-12-07, reversible by the owner): W103 under W24's mechanism
+(forecaster disagreement as a priced state; profit-growth rather than inflation disagreement is a
+different variable, the same mechanism), W104 under W36's mechanism (counter-cyclical / output-gap
+premium): 0 mechanisms, +2 gates. **137 mechanisms, 29 tested by a strategy, none passed; 102
+gates (main's 100 after W99 and W100, plus W103 and W104), six kill-only passes (W32, W36, W45,
+W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 =
+0.00073.** Record `wide-62.md`.
+## Count after W108 (strike-idleness-1, 2026-12-08; on `main` after W103 and W104 (wide-62, #394); desktop run; proposed under W96's mechanism, the lead decides)
 
 W108 `strike-idleness` (labour sociology: French Mkt-RF of month m+2 on ln(1 + BLS major
 work-stoppage days idle over m-12 .. m-1) minus the mean of ln(1 + annual days idle) over the ten
@@ -1590,7 +1611,7 @@ the shown 2009 cut; the long annual step dose on 708 rows from 1966-09 has t +0.
 167 KB (BLS flat files, project contact from the private folder); no Yahoo request. Proposed:
 W108 under W96's mechanism (labour's claim on output as a priced risk); reviewer option new
 (labour-conflict / distribution risk). As proposed: **137 mechanisms, 29 tested by a strategy,
-none passed; 101 gates (main's 100 plus W108), six kill-only passes (W32, W36, W45, W53, W73,
+none passed; 103 gates (main's 102 after W103 and W104, plus W108), six kill-only passes (W32, W36, W45, W53, W73,
 W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 = 0.00073**
-(if new: 138, 0.00072). Gates W103-W107 of other lanes may land first; the lead recounts. Record
+(if new: 138, 0.00072). Gates W105-W107 of other lanes may land first; the lead recounts. Record
 `strike-idleness-1.md`.

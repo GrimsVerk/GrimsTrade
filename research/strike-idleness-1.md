@@ -81,9 +81,10 @@ does not rescue it. The guess on the card (t between -1 and +1.5, P(pass) 3%) he
 
 **W108 under W96's mechanism** (labour's claim on output as a priced risk: W96 the share paid,
 W108 the conflict over it). Reviewer option: new (labour-conflict / distribution risk, Danthine
-and Donaldson 2002). As proposed: **137 mechanisms, 29 tested by a strategy, none passed; 101
-gates, six kill-only passes (unchanged); bar 0.10 / 137 = 0.00073** (if new: 138, 0.00072).
-Gates W103-W107 of other lanes may land first; the lead recounts.
+and Donaldson 2002). On main after merging #394 (wide-62: W103, W104) before the PR was
+marked ready: 137 mechanisms, 102 gates. As proposed: **137 mechanisms, 29 tested by a strategy,
+none passed; 103 gates, six kill-only passes (unchanged); bar 0.10 / 137 = 0.00073** (if new:
+138, 0.00072). Gates W105-W107 of other lanes may land first; the lead recounts.
 
 ## Follow-ups
 
