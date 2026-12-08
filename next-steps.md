@@ -837,6 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
+  replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
+  YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
+  is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
+  all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
@@ -872,6 +877,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   mechanism). Follow-ups (only if a TANKAN gate is queued): check other sizes' revision
   handling; find the pre-2004 survey months and release dates. Record
   `research/tankan-api-1.md`.
+- tally-bond-indep-1 (2026-12-08, DONE, PR #469): W70 (the bond gate whose real t -2.49 sits
+  against its b > 0 prediction; a flip would have made it a rule (d) pass) re-computed from scratch
+  on tally-6's joint J2 draws: 0 of 10,000 rule (d) booleans differ from the fixed code path, t to
+  5e-14; all six bond adapters on their predicted side against gate-null; fresh tally reproduces
+  the bond headline (r95 1.73%, r90 1.37%). Nothing moves, no count change. Record
+  `research/tally-bond-indep-1.md`. Follow-up (optional, small): same check on the J variant.
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
@@ -2902,7 +2913,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
 
-- DONE 2026-12-08 lending-standards-1 (PR #476): gate WLS (number from the lead) `lending-standards` FAILS. Pooled US (Board SLOOS, 1990-2025) + Japan (BoJ survey, 2000-2025), net tightening dated by release, JKP excess return over the next quarter: b -1.02 % per SD, DK t -1.31, calendar rank 2/41, joint bootstrap p 0.113; US 2012-2025 t +0.86. Terms: Board public domain, BoJ API open, Bank of Canada data open (Valet) but its pages refuse scripts (tier 2), so no Canada release dates. Record `research/lending-standards-1.md`. Count proposal: 143 / 30 / 115 (new) or 142 / 30 / 115 (under W39/W38).
+- DONE 2026-12-08 sentiment-eu-1 (PR #461; `research/sentiment-eu-1.md`, card
+  `research/cards/sentiment-eu-1.md`, code `research/lib/sentimenteu1.py`): gate W114 (card label
+  SE1), Schmeling (2009) out of sample. On 11 DG ECFIN countries, dose months 2006-01 ..
+  2024-12, high consumer confidence (the pre-2019 EC indicator) came before lower 12-month local
+  returns: b -0.88 % a month per 2 SD (paper -0.26), t -4.67, rank 1/41 calendars, shared-phase
+  joint null percentile 0.4%; rule (b) does not act. **Kill-only pass**; effective N about 27
+  country-years; no pick. Lead's call: new mechanism (consumer sentiment as a contrarian predictor
+  of country returns; not `gap`'s); the summary lane recounts. Review re-ran it from cache
+  (identical) and added post-hoc checks (unadjusted dose, past-return controls): unchanged.
+  Downloads 2.4 MB from `ec.europa.eu` only.
+  - DEEPER (replication R114): W114's design on the EC countries the paper did not use (PT, EL,
+    central Europe and Baltics) with JKP country returns; card first.
+  - DEEPER: an as-published check of the dose against the Commission's press-release archive.
+  - WIDER: the EC industry confidence indicator in the same design (its own gate).
+- DONE 2026-12-08 lending-standards-1 (PR #476): gate WLS (number from the lead) `lending-standards` FAILS. Pooled US (Board SLOOS, 1990-2025) + Japan (BoJ survey, 2000-2025), net tightening dated by release, JKP excess return over the next quarter: b -1.02 % per SD, DK t -1.31, calendar rank 2/41, joint bootstrap p 0.113; US 2012-2025 t +0.86. Terms: Board public domain, BoJ API open, Bank of Canada data open (Valet) but its pages refuse scripts (tier 2), so no Canada release dates. Record `research/lending-standards-1.md`. Count proposal on main 479a5ba0 (after W114): 144 / 30 / 116 (new) or 143 / 30 / 116 (under W39/W38).
   - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
 
 ## Lane queue (each from `main`)

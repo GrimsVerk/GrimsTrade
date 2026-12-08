@@ -135,11 +135,13 @@ go the other way. Japan alone adds little (t -0.58). No cell is a gate.
 
 ## 6. Count (proposal; the lead decides)
 
-On `main` 67faa0ff (merged before the record): **142 mechanisms, 30 tested by a strategy, none
-passed; 114 gates; bar 0.10 / 142 = 0.00070.** The card proposes a new mechanism (bank credit
-supply as a cash-flow signal): 143 / 30 / 115 gates, bar 0.10 / 143 = 0.00070. Reviewer option:
-under W39 / W38's credit and bad-times premium (the same input read as a premium), giving 142 /
-30 / 115. No kill-only pass; the Canada replication leg is not needed (Canada may run as a shown
+On `main` 479a5ba0 (merged before marking the PR ready): 142 mechanisms, 30 tested by a strategy,
+none passed, 114 gates after R106b (#451), plus W114 (sentiment-eu-1, counted new by the lead,
+no count row yet): **143 mechanisms, 30 tested by a strategy, 115 gates; bar 0.10 / 143 =
+0.00070.** The card proposes a new mechanism (bank credit supply as a cash-flow signal): 144 / 30
+/ 116 gates, bar 0.10 / 144 = 0.00069. Reviewer option: under W39 / W38's credit and bad-times
+premium (the same input read as a premium), giving 143 / 30 / 116. Recount if W113 lands first.
+No kill-only pass; the Canada replication leg is not needed (Canada may run as a shown
 cell once its release dates are on disk). Gate number: `WLS` in the card and results, for the
 lead to replace.
 
