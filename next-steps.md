@@ -837,7 +837,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 guards-2: refuse the ECB data API and the quarantined Norwegian host before any request (offline tests); fix the regional Fed real-time file names in scripts/backfill/small.py; branch guards-2
+- DONE guards-2 (branch guards-2): Tier 1 hosts refused before any folder or request
+  (`research/lib/tier1.py`, hosts by hash): eu-1 `fetch-fx` and `get`, eu-8 `fetch` (ECB data API
+  host); no code path reaches the Norway data API host (zc-curve-1 fetched it by hand), its hash is
+  in the guard for future fetchers. `scripts/backfill/small.py`: CPI file now pcpiMvMd.xlsx, the
+  unemployment-rate file dropped (no current name on disk), and an HTML page is never saved under a
+  zip/xlsx/xls name. Offline tests `tests/test_tier1.py` (audit hook: zero socket events).
+  Runner untouched.
+  - NEXT: the cached ECB data API files (eu-1 `raw-2026-11-18/ecb/`, `ecb-2026-11-18/` read by
+    eu-8) are still in place and read by `eu1_data.py build` and eu-8: move them to the quarantine
+    with a note (CoS 11:42 ruling) and make those readers fail clearly; the euro rate then needs an
+    allowed source or the owner's hand download.
+  - NEXT: `small.py` still asks the P0 host and a Yahoo host (runner switch pending; not run).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
