@@ -1970,6 +1970,37 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     appended dated note "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not
     used); not re-run". Nothing is deleted.
 
+- DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
+  gate (owner theme; inputs-map-1 class 7; F1 waived by the lead, F2 with controls). W111
+  `news-uncertainty` (Baker-Bloom-Davis news-based EPU, a dictionary count with no language
+  model, ln minus its previous 60 months; French Mkt-RF of m+2; 1,180 rows 1927-2025; predicted
+  b > 0): t +2.41, rank 1/41 shifted, IAAFT 1/41 shown: **PASS (kill-only), unreplicated**.
+  Eras 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's years) +2.70, 2013-2025 +1.53; 12 months
+  +1.23; 2009 regime FLAG (easy side). Shown only: EMV (fails F2) +1.67; SF Fed sentiment
+  (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
+  no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
+  W34's or W24's): the lead decides.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W111 counted
+    under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
+    Veronesi, JFE 2013, which W27 `congress-workload` named and W75 `rule-intensity` was
+    counted under as a second dose; W111's card cites the same premium; a newspaper count is a
+    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #420
+    (141 / 30 / 110): **141 mechanisms, 30 tested by a strategy, none passed; 111 gates, seven
+    kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications,
+    W111 pending R111; bar 0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran the
+    gate from cache: t +2.40 / +2.41 / +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 in each;
+    the dose's one-year root phi_12 0.91 (persistent beneath jitter, acf-rule-1's proposed flag,
+    not a rule): both surrogate families rank it 1 and 2 anyway. No other variants of W111.
+  - DEEPER (needed, next; the mandatory replication before any further step on W111): R111,
+    carded before any number: the same design on BBD country news indices outside the US (for
+    example UK, Canada, Germany, Japan; CC BY 4.0, not cached: one small fetch from
+    policyuncertainty.com, robots and terms read first) against each country's market excess
+    return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
+    per country, fixed on its card. The card should say how it handles the common world factor
+    (country EPU and country returns both co-move with the US).
+  - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
+    measures.
+
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
   `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
