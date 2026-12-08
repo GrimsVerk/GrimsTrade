@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 beige-book-tone-1: Beige Book tone change (fixed word list) vs next US excess return, kill-only; branch beige-book-tone-1
+- DONE beige-book-tone-1 (PR #497; `research/beige-book-tone-1.md`): Beige Book national-summary tone change
+  (fed-text-1's direction words, activity targets fixed on the card; no language model), 334 Books 1983-2025 dated by
+  publication, French Mkt-RF days +2..+20. **FAIL**: t +0.42 (predicted b > 0), ranks 13/41 and 28/41; release-day
+  pricing t +0.21. Gate "W-new (lead assigns)"; card proposes a new mechanism (slow diffusion of real-activity news),
+  W36's if the lead counts by information class. No count section. No follow-up proposed (do not redo).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
