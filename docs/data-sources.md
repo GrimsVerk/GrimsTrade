@@ -6,6 +6,8 @@ matters it says so. No keys, accounts or payments were used.
 
 ## Summary for the owner (read this first)
 
+- **2026-12-08: FRED and ALFRED are retired** (their terms forbid caching): take each series
+  from its publisher; see "FRED and ALFRED" in section 5. FRED/ALFRED advice below is history.
 - **Yes, there is much more free data.** The biggest win is **1-minute crypto bars**: free and
   keyless, BTC back to 2012 (Bitstamp), 2013 (Bitfinex), 2015 (Coinbase), and hundreds of coins
   since 2017 (Binance bulk files). For BTC that is ~6 million bars instead of ~4,000 daily ones.
@@ -170,7 +172,7 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   may have stopped).
 - **Verdict: LATER (investing agent)**, monthly only, and possibly no longer updated.
 
-### 2.5 FRED daily market series
+### 2.5 FRED daily market series (RETIRED 2026-12-08: see "FRED and ALFRED" in section 5)
 - FRED (keyless `fredgraph.csv?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `VIXCLS`
   from 1990-01-02 (verified), `DTWEXBGS` dollar index, `DCOILWTICO` oil, gold was removed. See 5.1.
 
@@ -255,7 +257,42 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ## 5. Macro
 
-### 5.1 FRED (keyless CSV)
+### FRED and ALFRED (rule since 2026-12-08, fred-exit-1)
+
+**Do not use FRED or ALFRED** (`fred.stlouisfed.org`, `alfred.stlouisfed.org`, `api.stlouisfed.org`,
+CSV or keyed API). Their terms forbid storing, caching or archiving any FRED content without the
+St. Louis Fed's written consent (Prohibitions (p), API terms (l)); this project caches everything
+it reads. Code is locked: `research/lib/fredexit.refuse` and `tests/test_fredexit.py`. Decision
+and the cached FRED files (kept, not used: quarantined on disk from 2026-12-08, never deleted;
+only a re-source checker may read them): `docs/DECISIONS.md` 2026-12-08; terms, quarantine
+inventory, readers to gate and follow-ups: `research/fred-exit-1.md`.
+
+Take each series from its publisher (the FRED series notes name it; read that host's robots.txt
+and terms before the first fetch):
+
+| FRED series family | Publisher's own file |
+|---|---|
+| H.15 rates (`DGS*`, `GS*`, `DTB3`, `TB3MS`, `DFF`) | Board release zip `www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`; loader `research/lib/fedh15.py` (FRED ids mapped; equality checked) |
+| Other Board releases (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1) | the release's own data file on `www.federalreserve.gov/releases/...` (public domain, cite the Board; the Data Download Program's packages end 2027-03-31) |
+| BLS (CPI, payrolls, PPI) | `download.bls.gov` flat files; needs the project contact (`contact.toml`) |
+| BEA (GDP, PCE, fixed assets) | BEA's interactive-table downloads or its API (the API needs a registered UserID) |
+| Census, Treasury, Labor Department, EIA | the agency's own release files |
+| Third party (BIS, OECD, IMF, WIPO, Eurostat, NBER, Moody's, Cboe, U. Michigan, ICE, S&P) | the publisher's site under its own terms, or not at all |
+
+Real-time vintages (ALFRED's point) have no general replacement: the Philadelphia Fed Real-Time
+Data Set (5.4) covers some US series; elsewhere a gate needs the publisher's own revision
+archive or is designed without vintages.
+
+Limits line template for a record (use the line that fits):
+
+- `Limits (data source): <series> from <publisher> (<file or URL>, fetched <date>), not via FRED/ALFRED (fred-exit-1).`
+- A record whose FRED-origin inputs are not yet re-sourced (appended, dated):
+  `Limits (data source): inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not used); not re-run.`
+
+No fetch, new gate, replication or re-run on the quarantined FRED copies: only a re-source
+checker (comparing a publisher's replacement with the cached copy) may read them.
+
+### 5.1 FRED (keyless CSV) - RETIRED 2026-12-08, see "FRED and ALFRED" above
 - **What:** St. Louis Fed database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
   (`M2SL`, `WALCL`), credit (`BAA10Y`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), VIX (`VIXCLS`).
 - **Access:** `fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>`; no key; be polite (~1 req/s).
@@ -264,14 +301,14 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   out of git.
 - **US runner:** yes. **Reliability:** high.
 - **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `VIXCLS` -> 200, from 1990-01-02.
-- **Verdict: ADD (first wave)** together with 5.2.
+- **Verdict (2026-11-12): ADD (first wave)** together with 5.2. **Superseded 2026-12-08: do not use** (terms forbid caching).
 
-### 5.2 ALFRED vintages (keyless CSV) - the no-look-ahead version of FRED
+### 5.2 ALFRED vintages (keyless CSV) - RETIRED 2026-12-08, see "FRED and ALFRED" above
 - **What:** every past version of each FRED series, as it was published on a given date.
 - **Access:** `alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&vintage_date=2020-04-01`.
   No key needed for the CSV (the JSON API does need a free key).
 - **Probe 2026-11-12:** that URL -> 200, 17 KB, column `PAYEMS_20200401`, rows from 1939.
-- **Verdict: ADD (first wave).** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
+- **Verdict (2026-11-12): ADD (first wave); superseded 2026-12-08: do not use.** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
   time T must use the vintage as of T. Daily market rates (`DFF`, `DGS10`) are not revised, so
   plain FRED plus "first seen" timestamps is enough for those.
 

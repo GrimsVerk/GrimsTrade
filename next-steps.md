@@ -25,6 +25,10 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 - Never: push to `main` or `paper-trail`, rewrite `main`, delete a lane branch (the tries
   register counts branches).
 - Public repo: no personal detail about the owner in files, commits or PR texts.
+- Data: never FRED or ALFRED (any host on `stlouisfed.org`, CSV or API; their terms forbid
+  caching). Take each series from its publisher; rule, publisher table and Limits lines in
+  `docs/data-sources.md`, "FRED and ALFRED" (fred-exit-1, DECISIONS 2026-12-08). Cached FRED files
+  are kept, not used: quarantined on disk (only a re-source checker reads them), never deleted.
 
 ## Needs the owner's hands
 
@@ -1013,6 +1017,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
+    **Done by fred-exit-1 (PR #406, DECISIONS 2026-12-08)**: FRED/ALFRED retired, no code requests
+    them, cached FRED files kept, not used (quarantined on disk; see the fred-exit-1 entry under
+    "Desktop lead 2026-12-07").
   - IN PR #403 (eng-divwire-1; DONE once merged: the next daily run stores it through
     `corrections/dividends.csv`, figure confirmed on the issuer page, fetch list item 11). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
@@ -1755,8 +1762,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     wide-62 (#394; 137 mechanisms, 102 gates): 137 mechanisms, 29 tested by a strategy, 103
     gates, bar 0.10 / 137 = 0.00073. The post-2008
     Canadian result (t +2.84) is noted only, no lane (searching after a fail). The IFS bill came
-    from FRED: if fred-exit-1 (#406) merges first, `r99_fetch.py` needs its guard (the raw-return
-    check without the bill gives t +0.29, so the verdict does not hinge on it).
+    from FRED (the raw-return check without the bill gives t +0.29, so the verdict does not hinge
+    on it); fred-exit-1 (#406) added `r99_fetch.py`'s guard and lists `r99-1/fred/` in its
+    quarantine inventory (kept, not used).
   - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
     for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
     and allowed sources for monthly bank and money series; Statistics Canada answers a bot
@@ -1927,6 +1935,40 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
     -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
     (bond time-series momentum's class, mostly spent).
+- DONE fred-exit-1 (data compliance, PR #406; `research/fred-exit-1.md`, card
+  `research/cards/fred-exit-1.md`; DECISIONS 2026-12-08; no try logged, counts unchanged): **FRED
+  and ALFRED are retired.** Their terms (https://fred.stlouisfed.org/legal/) forbid storing or
+  caching FRED content without written consent, for the CSVs and the keyed API alike; robots.txt
+  allows the CSVs, so robots was never the issue. The live runner never used FRED (bill rate:
+  #395). Every old fetcher now calls `research/lib/fredexit.refuse` first (test-locked; new code
+  naming a FRED host fails `tests/test_fredexit.py`); `scripts/backfill/fred.py` and the FRED plans
+  in `small.py` are gone. Inventory: about 1,000 FRED-origin files (76 MB, 25 cache folders)
+  feeding about forty records; third-party series among them (BIS, OECD, IMF, WIPO, NBER,
+  Eurostat, Moody's, Cboe, U. Michigan) are flagged. New loader `research/lib/fedh15.py` (Board's
+  H.15 release zip): all 22 cached FRED copies of H.15 series equal it on every day. Cached FRED
+  files: **kept, not used** (owner's rule 2026-12-08, "never delete data", cancels the deletion
+  first planned by the lane for 2026-12-31 and then by the lead for 2026-12-10): quarantined on
+  disk from merge, with everything derived from them; no code reads them except a re-source
+  checker comparing a replacement with the cached copy; no fetch, no new gate, replication or
+  re-run on them. Verdicts stand as historical records (no re-scoring). W99 is dead already (R99
+  failed, #405); its verdict rested on FRED-held H.8 and ALFRED copies; no W99 re-run.
+  - CODE (fred-exit-1, first): the quarantine gate in code: a `fredexit` check at each read site
+    of a FRED-origin folder that raises outside the re-source checker (about thirty read sites;
+    reader list and quarantine inventory in `research/fred-exit-1.md` section 6; `macro.py` alone
+    covers about ninety importers). Until it lands, no lane runs a module from that list.
+  - DEEPER (fred-exit-1): swap `long_x`'s H.15 series to `fedh15` (truncate at 2025-11-07) and its
+    H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip) and re-run it; H.8
+    for W100; G.17/G.19 current values for W80/W81/W51.
+  - WIDER (fred-exit-1): BEA, Census, Labor Department, EIA and BLS replacements for W48, W61,
+    W95-W98, W101, W102, R32 (BLS reads the contact from `<private_dir>/contact.toml`, which
+    exists; a lane worktree needs an absolute `private_dir` in its own `local.toml`); third-party
+    publishers (BIS, OECD, IMF, WIPO, NBER, Eurostat) only after reading their terms, with a look
+    at whether their revision archives can stand in for ALFRED vintages (W53-W56, W73, W80).
+  - CODE (fred-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users (no free
+    publisher route known; Cboe's own VIX file is cached under `cboe/`).
+  - NOTES (fred-exit-1, summary lane): records whose FRED inputs are not re-sourced get an
+    appended dated note "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not
+    used); not re-run". Nothing is deleted.
 
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
