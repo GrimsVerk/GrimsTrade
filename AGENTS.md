@@ -9,6 +9,7 @@ Paper-trading agent: real market data, fake money, honest forward-test ledger
 - Never rewrite lines in `ledger/` or rows in `data/bars/` on the `paper-trail` branch. Append only.
 - No look-ahead: strategies get only bars closed before the decision; fills are at the next open (rules in `docs/DESIGN.md`).
 - Every strategy you try gets a line in `ledger/tries.jsonl` (`grimstrade.ledger.register_try`), even if it dies.
+- Never list, open or print anything under `<cache root>/private-ledger/` (the desktop's private ledger: private data source P2's rows and numbers its prices can be recalculated from). Plain code only (`docs/data-sources.md`).
 
 ## Every session
 

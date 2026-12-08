@@ -84,7 +84,7 @@ numbers stay public.
 | `data/digests/<file>.sha256` | - | append-only, `<day> <HMAC> [<seen>]` per row version first used (row key `SYMBOL:ex_date` for distributions); `seen`, rates only, is when the rate was first stored (our own time stamp) |
 | `ledger/state-digests.jsonl` | - | append-only, one line per run: time, `data_through`, HMAC of the detailed state |
 | `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | weights, `data_through`, reason scrubbed of numbers (`publish.scrub`); no `prices` |
-| `ledger/problems.jsonl`, the Actions log | as now | scrubbed: a number that is not a date, a time or a count under 100 becomes `<n>` |
+| `ledger/problems.jsonl`, the Actions log | as now | scrubbed: a number that is not a date, a time or a count under 100 becomes `<n>`, also when glued to a letter, an underscore or a dot (`SPY512.34`, `px_512.34`) |
 | `state/portfolio.json` | cash, units, equity, marked_on, fills per book | `marked_on` and `fills` only |
 | `reports/weekly.md` | dollars, weekly and total returns | `weekly.render_public`, below |
 | `reports/scoreboard.md`, `reports/backtest.md` | full | a short page pointing to the private ledger |
@@ -142,8 +142,11 @@ close to the cent, so the attacker does work.
    skipped. Output streams are scrubbed (`publish.Scrubbed`).
 3. `publish split` (always, after the run): digest lines for new row versions, every downloaded
    file back as the branch has it. Refuses (exit 2) if the run changed a frozen row.
-4. Commit only if split succeeded and `publish guard` finds no downloaded file changed and no
-   cash, units or equity in the public state.
+4. Commit only if split succeeded and `publish guard` finds no downloaded file changed, no path
+   outside its allowlist (`publish.allowed_paths`: the run's ledger, state and report files, the
+   sources log and the private files' digests; a new file anywhere else, under `data/` included,
+   would be picked up by `git add -A` and is refused), and no cash, units or equity in the public
+   state.
 5. The hourly steps are switched off (`INTRADAY_ON_GITHUB: "no"`, below). Turned back on, they
    would take no ETF hours in private mode: P2 rows may not sit in an Actions cache, and nothing
    from P2 may feed the RL work. P2's hourly path of #398 is removed.
@@ -167,7 +170,7 @@ midnight.
 
 Two ways were weighed. (1) The runner pushes the detailed state and reports to a new private
 repository with a fine-grained token secret. (2) A desktop job rebuilds them from the public
-record and the sources into the private folder. **Chosen: (2)**, because:
+record and the sources on the desktop. **Chosen: (2)**, because:
 - no new repository, no token: a write token to a private repository, held by a public
   repository's Actions, is a standing exposure (any compromised action or workflow change on
   `main` could read or write it), and the owner would have to create and rotate it;
@@ -177,19 +180,52 @@ record and the sources into the private folder. **Chosen: (2)**, because:
   checked against the runner's keyed state digest (`verify.jsonl` says whether it matched and
   lists revised rows); a mismatch makes the job exit 1;
 - it is resumable: the whole ledger is rebuilt each time from the record, so days the desktop was
-  off need no catch-up, and any machine with the key file and the private folder can do it.
+  off need no catch-up, and any machine with the key file can do it.
 The cost: the owner's detailed view is as fresh as the desktop's last run (daily at 07:15 UTC and
-at boot if missed), and it lives in the private repository (our own computed numbers, private
-because they would let the vendor's prices be recalculated).
+at boot if missed), and it lives only on the desktop's disk.
 
-`python -m grimstrade.desktop ledger --commit` (`src/grimstrade/desktop.py`): a scratch clone of
-`paper-trail` under the cache root, `restore` (re-fetch exactly the rows the digests list, rates
-with their first-seen times), the runner's replay, then `<private_dir>/ledger/`: `state.json`
-(cash, units, equity per book), `daily/<run date>.json`, the full `scoreboard.md`, `backtest.md`
-and `weekly.md`, `verify.jsonl`. It commits only that folder in the private repository and
-pushes; it never stashes, rebases or touches other files, so a refused push waits for the next
-run. Its log is scrubbed like the runner's. P2 rows exist only inside that run and in the scratch
-clone under the cache root, which no agent reads.
+`python -m grimstrade.desktop ledger` (`src/grimstrade/desktop.py`) keeps everything under
+`<cache root>/private-ledger/` and **nothing in any repository** (review of #427: the detailed
+state lets a close be recalculated, so it is not committed anywhere, the private repository
+included, where agents read):
+- `trail.git`: a bare mirror of `paper-trail`, fetched read-only. Git runs with no user or
+  system config (no identity, no URL rewrite, no credential helper), no prompt, SSH disabled and
+  only the https and local transports allowed; a GitHub remote in SSH form is read over anonymous
+  https (`desktop.public_url`; the record branch is public). Nothing is ever committed or pushed.
+- `runs/<run time>/`: each run clones the branch tip into a **new dated folder** and re-fetches
+  into it exactly the rows the digests list (`restore`; rates with their first-seen times).
+  These folders are never cleaned, reset or deleted (owner data rule 1: downloaded rows are never
+  deleted, scratch included), so every rebuild's re-fetched rows stay on disk, dated. A run
+  folder is about 1.5 MB today (mostly the public research-tries log), so about 0.6 GB a year.
+- next to them, from the runner's replay: `state.json` (cash, units, equity per book),
+  `daily/<run date>.json`, the full `scoreboard.md`, `backtest.md` and `weekly.md`, and
+  `verify.jsonl` (append-only). These are our own numbers, recomputable from the run folders.
+Its log (the systemd journal) is scrubbed like the runner's.
+
+**Agents never read `<cache root>/private-ledger/` (plain code only).** It holds P2 rows and
+numbers from which P2 prices can be recalculated. Like every P2 row (CoS ruling 2026-12-08
+05:55), it is read only by plain code (this job, the runner, plain backtests); no agent lists,
+opens, prints or summarises a file in it, and nothing from it goes into a prompt, a log, a model
+or a repository. The owner reads it himself. (This is part of the lane rules: AGENTS.md, "This
+project".)
+
+### Installing the desktop jobs (after this PR is merged; not done by the PR)
+
+`scripts/desktop/install-timers.sh [CHECKOUT]` writes two systemd **user** units (no sudo) and
+enables them. The checkout it points at (a clone on `main`, kept up to date with `git pull`)
+needs a gitignored `local.toml` with:
+- `[cache] root`: the data cache root (`~/data/grimstrade` on the desktop). The jobs write only
+  under it: `intraday-desktop/` and `private-ledger/`.
+- `[marketdata] env_file`: the market-data key file outside every repository, mode 600
+  (`MARKETDATA_API_KEY=<key id>:<secret key>`, or the key id and the secret key on two lines whose
+  names end in `_KEY_ID` and `_SECRET_KEY`). Read only by the ledger job, never printed.
+- `[marketdata] config_file`: the endpoints as one JSON object (the value of the
+  `MARKETDATA_API_CONFIG` secret, from the private registry), in a file in the private folder.
+  A relative path is relative to `local.toml`.
+The hourly collector needs only `[cache] root` (keyless exchanges). Neither job needs a git
+identity, an SSH key or a write token, and neither job pulls code. Whoever installs them checks
+first that `local.toml` has the three keys; the key file and the config file are made by the
+owner's side (the CoS), never by a lane, and no agent opens them.
 
 ### The hourly store moves off GitHub (CoS ruling (d))
 

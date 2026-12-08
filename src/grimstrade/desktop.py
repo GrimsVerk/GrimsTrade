@@ -15,20 +15,26 @@ folder with a copy of the newest GitHub cache entry rescued to
 `<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`, so the series continue.
 
 `python -m grimstrade.desktop ledger`: the private ledger. In private mode the public record has
-no cash, units, equity or daily returns; the owner reads them here. The job fetches the record
-branch into a scratch clone under the cache root, re-fetches every downloaded row the record
-used since the switch day (exactly the rows its digests list; with the market-data key from the
-local key file), replays the ledger with the runner's own code, and checks the result against
-the runner's keyed state digest (`publish.commitment`): a match means the private ledger is what
-the runner computed. It writes `<private_dir>/ledger/` (the detailed state, the full scoreboard,
-backtests and weekly summary, `verify.jsonl`). Nothing it writes goes into this public repo.
-Missed days need no catch-up: every run rebuilds the whole ledger from the record.
+no cash, units, equity or daily returns; the owner reads them here. Everything it keeps lives under
+`<cache root>/private-ledger/` (`LEDGER_DIR`), never in any repository: nothing is committed or
+pushed, and agents never read that folder (plain code only; docs/data-sources.md). The job reads
+the record branch read-only, with no user git config, no credentials and no SSH (`_git`: anonymous
+HTTPS for GitHub, a local path in tests), into a bare mirror `trail.git` there. Each run then
+clones the branch tip into a new dated folder `runs/<run time>/` and re-fetches into it every
+downloaded row the record used since the switch day (exactly the rows its digests list; with the
+market-data key from the local key file). Those folders are never cleaned or deleted (owner data
+rule 1: downloaded rows are never deleted, scratch included), so every rebuild's re-fetched rows
+stay on disk, dated. It replays the ledger with the runner's own code and checks the result
+against the runner's keyed state digest (`publish.commitment`): a match means the private ledger
+is what the runner computed. It writes, next to `runs/`, the detailed state (`state.json`, from
+which a close could be recalculated), `daily/`, the full scoreboard, backtests and weekly summary,
+and `verify.jsonl`. Missed days need no catch-up: every run rebuilds the whole ledger.
 
 Settings come from the gitignored `local.toml` (`local.toml.example`): `[cache] root`,
-`private_dir`, `[marketdata] env_file` (the key file; `MARKETDATA_API_KEY=<key id>:<secret key>`,
-or the key id and secret key on two lines whose names end in `_KEY_ID` and `_SECRET_KEY`) and
+`[marketdata] env_file` (the key file; `MARKETDATA_API_KEY=<key id>:<secret key>`, or the key id
+and secret key on two lines whose names end in `_KEY_ID` and `_SECRET_KEY`) and
 `[marketdata] config_file` (the endpoints as one JSON object, the value of the
-`MARKETDATA_API_CONFIG` secret). Neither value is ever printed.
+`MARKETDATA_API_CONFIG` secret; a file in the private folder). Neither value is ever printed.
 """
 
 from __future__ import annotations
@@ -51,6 +57,7 @@ from grimstrade import data, intraday, ledger, marketdata, publish, rates, repor
 LOCAL = Path(__file__).resolve().parents[2] / "local.toml"
 GAP = timedelta(hours=2)  # the collector runs hourly: a longer pause is a gap worth logging
 TRAIL_BRANCH = ledger.RECORD_BRANCH
+LEDGER_DIR = "private-ledger"  # <cache root>/<this>/: the private ledger; agents never read it
 
 
 def settings(path: Path = LOCAL) -> dict[str, Any]:
@@ -66,10 +73,6 @@ def _path(value: str, base: Path) -> Path:
 
 def cache_root(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> Path:
     return _path(str(cfg["cache"]["root"]), base)
-
-
-def private_dir(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> Path:
-    return _path(str(cfg["private_dir"]), base)
 
 
 def secrets_from(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> dict[str, str]:
@@ -228,40 +231,59 @@ def _lines(path: Path) -> list[str]:
     return [x for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
 
 
+# The record is read with no user or system git config (no identity, no URL rewrite to SSH, no
+# credential helper), no prompt, and only the https and local transports.
+_GIT_ENV = {
+    "GIT_CONFIG_GLOBAL": os.devnull,
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_SSH_COMMAND": "false",
+}
+_GIT_SAFE = ("-c", "protocol.allow=never", "-c", "protocol.https.allow=always",
+             "-c", "protocol.file.allow=always", "-c", "credential.helper=")  # fmt: skip
+
+
 def _git(*args: str, cwd: Path | None = None) -> str:
-    out = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True)
+    env = {**os.environ, **_GIT_ENV}
+    cmd = ["git", *_GIT_SAFE, *args]
+    out = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=True, env=env)
     return out.stdout
 
 
-def scratch_trail(work: Path, origin: str) -> Path:
-    """A clone of the record branch under `work` (made once), reset to the remote's tip."""
-    trail = work / "trail"
-    if not (trail / ".git").exists():
+def public_url(remote: str) -> str:
+    """The anonymous HTTPS address of a GitHub remote given in SSH form (a local path or an
+    https address is kept): the record is public, so reading it needs no key and no login."""
+    for prefix in ("git@github.com:", "ssh://git@github.com/"):
+        if remote.startswith(prefix):
+            return "https://github.com/" + remote.removeprefix(prefix)
+    if remote.startswith(("ssh://", "git@")):
+        raise ValueError("the record is read over https or from a local path, never over SSH")
+    return remote
+
+
+def record_checkout(work: Path, origin: str, now: datetime) -> Path:
+    """A fresh clone of the record branch's tip in a new dated folder `work/runs/<now>/`, made
+    from the bare mirror `work/trail.git` after a read-only fetch. Nothing under `work` is ever
+    cleaned or deleted: each run's re-fetched rows stay in its own folder."""
+    mirror = work / "trail.git"
+    if not mirror.exists():
         work.mkdir(parents=True, exist_ok=True)
-        _git("clone", "-q", "--branch", TRAIL_BRANCH, origin, str(trail))
-    _git("fetch", "-q", "origin", TRAIL_BRANCH, cwd=trail)
-    _git("checkout", "-q", "--force", "-B", TRAIL_BRANCH, f"origin/{TRAIL_BRANCH}", cwd=trail)
-    _git("clean", "-q", "-fdx", cwd=trail)  # the last rebuild's re-fetched rows (ours, scratch)
-    return trail
-
-
-def commit_ledger(out: Path, now: datetime) -> str:
-    """Commit (only) the ledger folder in the private repo and try to push. Never stashes,
-    rebases or touches anyone else's files: a refused push waits for the next run."""
-    top = Path(_git("rev-parse", "--show-toplevel", cwd=out).strip())
-    rel = out.resolve().relative_to(top.resolve()).as_posix()
-    _git("add", "--", rel, cwd=top)
-    if not _git("diff", "--cached", "--name-only", "--", rel, cwd=top).strip():
-        return "nothing new"
-    _git("commit", "-q", "-m", f"grimstrade private ledger {now:%Y-%m-%d}", "--", rel, cwd=top)
-    pushed = subprocess.run(["git", "push", "-q"], cwd=top, capture_output=True, check=False)
-    return "committed and pushed" if pushed.returncode == 0 else "committed, push refused"
+        _git("init", "-q", "--bare", str(mirror))
+    spec = f"+refs/heads/{TRAIL_BRANCH}:refs/heads/{TRAIL_BRANCH}"
+    _git("fetch", "-q", public_url(origin), spec, cwd=mirror)
+    run = work / "runs" / now.strftime("%Y-%m-%dT%H%M%SZ")
+    n = 1
+    while run.exists():  # never reuse (and so never overwrite) an earlier run's folder
+        run = run.with_name(f"{run.name.split('.')[0]}.{n}")
+        n += 1
+    run.parent.mkdir(parents=True, exist_ok=True)
+    _git("clone", "-q", "--branch", TRAIL_BRANCH, str(mirror), str(run))
+    return run
 
 
 def main(argv: list[str] | None = None, clock: Callable[[], datetime] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("job", choices=["intraday", "ledger"])
-    p.add_argument("--commit", action="store_true", help="ledger: commit and push its folder")
     args = p.parse_args(argv)
     now = (clock or (lambda: datetime.now(UTC)))()
     cfg = settings()
@@ -274,11 +296,9 @@ def main(argv: list[str] | None = None, clock: Callable[[], datetime] | None = N
     os.environ.update(secret)  # for marketdata.authorize / endpoints, this process only
     sys.stdout = publish.Scrubbed(sys.stdout)  # the journal: no prices
     origin = _git("remote", "get-url", "origin", cwd=LOCAL.parent).strip()
-    trail = scratch_trail(root / "ledger-work", origin)
-    out = private_dir(cfg) / "ledger"
+    out = root / LEDGER_DIR
+    trail = record_checkout(out, origin, now)
     entry = rebuild(trail, secret[marketdata.SECRET], out, now, repo=LOCAL.parent)
-    if args.commit and "status" not in entry:
-        entry["commit"] = commit_ledger(out, now)
     print(json.dumps(entry, sort_keys=True))
     sys.stdout.flush()
     if entry.get("state_matches_runner") is False:

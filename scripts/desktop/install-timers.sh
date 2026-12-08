@@ -5,12 +5,14 @@
 #   scripts/desktop/install-timers.sh [CHECKOUT]
 #
 # CHECKOUT: the GrimsTrade checkout the jobs run from (default: this script's own); it needs a
-# `local.toml` with `[cache] root`, `private_dir` and `[marketdata]` (see local.toml.example).
-# Keep it on `main` and up to date (`git pull`); the jobs never pull code themselves.
+# `local.toml` with `[cache] root`, `[marketdata] env_file` and `[marketdata] config_file` (see
+# local.toml.example and docs/data-sources.md, "Installing the desktop jobs"). Keep it on `main`
+# and up to date (`git pull`); the jobs never pull code themselves.
 #
 #   grimstrade-intraday.timer  hourly: crypto hours, funding, open interest -> <cache root>/intraday-desktop/
 #   grimstrade-ledger.timer    daily 07:15 UTC and at boot if missed: the private ledger ->
-#                              <private_dir>/ledger/ (committed and pushed with --commit)
+#                              <cache root>/private-ledger/ (never committed or pushed anywhere;
+#                              reads the record read-only over anonymous https, no SSH)
 #
 # Persistent=true runs a missed job once the desktop is back on; the collector logs the gap.
 # Enabled by this script; stop with `systemctl --user disable --now grimstrade-intraday.timer`.
@@ -35,7 +37,7 @@ UNIT
 }
 
 service intraday "intraday"
-service ledger "ledger --commit"
+service ledger "ledger"
 cat > "$units/grimstrade-intraday.timer" <<UNIT
 [Unit]
 Description=GrimsTrade hourly collector

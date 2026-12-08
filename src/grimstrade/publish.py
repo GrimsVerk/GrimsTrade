@@ -247,10 +247,39 @@ def commitment(secret: str, detailed: Mapping[str, Any]) -> str:
     return _mac(digest_key(secret), text.encode())
 
 
+def allowed_paths(paths: Iterable[Path] = PRIVATE) -> frozenset[str]:
+    """Every path a private-mode commit may add or change: the run's own ledger, state and
+    report files, the sources log and the digest files of the private record files. Anything
+    else (a new file under `data/`, a stray copy of a downloaded file) is refused by `guard`."""
+    from grimstrade import ledger, run_daily
+
+    own = [*ledger.APPEND_ONLY, ledger.WITNESS, STATE_DIGESTS, data.SOURCES_LOG]
+    own += [Path(p) for p in run_daily.WRITTEN_EACH_RUN]
+    own += [digest_path(rel) for rel in paths]
+    return frozenset(p.as_posix() for p in own)
+
+
+def touched(root: Path) -> list[str]:
+    """The paths `git add -A` would stage under `root`: changed, deleted and new files (each
+    untracked file on its own, ignored ones excepted, as `add -A` skips those too)."""
+    out = subprocess.run(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=all", "--no-renames"],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    ).stdout.decode()
+    return sorted({entry[3:] for entry in out.split("\0") if len(entry) > 3})
+
+
 def guard(root: Path, paths: Iterable[Path] = PRIVATE) -> list[str]:
-    """Before the commit: the private files that differ from the branch's version, and a public
-    state that holds more than `PUBLIC_STATE_KEYS` (must be none)."""
+    """Before the commit: the private files that differ from the branch's version, any other
+    path the commit would touch that is not in `allowed_paths`, and a public state that holds
+    more than `PUBLIC_STATE_KEYS` (must be none)."""
+    paths = list(paths)
     left = [rel.as_posix() for rel in paths if _read(root / rel) != published(root, rel)]
+    allowed = allowed_paths(paths)
+    left += [f"{p} (not a path a private-mode commit may touch)" for p in touched(root)
+             if p not in allowed and p not in left]  # fmt: skip
     state = root / "state" / "portfolio.json"
     if state.exists():
         rows = json.loads(state.read_text())
@@ -260,11 +289,13 @@ def guard(root: Path, paths: Iterable[Path] = PRIVATE) -> list[str]:
 
 
 # A date, a time or a date-time is kept; every other number is replaced unless it is a whole
-# number under 100 (counts: "3 sessions", "+1 bars"). Decimals and percentages always go.
+# number under 100 (counts: "3 sessions", "+1 bars"). Decimals and percentages always go. A number
+# glued to a letter, an underscore or a dot is a number too (`SPY512.34`, `px_512.34`, `x.512`):
+# only a digit before it means the scan is inside a number it has already dealt with.
 _TOKEN = re.compile(
-    r"\d{4}-\d{2}(?:-\d{2})?(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?"
-    r"|\b\d{2}:\d{2}(?::\d{2})?\b"
-    r"|(?<![\w.])[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][+-]?\d+)?%?"
+    r"(?<!\d)\d{4}-\d{2}(?:-\d{2})?(?:[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?"
+    r"|(?<!\d)\d{2}:\d{2}(?::\d{2})?(?!\d)"
+    r"|(?<!\d)[+-]?\.?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][+-]?\d+)?%?"
 )
 _DATE = re.compile(r"\d{4}-\d{2}|\d{2}:\d{2}")
 

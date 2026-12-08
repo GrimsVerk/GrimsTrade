@@ -835,12 +835,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
   keyed digests per row and per state; public state without cash/units/equity, a weekly public
   summary in whole points vs SPY, scrubbed reasons/problems/logs; the private ledger is rebuilt
-  on the desktop (`grimstrade.desktop ledger`) and checked against the runner's digest; the
+  on the desktop (`grimstrade.desktop ledger`) into `<cache root>/private-ledger/` (never
+  committed or pushed, read over anonymous https, each run's re-fetched rows kept in a dated
+  folder, agents never read it) and checked against the runner's digest; the
   hourly store moves to the desktop collector (seeded from the newest rescued cache entry) and
   the GitHub hourly steps are switched off (kept in the file); `cache-rescue.yml` removed;
   `intraday-48013811327-1` rescued and verified on 2026-12-08. Follow-ups: install the desktop
-  timers after merge (`scripts/desktop/install-timers.sh`, needs `[marketdata]` in the desktop
-  `local.toml` and `<private_dir>/marketdata-config.json`); the lead deletes the two remaining
+  timers after merge (`scripts/desktop/install-timers.sh`; `local.toml` needs `[cache] root`,
+  `[marketdata] env_file` and `config_file`: docs/data-sources.md, "Installing the desktop jobs"); the lead deletes the two remaining
   cache entries and the rescue artifact; hand corrections in private mode (skipped for now);
   a post-switch ETF split needs a documented correction; AGENTS.md append-only rule wording
   (proposal in the design note); `scripts/backfill/` still names the P2 vendor (pre-existing).

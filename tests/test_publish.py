@@ -106,6 +106,39 @@ def test_guard_names_a_private_file_left_in_the_checkout_and_a_detailed_state(
     assert publish.guard(trail, [BARS]) == ["state/portfolio.json (holds cash, units or equity)"]
 
 
+def test_guard_refuses_every_path_outside_the_allowlist(trail: Path) -> None:
+    """Review of #427: `git add -A` would commit a new file anywhere, under `data/` included;
+    the guard allows only the run's own files and the private files' digests."""
+    refetch(trail, DAY4)
+    publish.split(trail, SECRET, [BARS])
+    (trail / "ledger").mkdir()
+    (trail / ledger.DECISIONS).write_text("{}\n")
+    (trail / data.SOURCES_LOG).write_text("{}\n")
+    (trail / "reports").mkdir()
+    (trail / "reports" / "weekly.md").write_text("week\n")
+    assert publish.guard(trail, [BARS]) == []
+    (trail / "data" / "bars" / "SPY-copy.csv").write_bytes(HEAD + DAY4)
+    (trail / "data" / "new" / "rows.csv").parent.mkdir()
+    (trail / "data" / "new" / "rows.csv").write_bytes(DAY4)
+    (trail / "notes.txt").write_text("x\n")
+    refused = " (not a path a private-mode commit may touch)"
+    assert publish.guard(trail, [BARS]) == [
+        f"data/bars/SPY-copy.csv{refused}",
+        f"data/new/rows.csv{refused}",
+        f"notes.txt{refused}",
+    ]
+
+
+def test_the_allowlist_is_the_runs_own_files_and_the_digests() -> None:
+    allowed = publish.allowed_paths()
+    assert {"ledger/decisions.jsonl", "ledger/state-digests.jsonl", "state/portfolio.json",
+            "reports/weekly.md", "data/sources.jsonl",
+            "data/digests/data__bars__SPY.csv.sha256"} <= allowed  # fmt: skip
+    assert not {p.as_posix() for p in publish.PRIVATE} & allowed
+    assert all(p.startswith(("ledger/", "state/", "reports/", "data/digests/"))
+               or p == "data/sources.jsonl" for p in allowed)  # fmt: skip
+
+
 def test_a_new_private_file_is_wholly_private(trail: Path) -> None:
     rel = Path("data/bars/ETH.csv")
     (trail / rel).write_bytes(b"date,open,high,low,close,volume\n" + DAY4)
@@ -153,7 +186,10 @@ def test_public_state_keeps_no_cash_units_or_equity() -> None:
         ("no new bar for 3 sessions (newest stored: 2026-12-01)",
          "no new bar for 3 sessions (newest stored: 2026-12-01)"),
         ("run at 2026-12-08T03:43:00Z, own_vol_70, sha256, tsmom12",
-         "run at 2026-12-08T03:43:00Z, own_vol_70, sha256, tsmom12"),
+         "run at 2026-12-08T03:43:00Z, own_vol_70, sha<n>, tsmom12"),
+        # Glued to a letter, an underscore or a dot, a number is still a number (review of #427).
+        ("SPY512.34 px_512.34 x.512 BTC95000 close=612 a-1.5",
+         "SPY<n> px_<n> x<n> BTC<n> close=<n> a<n>"),
         ("now shows prices 0.12% away", "now shows prices <n> away"),
     ],
 )  # fmt: skip

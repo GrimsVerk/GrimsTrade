@@ -230,6 +230,55 @@ def test_the_desktop_rebuild_matches_the_runner(record: tuple[Path, Path], tmp_p
     assert other["state_matches_runner"] is False
 
 
+def test_the_desktop_ledger_stays_in_the_cache_and_keeps_every_rebuilds_rows(
+    record: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review of #427: the ledger job commits and pushes nothing, ignores the user's git config
+    (identity, URL rewrites to SSH, credential helpers), and never deletes a re-fetched row:
+    each rebuild re-fetches into its own dated folder under the cache root, kept for good."""
+    trail, code = record
+    git(trail, SWITCH, "update-ref", f"refs/heads/{desktop.TRAIL_BRANCH}", "HEAD")
+    hostile = tmp_path / "user.gitconfig"  # would send every fetch of the trail over SSH
+    hostile.write_text(f'[url "ssh://git@host.invalid/x"]\n\tinsteadOf = {trail}\n')
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(hostile))
+    calls: list[list[str]] = []
+    real = subprocess.run
+
+    def spy(cmd: list[str], *a: object, **k: object) -> object:
+        calls.append(list(cmd))
+        return real(cmd, *a, **k)  # type: ignore[call-overload]
+
+    monkeypatch.setattr(subprocess, "run", spy)
+    work = tmp_path / "cache" / desktop.LEDGER_DIR
+    first = PRIVATE_RUNS[-1] + timedelta(hours=8)
+    runs = []
+    for now in (first, first + timedelta(days=1), first + timedelta(days=1)):
+        run = desktop.record_checkout(work, str(trail), now)
+        entry = desktop.rebuild(run, SECRET, work, now, market(), repo=code)
+        assert entry["state_matches_runner"] is True
+        runs.append(run)
+    assert len(set(runs)) == 3 and all(r.parent == work / "runs" for r in runs)
+    assert runs[0].name == "2026-11-11T063000Z" and runs[2].name == "2026-11-12T063000Z.1"
+    frozen = git(trail, SWITCH, "show", "HEAD:data/bars/SPY.csv")
+    for run in runs:  # every rebuild's re-fetched rows are still there
+        rows = (run / "data" / "bars" / "SPY.csv").read_text()
+        assert rows.startswith(frozen) and len(rows) > len(frozen)
+    assert json.loads((work / "state.json").read_text())["buy_hold_spy"]["positions"]["SPY"] > 0
+    words = {w for c in calls for w in c}
+    assert not words & {"push", "commit", "clean", "reset", "rm", "stash", "gc", "prune"}
+    remote = [c for c in calls if {"fetch", "clone"} & set(c)]
+    assert len(remote) == 6 and all("protocol.allow=never" in c for c in remote)
+
+
+def test_the_record_is_read_over_https_never_ssh() -> None:
+    want = "https://github.com/Owner/Repo.git"
+    assert desktop.public_url("git@github.com:Owner/Repo.git") == want
+    assert desktop.public_url("ssh://git@github.com/Owner/Repo.git") == want
+    assert desktop.public_url(want) == want
+    with pytest.raises(ValueError, match="never over SSH"):
+        desktop.public_url("ssh://git@example.invalid/Owner/Repo.git")
+
+
 def test_a_revised_bar_is_a_problem_line_without_numbers(record: tuple[Path, Path]) -> None:
     trail, code = record
     day = date(2026, 11, 5)
