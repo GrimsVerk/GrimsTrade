@@ -9,8 +9,7 @@ second time, `OSAP_NOLOG=1` rewrites the result without logging).
 
 **Data.** Open Source Asset Pricing, Chen and Zimmermann (2022), "Open Source Cross-Sectional Asset
 Pricing", Critical Finance Review 11(2); release 2026.10 (Hugging Face `OpenSourceAP/CrossSection`,
-CC BY 4.0), cached by data-wide-3 (PR #401, `DW3_OSAP_PIN`; this branch merges `data-wide-3` for the
-pin). Long-short portfolios as in the original papers (`port == LS`), monthly, to 2025-10. Ken French
+CC BY 4.0), cached by data-wide-3 (PR #401, merged; `DW3_OSAP_PIN`). Long-short portfolios as in the original papers (`port == LS`), monthly, to 2025-10. Ken French
 monthly factors for the yardstick. No data row is printed or committed.
 
 ## The answer on one screen
