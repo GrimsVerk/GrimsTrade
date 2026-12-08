@@ -43,6 +43,14 @@ def _p8_ids() -> tuple[dict[str, str], re.Pattern[str] | None]:
     return ids, re.compile(alt) if ids else None
 
 
+def p8_key(p8id: str) -> str:
+    """The public key of the series whose P8 copy is named `p8id` (the reverse of `p8_id`), for
+    lists built from the copies' file names. Other names, and every name without the registry,
+    come back unchanged."""
+    ids = _p8_ids()[0]
+    return next((k for k, v in ids.items() if v == p8id), p8id)
+
+
 def p8_id(key: str) -> str:
     """P8's own id of the series with public key `key` (the publisher named and its own code,
     e.g. 'H.15 RIFLGFCY10_N.B', 'BLS CUSR0000SA0'), from the private registry (`[P8.ids]`): the

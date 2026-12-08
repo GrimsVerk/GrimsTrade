@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE))
 import long_x as lx  # noqa: E402
 import long_x_fetch as fx  # noqa: E402
 import p8sub  # noqa: E402
-from snaps import YAHOO_1D_PIN, p8path  # noqa: E402
+from snaps import YAHOO_1D_PIN, p8_key, p8path  # noqa: E402
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
@@ -491,7 +491,7 @@ def coverage() -> list[dict[str, Any]]:
         s = lx.parse_p8v(p.read_text())
         rows.append(
             {
-                "id": p.stem,
+                "id": p8_key(p.stem),
                 "first": s[0][0].isoformat(),
                 "last": s[-1][0].isoformat(),
                 "obs": len(s),
