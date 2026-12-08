@@ -1691,6 +1691,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
 
+- DONE strike-idleness-1 (WIDER, Lane queue 4, PR #413; `research/strike-idleness-1.md`, card
+  `cards/strike-idleness-1.md`): gate **W108 `strike-idleness`** (wide-20 P12). BLS major work
+  stoppages, days idle over the past twelve published months against the ten latest published
+  years, French Mkt-RF of m+2, wide-28 / wide-59 design: **fails**, t +0.02, ranks 18/41 shifted
+  and 21/41 IAAFT (gating); the long annual cell (708 rows from 1966) t +0.86. The sketch's
+  "monthly from 1947" was wrong: monthly only from 1981 (gate rows 1990-08 .. 2025-08). BLS
+  fetched as bulk flat files (167 KB) with the project contact read only from
+  `<private_dir>/contact.toml`; a test checks a dummy contact never appears in output, logs,
+  files or errors. Proposed under W96's mechanism (reviewer option new): 137 / 101 / 0.00073 on
+  main at launch. Follow-ups: none for this mechanism; the contact helper in
+  `research/lib/strike1_fetch.py` can move to `src/grimstrade/` for SEC EDGAR (insider-tell).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
@@ -1720,7 +1732,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    value: about 14 years of one market, "too few falls" expected.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
-   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
+   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (DONE 2026-12-08, strike-idleness-1, W108 dead; was still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    ~~skip it unless the owner provides a generic project contact.~~ UNPARKED 2026-12-07, queued as
    a lane: the contact is the project address in `<private_dir>/contact.toml` (key

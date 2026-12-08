@@ -1578,3 +1578,19 @@ killed by their replications, W99 pending its replication R99 (queued as a lane,
 any number: another country's bank government-securities share against that market, pre-2008
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
+
+## Count after W108 (strike-idleness-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; proposed under W96's mechanism, the lead decides)
+
+W108 `strike-idleness` (labour sociology: French Mkt-RF of month m+2 on ln(1 + BLS major
+work-stoppage days idle over m-12 .. m-1) minus the mean of ln(1 + annual days idle) over the ten
+latest published years; controls c12, c1, rv; NW 2; 421 rows 1990-08 .. 2025-08; predicted b > 0)
+**fails**: t +0.02; rank 18 of 41 shifted (median -0.17, SD 1.02) and 21 of 41 IAAFT (gating,
+acf1 0.975, end gap 1.05; phase 22 shown); regime lines no flag at 2008-02, FLAG (easy side) at
+the shown 2009 cut; the long annual step dose on 708 rows from 1966-09 has t +0.86. Downloads
+167 KB (BLS flat files, project contact from the private folder); no Yahoo request. Proposed:
+W108 under W96's mechanism (labour's claim on output as a priced risk); reviewer option new
+(labour-conflict / distribution risk). As proposed: **137 mechanisms, 29 tested by a strategy,
+none passed; 101 gates (main's 100 plus W108), six kill-only passes (W32, W36, W45, W53, W73,
+W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 = 0.00073**
+(if new: 138, 0.00072). Gates W103-W107 of other lanes may land first; the lead recounts. Record
+`strike-idleness-1.md`.
