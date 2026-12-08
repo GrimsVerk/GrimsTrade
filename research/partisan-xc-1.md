@@ -31,12 +31,13 @@ Lane `partisan-xc-1`, 2026-12-08 UTC, branch `partisan-xc-1`, PR #493. Card
   Dataverse release is CC0 1.0 (CoS browser copy of the Terms tab; CoS ruling: open). Only our
   statistics are committed. Cite: Döring, Holger, and Philip Manow, ParlGov, Harvard Dataverse,
   doi 10.7910/DVN/2VZ5ZC.
-- **Robots and fetch:** one robots.txt request per host. `www.parlgov.org` and `parlgov.org`
-  closed the TLS handshake (no file); `dataverse.harvard.edu` returned HTTP 202 with an empty body
+- **Robots and fetch:** robots.txt requests only. `www.parlgov.org` and `parlgov.org`
+  closed the TLS handshake (no file; the robots request was retried with TLS 1.2 / HTTP 1.1 and
+  Python urllib, then dropped); `dataverse.harvard.edu` returned HTTP 202 with an empty body
   and `x-amzn-waf-action: challenge` (a bot check: **Tier 2, no lane access**). No real robots
-  file exists, so none is saved as one; the attempt log and the two empty responses are kept
+  file exists, so none is saved as one; the attempt log and the one empty response are kept
   under `<cache>/partisan-xc-1/2026-12-08/robots/` with a sha256 manifest. **No data file was
-  fetched.**
+  fetched**, and nothing was tried past the refusals (one Dataverse request; no browser).
 - Ken French international country files (`data-long-4/french/2026-11-24/`, with and without
   dividends), value-weighted `Mkt`, dollar block (local block for a shown cell). Open; files never
   committed.
@@ -79,6 +80,10 @@ different unit (a full 0-10 swing in seat-weighted position), still t +0.94.
   month: the later one counts); regime counts; the two-way FE fit recovers a planted slope and
   `fit_many` gives the same t; outcome window and shifted-dose rows.
 - `tests/test_no_downloaded_data.py` passes; `ruff` clean.
+- Review (2026-12-08, after merging main): offline re-run from the cache reproduces
+  `research/results/partisan-xc-1.md` line for line (t +0.52, rank 14/41, joint null 30.1%);
+  cached `view_cabinet.csv` sha256 matches; the dose uses only cabinets started in or before the
+  month (`monthly`); card 2076ed95 unchanged since its push, before the run commit 71662d37.
 - Dry run before the real run printed rows, coverage and the participation ratio only; the real
   run is the one logged in `research/tries.md` (22:07 UTC).
 
@@ -91,19 +96,20 @@ effective N: about 80-100 regime changes, below the triage's assumed 120.
 
 ## Limits
 
-- ParlGov's party positions are fixed expert-survey means (first survey 1983): small look-ahead;
-  cell 9 (from 1983) gives the same answer.
+- Look-ahead in the dose: ParlGov's party positions are fixed means of expert surveys, the first
+  in 1983, so the left/right side of a 1976-1982 cabinet uses a later judgement. Cell 9 keeps only
+  dose months from 1983-01 (8,174 rows, 480 months): b +0.49% a year, t +0.39, the same answer.
 - Development version, not the 2024 release. The US, where the published effect is, is not in
   the panel.
 - The 1976-1999 half's lean (t +1.81) is post hoc reading of a shown cell, not evidence.
 
 ## Gate row
 
-`research/gate-null.md` design table: one row, "partisan-xc-1, W-new (lead assigns); fail".
-Counting proposed on the card: **new mechanism** (partisan risk-aversion premium; no earlier gate
-tested the side in power; W27/W75/W111 test policy uncertainty, W41/W41n cabinet-change events),
-alternative W27's if the lead reads the Pastor-Veronesi political models as one family. No count
-section added.
+`research/gate-null.md` design table: one row, "partisan-xc-1, W121; fail". The card's label
+was "W-new". **Lead's call (review, 2026-12-08): gate W121, a NEW mechanism, the partisan
+risk-aversion premium (which side is in power)**: +1 mechanism, +1 gate. It is not W27's mechanism
+(policy uncertainty; W27/W75/W111) and not W41's (cabinet-change events; W41/W41n): no earlier gate
+tested the side in power. No count section added (the summary lane counts).
 
 ## Browser item for the CoS (not needed for this verdict)
 

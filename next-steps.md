@@ -839,8 +839,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - DONE partisan-xc-1 (PR #493; `research/partisan-xc-1.md`): gate PX1, cabinet left share (ParlGov, CC0) against
   12-month country dollar returns, 18 markets 1976-2022, country and month effects. **FAIL**: b +0.69% a year per unit
-  share, DK t +0.52, rank 14/41, joint-null 30th percentile from the top; 7 of 17 countries b > 0. Gate row W-new (lead
-  assigns); card proposes a new mechanism (alternative W27's). No fetch possible: parlgov.org refuses TLS, Dataverse is a
+  share, DK t +0.52, rank 14/41, joint-null 30th percentile from the top; 7 of 17 countries b > 0. Lead's call: gate W121,
+  new mechanism (partisan risk-aversion premium; not W27's policy uncertainty nor W41's cabinet-change events). No fetch possible: parlgov.org refuses TLS, Dataverse is a
   bot challenge (Tier 2); wide-25's cached table used. Browser item for the CoS (optional): ParlGov 2024 release
   view_cabinet and view_party.
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
