@@ -852,6 +852,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
   the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
   - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
+- DONE 2026-12-08 yields-hunt-1 (data lane, `research/yields-hunt-1.md`): open daily non-US
+  government yields exist: UK BoE GLC curve 1979- (allowed, not cached), Japan MoF 1974-
+  (held), Swiss SNB curve 1988-2025-07 and daily average yield 1942-2001 (held), Canada BoC zero
+  curve 1986- (held; host now refuses scripts), Germany Bundesbank daily curve (Tier 2, browser
+  only); SWEA vendor benchmarks for 9 more markets 1982-1990-; Spain daily from BdE (start
+  unchecked). No statistic, no card. Lead (review 2026-12-08): month-end-bonds PARKED (fails
+  F1 strictly, found after the fact, dose form dead as W10: can never become a pick; ideas.md
+  row marked). Norway data host is Tier 1: zc-curve-1's 5 API files moved to
+  `<data root>/quarantine/2026-12-08/norway-host/` (NOTE.md, pointer left); future use only by
+  the owner's hand download.
+  - Lead: `zccurve1.py` Norway now fails at the missing files (drop Norway from that panel, or
+    wait for a hand download).
+  - WIDER (only for another bond idea): browser agent, Bundesbank six daily Svensson parameter
+    series (listed Federal securities), start date checked; agent (allowed), BoE daily GLC
+    archive (39.4 MB).
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
