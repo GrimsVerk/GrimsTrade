@@ -1,0 +1,233 @@
+"""Fetch the Bank of Japan TANKAN history through the BOJ Time-Series Data Search API.
+
+Source test and terms: `research/tankan-api-1.md` (the API's "Notice Regarding the Use of the API
+Service" and the API manual, read 2026-12-08; robots.txt on the host is a 404, no rule). The API
+needs no key or account. Credit: "This service uses the API provided by the "Bank of Japan
+Time-Series Data Search." The Bank of Japan does not guarantee the content of the service."
+Source: Bank of Japan.
+
+Files land in `<cache_root>/tankan-api-1/2026-12-08/` (`terms/`, `meta/`, `data/`) with one
+`manifest.jsonl` line per file (path, url, bytes, sha256, UTC time). Requests already in the
+manifest are skipped, so a rerun only fills gaps. Generic User-Agent, no contact address, gzip
+accepted (the manual asks for it), at least `DELAY` seconds between requests (the manual states no
+number; "Excessive access frequency may result in a restriction of access").
+
+Structure only: `summary` prints series counts, start and end periods and missing counts, never a
+data value. Raw files are never committed (OWNER DATA RULE 2). Never run by tests.
+
+Run (from the repo root):
+    python -I research/lib/tankanapi1.py manifest-existing   # register hand-fetched terms pages
+    python -I research/lib/tankanapi1.py meta                # /getMetadata for DB CO (one request)
+    python -I research/lib/tankanapi1.py select              # pick the business-conditions DI codes
+    python -I research/lib/tankanapi1.py data                # /getDataCode for the picked codes
+    python -I research/lib/tankanapi1.py summary             # structure table, no values
+"""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import sys
+import time
+import tomllib
+import urllib.parse
+import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+USER_AGENT = "grimstrade-research/0.1 (non-commercial research script)"
+DELAY = 3.0
+SNAP = "2026-12-08"
+API = "https://www.stat-search.boj.or.jp/api/v1/"
+MAX_CODES = 250  # manual II.4.(1): series codes per /getDataCode request
+
+# Pages read for the source test (fetched by hand with curl before this script existed).
+TERMS_PAGES = {
+    "robots/www.stat-search.boj.or.jp.txt": "https://www.stat-search.boj.or.jp/robots.txt",
+    "robots/www.boj.or.jp.txt": "https://www.boj.or.jp/robots.txt",
+    "terms/index_en.html": "https://www.stat-search.boj.or.jp/index_en.html",
+    "terms/manual_list_en.html": "https://www.stat-search.boj.or.jp/info/manual_list_en.html",
+    "terms/api_notice_en.pdf": "https://www.stat-search.boj.or.jp/info/api_notice_en.pdf",
+    "terms/api_manual_en.pdf": "https://www.stat-search.boj.or.jp/info/api_manual_en.pdf",
+    "terms/statistics_menu_list_e_tankan.pdf": (
+        "https://www.stat-search.boj.or.jp/info/statistics_menu_list_e_tankan.pdf"
+    ),
+    "terms/nme_aphelp_en.html": "https://www.stat-search.boj.or.jp/info/nme_aphelp_en.html",
+    "terms/boj_copyright_en.htm": "https://www.boj.or.jp/en/about/copyright.htm",
+}
+
+
+def cache_root() -> Path:
+    cfg = tomllib.loads((ROOT / "local.toml").read_text())
+    return Path(cfg["cache"]["root"]).expanduser()
+
+
+def base_dir() -> Path:
+    return cache_root() / "tankan-api-1" / SNAP
+
+
+def _manifest() -> Path:
+    return base_dir() / "manifest.jsonl"
+
+
+def _done_urls() -> set[str]:
+    m = _manifest()
+    if not m.exists():
+        return set()
+    return {json.loads(line)["url"] for line in m.read_text().splitlines() if line}
+
+
+def _record(rel: str, url: str, body: bytes, status: int | None = None) -> None:
+    row = {
+        "path": rel,
+        "url": url,
+        "bytes": len(body),
+        "sha256": hashlib.sha256(body).hexdigest(),
+        "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
+    }
+    if status is not None:
+        row["http_status"] = status
+    with _manifest().open("a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
+def _get(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        body = r.read()
+        if r.headers.get("Content-Encoding", "").lower() == "gzip":
+            body = gzip.decompress(body)
+    return body
+
+
+def _fetch_to(rel: str, url: str) -> bytes:
+    """Fetch url into base/rel unless the manifest has it; return the file's bytes."""
+    out = base_dir() / rel
+    if url in _done_urls() and out.exists():
+        return out.read_bytes()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    body = _get(url)
+    tmp = out.with_suffix(out.suffix + ".part")
+    tmp.write_bytes(body)
+    tmp.rename(out)
+    _record(rel, url, body)
+    print(rel, len(body))
+    time.sleep(DELAY)
+    return body
+
+
+def manifest_existing() -> None:
+    done = _done_urls()
+    for rel, url in TERMS_PAGES.items():
+        p = base_dir() / rel
+        if url in done or not p.exists():
+            continue
+        status = 404 if rel.startswith("robots/") else 200
+        _record(rel, url, p.read_bytes(), status)
+
+
+def meta() -> None:
+    q = urllib.parse.urlencode({"format": "json", "lang": "en", "db": "CO"})
+    _fetch_to("meta/getMetadata_CO_en.json", API + "getMetadata?" + q)
+
+
+def _meta_rows() -> list[dict[str, Any]]:
+    d = json.loads((base_dir() / "meta/getMetadata_CO_en.json").read_text())
+    rows = d.get("RESULTSET") or d.get("resultset") or []
+    return [r for r in rows if r.get("SERIES_CODE")]
+
+
+def select() -> None:
+    """Pick the business-conditions DI series (actual and forecast), every size and industry.
+
+    Rule fixed before any value is read: series whose English name contains "Business Conditions"
+    and "D.I." / "Diffusion index" (not the percentage shares or reporting-company counts).
+    Writes meta/selected.json (codes grouped by frequency, with name and recorded start/end).
+    """
+    rows = _meta_rows()
+    pick = []
+    for r in rows:
+        name = str(r.get("NAME_OF_TIME_SERIES") or "")
+        low = name.lower()
+        if "business conditions" not in low:
+            continue
+        if "number of reporting" in low or "percentage share" in low:
+            continue
+        pick.append(
+            {
+                "code": r["SERIES_CODE"],
+                "name": name,
+                "freq": r.get("FREQUENCY"),
+                "start": r.get("START_OF_THE_TIME_SERIES"),
+                "end": r.get("END_OF_THE_TIME_SERIES"),
+                "layer": [r.get(f"LAYER{i}") for i in range(1, 6)],
+                "unit": r.get("UNIT"),
+                "notes": r.get("NOTES"),
+            }
+        )
+    out = base_dir() / "meta/selected.json"
+    out.write_text(json.dumps(pick, indent=1, ensure_ascii=False))
+    print(f"{len(pick)} business-conditions series of {len(rows)} in DB CO")
+
+
+def data() -> None:
+    sel = json.loads((base_dir() / "meta/selected.json").read_text())
+    by_freq: dict[str, list[str]] = {}
+    for s in sel:
+        by_freq.setdefault(str(s["freq"]), []).append(s["code"])
+    for freq, codes in sorted(by_freq.items()):
+        tag = "".join(c for c in freq if c.isalnum())[:12] or "x"
+        for i in range(0, len(codes), MAX_CODES):
+            chunk = codes[i : i + MAX_CODES]
+            pos: int | None = 1
+            part = 0
+            while pos is not None:
+                params = {"format": "json", "lang": "en", "db": "CO", "code": ",".join(chunk)}
+                if pos > 1:
+                    params["startPosition"] = str(pos)
+                url = API + "getDataCode?" + urllib.parse.urlencode(params, safe=",")
+                rel = f"data/getDataCode_{tag}_{i // MAX_CODES:03d}_{part:02d}.json"
+                body = _fetch_to(rel, url)
+                d = json.loads(body)
+                nxt = d.get("NEXTPOSITION")
+                pos = int(nxt) if nxt not in (None, "", "null") else None
+                part += 1
+
+
+def summary() -> None:
+    """Structure only: per series code, first/last period with data and missing count."""
+    sel = {s["code"]: s for s in json.loads((base_dir() / "meta/selected.json").read_text())}
+    seen: dict[str, dict[str, Any]] = {}
+    for f in sorted((base_dir() / "data").glob("getDataCode_*.json")):
+        d = json.loads(f.read_text())
+        for r in d.get("RESULTSET") or []:
+            code = r.get("SERIES_CODE")
+            vals = r.get("VALUES") or {}
+            dates = vals.get("SURVEY_DATES") or []
+            xs = vals.get("VALUES") or []
+            have = [dt for dt, x in zip(dates, xs, strict=False) if x is not None]
+            seen[code] = {
+                "n_periods": len(dates),
+                "n_values": len(have),
+                "first": have[0] if have else None,
+                "last": have[-1] if have else None,
+            }
+    out = {c: {**sel[c], **seen.get(c, {})} for c in sel}
+    (base_dir() / "meta/structure.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(f"{len(seen)} of {len(sel)} selected codes returned data")
+
+
+if __name__ == "__main__":
+    cmds = {
+        "manifest-existing": manifest_existing,
+        "meta": meta,
+        "select": select,
+        "data": data,
+        "summary": summary,
+    }
+    if len(sys.argv) != 2 or sys.argv[1] not in cmds:
+        sys.exit("usage: tankanapi1.py " + "|".join(cmds))
+    cmds[sys.argv[1]]()
