@@ -50,6 +50,19 @@ twin), and the real rows of **W44** (M44, phi 0.969, 3-month outcome), **W47** (
    kill W79's JP leg (p 0.054 against 0.049, borderline; W79 failed on its US leg anyway). W53,
    W73: panels, both fixes undefined.
 
+## Lead's calls (Desktop lead 2026-12-07, after review)
+
+- **(b) is not adopted yet.** Both of its margins are narrow (largest size 6.8%, 1.5 SE under
+  the 7.5% line; largest power cost 4.4 points, 0.6 under the 5-point line) and the card's
+  class was only partly sized. The gate stays as it is; no `docs/DECISIONS.md` entry.
+- **Adoption waits for lane `regime-null-5`** (DEEPER, card first): a second seed on W44's and
+  W49's rows (M44, M49), and (b) sized on the weekly designs (D86, D88, D86f) and on W43, W72,
+  W77 and W79's US and JP legs, with W80-W104 screened for the class. (b) is adopted then only
+  if both lines (size 7.5%, power 5 points) hold on the pooled seeds.
+- K (a) is not adopted (fails the power line here and in regime-null-3).
+- Panel DK designs (W39, W55, W56) out of scope: accepted.
+- Counts unchanged.
+
 ## Size (false passes in %, b < 0 / b > 0; 3,000 sims a cell, SE 0.2-0.6)
 
 | Design | Cell | SQ-both (gate now) | **(a) K** | **(b)** | b-flag (shown) | K-step (shown) |

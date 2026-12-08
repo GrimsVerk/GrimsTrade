@@ -1581,11 +1581,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (card section 1): size max 6.8% (M44 step), power -3.2 to -4.4. **Verdict under the card: (b)
   proposed** (narrow margins on both lines). Past passes: (b) changes none of W32, W36, W45,
   W79 JP; (a) would kill only W79's JP leg (TN p 0.054). No gate code, DECISIONS or count change.
-  - Lead to decide: adopt (b) for single-series monthly gates (a `docs/DECISIONS.md` entry before
-    any gate card uses it), or wait for the follow-ups below.
-  - DEEPER (regime-null-4): (b) on the weekly designs (D86, D88, D86f) and the unsized slow
-    monthly members (W43, W72, W77, W79 US / JP); screen W80-W96 for the class; card first.
-  - DEEPER (regime-null-4): a second seed of (b) on M44 and M49 (the narrow size / power margins).
+  - Lead's calls (Desktop lead 2026-12-07, after review): (b) is **not adopted yet**: both
+    margins are narrow (size 6.8%, 1.5 SE under the line; power cost 4.4, 0.6 points under) and
+    the card's class was only partly sized. Adoption waits for lane `regime-null-5` (below) and
+    happens then only if both lines hold on the pooled seeds. K not adopted. Panel designs out of
+    scope (accepted). Counts unchanged.
+  - DEEPER (regime-null-4): QUEUED (lead 2026-12-07) as lane `regime-null-5`, card first: a
+    second seed of (b) on W44's and W49's rows (M44, M49; the narrow size / power margins), and
+    (b) sized on the weekly designs (D86, D88, D86f) and on W43, W72, W77 and W79's US / JP legs,
+    with W80-W104 screened for the class. Adopt (b) only if size 7.5% and power 5 points hold on
+    the pooled seeds.
   - DEEPER (regime-null-4, low): panel analogues (per-market TN within regime, a pooled flag) on
     W39, W55, W56.
 
