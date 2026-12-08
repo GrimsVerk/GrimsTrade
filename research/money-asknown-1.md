@@ -83,8 +83,8 @@ the register are left to the lead and the summary lanes.
 
 **Lead's call (Desktop lead 2026-12-07, after review of #451, reversible by the owner):** R106-AK
 is a replication of W106's mechanism under a new data vintage, counted as gate **R106b**: +1 gate,
-no new mechanism (on `main` 90d0b924 after R111: 141 mechanisms, 30 tested by a strategy, 113
-gates; bar 0.10 / 141 = 0.00071). `gate-null.md` gets the R106b row only; no count section here,
+no new mechanism (on `main` 625ac436 after R111 and W112 (#462): 142 mechanisms, 30 tested by a
+strategy, 114 gates; bar 0.10 / 142 = 0.00070). `gate-null.md` gets the R106b row only; no count section here,
 a summary lane recounts after the parallel merges. Review re-ran R106b from cache: identical
 output.
 

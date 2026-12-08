@@ -1853,4 +1853,4 @@ W111. Review re-ran R111 from cache: identical output.
 
 | Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
 |---|---|---|---:|---:|---:|
-| R106b | #451 (money-asknown-1) | replication of W106's mechanism under a new data vintage (money as first printed, OECD MEI via the Dallas Fed real-time database; R106-AK in the card, results and tries row): one gate, no mechanism; clean kill, wrong sign (t -2.68, phase rank 41 of 41); count section left to the summary lane | 141 | 30 | 113 |
+| R106b | #451 (money-asknown-1) | replication of W106's mechanism under a new data vintage (money as first printed, OECD MEI via the Dallas Fed real-time database; R106-AK in the card, results and tries row): one gate, no mechanism; clean kill, wrong sign (t -2.68, phase rank 41 of 41); on main 625ac436 after W112 (#462); count section left to the summary lane | 142 | 30 | 114 |
