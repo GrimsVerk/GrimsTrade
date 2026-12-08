@@ -109,3 +109,132 @@ def test_summarise_lean_and_pass() -> None:
     assert o["lean_n_neg"] == 50.0 and o["lean_n_pos"] == 0.0
     assert o["shift_neg"] == 50.0 and o["both_neg"] == 50.0  # -3.0 ranks 1 of 41
     assert o["pass_lean_neg"] == 100.0 and o["pass_nolean_neg"] == 0.0
+
+
+# ------------------------------------------------------------------ pre-window line (#360)
+
+
+def _rf(flag: bool | None) -> Any:
+    return g6.RegimeFlag(150, 250, -0.61, 0.42, -0.0613, -1, flag)
+
+
+def test_dry_run_line_without_pre_is_the_272_line() -> None:
+    # The exact #272 text, so every existing caller prints what it printed before.
+    want = (
+        "Wz regime check: dose post-2008 shift -0.61 SD, outcome +0.42 SD, r_break -0.061; "
+        "favours b < 0, predicted b < 0: FLAG (easy side)."
+    )
+    assert g6.dry_run_line("Wz", _rf(True), -1) == want
+    assert g6.dry_run_line("Wz", _rf(True), -1, pre=None) == want
+    na = g6.RegimeFlag(10, 90, math.nan, math.nan, math.nan, 0, None)
+    assert g6.dry_run_line("Wn", na, 1) == (
+        "Wn regime check: n/a (10 rows before 2009-01-01, 90 from it; needs 24 a side)."
+    )
+
+
+def test_rotate_pos_and_rotated_doses() -> None:
+    assert [g6.rotate_pos(m, 2, 10, 14) for m in range(10, 15)] == [13, 14, 10, 11, 12]
+    dose = {m: float(m) for m in range(0, 20) if m != 12}  # a gap at 12
+    rot = g6.rotated_doses(dose, range(10, 15), (2,))
+    # Row 12 has no dose (the gate drops it too); row 14 rotates onto 12: left out.
+    assert rot == [{10: 13.0, 11: 14.0, 13: 11.0}]
+
+
+def test_pre_window_gap_and_medians() -> None:
+    dose = {m: 0.0 for m in range(0, 10)} | {m: float(m % 2) for m in range(10, 30)}
+    pw = g6.pre_window(dose, range(10, 30), (3, 5), [-1.0, math.nan, -3.0], [0.5, 1.5])
+    on = np.array([float(m % 2) for m in range(10, 30)])
+    assert pw.span == 5 and pw.n_pre == 5 and pw.n_rows == 20
+    assert math.isclose(pw.gap_sd, (0.0 - on.mean()) / on.std(ddof=1))
+    assert pw.med_shift == -2.0 and pw.med_rot == 1.0 and pw.n_rot == 2
+    txt = g6.pre_window_text(pw, favoured=-1)
+    assert "dose gap -0.97 SD" in txt and "1 SD or more" not in txt
+    assert "shifted median on the side the regime shifts favour" in txt
+    assert "against" in g6.pre_window_text(pw, favoured=1)
+    assert "side" not in g6.pre_window_text(pw, favoured=0)
+    late = g6.pre_window({m: float(m % 3) for m in range(10, 30)}, range(10, 30), (5,), [], [])
+    assert math.isnan(late.gap_sd) and "n/a (0 dose values" in g6.pre_window_text(late)
+
+
+def _synthetic_gate_inputs(
+    seed: int,
+) -> tuple[dict[int, tuple[float, dict[str, float]]], dict[int, float]]:
+    """400 weekly rows (positions 300..699); the dose is an AR(1) from position 0 sitting
+    about 3 SD high before the window (a W86-like pre-window regime), the outcome noise."""
+    rng = np.random.default_rng(seed)
+    n = 700
+    x = np.empty(n)
+    x[0] = 0.0
+    for i in range(1, n):
+        x[i] = 0.9 * x[i - 1] + rng.standard_normal() * math.sqrt(1 - 0.81)
+    x[:300] += 3.0
+    dose = {m: float(x[m]) for m in range(n) if m not in (450, 451)}  # a two-week gap
+    rows = {
+        m: (
+            float(rng.standard_normal()),
+            {k: float(rng.standard_normal()) for k in ("rv4", "rv52", "c4", "c52")},
+        )
+        for m in range(300, n)
+    }
+    return rows, dose
+
+
+def test_pre_window_line_leaves_two_gates_verdicts_byte_identical() -> None:
+    """The line is print-only: on two existing gates' own verdict code (wide53 W86/W87 shape,
+    wide55 W90 shape), the full result dict, and the report's verdict lines, are byte-identical
+    whether or not the pre-window line is computed and printed."""
+    import copy
+
+    w53: Any = importlib.import_module("wide53")
+    w55: Any = importlib.import_module("wide55")
+    w28: Any = importlib.import_module("wide28")
+    from datetime import date
+
+    rows, dose = _synthetic_gate_inputs(11)
+    shifts = tuple(range(27, 106, 2))
+    gates = [
+        (
+            w53,
+            w53.Gate("Wa", "synthetic-a", rows, dose, 9101, [], shifts),
+            w53.SPEC,
+            1,
+        ),
+        (
+            w55,
+            w55.Gate(
+                "Wb", "synthetic-b", rows, dose, 9102, shifts, w53.SPEC, -1, str,
+                lambda m: date(2000, 1, 1) + timedelta(days=7 * m),
+            ),
+            w53.SPEC,
+            -1,
+        ),
+    ]  # fmt: skip
+    for mod, g, spec, sign in gates:
+        rows0, dose0 = copy.deepcopy(g.rows), copy.deepcopy(g.dose)
+        before = repr(mod.run_gate(g))
+        res = mod.run_gate(g)
+        ms = sorted(m for m in g.rows if m in g.dose)
+        dates = [date(2005, 1, 5) + timedelta(days=7 * (m - 300)) for m in ms]
+        rf = g6.regime_flag(dates, [g.dose[m] for m in ms], [g.rows[m][0] for m in ms], sign)
+        plain = g6.dry_run_line(g.gid, rf, sign)
+
+        def fit_t(d: Any, g: Any = g, spec: Any = spec) -> float:
+            return float(w28.fit(g.rows, d, spec)[1])
+
+        pw = g6.pre_window_check(g.dose, g.rows, g.shifts, res["ts_shift"], fit_t)
+        full = g6.dry_run_line(g.gid, rf, sign, pre=pw)
+        after = repr(mod.run_gate(g))
+        assert before == after  # every verdict field, bit for bit
+        assert g.rows == rows0 and g.dose == dose0  # inputs untouched
+        assert full.startswith(plain + " Pre-window check (descriptive): ")
+        assert pw.gap_sd > 1 and "1 SD or more" in full  # the planted import is seen
+        assert pw.n_rot == 40 and not math.isnan(pw.med_rot)
+        if mod is w53:  # the report: only the dry-run line itself differs
+            unit = "log return"
+            r1 = w53.report(w53.Gate(g.gid, g.name, rows, dose, g.seed, [plain], shifts),
+                            res, [], unit, "not run")  # fmt: skip
+            r2 = w53.report(w53.Gate(g.gid, g.name, rows, dose, g.seed, [full], shifts),
+                            res, [], unit, "not run")  # fmt: skip
+            d1 = [ln for ln in r1.splitlines() if ln != f"- {plain}"]
+            d2 = [ln for ln in r2.splitlines() if ln != f"- {full}"]
+            assert d1 == d2 and any("Pass: " in ln for ln in d1)

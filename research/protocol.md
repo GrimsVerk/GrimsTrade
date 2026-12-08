@@ -374,7 +374,9 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   `gatenull6.dry_run_line` (the dose's and outcome's post-2008 mean shift; FLAG when the
   predicted sign is the side those shifts favour) and the record shows it beside the verdict.
   Descriptive only: never a kill or pass condition, never changes a verdict. Cards committed
-  after #272 merges.
+  after #272 merges. Since #360 (eng-dryline-1; DECISIONS.md 2026-12-07) the line also takes
+  `pre=gatenull6.pre_window_check(...)`: the dose's pre-window gap (largest-shift span, gate-row
+  SD) and the window-rotation median t beside the shifted median. Also descriptive only.
 - **Panel gates with a DK t (panel-dk-size-1, #284; DECISIONS.md 2026-12-02, lead decision,
   reversible by the owner):** the card shows the true t's percentile in a shared-phase S null of
   the gate's own dose (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and adds a

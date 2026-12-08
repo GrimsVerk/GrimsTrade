@@ -402,3 +402,9 @@
 {"excess_kurtosis":11.6197,"row":"| 2026-12-07 14:13 | breadth-ind-1 | tsmom12@F25-ind10 | baseline | train | 1927-07-02 | 2025-10-30 | 0.94 | +1246898.5% | 32.4% | 2.72 |","sharpe_weekly":0.9338,"skew":-0.9113,"weeks":5130}
 {"excess_kurtosis":6.8542,"row":"| 2026-12-07 14:13 | breadth-ind-1 | equal-weight@F25-ind10 | baseline | train | 1927-07-02 | 2025-10-30 | 0.70 | +2533155.1% | 81.7% | 0.20 |","sharpe_weekly":0.7054,"skew":-0.4042,"weeks":5130}
 {"excess_kurtosis":8.3545,"row":"| 2026-12-07 14:13 | breadth-ind-1 | bw-ew@F25-ind10 | robustness | train | 1927-07-02 | 2025-10-30 | 0.86 | +1994507.0% | 42.8% | 1.60 |","sharpe_weekly":0.8626,"skew":-0.7567,"weeks":5130}
+{"excess_kurtosis":43.3795,"row":"| 2026-12-07 21:02 | halving | halving-alone@BTC-fwd | variant | heldout | 2025-10-17 | 2026-10-18 | 0.66 | +2.6% | 2.7% | 1.96 |","sharpe_weekly":0.7905,"skew":6.5364,"weeks":52}
+{"excess_kurtosis":13.5244,"row":"| 2026-12-07 21:02 | halving | tsmom12@BTC-fwd | baseline | heldout | 2025-10-17 | 2026-10-18 | -1.74 | -21.7% | 26.5% | 2.21 |","sharpe_weekly":-1.6055,"skew":-3.6163,"weeks":52}
+{"excess_kurtosis":4.7379,"row":"| 2026-12-07 21:02 | halving | bh@BTC-fwd | baseline | heldout | 2025-10-17 | 2026-10-18 | -0.40 | -23.8% | 48.9% | 1.35 |","sharpe_weekly":-0.4116,"skew":0.592,"weeks":52}
+{"excess_kurtosis":43.7119,"row":"| 2026-12-07 21:02 | halving | halving-alone@BTC-fwd-cb | robustness | heldout | 2025-10-17 | 2026-10-18 | 0.70 | +2.7% | 2.7% | 1.96 |","sharpe_weekly":0.8021,"skew":6.5826,"weeks":52}
+{"excess_kurtosis":13.1198,"row":"| 2026-12-07 21:02 | halving | tsmom12@BTC-fwd-cb | robustness | heldout | 2025-10-17 | 2026-10-18 | -1.75 | -21.4% | 26.4% | 2.21 |","sharpe_weekly":-1.5929,"skew":-3.5349,"weeks":52}
+{"excess_kurtosis":4.7375,"row":"| 2026-12-07 21:02 | halving | bh@BTC-fwd-cb | robustness | heldout | 2025-10-17 | 2026-10-18 | -0.39 | -23.6% | 48.9% | 1.35 |","sharpe_weekly":-0.4125,"skew":0.5684,"weeks":52}
