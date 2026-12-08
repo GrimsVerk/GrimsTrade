@@ -182,7 +182,7 @@ def test_a_hole_in_the_sources_answer_is_not_skipped_silently() -> None:
 
 def test_the_record_says_which_source_each_bar_came_from(tmp_path: Path) -> None:
     """Audit D5 (fixed): the record did not say which source a bar came from, so a switch
-    (Kraken -> Coinbase, Yahoo -> Stooq) in the middle of the history could not be seen later."""
+    (Kraken -> Coinbase) in the middle of the history could not be seen later."""
 
     def coinbase_only(url: str) -> bytes:
         if "coinbase" in url:
@@ -203,17 +203,15 @@ def test_the_record_says_which_source_each_bar_came_from(tmp_path: Path) -> None
     assert len((tmp_path / data.SOURCES_LOG).read_text().splitlines()) == 2
 
 
-def test_stooq_browser_check_page_is_an_error_not_data() -> None:
-    """Audit D6: on 2026-11-12 stooq.com answered the download URL with HTTP 200 and a JavaScript
-    "verify your browser" page. The code rightly treats that as a failed source (this test pins
-    it), which means the ETFs currently have one working source, not two."""
+def test_a_browser_check_page_is_an_error_not_data() -> None:
+    """Audit D6: on 2026-11-12 stooq.com answered with HTTP 200 and a JavaScript "verify your
+    browser" page. Stooq is no longer asked (robots.txt; DECISIONS, 2026-12-07); the same page
+    from Yahoo, the ETFs' only source, must fail too, not pass as data."""
     page = (
         b'<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><noscript>This site '
         b"requires JavaScript to verify your browser.</noscript></body></html>"
     )
-    with pytest.raises(ValueError, match="unexpected response"):
-        sources.stooq("spy.us", D10, lambda url: page)
-    with pytest.raises(RuntimeError, match="all sources failed"):
+    with pytest.raises(RuntimeError, match="all sources failed: yahoo"):
         sources.fetch("SPY", D10, datetime(2026, 11, 12, 22, 30, tzinfo=UTC), lambda url: page)
 
 
