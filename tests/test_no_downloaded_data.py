@@ -104,6 +104,9 @@ METADATA_PATHS = {
     # release calendar of a public-domain central-bank publisher: meeting and release dates, page
     # URL, bytes, sha256. Dates are our own release-dating work; no page text is stored.
     "research/results/fed-text-1-calendar.csv": "release calendar with digests",
+    # release calendar of the FOMC Record of Policy Actions 1967-1992 (policy-calendar-1):
+    # meeting and release dates, evidence type, PDF URL and file name. No document text is stored.
+    "research/results/policy-calendar-1.csv": "release calendar",
 }
 
 MAX_BYTES = 1_000_000
