@@ -196,3 +196,15 @@ six J2) from the cached draws.
 ## Rows in `tries.md`
 
 Two `note` rows (the map and checks; the tallies), none counted as a try of a strategy or gate.
+
+## Correction (tally-6, 2026-12-08; appended, nothing above edited)
+
+tally-3's cached draws used here were planted and tested on the mirror side of each of its nine
+gates' prediction (tally-3's y flip was reversed). [`tally-6`](tally-6.md) re-ran them on the
+same seeded draws on the correct side; the r-to-IR map is unchanged (planted shift identical per
+draw), only pass rates move. On the correct side: **equity main IR95 0.262 -> 0.265** (IR90 0.220
+-> 0.224; S4 0.260-0.270); E-S1 / E-S2 0.326 / 0.355 unchanged; without W41 0.288 -> 0.291;
+**bond J2 IR95 0.393 -> 0.401** (IR90 0.350 -> 0.352; independent 0.419 -> 0.429; S4
+0.384-0.421); W41 single-gate IR95 0.671 -> 0.670. Leave one out: largest W39 +21% (equity), W76
++15% (bond); no gate carries either. No headline moves by more than 10%; numbers above this note
+are the mirror-side history.

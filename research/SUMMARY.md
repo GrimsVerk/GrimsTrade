@@ -347,7 +347,14 @@ listed under "Still open".
   and the six bond panels **about 0.39 or more**. Lead's call: cite both yardsticks; for sets that
   mix event and continuous doses the common-IR reading is the headline, the common-r readings
   stay beside it for comparison. Caveat until a DK-lag robustness check is done: a finite-lag DK
-  can overstate slow-dose gates' IR at a given r, which would make the IR95 readings conservative. A common IR is gross, in sample, and gives
+  can overstate slow-dose gates' IR at a given r, which would make the IR95 readings conservative.
+  **Correction (tally-6, #409, 2026-12-08):** tally-3's nine gates had been planted and tested
+  on the mirror side of their prediction (a reversed y flip); re-run on the same draws on the
+  correct side, no headline moves by more than 10%. **Lead's call: the headlines now read bond
+  about 1.7% (1.6-1.8%)** (joint 1.73%, band 1.60-1.84%, zero-fill 1.75%; without W41 the
+  equity figure is 0.64%), **equity IR about 0.26** (0.265), **bond IR about 0.38 with W74
+  (tally-5, #392), 0.40 without**; robust-map ranges equity 0.261-0.275, bond 0.396-0.422. The
+  values quoted above this correction are the mirror-side history. A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
