@@ -875,6 +875,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   own countries through the same JKP/four-control changes still give t -4.24, so the countries, not the
   deviations, make the gap. One gate, no mechanism (lead's call); gate-null row only, no count section.
   - No follow-ups on W114. WIDER (unchanged): the EC industry confidence indicator as its own gate.
+
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
