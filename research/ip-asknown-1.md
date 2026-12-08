@@ -74,9 +74,10 @@ h 6 -0.02, no rv12 +0.27, without the 1987 crash window +0.37, without 1998-08..
 **Plain reading.** Outside the US, in these years, as-known production growth says nothing about
 next-quarter market variance once past variance is known; even without any control the slope has
 the wrong sign (t +0.88), so Schwert's countercyclical variance is not visible in this short
-panel at all. Only the revised last print leans the predicted way (t -1.20, inside the nulls). The
+panel at all. Only the revised last print leans the predicted way (t -1.20, a shown cell, not as known and
+inside the nulls: no evidence for the idea). The
 null spreads are wide (SD 1.8-1.9 for a DK t on 147 months), so the design could only ever have
-killed: a t of -2 would still have sat inside the calendars' 5% tail (-2.27). Post hoc caution:
+killed: a t of -2 would not even have reached the calendars' 5% point (-2.27). Post hoc caution:
 the short-shift calendars (k 25-37 months) all sit at t +2 to +4, a sign that the dose's slow
 cycle lines up with the 1990s variance path in a way the gate cannot separate from chance.
 
@@ -92,13 +93,12 @@ filter. Full suite on the branch: ruff, format, mypy clean; pytest 2,531 passed.
 results file). `tests/test_cache_picks.py::test_pinned_snapshots_are_named_once` still fails on
 `main`'s own `lendstd1.py` (lines 40-41) and `sentimenteu1.py` (line 181), not on this lane's code.
 
-## Count (proposal; the lead decides)
+## Count (lead's call)
 
-`gate-null.md` on `main` (last table row R106b, #451): 141 mechanisms, 30 tested by a strategy,
-113 gates; cfo-survey-1 (#462, W112) was merged with the lead's call "+1 gate, +1 new mechanism"
-but has no gate-null row yet. Proposal: **one gate under W83's mechanism, no new mechanism; id
-W-new (lead assigns)**: 114 gates (115 with W112), bar unchanged at 0.10 / 141 = 0.00071 (0.10 /
-142 = 0.00070 with W112). Only the gate row was added to `gate-null.md`; no count section.
+Gate id **W118** (W112-W117 already taken). Lead's call at review: counted under W83's mechanism
+(`slow-variance-load`): **+1 gate, no new mechanism**, so the mechanism count and the bar are
+unchanged. Only the W118 gate row was added to `gate-null.md`; no count section (a summary lane
+recounts).
 
 ## Follow-ups
 

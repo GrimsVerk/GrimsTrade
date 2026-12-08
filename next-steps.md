@@ -870,7 +870,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - ip-asknown-1 (2026-12-08, DONE, PR #475): W83 `slow-variance-load` outside the US on industrial
   production as known in OECD Main Economic Indicators (Dallas Fed real-time vintages), 17 markets,
   JKP daily returns, 2,034 rows 1986-11..1999-01: FAILS, wrong sign (DK t +0.24; calendar rank 32/41,
-  phase rank 24/41). Proposal: +1 gate under W83's mechanism, id W-new (lead assigns); gate row only
+  phase rank 24/41). Lead's call: W118, +1 gate under W83's mechanism, no new mechanism; gate row only
   in gate-null.md. Record `research/ip-asknown-1.md`. No follow-ups in this class.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code

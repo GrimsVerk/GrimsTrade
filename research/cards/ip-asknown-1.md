@@ -2,8 +2,8 @@
 
 Lane `ip-asknown-1` (WIDER follow-up of money-asknown-1, desktop lead 2, 2026-12-08 evening).
 Written **before any dose value was printed and before any dose, variance or return number of
-this test was computed**. Only coverage was read (see "What was read"). Gate id: **W-new (lead
-assigns)**.
+this test was computed**. Only coverage was read (see "What was read"). Gate id: **W118** (lead's
+call at review; the card as pushed said "W-new, lead assigns").
 
 Sources (all open; files never committed; no re-fetch):
 
@@ -161,7 +161,7 @@ last-print quarterly ln IP changes (`smoothscreen1`), and the regime line at the
 - One `gate` row in `research/tries.md` (eleven cells, no vertical bar); shown cells in the
   results file and the record.
 - Proposal: **no new mechanism** (W83's `slow-variance-load`); one more gate under W83's
-  mechanism, id **W-new (lead assigns)**. Count on `main` at launch (`gate-null.md`, latest count
+  mechanism, id **W118** (lead's call at review: under W83's mechanism, +1 gate, no new mechanism). Count on `main` at launch (`gate-null.md`, latest count
   section "Count after R111", plus the R106b row): 141 mechanisms, 30 tested by a strategy, 113
   gates; bar 0.10 / 141 = 0.00071. This gate would make 114 gates, bar unchanged. Only the gate
   row is added to `gate-null.md`; a summary lane recounts.
