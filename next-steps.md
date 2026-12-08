@@ -848,7 +848,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
+- [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
   keyed digests per row and per state; public state without cash/units/equity, a weekly public
@@ -2280,7 +2280,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `run_daily` and `reconcile.check_lines`, one PR with tests and a DECISIONS entry
     (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
     about 1.6 bp.
-- DONE data-audit-1 (engineering audit, owner-ordered; `research/data-audit-1.md`): downloaded
+- [folded: summary-29] DONE data-audit-1 (engineering audit, owner-ordered; `research/data-audit-1.md`): downloaded
   data on the current trees of `main`, `paper-trail` and the 18 open branches, by category and
   count (per-file list and source readings are private, in the registry's folder). Adds
   `tests/test_no_downloaded_data.py` (data-like files outside our own results, files above 1 MB,
@@ -2501,7 +2501,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOLLOW-UP (low): publisher-specific series codes (P11 benchmark ids, publisher B gold and
     publisher A dataflow ids, publisher D `m1xxxx` ids) are kept like P8 ids; move them to the
     registry if the CoS rules that series codes count as names.
-- DONE labels-2 (engineering and records, PR #442, no try logged; CoS 11:38 and 11:42 rulings):
+- [folded: summary-29] DONE labels-2 (engineering and records, PR #442, no try logged; CoS 11:38 and 11:42 rulings):
   in the current tree (history untouched) private dataset P8 is named only "P8": names, hosts
   (code keeps a SHA-256 digest; the old fetchers keep stand-in URLs on the reserved host
   `p8.invalid`), cache folders (`<P8>` / `<P8V>` resolved by `snaps.p8path` from the registry),
@@ -2700,7 +2700,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     unaffected (dry run: identical outputs, main vs branch).
   - Follow-up (low): `register2.py` family weights still read duplicates from `tries.jsonl`.
 
-- DONE inputs-wide-1 (data survey, PR #436; `research/inputs-wide-1.md`): non-price inputs with a
+- [folded: summary-29] DONE inputs-wide-1 (data survey, PR #436; `research/inputs-wide-1.md`): non-price inputs with a
   long real-time history. Open and cached (`~/data/grimstrade/inputs-wide-1/2026-12-08/`, manifest,
   never committed): Dallas Fed real-time OECD database (money and industrial production as printed
   in MEI, up to 147 vintages 1962-1998, 23 money countries), Philadelphia Fed manufacturing survey
@@ -2717,7 +2717,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lead: `data-api.ecb.europa.eu/robots.txt` redirects to a file that disallows Claude agents;
     data-wide-3 counted one request there. Check which cached file (if any) came from it.
 
-- DONE x1-fetch-1 (data lane; `research/x1-fetch-1.md`): data-hunt-check-1's X1, ruled open by
+- [folded: summary-29] DONE x1-fetch-1 (data lane; `research/x1-fetch-1.md`): data-hunt-check-1's X1, ruled open by
   the CoS, is the CMVM "Indice da Bolsa de Lisboa desde 1900" (company data 1900-1987 and index
   1900-2013 by Costa, Mata and Justino). cmvm.pt robots.txt (real file) allows the path; the site
   notice allows free use with the source named, no commercial use. **Not fetched**: the nine
@@ -2743,7 +2743,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   entry tripled here. No try logged. Merged after the fold, for summary-29: #436 inputs-wide-1
   and #441 x1-fetch-1 (data surveys, counts unchanged).
 
-- DONE x1-structure-1 (data lane; `research/x1-structure-1.md`, reader `research/lib/x1structure1.py`):
+- [folded: summary-29] DONE x1-structure-1 (data lane; `research/x1-structure-1.md`, reader `research/lib/x1structure1.py`):
   structure-only read of the 8 CMVM Lisbon files on disk (all sha256 match; the foundational
   methodology note is still missing). Company base: weekly (Wednesday) traded price, best bid
   and best offer, par and shares for every listed share line 1900-1974 (41-152 a year, about 625
@@ -2760,10 +2760,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: CoS retry of the foundational methodology note; literature check for published
     momentum work on these data.
 
-- DONE 2026-12-08 compliance-1 (lead, private findings in the CoS repo): nothing live reads private dataset P10 (live books, runner, reports, workflows, desktop jobs and gym do not); its readers are frozen research only, so the freeze breaks nothing. The last latent new-download path (`scripts/backfill/small.py` listing P10's indices) is removed. Private dataset P11 is ruled OPEN by the CoS (publisher's terms read; keyless, at most 5 calls a minute and 1,000 a day; cite the publisher and date; no raw rows committed). No model, RL or ML lane trained on P2.
+- [folded: summary-29] DONE 2026-12-08 compliance-1 (lead, private findings in the CoS repo): nothing live reads private dataset P10 (live books, runner, reports, workflows, desktop jobs and gym do not); its readers are frozen research only, so the freeze breaks nothing. The last latent new-download path (`scripts/backfill/small.py` listing P10's indices) is removed. Private dataset P11 is ruled OPEN by the CoS (publisher's terms read; keyless, at most 5 calls a minute and 1,000 a day; cite the publisher and date; no raw rows committed). No model, RL or ML lane trained on P2.
 - WATCH: the unfrozen proposal `fomc-bond-drift@1` pins `research/lib/ann1_event.py`, which reads P2 minute bars. It may not be frozen as it is: either drop the minute window first, or run it as plain code with no agent reading P2 rows (lead's call when it comes up).
 
-- DONE 2026-12-08 dose-rebuild-1 (data compliance; `research/dose-rebuild-1.md`, code
+- [folded: summary-29] DONE 2026-12-08 dose-rebuild-1 (data compliance; `research/dose-rebuild-1.md`, code
   `research/lib/doserebuild1.py`, card `research/cards/dose-rebuild-1.md`): the W81, W90 and
   W100 doses rebuilt from their publishers and each gate re-run on its frozen code path (three
   `note` rows; no re-gating). W100: dose from the Board's H.8 package identical on all 409 gate
