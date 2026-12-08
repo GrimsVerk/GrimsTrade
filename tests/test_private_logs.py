@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 from test_private_record import CONFIG, SECRET
 
-from grimstrade import desktop, marketdata
+from grimstrade import desktop, marketdata, publish
 
 
 def test_the_desktop_ledger_job_scrubs_stderr_too(
@@ -25,7 +25,8 @@ def test_the_desktop_ledger_job_scrubs_stderr_too(
     monkeypatch.setattr(sys, "stderr", sys.stderr)
     monkeypatch.setattr(desktop, "settings", lambda: {"cache": {"root": str(tmp_path)}})
     monkeypatch.setattr(desktop, "secrets_from", lambda cfg: {
-        marketdata.SECRET: SECRET, marketdata.CONFIG: json.dumps(CONFIG)})  # fmt: skip
+        marketdata.SECRET: SECRET, marketdata.CONFIG: json.dumps(CONFIG),
+        publish.SALT_SECRET: "ab" * 32})  # fmt: skip
     monkeypatch.setattr(desktop, "_git", lambda *a, **k: "origin")
     monkeypatch.setattr(desktop, "record_checkout", lambda work, origin, now: tmp_path / "run")
 

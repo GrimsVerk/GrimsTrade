@@ -86,7 +86,7 @@ def test_a_new_key_is_one_line_not_a_flood(trail: Path) -> None:
     commit(trail)
     refetch(trail, DAY4, DAY7, b"2026-12-08,4.0,4.0,4.0,4.0,0.0\n")
     lines = publish.compare(trail, "NEW:KEY", [BARS])
-    assert len(lines) == 1 and "key changed" in lines[0]
+    assert len(lines) == 1 and "PRIVATE_SALT_KEY changed" in lines[0]
 
 
 def test_a_run_that_rewrites_a_published_line_is_refused(trail: Path) -> None:

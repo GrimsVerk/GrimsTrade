@@ -1,4 +1,6 @@
-"""The LP leak test for private-mode publishing (CoS ruling 2026-12-08 22:32 UTC; private-publish-3).
+"""The LP leak test for private-mode publishing (CoS ruling 2026-12-08 22:32 UTC).
+
+Lane private-publish-3.
 
 The binding rule: over everything published together (the discrete books' labels, the
 performance table, the public crypto prices and the cash rate), no P2 instrument's return over
@@ -160,23 +162,38 @@ def _next_month(m: str) -> str:
     return f"{y + mo // 12:04d}-{mo % 12 + 1:02d}"
 
 
+def _runs(months: Sequence[str], max_span: int) -> list[list[str]]:
+    """Every run of consecutive months within `months` (sorted), up to `max_span` long."""
+    present = set(months)
+    out = []
+    for first in months:
+        run = [first]
+        while len(run) < max_span and _next_month(run[-1]) in present:
+            run.append(_next_month(run[-1]))
+        out += [run[:j] for j in range(1, len(run) + 1)]
+    return out
+
+
 def span_bounds(
-    cells: Sequence[Cell], box: float = BOX, max_span: int = MAX_SPAN
+    cells: Sequence[Cell],
+    box: float = BOX,
+    max_span: int = MAX_SPAN,
+    only: Iterable[Var] | None = None,
 ) -> list[SpanBound]:
     """The bound on every instrument's return over every run of consecutive months (up to
-    `max_span`) that the cells touch."""
+    `max_span`) that the cells touch; with `only`, just the runs inside the components of those
+    variables (a run reaching outside them is a sum of parts, each checked on its own)."""
     solver = Solver(cells, box)
+    keep = None if only is None else {solver.comp[v] for v in only if v in solver.comp}
     out = []
     for asset, months in months_of(solver.cells).items():
-        present = set(months)
-        for i, first in enumerate(months):
-            run = [first]
-            while len(run) < max_span and _next_month(run[-1]) in present:
-                run.append(_next_month(run[-1]))
-            for j in range(1, len(run) + 1):
-                lo, hi = solver.range_of((asset, m) for m in run[:j])
-                out.append(SpanBound(hi - lo, asset, first, run[j - 1], lo, hi))
-            del i
+        if keep is not None:
+            months = [m for m in months if solver.comp.get((asset, m)) in keep]
+        for run in _runs(months, max_span):
+            if keep is not None and len({solver.comp[asset, m] for m in run}) > 1:
+                continue
+            lo, hi = solver.range_of((asset, m) for m in run)
+            out.append(SpanBound(hi - lo, asset, run[0], run[-1], lo, hi))
     return out
 
 
@@ -185,9 +202,14 @@ def narrowest(cells: Sequence[Cell], box: float = BOX) -> SpanBound | None:
     return min(bounds) if bounds else None
 
 
-def passes(cells: Sequence[Cell], threshold: float = THRESHOLD, box: float = BOX) -> bool:
-    n = narrowest(cells, box)
-    return n is None or n.width >= threshold - 1e-9
+def passes(
+    cells: Sequence[Cell],
+    threshold: float = THRESHOLD,
+    box: float = BOX,
+    only: Iterable[Var] | None = None,
+) -> bool:
+    bounds = span_bounds(cells, box, only=only)
+    return not bounds or min(bounds).width >= threshold - 1e-9
 
 
 def admit(
@@ -197,12 +219,23 @@ def admit(
     box: float = BOX,
 ) -> tuple[list[Cell], list[Cell]]:
     """Fail closed: walk the candidate cells in the order given (oldest period first) and keep
-    each one only if everything kept so far plus it still passes. Returns (kept, withheld)."""
+    each one only if everything kept so far plus it still passes. Returns (kept, withheld).
+    Cells of one period are tried together first: if all of them pass, each would on its own
+    (a subset of slabs never bounds tighter), so the result is the same as one by one."""
     kept = list(published)
-    withheld = []
+    withheld: list[Cell] = []
+    groups: dict[str, list[Cell]] = {}
     for c in candidates:
-        if passes([*kept, c], threshold, box):
-            kept.append(c)
-        else:
-            withheld.append(c)
+        groups.setdefault(c.period, []).append(c)
+    for group in groups.values():
+        touched = [v for c in group for v, w in c.coef.items() if w]
+        if passes([*kept, *group], threshold, box, only=touched):
+            kept += group
+            continue
+        for c in group:
+            mine = [v for v, w in c.coef.items() if w]
+            if passes([*kept, c], threshold, box, only=mine):
+                kept.append(c)
+            else:
+                withheld.append(c)
     return kept[len(published) :], withheld

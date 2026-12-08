@@ -18,7 +18,8 @@ What the branch gets instead, per private file, is `data/digests/<file>.sha256`:
 lines `<row key> <HMAC-SHA-256 of the row> [<seen>]`, one per row version first used (the row
 key is its date; `SYMBOL:ex_date` for distributions; `seen` is when a bill rate was first stored,
 our own time stamp, which the replay needs to credit interest honestly). The HMAC key is derived
-from the market-data secret (`digest_key`), so nobody without it can test a guessed price
+from the salt secret PRIVATE_SALT_KEY (`digest_key`; private-publish-3: not from the market-data
+key, so rotating that key changes nothing here), so nobody without it can test a guessed price
 against a digest (a plain hash could identify the vendor's rows), while the owner's desktop,
 which holds the same key, can check the runner's work (`grimstrade.desktop ledger`). Each run
 compares what it re-fetched with the newest digest of each row (`compare`): a source that
@@ -81,10 +82,34 @@ class Digest:
     seen: str = ""  # bill rates only: when the row was first stored
 
 
+# The keyed digests (rows, state) and the decision salts are derived from their own random
+# secret, independent of the market-data key (CoS ruling 2026-12-08 22:32 UTC; private-publish-3):
+# rotating the market-data key then changes no digest and no salt, and the data vendor, which
+# knows its own credential, cannot open a commitment. The runner gets it as the Actions secret
+# PRIVATE_SALT_KEY, the desktop from the mode-600 file `[private] salt_file` names in local.toml.
+SALT_SECRET = "PRIVATE_SALT_KEY"
+SALT_HEX_MIN = 64  # hex digits: at least 256 bits (`openssl rand -hex 32`)
+
+
+def salt_secret(environ: Mapping[str, str] | None = None) -> str | None:
+    """The salt secret from the environment, or None when it is not set. Raises ValueError,
+    naming no value, when it is set but is not at least SALT_HEX_MIN hex digits."""
+    import os
+
+    value = (os.environ if environ is None else environ).get(SALT_SECRET, "").strip()
+    if not value:
+        return None
+    if len(value) < SALT_HEX_MIN or any(ch not in "0123456789abcdefABCDEF" for ch in value):
+        raise ValueError(f"{SALT_SECRET} is set but is not {SALT_HEX_MIN}+ hex digits (value "
+                         "not shown)")  # fmt: skip
+    return value.lower()
+
+
 def digest_key(secret: str) -> bytes:
-    """The HMAC key, derived from the market-data secret (`<key id>:<secret key>`). One-way: a
-    digest reveals nothing of the secret. A new secret starts a new digest key (`compare` then
-    says every row differs: a record break to note in DECISIONS)."""
+    """The HMAC key, derived from the salt secret (`PRIVATE_SALT_KEY`; never the market-data
+    key). One-way: a digest reveals nothing of the secret. A new salt secret starts a new digest
+    key (`compare` then says every row differs, and no earlier private line reopens: a record
+    break to note in DECISIONS)."""
     return hashlib.sha256(LABEL + secret.encode()).digest()
 
 
@@ -179,9 +204,9 @@ def compare(root: Path, secret: str, paths: Iterable[Path] = PRIVATE) -> list[st
         both = [k for k in have if k in latest]
         changed = [k for k in both if have[k] != latest[k].mac]
         if len(both) >= 3 and len(changed) == len(both):
-            out.append(f"{rel}: every re-fetched row differs from its digest: was the market-data "
-                       "key changed? (digests are keyed by it; a record break, see "
-                       "docs/data-sources.md)")  # fmt: skip
+            out.append(f"{rel}: every re-fetched row differs from its digest: was the salt "
+                       f"secret {SALT_SECRET} changed? (digests are keyed by it; a record break, "
+                       "see docs/data-sources.md)")  # fmt: skip
             continue
         top: dict[str, str] = {}
         for k in have:
@@ -269,10 +294,10 @@ def coarse(weights: Mapping[str, float]) -> dict[str, float]:
 #
 # Nothing public may be a continuous function of a P2 price. Per day and book the public line
 # holds only the book's kind, its state label if its rule is discrete (`strategies.DISCRETE`),
-# and a salted sha256 commitment of its full decision record. The salt is derived from the
-# market-data secret (`decision_salt`), so the runner and the desktop, which both hold it, make
-# the same salt without storing it anywhere public; the desktop writes each salt and record to
-# the private ledger (`grimstrade.desktop`).
+# and a salted sha256 commitment of its full decision record. The salt is derived from the salt
+# secret PRIVATE_SALT_KEY (`decision_salt`), so the runner and the desktop, which both hold it,
+# make the same salt without storing it anywhere public; the desktop writes each salt and record
+# to the private ledger (`grimstrade.desktop`).
 #
 # Opening a commitment (CoS ruling 2026-12-08 22:22 UTC: today nobody receives an opening and
 # none is published; the owner decides who may ask): hand over the record
@@ -498,17 +523,15 @@ class Scrubbed(io.TextIOBase):
 
 
 def main(argv: list[str] | None = None) -> None:
-    from grimstrade import marketdata
-
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("step", choices=["split", "guard"])
     p.add_argument("--root", type=Path, default=Path("trail"))
     args = p.parse_args(argv)
     try:
         if args.step == "split":
-            secret = marketdata.key()
+            secret = salt_secret()
             if secret is None:
-                print("REFUSING: split needs the market-data secret", file=sys.stderr)
+                print(f"REFUSING: split needs the salt secret {SALT_SECRET}", file=sys.stderr)
                 sys.exit(2)
             print(f"re-fetched rows put back, digests added: {split(args.root, secret)}")
         elif left := guard(args.root):

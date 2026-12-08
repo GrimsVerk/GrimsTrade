@@ -5,6 +5,9 @@ the rest is cash. Add a strategy: new file, add it to LIVE and NOTES (the runner
 in `ledger/tries.jsonl` on its next run; see AGENTS.md).
 """
 
+from collections.abc import Mapping
+
+from grimstrade import rulekind
 from grimstrade.gym import Strategy
 from grimstrade.strategies import (
     buy_hold_btc,
@@ -36,17 +39,23 @@ LIVE: dict[str, Strategy] = {
     "own_vol_70": own_vol.decide,
 }
 
-# Private mode (docs/data-sources.md, "Private-mode publishing"; CoS ruling 2026-12-08): what a
+# Private mode (docs/data-sources.md, "Private-mode publishing"; CoS rulings 2026-12-08): what a
 # book may publish per day depends on its rule. DISCRETE: the weights take a few fixed levels
 # chosen by comparisons (in / out, a set of picks); the public line carries the state label.
 # CONTINUOUS: the weights move with the prices themselves (volatility scaling, inverse-vol,
 # a share re-solved from realized swings); the public line carries no weight, state or reason,
-# only the commitment. Every LIVE book is in exactly one (tests/test_private_publish.py); a new
-# book is continuous unless its rule is shown to be discrete.
-DISCRETE = frozenset({"buy_hold_btc", "buy_hold_spy", "sixty_forty", "equal_weight",
-                      "xs_momentum", "crypto_mean_reversion", "preset_middle"})  # fmt: skip
-CONTINUOUS = frozenset({"ts_momentum", "vol_target_spy", "risk_parity", "preset_careful",
-                        "own_vol_70"})  # fmt: skip
+# only the commitment. Not a hand-kept list (ruling 22:32 UTC, (c)): `rulekind.classify` reads
+# each decide function's code and calls a book discrete only if nothing derived from the prices
+# can reach its weights; anything it cannot follow is continuous.
+
+
+def kinds(live: Mapping[str, Strategy]) -> tuple[frozenset[str], frozenset[str]]:
+    """(discrete, continuous) book names of `live`, each read from the book's own code."""
+    discrete = frozenset(n for n, f in live.items() if rulekind.classify(f) == rulekind.DISCRETE)
+    return discrete, frozenset(live) - discrete
+
+
+DISCRETE, CONTINUOUS = kinds(LIVE)
 
 # The yardsticks every other strategy must beat after costs.
 BENCHMARKS = ("buy_hold_btc", "buy_hold_spy", "sixty_forty", "equal_weight")

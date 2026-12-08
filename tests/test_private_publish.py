@@ -35,6 +35,7 @@ from pathlib import Path
 import pytest
 from test_private_record import (  # noqa: F401 - p2_config is an autouse fixture there
     HOST,
+    SALT,
     SECRET,
     daily_job,
     git,
@@ -434,12 +435,12 @@ def test_a_commitment_opens_with_its_record_and_salt_only(trails: tuple[Path, Pa
     line = [r for r in private_lines(one) if r["strategy"] == "vol_target_spy"][-1]
     c = str(line["commitment"])
     record = ledger._OPENED[c]  # the runner's record, opened in this process
-    salt = publish.decision_salt(SECRET, "vol_target_spy", str(line["time"])).hex()
+    salt = publish.decision_salt(SALT, "vol_target_spy", str(line["time"])).hex()
     assert publish.opens(c, salt, record)
     assert not publish.opens(c, salt, {**record, "weights": {"SPY": 0.5}})
-    other = publish.decision_salt(SECRET, "vol_target_spy", "2026-12-01T00:00:00Z").hex()
+    other = publish.decision_salt(SALT, "vol_target_spy", "2026-12-01T00:00:00Z").hex()
     assert not publish.opens(c, other, record)
-    assert not publish.opens(c, publish.decision_salt("OTHER:KEY", "vol_target_spy",
+    assert not publish.opens(c, publish.decision_salt("0f" * 32, "vol_target_spy",
                                                       str(line["time"])).hex(), record)  # fmt: skip
     # The documented recipe, by hand: sha256(salt || canonical JSON).
     import hashlib

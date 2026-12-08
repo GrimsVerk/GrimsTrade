@@ -191,7 +191,7 @@ def p2_market(url: str) -> bytes:
 
 def test_a_licensed_run_takes_no_yahoo_and_publishes_no_closes(tmp_path: Path) -> None:
     first = datetime(2026, 11, 2, 22, 30, tzinfo=UTC)
-    problems = run_daily.run(tmp_path, first, p2_market, tmp_path, key=SECRET)
+    problems = run_daily.run(tmp_path, first, p2_market, tmp_path, key=SECRET, salt="ab" * 32)
     assert problems == []
     assert data.load(tmp_path, "SPY")[-1].close == pytest.approx(50.5 + (first.date() - DAY0).days)
     sources_log = [json.loads(x) for x in (tmp_path / data.SOURCES_LOG).read_text().splitlines()]

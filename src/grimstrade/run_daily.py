@@ -145,6 +145,7 @@ def run(
     fetch_cap: float | None = FETCH_CAP,
     clock: Callable[[], float] = time.monotonic,
     key: str | None = None,
+    salt: str | None = None,
 ) -> list[str]:
     """One daily run. Returns the list of data problems (empty if all went well).
 
@@ -158,8 +159,13 @@ def run(
     files are where the fetch starts) and checked against its digest (`publish.compare`);
     decision lines leave out the closes and their reasons are scrubbed of numbers; the public
     state and reports carry no cash, units, equity or daily returns (`publish.public_state`,
-    `weekly.render_public`)."""
+    `weekly.render_public`). `salt`: the salt secret (`publish.salt_secret`), required with
+    `key`: every keyed digest, commitment and salt is derived from it, never from `key`
+    (private-publish-3)."""
     private = key is not None
+    if private and salt is None:
+        raise ValueError(f"private mode needs the salt secret {publish.SALT_SECRET}")
+    salt_key = salt or ""  # used only in private mode, where it is set
     check_record(root, now)
     if fetch_cap is not None:
         get = sources.Budget(get, fetch_cap, clock)
@@ -201,14 +207,14 @@ def run(
     if key is None:
         problems += _revisions(root, now, get, table)
     else:  # every re-fetched row is checked against its digest instead
-        problems += publish.compare(root, key)
+        problems += publish.compare(root, salt_key)
     history = data.load_all(root)
     seen = data.visible_history(history, now)
     through = {s: b[-1].date.isoformat() for s, b in seen.items() if b}
     lines_before = len(ledger.decisions(root))
     records: list[dict[str, Any]] = []  # private mode: this run's full decision records
     if key is not None:  # the earlier private lines' weights, for the replay
-        problems += publish.reopen(root, key, history, LIVE, DISCRETE)[1]
+        problems += publish.reopen(root, salt_key, history, LIVE, DISCRETE)[1]
     for name, decide in LIVE.items():
         ledger.register_try(root, name, NOTES[name], now)
         previous = ledger.decisions(root, name)
@@ -227,7 +233,7 @@ def run(
             print(f"{name}: FAILED {e}", file=sys.stderr)
             continue
         if key is not None:  # the public line: the commitment, and a discrete book's state
-            c = publish.commit(publish.decision_salt(key, name, record["time"]), record)
+            c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
             ledger.open_records({c: record})
             kind = "discrete" if name in DISCRETE else "continuous"
             ledger.write_private_decision(root, now, name, seen, c, kind, record.get("state"),
@@ -251,7 +257,7 @@ def run(
             public = publish.public_state(state)
             state_path.write_text(json.dumps(public, indent=2, sort_keys=True) + "\n")
             ledger._append(root / publish.STATE_DIGESTS, {
-                "time": ledger.iso(now), "state": publish.commitment(key, state),
+                "time": ledger.iso(now), "state": publish.commitment(salt_key, state),
                 "data_through": through})  # fmt: skip
         # The record just written, checked against the rules (`grimstrade.reconcile`): a failure
         # is a problem line like a failed source, so the run exits 1 and the record is committed.
@@ -514,9 +520,20 @@ def main(argv: list[str] | None = None) -> None:
     if not args.fetch_cap > 0:
         p.error("--fetch-cap must be a positive number of seconds")
     key = marketdata.key()
+    salt: str | None = None
     if key is not None:  # private mode: the Actions log is public too
         sys.stdout = publish.Scrubbed(sys.stdout)
         sys.stderr = publish.Scrubbed(sys.stderr)
+        try:
+            salt = publish.salt_secret()
+        except ValueError as e:
+            print(f"REFUSING TO RUN: {e}", file=sys.stderr)
+            sys.exit(2)
+        if salt is None and args.intraday is None:
+            print(f"REFUSING TO RUN: the market-data key is set but the salt secret "
+                  f"{publish.SALT_SECRET} is not (docs/data-sources.md, 'The switch')",
+                  file=sys.stderr)  # fmt: skip
+            sys.exit(2)
     if args.intraday is not None:
         if key is None:
             collect_intraday(args.intraday, args.root, datetime.now(UTC))
@@ -530,7 +547,8 @@ def main(argv: list[str] | None = None) -> None:
         if key is None:  # no secret: the call as it always was
             problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap)
         else:
-            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap, key=key)
+            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap, key=key,
+                           salt=salt)  # fmt: skip
     except ledger.LedgerTampered as e:
         print(f"REFUSING TO RUN: {e}", file=sys.stderr)
         sys.exit(2)

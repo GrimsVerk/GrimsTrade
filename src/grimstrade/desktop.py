@@ -36,7 +36,9 @@ Settings come from the gitignored `local.toml` (`local.toml.example`): `[cache] 
 `[marketdata] env_file` (the key file; `MARKETDATA_API_KEY=<key id>:<secret key>`, or the key id
 and secret key on two lines whose names end in `_KEY_ID` and `_SECRET_KEY`) and
 `[marketdata] config_file` (the endpoints as one JSON object, the value of the
-`MARKETDATA_API_CONFIG` secret; a file in the private folder). Neither value is ever printed.
+`MARKETDATA_API_CONFIG` secret; a file in the private folder) and `[private] salt_file` (the salt
+secret `PRIVATE_SALT_KEY`, mode 600, outside every repository; private-publish-3). No value is
+ever printed.
 """
 
 from __future__ import annotations
@@ -99,7 +101,27 @@ def secrets_from(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> dict[str,
         config = _path(str(md["config_file"]), base).read_text().strip()
     if not key or not config:
         raise ValueError("local.toml [marketdata]: the key file or the endpoint config is missing")
-    return {marketdata.SECRET: key, marketdata.CONFIG: config}
+    return {marketdata.SECRET: key, marketdata.CONFIG: config,
+            publish.SALT_SECRET: salt_from(cfg, base)}  # fmt: skip
+
+
+def salt_from(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> str:
+    """The salt secret PRIVATE_SALT_KEY from the file `[private] salt_file` names (outside every
+    repository, mode 600; the owner writes it with the one command in docs/data-sources.md, "The
+    switch"). Raises ValueError, naming no value, when the setting or the file is missing, the
+    file is readable by others, or the value is malformed."""
+    name = cfg.get("private", {}).get("salt_file")
+    if not name:
+        raise ValueError("local.toml [private] salt_file is missing")
+    path = _path(str(name), base)
+    if not path.is_file():
+        raise ValueError("the salt file named in local.toml [private] salt_file is missing")
+    if path.stat().st_mode & 0o077:
+        raise ValueError("the salt file is readable by others: chmod 600 it")
+    value = publish.salt_secret({publish.SALT_SECRET: path.read_text()})
+    if value is None:
+        raise ValueError("the salt file is empty")
+    return value
 
 
 # --- the hourly collector ---
@@ -199,9 +221,13 @@ def rebuild(
     now: datetime,
     get: sources.Get = sources.http_get,
     repo: Path = Path("."),
+    *,
+    salt: str,
 ) -> dict[str, Any]:
     """Rebuild the private ledger from the record checkout `root` (its HEAD: one daily run's
-    commit) into `out`. Returns the line appended to `out/verify.jsonl`."""
+    commit) into `out`. Returns the line appended to `out/verify.jsonl`. `secret`: the
+    market-data key (re-fetching); `salt`: the salt secret (every keyed digest, commitment and
+    salt; private-publish-3)."""
     from grimstrade import run_daily  # the runner's own state rows
 
     commitments = [json.loads(x) for x in _lines(root / publish.STATE_DIGESTS)]
@@ -215,19 +241,19 @@ def rebuild(
     # salt, is added to `openings.jsonl` there, so a later code change cannot lose it.
     openings = out / "openings.jsonl"
     known = {x["commitment"]: x["record"] for x in map(json.loads, _lines(openings))}
-    opened, unopened = publish.reopen(root, secret, history, LIVE, DISCRETE, known)
+    opened, unopened = publish.reopen(root, salt, history, LIVE, DISCRETE, known)
     for c, rec in opened.items():
         if c not in known:
-            salt = publish.decision_salt(secret, rec["strategy"], rec["time"]).hex()
-            ledger._append(openings, {"commitment": c, "salt": salt, "record": rec})
+            salt_hex = publish.decision_salt(salt, rec["strategy"], rec["time"]).hex()
+            ledger._append(openings, {"commitment": c, "salt": salt_hex, "record": rec})
     results = report.live_results(root, history)
     state = {name: run_daily.state_row(r) for name, r in results.items()}
     last = commitments[-1]
     entry: dict[str, Any] = {
         "time": ledger.iso(now),
         "record_run": last["time"],
-        "state_matches_runner": publish.commitment(secret, state) == last["state"],
-        "row_problems": publish.compare(root, secret),
+        "state_matches_runner": publish.commitment(salt, state) == last["state"],
+        "row_problems": publish.compare(root, salt),
         "unopened": unopened,
     }
     (out / "state.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
@@ -307,13 +333,15 @@ def main(argv: list[str] | None = None, clock: Callable[[], datetime] | None = N
         print(json.dumps(entry, sort_keys=True))
         return
     secret = secrets_from(cfg)
-    os.environ.update(secret)  # for marketdata.authorize / endpoints, this process only
+    # For marketdata.authorize / endpoints, this process only (the salt stays out of the env).
+    os.environ.update({k: v for k, v in secret.items() if k != publish.SALT_SECRET})
     sys.stdout = publish.Scrubbed(sys.stdout)  # the journal: no prices
     sys.stderr = publish.Scrubbed(sys.stderr)  # failures and tracebacks quote prices too
     origin = _git("remote", "get-url", "origin", cwd=LOCAL.parent).strip()
     out = root / LEDGER_DIR
     trail = record_checkout(out, origin, now)
-    entry = rebuild(trail, secret[marketdata.SECRET], out, now, repo=LOCAL.parent)
+    entry = rebuild(trail, secret[marketdata.SECRET], out, now, repo=LOCAL.parent,
+                    salt=secret[publish.SALT_SECRET])  # fmt: skip
     print(json.dumps(entry, sort_keys=True))
     sys.stdout.flush()
     if entry.get("state_matches_runner") is False:

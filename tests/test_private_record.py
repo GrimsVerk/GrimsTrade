@@ -22,6 +22,7 @@ import pytest
 from grimstrade import data, desktop, ledger, marketdata, publish, rates, run_daily, sources
 
 SECRET = "KEYID123:SECRETXYZ"
+SALT = "5a17" * 16  # a fake salt secret (PRIVATE_SALT_KEY), 64 hex digits
 HOST = "p2.example.invalid"
 CONFIG = {
     "daily": f"https://{HOST}/bars/{{symbol}}?tf=day&start={{start}}&end={{end}}",
@@ -116,9 +117,9 @@ def git(repo: Path, at: datetime, *args: str) -> str:
 def daily_job(trail: Path, code: Path, now: datetime, key: str | None,
               get: Callable[[str], bytes]) -> list[str]:  # fmt: skip
     """The daily job's steps: run, (private mode) split and guard, commit."""
-    problems = run_daily.run(trail, now, get, code, key=key)
+    problems = run_daily.run(trail, now, get, code, key=key, salt=None if key is None else SALT)
     if key is not None:
-        publish.split(trail, key)
+        publish.split(trail, SALT)
         assert publish.guard(trail) == []
     git(trail, now + timedelta(minutes=1), "add", "-A")
     git(trail, now + timedelta(minutes=1), "commit", "-qm", f"Daily run {now:%Y-%m-%d}")
@@ -219,14 +220,21 @@ def test_the_desktop_rebuild_matches_the_runner(record: tuple[Path, Path], tmp_p
     git(tmp_path, SWITCH, "clone", "-q", str(trail), str(scratch))
     out = tmp_path / "private-ledger"
     entry = desktop.rebuild(scratch, SECRET, out, PRIVATE_RUNS[-1] + timedelta(hours=8),
-                            market(), repo=code)  # fmt: skip
+                            market(), repo=code, salt=SALT)  # fmt: skip
     assert entry["state_matches_runner"] is True and entry["row_problems"] == []
     detailed = json.loads((out / "state.json").read_text())
     assert detailed["buy_hold_spy"]["positions"]["SPY"] > 0  # the private ledger has the detail
     assert "USD" in (out / "weekly.md").read_text()
-    # A different key (or tampered rows) does not match.
-    other = desktop.rebuild(scratch, "OTHER:KEY", tmp_path / "o", PRIVATE_RUNS[-1], market(), code)
+    # A different salt secret (or tampered rows) does not match...
+    other = desktop.rebuild(scratch, SECRET, tmp_path / "o", PRIVATE_RUNS[-1], market(), code,
+                            salt="0f" * 32)  # fmt: skip
     assert other["state_matches_runner"] is False
+    # ...while a rotated market-data key changes nothing (private-publish-3): the digests,
+    # commitments and salts come from the salt secret alone.
+    rotated = desktop.rebuild(scratch, "NEWKEY9:ROTATED", tmp_path / "r", PRIVATE_RUNS[-1],
+                              market(), code, salt=SALT)  # fmt: skip
+    assert rotated["state_matches_runner"] is True and rotated["row_problems"] == []
+    assert rotated["unopened"] == []
 
 
 def test_the_desktop_ledger_stays_in_the_cache_and_keeps_every_rebuilds_rows(
@@ -253,7 +261,7 @@ def test_the_desktop_ledger_stays_in_the_cache_and_keeps_every_rebuilds_rows(
     runs = []
     for now in (first, first + timedelta(days=1), first + timedelta(days=1)):
         run = desktop.record_checkout(work, str(trail), now)
-        entry = desktop.rebuild(run, SECRET, work, now, market(), repo=code)
+        entry = desktop.rebuild(run, SECRET, work, now, market(), repo=code, salt=SALT)
         assert entry["state_matches_runner"] is True
         runs.append(run)
     assert len(set(runs)) == 3 and all(r.parent == work / "runs" for r in runs)
@@ -329,14 +337,43 @@ def test_local_key_files_in_either_shape(tmp_path: Path) -> None:
     (tmp_path / "cfg.json").write_text(json.dumps(CONFIG))
     (tmp_path / "a.env").write_text("SOMEVENDOR_KEY_ID=abc\nSOMEVENDOR_SECRET_KEY='xyz'\n")
     (tmp_path / "b.env").write_text(f"{marketdata.SECRET}=abc:xyz\n")
+    (tmp_path / "salt.key").write_text(SALT)
+    (tmp_path / "salt.key").chmod(0o600)
     for env in ("a.env", "b.env"):
-        cfg = {"marketdata": {"env_file": env, "config_file": "cfg.json"}}
+        cfg = {"marketdata": {"env_file": env, "config_file": "cfg.json"},
+               "private": {"salt_file": "salt.key"}}  # fmt: skip
         got = desktop.secrets_from(cfg, tmp_path)
         assert got[marketdata.SECRET] == "abc:xyz"
         assert json.loads(got[marketdata.CONFIG]) == CONFIG
     with pytest.raises(ValueError, match="missing") as bad:
         desktop.secrets_from({"marketdata": {"env_file": "a.env"}}, tmp_path)
     assert "xyz" not in str(bad.value)
+
+
+def test_the_salt_secret_comes_from_its_own_private_file(tmp_path: Path) -> None:
+    """private-publish-3: PRIVATE_SALT_KEY is read from `[private] salt_file` (mode 600), never
+    derived from the market-data key; every failure names no value."""
+    (tmp_path / "cfg.json").write_text(json.dumps(CONFIG))
+    (tmp_path / "b.env").write_text(f"{marketdata.SECRET}=abc:xyz\n")
+    salt = tmp_path / "salt.key"
+    salt.write_text(SALT + "\n")
+    salt.chmod(0o600)
+    cfg = {"marketdata": {"env_file": "b.env", "config_file": "cfg.json"},
+           "private": {"salt_file": "salt.key"}}  # fmt: skip
+    got = desktop.secrets_from(cfg, tmp_path)
+    assert got[publish.SALT_SECRET] == SALT and got[marketdata.SECRET] == "abc:xyz"
+    salt.chmod(0o644)
+    with pytest.raises(ValueError, match="readable by others") as bad:
+        desktop.secrets_from(cfg, tmp_path)
+    salt.chmod(0o600)
+    salt.write_text("not-hex-and-short")
+    with pytest.raises(ValueError, match="hex digits") as bad2:
+        desktop.secrets_from(cfg, tmp_path)
+    assert "not-hex" not in str(bad.value) + str(bad2.value)
+    with pytest.raises(ValueError, match="salt_file is missing"):
+        desktop.secrets_from({**cfg, "private": {}}, tmp_path)
+    assert publish.salt_secret({}) is None
+    assert publish.salt_secret({publish.SALT_SECRET: SALT.upper()}) == SALT
 
 
 def test_the_first_collector_run_continues_the_newest_rescued_store(tmp_path: Path) -> None:
