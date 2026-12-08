@@ -195,9 +195,10 @@ cached NBER chapter page, no network); most wanted first.
    1901-2022" (folder link) and its appendix, "Bond yields 1856-2022" and its appendix,
    "Monthly bond prices 1933-1948", "Monthly and weekly bond yields and prices 1933-1948"
    (six links; save the page too). Why: Swedish monthly stock and bond legs before 1926 (no
-   licence stated; "open by precedent", `research/data-wide-4.md`). No lane carded.
+   licence stated; open by precedent, accepted by the lead 2026-12-08 as for Goyal-Welch;
+   `research/data-wide-4.md`). No lane carded.
 17. (data-wide-4) Private browser items Y1-Y3 (and Y6, low) are in the lane's private notes;
-   Y3 waits for a lead/CoS ruling first.
+   Y1-Y3 wait for a CoS ruling and stay private and unfetched until then.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2546,10 +2547,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   MJ-MED (interwar Japan, JGB yields monthly 1928-1944). Fetch list items 15 (Statistics Canada
   monthly rates 1934-) and 16 (Swedish monthly stocks and bonds, owner by hand). Private rows and
   browser steps: `<private_dir>/data-wide-4.md` (the lead commits it).
-  - Lead/CoS rulings: Y3 (archive copy of an author's unlicensed posting: open?), Y1 (IMF-direct
-    browser export, relates to P13), Y2 (terms first). "Open by precedent" (no licence, posted by
-    the author) was applied to Kobe MJ-MED and the Swedish files: confirm or overrule.
-  - WIDER: `jg-audit-1` (if Y3 is ruled open and fetched: markets, months, gaps; statistics only).
+  - Lead 2026-12-08: "open by precedent" (author-posted, no licence) ACCEPTED as open for Kobe
+    MJ-MED and the Swedish files, matching the Goyal-Welch ruling. The Dropbox-hosted Swedish files
+    are fetched by the owner by hand (item 16; Dropbox robots blocks agents).
+  - Pending a CoS ruling, private until then: Y3 (archive copy of an author's unlicensed posting:
+    open?), Y1 (browser export; terms allow reuse but not bulk automated download), Y2 (terms
+    first).
+  - WIDER: `y3-audit-1` (if Y3 is ruled open and fetched: markets, months, gaps; statistics only).
   - DEEPER (low): BIS FX as the open replacement for the quarantined FX history (data-long-3).
 
 ## Lane queue (each from `main`)

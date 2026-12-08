@@ -37,20 +37,21 @@ What is open is national and small:
 
 So most of the open data adds monthly detail inside years the project already holds annually. It
 does not add new independent years. The one find that would add many new years is the 39-market
-set (Y3), and it awaits a ruling.
+set (Y3), and it awaits a CoS ruling (private until then).
 
 ## Finds (checked 2026-12-08, 10:55-11:50 UTC)
 
 Owner's test: free for anyone, no account or special status, and terms that allow our
 non-commercial research with no republication of data. "Open by precedent": posted publicly by
 the author with no licence text. This is the reading the CoS gave the Goyal-Welch files (OPEN,
-2026-12-08 06:00 UTC). The lead confirms or overrules it per source.
+2026-12-08 06:00 UTC). **Lead ruling 2026-12-08: accepted as open for Kobe MJ-MED (2) and the
+Swedish files (3), matching the Goyal-Welch ruling.**
 
 | # | Source | Verdict | Coverage (verified unless marked) | Terms (quoted) | robots.txt / access | Cached |
 |---|---|---|---|---|---|---|
 | 1 | **BIS US-dollar exchange rates** (`WS_XRU`, data.bis.org bulk `WS_XRU_csv_flat.zip`) | **open** | Counted from the file: monthly series for 192 economies; start before 1950: 11, before 1960: 150, before 1970: 158; earliest GB 1791-01, ZA 1900-01, PT 1908-10, then AR, BS, FM, PA 1940, CA, PH 1945, HU, US 1949. Daily: 82 economies, 3 before 1950, 21 before 1970. **Pegs**: of 2,569 area-years before 1971-08, only 70 (in 12 economies) have 3+ monthly moves above 1%. | [Legal](https://data.bis.org/help/legal): "The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics" | `User-agent: *` `Allow: /`; only query-parameter paths disallowed; direct file | **yes**, 10.4 MB |
-| 2 | **Kobe University CCSS, Modern Japan Macroeconomic Database (MJ-MED)** ([page](https://ccss.kobe-u.ac.jp/en/research/database/index.html)) | **open by precedent** (no licence text) | Counted from the file: JGB yields to maturity of individual bonds from Tokyo Stock Exchange prices, monthly, **1928-01..1944-12** (204 months, 11 columns), and principal components 1928-1936. Captions: monthly interwar WPI, cotton-yarn futures spread (Osaka), effective exchange rate (1920-1936), note issue, railway freight. Several series are seasonally adjusted by the authors. | The page has no terms for MJ-MED. Its only "Terms of Use" link belongs to a sibling database (Y5). Footer: "Copyright (c) Center for Computational Social Science, Kobe University. All Rights Reserved." Cite Shibamoto and Shizume (2014) and the database. | no robots.txt (404); direct files | **yes**, 0.5 MB (3 files) |
-| 3 | **Waldenström, Swedish stock and bond returns** (author's data page, `sites.google.com/view/danielwaldenstrom/data-programs`) | **open by precedent**; a **person fetches by hand** | Page: "Stock and bond returns 1901-2022", "Swedish Stock Returns, 1870-2022", "Bond yields 1856-2022" (each with an appendix of underlying data), "Monthly and weekly bond yields and prices 1933-1948", "Monthly bond prices 1933-1948", "Weekly and monthly bond yields 1938-1940". These are chapters of the Riksbank's Historical Monetary and Financial Statistics for Sweden, vol. 2. The main files' frequency is **unverified**. The paper's host blocks Claude agents, so it was not read. A search summary says monthly stocks from 1901 and bonds from 1874. | No licence or terms on the page. | The page host allows it. **The files sit on Dropbox, whose robots.txt for `User-agent: *` has `Disallow: /s/`, `/sh/`, `/scl/`**: no agent may fetch them, the browser agent included. The owner may fetch them by hand. | no: owner's hand list (below) |
+| 2 | **Kobe University CCSS, Modern Japan Macroeconomic Database (MJ-MED)** ([page](https://ccss.kobe-u.ac.jp/en/research/database/index.html)) | **open** (by precedent: no licence text; lead ruling 2026-12-08) | Counted from the file: JGB yields to maturity of individual bonds from Tokyo Stock Exchange prices, monthly, **1928-01..1944-12** (204 months, 11 columns), and principal components 1928-1936. Captions: monthly interwar WPI, cotton-yarn futures spread (Osaka), effective exchange rate (1920-1936), note issue, railway freight. Several series are seasonally adjusted by the authors. | The page has no terms for MJ-MED. Its only "Terms of Use" link belongs to a different database. Footer: "Copyright (c) Center for Computational Social Science, Kobe University. All Rights Reserved." Cite Shibamoto and Shizume (2014) and the database. | no robots.txt (404); direct files | **yes**, 0.5 MB (3 files) |
+| 3 | **Waldenström, Swedish stock and bond returns** (author's data page, `sites.google.com/view/danielwaldenstrom/data-programs`) | **open** (by precedent: no licence; lead ruling 2026-12-08); the **owner fetches by hand** | Page: "Stock and bond returns 1901-2022", "Swedish Stock Returns, 1870-2022", "Bond yields 1856-2022" (each with an appendix of underlying data), "Monthly and weekly bond yields and prices 1933-1948", "Monthly bond prices 1933-1948", "Weekly and monthly bond yields 1938-1940". These are chapters of the Riksbank's Historical Monetary and Financial Statistics for Sweden, vol. 2. The main files' frequency is **unverified**. The paper's host blocks Claude agents, so it was not read. A search summary says monthly stocks from 1901 and bonds from 1874. | No licence or terms on the page. | The page host allows it. **The files sit on Dropbox, whose robots.txt for `User-agent: *` has `Disallow: /s/`, `/sh/`, `/scl/`**: no agent may fetch them, the browser agent included. The owner may fetch them by hand. | no: owner's hand list (below) |
 | 4 | **Statistics Canada table 10-10-0122-01**, "Financial market statistics, last Wednesday unless otherwise stated, Bank of Canada" (catalogue on open.canada.ca; file `www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip`) | **open** (licence) | Catalogue: monthly, "71 series, with data starting from 1934 (not all combinations necessarily have data for all years)". Which series start before 1950 is **unverified**. The table was discontinued in 2023, so it is frozen. Companion tables give monthly exchange rates from 1950-2015. | Catalogue `license_title`: "Open Government Licence - Canada" | open.canada.ca: `User-agent: *`, `Crawl-delay: 20`, data paths allowed. **www150.statcan.gc.ca serves a "Security Check" page (403) for robots.txt and the table page**, so its robots could not be read: no script fetch. | no: browser item (below) |
 | 5 | Banco Central do Brasil open data, USD exchange rate (`dadosabertos.bcb.gov.br`, dataset 10813) | open, **low value** | Page: monthly from 1953-01 (annual from 1942); a mil-réis series ends in 1941. Managed or multiple rates until 1990. | "Licença Open Data Commons Open Database License (ODbL)" | `Disallow: /api/` on the catalogue host, `Crawl-Delay: 10` | no (pegged or managed rates) |
 | Y1 | An international organisation's monthly statistics (exchange rates, bill and bond yields, share prices; many countries) | open by its data terms, but **no bulk automated download**; browser | 1948/1957- (doc, from the organisation's description; unverified per country) | quoted in the private notes | robots.txt answers 403 (bot wall) | no: private browser item |
@@ -96,7 +97,6 @@ No. Every multi-country monthly panel that reaches back before 1950 is one of th
 - **Paid**: the long-history vendors (generic: a global historical-data vendor and a
   global-returns yearbook; prices "quote only", private notes).
 - **Academic-only**: P1, the project's own London 1869-1929 and NYSE 1815-1925 source. Its
-  publisher also hosts a Shanghai 1870-1940 stock set under the same terms (not fetched).
 - **Not openly released**: Y2, Y3 and Y4, plus data-hunt-check-1's X1-X5.
 
 The closest free and open things are these:
@@ -107,7 +107,7 @@ The closest free and open things are these:
 
 **For the decision**: Y3 is the one candidate that would add many independent equity years
 (about 1921-1965 monthly, about 39 markets, before the project's monthly panel starts in 1966).
-The lead or CoS has to rule whether an archive copy of an author's own unlicensed posting is open.
+The CoS has to rule whether an archive copy of an author's own unlicensed posting is open.
 If yes, a person fetches 5 files (private notes).
 
 ## Value in data-value-1's terms
@@ -145,18 +145,19 @@ None of this is a statistic of any data.
 - **Y1 (classes D and C).** About 1950-1970 monthly for 20-40 countries: FX (mostly pegged), bill
   and bond yields, share prices. Share prices and yields before 1966 are new monthly market-years
   for about 20 markets (about 300 market-years, from the organisation's description, unverified).
-  - It is also the open primary source for the IMF-origin series that data-long-3 took from
-    now-quarantined copies.
+  - It may also re-source some series that data-long-3 took from now-quarantined copies
+    (private notes).
 
 ## Browser and hand-fetch items
 
 These are added to "Fetch list for the CoS browser agent" in `next-steps.md` (items 15-16). The
-private items (Y1-Y3) are in the private notes.
+private items (Y1-Y3) are in the private notes; they stay private and unfetched until the
+CoS rules.
 
 - **15 (browser agent).** Statistics Canada table 10-10-0122-01. The agent reads
   `www150.statcan.gc.ca/robots.txt` first, and stops if it blocks Claude agents. If not, it saves
   `10100122-eng.zip` and the open.canada.ca catalogue record.
-- **16 (owner by hand; Dropbox robots blocks all agents).** Waldenström's six Swedish files:
+- **16 (owner by hand; Dropbox robots blocks all agents, the browser agent included).** Waldenström's six Swedish files:
   - stock and bond returns 1901-2022 (a folder link), with its appendix;
   - bond yields 1856-2022, with its appendix;
   - monthly bond prices 1933-1948;
@@ -168,13 +169,13 @@ private items (Y1-Y3) are in the private notes.
   Fetched: 4 files into `<cache_root>/data-wide-4/2026-12-08/files/` (BIS 10.4 MB, Kobe 0.5 MB),
   with `manifest.jsonl` (url, bytes, sha256). Robots copies are in `.../robots/`, and the pages
   read are in `.../pages/`. Nothing downloaded is committed, and nothing was deleted.
-- **Robots copies checked.** The saved copies for www.imf.org and data.imf.org are 403 block pages,
-  not robots files, and are treated as unreadable. The copy for ccss.kobe-u.ac.jp is a 404 (no
-  file). The copy for www.rieb.kobe-u.ac.jp is a redirect to a 404 page (no file).
+- **Robots copies checked.** The saved copies for Y1's hosts are 403 block pages, not robots
+  files, and are treated as unreadable. The copy for ccss.kobe-u.ac.jp is a 404 (no
+  file). The copy for Y5's host is a redirect to a 404 page (no file).
   web.archive.org has no robots file (404).
 - **Helper agents.** Three read-only helper agents checked robots.txt before reading any page on
-  a host. They skipped hosts that block Claude agents: RBNZ, ifn.se, openICPSR, and ZBW
-  journaldata. They downloaded no data files.
+  a host. They skipped hosts that block Claude agents: RBNZ, ifn.se and two replication-package
+  repositories. They downloaded no data files.
 - **Wayback.** One request to the web archive for a readme answered 429 (rate limit). It was not
   retried.
 - **CPU and paid sources.** One CPU process at a time, no GPU. Paid options are listed only in the
@@ -188,11 +189,14 @@ private items (Y1-Y3) are in the private notes.
 
 ## Follow-ups
 
-- **Lead or CoS rulings:**
+- **Lead ruling (2026-12-08), applied above:** "open by precedent" (author-posted, no licence) is
+  accepted as open for Kobe MJ-MED and the Swedish files, as for Goyal-Welch. The Dropbox-hosted
+  Swedish files are fetched by the owner by hand (item 16).
+- **Pending a CoS ruling; Y1, Y2 and Y3 stay private until then:**
   - Y3: is an archive copy of an author's unlicensed posting open? If yes, a person fetches the 5
-    files, and a lane `jg-audit-1` counts markets, months and gaps (statistics only).
-  - Y1: if its browser export works without an account, re-source the quarantined IMF-origin rates
-    from it.
+    files, and a lane `y3-audit-1` counts markets, months and gaps (statistics only).
+  - Y1: if its browser export works without an account, re-source some quarantined rates from it
+    (private notes).
   - Y2: needs its terms page read by a person first.
 - **WIDER:** once item 16 is on disk, the Swedish monthly legs plus SNB, Norges Bank and BoE give a
   4-country monthly bond panel before 1914 inside JST years. That is a monthly-detail check of
