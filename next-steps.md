@@ -1800,6 +1800,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the pooled seeds.
   - DEEPER (regime-null-4, low): panel analogues (per-market TN within regime, a pooled flag) on
     W39, W55, W56.
+- DONE p1-bonds-1 (DEEPER, lane queue 3(a), PR #399; `research/p1-bonds-1.md`): monthly
+  `tsmom12` insurance on London-quoted sovereign bonds 1870-1926 (private dataset P1, sterling
+  government loans, chained-median country total-return indices, 31 countries, 54 segments;
+  raw data stay in the cache, location in the private registry). Pool calendar = linked clusters
+  of country falls at d 20% (from holding counts): 41 falls, 13 clusters. Card verdict **"Holds,
+  timing beyond autocorrelation (not exposure only)"**: 12 of 13 clusters lost less (one
+  tie), S 0.56 against 0.30 fixed exposure, G +0.286 against AR1/BB medians +0.05/+0.06 (p 0.000,
+  1,000 worlds). It survives price only, a default flag, new countries only, a one-month-older
+  signal and both neighbouring thresholds; handed back in the rebound. The falls are credit and
+  war slides, so the bond line would read "exposure only on rate falls, timing on credit slides".
+  Review (cluster level, resampling the 13 clusters): holds against the card's AR1/BB nulls but
+  thinly (per-cluster gap above the BB median in 10 of 13, sign p 0.046; cluster bootstrap p 0.008
+  fall-weighted, 0.044 cluster-weighted); not at equal cluster weights against AAFT (p 0.15) or
+  under price only (5 of 7 / 6 of 10 clusters, p 0.15-0.28). Lead's calls: counts unchanged
+  (`tsmom12` is the bar strategy; 139 / 30 / 105 on main at merge, after #411); SUMMARY bond line for the next
+  summary lane: "Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926
+  sovereign credit slides (private dataset P1, 13 clusters) trend shows timing beyond autocorrelation,
+  handed back in the rebound (#399)". P1's file has no government-bond prices for 1908-1914.
+  - DEEPER (p1-bonds-1, methods) FIRST: a cross-country joint-resampling null (calendar months
+    resampled jointly across countries, so falls keep their co-movement); the cluster-level
+    review margins (p 0.01-0.05) make this the deciding check.
+  - DEEPER (p1-bonds-1): the same card on P1's corporate and railway bonds (private credit).
+  - DEEPER (p1-bonds-1): sovereign pool split by default status, from a hindsight-free
+    default list dated as London knew it.
+  - WIDER (p1-bonds-1): `e4` and own-vol (rule X) on this pool, each with its own card.
 
 - DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
   risk-premium states, eleven candidates screened on data and look-ahead before any number; two
