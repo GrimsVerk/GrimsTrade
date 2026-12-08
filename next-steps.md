@@ -25,6 +25,10 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 - Never: push to `main` or `paper-trail`, rewrite `main`, delete a lane branch (the tries
   register counts branches).
 - Public repo: no personal detail about the owner in files, commits or PR texts.
+- Data: never FRED or ALFRED (any host on `stlouisfed.org`, CSV or API; their terms forbid
+  caching). Take each series from its publisher; rule, publisher table and Limits lines in
+  `docs/data-sources.md`, "FRED and ALFRED" (fred-exit-1, DECISIONS 2026-12-08). Cached FRED files
+  are kept, not used: quarantined on disk (only a re-source checker reads them), never deleted.
 
 ## Needs the owner's hands
 
@@ -1039,6 +1043,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
+    **Done by fred-exit-1 (PR #406, DECISIONS 2026-12-08)**: FRED/ALFRED retired, no code requests
+    them, cached FRED files kept, not used (quarantined on disk; see the fred-exit-1 entry under
+    "Desktop lead 2026-12-07").
   - IN PR #403 (eng-divwire-1; DONE once merged: the next daily run stores it through
     `corrections/dividends.csv`, figure confirmed on the issuer page, fetch list item 11). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
@@ -1763,8 +1770,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     publish only coarse aggregates at a slow cadence (the lead decides which); the same for the
     crypto books; (c) messages that quote downloaded numbers, in `ledger/problems.jsonl` AND in the
     public Actions log: `data.append` jump (open, previous close), `append_dividends` (amount,
-    previous close), `reconcile` fill price; (d) a rule in DECISIONS: no P2 data (private store,
-    ETF hours) ever feeds the RL/ML work (its licence bars training or evaluating any AI tool);
+    previous close), `reconcile` fill price, and (since #403) the `corrections.apply_dividends`
+    outcome "a row for that day exists (amount ...)" in the corrections ledger and the log; (d) a
+    rule in DECISIONS: no P2 data (private store, ETF hours) ever feeds the RL/ML work (its
+    licence bars training or evaluating any AI tool);
     (e) read P2's product terms (private registry), not read yet; (f) the licence's deletion duty
     on termination clashes with "never delete data": owner's call before any termination.
   - DEEPER (private mode): build the store-rebuild correction (refetch, keep lines whose digests
@@ -1820,8 +1829,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     wide-62 (#394; 137 mechanisms, 102 gates): 137 mechanisms, 29 tested by a strategy, 103
     gates, bar 0.10 / 137 = 0.00073. The post-2008
     Canadian result (t +2.84) is noted only, no lane (searching after a fail). The IFS bill came
-    from FRED: if fred-exit-1 (#406) merges first, `r99_fetch.py` needs its guard (the raw-return
-    check without the bill gives t +0.29, so the verdict does not hinge on it).
+    from FRED (the raw-return check without the bill gives t +0.29, so the verdict does not hinge
+    on it); fred-exit-1 (#406) added `r99_fetch.py`'s guard and lists `r99-1/fred/` in its
+    quarantine inventory (kept, not used).
   - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
     for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
     and allowed sources for monthly bank and money series; Statistics Canada answers a bot
@@ -1992,6 +2002,71 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
     -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
     (bond time-series momentum's class, mostly spent).
+- DONE fred-exit-1 (data compliance, PR #406; `research/fred-exit-1.md`, card
+  `research/cards/fred-exit-1.md`; DECISIONS 2026-12-08; no try logged, counts unchanged): **FRED
+  and ALFRED are retired.** Their terms (https://fred.stlouisfed.org/legal/) forbid storing or
+  caching FRED content without written consent, for the CSVs and the keyed API alike; robots.txt
+  allows the CSVs, so robots was never the issue. The live runner never used FRED (bill rate:
+  #395). Every old fetcher now calls `research/lib/fredexit.refuse` first (test-locked; new code
+  naming a FRED host fails `tests/test_fredexit.py`); `scripts/backfill/fred.py` and the FRED plans
+  in `small.py` are gone. Inventory: about 1,000 FRED-origin files (76 MB, 25 cache folders)
+  feeding about forty records; third-party series among them (BIS, OECD, IMF, WIPO, NBER,
+  Eurostat, Moody's, Cboe, U. Michigan) are flagged. New loader `research/lib/fedh15.py` (Board's
+  H.15 release zip): all 22 cached FRED copies of H.15 series equal it on every day. Cached FRED
+  files: **kept, not used** (owner's rule 2026-12-08, "never delete data", cancels the deletion
+  first planned by the lane for 2026-12-31 and then by the lead for 2026-12-10): quarantined on
+  disk from merge, with everything derived from them; no code reads them except a re-source
+  checker comparing a replacement with the cached copy; no fetch, no new gate, replication or
+  re-run on them. Verdicts stand as historical records (no re-scoring). W99 is dead already (R99
+  failed, #405); its verdict rested on FRED-held H.8 and ALFRED copies; no W99 re-run.
+  - CODE (fred-exit-1, first): the quarantine gate in code: a `fredexit` check at each read site
+    of a FRED-origin folder that raises outside the re-source checker (about thirty read sites;
+    reader list and quarantine inventory in `research/fred-exit-1.md` section 6; `macro.py` alone
+    covers about ninety importers). Until it lands, no lane runs a module from that list.
+  - DEEPER (fred-exit-1): swap `long_x`'s H.15 series to `fedh15` (truncate at 2025-11-07) and its
+    H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip) and re-run it; H.8
+    for W100; G.17/G.19 current values for W80/W81/W51.
+  - WIDER (fred-exit-1): BEA, Census, Labor Department, EIA and BLS replacements for W48, W61,
+    W95-W98, W101, W102, R32 (BLS reads the contact from `<private_dir>/contact.toml`, which
+    exists; a lane worktree needs an absolute `private_dir` in its own `local.toml`); third-party
+    publishers (BIS, OECD, IMF, WIPO, NBER, Eurostat) only after reading their terms, with a look
+    at whether their revision archives can stand in for ALFRED vintages (W53-W56, W73, W80).
+  - CODE (fred-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users (no free
+    publisher route known; Cboe's own VIX file is cached under `cboe/`).
+  - NOTES (fred-exit-1, summary lane): records whose FRED inputs are not re-sourced get an
+    appended dated note "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not
+    used); not re-run". Nothing is deleted.
+
+- DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
+  gate (owner theme; inputs-map-1 class 7; F1 waived by the lead, F2 with controls). W111
+  `news-uncertainty` (Baker-Bloom-Davis news-based EPU, a dictionary count with no language
+  model, ln minus its previous 60 months; French Mkt-RF of m+2; 1,180 rows 1927-2025; predicted
+  b > 0): t +2.41, rank 1/41 shifted, IAAFT 1/41 shown: **PASS (kill-only), unreplicated**.
+  Eras 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's years) +2.70, 2013-2025 +1.53; 12 months
+  +1.23; 2009 regime FLAG (easy side). Shown only: EMV (fails F2) +1.67; SF Fed sentiment
+  (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
+  no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
+  W34's or W24's): the lead decides.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W111 counted
+    under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
+    Veronesi, JFE 2013, which W27 `congress-workload` named and W75 `rule-intensity` was
+    counted under as a second dose; W111's card cites the same premium; a newspaper count is a
+    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #420
+    (141 / 30 / 110): **141 mechanisms, 30 tested by a strategy, none passed; 111 gates, seven
+    kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications,
+    W111 pending R111; bar 0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran the
+    gate from cache: t +2.40 / +2.41 / +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 in each;
+    the dose's one-year root phi_12 0.91 (persistent beneath jitter, acf-rule-1's proposed flag,
+    not a rule): both surrogate families rank it 1 and 2 anyway. No other variants of W111.
+  - DEEPER (needed, next; the mandatory replication before any further step on W111): R111,
+    carded before any number: the same design on BBD country news indices outside the US (for
+    example UK, Canada, Germany, Japan; CC BY 4.0, not cached: one small fetch from
+    policyuncertainty.com, robots and terms read first) against each country's market excess
+    return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
+    per country, fixed on its card. The card should say how it handles the common world factor
+    (country EPU and country returns both co-move with the US).
+  - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
+    measures.
 
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
@@ -2085,6 +2160,27 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     diversified styles on tradable series against the repo's own `tsmom12`, measured
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
+- DONE p1-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399 (merged);
+  `research/p1-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (private dataset P1,
+  Railways, Banks, Misc ordinary shares; 20 equal-weighted sector indices, 39 segments; the pool's
+  own calendar at d = 25%: 27 falls in 10 clusters). **"Holds only as lower exposure"**: 10 of 10
+  clusters and 27 of 27 falls lost less (S 0.59 against 0.32 fixed); the per-fall timing gap
+  beats AR1/BB worlds (p 0.010 / 0.018) but the carded cluster-level gap does not (p 0.093 /
+  0.108). Fragile both ways (d = 20%: timing; price only and medians: clearly exposure only).
+  P1's government-stocks section is not equity; P1's cleaned type table is cut at
+  Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
+  No count change proposed (13 insure-check rows, 1 note).
+  - Desktop lead 2026-12-07: SUMMARY wording for the next summary lane: "London equities
+    1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing beats
+    autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown." Follow-ups
+    queued in this order (1, then 2); preference shares and debentures noted only.
+  - DEEPER (p1-stocks-1), queued 1: the stale-price check of the P1 equity index (a
+    stale-price-robust index, securities traded in the month only), carded before any return.
+  - DEEPER (p1-stocks-1), queued 2: `own_vol_70` / rule X on the P1 equity pool with #231's
+    design (the last unspent pre-1927 own-vol stock sample), after queued 1.
+  - Noted only (not queued): the same card on P1 preference shares and debentures.
+  - Data (CoS browser agent, optional): a complete copy of P1's type table would replace the
+    keyword equity filter for Misc.
 
 - **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
   rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
@@ -2284,6 +2380,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     fixed at a date; use forward shifts beyond the true window or same-weekday draws.
   - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
     shifts); expect a null.~~ Closed by the lead's call (class closed).
+
+- DONE recount-1 (reconciliation, no try; `research/gate-null.md` "Current counts (recount-1,
+  2026-12-08)", one `note` row in `research/tries.md`): the count statements written by #405,
+  #410-#413, #416, #418-#421, #423 and #424 against the main each saw are superseded by one
+  recount on main 141ad1c3, using the lead's calls as written in each record: **141 mechanisms,
+  30 tested by a strategy, none passed; 111 gates; seven kill-only passes, six killed by their
+  replications, W111 open (pending R111); bar 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** N
+  for a new pick: 1,236 by the register's rule (search rows not counted), 1,484 with the search
+  rows at their stated N as accepted for osap-bar-1 (+208) and aqr-century-bar-1 (+40); N_eff
+  560 / 673, z 4.73 / 4.79. Every earlier count line of 2026-12-08 in this section (e.g. 140 /
+  106, 140 / 107, 138 / 105) is stale; quote these numbers.
+  - Card vs lead disagreements (lead's call used): W103 (card new; W24's), R106 (card no gate;
+    one gate), W111 (card new; W27's).
+  - For summary-28: regenerate `BAR.md` (main shows N 1,189 from 00:30) and fold the counts.
+  - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
+    duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
+    also dedup lines that git merges duplicated, or a test could flag a repeated note row.
 
 ## Lane queue (each from `main`)
 

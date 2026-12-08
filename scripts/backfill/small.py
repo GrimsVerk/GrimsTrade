@@ -1,7 +1,7 @@
 """Backfill the small keyless sources (each a few MB or less) into the local cache.
 
 Whole-history files are saved under a dated folder, `<source>/<YYYY-MM-DD>/<name>`, so a later run
-adds a new snapshot instead of editing one. Chunked series (Deribit, ALFRED vintages, GDELT days)
+adds a new snapshot instead of editing one. Chunked series (Deribit, GDELT days)
 are saved one file per chunk and skipped once present. Resumable: re-run. About 1 request/second.
 Sources: docs/data-sources.md sections 2, 4.3, 5, 6. Sizes and paths: docs/data-inventory.md.
 """
@@ -11,13 +11,13 @@ from __future__ import annotations
 import json
 import sys
 import time
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from grimstrade.cache import cache_root, fetch_file, start_job
 from grimstrade.sources import http_get
 
-# FRED/ALFRED's CSV endpoints stall our (honest) User-Agent since 2026-11-12. We don't disguise
-# the client; they are skipped until the owner decides (FRED's official API needs a free key).
+# FRED/ALFRED are retired as a data source (fred-exit-1, DECISIONS 2026-12-08: their terms forbid
+# caching). No FRED URL is planned any more; this skip is a second lock.
 SKIP_HOSTS = ("stlouisfed.org",)
 
 TODAY = datetime.now(UTC).date()
@@ -63,30 +63,6 @@ YAHOO = [
     "CL=F",
     "DX-Y.NYB",
 ]
-FRED = [
-    "DFF",
-    "FEDFUNDS",
-    "DGS3MO",
-    "DGS2",
-    "DGS10",
-    "DGS30",
-    "T10Y2Y",
-    "T10Y3M",
-    "BAA10Y",
-    "AAA10Y",
-    "VIXCLS",
-    "WALCL",
-    "M2SL",
-    "CPIAUCSL",
-    "PAYEMS",
-    "UNRATE",
-    "INDPRO",
-    "DTWEXBGS",
-    "DCOILWTICO",
-    "RRPONTSYD",
-    "UMCSENT",  # U. Michigan consumer sentiment (YT-Harvest idea 7)
-]
-ALFRED = ["PAYEMS", "M2SL", "CPIAUCSL", "UNRATE", "INDPRO", "WALCL", "UMCSENT"]  # revised series
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
 FRENCH_FILES = [
     "F-F_Research_Data_Factors_CSV.zip",
@@ -112,8 +88,6 @@ def whole_history() -> list[tuple[str, str]]:
                 f"?period1=-2208988800&period2={NOW}&interval=1d&events=div,split",
             )
         )
-    for s in FRED:
-        out.append((f"fred/{d}/{s}.csv", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}"))
     out += [(f"french/{d}/{f}", FRENCH + f) for f in FRENCH_FILES]
     out.append((f"shiller/{d}/ie_data.xls", "http://www.econ.yale.edu/~shiller/data/ie_data.xls"))
     for y in range(1990, TODAY.year + 1):
@@ -177,22 +151,6 @@ def chunked() -> list[tuple[str, str]]:
                     )
                 )
             t += step
-    # ALFRED: the series as published on the 1st and 15th of each month since 2000.
-    for s in ALFRED:
-        y = 2000
-        while y <= TODAY.year:
-            for m in range(1, 13):
-                for dd in (1, 15):
-                    v = date(y, m, dd)
-                    if v < TODAY:
-                        out.append(
-                            (
-                                f"fred/alfred/{s}/{v}.csv",
-                                "https://alfred.stlouisfed.org/graph/alfredgraph.csv"
-                                f"?id={s}&vintage_date={v}",
-                            )
-                        )
-            y += 1
     # GDELT 1.0 daily event files: a 30-day sample, not the whole archive.
     for k in range(2, 32):
         d = TODAY - timedelta(days=k)
