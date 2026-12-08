@@ -2425,9 +2425,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   held files are read as before. Variant ids of insure-3's P10 baselines are now written
   `p10-<index>@insure3`; one `note` row in `tries.md` says earlier rows' source names are
   superseded by ids (rows not edited; the register mirror `research/register/tries.jsonl` not
-  edited either). Kept named on purpose: NBER/IMF working-paper and journal citations, Riksbank
-  working papers and its Historical Monetary Statistics (not P11), Shiller's Yale-hosted file,
-  ASA/NBER as the old SPF sponsor, FRED ids and FRED/ALFRED (P8, later lane), the old price host.
+  edited either). Kept named on purpose: working-paper and journal citations, other open data sets of
+  the same institutions, open hosts, the old SPF sponsor, FRED ids and FRED/ALFRED (P8, later
+  lane), the old price host.
   - FOLLOW-UP (P8 lane, after #414): FRED/ALFRED names and series ids by the same method.
   - FOLLOW-UP (any lane touching them): open PRs written before this rule (#398, #414, #427 and
     others) still name some of these sources in their diffs or bodies; check before merging.
