@@ -15,8 +15,9 @@ wall time.
 
 1. **Under the card, (b) qualifies for adoption.** Both lines hold on the pooled seeds across
    the sized class (D46, D46f, M44, M47, M48 as recorded, M49, D88, M43, M72, M77, M79J): the
-   largest (b) null rate is **7.0%** (D88 S b < 0, SE 0.47: borderline, see 3) and the largest
-   power cost is **4.4 points** (M72; M49 3.9). Leaving out M48 changes nothing (4.3%, 4.1).
+   largest (b) null rate is **7.0%** (D88 S b < 0, 210 of 3,000, SE 0.47: 0.5 under the line,
+   1.07 SE, just outside the card's 1-SE borderline band; see 3) and the largest power cost is
+   **4.4 points** (M72; M49 3.9). Leaving out M48 changes nothing (4.3%, 4.1).
 2. **The narrow margins held up on the second seed.** M44 S b < 0 under (b): 6.8% (7401), 6.3%
    (7501), **6.5% pooled** (n 6,000, SE 0.32). M49's power cost: 4.4 (7401), 3.4 (7501), **3.9
    pooled**. SQ-both replicates its oversize: M44 S 13.6 / 13.4%, M49 S 11.4 / 11.8%, M49 D
@@ -73,8 +74,8 @@ Outside the class, reported only ((b) = SQ-both identically): D86 (13 rows befor
 
 ## Adoption rule (card, section 4), applied
 
-- Size: every (b) rate <= 7.5%; largest D88 S 7.0% (within 1 SE of the line: borderline, and
-  equal to SQ-both there), then M44 S 6.5% (pooled), M47 R 6.0%. **Met.**
+- Size: every (b) rate <= 7.5%; largest D88 S 7.0% (0.5 under the line, 1.07 SE: just outside
+  the 1-SE borderline band, and equal to SQ-both there), then M44 S 6.5% (pooled), M47 R 6.0%. **Met.**
 - Power: every cost <= 5; largest M72 4.4 (0.6 under the line), M48 4.1, M49 3.9. **Met.**
 - **(b) qualifies for adoption.** Same verdict without M48.
 - Status quo (SQ-both) over the line: S b < 0 on D46, M47, M48, M44, M49, M77 (9.0-13.5%) and
