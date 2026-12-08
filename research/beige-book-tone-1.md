@@ -1,4 +1,4 @@
-# beige-book-tone-1: word-list tone of the Beige Book national summary, 1983-2025 (gate "W-new (lead assigns)" `beige-book-tone`)
+# beige-book-tone-1: word-list tone of the Beige Book national summary, 1983-2025 (gate W124 `beige-book-tone`)
 
 **Verdict: FAIL (kill-only gate). A Beige Book whose national summary reads stronger than the
 last one is not followed by higher US stock returns over the next four weeks: t +0.42, rank 13
@@ -106,11 +106,12 @@ b > 0, predicted b > 0: no flag.
 | 7 | control: Mkt-RF days -19..0 | +0.341 | +0.42 | 334 |
 | 8 | Newey-West t, 1 event lag | +0.344 | +0.46 | 334 |
 
-Cell 9 (backward shifts k = -3..-41, dose carried; a description, not a null): median t +0.05;
+Cell 9 (backward shifts k = -3..-41, dose carried; a description, not a null; **post hoc, not a lead**): median t +0.05;
 -1.17 .. -0.21 for k = -3..-21, then +0.30 .. +2.76, highest at k = -33..-41 (+2.4 .. +2.8:
 windows about 1.5-2 months before the release). A stronger summary tends to follow a stronger
 market about two months earlier: the Book describes what has already happened, as fed-text-1
-found for FOMC statements. Not a lead (the dose comes after those windows).
+found for FOMC statements. Post hoc, not a lead (the dose comes after those windows; no lane is
+proposed on it).
 
 ## What it means
 
@@ -141,8 +142,15 @@ days +2..+20. `ruff`, `mypy` clean; `tests/test_no_downloaded_data.py` passes.
 - **Card's proposal: a new mechanism, "slow diffusion of real-activity news"** (not W105's policy
   news on bonds; not W36's counter-cyclical premium, which predicts the opposite sign on a level
   dose; reasons on the card). If the lead counts by information class (real activity), it goes
-  under W36's. Gate id: "W-new (lead assigns)". One row in `research/gate-null.md`; no count
-  section; the summary lane recounts.
+  under W36's. Gate id on the card: "W-new (lead assigns)". One row in `research/gate-null.md`;
+  no count section; the summary lane recounts.
+- **Lead's call (review, 2026-12-08):** gate id **W124** (W123 is reserved for
+  news-pessimism-day-1, #495); a **NEW mechanism, "slow diffusion of real-activity news"**
+  (+1 mechanism, +1 gate). Not W105's policy-news channel: the Beige Book states no policy view,
+  the dose counts activity words only, and the outcome is stocks, not bonds. Not W36's
+  counter-cyclical premium: that channel predicts the opposite sign and works on a level dose.
+  The card's "W-new" label is replaced by W124 in this branch's unmerged files (the card keeps
+  its pushed text plus a mapping note).
 
 ## Follow-ups
 

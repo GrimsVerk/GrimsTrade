@@ -329,7 +329,7 @@ def regime_line(ds: Design) -> str:
     rows = [ds.days[e.pos] for e in ev]
     y = [ps.window_sum(ds.c, e.pos, W0, W1) for e in ev]
     rf = gatenull6.regime_flag(rows, [e.dose for e in ev], y, SIGN, cut=CUT)
-    return gatenull6.dry_run_line("W-new beige-book-tone", rf, SIGN)
+    return gatenull6.dry_run_line("W124 beige-book-tone", rf, SIGN)
 
 
 # ---------------------------------------------------------------- runs
@@ -411,7 +411,7 @@ def real() -> None:
     ok = b > 0 and t >= 2 and rs <= 2 and rr <= 2
     say("# beige-book-tone-1: results of the one real run")
     say()
-    say(f"Gate (W-new): {fmt(b, t, nn)} (b per unit of tone; {b * sd:+.3f} % per dose SD {sd:.3f})")
+    say(f"Gate (W124): {fmt(b, t, nn)} (b per unit of tone; {b * sd:+.3f} % per dose SD {sd:.3f})")
     say(f"Family S (forward shifts k=+21..+99): rank {rs} of {len(ts) + 1}; {ps.null_text(ts)}")
     say(
         f"Family R (same-weekday draws, seed {SEED_R}): rank {rr} of {len(tr) + 1}; "

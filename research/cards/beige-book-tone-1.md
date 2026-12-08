@@ -186,3 +186,5 @@ pushed. One row in `research/gate-null.md` as "W-new (lead assigns)"; no count s
 No other word lists, targets, windows, outcomes, dating rules or placebo steps once the gate
 number is seen; shown cells are shown, not gates. The District-level texts are not touched in
 this lane.
+
+_Mapping note (review, after the result; the card above is unchanged): the lead gave the gate id W124 for "W-new" (W123 is reserved for news-pessimism-day-1, #495) and counted it as a NEW mechanism, "slow diffusion of real-activity news" (+1 mechanism, +1 gate), as the card proposed._
