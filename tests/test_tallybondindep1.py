@@ -175,6 +175,14 @@ def test_record_side_reads_the_gate_null_row() -> None:
     assert rep.side_ok(-1.27, -1, -1.27)
 
 
+def test_w70_side_constant_matches_the_gate_null_record() -> None:
+    """B's hard-coded side for W70 is the one gate-null.md records (a flipped constant fails)."""
+    text = (Path(__file__).resolve().parents[1] / "research" / "gate-null.md").read_text()
+    side, rec_t = rep.record_side(text, "W70")
+    assert side == ind.SIDE_W70 == 1
+    assert rec_t < 0  # the real W70 lies against its prediction (the card's reading)
+
+
 def test_tally_pieces() -> None:
     p1 = np.array([[False, False, True, False], [True, True, True, False]])
     p2 = np.array([[False, True, False, False], [True, True, True, True]])
