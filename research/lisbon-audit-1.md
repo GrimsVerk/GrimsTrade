@@ -105,7 +105,11 @@ that ranks 17 lines into thirds holds about 6 a side; the planning arithmetic of
 already gave this market only a 1-7% chance at the mechanism bar with 20-50 lines. The
 pre-stated rule says PARK. No return or momentum number was computed.
 
-## Verdict: PARK (pre-stated rules; T5 fails clearly, T6 narrowly)
+## Verdict: PARK (pre-stated rules; T5 fails clearly, T6 narrowly; lead 2026-12-08: PARK accepted)
+
+**Lead's call 2026-12-08: PARK accepted.** No stand-alone Lisbon card. Lisbon reopens only as one
+market inside a pooled multi-era small-market momentum card (see [lit-small-mkts-1.md](lit-small-mkts-1.md)
+and the `stockholm-hunt-1` lane), whose own power arithmetic counts these 17 lines a month.
 
 | Rule | Result | Pass? |
 |---|---|---|
@@ -116,8 +120,8 @@ pre-stated rule says PARK. No return or momentum number was computed.
 | T5 cross-section | lines with a signal and a next-month price per holding month (873 months): **median 17**, at least 9 in **81.7%** of months, at least 20 in 37% | **fails** (needs median 20 and 90%) |
 | T6 exits present | final exits / listed line-years: 1900s 10.0%, 1910s 14.5%, 1920s 10.1%, 1930s 5.9%, 1940s 2.1%, 1950s 3.7%, **1960s 1.4%** (19 of 1,352) | **fails** narrowly (needs 1.5% in every decade) |
 
-T6's miss is marginal and should not be read as survivor bias: the 1960s were a growing market
-with few failures, and exits are visible in every decade (an internal yardstick only; no outside
+T6's miss is marginal and is not read here as survivor bias (an interpretation, not tested: the
+1960s were a growing market with few failures), and exits are visible in every decade (an internal yardstick only; no outside
 count of Lisbon delistings was available to this lane). The decisive fail is T5. Post hoc
 (after the pre-stated numbers were seen; no verdict change): a holding window 1920-1973 has at
 least 9 lines in every month but still a median of 19 (at least 20 in 50% of months); keeping
@@ -232,7 +236,8 @@ market inside a pooled multi-market momentum card whose own power arithmetic cou
 
 ## Follow-ups
 
-- PARK proposed for `lisbon-mom-1900` (lead's call). The ideas row is marked accordingly.
+- PARK for `lisbon-mom-1900` (lead 2026-12-08). The ideas row is marked accordingly. Reopens only
+  inside a pooled multi-era small-market momentum card (lit-small-mkts-1, `stockholm-hunt-1`).
 - WIDER (if a pooled multi-era momentum card is ever drafted): Lisbon 1920-1973 adds about 19
   lines a month; its exits need the I2 delisting range on 100% of them, and the 1911 price unit
   and within-month staleness need rules.

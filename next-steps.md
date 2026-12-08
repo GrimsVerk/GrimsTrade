@@ -853,12 +853,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
 - DONE lisbon-audit-1 (2026-12-08, PR #450; `research/lisbon-audit-1.md`): pre-card coverage
   audit of the Lisbon full share list 1900-1973 for `lisbon-mom-1900`, thresholds pushed before
-  any number. **PARK proposed**: T5 fails (median 17 lines a month with a 12-1 signal and a
+  any number. **PARK (lead 2026-12-08, accepted)**: T5 fails (median 17 lines a month with a 12-1 signal and a
   next-month price, rule 20; at least 9 in 81.7% of months, rule 90%), T6 narrowly (1960s exit
   rate 1.4%, rule 1.5%); exits are visible and usable (T2: 75% of momentum-relevant line exits,
   61% of firm exits, traded or quoted in their last 8 weeks), but none has a recorded outcome.
-  No return computed; counts unchanged. Follow-ups: lead's call on parking; Lisbon only as one
-  market in a pooled multi-era momentum card; literature check on these data still owed.
+  No return computed; counts unchanged. Lisbon reopens only as one market in a pooled
+  multi-era small-market momentum card (lit-small-mkts-1, stockholm-hunt-1); literature check on these data still owed.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
