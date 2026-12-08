@@ -22,6 +22,9 @@ Run (from the repo root):
     python -I research/lib/tankanapi1.py select              # pick the business-conditions DI codes
     python -I research/lib/tankanapi1.py data                # /getDataCode for the picked codes
     python -I research/lib/tankanapi1.py summary             # structure table, no values
+    python -I research/lib/tankanapi1.py releases            # Summary PDFs around revisions
+    python -I research/lib/tankanapi1.py breaks              # basis stored at revisions (flags)
+    python -I research/lib/tankanapi1.py release-dates       # release dates, 2004 onward
 """
 
 from __future__ import annotations
@@ -358,6 +361,35 @@ def breaks() -> None:
         )
 
 
+MONTHS = {
+    "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "June": 6, "July": 7,
+    "Aug": 8, "Sept": 9, "Oct": 10, "Nov": 11, "Dec": 12,
+    "March": 3, "September": 9, "December": 12,
+}  # fmt: skip
+
+
+def release_dates() -> None:
+    """Release date of each survey listed in the Summary archive (March 2004 survey onward)."""
+    import html
+    import re
+
+    rel: dict[str, str] = {}
+    pat = re.compile(
+        r"(Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? (\d+), (\d{4}) "
+        r"(March|June|September|December) (\d{4}) Survey"
+    )
+    for y in (2001, 2006, 2011, 2016, 2021, 2026):
+        t = (base_dir() / f"release/gaiyo_{y}_index.htm").read_text(errors="replace")
+        t = re.sub(r"(?s)<(script|style).*?</\1>", "", t)
+        s = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+        for m in pat.finditer(s):
+            d = f"{m.group(3)}-{MONTHS[m.group(1)]:02d}-{int(m.group(2)):02d}"
+            rel[f"{m.group(5)}-{MONTHS[m.group(4)]:02d}"] = d
+    out = dict(sorted(rel.items()))
+    (base_dir() / "meta/release_dates.json").write_text(json.dumps(out, indent=0))
+    print(f"{len(out)} surveys, {min(out)} to {max(out)}")
+
+
 if __name__ == "__main__":
     cmds = {
         "manifest-existing": manifest_existing,
@@ -368,6 +400,7 @@ if __name__ == "__main__":
         "data": data,
         "summary": summary,
         "breaks": breaks,
+        "release-dates": release_dates,
     }
     if len(sys.argv) != 2 or sys.argv[1] not in cmds:
         sys.exit("usage: tankanapi1.py " + "|".join(cmds))
