@@ -1743,7 +1743,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   thinly (per-cluster gap above the BB median in 10 of 13, sign p 0.046; cluster bootstrap p 0.008
   fall-weighted, 0.044 cluster-weighted); not at equal cluster weights against AAFT (p 0.15) or
   under price only (5 of 7 / 6 of 10 clusters, p 0.15-0.28). Lead's calls: counts unchanged
-  (`tsmom12` is the bar strategy; 137 / 29 / 100 on main at merge); SUMMARY bond line for the next
+  (`tsmom12` is the bar strategy; 137 / 29 / 102 on main at merge); SUMMARY bond line for the next
   summary lane: "Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926
   sovereign credit slides (Yale IMM, 13 clusters) trend shows timing beyond autocorrelation,
   handed back in the rebound (#399)". IMM Totaldata has no government-bond prices for 1908-1914.

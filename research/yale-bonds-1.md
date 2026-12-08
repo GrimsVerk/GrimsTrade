@@ -195,7 +195,7 @@ insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 soverei
 ## Counting proposal (the lead decides)
 
 `tsmom12` is the bar strategy, already counted: **no new mechanism, no gate; the counts stay as
-on main** (137 mechanisms, 29 tested by a strategy, 100 gates, bar 0.10 / 137 = 0.00073 in
+on main** (137 mechanisms, 29 tested by a strategy, 102 gates, bar 0.10 / 137 = 0.00073 in
 `gate-null.md` when main was merged into this branch). **Lead's call: counts unchanged**
 (`tsmom12` is the bar strategy). The rows are `insure-check` rows: one before-scoring
 note, the primary and 10 check rows (idea `yale-bonds-1`).
