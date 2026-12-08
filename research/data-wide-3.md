@@ -6,7 +6,10 @@ statistic of any rule, no gate, no tries row. Keyless public data only; no accou
 sign-ups; nothing paid. Continues data-wide-1 (non-price doses) and data-wide-2 (pre-1927
 episodes); does not redo them or yahoo-alt-1 (`docs/yahoo-alternatives.md`). The sibling lane
 `data-value-1` had no PR when this ran, so the order below follows the brief and the lead's
-priority list (2026-12-08: Baltussen et al., JKP, OSAP, AQR, then non-price inputs).
+priority list (2026-12-08: Baltussen et al., JKP, OSAP, AQR, then non-price inputs). data-value-1 (#402) merged while this ran; its order agrees: D2 (century
+multi-asset style book) first, which is BSV and AQR Century here; C2 (broad futures carry) is
+covered only at the factor level (BSV, AQR); H2 and B2 (fundamentals, US + international stocks)
+only as factor returns (OSAP, JKP); A2 (US stocks 1866-) not at all.
 
 ## The answer on one screen
 
