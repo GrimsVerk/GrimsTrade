@@ -1850,4 +1850,17 @@ replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested 
 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
-| W-new (lead assigns) | #478 (fed-record-tone-1) | proposed under W105's mechanism (policy-news drift), as W110: fed-text-1's frozen word list on the FOMC Record of Policy Actions 1967-1992 (directive's first paragraph, tone change vs the previous release, printed release dates), 10-year par bond excess return days +2..+20; fails (t -0.64, forward-shift rank 5 of 41, same-weekday rank 8 of 41); count section left to the summary lane | 142 | 30 | 115 |
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| R106b | #451 (money-asknown-1) | replication of W106's mechanism under a new data vintage (money as first printed, OECD MEI via the Dallas Fed real-time database; R106-AK in the card, results and tries row): one gate, no mechanism; clean kill, wrong sign (t -2.68, phase rank 41 of 41); on main 625ac436 after W112 (#462); count section left to the summary lane | 142 | 30 | 114 |
+
+## W113 `survey-mfg` (survey-mfg-1, #453, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W113 `survey-mfg` (survey-mfg-1, counted under W36's mechanism with W104, lead's call; +1 gate, no new mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (both gating, acf1 0.907; phase shown) | not used (earlier only) | t +0.67 (predicted < 0), rank 28 of 41; surrogate rank 27 | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
+
+| Step | PR (lane) | Classification (proposal; the lead decides) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| W-new (lead assigns) | #478 (fed-record-tone-1) | proposed under W105's mechanism (policy-news drift), as W110: fed-text-1's frozen word list on the FOMC Record of Policy Actions 1967-1992 (directive's first paragraph, tone change vs the previous release, printed release dates), 10-year par bond excess return days +2..+20; fails (t -0.64, forward-shift rank 5 of 41, same-weekday rank 8 of 41); on main dc8cd6a5 after W112, R106b, W113 and W114 (lead's calls as logged): 143 / 30 / 116, plus this gate; count section left to the summary lane | 143 | 30 | 117 |

@@ -1,5 +1,7 @@
 # Research summary (2026-11-25/26, night 6; updated 2026-12-08)
 
+Every research record in one plain-language table, by theme: [`INDEX.md`](INDEX.md).
+
 The live rule is `tsmom12`: hold an asset only while its price is above where it was a year ago,
 otherwise cash. "Sharpe" below means return per unit of risk (higher is better). Agents now merge
 and run this repo and decide everything technical (since 2026-12-07); open pull requests are
@@ -226,13 +228,14 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,787 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,818 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
-  a new pick is 1,448 (1,188 selectable tries, 248 from six `search` rows, 12 live books), worth
-  between 14 and 656 independent shots depending on how they are counted; the bar uses the
-  cautious 656. A new rule must beat `tsmom12` at z >= 4.78 (4.72 before #434), which is
-  +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
+  a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
+  between 17 and 798 independent shots depending on how they are counted; the bar uses the
+  cautious 798. A new rule must beat `tsmom12` at z >= 4.84 (4.78 before jkp-bar-1's three
+  `search` rows, #458; 4.72 before #434), which is +0.31 to +0.58 Sharpe
+  for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
   in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
   checkout (#108, #111); the store keeps one series per live code version (#158, #166). The

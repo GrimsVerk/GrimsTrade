@@ -8,7 +8,7 @@ Lane `fed-record-tone-1` (DEEPER, desktop lead 2, 2026-12-08). Card
 [`cards/fed-record-tone-1.md`](cards/fed-record-tone-1.md) pushed e7c6fa1a before any tone,
 H/D count or number; dry run pushed 68a95e6d before the real run; the one real run 17:20 UTC.
 Numbers: [`results/fed-record-tone-1.md`](results/fed-record-tone-1.md). PR #478. This branch
-merges `policy-calendar-1` (PR #460, not merged when this was written): its calendar
+merged `policy-calendar-1` (PR #460, merged to `main` since): its calendar
 (`results/policy-calendar-1.csv`), code (`lib/policycal1.py`) and cached text layers are the
 inputs.
 
@@ -159,8 +159,10 @@ same-weekday draws; the Newey-West t at 0 lags equals HC1. `ruff`, `mypy` clean;
 
 - **Under W105's mechanism ("policy-news drift"), as W110:** +1 gate, no new mechanism. On `main`
   at the card (d8715076, after W112 and R106b): 142 mechanisms, 30 tested by a strategy, 114
-  gates; with this gate **142 / 30 / 115, bar 0.10 / 142 = 0.00070** (recount at merge; other
-  PRs are open). Gate id: "W-new (lead assigns)". Row in `research/tries.md` (kind `note`, as
+  gates. On `main` dc8cd6a5 at the record (after W113 under W36's mechanism and W114 new, the
+  lead's calls as logged in `tries.md`): 143 / 30 / 116; with this gate **143 mechanisms, 30
+  tested by a strategy, none passed; 117 gates; bar 0.10 / 143 = 0.00070** (the summary lane
+  recounts). Gate id: "W-new (lead assigns)". Row in `research/tries.md` (kind `note`, as
   W110's) and a pick note; one row in `research/gate-null.md`; no count section.
 
 ## Follow-ups
