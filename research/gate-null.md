@@ -1918,15 +1918,22 @@ W111. Review re-ran R111 from cache: identical output.
 |---|---|---|---|---|
 | W121 `partisan-xc` (partisan-xc-1, card label W-new, gate PX1; counted as a new mechanism, the partisan risk-aversion premium (which side is in power), lead's call: not W27's policy uncertainty nor W41's cabinet-change events; +1 gate, +1 mechanism; entry appended by summary-30: the tries row starts with the label PX1, so ledger-consistency-1's unlisted-gate check does not see it) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, seed 2612, gating); rule (b) out of scope (panel with month effects) | not used (earlier only) | b +0.057 % a month per unit left share (+0.69 % a year; predicted > 0), DK t +0.52, rank 14 of 41; 30.1% of joint-null draws at or above the true t (95% quantile +1.86); 18 countries, 9,225 rows, dose months 1976-01..2022-12 | no: fails conditions 2-4; dead, no re-run |
 
-## Count after summary-30 (2026-12-08; on `main` f84d0b98 after #462, #451, #461, #453, #476, #471, #482, #475, #478, #491, #493; reconciliation only, no new gate or try)
+
+## W122 `tankan-xc` (tankan-xc-1, #492, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W122 `tankan-xc` (tankan-xc-1, card label W-new, gate TK1; W117's design on Japan's TANKAN large-manufacturer business-conditions index as first published; counted under W114's mechanism, lead's call: +1 gate, no new mechanism; entry appended by summary-30: the tries row starts with the label TK1, so the unlisted-gate check does not see it) | earlier-dose calendars (40, on the 443 rows from 1988-02, gating); 1,000 phase surrogates (seed 8112, gating); rule (b) in scope, STEP no, FLAG no, does not act | not used (earlier only) | b -0.33 % a month per SD (predicted < 0), NW t -1.30, rank 19 of 41; phase-null percentile 19.2 (5% quantile -2.62, P(abs t >= 2) 0.197); 527 rows, dose months 1981-02..2024-12, effective N about 44 years | no: fails conditions 2-4 |
+
+## Count after summary-30 (2026-12-08; on `main` c261104b after #462, #451, #461, #453, #476, #471, #482, #475, #478, #491, #493, #492; reconciliation only, no new gate or try)
 
 Recounted with `research/lib/ledgerconsistency1.py` (#466) on this branch after the entries above.
 Before them the script gave 143 mechanisms, 30 tested by a strategy, 118 gates and seven kill-only
 passes on `main` ae7aa417, and listed W112, W114 and W117 as gates with a `tries.md` row but no
 `gate-null.md` entry (the lead's brief named W112 and W114; W117 was missing too). After main
-moved to f84d0b98, R117 (#491) had its entry but W121 (#493) had none; the script did not list
-W121, because its `tries.md` row starts with the card label PX1, not the gate id. The entries for
-W112, W114, W117 and W121 are appended above. Classifications are the lead's calls as written in
+moved to c261104b, R117 (#491) had its entry but W121 (#493) and W122 (#492) had none; the
+script did not list them, because their `tries.md` rows start with the card labels PX1 and TK1,
+not the gate ids. The entries for W112, W114, W117, W121 and W122 are appended above. Classifications are the lead's calls as written in
 each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the R111 section
 (141 mechanisms, 30 tested by a strategy, 112 gates, seven kill-only passes).
 
@@ -1944,9 +1951,10 @@ each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the
 | W120 | #478 (fed-record-tone-1) | under W105's mechanism; fails | 145 | 30 | 121 |
 | R117 | #491 (ec-industry-rep-1) | replication of W117 under W114's mechanism, one gate; fails, W117 dead | 145 | 30 | 122 |
 | W121 | #493 (partisan-xc-1) | new mechanism (partisan risk-aversion premium); fails | 146 | 30 | 123 |
-| others | #484, #487 and the records, data and engineering PRs since #449 | counts unchanged (#484 is a kill-only robustness run of W114, not a gate; #487 a calibration note, no gate) | 146 | 30 | 123 |
+| W122 | #492 (tankan-xc-1) | under W114's mechanism (W117's design on Japan's TANKAN); fails | 146 | 30 | 124 |
+| others | #484, #487 and the records, data and engineering PRs since #449 | counts unchanged (#484 is a kill-only robustness run of W114, not a gate; #487 a calibration note, no gate) | 146 | 30 | 124 |
 
-**146 mechanisms, 30 tested by a strategy, none passed; 123 gates; nine kill-only passes (W32,
+**146 mechanisms, 30 tested by a strategy, none passed; 124 gates; nine kill-only passes (W32,
 W36, W45, W53, W73, W99, W111, W114, W117): eight killed by their replications (R32, R36, R45,
 R53, R73, R99, R111, R117), W114 open, pending its replication R114 (#480, not on `main`);
 family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z 3.20).** W114 and W117 count as one
@@ -1967,7 +1975,7 @@ day's gate rows are `note` rows).
 Pending, not counted: W119 `fraud-revelation` (#477; the PR's own record says it fails; owner
 action is open on it), R114 (#480; the PR reports a fail, which would kill W114).
 
-## Verdict table after summary-30 (all 123 gates on `main` f84d0b98)
+## Verdict table after summary-30 (all 124 gates on `main` c261104b)
 
 Appended as ledger-consistency-1 proposal 2 asked (lead's call at #466); the table above at the
 top of this file, the one-row tables and the "Count after" sections stay as written. The first
@@ -2100,3 +2108,4 @@ A row says **pass (kill-only)** only for the nine kill-only passes.
 | W118 `slow-variance-load` (ip-asknown-1; W83's design on industrial production as known in OECD Main Economic Indicators via the Dallas Fed real-time database, 17 non-US markets, JKP daily returns, 2,034 rows 1986-11 .. 1999-01; counted under W83's mechanism, lead's call: +1 gate, no new mechanism; count section left to the summary lane) | k = 25..103 months (odd), earlier only, all countries shifted together; 40 multivariate phase surrogates with shared phases (both gating, pooled acf1 0.927; multivariate IAAFT shown) | not used (earlier only) | DK t +0.24 (predicted < 0), calendar rank 32 of 41; surrogate rank 24 (IAAFT 27) | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
 | W120 `fed-record-tone` (fed-record-tone-1, card label "W-new"; number given by the lead, W119 held for another PR; counted under W105's mechanism, policy-news drift, as W110 is, lead's call: +1 gate, no new mechanism; fed-text-1's frozen word list on the FOMC Record of Policy Actions 1967-1992, directive's first paragraph, tone change vs the previous release, dated by policy-calendar-1's printed release dates, first usable close the next session; 10-year par bond excess return days +2..+20, a forced deviation from W110's 20-year stated on the card; no language model; count section left to the summary lane) | forward-shifted calendars k = +21..+99 (odd, doses carried) and 40 same-weekday draws (seed 13101), both gating | no (a text dose; backward shifts shown as a description only, cell 13) | b -0.166 % per unit of tone, HC1 t -0.64 (predicted < 0), n 252 events 1967-07-31..1993-02-05; rank 5 of 41 shifted calendars, rank 8 of 41 same-weekday draws | no: t and both ranks far from the bar (t <= -2, rank <= 2 in both); rule (b) out of scope; review re-ran it from cache, identical |
 | W121 `partisan-xc` (partisan-xc-1, card label W-new, gate PX1; counted as a new mechanism, the partisan risk-aversion premium (which side is in power), lead's call: not W27's policy uncertainty nor W41's cabinet-change events; +1 gate, +1 mechanism; entry appended by summary-30: the tries row starts with the label PX1, so ledger-consistency-1's unlisted-gate check does not see it) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, seed 2612, gating); rule (b) out of scope (panel with month effects) | not used (earlier only) | b +0.057 % a month per unit left share (+0.69 % a year; predicted > 0), DK t +0.52, rank 14 of 41; 30.1% of joint-null draws at or above the true t (95% quantile +1.86); 18 countries, 9,225 rows, dose months 1976-01..2022-12 | no: fails conditions 2-4; dead, no re-run |
+| W122 `tankan-xc` (tankan-xc-1, card label W-new, gate TK1; W117's design on Japan's TANKAN large-manufacturer business-conditions index as first published; counted under W114's mechanism, lead's call: +1 gate, no new mechanism; entry appended by summary-30: the tries row starts with the label TK1, so the unlisted-gate check does not see it) | earlier-dose calendars (40, on the 443 rows from 1988-02, gating); 1,000 phase surrogates (seed 8112, gating); rule (b) in scope, STEP no, FLAG no, does not act | not used (earlier only) | b -0.33 % a month per SD (predicted < 0), NW t -1.30, rank 19 of 41; phase-null percentile 19.2 (5% quantile -2.62, P(abs t >= 2) 0.197); 527 rows, dose months 1981-02..2024-12, effective N about 44 years | no: fails conditions 2-4 |
