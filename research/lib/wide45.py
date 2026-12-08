@@ -392,6 +392,10 @@ def _get(sid: str, dates: Sequence[str], out: Path) -> None:  # pragma: no cover
     import subprocess
     import time
 
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(URL)
+
     for k in range(0, len(dates), BATCH):
         chunk = dates[k : k + BATCH]
         path = out / f"{sid}_{chunk[0]}_{chunk[-1]}.csv"

@@ -54,6 +54,9 @@ YFn = Callable[[str, int], float]
 def _get(url: str) -> bytes:
     """GET with a generic User-Agent; FRED's graph CSV times out under urllib from this
     machine (2026-11-25), so curl with its default User-Agent is the fallback."""
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
