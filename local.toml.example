@@ -4,6 +4,9 @@
 # relative to this file). It holds `yt-channels.toml`, the YouTube idea-source list: run
 # GrimsVerk/YT-Harvest with `--channels <private_dir>/yt-channels.toml`.
 private_dir = "/path/to/private/grimstrade"
+# The same folder holds `contact.toml` (key `contact_email`): the project contact address for
+# hosts that require one in the User-Agent (SEC EDGAR, BLS). Read only from there; never print,
+# log or commit it (docs/DECISIONS.md, 2026-12-07).
 
 [cache]
 # Raw data cache for backfills and snapshots (never committed). ~300 GB budget.

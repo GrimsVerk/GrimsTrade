@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datawide1 as dw  # noqa: E402
 import gatepower as gp  # noqa: E402
 import wide24_events as ev  # noqa: E402
-from snaps import YAHOO_1D_PIN  # noqa: E402
+from snaps import DATA_WIDE1_USGS_PIN, INSURE2_RAW_PIN, YAHOO_1D_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -37,9 +37,9 @@ FIRST = date(1965, 1, 1)
 GATE = (date(1998, 1, 1), LAST)
 REPL = (FIRST, date(1997, 12, 31))
 POST_SV = date(2012, 1, 1)
-USGS = "data-wide-1/usgs/2026-11-19"
+USGS = DATA_WIDE1_USGS_PIN
 PLACES = "wide-24/naturalearth/ne_10m_populated_places_simple.geojson"
-YAHOO = "insure-2/raw-2026-11-18/yahoo"
+YAHOO = f"{INSURE2_RAW_PIN}/yahoo"
 GSPC = f"{YAHOO_1D_PIN}/^GSPC.json"
 COUNTRY = {
     "N225": "JPN", "TWII": "TWN", "MXX": "MEX", "JKSE": "IDN", "NZ50": "NZL",
