@@ -2,6 +2,18 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
+  now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
+  17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the
+  entry of 2026-11-24 stands). Only starts after 13:30 UTC (ETF fill a session later) or after
+  ~21:15 UTC (the next ETF close seen too) change anything, and replaying the four late runs at
+  03:30 UTC moves the books by a mean 1.6 bp (largest +16.4, equal_weight). Not done: a second
+  cron entry (it would double the runner's Yahoo requests, whose robots.txt disallows all
+  agents) and a fixed information cut (it changes the live decision rule and the reconcile check
+  for a 1.6 bp gain). Both are in BACKLOG for after the Yahoo exit. Merges of runner, scoreboard,
+  workflow and gate-tooling PRs follow the CoS rule (1)-(4) in `next-steps.md`, not a fixed clock
+  window. Details: `research/eng-latecron-1.md`.
+
 - 2026-12-08 (desktop lead's call after the review of PR #408, lane `inputs-map-1`; owner theme
   2026-12-08: test new kinds of input): **F1 (wide-11, "not announced") is waived for
   information-class lanes taken from `research/inputs-map-1.md`.** Each such card must instead
