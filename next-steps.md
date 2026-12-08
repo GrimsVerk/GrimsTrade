@@ -2021,6 +2021,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
 
+- **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
+  rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
+  25 indices, 8 bond markets, 25 commodities, 10 currencies; FI and COM value; FI carry; five
+  cells keep priors). Trend T 2.4-2.8 (prior 3; matches a published 2.29 and Shiller's 2.29);
+  momentum 4.4-5.5 (prior 4), value 2.3-2.4 (prior 1), seasonal 13.7-15.9 (prior 10). Re-score
+  of `trend-plus-styles-ew` vs `trend-ew`: **z +2.86 (was +3.80): below the mechanism bar 3.19**;
+  post hoc no-seasonal +3.10, also below; with book volatility measured too z +0.28. Three
+  `robustness` rows, N and counts unchanged. Record `research/bsv-turnover-1.md`. Follow-ups:
+  none needed; `trend-styles-tradable-1` NOT recommended on this evidence (optional DEEPER: FX
+  carry turnover from primary short rates; cannot change the verdict).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): PR #416's
+    near result does **not** survive measured costs; `trend-styles-tradable-1` is **dropped**
+    (the queue entry under bsv-bar-1 above is superseded). Lesson: future trend-plus-styles
+    tests measure turnover **and** book volatility from the start. Counts unchanged
+    (robustness rows only; 139 / 30 tested / 105 gates); `tries.md` note row.
+
 - DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
   unchanged, runner and workflow unchanged): late starts of `daily.yml` keep the record honest
