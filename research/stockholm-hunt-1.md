@@ -41,7 +41,7 @@ with a last price or outcome.
 | Rank | Source | Market | Post-1925 years | Level | Firms | Freq. | Dividends | Exits | Source test | Robots | Value (data-value-1 terms) |
 |---:|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Z3 | Finland | 1926-1981 | stock | 202 stock series, 392 issue rights over 1912-1981 | month-end (bid, ask, trade, volume) | yes, plus capital actions | yes: 136 delisted by 1981, 9 bankruptcies; delisting return not computable in 64 cases | **fails** (not released; "coming later") | allow (author page); repository Tier 1 | Best fit: a new era (no published stock signal), long, exits documented. Would add N_eff to X1 over the same years. Unusable until released openly. |
-| 2 | Z2 | Sweden | 1926-2017 | stock | all listed (count not read) | daily | yes (corporate actions) | likely (FinBas links to the later vendor feed) | **fails** (login, fee, academic-only terms) | allow (site); login wall (data host) | The strongest base (daily, 90+ years). Closed to us by account and terms. |
+| 2 | Z2 | Sweden | 1926-2017 | stock | all listed (count not read) | daily | yes (corporate actions) | likely (the set links to a later vendor feed) | **fails** (login, fee, academic-only terms) | allow (site); login wall (data host) | The strongest base (daily, 90+ years). Closed to us by account and terms. |
 | 3 | Z5 | Belgium | 1926- | stock | all listed since 1832 | monthly | yes (amount, ex-day), share counts, capital operations | take-overs and mergers noted; delisting values not stated | **fails / unsure** (no public download; terms not found) | allow (site) | Interwar years are a new era; a pool candidate if its holders allow non-commercial use. |
 | 4 | Z4 | Netherlands | 1926-1940 (one page says to 1980) | stock (fields not stated) | "domestic and foreign companies listed since 1796" | not stated | not stated | not stated | **unsure** (terms unread) | bot check (host refuses scripts: Tier 2) | 15 post-1925 years if it ends in 1940; 55 if it runs to 1980. Worth one terms read. |
 | 5 | Z1 | Sweden | 1926-2007 | stock (list scans) | all listed | daily lists | in the lists | in the lists | **fails** (as Z2) | as Z2 | Raw scans: would need transcription even with access. |
@@ -68,13 +68,12 @@ to lit-small-mkts-1).
   whatsoever"; registration and login; "You shall pay for use of the Service and the Data in
   accordance with the fees"; no transfer to third parties; "You may publish, share, and
   distribute research analysis and aggregate statistics derived from the Service and the Data".
-  The archive page: "Database available for SSE students and staff, as well as to the Swedish
-  Academic Community through SWAMID." Verdict: private (account, fee, academic status).
+  The archive page limits access to the host school's students and staff and to Swedish academic
+  users through a federated login. Verdict: private (account, fee, academic status).
 - **Z3 (Finland).** Author page robots allow (only `/wp-admin/` disallowed). The page lists the
   monthly indices and the "List of quoted assets, 1912-1981" as "coming later"; no licence, only
-  "If you use these indices, please cite:". The 2024 article (Vaihekoski, *Journal of Risk and
-  Financial Management* 17(3), 90; CC BY; read on mdpi.com, robots allow) describes the firm
-  base: hand-extracted from the official quotation lists, month-end bid, ask, trade and volume,
+  "If you use these indices, please cite:". A 2024 open-access journal article by the author (CC
+  BY; publisher robots allow) describes the firm base: hand-extracted from the official quotation lists, month-end bid, ask, trade and volume,
   dividends, nominal values and capital actions; its data statement covers "The indices presented
   in this article" only. The university repository names Claude agents with Disallow / (Tier 1).
 - **Z4 (Netherlands).** robots.txt and pages answer with a "request is being verified" bot check:
