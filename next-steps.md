@@ -1892,6 +1892,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
 
+- IN PROGRESS regime-null-5 (PR #422, draft; card pushed 99c5d96a): sims on seed 7501 running/finished in the lead's scratch dir (`regime-null-5-ckpt`, logs `regime-null-5-logs`); resume: `REGIME_NULL_5_CKPT=... REGIME_NULL_4_CKPT=... uv run python -I research/lib/regimenull5.py sim` (skips finished cells), then `report`, record, tries note, screen draft `regime-null-5-screen.md` in the scratch dir.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
