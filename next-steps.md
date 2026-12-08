@@ -2813,7 +2813,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: an as-published check of the dose against the Commission's press-release archive.
   - WIDER: the EC industry confidence indicator in the same design (its own gate).
 
-
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
