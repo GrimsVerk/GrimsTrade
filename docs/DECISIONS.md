@@ -18,7 +18,11 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   a new book). Supersedes review-444's whole-percent weights as the end state (the private
   record still trades whole percent). Leak tests: `tests/test_private_publish.py`. Public mode
   byte-identical (dry run in `research/private-publish-2.md`, which also says what the public
-  trail loses and proposes openings to entitled parties as the remedy for checkability).
+  trail loses). **CoS rulings 22:22 UTC:** (1) openings: today nobody receives an opening and
+  none is published; they stay in the private ledger; the owner decides who may ask. (2) In
+  private mode a live book's rule is never changed in place: a changed rule becomes a new book
+  with a new name and its own start date, and the old book is closed with a final commitment
+  (the same holds for forward-registry rules, docs/forward-registry.md rule 7).
 - 2026-12-08 (review-444, post-merge review of #444; runner change, the lead merges under the
   runner rule): **private mode trades and records whole-percent weights** (`publish.coarse`:
   each weight rounded down to 1%, the lost percents of the total given back to the largest

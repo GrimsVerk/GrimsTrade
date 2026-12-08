@@ -151,8 +151,11 @@ inverting review passes and the CoS passes the go to the owner. Record:
   discrete book, the label. The salt is an HMAC (key derived from the market-data secret, label
   `grimstrade decision salt v1`) of the book and the decision time: the runner and the desktop
   make the same salt, nothing public holds it, one opened salt says nothing of another.
-- **Opening a commitment** (to an entitled party, or once the licence allows): hand over the
-  record (JSON) and the salt (hex); the checker computes `sha256(bytes.fromhex(salt) +
+- **Openings (CoS ruling 2026-12-08 22:22 UTC):** today nobody receives an opening and none is
+  published; every record and salt stays in the private ledger. Any later change is the owner's
+  call: the owner decides who may ask.
+- **Opening a commitment** (only if the owner so decides): hand over the record (JSON) and the
+  salt (hex); the checker computes `sha256(bytes.fromhex(salt) +
   json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode())` and
   compares it with the public `commitment` (`publish.opens`). The desktop's private ledger keeps
   every record with its salt in `openings.jsonl` (append-only).
@@ -161,8 +164,9 @@ inverting review passes and the CoS passes the go to the owner. Record:
   and uses it only if it hashes to the commitment (`publish.reopen`); the desktop does the same,
   first from its `openings.jsonl`. A line that does not reopen (the strategy's code changed what
   it decides, or the source revised a row it saw) is a problem line and is left out of the
-  replay. **So in private mode a live book's rule may not change in place:** a changed rule is a
-  new book name.
+  replay. **So in private mode a live book's rule is never changed in place** (CoS ruling
+  2026-12-08 22:22 UTC): a changed rule becomes a new book, with a new name and its own start
+  date, and the old book is closed with a final commitment.
 - **Performance:** per book and calendar month, whole percent (above); no daily or weekly
   equity; the yardsticks (equity = price) the same.
 - **Leak tests** (`tests/test_private_publish.py`, synthetic answers, placeholder host, fake

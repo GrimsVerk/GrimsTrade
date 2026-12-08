@@ -132,7 +132,7 @@ as pass/fail with whole-percent figures.
 
 **Proposed remedies (non-invertible), for the CoS:**
 
-1. **Open to entitled parties now.** Anyone holding their own licence to the same prices (or an
+1. **Open to entitled parties now.** (Not adopted: CoS ruling 2026-12-08 22:22 UTC, below.) Anyone holding their own licence to the same prices (or an
    auditor under the same terms) can be given the openings for any span. They check each
    commitment, re-run the replay on their own data, and confirm the monthly figures. Nothing is
    published. This restores third-party checkability without republication. Cost: an owner
@@ -183,3 +183,97 @@ still matches the runner's keyed state digest with the reopened records.
 - Cost of reopening grows with the private record (every line re-run on every run). About 13
   runs x 12 books took a few seconds in the test. Measure after a year of private days; cache
   by commitment if needed.
+
+## CoS rulings 2026-12-08 22:22 UTC
+
+1. **Openings:** today nobody receives an opening and none is published; they stay in the
+   private ledger. The owner decides who may ask.
+2. **Rule changes:** in private mode a live book's rule is never changed in place. A changed rule
+   becomes a new book with a new name and its own start date, and the old book is closed with a
+   final commitment. Written into docs/data-sources.md, docs/DECISIONS.md and the forward
+   registry's rules (docs/forward-registry.md, rule 7). Not built yet: the code that closes a
+   book with a final commitment (today a book leaves `LIVE` and its lines simply stop).
+
+## Inverting review (fresh reviewer, 2026-12-08 evening)
+
+Offline only (`unshare -rn`), fake key, placeholder host, synthetic prices; nothing under the
+key folder or the private ledger opened; no P2 request. Scratch scripts, not committed: a
+seven-month private record built with the real runner (switch 2026-05-27, a run every three days
+to 2027-01-03, the leak tests' random-walk market, 888 private lines; every public file it wrote
+passes the allowlist), and a linear Monte Carlo of the monthly table.
+
+**1. Flips plus monthly cells, daily closes.** Inside a month the public facts about a day are
+only the discrete flips (one-sided at the rule's level, see "The honest bound" above) and, for a
+book that switches mid-month, its month cell, which then depends on the fill price. Without a
+prior on the daily move no intra-month day gets a two-sided interval; the month-end closes are
+bounded as in attack 2. Not solved jointly as an LP in the time available: open.
+
+**2. Several books' whole-percent months, solved as a linear system.** This is the finding.
+Each book's month return is close to linear in the four ETF month returns, with weights the
+reader knows for the discrete books (labels) and often for continuous ones too (ETF slots capped
+at 1 in `ts_momentum` and `preset_careful` whenever the asset's volatility is under the cap; the
+crypto scaling uses public crypto prices), plus a crypto and cash part the reader knows exactly.
+The crypto part shifts each slab by a continuous amount, so slabs from different books cut each
+other off the whole-percent grid. Idealized model (exact weights, 4,000 random months, LP):
+
+| Books used | SPY month return: narrowest interval | share of months under 1 point | under 0.5 |
+|---|---|---|---|
+| the three ETF yardsticks | 1.00 points | 0 | 0 |
+| + Middle preset | 0.10 | about 1-2% | 0 |
+| + Middle, winners, balanced risk, Careful, trend following (8 books) | 0.17 | 4.0% | 0.8% |
+
+QQQ, GLD and TLT (no yardstick of their own) came down to 0.2-0.3 points in about 0.3-0.5% of
+months with all eight books. On the real record the crude version of this attack (labels in
+force at the month start, no gym replay) did **not** get under whole percent: the model error
+(intra-month label changes, drift, band trades) was 0.3-1.7 points, and two months came out
+infeasible. A reader who replays the gym on candidate paths and tracks the intra-month labels
+would cut that error; how far was not measured. **Conclusion:** the ruling's point 3 (monthly
+whole percent per book) and point 4 (nothing narrower than whole percent) conflict once several
+books share an asset: per book each cell is whole percent, jointly they can occasionally pin a
+month-end ETF close to about 0.1-0.2% in the idealized model. Structural options for the CoS:
+(a) publish the month cells for a smaller set of books (e.g. the yardsticks only, or one cell
+per asset class); (b) coarser cells for books with a public-priced (crypto) part; (c) publish
+quarterly; (d) add a leak test that runs the LP over the published table and refuses a table
+that pins any ETF month return under one point (would have to withhold cells, which itself says
+something). None is built here.
+
+**3. Side channels.** Lines are written when `data_through` moves, not when prices move; the
+reopen cost grows with the line count only; the state keeps `marked_on`; labels and cells are the
+only varying text. Problem lines are scrubbed (`publish.scrub` keeps whole numbers under 100):
+the reconcile message "N fills, the replay has M" would publish fill counts, which this PR
+removed from the state, but only when a reconcile check fails (a bug). A refused bar gap (over
+40%) is a one-sided fact at an extreme level. No price-dependent channel found beyond those.
+
+**4. Commitments.** Salt = HMAC-SHA-256 under sha256(label || secret), message
+"decision salt" label || book || NUL || time: 256 bits, injective, domain-separated from the row
+and state digests; brute force of a low-entropy record without the salt is out of reach, and an
+opened salt is an HMAC output that reveals neither the key nor another salt. Two structural
+points, both from deriving the salt key from the **vendor credential**: (i) P2 itself knows the
+credential and so can open every commitment (it already has the prices; it would learn the
+books' weights); (ii) **rotating the market-data key changes every salt**: the runner can then
+reopen no earlier private line and every book's replay loses its private history (the desktop
+still has `openings.jsonl`, the runner does not). Fix for the CoS/owner: a separate random salt
+secret (its own Actions secret, kept on the desktop too), independent of the vendor key. Not
+built (needs a new secret).
+
+**5. Misclassification.** `state_label` fails closed for an ordinary continuous weight: the
+strategy's line is skipped with a problem line naming no number. It does not fail closed when a
+continuous weight lands on a small fraction, e.g. `vol_target_spy` at its cap of 1 would publish
+`SPY 1/1` on the days its volatility is under 10% (a one-sided fact about realized volatility).
+Membership is fixed in code and tested; a misclassification needs a code change in review.
+
+**6. Reopen mismatch lines.** They name the book and the time and, on a recompute failure, the
+exception's type, never a number. For a discrete book whose reason has no price in it, a
+mismatch after a source revision says the revision moved a label (one bit about a revised row,
+whose revision the digests already show). A line that drops out of the replay changes later
+month cells, a second rounding of a related number; rare (needs a revision or a code change).
+
+**Public mode** repeated: `paper-trail` tip (afa9f9a2, 2026-12-08T07:50Z) exported twice, the
+merge-base main (f867750f) and this branch run on it offline at 2026-12-09T04:00Z with every
+request refused: trees, stdout, stderr, problems and the 20 requests byte-identical.
+
+**Private-mode dry run with dummy keys:** the leak tests (`test_private_publish`,
+`test_private_record`, `test_private_weights`, `test_private_logs`, `test_publish`,
+`test_marketdata`, `test_no_downloaded_data`) pass offline (71 passed, 1 skipped; the loopback
+redirect test needs `lo` up inside the namespace), and the seven-month scratch record's 14
+changed public files pass the allowlist.

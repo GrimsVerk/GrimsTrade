@@ -72,6 +72,14 @@ value edited) raises `LedgerTampered` and nothing is scored.
    happens to dip under alpha.
 6. Overlapping observations are refused (each bar counts once).
 
+7. **Private-mode prices (CoS ruling 2026-12-08 22:22 UTC).** A rule scored on P2 prices
+   publishes no per-bar observation (each is a continuous function of the prices): it commits
+   each observation (salted sha256, as the runner's decision lines, docs/data-sources.md,
+   "Private-mode publishing") and publishes its verdict as pass/fail with whole-percent figures.
+   Nobody receives an opening and none is published; they stay in the private ledger (the owner
+   decides who may ask). A rule is never changed in place: a changed rule is a new id with its
+   own freeze (rule 3), and the old one is closed with a final commitment.
+
 ### Power and minimum sample
 
 Since 2026-11-25 (lane forward-se-1, `docs/DECISIONS.md`) the `sharpe` and `mean` verdicts use

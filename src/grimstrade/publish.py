@@ -274,7 +274,8 @@ def coarse(weights: Mapping[str, float]) -> dict[str, float]:
 # the same salt without storing it anywhere public; the desktop writes each salt and record to
 # the private ledger (`grimstrade.desktop`).
 #
-# Opening a commitment (to an entitled party, or when the licence allows): hand over the record
+# Opening a commitment (CoS ruling 2026-12-08 22:22 UTC: today nobody receives an opening and
+# none is published; the owner decides who may ask): hand over the record
 # (JSON) and the salt (hex). Anyone checks `opens(commitment, salt_hex, record)`:
 # sha256(salt bytes || canonical JSON of the record) equals the public `commitment`, where the
 # canonical JSON is `json.dumps(record, sort_keys=True, separators=(",", ":"),
