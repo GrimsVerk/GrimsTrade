@@ -7,7 +7,7 @@ Descriptive calibration study: **no gate, no gate id, no count change**.
 
 ## The cells were seen
 
-W78's record printed four per-country cells (local OECD 10-year excess over the 3-month rate,
+W78's record printed four per-country cells (local publisher A 10-year excess over the 3-month rate,
 summed over m+3 .. m+14, on the country's own real-time ACM TP10 level, c12 + c36 on local
 excess, constant, NW 18 lags, rows 1991-01 .. 2024-07 where defined): CA +0.60, CH +4.13,
 GB +1.25, US +3.40. **These numbers are seen, and CH and US were picked from four because they
@@ -72,7 +72,7 @@ CH +4.13, GB +1.25, US +3.40, else the run stops and the mismatch is reported).
 
 ## Data and code
 
-No download. W78's cached inputs (`inflmemxc1.load()` for the OECD outcome; the real-time TP10
+No download. W78's cached inputs (`inflmemxc1.load()` for publisher A outcome; the real-time TP10
 series from `tprtgate1.load_tp()`, the scratch file keyed to the code + cache sha256, recomputed if
 missing). Code `research/lib/tpcountry1.py`, output `research/results/tp-country-1.md`, record
 `research/tp-country-1.md`. numpy single-threaded, one process.

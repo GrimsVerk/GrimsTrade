@@ -5,11 +5,11 @@
 
 Descriptive comparison on the S&P 500, 1986-07-01..2025-10-31: holding the total return,
 `tsmom12` on it (trend_tune.paper, exactly the record's rule; idle cash at bills, and at 0 as a
-check), CBOE's PPUT (5% out-of-the-money monthly puts on the index) and a 50/50 of trend and
+check), P10's PPUT (5% out-of-the-money monthly puts on the index) and a 50/50 of trend and
 PPUT rebalanced each month. Measures per card: CAGR, Sharpe above bills, worst loss, the loss in
 each 15% fall (insure-1's zigzag), the insurance cost (CAGR gap to holding / mean loss avoided per
 fall) and insure-1's pooled premium. Side table: PUT, BXM, CLL, VXTH on their own windows.
-Raw index levels stay in the data cache (CBOE terms); only statistics go to
+Raw index levels stay in the data cache (P10 terms); only statistics go to
 research/results/insure-3.md. Nothing after 2025-10-31 is parsed. tries.md rows are written once.
 """
 
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -31,7 +32,7 @@ import harness  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import YAHOO_1D_PIN  # noqa: E402
+from snaps import YAHOO_1D_PIN, p10_folder  # noqa: E402
 
 from grimstrade.data import ETF, Bar  # noqa: E402
 
@@ -56,7 +57,7 @@ TRIES = harness.RESEARCH / "tries.md"
 # --- parsing (untrusted downloads, data only) ---
 
 
-def parse_cboe(text: str, last: date = LAST) -> dict[date, float]:
+def parse_p10(text: str, last: date = LAST) -> dict[date, float]:
     out: dict[date, float] = {}
     for line in text.splitlines()[1:]:
         cells = line.split(",")
@@ -304,7 +305,8 @@ def calendar_sharpe(r: np.ndarray, days: Sequence[date]) -> float:
 def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any]]:
     root = cache_root()
     raw = root / RAW
-    cboe = {n: parse_cboe((raw / "cboe" / f"{n}.csv").read_text()) for n in ("PPUT", *SIDE)}
+    sub = p10_folder()
+    p10 = {n: parse_p10((raw / sub / f"{n}.csv").read_text()) for n in ("PPUT", *SIDE)}
     tr_y = parse_yahoo(json.loads((raw / "yahoo" / "SP500TR.json").read_text()))
     yd = root / YAHOO_1D_PIN
     gspc = parse_yahoo(json.loads((yd / "^GSPC.json").read_text()))
@@ -327,7 +329,7 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
         "from": common[0], "to": common[-1],
     }  # fmt: skip
     # warm-up sessions: the TR index's own days before BASE; window: PPUT's days
-    pput = cboe["PPUT"]
+    pput = p10["PPUT"]
     win = sorted(d for d in pput if BASE <= d <= LAST)
     warm = sorted(d for d in tr if WARM <= d < BASE)
     full = warm + win
@@ -350,7 +352,7 @@ def load() -> tuple[list[date], dict[str, np.ndarray], np.ndarray, dict[str, Any
         "trend@cash0": rule, "mix@cash0": mix(days, rule, r_pp),
     }  # fmt: skip
     for n in SIDE:
-        lv = cboe[n]
+        lv = p10[n]
         first = max(SIDE_FIRST.get(n, min(lv)), min(lv))
         # first full month: from the last session of the month the index starts in
         nxt = date(first.year + first.month // 12, first.month % 12 + 1, 1)
@@ -421,6 +423,17 @@ def subset(ff: Sequence[Fall], names: Sequence[str], label: str) -> str:
     return f"| {label} | {len(ff)} | " + " | ".join(cells) + " |"
 
 
+def logged(var: str, text: str) -> bool:
+    """Whether variant `var` already has a row in tries.md. The `p10-` baselines were first logged
+    under the source's own prefix (tries.md naming note, 2026-12-08), so any `<prefix>-<rest>`
+    with the same rest counts as logged: rows are written once."""
+    if f"| {var} |" in text:
+        return True
+    if var.startswith("p10-"):
+        return re.search(rf"\| [a-z0-9]+-{re.escape(var[4:])} \|", text) is not None
+    return False
+
+
 def tries_rows(days: list[date], s: dict[str, np.ndarray], chk: dict[str, Any]) -> list[str]:
     now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
     spec = [
@@ -428,12 +441,12 @@ def tries_rows(days: list[date], s: dict[str, np.ndarray], chk: dict[str, Any]) 
         ("tsmom12-spx-tr-bills@insure3", "trend", "robustness", f"{chk['trend_flips_yr']:.2f}"),
         ("tsmom12-spx-tr-cash0@insure3", "trend@cash0", "robustness",
          f"{chk['trend_flips_yr']:.2f}"),
-        ("cboe-pput@insure3", "PPUT", "baseline", "12.00"),
+        ("p10-pput@insure3", "PPUT", "baseline", "12.00"),
         ("mix50-tsmom12-pput-bills@insure3", "mix", "robustness", "-"),
         ("mix50-tsmom12-pput-cash0@insure3", "mix@cash0", "robustness", "-"),
     ]  # fmt: skip
     for n in SIDE:
-        spec.append((f"cboe-{n.lower()}@insure3", n, "baseline", "12.00"))
+        spec.append((f"p10-{n.lower()}@insure3", n, "baseline", "12.00"))
     out = []
     for var, key, kind, turn in spec:
         r = s[key]
@@ -509,7 +522,7 @@ def main() -> None:
     OUT.write_text("\n".join(md))
     print("\n".join(md))
     text = TRIES.read_text()
-    new = [r for r in tries_rows(days, s, chk) if f"| {r.split(' | ')[2]} |" not in text]
+    new = [r for r in tries_rows(days, s, chk) if not logged(r.split(" | ")[2], text)]
     if new:
         with TRIES.open("a") as f:
             f.write("\n".join(new) + "\n")

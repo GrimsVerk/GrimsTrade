@@ -86,7 +86,7 @@ URL: https://arxiv.org/abs/1909.10957
 Wood, K., Roberts, S., Zohren, S. (2022). Journal of Financial Data Science, Winter 2022. arXiv 2105.13727 (v3, Dec 2021).
 URL: https://arxiv.org/abs/2105.13727 (PDF https://arxiv.org/pdf/2105.13727v3)
 
-- Sample: 50 liquid continuous futures (commodities, equities, fixed income, FX), Pinnacle CLC data, 1990-2020, daily. Expanding-window walk-forward: train/validate on 1990-1995, test 1995-2000, then expand by five years, re-tune and test the next five years. Results averaged over test windows 1995-2020.
+- Sample: 50 liquid continuous futures (commodities, equities, fixed income, FX), a paid futures-data vendor's data, 1990-2020, daily. Expanding-window walk-forward: train/validate on 1990-1995, test 1995-2000, then expand by five years, re-tune and test the next five years. Results averaged over test windows 1995-2020.
 - Method: a Gaussian-process online changepoint detector (lookback 10 to 252 days) feeds a changepoint location and severity score into an LSTM "Deep Momentum Network" that sizes long/short positions with a Sharpe-ratio loss. Long-short, volatility-scaled.
 - Claim (Exhibit 3, raw signal, before costs): Long Only Sharpe 0.44; MACD 0.77; TSMOM 0.94; LSTM without CPD 1.62; LSTM with CPD 2.04 (21-day lookback), 2.08 (63-day), 2.16 (lookback re-tuned). "The addition of the CPD module leads to an improvement in Sharpe ratio of one-third"; in 2015-2020 the average improvement is 70% for the 21-day lookback.
 - Costs (Appendix C): the main results ignore costs. With costs added, "Our strategy outperforms classical strategies for transaction costs of up to 2 basis points, at which point it rapidly deteriorates, due to the fast reverting component." Longer CPD windows become better as costs rise.

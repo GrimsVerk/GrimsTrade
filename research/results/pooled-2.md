@@ -33,8 +33,8 @@ All 29 non-equity: `e4` +0.002 (0.024, z +0.08); `vt-own-70-x` +0.009 (0.015, z 
 | costs x2 (COM8) | COM8 | -0.033 | +0.052 |
 | FX signal on spot only | judged | +0.019 | -0.006 |
 | FX signal on spot only (FX9) | FX9 | +0.030 | -0.044 |
-| GOV10 gap 3 (strict OECD publication) | judged | +0.001 | -0.013 |
-| GOV10 gap 3 (strict OECD publication) (GOV9) | GOV9 | -0.007 | +0.014 |
+| GOV10 gap 3 (strict publisher A publication) | judged | +0.001 | -0.013 |
+| GOV10 gap 3 (strict publisher A publication) (GOV9) | GOV9 | -0.007 | +0.014 |
 
 ## Drift-matched null (100 i.i.d. walks with each series' own mean and sd)
 

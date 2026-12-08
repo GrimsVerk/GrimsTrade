@@ -31,12 +31,12 @@ from snaps import (  # noqa: E402
     DATA_LONG3_YAHOO_PIN,
     DATA_LONG4_ALFRED_PIN,
     DATA_LONG4_FRENCH_PIN,
-    DATA_WIDE2_YALE_PIN,
     FRENCH_GSY_PIN,
     FRENCH_PIN,
     INSURE2_RAW_PIN,
     SHILLER_PIN,
     YAHOO_1D_PIN,
+    p1_file,
 )
 
 RESULTS = HERE.parent / "results"
@@ -235,7 +235,7 @@ def load_schwert(root: Path) -> list[Item]:
     ]
 
 
-NBER = {
+P15_SERIES = {  # publisher D (private dataset P15), chapter XI
     "m11005a": ("US railroads (Macaulay)", [("1857-1870", 1857, 1870), ("1871-1929", 1871, 1929)]),
     "m11007": ("US NYSE common stocks (Frickey)", [("1902-1923", 1902, 1923)]),
     "m11012a": ("GB industrial shares (end month)", [("1867-1914", 1867, 1914)]),
@@ -254,15 +254,15 @@ NBER = {
 }
 
 
-def load_nber(root: Path) -> list[Item]:
+def load_p15(root: Path) -> list[Item]:
     import e4indep1_data as ed
 
     out = []
-    for sid, (name, pers) in NBER.items():
-        f = root / "e4-indep-1/nber" / f"{sid}.dat"
+    for sid, (name, pers) in P15_SERIES.items():
+        f = root / ed.rect_dir() / f"{sid}.dat"
         if not f.exists():
             continue
-        d = ed.parse_nber(f.read_text())
+        d = ed.parse_p15(f.read_text())
         refs: list[tuple[str, bool]] = []
         if sid in ("m11005a", "m11025a", "m11007"):
             refs = [
@@ -273,7 +273,7 @@ def load_nber(root: Path) -> list[Item]:
             refs = [("BoE|share index (spliced)|M", False)]
         out.append(
             Item(
-                "NBER ch. XI",
+                "publisher D ch. XI",
                 f"{sid} {name}",
                 "M",
                 "price",
@@ -538,7 +538,7 @@ def load_long_x(root: Path) -> list[Item]:
     return out
 
 
-def load_oecd_shares(root: Path) -> list[Item]:
+def load_puba_shares(root: Path) -> list[Item]:
     import long_x as lx
 
     out = []
@@ -549,7 +549,7 @@ def load_oecd_shares(root: Path) -> list[Item]:
         lev = {ym(d.year, d.month): v for d, v in s}
         out.append(
             Item(
-                "OECD MEI",
+                "publisher A",
                 f"share prices {cc} (monthly avg)",
                 "M",
                 "price",
@@ -767,19 +767,18 @@ def december(it: Item, group: str, name: str) -> Item:
     return Item(group, name, "A", "price", lev, [("all", 0, 3000)])
 
 
-def load_yale(root: Path) -> list[Item]:
+def load_p1(root: Path) -> list[Item]:
     import datawide2 as dw
     import xlrd
 
-    y = root / DATA_WIDE2_YALE_PIN
-    sh = xlrd.open_workbook(str(y / "SPSENYSE18651917ind.xls")).sheet_by_index(0)
+    sh = xlrd.open_workbook(str(root / p1_file("spse_index"))).sheet_by_index(0)
     a = dw.parse_spse_nyse([sh.row_values(i) for i in range(sh.nrows)])
-    ny = dw.parse_yale_nyse((y / "Price-Weighted-Index-Returns-2020-08-20.xls").read_text())
-    note = "Yale ICF: screen statistic only (owner ruling on the terms pending)"
+    ny = dw.parse_p1_nyse((root / p1_file("nyse_index")).read_text())
+    note = "P1: screen statistic only (owner ruling on the terms pending)"
     return [
         Item(
-            "Yale ICF",
-            "NYSE 1815-1925 (GIP)",
+            "P1",
+            "NYSE 1815-1925 (P1)",
             "M",
             "price",
             dict(zip(ny.months, ny.level, strict=True)),
@@ -788,7 +787,7 @@ def load_yale(root: Path) -> list[Item]:
             note=note,
         ),
         Item(
-            "Yale ICF",
+            "P1",
             "NYSE (SPSE comparison, USD)",
             "M",
             "price",
@@ -797,7 +796,7 @@ def load_yale(root: Path) -> list[Item]:
             note=note,
         ),
         Item(
-            "Yale ICF",
+            "P1",
             "St Petersburg SE (USD)",
             "M",
             "price",
@@ -816,20 +815,20 @@ def load_pooled_indices(root: Path) -> list[Item]:
 LOADERS: list[tuple[str, Callable[[Path], list[Item]]]] = [
     ("Shiller", load_shiller),
     ("Schwert", load_schwert),
-    ("NBER", load_nber),
+    ("publisher D", load_p15),
     ("BoE", load_boe),
     ("Norges Bank", load_norges),
     ("SNB", load_snb),
     ("AQR", load_aqr),
     ("datahub gold", load_gold),
     ("data-long-3", load_long_x),
-    ("OECD MEI", load_oecd_shares),
+    ("publisher A", load_puba_shares),
     ("French intl", load_french_intl),
     ("French US", load_french_us),
     ("Yahoo", load_yahoo),
     ("Damodaran", load_damodaran),
     ("JST", load_jst),
-    ("Yale ICF", load_yale),
+    ("P1", load_p1),
 ]
 
 

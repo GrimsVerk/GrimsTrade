@@ -57,7 +57,7 @@ titles, first dated 2004-01-05, and the item count, 3,209). Read after review: t
 - **Y1 `temperature-premium`** (climate science x long-run risk). A warmer-than-recent-climate
   year is news that the climate is shifting faster, which raises expected damage to future
   output. If that risk is priced (Bansal, Kiku and Ochoa, "Price of long-run temperature shifts
-  in capital markets", NBER 2016, sample to about 2012 `[memory]`; Balvers, Du and Zhao,
+  in capital markets", NBER working paper 2016, sample to about 2012 `[memory]`; Balvers, Du and Zhao,
   Journal of Banking and Finance 2017, temperature shocks raise the cost of equity, sample to
   about 2015 `[memory]`), a warm shock lowers stock prices when it lands and raises the equity
   premium after it: SPY should earn more in the months after a warm shock. Dose: the 12-month
@@ -91,7 +91,7 @@ titles, first dated 2004-01-05, and the item count, 3,209). Read after review: t
   1997), is high: crash timing as an interaction of a trigger and the susceptible stock.
 - **Y6 `smoke-cognition`** (environmental health). Fine-particle pollution in New York lowers
   same-day S&P 500 returns through traders' cognition and mood (Heyes, Neidell and Saberian,
-  NBER 2016, sample 2003-2015 `[memory]`). Dose: daily PM2.5 at Manhattan monitors (EPA
+  NBER working paper 2016, sample 2003-2015 `[memory]`). Dose: daily PM2.5 at Manhattan monitors (EPA
   pre-generated daily files, keyless).
 - **Y7 `winter-light`** (photobiology / chronobiology). Seasonal affective disorder raises risk
   aversion as nights lengthen (Kamstra, Kramer and Levi, American Economic Review 2003), the

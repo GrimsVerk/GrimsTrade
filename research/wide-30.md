@@ -7,7 +7,7 @@ change to the gym, the daily runner or the live strategies. Train only: no bar o
 
 Fields already mined are left out (the headers of `wide-1` .. `wide-29`; wide-27 lists them in
 full, wide-28 and wide-29 added theirs). Not redone: `patent-surge`, `strike-idleness`,
-`crackdown-shock`, `approval-mood`, `margin-leverage`, Yale ICF, ParlGov, NBER, BLS, W36-W46.
+`crackdown-shock`, `approval-mood`, `margin-leverage`, P1, ParlGov, publisher D, BLS, W36-W46.
 
 **New fields tonight**: accounting (payout policy), household finance (consumer credit),
 gambling economics, bankruptcy law, asset management (fund flows).
@@ -40,7 +40,7 @@ script; nothing read) and the cache listing.
 | Q2 `card-credit` | revolving credit growth as stretched households (household finance) | pass (b) | with controls | 1 | 1 | 0 | 1 | 1 | 1 | -1 | 4 | **data blocked** (FRED: no connection from the script; latest vintage revised) |
 | Q3 `jackpot-speculation` | big lottery jackpots pull retail gamble demand from lottery stocks (gambling economics) | pass (a) | pass | 1 | 1 | 0 | **0** at index level (lottery-type stocks only) | 1 | 1 | 0 | - | filtered (reach, no keyless jackpot history) |
 | Q4 `bankruptcy-filings` | business filing waves as distress premium (bankruptcy law) | pass (b) | with controls | 1 | 1 | 0 | 0 (quarterly PDF tables, no script-readable monthly series) | 1 | 1 | -1 | - | filtered (data) |
-| Q5 `fund-flows` | equity fund outflows as forced selling (asset management) | pass (b) | fail without strong controls (flows chase returns) | 1 | 1 | 0 | 0 (ICI monthly data under terms, not keyless) | 0 | 1 | -1 | - | filtered (data, F2) |
+| Q5 `fund-flows` | equity fund outflows as forced selling (asset management) | pass (b) | fail without strong controls (flows chase returns) | 1 | 1 | 0 | 0 (P7 monthly data under terms, not keyless) | 0 | 1 | -1 | - | filtered (data, F2) |
 
 **Picked by the rule.** Q1 scores highest (5) and its data are cached (Shiller, 2026-11-12),
 dated with four months of slack for interpolated, late-reported earnings. **Gated: Q1 as W47

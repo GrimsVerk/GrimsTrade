@@ -15,7 +15,7 @@ but over 2006-2025 it did not pay for itself even with 2020 (23 log pts behind t
 4 points of growth a year against `tsmom12` (Sharpe d -0.31, z -2.32). By the card: "rests on
 one crash" (kill 4), for both forms. Not a pick (z -0.42 against the bar's 4.70).**
 
-The overlay is CBOE VXTH's VIX-call sleeve: VXTH's daily return minus the S&P 500 total return's
+The overlay is P10 VXTH's VIX-call sleeve: VXTH's daily return minus the S&P 500 total return's
 (VXTH holds about 1% in one-month 30-delta VIX calls when VIX is 15-30, 0.5% at 30-50, none
 otherwise). V1 adds it to `tsmom12` every session; V2 holds VXTH while trend is in and bills
 while out (insure-4's shape, VIX calls in place of puts).
@@ -98,9 +98,9 @@ alone: in at the peak, share avoided below 0.5): 2010, 2011, 2018, 2020, 2022 H1
 - **Order of steps.** Card pushed (5d349d1), then script and tests pushed (5ab2acc), then the
   one run (017fc6f). The post-hoc check above was run after and is labelled so. Review fix
   (after the run): the results file's VIX levels at each fall's peak are now shown as VXTH's
-  weight bands, not raw closes (CBOE terms); the script was re-run for that, every other line of
+  weight bands, not raw closes (P10 terms); the script was re-run for that, every other line of
   the results file is unchanged and no tries row was added.
-- **Data and terms.** As insure-3: raw CBOE and Yahoo levels stay in the git-ignored cache; only
+- **Data and terms.** As insure-3: raw P10 and Yahoo levels stay in the git-ignored cache; only
   statistics are committed.
 
 ## Count and bar

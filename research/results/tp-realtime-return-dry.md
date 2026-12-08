@@ -4,7 +4,7 @@ Lane tp-rt-gate-1, card `research/cards/tp-rt-gate-1.md`; produced by `research/
 
 ## Dry run (counts and dose checks)
 
-| Country | RT TP10 | months abs RT > 5 pp | RT mean / SD (pp) | FS mean / SD | dose D | bond excess (OECD) | gate rows |
+| Country | RT TP10 | months abs RT > 5 pp | RT mean / SD (pp) | FS mean / SD | dose D | bond excess (publisher A) | gate rows |
 |---|---|---:|---|---|---|---|---:|
 | CA | 1995-12 .. 2025-09 | 2 | +0.88 / 1.43 | +1.21 / 1.07 | 1995-12 .. 2025-09 | 1955-02 .. 2025-09 | 344 (1995-12 .. 2024-07) |
 | CH | 1997-12 .. 2025-07 | 0 | -0.25 / 0.87 | +1.00 / 0.93 | 1997-12 .. 2025-07 | 1972-02 .. 2025-08 | 319 (1997-12 .. 2024-06) |

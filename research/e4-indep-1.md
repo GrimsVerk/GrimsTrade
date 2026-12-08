@@ -59,17 +59,17 @@ tick-tier-1 (the same series).
 | Candidate (keyless) | Used? | Independent of the 41? | Verdict |
 |---|---|---|---|
 | Shiller / Cowles US monthly 1871-1926 | no | same market, earlier years: yes in time | **used (P4)** |
-| NBER Macrohistory ch. XI: GB industrial shares 1867-1914, 1919-34; Germany 1870-1913, 1924-35; France 1899-1914, 1919-39 | no | before 1927-07: yes in time; GB/DE/FR after 1966 are in the 41 | **used (P4), cut at 1927-06** |
-| NBER US railroad stocks m11005a 1857-1929 (m11005 from 1855) | no | from 1871 the same US market and years as Cowles; **1857-01..1870-12 (168 monthly levels, no gap, cached) overlaps neither Shiller nor the 41** | not used: missed when the card was written (review of #198). About 14 US years, so a US-only pool before 1871 is still unspent |
-| Goetzmann-Ibbotson-Peng NYSE 1815-1925 (Yale ICF) | no | 1815-1870 would overlap nothing scored | **not checked** (probably keyless; not fetched or verified tonight) |
-| NBER Frickey 1902-23, Dow-Jones 1897- | no | same US market and years as Cowles | not used (duplicate) |
+| publisher D ch. XI: GB industrial shares 1867-1914, 1919-34; Germany 1870-1913, 1924-35; France 1899-1914, 1919-39 | no | before 1927-07: yes in time; GB/DE/FR after 1966 are in the 41 | **used (P4), cut at 1927-06** |
+| publisher D US railroad stocks m11005a 1857-1929 (m11005 from 1855) | no | from 1871 the same US market and years as Cowles; **1857-01..1870-12 (168 monthly levels, no gap, cached) overlaps neither Shiller nor the 41** | not used: missed when the card was written (review of #198). About 14 US years, so a US-only pool before 1871 is still unspent |
+| P1 NYSE 1815-1925 (P1) | no | 1815-1870 would overlap nothing scored | **not checked** (probably keyless; not fetched or verified tonight) |
+| publisher D Frickey 1902-23, Dow-Jones 1897- | no | same US market and years as Cowles | not used (duplicate) |
 | French international country files, 1975- | DK, FI, IE, NO, SE never | new markets, same years as the 41 | **used as secondary (N5)**; the other 16 countries are in the 41 |
 | French US sector / style portfolios, 1926- | no | same market and years as the 10 industries | not independent |
 | JST Macrohistory, annual 1870-2020 | yes (tsmom12 only, insure-1870-1) | annual: cannot carry the 1/3/6-month legs | not usable |
 | data-long-3 commodities, PPI 1913-1926 | no (pooled-2 scored from 1927) | yes in time | not a test of the equity lead (commodities already -0.019); only aggregates exist before 1926 |
 | data-long-4 equity yields, CPI, policy rates | no | n/a | not price series |
 
-Download: NBER files, 0.2 MB (local cache `e4-indep-1/nber/`, not committed). Everything else
+Download: publisher D files, 0.2 MB (local cache `e4-indep-1/<P15 folder>/`, not committed). Everything else
 was already cached.
 
 ## (2) Card in short
@@ -90,9 +90,9 @@ are less correlated across markets than the c = 0.3 assumed.
 | Market | Scored years | `tsmom12` Sharpe | `e4` Sharpe | d |
 |---|---:|---:|---:|---:|
 | US (Shiller, g 1) | 55.3 | +0.412 | +0.358 | -0.054 |
-| GB (NBER, g 0) | 50.8 | +0.394 | +0.490 | +0.096 |
-| DE (NBER, g 1) | 42.8 | +0.541 | +0.280 | -0.262 |
-| FR (NBER, g 0 / 1) | 21.8 | +0.355 | +0.314 | -0.040 |
+| GB (publisher D, g 0) | 50.8 | +0.394 | +0.490 | +0.096 |
+| DE (publisher D, g 1) | 42.8 | +0.541 | +0.280 | -0.262 |
+| FR (publisher D, g 0 / 1) | 21.8 | +0.355 | +0.314 | -0.040 |
 | **P4 (deciding)** | 171 | | | **-0.065** (SE 0.041, z -1.59, upper +0.002): **contradicted** |
 | DK | 35.8 | +0.709 | +0.699 | -0.010 |
 | FI | 36.8 | +0.568 | +0.615 | +0.048 |

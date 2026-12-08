@@ -204,7 +204,7 @@ Source = Callable[[str, date, Get], list[Bar]]
 SOURCES: dict[str, list[tuple[Source, str]]] = {
     "BTC": [(kraken, "XBTUSD"), (coinbase, "BTC-USD")],
     "ETH": [(kraken, "ETHUSD"), (coinbase, "ETH-USD")],
-    # One source only: Stooq, the fallback until 2026-12-07, is disallowed by its robots.txt and
+    # One source only: P9, the fallback until 2026-12-07, is disallowed by its robots.txt and
     # was removed (DECISIONS, 2026-12-07). Yahoo failing is a problem line; nothing else is asked.
     "SPY": [(yahoo, "SPY")],
     "QQQ": [(yahoo, "QQQ")],
@@ -216,7 +216,7 @@ SOURCES: dict[str, list[tuple[Source, str]]] = {
 def licensed_sources(daily: Source) -> dict[str, list[tuple[Source, str]]]:
     """The sources with the market-data secret set (data-exit-1, docs/data-sources.md): crypto
     from the exchanges as before, each ETF from the licensed vendor's `daily` only. No Yahoo, no
-    Stooq (robots.txt disallows both for scripts)."""
+    P9 (robots.txt disallows both for scripts)."""
     return {
         sym: [s for s in SOURCES[sym] if s[0] in (kraken, coinbase)]
         if UNIVERSE[sym] == CRYPTO

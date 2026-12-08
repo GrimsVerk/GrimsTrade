@@ -9,7 +9,7 @@ before any number). Tables: [`results/insure-4.md`](results/insure-4.md). Code:
 
 ## The answer on one screen
 
-**Rule: when `tsmom12` says in, hold the S&P 500 as CBOE's PPUT (index plus a monthly 5%
+**Rule: when `tsmom12` says in, hold the S&P 500 as P10's PPUT (index plus a monthly 5%
 out-of-the-money put); when out, bills. It is worse than `tsmom12` on Sharpe (0.47 against
 0.58, paired z -1.67: "worse than `tsmom12`" by the card's rule, just past the -1.645 line) and
 far from the bar (z >= 4.70). It does add the fast-crash cover trend lacks and has by far the
@@ -76,7 +76,7 @@ alone +0.06 (z +0.70), against holding -0.03 (z -0.26): no difference shown.
 - **Order of steps.** Card pushed (a33e2ed), then script and tests pushed (c35d99b), then the
   one run (ab284f2). The one-line diagnostic above was computed after the run and is labelled
   so. insure3.py gained one line (`chk["pos"]`, the window positions); its results are unchanged.
-- **Data and terms.** As insure-3: raw CBOE and Yahoo levels stay in the git-ignored cache;
+- **Data and terms.** As insure-3: raw P10 and Yahoo levels stay in the git-ignored cache;
   only statistics are committed.
 
 ## Count and bar

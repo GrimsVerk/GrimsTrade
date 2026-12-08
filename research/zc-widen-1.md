@@ -61,8 +61,8 @@ interpolated par input to 2e-14 pp (an algebraic self-check of the strip, not a 
 | Overlap (month-end) | months | level corr | change corr | mean diff pp |
 |---|---:|---:|---:|---:|
 | JP zero 5y vs MoF par 5y (continuous) | 627 | 0.9999 | 0.9980 | +0.007 |
-| JP zero 5y vs Riksbank JP 5y benchmark (zc-curve-1 cache; third-party, compounding unknown) | 477 | 0.9987 | 0.9745 | +0.023 |
-| MoF par 5y (continuous) vs Riksbank JP 5y benchmark | 477 | 0.9989 | 0.9751 | +0.014 |
+| JP zero 5y vs P11 JP 5y benchmark (zc-curve-1 cache; third-party, compounding unknown) | 477 | 0.9987 | 0.9745 | +0.023 |
+| MoF par 5y (continuous) vs P11 JP 5y benchmark | 477 | 0.9989 | 0.9751 | +0.014 |
 
 Pricing check (the zc-curve-1 artefact): the duration-neutral 10y-5y trade (`zccurve1.trade`,
 cash at the bootstrapped 1-year zero for both, 1986-08 .. 2025-09, 470 months) priced on the

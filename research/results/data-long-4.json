@@ -782,7 +782,7 @@
     "n": 148,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 693,
     "start": "1968-01"
@@ -793,7 +793,7 @@
     "start": "1976-04"
    },
    "unbroken_from": "1976-04",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9544,
     "from": "1976-04",
     "max_abs_gap": 28.67,
@@ -810,7 +810,7 @@
     "n": 87,
     "start": "1934"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 837,
     "start": "1956-01"
@@ -821,7 +821,7 @@
     "start": "1960-07"
    },
    "unbroken_from": "1960-07",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9924,
     "from": "1960-07",
     "max_abs_gap": 3.032,
@@ -838,7 +838,7 @@
     "n": 151,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 315,
     "start": "1999-07"
@@ -849,7 +849,7 @@
     "start": "1946-01"
    },
    "unbroken_from": "1946-01",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.984,
     "from": "1999-07",
     "max_abs_gap": 1.385,
@@ -866,7 +866,7 @@
     "n": 145,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 789,
     "start": "1960-01"
@@ -877,7 +877,7 @@
     "start": "1948-07"
    },
    "unbroken_from": "1948-07",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.8791,
     "from": "1960-01",
     "max_abs_gap": 7.57,
@@ -894,7 +894,7 @@
     "n": 151,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 477,
     "start": "1986-01"
@@ -905,7 +905,7 @@
     "start": "1946-01"
    },
    "unbroken_from": "1946-01",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9979,
     "from": "1986-01",
     "max_abs_gap": 1.633,
@@ -922,7 +922,7 @@
     "n": 124,
     "start": "1879"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 282,
     "start": "2002-04"
@@ -933,7 +933,7 @@
     "start": "1946-01"
    },
    "unbroken_from": "2016-09",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9263,
     "from": "2006-03",
     "max_abs_gap": 0.64,
@@ -950,7 +950,7 @@
     "n": 150,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 561,
     "start": "1979-01"
@@ -961,7 +961,7 @@
     "start": "1986-03"
    },
    "unbroken_from": "1986-03",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9936,
     "from": "1986-03",
     "max_abs_gap": 4.42,
@@ -973,7 +973,7 @@
   },
   "NZ": {
    "gaps": 0,
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 622,
     "start": "1973-12"
@@ -984,7 +984,7 @@
     "start": "1985-01"
    },
    "unbroken_from": "1985-01",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9391,
     "from": "1985-01",
     "max_abs_gap": 34.03,
@@ -1001,7 +1001,7 @@
     "n": 151,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 525,
     "start": "1982-01"
@@ -1012,7 +1012,7 @@
     "start": "1946-01"
    },
    "unbroken_from": "1946-01",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9576,
     "from": "1982-01",
     "max_abs_gap": 19.82,
@@ -1029,7 +1029,7 @@
     "n": 151,
     "start": "1870"
    },
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 735,
     "start": "1964-06"
@@ -1040,7 +1040,7 @@
     "start": "1954-07"
    },
    "unbroken_from": "1954-07",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9876,
     "from": "1964-06",
     "max_abs_gap": 5.36,
@@ -1052,7 +1052,7 @@
   },
   "XM": {
    "gaps": 0,
-   "oecd3m": {
+   "puba3m": {
     "end": "2025-09",
     "n": 381,
     "start": "1994-01"
@@ -1063,7 +1063,7 @@
     "start": "1999-01"
    },
    "unbroken_from": "1999-01",
-   "vs_oecd3m": {
+   "vs_puba3m": {
     "corr": 0.9852,
     "from": "1999-01",
     "max_abs_gap": 1.363,

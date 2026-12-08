@@ -57,7 +57,7 @@ Families, members and matched holdings (the plain index fund an investor would h
 equal weight of those members' matched holdings in the same month (so the comparison follows
 membership). Each member is also shown alone.
 
-Context, not families: CBOE BXM (buy-write) and PUT (put-write) indexes from the keyless CBOE
+Context, not families: P10 BXM (buy-write) and PUT (put-write) indexes from the keyless P10
 files (BXM from 2002-04, PUT daily from 2007-02; the PUT file's earlier years are a handful of
 scattered points, not usable), against VFINX. Index = paper: no fees, no costs.
 
@@ -112,7 +112,7 @@ Per family composite and per member, over its live months to 2025-10:
    and over the family composite's live months; correlation of the factor with the family's
    active return (composite minus matched); the code's kept = family IR / today's Sharpe in S
    (a second view; the write-up's h uses the printed Sharpe and the live counterpart above).
-7. CBOE indexes: Sharpe, gap to VFINX, correlation, drawdowns, over the file and after 2007-06.
+7. P10 indexes: Sharpe, gap to VFINX, correlation, drawdowns, over the file and after 2007-06.
 
 ## Reading rules (fixed now; descriptive, no pass or fail)
 

@@ -285,7 +285,7 @@ def test_scanner_catches_the_patterns() -> None:
         "g = root / 'yahoo-1d' / name\n"
         "h = root / 'french' / '2026-11-12' / 'F.zip'\n"
         "i = 'shiller/2026-11-12/ie_data.xls'\n"
-        "j = root / 'cboe/2026-11-12/VIX_History.csv'\n"
+        "j = root / 'damodaran/2026-11-18/histretSP.xls'\n"
         "k = ('fear-greed', '2026-11-12', 'fng.json')\n"
         "l = root.joinpath('philly-rtdsm', '2026-11-12')\n"
         "m = 'data-long-4/french/2026-11-24/F.zip'\n"

@@ -37,7 +37,7 @@ Candidates weighed (the brief named three kinds):
 | **Curve carry** (this card) | **`ts-carry`** (Koijen, Moskowitz, Pedersen, Vrugt, JFE 2018: carry predicts returns in every asset class, government bonds and curve positions included; Brooks and Moskowitz, "Yield curve premia", 2017 working paper: carry and value predict level and slope returns across countries; both from memory, not re-read for this card) | none new: the curves are cached, and carry is a function of the same curve the outcome is priced on | the one dose with a direct, signed prediction **for this outcome** (a curve position's expected excess return), documented across countries; no new data source to get wrong |
 | Curve value (slope against its own past) | `ts-carry`'s family (value is the sibling signal in the same papers) | none new | kept as a shown cell; carry is the papers' main signal and is in return units |
 | Supply / maturity of government debt (Greenwood and Vayanos 2014) | W69 `debt-breadth` (preferred-habitat supply) | monthly or quarterly debt maturity by country: no keyless cross-country source found in the cache; BIS debt securities would be quarterly, not as-known | data not at hand; parked |
-| Business cycle (unemployment gap, CLI) | W38 `consumption-cycle` / W71 | OECD series via FRED (cached for some countries) | the sign for a 5y-10y **curve** position is not clear in the literature (counter-cyclical premia raise level returns; the split between 5y and 10y is not predicted) |
+| Business cycle (unemployment gap, CLI) | W38 `consumption-cycle` / W71 | publisher A series via FRED (cached for some countries) | the sign for a 5y-10y **curve** position is not clear in the literature (counter-cyclical premia raise level returns; the split between 5y and 10y is not predicted) |
 
 **Mechanism assignment: counted under `ts-carry`'s mechanism (carry; no new mechanism).** The
 dose is carry in its published form, on a new instrument (a curve position) and a new panel; it
@@ -141,7 +141,7 @@ the month-m yields at both ends (coupon accrual, no roll-down), relative within 
 same rule, rows, controls, fit and shifted calendars (k 25..103); DE's 5y/10y benchmarks and
 NO's spliced par series as zc-curve-1 built them. Pass: b > 0, DK t >= 2, rank <= 2 of 41
 shifted (and of 41 IAAFT, seed 7678, if its acf >= 0.8). A W76 pass with an R76 fail is dead.
-R76 has its own data faults (benchmark switches in the Riksbank series, DE rounding to 1990):
+R76 has its own data faults (benchmark switches in the P11 series, DE rounding to 1990):
 the par sample is a different instrument, so a fail is read as "not replicated", not as a
 pricing artefact. If W76 fails, R76 is not run (sample kept for a future carry card).
 

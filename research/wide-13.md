@@ -47,7 +47,7 @@ its formation: post-sample 0. That is the conservative reading, applied to every
 | 8 | Flu above the seasonal norm (FluView, XLV/SPY) | **fail**: weekly public report; news, not a flow or premium | - | - | - | - | - | - | - | - | - | filtered (not loaded) |
 | 9 | Stolen coins, laundering sales (DefiLlama, ETH vs BTC) | pass (a): the date of the sales is not public | with controls (sums stolen scale with prices) | 0 | 2 | 0 | 1 | 1 | 1 | -1 | 4 | not loaded; no publication date per event (curated, back-filled), so no honest "available on" rule |
 | 10 | Chokepoint closures (PortWatch, DBC) | pass (a)/(b) | pass | 0 | 2 | 0 | 0 | 1 | 1 | 0 | 4 | under 7 years: a lead at most, no gate before 2027 (data-wide-1) |
-| 11 | Central-bank gold buying (IMF, GLD) | pass (a) | with controls (buyers paused on price spikes) | 0 | 2 | 0 | 1 | 1 | 1 | -1 | 4 | not loaded (IMF SDMX never queried) |
+| 11 | Central-bank gold buying (publisher B, GLD) | pass (a) | with controls (buyers paused on price spikes) | 0 | 2 | 0 | 1 | 1 | 1 | -1 | 4 | not loaded (publisher B SDMX never queried) |
 
 Points that decide the ranking:
 - **1 power 1:** the dose is a continuous weekly index, about 1,080 weeks with both GLD and
@@ -327,7 +327,7 @@ Rows logged in `tries.md`: 2 (`act-haven`, `failure-premium`, kind `screen`, as 
 1. **data-wide-1's sources are spent for now.** After this run no idea on the four loaded sources
    scores 5 (2: 4, 3 and 6: filtered, 4: 3 and W23 in other words, 5: 4 and W15 in other words);
    the unloaded ones (9-11) score 4 and carry data limits (no publication dates for hacks,
-   under 7 years for chokepoints, IMF gold never queried). None is worth a gate by wide-12's
+   under 7 years for chokepoints, publisher B gold never queried). None is worth a gate by wide-12's
    threshold.
 2. **The MOF daily detail is not a tradable dose** (quarterly publication); only the monthly
    total is, and its channel died as W23. Its exact quarterly publication dates are still

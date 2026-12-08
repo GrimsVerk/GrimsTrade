@@ -18,7 +18,7 @@ keeps score per strategy against the benchmarks.
 - `data.py`: `Bar`, universe, bar timing, CSV store (`data/bars/<SYM>.csv`, append-only), ETF
   distributions (`data/dividends.csv`, append-only).
   `sources.py`: keyless public fetchers (Kraken, Coinbase for crypto; Yahoo chart for ETFs, no
-  fallback: Stooq removed 2026-12-07, robots.txt).
+  fallback: P9 removed 2026-12-07, robots.txt).
 - `gym.py`: simulated broker. Event replay over bar opens/closes. Long-only, no leverage,
   fractional units, 10,000 USD start. `backtest()` makes historical decisions with the same rules.
 - `strategies/`: one file per strategy, `decide(history) -> (weights, reason)`. `LIVE` lists the ones

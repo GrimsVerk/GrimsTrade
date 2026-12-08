@@ -23,13 +23,13 @@ robots.txt read before the first fetch to each host. Loader `research/lib/zccurv
 | CH | SNB data portal API, cube `rendopar` (daily Svensson parameters of the Confederation spot curve) | zero, cont. comp. | allowed |
 | CA | Bank of Canada zero-coupon curves (`/stats/results/csv`, all dates; 0.25-30y by 0.25) | zero | allowed |
 | JP | Ministry of Finance JGB yields `jgbcme_all.csv` (daily par yields 1-40y) | par | no robots.txt (404); government open data with attribution |
-| SE | Riksbank SWEA API (no key): SEGVB2YC / 5YC / 10YC, SETB1MBENCHC, SETB3MBENCH | par (benchmarks) | api.riksbank.se has no robots.txt; www.riksbank.se's `*.xls` were not touched; calls paced 15-20 s (one 429, retried) |
-| DE | Riksbank SWEA API foreign benchmarks DEGVB5Y, DEGVB10Y | par (benchmarks) | as SE |
+| SE | P11's API (no key): SEGVB2YC / 5YC / 10YC, SETB1MBENCHC, SETB3MBENCH | par (benchmarks) | P11's API host has no robots.txt; its main site's `*.xls` were not touched; calls paced 15-20 s (one 429, retried) |
+| DE | P11's API foreign benchmarks DEGVB5Y, DEGVB10Y | par (benchmarks) | as SE |
 | NO | Norges Bank: synthetic par yields 3/5/10y and T-bills (`.xlsx`, 1985-2021-06, discontinued), generic yields (API `GOVT_GENERIC_RATES`, 2019-), zero-coupon yields (API `GOVT_ZEROCOUPON`, 2015-) | par (zero 2015-) | data.norges-bank.no allows all (`ai-train=no`, not relevant); www crawl-delay 5 s kept |
 
 Not used: **Bundesbank** (both `api.statistiken.bundesbank.de` and `www.bundesbank.de` answer
 every script request with a bot challenge, `/.enodia/challenge`; not bypassed, so Germany has no
-2-year rate and uses the Riksbank's 5y/10y benchmark series); **Statistics Canada** (bot check);
+2-year rate and uses P11's 5y/10y benchmark series); **Statistics Canada** (bot check);
 **BoJ** time-series search (form-based; MoF covers JP). The SNB's monthly cube `rendoblim` is
 the month-end curve in annual compounding (it equals exp(y) - 1 of the month-end Svensson yield
 to 0.01 pp at 1988-01, 1999-06, 2010-03, 2022-12), so the loader uses the daily parameters
@@ -59,7 +59,7 @@ uniformity the gate uses W66's cached 3-month rate for every country (the same s
 used). Coverage clears the brief's bar (>= 5 countries from about 1995), so step 2 runs.
 
 Caveats: SE, DE, JP and NO are par/benchmark yields, not zero curves (returns by the par-bond
-rebuild, no roll-down; zero curves get roll-down from the (n - 1/12) point). DE's Riksbank
+rebuild, no roll-down; zero curves get roll-down from the (n - 1/12) point). DE's P11
 series are rounded to 0.1 pp in 1987-1989 (partly 1990). BoE yields are continuously
 compounded (BoE yield-curve page, checked at review); BoC yields are treated as continuously
 compounded (convention not confirmed; the effect on a duration-neutral monthly return is a few
@@ -78,8 +78,8 @@ CH 401, DE 267, NO 191 (the dose's stale rule and W66's spans limit DE and NO, a
 Pooled within-country lag-1 acf of D 0.966: **IAAFT gates** (acf rule). D SD 0.077. The trade
 outcome y has SD 2.30% against W66's 3.86% and correlates **-0.15** with W66's y on 2,460
 common rows: a different outcome, not W66 again. Data check: monthly local unhedged 10-year
-excess from the curve vs W66's OECD rebuild correlates 0.62-0.76 (month-end vs monthly-average
-yields; CH 0.996, whose OECD series behaves like a month-end yield), as expected.
+excess from the curve vs W66's publisher A rebuild correlates 0.62-0.76 (month-end vs monthly-average
+yields; CH 0.996, whose publisher A series behaves like a month-end yield), as expected.
 
 **Result.** **W70: b -2.53% over twelve months per unit of D (-0.19% per SD of 0.077), DK t
 -2.49, 2,471 rows; rank of t 41 of 41 earlier-dose calendars and 40 of 41 IAAFT surrogates
@@ -165,12 +165,12 @@ The card guessed t in -1.5..+1.5, middle ranks, shared-phase 95% |t| 2.0-2.6, pa
 | Zero-curve countries only (CA, CH, GB), relative among them | +1.20 | +0.38 | 1203 |
 | Par countries only (DE, JP, NO, SE), relative among them | +1.86 | +0.71 | 1264 |
 
-- Riksbank benchmark series (SE, DE) follow a benchmark bond that is switched from time to time;
+- P11 benchmark series (SE, DE) follow a benchmark bond that is switched from time to time;
   a switch moves the quoted yield (maturity and issue change) and shows up as a one-month return
   jump in the par rebuild (not checked per switch).
-- DE's series come from the Riksbank's SWEA API, whose metadata names Refinitiv as the source:
-  the reuse terms for these third-party series were not checked (SE's own series are Riksbank
-  data).
+- DE's series come from P11's API, whose metadata names a commercial vendor as the source:
+  the reuse terms for these third-party series were not checked (SE's own series are the
+  publisher's own data).
 - Short rate: W66's cached 3-month rate for all (cash leg h - 1 = 1 unit for zeros), so the
   1m-3m term spread enters each trade once.
 - DE's 1987-1990 benchmark yields are rounded to 0.1 pp (controls of early rows only).

@@ -649,7 +649,7 @@ def main() -> None:
     for label, kw, sets in (
         ("costs x2", {"cost_mult": 2.0}, ("judged", "COM8")),
         ("FX signal on spot only", {"spot_signal": True}, ("judged", "FX9")),
-        ("GOV10 gap 3 (strict OECD publication)", {"gov_gap": 3}, ("judged", "GOV9")),
+        ("GOV10 gap 3 (strict publisher A publication)", {"gov_gap": 3}, ("judged", "GOV9")),
     ):
         pdx = point_D(run_specs(specs, **kw))
         for s in sets:

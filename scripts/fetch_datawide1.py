@@ -21,7 +21,7 @@ Sources (all keyless; terms in research/data-wide-1.md):
 - flu:       Delphi Epidata FluView, US national ILI, latest issue plus one early vintage (JSON).
 - hacks:     DefiLlama hacks list (JSON).
 - fdic:      FDIC BankFind bank failures since 1934 (JSON).
-- portwatch: IMF PortWatch daily chokepoint transits (2019-) (JSON pages).
+- portwatch: publisher B's port-call tracker daily chokepoint transits (2019-) (JSON pages).
 - mof:       Japan Ministry of Finance FX intervention operations (1991-) (CSV).
 - kev:       CISA Known Exploited Vulnerabilities catalogue (2021-) (CSV).
 """

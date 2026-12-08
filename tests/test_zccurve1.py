@@ -119,9 +119,9 @@ def test_parse_mof() -> None:
     assert m[date(2026, 11, 30)][10.0] == 2.7
 
 
-def test_parse_swea_and_nb() -> None:
-    sw = z.parse_swea('[{"date":"1987-01-07","value":10.78},{"date":"1987-01-08","value":null}]')
-    assert sw == {date(1987, 1, 7): 10.78}
+def test_parse_p11_and_nb() -> None:
+    sw = z.parse_p11('[{"date":"2001-03-05","value":4.25},{"date":"2001-03-06","value":null}]')
+    assert sw == {date(2001, 3, 5): 4.25}
     nb = (
         "FREQ;Frequency;TENOR;Tenor;INSTRUMENT_TYPE;Instrument Type;DECIMALS;Decimals;"
         "TIME_PERIOD;OBS_VALUE\n"

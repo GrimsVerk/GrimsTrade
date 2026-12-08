@@ -70,7 +70,7 @@ monthly from 1977.
   buying, higher TLT return the month after it is known.
 - **M4 `vault-flow`** (silo engineering: Janssen's effect, a silo's wall carries the load so the
   floor pressure saturates; object: Janssen's exponential pressure curve). Central banks' gold
-  purchases (official reserves in tonnes, IMF statistics, monthly from the 1950s) are slow,
+  purchases (official reserves in tonnes, publisher B statistics, monthly from the 1950s) are slow,
   price-insensitive and reported with a lag; claim: the larger the past year's official buying,
   the higher gold's return over the next month.
 - **M5 `insider-tell`** (signals intelligence: traffic analysis reads intent from message volume
@@ -121,7 +121,7 @@ in other words is filtered, whatever its score.
 | # | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Filter / nearest tested mechanism |
 |---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|
 | M1 `foreign-tide` | pass (a): published 6-7 weeks after the month, the flow persists and the coming months' flow is not public | with controls (foreigners chase US returns, Bohn and Tesar) | 0 | 2 | 1 (Froot, O'Connell and Seasholes' sample ends 1998) | 1 (448 monthly rows 1985-12 .. 2023-03, non-overlapping one-month outcomes) | 1 (no gate or card read TIC) | 1 (W23 `custody-selling` read foreign official custody holdings against TLT, a different flow and asset; reviewer option: 0, W23's mechanism) | -1 | **5** | **gated as W89**; nearest W23 |
-| M4 `vault-flow` | pass (a): reported with a lag, slow and persistent | with controls (some central banks buy dips) | 0 | 2 | 1 | 1 (monthly 1960s-) | 1 | 1 | -1 | 4 | **parked: data** (IMF statistics moved to a new portal in 2025; keyless history not verified today) |
+| M4 `vault-flow` | pass (a): reported with a lag, slow and persistent | with controls (some central banks buy dips) | 0 | 2 | 1 | 1 (monthly 1960s-) | 1 | 1 | -1 | 4 | **parked: data** (publisher B statistics moved to a new portal in 2025; keyless history not verified today) |
 | M5 `insider-tell` | pass (a): insiders' information | with controls (insiders buy after falls) | 0 | 2 | 1 (Lakonishok and Lee's sample ends 1995) | 0 (2006-: about 230 non-overlapping months) | 1 | 1 (W46 `ipo-heat` is issuers' timing by issuance, not open-market trades; reviewer option 0) | -1 | 4 | **parked: data** (SEC quarterly data sets, roughly 1-2 GB, and SEC's access policy asks for a contact e-mail in the User-Agent, which the lane rules forbid) |
 | M2 `auction-concession` | pass (b): an absorption premium | with controls (bid-to-cover follows yield level and volatility) | 0 | 2 | 1 (Lou, Yan and Zhang's sample ends 2008) | 0 (TLT from 2002: about 270 months) | 1 | **0**: the Grossman-Miller inventory premium on Treasuries is W9 `dealer-backlog` (dead), again W88 on the index (dead) | -1 | 3 | not gated: killed in other words |
 | M3 `foreign-duration` | pass (a) | with controls | 0 | 2 | 1 | 0 (TLT from 2002) | 1 | **0**: W23 `custody-selling` (foreign demand for Treasuries to TLT, dead, wrong sign) | -1 | 3 | not gated; shown as W89's cell 7 on the stock outcome only |

@@ -1,7 +1,7 @@
 # W93 `fear-quake`: results
 
 Card: `research/cards/wide-57.md`. Code: `research/lib/wide57.py (helpers of wide53.py)`. One real run. Inputs:
-desktop cache (Cboe VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached
+desktop cache (P10 VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached
 2026-11-12, read as cached, no new Yahoo request), read to 2025-10-31.
 
 - VIX bars 9049 (1990-01-02 .. 2025-10-31); VVIX bars 4887 (2006-03-06 .. 2025-10-31); SPY bars 8247 (1993-01-29 .. 2025-10-31)
