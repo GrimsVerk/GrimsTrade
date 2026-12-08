@@ -837,6 +837,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 stockholm-hunt-1: data hunt for post-1925 small-market stock-level data (Stockholm first; no statistic, no card); branch stockholm-hunt-1
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
