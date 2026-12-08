@@ -17,6 +17,7 @@ data value. Raw files are never committed (OWNER DATA RULE 2). Never run by test
 
 Run (from the repo root):
     python -I research/lib/tankanapi1.py manifest-existing   # register hand-fetched terms pages
+    python -I research/lib/tankanapi1.py extras              # release archive, break files
     python -I research/lib/tankanapi1.py meta                # /getMetadata for DB CO (one request)
     python -I research/lib/tankanapi1.py select              # pick the business-conditions DI codes
     python -I research/lib/tankanapi1.py data                # /getDataCode for the picked codes
@@ -57,6 +58,35 @@ TERMS_PAGES = {
     ),
     "terms/nme_aphelp_en.html": "https://www.stat-search.boj.or.jp/info/nme_aphelp_en.html",
     "terms/boj_copyright_en.htm": "https://www.boj.or.jp/en/about/copyright.htm",
+    "terms/tankan_explanation_en.htm": "https://www.boj.or.jp/en/statistics/outline/exp/tk/index.htm",
+    "terms/tankan_faqtk06.htm": "https://www.boj.or.jp/en/statistics/outline/exp/tk/faqtk06.htm",
+    "terms/tankan_extk06.htm": "https://www.boj.or.jp/en/statistics/outline/exp/tk/extk06.htm",
+    "terms/tankan_extk06a.pdf": (
+        "https://www.boj.or.jp/en/statistics/outline/exp/tk/data/extk06a.pdf"
+    ),
+    "terms/tankan_stats_index_en.htm": "https://www.boj.or.jp/en/statistics/tk/index.htm",
+    "terms/tankan_gaiyo_index_en.htm": "https://www.boj.or.jp/en/statistics/tk/gaiyo/index.htm",
+    "terms/tankan_dansa_index_en.htm": "https://www.boj.or.jp/en/statistics/tk/dansa/index.htm",
+    "terms/tankan_long_zen_index_en.htm": (
+        "https://www.boj.or.jp/en/statistics/tk/long_zen/index.htm"
+    ),
+    "terms/tankan_long_syu_index_en.htm": (
+        "https://www.boj.or.jp/en/statistics/tk/long_syu/index.htm"
+    ),
+}
+
+# Release archive and break files on www.boj.or.jp (same copyright terms as above).
+BOJ = "https://www.boj.or.jp/en/statistics/tk/"
+EXTRAS = {
+    # Summary archive pages: release dates and first-release Summary files per survey.
+    **{
+        f"release/gaiyo_{y}_index.htm": f"{BOJ}gaiyo/{y}/index.htm"
+        for y in (2001, 2006, 2011, 2016, 2021, 2026)
+    },
+    # Principal Enterprises Tankan, business-conditions DI, through the December 2003 survey.
+    "long/long_syu_cdbf0040.txt": f"{BOJ}long_syu/cdbf0040.txt",
+    # "Discontinuity in the Data", judgment-survey DIs (Apr. 2, 2009).
+    "long/dansa_tk3a.zip": f"{BOJ}dansa/tk3a.zip",
 }
 
 
@@ -97,7 +127,7 @@ def _record(rel: str, url: str, body: bytes, status: int | None = None) -> None:
 def _get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=180) as r:
-        body = r.read()
+        body: bytes = r.read()
         if r.headers.get("Content-Encoding", "").lower() == "gzip":
             body = gzip.decompress(body)
     return body
@@ -127,6 +157,11 @@ def manifest_existing() -> None:
             continue
         status = 404 if rel.startswith("robots/") else 200
         _record(rel, url, p.read_bytes(), status)
+
+
+def extras() -> None:
+    for rel, url in EXTRAS.items():
+        _fetch_to(rel, url)
 
 
 def meta() -> None:
@@ -223,6 +258,7 @@ def summary() -> None:
 if __name__ == "__main__":
     cmds = {
         "manifest-existing": manifest_existing,
+        "extras": extras,
         "meta": meta,
         "select": select,
         "data": data,
