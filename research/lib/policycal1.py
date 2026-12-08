@@ -460,6 +460,7 @@ COLUMNS = [
     "evidence_type",
     "source",
     "record_file",
+    "sha256",
     "lag_days",
     "rule_date",
     "release_minus_rule_days",
@@ -467,7 +468,19 @@ COLUMNS = [
 ]
 
 
-def write_calendar(rows: Sequence[Row], path: Path = CALENDAR) -> None:
+def pdf_digests(root: Path | None = None) -> dict[str, str]:
+    """sha256 of each cached Record PDF, from the extraction manifest."""
+    man = out_dir(root) / "manifest.jsonl"
+    return {
+        str(d["pdf"]): str(d["pdf_sha256"])
+        for d in (json.loads(x) for x in man.read_text().splitlines() if x.strip())
+    }
+
+
+def write_calendar(
+    rows: Sequence[Row], path: Path = CALENDAR, digests: dict[str, str] | None = None
+) -> None:
+    digests = digests or {}
     with path.open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(COLUMNS)
@@ -484,6 +497,7 @@ def write_calendar(rows: Sequence[Row], path: Path = CALENDAR) -> None:
                     r.evidence,
                     r.source,
                     r.record_file,
+                    digests.get(r.record_file, ""),
                     lag,
                     r.rule_date.isoformat() if r.rule_date else "",
                     diff,
@@ -738,7 +752,7 @@ def _main(argv: Sequence[str]) -> None:
         extract()
     elif cmd == "calendar":
         rows = build()
-        write_calendar(rows)
+        write_calendar(rows, digests=pdf_digests())
         calendar_summary(rows)
     elif cmd == "quality":
         quality()
