@@ -837,6 +837,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ec-industry-1 (WIDER follow-up of W114, PR #482; `research/ec-industry-1.md`): the EC industry confidence
+  indicator (Q2 - Q4 + Q5) / 3 in W114's design. **Kill-only PASS**: b -0.65 % a month per SD, DK t -4.91,
+  joint-null percentile 0.1%, calendar rank 1/41, rule (b) does not act; 11 of 11 countries b < 0. Not independent of
+  W114: doses correlate +0.65; both in one regression industry -0.55 (t -2.93), consumer -0.17 (t -1.31). Weak or
+  reversed in 1985-2005 (t -1.10 no controls, +1.01 with controls). Gate W117 (lead's call at review), counted
+  under W114's mechanism: +1 gate, no new mechanism. No count section added. Review: F2 cell ranks 3/41 (calendars wide).
+  - DEEPER (replication): W114's planned replication on the other EC countries, run with both doses.
+  - DEEPER: shared-phase joint null for the two-dose regression; as-published vintage check incl. industry.
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
@@ -2958,6 +2966,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: the EC industry confidence indicator in the same design (its own gate).
 - DONE 2026-12-08 lending-standards-1 (PR #476): gate W115 (card label WLS) `lending-standards` FAILS. Pooled US (Board SLOOS, 1990-2025) + Japan (BoJ survey, 2000-2025), net tightening dated by release, JKP excess return over the next quarter: b -1.02 % per SD, DK t -1.31, calendar rank 2/41, joint bootstrap p 0.113; US 2012-2025 t +0.86. Terms: Board public domain, BoJ API open, Bank of Canada data open (Valet) but its pages refuse scripts (tier 2), so no Canada release dates. Record `research/lending-standards-1.md`. Lead's call at review: +1 gate, +1 new mechanism (bank credit supply as a cash-flow signal; no earlier gate tests lending standards or credit supply); the summary lane recounts.
   - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
+- DONE 2026-12-08 maturity-wall-1 (PR #471; card pushed first): gate W116 `maturity-wall` FAILED, clean kill. The Board Z.1 short-term share of non-financial corporate debt against its own past five years, dated by each quarter's first listed Z.1 release, on next-year Mkt-RF with c12/c1/rv, term-spread and IP-growth controls: t -0.10, 708 rows 1965-2024, ranks 17/41 shifted and 23/41 phase; rule (b) in scope, does not act; real-time check on the 39 archived releases (2016-2026) b < 0. Z.1 revisions are large (first-release share against today corr 0.75). Lead's call: new mechanism (corporate rollover risk; not W38's, W46's or W91's); +1 gate, +1 mechanism; the summary lane recounts. Record `research/maturity-wall-1.md`.
+  - LESSON for Z.1 gates on today's vintage: on the archived rows the same gate moves from t -0.26 (real-time) to -2.05 (today's values); 39 archived release files cached under `<cache>/maturity-wall-1/z1-archive/2026-12-08/`.
 
 ## Lane queue (each from `main`)
 
