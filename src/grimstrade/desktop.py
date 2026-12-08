@@ -8,8 +8,9 @@ hours, futures funding and open interest (`grimstrade.intraday`, keyless exchang
 scripts, and the licensed feed's rows may not feed the RL work this store is for. Each run
 appends one line to `collect-log.jsonl` there; a gap since the previous run (the desktop was off)
 is written into that line. Each series asks its source from its newest stored row on (crypto
-hours: up to 30 days back, the exchange's window), so a gap shorter than the source's window is
-filled by the next run; a longer one stays a gap and the log says so. The first run seeds the
+hours and open interest page forward from it; funding comes back for the last 12 months the
+exchange serves), so a gap inside the source's window is filled by the next run; a longer one
+stays a gap and the log says so. The first run seeds the
 folder with a copy of the newest GitHub cache entry rescued to
 `<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`, so the series continue.
 
@@ -141,7 +142,8 @@ def collect(
             "from": ledger.iso(previous),
             "hours": round((now - previous).total_seconds() / 3600, 1),
             "note": "desktop off or job stopped; series whose source window covers the gap "
-            "were filled by this run (crypto hours: 30 days), others keep the gap",
+            "were filled by this run (crypto hours and open interest: paged from the newest "
+            "stored row; funding: the last 12 months), others keep the gap",
         }
     ledger._append(log, entry)
     return entry

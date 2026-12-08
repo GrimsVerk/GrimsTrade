@@ -199,8 +199,9 @@ funding and open interest (`grimstrade.intraday`, keyless exchanges, unchanged c
 Yahoo request anywhere), and P2's may not feed the RL work. Gaps while the desktop is off are
 accepted and logged (`collect-log.jsonl`: a `gap` entry with its length); each series asks its
 source from its newest stored row on, so a gap inside the source's window is filled by the next
-run (crypto hours: Kraken serves 720 hours, 30 days; funding and open interest likewise from the
-newest stored row); a longer one stays a gap.
+run (crypto hours from Coinbase and open interest from Kraken Futures are paged forward from the
+newest stored row; funding comes back for the last 12 months Kraken Futures serves); a longer one
+stays a gap.
 `scripts/desktop/install-timers.sh` installs both timers (user units, no sudo,
 `Persistent=true`).
 
