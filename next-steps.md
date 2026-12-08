@@ -2473,6 +2473,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     seven kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed; bar
     0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran R111 from cache: identical.
 
+- DONE german-lit-1 (literature check and audit design, no card, no try; `research/german-lit-1.md`,
+  PR see branch `german-lit-1`): for sketch `german-mom-1871`. **Verdict (b), partly done:** 12-1
+  momentum on Berlin shares 1900-1914 is published (Braggion, Driessen and Moore 2025, RAPS;
+  hand-collected Berlin prices, not the CFS database; strong prewar momentum). Older small
+  studies found none (Bossaerts and Fohlin 2000, 1881-1913 annual residual momentum; Fohlin and
+  Reinhold 2010, 1904-1910). No published 12-1 momentum, reversal or dividend-yield sort on German
+  shares before 1900, and no trading-signal test on the CFS database itself, was found. Proposal
+  (the lead decides): primary window from the audit's start month to 1899-12; 1900-1914 reported
+  as a replication. Power for 24 years: mechanism-bar MDE80 IR 0.89. A 41-item coverage and
+  terminal-outcome checklist (exits classed from the notes, cross-listing dedup, stale prices,
+  dividends and Stückzinsen, the 1914-06 stop, delisting sensitivity range, go/no-go) runs before
+  any card. One robots breach reported in the record (one page from a repository that disallows
+  Claude agents, read before its robots file; no further request).
+  - DEEPER: when the owner's files land, one lane runs the checklist, then the card or parks it.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
