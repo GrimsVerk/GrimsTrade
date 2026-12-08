@@ -189,3 +189,18 @@ joint bond draw (J2 and J, 1,000 joint draws) on W63, W66, W70, W76, R76, W78; a
 ## Rows in `tries.md`
 
 Two `note` rows (the runs and checks; the tallies), none counted as a try of a strategy or gate.
+
+## Correction (tally-6, 2026-12-08; appended, nothing above edited)
+
+This lane's code passed its predicted sign as the y flip, the reverse of the convention stated in
+Method, so **all nine gates were planted and tested on the mirror side of their prediction**; the
+reproduction check multiplied the same sign back in and could not see it (found by tally-5,
+widened by its reviewer). Fixed in `research/lib/tally3.py` (`flip_of`) and re-run on the same
+seeded draws by [`tally-6`](tally-6.md) (checks: same draws, same planted shift, exact). On the
+correct side: **bond J2 r95 1.66% -> 1.73%** (r90 1.34% -> 1.37%; S4 1.51-1.77% -> 1.60-1.84%;
+independent 1.85% -> 1.91%; **J 1.59% -> 1.75%, +10.1%**), so "about 1.7% (1.5-1.8%)" reads
+**about 1.7% (1.6-1.8%)**; equity as carded 0.18% -> 0.19%; **without W41 0.62% -> 0.64%** (r90
+0.46% -> 0.48%; calibrated 0.66% -> 0.68%; E-S2 1.10% unchanged). Per gate at r 1%: W41 100.0
+(unchanged), W41n 33.6 -> 27.6, W50 45.7 -> 44.6, W63 37.9 -> 36.1, W66 25.9 -> 22.9, W70 26.3 ->
+23.3, W76 18.8 -> 16.1, R76 19.5 -> 19.3, W78 15.0 -> 14.6. No headline moves by more than 10%;
+no verdict or count changes. Numbers above this note are the mirror-side history.

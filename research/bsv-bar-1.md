@@ -54,7 +54,7 @@ sample (1800-1980 and 2012-2016) and in the replication sample (1981-2011).
 
 - **Comparators (1x)**: Trend EQ 0.78, FI 0.47, COM 0.54, FX 0.34, MA 0.90; `trend-ew` 1.12
   and `trend-iv` 1.07 (1880-2016).
-- **Single premia**: 23 of 25 have d < 0. The closest: Carry FX d +0.12 (z +1.04), Seasonal FI
+- **Single premia**: 22 of 25 have d < 0 (Carry FX, Seasonal FI and Carry FI have d > 0). The closest: Carry FX d +0.12 (z +1.04), Seasonal FI
   +0.05 (z +0.42; gross z +1.93, so costs decide it, and its replication-sample d is -0.61),
   Carry FI +0.01, Momentum COM -0.04, Carry MA -0.07 (SR 0.83 against Trend MA 0.90). The
   furthest: BAB MA -0.69 (z -7.18), Value MA -0.65, Value EQ -0.58. Every MA composite loses to
@@ -128,16 +128,29 @@ carry is `ts-carry`'s, seasonality is `seasonal-20y`'s; **BAB (low-beta / levera
 premium) is new: +1 mechanism, tested by a strategy, failed**: 138 mechanisms, 30 tested by a
 strategy, none passed; gates unchanged (103; this is not a gate test); bar 0.10 / 138 =
 0.00072. Register: 28 `variant`, 7 `baseline`, 9 `robustness` rows added (the register counts
-them at its next run).
+them at its next run; the pick bar used is BAR.md's at N 1,189, N_eff 539).
 
-## Follow-ups
+**Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner).** The family
+mappings stand as proposed. BAB: the mechanism register (`gate-null.md`, `register/`,
+`SUMMARY.md`) has no low-risk, low-beta or defensive mechanism; low volatility and BAB appear
+only as `screen` rows of `multi-signal-screen` and `breadth-screen` (and a `live-check` of
+low-vol funds in survey-6), none counted as a mechanism, so **BAB counts new**. Recounted on
+main after #411 (W106 new, R106 one gate: 138 mechanisms, 105 gates): **139 mechanisms, 30
+tested by a strategy, none passed; 105 gates (unchanged, not a gate test), six kill-only passes
+(W32, W36, W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 / 139
+= 0.00072 (one-sided z 3.19)**. The near result (z +3.80) clears it too. Counted on the
+merged head; `tries.md` carries the count note.
 
-- WIDER: the "trend plus diversified styles" book on **tradable** series (futures 1985- or the
-  repo's long panels): the only shape here that came near; card it in the difference form
-  against the repo's own `tsmom12` with measured turnover, long-only and long-short variants.
-- DEEPER: measure turnover where BSV's signals can be rebuilt (equity carry, bond carry, trend)
-  to replace the cost priors; that decides whether the near result survives.
+## Follow-ups (queued by the lead, in this order)
+
+- DEEPER `bsv-turnover-1` first: measure turnover where BSV's signals can be rebuilt (carry and
+  trend; equity and bond carry) to replace the cost priors. It decides whether the near result
+  survives (it falls below the mechanism bar above 1.33x the priors).
+- WIDER `trend-styles-tradable-1`, **only if the near result survives** `bsv-turnover-1`: the
+  "trend plus diversified styles" book on tradable series (futures 1985- or the repo's long
+  panels), carded in the difference form against the repo's own `tsmom12`, with measured
+  turnover, long-only and long-short variants.
 - DEEPER: overlap of BSV's post-1926 premia with `xs-century-1`'s book (correlation of the
-  sleeves), so the two century tests are not double-counted as independent evidence.
+  sleeves), measured before the two century tests are counted as independent evidence.
 - AQR Century and JKP (data-wide-3 items 2-3) give a second published source for the same
   question; `jkp-bar-1` is queued by data-wide-3.
