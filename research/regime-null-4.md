@@ -61,7 +61,7 @@ twin), and the real rows of **W44** (M44, phi 0.969, 3-month outcome), **W47** (
   if both lines (size 7.5%, power 5 points) hold on the pooled seeds.
 - K (a) is not adopted (fails the power line here and in regime-null-3).
 - Panel DK designs (W39, W55, W56) out of scope: accepted.
-- Counts unchanged (main after #391: 137 mechanisms, 100 gates, bar 0.10 / 137 = 0.00073).
+- Counts unchanged (main after #394: 137 mechanisms, 102 gates, bar 0.10 / 137 = 0.00073).
 
 ## Size (false passes in %, b < 0 / b > 0; 3,000 sims a cell, SE 0.2-0.6)
 

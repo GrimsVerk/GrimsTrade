@@ -957,14 +957,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   70% (identical daily returns). With its inputs present the live code gives 1.205-1.212 /
   14.9-15.1% against the research form's 1.204 / 15.1%: the live module matches the rule; the
   engines agree exactly. 10 `robustness` rows, no count change.
-  - AGENTS (decided by the agents 2026-12-07: options (a) and (c), label the fixed-70% stretch and count the
-    forward record from the first month with an active sigma, in lane eng-ownvol-1, PR #396,
-    reports only. Was: OWNER (decide)): the live paper book itself is in that fixed-70% state ("no sigma yet") until
-    its own 52-week sigma exists, about 2027-01 (DECISIONS 2026-11-24). Options: (a) keep it and
-    label that stretch of its forward record "fixed 70%, own-vol not yet active"; (b) bridge the
-    gap with a sigma for the months from 2025-11 (a rule change: own card and tests); (c) count
-    its forward Sharpe only from the first month with an active sigma. The fixed-70% record runs
-    from 2026-11-25: under two weeks on 2026-12-07, about five weeks by 2027-01.
+  - DECIDED (agents, eng-ownvol-1, DECISIONS 2026-12-07): keep the rule; the reports label the
+    fixed-70% stretch and count the record from the first decision with an active sigma.
   - Engineering (cheap): a comment or test in `own_vol.py` stating that `plan()` returns the
     target for months inside `PRIOR` (replays of `LIVE["own_vol_70"]` before 2025-11 are fixed 70%).
   - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
@@ -1731,7 +1725,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     margins are narrow (size 6.8%, 1.5 SE under the line; power cost 4.4, 0.6 points under) and
     the card's class was only partly sized. Adoption waits for lane `regime-null-5` (below) and
     happens then only if both lines hold on the pooled seeds. K not adopted. Panel designs out of
-    scope (accepted). Counts unchanged (main after #391: 137 mechanisms, 100 gates, bar
+    scope (accepted). Counts unchanged (main after #394: 137 mechanisms, 102 gates, bar
     0.10 / 137 = 0.00073).
   - DEEPER (regime-null-4): QUEUED (lead 2026-12-07) as lane `regime-null-5`, card first: a
     second seed of (b) on W44's and W49's rows (M44, M49; the narrow size / power margins), and
@@ -1740,6 +1734,41 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the pooled seeds.
   - DEEPER (regime-null-4, low): panel analogues (per-market TN within regime, a pooled flag) on
     W39, W55, W56.
+
+- DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
+  risk-premium states, eleven candidates screened on data and look-ahead before any number; two
+  gated (Philadelphia Fed SPF, as known, quarterly step entering one month after the survey
+  quarter), both dead. W103 `profit-disagreement` (dispersion of next-quarter corporate-profit
+  growth forecasts, uncertainty premium): t -0.13 against a predicted b > 0, ranks 33/41 shifted
+  and 24/41 phase. W104 `anxious-index` (mean probability of a fall in real output next quarter,
+  counter-cyclical premium): t +0.20, ranks 29/41 and 19/41; without 2008-09 .. 2009-06 -0.10.
+  Downloads 0.82 MB. Card's counting proposal: W103 new (options W24's or W44's), W104 under
+  W36's mechanism; as proposed, on main after #390 (136 / 98): 137 mechanisms, 100 gates, bar
+  0.10 / 137 = 0.00073. Follow-ups: none (the
+  Livingston expected-growth candidate is W104's reading at half the frequency: not recommended).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W103 counted
+    under W24's mechanism (forecaster disagreement as a priced state; profit-growth vs inflation
+    disagreement is a different variable, the same mechanism); W104 counted under W36's mechanism
+    (counter-cyclical / output-gap premium). wide-62 adds 0 mechanisms, +2 gates. On main after
+    #391 (137 mechanisms, 100 gates): 137 mechanisms, 29 tested by a strategy, 102 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073.
+
+- DONE eng-ownvol-1 (engineering, reports only, PR #396; no try logged, counts unchanged):
+  `own_vol_70`'s fixed-70% stretch ("no sigma yet") is its own row "own_vol_70 (fixed 70%)" in
+  `scoreboard.md`, `weekly.md` and `backtest.md` (no deflated Sharpe, not in the deflation
+  spread, not judged against the yardsticks), with a note; the row `own_vol_70` counts from the
+  book's first decision with an active sigma, restarted with fresh cash then (yardsticks too).
+  Convention and why "first decision" not "first whole month": `docs/DECISIONS.md` 2026-12-07.
+  Rule, record, state and reconcile untouched. Tests `tests/test_ownvol_report.py`. Replaces the
+  owner item on the `own_vol_70` forward record (options a/c taken, b not done).
+  - Engineering (cheap, still open from #357): a comment or test in `own_vol.py` that `plan()`
+    returns the target for months inside `PRIOR`; note that any edit to `own_vol.py` changes its
+    fingerprint and shows as "Code changed under the same name" on the scoreboard, so bundle it
+    with a real change or put the test outside the module.
+  - SUMMARY (summary lane): the "`own_vol_70` forward record" owner item in `research/SUMMARY.md`
+    is decided (DECISIONS 2026-12-07); drop it from the owner list when folding #396, and word
+    the start as "from its first decision with an active sigma" (SUMMARY now says "first active
+    month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
 
 ## Lane queue (each from `main`)
 
