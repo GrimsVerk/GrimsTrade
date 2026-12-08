@@ -1,6 +1,12 @@
 """Fetch long daily history into research/data/ (git-ignored). Keyless public sources only.
 
-    uv run python research/lib/fetch.py
+BARRED (p0-held-copy-1, CoS 2026-12-08): the ETF, index and bill-rate bars below are private
+dataset P0, held, frozen, reproduction only, and never re-fetched. `main()` and `yahoo_all()`
+refuse before any request ("barred; use the held copy (P0, reproduction only)"); the bars are
+read from the held copy under the cache root through `[p0] held_dir` in local.toml
+(`harness.bar_dirs`). The code below is kept as the record of how the copy was made.
+
+    uv run python research/lib/fetch.py   # now refuses
 
 Writes `research/data/bars/<SYM>.csv` in the same format as the live store (raw prices), and
 `research/data/adj/<SYM>.csv` for ETFs with dividend-adjusted OHLC (total return).
@@ -29,6 +35,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from p0held import refuse, refuse_rebuild  # noqa: E402
 
 from grimstrade.data import CRYPTO, ETF, FIELDS, Bar, settled  # noqa: E402
 
@@ -63,6 +72,7 @@ YAHOO_FROM = -631152000  # 1950-01-01
 
 
 def get(url: str) -> bytes:
+    refuse(url)  # P0: no request to the old price host
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(5):
         try:
@@ -118,7 +128,8 @@ def bitstamp_all(pair: str, start: date, end: date, now: datetime) -> list[Bar]:
 
 
 def yahoo_all(ticker: str, now: datetime) -> tuple[list[Bar], list[Bar]]:
-    """(raw bars, dividend-adjusted bars)."""
+    """(raw bars, dividend-adjusted bars). Barred: refuses before any request (P0)."""
+    refuse_rebuild()
     p2 = int(now.timestamp()) + 86400
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
@@ -174,6 +185,7 @@ def fetch_rates(now: datetime) -> None:
 
 
 def main() -> None:
+    refuse_rebuild()  # P0: the rebuild of research/data/ is barred; use the held copy
     now = datetime.now(UTC)
     early = bitstamp_all("btcusd", BTC_BITSTAMP_START, BTC_COINBASE_START - timedelta(1), now)
     btc = early + coinbase_all("BTC-USD", BTC_COINBASE_START, now)
