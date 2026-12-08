@@ -27,8 +27,15 @@ listed under "Still open".
   on the count (7 of 7), with the same autocorrelation caveat as the annual JST data (#212).
   The annual JST timing rests on last year's return: a year-older signal removes it (S 0.72 ->
   0.37, p 0.73); averaged prices barely move the 12-month timing on US 1885-1925 (#220).
-  **On bonds and floating currencies no timing is shown: where the insurance holds, it is what
-  holding less gives.** Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
+  London equities 1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing
+  beats autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown (#415).
+  The raw US railroad share index 1857-1870 (P15 series 1) has one fall, too few to score
+  (#407).
+  **Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign
+  credit slides (private dataset P1, 13 clusters) trend shows timing beyond autocorrelation,
+  handed back in the rebound (#399).** That last reading is one sample, a sterling holder, 13
+  clusters, cluster-level p 0.01-0.05; a cross-country joint-resampling null is queued first.
+  On floating currencies no timing is shown. Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
   consols 1867-1926 are in between (9 of 10; share 0.42 against 0.24 fixed, p_rot 0.069, not
   shown) (#219); JST bonds in 14 countries lost less in 9 of 12 falls of 10%, timing gap below
   the null medians (#225); floating currencies 1791-1970 lost less in 10 of 11 clusters, by
@@ -219,10 +226,12 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,656 tries logged
-  (45 new since summary-26's 5,611; the register reads every pushed branch, open ones
-  included), worth between 11 and 539 independent shots depending on how they are counted; the
-  bar uses the cautious 539. A new rule must beat `tsmom12` at z >= 4.72, which is
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,781 distinct tries
+  logged (the register reads every pushed branch, open ones included; since #434 rows identical
+  in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
+  a new pick is 1,448 (1,188 selectable tries, 248 from six `search` rows, 12 live books), worth
+  between 14 and 656 independent shots depending on how they are counted; the bar uses the
+  cautious 656. A new rule must beat `tsmom12` at z >= 4.78 (4.72 before #434), which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
   in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
@@ -231,6 +240,8 @@ listed under "Still open".
   3.27 the bar would be if tries were counted by clusters, the coin rebalance band (z 2.76,
   #145) and the century long-short style book in alpha form (z 2.75, #170). Re-scored in alpha
   form, none of 341 stored series reaches the bar; the 2 above 3.29 are known artefacts (#154).
+  bsv-bar-1's +3.80 (trend plus 20 style premia, 1800-2016, #416) was never established: it
+  rested on cost priors, and with measured turnover it is +2.86 (#424).
 - **The bar is out of reach for every class we can test, and the one exception failed on costs**
   (#150, #170). With edges of the size the records show, no strategy class we can test has a
   realistic chance to clear the bar. Power depends on years of data, not on bar frequency.
@@ -244,9 +255,23 @@ listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 137 mechanisms counted, 29 tested by a strategy, none passed; 100 gates, six
-  kill-only passes, five killed by their own replication and the newest (W99) waiting for its
-  replication** (many gates can only kill an idea, never
+- **Published premia do not clear the bar against trend, and the best combination was a cost
+  artefact** (2026-12-08). Baltussen, Swinkels and Van Vliet's 1800-2016 premia: all 28
+  candidates fail; 22 of 25 single premia earn less than trend on the same instruments (#416),
+  and the one near result fell to z +2.86 with measured turnover (#424). AQR's century style
+  premia after publication against AQR's own trend series: 43 fails, best z +3.03 (#421). The
+  Open Source Asset Pricing set: 0 of 208 published US stock signals reach even z 1.645 net
+  after publication; the all-signal combination z -0.75 (#419). In alpha form 1-4% of OSAP's
+  placebos pass at 4.72, so an alpha-form pass on published long-short books needs a placebo
+  calibration first.
+- **New kinds of input, tested for the first time, all failed** (2026-12-08; F1 waived for
+  them by the lead, #408): policy surprises on FOMC days (W105, W109), the tone of Fed statements
+  (W110), money growth (W106, R106), insiders' net buying (W107), strike idleness (W108),
+  forecaster surveys (W103, W104) and a newspaper count of policy uncertainty (W111: passed
+  kill-only in the US, killed by its replication outside the US, R111). Low power is the honest
+  caveat for the daily FOMC designs (#418).
+- **Borrowed ideas: 141 mechanisms counted, 30 tested by a strategy, none passed; 112 gates,
+  seven kill-only passes, all seven killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
   -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
@@ -260,10 +285,12 @@ listed under "Still open".
   families and above the S null's 95% |t| 2.93; R73 on 1971-1983, US outcome, t +0.97, rank 11;
   #311); W99 `bank-safe-share` (banks' Treasury and agency share of bank credit against its own
   ten years, to the US market's next month, 1965-2025: t +2.71, rank 1 of 41 in both families;
-  #391), **unreplicated**, its 2009 regime line flagged on the easy side and, post hoc, its sign
-  reversed after 2008 (1965-2008 t +2.41, 2009-2025 t -1.77); its replication R99 (another
-  country, pre-2008 rows gating) is queued, and its rank p (0.024) is far from the bar, so
-  nothing changes in the book. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  #391; its 2009 regime line flagged on the easy side and, post hoc, its sign reversed after
+  2008); R99 on Canada 1977-2008 t +0.60, rank 21 (#405); and W111 `news-uncertainty` (a
+  newspaper count of US policy uncertainty against its own five years, to the US market of
+  month m+2, 1927-2025: t +2.41, rank 1 of 41 earlier-dose calendars; #423); R111 on 19 other
+  countries 1990-2025 t +1.47, rank 4 (#428). Seven passes in 112 gates, each at a rank p near
+  0.024, is about what chance gives, and replication caught every one. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -397,8 +424,14 @@ listed under "Still open".
   holds size but gains nothing on the weekly designs and costs 6.4 points of power on D46, so
   **TN is not adopted in any form, nor the kill-only K** (lead's call, per the card). Post hoc,
   the gate as it stands (shifted plus surrogate legs) is **oversized on D46's 2009 step (10.2%)
-  and dip (9.4%)** against the 7.5% line; regime-null-4 (#388, open) sizes K and a gating
-  regime flag for doses with a 2009 step.
+  and dip (9.4%)** against the 7.5% line. regime-null-4 (#388) and regime-null-5 (#422) sized
+  the fixes: K fails its power line; **rule (b), a kill-only regime-step check (a gate that
+  passes fails when its dose steps near 2009 and the 2009 regime line flags on the predicted
+  side), keeps every null rate at or under 7.5% (largest 7.0%) at a power cost of at most 4.4
+  points, and is adopted for gate cards after the `docs/DECISIONS.md` entry of 2026-12-08**
+  (lead's call; nothing re-scored; 1-month-outcome gates stay on the old rule until sized there;
+  accepted cost: a real effect that comes with a 2009 dose step loses much more power). The dry
+  run prints it (helper, #433).
   Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -432,18 +465,24 @@ listed under "Still open".
   mechanism) and W96 `wage-cover` (#381, new), W97 `shelter-share` (#387, new), W98
   `starts-gap` (#387, W36's mechanism), W99 `bank-safe-share` (#391, new), W100
   `noncore-funding` (#391, W99's mechanism), W101 `invest-rate` (#390, W48's mechanism) and W102
-  `public-capital` (#390, new), each counting by
+  `public-capital` (#390, new); 2026-12-08 added W103 `profit-disagreement` (#394, W24's
+  mechanism), W104 `anxious-index` (#394, W36's mechanism), R99 (#405), W105
+  `policy-surprise-drift` (#410, new), W106 `money-growth` with R106 (#411, new), W107
+  `insider-tell` (#412, new), W108 `strike-idleness` (#413, W96's mechanism), W109
+  `policy-surprise-drift-hf` and W110 `fed-text-tone` (#418, #420, both W105's mechanism), W111
+  `news-uncertainty` (#423, W27's mechanism) and R111 (#428); each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
-  but W53, W73 and W99 failed at the gate. W42 and W52 are
+  but W53, W73, W99 and W111 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate), W92
   (wide-56 returned it) and W94 (wide-57 returned it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 137 = 0.00073 (counted again by summary-27 in `gate-null.md` on main: its
-  verdict table's 79 rows through W79 and R64, plus W80-W91, W93 and W95-W102 in the count
-  sections, the last "Count after W99 and W100"). wide-57 (#370) closed one direction: methods from other sciences
+  test: p < 0.10 / 141 = 0.00071 (`gate-null.md` on main: the superseding "Current counts
+  (recount-1, 2026-12-08)" section, #429, plus "Count after R111", #428; checked by summary-28).
+  The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
+  tested by a strategy. wide-57 (#370) closed one direction: methods from other sciences
   applied to the book's own prices (each is a transform of the asset's own price, and each
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
