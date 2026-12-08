@@ -1915,6 +1915,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
+- **aqr-century-bar-1 DONE (PR #421)**: AQR's Century of Factor Premia (40 style series:
+  value, momentum, carry, defensive, multi-style in six asset classes and aggregates) plus 3
+  fixed inverse-vol combinations, each on the years after its style's first publication
+  (1985-2019 starts, to 2025-10) against AQR's own TSMOM of the same class, net of stated cost
+  priors. **43 fails, no near, no pass**; best Intl stock multi-style z +3.03 (2015-2025, gross
+  4.77; post hoc, US costs on Intl stocks); 2 strong and 14 cleaner negatives, 27 too short to
+  say; `C3` trend plus styles z +1.20 net (gross +2.76). N +43 proposed (5 family search rows +
+  3 variants); no new mechanism, no gate. Record `research/aqr-century-bar-1.md`. Follow-ups:
+  (a) WIDER Intl stock selection with international costs and JKP as the independent copy;
+  (b) DEEPER measured turnover for trend plus styles on tradable series (shared with bsv-bar-1
+  (a)); (c) DEEPER AQR vintage comparison (revision effect).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): counting
+    accepted: N + 43 (5 family `search` rows = 40, plus 3 `variant` rows); the duplicate series
+    ("All Macro Carry" = "All asset classes Carry") noted, the carded 40 stay in N; defensive
+    counts under the BAB mechanism (bsv-bar-1, #416), not twice; mechanisms and gates unchanged:
+    on main after #416 **139 mechanisms, 30 tested by a strategy, none passed; 105 gates; bar
+    0.10 / 139 = 0.00072** (`note` row in `research/tries.md`). Follow-ups: (a) Intl stock
+    selection is post hoc: its own card later, low priority; (b) covered by `bsv-turnover-1`
+    (running), no new lane; (c) noted only, not queued.
+  - Review (2026-12-08): re-run from cache reproduces C3 and three single series exactly; the
+    duplicate confirmed; publication years spot-checked (OSAP SignalDoc and the journals). Merged
+    main (tries.md and ideas.md: both sides kept, main's rows first).
 
 - DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
   (#242) run as written on the RAW NBER railroad index m11005 (hand download, pinned
