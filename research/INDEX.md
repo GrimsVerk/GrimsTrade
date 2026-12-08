@@ -1,0 +1,403 @@
+# Research records: plain-language index
+
+One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
+ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
+`owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
+title and answer section; 318 records. Where a record is unclear the row says "see record".
+Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
+authority: a row is a pointer, not a result.
+
+**Columns.** Date: the day the record first landed in git (`git log --diff-filter=A`). Gate: the
+gate ids the lane ran (W = first gate, R = replication); see `gate-null.md` for every gate's numbers.
+PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the record reached
+`main` through another PR (most through the research archive, #118).
+
+**Verdict words.**
+
+- **pass**: the card's own claim held (often a narrow or descriptive claim). No strategy in this
+  index has cleared the project bar for a new pick.
+- **fail**: did not meet the bar the card set before the run.
+- **killed**: a card's kill rule fired, or a first (kill-only) pass was killed by its replication.
+- **data**: a descriptive finding, a survey or data gathered; no pass/fail claim.
+- **tool**: a method, rule, code or bookkeeping change built or checked.
+- **parked**: stopped for lack of usable data; may reopen.
+- **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
+
+Counts in this index: 134 fail, 88 data, 50 tool, 25 killed, 10 pass, 8 open, 3 parked.
+
+## Themes
+
+- [Trend and timing](#trend-and-timing) (96)
+- [Cross-section premia](#cross-section-premia) (14)
+- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (83)
+- [Text and news](#text-and-news) (4)
+- [Old and historical markets](#old-and-historical-markets) (21)
+- [Data surveys](#data-surveys) (20)
+- [Engineering and rules](#engineering-and-rules) (80)
+
+## Trend and timing
+
+Rules on the live book: the 12-month trend rule, its variants, crash insurance, sizing (own-vol, caps), coins, learned models and screens of price inputs.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [risk-map](risk-map.md) | 2026-11-12 | How big a drop and how much crypto go with each level of growth for the trend rule and its variants? | Every step up in growth came with a deeper drop; three presets, none of them skill. | data | - | #9 |
+| [breadth-1](breadth-1.md) | 2026-11-13 | Do weak signals pay on a wide book or at a higher frequency? | One coin-book turnover tilt passed the card's bar, but plain trend on one coin did about as well; frequency helped nowhere. | pass | - | #22 |
+| [fm-1](fm-1.md) | 2026-11-13 | Do time-series foundation models know anything the trend rule does not? | No: their early edge was recall of pretraining years; on unseen years it vanishes. | fail | - | #25 |
+| [ideas-1](ideas-1.md) | 2026-11-13 | Do eight popular retail trading rules beat the plain 12-month trend rule? | None of the eight does. | fail | - | #20 |
+| [info-1](info-1.md) | 2026-11-13 | Do 23 inputs the trend rule lacks (positioning, options, crypto derivatives and others) forecast the week? | None reaches the useful level, in sample or walk-forward. | fail | - | #21 |
+| [rl-1](rl-1.md) | 2026-11-13 | Can a reinforcement-learning agent beat the trend rule out of sample? | No: all five agents and all 50 seeds lose to it. | fail | - | #17 |
+| [rl-2](rl-2.md) | 2026-11-13 | Can an agent that may only adjust the trend rule add to it? | Constraining it stopped losses but added nothing; all four fail. | fail | - | #18 |
+| [rl-3](rl-3.md) | 2026-11-13 | Is the limit the inputs or the learner (planted-signal control)? | The learner misses weaker planted signals, but the inputs are the bigger limit: none comes near a useful level. | data | - | #19 |
+| [short-1](short-1.md) | 2026-11-13 | Would a short side on crypto perpetuals add a gain worth its risk? | No variant passed; going short in downtrends lost. | fail | - | #23 |
+| [rl-4](rl-4.md) | 2026-11-17 | Can any learner pass the planted-signal gate? | A lasso passes it; no RL variant does; the lasso then finds nothing usable on the perpetuals book. | fail | - | #38 |
+| [coin-cap](coin-cap.md) | 2026-11-18 | Does capping the combined coin weight inside the trend rule help? | Caps tie on worst loss (set by 2000-02); the weekly coin stop does most for coin crashes. | data | - | #49 (c) |
+| [coin-cap-verdict](coin-cap-verdict.md) | 2026-11-18 | Is any coin risk control worth adding, and which? | If one is wanted, the weekly coin stop; it is a risk preference, not a proven rule. | data | - | #69 (c) |
+| [cointop-1](cointop-1.md) | 2026-11-18 | Does a coin-top exit learned on 100 coins improve the coin slots? | It cuts losses but adds nothing to Sharpe: a smaller position, not a better rule. | fail | - | #40 (c) |
+| [combo-1](combo-1.md) | 2026-11-18 | Where do the credible models fail, and do two that fail apart beat the trend rule together? | Both blends are dead by the card; nothing wins both the fast fall and the turn. | killed | - | #70 |
+| [combo-2](combo-2.md) | 2026-11-18 | Does combo-1 change with T-bill cash, and with a partner for joint stock-bond falls? | No verdict changes; both blends still fail. | fail | - | #75 |
+| [deep-1](deep-1.md) | 2026-11-18 | Where do the tested models fail, and does any combination beat the trend rule? | No combination does: they are the same six assets at different sizes and lose in the same weeks. | fail | - | #36 |
+| [eu-1](eu-1.md) | 2026-11-18 | Does the trend rule keep its character on European funds seen in euros? | Character holds: similar Sharpe, smaller worst loss than holding. | pass | - | #59 (c) |
+| [eu-2](eu-2.md) | 2026-11-18 | What do per-order fees, book size and a currency hedge do to the trend rule in a small euro book? | Fixed fees matter a lot without coins; minimum book sizes per fee tier given. | data | - | #62 (c) |
+| [eu-3](eu-3.md) | 2026-11-18 | Can a slower clock or fewer slots cut orders in a small coin-free euro book without changing the rule? | No: every variant that cuts orders a lot changes the rule. | fail | - | #63 (c) |
+| [eu-4](eu-4.md) | 2026-11-18 | Can whipsaw reducers cut fees while keeping the rule? | They cut orders but deepen the worst drawdown past the bar. | fail | - | #68 (c) |
+| [eu-5](eu-5.md) | 2026-11-18 | Does cutting only drift top-ups reduce orders without changing the rule? | Yes: a 5/25 band keeps the rule's behaviour and cuts orders about 30 to 21 a year. | pass | - | #73 (c) |
+| [eu-6](eu-6.md) | 2026-11-18 | Should a small coin-free euro book run trend at all? | Trend is insurance paid for, not a better investment, on that book. | data | - | #77 (c) |
+| [eu-7](eu-7.md) | 2026-11-18 | Can trend's crash insurance be kept while applying it in fewer places? | No: the insurance comes from where trend is applied; no variant passes. | fail | - | #80 (c) |
+| [eu-8](eu-8.md) | 2026-11-18 | Do cash interest and a stocks-plus-long-bond variant change which rule fits which investor? | Cash interest shrinks trend's cost; the stocks-and-bonds variant fails narrowly. | fail | - | #85 (c) |
+| [evo-1](evo-1.md) | 2026-11-18 | Can an evolutionary search find a trading rule that survives an honest correction? | Stopped: the search cannot find a planted rule at any setting. | killed | - | #44 |
+| [evo-2](evo-2.md) | 2026-11-18 | Does a narrower evolved-rule search find a calibrated planted rule? | It finds the plant in 1 of 3 fresh worlds (needs 2); stopped before any real data. | fail | - | #58 (c) |
+| [gsy-1](gsy-1.md) | 2026-11-18 | Does a 'Bubbles for Fama' run-up flag improve the trend rule? | The warning is real, but as an exit it adds almost nothing (weak pass on the letter). | pass | - | #55 (c) |
+| [insure-1](insure-1.md) | 2026-11-18 | Is 'trend is crash insurance' statistically solid on US stocks since 1927, and what does it cost? | The insurance is real and is timing, but it cost about as much growth as it saved and fails in fast crashes. | pass | - | #87 (c) |
+| [insure-2](insure-2.md) | 2026-11-18 | Is trend's insurance cheaper than holding less, per era and outside the US? | Yes, robustly, but not free: since 2002 it cost 1.3-1.5 log points of growth per point of loss avoided. | pass | - | #90 (c) |
+| [ls-trend-1](ls-trend-1.md) | 2026-11-18 | Is the missing crisis alpha the missing short side and the narrow universe? | Yes: long-short on a wide 34-ETF book reproduces the crash gains; both pieces are needed. | data | - | #83 |
+| [ls-trend-2](ls-trend-2.md) | 2026-11-18 | Does adding the wide long-short trend book to the trend rule at gross 1 help? | A risk choice, not an edge. | fail | - | #89 |
+| [micro-1](micro-1.md) | 2026-11-18 | Do minute-bar features forecast the coming week? | No: none of six does. | fail | - | #46 |
+| [month-end-bonds](month-end-bonds.md) | 2026-11-18 | Does wide-1's post-hoc month-end bond pattern hold in a clean test? | Not replicated by the pre-set bar. | fail | - | #45 |
+| [rl-5](rl-5.md) | 2026-11-18 | Does a lasso on perpetuals inputs, screened by return spread, find anything? | No input cleared the screen, so no model was trained. | fail | - | #42 (c) |
+| [rl-6](rl-6.md) | 2026-11-18 | Can a slower carry be detected by a learner, and should the RL line close? | Closed: no learner or input beats the plain rules; the limit is the number of independent bets. | fail | - | #52 (c) |
+| [rp-1](rp-1.md) | 2026-11-18 | Why did the where-vol book lose more than live risk-parity funds in 2022? | It is not a risk-parity book; its 2022 gap is mostly the coins. | data | - | #86 |
+| [slow-1](slow-1.md) | 2026-11-18 | Do the inputs forecast at 4 and 13 weeks where they failed at one week? | No: none of 49 inputs passes at either horizon. | fail | - | #35 |
+| [survey-3](survey-3.md) | 2026-11-18 | Does cross-asset time-series momentum (survey-2's second pick) beat the trend rule? | Fails train, every variant. | fail | - | #64 |
+| [trend-tune](trend-tune.md) | 2026-11-18 | What earns the 12-month trend rule its money, and does honest tuning beat it? | Tuning does not help (12 months stays); the rule pays on stocks by sitting out long bear markets and hands much back by returning late. | fail | - | #34 |
+| [trend-where](trend-where.md) | 2026-11-18 | Does keeping the trend filter only where it buys calm beat using it everywhere? | A tie, slightly ahead but not provably; the live rule stays. | fail | - | #43 (c) |
+| [volume-1](volume-1.md) | 2026-11-18 | Does the six assets' own trading volume forecast the coming week? | No feature does. | fail | - | #41 |
+| [wide-1](wide-1.md) | 2026-11-18 | Do four new hypotheses from other fields beat the trend rule? | All four fail; two leave a faint trace too small to trade. | fail | - | #33 |
+| [wide-2](wide-2.md) | 2026-11-18 | Do trend age, patch-leaving or crowded-trend ideas improve the trend rule? | Waiting before trusting a new trend makes it worse, behind in all five eras. | fail | - | #47 |
+| [wide-3](wide-3.md) | 2026-11-18 | Do three more cross-field mechanisms beat the trend rule? | All three fail. | fail | - | #54 |
+| [wide-4](wide-4.md) | 2026-11-18 | Do the tax-date reserve drain and other new mechanisms beat the trend rule? | Both tested ideas fail. | fail | - | #57 |
+| [bear-legs](bear-legs.md) | 2026-11-19 | How do multi-leg bear markets drive the price of trend insurance? | Most 25% falls come in legs; no observable told a bear rally from the bottom, so the late buy-back is the insurance's price. | data | - | #103 (c) |
+| [diversifier-1](diversifier-1.md) | 2026-11-19 | Does a merger-arbitrage slot next to the trend rule lower risk? | Preferred on risk by the card, but only by holding less; a T-bill slot does nearly the same. | data | - | #95 |
+| [fast-reentry](fast-reentry.md) | 2026-11-19 | Does returning sooner after the low keep more of trend's insurance? | In between: it wins back much of the rebound but pays in the fall itself. | data | - | #94 (c) |
+| [risk-menu](risk-menu.md) | 2026-11-19 | Which risk dial (fixed shares, own-vol sizing, blends, holding, 60/40) suits which worry, on one footing? | A menu of picks per worry; no dial is provably better on return per risk. | data | - | #101 |
+| [short-sleeve](short-sleeve.md) | 2026-11-19 | Does a small downtrend short in US stock ETFs next to the trend rule add edge or insurance? | No edge, and not insurance by the card's rule. | fail | - | #99 |
+| [survey-7](survey-7.md) | 2026-11-19 | Does same-calendar-month seasonality pass an event-study gate? | No: t 0.19, rank 31 of 41. | fail | - | #97 |
+| [vol-timing](vol-timing.md) | 2026-11-19 | Is ls-trend-2's control just volatility timing of the trend rule? | Covered by the existing trend-vol idea; no new card. | data | - | #98 |
+| [breadth-book-1](breadth-book-1.md) | 2026-11-24 | Does a broader long-only universe raise the trend rule's Sharpe? | No: more markets made it worse. | fail | - | #143 |
+| [coin-drift-1](coin-drift-1.md) | 2026-11-24 | Does letting held coin slots drift help, checked on about 90 coins? | The drift band fails its main test; the gain is mostly costs saved. | fail | - | #157 |
+| [e4-anatomy-1](e4-anatomy-1.md) | 2026-11-24 | Where does e4's lead over the trend rule come from? | From the year after a market's low: its faster legs buy back earlier. | data | - | #168 |
+| [gap-2002-1](gap-2002-1.md) | 2026-11-24 | How far does the trend rule trail holding since 2002, per series, and why? | The gap splits into fall, rebound lag and calm drag per series. | data | - | #162 |
+| [halving-2](halving-2.md) | 2026-11-24 | Does the bitcoin halving-phase rule transfer to other halving coins? | No: it works only with bitcoin's own dates (bitcoin beta). | fail | - | #137 |
+| [hedge-books-1](hedge-books-1.md) | 2026-11-24 | Does an online allocator (Hedge) across 16 existing books beat the trend rule? | No: it misses the bar and trails an equal split. | fail | - | #175 |
+| [insure-3](insure-3.md) | 2026-11-24 | Is trend cheaper or dearer crash insurance than buying puts (1986-2025)? | Much cheaper in total and in slow bears; puts were better in the two fast crashes. | data | - | #160 |
+| [insure-4](insure-4.md) | 2026-11-24 | Does holding put protection only while trend is in the market help? | Worse than the trend rule on Sharpe, though it adds fast-crash cover. | fail | - | #165 |
+| [iv-call-1](iv-call-1.md) | 2026-11-24 | Does a call on the US equity implied-volatility index (P10 a) cover trend's fast crashes at a fair cost? | Best cover tested, but it did not pay for itself; it rests on one crash (2020). | fail | - | #167 |
+| [lagcost-1](lagcost-1.md) | 2026-11-24 | What does execution lag cost each live paper book? | Gains from an earlier run are below the +0.10 asked and include zero; no change. | fail | - | #144 |
+| [ownvol-anatomy-1](ownvol-anatomy-1.md) | 2026-11-24 | Where does own-vol's lead over the trend rule come from? | Risk removal in wild spells, not holding less and not the leverage effect. | data | - | #172 |
+| [pooled-1](pooled-1.md) | 2026-11-24 | Are eight near-miss trend variants a small real edge, pooled over 41 markets? | None shown; two killed, two (e4, own-vol at 70%) stay open with a positive lean. | open | - | #142 |
+| [pooled-2](pooled-2.md) | 2026-11-24 | Do e4 and own-vol at 70% beat the trend rule outside equities? | Own-vol is killed by the card; e4 stays open only because the test cannot see small edges. | killed | - | #159 |
+| [seasonal-1](seasonal-1.md) | 2026-11-24 | Does same-calendar-month seasonality pay on long histories? | Dead: it lost to holding and, as an overlay, to the trend rule. | fail | - | #148 |
+| [turbulence-1](turbulence-1.md) | 2026-11-24 | Does financial turbulence add anything over a volatility trigger as a crash overlay? | No: it is a volatility trigger in disguise; the line closes. | fail | - | #134 |
+| [wide-16](wide-16.md) | 2026-11-24 | Can ideas on building and sizing the book from other fields pass, on a design that can pass? | Both fail the project bar. | fail | - | #145 |
+| [wide-18](wide-18.md) | 2026-11-24 | Do ideas from physics, signal processing and control improve the trend rule? | Both fail; the volume clock is worse where it was meant to help. | fail | - | #169 |
+| [wide-19](wide-19.md) | 2026-11-24 | Do ideas from meteorology, actuarial science and operations research improve the trend rule? | Both fail the card's bar. | fail | - | #173 |
+| [asset-ledger-1](asset-ledger-1.md) | 2026-11-25 | What does trend timing buy and cost, per live asset? | It about paid for itself on US stocks over the long record; not on bonds, gold or coins. | data | - | #214 |
+| [breadth-anatomy-1](breadth-anatomy-1.md) | 2026-11-25 | Why does a broader trend book have a lower Sharpe? | The added markets have a low trend Sharpe, not a high correlation. | data | - | #180 |
+| [calm-drag-1](calm-drag-1.md) | 2026-11-25 | What is the trend rule's calm-market drag made of? | Not costs and not late buy-backs after real falls; the split is shown per series. | data | - | #203 |
+| [coin-drift-2](coin-drift-2.md) | 2026-11-25 | Does wide-16's coin drift band hold on six coins and years it never saw? | No: behind the trend rule; killed by the card. | killed | - | #190 |
+| [omori-1](omori-1.md) | 2026-11-25 | Does an aftershock-clock buy-back rule help the trend rule? | Not run: killed in step 1 as an already tested record in other words. | killed | - | #187 |
+| [reentry-reconcile-1](reentry-reconcile-1.md) | 2026-11-25 | Why does e4 gain after the low when faster re-entry rules did not? | Per fall its buy-back leaks like the old rules; in Sharpe its graded smaller buy-back carries most of its lead. | data | - | #178 |
+| [rev-costloss-1](rev-costloss-1.md) | 2026-11-25 | How good is the trend rule's exit as a crash warning? | A real but narrow warning: skill on US stocks, useful only for some cost/loss ratios. | data | - | #182 |
+| [rl-7](rl-7.md) | 2026-11-25 | Does a small learned policy beat the trend rule on about 50,000 market-months? | No: +0.016 Sharpe a market, z 0.46. | fail | - | #209 |
+| [tick-tier-1](tick-tier-1.md) | 2026-11-25 | Did 12-month trend break after 2009 on stock indices and currencies but not bonds? | Inconclusive by the deciding statistic; trend's Sharpe fell in all classes. | open | - | #181 |
+| [calm-drag-2](calm-drag-2.md) | 2026-12-02 | Are returns worse after fast-volatility spikes, and does a trend-gated fast cap help? | Returns are not worse after spikes; the gated cap dies on the card. | killed | - | #269 |
+| [commod-flip-1](commod-flip-1.md) | 2026-12-02 | Why does the re-entry phase flip sign on commodities and commodity currencies? | None of the carded mechanisms explains the flip. | data | - | #297 |
+| [conformal-1](conformal-1.md) | 2026-12-02 | Does an adaptive-conformal loss cap beat own-vol sizing? | Dead by the card's kill rule. | killed | - | #251 |
+| [fastcap-1](fastcap-1.md) | 2026-12-02 | Does a fast daily risk forecast as a loss cap beat slow own-vol? | Dead by the kill rule, for both forecasts. | killed | - | #253 |
+| [fastcap-stocks-1](fastcap-stocks-1.md) | 2026-12-02 | Do the fast cap and the re-share timetable work on single stock markets, pooled? | Dead by the kill rule, both books, narrowly. | killed | - | #266 |
+| [ownvol-invested-1](ownvol-invested-1.md) | 2026-12-02 | Should own-vol's sigma use only the weeks the sleeve is held? | Dead on all three kill conditions. | killed | - | #271 |
+| [reentry-lean-1](reentry-lean-1.md) | 2026-12-02 | Does the half year after a trend re-entry pay more per unit of risk on unseen data? | Replicates by the descriptive rule, but not universal and not separated from a plain rebound. | pass | - | #276 |
+| [reentry-placebo-1](reentry-placebo-1.md) | 2026-12-02 | Does the re-entry lean beat the same lean at other invested dates? | No: dead by the card's kill rule. | killed | - | #279 |
+| [reshare-1](reshare-1.md) | 2026-12-02 | After a fast risk cut, does lifting the share back on a timetable help? | Dead by the kill rule (K3 only, narrowly). | killed | - | #256 |
+| [vol-reset-1](vol-reset-1.md) | 2026-12-02 | Does own-vol's reset frequency matter? | Not confirmed: frequency is not a Sharpe lever. | fail | - | #263 |
+| [breadth-ind-1](breadth-ind-1.md) | 2026-12-07 | Does the breadth switch work on a book with no haven (10 US industries, 1927-2025)? | Dead by the card: behind the trend rule in every era block. | killed | - | #359 |
+| [combo-3](combo-3.md) | 2026-12-07 | Does switching between two books by the state that separates their failures help? | Both combinations fail and are killed by the insurance rule. | killed | - | #352 |
+| [fall-split-1](fall-split-1.md) | 2026-12-07 | Does the re-entry phase gap depend on the fall before the exit or on skew? | Neither explains the flip. | data | - | #345 |
+| [fastcap-nonstock-1](fastcap-nonstock-1.md) | 2026-12-07 | Do the fast cap and re-share timetable work on bond, FX and commodity markets? | Dead by the kill rule, both books. | killed | - | #347 |
+| [fastcap-twin-1](fastcap-twin-1.md) | 2026-12-07 | Is the fast cap's Sharpe cost on non-stock markets just holding less? | A real cost: share-matched, slow own-vol is still ahead. | data | - | #358 |
+| [halving-score-1](halving-score-1.md) | 2026-12-07 | What is the one forward score of bitcoin's 2025-2026 halving window? | Not contradicted on both sources; a kill-only score, and the rule stays failed on train. | open | - | #397 |
+| [ownvol-gap-1](ownvol-gap-1.md) | 2026-12-07 | Why does research own-vol differ from the replay of the live own-vol module? | A replay artefact: before warm-up the live module holds a fixed 70%. | data | - | #357 |
+
+## Cross-section premia
+
+Style and factor premia across assets, countries and stocks, and carry.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [carry-2](carry-2.md) | 2026-11-13 | Does the crypto premium carry found by short-1 hold on venues and coins it never saw? | A weak replication: present everywhere but smaller, clear only in the funding form, gone at 30 bps a side. | open | - | #26 |
+| [carry-3](carry-3.md) | 2026-11-17 | Does the funding carry survive real costs and its held-out year? | It passed train but failed the held-out year (Sharpe -0.65). | fail | - | #31 |
+| [survey-4](survey-4.md) | 2026-11-18 | Which effects survived after publication, and do carry and Halloween work on the book? | Both tested picks fail train. | fail | - | #72 |
+| [breadth-screen](breadth-screen.md) | 2026-11-19 | Do multi-signal's five signals regain their published signs on 34 ETFs? | No: all five ICs sit near zero on the wider book. | fail | - | #106 |
+| [multi-signal](multi-signal.md) | 2026-11-19 | Do value, carry, cross-sectional momentum or low risk rank the six assets beyond the trend rule? | No: none carries enough extra information. | fail | - | #104 |
+| [xs-century-1](xs-century-1.md) | 2026-11-24 | Does a century-long long-short style book add to the trend rule? | Not after published costs (z 2.75 against 4.70); easily before them. | fail | - | #170 |
+| [fx-value-real-1](fx-value-real-1.md) | 2026-11-25 | Does currency value with the real exchange rate help, alone and in the century book? | Fail, both primaries: no better than the proxy. | fail | - | #197 |
+| [vm-style-1](vm-style-1.md) | 2026-11-25 | Does market-volatility management make the century style book add to the trend rule? | No; kill rule K2 hit: the managed book adds less than the unmanaged one. | killed | - | #179 |
+| [wide-37](wide-37.md) | 2026-12-02 | Do country equity markets reverse over long horizons (JST 1880-1977)? | Fails, t -0.54. | fail | W64 | #282 |
+| [reversal-3rd-1](reversal-3rd-1.md) | 2026-12-07 | Does the skip-year country reversal hold on a third sample (eight emerging markets)? | Fails, t -0.96; the lead is closed. | fail | R64 | #350 |
+| [aqr-century-bar-1](aqr-century-bar-1.md) | 2026-12-08 | Does any published century style premium beat trend on its own markets after publication? | None does; 16 of 43 are cleaner negatives, the rest too short to say. | fail | - | #421 |
+| [bsv-bar-1](bsv-bar-1.md) | 2026-12-08 | Does any published global factor premium beat trend on its own markets over 1800-2016? | None does; only 'trend plus all styles' clears the mechanism bar, not the pick bar, and only at the stated costs. | fail | - | #416 |
+| [bsv-turnover-1](bsv-turnover-1.md) | 2026-12-08 | With measured turnover, does 'trend plus all styles' stay above the mechanism bar? | No: z falls from +3.80 to +2.86. | fail | - | #424 |
+| [osap-bar-1](osap-bar-1.md) | 2026-12-08 | Do 212 published US stock signals clear the pick bar after publication and costs? | None, nor any placebo or combination; a cleaner negative. | fail | - | #419 |
+
+## Macro, policy and other non-price inputs
+
+Macro and policy data, credit, rates and term premia, flows and positioning, plus the wide lanes' cross-field mechanisms (weather, disasters, calendars and so on) tested as gates.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [invest-1](invest-1.md) | 2026-11-13 | Which slow signals improve a long-horizon allocation over 60/40 and the trend rule? | None that can be proven; valuation forecasts the decade but does not pay an allocator. | fail | - | #24 |
+| [macro-1](macro-1.md) | 2026-11-13 | Does stepping out during a macro phase (hikes, inversions, spreads and so on) beat the trend rule? | No macro phase rule beat it in a way that can be trusted. | fail | - | #16 |
+| [ann-1](ann-1.md) | 2026-11-18 | Is there an announcement premium on Fed (FOMC) days in daily bars? | No: the gate statistic is near zero; dead. | fail | - | #65 |
+| [survey-2](survey-2.md) | 2026-11-18 | Does the Fed (FOMC) meeting cycle, top pick of 2023-2026 research, work on the book? | It replicates in the paper's years and is gone after publication. | fail | - | #60 |
+| [usd-1](usd-1.md) | 2026-11-18 | Does the dollar's 13-week change forecast risk assets on data no screen had seen? | It does not replicate (an echo only). | fail | - | #39 (c) |
+| [wide-5](wide-5.md) | 2026-11-18 | Do dealer backlog and index extension, two Treasury flows, beat the trend rule? | Both fail. | fail | - | #71 |
+| [wide-6](wide-6.md) | 2026-11-18 | Do critical slowing down and lunar phases pass event-study gates? | Both fail. | fail | W3 | #76 |
+| [wide-7](wide-7.md) | 2026-11-18 | Do wash-sale echo, festival gold and December withdrawals pass gates? | All three fail. | fail | W12, W13, W14 | #81 |
+| [wide-8](wide-8.md) | 2026-11-18 | Do catastrophe claims and geomagnetic storms pass gates (plus a forward turn-of-year test)? | Both gates fail; the turn-of-year test is set up forward. | fail | W15, W16 | #88 |
+| [weather-1](weather-1.md) | 2026-11-19 | Do heating-degree-day surprises move natural gas? | Fails all three tests, wrong sign. | fail | - | #116 |
+| [weather-2](weather-2.md) | 2026-11-19 | Are weather-outlook revisions usable for a natural-gas test? | Yes, feasible from 2012 (13 winters); data step only. | data | - | #117 |
+| [wide-10](wide-10.md) | 2026-11-19 | Do Fed purchases and stablecoin issuance pass gates? | Both fail. | fail | W20, W21 | #102 |
+| [wide-11](wide-11.md) | 2026-11-19 | Does hedging pressure pass a gate, with two new filters for the score? | Fails; filters F1 and F2 added. | fail | W22 | #109 |
+| [wide-12](wide-12.md) | 2026-11-19 | Do custody flow and inflation dispersion pass gates? | Both fail, wrong sign. | fail | W23, W24 | #112 |
+| [wide-13](wide-13.md) | 2026-11-19 | Do data-wide-1's top two ideas (safe-haven act, bank failures) pass gates? | Both fail, wrong sign. | fail | W25, W26 | #120 |
+| [wide-15](wide-15.md) | 2026-11-24 | Do congressional workload and tax-refund runoff pass gates? | Both fail. | fail | W27, W28 | #139 |
+| [wide-17](wide-17.md) | 2026-11-24 | Do temperature and outbreak premia pass gates? | Both fail (t below 2). | fail | W29, W30 | #171 |
+| [wide-20](wide-20.md) | 2026-11-24 | Does air-disaster mood pass a gate? | Fails. | fail | W31 | #176 |
+| [jst-gates-1](jst-gates-1.md) | 2026-11-25 | Do a consumption cycle and a bank-capital premium pass gates on the JST panel? | Both fail. | fail | W38, W39 | #210 |
+| [parked-gates-1](parked-gates-1.md) | 2026-11-25 | Do drought-inflation and margin-susceptibles pass gates? | Drought passed kill-only, then its replication R32 killed it; the other fails. | killed | W32, R32, W33 | #188 |
+| [wide-21](wide-21.md) | 2026-11-25 | Does a solar-maximum recession dose pass a gate? | Fails. | fail | W35 | #194 |
+| [wide-22](wide-22.md) | 2026-11-25 | Does grid-load premium pass a gate? | Kill-only pass, then killed by its replication R36. | killed | W36, R36 | #202 |
+| [wide-23](wide-23.md) | 2026-11-25 | Does crypto hack drift pass a gate? | Fails. | fail | W37 | #205 |
+| [wide-24](wide-24.md) | 2026-11-25 | Does earthquake drift pass a gate? | Fails, wrong sign. | fail | W40 | #215 |
+| [wide-25](wide-25.md) | 2026-11-25 | Does cabinet collapse pass a gate? | Fails, wrong sign. | fail | W41 | #221 |
+| [wide-26](wide-26.md) | 2026-11-25 | Do drought food margins (and a record-closing sports-mood gate) pass? | Both fail. | fail | W43, W18 | #223 |
+| [wide-27](wide-27.md) | 2026-11-25 | Does statistical revision noise pass a gate? | Fails. | fail | W44 | #226 |
+| [patent-1](patent-1.md) | 2026-11-26 | Can the patent release be used as an as-known dose? | No as-known vintages exist; the idea stays parked. | parked | - | #233 |
+| [w41-neg-1](w41-neg-1.md) | 2026-11-26 | Does W41's post-hoc negative side hold on independent years (JST 1921-1959)? | Dead (t -1.27). | fail | W41n | #229 |
+| [wide-28](wide-28.md) | 2026-11-26 | Does an arms-fear dose pass a gate? | Kill-only pass, then killed by its replication R45. | killed | W45, R45 | #230 |
+| [wide-29](wide-29.md) | 2026-11-26 | Does IPO heat pass a gate? | Fails. | fail | W46 | #235 |
+| [wide-30](wide-30.md) | 2026-11-26 | Does the payout ratio pass a gate? | Fails. | fail | W47 | #240 |
+| [corp-credit-1](corp-credit-1.md) | 2026-12-02 | Does corporate credit forecast returns across 21 markets? | Fails (t -1.20). | fail | W54 | #258 |
+| [ecy-parts-1](ecy-parts-1.md) | 2026-12-02 | Which input carries ecy-trend's train edge? | The bond-yield leg does most of it; the valuation (CAPE) yield adds nothing. | data | - | #254 |
+| [hh-credit-1](hh-credit-1.md) | 2026-12-02 | Does household credit forecast returns across 21 markets? | Kill-only pass, then fails its replication on JST 1880-1977. | killed | W53, R53 | #255 |
+| [house-price-1](house-price-1.md) | 2026-12-02 | Do house prices forecast returns across 21 markets? | Fails (t -1.37). | fail | W55 | #261 |
+| [house-value-1](house-value-1.md) | 2026-12-02 | Does housing valuation forecast returns across 18 markets? | Fails (ranks 11 and 4). | fail | W56 | #265 |
+| [infl-memory-xc-1](infl-memory-xc-1.md) | 2026-12-02 | Does inflation memory forecast returns across countries? | Fails, wrong sign. | fail | W63 | #281 |
+| [invest-rescore-1](invest-rescore-1.md) | 2026-12-02 | Does invest-1's train evidence survive without the interpolated yields? | Yes: the ecy-trend gain over the trend rule stays (+0.11, p 0.001). | data | - | #250 |
+| [patent-gate-1](patent-gate-1.md) | 2026-12-02 | Does a patent surge pass a gate? | Fails. | fail | W50 | #244 |
+| [wide-31](wide-31.md) | 2026-12-02 | Do inventory build and bank births pass gates? | Both fail. | fail | W48, W49 | #245 |
+| [wide-32](wide-32.md) | 2026-12-02 | Does card credit with an as-known dose pass a gate? | Fails; four other mechanisms not gateable. | fail | W51 | #249 |
+| [wide-33](wide-33.md) | 2026-12-02 | Do a deficit premium and settlement fails pass gates? | Both fail on the sign. | fail | W57, W58 | #268 |
+| [wide-34](wide-34.md) | 2026-12-02 | Does income growth pass a gate? | Fails (t -0.23). | fail | W59 | #274 |
+| [wide-35](wide-35.md) | 2026-12-02 | Do inflation memory and slowing jobless claims pass gates? | Both fail. | fail | W60, W61 | #275 |
+| [wide-36](wide-36.md) | 2026-12-02 | Does synchronisation of national business cycles pass a gate? | Fails (t -0.21). | fail | W62 | #278 |
+| [wide-38](wide-38.md) | 2026-12-02 | Does synchronisation of national credit cycles pass a gate? | Fails (t +1.13). | fail | W65 | #286 |
+| [wide-39](wide-39.md) | 2026-12-02 | Does inflation uncertainty forecast bond returns across countries? | Fails, wrong sign. | fail | W66 | #291 |
+| [wide-40](wide-40.md) | 2026-12-02 | Does Wright's term-premium level claim hold on W66's panel? | No fresh tradable outcome and no level relation; no gate. | data | - | #294 |
+| [wide-41](wide-41.md) | 2026-12-02 | Does the share of countries in a credit boom forecast world crashes? | Fails. | fail | W68 | #295 |
+| [wide-42](wide-42.md) | 2026-12-02 | Does the share of countries with high public debt forecast bond-minus-bill returns? | Fails on the surrogate rank despite a high t. | fail | W69 | #300 |
+| [wide-43](wide-43.md) | 2026-12-02 | Does the share of economies with rising unemployment forecast bad times? | Fails. | fail | W71 | #304 |
+| [zc-curve-1](zc-curve-1.md) | 2026-12-02 | Can free yield curves be built for W66's panel, and does a curve trade pass a gate? | Curves built; the gate fails, wrong sign. | fail | W70 | #303 |
+| [affine-tp-1](affine-tp-1.md) | 2026-12-03 | Does an affine term premium on four zero curves support Wright's level claim? | Fails (t +0.54). | fail | W74 | #309 |
+| [par-carry-1](par-carry-1.md) | 2026-12-03 | Does curve carry hold on the par-priced countries (JP, SE, DE, NO)? | Fails (t +1.25); not confirmed. | fail | R76 | #319 |
+| [spread-unseen-1](spread-unseen-1.md) | 2026-12-03 | Does the own term spread forecast on unseen samples? | Fails: the US leg misses; the Japan leg passes alone. | fail | W79 | #332 |
+| [tp-realtime-1](tp-realtime-1.md) | 2026-12-03 | Is a real-time term premium the same series as the revised one? | No: it differs in all four countries; no gate. | data | - | #315 |
+| [tp-rt-gate-1](tp-rt-gate-1.md) | 2026-12-03 | Does the real-time term premium predict relative bond returns? | Fails (t -0.35). | fail | W78 | #329 |
+| [wide-44](wide-44.md) | 2026-12-03 | Do crude inventories against their norm forecast oil futures' premium? | Fails (t -0.28). | fail | W72 | #310 |
+| [wide-45](wide-45.md) | 2026-12-03 | Does a monthly contraction-prevalence dose forecast US returns? | Kill-only pass, then killed by its replication R73. | killed | W73, R73 | #311 |
+| [wide-46](wide-46.md) | 2026-12-03 | Do bursts of new federal rules carry a regulatory-risk premium? | Fails, wrong sign. | fail | W75 | #314 |
+| [wide-47](wide-47.md) | 2026-12-03 | Does duration-neutral curve carry across four countries pass a gate? | Fails on the shared-phase null condition. | fail | W76 | #316 |
+| [wide-48](wide-48.md) | 2026-12-03 | Does turnover in US industry employment carry a reallocation premium? | Fails. | fail | W77 | #324 |
+| [wide-49](wide-49.md) | 2026-12-07 | Does output variability (top of thirteen cross-field ideas) pass a gate? | Fails, wrong sign. | fail | W80 | #338 |
+| [wide-50](wide-50.md) | 2026-12-07 | Does a kink in the capacity-utilisation premium pass a gate? | Fails, wrong sign. | fail | W81 | #341 |
+| [wide-51](wide-51.md) | 2026-12-07 | Do a serial-test exit and a slow variance load pass gates? | Both fail. | fail | W82, W83 | #344 |
+| [wide-52](wide-52.md) | 2026-12-07 | Do leverage and crowding loads forecast beyond US stocks? | Both fail. | fail | W84, W85 | #349 |
+| [wide-53](wide-53.md) | 2026-12-07 | Do speculators' implied-volatility futures shorts (P10 a) or Treasury basis shorts forecast? | Both dead on the sign. | fail | W86, W87 | #353 |
+| [wide-54](wide-54.md) | 2026-12-07 | Does dealers' net long in stock-index futures forecast US stocks? | Dead; the lean is the 2008-09 crisis. | fail | W88 | #364 |
+| [wide-55](wide-55.md) | 2026-12-07 | Do the real yield and Fed long-Treasury holdings forecast gold and long bonds? | Both fail. | fail | W90, W91 | #365 |
+| [wide-56](wide-56.md) | 2026-12-07 | Do foreigners' net purchases of US stocks forecast the US market? | Dead, wrong sign. | fail | W89 | #367 |
+| [wide-57](wide-57.md) | 2026-12-07 | Does the tail of the implied-volatility index's jumps (P10 a) forecast US stocks? | Dead (t +1.21). | fail | W93 | #370 |
+| [wide-58](wide-58.md) | 2026-12-07 | Do official gold buying and the wage share of consumption forecast? | Both dead. | fail | W95, W96 | #381 |
+| [wide-59](wide-59.md) | 2026-12-07 | Do the housing share of consumption and housing starts forecast US stocks? | Both dead. | fail | W97, W98 | #387 |
+| [wide-60](wide-60.md) | 2026-12-07 | Does the banking system's balance sheet forecast the US market? | Bank safe-asset share passed kill-only, later killed by R99 (r99-1); noncore funding dead. | killed | W99, W100 | #391 |
+| [wide-61](wide-61.md) | 2026-12-07 | Do business and government investment rates forecast the US market? | Both dead. | fail | W101, W102 | #390 |
+| [wide-62](wide-62.md) | 2026-12-07 | Do professional forecasters' disagreement and recession odds forecast the US market? | Both dead. | fail | W103, W104 | #394 |
+| [insider-tell-1](insider-tell-1.md) | 2026-12-08 | Does aggregate insider net buying forecast the US market? | Dead (t +0.86). | fail | W107 | #412 |
+| [money-growth-1](money-growth-1.md) | 2026-12-08 | Does money growth as first known forecast the US market, and abroad? | Dead on both legs. | fail | W106, R106 | #411 |
+| [policy-surprise-1](policy-surprise-1.md) | 2026-12-08 | Do long bonds drift for weeks after hawkish Fed surprises (daily measure)? | No: slope zero (t +0.00). | fail | W105 | #410 |
+| [policy-surprise-2](policy-surprise-2.md) | 2026-12-08 | Does a cleaner 30-minute Fed surprise find the bond drift? | No: small slope with the predicted sign; fails. | fail | W109 | #418 |
+| [r99-1](r99-1.md) | 2026-12-08 | Does W99's bank safe-asset share replicate on Canada? | Fails (t +0.60); W99 is dead. | killed | R99 | #405 |
+| [strike-idleness-1](strike-idleness-1.md) | 2026-12-08 | Does labour-dispute idleness forecast the US market? | Dead (t +0.02). | fail | W108 | #413 |
+
+## Text and news
+
+Word counts and news indices.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [panic-words-1](panic-words-1.md) | 2026-11-25 | Does a newspaper panic-word count pass a gate? | Fails, wrong sign. | fail | W34 | #193 |
+| [fed-text-1](fed-text-1.md) | 2026-12-08 | Does a word-count tone of Fed statements, dated by release, forecast returns? | Calendar built; the tone gate fails. | fail | W110 | #420 |
+| [news-uncertainty-1](news-uncertainty-1.md) | 2026-12-08 | Does news-based policy uncertainty forecast US returns next month? | Kill-only pass, later killed by its replication R111 (r111-1). | killed | W111 | #423 |
+| [r111-1](r111-1.md) | 2026-12-08 | Does W111 replicate on 19 other countries? | Fails (t +1.47); W111 is dead. | killed | R111 | #428 |
+
+## Old and historical markets
+
+Pre-1950 and pre-1900 markets, and the checks on old data.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [trend-1926](trend-1926.md) | 2026-11-18 | Does the trend rule pay on US stocks since 1927 as a property, or only because of 2000-2002? | Its lead over holding is the collapses of 1929-1932 and 1973-1974; outside them it ties or trails. | data | - | #37 (c) |
+| [e4-indep-1](e4-indep-1.md) | 2026-11-25 | Does e4 beat the trend rule on independent pre-1927 stock data? | Contradicted: it trails by 0.065 Sharpe a market. | fail | - | #198 |
+| [fx-peg-1](fx-peg-1.md) | 2026-11-25 | With a real-time peg filter, is trend insurance on floating currencies 1791-1970? | Only as lower exposure; no timing beyond average exposure. | fail | - | #222 |
+| [insure-1709-1](insure-1709-1.md) | 2026-11-25 | Does trend's crash insurance hold on UK monthly data 1709-1866? | Holds in 7 of 7 falls; timing not separable from autocorrelation. | pass | - | #212 |
+| [insure-1870-1](insure-1870-1.md) | 2026-11-25 | Does trend's crash insurance hold on 1870-1965 annual data? | Yes, in 9 of 9 effective falls, but narrowly on timing. | pass | - | #186 |
+| [insure-bonds-1](insure-bonds-1.md) | 2026-11-25 | Does trend's crash insurance hold on long government-bond histories? | Too few falls; at a lower threshold the evidence is split. | open | - | #219 |
+| [insure-jstbonds-1](insure-jstbonds-1.md) | 2026-11-25 | Does trend's crash insurance hold on JST annual government-bond returns? | Only as lower exposure: weaker than claimed. | fail | - | #225 |
+| [jst-autocorr-1](jst-autocorr-1.md) | 2026-11-25 | Is insure-1870-1's timing an artefact of smoothed early indices? | Partly what autocorrelation alone gives; the data are not shown to be averaged. | data | - | #192 |
+| [jst-autocorr-2](jst-autocorr-2.md) | 2026-11-25 | Where does the autocorrelation of early JST annual equity returns come from? | Averaging is ruled out and no documented flag explains it; origin open. | data | - | #204 |
+| [stale-checks-1](stale-checks-1.md) | 2026-11-25 | Are the pre-1926 insurance results artefacts of averaged or stale prices? | Averaging is real but barely moves the timing statistic; no result turns around. | data | - | #220 |
+| [ownvol-indep-1](ownvol-indep-1.md) | 2026-11-26 | Does own-vol at 70% beat the trend rule on pre-1927 stock data it never saw? | Not confirmed, not contradicted. | open | - | #231 |
+| [jst-credit-smooth-1](jst-credit-smooth-1.md) | 2026-12-02 | Is JST credit to GDP interpolated between benchmark years? | No; most smoothing flags are real persistence. | data | - | #287 |
+| [rail-1](rail-1.md) | 2026-12-02 | Does trend insurance hold on US railroad stocks 1857-1870 (P15)? | Stopped: the cached file is a smoothed curve; the raw index was needed. | parked | - | #242 |
+| [smooth-screen-1](smooth-screen-1.md) | 2026-12-02 | Which historical series are smoothed, averaged, interpolated or stale? | One past result (invest-1's pre-1953 bond yields) can carry look-ahead; the rest is listed. | data | - | #246 |
+| [german-audit-1](german-audit-1.md) | 2026-12-08 | Is the German 1870-1914 share database clean enough for a momentum test? | No: it records almost no firm exits; NO-GO, sketch parked. | parked | - | #437 |
+| [german-lit-1](german-lit-1.md) | 2026-12-08 | Has momentum on German shares before 1914 already been tested? | 1900-1914 momentum is published; 1876-1899 and the open database are untested; an audit checklist written. | data | - | #432 |
+| [p1-bonds-1](p1-bonds-1.md) | 2026-12-08 | Does trend insurance show timing on UK-quoted sovereign bonds 1869-1926 (P1)? | Holds, with timing beyond autocorrelation: the first bond sample to show it. | pass | - | #399 |
+| [p1-stocks-1](p1-stocks-1.md) | 2026-12-08 | Does trend insurance show timing on UK-quoted equities 1869-1926 (P1)? | Holds only as lower exposure. | fail | - | #415 |
+| [rail-2](rail-2.md) | 2026-12-08 | Do rail-1's carded tests work on the raw railroad index (P15)? | Too few falls (one), as expected. | open | - | #407 |
+| [x1-fetch-1](x1-fetch-1.md) | 2026-12-08 | Can the Portuguese exchange files 1900-1987 (X1) be downloaded by script? | Open for non-commercial use, but only a browser can fetch them. | data | - | #441 |
+| [x1-structure-1](x1-structure-1.md) | 2026-12-08 | What do the Portuguese exchange files (X1) hold, and is a momentum test worth it? | Weekly prices 1900-1974, sparse trades; alone a low-power test. | data | - | #443 |
+
+## Data surveys
+
+Literature surveys and data hunts: what exists, what is free and open, what was cached.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [survey-2026-11](survey-2026-11.md) | 2026-11-12 | What does the literature say about each strategy family for this book? | A verdict per family and 14 ideas to test. | data | - | #4 |
+| [data-long-1](data-long-1.md) | 2026-11-18 | Which free long histories exist for the bond, gold and risky slots? | An inventory of sources with spans and terms. | data | - | #48 |
+| [data-long-2](data-long-2.md) | 2026-11-18 | Do the gold loader and cross-checks hold, and does trend-where work on long bonds and gold? | Loader built; gaps between sources explained. | data | - | #51 (c) |
+| [survey-5](survey-5.md) | 2026-11-18 | What do live track records say as post-sample evidence? | Expected live Sharpe after the measured haircut is far below the backtest. | data | - | #78 |
+| [data-wide-1](data-wide-1.md) | 2026-11-19 | Which free keyless sources could carry gate doses? | 23 sources inventoried, 9 verified, loaders for 4. | data | - | #114 |
+| [survey-6](survey-6.md) | 2026-11-19 | Which strategy families paid investors live, net of fees? | None paid more than the plain holding; some diversified. | data | - | #91 |
+| [data-long-3](data-long-3.md) | 2026-11-24 | Can free long histories for rates, currencies and commodities be built? | Yes: cached, and the bond rebuild matches the real ETFs closely. | data | - | #152 |
+| [data-long-4](data-long-4.md) | 2026-11-24 | Can free long histories of consumer prices, equity yields and policy rates be built? | Yes: monthly consumer prices for all 11 economies (start 1913-1990 by country), equity yields for most. | data | - | #174 |
+| [survey-7b](survey-7b.md) | 2026-11-24 | What does 2024-2026 literature say on trend crashes, tail hedges, vol management and decay? | A literature map; see record. | data | - | #177 |
+| [data-wide-2](data-wide-2.md) | 2026-11-25 | Which free sources add independent episodes? | Monthly stocks after 1927 are used up; pre-1927 bonds and stocks are not. | data | - | #206 |
+| [survey-8](survey-8.md) | 2026-11-25 | What does 2017-2026 literature say on intermediaries, flows, macro and text indices? | A literature map; most timing signals are dead on power as picks. | data | - | #201 |
+| [survey-9](survey-9.md) | 2026-11-25 | How does the long-history trend literature compare with the project's finding? | No paper tests this rule against this comparison; the famous studies test long-short books. | data | - | #216 |
+| [zc-widen-1](zc-widen-1.md) | 2026-12-03 | Can more free zero curves be added? | Yes: four more curve sets cached. | data | - | #326 |
+| [data-hunt-check-1](data-hunt-check-1.md) | 2026-12-08 | Are the claimed new open stock-level sets real and usable? | One German set confirmed but browser-only; a French set has no bulk route; nine claims are private or unreleased. | data | - | #431 |
+| [data-value-1](data-value-1.md) | 2026-12-08 | Which data class we lack would make a pass likely? | None at the pick bar; three classes give a fair chance at the mechanism bar. | data | - | #402 |
+| [data-wide-3](data-wide-3.md) | 2026-12-08 | Which free data libraries and new kinds of input can be cached? | 514 MB from 14 sources cached and pinned. | data | - | #401 |
+| [data-wide-4](data-wide-4.md) | 2026-12-08 | Is there a free monthly panel of 20+ countries from 1900? | No; near-misses are private or browser-only. | data | - | #438 |
+| [inputs-map-1](inputs-map-1.md) | 2026-12-08 | Which kinds of input have been tested and which not? | Most kinds are tested and every one has failed so far; gaps listed. | data | - | #408 |
+| [inputs-wide-1](inputs-wide-1.md) | 2026-12-08 | Which non-price inputs have a long real-time history? | Money as first printed for many countries before 1999 fills the one real gap. | data | - | #436 |
+| [p8-resource-1](p8-resource-1.md) | 2026-12-08 | Can the public-domain US series be re-taken from their publishers? | Yes: one loader maps each old id to its publisher. | data | - | #414 |
+
+## Engineering and rules
+
+The bar, the register, gate methods (size, power, nulls), gate anatomies and tallies, and tooling.
+
+| Record | Date | What it asked | What it found | Verdict | Gate | PR |
+|---|---|---|---|---|---|---|
+| [dsr-1](dsr-1.md) | 2026-11-18 | How much survives a project-wide multiple-testing correction? | The trend rule's profit is credible; its edge over holding is not. | data | - | #74 |
+| [register-2](register-2.md) | 2026-11-18 | What record length, shape and trial correlation should the bar use? | Measured and written into the register. | tool | - | #92 |
+| [errata-2](errata-2.md) | 2026-11-19 | Which corrections did review-2 require? | Every correction recorded. | tool | - | #122 |
+| [gate-power](gate-power.md) | 2026-11-19 | Could the event-study gates have found a real effect (power)? | Verdict section not filled; see record. | open | - | #125 |
+| [register-3](register-3.md) | 2026-11-19 | Can the harness log each try's shape, with a family-balanced correlation sample? | Built and tested. | tool | - | #100 |
+| [register-4](register-4.md) | 2026-11-19 | Can a committed weekly-returns store let the bar regenerate on any checkout? | Built and tested. | tool | - | #108 |
+| [wide-9](wide-9.md) | 2026-11-19 | Do ENSO and crypto fork dates pass gates under a placebo null, and what null should gates use? | Both fail; gates are judged against their own placebos from now on. | fail | W17, W19 | #93 |
+| [alpha-form-1](alpha-form-1.md) | 2026-11-24 | Does any rule in the record add to the trend rule in alpha form? | Nothing passes; the two near the lower line are known artefacts. | data | - | #154 |
+| [power-map-1](power-map-1.md) | 2026-11-24 | Which kinds of strategy could ever pass the bar? | No testable kind has a realistic chance at the bar. | data | - | #150 |
+| [reconcile-1](reconcile-1.md) | 2026-11-24 | Does the live paper record match the gym? | Yes: no mismatch between runner and gym. | tool | - | #141 |
+| [evalue-forward-1](evalue-forward-1.md) | 2026-11-25 | Can an anytime-valid sequential test let the forward record confirm an edge sooner? | No: where valid it rejects later than the fixed-horizon test. | data | - | #184 |
+| [forward-se-1](forward-se-1.md) | 2026-11-25 | Can the forward registry's verdict get a dependence-robust standard error? | Built (Newey-West with fixed-b p). | tool | - | #189 |
+| [gate-null-2](gate-null-2.md) | 2026-11-25 | Is the shifted-calendar null too liberal for persistent doses? | Yes: the rank rule is mis-sized for persistent doses. | tool | - | #124 |
+| [registry-moments-1](registry-moments-1.md) | 2026-11-25 | How should noisy long-run variance be handled in the forward registry? | A new sizing rule using an upper value of the estimate. | tool | - | #208 |
+| [gate-family-1](gate-family-1.md) | 2026-11-26 | How surprising are three kill-only passes among 40 first gates? | Not very under the gates' own nulls (about 0.2-0.4). | data | - | #234 |
+| [gate-null-3](gate-null-3.md) | 2026-11-26 | Would gate-null-2's surrogate rule have blocked the three passes? | It blocks one of three; all three failed replication anyway. | tool | - | #239 |
+| [acf-rule-1](acf-rule-1.md) | 2026-12-02 | Is lag-1 autocorrelation the right trigger for the surrogate family? | It misses jittery persistence but the rule kept its size; no change. | tool | - | #292 |
+| [annual-size-1](annual-size-1.md) | 2026-12-02 | Are the pre-1939 JST world gate rules sized for persistent annual doses? | The outcome decides the size; an aligned era step breaks every rule. | tool | - | #302 |
+| [chf-drop-1](chf-drop-1.md) | 2026-12-02 | Is the inflation family's lean Switzerland's? | No: Japan carries W63; no single country carries W66. | data | - | #299 |
+| [dfa-grid-1](dfa-grid-1.md) | 2026-12-02 | Is the rolling DFA dose's movement box-grid noise? | Mostly yes; it cut W60's and W63's power, but neither gate reopens. | tool | - | #288 |
+| [gate-null-4](gate-null-4.md) | 2026-12-02 | Does a shared post-2008 break make the shifted null favour one sign? | Yes, materially. | tool | - | #248 |
+| [gate-null-5](gate-null-5.md) | 2026-12-02 | Is a slow panel dose's off-centre shifted null a warning sign? | No: it is ordinary and size is fine. | tool | - | #259 |
+| [gate-null-6](gate-null-6.md) | 2026-12-02 | Is a W58-like lean ordinary for crisis-dominated weekly doses? | Yes; the rank rule keeps its size; a regime flag added to dry runs. | tool | - | #272 |
+| [irish-dose-1](irish-dose-1.md) | 2026-12-02 | Is Ireland's weight in W53 a 2015 GDP artefact? | Not for W53; for W54 it depends on the denominator. | data | - | #289 |
+| [kfair-1](kfair-1.md) | 2026-12-02 | How much does an in-sample constant k (rule C) flatter own-vol books and comparisons? | It flatters a book's own Sharpe by about +0.03 to +0.06 on the six and moves one-sided comparisons. | data | - | #267 |
+| [lomo-null-1](lomo-null-1.md) | 2026-12-02 | Is 'the t rests on one or two markets' unusual under a matched null? | Ordinary in 6 of 7 gates; W38 is just more concentrated. | data | - | #298 |
+| [panel-cycle-1](panel-cycle-1.md) | 2026-12-02 | Is there a slow cycle in the relative-return panel behind the shifted nulls' lean? | No, beyond small-sample bias. | tool | - | #277 |
+| [panel-dk-size-1](panel-dk-size-1.md) | 2026-12-02 | Is the panel gates' DK t sized correctly? | No: oversized in five of six gates. | tool | - | #284 |
+| [panel-episodes-1](panel-episodes-1.md) | 2026-12-02 | Do the BIS panel gates' leaning nulls rest on shared crisis episodes? | Partly, mostly Japan 1990-1998. | data | - | #262 |
+| [panel-lomo-2](panel-lomo-2.md) | 2026-12-02 | Do the same few markets carry W53, W55 and W56? | No by the card's rule; each has its own carriers. | data | - | #285 |
+| [panel-snull-2](panel-snull-2.md) | 2026-12-02 | Is the older panel gates' DK t oversized under their own shared-phase null? | Badly for W38, just for W50 and W63; by the dose-side rule five of six keep their size. | tool | - | #305 |
+| [panel-tdrop-1](panel-tdrop-1.md) | 2026-12-02 | Does dropping one to three markets halve W53's t? | No; 11 of the other 13 panel t's are halved by some drop. | data | - | #293 |
+| [w38-sweden-1](w38-sweden-1.md) | 2026-12-02 | Why does Sweden weigh so much in W38? | Its dose and returns together, mostly in two years. | data | - | #301 |
+| [w54-lomo-1](w54-lomo-1.md) | 2026-12-02 | Does W54's leaning band rest on a few markets? | Spread by the card's rule. | data | - | #280 |
+| [w66-capital-1](w66-capital-1.md) | 2026-12-02 | Is W66's capital part one episode? | No by the card's rule; partly 2021-2023 short-rate repricing. | data | - | #296 |
+| [common-dose-size-1](common-dose-size-1.md) | 2026-12-03 | Does W73's full rule keep its size on its own design? | Yes (1.6-2.1% false passes); parts alone are oversized. | tool | - | #317 |
+| [dk-bspec-1](dk-bspec-1.md) | 2026-12-03 | Why is the DK t oversized for doses with B's spectrum? | Sharp spectral peaks of the real outcome, not long memory. | tool | - | #323 |
+| [dk-smallt-1](dk-smallt-1.md) | 2026-12-03 | Do fixed-b values or a wild bootstrap fix the short DK panel's oversize? | For iid doses yes; not for slow common-timing doses, so the S-null kill stays. | tool | - | #313 |
+| [era-break-1](era-break-1.md) | 2026-12-03 | Do other era breaks (1973, 1980) upset the post-1950 designs? | Size and power per break given; see record. | tool | - | #320 |
+| [era-fix-1](era-fix-1.md) | 2026-12-03 | Does a 1914 era remedy (dummy or demeaning) restore size for pre-1939 gates? | Both cut the oversize a lot. | tool | - | #307 |
+| [era-oos-1](era-oos-1.md) | 2026-12-03 | Does era-screen-1's screen hold out of sample? | Yes: it misses no dangerous cell in the main sets. | tool | - | #336 |
+| [era-screen-1](era-screen-1.md) | 2026-12-03 | Does an era-dummy screen flag dangerous break years? | Yes: it names the broken side in 50 of 50 design-years. | tool | - | #331 |
+| [nw-fixedb-1](nw-fixedb-1.md) | 2026-12-03 | Does fixed-b fix the annual NW gate designs' small-sample oversize? | Partly; nothing sizes W69's design. | tool | - | #325 |
+| [outcome-swap-1](outcome-swap-1.md) | 2026-12-03 | What drives the shared-phase null excess of W50 and W63? | Labels given per gate (outcome panel times common timing, or outcome panel). | data | - | #321 |
+| [sapower-1](sapower-1.md) | 2026-12-03 | What do the gate rule's parts cost in power at equal size? | Most of the IAAFT rank's cost is t's oversize; the full rule stays weak. | tool | - | #333 |
+| [si-swap-2](si-swap-2.md) | 2026-12-03 | Do W39, W41 and W41n have a shared-phase excess to explain? | No: unresolved for all three; no new kill line. | tool | - | #334 |
+| [size-post1950-1](size-post1950-1.md) | 2026-12-03 | What size and power do the post-1950 JST world gate rules have? | Sized without a step; see record for power. | tool | - | #312 |
+| [tp-country-1](tp-country-1.md) | 2026-12-03 | Are W78's single-country cells unusual? | Yes, and they are the term spread. | data | - | #330 |
+| [w38-anatomy-2](w38-anatomy-2.md) | 2026-12-03 | Why is W38's DK t oversized under its shared-phase null? | Outcome-panel driven, not the war rows alone. | data | - | #308 |
+| [w63-si-1](w63-si-1.md) | 2026-12-03 | Should an SI kill line be added on W63's design? | No: the SI premium belongs to the real path. | tool | - | #328 |
+| [w73-power-1](w73-power-1.md) | 2026-12-03 | How much power does W73's full rule have? | Weak at a planted t of 3 (29-32%). | tool | - | #322 |
+| [p2-size-1](p2-size-1.md) | 2026-12-07 | At matched size, is proposal 2 more powerful than the adopted panel rule? | No: keep the adopted rule. | tool | - | #355 |
+| [panel-power-1](panel-power-1.md) | 2026-12-07 | How much power does the adopted panel rule have at partial R^2 1%? | Underpowered: 32-55%. | tool | - | #348 |
+| [regime-null-1](regime-null-1.md) | 2026-12-07 | Why does W86's null lean, and can a regime-keeping placebo fix it? | Pre-window dose meets the 2008-09 rows; no placebo family restores size. | tool | - | #360 |
+| [regime-null-2](regime-null-2.md) | 2026-12-07 | Does a within-regime block-resampling t-null hold size? | Yes, with one borderline cell, at a small power cost. | tool | - | #371 |
+| [regime-null-3](regime-null-3.md) | 2026-12-07 | Should the t-null be proposed under the pre-stated rule? | No: it sits at the line and costs power. | tool | - | #378 |
+| [regime-null-4](regime-null-4.md) | 2026-12-07 | Does a step-gated regime flag (b) hold size on slow monthly doses? | Yes; (b) is proposed under the card. | tool | - | #388 |
+| [rulec-speed-1](rulec-speed-1.md) | 2026-12-07 | How much does rule C flatter a fast own-vol book on short histories (synthetic series)? | It flatters without any edge, more on short histories. | data | - | #369 |
+| [rulec-speed-2](rulec-speed-2.md) | 2026-12-07 | Do volatility-dependent models reproduce the real rule-C gap? | No; under the null most of the gap is rule X's handicap (post hoc). | data | - | #382 |
+| [shift-wave-1](shift-wave-1.md) | 2026-12-07 | Is the shifted rank mis-sized for slow own-normed doses? | Yes alone, but the 'both' rule keeps its size. | tool | - | #339 |
+| [shift-wave-2](shift-wave-2.md) | 2026-12-07 | Is the shifted rank mis-sized on panel designs with own-normed doses? | Alone yes; the full adopted rule keeps its size; no change. | tool | - | #342 |
+| [shift-wave-3](shift-wave-3.md) | 2026-12-07 | Does the 0.8 line hold on short 12-month overlapping designs? | Yes; no change. | tool | - | #361 |
+| [shift-wave-4](shift-wave-4.md) | 2026-12-07 | Is the gate rule sized on W72's and W75's 3-month designs? | Yes; no change. | tool | - | #373 |
+| [step-dose-1](step-dose-1.md) | 2026-12-07 | Do step doses break the surrogate families? | No; the full rule keeps its size. | tool | - | #379 |
+| [tally-1](tally-1.md) | 2026-12-07 | What common effect size do the eight failed panel gates rule out? | Somewhere from 0.69% to 1.77% partial R^2. | data | - | #362 |
+| [tally-2](tally-2.md) | 2026-12-07 | Simulated jointly, what do the eight failed panel gates rule out? | About 0.8-0.9% partial R^2. | data | - | #372 |
+| [tally-3](tally-3.md) | 2026-12-07 | What do the six failed bond panels jointly rule out? | About 1.7% partial R^2. | data | - | #380 |
+| [tally-4](tally-4.md) | 2026-12-07 | What common information ratio do the failed equity panels rule out? | About 0.26 (bond 0.39). | data | - | #383 |
+| [tally-5](tally-5.md) | 2026-12-07 | Is the IR map robust to the DK lag choice, and what do added gates change? | Robust; equity IR95 falls to 0.22. | data | - | #392 |
+| [tally-joint-1](tally-joint-1.md) | 2026-12-07 | Can a shared-phase joint draw pass both checks? | No; the own-span draw gives about 0.84%. | data | - | #385 |
+| [trend-dgp-1](trend-dgp-1.md) | 2026-12-07 | Do fitted trends or within-year dependence explain the real rule-C gap? | No: they reach about half of it. | data | - | #386 |
+| [variance-null-1](variance-null-1.md) | 2026-12-07 | Does the gate rule keep its size on W83's variance design? | Yes; the NW t alone does not; no change. | tool | - | #351 |
+| [data-audit-1](data-audit-1.md) | 2026-12-08 | How should downloaded data come off the tree? | A proposal; a guard test followed. | tool | - | #425 |
+| [dose-rebuild-1](dose-rebuild-1.md) | 2026-12-08 | Do W81, W90 and W100's doses rebuild from their publishers? | Yes; no verdict changes. | tool | - | #448 |
+| [eng-latecron-1](eng-latecron-1.md) | 2026-12-08 | What does a late daily run do to the record? | The record prices and dates a late run correctly. | tool | - | #417 |
+| [eng-register-n](eng-register-n.md) | 2026-12-08 | How should search rows and exact duplicates count in the register? | Search rows at their stated N; exact duplicates once. | tool | - | #434 |
+| [eng-stepflag-1](eng-stepflag-1.md) | 2026-12-08 | Can one helper apply rule (b) the same way on every gate? | Built (kill-only). | tool | - | #433 |
+| [p8-exit-1](p8-exit-1.md) | 2026-12-08 | Can P8 stay a data source under its terms? | No: retired; cached copies kept, not used. | tool | - | #406 |
+| [regime-null-5](regime-null-5.md) | 2026-12-08 | Does rule (b) hold both adoption lines on pooled seeds? | Yes: it qualifies for adoption. | tool | - | #422 |
+| [tally-6](tally-6.md) | 2026-12-08 | Does fixing tally-3's mirror-side plant move the headlines? | By 0-6%; the headlines stay. | data | - | #409 |
