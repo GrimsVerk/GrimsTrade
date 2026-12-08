@@ -45,7 +45,7 @@ from grimstrade import (
     sources,
     weekly,
 )
-from grimstrade.strategies import LIVE, NOTES
+from grimstrade.strategies import DISCRETE, LIVE, NOTES
 
 # First run: fetch this much history (Kraken serves at most 720 daily bars).
 BOOTSTRAP_DAYS = 700
@@ -206,6 +206,9 @@ def run(
     seen = data.visible_history(history, now)
     through = {s: b[-1].date.isoformat() for s, b in seen.items() if b}
     lines_before = len(ledger.decisions(root))
+    records: list[dict[str, Any]] = []  # private mode: this run's full decision records
+    if key is not None:  # the earlier private lines' weights, for the replay
+        problems += publish.reopen(root, key, history, LIVE, DISCRETE)[1]
     for name, decide in LIVE.items():
         ledger.register_try(root, name, NOTES[name], now)
         previous = ledger.decisions(root, name)
@@ -215,16 +218,24 @@ def run(
         try:
             weights, reason = decide(seen)
             gym.validate(weights)
+            if key is not None:
+                record = publish.decision_record(name, ledger.iso(now), through,
+                                                 fingerprint(decide), weights, reason,
+                                                 name in DISCRETE)  # fmt: skip
         except Exception as e:  # noqa: BLE001 - one broken strategy must not stop the others
             problems.append(f"{name}: {e}")
             print(f"{name}: FAILED {e}", file=sys.stderr)
             continue
-        if private:  # whole percent: a precise weight gives back the closes it came from
-            weights = publish.coarse(weights)
-            reason = publish.scrub(reason)
-        ledger.write_decision(
-            root, now, name, weights, seen, reason, fingerprint(decide), prices=key is None
-        )
+        if key is not None:  # the public line: the commitment, and a discrete book's state
+            c = publish.commit(publish.decision_salt(key, name, record["time"]), record)
+            ledger.open_records({c: record})
+            kind = "discrete" if name in DISCRETE else "continuous"
+            ledger.write_private_decision(root, now, name, seen, c, kind, record.get("state"),
+                                          record["code_hash"])  # fmt: skip
+            records.append(record)
+            print(f"{name}: decided ({kind}; record committed, kept private)")
+            continue
+        ledger.write_decision(root, now, name, weights, seen, reason, fingerprint(decide))
         print(f"{name}: {weights} ({reason})")
 
     ledger.record_research(root, repo, now)
@@ -244,12 +255,12 @@ def run(
                 "data_through": through})  # fmt: skip
         # The record just written, checked against the rules (`grimstrade.reconcile`): a failure
         # is a problem line like a failed source, so the run exits 1 and the record is committed.
-        new_lines = ledger.decisions(root)[lines_before:]
+        new_lines = ledger.decisions(root)[lines_before:] if key is None else records
         if key is None:
             checked = reconcile.check_state(root, results)
         else:
             checked = reconcile.check_state(root, results, state=state)
-        coarsen = publish.coarse if private else None
+        coarsen = publish.coarse if key is not None else None
         checked += reconcile.check_lines(new_lines, data.load_all(root), LIVE, coarsen)
         for line in checked:
             print(f"FAILED {line}", file=sys.stderr)

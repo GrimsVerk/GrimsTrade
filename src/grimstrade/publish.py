@@ -44,18 +44,21 @@ import math
 import re
 import subprocess
 import sys
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, TextIO
 
-from grimstrade import data, rates
+from grimstrade import data, ledger, rates
 
 DIGESTS = Path("data/digests")
 STATE_DIGESTS = Path("ledger/state-digests.jsonl")
 LABEL = b"grimstrade record digest v1\x00"
-PUBLIC_STATE_KEYS = frozenset({"marked_on", "fills"})
+# Per book, only the day it was last marked: a fill count moves when a price drifts a weight out
+# of the gym's band, a threshold crossing of a price ratio (private-publish-2).
+PUBLIC_STATE_KEYS = frozenset({"marked_on"})
 
 
 def private_paths(symbols: Iterable[str] = data.UNIVERSE) -> list[Path]:
@@ -233,8 +236,9 @@ def split(root: Path, secret: str, paths: Iterable[Path] = PRIVATE) -> dict[str,
 
 
 def public_state(detailed: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
-    """The public `state/portfolio.json` in private mode: no cash, units or equity (from those,
-    with the public weights, a close or a fill price can be recalculated)."""
+    """The public `state/portfolio.json` in private mode: no cash, units, equity or fill count
+    (from those a close or a fill price can be recalculated; a fill count marks a band
+    crossing)."""
     return {
         book: {k: v for k, v in row.items() if k in PUBLIC_STATE_KEYS}
         for book, row in detailed.items()
@@ -259,6 +263,141 @@ def coarse(weights: Mapping[str, float]) -> dict[str, float]:
     for s in sorted(units, key=lambda s: (floors[s] - units[s], s))[: max(extra, 0)]:
         floors[s] += 1
     return {s: n / 100 for s, n in sorted(floors.items()) if n > 0}
+
+
+# --- Private-mode publishing (CoS ruling 2026-12-08 17:30 UTC; private-publish-2) ---
+#
+# Nothing public may be a continuous function of a P2 price. Per day and book the public line
+# holds only the book's kind, its state label if its rule is discrete (`strategies.DISCRETE`),
+# and a salted sha256 commitment of its full decision record. The salt is derived from the
+# market-data secret (`decision_salt`), so the runner and the desktop, which both hold it, make
+# the same salt without storing it anywhere public; the desktop writes each salt and record to
+# the private ledger (`grimstrade.desktop`).
+#
+# Opening a commitment (to an entitled party, or when the licence allows): hand over the record
+# (JSON) and the salt (hex). Anyone checks `opens(commitment, salt_hex, record)`:
+# sha256(salt bytes || canonical JSON of the record) equals the public `commitment`, where the
+# canonical JSON is `json.dumps(record, sort_keys=True, separators=(",", ":"),
+# ensure_ascii=True)` in UTF-8. Each salt is an HMAC of the book and the decision time under a
+# key derived from the secret: one opened salt says nothing about any other.
+
+SALT_LABEL = b"grimstrade decision salt v1\x00"
+LABEL_DENOMINATOR = 120  # a discrete book's weights are fractions with at most this denominator
+
+
+def decision_salt(secret: str, strategy: str, time: str) -> bytes:
+    msg = SALT_LABEL + f"{strategy}\x00{time}".encode()
+    return hmac.new(digest_key(secret), msg, hashlib.sha256).digest()
+
+
+def canonical(record: Mapping[str, Any]) -> bytes:
+    return json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+
+
+def commit(salt: bytes, record: Mapping[str, Any]) -> str:
+    return hashlib.sha256(salt + canonical(record)).hexdigest()
+
+
+def opens(commitment: str, salt_hex: str, record: Mapping[str, Any]) -> bool:
+    """Whether `record` with `salt_hex` is what the public `commitment` was made of."""
+    return hmac.compare_digest(commit(bytes.fromhex(salt_hex), record), commitment)
+
+
+def state_label(weights: Mapping[str, float]) -> str:
+    """A discrete book's state: each held asset with its weight as a small fraction
+    (`SPY 3/5, TLT 2/5`; `cash` when nothing is held). Raises ValueError for a weight that is not
+    a fraction with a denominator up to LABEL_DENOMINATOR: the book's rule is not discrete, and
+    a label would publish a price-continuous number."""
+    parts = []
+    for sym, w in sorted(weights.items()):
+        if w <= 0:
+            continue
+        f = Fraction(w).limit_denominator(LABEL_DENOMINATOR)
+        if abs(float(f) - w) > 1e-9:
+            raise ValueError("a weight that is no small fraction: the book is not discrete")
+        parts.append(f"{sym} {f.numerator}/{f.denominator}")
+    return ", ".join(parts) or "cash"
+
+
+def decision_record(
+    strategy: str,
+    time: str,
+    data_through: Mapping[str, str],
+    code_hash: str,
+    weights: Mapping[str, float],
+    reason: str,
+    discrete: bool,
+) -> dict[str, Any]:
+    """The full private decision record a commitment covers: the weights traded (whole percent,
+    `coarse`), the strategy's reason as it gave it, the bars it saw (by date), the code
+    fingerprint, and the state label for a discrete book."""
+    record: dict[str, Any] = {
+        "strategy": strategy,
+        "time": time,
+        "data_through": dict(sorted(data_through.items())),
+        "code_hash": code_hash,
+        "weights": coarse(weights),
+        "reason": reason,
+    }
+    if discrete:
+        record["state"] = state_label(weights)
+    return record
+
+
+def seen_at(history: data.History, row: Mapping[str, Any]) -> dict[str, list[data.Bar]]:
+    """The bars a decision line saw: visible at its time, up to its `data_through` dates."""
+    through = row["data_through"]
+    visible = data.visible_history(history, ledger.parse_time(row["time"]))
+    return {
+        s: [b for b in bars if s in through and b.date.isoformat() <= through[s]]
+        for s, bars in visible.items()
+    }
+
+
+Strategies = Mapping[str, Callable[[data.History], tuple[dict[str, float], str]]]
+
+
+def reopen(
+    root: Path,
+    secret: str,
+    history: data.History,
+    strategies: Strategies,
+    discrete: Iterable[str],
+    known: Mapping[str, Mapping[str, Any]] | None = None,
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Every private-mode decision line under `root` reopened: its record rebuilt by re-running
+    its strategy on the bars it saw (`known`: records already opened, e.g. the private
+    ledger's), checked against its commitment, and registered for the replay
+    (`ledger.open_records`). Returns {commitment: record} and a problem line per line that does
+    not reopen (its strategy's code or a source row changed since; such a line is left out of
+    the replay). The lines name the book and the time, never a number."""
+    discrete = frozenset(discrete)
+    opened: dict[str, dict[str, Any]] = {}
+    problems = []
+    for row in ledger.decisions(root):
+        c = row.get("commitment")
+        if c is None:
+            continue
+        name, t = row["strategy"], row["time"]
+        salt = decision_salt(secret, name, t)
+        if known and c in known and commit(salt, known[c]) == c:
+            opened[c] = dict(known[c])
+            continue
+        try:
+            weights, reason = strategies[name](seen_at(history, row))
+            rec = decision_record(name, t, row["data_through"], row.get("code_hash", ""),
+                                  weights, reason, name in discrete)  # fmt: skip
+        except Exception as e:  # noqa: BLE001 - one line's failure must not stop the others
+            problems.append(f"{name}: the decision of {t} could not be recomputed "
+                            f"({type(e).__name__}); left out of the replay")  # fmt: skip
+            continue
+        if commit(salt, rec) != c:
+            problems.append(f"{name}: the decision of {t} does not reopen (its code or a source "
+                            "row changed since); left out of the replay")  # fmt: skip
+            continue
+        opened[c] = rec
+    ledger.open_records(opened)
+    return opened, problems
 
 
 def commitment(secret: str, detailed: Mapping[str, Any]) -> str:

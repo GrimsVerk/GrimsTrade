@@ -28,7 +28,9 @@ stay on disk, dated. It replays the ledger with the runner's own code and checks
 against the runner's keyed state digest (`publish.commitment`): a match means the private ledger
 is what the runner computed. It writes, next to `runs/`, the detailed state (`state.json`, from
 which a close could be recalculated), `daily/`, the full scoreboard, backtests and weekly summary,
-and `verify.jsonl`. Missed days need no catch-up: every run rebuilds the whole ledger.
+`verify.jsonl`, and `openings.jsonl`: every private decision record with its salt, the opening of
+its public commitment (private-publish-2; `publish.opens`), appended once, never rewritten.
+Missed days need no catch-up: every run rebuilds the whole ledger.
 
 Settings come from the gitignored `local.toml` (`local.toml.example`): `[cache] root`,
 `[marketdata] env_file` (the key file; `MARKETDATA_API_KEY=<key id>:<secret key>`, or the key id
@@ -53,6 +55,7 @@ from pathlib import Path
 from typing import Any
 
 from grimstrade import data, intraday, ledger, marketdata, publish, rates, report, sources, weekly
+from grimstrade.strategies import DISCRETE, LIVE
 
 LOCAL = Path(__file__).resolve().parents[2] / "local.toml"
 GAP = timedelta(hours=2)  # the collector runs hourly: a longer pause is a gap worth logging
@@ -204,8 +207,19 @@ def rebuild(
     commitments = [json.loads(x) for x in _lines(root / publish.STATE_DIGESTS)]
     if not commitments:
         return {"time": ledger.iso(now), "status": "public mode: the record has no private part"}
+    out.mkdir(parents=True, exist_ok=True)
     restore(root, secret, get, now)
     history = data.load_all(root)
+    # The private decision records: those the private ledger already holds (checked against
+    # their commitments), the rest rebuilt and checked the same way; each new one, with its
+    # salt, is added to `openings.jsonl` there, so a later code change cannot lose it.
+    openings = out / "openings.jsonl"
+    known = {x["commitment"]: x["record"] for x in map(json.loads, _lines(openings))}
+    opened, unopened = publish.reopen(root, secret, history, LIVE, DISCRETE, known)
+    for c, rec in opened.items():
+        if c not in known:
+            salt = publish.decision_salt(secret, rec["strategy"], rec["time"]).hex()
+            ledger._append(openings, {"commitment": c, "salt": salt, "record": rec})
     results = report.live_results(root, history)
     state = {name: run_daily.state_row(r) for name, r in results.items()}
     last = commitments[-1]
@@ -214,8 +228,8 @@ def rebuild(
         "record_run": last["time"],
         "state_matches_runner": publish.commitment(secret, state) == last["state"],
         "row_problems": publish.compare(root, secret),
+        "unopened": unopened,
     }
-    out.mkdir(parents=True, exist_ok=True)
     (out / "state.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
     daily = out / "daily"
     daily.mkdir(exist_ok=True)

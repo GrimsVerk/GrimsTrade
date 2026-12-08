@@ -36,6 +36,18 @@ LIVE: dict[str, Strategy] = {
     "own_vol_70": own_vol.decide,
 }
 
+# Private mode (docs/data-sources.md, "Private-mode publishing"; CoS ruling 2026-12-08): what a
+# book may publish per day depends on its rule. DISCRETE: the weights take a few fixed levels
+# chosen by comparisons (in / out, a set of picks); the public line carries the state label.
+# CONTINUOUS: the weights move with the prices themselves (volatility scaling, inverse-vol,
+# a share re-solved from realized swings); the public line carries no weight, state or reason,
+# only the commitment. Every LIVE book is in exactly one (tests/test_private_publish.py); a new
+# book is continuous unless its rule is shown to be discrete.
+DISCRETE = frozenset({"buy_hold_btc", "buy_hold_spy", "sixty_forty", "equal_weight",
+                      "xs_momentum", "crypto_mean_reversion", "preset_middle"})  # fmt: skip
+CONTINUOUS = frozenset({"ts_momentum", "vol_target_spy", "risk_parity", "preset_careful",
+                        "own_vol_70"})  # fmt: skip
+
 # The yardsticks every other strategy must beat after costs.
 BENCHMARKS = ("buy_hold_btc", "buy_hold_spy", "sixty_forty", "equal_weight")
 

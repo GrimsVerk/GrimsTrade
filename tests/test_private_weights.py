@@ -1,5 +1,10 @@
 """review-444: in private mode a decision's weights must not give back a downloaded close.
 
+Since private-publish-2 (CoS ruling 2026-12-08) a continuous book's weights are not public at
+all, not even rounded: they live in the private decision record behind a salted commitment.
+These tests keep review-444's attack to show why: on the private record's whole-percent weight
+it still narrows the close to well under a whole percent.
+
 A volatility-scaled weight (`vol_target_spy`: 10% / one-month realized vol of SPY) is a function
 of the closes it saw. Written at full precision on the public branch, it hands anyone who also
 has the public bars up to the switch day the first private close: twenty of the window's
@@ -56,24 +61,28 @@ def record(tmp_path: Path) -> tuple[Path, float]:
     return trail, etf_bar(DAYS.index(FIRST), JUMP)[3]
 
 
-def test_a_vol_scaled_weight_does_not_give_back_the_close(tmp_path: Path) -> None:
+def test_a_vol_scaled_weight_is_not_public_and_its_private_value_would_leak(
+    tmp_path: Path,
+) -> None:
     trail, truth = record(tmp_path)
     public = [b.close for b in data.load(trail, "SPY")]  # frozen at the switch day
     assert public and data.load(trail, "SPY")[-1].date < FIRST
     line = [r for r in ledger.decisions(trail) if r["strategy"] == "vol_target_spy"][-1]
     assert line["data_through"]["SPY"] == FIRST.isoformat()
-    w = line["weights"]["SPY"]
+    # The public line: nothing to invert.
+    assert "weights" not in line and "state" not in line and "reason" not in line
+    assert line["kind"] == "continuous" and len(line["commitment"]) == 64
+    # The private record behind it (the runner's, opened in this process): whole percent, and
+    # review-444's attack on it still pins the close to a range far under a whole percent of
+    # the price (over 20 cents but under 1%): the reason it must not be public at all.
+    w = ledger._OPENED[line["commitment"]]["weights"]["SPY"]
     assert 0 < w < 1
-    # Before the fix one root was the close to the cent (synthetic 502.42 from 0.71500420...).
-    # Whole percent leaves a range: on this worst case for privacy (one wild return in a calm
-    # month, the other twenty returns known exactly) still more than 20 cents wide; on ordinary
-    # days about 0.2-0.3% of the price (research/review-444.md), and the attacker's exact anchor
-    # is gone after the first private day. A mitigation, not a proof (review-444).
     assert not any(abs(c - truth) < 0.005 for c in candidates(public[-21:], w))
     lo, hi = w, w + publish.WEIGHT_STEP
     spread = sorted(c for x in (lo, hi - 1e-12) for c in candidates(public[-21:], x)
                     if abs(c / truth - 1) < 0.05)  # fmt: skip
-    assert spread[0] < truth < spread[-1] and spread[-1] - spread[0] > 4e-4 * truth
+    assert spread[0] < truth < spread[-1]
+    assert 4e-4 * truth < spread[-1] - spread[0] < 1e-2 * truth
 
 
 def test_private_weights_are_whole_percent_and_still_pass_the_strategy_check(
@@ -81,10 +90,12 @@ def test_private_weights_are_whole_percent_and_still_pass_the_strategy_check(
 ) -> None:
     trail, _ = record(tmp_path)
     lines = ledger.decisions(trail)
-    private = lines[-len({r["strategy"] for r in lines}) :]
+    private = [r for r in lines if "commitment" in r]
+    assert len(private) == len({r["strategy"] for r in lines})
     for r in private:
-        assert sum(r["weights"].values()) <= 1 + 1e-9
-        for v in r["weights"].values():
+        weights = ledger._OPENED[r["commitment"]]["weights"]
+        assert sum(weights.values()) <= 1 + 1e-9
+        for v in weights.values():
             assert abs(v * 100 - round(v * 100)) < 1e-9
     problems = (trail / ledger.PROBLEMS).read_text() if (trail / ledger.PROBLEMS).exists() else ""
     assert reconcile.PREFIX not in problems

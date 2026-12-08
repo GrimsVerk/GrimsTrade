@@ -184,8 +184,7 @@ def test_a_close_cannot_be_recovered_from_the_public_record(record: tuple[Path, 
     trail, _ = record
     # Attack 1 (#398's review): close = (equity - cash) / units of the buy-and-hold book.
     state = json.loads((trail / "state" / "portfolio.json").read_text())
-    assert state["buy_hold_spy"].keys() == publish.PUBLIC_STATE_KEYS
-    assert state["buy_hold_spy"]["fills"] >= 1
+    assert state["buy_hold_spy"].keys() == publish.PUBLIC_STATE_KEYS == {"marked_on"}
     # Attack 2: the closes a decision saw.
     assert all("prices" not in r for r in ledger.decisions(trail)[-len(state) :])
     # Attack 3: any number anywhere in what was committed after the switch day (state, reports,
