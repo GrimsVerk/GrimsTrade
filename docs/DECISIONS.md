@@ -167,8 +167,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   AND terms allow the way it is read (owner rule 2026-12-07): the issuer's published data, read
   by script only where its terms allow scripts, else by the CoS browser agent where they allow
   that (next-steps "Fetch list for the CoS browser agent"); never from a copy someone fetched by
-  script against the terms. Put the source's URL in `source` and the date read in `accessed`
-  (say in `reason` when a confirmation is still pending), run
+  script against the terms; a row lands only once its figure is confirmed that way. Put the
+  source's URL in `source` and the date read in `accessed`, run
   `uv run pytest tests/test_divwire.py`, and do the daily dry run on a local copy of
   `paper-trail` to show the row and the score changes.
   The next daily run (`grimstrade.corrections`) applies each row once: stored if the record has no
@@ -182,19 +182,17 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
   runner writes the record, so every row in it comes from code reviewed on `main`, and the note
   dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
-  row would; strategies do not see distributions, so no decision changes). First use: TLT
-  2026-12-01, 0.325283 per share, pay date 2026-12-04, as the issuer publishes it on its TLT
-  page; **source confirmation pending**: no allowed scripted source was found (BlackRock's terms
-  forbid automated access; Nasdaq's quote API and Data Link are disallowed by robots.txt; the
-  Alpaca account's licence forbids redistribution and feeding its data to AI tools; no US
-  press release was found, and SEC filings show fund distributions only in the periodic
-  reports, months later), so the CoS browser agent confirms it on the issuer page where its
-  terms allow (next-steps fetch list). The figure was first read from a copy of that page
-  fetched by script on 2026-12-07, which was not an allowed use: it is not the source and the
-  copy is to be deleted.
-  In the dry run of 2026-12-08 it raises `sixty_forty` by 15.60 USD (+0.16%), `risk_parity`
-  12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book; `own_vol_70` then beats 2 of 4
-  yardsticks, not 3 (`sixty_forty` restarted at its start: +1.19% -> +1.35%, against its +1.21%).
+  row would; strategies do not see distributions, so no decision changes). **Ships with no data
+  row** (lead's call, review of PR #403): TLT's 2026-12-01 distribution (the issuer's figure is
+  0.325283 per share, pay date 2026-12-04) has no allowed source yet. BlackRock's terms forbid
+  automated access; Nasdaq's quote API and Data Link are disallowed by robots.txt; the Alpaca
+  account's licence forbids redistribution and feeding its data to AI tools; no US press release
+  was found, and SEC filings show fund distributions only in the periodic reports, months later.
+  The CoS browser agent confirms it on the issuer page where BlackRock's terms allow that, else
+  the owner reads the one figure (next-steps fetch list, item 9); the row then lands in its own
+  small PR with its dry run. Until then the daily distribution check warns that TLT 2026-12 is
+  MISSING. The figure was first read from a copy of the issuer page fetched by script, which was
+  not an allowed use; that copy is deleted and is not a source.
   (2) The daily run calls `grimstrade.divcheck` (ex `scripts/check-distributions.py`, which
   stays as its command line) after the distributions and corrections are stored, and prints
   `WARNING distribution check: ...` (missing month, off-window row, a paying ETF with at least 4

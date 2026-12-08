@@ -38,9 +38,11 @@ No documented path exists today (grep of the runner and docs for "correction", "
   Either way one dated line goes into `ledger/corrections.jsonl` (time of the run, the row, its
   source, and what happened), which is append-only and checked like the other ledger files.
 - A malformed corrections file is a problem line; the run goes on.
-- First use: TLT 2026-12-01, 0.325283 per share (issuer's TLT page; pay date 2026-12-04).
-  Review note (2026-12-08): source confirmation pending; no allowed scripted source exists
-  (`docs/DECISIONS.md`, 2026-12-07 dividend corrections; next-steps fetch list item 9).
+- Planned first use: TLT 2026-12-01, 0.325283 per share (issuer's TLT page; pay date 2026-12-04).
+  Review note (2026-12-08, lead's call): the PR ships with **no data row**. No allowed source for
+  the TLT figure exists yet (`docs/DECISIONS.md`, 2026-12-07 dividend corrections); once it is
+  confirmed (next-steps fetch list item 9) the row lands in its own small PR. Until then the
+  daily check warns that TLT 2026-12 is MISSING, and no book changes.
 
 ## Checks before the PR is ready
 

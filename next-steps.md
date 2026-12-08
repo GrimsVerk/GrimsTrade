@@ -109,17 +109,6 @@ cached NBER chapter page, no network); most wanted first.
    `oecd-mei-share-prices.csv` (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
-9. `ishares/` (no file needed) CONFIRM TLT's distribution of ex-date 2026-12-01 on the iShares
-   TLT product page, `https://www.ishares.com/us/products/239454/`, "Distributions" table:
-   ex-date 2026-12-01, record date 2026-12-01, payable 2026-12-04, total 0.325283 per share
-   (all income). Read BlackRock's terms first: they forbid "any robot, spider ... automatic
-   device ... to search, monitor or copy this Website" and allow personal non-commercial use;
-   if they do not allow a browser agent either, the owner reads the one figure himself (a
-   minute). Report confirmed / differs (with the page's values) to the lead, who notes it in
-   `docs/DECISIONS.md` (2026-12-07, dividend corrections) and, if it differs, adds no second row
-   (a stored row is never rewritten) but records the gap. Why: `corrections/dividends.csv`'s TLT
-   row (PR #403) has no allowed source yet. Wanted before or soon after #403 merges.
-
 9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
    Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
    the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
@@ -135,6 +124,20 @@ cached NBER chapter page, no network); most wanted first.
    first. For first-published values (the lead's rule) also save the archived weekly releases
    as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
    asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
+
+11. `ishares/` (no file needed) CONFIRM TLT's distribution of ex-date 2026-12-01 on the iShares
+   TLT product page, `https://www.ishares.com/us/products/239454/`, "Distributions" table: the
+   issuer's figure is ex-date 2026-12-01, record date 2026-12-01, payable 2026-12-04, total
+   0.325283 per share (all income). Read BlackRock's terms first: they forbid "any robot,
+   spider ... automatic device ... to search, monitor or copy this Website" and allow personal
+   non-commercial use; if they do not allow a browser agent either, the owner reads the one
+   figure himself (a minute). Report confirmed / differs (with the page's values) to the lead;
+   the row (`symbol,ex_date,amount,pay_date,source,accessed,reason`) then lands in
+   `corrections/dividends.csv` in its own small PR with its dry run (`docs/DECISIONS.md`,
+   2026-12-07, dividend corrections). Why: PR #403 shipped the correction path with no data row,
+   because the TLT figure had no allowed source; until the row lands the daily run warns
+   "TLT 2026-12 MISSING" and the books lack the payout (sixty_forty about +15.60 USD,
+   risk_parity +12.57, equal_weight +3.63 in #403's first dry run).
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -1008,8 +1011,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
-  - IN PR #403 (eng-divwire-1; DONE once merged: the next daily run stores it through
-    `corrections/dividends.csv`; source confirmation pending, fetch list item 9). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
+  - IN PR #403 (eng-divwire-1: the correction path, with no data row; the TLT row follows in its
+    own PR once confirmed, fetch list item 11). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never? (#368's
     `scripts/check-distributions.py` flags it; see eng-divcheck-1.)
@@ -1072,8 +1075,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   from its own stored history (cadence, paying months, session-of-month window) and flags an
   expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
   2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
-  - IN PR #403 (eng-divwire-1; DONE once merged: WARNING/NOTE lines in the daily run, TLT repaired
-    through the new correction path). AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
+  - IN PR #403 (eng-divwire-1; DONE once merged: WARNING/NOTE lines in the daily run; TLT's repair
+    waits for a confirmed figure, fetch list item 11). AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
     blind spots in eng-divcheck-3, PR #384. Was: OWNER): wire it into the daily runner or a
     workflow (a problem line / scoreboard note when it
     exits 1)? Not done here; needs the owner's yes and the daily dry run. Part of the owner item
@@ -1904,8 +1907,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
 
-- IN PR #403 eng-divwire-1 (engineering, live daily runner; no try logged; DONE once merged;
-  not to be merged 03:50-05:00 UTC): (1) `scripts/check-distributions.py` moved into
+- IN PR #403 eng-divwire-1 (engineering, live daily runner; no try logged; DONE once merged):
+  (1) `scripts/check-distributions.py` moved into
   `grimstrade.divcheck` (the script stays its command line, same exit codes); the daily run calls
   it after storing distributions and prints `WARNING distribution check:` lines (missing month,
   off-window row, a paying ETF with 4+ stored distributions it cannot check, unreadable record;
@@ -1914,22 +1917,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (2) New documented correction path (`grimstrade.corrections`, `docs/DECISIONS.md` 2026-12-07,
   `docs/DESIGN.md`): `corrections/dividends.csv` on main, applied once by the next run (stored
   only if the record lacks that day and it passes `dividend_problem`; never rewrites a stored row),
-  with a dated line in the append-only `ledger/corrections.jsonl`. First row: TLT 2026-12-01,
-  0.325283, pay 2026-12-04, as the issuer publishes it; source confirmation PENDING (no allowed
-  scripted source; fetch list item 9; the figure was first read from a script-fetched copy of the
-  issuer page, not an allowed use, not cited as the source). Dry run on local
-  clones of paper-trail (network refused, nothing pushed): the row and its note appear, the check
-  goes from exit 1 (TLT 2026-12 MISSING) to exit 0; `sixty_forty` +15.60 USD (+0.16%),
-  `risk_parity` +12.57 (+0.14%), `equal_weight` +3.63 (+0.04%), other books unchanged;
-  `own_vol_70` beats 2 of 4 yardsticks instead of 3. Counts unchanged.
-  - CHECK (after the first daily run on the merged code): `ledger/corrections.jsonl` on
-    paper-trail holds the TLT line with outcome "stored", and the run log shows
-    "distribution check: exit 0".
-  - Browser agent (REQUIRED, fetch list item 9): confirm TLT 2026-12-01 on the issuer page.
-  - CACHE (CoS): delete the script-fetched copies whose use the sites' terms do not allow, in
-    yahoo-alt-1's scratch folder on the desktop (path given to the lead; outside the repo):
-    `ishares-tlt.html` (BlackRock), and with it `ssga-hist-dist.xlsx` and `ssga-dist.html`
-    (SSGA: no copying without consent) and `cboe-spy-hist.json` (Cboe blocks scripts).
+  with a dated line in the append-only `ledger/corrections.jsonl`. **Ships with no data row**
+  (lead's call after review): TLT 2026-12-01 has no allowed source yet (fetch list item 11).
+  Dry run on local clones of paper-trail (network refused, nothing pushed): the check prints
+  "TLT 2026-12 MISSING" (exit 1) as the command line does on main; record files only appended
+  to, no new data row; no book changes. Counts unchanged.
+  - CHECK (after the first daily run on the merged code): the run log shows the
+    `WARNING distribution check: TLT 2026-12 MISSING` line and the summary line; no
+    `ledger/corrections.jsonl` yet.
+  - NEXT: TLT 2026-12-01 confirmed (fetch list item 11) -> its row in its own small PR.
+  - CACHE: the script-fetched copies whose use the sites' terms did not allow (yahoo-alt-1's
+    issuer pages: iShares TLT, SSGA distributions page and xlsx, Cboe SPY history, two Invesco
+    pages) are deleted (lead, 2026-12-08). Nothing of them was committed.
   - CODE (low priority): the run's distribution-check lines only reach the Actions log and
     annotations; a line in `reports/scoreboard.md` would keep them on the record.
 
