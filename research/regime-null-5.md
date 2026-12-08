@@ -90,8 +90,12 @@ Outside the class, reported only ((b) = SQ-both identically): D86 (13 rows befor
   re-runnable (FRED retired)**. The record's 2009 line is FLAG on the easy side (Delta_x +0.98,
   Delta_y +0.19), so STEP's size condition holds; (b) would have killed W99 iff the dose's
   least-squares break lies in 2007-01..2011-01 (unknown). W99 is dead either way.
-- Counts: unchanged (a gate rule, not a gate or mechanism). Main: 140 mechanisms, 30 tested by a
-  strategy, 107 gates, six kill-only passes all killed, bar 0.10 / 140 = 0.00071.
+- **W111** (news-uncertainty-1, kill-only pass pending R111; after the screen's range): dose acf1
+  0.674, so it is outside the class and (b) does not apply, though its 2009 line flags the easy
+  side.
+- Counts: unchanged (a gate rule, not a gate or mechanism). Main after recount-1: 141 mechanisms,
+  30 tested by a strategy, 111 gates, seven kill-only passes (six killed, W111 pending R111), bar
+  0.10 / 141 = 0.00071.
 
 ## Class screen W80-W105 (card section 5; from the records' summary lines in `gate-null.md`, no computation)
 

@@ -1970,6 +1970,37 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     appended dated note "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not
     used); not re-run". Nothing is deleted.
 
+- DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
+  gate (owner theme; inputs-map-1 class 7; F1 waived by the lead, F2 with controls). W111
+  `news-uncertainty` (Baker-Bloom-Davis news-based EPU, a dictionary count with no language
+  model, ln minus its previous 60 months; French Mkt-RF of m+2; 1,180 rows 1927-2025; predicted
+  b > 0): t +2.41, rank 1/41 shifted, IAAFT 1/41 shown: **PASS (kill-only), unreplicated**.
+  Eras 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's years) +2.70, 2013-2025 +1.53; 12 months
+  +1.23; 2009 regime FLAG (easy side). Shown only: EMV (fails F2) +1.67; SF Fed sentiment
+  (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
+  no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
+  W34's or W24's): the lead decides.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W111 counted
+    under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
+    Veronesi, JFE 2013, which W27 `congress-workload` named and W75 `rule-intensity` was
+    counted under as a second dose; W111's card cites the same premium; a newspaper count is a
+    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #420
+    (141 / 30 / 110): **141 mechanisms, 30 tested by a strategy, none passed; 111 gates, seven
+    kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications,
+    W111 pending R111; bar 0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran the
+    gate from cache: t +2.40 / +2.41 / +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 in each;
+    the dose's one-year root phi_12 0.91 (persistent beneath jitter, acf-rule-1's proposed flag,
+    not a rule): both surrogate families rank it 1 and 2 anyway. No other variants of W111.
+  - DEEPER (needed, next; the mandatory replication before any further step on W111): R111,
+    carded before any number: the same design on BBD country news indices outside the US (for
+    example UK, Canada, Germany, Japan; CC BY 4.0, not cached: one small fetch from
+    policyuncertainty.com, robots and terms read first) against each country's market excess
+    return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
+    per country, fixed on its card. The card should say how it handles the common world factor
+    (country EPU and country returns both co-move with the US).
+  - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
+    measures.
+
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
   `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
@@ -2062,6 +2093,27 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     diversified styles on tradable series against the repo's own `tsmom12`, measured
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
+- DONE p1-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399 (merged);
+  `research/p1-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (private dataset P1,
+  Railways, Banks, Misc ordinary shares; 20 equal-weighted sector indices, 39 segments; the pool's
+  own calendar at d = 25%: 27 falls in 10 clusters). **"Holds only as lower exposure"**: 10 of 10
+  clusters and 27 of 27 falls lost less (S 0.59 against 0.32 fixed); the per-fall timing gap
+  beats AR1/BB worlds (p 0.010 / 0.018) but the carded cluster-level gap does not (p 0.093 /
+  0.108). Fragile both ways (d = 20%: timing; price only and medians: clearly exposure only).
+  P1's government-stocks section is not equity; P1's cleaned type table is cut at
+  Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
+  No count change proposed (13 insure-check rows, 1 note).
+  - Desktop lead 2026-12-07: SUMMARY wording for the next summary lane: "London equities
+    1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing beats
+    autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown." Follow-ups
+    queued in this order (1, then 2); preference shares and debentures noted only.
+  - DEEPER (p1-stocks-1), queued 1: the stale-price check of the P1 equity index (a
+    stale-price-robust index, securities traded in the month only), carded before any return.
+  - DEEPER (p1-stocks-1), queued 2: `own_vol_70` / rule X on the P1 equity pool with #231's
+    design (the last unspent pre-1927 own-vol stock sample), after queued 1.
+  - Noted only (not queued): the same card on P1 preference shares and debentures.
+  - Data (CoS browser agent, optional): a complete copy of P1's type table would replace the
+    keyword equity filter for Misc.
 
 - **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
   rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
@@ -2262,13 +2314,30 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
     shifts); expect a null.~~ Closed by the lead's call (class closed).
 
+- DONE recount-1 (reconciliation, no try; `research/gate-null.md` "Current counts (recount-1,
+  2026-12-08)", one `note` row in `research/tries.md`): the count statements written by #405,
+  #410-#413, #416, #418-#421, #423 and #424 against the main each saw are superseded by one
+  recount on main 141ad1c3, using the lead's calls as written in each record: **141 mechanisms,
+  30 tested by a strategy, none passed; 111 gates; seven kill-only passes, six killed by their
+  replications, W111 open (pending R111); bar 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** N
+  for a new pick: 1,236 by the register's rule (search rows not counted), 1,484 with the search
+  rows at their stated N as accepted for osap-bar-1 (+208) and aqr-century-bar-1 (+40); N_eff
+  560 / 673, z 4.73 / 4.79. Every earlier count line of 2026-12-08 in this section (e.g. 140 /
+  106, 140 / 107, 138 / 105) is stale; quote these numbers.
+  - Card vs lead disagreements (lead's call used): W103 (card new; W24's), R106 (card no gate;
+    one gate), W111 (card new; W27's).
+  - For summary-28: regenerate `BAR.md` (main shows N 1,189 from 00:30) and fold the counts.
+  - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
+    duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
+    also dedup lines that git merges duplicated, or a test could flag a repeated note row.
+
 - DONE regime-null-5 (DEEPER methods lane, PR #422; `research/regime-null-5.md`): rule (b)
   (step-gated 2009 regime flag) on a second seed (7501) for M44 / M49, pooled with 7401, and sized on
   D88, W43, W72, W77, W79 JP rows. Both card lines hold on the pooled seeds across the sized class:
   largest size 7.0% (D88 S, where (b) cannot act: equals SQ-both), M44 S 6.5% pooled; largest power
   cost 4.4 (W72), M49 3.9. **(b) qualifies for adoption under the card; the lead decides** (a
   DECISIONS entry before any gate card uses it). Screen W80-W105: 19 of 24 in the class, 9 with
-  FRED-origin doses. W99: STEP not re-runnable (FRED retired). Counts unchanged.
+  FRED-origin doses. W99: STEP not re-runnable (FRED retired). Counts unchanged (main after recount-1: 141 / 111 gates / 0.00071).
   - DEEPER: size (b) on FRED-free 1-month designs (W89, W95, W98, W101, W104; weekly W85, W91, W93),
     one seed, card first.
   - DEEPER (low): weekly gates starting 2008 (W87, W88) are out of (b)'s reach (trim); oversize
