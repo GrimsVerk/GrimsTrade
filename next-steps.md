@@ -1890,10 +1890,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
   no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
   W34's or W24's): the lead decides.
-  - DEEPER (needed, next): R111 replication, carded before any number: the same design on BBD
-    country news indices outside the US (UK, Canada, Germany, Japan; CC BY 4.0, not cached: one
-    small fetch from policyuncertainty.com) against the country's market excess return (French
-    international files, or the country returns of private dataset P3, provisional).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W111 counted
+    under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
+    Veronesi, JFE 2013, which W27 `congress-workload` named and W75 `rule-intensity` was
+    counted under as a second dose; W111's card cites the same premium; a newspaper count is a
+    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #416
+    (139 / 30 / 105): **139 mechanisms, 30 tested by a strategy, none passed; 106 gates, seven
+    kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications,
+    W111 pending R111; bar 0.10 / 139 = 0.00072** (count note in `tries.md`). Review re-ran the
+    gate from cache: t +2.40 / +2.41 / +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 in each;
+    the dose's one-year root phi_12 0.91 (persistent beneath jitter, acf-rule-1's proposed flag,
+    not a rule): both surrogate families rank it 1 and 2 anyway. No other variants of W111.
+  - DEEPER (needed, next; the mandatory replication before any further step on W111): R111,
+    carded before any number: the same design on BBD country news indices outside the US (for
+    example UK, Canada, Germany, Japan; CC BY 4.0, not cached: one small fetch from
+    policyuncertainty.com, robots and terms read first) against each country's market excess
+    return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
+    per country, fixed on its card. The card should say how it handles the common world factor
+    (country EPU and country returns both co-move with the US).
   - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
     measures.
 

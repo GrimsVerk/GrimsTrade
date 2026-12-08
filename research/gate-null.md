@@ -1640,7 +1640,7 @@ W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 /
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
 
-## Count after W111 (news-uncertainty-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411); desktop run; card: W111 new, the lead decides)
+## Count after W111 (news-uncertainty-1, 2026-12-08; on `main` after bsv-bar-1 (#416); desktop run; W111 under W27's mechanism, lead's call)
 
 W111 `news-uncertainty` (F1 waived by the lead for this information-class lane; F2 passes with
 controls: French Mkt-RF of month m+2 on the Baker-Bloom-Davis news-based EPU, a dictionary count
@@ -1650,10 +1650,14 @@ rank 1 of 41 shifted (median -0.30, SD 0.89, 95th percentile +0.82); IAAFT 1 and
 both shown (acf1 0.674 below 0.8, end gap 2.20); regime lines 1976-07 and 1985-01 no flag,
 2009-01 FLAG (easy side, shown). Eras: 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's in-sample
 years) +2.70, 2013-2025 +1.53; without 1929-10 .. 1932-12 +1.84; 12-month horizon +1.23. No
-download, no network, no FRED / ALFRED file, no Yahoo request. As proposed (the lead decides):
-**139 mechanisms, 29 tested by a strategy, none passed; 106 gates (main's 105 plus W111), seven
-kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications, W111
-pending its replication R111 (to be carded before any number: BBD country indices outside the
-US); family bar p < 0.10 / 139 = 0.00072** (under W34's or W24's mechanism: 138 / 106 /
-0.00072). W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in the
-book. Record `news-uncertainty-1.md`.
+download, no network, no FRED / ALFRED file, no Yahoo request. Review re-run: t +2.40 / +2.41 /
++2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 shifted at each. The card proposed W111 new; lead's
+call after review (Desktop lead 2026-12-07, reversible by the owner): W111 under W27's mechanism
+(the Pastor-Veronesi policy-risk premium; W75 was counted there as a second dose, W41 cites the
+same premium; a newspaper count is a third dose): 0 mechanisms, +1 gate. **139 mechanisms, 30
+tested by a strategy, none passed; 106 gates (main's 105 after #416, plus W111), seven kill-only
+passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications, W111 pending its
+replication R111 (mandatory before any further step; to be carded before any number: BBD country
+indices outside the US against each country's market excess return); family bar p < 0.10 / 139
+= 0.00072.** W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in
+the book. Record `news-uncertainty-1.md`.

@@ -129,6 +129,23 @@ rows 1985-2025 +0.49, rows 2017-2025 -1.27 (104 rows).
   replications, W111 pending its replication; family bar p < 0.10 / 139 = 0.00072.** Under W34's
   or W24's mechanism: 138 / 106 / 0.00072. Pending on other branches and not in this count:
   W105, W107-W109. The lead decides.
+- **Lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W111 under
+  W27's mechanism.** The register already holds the policy-risk / political-uncertainty premium
+  of Pastor and Veronesi (JFE 2013): W27 `congress-workload` (wide-15) named it, W75
+  `rule-intensity` (wide-46) was counted under it as a second dose (executive rules instead of
+  roll calls), and W41 `cabinet-collapse` (wide-25) cites it too. W111's channel 1 is the same
+  premium; a newspaper count is a third dose, not a new mechanism (the standard of W75 under W27
+  and W103 under W24). W27, W41 and W75 (all dead, b > 0 predicted) belonged on the card's
+  "seen before" list. **On main after #416 (139 / 30 / 105): 139 mechanisms, 30 tested by a
+  strategy, none passed; 106 gates, seven kill-only passes (W32, W36, W45, W53, W73, W99,
+  W111), six killed by their replications, W111 pending R111; family bar p < 0.10 / 139 =
+  0.00072.**
+- **Review re-run from cache** (no new cell, not a try): t +2.45 / +2.41 / +2.40 / +2.41 /
+  +2.21 with NW 0 / 2 / 6 / 12 / 24 lags, rank 1 of 41 shifted calendars at every lag (NW 2 does
+  not flatter); IAAFT 1 and phase 2 of 41 reproduced. Dose rho2/rho1 0.81, rho_12 0.31, one-year
+  root phi_12 0.91: acf-rule-1's proposed (not adopted) "persistent beneath jitter" flag would
+  fire, and a "both families" rule would still pass (ranks 1 and 2). Rows 1933-01 .. 2025-08
+  alone: t +1.84 (the carded cell without 1929-10 .. 1932-12 agrees); 1927-05 .. 2012-12: +2.06.
 
 ## Follow-ups (not done here)
 
@@ -136,8 +153,7 @@ rows 1985-2025 +0.49, rows 2017-2025 -1.27 (104 rows).
   its past 60 months), outcome, controls and placebos on a non-US market the gate did not use:
   BBD's country news indices (for example the UK, Canada, Germany, Japan; CC BY 4.0 on the same
   site, not cached; the site's robots.txt returned 404 in data-wide-3) against the country's
-  market excess return (French international files, or the country returns of private dataset P3,
-  provisional).
+  market excess return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`).
   Pooled with country dummies or per country, fixed on its card. Not the American Stories count:
   it overlaps W111's 1927-1963 rows and is not independent.
 - Do not redo W111 with other windows, horizons, transforms, EPU categories, EMV trackers or
