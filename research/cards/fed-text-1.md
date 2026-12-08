@@ -20,8 +20,9 @@ computed**. Gate id **W110** (the lead named it; next free after W109).
   minutes, each dated by its "Released" label (165) or, where the page has none (2007-10 ..
   2014), by the USMPD minutes release date (105). Of 256 scheduled day0s, 30 before 1999-06 have
   no statement (the Committee then issued one only when policy changed) and 2020-03-18 was
-  cancelled. One Board link typo is corrected (the June 27-28, 2007 statement is linked as
-  `20070618a.htm`; the real release is `20070628a.htm`). USMPD (`snaps.DW3_SFFED_PIN`): sheet
+  cancelled. One release URL carries the wrong date: the June 27-28, 2007 statement is
+  `20070618a.htm` (amended before any number: the page itself is headed "June 28, 2007 FOMC
+  statement" and `20070628a.htm` is a 404, so the calendar dates it 2007-06-28 and keeps the URL). USMPD (`snaps.DW3_SFFED_PIN`): sheet
   names and column headers only (Statements: Date, date_time, SEP, Unscheduled, MP1, ..., UST2Y,
   ...); Bauer-Swanson file: headers only. No surprise value has been looked at.
 - **Statement pages** are being fetched (federalreserve.gov: robots.txt returns 404, so no rule;

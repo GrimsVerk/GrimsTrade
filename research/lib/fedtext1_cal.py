@@ -51,12 +51,14 @@ USER_AGENT = "grimstrade-research/0.1"
 DELAY = 3.0  # seconds between requests
 LAST = date(2025, 11, 7)  # last session before the protocol's train cut 2025-11-10
 CALENDAR = HERE.parent / "results" / "fed-text-1-calendar.csv"
-# Link typos on the Board's calendar pages: linked URL -> (release day, correct URL)
+# Release URLs whose date is not the release day: linked URL -> (release day, URL to fetch).
 CORRECTIONS = {
-    # June 27-28, 2007 meeting block links its statement as 20070618a.htm
+    # The June 27-28, 2007 statement lives at 20070618a.htm (redirected to pressreleases/
+    # monetary20070618a.htm); the page is headed "June 28, 2007 FOMC statement"; 20070628a.htm
+    # is a 404.
     "/newsevents/press/monetary/20070618a.htm": (
         date(2007, 6, 28),
-        "/newsevents/press/monetary/20070628a.htm",
+        "/newsevents/press/monetary/20070618a.htm",
     ),
 }
 
@@ -126,7 +128,7 @@ def page_docs(name: str, text: str) -> Iterable[Doc]:
                 d, basis = _d8(d8.group(1)), "release URL date"
                 if u in CORRECTIONS:
                     d, u = CORRECTIONS[u]
-                    basis = "release URL date (Board page link typo corrected)"
+                    basis = "page heading date (URL date 2007-06-18 is wrong)"
                 yield Doc("statement", d, d, basis, BASE + u, pages={name})
         elif MINUTES_URL.match(u) and not u.lower().endswith(".pdf"):
             nxt = tags[i + 1].start() if i + 1 < len(tags) else len(text)
