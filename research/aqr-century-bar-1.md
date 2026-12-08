@@ -19,6 +19,9 @@ logged or committed.
   `snaps.DW3_AQR_PIN` (data-wide-3, #401); AQR, "Time Series Momentum: Factors, Monthly"
   (Moskowitz, Ooi and Pedersen 2012, JFE 104(2), updated by AQR), survey-5's cached copy.
   Source: AQR Capital Management, www.aqr.com.
+- Terms: AQR's terms forbid reproduction and redistribution; the CoS ruled the AQR data sets
+  free and open for this project's non-commercial, no-republication use (2026-12-08 05:42 UTC),
+  so they are named here. Their files are never committed; only statistics computed here are.
 
 ## In plain words
 
