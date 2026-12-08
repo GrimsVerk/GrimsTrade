@@ -1629,7 +1629,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   agent; new "## Fetch list for the CoS browser agent" (8 items with URL, file and why; Riksbank,
   IFS, NBER non-US bonds, CBOE SPXTR dropped as unneeded). `docs/DECISIONS.md`: four dated entries; SUMMARY's "Open decisions for the owner"
   replaced by a pointer; `local.toml.example` notes `contact.toml`.
-  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
+  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets; done: insider-tell-1, PR #412, W107) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 - DONE eng-runner-1 (engineering, live daily runner, PR #395; `research/cards/eng-runner-1.md`;
@@ -2046,6 +2046,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     under `data/` (rule 2): needs its own lane (runner re-fetches instead of storing).
   - Follow-up: the daily job keeps saving a new intraday cache entry each run; changing where the
     intraday store lives is a separate runner change.
+
+- DONE `insider-tell-1` (WIDER, PR #412; `research/insider-tell-1.md`; wide-56's M5): W107
+  `insider-tell`, aggregate insider net buying (net purchase ratio of original Form 4 filings,
+  filing-date dated, SEC insider transactions data sets 2006-2025) against French Mkt-RF of m+2,
+  182 rows 2010-07 .. 2025-08: t +0.86 with the predicted sign, ranks 17/41 shifted (k 13..52,
+  wide null SD 2.01) and 14/41 phase: **dead**. Value-weighted and detrended cells have the other
+  sign; all rows 2006- t +0.02. Downloads 888 MB (79 SEC bulk zips, one request per 2 s at most;
+  the project contact read only from the private folder, never printed; a test checks it). Card's
+  counting proposal: W107 new (reviewer option W46's mechanism).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W107 counted
+    as a new mechanism (insiders' private information on corporate cash flows; distinct from
+    W46 `ipo-heat`'s issuance timing): +1 mechanism, +1 gate. On main after #405 R99, #411
+    W106 / R106 and #416 bsv-bar-1 (139 mechanisms, 30 tested, 105 gates; #410 not merged): 140
+    mechanisms, 30 tested by a strategy, 106 gates, six kill-only passes (all killed by their
+    replications), bar 0.10 / 140 = 0.00071.
+  - Raw SEC data sets cached at `<cache>/sec/insider-tell-1/2026-12-08/` (2006q1 .. 2025q3); not
+    pinned in `snaps.py` (no other lane reads them). `research/lib/insidertell1_fetch.py` holds
+    the contact-file reader (`read_contact`) a BLS lane can reuse.
+  - No gate follow-up (other windows, owner types or horizons are W107 redos).
 
 ## Lane queue (each from `main`)
 
