@@ -1960,10 +1960,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   P1's government-stocks section is not equity; P1's cleaned type table is cut at
   Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
   No count change proposed (13 insure-check rows, 1 note).
-  - DEEPER (p1-stocks-1): `own_vol_70` / rule X on the P1 equity pool with #231's design (the
-    last unspent pre-1927 own-vol stock sample), after a stale-price check of the index.
-  - DEEPER (p1-stocks-1): a stale-price-robust P1 index (securities traded in the month only),
-    carded before any return; the same card on P1 preference shares and debentures.
+  - Desktop lead 2026-12-07: SUMMARY wording for the next summary lane: "London equities
+    1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing beats
+    autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown." Follow-ups
+    queued in this order (1, then 2); preference shares and debentures noted only.
+  - DEEPER (p1-stocks-1), queued 1: the stale-price check of the P1 equity index (a
+    stale-price-robust index, securities traded in the month only), carded before any return.
+  - DEEPER (p1-stocks-1), queued 2: `own_vol_70` / rule X on the P1 equity pool with #231's
+    design (the last unspent pre-1927 own-vol stock sample), after queued 1.
+  - Noted only (not queued): the same card on P1 preference shares and debentures.
   - Data (CoS browser agent, optional): a complete copy of P1's type table would replace the
     keyword equity filter for Misc.
 

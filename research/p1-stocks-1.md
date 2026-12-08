@@ -136,4 +136,21 @@ no larger rung; the next smaller rung is 20% (6a).
 - Data: if a complete copy of P1's type table (not cut at Excel's limit) is obtainable by the CoS
   browser agent, the keyword filter for Misc could be replaced by the cleaned `Type`.
 
+## Desktop lead 2026-12-07 (review of PR #415)
+
+- **SUMMARY wording for the next summary lane:** "London equities 1869-1926 (private dataset
+  P1): trend lost less in 10/10 clusters; timing beats autocorrelated worlds per fall but not per
+  cluster (p 0.11): timing not shown." This replaces the proposed wording above.
+- **Follow-ups queued, in this order:** (1) the stale-price check of the P1 equity index (the
+  stale-price-robust index above, carded before any return); (2) own-vol (`own_vol_70`, rule X)
+  on the P1 equity pool with #231's design. The same card on P1's preference shares and
+  debentures is noted only, not queued.
+- Review note (description, no rescoring): amendment A4 splits a two-month return into two equal
+  halves, so the first filled month carries part of the next month's price move into the signal
+  read at its end (a one-month look-ahead in filled months only). On this pool A4 fills 6 group
+  runs, all in 1894-12 to 1895-01 (Misc); with the first filled month set to 0 and the second
+  carrying the whole two-month return, no rule position changes and the primary's insurance counts, S, G and G_cl are identical
+  (the null worlds were not rerun on that variant). Immaterial here; a later card should fill
+  the first month of such a run without the next month's price.
+
 Verdict date: 2026-12-08.
