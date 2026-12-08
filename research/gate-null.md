@@ -1615,3 +1615,22 @@ drift); reviewer options: `ann-1`'s mechanism or bond time-series momentum. **As
 mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passes (W32, W36, W45,
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
 0.00072.** Record `policy-surprise-1.md`.
+
+## Count after W109 (policy-surprise-2, 2026-12-08; on `main` after W103 and W104 (wide-62, #394), with W105 (#410) pending; desktop run; proposed under W105's mechanism, the lead decides)
+
+W109 `policy-surprise-drift-hf` (W105's hypothesis re-tested once on a cleaner dose, lead's DEEPER
+call): the same outcome, window, sign, statistic and 253 events as W105, on the USMPD 30-minute
+statement surprise (Acosta et al. 2025 method, rebuilt on statements to 2025-11-09; correlation
++1.000 with SF Fed's published series, +0.56 with W105's daily 2-year change). **Fails**: b -6.29 %
+per pp of the one-year yield, t -0.71 (predicted b < 0); rank 14 of 41 shifted FOMC calendars
+(carried dose, k = +19 .. +97 odd; median -0.33, SD 0.97, min -2.06) and 12 of 41 same-weekday
+non-FOMC draws (carried dose, own window excluded; median -0.17, SD 0.85, min -1.74); both
+gating. Dose acf1 -0.09: no surrogate family. Regime line no flag. Shown cells all abs(t) < 2
+except the day-0 reaction (-2.37, a validity check); without the five largest surprises -1.91
+(step 6, noted only). Power: a drift as large as the day-0 move would give t about -0.5. The
+class is closed for daily outcomes (lead's brief). Downloads 0 bytes; no network. Proposed:
+W109 under W105's mechanism. **On `main` (137 mechanisms, 102 gates): with W105 as proposed and
+W109, 138 mechanisms, 29 tested by a strategy, none passed; 104 gates, six kill-only passes (W32,
+W36, W45, W53, W73, W99): five killed by their replications, W99 pending R99; family bar
+p < 0.10 / 138 = 0.00072** (W106-W108 pending in other lanes, not included). Record
+`policy-surprise-2.md`.

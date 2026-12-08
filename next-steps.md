@@ -1829,6 +1829,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
 
+- DONE policy-surprise-2 (DEEPER, the one carded re-test of W105; PR #418;
+  `research/policy-surprise-2.md`): W109 `policy-surprise-drift-hf`, W105's outcome, window,
+  sign and 253 events on the USMPD 30-minute statement surprise (SF Fed `mps.R` method rebuilt
+  on train rows; cached by data-wide-3): **fails**, t -0.71 (predicted < 0), ranks 14/41 shifted
+  calendars and 12/41 same-weekday days (both with the true surprise carried to the placebo
+  day). Shown: Bauer-Swanson -0.90, day-0 reaction -2.37; power too low to see a drift as large
+  as the day-0 move (t about -0.5). Proposal: W109 under W105's mechanism (+0 / +1); with W105
+  as proposed, 138 / 104 / 0.00072. Downloads 0 bytes. The class is closed for daily outcomes
+  (lead's brief): no further surprise series, windows or maturities.
+  - Merge order: #418 contains #410 (policy-surprise-1) and #401 (data-wide-3); merge those
+    first, or review them inside #418.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
