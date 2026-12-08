@@ -43,6 +43,7 @@ REC_TOL = 0.0051  # two-decimal record
 LOOSE_TOL = 0.05
 FIT_TOL = 1e-6
 MIN_SHIFTS = 20
+DRAW_TAG = "v2"  # cache folder version (v1: before the most-shifts choice of the true fit)
 SHIFT_TOL = 0.01  # adapter t at a recovered shift must match the gate's own placebo t
 BAR_FAMILY = 3.19  # one-sided normal p 0.10 / 141
 BAR_PICK = 4.78
@@ -276,15 +277,13 @@ def first_of_outcome(calls: Sequence[Call]) -> set[int]:
     return out
 
 
-def find_true(calls: Sequence[Call], t_rec: float) -> tuple[Call | None, str]:
-    """The first call whose t matches the record, preferring calls that open a new outcome."""
+def find_true(calls: Sequence[Call], t_rec: float, limit: int = 6) -> list[Call]:
+    """Calls whose t matches the record (two-decimal rounding), those that open a new outcome
+    first, then in call order; at most `limit`."""
     first = first_of_outcome(calls)
-    for tol, flag in ((REC_TOL, ""),):
-        hits = [i for i, c in enumerate(calls) if abs(c.t - t_rec) <= tol]
-        pref = [i for i in hits if i in first]
-        if pref or hits:
-            return calls[(pref or hits)[0]], flag
-    return None, ""
+    hits = [i for i, c in enumerate(calls) if abs(c.t - t_rec) <= REC_TOL]
+    order = [i for i in hits if i in first] + [i for i in hits if i not in first]
+    return [calls[i] for i in order[:limit]]
 
 
 @dataclass
@@ -431,18 +430,30 @@ def load(gid: str) -> tuple[Built | None, str]:  # pragma: no cover - needs the 
         return None, "no shared-fit call captured (" + "; ".join(
             errs or ["statistic not dk_fit / ols_dk"]
         ) + ")"
-    true, flag = find_true(allc, rec.t)
-    if true is None:
+    cands = find_true(allc, rec.t)
+    if not cands:
         near = sorted({round(c.t, 2) for c in allc[:60]}, key=lambda v: abs(v - rec.t))[:3]
         return None, f"record t {rec.t:+.2f} not among the captured fits (nearest {near})"
-    same = [c for c in allc if c.module == true.module]
-    try:
-        b = build(gid, true, same, rec.sign)
-    except RuntimeError as e:
-        return None, f"adapter: {e}"
-    if flag:
-        b.notes.append("record t matched within 0.05 only")
-    return b, ""
+    best: Built | None = None
+    best_i = 0
+    errs: list[str] = []
+    for ci, true in enumerate(
+        cands
+    ):  # the true fit is the matching call with the largest own placebo family
+        same = [c for c in allc if c.module == true.module]
+        try:
+            b = build(gid, true, same, rec.sign)
+        except RuntimeError as e:
+            errs.append(str(e))
+            continue
+        if best is None or len(b.shifts) > len(best.shifts):
+            best = b
+            best_i = ci
+    if best is None:
+        return None, f"adapter: {errs[0]}"
+    if best_i > 0:
+        best.notes.append(f"{len(cands)} fits match the record t; the one with most shifts used")
+    return best, ""
 
 
 def design_of(b: Built) -> Any:  # pragma: no cover - needs the cache
@@ -476,12 +487,10 @@ def run(gid: str, rule: str, n: int = N_DRAWS) -> None:  # pragma: no cover - ne
     b, why = load(gid)
     if b is None:
         raise SystemExit(f"{gid}: {why}")
-    if not b.shifts:
-        raise SystemExit(f"{gid}: no shift family")
     d = design_of(b)
     gi = zlib.crc32(gid.encode())
     sy = pp.sd_y(d)
-    out = cache_dir(f"draws-{rule}")
+    out = cache_dir(f"draws-{rule}-{DRAW_TAG}")
     t0 = time.time()
     for bi, dz in enumerate(pp.outer_batches(d, "PS", n)):
         f = out / f"{gid}-{bi:03d}.npz"
@@ -500,7 +509,7 @@ def run(gid: str, rule: str, n: int = N_DRAWS) -> None:  # pragma: no cover - ne
 
 
 def load_draws(gid: str, rule: str) -> dict[str, np.ndarray] | None:  # pragma: no cover
-    fs = sorted(cache_dir(f"draws-{rule}").glob(f"{gid}-[0-9][0-9][0-9].npz"))
+    fs = sorted(cache_dir(f"draws-{rule}-{DRAW_TAG}").glob(f"{gid}-[0-9][0-9][0-9].npz"))
     if len(fs) * BATCH < N_DRAWS:
         return None
     zs = [np.load(f) for f in fs]
@@ -533,9 +542,241 @@ def check() -> str:  # pragma: no cover - needs the cache
         info[gid] = {"ok": True, "lane": rec.lane, "t": b.t_capture, "sign": rec.sign, "n": b.n,
                      "T": b.periods, "M": b.markets, "lags": b.lags, "K": len(b.shifts),
                      "shifts": list(b.shifts), "n_eff": b.n_eff, "note": st,
-                     "demeaned": b.demeaned, "placebo_gap": b.placebo_check}  # fmt: skip
+                     "demeaned": b.demeaned, "placebo_gap": b.placebo_check,
+                     "pmin": int(b.panel.d.min()), "pmax": int(b.panel.d.max())}  # fmt: skip
     (cache_dir() / "check.json").write_text(json.dumps(info, indent=1))
     return "\n".join(rows)
+
+
+# ------------------------------------------------------------------ report
+
+OWN_NEED = {"W38": 1, "W50": 1, "W57": 1, "W41n": 2}  # the gates' own shifted-rank need
+# tally lanes' rule (d) power at r = 1% (%, corrected side: tally-1 for W38-W59, tally-6 for the
+# rest), for check 2 of the card
+TALLY_D1 = {
+    "W38": 23.7, "W39": 32.4, "W53": 22.7, "W54": 23.0, "W55": 23.8, "W56": 18.1, "W57": 24.1,
+    "W59": 31.1, "W41": 100.0, "W41n": 27.6, "W50": 44.6, "W63": 36.1, "W66": 22.9, "W70": 23.3,
+    "W76": 16.1, "R76": 19.3, "W78": 14.6,
+}  # fmt: skip
+KILL_ONLY_PASSES = ("W32", "W36", "W45", "W53", "W73", "W99", "W111")
+
+
+def classify(p1: float, p4: float) -> str:
+    """Card's reading: 'realistic' if power at r 1% >= 50%, 'large only' if power at r 4% < 80%,
+    else 'moderate'."""
+    if p1 >= 0.5:
+        return "realistic"
+    if p4 < 0.8:
+        return "large only"
+    return "moderate"
+
+
+def gate_rates(z: Mapping[str, np.ndarray], k: int, need: int) -> dict[str, list[float]]:
+    """Per r: rule (a), rule (b), bar shares; z on the fitter's negative side, (R, S) arrays."""
+    a = (z["b"] < 0) & (z["t"] <= -2.0)
+    b = a & (z["rS"] <= need) if k else a
+    return {
+        "a": a.mean(axis=1).tolist(),
+        "b": b.mean(axis=1).tolist(),
+        "bar_family": (z["t"] <= -BAR_FAMILY).mean(axis=1).tolist(),
+        "bar_pick": (z["t"] <= -BAR_PICK).mean(axis=1).tolist(),
+    }
+
+
+def rule_d_rates(z: Mapping[str, np.ndarray], k: int, need: int) -> list[float]:
+    tt = (z["b"] < 0) & (z["t"] <= -2.0)
+    sh = z["rS"] <= need if k else np.ones_like(tt)
+    ia = (z["rI"] >= 1) & (z["rI"] <= 2)
+    sk = np.abs(z["t"]) > np.where(np.isnan(z["s95"]), np.inf, z["s95"])
+    out: list[float] = (tt & sh & ia & sk).mean(axis=1).tolist()
+    return out
+
+
+def pct(v: float) -> str:
+    return f"{100 * v:.1f}"
+
+
+def rfmt(r: float) -> str:
+    return "> 4%" if not math.isfinite(r) else f"{100 * r:.2f}%"
+
+
+def years_of(g: Mapping[str, Any]) -> float:
+    """Years spanned by the gate's DK periods: annual, quarterly or monthly indexes (12 y + m),
+    day ordinals, else weekly (lags 4 week indexes); NaN if none fits."""
+    a, b = int(g["pmin"]), int(g["pmax"])
+    if a >= 1700 and b <= 2100:
+        return float(b - a + 1)
+    if a >= 6800 and b <= 8500:
+        return (b - a + 1) / 4
+    if a >= 20400 and b <= 25300:
+        return (b - a + 1) / 12
+    if a > 700000:
+        return (b - a + 1) / 365.25
+    if int(g["lags"]) == 4:
+        return (b - a + 1) / 52.18
+    return math.nan
+
+
+def ir_at(z: Mapping[str, np.ndarray], years: float) -> list[float]:
+    """tally-4's yardstick, post hoc: the mean planted shift of the t on the predicted side (paired
+    within draws, against r 0) over sqrt(years)."""
+    mt = z["t"].mean(axis=1)
+    return [float(-(m - mt[0]) / math.sqrt(years)) if years > 0 else math.nan for m in mt]
+
+
+def report() -> tuple[list[dict[str, Any]], list[tuple[str, str, str]]]:  # pragma: no cover
+    info = json.loads((cache_dir() / "check.json").read_text())
+    recs = records()
+    out, skipped = [], []
+    for gid in gate_ids():
+        g = info.get(gid)
+        if not g or not g["ok"]:
+            skipped.append((gid, recs[gid].lane, (g or {}).get("why", "not checked")))
+            continue
+        z = load_draws(gid, "b")
+        if z is None:
+            skipped.append((gid, g["lane"], "rule (b) draws not finished"))
+            continue
+        k = int(g["K"])
+        need = need_of(k, OWN_NEED.get(gid))
+        main_rule = "b" if k >= MIN_SHIFTS else "a"
+        rr = gate_rates(z, k, need)
+        pw = rr[main_rule]
+        if rr["a"][4] <= rr["a"][0] + 0.01:
+            why = "adapter degenerate: rule (a) power at r 4% not above its size"
+            skipped.append((gid, g["lane"], why))
+            continue
+        zd = load_draws(gid, "d")
+        dd = rule_d_rates(zd, k, need) if zd is not None else None
+        yrs = years_of(g)
+        out.append({**g, "gid": gid, "need": need, "main_rule": main_rule, **rr, "d": dd,
+                    "class": classify(pw[2], pw[4]), "r50": r_at(pw, 0.5), "r80": r_at(pw, 0.8),
+                    "years": yrs, "ir": ir_at(z, yrs), "main": pw})  # fmt: skip
+    return out, skipped
+
+
+def table_md(rows: Sequence[Mapping[str, Any]]) -> str:
+    head = (
+        "| Gate | lane | N | T | M | N_eff | K/need | size r 0 | 0.5% | 1% | 2% | 4% "
+        "| rule (d) r 0 / 1% / 4% | t >= 3.19 at 1% / 4% | IR at 1% | r50 | r80 | class |"
+    )
+    lines = [head, "|" + "---|" * 18]
+    for g in rows:
+        pw, dd = g["main"], g["d"]
+        fam = f"{g['K']}/{g['need']}" if g["K"] else "none"
+        flag = "" if g["main_rule"] == "b" else " (a)"
+        ir = g["ir"][2]
+        lines.append(
+            f"| {g['gid']} | {g['lane']} | {g['n']:,} | {g['T']} | {g['M']} | "
+            + (f"{g['n_eff']:.0f}" if math.isfinite(g["n_eff"]) else "-")
+            + f" | {fam} | "
+            + " | ".join(pct(v) for v in pw)
+            + f"{flag} | "
+            + (" / ".join(pct(dd[i]) for i in (0, 2, 4)) if dd else "-")
+            + " | "
+            + f"{pct(g['bar_family'][2])} / {pct(g['bar_family'][4])} | "
+            + (f"{ir:.2f}" if math.isfinite(ir) else "-")
+            + f" | {rfmt(g['r50'])} | {rfmt(g['r80'])} | {g['class']} |"
+        )
+    return "\n".join(lines)
+
+
+HEADER = """\
+# gate-power-2: per-gate power table
+
+Lane `gate-power-2` (card `research/cards/gate-power-2.md`, pushed before any number; record
+`research/gate-power-2.md`). Post hoc, descriptive: nothing re-scored, no verdict or count
+change. Generated by `research/lib/gatepower2.py` from the per-draw caches.
+
+Method in one line: each gate's own code was re-run offline with its shared fit wrapped; the
+true fit (matched to the record t) became a `gatenull5.Panel`; its shift family was recovered
+from its own placebo fits; then the tally lanes' planted-effect draw (`panelpower1`: shared-
+phase surrogates of the gate's own dose, real outcome as noise, planted partial R^2 r on the
+predicted side), 1,000 draws per r, the same draws for every r, seed [4417, crc32(gate)].
+
+Columns: N rows, T DK periods, M markets, N_eff of the dose (summed over markets), K recovered
+shifts / rank needed. Power columns (%): **rule (b)** = predicted side, |t| >= 2, shifted rank
+<= need (an upper bound on each gate's own rule); `(a)` = fewer than 20 shifts recovered, so
+rule (a) only (predicted side, |t| >= 2; a looser upper bound). Rule (d) = tally rule (b) +
+IAAFT rank <= 2 of 41 + |t| above the nested-S 95% line (`-` = not run / not finished).
+t >= 3.19: share of draws whose predicted-side t reaches the family bar's one-sided normal
+value (optimistic: the DK t is oversized). IR at 1% (post hoc, tally-4's yardstick): mean
+planted t shift over sqrt(years). r50 / r80: smallest r with 50% / 80% power (interpolated).
+Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%; else moderate.
+
+"""
+
+
+def plain_reason(why: str) -> str:
+    """A skip reason without machine paths, in words."""
+    if "zc-curve-1" in why and "No such file" in why:
+        return (
+            "an input file of the zero-curve set was quarantined on 2026-12-08 (its host "
+            "refuses scripted access: kept, not used), so the gate's code stops"
+        )
+    if "french/2026-12-07" in why:
+        return (
+            "the gate's pinned French factor snapshot (2026-12-07, cloud run) is not in this cache"
+        )
+    if "zero-size array" in why:
+        return "the gate's code stops on the held price bars (empty dose window)"
+    if "no constant / market dummies" in why:
+        return "design with year fixed effects (two-way), not a one-dose panel the adapter can hold"
+    if "statistic not dk_fit / ols_dk" in why:
+        return ("own statistic (HC1 OLS, own Newey-West or event-window test), not the shared DK / "
+                "NW fit the capture wraps; not adapted in this lane")  # fmt: skip
+    return str(why).replace(str(Path.home()), "~")
+
+
+def write_results() -> str:  # pragma: no cover - needs the cache
+    rows, skipped = report()
+    skipped = [(g, lane, plain_reason(w)) for g, lane, w in skipped]
+    n = len(rows)
+    cls = {
+        c: [g["gid"] for g in rows if g["class"] == c]
+        for c in ("realistic", "moderate", "large only")
+    }
+    exp = [sum(g["main"][i] for g in rows) for i in range(len(R_GRID))]
+    nb = sum(1 for g in rows if g["main_rule"] == "b")
+    kop = [g for g in KILL_ONLY_PASSES if any(r["gid"] == g for r in rows)]
+    tal = [(g["gid"], g["d"][2] if g["d"] else math.nan, TALLY_D1[g["gid"]]) for g in rows
+           if g["gid"] in TALLY_D1]  # fmt: skip
+    md = [
+        HEADER,
+        f"## Table ({n} gates re-run; {nb} with the full rule (b), {n - nb} rule (a) only)",
+        "",
+        table_md(rows),
+        "",
+        "## Summary",
+        "",
+        f"- Realistic ({len(cls['realistic'])}): {', '.join(cls['realistic'])}.",
+        f"- Moderate ({len(cls['moderate'])}): {', '.join(cls['moderate'])}.",
+        f"- Large only ({len(cls['large only'])}): {', '.join(cls['large only'])}.",
+        "- Expected number of gate passes (sum of the main-rule power over the re-run gates) if",
+        "  every one had the same true effect: "
+        + ", ".join(f"r {100 * r:g}%: {e:.1f}" for r, e in zip(R_GRID, exp, strict=True))
+        + ".",
+        f"- Observed among these {n}: {len(kop)} kill-only passes ({', '.join(kop)}), all later",
+        "  killed by a replication or the next condition; zero real passes.",
+        "",
+        "## Check 2: rule (d) power at r 1% against the tally lanes (%)",
+        "",
+        "| Gate | this lane | tally lane |",
+        "|---|---:|---:|",
+        *[f"| {g} | {pct(a) if math.isfinite(a) else '-'} | {b:.1f} |" for g, a, b in tal],
+        "",
+        "## Not re-run here, and why",
+        "",
+        "| Gate | lane | reason |",
+        "|---|---|---|",
+        *[f"| {g} | {lane} | {why} |" for g, lane, why in skipped],
+        "",
+    ]
+    text = "\n".join(md)
+    (RESULTS / "gate-power.md").write_text(text)
+    js = {"gates": rows, "skipped": skipped, "expected_passes": exp, "r_grid": list(R_GRID)}
+    (RESULTS / "gate-power.json").write_text(json.dumps(js, indent=1, default=str))
+    return text
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
@@ -543,6 +784,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         print(check())
     elif argv[0] == "run":
         run(argv[1], argv[2])
+    elif argv[0] == "report":
+        print(write_results()[:3000])
     else:
         raise SystemExit(__doc__)
 
