@@ -837,6 +837,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
+  frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
+  SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
+  (would have killed a pass). Bridge: W117's own countries through the same machinery t -4.87, so the gap is the
+  countries. W114's mechanism has no live gate. Not blind: R114's post-hoc industry cell (same computation) was seen
+  before the card; the card says so. +1 gate, no mechanism; R117 row in gate-null.md, no count section.
+  - Lead's call at review: R117 counts as a gate (+1 under W114's mechanism) although its main number was public before the card; every gating item is copied, and a known number could only confirm the kill.
+
 - DONE partisan-xc-1 (PR #493; `research/partisan-xc-1.md`): gate PX1, cabinet left share (ParlGov, CC0) against
   12-month country dollar returns, 18 markets 1976-2022, country and month effects. **FAIL**: b +0.69% a year per unit
   share, DK t +0.52, rank 14/41, joint-null 30th percentile from the top; 7 of 17 countries b > 0. Lead's call: gate W121,
@@ -868,6 +876,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
   is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
   all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
+- DONE, MOOT sentiment-eu-vintage-1 (DEEPER kill-only robustness of W114, PR #484; `research/sentiment-eu-vintage-1.md`; moot: R114 #480 killed W114):
+  W114 re-run on the consumer confidence balances DG ECFIN printed in each month's press release (open archive,
+  223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
+  percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
+  seasonal factors do not drive the pass. Counts unchanged; one note row. Moot (R114 #480 killed W114, R117 #491 killed W117): neither revives nor strengthens W114.
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
