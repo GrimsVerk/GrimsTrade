@@ -44,14 +44,18 @@ def test_yahoo_skips_null_bar_and_keeps_closed_ones() -> None:
     assert bars[1].open == 602.0 and bars[1].close == 604.0
 
 
-def test_falls_back_to_stooq_when_yahoo_fails() -> None:
-    def get(url: str) -> bytes:
-        if "yahoo" in url:
-            raise OSError("429")
-        return (FIX / "stooq.csv").read_bytes()
+def test_yahoo_failing_is_an_error_with_no_fallback() -> None:
+    """Stooq, the ETF fallback until 2026-12-07, is disallowed by its robots.txt (DECISIONS,
+    2026-12-07): Yahoo failing is now "all sources failed", and nothing else is asked."""
+    asked: list[str] = []
 
-    bars = sources.fetch("SPY", date(2026, 11, 1), NOW, get)
-    assert [b.close for b in bars] == [603.0, 604.0]
+    def get(url: str) -> bytes:
+        asked.append(url)
+        raise OSError("429")
+
+    with pytest.raises(RuntimeError, match="SPY: all sources failed: yahoo: 429"):
+        sources.fetch("SPY", date(2026, 11, 1), NOW, get)
+    assert len(asked) == 1 and "yahoo" in asked[0]
 
 
 def test_all_sources_failing_raises() -> None:

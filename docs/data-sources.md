@@ -22,8 +22,8 @@ matters it says so. No keys, accounts or payments were used.
   French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and VIX since 1990 (FRED).
 - **Macro without cheating**: FRED's sister site ALFRED gives each number **as it was known on a
   past date** (keyless, verified). That lets the agent use macro data with no look-ahead.
-- **Two warnings.** (1) Stooq, our backup ETF source, now shows a JavaScript bot check: the
-  fallback in `sources.py` probably no longer works. (2) The repo is public; most exchange data
+- **Two warnings.** (1) Stooq, the former backup ETF source, shows a JavaScript bot check and its
+  robots.txt disallows scripts: the fallback was removed from `sources.py` on 2026-12-07. (2) The repo is public; most exchange data
   terms forbid re-publishing raw data. Big raw files should live in a local, git-ignored cache that
   a script can rebuild, not in git.
 - **Nothing here needs money.** Cheap paid options are listed at the end for you to decide.
@@ -151,9 +151,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 ### 2.2 Stooq
 - **Probe 2026-11-12:** `stooq.com/q/d/l/?s=^spx&i=d` -> 200 but the body is an HTML page "This site
   requires JavaScript to verify your browser". Stooq has added a bot check.
-- **Verdict: problem.** `sources.py` uses Stooq as the ETF fallback. **Code request:** check whether
-  the fallback still works from Actions; if not, drop it or replace it (e.g. second Yahoo host
-  `query2`, or Alpaca once there is an account). Not fixed here (no `src/` changes).
+- **Verdict: excluded.** robots.txt disallows all agents but two search engines. The ETF fallback
+  in `sources.py` was **removed 2026-12-07** (eng-runner-1; DECISIONS of that day); it had never
+  served a stored row.
 
 ### 2.3 Ken French Data Library
 - **What:** Fama-French factors (market, size, value, momentum, ...) and industry/size portfolios.
@@ -316,7 +316,10 @@ Limits line template for a record (use the line that fits):
 - **Licence:** public domain. **US runner:** yes.
 - **Verdict: LATER** (FRED's `DGS*` series carry the same numbers more simply).
 - **Daily Treasury Bill Rates** (same site, `type=daily_treasury_bill_rates`): **USED** since
-  2026-11-24 as the cash rate's fallback for sessions Yahoo `^IRX` lacks (DECISIONS, 2026-11-24).
+  2026-11-24 (fallback), since 2026-12-07 the cash rate's **primary** source ("13 WEEKS BANK
+  DISCOUNT"); the Fed's H.15 release zip (`www.federalreserve.gov/releases/h15/data/
+  FRB_h15_xml.zip`, series `RIFSGFSM03_N.B`, public domain, no robots.txt) is the fallback;
+  Yahoo `^IRX` is no longer asked (DECISIONS, 2026-12-07).
 
 ### 5.4 Philadelphia Fed Real-Time Data Set
 - **What:** quarterly vintages of GDP, etc. since 1965, as Excel.
@@ -466,7 +469,7 @@ Shared rules for all three:
 
 ## 10. Code requests (for a later `src/` session)
 
-- Check the Stooq fallback in `sources.py` (bot check seen 2026-11-12, see 2.2).
+- ~~Check the Stooq fallback~~: removed 2026-12-07 (robots.txt; see 2.2).
 - Test once from an Actions runner whether `data.binance.vision`, `api.hyperliquid.xyz` and
   `www.deribit.com` answer from US IPs (a tiny `workflow_dispatch` job); this doc could not.
 

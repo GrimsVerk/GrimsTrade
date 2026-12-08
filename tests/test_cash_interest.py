@@ -236,7 +236,8 @@ def test_the_live_record_counts_a_rate_from_when_it_was_stored() -> None:
 
 
 def irx_market(rate: float, ok: bool = True) -> sources.Get:
-    """Kraken for crypto, everything on Yahoo down except ^IRX at `rate` (if ok)."""
+    """Kraken for crypto, the Treasury's bill-rate CSV at `rate` on every weekday (if ok), all
+    else down (Yahoo's ETF bars, H.15)."""
 
     def get(url: str) -> bytes:
         days = [date(2026, 10, 1) + timedelta(days=i) for i in range(60)]
@@ -244,12 +245,9 @@ def irx_market(rate: float, ok: bool = True) -> sources.Get:
             ts = [int(datetime(d.year, d.month, d.day, tzinfo=UTC).timestamp()) for d in days]
             rows = [[t, "100", "100", "100", "100", "0", "10", 1] for t in ts]
             return json.dumps({"error": [], "result": {"PAIR": rows, "last": ts[-1]}}).encode()
-        if ok and "yahoo" in url and "%5EIRX" in url:
-            sessions = [d for d in days if d.weekday() < 5]
-            ts = [int(at(d, 14, 30).timestamp()) for d in sessions]
-            q = {k: [rate] * len(ts) for k in ("open", "high", "low", "close")}
-            res = {"timestamp": ts, "indicators": {"quote": [q | {"volume": [0] * len(ts)}]}}
-            return json.dumps({"chart": {"result": [res], "error": None}}).encode()
+        if ok and url.startswith("https://home.treasury.gov/"):
+            lines = [f"{d:%m/%d/%Y},{rate}" for d in reversed(days) if d.weekday() < 5]
+            return "\n".join(['Date,"13 WEEKS BANK DISCOUNT"', *lines]).encode()
         raise OSError("blocked")
 
     return get
