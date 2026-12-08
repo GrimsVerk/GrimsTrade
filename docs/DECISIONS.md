@@ -19,8 +19,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   only noted) or a check refuses it (also a problem line); waits while its ex-date is after the
   newest stored bar. Each applied row, stored or not, gets one dated line in the append-only
   `ledger/corrections.jsonl` (run time, row, source, outcome), checked like the other ledger
-  files; a row with such a line is never applied again, so a correction cannot be applied twice
-  or by hand. The runner's own fetch runs first, so a source that lists the day the same night
+  files; a row with such a line is never applied again, so a correction cannot be applied twice.
+  The runner's own fetch runs first, so a source that lists the day the same night
   wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
   runner writes the record, so every row in it comes from code reviewed on `main`, and the note
   dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
