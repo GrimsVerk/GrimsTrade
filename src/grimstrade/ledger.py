@@ -77,8 +77,12 @@ def write_decision(
     seen: History,
     reason: str,
     code_hash: str | None = None,
+    prices: bool = True,
 ) -> dict[str, Any]:
-    entry = {
+    """Append one decision line. `prices=False` (the market-data secret is set, data-exit-1):
+    the line leaves out the closes it saw, which are vendor numbers; `data_through` and the
+    digests on the record branch say which bars they were."""
+    entry: dict[str, Any] = {
         "time": iso(time),
         "strategy": strategy,
         "weights": dict(weights),
@@ -86,6 +90,8 @@ def write_decision(
         "data_through": {s: b[-1].date.isoformat() for s, b in seen.items() if b},
         "reason": reason,
     }
+    if not prices:
+        del entry["prices"]
     # Which code decided: the commit the daily job runs (GitHub sets GITHUB_SHA). A strategy can
     # change under the same name; this is what lets a reader see where its record really starts.
     code = os.environ.get("GITHUB_SHA")

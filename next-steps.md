@@ -45,12 +45,24 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
+2. Market-data account (data-exit-1, PR #398). **Do not set the secrets yet: switch on only
+   after #398 AND the licence fix for published state are merged** (the lead says when; today's
+   `state/portfolio.json` and reports would publish numbers that recalculate the source's
+   closes, which its licence and the rule "downloaded data never goes on GitHub" forbid). Then:
+   open the private market-data account (see the private registry: which one, the sign-up
+   steps; free, no funding, no paid plan) and generate its API key (a key id and a secret key,
+   shown together, the secret only once). In GrimsVerk/GrimsTrade, Settings > Secrets and
+   variables > Actions > New repository secret, twice: `MARKETDATA_API_KEY` = `<key id>:<secret
+   key>` (joined by one colon, no spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in
+   the private registry. Nothing else to set. Why: the keyless ETF source disallows scripts and
+   its terms forbid the database the record builds; with the secrets set, the daily job takes
+   ETF bars, distributions and ETF hours from private data source P2 (`docs/data-sources.md`,
+   "The runner's data path") and keeps downloaded numbers off `paper-trail`.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the Yale ICF terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
-the terms allow). A lane adds an entry here only when it needs the owner's hands, for example
-data-exit-1 if its Yahoo exit design needs a new account or an Actions secret.
+the terms allow). A lane adds an entry here only when it needs the owner's hands.
 
 ## Fetch list for the CoS browser agent
 
@@ -139,11 +151,21 @@ cached NBER chapter page, no network); most wanted first.
    first. For first-published values (the lead's rule) also save the archived weekly releases
    as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
    asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
-
 11. DONE `ishares/` TLT's distribution of ex-date 2026-12-01, confirmed by the CoS browser
    agent by eye on the iShares TLT product page at 2026-12-08 05:44 UTC (no scraping): ex-date and
    record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
    return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
+
+12. `bea/` BEA NIPA and fixed-asset tables (fred-resource-1): apps.bea.gov's robots.txt
+   disallows scripts on the data paths (`/national/`), and the API needs a registered key. Save
+   the "Download" CSVs of NIPA Tables 2.4.5 (PCE by type, monthly and annual: housing and
+   utilities, PCE), 2.6 (personal income: wages and salaries, monthly), 1.1.5 and 1.1.6 (GDP,
+   real GDP, quarterly), 5.3.5 and 5.3.6 (private nonresidential fixed investment) and 5.7.5
+   (private inventories), plus Fixed Assets Table 4.1 (net stock, nonresidential), from
+   `https://apps.bea.gov/iTable/` (read BEA's terms page first; public domain, cite BEA). Why:
+   re-source the BEA series the records took from FRED (wide-31 W48 / gate-null-4, wide-58 W95
+   W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined FRED copies; ids and records in
+   `research/fred-resource-1.md` section 2. Parked until there.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -1711,6 +1733,47 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     answer wide-50's F2 and stale-base-level points).
   - WIDER (inputs-map-1, queue 5): `news-uncertainty-count` (BBD core terms on cached American
     Stories 1925-1963; W34 already seen on the same corpus).
+- DONE data-exit-1 (engineering, PR #398; design note `docs/data-sources.md`, "The runner's data
+  path"; no try logged, counts unchanged): a dormant licensed data path behind the Actions secret
+  `MARKETDATA_API_KEY` (endpoints in `MARKETDATA_API_CONFIG`). With it: ETF daily bars
+  (consolidated, split-adjusted), distributions (per unit, ex-date) and ETF hours from private data
+  source P2's free tier (`marketdata.py`; credentials only as unredirected request headers; source
+  id `p2`); crypto from the exchanges as before; the bill rate from the Treasury and H.15 (#395); no
+  keyless ETF source. Downloaded numbers leave `paper-trail` from the switch day: bars, dividends
+  and revisions go to a private Actions cache (`record-private-*`), the branch gets per-line HMAC
+  digests (`publish.py` overlay / split / guard; the run refuses a store that does not match; the
+  commit waits until GitHub confirms the store was saved), decision lines drop `prices`. Six
+  vendors' free tiers compared (private registry); issuer distribution files ruled out. Without the
+  secret: dry run byte-identical to `main`. The owner's ask is item 2 of "Needs the owner's hands".
+  - AGENTS (land order): #395 (eng-runner-1) landed first and `main` is merged into #398 (review
+    2026-12-08: the rate's switch dropped, #395's Treasury + H.15 path serves both modes). #403
+    (eng-divwire-1) conflicts with #398 in `run_daily.py` (the `_dividends`/`_rates` calls; keep
+    both: #398's `key, now` arguments plus #403's `_corrections` and `_distribution_check`), and
+    its new log lines need the no-downloaded-numbers rule below. Merge under the runner merge rule.
+  - AGENTS (first run with the secrets): check that P2 serves its consolidated feed to a free
+    account (one P2 page says single-exchange only, another that consolidated history is free once
+    15 min old). If refused, the ETF fetch fails loudly (no single-exchange fallback): then switch
+    to the runner-up vendor (private registry; same secrets).
+  - REQUIRED BEFORE THE SECRETS ARE SET (review of #398, 2026-12-08; a lane, then the owner's
+    switch), required by P2's licence (derived data that can recalculate its data is its data,
+    "regardless of form, delay, aggregation", so a delay fixes nothing) AND by the owner rule
+    "downloaded data never goes on GitHub". In private mode (a) `state/portfolio.json` must not
+    publish cash, units or equity (buy_hold_spy's (equity - cash) / units is the stored close,
+    shown exactly in the review's dry run; cash/units changes give fill prices = opens; cash jumps
+    give distributions); (b) the reports must not publish daily USD equity or returns of any book
+    (with the units already public, buy_hold_spy's whole-dollar equity gives each close to about
+    5 cents; books with known weights give the other assets): keep them in the private store and
+    publish only coarse aggregates at a slow cadence (the lead decides which); the same for the
+    crypto books; (c) messages that quote downloaded numbers, in `ledger/problems.jsonl` AND in the
+    public Actions log: `data.append` jump (open, previous close), `append_dividends` (amount,
+    previous close), `reconcile` fill price, and (since #403) the `corrections.apply_dividends`
+    outcome "a row for that day exists (amount ...)" in the corrections ledger and the log; (d) a
+    rule in DECISIONS: no P2 data (private store, ETF hours) ever feeds the RL/ML work (its
+    licence bars training or evaluating any AI tool);
+    (e) read P2's product terms (private registry), not read yet; (f) the licence's deletion duty
+    on termination clashes with "never delete data": owner's call before any termination.
+  - DEEPER (private mode): build the store-rebuild correction (refetch, keep lines whose digests
+    match); until then a lost store (7 days without a run) stops the record.
 
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
   #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
@@ -2333,6 +2396,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
     duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
     also dedup lines that git merges duplicated, or a test could flag a repeated note row.
+
+- DONE fred-resource-1 (data compliance, PR #414, builds on #406; `research/fred-resource-1.md`,
+  manifest `research/fred-resource-1-manifest.csv`; no try row, counts unchanged): 67 FRED ids
+  re-taken from their publishers through `research/lib/fredsub.py` (keyed by the FRED id): Board
+  package zips (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1; H.15), BLS flat files (project contact in
+  the User-Agent), Labor Department claims, Census housing, EIA oil; 99.7 MB downloaded. Checked
+  once against every cached FRED copy (71): 51 equal on every date; the rest differ only by
+  publisher revisions after the copy (PPI 2025-05..08, M2, payrolls, G.17 history, G.19 from
+  2016), FRED's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
+  one ALFRED vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
+  series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
+  bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
+  revisions). The FRED copies are kept, not used (owner data rule); record section 7 lists
+  the folders no code reads any more and those still read for inputs not re-sourced.
+  - DEEPER: ALFRED vintages from primary archives (record section 5): W100 from the H.8 release
+    archive (W99 is dead, no re-run), W51 family from the G.19 archive, macro.py's vintages (the
+    Philadelphia Fed real-time data set, open, or release archives; card first: vintage dates
+    shift); until rebuilt their as-known cells are "not reproducible from primary sources:
+    vintages retired".
+  - WIDER: BEA series via the CoS browser (fetch list item 12); third-party re-source where the
+    terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
+    hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
+  - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
+    decides the existing direct cache of that index and macro.py's VIX feature.
+  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
 
 - DONE r111-1 (DEEPER, PR #428; `research/r111-1.md`): R111, the mandatory replication of W111
   `news-uncertainty`, fixed on its card before any number: the Baker-Bloom-Davis news-based EPU
