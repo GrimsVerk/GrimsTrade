@@ -9,11 +9,24 @@ rows through their history. The dedup rule (dsr-1's census, `research/dsr1.py`):
 
 - A row is a line of a branch's `research/tries.md` starting `| 20` (a dated table row), compared
   after stripping surrounding white space. The same line on two branches is the same try.
-- A line that appears k times on one branch (a re-run logged twice) is k tries; across branches
-  the count is the largest k on any one branch, so shared history is not counted twice.
+- A line that appears k times on one branch is k register entries; across branches the count is
+  the largest k on any one branch, so shared history is not counted twice. (Counting then takes
+  rows identical in every cell once: see "What counts" below.)
 - A try's id is the first 16 hex digits of the line's SHA-256 and its occurrence number (1..k).
 - The register only grows: every id already in `research/register/tries.jsonl` (on disk or on a
   remote branch) stays, so a deleted branch cannot take its tries with it.
+
+What counts (eng-register-n, 2026-12-08; the register file above is unchanged by these):
+
+- Exact duplicates are one try: register rows identical in every cell (all eleven of a
+  well-formed row, compared after stripping) count once, the first by time and id; the rest are
+  kept in the register file but counted as ignored and reported in BAR.md. A deterministic re-run
+  that logs the same numbers in the same minute, or a row a merge copied, adds no selection.
+- N for a new pick = selectable rows (`variant` or `baseline`, period `train`) + each `search`
+  row at its stated N + the live strategies. A `search` row states N in its Variant cell as
+  `counts as <N> tries` (exactly one such phrase; digits, commas allowed; N >= 1), the convention
+  of every search row logged so far (`research/eng-register-n.md`). A `search` row without it
+  stops the register (`RegisterError`): it must not count as 0 or 1 silently.
 
 Branches read: every remote-tracking branch except `paper-trail` (the record) and `origin/HEAD`:
 what is pushed, so any machine regenerates the same file after `git fetch`. Live strategies are
@@ -28,6 +41,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import statistics
 import subprocess
 from collections import Counter
@@ -60,6 +74,9 @@ YEARS = (5, 10, 20, 32)  # record lengths in the per-record-length table
 RHOS = (0.0, 0.5, 0.9)  # average correlation between trials (appendix A.3 of the DSR paper)
 MIN_WINDOW_ROWS = 20  # windows with fewer selectable Sharpes are left out of the spread table
 COLUMNS = 11  # cells of a `research/tries.md` row: time .. Turnover/yr (its header line)
+SEARCH = "search"  # kind of a row standing for a whole automated search (evo-1)
+# The stated N of a `search` row, in its Variant cell (eng-register-n).
+SEARCH_N = re.compile(r"\bcounts as (\d[\d,]*) tries\b")
 _Z = NormalDist()
 
 
@@ -104,6 +121,31 @@ class Try:
             "line": self.line,
         }
         return json.dumps(d, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def search_n(t: Try) -> int:
+    """The number of rules a `search` row stands for: the N in `counts as <N> tries` in its
+    Variant cell. Raises RegisterError without exactly one such N (or with N < 1)."""
+    found = SEARCH_N.findall(t.variant)
+    if len(found) != 1 or (n := int(found[0].replace(",", ""))) < 1:
+        raise RegisterError(
+            f"search row {t.id} ({t.time}, {t.idea}): the Variant cell must state its N once as "
+            f"'counts as <N> tries' (found {len(found)}; research/eng-register-n.md)"
+        )
+    return n
+
+
+def distinct(tries: Iterable[Try]) -> tuple[list[Try], list[Try]]:
+    """(counted, ignored): rows identical in every cell to an earlier one (by time, then id) are
+    ignored; the register keeps them, the counts do not (eng-register-n)."""
+    seen: set[tuple[str, ...]] = set()
+    kept: list[Try] = []
+    dropped: list[Try] = []
+    for t in sorted(tries, key=lambda t: (t.time, t.id)):
+        key = tuple(cells(t.line))
+        (dropped if key in seen else kept).append(t)
+        seen.add(key)
+    return kept, dropped
 
 
 def line_hash(line: str) -> str:
@@ -276,9 +318,12 @@ class Measured:
         return max(self.rows_for(n)[:2], key=lambda r: r[1])
 
 
-def read_measured(repo: Path, known: set[str]) -> Measured | None:
+def read_measured(
+    repo: Path, known: set[str], ignored: frozenset[str] = frozenset()
+) -> Measured | None:
     """The measured inputs, if both generated files are there. Raises RegisterError on a
-    moments line whose id is not a register try (`live:<name>` for live strategies)."""
+    moments line whose id is not a register try (`live:<name>` for live strategies); lines of
+    `ignored` tries (exact duplicates) are valid but not counted."""
     if not (repo / TRIALS).exists() or not (repo / MOMENTS).exists():
         return None
     rows = sel = live = 0
@@ -291,6 +336,8 @@ def read_measured(repo: Path, known: set[str]) -> Measured | None:
             continue
         if d["id"] not in known:
             raise RegisterError(f"{MOMENTS}:{n}: {d['id']} is not in the register")
+        if d["id"] in ignored:
+            continue
         rows += 1
         sel += d["kind"] in ("variant", "baseline")
     t = json.loads((repo / TRIALS).read_text())
@@ -389,11 +436,14 @@ class Summary:
     windows: list[tuple[str, str, int, float, float]]  # from, to, rows, mean, variance
     measured: Measured | None = None
     logged: tuple[int, int] = (0, 0)  # tries with a harness-logged shape: all, selectable
+    search_rows: int = 0  # `search` rows (eng-register-n)
+    search_n: int = 0  # the sum of their stated N
+    duplicates: int = 0  # exact duplicate rows ignored
 
     @property
     def n(self) -> int:
-        """N for a new pick: selectable rows plus the live strategies."""
-        return self.selectable + (self.live or 0)
+        """N for a new pick: selectable rows, each search row at its stated N, live strategies."""
+        return self.selectable + self.search_n + (self.live or 0)
 
     def bar(self) -> list[BarRow]:
         """Independent trials, then the measured estimates (or, without them, assumed rhos)."""
@@ -425,6 +475,9 @@ def summarize(
     measured: Measured | None = None,
     logged: dict[str, tryshape.Shape] | None = None,
 ) -> Summary:
+    """The counts over `tries` after exact duplicates are set aside (`distinct`)."""
+    tries, dropped = distinct(tries)
+    searches = [t for t in tries if t.kind == SEARCH]
     sel = [t for t in tries if t.selectable]
     xs = [t.sharpe for t in sel if t.kind == "variant" and t.sharpe is not None]
     windows: dict[tuple[str, str], list[float]] = {}
@@ -454,6 +507,9 @@ def summarize(
             sum(t.id in (logged or {}) for t in tries),
             sum(t.id in (logged or {}) for t in sel),
         ),
+        search_rows=len(searches),
+        search_n=sum(search_n(t) for t in searches),
+        duplicates=len(dropped),
     )
 
 
@@ -486,12 +542,17 @@ def render(s: Summary) -> str:
         "",
         "| What | Count |",
         "|---|---:|",
-        f"| Distinct tries, project-wide (`{REGISTER.as_posix()}`) | **{s.tries:,}** |",
+        f"| Distinct tries, project-wide (`{REGISTER.as_posix()}`, exact duplicates counted "
+        f"once) | **{s.tries:,}** |",
         f"| Families (the `Idea` column) | {s.families:,} |",
         f"| Tries without a Sharpe | {s.without_sharpe:,} |",
         f"| Selectable tries (`variant` or `baseline`, period `train`) | {s.selectable:,} |",
+        f"| Search rows (`search`), counted at their stated N | {s.search_rows:,} rows, "
+        f"N {s.search_n:,} |",
         f"| Live strategies | {live} |",
-        f"| **N for a new pick** (selectable + live) | **{s.n:,}** |",
+        f"| **N for a new pick** (selectable + search at stated N + live) | **{s.n:,}** |",
+        f"| Exact duplicate rows ignored (identical in every cell; kept in the register) | "
+        f"{s.duplicates:,} |",
         f"| Tries whose shape the harness logged (`{SHAPES.as_posix()}`) | "
         f"{s.logged[0]:,} ({s.logged[1]:,} selectable) |",
         "",
@@ -706,7 +767,8 @@ def regenerate(repo: Path) -> Summary:
         if text:
             old.append(read_register(text, f"{ref}:{REGISTER.as_posix()}"))
     tries = merge(*old, census(per_branch))
-    measured = read_measured(repo, {t.id for t in tries})
+    ignored = frozenset(t.id for t in distinct(tries)[1])
+    measured = read_measured(repo, {t.id for t in tries}, ignored)
     logged = logged_shapes(repo, tries)
     summary = summarize(tries, live_strategies(repo), len(per_branch), measured, logged)
     (repo / REGISTER).parent.mkdir(parents=True, exist_ok=True)
@@ -722,7 +784,9 @@ def main(argv: list[str] | None = None) -> None:
     s = regenerate(args.repo)
     print(
         f"{REGISTER.as_posix()}: {s.tries:,} tries ({s.selectable:,} selectable, "
-        f"{s.live if s.live is not None else 'no'} live); N for a new pick {s.n:,}; "
+        f"{s.search_rows} search rows at N {s.search_n:,}, "
+        f"{s.live if s.live is not None else 'no'} live; {s.duplicates} exact duplicates "
+        f"ignored); N for a new pick {s.n:,}; "
         f"{BAR.as_posix()} written."
     )
 
