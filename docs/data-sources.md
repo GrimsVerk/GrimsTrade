@@ -83,7 +83,7 @@ numbers stay public.
 | `data/bars/*.csv` (six symbols), `data/dividends.csv`, `data/revisions.jsonl`, `data/rates.csv` | appended each run | **frozen** as they are on the switch day (history not rewritten, nothing removed). Each run re-fetches every row since then into its own checkout, uses it, and puts the file back (`publish split`); nothing re-fetched is saved anywhere |
 | `data/digests/<file>.sha256` | - | append-only, `<day> <HMAC> [<seen>]` per row version first used (row key `SYMBOL:ex_date` for distributions); `seen`, rates only, is when the rate was first stored (our own time stamp) |
 | `ledger/state-digests.jsonl` | - | append-only, one line per run: time, `data_through`, HMAC of the detailed state |
-| `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | weights, `data_through`, reason scrubbed of numbers (`publish.scrub`); no `prices` |
+| `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | weights in whole percent (`publish.coarse`; a precise volatility-scaled weight gives the close back, review-444), `data_through`, reason scrubbed of numbers (`publish.scrub`); no `prices` |
 | `ledger/problems.jsonl`, the Actions log | as now | scrubbed: a number that is not a date, a time or a count under 100 becomes `<n>`, also when glued to a letter, an underscore or a dot (`SPY512.34`, `px_512.34`) |
 | `state/portfolio.json` | cash, units, equity, marked_on, fills per book | `marked_on` and `fills` only |
 | `reports/weekly.md` | dollars, weekly and total returns | `weekly.render_public`, below |
@@ -200,7 +200,7 @@ included, where agents read):
 - next to them, from the runner's replay: `state.json` (cash, units, equity per book),
   `daily/<run date>.json`, the full `scoreboard.md`, `backtest.md` and `weekly.md`, and
   `verify.jsonl` (append-only). These are our own numbers, recomputable from the run folders.
-Its log (the systemd journal) is scrubbed like the runner's.
+Its log (the systemd journal, stdout and stderr) is scrubbed like the runner's.
 
 **Agents never read `<cache root>/private-ledger/` (plain code only).** It holds P2 rows and
 numbers from which P2 prices can be recalculated. Like every P2 row (CoS ruling 2026-12-08

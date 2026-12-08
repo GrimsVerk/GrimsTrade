@@ -295,6 +295,7 @@ def main(argv: list[str] | None = None, clock: Callable[[], datetime] | None = N
     secret = secrets_from(cfg)
     os.environ.update(secret)  # for marketdata.authorize / endpoints, this process only
     sys.stdout = publish.Scrubbed(sys.stdout)  # the journal: no prices
+    sys.stderr = publish.Scrubbed(sys.stderr)  # failures and tracebacks quote prices too
     origin = _git("remote", "get-url", "origin", cwd=LOCAL.parent).strip()
     out = root / LEDGER_DIR
     trail = record_checkout(out, origin, now)

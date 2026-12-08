@@ -98,10 +98,13 @@ def test_pages_are_followed() -> None:
 
 def test_an_error_answer_or_a_refused_request_fails_the_source() -> None:
     def refused(url: str) -> bytes:
-        return b'{"message": "subscription does not permit querying recent data"}'
+        return b'{"message": "VendorCo: subscription does not permit; see docs.vendor.invalid"}'
 
-    with pytest.raises(ValueError, match="subscription"):
+    # The vendor's own text is not echoed (review-444): it may name the vendor or its site, and
+    # the error becomes a public problem line.
+    with pytest.raises(ValueError, match="answered with an error") as e:
         marketdata.daily("SPY", date(2026, 12, 1), refused)
+    assert "Vendor" not in str(e.value) and "vendor.invalid" not in str(e.value)
 
 
 def test_dividends_are_per_unit_on_the_ex_date_and_none_from_the_future() -> None:

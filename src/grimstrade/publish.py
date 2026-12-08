@@ -40,6 +40,7 @@ import hashlib
 import hmac
 import io
 import json
+import math
 import re
 import subprocess
 import sys
@@ -238,6 +239,26 @@ def public_state(detailed: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[st
         book: {k: v for k, v in row.items() if k in PUBLIC_STATE_KEYS}
         for book, row in detailed.items()
     }
+
+
+# A weight is a number the strategy computed from the closes it saw: a volatility-scaled one
+# (`vol_target_spy`, `risk_parity`), at full precision, gives the new day's return back as a
+# root of a quadratic, and with the public bars up to the switch day the close to the cent
+# (review-444). In private mode every decision trades and records whole percent.
+WEIGHT_STEP = 0.01
+
+
+def coarse(weights: Mapping[str, float]) -> dict[str, float]:
+    """`weights` in whole percent: each rounded down, then the percents the rounding lost (of
+    the total, itself rounded down) given back to the largest remainders, ties by symbol. The
+    total never grows (no leverage) and a fixed mix keeps its total (1/6 each: four 17% and two
+    16%)."""
+    units = {s: round(w / WEIGHT_STEP, 6) for s, w in weights.items() if w > 0}
+    floors = {s: math.floor(u) for s, u in units.items()}
+    extra = math.floor(round(math.fsum(units.values()), 6)) - sum(floors.values())
+    for s in sorted(units, key=lambda s: (floors[s] - units[s], s))[: max(extra, 0)]:
+        floors[s] += 1
+    return {s: n / 100 for s, n in sorted(floors.items()) if n > 0}
 
 
 def commitment(secret: str, detailed: Mapping[str, Any]) -> str:

@@ -219,7 +219,8 @@ def run(
             problems.append(f"{name}: {e}")
             print(f"{name}: FAILED {e}", file=sys.stderr)
             continue
-        if private:
+        if private:  # whole percent: a precise weight gives back the closes it came from
+            weights = publish.coarse(weights)
             reason = publish.scrub(reason)
         ledger.write_decision(
             root, now, name, weights, seen, reason, fingerprint(decide), prices=key is None
@@ -248,7 +249,8 @@ def run(
             checked = reconcile.check_state(root, results)
         else:
             checked = reconcile.check_state(root, results, state=state)
-        checked += reconcile.check_lines(new_lines, data.load_all(root), LIVE)
+        coarsen = publish.coarse if private else None
+        checked += reconcile.check_lines(new_lines, data.load_all(root), LIVE, coarsen)
         for line in checked:
             print(f"FAILED {line}", file=sys.stderr)
         books, n_new = len(results), len(new_lines)
