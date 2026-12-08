@@ -92,6 +92,11 @@ No change, except the bond line may add "(also with countries drawn jointly, #45
 autocorrelation, also with countries drawn jointly, handed back in the rebound (#399, #456)".
 Stock line unchanged.
 
+**Lead's call after review (applied by the summary lane; replaces the proposal above):** the
+SUMMARY bond line may add "also with countries drawn jointly (#456), which rules out same-month
+co-movement but not the crisis calendar itself" after "trend shows timing beyond
+autocorrelation". The stock line stays as it is: a kill-only check cannot strengthen it.
+
 ## Rows and counts
 
 `tries.md`: two `note` rows (idea `p1-joint-null-1`), one per pool, re-scorings with a different
