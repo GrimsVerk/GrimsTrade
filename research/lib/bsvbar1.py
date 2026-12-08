@@ -33,8 +33,7 @@ import snaps  # noqa: E402
 import xs_century as xc  # noqa: E402
 
 IDEA = "bsv-bar-1"
-# data-wide-3's pin (snaps.DW3_BSV_PIN once #401 merges); built from parts until then.
-BSV_PIN: str = getattr(snaps, "DW3_BSV_PIN", "/".join(("data-wide-3", "bsv", "2026-12-08")))
+BSV_PIN: str = snaps.DW3_BSV_PIN  # data-wide-3 (#401)
 BSV_FILE = "Baltussen_Swinkels_VanVliet_GlobalFactorPremiums_1800-2016_JFE.xlsx"
 SHEET = 1  # "Data BSV_JFE"
 
