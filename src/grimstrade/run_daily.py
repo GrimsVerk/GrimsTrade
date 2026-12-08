@@ -431,9 +431,11 @@ def main(argv: list[str] | None = None) -> None:
             collect_intraday(args.intraday, args.root, datetime.now(UTC), collect=collect)
         return
     try:
-        problems = run(
-            args.root, datetime.now(UTC), repo=args.repo, fetch_cap=args.fetch_cap, key=key
-        )
+        now = datetime.now(UTC)
+        if key is None:  # no secret: the call as it always was
+            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap)
+        else:
+            problems = run(args.root, now, repo=args.repo, fetch_cap=args.fetch_cap, key=key)
     except ledger.LedgerTampered as e:
         print(f"REFUSING TO RUN: {e}", file=sys.stderr)
         sys.exit(2)
