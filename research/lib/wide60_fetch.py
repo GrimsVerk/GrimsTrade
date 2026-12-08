@@ -58,6 +58,9 @@ def batches(dates: list[str], size: int = BATCH) -> list[list[str]]:
 
 
 def _curl(url: str) -> bytes:  # pragma: no cover - network
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(url)
     out = subprocess.run(["curl", "-sS", "-f", "-m", "180", url], check=True, capture_output=True)
     return out.stdout
 

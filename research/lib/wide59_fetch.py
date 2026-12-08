@@ -48,6 +48,9 @@ AGENT = "research-script"  # generic; the Philadelphia Fed answers it, FRED take
 
 
 def _curl(url: str, agent: str | None = None) -> bytes:  # pragma: no cover - network
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(url)
     cmd = ["curl", "-sS", "-f", "-m", "180"]
     if agent:
         cmd += ["-A", agent]
