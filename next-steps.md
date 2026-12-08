@@ -848,7 +848,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 tally-joint-2: re-run tally-joint-1's J3s8 fallback with the corrected (tally-6) W41n draws, using an independent re-implementation of the tally; branch tally-joint-2
+- DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
+  fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
+  path and through an independent implementation that does not call the code under check (side
+  from the record, outcome from the gate's own code, fresh DK t, ranks, rule (d) and tally; outer
+  dose rebuilt). The two agree exactly (0 of 10,000 rule (d) booleans differ, t gap 2e-14); all
+  ten adapters sit on their predicted side against their records. J3s8 main r95 0.84% unchanged;
+  J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
+  - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
 
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
