@@ -34,6 +34,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fredsub  # noqa: E402
 from snaps import latest_dated  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -101,7 +102,15 @@ def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) ->
 
 
 def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> list[Rec]:
-    """An unrevised daily series: the value for day x is public on x (used from x + 1)."""
+    """An unrevised daily series: the value for day x is public on x (used from x + 1).
+    DFF, DGS10 and T10Y2Y come from the Board's H.15 since fred-resource-1 (cut at the old FRED
+    copy's last day; T10Y2Y = DGS10 - DGS2, FRED's own rounding differs on 3 of 12,609 days,
+    research/fred-resource-1.md); BAA10Y and VIXCLS (Moody's, Cboe) still read the retired copy."""
+    if raw is None and series in fredsub.COPY_LAST["fred-api"]:
+        raw = [
+            {"date": (x := d.isoformat()), "value": repr(v), "realtime_start": x, "realtime_end": x}
+            for d, v in fredsub.series(series, fredsub.COPY_LAST["fred-api"][series], cache_root())
+        ]
     if raw is None:
         folder = cache_root() / "fred" / "api" / "latest" / series
         path = latest_dated(folder, ".json")

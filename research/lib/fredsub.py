@@ -21,7 +21,6 @@ paths are robots-disallowed or keyed); see the record, sections 4 and 5.
 from __future__ import annotations
 
 import sys
-from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -237,6 +236,7 @@ def _redate(vals: Values, how: str) -> Values:
 
 
 def has(fred_id: str) -> bool:
+    """True if the FRED id has a primary-source replacement here."""
     return fred_id in SOURCES or fred_id in AGENCY_IDS
 
 
@@ -279,4 +279,49 @@ def series(
     return [(d, vals[d]) for d in sorted(vals) if last is None or d <= last]
 
 
-Loader = Callable[[str], list[tuple[date, float]]]
+def csv_text(fred_id: str, last: date | None = None, root: Path | None = None) -> str:
+    """The series as a FRED graph CSV text (`observation_date,<id>` header, one row per date,
+    values as `repr(float)`), so a parser of the old files reads the primary source unchanged."""
+    rows = [f"{d.isoformat()},{v!r}" for d, v in series(fred_id, last, root)]
+    return "\n".join([f"observation_date,{fred_id}", *rows]) + "\n"
+
+
+# Last observation each cached FRED copy held (from the check, record section 3). Shared loaders
+# cut the primary series there, so a revision-free series gives exactly the old input and a series
+# the publisher has since extended gains no later point.
+COPY_LAST: dict[str, dict[str, date]] = {
+    "data-long-3": {
+        **dict.fromkeys(
+            ("DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30", "DTB3", "DEXJPUS",
+             "DEXUSUK", "DEXSZUS", "DEXCAUS", "DEXUSEU", "DEXUSAL", "DEXUSNZ", "DEXSDUS",
+             "DEXNOUS"),
+            date(2025, 11, 7),
+        ),
+        **dict.fromkeys(
+            ("GS1", "GS2", "GS5", "GS7", "GS10", "GS20", "GS30", "TB3MS"), date(2025, 10, 1)
+        ),
+        **dict.fromkeys(
+            ("PPIACO", "WPU01", "WPU012", "WPU0121", "WPU013", "WPU0211", "WPU051", "WPU0531",
+             "WPU0561", "WPU10", "WPU101", "WPU102", "WPU1022"),
+            date(2025, 8, 1),
+        ),
+        "DCOILWTICO": date(2025, 11, 3),
+    },
+    "data-long-4": {"CPIAUCNS": date(2025, 9, 1)},
+    "parked-gates-1": {
+        "BOGZ1FL663067003Q": date(2026, 4, 1),
+        "BOGZ1LM893064105Q": date(2026, 4, 1),
+        "DGS10": date(2026, 11, 23),
+        "CPIUFDSL": date(2026, 10, 1),
+    },
+    "fred-api": {  # fred/api/latest/<id>/2026-11-13.json (macro.py, combo2_longrun)
+        "DFF": date(2026, 11, 11),
+        "DGS10": date(2026, 11, 10),
+        "T10Y2Y": date(2026, 11, 12),
+    },
+}  # fmt: skip
+
+
+def copy_text(copy: str, fred_id: str, root: Path | None = None) -> str:
+    """`csv_text` cut at the last observation of the named FRED copy (`COPY_LAST`)."""
+    return csv_text(fred_id, COPY_LAST[copy][fred_id], root)
