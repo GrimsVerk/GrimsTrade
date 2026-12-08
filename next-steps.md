@@ -2776,6 +2776,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
     (kept, not used; no reader).
 
+- IN PROGRESS 2026-12-08 sentiment-eu-1: out-of-sample replication gate of Schmeling (2009) consumer-confidence -> lower country returns on EC survey data, 2005-2025; branch sentiment-eu-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
