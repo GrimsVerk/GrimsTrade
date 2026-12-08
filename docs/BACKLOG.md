@@ -12,6 +12,12 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   new try: register it under a new name. Measured (`research/lagcost-1.md`, 2026-11-24): not
   worth it now; for `crypto_mean_reversion` it would recover +0.07 Sharpe (95% -0.17..+0.34) on
   2012-2025, and it needs a gym change to fill at a price after a 00:15 run.
+- Late daily starts (`research/eng-latecron-1.md`, 2026-12-08): once the runner asks no Yahoo
+  host, add a second `daily.yml` cron entry inside 00:15-13:30 UTC (off the hour) and, in the
+  same PR, a fixed information cut (decide on bars closed by 00:15 UTC of the run's UTC day) in
+  `run_daily` and `reconcile.check_lines`, with tests for each start-time row of the record's
+  table. Every start before 13:30 UTC then gives the same decision, and later ones skip. Measured
+  cost of doing nothing: mean 1.6 bp over the four late runs of 2026-12-01..04.
 - Alpaca free market data / FRED macro as extra sources (keys via Actions secrets).
 - Macro and cycle research lane (owner idea, 2026-11-12). Investors watch slow, years-long forces;
   test whether knowing which phase we are in helps the agent. Not yet tested by any research run
