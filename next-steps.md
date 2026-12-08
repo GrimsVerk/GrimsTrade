@@ -1968,6 +1968,48 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
     about 1.6 bp.
 
+- DONE osap-bar-1 (PR #419; uses `DW3_OSAP_PIN` from data-wide-3, #401): OSAP 2026.10's 212
+  predictors and 114 placebos at the pick bar (difference form vs `tsmom12` on the US market above
+  bills, z 4.72). Post-publication net: 0 of 208 clear 4.72, 3.27 or even 1.645; placebos 0 of 113;
+  equal-weight combination of all predictors from the year after publication (1994-2025) net SR
+  0.47 vs 0.69, z -0.75 (gross z +2.23); category-balanced z -1.19. Average post-publication
+  predictor earns 0.05% a month net. Methods: the difference-form bar's false-pass rate on placebos
+  is 0; the alpha form passes 1-4% of placebos at z 4.72. Record `research/osap-bar-1.md`.
+  - Counting proposal (lead decides): N + 208 (one `search` row) + 2 (C1, C2 `variant` rows);
+    placebos a `control` row, not counted. Bar after: z 4.77 (rho 0.55) to 4.99 (independent).
+  - DEEPER (eng/register): make the register count a `search` row as its stated N.
+  - DEEPER (methods): size of the NW alpha z on OSAP placebos with bootstrapped nulls before any
+    alpha-form pass on published long-short portfolios is believed.
+  - Lead's calls (Desktop lead 2026-12-07, after review): counting accepted: N + 208 (one `search`
+    row stating N = 208) + 2 (C1, C2 `variant` rows); placebos one `control` row, not counted; the
+    full-sample screen a `screen` row, not a second family; mechanisms and gates unchanged (`note`
+    row in `research/tries.md`). Queued: eng lane `eng-register-n` (the register counts a `search`
+    row as one try today: make it honour the row's stated N; check `BAR.md`'s N and the bar z
+    after; Lane queue 5(i)). Queued (methods): alpha-form placebo calibration against
+    bootstrapped nulls before any alpha-form pass on published long-short portfolios is believed.
+    `jkp-bar-1` deprioritised (likely the same verdict); stays in the queue, and if run its card
+    pre-registers the placebo-style calibration (JKP's weakest factors as the empirical null; JKP
+    data are CC BY-NC, non-commercial; CoS ruling 2026-12-08: free and open for our use).
+  - Review (2026-12-08): full re-run from cache reproduces the result file exactly (only the
+    generated-at line differs); an independent pandas re-computation of C1, C2 and the placebo
+    and predictor counts matches. Merged main (tries.md: both sides kept, main's rows first).
+
+- DONE tally-6 (DEEPER / meta lane, PR #409; `research/tally-6.md`): tally-3's y flip was
+  reversed (its predicted sign passed as the flip), so all nine tally-3 gates were planted and
+  tested on the mirror side. Fixed (`tally3.flip_of`, a side check, known-effect tests) and re-run
+  on the same seeded draws (checks exact). Correct side is slightly weaker (about -2 points of
+  power at r 1%; W41n -6, W66 -3; W41 unchanged, saturated). **No headline moves by more than
+  10%:** bond J2 r95 1.66% -> 1.73% (J sensitivity 1.59% -> 1.75%, +10.1%, so the range reads
+  1.6-1.8%), equity without W41 0.62% -> 0.64%, tally-4 equity IR95 0.262 -> 0.265, bond 0.393 ->
+  0.401, tally-5 equity with additions 0.223 -> 0.227, bond with W74 0.376 -> 0.380, tally-joint-1
+  unchanged. Dated correction notes appended in tally-3 / tally-4 / tally-5 / tally-joint-1.
+  Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): headlines
+    quote the corrected values: bond **about 1.7% (1.6-1.8%)** at 95%, equity IR **about 0.26**
+    (0.265), bond IR **about 0.38 with W74, 0.40 without**; tally-5's robust-map ranges equity
+    **0.261-0.275**, bond **0.396-0.422**. Counts unchanged.
+  - DEEPER (small, queued): re-run tally-joint-1's J3s8 fallback with the corrected W41n draws.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
@@ -2023,6 +2065,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
    DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
+   (i) `eng-register-n` (from osap-bar-1, #419; Desktop lead 2026-12-07): `register.py` counts
+   every row as one try, but a `search` row states how many tries it stands for (tries.md header;
+   osap-bar-1's row: N = 208). Make the register honour the stated N, regenerate, and check
+   `BAR.md`'s N and the bar z after (osap-bar-1 expects about z 4.77 at rho 0.55). Card first.
 6. Data, ~~owner only~~ (2026-12-07: the Pink Sheet and NBER ch. IV are on the "Fetch list for
    the CoS browser agent"; Riksbank, IFS/OECD via DBnomics, NBER non-US bonds and CBOE SPXTR
    dropped there, no record needs them; where the terms allow, being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay

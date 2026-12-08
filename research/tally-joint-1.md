@@ -175,3 +175,12 @@ tally-2's eight under rule (d), PS cell, 1,000 joint draws per cluster.
 
 Two `note` rows (the joint runs and checks; the readings), none counted as a try of a strategy or
 gate.
+
+## Correction (tally-6, 2026-12-08; appended, nothing above edited)
+
+W41n's design here came from `tally3.load`, whose y flip was reversed (mirror side; this lane's
+check expected its real t at +1.273, the mirror of the record -1.27). [`tally-6`](tally-6.md)
+re-ran W41n's J3 draws on the same seeds on the correct side (and tally-3's W50 draws). **The
+headline does not move** (J3 main r95 0.84%, r90 0.65%: W41n's outcome does not enter W38 / W39's
+draws); the side reading (without W41, W41n in the JST draw, W50) moves 0.66% -> 0.67%. The J3s8
+fallback still holds W41n's mirror-side draws (not a headline; not re-run).

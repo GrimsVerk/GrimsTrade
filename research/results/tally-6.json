@@ -1,0 +1,2138 @@
+{
+ "per_gate": {
+  "W41": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.02,
+     "new": 0.019,
+     "diff": -0.0010000000000000009,
+     "se": 0.006244917933808258
+    },
+    "0.005": {
+     "old": 1.0,
+     "new": 1.0,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "0.01": {
+     "old": 1.0,
+     "new": 1.0,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "0.02": {
+     "old": 1.0,
+     "new": 1.0,
+     "diff": 0.0,
+     "se": 0.0
+    },
+    "0.04": {
+     "old": 1.0,
+     "new": 1.0,
+     "diff": 0.0,
+     "se": 0.0
+    }
+   },
+   "max_z": 0.16013020676961623,
+   "r50": [
+    0.0007,
+    0.0007
+   ],
+   "r95": [
+    0.0024,
+    0.0024
+   ],
+   "rates_old": [
+    0.02,
+    0.985,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rates_new": [
+    0.019,
+    0.987,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "W41n": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.022,
+     "new": 0.02,
+     "diff": -0.0019999999999999983,
+     "se": 0.006480432084359808
+    },
+    "0.005": {
+     "old": 0.194,
+     "new": 0.15,
+     "diff": -0.04400000000000001,
+     "se": 0.0184949722897873
+    },
+    "0.01": {
+     "old": 0.336,
+     "new": 0.276,
+     "diff": -0.06,
+     "se": 0.02392488244485226
+    },
+    "0.02": {
+     "old": 0.574,
+     "new": 0.495,
+     "diff": -0.07899999999999996,
+     "se": 0.026509602033980065
+    },
+    "0.04": {
+     "old": 0.838,
+     "new": 0.815,
+     "diff": -0.02300000000000002,
+     "se": 0.0182885483294875
+    }
+   },
+   "max_z": 2.980052280631659,
+   "r50": [
+    0.0165,
+    0.0203
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.022,
+    0.129,
+    0.194,
+    0.262,
+    0.336,
+    0.413,
+    0.469,
+    0.574,
+    0.742,
+    0.838
+   ],
+   "rates_new": [
+    0.02,
+    0.084,
+    0.15,
+    0.217,
+    0.276,
+    0.338,
+    0.388,
+    0.495,
+    0.681,
+    0.815
+   ]
+  },
+  "W50": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.022,
+     "new": 0.02,
+     "diff": -0.0019999999999999983,
+     "se": 0.006480432084359808
+    },
+    "0.005": {
+     "old": 0.264,
+     "new": 0.237,
+     "diff": -0.027000000000000024,
+     "se": 0.022187180983622053
+    },
+    "0.01": {
+     "old": 0.457,
+     "new": 0.446,
+     "diff": -0.01100000000000001,
+     "se": 0.026662314228138563
+    },
+    "0.02": {
+     "old": 0.738,
+     "new": 0.738,
+     "diff": 0.0,
+     "se": 0.022
+    },
+    "0.04": {
+     "old": 0.942,
+     "new": 0.957,
+     "diff": 0.015000000000000013,
+     "se": 0.009938561264086468
+    }
+   },
+   "max_z": 1.5092727811824564,
+   "r50": [
+    0.0112,
+    0.0116
+   ],
+   "r95": [
+    Infinity,
+    0.039
+   ],
+   "rates_old": [
+    0.022,
+    0.149,
+    0.264,
+    0.36,
+    0.457,
+    0.55,
+    0.62,
+    0.738,
+    0.886,
+    0.942
+   ],
+   "rates_new": [
+    0.02,
+    0.136,
+    0.237,
+    0.347,
+    0.446,
+    0.532,
+    0.619,
+    0.738,
+    0.884,
+    0.957
+   ]
+  },
+  "W63": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.019,
+     "new": 0.021,
+     "diff": 0.0020000000000000018,
+     "se": 0.006324239084664653
+    },
+    "0.005": {
+     "old": 0.204,
+     "new": 0.218,
+     "diff": 0.014000000000000012,
+     "se": 0.020537867464758847
+    },
+    "0.01": {
+     "old": 0.379,
+     "new": 0.361,
+     "diff": -0.018000000000000016,
+     "se": 0.026261683114377876
+    },
+    "0.02": {
+     "old": 0.634,
+     "new": 0.643,
+     "diff": 0.009000000000000008,
+     "se": 0.02555227974173733
+    },
+    "0.04": {
+     "old": 0.892,
+     "new": 0.905,
+     "diff": 0.013000000000000012,
+     "se": 0.01417148545495496
+    }
+   },
+   "max_z": 0.917335027532675,
+   "r50": [
+    0.0145,
+    0.014
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.019,
+    0.103,
+    0.204,
+    0.287,
+    0.379,
+    0.441,
+    0.516,
+    0.634,
+    0.797,
+    0.892
+   ],
+   "rates_new": [
+    0.021,
+    0.139,
+    0.218,
+    0.291,
+    0.361,
+    0.447,
+    0.536,
+    0.643,
+    0.796,
+    0.905
+   ]
+  },
+  "W66": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.01,
+     "new": 0.02,
+     "diff": 0.01,
+     "se": 0.005468089245796926
+    },
+    "0.005": {
+     "old": 0.129,
+     "new": 0.127,
+     "diff": -0.0020000000000000018,
+     "se": 0.015999874999511714
+    },
+    "0.01": {
+     "old": 0.259,
+     "new": 0.229,
+     "diff": -0.03,
+     "se": 0.022024985811573184
+    },
+    "0.02": {
+     "old": 0.5,
+     "new": 0.433,
+     "diff": -0.067,
+     "se": 0.026277575991708216
+    },
+    "0.04": {
+     "old": 0.758,
+     "new": 0.754,
+     "diff": -0.0040000000000000036,
+     "se": 0.02092806727817932
+    }
+   },
+   "max_z": 2.549702454333748,
+   "r50": [
+    0.02,
+    0.0237
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.01,
+    0.067,
+    0.129,
+    0.193,
+    0.259,
+    0.317,
+    0.381,
+    0.5,
+    0.656,
+    0.758
+   ],
+   "rates_new": [
+    0.02,
+    0.079,
+    0.127,
+    0.17,
+    0.229,
+    0.273,
+    0.336,
+    0.433,
+    0.603,
+    0.754
+   ]
+  },
+  "W70": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.012,
+     "new": 0.011,
+     "diff": -0.0010000000000000009,
+     "se": 0.004795727264972435
+    },
+    "0.005": {
+     "old": 0.143,
+     "new": 0.121,
+     "diff": -0.021999999999999992,
+     "se": 0.016233175906149727
+    },
+    "0.01": {
+     "old": 0.263,
+     "new": 0.233,
+     "diff": -0.03,
+     "se": 0.021842618890600095
+    },
+    "0.02": {
+     "old": 0.44,
+     "new": 0.454,
+     "diff": 0.014000000000000012,
+     "se": 0.025608670406719675
+    },
+    "0.04": {
+     "old": 0.719,
+     "new": 0.756,
+     "diff": 0.03700000000000003,
+     "se": 0.02129861497844402
+    }
+   },
+   "max_z": 1.737202162555975,
+   "r50": [
+    0.0236,
+    0.0224
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.012,
+    0.097,
+    0.143,
+    0.201,
+    0.263,
+    0.311,
+    0.35,
+    0.44,
+    0.599,
+    0.719
+   ],
+   "rates_new": [
+    0.011,
+    0.059,
+    0.121,
+    0.179,
+    0.233,
+    0.274,
+    0.348,
+    0.454,
+    0.637,
+    0.756
+   ]
+  },
+  "W76": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.026,
+     "new": 0.026,
+     "diff": 0.0,
+     "se": 0.007211102550927978
+    },
+    "0.005": {
+     "old": 0.121,
+     "new": 0.095,
+     "diff": -0.025999999999999995,
+     "se": 0.014673922447662044
+    },
+    "0.01": {
+     "old": 0.188,
+     "new": 0.161,
+     "diff": -0.026999999999999996,
+     "se": 0.018662020255052772
+    },
+    "0.02": {
+     "old": 0.317,
+     "new": 0.276,
+     "diff": -0.04099999999999998,
+     "se": 0.024069046512066074
+    },
+    "0.04": {
+     "old": 0.535,
+     "new": 0.487,
+     "diff": -0.04800000000000004,
+     "se": 0.027086823364876143
+    }
+   },
+   "max_z": 1.7720793373741384,
+   "r50": [
+    0.0365,
+    Infinity
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.026,
+    0.081,
+    0.121,
+    0.153,
+    0.188,
+    0.22,
+    0.253,
+    0.317,
+    0.431,
+    0.535
+   ],
+   "rates_new": [
+    0.026,
+    0.067,
+    0.095,
+    0.135,
+    0.161,
+    0.198,
+    0.223,
+    0.276,
+    0.392,
+    0.487
+   ]
+  },
+  "R76": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.033,
+     "new": 0.023,
+     "diff": -0.010000000000000002,
+     "se": 0.0074766302570074975
+    },
+    "0.005": {
+     "old": 0.132,
+     "new": 0.122,
+     "diff": -0.010000000000000009,
+     "se": 0.01593423986263543
+    },
+    "0.01": {
+     "old": 0.195,
+     "new": 0.193,
+     "diff": -0.0020000000000000018,
+     "se": 0.019697614068714005
+    },
+    "0.02": {
+     "old": 0.343,
+     "new": 0.332,
+     "diff": -0.01100000000000001,
+     "se": 0.02539446790149382
+    },
+    "0.04": {
+     "old": 0.593,
+     "new": 0.558,
+     "diff": -0.03499999999999992,
+     "se": 0.026641602804636212
+    }
+   },
+   "max_z": 1.3375009404306797,
+   "r50": [
+    0.033,
+    0.0342
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.033,
+    0.086,
+    0.132,
+    0.163,
+    0.195,
+    0.239,
+    0.275,
+    0.343,
+    0.459,
+    0.593
+   ],
+   "rates_new": [
+    0.023,
+    0.082,
+    0.122,
+    0.158,
+    0.193,
+    0.229,
+    0.264,
+    0.332,
+    0.456,
+    0.558
+   ]
+  },
+  "W78": {
+   "draws": 1000,
+   "power": {
+    "0.0": {
+     "old": 0.02,
+     "new": 0.021,
+     "diff": 0.0010000000000000009,
+     "se": 0.00640304615007576
+    },
+    "0.005": {
+     "old": 0.092,
+     "new": 0.095,
+     "diff": 0.0030000000000000027,
+     "se": 0.01367446525462696
+    },
+    "0.01": {
+     "old": 0.15,
+     "new": 0.146,
+     "diff": -0.0040000000000000036,
+     "se": 0.017204185537246452
+    },
+    "0.02": {
+     "old": 0.236,
+     "new": 0.244,
+     "diff": 0.008000000000000007,
+     "se": 0.021724088013078936
+    },
+    "0.04": {
+     "old": 0.438,
+     "new": 0.41,
+     "diff": -0.028000000000000025,
+     "se": 0.02610011494227564
+    }
+   },
+   "max_z": 1.0727922103763248,
+   "r50": [
+    Infinity,
+    Infinity
+   ],
+   "r95": [
+    Infinity,
+    Infinity
+   ],
+   "rates_old": [
+    0.02,
+    0.068,
+    0.092,
+    0.115,
+    0.15,
+    0.179,
+    0.196,
+    0.236,
+    0.335,
+    0.438
+   ],
+   "rates_new": [
+    0.021,
+    0.07,
+    0.095,
+    0.123,
+    0.146,
+    0.177,
+    0.201,
+    0.244,
+    0.329,
+    0.41
+   ]
+  }
+ },
+ "skew": {
+  "W41": {
+   "gates": [
+    "W41"
+   ],
+   "skews": [
+    7.611396489060095,
+    5.897862412243146,
+    5.203388378765923,
+    14.367789295340058,
+    18.901131806770106,
+    6.326437348445766,
+    8.59697115188537,
+    13.379294632448994,
+    4.616514483443361,
+    3.3766506808329826,
+    8.956124465979784,
+    12.15037791079374,
+    3.880570000581326,
+    5.077995277275872,
+    8.159052779915204,
+    6.246950475544243,
+    9.046295332141556,
+    7.420310556080142
+   ],
+   "min": 3.3766506808329826,
+   "median": 7.515853522570119,
+   "max": 18.901131806770106,
+   "max_abs": 18.901131806770106
+  },
+  "W41n": {
+   "gates": [
+    "W41n"
+   ],
+   "skews": [
+    1.447136102289873,
+    0.5257497279245861,
+    4.089038773995434,
+    4.006938426723768,
+    0.5163977794943223,
+    2.100000000000001,
+    0.0,
+    -1.1819517616118727,
+    1.7106744068953996,
+    NaN,
+    -0.1543033499620917,
+    0.4743416490252568,
+    2.0011901220928277,
+    0.761750062615512,
+    0.9166984970282112
+   ],
+   "min": -1.1819517616118727,
+   "median": 0.8392242798218617,
+   "max": 4.089038773995434,
+   "max_abs": 4.089038773995434
+  },
+  "W50": {
+   "gates": [
+    "W50"
+   ],
+   "skews": [
+    -0.4946215847988129,
+    -0.9735543379415997,
+    -0.1653733697380475,
+    -0.35671494982244695,
+    0.26035691747849793,
+    -0.18958470776628084,
+    0.3056464935477173,
+    -0.015567556119109115,
+    -0.5880106514530716,
+    -0.5566491727830191,
+    0.3944355498931068,
+    0.1936928734570252,
+    -0.012432250709377276,
+    -0.3769186633771982,
+    -0.018886296064339888,
+    1.1879661644795687,
+    0.6916572577753166,
+    -0.10258362514258544,
+    0.14514681019555542,
+    0.06512093544322588,
+    1.2086503710307193
+   ],
+   "min": -0.9735543379415997,
+   "median": -0.015567556119109115,
+   "max": 1.2086503710307193,
+   "max_abs": 1.2086503710307193
+  },
+  "W63": {
+   "gates": [
+    "W63"
+   ],
+   "skews": [
+    0.6633579540818576,
+    -0.14839992124972573,
+    0.030049186457849517,
+    -0.06188008294868378,
+    -0.47407657513395546,
+    0.37756637819466854,
+    0.08346850705150625
+   ],
+   "min": -0.47407657513395546,
+   "median": 0.030049186457849517,
+   "max": 0.6633579540818576,
+   "max_abs": 0.6633579540818576
+  },
+  "W66": {
+   "gates": [
+    "W66",
+    "W70"
+   ],
+   "skews": [
+    0.4362217684840869,
+    0.792236994807771,
+    0.1507182335384589,
+    -1.317178928055516,
+    0.8698576015065875,
+    0.8750655316014244,
+    -0.17139215046895365
+   ],
+   "min": -1.317178928055516,
+   "median": 0.4362217684840869,
+   "max": 0.8750655316014244,
+   "max_abs": 1.317178928055516
+  },
+  "W76": {
+   "gates": [
+    "W76"
+   ],
+   "skews": [
+    -0.2765448999727347,
+    0.5883925263957479,
+    -0.6915052566557758,
+    -0.20384632822594123
+   ],
+   "min": -0.6915052566557758,
+   "median": -0.24019561409933796,
+   "max": 0.5883925263957479,
+   "max_abs": 0.6915052566557758
+  },
+  "R76": {
+   "gates": [
+    "R76"
+   ],
+   "skews": [
+    -0.465630310752437,
+    -0.28937067111614356,
+    1.0943489407268001,
+    0.7541295285129689
+   ],
+   "min": -0.465630310752437,
+   "median": 0.23237942869841266,
+   "max": 1.0943489407268001,
+   "max_abs": 1.0943489407268001
+  },
+  "W78": {
+   "gates": [
+    "W78"
+   ],
+   "skews": [
+    -3.2066450192168214,
+    0.168606158373047,
+    -0.9117954115449945,
+    0.8145184047708838
+   ],
+   "min": -3.2066450192168214,
+   "median": -0.37159462658597375,
+   "max": 0.8145184047708838,
+   "max_abs": 3.2066450192168214
+  }
+ },
+ "same": {
+  "W41-PS": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.0658141036401503e-14,
+   "S1": true,
+   "S2": true
+  },
+  "W41n-PS": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.6645352591003757e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W50-PS": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 3.552713678800501e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W63-J2": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W66-J2": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W70-J2": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W76-J2": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "R76-J2": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.6645352591003757e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W78-J2": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.220446049250313e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W63-J": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W66-J": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W70-J": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.220446049250313e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W76-J": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 1.7763568394002505e-15,
+   "S1": true,
+   "S2": true
+  },
+  "R76-J": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.220446049250313e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W78-J": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.220446049250313e-15,
+   "S1": true,
+   "S2": true
+  },
+  "W41n-J3": {
+   "n": 1000,
+   "sd_w": 0.0,
+   "betas": 0.0,
+   "t0": 0.0,
+   "shift": 2.6645352591003757e-15,
+   "S1": true,
+   "S2": true
+  }
+ },
+ "compare": {
+  "tally-3": [
+   {
+    "path": "per_panel/W41/r95",
+    "stored": 0.0024,
+    "old": 0.0024,
+    "new": 0.0024,
+    "rel": 0.0
+   },
+   {
+    "path": "per_panel/W41n/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/W50/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": 0.039,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/W63/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/W66/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/W70/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/W76/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/R76/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_panel/W78/r95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "equity_readings/main (tally-2 J main x three new, independent)/r90",
+    "stored": 0.0014,
+    "old": 0.0014,
+    "new": 0.0014,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/main (tally-2 J main x three new, independent)/r95",
+    "stored": 0.0018,
+    "old": 0.0018,
+    "new": 0.0019,
+    "rel": 0.05555555555555558
+   },
+   {
+    "path": "equity_readings/main on tally-2's calibrated curve (post hoc)/r90",
+    "stored": 0.0014,
+    "old": 0.0014,
+    "new": 0.0014,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/main on tally-2's calibrated curve (post hoc)/r95",
+    "stored": 0.0019,
+    "old": 0.0019,
+    "new": 0.0019,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/E-S1 bounds on tally-2's main/r90",
+    "stored": 0.0017,
+    "old": 0.0017,
+    "new": 0.0017,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/E-S1 bounds on tally-2's main/r95",
+    "stored": 0.0021,
+    "old": 0.0021,
+    "new": 0.0021,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/tally-2's eight alone (J main)/r90",
+    "stored": 0.0061,
+    "old": 0.0061,
+    "new": 0.0061,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/tally-2's eight alone (J main)/r95",
+    "stored": 0.0081,
+    "old": 0.0081,
+    "new": 0.0081,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/three new alone, independent/r90",
+    "stored": 0.002,
+    "old": 0.002,
+    "new": 0.002,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/three new alone, independent/r95",
+    "stored": 0.0023,
+    "old": 0.0023,
+    "new": 0.0023,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/E-S2 bounds on tally-2's S2/r90",
+    "stored": 0.0018,
+    "old": 0.0018,
+    "new": 0.0018,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/E-S2 bounds on tally-2's S2/r95",
+    "stored": 0.0022,
+    "old": 0.0022,
+    "new": 0.0022,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/E-S2 on tally-2's calibrated S2 (post hoc)/r90",
+    "stored": 0.0018,
+    "old": 0.0018,
+    "new": 0.0018,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/E-S2 on tally-2's calibrated S2 (post hoc)/r95",
+    "stored": 0.0022,
+    "old": 0.0022,
+    "new": 0.0022,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/post hoc: without W41 (tally-2 J main x W41n x W50)/r90",
+    "stored": 0.0046,
+    "old": 0.0046,
+    "new": 0.0048,
+    "rel": 0.04347826086956519
+   },
+   {
+    "path": "equity_readings/post hoc: without W41 (tally-2 J main x W41n x W50)/r95",
+    "stored": 0.0062,
+    "old": 0.0062,
+    "new": 0.0064,
+    "rel": 0.032258064516129226
+   },
+   {
+    "path": "equity_readings/post hoc: without W41, calibrated/r90",
+    "stored": 0.005,
+    "old": 0.005,
+    "new": 0.0052,
+    "rel": 0.040000000000000036
+   },
+   {
+    "path": "equity_readings/post hoc: without W41, calibrated/r95",
+    "stored": 0.0066,
+    "old": 0.0066,
+    "new": 0.0068,
+    "rel": 0.030303030303030276
+   },
+   {
+    "path": "equity_readings/post hoc: without W41, E-S2 bounds/r90",
+    "stored": 0.0081,
+    "old": 0.0081,
+    "new": 0.0081,
+    "rel": 0.0
+   },
+   {
+    "path": "equity_readings/post hoc: without W41, E-S2 bounds/r95",
+    "stored": 0.011,
+    "old": 0.011,
+    "new": 0.011,
+    "rel": 0.0
+   },
+   {
+    "path": "bond_readings/J2/joint (counted)/r90",
+    "stored": 0.0134,
+    "old": 0.0134,
+    "new": 0.0137,
+    "rel": 0.02238805970149249
+   },
+   {
+    "path": "bond_readings/J2/joint (counted)/r95",
+    "stored": 0.0166,
+    "old": 0.0166,
+    "new": 0.0173,
+    "rel": 0.04216867469879504
+   },
+   {
+    "path": "bond_readings/J2/independent product of the same marginals/r90",
+    "stored": 0.0141,
+    "old": 0.0141,
+    "new": 0.0147,
+    "rel": 0.042553191489361764
+   },
+   {
+    "path": "bond_readings/J2/independent product of the same marginals/r95",
+    "stored": 0.0185,
+    "old": 0.0185,
+    "new": 0.0191,
+    "rel": 0.03243243243243232
+   },
+   {
+    "path": "bond_readings/J/joint (counted)/r90",
+    "stored": 0.013,
+    "old": 0.013,
+    "new": 0.0137,
+    "rel": 0.05384615384615388
+   },
+   {
+    "path": "bond_readings/J/joint (counted)/r95",
+    "stored": 0.0159,
+    "old": 0.0159,
+    "new": 0.0175,
+    "rel": 0.10062893081761004
+   },
+   {
+    "path": "bond_readings/J/independent product of the same marginals/r90",
+    "stored": 0.0141,
+    "old": 0.0141,
+    "new": 0.0148,
+    "rel": 0.049645390070921946
+   },
+   {
+    "path": "bond_readings/J/independent product of the same marginals/r95",
+    "stored": 0.0185,
+    "old": 0.0185,
+    "new": 0.0191,
+    "rel": 0.03243243243243232
+   }
+  ],
+  "tally-4": [
+   {
+    "path": "per_gate/W53/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W54/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W55/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W56/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W59/ir95",
+    "stored": 0.872,
+    "old": 0.872,
+    "new": 0.872,
+    "rel": 0.0
+   },
+   {
+    "path": "per_gate/W38/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W39/ir95",
+    "stored": 0.483,
+    "old": 0.483,
+    "new": 0.483,
+    "rel": 0.0
+   },
+   {
+    "path": "per_gate/W57/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W41/ir95",
+    "stored": 0.671,
+    "old": 0.671,
+    "new": 0.67,
+    "rel": -0.0014903129657227732
+   },
+   {
+    "path": "per_gate/W41n/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W50/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": 1.003,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W63/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W66/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W70/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W76/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/R76/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "per_gate/W78/ir95",
+    "stored": Infinity,
+    "old": Infinity,
+    "new": Infinity,
+    "rel": NaN
+   },
+   {
+    "path": "equity/main: eleven gates, W41 in (J five x six independent)/IR90",
+    "stored": 0.22,
+    "old": 0.22,
+    "new": 0.224,
+    "rel": 0.0181818181818183
+   },
+   {
+    "path": "equity/main: eleven gates, W41 in (J five x six independent)/IR95",
+    "stored": 0.262,
+    "old": 0.262,
+    "new": 0.265,
+    "rel": 0.011450381679389388
+   },
+   {
+    "path": "equity/main on tally-2's calibrated five (post hoc)/IR90",
+    "stored": 0.224,
+    "old": 0.224,
+    "new": 0.228,
+    "rel": 0.017857142857142794
+   },
+   {
+    "path": "equity/main on tally-2's calibrated five (post hoc)/IR95",
+    "stored": 0.266,
+    "old": 0.266,
+    "new": 0.269,
+    "rel": 0.011278195488721776
+   },
+   {
+    "path": "equity/E-S1 bounds/IR90",
+    "stored": 0.287,
+    "old": 0.287,
+    "new": 0.287,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/E-S1 bounds/IR95",
+    "stored": 0.326,
+    "old": 0.326,
+    "new": 0.326,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/E-S2 bounds/IR90",
+    "stored": 0.317,
+    "old": 0.317,
+    "new": 0.317,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/E-S2 bounds/IR95",
+    "stored": 0.355,
+    "old": 0.355,
+    "new": 0.355,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/without W41 (J five x five independent)/IR90",
+    "stored": 0.249,
+    "old": 0.249,
+    "new": 0.253,
+    "rel": 0.016064257028112428
+   },
+   {
+    "path": "equity/without W41 (J five x five independent)/IR95",
+    "stored": 0.288,
+    "old": 0.288,
+    "new": 0.291,
+    "rel": 0.01041666666666674
+   },
+   {
+    "path": "equity/without W41, E-S2 bounds/IR90",
+    "stored": 0.317,
+    "old": 0.317,
+    "new": 0.317,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/without W41, E-S2 bounds/IR95",
+    "stored": 0.355,
+    "old": 0.355,
+    "new": 0.355,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/W41 alone/IR90",
+    "stored": 0.635,
+    "old": 0.635,
+    "new": 0.634,
+    "rel": -0.0015748031496063408
+   },
+   {
+    "path": "equity/W41 alone/IR95",
+    "stored": 0.671,
+    "old": 0.671,
+    "new": 0.67,
+    "rel": -0.0014903129657227732
+   },
+   {
+    "path": "equity/tally-2's eight alone/IR90",
+    "stored": 0.274,
+    "old": 0.274,
+    "new": 0.274,
+    "rel": 0.0
+   },
+   {
+    "path": "equity/tally-2's eight alone/IR95",
+    "stored": 0.313,
+    "old": 0.313,
+    "new": 0.313,
+    "rel": 0.0
+   },
+   {
+    "path": "bond/J2 joint (counted)/IR90",
+    "stored": 0.35,
+    "old": 0.35,
+    "new": 0.352,
+    "rel": 0.005714285714285783
+   },
+   {
+    "path": "bond/J2 joint (counted)/IR95",
+    "stored": 0.393,
+    "old": 0.393,
+    "new": 0.401,
+    "rel": 0.020356234096692072
+   },
+   {
+    "path": "bond/independent product of the same marginals/IR90",
+    "stored": 0.366,
+    "old": 0.366,
+    "new": 0.38,
+    "rel": 0.03825136612021862
+   },
+   {
+    "path": "bond/independent product of the same marginals/IR95",
+    "stored": 0.419,
+    "old": 0.419,
+    "new": 0.429,
+    "rel": 0.023866348448687402
+   }
+  ],
+  "tally-5": [
+   {
+    "path": "maps/T4/equity main (eleven)/IR90",
+    "stored": 0.22,
+    "old": 0.22,
+    "new": 0.224,
+    "rel": 0.0181818181818183
+   },
+   {
+    "path": "maps/T4/equity main (eleven)/IR95",
+    "stored": 0.262,
+    "old": 0.262,
+    "new": 0.265,
+    "rel": 0.011450381679389388
+   },
+   {
+    "path": "maps/T4/equity E-S1 (eleven)/IR90",
+    "stored": 0.287,
+    "old": 0.287,
+    "new": 0.287,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/T4/equity E-S1 (eleven)/IR95",
+    "stored": 0.326,
+    "old": 0.326,
+    "new": 0.326,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/T4/equity E-S2 (eleven)/IR90",
+    "stored": 0.317,
+    "old": 0.317,
+    "new": 0.317,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/T4/equity E-S2 (eleven)/IR95",
+    "stored": 0.355,
+    "old": 0.355,
+    "new": 0.355,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/T4/equity without W41 (ten)/IR90",
+    "stored": 0.249,
+    "old": 0.249,
+    "new": 0.253,
+    "rel": 0.016064257028112428
+   },
+   {
+    "path": "maps/T4/equity without W41 (ten)/IR95",
+    "stored": 0.288,
+    "old": 0.288,
+    "new": 0.291,
+    "rel": 0.01041666666666674
+   },
+   {
+    "path": "maps/T4/equity with additions/IR90",
+    "stored": 0.184,
+    "old": 0.184,
+    "new": 0.188,
+    "rel": 0.021739130434782705
+   },
+   {
+    "path": "maps/T4/equity with additions/IR95",
+    "stored": 0.223,
+    "old": 0.223,
+    "new": 0.227,
+    "rel": 0.017937219730941756
+   },
+   {
+    "path": "maps/T4/equity with additions, E-S2/IR90",
+    "stored": 0.311,
+    "old": 0.311,
+    "new": 0.311,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/T4/equity with additions, E-S2/IR95",
+    "stored": 0.351,
+    "old": 0.351,
+    "new": 0.351,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/T4/equity with additions, without W41/IR90",
+    "stored": 0.206,
+    "old": 0.206,
+    "new": 0.21,
+    "rel": 0.01941747572815533
+   },
+   {
+    "path": "maps/T4/equity with additions, without W41/IR95",
+    "stored": 0.245,
+    "old": 0.245,
+    "new": 0.249,
+    "rel": 0.01632653061224487
+   },
+   {
+    "path": "maps/T4/bond J2 six/IR90",
+    "stored": 0.35,
+    "old": 0.35,
+    "new": 0.352,
+    "rel": 0.005714285714285783
+   },
+   {
+    "path": "maps/T4/bond J2 six/IR95",
+    "stored": 0.393,
+    "old": 0.393,
+    "new": 0.401,
+    "rel": 0.020356234096692072
+   },
+   {
+    "path": "maps/T4/bond six, independent/IR90",
+    "stored": 0.366,
+    "old": 0.366,
+    "new": 0.38,
+    "rel": 0.03825136612021862
+   },
+   {
+    "path": "maps/T4/bond six, independent/IR95",
+    "stored": 0.419,
+    "old": 0.419,
+    "new": 0.429,
+    "rel": 0.023866348448687402
+   },
+   {
+    "path": "maps/T4/bond with W74/IR90",
+    "stored": 0.336,
+    "old": 0.336,
+    "new": 0.338,
+    "rel": 0.005952380952380931
+   },
+   {
+    "path": "maps/T4/bond with W74/IR95",
+    "stored": 0.376,
+    "old": 0.376,
+    "new": 0.38,
+    "rel": 0.010638297872340496
+   },
+   {
+    "path": "maps/A1/equity main (eleven)/IR90",
+    "stored": 0.228,
+    "old": 0.228,
+    "new": 0.233,
+    "rel": 0.021929824561403466
+   },
+   {
+    "path": "maps/A1/equity main (eleven)/IR95",
+    "stored": 0.271,
+    "old": 0.271,
+    "new": 0.275,
+    "rel": 0.014760147601476037
+   },
+   {
+    "path": "maps/A1/equity E-S1 (eleven)/IR90",
+    "stored": 0.297,
+    "old": 0.297,
+    "new": 0.297,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A1/equity E-S1 (eleven)/IR95",
+    "stored": 0.337,
+    "old": 0.337,
+    "new": 0.337,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A1/equity E-S2 (eleven)/IR90",
+    "stored": 0.329,
+    "old": 0.329,
+    "new": 0.329,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A1/equity E-S2 (eleven)/IR95",
+    "stored": 0.37,
+    "old": 0.37,
+    "new": 0.37,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A1/equity without W41 (ten)/IR90",
+    "stored": 0.259,
+    "old": 0.259,
+    "new": 0.263,
+    "rel": 0.015444015444015413
+   },
+   {
+    "path": "maps/A1/equity without W41 (ten)/IR95",
+    "stored": 0.299,
+    "old": 0.299,
+    "new": 0.303,
+    "rel": 0.013377926421404673
+   },
+   {
+    "path": "maps/A1/equity with additions/IR90",
+    "stored": 0.193,
+    "old": 0.193,
+    "new": 0.197,
+    "rel": 0.020725388601036343
+   },
+   {
+    "path": "maps/A1/equity with additions/IR95",
+    "stored": 0.234,
+    "old": 0.234,
+    "new": 0.237,
+    "rel": 0.012820512820512775
+   },
+   {
+    "path": "maps/A1/equity with additions, E-S2/IR90",
+    "stored": 0.324,
+    "old": 0.324,
+    "new": 0.324,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A1/equity with additions, E-S2/IR95",
+    "stored": 0.366,
+    "old": 0.366,
+    "new": 0.366,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A1/equity with additions, without W41/IR90",
+    "stored": 0.216,
+    "old": 0.216,
+    "new": 0.22,
+    "rel": 0.0185185185185186
+   },
+   {
+    "path": "maps/A1/equity with additions, without W41/IR95",
+    "stored": 0.258,
+    "old": 0.258,
+    "new": 0.261,
+    "rel": 0.011627906976744207
+   },
+   {
+    "path": "maps/A1/bond J2 six/IR90",
+    "stored": 0.347,
+    "old": 0.347,
+    "new": 0.35,
+    "rel": 0.008645533141210304
+   },
+   {
+    "path": "maps/A1/bond J2 six/IR95",
+    "stored": 0.39,
+    "old": 0.39,
+    "new": 0.4,
+    "rel": 0.025641025641025772
+   },
+   {
+    "path": "maps/A1/bond six, independent/IR90",
+    "stored": 0.365,
+    "old": 0.365,
+    "new": 0.378,
+    "rel": 0.03561643835616435
+   },
+   {
+    "path": "maps/A1/bond six, independent/IR95",
+    "stored": 0.415,
+    "old": 0.415,
+    "new": 0.427,
+    "rel": 0.028915662650602414
+   },
+   {
+    "path": "maps/A1/bond with W74/IR90",
+    "stored": 0.331,
+    "old": 0.331,
+    "new": 0.334,
+    "rel": 0.009063444108761365
+   },
+   {
+    "path": "maps/A1/bond with W74/IR95",
+    "stored": 0.37,
+    "old": 0.37,
+    "new": 0.375,
+    "rel": 0.013513513513513598
+   },
+   {
+    "path": "maps/A2/equity main (eleven)/IR90",
+    "stored": 0.217,
+    "old": 0.217,
+    "new": 0.222,
+    "rel": 0.02304147465437789
+   },
+   {
+    "path": "maps/A2/equity main (eleven)/IR95",
+    "stored": 0.258,
+    "old": 0.258,
+    "new": 0.262,
+    "rel": 0.015503875968992276
+   },
+   {
+    "path": "maps/A2/equity E-S1 (eleven)/IR90",
+    "stored": 0.285,
+    "old": 0.285,
+    "new": 0.285,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A2/equity E-S1 (eleven)/IR95",
+    "stored": 0.322,
+    "old": 0.322,
+    "new": 0.322,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A2/equity E-S2 (eleven)/IR90",
+    "stored": 0.311,
+    "old": 0.311,
+    "new": 0.311,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A2/equity E-S2 (eleven)/IR95",
+    "stored": 0.346,
+    "old": 0.346,
+    "new": 0.346,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A2/equity without W41 (ten)/IR90",
+    "stored": 0.244,
+    "old": 0.244,
+    "new": 0.249,
+    "rel": 0.020491803278688492
+   },
+   {
+    "path": "maps/A2/equity without W41 (ten)/IR95",
+    "stored": 0.282,
+    "old": 0.282,
+    "new": 0.287,
+    "rel": 0.01773049645390068
+   },
+   {
+    "path": "maps/A2/equity with additions/IR90",
+    "stored": 0.18,
+    "old": 0.18,
+    "new": 0.184,
+    "rel": 0.022222222222222143
+   },
+   {
+    "path": "maps/A2/equity with additions/IR95",
+    "stored": 0.219,
+    "old": 0.219,
+    "new": 0.222,
+    "rel": 0.013698630136986356
+   },
+   {
+    "path": "maps/A2/equity with additions, E-S2/IR90",
+    "stored": 0.306,
+    "old": 0.306,
+    "new": 0.306,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A2/equity with additions, E-S2/IR95",
+    "stored": 0.342,
+    "old": 0.342,
+    "new": 0.342,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A2/equity with additions, without W41/IR90",
+    "stored": 0.2,
+    "old": 0.2,
+    "new": 0.204,
+    "rel": 0.019999999999999796
+   },
+   {
+    "path": "maps/A2/equity with additions, without W41/IR95",
+    "stored": 0.239,
+    "old": 0.239,
+    "new": 0.242,
+    "rel": 0.012552301255230214
+   },
+   {
+    "path": "maps/A2/bond J2 six/IR90",
+    "stored": 0.37,
+    "old": 0.37,
+    "new": 0.371,
+    "rel": 0.002702702702702675
+   },
+   {
+    "path": "maps/A2/bond J2 six/IR95",
+    "stored": 0.414,
+    "old": 0.414,
+    "new": 0.422,
+    "rel": 0.019323671497584627
+   },
+   {
+    "path": "maps/A2/bond six, independent/IR90",
+    "stored": 0.386,
+    "old": 0.386,
+    "new": 0.401,
+    "rel": 0.03886010362694314
+   },
+   {
+    "path": "maps/A2/bond six, independent/IR95",
+    "stored": 0.441,
+    "old": 0.441,
+    "new": 0.451,
+    "rel": 0.0226757369614512
+   },
+   {
+    "path": "maps/A2/bond with W74/IR90",
+    "stored": 0.355,
+    "old": 0.355,
+    "new": 0.358,
+    "rel": 0.008450704225352101
+   },
+   {
+    "path": "maps/A2/bond with W74/IR95",
+    "stored": 0.4,
+    "old": 0.4,
+    "new": 0.403,
+    "rel": 0.007500000000000062
+   },
+   {
+    "path": "maps/A3/equity main (eleven)/IR90",
+    "stored": 0.216,
+    "old": 0.216,
+    "new": 0.22,
+    "rel": 0.0185185185185186
+   },
+   {
+    "path": "maps/A3/equity main (eleven)/IR95",
+    "stored": 0.257,
+    "old": 0.257,
+    "new": 0.261,
+    "rel": 0.015564202334630295
+   },
+   {
+    "path": "maps/A3/equity E-S1 (eleven)/IR90",
+    "stored": 0.277,
+    "old": 0.277,
+    "new": 0.277,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A3/equity E-S1 (eleven)/IR95",
+    "stored": 0.315,
+    "old": 0.315,
+    "new": 0.315,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A3/equity E-S2 (eleven)/IR90",
+    "stored": 0.305,
+    "old": 0.305,
+    "new": 0.305,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A3/equity E-S2 (eleven)/IR95",
+    "stored": 0.343,
+    "old": 0.343,
+    "new": 0.343,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A3/equity without W41 (ten)/IR90",
+    "stored": 0.243,
+    "old": 0.243,
+    "new": 0.247,
+    "rel": 0.016460905349794164
+   },
+   {
+    "path": "maps/A3/equity without W41 (ten)/IR95",
+    "stored": 0.281,
+    "old": 0.281,
+    "new": 0.285,
+    "rel": 0.01423487544483959
+   },
+   {
+    "path": "maps/A3/equity with additions/IR90",
+    "stored": 0.184,
+    "old": 0.184,
+    "new": 0.187,
+    "rel": 0.016304347826086918
+   },
+   {
+    "path": "maps/A3/equity with additions/IR95",
+    "stored": 0.222,
+    "old": 0.222,
+    "new": 0.225,
+    "rel": 0.013513513513513598
+   },
+   {
+    "path": "maps/A3/equity with additions, E-S2/IR90",
+    "stored": 0.301,
+    "old": 0.301,
+    "new": 0.301,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A3/equity with additions, E-S2/IR95",
+    "stored": 0.339,
+    "old": 0.339,
+    "new": 0.339,
+    "rel": 0.0
+   },
+   {
+    "path": "maps/A3/equity with additions, without W41/IR90",
+    "stored": 0.204,
+    "old": 0.204,
+    "new": 0.207,
+    "rel": 0.014705882352941124
+   },
+   {
+    "path": "maps/A3/equity with additions, without W41/IR95",
+    "stored": 0.243,
+    "old": 0.243,
+    "new": 0.246,
+    "rel": 0.012345679012345734
+   },
+   {
+    "path": "maps/A3/bond J2 six/IR90",
+    "stored": 0.344,
+    "old": 0.344,
+    "new": 0.346,
+    "rel": 0.005813953488372103
+   },
+   {
+    "path": "maps/A3/bond J2 six/IR95",
+    "stored": 0.386,
+    "old": 0.386,
+    "new": 0.396,
+    "rel": 0.02590673575129543
+   },
+   {
+    "path": "maps/A3/bond six, independent/IR90",
+    "stored": 0.36,
+    "old": 0.36,
+    "new": 0.374,
+    "rel": 0.03888888888888897
+   },
+   {
+    "path": "maps/A3/bond six, independent/IR95",
+    "stored": 0.411,
+    "old": 0.411,
+    "new": 0.422,
+    "rel": 0.02676399026763998
+   },
+   {
+    "path": "maps/A3/bond with W74/IR90",
+    "stored": 0.329,
+    "old": 0.329,
+    "new": 0.332,
+    "rel": 0.00911854103343468
+   },
+   {
+    "path": "maps/A3/bond with W74/IR95",
+    "stored": 0.368,
+    "old": 0.368,
+    "new": 0.373,
+    "rel": 0.013586956521739246
+   }
+  ],
+  "tally-joint-1": [
+   {
+    "path": "J3/readings/main/r90",
+    "stored": 0.0065,
+    "old": 0.0065,
+    "new": 0.0065,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/main/r95",
+    "stored": 0.0084,
+    "old": 0.0084,
+    "new": 0.0084,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/five joint, W38 / W39 own runs independent/r90",
+    "stored": 0.0064,
+    "old": 0.0064,
+    "new": 0.0064,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/five joint, W38 / W39 own runs independent/r95",
+    "stored": 0.0084,
+    "old": 0.0084,
+    "new": 0.0084,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/S1: W57 bounded with the five/r90",
+    "stored": 0.0077,
+    "old": 0.0077,
+    "new": 0.0077,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/S1: W57 bounded with the five/r95",
+    "stored": 0.01,
+    "old": 0.01,
+    "new": 0.01,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/reference: all eight independent (J3 marginals)/r90",
+    "stored": 0.0052,
+    "old": 0.0052,
+    "new": 0.0052,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/reference: all eight independent (J3 marginals)/r95",
+    "stored": 0.0069,
+    "old": 0.0069,
+    "new": 0.0069,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/the five alone, joint/r90",
+    "stored": 0.0119,
+    "old": 0.0119,
+    "new": 0.0119,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/the five alone, joint/r95",
+    "stored": 0.0159,
+    "old": 0.0159,
+    "new": 0.0159,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/the five alone, independent/r90",
+    "stored": 0.0085,
+    "old": 0.0085,
+    "new": 0.0085,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/the five alone, independent/r95",
+    "stored": 0.0111,
+    "old": 0.0111,
+    "new": 0.0111,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/W38 / W39, joint/r90",
+    "stored": 0.0201,
+    "old": 0.0201,
+    "new": 0.0201,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/W38 / W39, joint/r95",
+    "stored": 0.0265,
+    "old": 0.0265,
+    "new": 0.0265,
+    "rel": 0.0
+   },
+   {
+    "path": "J3/readings/side (post hoc set): without W41, W41n in the JST draw, W50 independent/r90",
+    "stored": 0.0049,
+    "old": 0.0049,
+    "new": 0.0051,
+    "rel": 0.04081632653061229
+   },
+   {
+    "path": "J3/readings/side (post hoc set): without W41, W41n in the JST draw, W50 independent/r95",
+    "stored": 0.0066,
+    "old": 0.0066,
+    "new": 0.0067,
+    "rel": 0.015151515151515138
+   }
+  ]
+ },
+ "n_readings": 148,
+ "moves_over_10pct": [
+  "tally-3: bond_readings/J/joint (counted)/r95 (+10.1%)"
+ ],
+ "baseline_max_gap": 0.0
+}
