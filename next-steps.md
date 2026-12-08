@@ -1904,6 +1904,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the rebuildable BSV signals (carry, trend) to replace the cost priors; (c) DEEPER overlap of
   BSV post-1926 premia with `xs-century-1`'s book. Reads `snaps.DW3_BSV_PIN` (#401).
 
+- **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
+  rebuilt P4-style books (private dataset P4's construction; trend, momentum, seasonal, BAB on
+  25 indices, 8 bond markets, 25 commodities, 10 currencies; FI and COM value; FI carry; five
+  cells keep priors). Trend T 2.4-2.8 (prior 3; matches a published 2.29 and Shiller's 2.29);
+  momentum 4.4-5.5 (prior 4), value 2.3-2.4 (prior 1), seasonal 13.7-15.9 (prior 10). Re-score
+  of `trend-plus-styles-ew` vs `trend-ew`: **z +2.86 (was +3.80): below the mechanism bar 3.19**;
+  post hoc no-seasonal +3.10, also below; with book volatility measured too z +0.28. Three
+  `robustness` rows, N and counts unchanged. Record `research/bsv-turnover-1.md`. Follow-ups:
+  none needed; `trend-styles-tradable-1` NOT recommended on this evidence (optional DEEPER: FX
+  carry turnover from primary short rates; cannot change the verdict).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale

@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-m: Any = importlib.import_module("bsvturnover1")
+m: Any = importlib.import_module("premiaturnover1")
 
 
 def test_turnover_of_one_flip_a_year() -> None:
