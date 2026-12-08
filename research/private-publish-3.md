@@ -280,3 +280,49 @@ few hundredths of a point). **Fixed** (`weekly.published_cells`): a cell the pre
 shows keeps its text, a dash included; in the check its slab spans its old and its new band.
 Test: `test_a_published_cell_keeps_its_text`. Not covered: cells older than the page (four
 quarters) are not republished, so they cannot change in public.
+
+**Finding 5 (attack 5): a rule made of many clean comparisons is "discrete".** `rulekind` treats
+every comparison as clean, so it cannot bound how many a rule makes. Three rules the analysis
+calls discrete and `state_label` accepts: a ladder (`for i in range(120): if r > t_i: k = i`;
+the loop index assigned under a price test), a bisection (`while`), and a list of comparisons
+read with `.index(False)`. Each publishes a 20-day return to a sixth of a point in its label
+(`SPY 37/120`). The record's claim that a continuous rule can never be registered as discrete
+does not hold for such rules. They need a deliberate code change and review, so this is not a
+live leak, but the classification is not the safeguard it is described as. Added as strict
+xfail tests (`test_many_comparisons_are_continuous`). Structural: the same remedy as finding 3
+(labels in the LP, or no labels for books whose label compares a P2 price with anything but
+itself) closes it whatever the classification says; a cheaper partial guard is to make a price
+comparison inside a `while` or inside a loop or comprehension over anything but the assets
+unsupported (continuous) — it would also reclassify the crypto reversion book, whose RSI loop
+compares prices (no P2 effect: coins only).
+
+Salt, commitments, close line, generic text: nothing new. The salt key is one HMAC key for row
+digests and decision salts, domain-separated by the salt label (a row line cannot begin with it);
+an opened salt reveals neither the key nor another salt; the close line carries dates and a
+commitment only. A book's problem line still says on which days that book failed (an event, not
+a level); only a mis-registered rule could make that price-dependent (finding 5's rules would
+not fail: their levels are small fractions). Uncaught exceptions in the `split` step print a
+raw traceback (not through `Generic`); nothing there formats a price today.
+
+**Finding 6 (attack 6): deployment.** (a) A failed LP check fails closed for the table: in
+`run`, `render_public` is evaluated before `write_text` opens the file, so the old page stays;
+the exception goes through `Generic`, the run exits 1, and the split and commit steps still
+commit the day's decisions with the old page. But an infeasible LP (e.g. a true monthly return
+beyond the 30-point box, or data that contradict a pinned cell beyond its hull) raises on every
+run, so the page then stays frozen until someone acts: a liveness issue, not a leak. (b) scipy
+and numpy are now installed by `uv sync --locked --no-dev` on every run, public mode included,
+though only private mode imports them: a failed install now stops the public run before it
+starts (no commit that day). The uv cache keyed on `uv.lock` makes that unlikely. Option for the
+lead: an optional extra installed only when `PRIVATE_RECORD` is true.
+
+Smaller model notes (not fixed): the LP uses each book's mean weight per month, folding the rest
+into the known part from the true path; a reader with daily weights sees different combinations
+(sub-month periods), which the LP does not check. A warm-up book's fixed stretch that ends inside
+a quarter would get the restarted book's weights for its last months (`weights.get(base)`); it
+cannot happen in private mode today (the rule start is read from a `reason` private lines lack).
+
+**Public mode, main vs branch** (2bd41a9f vs 361bfadd; fresh local clones of `paper-trail`,
+offline, fixed clock 2026-12-09T04:00Z, every request refused, the branch's code export as
+`repo` for both): on the tip (afa9f9a2) and one run back (6cef9cbe, the new bars served from
+the tip's files, decisions written): working trees, stdout, stderr, problem lines and requests
+(Yahoo's wall-clock `period2` aside) byte-identical.
