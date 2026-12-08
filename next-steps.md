@@ -898,6 +898,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   not depend on revised data. Lead's call: gate R106b, +1 gate under W106's mechanism, no new
   mechanism (summary lane recounts). Record `research/money-asknown-1.md`. Follow-up (WIDER): an as-known
   industrial-production gate outside the US on the same vintage files (parser reusable).
+
+- policy-calendar-1 (2026-12-08, DONE, PR #460): release calendar of the FOMC Record of Policy
+  Actions 1967-1992 (`research/results/policy-calendar-1.csv`, record `research/policy-calendar-1.md`,
+  code `research/lib/policycal1.py`). 269 of 272 Records dated by the Board's press release printed
+  on the PDF, 3 rule-derived; 357 year-page rows (297 printed, 4 rule-derived, 56 calls/meetings
+  with no Record). Text layers in the cache; OCR good after rejoining line-end splits. fed-text-1's
+  word list applies as a new era with three conditions (record). Follow-ups: card `fed-record-tone`
+  only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
+  an open copy outside Z15 turns up.
+
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
