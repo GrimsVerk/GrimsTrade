@@ -9,8 +9,9 @@ number; fetch `lib/sentimentvint1_fetch.py`, parser and run `lib/sentimentvint1.
 published): a kill-only robustness re-run of W114 (sentiment-eu-1, PR #461), not a new gate.
 
 **MOOT (lead, after the run): W114 is dead. Its replication R114 (PR #480) killed it, and R117
-(#491) killed W117. This check was finished before that news reached the lane and no longer decides
-anything; it is kept as a data-vintage note only.**
+(#491) killed W117 (counted under W114's mechanism). This check was finished before that news reached
+the lane and no longer decides anything; it is kept as a data-vintage note only. It neither revives
+nor strengthens W114: a kill-only check that W114 passes cannot outweigh a failed replication.**
 
 **Verdict (as computed, now moot): W114 survives the as-published dose. Re-run on the confidence balances the Commission
 printed in each month's press release (real-time seasonal adjustment, no later level
@@ -28,8 +29,16 @@ as published that day.
 - 2006-2015: the archive index on `ec.europa.eu`
   (`/economy_finance/db_indicators/surveys/archive_publications/index_en.htm`); 2016-01..09: the
   same folder, linked from neither index; 2016-10 on: the press-release page on
-  `economy-finance.ec.europa.eu`. Robots.txt of both hosts read 2026-12-08 (real files, no agent
-  named, the paths used not disallowed).
+  `economy-finance.ec.europa.eu`. Robots.txt of both hosts read 2026-12-08 (copies in the cache
+  under `robots/`; re-read from those copies in review): `ec.europa.eu` has "User-agent: *" with
+  "Disallow:" lines such as "/archives/", "/cgi-bin/", "/eclas/" and none under
+  "/economy_finance/"; `economy-finance.ec.europa.eu` has "User-agent: *" with "Disallow: /admin/",
+  "/search/", "/user/login/" and similar, none under "/document/"; neither sets a Crawl-delay. All
+  fetched URLs are under `/economy_finance/db_indicators/` (133) or `/document/download/` (95).
+  Terms: the Commission's legal notice (reuse policy, Commission Decision 2011/833/EU) licenses its
+  content under CC BY 4.0 with acknowledgement of the source; cited here: source European
+  Commission, DG ECFIN, Business and Consumer Survey press releases, CC BY 4.0. Only statistics are
+  published here, no release values.
 - 223 release files for 2005-12 .. 2025-01 (plus one alternative file for 2024-05, whose first
   link was the four-page press release, not the annex), 155 MB in all, cached under
   `<cache>/sentiment-eu-vintage-1/2026-12-08/` with `manifest.jsonl`. Not committed. The second
@@ -97,7 +106,7 @@ W114's pre-2019 definition and timing.
 ## Counting
 
 No gate row, no new mechanism, no change to the bar (as R106-AK for R106). One `note` row in
-`tries.md`. W114 itself is dead (R114, #480); this result does not revive it.
+`tries.md`. W114 itself is dead (R114, #480; W117 dead by R117, #491); this result neither revives nor strengthens it.
 
 ## What was seen before the card
 
