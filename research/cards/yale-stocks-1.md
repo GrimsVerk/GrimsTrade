@@ -30,7 +30,7 @@ The stock line of the SUMMARY: "On stocks the insurance is real, and since 1927 
 timing; on older stock data the timing is not shown" (annual JST 1870-1965 #186/#192, monthly UK
 1709-1866 #212, US 1885-1925 #220; all with the autocorrelation caveat of #204). The IMM equity
 pool is the largest unspent pre-1927 stock sample (data-wide-2 rank 1): every ordinary share
-quoted in London 1869-1929, about 18,500 security keys, with a crash calendar of its own (1873,
+quoted in London 1869-1929, about 5,100 equity securities (IMM ids, amendment A1), with a crash calendar of its own (1873,
 1890 Baring, the 1895-96 mining boom and bust, 1900-01, 1907, 1914, 1920-21) that overlaps
 neither the post-1927 calendars nor #231's four markets in construction. **On this pool, does
 monthly `tsmom12` lose less than holding in the pool's own falls, and does it avoid more of each
@@ -68,7 +68,7 @@ the level of single falls and at the level of crash clusters?**
 - **Sections:** Railways (IMM industry 3), Banks (2, banks and insurance) and Misc (4). Misc rows
   under municipal-loan headings (corporations, counties, city loans, public boards) are left out.
 - **Equity class:** Yale's cleaned `Type` = "Common Stock" where a `Totaldata.csv` row matches the
-  row on IMM id, month and late price (Railways 99.6%, Banks 98.9% of priced rows; Misc 4.3%,
+  row on IMM id, month and late price (after A2: Railways 87.0%, Banks 88.7% of priced rows; Misc 3.6%,
   because `Totaldata.csv` is cut at Excel's row limit); else the keyword filter in
   `yalestocks1.is_equity` (no preference, debenture, bond, loan, mortgage, guaranteed, annuity,
   rent charge, percent rate, right or option in the description). Where Yale classes, the filter
@@ -85,7 +85,7 @@ the level of single falls and at the level of crash clusters?**
   1869-1879 pairs and 78-86% after, so the 1870s are close to price only, which lowers holding
   returns there by about the dividend yield and makes the trend signal leave more often in that
   decade. Check 2 (price only throughout) and check 3 (1880-1926 only) bound it.
-- **Weighting: equal weights.** Share counts exist for 28% of the pairs overall and 0% in the
+- **Weighting: equal weights.** Share counts exist for 26% of the pairs overall (after A1) and 0% in the
   1920s, so cap weights cannot be built over the span. Each group month: the equal-weighted mean of
   the securities' simple total returns (monthly rebalanced), chained. **A month counts only with
   at least 5 securities**; a month with fewer breaks the series. Check 4 uses the median
@@ -168,3 +168,44 @@ row for the primary (`tsmom12m@yale-stocks-pool`: Sharpe, total return, worst dr
 a year of `tsmom12` on the pooled equal-weighted index, cash at 0), one row per check. Rotations,
 null worlds and the fixed control get no rows. Counting proposal (the lead decides): no new
 mechanism and no gate (`tsmom12` is the bar strategy, already counted); counts unchanged.
+
+## Amendment A (2026-12-08 01:40-02:10 UTC, before any rule position; pushed before the run)
+
+The first before-scoring pass (holding levels only: segment list, lag-1 acf, fall and cluster
+counts on the ladder; no rule position, episode score or test) showed every group broken at
+1888-01, 1894-11 and 1907-12 to 1916-03. Two loader faults, found by counts only:
+
+- **A1, security key.** The IMM `id` is unique within a month in every section file (0 duplicate
+  id-months), but the card keyed a security by id plus description, and the transcribed
+  descriptions change spelling over time (hundreds of ids in some months, e.g. 1883-01), which
+  broke pairs. A security is now the section plus the IMM id alone. The equity class stays per
+  row (a pair needs both rows equity).
+- **A2, price column.** From 1908-01 to 1914-07 the files carry the month's late price in
+  `pricemonthlastday` and leave `pricemonthlate` empty (Banks: 0.00 filled against 0.97-1.00).
+  The price is now `pricemonthlate`, else `pricemonthlastday`.
+
+A second before-scoring pass with A1 and A2 (holding levels only, never committed; its note row
+was written locally and removed before any commit) still broke most groups at 1888-02 and the
+Misc groups at 1894-12 to 1895-01; counts only showed why:
+
+- **A3, paid-up rule.** In 1888-02 the paid-up amount is printed in one of the two months only
+  for most securities (1,081 securities priced in both 1888-01 and 1888-02, 94 valid pairs). A
+  call is now a change between two printed paid-up values; a value printed in one month only is
+  not a change.
+- **A4, two-month gaps.** In 1894-12 the Misc file carries about half its usual rows (633
+  against 1,617). A run of exactly two uncounted group months between counted months is now
+  filled from two-month pairs (a security priced in the month before the run and in its last
+  month, same rules, at least 5 securities): their equal-weighted mean two-month total return,
+  split into two equal geometric halves. Any other uncounted month still breaks the series (the
+  1914 closure breaks every group: no prices 1914-08 to 1914-12).
+
+Pass 2 counts (A1 and A2): 25/20/15/10/7.5/5% gave 27:10, 34:10, 65:14, 106:20, 156:25, 257:29
+on 53 segments; rung 25%. The counts committed with this amendment (A1-A4) are the deciding ones.
+
+Nothing else changes: equity filter, groups, income, weights, threshold rule, statistics,
+verdict table and checks stay as written. The before-scoring counts are recomputed with A1 and A2
+and pushed before any rule position. The first pass's counts were never committed; disclosed
+here: falls:linked clusters at 25/20/15/10/7.5/5% were 22:8, 29:10 (rung chosen 20%), 53:13,
+97:19, 134:22, 220:22 on 50 segments in 20 groups (lag-1 acf median +0.23, 35 of 50 above the
+noise line). The data step file is
+regenerated with A1 and A2.

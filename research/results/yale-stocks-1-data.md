@@ -8,52 +8,52 @@ Rows parsed: 2,159,555 in three section files, months 1869-01 to 1929-12; 728 di
 
 | Section | Rows | Securities | Equity rows | Equity securities | Equity rows priced | Excluded (municipal loans) rows |
 |---|---:|---:|---:|---:|---:|---:|
-| Railways | 595,675 | 28,483 | 107,861 | 4,628 | 0.876 | 0 |
-| Banks | 178,448 | 3,082 | 167,744 | 2,724 | 0.808 | 0 |
-| Misc | 1,385,432 | 36,394 | 601,583 | 11,199 | 0.819 | 161,853 |
+| Railways | 595,675 | 3,302 | 107,861 | 722 | 0.916 | 0 |
+| Banks | 178,448 | 826 | 167,744 | 755 | 0.896 | 0 |
+| Misc | 1,385,432 | 8,098 | 601,583 | 3,627 | 0.947 | 161,853 |
 
-Valid month-to-month equity pairs: 666,675. Dropped candidate pairs (equity, priced): duplicate rows 0, no consecutive month 52,121, paid up changed 3,112, relative out of range 1,038 (of 722,946 sorted rows).
-Share of pairs with a printed yield (dividend income credited): 0.709; with a share count (cap weight possible): 0.281.
+Valid month-to-month equity pairs: 802,182. Dropped candidate pairs (equity, priced): duplicate rows 0, no next month 4,477, paid up changed 1,868, relative out of range 1,250 (of 809,777 sorted rows). Two-month pairs over one unpriced month (used only to fill two-month gaps, amendment A4): 4,124.
+Share of pairs with a printed yield (dividend income credited): 0.730; with a share count (cap weight possible): 0.259.
 
 | Decade | Pairs Railways | Pairs Banks | Pairs Misc | Mean securities a month (all) | Yield share | Share-count share |
 |---|---:|---:|---:|---:|---:|---:|
-| 1860s | 1,400 | 1,957 | 3,269 | 602 | 0.00 | 0.76 |
-| 1870s | 14,086 | 25,492 | 45,455 | 709 | 0.04 | 0.82 |
-| 1880s | 16,308 | 29,936 | 68,659 | 958 | 0.78 | 0.70 |
-| 1890s | 17,707 | 27,002 | 87,164 | 1099 | 0.82 | 0.09 |
-| 1900s | 14,800 | 18,636 | 84,823 | 1232 | 0.86 | 0.11 |
-| 1910s | 7,837 | 8,425 | 53,323 | 748 | 0.82 | 0.09 |
-| 1920s | 12,086 | 14,887 | 113,423 | 1170 | 0.80 | 0.00 |
+| 1860s | 1,546 | 1,992 | 3,339 | 625 | 0.00 | 0.75 |
+| 1870s | 15,499 | 26,129 | 47,022 | 739 | 0.04 | 0.81 |
+| 1880s | 18,030 | 31,616 | 73,624 | 1027 | 0.78 | 0.70 |
+| 1890s | 19,576 | 28,502 | 93,766 | 1182 | 0.82 | 0.09 |
+| 1900s | 17,247 | 24,478 | 112,841 | 1288 | 0.86 | 0.11 |
+| 1910s | 11,426 | 18,658 | 108,258 | 1214 | 0.84 | 0.11 |
+| 1920s | 13,275 | 15,506 | 119,852 | 1239 | 0.81 | 0.00 |
 
 | Group | Pairs | Months with 5+ securities | First such month | Last | Median securities in counted months |
 |---|---:|---:|---|---|---:|
-| B-banks | 80,892 | 645 | 1869-02 | 1929-12 | 134 |
-| B-insurance | 45,443 | 646 | 1869-02 | 1929-12 | 78 |
-| M-breweries | 22,756 | 412 | 1888-08 | 1929-12 | 58 |
-| M-electric | 6,380 | 227 | 1904-01 | 1929-12 | 28 |
-| M-gas-water | 31,106 | 574 | 1875-01 | 1929-12 | 59 |
-| M-iron-coal-steel | 41,046 | 604 | 1872-07 | 1929-12 | 61 |
-| M-land-finance | 44,045 | 574 | 1875-01 | 1929-12 | 73 |
-| M-mines | 68,995 | 644 | 1869-02 | 1929-12 | 108 |
-| M-other | 148,974 | 643 | 1869-02 | 1929-12 | 241 |
-| M-plantations-oil | 36,521 | 571 | 1875-01 | 1929-12 | 35 |
-| M-shipping-docks | 17,099 | 574 | 1875-01 | 1929-12 | 27 |
-| M-telegraphs | 10,727 | 571 | 1875-01 | 1929-12 | 18 |
-| M-tramways | 14,899 | 570 | 1875-01 | 1929-12 | 23 |
-| M-trusts | 13,568 | 495 | 1875-07 | 1929-12 | 24 |
-| R-american | 7,035 | 334 | 1895-01 | 1929-12 | 21 |
-| R-british | 18,445 | 332 | 1895-01 | 1929-12 | 66 |
-| R-colonial | 1,539 | 212 | 1895-01 | 1921-12 | 6 |
-| R-foreign | 12,862 | 335 | 1895-01 | 1929-12 | 39 |
-| R-indian | 3,330 | 335 | 1895-01 | 1929-12 | 10 |
-| R-mixed | 40,677 | 315 | 1869-02 | 1924-12 | 129 |
-| R-other | 336 | 47 | 1923-09 | 1929-11 | 6 |
+| B-banks | 93,870 | 725 | 1869-02 | 1929-12 | 129 |
+| B-insurance | 53,011 | 725 | 1869-02 | 1929-12 | 79 |
+| M-breweries | 29,207 | 491 | 1888-08 | 1929-12 | 60 |
+| M-electric | 9,267 | 306 | 1904-01 | 1929-12 | 30 |
+| M-gas-water | 36,451 | 654 | 1875-01 | 1929-12 | 59 |
+| M-iron-coal-steel | 52,705 | 684 | 1872-07 | 1929-12 | 78 |
+| M-land-finance | 52,542 | 654 | 1875-01 | 1929-12 | 70 |
+| M-mines | 82,937 | 723 | 1869-02 | 1929-12 | 126 |
+| M-other | 181,986 | 723 | 1869-02 | 1929-12 | 269 |
+| M-plantations-oil | 45,047 | 652 | 1875-01 | 1929-12 | 39 |
+| M-shipping-docks | 20,842 | 654 | 1875-01 | 1929-12 | 28 |
+| M-telegraphs | 13,075 | 651 | 1875-01 | 1929-12 | 19 |
+| M-tramways | 17,510 | 649 | 1875-01 | 1929-12 | 21 |
+| M-trusts | 17,133 | 591 | 1875-07 | 1929-12 | 27 |
+| R-american | 8,084 | 365 | 1895-01 | 1929-12 | 23 |
+| R-british | 20,963 | 411 | 1895-01 | 1929-12 | 69 |
+| R-colonial | 2,020 | 292 | 1895-01 | 1921-12 | 6 |
+| R-foreign | 15,869 | 414 | 1895-01 | 1929-12 | 41 |
+| R-indian | 4,357 | 414 | 1895-01 | 1929-12 | 10 |
+| R-mixed | 44,946 | 316 | 1869-02 | 1924-12 | 144 |
+| R-other | 360 | 49 | 1923-09 | 1929-11 | 6 |
 
 Equity class: Yale's cleaned `Type` ("Common Stock") where a Totaldata.csv row matches on IMM id, month and late price; else the keyword filter. Totaldata.csv has 1,048,575 data rows, exactly Excel's row limit minus the header: the file is cut, so it covers part of the rows only.
 
-- Priced rows classed by Yale's Type: 0.383 (669,894 of 1,747,326).
-  - Railways: 0.996
-  - Banks: 0.989
-  - Misc: 0.043
+- Priced rows classed by Yale's Type: 0.328 (669,894 of 2,042,110).
+  - Railways: 0.870
+  - Banks: 0.887
+  - Misc: 0.036
 - Filter agreement where Yale classes: Yale common stock rows the filter calls equity 0.740; Yale non-common rows the filter calls equity 0.016.
 

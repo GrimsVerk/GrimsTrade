@@ -5667,3 +5667,4 @@ Never edit or delete a row.
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-era1 | insure-check | train | 1870-03-31 | 1899-12-31 | 1.98 | +832.2% | 7.3% | 0.28 |
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-era2 | insure-check | train | 1900-02-28 | 1926-12-31 | 2.20 | +199.2% | 4.2% | 0.52 |
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-cash-discount | insure-check | train | 1870-03-31 | 1926-12-31 | 2.14 | +3250.8% | 7.3% | 0.39 |
+| 2026-12-08 01:10 | yale-stocks-1 | before scoring (card), holding levels only: 39 segments in 20 groups; falls:linked clusters at 25/20/15/10/7.5/5% 27:10/34:9/68:15/108:21/163:23/266:28; threshold 25.0% (research/results/yale-stocks-1.md) | note | train | - | - | - | - | - | - |
