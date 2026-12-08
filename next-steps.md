@@ -837,7 +837,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 trail-privacy-1: one-off privacy migration of 8 ledger keys on paper-trail (runner-applied, idempotent); branch trail-privacy-1
+- DONE trail-privacy-1 (runner, PR #485; `research/trail-privacy-1.md`, DECISIONS 2026-12-08): one-off privacy
+  migration of `paper-trail`'s `ledger/research_tries.jsonl`, applied by the daily run itself on its first run
+  after the merge: 8 keys replaced by opaque ids (`src-` + 12 hex of sha256), one `privacy-ids` line in
+  `ledger/corrections.jsonl`, idempotent; history untouched; `check_append_only` accepts exactly that change.
+  Dry runs: N 5,898 / scoreboard N 5,910 / register N 1,761 / N_eff 798.104 / bar z 4.8353 identical before
+  and after; A/B daily dry run identical but for the migration. Map old -> id is in chief-of-staff
+  `private/grimstrade/trail-privacy-1-map.toml` (uncommitted; the lead commits it). Other ledgers: 0 hits.
+  - After the merge (CoS runner rule 4): check that the next daily run logs "8 keys replaced" once, then 0.
+  - Do not revert this PR after that run without keeping the `check_append_only` exception (the runner would
+    refuse the record).
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
