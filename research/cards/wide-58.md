@@ -7,9 +7,9 @@ printed. Gate ids **W95** and **W96** (held by the lead for this lane).
 
 What had been read before this card (coverage only):
 
-- **IMF International Liquidity (IL)**, SDMX 2.1 at `api.imf.org/external/sdmx/2.1/` (keyless;
-  `api.imf.org/robots.txt` answers 502 and `data.imf.org/robots.txt` 404, so no rule is
-  published; one query per series, no crawl). Dataflow `IMF.STA:IL(13.0.1)`, indicator
+- **publisher B International Liquidity (IL)**, SDMX 2.1 at publisher B's SDMX endpoint (keyless;
+  its API host's robots.txt answers 502 and its data host's robots.txt 404, so no rule is
+  published; one query per series, no crawl). Dataflow `publisher B.STA:IL(13.0.1)`, indicator
   `RGV_REVS` "Gold reserves (volume)", unit `FTO` (fine troy ounces), frequency M, country
   `G001` (World) and `GX010` (Advanced, Emerging and Developing Economies): 845 observations
   each, yearly 1950-1956 (December), monthly 1957-01 .. 2026-10, no missing value, scale 10^6.
@@ -25,8 +25,8 @@ What had been read before this card (coverage only):
   factors monthly and daily (`french/2026-11-12`), Yahoo daily GLD (cached 2026-11-12; **no new
   request to any Yahoo host**).
 
-Downloads (all under `<cache>/wide-58/`, not committed): IMF `rgv-G001.csv` 1.1 MB,
-`rgv-GX010.csv` 1.1 MB, IL structure `il-flow.xml` 3.4 MB (plus a 0.5 MB dataflow list, not
+Downloads (all under `<cache>/wide-58/`, not committed): publisher B the world file 1.1 MB,
+the country file 1.1 MB, IL structure file 3.4 MB (plus a 0.5 MB dataflow list, not
 kept); FRED three CSVs, 35 KB. **Total 5.6 MB.**
 
 ## Brief and spent directions
@@ -35,18 +35,18 @@ A NON-PRICE state variable with a plausible premium reading. Spent and not redon
 other sciences on the book's own prices (wide-57), positioning reports (wide-54), foreign-holdings
 flows (wide-56), and every row of `ideas.md` / `gate-null.md`. The brief names wide-56's M4
 `vault-flow` as the candidate if a keyless official-reserves history of enough length exists: it
-does (IMF IL, monthly from 1957), so W95 gates it. W96 is a new field.
+does (publisher B gold, monthly from 1957), so W95 gates it. W96 is a new field.
 
 ## Screen (data and look-ahead first; no outcome number)
 
 | # | Candidate | Data (keyless, robots, length) | Look-ahead risk | Decision |
 |---|---|---|---|---|
-| S1 | `vault-flow` (wide-56 M4; silo engineering, Janssen's saturating floor pressure): the official sector's 12-month change in gold held, in ounces | IMF IL `RGV_REVS` World, monthly 1957-01 .. 2026-10, keyless | today's revised series (IL vintages only from 2026-01); IFS publishes about two months after the month, late reporters later; reveals (China 2009-04, 2015-07) sit in the month they were reported `[memory]` | **gated as W95**, newest month three full months old |
+| S1 | `vault-flow` (wide-56 M4; silo engineering, Janssen's saturating floor pressure): the official sector's 12-month change in gold held, in ounces | publisher B gold `RGV_REVS` World, monthly 1957-01 .. 2026-10, keyless | today's revised series (IL vintages only from 2026-01); publisher B publishes about two months after the month, late reporters later; reveals (China 2009-04, 2015-07) sit in the month they were reported `[memory]` | **gated as W95**, newest month three full months old |
 | S2 | `wage-cover` (plant physiology: the source-sink ratio, the share of growth paid by current photosynthesis rather than stored reserves): wage and salary disbursements over PCE, ln, minus its own trailing ten-year mean | FRED `A576RC1`, `PCE`, monthly 1959-01 .. 2026-10, keyless | revised NIPA (ALFRED vintages exist from the 1990s `[memory]`: a follow-up, not this gate); personal income and outlays published about four weeks after the month | **gated as W96**, newest month two full months old at entry |
 | S3 | wide-48's C2 `goodwin-cycle` (Lotka-Volterra phase of labour share and employment) | FRED labour share quarterly (now reachable) | same as S2, quarterly | not gated: the same labour-share state as S2 in a phase form with more choices; S2 is the direct premium reading. The quarterly labour share is W96's shown cell 4 |
 | S4 | wide-20's P12 `strike-idleness` (BLS major work stoppages) | the BLS server refuses scripts (data-wide-1) | low | parked: data (not retried) |
 | S5 | wide-56's M5 `insider-tell` (SEC Form 4 data sets) | SEC asks for a contact e-mail in the User-Agent, which the lane rules forbid | low | excluded by the rules |
-| S6 | IMF reserves excluding gold (official FX accumulation) to TLT | IMF IL `RXF11_REVS` | as S1 | killed in other words: W23 `custody-selling` (official demand for Treasuries) and wide-56's foreign-holdings brief |
+| S6 | publisher B reserves excluding gold (official FX accumulation) to TLT | publisher B gold `RXF11_REVS` | as S1 | killed in other words: W23 `custody-selling` (official demand for Treasuries) and wide-56's foreign-holdings brief |
 
 S1 and S2 are both non-price: ounces of metal held by monetary authorities, and a ratio of two
 income-account flows. Neither is a transform of the outcome's price (wide-11's F2): S1 counts
@@ -75,7 +75,7 @@ metal, not its value; S2's numerator and denominator are both dollar flows of th
 
 ## W95 `vault-flow` (frozen)
 
-- **Holdings.** H(j) = IMF IL `RGV_REVS`, country `G001` (World), unit FTO, month j (monthly
+- **Holdings.** H(j) = publisher B gold `RGV_REVS`, country `G001` (World), unit FTO, month j (monthly
   from 1957-01).
 - **Dose.** D(m) = ln(H(m-3) / H(m-15)): the 12-month log change ending three months before the
   decision. Defined from 1958-04.
@@ -138,7 +138,7 @@ metal, not its value; S2's numerator and denominator are both dollar flows of th
   .. 2009-06. 7. Trailing 60-month mean instead of 120. 8. The 12-month change ln s(m-1) -
   ln s(m-13) as the dose.
 - **No replication is fixed** (no cached labour-share panel for other markets). A pass would
-  stand as "kill-only pass, unreplicated" until a replication lane (e.g. OECD unit labour cost
+  stand as "kill-only pass, unreplicated" until a replication lane (e.g. publisher A unit labour cost
   shares with JST or French country returns) runs.
 
 ## Tries

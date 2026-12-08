@@ -64,7 +64,7 @@ per log point saved inside them; 1.0 = break even.
 - **VXTH is the only option index whose cost comes near trend's** (0.06 against trend's 0.09 on
   2006-2025), and it is the opposite insurance: it gained 28% in March 2020 and paid nothing
   in the slow 2008 bear (-29%). VXTH and trend fail in different crashes, like PPUT and trend.
-  Its rule (buy VIX calls when VIX is in a band) is set by CBOE with hindsight of its launch in
+  Its rule (buy VIX calls when VIX is in a band) is set by P10 with hindsight of its launch in
   2006; one fast crash carries its record.
 - Put writing (PUT) and call writing (BXM) are not insurance: they sell it. They lost nearly as
   much as holding in the fast crashes and cost the most growth.
@@ -95,19 +95,19 @@ per log point saved inside them; 1.0 = break even.
 - **Data.** S&P 500 total return: Yahoo `^SP500TR` from 1988-01-04, before that (warm-up from
   1985 and the first 18 months) the cached `^GSPC` price plus Shiller's monthly dividends;
   the built series tracks the official one at daily correlation 0.9996 and 0.15 points a year
-  less growth over 1988-2025. Bills: cached Yahoo `^IRX`. CBOE files: PPUT, PUT, BXM, CLL,
-  VXTH loaded with a plain request (`cdn.cboe.com`, 307 redirect to `cdn-api.cboe.com`);
+  less growth over 1988-2025. Bills: cached Yahoo `^IRX`. P10 files: PPUT, PUT, BXM, CLL,
+  VXTH loaded with a plain request (`P10's file host`, 307 redirect to `the file host's CDN.p10.com`);
   `SPXTR` was refused (403), recorded and not retried.
-- **Terms of use.** CBOE's terms (cboe.com/terms, section 2) allow one copy for "personal
+- **Terms of use.** P10's terms (P10's terms page, section 2) allow one copy for "personal
   non-commercial use" and forbid copying, storing, distributing or creating a derivative work
-  without written consent; cboe.com/use-of-content asks for a licence for any other use of
-  Cboe content. So the raw index levels stay in the local data cache (git-ignored) and only
+  without written consent; p10.com/use-of-content asks for a licence for any other use of
+  P10 content. So the raw index levels stay in the local data cache (git-ignored) and only
   summary statistics are committed here. Whether publishing summary statistics in a public repo
   is covered is a judgement call; survey-6 did the same. Yahoo data likewise stays in the cache.
 
 ## Count and bar
 
-- `tries.md`: 10 rows, idea `insure-3` (hold and the five CBOE indices `baseline`; trend and
+- `tries.md`: 10 rows, idea `insure-3` (hold and the five P10 indices `baseline`; trend and
   mix, each with cash at bills and at 0, `robustness`). Sharpe there in the file's convention
   (daily calendar, zero rate). No selectable claim: nothing here is a pick.
 - Bar for scale (BAR.md, rows through 2026-11-24 20:01): 3,855 tries, N 1,083 for a new pick,

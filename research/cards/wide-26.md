@@ -18,7 +18,7 @@ renumber; the card keeps these ids).
 - Ken French's 49 industry portfolios (`49_Industry_Portfolios_CSV.zip`, fetched 2026-11-25
   23:06 UTC from `mba.tuck.dartmouth.edu`; robots.txt read first: `/pages/faculty/ken.french/`
   is not disallowed; SHA-256 `d1a3b0b9896e1e633ed2aa85e24ca144d7998f8ab2ff344e2379383ebeb7b836`,
-  CRSP vintage 202609): section titles, column names and the first and last month of the
+  database vintage 202609): section titles, column names and the first and last month of the
   value-weighted monthly block (1926-07 .. 2026-09). No return.
 - The literature as remembered (below).
 

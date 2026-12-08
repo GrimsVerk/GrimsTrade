@@ -31,7 +31,7 @@ timing evidence (beating random dates), and that is weak on all three samples, a
 - **Point series.** MeasuringWorth's daily Dow Jones file was **not used**: no robots.txt
   (HTTP 404), and its terms say only that the work "may be used for non-profit educational
   purposes if proper credit is given. For other permission, please Contact Us"; nothing on
-  scripted download, so unclear, and the task rule says skip. data.nber.org (Dow Jones in the
+  scripted download, so unclear, and the task rule says skip. publisher D's data host (Dow Jones in the
   Macrohistory files) is disallowed by robots.txt. Instead: Schwert (1990, NBER WP 2985, PDF on
   www.nber.org, cached by survey-9), whose appendix index uses the *end-of-month* price changes
   of his Dow Jones composite plus the Cowles dividend yield for March 1885 to December 1925 (his

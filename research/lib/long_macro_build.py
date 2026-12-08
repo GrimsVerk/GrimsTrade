@@ -255,8 +255,8 @@ def policy_checks() -> dict[str, Any]:
         sid = f"IR3TIB01{cc}M156N"
         if lxb.has(sid):
             o = lxb.alfred(sid)
-            row["oecd3m"] = span(o)
-            row["vs_oecd3m"] = compare(p, o)
+            row["puba3m"] = span(o)
+            row["vs_puba3m"] = compare(p, o)
         if a in lm.JST_ISO.values():
             row["jst_stir"] = span(jst("stir", a), "%Y")
         out[a] = row
@@ -326,7 +326,8 @@ def render(res: dict[str, Any]) -> str:
     L.append("## Consumer prices (BIS long CPI)\n")
     L.append(
         "| Area | Monthly from | Unbroken from | to | Months | Quarterly? | Gaps | Annual from | "
-        "vs OECD MEI 12m infl. corr / mean abs gap (n) | vs JST annual infl. corr / mean abs gap |"
+        "vs publisher A 12m infl. corr / mean abs gap (n) | "
+        "vs JST annual infl. corr / mean abs gap |"
     )
     L.append("|---|---|---|---|---:|---|---:|---|---|---|")
     for a, r in res["cpi"].items():
@@ -347,13 +348,13 @@ def render(res: dict[str, Any]) -> str:
     )
     L.append("## Policy rates (BIS)\n")
     L.append(
-        "| Area | From | Unbroken from | to | Months | Gaps | OECD 3m from | "
-        "vs OECD 3m: corr / mean gap (n) | JST short rate |"
+        "| Area | From | Unbroken from | to | Months | Gaps | publisher A 3m from | "
+        "vs publisher A 3m: corr / mean gap (n) | JST short rate |"
     )
     L.append("|---|---|---|---|---:|---:|---|---|---|")
     for a, r in res["policy"].items():
-        v = r.get("vs_oecd3m")
-        o = r.get("oecd3m", {}).get("start", "-")
+        v = r.get("vs_puba3m")
+        o = r.get("puba3m", {}).get("start", "-")
         js = r.get("jst_stir")
         jt = f"{js['start']}-{js['end']}" if js else "-"
         vv = f"{_c(v)} / {_c(v, 'mean_gap', '+.2f')} ({v['n']})" if v else "-"
@@ -399,7 +400,7 @@ def render(res: dict[str, Any]) -> str:
     for v, row in res["jst"].items():
         cells = [f"{row[a]['start']}-{row[a]['end']}" if row[a]["n"] else "-" for a in areas]
         L.append(f"| {v} | " + " | ".join(cells) + " |")
-    L.append("\n## OECD MEI share price indices (monthly averages, ALFRED vintage 2025-11-10)\n")
+    L.append("\n## publisher A share price indices (monthly averages, ALFRED vintage 2025-11-10)\n")
     L.append("| Series | From | to | Months |")
     L.append("|---|---|---|---:|")
     for s, sp in res["shares"].items():

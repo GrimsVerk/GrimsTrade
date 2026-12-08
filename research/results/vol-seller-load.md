@@ -2,7 +2,7 @@
 
 Card: `research/cards/wide-53.md`. Code: `research/lib/wide53.py`. One real run. Inputs:
 desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new
-Yahoo request; Cboe VIX history cached 2026-11-12), read to 2025-10-31.
+Yahoo request; P10 VIX history cached 2026-11-12), read to 2025-10-31.
 
 - TFF VIX reports 950 (2006-08-29 .. 2025-09-23); SPY bars 8247 (1993-01-29 .. 2025-10-31)
 - share of gate rows with leveraged funds net short 0.92

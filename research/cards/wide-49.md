@@ -128,8 +128,8 @@ Read on 2026-12-07 from the cloud container. robots.txt: `fred.stlouisfed.org` a
 `alfred.stlouisfed.org` allow every agent (crawl delay 1 s and 2 s; only the graph image and
 search paths are disallowed); `www.philadelphiafed.org` disallows `/api/` and search only;
 `mba.tuck.dartmouth.edu` disallows course and campaign folders only; `www.federalreserve.gov`
-has no robots.txt (404); **`data.nber.org` disallows every path for every agent**, so the NBER
-macrohistory files are closed to this lane although the host is on the cloud's allowed list.
+has no robots.txt (404); **publisher D's data host disallows every path for every agent**, so publisher D
+files are closed to this lane although the host is on the cloud's allowed list.
 FRED and ALFRED answer `curl` with its default User-Agent only (the repo's standing fallback,
 `parkedgates1._get`); a named generic User-Agent gets an empty reply.
 
@@ -238,7 +238,7 @@ surrogates (when gating).
 bar 0.00078. A pass is a lead to replicate, never a strategy input.
 
 **Replication R80 (fixed now, run only after a pass, carded before its data is read):** the same
-rule, current-vintage dose, on the industrial production of the other G7 economies (FRED's OECD
+rule, current-vintage dose, on the industrial production of the other G7 economies (FRED's publisher A
 series) against the French country market returns.
 
 ## Shown, not gating

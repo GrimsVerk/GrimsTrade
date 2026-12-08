@@ -100,7 +100,7 @@ lines and first/last months of the cached Ken French international country retur
 - **P4 `fragmentation-premium`** (party systems: the effective number of parliamentary parties
   or minority government as a level of political risk that earns a premium).
 - **P5 `smog-cognition`** (environmental health / atmospheric chemistry: Heyes, Neidell and
-  Saberian, NBER 2016 `[memory]`: Manhattan PM2.5 lowers same-day S&P 500 returns through
+  Saberian, NBER working paper 2016 `[memory]`: Manhattan PM2.5 lowers same-day S&P 500 returns through
   traders' cognition and mood; EPA daily files are keyless).
 - **P6 `dev-activity`** (software engineering: commit activity in Bitcoin Core and go-ethereum,
   from a git clone, as a fundamental that holders under-weight).

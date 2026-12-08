@@ -49,13 +49,13 @@ EXCEPTIONS: dict[str, list[tuple[int, int, str]]] = {
 }
 # Source periods of the appendix (equity returns), for the descriptive split.
 SOURCES: dict[str, list[tuple[int, str]]] = {
-    "AUS": [(1870, "IMM London listings"), (1882, "Brailsford et al.")],
+    "AUS": [(1870, "London listings in a historical periodical"), (1882, "Brailsford et al.")],
     "BEL": [(1870, "Buelens SCOB")],
     "CHE": [(1900, "Moore Zurich microdata"), (1926, "Pictet"), (1960, "SBC (Pictet/SNB)")],
     "DEU": [(1870, "Ronge top-30"), (1890, "Eube all-share"), (1914, "Ronge top-30"),
             (1960, "Gielen")],
     "DNK": [(1873, "Green microdata"), (1901, "yearbook selection"),
-            (1923, "LoN/UN/IMF price index + Nielsen-Risager yields")],
+            (1923, "LoN/UN/publisher B price index + Nielsen-Risager yields")],
     "ESP": [(1900, "Madrid microdata"), (1940, "IGBM")],
     "FIN": [(1895, "Poutvaara"), (1913, "Nyberg-Vaihekoski")],
     "FRA": [(1870, "Le Bris-Hautcoeur")],

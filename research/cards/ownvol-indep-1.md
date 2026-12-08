@@ -30,8 +30,8 @@ rule (a segment counts with at least 48 scored months; segments of a market run 
 each with its own warm-up, scored months concatenated). Gaps g as in e4-indep-1's card (1 for
 monthly averages or unstated observation dates, 0 for point prices).
 
-- **P4 (deciding):** US (Shiller, 1871-1927, g 1), GB (NBER m11012a 1867-1914 and m11012b
-  1919-1924, g 0), DE (NBER m11023a 1870-1913, g 1), FR (NBER m11024 1899-1914 g 0,
+- **P4 (deciding):** US (Shiller, 1871-1927, g 1), GB (publisher D m11012a 1867-1914 and m11012b
+  1919-1924, g 0), DE (publisher D m11023a 1870-1913, g 1), FR (publisher D m11024 1899-1914 g 0,
   1919-1927 g 1). Price returns. 171 scored market-years, all before 1927-07: no overlap in
   time with any series own-vol was scored on (#110 from 1994, #142 from 1927-07, #159 from
   1927-04).

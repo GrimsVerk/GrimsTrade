@@ -6,7 +6,7 @@ cache, or archive any portion of the FRED Services or FRED Content ... or incorp
 Content in any database, compilation, archive, cache, or other medium" (Prohibitions (p); API
 terms (l)). Every lane here caches what it fetches, so no code may request a FRED Services host:
 take the series from its publisher (Federal Reserve Board release files, BLS, BEA, Census,
-Treasury, BIS, OECD, ...; robots.txt and terms read first). See `docs/data-sources.md`.
+Treasury, BIS, publisher A, ...; robots.txt and terms read first). See `docs/data-sources.md`.
 
 Every fetcher that used to ask FRED calls `refuse(url)` before any request. It raises for every
 `*.stlouisfed.org` host, the St. Louis Fed's research pages included, and lets other hosts through.

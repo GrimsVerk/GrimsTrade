@@ -24,7 +24,7 @@ the PRs land in. W42, W52 and W67 are unused.
   the other markets); the absolute USD excess over the US bill entered W53's shown cell "USD
   excess over US bill (not relative)" (on a household-credit dose). No unemployment dose has been
   set against this panel.
-- **The dose data, presence only.** FRED `LRHUTTTT<cc>M156S` (OECD harmonised unemployment rate,
+- **The dose data, presence only.** FRED `LRHUTTTT<cc>M156S` (publisher A harmonised unemployment rate,
   all persons, monthly, seasonally adjusted): first and last month and the observation count per
   economy, no value (one stray value was printed by a probe: the US rate of 1955-01, a month
   outside every window here). Monthly series: US, CA, JP from 1955-01; AU 1978-02; BE, DK, FR, GB,
@@ -32,7 +32,7 @@ the PRs land in. W42, W52 and W67 are unused.
   and CH have only quarterly series (1986, 1999); HK and SG have none. **ALFRED vintages exist from
   2013-06-03 for all 17 monthly economies (no earlier vintage: 404 on 2013-06-02);** in that first
   vintage the last month is 2013-03 or 2013-04 for 15 of them and 2013-01 for GB and NO. For R73,
-  presence only: OECD registered-unemployment rates `LMUNRRTT<cc>M156S` start AT, GB 1955-01; DE
+  presence only: publisher A registered-unemployment rates `LMUNRRTT<cc>M156S` start AT, GB 1955-01; DE
   1969-01; CH, DK 1970-01; BE 1979-01 (NL 1988, NO 1995); HUR for US, CA, JP, AU as above.
 - **From general knowledge, before any number (an expectation, not a reading):** the share of
   economies with rising unemployment should spike in 1990-93, 2001-03, 2008-09 and 2020, and in
@@ -97,7 +97,7 @@ wrong-sign t passes nothing.
 ## Data (keyless; FRED/ALFRED graph CSVs, robots.txt read, 2.5 s apart; train only)
 
 - **Unemployment:** `LRHUTTTT<cc>M156S` for the **17 dose economies** AT, AU, BE, CA, DE, DK, ES,
-  FI, FR, GB, IE, IT, JP, NL, NO, SE, US (every economy of the panel with a monthly OECD
+  FI, FR, GB, IE, IT, JP, NL, NO, SE, US (every economy of the panel with a monthly publisher A
   harmonised series; NZ and CH have only quarterly series, HK and SG none: they stay in the
   outcome panel but not in the dose). ALFRED vintages: the first (2013-06-03), every month-end
   2013-06-30 .. 2024-10-31, and 2025-11-30 (the last vintage this project's train rule allows:
@@ -166,7 +166,7 @@ Dose months **1971-05 .. 1983-05** (the last R73 outcome month is 1984-05; the g
 dose month is 1984-05 at the earliest, because flags need L - 12 >= 1983-01 with L = m - 4, so
 its first outcome month is 1984-06 at the earliest: the outcome windows are disjoint; a test
 checks).
-Economies: US, CA, JP, AU (harmonised rate, as above) and AT, GB, DE, CH, DK, BE (OECD registered
+Economies: US, CA, JP, AU (harmonised rate, as above) and AT, GB, DE, CH, DK, BE (publisher A registered
 unemployment rate `LMUNRRTT<cc>M156S`, a national administrative definition; only the sign of
 its 12-month change is used), all from the ALFRED vintage 2025-11-30, L = m - 4; B undefined with
 fewer than 6 flags (8 economies have flags from L = 1971-01). Outcome: the **US** market's USD
@@ -212,7 +212,7 @@ on 1971-1983 is computed.
 
 ## Limits known now
 
-- Pre-2013 doses come from the 2013 vintage, not from what was published then (OECD harmonised
+- Pre-2013 doses come from the 2013 vintage, not from what was published then (publisher A harmonised
   rates are revised: seasonal factors, LFS re-benchmarks, Germany's 1991 start, Italy's and
   Spain's LFS redesigns); only the sign of a 12-month change is used, which revisions move less
   than levels. The as-known-only cell (9) has about 137 months.

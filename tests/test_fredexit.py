@@ -138,7 +138,7 @@ ALLOWED = {
     "research/lib/hhcredit1.py",
     "research/lib/long_x_fetch.py",
     "research/lib/parkedgates1.py",
-    "research/lib/r99_fetch.py",  # retired reader: R99's IMF bill rate via FRED (r99-1, #405)
+    "research/lib/r99_fetch.py",  # retired reader: R99's publisher B bill via FRED (r99-1, #405)
     "research/lib/usd1.py",
     "research/lib/wide32.py",
     "research/lib/wide45.py",

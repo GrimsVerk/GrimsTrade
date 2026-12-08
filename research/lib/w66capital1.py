@@ -362,7 +362,8 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     # W60 analogue: US, local excess, own DFA dose (not demeaned), constant
     say(
-        "## W60 analogue (US OECD rebuild, local excess, own-detrended DFA dose; not W60's outcome)"
+        "## W60 analogue (US publisher A rebuild, local excess, own-detrended DFA dose; "
+        "not W60's outcome)"
     )
     say()
     us_dose = {"US": own_a["US"]}

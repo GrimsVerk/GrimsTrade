@@ -50,7 +50,7 @@ Noise line = 1.645 / sqrt(pairs). Undisrupted = pairs with neither year in a war
 
 | Country | Source | Years | Timing | Thin | In decisive | Pairs | Lag-1 acf | Noise line | Lag-1, undisrupted pairs | Pairs | Lag-2 acf | Usability (card rule) |
 |---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
-| AUS | IMM London listings | 1871-1881 | unknown | unknown | yes | 10 | -0.01 | 0.52 | -0.01 | 10 | +0.08 | AR-preserving null only (labels unknown) |
+| AUS | London listings in a historical periodical | 1871-1881 | unknown | unknown | yes | 10 | -0.01 | 0.52 | -0.01 | 10 | +0.08 | AR-preserving null only (labels unknown) |
 | AUS | Brailsford et al. (to 1935) | 1882-1935 | Dec-average | thin | yes | 53 | +0.20 | 0.23 | +0.20 | 47 | -0.10 | not usable (averaged / interpolated) |
 | AUS | Brailsford et al. (1936-) | 1936-2008 | Dec-average | broad | yes | 67 | -0.15 | 0.20 | -0.15 | 61 | -0.24 | not usable (averaged / interpolated) |
 | AUS | NERA | 2009-2013 | unknown | unknown | no | 4 | -0.12 | 0.82 | -0.12 | 4 | -0.96 | too short to judge: AR-preserving null only |
@@ -70,7 +70,7 @@ Noise line = 1.645 / sqrt(pairs). Undisrupted = pairs with neither year in a war
 | DNK | Green microdata | 1876-1900 | unknown | unknown | yes | 24 | +0.28 | 0.34 | +0.28 | 24 | -0.08 | AR-preserving null only (labels unknown) |
 | DNK | yearbook selection | 1901-1913 | unknown | thin | yes | 12 | +0.07 | 0.47 | +0.07 | 12 | -0.24 | AR-preserving null only (thin) |
 | DNK | yearbook all-share price index | 1914-1922 | unknown | unknown | yes | 8 | +0.45 | 0.58 | -0.31 | 3 | +0.24 | too short to judge: AR-preserving null only |
-| DNK | LoN/UN/IMF price index | 1923-1999 | unknown | unknown | yes | 76 | +0.01 | 0.19 | +0.01 | 68 | -0.17 | AR-preserving null only (labels unknown) |
+| DNK | LoN/UN/publisher B price index | 1923-1999 | unknown | unknown | yes | 76 | +0.01 | 0.19 | +0.01 | 68 | -0.17 | AR-preserving null only (labels unknown) |
 | DNK | MSCI | 2000-2001 | unknown | unknown | no | 1 | - | 1.65 | - | 1 | - | too short to judge: AR-preserving null only |
 | DNK | OMXCGI | 2002-2020 | unknown | unknown | no | 18 | -0.14 | 0.39 | -0.14 | 18 | -0.21 | AR-preserving null only (labels unknown) |
 | ESP | Madrid microdata (Moore) | 1901-1926 | unknown | unknown | yes | 25 | +0.09 | 0.33 | +0.10 | 19 | -0.04 | AR-preserving null only (labels unknown) |

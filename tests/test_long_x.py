@@ -112,7 +112,7 @@ def test_available_dates(lx: ModuleType) -> None:
     assert lx.available("h10-daily", date(2025, 11, 3)) == date(2025, 11, 10)
     assert lx.available("h15-monthly", date(2025, 9, 1)) == date(2025, 10, 1)
     assert lx.available("pink-sheet", date(2025, 9, 1)) == date(2025, 10, 6)
-    assert lx.available("oecd-monthly", date(2025, 7, 1)) == date(2025, 10, 1)
+    assert lx.available("puba-monthly", date(2025, 7, 1)) == date(2025, 10, 1)
     with pytest.raises(ValueError):
         lx.available("nope", date(2025, 1, 1))
 

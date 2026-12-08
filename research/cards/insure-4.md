@@ -7,7 +7,7 @@ measures of insure-3. insure-3's "Next" item 2.
 ## Question
 
 insure-3 (`research/insure-3.md`, S&P 500 1986-07..2025-10): `tsmom12` was much cheaper crash
-insurance than CBOE's PPUT, but the puts won in the fast crashes (1987, 2020) and in the other
+insurance than P10's PPUT, but the puts won in the fast crashes (1987, 2020) and in the other
 falls where trend stayed fully in (1998, 2010, 2011, 2025). Rule here: **when `tsmom12` says
 in, hold the S&P 500 as PPUT (index plus a 5% out-of-the-money monthly put) instead of the plain
 total return; when it says out, hold bills.** Does it keep trend's cheap slow-bear insurance and
@@ -25,10 +25,10 @@ expected; the likely outcome is a negative or insignificant Sharpe difference.
 ## Data (no new fetch)
 
 insure-3's cache exactly (`research/lib/fetch_insure3.py`, raw files under the gitignored data
-cache `insure-3/raw-2026-11-24/`, read-only): CBOE PPUT daily from 1986-06-30; S&P 500 total
+cache `insure-3/raw-2026-11-24/`, read-only): P10 PPUT daily from 1986-06-30; S&P 500 total
 return (Yahoo `^SP500TR` from 1988-01-04, before it the cached `^GSPC` price plus Shiller's
 monthly dividends); bills from cached Yahoo `^IRX`. Nothing after **2025-10-31** is parsed (the
-held-out year starts 2025-11-10). CBOE terms: raw levels stay in the cache; only statistics are
+held-out year starts 2025-11-10). P10 terms: raw levels stay in the cache; only statistics are
 committed, as insure-3 did.
 
 ## Rule (fixed now)

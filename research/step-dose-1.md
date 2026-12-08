@@ -13,7 +13,7 @@ proposal condition was not met). Branch `step-dose-1` (from `main` cc4c187), PR 
 - Output [`results/step-dose-1-real.md`](results/step-dose-1-real.md) (reproduction),
   [`results/step-dose-1-calib.md`](results/step-dose-1-calib.md) (dose features only, pushed
   before any t), [`results/step-dose-1-sim.md`](results/step-dose-1-sim.md) (all tables below).
-- **No download.** Cached Cboe VIX history (`snaps.CBOE_PIN`) and the cached Yahoo SPY daily
+- **No download.** Cached P10 VIX history (`snaps.p10_index`) and the cached Yahoo SPY daily
   file, read as cached: **no request to any Yahoo host**. CPU only, BLAS threads 1, four
   processes of about 0.25 GB each, about 14 minutes per 2,000-draw cell.
 

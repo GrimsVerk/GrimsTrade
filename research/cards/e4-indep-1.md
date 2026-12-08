@@ -43,15 +43,15 @@ are all outside).
 | Market | Series | Source | Observed | Gap g | Span (levels) |
 |---|---|---|---|---:|---|
 | US | S&P / Cowles composite price | Shiller `ie_data.xls` (cached) | monthly average | 1 | 1871-01..1927-06 (Aug-Nov 1914 closure carried flat by Shiller) |
-| GB | Index of industrial shares (RES Memo 47) | NBER m11012a | end of month | 0 | 1867-07..1914-06 |
-| GB | Industrial securities (LCES) | NBER m11012b | end of month to 1922, mid-month after | 0 | 1919-01..1924-12 |
-| GB | Industrial stocks (LCES) | NBER m11012c | mid-month | 0 | 1925-01..1927-06 (too short: dropped by the rule below) |
-| DE | Stock price index (Vierteljahrshefte, Sonderheft 36) | NBER m11023a | not stated | 1 | 1870-01..1913-12 |
-| DE | Stock price index, 329 stocks | NBER m11023b | not stated | 1 | 1924-01..1927-06 (too short: dropped) |
-| FR | Stock price index (Soc. de Statistique de Paris) | NBER m11024 | near end of month | 0 | 1899-01..1914-07 |
-| FR | same series, 1919 on (Indices generaux) | NBER m11024 | not stated | 1 | 1919-01..1927-06 |
+| GB | Index of industrial shares (RES Memo 47) | publisher D m11012a | end of month | 0 | 1867-07..1914-06 |
+| GB | Industrial securities (LCES) | publisher D m11012b | end of month to 1922, mid-month after | 0 | 1919-01..1924-12 |
+| GB | Industrial stocks (LCES) | publisher D m11012c | mid-month | 0 | 1925-01..1927-06 (too short: dropped by the rule below) |
+| DE | Stock price index (Vierteljahrshefte, Sonderheft 36) | publisher D m11023a | not stated | 1 | 1870-01..1913-12 |
+| DE | Stock price index, 329 stocks | publisher D m11023b | not stated | 1 | 1924-01..1927-06 (too short: dropped) |
+| FR | Stock price index (Soc. de Statistique de Paris) | publisher D m11024 | near end of month | 0 | 1899-01..1914-07 |
+| FR | same series, 1919 on (Indices generaux) | publisher D m11024 | not stated | 1 | 1919-01..1927-06 |
 
-NBER Macrohistory, chapter XI, `data.nber.org/databases/macrohistory/rectdata/11/<id>.dat`
+publisher D, chapter XI, <publisher D file>
 (fetched 2026-11-25, 0.2 MB, kept in the local cache only). Each run of consecutive months is a
 **segment**; a segment counts if it has at least **48 scored months** (by the spans: GB
 1925-27 and DE 1924-27 drop; all others count). Segments of one market are run separately
@@ -131,7 +131,7 @@ pooled with a cross-market correlation c of the d's:
 
 **Expected power is low: about one chance in four of passing if the true edge is the +0.063
 pooled-1 saw, one in six at the pooled +0.045.** This is all the keyless independent stock
-data found (pre-1927 monthly series exist only for these four markets in the NBER files; the
+data found (pre-1927 monthly series exist only for these four markets in publisher D files; the
 other candidates are annual, or the same market and years). The test is run because it is the
 only clean one available, and its result is read against this power.
 

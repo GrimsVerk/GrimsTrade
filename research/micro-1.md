@@ -52,7 +52,7 @@ SPY file and 300 bytes of one BTC file, to learn the format. Not seen: any stati
 
 | Asset | Source (cache path) | First file | Train years |
 | --- | --- | --- | ---: |
-| SPY, QQQ, GLD, TLT | Alpaca 1m SIP, raw prices (`alpaca/1m-sip/<SYM>/<YYYY-MM>.json`) | 2016-01 | ~9.9 |
+| SPY, QQQ, GLD, TLT | P2 1m SIP, raw prices (`<P2 folder>/<SYM>/<YYYY-MM>.json`) | 2016-01 | ~9.9 |
 | BTC | Coinbase 1m (`coinbase/1m/BTC-USD/<year>/`) | 2015 (from 2015-07-20) | ~10.3 |
 | ETH | Coinbase 1m (`coinbase/1m/ETH-USD/<year>/`) | 2016 (from 2016-05-18) | ~9.5 |
 
@@ -81,7 +81,7 @@ when the daily table is built and never reach a statistic.
   session open); `overnight` = log(first session open / the previous session day's last close).
 - Coins: `RV`, `BV`, `RS+`, `RS-` on the whole UTC day (288 bins); `intraday` and `overnight`
   split at the same New York session (inside 09:30-16:00 against the rest of the day).
-- Alpaca prices are raw: an ex-dividend drop sits in `overnight`. None of the four ETFs split
+- P2 prices are raw: an ex-dividend drop sits in `overnight`. None of the four ETFs split
   in the period. Not corrected.
 - A day dated `x` is used from `x + 1` (`info1_features.asof(..., lag=1)`): the Friday decision
   uses days through Thursday. A value older than 21 days is missing. A window needs >= 80% of
@@ -138,7 +138,7 @@ table under the cache root (`derived/micro-1/`, never committed); the screen rea
   the session days, so a holiday is not a missing day.
 - `rv_z52` starts 2016-01-29 and the others 2016-01-08 through BTC alone (its minute bars start
   2015-07-20); the ETFs join as their windows fill during 2016.
-- The Alpaca minute bars were downloaded by ingest 1 with the owner's free key. Nothing was
+- The P2 minute bars were downloaded by ingest 1 with the owner's free key. Nothing was
   downloaded here. The bar and RL table caches (git-ignored) were copied read-only from the
   `volume-1` worktree, the local config file from `carry-3`'s.
 - Not corrected, as the card said: ex-dividend drops in the ETFs' `overnight`.
@@ -159,6 +159,6 @@ their own horizon (the next day or the next hour), which is a different question
 input and needs its own card and cost model.
 
 Reproduce: `.venv/bin/python -I research/lib/micro1_days.py <cache root>` (needs ingest 1's
-`alpaca/1m-sip` and `coinbase/1m` folders), then `uv run python research/lib/micro1_ic.py`
+`<P2 folder>` and `coinbase/1m` folders), then `uv run python research/lib/micro1_ic.py`
 (dry; `--log` writes tries rows: run once). Needs the bar cache (`research/lib/fetch.py`), RL
 2's `tables2.pkl` (`rl2_data.py`) and `research/macro.local.json`.

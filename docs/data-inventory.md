@@ -36,9 +36,9 @@ current state run the commands under "Check progress".
 | `rest_1m-coinbase` | `scripts/backfill/rest_1m.py coinbase` | BTC-USD from 2015-07-20, ETH-USD from 2016-05-18, 1m, `coinbase/1m/<pair>/<year>/<chunk>.json` (300 min per file) | ~1 GB | ~2-3 h per pair |
 | `rest_1m-bitstamp` | `rest_1m.py bitstamp` | btcusd from 2011-08, ethusd from 2017-08, 1m (1,000 min per file) | ~1.5 GB (121 KB per file) | a few hours |
 | `rest_1m-bitfinex` | `rest_1m.py bitfinex` | tBTCUSD from 2013-04, tETHUSD from 2016-03, 1m (10,000 min per file, 2.5 s apart: 30 req/min limit) | ~1 GB | ~1-2 h |
-| `small` | `scripts/backfill/small.py` | Yahoo daily full history (14 indexes from 1927, 20 ETFs, BTC/ETH, gold, oil, dollar) `yahoo-1d/`; FRED 21 series `fred/<date>/`; ALFRED vintages (1st and 15th of each month since 2000) for PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL `fred/alfred/<ID>/<vintage>.csv`; Ken French (6 files) `french/`; Shiller `shiller/`; Treasury curve 1990+ `treasury/`; Philly Fed RTDSM (4 files) `philly-rtdsm/`; Cboe VIX family `cboe/`; Blockchain.com (5 charts) `blockchain-com/`; Fear & Greed `fear-greed/`; Deribit BTC/ETH perpetual funding (30-day chunks from 2019-04) and DVOL (hourly from 2021-03) `deribit/`; GDELT 1.0 daily events, last 30 days `gdelt/events/` | ~0.5 GB | ~1.2 h (4,343 requests at ~1/s) |
+| `small` | `scripts/backfill/small.py` | Yahoo daily full history (14 indexes from 1927, 20 ETFs, BTC/ETH, gold, oil, dollar) `yahoo-1d/`; FRED 21 series `fred/<date>/`; ALFRED vintages (1st and 15th of each month since 2000) for PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL `fred/alfred/<ID>/<vintage>.csv`; Ken French (6 files) `french/`; Shiller `shiller/`; Treasury curve 1990+ `treasury/`; Philly Fed RTDSM (4 files) `philly-rtdsm/`; P10 VIX family `p10/`; Blockchain.com (5 charts) `blockchain-com/`; Fear & Greed `fear-greed/`; Deribit BTC/ETH perpetual funding (30-day chunks from 2019-04) and DVOL (hourly from 2021-03) `deribit/`; GDELT 1.0 daily events, last 30 days `gdelt/events/` | ~0.5 GB | ~1.2 h (4,343 requests at ~1/s) |
 
-| `alpaca` | `scripts/backfill/alpaca.py` | ETF 1m bars, **SIP feed** (the free plan allowed it), raw prices, from 2016-01, 20 ETFs: `alpaca/1m-sip/<SYM>/<YYYY-MM>.json`. Started by the Chief of Staff ~15:35 UTC (PID 1017108) after creating the key file | ~5-10 GB (estimate) | ~1-2 h (~170 req/min) |
+| P2 | `scripts/backfill/minute_bars.py` | ETF 1m bars, **SIP feed** (the free plan allowed it), raw prices, from 2016-01, 20 ETFs: `<P2 folder>/<SYM>/<YYYY-MM>.json`. Started by the Chief of Staff ~15:35 UTC (PID 1017108) after creating the key file | ~5-10 GB (estimate) | ~1-2 h (~170 req/min) |
 | `coinmetrics` | `scripts/backfill/coinmetrics.py <date>` | Every free (community) daily asset metric for every asset in the catalog: 3,547 assets, 14,667 series (~11M points; BTC/ETH 31 metrics each, most small coins only market-cap estimates and volume): `coinmetrics/full/<date>/assets/<asset>/page-NNN.json` + both catalogs. Free tier has no exchange/pair/market data (403). License CC BY-NC 4.0: local only. Started by the Chief of Staff 2026-11-13 02:14 UTC (the BTC/ETH 8-metric pull in `small` is `coinmetrics/2026-11-12/`) | ~1-2 GB (estimate) | ~1.2 h (~1 req/s) |
 
 Known gaps: `small.py` still skips the FRED/ALFRED CSV endpoints (`SKIP_HOSTS`: they stall our
@@ -53,7 +53,7 @@ logs for `FAIL` lines; a rerun retries only what is missing.
 - Kraken bulk OHLCVT (1.5): download is a Google Drive link; needs a person or a browser.
 - Raw tick/trade dumps (Binance trades, Kraken trades, Bybit, BitMEX, Dukascopy): too big for now.
 - Hyperliquid funding (4.4, LATER): short history; easy to add to `small.py`.
-- Anything needing a key (Polygon, Tiingo, Twelve Data). The FRED JSON API is used (`fred.py`).
+- Anything needing a key (paid or free-account vendors). The FRED JSON API is used (`fred.py`).
 
 ## Check progress
 
@@ -73,7 +73,7 @@ uv sync
 uv run python -I scripts/snapshot_rolling.py
 # each family detached, logging into the cache (example for binance):
 setsid -f sh -c 'exec .venv/bin/python -I scripts/backfill/binance.py >> <root>/logs/binance.log 2>&1'
-# others: rest_1m.py coinbase | bitstamp | bitfinex, small.py, alpaca.py
+# others: rest_1m.py coinbase | bitstamp | bitfinex, small.py, minute_bars.py
 ```
 
 Stop a job only by its own PID from `pids/` (`kill <PID>`), never by name pattern.
@@ -84,5 +84,5 @@ Stop a job only by its own PID from `pids/` (`kill <PID>`), never by name patter
   `indexPriceKlines` (basis = mark vs index) and `futures/cm` (coin-margined): cheap to add to
   `binance.py`.
 - Bitstamp's OHLC API goes back to 2011-08 at 1-minute: the longest free BTC minute series found.
-- Cboe also publishes VIX6M history (added to `small.py`).
+- P10 also publishes VIX6M history (added to `small.py`).
 - FRED `RRPONTSYD` (reverse repo) and `T10Y3M`: liquidity and curve signals (added).

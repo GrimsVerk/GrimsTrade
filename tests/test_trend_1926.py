@@ -76,7 +76,7 @@ def wave(days: list[date], seed: int = 1) -> list[float]:
 
 # --- loader ---
 
-FACTORS = """This file was created by using the 202609 CRSP database.
+FACTORS = """This file was created by using the 202609 commercial database.
 
 ,Mkt-RF,SMB,HML,RF
 19260701,    0.09,   -0.23,   -0.28,    0.01

@@ -97,8 +97,8 @@ listed under "Still open".
   at best" (#159). On independent pre-1927 stocks (US, GB, DE, FR; 171 market-years) it trails
   by 0.007 (SE 0.021, upper bound +0.028): not shown, not contradicted; combined with the 41,
   +0.012 (SE 0.013), not distinguishable from zero. The reading stays "equity-only at best,
-  unconfirmed", and those data are now spent for own-vol (#231) (left: Yale ICF, which waits on
-  the owner, and NBER railroads before 1871, whose cached file is a smoothed curve: the raw index
+  unconfirmed", and those data are now spent for own-vol (#231) (left: P1, which waits on
+  the owner, and publisher D railroads before 1871, whose cached file is a smoothed curve: the raw index
   needs a manual download, #242). Where the lead comes from (#172, descriptive): not holding less and not the
   leverage effect, but risk removal. On stocks the sleeve earns about the same in volatile as in
   calm spells at twice the variance, so cutting then removes risk, not return (risk channel
@@ -255,7 +255,7 @@ listed under "Still open".
   on few episodes; R45 on 2000-2008 t +0.54, rank 13; #230) and W53 `hh-credit` (the three-year
   change of household credit to GDP across 21 markets, 1978-2024: t -2.71, rank 1 of 41 in both
   families; R53 on JST 1880-1977 t +0.73, rank 31; #255); W73 `contraction-prevalence-monthly` (the share
-  of 17 OECD economies with higher unemployment than a year earlier, real-time vintages from
+  of 17 publisher A economies with higher unemployment than a year earlier, real-time vintages from
   2013, against the 21 French markets' USD excess, 1984-2024: DK t +3.42, rank 1 of 41 in both
   families and above the S null's 95% |t| 2.93; R73 on 1971-1983, US outcome, t +0.97, rank 11;
   #311); W99 `bank-safe-share` (banks' Treasury and agency share of bank credit against its own
@@ -568,12 +568,12 @@ dated count update by summary-27).
   the owner is asked only for what only he can do, in one list, `next-steps.md` "## Needs the
   owner's hands" (one entry: a GitHub admin setting). Every technical item once put to the owner
   is re-labelled "decided by the agents 2026-12-07" where it stands, with the lane doing it:
-  Stooq out and the bill rate from the Treasury (eng-runner-1, #395), the Yahoo exit design
+  P9 out and the bill rate from the Treasury (eng-runner-1, #395), the Yahoo exit design
   (data-exit-1, #398), the FRED / ALFRED exit and the divcheck wiring (queued), `own_vol_70`'s
   fixed-70% stretch labelled (eng-ownvol-1, #396), variance-null-1 (d) not adopted, the counting
   calls stand. This summary's "Open decisions for the owner" is replaced by a pointer (Decisions,
-  below). Data rulings (`docs/DECISIONS.md`): Yale ICF data may be used for rule tests as
-  non-commercial research (raw files never committed, Yale ICF cited; Yale lanes queued); hosts
+  below). Data rulings (`docs/DECISIONS.md`): P1 data may be used for rule tests as
+  non-commercial research (raw files never committed, P1's source cited; P1 lanes queued); hosts
   that require a contact (SEC EDGAR, BLS) get a project address read only from the private
   folder (`insider-tell` and `strike-idleness` unparked); sites that refuse scripts are fetched
   by the CoS browser agent where the terms allow (new "Fetch list for the CoS browser agent",
@@ -605,17 +605,17 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
 133 / 92 (left as written; rulec-speed-2's record calls that stale).
 
 - wide-58 (#381): **W95 `vault-flow` and W96 `wage-cover` both fail.** W95: the world official
-  sector's gold holdings in ounces (IMF International Liquidity, 12-month change, three months'
+  sector's gold holdings in ounces (publisher B International Liquidity, 12-month change, three months'
   delay) to gold's next-month return, 608 monthly rows 1975-2025, predicted b > 0: b -0.173,
   **t -1.05 (wrong sign)**, rank 36 of 41 shifted and 29 of 41 phase surrogates (gating); every
   shown cell negative, though the mid-sample regime flag favoured b > 0. W96: wage and salary
   disbursements over PCE, minus its trailing ten-year mean, to the US market's next-month excess
   return, 577 rows 1977-2025, predicted b > 0: **t -0.00**, rank 20 of 41 shifted and 24 of 41
   IAAFT (gating); no shown cell reaches abs t 1.6, the halves have opposite signs. Both doses
-  use today's revised vintages (no IMF vintage history exists; an ALFRED rerun of W96 is a low
+  use today's revised vintages (no publisher B vintage history exists; an ALFRED rerun of W96 is a low
   follow-up); no replication fixed for either. **Lead's calls: W95 under W23's mechanism**
   (official reserve managers' flow pressure on a reserve asset, as W89; +1 gate), **W96 new**
-  (labour-share / operating-leverage premium; +1 mechanism, +1 gate). Downloads 5.6 MB (IMF
+  (labour-share / operating-leverage premium; +1 mechanism, +1 gate). Downloads 5.6 MB (publisher B
   SDMX, keyless; FRED); no Yahoo request. Record `research/wide-58.md`.
 - step-dose-1 (#379, methods): **step doses do not break the surrogate families.** On W93's
   1,652 real SPY rows (the statistic reproduces W93 exactly), null step doses (Hill of iid t4
@@ -733,7 +733,7 @@ main's.
   Counted as a new mechanism (lead's call; the reviewer's option was W11's). W94 not used. The
   brief's other directions (critical slowing, Omori, entropy, Hurst on the book's own prices)
   are F2 fails here and each already has a record: **that direction is closed** (lead's call,
-  no further lanes). No download; cached Cboe and Yahoo files read as cached. Record
+  no further lanes). No download; cached P10 and Yahoo files read as cached. Record
   `research/wide-57.md`.
 - tally-2 (#372, meta, descriptive): **one joint simulation for tally-1's range.** The five
   quarterly-dose gates on the 21-market panel (W53, W54, W55, W56, W59) drawn together (one
@@ -825,7 +825,7 @@ summary-25. W42, W52, W67 and W92 are unused.
 - yahoo-alt-1 (#363, engineering survey, no runner change): **for the bill rate a keyless
   source the terms allow exists (the Treasury CSV, with Fed H.15 as fallback); for daily bars,
   distributions and hourly bars none was found** that robots.txt and the terms allow and a
-  script can reach. The runner's Stooq fallback is robots-disallowed and never served a stored
+  script can reach. The runner's P9 fallback is robots-disallowed and never served a stored
   row; FRED's terms forbid scraping and storing. TLT's 2026-12-01 distribution is missing from
   the record (Yahoo's answer lacks it). Owner decisions below. Record
   `docs/yahoo-alternatives.md`.
@@ -1202,7 +1202,7 @@ its replication; bar 0.10 / 127 = 0.00079**. W42, W52 and W67 are unused.
 - tp-rt-gate-1 (#329): **W78 `tp-realtime-return` fails on sign, t, both ranks and the S kill**
   (tp-realtime-1's R4 applied as the card's own choice: the real-time ACM TP10, expanding fits of
   at least 120 months, relative across CA, CH, GB and the US, as a predictor of W66's relative
-  OECD 10-year excess over the 3-month rate over m+3..m+14; 1,351 rows 1995-2024): b -0.167% per
+  publisher A 10-year excess over the 3-month rate over m+3..m+14; 1,351 rows 1995-2024): b -0.167% per
   pp, DK t -0.35, rank 26 of 41 shifted calendars and 27 of 41 IAAFT surrogates (both gating, acf1
   0.883); S null percentile 40.9, P(|t| >= 2) 24.4%, 95% |t| 3.34. The full-span TP dose (shown,
   look-ahead in its level) gives t +2.57, just under its own S null's 95% |t| 2.58, so it would
@@ -1291,7 +1291,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   argued a new mechanism.
 - wide-45 (#311): **W73 `contraction-prevalence-monthly` passes kill-only (t +3.42, ranks 1/41
   and 1/41, above the S null's 95% |t|) and is killed by its replication R73 (t +0.97, rank 11 of
-  41).** Dose: the share of 17 OECD economies with a higher harmonised unemployment rate than a
+  41).** Dose: the share of 17 publisher A economies with a higher harmonised unemployment rate than a
   year earlier (ALFRED vintages from 2013-06, the 2013 vintage with a fixed four-month lag
   before); outcome each of 21 French markets' USD excess over m+1..m+12, 9,691 rows 1984-2024:
   b +21.1% per unit (+5.66% per SD), S percentile 99.0, 95% |t| 2.93, S 20.9% past |2|; shifted
@@ -1768,7 +1768,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   mildly averaged, 461 raw, 1 too short. One past result could carry look-ahead: invest-1's train period used
   Shiller's GS10, a straight line between January values before 1953-04 (rescored in #250: the
   edge stays). Every other scored verdict is unaffected or would only get stronger.
-- Data fix (rail-1, #242): **the cached NBER railroad file (m11005a) is Macaulay's smoothed
+- Data fix (rail-1, #242): **the cached publisher D railroad file (m11005a) is Macaulay's smoothed
   curve, not the price index** (lag-1 autocorrelation +0.96, a two-sided smoother, so a trend rule
   on it has look-ahead). No rule was run; e4-indep-1 had listed it as cached but never ran a rule
   on it. The raw index needs a manual download; the code runs once it is there.
@@ -1817,7 +1817,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   markets: D +0.016 Sharpe a market (z 0.46); it relearns trend. Learning from prices alone
   stays closed; reopen only with other inputs (carry, value, macro).
 - data-wide-2 (#206, no rule run): pre-1927 bonds (2,946 new market-years) and stocks (1,620)
-  are not used up. The largest pool (Yale ICF London Investor's Monthly Manual, 1869-1929) is
+  are not used up. The largest pool (P1 London listings, 1869-1929) is
   for academic use only by its terms: an owner decision is needed before any rule runs on it.
 - Bank of England UK shares 1709-1866 (#212): **holds; the timing is not separable from
   autocorrelation.** 7 of 7 falls of 25% (sign p 0.008); avoided 0.66 against 0.41 fixed and
@@ -1940,9 +1940,9 @@ live code versions (#166).
 - Open at the time of writing (2026-12-08, after #391): this summary (summary-27, #404) and,
   not folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1, adopted in
   principle), #388 regime-null-4 (K and a gating regime flag for 2009-step doses), #392 tally-5 (DK-lag-robust IR map; W64, R64, W74, R53 in the IR tally), #394
-  wide-62 (W103, W104), #395 eng-runner-1 (Stooq out, bill rate from the Treasury), #396
+  wide-62 (W103, W104), #395 eng-runner-1 (P9 out, bill rate from the Treasury), #396
   eng-ownvol-1 (`own_vol_70`'s fixed-70% stretch), #397 halving-score-1 (the halving window's
-  forward score), #398 data-exit-1 (a licensed data path off Yahoo), #399 yale-bonds-1, #401
+  forward score), #398 data-exit-1 (a licensed data path off Yahoo), #399 p1-bonds-1, #401
   data-wide-3, #402 data-value-1 and #403 eng-divwire-1 (the distribution check in the daily
   run, the TLT correction path).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
@@ -1989,14 +1989,14 @@ None of the rows is a proven edge.
 Needs the owner's hands: one list near the top of `next-steps.md` ("## Needs the owner's
 hands"). Since 2026-12-07 the agents decide everything technical, the daily runner included
 (owner's "Who decides", `docs/DECISIONS.md`), so the former "Open decisions for the owner" are
-agent items, each kept in `next-steps.md` with its full text: Stooq out and the bill rate from
+agent items, each kept in `next-steps.md` with its full text: P9 out and the bill rate from
 the Treasury with H.15 as fallback (eng-runner-1, #395); the Yahoo exit design for prices,
 distributions and hourly bars (data-exit-1); the FRED / ALFRED exit (queued); the distribution
 check wired in as a warning plus the TLT 2026-12-01 repair (queued; former item (e), #384 for
 its blind spots); `own_vol_70`'s fixed-70% stretch labelled and its forward record counted from
 the first active month (eng-ownvol-1, #396); variance-null-1 proposal (d) not adopted; the
-lead's counting calls stand. Owner data rulings of 2026-12-07 (`docs/DECISIONS.md`): Yale ICF
-data may be used for rule tests as non-commercial research (raw files never committed, Yale ICF
+lead's counting calls stand. Owner data rulings of 2026-12-07 (`docs/DECISIONS.md`): P1
+data may be used for rule tests as non-commercial research (raw files never committed, P1
 cited); the contact for SEC EDGAR and BLS is a project address kept in the private folder
 (`insider-tell` and `strike-idleness` unparked); sites that refuse scripts are fetched by the
 CoS browser agent where the terms allow.

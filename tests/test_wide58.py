@@ -17,12 +17,12 @@ from wide27 import mi  # type: ignore[import-not-found]  # noqa: E402
 HEAD = "DATAFLOW,COUNTRY,INDICATOR,UNIT,FREQUENCY,TIME_PERIOD,OBS_VALUE,SCALE\n"
 
 
-def test_parse_imf_keeps_monthly_part_and_cut() -> None:
+def test_parse_pubb_keeps_monthly_part_and_cut() -> None:
     text = HEAD + "".join(
         f"x,G001,RGV_REVS,FTO,M,{p},{v},6\n"
         for p, v in (("1956-M12", 1.0), ("1957-M01", 2.0), ("2025-M08", 3.0), ("2025-M09", 4.0))
     )
-    h = w.parse_imf(text)
+    h = w.parse_pubb(text)
     assert h == {mi(1957, 1): 2.0, mi(2025, 8): 3.0}
 
 

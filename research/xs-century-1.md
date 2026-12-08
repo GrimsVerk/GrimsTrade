@@ -24,7 +24,7 @@ in the 2010s and 2020s.
   stock selection (HML, UMD as published, from 1926/27), 10 government bonds (value, momentum,
   term-spread carry, from the 1960s) and 9 currencies against USD (spot-reversal value,
   momentum, rate-differential carry, from 1973). Rank-weighted dollar-neutral sleeves, each
-  scaled to 10% ex-ante volatility (36-month window), equal weight across asset classes. OECD
+  scaled to 10% ex-ante volatility (36-month window), equal weight across asset classes. publisher A
   inputs lagged 3 months, FX spot 2.
 - **The comparator**: `tsmom12`'s rule on the US market (Ken French, monthly, in when the
   12-month total return is positive, else bills), scored above bills. It is the only `tsmom12`

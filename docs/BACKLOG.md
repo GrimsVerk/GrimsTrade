@@ -18,7 +18,7 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   `run_daily` and `reconcile.check_lines`, with tests for each start-time row of the record's
   table. Every start before 13:30 UTC then gives the same decision, and later ones skip. Measured
   cost of doing nothing: mean 1.6 bp over the four late runs of 2026-12-01..04.
-- Alpaca free market data / FRED macro as extra sources (keys via Actions secrets).
+- P2 free market data / FRED macro as extra sources (keys via Actions secrets).
 - Macro and cycle research lane (owner idea, 2026-11-12). Investors watch slow, years-long forces;
   test whether knowing which phase we are in helps the agent. Not yet tested by any research run
   (runs 1-3 only used prices; run 2 named FRED rates and credit spreads as the next kind of

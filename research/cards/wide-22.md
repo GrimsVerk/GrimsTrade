@@ -90,7 +90,7 @@ the dose; the smallest p a rank can show is 1/41 = 0.024, far above the family b
 the idea; a pass says only "not dead yet".
 
 **Replication fixed now, run only if the gate passes (R36):** an independent earlier period,
-before the paper's sample. NBER Macrohistory "Electric Power Production for United States"
+before the paper's sample. publisher D "Electric Power Production for United States"
 (FRED `M01128USM247NNBR`, keyless `fredgraph.csv`, monthly from 1919), dose 100 x ln(P(m) /
 P(m - 12)), outcome French `Mkt-RF` of month m + 3, usage months from 1926-04 (first outcome
 1926-07) to the earlier of the series' end and 1955-12; NW 3 lags; earlier-only placebos k =
