@@ -2,6 +2,18 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
+  now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
+  17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the
+  entry of 2026-11-24 stands). Only starts after 13:30 UTC (ETF fill a session later) or after
+  ~21:15 UTC (the next ETF close seen too) change anything, and replaying the four late runs at
+  03:30 UTC moves the books by a mean 1.6 bp (largest +16.4, equal_weight). Not done: a second
+  cron entry (it would double the runner's Yahoo requests, whose robots.txt disallows all
+  agents) and a fixed information cut (it changes the live decision rule and the reconcile check
+  for a 1.6 bp gain). Both are in BACKLOG for after the Yahoo exit. Merges of runner, scoreboard,
+  workflow and gate-tooling PRs follow the CoS rule (1)-(4) in `next-steps.md`, not a fixed clock
+  window. Details: `research/eng-latecron-1.md`.
+
 - 2026-12-08 (desktop lead's call after the review of PR #408, lane `inputs-map-1`; owner theme
   2026-12-08: test new kinds of input): **F1 (wide-11, "not announced") is waived for
   information-class lanes taken from `research/inputs-map-1.md`.** Each such card must instead
@@ -156,6 +168,54 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     2026-12-04 (Treasury and H.15 not yet published on 2026-12-07 at 21:00 UTC: both can lag a
     business day or more; the gym carries the last rate forward meanwhile). Days only the
     Treasury has: bond-market sessions with the stock market closed (2025-01-09, 2026-04-03).
+
+- 2026-12-07 (agents' call, owner rule 2026-12-07; lane `eng-divwire-1`): **dividend
+  corrections, and the distribution check in the daily run.**
+  (1) The record is written only by the runner. A distribution its source never gives (TLT's
+  2026-12-01 ex-date: Yahoo's answer lacked it) is corrected by a row in
+  `corrections/dividends.csv` on `main`
+  (`symbol,ex_date,amount,pay_date,source,accessed,reason`), added through a reviewed PR like any
+  code. How to add one: verify the amount, ex-date and pay date from a source whose robots.txt
+  AND terms allow the way it is read (owner rule 2026-12-07): the issuer's published data, read
+  by script only where its terms allow scripts, else by the CoS browser agent where they allow
+  that (next-steps "Fetch list for the CoS browser agent"); never from a copy someone fetched by
+  script against the terms; a row lands only once its figure is confirmed that way. Put the
+  source's URL in `source` and the date read in `accessed`, run
+  `uv run pytest tests/test_divwire.py`, and do the daily dry run on a local copy of
+  `paper-trail` to show the row and the score changes.
+  The next daily run (`grimstrade.corrections`) applies each row once: stored if the record has no
+  row for that day and it passes the fetched rows' checks (`data.dividend_problem`); not stored if
+  a row for that day exists (a stored row is never rewritten; a wrong stored amount stays and is
+  only noted) or a check refuses it (also a problem line); waits while its ex-date is after the
+  newest stored bar. Each applied row, stored or not, gets one dated line in the append-only
+  `ledger/corrections.jsonl` (run time, row, source, outcome), checked like the other ledger
+  files; a row with such a line is never applied again, so a correction cannot be applied twice.
+  The runner's own fetch runs first, so a source that lists the day the same night
+  wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
+  runner writes the record, so every row in it comes from code reviewed on `main`, and the note
+  dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
+  row would; strategies do not see distributions, so no decision changes). First use: TLT
+  2026-12-01, 0.325283 per share, all income, record date 2026-12-01, pay date 2026-12-04, from
+  the issuer's distribution table on its TLT product page, read on 2026-12-08 05:44 UTC by the
+  Chief of Staff's browser agent, by eye, with no scraping or automated download (owner ruling
+  2026-12-07: sites that refuse scripts are read through the browser agent). No allowed scripted
+  source existed: BlackRock's terms forbid automated access; Nasdaq's quote API and Data Link are
+  disallowed by robots.txt; the Alpaca account's licence forbids redistribution and feeding its
+  data to AI tools; no US press release was found, and SEC filings show fund distributions only
+  in the periodic reports, months later. The figure had first been read from a copy of the issuer
+  page fetched by script, which was not an allowed use; that copy is deleted and is not the
+  source. In the dry run of 2026-12-08 the row raises `sixty_forty` by 15.60 USD (+0.16%),
+  `risk_parity` 12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book (`own_vol_70`'s
+  yardstick column stays "-" until its own-vol record starts, #396).
+  (2) The daily run calls `grimstrade.divcheck` (ex `scripts/check-distributions.py`, which
+  stays as its command line) after the distributions and corrections are stored, and prints
+  `WARNING distribution check: ...` (missing month, off-window row, a paying ETF with at least 4
+  stored distributions it cannot check, or a record it cannot read) or `NOTE distribution
+  check: ...` (a young ETF, fewer than 4 stored: exit 3 expected) lines and a summary line with
+  the command line's exit code; on Actions each warning is also a `::warning::` annotation.
+  Never a problem line, never a stop: the run's exit code does not depend on it. Why not a
+  problem line: a missing distribution is fixed by a correction, not by the next run, and a red
+  run every night until then would hide real source failures.
 
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable

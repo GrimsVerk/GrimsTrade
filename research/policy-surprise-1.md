@@ -21,7 +21,8 @@ information-class lane; placebo gate and family bar unchanged.
   controls all give abs(t) of 1.14 or less.
 - **What it means for the project.** The first test of what markets expect the Fed to do,
   read as a daily stand-in, finds no drift. A cleaner surprise (fed funds futures, 30-minute
-  windows) is not free, and the free measure's noise lowers power (Limits).
+  windows) was not in this lane's cache, and the daily measure's noise lowers power (Limits);
+  the lead's one follow-up re-tests with published 30-minute surprises (Follow-ups).
 
 ## Result
 
@@ -89,7 +90,8 @@ W105 regime check: dose post-2008 shift -0.12 SD, outcome -0.06 SD, r_break +0.0
   raised its rate by 0.75 points, its largest hike since 1994): the 2-year fell, so the dose read
   the day as dovish. The standard surprises (fed funds futures, Kuttner 2001; 30-minute windows
   around the statement, Gürkaynak, Sack and Swanson 2005) need intraday or futures data that are
-  not free. A pass would have needed them for a replication anyway; a fail on the noisy dose
+  not free (a published 30-minute series, USMPD, was cached later by data-wide-3, #401; see
+  Follow-ups). A pass would have needed them for a replication anyway; a fail on the noisy dose
   says the free version has no use, not that the published effect is zero.
 - **Power.** The dose's SD is 0.068 pp, and only 2 of 253 events moved the 2-year by 0.25 or
   more (the guess was about 20). With the outcome's SD of 3.25%, the standard error of b is about
@@ -117,15 +119,18 @@ W105 regime check: dose post-2008 shift -0.12 SD, outcome -0.06 SD, r_break +0.0
   fewer events gives a wider t spread; this widens the null a little. It cannot turn this fail:
   t +0.00 is on the wrong side of zero.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call)
 
-- **W105: proposed new mechanism, "policy-news drift"** (market-implied policy surprises; no
-  earlier gate or strategy used an expected-policy input). Reviewer options: under `ann-1`'s
-  mechanism (FOMC announcement premia) or under bond time-series momentum.
-- On `main` after #391 (and #408, which adds no gate): 137 mechanisms, 29 tested by a strategy,
-  none passed; 100 gates, six kill-only passes. **As proposed: 138 mechanisms, 101 gates, six
-  kill-only passes (W32, W36, W45, W53, W73, W99; five killed by their replications, W99 pending
-  R99); bar 0.10 / 138 = 0.00072.** Under ann-1's mechanism: 137 / 101 / 0.00073.
+- **W105 counted new: "policy-news drift"** (lead's call after review, Desktop lead 2026-12-07,
+  reversible by the owner). The weeks after a signed policy surprise are a different mechanism
+  from `ann-1`'s announcement-day premium, which is about the day itself. The card had proposed
+  new, with `ann-1`'s mechanism or bond time-series momentum as reviewer options.
+- Recount on `main` after #411 and #416 (wide-62's W103 and W104 under earlier mechanisms; R99,
+  which killed W99; money-growth-1's W106 new and R106; bsv-bar-1's BAB new, a strategy test, no
+  gate): 139 mechanisms, 30 tested by a strategy, none passed; 105 gates. **With W105: 140
+  mechanisms, 30 tested by a strategy, none passed; 106 gates, six kill-only passes (W32, W36,
+  W45, W53, W73, W99), all six killed by their replications; bar 0.10 / 140 = 0.00071.** (The card's and the first tries note's 101 gates counted from main after #391;
+  superseded by a later tries note.)
 - Nothing changes in the book. Downloads 0 bytes; no request to any host (no Yahoo, no FRED, no
   federalreserve.gov fetch: all inputs were in the cache).
 - Do not redo: other windows, maturities, the bill or 10-year as gate doses, other placebo
@@ -134,10 +139,12 @@ W105 regime check: dose post-2008 shift -0.12 SD, outcome -0.06 SD, r_break +0.0
 
 ## Follow-ups
 
-- **WIDER:** a cleaner policy surprise is the only honest next step for this class: a free,
-  timestamped intraday or futures-based surprise series, if one exists under allowed terms (a
-  data question for a data lane, not a gate now). Without it, do not re-gate this class on
-  daily yields.
+- **WIDER (decided by the lead): ONE carded re-test, `policy-surprise-2`,** under W105's
+  mechanism with a cleaner surprise measure: the USMPD / Bauer-Swanson 30-minute-window
+  surprises cached by data-wide-3 (PR #401, merged). Allowed because
+  this card's Limits named the measurement noise of the daily dose before any number. It counts
+  toward N (a new gate under W105's mechanism); no further variants after it. Do not re-gate this
+  class on daily yields.
 - **WIDER:** inputs-map-1's next classes (central-bank text with a fixed dictionary, survey
   return expectations) are independent of this result.
 - **DEEPER (optional, cheap):** both placebo nulls sit below zero (median -0.26 / -0.69): a
