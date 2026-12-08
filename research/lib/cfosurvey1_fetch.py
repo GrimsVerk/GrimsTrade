@@ -10,7 +10,7 @@ rerun only fills gaps. At least 2.5 s between requests; generic User-Agent, no c
 Host: cfosurvey.fuqua.duke.edu. robots.txt answered 404 (no file) on 2026-12-08; no terms or
 use notice was found on the host (record `research/cfo-survey-1.md`).
 
-    python3 -I research/lib/cfosurvey1_fetch.py [OUT_DIR]
+    python3 -I research/lib/cfosurvey1_fetch.py [OUT_DIR] [--questionnaires]
 
 Fetched: the release index pages linked from the archive menu, and from each release page the
 press release (PDF/DOC/HTM) and the "Actual Questions" page or file. Cross-tab tables are not
@@ -105,15 +105,38 @@ def wanted_docs(html: bytes, base: str) -> list[str]:
         low = u.lower()
         if "release/" in low or "wp-content/themes" in low or "/feed" in low:
             continue
-        if "press" in low or "release" in low:
-            out.append(u)
-        elif re.search(r"/(duke|global|actual|questions?|q_)[^/]*\.(htm|html|pdf|doc|docx)$", low):
+        doc = re.search(r"/(duke|global|actual|questions?|q_)[^/]*\.(htm|html|pdf|doc|docx)$", low)
+        if "press" in low or "release" in low or doc:
             out.append(u)
     return sorted(set(out))
 
 
+def questionnaire_pages(out: Path, page_html: bytes, page: str) -> None:
+    """2014-2020 waves: the US questionnaire is a chain of pages under `<wave>/survey/`; fetch
+    them in order (at most 6) until one quotes the dated 10-year Treasury yield."""
+    maps = [u for u in links(page_html, page) if re.search(r"/survey/(map|index)\.htm$", u)]
+    if not maps:
+        return
+    first = save(out, maps[0])
+    if first is None:
+        return
+    us = [u for u in links(first, maps[0]) if re.search(r"/Q\d_\d\d_1\.htm$", u)]
+    if not us:
+        return
+    url = us[0]
+    for _ in range(6):
+        html = save(out, url)
+        if html is None or re.search(rb"annual\s+yield", html):
+            return
+        nxt = [u for u in links(html, url) if re.search(r"_\d+\.htm$", u) and u != url]
+        if not nxt:
+            return
+        url = nxt[0]
+
+
 def main(argv: list[str]) -> int:
-    out = Path(argv[1]).expanduser() if len(argv) > 1 else DEFAULT_OUT
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    out = Path(args[0]).expanduser() if args else DEFAULT_OUT
     out.mkdir(parents=True, exist_ok=True)
     seed = save(out, SEED)
     if seed is None:
@@ -126,6 +149,8 @@ def main(argv: list[str]) -> int:
             continue
         for doc in wanted_docs(html, page):
             save(out, doc)
+        if "--questionnaires" in argv:
+            questionnaire_pages(out, html, page)
     return 0
 
 

@@ -145,8 +145,54 @@ def read_waves(root: Path) -> list[Wave]:  # pragma: no cover - needs the cache
                 if rel is not None:
                     src = doc
                     clo = close_date(t, rel)
+        if rel is not None:
+            fixed = fix_year(rel, page.name)
+            if fixed != rel:
+                src += f" (header year {rel.year} read as {fixed.year}: page month, see record)"
+                clo = close_date(t_of_src(base, src), fixed)
+                rel = fixed
         waves.append(Wave(page.name, rel, clo, quo, src))
     return waves
+
+
+def t_of_src(base: Path, src: str) -> str:  # pragma: no cover - needs the cache
+    return text_of(base / src.split(" ")[0])
+
+
+def page_month(slug: str) -> tuple[int, int]:
+    """'march-2005' -> (2005, 3)."""
+    name, year = slug.rsplit("-", 1)
+    return int(year), MONTHS[name[:3]]
+
+
+def page_quarter(slug: str) -> tuple[int, int] | None:
+    """The workbook quarter a release page belongs to: the page month's quarter, except that an
+    April page is the first quarter's wave (2019, 2020); January 2004 is a special survey (no
+    quarterly wave) and returns None."""
+    y, m = page_month(slug)
+    if m == 1:
+        return None
+    if m == 4:
+        return y, 1
+    return y, (m - 1) // 3 + 1
+
+
+def fix_year(released: date, slug: str) -> date:
+    """A header whose year differs from its page's while the month is the page month (March
+    2008's header prints 2007) takes the page year."""
+    y, m = page_month(slug)
+    if released.year != y and released.month == m:
+        return date(y, released.month, released.day)
+    return released
+
+
+def month_after_end(y: int, m: int) -> date:
+    """Last day of the month after (y, m)."""
+    m += 1
+    if m == 13:
+        y, m = y + 1, 1
+    nxt = date(y + (m // 12), m % 12 + 1, 1)
+    return nxt - timedelta(days=1)
 
 
 def richmond_releases(archive_html: str) -> list[date]:

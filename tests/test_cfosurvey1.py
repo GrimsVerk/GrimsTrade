@@ -72,3 +72,16 @@ def test_richmond_releases_and_matching() -> None:
     assert days == [date(2020, 7, 8), date(2020, 10, 7)]
     assert cd.first_on_or_after(days, date(2020, 9, 18)) == date(2020, 10, 7)
     assert cd.first_on_or_after(days, date(2020, 10, 8)) is None
+
+
+def test_page_quarter_and_year_fix() -> None:
+    assert cd.page_quarter("march-2005") == (2005, 1)
+    assert cd.page_quarter("august-2005") == (2005, 3)
+    assert cd.page_quarter("november-2005") == (2005, 4)
+    assert cd.page_quarter("april-2019") == (2019, 1)
+    assert cd.page_quarter("january-2004") is None
+    assert cd.fix_year(date(2007, 3, 12), "march-2008") == date(2008, 3, 12)
+    assert cd.fix_year(date(2006, 11, 29), "december-2006") == date(2006, 11, 29)
+    assert cd.month_after_end(2017, 6) == date(2017, 7, 31)
+    assert cd.month_after_end(2019, 12) == date(2020, 1, 31)
+    assert cd.month_after_end(2018, 11) == date(2018, 12, 31)
