@@ -1850,3 +1850,19 @@ replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested 
 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
+
+## Gate W-new (lead assigns): `fraud-revelation` (fraud-revelation-1, 2026-12-08; gate row only, no count section; the lead assigns the id, classifies and recounts)
+
+W-new `fraud-revelation` (white-collar criminology x trust; Povel, Singh and Winton 2007;
+Giannetti and Wang 2016): French Mkt-RF of month m+2 (row m entering at the end of m+1) on
+D(m) = ln(1 + A3(m)) - ln(1 + A3(m-12)), A3 = SEC Accounting and Auditing Enforcement Releases
+published in months m-2 .. m (the SEC's own list, publish-date dated, 3,277 events to 2025-08,
+coverage from 2000-01); controls c12, c1, rv; NW 2; 191 monthly rows 2009-10 .. 2025-08; the
+protocol's earlier-dose calendars k 25 .. 103 months (earlier only); predicted b > 0. **Fails**:
+b -1.30 per unit (-0.59 % per SD), t -1.89 against the predicted sign; rank of t 41 of 41
+earlier-dose calendars (shifted median -0.08, SD 0.88); IAAFT 40 and phase 41 of 41 shown (acf1
+0.707, not gating); regime line at 2017-03 no flag; rule (b) out of scope (1-month outcome, acf1
+0.70, no row before 2009). Cells all negative: 12 months -2.06, litigation releases -0.96, no
+controls -2.00, all rows 2001-03 .. -1.11. The opposite sign is post hoc, not a finding. Could the
+verdict flip? No: wrong sign. No replication fixed. Card proposes a new mechanism (trust and
+participation shock). Record `fraud-revelation-1.md`.

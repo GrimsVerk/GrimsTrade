@@ -837,7 +837,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 fraud-revelation-1: card + test of SEC fraud revelations (enforcement/litigation release counts) as a market-wide trust shock; branch fraud-revelation-1
+- DONE fraud-revelation-1 (WIDER, PR #477; `research/fraud-revelation-1.md`): gate `fraud-revelation`,
+  id W-new (the lead assigns and counts; card: new mechanism). SEC AAERs (year-on-year three-month
+  count ratio, publish-date dated, SEC list fetched with the project contact) vs French Mkt-RF of
+  m+2: FAIL, t -1.89 against the predicted b > 0, rank 41/41 earlier-dose calendars; all cells
+  negative (post hoc, not a finding). Follow-up (DEEPER, low value): date frauds by first public
+  news (e.g. an open class-action filing list, terms first) instead of the lagging AAER.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
