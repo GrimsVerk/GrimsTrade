@@ -2581,7 +2581,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   copies, 36 of the duplicates are identical selectable `baselines` re-runs (2026-11-12/13);
   keeping those as tries gives 1,484 / 673 / 4.79. No past verdict flips (no pick ever passed;
   highest deciding pick z 3.80, bsv-bar-1). Counts unchanged (mechanisms, gates, family bar).
-  - Lead decides: duplicate rule as built (1,448) or selectable re-runs kept (1,484).
+  - Lead's call (Desktop lead 2026-12-07, after review): applied as built. Exact duplicates
+    (identical in every cell) are logging artefacts and count once: N = 1,448. The 1,484
+    alternative is recorded in the record for transparency (z differs by 0.007). Runner
+    unaffected (dry run: identical outputs, main vs branch).
   - Follow-up (low): `register2.py` family weights still read duplicates from `tries.jsonl`.
 
 ## Lane queue (each from `main`)

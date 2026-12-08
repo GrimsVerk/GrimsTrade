@@ -68,6 +68,18 @@ count once, so N = 1,484 - 36 = 1,448. If the lead prefers to keep identical sel
 as separate tries and drop only non-selectable copies, N would be 1,484 (N_eff 672.7, z 4.7855,
 4.79): the bar differs by 0.007 in z between the two choices.
 
+**Lead's call (Desktop lead 2026-12-07, after review): applied as built.** Exact duplicates
+(identical in every cell) are logging artefacts and count once, so N = 1,448 (N_eff 656, pick
+bar z 4.78). The 1,484 alternative (identical selectable re-runs kept, z 4.79) is recorded above
+for transparency only; z differs by 0.007. A fresh review re-counted from `tries.jsonl` and
+`tries.md` by an independent script: 1,188 + 248 + 12 = 1,448; 42 duplicates = 36 `baselines`
+copies (3 indices x (1 + 1 + 4 + 6)) + 6 W105 note copies; the six search rows give 208 and
+9 + 9 + 6 + 7 + 9. The daily runner does not import the counting code (it reads only
+`register.cells` and `register.COLUMNS` from the committed `tries.jsonl`, in
+`ledger._split_by_a_bar`), so the new `RegisterError` cannot stop a daily run; an offline dry run
+on a local copy of `paper-trail` gave identical outputs for `main` and this branch (timestamps
+aside).
+
 ## 3. Past verdicts
 
 No past verdict flips. The pick bar moves from z 4.72 (the value every past card quoted; 4.73
