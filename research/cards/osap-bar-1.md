@@ -1,7 +1,7 @@
 # osap-bar-1 card: 212 published US stock signals and 114 placebos at the pick bar (empirical null, post-publication, fixed combinations)
 
-Lane `osap-bar-1` (DEEPER/WIDER, desktop lead, run 7-10 Dec 2026), written 2026-12-08 about
-01:25 UTC, pushed in the first commit of branch `osap-bar-1` (from `origin/main` 8c30be30),
+Lane `osap-bar-1` (DEEPER/WIDER, desktop lead, run 7-10 Dec 2026), written 2026-12-08 (01:05-01:10 UTC by the commit clock;
+header time corrected after the run, no rule text changed), pushed in the first commit of branch `osap-bar-1` (from `origin/main` 8c30be30),
 **before any return, Sharpe or z of an OSAP portfolio or of the comparator was read or computed
 in this lane**. What had been read: the OSAP file schemas (column names, row counts) and
 aggregate counts of the documentation file `SignalDoc.csv` (212 predictors, 114 placebos, 5
