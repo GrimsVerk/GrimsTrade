@@ -108,7 +108,12 @@ def whole_history() -> list[tuple[str, str]]:
                 f"&field_tdr_date_value={y}&page&_format=csv",
             )
         )
-    for f in ["routputqvqd.xlsx", "pcpiqvqd.xlsx", "ruc_qvmd.xlsx", "employmvmd.xlsx"]:
+    # Real-Time Data Set file names. 2026-11-12 asked for "pcpiqvqd.xlsx" and "ruc_qvmd.xlsx",
+    # which the host does not have (its 404 HTML page was saved under those names; kept, not
+    # used: NOTE.txt in that folder). CPI is pcpiMvMd.xlsx (fetched as a workbook by
+    # dose-rebuild-1, research/lib/doserebuild1.py). The unemployment-rate file is dropped: no
+    # page or file on disk shows its current name, and nothing reads it.
+    for f in ["routputqvqd.xlsx", "pcpiMvMd.xlsx", "employmvmd.xlsx"]:
         out.append(
             (
                 f"philly-rtdsm/{d}/{f}",
@@ -128,6 +133,25 @@ def whole_history() -> list[tuple[str, str]]:
         )
     out.append((f"fear-greed/{d}/fng.json", "https://api.alternative.me/fng/?limit=0&format=json"))
     return out
+
+
+# A saved file must be what its name says: a site may answer a missing file with an HTML error
+# page and status 200, which would then sit in the cache as if it were the file.
+MAGIC = {
+    ".zip": (b"PK\x03\x04",),
+    ".xlsx": (b"PK\x03\x04",),
+    ".xls": (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",),  # OLE2 compound file
+}
+
+
+def checked(rel: str, body: bytes) -> bytes:
+    """`body` if it starts as a file named `rel` must (zip, xlsx, xls); raises ValueError
+    otherwise, before anything is written. Other kinds pass unchecked."""
+    for ext, magics in MAGIC.items():
+        if rel.lower().endswith(ext) and not body.startswith(magics):
+            head = body[:60].decode("ascii", "replace")
+            raise ValueError(f"not a {ext} file ({len(body)} bytes, starts {head!r}); not saved")
+    return body
 
 
 def chunked() -> list[tuple[str, str]]:
@@ -201,7 +225,7 @@ def main() -> int:
         if (root / rel).exists() or _skipped(url):
             continue
         try:
-            fetch_file(root, rel, url, http_get)
+            fetch_file(root, rel, url, lambda u, rel=rel: checked(rel, http_get(u)))
         except Exception as e:  # noqa: BLE001
             print(f"FAIL {rel}: {e!r}", flush=True)
             errors += 1

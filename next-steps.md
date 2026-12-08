@@ -851,6 +851,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   new mechanism (partisan risk-aversion premium; not W27's policy uncertainty nor W41's cabinet-change events). No fetch possible: parlgov.org refuses TLS, Dataverse is a
   bot challenge (Tier 2); wide-25's cached table used. Browser item for the CoS (optional): ParlGov 2024 release
   view_cabinet and view_party.
+- DONE tankan-xc-1 (W117's second replication, PR #492; `research/tankan-xc-1.md`): TANKAN large-manufacturer
+  business-conditions DI as first published, minus its trailing 10-year mean, release-dated, vs Japan's 12-month
+  return (French local), W117's design for one country. **Kill-only FAIL**: b -0.33 % a month per SD, NW t -1.30,
+  phase-null percentile 19%, calendar rank 19/41; 527 rows 1981-2024, effective N about 44 years. Sign as W117 but
+  only before 2004; 2004-2025 (first-release, archive-dated) slope zero (t +0.06). Gate W122 (card label W-new),
+  under W114's mechanism by the lead's call: +1 gate, no new mechanism (no live gate left there: R114, R117). No count section.
+  - DEEPER: pre-2004 TANKAN release dates; sample-revision steps sized (only if a new card re-opens TANKAN).
+- DONE guards-2 (branch guards-2): Tier 1 hosts refused before any folder or request
+  (`research/lib/tier1.py`, hosts by hash): eu-1 `fetch-fx` and `get`, eu-8 `fetch` (ECB data API
+  host); no code path reaches the Norway data API host (zc-curve-1 fetched it by hand), its hash is
+  in the guard for future fetchers. `scripts/backfill/small.py`: CPI file now pcpiMvMd.xlsx, the
+  unemployment-rate file dropped (no current name on disk), and an HTML page is never saved under a
+  zip/xlsx/xls name. Offline tests `tests/test_tier1.py` (audit hook: zero socket events).
+  Runner untouched.
+  - NEXT: the cached ECB data API files (eu-1 `raw-2026-11-18/ecb/`, `ecb-2026-11-18/` read by
+    eu-8) are still in place and read by `eu1_data.py build` and eu-8: move them to the quarantine
+    with a note (CoS 11:42 ruling) and make those readers fail clearly; the euro rate then needs an
+    allowed source or the owner's hand download.
+  - NEXT: `small.py` still asks the P0 host and a Yahoo host (runner switch pending; not run).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
@@ -935,6 +954,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   +2..+20 (forced: no open daily 20-year 1987-1993). 252 events: t -0.64, forward-shift rank 5/41,
   same-weekday rank 8/41: **FAIL**. Lead's call: gate W120, under W105's mechanism as W110 (+1 gate,
   no mechanism); gate row only, count section left to a summary lane. No follow-ups (class closed).
+- DONE sentiment-eu-rep-1 (DEEPER, PR #480; `research/sentiment-eu-rep-1.md`): R114, the mandatory
+  replication of W114 (consumer confidence before lower 12-month country returns), W114's design frozen on
+  16 EC survey countries W114 and the paper never used (JKP USD returns, four controls, no dividend yield).
+  **Fails: W114 is dead.** b -0.36 % a month per SD (W114 -0.44), DK t -2.10, rank 1 of 41, but the
+  joint-null percentile is 5.8% (kill condition 4 missed). Effective N about 51 country-years. Bridge: W114's
+  own countries through the same JKP/four-control changes still give t -4.24, so the countries, not the
+  deviations, make the gap. One gate, no mechanism (lead's call); gate-null row only, no count section.
+  - W114: killed by R114 (+1 gate under W114's mechanism, no new mechanism). W117 (same mechanism) is NOT
+    killed by R114; it stands or falls by its own replication R117 (ec-industry-rep-1). No follow-ups on W114.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
