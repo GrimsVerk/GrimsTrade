@@ -28,7 +28,7 @@ Three things matter for any later test:
   appears at Q but was made one survey earlier.
 - **The API holds no release dates.** The Bank's online archive of releases starts with the
   March 2004 survey. The March, June and September surveys came out 1-3 days after the survey
-  month ended. December surveys came out on 13-16 December, inside the survey month.
+  month ended (one exception: September 2010, a day before). December surveys came out on 13-16 December, inside the survey month.
 - **Values are the first published ones, and the series have breaks.** For large manufacturers,
   in every revision year checked (2004 and the seven regular sample revisions 2007-2026), the
   API holds the December figure as it was first released, not the restated one. Each
