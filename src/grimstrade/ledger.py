@@ -17,9 +17,11 @@ from __future__ import annotations
 import bisect
 import contextlib
 import functools
+import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime, timedelta
@@ -306,6 +308,67 @@ def _variant_rows(repo: Path) -> list[dict[str, str]]:
 
 Key = tuple[str, str | None]  # (idea, variant); variant None = an idea tried without a logged row
 
+# --- opaque ids for research keys that point at a video (trail-privacy-1, docs/DECISIONS.md) ---
+# A research variant that holds a link to a video host says which sources the owner follows, a
+# personal detail (owner privacy rule). Such a variant is kept in the record as an opaque id that
+# anyone can recompute from the old text and no one can read back: `src-` and the first 12 hex
+# digits of the SHA-256 of the variant as recorded. Main carries such keys in a cleaned form of
+# its own; this id is distinct from it, so each recorded try stays one distinct key and the count
+# of tries does not move.
+VIDEO_LINK = re.compile(
+    r"(?<![a-z0-9.-])(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/", re.I
+)
+OPAQUE_PREFIX = "src-"
+# The one change to `ledger/research_tries.jsonl` that is not an append (see `opaque_floor`).
+REDACTED = (RESEARCH_FLOOR,)
+
+
+def opaque_variant(variant: str | None) -> str | None:
+    """`variant` as the record keeps it: an opaque id if it holds a video link, else unchanged."""
+    if not isinstance(variant, str) or not VIDEO_LINK.search(variant):
+        return variant
+    return OPAQUE_PREFIX + hashlib.sha256(variant.encode()).hexdigest()[:12]
+
+
+def opaque_floor(data: bytes) -> tuple[bytes, int]:
+    """`data` (the bytes of `ledger/research_tries.jsonl`) with every recorded variant that holds
+    a video link replaced by its opaque id (`opaque_variant`), and how many were replaced. Only
+    the variant's own JSON string changes; every other byte of the file stays as it is, lines that
+    are not JSON objects included. Applying it twice changes nothing more (an id holds no link)."""
+    out, replaced = [], 0
+    for raw in data.split(b"\n"):
+        try:
+            row = json.loads(raw) if raw.strip() else None
+        except ValueError:
+            row = None
+        variant = row.get("variant") if isinstance(row, dict) else None
+        new = opaque_variant(variant)
+        if isinstance(variant, str) and new != variant:
+            old_token = b'"variant":' + json.dumps(variant).encode()
+            new_token = b'"variant":' + json.dumps(new).encode()
+            if raw.count(old_token) == 1:
+                raw = raw.replace(old_token, new_token)
+                replaced += 1
+            # A line written some other way (spaces, other escapes) is left for a person: no
+            # guess at its bytes.
+        out.append(raw)
+    return b"\n".join(out), replaced
+
+
+def migrate_research_floor(root: Path) -> int:
+    """One-off privacy migration of the record (trail-privacy-1), run by the daily job before it
+    writes anything: replace every recorded research variant that holds a video link by its
+    opaque id. Returns how many were replaced; 0 once applied (idempotent). The append-only check
+    accepts exactly this change (`check_append_only`), nothing else."""
+    path = root / RESEARCH_FLOOR
+    if not path.exists():
+        return 0
+    data = path.read_bytes()
+    new, replaced = opaque_floor(data)
+    if replaced:
+        path.write_bytes(new)
+    return replaced
+
 
 def _visible_research(repo: Path) -> dict[Key, float | None]:
     """The research tries visible now, each with its train Sharpe if logged.
@@ -317,7 +380,8 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
     """
     out: dict[Key, float | None] = {}
     for r in _variant_rows(repo):
-        key: Key = (r.get("idea", "").strip().lower(), r.get("variant", "").strip().lower())
+        variant = opaque_variant(r.get("variant", "").strip().lower())
+        key: Key = (r.get("idea", "").strip().lower(), variant)
         sharpe = None
         kind, period = r.get("kind", "variant").lower(), r.get("period", "train").lower()
         if kind == "variant" and period == "train":
@@ -339,7 +403,7 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
 def _recorded_research(root: Path) -> dict[Key, float | None]:
     out: dict[Key, float | None] = {}
     for r in _read(root / RESEARCH_FLOOR):
-        key: Key = (r["idea"], r["variant"])
+        key: Key = (r["idea"], opaque_variant(r["variant"]))  # same key before the migration
         sharpe = r.get("sharpe")
         # json reads NaN and Infinity; one such line would switch off the spread of the tries'
         # Sharpes in the deflated Sharpe (max(x, nan) is x).
@@ -489,19 +553,25 @@ def check_append_only(path: Path) -> int:
     def read(blob_id: str) -> bytes:
         return _git(top, "cat-file", "blob", blob_id) if blob_id else b""  # "" = file absent
 
+    # The one sanctioned non-append (trail-privacy-1): the research record's video-link variants
+    # replaced by their opaque ids, which anyone can recompute from the parent's bytes. A child
+    # may start with the parent's bytes or with exactly that redaction of them, nothing else.
+    redacts = rel in {r.as_posix() for r in REDACTED}
+
+    def grew(older: bytes, newer: bytes) -> bool:
+        return newer.startswith(older) or (redacts and newer.startswith(opaque_floor(older)[0]))
+
     changed = 0
     for commit, *parents in graph:
         if all(blob[commit] != blob[p] for p in parents) and blob[commit]:
             changed += 1
         for parent in parents:
-            if blob[parent] != blob[commit] and not read(blob[commit]).startswith(
-                read(blob[parent])
-            ):
+            if blob[parent] != blob[commit] and not grew(read(blob[parent]), read(blob[commit])):
                 raise LedgerTampered(
                     f"{rel}: earlier lines were changed or removed at {commit[:10]}"
                 )
     on_disk = path.read_bytes() if path.exists() else b""
-    if not on_disk.startswith(read(blob[head])):
+    if not grew(read(blob[head]), on_disk):
         raise LedgerTampered(f"{rel}: earlier lines were changed or removed at working tree")
     return changed
 
