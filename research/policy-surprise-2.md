@@ -125,8 +125,17 @@ W109 regime check: dose post-2008 shift +0.14 SD, outcome -0.06 SD, r_break -0.0
 - **Literature facts from memory** (Brooks, Katz and Lustig 2018; the predictability of the
   surprise from prior news, Bauer and Swanson 2023, used only to justify positive-only shifts).
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call)
 
+- **Lead's call (Desktop lead 2026-12-07, after review, reversible by the owner):** W109 counted
+  under W105's mechanism (policy-news drift; +0 mechanisms, +1 gate); W105 counted new (as
+  #410's call). On `main` after R99 (137 mechanisms, 29 tested by a strategy, 103 gates, bar
+  0.10 / 137 = 0.00073): with W105 (+1 mechanism, +1 gate) and W109 (+1 gate), **138
+  mechanisms, 29 tested by a strategy, none passed; 105 gates, six kill-only passes, all six
+  killed by their replications; bar 0.10 / 138 = 0.00072.** W106-W108 (#411-#413) had not
+  merged at review and are not included. The class is closed for daily outcomes (as carded).
+  The carried-dose placebo change (family S k = +19 .. +97 odd, family R own-window exclusion)
+  is accepted: carded in 37a73b48 before any number. The card's proposal follows.
 - **W109 under W105's mechanism (policy-news drift):** +0 mechanisms, +1 gate. Counted from
   `gate-null.md` on `main` at 01:20 UTC (after R99, #405): 137 mechanisms, 103 gates, six
   kill-only passes (all six killed by their replications), bar 0.10 / 137 = 0.00073. With W105

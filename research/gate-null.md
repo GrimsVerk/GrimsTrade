@@ -1633,7 +1633,7 @@ mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passe
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
 0.00072.** Record `policy-surprise-1.md`.
 
-## Count after W109 (policy-surprise-2, 2026-12-08; on `main` after R99 (r99-1, #405), with W105 (#410) pending; desktop run; proposed under W105's mechanism, the lead decides)
+## Count after W109 (policy-surprise-2, 2026-12-08; on `main` after R99 (r99-1, #405), with W105 (#410) pending; desktop run; W109 under W105's mechanism, W105 new, lead's call)
 
 W109 `policy-surprise-drift-hf` (W105's hypothesis re-tested once on a cleaner dose, lead's DEEPER
 call): the same outcome, window, sign, statistic and 253 events as W105, on the USMPD 30-minute
@@ -1645,8 +1645,9 @@ non-FOMC draws (carried dose, own window excluded; median -0.17, SD 0.85, min -1
 gating. Dose acf1 -0.09: no surrogate family. Regime line no flag. Shown cells all abs(t) < 2
 except the day-0 reaction (-2.37, a validity check); without the five largest surprises -1.91
 (step 6, noted only). Power: a drift as large as the day-0 move would give t about -0.5. The
-class is closed for daily outcomes (lead's brief). Downloads 0 bytes; no network. Proposed:
-W109 under W105's mechanism. **On `main` (137 mechanisms, 103 gates after R99): with W105 as
+class is closed for daily outcomes (lead's brief). Downloads 0 bytes; no network. Lead's call
+(Desktop lead 2026-12-07, after review): W109 under W105's mechanism, W105 new; the carried-dose
+placebo change accepted (carded before any number). **On `main` (137 mechanisms, 103 gates after R99): with W105 as
 proposed and W109, 138 mechanisms, 29 tested by a strategy, none passed; 105 gates, six kill-only
 passes (W32, W36, W45, W53, W73, W99), all six killed by their replications; family bar
 p < 0.10 / 138 = 0.00072** (W106-W108 pending in other lanes, not included). Record

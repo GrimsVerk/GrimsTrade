@@ -1895,6 +1895,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (lead's brief): no further surprise series, windows or maturities.
   - Merge order: #418 contains #410 (policy-surprise-1); merge #410 first, or review it inside
     #418.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W109 counted
+    under W105's mechanism (+0 / +1); W105 counted new (#410's call). On main after R99 (137 /
+    29 / 103 / 0.00073): 138 mechanisms, 29 tested by a strategy, 105 gates, six kill-only
+    passes (all killed), bar 0.10 / 138 = 0.00072 (#411-#413 not merged at review, not
+    included). Class closed for daily outcomes. The carried-dose placebo change is accepted
+    (carded before any number).
 
 ## Lane queue (each from `main`)
 
