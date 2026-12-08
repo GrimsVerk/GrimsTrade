@@ -42,6 +42,24 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   `next-steps.md`, "Fetch list for the CoS browser agent". Replaces "manual browser download,
   owner only".
 
+- 2026-12-07 (desktop lead's call after the review of PR #360, built by lane `eng-dryline-1`;
+  reversible by the owner): **Pre-window dry-run line: adopted in principle 2026-12-07 (#360),
+  implemented (PR #376); descriptive only.** For every new single-series gate the dry run passes
+  `pre=gatenull6.pre_window_check(dose, rows, shifts, ts_shift, fit_t)` to `dry_run_line`, which
+  appends one sentence to the #272 line: the dose's mean over the largest-shift span before the
+  first gate row against its gate-row mean (in gate-row SD), the shifted family's median t and the
+  window-rotation (regime-null-1's F1: the dose rotated by k inside the gate rows' own span)
+  median t beside it; a gap of 1 SD or more is marked as a shifted family that may carry the
+  pre-window regime, and when the regime check is computable it says whether the shifted median
+  sits on the side the post-2008 shifts favour. **Never a pass or kill condition, never changes a
+  verdict**; without `pre` the line is byte-identical to the #272 line, so existing callers and
+  old records are unchanged (not re-run). Why: W86's shifted family (all 40 negative, median
+  -1.28) leaned because the dose sat +3.28 SD above its gate-row mean before the window and the
+  shifted calendars paired it with the 2008-09 rows; inside the window (F1) the median is -0.34
+  (`research/regime-null-1.md`). `pre_window_check` reproduces those three numbers exactly on
+  W86 through wide53's own fit. Tests (`tests/test_gatenull6.py`) show wide53's and wide55's
+  verdict code gives byte-identical results with and without the line.
+
 - 2026-12-07 (agents' call under the owner's rule of 2026-12-07, built by lane `eng-ownvol-1`;
   answers the `own_vol_70` forward-record item of ownvol-gap-1, #357): **the reports show
   `own_vol_70`'s fixed-70% stretch apart and count its own-vol record from its first decision
