@@ -205,3 +205,22 @@ Shown cells are reported in the gate row and the record.
   proposed here: +1 gate, +1 mechanism.
 - Do not redo after the fact: no other series, transforms, horizons, controls, return sources or
   country sets once a gate number is seen; shown cells are shown, not gates.
+
+## Amendment (2026-12-08, about 17:50 UTC, before any number; written while coding the reader)
+
+1. **US release date.** The Board's release pages print no "release date" line; each prints
+   "Last update: <date>" and the window "responses were due by <date>". The page went public on
+   release, so its last update is on or after the release: it is used as `d`, which can only
+   date a round too late, never too early. Guard against a page edited long after: if the last
+   update is more than 75 days after the responses-due date, or either date is missing, `d` =
+   the responses-due date + 60 days (later than every release I know of, 3-5 weeks after the
+   due date `[memory]`); if neither is printed, the pre-1997 quarter rule. The dry run prints
+   how many rounds each rule dated.
+2. **Calendar slot** (for the DK sums and the joint bootstrap) = the round's **data quarter**
+   (the US XML quarter; the BoJ API quarter), not the release quarter: each country then has
+   exactly one round per slot and the slots are consecutive. A US and a Japanese round of the
+   same quarter are surveyed within weeks of each other.
+3. **Bootstrap blocks** (4 slots): a target block that holds a Japanese row draws its source
+   start from the slots both countries share (2000 Q2 onward, circular there), so both
+   countries take residuals from the same source quarters; a block of US-only slots (before
+   2000 Q2) draws from the whole US range (circular).
