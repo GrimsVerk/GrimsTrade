@@ -534,6 +534,7 @@ had a `tries.md` row but no `gate-null.md` entry, and summary-30 appended them, 
 complete verdict table of all 125 gates. **Pick bar: N 1,761, N_eff 798, z 4.84** (jkp-bar-1 moved it
 from N 1,448 and z 4.78 by counting its three `search` rows at their stated N; register re-run by
 summary-30: 5,853 distinct tries, N unchanged).
+W123 pending (#495): news-pessimism-day-1, not merged at this recount, so not counted above.
 
 ### Gates and replications (eleven fail; W114 and W117 passed kill-only, then died)
 
