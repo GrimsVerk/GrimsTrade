@@ -8,6 +8,11 @@ its design captured from its own fit (`gatepower.dk_fit`) and turned into a `gat
 the object `panelpower1.batch_stats` fits; gates predicted positive get y -> -y. Rule (d) as
 tally-1 / tally-2.
 
+Correction (tally-6, 2026-12-08): until then `load()` passed `sign(name)` as the y flip, the
+reverse of the convention above, so all nine gates were planted and tested on the mirror side of
+their prediction (tally-3's cached draws in `tally-3/` are those). `flip_of` now gives the stated
+convention; tally-6 re-ran the draws with the same seeds into `tally-6/` (`CACHE_NAME`).
+
 Nothing re-scored, no verdict or count change. Cached files are untrusted downloads: run with
 `python -I`.
 
@@ -61,10 +66,17 @@ SHOW = (0.0, 0.005, 0.01, 0.02, 0.04)
 N_BOOT = 2000
 REC_TOL = 0.005
 FIT_TOL = 1e-8
+CACHE_NAME = "tally-3"  # tally-3's mirror-side draws; tally-6 sets "tally-6" (correct side)
 
 
 def sign(name: str) -> int:
     return SIGN.get(name, 1)
+
+
+def flip_of(name: str) -> int:
+    """y flip of the adapter: the fitter's negative side is the predicted side, so a gate
+    predicted positive gets y -> -y (-1) and a gate predicted negative keeps y (+1)."""
+    return -sign(name)
 
 
 def need(name: str) -> int:
@@ -286,7 +298,7 @@ def load(name: str) -> Gate:  # pragma: no cover - needs the cache
     if len(cells) != len(cap.y):  # rows with a NaN value dropped by the fit
         ok = [src.cell(r) for r in src.rows if src.cell(r)[1] in dz.get(src.cell(r)[0], {})]
         raise RuntimeError(f"{name}: {len(ok)} dose-defined rows, {len(cap.y)} fitted")
-    p, grid = panel_from_capture(cap, cells, dz, sign(name))
+    p, grid = panel_from_capture(cap, cells, dz, flip_of(name))
     gi = (EQUITY + BOND).index(name)
     d = pp.Design(name, p, grid, DEMEANED.get(name, True), src.shifts, [SEED, gi, 1],
                   Path("-"), [SEED, gi, 4], None)  # fmt: skip
@@ -297,7 +309,7 @@ def load(name: str) -> Gate:  # pragma: no cover - needs the cache
 def cache_dir() -> Path:  # pragma: no cover - needs the cache
     import hhcredit1 as hc
 
-    c = hc.cache() / "tally-3"
+    c = hc.cache() / CACHE_NAME
     c.mkdir(parents=True, exist_ok=True)
     return c
 
@@ -368,18 +380,19 @@ def check() -> str:  # pragma: no cover - needs the cache
          "adapter's t is -1 x the gate's; shown here back on the gate's sign).", "",
          "| Gate | rows (record) | DK lags | controls | record t | gate's own fit t | adapter t | "
          "abs diff to own fit | shifted calendars: max abs diff (rows equal) | dose acf1 | "
-         "reproduces |", "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---|"]  # fmt: skip
+         "fitter-side t (side right) | reproduces |",
+         "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---|---|"]  # fmt: skip
     ok_gate: dict[str, bool] = {}
     for name in EQUITY + BOND:
         try:
             g = load(name)
         except Exception as e:  # noqa: BLE001 - a gate that cannot load is dropped (card)
             ok_gate[name] = False
-            L.append(f"| {name} | - | - | - | {RECORD[name][0]:+.2f} | - | - | - | - | - | "
+            L.append(f"| {name} | - | - | - | {RECORD[name][0]:+.2f} | - | - | - | - | - | - | "
                      f"**NO** (load: {type(e).__name__}: {str(e)[:80]}) |")  # fmt: skip
             continue
-        d, s = g.design, sign(name)
-        t_ad = s * d.real_t
+        d, s = g.design, flip_of(name)
+        t_ad = s * d.real_t  # back on the gate's sign (flip is its own inverse)
         rec_t, rec_n = RECORD[name]
         dmax, rows_ok = 0.0, True
         for k in g.src.shifts:
@@ -390,7 +403,10 @@ def check() -> str:  # pragma: no cover - needs the cache
             dmax = max(dmax, abs(s * ta - tk))
             rows_ok &= nk == na
         n0 = len(g5.sub(d.p, 0).keep)
-        ok = (abs(t_ad - g.fit_t) < FIT_TOL and abs(t_ad - rec_t) <= REC_TOL + 1e-9
+        # side check independent of the flip code (tally-6): on the fitter's side the adapter t
+        # carries the sign of -(predicted sign x record t)
+        side_ok = math.copysign(1.0, d.real_t) == -math.copysign(1.0, sign(name) * rec_t)
+        ok = side_ok and (abs(t_ad - g.fit_t) < FIT_TOL and abs(t_ad - rec_t) <= REC_TOL + 1e-9
               and (rec_n is None or n0 == rec_n) and n0 == g.fit_n and dmax < FIT_TOL
               and rows_ok)  # fmt: skip
         ok_gate[name] = ok
@@ -400,7 +416,8 @@ def check() -> str:  # pragma: no cover - needs the cache
         L.append(f"| {name} | {n0:,} ({'-' if rec_n is None else f'{rec_n:,}'}) | {d.p.lags} | "
                  f"{d.p.ctrl.shape[1]} | {rec_t:+.2f} | {g.fit_t:+.6f} | {t_ad:+.6f} | "
                  f"{abs(t_ad - g.fit_t):.1e} | {dmax:.1e} ({'yes' if rows_ok else 'NO'}; "
-                 f"{len(g.src.shifts)} shifts) | {acf:+.2f} | "
+                 f"{len(g.src.shifts)} shifts) | {acf:+.2f} | {d.real_t:+.4f} "
+                 f"({'yes' if side_ok else 'NO'}) | "
                  f"**{'yes' if ok else 'NO'}** |")  # fmt: skip
     (cache_dir() / "check-ok.json").write_text(json.dumps(ok_gate))
     # check E: equity pairs sharing a calendar
