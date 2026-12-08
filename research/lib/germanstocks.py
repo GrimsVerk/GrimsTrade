@@ -165,7 +165,7 @@ def parse_sheet(
 
 
 def read_workbook(path: Path, exchange: str, log: ParseLog) -> list[Series]:
-    import xlrd  # local: only the CLI needs it
+    import xlrd  # type: ignore[import-untyped]  # local: only the CLI needs it
 
     wb = xlrd.open_workbook(str(path))
     out: list[Series] = []
@@ -662,14 +662,14 @@ def audit(data_dir: Path, out_dir: Path, sample: int = 20, seed: int = 20261208)
         s = f.series[f.home]
         for k in s.prices:
             cap_months += 1
-            c = s.capital.get(k // 12)
-            if c is not None and c > 0:
+            cap = s.capital.get(k // 12)
+            if cap is not None and cap > 0:
                 cap_cover += 1
         for y in {k // 12 for k in s.prices}:
-            c = s.capital.get(y)
+            cap = s.capital.get(y)
             ks = [k for k in s.prices if k // 12 == y]
-            if c and ks:
-                by_year_caps[y].append((s.prices[max(ks)] * c, f.name))
+            if cap and ks:
+                by_year_caps[y].append((s.prices[max(ks)] * cap, f.name))
     terc_of: dict[tuple[str, int], int] = {}
     for y, lst in by_year_caps.items():
         lst.sort()
@@ -766,10 +766,10 @@ def audit(data_dir: Path, out_dir: Path, sample: int = 20, seed: int = 20261208)
     }
     mism = []
     for code, nt in notes.items():
-        f = firms.get(code.split("/")[0])
-        if f is None:
+        firm_ = firms.get(code.split("/")[0])
+        if firm_ is None:
             continue
-        have = set(f.series)
+        have = set(firm_.series)
         marked = set(nt.exchanges)
         if have != marked:
             mism.append(code)
@@ -781,8 +781,8 @@ def audit(data_dir: Path, out_dir: Path, sample: int = 20, seed: int = 20261208)
             continue
         # firm level: the last quote over all exchanges, so a move to another exchange (class 7)
         # is not a firm exit; it is counted at series level below
-        nt = notes.get(f.name)
-        cls, info = classify_exit(nt, last // 12, False)
+        note_ = notes.get(f.name)
+        cls, info = classify_exit(note_, last // 12, False)
         exits.append({"firm": f.name, "last": last, "home": f.home, "cls": cls, **info})
     # class 7 at series level: home series ends (> GAP months before STOP) but the firm goes on
     moved_series = sum(
@@ -914,8 +914,8 @@ def audit(data_dir: Path, out_dir: Path, sample: int = 20, seed: int = 20261208)
     jumps = matched = 0
     for f in firms.values():
         p = f.home_prices
-        nt = notes.get(f.name)
-        note_years = {int(y) for y in YEAR_RE.findall(nt.text)} if nt else set()
+        note_ = notes.get(f.name)
+        note_years = {int(y) for y in YEAR_RE.findall(note_.text)} if note_ else set()
         for k in p:
             if k - 1 in p and abs(math.log(p[k] / p[k - 1])) > 0.7:
                 jumps += 1

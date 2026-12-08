@@ -2520,7 +2520,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     pass, above all the unrecorded-exit share (C5) and the delisting-return sensitivity (C3, I2).
 
 - DONE german-audit-1 (coverage audit, no card, no try; `research/german-audit-1.md`, parser
-  `research/lib/germanstocks.py`, PR see branch `german-audit-1`): ran the german-lit-1 checklist
+  `research/lib/germanstocks.py`, PR #437): ran the german-lit-1 checklist
   on the owner's hand-downloaded files (hashes match; counts only, no return computed).
   **NO-GO; `german-mom-1871` parked.** The database is survivor-built: 1,275 firms, only 143
   endings before 1914-03 (5 in the 1870s); 0 of 141 Berlin firms first quoted in 1872 end within
@@ -2531,6 +2531,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   record.
   - Reopen only with a source for the missing failures (1870s-1880s firm lists joined to these
     prices), a hand-collection project.
+  - Lead's calls (Desktop lead 2026-12-07, at review): NO-GO accepted; sketch parked; reopen
+    only with a source for the failed 1870s/1880s firms (hand collection); the Leipzig June-1914
+    gap (107 series in June, none in July) is noted for any future use of these files.
 
 ## Lane queue (each from `main`)
 

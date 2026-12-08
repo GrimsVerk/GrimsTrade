@@ -57,6 +57,16 @@ last price, class 5 at -100%, class 9 at -30%), optimistic (3, 4, 9 at 0%, 5 at 
 pessimistic (3, 4 at -30%, 5 and 9 at -100%), classes 2 and 6 at their documented terms. It
 would apply to 143 exits, 104 of them class 9; it cannot repair firms that are not in the data.
 
+**Lead's calls (Desktop lead 2026-12-07, at review 2026-12-08):** NO-GO accepted; the sketch
+`german-mom-1871` stays parked. It is reopened only with a source for the failed firms of the
+1870s and 1880s (a hand collection joined to these prices, see "What would change the verdict").
+The Leipzig June-1914 gap (H2: 107 series in 1914-06, none in 1914-07) is noted for any future
+use of these files. Fresh review re-ran B5 and C5 from the files with this code (same numbers,
+`audit.json` byte-identical) and an independent raw `xlrd` scan: every text cell has the shape
+digits-comma-digits and converts, no placeholder column holds a value, no data row is skipped,
+and all 145 Berlin columns first quoted in 1872 hold at least 24 month-ends in 1873-1877, so
+the 0% is not a parser artefact.
+
 ## Results by checklist item
 
 ### A. Intake
