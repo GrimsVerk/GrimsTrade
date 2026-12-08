@@ -2020,10 +2020,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   counting proposal: W107 new (reviewer option W46's mechanism).
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W107 counted
     as a new mechanism (insiders' private information on corporate cash flows; distinct from
-    W46 `ipo-heat`'s issuance timing): +1 mechanism, +1 gate. On main after #405 R99 and #411
-    W106 / R106 (138 mechanisms, 105 gates; #410 not merged): 139 mechanisms, 29 tested by a
-    strategy, 106 gates, six kill-only passes (all killed by their replications), bar
-    0.10 / 139 = 0.00072.
+    W46 `ipo-heat`'s issuance timing): +1 mechanism, +1 gate. On main after #405 R99, #411
+    W106 / R106 and #416 bsv-bar-1 (139 mechanisms, 30 tested, 105 gates; #410 not merged): 140
+    mechanisms, 30 tested by a strategy, 106 gates, six kill-only passes (all killed by their
+    replications), bar 0.10 / 140 = 0.00071.
   - Raw SEC data sets cached at `<cache>/sec/insider-tell-1/2026-12-08/` (2006q1 .. 2025q3); not
     pinned in `snaps.py` (no other lane reads them). `research/lib/insidertell1_fetch.py` holds
     the contact-file reader (`read_contact`) a BLS lane can reuse.
