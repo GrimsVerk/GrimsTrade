@@ -278,11 +278,10 @@ listed under "Still open".
   company debt falling due soon (W116), industrial production as first printed outside the US
   (W118) and the left share of cabinet seats across 18 markets (W121). European business and
   consumer surveys passed kill-only (W114 consumer, W117 industry): **W114 and W117 were one
-  survey-confidence signal; W117 was killed by its replication (R117, #491); W114's replication
-  (R114, #480) is running.** Low power is the honest caveat for the daily FOMC designs (#418).
-- **Borrowed ideas: 146 mechanisms counted, 30 tested by a strategy, none passed; 123 gates,
-  nine kill-only passes: eight killed by their own replication, W114 waiting for its
-  replication (R114)** (many gates can only kill an idea, never
+  survey-confidence signal; both were killed by their replications (R114, R117)** (#480, #491),
+  and Japan's TANKAN survey in the same design failed (W122, #492). Low power is the honest caveat for the daily FOMC designs (#418).
+- **Borrowed ideas: 146 mechanisms counted, 30 tested by a strategy, none passed; 125 gates,
+  nine kill-only passes, all nine killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
   -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
@@ -304,9 +303,10 @@ listed under "Still open".
   (European Commission consumer and industry confidence before lower 12-month returns in 11
   European markets, 2006-2025: DK t -4.67 and -4.91, rank 1 of 41, at the 0.4th and 0.1st
   percentile of a null that redraws all countries together; #461, #482), one signal, as their
-  doses correlate +0.65 (#487); R117 on 16 other European countries t -2.02, rank 15 (#491);
-  R114 is running (#480). The first seven passes in 123 gates, each at a rank p near 0.024, are
-  about what chance gives, and replication caught each one decided so far. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  doses correlate +0.65 (#487); R114 on 16 other European countries t -2.10, rank 1, but only
+  at the 5.8th percentile of the joint null (#480), and R117 on the same countries t -2.02, rank
+  15 (#491). The first seven passes in 125 gates, each at a rank p near 0.024, are about what
+  chance gives; W114 and W117 were one signal; replication caught every one. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -491,7 +491,8 @@ listed under "Still open".
   `sentiment-eu` (#461, new), W115 `lending-standards` (#476, new), W116 `maturity-wall` (#471,
   new), W117 `ec-industry` (#482, W114's mechanism) with R117 (#491), W118 (W83's design
   outside the US, #475, W83's mechanism), W120 `fed-record-tone` (#478, W105's mechanism) and
-  W121 `partisan-xc` (#493, new); each counting by
+  W121 `partisan-xc` (#493, new), W122 `tankan-xc` (#492, W114's mechanism) and R114 (#480);
+  each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
   but W53, W73, W99, W111, W114 and W117 failed at the gate. W119 is held for fraud-revelation-1
@@ -513,29 +514,28 @@ listed under "Still open".
 
 ## Verdicts of 2026-12-08 (desktop lead, evening, #450-#493)
 
-In plain words: eleven new tests of borrowed ideas reached `main`. Nine failed outright. Two
+In plain words: thirteen new tests of borrowed ideas reached `main`. Eleven failed outright. Two
 passed the kill-only gate, both on the European Commission's business and consumer surveys: in
 2006-2025, months of high confidence came before lower stock returns over the next year in 11
 European markets (W114 consumer confidence, W117 industry confidence). They are one signal, not
-two: the two surveys move together. W117's
-replication on 16 other European countries failed, so W117 is dead; W114's replication (R114) is
-running. Neither pass came near the bar. The rest re-checked old results (all stand), found or
+two: the two surveys move together. Both replications on 16 other European countries failed,
+so both are dead, and Japan's own business survey in the same design failed too. Neither pass
+came near the bar. The rest re-checked old results (all stand), found or
 described data, and tidied the record: a plain-words guide and an index of every record, a
 mechanical recount of the headline counts, and a held copy of the old price bars.
 
-The desktop lead merged 34 PRs after summary-29 (#449): #450-#463, #465, #466, #468-#472,
-#474-#476, #478, #479, #481, #482, #484, #486-#488, #491 and #493 (#465 is the one-commit copy
-of #464, closed unmerged). **Counts, recounted with `research/lib/ledgerconsistency1.py` (#466)
+The desktop lead merged 36 PRs after summary-29 (#449): #450-#463, #465, #466, #468-#472,
+#474-#476, #478-#482, #484, #486-#488 and #491-#493 (#465 is the one-commit copy of #464, closed
+unmerged). **Counts, recounted with `research/lib/ledgerconsistency1.py` (#466)
 in "Count after summary-30" (`gate-null.md`): 146 mechanisms, 30 tested by a strategy, none
-passed; 123 gates; nine kill-only passes, eight killed by their replications, W114 open (R114,
-#480, running); family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z 3.20).** The gate PRs
-landed without count sections (lead's call at #466); four gates (W112, W114, W117, W121) had a
-`tries.md` row but no `gate-null.md` entry, and summary-30 appended them, with a fresh complete
-verdict table of all 123 gates. **Pick bar: N 1,761, N_eff 798, z 4.84** (jkp-bar-1 moved it
+passed; 125 gates; nine kill-only passes, all nine killed by their replications; family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z 3.20).** The gate PRs
+landed without count sections (lead's call at #466); five gates (W112, W114, W117, W121, W122)
+had a `tries.md` row but no `gate-null.md` entry, and summary-30 appended them, with a fresh
+complete verdict table of all 125 gates. **Pick bar: N 1,761, N_eff 798, z 4.84** (jkp-bar-1 moved it
 from N 1,448 and z 4.78 by counting its three `search` rows at their stated N; register re-run by
 summary-30: TRIESCOUNT distinct tries, N unchanged).
 
-### Gates and replications (nine fail; W114 and W117 passed kill-only, W117 then died)
+### Gates and replications (eleven fail; W114 and W117 passed kill-only, then died)
 
 - **cfo-survey-1 (#462): W112 `cfo-survey` fails.** Finance chiefs' expected one-year S&P 500
   return (the CFO Survey, each wave dated by its own release) before the next year's US excess
@@ -559,7 +559,10 @@ summary-30: TRIESCOUNT distinct tries, N unchanged).
   effective N is about 27 country-years: p about 0.004, far above the bar. New mechanism:
   consumer sentiment as a contrarian predictor of country returns (not `gap`'s, where low
   sentiment is bearish). sentiment-eu-vintage-1 (#484) re-ran it on the balances as printed in
-  each month's press release: unchanged (t -4.72); moot once R114 decides.
+  each month's press release: unchanged (t -4.72); moot after R114. **sentiment-eu-rep-1 (#480):
+  R114 kills it.** W114's design frozen on 16 EC survey countries W114 and the paper never used:
+  t -2.10 with the predicted sign and rank 1 of 41 calendars, but at the 5.8th percentile of the
+  joint null, which misses the kill condition; W114 is dead.
 - **ec-industry-1 (#482): W117 `ec-industry` passes kill-only; ec-industry-rep-1 (#491): R117
   kills it.** The Commission's industry confidence in W114's design: t -4.91, rank 1 of 41, 0.1st
   percentile of the joint null, 11 of 11 countries with the predicted sign; weak or reversed in
@@ -571,8 +574,12 @@ summary-30: TRIESCOUNT distinct tries, N unchanged).
 - **sentiment-joint-null-1 (#487): one signal.** Calibrated nulls for the regression with both
   doses: consumer confidence adds nothing beyond industry (21st percentile); industry beyond
   consumer is borderline (5.1st percentile of the joint null), so not established. **W114 and
-  W117 were one survey-confidence signal; W117 was killed by its replication (R117); W114's
-  replication (R114) is running** (the lead's wording at #487, waiting for R114 to merge).
+  W117 were one survey-confidence signal; both were killed by their replications (R114, R117)**
+  (the lead's wording at #487).
+- **tankan-xc-1 (#492): W122 `tankan-xc` fails.** W117's design on Japan's TANKAN
+  large-manufacturer business-conditions index as first published, 1981-2024: b -0.33 % a month
+  per SD with the predicted sign, NW t -1.30, rank 19 of 41, 19th percentile of the phase null.
+  Under W114's mechanism; that mechanism has no live gate.
 - **lending-standards-1 (#476): W115 `lending-standards` fails.** Net tightening of bank lending
   standards (the Board's senior loan officer survey, US 1990-2025, and the Bank of Japan's
   survey, 2000-2025, each dated by its release) before the next quarter's excess return: b -1.02
@@ -664,8 +671,9 @@ summary-30: TRIESCOUNT distinct tries, N unchanged).
   draws). The calibrated evidence is the joint-null percentile, not the t.
 - **A gate's first release and today's vintage can disagree** (#471): on the archived Z.1 rows
   the same gate moves from t -0.26 (real time) to -2.05 (today's values).
-- **Label a gate row with its gate id.** W121's `tries.md` row starts with the card label PX1,
-  so the recount's check for gates without a `gate-null.md` entry did not see it (summary-30).
+- **Label a gate row with its gate id.** W121's and W122's `tries.md` rows start with the card
+  labels PX1 and TK1, so the recount's check for gates without a `gate-null.md` entry did not see
+  them (summary-30).
 
 ## Verdicts of 2026-12-08 (desktop lead, late afternoon, #425, #436, #441, #443-#448)
 
@@ -2459,10 +2467,10 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #493): this summary (summary-30, #494); gates
-  and replications R114 (#480, W114's replication), W119 `fraud-revelation` (#477), the TANKAN
-  gate (#492), news pessimism (#495) and Beige Book tone (#497); methods gate-power-2 (#489) and
-  tally-7 (#490); engineering #467, #473, #483, #485 and #496. #337-#493 are merged and folded,
+- Open at the time of writing (2026-12-08, after #480 and #492): this summary (summary-30, #494);
+  gates W119 `fraud-revelation` (#477), news pessimism (#495) and Beige Book tone (#497);
+  methods gate-power-2 (#489) and tally-7 (#490); engineering #467, #473, #483, #485 and #496.
+  #337-#493 are merged and folded,
   except #398, #427, #435, #442 and #464 (closed unmerged; their one-commit copies #430, #444,
   #439, #445 and #465 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
