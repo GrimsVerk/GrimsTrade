@@ -311,17 +311,27 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"without suspect periods b {-rr.nosus.b:+.4f} (t {-rr.nosus.t:+.2f}, {rr.nosus.n} rows).",
         "- Shift placebo t by k: " + ", ".join(
             f"{k} {-t:+.2f}" for k, t in zip(rg.shifts, rr.shift_t, strict=True)) + ".",
-        f"- **Verdict by the card: {rr.verdict}.**", "",
+        f"- **Verdict by the card: {verdict_text(rr.verdict)}.**", "",
         "Shown, not gating (sign-adjusted; (c) is narrow money `narrowm`; (j) counts countries "
         "whose own money slope is positive):", "", "| Cell | Result |", "|---|---|",
     ]  # fmt: skip
     for lab, txt in jg.shown(rg, y, z, zn, dp, None, hyper, bond):
         lab = lab.replace("second form: c(t) minus mean c(t-10..t-1)", "narrow money")
         lab = lab.replace("negative own slope", "positive own money slope")
+        lab = lab.replace(FEEDBACK_OLD, FEEDBACK_NEW)
         rlines.append(f"| {lab} | {flip_signs(txt) if not lab.startswith('(j)') else txt} |")
     rlines.append("")
     (RESULTS / "money-growth-jst.md").write_text("\n".join(rlines))
     print("\n".join(rlines))
+
+
+FEEDBACK_OLD = "feedback: z(t) on y(t), y(t-1)"
+FEEDBACK_NEW = "feedback, lag-shifted: d(s) on y(s+1) (first) and y(s) (second)"
+
+
+def verdict_text(v: str) -> str:
+    """jstgates1's verdict, written for its -d feed, in money-growth terms."""
+    return v.replace("b >= 0", "b <= 0 for money growth (wrong sign)")
 
 
 def flip_spread(ts: Sequence[float]) -> str:  # pragma: no cover - formatting
