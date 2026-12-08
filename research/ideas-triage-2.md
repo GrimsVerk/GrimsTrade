@@ -153,6 +153,14 @@ Where it stands (records and branches read by 21:50 UTC):
    card before new data (P19 once on disk, the Swedish monthly files once hand-downloaded, or
    the German or other national firm-level sets).
 
+## Lead's call (2026-12-08, after review)
+
+R117, `partisan-xc` and `tankan-xc` are launched now. `beige-book-tone` waits. Counting is
+decided on each card by one rule: if the card's economic channel is the same as an earlier
+gate's, the test counts under that gate's mechanism; otherwise it is new. The open counting
+questions above (`partisan-xc` new or W27's; `beige-book-tone` new, W105's or W36's) are settled
+that way on the card, before any number.
+
 ## Inputs read
 
 `ideas-triage-1.md`, `ideas.md`, `INDEX.md` (records list), `data-value-1.md`, `inputs-map-1.md`
