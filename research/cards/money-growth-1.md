@@ -2,7 +2,7 @@
 
 Lane `money-growth-1` (WIDER, desktop lead 2026-12-08; a new input class as a continuous dose,
 the owner's theme "money supply"; inputs-map-1's sketch 4, PR #408). Written 2026-12-08
-(00:45-01:05 UTC), **before any dose value was printed and before any dose-outcome number was
+(00:30-00:44 UTC; pushed 4922e7d at 00:44:47 UTC, the first commit of branch `money-growth-1`), **before any dose value was printed and before any dose-outcome number was
 computed**. Gate id **W106** (given by the lead; no branch or record used W106 at launch); its
 replication is **R106**, run whatever W106 shows (the brief asks for it as the R-leg).
 
