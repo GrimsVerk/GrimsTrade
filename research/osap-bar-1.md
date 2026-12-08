@@ -116,11 +116,11 @@ Logged in `research/tries.md` (idea `osap-bar-1`, 11 rows):
   the paper (its own quality grades over predictors and placebos: 184 good, 58 fair, the rest distant, lacking data or ungraded). Equal-weighted small-stock portfolios are
   the ones least tradable and most costly.
 - **Costs are a fixed haircut by class, not measured.** No stock-level turnover is available
-  (the firm-level files need CRSP). The levels follow Novy-Marx and Velikov (2016) and Chen and
+  (the firm-level files need a commercial database). The levels follow Novy-Marx and Velikov (2016) and Chen and
   Velikov (2023) as remembered, not re-read; for equal-weighted small-stock portfolios they are if
   anything kind. No netting across signals in C1/C2 (harsh to the combination). The gross numbers
   bound the question: even gross, nothing reaches 3.27.
-- **Survivorship and data.** OSAP is built from CRSP/Compustat by its authors (delisting handling
+- **Survivorship and data.** OSAP is built from commercial databases by its authors (delisting handling
   is theirs, not checked here). Returns are as published in release 2026.10; earlier releases
   differ slightly.
 - **Hindsight in the signal list.** The 212 are the signals published, refereed and chosen for

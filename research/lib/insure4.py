@@ -2,11 +2,11 @@
 
     uv run python -I research/lib/insure4.py   # needs insure-3's raw files in the data cache
 
-Rule: when `tsmom12` (the record's rule, on the S&P 500 total return) says in, hold CBOE's PPUT
+Rule: when `tsmom12` (the record's rule, on the S&P 500 total return) says in, hold P10's PPUT
 (the index plus a 5% out-of-the-money monthly put) instead of the plain total return; when it says
 out, bills. Switches at the decision Friday's close, at PPUT's index level; 2 bps a side.
 Compared with holding, `tsmom12` and PPUT alone on insure-3's window and falls; paired Sharpe test
-against `tsmom12` with a stationary block bootstrap. Raw levels stay in the cache (CBOE terms);
+against `tsmom12` with a stationary block bootstrap. Raw levels stay in the cache (P10 terms);
 only statistics go to research/results/insure-4.md. Nothing after 2025-10-31 is parsed.
 tries.md rows are written once.
 """

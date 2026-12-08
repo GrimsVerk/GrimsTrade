@@ -150,7 +150,7 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
 
 - WIDER: S3 durables share (Yogo 2006) **dropped** (lead's call after review: W97's result, a
   slow level whose sign turns after 2001 and in the detrended and quarterly forms, argues against
-  spending a gate on the composition class again). A cross-country housing-starts panel (OECD)
+  spending a gate on the composition class again). A cross-country housing-starts panel (publisher A)
   only if a lead appears; none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, detrending lengths,
   frequencies, vintages or housing aggregates.

@@ -4,7 +4,7 @@ Code `research/lib/wide58.py`, one real run. Inputs under `<cache>/wide-58/` (do
 
 ## Dry run (as pushed before the real run)
 
-- IMF IL RGV_REVS World months 1957-01 .. 2025-08 (824); countries-only (GX010) 824
+- publisher B gold holdings World months 1957-01 .. 2025-08 (824); countries-only (GX010) 824
 - dose 1958-04 .. 2025-08: 809 periods, gaps > 1 0; SD 0.0129; on gate rows mean -0.0003, SD 0.0109
 - lag-1 acf 0.968; |end - start| / SD 0.78; surrogate family phase; gating True
 - gate rows 608 (1975-01 .. 2025-08); rows with all 40 shifted doses defined 608

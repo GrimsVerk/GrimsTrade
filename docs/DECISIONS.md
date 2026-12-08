@@ -54,7 +54,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   third-party publishers only after their own terms are read. (4) **Recorded verdicts stand** as
   historical records; none is re-scored. The 22 cached copies of H.15 series equal the Board's release file
   on every day (`research/fred-exit-1.md` section 4); records that read third-party series via
-  FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged there, and
+  FRED (BIS, publishers A-D, Eurostat, publishers E-G) are flagged there, and
   none of the current claims rests on one (W53 and W73, the kill-only passes among them, were
   killed by their replications). W99 is dead already (R99 failed, PR #405); its verdict rested on
   H.8 copies held from FRED and ALFRED, and no W99 re-run is planned. A record whose inputs are
@@ -74,15 +74,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   2026-12-07" where they stand. Data sources: only as robots.txt and the terms allow; otherwise
   another free source or an allowed way; a disallowed use is never kept.
 
-- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **Yale ICF data (International
-  Center for Finance at Yale: London Investor's Monthly Manual, NYSE 1815-1925, St Petersburg)
-  may be used for rule tests.** The owner accepts Yale's terms ("supplied solely for academic
+- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **P1 data (International
+  Center for Finance at P1: London listings, NYSE 1815-1925, St Petersburg)
+  may be used for rule tests.** The owner accepts P1's terms ("supplied solely for academic
   research purposes; any commercial use or redistribution without the authorization of the
-  authors and the International Center for Finance at Yale is prohibited") on these conditions:
+  authors and the P1's publisher is prohibited") on these conditions:
   use is non-commercial research only (fake-money rule tests; only statistics are published);
   raw files are never committed or redistributed (local cache only); every record that uses the
-  data cites Yale ICF as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
-  the owner decides"). The Yale lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
+  data cites P1 as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
+  the owner decides"). The P1 lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
   are queued.
 
 - 2026-12-07 (owner ruling via the Chief of Staff, written down by lane `owner-list-1`): **a
@@ -149,10 +149,10 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   mid-month). Counts unchanged: no try, gate or mechanism.
 
 - 2026-12-07 (lane `eng-runner-1`, agents' call under the owner's 2026-12-07 rule; source
-  change noted for the record): **the ETF bars have no fallback source any more: the Stooq
-  fallback is removed.** Why: `stooq.com/robots.txt` disallows every agent but two search
+  change noted for the record): **the ETF bars have no fallback source any more: the P9
+  fallback is removed.** Why: P9's robots.txt disallows every agent but two search
   engines, and the runner asked it on every run that found no new session at Yahoo (it answered
-  Actions with a bot-check page and never served a stored row: 0 `stooq` lines in
+  Actions with a bot-check page and never served a stored row: 0 P9 lines in
   `data/sources.jsonl`; yahoo-alt-1, `docs/yahoo-alternatives.md`). A disallowed use is not kept.
   Failure policy unchanged (2026-11-25 entry, `run_daily` docstring): Yahoo failing for an ETF is
   one problem line (`SPY: all sources failed: yahoo: ...`), nothing is stored for it, the rest
@@ -235,7 +235,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   Chief of Staff's browser agent, by eye, with no scraping or automated download (owner ruling
   2026-12-07: sites that refuse scripts are read through the browser agent). No allowed scripted
   source existed: BlackRock's terms forbid automated access; Nasdaq's quote API and Data Link are
-  disallowed by robots.txt; the Alpaca account's licence forbids redistribution and feeding its
+  disallowed by robots.txt; the P2 account's licence forbids redistribution and feeding its
   data to AI tools; no US press release was found, and SEC filings show fund distributions only
   in the periodic reports, months later. The figure had first been read from a copy of the issuer
   page fetched by script, which was not an allowed use; that copy is deleted and is not the

@@ -177,7 +177,7 @@ access).** `[first pages of the published PDF]`
   less investment). Factor risk prices fall as market volatility rises. Answers Cederburg et
   al. and Barroso-Detzel (both covered: single-factor vol management fails out of sample and
   after costs).
-- Data: US factors, 1977-01 .. 2020-12 (CRSP/Compustat-built, including HXZ ROE and IA).
+- Data: US factors, 1977-01 .. 2020-12 (built from commercial databases, including HXZ ROE and IA).
 - Out of sample: rolling estimation inside 1977-2020. Survived publication: only 2021-2025 is
   after the sample (5 years). **Pre-sample 1927-1976 is untouched by the paper** for the
   factors the Ken French library has back then (Mkt, SMB, HML, UMD).

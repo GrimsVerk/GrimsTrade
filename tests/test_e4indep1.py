@@ -1,6 +1,7 @@
 """e4-indep-1 data and assembly (research/lib/e4indep1*.py; card research/cards/e4-indep-1.md).
 
-- P15 (publisher D) rectangular files and French country files parse to the right months; "." and -99.99 are gaps.
+- Publisher D rectangular files and French country files parse to the right months; "." and
+  -99.99 are gaps.
 - A gap in the months splits a series into segments; returns are labelled by their end month.
 - A market's scored returns are its counted segments run by pooled-2's frozen monthly code,
   concatenated unchanged; segments too short to count are dropped.

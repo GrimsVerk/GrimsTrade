@@ -20,7 +20,7 @@ record.
   read 2026-12-02 13:13 UTC.
 - FRED series pages `QUSHAM770A` ("Total Credit to Households and NPISHs, Adjusted for Breaks,
   for United States", BIS, % of GDP, quarterly, end of quarter, not seasonally adjusted) and
-  `HDTGPDUSQ163N` (IMF Financial Soundness Indicators, household debt to GDP; **not used**:
+  `HDTGPDUSQ163N` (publisher B Financial Soundness Indicators, household debt to GDP; **not used**:
   short and not BIS).
 - `fredgraph.csv?id=Q<ISO2>HAM770A` for 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter:
@@ -62,7 +62,7 @@ country dummies; the shifted placebo calendars use earlier doses only.
   before 2016Q2 are not as-known**; the "as-known rows only" cell shows the gate without them.
 - **Returns**: Ken French international country returns, block 1 ("Value-Weight Dollar
   Returns"), column `Mkt`, for the 21 French markets (`wide25.parse_block`; -99.99 missing);
-  the **US** from French's US factors, Mkt-RF + RF (CRSP value weight, USD). Months up to
+  the **US** from French's US factors, Mkt-RF + RF (commercial-database value-weight, USD). Months up to
   **2025-10** only (train cut).
 - Markets: the 22 above. Malaysia's French returns end 2001-10 and its credit starts 2006: no
   rows, and it is left out of the demeaning too (it never has a row).

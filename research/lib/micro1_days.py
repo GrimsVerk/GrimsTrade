@@ -2,11 +2,12 @@
 
     .venv/bin/python -I research/lib/micro1_days.py <cache root>
 
-Reads `<cache root>/<P2 minute_dir>/<SYM>/<YYYY-MM>.json` (private dataset P2; the folder comes from
-`<private_dir>/datasets.toml`, `private_dir` from the repo's gitignored `local.toml`) and `<cache root>/coinbase/1m/<pair>/
-<year>/*.json` (downloaded files: untrusted, so this script runs isolated and uses only the
-standard library and numpy) and writes `<cache root>/derived/micro-1/days.csv`, one row per
-asset and day, train period only. Nothing here is committed.
+Reads `<cache root>/<P2 minute_dir>/<SYM>/<YYYY-MM>.json` (private dataset P2; the folder
+comes from `<private_dir>/datasets.toml`, `private_dir` from the repo's gitignored `local.toml`)
+and `<cache root>/coinbase/1m/<pair>/<year>/*.json` (downloaded files: untrusted, so this script
+runs isolated and uses only the standard library and numpy) and writes
+`<cache root>/derived/micro-1/days.csv`, one row per asset and day, train period only. Nothing
+here is committed.
 """
 
 from __future__ import annotations

@@ -5,11 +5,11 @@
 
 Descriptive comparison on the S&P 500, 1986-07-01..2025-10-31: holding the total return,
 `tsmom12` on it (trend_tune.paper, exactly the record's rule; idle cash at bills, and at 0 as a
-check), CBOE's PPUT (5% out-of-the-money monthly puts on the index) and a 50/50 of trend and
+check), P10's PPUT (5% out-of-the-money monthly puts on the index) and a 50/50 of trend and
 PPUT rebalanced each month. Measures per card: CAGR, Sharpe above bills, worst loss, the loss in
 each 15% fall (insure-1's zigzag), the insurance cost (CAGR gap to holding / mean loss avoided per
 fall) and insure-1's pooled premium. Side table: PUT, BXM, CLL, VXTH on their own windows.
-Raw index levels stay in the data cache (CBOE terms); only statistics go to
+Raw index levels stay in the data cache (P10 terms); only statistics go to
 research/results/insure-3.md. Nothing after 2025-10-31 is parsed. tries.md rows are written once.
 """
 

@@ -10,7 +10,7 @@ Futures (TFF) futures-only zips (`cftc/tff/`): E-mini S&P 500 (13874A) 2006-06-1
 (097741), dollar index (098662), Eurodollar (132741) and S&P 500 annual dividend index (43874A,
 from 2017-06-27) by name and count; the TFF column names (`Dealer_`, `Asset_Mgr_`,
 `Lev_Money_`, `Other_Rept_`, `NonRept_Positions_Long_All` / `_Short_All`); and file names in
-the cache (`yahoo-1d/2026-11-12/`, `blockchain-com/`, `cboe/`, `fred/api/latest/`). Gate ids
+the cache (`yahoo-1d/2026-11-12/`, `blockchain-com/`, `p10/`, `fred/api/latest/`). Gate ids
 **W88** and **W89** (reserved by the lead for this lane); **W89 is not used** (below).
 
 ## Fields
@@ -83,7 +83,7 @@ T+3; outcomes start at the first bar dated >= T+7).
   return.
 - **N6 `event-pressure`** (sleep science: Borbely's two-process model, homeostatic pressure
   builds and is discharged in sleep; object: the two-process model's fast and slow components).
-  The ratio of 9-day to 30-day implied volatility (Cboe VIX9D / VIX, cached) is the price of
+  The ratio of 9-day to 30-day implied volatility (P10 VIX9D / VIX, cached) is the price of
   very near-term event risk; claim: when near-term pressure is high, SPY earns a higher return
   over the next four weeks (a short-dated crash premium, b > 0). Outcome: SPY return.
 - **N7 `treasury-cushion`** (hematology: blood banks hold days of supply, and a shortage or glut
@@ -158,7 +158,7 @@ inventory risk). **W89 is not used**: no other candidate scores above 3, and the
   bar dated >= T+7 (wide-11's timing), after the release.
 - **Prices**: Yahoo daily files cached 2026-11-12 (`yahoo-1d/2026-11-12/`), adjusted close of SPY,
   QQQ, TLT, BTC-USD, read to 2025-10-31. **No new request to any Yahoo host** (lead's rule of
-  2026-12-07); only these cached files. Cboe `VIX_History.csv` (cached 2026-11-12) for one shown
+  2026-12-07); only these cached files. P10 `the P10 VIX file` (cached 2026-11-12) for one shown
   cell.
 - Code: `research/lib/wide54.py`, reusing `wide53.py`'s helpers (price windows, controls, TFF
   parsing, net share, gate run) so the design is W86's with the dose swapped.

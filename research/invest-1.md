@@ -12,7 +12,7 @@ rule, and how many independent decades does any answer rest on?
 
 Monthly, decisions at each month end `t`, the new weights earn month `t+1`.
 
-- **Stocks:** US market total return, Ken French `Mkt-RF + RF` (CRSP value-weighted,
+- **Stocks:** US market total return, Ken French `Mkt-RF + RF` (commercial-database value-weighted,
   month-end to month-end), 1926-07 onward.
 - **Bonds:** a constant-maturity 10-year par Treasury, return computed from yields:
   `r = y(t-1)/12 + price change of a 10-year par bond (coupon y(t-1)) repriced at y(t) with

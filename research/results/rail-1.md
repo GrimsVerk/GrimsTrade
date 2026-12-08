@@ -1,6 +1,6 @@
 # rail-1: crash insurance and own-vol on US railroad stocks 1857-1870
 
-Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. NBER m11005 (Macaulay 1938), price index, no dividends, cash at 0. Log points = 100 x natural log, rule minus holding unless said otherwise.
+Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. publisher D m11005 (Macaulay 1938), price index, no dividends, cash at 0. Log points = 100 x natural log, rule minus holding unless said otherwise.
 
 ## Before scoring (card): sampling and autocorrelation
 

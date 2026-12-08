@@ -3,10 +3,10 @@
 Lane `wide-57` (WIDER, desktop lead, run 7-10 Dec 2026), written 2026-12-07 (14:55-14:59 UTC by the commit clock; first pushed a507ba8 at 14:59 UTC, header time fixed after, no rule text changed;
 pushed in the first commit of branch `wide-57`), **before any price, return, variance, dose or
 dose-outcome number was read or computed**. What had been read: coverage only (first dates and
-row counts, no value): Cboe `VIX_History.csv` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
-CLOSE) and `VVIX_History.csv` (from 2006-03-06, columns DATE, VVIX), cached 2026-11-12; Yahoo
+row counts, no value): P10 `the P10 VIX file` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
+CLOSE) and `the P10 VVIX file` (from 2006-03-06, columns DATE, VVIX), cached 2026-11-12; Yahoo
 daily files cached 2026-11-12 for SPY (from 1993-01-29), EFA (2001-08-27), EEM (2003-04-14);
-file names in `fred/api/latest/` (BAA10Y, T10Y3M, ...), `blockchain-com/`, `cboe-pc/`,
+file names in `fred/api/latest/` (BAA10Y, T10Y3M, ...), `blockchain-com/`, `p10-ratio/`,
 `cftc/tff/`. Gate ids **W93** and **W94** (reserved by the lead for this lane); **W94 is not
 used** (below).
 
@@ -48,7 +48,7 @@ held asset unless said otherwise; every dose uses only bars dated on or before t
   1965 maximum-likelihood b-value, which for magnitudes M = log10 x is the Hill estimator of the
   tail exponent of x). Dose: the Hill index xi(T) of the 25 largest positive daily log changes of
   the VIX close among the 252 bars ending at T (xi = 1 / b in natural-log units: a larger xi, a
-  heavier upper tail, a lower b-value). Data: Cboe VIX history (cached). Two opposite readings:
+  heavier upper tail, a lower b-value). Data: P10 VIX history (cached). Two opposite readings:
   seismology's (a falling b-value precedes the large event: a public crash warning, b < 0,
   fails F1) and the **jump-tail risk premium** (investors are paid for bearing the risk of large
   fear jumps; Bollerslev and Todorov 2011, Bollerslev, Todorov and Xu 2015, samples to about
@@ -97,7 +97,7 @@ held asset unless said otherwise; every dose uses only bars dated on or before t
   of the 30-year yield (`^TYX`, cached) in 252 bars; a heavier tail of yield jumps, a higher term
   premium, a higher TLT return (b > 0). Closest: wide-18 P2.
 - **A12 `putcall-flicker`** (ecology: flickering). Dose: the bimodality coefficient of the daily
-  total put-call ratio (Cboe, cached) in a trailing 26 weeks; read as sentiment flipping before a
+  total put-call ratio (P10, cached) in a trailing 26 weeks; read as sentiment flipping before a
   turn. Closest: wide-20's put-call and sentiment ground.
 
 ## Score (wide-11's filters F1 and F2, wide-10's six points; before any number)
@@ -134,7 +134,7 @@ brief names are F2 fails in this repo, and the record has run or dismissed each 
 
 ## Data (cached on the desktop; no download)
 
-- Cboe `VIX_History.csv` and `VVIX_History.csv` (`cboe/2026-11-12/`), read to 2025-10-31.
+- P10 `the P10 VIX file` and `the P10 VVIX file` (the held P10 folder (2026-11-12)/`), read to 2025-10-31.
   The VIX close of day d is known at d's close (decision at T's close, outcome starts at the next
   bar's close, as the gym's next-open fill or later).
 - Yahoo daily files cached 2026-11-12 (`yahoo-1d/2026-11-12/`): adjusted close of SPY, EFA, EEM,

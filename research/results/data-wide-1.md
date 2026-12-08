@@ -70,7 +70,7 @@ Snapshot `2026-11-19`: 4,117 failures and assistance transactions, 1934-04-19 ..
 - Missing assets 154, missing cost 637.
 - Longest gap between failures since 1990: 952 days (2004-06-25 .. 2007-02-02).
 
-## 7. IMF PortWatch daily chokepoint transits
+## 7. publisher B's port-call tracker daily chokepoint transits
 
 Snapshot `2026-11-19`: 80,528 rows, 28 chokepoints.
 

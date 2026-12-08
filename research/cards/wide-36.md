@@ -2,7 +2,7 @@
 
 Lane `wide-36` (WIDER, cross-field), written 2026-12-02 (UTC) **before any value of the tested
 data was read** (card pushed first; the commit time is in git). From wide-35's candidate K3
-(`research/wide-35.md` on branch `wide-35`, PR #275), parked there because monthly OECD CLI
+(`research/wide-35.md` on branch `wide-35`, PR #275), parked there because monthly publisher A CLI
 dating is unreliable; here the dose comes from annual JST real GDP, which has a fixed, stated lag.
 
 Gate id **W62**, replication **R62**. `main`'s `gate-null.md` ends at W59 (W60 unused there);
@@ -65,7 +65,7 @@ average correlation among stocks predicts higher market excess returns (aggregat
 with correlation); Kose, Otrok and Whiteman (AER 2003) and Kose, Otrok and Prasad (2012), a world
 business-cycle factor that waxes and wanes; Christoffersen, Errunza, Jacobs and Langlois (RFS
 2012), falling diversification benefits as correlations rise; Ikeda, Aoyama and Yoshikawa (2013,
-RIETI DP), Kuramoto order parameter of Hilbert phases of GDP growth for OECD countries (rising
+RIETI DP), Kuramoto order parameter of Hilbert phases of GDP growth for publisher A countries (rising
 synchronisation; descriptive, no returns).
 
 **Predicted sign: b > 0** (higher order parameter in year t, higher world-average excess return

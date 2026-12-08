@@ -140,7 +140,7 @@ kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; fami
 - **DEEPER**: R76 as its own carded gate on the par countries (JP, SE, DE, NO, every leg priced as
   par; carry = coupon accrual minus cash, no roll-down) with the S-null condition, card first and
   written knowing W76's result (so it is a confirmation test on markets W76 did not use, not a
-  replication of a pass); its weakness is the Riksbank benchmark switches.
+  replication of a pass); its weakness is the P11 benchmark switches.
 - **DEEPER (method)**: why the DK t is oversized on relative 12-month outcomes with four
   countries (S null 18.7% past |2| here vs 5.3% for W70, a different dose on seven countries); a cross-section-size grid with
   the shared-phase null, before any more four-country panel gates.

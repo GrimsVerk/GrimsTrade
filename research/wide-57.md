@@ -3,7 +3,7 @@
 Lane `wide-57` (WIDER, desktop lead, run 7-10 Dec 2026), 2026-12-07 (UTC, about 14:55-15:15).
 Branch `wide-57` (from `main` 94f8c35), PR #370 into `main`. Research only: fake money, keyless
 public data, no change to the gym, the daily runner or the live strategies. Train only: nothing
-after 2025-10-31 read. **No download**: every input came from the desktop cache (Cboe VIX and
+after 2025-10-31 read. **No download**: every input came from the desktop cache (P10 VIX and
 VVIX histories cached 2026-11-12; the Yahoo daily file of SPY cached 2026-11-12, read as cached:
 **no new request to any Yahoo host**, by the lead's rule of 2026-12-07). CPU only, one process,
 well under 1 GB.
@@ -18,8 +18,8 @@ well under 1 GB.
 - Output [`results/fear-quake.md`](results/fear-quake.md) (dry run:
   [`results/wide-57-dry.md`](results/wide-57-dry.md), pushed 1385a0c at 15:02:00 UTC, before the
   real run at 15:02:05).
-- One dry run, one real run; no code changed between them. After review the Cboe path was
-  routed through `snaps.CBOE_PIN` (main's pin test; the same folder): a rerun wrote identical
+- One dry run, one real run; no code changed between them. After review the P10 path was
+  routed through `snaps.p10_index` (main's pin test; the same folder): a rerun wrote identical
   output files.
 
 **Count carried in** (`main` at 94f8c35, after #364): **131 mechanisms, 29 tested by a

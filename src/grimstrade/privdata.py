@@ -29,7 +29,9 @@ class PrivateDataError(SystemExit):
 def registry_path(config: Path = LOCAL_CONFIG) -> Path:
     """`<private_dir>/datasets.toml`, `private_dir` from `config` (relative to that file)."""
     if not config.exists():
-        raise PrivateDataError(f"{config.name} missing: copy local.toml.example and set private_dir")
+        raise PrivateDataError(
+            f"{config.name} missing: copy local.toml.example and set private_dir"
+        )
     with config.open("rb") as f:
         pdir = tomllib.load(f).get("private_dir")
     if not pdir:
@@ -41,7 +43,9 @@ def section(pid: str, config: Path = LOCAL_CONFIG) -> dict[str, Any]:
     """The `[pid]` table of the private registry."""
     reg = registry_path(config)
     if not reg.exists():
-        raise PrivateDataError(f"{REGISTRY} not found in private_dir (set private_dir in local.toml)")
+        raise PrivateDataError(
+            f"{REGISTRY} not found in private_dir (set private_dir in local.toml)"
+        )
     with reg.open("rb") as f:
         table = tomllib.load(f).get(pid)
     if not isinstance(table, dict):

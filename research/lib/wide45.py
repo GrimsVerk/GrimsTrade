@@ -3,7 +3,7 @@ pushed before this script's first run).
 
 Is world equity's excess return over the US bill higher over the twelve months after a larger
 share of developed economies had higher unemployment than a year earlier, as known in real
-time? Dose B(m): share of 17 economies whose OECD harmonised unemployment rate (FRED/ALFRED
+time? Dose B(m): share of 17 economies whose publisher A harmonised unemployment rate (FRED/ALFRED
 `LRHUTTTT<cc>M156S`) is strictly higher than twelve months earlier; from 2013-06 the ALFRED
 vintage of the last day of month m (L = its last month), before that the first vintage
 (2013-06-03) with L = m - 4. Outcome: each of the 21 French markets' USD log excess over the US

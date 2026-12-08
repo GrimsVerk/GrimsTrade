@@ -4,7 +4,7 @@ nothing selected.
     uv run --with openpyxl python -I research/lib/survey6_live.py <cache_root>
 
 Reads the live fund series written by `survey5_fetch.py` and `survey6_fetch.py`, the Ken French
-and AQR factor files and the CBOE index files from the cache (data only), appends one
+and AQR factor files and the P10 index files from the cache (data only), appends one
 `live-check` row per family composite to `tries.md` and writes
 `research/results/live-families.md`. No month after 2025-10 of any series is read.
 """
@@ -75,7 +75,7 @@ FIRST: dict[str, Month] = {
     "VDIGX": (2003, 1),  # a utilities fund until 2002-12-06, dividend growth from then
     "GATEX": (1988, 1),  # index calls and puts "since 1988"; single-stock calls before
 }
-INDEXES = {"BXM": "VFINX", "PUT": "VFINX"}  # CBOE strategy indexes (no fees), context
+INDEXES = {"BXM": "VFINX", "PUT": "VFINX"}  # P10 strategy indexes (no fees), context
 
 CRASHES: dict[str, tuple[Month, Month]] = {
     "2000-04..2002-09": ((2000, 4), (2002, 9)),
@@ -381,8 +381,8 @@ def main() -> None:
         *member_lines,
     ]
 
-    # 4. CBOE strategy indexes (no fees)
-    out += ["", "## 4. CBOE option-writing indexes (paper: no fees, no costs)", "",
+    # 4. P10 strategy indexes (no fees)
+    out += ["", "## 4. P10 option-writing indexes (paper: no fees, no costs)", "",
             "| Index | Window | Months | Sharpe | VFINX | Gap | Corr VFINX | Max DD | VFINX DD |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
     idx = {n: p10(root, n, rf) for n in INDEXES}

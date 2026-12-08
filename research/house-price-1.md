@@ -147,9 +147,9 @@ family bar p < 0.10 / 120 = 0.00083.** Rows in `tries.md`: 1 `screen` (W55), 11 
 1. **Do not redo**: BIS real residential property-price growth as a cross-country return
    predictor (W55), with other windows, horizons, lags or today's vintage.
 2. **WIDER**: a housing *valuation level* (price-to-rent or price-to-income gaps, as Borio and
-   Lowe) rather than growth. Keyless quarterly sources are the obstacle: OECD's API serves
+   Lowe) rather than growth. Keyless quarterly sources are the obstacle: publisher A's API serves
    scripts a Cloudflare challenge (next-steps 9a), and JST's `housing_rent_yd` is annual. A lane
-   should first check whether FRED/ALFRED carries any OECD or BIS price-to-rent series with
+   should first check whether FRED/ALFRED carries any publisher A or BIS price-to-rent series with
    vintages.
 3. **DEEPER**: gate-null-5 asked whether the shifted lean is an echo; W55 adds a third slow BIS
    panel dose whose lean is not an echo (corr(t_k, rho_k) +0.62, the anti-echo sign). Pooling

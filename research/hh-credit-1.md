@@ -137,7 +137,7 @@ right about the idea's fate.
 - **ALFRED vintages of the BIS household-credit series start 2016-06-06 for every country**; no
   earlier vintages. BIS publishes about two quarters after the quarter (777 of 798
   market-quarters), sometimes three.
-- `HDTGPDUSQ163N` (IMF Financial Soundness Indicators) is a different, shorter series; not used.
+- `HDTGPDUSQ163N` (publisher B Financial Soundness Indicators) is a different, shorter series; not used.
 - BIS statistics via FRED (attribution: Bank for International Settlements); JST R6 (CC BY-NC-SA,
   cached by data-long-4, nothing re-downloaded); Ken French Data Library. Raw files in the local
   cache under `hh-credit-1/` (2.9 MB); only statistics are committed.

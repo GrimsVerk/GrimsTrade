@@ -104,7 +104,7 @@
     "vol_b": 0.06514364653205157
    }
   },
-  "OECD US 10y average vs DGS10 month-end": {
+  "publisher A US 10y average vs DGS10 month-end": {
    "corr": 0.7310891663595376,
    "dd_a": 0.25085036076185707,
    "dd_b": 0.2609225927601956,
@@ -447,7 +447,7 @@
    "vol_a": 0.3692506386168695,
    "vol_b": 0.36904229059506627
   },
-  "PPI primary nonferrous vs IMF copper (average)": {
+  "PPI primary nonferrous vs publisher B copper (average)": {
    "corr": 0.748222199431992,
    "dd_a": 0.5182946229716832,
    "dd_b": 0.643673347322571,
@@ -461,7 +461,7 @@
    "vol_a": 0.1203868527143806,
    "vol_b": 0.20432190589049873
   },
-  "PPI wheat vs IMF wheat (average)": {
+  "PPI wheat vs publisher B wheat (average)": {
    "corr": 0.8082217092232152,
    "dd_a": 0.6898934638640943,
    "dd_b": 0.6965183659786418,
@@ -1391,8 +1391,8 @@
    "mean_pa": 0.005299347395377868,
    "months": 674,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01AUM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01AUM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.06704029429654083
   },
   "GOV10-CA": {
@@ -1407,8 +1407,8 @@
    "mean_pa": 0.007962664397288162,
    "months": 848,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01CAM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01CAM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.05840266625002292
   },
   "GOV10-CH": {
@@ -1423,8 +1423,8 @@
    "mean_pa": 0.019970376218304404,
    "months": 643,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01CHM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01CHM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.05076756482275644
   },
   "GOV10-DE": {
@@ -1439,8 +1439,8 @@
    "mean_pa": 0.015667685893038838,
    "months": 832,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01DEM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01DEM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.04936698083853585
   },
   "GOV10-GB": {
@@ -1455,8 +1455,8 @@
    "mean_pa": 0.008907371020520107,
    "months": 788,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01GBM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01GBM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.06930602815356142
   },
   "GOV10-JP": {
@@ -1471,8 +1471,8 @@
    "mean_pa": 0.015586621347736938,
    "months": 440,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01JPM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01JPM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.045651663715016874
   },
   "GOV10-NO": {
@@ -1487,8 +1487,8 @@
    "mean_pa": 0.01669903611189507,
    "months": 488,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01NOM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01NOM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.05316568295231524
   },
   "GOV10-NZ": {
@@ -1503,8 +1503,8 @@
    "mean_pa": 0.010808916721522906,
    "months": 551,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01NZM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01NZM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.08385668100929222
   },
   "GOV10-SE": {
@@ -1519,8 +1519,8 @@
    "mean_pa": 0.025877265089457445,
    "months": 465,
    "note": "local-currency excess over the local 3m rate (a hedged return)",
-   "source": "ALFRED IRLTLT01SEM156N (OECD, average)",
-   "timing": "oecd-monthly",
+   "source": "ALFRED IRLTLT01SEM156N (publisher A, average)",
+   "timing": "puba-monthly",
    "vol_pa": 0.06069650060764997
   },
   "PPI-all": {

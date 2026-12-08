@@ -4,7 +4,7 @@ Card: `cards/insure-bonds-1.md`. Written by `lib/insurebonds1.py`. Log points = 
 
 ## Before scoring (card): sources, splice, autocorrelation and the fall threshold
 
-Consol splice (BoE M10, monthly changes of the spliced column matched to 1e-6 against the NBER 1852-1888, Klovland 1870-1914 and Capie-Webber columns): Klovland 1870-1914 1866-01..1914-07; none 1914-08..1915-01; Capie-Webber 1915-02..1926-12. Klovland matches 1866-01..1914-07; no NBER period in the window, C2 starts at 1865-12; norway: no data in N2 interpolated. Cached CSV against the workbook's spliced column: largest relative difference 0.0e+00.
+Consol splice (BoE M10, monthly changes of the spliced column matched to 1e-6 against publisher D 1852-1888, Klovland 1870-1914 and Capie-Webber columns): Klovland 1870-1914 1866-01..1914-07; none 1914-08..1915-01; Capie-Webber 1915-02..1926-12. Klovland matches 1866-01..1914-07; no publisher D period in the window, C2 starts at 1865-12; norway: no data in N2 interpolated. Cached CSV against the workbook's spliced column: largest relative difference 0.0e+00.
 
 norway: yields for 1909 months 1822-03 to 1984-12, 5 runs: 1822-03..1842-06 (244), 1842-11..1842-12 (2), 1845-11..1848-03 (29), 1848-10..1914-08 (791), 1914-10..1984-12 (843). Scored segments: 3, 1823-04..1842-06, 1849-11..1914-08, 1915-11..1984-12.
 

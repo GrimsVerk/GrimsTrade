@@ -43,7 +43,7 @@ import snaps  # noqa: E402
 IDEA = "rail-1"
 SID = "m11005"  # raw index; m11005a is Macaulay's smoothed curve (refused)
 MAX_ACF1 = 0.80  # a raw monthly index (even time-averaged: Working 0.25, Schwert 0.40) is far below
-FIRST_YM = iu.ym(1857, 1)  # NBER doc: 1855-1856 an unweighted splice, "not ... reliable"
+FIRST_YM = iu.ym(1857, 1)  # publisher D doc: 1855-1856 an unweighted splice, "not ... reliable"
 LAST_YM = iu.ym(1870, 12)  # US stocks are scored from 1871 on (Shiller, JST)
 SHA256 = "c6f03bd300314baa73b3bedebfa38ef74777cda24289f1791a1bdfa8006c6a7a"  # m11005.dat
 GAP = 1  # time-averaged prices (Schwert 1990): e4-indep-1's convention
@@ -320,7 +320,8 @@ def run(root: Path, log: bool, worlds: int = iu.WORLDS) -> dict[str, object]:
     text = [
         "# rail-1: crash insurance and own-vol on US railroad stocks 1857-1870",
         "",
-        "Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. NBER m11005 (Macaulay 1938), "
+        "Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. "
+        "publisher D m11005 (Macaulay 1938), "
         "price index, no dividends, cash at 0. Log points = 100 x natural log, rule minus "
         "holding unless said otherwise.",
         "",

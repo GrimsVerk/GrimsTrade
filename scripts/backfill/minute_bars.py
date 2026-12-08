@@ -81,7 +81,9 @@ def keys() -> dict[str, str]:
 
 
 def get(params: dict[str, str], headers: dict[str, str]) -> bytes:
-    req = urllib.request.Request(p2("bars_url") + "?" + urllib.parse.urlencode(params), headers=headers)
+    req = urllib.request.Request(
+        p2("bars_url") + "?" + urllib.parse.urlencode(params), headers=headers
+    )
     with urllib.request.urlopen(req, timeout=60) as resp:
         body: bytes = resp.read()
         return body

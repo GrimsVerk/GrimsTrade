@@ -62,10 +62,10 @@ outcomes. Unseen 1: no return was ever fitted on a model TP here (W76's carry wa
   **D(i, m) = RT TP10(i, m) minus the mean of RT TP10(j, m) over the panel countries defined at m,
   only at months where at least three of the four are defined** (pp; a level dose: country
   dummies absorb each country's mean).
-- **Outcome**: W66's, `inflmemxc1.load()` (OECD 10-year yields via ALFRED rebuilt as a par bond,
+- **Outcome**: W66's, `inflmemxc1.load()` (publisher A 10-year yields via ALFRED rebuilt as a par bond,
   monthly excess over the 3-month rate; BIS CPI is loaded but not used), on CA, CH, GB, US.
   r(i, t) = `inflmemxc1.relative(ex, PANEL)` (own minus the mean of the others, at least two).
-  y(i, m) = sum of r over **m+3 .. m+14** (W66's GAP 3: OECD yields are monthly averages, so the
+  y(i, m) = sum of r over **m+3 .. m+14** (W66's GAP 3: publisher A yields are monthly averages, so the
   month m+1 return starts inside month m; m+2 is the first clean month, m+3 is W66's).
 - Controls c12 = sum of r over m-10 .. m+1, c36 over m-34 .. m+1 (W66's gate spec).
 - Train only: no curve or return after 2025-09.
@@ -104,7 +104,7 @@ outcomes. Unseen 1: no return was ever fitted on a model TP here (W76's carry wa
 5. **Zero-curve outcome**: the relative 10-year zero's monthly excess over the model's one-month
    rate (`affinetp1.excess_returns`, n = 120, from the same curves as the dose), m+3 .. m+14, with
    c12 / c36 on that outcome.
-6. + relative term spread (OECD 10y - 3m at m+1, demeaned across the four) as a control: does the
+6. + relative term spread (publisher A 10y - 3m at m+1, demeaned across the four) as a control: does the
    TP add anything beyond the spread? Shown also: pooled correlation of D with that spread on the
    gate rows.
 7. Months with abs RT TP10 > 5 pp dropped from the dose (tp-realtime-1's trim).

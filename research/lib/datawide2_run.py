@@ -60,23 +60,19 @@ def load_all() -> dict[str, list[dw.Monthly]]:
     with zipfile.ZipFile(root / p1_file("bonds_zip")) as z:
         text = z.read(privdata.text("P1", "bonds_member")).decode("utf-8", errors="replace")
     rows = list(csv.DictReader(io.StringIO(text)))
-    src["Yale IMM government bonds 1869-1929"] = dw.parse_imm_rows(rows, "Government Bond")
-    src["Yale IMM common stocks 1869-1929 (file truncated)"] = dw.parse_imm_rows(
-        rows, "Common Stock"
-    )
-    src["Yale IMM government bonds, 3+ quotes a month"] = dw.parse_imm_rows(
+    src["P1 government bonds 1869-1929"] = dw.parse_p1_rows(rows, "Government Bond")
+    src["P1 common stocks 1869-1929 (file truncated)"] = dw.parse_p1_rows(rows, "Common Stock")
+    src["P1 government bonds, 3+ quotes a month"] = dw.parse_p1_rows(
         rows, "Government Bond", min_pairs=3
     )
-    src["Yale IMM common stocks, 3+ quotes a month"] = dw.parse_imm_rows(
-        rows, "Common Stock", min_pairs=3
-    )
+    src["P1 common stocks, 3+ quotes a month"] = dw.parse_p1_rows(rows, "Common Stock", min_pairs=3)
     import xlrd  # dev dependency
 
     sh = xlrd.open_workbook(str(root / p1_file("spse_index"))).sheet_by_index(0)
     spse = dw.parse_spse_nyse([sh.row_values(i) for i in range(sh.nrows)])
-    src["Yale St Petersburg SE 1865-1917"] = [spse[1]]
+    src["P1 St Petersburg SE 1865-1917"] = [spse[1]]
     nyse = dw.parse_p1_nyse((root / p1_file("nyse_index")).read_text())
-    src["Yale NYSE 1815-1925"] = [nyse]
+    src["P1 NYSE 1815-1925"] = [nyse]
 
     # Norges Bank HMS
     p = w2 / "probe"

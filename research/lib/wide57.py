@@ -167,9 +167,9 @@ def report(
         "research/lib/wide53.py", "research/lib/wide57.py (helpers of wide53.py)"
     )
     old = "CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new"
-    new = "Cboe VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached"
+    new = "P10 VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached"
     text = text.replace(old, new)
-    old2 = "Yahoo request; Cboe VIX history cached 2026-11-12), read"
+    old2 = "Yahoo request; P10 VIX history cached 2026-11-12), read"
     return text.replace(old2, "2026-11-12, read as cached, no new Yahoo request), read")
 
 

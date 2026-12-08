@@ -451,7 +451,7 @@ def report(
         "",
         "Card: `research/cards/wide-53.md`. Code: `research/lib/wide53.py`. One real run. Inputs:",
         "desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new",
-        "Yahoo request; Cboe VIX history cached 2026-11-12), read to 2025-10-31.",
+        "Yahoo request; P10 VIX history cached 2026-11-12), read to 2025-10-31.",
         "",
         *[f"- {h}" for h in g.head],
         f"- **Gate: b {res['b']:+.4f} {unit} per unit of the dose "

@@ -29,7 +29,7 @@ built or run.
 Moench's sample; FOMC dates here start in 1994) and in 2011-04 to 2014-12 (after their sample,
 before the journal); the day before (day -1 close-to-close); the open-to-open windows the gym
 could trade (open of day -1 or day 0 to open of day +1); the exact 2 pm to 2 pm window from
-cached SPY minute bars for 2016-2025 (Alpaca SIP, raw prices); the S&P 500 index (^GSPC), TLT
+cached SPY minute bars for 2016-2025 (P2 SIP, raw prices); the S&P 500 index (^GSPC), TLT
 and BTC as secondary series. Scheduled meetings only. No bar after 2025-11-09 is read.
 
 ## Literature check

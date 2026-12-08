@@ -13,8 +13,8 @@ Sources (all keyless public files, robots.txt checked 2026-12-02; record researc
 - CA: Bank of Canada zero-coupon curves (daily, 0.25-30 years by 0.25, decimals, 1986-).
 - JP: Ministry of Finance JGB yields `jgbcme_all.csv` (daily par yields 1-40 years; 10y from
   1986-07).
-- SE: Riksbank SWEA API (government bond benchmarks 2/5/10 years, T-bills 1/3 months; daily).
-- DE: Riksbank SWEA API foreign benchmarks DEGVB5Y / DEGVB10Y (par-like benchmark yields; no
+- SE: P11's API (government bond benchmarks 2/5/10 years, T-bills 1/3 months; daily).
+- DE: P11's API foreign benchmarks DEGVB5Y / DEGVB10Y (par-like benchmark yields; no
   2y; Bundesbank's own curve sits behind a bot challenge and was not fetched).
 - NO: Norges Bank synthetic par yields 3/5/10 years (`government-bonds-synthetic-business-day
   .xlsx`, 1985-2021-06), then generic yields (API `GOVT_GENERIC_RATES`, 2019-); zero-coupon
@@ -248,7 +248,7 @@ def parse_mof(text: str) -> dict[date, dict[float, float]]:
 
 
 def parse_p11(text: str) -> dict[date, float]:
-    """Riksbank SWEA observations JSON: [{date, value}, ...]."""
+    """P11 observations JSON: [{date, value}, ...]."""
     return {
         date.fromisoformat(o["date"]): float(o["value"])
         for o in json.loads(text)

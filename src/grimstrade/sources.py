@@ -194,7 +194,7 @@ Source = Callable[[str, date, Get], list[Bar]]
 SOURCES: dict[str, list[tuple[Source, str]]] = {
     "BTC": [(kraken, "XBTUSD"), (coinbase, "BTC-USD")],
     "ETH": [(kraken, "ETHUSD"), (coinbase, "ETH-USD")],
-    # One source only: Stooq, the fallback until 2026-12-07, is disallowed by its robots.txt and
+    # One source only: P9, the fallback until 2026-12-07, is disallowed by its robots.txt and
     # was removed (DECISIONS, 2026-12-07). Yahoo failing is a problem line; nothing else is asked.
     "SPY": [(yahoo, "SPY")],
     "QQQ": [(yahoo, "QQQ")],

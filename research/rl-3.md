@@ -83,7 +83,7 @@ rescued RL 2 on these inputs**. Both are limits, and the inputs bind first.
    - for coins: perpetual funding rates and basis (Binance `fundingRate` and
      `premiumIndexKlines`; Kraken funding covers only 12 months), and open interest with
      long/short ratios (Binance `metrics`);
-   - from minute bars (Coinbase, Bitstamp and Bitfinex for coins from 2011-2016; Alpaca SIP for
+   - from minute bars (Coinbase, Bitstamp and Bitfinex for coins from 2011-2016; P2 SIP for
      ETFs from 2016): realised volatility, jumps, overnight against intraday returns;
    - VIX term structure (VIX6M) and the reverse repo and 3-month curve (`RRPONTSYD`, `T10Y3M`).
    Funding and basis need shorting or futures in the gym to be used fully.

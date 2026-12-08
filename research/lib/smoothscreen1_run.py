@@ -273,7 +273,7 @@ def load_p15(root: Path) -> list[Item]:
             refs = [("BoE|share index (spliced)|M", False)]
         out.append(
             Item(
-                "NBER ch. XI",
+                "publisher D ch. XI",
                 f"{sid} {name}",
                 "M",
                 "price",
@@ -538,7 +538,7 @@ def load_long_x(root: Path) -> list[Item]:
     return out
 
 
-def load_oecd_shares(root: Path) -> list[Item]:
+def load_puba_shares(root: Path) -> list[Item]:
     import long_x as lx
 
     out = []
@@ -549,7 +549,7 @@ def load_oecd_shares(root: Path) -> list[Item]:
         lev = {ym(d.year, d.month): v for d, v in s}
         out.append(
             Item(
-                "OECD MEI",
+                "publisher A",
                 f"share prices {cc} (monthly avg)",
                 "M",
                 "price",
@@ -774,11 +774,11 @@ def load_p1(root: Path) -> list[Item]:
     sh = xlrd.open_workbook(str(root / p1_file("spse_index"))).sheet_by_index(0)
     a = dw.parse_spse_nyse([sh.row_values(i) for i in range(sh.nrows)])
     ny = dw.parse_p1_nyse((root / p1_file("nyse_index")).read_text())
-    note = "Yale ICF: screen statistic only (owner ruling on the terms pending)"
+    note = "P1: screen statistic only (owner ruling on the terms pending)"
     return [
         Item(
-            "Yale ICF",
-            "NYSE 1815-1925 (GIP)",
+            "P1",
+            "NYSE 1815-1925 (P1)",
             "M",
             "price",
             dict(zip(ny.months, ny.level, strict=True)),
@@ -787,7 +787,7 @@ def load_p1(root: Path) -> list[Item]:
             note=note,
         ),
         Item(
-            "Yale ICF",
+            "P1",
             "NYSE (SPSE comparison, USD)",
             "M",
             "price",
@@ -796,7 +796,7 @@ def load_p1(root: Path) -> list[Item]:
             note=note,
         ),
         Item(
-            "Yale ICF",
+            "P1",
             "St Petersburg SE (USD)",
             "M",
             "price",
@@ -815,20 +815,20 @@ def load_pooled_indices(root: Path) -> list[Item]:
 LOADERS: list[tuple[str, Callable[[Path], list[Item]]]] = [
     ("Shiller", load_shiller),
     ("Schwert", load_schwert),
-    ("NBER", load_p15),
+    ("publisher D", load_p15),
     ("BoE", load_boe),
     ("Norges Bank", load_norges),
     ("SNB", load_snb),
     ("AQR", load_aqr),
     ("datahub gold", load_gold),
     ("data-long-3", load_long_x),
-    ("OECD MEI", load_oecd_shares),
+    ("publisher A", load_puba_shares),
     ("French intl", load_french_intl),
     ("French US", load_french_us),
     ("Yahoo", load_yahoo),
     ("Damodaran", load_damodaran),
     ("JST", load_jst),
-    ("Yale ICF", load_p1),
+    ("P1", load_p1),
 ]
 
 

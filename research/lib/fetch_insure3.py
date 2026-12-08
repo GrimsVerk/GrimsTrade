@@ -39,7 +39,7 @@ SP500TR = (
 
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as resp:  # follows the 307 to cdn-api
+    with urllib.request.urlopen(req, timeout=60) as resp:  # follows the 307 to the file host's CDN
         body: bytes = resp.read()
         return body
 
@@ -62,7 +62,9 @@ def truncate_csv(text: str, last: date = LAST) -> str:
 def main() -> None:
     root = cache_root() / "insure-3" / f"raw-{DAY}"
     (root / "yahoo").mkdir(parents=True, exist_ok=True)
-    print(f"P10 ({len(P10_INDICES)} index files): private dataset, no new downloads; held files kept")
+    print(
+        f"P10 ({len(P10_INDICES)} index files): private dataset, no new downloads; held files kept"
+    )
     out = root / "yahoo" / "SP500TR.json"
     if not out.exists():
         out.write_bytes(get(SP500TR))

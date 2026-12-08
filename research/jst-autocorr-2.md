@@ -193,7 +193,7 @@ end-of-year prices of shares") is not counted as a statement for any one source,
   - Market depth: thin to 1935. "only five stocks included in the index in 1875, twelve in
     1905 and forty seven in 1935". Price controls ran Nov 1941 to Feb 1947.
   - Source: the 2007/08 predecessor of BHM 2012 (AEMC annexure).
-- **Australia, 1870-1881 (IMM London listings)**: timing not stated; depth not stated.
+- **Australia, 1870-1881 (London listings in a historical periodical)**: timing not stated; depth not stated.
 - **France, 1870-2010 (Le Bris and Hautcoeur)**
   - Timing: year-end in substance. "monthly prices ... for the first Friday of each month";
     the index is chained "from January to January".
@@ -273,7 +273,7 @@ end-of-year prices of shares") is not counted as a statement for any one source,
     quotation of each month).
   - Market depth: thin ("selection").
   - Source: Statistisk Aarbog 1914.
-- **Denmark, 1914-1922 and 1923-1999 (LoN / UN / IMF)**: timing not stated; depth not stated.
+- **Denmark, 1914-1922 and 1923-1999 (LoN / UN / publisher B)**: timing not stated; depth not stated.
   Nielsen-Risager's own returns run December to December, but JST takes its price index
   elsewhere.
 - **Netherlands, 1900-1995 (Eichholtz, Koedijk and Otten)**: timing not stated ("details from
@@ -287,7 +287,7 @@ end-of-year prices of shares") is not counted as a statement for any one source,
 
 Blocked or unavailable (each fetched once, never evaded):
 - Cambridge Core (Annaert et al. 2011, Grossman 2002, Moore);
-- the NBER appendix PDF (403);
+- NBER working-paper appendix PDF (403);
 - CEPR RePEc (403);
 - core.ac.uk (403);
 - HAL (bot challenge);

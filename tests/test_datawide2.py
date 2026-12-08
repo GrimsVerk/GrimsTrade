@@ -21,7 +21,7 @@ def _dw() -> Any:
         sys.path.remove(str(LIB))
 
 
-IMM = """NewID,Name,Year,Month,OldID,ISO,SIC,Industry,Type,Currency,CapitalNumShare/AmntOutstanding,CapitalAmntShare,CapitalPar,CapitalPaid,PriceMonthOpen,PriceMonthHigh,PriceMonthLow,PriceMonthLate,YieldInvt,DvdValue,Redeemable,AmntLoanUnredeemed
+P1 = """NewID,Name,Year,Month,OldID,ISO,SIC,Industry,Type,Currency,CapitalNumShare/AmntOutstanding,CapitalAmntShare,CapitalPar,CapitalPaid,PriceMonthOpen,PriceMonthHigh,PriceMonthLow,PriceMonthLate,YieldInvt,DvdValue,Redeemable,AmntLoanUnredeemed
 10001,Venezuela 1.50% Bond,1869,1,10001,VEN,,1,Government Bond,GBP,1382350,Stock,100,,,7,5.5,6.25,,,,
 10001,Venezuela 1.50% Bond,1869,2,10001,VEN,,1,Government Bond,GBP,1382350,Stock,100,,,,,6,,,,
 10001,Venezuela 1.50% Bond,1869,4,10001,VEN,,1,Government Bond,GBP,1382350,Stock,100,,,6.5,5.5,7,,,,
@@ -38,8 +38,8 @@ def test_imm_country_index_chains_the_median_of_sterling_moves() -> None:
     import io
 
     dw = _dw()
-    rows = list(csv.DictReader(io.StringIO(IMM)))
-    (ven,) = dw.parse_imm_rows(rows, "Government Bond")
+    rows = list(csv.DictReader(io.StringIO(P1)))
+    (ven,) = dw.parse_p1_rows(rows, "Government Bond")
     # Feb 1869: moves ln(6/6.25) and ln(40/50); median of two = their mean. April has no
     # March price, so no pair: no point. The local-currency bond is left out.
     assert ven.market == "VEN" and ven.asset == "bond"
@@ -47,8 +47,8 @@ def test_imm_country_index_chains_the_median_of_sterling_moves() -> None:
     want = 100 * math.exp((math.log(6 / 6.25) + math.log(40 / 50)) / 2)
     assert math.isclose(ven.level[0], want)
     assert ven.extra == {"securities": 2, "pairs": 2}
-    assert dw.parse_imm_rows(rows, "Government Bond", min_pairs=3)[0].months == []
-    assert len(dw.parse_imm_rows(rows, "Government Bond", currency=None)[0].level) == 1
+    assert dw.parse_p1_rows(rows, "Government Bond", min_pairs=3)[0].months == []
+    assert len(dw.parse_p1_rows(rows, "Government Bond", currency=None)[0].level) == 1
 
 
 def test_falls_counts_one_episode_per_peak_and_open_falls() -> None:
@@ -166,7 +166,7 @@ def test_new_years_respect_the_scored_coverage() -> None:
     months = [dw.ym(y, mo) for y in (1865, 1866, 1867) for mo in range(1, 13)]
     lv = [100.0] * 12 + [60.0] * 12 + [100.0] * 12
     c = dw.count_new(dw.Monthly("uk", "stock", "GBR", months, lv))
-    # 1867 is scored (NBER GB shares); 1865-66 are new and no scored stock series covers them
+    # 1867 is scored (publisher D GB shares); 1865-66 are new and no scored stock series covers them
     assert (c.new_years, c.new_calendar_years, c.falls_new, c.falls_all) == (2, 2, 1, 1)
     assert dw.seen("fx", "JPN", 1971) and not dw.seen("fx", "IND", 1990)
     # JST annual equity scored by insure-1870-1 counts as seen (Norway from 1882)

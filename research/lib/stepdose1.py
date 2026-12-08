@@ -11,7 +11,7 @@ weeks against W93's real SPY outcome rows (as gate-null-6, #272, did for spike d
     uv run python -I research/lib/stepdose1.py report <dir>     # results/step-dose-1-sim.md
 
 Cells: G, H0, HG, QG, MG, R (nulls); HG-pow, R-pow (planted, r2 1%, sign +).
-Needs the cache (Cboe VIX, the cached Yahoo SPY file read as cached) for everything but the pure
+Needs the cache (P10 VIX, the cached Yahoo SPY file read as cached) for everything but the pure
 functions, which tests/test_stepdose1.py covers offline.
 """
 

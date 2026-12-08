@@ -115,8 +115,9 @@ FOREIGN_10Y = ["JP", "GB", "CH", "CA", "DE", "AU", "NZ", "SE", "NO"]
 
 
 def short_rate(cc: str) -> tuple[Series, list[tuple[str, date, date]]]:
-    """Monthly 3-month rate by priority: OECD 3m interbank, OECD call money, IMF T-bill, IMF
-    discount rate. Returns the merged series and which source covers which span."""
+    """Monthly 3-month rate by priority: publisher A 3m interbank, publisher A call money,
+    publisher B T-bill, publisher B discount rate. Returns the merged series and which source
+    covers which span."""
     ids = [f"IR3TIB01{cc}M156N", f"IRSTCI01{cc}M156N", f"INTGST{cc}M193N", f"INTDSR{cc}M193N"]
     parts = [alfred(i) if has(i) else [] for i in ids]
     merged = lx.first_available(*parts)
@@ -174,9 +175,9 @@ def panel() -> list[Entry]:
                 f"GOV10-{cc}",
                 "rates",
                 ex,
-                f"ALFRED IRLTLT01{cc}M156N (OECD, average)",
+                f"ALFRED IRLTLT01{cc}M156N (publisher A, average)",
                 True,
-                "oecd-monthly",
+                "puba-monthly",
                 "local-currency excess over the local 3m rate (a hedged return)",
             )
         )
@@ -311,9 +312,9 @@ def validate_bonds() -> dict[str, Any]:
     # monthly-average yields (GS10) against month-end yields (DGS10): the averaging error
     gs = lx.bond_returns(lx.consecutive(alfred("GS10")), 10.0, monthly=True)
     out["GS10 average vs DGS10 month-end"] = pair(gs, ex, 12)
-    # OECD US long rate (the input type of the foreign bonds) against DGS10 month-end
+    # publisher A US long rate (the input type of the foreign bonds) against DGS10 month-end
     oe = lx.bond_returns(lx.consecutive(alfred("IRLTLT01USM156N")), 10.0, monthly=True)
-    out["OECD US 10y average vs DGS10 month-end"] = pair(oe, ex, 12)
+    out["publisher A US 10y average vs DGS10 month-end"] = pair(oe, ex, 12)
     out["damodaran"] = damodaran_check(ex)
     return out
 
@@ -383,13 +384,13 @@ def validate_commodities() -> dict[str, Any]:
     out["WTI monthly average (WTISPLC) vs WTI month-end"] = pair(avg, me, 12)
     uso = compound_by(etf_returns(r / YH / "USO.json"), month_key)[1:]
     out["WTI month-end spot vs USO (front futures fund)"] = pair(me, uso, 12)
-    imf_cu = lx.simple_returns(lx.consecutive(alfred("PCOPPUSDM")))
-    out["PPI primary nonferrous vs IMF copper (average)"] = pair(
-        lx.simple_returns(lx.consecutive(alfred("WPU1022"))), imf_cu, 12
+    pubb_cu = lx.simple_returns(lx.consecutive(alfred("PCOPPUSDM")))
+    out["PPI primary nonferrous vs publisher B copper (average)"] = pair(
+        lx.simple_returns(lx.consecutive(alfred("WPU1022"))), pubb_cu, 12
     )
-    imf_w = lx.simple_returns(lx.consecutive(alfred("PWHEAMTUSDM")))
-    out["PPI wheat vs IMF wheat (average)"] = pair(
-        lx.simple_returns(lx.consecutive(alfred("WPU0121"))), imf_w, 12
+    pubb_w = lx.simple_returns(lx.consecutive(alfred("PWHEAMTUSDM")))
+    out["PPI wheat vs publisher B wheat (average)"] = pair(
+        lx.simple_returns(lx.consecutive(alfred("WPU0121"))), pubb_w, 12
     )
     return out
 
@@ -569,8 +570,8 @@ def render(res: dict[str, Any]) -> str:
             L.append(f"| {k} | {_f(v, '+.3f')} |")
     L += [
         "",
-        "## Short-rate sources used for carry (priority: OECD 3m, OECD call money, IMF "
-        "T-bill, IMF discount rate)",
+        "## Short-rate sources used for carry (priority: publisher A 3m, publisher A call money, "
+        "publisher B T-bill, publisher B discount rate)",
         "",
         "| Country | Source: span |",
         "|---|---|",

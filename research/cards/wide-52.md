@@ -114,7 +114,7 @@ macro states: the input a risk dial (own-vol sizing, the coin cap) would use.
 - **M11 `reserve-bid`** (apiculture: a colony lays in stores before winter in proportion to the
   threat it senses; object: a storage balance). Claim: central banks' net gold purchases are a
   price-insensitive flow that persists; gold earns more in the months after large reported
-  purchases (b > 0). Dose: official gold holdings (IMF reserves data, monthly, about two months
+  purchases (b > 0). Dose: official gold holdings (publisher B reserves data, monthly, about two months
   late; not cached). Outcome: GLD return.
 - **M12 `taker-flow`** (pedestrian crowd dynamics: Helbing's social-force model, a crowd's flux
   through a door follows the pressure behind it; object: a signed flux). Claim: the share of

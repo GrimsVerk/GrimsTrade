@@ -219,7 +219,7 @@ def available(series_kind: str, d: date) -> date:
         return d + timedelta(days=7 - d.weekday())
     if series_kind == "h15-monthly":  # monthly average of month d: first business day after
         return _bday(_next_month(d) - timedelta(days=1), 1)
-    if series_kind == "oecd-monthly":  # OECD MEI: published within about 2 months
+    if series_kind == "puba-monthly":  # publisher A: published within about 2 months
         return _next_month(_next_month(_next_month(d)))
     if series_kind == "pink-sheet":  # World Bank: 2nd-4th business day of the next month
         return _bday(_next_month(d) - timedelta(days=1), 4)

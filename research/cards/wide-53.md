@@ -171,7 +171,7 @@ tested mechanism; two more score 2.
 - **Prices**: Yahoo daily files cached 2026-11-12 (`yahoo-1d/2026-11-12/`), adjusted close of SPY,
   TLT, QQQ (and IWM, EFA, EEM for R86), read to 2025-10-31. **No new request to any Yahoo host**
   (lead's rule of 2026-12-07: the host's robots.txt disallows agents); only these cached files.
-  Cboe `VIX_History.csv` (cached 2026-11-12) for one shown cell.
+  P10 `the P10 VIX file` (cached 2026-11-12) for one shown cell.
 - **R87 only (after a pass)**: CFTC legacy COT zips `cftc/legacy/` and FRED `DGS10` (cached
   `fred/api/latest/`).
 

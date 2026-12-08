@@ -32,10 +32,10 @@ price-to-rent or valuation-level row in `research/tries.md`, `research/ideas.md`
 - `fred.stlouisfed.org/robots.txt` (crawl delay 1 s; `/searchresults` disallowed, so no search)
   and `alfred.stlouisfed.org/robots.txt` (crawl delay 2 s; `/search` disallowed), read
   2026-12-02 16:26 UTC. FRED tag page `tags/series?t=price-to-rent`: no such tag (the page falls
-  back to popular series). FRED source page `source?soid=14`: not OECD (Surveys of Consumers).
-  **No OECD price-to-rent or price-to-income series was found on FRED/ALFRED** with the allowed
+  back to popular series). FRED source page `source?soid=14`: not publisher A (Surveys of Consumers).
+  **No publisher A price-to-rent or price-to-income series was found on FRED/ALFRED** with the allowed
   pages (FRED carries BIS property prices, W55's source, but those are price indexes without
-  income or rent). OECD's own API serves scripts a Cloudflare challenge (next-steps 9a): not used.
+  income or rent). publisher A's own API serves scripts a Cloudflare challenge (next-steps 9a): not used.
 - **Dallas Fed International House Price Database (IHPD)**, `www.dallasfed.org/robots.txt` read
   2026-12-02 16:27 UTC (disallows `/api/`, `/Search`, `/forms/`; no crawl delay; 2 s kept). The
   page `research/international/houseprice` links one xlsx per quarterly release with sheets HPI
@@ -44,7 +44,7 @@ price-to-rent or valuation-level row in `research/tries.md`, `research/ideas.md`
   2026 files answered 404 on 2026-12-02; hp1102 and hp2504 answered 200). The release label is
   the last data quarter (hp1102 ends 2011Q2, hp2504 ends 2025Q4); release dates are not on the
   page.
-- **Counts only (no value printed)**: hp1102 has 19 countries + an OECD-19 aggregate, HPI and PDI
+- **Counts only (no value printed)**: hp1102 has 19 countries + a publisher A-19 aggregate, HPI and PDI
   1975Q1 .. 2011Q2 (Ireland HPI to 2010Q4, UK PDI to 2011Q1); hp2504 has 26 + 2 aggregates,
   1975Q1 .. 2025Q4, no gaps. Of the 21 markets of W53/W55, **18 are covered**: AU, BE, CA, CH,
   DE, DK, ES, FI, FR, GB, IE, IT, JP, NL, NO, NZ, SE, US; **AT, HK and SG are not** (they drop

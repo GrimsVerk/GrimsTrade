@@ -135,7 +135,7 @@ By year (K, Kr, Ks): 1991 +0.59 (+2.60 / -2.01); 1992 -0.55 (-1.28 / +0.73); 199
 | NO | 191 | -0.67 (-1.77 / +1.10) | -0.84 (-3.29 / +2.45) | +0.17 (+1.52 / -1.35) | -0.75, -0.89, -0.83, +0.75 |
 | SE | 403 | +0.19 (+2.62 / -2.44) | -0.33 (+1.92 / -2.25) | +0.52 (+0.71 / -0.19) | -0.39, -0.22, +1.12, -1.31 |
 
-## W60 analogue (US OECD rebuild, local excess, own-detrended DFA dose; not W60's outcome)
+## W60 analogue (US publisher A rebuild, local excess, own-detrended DFA dose; not W60's outcome)
 
 Rows 403.
 

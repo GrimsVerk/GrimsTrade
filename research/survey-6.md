@@ -14,7 +14,7 @@ hindsight by us, pay real costs, and mostly run after the papers.
 How the list was made: names of the large, long-running funds of each family I could name
 before looking at any return (knowledge, not a screen), checked on Yahoo's keyless chart API
 (`lib/survey6_fetch.py`, which prints each series' name, type and first and last bar only),
-Ken French's and AQR's public data libraries, CBOE's public index files, and web searches for
+Ken French's and AQR's public data libraries, P10's public index files, and web searches for
 inception dates, fees and mandate changes. **No return of any fund, holding, factor or index
 was computed before the card.** One slip to declare: checking the layout of the Fama-French
 five-factor file printed its first monthly row (1963-07: six numbers, inside RMW's and CMA's
@@ -45,7 +45,7 @@ fees are today's, not those paid over the whole life; the NAV already nets whate
 | DFLVX | DFA US Large Cap Value (I) | mutual fund | 1993-02-18 | 1993-02-19 `[issuer]`; benchmark Russell 1000 Value | 0.22% net `[issuer]` |
 | DFSVX | DFA US Small Cap Value (I) | mutual fund | 1993-02-26 | 1993-03-02 `[issuer]` | 0.27% net `[issuer]` |
 | DFIVX | DFA International Value (I) | mutual fund | 1994-02-15 | 1994-02-15 `[issuer]` | 0.28% net `[issuer]` |
-| VIVAX | Vanguard Value Index (Investor) | mutual fund | 1992-10-30 | 1992-11-02 `[issuer]`; S&P/Barra Value to 2003-05, MSCI US Prime Value to 2013-04, CRSP (renamed Morningstar 2026-07) since `[issuer]` | 0.17% `[issuer]` |
+| VIVAX | Vanguard Value Index (Investor) | mutual fund | 1992-10-30 | 1992-11-02 `[issuer]`; S&P/Barra Value to 2003-05, MSCI US Prime Value to 2013-04, a commercial index (renamed 2026-07) since `[issuer]` | 0.17% `[issuer]` |
 | IWD | iShares Russell 1000 Value | ETF | 2000-05-26 | 2000-05-22 `[issuer]` | 0.18% `[issuer]` |
 | IWN | iShares Russell 2000 Value | ETF | 2000-07-28 | 2000-07-24 `[issuer]` | 0.24% `[issuer]` |
 | VTV | Vanguard Value ETF | ETF | 2004-01-30 | 2004-01-26 `[issuer]`; index history as VIVAX | 0.03% `[issuer]` |
@@ -120,7 +120,7 @@ fees are today's, not those paid over the whole life; the NAV already nets whate
 | Ticker | Fund | Type | First bar `[data]` | Inception, notes | Fee a year |
 |---|---|---|---|---|---|
 | GATEX | Gateway Fund (A) | mutual fund | 1980-01-02 | 1977-12-07 `[issuer]`; single-stock calls at launch, **S&P 500 index calls sold plus index puts bought "since 1988"** `[issuer]`. **Cut: from 1988-01.** | 0.94% net; 5.75% max load (not in NAV) `[issuer]` |
-| PBP | Invesco S&P 500 BuyWrite | ETF | 2007-12-27 | 2007-12-20 `[secondary]`; tracks CBOE BXM | 0.29% `[secondary]` |
+| PBP | Invesco S&P 500 BuyWrite | ETF | 2007-12-27 | 2007-12-20 `[secondary]`; tracks P10 BXM | 0.29% `[secondary]` |
 | XYLD | Global X S&P 500 Covered Call | ETF | 2013-06-24 | 2013-06-21 `[issuer]`; Recon/Horizons until 2018 | 0.60% `[issuer]` |
 | QYLD | Global X Nasdaq 100 Covered Call | ETF | 2013-12-12 | 2013-12-11 `[issuer]` | 0.60% `[issuer]` |
 
@@ -179,12 +179,12 @@ matched holding is itself live and net of its (small) fee.
 
 | Series | Source | First month `[data]` | Notes |
 |---|---|---|---|
-| Mkt-RF, SMB, HML, RF | Ken French library, `F-F_Research_Data_Factors_CSV.zip` | 1926-07 | file built from the 2026-09 CRSP database `[data]` |
+| Mkt-RF, SMB, HML, RF | Ken French library, `F-F_Research_Data_Factors_CSV.zip` | 1926-07 | file built from the 2026-09 commercial database `[data]` |
 | RMW, CMA | Ken French, `F-F_Research_Data_5_Factors_2x3_CSV.zip` | 1963-07 | |
 | Mom (UMD) | Ken French, `F-F_Momentum_Factor_CSV.zip` | 1927-01 | |
 | BAB (US and 23 countries) | AQR, "Betting Against Beta: Equity Factors, Monthly" | 1930-12 | "updated and extended version" of Frazzini-Pedersen 2014; "AQR reconstructs the full history each time" `[data]` |
 | QMJ (US and 23 countries) | AQR, "Quality Minus Junk: Factors, Monthly" | 1957-07 | same caveat `[data]` |
-| BXM, PUT | CBOE, `cdn.cboe.com/api/global/us_indices/daily_prices/<n>_History.csv` | BXM 2002-03-22, PUT daily 2007-02 | PUT's file has only 7 scattered points before 2007 `[data]`, so its backfilled years are not usable |
+| BXM, PUT | P10, P10's file host | BXM 2002-03-22, PUT daily 2007-02 | PUT's file has only 7 scattered points before 2007 `[data]`, so its backfilled years are not usable |
 | TSMOM | AQR (survey-5) | 1985-01 | reused through survey-5's result, not recomputed |
 
 ### The published backtests, as printed (in-sample)
@@ -208,12 +208,12 @@ for long-short factors). No post-publication numbers were read.
 | dividend | none found with an in-sample Sharpe. McQueen, Shields and Thorley, FAJ 53(4), 1997 (Dow-10, 1946-1995): beats the Dow statistically, not after risk, costs and taxes `[secondary]` | | Koijen et al. (below): equity dividend-yield carry, long-short, Sharpe 0.36 `[paper]` | (0.36, long-short) |
 | FX carry | Koijen, Moskowitz, Pedersen and Vrugt, "Carry", JFE 127(2), 2018, 197-225 (accepted manuscript) `[paper]` | currencies 1983-11..2012-09 | currency carry 5.29%/yr, sd 7.80% | **0.68** stated |
 | FX carry | Lustig, Roussanov and Verdelhan, "Common risk factors in currency markets", RFS 24(11), 2011, 3731-3777 `[paper]` | 1983-11..2009-12 | HML_FX net of bid-ask 4.54%/yr, sd 9.05% | 0.50 stated (0.95 before bid-ask) |
-| merger arb | Mitchell and Pulvino, "Characteristics of risk and return in risk arbitrage", JF 56(6), 2001, 2135-2175 `[paper]` | 1963-1998 (4,750 deals) | index-manager series after costs 10.64%/yr, sd 7.74%; returns like selling index puts; beta 0.49 in down markets | **0.57** stated (CRSP market 0.40) |
-| option writing | Whaley, "Return and risk of CBOE Buy Write Monthly Index", Journal of Derivatives 10(2), 2002, 35-42 `[secondary]`: text not read | 1988-06..2001-12 | BXM 1.12%/month, sd 2.66; S&P 500 1.19%, sd 4.10 `[secondary, a search snippet: unverified]` | not found; ~0.9 vs ~0.65 if bills ~5%/yr (rough, unverified) |
-| option writing | Ennis Knupp + Associates, "Evaluating the performance characteristics of the CBOE S&P 500 PutWrite Index", Dec 2008, for CBOE `[paper]` | 1986-06..2008-10 (index launched 2007; mostly backfill) | PUT 10.32%/yr, sd 9.91%; S&P 500 8.77%, sd 15.39% | **0.63** vs S&P 0.30 stated (gap +0.33) |
+| merger arb | Mitchell and Pulvino, "Characteristics of risk and return in risk arbitrage", JF 56(6), 2001, 2135-2175 `[paper]` | 1963-1998 (4,750 deals) | index-manager series after costs 10.64%/yr, sd 7.74%; returns like selling index puts; beta 0.49 in down markets | **0.57** stated (commercial-database market 0.40) |
+| option writing | Whaley, "Return and risk of P10 Buy Write Monthly Index", Journal of Derivatives 10(2), 2002, 35-42 `[secondary]`: text not read | 1988-06..2001-12 | BXM 1.12%/month, sd 2.66; S&P 500 1.19%, sd 4.10 `[secondary, a search snippet: unverified]` | not found; ~0.9 vs ~0.65 if bills ~5%/yr (rough, unverified) |
+| option writing | Ennis Knupp + Associates, "Evaluating the performance characteristics of the P10 S&P 500 PutWrite Index", Dec 2008, for P10 `[paper]` | 1986-06..2008-10 (index launched 2007; mostly backfill) | PUT 10.32%/yr, sd 9.91%; S&P 500 8.77%, sd 15.39% | **0.63** vs S&P 0.30 stated (gap +0.33) |
 | risk parity | Asness, Frazzini and Pedersen, "Leverage aversion and risk parity", FAJ 68(1), 2012, 47-59 `[paper]` | 1926-01..2010-06 | risk parity 7.99%/yr excess, vol 15.08%; 60/40 4.65%, vol 11.68% | **0.53** vs 60/40 0.40 stated (gap +0.13) |
 | trend | Moskowitz, Ooi and Pedersen 2012 via AQR's TSMOM factor (survey-5) | 1985-01..2009-12 | | **1.41** (survey-5, today's data) |
-| tail hedge | Israelov, "Pathetic protection", Journal of Alternative Investments 21(3), 2019, 6-33 `[secondary]` | 1986-07..2016-05 | CBOE PPUT (5% OTM puts on the S&P 500): alpha -1.8%/yr, beta 0.74; a plain stock/cash mix of equal return had ~60% higher Sharpe | no positive edge claimed: insurance has a cost |
+| tail hedge | Israelov, "Pathetic protection", Journal of Alternative Investments 21(3), 2019, 6-33 `[secondary]` | 1986-07..2016-05 | P10 PPUT (5% OTM puts on the S&P 500): alpha -1.8%/yr, beta 0.74; a plain stock/cash mix of equal return had ~60% higher Sharpe | no positive edge claimed: insurance has a cost |
 | gold miners, defensive sectors | no published long-short backtest used | | | - |
 
 Paper series computed by code (card): HML, Mom (UMD), RMW, CMA from Ken French; BAB and QMJ

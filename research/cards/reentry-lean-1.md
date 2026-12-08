@@ -31,7 +31,7 @@ depth without a recent re-entry earn as much.
 Two independent pools, neither used by the origin:
 
 - **P4**: ownvol-indep-1's (= e4-indep-1's) four pre-1927 stock markets, US (Shiller, gap 1),
-  GB, DE, FR (NBER, segments and gaps as `e4indep1.PRIMARY`), monthly, price returns, cash at 0,
+  GB, DE, FR (publisher D, segments and gaps as `e4indep1.PRIMARY`), monthly, price returns, cash at 0,
   cost 2 bps a side, segments with >= 48 scored months, as `ownvolindep1.build` builds them.
 - **B21**: pooled-2's judged non-equity series: US Treasuries 2/10/30y (daily, weekly engine),
   8 daily currencies (weekly engine), 9 foreign government bonds and FX-EUR (monthly). Excess

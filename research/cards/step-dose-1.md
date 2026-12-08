@@ -29,7 +29,7 @@ at the same acf?** This is #272's calibration redone for step doses.
 
 ## Outcome (fixed, real)
 
-W93's gate rows exactly (`wide57.rows_from`, cached Cboe VIX and the cached Yahoo SPY daily file
+W93's gate rows exactly (`wide57.rows_from`, cached P10 VIX and the cached Yahoo SPY daily file
 read as cached, **no new request to any Yahoo host**): y = SPY log return from the first bar >=
 T+1 to the first bar >= T+29 (T = the week's last VIX bar), controls rv4, rv52, c4, c52 and a
 constant, Newey-West 4 lags over the week index (`wide28.fit` = `gatepower.dk_fit`). The

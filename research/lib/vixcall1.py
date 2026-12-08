@@ -2,12 +2,12 @@
 
     uv run python -I research/lib/vixcall1.py   # needs insure-3's raw files in the data cache
 
-The overlay is CBOE VXTH's VIX-call sleeve, taken as VXTH's daily return minus the S&P 500 total
+The overlay is P10 VXTH's VIX-call sleeve, taken as VXTH's daily return minus the S&P 500 total
 return's (the `leg`), added at full size every session on top of the record's `tsmom12` (V1),
 or VXTH held while trend is in and bills while out (V2, insure-4's shape). Window: VXTH's
 sessions 2006-03-31..2025-10-31. Compared with hold, `tsmom12`, VXTH, PPUT and insure-3's mix, and
 with two alternatives set to V1's growth cost (less equity; trend mixed with PPUT). Raw levels
-stay in the cache (CBOE terms); only statistics go to research/results/vix-call-1.md. Nothing
+stay in the cache (P10 terms); only statistics go to research/results/vix-call-1.md. Nothing
 after 2025-10-31 is parsed. tries.md rows are written once.
 """
 
@@ -342,7 +342,7 @@ def main() -> None:
     vix = vix_closes()
 
     def vix_at(d: date) -> str:
-        """VIX close on or before d, as VXTH's weight band only (CBOE terms: no raw levels)."""
+        """VIX close on or before d, as VXTH's weight band only (P10 terms: no raw levels)."""
         ks = [x for x in vix if x <= d]
         return vix_band(vix[max(ks)]) if ks else "-"
 

@@ -108,15 +108,15 @@ is closed (not replicated).
   runner's use is flagged to the owner. The insure-2 cache
   this test reads (and other lanes' Yahoo caches) was fetched from the same host; whether
   further Yahoo fetches are allowed is a decision for the lead (see `next-steps.md`).
-- The FRED graph CSV (for OECD share prices with longer EM history) reset or timed out from this
-  machine, and the OECD API answers scripts with a Cloudflare challenge (as data-wide-2 found), so
+- The FRED graph CSV (for publisher A share prices with longer EM history) reset or timed out from this
+  machine, and publisher A API answers scripts with a Cloudflare challenge (as data-wide-2 found), so
   no longer or wider EM sample was available keylessly here.
 
 ## Follow-ups (not run)
 
 - None for this lead: closed. If the lead wants a still wider sample anyway, the only route seen
-  is the OECD MEI share price set (47 countries from the 1950s) through a manual, dated download
-  from the OECD Data Explorer, registered into the cache by hand; that would be a new card, not
+  is publisher A share price set (47 countries from the 1950s) through a manual, dated download
+  from publisher A's data explorer, registered into the cache by hand; that would be a new card, not
   a redo, and would face the same market-dummy bias with more years per market.
 - DEEPER (method, from wide-37): the calendar-year permutation null was again the deciding
   condition (naive t <= -2 a 16% test); worth standardising for own-past-return panel gates.

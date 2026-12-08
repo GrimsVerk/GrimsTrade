@@ -160,7 +160,7 @@ URL: https://econpapers.repec.org/RePEc:eee:finana:v:59:y:2018:i:c:p:105-116
 - BEKK-GARCH correlations. Gold acts as flight-to-quality in distress; Bitcoin "behaves as the exact opposite and it positively correlates with downward markets." No stable hedging benefit found.
 
 ### C2. Iyer, "Cryptic Connections: Spillovers between Crypto and Equity Markets" `[opened: IMF landing page]`
-IMF Global Financial Stability Note 2022/01, January 2022.
+publisher B Global Financial Stability Note 2022/01, January 2022.
 URL: https://www.imf.org/en/Publications/global-financial-stability-notes/Issues/2022/01/10/Cryptic-Connections-511776
 
 - Since the start of COVID-19, BTC volatility spillovers to the S&P 500 and MSCI EM rose by about 12-16 percentage points and return spillovers by about 8-10 points. BTC explains about 14-18% of equity volatility variation and 8-10% of equity return variation.
@@ -226,7 +226,7 @@ Review of Financial Studies 33(1), 2020, 75-111. DOI 10.1093/rfs/hhz054. Open ac
 URL: https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf
 
 - Mechanism: institutions need cash at month-end; with T+3 settlement they had to sell stocks by T-4, Treasuries (T+1) by T-2. Prices dip, then recover.
-- Numbers (CRSP value-weighted, since the 1995 settlement rule, sample to Dec 2013): holding-period return -17 bps over T-8..T-4 and +77 bps over T-3..T+3. Abnormal: -37 bps for T-8..T-4, +25 bps for T-3..T-1, +48 bps for T-3..T+3. Reversals in all 23 equity markets surveyed, significant in 20. Effects are two to three times larger when month-end is a Friday. Treasury yields stay elevated until about T-2.
+- Numbers (commercial-database value-weighted, since the 1995 settlement rule, sample to Dec 2013): holding-period return -17 bps over T-8..T-4 and +77 bps over T-3..T+3. Abnormal: -37 bps for T-8..T-4, +25 bps for T-3..T-1, +48 bps for T-3..T+3. Reversals in all 23 equity markets surveyed, significant in 20. Effects are two to three times larger when month-end is a Friday. Treasury yields stay elevated until about T-2.
 - Caveats: sample ends 2013; US equity settlement moved to T+2 in September 2017 (stated in the paper), which shifts the dates; E2 says the plain turn-of-month effect is gone after 2001. These two papers are not obviously consistent and I did not resolve it.
 - Implication: cheap to test on SPY, QQQ and TLT (about 4 bps a round trip, one round trip a month). Expect a weak or dead result post-2014.
 

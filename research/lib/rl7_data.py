@@ -10,7 +10,7 @@ already in the local cache, nothing fetched):
   values are public a day to a week later), 9 foreign 10-year bonds, the euro, 7 PPI commodity
   indices and gold (monthly, pooled-2's own gaps).
 - e4-indep-1's stock markets (`e4indep1.PRIMARY`, `SECONDARY`): US 1871-1927 (Shiller), GB, DE,
-  FR before 1927 (NBER), and DK, FI, IE, NO, SE (French country files, 1975 on).
+  FR before 1927 (publisher D), and DK, FI, IE, NO, SE (French country files, 1975 on).
 
 Nothing after 2025-10 is read (each loader cuts there).
 """
