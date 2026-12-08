@@ -1998,6 +1998,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
     per country, fixed on its card. The card should say how it handles the common world factor
     (country EPU and country returns both co-move with the US).
+    DONE 2026-12-08 (r111-1, PR #428): R111 run as carded (19 non-US BBD country indices, JKP
+    country market returns in USD over the US bill, pooled, DK t): FAIL, t +1.47, rank 4/41;
+    W111 killed by its replication (see the DONE r111-1 entry below).
   - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
     measures.
 
@@ -2342,6 +2345,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bar 0.00071 (the lead decides).
   - Follow-ups: none for W111 (dead; do not redo R111 with other countries, per-country files,
     local returns, windows or horizons).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): R111 counts
+    as one gate under W27's mechanism (W111's), no new mechanism; W111 is killed by its
+    replication. Counts: **141 mechanisms, 30 tested by a strategy, none passed; 112 gates,
+    seven kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed; bar
+    0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran R111 from cache: identical.
 
 ## Lane queue (each from `main`)
 

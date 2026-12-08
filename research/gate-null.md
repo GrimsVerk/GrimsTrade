@@ -1842,3 +1842,11 @@ its replication. Downloads 188 KB; no Yahoo request; no FRED / ALFRED file. **14
 tested by a strategy, none passed; 112 gates (main's 111 plus R111), seven kill-only passes (W32,
 W36, W45, W53, W73, W99, W111), all seven killed by their replications; family bar p < 0.10 /
 141 = 0.00071.** No new mechanism. Record `r111-1.md`.
+
+Lead's calls (Desktop lead 2026-12-07, after review of #428, reversible by the owner): R111
+counted as one gate under W27's mechanism (W111's), no new mechanism. W111 is killed by its
+replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested by a strategy,
+111 gates) plus R111: **141 mechanisms, 30 tested by a strategy, none passed; 112 gates, seven
+kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
+(R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
+W111. Review re-ran R111 from cache: identical output.
