@@ -25,6 +25,7 @@ import houseprice1  # type: ignore[import-not-found]  # noqa: E402
 import irishdose1  # type: ignore[import-not-found]  # noqa: E402
 import long_x_fetch  # type: ignore[import-not-found]  # noqa: E402
 import parkedgates1  # type: ignore[import-not-found]  # noqa: E402
+import r99_fetch  # type: ignore[import-not-found]  # noqa: E402
 import usd1  # type: ignore[import-not-found]  # noqa: E402
 import wide32  # type: ignore[import-not-found]  # noqa: E402
 import wide45  # type: ignore[import-not-found]  # noqa: E402
@@ -91,6 +92,12 @@ FETCHERS: list[tuple[str, Callable[[], Any]]] = [
     ("wide59_fetch._curl", lambda: wide59_fetch._curl(wide59_fetch.FRED_URL)),
     ("wide60_fetch._curl", lambda: wide60_fetch._curl(wide60_fetch.FRED_URL)),
     ("wide61_fetch._curl", lambda: wide61_fetch._curl(wide61_fetch.FRED_URL)),
+    (
+        "r99_fetch._curl",
+        lambda: r99_fetch._curl(
+            r99_fetch.FILES["r99-1/fred/INTGSTCAM193N.csv"], Path("/nonexistent/x.csv")
+        ),
+    ),
 ]
 
 
@@ -131,6 +138,7 @@ ALLOWED = {
     "research/lib/hhcredit1.py",
     "research/lib/long_x_fetch.py",
     "research/lib/parkedgates1.py",
+    "research/lib/r99_fetch.py",  # retired reader: R99's IMF bill rate via FRED (r99-1, #405)
     "research/lib/usd1.py",
     "research/lib/wide32.py",
     "research/lib/wide45.py",

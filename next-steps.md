@@ -1728,8 +1728,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     wide-62 (#394; 137 mechanisms, 102 gates): 137 mechanisms, 29 tested by a strategy, 103
     gates, bar 0.10 / 137 = 0.00073. The post-2008
     Canadian result (t +2.84) is noted only, no lane (searching after a fail). The IFS bill came
-    from FRED: if fred-exit-1 (#406) merges first, `r99_fetch.py` needs its guard (the raw-return
-    check without the bill gives t +0.29, so the verdict does not hinge on it).
+    from FRED (the raw-return check without the bill gives t +0.29, so the verdict does not hinge
+    on it); fred-exit-1 (#406) added `r99_fetch.py`'s guard and puts `r99-1/fred/` on its
+    2026-12-10 deletion list.
   - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
     for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
     and allowed sources for monthly bank and money series; Statistics Canada answers a bot

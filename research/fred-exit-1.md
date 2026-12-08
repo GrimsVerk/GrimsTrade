@@ -47,8 +47,9 @@ Download Program); not duplicated here.
 API, 21 series plus 7 ALFRED vintage sets, 2026-11-12; removed), `scripts/backfill/small.py`
 (planned fredgraph and ALFRED URLs, already skipped by host; removed), and the research fetchers
 `hhcredit1`, `corpcredit1`, `houseprice1`, `irishdose1`, `wide32`, `wide45`, `wide49_fetch`,
-`wide50_fetch`, `wide59_fetch`, `wide61_fetch`, `long_x_fetch` (also used by `long_macro_fetch`
-and `reversal3rd1_fetch`), `parkedgates1`, `usd1`. Others (`patentgate1`, `wide31`, `wide35`,
+`wide50_fetch`, `wide59_fetch`, `wide60_fetch`, `wide61_fetch`, `long_x_fetch` (also used by
+`long_macro_fetch` and `reversal3rd1_fetch`), `parkedgates1`, `usd1`, and `r99_fetch` (merged from
+r99-1, #405, after this lane started; guarded at review). Others (`patentgate1`, `wide31`, `wide35`,
 `wide58`, `wide22`) read files fetched by hand.
 
 **Cached FRED-origin files**: 974 files carry the FRED/ALFRED format signature (CSV header
@@ -59,7 +60,7 @@ FRED's series notes; "third party" = a non-US-government owner whose own terms a
 | Cache folder | Series (count) | Original publisher | Status of the data at its publisher | Read by (records; gates) |
 |---|---|---|---|---|
 | `fred/api/latest`, `fred/api/vintages` | DFF, FEDFUNDS, DGS3MO, DGS2, DGS10, DGS30, T10Y2Y, T10Y3M (H.15; the spreads computed by FRED), WALCL (H.4.1), M2SL (H.6), DTWEXBGS (H.10), INDPRO (G.17), RRPONTSYD (NY Fed), CPIAUCSL, PAYEMS, UNRATE (BLS), DCOILWTICO (EIA); **BAA10Y, AAA10Y (Moody's), VIXCLS (Cboe), UMCSENT (U. Michigan)**; 7 vintage sets (21 series) | Fed Board, NY Fed, BLS, EIA; third party in bold | public domain except the bold ones | `macro.py` (macro-1, info-1, rl-1, wide-27, wide-55 and others), `invest1` (ecy-parts-1, invest-rescore-1), `combo2_longrun` (combo-2), `wide53` (R87, not run: W87 failed) |
-| `data-long-3/alfred/2025-11-10` | DGS1-DGS30, DTB3, GS1-GS30, TB3MS (H.15); DEX*, EXGEUS (H.10); WPU*, PPIACO (BLS); DCOILWTICO, WTISPLC; **INTDSR*, INTGST* (IMF IFS); IR3TIB01*, IRLTLT01*, IRSTCI01* (OECD MEI); PCOPPUSDM and other commodity prices (IMF)** (86) | Fed Board, BLS, EIA; IMF and OECD | mixed | `long_x`/`long_x_build` and everything built on them: data-long-3 panels, `pooled2` (pooled-2 asset panel and the rule tests on it), `xs_century_run`, ts-carry family (W76, W78, W79, R76), `assetledger1`, `smoothscreen1_run`, `ticktier1`, `acfrule1`, `dfagrid1`, JST and panel lanes through `long_macro_build` |
+| `data-long-3/alfred/2025-11-10` | DGS1-DGS30, DTB3, GS1-GS30, TB3MS (H.15); DEX*, EXGEUS (H.10); WPU*, PPIACO (BLS); DCOILWTICO, WTISPLC; **INTDSR*, INTGST* (IMF IFS); IR3TIB01*, IRLTLT01*, IRSTCI01* (OECD MEI); PCOPPUSDM and other commodity prices (IMF)** (91 files) | Fed Board, BLS, EIA; IMF and OECD | mixed | `long_x`/`long_x_build` and everything built on them: data-long-3 panels, `pooled2` (pooled-2 asset panel and the rule tests on it), `xs_century_run`, ts-carry family (W76, W78, W79, R76), `assetledger1`, `smoothscreen1_run`, `ticktier1`, `acfrule1`, `dfagrid1`, JST and panel lanes through `long_macro_build` |
 | `data-long-4/alfred/2025-11-10` | CPIAUCNS (BLS); **xxxCPIALLMINMEI (OECD MEI CPI), SPASTT01* (OECD share prices)** (22) | BLS; OECD | mixed | `long_macro_build`: infl-memory-xc-1 (W63), JST gates (W38, W39), wide-36..wide-43 (W62, W64, W65, W68, W69, W71), panel lanes |
 | `hh-credit-1/alfred`, `hh-credit-1/fred` | **Q..HAM770A, BIS household credit to GDP** (22 x vintages) | BIS | third party | hh-credit-1 (W53, kill-only pass killed by R53), jst-credit-smooth-1, irish-dose-1, gate-null-5, panel lanes (panel-episodes-1, panel-lomo-2, ...) |
 | `corp-credit-1/alfred`, `corp-credit-1/fred` | **Q..NAM770A, BIS corporate credit to GDP** | BIS | third party | corp-credit-1 (W54, R54), w54-lomo-1, panel lanes, gate-null-5 |
@@ -67,7 +68,7 @@ FRED's series notes; "third party" = a non-US-government owner whose own terms a
 | `irish-dose-1/2026-12-02` | **CPMNACNSAB1GQIE (Eurostat, Irish GDP)** | Eurostat | third party | irish-dose-1 (no gate) |
 | `patent-gate-1/fred` | **PATENT4N..UTILITY (WIPO)** (21) | WIPO | third party | patent-gate-1 (W50) |
 | `parked-gates-1/fred` | BOGZ1FL663067003Q, BOGZ1LM893064105Q (Z.1); DGS10 (H.15); CPIUFDSL (BLS) | Fed Board, BLS | public domain | parked-gates-1: W33 (Z.1), R32 (DGS10, CPIUFDSL; W32 itself reads NOAA); gate-null-2 and gate-null-6 re-scores |
-| `r99-1/fred` | **IR3TTS01CAM156N (OECD), INTGSTCAM193N, TBSMCAN (IMF)** | OECD, IMF | third party | r99-1 |
+| `r99-1/fred` | **INTGSTCAM193N (IMF IFS, Canada bill rate)**: the one data file, fetched 2026-12-07/08, after the owner's 2026-12-07 rule; IR3TTS01CAM156N and TBSMCAN are two saved FRED HTML pages, no data | IMF | third party | r99-1 (`r99.py`; R99 failed, and its verdict holds without the bill: t +0.29) |
 | `wide-22/2026-11-25/fred` | **M01128USM247NNBR, M0128AUSM247NNBR (NBER Macrohistory)** | NBER | third party (free at nber.org) | wide-22: R36 (W36 kill-only pass killed by R36) |
 | `wide-31/fred` | INVCMRMTSPL (BEA) | BEA | public domain | wide-31 (W48) |
 | `wide-32/alfred`, `wide-32/fred-ca` | REVOLSL vintages (G.19); **BPBLTT01..Q188S (OECD current account)** | Fed Board; OECD | mixed | wide-32 (W51), shift-wave-1/3/4, wide-49, wide-50, gate-null-6 |
@@ -169,7 +170,7 @@ knowingly, so a three-week deliberate breach of (p) is not acceptable. The decis
    R36 (NBER), r99-1 and the data-long-3 consumers (IMF, OECD), and any `macro.py` user of
    BAA10Y, AAA10Y, VIXCLS or UMCSENT. No current claim rests on one of them: the two kill-only
    passes among them (W53, W73) were already killed by their replications, and no strategy passed.
-5. **W99** (wide-60) is dead already: R99 failed (PR #405, pending merge when this was written).
+5. **W99** (wide-60) is dead already: R99 failed (PR #405, merged 2026-12-08).
    Its verdict rested on H.8 copies held from FRED and ALFRED (public domain at the Board, but
    FRED Content in our cache). The lane's proposed "re-source H.8 and re-run W99 before R99" is
    dropped.
@@ -192,7 +193,7 @@ outside the re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_
   `gatenull5.py`, `w54lomo1.py`, `panelepisodes1.py`.
 - Lane folders: `parkedgates1.py` (`_read`, also used by `gatenull2_rescore_c.py` and
   `gatenull6_rows.py`), `patentgate1.py`, `wide22.py`, `wide31.py`, `wide32.py`, `wide45.py`,
-  `wide49.py`, `wide58.py`, `wide59.py`, `wide60.py`, `wide61.py`.
+  `wide49.py`, `wide58.py`, `wide59.py`, `wide60.py`, `wide61.py`, `r99.py` (`r99-1/fred`).
 
 ## 6. Follow-ups (each its own lane, all before 2026-12-10; robots.txt and terms of every host first)
 
@@ -221,7 +222,9 @@ outside the re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_
   in an older FRED folder) and any JSON holding `"realtime_start"`, in the shared cache and in any
   lane-local cache (wide-49, wide-50); then the derived files built from them (the data-long-3 and
   data-long-4 built panels and any other output of the readers above). Mixed folders keep their
-  non-FRED files (e.g. `irish-dose-1/2026-12-02/NA001.csv` is the CSO's). The manifest lines stay
+  non-FRED files (e.g. `irish-dose-1/2026-12-02/NA001.csv` is the CSO's: keep it). Includes
+  `r99-1/fred/` (INTGSTCAM193N plus the two saved FRED pages; the folder's `boc/`, `nb/`, `boj/`
+  and `french/` siblings are not FRED and stay). The manifest lines stay
   as the record of what was held. Then append the dated note to each record not re-sourced.
 
 Downloads of this lane: H.15 release zip 4.3 MB; FRED legal page and API terms page (two
