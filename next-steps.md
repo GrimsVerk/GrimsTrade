@@ -848,6 +848,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 tally-joint-2: re-run tally-joint-1's J3s8 fallback with the corrected (tally-6) W41n draws, using an independent re-implementation of the tally; branch tally-joint-2
+
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
