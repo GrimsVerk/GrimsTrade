@@ -92,6 +92,14 @@ def lists(root: Path, contact: str) -> None:  # pragma: no cover - network
     fetch(root, contact, (("aaer/page-000.html", fr.AAER_LIST.format(p=0)),))
     n = fr.last_page((root / DIR / "aaer/page-000.html").read_text(errors="replace"))
     fetch(root, contact, fr.list_pages(n))
+    for y in fr.LIT_ARCH_YEARS:  # archive years that redirect to the paged new list
+        html = (root / DIR / f"lit/archive-{y}.html").read_text(errors="replace")
+        if fr._ROW.search(html):
+            k = fr.last_page(html)
+            fetch(root, contact, tuple(
+                (f"lit/list-{y}-{p:03d}.html", fr.LIT_NEW.format(y=y, p=p))
+                for p in range(1, k + 1)
+            ))  # fmt: skip
     for y in fr.LIT_NEW_YEARS:
         first = f"lit/list-{y}-000.html"
         fetch(root, contact, ((first, fr.LIT_NEW.format(y=y, p=0)),))

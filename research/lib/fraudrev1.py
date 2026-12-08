@@ -87,7 +87,7 @@ def parse_list(html: str, prefix: str) -> tuple[list[Event], int]:
 
 _ARCH = re.compile(
     r">\s*LR-(\d+)\s*</a>\s*</td>\s*<td[^>]*>\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})",
-    re.S,
+    re.S | re.I,
 )
 
 
@@ -98,7 +98,7 @@ def parse_archive(html: str) -> tuple[list[Event], int]:
     for n, mon, d, y in _ARCH.findall(html):
         if mon.lower() in _MON:
             out.append((int(n), date(int(y), _MON[mon.lower()], int(d))))
-    links = len(re.findall(r">\s*LR-\d+\s*</a>", html))
+    links = len(re.findall(r">\s*LR-\d+\s*</a>", html, flags=re.I))
     return out, links - len(out)
 
 
@@ -129,12 +129,12 @@ def monthly(ev: Mapping[int, date], last: int = LAST) -> dict[int, int]:
 
 
 def coverage_start(a: Mapping[int, int], last: int = LAST) -> int | None:
-    """January of the first year from which every month to `last` has at least one event."""
+    """January of the first calendar year all of whose 12 months have at least one event (card
+    amendment 1: the first rule, every month up to `last`, failed on zero months in 2024-2025)."""
     if not a:
         return None
-    first_year = min(a) // 12
-    for y in range(first_year, last // 12 + 1):
-        if all(a.get(m, 0) > 0 for m in range(mi(y, 1), last + 1)):
+    for y in range(min(a) // 12, last // 12):
+        if all(a.get(m, 0) > 0 for m in range(mi(y, 1), mi(y, 12) + 1)):
             return mi(y, 1)
     return None
 
@@ -178,7 +178,9 @@ def load_events(root: Path) -> dict[str, object]:  # pragma: no cover - needs th
     lit: list[Event] = []
     l_skip = 0
     for p in sorted((base / "lit").glob("archive-*.html")):
-        ev, sk = parse_archive(p.read_text(encoding="utf-8", errors="replace"))
+        html = p.read_text(encoding="utf-8", errors="replace")
+        # 2007-2019 archive URLs redirect to the year-filtered new list (100 rows a page)
+        ev, sk = parse_list(html, "LR") if _ROW.search(html) else parse_archive(html)
         lit += ev
         l_skip += sk
     for p in sorted((base / "lit").glob("list-*.html")):

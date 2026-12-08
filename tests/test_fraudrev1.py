@@ -108,3 +108,10 @@ def test_fetch_pauses_skips_cached_and_never_shows_the_contact(tmp_path: Path) -
     assert DUMMY not in " ".join(said) and DUMMY not in stored
     lines = [json.loads(x) for x in stored.splitlines() if x.startswith("{")]
     assert any(x.get("sha256") for x in lines)
+
+
+def test_coverage_start_ignores_zero_months_after_the_first_full_year() -> None:
+    last = mi(2003, 8)
+    a = {m: 1 for m in range(mi(2000, 1), last + 1)}
+    a.pop(mi(2003, 7))  # a real zero month late in the sample (card amendment 1)
+    assert fr.coverage_start(a, last) == mi(2000, 1)

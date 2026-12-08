@@ -180,3 +180,25 @@ negative (revelations after falls); t between -1.5 and +1.5. **P(pass) 1%** (wid
   4.78). As proposed: +1 mechanism, +1 gate; the lead assigns the id and recounts.
 - Do not redo after the fact: no other windows, release types, dates, horizons, scalings, delays
   or calendars once the gate's number is seen; shown cells are shown, not gates.
+
+## Amendment 1 (2026-12-08 about 17:35 UTC, after the list download, before any dose, dose-outcome or market number)
+
+What was seen, and only this: the first dry-run attempt stopped at the coverage rule (no M0), and
+a coverage print gave parsed rows, events per year and the months with zero events (no dose
+value, no market number, no fit). AAERs: 3,351 list rows, 3,309 events; a few stray releases
+1965-1968 and 1997, 22 in 1999 (zero in 1999-01 .. 1999-09), then 64-223 a year 2000-2024 and 16
+in 2025 to August; zero-event months from 2000 on: 2024-07, 2025-07, 2025-08. Litigation
+releases: the archive pages for 2000 (upper-case HTML tags) did not parse, and the 2007-2019
+archive URLs redirect to the year-filtered new list, of which only page 0 (100 rows) had been
+fetched.
+
+Changes (mechanical; no window, sign, horizon, control, calendar or threshold changes):
+
+1. **Coverage start M0** = January of the first calendar year all of whose 12 months have at
+   least one event (was: every month from M0 to 2025-08). The first rule was meant to skip the
+   sparse early coverage; it failed only on real zero months at the end (2024-07, 2025-07,
+   2025-08), which `ln(1 + A3)` handles. Expected AAER M0: 2000-01, so D from 2001-03 and the
+   gate rows from 2009-10 (k up to 103), about 191 rows (>= 150: the protocol family stands).
+2. Litigation releases (shown cell 2): the archive parser reads tags case-blind; for the
+   redirected 2007-2019 years the remaining pages (`...litigation-releases?year={YEAR}&month=All&page=N`,
+   N = 1 .. the pager's last, 42 pages) are fetched at the same pace and parsed as the new list.
