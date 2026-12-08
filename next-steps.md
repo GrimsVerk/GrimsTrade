@@ -897,6 +897,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   JKP daily returns, 2,034 rows 1986-11..1999-01: FAILS, wrong sign (DK t +0.24; calendar rank 32/41,
   phase rank 24/41). Lead's call: W118, +1 gate under W83's mechanism, no new mechanism; gate row only
   in gate-null.md. Record `research/ip-asknown-1.md`. No follow-ups in this class.
+- DONE fed-record-tone-1 (2026-12-08, PR #478; `research/fed-record-tone-1.md`, card
+  `cards/fed-record-tone-1.md`; built on #460 policy-calendar-1, merged): fed-text-1's
+  frozen word list on the FOMC Record of Policy Actions 1967-1992 (directive's first paragraph,
+  tone change vs the previous release, printed release dates), 10-year par bond excess return days
+  +2..+20 (forced: no open daily 20-year 1987-1993). 252 events: t -0.64, forward-shift rank 5/41,
+  same-weekday rank 8/41: **FAIL**. Lead's call: gate W120, under W105's mechanism as W110 (+1 gate,
+  no mechanism); gate row only, count section left to a summary lane. No follow-ups (class closed).
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
