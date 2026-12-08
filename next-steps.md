@@ -1334,7 +1334,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (tally-3): an effect-size yardstick for sparse event doses (per-event effect in outcome
     SD or the position's information ratio), then re-read the equity tally with W41 in.
   - WIDER (tally-3): add W64, R64, W74 (same joint bond draw) and R53.
-- DONE tally-joint-1 (DEEPER / meta lane, PR #385; descriptive, post hoc by construction;
+- [folded: summary-27] DONE tally-joint-1 (DEEPER / meta lane, PR #385; descriptive, post hoc by construction;
   `research/tally-joint-1.md`): tally-2's follow-ups 1 and 2. Every gate drawn as a shared-phase
   surrogate on its own span, phases re-fitted from a joint union draw (J3), for the five quarterly
   gates and W38 / W39 / W41n. **No variant passes both checks:** J3 keeps the marginals (W56 / W59
@@ -1376,7 +1376,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the line is no evidence, and a rule-X fail within it is only weak evidence against the fast
     book". Rule X stays the headline rule. Counts unchanged; main after #381: 134 mechanisms, 94
     gates, bar 0.00075 (replaces the stale "133 / 92"; no committed `tries.md` row edited).
-- DONE regime-null-3 (DEEPER methods lane, confirmatory, PR #378; `research/regime-null-3.md`):
+- [folded: summary-27] DONE regime-null-3 (DEEPER methods lane, confirmatory, PR #378; `research/regime-null-3.md`):
   regime-null-2's t-null (TN) under a fixed cut list K = (2009-01-01) for every gate, fresh seed
   7301, 3,000 nulls a cell, W88's design added, the gate's phase / IAAFT legs sized. Verdict
   under the card: **not proposed**. TN alone sits at the line on the dip cells (D46f D 7.7%,
@@ -1395,7 +1395,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     designs and the real rows of the slow monthly gates.
   - DEEPER (regime-null-3, low): a dose-derived cut (one change point in the dose, fixed rule)
     sized on the dip cells, per-sim index maps, fewer sims.
-- DONE eng-pins-2 (engineering, Lane queue 5 (g) follow-up after eng-pins-1; no try logged):
+- [folded: summary-27] DONE eng-pins-2 (engineering, Lane queue 5 (g) follow-up after eng-pins-1; no try logged):
   21 more pins in `research/lib/snaps.py`: the other shared folders read at a fixed date
   (`PHILLY_SPF_PIN`, `FED_H41_PIN`, `DATAHUB_GOLD_PIN`, `DAMODARAN_PIN`, `COINMETRICS_PIN`,
   `CBOE_PC_PIN`, `TREASURY_DTS_PIN`, `ECB_PIN`, `FRED_DGS10_PIN`, `FRENCH_GSY_PIN`) and the lane
@@ -1456,7 +1456,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   #387, #388. `gate-null.md`'s "Count after W95 and W96" read "94 gates plus W95 and W96)"
   (a dropped "(main's 92"); fixed at review (text only, totals unchanged).
 
-- DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
+- [folded: summary-27] DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
   construction, nine candidates screened on data and look-ahead before any number; two gated,
   both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
   risk, annual FRED, today's vintage): t -1.42 with the predicted sign, but rank 41/41 shifted (all
@@ -1470,7 +1470,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     tested by a strategy, 96 gates, five kill-only passes, bar 0.10 / 135 = 0.00074. The
     durables-share follow-up (Yogo 2006) is dropped: W97's result argues against spending a gate
     on it.
-- DONE eng-divcheck-3 (engineering, offline; no try logged; runner untouched; PR #384):
+- [folded: summary-27] DONE eng-divcheck-3 (engineering, offline; no try logged; runner untouched; PR #384):
   #377's review items in `scripts/check-distributions.py`. (1) New exit 3 "needs a look" (nothing
   missing, but a ticker that stores distributions is not checked, or a month was counted on a row
   more than one session off the learned window), with a "Needs a look:" result line; exit codes
@@ -1529,7 +1529,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     does not fit QQQ), with per-month session windows, and run `_move` in offset units. Not done
     here: not cheap (per-month windows, holiday mapping, move detection in new units).
 
-- DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
+- [folded: summary-27] DONE trend-dgp-1 (DEEPER methods lane, PR #386; `research/trend-dgp-1.md`, post hoc): on
   #347's 26 markets, fitted monthly trends on rulec-speed-2's GJR (AR(1) drift, switching drift)
   give expected pooled rule-C gap G +0.021 / +0.024 and stationary block bootstraps of the real
   returns +0.022 (mean block 252) / +0.016 (Politis-White), against the real +0.048; none reaches
@@ -1546,8 +1546,46 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     strategy, 96 gates, five kill-only passes, bar 0.00074).
   - DEEPER (trend-dgp-1, LOW priority; the only C-X item still queued): order beyond a year: per
     market, real G against G with the two halves of the history swapped or time-reversed.
+- DONE eng-dryline-1 (#376, engineering, shared gate tooling): regime-null-1's pre-window line
+  (#360, adopted in principle, descriptive only) built into `gatenull6.dry_run_line` as an
+  optional `pre=` (from `gatenull6.pre_window_check`): dose gap over the largest-shift span before
+  the window in gate-row SD, window-rotation (F1) median t beside the shifted median, a 1 SD mark,
+  and whether the shifted median sits on the side the #272 regime shifts favour. Without `pre`
+  the line is byte-identical to #272's. Reproduces W86 exactly (+3.28 SD, -1.28, -0.34). Tests:
+  verdicts byte-identical with and without on wide53's and wide55's gate code. DECISIONS.md
+  2026-12-07 entry; protocol bullet extended. No gate, no try, counts unchanged.
+  - DEEPER (eng-dryline-1, from wide-54's open follow-up; needs a card, not run here): print the
+    full line (regime check + pre-window sentence) for the weekly TFF gates W85-W88 and say whether
+    the regime line's favoured side, or the pre-window gap, predicts where the shifted median sits
+    (W86 all-negative, W88 +1.34). Descriptive, over old gates, no verdict change.
+  - DEEPER (low; regime-null-1's own follow-up, now cheap): the same line over the other
+    single-series gates in the record, as gate-null-6 Part B did for #272's flag.
 
-- DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
+- DONE tally-5 (DEEPER + WIDER / meta lane, PR #392; `research/tally-5.md`): tally-4's two
+  follow-ups, post hoc. **A:** the IR map recomputed per draw with a doubled Bartlett window (A1),
+  non-overlapping annual blocks (A2) and blocks covering the DK window (A3), all draws regenerated
+  (check A0 gap 0): every equity / bond IR95 moves 1-5% (equity main 0.257-0.271, bond J2
+  0.386-0.414); card rule proposes **keeping tally-4's map** with the range beside it. **B:** R53,
+  W64, R64 (rule (d'), no shifted calendars: upper bound) and W74 (rule (d); own PS draws, since
+  W66's dose leaves the US out) all reproduce; **equity with additions IR95 0.223** (from 0.262),
+  **bond with W74 0.376** (from 0.393); no gate carries either. Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): tally-4's map
+    stays the headline map, with the range beside it (equity 0.257-0.271, bond 0.386-0.414, A1 to
+    A3). Equity headline stays about 0.26 (rule (d) set), with "0.22 with R53 / W64 / R64
+    added, optimistic (rule (d'))" beside it. Bond headline becomes about 0.38 with W74 (rule
+    (d), entered as independent; 0.39 without). Counts unchanged by this lane (recount at review,
+    #390 and #391 merged first: main 137 mechanisms, 29 tested by a strategy, 100 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073).
+  - QUEUED lane `tally-6` (DEEPER, from the lead's calls): tally-3's code passes its `SIGN` as
+    the y flip, the reverse of its stated convention (all nine tally-3 gates planted on the
+    mirror side: W41, W41n, W50 and the six bond gates; W50 added at review). Measure on W41 with
+    the same draws planted on the other side; fix the convention in tally-3's code; report
+    whether any tally-3 / tally-4 number moves (skewed doses besides W41's: W41n, W78, W66 / W70).
+  - DEEPER (tally-5): earlier-dose shifted calendars for R53 / W64 / R64 so they enter on rule (d).
+  - WIDER (tally-5): a joint bond draw with W74's four-country dose as its own column (re-runs the
+    six); the day / week panels still need their own fitter.
+
+- [folded: summary-27] DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
   nine candidates screened on data and look-ahead before any number; two gated, both dead.
   W101 `invest-rate` (real business fixed investment over real output as known, Philadelphia Fed
   RTDSM quarterly vintages, against its own ten years; Cochrane 1991 q-theory, predicted b < 0):
@@ -1566,7 +1604,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     gates (most meters are W36's or W48's). A cross-country investment-rate panel only if a lead
     appears.
 
-- DONE owner-list-1 (docs lane; no try logged, no code): owner-facing lists brought in line with
+- [folded: summary-27] DONE owner-list-1 (docs lane; no try logged, no code): owner-facing lists brought in line with
   the owner's rulings of 2026-12-07. New "## Needs the owner's hands" near the top (Who decides;
   one entry: the GitHub "Automatically delete head branches" setting); every technical item put
   to the owner re-labelled "decided by the agents 2026-12-07" in place, with the lane doing it
@@ -1581,7 +1619,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 
-- DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
+- [folded: summary-27] DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
   risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
   two gated. W99 `bank-safe-share` (H.8 Treasury and agency securities / bank credit against its
   own ten years, predicted b > 0): **kill-only pass, unreplicated**: t +2.71, rank 1/41 shifted
@@ -1627,6 +1665,42 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     last close; decide rounding / dropping units / a publication delay (Alpaca 6(c) "cannot be
     used to ... recalculate"); (b) reword the one problem line that quotes prices (`data.append`
     jump); (c) build the store-rebuild correction (refetch, keep lines whose digests match).
+
+- DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
+  #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
+  #393 eng-pins-2 and #400 owner-list-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07/08
+  (desktop lead, night, ...)", "What we know now", "Still open", "Where to read more", top line).
+  Lead's calls applied: W97 new, W98 under W36's, W101 under W48's, W102 new, W99 new (a kill-only
+  pass, unreplicated, R99 queued), W100 under W99's; TN and K not
+  adopted, SQ-both's oversize on D46 (10.2% / 9.4%) noted with regime-null-4 (#388) running;
+  the rule-C vs rule-X explanation line closed, rule X stays the headline; tally-2's eight
+  about 0.84-0.91% at 95%, S1 1.00% replaces S2 as the "nothing assumed" reading, IR stays the
+  headline for mixed sets; divcheck wiring the agents' call (#400). SUMMARY's dangling "item (e)"
+  reference: #400 had already repointed it (merge kept main's text). Counts by counting
+  `gate-null.md` on main (verdict table 79 rows through W79 and R64, plus 21 gates W80-W91, W93,
+  W95-W102 in the count sections): **137 mechanisms, 29 tested by a strategy, none passed; 100
+  gates, six kill-only passes (W32, W36, W45, W53, W73 killed by replication; W99 pending R99);
+  bar 0.10 / 137 = 0.00073**. Dated "Count update
+  (summary-27)" lines appended to `regime-null-3.md` and `tally-joint-1.md` (their undated
+  134 / 94 / 0.00075 lines left as written). Regenerated `BAR.md` (register, estimate, register):
+  5,656 tries (45 new since summary-26's 5,611), N 1,189,
+  N_eff 539, z 4.72 unchanged (rows through 2026-12-08 00:30 UTC). Not folded (open at the time): #376, #388, #392, #394-#399, #401-#403.
+
+- DONE halving-score-1 (PR #397; `research/halving-score-1.md`, card `cards/halving-score-1.md`):
+  the one forward score of the halving rule's fourth BTC window, 2025-10-19..2026-10-18 (not
+  scored before). Frozen `halving-alone` on BTC, gym fees, cash 0; window score close to close.
+  Coin Metrics (the card's data) and cached Coinbase 1-minute closes agree within 0.1 point:
+  rule +2.9%, `tsmom12` -21.4%, `bh` -23.5%; F1 and F2 pass: **not contradicted** (kill-only).
+  BTC peaked 535 days after the halving; the twin gap is the four weeks before `tsmom12`'s
+  exit. Idea `halving`'s one held-out look is spent (6 `heldout` rows); a stated protocol
+  deviation (held-out look for a failed-train idea).
+  - Lead's calls (lead, 2026-12-08, after review, reversible by the owner): the stated
+    protocol deviation is accepted (a held-out look for a failed-train idea, kill-only,
+    disclosed; the owner asked for the window to be scored as carded). The result is recorded
+    as **not contradicted, one episode, kill-only**; it cannot promote `halving` to an M3
+    candidate. Counts unchanged (mechanisms, gates, bar). The ETH shown-only follow-up is NOT
+    queued (it would be a second look at a spent window). The next unseen window, about
+    2029-10, stays a pointer only (no lane).
 
 ## Lane queue (each from `main`)
 
