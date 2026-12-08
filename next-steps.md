@@ -1844,6 +1844,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
     noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
 
+- DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
+  gate (owner theme; inputs-map-1 class 7; F1 waived by the lead, F2 with controls). W111
+  `news-uncertainty` (Baker-Bloom-Davis news-based EPU, a dictionary count with no language
+  model, ln minus its previous 60 months; French Mkt-RF of m+2; 1,180 rows 1927-2025; predicted
+  b > 0): t +2.41, rank 1/41 shifted, IAAFT 1/41 shown: **PASS (kill-only), unreplicated**.
+  Eras 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's years) +2.70, 2013-2025 +1.53; 12 months
+  +1.23; 2009 regime FLAG (easy side). Shown only: EMV (fails F2) +1.67; SF Fed sentiment
+  (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
+  no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
+  W34's or W24's): the lead decides.
+  - DEEPER (needed, next): R111 replication, carded before any number: the same design on BBD
+    country news indices outside the US (UK, Canada, Germany, Japan; CC BY 4.0, not cached: one
+    small fetch from policyuncertainty.com) against the country's market excess return (JKP
+    country returns `snaps.DW3_JKP_PIN` or French international files).
+  - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
+    measures.
+
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
   `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in

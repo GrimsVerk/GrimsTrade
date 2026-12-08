@@ -1639,3 +1639,21 @@ passed; 105 gates (main's 103 after R99, plus W106 and R106), six kill-only pass
 W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 / 138 =
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
+
+## Count after W111 (news-uncertainty-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411); desktop run; card: W111 new, the lead decides)
+
+W111 `news-uncertainty` (F1 waived by the lead for this information-class lane; F2 passes with
+controls: French Mkt-RF of month m+2 on the Baker-Bloom-Davis news-based EPU, a dictionary count
+of newspaper articles with no language model, ln minus its previous 60 months; controls c12, c1,
+rv; NW 2; 1,180 monthly rows 1927-05 .. 2025-08; predicted b > 0) **passes, kill-only**: t +2.41;
+rank 1 of 41 shifted (median -0.30, SD 0.89, 95th percentile +0.82); IAAFT 1 and phase 2 of 41,
+both shown (acf1 0.674 below 0.8, end gap 2.20); regime lines 1976-07 and 1985-01 no flag,
+2009-01 FLAG (easy side, shown). Eras: 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's in-sample
+years) +2.70, 2013-2025 +1.53; without 1929-10 .. 1932-12 +1.84; 12-month horizon +1.23. No
+download, no network, no FRED / ALFRED file, no Yahoo request. As proposed (the lead decides):
+**139 mechanisms, 29 tested by a strategy, none passed; 106 gates (main's 105 plus W111), seven
+kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications, W111
+pending its replication R111 (to be carded before any number: BBD country indices outside the
+US); family bar p < 0.10 / 139 = 0.00072** (under W34's or W24's mechanism: 138 / 106 /
+0.00072). W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in the
+book. Record `news-uncertainty-1.md`.
