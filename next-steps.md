@@ -877,6 +877,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   mechanism). Follow-ups (only if a TANKAN gate is queued): check other sizes' revision
   handling; find the pre-2004 survey months and release dates. Record
   `research/tankan-api-1.md`.
+- tally-bond-indep-1 (2026-12-08, DONE, PR #469): W70 (the bond gate whose real t -2.49 sits
+  against its b > 0 prediction; a flip would have made it a rule (d) pass) re-computed from scratch
+  on tally-6's joint J2 draws: 0 of 10,000 rule (d) booleans differ from the fixed code path, t to
+  5e-14; all six bond adapters on their predicted side against gate-null; fresh tally reproduces
+  the bond headline (r95 1.73%, r90 1.37%). Nothing moves, no count change. Record
+  `research/tally-bond-indep-1.md`. Follow-up (optional, small): same check on the J variant.
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
