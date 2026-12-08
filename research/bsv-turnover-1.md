@@ -126,7 +126,8 @@ check removes the edge).
 
 None change: two `robustness` rows (the re-score and the post hoc no-seasonal re-score) and one
 `robustness` row with the break-even multipliers; no `variant` row, no mechanism, no gate.
-Main as counted in the lane rules: 138 mechanisms, 105 gates (PR #416's BAB proposal pending).
+Main after #416 (lead's call: BAB new): 139 mechanisms, 30 tested by a strategy, none passed;
+105 gates; mechanism bar 0.10 / 139, z 3.19 (the card's 3.19 holds).
 
 ## Follow-ups
 
