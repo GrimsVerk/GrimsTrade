@@ -2763,6 +2763,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-08 compliance-1 (lead, private findings in the CoS repo): nothing live reads private dataset P10 (live books, runner, reports, workflows, desktop jobs and gym do not); its readers are frozen research only, so the freeze breaks nothing. The last latent new-download path (`scripts/backfill/small.py` listing P10's indices) is removed. Private dataset P11 is ruled OPEN by the CoS (publisher's terms read; keyless, at most 5 calls a minute and 1,000 a day; cite the publisher and date; no raw rows committed). No model, RL or ML lane trained on P2.
 - WATCH: the unfrozen proposal `fomc-bond-drift@1` pins `research/lib/ann1_event.py`, which reads P2 minute bars. It may not be frozen as it is: either drop the minute window first, or run it as plain code with no agent reading P2 rows (lead's call when it comes up).
 
+- DONE 2026-12-08 dose-rebuild-1 (data compliance; `research/dose-rebuild-1.md`, code
+  `research/lib/doserebuild1.py`, card `research/cards/dose-rebuild-1.md`): the W81, W90 and
+  W100 doses rebuilt from their publishers and each gate re-run on its frozen code path (three
+  `note` rows; no re-gating). W100: dose from the Board's H.8 package identical on all 409 gate
+  months; re-run equal to the published one. W90: as-known CPI from the Philadelphia Fed RTDS
+  vintages, dose corr 0.99968, max abs diff 0.53 pp (1978-06, back-filled years); t -0.58
+  against -0.61, ranks 6 and 31 against 6 and 34. W81: the gating dose was never P8 (RTDS);
+  shown cells 9 and 10 rebuilt from G.17; everything reproduces. **All three verdicts unchanged
+  (fail); counts unchanged.** Downloads 2.5 MB, no new host.
+  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive.
+  - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
+    (kept, not used; no reader).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
