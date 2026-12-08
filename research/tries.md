@@ -5702,3 +5702,6 @@ Never edit or delete a row.
 | 2026-12-08 01:09 | bsv-bar-1 | combo-iv vs trend-iv, 2x costs: d -0.25 z -2.03 | robustness | train | 1880-03-01 | 2016-12-31 | 0.70 | - | 17.5% | - |
 | 2026-12-08 01:09 | bsv-bar-1 | trend-plus-styles-ew vs trend-ew, gross (no costs): d +0.57 z +5.50 | robustness | train | 1880-03-01 | 2016-12-31 | 1.80 | - | 6.3% | - |
 | 2026-12-08 01:09 | bsv-bar-1 | trend-plus-styles-ew vs trend-ew, 2x costs: d +0.18 z +1.86 | robustness | train | 1880-03-01 | 2016-12-31 | 1.18 | - | 7.7% | - |
+| 2026-12-08 01:10 | bsv-bar-1 | POST HOC combo-ew-no-seasonal vs trend-ew (1x costs): d +0.08 SE 0.121 z +0.69 (gross +1.20, 2x +0.17); d new sample +0.02, replication +0.28 | robustness | train | 1880-03-01 | 2016-12-31 | 1.20 | - | 6.8% | - |
+| 2026-12-08 01:10 | bsv-bar-1 | POST HOC trend-plus-styles-ew-no-seasonal vs trend-ew (1x costs): d +0.31 SE 0.089 z +3.49 (gross +4.18, 2x +2.73); d new sample +0.29, replication +0.38 | robustness | train | 1880-03-01 | 2016-12-31 | 1.43 | - | 6.7% | - |
+| 2026-12-08 01:10 | bsv-bar-1 | POST HOC trend-plus-styles-ew vs trend-ew: cost multiplier at which z falls to the pick bar 4.72: 0.48x; to the mechanism bar 3.18: 1.33x (bisection over the card's cost priors) | robustness | train | 1880-03-01 | 2016-12-31 | - | - | - | - |
