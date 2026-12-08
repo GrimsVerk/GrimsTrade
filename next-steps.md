@@ -837,6 +837,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
+  the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
+  (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
+  1,000 worlds each). **Both records stand.** Bonds: G p_J 0.000, G_cl p_J 0.000 (wording outcome A: the
+  bond line may add "also with countries drawn jointly"). Stocks: G p_J 0.028, G_cl p_J 0.092 (record 0.108):
+  "lower exposure" kept (kill-only), per-fall clause kept; check 6a survives (0.002 / 0.013). Bonds price
+  only fails at the cluster level (p_J 0.130), as the review found. Caveat: the joint worlds cluster only a
+  little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
+  the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
+  - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
@@ -852,6 +862,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   terms, so nothing can be pooled with X1 now. Record research/stockholm-hunt-1.md. Follow-ups: CoS
   browser reads Z4's terms (host refuses scripts); Z5 has no terms page (a contact is the owner's call);
   watch Z3's author page. Counts unchanged.
+
+- tankan-api-1 (2026-12-08, DONE, PR #463): the Bank of Japan statistics API passes the source
+  test (anyone may use it, no key, no rate number; credit the Bank). All 372 TANKAN
+  business-conditions DI series are cached (large manufacturers 1974 Q2-2026 Q3, small from
+  1967 Q3), with first-release values at every sample revision checked (2004-2026). The API has
+  no release dates; the archive dates releases from March 2004, and a conservative rule is given
+  for earlier years. Data lane only: no idea added (one market, low power, probably W36's
+  mechanism). Follow-ups (only if a TANKAN gate is queued): check other sizes' revision
+  handling; find the pre-2004 survey months and release dates. Record
+  `research/tankan-api-1.md`.
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
@@ -914,6 +934,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
   an open copy outside Z15 turns up.
 
+- DONE jkp-bar-1 (PR #458; `research/jkp-bar-1.md`): killed. The 153 JKP global factors after
+  publication and class-haircut costs vs `tsmom12`'s rule on the US market: 0 of 140 (US) and 0 of
+  140 (world ex US) reach z 3.19 or 4.78 (max net z -0.02 and +0.72); 0 of 26 themes; fixed
+  combinations all below trend net (C1 US z -2.77, XUS -2.46; trend plus C1: US -1.55, XUS -1.28).
+  Even gross nothing reaches 3.19 (best: trend plus C1 ex US, z +3.00). Orig. Signif. 0 factors as
+  the empirical null: 0 difference-form passes; alpha form full sample 1 of 34 at 4.78. Li-Ji
+  effective N 47 (US) and 49 (XUS) of 140. Counting (lead's call, register re-run on the branch):
+  the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
+  **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
+  unchanged. Follow-ups: none on this evidence.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);

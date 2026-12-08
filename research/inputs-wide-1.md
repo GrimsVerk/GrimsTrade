@@ -146,3 +146,11 @@ here needs quarantine.
   Z1 is no longer "private until its terms are read" and may be named (cite the OECD). Direct OECD
   downloads are by hand only: no agent (browser agent included) fetches from OECD hosts; a person
   downloads the files and they land in the cache like other hand downloads.
+- 2026-12-08 (tankan-api-1, PR #463): find 6 followed up. The API's use notice has been read:
+  anyone may use it, no key or account is needed, no rate number is given (only "excessive
+  access" is banned), and the source passes the test. The 372 business-conditions DI series are
+  cached: large manufacturers 1974 Q2-2026 Q3, small manufacturers from 1967 Q3. The API holds
+  first-release values at every sample revision checked (2004-2026) but no release dates; the
+  Bank's archive gives release dates from the March 2004 survey on. No idea sketch was added
+  (one market, mechanism-bar chance at most about 12% at plausible sizes). Record
+  [tankan-api-1.md](tankan-api-1.md).
