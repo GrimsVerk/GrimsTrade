@@ -1959,7 +1959,9 @@ live code versions (#166).
   folded except #376, #388, #392 and #394-#399, still open. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
-- Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
+- Leads still open: none from the halving family. The halving window's one forward score
+  (#137) is spent (halving-score-1, #397): not contradicted, one episode, kill-only; `halving`
+  stays failed on train, next unseen window about 2029-10. Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
 - Live: 12 books trade fake money daily, `own_vol_70` included (#135; it holds a fixed 70%

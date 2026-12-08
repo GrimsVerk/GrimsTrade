@@ -1631,6 +1631,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     terms first; the ECB portal disallows scripts).
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
+- DONE inputs-map-1 (meta lane, PR #408; `research/inputs-map-1.md`, card
+  `cards/inputs-map-1.md`): one table of 15 input classes, tested against untested. Every tested
+  class failed (100 gates, six kill-only passes, five killed, W99 pending R99). Never tested:
+  market-implied policy expectations and surprises (fed funds futures / OIS / FOMC-day short-yield
+  moves), central-bank text, EPU-type news uncertainty, survey expectations of stock returns;
+  money growth only as a 0/1 phase (`liquidity`). Untested because of the screening, not data:
+  F1 filtered the survey readings and nowcasts; text and uncertainty classes were parked on low
+  scores ("priced on the day", W34), F2 (NVIX) or "heavily studied" (EPU); policy surprises were
+  never scored (record corrected at review). No count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review of #408; owner theme 2026-12-08: test new
+    kinds of input; `docs/DECISIONS.md` 2026-12-08): F1 waived for information-class lanes from
+    this map; each card states the channel (slow diffusion, limits to arbitrage, a time-varying
+    premium) and keeps the placebo / shifted-calendar gate and family bar; every waived test
+    counts toward N; F2 not waived; not retroactive. "Text channel dead (W34)" read as "one weak
+    test (W34)" (note appended to `research/panic-words-1.md`). Queued in this order:
+  - WIDER (inputs-map-1, queue 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day
+    change of the 2-year yield (primary source: US Treasury daily par yield curve, not FRED DGS2,
+    which lane fred-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
+    `derived/survey-2/fomc.csv` (drop 2025-12-10, held-out year); kill-only.
+  - WIDER (inputs-map-1, queue 2): `money-growth-gate`: real M2 growth as known, 1959-1993
+    gating; JST money panel as replication.
+  - WIDER (inputs-map-1, queue 3): `fed-text-tone`: FOMC statement tone change by a dictionary
+    fixed on the card (no language model); waits on data-wide-3 finding an allowed source for
+    statement texts dated by release; Beige Book as a separate gate.
+  - WIDER (inputs-map-1, queue 4): `return-expectations` (Livingston stock forecasts; card must
+    answer wide-50's F2 and stale-base-level points).
+  - WIDER (inputs-map-1, queue 5): `news-uncertainty-count` (BBD core terms on cached American
+    Stories 1925-1963; W34 already seen on the same corpus).
 
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
   #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
@@ -1651,6 +1679,45 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   134 / 94 / 0.00075 lines left as written). Regenerated `BAR.md` (register, estimate, register):
   5,656 tries (45 new since summary-26's 5,611), N 1,189,
   N_eff 539, z 4.72 unchanged (rows through 2026-12-08 00:30 UTC). Not folded (open at the time): #376, #388, #392, #394-#399, #401-#403.
+
+- DONE halving-score-1 (PR #397; `research/halving-score-1.md`, card `cards/halving-score-1.md`):
+  the one forward score of the halving rule's fourth BTC window, 2025-10-19..2026-10-18 (not
+  scored before). Frozen `halving-alone` on BTC, gym fees, cash 0; window score close to close.
+  Coin Metrics (the card's data) and cached Coinbase 1-minute closes agree within 0.1 point:
+  rule +2.9%, `tsmom12` -21.4%, `bh` -23.5%; F1 and F2 pass: **not contradicted** (kill-only).
+  BTC peaked 535 days after the halving; the twin gap is the four weeks before `tsmom12`'s
+  exit. Idea `halving`'s one held-out look is spent (6 `heldout` rows); a stated protocol
+  deviation (held-out look for a failed-train idea).
+  - Lead's calls (lead, 2026-12-08, after review, reversible by the owner): the stated
+    protocol deviation is accepted (a held-out look for a failed-train idea, kill-only,
+    disclosed; the owner asked for the window to be scored as carded). The result is recorded
+    as **not contradicted, one episode, kill-only**; it cannot promote `halving` to an M3
+    candidate. Counts unchanged (mechanisms, gates, bar). The ETH shown-only follow-up is NOT
+    queued (it would be a second look at a spent window). The next unseen window, about
+    2029-10, stays a pointer only (no lane).
+
+- DONE `data-value-1` (PR #402, methods / meta, arithmetic only, no data read): which data
+  class we lack buys the most power at our bars. No class makes a pick-bar pass likely (best:
+  century-long multi-asset monthly style book, 3.7% at the plausible top); at the mechanism bar
+  eight classes could pass, best D2 century multi-asset style book 40%, broad futures carry 29%,
+  fundamentals composite 25%, US + international stocks 21%, US stocks 1866- 20%; intraday,
+  options, crypto order book and alternative data at most 3% (options and alternative data:
+  cleaner negatives only; intraday, post hoc, and crypto order books: neither, cost-bound or no
+  published edge). A new input kind adds mechanisms, not observations. Record
+  `research/data-value-1.md`. Counts unchanged (1 note row; main 137 mechanisms, 29 tested by a
+  strategy, 100 gates, bar 0.00073; no chance moves by more than 0.002).
+  - Lead's calls (Desktop lead 2026-12-07, after review): shrinkage is a power-planning input
+    only and never changes a pass line; a card testing a genuinely new era (data before the
+    original paper's sample, e.g. pre-1926 stocks, multi-asset before 1966) may plan power at
+    0.74 x published as the central case but must show 0.5 beside it; post-publication samples
+    stay at 0.5.
+  - DEEPER (data-value-1, queued by the lead): measure rho per class where the cache allows (coin
+    cross-correlation, commodity spot difference series, regions' factor returns) instead of the
+    assumed values.
+  - WIDER (data-value-1, queued by the lead): the same map in the bar's difference form against
+    `tsmom12` (uncorrelated books need more there), and with the class's own placebo null width.
+  - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
+    a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
 
 - DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
   risk-premium states, eleven candidates screened on data and look-ahead before any number; two
