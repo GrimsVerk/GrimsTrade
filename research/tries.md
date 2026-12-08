@@ -5692,3 +5692,4 @@ Never edit or delete a row.
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-era1 | insure-check | train | 1870-03-31 | 1899-12-31 | 1.98 | +832.2% | 7.3% | 0.28 |
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-era2 | insure-check | train | 1900-02-28 | 1926-12-31 | 2.20 | +199.2% | 4.2% | 0.52 |
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-cash-discount | insure-check | train | 1870-03-31 | 1926-12-31 | 2.14 | +3250.8% | 7.3% | 0.39 |
+| 2026-12-08 05:41 | p1-bonds-1 | naming note (not a try): the 12 rows of PR #399 stamped 2026-12-07 21:11 and 21:23 (the before-scoring note, the primary tsmom12m pool row and its 10 check rows) refer to private dataset P1; the lane id is now p1-bonds-1 and their variants read tsmom12m@p1-bonds-*; numbers unchanged (owner data rule, CoS 2026-12-08 05:36 UTC) | note | train | - | - | - | - | - | - |

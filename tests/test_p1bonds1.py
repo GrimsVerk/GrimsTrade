@@ -1,4 +1,4 @@
-"""yale-bonds-1: IMM row filter, coupon parse, country total-return index, pool calendar."""
+"""p1-bonds-1 (private dataset P1): row filter, coupon parse, country index, pool calendar."""
 
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH = ROOT / "research" / "lib" / "yalebonds1.py"
+PATH = ROOT / "research" / "lib" / "p1bonds1.py"
 
 
 @pytest.fixture(scope="module")
 def m() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("yalebonds1_under_test", PATH)
+    spec = importlib.util.spec_from_file_location("p1bonds1_under_test", PATH)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
@@ -132,3 +132,20 @@ def test_book_view_averages_scored_countries(m: ModuleType) -> None:
     assert bv.months == [1, 2]
     assert np.allclose(bv.hold, [0.10, 0.05])
     assert np.allclose(bv.rule, [0.10, -0.05])
+
+
+def test_p1_location_comes_from_the_private_registry(m: ModuleType, tmp_path: Path) -> None:
+    cfg = tmp_path / "repo" / "local.toml"
+    cfg.parent.mkdir()
+    cfg.write_text('private_dir = "../private"\n[cache]\nroot = "/tmp/cache"\n')
+    with pytest.raises(SystemExit, match="private registry not found"):
+        m.p1_bonds(cfg)
+    (tmp_path / "private").mkdir()
+    reg = tmp_path / "private" / "datasets.toml"
+    reg.write_text('[P1]\nbonds_zip = "some/dir/file.zip"\n')
+    with pytest.raises(SystemExit, match="bonds_member"):
+        m.p1_bonds(cfg)
+    reg.write_text('[P1]\nbonds_zip = "some/dir/file.zip"\nbonds_member = "inner.csv"\n')
+    assert m.p1_bonds(cfg) == ("some/dir/file.zip", "inner.csv")
+    with pytest.raises(SystemExit, match="missing"):
+        m.p1_bonds(tmp_path / "nowhere" / "local.toml")

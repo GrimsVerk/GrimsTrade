@@ -1,6 +1,6 @@
-# yale-bonds-1: crash insurance of monthly `tsmom12` on London-quoted sovereign bonds 1869-1926
+# p1-bonds-1: crash insurance of monthly `tsmom12` on London-quoted sovereign bonds 1869-1926
 
-Card: `cards/yale-bonds-1.md`. Written by `lib/yalebonds1.py`. Data: Yale ICF, London Investor's Monthly Manual (International Center for Finance at the Yale School of Management; non-commercial research use, raw data never committed). Only derived statistics appear here. Country index = chained median of sterling government-bond monthly total returns (price plus c/12), months with at least 3 securities; log points = 100 x natural log, rule minus holding. Cash earns 0 unless a row says otherwise.
+Card: `cards/p1-bonds-1.md`. Written by `lib/p1bonds1.py`. Data: private dataset P1 (sovereign bond file, monthly London quotes; academic, non-commercial research use, raw data never committed). Only derived statistics appear here. Country index = chained median of sterling government-bond monthly total returns (price plus c/12), months with at least 3 securities; log points = 100 x natural log, rule minus holding. Cash earns 0 unless a row says otherwise.
 
 ## Summary
 
