@@ -210,9 +210,9 @@ def phrase_dates(phrase: str) -> list[date]:
                     out.append(date(year, m, d))
             pending = []
         elif tok.group(2):
-            m = month_number(tok.group(2))
-            if m is not None:
-                mon = m
+            mn = month_number(tok.group(2))
+            if mn is not None:
+                mon = mn
         elif mon is not None and tok.group(3):
             day = int(tok.group(4) or tok.group(3))
             if day <= 31:
