@@ -181,6 +181,24 @@ cached NBER chapter page, no network); most wanted first.
    these by hand; no agent access to this host (browser agent included).**
 14. (data-hunt-check-1) Browser fetch list for private dataset P15, kept in the private notes
    (30 files: 10 bond/rate series, 5 commodity series).
+15. `statcan/` (data-wide-4) Statistics Canada table 10-10-0122-01, "Financial market
+   statistics, last Wednesday unless otherwise stated, Bank of Canada" (monthly, 71 series, from
+   1934; discontinued 2023; Open Government Licence - Canada). First read
+   `https://www150.statcan.gc.ca/robots.txt` in the browser: if it disallows Claude agents, stop
+   and note it (a person may fetch by hand). Otherwise save `10100122-eng.zip` from
+   `https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip` and the open.canada.ca catalogue
+   record page. Why: Canadian monthly bill, bond and bank rates from 1934 (`research/data-wide-4.md`).
+   Low priority; no lane carded.
+16. `waldenstrom-se/` (data-wide-4) **Owner by hand** (Dropbox's robots.txt disallows `/s/`, `/sh/`
+   for every agent, browser agent included). From the author's page
+   `https://sites.google.com/view/danielwaldenstrom/data-programs`: "Stock and bond returns
+   1901-2022" (folder link) and its appendix, "Bond yields 1856-2022" and its appendix,
+   "Monthly bond prices 1933-1948", "Monthly and weekly bond yields and prices 1933-1948"
+   (six links; save the page too). Why: Swedish monthly stock and bond legs before 1926 (no
+   licence stated; open by precedent, accepted by the lead 2026-12-08 as for Goyal-Welch;
+   `research/data-wide-4.md`). No lane carded.
+17. (data-wide-4) Private browser items Y1-Y3 (and Y6, low) are in the lane's private notes;
+   Y1-Y3 wait for a CoS ruling and stay private and unfetched until then.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2534,6 +2552,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lead's calls (Desktop lead 2026-12-07, at review): NO-GO accepted; sketch parked; reopen
     only with a source for the failed 1870s/1880s firms (hand collection); the Leipzig June-1914
     gap (107 series in June, none in July) is noted for any future use of these files.
+
+- DONE data-wide-4 (data survey, no try; `research/data-wide-4.md`, PR see branch `data-wide-4`):
+  fresh search for monthly multi-country history before 1970. **No free and open monthly panel of
+  20+ countries from 1900 exists**; the near-misses are private or unruled (Y1 an international
+  organisation's monthly statistics from 1948, browser only; Y2 a 70+-country FX and rates
+  collection to 1950, terms unclear; Y3 a 39-market monthly stock index set from the 1920s, only an
+  archive copy; Y4 an interwar 27-30-country set behind an account). Cached (open): BIS `WS_XRU`
+  exchange rates (192 economies; 11 monthly before 1950; before 1971 almost all pegs) and Kobe
+  MJ-MED (interwar Japan, JGB yields monthly 1928-1944). Fetch list items 15 (Statistics Canada
+  monthly rates 1934-) and 16 (Swedish monthly stocks and bonds, owner by hand). Private rows and
+  browser steps: `<private_dir>/data-wide-4.md` (the lead commits it).
+  - Lead 2026-12-08: "open by precedent" (author-posted, no licence) ACCEPTED as open for Kobe
+    MJ-MED and the Swedish files, matching the Goyal-Welch ruling. The Dropbox-hosted Swedish files
+    are fetched by the owner by hand (item 16; Dropbox robots blocks agents).
+  - Pending a CoS ruling, private until then: Y3 (archive copy of an author's unlicensed posting:
+    open?), Y1 (browser export; terms allow reuse but not bulk automated download), Y2 (terms
+    first).
+  - WIDER: `y3-audit-1` (if Y3 is ruled open and fetched: markets, months, gaps; statistics only).
+  - DEEPER (low): BIS FX as the open replacement for the quarantined FX history (data-long-3).
 
 ## Lane queue (each from `main`)
 
