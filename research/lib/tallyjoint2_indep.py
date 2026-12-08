@@ -437,8 +437,7 @@ def run(b0: int, b1: int) -> None:  # pragma: no cover - needs the cache
                         np.random.default_rng([SEED_TJ, GI_W41N, bi, 1]),
                         np.random.default_rng([SEED_TJ, GI_W41N, bi, 2]))  # fmt: skip
         np.savez(f, dose_gap=np.array([gap]), dose_nan_same=np.array([same_nan]), **z)
-        print(f"indep W41n J3s8 batch {bi} dose gap {gap:.1e} {time.time() - t0:.0f}s",
-              flush=True)
+        print(f"indep W41n J3s8 batch {bi} dose gap {gap:.1e} {time.time() - t0:.0f}s", flush=True)
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
