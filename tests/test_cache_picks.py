@@ -90,6 +90,11 @@ ALLOWED: list[tuple[str, str, str]] = [
         "calibration reads the first three finished book snapshots, not the latest",
     ),
     (
+        "research/lib/cfosurvey1_dates.py",
+        'for page in sorted((base / "release").iterdir()):',
+        "every release page of the fixed cfo-survey-1/2026-12-08 archive (SNAP), not a pick",
+    ),
+    (
         "research/lib/micro1_days.py",
         'for ydir in sorted((root / "coinbase" / "1m" / pair).iterdir()):',
         "the year folders of one pair, filtered to train years",
