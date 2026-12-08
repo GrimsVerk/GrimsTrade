@@ -329,8 +329,8 @@ the price of the terms):
 - DEEPER: vintages from primary archives (section 5): macro.py from the Philadelphia Fed RTDSM
   (needs a card: RTDSM vintage dates are mid-month, so as-known features shift by days; a re-run
   is a new try), W99/W100 from the H.8 release archive, W51 family from the G.19 archive.
-- WIDER: BEA series. Either the CoS browser agent downloads the NIPA tables by hand (robots.txt
-  disallows scripts on the data paths) or a BEA API UserID is registered (owner's hands, below).
+- WIDER: BEA series. The CoS browser agent downloads the NIPA tables by hand (robots.txt
+  disallows scripts on the data paths; next-steps fetch list item 11).
 - WIDER: third-party re-source for the publishers whose terms allow it (BIS, Eurostat; OECD once
   its terms are read by hand), each with its own reproduction check before deletion.
 - Cboe: decide the `cboe/` cache (terms look like they forbid storing) and `macro.py`'s VIX.
@@ -339,6 +339,6 @@ the price of the terms):
 - Refresh path: the DDP is being retired; a future refresh of `fedboard` should read each
   release's own data file.
 
-Needs the owner's hands (one line for `next-steps.md`): register a free BEA API UserID
-(https://apps.bea.gov/API/signup/) and store it outside the repo under `~/.config/grimstrade/`,
-mode 600, if the agents should fetch BEA tables by script instead of by browser.
+Owner's hands: none needed. BEA goes to the CoS browser fetch list (`next-steps.md`, item 11).
+A free BEA API UserID registered by the owner would allow scripted BEA fetches instead; not
+requested.
