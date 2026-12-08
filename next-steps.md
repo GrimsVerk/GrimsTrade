@@ -855,8 +855,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   business-conditions DI as first published, minus its trailing 10-year mean, release-dated, vs Japan's 12-month
   return (French local), W117's design for one country. **Kill-only FAIL**: b -0.33 % a month per SD, NW t -1.30,
   phase-null percentile 19%, calendar rank 19/41; 527 rows 1981-2024, effective N about 44 years. Sign as W117 but
-  only before 2004; 2004-2025 (first-release, archive-dated) slope zero (t +0.06). Gate "W-new (lead assigns)",
-  proposed under W114's mechanism: +1 gate, no new mechanism. No count section.
+  only before 2004; 2004-2025 (first-release, archive-dated) slope zero (t +0.06). Gate W122 (card label W-new),
+  under W114's mechanism by the lead's call: +1 gate, no new mechanism (no live gate left there: R114, R117). No count section.
   - DEEPER: pre-2004 TANKAN release dates; sample-revision steps sized (only if a new card re-opens TANKAN).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal

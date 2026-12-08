@@ -13,8 +13,9 @@ no pick, no change to the runner or the live books. Card
 `lib/tankanxc1.py` and offline tests `tests/test_tankanxc1.py` (8) pushed (33021441) before the
 dry run; dry run [`results/tankan-xc-1-dry.md`](results/tankan-xc-1-dry.md) pushed (88531bbc)
 before the one real run; tables [`results/tankan-xc-1.md`](results/tankan-xc-1.md). Gate label
-**TK1**, gate id "W-new (lead assigns)". Source: `ideas-triage-2.md` rank 3 (`tankan-xc`), the
-second, independent replication of W117 (EC industry confidence, kill-only pass).
+**TK1**, gate id **W122** (card label "W-new"; number given by the lead at review). Source: `ideas-triage-2.md` rank 3 (`tankan-xc`), the
+second, independent replication of W117 (EC industry confidence, kill-only pass; since killed by its
+own replication R117, #491, merged while this lane ran).
 
 ## The test (the card's)
 
@@ -87,16 +88,17 @@ second, independent replication of W117 (EC industry confidence, kill-only pass)
   returns add the yen, and the slope there likely reflects the yen's moves over the cycle, not the
   equity premium. Read as post hoc.
 - **Family.** With W113 (US factory managers' expectations, wrong sign) and now TK1 (Japan,
-  flat in 2004-2025), the business-confidence reading has failed outside Europe twice. W117's
-  result stays a European 2006-2025 result. R117 (W117 on the other EC countries) is still the
-  required replication.
+  flat in 2004-2025), the business-confidence reading has failed outside Europe twice. R117
+  (#491, W117's frozen design on 16 other EC countries) failed too and killed W117, so TK1 is a
+  third failure of the claim, not the decisive one.
 
 ## Counting
 
-**One gate, "W-new (lead assigns)", proposed under W114's mechanism** (as W117: survey business
-confidence as a contrarian predictor of country returns; the lead's same-channel rule). W113 was
-counted under W36's mechanism; the card argues W114's because TK1 is W117's design and claim on
-another survey. +1 gate, no new mechanism. One design row in `gate-null.md`; two `note` rows in
+**One gate, W122, under W114's mechanism: the lead's call at review**, as the card proposed
+(as W117: survey business confidence as a contrarian predictor of country returns; TK1 is
+W117's design and claim on another survey; W113 had been counted under W36's mechanism). +1 gate,
+no new mechanism. The mechanism has no live gate: W114 was killed by R114 (#480), W117 by R117
+(#491). One design row in `gate-null.md`; two `note` rows in
 `tries.md` (pick, gate). No count section.
 
 ## Data and requests
