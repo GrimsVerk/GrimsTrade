@@ -2808,6 +2808,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
 
+- IN PROGRESS 2026-12-08 lending-standards-1: bank loan-officer survey (net tightening of lending standards) predicting next-quarter equity excess returns, US plus open peers, terms first; branch lending-standards-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
