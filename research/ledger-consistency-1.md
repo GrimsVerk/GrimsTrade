@@ -103,7 +103,11 @@ sections): **141 mechanisms, 30 tested by a strategy, 113 gates, seven kill-only
 stated headline 141 / 30 / 112 (R111), difference (0, 0, +1) = R106b's table row. W112
 `cfo-survey` (lead's call: new mechanism) has a `tries.md` row but no entry in `gate-null.md`
 yet, so the recount cannot see it (`unlisted_gates` lists it); with it, 142 / 30 / 114, which is
-what R106b's row states. The next summary lane's count section must add W112.
+what R106b's row states. The next summary lane's count section must add W112. Later on `main`
+7733302c (after W114 #461, W115 #476, W116 #471, each lead's call +1 gate, +1 new mechanism) the
+recount is unchanged at 141 / 30 / 113 and `unlisted_gates` lists W112, W114, W115 and W116: all
+four must get a `gate-null.md` entry in the next count section (with them 145 mechanisms, 117
+gates).
 
 ## Register against ledger
 
