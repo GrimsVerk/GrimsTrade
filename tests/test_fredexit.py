@@ -31,6 +31,7 @@ import wide45  # type: ignore[import-not-found]  # noqa: E402
 import wide49_fetch  # type: ignore[import-not-found]  # noqa: E402
 import wide50_fetch  # type: ignore[import-not-found]  # noqa: E402
 import wide59_fetch  # type: ignore[import-not-found]  # noqa: E402
+import wide60_fetch  # type: ignore[import-not-found]  # noqa: E402
 import wide61_fetch  # type: ignore[import-not-found]  # noqa: E402
 
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
@@ -88,6 +89,7 @@ FETCHERS: list[tuple[str, Callable[[], Any]]] = [
     ("wide49_fetch._curl", lambda: wide49_fetch._curl(wide49_fetch.FRED_URL)),
     ("wide50_fetch._curl", lambda: wide50_fetch._curl(wide50_fetch.FRED_URL)),
     ("wide59_fetch._curl", lambda: wide59_fetch._curl(wide59_fetch.FRED_URL)),
+    ("wide60_fetch._curl", lambda: wide60_fetch._curl(wide60_fetch.FRED_URL)),
     ("wide61_fetch._curl", lambda: wide61_fetch._curl(wide61_fetch.FRED_URL)),
 ]
 
@@ -135,6 +137,7 @@ ALLOWED = {
     "research/lib/wide49_fetch.py",
     "research/lib/wide50_fetch.py",
     "research/lib/wide59_fetch.py",
+    "research/lib/wide60_fetch.py",
     "research/lib/wide61_fetch.py",
     "scripts/backfill/small.py",
 }

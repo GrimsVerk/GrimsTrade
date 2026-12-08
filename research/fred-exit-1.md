@@ -75,7 +75,7 @@ FRED's series notes; "third party" = a non-US-government owner whose own terms a
 | `wide-45/alfred`, `fred-latest`, `fred-lrun` | **LRHUTTTT*, LMUNRRTT*, LRUNTTTT* (OECD unemployment)** (275 files) | OECD | third party | wide-45 (W73, kill-only pass killed by R73), common-dose-size-1, dk-bspec-1, w73-power-1 |
 | `wide-58/fred` | A576RC1, PCE (BEA), PRS85006173 (BLS) | BEA, BLS | public domain | wide-58 (W95, W96) |
 | `wide-59/fred` | DHSGRC1A027NBEA, DHUTRC1A027NBEA, DHUTRC1Q027SBEA, PCEC, PCECA (BEA), HOUST, PERMIT (Census) | BEA, Census | public domain | wide-59 (W97, W98) |
-| `wide-60/fred`, `wide-60/alfred` | INVEST, USGSEC, LOANS, LTDACBM027SBOG, DPSACBM027SBOG, H8B3094NCBAM (H.8) + vintages | Fed Board | public domain | wide-60 (W99, W100) |
+| `wide-60/fred`, `wide-60/alfred` | INVEST, USGSEC, LOANS, LTDACBM027SBOG, DPSACBM027SBOG, H8B3094NCBAM (H.8) + vintages | Fed Board | public domain | wide-60 (W99, an unreplicated kill-only pass; W100) |
 | `wide-61/fred` | GDP, GDPC1, PNFI, PNFIC1, A782RC1Q027SBEA, K1GTOTL1ES000, K1NTOTL1ES000 (BEA) | BEA | public domain | wide-61 (W101, W102) |
 | not in the shared cache (lane-local) | INDPRO + vintages, REVOLSL vintages (wide-49); CUMFNS, TCU (wide-50) | Fed Board (G.17, G.19) | public domain | wide-49 (W80), wide-50 (W81) |
 | saved pages, robots files | FRED/ALFRED HTML pages and robots.txt copies in 9 folders | - | - | none (scouting) |
@@ -162,11 +162,16 @@ its other inputs arrive is W33 (Z.1 only, from the Board's Z.1 release zip).
    (NBER), r99-1 and the data-long-3 consumers (IMF, OECD), and any `macro.py` user of BAA10Y,
    AAA10Y, VIXCLS or UMCSENT. No current claim rests on one of them: the two kill-only passes
    among them (W53, W73) were already killed by their replications, and no strategy passed.
+   One open claim does rest on FRED copies of public-domain data: W99 (wide-60, merged while
+   this lane ran), a kill-only pass awaiting R99, reads H.8 via FRED and ALFRED. It is the first
+   re-source: H.8 from the Board's release file and W99 re-run from it before R99 (section 6).
 4. From 2027-01-01 a record whose FRED inputs were not re-sourced reads "inputs deleted under
    fred-exit-1; not reproducible from the cache". The summary lane adds that line.
 
 ## 6. Follow-ups (re-sourcing, each its own lane; robots.txt and terms of every host first)
 
+- DEEPER (first): W99's H.8 inputs from the Board's H.8 release file, W99 re-run from them before
+  R99 (its "as known" ALFRED cell needs another vintage route or is dropped).
 - DEEPER (cheap, Board release files, public domain): swap `long_x` (data-long-3) H.15 series to
   `fedh15` (truncate at 2025-11-07) and the H.10 FX series to the Board's H.10 release file; Z.1
   for W33 (re-run W33: Z.1 only); H.8 for W99/W100; G.17/G.19 for W80/W81 and W51's REVOLSL

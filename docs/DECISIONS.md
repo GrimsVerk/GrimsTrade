@@ -25,7 +25,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   release file on every day (`research/fred-exit-1.md` section 4); records that read third-party
   series via FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged
   there, and none of the current claims rests on one (W53 and W73, the kill-only passes among
-  them, were killed by their replications). From 2027-01-01 a record whose FRED inputs were not
+  them, were killed by their replications); W99, an unreplicated kill-only pass on H.8 copies
+  held from FRED (public domain at the Board), is re-sourced and re-run first. From 2027-01-01 a record whose FRED inputs were not
   re-sourced reads "inputs deleted under fred-exit-1; not reproducible from the cache". (5) Series
   come from their publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL,
   EIA; third-party publishers only after their own terms are read). Rule and Limits line for
@@ -70,6 +71,24 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   the lanes that need them start once the manifest lists them. The list of what to fetch is in
   `next-steps.md`, "Fetch list for the CoS browser agent". Replaces "manual browser download,
   owner only".
+
+- 2026-12-07 (desktop lead's call after the review of PR #360, built by lane `eng-dryline-1`;
+  reversible by the owner): **Pre-window dry-run line: adopted in principle 2026-12-07 (#360),
+  implemented (PR #376); descriptive only.** For every new single-series gate the dry run passes
+  `pre=gatenull6.pre_window_check(dose, rows, shifts, ts_shift, fit_t)` to `dry_run_line`, which
+  appends one sentence to the #272 line: the dose's mean over the largest-shift span before the
+  first gate row against its gate-row mean (in gate-row SD), the shifted family's median t and the
+  window-rotation (regime-null-1's F1: the dose rotated by k inside the gate rows' own span)
+  median t beside it; a gap of 1 SD or more is marked as a shifted family that may carry the
+  pre-window regime, and when the regime check is computable it says whether the shifted median
+  sits on the side the post-2008 shifts favour. **Never a pass or kill condition, never changes a
+  verdict**; without `pre` the line is byte-identical to the #272 line, so existing callers and
+  old records are unchanged (not re-run). Why: W86's shifted family (all 40 negative, median
+  -1.28) leaned because the dose sat +3.28 SD above its gate-row mean before the window and the
+  shifted calendars paired it with the 2008-09 rows; inside the window (F1) the median is -0.34
+  (`research/regime-null-1.md`). `pre_window_check` reproduces those three numbers exactly on
+  W86 through wide53's own fit. Tests (`tests/test_gatenull6.py`) show wide53's and wide55's
+  verdict code gives byte-identical results with and without the line.
 
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
