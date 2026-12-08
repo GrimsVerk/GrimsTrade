@@ -1593,6 +1593,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     terms first; the ECB portal disallows scripts).
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
+- DONE inputs-map-1 (meta lane, PR #408; `research/inputs-map-1.md`, card
+  `cards/inputs-map-1.md`): one table of 15 input classes, tested against untested. Every tested
+  class failed (100 gates, six kill-only passes, five killed, W99 pending R99). Never tested:
+  market-implied policy expectations and surprises (fed funds futures / OIS / FOMC-day short-yield
+  moves), central-bank text, EPU-type news uncertainty, survey expectations of stock returns;
+  money growth only as a 0/1 phase (`liquidity`). These classes are untested because of wide-11's
+  F1 filter ("public, priced on the day"), not for lack of data. No count change.
+  - LEAD'S CALL (inputs-map-1): waive F1 for information-class lanes (placebo gate and family
+    bar stay as the guard)? All five sketches below fail F1 as written.
+  - WIDER (inputs-map-1, rank 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day change
+    of DGS2 (DGS3MO second dose), 2017-2025 gating, cached data (`derived/survey-2/fomc.csv`;
+    drop 2025-12-10, held-out year); kill-only.
+  - WIDER (inputs-map-1, rank 2): `fed-text-tone`: FOMC statement tone change by a dictionary
+    fixed on the card (no language model); statement texts need a source (data-wide-3); Beige
+    Book as a separate gate.
+  - WIDER (inputs-map-1, ranks 3-5): `return-expectations` (Livingston stock forecasts),
+    `money-growth-gate` (M2 as known 1959-1993 gating; JST money panel as replication),
+    `news-uncertainty-count` (BBD core terms on cached American Stories 1925-1963; W34 already
+    seen on the same corpus, so ranked fifth).
 
 ## Lane queue (each from `main`)
 
