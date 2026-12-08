@@ -9,6 +9,10 @@ Part B: a cheap regime-shift diagnostic (the dose's and the outcome's post-2008 
 flag a gate whose predicted sign agrees with the favoured sign), run over the single-series
 gates as a descriptive table.
 
+Since #360 (lane eng-dryline-1): `pre_window_check` and `dry_run_line(..., pre=...)` add
+regime-null-1's pre-window sentence (dose gap before the window, window-rotation median t beside
+the shifted median). Descriptive only, never part of a verdict.
+
     uv run python -I research/lib/gatenull6.py calib   # dose-only calibration (no outcome)
     uv run python -I research/lib/gatenull6.py real    # reproduce W58 with the fast statistic
     uv run python -I research/lib/gatenull6.py sim1 <cell> <outdir>  # one Part A cell
@@ -23,7 +27,7 @@ from __future__ import annotations
 
 import math
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
@@ -91,19 +95,135 @@ def regime_flag(
     return RegimeFlag(n_pre, n_post, dx, dy, p * (1 - p) * dx * dy, fav, flag)
 
 
-def dry_run_line(gid: str, rf: RegimeFlag, sign: int) -> str:
-    """One line for a gate's dry run (proposed for every future single-series gate)."""
+def dry_run_line(gid: str, rf: RegimeFlag, sign: int, pre: PreWindow | None = None) -> str:
+    """One line for a gate's dry run (DECISIONS.md 2026-12-02, #272). With `pre` (from
+    `pre_window_check`; DECISIONS.md 2026-12-07, #360) the pre-window sentence is appended.
+    Descriptive only: nothing here is a pass or kill condition. Without `pre` the text is
+    exactly the #272 line, so existing callers print what they printed before."""
+    sg = {1: "b > 0", -1: "b < 0", 0: "none"}
     if rf.flag is None:
-        return (
+        line = (
             f"{gid} regime check: n/a ({rf.n_pre} rows before {CUT}, {rf.n_post} from it; "
             "needs 24 a side)."
         )
-    sg = {1: "b > 0", -1: "b < 0", 0: "none"}
-    return (
-        f"{gid} regime check: dose post-2008 shift {rf.delta_x:+.2f} SD, outcome "
-        f"{rf.delta_y:+.2f} SD, r_break {rf.r_break:+.3f}; favours {sg[rf.favoured]}, "
-        f"predicted {sg[sign]}: {'FLAG (easy side)' if rf.flag else 'no flag'}."
+    else:
+        line = (
+            f"{gid} regime check: dose post-2008 shift {rf.delta_x:+.2f} SD, outcome "
+            f"{rf.delta_y:+.2f} SD, r_break {rf.r_break:+.3f}; favours {sg[rf.favoured]}, "
+            f"predicted {sg[sign]}: {'FLAG (easy side)' if rf.flag else 'no flag'}."
+        )
+    if pre is None:
+        return line
+    return f"{line} {pre_window_text(pre, rf.favoured if rf.flag is not None else 0)}"
+
+
+# ------------------------------------------------------------------ pre-window line (#360)
+
+
+@dataclass
+class PreWindow:
+    """regime-null-1's descriptive line (#360): does the shifted family import the dose's
+    pre-window regime? All fields descriptive; none feeds a verdict."""
+
+    span: int  # largest shift: periods looked at before the first gate row
+    n_pre: int  # dose values found in that span
+    n_rows: int  # gate rows with a dose
+    gap_sd: float  # (pre-span mean - gate-row mean) / gate-row SD (NaN if n_pre < 2)
+    med_shift: float  # median of the shifted (earlier-dose) placebo t
+    med_rot: float  # median of the window-rotation (F1) placebo t
+    n_rot: int  # rotation placebos with a finite t
+
+
+def rotate_pos(m: int, k: int, lo: int, hi: int) -> int:
+    """Rotation by k inside [lo, hi] (as regimenull1.idx_rotate): lo + ((m - lo - k) mod L)."""
+    return lo + (m - lo - k) % (hi - lo + 1)
+
+
+def rotated_doses(
+    dose: Mapping[int, float], rows: Iterable[int], shifts: Sequence[int]
+) -> list[dict[int, float]]:
+    """regime-null-1's F1 family: for each k, {row: dose at the row rotated by k inside the
+    span of the gate rows that have a dose}. A rotated position without a dose is left out
+    (the gate's fit drops that row, as it drops a shifted row that falls into a gap)."""
+    have = sorted(m for m in rows if m in dose)
+    if not have:
+        raise ValueError("no gate row has a dose")
+    lo, hi = have[0], have[-1]
+    out = []
+    for k in shifts:
+        rot = {m: rotate_pos(m, k, lo, hi) for m in have}
+        out.append({m: dose[r] for m, r in rot.items() if r in dose})
+    return out
+
+
+def pre_window(
+    dose: Mapping[int, float],
+    rows: Iterable[int],
+    shifts: Sequence[int],
+    ts_shift: Sequence[float],
+    ts_rot: Sequence[float],
+) -> PreWindow:
+    """The dose's mean over the largest-shift span before the first gate row against its mean
+    on the gate rows (in gate-row SD), and the two families' median t (NaN t ignored)."""
+    have = sorted(m for m in rows if m in dose)
+    if not have:
+        raise ValueError("no gate row has a dose")
+    on = np.array([dose[m] for m in have], dtype=float)
+    span = max(shifts)
+    pre = np.array([dose[m] for m in range(have[0] - span, have[0]) if m in dose], dtype=float)
+    sd = float(on.std(ddof=1))
+    gap = float((pre.mean() - on.mean()) / sd) if len(pre) >= 2 and sd > 0 else math.nan
+    sh = np.asarray(ts_shift, dtype=float)
+    ro = np.asarray(ts_rot, dtype=float)
+    sh, ro = sh[np.isfinite(sh)], ro[np.isfinite(ro)]
+    return PreWindow(
+        span,
+        len(pre),
+        len(have),
+        gap,
+        float(np.median(sh)) if len(sh) else math.nan,
+        float(np.median(ro)) if len(ro) else math.nan,
+        len(ro),
     )
+
+
+def pre_window_check(
+    dose: Mapping[int, float],
+    rows: Iterable[int],
+    shifts: Sequence[int],
+    ts_shift: Sequence[float],
+    fit_t: Callable[[Mapping[int, float]], float],
+) -> PreWindow:
+    """`pre_window` with the rotation t computed by the gate's own fit: `fit_t(d)` returns the
+    gate's t for dose `d` at shift 0 (e.g. `lambda d: wide28.fit(rows, d, spec)[1]`).
+    `ts_shift` is the gate's shifted t, already computed. Reads its inputs, changes nothing."""
+    rows = list(rows)
+    ts_rot = [fit_t(d) for d in rotated_doses(dose, rows, shifts)]
+    return pre_window(dose, rows, shifts, ts_shift, ts_rot)
+
+
+def pre_window_text(pw: PreWindow, favoured: int = 0) -> str:
+    """The sentence `dry_run_line` appends. A gap of 1 SD or more marks a shifted family that
+    may import a pre-window regime (regime-null-1: W86 +3.28 SD, medians -1.28 against -0.34).
+    With `favoured` (the regime check's favoured sign) it also says on which side of 0 the
+    shifted median sits relative to that sign (wide-54's question on #272's line)."""
+    if math.isnan(pw.gap_sd):
+        gap = f"n/a ({pw.n_pre} dose values in the {pw.span} periods before the window)"
+    else:
+        gap = (
+            f"{pw.gap_sd:+.2f} SD against the gate rows ({pw.n_pre} values in the {pw.span} "
+            "periods before the window)"
+        )
+    out = (
+        f"Pre-window check (descriptive): dose gap {gap}; shifted median t "
+        f"{pw.med_shift:+.2f}, window-rotation median t {pw.med_rot:+.2f} ({pw.n_rot} rotations)"
+    )
+    if not math.isnan(pw.gap_sd) and abs(pw.gap_sd) >= 1:
+        out += "; gap of 1 SD or more: the shifted family may carry the pre-window regime"
+    if favoured and not math.isnan(pw.med_shift) and pw.med_shift != 0:
+        side = "on" if np.sign(pw.med_shift) == favoured else "against"
+        out += f"; shifted median {side} the side the regime shifts favour"
+    return out + "."
 
 
 # ------------------------------------------------------------------ Part A: doses
