@@ -165,6 +165,11 @@ an environmental difference). Code: `main` (`origin/main` at `7e3ab934`) vs this
    stdout, stderr, problems and requests (wall clock aside) were byte-identical between main and
    the branch.
 
+Re-run after merging the updated `review-444` (its second review changed `marketdata.py`) and
+`main`: `main` `d75c01ff` vs this branch `78141082`, both scenarios: trees, stdout, stderr,
+problems and requests (wall clock aside) byte-identical again; 12 decisions written in the
+second scenario.
+
 Private mode is covered by the synthetic end-to-end tests only (`tests/test_private_record.py`,
 `tests/test_private_weights.py`, `tests/test_private_publish.py`); the desktop rebuild test
 still matches the runner's keyed state digest with the reopened records.
