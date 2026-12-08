@@ -1,5 +1,7 @@
 # Research summary (2026-11-25/26, night 6; updated 2026-12-08)
 
+Every research record in one plain-language table, by theme: [`INDEX.md`](INDEX.md).
+
 The live rule is `tsmom12`: hold an asset only while its price is above where it was a year ago,
 otherwise cash. "Sharpe" below means return per unit of risk (higher is better). Agents now merge
 and run this repo and decide everything technical (since 2026-12-07); open pull requests are
