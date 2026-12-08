@@ -1850,3 +1850,7 @@ replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested 
 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| R106b | #451 (money-asknown-1) | replication of W106's mechanism under a new data vintage (money as first printed, OECD MEI via the Dallas Fed real-time database; R106-AK in the card, results and tries row): one gate, no mechanism; clean kill, wrong sign (t -2.68, phase rank 41 of 41); count section left to the summary lane | 141 | 30 | 113 |
