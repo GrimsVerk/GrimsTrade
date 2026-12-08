@@ -152,15 +152,23 @@ def main(argv: list[str]) -> None:  # pragma: no cover - network
     links = archive_links((a or b"").decode("utf-8", "replace"))
     for mo in range(1, 10):  # 2016-01..09: same folder, linked from neither index
         links.setdefault(
-            (2016, mo), f"{OLD}/economy_finance/db_indicators/surveys/documents/2016/esi_2016_{mo:02d}_en.pdf"
+            (2016, mo),
+            f"{OLD}/economy_finance/db_indicators/surveys/documents/2016/esi_2016_{mo:02d}_en.pdf",
         )
     for k, v in press_links((p or b"").decode("utf-8", "replace")).items():
         links.setdefault(k, v)
-    want = [(y, m) for y in range(FIRST[0], LAST[0] + 1) for m in range(1, 13) if FIRST <= (y, m) <= LAST]
+    want = [
+        (y, m)
+        for y in range(FIRST[0], LAST[0] + 1)
+        for m in range(1, 13)
+        if FIRST <= (y, m) <= LAST
+    ]
     plan = {ym: links[ym] for ym in want if ym in links}
     print(f"releases found {len(plan)} of {len(want)}; none for: "
-          + ", ".join(f"{y}-{m:02d}" for y, m in want if (y, m) not in plan), flush=True)  # fmt: skip
-    (out / "plan.json").write_text(json.dumps({f"{y}-{m:02d}": u for (y, m), u in sorted(plan.items())}, indent=0))
+          + ", ".join(f"{y}-{m:02d}" for y, m in want if (y, m) not in plan), flush=True)  # noqa: E501  # fmt: skip
+    (out / "plan.json").write_text(
+        json.dumps({f"{y}-{m:02d}": u for (y, m), u in sorted(plan.items())}, indent=0)
+    )
     # the old host first (fast), the rate-limited host after
     for (y, m), url in sorted(plan.items(), key=lambda kv: (not kv[1].startswith(OLD), kv[0])):
         f.get(url, f"releases/{y}-{m:02d}.pdf")
