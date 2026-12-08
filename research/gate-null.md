@@ -1778,3 +1778,19 @@ replication R111 (mandatory before any further step; to be carded before any num
 indices outside the US against each country's market excess return); family bar p < 0.10 / 141
 = 0.00071.** W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in
 the book. Record `news-uncertainty-1.md`.
+
+## Count after R111 (r111-1, 2026-12-08; on `main` 141ad1c after W111 (#423); desktop run; replication of W111, counted as a gate as R32, R36, R45, R53, R73 and R99 were; proposal, the lead decides)
+
+R111, the replication of W111 `news-uncertainty` fixed on its card before any number: the
+Baker-Bloom-Davis news-based EPU of the 19 non-US countries of `All_Country_Data.xlsx` (one
+fetch; imputed months dropped), ln minus its previous 60 months, against each country's JKP
+value-weighted market excess return of month m+2 (USD over the US bill); controls c12, c1, rv
+from the country's own JKP series; country dummies; Driscoll-Kraay t by month, 2 lags; 5,791
+country-months 1990-01 .. 2025-08; predicted b > 0) **fails**: b +0.50 % a month per log point
+(+0.23 per SD), t +1.47; rank of t 4 of 41 earlier-dose calendars (median +0.22, SD 1.01, 95th
+percentile +1.51); surrogate panels shown (pooled acf1 0.677): ranks 6 and 5. With W111's US dose
+as a control the country slope is t +0.53; 12-month horizon -0.30. **W111 is dead**, killed by
+its replication. Downloads 188 KB; no Yahoo request; no FRED / ALFRED file. **141 mechanisms, 30
+tested by a strategy, none passed; 112 gates (main's 111 plus R111), seven kill-only passes (W32,
+W36, W45, W53, W73, W99, W111), all seven killed by their replications; family bar p < 0.10 /
+141 = 0.00071.** No new mechanism. Record `r111-1.md`.

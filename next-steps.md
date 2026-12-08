@@ -2314,6 +2314,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
     shifts); expect a null.~~ Closed by the lead's call (class closed).
 
+- DONE r111-1 (DEEPER, PR #428; `research/r111-1.md`): R111, the mandatory replication of W111
+  `news-uncertainty`, fixed on its card before any number: the Baker-Bloom-Davis news-based EPU
+  of all 19 non-US countries in `All_Country_Data.xlsx` (one fetch, robots 404, CC BY 4.0;
+  imputed months dropped), W111's dose, timing and controls, against each country's JKP market
+  excess return (USD over the US bill), pooled with country dummies, DK t by month; 5,791
+  country-months 1990-2025: **FAIL, t +1.47, rank 4/41 shifted (surrogates shown, ranks 6 and 5).
+  W111 is dead**, the seventh kill-only pass killed by its replication. With W111's US dose as a
+  control the country slope is t +0.53. Proposed: one more gate, no mechanism: 141 / 30 / 112,
+  bar 0.00071 (the lead decides).
+  - Follow-ups: none for W111 (dead; do not redo R111 with other countries, per-country files,
+    local returns, windows or horizons).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
