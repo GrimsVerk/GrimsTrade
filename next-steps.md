@@ -891,6 +891,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   61% of firm exits, traded or quoted in their last 8 weeks), but none has a recorded outcome.
   No return computed; counts unchanged. Lisbon reopens only as one market in a pooled
   multi-era small-market momentum card (lit-small-mkts-1, stockholm-hunt-1); literature check done in lit-small-mkts-1.
+
+- money-asknown-1 (2026-12-08, DONE, PR #451): R106 re-run on money as first printed in OECD Main
+  Economic Indicators (Dallas Fed real-time vintages), 15 countries, outcome years 1967-1999:
+  clean kill again (wrong sign, DK t -2.68; JST revised dose on the same rows -3.41). R106 did
+  not depend on revised data. Lead's call: gate R106b, +1 gate under W106's mechanism, no new
+  mechanism (summary lane recounts). Record `research/money-asknown-1.md`. Follow-up (WIDER): an as-known
+  industrial-production gate outside the US on the same vintage files (parser reusable).
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
