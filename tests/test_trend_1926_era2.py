@@ -80,7 +80,7 @@ def test_era_switch(lib: dict[str, ModuleType]) -> None:
 
 def factors_csv(rows: list[tuple[str, float, float]]) -> str:
     body = "".join(f"{d},{m:8.2f},    0.00,    0.00,{rf:8.2f}\n" for d, m, rf in rows)
-    return f"Made from CRSP.\n\n,Mkt-RF,SMB,HML,RF\n{body}\nCopyright\n"
+    return f"Made from a database.\n\n,Mkt-RF,SMB,HML,RF\n{body}\nCopyright\n"
 
 
 def industry_csv(days: list[str]) -> str:

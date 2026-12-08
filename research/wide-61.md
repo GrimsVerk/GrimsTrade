@@ -152,7 +152,7 @@ year's stock is out (from October of year(q*)), FRED today's vintage; controls c
 ## Follow-ups (not done here)
 
 - WIDER: none in this pool with long keyless as-known data. A cross-country investment-rate panel
-  (OECD quarterly national accounts) would be the only new power, and only if a lead appears;
+  (publisher A quarterly national accounts) would be the only new power, and only if a lead appears;
   none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, detrending lengths, levels,
   horizons, vintages, investment aggregates (equipment, structures, I/K) or government levels.

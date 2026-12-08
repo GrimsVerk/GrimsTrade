@@ -5,7 +5,7 @@ Lane `wide-53` (WIDER, desktop lead), 2026-12-07 (UTC, about 10:25-10:55). Branc
 change to the gym, the daily runner or the live strategies. Train only: nothing after 2025-10-31
 read. **No download**: every input came from the desktop cache (CFTC TFF futures-only zips; the
 Yahoo daily files of SPY, TLT and QQQ cached 2026-11-12, read as cached: **no new request to any
-Yahoo host**, by the lead's rule of 2026-12-07; Cboe VIX history cached 2026-11-12).
+Yahoo host**, by the lead's rule of 2026-12-07; P10 VIX history cached 2026-11-12).
 
 - Card [`cards/wide-53.md`](cards/wide-53.md), pushed before any number (ab19a7b, 10:34:06 UTC;
   time stamp fixed in d78ba96 before any number).

@@ -39,7 +39,6 @@ from wide28 import fit  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-CBOE = snaps.CBOE_PIN  # cboe/2026-11-12, the run's snapshot
 SEED93 = 5393
 K, WIN = 25, 252
 W93_FIRST, W93_LAST = date(1994, 2, 4), date(2025, 9, 26)
@@ -168,9 +167,9 @@ def report(
         "research/lib/wide53.py", "research/lib/wide57.py (helpers of wide53.py)"
     )
     old = "CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new"
-    new = "Cboe VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached"
+    new = "P10 VIX and VVIX histories cached 2026-11-12; Yahoo daily files cached"
     text = text.replace(old, new)
-    old2 = "Yahoo request; Cboe VIX history cached 2026-11-12), read"
+    old2 = "Yahoo request; P10 VIX history cached 2026-11-12), read"
     return text.replace(old2, "2026-11-12, read as cached, no new Yahoo request), read")
 
 
@@ -178,8 +177,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    vix = w.parse_cboe((root / CBOE / "VIX_History.csv").read_text())
-    vvix = parse_vvix((root / CBOE / "VVIX_History.csv").read_text())
+    vix = w.parse_p10((root / snaps.p10_index("VIX")).read_text())
+    vvix = parse_vvix((root / snaps.p10_index("VVIX")).read_text())
     spy = w.yahoo(root, "SPY")
 
     d93, when93 = weekly(daily_stat(vix, hill))

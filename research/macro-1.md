@@ -128,7 +128,7 @@ a window picked from the same data could give, which is the second reason not to
   1972-07 and M2 before 1980-02, with the earliest vintage's values (the first prints are not on
   record).
 - FEDFUNDS (monthly) is not used; DFF (daily) is.
-- Not used yet: the Treasury curve files, Shiller, Ken French, Cboe beyond VIX, Coin Metrics,
+- Not used yet: the Treasury curve files, Shiller, Ken French, P10 beyond VIX, Coin Metrics,
   Fear & Greed, Deribit. They are inputs for later work.
 
 ## Status (2026-11-13)

@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import macro
-from snaps import CBOE_PC_PIN, CBOE_PIN, COINMETRICS_PIN, FEAR_GREED_PIN, YAHOO_1D_PIN
+from snaps import COINMETRICS_PIN, FEAR_GREED_PIN, YAHOO_1D_PIN, p10_index, p10_ratio
 
 if TYPE_CHECKING:  # rl_env pulls in the source registry; keep it out of test imports
     from rl_env import Table
@@ -180,8 +180,8 @@ def _num(row: dict[str, str], *keys: str) -> float:
     return math.nan
 
 
-def cboe_index(name: str, col: str) -> Obs:
-    p = root() / CBOE_PIN / f"{name}_History.csv"
+def p10_series(name: str, col: str) -> Obs:
+    p = root() / p10_index(name)
     ds, vs = [], []
     with p.open() as f:
         for row in csv.DictReader(f):
@@ -195,8 +195,8 @@ def cboe_index(name: str, col: str) -> Obs:
     return ds, np.array(vs)
 
 
-def cboe_pc(name: str) -> Obs:
-    p = root() / CBOE_PC_PIN / f"{name}.csv"
+def p10_pc(kind: str) -> Obs:
+    p = root() / p10_ratio(kind)
     ds, vs = [], []
     with p.open() as f:
         for row in csv.reader(f):
@@ -388,25 +388,25 @@ def features(t: Table) -> dict[str, np.ndarray]:
     own("fng", {a: fg for a in COINS}, LAG_CRYPTO)
 
     # options / volatility (common)
-    vix = cboe_index("VIX", "CLOSE")
+    vix = p10_series("VIX", "CLOSE")
     common(
-        "vix_term", align(vix, cboe_index("VIX3M", "CLOSE"), lambda x, y: np.log(x / y)), LAG_MARKET
+        "vix_term", align(vix, p10_series("VIX3M", "CLOSE"), lambda x, y: np.log(x / y)), LAG_MARKET
     )
     common(
         "vix_term6",
-        align(vix, cboe_index("VIX6M", "CLOSE"), lambda x, y: np.log(x / y)),
+        align(vix, p10_series("VIX6M", "CLOSE"), lambda x, y: np.log(x / y)),
         LAG_MARKET,
     )
-    sk = cboe_index("SKEW", "SKEW")
+    sk = p10_series("SKEW", "SKEW")
     common("skew_z", (sk[0], roll_z(sk[1], 252, 200)), LAG_MARKET)
     common(
-        "vvix_vix", align(cboe_index("VVIX", "VVIX"), vix, lambda x, y: np.log(x / y)), LAG_MARKET
+        "vvix_vix", align(p10_series("VVIX", "VVIX"), vix, lambda x, y: np.log(x / y)), LAG_MARKET
     )
     spy = book_series(t, "SPY")
     rv_spy = (spy[0], realised_vol(spy[0], spy[1], 21, 252) * 100)
     common("vrp", align(vix, rv_spy, lambda x, y: x - y), LAG_MARKET)
     for name in ("total", "equity"):
-        ds, v = cboe_pc(f"{name}pc")
+        ds, v = p10_pc(name)
         common(f"pc_{name}", (ds, roll_mean(v, 10)), LAG_MARKET)
 
     # cross-asset (common)

@@ -135,7 +135,7 @@ not the expected pass.
   `xs_century_run`; the only change to #170's code is a keyword argument of `build` that lets a
   caller pass the FX-value signal, default = #170's proxy, behaviour unchanged) writes
   `research/results/fx-value-real-1.md` (statistics only; no CPI, rate or return series
-  committed: BIS and OECD terms).
+  committed: BIS and publisher A terms).
 - Rows in `research/tries.md`, idea `fx-value-real-1`: sleeve and book as `variant`, S1-S5 and
   B1-B3 as `robustness`, C1 as `control`; Sharpe = monthly excess x sqrt(12), stated in each
   Variant cell. No `ledger/tries.jsonl` line (the gym cannot hold shorts).

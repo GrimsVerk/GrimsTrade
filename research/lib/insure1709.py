@@ -60,7 +60,7 @@ M13_COLS = {
     "Acheson unweighted": 8,
     "spliced": 23,
 }
-CONSOL_SPLIT = 1823 * 12  # Neal to 1823-01 (card: Neal 1753-1823, end month), Odlyzko/NBER after
+CONSOL_SPLIT = 1823 * 12  # Neal to 1823-01 (card: Neal 1753-1823, end month), then the others
 
 Levels = dict[int, float]  # ym (year * 12 + month - 1) -> level
 
@@ -243,7 +243,7 @@ def periods(splice: int, neal_end: int) -> list[Period]:
             "end month",
         ),
         Period("consols", "Neal (3% consols)", 0, CONSOL_SPLIT - 1, False, "end month"),
-        Period("consols", "Odlyzko / NBER", CONSOL_SPLIT, LAST_YM, False, "not stated"),
+        Period("consols", "Odlyzko / publisher D", CONSOL_SPLIT, LAST_YM, False, "not stated"),
     ]
 
 

@@ -31,7 +31,7 @@ after 2025-09.
   country's zero curves up to month-end m, at least 120 months), minus the mean over the panel
   countries defined at m, only where at least three of the four are defined. Level dose; country
   dummies absorb country means.
-- **Outcome**: W66's, the country's relative OECD 10-year par-bond excess over the 3-month rate,
+- **Outcome**: W66's, the country's relative publisher A 10-year par-bond excess over the 3-month rate,
   summed over m+3 .. m+14; controls c12, c36 (relative past excess); country dummies; DK t by
   month, 18 lags.
 - **Gate**: b > 0, t >= 2, rank <= 2 of 41 shifted (k 25..103) and of 41 IAAFT, t above the S
@@ -114,7 +114,7 @@ positive than real-time 60% (**right**: +2.57 against -0.35).
 
 - Real-time means re-estimated parameters on today's curve files (market yields are not revised);
   the model, short-rate rules and BoC compounding convention are inherited from #309.
-- The outcome is W66's OECD par 10-year (monthly-average yields), while the dose comes from
+- The outcome is W66's publisher A par 10-year (monthly-average yields), while the dose comes from
   month-end zero curves: a different pricing of the same bonds. Cell 5 (the zero-curve 10-year
   over the model's one-month rate) gives the same answer (t -0.19).
 - Four countries, 29 years of rows, an overlapping 12-month outcome: low power (card: Power 0). The
@@ -132,12 +132,12 @@ W77, #324, plus W78), five kill-only passes (W32, W36, W45, W53, W73), each kill
 replication; family bar p < 0.10 / 127 = 0.00079. One `tries.md` row.
 
 Do not redo: the ACM 10-year term premium (real-time expanding >= 120 months, or full-span) as a
-predictor of relative 10-year bond excess returns over bills (OECD par or the zero curve's own
+predictor of relative 10-year bond excess returns over bills (publisher A par or the zero curve's own
 10-year) on the CA / CH / GB / US panel, 6- or 12-month horizons, with or without the term spread.
 
 ## Data size
 
-No new download (0 bytes): zc-curve-1's cached zero curves (`affinetp1.country_data`), OECD
+No new download (0 bytes): zc-curve-1's cached zero curves (`affinetp1.country_data`), publisher A
 10-year yields and short rates and BIS CPI via `inflmemxc1.load()`. About 1,430 ACM fits for the
 real-time series (computed once), then 1,000 + 1,000 S-null fits, 40 IAAFT, 40 shifted and the
 shown cells.

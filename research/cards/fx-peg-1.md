@@ -26,7 +26,7 @@ the time. Two steps:
 
 - SUMMARY (night 6), next-steps.md's lane queue, `gate-null.md`'s headings, the end of
   `tries.md`, data-wide-2's write-up (its currency line: "367 new market-years, 5 falls of
-  25%+", USD/GBP 1791-1970 and NOK 1819-1970; the IFS note that pegs must be flagged first),
+  25%+", USD/GBP 1791-1970 and NOK 1819-1970; the publisher B note that pegs must be flagged first),
   insure-1709-1's write-up and card (the model for the statistics here), fx-value-real-1's
   summary (#197: real-rate value, closed, not redone here), pooled-2's FX9 rows in `tries.md`
   (long-only `tsmom12` on 9 currencies against the US dollar, 1974-2025: Sharpe 0.07-0.42) and

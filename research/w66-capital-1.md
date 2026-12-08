@@ -70,7 +70,7 @@ returns +1.04 (Kr +4.10). Without rows touching 2021-2023: b_K **+1.10** (t +0.4
 
 ## W60 analogue (US, descriptive; not W60's own outcome)
 
-US OECD rebuild, local excess on the US own-detrended DFA dose, 403 rows: b_K -3.81 (NW t
+US publisher A rebuild, local excess on the US own-detrended DFA dose, 403 rows: b_K -3.81 (NW t
 -0.51) = Kr -9.91 (t -1.00) + Ks +6.11 (t +0.95). Return months 2021-2023: K -0.41 (11%),
 Kr -7.35, Ks +6.95.
 
@@ -128,11 +128,11 @@ short-rate" for D 45% (**not met**).
   so Kr and Ks are large and offsetting. The split is symmetric (Shapley) but still a choice; a
   duration-linear split would give nearly the same numbers (convexity is second order) and was
   not run.
-- OECD yields are monthly averages; the 3-month rate is interbank or call money (IMF T-bill or
+- publisher A yields are monthly averages; the 3-month rate is interbank or call money (publisher B T-bill or
   discount rate in early years); Switzerland's policy-rate exit from negative rates in 2022-2023
   sits in the 3-month series. Everything else inherits W63's and W66's caveats (BIS CPI vintage
   with DE and JP rebasing, 0.1 rounding, the stale rule, seven countries).
-- The US cell is an analogue on the OECD rebuild (W60's own DGS10 and French RF outcome is not
+- The US cell is an analogue on publisher A rebuild (W60's own DGS10 and French RF outcome is not
   in this cache), local, not relative.
 - Shared-phase null re-implemented in #291 (from #284).
 
@@ -147,7 +147,7 @@ country; the US DFA analogue of the same.
 
 ## Data size
 
-No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, OECD long and short rates via ALFRED).
+No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via ALFRED).
 Runtime 16 seconds.
 
 ## Follow-up ideas (not run)

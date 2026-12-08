@@ -57,8 +57,8 @@ W24/W66 killed the unhedged version of the same premium.
 ## Data (step 1 of this lane; keyless, cached; `research/lib/zccurve1.py`)
 
 - **Curves** (month-end, last business day): CA (BoC zero), CH (SNB Svensson zero), GB (BoE GLC
-  zero), US (Fed GSW zero; shown cell only), JP (MoF par), SE (Riksbank benchmarks, par), DE
-  (Riksbank's DE 5y/10y benchmarks, par), NO (Norges Bank synthetic par to 2018-12, generic
+  zero), US (Fed GSW zero; shown cell only), JP (MoF par), SE (P11 benchmarks, par), DE
+  (P11's DE 5y/10y benchmarks, par), NO (Norges Bank synthetic par to 2018-12, generic
   from 2019-01). Returns to **2025-09** (train only; CH's curve ends 2025-07).
 - **Short rate**: W66's cached 3-month rate per country (`inflmemxc1.load()`'s sr, the rate of
   the month before), for every country (uniform; the curve sources' own bills are not used).
@@ -112,7 +112,7 @@ and license only a later hold-out read on post-2025-09 data.
 - **2y-10y** trade (h = 5 for zeros) on the countries with a 2-year rate (CA, CH, GB, JP, SE;
   NO 2015- has zero 2y only, so NO is left out; DE has none), relative within those five.
 - Data checks (not the dose relation): per-country correlation of the monthly local unhedged
-  10-year excess from the curve with W66's OECD-rebuild excess; pooled correlation of the
+  10-year excess from the curve with W66's publisher A-rebuild excess; pooled correlation of the
   gate's y with W66's y on common rows; SD of y versus W66's y.
 
 ## Power and my guess (written before any number)

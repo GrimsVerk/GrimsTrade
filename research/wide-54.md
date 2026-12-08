@@ -6,7 +6,7 @@ PR #364 into `main`. Research only: fake money, keyless public data, no change t
 daily runner or the live strategies. Train only: nothing after 2025-10-31 read. **No download**:
 every input came from the desktop cache (CFTC TFF futures-only zips; the Yahoo daily files of
 SPY, QQQ, TLT cached 2026-11-12, read as cached: **no new request to any Yahoo host**, by the
-lead's rule of 2026-12-07; Cboe VIX history cached 2026-11-12).
+lead's rule of 2026-12-07; P10 VIX history cached 2026-11-12).
 
 - Card [`cards/wide-54.md`](cards/wide-54.md), pushed before any number (865af44, 14:36:35 UTC).
 - Code `research/lib/wide54.py` (W86's design from `wide53.py` with the dose swapped; its

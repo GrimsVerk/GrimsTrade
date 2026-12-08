@@ -35,9 +35,9 @@ series (12 vintages a request, about 160 requests, a few MB). Sizes go in the re
 The financial system's plumbing and balance sheets, as state variables with a risk-premium
 reading. Grepped `gate-null.md`, `ideas.md`, the wide records and cards on 2026-12-07 for H.8,
 bank credit, loans and leases, securities, commercial paper, money-market fund, MMF, bid-to-cover,
-auction, tail, maturity, bill share, margin debt, FINRA, mutual-fund flow, ICI, deposit, M2,
+auction, tail, maturity, bill share, margin debt, FINRA, mutual-fund flow, P7, deposit, M2,
 reserves, TGA, repo, SLOOS, issuance, Greenwood, Vayanos, C&I. Spent and not redone: margin debt
-(W33 `margin-susceptibles`; wide-29 Q3 data-blocked), fund flows (wide-30 Q5, ICI not keyless),
+(W33 `margin-susceptibles`; wide-29 Q3 data-blocked), fund flows (wide-30 Q5, P7 not keyless),
 money-market fund assets (wide-56 M12, filtered as "cash on the sidelines"), Treasury auction
 bid-to-cover (W9, W88 and wide-56 M2: the inventory premium), debt maturity and the bill share
 (W91, wide-55 P8), the Fed's balance sheet and M2 (`liquidity`, W91), foreign custody and TIC

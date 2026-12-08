@@ -135,7 +135,7 @@ Rows in `tries.md`: 1 `screen` (W54), 11 `robustness` (shown cells).
    simulated nulls with the real cross-country outcomes and the real dose spectra, how often
    the shifted family's median sits a full SD off zero, and whether a rank against the shifted
    median (or a shift range that skips the dose's own cycle length) keeps size and power.
-3. **WIDER**: the panel design on a non-credit BIS/IMF series with a different mechanism and
+3. **WIDER**: the panel design on a non-credit BIS/publisher B series with a different mechanism and
    vintages, e.g. BIS residential property prices (house-price overvaluation against rent or
    income; ALFRED vintages to check), with a JST replication (`hpnom`, `housing_rent_yd`); no
    house-price row in `tries.md` or `ideas.md` as of this run.

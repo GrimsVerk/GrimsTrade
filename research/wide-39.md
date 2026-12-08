@@ -120,8 +120,8 @@ The card guessed t between -2 and +2 with middle ranks (**t right, ranks wrong**
   noise variance that is largest in low-inflation and early windows. The stale rule removed the
   worst windows (and cut DE and NO to 267 and 191 rows); the rounding-robust twelve-month dose
   agrees in sign (t -1.60).
-- Outcome: OECD monthly-average yields (smoothed, half a month late; the one-month gap removes
-  the overlap), 2025-11-10 vintage; the 3-month rate is interbank or call money (IMF T-bill or
+- Outcome: publisher A monthly-average yields (smoothed, half a month late; the one-month gap removes
+  the overlap), 2025-11-10 vintage; the 3-month rate is interbank or call money (publisher B T-bill or
   discount rate in early years).
 - The outcome panel was seen in W63 (against the DFA dose); only its relation to this dose was
   new. Seven countries under common inflation targeting after 1991; power is limited (about 205
@@ -143,6 +143,6 @@ passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10
 
 ## Data size
 
-No new download (0 bytes): BIS CPI (data-long-4), OECD long and short rates via ALFRED
+No new download (0 bytes): BIS CPI (data-long-4), publisher A long and short rates via ALFRED
 (data-long-3), through `inflmemxc1.load()`. Runtime about 10 seconds (1,000 shared-phase fits
 included).

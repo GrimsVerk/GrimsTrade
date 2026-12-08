@@ -92,7 +92,7 @@ macro-1), skyscrapers (wide-20, wide-28), policy uncertainty (cabinets, W41; FOM
 price, bank lending surveys.
 
 **Step 2, scored (12:40-12:50 UTC, before any price was read).** Before the table: the ECB and
-OECD robots.txt (below) and the coverage (first and last date, row count; no values) of 19
+publisher A robots.txt (below) and the coverage (first and last date, row count; no values) of 19
 FRED current-account series.
 
 | # | Mechanism (field) | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Status |
@@ -104,13 +104,13 @@ FRED current-account series.
 
 **Why V1 and V2 are parked, not gated.**
 
-- **V1 data.** FRED's OECD MEI series `BPBLTT01<CC>Q188S` (current account, % of GDP,
+- **V1 data.** FRED's publisher A series `BPBLTT01<CC>Q188S` (current account, % of GDP,
   quarterly) exist for 19 countries but **all end in 2013-10 .. 2014-04**, and 13 of them start
   only in 1987-1997 (US, UK and Australia from 1960, Germany 1971, Switzerland and Norway
   1980-81). That leaves about 17 years for
-  most countries and nothing after 2014. The OECD's own SDMX API (`sdmx.oecd.org`) answers
+  most countries and nothing after 2014. Publisher A's own SDMX API answers
   scripts with a Cloudflare challenge, even for robots.txt. Not gated. A later lane could use
-  IMF or national BoP files, if one is keyless, script-allowed and dated.
+  publisher B or national BoP files, if one is keyless, script-allowed and dated.
 - **V2 data.** The ECB Data Portal (`data-api.ecb.europa.eu`, redirected to `data.ecb.europa.eu`)
   has euro-country Bank Lending Survey results, but its **robots.txt disallows `curl` and AI
   agents by name** (`ClaudeBot`, `anthropic-ai`, `GPTBot` and others). **Disclosure**: the
@@ -140,14 +140,14 @@ after publication: none new (Mian, Sufi and Verner's household-debt result is cl
 same dose).
 
 **Data terms.** ALFRED/FRED `REVOLSL` (Federal Reserve G.19, public domain; 29 vintage files,
-1.5 MB); FRED `BPBLTT01<CC>Q188S` coverage for 19 countries (OECD data via FRED, 0.1 MB; only
+1.5 MB); FRED `BPBLTT01<CC>Q188S` coverage for 19 countries (publisher A data via FRED, 0.1 MB; only
 dates were read); Ken French Data Library factors (cached 2026-11-12). Raw files are in the
 local cache under `wide-32/` (about 1.6 MB); only statistics are committed.
 
 Rows logged in `tries.md`: 1 `screen` (W51), 10 `robustness` (shown cells), 4 `note` (V1-V4).
 
 **Checks.** On the lane's base (6dd3940) the full suite had 23 failing runner tests ("yahoo:
-blocked; stooq: blocked"), with or without this lane's files; `main` fixed that in #247
+blocked; P9: blocked"), with or without this lane's files; `main` fixed that in #247
 (eng-red-main, `tests/conftest.py`), and the suite passes after `main` was merged in (PR text).
 
 ## Next
@@ -157,7 +157,7 @@ blocked; stooq: blocked"), with or without this lane's files; `main` fixed that 
 2. **ALFRED's 12-vintage limit**: `alfredgraph.csv` returns at most 12 series per request
    without an error; batch 12 at a time.
 3. **WIDER, cross-country**: V1 `deficit-premium` (score 6) needs a keyless, script-allowed
-   quarterly balance-of-payments source after 2014 (IMF or national central banks); check
+   quarterly balance-of-payments source after 2014 (publisher B or national central banks); check
    robots.txt and dating first.
 4. **DEEPER, cross-country**: the household-credit mechanism across countries (BIS total credit
    to households, quarterly, on FRED for about 40 countries) is Mian, Sufi and Verner's own

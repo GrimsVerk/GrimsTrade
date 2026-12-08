@@ -2,12 +2,12 @@
 
     uv run python -I research/lib/vixcall1.py   # needs insure-3's raw files in the data cache
 
-The overlay is CBOE VXTH's VIX-call sleeve, taken as VXTH's daily return minus the S&P 500 total
+The overlay is P10 VXTH's VIX-call sleeve, taken as VXTH's daily return minus the S&P 500 total
 return's (the `leg`), added at full size every session on top of the record's `tsmom12` (V1),
 or VXTH held while trend is in and bills while out (V2, insure-4's shape). Window: VXTH's
 sessions 2006-03-31..2025-10-31. Compared with hold, `tsmom12`, VXTH, PPUT and insure-3's mix, and
 with two alternatives set to V1's growth cost (less equity; trend mixed with PPUT). Raw levels
-stay in the cache (CBOE terms); only statistics go to research/results/vix-call-1.md. Nothing
+stay in the cache (P10 terms); only statistics go to research/results/vix-call-1.md. Nothing
 after 2025-10-31 is parsed. tries.md rows are written once.
 """
 
@@ -26,7 +26,7 @@ import harness  # noqa: E402
 import insure3 as i3  # noqa: E402
 import insure4 as i4  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import CBOE_PIN  # noqa: E402
+from snaps import p10_index  # noqa: E402
 
 IDEA = "vix-call-1"
 COST = i3.COST  # 2 bps a side, as tsmom12
@@ -34,7 +34,6 @@ DRAG = 0.005  # robustness: 0.50 points a year for VIX option bid-ask
 BLOCK, BLOCK_SIDE = i4.BLOCK, i4.BLOCK_SIDE
 BAR_Z = i4.BAR_Z  # research/register/BAR.md, rows through 2026-11-24 20:01
 MISSED_SHARE = 0.5  # trend-missed fall: in at the peak and share avoided below this
-VIX_FILE = (CBOE_PIN, "VIX_History.csv")
 OUT = harness.RESEARCH / "results" / "vix-call-1.md"
 TRIES = harness.RESEARCH / "tries.md"
 
@@ -158,7 +157,7 @@ def vix_band(v: float) -> str:
 
 
 def vix_closes() -> dict[date, float]:
-    text = cache_root().joinpath(*VIX_FILE).read_text()
+    text = (cache_root() / p10_index("VIX")).read_text()
     out: dict[date, float] = {}
     for line in text.splitlines()[1:]:
         cells = line.split(",")
@@ -343,7 +342,7 @@ def main() -> None:
     vix = vix_closes()
 
     def vix_at(d: date) -> str:
-        """VIX close on or before d, as VXTH's weight band only (CBOE terms: no raw levels)."""
+        """VIX close on or before d, as VXTH's weight band only (P10 terms: no raw levels)."""
         ks = [x for x in vix if x <= d]
         return vix_band(vix[max(ks)]) if ks else "-"
 

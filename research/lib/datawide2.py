@@ -3,9 +3,9 @@
 `research/data-wide-2.md` ranks keyless public data sets by how many independent market-years
 and falls of 25% or more they add to what the project has already scored. This module:
 
-- parses each cached source into monthly level series (`Monthly`): Yale ICF London IMM
+- parses each cached source into monthly level series (`Monthly`): P1 London
   (security-level monthly prices 1869-1929, built into per-country indices by a chained median
-  of month-to-month log changes), Yale St Petersburg / NYSE indices, Norges Bank HMS (stocks,
+  of month-to-month log changes), P1 St Petersburg / NYSE indices, Norges Bank HMS (stocks,
   bond yields, exchange rates), SNB historical capital-market tables, AQR "Commodities for the
   Long Run", and the Bank of England "millennium" monthly sheet in its long CSV form;
 - counts market-years and falls (`falls`, `count_new`) against the coverage already scored
@@ -155,16 +155,16 @@ def excel_serial(x: float) -> date:
     return date(1899, 12, 31 if x < 60 else 30) + timedelta(days=int(x))
 
 
-# ---------------------------------------------------------------- Yale ICF
+# ---------------------------------------------------------------- P1
 
 
-def parse_imm_rows(
+def parse_p1_rows(
     rows: Iterable[dict[str, str]],
     kind: str = "Government Bond",
     currency: str | None = "GBP",
     min_pairs: int = 1,
 ) -> list[Monthly]:
-    """Per-country monthly index from the IMM clean file (`Totaldata.csv`): for each security of
+    """Per-country monthly index from the P1 clean all-securities file: for each security of
     `kind`, the log change of `PriceMonthLate` between consecutive calendar months; the country
     index chains the median change over its securities (months with no pair carry no point).
     Only securities quoted in `currency` (default sterling, 96% of the government-bond rows), so
@@ -196,15 +196,15 @@ def parse_imm_rows(
             lvl *= math.exp(statistics.median(by_m[m]))
             pts.append((m, lvl))
         s = from_points(
-            f"IMM {kind} {iso}", "bond" if "Bond" in kind else "stock", iso, pts, timing="month-end"
+            f"P1 {kind} {iso}", "bond" if "Bond" in kind else "stock", iso, pts, timing="month-end"
         )
         s.extra = {"securities": len(secs[iso]), "pairs": sum(len(v) for v in by_m.values())}
         out.append(s)
     return out
 
 
-def parse_yale_nyse(text: str, column: str = "2020 Index Returns") -> Monthly:
-    """Goetzmann-Ibbotson-Peng NYSE price-weighted index 1815-1925 (a CSV file named .xls)."""
+def parse_p1_nyse(text: str, column: str = "2020 Index Returns") -> Monthly:
+    """P1 NYSE price-weighted index 1815-1925 (a CSV file named .xls)."""
     names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     mon = {m: i for i, m in enumerate(names, 1)}
     pts = []
@@ -214,14 +214,12 @@ def parse_yale_nyse(text: str, column: str = "2020 Index Returns") -> Monthly:
         r_ = _num(r.get(column))
         if r_ is not None:
             pts.append((ym(int(yy), mon[mm]), r_))
-    return from_points(
-        "Yale NYSE 1815-1925", "stock", "USA", chain_returns(pts), timing="month-end"
-    )
+    return from_points("P1 NYSE 1815-1925", "stock", "USA", chain_returns(pts), timing="month-end")
 
 
 def parse_spse_nyse(rows: Sequence[Sequence[object]]) -> list[Monthly]:
-    """Yale `SPSENYSE18651917ind.xls`: month (Excel serial shifted by +100 years), NYSE, SPSE
-    price-weighted dollar capital-appreciation indices, January 1865 = 100."""
+    """P1's St Petersburg / NYSE comparison file: month (Excel serial shifted by +100 years), NYSE,
+    SPSE price-weighted dollar capital-appreciation indices, January 1865 = 100."""
     nyse, spse = [], []
     for r in rows[1:]:
         if not r or _num(r[0]) is None:
@@ -234,8 +232,8 @@ def parse_spse_nyse(rows: Sequence[Sequence[object]]) -> list[Monthly]:
         if b is not None:
             spse.append((m, b))
     return [
-        from_points("Yale NYSE (SPSE comparison, USD)", "stock", "USA", nyse, timing="month-end"),
-        from_points("Yale St Petersburg SE (USD)", "stock", "RUS", spse, timing="month-end"),
+        from_points("P1 NYSE (SPSE comparison, USD)", "stock", "USA", nyse, timing="month-end"),
+        from_points("P1 St Petersburg SE (USD)", "stock", "RUS", spse, timing="month-end"),
     ]
 
 

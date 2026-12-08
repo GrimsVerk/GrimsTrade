@@ -57,7 +57,7 @@ NB_SHORT = "insure-bonds-1/nb/shortterm_ir.xlsx"
 A4, A1, D1A1 = "p1_c4_table_A4_Monthly", "p1_c4_table_A1_Monthly", "p2c1_table_1A1"
 M10 = "M10. Mthly long-term rates"
 # M10 columns (0-based) of the consol sources (header text of the workbook, card)
-M10_COLS = {"NBER 1852-1888": 6, "Capie-Webber": 7, "Klovland 1870-1914": 8, "spliced": 10}
+M10_COLS = {"publisher D 1852-1888": 6, "Capie-Webber": 7, "Klovland 1870-1914": 8, "spliced": 10}
 
 
 # --- total returns from yields (yields in % a year) ---
@@ -168,20 +168,20 @@ def match_runs(cols: dict[str, Levels], tol: float = 1e-6) -> list[tuple[str, in
 
 
 def consol_periods(runs: Sequence[tuple[str, int, int]]) -> tuple[list[i17.Period], str]:
-    """C1 NBER, C2 Klovland, C3 Capie-Webber from the splice check (card default if the
+    """C1 publisher D, C2 Klovland, C3 Capie-Webber from the splice check (card default if the
     Klovland run is missing)."""
     kl = [r for r in runs if r[0] == "Klovland 1870-1914"]
     if kl:
         a, b = min(r[1] for r in kl), max(r[2] for r in kl)
         note = f"Klovland matches {ym_str(a)}..{ym_str(b)}"
-        if a <= CON_LO + 1:  # no NBER month left in the window: C2 starts at the base month
+        if a <= CON_LO + 1:  # no publisher D month left in the window: C2 starts at the base month
             a = CON_LO
-            note += f"; no NBER period in the window, C2 starts at {ym_str(CON_LO)}"
+            note += f"; no publisher D period in the window, C2 starts at {ym_str(CON_LO)}"
     else:
         a, b = ym(1870, 1), ym(1914, 12)
         note = "no Klovland match; card default 1870-01..1914-12 used"
     ps = [
-        i17.Period("consols", "C1 NBER 1852-1888", CON_LO, a - 1, False, "not stated"),
+        i17.Period("consols", "C1 publisher D 1852-1888", CON_LO, a - 1, False, "not stated"),
         i17.Period("consols", "C2 Klovland (Goschen-corrected)", a, b, False, "last Friday"),
         i17.Period("consols", "C3 Capie-Webber", b + 1, CON_HI, False, "end month / averages"),
     ]
@@ -337,7 +337,7 @@ def before_rows(
         "## Before scoring (card): sources, splice, autocorrelation and the fall threshold",
         "",
         "Consol splice (BoE M10, monthly changes of the spliced column matched to 1e-6 against "
-        "the NBER 1852-1888, Klovland 1870-1914 and Capie-Webber columns): "
+        "publisher D 1852-1888, Klovland 1870-1914 and Capie-Webber columns): "
         + "; ".join(f"{k} {ym_str(a)}..{ym_str(b)}" for k, a, b in d.runs)
         + f". {note}. Cached CSV against the workbook's spliced column: largest relative "
         f"difference {d.csv_vs_xlsx:.1e}.",

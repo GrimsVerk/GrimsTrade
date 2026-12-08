@@ -134,7 +134,7 @@ post hoc look. Any pre-war version is a new card counted under W38, disclosing W
 
 ## Follow-ups (not run)
 
-- WIDER: the same prevalence idea on a monthly, real-time panel (OECD harmonised unemployment
+- WIDER: the same prevalence idea on a monthly, real-time panel (publisher A harmonised unemployment
   from the 1960s-1980s, keyless, with ALFRED vintages where they exist) against the 21-market
   French equity panel at 3-12 months, so the trough-to-rebound window the annual lag skips is
   inside the test; carded after W71 (Unseen 0, Not killed 0), counted under W38, panel convention

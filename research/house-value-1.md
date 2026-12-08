@@ -24,9 +24,9 @@ as-known rows (2013Q4-2024Q3) have the wrong sign (t +0.97).
 - **FRED/ALFRED**: robots.txt of both read 2026-12-02 16:26 UTC (crawl delays 1 s and 2 s;
   `/searchresults` and `/search` disallowed, so FRED's search was not used). The tag page
   `tags/series?t=price-to-rent` does not exist (falls back to popular series); `source?soid=14`
-  is not OECD. **No OECD price-to-rent or price-to-income series was found on FRED/ALFRED** by
+  is not publisher A. **No publisher A price-to-rent or price-to-income series was found on FRED/ALFRED** by
   the allowed pages; FRED's BIS property-price series (W55) carry neither rent nor income. The
-  OECD API was not tried (Cloudflare challenge for scripts, next-steps 9a).
+  publisher A API was not tried (Cloudflare challenge for scripts, next-steps 9a).
 - **Dallas Fed International House Price Database (IHPD)** (Mack and Martinez-Garcia 2011,
   Dallas Fed Globalization WP 99): `www.dallasfed.org/robots.txt` read 16:27 UTC (disallows
   `/api/`, `/Search`, `/forms/`; no crawl delay; 2 s kept). The page

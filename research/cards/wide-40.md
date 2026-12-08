@@ -30,7 +30,7 @@ count.
 
 Wright's claim: where inflation uncertainty is higher, the term premium (TP) is higher. A TP is
 by definition the expected excess return of the long bond over rolling short bills (over the
-bond's life). Its tradable consequences on this panel, which has one long maturity (OECD 10-year
+bond's life). Its tradable consequences on this panel, which has one long maturity (publisher A 10-year
 yield) and one short rate (3-month), are:
 
 1. **Hold the 10-year against bills** (relative to the other countries) when uncertainty is
@@ -113,7 +113,7 @@ neither: 85%.
 
 ## Data
 
-No new download (0 bytes): BIS CPI (data-long-4), OECD 10-year yields and 3-month rates via
+No new download (0 bytes): BIS CPI (data-long-4), publisher A 10-year yields and 3-month rates via
 ALFRED (data-long-3), through `inflmemxc1.load()`. Train only: no return or CPI after 2025-09.
 
 ## Count

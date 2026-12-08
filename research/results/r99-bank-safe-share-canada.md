@@ -1,10 +1,10 @@
 # R99 `bank-safe-share` on Canada (r99-1; card research/cards/r99-1.md)
 
-Code `research/lib/r99.py`, one real run. Inputs under `<cache>/r99-1/` (Bank of Canada Valet, FRED IFS bill, French international countries; downloaded 2026-12-07/08) and the cached US French daily factors (cell 4). No Yahoo file.
+Code `research/lib/r99.py`, one real run. Inputs under `<cache>/r99-1/` (Bank of Canada Valet, FRED publisher B bill, French international countries; downloaded 2026-12-07/08) and the cached US French daily factors (cell 4). No Yahoo file.
 
 ## Dry run (as pushed before the real run)
 
-- C3 x months 1959-01 .. 2020-09 (741); credit-denominator x 1981-11 .. 2020-09 (467); local Mkt 1977-01 .. 2025-12 (588); bill IFS 1950-01 .. 2017-04, BoC V122531 2005-01 .. 2026-11
+- C3 x months 1959-01 .. 2020-09 (741); credit-denominator x 1981-11 .. 2020-09 (467); local Mkt 1977-01 .. 2025-12 (588); bill publisher B 1950-01 .. 2017-04, BoC V122531 2005-01 .. 2026-11
 - gate rows with a dose: 1977-11 .. 2008-12 (374); all rows with a dose: 1977-11 .. 2020-09 (515)
 - gate (rows <= 2008-12, dose to 2008-12):
 - dose 1969-01 .. 2008-12: 480 periods, gaps > 1 0; SD 0.3271; on gate rows mean -0.1411, SD 0.3547

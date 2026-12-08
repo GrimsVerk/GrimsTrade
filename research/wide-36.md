@@ -5,7 +5,7 @@ Research run wide-36, 2026-12-02 (WIDER lane, from about 18:20 UTC). Branch `wid
 the gym, the daily runner or the live strategies. Train only: JST R6 ends in 2020.
 
 Task (run lead): wide-35's candidate K3 (`research/wide-35.md`, PR #275), parked there because
-monthly OECD CLI dating is unreliable, on annual JST real GDP with a fixed as-known lag: does the
+monthly publisher A CLI dating is unreliable, on annual JST real GDP with a fixed as-known lag: does the
 synchronisation of national business cycles (Kuramoto order parameter) predict the world equity
 premium?
 
