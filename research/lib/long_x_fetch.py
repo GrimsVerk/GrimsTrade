@@ -97,6 +97,9 @@ def cache_root() -> Path:
 
 
 def _get(url: str, tries: int = 3) -> bytes:
+    from p0held import refuse as refuse_p0  # p0-held-copy-1: no request to the old price host
+
+    refuse_p0(url)
     from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
 
     refuse(url)

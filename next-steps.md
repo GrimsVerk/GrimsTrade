@@ -1010,6 +1010,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
   **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
   unchanged. Follow-ups: none on this evidence.
+- DONE 2026-12-08 h8-cell-1 (data compliance; `research/h8-cell-1.md`, code
+  `research/lib/h8cell1.py`, card `research/cards/h8-cell-1.md`): W100's shown as-known cells 2
+  and 2c rebuilt from the Board's weekly H.8 release archive (266 month-end releases
+  2003-08 .. 2025-09, 176 MB under `<cache>/h8-cell-1/`, sha256 manifest) instead of the P8
+  vintages. Printed months equal P8's vintage values; dose corr 0.999997 (cell 2) and 0.99965
+  (2c). Cell 2 t +2.02 (published +2.02), 2c t +0.65 (+0.62). One `note` row. **Verdict
+  unchanged (fail); counts unchanged.** No W100 number rests on P8 now. `NOTE.txt` written beside
+  the two RTDS error pages in `philly-rtdsm/2026-11-12/` (kept; no reader, so no fetch).
+  - CHECK: `scripts/backfill/small.py` still asks for the two wrong RTDS names; fix or drop
+    them and refuse non-zip bodies.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -2909,9 +2919,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   against -0.61, ranks 6 and 31 against 6 and 34. W81: the gating dose was never P8 (RTDS);
   shown cells 9 and 10 rebuilt from G.17; everything reproduces. **All three verdicts unchanged
   (fail); counts unchanged.** Downloads 2.5 MB, no new host.
-  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive.
+  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive (DONE: h8-cell-1).
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
-    (kept, not used; no reader).
+    (kept, not used; no reader). DONE: NOTE.txt beside them (h8-cell-1).
 
 - DONE summary-29 (summary lane; branch `summary-29`, PR #449): folded #425, #436, #441 and
   #443-#448 (#444 and #445 are the one-commit copies of #427 and #442, closed unmerged) into
@@ -2978,6 +2988,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     section. Recount on main 7733302c: 143 / 30 / 116; with W112 and W114, 145 / 118.
   - CODE (low priority): the daily reports call about 5,900 logged tries of any kind "strategies
     tried"; "tries logged, of any kind" would be exact.
+
+- DONE 2026-12-08 p0-held-copy-1 (no statistic, no card, no tries row; PR #470): the P0 bars of
+  the lane worktrees (93 worktrees, 5,756 copies, 197 names, 243 versions) held read-only under
+  `<cache root>/p0-held/` with a sha256 manifest; version A (2026-11-13T0138Z) is what every gate
+  used, version B (2026-11-13T0543Z) only ideas-1. `harness.bar_dirs()` reads `[p0] held_dir`
+  (local.toml; falls back to `research/data/`, else fails clearly); `fetch.py` and five other
+  research fetchers refuse the old host before any request (`research/lib/p0held.py`, tested
+  offline). W27/W28 re-ran byte-identical from a fresh worktree on the held copy. NICS and TIC S
+  hashed into the cache manifest. Record `research/p0-held-copy-1.md`.
+  - Lanes: set `[p0] held_dir = ["p0-held/2026-11-13T0138Z", "p0-held/2026-11-18", "p0-held/2026-11-24"]`
+    in the worktree's local.toml to re-run a bar-based gate.
+  - NEXT: eight libs still read `research/data/{bars,adj}` directly (list in the record);
+    the private registry needs a P0 entry (CoS); the runner and two scripts still call the host
+    until the runner switch.
+  - Lead's call (2026-12-08): every response ever fetched from the old host is P0, the eleven
+    other cache folders included (record, "Other cache folders"); they stay where they are
+    (never deleted). NEXT (optional): a later lane may add them to the held manifest.
 
 ## Lane queue (each from `main`)
 
