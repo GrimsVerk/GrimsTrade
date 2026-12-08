@@ -2,6 +2,20 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (desktop lead's call after the review of PR #408, lane `inputs-map-1`; owner theme
+  2026-12-08: test new kinds of input): **F1 (wide-11, "not announced") is waived for
+  information-class lanes taken from `research/inputs-map-1.md`.** Each such card must instead
+  (i) state the economic channel by which a public input could still predict (slow diffusion,
+  limits to arbitrage, a time-varying risk premium) and (ii) keep the placebo / shifted-calendar
+  gate and the family bar unchanged; every waived test counts toward N like any other. F2 is
+  not waived. Not retroactive: earlier F1 rejections stay as recorded. "Text channel dead
+  (W34)" is read from now on as "one weak test (W34)" (dated note appended to
+  `research/panic-words-1.md`; history not edited). Queue: `policy-surprise-drift`,
+  `money-growth-gate`, `fed-text-tone` (after data-wide-3 finds an allowed source for statement
+  texts dated by release), `return-expectations`, `news-uncertainty-count`. For
+  `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
+  FRED DGS2 (FRED use under review by lane `fred-exit-1`).
+
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
   decide and do properly (card or design note, the documented daily dry run for runner or
@@ -41,6 +55,24 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   the lanes that need them start once the manifest lists them. The list of what to fetch is in
   `next-steps.md`, "Fetch list for the CoS browser agent". Replaces "manual browser download,
   owner only".
+
+- 2026-12-07 (desktop lead's call after the review of PR #360, built by lane `eng-dryline-1`;
+  reversible by the owner): **Pre-window dry-run line: adopted in principle 2026-12-07 (#360),
+  implemented (PR #376); descriptive only.** For every new single-series gate the dry run passes
+  `pre=gatenull6.pre_window_check(dose, rows, shifts, ts_shift, fit_t)` to `dry_run_line`, which
+  appends one sentence to the #272 line: the dose's mean over the largest-shift span before the
+  first gate row against its gate-row mean (in gate-row SD), the shifted family's median t and the
+  window-rotation (regime-null-1's F1: the dose rotated by k inside the gate rows' own span)
+  median t beside it; a gap of 1 SD or more is marked as a shifted family that may carry the
+  pre-window regime, and when the regime check is computable it says whether the shifted median
+  sits on the side the post-2008 shifts favour. **Never a pass or kill condition, never changes a
+  verdict**; without `pre` the line is byte-identical to the #272 line, so existing callers and
+  old records are unchanged (not re-run). Why: W86's shifted family (all 40 negative, median
+  -1.28) leaned because the dose sat +3.28 SD above its gate-row mean before the window and the
+  shifted calendars paired it with the 2008-09 rows; inside the window (F1) the median is -0.34
+  (`research/regime-null-1.md`). `pre_window_check` reproduces those three numbers exactly on
+  W86 through wide53's own fit. Tests (`tests/test_gatenull6.py`) show wide53's and wide55's
+  verdict code gives byte-identical results with and without the line.
 
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
