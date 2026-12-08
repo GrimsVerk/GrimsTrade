@@ -6,8 +6,8 @@
   assets, month-end) and series V122531 (3-month Treasury bill, monthly) -> `r99-1/boc/`.
 - FRED graph CSV `INTGSTCAM193N` (IMF IFS, Canada Treasury bill rate) -> `r99-1/fred/`
   (robots allow, crawl delay 1 s). Retired by fred-exit-1 (DECISIONS 2026-12-08): the URL stays
-  for the record, `_curl` refuses it, and the cached copy is quarantined and deleted by
-  2026-12-10 (R99's verdict holds without it: t +0.29 without the bill).
+  for the record, `_curl` refuses it, and the cached copy is kept, not used (quarantined on
+  disk; R99's verdict holds without it: t +0.29 without the bill).
 - Kenneth French's international country portfolios (value-weight local returns) ->
   `r99-1/french/` (robots allow `/pages/faculty/ken.french/`).
 

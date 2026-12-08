@@ -263,9 +263,9 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 CSV or keyed API). Their terms forbid storing, caching or archiving any FRED content without the
 St. Louis Fed's written consent (Prohibitions (p), API terms (l)); this project caches everything
 it reads. Code is locked: `research/lib/fredexit.refuse` and `tests/test_fredexit.py`. Decision
-and the cached FRED files (quarantined from 2026-12-08: only a re-source checker may read them;
-all deleted by 2026-12-10): `docs/DECISIONS.md` 2026-12-08; terms, inventory, readers to gate and
-follow-ups: `research/fred-exit-1.md`.
+and the cached FRED files (kept, not used: quarantined on disk from 2026-12-08, never deleted;
+only a re-source checker may read them): `docs/DECISIONS.md` 2026-12-08; terms, quarantine
+inventory, readers to gate and follow-ups: `research/fred-exit-1.md`.
 
 Take each series from its publisher (the FRED series notes name it; read that host's robots.txt
 and terms before the first fetch):
@@ -286,11 +286,11 @@ archive or is designed without vintages.
 Limits line template for a record (use the line that fits):
 
 - `Limits (data source): <series> from <publisher> (<file or URL>, fetched <date>), not via FRED/ALFRED (fred-exit-1).`
-- A record whose FRED-origin inputs were not re-sourced by 2026-12-10 (appended, dated):
-  `Limits (data source): inputs deleted under fred-exit-1; not reproducible from the cache.`
+- A record whose FRED-origin inputs are not yet re-sourced (appended, dated):
+  `Limits (data source): inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not used); not re-run.`
 
-No recomputation from the quarantined FRED copies: only a re-source checker (comparing a
-publisher's replacement with the cached copy) may read them before the 2026-12-10 deletion.
+No fetch, new gate, replication or re-run on the quarantined FRED copies: only a re-source
+checker (comparing a publisher's replacement with the cached copy) may read them.
 
 ### 5.1 FRED (keyless CSV) - RETIRED 2026-12-08, see "FRED and ALFRED" above
 - **What:** St. Louis Fed database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money

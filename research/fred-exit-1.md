@@ -146,22 +146,24 @@ its other inputs arrive is W33 (Z.1 only, from the Board's Z.1 release zip).
 
 ## 5. Decision on the cached inputs (summary; full text in DECISIONS 2026-12-08)
 
-**Lead's call at review (2026-12-08) replaces the lane's first proposal** (keep the files until
-2026-12-31 as a "known, time-limited breach"). The owner's rule is never to keep a disallowed use
-knowingly, so a three-week deliberate breach of (p) is not acceptable. The decision is:
+**Kept, not used.** The lane first proposed keeping the files in use until 2026-12-31 and then
+deleting them; the lead's call at review replaced that with quarantine plus deletion; then the
+owner's rule of 2026-12-08 ("never delete data") cancelled every planned deletion. The decision
+now in force:
 
-1. No new use from today: no new record, gate, replication, tally or lane reads a FRED-origin
-   file, and no code fetches one (section 3).
-2. **Quarantine from merge.** The cached FRED-origin folders (section 2) are quarantined: no code
-   path reads them except one re-source checker that compares a replacement from the publisher
-   with the cached copy, as reproduction proof (`research/lib/fredexit1_check.py` is the first
-   such checker). Gating the readers in code is not a small change (about thirty read sites in
-   about thirty modules, below), so it is a follow-up lane; until it lands the rule holds by
-   instruction: no lane runs a module from the list below.
-3. **Deleted by 2026-12-10** (before the weekly reset): every FRED-origin file and every file
-   derived from one, replaced or not. Re-sourcing lanes run before then, public-domain primary
-   sources first (Board H.15, H.8, Z.1, G.17, G.19, H.10; BEA, Census, BLS, DOL, EIA, Treasury);
-   third-party publishers only after reading their own terms.
+1. No new use from today: no new record, gate, replication, re-run, tally or lane reads a
+   FRED-origin file, and no code fetches one (section 3).
+2. **Quarantined on disk from merge.** The cached FRED-origin files (section 6), and every file
+   derived from them, stay where they are and are not deleted. No code path reads them except one
+   re-source checker that compares a replacement from the publisher with the cached copy, as
+   reproduction proof (`research/lib/fredexit1_check.py` is the first such checker). Gating the
+   readers in code is not a small change (about thirty read sites in about thirty modules,
+   section 6), so it is a follow-up lane; until it lands the rule holds by instruction: no lane
+   runs a module from that list. Holding the copies is still storage in the sense of the terms'
+   clause (p); keeping them is the owner's call, and they are not read, fetched or extended.
+3. Re-sourcing lanes replace the inputs from the publishers, public-domain primary sources first
+   (Board H.15, H.8, Z.1, G.17, G.19, H.10; BEA, Census, BLS, DOL, EIA, Treasury); third-party
+   publishers only after reading their own terms. A replaced folder stays on disk, quarantined.
 4. **Recorded verdicts stand** as historical records; none is re-scored. The H.15 inputs are
    proven identical (section 4), and the other public-domain series are the publishers' numbers
    passed on by FRED. Records that read **third-party** series via FRED are flagged here: W50
@@ -170,16 +172,31 @@ knowingly, so a three-week deliberate breach of (p) is not acceptable. The decis
    R36 (NBER), r99-1 and the data-long-3 consumers (IMF, OECD), and any `macro.py` user of
    BAA10Y, AAA10Y, VIXCLS or UMCSENT. No current claim rests on one of them: the two kill-only
    passes among them (W53, W73) were already killed by their replications, and no strategy passed.
-5. **W99** (wide-60) is dead already: R99 failed (PR #405, merged 2026-12-08).
-   Its verdict rested on H.8 copies held from FRED and ALFRED (public domain at the Board, but
-   FRED Content in our cache). The lane's proposed "re-source H.8 and re-run W99 before R99" is
-   dropped.
-6. A record whose inputs are not re-sourced by 2026-12-10 gets an appended dated note "inputs
-   deleted under fred-exit-1; not reproducible from the cache" (the cleanup lane adds it).
+5. **W99** (wide-60) is dead already: R99 failed (PR #405, merged 2026-12-08). Its verdict rested
+   on H.8 copies held from FRED and ALFRED (public domain at the Board, but FRED Content in our
+   cache). The lane's proposed "re-source H.8 and re-run W99 before R99" is dropped.
+6. A record whose inputs are FRED copies and not yet re-sourced gets an appended dated note
+   "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not used); not re-run".
 
-Quarantine readers (the follow-up lane gates each read with a `fredexit` check that raises
-outside the re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_PIN'` over
-`research/lib`, fetchers excluded):
+## 6. Quarantine inventory (kept on disk, not used)
+
+What is quarantined (found by this rule; nothing is deleted):
+
+- In the shared cache root and in any lane-local cache (wide-49, wide-50): folders named `fred*`
+  or `alfred*`, plus any CSV whose first line starts `observation_date` (or `DATE,` in an older
+  FRED folder) and any JSON holding `"realtime_start"`: the 974 signature files and the saved FRED
+  pages of section 2's table.
+- `r99-1/fred/` (INTGSTCAM193N plus the two saved FRED pages; fetched after the owner's
+  2026-12-07 rule; R99's verdict holds without it, t +0.29 without the bill). Its siblings
+  `boc/`, `nb/`, `boj/` and `french/` are not FRED and are not quarantined.
+- Files derived from FRED copies: the data-long-3 and data-long-4 built panels and any other
+  output of the readers below.
+- Not quarantined: non-FRED files in mixed folders (e.g. `irish-dose-1/2026-12-02/NA001.csv` is
+  the CSO's). The manifest lines stay as the record of what is held.
+
+Readers (the follow-up lane gates each read with a `fredexit` check that raises outside the
+re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_PIN'` over `research/lib`,
+fetchers excluded):
 
 - FRED API copies (`fred/api/latest`, `fred/api/vintages`, `snaps.FRED_DGS10_PIN`): `macro.py`
   (two read sites; imported by about ninety modules, so gating it covers most of them),
@@ -195,7 +212,7 @@ outside the re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_
   `gatenull6_rows.py`), `patentgate1.py`, `wide22.py`, `wide31.py`, `wide32.py`, `wide45.py`,
   `wide49.py`, `wide58.py`, `wide59.py`, `wide60.py`, `wide61.py`, `r99.py` (`r99-1/fred`).
 
-## 6. Follow-ups (each its own lane, all before 2026-12-10; robots.txt and terms of every host first)
+## 7. Follow-ups (each its own lane; robots.txt and terms of every host first)
 
 - CODE (first): the quarantine gate above (`fredexit.quarantined(path)` or similar, called at each
   read site; only the re-source checker may pass).
@@ -203,7 +220,7 @@ outside the re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_
   `fedh15` (truncate at 2025-11-07) and the H.10 FX series to the Board's H.10 release file; Z.1
   for W33 (re-run W33: Z.1 only); H.8 for W100; G.17/G.19 for W80/W81 and W51's REVOLSL
   (current values; the vintages need ALFRED-free sources: Philadelphia Fed RTDSM where it covers
-  the series, otherwise the record gets the "not reproducible" note on 2026-12-10).
+  the series, otherwise the record gets the quarantine note of section 5).
 - WIDER (public domain, other agencies): BEA (W48, W95-W98, W101, W102; BEA's API needs a free
   registered UserID, so check its bulk table downloads first), Census (HOUST, PERMIT), Labor
   Department claims (W61), BLS (CPIUFDSL for R32, PPI, CPI; BLS needs the project contact in
@@ -213,19 +230,12 @@ outside the re-source checker; found by `grep -E '"(fred|alfred)|/fred|/alfred|_
   data explorer (W51 current account, W63, W73 family, MEI rates and CPI), IMF (IFS rates,
   commodity prices), WIPO (W50), NBER Macrohistory (R36), Eurostat (irish-dose-1). Vintages:
   OECD's MEI revisions database and BIS vintages, if any, decide whether the real-time gates can
-  be rebuilt; otherwise they get the "not reproducible" note on 2026-12-10.
+  be rebuilt; otherwise those records get the quarantine note of section 5.
 - `macro.py` users: BAA10Y/AAA10Y (Moody's) and VIXCLS (Cboe) have no free publisher route known
-  here; drop them from `macro.py` before 2026-12-10 (Cboe's own VIX history file is already
-  cached under `cboe/`, read under Cboe's terms as before).
-- Cleanup lane on 2026-12-10: delete every remaining FRED-origin file, found as here: folders
-  named `fred*` or `alfred*`, plus any CSV whose first line starts `observation_date` (or `DATE,`
-  in an older FRED folder) and any JSON holding `"realtime_start"`, in the shared cache and in any
-  lane-local cache (wide-49, wide-50); then the derived files built from them (the data-long-3 and
-  data-long-4 built panels and any other output of the readers above). Mixed folders keep their
-  non-FRED files (e.g. `irish-dose-1/2026-12-02/NA001.csv` is the CSO's: keep it). Includes
-  `r99-1/fred/` (INTGSTCAM193N plus the two saved FRED pages; the folder's `boc/`, `nb/`, `boj/`
-  and `french/` siblings are not FRED and stay). The manifest lines stay
-  as the record of what was held. Then append the dated note to each record not re-sourced.
+  here; drop them from `macro.py` (Cboe's own VIX history file is already cached under `cboe/`,
+  read under Cboe's terms as before).
+- NOTES (summary lane): append the section-5 note to each record whose FRED inputs are not
+  re-sourced.
 
 Downloads of this lane: H.15 release zip 4.3 MB; FRED legal page and API terms page (two
 requests), robots.txt of fred, alfred, api and www.federalreserve.gov, the Board's site policy

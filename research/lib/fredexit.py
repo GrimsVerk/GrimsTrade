@@ -10,10 +10,10 @@ Treasury, BIS, OECD, ...; robots.txt and terms read first). See `docs/data-sourc
 
 Every fetcher that used to ask FRED calls `refuse(url)` before any request. It raises for every
 `*.stlouisfed.org` host, the St. Louis Fed's research pages included, and lets other hosts through.
-Parsers of the cached FRED files stay importable, but the cached FRED-origin folders are
-quarantined from merge (DECISIONS 2026-12-08, lead's call): only a re-source checker such as
-`fredexit1_check.py` may read them, and all are deleted by 2026-12-10. The read-side gate is a
-follow-up (readers listed in `research/fred-exit-1.md` section 5).
+Parsers of the cached FRED files stay importable, but the cached FRED-origin folders are kept,
+not used: quarantined on disk from merge, never deleted (DECISIONS 2026-12-08). Only a re-source
+checker such as `fredexit1_check.py` may read them. The read-side gate is a follow-up (readers
+and quarantine inventory in `research/fred-exit-1.md` section 6).
 """
 
 from __future__ import annotations
