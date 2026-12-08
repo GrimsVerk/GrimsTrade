@@ -83,9 +83,12 @@ passing meanwhile).
   wide-60: one header line labels-2 relabelled differently from the code), so they were not
   rewritten here.
 - Daily dry run (`run_daily` on fresh local clones of `paper-trail`, network refused with
-  `unshare -rn`), main vs branch: see the PR text.
-- Guard test (`tests/test_no_downloaded_data.py`) with the main clone's `local.toml` and with
-  the pending names merged in a temporary registry copy; full `uv run pytest -q`, ruff, mypy.
+  `unshare -rn`, both code trees cloned from one snapshot of the branches so the research-tries
+  scan sees the same refs), main vs branch: identical stdout (exit 1 from the refused network),
+  same files written, identical apart from timestamps. The note row is not a try, so the tries
+  count is unchanged.
+- Guard test (`tests/test_no_downloaded_data.py`): passes with the main clone's `local.toml`, and
+  with the pending names merged into a temporary copy of the registry.
 
 ## 5. Not done here (follow-ups)
 
