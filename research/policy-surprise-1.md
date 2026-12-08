@@ -125,11 +125,11 @@ W105 regime check: dose post-2008 shift -0.12 SD, outcome -0.06 SD, r_break +0.0
   reversible by the owner). The weeks after a signed policy surprise are a different mechanism
   from `ann-1`'s announcement-day premium, which is about the day itself. The card had proposed
   new, with `ann-1`'s mechanism or bond time-series momentum as reviewer options.
-- Recount on `main` after #405 (wide-62's W103 and W104, both under earlier mechanisms, and
-  R99, which killed W99): 137 mechanisms, 29 tested by a strategy, none passed; 103 gates.
-  **With W105: 138 mechanisms, 29 tested by a strategy, none passed; 104 gates, six kill-only
-  passes (W32, W36, W45, W53, W73, W99), all six killed by their replications; bar 0.10 / 138 =
-  0.00072.** (The card's and the first tries note's 101 gates counted from main after #391;
+- Recount on `main` after #411 (wide-62's W103 and W104 under earlier mechanisms; R99, which
+  killed W99; money-growth-1's W106 new and R106): 138 mechanisms, 29 tested by a strategy, none
+  passed; 105 gates. **With W105: 139 mechanisms, 29 tested by a strategy, none passed; 106
+  gates, six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their
+  replications; bar 0.10 / 139 = 0.00072.** (The card's and the first tries note's 101 gates counted from main after #391;
   superseded by a later tries note.)
 - Nothing changes in the book. Downloads 0 bytes; no request to any host (no Yahoo, no FRED, no
   federalreserve.gov fetch: all inputs were in the cache).
