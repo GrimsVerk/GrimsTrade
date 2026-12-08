@@ -1718,6 +1718,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `tsmom12` (uncorrelated books need more there), and with the class's own placebo null width.
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
+- DONE yale-bonds-1 (DEEPER, lane queue 3(a), PR #399; `research/yale-bonds-1.md`): monthly
+  `tsmom12` insurance on London-quoted sovereign bonds 1870-1926 (Yale ICF IMM, sterling
+  government loans, chained-median country total-return indices, 31 countries, 54 segments;
+  raw data stay in the cache, pinned as `snaps.DATA_WIDE2_YALE_PIN`). Pool calendar = linked clusters
+  of country falls at d 20% (from holding counts): 41 falls, 13 clusters. Card verdict **"Holds,
+  timing beyond autocorrelation (not exposure only)"**: 12 of 13 clusters lost less (one
+  tie), S 0.56 against 0.30 fixed exposure, G +0.286 against AR1/BB medians +0.05/+0.06 (p 0.000,
+  1,000 worlds). It survives price only, a default flag, new countries only, a one-month-older
+  signal and both neighbouring thresholds; handed back in the rebound. The falls are credit and
+  war slides, so the bond line would read "exposure only on rate falls, timing on credit slides".
+  Counting proposal: no new mechanism or gate (counts unchanged: 137 / 29 / 100 on main at merge). IMM Totaldata has
+  no government-bond prices for 1908-1914.
+  - DEEPER (yale-bonds-1): the same card on IMM corporate and railway bonds (private credit).
+  - DEEPER (yale-bonds-1): sovereign pool split by default status, from a hindsight-free
+    default list dated as London knew it.
+  - DEEPER (yale-bonds-1, methods): a cross-country block null that keeps the co-movement of
+    falls (the pooled nulls treat falls as independent).
+  - WIDER (yale-bonds-1): `e4` and own-vol (rule X) on this pool, each with its own card.
 
 ## Lane queue (each from `main`)
 
