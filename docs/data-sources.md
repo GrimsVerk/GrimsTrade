@@ -612,8 +612,8 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 - **Verdict: LATER (investing agent)**, monthly only, and possibly no longer updated.
 
 ### 2.5 P8 daily market series (RETIRED 2026-12-08: see "Private dataset P8" in section 5)
-- P8 (keyless `P8 graph CSV?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `US equity implied-volatility index (P10 a, P8 copy)`
-  from 1990-01-02 (verified), `DTWEXBGS` dollar index, `DCOILWTICO` oil, gold was removed. See 5.1.
+- P8 (keyless `P8 graph CSV?id=`) has `H.15 RIFLGFCY10_N.B` 10-year yield from 1962-01-02 (verified), `US equity implied-volatility index (P10 a, P8 copy)`
+  from 1990-01-02 (verified), `H.10 JRXWTFB_N.B` dollar index, `EIA RWTC` oil, gold was removed. See 5.1.
 
 ## 3. Intraday ETF / stock history
 
@@ -711,7 +711,7 @@ and terms before the first fetch):
 
 | P8 series family | Publisher's own file |
 |---|---|
-| H.15 rates (`DGS*`, `GS*`, `DTB3`, `TB3MS`, `DFF`) | Board release zip `www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`; loader `research/lib/fedh15.py` (P8 ids mapped; equality checked) |
+| H.15 rates (`DGS*`, `GS*`, `H.15 RIFSGFSM03_N.B`, `H.15 RIFSGFSM03_N.M`, `H.15 RIFSPFF_N.D`) | Board release zip `www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`; loader `research/lib/fedh15.py` (P8 ids mapped; equality checked) |
 | Other Board releases (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1) | the release's own data file on `www.federalreserve.gov/releases/...` (public domain, cite the Board; the Data Download Program's packages end 2027-03-31) |
 | BLS (CPI, payrolls, PPI) | `download.bls.gov` flat files; needs the project contact (`contact.toml`) |
 | BEA (GDP, PCE, fixed assets) | BEA's interactive-table downloads or its API (the API needs a registered UserID) |
@@ -719,7 +719,7 @@ and terms before the first fetch):
 | Third party (BIS, publishers A-D, Eurostat, publishers E-G, ICE, S&P) | the publisher's site under its own terms, or not at all |
 
 **Loader (p8-resource-1, 2026-12-08):** `research/lib/p8sub.py` serves 67 old P8 ids from
-their publishers, keyed by the P8 id (`p8sub.load("DGS10")`, `p8sub.csv_text(id, last)` for
+their publishers, keyed by the P8 id (`p8sub.load("H.15 RIFLGFCY10_N.B")`, `p8sub.csv_text(id, last)` for
 parsers of the old CSVs): Board package zips (`fedboard.py`: H.4.1, H.6, H.8, H.10, G.17, G.19,
 Z.1; H.15 in `fedh15.py`), BLS flat files (`blsflat.py`; project contact from `contact.toml` in
 the User-Agent), Labor Department claims, Census housing, EIA oil (`usagency.py`). Mapping,
@@ -741,14 +741,14 @@ No fetch, new gate, replication or re-run on the quarantined P8 copies: only a r
 checker (comparing a publisher's replacement with the cached copy) may read them.
 
 ### 5.1 P8 (keyless CSV) - RETIRED 2026-12-08, see "Private dataset P8" above
-- **What:** P8's publisher database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
-  (`M2SL`, `WALCL`), credit (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), US equity implied-volatility index (P10 a) (`US equity implied-volatility index (P10 a, P8 copy)`).
+- **What:** P8's publisher database: rates (`H.15 RIFSPFF_N.D`, `H.15 RIFSPFF_N.M`, `H.15 RIFLGFCY02_N.B`, `H.15 RIFLGFCY10_N.B`, `H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B`), money
+  (`H.6 M2.M`, `H.4.1 RESPPMA_N.WW`), credit (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`), inflation (`BLS CUSR0000SA0`), jobs (`BLS CES0000000001`), US equity implied-volatility index (P10 a) (`US equity implied-volatility index (P10 a, P8 copy)`).
 - **Access:** P8's host; no key; be polite (~1 req/s).
 - **Licence:** US-government series (Treasury, Fed, BLS, BEA) are public domain: committing them is
   fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, US equity implied-volatility index (P10 a)): keep those
   out of git.
 - **US runner:** yes. **Reliability:** high.
-- **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `US equity implied-volatility index (P10 a, P8 copy)` -> 200, from 1990-01-02.
+- **Probes 2026-11-12:** `H.15 RIFLGFCY10_N.B` -> 200, 269 KB, from 1962-01-02. `US equity implied-volatility index (P10 a, P8 copy)` -> 200, from 1990-01-02.
 - **Verdict (2026-11-12): ADD (first wave)** together with 5.2. **Superseded 2026-12-08: do not use** (terms forbid caching).
 
 ### 5.2 P8 vintages (keyless CSV) - RETIRED 2026-12-08, see "Private dataset P8" above
@@ -757,7 +757,7 @@ checker (comparing a publisher's replacement with the cached copy) may read them
   No key needed for the CSV (the JSON API does need a free key).
 - **Probe 2026-11-12:** that URL -> 200, 17 KB, column `PAYEMS_20200401`, rows from 1939.
 - **Verdict (2026-11-12): ADD (first wave); superseded 2026-12-08: do not use.** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
-  time T must use the vintage as of T. Daily market rates (`DFF`, `DGS10`) are not revised, so
+  time T must use the vintage as of T. Daily market rates (`H.15 RIFSPFF_N.D`, `H.15 RIFLGFCY10_N.B`) are not revised, so
   plain P8 plus "first seen" timestamps is enough for those.
 
 ### 5.3 US Treasury daily yield curve
@@ -905,8 +905,8 @@ Shared rules for all three:
   `revisions.jsonl`.
 
 **3. Macro with vintages (P8 + P8 vintage).**
-- What: daily `DFF`, `DGS2`, `DGS10`, `T10Y2Y`, `lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, `US equity implied-volatility index (P10 a, P8 copy)`; weekly `WALCL`; monthly `M2SL`,
-  `CPIAUCSL`, `PAYEMS`.
+- What: daily `H.15 RIFSPFF_N.D`, `H.15 RIFLGFCY02_N.B`, `H.15 RIFLGFCY10_N.B`, `H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B`, `lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, `US equity implied-volatility index (P10 a, P8 copy)`; weekly `H.4.1 RESPPMA_N.WW`; monthly `H.6 M2.M`,
+  `BLS CUSR0000SA0`, `BLS CES0000000001`.
 - Why: the macro/cycle lane in BACKLOG; slow features for the investing agent and regime inputs
   for RL.
 - Size: under 5 MB total including vintages; US-government series may be committed (public domain);
@@ -932,17 +932,17 @@ cached under `<cache_root>/data-long-3/`, nothing raw committed.
   reset or timed out (as on 2026-11-18). The P8's publisher CDN reset requests with browser-like or
   "research script" User-Agents and answered urllib's default one. A fixed `vintage_date` gives
   the series as known that day: nothing from the held-out year, no later revision.
-- **Rates:** Fed H.15 constant maturity daily `DGS1..DGS30` (1962 on; 2y 1976, 30y 1977), monthly
-  averages `GS*` (1953), bills `DTB3`/`TB3MS` (1954/1934); publisher A monthly 3-month interbank,
+- **Rates:** Fed H.15 constant maturity daily `H.15 RIFLGFCY01_N.B..H.15 RIFLGFCY30_N.B` (1962 on; 2y 1976, 30y 1977), monthly
+  averages `GS*` (1953), bills `H.15 RIFSGFSM03_N.B`/`H.15 RIFSGFSM03_N.M` (1954/1934); publisher A monthly 3-month interbank,
   call money and long-term government rates for JP, GB, CH, CA, DE, EZ, AU, NZ, SE, NO, US
   (1955-2002 on); publisher B T-bill and discount rates as gap fillers (1950s on). US public domain
   (Fed); publisher A and publisher B under their own terms (attribution; keep out of git).
 - **Currencies:** Fed H.10 daily noon rates, 8 G10 currencies from 1971-01, euro from 1999-01.
-  The daily mark (`DEXGEUS`) is not on P8 vintage and not in the Fed's H.10 package; only the monthly
-  average `EXGEUS` (1971-2001). H.10 is a weekly release: a day's rate is public the next Monday.
+  The daily mark (`H.10 daily German mark rate (P8 copy)`) is not on P8 vintage and not in the Fed's H.10 package; only the monthly
+  average `G.5 monthly German mark rate (P8 copy)` (1971-2001). H.10 is a weekly release: a day's rate is public the next Monday.
 - **Commodities:** BLS PPI commodity indices (all commodities 1913, groups 1926/1947, natural
   gas 1967): mid-month point prices, revised 4 months after release; WTI monthly average
-  `WTISPLC` (1946) and daily `DCOILWTICO` (1986); publisher B commodity prices from 1990.
+  `spliced monthly WTI spot price (P8 copy)` (1946) and daily `EIA RWTC` (1986); publisher B commodity prices from 1990.
 - **Blocked for scripts:** World Bank Pink Sheet xlsx (HTTP 403; CC BY 4.0, monthly from 1960;
   download by hand in a browser, the parser exists), Bundesbank API (JavaScript bot check), LBMA
   gold JSON (403).

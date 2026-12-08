@@ -16,8 +16,8 @@ What had been read before this card (coverage only):
   **Disclosure**: the first CSV line printed while checking the header showed the 1950-12 world
   level of `GX010` (one number, 26 years before the first gate row; no change, no outcome).
 - **P8 graph CSVs** (P8's robots.txt: all agents allowed except graph images
-  and search pages; crawl delay 1 s kept): `A576RC1` (wage and salary disbursements, monthly
-  SAAR) and `PCE` (personal consumption expenditures, monthly SAAR), both 1959-01 .. 2026-10,
+  and search pages; crawl delay 1 s kept): `BEA A576RC` (wage and salary disbursements, monthly
+  SAAR) and `BEA DPCERC monthly` (personal consumption expenditures, monthly SAAR), both 1959-01 .. 2026-10,
   814 months; `PRS85006173` (BLS nonfarm business labour share, quarterly index) 1947Q1 ..
   2026Q3. Only dates and row counts were printed.
 - **Cached, no download**: datahub monthly gold (`datahub-gold/2026-11-18/monthly.csv`, W90's
@@ -42,7 +42,7 @@ does (publisher B gold, monthly from 1957), so W95 gates it. W96 is a new field.
 | # | Candidate | Data (keyless, robots, length) | Look-ahead risk | Decision |
 |---|---|---|---|---|
 | S1 | `vault-flow` (wide-56 M4; silo engineering, Janssen's saturating floor pressure): the official sector's 12-month change in gold held, in ounces | publisher B gold `RGV_REVS` World, monthly 1957-01 .. 2026-10, keyless | today's revised series (IL vintages only from 2026-01); publisher B publishes about two months after the month, late reporters later; reveals (China 2009-04, 2015-07) sit in the month they were reported `[memory]` | **gated as W95**, newest month three full months old |
-| S2 | `wage-cover` (plant physiology: the source-sink ratio, the share of growth paid by current photosynthesis rather than stored reserves): wage and salary disbursements over PCE, ln, minus its own trailing ten-year mean | P8 `A576RC1`, `PCE`, monthly 1959-01 .. 2026-10, keyless | revised NIPA (P8 vintages exist from the 1990s `[memory]`: a follow-up, not this gate); personal income and outlays published about four weeks after the month | **gated as W96**, newest month two full months old at entry |
+| S2 | `wage-cover` (plant physiology: the source-sink ratio, the share of growth paid by current photosynthesis rather than stored reserves): wage and salary disbursements over PCE, ln, minus its own trailing ten-year mean | P8 `BEA A576RC`, `BEA DPCERC monthly`, monthly 1959-01 .. 2026-10, keyless | revised NIPA (P8 vintages exist from the 1990s `[memory]`: a follow-up, not this gate); personal income and outlays published about four weeks after the month | **gated as W96**, newest month two full months old at entry |
 | S3 | wide-48's C2 `goodwin-cycle` (Lotka-Volterra phase of labour share and employment) | P8 labour share quarterly (now reachable) | same as S2, quarterly | not gated: the same labour-share state as S2 in a phase form with more choices; S2 is the direct premium reading. The quarterly labour share is W96's shown cell 4 |
 | S4 | wide-20's P12 `strike-idleness` (BLS major work stoppages) | the BLS server refuses scripts (data-wide-1) | low | parked: data (not retried) |
 | S5 | wide-56's M5 `insider-tell` (SEC Form 4 data sets) | SEC asks for a contact e-mail in the User-Agent, which the lane rules forbid | low | excluded by the rules |
@@ -110,7 +110,7 @@ metal, not its value; S2's numerator and denominator are both dollar flows of th
 
 ## W96 `wage-cover` (frozen)
 
-- **Share.** s(j) = A576RC1(j) / PCE(j), month j (P8, today's vintage).
+- **Share.** s(j) = BEA A576RC(j) / PCE(j), month j (P8, today's vintage).
 - **Dose.** D(m) = ln s(m-1) minus the mean of ln s(u) over u = m-120 .. m-1 (the trailing ten
   years, as known). With wide-28's timing (row m enters at the **end of month m+1**), the newest
   month used is two full months old at entry (release about four weeks after the month).

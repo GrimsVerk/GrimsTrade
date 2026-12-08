@@ -69,7 +69,7 @@ def test_market_value_is_used_from_the_next_day(macro: Any) -> None:
 
 def test_observations_older_than_the_first_vintage_count_as_public_late(macro: Any) -> None:
     raw = [rec("2010-01-06", "2011-07-07", "9999-12-31", 5.0)]
-    recs = macro.vintage_records("WALCL", raw)
+    recs = macro.vintage_records("H.4.1 RESPPMA_N.WW", raw)
     step = macro.vintage_feature(recs, last)
     assert math.isnan(step.at(date(2010, 1, 13)))  # 7-day lag, then the day after
     assert step.at(date(2010, 1, 14)) == 5.0

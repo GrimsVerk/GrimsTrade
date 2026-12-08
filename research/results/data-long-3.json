@@ -1,6 +1,6 @@
 {
  "bonds": {
-  "GS10 average vs DGS10 month-end": {
+  "H.15 RIFLGFCY10_N.M average vs H.15 RIFLGFCY10_N.B month-end": {
    "corr": 0.7310940597881425,
    "dd_a": 0.25085036076185707,
    "dd_b": 0.2609225927601956,
@@ -104,7 +104,7 @@
     "vol_b": 0.06514364653205157
    }
   },
-  "publisher A US 10y average vs DGS10 month-end": {
+  "publisher A US 10y average vs H.15 RIFLGFCY10_N.B month-end": {
    "corr": 0.7310891663595376,
    "dd_a": 0.25085036076185707,
    "dd_b": 0.2609225927601956,
@@ -489,7 +489,7 @@
    "vol_a": 0.38898790800828476,
    "vol_b": 0.3544333982953333
   },
-  "WTI monthly average (WTISPLC) vs WTI month-end": {
+  "WTI monthly average (spliced monthly WTI spot price (P8 copy)) vs WTI month-end": {
    "corr": 0.7556911336531745,
    "dd_a": 0.8764279847681624,
    "dd_b": 0.8626036010288655,
@@ -519,157 +519,157 @@
  "coverage": [
   {
    "first": "1986-01-02",
-   "id": "DCOILWTICO",
+   "id": "EIA RWTC",
    "last": "2025-10-31",
    "obs": 10029
   },
   {
    "first": "1971-01-04",
-   "id": "DEXCAUS",
+   "id": "H.10 RXI_N.B.CA",
    "last": "2025-10-31",
    "obs": 13757
   },
   {
    "first": "1971-01-04",
-   "id": "DEXJPUS",
+   "id": "H.10 RXI_N.B.JA",
    "last": "2025-10-31",
    "obs": 13745
   },
   {
    "first": "1971-01-04",
-   "id": "DEXNOUS",
+   "id": "H.10 RXI_N.B.NO",
    "last": "2025-10-31",
    "obs": 13750
   },
   {
    "first": "1971-01-04",
-   "id": "DEXSDUS",
+   "id": "H.10 RXI_N.B.SD",
    "last": "2025-10-31",
    "obs": 13750
   },
   {
    "first": "1971-01-04",
-   "id": "DEXSZUS",
+   "id": "H.10 RXI_N.B.SZ",
    "last": "2025-10-31",
    "obs": 13751
   },
   {
    "first": "1971-01-04",
-   "id": "DEXUSAL",
+   "id": "H.10 RXI$US_N.B.AL",
    "last": "2025-10-31",
    "obs": 13744
   },
   {
    "first": "1999-01-04",
-   "id": "DEXUSEU",
+   "id": "H.10 RXI$US_N.B.EU",
    "last": "2025-10-31",
    "obs": 6730
   },
   {
    "first": "1971-01-04",
-   "id": "DEXUSNZ",
+   "id": "H.10 RXI$US_N.B.NZ",
    "last": "2025-10-31",
    "obs": 13735
   },
   {
    "first": "1971-01-04",
-   "id": "DEXUSUK",
+   "id": "H.10 RXI$US_N.B.UK",
    "last": "2025-10-31",
    "obs": 13751
   },
   {
    "first": "1962-01-02",
-   "id": "DGS1",
+   "id": "H.15 RIFLGFCY01_N.B",
    "last": "2025-10-31",
    "obs": 15944
   },
   {
    "first": "1962-01-02",
-   "id": "DGS10",
+   "id": "H.15 RIFLGFCY10_N.B",
    "last": "2025-10-31",
    "obs": 15944
   },
   {
    "first": "1976-06-01",
-   "id": "DGS2",
+   "id": "H.15 RIFLGFCY02_N.B",
    "last": "2025-10-31",
    "obs": 12352
   },
   {
    "first": "1962-01-02",
-   "id": "DGS20",
+   "id": "H.15 RIFLGFCY20_N.B",
    "last": "2025-10-31",
    "obs": 14255
   },
   {
    "first": "1977-02-15",
-   "id": "DGS30",
+   "id": "H.15 RIFLGFCY30_N.B",
    "last": "2025-10-31",
    "obs": 12174
   },
   {
    "first": "1962-01-02",
-   "id": "DGS5",
+   "id": "H.15 RIFLGFCY05_N.B",
    "last": "2025-10-31",
    "obs": 15944
   },
   {
    "first": "1969-07-01",
-   "id": "DGS7",
+   "id": "H.15 RIFLGFCY07_N.B",
    "last": "2025-10-31",
    "obs": 14074
   },
   {
    "first": "1954-01-04",
-   "id": "DTB3",
+   "id": "H.15 RIFSGFSM03_N.B",
    "last": "2025-10-31",
    "obs": 17950
   },
   {
    "first": "1971-01-01",
-   "id": "EXGEUS",
+   "id": "G.5 monthly German mark rate (P8 copy)",
    "last": "2001-12-01",
    "obs": 372
   },
   {
    "first": "1953-04-01",
-   "id": "GS1",
+   "id": "H.15 RIFLGFCY01_N.M",
    "last": "2025-10-01",
    "obs": 871
   },
   {
    "first": "1953-04-01",
-   "id": "GS10",
+   "id": "H.15 RIFLGFCY10_N.M",
    "last": "2025-10-01",
    "obs": 871
   },
   {
    "first": "1976-06-01",
-   "id": "GS2",
+   "id": "H.15 RIFLGFCY02_N.M",
    "last": "2025-10-01",
    "obs": 593
   },
   {
    "first": "1953-04-01",
-   "id": "GS20",
+   "id": "H.15 RIFLGFCY20_N.M",
    "last": "2025-10-01",
    "obs": 790
   },
   {
    "first": "1977-02-01",
-   "id": "GS30",
+   "id": "H.15 RIFLGFCY30_N.M",
    "last": "2025-10-01",
    "obs": 585
   },
   {
    "first": "1953-04-01",
-   "id": "GS5",
+   "id": "H.15 RIFLGFCY05_N.M",
    "last": "2025-10-01",
    "obs": 871
   },
   {
    "first": "1969-07-01",
-   "id": "GS7",
+   "id": "H.15 RIFLGFCY07_N.M",
    "last": "2025-10-01",
    "obs": 676
   },
@@ -969,7 +969,7 @@
   },
   {
    "first": "1913-01-01",
-   "id": "PPIACO",
+   "id": "BLS WPU00000000",
    "last": "2025-08-01",
    "obs": 1352
   },
@@ -981,7 +981,7 @@
   },
   {
    "first": "1934-01-01",
-   "id": "TB3MS",
+   "id": "H.15 RIFSGFSM03_N.M",
    "last": "2025-10-01",
    "obs": 1102
   },
@@ -1059,7 +1059,7 @@
   },
   {
    "first": "1946-01-01",
-   "id": "WTISPLC",
+   "id": "spliced monthly WTI spot price (P8 copy)",
    "last": "2025-10-01",
    "obs": 958
   }
@@ -1247,7 +1247,7 @@
    "mean_pa": 0.01775607129122193,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXUSAL",
+   "source": "P8 vintage H.10 RXI$US_N.B.AL",
    "timing": "h10-daily",
    "vol_pa": 0.10749418329356732
   },
@@ -1263,7 +1263,7 @@
    "mean_pa": 0.002197533078619773,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXCAUS",
+   "source": "P8 vintage H.10 RXI_N.B.CA",
    "timing": "h10-daily",
    "vol_pa": 0.0660076309116488
   },
@@ -1279,7 +1279,7 @@
    "mean_pa": 0.005444892756047211,
    "months": 645,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXSZUS",
+   "source": "P8 vintage H.10 RXI_N.B.SZ",
    "timing": "h10-daily",
    "vol_pa": 0.11487795020966758
   },
@@ -1295,7 +1295,7 @@
    "mean_pa": 0.009807710953369384,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded; DEM monthly averages before 1999",
-   "source": "P8 vintage EXGEUS+DEXUSEU",
+   "source": "P8 vintage G.5 monthly German mark rate (P8 copy)+H.10 RXI$US_N.B.EU",
    "timing": "h10-daily",
    "vol_pa": 0.09433752659247531
   },
@@ -1311,7 +1311,7 @@
    "mean_pa": 0.0074097901955267765,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXUSUK",
+   "source": "P8 vintage H.10 RXI$US_N.B.UK",
    "timing": "h10-daily",
    "vol_pa": 0.09780724616945198
   },
@@ -1327,7 +1327,7 @@
    "mean_pa": -0.004656695368489899,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXJPUS",
+   "source": "P8 vintage H.10 RXI_N.B.JA",
    "timing": "h10-daily",
    "vol_pa": 0.10946227264580166
   },
@@ -1343,7 +1343,7 @@
    "mean_pa": 0.007828654526105507,
    "months": 561,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXNOUS",
+   "source": "P8 vintage H.10 RXI_N.B.NO",
    "timing": "h10-daily",
    "vol_pa": 0.10882917808737765
   },
@@ -1359,7 +1359,7 @@
    "mean_pa": 0.02135728195905051,
    "months": 622,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXUSNZ",
+   "source": "P8 vintage H.10 RXI$US_N.B.NZ",
    "timing": "h10-daily",
    "vol_pa": 0.11788648401030717
   },
@@ -1375,7 +1375,7 @@
    "mean_pa": -0.002321380852508135,
    "months": 657,
    "note": "carry-inclusive excess return, long the currency, USD-funded",
-   "source": "P8 vintage DEXSDUS",
+   "source": "P8 vintage H.10 RXI_N.B.SD",
    "timing": "h10-daily",
    "vol_pa": 0.10586949564899681
   },
@@ -1535,7 +1535,7 @@
    "mean_pa": 0.028341776541577636,
    "months": 1351,
    "note": "spot price index, no roll or collateral",
-   "source": "P8 vintage PPIACO (BLS PPI)",
+   "source": "P8 vintage BLS WPU00000000 (BLS PPI)",
    "timing": "ppi",
    "vol_pa": 0.044364629385604364
   },
@@ -1727,7 +1727,7 @@
    "mean_pa": 0.0601264538059022,
    "months": 765,
    "note": "",
-   "source": "P8 vintage DGS10 month-end",
+   "source": "P8 vintage H.15 RIFLGFCY10_N.B month-end",
    "timing": "h15-daily",
    "vol_pa": 0.07814031208446513
   },
@@ -1743,7 +1743,7 @@
    "mean_pa": 0.0552152612868264,
    "months": 870,
    "note": "1953-04 on; check series for the averaging error",
-   "source": "P8 vintage GS10 (monthly average)",
+   "source": "P8 vintage H.15 RIFLGFCY10_N.M (monthly average)",
    "timing": "h15-monthly",
    "vol_pa": 0.06389449583872259
   },
@@ -1759,7 +1759,7 @@
    "mean_pa": 0.051166245317867176,
    "months": 592,
    "note": "",
-   "source": "P8 vintage DGS2 month-end",
+   "source": "P8 vintage H.15 RIFLGFCY02_N.B month-end",
    "timing": "h15-daily",
    "vol_pa": 0.028824791526098355
   },
@@ -1775,7 +1775,7 @@
    "mean_pa": 0.07713758323912846,
    "months": 584,
    "note": "",
-   "source": "P8 vintage DGS30 month-end",
+   "source": "P8 vintage H.15 RIFLGFCY30_N.B month-end",
    "timing": "h15-daily",
    "vol_pa": 0.13462849521493436
   },
@@ -1791,7 +1791,7 @@
    "mean_pa": 0.05605056749844563,
    "months": 765,
    "note": "",
-   "source": "P8 vintage DGS5 month-end",
+   "source": "P8 vintage H.15 RIFLGFCY05_N.B month-end",
    "timing": "h15-daily",
    "vol_pa": 0.05325802348243429
   },
@@ -1807,7 +1807,7 @@
    "mean_pa": 0.086202501053571,
    "months": 957,
    "note": "monthly average spot; no roll or collateral",
-   "source": "P8 vintage WTISPLC",
+   "source": "P8 vintage spliced monthly WTI spot price (P8 copy)",
    "timing": "h15-monthly",
    "vol_pa": 0.2897635549619354
   }

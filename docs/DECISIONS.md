@@ -84,7 +84,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   `money-growth-gate`, `fed-text-tone` (after data-wide-3 finds an allowed source for statement
   texts dated by release), `return-expectations`, `news-uncertainty-count`. For
   `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
-  P8 DGS2 (P8 use under review by lane `p8-exit-1`).
+  P8 H.15 RIFLGFCY02_N.B (P8 use under review by lane `p8-exit-1`).
 
 - 2026-12-08 (decided by the agents, lane `p8-exit-1`, under the owner's rule of 2026-12-07
   "P8: stop downloads its terms forbid; use primary sources ... Your call how to treat existing

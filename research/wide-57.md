@@ -46,7 +46,7 @@ been computed on the **US equity implied-volatility index (P10 a)'s own daily ch
 | A3 | `credit-slowing` (ecology: CSD of daily lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy) changes, premium reading) | SPY return | 4 | not gated: W61's mechanism |
 | A2 | `fear-aftershock` (seismology: Omori-Utsu p of the US equity implied-volatility index (P10 a)'s excess after its largest spike) | SPY return | 3 | not gated: `omori-clock` |
 | A7 | `ordered-flow` (information theory: permutation entropy of TFF asset managers' flow, signed) | SPY return | 3 | not gated: W22, info-1 `cot_am` |
-| A4 | `curve-flicker` (ecology: bimodality of T10Y3M) | SPY return | - | F1 fail (public recession warning) |
+| A4 | `curve-flicker` (ecology: bimodality of H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B) | SPY return | - | F1 fail (public recession warning) |
 | A5 | `hash-slowing` (ecology: CSD of BTC hash rate) | BTC return | - | F1 fail (wide-54 N8's ground) |
 | A12 | `putcall-flicker` (ecology: bimodality of the put-call ratio) | SPY return | - | F1 fail (wide-20's ground) |
 | A6 | `drawdown-R` (epidemiology: renewal-equation R_t of drawdowns across ETFs) | book stocks | - | F2 fail; `contagion-catchup` |

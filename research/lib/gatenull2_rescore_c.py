@@ -83,7 +83,7 @@ def r32() -> None:
     pdsi = ev.parse_pdsi(pg._read(f"climdiv/{pg.SNAP}/climdiv-pdsist-v1.0.0-20261105"), pg.LAST)
     d = ev.drought_dose(pdsi)
     ye = ev.month_end_values(
-        ev.parse_p8_daily(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.DGS10}.csv")), pg.LAST)
+        ev.parse_p8_daily(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.UST10Y}.csv")), pg.LAST)
     )
     rep = list(range(e17.month_index(date(1962, 1, 1)), e17.month_index(date(2002, 3, 1)) + 1))
 

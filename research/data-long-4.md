@@ -30,7 +30,7 @@ Sources (probed 2026-11-24; spans as the probes showed, to be confirmed from the
    1975: GB, JP, CH, CA, DE, AU, NZ, SE, NO and 12 more): the value-weight market return in
    local currency with and without dividends, and annual value-weight averages of B/M, E/P,
    CE/P and dividend yield per country.
-5. **P8 vintage 2025-11-10**: US CPI `CPIAUCNS` (BLS, 1913), publisher A CPI
+5. **P8 vintage 2025-11-10**: US CPI `BLS CUUR0000SA0` (BLS, 1913), publisher A CPI
    (`<ISO3>CPIALLMINMEI`, 1914-1955 on; ends 2021-2025) as a cross-check of BIS, publisher A share
    price indices `SPASTT01<cc>M661N` (monthly averages, 1950s on).
 6. US dividend and earnings yields: Shiller's monthly file (already cached, 1871 on; no new
@@ -40,7 +40,7 @@ Derived series and checks (method fixed now):
 
 - **Monthly CPI per economy** = BIS monthly index; AU and NZ flagged quarterly. Check: 12-month
   inflation from BIS against publisher A over their common months (correlation, mean absolute
-  gap in points); same for US against `CPIAUCNS`.
+  gap in points); same for US against `BLS CUUR0000SA0`.
 - **Monthly trailing dividend yield per country (1976 on)** from French's two files: price
   index P from the return without dividends, the month's dividend D(t) = (r_with - r_without)
   x P(t-1), yield = sum of the last 12 D / P(t). Check: against French's own annual Yld
@@ -96,7 +96,7 @@ Tables: `results/data-long-4.md` (+ `.json`; statistics only, no levels).
 | | AU, NZ | 1922-04, 1925-07 | 2025-Q3 | quarterly (repeated over the quarter's months) | BIS | as above | use `lm.quarter_ends` and `cpi-quarterly` timing |
 | CPI, annual | GB, SE, NO, others | 1661, 1830, 1865, 1913-1946 | 2024 | annual | BIS | as above | |
 | CPI, cross-check | 10 (no XM) | 1914-1955 | 2021-06 (JP) .. 2025-04 | monthly (AU, NZ quarterly) | publisher A via P8 vintage, vintage 2025-11-10 | publisher A terms, not committed | publisher A stopped these; BIS is the series to use |
-| CPI, US | US | 1913-01 | 2025-09 | monthly | BLS `CPIAUCNS` via P8 vintage | public domain (kept in the cache like the rest) | identical to BIS US |
+| CPI, US | US | 1913-01 | 2025-09 | monthly | BLS `BLS CUUR0000SA0` via P8 vintage | public domain (kept in the cache like the rest) | identical to BIS US |
 | Policy rate | GB, CH, SE, JP | 1946-01 | 2025-10 | monthly | BIS `WS_CBPOL` | BIS, not committed | JP missing 1999-03..2000-07, 2001-04..2006-02, 2013-05..2016-08 (quantity targets) |
 | | DE | 1948-07 | 1998-12 | monthly | BIS | | then XM from 1999-01 |
 | | US, CA, AU, NZ, NO | 1954-07, 1960-07, 1976-04, 1985-01, 1986-03 | 2025-10 | monthly | BIS | | |
@@ -117,7 +117,7 @@ query, so they were not fetched.
 
 - **CPI.** BIS 12-month inflation against publisher A over 300-1,300 common months: correlation
   0.991-1.000, mean absolute gap 0.00-0.12 points except GB (0.51) and NO (0.20); the source of the UK gap
-  (which index each splices in which years) was not examined. US: identical to BLS `CPIAUCNS`. Against JST's annual CPI:
+  (which index each splices in which years) was not examined. US: identical to BLS `BLS CUUR0000SA0`. Against JST's annual CPI:
   0.96-1.00 except DE (0.89; BIS annual DE starts 1924, after the hyperinflation; the
   residual years were not examined).
 - **Policy rates** against the cached publisher A 3-month rate: correlation 0.93-0.998, mean gap

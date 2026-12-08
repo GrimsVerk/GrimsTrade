@@ -38,7 +38,7 @@ Rows (ledger series), each over its longest clean history and over 2002-01-01 ..
 | SPY (long) | French US market, daily | `calmdrag1.load_french()[0]` (insure-1's paper series) | 1927-07-02 .. 2025-10-31 |
 | SPY (long) | S&P 500 total return, daily | `calmdrag1.load_spx` (insure-3) | 1986-07-01 .. 2025-10-31 |
 | QQQ (loose proxy) | French HiTec industry, daily | `calmdrag1.load_french()` | 1927-07-02 .. 2025-10-31 |
-| TLT (long) | 30-year constant-maturity Treasury rebuilt from `DGS30` (data-long-3, exact par-bond repricing; pooled-2's US bond series) | `long_x_build.daily_bond("DGS30", 30)`; the rule is insure-1's paper series on those returns (`trend_1926.bars`, `trend_tune.paper`, 2 bps a side), eligibility from the paper series | first eligible session (1978) .. 2025-10-31 |
+| TLT (long) | 30-year constant-maturity Treasury rebuilt from `H.15 RIFLGFCY30_N.B` (data-long-3, exact par-bond repricing; pooled-2's US bond series) | `long_x_build.daily_bond("H.15 RIFLGFCY30_N.B", 30)`; the rule is insure-1's paper series on those returns (`trend_1926.bars`, `trend_tune.paper`, 2 bps a side), eligibility from the paper series | first eligible session (1978) .. 2025-10-31 |
 | GLD (long) | datahub monthly gold (data-long-1/2; monthly averages of the London fix, from 1971, `long_gold.FREE_FROM`) | `trend_where_long.load_series()["gold"]` and its monthly `tsmom12` (`weights(g, "tsmom12", 1)`, 2 bps on weight changes, cash 0) | first eligible month (1972) .. 2025-10 |
 
 Gold monthly is the only long gold the project has (LBMA daily and the Pink Sheet are blocked

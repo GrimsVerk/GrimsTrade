@@ -60,7 +60,7 @@ the trend rule on our book.
   bars, a signal counting from the first bar after its week or month ends; `idea_yt.py check`
   proves every variant gives the same weights as `gym.backtest` (which sees only visible bars)
   on five sample days. Macro inputs use `lib/macro.py`'s as-of rule: `US consumer sentiment survey index (P18, P8 copy)` from P8 vintage
-  vintages, `DCOILWTICO` and `DGS10` from the day after. Fear & Greed from the day after.
+  vintages, `EIA RWTC` and `H.15 RIFLGFCY10_N.B` from the day after. Fear & Greed from the day after.
 - `lib/yt_skill.py` -> `results/yt-skill.md`: the indicators scored alone against the next 28
   days of SPY, TLT, GLD and BTC (method of `macro_skill.py`).
 - `results/<card>.md` for bbwp, srsi, ath, gap, oil, y10, trend3, fng; `results/ath-robust.md`.

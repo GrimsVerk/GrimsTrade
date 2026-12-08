@@ -125,7 +125,7 @@ on this design has not been measured).
   lower SPY returns when high. Outcome: SPY return.
 - **N12 `battery-depth`** (electrochemistry: a battery near empty delivers less and degrades;
   object: a coulomb-counting state-of-charge estimator). Claim: the Fed's overnight reverse-repo
-  balance (P8 `RRPONTSYD`, cached) is the system's liquidity buffer; once it is near empty,
+  balance (P8 `NY Fed overnight reverse repo total (P8 copy)`, cached) is the system's liquidity buffer; once it is near empty,
   balance-sheet run-off and Treasury cash builds drain bank reserves directly, and SPY and BTC
   earn less over the next month. Outcome: SPY, BTC returns.
 
@@ -172,7 +172,7 @@ tested mechanism; two more score 2.
   TLT, QQQ (and IWM, EFA, EEM for R86), read to 2025-10-31. **No new request to any Yahoo host**
   (lead's rule of 2026-12-07: the host's robots.txt disallows agents); only these cached files.
   P10 `the US equity implied-volatility index (P10 a) file` (cached 2026-11-12) for one shown cell.
-- **R87 only (after a pass)**: CFTC legacy COT zips `cftc/legacy/` and P8 `DGS10` (cached
+- **R87 only (after a pass)**: CFTC legacy COT zips `cftc/legacy/` and P8 `H.15 RIFLGFCY10_N.B` (cached
   `<P8>/api/latest/`).
 
 ## W86 `vol-seller-load` (frozen)
@@ -244,8 +244,8 @@ tested mechanism; two more score 2.
 - **R87 (kill-only replication, only if W87 passes; fixed now):** years W87 never sees. Legacy COT
   non-commercial net short / OI summed over 020601, 043602, 044601, 042601 (the closest
   pre-2006 proxy of leveraged funds), report dates 1994-01-04 .. 2006-05-30; outcome ln of the
-  sum of squared daily changes of P8 `DGS10` from the first day >= T+7 to the first day >=
-  T+35; controls rv4, rv52 (same on DGS10 changes), c4, c52 (4- and 52-week changes of DGS10);
+  sum of squared daily changes of P8 `H.15 RIFLGFCY10_N.B` from the first day >= T+7 to the first day >=
+  T+35; controls rv4, rv52 (same on H.15 RIFLGFCY10_N.B changes), c4, c52 (4- and 52-week changes of H.15 RIFLGFCY10_N.B);
   NW 4; shifted k 27..105 and IAAFT (seed 5387) ranks, same pass rule. W87 stands only if R87
   passes.
 
