@@ -82,3 +82,48 @@ and this branch gave the same stdout, stderr, requests and record files once two
 fields are set aside: the request end time (wall clock) and the strategies-tried count (read live
 from the repo's branches while other lanes push). Private mode is covered by the synthetic
 end-to-end tests (`tests/test_private_record.py`, `tests/test_private_weights.py`).
+
+## Second review of this PR (fresh reviewer, 2026-12-08)
+
+Fresh read of the PR diff, offline only (fake key, placeholder host, every request refused or
+answered locally inside a network namespace with no network). Nothing private opened.
+
+1. **Public mode is unchanged.** Two A/B dry runs on fresh clones of `paper-trail` (tip "Daily
+   run 2026-12-08T07:50Z"), fixed clock 2026-12-09T04:00Z, the same frozen mirror of the repo's
+   branches for the tries count, code of `main` (7e3ab934) against this branch (with main merged
+   in, plus the fix below). Run 1: every request refused. Run 2: synthetic answers (the clone's
+   own stored rows plus one new session, +0.1%), so all 12 strategies decided, replayed and
+   reconciled (12 new lines, 0 problems). Both runs: stdout, stderr and every record file
+   byte-identical; the request lists identical except the Yahoo `period2` (wall clock).
+2. **`publish.coarse`** checked by hand and against the tests: floors at whole percent, the lost
+   percents (of the total, itself floored) go to the largest remainders, ties by symbol, output
+   sorted, so deterministic; the total never exceeds the original beyond float noise
+   (`round(..., 6)` absorbs 1/6 x 6 style error); weights at or under 0 are dropped, which is
+   moot as `gym.validate` (long-only, sum <= 1) runs before it. Weights under 1% vanish unless a
+   remainder brings them back (`{"SPY": 0.004}` -> `{}`). The strategy check re-runs each
+   strategy on the same history and applies the same rounding, so a boundary straddle cannot
+   flip it; public mode passes `coarsen=None`. The new tests fail on `main` for the real reason
+   (the leak test's quadratic gives the close to the cent there).
+3. **P2 error text: the fixed message was not the only way in (fixed here).** Probed offline:
+   an HTTP failure's reason phrase (`HTTP Error 403: <server text>`), a certificate error (it
+   prints the certificate's host name) and a malformed row's value (`could not convert string
+   to float: '<value>'`, `Invalid isoformat string: '<value>'`) all came from the source's side
+   and went verbatim into the public problem line (numbers scrubbed, words kept). Now
+   `marketdata._get` re-raises any request failure as "p2: the request failed (HTTP 403; its
+   text not shown)" or the error's kind (`URLError`, `TimeoutError`), and a malformed bar or
+   distribution fails as "p2: a bar it could not read (ValueError)"; the old "no 'c' in the bar
+   for <t>" no longer echoes the row's time. Test:
+   `tests/test_marketdata.py::test_no_text_from_the_source_side_reaches_a_failure` (fails on
+   `main`). Private mode only; public mode does not call this module.
+4. **Desktop stderr:** checked that an uncaught traceback and a `warnings` line pass through
+   `publish.Scrubbed` once `sys.stderr` is replaced (the excepthook looks it up at exit). Lines
+   written before the replacement (settings, secrets) carry no price.
+5. Checks: ruff, ruff format, mypy clean; full pytest (no -n) in the PR comment.
+
+**View on whole percent (for the owner):** it turns an exact inversion into a band of about
+0.2-0.3% of the price that needs the exact previous twenty returns (only true on the first
+private day), so for practical purposes it stops reconstructing P2's rows; intersecting several
+books' bands was not tested, but the other vol-scaled weights (preset swing cap, risk parity)
+are coarser relative to their volatility. Dropping vol-scaled weights from the public record
+would cost those books their public audit; if a stronger guarantee is wanted, publish their
+weights a few days late (a keyed digest at once, the weights later) rather than not at all.
