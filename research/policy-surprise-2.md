@@ -128,11 +128,11 @@ W109 regime check: dose post-2008 shift +0.14 SD, outcome -0.06 SD, r_break -0.0
 ## Counting (proposal; the lead decides)
 
 - **W109 under W105's mechanism (policy-news drift):** +0 mechanisms, +1 gate. Counted from
-  `gate-null.md` on `main` at 01:15 UTC (after W103 and W104, #394): 137 mechanisms, 102 gates,
-  six kill-only passes, bar 0.10 / 137 = 0.00073. With W105 as proposed (new, #410 pending) and
-  W109 under it: **138 mechanisms, 104 gates, six kill-only passes; bar 0.10 / 138 = 0.00072.**
-  If the lead counts W105 under ann-1's mechanism: 137 / 104 / 0.00073. W106-W108 (other lanes,
-  pending) not included.
+  `gate-null.md` on `main` at 01:20 UTC (after R99, #405): 137 mechanisms, 103 gates, six
+  kill-only passes (all six killed by their replications), bar 0.10 / 137 = 0.00073. With W105
+  as proposed (new, #410 pending) and W109 under it: **138 mechanisms, 105 gates; bar 0.10 / 138
+  = 0.00072.** If the lead counts W105 under ann-1's mechanism: 137 / 105 / 0.00073. W106-W108
+  (other lanes, pending) not included.
 - Nothing changes in the book. Downloads 0 bytes; no request to any host.
 - **Do not redo:** this class for daily outcomes (lead's brief): no other surprise series (ME, PC,
   MP1 alone, MPS_ORTH, Bauer-Swanson as gate), windows, maturities, event lists or placebo steps

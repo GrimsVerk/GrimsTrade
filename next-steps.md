@@ -1879,10 +1879,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   calendars and 12/41 same-weekday days (both with the true surprise carried to the placebo
   day). Shown: Bauer-Swanson -0.90, day-0 reaction -2.37; power too low to see a drift as large
   as the day-0 move (t about -0.5). Proposal: W109 under W105's mechanism (+0 / +1); with W105
-  as proposed, 138 / 104 / 0.00072. Downloads 0 bytes. The class is closed for daily outcomes
+  as proposed, on main after R99: 138 / 105 / 0.00072. Downloads 0 bytes. The class is closed for daily outcomes
   (lead's brief): no further surprise series, windows or maturities.
-  - Merge order: #418 contains #410 (policy-surprise-1) and #401 (data-wide-3); merge those
-    first, or review them inside #418.
+  - Merge order: #418 contains #410 (policy-surprise-1); merge #410 first, or review it inside
+    #418.
 
 ## Lane queue (each from `main`)
 
