@@ -27,8 +27,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from grimstrade.cache import cache_root, write_once  # noqa: E402
 from insidertell1_fetch import headers, read_contact  # noqa: E402
+
+from grimstrade.cache import cache_root, write_once  # noqa: E402
 
 SNAP = "2026-12-08"
 DIR = f"sec/fraud-revelation-1/{SNAP}"
@@ -83,14 +84,30 @@ def fetch(
     return out
 
 
+def lists(root: Path, contact: str) -> None:  # pragma: no cover - network
+    """AAER list page 0, then pages 1 .. its pager's last; litigation archive years; then each
+    2020-2025 litigation list year's page 0 and the rest of its pager."""
+    import fraudrev1 as fr
+
+    fetch(root, contact, (("aaer/page-000.html", fr.AAER_LIST.format(p=0)),))
+    n = fr.last_page((root / DIR / "aaer/page-000.html").read_text(errors="replace"))
+    fetch(root, contact, fr.list_pages(n))
+    for y in fr.LIT_NEW_YEARS:
+        first = f"lit/list-{y}-000.html"
+        fetch(root, contact, ((first, fr.LIT_NEW.format(y=y, p=0)),))
+        k = fr.last_page((root / DIR / first).read_text(errors="replace"))
+        fetch(root, contact, tuple(
+            (f"lit/list-{y}-{p:03d}.html", fr.LIT_NEW.format(y=y, p=p)) for p in range(1, k + 1)
+        ))  # fmt: skip
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - network
     what = argv[1] if len(argv) > 1 else "policy"
     if what == "policy":
         items = POLICY
     elif what == "lists":
-        from fraudrev1 import list_pages
-
-        items = list_pages()
+        lists(cache_root(), read_contact())
+        return
     elif what == "probe":  # one page, to see the list format (card: disclosed)
         items = tuple((n, u) for n, u in zip(argv[2::2], argv[3::2], strict=True))
     else:
