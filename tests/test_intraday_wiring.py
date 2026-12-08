@@ -100,7 +100,8 @@ def test_nothing_that_trades_or_scores_reads_the_intraday_files() -> None:
         for p in SRC.rglob("*.py")
         if "intraday" in p.read_text() and p.name != "intraday.py"
     )
-    assert users == ["run_daily.py"]
+    # desktop.py: the desktop collector (data-exit-2), a separate command, not the daily run.
+    assert users == ["desktop.py", "run_daily.py"]
     for fn in (run_daily.run, run_daily.check_record, run_daily._revisions, run_daily._overdue):
         assert "intraday" not in inspect.getsource(fn)
 

@@ -30,6 +30,7 @@ def no_headers(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """`authorize` registers headers module-wide: never let them leak into other tests. The
     endpoints point at a placeholder host."""
     monkeypatch.setenv(marketdata.CONFIG, json.dumps(CONFIG))
+    monkeypatch.setattr(marketdata, "MIN_INTERVAL", 0.0)
     saved = dict(sources.HEADERS)
     yield
     sources.HEADERS.clear()
@@ -56,7 +57,7 @@ def test_credentials_go_in_headers_for_the_configured_host_only() -> None:
 
 @pytest.mark.parametrize(
     "config",
-    ["", "not json", "[]", json.dumps({**CONFIG, "hourly": "http://p2.example.invalid/{symbol}"}),
+    ["", "not json", "[]", json.dumps({**CONFIG, "daily": "http://p2.example.invalid/{symbol}"}),
      json.dumps({**CONFIG, "dividends": "https://other.example.invalid/{symbol}{start}{end}"}),
      json.dumps({k: v for k, v in CONFIG.items() if k != "secret_header"})],
 )  # fmt: skip
@@ -117,17 +118,6 @@ def test_dividends_are_per_unit_on_the_ex_date_and_none_from_the_future() -> Non
     ]
 
 
-def test_hourly_bars_by_open_time() -> None:
-    def get(url: str) -> bytes:
-        assert url.startswith(f"https://{HOST}/bars/QQQ?tf=hour&start=2026-12-04T15:00:00Z")
-        return fixture("p2_bars_1hour.json")
-
-    now = datetime(2026, 12, 5, 3, 0, tzinfo=UTC)
-    rows = marketdata.hourly("QQQ", datetime(2026, 12, 4, 15, 0, tzinfo=UTC), now, get)
-    assert [r[0].hour for r in rows] == [15, 16]
-    assert rows[0][1:] == (200.5, 202.0, 200.0, 201.5, 1200.0)
-
-
 def test_licensed_sources_ask_no_yahoo_and_no_p9() -> None:
     table = sources.licensed_sources(marketdata.daily_source(SECRET))
     assert set(table) == set(sources.SOURCES)
@@ -182,19 +172,37 @@ def test_without_the_secret_the_run_is_as_before(tmp_path: Path) -> None:
     assert sources.HEADERS == {}
 
 
-def test_the_licensed_hourly_path_reads_p2_not_yahoo(tmp_path: Path) -> None:
-    now = datetime(2026, 12, 5, 3, 0, tzinfo=UTC)
+def test_private_mode_collects_no_etf_hours(tmp_path: Path) -> None:
+    """P2 rows may not be kept in an Actions cache nor feed the RL work (data-exit-2): with the
+    secret set the hourly step asks neither P2 nor Yahoo for ETF hours."""
+    asked: list[str] = []
 
     def get(url: str) -> bytes:
-        if url.startswith(f"https://{HOST}/"):
-            return fixture("p2_bars_1hour.json")
-        if "yahoo" in url:
-            raise AssertionError(url)
+        asked.append(url)
         raise OSError("blocked")
 
-    out = intraday.collect(tmp_path, now, get, key=SECRET)
-    assert out["etf-1h/QQQ"] == "+3"
-    assert all(v.startswith("error") for k, v in out.items() if not k.startswith("etf-1h"))
+    out = intraday.collect(tmp_path, datetime(2026, 12, 5, 3, 0, tzinfo=UTC), get, etf_hours=False)
+    assert not any(k.startswith("etf-1h") for k in out)
+    assert not any(HOST in u or "yahoo" in u for u in asked)
+
+
+def test_p2_requests_keep_to_the_rate_limit(monkeypatch: pytest.MonkeyPatch) -> None:
+    """At most one request every MIN_INTERVAL seconds (the free tier allows 200 a minute)."""
+    clock = [100.0]
+    slept: list[float] = []
+
+    def sleep(s: float) -> None:
+        slept.append(s)
+        clock[0] += s
+
+    monkeypatch.setattr("grimstrade.marketdata.time.monotonic", lambda: clock[0])
+    monkeypatch.setattr("grimstrade.marketdata.time.sleep", sleep)
+    monkeypatch.setattr(marketdata, "_last", [float("-inf")])
+    monkeypatch.setattr(marketdata, "MIN_INTERVAL", 0.35)
+    for _ in range(3):
+        marketdata._get(lambda url: b"{}", "u")
+    assert slept == [pytest.approx(marketdata.MIN_INTERVAL)] * 2
+    assert 60 / marketdata.MIN_INTERVAL < 200
 
 
 def test_credentials_are_not_carried_onto_a_redirect(monkeypatch: pytest.MonkeyPatch) -> None:
