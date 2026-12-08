@@ -13,8 +13,10 @@ The analysis is conservative, so a mistake can only make a discrete book continu
 - every parameter of the decide function carries prices; a value computed from one does too
   (arithmetic, a call with it among the arguments, an element or slice of it, an attribute of
   it, a container holding it, a loop variable over it, a string formatted from it);
-- what does not: `len(...)` and `isinstance(...)` (counts and types), a comparison or `not`
-  (a bool), the key of a subscript or of `.get` (choosing between clean values is discrete);
+- what does not: `isinstance(...)`, a comparison or `not` (a bool), the key of a subscript or
+  of `.get` (choosing between clean values is discrete), and `len(...)` of a collection of
+  assets (a count); but the size of a collection filtered by a price comparison, a sum over
+  it, and a counter grown under a price test (`if b.close > x: n += 1`) do carry prices;
 - the closure's plain constants (int, float, str, bool, None, tuples of them) are known, and an
   `if` on one of them (`if cap is not None`) follows only the branch it takes;
 - anything the analysis does not model (a nested function or class, `global`, `nonlocal`,
@@ -22,7 +24,10 @@ The analysis is conservative, so a mistake can only make a discrete book continu
   makes the book continuous.
 The analysis is flow-insensitive (a name is tainted if any assignment to it anywhere is), which
 again only errs towards continuous. Called functions are not read: a call's result is tainted
-when any argument is, which holds because the only source of prices is the history argument.
+when any argument is, which holds because the only source of prices is the history argument;
+the one gap is the size of a list a helper returns (xs_momentum's picks): it counts as a count.
+Behind the analysis, `publish.state_label` refuses any weight that is not a fraction with a
+denominator up to 120, so a rule that slips through still publishes no fine level.
 """
 
 from __future__ import annotations
@@ -35,7 +40,7 @@ from typing import Any
 
 DISCRETE, CONTINUOUS = "discrete", "continuous"
 PRICE_FIELDS = frozenset({"open", "high", "low", "close", "volume"})
-CLEAN_CALLS = frozenset({"len", "isinstance", "callable", "hasattr", "type"})
+CLEAN_CALLS = frozenset({"isinstance", "callable", "hasattr", "type"})
 VIEW_METHODS = frozenset({"items", "keys", "values", "copy"})
 MUTATORS = frozenset({"append", "extend", "update", "setdefault", "add", "insert"})
 _CONST = (int, float, str, bool, type(None))
@@ -66,6 +71,8 @@ class _Taint:
         params = [*args.posonlyargs, *args.args, *args.kwonlyargs]
         params += [a for a in (args.vararg, args.kwarg) if a is not None]
         self.tainted: set[str] = {a.arg for a in params}
+        self.filtered: set[str] = set()  # collections whose size counts price comparisons
+        self.guard = 0  # depth of `if`/`while` tests that depend on prices
         self.returns: list[ast.expr | None] = []
 
     # --- expressions ---
@@ -80,6 +87,8 @@ class _Taint:
         if isinstance(e, ast.Subscript):
             return self.expr(e.value, local)  # the key only chooses
         if isinstance(e, ast.Compare):
+            for x in (e.left, *e.comparators):  # walk them for `:=` inside
+                self.expr(x, local)
             return False  # a bool
         if isinstance(e, ast.Lambda):
             return self.expr(e.body, local)
@@ -104,14 +113,10 @@ class _Taint:
         if isinstance(e, ast.Call):
             return self.call(e, local)
         if isinstance(e, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
-            inner = set(local)
-            for g in e.generators:
-                if self.expr(g.iter, frozenset(inner)):
-                    inner |= self._names(g.target)
-            scope = frozenset(inner)
+            scope, filtered = self._comp(e, local)
             if isinstance(e, ast.DictComp):
-                return self.expr(e.value, scope)
-            return self.expr(e.elt, scope)
+                return filtered or self.expr(e.value, scope)
+            return filtered or self.expr(e.elt, scope)
         if isinstance(e, ast.NamedExpr):
             t = self.expr(e.value, local)
             if t:
@@ -121,9 +126,62 @@ class _Taint:
             return False
         raise Unsupported(type(e).__name__)
 
+    def _comp(
+        self, e: ast.ListComp | ast.SetComp | ast.GeneratorExp | ast.DictComp, local: frozenset[str]
+    ) -> tuple[frozenset[str], bool]:
+        """The comprehension's scope (its targets tainted when their source is) and whether a
+        price comparison filters it (then its size, and a sum over it, count prices)."""
+        inner = set(local)
+        filtered = False
+        for g in e.generators:
+            if self.expr(g.iter, frozenset(inner)):
+                inner |= self._names(g.target)
+            filtered = filtered or self.filtered_expr(g.iter, frozenset(inner))
+            filtered = filtered or any(self.price_test(c, frozenset(inner)) for c in g.ifs)
+        return frozenset(inner), filtered
+
+    def price_test(self, cond: ast.expr, local: frozenset[str] = frozenset()) -> bool:
+        """Whether a condition compares prices (a container's truthiness, `if bars`, and a
+        count, `len(bars) >= 252`, do not)."""
+        if isinstance(cond, ast.Name):
+            return False
+        if isinstance(cond, ast.Compare):
+            return any(self.expr(x, local) for x in (cond.left, *cond.comparators))
+        if isinstance(cond, ast.BoolOp):
+            return any(self.price_test(v, local) for v in cond.values)
+        if isinstance(cond, ast.UnaryOp) and isinstance(cond.op, ast.Not):
+            return self.price_test(cond.operand, local)
+        return self.expr(cond, local)
+
+    def filtered_expr(self, e: ast.expr, local: frozenset[str] = frozenset()) -> bool:
+        """Whether `e` is a collection whose size counts price comparisons."""
+        if isinstance(e, ast.Name):
+            return e.id in self.filtered
+        if isinstance(e, ast.Subscript):
+            return self.filtered_expr(e.value, local)
+        if isinstance(e, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):
+            return self._comp(e, local)[1]
+        if isinstance(e, ast.Call) and e.args:
+            if isinstance(e.func, ast.Name) and e.func.id in (
+                "sorted",
+                "list",
+                "set",
+                "tuple",
+                "reversed",
+                "dict",
+                "filter",
+            ):
+                return any(self.filtered_expr(a, local) for a in e.args) or (
+                    e.func.id == "filter")  # fmt: skip
+            if isinstance(e.func, ast.Attribute) and e.func.attr in VIEW_METHODS:
+                return self.filtered_expr(e.func.value, local)
+        return False
+
     def call(self, e: ast.Call, local: frozenset[str]) -> bool:
         args = [*e.args, *(k.value for k in e.keywords)]
         f = e.func
+        if isinstance(f, ast.Name) and f.id == "len" and "len" not in self.tainted:
+            return any(self.filtered_expr(a, local) for a in e.args)
         if isinstance(f, ast.Name) and f.id in CLEAN_CALLS and f.id not in self.tainted:
             return False
         if isinstance(f, ast.Attribute):
@@ -138,6 +196,9 @@ class _Taint:
                 base = self._base(f.value)
                 if value and base is not None:
                     self.tainted.add(base)
+                if base is not None and (self.guard or any(self.filtered_expr(a, local)
+                                                           for a in args)):  # fmt: skip
+                    self.filtered.add(base)
                 return recv or value
             return recv or any(self.expr(a, local) for a in args)
         if isinstance(f, ast.Lambda):
@@ -163,11 +224,17 @@ class _Taint:
             e = e.value
         return e.id if isinstance(e, ast.Name) else None
 
-    def assign(self, targets: list[ast.expr], tainted: bool) -> None:
+    def assign(
+        self, targets: list[ast.expr], tainted: bool, filtered: bool = False, grows: bool = False
+    ) -> None:
+        """`grows`: the value builds on the target itself (`n += 1`, `n = n + 1`): under a price
+        test that counts price comparisons, so it carries prices."""
         for t in targets:
             names = self._names(t)
-            if tainted:
+            if tainted or (grows and self.guard):
                 self.tainted |= names
+            if filtered or (self.guard and isinstance(t, ast.Subscript)):
+                self.filtered |= names
 
     def _taken(self, test: ast.expr) -> bool | None:
         """The branch an `if` on a closure constant takes (None: unknown, walk both)."""
@@ -184,18 +251,29 @@ class _Taint:
             return is_none if isinstance(test.ops[0], ast.Is) else not is_none
         return None
 
+    def _guarded(self, test: ast.expr, stmts: list[ast.stmt]) -> None:
+        self.expr(test)
+        price = self.price_test(test)
+        self.guard += price
+        try:
+            self.body(stmts)
+        finally:
+            self.guard -= price
+
     def body(self, stmts: list[ast.stmt]) -> None:
         for s in stmts:
             self.stmt(s)
 
     def stmt(self, s: ast.stmt) -> None:
         if isinstance(s, ast.Assign):
-            self.assign(s.targets, self.expr(s.value))
+            own = {n.id for t in s.targets for n in ast.walk(t) if isinstance(n, ast.Name)}
+            grows = any(isinstance(n, ast.Name) and n.id in own for n in ast.walk(s.value))
+            self.assign(s.targets, self.expr(s.value), self.filtered_expr(s.value), grows)
         elif isinstance(s, ast.AnnAssign):
             if s.value is not None:
-                self.assign([s.target], self.expr(s.value))
+                self.assign([s.target], self.expr(s.value), self.filtered_expr(s.value))
         elif isinstance(s, ast.AugAssign):
-            self.assign([s.target], self.expr(s.value) or self.expr(s.target))
+            self.assign([s.target], self.expr(s.value) or self.expr(s.target), grows=True)
         elif isinstance(s, ast.Expr):
             self.expr(s.value)
         elif isinstance(s, ast.Return):
@@ -208,17 +286,13 @@ class _Taint:
             self.body(s.body)
             self.body(s.orelse)
         elif isinstance(s, ast.While):
-            self.expr(s.test)
-            self.body(s.body)
-            self.body(s.orelse)
+            self._guarded(s.test, s.body + s.orelse)
         elif isinstance(s, ast.If):
             taken = self._taken(s.test)
             if taken is None:
-                self.expr(s.test)
-            if taken is not False:
-                self.body(s.body)
-            if taken is not True:
-                self.body(s.orelse)
+                self._guarded(s.test, s.body + s.orelse)
+            else:
+                self.body(s.body if taken else s.orelse)
         elif isinstance(s, ast.Try):
             self.body(s.body)
             for h in s.handlers:
@@ -256,10 +330,10 @@ class _Taint:
             if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Store):
                 raise Unsupported("writes an attribute")
         while True:
-            before = set(self.tainted)
+            before = (set(self.tainted), set(self.filtered))
             self.returns = []
             self.body(self.fn.body)
-            if self.tainted == before:
+            if (self.tainted, self.filtered) == before:
                 break
         if not self.returns:
             return True
