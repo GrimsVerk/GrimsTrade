@@ -1302,6 +1302,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (trend-dgp-1, LOW priority; the only C-X item still queued): order beyond a year: per
     market, real G against G with the two halves of the history swapped or time-reversed.
 
+- DONE `data-value-1` (PR #402, methods / meta, arithmetic only, no data read): which data
+  class we lack buys the most power at our bars. No class makes a pick-bar pass likely (best:
+  century-long multi-asset monthly style book, 3.7% at the plausible top); at the mechanism bar
+  eight classes could pass, best D2 century multi-asset style book 40%, broad futures carry 29%,
+  fundamentals composite 25%, US + international stocks 21%, US stocks 1866- 20%; intraday,
+  options, crypto order book and alternative data at most 3% (cost-bound or short histories:
+  cleaner negatives only). A new input kind adds mechanisms, not observations. Record
+  `research/data-value-1.md`. Counts unchanged (1 note row).
+  - DEEPER (data-value-1): measure rho per class where the cache allows (coin cross-correlation,
+    commodity spot difference series, regions' factor returns) instead of the assumed values.
+  - WIDER (data-value-1): the same map in the bar's difference form against `tsmom12`
+    (uncorrelated books need more there), and with the class's own placebo null width.
+  - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
+    a test on a new era cards its haircut (0.5 vs 0.74) before the run.
+
 ## Lane queue (each from `main`)
 
 1. Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then; the Yale
