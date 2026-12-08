@@ -2501,7 +2501,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   studies found none (Bossaerts and Fohlin 2000, 1881-1913 annual residual momentum; Fohlin and
   Reinhold 2010, 1904-1910). No published 12-1 momentum, reversal or dividend-yield sort on German
   shares before 1900, and no trading-signal test on the CFS database itself, was found. Proposal
-  (the lead decides): primary window from the audit's start month to 1899-12; 1900-1914 reported
+  (adopted, fixed at 1877-01, see the lead's calls below): primary window to 1899-12; 1900-1914 reported
   as a replication. Power for 23-24 years: mechanism-bar MDE80 IR about 0.9. A 44-item coverage
   and terminal-outcome checklist (exits classed from the notes, cross-listing dedup by name code,
   stale prices, dividends and Stückzinsen, rights issues, the 1914-06 stop, delisting sensitivity
@@ -2513,6 +2513,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: `german-audit-1` runs the checklist on the files now on disk, then the card or parks it.
   - Open: the Stückzinsen convention and the year a dividend row belongs to are not in the shipped
     documents (Eube 1998 / Weigt 2005 via a library route).
+  - Lead's calls (Desktop lead 2026-12-07, after review 2026-12-08): the card's PRIMARY window is
+    holding months 1877-01..1899-12 (out-of-sample for momentum); 1900-01..1914-06 is reported
+    separately as a replication of Braggion, Driessen and Moore (2025), not pooled, not gating.
+    The card waits for `german-audit-1`; a card is written only if the audit's go/no-go rules
+    pass, above all the unrecorded-exit share (C5) and the delisting-return sensitivity (C3, I2).
 
 ## Lane queue (each from `main`)
 

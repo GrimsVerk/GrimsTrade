@@ -106,11 +106,14 @@ the pick bar (with the documented start, first holding month 1877-01, 23 years: 
 estimate above is far larger than these IRs, but published effects shrink, so the card should
 not plan on it.
 
-Proposal for the later card (not adopted; the lead decides): primary window from the first
-month that passes audit item B4 (expected 1876 or later) to 1899-12, pre-registered as the
-out-of-sample test; 1900-01 to 1914-06 reported separately as a replication of Braggion,
-Driessen and Moore (2025), not pooled into the primary test statistic. If the lead wants one
-statistic over 1871-1914, the card must say that 1900-1914 is a used window.
+**Lead's calls (Desktop lead 2026-12-07, at review 2026-12-08):** the future card's PRIMARY
+window is fixed at holding months 1877-01 to 1899-12 (out-of-sample for momentum; 23 years,
+MDE80 IR about 0.91 at the mechanism bar). 1900-01 to 1914-06 is reported separately as a
+replication of Braggion, Driessen and Moore (2025) on different data; it is not pooled into the
+primary statistic and does not gate. The card waits for `german-audit-1`, and a card is written
+only if the audit's go/no-go rules below pass, above all the unrecorded-exit share (C5) and the
+delisting-return sensitivity (C3, I2). If B4 or B5 would move the start past 1877-01, that is a
+deviation from this window: the audit records it and the lead decides before any card.
 
 ## Part 2: coverage and terminal-outcome audit (checklist for a later lane)
 
@@ -381,10 +384,12 @@ slip; no further values). Scan scripts sit in the lead's scratch folder.
 
 ## Go / no-go for a card (built from the items above, not extra items)
 
-The later lane recommends a card only if all hold: B4 gives a start month (100 eligible firms);
-B5 passes or the window moves to 1884; C5's class-9 share is 50% or less; C8 agreement is 80%
-or more; A3 and A4 settle the price unit and the Stückzinsen rule. Otherwise it records why and
-parks `german-mom-1871`.
+The later lane recommends a card only if all hold: B4 gives a start month (100 eligible firms)
+no later than 1877-01 (else the lead decides, see the lead's calls above); B5 passes (else the
+lead decides on a 1884-01 start); C5's class-9 (unrecorded-exit) share is 50% or less; every
+exit has a C1 class and a C3 terminal value, so I2's base, optimistic and pessimistic cases are
+all computable and fixed before any return; C8 agreement is 80% or more; A3 and A4 settle the
+price unit and the Stückzinsen rule. Otherwise it records why and parks `german-mom-1871`.
 
 ## Rules followed
 
@@ -400,8 +405,8 @@ parks `german-mom-1871`.
 
 ## Follow-ups
 
-- DEEPER: when the files land, run this checklist (one lane), then the card with the window
-  split proposed above, or park the sketch per the go/no-go.
+- DEEPER: `german-audit-1` runs this checklist on the files now on disk (one lane), then the
+  card with the lead's window split above, or park the sketch per the go/no-go.
 - DEEPER (cheap, before the card): read the description files' and notes' own wording on price
   basis and Stückzinsen (A3, A4) by hand; the survey by Lehmann-Hasemeyer and Opitz (2024) and
   Weigt (2005) through a library route, to close the "search cannot prove absence" gap.
