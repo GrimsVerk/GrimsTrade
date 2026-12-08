@@ -23,10 +23,10 @@ from pathlib import Path
 from statistics import NormalDist
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-
 import harness  # noqa: E402
 import numpy as np  # noqa: E402
 import snaps  # noqa: E402
+from snaps import BUY_WRITE, PUT_WRITE  # noqa: E402
 from survey5_live import (  # noqa: E402
     LAST_MONTH,
     Month,
@@ -75,7 +75,7 @@ FIRST: dict[str, Month] = {
     "VDIGX": (2003, 1),  # a utilities fund until 2002-12-06, dividend growth from then
     "GATEX": (1988, 1),  # index calls and puts "since 1988"; single-stock calls before
 }
-INDEXES = {"BXM": "VFINX", "PUT": "VFINX"}  # P10 strategy indexes (no fees), context
+INDEXES = {BUY_WRITE: "VFINX", PUT_WRITE: "VFINX"}  # P10 strategy indexes (no fees), context
 
 CRASHES: dict[str, tuple[Month, Month]] = {
     "2000-04..2002-09": ((2000, 4), (2002, 9)),
@@ -138,7 +138,9 @@ def fund(root: Path, t: str, rf: Series) -> Series:
 
 def p10(root: Path, name: str, rf: Series) -> Series:
     last: dict[Month, float] = {}
-    with (root / "downloads" / "survey-6" / snaps.p10_folder() / f"{name}.csv").open() as f:
+    with (
+        root / "downloads" / "survey-6" / snaps.p10_folder() / f"{snaps.p10_name(name)}.csv"
+    ).open() as f:
         for row in csv.DictReader(f):
             d = datetime.strptime(row["DATE"], "%m/%d/%Y").date()
             if row[name]:

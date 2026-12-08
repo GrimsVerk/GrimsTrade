@@ -29,12 +29,12 @@ price-to-rent or valuation-level row in `research/tries.md`, `research/ideas.md`
 
 ## Data search (what was checked, before this card)
 
-- `fred.stlouisfed.org/robots.txt` (crawl delay 1 s; `/searchresults` disallowed, so no search)
-  and `alfred.stlouisfed.org/robots.txt` (crawl delay 2 s; `/search` disallowed), read
-  2026-12-02 16:26 UTC. FRED tag page `tags/series?t=price-to-rent`: no such tag (the page falls
-  back to popular series). FRED source page `source?soid=14`: not publisher A (publisher G).
-  **No publisher A price-to-rent or price-to-income series was found on FRED/ALFRED** with the allowed
-  pages (FRED carries BIS property prices, W55's source, but those are price indexes without
+- P8's robots.txt (crawl delay 1 s; `/searchresults` disallowed, so no search)
+  and P8's robots.txt (crawl delay 2 s; `/search` disallowed), read
+  2026-12-02 16:26 UTC. P8 tag page `tags/series?t=price-to-rent`: no such tag (the page falls
+  back to popular series). P8 source page `source?soid=14`: not publisher A (publisher G).
+  **No publisher A price-to-rent or price-to-income series was found on P8** with the allowed
+  pages (P8 carries BIS property prices, W55's source, but those are price indexes without
   income or rent). publisher A's own API serves scripts a Cloudflare challenge (next-steps 9a): not used.
 - **Dallas Fed International House Price Database (IHPD)**, `www.dallasfed.org/robots.txt` read
   2026-12-02 16:27 UTC (disallows `/api/`, `/Search`, `/forms/`; no crawl delay; 2 s kept). The

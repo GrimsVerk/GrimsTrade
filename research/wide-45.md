@@ -6,7 +6,7 @@ gym, the daily runner or the live strategies.
 
 Task (run lead): wide-43's WIDER follow-up. W71's prevalence idea (the share of economies with
 rising unemployment as a world bad-times dose) on a monthly, real-time panel: publisher A harmonised
-unemployment rates (ALFRED vintages where they exist) against the 21-market French equity panel
+unemployment rates (P8 vintages where they exist) against the 21-market French equity panel
 at 3-12 months, with the #284 panel convention. Gate id **W73** (W72 reserved for lane wide-44,
 W74 for affine-tp-1), counted under W38's mechanism.
 
@@ -14,14 +14,14 @@ Card [`cards/wide-45.md`](cards/wide-45.md) pushed before any value of the dose 
 (e32a30f). Code `research/lib/wide45.py` and offline tests `tests/test_wide45.py` pushed before
 the first run (1462359). Results: [`results/contraction-prevalence-monthly.md`](results/contraction-prevalence-monthly.md)
 (W73) and [`results/contraction-prevalence-monthly-r73.md`](results/contraction-prevalence-monthly-r73.md)
-(R73). New downloads 7.0 MB (FRED/ALFRED CSVs, local cache `wide-45/`).
+(R73). New downloads 7.0 MB (P8 CSVs, local cache `wide-45/`).
 
 ## Step 1. Design choices on the card (before any number)
 
 - **Dose:** B(m) = share of 17 economies (AT, AU, BE, CA, DE, DK, ES, FI, FR, GB, IE, IT, JP, NL,
   NO, SE, US: every panel economy with a monthly publisher A harmonised series) whose rate is strictly
   higher than twelve months earlier, both months from one vintage; at least 12 flags. Real time:
-  from dose month 2013-06 the ALFRED vintage of the last day of m (L = its last month; flag
+  from dose month 2013-06 the P8 vintage of the last day of m (L = its last month; flag
   undefined if more than 6 months old); before, the first vintage (2013-06-03; no earlier
   vintage exists) with a fixed lag L = m - 4.
 - **Outcome: world, not relative.** B is common to all markets; with market dummies a relative
@@ -47,7 +47,7 @@ the first run (1462359). Results: [`results/contraction-prevalence-monthly.md`](
 ## Step 2. Dry run (2026-12-03 03:10 UTC; counts, acf, rho_k, regime line; no b or t)
 
 - **Fix after the dry run, before any b or t (disclosed, 7310a94):** the first dry run stopped on the card's "asserted contiguous" check.
-  FRED did not update publisher A series between early 2014 and the autumn: the vintages of
+  P8 did not update publisher A series between early 2014 and the autumn: the vintages of
   2014-07-31 .. 2014-09-30 all end in 2013-12 for every economy (and 9 of 17 in 2014-10), so the
   card's stale rule leaves B undefined in **2014-07 .. 2014-10** (a real-time reader then had no
   fresh data). Rows there drop as the card's rule says; for the IAAFT and S nulls, which need a

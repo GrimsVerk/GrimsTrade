@@ -71,7 +71,7 @@ fold's own six-asset training window (1994 to the fold); out = its two traded ye
 
 Slot = weight as a multiple of an equal slot (1/number of eligible assets).
 
-| Strategy | Avg cash | Avg coins | Slot when 12m trend up | Slot when down | Corr(risk held, VIX) | Avg weekly change |
+| Strategy | Avg cash | Avg coins | Slot when 12m trend up | Slot when down | Corr(risk held, US equity implied-volatility index (P10 a)) | Avg weekly change |
 |---|---:|---:|---:|---:|---:|---:|
 | `tsmom12` | 30% | 10% | 1.00 | 0.00 | -0.37 | 1.8% |
 | `ppo-lin` | 15% | 32% | 0.97 | 0.64 | -0.48 | 7.6% |

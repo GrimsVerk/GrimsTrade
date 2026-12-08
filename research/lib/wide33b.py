@@ -2,7 +2,7 @@
 before this script's first run).
 
 Descriptive only: no strategy, no backtest. Train bars only (`harness.load_history("train")`
-cuts at 2025-11-10). The cached NY Fed CSV and FRED JSON are untrusted downloads: run with
+cuts at 2025-11-10). The cached NY Fed CSV and P8 JSON are untrusted downloads: run with
 `python -I`.
 
 Gate W58:  `uv run python -I research/lib/wide33b.py`   (DRY=1: counts only)
@@ -29,7 +29,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import wide11_events as w11  # noqa: E402
-from snaps import latest_dated  # noqa: E402
+from snaps import latest_dated, p8path  # noqa: E402
 from wide25 import null_stats  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -295,9 +295,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     fr = dose(fails(raw[OLD["receive"]], raw[NEW["receive"]]))
     cells.append(("Fails to receive", *fit(tlt, weeks, lambda w: fr.get(w, math.nan))))
     cells.append(("IEF", *fit(px["IEF"], weeks, tx)))
-    dg = latest_dated(root / "fred" / "api" / "latest" / "DGS10", ".json")
+    dg = latest_dated(root / p8path("<P8>") / "api" / "latest" / "DGS10", ".json")
     ten = proxy_closes(load_dgs10(dg))
-    cells.append(("Par 10-year proxy (FRED DGS10)", *fit(ten, weeks, tx)))
+    cells.append(("Par 10-year proxy (P8 DGS10)", *fit(ten, weeks, tx)))
     sub = {
         "Weeks from 2009-05-01 (fails charge)": [w for w in weeks if w >= date(2009, 5, 1)],
         "Without 2008-09-01 .. 2009-04-30": [

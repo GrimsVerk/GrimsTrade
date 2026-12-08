@@ -83,7 +83,7 @@ The run lead asked, after this card was frozen and the simulation had run, to ch
 (corp-credit-1, PR #258: BIS corporate credit / GDP, W53's design; t -1.20, ranks 21 and 7 of
 41, fails). Its shifted null leaned harder toward the predicted sign (median -1.21, SD 1.34:
 -0.90 family SDs; k 24-37 all past -2). **Post hoc, not carded.** `gatenull5.py w54` rebuilds
-W54's dose from its cached ALFRED files with `hhcredit1`'s functions (no corp-credit-1 file
+W54's dose from its cached P8 vintage files with `hhcredit1`'s functions (no corp-credit-1 file
 read or edited; #258 merged later) and reproduces it exactly (t -1.20, median -1.21,
 SD 1.34, ranks 21 / 7). Results `results/gate-null-5-w54.md`.
 

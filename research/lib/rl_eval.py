@@ -187,14 +187,14 @@ def behaviour(t: Table, i0: int, w: np.ndarray) -> dict[str, float]:
     risk = w.sum(1)
     n = el.sum(1)
     slot = np.where(el, w * n[:, None], np.nan)  # weight as a multiple of an equal slot
-    vix = t.G[i0 : i0 + len(w), rl_env.MACRO_FEATS.index("vix")]
-    ok = ~np.isnan(vix)
+    iv = t.G[i0 : i0 + len(w), rl_env.MACRO_FEATS.index("iv")]
+    ok = ~np.isnan(iv)
     return {
         "cash": float(1 - risk.mean()),
         "coins": float(w[:, coin].sum(1).mean()),
         "slot_up": float(np.nanmean(np.where(up, slot, np.nan))),
         "slot_down": float(np.nanmean(np.where(el & ~up, slot, np.nan))),
-        "corr_risk_vix": float(np.corrcoef(risk[ok], vix[ok])[0, 1]),
+        "corr_risk_iv": float(np.corrcoef(risk[ok], iv[ok])[0, 1]),
         "weekly_change": float(np.abs(np.diff(w, axis=0)).sum(1).mean() / 2),
     }
 

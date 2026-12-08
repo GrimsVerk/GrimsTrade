@@ -50,7 +50,7 @@ a small planted-signal power contrast.
 ## Data and code
 
 No download (0 bytes). Desktop cache: French factors snapshot 2026-11-12 (monthly and daily
-Mkt-RF), wide-32's ALFRED `REVOLSL` vintages (for the code check on W51's real dose only).
+Mkt-RF), wide-32's P8 vintage `REVOLSL` vintages (for the code check on W51's real dose only).
 No Yahoo file is read. Code `research/lib/shiftwave3.py` (imports `shiftwave1`, `wide28`,
 `wide32`, `gatenull2`), offline tests `tests/test_shiftwave3.py`, pushed before the first run.
 

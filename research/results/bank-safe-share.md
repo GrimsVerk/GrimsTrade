@@ -4,7 +4,7 @@ Code `research/lib/wide60.py`, one real run. Inputs under `<cache>/wide-60/` (do
 
 ## Dry run (as pushed before the real run)
 
-- FRED H.8 x months 1947-01 .. 2026-10 (958); ALFRED vintages 2000-01 .. 2025-09 (309); French Mkt-RF to 2025-10
+- P8 H.8 x months 1947-01 .. 2026-10 (958); P8 vintages 2000-01 .. 2025-09 (309); French Mkt-RF to 2025-10
 - dose 1957-01 .. 2025-08: 824 periods, gaps > 1 0; SD 0.2004; on gate rows mean -0.0171, SD 0.1915
 - lag-1 acf 0.998; |end - start| / SD 1.89; surrogate family iaaft; gating True
 - gate rows 721 (1965-08 .. 2025-08); rows with all 40 shifted doses defined 721
@@ -13,7 +13,7 @@ Code `research/lib/wide60.py`, one real run. Inputs under `<cache>/wide-60/` (do
 - regime, cut 1995-08-01: W99 regime check: dose from-1995-08-01 shift +0.49 SD, outcome +0.08 SD, r_break +0.010; favours b > 0, predicted b > 0: no flag.
 - regime, cut 2009-01-01 (shown): W99 regime check: dose from-2009-01-01 shift +0.98 SD, outcome +0.19 SD, r_break +0.038; favours b > 0, predicted b > 0: FLAG (easy side).
 - smoothing screen (bank-safe-share): n 823, acf1 +0.52, acf2 +0.36, VR(6) 2.91, zero share 0.00, class smoothed (1a 1b 1c 3a)
-- as-known dose (ALFRED, vintage of m+1): rows 2000-01 .. 2025-08 (308); corr with today's dose +0.997 on 308 shared months
+- as-known dose (P8 vintage, vintage of m+1): rows 2000-01 .. 2025-08 (308); corr with today's dose +0.997 on 308 shared months
 
 ## Gate
 
@@ -26,7 +26,7 @@ Code `research/lib/wide60.py`, one real run. Inputs under `<cache>/wide-60/` (do
 ## Shown cells (not gating)
 
 - 1. horizon 12 months, NW 12: b +30.1359, t +2.99, n 710
-- 2. as known (ALFRED), rows 2000-01 on: b +5.8947, t +2.87, n 308; 2b. today's dose, same rows: b +6.1902, t +2.80, n 308
+- 2. as known (P8 vintages), rows 2000-01 on: b +5.8947, t +2.87, n 308; 2b. today's dose, same rows: b +6.1902, t +2.80, n 308
 - 3. all securities / bank credit: b +2.9958, t +1.82, n 721
 - 4. no controls: b +2.2767, t +2.49, n 721
 - 5. rows 1965-08 .. 1995-07: b +1.3723, t +1.54, n 360; rows 1995-08 .. 2025-08: b +5.5792, t +2.60, n 361

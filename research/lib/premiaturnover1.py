@@ -8,7 +8,7 @@ Card: research/cards/bsv-turnover-1.md (fixed before any number). Rebuilt books 
 construction of Baltussen, Swinkels and Van Vliet (2021, JFE; BSV), appendix A.II, on
 instrument-level files: Yahoo index closes (existing cached files, read as they are), the
 zc-curve-1 central-bank curves, the World Bank Pink Sheet (CC BY 4.0) and the Board's H.10.
-No FRED/ALFRED file, no module of fred-exit-1's section 5 list, no network. Licensed data:
+No P8 file, no module of p8-exit-1's section 5 list, no network. Licensed data:
 statistics only are printed or written, never a raw row.
 
 Pure functions (signals, weights, turnover, drags) are tested offline in

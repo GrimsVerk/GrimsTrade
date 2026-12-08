@@ -338,7 +338,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         span = f"{h.qs(min(rr))}-{h.qs(max(rr))}" if rr else "-"
         lines.append(f"| {c} | {len(dose[c])} | {len(rr)} | {span} |")
     ak = sum(1 for r in rows if r[1] >= first_ak)
-    w55 = h.demean(restrict(hp.doses(cc.load_vintages(hp.ALFRED_DIR, hp.sid))))
+    w55 = h.demean(restrict(hp.doses(cc.load_vintages(hp.P8V_DIR, hp.sid))))
     both = [(dose[r[0]][r[1]], w55[r[0]][r[1]]) for r in rows if r[1] in w55.get(r[0], {})]
     cw = float(np.corrcoef(np.array(both).T)[0, 1]) if len(both) > 2 else math.nan
     lines += [
@@ -394,7 +394,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     xb, xt, ob, ot, xn = cc.fit_extra(rows, dose, w55, spec)
     cells.append(("With W55's growth dose as a control: value D", xb, xt, xn))
     cells.append(("  same regression: W55 growth D", ob, ot, xn))
-    hh = h.demean(restrict(cc.doses(cc.load_vintages(h.ALFRED_DIR, h.sid))))
+    hh = h.demean(restrict(cc.doses(cc.load_vintages(h.P8V_DIR, h.sid))))
     xb, xt, ob, ot, xn = cc.fit_extra(rows, dose, hh, spec)
     cells.append(("With W53's household dose as a control: value D", xb, xt, xn))
     cells.append(("  same regression: household D", ob, ot, xn))

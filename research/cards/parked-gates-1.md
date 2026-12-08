@@ -20,7 +20,7 @@ data (keyless, long, published with a known lag):
 | Candidate | Score | Keyless data, length, lag | Gated? |
 |---|---:|---|---|
 | Y4 `drought-inflation` | 4 | NOAA nClimDiv Palmer drought index, contiguous US, monthly from 1895, one static file; month m posted about the 5th-10th of m+1 (the listing shows the 2026-11-05 file) | **yes, W32** |
-| Y5 `margin-susceptibles` | 4 | FINRA's margin statistics page answers this script with 403 (the BLS/SEC policy class of data-wide-1; a browser User-Agent is not used). Substitute: the Federal Reserve's Financial Accounts (Z.1) via FRED's keyless graph CSV: broker-dealer receivables due from customers (margin loans and other receivables, `BOGZ1FL663067003Q`) and all-sector corporate equities at market value (`BOGZ1LM893064105Q`), quarterly from 1945; Z.1 comes about 10 weeks after the quarter | **yes, W33** (on the substitute data) |
+| Y5 `margin-susceptibles` | 4 | FINRA's margin statistics page answers this script with 403 (the BLS/SEC policy class of data-wide-1; a browser User-Agent is not used). Substitute: the Federal Reserve's Financial Accounts (Z.1) via P8's keyless graph CSV: broker-dealer receivables due from customers (margin loans and other receivables, `BOGZ1FL663067003Q`) and all-sector corporate equities at market value (`BOGZ1LM893064105Q`), quarterly from 1945; Z.1 comes about 10 weeks after the quarter | **yes, W33** (on the substitute data) |
 | P3 `panic-words` | 4 | about 2,000 loc.gov API calls and a pre-1963 index; the heaviest fetch | no (next in line) |
 | P4 `mass-casualty-mood` | 4 | public lists with unclear redistribution terms; P1's channel died as W31 | no |
 | P12 `strike-idleness` | 4 | BLS refuses scripts without a contact e-mail in the User-Agent (data-wide-1); this public repo sends none | no |
@@ -34,7 +34,7 @@ nothing; E4 killed coin leverage through funding and basis). Neither is a copy o
 
 **Disclosure (format probes before this card, no price, return or statistic).** NOAA climdiv
 directory listing; the first row of `climdiv-pdsist-v1.0.0-20261105` (state 001, 1895) and the
-first contiguous-US row (code 110, 1895). FRED series pages' titles for the two Z.1 series and
+first contiguous-US row (code 110, 1895). P8 series pages' titles for the two Z.1 series and
 the first row of `BOGZ1FL663067003Q` (1945-10-01). The FINRA page's status code (403).
 
 ## W32 `drought-inflation`
@@ -99,10 +99,10 @@ next month. Predicted: the slope of next month's return on this month's fall is 
 high (interaction coefficient b3 **positive**: a fall (F < 0) with high s predicts a lower next
 month).
 
-**Data.** FRED graph CSV (keyless, Federal Reserve Z.1 data): R(q) = `BOGZ1FL663067003Q`
+**Data.** P8 graph CSV (keyless, Federal Reserve Z.1 data): R(q) = `BOGZ1FL663067003Q`
 (security brokers and dealers; receivables due from customers, margin loans and other
 receivables; level, USD millions), V(q) = `BOGZ1LM893064105Q` (all sectors; corporate equities;
-market value), quarter-end levels, one snapshot each into `parked-gates-1/fred/`. Today's
+market value), quarter-end levels, one snapshot each into `parked-gates-1/<P8>/`. Today's
 vintage (revised data; the first-release values are not used). Quarters ending after 2025-10-31
 are never read. R includes non-margin receivables (a noisier S than FINRA's margin debt).
 Prices: GSPC (S&P 500 price index, daily from 1950 in the cache) and SPY (shown).

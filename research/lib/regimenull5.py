@@ -18,8 +18,8 @@ use their own generator, so the main random stream is unchanged.
     uv run python -I research/lib/regimenull5.py report            # tables from checkpoints
 
 Checkpoints (one .npz per design and cell) go to $REGIME_NULL_5_CKPT; regime-null-4's are read
-from $REGIME_NULL_4_CKPT. Cached files are untrusted: run with `python -I`. No FRED-origin file
-is read (fred-exit-1): W48 / M48 and W36 are not loaded.
+from $REGIME_NULL_4_CKPT. Cached files are untrusted: run with `python -I`. No P8-origin file
+is read (p8-exit-1): W48 / M48 and W36 are not loaded.
 """
 
 from __future__ import annotations
@@ -117,7 +117,7 @@ def verdict(
     ]  # fmt: skip
 
 
-# ------------------------------------------------------------------ designs (FRED-free)
+# ------------------------------------------------------------------ designs (P8-free)
 
 
 def _design(name: str, c: np.ndarray, y: np.ndarray, z: np.ndarray, lags: int, phi: float,
@@ -137,7 +137,7 @@ def _rows_z(rows: Mapping[int, tuple[float, Mapping[str, float]]], dose: Mapping
 
 
 def load_m44_m49(name: str) -> tuple[r2.Design, dict[int, float]]:  # pragma: no cover - cache
-    """W44's or W49's rows as `gatenull4.load_gates` builds them, without loading W48 (FRED
+    """W44's or W49's rows as `gatenull4.load_gates` builds them, without loading W48 (P8
     origin) or W36."""
     import zipfile
 
@@ -447,7 +447,7 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
         "",
         *verdict(cls, cpw),
         "",
-        "M48 (W48's rows; FRED-origin inputs, not re-run) enters the rule as recorded by",
+        "M48 (W48's rows; P8-origin inputs, not re-run) enters the rule as recorded by",
         "regime-null-4 (seed 7401): (b) largest null rate 4.3%, power cost 4.1 points.",
         "",
     ]

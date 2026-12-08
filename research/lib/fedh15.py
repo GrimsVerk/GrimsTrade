@@ -1,18 +1,18 @@
 """Federal Reserve Board H.15 (Selected Interest Rates) from the Board's own release file.
 
-The primary source for the Treasury yields and money-market rates lanes used to take from FRED
-(`DGS10`, `DGS2`, `DTB3`, `DFF`, ...; fred-exit-1, DECISIONS 2026-12-08). One zip,
+The primary source for the Treasury yields and money-market rates lanes used to take from P8
+(`DGS10`, `DGS2`, `DTB3`, `DFF`, ...; p8-exit-1, DECISIONS 2026-12-08). One zip,
 `releases/h15/data/FRB_h15_xml.zip` (about 4 MB), holds every H.15 series since 1954 as SDMX XML.
 www.federalreserve.gov has no robots.txt (404, read 2026-12-08); the Board's site policy
 (https://www.federalreserve.gov/disclaimer.htm): "Unless otherwise indicated, information on
 Board's website is in the public domain and may be copied and distributed without permission.
-Please cite to the Board as the source of the information." Not FRED, not the Data Download
+Please cite to the Board as the source of the information." Not P8, not the Data Download
 Program (whose packages end 2027-03-31; eng-runner-1).
 
     uv run python research/lib/fedh15.py fetch     # once per snapshot date (write-once)
 
-`FRED_TO_H15` maps the FRED ids to the Board's series names (the FRED series notes name H.15 as
-their source; the equality is checked on the cached copies in `research/fred-exit-1.md`).
+`P8_TO_H15` maps the P8 ids to the Board's series names (the P8 series notes name H.15 as
+their source; the equality is checked on the cached copies in `research/p8-exit-1.md`).
 """
 
 from __future__ import annotations
@@ -30,10 +30,10 @@ DIR = "fed-h15"  # cache folder: fed-h15/<YYYY-MM-DD>/FRB_h15_xml.zip
 NAME = "FRB_h15_xml.zip"
 UA = "research-script"  # generic, no contact
 
-# FRED id -> H.15 series name (percent; `.B` business days, `.D` every day, `.M` monthly average).
+# P8 id -> H.15 series name (percent; `.B` business days, `.D` every day, `.M` monthly average).
 # The release dates a monthly value on its month's last day; `load` re-dates it to the first, as
-# FRED does.
-FRED_TO_H15 = {
+# P8 does.
+P8_TO_H15 = {
     "DGS1": "RIFLGFCY01_N.B",
     "DGS2": "RIFLGFCY02_N.B",
     "DGS3MO": "RIFLGFCM03_N.B",
@@ -43,7 +43,7 @@ FRED_TO_H15 = {
     "DGS20": "RIFLGFCY20_N.B",
     "DGS30": "RIFLGFCY30_N.B",
     "DTB3": "RIFSGFSM03_N.B",
-    "DFF": "RIFSPFF_N.D",  # every calendar day, as FRED's DFF
+    "DFF": "RIFSPFF_N.D",  # every calendar day, as P8's DFF
     # monthly averages
     "GS1": "RIFLGFCY01_N.M",
     "GS2": "RIFLGFCY02_N.M",
@@ -93,16 +93,16 @@ def parse(body: bytes, series: Iterable[str]) -> dict[str, dict[date, float]]:
     return out
 
 
-def load(root: Path, snap: str, fred_ids: Iterable[str]) -> dict[str, dict[date, float]]:
-    """{FRED id: {day: value}} from the cached release zip `fed-h15/<snap>/`, keyed by the FRED
+def load(root: Path, snap: str, p8_ids: Iterable[str]) -> dict[str, dict[date, float]]:
+    """{P8 id: {day: value}} from the cached release zip `fed-h15/<snap>/`, keyed by the P8
     ids a lane used to read (so a loader swap is one line)."""
-    ids = list(fred_ids)
+    ids = list(p8_ids)
     body = (root / DIR / snap / NAME).read_bytes()
-    by_name = parse(body, [FRED_TO_H15[i] for i in ids])
+    by_name = parse(body, [P8_TO_H15[i] for i in ids])
     out: dict[str, dict[date, float]] = {}
     for i in ids:
-        s = by_name[FRED_TO_H15[i]]
-        out[i] = {d.replace(day=1): v for d, v in s.items()} if FRED_TO_H15[i].endswith(".M") else s
+        s = by_name[P8_TO_H15[i]]
+        out[i] = {d.replace(day=1): v for d, v in s.items()} if P8_TO_H15[i].endswith(".M") else s
     return out
 
 

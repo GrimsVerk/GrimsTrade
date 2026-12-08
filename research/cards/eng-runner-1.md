@@ -24,7 +24,7 @@ rule). No backtest, no gate, no try row: counts unchanged.
    to any other host; Yahoo empty -> nothing stored, no other host asked.
 2. `rates.fetch`: Treasury "13 WEEKS BANK DISCOUNT" primary; H.15 series `RIFSGFSM03_N.B`
    ("3-month Treasury bill secondary market rate, discount basis", from the Board's own release
-   file `releases/h15/data/FRB_h15_xml.zip`, not FRED, not the Data Download Program, whose
+   file `releases/h15/data/FRB_h15_xml.zip`, not P8, not the Data Download Program, whose
    custom builder was retired 2026-11-12 and whose packages go 2027-03-31) only for settled
    weekdays the Treasury lacks; the Treasury wins a day both have. No Yahoo request for rates.
    Store format, settling, append-only, the sources log and the problem-line rules stay; the

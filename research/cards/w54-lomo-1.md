@@ -20,7 +20,7 @@ record), with rho_k near 0 there (gate-null-5, #259: not an echo). Two lanes rul
 
 ## Fixed here before any number
 
-- **Gate**: W54 exactly as corp-credit-1, rebuilt by `gatenull5.load_w54` (cached ALFRED files
+- **Gate**: W54 exactly as corp-credit-1, rebuilt by `gatenull5.load_w54` (cached P8 vintage files
   and French returns; imported, not edited). Reproduction check: t -1.20, shifted median -1.21,
   SD 1.34, rank 21 of 41, 3,077 rows. If it does not reproduce, the lane stops and says so.
 - **Band B**: k = 24..37 (the 14 shifts with t_k <= -2 on the record). The rest of the family

@@ -4,7 +4,7 @@ Code `research/lib/wide60.py`, one real run. Inputs under `<cache>/wide-60/` (do
 
 ## Dry run (as pushed before the real run)
 
-- FRED H.8 x months 1973-01 .. 2026-10 (646)
+- P8 H.8 x months 1973-01 .. 2026-10 (646)
 - dose 1983-01 .. 2025-08: 512 periods, gaps > 1 0; SD 0.2064; on gate rows mean -0.0692, SD 0.2118
 - lag-1 acf 0.998; |end - start| / SD 1.76; surrogate family iaaft; gating True
 - gate rows 409 (1991-08 .. 2025-08); rows with all 40 shifted doses defined 409
@@ -13,8 +13,8 @@ Code `research/lib/wide60.py`, one real run. Inputs under `<cache>/wide-60/` (do
 - regime, cut 2008-08-01: W100 regime check: dose from-2008-08-01 shift -1.48 SD, outcome +0.10 SD, r_break -0.038; favours b < 0, predicted b < 0: FLAG (easy side).
 - regime, cut 2009-01-01 (shown): W100 regime check: dose from-2009-01-01 shift -1.52 SD, outcome +0.20 SD, r_break -0.076; favours b < 0, predicted b < 0: FLAG (easy side).
 - smoothing screen (noncore-funding): n 511, acf1 +0.54, acf2 +0.37, VR(6) 3.13, zero share 0.00, class smoothed (1a 1b 1c 3a)
-- as-known dose (ALFRED, vintage of m+1): rows 2019-07 .. 2025-08 (74); corr with today's dose +0.999 on 74 shared months
-- large time deposits / deposits as-known dose (ALFRED, vintage of m+1): rows 2012-07 .. 2025-08 (158); corr with today's dose +0.998 on 158 shared months
+- as-known dose (P8 vintage, vintage of m+1): rows 2019-07 .. 2025-08 (74); corr with today's dose +0.999 on 74 shared months
+- large time deposits / deposits as-known dose (P8 vintage, vintage of m+1): rows 2012-07 .. 2025-08 (158); corr with today's dose +0.998 on 158 shared months
 
 ## Gate
 
@@ -27,8 +27,8 @@ Code `research/lib/wide60.py`, one real run. Inputs under `<cache>/wide-60/` (do
 ## Shown cells (not gating)
 
 - 1. horizon 12 months, NW 12: b -18.2029, t -1.53, n 398
-- 2. as known (ALFRED), rows 2019-07 on: b +5.1201, t +2.02, n 74; 2b. today's dose, same rows: b +4.9261, t +1.93, n 74
-- 2c. large time deposits / deposits as known (ALFRED), rows 2012-07 on: b +1.1459, t +0.62, n 158; today's large time deposits / deposits, same rows: b +1.1318, t +0.60, n 158
+- 2. as known (P8 vintages), rows 2019-07 on: b +5.1201, t +2.02, n 74; 2b. today's dose, same rows: b +4.9261, t +1.93, n 74
+- 2c. large time deposits / deposits as known (P8 vintages), rows 2012-07 on: b +1.1459, t +0.62, n 158; today's large time deposits / deposits, same rows: b +1.1318, t +0.60, n 158
 - 3. large time deposits / deposits: b -1.8511, t -2.08, n 409
 - 4. no controls: b -1.5181, t -1.44, n 409
 - 5. rows 1991-08 .. 2008-07: b -4.4773, t -1.36, n 204; rows 2008-08 .. 2025-08: b -0.8467, t -0.35, n 205

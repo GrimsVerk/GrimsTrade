@@ -3,7 +3,7 @@
 Methods lane `dk-bspec-1`, 2026-12-03 (UTC; DEEPER, simulation, descriptive). Branch
 `dk-bspec-1` (from `main` b4d614f). Follow-up of common-dose-size-1 (#317). Research only: no
 strategy, no gate, **no verdict or count change, nothing adopted**. No new download (W73's cached
-ALFRED vintages and French returns).
+P8 vintages and French returns).
 
 Card [`cards/dk-bspec-1.md`](cards/dk-bspec-1.md) pushed before any number (532c96e); code
 `research/lib/dkbspec1.py` and offline tests `tests/test_dkbspec1.py` pushed before the first run

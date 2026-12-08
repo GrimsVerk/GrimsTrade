@@ -2,7 +2,7 @@
 
 Descriptive (card `research/cards/jst-credit-smooth-1.md`, pushed before any number). Compares
 JST R6 bank credit (`tloans`, `thh`, `tbus`) over `gdp` with BIS credit to GDP from all lenders
-(FRED `Q<ISO2>HAM770A` + `Q<ISO2>NAM770A`, cached by hh-credit-1 / corp-credit-1), and finds
+(P8 `Q<ISO2>HAM770A` + `Q<ISO2>NAM770A`, cached by hh-credit-1 / corp-credit-1), and finds
 near-linear (benchmark-interpolated) stretches in the JST series. No gate, no verdict change.
 
     uv run python -I research/lib/jstcreditsmooth1.py   # -> results/jst-credit-smooth.md
@@ -24,7 +24,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import smoothscreen1 as ss  # noqa: E402
-from snaps import HH_CREDIT_FRED_PIN  # noqa: E402
+from snaps import HH_CREDIT_P8_PIN, p8path  # noqa: E402
 
 OUT = HERE.parent / "results" / "jst-credit-smooth.md"
 
@@ -317,17 +317,17 @@ def load_jst() -> tuple[dict[str, Panel], dict[str, dict[str, float]]]:  # pragm
 
 
 def load_bis(kind: str) -> dict[str, dict[int, float]]:  # pragma: no cover
-    """Quarterly BIS credit to GDP (% of GDP), kind 'H' or 'N', from the cached FRED files."""
+    """Quarterly BIS credit to GDP (% of GDP), kind 'H' or 'N', from the cached P8 files."""
     import hhcredit1 as h
 
     out: dict[str, dict[int, float]] = {}
     for iso, c2 in ISO2.items():
         if kind == "H":
-            f = h.cache() / HH_CREDIT_FRED_PIN / f"Q{c2}HAM770A.csv"
+            f = h.cache() / HH_CREDIT_P8_PIN / f"Q{c2}HAM770A.csv"
         else:
-            f = h.cache() / "corp-credit-1" / "fred" / f"Q{c2}NAM770A.csv"
+            f = h.cache() / "corp-credit-1" / p8path("<P8>") / f"Q{c2}NAM770A.csv"
         if f.exists():
-            out[iso] = h.parse_fred(f.read_text())
+            out[iso] = h.parse_p8(f.read_text())
     return out
 
 
@@ -354,7 +354,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"# jst-credit-smooth-1 results (run {now} UTC)",
         "",
         "Card: `research/cards/jst-credit-smooth-1.md`. Code: `research/lib/jstcreditsmooth1.py`.",
-        "JST R6 (CC BY-NC-SA 4.0): statistics only. BIS via FRED (cached 2026-12-02, latest",
+        "JST R6 (CC BY-NC-SA 4.0): statistics only. BIS via P8 (cached 2026-12-02, latest",
         "vintage). Annual BIS = Q4 unless stated. Credit/GDP in % of GDP.",
         "",
         "## 1. Linearity: share of years that are interpolated years (near-linear runs >= 2)",

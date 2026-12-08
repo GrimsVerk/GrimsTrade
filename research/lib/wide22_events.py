@@ -71,8 +71,8 @@ def parse_french_monthly(lines: Iterable[str], last: date) -> dict[int, tuple[fl
     return out
 
 
-def parse_fred(text: str, last: date) -> dict[int, float]:
-    """Monthly values from a FRED `fredgraph.csv` (date, value); '.' and months after the month
+def parse_p8(text: str, last: date) -> dict[int, float]:
+    """Monthly values from a P8 graph CSV (date, value); '.' and months after the month
     of `last` dropped."""
     cut = month_index(last)
     out: dict[int, float] = {}

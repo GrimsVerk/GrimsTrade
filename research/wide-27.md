@@ -65,7 +65,7 @@ measurement noise. Found:
 - **Government shutdowns**: only as dropped windows (info-1, wide-11 X1, wide-23): report dates
   inside the 2013 and 2018-19 shutdowns are removed from other tests. No shutdown or
   data-blackout mechanism.
-- **Real-time vintages and payrolls**: ALFRED and Philadelphia Fed vintages are used to date
+- **Real-time vintages and payrolls**: P8 vintage and Philadelphia Fed vintages are used to date
   macro inputs as the market knew them (`lib/macro.py`, macro-1, data-long-3/4, fx-value-real-1);
   `announcement-premium` (Savor-Wilson; scheduled releases, dead by event study) and wide-15
   X4 `withheld-nowcast` (payroll taxes as a nowcast) touch payrolls. **No mechanism uses the
@@ -90,7 +90,7 @@ value): the sheet name, size and first/last vintage column of the cached Philade
 `employmvmd.xlsx`; search-result titles for USPTO country-of-origin patent tables; HTTP status
 codes of four USPTO PTMT pages (all 404 to a script, 2026-11-25 23:27 UTC, robots.txt read
 first: only `/cgi-bin/`, `/includes/`, `/cybertraining/`, `/ebc/portal/`, `/images/` are
-disallowed) and of two ALFRED patent series (connection reset, no data).
+disallowed) and of two P8 vintage patent series (connection reset, no data).
 
 ### The mechanisms (cause story each)
 
@@ -135,7 +135,7 @@ disallowed) and of two ALFRED patent series (connection reset, no data).
 
 | # | F1 not announced | F2 not price-driven | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Prior |
 |---:|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---:|
-| O1 `patent-surge` | pass (b): a slow state, public weekly in the Gazette, not a scheduled market event | with controls: patenting follows R&D, which follows booms and market levels | 1 (under-weighted innovation output, firm-level evidence) | 2 | 1 (country-level, after the firm papers' samples) | 1 (about 20 countries x 40 years, annual) | 1 | 1 | -1 | **6** | 2%; **parked: data** (USPTO PTMT country tables 404 to a script tonight; FRED's copies, release 486, unreachable: ALFRED reset the connection, fredgraph did not answer this machine before (data-long-3); PatentsView bulk tables over 1 GB). Data lead for a later lane |
+| O1 `patent-surge` | pass (b): a slow state, public weekly in the Gazette, not a scheduled market event | with controls: patenting follows R&D, which follows booms and market levels | 1 (under-weighted innovation output, firm-level evidence) | 2 | 1 (country-level, after the firm papers' samples) | 1 (about 20 countries x 40 years, annual) | 1 | 1 | -1 | **6** | 2%; **parked: data** (USPTO PTMT country tables 404 to a script tonight; P8's copies, release 486, unreachable: P8 vintage reset the connection, P8 graph CSV did not answer this machine before (data-long-3); PatentsView bulk tables over 1 GB). Data lead for a later lane |
 | O2 `grant-backlog` | pass (b) | pass | 0 (no channel from pendency to index returns) | 1 | 0 | **0** (one US series) | 1 | 1 | 0 | - | filtered (cause, power) |
 | O3 `retraction-wave` | pass (a) | pass | - | - | - | - | - | **no reach**: single papers, single firms; no index-level exposure | - | - | filtered (reach) |
 | O4 `standard-freeze` | **fail**: release freezes are scheduled years ahead by the bodies | - | - | - | - | - | - | duplicate of release engineering (wide-9) | - | - | filtered (F1) |
@@ -254,7 +254,7 @@ theory).
 49553e6a60fa5e807f2039e4699400cfd407a51104b32ba670b7ba2260ce5437); the Federal Reserve Bank of
 Philadelphia asks users to cite the data set (Croushore and Stark, Journal of Econometrics
 2001 `[memory]`). Ken French Data Library `F-F_Research_Data_Factors_CSV.zip` (cached
-2026-11-12). Only statistics are committed. No new download (the USPTO and ALFRED probes
+2026-11-12). Only statistics are committed. No new download (the USPTO and P8 vintage probes
 returned no data).
 
 Rows logged in `tries.md`: 1 `screen` (`revision-noise`), 9 `robustness` rows (the shown
@@ -264,8 +264,8 @@ cells), 12 `note` rows (one per candidate scored but not gated).
 
 1. **O1 `patent-surge` is the best unmet candidate of this lane** (scored 6) and only needs
    data: a script-readable country-by-year table of US utility-patent grants by country of
-   first inventor. FRED release 486 ("U.S. Granted Patents by States, Territories, and
-   Countries") carries the series; try ALFRED/fredgraph again on another night (both refused
+   first inventor. P8's patent release (P14 data) ("U.S. Granted Patents by States, Territories, and
+   Countries") carries the series; try P8 vintage/P8 graph CSV again on another night (both refused
    tonight) and date each annual count by its first vintage. The test would be the country's
    market against the other developed markets in the twelve months after the count is public,
    kill-only, with an earlier-year replication.

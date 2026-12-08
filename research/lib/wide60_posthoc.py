@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 import wide60 as w  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
-from wide58 import keep, monthly, parse_fred_csv  # noqa: E402
+from wide58 import keep, monthly, parse_p8_csv  # noqa: E402
 
 
 def main() -> None:  # pragma: no cover - needs the cache
@@ -26,7 +26,7 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     root = cache_root()
     parts = {
-        s: monthly(parse_fred_csv((root / f"{w.FRED}/{s}.csv").read_text()), 10**9)
+        s: monthly(parse_p8_csv((root / f"{w.P8}/{s}.csv").read_text()), 10**9)
         for s in ("INVEST", "USGSEC", "LOANS")
     }
     d = w.gap_dose(w.combine(parts, w.safe_share))

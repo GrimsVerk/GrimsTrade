@@ -149,7 +149,7 @@ fixes, applied in one commit on this branch:
    branch with an old date and merged into `main` counted from the side commit's date. Test:
    `test_a_back_dated_side_branch_counts_from_its_merge`.
 2. One example config: `local.example.toml` (#14) folded into `local.toml.example` (main), so
-   `local.toml` has one template (`private_dir`, `[cache]`, `[marketdata]`, `[fred]`).
+   `local.toml` has one template (`private_dir`, `[cache]`, `[marketdata]`, `[p8]`).
 3. `docs/data-sources.md` and the honesty audit no longer say where the probes ran from (only
    "a local test machine, not a GitHub runner").
 4. This file's header (landed as one merge, not PR by PR).

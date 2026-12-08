@@ -415,7 +415,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         "EPU indices (`All_Country_Data.xlsx`, CC BY 4.0; cite Baker, Bloom and Davis 2016, the "
         "per-country authors listed in the file, and www.PolicyUncertainty.com); Jensen, Kelly "
         "and Pedersen (JF 2023) country market returns (CC BY-NC 4.0; statistics only); French "
-        "factors (source check). No Yahoo file, no FRED / ALFRED file, no network.",
+        "factors (source check). No Yahoo file, no P8 file, no network.",
         "",
         "## Dry run (as pushed before the real run)", "", *[f"- {x}" for x in head], "",
         "## Gate", "", *[f"- {x}" for x in gate], "",

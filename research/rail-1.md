@@ -7,14 +7,14 @@ before any rule number). Code: `lib/rail1.py` (ready, not run), tests `tests/tes
 
 ## The answer on one screen
 
-**No test was run. The publisher D railroad file in the cache (m11005a) is Macaulay's smoothed
+**No test was run. The publisher D railroad file in the cache (US railroad stock price index, smoothed (P15 b)) is Macaulay's smoothed
 curve, not the price index, so both tests (insurance count and timing; own-vol against
-`tsmom12`) would have look-ahead on it. The raw index (publisher D m11005) is not cached and needs a
+`tsmom12`) would have look-ahead on it. The raw index (publisher D US railroad stock price index, raw (P15 a)) is not cached and needs a
 manual browser download.** Lane queue items 3(c) and 8(b) stay open: the US railroad months
 before 1871 are still unspent, but they are not "cached" as the queue, SUMMARY and
 ownvol-indep-1 say.
 
-| Check (card's before-scoring step) | m11005a (cached) | What a raw monthly index shows |
+| Check (card's before-scoring step) | US railroad stock price index, smoothed (P15 b) (cached) | What a raw monthly index shows |
 |---|---:|---|
 | Lag-1 acf of monthly log changes, 1857-1870 (166 pairs) | **+0.961** | +0.26 to +0.40 for Macaulay's averaged index (Schwert 1990); +0.25 for Cowles averages |
 | Lag-2 acf | +0.911 | small |
@@ -26,19 +26,19 @@ ownvol-indep-1 say.
 - **The levels move in smooth runs.** 1857: 21.0, 20.6, 20.0, 19.4, 18.7, 18.1, 17.5, 17.0,
   16.5, 16.1, 15.9, 15.7. The 1857 panic (a sharp fall in late summer and autumn 1857) is a
   gentle year-long slide here.
-- **The source says so, indirectly.** The publisher D doc of m11005a cites Macaulay's "The Smoothing
+- **The source says so, indirectly.** The publisher D doc of US railroad stock price index, smoothed (P15 b) cites Macaulay's "The Smoothing
   of Time Series" (NBER 1931) besides his 1938 book. The publisher D chapter XI index
   (publisher D's index page, read once; robots.txt
-  allows it) lists four railroad series: **m11005** "American Railroad Stock Prices
-  01/1855-07/1914, 12/1914-01/1937" (the raw index), **m11005a** 01/1857-12/1929 (the smoothed
-  one: it ends years before the raw series, as a two-sided smoother must), m11005b 1918-1957 and
-  m11005c 1949-1964 (later railroad indices).
+  allows it) lists four railroad series: **US railroad stock price index, raw (P15 a)** "American Railroad Stock Prices
+  01/1855-07/1914, 12/1914-01/1937" (the raw index), **US railroad stock price index, smoothed (P15 b)** 01/1857-12/1929 (the smoothed
+  one: it ends years before the raw series, as a two-sided smoother must), later US railroad stock index (P15 c) 1918-1957 and
+  later US railroad stock index, second (P15 d) 1949-1964 (later railroad indices).
 - **Why it cannot be used.** A graduated (two-sided) curve puts later prices into each month.
   A 12-month trend rule on it "knows" part of the next months; falls are spread out and
   smaller. Any insurance count, timing share or own-vol Sharpe on it would be an artefact.
 - **e4-indep-1's note was wrong on this point** (#198, `e4-indep-1.md` data table: "168
   monthly levels, no gap, cached ... a US-only pool before 1871 is still unspent"). It never
-  ran a rule on m11005a, so no earlier result is affected. ownvol-indep-1 (#231), SUMMARY and
+  ran a rule on US railroad stock price index, smoothed (P15 b), so no earlier result is affected. ownvol-indep-1 (#231), SUMMARY and
   the Lane queue repeated "publisher D railroads, cached". Not edited here (older records stay as
   written); `next-steps.md` items 3(c) and 8(b) now say what is needed.
 
@@ -46,10 +46,10 @@ ownvol-indep-1 say.
 
 1. Download by hand in a browser (publisher D's data host disallows scripts):
    `<publisher D file>` and
-   the matching doc file. Save them as `<cache_root>/e4-indep-1/<P15 folder>/m11005.dat`
-   and `m11005.txt` (the local data cache, never git). About 40 KB.
-2. Read `m11005.txt`: which months are Macaulay's index (Schwert dates it from 1857-01; the
-   publisher D index says m11005 starts 1855-01, so 1855-1856 may be another source) and whether
+   the matching doc file. Save them as `<cache_root>/e4-indep-1/<P15 folder>/P15 a's data file`
+   and `the doc file of P15 a` (the local data cache, never git). About 40 KB.
+2. Read `the doc file of P15 a`: which months are Macaulay's index (Schwert dates it from 1857-01; the
+   publisher D index says US railroad stock price index, raw (P15 a) starts 1855-01, so 1855-1856 may be another source) and whether
    prices are monthly averages (expected: g 1).
 3. Run `GRIMSTRADE_DATA=<cache_root> uv run --with xlrd python research/lib/rail1.py before`,
    then `... run --log`. The card's tests are coded and unchanged; `check_raw` refuses any

@@ -139,13 +139,13 @@ finite input. Same as `results/info-1.md` apart from the horizon.
 - **info-1's 23**, formulas and as-of rules unchanged (`lib/info1_features.py`, card
   `research/info-1.md`): `cot_spec`, `cot_spec_chg4`, `cot_spec_z3y`, `cot_lev`, `cot_am`,
   `fund_bn`, `prem_bn`, `fund_drb`, `dvol_rv`, `puell`, `hash_growth`, `tx_growth`, `fng`,
-  `vix_term`, `vix_term6`, `skew_z`, `vvix_vix`, `vrp`, `pc_total`, `pc_equity`, `usd_13w`,
+  `iv_term`, `iv_term6`, `skew_z`, `volvol_iv`, `vrp`, `pc_total`, `pc_equity`, `usd_13w`,
   `oil_13w`, `hy_ief_13w`.
 - **rl-3's real inputs, 26 of its 27** (`results/rl-3-inputs.md`): the 15 price features of
   `ml.py` (`z7`, `z30`, `z91`, `z182`, `z365`, `up_12m`, `sma_gap`, `log_vol`, `vol_shock`,
   `dd_1y`, `since_high`, `breadth`, `univ_mom_1m`, `univ_vol_shock`, `rank_12m`), `halving`
   (coins only; missing for the other four), and the 10 macro inputs (`dff30`, `dff_chg182`,
-  `real_ff`, `curve`, `baa20`, `real_m2`, `unrate_rise`, `cpi_yoy`, `dgs10`, `vix`). The 27th,
+  `real_ff`, `curve`, `baa20`, `real_m2`, `unrate_rise`, `cpi_yoy`, `dgs10`, `iv`). The 27th,
   `coin`, is a constant per asset, not a forecast: left out.
 - The seven **trend inputs** (`z7`, `z30`, `z91`, `z182`, `z365`, `up_12m`, `sma_gap`) are what
   `tsmom12` already has. They are measured and counted in the correction, but a trend input over

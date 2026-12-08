@@ -14,7 +14,7 @@
 
 ## W102 `public-capital`
 
-- FRED government investment quarters 319, stock years 1925 .. 2024; dose rows 1947-10 .. 2025-08
+- P8 government investment quarters 319, stock years 1925 .. 2024; dose rows 1947-10 .. 2025-08
 - dose 1947-10 .. 2025-08: 935 periods, gaps > 1 0; SD 0.2440; on gate rows mean -9.5985, SD 0.2110
 - lag-1 acf 0.995; |end - start| / SD 2.29; surrogate family iaaft; gating True
 - gate rows 832 (1956-05 .. 2025-08); rows with all 40 shifted doses defined 832

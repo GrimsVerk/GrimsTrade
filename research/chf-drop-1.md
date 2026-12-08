@@ -136,7 +136,7 @@ the true t are #293 panel-tdrop-1's (credited; reproduced here).
 
 ## Data size
 
-No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via ALFRED).
+No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via P8 vintage).
 Runtime 40 seconds (16 panels x 1,081 fits).
 
 ## Follow-up ideas (not run)

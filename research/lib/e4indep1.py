@@ -51,13 +51,13 @@ class Spec:
 
 PRIMARY = [
     Spec("US", "P4", "shiller", 1, None, ed.CUT),
-    Spec("GB", "P4", "p15:m11012a", 0, None, ed.CUT),
-    Spec("GB", "P4", "p15:m11012b", 0, None, ed.CUT),
-    Spec("GB", "P4", "p15:m11012c", 0, None, ed.CUT),
-    Spec("DE", "P4", "p15:m11023a", 1, None, ed.CUT),
-    Spec("DE", "P4", "p15:m11023b", 1, None, ed.CUT),
-    Spec("FR", "P4", "p15:m11024", 0, None, date(1914, 7, 1)),
-    Spec("FR", "P4", "p15:m11024", 1, date(1919, 1, 1), ed.CUT),
+    Spec("GB", "P4", "p15:GB industrial share index (P15 f)", 0, None, ed.CUT),
+    Spec("GB", "P4", "p15:GB industrial share index, second segment (P15 g)", 0, None, ed.CUT),
+    Spec("GB", "P4", "p15:GB industrial share index, third segment (P15 h)", 0, None, ed.CUT),
+    Spec("DE", "P4", "p15:DE stock price index (P15 i)", 1, None, ed.CUT),
+    Spec("DE", "P4", "p15:DE stock price index, later basket (P15 j)", 1, None, ed.CUT),
+    Spec("FR", "P4", "p15:FR stock price index (P15 k)", 0, None, date(1914, 7, 1)),
+    Spec("FR", "P4", "p15:FR stock price index (P15 k)", 1, date(1919, 1, 1), ed.CUT),
 ]
 SECONDARY = [
     Spec("DK", "N5", "french:Denmark.Dat", 0),

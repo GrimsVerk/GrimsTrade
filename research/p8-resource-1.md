@@ -1,44 +1,44 @@
-# fred-resource-1: the public-domain US series re-taken from their publishers
+# p8-resource-1: the public-domain US series re-taken from their publishers
 
-Lane fred-resource-1, 2026-12-08 (data compliance; card `research/cards/fred-resource-1.md`,
-pushed before any comparison). Follows fred-exit-1 (PR #406: FRED/ALFRED retired because their
-terms forbid caching; inventory in `research/fred-exit-1.md` section 2). No new mechanism, no
-gate, no try row, nothing re-run or re-scored: **counts unchanged**. No cache file touched: the FRED copies are kept, not used for new work
+Lane p8-resource-1, 2026-12-08 (data compliance; card `research/cards/p8-resource-1.md`,
+pushed before any comparison). Follows p8-exit-1 (PR #406: P8 retired because their
+terms forbid caching; inventory in `research/p8-exit-1.md` section 2). No new mechanism, no
+gate, no try row, nothing re-run or re-scored: **counts unchanged**. No cache file touched: the P8 copies are kept, not used for new work
 (owner data rule of 2026-12-08: data is never deleted).
 
 ## 1. Result in short
 
-- **67 FRED ids now come from their publishers** through one loader keyed by the old FRED id,
-  `research/lib/fredsub.py` (Federal Reserve Board H.15, H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1;
+- **67 P8 ids now come from their publishers** through one loader keyed by the old P8 id,
+  `research/lib/p8sub.py` (Federal Reserve Board H.15, H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1;
   BLS CPI, PPI, payrolls, productivity; Labor Department claims; Census housing starts and
-  permits; EIA WTI). Primary files: `research/fred-resource-1-manifest.csv` (FRED id, publisher,
+  permits; EIA WTI). Primary files: `research/p8-resource-1-manifest.csv` (P8 id, publisher,
   primary series, cache path, URL, access date, bytes, sha256).
-- **Reproduction check, run once against every cached FRED copy of these series** (section 3,
-  `research/lib/fredresource1_check.py`, statistics only): 51 of 71 copies equal the primary file
+- **Reproduction check, run once against every cached P8 copy of these series** (section 3,
+  `research/lib/p8resource1_check.py`, statistics only): 51 of 71 copies equal the primary file
   on every common date with no date missing on either side. The rest differ only where the
-  publisher revised after the FRED copy was taken (PPI's last 2-4 months, M2 and payrolls' last
-  months, G.17's whole history, G.19 from 2016), in FRED's own rounding of two spreads (3 and 2
-  days of about 12,000), or in dates FRED held that the publisher no longer lists (2 newest claims
-  weeks; 743 oil days in one ALFRED vintage).
-- **Shared loaders switched** (behaviour-preserving, section 4): `long_x_build.alfred` (data-long-3,
+  publisher revised after the P8 copy was taken (PPI's last 2-4 months, M2 and payrolls' last
+  months, G.17's whole history, G.19 from 2016), in P8's own rounding of two spreads (3 and 2
+  days of about 12,000), or in dates P8 held that the publisher no longer lists (2 newest claims
+  weeks; 743 oil days in one P8 vintage).
+- **Shared loaders switched** (behaviour-preserving, section 4): `long_x_build.p8v` (data-long-3,
   so `pooled2`, the long_x panels, ts-carry family, `long_macro_build`), data-long-4's US CPI,
-  `macro.py`'s market series (H.15 rates and FRED's two spreads, H.10 broad dollar, H.4.1, EIA
+  `macro.py`'s market series (H.15 rates and P8's two spreads, H.10 broad dollar, H.4.1, EIA
   oil; also read through `macro.market_records` by usd-1, `breadth_screen`, `multisignal_ic`,
   `wide1_yields`, `idea_yt`), `parkedgates1._read` (W33, R32 and the
   gate-null-2/6 re-scores that call it), `combo2_longrun.dgs10`, `invest1` (CPI, DGS10), and the
-  lane readers of wide-35, wide-58, wide-59, wide-60 (`fredsub.read_copy`). Three gates' inputs are
+  lane readers of wide-35, wide-58, wide-59, wide-60 (`p8sub.read_copy`). Three gates' inputs are
   **identical** from the new sources: W33 (4,792 values), R32 (3,422), and the pooled-2 bond and
   FX specs (578,188 values) every pooled-2 rule test reads. The one input difference in a shared
   panel: `long_x_build.panel()` differs in 34 of 58,862 values (BLS PPI commodity series,
   months 2025-05 .. 2025-08, revised by BLS after the 2025-11-10 vintage; largest 0.061 in a
   monthly return).
 - **Not re-sourced here**: BEA series (robots.txt of apps.bea.gov disallows the data paths; the
-  API needs a registered key), ALFRED vintages (routes in section 5), third-party series via FRED
+  API needs a registered key), P8 vintages (routes in section 5), third-party series via P8
   (section 6, terms only), and four leftovers (UNRATE, RRPONTSYD, EXGEUS, WTISPLC; section 2).
 - Downloads: 99.7 MB (Board packages 58.9 MB, BLS 38.8 MB, DOL/Census/EIA 2.0 MB). No Yahoo host,
-  no FRED host.
+  no P8 host.
 
-## 2. Per FRED id: publisher, primary source, terms, status, records affected
+## 2. Per P8 id: publisher, primary source, terms, status, records affected
 
 Terms (read 2026-12-08, before the first data request to each host):
 
@@ -63,12 +63,12 @@ Terms (read 2026-12-08, before the first data request to each host):
   our data" (https://www.eia.gov/about/copyrights_reuse.php).
 
 Status: **same** = equal on every common date and no date missing; **revised** = equal except
-where the publisher revised after the FRED copy; **see note** = other documented difference.
+where the publisher revised after the P8 copy; **see note** = other documented difference.
 
-| FRED id | Publisher | Primary URL | Terms | Status | Records affected |
+| P8 id | Publisher | Primary URL | Terms | Status | Records affected |
 |---|---|---|---|---|---|
-| DGS1, DGS2, DGS5, DGS7, DGS10, DGS20, DGS30, DGS3MO, DTB3, DFF, FEDFUNDS, GS1 .. GS30, TB3MS | Board, H.15 | https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip | public domain, cite the Board | same (fred-exit-1 and here) | data-long-3 panels, pooled-2, ts-carry W76 W78 W79 R76, combo-2, R32, macro-1 family, ecy-parts-1, invest-rescore-1, wide-35 W61, W87 (R87 not run) |
-| T10Y2Y, T10Y3M | Board, H.15 (difference of two yields; FRED computes these spreads) | as above | public domain | see note: FRED's value differs on 3 of 12,609 days (T10Y2Y, max 0.02) and 2 of 11,218 days (T10Y3M, max 0.10 on 1999-10-01); the new loader is DGS10 minus DGS2 / DGS3MO, rounded to 2 decimals | macro-1 family (curve feature), rl-1 |
+| DGS1, DGS2, DGS5, DGS7, DGS10, DGS20, DGS30, DGS3MO, DTB3, DFF, FEDFUNDS, GS1 .. GS30, TB3MS | Board, H.15 | https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip | public domain, cite the Board | same (p8-exit-1 and here) | data-long-3 panels, pooled-2, ts-carry W76 W78 W79 R76, combo-2, R32, macro-1 family, ecy-parts-1, invest-rescore-1, wide-35 W61, W87 (R87 not run) |
+| T10Y2Y, T10Y3M | Board, H.15 (difference of two yields; P8 computes these spreads) | as above | public domain | see note: P8's value differs on 3 of 12,609 days (T10Y2Y, max 0.02) and 2 of 11,218 days (T10Y3M, max 0.10 on 1999-10-01); the new loader is DGS10 minus DGS2 / DGS3MO, rounded to 2 decimals | macro-1 family (curve feature), rl-1 |
 | WALCL | Board, H.4.1 (RESPPMA_N.WW) | DDP package H41 | public domain | same | macro-1 family (as-known feature: vintages, section 5) |
 | M2SL | Board, H.6 (M2.M) | DDP package H6 | public domain | revised (6 months from 2026-01, max relative 1.7e-5) | macro-1 family (vintages, section 5) |
 | INVEST, USGSEC, LOANS, LTDACBM027SBOG, DPSACBM027SBOG, H8B3094NCBAM | Board, H.8 (B1002NCBAM, B1003NCBAM, B1020NCBAM, B1072NCBAM, B1058NCBAM, B3094NCBAM) | DDP package H8 | public domain | same | wide-60: W99 (open kill-only pass, R99 failed), W100; reader switched |
@@ -81,41 +81,41 @@ where the publisher revised after the FRED copy; **see note** = other documented
 | PAYEMS | BLS (CES0000000001) | .../ce/ce.data.00a.TotalNonfarm.Employment | public domain | revised (2 newest months) | macro-1 family (vintages) |
 | PPIACO, WPU01, WPU012, WPU0121, WPU013, WPU0211, WPU051, WPU0531, WPU0561, WPU10, WPU101, WPU102, WPU1022 | BLS (WPU00000000 and the same ids) | .../wp/ | public domain | revised (2-4 months, 2025-05 .. 2025-08; BLS revises PPI for four months) | data-long-3 commodity panel, pooled-2 monthly commodities |
 | PRS85006173 | BLS (same id) | .../pr/pr.data.1.AllData | public domain | same | wide-58 W95, W96; reader switched |
-| ICSA, ICNSA | Labor Department, ETA (national weekly claims) | https://oui.doleta.gov/unemploy/wkclaims/report.asp | US government work | see note: same on 3,123 weeks; the 2 newest FRED weeks (2026-11-14, 2026-11-21) are not yet in the ETA report, both after the held-out start 2025-11-11 | wide-35 W61; reader switched |
+| ICSA, ICNSA | Labor Department, ETA (national weekly claims) | https://oui.doleta.gov/unemploy/wkclaims/report.asp | US government work | see note: same on 3,123 weeks; the 2 newest P8 weeks (2026-11-14, 2026-11-21) are not yet in the ETA report, both after the held-out start 2025-11-11 | wide-35 W61; reader switched |
 | HOUST, PERMIT | Census Bureau, New Residential Construction | https://www.census.gov/construction/nrc/xls/starts_cust.xlsx, permits_cust.xlsx | public use, cite Census | same | wide-59 W98; reader switched |
-| DCOILWTICO | EIA (RWTC) | https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls | public domain | same against FRED's 2026-11-13 copy (9,543 days); see note for data-long-3's ALFRED copy: 743 weekdays 1986-2015 that ALFRED's 2025-11-10 vintage held and neither EIA nor FRED's own later copy list (read only by `validate_commodities`, not a gate input) | data-long-3 validation |
+| DCOILWTICO | EIA (RWTC) | https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls | public domain | same against P8's 2026-11-13 copy (9,543 days); see note for data-long-3's P8 vintage copy: 743 weekdays 1986-2015 that P8's vintage 2025-11-10 vintage held and neither EIA nor P8's own later copy list (read only by `validate_commodities`, not a gate input) | data-long-3 validation |
 | UNRATE | BLS (LNS14000000) | .../ln/ln.data.1.AllData (394 MB) | public domain | not fetched (size); macro.py reads only its vintages, route in section 5 | macro-1 family |
 | RRPONTSYD | a regional Reserve Bank's market operations data | not looked up | not read | not re-sourced (no current reader found) | none found |
 | EXGEUS | Board G.5 (monthly DEM, discontinued 2001) | not in the H.10 package or the H.10 history pages | public domain | not re-sourced: the Board no longer lists DEM rates; the EUR series before 1999 in `long_x_build.fx_spot_month_end("EUR")` fails once the copy is deleted | data-long-3 EUR carry before 1999, pooled-2 EUR monthly |
-| WTISPLC | compiled by FRED from a private vendor before 1982 | none | not public domain at a US agency | not re-sourced; EIA monthly RWTC covers 1986 on only | data-long-3 WTI monthly |
+| WTISPLC | compiled by P8 from a private vendor before 1982 | none | not public domain at a US agency | not re-sourced; EIA monthly RWTC covers 1986 on only | data-long-3 WTI monthly |
 | INVCMRMTSPL, A576RC1, PCE, DHSGRC1A027NBEA, DHUTRC1A027NBEA, DHUTRC1Q027SBEA, PCEC, PCECA, GDP, GDPC1, PNFI, PNFIC1, A782RC1Q027SBEA, K1GTOTL1ES000, K1NTOTL1ES000 | BEA | apps.bea.gov (robots.txt: `Disallow: /` with exceptions; the NIPA flat files under `/national/` are disallowed); the BEA API needs a registered UserID | public domain | not re-sourced (robots and key) | wide-31 W48 and gate-null-4, wide-58 W95 W96, wide-59 W97, wide-61 W101 W102 |
 
 ## 3. Reproduction check (run once against the quarantined copies)
 
-`uv run python research/lib/fredresource1_check.py`: each cached FRED copy against the primary
-series from `fredsub.load`, up to the FRED copy's last date. "Primary only": dates the publisher
+`uv run python research/lib/p8resource1_check.py`: each cached P8 copy against the primary
+series from `p8sub.load`, up to the P8 copy's last date. "Primary only": dates the publisher
 lists inside the copy's span that the copy lacks. "Differ": dates whose values differ by more
 than 1e-9. Max abs / max rel: the largest absolute and relative differences, with their dates.
-API copies are `fred/api/latest/<id>/2026-11-13.json`; data-long-3/4 are the ALFRED vintage
-2025-11-10; wide-32 is the newest vintage column (2025-11-30) of its last ALFRED file.
+API copies are `<P8>/api/latest/<id>/2026-11-13.json`; data-long-3/4 are the P8 vintage
+2025-11-10; wide-32 is the newest vintage column (2025-11-30) of its last P8 vintage file.
 
-| FRED copy | FRED id | FRED first | FRED last | Both | FRED only | Primary only | Differ | Max abs (date) | Max rel (date) |
+| P8 copy | P8 id | P8 first | P8 last | Both | P8 only | Primary only | Differ | Max abs (date) | Max rel (date) |
 |---|---|---|---|---:|---:|---:|---:|---|---|
-| `fred` | DFF | 1954-07-01 | 2026-11-11 | 26432 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | DGS10 | 1962-01-02 | 2026-11-10 | 16200 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | DGS2 | 1976-06-01 | 2026-11-10 | 12608 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | DGS30 | 1977-02-15 | 2026-11-10 | 12430 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | DGS3MO | 1981-09-01 | 2026-11-10 | 11298 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | FEDFUNDS | 1954-07-01 | 2026-10-01 | 868 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | T10Y2Y | 1976-06-01 | 2026-11-12 | 12609 | 0 | 0 | 3 | 0.02 (1990-11-21) | 0.027 (1990-11-21) |
-| `fred` | T10Y3M | 1982-01-04 | 2026-11-12 | 11218 | 0 | 0 | 2 | 0.1 (1999-10-01) | 0.098 (1999-10-01) |
-| `fred` | WALCL | 2002-12-18 | 2026-11-11 | 1248 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | M2SL | 1959-01-01 | 2026-09-01 | 813 | 0 | 0 | 6 | 0.4 (2026-09-01) | 1.71e-05 (2026-09-01) |
-| `fred` | DTWEXBGS | 2006-01-02 | 2026-11-06 | 5227 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | INDPRO | 1919-01-01 | 2026-09-01 | 1293 | 0 | 0 | 1293 | 1.2842 (1999-07-01) | 0.0148 (1986-02-01) |
-| `fred` | CPIAUCSL | 1947-01-01 | 2026-10-01 | 957 | 0 | 0 | 0 | 0 (-) | 0 (-) |
-| `fred` | PAYEMS | 1939-01-01 | 2026-10-01 | 1054 | 0 | 0 | 2 | 78 (2026-10-01) | 0.00049 (2026-10-01) |
-| `fred` | DCOILWTICO | 1986-01-02 | 2026-11-11 | 9543 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | DFF | 1954-07-01 | 2026-11-11 | 26432 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | DGS10 | 1962-01-02 | 2026-11-10 | 16200 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | DGS2 | 1976-06-01 | 2026-11-10 | 12608 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | DGS30 | 1977-02-15 | 2026-11-10 | 12430 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | DGS3MO | 1981-09-01 | 2026-11-10 | 11298 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | FEDFUNDS | 1954-07-01 | 2026-10-01 | 868 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | T10Y2Y | 1976-06-01 | 2026-11-12 | 12609 | 0 | 0 | 3 | 0.02 (1990-11-21) | 0.027 (1990-11-21) |
+| `<P8>` | T10Y3M | 1982-01-04 | 2026-11-12 | 11218 | 0 | 0 | 2 | 0.1 (1999-10-01) | 0.098 (1999-10-01) |
+| `<P8>` | WALCL | 2002-12-18 | 2026-11-11 | 1248 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | M2SL | 1959-01-01 | 2026-09-01 | 813 | 0 | 0 | 6 | 0.4 (2026-09-01) | 1.71e-05 (2026-09-01) |
+| `<P8>` | DTWEXBGS | 2006-01-02 | 2026-11-06 | 5227 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | INDPRO | 1919-01-01 | 2026-09-01 | 1293 | 0 | 0 | 1293 | 1.2842 (1999-07-01) | 0.0148 (1986-02-01) |
+| `<P8>` | CPIAUCSL | 1947-01-01 | 2026-10-01 | 957 | 0 | 0 | 0 | 0 (-) | 0 (-) |
+| `<P8>` | PAYEMS | 1939-01-01 | 2026-10-01 | 1054 | 0 | 0 | 2 | 78 (2026-10-01) | 0.00049 (2026-10-01) |
+| `<P8>` | DCOILWTICO | 1986-01-02 | 2026-11-11 | 9543 | 0 | 0 | 0 | 0 (-) | 0 (-) |
 | `data-long-3` | DGS1 | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0 | 0 (-) | 0 (-) |
 | `data-long-3` | DGS2 | 1976-06-01 | 2025-11-07 | 12357 | 0 | 0 | 0 | 0 (-) | 0 (-) |
 | `data-long-3` | DGS5 | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0 | 0 (-) | 0 (-) |
@@ -175,38 +175,38 @@ API copies are `fred/api/latest/<id>/2026-11-13.json`; data-long-3/4 are the ALF
 
 Reading the differences:
 
-- **Revisions after the FRED copy** (the primary file is newer): PPI 2025-05 .. 2025-08 (BLS
+- **Revisions after the P8 copy** (the primary file is newer): PPI 2025-05 .. 2025-08 (BLS
   revises PPI four months after first release; the 2025-11-10 vintage held first prints), M2 from
   2026-01 (H.6), PAYEMS 2026-09 and 2026-10 (the two newest months, as CES revises), INDPRO (all
   months: a G.17 revision after 2026-11-13; largest 1.5% relative), REVOLSL from 2016-01 (G.19
   revisions after 2025-11-30). Not errors of either side; a re-run from the primary files uses
   today's values for these months.
-- **FRED's own computation**: T10Y2Y and T10Y3M are FRED's spreads. On 3 and 2 days FRED's value
+- **P8's own computation**: T10Y2Y and T10Y3M are P8's spreads. On 3 and 2 days P8's value
   is not DGS10 minus DGS2 / DGS3MO of the same day's H.15 values (largest 0.10, 1999-10-01).
-- **Dates FRED held that the publisher does not list**: ICSA/ICNSA's 2 newest weeks (the ETA
-  report lags the news release); DCOILWTICO's 743 extra days in the 2025-11-10 ALFRED vintage
-  (also absent from FRED's own 2026-11-13 copy; only 23 of them repeat the previous day's value,
+- **Dates P8 held that the publisher does not list**: ICSA/ICNSA's 2 newest weeks (the ETA
+  report lags the news release); DCOILWTICO's 743 extra days in the 2025-11-10 P8 vintage
+  (also absent from P8's own 2026-11-13 copy; only 23 of them repeat the previous day's value,
   so not simple carry-forward; origin unknown).
-- Units and dating, handled in `fredsub.SOURCES`: H.8 package in millions (FRED billions; the
+- Units and dating, handled in `p8sub.SOURCES`: H.8 package in millions (P8 billions; the
   scaled value is rounded to 9 decimals, after which every month is equal), monthly and quarterly
-  periods re-dated from period end to the first day as FRED dates them, H.15 monthly averages
+  periods re-dated from period end to the first day as P8 dates them, H.15 monthly averages
   likewise.
 
 ## 4. Shared loaders switched; three gates' inputs
 
 Readers not switched (lane-specific, listed for their own follow-up): `wide33b` (DGS10 via the
-latest FRED API copy), `wide53` (DGS10 pin; R87 was never run), and the vintage readers of
+latest P8 API copy), `wide53` (DGS10 pin; R87 was never run), and the vintage readers of
 section 5 (`macro.vintage_records`, `wide51`, `variancenull1`, `shiftwave1`, `wide49`, `wide60`'s
-ALFRED cells, `gatenull6_rows`' REVOLSL vintages).
+P8 vintage cells, `gatenull6_rows`' REVOLSL vintages).
 
-Each switched reader takes the primary series cut at the last observation the FRED copy held
-(`fredsub.COPY_LAST`, `fredsub.COPY_FILES`), so a series the publisher has since extended gains no
+Each switched reader takes the primary series cut at the last observation the P8 copy held
+(`p8sub.COPY_LAST`, `p8sub.COPY_FILES`), so a series the publisher has since extended gains no
 later point and a revision-free series gives exactly the old input. Third-party series and the
 leftovers in section 2 still read the retired file (kept, not used for new work), with a clear
-message ("retired FRED copy missing and not re-sourced") if it is ever absent.
+message ("retired P8 copy missing and not re-sourced") if it is ever absent.
 
-`uv run python research/lib/fredresource1_inputs.py` builds each loader's output from the primary
-sources and again from the FRED copies (by emptying the cut tables for the run) and compares every
+`uv run python research/lib/p8resource1_inputs.py` builds each loader's output from the primary
+sources and again from the P8 copies (by emptying the cut tables for the run) and compares every
 value (leaves = values and keys compared):
 
 | Loader output | Leaves | Unequal | Max abs diff |
@@ -215,80 +215,80 @@ value (leaves = values and keys compared):
 | R32 inputs (DGS10 month-end, CPIUFDSL) | 3422 | 0 | 0 |
 | pooled-2 `load_bonds()` | 161940 | 0 | 0 |
 | pooled-2 `load_fx_daily()` | 416248 | 0 | 0 |
-| `long_x_build.alfred('DCOILWTICO')` | 20058 | 1486 | inf |
-| `long_x_build.alfred('PPIACO')` | 2704 | 4 | 0.333 |
-| `long_x_build.alfred('WPU01')` | 2704 | 4 | 2.16 |
-| `long_x_build.alfred('WPU012')` | 2392 | 2 | 0.48 |
-| `long_x_build.alfred('WPU0211')` | 1888 | 4 | 1.92 |
-| `long_x_build.alfred('WPU051')` | 2392 | 3 | 17.2 |
-| `long_x_build.alfred('WPU0531')` | 1408 | 4 | 2.99 |
-| `long_x_build.alfred('WPU0561')` | 1888 | 4 | 3.4 |
-| `long_x_build.alfred('WPU10')` | 2392 | 4 | 1.17 |
-| `long_x_build.alfred('WPU101')` | 2392 | 3 | 1.99 |
-| `long_x_build.alfred('WPU102')` | 2392 | 4 | 5.04 |
-| `long_x_build.alfred('WPU1022')` | 1888 | 2 | 7.19 |
-| `long_x_build.alfred`, the other 27 ids | - | 0 | 0 |
+| `long_x_build.p8v('DCOILWTICO')` | 20058 | 1486 | inf |
+| `long_x_build.p8v('PPIACO')` | 2704 | 4 | 0.333 |
+| `long_x_build.p8v('WPU01')` | 2704 | 4 | 2.16 |
+| `long_x_build.p8v('WPU012')` | 2392 | 2 | 0.48 |
+| `long_x_build.p8v('WPU0211')` | 1888 | 4 | 1.92 |
+| `long_x_build.p8v('WPU051')` | 2392 | 3 | 17.2 |
+| `long_x_build.p8v('WPU0531')` | 1408 | 4 | 2.99 |
+| `long_x_build.p8v('WPU0561')` | 1888 | 4 | 3.4 |
+| `long_x_build.p8v('WPU10')` | 2392 | 4 | 1.17 |
+| `long_x_build.p8v('WPU101')` | 2392 | 3 | 1.99 |
+| `long_x_build.p8v('WPU102')` | 2392 | 4 | 5.04 |
+| `long_x_build.p8v('WPU1022')` | 1888 | 2 | 7.19 |
+| `long_x_build.p8v`, the other 27 ids | - | 0 | 0 |
 | `long_x_build.panel()` | 58862 | 34 | 0.0612 |
-| data-long-4 `alfred4('CPIAUCNS')` | 2706 | 0 | 0 |
-| `read_copy` wide-60/fred/2026-12-07/INVEST.csv (parsed) | 1916 | 0 | 0 |
-| `read_copy` wide-60/fred/2026-12-07/USGSEC.csv (parsed) | 1916 | 0 | 0 |
-| `read_copy` wide-60/fred/2026-12-07/LOANS.csv (parsed) | 1916 | 0 | 0 |
-| `read_copy` wide-60/fred/2026-12-07/LTDACBM027SBOG.csv (parsed) | 1292 | 0 | 0 |
-| `read_copy` wide-60/fred/2026-12-07/DPSACBM027SBOG.csv (parsed) | 1292 | 0 | 0 |
-| `read_copy` wide-60/fred/2026-12-07/H8B3094NCBAM.csv (parsed) | 1292 | 0 | 0 |
-| `read_copy` wide-35/fred/2026-12-02/ICSA.csv (parsed) | 6250 | 4 | inf |
-| `read_copy` wide-35/fred/2026-12-02/ICNSA.csv (parsed) | 6250 | 4 | inf |
-| `read_copy` wide-59/fred/2026-12-07/HOUST.csv (parsed) | 1628 | 0 | 0 |
-| `read_copy` wide-59/fred/2026-12-07/PERMIT.csv (parsed) | 1604 | 0 | 0 |
-| `read_copy` wide-58/fred/fred-PRS85006173.csv (parsed) | 638 | 0 | 0 |
-| `macro.market_records`, every id in COPY_LAST fred-api | 965104 | 5 | 0.1 |
+| data-long-4 `p8v4('CPIAUCNS')` | 2706 | 0 | 0 |
+| `read_copy` wide-60/<P8>/2026-12-07/INVEST.csv (parsed) | 1916 | 0 | 0 |
+| `read_copy` wide-60/<P8>/2026-12-07/USGSEC.csv (parsed) | 1916 | 0 | 0 |
+| `read_copy` wide-60/<P8>/2026-12-07/LOANS.csv (parsed) | 1916 | 0 | 0 |
+| `read_copy` wide-60/<P8>/2026-12-07/LTDACBM027SBOG.csv (parsed) | 1292 | 0 | 0 |
+| `read_copy` wide-60/<P8>/2026-12-07/DPSACBM027SBOG.csv (parsed) | 1292 | 0 | 0 |
+| `read_copy` wide-60/<P8>/2026-12-07/H8B3094NCBAM.csv (parsed) | 1292 | 0 | 0 |
+| `read_copy` wide-35/<P8>/2026-12-02/ICSA.csv (parsed) | 6250 | 4 | inf |
+| `read_copy` wide-35/<P8>/2026-12-02/ICNSA.csv (parsed) | 6250 | 4 | inf |
+| `read_copy` wide-59/<P8>/2026-12-07/HOUST.csv (parsed) | 1628 | 0 | 0 |
+| `read_copy` wide-59/<P8>/2026-12-07/PERMIT.csv (parsed) | 1604 | 0 | 0 |
+| `read_copy` wide-58/<P8>/<P8>-PRS85006173.csv (parsed) | 638 | 0 | 0 |
+| `macro.market_records`, every id in COPY_LAST p8-api | 965104 | 5 | 0.1 |
 | `combo2_longrun.dgs10()` | 1558 | 0 | 0 |
 
 - **W33** (margin-susceptibles, Z.1 only), **R32** (DGS10 month-end and CPIUFDSL as R32 parses
   them) and **pooled-2** (`load_bonds`, `load_fx_daily`: the US bond and G10 FX specs every
   pooled-2 rule test reads, the ts-carry family W76/W78/W79/R76 among them) are identical.
   Re-running them from the primary files would reproduce their recorded numbers; none was re-run.
-- `long_x_build.alfred`: 27 of 39 ids identical; 11 PPI ids differ in the revised months
-  above; DCOILWTICO lacks the 743 ALFRED-only days ("inf" = the lists differ in length).
+- `long_x_build.p8v`: 27 of 39 ids identical; 11 PPI ids differ in the revised months
+  above; DCOILWTICO lacks the 743 P8-vintage-only days ("inf" = the lists differ in length).
   `long_x_build.panel()` (the monthly panel `pooled2` and data-long-3 records read): 34 of 58,862
   values differ, all PPI commodity returns in 2025-05 .. 2025-08 (largest 0.061, coal WPU051).
   A re-run of a record using the PPI commodity series would differ in those months only.
-- `macro.market_records` (12 ids): only FRED's own spread values differ (T10Y2Y 3 days, T10Y3M
-  2 days; the T10Y3M loader starts on FRED's first day, 1982-01-04, though H.15 has both yields
+- `macro.market_records` (12 ids): only P8's own spread values differ (T10Y2Y 3 days, T10Y3M
+  2 days; the T10Y3M loader starts on P8's first day, 1982-01-04, though H.15 has both yields
   from 1981-09-01). wide-35's ICSA/ICNSA: the 2 newest weeks
   (after the held-out start, outside every gate window). The H.8, Census and BLS productivity
   copies of wide-58/59/60 are identical.
 
-## 5. ALFRED vintage uses
+## 5. P8 vintage uses
 
-The FRED ids above give today's values. The as-known (real-time) cells read ALFRED vintages, which
-no FRED-free loader here reproduces yet. Primary vintage archives exist for each:
+The P8 ids above give today's values. The as-known (real-time) cells read P8 vintages, which
+no P8-free loader here reproduces yet. Primary vintage archives exist for each:
 
 | Use | Records | Primary vintage route | Status |
 |---|---|---|---|
-| `macro.py` `vintage_records`: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL (`fred/api/vintages`) | macro-1, info-1, rl-1, wide-27, wide-55 and the other macro.py users | the Philadelphia Fed Real-Time Data Set (open, ruled 2026-12-08; files never committed; monthly vintages of payrolls, M2, CPI, unemployment, industrial production; vintage dates mid-month, coarser than ALFRED's release days); WALCL: the Board's weekly H.4.1 release archive (rarely revised) | not rebuilt: follow-up |
-| wide-60 H.8 vintages (`wide-60/alfred`) | W99 as-known cell, W100 | the Board's weekly H.8 release archive (`releases/h8/<date>/`) | not rebuilt: follow-up |
-| wide-32 REVOLSL vintages (`wide-32/alfred`) | W51, shift-wave-1/3/4, wide-49, wide-50, gate-null-6 | the Board's G.19 release archive (`releases/g19/<date>/`) | not rebuilt: follow-up |
+| `macro.py` `vintage_records`: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL (`<P8>/api/vintages`) | macro-1, info-1, rl-1, wide-27, wide-55 and the other macro.py users | the Philadelphia Fed Real-Time Data Set (open, ruled 2026-12-08; files never committed; monthly vintages of payrolls, M2, CPI, unemployment, industrial production; vintage dates mid-month, coarser than P8's vintage release days); WALCL: the Board's weekly H.4.1 release archive (rarely revised) | not rebuilt: follow-up |
+| wide-60 H.8 vintages (`wide-60/<P8V>`) | W99 as-known cell, W100 | the Board's weekly H.8 release archive (`releases/h8/<date>/`) | not rebuilt: follow-up |
+| wide-32 REVOLSL vintages (`wide-32/<P8V>`) | W51, shift-wave-1/3/4, wide-49, wide-50, gate-null-6 | the Board's G.19 release archive (`releases/g19/<date>/`) | not rebuilt: follow-up |
 | wide-49 INDPRO vintages (lane-local) | W80 | the Philadelphia Fed Real-Time Data Set, or the Board's G.17 release archive | not rebuilt: follow-up |
-| UMCSENT vintages | macro.py users | third-party publisher | not this lane |
+| US consumer sentiment survey index (P18, P8 copy) vintages | macro.py users | third-party publisher | not this lane |
 
-Appended note, for the summary lane and each record above: these as-known (ALFRED) cells rest on
-FRED copies that are kept, not used for new work. **They are "not reproducible from primary
+Appended note, for the summary lane and each record above: these as-known (P8 vintages) cells rest on
+P8 copies that are kept, not used for new work. **They are "not reproducible from primary
 sources: vintages retired" until a follow-up rebuilds them from the archives named.** Their
 today's-value cells reproduce from the primary files as in section 3 (with the revisions noted
-there). The data-long-3 and data-long-4 "alfred" folders are single vintages read as today's
+there). The data-long-3 and data-long-4 "<P8V>" folders are single vintages read as today's
 values; they are covered by the switch in section 4.
 
-## 6. Third-party series that came via FRED (not re-sourced here; terms only, no downloads)
+## 6. Third-party series that came via P8 (not re-sourced here; terms only, no downloads)
 
 Read-only survey of each publisher's own terms page, robots.txt first (2026-12-08, generic
 User-Agent). Under the owner data rules (2026-12-08) data that is not confirmed free and open is
 not named in public text: publishers whose terms could not be read, or whose terms restrict
-storage or reuse, appear below by the FRED ids and records only ("publisher A" ..), with their
+storage or reuse, appear below by the P8 ids and records only ("publisher A" ..), with their
 status. Their names and the terms pages read are in the lane's report to the lead, for the CoS's
 private registry.
 
-| Publisher | Series via FRED (records) | Governing page | Terms status |
+| Publisher | Series via P8 (records) | Governing page | Terms status |
 |---|---|---|---|
 | BIS | credit to GDP (W53/R53, W54/R54, panels, gate-null-5), real house prices (W55, W56) | https://data.bis.org/help/legal | "The use of the statistics is unrestricted, provided that ... the BIS must be cited"; no storage clause: free and open with citation; take from the BIS data portal's bulk files (query-string paths are robots-disallowed) |
 | Eurostat | Irish GDP (irish-dose-1) | https://ec.europa.eu/eurostat/help/copyright-notice | "Reuse of statistical data ... for commercial or non-commercial purposes is authorised provided the source is acknowledged": free and open with citation (bulk download; the SDMX REST path is robots-disallowed) |
@@ -296,36 +296,36 @@ private registry.
 | publisher B | international interest rates, commodity prices (data-long-3, r99-1) | not found (404) | unverified |
 | publisher C | patent counts (W50) | not found (404); its statistics database path is robots-disallowed | unverified, script route blocked |
 | publisher D | historical macro series (R36) | not found (redirect to 404) | unverified |
-| publisher E | BAA10Y, AAA10Y (`macro.py` spread feature, macro-1 family) | robots.txt 403 | unverified; no free route known |
-| publisher F | VIXCLS (`macro.py`) | read | personal, non-commercial use, one copy; storing in a retrieval system forbidden without consent: **not free and open**. The same terms govern a direct download of this index already in the cache (see the report to the lead) |
-| publisher G | UMCSENT (`macro.py` inputs) | host not reachable from the script | unverified; the run rules already say its survey data may not be republished |
+| publisher E | lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy) (`macro.py` spread feature, macro-1 family) | robots.txt 403 | unverified; no free route known |
+| publisher F | US equity implied-volatility index (P10 a, P8 copy) (`macro.py`) | read | personal, non-commercial use, one copy; storing in a retrieval system forbidden without consent: **not free and open**. The same terms govern a direct download of this index already in the cache (see the report to the lead) |
+| publisher G | US consumer sentiment survey index (P18, P8 copy) (`macro.py` inputs) | host not reachable from the script | unverified; the run rules already say its survey data may not be republished |
 
 ## 7. Cache folders: kept, not used
 
 Nothing is deleted (owner data rule, 2026-12-08). Folders whose every series is now served from
 its publisher and whose readers are switched (no code path reads them any more):
 
-- `parked-gates-1/fred/2026-11-25` (4 files: W33, R32, gate-null-2/6)
-- `wide-60/fred/2026-12-07` (6 files: W99, W100 today's values)
-- `wide-35/fred/2026-12-02` (ICSA, ICNSA: W61; the 2 newest weeks are only in the FRED copy)
-- `fred/api/latest/` subfolders DFF, DGS10, DGS2, DGS30, DGS3MO, FEDFUNDS, T10Y2Y, T10Y3M,
+- `parked-gates-1/<P8>/2026-11-25` (4 files: W33, R32, gate-null-2/6)
+- `wide-60/<P8>/2026-12-07` (6 files: W99, W100 today's values)
+- `wide-35/<P8>/2026-12-02` (ICSA, ICNSA: W61; the 2 newest weeks are only in the P8 copy)
+- `<P8>/api/latest/` subfolders DFF, DGS10, DGS2, DGS30, DGS3MO, FEDFUNDS, T10Y2Y, T10Y3M,
   DTWEXBGS, CPIAUCSL, DCOILWTICO, WALCL (readers switched), and M2SL, INDPRO, PAYEMS (no current
   reader: macro.py reads their vintages, not these)
 
 Folders still read by existing code for inputs not re-sourced (kept, not used for new work):
 
-- `data-long-3/alfred/2025-11-10`: 38 of 86 files re-sourced; still read: the third-party rates
+- `data-long-3/<P8V>/2025-11-10`: 38 of 86 files re-sourced; still read: the third-party rates
   and commodity series, EXGEUS (EUR before 1999) and WTISPLC (the ts-carry short rates and
   foreign bonds, `long_x_build.short_rate`, and the data-long-3 / pooled-2 rows built on them).
-- `data-long-4/alfred/2025-11-10`: CPIAUCNS re-sourced; still read: the third-party CPI and share
+- `data-long-4/<P8V>/2025-11-10`: CPIAUCNS re-sourced; still read: the third-party CPI and share
   prices (W63, JST gates W38/W39, wide-36..43, panel lanes).
-- `wide-58/fred`, `wide-59/fred` (PRS85006173, HOUST, PERMIT re-sourced; BEA files still read:
-  W95-W97), `wide-61/fred`, `wide-31/fred` (BEA: W101, W102, W48, gate-null-4).
-- `fred/api/vintages`, `wide-60/alfred`, `wide-32/alfred`, wide-49's lane-local vintages: the
+- `wide-58/<P8>`, `wide-59/<P8>` (PRS85006173, HOUST, PERMIT re-sourced; BEA files still read:
+  W95-W97), `wide-61/<P8>`, `wide-31/<P8>` (BEA: W101, W102, W48, gate-null-4).
+- `<P8>/api/vintages`, `wide-60/<P8V>`, `wide-32/<P8V>`, wide-49's lane-local vintages: the
   as-known cells of section 5.
-- `fred/api/latest/` AAA10Y, BAA10Y, VIXCLS, UMCSENT, UNRATE, RRPONTSYD, and every third-party
+- `<P8>/api/latest/` top-grade corporate minus ten-year Treasury spread (P16 b, P8 copy), lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy), US equity implied-volatility index (P10 a, P8 copy), US consumer sentiment survey index (P18, P8 copy), UNRATE, RRPONTSYD, and every third-party
   folder (hh-credit-1, corp-credit-1, house-price-1, irish-dose-1, patent-gate-1, r99-1, wide-22,
-  wide-32/fred-ca, wide-45).
+  wide-32/<P8>-ca, wide-45).
 
 ## 8. Follow-ups
 
@@ -338,7 +338,7 @@ Folders still read by existing code for inputs not re-sourced (kept, not used fo
 - WIDER: third-party re-source where the terms are free and open (BIS, Eurostat), each with its
   own reproduction check; publishers A-D, E and G once their terms are read by hand.
 - Publisher F: its terms forbid storing; the lead decides the existing direct-download cache of
-  that index and `macro.py`'s VIX feature (details in the report to the lead).
+  that index and `macro.py`'s US equity implied-volatility index (P10 a) feature (details in the report to the lead).
 - `long_x_build`: EUR before 1999 without EXGEUS (drop the pre-1999 EUR months or find a
   permitted DEM source), WTI monthly before 1986 without WTISPLC.
 - Refresh path: the DDP is being retired; a future refresh of `fedboard` should read each

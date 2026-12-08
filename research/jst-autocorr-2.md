@@ -295,7 +295,7 @@ Blocked or unavailable (each fetched once, never evaded):
 - BoF and utupub (403);
 - CESifo (challenge);
 - the Atlanta Fed Grossman PDF (404);
-- FRED fredgraph (timed out).
+- P8 graph CSV (timed out).
 
 ## Logged
 

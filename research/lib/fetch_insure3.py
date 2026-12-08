@@ -26,11 +26,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from macro import cache_root  # noqa: E402
+from snaps import BUY_WRITE, COLLAR, PROTECTIVE_PUT, PUT_WRITE, TAIL_HEDGE  # noqa: E402
 
 DAY = "2026-11-24"
 LAST = date(2025, 10, 31)
 USER_AGENT = "Mozilla/5.0 (daily-bar research script)"
-P10_INDICES = ["PPUT", "PUT", "BXM", "CLL", "VXTH", "SPXTR"]  # held; no new downloads
+P10_INDICES = [
+    PROTECTIVE_PUT,
+    PUT_WRITE,
+    BUY_WRITE,
+    COLLAR,
+    TAIL_HEDGE,
+    "SPXTR",
+]  # held; no new downloads
 SP500TR = (
     "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR"
     "?period1=-2208988800&period2=1761955200&interval=1d"

@@ -371,7 +371,7 @@ def load_gates() -> list[Gate]:  # pragma: no cover - needs the cache
     sp47 = wide28.Spec(h=12, lags=12, first=wide30.ROW_FIRST, last=wide30.ROW_LAST)
     add("W47", "payout-ratio", 1, wide30.LAG, sp47, d47, d47, "iaaft", wide30.SEED, 0.80, 0.56)
     # W48 inventory-build, W49 bank-births (wide31): b < 0
-    inv = wide31.parse_fred((root / wide31.INVENTORY).read_text())
+    inv = wide31.parse_p8((root / wide31.INVENTORY).read_text())
     d48 = wide30.reindex(wide31.w48_dose(inv), 2)
     sp48 = wide28.Spec(h=12, lags=12, first=mi(1991, 1) + 2, last=mi(2024, 7) + 2)
     add("W48", "inventory-build", -1, 2, sp48, d48, d48, "phase", 2748, 0.58, 0.06)

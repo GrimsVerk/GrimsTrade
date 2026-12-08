@@ -124,7 +124,7 @@ overfits and what a next rung would need.
   - shared: the macro features macro-1 recommends, through `lib/macro.py`'s as-of rule (fed
     funds 30-day mean and its 6-month change, the real policy rate, the 10y-2y curve, the Baa
     spread, real M2 growth, the 3-month rise in unemployment, CPI inflation, the 10-year yield,
-    VIX) and the cash weight. Missing macro values (before a series starts) are 0 after scaling.
+    US equity implied-volatility index (P10 a)) and the cash weight. Missing macro values (before a series starts) are 0 after scaling.
   - Scaling: each input is centred and scaled by its mean and standard deviation over the
     fold's training Fridays only.
 - **Reward:** the week's log return of the account after the gym's fees and slippage (Friday

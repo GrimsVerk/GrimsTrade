@@ -30,7 +30,7 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `curve` | +0.008 |
 | `rank_12m` | +0.007 |
 | `log_vol` | -0.005 |
-| `vix` | -0.003 |
+| `iv` | -0.003 |
 | `univ_vol_shock` | -0.003 |
 | `baa20` | -0.002 |
 | `dff30` | +0.001 |
@@ -65,7 +65,7 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `dff30` | -0.002 |
 | `univ_vol_shock` | +0.002 |
 | `baa20` | +0.001 |
-| `vix` | +0.001 |
+| `iv` | +0.001 |
 
 ## All 27 inputs together
 

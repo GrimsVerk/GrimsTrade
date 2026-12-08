@@ -1,10 +1,10 @@
 # rail-1: crash insurance and own-vol on US railroad stocks 1857-1870
 
-Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. publisher D m11005 (Macaulay 1938), price index, no dividends, cash at 0. Log points = 100 x natural log, rule minus holding unless said otherwise.
+Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. publisher D US railroad stock price index, raw (P15 a) (Macaulay 1938), price index, no dividends, cash at 0. Log points = 100 x natural log, rule minus holding unless said otherwise.
 
 ## Before scoring (card): sampling and autocorrelation
 
-m11005: 168 levels 1857-01 to 1870-12, 1 run(s) of consecutive months.
+US railroad stock price index, raw (P15 a): 168 levels 1857-01 to 1870-12, 1 run(s) of consecutive months.
 
 | Series | Months | Missing inside | Lag-1 acf (pairs) | Noise line | Lag-2 acf | Zero-change months | Mean, sd of log returns | Stale-suspect |
 |---|---:|---:|---:|---:|---:|---:|---|---|

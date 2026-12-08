@@ -1,13 +1,17 @@
-"""vix-call-1: a VIX-call overlay on `tsmom12`. Card: cards/vix-call-1.md.
+"""iv-call-1: a implied-volatility-call overlay on `tsmom12`. Card: cards/iv-call-1.md.
 
-    uv run python -I research/lib/vixcall1.py   # needs insure-3's raw files in the data cache
+    uv run python -I research/lib/ivcall1.py   # needs insure-3's raw files in the data cache
 
-The overlay is P10 VXTH's VIX-call sleeve, taken as VXTH's daily return minus the S&P 500 total
+The overlay is tail-hedge index (P10 h)'s implied-volatility-call sleeve, taken as tail-hedge index
+(P10 h)'s daily return minus the S&P 500 total
 return's (the `leg`), added at full size every session on top of the record's `tsmom12` (V1),
-or VXTH held while trend is in and bills while out (V2, insure-4's shape). Window: VXTH's
-sessions 2006-03-31..2025-10-31. Compared with hold, `tsmom12`, VXTH, PPUT and insure-3's mix, and
-with two alternatives set to V1's growth cost (less equity; trend mixed with PPUT). Raw levels
-stay in the cache (P10 terms); only statistics go to research/results/vix-call-1.md. Nothing
+or tail-hedge index (P10 h) held while trend is in and bills while out (V2, insure-4's shape).
+Window: tail-hedge index (P10 h)'s
+sessions 2006-03-31..2025-10-31. Compared with hold, `tsmom12`, tail-hedge index (P10 h),
+protective-put index (P10 g) and insure-3's mix, and
+with two alternatives set to V1's growth cost (less equity; trend mixed with protective-put index
+(P10 g)). Raw levels
+stay in the cache (P10 terms); only statistics go to research/results/iv-call-1.md. Nothing
 after 2025-10-31 is parsed. tries.md rows are written once.
 """
 
@@ -26,15 +30,22 @@ import harness  # noqa: E402
 import insure3 as i3  # noqa: E402
 import insure4 as i4  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import p10_index  # noqa: E402
+from snaps import (  # noqa: E402
+    IV_INDEX,
+    PROTECTIVE_PUT,
+    TAIL_HEDGE,
+    old_variant,
+    p10_index,
+)
 
-IDEA = "vix-call-1"
+IDEA = "iv-call-1"
 COST = i3.COST  # 2 bps a side, as tsmom12
-DRAG = 0.005  # robustness: 0.50 points a year for VIX option bid-ask
+# robustness: 0.50 points a year for US equity implied-volatility index (P10 a) option bid-ask
+DRAG = 0.005
 BLOCK, BLOCK_SIDE = i4.BLOCK, i4.BLOCK_SIDE
 BAR_Z = i4.BAR_Z  # research/register/BAR.md, rows through 2026-11-24 20:01
 MISSED_SHARE = 0.5  # trend-missed fall: in at the peak and share avoided below this
-OUT = harness.RESEARCH / "results" / "vix-call-1.md"
+OUT = harness.RESEARCH / "results" / "iv-call-1.md"
 TRIES = harness.RESEARCH / "tries.md"
 
 
@@ -49,7 +60,8 @@ def simple(level: np.ndarray) -> np.ndarray:
 
 
 def leg(r_vx: np.ndarray, r_hold: np.ndarray) -> np.ndarray:
-    """The VIX-call overlay: VXTH's return minus the index's, per session (self-financed)."""
+    """The implied-volatility-call overlay: tail-hedge index (P10 h)'s return minus the index's, per
+    session (self-financed)."""
     out = r_vx - r_hold
     out[0] = 0.0
     return out
@@ -70,14 +82,16 @@ def trend_bills(days: Sequence[date], level: np.ndarray, rf: np.ndarray) -> np.n
 def v1_from_level(
     days: Sequence[date], level: np.ndarray, vx: np.ndarray, rf: np.ndarray, k: float = 1.0
 ) -> np.ndarray:
-    """V1 from the index and VXTH levels: `tsmom12` (cash at bills) plus k x the leg."""
+    """V1 from the index and tail-hedge index (P10 h) levels: `tsmom12` (cash at bills) plus k x the
+    leg."""
     return overlay(trend_bills(days, level, rf), leg(simple(vx), simple(level)), k)
 
 
 def v2_from_level(
     days: Sequence[date], level: np.ndarray, vx: np.ndarray, rf: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """V2: VXTH while `tsmom12` is in, bills while out (insure-4's rule with VXTH for PPUT)."""
+    """V2: tail-hedge index (P10 h) while `tsmom12` is in, bills while out (insure-4's rule with
+    tail-hedge index (P10 h) for protective-put index (P10 g))."""
     return i4.rule_from_level(days, level, simple(vx), rf, COST)
 
 
@@ -142,8 +156,9 @@ def premium_vs(g: float, s: float) -> float:
     return -(g - s) / s if s > 0 else math.inf
 
 
-def vix_band(v: float) -> str:
-    """VXTH's weight band for a VIX level: 0% at 15 or below, 1% to 30, 0.5% to 50, else 0%."""
+def iv_band(v: float) -> str:
+    """tail-hedge index (P10 h)'s weight band for a US equity implied-volatility index (P10 a)
+    level: 0% at 15 or below, 1% to 30, 0.5% to 50, else 0%."""
     if v <= 15:
         return "<=15"
     if v <= 30:
@@ -156,8 +171,8 @@ def vix_band(v: float) -> str:
 # --- run ---
 
 
-def vix_closes() -> dict[date, float]:
-    text = (cache_root() / p10_index("VIX")).read_text()
+def iv_closes() -> dict[date, float]:
+    text = (cache_root() / p10_index(IV_INDEX)).read_text()
     out: dict[date, float] = {}
     for line in text.splitlines()[1:]:
         cells = line.split(",")
@@ -171,16 +186,22 @@ def vix_closes() -> dict[date, float]:
     return out
 
 
+def _names(row: str) -> set[str]:
+    """The row's variant name and its spelling in the frozen tries rows (`snaps.old_variant`)."""
+    var = row.split(" | ")[2]
+    return {var, old_variant(var)}
+
+
 def tries_rows(days: list[date], s: dict[str, np.ndarray], turns: dict[str, float]) -> list[str]:
     now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
     spec = [
-        ("tsmom12+vxth-leg@vixcall1", "V1", "variant"),
-        ("tsmom12-in-vxth-bills@vixcall1", "V2", "variant"),
-        ("tsmom12+vxth-leg-x2@vixcall1", "V1@x2", "robustness"),
-        ("tsmom12+vxth-leg-cost50@vixcall1", "V1@cost50", "robustness"),
-        ("tsmom12-cash0+vxth-leg@vixcall1", "V1@cash0", "robustness"),
-        ("tsmom12-delever-matched@vixcall1", "A1", "control"),
-        ("mix-tsmom12-pput-matched@vixcall1", "A2", "control"),
+        ("tsmom12+tailhedge-leg@ivcall1", "V1", "variant"),
+        ("tsmom12-in-tailhedge-bills@ivcall1", "V2", "variant"),
+        ("tsmom12+tailhedge-leg-x2@ivcall1", "V1@x2", "robustness"),
+        ("tsmom12+tailhedge-leg-cost50@ivcall1", "V1@cost50", "robustness"),
+        ("tsmom12-cash0+tailhedge-leg@ivcall1", "V1@cash0", "robustness"),
+        ("tsmom12-delever-matched@ivcall1", "A1", "control"),
+        ("mix-tsmom12-protput-matched@ivcall1", "A2", "control"),
     ]
     out = []
     for var, key, kind in spec:
@@ -198,28 +219,30 @@ def tries_rows(days: list[date], s: dict[str, np.ndarray], turns: dict[str, floa
 
 def main() -> None:
     full_days, s3, rf_full, chk = i3.load()
-    lo = full_days.index(chk["VXTH_start"])
+    lo = full_days.index(chk[f"{TAIL_HEDGE}_start"])
     days = full_days[lo:]
     rf = rf_full[lo:].copy()
     rf[0] = 0.0
     pos = chk["pos"][lo:]
     cut = {}
-    for k in ("hold", "trend", "trend@cash0", "PPUT", "mix", "VXTH"):
+    for k in ("hold", "trend", "trend@cash0", PROTECTIVE_PUT, "mix", TAIL_HEDGE):
         v = s3[k][lo:].copy()
         v[0] = 0.0
         cut[k] = v
-    hold, trend, vx = cut["hold"], cut["trend"], cut["VXTH"]
+    hold, trend, vx = cut["hold"], cut["trend"], cut[TAIL_HEDGE]
     lg = leg(vx, hold)
     v2 = i4.protected(pos, vx, rf, COST)
-    # check: V2 with the index in place of VXTH is tsmom12 (cash at bills)
+    # check: V2 with the index in place of tail-hedge index (P10 h) is tsmom12 (cash at bills)
     same = i4.protected(pos, hold, rf, COST)
-    assert np.allclose(same[1:], trend[1:], atol=1e-12), "V2 != tsmom12 with VXTH = index"
+    assert np.allclose(same[1:], trend[1:], atol=1e-12), (
+        "V2 != tsmom12 with tail-hedge index (P10 h) = index"
+    )
     v1 = overlay(trend, lg)
     s: dict[str, np.ndarray] = {
         "hold": hold,
         "trend": trend,
-        "VXTH": vx,
-        "PPUT": cut["PPUT"],
+        TAIL_HEDGE: vx,
+        PROTECTIVE_PUT: cut[PROTECTIVE_PUT],
         "mix": cut["mix"],
         "V1": v1,
         "V2": v2,
@@ -233,9 +256,9 @@ def main() -> None:
     if c > 0:
         t = cg["V1"]
         e, ce = solve(lambda x: i3.cagr(delever(trend, rf, x), days), t)
-        w, cw = solve(lambda x: i3.cagr(i3.mix(days, trend, cut["PPUT"], x), days), t)
+        w, cw = solve(lambda x: i3.cagr(i3.mix(days, trend, cut[PROTECTIVE_PUT], x), days), t)
         s["A1"] = delever(trend, rf, e)
-        s["A2"] = i3.mix(days, trend, cut["PPUT"], w)
+        s["A2"] = i3.mix(days, trend, cut[PROTECTIVE_PUT], w)
         matched = {"A1": (e, ce), "A2": (w, cw)}
     names = list(s)
     rows, ff = i3.stats_block(days, s, rf, names)
@@ -253,13 +276,13 @@ def main() -> None:
             tests.append((k, "trend", blk, *i4.paired_test(s[k], trend, rf, blk)))
     for k in ("V1@x2", "V1@cost50", "V1@cash0"):
         tests.append((k, "trend", BLOCK, *i4.paired_test(s[k], trend, rf, BLOCK)))
-    tests.append(("VXTH", "hold", BLOCK, *i4.paired_test(vx, hold, rf, BLOCK)))
+    tests.append((TAIL_HEDGE, "hold", BLOCK, *i4.paired_test(vx, hold, rf, BLOCK)))
     z = {(a, blk): zz for a, b, blk, d, se, zz, p in tests if b == "trend"}
     # premium against trend, all window and with 2020 left out
     keep = keep_mask(len(days), idx[f20_.peak], idx[f20_.trough])
     full_mask = np.ones(len(days), dtype=bool)
     prem = {}
-    for k in ("V1", "V2", "V1@x2", "V1@cost50", "V1@cash0", "A1", "A2", "VXTH"):
+    for k in ("V1", "V2", "V1@x2", "V1@cost50", "V1@cash0", "A1", "A2", TAIL_HEDGE):
         if k not in s:
             continue
         g = log_gap(s[k], trend)
@@ -339,14 +362,15 @@ def main() -> None:
             return "passes"
         return "not killed, not shown"
 
-    vix = vix_closes()
+    iv = iv_closes()
 
-    def vix_at(d: date) -> str:
-        """VIX close on or before d, as VXTH's weight band only (P10 terms: no raw levels)."""
-        ks = [x for x in vix if x <= d]
-        return vix_band(vix[max(ks)]) if ks else "-"
+    def iv_at(d: date) -> str:
+        """US equity implied-volatility index (P10 a) close on or before d, as tail-hedge index (P10
+        h)'s weight band only (P10 terms: no raw levels)."""
+        ks = [x for x in iv if x <= d]
+        return iv_band(iv[max(ks)]) if ks else "-"
 
-    show = ["hold", "trend", "VXTH", "PPUT", "mix", "V1", "V2"] + [
+    show = ["hold", "trend", TAIL_HEDGE, PROTECTIVE_PUT, "mix", "V1", "V2"] + [
         a for a in ("A1", "A2") if a in s
     ]
     yrs = (days[-1] - days[0]).days / 365.25
@@ -361,15 +385,19 @@ def main() -> None:
         "A1": flips,
         "A2": flips + 12,
     }
-    vix_le15 = float(np.mean([vix[d] <= 15 for d in days if d in vix]))
+    iv_le15 = float(np.mean([iv[d] <= 15 for d in days if d in iv]))
     md = [
-        "# vix-call-1 results (generated by `research/lib/vixcall1.py`; do not edit)",
+        "# iv-call-1 results (generated by `research/lib/ivcall1.py`; do not edit)",
         "",
-        f"Window {days[0]}..{days[-1]} ({len(days) - 1} sessions), VXTH's sessions in insure-3's "
-        "data. leg = VXTH's daily return minus the S&P 500 total return's. V1 = `tsmom12` (cash at "
-        "bills) + leg; V2 = VXTH while trend is in, bills while out (2 bps a side); @x2 double "
+        f"Window {days[0]}..{days[-1]} ({len(days) - 1} sessions), tail-hedge index (P10 h)'s "
+        "sessions in insure-3's "
+        "data. leg = tail-hedge index (P10 h)'s daily return minus the S&P 500 total return's. V1 "
+        "= `tsmom12` (cash at "
+        "bills) + leg; V2 = tail-hedge index (P10 h) while trend is in, bills while out (2 bps a "
+        "side); @x2 double "
         "leg; @cost50 V1 minus 0.50 pts a year; @cash0 trend's idle cash at 0. A1 = trend at "
-        "exposure e (rest bills), A2 = w trend + (1 - w) PPUT (monthly), each set to V1's CAGR. "
+        "exposure e (rest bills), A2 = w trend + (1 - w) protective-put index (P10 g) (monthly), "
+        "each set to V1's CAGR. "
         "Insurance cost = gap to hold (points a year) / mean loss avoided per fall (log points).",
         "",
         "## Main table",
@@ -420,8 +448,9 @@ def main() -> None:
         "",
         *i3.fall_table(ff, show),
         "",
-        "Trend in at the peak, VIX close at the peak as VXTH's band (diagnostic): "
-        + ", ".join(f"{f.peak} {pos[idx[f.peak]]:.0f} / {vix_at(f.peak)}" for f in ff)
+        "Trend in at the peak, US equity implied-volatility index (P10 a) close at the peak as "
+        "tail-hedge index (P10 h)'s band (diagnostic): "
+        + ", ".join(f"{f.peak} {pos[idx[f.peak]]:.0f} / {iv_at(f.peak)}" for f in ff)
         + ".",
         "",
         f"Trend-missed falls (in at the peak, trend's share avoided < {MISSED_SHARE}): "
@@ -462,15 +491,18 @@ def main() -> None:
         "## Diagnostics",
         "",
         f"- Trend in the market {share_in:.1%} of the window's sessions, {flips:.2f} flips a year.",
-        f"- VIX close at 15 or below (VXTH holds no calls) on {vix_le15:.0%} of the sessions.",
-        f"- VXTH sessions carried (no level): {chk['VXTH_miss']}.",
-        "- Check passed: V2 with the S&P 500 total return in place of VXTH equals `tsmom12`.",
+        "- US equity implied-volatility index (P10 a) close at 15 or below (tail-hedge index (P10 "
+        f"h) holds no calls) on {iv_le15:.0%} of the sessions.",
+        f"- tail-hedge index (P10 h) sessions carried (no level): {chk[TAIL_HEDGE + '_miss']}.",
+        "- Check passed: V2 with the S&P 500 total return in place of tail-hedge index (P10 h) "
+        "equals `tsmom12`.",
         "",
     ]
     OUT.write_text("\n".join(md))
     print("\n".join(md))
     text = TRIES.read_text()
-    new = [r for r in tries_rows(days, s, turns) if f"| {r.split(' | ')[2]} |" not in text]
+    rows = tries_rows(days, s, turns)
+    new = [r for r in rows if not any(f"| {v} |" in text for v in _names(r))]
     if new:
         with TRIES.open("a") as f:
             f.write("\n".join(new) + "\n")

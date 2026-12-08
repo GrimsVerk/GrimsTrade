@@ -35,7 +35,7 @@ BTC and ETH come from Kraken and Coinbase and are out of scope.
 - Per candidate: what it covers of needs 1-4, history length, adjustment (raw / split / dividend),
   timeliness (when a session's value appears), failure modes (bot checks, rate limits, format
   changes), terms (automated use, storing, publishing on the public record branch).
-- Candidates named in the brief: P9, US Treasury (bill rates), FRED (DTB3), a paid data platform's
+- Candidates named in the brief: P9, US Treasury (bill rates), P8 (DTB3), a paid data platform's
   free tier, a free-key quote API, issuer pages for ETF distributions. Others added if found keyless.
 
 ## Findings
@@ -49,8 +49,8 @@ disallowed for `User-agent: *`.
 | Yahoo chart API (today) | 1, 2, 3 (^IRX), 4 | disallow all | database/archive and redistribution forbidden (DECISIONS 2026-11-13) | no | not requested (lead rule) | decades | raw split-adjusted OHLC; dividends per unit, 3 decimals | bars by the next 03:4x UTC run | unofficial; 429 without browser-like UA | in use; robots conflict |
 | P9 CSV (`sources.py` fallback) | 1 | **disallow all** (only Bingbot, Googlebot allowed) | not read (robots already excludes it) | no | not requested here; 2026-11-12 probe got a JavaScript bot check; **the runner itself asks it** whenever Yahoo has no new session (4 requests on 4 of the 8 runs 2026-11-30 to 2026-12-07, each answered with the bot-check page from Actions) | decades | believed split+dividend adjusted (unverified) | - | bot check; robots | **exclude; remove the fallback** (it never served a stored row: 0 P9 lines in `data/sources.jsonl`) |
 | US Treasury Daily Bill Rates CSV (`home.treasury.gov`) | 3 | allow all | US government work; site policy page sets no reuse limit | no | 200, 19 KB, 230 rows for 2026 | one CSV per year (start year not checked) | "13 WEEKS BANK DISCOUNT", same convention as ^IRX, 2 decimals | latest row 2026-12-03 at 14:33 UTC Mon 2026-12-07: **Fri 2026-12-04 not yet published** | late days; no row on bond-market holidays when ^IRX prints | **use as primary** (already coded as the fallback) |
-| Fed H.15 (`federalreserve.gov`, release page and Data Download Program CSV) | 3 | no robots.txt (404) | Federal Reserve Board data, public domain | no | release page 200: 3-month secondary market 4.22 on 2026-12-03 (Treasury 4.22, Yahoo 4.213) | DDP: daily since 1954 | secondary-market discount basis (the series FRED calls DTB3), 2 decimals | one business day behind by design (H.15 posts the prior day at 16:15 ET) | DDP series id must be picked once in its form | **fallback for 3** |
-| FRED / ALFRED (`fredgraph.csv?id=DTB3`) | 3 | allow (crawl-delay 1 s; 2 s on ALFRED) | **forbids** scraping ("Don't do any data mining, scraping or extraction") and to "store, cache, or archive" FRED content; the API needs a key | no for CSV | robots answered only to urllib's default UA (generic UA timed out) | 1954 on | as H.15 | as H.15, plus FRED's own lag | CDN resets some User-Agents | exclude for the runner (use H.15 at the source instead) |
+| Fed H.15 (`federalreserve.gov`, release page and Data Download Program CSV) | 3 | no robots.txt (404) | Federal Reserve Board data, public domain | no | release page 200: 3-month secondary market 4.22 on 2026-12-03 (Treasury 4.22, Yahoo 4.213) | DDP: daily since 1954 | secondary-market discount basis (the series P8 calls DTB3), 2 decimals | one business day behind by design (H.15 posts the prior day at 16:15 ET) | DDP series id must be picked once in its form | **fallback for 3** |
+| P8 (`P8 graph CSV?id=DTB3`) | 3 | allow (crawl-delay 1 s; 2 s on P8 vintage) | **forbids** scraping ("Don't do any data mining, scraping or extraction") and to "store, cache, or archive" P8 content; the API needs a key | no for CSV | robots answered only to urllib's default UA (generic UA timed out) | 1954 on | as H.15 | as H.15, plus P8's own lag | CDN resets some User-Agents | exclude for the runner (use H.15 at the source instead) |
 | A paid data platform's API | 1, 2 | **disallow** `/api/*.csv`, `*.json`, `*.xml` | - | yes | not requested | - | - | - | - | exclude (key and robots) |
 | nasdaq.com quote API (`api.nasdaq.com`) | 1, 2, 4 (today only) | **disallow all** | - | no | not requested | - | - | - | - | exclude |
 | A free-key quote API | 1, 2 | no robots.txt | - | **yes** (docs: `apikey` required; daily adjusted is premium) | not requested | - | - | - | - | exclude (key) |
@@ -82,7 +82,7 @@ Checks against the record (cached files on `paper-trail`, read as they are; no n
 
 1. **Bill rate (need 3): drop Yahoo, no loss.** Make the Treasury CSV primary (already coded,
    public domain, robots allow all) and add Fed H.15 (Data Download Program CSV, public domain)
-   as the fallback for days the Treasury is late. FRED is not a good fallback for the runner: its
+   as the fallback for days the Treasury is late. P8 is not a good fallback for the runner: its
    terms forbid scraping and storing. Mind that the record's `rates.csv` would change source mid-way
    (gap ~0.01 points, logged per row in `sources.jsonl` as today).
 2. **Daily bars (need 1): no keyless source found that robots.txt allows, the terms allow and a
@@ -108,7 +108,7 @@ a host can answer differently (both ways).
 ## Requests made
 
 robots.txt was read first on every host. Counts include robots.txt and terms pages.
-P9's host 1, home.treasury.gov 3, fred.stlouisfed.org 3 (one timed out), alfred.stlouisfed.org 1,
+P9's host 1, home.treasury.gov 3, P8's host 3 (one timed out), P8's host 1,
 data.nasdaq.com 1, api.nasdaq.com 1, www.nasdaq.com 1, www.alphavantage.co 2, www.p10.com 4,
 P10's file host 3, the file host's CDN.p10.com 2, www.ssga.com 5, www.invesco.com 3, dng-api.invesco.com 1,
 www.ishares.com 2, www.blackrock.com 1, www.federalreserve.gov 2, www.spdrgoldshares.com 1,

@@ -3,8 +3,8 @@ before this script's first run) and its replication R55 on JST R6.
 
 Does a country's market lag its peers over the twelve months after its real house prices rose
 faster than theirs? Dose: three-year real log growth of BIS residential property prices
-(FRED/ALFRED `Q<ISO2>R628BIS`, CPI-deflated, 2010 = 100), as known at the end of decision quarter
-d (ALFRED vintages from 2014Q2; before, the first vintage 2014-06-08 with L = d - 3), demeaned
+(P8 `Q<ISO2>R628BIS`, CPI-deflated, 2010 = 100), as known at the end of decision quarter
+d (P8 vintages from 2014Q2; before, the first vintage 2014-06-08 with L = d - 3), demeaned
 across markets by quarter. Outcome: the country's French USD market minus the other markets'
 mean, twelve months after d. hh-credit-1's design (W53), reused by import from `hhcredit1`,
 `hhcredit1_r53` and `corpcredit1` (none edited).
@@ -12,7 +12,7 @@ mean, twelve months after d. hh-credit-1's design (W53), reused by import from `
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files are
 untrusted downloads: run with `python -I`.
 
-    FETCH=1 uv run python -I research/lib/houseprice1.py  # ALFRED vintages -> cache (2.5 s)
+    FETCH=1 uv run python -I research/lib/houseprice1.py  # P8 vintages -> cache (2.5 s)
     DRY=1 uv run python -I research/lib/houseprice1.py    # counts, acf, rows per shift only
     uv run python -I research/lib/houseprice1.py          # the one real run -> results/
     R55=1 uv run python -I research/lib/houseprice1.py    # replication, only after a pass
@@ -36,14 +36,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import corpcredit1 as cc  # noqa: E402
 import hhcredit1 as h  # noqa: E402
 import hhcredit1_r53 as r53  # noqa: E402
-from snaps import HOUSE_PRICE_ALFRED_PIN  # noqa: E402
+from snaps import HOUSE_PRICE_P8V_PIN  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
 R55 = bool(os.environ.get("R55"))
-ALFRED_DIR = HOUSE_PRICE_ALFRED_PIN
+P8V_DIR = HOUSE_PRICE_P8V_PIN
 FIRST_VINTAGE = "2014-06-08"
 FIRST_D = h.qi(2014, 2)  # first decision quarter with an as-known vintage
 SEED = 5555
@@ -62,11 +62,11 @@ def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
 
-    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
 
     refuse(h.URL)
 
-    out = h.cache() / ALFRED_DIR
+    out = h.cache() / P8V_DIR
     out.mkdir(parents=True, exist_ok=True)
     dates = vintage_dates()
     for c in h.MARKETS:
@@ -199,7 +199,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     if R55:
         run_r55()
         return
-    vint = cc.load_vintages(ALFRED_DIR, sid)
+    vint = cc.load_vintages(P8V_DIR, sid)
     lags_seen: dict[int, int] = {}
     for c in h.MARKETS:
         for d in range(FIRST_D, h.LAST_D + 1):
@@ -280,7 +280,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     lines.append("")
 
     cells: list[tuple[str, float, float, int]] = [("Gate", b, t, n)]
-    hh = h.demean(cc.doses(cc.load_vintages(h.ALFRED_DIR, h.sid)))
+    hh = h.demean(cc.doses(cc.load_vintages(h.P8V_DIR, h.sid)))
     xb, xt, hb, ht, xn = cc.fit_extra(rows, dose, hh, spec)
     cells.append(("With W53's household dose as a control: house-price D", xb, xt, xn))
     cells.append(("  same regression: household D", hb, ht, xn))

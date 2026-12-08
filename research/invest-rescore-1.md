@@ -5,7 +5,7 @@ Lane `invest-rescore-1` (DEEPER), 2026-12-02, PR #250. Card: `cards/invest-resco
 `research/lib/investrescore1.py` (calls `research/lib/invest1.py` unchanged; only the 10-year
 yield and the bond return inputs are replaced). Test: `tests/test_investrescore1_inputs.py`.
 66 `robustness` rows in `tries.md`, idea `invest-rescore-1`. No download (0 bytes); cached
-Shiller, French, FRED and Yahoo files only. Held-out year not loaded. Research only, fake money.
+Shiller, French, P8 and Yahoo files only. Held-out year not loaded. Research only, fake money.
 
 ## Why
 
@@ -130,7 +130,7 @@ history differs from invest-1): `ecy-trend` against `tsmom12-m` +0.04 (p 0.136, 
 - invest-1's loader takes the last-sorted folder under `<cache>/yahoo-1d`, which is now another
   lane's folder (`combo2-spgsci`) without `^GSPC`. The first launch failed in `load()` before
   any number or row. The run used `GRIMSTRADE_DATA` pointing at a local view of the cache that
-  holds only `shiller`, `french`, `fred` and `yahoo-1d/2026-11-12` (symlinks); `orig`
+  holds only `shiller`, `french`, `<P8>` and `yahoo-1d/2026-11-12` (symlinks); `orig`
   reproduces invest-1's train table exactly, so the inputs are the same. `invest1.py` is not
   changed.
 - Not on the card, descriptive and not logged: the `orig` reproduction run, the `orig-bills`
@@ -147,7 +147,7 @@ history differs from invest-1): `ecy-trend` against `tsmom12-m` +0.04 (p 0.136, 
 - DEEPER: which input carries `ecy-trend`'s train edge (CAPE yield, 10-year inflation, the bond
   yield, the trend overlay), each frozen in turn on the (b) inputs; if the yield adds nothing, a
   simpler `cape-infl-trend` would be the rule to park instead.
-- DEEPER, owner data: a clean monthly US long-bond yield 1919-1944 (publisher D m13033a, manual
+- DEEPER, owner data: a clean monthly US long-bond yield 1919-1944 (publisher D US long-term government bond yield (P15 m), manual
   download only) would let the bond sleeve back into 1927-1953 for a full (b).
 - WIDER: the same "is the series interpolated before date X" check for every other annual-
   to-monthly series a scored record used, if smooth-screen-1 (#246) left any out.

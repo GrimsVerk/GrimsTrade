@@ -39,6 +39,7 @@ import macro  # noqa: E402
 import rl2_data  # noqa: E402
 import rl_env  # noqa: E402
 import slow1_ic as s1  # noqa: E402
+from snaps import p8path  # noqa: E402
 
 HORIZONS = (13, 4)  # 13 weeks carries the bar; 4 weeks is a secondary reading
 N_ROT = 2000
@@ -74,7 +75,7 @@ PUBLIC = {
         "per_asset": {"BTC": -0.211, "ETH": -0.195, "SPY": -0.041, "QQQ": -0.059,
                       "GLD": -0.032, "TLT": 0.065}},
 }  # fmt: skip
-FED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXM"
+FED_URL = "https://p8.invalid/graph.csv?id=DTWEXM"
 FED_STAMP = "2026-11-18"
 
 
@@ -85,7 +86,9 @@ def out_dir() -> Path:
 
 
 def fed_path() -> Path:
-    return macro.cache_root() / "downloads" / "usd-1" / "fred-graph" / FED_STAMP / "DTWEXM.csv"
+    return (
+        macro.cache_root() / "downloads" / "usd-1" / p8path("<P8>-graph") / FED_STAMP / "DTWEXM.csv"
+    )
 
 
 # ---------- the grid and the dollar ----------
@@ -106,7 +109,7 @@ def usd_change(obs: inf.Obs, lag: int, fridays: Sequence[date]) -> np.ndarray:
     return inf.asof(ds, inf.calendar_change(ds, v, CHANGE_DAYS), lag, fridays)
 
 
-def fred_latest(series: str) -> inf.Obs:
+def p8_latest(series: str) -> inf.Obs:
     recs = macro.market_records(series)
     return [r.obs for r in recs], np.array([r.value for r in recs])
 
@@ -129,9 +132,9 @@ def fed_major() -> inf.Obs | None:
 
 
 def fetch_fed() -> None:
-    """One plain request for the public CSV. On 2026-11-18 FRED did not answer it (timeout, then
+    """One plain request for the public CSV. On 2026-11-18 P8 did not answer it (timeout, then
     a reset): the robustness row that needs this file was dropped, as the card allows."""
-    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
 
     refuse(FED_URL)
     p = fed_path()
@@ -442,7 +445,7 @@ def run(log: bool) -> None:
     xr = rotations(x_dxy, us)
     alt_x: dict[str, np.ndarray] = {}
     holes: dict[str, int] = {}
-    for key, obs in (("DTWEXBGS", fred_latest("DTWEXBGS")), ("DTWEXM", fed_major())):
+    for key, obs in (("DTWEXBGS", p8_latest("DTWEXBGS")), ("DTWEXM", fed_major())):
         if obs is not None:
             xa, holes[key] = fill_inside(usd_change(obs, LAG_FED, fr))
             alt_x[key] = rotations(xa, us)

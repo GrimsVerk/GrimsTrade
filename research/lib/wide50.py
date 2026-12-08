@@ -8,7 +8,7 @@ vintage; hinge H(m) = max(G(m), 0). Entry at the end of m+1; outcome French Mkt-
 m+2 .. m+13; regression on H, G, c12, c1, rv (`wide28.build`); NW 12. Predicted b_H < 0 (ranks
 on -t).
 
-    uv run python -I research/lib/wide50_fetch.py   # Philadelphia Fed, FRED -> cache (once)
+    uv run python -I research/lib/wide50_fetch.py   # Philadelphia Fed, P8 -> cache (once)
     DRY=1 uv run python -I research/lib/wide50.py   # counts, acf, rho_k, regime lines
     uv run python -I research/lib/wide50.py         # the one real run -> results/
 """
@@ -34,8 +34,8 @@ from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import neg_rank, passes_neg  # noqa: E402
 from wide46 import acf1_of, drop_rows, first_day, rho_k  # noqa: E402
-from wide49 import crash_rows, parse_fred, with_control  # noqa: E402
-from wide50_fetch import FRED_DIR, PHIL_DIR  # noqa: E402
+from wide49 import crash_rows, parse_p8, with_control  # noqa: E402
+from wide50_fetch import P8_DIR, PHIL_DIR  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -246,8 +246,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     mkt, daily = load_market()
     vint = load_vintages()
     root = cache_root()
-    cur_m = parse_fred((root / FRED_DIR / "CUMFNS.csv").read_text())
-    cur_t = parse_fred((root / FRED_DIR / "TCU.csv").read_text())
+    cur_m = parse_p8((root / P8_DIR / "CUMFNS.csv").read_text())
+    cur_t = parse_p8((root / P8_DIR / "TCU.csv").read_text())
     g_all, growth, lag = asknown(vint, mi(1958, 1), ROWS[1])
     gap = {m: x for m, x in g_all.items() if m >= DOSE_FIRST}
     dose = hinge(gap)
@@ -353,9 +353,9 @@ def main() -> None:  # pragma: no cover - needs the cache
         hinge(g_all),
         g_all,
     )
-    cell("9. Current-vintage dose (FRED CUMFNS 2026-12-07, L = m)", SPEC, hinge(cur_gap), cur_gap)
+    cell("9. Current-vintage dose (P8 CUMFNS 2026-12-07, L = m)", SPEC, hinge(cur_gap), cur_gap)
     tcu = latest(cur_t)
-    cell("10. Total industry (FRED TCU, current vintage)", SPEC, hinge(tcu), tcu)
+    cell("10. Total industry (P8 TCU, current vintage)", SPEC, hinge(tcu), tcu)
     q90 = past_quantile(gap, 0.9)
     h90 = hinge(gap, q90)
     r90 = [m for m in rm if m in h90]

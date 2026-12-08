@@ -8,7 +8,7 @@ Gate **W50** (reserved for this lane by the run lead; another lane uses W48-W49)
 
 ## Dating convention (lead decision 2026-12-02, recorded in `docs/DECISIONS.md`)
 
-FRED release 486 has no as-known vintages (ALFRED's first vintage is 2021-03-19 for the whole
+P8's patent release (P14 data) has no as-known vintages (P8's vintage first vintage is 2021-03-19 for the whole
 1992-2020 history). The run lead decided that a fixed, conservative release lag may stand in
 for missing vintages for annual count series that are not revised in substance: **the count
 for year t is usable from 1 July of year t+1** (wider than the ~3-month lag the first vintage
@@ -18,12 +18,12 @@ below); that check does not change the rule.
 
 ## What was seen before this card (disclosed)
 
-- FRED `fredgraph.csv?id=PATENT4N<ISO2>UTILITY` for the 21 Ken French international markets
+- P8 graph CSVs of the per-country utility patent series (P14, P8 copy) for the 21 Ken French international markets
   (AU AT BE CA DK FI FR DE HK IE IT JP MY NL NZ NO SG ES SE CH GB), fetched 2026-12-02 about 11:54 UTC
-  (curl's default UA, 2 s apart; robots.txt read first: `fredgraph.csv` allowed), cached under
-  `patent-gate-1/fred/2026-12-02/`: each file 29 rows, 1992-01-01 .. 2020-01-01. The only values
+  (curl's default UA, 2 s apart; robots.txt read first: P8's graph CSV allowed), cached under
+  `patent-gate-1/<P8>/2026-12-02/`: each file 29 rows, 1992-01-01 .. 2020-01-01. The only values
   seen: Japan's first two rows (1992 21,925; 1993 22,293) shown by a `head` on the format. No
-  growth, dose or return was computed. `PATENT4NUSUTILITY` does not exist (404; the US is not a
+  growth, dose or return was computed. `utility patent grants (P14, P8 copy)` does not exist (404; the US is not a
   dosed market anyway).
 - Wayback Machine: the availability API (archive.org robots.txt allows it) lists snapshots of
   USPTO's PTMT table `cst_utl.htm` ("Patent Counts by Country/State and Year, Utility Patents")
@@ -50,7 +50,7 @@ excess returns and country dummies; the shifted placebo calendars use earlier do
 
 ## Data (keyless)
 
-- Counts: FRED release 486, `PATENT4N<ISO2>UTILITY`, annual US utility patents granted, by
+- Counts: P8's patent release (P14 data), the per-country utility patent series (P14, P8 copy), annual US utility patents granted, by
   country of residence of the first-named inventor, 1992-2020 (21 files above). P(i, t) = count
   of country i in year t.
 - Returns: Ken French international country returns, block 1 of each `.Dat` file ("Value-Weight
@@ -123,7 +123,7 @@ counts can be read, R50 cannot be run, and a W50 pass stays "not dead yet" with 
 
 ## Revision check (descriptive, before the real run, does not change the rule)
 
-Compare FRED's counts (first vintage 2021) with older published USPTO counts for the same
+Compare P8's counts (first vintage 2021) with older published USPTO counts for the same
 country-years: the PTMT table `cst_utl.htm` as archived by the Wayback Machine (2004, 2008,
 2012, and later copies if listed), read with curl's default UA, one request at a time with
 pauses. Report, for the 21 countries and the overlapping years: the largest and median

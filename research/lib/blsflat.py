@@ -1,6 +1,6 @@
-"""BLS time series from the Bureau's bulk flat files (fred-resource-1).
+"""BLS time series from the Bureau's bulk flat files (p8-resource-1).
 
-Replaces the FRED copies of BLS series (CPI, PPI, payrolls, the unemployment rate, productivity).
+Replaces the P8 copies of BLS series (CPI, PPI, payrolls, the unemployment rate, productivity).
 Files: https://download.bls.gov/pub/time.series/<db>/<db>.data.<n>.<name>, tab-separated:
 series_id, year, period (M01..M12, M13 = annual average; Q01..Q05), value, footnote codes.
 

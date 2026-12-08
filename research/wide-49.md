@@ -11,7 +11,7 @@ its proxy and were not worked around.
 
 - Card [`cards/wide-49.md`](cards/wide-49.md), pushed before any number (1a48d74, 06:19:05
   UTC; its first time stamp, "about 06:30", was a slip, fixed before any number).
-- Code `research/lib/wide49.py` (gate), `research/lib/wide49_fetch.py` (French, FRED, ALFRED),
+- Code `research/lib/wide49.py` (gate), `research/lib/wide49_fetch.py` (French, P8, its vintage archive),
   offline tests `tests/test_wide49.py` (10), pushed before the dry run (e0692b9).
 - Output [`results/output-variability.md`](results/output-variability.md) (dry run:
   [`results/output-variability-dry.md`](results/output-variability-dry.md), pushed before the
@@ -41,9 +41,9 @@ not killed 1; passing F2 only with controls costs 1).
 | # | Candidate (field) | Score | Counts under | Status after this lane |
 |---|---|---:|---|---|
 | M1 | `output-variability` (physiology: loss of heart-rate variability; macro-volatility premium) | **6** | new (card) | **gated as W80: fails, wrong sign** |
-| M6 | `capacity-drop` (traffic flow: flow falls beyond a critical density; a hinge of capacity utilisation) | 5 | W36 `grid-load-premium` (output gap) | not gated; data reachable (FRED `TCU`, 1967 on) |
-| M2 | `underwriting-cycle` (insurance mathematics: scarce insurer capital in a hard market) | 4 | W39 `bank-capital-premium` | parked: blocked in the cloud: `api.bls.gov`; no FRED series found |
-| M3 | `order-bullwhip` (control engineering: delay amplifies orders over shipments) | 4 | W48 `inventory-build` | not gated; FRED `AMTMNO` / `AMTMVS` from 1992 only |
+| M6 | `capacity-drop` (traffic flow: flow falls beyond a critical density; a hinge of capacity utilisation) | 5 | W36 `grid-load-premium` (output gap) | not gated; data reachable (P8 `TCU`, 1967 on) |
+| M2 | `underwriting-cycle` (insurance mathematics: scarce insurer capital in a hard market) | 4 | W39 `bank-capital-premium` | parked: blocked in the cloud: `api.bls.gov`; no P8 series found |
+| M3 | `order-bullwhip` (control engineering: delay amplifies orders over shipments) | 4 | W48 `inventory-build` | not gated; P8 `AMTMNO` / `AMTMVS` from 1992 only |
 | M5 | `bottleneck-minimum` (soil science: Liebig's law of the minimum on industry capacity) | 4 | W36 / W32 | not gated; sign not clear in advance |
 | M8 | `forecaster-switching` (evolutionary game theory: share of extrapolating forecasters, Livingston Survey) | 4 | new | not gated; F1 contested; about 146 surveys (kill-only) |
 | M4 | `policy-gain` (control engineering: the policy rule's loop gain) | 3 | W24 | parked: three or four regimes; a yield transform for bonds |
@@ -59,11 +59,11 @@ main finding of the scoring step. Only M1 and M8 would be new, and M8 is contest
 
 **Data reality in the cloud (2026-12-07).**
 
-- Reachable and allowed by robots.txt: `fred.stlouisfed.org` and `alfred.stlouisfed.org`
+- Reachable and allowed by robots.txt: P8's host and P8's host
   (every agent allowed; crawl delays 1 s and 2 s), `www.philadelphiafed.org` (only `/api/` and
   search disallowed), `mba.tuck.dartmouth.edu` (the data library is not disallowed),
   `www.federalreserve.gov` (no robots.txt, 404), `shillerdata.com` (only `/404` disallowed).
-- FRED and ALFRED answer `curl` with its default User-Agent only; a named generic User-Agent
+- P8 answer `curl` with its default User-Agent only; a named generic User-Agent
   got an empty reply (the repo's standing fallback in `parkedgates1._get` is the same).
 - **publisher D's data host is on the allowed list but its robots.txt disallows every path for every
   agent**: not fetched (Open decisions item 10).
@@ -76,7 +76,7 @@ main finding of the scoring step. Only M1 and M8 would be new, and M8 is contest
 
 The card named W47 `payout-ratio` (needs Shiller's file) with a French-only number as the
 fallback. Shiller's file is not reachable and no earlier gate is French-only, so the lane
-reproduced **W51 `card-credit`** (wide-32), which runs on the same two sources as W80 (ALFRED
+reproduced **W51 `card-credit`** (wide-32), which runs on the same two sources as W80 (P8 vintage
 vintages and the French factors): from files re-fetched on 2026-12-07, **b -12.39, t -0.416,
 406 rows, -t rank 16 of 41 shifted calendars; published b -12.4, t -0.42, 406 rows, rank 16 of
 41. No difference at the published precision.** (`REPRO=1 uv run python -I
@@ -90,7 +90,7 @@ low variability lulls (stability on quantities, not on prices), high variability
 macro-volatility risk that long-run-risk models price. Both readings predict a higher market
 excess return after high variability (b > 0).
 
-**Data.** ALFRED `INDPRO`, one vintage per month-end 1927-01-31 .. 2024-10-31 (1,174 vintages,
+**Data.** P8 vintage `INDPRO`, one vintage per month-end 1927-01-31 .. 2024-10-31 (1,174 vintages,
 each with the history from 1919-01), so every dose month is read as it was known at the end of
 the following month. French Mkt-RF monthly and daily, months to 2025-10.
 
@@ -131,7 +131,7 @@ past abs 2; phase SD 1.19, 5%.
 | 5a. Rows 1940-07 .. 1982-12 | -9.401 | -2.63 | 510 |
 | 5b. Rows 1983-01 .. 2024-09 | +3.375 | +0.96 | 501 |
 | 6. Post-sample rows 2009-01 .. 2024-09 | -4.435 | -1.90 | 189 |
-| 7. Current-vintage dose (FRED 2026-12-07, L = m) | -1.952 | -0.73 | 1,011 |
+| 7. Current-vintage dose (P8 2026-12-07, L = m) | -1.952 | -0.73 | 1,011 |
 | 8. Without rows 2019-10 .. 2021-12 | -5.185 | -1.80 | 984 |
 | 9. Without rows 2008-01 .. 2009-12 | -4.215 | -1.51 | 987 |
 | 10. Level dose ln V (no detrending) | +2.961 | +1.42 | 1,011 |
@@ -175,10 +175,10 @@ than the gate (**right**), pass 4% (no pass).
 - The dose is a contrast of one year against the previous five, so it turns negative about
   four years after a spike by construction (rho_k to -0.22); the shifted family is off-centre
   for that reason, and the IAAFT family is the cleaner yardstick.
-- A vintage "as of the month-end" is ALFRED's record of what was published by then; the early
+- A vintage "as of the month-end" is P8's vintage record of what was published by then; the early
   ones (1920s-1940s) were not checked against the printed releases.
 - One market, about 85 years, overlapping twelve-month outcomes: kill-only by design.
-- The reproduction check covers the ALFRED and French pipeline, not Shiller's file (not
+- The reproduction check covers the P8 vintage and French pipeline, not Shiller's file (not
   reachable from the cloud).
 
 ## Count
@@ -196,7 +196,7 @@ thirteen candidates, the reproduction check, the count).
 
 - **Do not redo W80** with other windows, horizons, detrending or sample halves: the gate
   failed on the sign, and cells 5a, 10 and 11 were seen.
-- **WIDER**: M6 `capacity-drop` (score 5; FRED `TCU` 1967 on, reachable in the cloud) as a hinge
+- **WIDER**: M6 `capacity-drop` (score 5; P8 `TCU` 1967 on, reachable in the cloud) as a hinge
   term beside linear utilisation, cycle control in the gate cell; counts under W36's mechanism,
   low prior.
 - **WIDER**: M8 `forecaster-switching` on the Livingston Survey (Philadelphia Fed, reachable):

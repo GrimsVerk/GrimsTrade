@@ -45,8 +45,8 @@ Shifted t_k beside rho_k: 25: +0.31 (-0.17), 27: +0.46 (-0.20), 29: +0.48 (-0.21
 | 6b. Rows 2002-01 .. 2024-09 | +0.598 | +0.26 | 273 |
 | 7. Post-sample rows 2009-01 .. 2024-09 | -3.116 | -1.53 | 189 |
 | 8. Long sample 1966-08 .. 2024-09 (early rows from the 1985-07 vintage) | +1.929 | +1.77 | 698 |
-| 9. Current-vintage dose (FRED CUMFNS 2026-12-07, L = m) | +0.083 | +0.06 | 543 |
-| 10. Total industry (FRED TCU, current vintage) | +0.333 | +0.22 | 543 |
+| 9. Current-vintage dose (P8 CUMFNS 2026-12-07, L = m) | +0.083 | +0.06 | 543 |
+| 10. Total industry (P8 TCU, current vintage) | +0.333 | +0.22 | 543 |
 | 11. wide-49's threshold: hinge above the past 90th percentile of G, beside G | +0.742 | +0.21 | 526 |
 | 12. Knot at the past median of G | +1.169 | +0.81 | 526 |
 | 13. 60-month norm | +2.571 | +1.79 | 543 |

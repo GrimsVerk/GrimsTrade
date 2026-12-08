@@ -68,7 +68,7 @@ US (Shiller, monthly D/P 1871-01..2023-06, E/P 1871-01..2023-06): December D/P a
 | bill_rate | 1870-2020 | - | 1870-2020 | 1870-2020 | 1870-2020 | 1876-2020 | 1870-2020 | 1870-2020 | 1870-2020 |
 | bond_tr | 1900-2020 | - | 1900-2020 | 1870-2020 | 1870-2020 | 1881-2020 | 1870-2020 | 1871-2020 | 1871-2020 |
 
-## publisher A share price indices (monthly averages, ALFRED vintage 2025-11-10)
+## publisher A share price indices (monthly averages, P8 vintage 2025-11-10)
 
 | Series | From | to | Months |
 |---|---|---|---:|

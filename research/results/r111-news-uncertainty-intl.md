@@ -1,6 +1,6 @@
 # R111 `news-uncertainty` outside the US (r111-1; card research/cards/r111-1.md)
 
-Code `research/lib/r111.py`, one real run. Inputs: Baker-Bloom-Davis country news-based EPU indices (`All_Country_Data.xlsx`, CC BY 4.0; cite Baker, Bloom and Davis 2016, the per-country authors listed in the file, and www.PolicyUncertainty.com); Jensen, Kelly and Pedersen (JF 2023) country market returns (CC BY-NC 4.0; statistics only); French factors (source check). No Yahoo file, no FRED / ALFRED file, no network.
+Code `research/lib/r111.py`, one real run. Inputs: Baker-Bloom-Davis country news-based EPU indices (`All_Country_Data.xlsx`, CC BY 4.0; cite Baker, Bloom and Davis 2016, the per-country authors listed in the file, and www.PolicyUncertainty.com); Jensen, Kelly and Pedersen (JF 2023) country market returns (CC BY-NC 4.0; statistics only); French factors (source check). No Yahoo file, no P8 file, no network.
 
 ## Dry run (as pushed before the real run)
 

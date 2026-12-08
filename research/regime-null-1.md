@@ -27,7 +27,7 @@ designs (W86's, W58's, #248's W46 shape), with planted nulls:
 
 1. **W86's lean is the pre-window dose meeting the crisis rows** (card's reading: true). Before
    the gate window (102 report weeks, 2006-06 .. 2008-08) the dose sat **+3.28 SD** above its
-   gate-row mean (leveraged funds far less short in VIX futures before the crisis); the shifted
+   gate-row mean (leveraged funds far less short in US equity implied-volatility index (P10 a) futures before the crisis); the shifted
    calendars pair those doses with the crash and rebound rows. On the 77 rows before 2010-09 the
    shifted median is -1.55 (38 of 40 negative); on the 771 rows from 2010-09 it is +0.59. With
    the dose kept inside the window (F1) the median is -0.34 and W86's true t ranks 25 of 41

@@ -137,7 +137,7 @@ seven-country panel; any "tradable term-premium level" outcome built from monthl
 
 ## Data size
 
-No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via ALFRED).
+No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via P8 vintage).
 Runtime 17 seconds (9 cells x 1,041 fits: the true fit, 40 shifted, 1,000 shared-phase).
 
 ## Follow-up ideas (not run)

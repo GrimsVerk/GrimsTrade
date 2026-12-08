@@ -1,10 +1,14 @@
-"""insure-4 (research/lib/insure4.py): PPUT while `tsmom12` is in, bills while out.
+"""insure-4 (research/lib/insure4.py): protective-put index (P10 g) while `tsmom12` is in, bills
+while out.
 
-- While in, the rule earns PPUT's level-to-level return; while out, bills; 2 bps a side per
+- While in, the rule earns protective-put index (P10 g)'s level-to-level return; while out, bills; 2
+bps a side per
   switch.
-- With the plain total return in place of PPUT it is exactly `tsmom12` (insure-3's series).
+- With the plain total return in place of protective-put index (P10 g) it is exactly `tsmom12`
+(insure-3's series).
 - No look-ahead: changing every S&P 500 price after a decision Friday leaves the rule's
-  positions and returns through the next Friday unchanged; PPUT's later levels never move a
+  positions and returns through the next Friday unchanged; protective-put index (P10 g)'s later
+  levels never move a
   position.
 - The paired bootstrap is deterministic and zero for identical series.
 """
@@ -65,14 +69,16 @@ def _level(n: int) -> list[float]:
     return out
 
 
-def test_protected_switches_between_pput_and_bills(ins: ModuleType) -> None:
+def test_protected_switches_between_protput_and_bills(ins: ModuleType) -> None:
     np = pytest.importorskip("numpy")
     pos = np.array([0.0, 1.0, 1.0, 0.0, 0.0])
     r_in = np.array([0.0, 0.01, -0.02, 0.03, 0.04])
     rf = np.array([0.0, 0.001, 0.001, 0.001, 0.001])
     got = ins.protected(pos, r_in, rf, 0.0002)
     assert got[0] == 0.0
-    assert got[1] == pytest.approx(0.01 - 0.0002)  # switch in: PPUT's return, one side's cost
+    assert got[1] == pytest.approx(
+        0.01 - 0.0002
+    )  # switch in: protective-put index (P10 g)'s return, one side's cost
     assert got[2] == pytest.approx(-0.02)
     assert got[3] == pytest.approx(0.001 - 0.0002)  # switch out: bills, one side's cost
     assert got[4] == pytest.approx(0.001)
@@ -91,7 +97,7 @@ def test_equals_tsmom12_with_total_return_and_no_lookahead(ins: ModuleType) -> N
     assert np.array_equal(pos, pos2)
     assert 0 < pos.sum() < len(pos) - 252
     assert np.allclose(got[1:], (tr + (1 - pos) * rf)[1:])  # = insure-3's tsmom12 at bills
-    # a PPUT-like series that differs from the index
+    # a protective-put-like series that differs from the index
     r_pp = bar * 0.7 - 0.0001 * np.cos(np.arange(len(lv)))
     r_pp[0] = 0.0
     base, bpos = ins.rule_from_level(days, lv, r_pp, rf)
@@ -106,7 +112,7 @@ def test_equals_tsmom12_with_total_return_and_no_lookahead(ins: ModuleType) -> N
         r2, p2 = ins.rule_from_level(days, lv2, r_pp, rf)
         assert np.array_equal(p2[: nxt + 1], bpos[: nxt + 1])
         assert np.allclose(r2[: nxt + 1], base[: nxt + 1])
-        # later PPUT levels never move a position
+        # later protective-put index (P10 g) levels never move a position
         r_pp2 = r_pp.copy()
         r_pp2[cut + 1 :] = -0.05
         _, p3 = ins.rule_from_level(days, lv, r_pp2, rf)

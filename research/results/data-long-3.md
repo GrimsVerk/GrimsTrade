@@ -132,7 +132,7 @@ Damodaran's T-bond return, 1963-2024): corr 0.988, mean gap
 | DE | INTDSRDEM193N: 1950-01..1959-12; IR3TIB01DEM156N: 1960-01..2025-09 |
 | EZ | IR3TIB01EZM156N: 1994-01..2025-09 |
 
-## Coverage of the cached ALFRED files (vintage 2025-11-10, cut at 2025-10-31)
+## Coverage of the cached P8 vintage files (vintage 2025-11-10, cut at 2025-10-31)
 
 | Series | First | Last | Observations |
 |---|---|---|---:|

@@ -45,7 +45,7 @@ earlier size study (gate-null-2 #207, gate-null-4/5/6, common-dose-size-1 #317, 
 
 ## Data and code
 
-No download. Desktop cache as wide-51 used it (ALFRED `INDPRO` vintages and the French factor
+No download. Desktop cache as wide-51 used it (P8 vintage `INDPRO` vintages and the French factor
 files, monthly and daily, all cached 2026-11-12). Code `research/lib/variancenull1.py` (pure
 functions plus a run script; imports `wide51`, `wide28`, `shiftwave1`, `gatenull2`), offline
 tests `tests/test_variancenull1.py`, pushed before the first draw.

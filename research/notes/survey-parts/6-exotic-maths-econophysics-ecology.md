@@ -109,7 +109,7 @@ I found no daily-frequency, time-ordered, after-cost test of signature features 
 - URL: https://arxiv.org/abs/1703.04385 (journal DOI on the page: 10.1016/j.physa.2017.09.028, Physica A)
 - Sample: daily log returns of S&P 500, DJIA, NASDAQ, Russell 2000, 23 Dec 1987 to 8 Dec 2016 (7,301 trading days).
 - Method: each window of w = 50 (also 100) days gives a cloud of w points in 4 dimensions; Rips filtration; 1-dimensional persistence (loops); persistence landscape; its L1 and L2 norms as a daily series. Then, following Guttal et al. (F2 below), variance, low-frequency spectral density and lag-1 autocorrelation of the norm series on a 500-day rolling window, examined over the 250 trading days before each crash.
-- Headline numbers: low-frequency spectral density of the norm series rises over the 250 days before 10 Mar 2000 and 15 Sep 2008 with Kendall tau 0.89 and 1.00. Lag-1 autocorrelation shows no trend. For VIX on the same procedure: declining variability before 2000, tau 0.89 before Lehman.
+- Headline numbers: low-frequency spectral density of the norm series rises over the 250 days before 10 Mar 2000 and 15 Sep 2008 with Kendall tau 0.89 and 1.00. Lag-1 autocorrelation shows no trend. For US equity implied-volatility index (P10 a) on the same procedure: declining variability before 2000, tau 0.89 before Lehman.
 - The critique is in the paper itself: in their Monte Carlo test with four white-noise series, the average L1 and L2 norms are linear in the noise variance, and the authors write that scaling the data by F multiplies the landscape area by F², "hence ... the values of the Lp-norms are proportional to the variance". They also state they do not claim the simulated models represent how crises occur.
 - Other limits: two crash dates, both chosen in hindsight; no false-alarm count; no out-of-sample test; no trading rule.
 - For our setup: replicating needs only w = 50, d = 6 assets, H1, L1 norm. The decisive check is whether the norm has any link to forward risk after controlling for average realised variance and mean pairwise correlation, or after standardising each asset by trailing volatility before building the cloud.
@@ -151,7 +151,7 @@ No out-of-sample, after-cost test of a TDA de-risking signal exists in what I fo
 
 ### D2. Dimpfl & Peter (2013), "Using transfer entropy to measure information flows between financial markets" `[not opened: from search summary of the abstract]`
 - Studies in Nonlinear Dynamics & Econometrics 17(1), 85-102. DOI from search: 10.1515/snde-2012-0044. Working-paper listing seen in search: https://econpapers.repec.org/RePEc:zbw:sfb649:sfb649dp2012-051 (not opened).
-- Claim per the summary: transfer entropy with a bootstrap for inference, applied to CDS vs corporate bond markets and to VIX vs iTraxx, before, during and after the crisis. Descriptive information-flow results, not a trading test.
+- Claim per the summary: transfer entropy with a bootstrap for inference, applied to CDS vs corporate bond markets and to US equity implied-volatility index (P10 a) vs iTraxx, before, during and after the crisis. Descriptive information-flow results, not a trading test.
 
 ### D3. Jang, Yi, Kim, Ahn (2019), "Information flow between Bitcoin and other investment assets" `[opened: full text]`
 - URL: https://www.mdpi.com/1099-4300/21/11/1116 (Entropy 21(11), 1116; text read through the Europe PMC copy of PMC7514459)
@@ -244,8 +244,8 @@ Beyond D6 I found no out-of-sample, after-cost study of a Hurst-based momentum/m
 
 ### F3. Diks, Hommes, Wang (2019), "Critical slowing down as an early warning signal for financial crises?" `[opened: full text of the 2015 working-paper version]`
 - URL (working paper, opened): https://cendef.uva.nl/binaries/content/assets/subsites/amsterdam-school-of-economics/amsterdam-school-of-economics-research-institute/cendef/working-papers-2015/tipping.pdf ; published in Empirical Economics 57(4), 1201-1228, DOI 10.1007/s00181-018-1527-3 (publisher page not opened).
-- Sample: daily S&P 500, NASDAQ, Hang Seng (a commercial database, May 1986 to May 2011), TED spread, VIX. Windows of 80 to 500 days before each event; rolling window half the sample; detrending bandwidth 10 (20 as a check).
-- Kendall tau for AR(1) / ACF(1) / variance (working-paper Table 2 and figures): 1987 S&P 500: 0.718 / 0.685 / 0.259. 2000 NASDAQ: 0.501 / 0.478 / 0.343. 2008 S&P 500: -0.503 / -0.470 / +0.354. 2008 TED spread: 0.699 / 0.705 / -0.441. 1997 Hang Seng: all three positive, between about 0.33 and 0.46. VIX 2008: 0.463 / 0.446 / -0.149 (variance not significant).
+- Sample: daily S&P 500, NASDAQ, Hang Seng (a commercial database, May 1986 to May 2011), TED spread, US equity implied-volatility index (P10 a). Windows of 80 to 500 days before each event; rolling window half the sample; detrending bandwidth 10 (20 as a check).
+- Kendall tau for AR(1) / ACF(1) / variance (working-paper Table 2 and figures): 1987 S&P 500: 0.718 / 0.685 / 0.259. 2000 NASDAQ: 0.501 / 0.478 / 0.343. 2008 S&P 500: -0.503 / -0.470 / +0.354. 2008 TED spread: 0.699 / 0.705 / -0.441. 1997 Hang Seng: all three positive, between about 0.33 and 0.46. US equity implied-volatility index (P10 a) 2008: 0.463 / 0.446 / -0.149 (variance not significant).
 - Conclusion (published abstract): evidence for critical slowing down before Black Monday 1987; mixed or insignificant for the later crises.
 - Critique: the analysed window ends at a crash date known in hindsight and is as short as 200 days; signs flip between series for the same crisis (2008). Together with F2, the autocorrelation half of the ecology toolkit does not carry over to markets.
 

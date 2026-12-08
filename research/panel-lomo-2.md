@@ -7,7 +7,7 @@ new verdict, no count change, no adoption decision. Card:
 `research/lib/panellomo2.py` (pushed before the first run, 267e91a; w54-lomo-1's statistics
 re-implemented from main, not stacked on #280), tests `tests/test_panellomo2.py` (5, offline;
 the FWL split sums to the OLS slope). Results: [`results/panel-lomo-2.md`](results/panel-lomo-2.md)
-(the card's one run, 20:22 UTC). No download (0 bytes): cached ALFRED and IHPD files and French
+(the card's one run, 20:22 UTC). No download (0 bytes): cached P8 vintage and IHPD files and French
 returns through `gatenull5.load_real`, `houseval1`, `panelepisodes1.load_w55`, `hhcredit1`
 (imported, not edited). All three gates reproduce their records exactly (W53 t -2.71, median
 -0.91, SD 1.20, rank 1, 3,114 rows; W56 -2.24, -1.21, 0.77, 11, 2,615; W55 -1.37, -0.74, 0.55,

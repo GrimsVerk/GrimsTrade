@@ -3,9 +3,9 @@
 Lane `wide-51` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (09:20-09:33 UTC; pushed 8f7d697 at 09:33:55 UTC; its first time stamp, "09:32-09:55", was a slip, fixed before any number), **before
 any price, return, variance, dose or dose-outcome number was read or computed**. What had been
 read: the coverage of three cached files (first and last dates and counts only, no value): the
-ALFRED vintage files of `UNRATE` (801 vintages 1960-03-15 .. 2026-11-06, observations 1948-01 ..
+P8 vintage files of `UNRATE` (801 vintages 1960-03-15 .. 2026-11-06, observations 1948-01 ..
 2026-10) and `INDPRO` (1,224 vintages 1927-01-26 .. 2026-10-16, observations 1919-01 .. 2026-09),
-cached 2026-11-12 under `fred/api/vintages/`, and the French daily factor file cached
+cached 2026-11-12 under `<P8>/api/vintages/`, and the French daily factor file cached
 2026-11-12 (days 1926-07-01 .. 2026-09-30; read to 2025-10 only). Gate ids **W82** and **W83**
 (reserved by the lead; W81 is wide-50's, PR #341, open).
 
@@ -50,7 +50,7 @@ quantity of risk rather than its price.
   (predicted b < 0). Practitioner source: "Growth-Trend Timing" (P. Livermore, 2016, US data
   1930s-2016, unemployment above its 12-month average confirming a price below its 10-month
   average) `[memory]`; finance twins: fundamental against non-fundamental price falls (Cutler,
-  Poterba and Summers 1989) `[memory]`. Dose: `UNRATE` as known (ALFRED vintage of the
+  Poterba and Summers 1989) `[memory]`. Dose: `UNRATE` as known (P8 vintage of the
   month-end). Outcome: French Mkt-RF. **Gated as W82.**
 - **M2 `slow-variance-load`** (numerical analysis: a multigrid solver adds a coarse-grid
   correction because smooth error components are invisible to fine-grid relaxation; finance
@@ -60,37 +60,37 @@ quantity of risk rather than its price.
   industrial production has grown less over the past year, the market's realised variance over
   the next three months is higher than its own past variance predicts** (predicted b < 0 on
   growth). For the live book this is a risk dial input (own-vol sizing), not a return forecast.
-  Dose: twelve-month log growth of `INDPRO` as known (ALFRED). Outcome: log realised variance of
+  Dose: twelve-month log growth of `INDPRO` as known (P8 vintages). Outcome: log realised variance of
   daily French Mkt-RF. **Gated as W83.**
 - **M3 `regional-transport`** (optimal transport: the Wasserstein-1 distance between this year's
   and last year's cross-state distribution of unemployment rates measures how much regional
   labour has to move). Claim: high regional reallocation is reallocation risk, a higher premium
-  (b > 0). Dose: 50 FRED state unemployment series (current vintage). Outcome: Mkt-RF, 12 months.
+  (b > 0). Dose: 50 P8 state unemployment series (current vintage). Outcome: Mkt-RF, 12 months.
 - **M4 `macro-depth`** (computational geometry: Mahalanobis / Tukey depth of a point in a
   cloud). Claim: when the as-known macro vector (unemployment change, production growth,
   inflation, payroll growth) sits far outside its ten-year cloud, the state is unfamiliar and
-  the premium is higher (b > 0). Dose: depth of the ALFRED vector. Outcome: Mkt-RF, 12 months.
+  the premium is higher (b > 0). Dose: depth of the P8 vintage vector. Outcome: Mkt-RF, 12 months.
 - **M5 `policy-hysteresis`** (glaciology: an ice sheet advanced by forcing retreats along a
   different path; hysteresis loop). Claim: when the policy rate sits far below its own five-year
   maximum, policy is on its retreat branch and risk assets earn more. Dose: DFF minus its
   five-year max. Outcome: Mkt-RF.
 - **M6 `backlog-half-life`** (nuclear physics: decay of a stock at a constant rate; the backlog's
   half-life is unfilled orders over shipments). Claim: a long backlog is a demand cushion, lower
-  risk and a lower premium (b < 0). Dose: Census M3 unfilled orders / shipments (FRED
+  risk and a lower premium (b < 0). Dose: Census M3 unfilled orders / shipments (P8
   `AMTMUO`, `AMTMVS`, 1992 on). Outcome: Mkt-RF, 12 months.
 - **M7 `stick-slip-inflation`** (tribology: static friction holds until stress passes a
   threshold, then the surface slips). Claim: when flexible-price inflation runs ahead of
   sticky-price inflation, stress builds on sticky prices that will slip later, an inflation
   risk for nominal bonds (b < 0 on the 10-year bond's excess return). Dose: Atlanta Fed
-  flexible minus sticky CPI (FRED, 1967 on). Outcome: 10-year bond excess, 12 months.
+  flexible minus sticky CPI (P8, 1967 on). Outcome: 10-year bond excess, 12 months.
 - **M8 `currency-hoard`** (archaeology: coin hoards are buried in times of insecurity; hoard
   counts date wars and unrest). Claim: when households and firms hold more currency than trend,
   fear is high and the premium is high (b > 0). Dose: growth of currency in circulation
-  (FRED `CURRCIR`) against its five-year mean. Outcome: Mkt-RF, 12 months.
+  (P8 `CURRCIR`) against its five-year mean. Outcome: Mkt-RF, 12 months.
 - **M9 `delinquency-percolation`** (percolation theory: a giant cluster appears when the share
   of occupied sites passes a threshold). Claim: when the share of loan categories (cards,
   mortgages, business, commercial real estate) whose delinquency rate is above its own norm
-  passes a threshold, credit stress has become systemic; returns are lower. Dose: FRED
+  passes a threshold, credit stress has become systemic; returns are lower. Dose: P8
   delinquency rates (1985-1991 on, quarterly). Outcome: Mkt-RF.
 - **M10 `granular-share`** (allometry / scaling laws: Zipf exponents; the granular hypothesis,
   Gabaix 2011 `[memory]`). Claim: when payroll growth is concentrated in few industries (high
@@ -133,12 +133,12 @@ Gate order follows the reserved ids (W82 first). Priors that the gate passes: M1
 
 ## Data (cached on the desktop; no download needed)
 
-- ALFRED `UNRATE` vintages (FRED API JSON, cached 2026-11-12; `realtime_start` / `realtime_end`
+- P8 vintage `UNRATE` vintages (P8 API JSON, cached 2026-11-12; `realtime_start` / `realtime_end`
   per observation). A value is read as known at a month-end if that day lies inside its real-time
   period. Before the first vintage (1960-03-15) the first vintage's values count as public
   (protocol's macro as-of rule: values older than a series' first vintage take the first
   vintage's value); used only by shifted placebo doses, never by a gate row.
-- ALFRED `INDPRO` vintages (same file type, from 1927-01-26).
+- P8 vintage `INDPRO` vintages (same file type, from 1927-01-26).
 - French daily and monthly factors (cached 2026-11-12), Mkt-RF and RF, read to 2025-10.
 - Today's revised series (shown cells only): the latest observation of each date in the same
   vintage files.

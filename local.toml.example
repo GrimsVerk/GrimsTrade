@@ -29,4 +29,4 @@ env_file = "~/.config/grimstrade/marketdata.env"
 # in the private registry), in a file in the private folder. Read by `grimstrade.desktop ledger`.
 config_file = "/path/to/private/grimstrade/marketdata-config.json"
 
-# [fred] is gone: FRED/ALFRED are retired as a data source (fred-exit-1, DECISIONS 2026-12-08).
+# [p8] is gone: P8 are retired as a data source (p8-exit-1, DECISIONS 2026-12-08).

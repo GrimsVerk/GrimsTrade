@@ -2,7 +2,7 @@
 research/cards/wide-31.md and research/cards/wide-31b.md).
 
 W48: does the US market earn less in the twelve months after fast real inventory growth? Dose:
-yoy log growth of BEA real manufacturing and trade inventories (FRED INVCMRMTSPL) minus its mean
+yoy log growth of BEA real manufacturing and trade inventories (P8 INVCMRMTSPL) minus its mean
 over the previous 60 months. Row m enters at the end of m+3; outcome French Mkt-RF m+4 .. m+15.
 
 W49: does it earn less after a wave of new commercial banks? Dose: ln(1 + twelve-month count of
@@ -34,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import acf1, null_stats, parse_factors, ym  # noqa: E402
 from wide27 import mi as mi  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
@@ -43,7 +43,7 @@ from wide30 import detrend, reindex  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-INVENTORY = "wide-31/fred/2026-12-02/INVCMRMTSPL.csv"
+INVENTORY = p8path("wide-31/<P8>/2026-12-02/INVCMRMTSPL.csv")
 FDIC_DIR = "wide-31/fdic/2026-12-02"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
@@ -54,8 +54,8 @@ N_SURR = 40
 COMMERCIAL = frozenset({"N", "NM", "SM"})
 
 
-def parse_fred(text: str, last: int = LAST) -> dict[int, float]:
-    """Month index -> value from a fredgraph.csv (date, value); blanks and '.' skipped."""
+def parse_p8(text: str, last: int = LAST) -> dict[int, float]:
+    """Month index -> value from a P8 graph CSV (date, value); blanks and '.' skipped."""
     out: dict[int, float] = {}
     for row in csv.reader(io.StringIO(text)):
         if len(row) < 2 or not row[0][:4].isdigit():
@@ -149,7 +149,7 @@ def main(gate: str) -> None:  # pragma: no cover - needs the cache
         lag, seed, name, gid = 2, 2748, "inventory-build", "W48"
         rows_card = (mi(1991, 1), mi(2024, 7))
         rep_card = (mi(1973, 1), mi(1989, 12))
-        inv = parse_fred((root / INVENTORY).read_text())
+        inv = parse_p8((root / INVENTORY).read_text())
         src = f"INVCMRMTSPL months {ym(min(inv))} .. {ym(max(inv))}: {len(inv)}"
         base = w48_dose(inv)
         alt["Quarterly-growth dose ln I(m) - ln I(m-3), detrended"] = reindex(w48_dose(inv, 3), lag)

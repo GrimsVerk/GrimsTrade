@@ -3,7 +3,7 @@ any number: research/cards/wide-51.md).
 
 W82: inside the months when the US market's 12-month total return is negative (the `tsmom12`
 state at the entry date), French Mkt-RF over m+2 .. m+4 on U(m) = the as-known unemployment rate
-minus its own 12-month mean (ALFRED vintage of the end of m+1); controls c12, c1, rv; NW 3 over
+minus its own 12-month mean (P8 vintage of the end of m+1); controls c12, c1, rv; NW 3 over
 calendar months. Predicted b < 0.
 
 W83: ln realised variance of daily Mkt-RF over m+2 .. m+4 on G(m) = 12-month log growth of
@@ -33,13 +33,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-VINT_DIR = "fred/api/vintages"
+VINT_DIR = p8path("<P8>/api/vintages")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 LAST = mi(2025, 10)  # last return month (train)
@@ -57,7 +57,7 @@ Rows = dict[int, tuple[float, dict[str, float]]]
 INF_DAY = date(9999, 12, 31).toordinal()
 
 
-# --- vintages (FRED API JSON with real-time periods) ---
+# --- vintages (P8 API JSON with real-time periods) ---
 
 
 @dataclass(frozen=True)
@@ -396,7 +396,7 @@ def report(
         f"# {g.gid} `{g.name}`: results",
         "",
         "Card: `research/cards/wide-51.md`. Code: `research/lib/wide51.py`. One real run. Inputs:",
-        "desktop cache (ALFRED vintages cached 2026-11-12, French factors cached 2026-11-12).",
+        "desktop cache (P8 vintages cached 2026-11-12, French factors cached 2026-11-12).",
         "",
         *[f"- {h}" for h in g.head],
         f"- **Gate: b {res['b']:+.4f} {unit} per unit of the dose "

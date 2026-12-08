@@ -152,7 +152,7 @@ bar; nothing is selected, nothing changes in the live rule.
 
 - trend-where can be closed: its open worst-loss question now has an answer on gold (deeper,
   three episodes) and none possible on US 10y bonds (the switch never fires on 1954-2024).
-- If a third non-stock slot is wanted: retry FRED (`PPIACO` all-commodity index 1913-, timed out
+- If a third non-stock slot is wanted: retry P8 (`PPIACO` all-commodity index 1913-, timed out
   from this machine on 2026-11-18) and run `where-vol` on it unchanged, card first.
 - Loaders for the paper book: Shiller bond from 1953-04 and datahub gold from 1971-01 are usable
   as monthly stress histories, with the one-month gap; neither is a substitute for daily data.

@@ -31,13 +31,13 @@ D/E**. No lottery, consumer-credit, bankruptcy-filing or fund-flow mechanism fou
 **Timing and disclosure.** The candidates were scored 08:35-08:37 UTC in the lane's working
 notes; only the card (`cards/wide-30.md`, commit 50f0613, 08:37:18 UTC) was pushed before the
 run, so only the card proves that the choice and the rule came before any number. This table
-was written after the run. Before the card: a FRED request for Q2 (no connection from the
+was written after the run. Before the card: a P8 request for Q2 (no connection from the
 script; nothing read) and the cache listing.
 
 | # | Mechanism (field) | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Prior |
 |---:|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---:|
 | Q1 `payout-ratio` | D/E high = earnings temporarily low, a premium (accounting; Lamont 1998 `[memory]`) | pass (b) | with controls | 1 | 2 | 0 (published) | 1 (monthly 1871-2023) | 1 | 1 | -1 | **5** | 5% |
-| Q2 `card-credit` | revolving credit growth as stretched households (household finance) | pass (b) | with controls | 1 | 1 | 0 | 1 | 1 | 1 | -1 | 4 | **data blocked** (FRED: no connection from the script; latest vintage revised) |
+| Q2 `card-credit` | revolving credit growth as stretched households (household finance) | pass (b) | with controls | 1 | 1 | 0 | 1 | 1 | 1 | -1 | 4 | **data blocked** (P8: no connection from the script; latest vintage revised) |
 | Q3 `jackpot-speculation` | big lottery jackpots pull retail gamble demand from lottery stocks (gambling economics) | pass (a) | pass | 1 | 1 | 0 | **0** at index level (lottery-type stocks only) | 1 | 1 | 0 | - | filtered (reach, no keyless jackpot history) |
 | Q4 `bankruptcy-filings` | business filing waves as distress premium (bankruptcy law) | pass (b) | with controls | 1 | 1 | 0 | 0 (quarterly PDF tables, no script-readable monthly series) | 1 | 1 | -1 | - | filtered (data) |
 | Q5 `fund-flows` | equity fund outflows as forced selling (asset management) | pass (b) | fail without strong controls (flows chase returns) | 1 | 1 | 0 | 0 (P7 monthly data under terms, not keyless) | 0 | 1 | -1 | - | filtered (data, F2) |
@@ -121,5 +121,5 @@ candidate scored but not gated).
 
 1. **Do not redo W47** with other windows, doses or horizons: the gate failed, and the only
    sign comes from the 2008-09 earnings collapse.
-2. **Q2 `card-credit`** stays parked: the script had no connection to FRED tonight; a later
-   lane with FRED access (and ALFRED vintages for the revisions) could reopen it.
+2. **Q2 `card-credit`** stays parked: the script had no connection to P8 tonight; a later
+   lane with P8 access (and P8 vintages for the revisions) could reopen it.

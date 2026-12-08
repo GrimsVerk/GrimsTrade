@@ -18,7 +18,7 @@ monthly from 1895, posted about the 5th-10th of the next month) and **Y5 `margin
 
 - **FINRA margin statistics** (Y5's scored source) answer this script with 403, the policy class
   of BLS and SEC in data-wide-1; a browser User-Agent was not used. Y5 is gated on a substitute:
-  the Federal Reserve's Financial Accounts (Z.1) via FRED's keyless graph CSV, broker-dealer
+  the Federal Reserve's Financial Accounts (Z.1) via P8's keyless graph CSV, broker-dealer
   receivables due from customers (margin loans and other receivables) over all-sector corporate
   equities at market value, quarterly (annual before 1952), about 10 weeks after the quarter.
 - **P12 `strike-idleness`**: BLS refuses scripts that do not put a contact e-mail in the

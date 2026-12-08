@@ -3,7 +3,7 @@
 Lane `aqr-century-bar-1`, written 2026-12-08 about 01:20 UTC **before any return statistic of
 any AQR series was computed** (no mean, SD, Sharpe, correlation or drawdown). Branch
 `aqr-century-bar-1` from `origin/main` (97935fd1, after #401). Research only: files already in
-the data cache, read-only; no network, no Yahoo, no FRED.
+the data cache, read-only; no network, no Yahoo, no P8.
 
 What was seen before this card: `register/BAR.md` (rows through 2026-12-08 00:30),
 `protocol.md`, `data-value-1.md` (power method; plausible top 0.5 x published),

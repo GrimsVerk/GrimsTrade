@@ -31,6 +31,7 @@ MANUAL, RECT = "pubd-manual", "pubd-rect"  # stand-ins for the private registry'
 def folders(m: ModuleType, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(m.snaps, "p15_manual_dir", lambda: MANUAL)
     monkeypatch.setattr(m.ed, "rect_dir", lambda: RECT)
+    monkeypatch.setattr(m.snaps, "p15_file", lambda sid: sid)  # files named by label here
 
 
 def _write(root: Path, sid: str, vals: dict[tuple[int, int], float], folder: str) -> None:
@@ -71,7 +72,8 @@ def test_copies_that_differ_are_refused(m: ModuleType, tmp_path: Path) -> None:
 
 
 def test_smoothed_series_is_refused(m: ModuleType, tmp_path: Path) -> None:
-    # a slow smooth wave, like Macaulay's graduated curve (m11005a): lag-1 acf near 1
+    # a slow smooth wave, like Macaulay's graduated curve (US railroad stock price index, smoothed
+    # (P15 b)): lag-1 acf near 1
     vals = {ym: 20.0 * math.exp(0.2 * math.sin(i / 10)) for i, ym in enumerate(_months(1857, 1870))}
     _write(tmp_path, m.SID, vals, MANUAL)
     with pytest.raises(ValueError, match="smoothed"):

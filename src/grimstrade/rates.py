@@ -35,7 +35,7 @@ TREASURY_URL = (
 )
 # The bank discount rate, the convention ^IRX quoted (not the coupon-equivalent yield beside it).
 TREASURY_COLUMN = "13 WEEKS BANK DISCOUNT"
-# The fallback: the Fed's H.15 release file (the Board's own site, not FRED: FRED's terms forbid
+# The fallback: the Fed's H.15 release file (the Board's own site, not P8: P8's terms forbid
 # scraping and storing; not the Data Download Program, retired by July 2027). One zip with the
 # release's whole history (about 4 MB), asked for only when the Treasury lacks a settled session.
 H15_URL = "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip"

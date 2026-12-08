@@ -2,7 +2,7 @@
 
 Lane `aqr-century-bar-1`, 2026-12-08 (UTC). Branch `aqr-century-bar-1` from `main` 97935fd1,
 PR #421. Research only, CPU, no network: two cached AQR workbooks, 0 bytes downloaded, no Yahoo
-or FRED request. Licensed data (AQR data library: local research use, no redistribution): code
+or P8 request. Licensed data (AQR data library: local research use, no redistribution): code
 read the files; this record and the results show statistics only; no raw row was printed,
 logged or committed.
 

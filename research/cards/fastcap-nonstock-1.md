@@ -50,7 +50,7 @@ insure-jstbonds-1 (#225) cannot host the forecast and are **not used**.
 **Test set `ns26` (deciding), 26 series, each from its own first day to 2025-10-31:**
 
 - `usb3` (3): pooled-2's US Treasury 2, 10 and 30-year constant-maturity bonds, total return in
-  excess of the 3-month bill, from ALFRED daily yields (`pooled2.load_bonds`, unchanged).
+  excess of the 3-month bill, from P8 vintage daily yields (`pooled2.load_bonds`, unchanged).
 - `fx8` (8): pooled-2's floating currencies against the US dollar (JPY, GBP, CHF, CAD, AUD, NZD,
   SEK, NOK), long the foreign currency, spot plus the monthly short-rate carry, from 1973-03
   (`pooled2.load_fx_daily`, unchanged; the level the sleeve holds is the carry-inclusive excess).

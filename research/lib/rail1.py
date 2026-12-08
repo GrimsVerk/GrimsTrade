@@ -4,11 +4,13 @@
     uv run --with xlrd python research/lib/rail1.py run [--log]
 
 Card: research/cards/rail-1.md (with its amendment). Data: publisher D (private dataset P15)
-series m11005 (Macaulay 1938, American railroad stock prices, 01/1855-), read from
-the pinned hand download `<cache_root>/<snaps.p15_manual_dir()>/m11005.dat` (the host
+series US railroad stock price index, raw (P15 a) (Macaulay 1938, American railroad stock prices,
+01/1855-), read from
+the pinned hand download `<cache_root>/<snaps.p15_manual_dir()>/P15 a's data file` (the host
 disallows scripts; rail-2). The own-vol path reads the byte-identical copy in
 `<cache_root>/<e4indep1_data.rect_dir()>/` through the shared `e4indep1_data.p15`; both must carry
-`SHA256`. The cached m11005a is a smoothed curve (lag-1 acf +0.96) and is refused by
+`SHA256`. The cached US railroad stock price index, smoothed (P15 b) is a smoothed curve (lag-1 acf
++0.96) and is refused by
 `check_raw`. Only levels 1857-01 (FIRST_YM, P15 doc: 1855-1856 are an unreliable unweighted
 splice) to 1870-12 are used (card addendum `cards/rail-2.md`).
 
@@ -41,11 +43,12 @@ import ownvolindep1 as ov  # noqa: E402
 import snaps  # noqa: E402
 
 IDEA = "rail-1"
-SID = "m11005"  # raw index; m11005a is Macaulay's smoothed curve (refused)
+# raw index; the smoothed index (P15 b) is Macaulay's smoothed curve (refused)
+SID = "US railroad stock price index, raw (P15 a)"
 MAX_ACF1 = 0.80  # a raw monthly index (even time-averaged: Working 0.25, Schwert 0.40) is far below
 FIRST_YM = iu.ym(1857, 1)  # publisher D doc: 1855-1856 an unweighted splice, "not ... reliable"
 LAST_YM = iu.ym(1870, 12)  # US stocks are scored from 1871 on (Shiller, JST)
-SHA256 = "c6f03bd300314baa73b3bedebfa38ef74777cda24289f1791a1bdfa8006c6a7a"  # m11005.dat
+SHA256 = "c6f03bd300314baa73b3bedebfa38ef74777cda24289f1791a1bdfa8006c6a7a"  # P15 a's data file
 GAP = 1  # time-averaged prices (Schwert 1990): e4-indep-1's convention
 OUT = harness.RESEARCH / "results" / "rail-1.md"
 OUT_JSON = harness.RESEARCH / "results" / "rail-1.json"
@@ -68,12 +71,12 @@ def levels(root: Path, last: int = LAST_YM, sid: str = SID, sha: str | None = SH
 
     Read from the pinned hand download; the copy the own-vol path reads (`ed.p15`) must be
     the same file (`sha`: both copies must carry it; None skips the check, tests only)."""
-    path = root / snaps.p15_manual_dir() / f"{sid}.dat"
-    twin = root / ed.rect_dir() / f"{sid}.dat"
+    path = root / snaps.p15_manual_dir() / f"{snaps.p15_file(sid)}.dat"
+    twin = root / ed.rect_dir() / f"{snaps.p15_file(sid)}.dat"
     for p in (path, twin):
         if not p.exists():
             raise FileNotFoundError(
-                f"{p} missing: the CoS browser agent downloads P15 file {sid}.dat (and its doc) "
+                f"{p} missing: the CoS browser agent downloads the file of {sid} (and its doc) "
                 "by hand; the host disallows scripts"
             )
     digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (path, twin)}
@@ -321,7 +324,7 @@ def run(root: Path, log: bool, worlds: int = iu.WORLDS) -> dict[str, object]:
         "# rail-1: crash insurance and own-vol on US railroad stocks 1857-1870",
         "",
         "Card: `cards/rail-1.md`. Written by `lib/rail1.py run`. "
-        "publisher D m11005 (Macaulay 1938), "
+        "publisher D US railroad stock price index, raw (P15 a) (Macaulay 1938), "
         "price index, no dividends, cash at 0. Log points = 100 x natural log, rule minus "
         "holding unless said otherwise.",
         "",

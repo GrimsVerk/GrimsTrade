@@ -49,9 +49,9 @@ def test_drought_dose_is_minus_pdsi_and_change_is_drying() -> None:
     assert ev.drought_change(p) == {13: 4.0}
 
 
-def test_parse_fred_keys_by_quarter_end_month_and_drops_late_quarters() -> None:
+def test_parse_p8_keys_by_quarter_end_month_and_drops_late_quarters() -> None:
     text = "observation_date,X\n2025-01-01,10\n2025-04-01,.\n2025-07-01,30\n2025-10-01,40\n"
-    out = _ev().parse_fred(text, date(2025, 10, 31))
+    out = _ev().parse_p8(text, date(2025, 10, 31))
     assert out == {2025 * 12 + 2: 10.0, 2025 * 12 + 8: 30.0}  # Q4 ends in December: cut
 
 
@@ -83,15 +83,15 @@ def test_fall_is_min_of_return_and_zero() -> None:
 def test_month_end_values_take_the_last_day_with_a_value() -> None:
     ev = _ev()
     text = "observation_date,DGS10\n2025-01-30,4.0\n2025-01-31,.\n2025-02-03,4.5\n2025-11-03,9\n"
-    daily = ev.parse_fred_daily(text, date(2025, 10, 31))
+    daily = ev.parse_p8_daily(text, date(2025, 10, 31))
     assert date(2025, 11, 3) not in daily and date(2025, 1, 31) not in daily
     m = ev.month_end_values(daily)
     assert m == {2025 * 12: 4.0, 2025 * 12 + 1: 4.5}
 
 
-def test_parse_fred_monthly_keys_by_month_and_cuts() -> None:
+def test_parse_p8_monthly_keys_by_month_and_cuts() -> None:
     text = "observation_date,CPI\n2025-09-01,100\n2025-10-01,101\n2025-11-01,102\n"
-    assert _ev().parse_fred_monthly(text, date(2025, 10, 31)) == {
+    assert _ev().parse_p8_monthly(text, date(2025, 10, 31)) == {
         2025 * 12 + 8: 100.0,
         2025 * 12 + 9: 101.0,
     }

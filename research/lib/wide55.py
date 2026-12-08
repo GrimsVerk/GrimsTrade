@@ -2,7 +2,7 @@
 research/cards/wide-55.md).
 
 W90: gold's next-month return ln(G(m+2) / G(m+1)) (datahub monthly average) on the as-known real
-10-year yield R(m) = DGS10 - CPI y/y (ALFRED vintage); controls c1, c12, v12; NW 2. Predicted
+10-year yield R(m) = DGS10 - CPI y/y (P8 vintage); controls c1, c12, v12; NW 2. Predicted
 b > 0.
 
 W91: TLT log return from the first bar >= W+2 to the first bar >= W+30 on D(W) = the Fed's

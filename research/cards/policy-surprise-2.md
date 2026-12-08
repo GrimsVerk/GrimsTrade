@@ -35,8 +35,8 @@ date ranges, the files' own documentation text; no surprise value, no dose-outco
 - Everything else is W105's cached data, read by W105's code unchanged (`research/lib/polsurp1.py`):
   the Treasury daily par yield curve (`snaps.TREASURY_CURVE_PIN`), survey-2's scheduled FOMC
   days (`derived/survey-2/fomc.csv`), French daily (`snaps.FRENCH_PIN`), the cached Yahoo TLT
-  file (`snaps.YAHOO_1D_PIN`, read as it is). **No network request** (no Yahoo, no FRED, no
-  frbsf.org fetch); downloads 0 bytes. No FRED-origin file is read.
+  file (`snaps.YAHOO_1D_PIN`, read as it is). **No network request** (no Yahoo, no P8, no
+  frbsf.org fetch); downloads 0 bytes. No P8-origin file is read.
 
 ## Which surprise is primary (fixed now)
 

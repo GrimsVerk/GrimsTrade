@@ -3,7 +3,7 @@
 Lane `bsv-turnover-1`, 2026-12-08 (UTC). Branch `bsv-turnover-1` from `main` 8ef85805 with
 PR #416 (open) merged in for its code; PR #424. Research only, CPU, no
 network, 0 bytes downloaded, no Yahoo request (existing cached Yahoo files read as they are),
-no FRED/ALFRED file and no module of fred-exit-1's section 5 list. Premia data: Baltussen, G., Swinkels, L., and Van Vliet, P. (2021),
+no P8 file and no module of p8-exit-1's section 5 list. Premia data: Baltussen, G., Swinkels, L., and Van Vliet, P. (2021),
 "Global factor premiums", JFE 142(3), 1128-1154 ("BSV"), dataset CC BY 4.0; the authors ask
 for explicit consent for commercial use, and this is non-commercial research (CoS ruling
 2026-12-08 05:42 UTC: free and open for our use; its files are never committed). Licensed data: code read

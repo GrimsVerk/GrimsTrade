@@ -51,8 +51,8 @@ def drought_change(pdsi: Mapping[int, float]) -> dict[int, float]:
     return {m: pdsi[m - 3] - v for m, v in pdsi.items() if m - 3 in pdsi}
 
 
-def parse_fred(text: str, last: date) -> dict[int, float]:
-    """Quarterly FRED graph CSV (observation_date = first day of the quarter) -> value by the
+def parse_p8(text: str, last: date) -> dict[int, float]:
+    """Quarterly P8 graph CSV (observation_date = first day of the quarter) -> value by the
     month index of the quarter's END month. Quarters ending after `last` and '.' cells are
     left out."""
     out: dict[int, float] = {}
@@ -105,8 +105,8 @@ def fall(r: float) -> float:
 # ---------------------------------------------------------------- R32 replication
 
 
-def parse_fred_daily(text: str, last: date) -> dict[date, float]:
-    """Daily FRED graph CSV -> value by day; '.' cells and days after `last` left out."""
+def parse_p8_daily(text: str, last: date) -> dict[date, float]:
+    """Daily P8 graph CSV -> value by day; '.' cells and days after `last` left out."""
     out: dict[date, float] = {}
     for r in csv.reader(io.StringIO(text)):
         if len(r) < 2:
@@ -121,12 +121,12 @@ def parse_fred_daily(text: str, last: date) -> dict[date, float]:
     return out
 
 
-def parse_fred_monthly(text: str, last: date) -> dict[int, float]:
-    """Monthly FRED graph CSV (first day of the month) -> value by month index; months after
+def parse_p8_monthly(text: str, last: date) -> dict[int, float]:
+    """Monthly P8 graph CSV (first day of the month) -> value by month index; months after
     the month of `last` left out."""
     out: dict[int, float] = {}
     cut = month_index(last)
-    for d, v in parse_fred_daily(text, date.max).items():
+    for d, v in parse_p8_daily(text, date.max).items():
         m = month_index(d)
         if m <= cut:
             out[m] = v

@@ -45,8 +45,8 @@ P12 (`research/wide-20.md`, scored 4, parked on data until 2026-12-07); conventi
   monthly figures are preliminary until final monthly and annual figures are issued in February."
   The BLS home page for the program showed October 2026 (p) on 2026-12-08, November not yet.
   Annual figures: news release in February of Y+1 (2025's on 2026-02-20).
-- **Cached, no download**: French factors monthly and daily (`snaps.FRENCH_PIN`, as wide-59); FRED
-  UNRATE (`fred/api/latest/UNRATE/2026-11-13.json`, cached 2026-11-13) for one shown cell. No
+- **Cached, no download**: French factors monthly and daily (`snaps.FRENCH_PIN`, as wide-59); P8
+  UNRATE (`<P8>/api/latest/UNRATE/2026-11-13.json`, cached 2026-11-13) for one shown cell. No
   Yahoo file is used; **no request to any Yahoo host**.
 
 ## Spent directions and overlap
@@ -131,7 +131,7 @@ unemployment-gap residual is a shown cell.
 6. Without rows 2008-09 .. 2009-06.
 7. Long annual step dose: D_A(m) = ln(1 + A(Y0)) minus the mean of ln(1 + A(Y)) over Y0-10 ..
    Y0-1, Y0 as above (a step series from 1958-02), on rows **1966-09 .. 2025-08** (fit only).
-8. D residualised on the unemployment gap (FRED UNRATE of m-1, today's vintage, minus its mean
+8. D residualised on the unemployment gap (P8 UNRATE of m-1, today's vintage, minus its mean
    over m-120 .. m-1), the residual from one full-sample OLS of D on that gap (a look-ahead in the
    coefficient; shown only).
 

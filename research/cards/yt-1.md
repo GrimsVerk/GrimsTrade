@@ -31,7 +31,7 @@ indexes. A gate never acts on an asset the card does not name; such assets keep 
 decision only (the harness view). "Weekly close" = the last visible daily close of each ISO week;
 "monthly close" = the last close of each *completed* calendar month (a month counts as completed
 from the first bar of the next month). Macro and sentiment series are used from the day after
-they became public (`lib/macro.py`); `UMCSENT` from its ALFRED vintages (first vintage
+they became public (`lib/macro.py`); `US consumer sentiment survey index (P18, P8 copy)` from its P8 vintages (first vintage
 1998-07-31; older months count as public 45 days after the 1st of the month, later than the real
 release). Fear & Greed's value for day `x` (UTC) is used from `x + 1`.
 
@@ -95,7 +95,7 @@ the window's start; stocks often run for years after a new high (1995, 2013).
 
 ## 7. `gap`: stocks near highs while consumers are gloomy (videos 2 and 3)
 
-**Rule (fixed).** Sentiment is low when the latest `UMCSENT` value in the vintage current the day
+**Rule (fixed).** Sentiment is low when the latest `US consumer sentiment survey index (P18, P8 copy)` value in the vintage current the day
 before is at or below the 25th percentile of the previous 240 observations in that vintage (at
 least 120 needed). A stock is near its high when its close is at least 95% of its highest close
 over the last 252 bars. A stock is hostile for 182 days ("6-24 months", shortest end) after any

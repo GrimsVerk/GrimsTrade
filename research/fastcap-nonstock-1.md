@@ -2,7 +2,7 @@
 
 Lane `fastcap-nonstock-1` (DEEPER, Lane queue item 11, open (a)), 2026-12-07 (UTC). Branch
 `fastcap-nonstock-1`, PR #347. Research only: fake money, cached keyless data, no download
-(pooled-2's ALFRED daily Treasury yields, bills and H.10 rates from the data-long-3 cache; 23
+(pooled-2's P8 vintage daily Treasury yields, bills and H.10 rates from the data-long-3 cache; 23
 dividend-adjusted ETF closes copied into the git-ignored `research/data/adj/` from an older lane
 worktree, 9.6 MB), no change to the gym, the daily runner, the scoreboard, the workflows, the live
 strategies or the `own_vol_70` paper book. Nothing after 2025-10-31 read; the held-out year

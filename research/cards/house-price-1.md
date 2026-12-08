@@ -32,17 +32,17 @@ UTC); corp-credit-1 (#258) proposed this lane. Count: one more mechanism and one
   household credit co-move in the big booms (Spain, Ireland, the Nordics around 1990), so W53
   is a prior I cannot unsee; the shown cell "with W53's household dose as a control" separates
   them.
-- `fred.stlouisfed.org/robots.txt` (crawl delay 1 s; `/series`, `fredgraph.csv` allowed) and
-  `alfred.stlouisfed.org/robots.txt` (crawl delay 2 s; `/series`, `alfredgraph.csv` allowed),
+- P8's robots.txt (crawl delay 1 s; `/series`, P8's graph CSV allowed) and
+  P8's robots.txt (crawl delay 2 s; `/series`, P8's vintage CSV allowed),
   read 2026-12-02 14:08 UTC.
-- FRED series page `QUSR628BIS`: "Real Residential Property Prices for United States", BIS,
+- P8 series page `QUSR628BIS`: "Real Residential Property Prices for United States", BIS,
   Index 2010=100, quarterly, not seasonally adjusted (BIS deflates its nominal series by CPI).
-- `fredgraph.csv?id=Q<ISO2>R628BIS` for the 22 markets, curl's default UA, 1.5 s apart: **only
+- `P8 graph CSV?id=Q<ISO2>R628BIS` for the 22 markets, curl's default UA, 1.5 s apart: **only
   first and last observation dates and the row count were printed, no value.** First quarter:
   IT 1947Q1, JP 1955Q1, NZ 1962Q2, GB 1968Q2; AU, BE, CA, CH, DE, DK, FI, FR, IE, NL, NO, SE, US
   1970Q1; ES 1971Q1; HK 1979Q4; AT 1986Q3; MY 1988Q1; SG 1998Q1. Last 2026Q2 for all but JP
   (2025Q4). No gaps (count = span).
-- ALFRED series pages for the 22 ids: **vintages 2014-06-08 .. 2026-10-29 / 2026-11-26 for every
+- P8 vintage series pages for the 22 ids: **vintages 2014-06-08 .. 2026-10-29 / 2026-11-26 for every
   country**; nothing earlier. So the as-known period starts 2014Q2, two years earlier than W53's.
 - JST R6 (cached by data-long-4): header has `hpnom`, `cpi`, `housing_rent_yd`,
   `housing_capgain`, `eq_tr`, `bill_rate`. **Counts only**: country-years with a three-year
@@ -69,10 +69,10 @@ the same domestic boom as equity prices; the gate carries the country's own past
 ## Data (keyless) and dating
 
 - **House prices**: BIS residential property prices, real (CPI-deflated), Index 2010=100,
-  FRED/ALFRED `Q<ISO2>R628BIS`. P(i, q) = value for quarter q.
+  P8 `Q<ISO2>R628BIS`. P(i, q) = value for quarter q.
 - **Decision dates**: the last day of each calendar quarter d.
-- **As-known from 2014Q2**: for d = 2014Q2 .. 2025Q3 the ALFRED vintage known on the last day
-  of d (`alfredgraph.csv`, at most 12 vintage dates per request, 2.5 s apart; vintage dates:
+- **As-known from 2014Q2**: for d = 2014Q2 .. 2025Q3 the P8 vintage known on the last day
+  of d (P8's vintage CSV, at most 12 vintage dates per request, 2.5 s apart; vintage dates:
   2014-06-08, every quarter end 2014Q2 .. 2025Q3, and 2025-11-30); L(i, d) = its last quarter
   with a value.
 - **Before 2014Q2 there are no vintages**: the first vintage (2014-06-08) with a conservative lag
@@ -129,11 +129,11 @@ b > 0, a falling rental yield being a rising price-to-rent).
 
 ## Shown, not gating
 
-- **With W53's household dose as a control** (D_hh from hh-credit-1's cached ALFRED vintages,
+- **With W53's household dose as a control** (D_hh from hh-credit-1's cached P8 vintages,
   W53's dating, rows where both exist): does the price say anything household credit does not?
 - Without rows whose outcome overlaps 2008-2010 (d = 2007Q1 .. 2010Q3).
 - As-known rows only (d = 2014Q2 .. 2024Q3).
-- Latest-vintage dose (ALFRED 2025-11-30), L = d - 2 for every d.
+- Latest-vintage dose (P8 vintage 2025-11-30), L = d - 2 for every d.
 - Local-currency returns; USD excess over the US bill (not relative).
 - No controls; no market dummies.
 - Halves: d = 1978Q1 .. 2000Q4 and 2001Q1 .. 2024Q3.
