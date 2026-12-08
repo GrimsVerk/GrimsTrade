@@ -40,3 +40,18 @@ rule). No backtest, no gate, no try row: counts unchanged.
 Honesty note: the agreement numbers (step 4) were computed while scoping, before this note was
 pushed. They are a data check, not a test with a pass mark, and they decide nothing (the switch
 is required by robots.txt either way).
+
+## Result (added after the build, 2026-12-08)
+
+Built as planned (PR #395). Agreement table and level difference: `docs/DECISIONS.md`,
+2026-12-07 bill-rate entry (Treasury = H.15 on all 494 common sessions; stored `^IRX` 0.013
+points below on average). Dry runs, Yahoo hosts refused by the wrapper, nothing pushed:
+
+- Copy of `paper-trail` (tip 6cef9cb), 2026-12-07 21:09 and 21:18 UTC: 8 problem lines, all
+  expected (4 ETFs "all sources failed: yahoo: ...", 4 "dividends not fetched": Yahoo refused);
+  crypto +0 (nothing new), rates +0 (newest stored 2026-12-04; neither source had 2026-12-07
+  yet), reconcile 0 problems. Hosts: Kraken 4, Coinbase 2, Treasury 1, Fed 1 (the 21:18 run, once
+  Monday's session had settled: the H.15 fallback answered live and had nothing new).
+- Empty record (bootstrap), 21:12 UTC: rates +478, all from the Treasury, 2025-01-06 to
+  2026-12-03; H.15 asked once (holidays and 2026-12-04 lacking), nothing to add; 4 ETF problem
+  lines only; reconcile 0 problems.
