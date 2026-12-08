@@ -403,10 +403,10 @@ def test_the_first_collector_run_continues_the_newest_rescued_store(tmp_path: Pa
 def test_a_book_that_leaves_live_gets_one_close_line_then_nothing(
     record: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from grimstrade.strategies import DISCRETE
+    from grimstrade.strategies import DISCRETE, LIVE
 
     trail, code = record
-    live = {k: v for k, v in run_daily.LIVE.items() if k != "risk_parity"}
+    live = {k: v for k, v in LIVE.items() if k != "risk_parity"}
     monkeypatch.setattr(run_daily, "LIVE", live)
     now = PRIVATE_RUNS[-1] + timedelta(days=1)
     assert daily_job(trail, code, now, SECRET, market()) == []
@@ -462,7 +462,9 @@ def test_a_reconcile_failure_publishes_no_count(
     import io
 
     sink = io.StringIO()
-    stream = publish.Generic(sink, run_daily.LIVE)
+    from grimstrade.strategies import LIVE
+
+    stream = publish.Generic(sink, LIVE)
     stream.write("FAILED reconcile sixty_forty: 17 fills, the replay has 18\nsixty_")
     stream.write("forty: FAILED weights 0.61\n")
     stream.flush()

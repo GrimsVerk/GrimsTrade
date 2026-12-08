@@ -204,12 +204,13 @@ RUNS = [SWITCH + timedelta(days=n) for n in range(1, 284, 7)]  # weekly to 2027-
 
 
 @pytest.fixture(scope="module")
-def long_record(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def long_record(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     """The real runner, switched to private mode in late March and run weekly to January:
-    three complete private quarters (Q2-Q4 2026)."""
+    three complete private quarters (Q2-Q4 2026). Returns the record and a clone of it with
+    the private rows re-fetched (as the desktop does), where the true numbers can be computed."""
     from test_private_record import CONFIG
 
-    from grimstrade import marketdata, sources
+    from grimstrade import desktop, marketdata, sources
 
     mp = pytest.MonkeyPatch()
     mp.setenv(marketdata.CONFIG, __import__("json").dumps(CONFIG))
@@ -225,11 +226,14 @@ def long_record(tmp_path_factory: pytest.TempPathFactory) -> Path:
         assert daily_job(trail, code, SWITCH, None, get) == []
         for now in RUNS:
             assert daily_job(trail, code, now, SECRET, get) == []
+        full = tmp / "full"
+        git(tmp, SWITCH, "clone", "-q", str(trail), str(full))
+        desktop.restore(full, SECRET, get, RUNS[-1] + timedelta(hours=8))
     finally:
         mp.undo()
         sources.HEADERS.clear()
         sources.HEADERS.update(saved)
-    return trail
+    return trail, full
 
 
 def real_cells(trail: Path) -> tuple[list[weekly.Candidate], list[weekly.Candidate]]:
@@ -245,8 +249,9 @@ def real_cells(trail: Path) -> tuple[list[weekly.Candidate], list[weekly.Candida
     )[0]
 
 
-def test_the_real_record_passes_the_lp(long_record: Path) -> None:
-    cands, shown = real_cells(long_record)
+def test_the_real_record_passes_the_lp(long_record: tuple[Path, Path]) -> None:
+    _, full = long_record
+    cands, shown = real_cells(full)
     quarterly = [c for c in cands if c.period == weekly.QUARTER]
     assert len({c.end for c in quarterly}) >= 3  # Q2-Q4 2026
     assert any(any(c.cell.coef.values()) for c in quarterly)
@@ -255,16 +260,17 @@ def test_the_real_record_passes_the_lp(long_record: Path) -> None:
     assert raw is not None and raw.width >= leaklp.THRESHOLD
     assert after is not None and after.width >= weekly.PUBLISH_MIN - 1e-9
     # The slabs are honest: the true P2 month returns satisfy every cell.
-    x = weekly._p2_month_returns(data.load_all(long_record))
+    x = weekly._p2_month_returns(data.load_all(full))
     for c in cands:
         v = sum(w * x[k] for k, w in c.cell.coef.items())
         assert c.cell.lo - 1e-6 <= v <= c.cell.hi + 1e-6
 
 
-def test_the_real_summary_shows_exactly_the_admitted_cells(long_record: Path) -> None:
-    text = (long_record / "reports" / "weekly.md").read_text()
+def test_the_real_summary_shows_exactly_the_admitted_cells(long_record: tuple[Path, Path]) -> None:
+    trail, full = long_record
+    text = (trail / "reports" / "weekly.md").read_text()
     assert check_monthly(text) == []
-    _, shown = real_cells(long_record)
+    _, shown = real_cells(full)
     found = {kind: (header, rows) for kind, header, rows in tables(text)}
     header, rows = found["Q"]
     by_name = {r[0].removesuffix(" (yardstick)"): r for r in rows}

@@ -117,7 +117,7 @@ class Solver:
         if part in self._cache:
             return self._cache[part]
         import numpy as np
-        from scipy.optimize import linprog
+        from scipy.optimize import linprog  # type: ignore[import-untyped]
 
         cells = self.by_comp[k]
         names = sorted({v for c in cells for v, w in c.coef.items() if w})

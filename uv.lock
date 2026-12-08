@@ -128,6 +128,10 @@ wheels = [
 name = "grimstrade"
 version = "0.1.0"
 source = { editable = "." }
+dependencies = [
+    { name = "numpy" },
+    { name = "scipy" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -146,6 +150,10 @@ rl = [
 ]
 
 [package.metadata]
+requires-dist = [
+    { name = "numpy", specifier = ">=2.5.4" },
+    { name = "scipy", specifier = ">=1.18.1" },
+]
 
 [package.metadata.requires-dev]
 dev = [

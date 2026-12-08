@@ -5,7 +5,12 @@ description = "Paper-trading agent: real market data, fake money, honest forward
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = []
+# scipy (HiGHS) for the LP leak test before a private-mode table is published (private-publish-3;
+# `grimstrade.leaklp`, imported only in private mode); numpy comes with it.
+dependencies = [
+    "numpy>=2.5.4",
+    "scipy>=1.18.1",
+]
 
 [dependency-groups]
 # Keep ruff in step with the rev in .pre-commit-config.yaml.
