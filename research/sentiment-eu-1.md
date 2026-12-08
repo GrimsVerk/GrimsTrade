@@ -6,12 +6,15 @@ strategy, no pick, no change to the runner or live books. Card
 `lib/sentimenteu1.py`, fetch `lib/sentimenteu1_fetch.py`, offline tests
 `tests/test_sentimenteu1.py` (10); dry run [`results/sentiment-eu-1-dry.md`](results/sentiment-eu-1-dry.md)
 pushed (74f1467e) before the one real run; tables [`results/sentiment-eu-1.md`](results/sentiment-eu-1.md).
-Gate label **SE1**; the lead assigns its W number.
+Gate **W114** (label SE1 on the card; the lead assigned the number at review).
 
-**Verdict: SE1 passes, kill-only. On 2006-2025, years outside Schmeling's 1985-2005 sample, high
-consumer confidence was followed by lower 12-month returns in 11 European markets (t -4.67). The
-claim survives its out-of-sample test. That is not a pick: the joint-null p of about 0.004 is far
-above the bar of 0.00071.**
+**Verdict: W114 (SE1) passes, kill-only. On 2006-2025, years outside Schmeling's 1985-2005 sample,
+high consumer confidence was followed by lower 12-month returns in 11 European markets. The
+evidence is the shared-phase joint null, which keeps the countries' co-movement and the overlap
+of the 12-month outcomes: the true t sits at its 0.4th percentile (one-sided p about 0.004; the
+earlier-dose calendars rank it 1 of 41). The DK t of -4.67 is not evidence on its own: under the
+same null |t| >= 2 happens 28% of the time. The claim survives its out-of-sample test. That is not
+a pick: p about 0.004 is far above the bar of 0.00071.**
 
 ## The test (the card's, unchanged)
 
@@ -93,15 +96,18 @@ acf1 within 0.03 everywhere), with NL's SD also lower (9.97 against 11.68) and D
   constant within each country before their date, so the intercepts and z-scores absorb most of
   them; seasonal re-estimation is a small look-ahead that was not removed.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call at review)
 
-SE1 is one gate. Mechanism: proposed **new** (investor sentiment as a contrarian predictor of
-country returns, Schmeling 2009 and Baker-Wurgler). The only earlier test near it is the strategy
-`gap` (US consumer sentiment as a filter, dead), which the lead may judge the same mechanism.
-Counts on `main` e1ba0e5a: 141 mechanisms, 30 tested by a strategy, 112 gates, seven kill-only
-passes, all killed by their replications, bar 0.00071. **After SE1: 142 (or 141) mechanisms / 113
-gates / eight kill-only passes (SE1 open, unreplicated) / bar 0.10/142 = 0.00070 (or unchanged).**
-Two `note` rows in `tries.md` (pick and gate).
+**W114 is one gate and a new mechanism: consumer sentiment as a contrarian predictor of country
+returns** (Schmeling 2009; Baker-Wurgler). It is not counted under the dead strategy `gap`
+(`cards/yt-1.md` section 7): `gap` marks single stocks hostile when US consumer sentiment is low
+*while the stock is near its high*, a divergence warning in which low sentiment is bearish; W114's
+claim is the opposite reading, low confidence before higher market returns, at the country level.
+The nearest other relative is W112 (cfo-survey-1, survey return expectations before reversal,
+counted new by the lead); the summary lane may weigh the two together. W114 is a kill-only pass,
+open, and needs its replication (Follow-ups). No count section is added to `gate-null.md`; the
+summary lane recounts after the merges. Two `note` rows in `tries.md` (pick and gate), plus one
+`note` row for the review checks below.
 
 ## Data and requests
 
@@ -119,6 +125,41 @@ Two `note` rows in `tries.md` (pick and gate).
   fetched there).
 - No Yahoo request, no P8 file, no private-id source, no ECB API call. Statistics only in every
   file.
+
+## Review checks (post hoc, after the result; not gating, they do not change the verdict)
+
+The fresh review re-ran the gate offline from the cache: identical output (b -0.440, t -4.67,
+rank 1/41, null percentile 0.4%, 95% |t| 3.38). Then four checks of the timing and the null,
+each on the primary design (k = 12, 11 countries, five controls, seed 8112):
+
+| Check | b per SD | DK t | Null percentile | Calendar rank |
+|---|---:|---:|---:|---:|
+| Dose from the Commission's unadjusted balances (no seasonal factors, so none estimated on later years) | -0.43 | -4.77 | 0.3% | 1/41 |
+| Past 12-month and 1-month local return added as controls (F2: confidence follows prices) | -0.44 | -5.30 | 0.5% | 1/41 |
+| Earlier-dose calendars on exactly the primary rows | -0.44 | -4.67 | - | 1/41 (median -0.16, 5% -1.72) |
+
+- **Seasonal adjustment.** The adjusted dose correlates 0.97-1.00 with the unadjusted one by
+  country on the gate months, and the result is the same without any seasonal factor. The
+  re-estimated seasonal factors are not what drives the pass. The back-cast level shifts (DE and
+  FI 2019, SE 2020, ES 2025) are in both files; they are constants before their dates and not
+  tied to returns.
+- **Timing.** The dose of month m is the Commission's release at the end of month m; the outcome
+  starts at m+1. HICP is m-1, production m-2, rates and the dividend yield end at m. The joint null
+  keeps y and the controls fixed and redraws only the dose, so the overlap of the 12-month
+  outcomes and the DK 12 lags are the same in every draw.
+- **F2 (wide-11; not waived, per inputs-wide-1).** The card did not address it, though consumer
+  confidence partly follows the market. With the market's own past 12-month and 1-month returns as
+  controls, the slope is unchanged, so the pass is not a disguised past-return reversal. This is a
+  post-hoc check, not a carded control.
+- **Calendars as run** had 2,507-2,508 rows, against the primary's 2,486: the Commission-filled
+  IE and ES months were dropped from the dose, so shifted doses brought those rows back. On the
+  same rows the rank is unchanged.
+- **Stambaugh bias.** Monthly dose changes and same-month returns correlate +0.164 (2006-2025), so
+  small-sample bias pushes b toward the predicted negative sign, and the shared-phase null (dose
+  independent of returns) does not contain it. A simulated panel with no predictability, this
+  link, dose acf1 0.93 and a strong common factor gives a median t of -0.25. The earlier-dose
+  calendars, which keep the link, have median -0.14 to -0.16. A shift of that size leaves the
+  result where it was.
 
 ## Follow-ups
 
