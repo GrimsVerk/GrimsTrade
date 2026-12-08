@@ -30,12 +30,21 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
+2. Market-data account (data-exit-1, PR #398; switch on only after #398 is merged): create a
+   free **Alpaca paper-only account** (alpaca.markets, "Sign up", e-mail only; no brokerage
+   account, no funding, no paid plan: the free "Basic" market data plan is the default). In its
+   paper dashboard generate an API key (the API Key ID and the Secret Key are shown together,
+   the secret only once). Then in GrimsVerk/GrimsTrade, Settings > Secrets and variables >
+   Actions > New repository secret: name `MARKETDATA_API_KEY`, value `<API Key ID>:<Secret Key>`
+   (the two joined by one colon, no spaces). Nothing else to set. Why: Yahoo's robots.txt
+   disallows scripts and its terms forbid the database the record builds; with the secret set,
+   the daily job takes ETF bars, distributions and ETF hours from Alpaca (licence read,
+   `docs/data-sources.md`, "The runner's data path") and keeps vendor numbers off `paper-trail`.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the Yale ICF terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
-the terms allow). A lane adds an entry here only when it needs the owner's hands, for example
-data-exit-1 if its Yahoo exit design needs a new account or an Actions secret.
+the terms allow). A lane adds an entry here only when it needs the owner's hands.
 
 ## Fetch list for the CoS browser agent
 
@@ -1593,6 +1602,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     terms first; the ECB portal disallows scripts).
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
+- DONE data-exit-1 (engineering, PR #398; design note `docs/data-sources.md`, "The runner's data
+  path"; no try logged, counts unchanged): a dormant licensed data path behind ONE Actions
+  secret, `MARKETDATA_API_KEY`. With it: ETF daily bars (SIP, split-adjusted), distributions
+  (corporate actions, ex-date) and ETF hours from Alpaca's free Basic plan (`marketdata.py`;
+  credentials only as request headers); crypto from Kraken/Coinbase as before; the bill rate from
+  the Treasury only; no Yahoo, no Stooq. Vendor numbers leave `paper-trail` from the switch day:
+  bars, dividends and revisions go to a private Actions cache (`record-private-*`), the branch
+  gets per-line HMAC digests (`publish.py` overlay / split / guard; the run refuses a store that
+  does not match), decision lines drop `prices`. Licences read for Alpaca, Tiingo, Massive,
+  Twelve Data, EODHD, Marketstack (Alpaca chosen: its 6(c) is the only written permission for
+  derived output; Tiingo runner-up); issuer distribution files ruled out (SSGA consent clause,
+  BlackRock robot ban, no Invesco file). Without the secret: dry run byte-identical to `main`
+  (same 80 requests, same files; only the live tries count moved). The owner's ask is item 2
+  of "Needs the owner's hands".
+  - AGENTS (land order): #395 (eng-runner-1) and #398 overlap in `rates.py`, `sources.py`,
+    `run_daily.py`; land #395 first, then merge `main` into #398 (its Treasury-only switch then
+    reuses #395's Treasury + H.15 path). Not merged 03:50-05:00 UTC.
+  - AGENTS (first run with the secret): check that Alpaca serves `feed=sip` to a paper-only
+    account (its paper-trading page says IEX only; the FAQ says historical SIP is free once 15
+    min old). If refused, the ETF fetch fails loudly (no IEX fallback): then add Tiingo as the
+    vendor (one token; same switch).
+  - DEEPER (private mode): (a) `state/portfolio.json` units + equity reveal a single-asset book's
+    last close; decide rounding / dropping units / a publication delay (Alpaca 6(c) "cannot be
+    used to ... recalculate"); (b) reword the one problem line that quotes prices (`data.append`
+    jump); (c) build the store-rebuild correction (refetch, keep lines whose digests match).
 
 ## Lane queue (each from `main`)
 
