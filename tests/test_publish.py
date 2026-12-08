@@ -171,9 +171,9 @@ def test_the_daily_check_refuses_a_digest_file_that_shrank(trail: Path) -> None:
         run_daily.check_record(trail, datetime(2026, 12, 8, 3, 45, tzinfo=UTC))
 
 
-def test_public_state_keeps_no_cash_units_or_equity() -> None:
+def test_public_state_keeps_no_cash_units_equity_or_fill_count() -> None:
     row = {"cash": 1.5, "positions": {"SPY": 2.0}, "equity": 9.0, "marked_on": "x", "fills": 3}
-    assert publish.public_state({"b": row}) == {"b": {"marked_on": "x", "fills": 3}}
+    assert publish.public_state({"b": row}) == {"b": {"marked_on": "x"}}
 
 
 @pytest.mark.parametrize(
