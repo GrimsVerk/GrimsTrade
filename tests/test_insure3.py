@@ -154,3 +154,12 @@ def test_falls_and_cost(ins: ModuleType) -> None:
     assert ff[0].hold == pytest.approx(0.81 - 1)
     assert ff[0].ins["half"] == pytest.approx(100 * (2 * math.log(0.95) - 2 * math.log(0.9)))
     assert ins.cost_ratio(2.0, ff, "half") == pytest.approx(2.0 / ff[0].ins["half"])
+
+
+def test_renamed_baselines_count_as_logged(ins: ModuleType) -> None:
+    """A `p10-` baseline already logged under its earlier source prefix is not logged again."""
+    text = "| t | insure-3 | src-pput@insure3 | baseline | train |\n"
+    assert ins.logged("p10-pput@insure3", text)
+    assert not ins.logged("p10-put@insure3", text)
+    assert not ins.logged("hold-spx-tr@insure3", text)
+    assert ins.logged("hold-spx-tr@insure3", text + "| t | insure-3 | hold-spx-tr@insure3 |\n")

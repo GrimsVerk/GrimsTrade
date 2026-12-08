@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -422,6 +423,17 @@ def subset(ff: Sequence[Fall], names: Sequence[str], label: str) -> str:
     return f"| {label} | {len(ff)} | " + " | ".join(cells) + " |"
 
 
+def logged(var: str, text: str) -> bool:
+    """Whether variant `var` already has a row in tries.md. The `p10-` baselines were first logged
+    under the source's own prefix (tries.md naming note, 2026-12-08), so any `<prefix>-<rest>`
+    with the same rest counts as logged: rows are written once."""
+    if f"| {var} |" in text:
+        return True
+    if var.startswith("p10-"):
+        return re.search(rf"\| [a-z0-9]+-{re.escape(var[4:])} \|", text) is not None
+    return False
+
+
 def tries_rows(days: list[date], s: dict[str, np.ndarray], chk: dict[str, Any]) -> list[str]:
     now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
     spec = [
@@ -510,7 +522,7 @@ def main() -> None:
     OUT.write_text("\n".join(md))
     print("\n".join(md))
     text = TRIES.read_text()
-    new = [r for r in tries_rows(days, s, chk) if f"| {r.split(' | ')[2]} |" not in text]
+    new = [r for r in tries_rows(days, s, chk) if not logged(r.split(" | ")[2], text)]
     if new:
         with TRIES.open("a") as f:
             f.write("\n".join(new) + "\n")
