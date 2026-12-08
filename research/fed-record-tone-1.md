@@ -159,9 +159,9 @@ same-weekday draws; the Newey-West t at 0 lags equals HC1. `ruff`, `mypy` clean;
 
 - **Under W105's mechanism ("policy-news drift"), as W110:** +1 gate, no new mechanism. On `main`
   at the card (d8715076, after W112 and R106b): 142 mechanisms, 30 tested by a strategy, 114
-  gates. On `main` dc8cd6a5 at the record (after W113 under W36's mechanism and W114 new, the
-  lead's calls as logged in `tries.md`): 143 / 30 / 116; with this gate **143 mechanisms, 30
-  tested by a strategy, none passed; 117 gates; bar 0.10 / 143 = 0.00070** (the summary lane
+  gates. On `main` at the last merge (after W113 under W36's mechanism, W114, W115 and W116 new,
+  the lead's calls as logged in `tries.md`): 145 / 30 / 118; with this gate **145 mechanisms,
+  30 tested by a strategy, none passed; 119 gates; bar 0.10 / 145 = 0.00069** (the summary lane
   recounts). Gate id: "W-new (lead assigns)". Row in `research/tries.md` (kind `note`, as
   W110's) and a pick note; one row in `research/gate-null.md`; no count section.
 
