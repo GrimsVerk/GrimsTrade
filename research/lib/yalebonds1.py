@@ -5,7 +5,7 @@
 
 Card: research/cards/yale-bonds-1.md. Data: Yale School of Management, International Center for
 Finance (Yale ICF), London Investor's Monthly Manual clean file `Totaldata.csv` (cached by
-data-wide-2, pinned as `snaps.YALE_IMM_PIN`; non-commercial research use, never committed or
+data-wide-2, pinned as `snaps.DATA_WIDE2_YALE_PIN`; non-commercial research use, never committed or
 redistributed; only statistics leave the cache). Short rate for check 1: Bank of England, "A
 millennium of macroeconomic data" v3.1 (OGL v3), jst-autocorr-2's cached long CSV.
 
@@ -124,7 +124,7 @@ def parse_rows(rows: Sequence[dict[str, str]] | object) -> list[Quote]:
 
 def load_quotes(root: Path | None = None) -> list[Quote]:
     root = root or i17.cache_root()
-    with zipfile.ZipFile(root / snaps.YALE_IMM_PIN / "Totaldata.zip") as z:
+    with zipfile.ZipFile(root / snaps.DATA_WIDE2_YALE_PIN / "Totaldata.zip") as z:
         text = io.TextIOWrapper(z.open("Totaldata.csv"), encoding="utf-8", errors="replace")
         return parse_rows(csv.DictReader(text))
 

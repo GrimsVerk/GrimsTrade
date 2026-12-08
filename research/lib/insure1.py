@@ -31,7 +31,7 @@ import trend_1926 as t  # noqa: E402
 import trend_tune as tt  # noqa: E402
 from harness import UNIVERSE  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import latest_dated  # noqa: E402
+from snaps import FRENCH_GSY_PIN, latest_dated  # noqa: E402
 
 from grimstrade.data import ETF  # noqa: E402
 
@@ -54,7 +54,7 @@ ERAS = (
     ("1962-2001", date(1962, 1, 1), date(2001, 12, 31)),
     ("2002-2025", date(2002, 1, 1), LAST),
 )
-IND30_ZIP = "french-gsy/2026-11-18/30d/30_Industry_Portfolios_daily_CSV.zip"
+IND30_ZIP = f"{FRENCH_GSY_PIN}/30d/30_Industry_Portfolios_daily_CSV.zip"
 VW = "Average Value Weighted Returns -- Daily"
 
 

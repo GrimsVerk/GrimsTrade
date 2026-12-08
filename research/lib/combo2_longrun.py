@@ -28,7 +28,7 @@ from datetime import UTC, date, datetime
 
 import macro
 import numpy as np
-from snaps import FRENCH_PIN, latest_dated
+from snaps import DATAHUB_GOLD_PIN, FRENCH_PIN, latest_dated
 
 ROOT = macro.cache_root()
 RESULT = macro.RESEARCH / "results" / "combo-2-longrun.md"
@@ -76,7 +76,7 @@ def bond_returns(y: dict[Month, float]) -> dict[Month, float]:
 
 
 def gold() -> dict[Month, float]:
-    path = ROOT / "datahub-gold" / "2026-11-18" / "monthly.csv"
+    path = ROOT / DATAHUB_GOLD_PIN / "monthly.csv"
     with path.open() as f:
         return {
             (int(r["Date"][:4]), int(r["Date"][5:7])): float(r["Price"]) for r in csv.DictReader(f)

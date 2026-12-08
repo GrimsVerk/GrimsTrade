@@ -10,7 +10,7 @@ Code: `lib/yalebonds1.py` (reuses `insure1709`, `insure1` and `insurebonds1` unc
 
 **Data: Yale ICF.** London Investor's Monthly Manual clean file (`Totaldata.csv`), International
 Center for Finance at the Yale School of Management (Yale ICF), cached by data-wide-2 on
-2026-11-25 and pinned as `snaps.YALE_IMM_PIN`. Used under the owner's ruling of 2026-12-07:
+2026-11-25 and pinned as `snaps.DATA_WIDE2_YALE_PIN` (the card's `YALE_IMM_PIN`, renamed to the eng-pins-2 pin of the same folder when main was merged). Used under the owner's ruling of 2026-12-07:
 non-commercial research use; the raw file is never committed or redistributed; only code, the
 card, this record and derived statistics (counts, shares, p-values, fall dates and depths of
 country indices) are committed. Check 1's short rate: Bank of England, "A millennium of
@@ -150,9 +150,9 @@ back in the rebound (#399)."
 
 ## Counting proposal (the lead decides)
 
-`tsmom12` is the bar strategy, already counted: **no new mechanism, no gate; 135 mechanisms, 29
-tested by a strategy, 96 gates, bar 0.10 / 135 = 0.00074 unchanged** (as on main when this
-lane started; the lead recounts on merge). The rows are `insure-check` rows: one before-scoring
+`tsmom12` is the bar strategy, already counted: **no new mechanism, no gate; the counts stay as
+on main** (137 mechanisms, 29 tested by a strategy, 100 gates, bar 0.10 / 137 = 0.00073 in
+`gate-null.md` when main was merged into this branch; the lead recounts on merge). The rows are `insure-check` rows: one before-scoring
 note, the primary and 10 check rows (idea `yale-bonds-1`).
 
 ## Follow-ups

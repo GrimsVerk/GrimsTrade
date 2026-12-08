@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datawide2 as dw  # noqa: E402
+from snaps import DATA_WIDE2_YALE_PIN  # noqa: E402
 
 OUT = dw.ROOT / "research" / "results"
 
@@ -54,7 +55,7 @@ def load_all() -> dict[str, list[dw.Monthly]]:
     src: dict[str, list[dw.Monthly]] = {}
 
     # Yale ICF
-    y = w2 / "yale" / "2026-11-25"
+    y = root / DATA_WIDE2_YALE_PIN
     with zipfile.ZipFile(y / "Totaldata.zip") as z:
         text = z.read("Totaldata.csv").decode("utf-8", errors="replace")
     rows = list(csv.DictReader(io.StringIO(text)))

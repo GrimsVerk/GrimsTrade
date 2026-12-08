@@ -22,7 +22,30 @@ SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
-YALE_IMM_PIN = "data-wide-2/yale/2026-11-25"  # Yale ICF files (IMM Totaldata.csv); never committed
+# Other shared top-level folders pinned by date (eng-pins-2).
+PHILLY_SPF_PIN = "philly-spf/2026-11-19"  # Survey of Professional Forecasters (Dispersion_1.xlsx)
+FED_H41_PIN = "fed-ddp/h41-2026-11-19"  # Fed DDP H.4.1 release (H41.zip)
+DATAHUB_GOLD_PIN = "datahub-gold/2026-11-18"  # monthly gold price (monthly.csv)
+DAMODARAN_PIN = "damodaran/2026-11-18"  # Damodaran's histretSP.xls
+COINMETRICS_PIN = "coinmetrics/full/2026-11-13"  # Coin Metrics community pages (assets/<coin>/)
+CBOE_PC_PIN = "cboe-pc/2026-11-13"  # Cboe put/call ratio histories
+TREASURY_DTS_PIN = "treasury/dts-2026-11-18"  # Daily Treasury Statement pages
+ECB_PIN = "ecb-2026-11-18"  # ECB yield-curve files read by eu-8
+FRED_DGS10_PIN = "fred/api/latest/DGS10/2026-11-13.json"  # one FRED file read as pinned (wide-53)
+FRENCH_GSY_PIN = "french-gsy/2026-11-18"  # extra daily French files fetched by gsy
+# A lane's own dated folder is named once in that lane's module. When other lanes read it too, it
+# gets a pin here (eng-pins-2); the writer (fetch script) may still spell the date itself.
+DATA_LONG3_ALFRED_PIN = "data-long-3/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
+DATA_LONG3_YAHOO_PIN = "data-long-3/yahoo/2026-11-24"
+DATA_LONG4_ALFRED_PIN = "data-long-4/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
+DATA_LONG4_FRENCH_PIN = "data-long-4/french/2026-11-24"  # French international country files
+DATA_WIDE1_USGS_PIN = "data-wide-1/usgs/2026-11-19"
+DATA_WIDE2_YALE_PIN = "data-wide-2/yale/2026-11-25"
+CORP_CREDIT_ALFRED_PIN = "corp-credit-1/alfred/2026-12-02"  # W54's ALFRED files
+INSURE2_RAW_PIN = "insure-2/raw-2026-11-18"  # insure-2's raw Yahoo and French files
+HOUSE_PRICE_ALFRED_PIN = "house-price-1/alfred/2026-12-02"  # W55's ALFRED files
+HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via FRED
+PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:
