@@ -1601,7 +1601,7 @@ gates (main's 100 after W99 and W100, plus W103 and W104), six kill-only passes 
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 =
 0.00073.** Record `wide-62.md`.
 
-## Count after W107 (insider-tell-1, 2026-12-08; on `main` after W103 and W104 (wide-62); desktop run; W107 proposed new, the lead decides)
+## Count after W107 (insider-tell-1, 2026-12-08; on `main` after W103 and W104 (wide-62); desktop run; W107 a new mechanism, lead's call)
 
 W107 `insider-tell` (insiders' private information, Seyhun 1988, Lakonishok and Lee 2001: French
 Mkt-RF of month m+2 on the net purchase ratio (P - S) / (P + S) of original Form 4 filings filed
@@ -1613,8 +1613,13 @@ transactions data sets, filing-date dated; controls c12, c1, rv; NW 2; 182 month
 0.910, end gap 0.02; IAAFT 9 shown); regime line at 2018-02 no flag. Cells: value-weighted ratio
 -2.45 and detrended -1.51 (the other sign), all rows 2006-03 .. 2025-08 +0.02, the protocol's k
 25 .. 103 family on 131 rows t +0.45, rank 16. No replication fixed. Downloads 888 MB (SEC bulk
-zips; project contact from the private folder, never printed); no Yahoo request. Proposal (the
-lead decides): W107 new (insiders' private information on corporate cash flows; reviewer option
-W46's mechanism). **As proposed: 138 mechanisms, 29 tested by a strategy, none passed; 103 gates
-(main's 102 after W103 and W104, plus W107), six kill-only passes (W32, W36, W45, W53, W73, W99);
-family bar p < 0.10 / 138 = 0.00072** (recount at merge if W105 / W106 land first). Record `insider-tell-1.md`.
+zips; project contact from the private folder, never printed); no Yahoo request. The card
+proposed W107 new (reviewer option W46's mechanism); lead's call after review (Desktop lead
+2026-12-07, reversible by the owner): W107 a new mechanism (insiders' private information on
+corporate cash flows, read from their own-money trades; distinct from W46 `ipo-heat`'s issuance
+timing): +1 mechanism, +1 gate. Recounted on the merged head (main after #394 and #388; #405 R99,
+#410 W105 and #411 W106 / R106 not merged): **138 mechanisms, 29 tested by a strategy, none
+passed; 103 gates (main's 102 after W103 and W104, plus W107), six kill-only passes (W32, W36,
+W45, W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 /
+138 = 0.00072.** If #405, #410 or #411 merge first, the one merging later recounts. Record
+`insider-tell-1.md`.

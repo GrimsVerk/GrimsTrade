@@ -35,9 +35,10 @@ fails with a message naming them.
   real run). One dry run, one real run; no code changed between them. Only statistics were
   printed: no filing, issuer or person.
 
-**Count carried in** (`gate-null.md` on `main` at launch, recounted): **137 mechanisms, 29
-tested by a strategy, none passed; 100 gates, six kill-only passes (W32, W36, W45, W53, W73,
-W99); bar 0.10 / 137 = 0.00073.**
+**Count carried in** (`gate-null.md` on `main` at launch: 137 mechanisms, 100 gates; on `main`
+at the merge, after wide-62's W103 and W104 (#394), recounted): **137 mechanisms, 29 tested by a
+strategy, none passed; 102 gates, six kill-only passes (W32, W36, W45, W53, W73, W99); bar
+0.10 / 137 = 0.00073.**
 
 ## The gate (as frozen on the card)
 
@@ -94,14 +95,16 @@ rank 16 of 41.
   and Lee's end in the 1990s `[memory]`); this is an out-of-sample read of a published effect, and it is
   absent at the one-month horizon in 2010-2025.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call)
 
-**W107: proposed new mechanism** (insiders' private information about corporate cash flows, read
-from their own-money trades; no gate read insider trades). Reviewer option: W46 `ipo-heat`'s
-mechanism (insiders' market timing through issuance). As proposed, on `main` at the merge of
-`origin/main` (137 mechanisms, 102 gates after wide-62's W103 and W104): **138 mechanisms, 29
-tested by a strategy, none passed; 103 gates, six kill-only passes; bar 0.10 / 138 = 0.00072**
-(W105, W106 held by parallel lanes may land first; recount then).
+The card proposed W107 as a new mechanism (reviewer option: W46 `ipo-heat`'s mechanism, insiders'
+market timing through issuance). **Lead's call after review (Desktop lead 2026-12-07, reversible
+by the owner): W107 counted as a new mechanism** (insiders' private information on corporate cash
+flows, read from their own-money trades; distinct from W46's issuance timing): +1 mechanism, +1
+gate. Recounted on the merged head (main after #394 and #388; #405 R99, #410 W105 and #411
+W106 / R106 not merged): **138 mechanisms, 29 tested by a strategy, none passed; 103 gates, six
+kill-only passes (W99 pending R99); bar 0.10 / 138 = 0.00072.** If #405, #410 or #411 merge
+first, the one merging later recounts.
 
 ## Follow-ups
 
