@@ -3,7 +3,7 @@
 Lane wide-33, written 2026-12-02 (about 17:05 UTC), **before any return was read and before any
 dose was computed for this rule** (card pushed first; the commit time is in git). Field:
 international macroeconomics (external balances). Reopens wide-32's parked V1 `deficit-premium`
-(scored 6, the best-scored untried mechanism in `research/ideas.md`; parked because FRED's publisher A
+(scored 6, the best-scored untried mechanism in `research/ideas.md`; parked because P8's publisher A
 MEI current-account series end 2013-14 and publisher A API blocks scripts). Gate **W57** (W57 and
 W58 reserved for this lane by the run lead; W52 unused; W56 may be #265's), replication **R57**
 fixed below. Card B (`cards/wide-33b.md`) is the lane's second gate, W58.

@@ -2,7 +2,7 @@
 
 Card: `research/cards/wide-53.md`. Code: `research/lib/wide53.py`. One real run. Inputs:
 desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new
-Yahoo request; P10 VIX history cached 2026-11-12), read to 2025-10-31.
+Yahoo request; US equity implied-volatility index (P10 a) history cached 2026-11-12), read to 2025-10-31.
 
 - TFF Treasury reports: 042601 991 (2006-06-13 ..), 044601 991 (2006-06-13 ..), 043602 991 (2006-06-13 ..), 020601 991 (2006-06-13 ..), 020604 797 (2010-03-02 ..), 043607 486 (2016-03-08 ..)
 - TLT bars 5854 (2002-07-30 .. 2025-10-31); share of gate rows with B > 0 (net short) 0.70

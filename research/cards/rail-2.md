@@ -9,7 +9,7 @@ gym, the daily runner, the scoreboard, the workflows or the live strategies.
 
 ## Seen before this card
 
-- The publisher D doc of m11005 (`m11005.txt`): monthly 01/1855-07/1914, 12/1914-01/1937; dollars
+- The publisher D doc of US railroad stock price index, raw (P15 a) (`the doc file of P15 a`): monthly 01/1855-07/1914, 12/1914-01/1937; dollars
   per share; a chain index of 13-month segments chained to 01/1926-01/1927, weighted by the
   number of shares outstanding each year; "the 1855 and 1856 figures are an unweighted
   arithmetic index spliced on to the weighted index in January, 1857. They are not considered
@@ -22,13 +22,13 @@ gym, the daily runner, the scoreboard, the workflows or the live strategies.
 
 ## Data
 
-- **publisher D m11005**, "American railroad stock prices", F.R. Macaulay (1938),
+- **publisher D US railroad stock price index, raw (P15 a)**, "American railroad stock prices", F.R. Macaulay (1938),
   pp. A142-A161. Downloaded by hand in a browser by the CoS browser agent (publisher D's data host
-  disallows scripts) to `<cache_root>/manual-2026-12-07/<P15 folder>/m11005.dat` (+ `.txt`), and a
+  disallows scripts) to `<cache_root>/manual-2026-12-07/<P15 folder>/P15 a's data file` (+ `.txt`), and a
   byte-identical copy to `<cache_root>/e4-indep-1/<P15 folder>/` (the path rail-1's card names).
   sha256 of the `.dat`: `c6f03bd300314baa73b3bedebfa38ef74777cda24289f1791a1bdfa8006c6a7a`.
 - **Terms.** publisher D data, free for research; cited as publisher D's database,
-  series m11005 (Macaulay 1938). Licensed-data rule: the raw file is never committed or
+  series US railroad stock price index, raw (P15 a) (Macaulay 1938). Licensed-data rule: the raw file is never committed or
   republished, code reads it and the records show statistics only.
 
 ## The only changes (mechanical, as rail-1's amendment and next-steps 3(c) foresee)
@@ -40,7 +40,7 @@ gym, the daily runner, the scoreboard, the workflows or the live strategies.
    the level of the month before `lo` as the base, so the 1857-01 level is the base and no
    1856 level is used). Before this, `lo` was `None` (the file's first month, 1855-01).
 2. **The file is pinned.** `snaps.p15_manual_dir() = "manual-2026-12-07/<P15 folder>"` (eng-pins
-   pattern; the folder carries the hand-download date). `rail1.levels` reads `m11005.dat`
+   pattern; the folder carries the hand-download date). `rail1.levels` reads `P15 a's data file`
    from the pinned folder. The own-vol path reads publisher D files through the shared
    `e4indep1_data.p15` (fixed folder `e4-indep-1/<P15 folder>`, not changed here, other lanes use
    it); so `rail1` refuses to run unless both copies have the recorded sha256 above.

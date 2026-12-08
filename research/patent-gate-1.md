@@ -6,7 +6,7 @@ public data, no change to the gym, the daily runner or the live strategies. Trai
 return after 2025-10 is used.
 
 Task (run lead): card and run gate W50 for wide-27's O1 `patent-surge` (scored 6), parked since
-patent-1 because FRED release 486 has no as-known vintages. The lead decided (2026-12-02,
+patent-1 because P8's patent release (P14 data) has no as-known vintages. The lead decided (2026-12-02,
 `docs/DECISIONS.md`, the owner may reverse) that a fixed, conservative release lag may stand in
 for vintages: the count for year t is usable from 1 July t+1; robustness row from 1 January t+2.
 Before the gate: check how much the counts could have been revised.
@@ -20,7 +20,7 @@ reachable).** The revision check could not be done: no older published table ans
 
 ## Revision check (before the real run): not possible from this machine
 
-Planned (card): compare FRED's counts (first vintage 2021-03-19) with USPTO's PTMT table
+Planned (card): compare P8's counts (first vintage 2021-03-19) with USPTO's PTMT table
 `cst_utl.htm` ("Patent Counts by Country/State and Year, Utility Patents") as archived in
 2004, 2008 and 2012. What happened, 2026-12-02 11:55-12:25 UTC, one request at a time:
 
@@ -39,12 +39,12 @@ so the year-t count can only change through later clean-up of the first inventor
 code or withdrawn grants; how large that has been is not measured here. The dose is the
 one-year change of the log count relative to the peers' mean, so a level revision that is
 similar in adjacent years would mostly cancel. The lag itself (1 July t+1) is about three months
-wider than FRED's own first vintage of the 2020 count suggests (2021-03-19), and PTMT's country
+wider than P8's own first vintage of the 2020 count suggests (2021-03-19), and PTMT's country
 tables were, by memory, out in the first months of t+1 `[memory]` (the archived snapshot
 dates above would have shown this; not read).
 
 A later lane on a network the archive accepts can do the check in a few requests (the snapshot
-URLs are above; parse the country rows, compare 1992-2003 with FRED).
+URLs are above; parse the country rows, compare 1992-2003 with P8).
 
 ## Card, rule and design
 
@@ -52,7 +52,7 @@ Card `cards/patent-gate-1.md`, pushed before any return (e011e07, 11:57 UTC; hea
 corrected in bd73a37, no rule change). Code `lib/patentgate1.py`, tests
 `tests/test_patentgate1.py` (b3b59d5). Result table `results/patent-surge.md`.
 
-- Dose D(i, t): ln P(i, t) - ln P(i, t-1) of FRED `PATENT4N<ISO2>UTILITY` (P(i, t-1) >= 100),
+- Dose D(i, t): ln P(i, t) - ln P(i, t-1) of P8 the per-country utility patent series (P14, P8 copy) (P(i, t-1) >= 100),
   minus the year's mean over the countries with a value. 21 Ken French international markets.
 - Outcome: the country's French USD market (log) minus the mean of the other French markets,
   summed July t+1 .. June t+2. Controls: the same excess over the 12 and 36 months before entry;
@@ -113,8 +113,8 @@ killed by its replication.** Family bar p < 0.10 / 117 = 0.00085. Gate id W50 wa
 the run lead (W48-W49 are wide-31's). The card was written on main's 114 / 29 / 45 (bar
 0.10 / 115); re-based here when #245 landed during the lane.
 
-**Data terms.** FRED release 486 (Federal Reserve Bank of St. Louis; source USPTO), 21 CSV
-files, 10 kB in total, cached under `patent-gate-1/fred/2026-12-02/`. Ken French Data Library
+**Data terms.** P8's patent release (P14 data) (P8's publisher; source USPTO), 21 CSV
+files, 10 kB in total, cached under `patent-gate-1/<P8>/2026-12-02/`. Ken French Data Library
 international country returns (cached 2026-11-24 by data-long-4). Only statistics are
 committed. Download size for this lane: about 10 kB (plus a few HTML error pages and the USPTO
 sitemap, under 3 MB).
@@ -127,7 +127,7 @@ Rows logged in `tries.md`: 1 `screen` (`patent-surge`), 8 `robustness` rows (the
 1. `patent-surge` is closed at the country level with a one-year horizon. Do not redo it with
    another lag or a smoothed growth dose (both shown here, no sign of an effect).
 2. The revision check (and the lag check) is open: on a network the Wayback Machine accepts,
-   compare the 2004/2008/2012 PTMT snapshots with FRED (a few requests). Worth doing only if a
+   compare the 2004/2008/2012 PTMT snapshots with P8 (a few requests). Worth doing only if a
    later lane wants the fixed-lag convention for another annual USPTO count.
 3. Data lesson for other lanes: web.archive.org refuses the lane's network outright (429 to
    every request); archive.org's availability API still answers, so snapshot lists can be had,

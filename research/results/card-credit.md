@@ -3,7 +3,7 @@
 Card: `research/cards/wide-32.md`. Code: `research/lib/wide32.py`. One real run.
 Row months below are the card's decision month e (the code's m' plus 1).
 
-- ALFRED vintages 348; e - L counts {2: 346, 3: 1}.
+- P8 vintages 348; e - L counts {2: 346, 3: 1}.
 - Dose defined e 1974-04 .. 2025-10; SD 0.1117; gate rows 406.
 - Lag-1 acf 0.947; |end - start| / SD 0.95; surrogates `phase`, gating: True.
 - **Gate: b -12.386 % per unit of H over 12 months, t -0.42; rank of -t 16 of 41 (shifted), 16 of 41 (surrogates). Pass: False.**

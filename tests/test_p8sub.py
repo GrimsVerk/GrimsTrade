@@ -1,4 +1,4 @@
-"""Offline tests for the primary-source loaders that replace FRED (fred-resource-1).
+"""Offline tests for the primary-source loaders that replace P8 (p8-resource-1).
 
 Made-up values in tiny fixture files laid out as the cache holds the real ones: the Board's H.15
 zip and package zips, BLS flat files. No network, no real data.
@@ -18,8 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib")
 
 import blsflat  # type: ignore[import-not-found]  # noqa: E402
 import fedboard  # type: ignore[import-not-found]  # noqa: E402
-import fredsub  # type: ignore[import-not-found]  # noqa: E402
 import long_x as lx  # type: ignore[import-not-found]  # noqa: E402
+import p8sub  # type: ignore[import-not-found]  # noqa: E402
 
 NS = "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"
 
@@ -44,7 +44,7 @@ BLS_HEAD = "series_id        \tyear\tperiod\t       value\tfootnote_codes\n"
 
 @pytest.fixture
 def root(tmp_path: Path) -> Path:
-    h15 = tmp_path / "fed-h15" / fredsub.H15_SNAP
+    h15 = tmp_path / "fed-h15" / p8sub.H15_SNAP
     h15.mkdir(parents=True)
     (h15 / "FRB_h15_xml.zip").write_bytes(
         _zip(
@@ -60,17 +60,17 @@ def root(tmp_path: Path) -> Path:
             },
         )
     )  # fmt: skip
-    h8 = fedboard.path(tmp_path, "H8", fredsub.BOARD_DEFAULT_SNAP)
+    h8 = fedboard.path(tmp_path, "H8", p8sub.BOARD_DEFAULT_SNAP)
     h8.parent.mkdir(parents=True)
     h8.write_bytes(
         _zip("H8", {"B1002NCBAM": [("2025-01-31", "5000000.0"), ("2025-02-28", "5100500.0")]})
     )
-    z1 = fedboard.path(tmp_path, "Z1", fredsub.BOARD_DEFAULT_SNAP)
+    z1 = fedboard.path(tmp_path, "Z1", p8sub.BOARD_DEFAULT_SNAP)
     z1.parent.mkdir(parents=True)
     z1.write_bytes(
         _zip("Z1", {"FL663067003.Q": [("2025-03-31", "123.0"), ("2025-06-30", "125.5")]})
     )
-    cu = tmp_path / "bls-flat" / fredsub.BLS_SNAP / "cu"
+    cu = tmp_path / "bls-flat" / p8sub.BLS_SNAP / "cu"
     cu.mkdir(parents=True)
     (cu / "cu.data.1.AllItems").write_text(
         BLS_HEAD
@@ -83,34 +83,34 @@ def root(tmp_path: Path) -> Path:
 
 
 def test_h15_daily_monthly_and_spread(root: Path) -> None:
-    assert fredsub.load("DGS10", root) == {date(2025, 1, 2): 4.57, date(2025, 1, 3): 4.60}
-    # monthly average re-dated to the first of the month, as FRED dates it
-    assert fredsub.load("FEDFUNDS", root) == {date(2024, 12, 1): 4.48, date(2025, 1, 1): 4.33}
-    # FRED's spread = DGS10 - DGS2 on days both exist, rounded to 2 decimals
-    assert fredsub.load("T10Y2Y", root) == {date(2025, 1, 2): 0.32, date(2025, 1, 3): 0.33}
+    assert p8sub.load("DGS10", root) == {date(2025, 1, 2): 4.57, date(2025, 1, 3): 4.60}
+    # monthly average re-dated to the first of the month, as P8 dates it
+    assert p8sub.load("FEDFUNDS", root) == {date(2024, 12, 1): 4.48, date(2025, 1, 1): 4.33}
+    # P8's spread = DGS10 - DGS2 on days both exist, rounded to 2 decimals
+    assert p8sub.load("T10Y2Y", root) == {date(2025, 1, 2): 0.32, date(2025, 1, 3): 0.33}
 
 
 def test_board_package_scale_and_redate(root: Path) -> None:
-    # H.8 package in millions -> FRED's billions; the period dated on the first of the month
-    got = fredsub.load("INVEST", root)
+    # H.8 package in millions -> P8's billions; the period dated on the first of the month
+    got = p8sub.load("INVEST", root)
     assert got == pytest.approx({date(2025, 1, 1): 5000.0, date(2025, 2, 1): 5100.5})
     # Z.1 quarter-end -> first day of the quarter
-    assert fredsub.load("BOGZ1FL663067003Q", root) == {
+    assert p8sub.load("BOGZ1FL663067003Q", root) == {
         date(2025, 1, 1): 123.0,
         date(2025, 4, 1): 125.5,
     }
 
 
 def test_bls_drops_annual_average(root: Path) -> None:
-    assert fredsub.load("CPIAUCNS", root) == {date(2024, 12, 1): 315.605, date(2025, 1, 1): 317.671}
-    assert fredsub.load("CPIAUCSL", root) == {date(2025, 1, 1): 317.0}
+    assert p8sub.load("CPIAUCNS", root) == {date(2024, 12, 1): 315.605, date(2025, 1, 1): 317.671}
+    assert p8sub.load("CPIAUCSL", root) == {date(2025, 1, 1): 317.0}
 
 
 def test_csv_text_round_trips_through_old_parser_and_cuts(root: Path) -> None:
-    text = fredsub.csv_text("DGS10", date(2025, 1, 2), root)
+    text = p8sub.csv_text("DGS10", date(2025, 1, 2), root)
     assert text.splitlines()[0] == "observation_date,DGS10"
-    assert lx.parse_alfred(text) == [(date(2025, 1, 2), 4.57)]
-    assert lx.parse_alfred(fredsub.csv_text("CPIAUCNS", None, root)) == [
+    assert lx.parse_p8v(text) == [(date(2025, 1, 2), 4.57)]
+    assert lx.parse_p8v(p8sub.csv_text("CPIAUCNS", None, root)) == [
         (date(2024, 12, 1), 315.605),
         (date(2025, 1, 1), 317.671),
     ]
@@ -203,9 +203,9 @@ def test_contact_only_in_user_agent_never_in_output_or_files(
 
 
 def test_every_switched_copy_id_has_a_source() -> None:
-    for ids in fredsub.COPY_LAST.values():
+    for ids in p8sub.COPY_LAST.values():
         for sid in ids:
-            assert fredsub.has(sid), sid
+            assert p8sub.has(sid), sid
 
 
 def test_long_x_build_reads_primary_for_public_ids(
@@ -214,11 +214,11 @@ def test_long_x_build_reads_primary_for_public_ids(
     import long_x_build as lb  # type: ignore[import-not-found]
 
     monkeypatch.setattr(lb, "root", lambda: root)
-    # patch the module object long_x_build holds (a test elsewhere may re-import fredsub)
-    monkeypatch.setitem(lb.fredsub.COPY_LAST["data-long-3"], "DGS10", date(2025, 1, 2))
-    assert lb.alfred("DGS10") == [(date(2025, 1, 2), 4.57)]
+    # patch the module object long_x_build holds (a test elsewhere may re-import p8sub)
+    monkeypatch.setitem(lb.p8sub.COPY_LAST["data-long-3"], "DGS10", date(2025, 1, 2))
+    assert lb.p8v("DGS10") == [(date(2025, 1, 2), 4.57)]
     assert lb.has("DGS10")
     # a third-party id with no retired file left fails clearly
     assert not lb.has("IRLTLT01USM156N")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):
-        lb.alfred("IRLTLT01USM156N")
+        lb.p8v("IRLTLT01USM156N")

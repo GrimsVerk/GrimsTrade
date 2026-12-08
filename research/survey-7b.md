@@ -39,8 +39,8 @@ Liu-Tang-Zhou, Barroso-Detzel; Goulding-Harvey-Mazzoleni turning points (and the
 "Breaking Bad Trends" follow-up, same mechanism); Moskowitz-Sabbatucci-Tamoni-Uhl nonlinear
 TSMOM; Benhamou et al. CTA replication (arXiv 2507.15876); Zarattini-Antonacci; Pitkajarvi et
 al.; McLean-Pontiff, Hou-Xue-Zhang, Jensen-Kelly-Pedersen, Harvey-Liu-Zhu; Baltussen et al.;
-Koijen et al. carry; live tail-hedge funds (survey-6); the VIX-call overlay (`vix-call-1`,
-#167, merged); PPUT under trend (`insure-4`); volume-weighted trend (`volume-1`).
+Koijen et al. carry; live tail-hedge funds (survey-6); the implied-volatility-call overlay (`iv-call-1`,
+#167, merged); protective-put index (P10 g) under trend (`insure-4`); volume-weighted trend (`volume-1`).
 
 ## What is new, item by item
 
@@ -138,8 +138,8 @@ CVaR Framework for Crashes and Drawdowns", arXiv 2607.00883, 2026-07.** `[abstra
 - Claim: in stylised Monte Carlo, fixed or grid-optimised mixes of a put sleeve and an EWMA
   trend sleeve have lower terminal CVaR than either alone; the best weight depends on the
   calibration. **Simulation only**, no market data.
-- Closest tries: `insure-4` (PPUT while `tsmom12` is in: worse than `tsmom12`, z -1.67),
-  `insure-3`, `vix-call-1` (#167: best fast-crash cover yet, pays only through 2020). **Covered;
+- Closest tries: `insure-4` (protective-put index (P10 g) while `tsmom12` is in: worse than `tsmom12`, z -1.67),
+  `insure-3`, `iv-call-1` (#167: best fast-crash cover yet, pays only through 2020). **Covered;
   no new mechanism**, not listed.
 
 **H2. Causley (One River), "Heretical Thinking: The Long Volatility Premium", 2025-10
@@ -315,12 +315,12 @@ piece (H3) and the JBF paper (D6); none of them would change a verdict.
 | 6 | `trend-barbell` | T4 (arXiv 2025) | pass | fail | `e4`, `e4-anatomy-1` (tuning; scale-down) | yes | no (+0.063 seen, +0.18 needed) | dead on power |
 | 7 | `trend-after-drawdown` | T5 (Man, AlphaSimplex 2025) | pass | fail | `drawdown-control`, `fast-reentry*` | live funds 2010-2025, ~3 episodes | no (kill-only) | parked |
 | 8 | `spectral-trend` | T2 (arXiv 2026) | pass | fail | `trend-where-it-pays`, `trend-tune` | yes | no | dead (overlap) |
-| 9 | `long-vol-premium` | H2 (practitioner 2025) | pass | pass | survey-6 tail funds, `vix-call-1`, `insure-4` | needs options/shorts (B6/B7) | no (standalone Sharpe ~2.3 needed) | dead (literature, live record) |
+| 9 | `long-vol-premium` | H2 (practitioner 2025) | pass | pass | survey-6 tail funds, `iv-call-1`, `insure-4` | needs options/shorts (B6/B7) | no (standalone Sharpe ~2.3 needed) | dead (literature, live record) |
 | 10 | `anomaly-market-timing` | D5 vs Dong et al. 2022 | pass | pass with controls | none | yes (open anomaly data) | no (single timing signal, C1/C4) | dead (literature) |
 | 11 | `anomaly-time` | D4 (JF 2024) | pass (slow diffusion of released information, not a scheduled flow) | pass | none (stock selection) | no (firm-level dates and fundamentals) | not applicable to the six | parked |
 
 Not listed (confirm earlier verdicts, no new mechanism): T3 single EMA (confirms
-`trend-tune`), H1 put-plus-trend CVaR (covered by `insure-4`, `vix-call-1`), H3 trend filtered
+`trend-tune`), H1 put-plus-trend CVaR (covered by `insure-4`, `iv-call-1`), H3 trend filtered
 by carry (confirms `ts-carry` dead), D1-D3 and D6 (priors).
 
 **Count.** `SUMMARY.md` (night 4): 88 mechanisms listed, 19 tested by a strategy, 22 gates,

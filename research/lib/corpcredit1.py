@@ -3,7 +3,7 @@ before this script's first run).
 
 Does a country's market lag its peers over the twelve months after its non-financial firms
 borrowed faster than theirs? Dose: three-year change of BIS credit to non-financial corporations
-to GDP (FRED/ALFRED `Q<ISO2>NAM770A`), as known at the end of decision quarter d (ALFRED vintages
+to GDP (P8 `Q<ISO2>NAM770A`), as known at the end of decision quarter d (P8 vintages
 from 2016Q2; before, the first vintage 2016-06-06 with L = d - 3), demeaned across markets by
 quarter. Outcome: the country's French USD market minus the other markets' mean, twelve months
 after d. hh-credit-1's design (W53), reused by import from `hhcredit1` (not edited).
@@ -11,7 +11,7 @@ after d. hh-credit-1's design (W53), reused by import from `hhcredit1` (not edit
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files are
 untrusted downloads: run with `python -I`.
 
-    FETCH=1 uv run python -I research/lib/corpcredit1.py  # ALFRED vintages -> cache (2.5 s)
+    FETCH=1 uv run python -I research/lib/corpcredit1.py  # P8 vintages -> cache (2.5 s)
     DRY=1 uv run python -I research/lib/corpcredit1.py    # counts, acf, rows per shift only
     uv run python -I research/lib/corpcredit1.py          # the one real run -> results/
 
@@ -33,13 +33,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
 import hhcredit1 as h  # noqa: E402
-from snaps import CORP_CREDIT_ALFRED_PIN  # noqa: E402
+from snaps import CORP_CREDIT_P8V_PIN  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
-ALFRED_DIR = CORP_CREDIT_ALFRED_PIN
+P8V_DIR = CORP_CREDIT_P8V_PIN
 SEED = 5454
 
 
@@ -51,11 +51,11 @@ def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
 
-    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
 
     refuse(h.URL)
 
-    out = h.cache() / ALFRED_DIR
+    out = h.cache() / P8V_DIR
     out.mkdir(parents=True, exist_ok=True)
     dates = h.vintage_dates()
     for c in h.MARKETS:
@@ -120,7 +120,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     if FETCH:
         fetch()
         return
-    vint = load_vintages(ALFRED_DIR, sid)
+    vint = load_vintages(P8V_DIR, sid)
     lags_seen: dict[int, int] = {}
     for c in h.MARKETS:
         for d in range(h.FIRST_D, h.LAST_D + 1):
@@ -194,7 +194,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     lines.append("")
 
     cells: list[tuple[str, float, float, int]] = [("Gate", b, t, n)]
-    hh = h.demean(doses(load_vintages(h.ALFRED_DIR, h.sid)))
+    hh = h.demean(doses(load_vintages(h.P8V_DIR, h.sid)))
     xb, xt, hb, ht, xn = fit_extra(rows, dose, hh, spec)
     cells.append(("With W53's household dose as a control: corporate D", xb, xt, xn))
     cells.append(("  same regression: household D", hb, ht, xn))

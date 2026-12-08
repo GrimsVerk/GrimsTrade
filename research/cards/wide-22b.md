@@ -6,21 +6,21 @@ first; the commit time is in git). Same role as `cards/parked-gates-1b.md` for R
 
 ## Why a second card
 
-`cards/wide-22.md` fixed R36 on FRED `M01128USM247NNBR` (publisher D m01128, electric
+`cards/wide-22.md` fixed R36 on P8 `US electricity output index (P15 n, P8 copy)` (publisher D US electricity output index (P15 n), electric
 power production) "to the earlier of the series' end and 1955-12", and said: "If the series
 cannot be fetched keylessly or has fewer than 240 usable months, R36 is reported as not
-runnable." Fetched 2026-11-25 21:13 UTC (keyless `fredgraph.csv`): the series covers only
+runnable." Fetched 2026-11-25 21:13 UTC (keyless P8's graph CSV): the series covers only
 1919-01 .. 1938-12 (240 rows), so the usable usage months 1926-04 .. 1938-12 are 153: **R36 as
-written is not runnable** (reported in the write-up). FRED's notes for the same publisher D indicator
-say it "is presented as two variables": 1919-1938 (`M01128USM247NNBR`) and 1936-1957
-(`M0128AUSM247NNBR`, m01128a, fetched the same night; 1936-01 .. 1957-01, 253 rows; only the
+written is not runnable** (reported in the write-up). P8's notes for the same publisher D indicator
+say it "is presented as two variables": 1919-1938 (`US electricity output index (P15 n, P8 copy)`) and 1936-1957
+(`US electricity output index, later segment (P15 o, P8 copy)`, US electricity output index, later segment (P15 o), fetched the same night; 1936-01 .. 1957-01, 253 rows; only the
 date range and the first value of each file were printed, no growth rate or return computed).
 This card splices the two on growth rates and keeps everything else of R36 unchanged.
 
 ## Rule (frozen)
 
-- P1(m) = `M01128USM247NNBR` (billion kWh; public-use production plus electric railways and a
-  few own-use plants), P2(m) = `M0128AUSM247NNBR` (billion kWh; public-use production of
+- P1(m) = `US electricity output index (P15 n, P8 copy)` (billion kWh; public-use production plus electric railways and a
+  few own-use plants), P2(m) = `US electricity output index, later segment (P15 o, P8 copy)` (billion kWh; public-use production of
   utilities and public projects, excluding railways and industrial own-use plants).
 - Dose g(m) = 100 x ln(P1(m) / P1(m - 12)) for usage months m <= 1938-12, and
   100 x ln(P2(m) / P2(m - 12)) for m >= 1939-01 (each year-on-year ratio inside one series;

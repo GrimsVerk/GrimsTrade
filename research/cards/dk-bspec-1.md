@@ -26,7 +26,7 @@ doses). Only the DK t of the dose at the real alignment (k = 0) is studied here.
 
 ## Data and code
 
-No new download (W73's cached ALFRED vintages and French returns). Code
+No new download (W73's cached P8 vintages and French returns). Code
 `research/lib/dkbspec1.py` (imports `commondosesize1`'s `design`, `bt`, `ar1` and `wide45`;
 nothing copied), offline tests `tests/test_dkbspec1.py`. Reproduction check before any draw:
 the batched fit on the real B gives W73's b +21.06, t +3.42 (W73's published number).

@@ -62,7 +62,7 @@ outcomes. Unseen 1: no return was ever fitted on a model TP here (W76's carry wa
   **D(i, m) = RT TP10(i, m) minus the mean of RT TP10(j, m) over the panel countries defined at m,
   only at months where at least three of the four are defined** (pp; a level dose: country
   dummies absorb each country's mean).
-- **Outcome**: W66's, `inflmemxc1.load()` (publisher A 10-year yields via ALFRED rebuilt as a par bond,
+- **Outcome**: W66's, `inflmemxc1.load()` (publisher A 10-year yields via P8 vintage rebuilt as a par bond,
   monthly excess over the 3-month rate; BIS CPI is loaded but not used), on CA, CH, GB, US.
   r(i, t) = `inflmemxc1.relative(ex, PANEL)` (own minus the mean of the others, at least two).
   y(i, m) = sum of r over **m+3 .. m+14** (W66's GAP 3: publisher A yields are monthly averages, so the

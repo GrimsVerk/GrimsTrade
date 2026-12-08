@@ -41,7 +41,7 @@ more than prices and macro did.** Descriptive only: no backtest, held-out year n
   - Overlap with the trend inputs is low for COT, options and cross-asset (|corr| 0.10-0.31). So
     they are new information, just with almost no weekly forecasting power. Coin inputs overlap
     a lot (0.5-0.76): Fear & Greed, Puell, funding and basis largely restate the coin's recent trend.
-- **How sure.** Sure for the long series (COT, SKEW, VRP, dollar, oil: 1,300+ weeks, chance level
+- **How sure.** Sure for the long series (COT, tail-skew index (P10 f), VRP, dollar, oil: 1,300+ weeks, chance level
   ~0.03). A real IC of 0.10 would stand three chance levels clear, and none comes near. Not sure
   for the coin derivatives and on-chain inputs (5-8 years, two coins): a true 0.10 could hide
   there, but this data cannot show it. More coins (the Binance set has 30 perps) would be the
@@ -126,9 +126,9 @@ Own-asset inputs (each asset gets its own market's number):
 Common inputs (one number per Friday, the same for every asset; their IC may have a different
 sign per asset, which the per-asset slopes below allow):
 
-- **Options / volatility (P10)**: `vix_term` = log(VIX / VIX3M); `vix_term6` = log(VIX / VIX6M);
-  `skew_z` = (SKEW - mean of the last 252 observations) / sd; `vvix_vix` = log(VVIX / VIX);
-  `vrp` = VIX - 100 x SPY's 21-day realised vol (annualised close-to-close, SPY bars of the
+- **Options / volatility (P10)**: `iv_term` = log(US equity implied-volatility index (P10 a) / three-month implied-volatility index (P10 c)); `iv_term6` = log(US equity implied-volatility index (P10 a) / six-month implied-volatility index (P10 d));
+  `skew_z` = (tail-skew index (P10 f) - mean of the last 252 observations) / sd; `volvol_iv` = log(implied-volatility-of-volatility index (P10 b) / US equity implied-volatility index (P10 a));
+  `vrp` = US equity implied-volatility index (P10 a) - 100 x SPY's 21-day realised vol (annualised close-to-close, SPY bars of the
   table visible at the decision). Put/call: `pc_total`, `pc_equity` = 10-day mean of P10's
   total and equity put/call ratios (if P10's free history downloads; it covers about
   2006-2019).

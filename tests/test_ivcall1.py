@@ -1,8 +1,10 @@
-"""vix-call-1 (research/lib/vixcall1.py): a VIX-call overlay on `tsmom12`.
+"""iv-call-1 (research/lib/ivcall1.py): a implied-volatility-call overlay on `tsmom12`.
 
-- The overlay adds exactly the leg (VXTH's return minus the index's); with a zero leg V1 is
-  `tsmom12` at bills; V2 with VXTH replaced by the index is `tsmom12` at bills.
-- No look-ahead: changing every index and VXTH level after a decision Friday leaves V1's and V2's
+- The overlay adds exactly the leg (tail-hedge index (P10 h)'s return minus the index's); with a
+zero leg V1 is
+  `tsmom12` at bills; V2 with tail-hedge index (P10 h) replaced by the index is `tsmom12` at bills.
+- No look-ahead: changing every index and tail-hedge index (P10 h) level after a decision Friday
+leaves V1's and V2's
   returns through the next Friday unchanged.
 - The matched-cost bisection hits its target; leaving a fall out drops its sessions alike from
   every series.
@@ -32,7 +34,7 @@ def vc() -> Iterator[ModuleType]:
     saved_path = list(sys.path)
     sys.path.insert(0, str(LIB))
     mod = None
-    for name in ("stats", "harness", "insure3", "insure4", "vixcall1"):
+    for name in ("stats", "harness", "insure3", "insure4", "ivcall1"):
         spec = importlib.util.spec_from_file_location(name, LIB / f"{name}.py")
         assert spec and spec.loader
         mod = importlib.util.module_from_spec(spec)
@@ -83,7 +85,7 @@ def test_rules_reduce_to_tsmom12_and_have_no_lookahead(vc: ModuleType) -> None:
     rf = np.full(len(lv), 0.0001)
     rf[0] = 0.0
     tb = vc.trend_bills(days, lv, rf)
-    # VXTH equal to the index: the leg is zero, V1 and V2 are tsmom12 at bills
+    # tail-hedge index (P10 h) equal to the index: the leg is zero, V1 and V2 are tsmom12 at bills
     assert np.allclose(vc.v1_from_level(days, lv, lv, rf)[1:], tb[1:])
     v2, pos = vc.v2_from_level(days, lv, lv, rf)
     assert np.allclose(v2[1:], tb[1:])
@@ -101,7 +103,7 @@ def test_rules_reduce_to_tsmom12_and_have_no_lookahead(vc: ModuleType) -> None:
         lv2[cut + 1 :] *= np.linspace(0.3, 3.0, len(lv) - cut - 1)
         vx2[cut + 1 :] *= np.linspace(2.0, 0.5, len(lv) - cut - 1)
         # returns up to the cut are unchanged; the positions through the next Friday too, so
-        # V2's returns there move only with VXTH's own (changed) returns
+        # V2's returns there move only with tail-hedge index (P10 h)'s own (changed) returns
         r1 = vc.v1_from_level(days, lv2, vx2, rf)
         assert np.allclose(r1[: cut + 1], b1[: cut + 1])
         _, p2 = vc.v2_from_level(days, lv2, vx2, rf)
@@ -144,8 +146,8 @@ def test_leave_fall_out_and_premium(vc: ModuleType) -> None:
     assert math.isinf(vc.premium_vs(1.0, 0.0))
 
 
-def test_vix_band(vc: ModuleType) -> None:
-    assert [vc.vix_band(v) for v in (11.8, 15.0, 15.1, 30.0, 47.7, 50.0, 82.7)] == [
+def test_iv_band(vc: ModuleType) -> None:
+    assert [vc.iv_band(v) for v in (11.8, 15.0, 15.1, 30.0, 47.7, 50.0, 82.7)] == [
         "<=15",
         "<=15",
         "15-30",

@@ -62,7 +62,7 @@ run pushed 3a8b63f8 (05:23 UTC); the one real run 05:23 UTC. Numbers:
   be copied and distributed without permission. Please cite to the Board"; no clause on automated
   access. One request every 3 s, generic User-Agent; 244 requests in all (239 pages, robots.txt,
   policies, two 404s and one manual check while finding the June 2007 page). Downloads 15 MB. No Yahoo request,
-  no FRED.
+  no P8.
 
 ## Part B: W110 `fed-text-tone`
 

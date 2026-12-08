@@ -143,6 +143,6 @@ passes (W32, W36, W45, W53), each killed by its replication; family bar p < 0.10
 
 ## Data size
 
-No new download (0 bytes): BIS CPI (data-long-4), publisher A long and short rates via ALFRED
+No new download (0 bytes): BIS CPI (data-long-4), publisher A long and short rates via P8 vintage
 (data-long-3), through `inflmemxc1.load()`. Runtime about 10 seconds (1,000 shared-phase fits
 included).

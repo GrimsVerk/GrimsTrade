@@ -2,7 +2,7 @@
 
 Rule: `research/cards/parked-gates-1.md` (pushed before this ran). Script
 `research/lib/parkedgates1.py`. s = ln(broker receivables from customers / equities
-market value) minus its 40-quarter mean (Z.1 via FRED, today's vintage), known from
+market value) minus its 40-quarter mean (Z.1 via P8, today's vintage), known from
 3 months after the quarter end. y = GSPC log return over month m+1 on F = min(r(m), 0),
 s, F s, c = GSPC return over months m-12..m-1, F c. Newey-West t, 3 lags. b3 = F s.
 

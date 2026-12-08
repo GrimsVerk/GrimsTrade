@@ -13,7 +13,7 @@ wide-29), replication **R47** fixed below. No second gate.
   D/E**; this lane has not opened the file tonight. No ratio, growth or dose was computed.
 - Ken French monthly and daily factors (cached 2026-11-12): read by other lanes many times,
   never against the payout ratio.
-- A FRED download for another candidate failed (no connection from the script); no data seen.
+- A P8 download for another candidate failed (no connection from the script); no data seen.
 
 ## Hypothesis
 

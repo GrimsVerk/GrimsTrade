@@ -125,9 +125,9 @@ def design_d86() -> tuple[Design, dict[int, float]]:  # pragma: no cover - needs
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    pos = w.load_tff(root, (w.VIX,))
+    pos = w.load_tff(root, (w.IV,))
     spy = w.yahoo(root, "SPY")
-    v86, when86 = w.net_share(pos, (w.VIX,))
+    v86, when86 = w.net_share(pos, (w.IV,))
     rows = w.rows_for([spy], when86, w.W86_FIRST, w.W86_LAST)
     ms = np.array(sorted(rows))
     y = np.array([rows[int(m)][0] for m in ms])

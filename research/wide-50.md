@@ -11,7 +11,7 @@ not worked around.
 - Card [`cards/wide-50.md`](cards/wide-50.md): part A (the choice and gate W81) pushed
   b58d951 at 08:00:48 UTC, part B (eleven scored mechanisms) pushed 40639e6 at 08:12:18, both
   before any return was read.
-- Code `research/lib/wide50.py` (gate), `research/lib/wide50_fetch.py` (Philadelphia Fed, FRED),
+- Code `research/lib/wide50.py` (gate), `research/lib/wide50_fetch.py` (Philadelphia Fed, P8),
   offline tests `tests/test_wide50.py` (11), pushed before the dry run (d5aad07).
 - Output [`results/capacity-drop.md`](results/capacity-drop.md) (dry run:
   [`results/capacity-drop-dry.md`](results/capacity-drop-dry.md), pushed before the real run,
@@ -40,7 +40,7 @@ Full reasoning on the card. In short:
   the series' own ten-year norm instead (the critical density of the fundamental diagram sits
   mid-range; the utilisation rate at which price pressure was found to start was about the
   long-run mean). The series is manufacturing utilisation (monthly from 1948) and the dose is
-  read as known from the Philadelphia Fed's real-time vintages (1979-08 on; ALFRED has no
+  read as known from the Philadelphia Fed's real-time vintages (1979-08 on; P8 vintage has no
   `TCU` vintage at 1990-12-31, one at 1996-12-31).
 - **A precedent wide-49 did not cite**: wide-22's Q1 `kingman-bottleneck` is the same
   nonlinearity near the ceiling, filtered there as a duplicate of W36's channel, with the class
@@ -105,8 +105,8 @@ past abs 2; IAAFT SD 1.37, 12%; pair-shifted (H and G both at m - k) SD 1.35, me
 | 6b. Rows 2002-01 .. 2024-09 | +0.598 | +0.26 | 273 |
 | 7. Post-sample rows 2009-01 .. 2024-09 | -3.116 | -1.53 | 189 |
 | 8. Long sample 1966-08 .. 2024-09 (early rows from the 1985-07 vintage) | +1.929 | +1.77 | 698 |
-| 9. Current-vintage dose (FRED `CUMFNS` 2026-12-07, L = m) | +0.083 | +0.06 | 543 |
-| 10. Total industry (FRED `TCU`, current vintage) | +0.333 | +0.22 | 543 |
+| 9. Current-vintage dose (P8 `CUMFNS` 2026-12-07, L = m) | +0.083 | +0.06 | 543 |
+| 10. Total industry (P8 `TCU`, current vintage) | +0.333 | +0.22 | 543 |
 | 11. wide-49's threshold: hinge above the past 90th percentile of G, beside G (42 active rows, 7 spells) | +0.742 | +0.21 | 526 |
 | 12. Knot at the past median of G | +1.169 | +0.81 | 526 |
 | 13. 60-month norm | +2.571 | +1.79 | 543 |
@@ -202,9 +202,9 @@ Eight of the eleven are a tested mechanism in other words or fail a filter, as i
 
 **Data reality in the cloud for the top two (2026-12-07; coverage only, no value read).**
 
-- **P1 `public-capital`.** FRED `A782RC1Q027SBEA` (title checked: gross government investment),
-  quarterly 1947-01 .. 2026-07, 319 rows, none missing; FRED `K1GTOTL1ES000` (current-cost net
-  stock of government fixed assets), annual 1925 .. 2024, 100 rows. **ALFRED has vintages of the
+- **P1 `public-capital`.** P8 `A782RC1Q027SBEA` (title checked: gross government investment),
+  quarterly 1947-01 .. 2026-07, 319 rows, none missing; P8 `K1GTOTL1ES000` (current-cost net
+  stock of government fixed assets), annual 1925 .. 2024, 100 rows. **P8 vintage has vintages of the
   investment series only from 2012 or 2013** (none at the six dates tried from 1975-12-31 to
   2011-12-31, present at 2013-12-31), so an as-known dose covers about twelve years; `GCEC1`
   (real government consumption and gross investment together, a wider quantity) has vintages
@@ -212,10 +212,10 @@ Eight of the eleven are a tested mechanism in other words or fail a filter, as i
   government purchases from 1965; **not opened today**. A gate would run on today's vintage
   1947-2024 (about 290 quarterly rows after a five-year norm: kill-only) with the as-known cell
   on the short span, or on the wider real-time quantity. robots.txt of both hosts allows it.
-- **P2 `maturity-wall`.** FRED `BOGZ1FL104140006Q` (title checked: non-financial corporate
+- **P2 `maturity-wall`.** P8 `BOGZ1FL104140006Q` (title checked: non-financial corporate
   business, short-term debt as a percentage of total debt), quarterly 1945-10 .. 2026-04, 323
   rows of which 18 are missing (consistent with year-end values only before 1952; not looked
-  at row by row); an annual twin from 1945. **ALFRED vintages from 2019 only** (none at
+  at row by row); an annual twin from 1945. **P8 vintages from 2019 only** (none at
   2018-12-31): a gate has to use today's vintage, with the look-ahead-through-revisions caveat
   W77 carried.
 - **P4 availability probe.** The community tier of the Coin Metrics API lists 31 metrics for
@@ -225,8 +225,8 @@ Eight of the eleven are a tested mechanism in other words or fail a filter, as i
   `community-api.coinmetrics.io` has no robots.txt (404).
 
 **Hosts.** Blocked in the cloud: `coinmetrics.io` (proxy 403; only its robots.txt was asked
-for). Reached and allowed by robots.txt: `www.philadelphiafed.org`, `fred.stlouisfed.org`,
-`alfred.stlouisfed.org`, `community-api.coinmetrics.io`. No other host was tried.
+for). Reached and allowed by robots.txt: `www.philadelphiafed.org`, P8's host,
+P8's host, `community-api.coinmetrics.io`. No other host was tried.
 
 ## Assumptions (nobody to ask; defaults taken)
 

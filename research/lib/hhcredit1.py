@@ -2,15 +2,15 @@
 this script's first run).
 
 Does a country's market lag its peers over the twelve months after its households borrowed
-faster than theirs? Dose: three-year change of BIS household credit to GDP (FRED/ALFRED
-`Q<ISO2>HAM770A`), as known at the end of decision quarter d (ALFRED vintages from 2016Q2;
+faster than theirs? Dose: three-year change of BIS household credit to GDP (P8
+`Q<ISO2>HAM770A`), as known at the end of decision quarter d (P8 vintages from 2016Q2;
 before that the first vintage 2016-06-06 with L = d - 3), demeaned across markets by quarter.
 Outcome: the country's French USD market minus the other markets' mean, twelve months after d.
 
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 is used. The cached files are
 untrusted downloads: run with `python -I`.
 
-    FETCH=1 uv run python -I research/lib/hhcredit1.py  # ALFRED vintages -> cache (2.5 s apart)
+    FETCH=1 uv run python -I research/lib/hhcredit1.py  # P8 vintages -> cache (2.5 s apart)
     DRY=1 uv run python -I research/lib/hhcredit1.py    # counts, acf, rows per shift only
     uv run python -I research/lib/hhcredit1.py          # the one real run -> results/hh-credit.md
 
@@ -37,17 +37,21 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
-from snaps import DATA_LONG4_FRENCH_PIN, FRENCH_PIN  # noqa: E402
+from snaps import (  # noqa: E402
+    DATA_LONG4_FRENCH_PIN,
+    FRENCH_PIN,
+    p8path,  # noqa: E402
+)
 from wide25 import excess, mi, null_stats, parse_block, wsum, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
-ALFRED_DIR = "hh-credit-1/alfred/2026-12-02"
+P8V_DIR = p8path("hh-credit-1/<P8V>/2026-12-02")
 FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
-URL = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={ids}&vintage_date={dates}"
-BATCH = 12  # alfredgraph.csv returns at most 12 series per request (wide-32)
+URL = "https://p8.invalid/vintages.csv?id={ids}&vintage_date={dates}"
+BATCH = 12  # P8 vintage CSV returns at most 12 series per request (wide-32)
 
 # The 20 French markets with credit rows (Malaysia left out: returns end 2001-10, credit
 # starts 2006) plus the US (French US factors).
@@ -112,8 +116,8 @@ def _quarter(date: str) -> int:
     return qi(y, (m - 1) // 3 + 1)
 
 
-def parse_fred(text: str) -> Series:
-    """{quarter: value} from a `fredgraph.csv` (dates are the quarter's first day)."""
+def parse_p8(text: str) -> Series:
+    """{quarter: value} from a P8's graph CSV (dates are the quarter's first day)."""
     out: Series = {}
     rd = csv.reader(io.StringIO(text))
     next(rd, None)
@@ -124,7 +128,7 @@ def parse_fred(text: str) -> Series:
 
 
 def parse_vintages(text: str) -> dict[str, Series]:
-    """alfredgraph.csv with columns <ID>_yyyymmdd -> {yyyy-mm-dd: {quarter: value}}."""
+    """P8 vintage CSV with columns <ID>_yyyymmdd -> {yyyy-mm-dd: {quarter: value}}."""
     rows = list(csv.reader(io.StringIO(text)))
     out: dict[str, Series] = {}
     for j, name in enumerate(rows[0][1:], start=1):
@@ -352,11 +356,11 @@ def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
 
-    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
 
     refuse(URL)
 
-    out = cache() / ALFRED_DIR
+    out = cache() / P8V_DIR
     out.mkdir(parents=True, exist_ok=True)
     dates = vintage_dates()
     for c in MARKETS:
@@ -375,7 +379,7 @@ def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs
     out: dict[str, dict[str, Series]] = {}
     for c in MARKETS:
         v: dict[str, Series] = {}
-        for p in sorted((cache() / ALFRED_DIR).glob(f"{sid(c)}_*.csv")):
+        for p in sorted((cache() / P8V_DIR).glob(f"{sid(c)}_*.csv")):
             v.update(parse_vintages(p.read_text()))
         out[c] = v
     return out

@@ -3,7 +3,7 @@
 
 W79's JP leg (spread-unseen-1; the real rows of regime-null-5's design M79J) is the one past
 gate in `research/results/regime-null-4-past.md` whose inputs are free, cached and not
-FRED-origin (MoF JGB yields via the zc-widen-1 cache). The helper must give the recorded
+P8-origin (MoF JGB yields via the zc-widen-1 cache). The helper must give the recorded
 Delta_x, Delta_y, break month, STEP and FLAG. Descriptive: W79 is not re-scored.
 
     uv run python -I research/lib/engstepflag1.py      # prints the comparison (needs the cache)

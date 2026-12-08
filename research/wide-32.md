@@ -1,4 +1,4 @@
-# Wide 32: `card-credit` reopened with an as-known ALFRED dose (W51, fails); four cross-country or non-US mechanisms scored, none gateable
+# Wide 32: `card-credit` reopened with an as-known P8 vintage dose (W51, fails); four cross-country or non-US mechanisms scored, none gateable
 
 Research run wide-32, 2026-12-02 (WIDER lane, from about 12:24 UTC). Branch `wide-32` (from
 `main` 6dd3940), PR into `main`. Research only: fake money, keyless public data, no change to
@@ -17,11 +17,11 @@ card). `[memory]` marks a literature fact not checked tonight.
 ## Part 1. W51 `card-credit`, reopened with an as-known dose
 
 wide-30 parked Q2 `card-credit` (household finance, scored 4) because its script could not
-reach FRED and the latest vintage is revised. Both are fixed now:
+reach P8 and the latest vintage is revised. Both are fixed now:
 
-- **FRED and ALFRED answer scripts** with curl's default User-Agent (robots.txt read
-  2026-12-02: `alfredgraph.csv` allowed, crawl delay 2 s).
-- **ALFRED holds `REVOLSL` vintages from 1996-12-06.** One `alfredgraph.csv` request returns up
+- **P8 answer scripts** with curl's default User-Agent (robots.txt read
+  2026-12-02: P8's vintage CSV allowed, crawl delay 2 s).
+- **P8 vintage holds `REVOLSL` vintages from 1996-12-06.** One P8's vintage CSV request returns up
   to **12 vintages** (a first try with 30 per request silently returned 12; refetched). 29
   requests, 3 s apart, gave the series as known on the last calendar day of every month
   1996-12 .. 2025-10, plus 2025-11-30. Its last month was e - 2 in 346 of 347 months (e - 3
@@ -93,7 +93,7 @@ price, bank lending surveys.
 
 **Step 2, scored (12:40-12:50 UTC, before any price was read).** Before the table: the ECB and
 publisher A robots.txt (below) and the coverage (first and last date, row count; no values) of 19
-FRED current-account series.
+P8 current-account series.
 
 | # | Mechanism (field) | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Status |
 |---:|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---:|---|
@@ -104,7 +104,7 @@ FRED current-account series.
 
 **Why V1 and V2 are parked, not gated.**
 
-- **V1 data.** FRED's publisher A series `BPBLTT01<CC>Q188S` (current account, % of GDP,
+- **V1 data.** P8's publisher A series `BPBLTT01<CC>Q188S` (current account, % of GDP,
   quarterly) exist for 19 countries but **all end in 2013-10 .. 2014-04**, and 13 of them start
   only in 1987-1997 (US, UK and Australia from 1960, Germany 1971, Switzerland and Norway
   1980-81). That leaves about 17 years for
@@ -117,7 +117,7 @@ FRED current-account series.
   lane's first robots.txt request got the 301 without following it and read no rules; two data
   requests went out before the redirected robots.txt was read (a wildcard BLS query: 404, no
   series; a series-key list: blocked with an HTML 400 page). No data were received; the two
-  files were deleted. The US SLOOS alone (FRED, quarterly from 1990) is the slow US dose the
+  files were deleted. The US SLOOS alone (P8, quarterly from 1990) is the slow US dose the
   brief asks to avoid, with no earlier years for a replication.
 
 **For the lead.** Earlier lanes fetched from the ECB data API by script (`research/lib/eu1_data.py`,
@@ -139,8 +139,8 @@ said 0.00087; the gate is kill-only either way). Published effects tested
 after publication: none new (Mian, Sufi and Verner's household-debt result is close but not the
 same dose).
 
-**Data terms.** ALFRED/FRED `REVOLSL` (Federal Reserve G.19, public domain; 29 vintage files,
-1.5 MB); FRED `BPBLTT01<CC>Q188S` coverage for 19 countries (publisher A data via FRED, 0.1 MB; only
+**Data terms.** P8 `REVOLSL` (Federal Reserve G.19, public domain; 29 vintage files,
+1.5 MB); P8 `BPBLTT01<CC>Q188S` coverage for 19 countries (publisher A data via P8, 0.1 MB; only
 dates were read); Ken French Data Library factors (cached 2026-11-12). Raw files are in the
 local cache under `wide-32/` (about 1.6 MB); only statistics are committed.
 
@@ -154,12 +154,12 @@ blocked; P9: blocked"), with or without this lane's files; `main` fixed that in 
 
 1. **Do not redo W51** with other windows, doses or horizons: t -0.42 on the as-known dose, and
    the sign rests on 2008-10.
-2. **ALFRED's 12-vintage limit**: `alfredgraph.csv` returns at most 12 series per request
+2. **P8's vintage 12-vintage limit**: P8's vintage CSV returns at most 12 series per request
    without an error; batch 12 at a time.
 3. **WIDER, cross-country**: V1 `deficit-premium` (score 6) needs a keyless, script-allowed
    quarterly balance-of-payments source after 2014 (publisher B or national central banks); check
    robots.txt and dating first.
 4. **DEEPER, cross-country**: the household-credit mechanism across countries (BIS total credit
-   to households, quarterly, on FRED for about 40 countries) is Mian, Sufi and Verner's own
+   to households, quarterly, on P8 for about 40 countries) is Mian, Sufi and Verner's own
    design: a replication of W51's mechanism with many more independent episodes, not a new
-   mechanism. It would need ALFRED vintages or a stated BIS release lag.
+   mechanism. It would need P8 vintages or a stated BIS release lag.

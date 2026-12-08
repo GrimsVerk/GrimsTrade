@@ -1,6 +1,6 @@
 # R99 `bank-safe-share` on Canada (r99-1; card research/cards/r99-1.md)
 
-Code `research/lib/r99.py`, one real run. Inputs under `<cache>/r99-1/` (Bank of Canada Valet, FRED publisher B bill, French international countries; downloaded 2026-12-07/08) and the cached US French daily factors (cell 4). No Yahoo file.
+Code `research/lib/r99.py`, one real run. Inputs under `<cache>/r99-1/` (Bank of Canada Valet, P8 publisher B bill, French international countries; downloaded 2026-12-07/08) and the cached US French daily factors (cell 4). No Yahoo file.
 
 ## Dry run (as pushed before the real run)
 

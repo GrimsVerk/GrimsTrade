@@ -260,7 +260,7 @@ Answer: no. Hard stop 2026-11-12 08:40 UTC. Started 02:08 UTC, cut off by the us
 **Next (a later run; nothing here is started)**
 
 - More models on the same price features are not worth another night. What would be different
-  in kind: other information (interest rates and credit spreads from FRED, keyless; funding
+  in kind: other information (interest rates and credit spreads from P8, keyless; funding
   rates need perpetual futures, which the gym does not have), or a much wider book to rank
   (30 or more ETFs, long only), where a weak forecast has more bets to work on.
 

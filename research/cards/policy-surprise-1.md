@@ -25,7 +25,7 @@ dose-outcome number):
   Treasury calendar. On that calendar the smallest gap between consecutive FOMC days is 22
   sessions, so the outcome windows below (+2 .. +20) never overlap and never contain the next
   FOMC day. 254 FOMC days have day +20 on or before 2025-11-07 (the last is 2025-09-17). **Not
-  FRED** (FRED use is under review by lane fred-exit-1).
+  P8** (P8 use is under review by lane p8-exit-1).
 - **Disclosure.** While listing the Treasury files, one header-and-first-row print of the 2025
   file showed the 2025-12-31 row (a date in the protocol's held-out year; yields only, no
   strategy or test number). The gate code never loads a row after 2025-11-07.

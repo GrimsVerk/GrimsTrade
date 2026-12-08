@@ -25,8 +25,8 @@ value or return was read (a75c365, 13:41 UTC). Code `lib/corpcredit1.py` (gate) 
 offline). Results [`results/corp-credit.md`](results/corp-credit.md).
 
 - **Dose.** x(i, d) = C(i, L) - C(i, L - 12 quarters), C = BIS total credit to non-financial
-  corporations, adjusted for breaks, % of GDP (FRED/ALFRED `Q<ISO2>NAM770A`: bank loans, bonds
-  and cross-border credit). From 2016Q2 the ALFRED vintage of the quarter's last day (L = its
+  corporations, adjusted for breaks, % of GDP (P8 `Q<ISO2>NAM770A`: bank loans, bonds
+  and cross-border credit). From 2016Q2 the P8 vintage of the quarter's last day (L = its
   last quarter); before, the first vintage (2016-06-06) with L = d - 3 (not as-known). D = x
   minus the cross-market mean at d.
 - **Outcome, controls, statistic, nulls**: W53's exactly (French USD relative returns over the
@@ -43,7 +43,7 @@ offline). Results [`results/corp-credit.md`](results/corp-credit.md).
 3,077 market-quarters, d 1978Q1 .. 2024Q3 (outcomes 1978-04 .. 2025-09); 714 as-known, 2,363
 from the lagged first vintage. DE, IT, JP and the US enter in 1978Q1; Ireland 2005Q4, New Zealand
 2002Q1 (its corporate series starts 1998Q2, eight years after its household series). The first
-vintage of the US corporate series starts 1952Q1 (today's FRED series 1947Q4). SD of D 12.47 pp
+vintage of the US corporate series starts 1952Q1 (today's P8 series 1947Q4). SD of D 12.47 pp
 (about twice W53's 6.42: financial-centre bookings and bond credit move it); pooled acf of D
 lag 1 +0.935, lag 4 +0.718 (less persistent than the household dose, 0.98 / 0.86). Vintage lag
 d - L over 2016Q2 .. 2025Q3: 2 quarters in 777 market-quarters, 3 in 21 (as household).
@@ -100,17 +100,17 @@ My guess (b slightly negative, t between -2 and +1, middle ranks; pass 5%) was r
 
 ## Data access notes
 
-- `fred.stlouisfed.org/robots.txt` (crawl delay 1 s) and `alfred.stlouisfed.org/robots.txt`
-  (crawl delay 2 s) read 2026-12-02 13:37 UTC; `/series`, `fredgraph.csv`, `alfredgraph.csv`
+- P8's robots.txt (crawl delay 1 s) and P8's robots.txt
+  (crawl delay 2 s) read 2026-12-02 13:37 UTC; `/series`, P8's graph CSV, P8's vintage CSV
   allowed. curl's default User-Agent throughout.
-- Requests: 1 FRED series page, 22 `fredgraph.csv` (1.5 s apart; only dates and counts printed
-  before the card), 22 ALFRED series pages (2.5 s apart), 84 `alfredgraph.csv` (21 markets x 4
+- Requests: 1 P8 series page, 22 P8's graph CSV (1.5 s apart; only dates and counts printed
+  before the card), 22 P8 vintage series pages (2.5 s apart), 84 P8's vintage CSV (21 markets x 4
   batches of up to 12 vintage dates, 2.5 s apart). All answered 200.
-- **ALFRED vintages of the BIS corporate-credit series run 2016-06-06 .. 2026-09-14 for every
+- **P8 vintages of the BIS corporate-credit series run 2016-06-06 .. 2026-09-14 for every
   country**, as for the household series; nothing earlier. Pre-2016Q2 doses are from the first
   vintage with a three-quarter lag (labelled not as-known on the card and here).
-- All 22 FRED ids `Q<ISO2>NAM770A` exist (first quarter: US 1947Q4 .. MY 2006Q1), no gaps.
-- BIS statistics via FRED (attribution: Bank for International Settlements); Ken French Data
+- All 22 P8 ids `Q<ISO2>NAM770A` exist (first quarter: US 1947Q4 .. MY 2006Q1), no gaps.
+- BIS statistics via P8 (attribution: Bank for International Settlements); Ken French Data
   Library; household vintages reused from hh-credit-1's cache (not re-downloaded); JST R6 (CC
   BY-NC-SA, data-long-4's cache; header and availability counts only). Raw files in the local
   cache under `corp-credit-1/` (2.8 MB); only statistics are committed.
@@ -137,5 +137,5 @@ Rows in `tries.md`: 1 `screen` (W54), 11 `robustness` (shown cells).
    median (or a shift range that skips the dose's own cycle length) keeps size and power.
 3. **WIDER**: the panel design on a non-credit BIS/publisher B series with a different mechanism and
    vintages, e.g. BIS residential property prices (house-price overvaluation against rent or
-   income; ALFRED vintages to check), with a JST replication (`hpnom`, `housing_rent_yd`); no
+   income; P8 vintages to check), with a JST replication (`hpnom`, `housing_rent_yd`); no
    house-price row in `tries.md` or `ideas.md` as of this run.

@@ -128,5 +128,5 @@ by its replication; family bar p < 0.10 / 127 = 0.00079.
   employment growth above 0.5 in the dry run) should card the cycle control in the gate cell, not
   as a shown cell; W77's no-control and with-control slopes have opposite signs.
 - Parked from the pick: C2 `goodwin-cycle` (Lotka-Volterra phase of labour share and employment;
-  needs the quarterly labour share; FRED graph CSV bot-blocked today; the card's C2 row words this
+  needs the quarterly labour share; P8 graph CSV bot-blocked today; the card's C2 row words this
   as "bot-blocked from this machine today": the card is frozen, read it as "bot-blocked today").

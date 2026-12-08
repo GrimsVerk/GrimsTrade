@@ -49,8 +49,8 @@ terms and the full table are on the card.
 | S3 | SPF inflation disagreement | as S1 | none | spent (W24, W66, W70, W74) |
 | S4 | Livingston expected growth (Campbell and Diebold 2009) | semiannual | none | not gated: S2's reading at half the frequency |
 | S5 | Livingston stock forecasts | semiannual 1952- | none | filtered (wide-50) |
-| S6 | publisher G sentiment | FRED | none | filtered (wide-20 P10) |
-| S7 | household-minus-professional inflation-expectation gap | FRED MICH 1978-, SPF | none | not gated: inflation illusion (F1) or W24's premium |
+| S6 | publisher G sentiment | P8 | none | filtered (wide-20 P10) |
+| S7 | household-minus-professional inflation-expectation gap | P8 MICH 1978-, SPF | none | not gated: inflation illusion (F1) or W24's premium |
 | S8 | SPF STOCK10 (expected 10-year stock return) | annual from 1992, 34 values | none | not gated: short |
 | S9 | SPF forecast revisions | as S1 | none | not gated: news, no premium reading |
 | S10 | AAII / Investors Intelligence | membership / not keyless | - | not gated: data, F1 |

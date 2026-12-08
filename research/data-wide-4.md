@@ -139,7 +139,7 @@ None of this is a statistic of any data.
 - **BIS exchange rates (open, cached).** 158 economies before 1970, but only 70 area-years before
   1971-08 show real monthly movement. Effective information before 1971 is close to nil.
   - Their use is as an open replacement for FX history the project took from now-quarantined
-    copies (fred-exit-1): monthly from 1953-1957 for the main European currencies, from 1945 for
+    copies (p8-exit-1): monthly from 1953-1957 for the main European currencies, from 1945 for
     CA, and daily for 21 economies before 1970.
   - South Africa (1900-) and Portugal (1908-) are new monthly currency series before 1950.
 - **Y1 (classes D and C).** About 1950-1970 monthly for 20-40 countries: FX (mostly pegged), bill

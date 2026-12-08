@@ -37,7 +37,7 @@ gets one `screen` row in `tries.md` (descriptive, not selectable), as weather-1 
 | data-wide-1, wide-13 | geopolitics (GPR acts), bank regulation (FDIC failures), FX intervention (MOF), seismology (Japan quakes), nuclear energy outages, epidemiology (FluView), cyber (hacks, KEV), maritime chokepoints, central-bank gold |
 | weather-1, weather-2 | meteorology (heating degree days, outlook revisions) |
 | surveys 2-7, ann-1, gsy-1 | published finance effects: FOMC cycle, cross-asset trend, announcement premium, time-series carry and value, Halloween, same-month seasonality, bubbles (Greenwood-Shleifer-You), live fund records |
-| feature screens (info-1, slow-1, micro-1, multi-signal) | COT positioning (speculators, leveraged funds, asset managers), put/call, VIX term structure, oil 13-week return, dollar, hash-rate growth, transaction growth, Fear & Greed, macro levels |
+| feature screens (info-1, slow-1, micro-1, multi-signal) | COT positioning (speculators, leveraged funds, asset managers), put/call, US equity implied-volatility index (P10 a) term structure, oil 13-week return, dollar, hash-rate growth, transaction growth, Fear & Greed, macro levels |
 
 **Fields picked, not in the table** (searched in `research/` on 2026-11-24 for each field's
 words: hydrolog*, hydrograph, refund, congress, roll-call, linguist*, petro*, sovereign wealth,
@@ -140,7 +140,7 @@ return, no statistic): the Voteview roll-call file (`HSall_rollcalls.csv`, 30 MB
 | X7 `curtailment-hash` | pass (a) | with controls: miners also curtail when the coin price is low | 0 | 0 (same issuance argument) | 0 (2021 on) | 0 | 1 | 1 | -1 | 1 | - |
 | X8 `congress-workload` | pass (b): a premium | with controls: Congress votes more in crises (2008 rescue, 2020 relief), i.e. after market falls; controls for SPY's past 4/13/26/52-week returns | 0 | 2 | 1 (Ferguson-Witte to 2004, Pastor-Veronesi to about 2010 `[memory]`: 15 train years after) | 1 (about 1,100 session weeks 1994-2025) | 1 | 1 (not a calendar mean: the in-session indicator absorbs the calendar; only the within-session dose is tested) | -1 | **5** | 1% |
 | X9 `rule-intensity` | pass (b) | with controls: rule waves follow crises at multi-year lags (2010-14 bank rules) | 0 | 2 | 0 (regulatory-intensity literature to about 2018 `[memory]`: under 8 years) | 1 | 1 | 1 | -1 | 4 | 0.5% |
-| X10 `news-text-vol` | pass (b) | **fail**: the index is a text regression fitted to VIX, a transform of option prices | - | - | - | - | - | - | - | - | filtered |
+| X10 `news-text-vol` | pass (b) | **fail**: the index is a text regression fitted to US equity implied-volatility index (P10 a), a transform of option prices | - | - | - | - | - | - | - | - | filtered |
 | X11 `settlement-fails` | pass (b): a convenience premium | with controls: fails surge in flights to quality, when TLT rallies | 0 | 2 | 1 (fails studies of Fleming and Garbade to about 2004 `[memory]`) | 1 (weekly since 1990) | 1 | 1 | -1 | **5** | 0.5% |
 | X12 `fomc-dissent` | pass (b) | with controls: dissents rise with inflation, i.e. while bonds fall | 0 | 2 | 0 | 0 (about 255 meetings 1994-2025) | 1 | 1 | -1 | 3 | 0.5% |
 

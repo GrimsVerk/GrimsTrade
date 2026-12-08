@@ -3,7 +3,7 @@
 Lane `inputs-wide-1`, 2026-12-08 (UTC). Branch `inputs-wide-1` (from `main` 63bccf92). Data survey
 only: no strategy, no backtest, no gate, no return statistic, no tries row. Free sources without an
 account only; nothing bought, nobody contacted. Continues data-wide-1/-2/-3, data-long-*,
-data-hunt-check-1, fred-resource-1, inputs-map-1 and the text and survey lanes (fed-text-1,
+data-hunt-check-1, p8-resource-1, inputs-map-1 and the text and survey lanes (fed-text-1,
 news-uncertainty-1, policy-surprise-1/2, money-growth-1, insider-tell-1); does not repeat them.
 Sources that are not free and open, or whose terms or robots.txt could not be read, are named
 only as **Z1, Z2, ...** (private registry file, `private_dir`); the lead assigns registry ids.
@@ -138,3 +138,11 @@ ECB data API host: no agent calls `data-api.ecb.europa.eu` (its robots.txt disal
 CoS ruling 2026-12-08). This lane saved only its robots.txt (the 301 answer and the followed copy, in
 `robots/`); no data file in this lane's cache came from that host (manifest hosts checked), so nothing
 here needs quarantine.
+
+## Status updates
+
+- 2026-12-08 (lead, after the 11:42 UTC data ruling): Z1 is the OECD Main Economic Indicators
+  Original Release Data and Revisions Database. OECD data is now ruled open with attribution, so
+  Z1 is no longer "private until its terms are read" and may be named (cite the OECD). Direct OECD
+  downloads are by hand only: no agent (browser agent included) fetches from OECD hosts; a person
+  downloads the files and they land in the cache like other hand downloads.

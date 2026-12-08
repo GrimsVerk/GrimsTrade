@@ -60,7 +60,7 @@ tick-tier-1 (the same series).
 |---|---|---|---|
 | Shiller / Cowles US monthly 1871-1926 | no | same market, earlier years: yes in time | **used (P4)** |
 | publisher D ch. XI: GB industrial shares 1867-1914, 1919-34; Germany 1870-1913, 1924-35; France 1899-1914, 1919-39 | no | before 1927-07: yes in time; GB/DE/FR after 1966 are in the 41 | **used (P4), cut at 1927-06** |
-| publisher D US railroad stocks m11005a 1857-1929 (m11005 from 1855) | no | from 1871 the same US market and years as Cowles; **1857-01..1870-12 (168 monthly levels, no gap, cached) overlaps neither Shiller nor the 41** | not used: missed when the card was written (review of #198). About 14 US years, so a US-only pool before 1871 is still unspent |
+| publisher D US railroad stocks US railroad stock price index, smoothed (P15 b) 1857-1929 (US railroad stock price index, raw (P15 a) from 1855) | no | from 1871 the same US market and years as Cowles; **1857-01..1870-12 (168 monthly levels, no gap, cached) overlaps neither Shiller nor the 41** | not used: missed when the card was written (review of #198). About 14 US years, so a US-only pool before 1871 is still unspent |
 | P1 NYSE 1815-1925 (P1) | no | 1815-1870 would overlap nothing scored | **not checked** (probably keyless; not fetched or verified tonight) |
 | publisher D Frickey 1902-23, Dow-Jones 1897- | no | same US market and years as Cowles | not used (duplicate) |
 | French international country files, 1975- | DK, FI, IE, NO, SE never | new markets, same years as the 41 | **used as secondary (N5)**; the other 16 countries are in the 41 |
@@ -134,7 +134,7 @@ Post hoc (not in the card, run after the result, reported, not deciding):
   stated (g = 1). The early-period check (1867-1897, D -0.175) leans on that unweighted
   German index. The card counted DE as listed, and without it the pool reads zero, not
   positive.
-- **France is a patched series.** m11024 chains several baskets in 1898-1914 (new bases or
+- **France is a patched series.** FR stock price index (P15 k) chains several baskets in 1898-1914 (new bases or
   baskets in 1900, 1901, 1905 and 1908). Its compilers adjusted it so its annual averages
   match an annual series. The 1919-1927 segment holds a level-matched splice to the revised
   index in January 1926 (first computed 1922 on 194 securities; 288 securities from 1926).

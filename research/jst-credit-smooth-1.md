@@ -118,7 +118,7 @@ is dead anyway; no verdict changes.
 - The card's chance baseline (section 1) set JST ratio + ln(credit) against BIS ratio + ln
   ratio, which is not like for like. At 0.1% both are about 0%, so it does not matter there;
   the 1% sensitivity above uses the ratio only on both sides.
-- BIS = latest FRED vintage (break-adjusted), JST R6 = one release; level differences are
+- BIS = latest P8 vintage (break-adjusted), JST R6 = one release; level differences are
   concept, not error.
 - Runs of at least 2 near-linear years cannot see single interpolated years (benchmarks two
   years apart). The reviewer's count of isolated near-linear years, 42 of 568 for JST against

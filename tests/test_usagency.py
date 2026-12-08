@@ -1,4 +1,4 @@
-"""Offline tests for the DOL / Census / EIA loaders (fred-resource-1). Made-up values only."""
+"""Offline tests for the DOL / Census / EIA loaders (p8-resource-1). Made-up values only."""
 
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def _xlsx(sheet: str, rows: list[list[str]]) -> bytes:
     return buf.getvalue()
 
 
-def test_load_by_fred_id(tmp_path: Path) -> None:
+def test_load_by_p8_id(tmp_path: Path) -> None:
     snap = "2001-02-01"
     d = tmp_path / "dol-eta" / snap
     d.mkdir(parents=True)

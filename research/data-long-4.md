@@ -30,7 +30,7 @@ Sources (probed 2026-11-24; spans as the probes showed, to be confirmed from the
    1975: GB, JP, CH, CA, DE, AU, NZ, SE, NO and 12 more): the value-weight market return in
    local currency with and without dividends, and annual value-weight averages of B/M, E/P,
    CE/P and dividend yield per country.
-5. **ALFRED vintage 2025-11-10**: US CPI `CPIAUCNS` (BLS, 1913), publisher A CPI
+5. **P8 vintage 2025-11-10**: US CPI `CPIAUCNS` (BLS, 1913), publisher A CPI
    (`<ISO3>CPIALLMINMEI`, 1914-1955 on; ends 2021-2025) as a cross-check of BIS, publisher A share
    price indices `SPASTT01<cc>M661N` (monthly averages, 1950s on).
 6. US dividend and earnings yields: Shiller's monthly file (already cached, 1871 on; no new
@@ -95,8 +95,8 @@ Tables: `results/data-long-4.md` (+ `.json`; statistics only, no levels).
 | | JP, DE, SE, XM | 1946-08, 1949-01, 1954-06, 1990-01 | 2025-09 | monthly | BIS | as above | SE quarterly 1918-03..1954-03 |
 | | AU, NZ | 1922-04, 1925-07 | 2025-Q3 | quarterly (repeated over the quarter's months) | BIS | as above | use `lm.quarter_ends` and `cpi-quarterly` timing |
 | CPI, annual | GB, SE, NO, others | 1661, 1830, 1865, 1913-1946 | 2024 | annual | BIS | as above | |
-| CPI, cross-check | 10 (no XM) | 1914-1955 | 2021-06 (JP) .. 2025-04 | monthly (AU, NZ quarterly) | publisher A via ALFRED, vintage 2025-11-10 | publisher A terms, not committed | publisher A stopped these; BIS is the series to use |
-| CPI, US | US | 1913-01 | 2025-09 | monthly | BLS `CPIAUCNS` via ALFRED | public domain (kept in the cache like the rest) | identical to BIS US |
+| CPI, cross-check | 10 (no XM) | 1914-1955 | 2021-06 (JP) .. 2025-04 | monthly (AU, NZ quarterly) | publisher A via P8 vintage, vintage 2025-11-10 | publisher A terms, not committed | publisher A stopped these; BIS is the series to use |
+| CPI, US | US | 1913-01 | 2025-09 | monthly | BLS `CPIAUCNS` via P8 vintage | public domain (kept in the cache like the rest) | identical to BIS US |
 | Policy rate | GB, CH, SE, JP | 1946-01 | 2025-10 | monthly | BIS `WS_CBPOL` | BIS, not committed | JP missing 1999-03..2000-07, 2001-04..2006-02, 2013-05..2016-08 (quantity targets) |
 | | DE | 1948-07 | 1998-12 | monthly | BIS | | then XM from 1999-01 |
 | | US, CA, AU, NZ, NO | 1954-07, 1960-07, 1976-04, 1985-01, 1986-03 | 2025-10 | monthly | BIS | | |
@@ -104,7 +104,7 @@ Tables: `results/data-long-4.md` (+ `.json`; statistics only, no levels).
 | B/M, E/P, CE/P, D/P (value-weight averages) | same 9 | 1975 (CA 1977, NZ 1988) | 2025 (row t = December t-1) | annual | French | as above | |
 | US D/P, E/P | US | 1871-01 | 2023-06 | monthly | Shiller `ie_data.xls` (cache of 2026-11-12) | not committed (earlier lanes) | the cached file stops at 2023-06 for D and E; a fresh download would extend it |
 | JST R6: CPI, short and long rate, eq_dp, equity and bond returns | US, JP, GB, CH, CA, DE, AU, SE, NO (no NZ) | 1870 (eq_dp CH 1900, JP 1886, NO 1880; CA none) | 2020 | annual | Jorda-Schularick-Taylor Macrohistory Database R6 | CC BY-NC-SA 4.0; not committed | not fetched by the script (403 to urllib's default agent); the cached copy is this lane's own plain curl download (curl's default agent) from the source probes, made before the 403 was seen; reproduce by downloading in a browser and `long_macro_fetch.py --jst <path>`; cite Jorda, Schularick and Taylor (2017) |
-| Share price index | 11 (EZ, NO from 1986) | 1950-1967 | 2025-09 | monthly average | publisher A `SPASTT01<cc>M661N` via ALFRED | publisher A terms; not committed | price only, averaged |
+| Share price index | 11 (EZ, NO from 1986) | 1950-1967 | 2025-09 | monthly average | publisher A `SPASTT01<cc>M661N` via P8 vintage | publisher A terms; not committed | price only, averaged |
 | Real exchange rate input | 9 currencies | 1971-01 | 2025-10 | monthly | data-long-3 month-end spot x BIS CPI as known at month end (AUD, NZD: quarterly CPI from its availability) | derived, not committed | EUR before 1999 = mark (monthly average) with German CPI |
 
 Not used, but open-licence fallbacks if BIS ever goes away: national statistics offices (UK ONS

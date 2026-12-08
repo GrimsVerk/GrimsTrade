@@ -25,7 +25,7 @@ seven, more than any other gate here, but still few.
 
 ## Rule (fixed)
 
-Spread = 20-day mean of `BAA10Y` (publisher E Baa yield minus the 10-year Treasury). Hostile when it
+Spread = 20-day mean of `lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)` (publisher E Baa yield minus the 10-year Treasury). Hostile when it
 is more than 0.5 points above its lowest value of the last 365 days.
 
 ## Variants (all that will be run)

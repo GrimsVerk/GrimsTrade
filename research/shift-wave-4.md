@@ -6,7 +6,7 @@ shift-wave-3 (#361, merged during this lane): "the same size check for a 3-month
 short rows, the design of W72 (333 rows) and W75 (249 rows, acf 0.72, gated on TS alone)".
 Research only: no strategy, no gate, **nothing re-scored, no verdict or count change, nothing
 adopted**. No download (0 bytes); cached files read as they are (wide-44's EIA files, wide-46's
-Federal Register counts, French factors 2026-11-12, wide-32's ALFRED vintages for D200); no
+Federal Register counts, French factors 2026-11-12, wide-32's P8 vintages for D200); no
 Yahoo file read. Per-draw arrays (20 npz files, 2.2 MB) stay in scratch.
 
 - Card [`cards/shift-wave-4.md`](cards/shift-wave-4.md), pushed before any number (3504bb9).

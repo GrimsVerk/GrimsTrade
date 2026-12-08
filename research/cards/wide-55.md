@@ -3,7 +3,7 @@
 Lane `wide-55` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (14:20-14:40 UTC; pushed ce09b18 at 14:40:04 UTC, stamp fixed before any number), **before any
 price, return, yield, dose or dose-outcome number of either gate was read or computed**. What
 had been read: coverage only (file names, first and last dates, column and series names; no
-value) of the cached datahub monthly gold file, the FRED `DGS10` and ALFRED `CPIAUCSL` cache
+value) of the cached datahub monthly gold file, the P8 `DGS10` and P8 vintage `CPIAUCSL` cache
 files, the Federal Reserve H.4.1 data file (series codes; the distribution code `Y10GT`,
 "Maturing in over 10 years") and the Yahoo daily files (symbols); fiscaldata.treasury.gov's
 robots.txt (allows all) and **one format probe of the MSPD table 1 endpoint, which printed the
@@ -45,8 +45,8 @@ keyless series with long history preferred. All twelve target the **return** of 
   Gibson's-paradox reading of Barsky and Summers 1988 and the level relation in Erb and Harvey
   2013 `[memory]`: gold's real price is low when real rates are high). **Claim: the higher the
   as-known real 10-year yield, the higher gold's return over the next month, beyond gold's own
-  past returns and volatility (b > 0).** Dose: FRED `DGS10` (unrevised market series) minus
-  CPI inflation over 12 months from the ALFRED `CPIAUCSL` vintage current the day before.
+  past returns and volatility (b > 0).** Dose: P8 `DGS10` (unrevised market series) minus
+  CPI inflation over 12 months from the P8 vintage `CPIAUCSL` vintage current the day before.
   Outcome: gold (datahub monthly; GLD and BTC shown). **Gated as W90.**
 - **P2 `duration-sink`** (semiconductor physics: a reverse-biased junction sweeps carriers out
   of the depletion region, and the fewer free carriers, the higher the resistance; object: the
@@ -129,8 +129,8 @@ F1 / F2 or repeat a tested mechanism.
 - **Gold**: datahub `core/gold-prices` monthly file cached 2026-11-18 (`lib/long_gold.py`;
   monthly average of the London fixings, not a month-end price; used from 1975-01, when US
   holding became legal; months after 2025-10 not read).
-- **DGS10**: FRED cache `fred/api/latest/DGS10/` (daily from 1962-01-02; a value is used from the
-  day after its date). **CPIAUCSL**: ALFRED vintages `fred/api/vintages/CPIAUCSL.json` through
+- **DGS10**: P8 cache `<P8>/api/latest/DGS10/` (daily from 1962-01-02; a value is used from the
+  day after its date). **CPIAUCSL**: P8 vintages `<P8>/api/vintages/CPIAUCSL.json` through
   `lib/macro.py` (`vintage_records`, the vintage current on the day before; observations older
   than the first vintage follow the protocol's 45-day rule).
 - **H.4.1**: Federal Reserve DDP file cached 2026-11-19 (`fed-ddp/h41-2026-11-19/H41.zip`): the

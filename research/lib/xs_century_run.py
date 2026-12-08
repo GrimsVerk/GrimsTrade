@@ -3,7 +3,7 @@
     uv run python -I research/lib/xs_century_run.py
 
 Card: research/cards/xs-century-1.md. Reads only the cache (Ken French monthly factors, the
-data-long-3 ALFRED files, the committed weekly returns store for R6); nothing after 2025-10-31.
+data-long-3 P8 vintage files, the committed weekly returns store for R6); nothing after 2025-10-31.
 Writes research/results/xs-century-1.md (statistics only) and appends rows to
 research/tries.md the moment the run is scored.
 """
@@ -95,7 +95,7 @@ def bonds() -> tuple[dict[str, M], dict[str, M], dict[str, M]]:
     y10: dict[str, M] = {}
     y3: dict[str, M] = {}
     us3 = dict(lb.us_short())
-    gs = lx.consecutive(lb.alfred("GS10"))
+    gs = lx.consecutive(lb.p8v("GS10"))
     ret["US"] = {
         d: r - us3[xc.add_months(d, -1)] / 1200.0
         for d, r in lx.bond_returns(gs, 10.0, monthly=True)
@@ -105,7 +105,7 @@ def bonds() -> tuple[dict[str, M], dict[str, M], dict[str, M]]:
     panel = {e.name: e for e in lb.panel()}
     for cc in lb.FOREIGN_10Y:
         ret[cc] = as_m(panel[f"GOV10-{cc}"].returns)
-        y10[cc] = as_m(lx.consecutive(lb.alfred(f"IRLTLT01{cc}M156N")))
+        y10[cc] = as_m(lx.consecutive(lb.p8v(f"IRLTLT01{cc}M156N")))
         y3[cc] = as_m(lb.short_rate(cc)[0])
     return ret, y10, y3
 
@@ -132,7 +132,7 @@ def currencies() -> tuple[dict[str, M], dict[str, M], dict[str, M], M]:
 def commodities() -> tuple[dict[str, M], dict[str, M]]:
     ret, px = {}, {}
     for name in COMMODITIES:
-        p = lx.consecutive(lb.alfred(lb.PPI[name]))
+        p = lx.consecutive(lb.p8v(lb.PPI[name]))
         px[name] = as_m(p)
         ret[name] = as_m(lx.simple_returns(p))
     return ret, px

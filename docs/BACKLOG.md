@@ -18,22 +18,22 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   `run_daily` and `reconcile.check_lines`, with tests for each start-time row of the record's
   table. Every start before 13:30 UTC then gives the same decision, and later ones skip. Measured
   cost of doing nothing: mean 1.6 bp over the four late runs of 2026-12-01..04.
-- P2 free market data / FRED macro as extra sources (keys via Actions secrets).
+- P2 free market data / P8 macro as extra sources (keys via Actions secrets).
 - Macro and cycle research lane (owner idea, 2026-11-12). Investors watch slow, years-long forces;
   test whether knowing which phase we are in helps the agent. Not yet tested by any research run
-  (runs 1-3 only used prices; run 2 named FRED rates and credit spreads as the next kind of
+  (runs 1-3 only used prices; run 2 named P8 rates and credit spreads as the next kind of
   information). Candidates, each a card with its pass bar fixed first:
-  - Fed policy: hiking vs cutting, level and direction of the fed funds rate (FRED `FEDFUNDS`,
+  - Fed policy: hiking vs cutting, level and direction of the fed funds rate (P8 `FEDFUNDS`,
     `DFF`), real rates, yield curve (`T10Y2Y`). Cheap money tends to lift asset prices.
   - Money supply / liquidity: M2 growth (`M2SL`), Fed balance sheet (`WALCL`), "money printing".
   - Bitcoin's ~4-year cycle around the halvings (2012, 2016, 2020, 2024): phase since the last
     halving as a signal. Warning: only ~3 full cycles of data, so very easy to fool ourselves;
     out-of-sample check is hard. Treat any result with deep suspicion.
-  - Credit spreads (`BAA10Y`, high-yield OAS) as a risk-off warning.
-  Honesty traps: macro data is published late and revised (use release dates / ALFRED vintages,
+  - Credit spreads (`lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)`, high-yield OAS) as a risk-off warning.
+  Honesty traps: macro data is published late and revised (use release dates / P8 vintages,
   never today's revised numbers, or it is look-ahead); few cycles means few independent tests.
-  Bar to beat: the 12-month trend rule, which already reacts to these cycles with a lag. FRED
-  csv downloads (`fredgraph.csv?id=...`) are keyless.
+  Bar to beat: the 12-month trend rule, which already reacts to these cycles with a lag. P8
+  csv downloads (`P8 graph CSV?id=...`) are keyless.
 - Own reinforcement-learning trading agent (owner's main interest, 2026-11-12). Train it on the
   5080 in the gym (environment: `grimstrade.gym_env`, docs/gym-env.md); the classic strategies
   are the baselines it must beat, and their data is its training data. Daily bars are thin for

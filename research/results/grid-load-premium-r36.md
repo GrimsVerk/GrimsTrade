@@ -1,6 +1,6 @@
 # R36: replication of W36 `grid-load-premium` on 1926-1955
 
-Card: `research/cards/wide-22b.md` (pushed after the W36 number, before this one). Script: `research/lib/wide22.py r36`. Data: publisher D electric power production (FRED `M01128USM247NNBR` to 1938, `M0128AUSM247NNBR` from 1939, spliced on year-on-year growth); French monthly `Mkt-RF`.
+Card: `research/cards/wide-22b.md` (pushed after the W36 number, before this one). Script: `research/lib/wide22.py r36`. Data: publisher D electric power production (P8 `US electricity output index (P15 n, P8 copy)` to 1938, `US electricity output index, later segment (P15 o, P8 copy)` from 1939, spliced on year-on-year growth); French monthly `Mkt-RF`.
 
 **R36 (usage months 1926-04 .. 1955-12, 357 rows; outcome Mkt-RF of month m+3):** b = -0.0271% a month per point (-0.203% per sd of g, sd 7.47), Newey-West t -0.32; rank 13 of 41 (lowest = 1). **FAIL: W36 is killed.**
 

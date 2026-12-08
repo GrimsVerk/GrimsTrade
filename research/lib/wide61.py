@@ -9,7 +9,7 @@ than the middle of m+1 (vintage YYQn dated the middle of the quarter's second mo
 ln(RINVBF / ROUTPUT); L the last quarter in both (>= vintage quarter - 2); D(m) = r(L) minus the
 mean of r over L-40 .. L-1. Rows 1974-05 .. 2025-08.
 
-W102 (predicted b > 0): s(q) = gross government investment (FRED A782RC1Q027SBEA) / government net
+W102 (predicted b > 0): s(q) = gross government investment (P8 A782RC1Q027SBEA) / government net
 stock of year(q) - 1 (K1GTOTL1ES000); q usable at m if its last month <= m-1 and m >= October of
 year(q); D(m) = ln s(latest usable q). Rows 1956-05 .. 2025-08.
 
@@ -35,17 +35,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
-from wide58 import keep, parse_fred_csv  # noqa: E402
+from wide58 import keep, parse_p8_csv  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED101, SEED102 = 5701, 5702
-FRED = "wide-61/fred/2026-12-07"
+P8 = p8path("wide-61/<P8>/2026-12-07")
 PHIL = "wide-61/phil/2026-12-07"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
@@ -195,8 +195,8 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     root = cache_root()
 
-    def fred(sid: str) -> dict[date, float]:
-        return parse_fred_csv((root / f"{FRED}/{sid}.csv").read_text())
+    def p8(sid: str) -> dict[date, float]:
+        return parse_p8_csv((root / f"{P8}/{sid}.csv").read_text())
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
@@ -218,7 +218,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
 
     # ---- W102
-    gi, kg = to_q(fred("A782RC1Q027SBEA")), {d.year: v for d, v in fred("K1GTOTL1ES000").items()}
+    gi, kg = to_q(p8("A782RC1Q027SBEA")), {d.year: v for d, v in p8("K1GTOTL1ES000").items()}
     s102 = rate_over_stock(gi, kg)
     d102 = quarter_dose(s102, stock=True)
     spec102 = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=ROWS102[0], last=ROWS102[1])
@@ -226,7 +226,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     g102 = Gate("W102", "public-capital", rows102, d102, SEED102, SHIFTS, spec102, +1, m_label,
                 lambda m: m_end(m + 1))  # fmt: skip
     head102 = [
-        f"FRED government investment quarters {len(gi)}, stock years {min(kg)} .. {max(kg)}; "
+        f"P8 government investment quarters {len(gi)}, stock years {min(kg)} .. {max(kg)}; "
         f"dose rows {m_label(min(d102))} .. {m_label(max(d102))}",
         *dose_head(g102, (date(1991, 1, 1), date(2009, 1, 1)), ("c12", "rv")),
     ]
@@ -247,8 +247,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     c101.append(
         f"1. horizon 12 months, NW 12: {cell(g101, build(mkt, daily, spec12), spec=spec12)}"
     )
-    pnfi, gdp = to_q(fred("PNFI")), to_q(fred("GDP"))
-    kp = {d.year: v for d, v in fred("K1NTOTL1ES000").items()}
+    pnfi, gdp = to_q(p8("PNFI")), to_q(p8("GDP"))
+    kp = {d.year: v for d, v in p8("K1NTOTL1ES000").items()}
     ik = quarter_dose(rate_over_stock(pnfi, kp), stock=True)
     c101.append(f"2. Cochrane's level ln(PNFI / private nonresidential stock of the year before), "
                 f"today's: {cell(g101, dose=ik)}")  # fmt: skip

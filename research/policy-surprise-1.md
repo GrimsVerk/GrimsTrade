@@ -131,7 +131,7 @@ W105 regime check: dose post-2008 shift -0.12 SD, outcome -0.06 SD, r_break +0.0
   mechanisms, 30 tested by a strategy, none passed; 106 gates, six kill-only passes (W32, W36,
   W45, W53, W73, W99), all six killed by their replications; bar 0.10 / 140 = 0.00071.** (The card's and the first tries note's 101 gates counted from main after #391;
   superseded by a later tries note.)
-- Nothing changes in the book. Downloads 0 bytes; no request to any host (no Yahoo, no FRED, no
+- Nothing changes in the book. Downloads 0 bytes; no request to any host (no Yahoo, no P8, no
   federalreserve.gov fetch: all inputs were in the cache).
 - Do not redo: other windows, maturities, the bill or 10-year as gate doses, other placebo
   steps, or the 2-year as outcome, on the same events. They were either shown here or are the

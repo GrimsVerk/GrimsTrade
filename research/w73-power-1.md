@@ -3,7 +3,7 @@
 Methods lane `w73-power-1`, 2026-12-03 (UTC; DEEPER, simulation, descriptive). Branch
 `w73-power-1` (from `main` b4d614f). From common-dose-size-1's (#317) first follow-up. Research
 only: no strategy, no gate, **no verdict or count change, nothing adopted**. No new download
-(W73's cached ALFRED vintages and French returns).
+(W73's cached P8 vintages and French returns).
 
 Card [`cards/w73-power-1.md`](cards/w73-power-1.md) pushed before any number (57bd3c4); code
 `research/lib/w73power1.py` pushed before the first run (e3e4286; only a 5-draw timing check

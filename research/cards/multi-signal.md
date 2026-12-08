@@ -56,7 +56,7 @@ of 10-40 markets, and info-1 / rl-3 found no weekly input above IC ~0.05 on this
   when at least 3 assets qualify.
 - `sigma_i`: annualised standard deviation of daily log returns over the last 365 calendar days
   (at least 120 bars; 252 or 365 bars a year by asset clock).
-- External inputs (keyless; FRED's public `fredgraph.csv` serves the same series as the cached
+- External inputs (keyless; P8's public P8's graph CSV serves the same series as the cached
   copy): 3-month T-bill `DGS3MO` and 10-year Treasury `DGS10`, the value for day x used from
   x + 1. Crypto funding: Binance USDT-margined perpetual funding (`data.binance.vision`, cached),
   from 2020-01. BitMEX (from 2016) refused a plain client (403); not worked around.

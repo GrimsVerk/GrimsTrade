@@ -7,7 +7,7 @@ keyless data only (no new download).
 
 ## Why
 
-rail-1 (PR #242) found that the cached publisher D railroad file m11005a is Macaulay's two-sided
+rail-1 (PR #242) found that the cached publisher D railroad file US railroad stock price index, smoothed (P15 b) is Macaulay's two-sided
 graduated curve (lag-1 acf of monthly log changes +0.96, against +0.26..0.40 for raw averaged
 indices, Schwert 1990). A two-sided smoother puts later prices into each month: any trend
 result on it would carry look-ahead. Earlier records found averaging or unexplained
@@ -34,8 +34,8 @@ at its native frequency, by source period where a record names one:
    Shiller's monthly bond return column if present.
 2. **Schwert (1990) Dow Jones month-end composite**, 1885-1925 (stale-checks-1's transcription):
    the point-sampled reference for item 1 and item 3.
-3. **publisher D ch. XI files cached by e4-indep-1**: m11005a (US railroads, Macaulay),
-   m11007, m11012a/b/c (GB), m11023a/b (DE), m11024, m11025a (FR): whole span and the part
+3. **publisher D ch. XI files cached by e4-indep-1**: US railroad stock price index, smoothed (P15 b) (US railroads, Macaulay),
+   US common stock index (P15 e), GB industrial share index segments (P15 f, g, h) (GB), DE stock price indices (P15 i, j) (DE), FR stock price index (P15 k), US all-common-stock index (P15 l) (FR): whole span and the part
    before 1927-07 that e4-indep-1 / ownvol-indep-1 scored.
 4. **Bank of England "millennium" monthly sheet** (insure-1709-1 / jst-autocorr-2 caches):
    spliced share index (by insure-1709-1's source periods), consol yield (Neal to 1823, after),
@@ -96,7 +96,7 @@ and also on month-end levels. A period needs 24 changes (annual: 20) to be class
    series moves before the reference: what a two-sided smoother gives); **lag** = corr(x_{t+1},
    ref_t) (the series follows the reference: trailing averaging or stale prices). CI 1.96/sqrt(n).
    Pairs fixed now: Shiller P and Cowles era vs Schwert Dow (1885-1925); Shiller P vs French
-   market (1926-07..); m11005a vs Schwert Dow and vs Shiller; GB publisher D vs BoE share index; datahub
+   market (1926-07..); US railroad stock price index, smoothed (P15 b) vs Schwert Dow and vs Shiller; GB publisher D vs BoE share index; datahub
    gold vs GLD month-end (2004-12..); GS10-based UST10-avg vs month-end UST10; publisher A share price
    averages vs French country month-end returns (same country); AQR commodities vs PPI all
    commodities (1913-..); JST US `eq_capgain` vs Shiller December-to-December; JST GB vs BoE
@@ -139,7 +139,7 @@ a DEEPER lane.
 
 ## Self-check (not a pass/fail of a hypothesis)
 
-The rules must put the known cases where the records put them: m11005a smoothed (1a); Schwert's
+The rules must put the known cases where the records put them: US railroad stock price index, smoothed (P15 b) smoothed (1a); Schwert's
 Dow raw; Shiller P 1885-1925 mildly averaged and Working-consistent; datahub gold 1833-1970
 stale; Shiller GS10 before 1953-04 interpolated (1d). If one of them lands elsewhere, the
 miss is reported as a weakness of the thresholds; the thresholds are **not** changed after

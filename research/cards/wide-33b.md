@@ -24,7 +24,7 @@ securities settlement logistics (fails as backorders). Gates wide-15's parked X1
   released them to the public on 2004-03-25**, with history to mid-March 2004 (Fleming and
   Garbade, NY Fed Current Issues 11-9, 2005 `[memory of the search snippet]`). The 1990-1997
   weekly file was not found at a script-readable address.
-- TLT, IEF daily closes and FRED `DGS10` (research cache): read by many lanes, never against a
+- TLT, IEF daily closes and P8 `DGS10` (research cache): read by many lanes, never against a
   fails dose.
 
 ## Hypothesis
@@ -96,7 +96,7 @@ above the family bar (0.10 / 122 = 0.00082).
 **Replication R58, fixed now, run only if the gate passes** (earlier, non-overlapping years; a
 mechanism check, not a tradable rule, because these fails were not public then): the same dose
 for Wednesdays w = **1998-07-29 .. 2004-02-04** (outcomes end before the gate's first entry),
-outcome the four-week log return of a par 10-year Treasury from FRED `DGS10` (TLT starts
+outcome the four-week log return of a par 10-year Treasury from P8 `DGS10` (TLT starts
 2002-07): bought at par at the yield y0 of the first business day >= w + 9 with a value, valued
 at the first business day >= w + 37 at yield y1 as a semi-annual bond with coupon y0 and maturity
 10 - tau years (tau = days held / 365.25), plus accrued coupon y0 x tau; controls the same

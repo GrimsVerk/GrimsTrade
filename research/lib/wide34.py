@@ -241,7 +241,7 @@ def main() -> None:  # pragma: no cover - needs the cache
             if s:
                 lags[d - max(s)] = lags.get(d - max(s), 0) + 1
     ak = sum(1 for r in rows if r[1] >= first_ak)
-    w55 = h.demean(hv.restrict(hp.doses(cc.load_vintages(hp.ALFRED_DIR, hp.sid))))
+    w55 = h.demean(hv.restrict(hp.doses(cc.load_vintages(hp.P8V_DIR, hp.sid))))
     both = [(dose[r[0]][r[1]], w55[r[0]][r[1]]) for r in rows if r[1] in w55.get(r[0], {})]
     cw = float(np.corrcoef(np.array(both).T)[0, 1]) if len(both) > 2 else math.nan
     lines = [f"# W59 `income-growth` (wide-34), run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC"]

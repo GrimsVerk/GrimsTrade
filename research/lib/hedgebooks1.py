@@ -170,7 +170,7 @@ def research_strategy(name: str):  # type: ignore[no-untyped-def]
         import macro
         import rules
 
-        def hostile(d: date) -> bool:  # macro.Features.halving_bear, without the FRED loads
+        def hostile(d: date) -> bool:  # macro.Features.halving_bear, without the P8 loads
             return 548 <= macro.days_since_halving(d) < 913
 
         return c.weekly(rules.macro_gate(hostile, trend=False, coins_only=True))

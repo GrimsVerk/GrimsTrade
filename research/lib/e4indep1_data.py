@@ -25,11 +25,19 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from snaps import DATA_LONG4_FRENCH_PIN, SHILLER_PIN
+from snaps import DATA_LONG4_FRENCH_PIN, SHILLER_PIN, p15_file
 
 from grimstrade import privdata
 
-P15_IDS = ("m11025a", "m11012a", "m11012b", "m11012c", "m11023a", "m11023b", "m11024")
+P15_IDS = (
+    "US all-common-stock index (P15 l)",
+    "GB industrial share index (P15 f)",
+    "GB industrial share index, second segment (P15 g)",
+    "GB industrial share index, third segment (P15 h)",
+    "DE stock price index (P15 i)",
+    "DE stock price index, later basket (P15 j)",
+    "FR stock price index (P15 k)",
+)
 UA = "research-script/1.0 (keyless public data)"
 SHILLER = f"{SHILLER_PIN}/ie_data.xls"
 FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
@@ -161,7 +169,7 @@ def rect_dir() -> str:
 
 
 def p15(root: Path, sid: str) -> dict[int, float]:
-    return parse_p15((root / rect_dir() / f"{sid}.dat").read_text(encoding="latin-1"))
+    return parse_p15((root / rect_dir() / f"{p15_file(sid)}.dat").read_text(encoding="latin-1"))
 
 
 def fetch(root: Path, ids: Iterable[str] = P15_IDS) -> None:

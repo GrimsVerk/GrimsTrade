@@ -20,7 +20,7 @@ country attribution of the pooled slopes, the same for W63's dose.
 
 ## Data, rows, doses (unchanged)
 
-`inflmemxc1.load()` (BIS CPI; publisher A IRLTLT01 10-year yields and 3-month rates, ALFRED cache; no
+`inflmemxc1.load()` (BIS CPI; publisher A IRLTLT01 10-year yields and 3-month rates, P8 vintage cache; no
 new download). Seven countries JP, GB, CH, CA, DE, SE, NO; W66's 2,461 gate rows m = 1991-01 ..
 2024-07 (W63's stale rule); outcome months m+3..m+14; gate spec (own relative excess 12/36
 months, country dummies, DK by month, 18 lags) through `inflmemxc1.fit`. Doses: **D** (W66:

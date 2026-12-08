@@ -15,7 +15,7 @@ counts: `results/panic-words-counts.csv` (statistics of a CC-BY 4.0 dataset; cit
 ## Step 1. Overlap: not NVIX, not news-text-vol
 
 Checked in `ideas.md`, `gate-null.md`, `tries.md`, `wide-15.md`, `wide-20.md`. Manela and
-Moreira's NVIX (wide-15's X10 `news-text-vol`, filtered by F2) is a regression of VIX on Wall
+Moreira's NVIX (wide-15's X10 `news-text-vol`, filtered by F2) is a regression of US equity implied-volatility index (P10 a) on Wall
 Street Journal n-grams, fitted to option prices; P3 is a fixed one-word share in local papers,
 never fitted to a price, with the opposite predicted sign (NVIX: higher later returns, a
 disaster premium; P3: lower, a fear contagion). Distinct, so gated. Nearest literature: Garcia

@@ -1,6 +1,6 @@
 # wide-1, step 4: three post-hoc patterns on data no rule has seen
 
-Definitions fixed in `wide-1.md` ("Step 4") before this data was read. Descriptive: no rule is selected, nothing is logged in `tries.md`. Bond returns are an approximation from FRED constant-maturity yields (`DGS10` from 1962, `DGS30` from 1977), close to close. "Unseen" = before 2003-08, when our TLT and IEF tests start. One deviation from the definition: carry is booked per calendar day elapsed (yield x days / 365), not as yield / 252 per session, so weekends are handled; the average is the same.
+Definitions fixed in `wide-1.md` ("Step 4") before this data was read. Descriptive: no rule is selected, nothing is logged in `tries.md`. Bond returns are an approximation from P8 constant-maturity yields (`DGS10` from 1962, `DGS30` from 1977), close to close. "Unseen" = before 2003-08, when our TLT and IEF tests start. One deviation from the definition: carry is booked per calendar day elapsed (yield x days / 365), not as yield / 252 per session, so weekends are handled; the average is the same.
 
 ## Q1. The dip before auctions
 

@@ -25,8 +25,8 @@ replication is **R106**, run whatever W106 shows (the brief asks for it as the R
   reports, as the documentation says); every other vintage starts 1959-01; each vintage ends
   in the month before its dating month or the one before that (1973Q1 ends 1973-01, 2001Q1 ends
   2000-12, 2026Q4 ends 2026-09).
-- **Why not the Board's H.6 archive or ALFRED.** fred-exit-1 (PR #406, draft) decides no new use
-  of cached FRED / ALFRED files, so the cached `M2SL` vintages are not read. The Board's own H.6
+- **Why not the Board's H.6 archive or P8 vintage.** p8-exit-1 (PR #406, draft) decides no new use
+  of cached P8 files, so the cached `M2SL` vintages are not read. The Board's own H.6
   web archive covers only recent releases `[memory]`; scanned older releases would need OCR.
   The Philadelphia Fed file is the Board's H.6 numbers, collected as they were known.
 - **JST Macrohistory R6** (cached `data-long-4/jst/JSTdatasetR6.xlsx`, CC BY-NC-SA 4.0): header
@@ -98,7 +98,7 @@ N. Why public money growth could still predict a month ahead:
   g(L) minus the mean of g over L-120 .. L-1** (the ten years before; needs M2 for L-132 .. L in
   that vintage). D is a step series that changes when a new vintage arrives (quarterly). The
   dose is nominal (as the brief); real money growth is not a cell (no as-known CPI here outside
-  FRED).
+  P8).
 - **Real time.** D is defined from row **1973-01** (vintage 1973Q1, the first holding 1959-01;
   the 1971Q2 .. 1972Q4 vintages start 1964-01, too short for the window).
 - **Outcome and controls** (wide-28's monthly design, as W96-W102): row m enters at the end of

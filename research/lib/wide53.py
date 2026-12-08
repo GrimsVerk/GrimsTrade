@@ -2,7 +2,8 @@
 number: research/cards/wide-53.md).
 
 W86: SPY log return from the first bar >= T+7 to the first bar >= T+35 on V(T) = leveraged
-funds' (long - short) / open interest in VIX futures (CFTC TFF, report date T); controls rv4,
+funds' (long - short) / open interest in US equity implied-volatility index (P10 a) futures (CFTC
+TFF, report date T); controls rv4,
 rv52, c4, c52; NW 4 over weeks. Predicted b > 0 (more net short, lower return).
 
 W87: ln realised variance of daily TLT log returns over the same window on B(T) = leveraged
@@ -35,6 +36,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from snaps import IV_INDEX  # noqa: E402
+
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import snaps  # noqa: E402
@@ -48,7 +51,7 @@ LAST_DAY = date(2025, 10, 31)  # train cut
 YAHOO = snaps.YAHOO_1D_PIN
 TFF_DIR = "cftc/tff"
 COT_DIR = "cftc/legacy"
-VIX = "1170E1"
+IV = "1170E1"
 CORE = ("042601", "044601", "043602", "020601")  # 2y, 5y, 10y, bond
 ULTRA = ("020604", "043607")  # ultra bond (2010-03), ultra 10y (2016-03)
 TEN = "043602"
@@ -113,7 +116,7 @@ def parse_yahoo(obj: Mapping, adj: bool, last: date = LAST_DAY) -> Px:
     return Px(days, c)
 
 
-def parse_fred(obj: Mapping, last: date = LAST_DAY) -> Px:
+def parse_p8(obj: Mapping, last: date = LAST_DAY) -> Px:
     days, c = [], []
     for o in obj["observations"]:
         d = date.fromisoformat(o["date"])
@@ -451,7 +454,8 @@ def report(
         "",
         "Card: `research/cards/wide-53.md`. Code: `research/lib/wide53.py`. One real run. Inputs:",
         "desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new",
-        "Yahoo request; P10 VIX history cached 2026-11-12), read to 2025-10-31.",
+        "Yahoo request; US equity implied-volatility index (P10 a) history cached 2026-11-12), "
+        "read to 2025-10-31.",
         "",
         *[f"- {h}" for h in g.head],
         f"- **Gate: b {res['b']:+.4f} {unit} per unit of the dose "
@@ -521,21 +525,24 @@ def main() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    pos = load_tff(root, (VIX, *CORE, *ULTRA))
+    pos = load_tff(root, (IV, *CORE, *ULTRA))
     spy, tlt = yahoo(root, "SPY"), yahoo(root, "TLT")
 
     # W86 inputs
-    v86, when86 = net_share(pos, (VIX,))
-    dea86, _ = net_share(pos, (VIX,), group="dea")
+    v86, when86 = net_share(pos, (IV,))
+    dea86, _ = net_share(pos, (IV,), group="dea")
     rows86 = rows_for([spy], when86, W86_FIRST, W86_LAST)
     short_share = np.mean([v86[m] < 0 for m in rows86])
-    vx = pos[VIX]
+    vx = pos[IV]
     head86 = [
-        f"TFF VIX reports {len(vx)} ({min(vx)} .. {max(vx)}); SPY bars {len(spy.days)} "
+        f"TFF US equity implied-volatility index (P10 a) reports {len(vx)} ({min(vx)} .. "
+        f"{max(vx)}); SPY bars {len(spy.days)} "
         f"({spy.days[0]} .. {spy.days[-1]})",
         f"share of gate rows with leveraged funds net short {short_share:.2f}",
         screen_line(
-            "VIX futures lev net / OI, weekly, first differences", [v86[m] for m in sorted(v86)]
+            "US equity implied-volatility index (P10 a) futures lev net / OI, weekly, first "
+            "differences",
+            [v86[m] for m in sorted(v86)],
         ),
     ]
     g86 = Gate("W86", "vol-seller-load", rows86, v86, SEED86, head86)
@@ -568,11 +575,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     # W86 real run and cells
     res = run_gate(g86)
     cells: list[tuple[str, float, float, int]] = []
-    vix_px = parse_p10((root / snaps.p10_index("VIX")).read_text())
+    iv_px = parse_p10((root / snaps.p10_index(IV_INDEX)).read_text())
 
-    def lnvix(t: date) -> dict[str, float] | None:
-        i = vix_px.idx_le(t)
-        return None if i is None else {"lnvix": math.log(vix_px.c[i])}
+    def lniv(t: date) -> dict[str, float] | None:
+        i = iv_px.idx_le(t)
+        return None if i is None else {"lniv": math.log(iv_px.c[i])}
 
     def c86(
         label: str,
@@ -606,7 +613,11 @@ def main() -> None:  # pragma: no cover - needs the cache
         "7b. Without rows 2020-01 .. 2020-04",
         drop=lambda d: date(2020, 1, 1) <= d <= date(2020, 4, 30),
     )
-    c86("8. ln VIX added as a control", replace(SPEC, ctrl=(*CTRL, "lnvix")), extra=lnvix)
+    c86(
+        "8. ln US equity implied-volatility index (P10 a) added as a control",
+        replace(SPEC, ctrl=(*CTRL, "lniv")),
+        extra=lniv,
+    )
     c86("9. Variance cell: ln RV of SPY (predicted b < 0)", kind="lnrv")
     c86("10. QQQ return in place of SPY", pxs=(yahoo(root, "QQQ"),))
     rep86 = "not run (the gate failed)"
@@ -661,7 +672,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     if res7["pass"]:
         leg = load_legacy(root, CORE, R87_LAST)
         r_dose, r_when = net_share(leg, CORE, sign=-1.0)
-        dgs = parse_fred(json.loads((root / snaps.FRED_DGS10_PIN).read_text()))
+        dgs = parse_p8(json.loads((root / snaps.P8_DGS10_PIN).read_text()))
         r_rows = rows_for([dgs], r_when, R87_FIRST, R87_LAST, kind="lnrv", level=True)
         rep87 = "R87 (legacy NC net short, DGS10 changes, 1994-2006) " + replicate(
             r_rows, r_dose, SEED87

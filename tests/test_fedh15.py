@@ -1,4 +1,4 @@
-"""Offline tests for the H.15 release-file loader (fred-exit-1)."""
+"""Offline tests for the H.15 release-file loader (p8-exit-1)."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def test_missing_series_and_bad_body_raise() -> None:
         fedh15.parse(b"<html>blocked</html>", ["RIFLGFCY10_N.B"])
 
 
-def test_load_keys_by_fred_id_and_dates_months_like_fred(tmp_path: Path) -> None:
+def test_load_keys_by_p8_id_and_dates_months_like_p8(tmp_path: Path) -> None:
     folder = tmp_path / fedh15.DIR / "2026-12-08"
     folder.mkdir(parents=True)
     (folder / fedh15.NAME).write_bytes(BODY)
@@ -70,4 +70,4 @@ def test_load_keys_by_fred_id_and_dates_months_like_fred(tmp_path: Path) -> None
 
 
 def test_every_mapped_name_has_a_known_frequency() -> None:
-    assert all(n.split(".")[-1] in {"B", "D", "M"} for n in fedh15.FRED_TO_H15.values())
+    assert all(n.split(".")[-1] in {"B", "D", "M"} for n in fedh15.P8_TO_H15.values())

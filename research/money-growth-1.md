@@ -13,8 +13,8 @@ Train only: no dose month after 2025-08, French data read to 2025-10.
   error pages and search disallowed); the site's terms read 2026-12-08: content "may be used for
   informational, educational, and research purposes only", no clause on caching or scripted
   access. Generic User-Agent. Two documentation PDFs (60 KB) read in the lead's scratch folder.
-- **No FRED or ALFRED file read or fetched** (fred-exit-1, PR #406: no new use of cached FRED
-  data); the cached ALFRED `M2SL` vintages were not opened. **No Yahoo file and no request to
+- **No P8 file read or fetched** (p8-exit-1, PR #406: no new use of cached P8
+  data); the cached P8 vintage `M2SL` vintages were not opened. **No Yahoo file and no request to
   any Yahoo host.** Cached: French factors (`snaps.FRENCH_PIN`), JST R6 (CC BY-NC-SA 4.0;
   statistics only).
 - Card [`cards/money-growth-1.md`](cards/money-growth-1.md), pushed before any number (4922e7d,
@@ -111,19 +111,19 @@ whose gate already failed; a test of that reading would need its own card and un
 ## Lead's ruling on the vintage source (Desktop lead 2026-12-07, after review)
 
 **The Philadelphia Fed Real-Time Data Set is an allowed vintage source.** It is the Federal
-Reserve Bank of Philadelphia's own product, published under its own terms, not FRED content, so
-fred-exit-1's quarantine of cached FRED / ALFRED files does not reach it. The terms clause the
+Reserve Bank of Philadelphia's own product, published under its own terms, not P8 content, so
+p8-exit-1's quarantine of cached P8 files does not reach it. The terms clause the
 lane read before the fetch (the site's "Online Terms of Use and Privacy Notice", read
 2026-12-08): "The content provided on this website may be used for informational, educational,
 and research purposes only"; no clause on caching or scripted access; robots.txt disallows only
 `/api/`, error pages and search. Use stays research only, raw file never committed, the Federal
 Reserve Bank of Philadelphia cited. W106 stands as a real-time gate.
 
-Background (as the lane recorded it): fred-exit-1's ruling, relayed after the real run, was to
+Background (as the lane recorded it): p8-exit-1's ruling, relayed after the real run, was to
 take M2 first-release values from the Board's own H.6 archive, or, without an allowed vintage
 source, to card the test on today's vintage with "revised data" as a Limit.
 
-- **No FRED or ALFRED file was opened, computed from or fetched at any point** (the cached
+- **No P8 file was opened, computed from or fetched at any point** (the cached
   `M2SL` vintages were never read). Nothing had to be discarded.
 - The Philadelphia file's high-frequency source is the Board's H.6 release (deep history from the
   Board's money stock revisions), collected as known on the 15th of each quarter's middle month.
@@ -155,7 +155,7 @@ source, to card the test on today's vintage with "revised data" as a Limit.
 - **Vintage frequency.** Quarterly vintages make D a step that can be up to about five months old
   (the newest month in a vintage is one or two months before its dating month). Monthly H.6
   releases would give a fresher dose; the Philadelphia file is the only allowed real-time source
-  found (fred-exit-1 rules out ALFRED; the Board's web archive is short `[memory]`).
+  found (p8-exit-1 rules out P8 vintage; the Board's web archive is short `[memory]`).
 - **Nominal only.** No as-known CPI was used (the brief's nominal dose); real money growth is
   not a cell. The 10-year demeaning removes slow inflation trends, not inflation surprises.
 - **Definitions.** M2 was redefined in 1980; each vintage is used in its own definition, so the

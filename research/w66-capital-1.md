@@ -147,7 +147,7 @@ country; the US DFA analogue of the same.
 
 ## Data size
 
-No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via ALFRED).
+No new download (0 bytes); `inflmemxc1.load()` (BIS CPI, publisher A long and short rates via P8 vintage).
 Runtime 16 seconds.
 
 ## Follow-up ideas (not run)

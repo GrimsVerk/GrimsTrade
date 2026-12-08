@@ -37,7 +37,7 @@ false passes with the lean among true passes (planted effect).
 ## Data and code
 
 No new download. Cached inputs only, through `research/lib/hhcredit1.py` (imported, not
-edited; PR #255, merged into this branch from `origin/hh-credit-1`): the ALFRED household-credit
+edited; PR #255, merged into this branch from `origin/hh-credit-1`): the P8 vintage household-credit
 vintages (only to fix each market's defined dose quarters and for the real W53 part), the
 French international country returns and the French US factors. Code
 `research/lib/gatenull5.py` (pure functions; offline tests `tests/test_gatenull5.py`).

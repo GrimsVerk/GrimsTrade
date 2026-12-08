@@ -108,7 +108,7 @@ is closed (not replicated).
   runner's use is flagged to the owner. The insure-2 cache
   this test reads (and other lanes' Yahoo caches) was fetched from the same host; whether
   further Yahoo fetches are allowed is a decision for the lead (see `next-steps.md`).
-- The FRED graph CSV (for publisher A share prices with longer EM history) reset or timed out from this
+- The P8 graph CSV (for publisher A share prices with longer EM history) reset or timed out from this
   machine, and publisher A API answers scripts with a Cloudflare challenge (as data-wide-2 found), so
   no longer or wider EM sample was available keylessly here.
 

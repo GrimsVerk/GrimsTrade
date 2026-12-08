@@ -29,8 +29,8 @@ before the real dose's first value:
 Also, before this card: one 100-sim group each of M77, D88 and M44 cell G on a throwaway seed
 (1) to time the run (18, 13 and 8 s; output discarded).
 
-FRED retirement (fred-exit-1, lane rules 01:00 UTC): no FRED-origin file is read. M48 (W48's
-rows, FRED INVCMRMTSPL) is **not re-run (FRED retired)**; its regime-null-4 numbers stand as
+P8 retirement (p8-exit-1, lane rules 01:00 UTC): no P8-origin file is read. M48 (W48's
+rows, P8 INVCMRMTSPL) is **not re-run (P8 retired)**; its regime-null-4 numbers stand as
 recorded and enter the rule as recorded (section 4). Inputs here: Philadelphia Fed RTDSM (ruled open, CoS 05:42 UTC) and
 French factors (M44), FDIC (M49), CFTC TFF and the cached Yahoo SPY file read as it is (D88; no
 request to any Yahoo host), NOAA nClimDiv and French industries (M43), EIA (M72), BLS CES json
@@ -109,14 +109,14 @@ outcome series (not a panel or cross-section); (2) a monthly or weekly row grid 
 persistent dose, not an event study; (3) the dose's lag-1 acf >= 0.9 as the record prints it;
 (4) at least 24 rows on each side of 2009-01-01 in the gate's row window. Each gate W80-W105
 (W92, W94 unused) gets a row: in / out (which condition), and whether its inputs are
-FRED-origin (sizing then not re-runnable). Screened-in gates are listed for a follow-up
+P8-origin (sizing then not re-runnable). Screened-in gates are listed for a follow-up
 sizing lane; they are **not** sized here and are not in the section-4 rule.
 
 ## 6. Past passes (descriptive, no re-score)
 
 regime-null-4's past-pass table (W32, W36, W45, W53, W73, W79 JP) is cited, not recomputed.
 **W99** (wide-60, kill-only pass, killed by R99) is added: its inputs are H.8 copies held from
-FRED/ALFRED, so STEP is **not re-runnable (FRED retired)**; the row reports the record's 2009
+P8, so STEP is **not re-runnable (P8 retired)**; the row reports the record's 2009
 line (FLAG easy side, Delta_x +0.98, Delta_y +0.19) and what (b) would do: kill W99 iff the
 dose's least-squares break lies in 2007-01..2011-01 (unknown here).
 
@@ -131,7 +131,7 @@ dose's least-squares break lies in 2007-01..2011-01 (unknown here).
 - Power cost of (b) on the new designs 1-5 points; P(some design over 5) 30%.
 - P((b) qualifies) 45%.
 - Screen: most W80-W105 monthly gates are in the class (persistent macro doses since the
-  1970s or earlier); about half have FRED-origin inputs.
+  1970s or earlier); about half have P8-origin inputs.
 
 ## Output
 

@@ -54,7 +54,7 @@ reacts to the cycle, which also moves prices; past returns and realised variance
 | # | Candidate (field) | Data | F1 | F2 | Cause | Dose | Post-sample | Power | Unseen | Not killed | Score |
 |---|---|---|---|---|:-:|:-:|:-:|:-:|:-:|:-:|---:|
 | C1 | **employment-turnover**: Bray-Curtis turnover of industry employment shares (community ecology; Lilien) | BLS CES supersectors, keyless API v1, 1939 on, 1.4 MB | pass (b) | with controls | 1 | 2 | 0 | 1 | 1 | 1 | **6** |
-| C2 | goodwin-cycle: Lotka-Volterra predator-prey phase of labour share and employment (population dynamics; Goodwin 1967) | quarterly labour share (FRED: bot-blocked from this machine today; BLS productivity release) | pass (b) | with controls | 1 | 1 | 0 | 0 | 1 | 1 | 4 |
+| C2 | goodwin-cycle: Lotka-Volterra predator-prey phase of labour share and employment (population dynamics; Goodwin 1967) | quarterly labour share (P8: bot-blocked from this machine today; BLS productivity release) | pass (b) | with controls | 1 | 1 | 0 | 0 | 1 | 1 | 4 |
 | C3 | sector-synchrony: Moran effect / portfolio effect of industry employment growth (ecology) | same as C1 | pass (b) | with controls | 1 | 2 | 0 | 1 | 0 | 0 | 4 (W62/W65's synchrony mechanism, dead twice) |
 | C4 | flu-absenteeism: ILINet severity (epidemiology) | Delphi epidata, keyless, 1997 on | contested (mood / productivity class, W31) | pass | 0 | 1 | 0 | 0 | 1 | 1 | 3 (already listed, wide-23 C8) |
 | C5 | granular-zipf: Pareto exponent of firm sizes (physics power laws; Gabaix 2011) | French ME breakpoints | pass (b) | **fail** (market caps are prices) | - | - | - | - | - | - | filtered |

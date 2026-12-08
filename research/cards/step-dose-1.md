@@ -19,7 +19,7 @@ annual-size-1 / #361 (12-month overlapping designs), wide-57 (#370, W93 itself).
 
 Doses built from trailing order statistics (a Hill index, a quantile, a maximum over a trailing
 window) move in steps: they change only when a value enters or leaves the top of the window.
-W93 `fear-quake` (Hill index, k 25, of the positive daily VIX log changes over 252 bars, read
+W93 `fear-quake` (Hill index, k 25, of the positive daily US equity implied-volatility index (P10 a) log changes over 252 bars, read
 weekly) had 37% zero weekly changes. The phase family keeps such a dose's spectrum but not its
 steps (its surrogates are smooth); IAAFT keeps its values and spectrum but not its zero runs;
 the shifted family keeps everything but the calendar and, for a 252-day window, overlaps the
@@ -29,9 +29,9 @@ at the same acf?** This is #272's calibration redone for step doses.
 
 ## Outcome (fixed, real)
 
-W93's gate rows exactly (`wide57.rows_from`, cached P10 VIX and the cached Yahoo SPY daily file
+W93's gate rows exactly (`wide57.rows_from`, cached US equity implied-volatility index (P10 a) and the cached Yahoo SPY daily file
 read as cached, **no new request to any Yahoo host**): y = SPY log return from the first bar >=
-T+1 to the first bar >= T+29 (T = the week's last VIX bar), controls rv4, rv52, c4, c52 and a
+T+1 to the first bar >= T+29 (T = the week's last US equity implied-volatility index (P10 a) bar), controls rv4, rv52, c4, c52 and a
 constant, Newey-West 4 lags over the week index (`wide28.fit` = `gatepower.dk_fit`). The
 statistic is computed vectorised (`gatenull4.nw_t_cols`, as #272). **Before any simulation it
 must reproduce W93's true t (+1.21), its 40 shifted t and its 40 phase and 40 IAAFT t (seed
