@@ -215,3 +215,13 @@ idealised record, the starting schedule failing, the real-code record and its su
 Offline only (`unshare -rn`), fake keys, a placeholder host, synthetic prices; nothing under the
 key folder or the private ledger opened; no P2 request. Scratch scripts are not committed.
 Findings are added here as they come.
+
+**Finding 1 (attack 1, the LP's own model): the quarter that contains the switch.** The runner's
+LP treats every month as unknown, but the months before the switch are public (the frozen bars on
+`paper-trail`). In the quarter that contains the switch every P2 book's band therefore constrains
+only the post-switch part, as if all of them were published over one short period. Idealised
+(the CI model's books and weights, 400 draws, the reader folding the public months into the known
+part, cells as the runner admits them at 1.5 points): switch at the start of the quarter's last
+month, narrowest 0.21 points, 2.25% of draws under 1 point, nothing withheld; switch after its
+first month 0.25% under 1. With the whole period short (a week of private returns), 3.75% under
+1 point, narrowest 0.03. The runner's check does not see it.
