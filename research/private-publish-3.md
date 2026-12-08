@@ -225,3 +225,58 @@ part, cells as the runner admits them at 1.5 points): switch at the start of the
 month, narrowest 0.21 points, 2.25% of draws under 1 point, nothing withheld; switch after its
 first month 0.25% under 1. With the whole period short (a week of private returns), 3.75% under
 1 point, narrowest 0.03. The runner's check does not see it.
+**Fixed** (`weekly.candidates`): a month whose two closes are in the bars the branch shows is
+folded into the cell's known part, and a P2 book's quarter that straddles the switch is never
+published (a dash for every such book, decided from the dates alone, so the dash says nothing
+about the value). Test: `test_a_quarter_that_straddles_the_switch_is_a_dash`.
+
+**Finding 2 (attack 2): a withheld cell can say as much as the cell.** For each cell the runner
+withheld on 2,400 idealised quarters (six seeds x 400; the CI model), every other band value of
+that cell was tried against the cells the check had kept before it: the reader learns the cell
+lies in the union of the bands that would also have been withheld. All 4 withheld cells (1 per
+600 quarters) had exactly 2 feasible bands of which exactly 1 cut, so the dash names the band:
+the reader's bound is the withheld cell's own, 0.54, 0.58, 1.11 and 1.19 points (two under 1).
+Withholding by value does not protect what it withholds. Proposed fix (structural, for the CoS):
+**keyed decoys**: withhold each P2 cell also with a fixed small probability from a coin keyed by
+the salt secret (HMAC of book and period; unknown to the reader, independent of the value). At a
+2% decoy rate a dash is a check withholding with probability about 1 in 120, and the set of
+bands a dash allows is every feasible band. A fixed or date-only schedule does not help (the
+reader can tell its dashes apart); withholding only if every feasible band would cut withholds
+almost everything (the record above).
+
+**Finding 3 (attack 3): labels plus quarterly bands break 1 point.** Model: monthly log returns,
+two years of public history then two private years (switch at a quarter boundary), the CI
+model's books with weights from the real signals (the Middle preset's trend in/out from each
+asset's 12-month return, the momentum book's six cohorts from the real top-two picks by 6-month
+return), and only the month-end labels as half-spaces (trend: the 12-month return above zero or
+not; picks: every pick's 6-month return at least every non-pick's; the pre-switch months and the
+coins public). 300 records:
+
+| what the reader uses | narrowest span (points) | records under 1 point |
+|---|---|---|
+| quarterly bands only (what the runner checks) | 2.33 | 0 of 300 |
+| labels only | 1.64 (SPY, Jan-May of the first private year) | 0 |
+| bands and labels | **0.17** (SPY, the first private quarter) | 1 of 300 |
+
+The labels alone come within 0.64 points of the line, and with the bands one record in 300 goes
+to 0.17 points. In the first private year the trend rule's thresholds are public closes (the
+same date a year before) and the momentum book's are public coin returns, so a label is a
+one-sided bound on a P2 level at a known number; at a quarter end it cuts the quarter's band.
+Daily labels (more one-sided facts) are not modelled, so this is a lower bound on the reader.
+The runner's check does not see labels. Structural, for the CoS: (a) each discrete rule with a
+price-dependent label states its label's half-spaces (`implies(label) -> linear constraints on
+log returns`, hand-written per rule, tested against the rule), and the runner's LP includes
+them; or (b) the discrete books publish their labels only at a coarser cadence (e.g. at quarter
+ends, which the LP can then include as above); or (c) no labels for books whose label compares
+a P2 price with anything but itself (the trend and momentum books become label-less, like the
+continuous ones). (c) is the only one that needs no new modelling.
+
+**Finding 4 (attack 4): a changed cell, and a closed book.** The runner recomputed every cell on
+every run: a revised source row, a line that no longer reopens, or a closed book leaving the
+check could change a published cell or let a withheld one through, with both versions in the
+branch's history. Two versions of a cell that straddle a band edge pin its value to within the
+revision's effect of the edge (a one-row revision of a few cents moves a quarter's return by a
+few hundredths of a point). **Fixed** (`weekly.published_cells`): a cell the previous page
+shows keeps its text, a dash included; in the check its slab spans its old and its new band.
+Test: `test_a_published_cell_keeps_its_text`. Not covered: cells older than the page (four
+quarters) are not republished, so they cannot change in public.
