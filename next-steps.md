@@ -30,7 +30,10 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Market-data account (data-exit-1, PR #398; switch on only after #398 is merged): create a
+2. Market-data account (data-exit-1, PR #398). **Do not set the secret yet: switch on only
+   after #398 AND the licence fix for published state are merged** (the lead says when; today's
+   `state/portfolio.json` and reports would publish numbers that recalculate the vendor's closes,
+   which its licence forbids). Then: create a
    free **Alpaca paper-only account** (alpaca.markets, "Sign up", e-mail only; no brokerage
    account, no funding, no paid plan: the free "Basic" market data plan is the default). In its
    paper dashboard generate an API key (the API Key ID and the Secret Key are shown together,
@@ -1689,10 +1692,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     account (its paper-trading page says IEX only; the FAQ says historical SIP is free once 15
     min old). If refused, the ETF fetch fails loudly (no IEX fallback): then add Tiingo as the
     vendor (one token; same switch).
-  - DEEPER (private mode): (a) `state/portfolio.json` units + equity reveal a single-asset book's
-    last close; decide rounding / dropping units / a publication delay (Alpaca 6(c) "cannot be
-    used to ... recalculate"); (b) reword the one problem line that quotes prices (`data.append`
-    jump); (c) build the store-rebuild correction (refetch, keep lines whose digests match).
+  - REQUIRED BEFORE THE SECRET IS SET (review of #398, 2026-12-08; a lane, then the owner's
+    switch): Alpaca's "Market Data" includes any derived data that "can be used to identify,
+    recalculate ... regardless of form, delay, aggregation", and Redistribution covers "derived,
+    delayed" forms, so a delay fixes nothing. In private mode (a) `state/portfolio.json` must not
+    publish cash, units or equity (buy_hold_spy's (equity - cash) / units is the vendor's close,
+    shown exactly in the review's dry run; cash/units changes give fill prices = opens; cash jumps
+    give distributions); (b) the reports must not publish daily USD equity or returns of any book
+    (with the units already public, buy_hold_spy's whole-dollar equity gives each close to about
+    5 cents; books with known weights give the other assets): keep them in the private store and
+    publish only coarse aggregates at a slow cadence (the lead decides which); the same for the
+    crypto books (Kraken's terms forbid redistributing its prices); (c) messages that quote vendor
+    numbers, in `ledger/problems.jsonl` AND in the public Actions log: `data.append` jump (open,
+    previous close), `append_dividends` (amount, previous close), `reconcile` fill price; (d) a
+    rule in DECISIONS: no Alpaca data (private store, ETF hours) ever feeds the RL/ML work
+    (agreement 9(i): no use "to train, fine-tune, evaluate or distill any AI Tool"); (e) read the
+    free plan's Product T&Cs (6(c) is "subject to any restriction in the applicable Product T&Cs
+    or Third-Party Agreements"; 7(b) puts direct-licence checks on us), not read yet.
+  - DEEPER (private mode): build the store-rebuild correction (refetch, keep lines whose digests
+    match); until then a lost store (7 days without a run) stops the record.
 
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
   #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,

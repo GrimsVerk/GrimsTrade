@@ -85,10 +85,25 @@ jobs:
         with:
           path: private
           key: record-private-${{ github.run_id }}-${{ github.run_attempt }}
+      # actions/cache/save only warns when a save fails (service down, entry reserved), so its
+      # step succeeds anyway: ask GitHub that the entry exists before digests are pushed for it.
+      - name: Confirm the private record store was saved
+        id: private-saved
+        if: always() && steps.private-save.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: record-private-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          n=$(gh cache list --repo "$GITHUB_REPOSITORY" --key "$KEY" --limit 5 --json key \
+            --jq "map(select(.key == \"$KEY\")) | length")
+          if [ "$n" != 1 ]; then
+            echo "::error::The private record store $KEY was not saved; not committing today."
+            exit 1
+          fi
       - name: Commit the record
         if: >-
           always() && steps.run.outcome != 'skipped'
-          && (env.PRIVATE_RECORD != 'true' || steps.private-save.outcome == 'success')
+          && (env.PRIVATE_RECORD != 'true' || steps.private-saved.outcome == 'success')
         working-directory: trail
         run: |
           if [ "$PRIVATE_RECORD" = true ]; then

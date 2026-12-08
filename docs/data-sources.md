@@ -62,6 +62,10 @@ Alpaca points to watch, each checked on the first run with the secret:
   lives only inside Actions caches of this repo; no agent reads it, and research never uses it.
 - **Termination**: if the account is closed, the private store must be deleted within 5 business
   days (delete the `record-private-*` caches; the digests on `paper-trail` stay).
+- **Who can read the store.** A workflow run for a pull request can restore caches of the
+  default branch, and a fork's pull request runs the fork's own workflow file. So "nobody outside
+  can download it" holds only while pull requests are limited to collaborators (repo setting,
+  owner's; same exposure as the hourly store) and outside contributors' runs need approval.
 
 ### What is stored where (the record split)
 
@@ -90,7 +94,8 @@ The daily job (`.github/workflows/daily.yml`, steps skipped when `PRIVATE_RECORD
 4. `publish split`: copy the private files into `private/`, append the digests of the new lines,
    put the public files back as the branch has them;
 5. save the store as a new cache entry, **before** the record is pushed (so every digest on the
-   branch has its line in a saved store);
+   branch has its line in a saved store), then ask GitHub that the entry exists (`gh cache list`):
+   `actions/cache/save` only warns when a save fails, so its step's success proves nothing;
 6. commit and push only if the store was saved, after `publish guard` confirms no private file
    differs from the branch's version.
 
@@ -109,13 +114,23 @@ The daily job (`.github/workflows/daily.yml`, steps skipped when `PRIVATE_RECORD
 
 ### Open points for the lead (technical; agents decide)
 
-- **Single-asset books reveal returns.** `state/portfolio.json` publishes cash, units and equity
-  per book, so for `buy_hold_spy` (equity - cash) / units is SPY's last close; the reports'
-  equity curves give its returns. Alpaca 6(c) wants Customer Output that "cannot be used to ...
-  recalculate" Market Data. Options: publish equity rounded and units dropped in private mode,
-  publish the record with a delay, or accept it as performance reporting. Not changed here.
-- Problem lines that quote a price (a refused split-sized jump in `data.append`) would put one
-  vendor number in `ledger/problems.jsonl`; rare, easy to reword in private mode.
+- **Published state recalculates vendor prices: must be fixed before the secret is set**
+  (review of #398, 2026-12-08). The agreement's "Market Data" (section 1) is the vendor's data
+  "together with any data derived from either ... that can be used to identify, recalculate,
+  reverse engineer ... regardless of form, delay, aggregation, reformatting or combination with
+  other data", and "Redistribute" covers it "in any derived, delayed or reformatted form"; the
+  Customer Output definition is in section 1 too, and 6(c) allows it "subject to any restriction
+  in the applicable Product T&Cs or Third-Party Agreements" (the free plan's Product T&Cs are not
+  read yet). `state/portfolio.json` gives buy_hold_spy's close exactly ((equity - cash) / units;
+  the review's dry run with synthesized bars recovered the stored close to the cent), its
+  cash/units changes give fill prices (opens), cash jumps give distributions; the reports' daily
+  USD equity, with units already public, gives each close to about 5 cents. A publication delay
+  is no fix ("regardless of ... delay"). Required in private mode: no cash, units or equity in
+  the public state; no daily per-book USD equity or returns in the public reports (coarse
+  aggregates at a slow cadence only, the lead's call); crypto books likewise; no vendor number in
+  problem lines or the public Actions log (`data.append` jump, `append_dividends`, `reconcile`
+  fill price). Agreement 9(i) also forbids using the data "to train, fine-tune, evaluate or
+  distill any AI Tool": no Alpaca data feeds the RL work. Queued in `next-steps.md`.
 
 ### The switch
 
