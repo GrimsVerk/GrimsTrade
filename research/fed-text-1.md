@@ -33,8 +33,12 @@ run pushed 3a8b63f8 (05:23 UTC); the one real run 05:23 UTC. Numbers:
   manifest with URL, final URL, bytes, sha256, UTC).
 - **Dating (never the meeting day for minutes):** a statement by the date in its release URL
   (the Board names a release by its issue day); minutes by the "(Released <date>)" label on the
-  calendar page (165) or, where the page has none (meetings 2007-10 .. 2014), by the USMPD minutes
-  release date (105). Minutes lag: meetings 1993-2004 median 50 days (released after the next
+  Board's calendar page, all 270 (the label follows the link on most pages and precedes it,
+  "Minutes (Released Feb 17, 2010):", on the 2007-2014 pages; the real run's Part A lines still
+  show an earlier parse that missed those 105 labels and filled them from USMPD's minutes dates;
+  amended after the run, descriptive only, the gate uses no minutes). Check: the Board's labels
+  equal a USMPD minutes release day for 202 of the 207 minutes from 2001 (of the five others, two
+  are 2026 releases after USMPD's last update). Minutes lag: meetings 1993-2004 median 50 days (released after the next
   meeting), 2005-2026 median 21 days (min 19, max 24). Transcripts (five-year lag) are not in the
   calendar.
 - **Coverage:** statements 247: 225 on scheduled FOMC day0s (survey-2's `fomc.csv`), 15
@@ -119,9 +123,12 @@ run pushed 3a8b63f8 (05:23 UTC); the one real run 05:23 UTC. Numbers:
   real run), `tests/test_fedtext1.py`, `research/results/fed-text-1-calendar.csv`,
   `research/results/fed-text-1.md`. Reuses `polsurp1` (#410) and data-wide-3's pins (#401).
 - Sources cited: Board of Governors of the Federal Reserve System (FOMC calendar pages and
-  statements, public domain); Acosta, Brennan and Jacobson, USMPD (SF Fed) `[memory for author
-  list]`; Bauer and Swanson (2023) monetary policy surprises (SF Fed); US Treasury par yield
-  curve; Ken French data library; cached Yahoo TLT read as it is.
+  statements, public domain, "please cite to the Board"); USMPD, the US Monetary Policy
+  Event-Study Database (Acosta et al., hosted by the SF Fed) `[memory for the author list]` and
+  Bauer and Swanson (2023) monetary policy surprises (SF Fed): free, no account; term: SF Fed site
+  policies allow reproduction not for private gain and with credit (our use: non-commercial
+  research, no data republished; statistics only); US Treasury par yield curve (public domain);
+  Ken French data library; cached Yahoo TLT read as it is (no Yahoo request).
 
 ## Dry run (05:23 UTC, pushed before the real run; no b, no t)
 

@@ -32,7 +32,7 @@ Shift-by-shift t (family S): -3: -0.39, +3: +0.15, -5: -1.05, +5: +0.17, -7: -0.
 
 - Statements 247 (1994-02-04 .. 2026-10-28): scheduled 225, unscheduled 15, after the survey-2 calendar (2026, not classified) 7; fetched (released on or before 2025-11-07) 239.
 - Statement release times on the page ('For release at'): 84 pages; 07:00 1, 08:00 1, 10:00 1, 11:00 1, 14:00 78, 17:00 1, 21:15 1; the rest say 'For immediate release' (no time).
-- Minutes 270 (meetings 1993-02-03 .. 2026-10-28), dated Released label 165, USMPD minutes date 105; release minus meeting id: min 19, median 21, max 59 days.
+- Minutes 270 (meetings 1993-02-03 .. 2026-10-28), dated Released label 165, USMPD minutes date 105 [amended after the run, 05:50 UTC, descriptive only: a parser fix reads the 105 labels that precede the link on the Board's 2007-2014 pages, so all 270 are now dated by the Board's own label; the lags below are unchanged in min, median and max]; release minus meeting id: min 19, median 21, max 59 days.
   - meetings 1993-2004: 96 minutes, lag median 50 (min 21, max 59) days
   - meetings 2005-2026: 174 minutes, lag median 21 (min 19, max 24) days
 - Join: of 239 fetched statements (224 scheduled), USMPD Statements has 238 (224 scheduled) on the same day; Bauer-Swanson FOMC (update 2023, to 2023) has 222 (209 scheduled). USMPD release hour (ET) on the joined days: 07h 1, 08h 5, 09h 1, 10h 2, 11h 2, 12h 8, 13h 2, 14h 214, 15h 1, 17h 1, 21h 1.

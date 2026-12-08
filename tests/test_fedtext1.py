@@ -99,10 +99,20 @@ def test_release_time_parse() -> None:
     assert cal.release_time("For immediate release") == "-"
 
 
-def test_fill_minutes_from_usmpd_days() -> None:
-    d = cal.Doc("minutes", date(2010, 1, 27), None, "no label", "u")
-    cal.fill_minutes([d], [date(2010, 1, 30), date(2010, 2, 17), date(2010, 4, 7)])
-    assert d.release == date(2010, 2, 17) and d.basis == "USMPD minutes date"
+def test_minutes_label_before_the_link() -> None:
+    page = (
+        "<p>Minutes (Released Feb 17, 2010):<br />"
+        '<a href="/monetarypolicy/fomcminutes20100127.htm">'
+        'HTML</a> | <a href="/monetarypolicy/files/fomcminutes20100127.pdf">253 KB PDF</a></p>'
+        "<p>Minutes (Released April 6, 2010):<br />"
+        '<a href="/monetarypolicy/fomcminutes20100316.htm">'
+        "HTML</a></p>"
+    )
+    mi = [d for d in cal.page_docs("p.htm", page) if d.kind == "minutes"]
+    assert [(d.meeting, d.release) for d in mi] == [
+        (date(2010, 1, 27), date(2010, 2, 17)),
+        (date(2010, 3, 16), date(2010, 4, 6)),
+    ]
 
 
 def test_weekday_pairs_match_w105_draws_and_carry_doses() -> None:

@@ -9,9 +9,9 @@ links). Dating:
 - a statement is dated by the date in its own release URL (the Board names a press release by the
   day it is issued: the announcement day, ~14:15 ET 1994-2012 and ~14:00 ET from 2013; the page's
   own "For release at" line is kept as `release_time_et` once fetched);
-- minutes are dated by the "(Released <date>)" label next to their link (about three weeks after
-  the meeting from 2005, after the next meeting before); no label: release date "-" (never the
-  meeting day);
+- minutes are dated by the "(Released <date>)" label next to their link on the Board's page
+  (about three weeks after the meeting from 2005, after the next meeting before); no label:
+  release date "-" (never the meeting day);
 - transcripts (released with a five-year lag) are not in the calendar.
 
 Statement texts are fetched from www.federalreserve.gov (public domain, "please cite to the Board";
@@ -114,7 +114,7 @@ class Doc:
 def page_docs(name: str, text: str) -> Iterable[Doc]:
     """Statements and minutes linked on one calendar page."""
     tags = list(A_TAG.finditer(text))
-    for i, m in enumerate(tags):
+    for m in tags:
         u, lab = m.group("u").strip(), _clean(m.group("lab"))
         d8 = DATE8.search(u)
         if not d8:
@@ -131,12 +131,14 @@ def page_docs(name: str, text: str) -> Iterable[Doc]:
                     basis = "page heading date (URL date 2007-06-18 is wrong)"
                 yield Doc("statement", d, d, basis, BASE + u, pages={name})
         elif MINUTES_URL.match(u) and not u.lower().endswith(".pdf"):
-            nxt = tags[i + 1].start() if i + 1 < len(tags) else len(text)
-            # the label sits right after the link (after a PDF link on current pages)
+            # the label sits right after the link (1993-2006, and after a PDF link on current
+            # pages) or right before it ("Minutes (Released Feb 17, 2010):", 2007-2014 pages)
             window = _clean(text[m.end() : min(len(text), m.end() + 600)])
             stop = window.find("Minutes")
             rel = RELEASED.search(window if stop < 0 else window[:stop])
-            del nxt
+            if rel is None:
+                before = _clean(text[max(0, m.start() - 200) : m.start()])
+                rel = re.search(RELEASED.pattern + r"\)?:?\s*$", before)
             rd = _month_date(*rel.groups()) if rel else None
             url = u.split("#")[0]
             url = url if url.startswith("http") else BASE + url
@@ -286,32 +288,9 @@ def excel_date(x: object) -> date | None:
     return None
 
 
-def usmpd_minutes_days(root: Path | None = None) -> list[date]:
-    """Minutes release days in the SF Fed USMPD (Acosta et al.), `Minutes` sheet, column Date."""
-    import datawide2
-
-    path = (root or macro.cache_root()) / snaps.DW3_SFFED_PIN / "USMPD.xlsx"
-    rows = datawide2.read_xlsx_rows(path, "Minutes")
-    out = [excel_date(r[0]) for r in rows[1:] if r]
-    return sorted(d for d in out if d is not None)
-
-
-def fill_minutes(docs: Sequence[Doc], usmpd: Sequence[date]) -> None:
-    """Minutes without a Released label take the USMPD minutes release day 14..60 days after the
-    meeting id (the first such day, if it is not nearer another meeting's minutes)."""
-    for d in docs:
-        if d.kind != "minutes" or d.release is not None:
-            continue
-        cand = [u for u in usmpd if 14 <= (u - d.meeting).days <= 60]
-        if cand:
-            d.release, d.basis = cand[0], "USMPD minutes date"
-
-
 def build_docs(root: Path | None = None) -> list[Doc]:
     folder = (root or macro.cache_root()) / snaps.DW3_FED_PIN
-    docs = parse_calendar(folder, fomc_day0s(root))
-    fill_minutes(docs, usmpd_minutes_days(root))
-    return docs
+    return parse_calendar(folder, fomc_day0s(root))
 
 
 def summary(docs: Sequence[Doc]) -> None:

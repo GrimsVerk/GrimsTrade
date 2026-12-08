@@ -1887,8 +1887,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - DONE fed-text-1 (WIDER, new input class: central-bank text; PR #420; `research/fed-text-1.md`;
   F1 waived by the lead): (A) calendar of FOMC statements (247, 1994-2026) and minutes (270)
-  dated by real release (statements by release URL date; minutes by the Board's "Released"
-  label or the USMPD minutes date; never the meeting day) in
+  dated by real release (statements by release URL date; minutes by the Board's own
+  "Released" labels, all 270; never the meeting day) in
   `research/results/fed-text-1-calendar.csv`; 239 statement texts fetched from federalreserve.gov
   (public domain, 15 MB, cache only). (B) W110 `fed-text-tone`: tone change of 222 scheduled
   statements (fixed word list on the card, no language model) against the 20-year par bond
