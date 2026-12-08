@@ -58,7 +58,7 @@ def repo(tmp_path: Path) -> Path:
     git(tmp_path, "init", "-q", "-b", "main")
     git(tmp_path, "commit", "-q", "--allow-empty", "-m", "start")
     push(tmp_path, "main", tries_md(A, B))
-    push(tmp_path, "carry-2", tries_md(A, B, C, C, D))  # C was logged twice: a re-run
+    push(tmp_path, "carry-2", tries_md(A, B, C, C, D))  # C logged twice: an exact duplicate
     push(tmp_path, "screen-1", tries_md(A, C, E, F, G))  # shares A and one C through history
     trail = {"ledger/tries.jsonl": '{"name":"a"}\n{"name":"b"}\n\n{"name":"c"}\n'}
     push(tmp_path, "paper-trail", {**trail, **tries_md(PLANTED)})
@@ -69,21 +69,27 @@ def repo(tmp_path: Path) -> Path:
 
 def test_every_pushed_try_is_counted_once(repo: Path) -> None:
     s = register.regenerate(repo)
-    # A, B, C twice, D, E, F. Not G (no Sharpe column), the record's or the unpushed one.
-    assert s.tries == 7
-    assert s.families == 4
-    assert s.selectable == 4  # A, B, C, C: variants or baselines on train data
-    assert s.without_sharpe == 1
-    assert s.live == 3
-    assert s.n == 7
-    assert s.branches == 3
+    # The register holds A, B, C twice, D, E, F. Not G (no Sharpe column), the record's or the
+    # unpushed one. C's second copy is identical in every cell: kept, but counted once.
     lines = (repo / register.REGISTER).read_text().splitlines()
     assert len(lines) == 7
     ids = [ln.split('"id":"')[1].split('"')[0] for ln in lines]
     assert sum(i.endswith("-2") for i in ids) == 1  # C's second occurrence
+    assert s.tries == 6
+    assert s.duplicates == 1
+    assert s.families == 4
+    assert s.selectable == 3  # A, B, C: variants or baselines on train data
+    assert s.without_sharpe == 1
+    assert s.live == 3
+    assert s.n == 6
+    assert s.branches == 3
     bar = (repo / register.BAR).read_text()
-    assert "| **N for a new pick** (selectable + live) | **7** |" in bar
-    assert "| Distinct tries, project-wide (`research/register/tries.jsonl`) | **7** |" in bar
+    assert "| **N for a new pick** (selectable + search at stated N + live) | **6** |" in bar
+    assert "duplicates counted once) | **6** |" in bar
+    assert (
+        "| Exact duplicate rows ignored (identical in every cell; kept in the register) | 1 |"
+        in bar
+    )
 
 
 def test_regenerating_is_stable(repo: Path) -> None:
@@ -97,11 +103,12 @@ def test_a_deleted_branch_keeps_its_tries(repo: Path) -> None:
     register.regenerate(repo)
     git(repo, "update-ref", "-d", "refs/remotes/origin/carry-2")
     s = register.regenerate(repo)
-    assert s.tries == 7 and s.selectable == 4  # D and the second C live only in the register
+    assert s.tries == 6 and s.selectable == 3  # D and the second C live only in the register
     # The register committed on a branch counts too, even with no copy on disk.
     push(repo, "register-1", {str(register.REGISTER): (repo / register.REGISTER).read_text()})
     assert not (repo / register.REGISTER).exists()  # committed there, gone from main's tree
-    assert register.regenerate(repo).tries == 7
+    assert register.regenerate(repo).tries == 6
+    assert len((repo / register.REGISTER).read_text().splitlines()) == 7
 
 
 def test_a_hand_edited_register_line_is_refused(repo: Path) -> None:
@@ -195,21 +202,21 @@ def test_the_measured_trial_count_sets_the_bar(repo: Path) -> None:
     assert s.measured is not None
     assert (s.measured.rows, s.measured.live, s.measured.check) == (2, 1, ("1994-2025", 4, 0.7, 2))
     by = {b.label: b.n for b in s.bar()}
-    assert by["independent"] == 7
-    assert by["measured rho 0.50 (A.3)"] == pytest.approx(0.5 + 0.5 * 7)
-    assert by["ONC 4 clusters in 10, scaled to N"] == pytest.approx(4 * 7 / 10)
+    assert by["independent"] == 6
+    assert by["measured rho 0.50 (A.3)"] == pytest.approx(0.5 + 0.5 * 6)
+    assert by["ONC 4 clusters in 10, scaled to N"] == pytest.approx(4 * 6 / 10)
     assert by["ONC 4 clusters, sample only"] == 4
     head = s.headline()  # the more cautious of A.3 and ONC scaled
-    assert head.n == pytest.approx(4.0) and head.label.startswith("measured rho")
+    assert head.n == pytest.approx(3.5) and head.label.startswith("measured rho")
     bar = (repo / register.BAR).read_text()
-    assert "**The bar for a new pick: N = 4.0 effectively independent trials" in bar
+    assert "**The bar for a new pick: N = 3.5 effectively independent trials" in bar
     assert "## The bar per record length" in bar
     assert "| 32 | 1,670 |" in bar
     assert "committed in" not in bar  # no returns store yet
     # register-6: the count is shown as a range with the bar at its cautious end, and the
     # clusters' variance is marked as resting on as many numbers as there are clusters.
-    assert "The measured count is a range, not one number: 2.8 (ONC 4 clusters" in bar
-    assert "to 4.0 (measured rho 0.50 (A.3)) effectively independent trials" in bar
+    assert "The measured count is a range, not one number: 2.4 (ONC 4 clusters" in bar
+    assert "to 3.5 (measured rho 0.50 (A.3)) effectively independent trials" in bar
     assert "the variance of 4 numbers, so rough" in bar
 
 
@@ -274,7 +281,7 @@ def test_shapes_logged_on_any_branch_join_their_register_rows(repo: Path) -> Non
     by_line = {t.id: t.line for t in tries}
     assert sorted(by_line[i] for i in got) == [B, C, C]  # both occurrences of a re-run
     assert {got[i] for i in got if by_line[i] == B} == {shape}
-    assert s.logged == (3, 3)
+    assert s.logged == (2, 2)  # B and C; C's exact duplicate is not counted
     assert "| Tries whose shape the harness logged" in (repo / register.BAR).read_text()
 
 
@@ -304,8 +311,101 @@ def test_the_family_capped_sample_sets_the_bar_and_the_uncapped_one_is_shown(
     s = register.regenerate(repo)
     assert s.measured is not None and s.measured.uncapped == (10, 0.5)
     by = {b.label: b.n for b in s.bar()}
-    assert by["measured rho 0.20 (A.3, at most 10 per family)"] == pytest.approx(0.2 + 0.8 * 7)
-    assert by["ONC 3 clusters in 6, scaled to N"] == pytest.approx(3 * 7 / 6)
-    assert by["uncapped sample of 10: rho 0.50 (A.3, register-2)"] == pytest.approx(4.0)
-    assert s.headline().n == pytest.approx(0.2 + 0.8 * 7)  # the comparison row never sets it
+    assert by["measured rho 0.20 (A.3, at most 10 per family)"] == pytest.approx(0.2 + 0.8 * 6)
+    assert by["ONC 3 clusters in 6, scaled to N"] == pytest.approx(3 * 6 / 6)
+    assert by["uncapped sample of 10: rho 0.50 (A.3, register-2)"] == pytest.approx(3.5)
+    assert s.headline().n == pytest.approx(0.2 + 0.8 * 6)  # the comparison row never sets it
     assert "at most 10 per family (3 families" in (repo / register.BAR).read_text()
+
+
+# --- eng-register-n: search rows at their stated N, exact duplicates once ---
+
+S1 = (
+    "| 2026-12-08 01:14 | bar-a | post-publication search, N = 208 predictors (counts as 208 "
+    "tries, proposal): bar cleared by 0 | search | train | 1974-01-01 | 2025-10-31 "
+    "| - | - | - | - |"
+)
+S2 = (
+    "| 2026-12-08 05:25 | bar-b | family Value: N = 1,009 series (counts as 1,009 tries, "
+    "proposal); counts at z 1.645/3.18 0/0 | search | train | 1985-01-01 | 2025-10-31 "
+    "| - | - | - | - |"
+)
+NOTE = "| 2026-12-08 00:47 | gate | count note (not a try) | note | train | - | - | - | - | - | - |"
+
+
+def _try(line: str, k: int = 1) -> register.Try:
+    t = register.parse(line, k)
+    assert t is not None
+    return t
+
+
+def test_a_search_row_counts_at_its_stated_n(repo: Path) -> None:
+    push(repo, "search-1", tries_md(A, S1, S2))
+    s = register.regenerate(repo)
+    assert (s.search_rows, s.search_n) == (2, 208 + 1009)
+    assert s.n == 3 + 208 + 1009 + 3  # selectable A, B, C + the searches + live
+    bar = (repo / register.BAR).read_text()
+    assert "| Search rows (`search`), counted at their stated N | 2 rows, N 1,217 |" in bar
+    assert f"| **N for a new pick** (selectable + search at stated N + live) | **{s.n:,}** |" in bar
+
+
+@pytest.mark.parametrize(
+    "variant",
+    [
+        "a search of many rules",  # no N at all
+        "N = 40 rules",  # N, but not in the convention's phrase
+        "counts as 0 tries",  # N < 1
+        "counts as 9 tries, then counts as 7 tries",  # two N
+    ],
+)
+def test_a_search_row_without_one_stated_n_stops_the_register(repo: Path, variant: str) -> None:
+    bad = S1.replace(S1.split(" | ")[2], variant)
+    assert register.cells(bad)[2] == variant
+    with pytest.raises(register.RegisterError, match="counts as <N> tries"):
+        register.search_n(_try(bad))
+    push(repo, "search-2", tries_md(A, bad))
+    with pytest.raises(register.RegisterError, match="counts as <N> tries"):
+        register.regenerate(repo)
+
+
+def test_exact_duplicates_count_once_and_are_reported() -> None:
+    spaced = NOTE.replace(" | note | ", " |  note  | ")  # another line, the same cells
+    near = B.replace("| 8 |", "| 9 |")  # one cell differs: a re-run with other numbers
+    tries = [_try(B), _try(B, 2), _try(B, 3), _try(NOTE), _try(spaced), _try(near), _try(S1)]
+    tries += [_try(S1, 2)]  # a duplicated search row counts its N once
+    kept, dropped = register.distinct(tries)
+    assert sorted(t.line for t in kept) == sorted([B, NOTE, near, S1])
+    assert [t.id for t in dropped if t.line == B] == [_try(B, 2).id, _try(B, 3).id]
+    s = register.summarize(tries, live=None, branches=1)
+    assert (s.tries, s.duplicates, s.selectable, s.search_n) == (4, 4, 2, 208)
+    assert s.n == 2 + 208
+    assert dict(s.by_kind) == {"variant": 2, "note": 1, "search": 1}
+
+
+def test_a_moments_line_of_an_ignored_duplicate_is_valid_but_not_counted(repo: Path) -> None:
+    register.regenerate(repo)
+    tries = register.read_register((repo / register.REGISTER).read_text(), "x")
+    dup = [t.id for t in tries if t.id.endswith("-2")]
+    assert len(dup) == 1  # C's second copy
+    first = dup[0].replace("-2", "-1")
+    measure(repo, [first, dup[0]])
+    s = register.regenerate(repo)
+    assert s.measured is not None and (s.measured.rows, s.measured.selectable) == (1, 1)
+
+
+def test_the_real_ledger_search_rows_parse_and_n_is_the_lead_s_count() -> None:
+    """Every `search` row on this checkout's `research/tries.md` states one N; and the register's
+    counts on the committed register file (recount-1, `research/gate-null.md`)."""
+    root = Path(__file__).resolve().parents[1]
+    lines = [ln.strip() for ln in (root / register.TRIES_MD).read_text().splitlines()]
+    rows = [t for ln in lines if ln.startswith("| 20") and (t := register.parse(ln, 1))]
+    searches = {t.line: register.search_n(t) for t in rows if t.kind == register.SEARCH}
+    assert len(searches) >= 6
+    osap = [n for line, n in searches.items() if "| osap-bar-1 |" in line]
+    aqr = [n for line, n in searches.items() if "| aqr-century-bar-1 |" in line]
+    assert osap == [208] and sorted(aqr) == [6, 7, 9, 9, 9]
+    committed = root / register.REGISTER
+    tries = register.read_register(committed.read_text(), str(committed))
+    s = register.summarize(tries, live=12, branches=1)
+    assert s.search_n >= 248
+    assert s.duplicates >= 42  # 36 baseline re-runs and the three W105 notes twice each

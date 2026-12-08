@@ -2614,6 +2614,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: `y3-audit-1` (if Y3 is ruled open and fetched: markets, months, gaps; statistics only).
   - DEEPER (low): BIS FX as the open replacement for the quarantined FX history (data-long-3).
 
+- DONE eng-register-n (engineering, Lane queue 5(i); `research/eng-register-n.md`): the register
+  now counts each `search` row at its stated N (`counts as <N> tries` in the Variant cell, the
+  phrase all six existing rows use; a new search row without it stops the register) and counts
+  rows identical in every cell once (kept in `tries.jsonl`, reported in `BAR.md`). `BAR.md`
+  regenerated (rows through 11:03): **N 1,448** (1,188 selectable + 248 search + 12 live), N_eff
+  656, **pick bar z 4.78**; 42 exact duplicates ignored. Not 1,484: besides the six W105 note
+  copies, 36 of the duplicates are identical selectable `baselines` re-runs (2026-11-12/13);
+  keeping those as tries gives 1,484 / 673 / 4.79. No past verdict flips (no pick ever passed;
+  highest deciding pick z 3.80, bsv-bar-1). Counts unchanged (mechanisms, gates, family bar).
+  - Lead's call (Desktop lead 2026-12-07, after review): applied as built. Exact duplicates
+    (identical in every cell) are logging artefacts and count once: N = 1,448. The 1,484
+    alternative is recorded in the record for transparency (z differs by 0.007). Runner
+    unaffected (dry run: identical outputs, main vs branch).
+  - Follow-up (low): `register2.py` family weights still read duplicates from `tries.jsonl`.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
