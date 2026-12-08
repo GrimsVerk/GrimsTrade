@@ -1826,3 +1826,27 @@ W103 (card new; lead W24's), R106 (card no gate; lead one gate), W111 (card new,
 W34's or W24's; lead W27's). Merge artefact noted, not edited (append-only): the three W105 rows
 stamped 2026-12-08 00:47 in `tries.md` (pick note, gate row, count note) each appear three times
 on `main`; all are `note` rows, so N is unaffected, but the register counts each copy as a try.
+
+## Count after R111 (r111-1, 2026-12-08; on `main` 141ad1c after W111 (#423); desktop run; replication of W111, counted as a gate as R32, R36, R45, R53, R73 and R99 were; proposal, the lead decides)
+
+R111, the replication of W111 `news-uncertainty` fixed on its card before any number: the
+Baker-Bloom-Davis news-based EPU of the 19 non-US countries of `All_Country_Data.xlsx` (one
+fetch; imputed months dropped), ln minus its previous 60 months, against each country's JKP
+value-weighted market excess return of month m+2 (USD over the US bill); controls c12, c1, rv
+from the country's own JKP series; country dummies; Driscoll-Kraay t by month, 2 lags; 5,791
+country-months 1990-01 .. 2025-08; predicted b > 0) **fails**: b +0.50 % a month per log point
+(+0.23 per SD), t +1.47; rank of t 4 of 41 earlier-dose calendars (median +0.22, SD 1.01, 95th
+percentile +1.51); surrogate panels shown (pooled acf1 0.677): ranks 6 and 5. With W111's US dose
+as a control the country slope is t +0.53; 12-month horizon -0.30. **W111 is dead**, killed by
+its replication. Downloads 188 KB; no Yahoo request; no FRED / ALFRED file. **141 mechanisms, 30
+tested by a strategy, none passed; 112 gates (main's 111 plus R111), seven kill-only passes (W32,
+W36, W45, W53, W73, W99, W111), all seven killed by their replications; family bar p < 0.10 /
+141 = 0.00071.** No new mechanism. Record `r111-1.md`.
+
+Lead's calls (Desktop lead 2026-12-07, after review of #428, reversible by the owner): R111
+counted as one gate under W27's mechanism (W111's), no new mechanism. W111 is killed by its
+replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested by a strategy,
+111 gates) plus R111: **141 mechanisms, 30 tested by a strategy, none passed; 112 gates, seven
+kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
+(R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
+W111. Review re-ran R111 from cache: identical output.

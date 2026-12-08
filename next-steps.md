@@ -2061,6 +2061,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     return (French international files or JKP country returns, `snaps.DW3_JKP_PIN`); pooled or
     per country, fixed on its card. The card should say how it handles the common world factor
     (country EPU and country returns both co-move with the US).
+    DONE 2026-12-08 (r111-1, PR #428): R111 run as carded (19 non-US BBD country indices, JKP
+    country market returns in USD over the US bill, pooled, DK t): FAIL, t +1.47, rank 4/41;
+    W111 killed by its replication (see the DONE r111-1 entry below).
   - Do not redo W111 with other windows, horizons, EPU categories, EMV trackers or sentiment
     measures.
 
@@ -2418,6 +2421,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
     decides the existing direct cache of that index and macro.py's VIX feature.
   - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
+
+- DONE r111-1 (DEEPER, PR #428; `research/r111-1.md`): R111, the mandatory replication of W111
+  `news-uncertainty`, fixed on its card before any number: the Baker-Bloom-Davis news-based EPU
+  of all 19 non-US countries in `All_Country_Data.xlsx` (one fetch, robots 404, CC BY 4.0;
+  imputed months dropped), W111's dose, timing and controls, against each country's JKP market
+  excess return (USD over the US bill), pooled with country dummies, DK t by month; 5,791
+  country-months 1990-2025: **FAIL, t +1.47, rank 4/41 shifted (surrogates shown, ranks 6 and 5).
+  W111 is dead**, the seventh kill-only pass killed by its replication. With W111's US dose as a
+  control the country slope is t +0.53. Proposed: one more gate, no mechanism: 141 / 30 / 112,
+  bar 0.00071 (the lead decides).
+  - Follow-ups: none for W111 (dead; do not redo R111 with other countries, per-country files,
+    local returns, windows or horizons).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): R111 counts
+    as one gate under W27's mechanism (W111's), no new mechanism; W111 is killed by its
+    replication. Counts: **141 mechanisms, 30 tested by a strategy, none passed; 112 gates,
+    seven kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed; bar
+    0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran R111 from cache: identical.
 
 ## Lane queue (each from `main`)
 
