@@ -1,4 +1,4 @@
-# yields-hunt-1: open daily non-US government yields exist for five markets from 1974-1988 (three already on disk); month-end-bonds is worth at most one mechanism-only card, because it fails F1
+# yields-hunt-1: open daily non-US government yields exist for five markets from 1974-1988 (three already on disk); month-end-bonds is PARKED (lead 2026-12-08): it fails F1
 
 Data lane `yields-hunt-1`, 2026-12-08 (UTC, about 17:10-18:30). Branch `yields-hunt-1` (from `main`
 625ac436). A data hunt only, for the `month-end-bonds` row of `ideas.md` (NEEDS-DATA in
@@ -26,6 +26,12 @@ calendar effect found after the fact, its dose form already died (W10), and it f
 (the dates, and through index extension the size, are public in advance). It is worth at most one
 card, and only as a mechanism-only test, a "does the effect exist outside the US" check that
 cannot become a pick, if the lead accepts that framing. Otherwise park it.
+
+**Lead's verdict (2026-12-08, review of #481): PARK.** month-end-bonds fails F1 strictly (the
+month-end dates and the index-extension sizes are public in advance), it was found after the
+fact, and its dose form died as W10, so it can never become a pick. No card, not even a
+mechanism-only one. `ideas.md` marks the row "PARK (lead 2026-12-08, yields-hunt-1)". The
+source table below stays as the map of open daily non-US curves for any other bond idea.
 
 ## Method
 
@@ -58,7 +64,7 @@ that allow our use, and whether an agent may fetch it.
 | 5 | Bank of Canada, zero-coupon curves (`/stats/results/csv`) | zero curve 0.25-30 years | 1986-01 (first rows empty) to 2026-11 | **Tier 2 now**: robots.txt answers 403 "Access Denied" to scripts (zc-curve-1 fetched it on 2026-12-02) | Search result of the terms page: "permits you to freely use, copy, distribute and transmit its website content", attribution required; third-party content excluded | **yes** (17 MB) | cannot be refreshed by script now | **medium-high**: held, index era |
 | 6 | Riksbank SWEA (open per CoS 16:28) | Swedish benchmark yields 2/5/7/10y; foreign 10-year benchmarks DE, NL, GB, JP (1987), FR (1988), DK (1982), FI, NO (1990), euro area (1999); 5-year for several | 1982-1999 by series; series list fetched (117 series) | `api.riksbank.se` has no robots.txt (404); the main site disallows `*.xls` only | Riksbank: "freely available and may be further used without any special consent or agreement being required. Enter source, Sveriges riksbank and date"; 5 calls/min | SE 2/5/10, DE 5/10, GB 5, JP 5 (zc-curve-1) | every series lists a commercial data vendor as source; benchmark (on-the-run) yields jump when the benchmark bond changes, and those changes can fall near month ends | **medium**: wide, but benchmark jumps hit exactly the window the idea measures |
 | 7 | Banco de España, daily interest rates (`ead002.csv`, dataset BDE-D-000026) | secondary-market yields of government bonds 1-2, 3, 5, 10, 15 years ("Conjunto del mercado"), computed from all market trades | file starts 1979-01-02; bond series start not verified | allowed (`datos.bde.es`, `www.bde.es`) | Terms: statistics "made available to the public free of charge, with open access and use"; cite "Source: Banco de España website" or "Own elaboration based on data from the Banco de España website" | header only (20 KB) | transaction averages, not a fitted curve | **medium**: periphery market, likely from the late 1980s |
-| 8 | Norges Bank synthetic yields (`government-bonds-synthetic-business-day.xlsx`) | synthetic par yields 3/5/10y | 1985 to 2021-06 (discontinued) | main site allowed (`Crawl-delay: 5`); the **data host is Tier 1** (names ClaudeBot, anthropic-ai, Claude-Web, Claude-User) | not read (the main site's disclaimer page was not opened) | **yes** (zc-curve-1) | the later generic/zero files came from the Tier 1 data host: they should not be used (lead to decide, as for the ECB API files) | **low-medium** |
+| 8 | Norges Bank synthetic yields (`government-bonds-synthetic-business-day.xlsx`) | synthetic par yields 3/5/10y | 1985 to 2021-06 (discontinued) | main site allowed (`Crawl-delay: 5`); the **data host is Tier 1** (names ClaudeBot, anthropic-ai, Claude-Web, Claude-User) | not read (the main site's disclaimer page was not opened) | synthetic `.xlsx` yes (zc-curve-1, main site); the generic and zero-coupon API files are quarantined (below) | the generic/zero files came from the Tier 1 data host: quarantined 2026-12-08, kept, not used | **low-medium** |
 | 9 | Reserve Bank of Australia, table F2 daily | government bond yields 2/3/5/10y | 1995 (RBA computed to 2013-05; a commercial source after) | **Tier 2**: robots.txt 403 "Access Denied" | Search result of the copyright page: CC BY 4.0 except third-party material (the post-2013 vendor data) | no | vendor-sourced after 2013 | **low-medium**: browser only, short open part |
 | 10 | Danmarks Nationalbank via Statistics Denmark (`api.statbank.dk`) | daily table DNRENTD has policy and money-market rates only; bond yields only monthly (DNRENTM 1987-2012) | - | no robots.txt (404) | not needed | no | no daily bond yields | none (Denmark daily only via SWEA) |
 | 11 | ECB main site | daily curves only through the data API host | - | main site allowed (`Crawl-delay: 5`); the data API host is Tier 1 | - | no | - | none for agents |
@@ -70,17 +76,17 @@ bond, roll-down included) or, for benchmarks, by duration approximation.
 
 ## What was ruled out or left alone
 
-- No retry with a different User-Agent after a refusal (Bank of Canada, RBA and the Dutch
-  central bank answered 403; several hosts dropped the connection). Those are Tier 2: browser
+- No retry with a different User-Agent after a refusal (Bank of Canada, RBA and Z3 answered
+  403; several hosts dropped the connection). Those are Tier 2: browser
   agent only.
-- Tier 1 hosts (Norges Bank data host, Reserve Bank of New Zealand, ECB data API): not touched
-  beyond robots.txt.
+- Tier 1 hosts: the Norges Bank data host and the Reserve Bank of New Zealand were touched for
+  robots.txt only; the ECB data API host was not touched at all.
 - Debt offices: the UK debt office (no robots.txt) and the German finance agency (allowed) were
   not searched further: the central banks' fitted curves cover their markets better.
 
 ## Is month-end-bonds worth a card?
 
-At most one, and only as a mechanism-only test. The case for: daily fitted curves exist for
+(The lane's own assessment; the lead then PARKED the idea, see "In plain words".) At most one, and only as a mechanism-only test. The case for: daily fitted curves exist for
 the UK (1979), Japan (1974/1986), Switzerland (1988), Canada (1986) and, through a browser fetch,
 Germany, and none of these has been read at daily frequency by this project. The triage's 30-52%
 at the mechanism bar is therefore reachable on data. The case against is strong. (1) F1 fails
@@ -100,13 +106,30 @@ with Germany added if the browser fetch succeeds. Pre-1990 years (UK 1979-89, Ja
 Swiss average yield 1942-89) form the placebo era. The SWEA benchmark series only as a check,
 because of benchmark jumps.
 
+## Quarantine of the Norway data-host files (lead call, 2026-12-08)
+
+The Norges Bank data host (`data.norges-bank.no`) names Claude agents with `Disallow: /` in its
+robots.txt (Tier 1). Every file any lane had cached from it was moved (not copied, not deleted)
+on 2026-12-08 into `<data root>/quarantine/2026-12-08/norway-host/`, with a `NOTE.md` there
+(what, from where, why, date, original paths, sha256) and a pointer file in the original
+folder. Precedent: the ECB data API host (CoS 11:42 UTC: cached files from a Tier 1 host are
+kept, not used). What moved: 5 files, 1.38 MB, all from zc-curve-1's 2026-12-02 cache
+(`no/`): the generic-yield API files (all tenors, monthly and business-day) and the 2-, 5- and
+10-year zero-coupon API files. No other lane's cache held a file from this host (manifests,
+source lists and file names searched); zc-widen-1's 2026-12-03 fetch was deleted at the time.
+The two synthetic-yield workbooks in the same folder came from the main site (robots allows,
+crawl-delay 5) and stay. **Any future use of the data-host series needs the owner's hand
+download.** Effect: `research/lib/zccurve1.py` can no longer build Norway (it reads the
+generic file from 2019-01 and the 2-year zero file); past results that used Norway are
+reproducible only from the quarantined copies, which no agent reads for new work.
+
 ## Follow-ups
 
-- WIDER (data): fetch the Bank of England daily GLC archive (39.4 MB, allowed) only if a card
-  is written; not done here (one structure sample per source).
+- WIDER (data, only for another bond idea; month-end-bonds is parked): the Bank of England
+  daily GLC archive (39.4 MB, allowed); not done here (one structure sample per source).
 - WIDER (data): CoS browser agent, Bundesbank: the six daily Svensson parameter series of
   listed Federal securities (or the 10y and 20y daily spot series), with the start date checked.
-- Lead to decide: whether Norway's cached generic and zero-coupon files (from the now-Tier-1
-  data host) are quarantined like the ECB API files.
-- Lead to decide: whether month-end-bonds may be carded at all (F1), and if so as a
-  mechanism-only test.
+- Decided by the lead (2026-12-08): month-end-bonds PARKED (no card); Norway data-host files
+  quarantined (section above).
+- Lead: `zccurve1.py` Norway now fails at the missing files; Norway either leaves the
+  zc-curve panel or waits for an owner hand download (the main-site workbooks end 2021-06).
