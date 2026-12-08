@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records. Where a record is unclear the row says "see record".
+title and answer section; 322 records (349 after summary-30's rows of the same day). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,17 +24,17 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 134 fail, 91 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked.
+Counts in this index: 143 fail, 98 data, 55 tool, 30 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
-- [Trend and timing](#trend-and-timing) (96)
-- [Cross-section premia](#cross-section-premia) (14)
-- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (83)
-- [Text and news](#text-and-news) (4)
-- [Old and historical markets](#old-and-historical-markets) (22)
-- [Data surveys](#data-surveys) (21)
-- [Engineering and rules](#engineering-and-rules) (82)
+- [Trend and timing](#trend-and-timing) (97)
+- [Cross-section premia](#cross-section-premia) (15)
+- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (98)
+- [Text and news](#text-and-news) (6)
+- [Old and historical markets](#old-and-historical-markets) (24)
+- [Data surveys](#data-surveys) (24)
+- [Engineering and rules](#engineering-and-rules) (85)
 
 ## Trend and timing
 
@@ -138,6 +138,7 @@ Rules on the live book: the 12-month trend rule, its variants, crash insurance, 
 | [fastcap-twin-1](fastcap-twin-1.md) | 2026-12-07 | Is the fast cap's Sharpe cost on non-stock markets just holding less? | A real cost: share-matched, slow own-vol is still ahead. | data | - | #358 |
 | [halving-score-1](halving-score-1.md) | 2026-12-07 | What is the one forward score of bitcoin's 2025-2026 halving window? | Not contradicted on both sources; a kill-only score, and the rule stays failed on train. | open | - | #397 |
 | [ownvol-gap-1](ownvol-gap-1.md) | 2026-12-07 | Why does research own-vol differ from the replay of the live own-vol module? | A replay artefact: before warm-up the live module holds a fixed 70%. | data | - | #357 |
+| [p1-joint-null-1](p1-joint-null-1.md) | 2026-12-08 | Do the P1 crash-insurance timing verdicts survive nulls that draw all countries jointly? | Yes: bonds keep timing (p 0.000), stocks keep lower exposure only; rules out same-month co-movement, not the crisis calendar. | pass | - | #456 |
 
 ## Cross-section premia
 
@@ -158,6 +159,7 @@ Style and factor premia across assets, countries and stocks, and carry.
 | [aqr-century-bar-1](aqr-century-bar-1.md) | 2026-12-08 | Does any published century style premium beat trend on its own markets after publication? | None does; 16 of 43 are cleaner negatives, the rest too short to say. | fail | - | #421 |
 | [bsv-bar-1](bsv-bar-1.md) | 2026-12-08 | Does any published global factor premium beat trend on its own markets over 1800-2016? | None does; only 'trend plus all styles' clears the mechanism bar, not the pick bar, and only at the stated costs. | fail | - | #416 |
 | [bsv-turnover-1](bsv-turnover-1.md) | 2026-12-08 | With measured turnover, does 'trend plus all styles' stay above the mechanism bar? | No: z falls from +3.80 to +2.86. | fail | - | #424 |
+| [jkp-bar-1](jkp-bar-1.md) | 2026-12-08 | Do the 153 JKP global factors beat trend at the pick bar after publication and costs? | No: 0 of 140 (US), 0 of 140 (ex US), 0 of 26 themes; pick bar moved to N 1,761, z 4.84. | killed | - | #458 |
 | [osap-bar-1](osap-bar-1.md) | 2026-12-08 | Do 212 published US stock signals clear the pick bar after publication and costs? | None, nor any placebo or combination; a cleaner negative. | fail | - | #419 |
 
 ## Macro, policy and other non-price inputs
@@ -243,12 +245,27 @@ Macro and policy data, credit, rates and term premia, flows and positioning, plu
 | [wide-60](wide-60.md) | 2026-12-07 | Does the banking system's balance sheet forecast the US market? | Bank safe-asset share passed kill-only, later killed by R99 (r99-1); noncore funding dead. | killed | W99, W100 | #391 |
 | [wide-61](wide-61.md) | 2026-12-07 | Do business and government investment rates forecast the US market? | Both dead. | fail | W101, W102 | #390 |
 | [wide-62](wide-62.md) | 2026-12-07 | Do professional forecasters' disagreement and recession odds forecast the US market? | Both dead. | fail | W103, W104 | #394 |
+| [cfo-survey-1](cfo-survey-1.md) | 2026-12-08 | Do finance chiefs' expected stock returns (CFO Survey) predict lower US returns after Greenwood and Shleifer's sample? | Predicted sign (t -3.21), but only 4th of 41 phase surrogates; F2 met with controls. | fail | W112 | #462 |
+| [ec-industry-1](ec-industry-1.md) | 2026-12-08 | Does EC industry confidence predict lower 12-month returns in 11 European markets, in W114's design? | Kill-only pass (t -4.91, 0.1st percentile of the joint null), one signal with W114; killed by R117. | killed | W117 | #482 |
+| [ec-industry-rep-1](ec-industry-rep-1.md) | 2026-12-08 | Does W117 replicate on 16 other EC survey countries? | No: t -2.02, rank 15 of 41; W117 is dead. | killed | R117 | #491 |
+| [h8-cell-1](h8-cell-1.md) | 2026-12-08 | Do W100's shown as-known cells hold when rebuilt from the Board's weekly H.8 archive instead of P8? | Yes: equal values, t +2.02 and +0.65 as published; verdict unchanged. | tool | - | #454 |
 | [insider-tell-1](insider-tell-1.md) | 2026-12-08 | Does aggregate insider net buying forecast the US market? | Dead (t +0.86). | fail | W107 | #412 |
+| [ip-asknown-1](ip-asknown-1.md) | 2026-12-08 | Does W83's slow-variance gate hold outside the US on industrial production as first printed? | No: wrong sign (t +0.24), 17 markets 1986-1999. | fail | W118 | #475 |
+| [lending-standards-1](lending-standards-1.md) | 2026-12-08 | Do tighter bank lending standards (US and Japan surveys, release-dated) predict lower returns? | No: t -1.31, joint bootstrap p 0.113. | fail | W115 | #476 |
+| [maturity-wall-1](maturity-wall-1.md) | 2026-12-08 | Does a high short-term share of company debt (Z.1, first release) predict higher returns? | No: t -0.10; real-time slope also below zero. | fail | W116 | #471 |
+| [money-asknown-1](money-asknown-1.md) | 2026-12-08 | Does R106's money-growth kill hold on money as first printed (OECD MEI, Dallas Fed vintages)? | Yes: wrong sign again (t -2.68); R106 did not depend on revised data. | fail | R106b | #451 |
 | [money-growth-1](money-growth-1.md) | 2026-12-08 | Does money growth as first known forecast the US market, and abroad? | Dead on both legs. | fail | W106, R106 | #411 |
+| [partisan-xc-1](partisan-xc-1.md) | 2026-12-08 | Do markets with more left cabinet seats earn more over the next year (18 markets, 1976-2022)? | No: t +0.52, rank 14 of 41. | fail | W121 | #493 |
 | [policy-surprise-1](policy-surprise-1.md) | 2026-12-08 | Do long bonds drift for weeks after hawkish Fed surprises (daily measure)? | No: slope zero (t +0.00). | fail | W105 | #410 |
 | [policy-surprise-2](policy-surprise-2.md) | 2026-12-08 | Does a cleaner 30-minute Fed surprise find the bond drift? | No: small slope with the predicted sign; fails. | fail | W109 | #418 |
 | [r99-1](r99-1.md) | 2026-12-08 | Does W99's bank safe-asset share replicate on Canada? | Fails (t +0.60); W99 is dead. | killed | R99 | #405 |
+| [sentiment-eu-1](sentiment-eu-1.md) | 2026-12-08 | Does Schmeling's (2009) consumer-confidence effect hold in 2006-2025 in 11 European markets? | Kill-only pass (t -4.67, 0.4th percentile of the joint null), far above the bar; killed by R114. | killed | W114 | #461 |
+| [sentiment-eu-rep-1](sentiment-eu-rep-1.md) | 2026-12-08 | Does W114 replicate on the EC survey countries the paper did not use? | No: t -2.10, rank 1 of 41, but only the 5.8th percentile of the joint null; W114 is dead. | killed | R114 | #480 |
+| [sentiment-eu-vintage-1](sentiment-eu-vintage-1.md) | 2026-12-08 | Does W114 hold on the confidence balances as printed in each month's press release? | Yes (t -4.72); moot after R114. | data | - | #484 |
+| [sentiment-joint-null-1](sentiment-joint-null-1.md) | 2026-12-08 | With both EC doses in one regression, does either add anything under calibrated nulls? | Consumer adds nothing beyond industry; industry beyond consumer borderline; one survey-confidence signal. | data | - | #487 |
 | [strike-idleness-1](strike-idleness-1.md) | 2026-12-08 | Does labour-dispute idleness forecast the US market? | Dead (t +0.02). | fail | W108 | #413 |
+| [survey-mfg-1](survey-mfg-1.md) | 2026-12-08 | Does the Philadelphia Fed factory survey's outlook predict lower next-month US returns? | No: wrong side (t +0.67). | fail | W113 | #453 |
+| [tankan-xc-1](tankan-xc-1.md) | 2026-12-08 | Does Japan's TANKAN business-conditions index (first published) predict lower 12-month returns, in W117's design? | No: t -1.30, rank 19 of 41, 19th percentile of the phase null. | fail | W122 | #492 |
 
 ## Text and news
 
@@ -257,8 +274,10 @@ Word counts and news indices.
 | Record | Date | What it asked | What it found | Verdict | Gate | PR |
 |---|---|---|---|---|---|---|
 | [panic-words-1](panic-words-1.md) | 2026-11-25 | Does a newspaper panic-word count pass a gate? | Fails, wrong sign. | fail | W34 | #193 |
+| [fed-record-tone-1](fed-record-tone-1.md) | 2026-12-08 | Does the tone of the FOMC Record of Policy Actions 1967-1992 predict bond returns after release? | No: t -0.64, ranks 5 and 8 of 41; class closed. | fail | W120 | #478 |
 | [fed-text-1](fed-text-1.md) | 2026-12-08 | Does a word-count tone of Fed statements, dated by release, forecast returns? | Calendar built; the tone gate fails. | fail | W110 | #420 |
 | [news-uncertainty-1](news-uncertainty-1.md) | 2026-12-08 | Does news-based policy uncertainty forecast US returns next month? | Kill-only pass, later killed by its replication R111 (r111-1). | killed | W111 | #423 |
+| [policy-calendar-1](policy-calendar-1.md) | 2026-12-08 | When was each FOMC Record of Policy Actions 1967-1992 released? | 269 of 272 Records dated by the Board's printed press release; calendar committed. | data | - | #460 |
 | [r111-1](r111-1.md) | 2026-12-08 | Does W111 replicate on 19 other countries? | Fails (t +1.47); W111 is dead. | killed | R111 | #428 |
 
 ## Old and historical markets
@@ -283,10 +302,12 @@ Pre-1950 and pre-1900 markets, and the checks on old data.
 | [smooth-screen-1](smooth-screen-1.md) | 2026-12-02 | Which historical series are smoothed, averaged, interpolated or stale? | One past result (invest-1's pre-1953 bond yields) can carry look-ahead; the rest is listed. | data | - | #246 |
 | [german-audit-1](german-audit-1.md) | 2026-12-08 | Is the German 1870-1914 share database clean enough for a momentum test? | No: it records almost no firm exits; NO-GO, sketch parked. | parked | - | #437 |
 | [german-lit-1](german-lit-1.md) | 2026-12-08 | Has momentum on German shares before 1914 already been tested? | 1900-1914 momentum is published; 1876-1899 and the open database are untested; an audit checklist written. | data | - | #432 |
+| [lisbon-audit-1](lisbon-audit-1.md) | 2026-12-08 | Is the Lisbon share list 1900-1973 rich enough for a momentum card? | No: median 17 usable lines a month against a rule of 20; parked. | parked | - | #450 |
 | [lit-small-mkts-1](lit-small-mkts-1.md) | 2026-12-08 | Has any stock-level signal been published for Portuguese shares before 1988, or for small European markets before 1926? | None for Portuguese shares (only index momentum on monthly averages); the Dutch, Swiss, French and Belgian markets before 1926 are already tested. | data | - | #464 (c) |
 | [p1-bonds-1](p1-bonds-1.md) | 2026-12-08 | Does trend insurance show timing on UK-quoted sovereign bonds 1869-1926 (P1)? | Holds, with timing beyond autocorrelation: the first bond sample to show it. | pass | - | #399 |
 | [p1-stocks-1](p1-stocks-1.md) | 2026-12-08 | Does trend insurance show timing on UK-quoted equities 1869-1926 (P1)? | Holds only as lower exposure. | fail | - | #415 |
 | [rail-2](rail-2.md) | 2026-12-08 | Do rail-1's carded tests work on the raw railroad index (P15)? | Too few falls (one), as expected. | open | - | #407 |
+| [stockholm-hunt-1](stockholm-hunt-1.md) | 2026-12-08 | Is there free and open stock-level data for a small market after 1925? | None found; the firm-level sets need an account or have unread terms. | data | - | #472 |
 | [x1-fetch-1](x1-fetch-1.md) | 2026-12-08 | Can the Portuguese exchange files 1900-1987 (X1) be downloaded by script? | Open for non-commercial use, but only a browser can fetch them. | data | - | #441 |
 | [x1-structure-1](x1-structure-1.md) | 2026-12-08 | What do the Portuguese exchange files (X1) hold, and is a momentum test worth it? | Weekly prices 1900-1974, sparse trades; alone a low-power test. | data | - | #443 |
 
@@ -314,9 +335,12 @@ Literature surveys and data hunts: what exists, what is free and open, what was 
 | [data-wide-3](data-wide-3.md) | 2026-12-08 | Which free data libraries and new kinds of input can be cached? | 514 MB from 14 sources cached and pinned. | data | - | #401 |
 | [data-wide-4](data-wide-4.md) | 2026-12-08 | Is there a free monthly panel of 20+ countries from 1900? | No; near-misses are private or browser-only. | data | - | #438 |
 | [ideas-triage-1](ideas-triage-1.md) | 2026-12-08 | Which of about 80 untested ideas earn a card now? | Four earn a card, two need a data check first; most are dead gates in other words or failed the filters. | data | - | #468 |
+| [ideas-triage-2](ideas-triage-2.md) | 2026-12-08 | Which candidate cards are ready after W117? | Eight; R117, partisan-xc and tankan-xc launched. | data | - | #488 |
 | [inputs-map-1](inputs-map-1.md) | 2026-12-08 | Which kinds of input have been tested and which not? | Most kinds are tested and every one has failed so far; gaps listed. | data | - | #408 |
 | [inputs-wide-1](inputs-wide-1.md) | 2026-12-08 | Which non-price inputs have a long real-time history? | Money as first printed for many countries before 1999 fills the one real gap. | data | - | #436 |
 | [p8-resource-1](p8-resource-1.md) | 2026-12-08 | Can the public-domain US series be re-taken from their publishers? | Yes: one loader maps each old id to its publisher. | data | - | #414 |
+| [tankan-api-1](tankan-api-1.md) | 2026-12-08 | Does the Bank of Japan statistics API pass the source test for TANKAN? | Yes; 372 series cached, first releases checked from 2004. | data | - | #463 |
+| [yields-hunt-1](yields-hunt-1.md) | 2026-12-08 | Are there open daily non-US government yields? | Yes (UK, Japan, Switzerland, Canada); month-end bond idea parked. | data | - | #481 |
 
 ## Engineering and rules
 
@@ -401,8 +425,11 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [eng-latecron-1](eng-latecron-1.md) | 2026-12-08 | What does a late daily run do to the record? | The record prices and dates a late run correctly. | tool | - | #417 |
 | [eng-register-n](eng-register-n.md) | 2026-12-08 | How should search rows and exact duplicates count in the register? | Search rows at their stated N; exact duplicates once. | tool | - | #434 |
 | [eng-stepflag-1](eng-stepflag-1.md) | 2026-12-08 | Can one helper apply rule (b) the same way on every gate? | Built (kill-only). | tool | - | #433 |
+| [ledger-consistency-1](ledger-consistency-1.md) | 2026-12-08 | Do the headline counts recount mechanically from gate-null.md, and do verdicts agree across files? | Yes; recount script and test added (a tool, not a gate). | tool | - | #466 |
+| [p0-held-copy-1](p0-held-copy-1.md) | 2026-12-08 | Can the old price host's bars be held read-only and every gate re-run from the held copy? | Yes: held under the cache root with a manifest; W27/W28 byte-identical. | tool | - | #470 |
 | [p8-exit-1](p8-exit-1.md) | 2026-12-08 | Can P8 stay a data source under its terms? | No: retired; cached copies kept, not used. | tool | - | #406 |
 | [regime-null-5](regime-null-5.md) | 2026-12-08 | Does rule (b) hold both adoption lines on pooled seeds? | Yes: it qualifies for adoption. | tool | - | #422 |
 | [replicate-old-1](replicate-old-1.md) | 2026-12-08 | Do six older gate records reproduce from their committed code and the cache? | Yes: all six reproduce exactly; no verdict can change. | tool | - | #455 |
 | [tally-6](tally-6.md) | 2026-12-08 | Does fixing tally-3's mirror-side plant move the headlines? | By 0-6%; the headlines stay. | data | - | #409 |
+| [tally-bond-indep-1](tally-bond-indep-1.md) | 2026-12-08 | Does an independent re-implementation of W70's tally draws agree with the fixed code? | Yes: 0 of 10,000 booleans differ. | tool | - | #469 |
 | [tally-joint-2](tally-joint-2.md) | 2026-12-08 | Does tally-joint-1's fallback joint draw change when re-run on the correct side, checked by independent code? | Independent code agrees exactly; only the side reading moves (0.69% to 0.71%). | data | - | #457 |
