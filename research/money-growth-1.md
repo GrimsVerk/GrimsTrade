@@ -182,11 +182,11 @@ source, to card the test on today's vintage with "revised data" as a Limit.
   composition and W51's credit cycles). **R106 counts as one gate** (no mechanism), consistent
   with R64 (`gate-null.md`, "Count after R64": "82 gates (main's 81 plus R64)", under W64's
   mechanism) and R99. No follow-ups in this class; the post hoc JST bond lean is noted only.
-- **Count on `main` after W103 and W104 (wide-62, #394: 137 mechanisms, 102 gates): 138
-  mechanisms, 29 tested by a strategy, none passed; 104 gates (plus W106 and R106), six kill-only
-  passes (W32, W36, W45, W53, W73, W99), five killed by their replications, W99 pending R99;
-  family bar 0.10 / 138 = 0.00072.** If #410 (W105) or #405 (R99) merges first, its gates add to
-  this count (for example 139 / 106 / 0.10 / 139 = 0.00072 after both, with W105 new).
+- **Count on `main` after R99 (r99-1, #405: 137 mechanisms, 103 gates): 138 mechanisms, 29
+  tested by a strategy, none passed; 105 gates (plus W106 and R106), six kill-only passes (W32,
+  W36, W45, W53, W73, W99), all six killed by their replications; family bar 0.10 / 138 =
+  0.00072.** If #410 (W105) merges first, its gate adds to this count (139 / 106 / 0.10 / 139 =
+  0.00072 with W105 new).
 
 ## Follow-ups (not done here)
 

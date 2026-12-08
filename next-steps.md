@@ -109,6 +109,22 @@ cached NBER chapter page, no network); most wanted first.
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
 
+9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
+   Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
+   the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
+   id `1hBmVsCIzhVyzmt0FFno2oT-9aEcRVj1g`) and the "excel" file with all data up to 2025
+   (Google Sheets id `17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1`, File > Download > xlsx). Save under
+   their own names. Why: monthly US predictors 1871- (dividend and earnings yields, bill and
+   bond yields, credit spreads, inflation, variance), the standard century predictor set;
+   scripts may not fetch it (downloads go through `drive.usercontent.google.com`, robots.txt
+   `Disallow: /`; data-wide-3). No lane carded yet: low priority.
+10. `ici/` ICI fund flow statistics: the weekly "Estimated Long-Term Mutual Fund Flows" and
+   "ETF net issuance" history files and the monthly "Trends in Mutual Fund Investing" history
+   (`https://www.ici.org/research/stats`), saved under their own names; read the site's terms
+   first. For first-published values (the lead's rule) also save the archived weekly releases
+   as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
+   asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
+
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
   1804-1914): only listed in data-wide-2's source table (row 12), not ranked, no lane or follow-up
@@ -1706,6 +1722,27 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     candidate. Counts unchanged (mechanisms, gates, bar). The ETH shown-only follow-up is NOT
     queued (it would be a second look at a spent window). The next unseen window, about
     2029-10, stays a pointer only (no lane).
+- DONE r99-1 (DEEPER, PR #405; `research/r99-1.md`): R99, the replication of W99
+  `bank-safe-share` fixed on its card before any number. Country by a carded rule (most
+  pre-2009 rows among keyless, script-allowed sources): Canada (Bank of Canada Valet chartered
+  bank assets: Government of Canada securities / total C$ assets; French local market return
+  minus the IFS / BoC T-bill), W99's dose, lag, controls and gate unchanged, 374 rows 1977-11 ..
+  2008-12: **FAIL, t +0.60, rank 21/41 shifted, 14/41 phase surrogates (gating). W99 is dead**,
+  as W32, W36, W45, W53, W73. Post-2008 rows shown: t +2.84 (n 141), the other sign from the
+  US's -1.77; noted only. Downloads 5.2 MB.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): R99 counts as
+    one more gate, as earlier replications did (R64 in `gate-null.md`'s verdict table and count
+    section, "main's 81 plus R64"); no new mechanism. W99 is killed by its replication: six
+    kill-only passes, all six killed by replication (W32, W36, W45, W53, W73, W99). On main after
+    wide-62 (#394; 137 mechanisms, 102 gates): 137 mechanisms, 29 tested by a strategy, 103
+    gates, bar 0.10 / 137 = 0.00073. The post-2008
+    Canadian result (t +2.84) is noted only, no lane (searching after a fail). The IFS bill came
+    from FRED: if fred-exit-1 (#406) merges first, `r99_fetch.py` needs its guard (the raw-return
+    check without the bill gives t +0.29, so the verdict does not hinge on it).
+  - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
+    for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
+    and allowed sources for monthly bank and money series; Statistics Canada answers a bot
+    check; BoE IADB is robots-disallowed; Norges Bank bank balance sheets are annual only.
 
 - DONE `data-value-1` (PR #402, methods / meta, arithmetic only, no data read): which data
   class we lack buys the most power at our bars. No class makes a pick-bar pass likely (best:
@@ -1729,6 +1766,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `tsmom12` (uncorrelated books need more there), and with the class's own placebo null width.
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
+- DONE regime-null-4 (DEEPER methods lane, PR #388; `research/regime-null-4.md`): two kill-only
+  fixes for the status-quo full rule's (SQ-both) oversize on slow monthly doses with a 2009 step,
+  card first, seed 7401, designs D46, D46f and the real rows of W44, W47, W48, W49 (3,000 sims a
+  null cell). SQ-both is over the line on every real-row step (10.5-13.6%) and dip (8.8-10.7%),
+  b < 0. (a) K = SQ-both and TN: size max 5.1%, but power -5.1 to -7.6 points on five of six
+  designs (fails). (b) SQ-both and not (STEP and #272 FLAG), STEP a dose-only 2009-step rule
+  (card section 1): size max 6.8% (M44 step), power -3.2 to -4.4. **Verdict under the card: (b)
+  proposed** (narrow margins on both lines). Past passes: (b) changes none of W32, W36, W45,
+  W79 JP; (a) would kill only W79's JP leg (TN p 0.054). No gate code, DECISIONS or count change.
+  - Lead's calls (Desktop lead 2026-12-07, after review): (b) is **not adopted yet**: both
+    margins are narrow (size 6.8%, 1.5 SE under the line; power cost 4.4, 0.6 points under) and
+    the card's class was only partly sized. Adoption waits for lane `regime-null-5` (below) and
+    happens then only if both lines hold on the pooled seeds. K not adopted. Panel designs out of
+    scope (accepted). Counts unchanged (main after #394: 137 mechanisms, 102 gates, bar
+    0.10 / 137 = 0.00073).
+  - DEEPER (regime-null-4): QUEUED (lead 2026-12-07) as lane `regime-null-5`, card first: a
+    second seed of (b) on W44's and W49's rows (M44, M49; the narrow size / power margins), and
+    (b) sized on the weekly designs (D86, D88, D86f) and on W43, W72, W77 and W79's US / JP legs,
+    with W80-W104 screened for the class. Adopt (b) only if size 7.5% and power 5 points hold on
+    the pooled seeds.
+  - DEEPER (regime-null-4, low): panel analogues (per-market TN within regime, a pooled flag) on
+    W39, W55, W56.
 
 - DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
   risk-premium states, eleven candidates screened on data and look-ahead before any number; two
@@ -1778,11 +1837,47 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     own terms, "may be used for informational, educational, and research purposes only"; not
     FRED content); W106 counted new (money growth as a priced liquidity state; distinct from
     W99's bank-portfolio composition and W51's credit cycles); R106 counts as one gate, as R64
-    and R99. On main after #394 (137 / 102): 138 mechanisms, 29 tested by a strategy, 104 gates,
-    six kill-only passes (W99 pending R99), bar 0.10 / 138 = 0.00072 (add #410's and #405's
-    gates if they merge first).
+    and R99. On main after #405 (R99; 137 / 103): 138 mechanisms, 29 tested by a strategy, 105
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 138 = 0.00072
+    (add #410's gate if it merges first).
   - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
     noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
+
+- DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
+  `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
+  `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
+  `results/data-wide-3.md`. Price sets: Baltussen-Swinkels-van Vliet global factor premiums
+  (30 series monthly 1800-2016, CC BY 4.0, commercial use needs consent), JKP global factors
+  (153 factors x 71 countries, 95 country markets, 1926-2025, CC BY-NC 4.0), OSAP (212 US
+  predictors monthly and daily 1926-2025 + 114 placebos, CC BY 4.0), AQR (Century of Factor
+  Premia 1926-, VME, HML Devil and BAB daily), q5 factors. New input kinds: FOMC calendars
+  (statement and minutes dates with real release labels), ECB speeches 1997-, Bauer-Swanson
+  and USMPD policy surprises, ECB EA-MPD, Kim-Wright and TIPS curves, Livingston 1946-, NY Fed
+  SCE 2013-, SF Fed news sentiment 1980-, EPU/EMV, CFTC disaggregated COT 2006-, Japan MOF
+  weekly flows 2005-, BIS credit / debt service / credit gaps / global liquidity. Not found: a
+  free source of single stocks with delistings or instrument-level futures. Matches
+  data-value-1's order (D2 century multi-asset first: BSV, AQR Century). Counts unchanged.
+  - Proposed first lanes (card first; the lead decides): `bsv-bar-1`, `jkp-bar-1`,
+    `osap-bar-1`, `aqr-century-bar-1`: each tests the published premia on its long or broad
+    sample against `tsmom12` at the bar, including "does any combination clear it net of
+    costs"; expect cleaner negatives, not a pass (#170). `policy-text-1` (descriptive): a
+    real-release-date calendar of FOMC statements and minutes joined to the USMPD and
+    Bauer-Swanson surprises.
+  - Browser: Goyal-Welch predictors and ICI flows added to "Fetch list for the CoS browser
+    agent" (items 9-10).
+  - Lead's calls (2026-12-08): lanes accepted in this order: `bsv-bar-1` (launched),
+    `aqr-century-bar-1`, `jkp-bar-1`, `osap-bar-1` (OSAP placebos as an empirical null),
+    `policy-text-1` (descriptive FOMC statement/minutes calendar by real release joined to the
+    surprises; feeds `fed-text-tone`). Fetch-list items 9 and 10 accepted for the CoS browser
+    agent. SEC EDGAR bulk fundamentals **unparked**: the lane's "contact.toml missing" was wrong;
+    the file exists in the private folder, but the main clone's `private_dir` is relative to the
+    main clone and a lane worktree's `local.toml` needs an absolute `private_dir`.
+  - Review (2026-12-08): terms re-read for AQR, Figshare/BSV, JKP, OSAP, CFTC; found terms for
+    SF Fed (Site Policies) and EPU (CC BY 4.0); none for global-q, only "All rights reserved"
+    for the Philadelphia Fed. No folder to delete.
+  - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
+    Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
+    replication packages one by one, JKP daily all-factor file (570 MB).
 
 ## Lane queue (each from `main`)
 
