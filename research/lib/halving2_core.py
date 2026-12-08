@@ -129,9 +129,9 @@ def bars(px: Mapping[date, float], vol: Mapping[date, float] | None = None) -> l
 
 def load_rows(root: Path, coin: str) -> list[dict[str, Any]]:
     """Coin Metrics community rows from the shared cache (snapshot 2026-11-13)."""
-    path = (
-        root / "coinmetrics" / "full" / "2026-11-13" / "assets" / CM_ASSET[coin] / "page-000.json"
-    )
+    from snaps import COINMETRICS_PIN
+
+    path = root / COINMETRICS_PIN / "assets" / CM_ASSET[coin] / "page-000.json"
     rows: list[dict[str, Any]] = json.loads(path.read_text())["data"]
     return rows
 

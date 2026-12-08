@@ -2,6 +2,46 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
+  managed by the agents. Everything technical, the live daily runner included, is the agents' to
+  decide and do properly (card or design note, the documented daily dry run for runner or
+  workflow changes, a fresh review). The owner is asked only for what only he can do (create an
+  account, a GitHub admin setting, a payment, a personal preference), and those requests live in
+  ONE list, "Needs the owner's hands" near the top of `next-steps.md`, each with the exact action
+  wanted. Earlier items that put a technical choice to the owner ("OWNER", "reversible by the
+  owner") are agent items from this date; open ones are re-labelled "decided by the agents
+  2026-12-07" where they stand. Data sources: only as robots.txt and the terms allow; otherwise
+  another free source or an allowed way; a disallowed use is never kept.
+
+- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **Yale ICF data (International
+  Center for Finance at Yale: London Investor's Monthly Manual, NYSE 1815-1925, St Petersburg)
+  may be used for rule tests.** The owner accepts Yale's terms ("supplied solely for academic
+  research purposes; any commercial use or redistribution without the authorization of the
+  authors and the International Center for Finance at Yale is prohibited") on these conditions:
+  use is non-commercial research only (fake-money rule tests; only statistics are published);
+  raw files are never committed or redistributed (local cache only); every record that uses the
+  data cites Yale ICF as its source. Replaces the block of 2026-11-25 (#206: "no rule test until
+  the owner decides"). The Yale lanes (data-wide-2 ranks 1 and 2, the raw NYSE 1815-1870 months)
+  are queued.
+
+- 2026-12-07 (owner ruling via the Chief of Staff, written down by lane `owner-list-1`): **a
+  contact for data hosts that require one (SEC EDGAR, BLS) is a project address kept outside
+  this repo.** It lives in `contact.toml` in the private folder (`private_dir` in `local.toml`),
+  key `contact_email`. Code reads it from there only and fails with a clear error when the file
+  or the key is missing; the value never appears in any repo file, commit, PR text, record,
+  tries row, cache metadata or log (never printed). Only hosts whose access policy requires a
+  contact get it; every other host still gets none. No personal address, ever.
+  `local.toml.example` carries only a commented note. The lanes that waited on it
+  (`insider-tell`, wide-56 M5; `strike-idleness`, Lane queue 4) are unparked.
+
+- 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **sites that refuse scripts are
+  fetched by the Chief of Staff's browser agent**, through a browser, where the site's terms
+  allow it; lanes never fetch those hosts themselves. Files land in a dated folder under the
+  cache root (`<cache_root>/manual-2026-12-07/<source>/`, never committed) with a manifest, and
+  the lanes that need them start once the manifest lists them. The list of what to fetch is in
+  `next-steps.md`, "Fetch list for the CoS browser agent". Replaces "manual browser download,
+  owner only".
+
 - 2026-12-07 (agents' call under the owner's rule of 2026-12-07, built by lane `eng-ownvol-1`;
   answers the `own_vol_70` forward-record item of ownvol-gap-1, #357): **the reports show
   `own_vol_70`'s fixed-70% stretch apart and count its own-vol record from its first decision
