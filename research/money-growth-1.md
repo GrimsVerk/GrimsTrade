@@ -108,6 +108,31 @@ lower later excess returns on stocks (dose one year older, t -2.54) and on gover
 -2.17), the sign of the inflation-proxy story (Fama 1981). These are shown cells on a design
 whose gate already failed; a test of that reading would need its own card and unseen data.
 
+## Lead's FRED ruling (message received 2026-12-08, after the real run)
+
+The lead relayed fred-exit-1's ruling: cached FRED / ALFRED folders are quarantined; take M2
+first-release values from the Board's own H.6 archive, or, if no allowed vintage source exists,
+card the test on the latest-vintage H.6 series with "revised data" as a Limit. How this lane
+stands against it:
+
+- **No FRED or ALFRED file was opened, computed from or fetched at any point** (the card was
+  written against fred-exit-1's draft ruling; the cached `M2SL` vintages were never read).
+  Nothing has to be discarded.
+- **An allowed vintage source was used:** the Philadelphia Fed's Real-Time Data Set M2 file,
+  whose high-frequency source is the Board's H.6 release (deep history from the Board's money
+  stock revisions), collected as known on the 15th of each quarter's middle month; robots.txt and
+  terms read before the fetch (research use allowed).
+- **The Board's own H.6 pages were checked after the message** (2026-12-08, about 01:10 UTC):
+  `www.federalreserve.gov/robots.txt` returns the site's "page not found" page (no rules
+  published); the H.6 landing page links only the current release and a data package
+  (`FRB_h6_xml.zip`, today's vintage), with no dated archive list. Dated release pages exist only
+  for recent decades `[memory: from about 1996]`, so they cannot give first-release values for the
+  1970s-1980s that the gate's earlier-dose calendars need. The Philadelphia file is the Board's
+  numbers as known, the closest allowed equivalent.
+- No re-run on another source: after the gate numbers were seen, switching source would be a
+  second try at the same question (card rule). The lead may judge the Philadelphia file
+  acceptable or not; if not, the gate stands as "real time via a third-party collection of H.6".
+
 ## Verdicts
 
 - **W106: FAIL.** US M2 growth as first known, against its own past ten years, does not forecast
