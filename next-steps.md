@@ -867,8 +867,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   after the merge: 8 keys replaced by opaque ids (`src-` + 12 hex of sha256), one `privacy-ids` line in
   `ledger/corrections.jsonl`, idempotent; history untouched; `check_append_only` accepts exactly that change.
   Dry runs: N 5,898 / scoreboard N 5,910 / register N 1,761 / N_eff 798.104 / bar z 4.8353 identical before
-  and after; A/B daily dry run identical but for the migration. Map old -> id is in chief-of-staff
-  `private/grimstrade/trail-privacy-1-map.toml` (uncommitted; the lead commits it). Other ledgers: 0 hits.
+  and after; A/B daily dry run identical but for the migration. Map old -> id is in the private
+  dir (`<private_dir>/trail-privacy-1-map.toml`, 8 entries). Other ledgers: 0 hits.
   - After the merge (CoS runner rule 4): check that the next daily run logs "8 keys replaced" once, then 0.
   - Do not revert this PR after that run without keeping the `check_append_only` exception (the runner would
     refuse the record).

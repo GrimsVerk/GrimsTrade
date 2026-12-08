@@ -17,7 +17,7 @@ now. Its history is left as it is. Nothing else on the branch changes.
 - **Why not main's ids:** main keeps these tries under cleaned keys of its own, numbered from a
   private list, so the public code cannot compute them. Reusing them would also merge each old key
   into main's (N would fall by 8). The sha ids keep each try a distinct key.
-- **The map** old key -> id is private (chief-of-staff, `private/grimstrade/`), not in this repo.
+- **The map** old key -> id is private (`<private_dir>`), not in this repo.
 
 ## How it is delivered (only the runner writes `paper-trail`)
 
@@ -84,3 +84,50 @@ Full suite: 2,531 passed, 4 xfailed, 1 skipped; 2 failed in `tests/test_cache_pi
 Lines matching the link-host pattern, `paper-trail` tip afa9f9a2: `ledger/research_tries.jsonl` 8;
 every other file (`ledger/decisions.jsonl`, `tries.jsonl`, `corrections.jsonl`, `data/*`,
 `reports/*`, `state/*`) 0. Main's current tree: 0 files.
+
+## Fresh review (2026-12-08 evening, adversarial; counts only)
+
+Own scratch, rebuilt from scratch: a frozen snapshot of 399 remote refs (main f84d0b98, this branch
+031bc258), a fresh clone of `paper-trail` at afa9f9a2, main's and this branch's `src/` exported side
+by side, every run inside `unshare -rn`, fixed clocks.
+
+1. **Scan.** Video-host link text (host followed by a path) after the migration: `paper-trail`
+   0 lines (8 before, all in `ledger/research_tries.jsonl`; 0 in every other file before and
+   after; 0 `http`/`www` links and 0 hits of a wider pattern of other video, podcast and social
+   hosts in the record). Main's tree: 0 links; 12 bare host-name mentions in 10 research/docs
+   files (words, no link; outside this change). This branch adds only the pattern itself and the
+   made-up links in its tests.
+2. **Counts.** Research N 5,914, scoreboard N 5,926, 678 Sharpes (same digest), register N 1,761,
+   N_eff 798.104, pick-bar z 4.8353, live 12: identical before/after, main code and this code (the
+   snapshot holds more refs than the lane's, hence N above its 5,898). Migration alone: 6,021
+   lines before and after, 8 changed, byte for byte only the variant's JSON string, ids by the
+   stated rule; 6,020 distinct keys before and after; 0 `src-` variants before; second run
+   replaces 0. The private map's 8 ids are the 8 ids written.
+3. **Append-only exception** on the real record (each case uncommitted and committed): the exact
+   migration, and the migration plus an append, are accepted. Refused, every one: another field
+   changed on a migrated row (Sharpe; idea), another field on an unrelated row (seen), a 9th row
+   (a plain variant given an id by the same rule), other id rules (16 hex, SHA-1, salted SHA-256,
+   another prefix, a blanked variant), a partial migration (7 of 8), the migration minus the last
+   line, the migration with a linked row dropped.
+4. **Re-leak.** A branch carrying the 8 old texts (as is, upper case, padded) adds no key (N
+   unchanged) and nothing with a link to the record; a line with an old text appended by hand is
+   the same key (N unchanged), and the next run replaces it again (1) and passes the append-only
+   check.
+5. **Text.** Corrections line, commit messages, PR text, branch name, DECISIONS, AGENTS: generic
+   ("video link", "personal detail"), nothing about which links. The review softened one code
+   comment that tied the links to the owner, and dropped the private repo's path from two places.
+6. **Daily dry run** (2026-12-09T04:00Z, public mode, every request refused): main vs this branch,
+   stderr (20 lines), 11 problem lines and 20 refused requests identical; stdout differs by the one
+   migration line; record trees differ only in `research_tries.jsonl` (this branch's = the exact
+   redaction of main's) and `corrections.jsonl` (+1 line, kind `privacy-ids`, count 8, no link).
+   Committed: `check_record` passes with this code, main's code refuses it (the rollback caveat
+   holds). Second day (2026-12-10T04:00Z): no migration line, record ledger files unchanged.
+7. **Checks.** ruff, format, mypy (378 files) clean; full suite in 4 file shards without `-n`: 2,623
+   passed, 4 xfailed, 1 skipped (the two `test_cache_picks.py` failures noted above are gone after the merge of main; one
+   loopback test needs `lo` up inside `unshare -rn` and passes then).
+
+Remarks, not blockers: the ids are unsalted, so anyone with a candidate text can confirm it; with
+history kept as it is that adds nothing today, but if history is ever rewritten a keyed id would be
+needed. The exception stays in the code for good (a revert after the first run must keep it).
+Verdict: MERGE under the runner rule (no daily run queued or in progress; the first run after the
+merge should log 8 replaced, the next 0).

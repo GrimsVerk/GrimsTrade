@@ -309,12 +309,12 @@ def _variant_rows(repo: Path) -> list[dict[str, str]]:
 Key = tuple[str, str | None]  # (idea, variant); variant None = an idea tried without a logged row
 
 # --- opaque ids for research keys that point at a video (trail-privacy-1, docs/DECISIONS.md) ---
-# A research variant that holds a link to a video host says which sources the owner follows, a
-# personal detail (owner privacy rule). Such a variant is kept in the record as an opaque id that
-# anyone can recompute from the old text and no one can read back: `src-` and the first 12 hex
-# digits of the SHA-256 of the variant as recorded. Main carries such keys in a cleaned form of
-# its own; this id is distinct from it, so each recorded try stays one distinct key and the count
-# of tries does not move.
+# A research variant that holds a link to a video host can name a private source (owner privacy
+# rule). Such a variant is kept in the record as an opaque id: `src-` and the first 12 hex digits
+# of the SHA-256 of the variant as recorded. The id does not show the text; it is unsalted, so
+# whoever holds the old text can recompute it (the append-only check does exactly that). Main
+# carries such keys in a cleaned form of its own; this id is distinct from it, so each recorded
+# try stays one distinct key and the count of tries does not move.
 VIDEO_LINK = re.compile(
     r"(?<![a-z0-9.-])(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/", re.I
 )
