@@ -2517,6 +2517,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     power cost accepted. Follow-up (engineering): a `gatenull6` dry-run helper printing STEP,
     FLAG and the break date.
 
+- DONE german-lit-1 (literature check and audit design, no card, no try; `research/german-lit-1.md`,
+  PR see branch `german-lit-1`): for sketch `german-mom-1871`. **Verdict (b), partly done:** 12-1
+  momentum on Berlin shares 1900-1914 is published (Braggion, Driessen and Moore 2025, RAPS;
+  hand-collected Berlin prices, not the CFS database; strong prewar momentum). Older small
+  studies found none (Bossaerts and Fohlin 2000, 1881-1913 annual residual momentum; Fohlin and
+  Reinhold 2010, 1904-1910). No published 12-1 momentum, reversal or dividend-yield sort on German
+  shares before 1900, and no trading-signal test on the CFS database itself, was found. Proposal
+  (adopted, fixed at 1877-01, see the lead's calls below): primary window to 1899-12; 1900-1914 reported
+  as a replication. Power for 23-24 years: mechanism-bar MDE80 IR about 0.9. A 44-item coverage
+  and terminal-outcome checklist (exits classed from the notes, cross-listing dedup by name code,
+  stale prices, dividends and Stückzinsen, rights issues, the 1914-06 stop, delisting sensitivity
+  range, go/no-go) runs before any card; it was made concrete from the files' documentation after
+  the owner's hand download (`<cache_root>/manual-2026-12-08/goethe-de/`; structure scan only, no
+  returns). Warning: the notes give a reason for only about a hundred exits, so most endings will
+  have no recorded outcome. One robots breach reported in the record (one page from a repository that disallows
+  Claude agents, read before its robots file; no further request).
+  - DEEPER: `german-audit-1` runs the checklist on the files now on disk, then the card or parks it.
+  - Open: the Stückzinsen convention and the year a dividend row belongs to are not in the shipped
+    documents (Eube 1998 / Weigt 2005 via a library route).
+  - Lead's calls (Desktop lead 2026-12-07, after review 2026-12-08): the card's PRIMARY window is
+    holding months 1877-01..1899-12 (out-of-sample for momentum); 1900-01..1914-06 is reported
+    separately as a replication of Braggion, Driessen and Moore (2025), not pooled, not gating.
+    The card waits for `german-audit-1`; a card is written only if the audit's go/no-go rules
+    pass, above all the unrecorded-exit share (C5) and the delisting-return sensitivity (C3, I2).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
