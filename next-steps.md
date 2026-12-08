@@ -905,6 +905,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W114 family: most informative next = R117, then TANKAN; no third consumer panel after R114. Lead's call: R117, partisan-xc
   and tankan-xc launched now; beige-book-tone waits; counting on each card (same economic channel as an earlier gate: under
   it, else new). Counts unchanged; no tries row.
+- DONE tally-7 (PR #490; `research/tally-7.md`): gates landed since tally-6 put into the tally families by their rules.
+  Only W115 and R106b enter (equity); W112 / W113 / W116 single-market, W118 variance outcome (pending), W119 pending,
+  W114 / W117 kill-only passes (sensitivity only; W117 since killed by R117). No reading moves by more than 10%: equity common r without W41
+  0.64% -> 0.61%, tally-2's eight x R106b 0.84% -> 0.79%, equity IR 0.265 -> 0.256, with additions 0.227 -> 0.220;
+  bond unchanged. W115 adds nothing (check E bounds it with the quarterly five). Passes counted: common r 1.36%.
+  - FOR THE SUMMARY LANE (lead decides): equity figures above; note the two passes beside them.
+  - WIDER (tally-8): catch-up tally for panel fails landed between tally-5 and W112 (R106, R111, pooled
+    W99-W111) and during tally-7 (R117, W121, R114 once merged); W117 is dead (R117), so drop it from the passes.
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
