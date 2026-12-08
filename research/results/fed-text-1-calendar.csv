@@ -1,0 +1,518 @@
+kind,meeting_id,release_date,release_basis,release_time_et,scheduled,url,bytes,sha256
+minutes,1993-02-03,1993-03-26,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19930203min.htm,-,-
+minutes,1993-03-23,1993-05-21,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19930323min.htm,-,-
+minutes,1993-05-18,1993-07-09,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19930518min.htm,-,-
+minutes,1993-07-07,1993-08-20,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19930707min.htm,-,-
+minutes,1993-08-17,1993-09-24,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19930817min.htm,-,-
+minutes,1993-09-21,1993-11-19,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19930921min.htm,-,-
+minutes,1993-11-16,1993-12-23,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19931116min.htm,-,-
+minutes,1993-12-21,1994-02-04,Released label,-,no,https://www.federalreserve.gov/fomc/MINUTES/1993/19931221min.htm,-,-
+minutes,1994-02-04,1994-03-25,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19940204min.htm,-,-
+statement,1994-02-04,1994-02-04,release URL date,-,yes,https://www.federalreserve.gov/fomc/19940204default.htm,-,-
+minutes,1994-03-22,1994-05-20,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19940322min.htm,-,-
+statement,1994-03-22,1994-03-22,release URL date,-,yes,https://www.federalreserve.gov/fomc/19940322default.htm,-,-
+statement,1994-04-18,1994-04-18,release URL date,-,no,https://www.federalreserve.gov/fomc/19940418default.htm,-,-
+minutes,1994-05-17,1994-07-08,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19940517min.htm,-,-
+statement,1994-05-17,1994-05-17,release URL date,-,yes,https://www.federalreserve.gov/fomc/19940517default.htm,-,-
+minutes,1994-07-06,1994-08-19,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19940706min.htm,-,-
+minutes,1994-08-16,1994-09-30,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19940816min.htm,-,-
+statement,1994-08-16,1994-08-16,release URL date,-,yes,https://www.federalreserve.gov/fomc/19940816default.htm,-,-
+minutes,1994-09-27,1994-11-18,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19940927min.htm,-,-
+minutes,1994-11-15,1994-12-22,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19941115min.htm,-,-
+statement,1994-11-15,1994-11-15,release URL date,-,yes,https://www.federalreserve.gov/fomc/19941115default.htm,-,-
+minutes,1994-12-20,1995-02-03,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1994/19941220min.htm,-,-
+minutes,1995-02-01,1995-03-31,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19950201min.htm,-,-
+statement,1995-02-01,1995-02-01,release URL date,-,yes,https://www.federalreserve.gov/fomc/19950201default.htm,-,-
+minutes,1995-03-28,1995-05-26,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19950328min.htm,-,-
+minutes,1995-05-23,1995-07-07,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19950523min.htm,-,-
+minutes,1995-07-06,1995-08-25,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19950706min.htm,-,-
+statement,1995-07-06,1995-07-06,release URL date,-,yes,https://www.federalreserve.gov/fomc/19950706default.htm,-,-
+minutes,1995-08-22,1995-09-29,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19950822min.htm,-,-
+minutes,1995-09-26,1995-11-17,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19950926min.htm,-,-
+minutes,1995-11-15,1995-12-22,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19951115min.htm,-,-
+minutes,1995-12-19,1996-02-02,Released label,-,yes,https://www.federalreserve.gov/fomc/MINUTES/1995/19951219min.htm,-,-
+statement,1995-12-19,1995-12-19,release URL date,-,yes,https://www.federalreserve.gov/fomc/19951219default.htm,-,-
+minutes,1996-01-30,1996-03-29,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19960130.htm,-,-
+statement,1996-01-31,1996-01-31,release URL date,-,yes,https://www.federalreserve.gov/fomc/19960131DEFAULT.htm,-,-
+minutes,1996-03-26,1996-05-24,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19960326.htm,-,-
+minutes,1996-05-21,1996-07-05,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19960521.htm,-,-
+minutes,1996-07-02,1996-08-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19960702.htm,-,-
+minutes,1996-08-20,1996-09-27,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19960820.htm,-,-
+minutes,1996-09-24,1996-11-15,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19960924.htm,-,-
+minutes,1996-11-13,1996-12-20,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19961113.htm,-,-
+minutes,1996-12-17,1997-02-06,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19961217.htm,-,-
+minutes,1997-02-04,1997-03-27,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19970204.htm,-,-
+minutes,1997-03-25,1997-05-22,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19970325.htm,-,-
+statement,1997-03-25,1997-03-25,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1997/19970325/,-,-
+minutes,1997-05-20,1997-07-03,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19970520.htm,-,-
+minutes,1997-07-01,1997-08-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19970701.htm,-,-
+minutes,1997-08-19,1997-10-02,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19970819.htm,-,-
+minutes,1997-09-30,1997-11-13,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19970930.htm,-,-
+minutes,1997-11-12,1997-12-18,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19971112.htm,-,-
+minutes,1997-12-16,1998-02-05,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19971216.htm,-,-
+minutes,1998-02-03,1998-04-02,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19980203.htm,-,-
+minutes,1998-03-31,1998-05-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19980331.htm,-,-
+minutes,1998-05-19,1998-07-02,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19980519.htm,-,-
+minutes,1998-06-30,1998-08-20,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19980630.htm,-,-
+minutes,1998-08-18,1998-10-01,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19980818.htm,-,-
+minutes,1998-09-29,1998-11-19,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19980929.htm,-,-
+statement,1998-09-29,1998-09-29,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1998/19980929/,-,-
+statement,1998-10-15,1998-10-15,release URL date,-,no,https://www.federalreserve.gov/boarddocs/press/general/1998/19981015/,-,-
+minutes,1998-11-17,1998-12-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19981117.htm,-,-
+statement,1998-11-17,1998-11-17,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1998/19981117/,-,-
+minutes,1998-12-22,1999-02-04,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19981222.htm,-,-
+minutes,1999-02-02,1999-04-01,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19990202.htm,-,-
+minutes,1999-03-30,1999-05-20,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19990330.htm,-,-
+minutes,1999-05-18,1999-07-01,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19990518.htm,-,-
+statement,1999-05-18,1999-05-18,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1999/19990518/,-,-
+minutes,1999-06-29,1999-08-26,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19990629.htm,-,-
+statement,1999-06-30,1999-06-30,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1999/19990630/,-,-
+minutes,1999-08-24,1999-10-07,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19990824.htm,-,-
+statement,1999-08-24,1999-08-24,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1999/19990824/,-,-
+minutes,1999-10-05,1999-11-18,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19991005.htm,-,-
+statement,1999-10-05,1999-10-05,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1999/19991005/,-,-
+minutes,1999-11-16,1999-12-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19991116.htm,-,-
+statement,1999-11-16,1999-11-16,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1999/19991116/,-,-
+minutes,1999-12-21,2000-02-03,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/19991221.htm,-,-
+statement,1999-12-21,1999-12-21,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/1999/19991221/,-,-
+minutes,2000-02-02,2000-03-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20000202.htm,-,-
+statement,2000-02-02,2000-02-02,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20000202/,-,-
+minutes,2000-03-21,2000-05-18,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20000321.htm,-,-
+statement,2000-03-21,2000-03-21,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20000321/,-,-
+minutes,2000-05-16,2000-06-29,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20000516.htm,-,-
+statement,2000-05-16,2000-05-16,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20000516/,-,-
+minutes,2000-06-28,2000-08-24,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20000628.htm,-,-
+statement,2000-06-28,2000-06-28,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20000628/,-,-
+minutes,2000-08-22,2000-10-05,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20000822.htm,-,-
+statement,2000-08-22,2000-08-22,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20000822/,-,-
+minutes,2000-10-03,2000-11-16,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20001003.htm,-,-
+statement,2000-10-03,2000-10-03,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20001003/,-,-
+minutes,2000-11-15,2000-12-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20001115.htm,-,-
+statement,2000-11-15,2000-11-15,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20001115/,-,-
+minutes,2000-12-19,2001-02-01,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20001219.htm,-,-
+statement,2000-12-19,2000-12-19,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2000/20001219/,-,-
+statement,2001-01-03,2001-01-03,release URL date,-,no,https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/,-,-
+minutes,2001-01-31,2001-03-22,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20010131.htm,-,-
+statement,2001-01-31,2001-01-31,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20010131/,-,-
+minutes,2001-03-20,2001-05-17,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20010320.htm,-,-
+statement,2001-03-20,2001-03-20,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20010320/,-,-
+statement,2001-04-18,2001-04-18,release URL date,-,no,https://www.federalreserve.gov/boarddocs/press/general/2001/20010418/,-,-
+minutes,2001-05-15,2001-06-28,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20010515.htm,-,-
+statement,2001-05-15,2001-05-15,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20010515/,-,-
+minutes,2001-06-27,2001-08-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20010627.htm,-,-
+statement,2001-06-27,2001-06-27,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20010627/,-,-
+minutes,2001-08-21,2001-10-04,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20010821.htm,-,-
+statement,2001-08-21,2001-08-21,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20010821/,-,-
+statement,2001-09-17,2001-09-17,release URL date,-,no,https://www.federalreserve.gov/boarddocs/press/general/2001/20010917/,-,-
+minutes,2001-10-02,2001-11-08,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20011002.htm,-,-
+statement,2001-10-02,2001-10-02,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20011002/,-,-
+minutes,2001-11-06,2001-12-13,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20011106.htm,-,-
+statement,2001-11-06,2001-11-06,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20011106/,-,-
+minutes,2001-12-11,2002-01-31,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20011211.htm,-,-
+statement,2001-12-11,2001-12-11,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2001/20011211/,-,-
+minutes,2002-01-30,2002-03-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20020130.htm,-,-
+statement,2002-01-30,2002-01-30,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2002/20020130/,-,-
+minutes,2002-03-19,2002-05-09,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20020319.htm,-,-
+statement,2002-03-19,2002-03-19,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/general/2002/20020319/,-,-
+minutes,2002-05-07,2002-06-27,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20020507.htm,-,-
+statement,2002-05-07,2002-05-07,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2002/20020507/,-,-
+minutes,2002-06-26,2002-08-15,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20020626.htm,-,-
+statement,2002-06-26,2002-06-26,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2002/20020626/,-,-
+minutes,2002-08-13,2002-09-26,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20020813.htm,-,-
+statement,2002-08-13,2002-08-13,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2002/20020813/,-,-
+minutes,2002-09-24,2002-11-07,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20020924.htm,-,-
+statement,2002-09-24,2002-09-24,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2002/20020924/,-,-
+minutes,2002-11-06,2002-12-12,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20021106.htm,-,-
+statement,2002-11-06,2002-11-06,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2002/20021106/,-,-
+minutes,2002-12-10,2003-01-30,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20021210.htm,-,-
+statement,2002-12-10,2002-12-10,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2002/20021210/,-,-
+minutes,2003-01-29,2003-03-20,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20030129.htm,-,-
+statement,2003-01-29,2003-01-29,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030129/default.htm,-,-
+minutes,2003-03-18,2003-05-08,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20030318.htm,-,-
+statement,2003-03-18,2003-03-18,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030318/default.htm,-,-
+minutes,2003-05-06,2003-06-26,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20030506.htm,-,-
+statement,2003-05-06,2003-05-06,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030506/default.htm,-,-
+minutes,2003-06-25,2003-08-14,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20030625.htm,-,-
+statement,2003-06-25,2003-06-25,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030625/default.htm,-,-
+minutes,2003-08-12,2003-09-18,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20030812.htm,-,-
+statement,2003-08-12,2003-08-12,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030812/default.htm,-,-
+minutes,2003-09-16,2003-10-30,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20030916.htm,-,-
+statement,2003-09-16,2003-09-16,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20030916/default.htm,-,-
+minutes,2003-10-28,2003-12-11,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20031028.htm,-,-
+statement,2003-10-28,2003-10-28,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20031028/default.htm,-,-
+minutes,2003-12-09,2004-01-29,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20031209.htm,-,-
+statement,2003-12-09,2003-12-09,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2003/20031209/default.htm,-,-
+minutes,2004-01-28,2004-03-18,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20040128.htm,-,-
+statement,2004-01-28,2004-01-28,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040128/default.htm,-,-
+minutes,2004-03-16,2004-05-06,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20040316.htm,-,-
+statement,2004-03-16,2004-03-16,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040316/default.htm,-,-
+minutes,2004-05-04,2004-07-01,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20040504.htm,-,-
+statement,2004-05-04,2004-05-04,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040504/default.htm,-,-
+minutes,2004-06-30,2004-08-12,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20040630.htm,-,-
+statement,2004-06-30,2004-06-30,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040630/default.htm,-,-
+minutes,2004-08-10,2004-09-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20040810.htm,-,-
+statement,2004-08-10,2004-08-10,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040810/default.htm,-,-
+minutes,2004-09-21,2004-11-11,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20040921.htm,-,-
+statement,2004-09-21,2004-09-21,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20040921/default.htm,-,-
+minutes,2004-11-10,2004-12-16,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20041110.htm,-,-
+statement,2004-11-10,2004-11-10,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20041110/default.htm,-,-
+minutes,2004-12-14,2005-01-04,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20041214.htm,-,-
+statement,2004-12-14,2004-12-14,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2004/20041214/default.htm,-,-
+minutes,2005-02-02,2005-02-23,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20050202.htm,-,-
+statement,2005-02-02,2005-02-02,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20050202/default.htm,-,-
+minutes,2005-03-22,2005-04-12,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20050322.htm,-,-
+statement,2005-03-22,2005-03-22,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20050322/default.htm,-,-
+minutes,2005-05-03,2005-05-24,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20050503.htm,-,-
+statement,2005-05-03,2005-05-03,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20050503/default.htm,-,-
+minutes,2005-06-30,2005-07-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20050630.htm,-,-
+statement,2005-06-30,2005-06-30,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20050630/default.htm,-,-
+minutes,2005-08-09,2005-08-30,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20050809.htm,-,-
+statement,2005-08-09,2005-08-09,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20050809/default.htm,-,-
+minutes,2005-09-20,2005-10-11,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20050920.htm,-,-
+statement,2005-09-20,2005-09-20,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20050920/,-,-
+minutes,2005-11-01,2005-11-22,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20051101.htm,-,-
+statement,2005-11-01,2005-11-01,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20051101/,-,-
+minutes,2005-12-13,2006-01-03,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20051213.htm,-,-
+statement,2005-12-13,2005-12-13,release URL date,-,yes,https://www.federalreserve.gov/boarddocs/press/monetary/2005/20051213/,-,-
+minutes,2006-01-31,2006-02-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20060131.htm,-,-
+statement,2006-01-31,2006-01-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20060131a.htm,-,-
+minutes,2006-03-28,2006-04-18,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20060328.htm,-,-
+statement,2006-03-28,2006-03-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20060328a.htm,-,-
+minutes,2006-05-10,2006-05-31,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20060510.htm,-,-
+statement,2006-05-10,2006-05-10,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20060510a.htm,-,-
+minutes,2006-06-29,2006-07-20,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20060629.htm,-,-
+statement,2006-06-29,2006-06-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20060629a.htm,-,-
+minutes,2006-08-08,2006-08-29,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20060808.htm,-,-
+statement,2006-08-08,2006-08-08,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20060808a.htm,-,-
+minutes,2006-09-20,2006-10-11,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20060920.htm,-,-
+statement,2006-09-20,2006-09-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20060920a.htm,-,-
+minutes,2006-10-25,2006-11-15,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20061025.htm,-,-
+statement,2006-10-25,2006-10-25,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20061025a.htm,-,-
+minutes,2006-12-12,2007-01-03,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20061212.htm,-,-
+statement,2006-12-12,2006-12-12,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20061212a.htm,-,-
+minutes,2007-01-31,2007-02-21,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20070131.htm,-,-
+statement,2007-01-31,2007-01-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20070131a.htm,-,-
+minutes,2007-03-21,2007-04-11,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20070321.htm,-,-
+statement,2007-03-21,2007-03-21,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20070321a.htm,-,-
+minutes,2007-05-09,2007-05-30,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20070509.htm,-,-
+statement,2007-05-09,2007-05-09,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20070509a.htm,-,-
+minutes,2007-06-28,2007-07-19,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20070628.htm,-,-
+statement,2007-06-28,2007-06-28,release URL date (Board page link typo corrected),-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20070628a.htm,-,-
+minutes,2007-08-07,2007-08-28,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20070807.htm,-,-
+statement,2007-08-07,2007-08-07,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20070807a.htm,-,-
+statement,2007-08-10,2007-08-10,release URL date,-,no,https://www.federalreserve.gov/newsevents/press/monetary/20070810a.htm,-,-
+statement,2007-08-17,2007-08-17,release URL date,-,no,https://www.federalreserve.gov/newsevents/press/monetary/20070817b.htm,-,-
+minutes,2007-09-18,2007-10-09,Released label,-,yes,https://www.federalreserve.gov/fomc/minutes/20070918.htm,-,-
+statement,2007-09-18,2007-09-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20070918a.htm,-,-
+minutes,2007-10-31,2007-11-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20071031.htm,-,-
+statement,2007-10-31,2007-10-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20071031a.htm,-,-
+minutes,2007-12-11,2008-01-02,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20071211.htm,-,-
+statement,2007-12-11,2007-12-11,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20071211a.htm,-,-
+statement,2008-01-22,2008-01-22,release URL date,-,no,https://www.federalreserve.gov/newsevents/press/monetary/20080122b.htm,-,-
+minutes,2008-01-30,2008-02-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20080130.htm,-,-
+statement,2008-01-30,2008-01-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20080130a.htm,-,-
+statement,2008-03-11,2008-03-11,release URL date,-,no,https://www.federalreserve.gov/newsevents/press/monetary/20080311a.htm,-,-
+minutes,2008-03-18,2008-04-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20080318.htm,-,-
+statement,2008-03-18,2008-03-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20080318a.htm,-,-
+minutes,2008-04-30,2008-05-21,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20080430.htm,-,-
+statement,2008-04-30,2008-04-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20080430a.htm,-,-
+statement,2008-06-25,2008-06-25,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20080625a.htm,-,-
+minutes,2008-08-05,2008-08-26,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20080805.htm,-,-
+statement,2008-08-05,2008-08-05,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20080805a.htm,-,-
+minutes,2008-09-16,2008-10-07,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20080916.htm,-,-
+statement,2008-09-16,2008-09-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20080916a.htm,-,-
+statement,2008-10-08,2008-10-08,release URL date,-,no,https://www.federalreserve.gov/newsevents/press/monetary/20081008a.htm,-,-
+minutes,2008-10-29,2008-11-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20081029.htm,-,-
+statement,2008-10-29,2008-10-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20081029a.htm,-,-
+minutes,2008-12-16,2009-01-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20081216.htm,-,-
+statement,2008-12-16,2008-12-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20081216b.htm,-,-
+minutes,2009-01-28,2009-02-18,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20090128.htm,-,-
+statement,2009-01-28,2009-01-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20090128a.htm,-,-
+minutes,2009-03-18,2009-04-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20090318.htm,-,-
+statement,2009-03-18,2009-03-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20090318a.htm,-,-
+minutes,2009-04-29,2009-05-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20090429.htm,-,-
+statement,2009-04-29,2009-04-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20090429a.htm,-,-
+minutes,2009-06-24,2009-07-15,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20090624.htm,-,-
+statement,2009-06-24,2009-06-24,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20090624a.htm,-,-
+minutes,2009-08-12,2009-09-02,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20090812.htm,-,-
+statement,2009-08-12,2009-08-12,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20090812a.htm,-,-
+minutes,2009-09-23,2009-10-14,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20090923.htm,-,-
+statement,2009-09-23,2009-09-23,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20090923a.htm,-,-
+minutes,2009-11-04,2009-11-24,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20091104.htm,-,-
+statement,2009-11-04,2009-11-04,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20091104a.htm,-,-
+minutes,2009-12-16,2010-01-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20091216.htm,-,-
+statement,2009-12-16,2009-12-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20091216a.htm,-,-
+minutes,2010-01-27,2010-02-17,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20100127.htm,-,-
+statement,2010-01-27,2010-01-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20100127a.htm,-,-
+minutes,2010-03-16,2010-04-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20100316.htm,-,-
+statement,2010-03-16,2010-03-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20100316a.htm,-,-
+minutes,2010-04-28,2010-05-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20100428.htm,-,-
+statement,2010-04-28,2010-04-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20100428a.htm,-,-
+statement,2010-05-09,2010-05-09,release URL date,-,no,https://www.federalreserve.gov/newsevents/press/monetary/20100509a.htm,-,-
+minutes,2010-06-23,2010-07-14,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20100623.htm,-,-
+statement,2010-06-23,2010-06-23,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20100623a.htm,-,-
+minutes,2010-08-10,2010-08-31,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20100810.htm,-,-
+statement,2010-08-10,2010-08-10,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20100810a.htm,-,-
+minutes,2010-09-21,2010-10-12,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20100921.htm,-,-
+statement,2010-09-21,2010-09-21,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20100921a.htm,-,-
+minutes,2010-11-03,2010-11-23,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20101103.htm,-,-
+statement,2010-11-03,2010-11-03,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20101103a.htm,-,-
+minutes,2010-12-14,2011-01-04,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20101214.htm,-,-
+statement,2010-12-14,2010-12-14,release URL date,-,yes,https://www.federalreserve.gov/newsevents/press/monetary/20101214a.htm,-,-
+minutes,2011-01-26,2011-02-16,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20110126.htm,-,-
+statement,2011-01-26,2011-01-26,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20110126a.htm,-,-
+minutes,2011-03-15,2011-04-05,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20110315.htm,-,-
+statement,2011-03-15,2011-03-15,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20110315a.htm,-,-
+minutes,2011-04-27,2011-05-18,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20110427.htm,-,-
+statement,2011-04-27,2011-04-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20110427a.htm,-,-
+minutes,2011-06-22,2011-07-12,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20110622.htm,-,-
+statement,2011-06-22,2011-06-22,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20110622a.htm,-,-
+minutes,2011-08-09,2011-08-30,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20110809.htm,-,-
+statement,2011-08-09,2011-08-09,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20110809a.htm,-,-
+minutes,2011-09-21,2011-10-12,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20110921.htm,-,-
+statement,2011-09-21,2011-09-21,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20110921a.htm,-,-
+minutes,2011-11-02,2011-11-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20111102.htm,-,-
+statement,2011-11-02,2011-11-02,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20111102a.htm,-,-
+minutes,2011-12-13,2012-01-03,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20111213.htm,-,-
+statement,2011-12-13,2011-12-13,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20111213a.htm,-,-
+minutes,2012-01-25,2012-02-15,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20120125.htm,-,-
+statement,2012-01-25,2012-01-25,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20120125a.htm,-,-
+minutes,2012-03-13,2012-04-03,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20120313.htm,-,-
+statement,2012-03-13,2012-03-13,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20120313a.htm,-,-
+minutes,2012-04-25,2012-05-16,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20120425.htm,-,-
+statement,2012-04-25,2012-04-25,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20120425a.htm,-,-
+minutes,2012-06-20,2012-07-11,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20120620.htm,-,-
+statement,2012-06-20,2012-06-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20120620a.htm,-,-
+minutes,2012-08-01,2012-08-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20120801.htm,-,-
+statement,2012-08-01,2012-08-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20120801a.htm,-,-
+minutes,2012-09-13,2012-10-04,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20120913.htm,-,-
+statement,2012-09-13,2012-09-13,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20120913a.htm,-,-
+minutes,2012-10-24,2012-11-14,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20121024.htm,-,-
+statement,2012-10-24,2012-10-24,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20121024a.htm,-,-
+minutes,2012-12-12,2013-01-03,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20121212.htm,-,-
+statement,2012-12-12,2012-12-12,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20121212a.htm,-,-
+minutes,2013-01-30,2013-02-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20130130.htm,-,-
+statement,2013-01-30,2013-01-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20130130a.htm,-,-
+minutes,2013-03-20,2013-04-10,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20130320.htm,-,-
+statement,2013-03-20,2013-03-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20130320a.htm,-,-
+minutes,2013-05-01,2013-05-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm,-,-
+statement,2013-05-01,2013-05-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20130501a.htm,-,-
+minutes,2013-06-19,2013-07-10,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20130619.htm,-,-
+statement,2013-06-19,2013-06-19,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20130619a.htm,-,-
+minutes,2013-07-31,2013-08-21,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20130731.htm,-,-
+statement,2013-07-31,2013-07-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20130731a.htm,-,-
+minutes,2013-09-18,2013-10-09,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20130918.htm,-,-
+statement,2013-09-18,2013-09-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20130918a.htm,-,-
+minutes,2013-10-30,2013-11-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20131030.htm,-,-
+statement,2013-10-30,2013-10-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20131030a.htm,-,-
+minutes,2013-12-18,2014-01-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20131218.htm,-,-
+statement,2013-12-18,2013-12-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20131218a.htm,-,-
+minutes,2014-01-29,2014-02-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20140129.htm,-,-
+statement,2014-01-29,2014-01-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20140129a.htm,-,-
+minutes,2014-03-19,2014-04-09,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20140319.htm,-,-
+statement,2014-03-19,2014-03-19,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20140319a.htm,-,-
+minutes,2014-04-30,2014-05-21,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20140430.htm,-,-
+statement,2014-04-30,2014-04-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20140430a.htm,-,-
+minutes,2014-06-18,2014-07-09,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20140618.htm,-,-
+statement,2014-06-18,2014-06-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20140618a.htm,-,-
+minutes,2014-07-30,2014-08-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20140730.htm,-,-
+statement,2014-07-30,2014-07-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20140730a.htm,-,-
+minutes,2014-09-17,2014-10-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20140917.htm,-,-
+statement,2014-09-17,2014-09-17,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20140917a.htm,-,-
+minutes,2014-10-29,2014-11-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20141029.htm,-,-
+statement,2014-10-29,2014-10-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20141029a.htm,-,-
+minutes,2014-12-17,2015-01-07,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20141217.htm,-,-
+statement,2014-12-17,2014-12-17,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20141217a.htm,-,-
+minutes,2015-01-28,2015-02-18,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20150128.htm,-,-
+statement,2015-01-28,2015-01-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150128a.htm,-,-
+minutes,2015-03-18,2015-04-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20150318.htm,-,-
+statement,2015-03-18,2015-03-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150318a.htm,-,-
+minutes,2015-04-29,2015-05-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20150429.htm,-,-
+statement,2015-04-29,2015-04-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150429a.htm,-,-
+minutes,2015-06-17,2015-07-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20150617.htm,-,-
+statement,2015-06-17,2015-06-17,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150617a.htm,-,-
+minutes,2015-07-29,2015-08-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20150729.htm,-,-
+statement,2015-07-29,2015-07-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150729a.htm,-,-
+minutes,2015-09-17,2015-10-08,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20150917.htm,-,-
+statement,2015-09-17,2015-09-17,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150917a.htm,-,-
+minutes,2015-10-28,2015-11-18,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20151028.htm,-,-
+statement,2015-10-28,2015-10-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20151028a.htm,-,-
+minutes,2015-12-16,2016-01-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20151216.htm,-,-
+statement,2015-12-16,2015-12-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm,-,-
+minutes,2016-01-27,2016-02-17,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20160127.htm,-,-
+statement,2016-01-27,2016-01-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160127a.htm,-,-
+minutes,2016-03-16,2016-04-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20160316.htm,-,-
+statement,2016-03-16,2016-03-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160316a.htm,-,-
+minutes,2016-04-27,2016-05-18,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20160427.htm,-,-
+statement,2016-04-27,2016-04-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160427a.htm,-,-
+minutes,2016-06-15,2016-07-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20160615.htm,-,-
+statement,2016-06-15,2016-06-15,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160615a.htm,-,-
+minutes,2016-07-27,2016-08-17,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20160727.htm,-,-
+statement,2016-07-27,2016-07-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160727a.htm,-,-
+minutes,2016-09-21,2016-10-12,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20160921.htm,-,-
+statement,2016-09-21,2016-09-21,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160921a.htm,-,-
+minutes,2016-11-02,2016-11-23,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20161102.htm,-,-
+statement,2016-11-02,2016-11-02,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20161102a.htm,-,-
+minutes,2016-12-14,2017-01-04,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20161214.htm,-,-
+statement,2016-12-14,2016-12-14,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20161214a.htm,-,-
+minutes,2017-02-01,2017-02-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20170201.htm,-,-
+statement,2017-02-01,2017-02-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170201a.htm,-,-
+minutes,2017-03-15,2017-04-05,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20170315.htm,-,-
+statement,2017-03-15,2017-03-15,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170315a.htm,-,-
+minutes,2017-05-03,2017-05-24,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20170503.htm,-,-
+statement,2017-05-03,2017-05-03,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170503a.htm,-,-
+minutes,2017-06-14,2017-07-05,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20170614.htm,-,-
+statement,2017-06-14,2017-06-14,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170614a.htm,-,-
+minutes,2017-07-26,2017-08-16,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20170726.htm,-,-
+statement,2017-07-26,2017-07-26,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170726a.htm,-,-
+minutes,2017-09-20,2017-10-11,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20170920.htm,-,-
+statement,2017-09-20,2017-09-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170920a.htm,-,-
+minutes,2017-11-01,2017-11-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20171101.htm,-,-
+statement,2017-11-01,2017-11-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20171101a.htm,-,-
+minutes,2017-12-13,2018-01-03,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20171213.htm,-,-
+statement,2017-12-13,2017-12-13,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20171213a.htm,-,-
+minutes,2018-01-31,2018-02-21,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20180131.htm,-,-
+statement,2018-01-31,2018-01-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180131a.htm,-,-
+minutes,2018-03-21,2018-04-11,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20180321.htm,-,-
+statement,2018-03-21,2018-03-21,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180321a.htm,-,-
+minutes,2018-05-02,2018-05-23,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20180502.htm,-,-
+statement,2018-05-02,2018-05-02,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180502a.htm,-,-
+minutes,2018-06-13,2018-07-05,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20180613.htm,-,-
+statement,2018-06-13,2018-06-13,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180613a.htm,-,-
+minutes,2018-08-01,2018-08-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20180801.htm,-,-
+statement,2018-08-01,2018-08-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180801a.htm,-,-
+minutes,2018-09-26,2018-10-17,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20180926.htm,-,-
+statement,2018-09-26,2018-09-26,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180926a.htm,-,-
+minutes,2018-11-08,2018-11-29,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20181108.htm,-,-
+statement,2018-11-08,2018-11-08,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20181108a.htm,-,-
+minutes,2018-12-19,2019-01-09,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20181219.htm,-,-
+statement,2018-12-19,2018-12-19,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20181219a.htm,-,-
+minutes,2019-01-30,2019-02-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20190130.htm,-,-
+statement,2019-01-30,2019-01-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130a.htm,-,-
+minutes,2019-03-20,2019-04-10,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20190320.htm,-,-
+statement,2019-03-20,2019-03-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320a.htm,-,-
+minutes,2019-05-01,2019-05-22,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20190501.htm,-,-
+statement,2019-05-01,2019-05-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190501a.htm,-,-
+minutes,2019-06-19,2019-07-10,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619.htm,-,-
+statement,2019-06-19,2019-06-19,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190619a.htm,-,-
+minutes,2019-07-31,2019-08-21,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20190731.htm,-,-
+statement,2019-07-31,2019-07-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a.htm,-,-
+minutes,2019-09-18,2019-10-09,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20190918.htm,-,-
+statement,2019-09-18,2019-09-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm,-,-
+statement,2019-10-11,2019-10-11,release URL date,-,no,https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm,-,-
+minutes,2019-10-30,2019-11-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20191030.htm,-,-
+statement,2019-10-30,2019-10-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20191030a.htm,-,-
+minutes,2019-12-11,2020-01-03,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20191211.htm,-,-
+statement,2019-12-11,2019-12-11,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20191211a.htm,-,-
+minutes,2020-01-29,2020-02-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm,-,-
+statement,2020-01-29,2020-01-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200129a.htm,-,-
+statement,2020-03-03,2020-03-03,release URL date,-,no,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm,-,-
+minutes,2020-03-15,2020-04-08,USMPD minutes date,-,no,https://www.federalreserve.gov/monetarypolicy/fomcminutes20200315.htm,-,-
+statement,2020-03-15,2020-03-15,release URL date,-,no,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm,-,-
+statement,2020-03-23,2020-03-23,release URL date,-,no,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm,-,-
+minutes,2020-04-29,2020-05-20,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20200429.htm,-,-
+statement,2020-04-29,2020-04-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200429a.htm,-,-
+minutes,2020-06-10,2020-07-01,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20200610.htm,-,-
+statement,2020-06-10,2020-06-10,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200610a.htm,-,-
+minutes,2020-07-29,2020-08-19,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20200729.htm,-,-
+statement,2020-07-29,2020-07-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200729a.htm,-,-
+minutes,2020-09-16,2020-10-07,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20200916.htm,-,-
+statement,2020-09-16,2020-09-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm,-,-
+minutes,2020-11-05,2020-11-25,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20201105.htm,-,-
+statement,2020-11-05,2020-11-05,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20201105a.htm,-,-
+minutes,2020-12-16,2021-01-06,USMPD minutes date,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20201216.htm,-,-
+statement,2020-12-16,2020-12-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20201216a.htm,-,-
+minutes,2021-01-27,2021-02-17,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20210127.htm,-,-
+statement,2021-01-27,2021-01-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210127a.htm,-,-
+minutes,2021-03-17,2021-04-07,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20210317.htm,-,-
+statement,2021-03-17,2021-03-17,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210317a.htm,-,-
+minutes,2021-04-28,2021-05-19,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20210428.htm,-,-
+statement,2021-04-28,2021-04-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm,-,-
+minutes,2021-06-16,2021-07-07,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20210616.htm,-,-
+statement,2021-06-16,2021-06-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210616a.htm,-,-
+minutes,2021-07-28,2021-08-18,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20210728.htm,-,-
+statement,2021-07-28,2021-07-28,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728a.htm,-,-
+minutes,2021-09-22,2021-10-13,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20210922.htm,-,-
+statement,2021-09-22,2021-09-22,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm,-,-
+minutes,2021-11-03,2021-11-24,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20211103.htm,-,-
+statement,2021-11-03,2021-11-03,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm,-,-
+minutes,2021-12-15,2022-01-05,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20211215.htm,-,-
+statement,2021-12-15,2021-12-15,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm,-,-
+minutes,2022-01-26,2022-02-16,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20220126.htm,-,-
+statement,2022-01-26,2022-01-26,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220126a.htm,-,-
+minutes,2022-03-16,2022-04-06,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20220316.htm,-,-
+statement,2022-03-16,2022-03-16,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm,-,-
+minutes,2022-05-04,2022-05-25,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20220504.htm,-,-
+statement,2022-05-04,2022-05-04,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220504a.htm,-,-
+minutes,2022-06-15,2022-07-06,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20220615.htm,-,-
+statement,2022-06-15,2022-06-15,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm,-,-
+minutes,2022-07-27,2022-08-17,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20220727.htm,-,-
+statement,2022-07-27,2022-07-27,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220727a.htm,-,-
+minutes,2022-09-21,2022-10-12,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20220921.htm,-,-
+statement,2022-09-21,2022-09-21,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm,-,-
+minutes,2022-11-02,2022-11-23,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20221102.htm,-,-
+statement,2022-11-02,2022-11-02,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20221102a.htm,-,-
+minutes,2022-12-14,2023-01-04,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20221214.htm,-,-
+statement,2022-12-14,2022-12-14,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm,-,-
+minutes,2023-02-01,2023-02-22,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20230201.htm,-,-
+statement,2023-02-01,2023-02-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm,-,-
+minutes,2023-03-22,2023-04-12,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20230322.htm,-,-
+statement,2023-03-22,2023-03-22,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230322a.htm,-,-
+minutes,2023-05-03,2023-05-24,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20230503.htm,-,-
+statement,2023-05-03,2023-05-03,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230503a.htm,-,-
+minutes,2023-06-14,2023-07-05,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20230614.htm,-,-
+statement,2023-06-14,2023-06-14,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230614a.htm,-,-
+minutes,2023-07-26,2023-08-16,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20230726.htm,-,-
+statement,2023-07-26,2023-07-26,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm,-,-
+minutes,2023-09-20,2023-10-11,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20230920.htm,-,-
+statement,2023-09-20,2023-09-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230920a.htm,-,-
+minutes,2023-11-01,2023-11-21,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20231101.htm,-,-
+statement,2023-11-01,2023-11-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20231101a.htm,-,-
+minutes,2023-12-13,2024-01-03,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20231213.htm,-,-
+statement,2023-12-13,2023-12-13,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20231213a.htm,-,-
+minutes,2024-01-31,2024-02-21,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20240131.htm,-,-
+statement,2024-01-31,2024-01-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240131a.htm,-,-
+minutes,2024-03-20,2024-04-10,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20240320.htm,-,-
+statement,2024-03-20,2024-03-20,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm,-,-
+minutes,2024-05-01,2024-05-22,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20240501.htm,-,-
+statement,2024-05-01,2024-05-01,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm,-,-
+minutes,2024-06-12,2024-07-03,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20240612.htm,-,-
+statement,2024-06-12,2024-06-12,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm,-,-
+minutes,2024-07-31,2024-08-21,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20240731.htm,-,-
+statement,2024-07-31,2024-07-31,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm,-,-
+minutes,2024-09-18,2024-10-09,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm,-,-
+statement,2024-09-18,2024-09-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm,-,-
+minutes,2024-11-07,2024-11-26,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm,-,-
+statement,2024-11-07,2024-11-07,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm,-,-
+minutes,2024-12-18,2025-01-08,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm,-,-
+statement,2024-12-18,2024-12-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm,-,-
+minutes,2025-01-29,2025-02-19,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm,-,-
+statement,2025-01-29,2025-01-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm,-,-
+minutes,2025-03-19,2025-04-09,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm,-,-
+statement,2025-03-19,2025-03-19,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm,-,-
+minutes,2025-05-07,2025-05-28,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20250507.htm,-,-
+statement,2025-05-07,2025-05-07,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm,-,-
+minutes,2025-06-18,2025-07-09,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20250618.htm,-,-
+statement,2025-06-18,2025-06-18,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm,-,-
+minutes,2025-07-30,2025-08-20,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm,-,-
+statement,2025-07-30,2025-07-30,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm,-,-
+minutes,2025-09-17,2025-10-08,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm,-,-
+statement,2025-09-17,2025-09-17,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm,-,-
+minutes,2025-10-29,2025-11-19,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20251029.htm,-,-
+statement,2025-10-29,2025-10-29,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm,-,-
+minutes,2025-12-10,2025-12-30,Released label,-,yes,https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm,-,-
+statement,2025-12-10,2025-12-10,release URL date,-,yes,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm,-,-
+minutes,2026-01-28,2026-02-18,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20260128.htm,-,-
+statement,2026-01-28,2026-01-28,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm,-,-
+minutes,2026-03-18,2026-04-08,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20260318.htm,-,-
+statement,2026-03-18,2026-03-18,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm,-,-
+minutes,2026-04-29,2026-05-20,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20260429.htm,-,-
+statement,2026-04-29,2026-04-29,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm,-,-
+minutes,2026-06-17,2026-07-08,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20260617.htm,-,-
+statement,2026-06-17,2026-06-17,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm,-,-
+minutes,2026-07-29,2026-08-19,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20260729.htm,-,-
+statement,2026-07-29,2026-07-29,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm,-,-
+minutes,2026-09-16,2026-10-07,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm,-,-
+statement,2026-09-16,2026-09-16,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm,-,-
+minutes,2026-10-28,2026-11-18,Released label,-,-,https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm,-,-
+statement,2026-10-28,2026-10-28,release URL date,-,-,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,-,-
