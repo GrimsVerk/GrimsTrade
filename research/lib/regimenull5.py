@@ -414,8 +414,14 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
                                         for k in ("SQ-both", "B"))  # fmt: skip
                     per_seed.append(f"| {name} | {cell} | {seed} | {len(rw['t'])} | {txt} |")
         lines.append("")
-    lines += ["## Per seed (M44, M49): SQ-both and (b)", "",
-              "| Design | Cell | seed | n | rates |", "|---|---|---:|---:|---|", *per_seed, ""]
+    lines += [
+        "## Per seed (M44, M49): SQ-both and (b)",
+        "",
+        "| Design | Cell | seed | n | rates |",
+        "|---|---|---:|---:|---|",
+        *per_seed,
+        "",
+    ]
     lines += ["## Power (mean of the planted signs, %)", "",
               "| Design | SQ-both | (b) | B-flag | (b) - SQ-both | PS: SQ-both / (b) |",
               "|---|---:|---:|---:|---:|---|"]  # fmt: skip
@@ -435,10 +441,16 @@ def sim_report() -> str:  # pragma: no cover - needs the checkpoints
                      f"{r3.se(p, n):.2f})")  # fmt: skip
     cls = {k: v for k, v in size.items() if k[0] not in OUTSIDE}
     cpw = {k: v for k, v in power.items() if k not in OUTSIDE}
-    lines += ["", "## Adoption rule (card, section 4), sized class without M48", "",
-              *verdict(cls, cpw), "",
-              "M48 (W48's rows; FRED-origin inputs, not re-run) enters the rule as recorded by",
-              "regime-null-4 (seed 7401): (b) largest null rate 4.3%, power cost 4.1 points.", ""]
+    lines += [
+        "",
+        "## Adoption rule (card, section 4), sized class without M48",
+        "",
+        *verdict(cls, cpw),
+        "",
+        "M48 (W48's rows; FRED-origin inputs, not re-run) enters the rule as recorded by",
+        "regime-null-4 (seed 7401): (b) largest null rate 4.3%, power cost 4.1 points.",
+        "",
+    ]
     sq_over = [f"{dn} {cl} {'b<0' if i == 0 else 'b>0'} {rr['SQ-both'][i]:.1f}"
                for (dn, cl), rr in size.items() for i in (0, 1)
                if rr["SQ-both"][i] > SIZE_LINE]  # fmt: skip
