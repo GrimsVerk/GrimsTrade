@@ -3006,6 +3006,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     other cache folders included (record, "Other cache folders"); they stay where they are
     (never deleted). NEXT (optional): a later lane may add them to the held manifest.
 
+- IN PROGRESS 2026-12-08 summary-30: recount after W112-W120 with ledgerconsistency1, gate-null entries/count/verdict table, SUMMARY/INDEX/guide fold-in; branch summary-30
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
