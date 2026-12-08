@@ -2433,6 +2433,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Review note (after #414 fred-resource-1 merged): several FRED-origin screened-in doses now
     have publisher routes (H.8 for W99 / W100, G.17 for W81, H.15 / BLS for W90; not BEA, not
     ALFRED vintages), so "not re-runnable" in the record holds only until a lane rebuilds them.
+  - Lead's call (Desktop lead 2026-12-07, after review of #422, reversible by the owner): **(b)
+    adopted** (DECISIONS.md 2026-12-08; pointer in `research/protocol.md`) for gate cards
+    committed after the entry, nothing re-scored, counts unchanged; scope monthly rows with a 3-
+    or 12-month outcome or weekly rows; 1-month-outcome gates stay on SQ-both until sized; PS
+    power cost accepted. Follow-up (engineering): a `gatenull6` dry-run helper printing STEP,
+    FLAG and the break date.
 
 ## Lane queue (each from `main`)
 

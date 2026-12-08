@@ -185,6 +185,17 @@ rows start in 2008.
   3- and 12-month monthly outcomes and is inert on weekly gates whose rows start in 2008.
 - Do not adopt K (unchanged).
 
+## Lead's call (Desktop lead 2026-12-07, after review of #422, reversible by the owner)
+
+- **(b) adopted** for gate cards committed after the `docs/DECISIONS.md` entry of 2026-12-08;
+  nothing re-scored; counts unchanged. Scope only the sized designs: monthly rows with a 3- or
+  12-month outcome, or weekly rows (dose acf1 >= 0.9, >= 24 rows each side of 2009-01-01);
+  1-month-outcome gates stay on SQ-both until a lane sizes (b) there. Accepted cost written into
+  the entry: a real effect that comes with a 2009 dose step loses much more power (PS cells: M44
+  29.8 -> 19.3, M47 26.3 -> 14.6, M77 PS- 76.5 -> 44.0) and cannot be told apart from a regime
+  artifact by these gates. Limits listed there: 1-month not sized; weekly rows starting in 2008
+  untouched; one seed per newly sized design. Pointer line in `research/protocol.md`.
+
 ## Follow-ups
 
 - **DEEPER**: size (b) on the FRED-free screened-in 1-month designs (W89, W95, W98, W101, W104
