@@ -32,7 +32,7 @@ own replication R117, #491, merged while this lane ran).
 - **Controls:** the three of W117's five that exist for Japan in open cached data: trailing
   dividend yield (French), JGB 10-year (9-year before 1986-07) minus 1-year, and the 1-year yield
   minus its previous 6-month mean (Ministry of Finance). Inflation and production growth are
-  missing (no open monthly Japanese series over these years in the cache; FRED-origin copies not
+  missing (no open monthly Japanese series over these years in the cache; P8 copies not
   used).
 - **Fit and nulls:** OLS with a constant, Newey-West t with 12 lags; 1,000 phase surrogates of the
   quarterly dose (seed 8112); 40 earlier-dose calendars (s = 25..103 months); rule (b). Kill-only;
