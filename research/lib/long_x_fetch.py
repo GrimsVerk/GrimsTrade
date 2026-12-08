@@ -95,6 +95,9 @@ def cache_root() -> Path:
 
 
 def _get(url: str, tries: int = 3) -> bytes:
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(url)
     # The St. Louis Fed's CDN resets requests with browser-like or "research script" agents
     # (seen 2026-11-24) and answers urllib's default agent; Yahoo wants a browser-like one.
     headers = {"User-Agent": UA} if "yahoo" in url else {}
