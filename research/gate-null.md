@@ -1618,6 +1618,28 @@ W73, W99), all six killed by their replications; family bar p < 0.10 / 137 = 0.0
 mechanism. The post-2008 Canadian cell is noted only, no lane (a search after a fail). Record
 `r99-1.md`.
 
+## Count after W106 and R106 (money-growth-1, 2026-12-08; on `main` after R99 (r99-1, #405); desktop run; W106 new, R106 one gate, lead's call)
+
+W106 `money-growth` (F1 waived by the lead for this information-class lane: French Mkt-RF of
+month m+2 on US M2 12-month growth minus its previous 120 months, as known from the Philadelphia
+Fed real-time M2 vintages (the Board's H.6 numbers); controls c12, c1, rv; NW 2; 529 monthly rows
+1981-08 .. 2025-08; predicted b > 0) **fails**: t +0.08; rank 10 of 41 shifted (median -0.43, SD
+0.75) and 25 of 41 IAAFT (gating, acf1 0.971, end gap 1.13; phase 20 shown); regime lines no
+flag; without 2020-03 .. 2021-12 -1.11. R106 (JST broad money growth minus its previous ten years,
+15 countries other than the US, outcome year t+2, W39's pooled design; 1,095 country-years,
+outcome years 1925-2020 without 1939-1946) **clean kill**: t -1.09 against predicted b > 0, rank
+32 of 41 shifted, bootstrap p 0.870. Download 0.72 MB (Philadelphia Fed); no FRED / ALFRED file;
+no Yahoo request. The Philadelphia Fed Real-Time Data Set is an allowed vintage source (its own
+product under its own terms, research use; not FRED content). The card proposed W106 new and R106
+no gate; lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W106 new
+(money growth as a priced liquidity state; distinct from W99's bank-portfolio composition and
+W51's credit cycles), R106 one gate (no mechanism), as R64 ("Count after R64": 82 gates, main's
+81 plus R64) and R99: +1 mechanism, +2 gates. **138 mechanisms, 29 tested by a strategy, none
+passed; 105 gates (main's 103 after R99, plus W106 and R106), six kill-only passes (W32, W36,
+W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 / 138 =
+0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
+noted only. Record `money-growth-1.md`.
+
 ## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391) and #408; desktop run; proposed new, the lead decides)
 
 W105 `policy-surprise-drift` (market-implied policy surprises, a new input class; wide-11's F1
@@ -1634,7 +1656,7 @@ mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passe
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
 0.00072.** Record `policy-surprise-1.md`.
 
-## Count after W110 (fed-text-1, 2026-12-08; on `main` after R99 (r99-1, #405), with W105 as proposed in #410; desktop run; proposed under W105's mechanism, the lead decides)
+## Count after W110 (fed-text-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411), with W105 as proposed in #410; desktop run; proposed under W105's mechanism, the lead decides)
 
 W110 `fed-text-tone` (central-bank text, a new input class; wide-11's F1 waived by the lead for
 information-class lanes, channel on the card; F2 not waived): the 20-year constant-maturity par
@@ -1649,6 +1671,6 @@ cells all abs(t) <= 1.39. Post hoc: backward-shifted windows (the weeks before t
 give t down to -5.1: the tone follows the bond's earlier move; for a dose fixed at a date,
 backward shifts are not a null (a lesson for later text cards; the verdict does not depend on it).
 Downloads 15 MB; no Yahoo request; no FRED. Proposed: W110 under W105's mechanism (policy-news
-drift). **As proposed, with W105 new: 138 mechanisms, 29 tested by a strategy, none passed; 105
-gates (main's 103 after R99, plus W105 and W110), six kill-only passes, all six killed by their
-replications; family bar p < 0.10 / 138 = 0.00072.** Record `fed-text-1.md`.
+drift). **As proposed, with W105 new: 139 mechanisms, 29 tested by a strategy, none passed; 107
+gates (main's 105 after W106 and R106, plus W105 and W110), six kill-only passes, all six killed
+by their replications; family bar p < 0.10 / 139 = 0.00072.** Record `fed-text-1.md`.

@@ -99,13 +99,13 @@ run pushed 3a8b63f8 (05:23 UTC); the one real run 05:23 UTC. Numbers:
 
 ## Tries and counting
 
-- `research/tries.md`: pick note (01:16), the gate row and a count note (this record's time).
+- `research/tries.md`: pick note (01:16), the gate row and a count note (05:25), and a count note after merging main (superseding the 05:25 one).
 - **Proposal (the lead decides):** W110 under W105's mechanism, "policy-news drift" (if W105 is
   counted new; with `ann-1`'s mechanism if W105 goes there; a new mechanism "central-bank text
-  tone" only if W105 is not merged). On `main` after R99 (#405): 137 mechanisms, 103 gates. With
-  W105 as #410 proposes and W110 under it: **138 mechanisms, 29 tested by a strategy, none
-  passed; 105 gates, six kill-only passes, all six killed by their replications; bar 0.10 / 138
-  = 0.00072** (W106-W109 pending in other PRs; recount at merge).
+  tone" only if W105 is not merged). On `main` after W106 and R106 (#411): 138 mechanisms, 105
+  gates. With W105 as #410 proposes and W110 under it: **139 mechanisms, 29 tested by a
+  strategy, none passed; 107 gates, six kill-only passes, all six killed by their replications;
+  bar 0.10 / 139 = 0.00072** (W107-W109 pending in other PRs; recount at merge).
 
 ## Follow-ups
 

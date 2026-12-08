@@ -7,9 +7,20 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 
 - Every lane branches from current `main` and opens a PR to `main`. No lane on an unmerged lane.
 - The GrimsTrade lead merges (rebase; a merge commit for long-diverged branches) when the checks
-  pass and a fresh review agent finds no required fix. Changes to the daily runner, scoreboard or
-  workflows also need a passing dry run of the daily job
-  (`uv run python -m grimstrade.run_daily --root <copy of paper-trail>`, then `--intraday <dir>`).
+  pass and a fresh review agent finds no required fix.
+- **Runner merge rule** (CoS 2026-12-08; replaces every fixed clock window, such as "no merge
+  03:50-05:00 UTC" or "21:30-22:30 UTC"). For PRs that touch the daily runner, scoreboard,
+  workflows or gate tooling: (1) a passing dry run of the daily job
+  (`uv run python -m grimstrade.run_daily --root <copy of paper-trail>`, then `--intraday <dir>`;
+  never push the copy) and a fresh review; (2) never merge while a daily run is queued or in
+  progress (`gh run list --workflow daily.yml --limit 1`); (3) prefer merging soon after a
+  scheduled run finished; if today's run has not started and it is 02:30-04:30 UTC, wait for it
+  (GitHub creates a late scheduled run only when it starts, so an overdue slot does not show in
+  (2); today's run has happened once the newest scheduled run's `createdAt` is after 22:30 UTC
+  yesterday: `gh run list --workflow daily.yml --event schedule --limit 1 --json createdAt`); (4)
+  after any such merge, check that the next scheduled run succeeds and paper-trail's
+  new rows look sane; revert at once if not. Why: `daily.yml` (cron 22:30 UTC) starts late and
+  irregularly, 02:01-06:13 UTC on 22 of 26 slots and up to 23 h late (`research/eng-latecron-1.md`).
 - Research records land when the result is written, negative ones too.
 - Never: push to `main` or `paper-trail`, rewrite `main`, delete a lane branch (the tries
   register counts branches).
@@ -1824,6 +1835,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     is decided (DECISIONS 2026-12-07); drop it from the owner list when folding #396, and word
     the start as "from its first decision with an active sigma" (SUMMARY now says "first active
     month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
+- DONE money-growth-1 (WIDER, PR #411; `research/money-growth-1.md`): money supply as a gate
+  (owner theme; inputs-map-1 sketch 4; F1 waived by the lead). W106 `money-growth` (US M2 12-month
+  growth minus its previous ten years, as known from the Philadelphia Fed real-time vintages, the
+  Board's H.6 numbers; French Mkt-RF of m+2; predicted b > 0): t +0.08, ranks 10/41 shifted and
+  25/41 IAAFT: FAIL. R106 (JST broad money, 15 countries other than the US, outcome t+2): t -1.09,
+  wrong sign, rank 32/41: clean kill. Real time cannot reach the sketch's 1959-1993 gating years
+  (first usable vintage 1973Q1); those years are shown cells only. No FRED / ALFRED file
+  (fred-exit-1); download 0.72 MB. Card's counting: W106 new, R106 no gate (reviewer options
+  W99's or W51's).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the
+    Philadelphia Fed Real-Time Data Set is an allowed vintage source (its own product under its
+    own terms, "may be used for informational, educational, and research purposes only"; not
+    FRED content); W106 counted new (money growth as a priced liquidity state; distinct from
+    W99's bank-portfolio composition and W51's credit cycles); R106 counts as one gate, as R64
+    and R99. On main after #405 (R99; 137 / 103): 138 mechanisms, 29 tested by a strategy, 105
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 138 = 0.00072
+    (add #410's gate if it merges first).
+  - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
+    noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
+
 - DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
   `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
   par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
@@ -1885,6 +1916,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
 
+- DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
+  `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
+  unchanged, runner and workflow unchanged): late starts of `daily.yml` keep the record honest
+  (decision stamped with the real start, bars closed by then, fills at the first open after; 0 of 48
+  late lines differ when re-run). Crypto: same bar and same fill for any start 00:15-24:00 UTC the
+  next day. ETFs: a start after 13:30 UTC fills a session late; after ~21:15 it also sees the next
+  ETF close. Of 26 slots, 2 fell outside the 00:15-13:30 window (12-02 17:41, 12-03 21:40): the
+  ETF close of 12-02 was never decided on. Replay against 03:30 starts: 8 of 12 books 0.0 bp,
+  equal_weight +16.4, sixty_forty -2.3, mean |diff| 1.6 bp. `concurrency` (group daily, no
+  cancel-in-progress) is already set; a slot that meets the next one makes it skip (no new data),
+  never decide twice. Merge rule (1)-(4) put into "Rules since 2026-11-24" above.
+  - DEEPER (engineering, after the runner stops asking Yahoo): a second cron entry inside
+    00:15-13:30 UTC plus a fixed information cut (bars closed by 00:15 UTC of the run's day) in
+    `run_daily` and `reconcile.check_lines`, one PR with tests and a DECISIONS entry
+    (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
+    about 1.6 bp.
+
 - DONE fed-text-1 (WIDER, new input class: central-bank text; PR #420; `research/fed-text-1.md`;
   F1 waived by the lead): (A) calendar of FOMC statements (247, 1994-2026) and minutes (270)
   dated by real release (statements by release URL date; minutes by the Board's own
@@ -1894,7 +1942,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   statements (fixed word list on the card, no language model) against the 20-year par bond
   excess return over days +2..+20: **fails**, t -0.01, ranks 37/41 and 27/41; shown cells abs(t)
   <= 1.39. Post hoc: the tone follows the bond's move in the weeks before the statement.
-  Proposal: W110 under W105's mechanism; with W105 new 138 / 105 / 0.00072.
+  Proposal: W110 under W105's mechanism; on main after #411 with W105 new: 139 / 107 / 0.00072.
   - Lesson (for any text-dose card): backward-shifted placebo windows are not a null for a dose
     fixed at a date; use forward shifts beyond the true window or same-weekday draws.
   - WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
