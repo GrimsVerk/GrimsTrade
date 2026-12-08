@@ -868,7 +868,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     series (listed Federal securities), start date checked; agent (allowed), BoE daily GLC
     archive (39.4 MB).
 - DONE fraud-revelation-1 (WIDER, PR #477; `research/fraud-revelation-1.md`): gate `fraud-revelation`,
-  id W-new (the lead assigns and counts; card: new mechanism). SEC AAERs (year-on-year three-month
+  W119 (lead's call: new mechanism, trust shock from fraud revelation). SEC AAERs (year-on-year three-month
   count ratio, publish-date dated, SEC list fetched with the project contact) vs French Mkt-RF of
   m+2: FAIL, t -1.89 against the predicted b > 0, rank 41/41 earlier-dose calendars; all cells
   negative (post hoc, not a finding). Follow-up (DEEPER, low value): date frauds by first public

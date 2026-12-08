@@ -1866,18 +1866,8 @@ W111. Review re-ran R111 from cache: identical output.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | W115 `lending-standards` (lending-standards-1, card label `WLS`; counted as a new mechanism, bank credit supply as a cash-flow signal, lead's call: no earlier gate tests lending standards or credit supply, and W39 (bank equity capital) and W38 (consumption) are other mechanisms; +1 gate, +1 mechanism; count section left to the summary lane) | joint earlier-dose calendars k = 8..47 quarters (40, both countries shifted together); joint block bootstrap (999, blocks of 4 quarters) | not used (earlier only) | pooled US + Japan b -1.02 % per SD, DK t -1.31 (predicted < 0), calendar rank 2 of 41, bootstrap p 0.113 | no: t above -2 and bootstrap p above 0.049 (pass needs all four); review re-ran it from cache, identical |
-## Gate W-new (lead assigns): `fraud-revelation` (fraud-revelation-1, 2026-12-08; gate row only, no count section; the lead assigns the id, classifies and recounts)
+## W119 `fraud-revelation` (fraud-revelation-1, #477, 2026-12-08)
 
-W-new `fraud-revelation` (white-collar criminology x trust; Povel, Singh and Winton 2007;
-Giannetti and Wang 2016): French Mkt-RF of month m+2 (row m entering at the end of m+1) on
-D(m) = ln(1 + A3(m)) - ln(1 + A3(m-12)), A3 = SEC Accounting and Auditing Enforcement Releases
-published in months m-2 .. m (the SEC's own list, publish-date dated, 3,277 events to 2025-08,
-coverage from 2000-01); controls c12, c1, rv; NW 2; 191 monthly rows 2009-10 .. 2025-08; the
-protocol's earlier-dose calendars k 25 .. 103 months (earlier only); predicted b > 0. **Fails**:
-b -1.30 per unit (-0.59 % per SD), t -1.89 against the predicted sign; rank of t 41 of 41
-earlier-dose calendars (shifted median -0.08, SD 0.88); IAAFT 40 and phase 41 of 41 shown (acf1
-0.707, not gating); regime line at 2017-03 no flag; rule (b) out of scope (1-month outcome, acf1
-0.70, no row before 2009). Cells all negative: 12 months -2.06, litigation releases -0.96, no
-controls -2.00, all rows 2001-03 .. -1.11. The opposite sign is post hoc, not a finding. Could the
-verdict flip? No: wrong sign. No replication fixed. Card proposes a new mechanism (trust and
-participation shock). Record `fraud-revelation-1.md`.
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W119 `fraud-revelation` (fraud-revelation-1, card label W-new; counted as a new mechanism, a trust shock from fraud revelation, lead's call: no earlier gate reads a fraud, enforcement or trust series; +1 gate, +1 mechanism; count section left to the summary lane) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (not gating, acf1 0.707; phase shown) | not used (earlier only) | b -0.59 % per SD (SEC AAER year-on-year three-month count ratio, publish-date dated), NW t -1.89 (predicted > 0), rank 41 of 41; IAAFT rank 40, phase 41 (shown) | no: wrong sign, t and rank; the opposite tail is post hoc, not a finding; no replication fixed; review re-ran it from cache, identical |

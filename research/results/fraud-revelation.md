@@ -1,4 +1,4 @@
-# W-new `fraud-revelation` (fraud-revelation-1; card `cards/fraud-revelation-1.md`)
+# W119 `fraud-revelation` (fraud-revelation-1; card `cards/fraud-revelation-1.md`)
 
 Code `research/lib/fraudrev1.py`, one real run. Inputs: SEC AAER list pages and litigation release pages (cached under `<cache>/sec/fraud-revelation-1/2026-12-08/`, downloaded 2026-12-08; source: U.S. Securities and Exchange Commission) and cached French factors (no Yahoo file).
 
@@ -12,7 +12,7 @@ Code `research/lib/fraudrev1.py`, one real run. Inputs: SEC AAER list pages and 
 - gate rows 191 (2009-10 .. 2025-08); rows with all 40 shifted doses defined 191
 - corr(dose, c12) -0.117, corr(dose, rv) -0.056 on gate rows
 - rho_k: 25: -0.07, 27: +0.00, 29: -0.11, 31: -0.23, 33: -0.10, 35: +0.11, 37: -0.06, 39: -0.12, 41: -0.00, 43: +0.11, 45: +0.19, 47: +0.03, 49: +0.12, 51: +0.18, 53: +0.16, 55: +0.08, 57: -0.17, 59: -0.08, 61: -0.02, 63: -0.14, 65: -0.13, 67: -0.06, 69: +0.01, 71: -0.13, 73: -0.17, 75: +0.07, 77: -0.02, 79: -0.06, 81: -0.00, 83: +0.01, 85: +0.10, 87: -0.05, 89: +0.14, 91: +0.14, 93: +0.07, 95: +0.12, 97: -0.02, 99: +0.01, 101: -0.01, 103: -0.00
-- regime, cut 2017-03-01: W-new regime check: dose from-2017-03-01 shift -0.13 SD, outcome -0.01 SD, r_break +0.000; favours b > 0, predicted b > 0: no flag.
+- regime, cut 2017-03-01: W119 regime check: dose from-2017-03-01 shift -0.13 SD, outcome -0.01 SD, r_break +0.000; favours b > 0, predicted b > 0: no flag.
 - smoothing screen (fraud-revelation): n 293, acf1 +0.05, acf2 -0.09, VR(6) 0.53, zero share 0.01, class raw (-)
 - rule (b) helper, gate (h 1; out of scope by its text): out of scope (monthly 1-month outcome (sized on 3 and 12; stays on SQ-both); dose acf1 0.696 < 0.9; 0 / 191 rows before / from 2009-01-01 (needs 24 a side)); acf1 0.696; Delta_x +nan, Delta_y +nan; break none; STEP False; FLAG False; verdict out of scope
 

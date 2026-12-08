@@ -1,10 +1,11 @@
-# fraud-revelation-1: do the SEC's published accounting-fraud actions forecast the US market? Gate `fraud-revelation` (id W-new, the lead assigns)
+# fraud-revelation-1: do the SEC's published accounting-fraud actions forecast the US market? Gate `fraud-revelation` (W119)
 
 **Verdict: FAIL. More AAERs than a year earlier were followed by a lower, not higher, market
 excess return (t -1.89 against the predicted b > 0). The trust-shock premium is not seen in
 2009-2025. Post hoc, the opposite sign proves nothing.**
 
 Lane `fraud-revelation-1` (desktop lead 2, 2026-12-08; ideas-triage-1 CARD-NEXT #4; wide-24 Q8).
+Gate **W119** (label `W-new` on the card; the lead assigned the number at review).
 Card `research/cards/fraud-revelation-1.md`, pushed in e35dd23 at 17:14:24 UTC before any
 release list was downloaded. Amendment 1 (coverage rule, litigation pages; written after a
 coverage print, before any dose or market number) pushed in b196651 at 17:24:03 UTC. The
@@ -41,7 +42,7 @@ FAIL on the sign, on t >= +2 and on the rank. The true t is the most negative of
 calendars. Read as the other tail, that would be p about 1/41 = 0.024. That is post hoc and far
 from the family bar 0.10 / 141 = 0.00071. It is not a finding.
 
-Shown cells (not gating, all the same sign as the gate):
+Shown cells (not gating, all the same sign as the gate; post hoc, not a finding):
 
 1. Horizon 12 months, NW 12: t -2.06, n 180.
 2. Litigation releases instead of AAERs (11,584 events; M0 1997-01): t -0.96.
@@ -61,8 +62,8 @@ S-null kill applies only to panels and is not used here.
 
 **Effective N**: the 191 monthly rows are not 191 independent events. The AAER flow has a few
 regimes: the post-2001 wave (before the gate rows), the 2007-2011 high level, the 2012-2022
-plateau, and the 2024-2025 collapse. A t near -2 rests on a handful of swings. Post hoc and
-untested: the 2025 collapse to 16 AAERs, during a rising market, may carry much of the negative
+plateau, and the 2024-2025 collapse. A t near -2 rests on a handful of swings. **Post hoc and
+untested:** the 2025 collapse to 16 AAERs, during a rising market, may carry much of the negative
 sign. Checking that would be a new look and is not done here.
 
 ## Data and access
@@ -82,14 +83,16 @@ sign. Checking that would be a new look and is not done here.
 - Market data: cached French factors (`snaps.FRENCH_PIN`). No Yahoo request or file, and no P0,
   P2 or P8 input.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call at review)
 
-Proposed: a new mechanism (trust and participation shock from revealed corporate fraud) and
-one gate, id W-new for the lead to assign. The count carried in from `main` at launch is 141
-mechanisms, 30 tested by a strategy, none passed; 112 gates; bar 0.10 / 141 = 0.00071. As
-proposed this becomes 142 mechanisms and 113 gates, with the bar at 0.10 / 142 = 0.00070. No
-count section was written. The lead recounts. When main was merged (c8ef033), W113, W114 and
-W115 had been added by other lanes, so these numbers are already stale.
+The card proposed a new mechanism (trust and participation shock from revealed corporate fraud).
+**Lead's call: W119 is +1 gate and +1 new mechanism, a trust shock from fraud revelation.** The
+review searched `research/` for fraud, enforcement and trust: no earlier gate reads such a
+series (`fraud-revelation` was only an idea row, parked for data by wide-24, wide-44 and
+wide-46; the related `crackdown-shock` idea was never gated). The count section is left to the
+summary lane; `gate-null.md` gets only the W119 gate row. At launch main stood at 141
+mechanisms and 112 gates; W113-W118 were taken by other lanes while this one ran, so the lead
+recounts on main.
 
 ## Follow-ups (not done; listed only)
 

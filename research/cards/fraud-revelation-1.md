@@ -202,3 +202,10 @@ Changes (mechanical; no window, sign, horizon, control, calendar or threshold ch
 2. Litigation releases (shown cell 2): the archive parser reads tags case-blind; for the
    redirected 2007-2019 years the remaining pages (`...litigation-releases?year={YEAR}&month=All&page=N`,
    N = 1 .. the pager's last, 42 pages) are fetched at the same pace and parsed as the new list.
+
+## Review note (after the run; the card above is unchanged)
+
+`W-new` on this card is gate **W119** (number assigned by the lead at review, 2026-12-08),
+counted as a new mechanism (a trust shock from fraud revelation; no earlier gate reads a fraud,
+enforcement or trust series). Amendment 1's header time "about 17:35 UTC" is wrong: it was
+committed and pushed at 17:24 UTC (b196651), before any dose or market number.

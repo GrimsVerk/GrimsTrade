@@ -1,5 +1,5 @@
-"""Lane fraud-revelation-1, gate `fraud-revelation` (id W-new, the lead assigns; card pushed
-before any count: research/cards/fraud-revelation-1.md).
+"""Lane fraud-revelation-1, gate `fraud-revelation` (id W119, assigned by the lead at review;
+card pushed before any count: research/cards/fraud-revelation-1.md).
 
 French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing) on
 D(m) = ln(1 + A3(m)) - ln(1 + A3(m-12)), A3 = the number of SEC Accounting and Auditing
@@ -230,7 +230,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         first = min(d) + max(shifts)
     spec = Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=first, last=LAST)
     rows = build(mkt, daily, spec)
-    g = Gate("W-new", "fraud-revelation", rows, d, SEED, shifts, spec, +1, m_label,
+    g = Gate("W119", "fraud-revelation", rows, d, SEED, shifts, spec, +1, m_label,
              lambda m: m_end(m + 1))  # fmt: skip
 
     def rule_b(rr: Mapping[int, tuple[float, dict[str, float]]], dose: Mapping[int, float],
@@ -255,7 +255,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     RESULTS.mkdir(exist_ok=True)
     if DRY:
         out = ["# fraud-revelation-1 dry run (events, dose, nulls, regime line, screen; no "
-               "dose-outcome fit)", "", "## W-new `fraud-revelation`", "",
+               "dose-outcome fit)", "", "## W119 `fraud-revelation`", "",
                *[f"- {x}" for x in head], ""]  # fmt: skip
         (RESULTS / "fraud-revelation-1-dry.md").write_text("\n".join(out))
         print("\n".join(out))
@@ -281,7 +281,7 @@ def main() -> None:  # pragma: no cover - needs the cache
              f"{cell(g, build(mkt, daily, spec_all), spec=spec_all)}")  # fmt: skip
     c.append(f"7. without 2001-10 .. 2004-12: {cell(g, keep(rows, 0, 10**9, WAVE))}")
     sq = bool(r["pass"])
-    title = "# W-new `fraud-revelation` (fraud-revelation-1; card `cards/fraud-revelation-1.md`)"
+    title = "# W119 `fraud-revelation` (fraud-revelation-1; card `cards/fraud-revelation-1.md`)"
     out = [title,
            "", "Code `research/lib/fraudrev1.py`, one real run. Inputs: SEC AAER list pages and "
            "litigation release pages (cached under `<cache>/sec/fraud-revelation-1/2026-12-08/`, "
