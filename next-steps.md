@@ -1772,9 +1772,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   "monthly from 1947" was wrong: monthly only from 1981 (gate rows 1990-08 .. 2025-08). BLS
   fetched as bulk flat files (167 KB) with the project contact read only from
   `<private_dir>/contact.toml`; a test checks a dummy contact never appears in output, logs,
-  files or errors. Proposed under W96's mechanism (reviewer option new): 137 / 103 / 0.00073 on
-  main after #394. Follow-ups: none for this mechanism; the contact helper in
-  `research/lib/strike1_fetch.py` can move to `src/grimstrade/` for SEC EDGAR (insider-tell).
+  files or errors. Card's counting proposal: under W96's mechanism (reviewer option new).
+  Follow-ups: none for this mechanism; the contact helper in `research/lib/strike1_fetch.py` can
+  move to `src/grimstrade/` for SEC EDGAR (insider-tell).
+  - Lead's call (Desktop lead 2026-12-07, after review, reversible by the owner): W108 counted
+    under W96's mechanism (labour's claim on output as a priced risk), 0 mechanisms, +1 gate. On
+    main after #394 (137 mechanisms, 102 gates; #405, #410, #411, #412 not yet merged): 137
+    mechanisms, 29 tested by a strategy, 103 gates, six kill-only passes (W99 pending R99), bar
+    0.10 / 137 = 0.00073.
 
 ## Lane queue (each from `main`)
 

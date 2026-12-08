@@ -77,14 +77,17 @@ Reading: in the US since 1990, major work stoppages carry no information about n
 market excess return beyond its own past; the long annual series (from the 1950s strike waves)
 does not rescue it. The guess on the card (t between -1 and +1.5, P(pass) 3%) held.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call)
 
-**W108 under W96's mechanism** (labour's claim on output as a priced risk: W96 the share paid,
-W108 the conflict over it). Reviewer option: new (labour-conflict / distribution risk, Danthine
-and Donaldson 2002). On main after merging #394 (wide-62: W103, W104) before the PR was
-marked ready: 137 mechanisms, 102 gates. As proposed: **137 mechanisms, 29 tested by a strategy,
-none passed; 103 gates, six kill-only passes (unchanged); bar 0.10 / 137 = 0.00073** (if new:
-138, 0.00072). Gates W105-W107 of other lanes may land first; the lead recounts.
+The card proposed **W108 under W96's mechanism** (labour's claim on output as a priced risk: W96
+the share paid, W108 the conflict over it); reviewer option new (labour-conflict / distribution
+risk, Danthine and Donaldson 2002). **Lead's call after review (Desktop lead 2026-12-07, reversible
+by the owner): W108 counted under W96's mechanism, +1 gate, no new mechanism.** Recounted on the
+merged head (current `main` after #394, #395, #396; none of #405 R99, #410 W105, #411 W106, #412
+W107 merged yet): main has 137 mechanisms, 102 gates; after W108: **137 mechanisms, 29 tested by
+a strategy, none passed; 103 gates, six kill-only passes (W32, W36, W45, W53, W73, W99), five
+killed by their replications, W99 pending R99; bar 0.10 / 137 = 0.00073.** Whichever of #405,
+#410, #411, #412 merges after this PR recounts on top of it.
 
 ## Follow-ups
 
