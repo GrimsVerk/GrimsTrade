@@ -1891,6 +1891,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
+- **bsv-bar-1 DONE (PR #416)**: BSV global factor premia 1800-2016 (24 class premia + 6 MA
+  composites, cached by data-wide-3) against BSV's own same-instrument Trend in the bar's
+  difference form, net of stated cost priors. 28 candidates, **none passes the pick bar**; 23 of
+  25 single premia have d < 0, 20 are strong cleaner negatives (d + 1.645 SE < 0).
+  `trend-plus-styles-ew` (equal weight of trend and all styles) is **near**: z +3.80 (mechanism
+  bar 3.18, pick 4.72), positive in both sub-samples, but z 4.72 needs costs under 0.48x the
+  priors and 3.18 fails above 1.33x; without seasonality z +3.49 (post hoc). Counting proposal:
+  BAB a new mechanism (138 / 30 tested / 103 gates / 0.00072), lead decides. Record
+  `research/bsv-bar-1.md`. Follow-ups: (a) WIDER "trend plus diversified styles" on tradable
+  series against the repo's `tsmom12` with measured turnover; (b) DEEPER measured turnover for
+  the rebuildable BSV signals (carry, trend) to replace the cost priors; (c) DEEPER overlap of
+  BSV post-1926 premia with `xs-century-1`'s book. Reads `snaps.DW3_BSV_PIN` (#401).
 
 ## Lane queue (each from `main`)
 
