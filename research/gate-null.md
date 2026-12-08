@@ -62,8 +62,8 @@ shows how wide the real null is:
 | Country's French USD market minus the other French markets, July t+1..June t+2, on the current-account balance (World Bank WDI, % of GDP) minus its own past five-year mean, demeaned by year (usable from 1 July t+1, fixed lag), controls own excess 12/36 months, country dummies, Driscoll-Kraay by year 1 lag, 710 country-years 1977-2023, 21 markets (wide-33, W57) | 20 earlier-dose calendars k = 2..21 years (rank 1 of 21 needed); 40 IAAFT surrogates per market (both gating) | 1.01 | 0% | centred (median +0.17, 5/95% -1.61/+1.33, extremes -1.79/+1.78); IAAFT surrogates SD 1.00, 2%, median +0.12, extremes -1.77/+2.93; dose acf1 0.54; the true t +1.91 is on the wrong side |
 | TLT 4-week return from the close of the first bar >= w + 9 days on ln of the primary dealers' weekly Treasury fails to deliver (NY Fed) minus its mean over the past 52 weeks of the same series segment, four TLT past-return controls, Newey-West 4 lags, 1,021 weeks 2004-03..2025-10 (wide-33, W58) | 40 earlier-dose calendars k = 27..105 weeks (odd); 40 IAAFT surrogates (shown only: dose acf1 0.68) | 0.91 | 12% | **off-centre toward the predicted sign** (median -0.30, 5/95% -2.12/+0.69, extremes -2.44/+0.98: five of the six shifts k 95-105, about two years earlier, past -2); IAAFT surrogates wider, SD 1.45, 18%, extremes -3.19/+3.22; the true t +1.16 is on the wrong side |
 | Country's French USD market (US: commercial database) minus the other 17, twelve months after quarter d, on the one-year real log growth of household disposable income (Dallas Fed IHPD RPDI) from the IHPD release known at d (as-known from 2013Q4, lagged first release hp1102 to 2012Q1; no dose 2012Q2-2013Q3) demeaned across markets, controls own excess 12/36 months, market dummies, Driscoll-Kraay by quarter 6 lags, 3,030 market-quarters 1978-2024, 18 markets (wide-34, W59) | 40 earlier-dose calendars k = 13..52 quarters; 40 IAAFT surrogates per market (both gating) | 1.07 | 10% | median -0.44, but the extremes on the **positive** side (5/95% -1.18/+2.21, max +2.66; k 24-27, six to seven years earlier, all past +2) with rho_k pooled and within inside +-0.09 (not echoes; post hoc corr(t_k, rho_k) +0.40); IAAFT surrogates SD 1.09, 5%, median +0.34, extremes -2.18/+1.98; dose acf1 0.72 (a one-year growth); the true t -0.23 sits in the middle of both |
-| 10-year par bond (end-of-month DGS10) excess over French RF, months m+2..m+13, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W60) | 40 earlier-dose calendars k = 25..103 (odd); 40 phase surrogates (gating; IAAFT shown) | 1.13 | 17% | **off-centre against the predicted sign** (median -0.97, 5/95% -2.11/+1.73, extremes -2.61/+2.50; k 25-27 at +2.5 share about 95 of the 120 window months, rho_k +0.26/+0.23, partly echoes); phase surrogates SD 1.24, 10%, median -0.14; IAAFT SD 1.44, 15%, max +4.56; dose acf1 0.88; the true t -0.62 is on the wrong side |
-| French Mkt-RF months m+2..m+13 on the lag-1 autocorrelation of weekly ln initial claims (ICSA, 2026-12-02 vintage) around a linear trend in the last 52 weeks released by the end of m+1, minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W61) | 40 earlier-dose calendars k = 25..103 (odd); 40 IAAFT surrogates (gating; phase shown) | 1.17 | 7% | centred (median +0.13, 5/95% -1.79/+1.84, extremes -2.13/+2.34); IAAFT SD 1.02, 7%, median -0.19; phase SD 1.23, 5%; dose acf1 0.87; the true t +0.69 sits inside both |
+| 10-year par bond (end-of-month H.15 RIFLGFCY10_N.B) excess over French RF, months m+2..m+13, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly CPI-U inflation over 120 months minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W60) | 40 earlier-dose calendars k = 25..103 (odd); 40 phase surrogates (gating; IAAFT shown) | 1.13 | 17% | **off-centre against the predicted sign** (median -0.97, 5/95% -2.11/+1.73, extremes -2.61/+2.50; k 25-27 at +2.5 share about 95 of the 120 window months, rho_k +0.26/+0.23, partly echoes); phase surrogates SD 1.24, 10%, median -0.14; IAAFT SD 1.44, 15%, max +4.56; dose acf1 0.88; the true t -0.62 is on the wrong side |
+| French Mkt-RF months m+2..m+13 on the lag-1 autocorrelation of weekly ln initial claims (ETA 539 initial claims SA, 2026-12-02 vintage) around a linear trend in the last 52 weeks released by the end of m+1, minus its past 60-month mean, controls c12, c1, rv, Newey-West 12 lags, 405 months 1991-2024 (wide-35, W61) | 40 earlier-dose calendars k = 25..103 (odd); 40 IAAFT surrogates (gating; phase shown) | 1.17 | 7% | centred (median +0.13, 5/95% -1.79/+1.84, extremes -2.13/+2.34); IAAFT SD 1.02, 7%, median -0.19; phase SD 1.23, 5%; dose acf1 0.87; the true t +0.69 sits inside both |
 | Equal-weight JST world equity excess over bills (16 markets, drop list of jst-gates-1) of year t+2 on the Kuramoto order parameter of 17 countries' causal growth-cycle phases (JST `rgdpmad`) of year t, controls Y(t+1), world GDP growth of t, mean `eq_dp`, Newey-West 2 lags, 69 annual rows, dose years 1950-2018 (wide-36, W62) | 40 earlier-dose calendars k = 3..42 years; 40 IAAFT surrogates (shown only: dose acf1 0.42; phase shown too) | 1.11 | 5% | centred-to-positive (median +0.37, 5/95% -1.70/+1.76, extremes -2.12/+3.08 at k 20); IAAFT SD 1.32, 10%, median -0.28 (a guess: the dose ends on the 2020 spike, which IAAFT draws may move to one extreme year); phase SD 0.98, 2% |
 | Country's 10-year government bond (publisher A monthly-average yield, par-bond rebuild) excess over the local 3-month rate minus the other countries' mean, months m+3..m+14, on the DFA-1 (Hurst) exponent of trailing-seasonally-adjusted monthly BIS CPI inflation over 120 months minus its own past 60-month mean, demeaned across countries, controls own relative excess 12/36 months, country dummies, Driscoll-Kraay by month 18 lags, 2,461 country-months 1991-2024, 7 countries (JP, GB, CH, CA, DE, SE, NO; infl-memory-xc-1, W63, W60's mechanism) | 40 earlier-dose calendars k = 25..103 months (odd); 40 IAAFT surrogates per country (shown only: pooled dose acf1 0.69) | 0.75 | 0% | narrow, leaning slightly against the predicted sign (median -0.42, 5/95% -1.38/+0.91, extremes -1.87/+1.28; k 59-63 at -1.2 to -1.9 with rho_k within inside +-0.05; k 25-33 rho_k +0.12/+0.18); drop Japan 1990-98: median -0.13; IAAFT surrogates SD 1.10, 10%, median 0.00; the true t -0.70 is on the wrong side |
 | JST local equity excess over bills of year s on the market's own relative log return (minus the equal-weight cross-section) over years s-4..s-1, year and market dummies, Driscoll-Kraay 2 lags, 1,056 market-years, 16 markets, outcome years 1884-1977 (wide-37, W64) | 1,000 calendar-year permutations of the whole 1880-1977 excess-return matrix (gating; keeps each year's cross-section and the market-dummy bias) | 1.16 | 16% (15% one-sided, t <= -2) | **off-centre toward the predicted sign** (mean t -0.84, 5% -2.84; null b mean -0.022, the market-dummy small-sample bias of a 4-year own-return block); permuted panels keep a median 531 of the 1,056 rows (the war years scatter); the true t -0.54 sits at the 59th percentile; post-review null with the war gaps kept (median 812 rows): SD 1.07, 5% -2.65, 14.3% one-sided, true t at pct 59.5 |
@@ -675,8 +675,8 @@ market, the lag-1 autocorrelation of weekly ln initial claims around a linear tr
 52 released weeks, minus its past 60-month mean, read as a persistence premium; French Mkt-RF
 months m+2..m+13; 405 months 1991-2024) **fails**: b +6.35% per unit (SD 0.180), NW t +0.69,
 rank of t 16 of 41 earlier-dose calendars and 6 of 41 IAAFT surrogates (phase shown, 11 of 41);
-ICSA screens `raw`; `ICSA` is the 2026-12-02 vintage, not as-known (seasonal factors revised in
-spring 2026), and the unrevised `ICNSA` with a past-only seasonal adjustment gives t -1.05
+ETA 539 initial claims SA screens `raw`; `ETA 539 initial claims SA` is the 2026-12-02 vintage, not as-known (seasonal factors revised in
+spring 2026), and the unrevised `ETA 539 initial claims NSA` with a past-only seasonal adjustment gives t -1.05
 (shown). R61 not run. W60, left unused by wide-34, now names `inflation-memory`. Two new mechanisms and two gate rows: **124 mechanisms, 29
 tested by a strategy, none passed; 59 gates, four kill-only passes (W32, W36, W45, W53), each
 killed by its replication; family bar p < 0.10 / 124 = 0.00081.**
@@ -1322,7 +1322,7 @@ earlier-dose calendars and 27 of 41 phase surrogates (both gating, acf1 0.862; I
 Livermore's binary form -1.58 (noted only); the all-months slope +2.65 has the countercyclical
 premium's sign (a shown cell, not a finding). W83 `slow-variance-load` (multigrid's coarse-grid
 correction / GARCH-MIDAS: ln realised variance of daily Mkt-RF over m+2 .. m+4 on twelve-month
-as-known INDPRO growth, controls rv, rv12, c12, c1, NW 3, 1,020 rows 1940-07 .. 2025-06; predicted
+as-known G.17 IP.B50001.S growth, controls rv, rv12, c12, c1, NW 3, 1,020 rows 1940-07 .. 2025-06; predicted
 b < 0; the first gate with a variance outcome) **fails on the t and the surrogate rank with the
 predicted sign**: b -0.0058 per point of growth, t -1.54; -t rank 1 of 41 shifted (SD 0.97) and 3
 of 41 phase surrogates (both gating, acf1 0.953; IAAFT 5 shown); without controls -3.16, so past
@@ -1449,7 +1449,7 @@ family bar p < 0.10 / 131 = 0.00076.** Record `wide-54.md`.
 ## Count after W90 and W91 (wide-55, 2026-12-07; on `main` after W88, #364; desktop run; W90 under `ts-carry`'s mechanism, W91 new, lead's call)
 
 W90 `hoard-cost` (rheology's yield stress / gold's opportunity cost: gold's next-month return
-ln(G(m+2) / G(m+1)), datahub monthly average, on the as-known real 10-year yield, DGS10 minus the
+ln(G(m+2) / G(m+1)), datahub monthly average, on the as-known real 10-year yield, H.15 RIFLGFCY10_N.B minus the
 P8 vintage CPI y/y; controls c1, c12, v12; NW 2; 608 monthly rows 1975-01 .. 2025-08; predicted
 b > 0) **fails on the sign**: t -0.61; rank 6 of 41 earlier-dose calendars (k 25..103 months; all
 40 shifted t negative, median -1.88) and 34 of 41 phase surrogates (both gating, acf1 0.983, end
@@ -1508,7 +1508,7 @@ of t 36 of 41 earlier-dose calendars (k 25..103 months; shifted median +0.22, SD
 41 phase surrogates (gating, acf1 0.968, end gap 0.78; IAAFT 35 shown); regime line (mid-sample
 cut 2000-01-01) FLAG easy side, 2009 cut no flag. W96 `wage-cover` (plant physiology's
 source-sink ratio / labour-share premium: French Mkt-RF of month m+2 on ln(wages / PCE) of m-1
-minus its trailing 120-month mean, P8 A576RC1 and PCE; controls c12, c1, rv; NW 2; 577 monthly
+minus its trailing 120-month mean, P8 BEA A576RC and BEA DPCERC monthly; controls c12, c1, rv; NW 2; 577 monthly
 rows 1977-08 .. 2025-08; predicted b > 0) **fails**: t -0.00; rank 20 of 41 shifted (median
 -0.20, SD 0.75) and 24 of 41 IAAFT (gating, acf1 0.960, end gap 2.02; phase 17 shown); regime
 line (cut 2001-08-01) no flag, 2009 cut FLAG easy side. No replication fixed for either.
@@ -1532,7 +1532,7 @@ housing cycle as an output-gap meter: French Mkt-RF of month m+2 on ln of the th
 housing starts minus its prior 120-month mean, as known from Philadelphia Fed RTDSM vintages;
 controls c12, c1, rv; NW 2; 529 monthly rows 1981-08 .. 2025-08; predicted b < 0) **fails**:
 t -0.17; rank 36 of 41 shifted (median -0.94, SD 0.76) and 15 of 41 IAAFT (gating, acf1 0.991,
-end gap 1.30; phase 20 shown); permits -0.03, today's HOUST -0.10. No replication fixed for
+end gap 1.30; phase 20 shown); permits -0.03, today's Census NRC starts total SAAR -0.10. No replication fixed for
 either. Downloads 1.8 MB (P8; Philadelphia Fed); no Yahoo request. Lead's call after review
 (reversible by the owner): W97 new (housing-composition risk, Piazzesi, Schneider and Tuzel),
 W98 under W36's mechanism (the output-gap channel). **135 mechanisms, 29 tested by a strategy, none passed; 96 gates (main's 94 plus W97
@@ -1900,6 +1900,12 @@ W111. Review re-ran R111 from cache: identical output.
 |---|---|---|---|---|
 | R114, replication of W114 (sentiment-eu-rep-1, `cards/sentiment-eu-rep-1.md`; W114's design frozen on 16 EC survey countries W114 and the paper never used, JKP USD returns, four controls; one gate, no new mechanism, the lead decides) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, gating kill); rule (b) on the cross-country means (does not act) | not used (earlier only) | t -2.10 (predicted < 0), b -0.36 % a month per SD, rank 1 of 41; joint-null percentile 5.8% (5% quantile -2.15, 95% abs t 2.42) | no: misses the #284 kill condition; **W114 dead**, killed by its replication |
 
+## W124 `beige-book-tone` (beige-book-tone-1, #497, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W124 `beige-book-tone` (beige-book-tone-1, card label "W-new"; number given by the lead, W123 reserved for news-pessimism-day-1; lead's call: NEW mechanism, slow diffusion of real-activity news, +1 mechanism, +1 gate; not W105's policy news (no policy view, activity words only, stocks) and not W36's counter-cyclical premium (opposite sign, level dose); fed-text-1's direction words and counting rule with activity targets fixed on the card, no language model; tone change of the Beige Book national summary vs the previous Book, dated by the Board's printed release day from 1996-10 and the Board's file-name cover date before, first usable close the next session; French Mkt-RF days +2..+20; count section left to the summary lane) | forward-shifted calendars k = +21..+99 (odd, doses carried) and 40 same-weekday draws (seed 13301), both gating | no (a text dose; backward shifts shown as a description only, cell 9) | b +0.344 % per unit of tone, HC1 t +0.42 (predicted > 0), n 334 events 1983-08-10..2025-09-03; rank 13 of 41 shifted calendars, rank 28 of 41 same-weekday draws | no: t and both ranks far from the bar (t >= +2, rank <= 2 in both); rule (b) out of scope; review re-ran it from cache, identical |
+
 ## W112 `cfo-survey` (cfo-survey-1, #462, 2026-12-08)
 
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
@@ -1931,7 +1937,7 @@ W111. Review re-ran R111 from cache: identical output.
 |---|---|---|---|---|
 | W122 `tankan-xc` (tankan-xc-1, card label W-new, gate TK1; W117's design on Japan's TANKAN large-manufacturer business-conditions index as first published; counted under W114's mechanism, lead's call: +1 gate, no new mechanism; entry appended by summary-30: the tries row starts with the label TK1, so the unlisted-gate check does not see it) | earlier-dose calendars (40, on the 443 rows from 1988-02, gating); 1,000 phase surrogates (seed 8112, gating); rule (b) in scope, STEP no, FLAG no, does not act | not used (earlier only) | b -0.33 % a month per SD (predicted < 0), NW t -1.30, rank 19 of 41; phase-null percentile 19.2 (5% quantile -2.62, P(abs t >= 2) 0.197); 527 rows, dose months 1981-02..2024-12, effective N about 44 years | no: fails conditions 2-4 |
 
-## Count after summary-30 (2026-12-08; on `main` 9741d8d4 after #462, #451, #461, #453, #476, #471, #482, #475, #478, #491, #493, #492, #480; reconciliation only, no new gate or try)
+## Count after summary-30 (2026-12-08; on `main` 69d38b18 after #462, #451, #461, #453, #476, #471, #482, #475, #478, #491, #493, #492, #480, #497; reconciliation only, no new gate or try)
 
 Recounted with `research/lib/ledgerconsistency1.py` (#466) on this branch after the entries above.
 Before them the script gave 143 mechanisms, 30 tested by a strategy, 118 gates and seven kill-only
@@ -1939,7 +1945,7 @@ passes on `main` ae7aa417, and listed W112, W114 and W117 as gates with a `tries
 `gate-null.md` entry (the lead's brief named W112 and W114; W117 was missing too). After main
 moved to 9741d8d4, R117 (#491) and R114 (#480) had their entries but W121 (#493) and W122 (#492) had none; the
 script did not list them, because their `tries.md` rows start with the card labels PX1 and TK1,
-not the gate ids. The entries for W112, W114, W117, W121 and W122 are appended above. Classifications are the lead's calls as written in
+not the gate ids. The entries for W112, W114, W117, W121 and W122 are appended above. W124 (#497) merged at review with its own entry above. Classifications are the lead's calls as written in
 each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the R111 section
 (141 mechanisms, 30 tested by a strategy, 112 gates, seven kill-only passes).
 
@@ -1960,18 +1966,19 @@ each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the
 | W122 | #492 (tankan-xc-1) | under W114's mechanism (W117's design on Japan's TANKAN); fails | 146 | 30 | 124 |
 | R114 | #480 (sentiment-eu-rep-1) | replication of W114 under W114's mechanism, one gate; fails, W114 dead | 146 | 30 | 125 |
 | others | #484, #487 and the records, data and engineering PRs since #449 | counts unchanged (#484 is a kill-only robustness run of W114, not a gate; #487 a calibration note, no gate) | 146 | 30 | 125 |
+| W124 | #497 (beige-book-tone-1) | new mechanism (slow diffusion of real-activity news); fails | 147 | 30 | 126 |
 
-**146 mechanisms, 30 tested by a strategy, none passed; 125 gates; nine kill-only passes (W32,
+**147 mechanisms, 30 tested by a strategy, none passed; 126 gates; nine kill-only passes (W32,
 W36, W45, W53, W73, W99, W111, W114, W117), all nine killed by their replications (R32, R36,
-R45, R53, R73, R99, R111, R114, R117); family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z
+R45, R53, R73, R99, R111, R114, R117); family bar p < 0.10 / 147 = 0.00068 (mechanism-bar z
 3.20).** W114 and W117 were one survey-confidence signal; both were killed by their replications
 (R114, R117); W122 (TANKAN, Japan) under the same mechanism fails too. Gate ids W42,
 W52, W67, W92 and W94 are unused; W119 is held for fraud-revelation-1 (#477, not on `main`).
 
-Mechanism list, change since the R111 section: +5, all the lead's calls: survey return
+Mechanism list, change since the R111 section: +6, all the lead's calls: survey return
 expectations (W112), consumer sentiment as a contrarian predictor of country returns (W114; W117
 under it), bank credit supply (W115), corporate rollover risk (W116), partisan risk-aversion
-premium (W121). No mechanism tested by a strategy was added.
+premium (W121), slow diffusion of real-activity news (W124). No mechanism tested by a strategy was added.
 
 N for a new pick: `BAR.md` regenerated on this branch (`uv run python -m grimstrade.register`,
 `register2.py estimate`, then the register again, on the remotes as fetched at the start of the
@@ -1980,9 +1987,9 @@ lane): **N 1,761** (1,195 selectable rows, 9 search rows at their stated N 554, 
 day's gate rows are `note` rows).
 
 Pending, not counted: W119 `fraud-revelation` (#477; the PR's own record says it fails; owner
-action is open on it).
+action is open on it). W123 pending (#495): `news-pessimism-day`, kill-only pass, unreplicated, not on `main` at this recount.
 
-## Verdict table after summary-30 (all 125 gates on `main` 9741d8d4)
+## Verdict table after summary-30 (all 126 gates on `main` 69d38b18)
 
 Appended as ledger-consistency-1 proposal 2 asked (lead's call at #466); the table above at the
 top of this file, the one-row tables and the "Count after" sections stay as written. The first
@@ -2117,3 +2124,4 @@ A row says **pass (kill-only)** only for the nine kill-only passes, all killed.
 | W120 `fed-record-tone` (fed-record-tone-1, card label "W-new"; number given by the lead, W119 held for another PR; counted under W105's mechanism, policy-news drift, as W110 is, lead's call: +1 gate, no new mechanism; fed-text-1's frozen word list on the FOMC Record of Policy Actions 1967-1992, directive's first paragraph, tone change vs the previous release, dated by policy-calendar-1's printed release dates, first usable close the next session; 10-year par bond excess return days +2..+20, a forced deviation from W110's 20-year stated on the card; no language model; count section left to the summary lane) | forward-shifted calendars k = +21..+99 (odd, doses carried) and 40 same-weekday draws (seed 13101), both gating | no (a text dose; backward shifts shown as a description only, cell 13) | b -0.166 % per unit of tone, HC1 t -0.64 (predicted < 0), n 252 events 1967-07-31..1993-02-05; rank 5 of 41 shifted calendars, rank 8 of 41 same-weekday draws | no: t and both ranks far from the bar (t <= -2, rank <= 2 in both); rule (b) out of scope; review re-ran it from cache, identical |
 | W121 `partisan-xc` (partisan-xc-1, card label W-new, gate PX1; counted as a new mechanism, the partisan risk-aversion premium (which side is in power), lead's call: not W27's policy uncertainty nor W41's cabinet-change events; +1 gate, +1 mechanism; entry appended by summary-30: the tries row starts with the label PX1, so ledger-consistency-1's unlisted-gate check does not see it) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, seed 2612, gating); rule (b) out of scope (panel with month effects) | not used (earlier only) | b +0.057 % a month per unit left share (+0.69 % a year; predicted > 0), DK t +0.52, rank 14 of 41; 30.1% of joint-null draws at or above the true t (95% quantile +1.86); 18 countries, 9,225 rows, dose months 1976-01..2022-12 | no: fails conditions 2-4; dead, no re-run |
 | W122 `tankan-xc` (tankan-xc-1, card label W-new, gate TK1; W117's design on Japan's TANKAN large-manufacturer business-conditions index as first published; counted under W114's mechanism, lead's call: +1 gate, no new mechanism; entry appended by summary-30: the tries row starts with the label TK1, so the unlisted-gate check does not see it) | earlier-dose calendars (40, on the 443 rows from 1988-02, gating); 1,000 phase surrogates (seed 8112, gating); rule (b) in scope, STEP no, FLAG no, does not act | not used (earlier only) | b -0.33 % a month per SD (predicted < 0), NW t -1.30, rank 19 of 41; phase-null percentile 19.2 (5% quantile -2.62, P(abs t >= 2) 0.197); 527 rows, dose months 1981-02..2024-12, effective N about 44 years | no: fails conditions 2-4 |
+| W124 `beige-book-tone` (beige-book-tone-1, card label "W-new"; number given by the lead, W123 reserved for news-pessimism-day-1; lead's call: NEW mechanism, slow diffusion of real-activity news, +1 mechanism, +1 gate; not W105's policy news (no policy view, activity words only, stocks) and not W36's counter-cyclical premium (opposite sign, level dose); fed-text-1's direction words and counting rule with activity targets fixed on the card, no language model; tone change of the Beige Book national summary vs the previous Book, dated by the Board's printed release day from 1996-10 and the Board's file-name cover date before, first usable close the next session; French Mkt-RF days +2..+20; count section left to the summary lane) | forward-shifted calendars k = +21..+99 (odd, doses carried) and 40 same-weekday draws (seed 13301), both gating | no (a text dose; backward shifts shown as a description only, cell 9) | b +0.344 % per unit of tone, HC1 t +0.42 (predicted > 0), n 334 events 1983-08-10..2025-09-03; rank 13 of 41 shifted calendars, rank 28 of 41 same-weekday draws | no: t and both ranks far from the bar (t >= +2, rank <= 2 in both); rule (b) out of scope; review re-ran it from cache, identical |

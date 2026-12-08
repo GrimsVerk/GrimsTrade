@@ -95,7 +95,7 @@ def bonds() -> tuple[dict[str, M], dict[str, M], dict[str, M]]:
     y10: dict[str, M] = {}
     y3: dict[str, M] = {}
     us3 = dict(lb.us_short())
-    gs = lx.consecutive(lb.p8v("GS10"))
+    gs = lx.consecutive(lb.p8v("H.15 RIFLGFCY10_N.M"))
     ret["US"] = {
         d: r - us3[xc.add_months(d, -1)] / 1200.0
         for d, r in lx.bond_returns(gs, 10.0, monthly=True)

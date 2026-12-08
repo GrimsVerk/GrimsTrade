@@ -1,6 +1,6 @@
 # combo-2, step 2: commodity proxies in US stock-bond co-falls, 1962-2025 (description)
 
-Card: `combo-2.md`, step 2, "1970s-style co-falls". Not a test and not a try: monthly data, no gym, no costs. Gate at month end: US stocks' (Fama-French market) and a 10-year Treasury's (from P8 DGS10, par bond) 12-month total returns both <= 0; returns of the next month, % a year (mean monthly x 12). Gold: monthly average price, no yield. GSCI: Yahoo `^SPGSCI` (from 1985), a price index; the trend-gated column adds the T-bill to it as the collateral a futures fund earns (DBC's construction), and holds T-bills when the proxy's 12-month change is <= 0. None of these is what DBC earned.
+Card: `combo-2.md`, step 2, "1970s-style co-falls". Not a test and not a try: monthly data, no gym, no costs. Gate at month end: US stocks' (Fama-French market) and a 10-year Treasury's (from P8 H.15 RIFLGFCY10_N.B, par bond) 12-month total returns both <= 0; returns of the next month, % a year (mean monthly x 12). Gold: monthly average price, no yield. GSCI: Yahoo `^SPGSCI` (from 1985), a price index; the trend-gated column adds the T-bill to it as the collateral a futures fund earns (DBC's construction), and holds T-bills when the proxy's 12-month change is <= 0. None of these is what DBC earned.
 
 | Years | Gate months | Stocks | T-bill | Gold | Gold if in trend, else bill | GSCI | GSCI + bill if in trend, else bill | Spells |
 |---|---:|---:|---:|---:|---:|---:|---:|---|

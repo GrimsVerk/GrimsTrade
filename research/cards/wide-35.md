@@ -8,11 +8,11 @@ fluctuation analysis) applied to inflation. Candidate K1 of `research/wide-35.md
 
 ## What was seen before this card (disclosed)
 
-- `CPIAUCNS` (BLS CPI-U, all items, not seasonally adjusted, 1982-84 = 100), P8 vintage
-  2025-11-10, cached by data-long-4 under `data-long-4/<P8V>/2025-11-10/CPIAUCNS.csv`: the
+- `BLS CUUR0000SA0` (BLS CPI-U, all items, not seasonally adjusted, 1982-84 = 100), P8 vintage
+  2025-11-10, cached by data-long-4 under `data-long-4/<P8V>/2025-11-10/BLS CUUR0000SA0.csv`: the
   header and the 1913-01 .. 1915-08 rows (9.7 .. 10.2) were printed. No inflation rate,
   exponent or dose was computed.
-- `DGS10` (daily 10-year constant-maturity Treasury yield), P8 vintage 2025-11-10, cached by
+- `H.15 RIFLGFCY10_N.B` (daily 10-year constant-maturity Treasury yield), P8 vintage 2025-11-10, cached by
   data-long-3: the header and the first two rows (1962-01-02 4.06, 1962-01-03 4.03). Used by
   other lanes for bond returns, never against an inflation-persistence dose.
 - Ken French monthly and daily factors (cached 2026-11-12): RF used by many lanes.
@@ -44,14 +44,14 @@ the shifted placebo calendars use earlier doses only.
 
 ## Data (keyless, cached; no new download)
 
-- **CPI**: `CPIAUCNS`, monthly, 1913-01 on, vintage 2025-11-10, months after **2025-09** cut. The
+- **CPI**: `BLS CUUR0000SA0`, monthly, 1913-01 on, vintage 2025-11-10, months after **2025-09** cut. The
   NSA CPI-U is not revised after release (except rare corrections), so the latest vintage is the
   as-known value. **Dating**: CPI for month m is released in the middle of m+1, so a dose built
   from CPI through m is known at the end of m+1.
-- **Bond**: end-of-month `DGS10` (last daily observation of each month), 1962-01 on; monthly
-  return of a 10-year par bond, `long_x.bond_returns(month_end(DGS10), 10.0, monthly=True)`
+- **Bond**: end-of-month `H.15 RIFLGFCY10_N.B` (last daily observation of each month), 1962-01 on; monthly
+  return of a 10-year par bond, `long_x.bond_returns(month_end(H.15 RIFLGFCY10_N.B), 10.0, monthly=True)`
   (Swinkels 2019 method, data-long-3), in %. Bills: French `RF`, monthly, %. Excess
-  e(t) = bond(t) - RF(t). Daily `DGS10` first differences for the variance control.
+  e(t) = bond(t) - RF(t). Daily `H.15 RIFLGFCY10_N.B` first differences for the variance control.
 - Returns up to **2025-10**.
 - **Smoothing screen** (`research/lib/smoothscreen1.py`) on the new series before the rule:
   monthly log CPI levels, 1962-2025, in four periods (1962-1979, 1980-1999, 2000-2019,
@@ -73,7 +73,7 @@ the shifted placebo calendars use earlier doses only.
   Defined where all inputs are present.
 - **Entry** at the end of m+1. **Outcome** y(m) = e(m+2) + ... + e(m+13), % (twelve months).
 - **Controls**: c12(m) = e(m-10) + ... + e(m+1) (the twelve months to entry); c1(m) = e(m+1);
-  rv(m) = ln of the sum of squared daily `DGS10` changes over months m-1 .. m+1. Constant.
+  rv(m) = ln of the sum of squared daily `H.15 RIFLGFCY10_N.B` changes over months m-1 .. m+1. Constant.
 - **Rows**: m = **1991-01 .. 2024-09** with D, controls and y defined (405 months if all are).
 - **Statistic**: OLS of y on D, c12, c1, rv, constant; t of b with Newey-West (Bartlett) 12
   lags (`gatepower.dk_fit`, as `wide28.fit`); b in % over twelve months per unit of D.

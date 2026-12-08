@@ -50,7 +50,7 @@ No download (0 bytes). Desktop cache, read as they are: wide-44's EIA files
 (`wide-44/eia/2026-12-03/`: WTI contract 1 and 2 daily, weekly crude stocks ex SPR), wide-46's
 Federal Register facet counts (`wide-46/fedreg/2026-12-03/`), French factors snapshot
 2026-11-12 (monthly and daily Mkt-RF); for the optional section only, wide-32's P8 vintage
-`REVOLSL` vintages. No Yahoo file is read. Code `research/lib/shiftwave4.py` (imports
+`G.19 DTCTLR.M` vintages. No Yahoo file is read. Code `research/lib/shiftwave4.py` (imports
 `shiftwave1`, `wide44`, `wide46`, `wide28`, `wide32`, `gatenull2`; it re-implements
 shift-wave-3's small helpers rather than importing its unmerged module), offline tests
 `tests/test_shiftwave4.py`, pushed before the first run.

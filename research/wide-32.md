@@ -21,7 +21,7 @@ reach P8 and the latest vintage is revised. Both are fixed now:
 
 - **P8 answer scripts** with curl's default User-Agent (robots.txt read
   2026-12-02: P8's vintage CSV allowed, crawl delay 2 s).
-- **P8 vintage holds `REVOLSL` vintages from 1996-12-06.** One P8's vintage CSV request returns up
+- **P8 vintage holds `G.19 DTCTLR.M` vintages from 1996-12-06.** One P8's vintage CSV request returns up
   to **12 vintages** (a first try with 30 per request silently returned 12; refetched). 29
   requests, 3 s apart, gave the series as known on the last calendar day of every month
   1996-12 .. 2025-10, plus 2025-11-30. Its last month was e - 2 in 346 of 347 months (e - 3
@@ -139,7 +139,7 @@ said 0.00087; the gate is kill-only either way). Published effects tested
 after publication: none new (Mian, Sufi and Verner's household-debt result is close but not the
 same dose).
 
-**Data terms.** P8 `REVOLSL` (Federal Reserve G.19, public domain; 29 vintage files,
+**Data terms.** P8 `G.19 DTCTLR.M` (Federal Reserve G.19, public domain; 29 vintage files,
 1.5 MB); P8 `BPBLTT01<CC>Q188S` coverage for 19 countries (publisher A data via P8, 0.1 MB; only
 dates were read); Ken French Data Library factors (cached 2026-11-12). Raw files are in the
 local cache under `wide-32/` (about 1.6 MB); only statistics are committed.

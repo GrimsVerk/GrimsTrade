@@ -279,8 +279,9 @@ listed under "Still open".
   (W118) and the left share of cabinet seats across 18 markets (W121). European business and
   consumer surveys passed kill-only (W114 consumer, W117 industry): **W114 and W117 were one
   survey-confidence signal; both were killed by their replications (R114, R117)** (#480, #491),
-  and Japan's TANKAN survey in the same design failed (W122, #492). Low power is the honest caveat for the daily FOMC designs (#418).
-- **Borrowed ideas: 146 mechanisms counted, 30 tested by a strategy, none passed; 125 gates,
+  and Japan's TANKAN survey in the same design failed (W122, #492); the word tone of the Fed's
+  Beige Book failed too (W124, #497). Low power is the honest caveat for the daily FOMC designs (#418).
+- **Borrowed ideas: 147 mechanisms counted, 30 tested by a strategy, none passed; 126 gates,
   nine kill-only passes, all nine killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -305,7 +306,7 @@ listed under "Still open".
   percentile of a null that redraws all countries together; #461, #482), one signal, as their
   doses correlate +0.65 (#487); R114 on 16 other European countries t -2.10, rank 1, but only
   at the 5.8th percentile of the joint null (#480), and R117 on the same countries t -2.02, rank
-  15 (#491). The first seven passes in 125 gates, each at a rank p near 0.024, are about what
+  15 (#491). The first seven passes in 126 gates, each at a rank p near 0.024, are about what
   chance gives; W114 and W117 were one signal; replication caught every one. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
@@ -491,7 +492,8 @@ listed under "Still open".
   `sentiment-eu` (#461, new), W115 `lending-standards` (#476, new), W116 `maturity-wall` (#471,
   new), W117 `ec-industry` (#482, W114's mechanism) with R117 (#491), W118 (W83's design
   outside the US, #475, W83's mechanism), W120 `fed-record-tone` (#478, W105's mechanism) and
-  W121 `partisan-xc` (#493, new), W122 `tankan-xc` (#492, W114's mechanism) and R114 (#480);
+  W121 `partisan-xc` (#493, new), W122 `tankan-xc` (#492, W114's mechanism), R114 (#480) and
+  W124 `beige-book-tone` (#497, new);
   each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
@@ -502,7 +504,7 @@ listed under "Still open".
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 146 = 0.00068 (`gate-null.md`: "Count after summary-30", recounted with
+  test: p < 0.10 / 147 = 0.00068 (`gate-null.md`: "Count after summary-30", recounted with
   `research/lib/ledgerconsistency1.py`, #466; it supersedes "Current counts (recount-1)", #429,
   and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
@@ -512,9 +514,9 @@ listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-08 (desktop lead, evening, #450-#493)
+## Verdicts of 2026-12-08 (desktop lead, evening, #450-#497)
 
-In plain words: thirteen new tests of borrowed ideas reached `main`. Eleven failed outright. Two
+In plain words: fourteen new tests of borrowed ideas reached `main`. Twelve failed outright. Two
 passed the kill-only gate, both on the European Commission's business and consumer surveys: in
 2006-2025, months of high confidence came before lower stock returns over the next year in 11
 European markets (W114 consumer confidence, W117 industry confidence). They are one signal, not
@@ -524,19 +526,19 @@ came near the bar. The rest re-checked old results (all stand), found or
 described data, and tidied the record: a plain-words guide and an index of every record, a
 mechanical recount of the headline counts, and a held copy of the old price bars.
 
-The desktop lead merged 36 PRs after summary-29 (#449): #450-#463, #465, #466, #468-#472,
-#474-#476, #478-#482, #484, #486-#488 and #491-#493 (#465 is the one-commit copy of #464, closed
+The desktop lead merged 39 PRs after summary-29 (#449): #450-#463, #465, #466, #468-#476,
+#478-#482, #484, #486-#488, #491-#493, #496 and #497 (#465 is the one-commit copy of #464, closed
 unmerged). **Counts, recounted with `research/lib/ledgerconsistency1.py` (#466)
-in "Count after summary-30" (`gate-null.md`): 146 mechanisms, 30 tested by a strategy, none
-passed; 125 gates; nine kill-only passes, all nine killed by their replications; family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z 3.20).** The gate PRs
+in "Count after summary-30" (`gate-null.md`): 147 mechanisms, 30 tested by a strategy, none
+passed; 126 gates; nine kill-only passes, all nine killed by their replications; family bar p < 0.10 / 147 = 0.00068 (mechanism-bar z 3.20).** The gate PRs
 landed without count sections (lead's call at #466); five gates (W112, W114, W117, W121, W122)
 had a `tries.md` row but no `gate-null.md` entry, and summary-30 appended them, with a fresh
-complete verdict table of all 125 gates. **Pick bar: N 1,761, N_eff 798, z 4.84** (jkp-bar-1 moved it
+complete verdict table of all 126 gates (W124, #497, merged during review, has its own entry). **Pick bar: N 1,761, N_eff 798, z 4.84** (jkp-bar-1 moved it
 from N 1,448 and z 4.78 by counting its three `search` rows at their stated N; register re-run by
 summary-30: 5,853 distinct tries, N unchanged).
 W123 pending (#495): news-pessimism-day-1, not merged at this recount, so not counted above.
 
-### Gates and replications (eleven fail; W114 and W117 passed kill-only, then died)
+### Gates and replications (twelve fail; W114 and W117 passed kill-only, then died)
 
 - **cfo-survey-1 (#462): W112 `cfo-survey` fails.** Finance chiefs' expected one-year S&P 500
   return (the CFO Survey, each wave dated by its own release) before the next year's US excess
@@ -581,6 +583,11 @@ W123 pending (#495): news-pessimism-day-1, not merged at this recount, so not co
   large-manufacturer business-conditions index as first published, 1981-2024: b -0.33 % a month
   per SD with the predicted sign, NW t -1.30, rank 19 of 41, 19th percentile of the phase null.
   Under W114's mechanism; that mechanism has no live gate.
+- **beige-book-tone-1 (#497): W124 `beige-book-tone` fails.** A Beige Book whose national
+  summary reads stronger than the last one (a fixed word list, no language model) is not
+  followed by higher US stock returns over the next four weeks, 1983-2025: t +0.42, rank 13 of
+  41 shifted calendars and 28 of 41 random same-weekday days. New mechanism (lead's call): slow
+  diffusion of real-activity news.
 - **lending-standards-1 (#476): W115 `lending-standards` fails.** Net tightening of bank lending
   standards (the Board's senior loan officer survey, US 1990-2025, and the Bank of Japan's
   survey, 2000-2025, each dated by its release) before the next quarter's excess return: b -1.02
@@ -2092,8 +2099,8 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   predicted b > 0, ranks 15 and 31 of 41; without 2020-2023 the slope is near zero (t -0.22). W61 (the lag-1
   autocorrelation of detrended weekly initial claims, critical slowing down read as a premium,
   US market excess over twelve months): t +0.69 on the predicted sign, ranks 16 and 6 of 41;
-  it used today's revised `ICSA` vintage (not as-known; the gate fails, so it cannot have made a
-  pass), and the as-known `ICNSA` check flips the sign (t -1.05). Two new mechanisms.
+  it used today's revised `ETA 539 initial claims SA` vintage (not as-known; the gate fails, so it cannot have made a
+  pass), and the as-known `ETA 539 initial claims NSA` check flips the sign (t -1.05). Two new mechanisms.
 - wide-36 (#278): **W62 `cycle-sync` fails** (Kuramoto synchronisation of 17 countries' JST
   real GDP cycles, causal phases, GDP of year t used for the world equity excess over bills of
   year t+2, dose years 1950-2018): b -0.016 per unit, NW t -0.21 against a predicted b > 0, ranks
@@ -2468,10 +2475,10 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #480 and #492): this summary (summary-30, #494);
-  gates W119 `fraud-revelation` (#477), news pessimism (#495) and Beige Book tone (#497);
-  methods gate-power-2 (#489) and tally-7 (#490); engineering #467, #473, #483, #485 and #496.
-  #337-#493 are merged and folded,
+- Open at the time of writing (2026-12-08, after #497): this summary (summary-30, #494);
+  gates W119 `fraud-revelation` (#477) and W123 news pessimism (#495);
+  methods gate-power-2 (#489) and tally-7 (#490); engineering #467, #483 and #485.
+  #337-#493, #496 and #497 are merged and folded,
   except #398, #427, #435, #442 and #464 (closed unmerged; their one-commit copies #430, #444,
   #439, #445 and #465 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a

@@ -55,7 +55,7 @@ def test_rtds_records_give_the_vintage_current_mid_month() -> None:
         | {mi(1998, m): 100.0 + m for m in range(1, 10)}
         | {mi(1998, 10): 111.0, mi(1998, 11): 112.0},
     }
-    recs = macro.vintage_records("CPIAUCSL", raw=d.rtds_raw(vint))
+    recs = macro.vintage_records("BLS CUSR0000SA0", raw=d.rtds_raw(vint))
     f = macro.vintage_feature(recs, macro.yoy)
     # end of November 1998: the November vintage (started the 15th), newest month October
     assert math.isclose(f.at(date(1998, 11, 30)), 100 * (110.0 / 100.0 - 1))

@@ -78,9 +78,9 @@ runs"). So every result is judged against how many ideas were tried, not on its 
 
 The project keeps two counts, each giving a bar:
 
-- **The family bar, per mechanism.** On `main` there are **146 mechanisms, 30 of them tested by a
+- **The family bar, per mechanism.** On `main` there are **147 mechanisms, 30 of them tested by a
   full strategy, none passed** (`research/gate-null.md`, "Count after summary-30"). The next
-  strategy test must reach p < 0.10 / 146 = **0.00068** (same section; the rule's origin:
+  strategy test must reach p < 0.10 / 147 = **0.00068** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
 - **The pick bar, per try.** The register collects every try from every pushed branch: about
   **5,800 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
@@ -109,8 +109,8 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
 summary-30"; `research/SUMMARY.md`, "Verdicts of 2026-12-08"):
 
-- 146 mechanisms written down, 30 tested by a full strategy, none passed.
-- 125 gates run. Nine passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117), and
+- 147 mechanisms written down, 30 tested by a full strategy, none passed.
+- 126 gates run. Nine passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117), and
   **all nine were killed by their replications** (R32, R36, R45, R53, R73, R99, R111, R114,
   R117). W114 and W117 were one survey-confidence signal.
 - The first seven passes, at a rank p near 0.024 each, are "about what chance gives"
@@ -230,7 +230,7 @@ Each term in one or two sentences, with the file that defines it.
     test one mechanism, and the count sets the family bar. `research/wide-1.md`,
     `research/gate-null.md` ("Current counts").
 12. **Family bar.** The p-value the next strategy test must beat: 0.10 divided by the number of
-    mechanisms (0.10 / 146 = 0.00068). `research/gate-null.md` ("Count after summary-30"),
+    mechanisms (0.10 / 147 = 0.00068). `research/gate-null.md` ("Count after summary-30"),
     `research/wide-6.md` ("Family count").
 13. **Register and N.** The register collects every try from every pushed branch; N for a new
     pick is the selectable tries plus search rows at their stated size plus live strategies

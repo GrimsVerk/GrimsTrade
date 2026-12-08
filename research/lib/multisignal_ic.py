@@ -66,7 +66,7 @@ class Asset:
 
 def bill_and_ten() -> tuple[macro.Step, macro.Step]:
     out = []
-    for series in ("DGS3MO", "DGS10"):
+    for series in ("H.15 RIFLGFCM03_N.B", "H.15 RIFLGFCY10_N.B"):
         recs = macro.market_records(series)
         # The value for day x is public on x and used from x + 1.
         out.append(macro.Step([r.obs + timedelta(days=1) for r in recs], [r.value for r in recs]))

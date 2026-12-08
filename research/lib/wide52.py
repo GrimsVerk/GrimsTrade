@@ -680,7 +680,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     )
     rep85 = "not run (the gate failed)"
     if res5["pass"]:
-        rep85 = "R85 not run here: it needs P8 DEXJPUS (fetch after a pass, as carded)"
+        rep85 = "R85 not run here: it needs P8 H.10 RXI_N.B.JA (fetch after a pass, as carded)"
     t85 = report(g85, res5, cells5, "ln-variance units", rep85)
     (RESULTS / "crowding-load.md").write_text(t85)
     print(t85)

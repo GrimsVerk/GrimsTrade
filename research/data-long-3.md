@@ -19,16 +19,16 @@ Sources to try, in order (spans as documented, to be read from the files):
    the series as known on 2025-11-10, so the files hold nothing from the held-out year and no
    later revision. Plain P8's graph CSV timed out from this machine tonight (HTTP/2 reset, then
    no answer), as on 2026-11-18; P8 vintage answered.
-   - US Treasury constant-maturity yields: daily `DGS1`, `DGS2`, `DGS5`, `DGS7`, `DGS10`,
-     `DGS20`, `DGS30`; monthly averages `GS1`, `GS5`, `GS10`; bills `DTB3`, `TB3MS`.
-   - FX spot (Fed H.10 noon buying rates, New York): `DEXJPUS`, `DEXUSUK`, `DEXSZUS`,
-     `DEXCAUS`, `DEXGEUS` (to 2001) + `DEXUSEU` (from 1999), `DEXUSAL`, `DEXUSNZ`, `DEXSDUS`,
-     `DEXNOUS`.
+   - US Treasury constant-maturity yields: daily `H.15 RIFLGFCY01_N.B`, `H.15 RIFLGFCY02_N.B`, `H.15 RIFLGFCY05_N.B`, `H.15 RIFLGFCY07_N.B`, `H.15 RIFLGFCY10_N.B`,
+     `H.15 RIFLGFCY20_N.B`, `H.15 RIFLGFCY30_N.B`; monthly averages `H.15 RIFLGFCY01_N.M`, `H.15 RIFLGFCY05_N.M`, `H.15 RIFLGFCY10_N.M`; bills `H.15 RIFSGFSM03_N.B`, `H.15 RIFSGFSM03_N.M`.
+   - FX spot (Fed H.10 noon buying rates, New York): `H.10 RXI_N.B.JA`, `H.10 RXI$US_N.B.UK`, `H.10 RXI_N.B.SZ`,
+     `H.10 RXI_N.B.CA`, `H.10 daily German mark rate (P8 copy)` (to 2001) + `H.10 RXI$US_N.B.EU` (from 1999), `H.10 RXI$US_N.B.AL`, `H.10 RXI$US_N.B.NZ`, `H.10 RXI_N.B.SD`,
+     `H.10 RXI_N.B.NO`.
    - Foreign short and long rates (publisher A's indicator set via P8, monthly):
      `IR3TIB01<cc>M156N` (3-month interbank), `IRLTLT01<cc>M156N` (10y government) for the
      same currencies.
-   - Commodities: `PPIACO` and PPI commodity groups (BLS), `WTISPLC` (WTI monthly),
-     `DCOILWTICO` (WTI daily from 1986).
+   - Commodities: `BLS WPU00000000` and PPI commodity groups (BLS), `spliced monthly WTI spot price (P8 copy)` (WTI monthly),
+     `EIA RWTC` (WTI daily from 1986).
 2. **World Bank Commodity Price Data ("Pink Sheet")**, `CMO-Historical-Data-Monthly.xlsx`,
    monthly nominal USD prices of about 70 commodities from 1960.
 3. **Yahoo daily ETF closes** for validation only: `IEF`, `TLT`, `SHY` (already cached
@@ -91,14 +91,14 @@ use a value before that day.
 
 | Source (all keyless) | Series | Span in the cache (to 2025-10) | Freq | Available | Revised? | Terms |
 |---|---|---|---|---|---|---|
-| P8 vintage, Fed H.15 | `DGS1/2/5/7/10/20/30`, `DTB3` | 1962-01 (2y 1976-06, 30y 1977-02 (no gap in the cached vintage: 2002-02..2006-02 has values), 20y gap 1987-1993), bills 1954 | daily | next business day | no (rare corrections) | US public domain |
-| P8 vintage, Fed H.15 | `GS1/2/5/7/10/20/30`, `TB3MS` | 1953-04 (bills 1934) | monthly average | first business day of next month | no | US public domain |
-| P8 vintage, Fed H.10 | `DEXJPUS`, `DEXUSUK`, `DEXSZUS`, `DEXCAUS`, `DEXUSAL`, `DEXUSNZ`, `DEXSDUS`, `DEXNOUS` (1971-01), `DEXUSEU` (1999-01) | 1971-01-04 | daily (noon New York buying rates) | the Monday after the week (H.10 is weekly) | no | US public domain |
-| P8 vintage, Fed H.10 | `EXGEUS` (mark per USD) | 1971-01..2001-12 | monthly average | as above | no | US public domain |
+| P8 vintage, Fed H.15 | `H.15 RIFLGFCY01_N.B/2/5/7/10/20/30`, `H.15 RIFSGFSM03_N.B` | 1962-01 (2y 1976-06, 30y 1977-02 (no gap in the cached vintage: 2002-02..2006-02 has values), 20y gap 1987-1993), bills 1954 | daily | next business day | no (rare corrections) | US public domain |
+| P8 vintage, Fed H.15 | `H.15 RIFLGFCY01_N.M/2/5/7/10/20/30`, `H.15 RIFSGFSM03_N.M` | 1953-04 (bills 1934) | monthly average | first business day of next month | no | US public domain |
+| P8 vintage, Fed H.10 | `H.10 RXI_N.B.JA`, `H.10 RXI$US_N.B.UK`, `H.10 RXI_N.B.SZ`, `H.10 RXI_N.B.CA`, `H.10 RXI$US_N.B.AL`, `H.10 RXI$US_N.B.NZ`, `H.10 RXI_N.B.SD`, `H.10 RXI_N.B.NO` (1971-01), `H.10 RXI$US_N.B.EU` (1999-01) | 1971-01-04 | daily (noon New York buying rates) | the Monday after the week (H.10 is weekly) | no | US public domain |
+| P8 vintage, Fed H.10 | `G.5 monthly German mark rate (P8 copy)` (mark per USD) | 1971-01..2001-12 | monthly average | as above | no | US public domain |
 | P8 vintage, publisher A | `IR3TIB01<cc>M156N` (3m interbank), `IRSTCI01<cc>M156N` (call money), `IRLTLT01<cc>M156N` (long-term government) | per country, 1955-2002 (table in results) | monthly average | about 2 months later (coded: start of m+3) | occasionally | publisher A data, attribution (publisher A terms; P8 marks them "copyright publisher A"): do not commit |
 | P8 vintage, publisher B | `INTGST<cc>M193N` (T-bill), `INTDSR<cc>M193N` (discount) | 1950-1964 on, most end 2013-2021 | monthly | not coded (gap fillers before 1986 only) | occasionally | publisher B terms, attribution: do not commit |
-| P8 vintage, BLS PPI | `PPIACO`, `WPU01`, `WPU012`, `WPU0121`, `WPU013`, `WPU051`, `WPU0531`, `WPU0561`, `WPU10`, `WPU101`, `WPU102`, `WPU1022` | 1913-01 / 1926-01 / 1947-01 (natgas 1967) to 2025-08 | monthly; the price of the Tuesday of the week with the 13th, not an average | about the 16th of the next month | yes, 4 months after first release | US public domain |
-| P8 vintage | `WTISPLC` (WTI, monthly average, 1946), `DCOILWTICO` (WTI daily, EIA, 1986) | | | | no | WTISPLC: third-party source on P8 (do not commit); EIA public domain |
+| P8 vintage, BLS PPI | `BLS WPU00000000`, `WPU01`, `WPU012`, `WPU0121`, `WPU013`, `WPU051`, `WPU0531`, `WPU0561`, `WPU10`, `WPU101`, `WPU102`, `WPU1022` | 1913-01 / 1926-01 / 1947-01 (natgas 1967) to 2025-08 | monthly; the price of the Tuesday of the week with the 13th, not an average | about the 16th of the next month | yes, 4 months after first release | US public domain |
+| P8 vintage | `spliced monthly WTI spot price (P8 copy)` (WTI, monthly average, 1946), `EIA RWTC` (WTI daily, EIA, 1986) | | | | no | spliced monthly WTI spot price (P8 copy): third-party source on P8 (do not commit); EIA public domain |
 | P8 vintage, publisher B PCPS | `POILWTIUSDM`, `PCOPPUSDM`, `PWHEAMTUSDM`, `PMAIZMTUSDM`, `PNGASUSUSDM` | 1990-01 | monthly average | | | publisher B terms; cross-checks only |
 | Yahoo chart API | `FXE`, `FXY`, `FXB`, `FXF`, `FXC`, `FXA` (new); `IEF`, `TLT`, `SHY`, `USO`, `^GSPC` (cache of 2026-11-12) | 2005-2007 on | daily | | | Yahoo terms, no redistribution; validation only |
 
@@ -118,7 +118,7 @@ Not reachable or not available (2026-11-24, from this machine):
   on a generated workbook) read it if someone downloads it by hand in a browser into
   `<cache_root>/data-long-3/worldbank/<date>/`. It would add metals (copper, gold, silver) and
   softs from 1960 as monthly averages.
-- Daily German mark (`DEXGEUS`, `DEXFRUS`): 404 on P8 vintage, not in the Fed's H.10 data package;
+- Daily German mark (`H.10 daily German mark rate (P8 copy)`, `DEXFRUS`): 404 on P8 vintage, not in the Fed's H.10 data package;
   Bundesbank's API answers a JavaScript bot check; LBMA gold JSON: HTTP 403. Gold stays the
   datahub monthly series (data-long-2).
 
@@ -139,11 +139,11 @@ Not reachable or not available (2026-11-24, from this machine):
   (S(t)/S(t-1)) x (1 + i_f/12) / (1 + i_us/12) - 1, S = month-end USD per unit, i_f and i_us the
   3-month rates (monthly averages of the month before). Foreign rate by priority: publisher A 3-month
   interbank, publisher A call money, publisher B T-bill, publisher B discount rate (spans per country in the results);
-  US: publisher A 3-month interbank from 1964-06, else `TB3MS`. The euro line is the mark before 1999,
-  converted at 1.95583, and the mark is only a monthly average (EXGEUS): `FX-EUR` is flagged as
+  US: publisher A 3-month interbank from 1964-06, else `H.15 RIFSGFSM03_N.M`. The euro line is the mark before 1999,
+  converted at 1.95583, and the mark is only a monthly average (G.5 monthly German mark rate (P8 copy)): `FX-EUR` is flagged as
   averaged.
 - **Commodities**: monthly price changes of the BLS PPI indices (point prices, mid-month) and of
-  `WTISPLC` (monthly average). No roll yield, no collateral interest.
+  `spliced monthly WTI spot price (P8 copy)` (monthly average). No roll yield, no collateral interest.
 
 ## Validation (method fixed in the plan above; tables in `results/data-long-3.md`)
 
@@ -165,7 +165,7 @@ Monthly, 2002-07 to 2025-10 (280 months), synthetic minus ETF:
   points, mean absolute gap 1.04 points, largest 6.6 points (25 of 62 years more than 1 point
   apart: Damodaran uses one annual coupon and a different year-end yield).
 - **Averaging costs a lot at the monthly level.** Returns rebuilt from monthly-average yields
-  (`GS10`, or publisher A's US long rate, which is the same number) correlate only 0.73 with the
+  (`H.15 RIFLGFCY10_N.M`, or publisher A's US long rate, which is the same number) correlate only 0.73 with the
   month-end rebuild (tracking error 5.4% a year), although the long-run mean is the same (gap
   -0.04%). An average-based return at month m covers roughly mid m-1 to mid m: smoothed and half
   a month late. All `GOV10-*` series are of this kind: usable for 12-month trend with the
@@ -191,7 +191,7 @@ plausible, not checked against a second source).
 | Class | Series | From | Months | Correlation with the S&P 500 | Averaged? |
 |---|---|---|---:|---|---|
 | US bonds | UST2, UST5, UST10, UST30 | 1976-07, 1962-02, 1962-02, 1977-03 | 584-765 | +0.06..+0.10 | no (daily also available) |
-| US bond, long | UST10-avg (GS10) | 1953-05 | 870 | +0.12 | yes |
+| US bond, long | UST10-avg (H.15 RIFLGFCY10_N.M) | 1953-05 | 870 | +0.12 | yes |
 | Foreign bonds (excess) | GOV10 JP, GB, CH, CA, DE, AU, NZ, SE, NO | 1955-02 (CA) .. 1989-02 (JP) | 440-848 | -0.02..+0.15 | yes |
 | Currencies (excess, with carry) | FX JPY, GBP, CHF, CAD, EUR, AUD, NZD, SEK, NOK | 1971-02 (CHF 1972-02, NZD 1974-01, NOK 1979-02) | 561-657 | 0.00..+0.41 (AUD, NZD, CAD highest) | EUR before 1999 only |
 | Commodities (spot) | PPI all, farm, grains, wheat, livestock, coal, natgas, crude, metals, steel, nonferrous, primary nonferrous; WTI-avg | 1913-02 .. 1967-02 | 703-1,351 | -0.04..+0.12 | WTI-avg only |
@@ -237,7 +237,7 @@ next lane's card must settle before any number:
    months.
 2. **Frequency.** US bonds and the eight non-EUR currencies have daily data: pooled-1's weekly
    engine (365-day lookbacks, Friday decisions, one-session fill) can run nearly unchanged on
-   them from the daily series (`lx.bond_returns(p8v("DGS10"), 10.0)`, daily FX from
+   them from the daily series (`lx.bond_returns(p8v("H.15 RIFLGFCY10_N.B"), 10.0)`, daily FX from
    `lx.usd_per_unit`, daily carry = monthly rate / 365 per calendar day). Foreign bonds, PPI
    commodities, `FX-EUR` before 1999 and `WTI-avg` are monthly only: a monthly version of each
    rule must be frozen in the card (e4 as 1/3/6/12-month signs; own-vol sigma from the last 36

@@ -266,6 +266,7 @@ Macro and policy data, credit, rates and term premia, flows and positioning, plu
 | [strike-idleness-1](strike-idleness-1.md) | 2026-12-08 | Does labour-dispute idleness forecast the US market? | Dead (t +0.02). | fail | W108 | #413 |
 | [survey-mfg-1](survey-mfg-1.md) | 2026-12-08 | Does the Philadelphia Fed factory survey's outlook predict lower next-month US returns? | No: wrong side (t +0.67). | fail | W113 | #453 |
 | [tankan-xc-1](tankan-xc-1.md) | 2026-12-08 | Does Japan's TANKAN business-conditions index (first published) predict lower 12-month returns, in W117's design? | No: t -1.30, rank 19 of 41, 19th percentile of the phase null. | fail | W122 | #492 |
+| [beige-book-tone-1](beige-book-tone-1.md) | 2026-12-08 | Does a Beige Book that reads stronger than the last one predict higher US returns over the next four weeks? | No: t +0.42, rank 13 of 41 shifted calendars, 28 of 41 random days. | fail | W124 | #497 |
 
 ## Text and news
 

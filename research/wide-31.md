@@ -53,7 +53,7 @@ q-theory, investment rate, capex.
 (the commit time is in git). Before the table: robots.txt of P8's host,
 P8's host, www.eia.gov (read), gis.cdc.gov and api.fdic.gov (404), census.gov
 (200, not read further: not used) and bls.gov (403); P8 `ISRATIO` header and first two
-rows; the coverage of `INVCMRMTSPL` and of the FDIC institutions file (see the cards). No
+rows; the coverage of `BEA real manufacturing and trade inventories (P8 copy)` and of the FDIC institutions file (see the cards). No
 return, dose or statistic was computed.
 
 | # | Mechanism (field) | F1 | F2 | Cause | Dose | Post | Power | Unseen | Not killed | F2 cost | Score | Prior |
@@ -181,7 +181,7 @@ killed by its replication.** Gate ids W48, W49 (R48, R49 not run). Family bar p 
 `gate-null.md` is re-based at merge. Published effects tested after publication: one more
 (Jones and Tuzel's aggregate inventory growth; wrong sign on 1991-2024, t -0.29 on 2010-2024).
 
-**Data terms.** P8 `INVCMRMTSPL` (BEA data, public domain; P8's graph CSV, 16 KB,
+**Data terms.** P8 `BEA real manufacturing and trade inventories (P8 copy)` (BEA data, public domain; P8's graph CSV, 16 KB,
 2026-12-02); FDIC BankFind institutions API (US government data, keyless, 1.9 MB,
 2026-12-02); Ken French Data Library factors (cached 2026-11-12). Raw files are in the local
 cache under `wide-31/` (about 2 MB); only statistics are committed.

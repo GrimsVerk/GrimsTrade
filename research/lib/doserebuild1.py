@@ -197,14 +197,16 @@ def gate_line(gid: str, r: Mapping[str, object], sign: int) -> str:
 def w100(root: Path) -> list[str]:  # pragma: no cover - needs the cache
     import p8sub
     import wide60 as w
-    from snaps import FRENCH_PIN
+    from snaps import FRENCH_PIN, p8path
     from wide27 import mi, parse_factors
     from wide28 import Spec, build, parse_daily
     from wide55 import Gate, m_end, m_label, run_gate
     from wide58 import monthly, parse_p8_csv
 
-    ids = ("LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM")
-    old = {s: monthly(parse_p8_csv((root / w.P8 / f"{s}.csv").read_text()), 10**9) for s in ids}
+    ids = ("H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM")
+    old = {
+        s: monthly(parse_p8_csv((root / p8path(f"{w.P8}/{s}.csv")).read_text()), 10**9) for s in ids
+    }
     new = {s: monthly(parse_p8_csv(p8sub.read_copy(root, f"{w.P8}/{s}.csv")), 10**9) for s in ids}
     d_old = w.gap_dose(w.combine(old, w.noncore_share))
     d_new = w.gap_dose(w.combine(new, w.noncore_share))
@@ -259,9 +261,9 @@ def w90(root: Path) -> list[str]:  # pragma: no cover - needs the cache
     first, last = mi(1966, 6), mi(2025, 8)
     nom_old, inf_old = w.real_yield_parts(first, last)  # 10-year yield (H.15), P8 vintage CPI y/y
     cpi_new = macro.vintage_feature(
-        macro.vintage_records("CPIAUCSL", raw=rtds_raw(vint)), macro.yoy
+        macro.vintage_records("BLS CUSR0000SA0", raw=rtds_raw(vint)), macro.yoy
     )
-    dgs = macro.market_feature(macro.market_records("DGS10"), macro.last_value)
+    dgs = macro.market_feature(macro.market_records("H.15 RIFLGFCY10_N.B"), macro.last_value)
     nom_new, inf_new = {}, {}
     for m in range(first, last + 1):
         a, b = dgs.at(m_end(m)), cpi_new.at(m_end(m))
@@ -362,12 +364,12 @@ def w81(root: Path) -> list[str]:  # pragma: no cover - needs the cache
         for lab, sid, pub in (
             (
                 "9. today's manufacturing utilisation (G.17 CAPUTL.B00004.S)",
-                "CUMFNS",
+                "G.17 CAPUTL.B00004.S",
                 "+0.083, t +0.06, 543",
             ),
             (
                 "10. today's total-industry utilisation (G.17 CAPUTL.B50001.S)",
-                "TCU",
+                "G.17 CAPUTL.B50001.S",
                 "+0.333, t +0.22, 543",
             ),
         ):

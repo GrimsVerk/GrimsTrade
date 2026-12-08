@@ -75,7 +75,7 @@ PUBLIC = {
         "per_asset": {"BTC": -0.211, "ETH": -0.195, "SPY": -0.041, "QQQ": -0.059,
                       "GLD": -0.032, "TLT": 0.065}},
 }  # fmt: skip
-FED_URL = "https://p8.invalid/graph.csv?id=DTWEXM"
+FED_URL = "https://p8.invalid/graph.csv?id=H.10 major-currencies dollar index (P8 copy)"
 FED_STAMP = "2026-11-18"
 
 
@@ -87,7 +87,10 @@ def out_dir() -> Path:
 
 def fed_path() -> Path:
     return (
-        macro.cache_root() / "downloads" / "usd-1" / p8path("<P8>-graph") / FED_STAMP / "DTWEXM.csv"
+        macro.cache_root()
+        / "downloads"
+        / "usd-1"
+        / p8path(f"<P8>-graph/{FED_STAMP}/H.10 major-currencies dollar index (P8 copy).csv")
     )
 
 
@@ -445,7 +448,10 @@ def run(log: bool) -> None:
     xr = rotations(x_dxy, us)
     alt_x: dict[str, np.ndarray] = {}
     holes: dict[str, int] = {}
-    for key, obs in (("DTWEXBGS", p8_latest("DTWEXBGS")), ("DTWEXM", fed_major())):
+    for key, obs in (
+        ("H.10 JRXWTFB_N.B", p8_latest("H.10 JRXWTFB_N.B")),
+        ("H.10 major-currencies dollar index (P8 copy)", fed_major()),
+    ):
         if obs is not None:
             xa, holes[key] = fill_inside(usd_change(obs, LAG_FED, fr))
             alt_x[key] = rotations(xa, us)
@@ -487,11 +493,17 @@ def run(log: bool) -> None:
             "robust",
             measure("before: from 1974", np.where(y74[:, None], z, np.nan), xr, fr, h, syms, True),
         )
-        if "DTWEXM" in alt_x:
+        if "H.10 major-currencies dollar index (P8 copy)" in alt_x:
             keep(
                 "robust",
                 measure(
-                    "before: Fed major-currencies index", z, alt_x["DTWEXM"], fr, h, syms, True
+                    "before: Fed major-currencies index",
+                    z,
+                    alt_x["H.10 major-currencies dollar index (P8 copy)"],
+                    fr,
+                    h,
+                    syms,
+                    True,
                 ),
             )
         for name in ("markets", "coins"):
@@ -499,7 +511,7 @@ def run(log: bool) -> None:
             keep(
                 "robust",
                 measure(
-                    f"{name}: Fed broad index (2006+)", z, alt_x["DTWEXBGS"], fr, h, syms,
+                    f"{name}: Fed broad index (2006+)", z, alt_x["H.10 JRXWTFB_N.B"], fr, h, syms,
                     name != "coins",
                 ),
             )  # fmt: skip

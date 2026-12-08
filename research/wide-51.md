@@ -4,7 +4,7 @@ Lane `wide-51` (WIDER, desktop lead), 2026-12-07 (UTC; card written 09:20-09:33,
 `main` faec799; `main` f33a2f1, summary-21, merged in before the record), PR #344 into `main`.
 Research only: fake money, keyless public data, no change to the gym, the daily runner or the
 live strategies. Train only: no return after 2025-10. **No download**: every input came from the
-desktop cache (P8 vintage files of `UNRATE` and `INDPRO` and the French factor files, all
+desktop cache (P8 vintage files of `BLS LNS14000000` and `G.17 IP.B50001.S` and the French factor files, all
 cached 2026-11-12).
 
 - Card [`cards/wide-51.md`](cards/wide-51.md), pushed before any number (8f7d697, 09:33:55
@@ -99,7 +99,7 @@ Nulls: shifted SD 1.23, median +0.58; phase SD 1.02; IAAFT SD 1.52 (15% past abs
 | 10. Without 2008-01 .. 2009-12 | +0.900 | +0.47 | 156 |
 | 11. Without 2020 | +0.467 | +0.27 | 174 |
 | 12. Crash cell (pp of a 15% fall within 6 months; predicted b > 0) | +5.726 | +0.81 | 176 |
-| 13. Production form (minus the gap of ln INDPRO to its 12-month mean) | +0.301 | +0.83 | 176 |
+| 13. Production form (minus the gap of ln G.17 IP.B50001.S to its 12-month mean) | +0.301 | +0.83 | 176 |
 
 **Reading.**
 
@@ -127,7 +127,7 @@ is higher than its own past variance predicts (b < 0 on growth). For the book th
 input to the own-vol dial, not a return forecast.
 
 **Rule (frozen).** Rows 1940-07 .. 2025-06, all months. Dose G(m): twelve-month log growth of
-`INDPRO` in the P8 vintage of the end of m+1 (W80's cycle control). Outcome: ln of the sum of
+`G.17 IP.B50001.S` in the P8 vintage of the end of m+1 (W80's cycle control). Outcome: ln of the sum of
 squared daily Mkt-RF over m+2 .. m+4. Controls rv (three months to m+1), rv12 (twelve months),
 c12, c1; NW 3. Pass as W82.
 
@@ -135,7 +135,7 @@ c12, c1; NW 3. Pass as W82.
 on the gate rows), lag-1 acf 0.953, end gap 0.09, gating family **phase** (IAAFT shown).
 corr(G, rv12) -0.20. Regime line (#272, cut 2009): no flag, but only just: the shifts favour
 b < 0, the predicted side (outcome +0.58 SD, dose -0.23 SD); the flag needs abs(dose shift) >=
-0.25 SD. Cut 1984 shown: also favours b < 0, dose shift -0.14 SD, no flag. Smoothing screen on the latest INDPRO log changes: class "smoothed"
+0.25 SD. Cut 1984 shown: also favours b < 0, dose shift -0.14 SD, no flag. Smoothing screen on the latest G.17 IP.B50001.S log changes: class "smoothed"
 (acf1 +0.49, VR(6) 2.14): monthly production growth is persistent by nature (orders and
 inventories), not a graduated series; the dose is a twelve-month change in any case.
 
@@ -202,7 +202,7 @@ pass 10% (no pass), the return cell flat (**wrong**: t -1.69).
   0.95) widen the surrogate families (SD 1.0-1.5), as earlier single-series gates found.
 - Dating: the dose reads the vintage of the decision day itself (the end of m+1), as the card
   and W80 did, while the protocol's macro as-of rule says the vintage current on d - 1. Under
-  d - 1 (reviewer's rerun) W83's t is -1.61 (17 INDPRO months differ); W82 is unchanged. No
+  d - 1 (reviewer's rerun) W83's t is -1.61 (17 G.17 IP.B50001.S months differ); W82 is unchanged. No
   verdict moves.
 
 ## Count

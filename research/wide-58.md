@@ -6,7 +6,7 @@ change to the gym, the daily runner or the live strategies. Train only: nothing 
 2025-10-31 read. **Downloads 5.6 MB** to `<cache>/wide-58/` (not committed): publisher B International
 Liquidity `RGV_REVS` World and countries-only (1.1 MB each) and the IL structure (3.4 MB) from
 publisher B's API host (keyless SDMX; its robots.txt answers 502, its data host's robots.txt 404, so no
-published rule; one request per file); P8 graph CSVs `A576RC1`, `PCE`, `PRS85006173` (35 KB;
+published rule; one request per file); P8 graph CSVs `BEA A576RC`, `BEA DPCERC monthly`, `PRS85006173` (35 KB;
 robots.txt allows, crawl delay kept). Cached: datahub monthly gold, French factors, Yahoo GLD
 (**no request to any Yahoo host**).
 
@@ -60,7 +60,7 @@ G001); controls c1, c12, v12; NW 2; 608 month-end rows 1975-01 .. 2025-08; predi
 ## Step 3. W96 `wage-cover`
 
 French Mkt-RF of month m+2 (row m enters at the end of m+1) on D(m) = ln s(m-1) minus its mean
-over m-120 .. m-1, s = wage and salary disbursements (A576RC1) over PCE; controls c12, c1, rv;
+over m-120 .. m-1, s = wage and salary disbursements (BEA A576RC) over BEA DPCERC monthly; controls c12, c1, rv;
 NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
 
 - Dry run: D 1969-01 .. 2025-08 (680 months), acf1 0.960, end gap 2.02, so IAAFT surrogates gate
@@ -89,7 +89,7 @@ NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
 - **Revised data, not as known.** Both doses use today's vintages. The publisher B gold series is revised
   as late reporters fill in and as reveals are booked (IL vintages exist only from 2026-01), so
   the World total for month m-3 may hold amounts not yet published at the decision; P8's
-  A576RC1 and PCE are revised NIPA (annual and comprehensive revisions). A revision is unlikely
+  BEA A576RC and BEA DPCERC monthly are revised NIPA (annual and comprehensive revisions). A revision is unlikely
   to turn W96's t -0.00 or W95's wrong-sign t -1.05 into a pass, but neither gate is as-known.
   A P8 vintage rerun of W96 is a follow-up below; no publisher B vintage history exists to rerun W95.
 - **W95's three-month delay** covers publisher B's usual release lag of about two months for the large
@@ -113,7 +113,7 @@ NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
 
 ## Follow-ups (not done here)
 
-- WIDER: an as-known W96 with P8 vintages of A576RC1 and PCE (the vintage caveat is the gate's
+- WIDER: an as-known W96 with P8 vintages of BEA A576RC and BEA DPCERC monthly (the vintage caveat is the gate's
   weakest point, though a revision is unlikely to turn t -0.00 into t 2). A labour-share panel
   (publisher A unit labour cost shares against French country returns) only if a lead appears; none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, aggregates, delays or
