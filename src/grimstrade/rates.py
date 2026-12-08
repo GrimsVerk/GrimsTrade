@@ -1,12 +1,14 @@
 """The rate idle cash earns: the 13-week T-bill rate, stored append-only in `data/rates.csv`.
 
-Rules and why: docs/DECISIONS.md (2026-11-18, cash interest; 2026-11-24, second bill-rate
-source). A row is one session's 13-week bill discount rate (percent) and the time it was stored
-(`seen`): Yahoo's `^IRX` close, or for a session Yahoo lacks the US Treasury's published "13
-WEEKS BANK DISCOUNT" (`fetch`). Which source gave a row goes in `data/sources.jsonl`. `steps`
-turns rows into the `gym.Rates` the gym accrues with: in backtests a rate is known from its
-session's close, in the live record from the later of that and `seen`, so the live record never
-earns interest it could not have known about when it happened.
+Rules and why: docs/DECISIONS.md (2026-11-18, cash interest; 2026-12-07, bill rate from the
+Treasury and the Fed). A row is one session's 13-week bill bank discount rate (percent, as
+published) and the time it was stored (`seen`): the US Treasury's "13 WEEKS BANK DISCOUNT", or
+for a session the Treasury lacks the Fed's H.15 "3-month Treasury bill secondary market rate,
+discount basis" (`fetch`). Rows stored before 2026-12-07 are mostly Yahoo `^IRX` closes (same
+convention). Which source gave a row goes in `data/sources.jsonl`. `steps` turns rows into the
+`gym.Rates` the gym accrues with: in backtests a rate is known from its session's close, in the
+live record from the later of that and `seen`, so the live record never earns interest it could
+not have known about when it happened.
 """
 
 from __future__ import annotations
@@ -14,25 +16,33 @@ from __future__ import annotations
 import csv
 import io
 import math
+import xml.etree.ElementTree as ET
+import zipfile
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from grimstrade import gym, sources
-from grimstrade.data import ETF, SETTLE, append_rows, close_time, read_rows, settled
+from grimstrade.data import ETF, SETTLE, append_rows, close_time, read_rows
 
 RATES = Path("data/rates.csv")
 FIELDS = ["date", "rate", "seen"]
-TICKER = "%5EIRX"  # ^IRX, URL-encoded: the 13-week T-bill discount rate, in percent
 # The US Treasury's Daily Treasury Bill Rates, one CSV per calendar year (keyless, public domain).
 TREASURY_URL = (
     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
     "daily-treasury-rates.csv/{year}/all?type=daily_treasury_bill_rates"
 )
-# The bank discount rate, the convention ^IRX quotes (not the coupon-equivalent yield beside it).
+# The bank discount rate, the convention ^IRX quoted (not the coupon-equivalent yield beside it).
 TREASURY_COLUMN = "13 WEEKS BANK DISCOUNT"
-YAHOO, TREASURY = "yahoo", "treasury"  # source names in data/sources.jsonl
+# The fallback: the Fed's H.15 release file (the Board's own site, not FRED: FRED's terms forbid
+# scraping and storing; not the Data Download Program, retired by July 2027). One zip with the
+# release's whole history (about 4 MB), asked for only when the Treasury lacks a settled session.
+H15_URL = "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip"
+# "3-month Treasury bill secondary market rate, discount basis": the same quotes as the Treasury's
+# 13-week bank discount (identical on all 494 sessions 2024-12-11 to 2026-12-03, eng-runner-1).
+H15_SERIES = "RIFSGFSM03_N.B"
+TREASURY, H15 = "treasury", "h15"  # source names in data/sources.jsonl ("yahoo": before 2026-12-07)
 SYMBOL = "rates"  # the "symbol" of the cash rate's lines in data/sources.jsonl
 # A stored rate outside this range (percent) is bad data: ^IRX has been 0.0 to 17.1 since 1960.
 LOW, HIGH = -5.0, 30.0
@@ -102,12 +112,6 @@ def _write(root: Path, rows: Sequence[Rate]) -> int:
     return len(rows)
 
 
-def yahoo(since: date, now: datetime, get: sources.Get) -> list[Rate]:
-    """`^IRX` closes from `since` on, for sessions settled by `now` (Yahoo chart API, keyless)."""
-    bars = settled(sources.yahoo(TICKER, since, get), ETF, now)
-    return [Rate(b.date, b.close, now) for b in bars]
-
-
 def parse_treasury(body: bytes) -> dict[date, float]:
     """The 13-week bank discount rate (percent) per day from one Daily Treasury Bill Rates CSV.
     Columns are found by name (the set of maturities changes over the years); a blank cell is
@@ -142,6 +146,54 @@ def treasury(since: date, now: datetime, get: sources.Get) -> list[Rate]:
     return sorted(out, key=lambda r: r.date)
 
 
+def parse_h15(body: bytes) -> dict[date, float]:
+    """The 3-month bill discount rate (percent) per day from the H.15 release zip: series
+    H15_SERIES in its `*_data.xml` (SDMX), read as a stream and left as soon as the series ends.
+    Only observations with status "A" (available) count; "ND" (no data: a holiday) is no rate.
+    Raises ValueError if the body is not such a zip or the series is missing."""
+    try:
+        z = zipfile.ZipFile(io.BytesIO(body))
+    except zipfile.BadZipFile as e:
+        raise ValueError(f"h15: not a zip file ({body[:40]!r})") from e
+    names = [n for n in z.namelist() if n.lower().endswith("_data.xml")]
+    if not names:
+        raise ValueError(f"h15: no *_data.xml in the zip ({z.namelist()})")
+    out: dict[date, float] = {}
+    inside = found = False
+    with z.open(names[0]) as f:
+        for event, el in ET.iterparse(f, events=("start", "end")):
+            tag = el.tag.rsplit("}", 1)[-1]
+            if tag == "Series":
+                if event == "start":
+                    inside = el.get("SERIES_NAME") == H15_SERIES
+                    found = found or inside
+                elif inside:
+                    break
+                else:
+                    el.clear()
+            elif tag == "Obs" and event == "end":
+                if inside and el.get("OBS_STATUS") == "A":
+                    out[date.fromisoformat(el.get("TIME_PERIOD", ""))] = float(
+                        el.get("OBS_VALUE", "")
+                    )
+                el.clear()
+    if not found:
+        raise ValueError(f"h15: no series {H15_SERIES} in {names[0]}")
+    return out
+
+
+def h15(since: date, now: datetime, get: sources.Get) -> list[Rate]:
+    """H.15 3-month bill discount rates from `since` on, for sessions settled by `now`. The Fed
+    posts a day's rates at 16:15 ET the next business day, so H.15 is a day behind by design."""
+    days = parse_h15(get(H15_URL))
+    out = [
+        Rate(d, r, now)
+        for d, r in days.items()
+        if d >= since and close_time(ETF, d) + SETTLE <= now
+    ]
+    return sorted(out, key=lambda r: r.date)
+
+
 def lacking(since: date, now: datetime, have: set[date]) -> list[date]:
     """Weekdays from `since` on whose session has settled by `now` and that `have` lacks."""
     out, d = [], since
@@ -153,28 +205,27 @@ def lacking(since: date, now: datetime, have: set[date]) -> list[date]:
 
 
 def fetch(
-    since: date, now: datetime, get: sources.Get, use_yahoo: bool = True
+    since: date, now: datetime, get: sources.Get
 ) -> tuple[list[tuple[str, Rate]], list[str], bool]:
     """The rates from `since` on, each with its source; what failed; whether any source answered.
-    Yahoo `^IRX` first; the Treasury only for settled weekdays Yahoo lacks (Yahoo down or late,
-    or a holiday). Yahoo's rate wins for a day both have. `use_yahoo=False` (the market-data
-    secret is set, data-exit-1): the Treasury only."""
+    The Treasury first; H.15 only for settled weekdays the Treasury lacks (the Treasury down or
+    late, or a holiday). The Treasury's rate wins for a day both have. No Yahoo request: its
+    robots.txt disallows the chart API (DECISIONS, 2026-12-07)."""
     found: dict[date, tuple[str, Rate]] = {}
     failed = []
     answered = False
-    if use_yahoo:
-        try:
-            found = {r.date: (YAHOO, r) for r in yahoo(since, now, get)}
-            answered = True
-        except Exception as e:  # noqa: BLE001 - the Treasury is there for exactly this
-            failed.append(f"yahoo ^IRX: {e}")
+    try:
+        found = {r.date: (TREASURY, r) for r in treasury(since, now, get)}
+        answered = True
+    except Exception as e:  # noqa: BLE001 - H.15 is there for exactly this
+        failed.append(f"treasury: {e}")
     if lacking(since, now, set(found)):
         try:
-            for r in treasury(since, now, get):
-                found.setdefault(r.date, (TREASURY, r))
+            for r in h15(since, now, get):
+                found.setdefault(r.date, (H15, r))
             answered = True
         except Exception as e:  # noqa: BLE001 - one bad answer must not stop the run
-            failed.append(f"treasury: {e}")
+            failed.append(f"h15: {e}")
     return sorted(found.values(), key=lambda x: x[1].date), failed, answered
 
 

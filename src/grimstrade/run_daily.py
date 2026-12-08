@@ -145,8 +145,9 @@ def run(
     towards the number of strategies tried. `fetch_cap` (seconds by `clock`; None: no cap) limits
     all fetching together: a fetch after it fails like a source that is down. `key`: the
     market-data secret (`marketdata.key`); None (today) keeps every source as it was. With it,
-    ETF bars and distributions come from the licensed vendor, the bill rate from the Treasury
-    only, and decision lines leave out the closes (data-exit-1, docs/data-sources.md)."""
+    ETF bars and distributions come from the licensed vendor (the bill rate comes from the
+    Treasury and H.15 either way), and decision lines leave out the closes (data-exit-1,
+    docs/data-sources.md)."""
     check_record(root, now)
     if fetch_cap is not None:
         get = sources.Budget(get, fetch_cap, clock)
@@ -176,7 +177,7 @@ def run(
             print(f"{sym}: FAILED {e}", file=sys.stderr)
 
     problems += _dividends(root, get, key, now)
-    problems += _rates(root, now, get, use_yahoo=key is None)
+    problems += _rates(root, now, get)
     problems += _overdue(root, now)
     problems += _etf_holes(root)
     problems += _revisions(root, now, get, table)
@@ -259,12 +260,13 @@ def _dividends(
     return out
 
 
-def _rates(root: Path, now: datetime, get: sources.Get, use_yahoo: bool = True) -> list[str]:
+def _rates(root: Path, now: datetime, get: sources.Get) -> list[str]:
     """Append the T-bill rates not stored yet: from the first stored bar on the first run, then
-    from the day after the newest stored rate. Yahoo `^IRX` first, the Treasury for sessions
-    Yahoo lacks (DECISIONS, 2026-11-24, second bill-rate source); each stored row's source goes
-    in `data/sources.jsonl`. Only when no source answered is it a problem line; the gym carries
-    the last known rate forward meanwhile (DECISIONS, 2026-11-18, cash interest)."""
+    from the day after the newest stored rate. The Treasury first, the Fed's H.15 for sessions
+    the Treasury lacks (DECISIONS, 2026-12-07, bill rate from the Treasury and the Fed; no Yahoo
+    request); each stored row's source goes in `data/sources.jsonl`. Only when no source
+    answered is it a problem line; the gym carries the last known rate forward meanwhile
+    (DECISIONS, 2026-11-18, cash interest)."""
     stored = rates.load(root)
     if stored:
         since = stored[-1].date + timedelta(days=1)
@@ -272,7 +274,7 @@ def _rates(root: Path, now: datetime, get: sources.Get, use_yahoo: bool = True) 
         firsts = [b[0].date for b in data.load_all(root).values() if b]
         since = min(firsts) if firsts else now.date() - timedelta(days=BOOTSTRAP_DAYS)
     try:
-        found, failed, answered = rates.fetch(since, now, get, use_yahoo)
+        found, failed, answered = rates.fetch(since, now, get)
         for f in failed:
             print(f"rates: FAILED {f}", file=sys.stderr)
         if not answered:
@@ -290,15 +292,15 @@ def _rates(root: Path, now: datetime, get: sources.Get, use_yahoo: bool = True) 
     by = Counter(source_of[r.date] for r in new)
     print(f"rates: +{added} ({', '.join(f'{n} {s}' for s, n in sorted(by.items())) or 'none new'})")
     # A session with no rate before the newest stored one stays a gap for good (only newer rows
-    # are appended). With the Treasury's answer it is a holiday (neither has it); without it,
-    # it may be a hole in Yahoo's answer, so it is said. The gym carries the previous rate over.
-    treasury_failed = [f for f in failed if f.startswith(rates.TREASURY)]
-    if treasury_failed and new:
+    # are appended). With H.15's answer it is a holiday (neither has it); without it, it may be
+    # a hole in the Treasury's answer, so it is said. The gym carries the previous rate over.
+    h15_failed = [f for f in failed if f.startswith(rates.H15)]
+    if h15_failed and new:
         missing = [d for d in rates.lacking(since, now, set(source_of)) if d < new[-1].date]
         if missing:
             listed = ", ".join(d.isoformat() for d in missing)
             refused = [*refused, f"rates: no rate stored for {listed} (a holiday, or a gap that "
-                       f"stays: Yahoo lacks it and {treasury_failed[0]})"]  # fmt: skip
+                       f"stays: the Treasury lacks it and {h15_failed[0]})"]  # fmt: skip
     return refused
 
 

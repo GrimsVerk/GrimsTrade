@@ -6,9 +6,7 @@ Formats are from the providers' public docs; live fetching is proven on GitHub A
 
 from __future__ import annotations
 
-import csv
 import http.client
-import io
 import json
 import math
 import sys
@@ -200,39 +198,18 @@ def yahoo_dividends(ticker: str, since: date, get: Get) -> list[Dividend]:
 DIVIDEND_TICKERS: dict[str, str] = {"SPY": "SPY", "QQQ": "QQQ", "GLD": "GLD", "TLT": "TLT"}
 
 
-def stooq(ticker: str, since: date, get: Get) -> list[Bar]:
-    """Stooq daily CSV: Date,Open,High,Low,Close,Volume."""
-    url = f"https://stooq.com/q/d/l/?s={ticker}&i=d&d1={since:%Y%m%d}"
-    text = get(url).decode("utf-8-sig")
-    if not text.startswith("Date"):
-        raise ValueError(f"stooq: unexpected response {text[:80]!r}")
-    bars = []
-    for r in csv.DictReader(io.StringIO(text)):
-        d = date.fromisoformat(r["Date"])
-        if d >= since:
-            bars.append(
-                Bar(
-                    d,
-                    float(r["Open"]),
-                    float(r["High"]),
-                    float(r["Low"]),
-                    float(r["Close"]),
-                    float(r.get("Volume") or 0),
-                )  # fmt: skip
-            )
-    return bars
-
-
 Source = Callable[[str, date, Get], list[Bar]]
 
 # symbol -> [(source, ticker at that source), ...] in order of preference
 SOURCES: dict[str, list[tuple[Source, str]]] = {
     "BTC": [(kraken, "XBTUSD"), (coinbase, "BTC-USD")],
     "ETH": [(kraken, "ETHUSD"), (coinbase, "ETH-USD")],
-    "SPY": [(yahoo, "SPY"), (stooq, "spy.us")],
-    "QQQ": [(yahoo, "QQQ"), (stooq, "qqq.us")],
-    "GLD": [(yahoo, "GLD"), (stooq, "gld.us")],
-    "TLT": [(yahoo, "TLT"), (stooq, "tlt.us")],
+    # One source only: Stooq, the fallback until 2026-12-07, is disallowed by its robots.txt and
+    # was removed (DECISIONS, 2026-12-07). Yahoo failing is a problem line; nothing else is asked.
+    "SPY": [(yahoo, "SPY")],
+    "QQQ": [(yahoo, "QQQ")],
+    "GLD": [(yahoo, "GLD")],
+    "TLT": [(yahoo, "TLT")],
 }
 
 
