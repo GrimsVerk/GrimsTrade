@@ -163,10 +163,9 @@ of negative real-output growth in the quarter after the survey quarter; controls
   growth rather than inflation is a different variable, the same mechanism): +1 gate, no
   mechanism. **W104 counted under W36's mechanism** (the counter-cyclical / output-gap premium):
   +1 gate, no mechanism. wide-62 adds 0 mechanisms, +2 gates.
-- On `main` after W101 and W102 (wide-61, #390; unchanged by #385, #393 and #400): 136
-  mechanisms, 98 gates. After this lane: **136 mechanisms, 29 tested by a strategy, none passed;
-  100 gates (main's 98 plus W103 and W104), five kill-only passes (W32, W36, W45, W53, W73), each
-  killed by its replication; bar 0.10 / 136 = 0.00074.**
+- On `main` after W99 and W100 (wide-60, #391, merged after #390; unchanged by #385, #393 and
+  #400): 137 mechanisms, 100 gates. After this lane: **137 mechanisms, 29 tested by a strategy,
+  none passed; 102 gates (main's 100 plus W103 and W104), six kill-only passes (W32, W36, W45, W53, W73 killed by their replications; W99 pending R99); bar 0.10 / 137 = 0.00073.**
 
 ## Follow-ups (not done here)
 

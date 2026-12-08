@@ -1556,7 +1556,30 @@ capital), W102 new (public capital as a shared input, Belo and Yu 2013).
 five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar
 p < 0.10 / 136 = 0.00074.** Record `wide-61.md`.
 
-## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W101 and W102 (wide-61, #390); desktop run; W103 under W24's mechanism, W104 under W36's mechanism, lead's call)
+## Count after W99 and W100 (wide-60, 2026-12-07; on `main` after W101 and W102 (wide-61, #390); desktop run; W99 new, W100 under W99's mechanism, lead's call)
+
+W99 `bank-safe-share` (intermediary balance-sheet quantities: French Mkt-RF of month m+2 on
+ln(Treasury and agency securities / bank credit) of month m minus its mean over m-120 .. m-1, H.8
+all commercial banks, FRED today's vintage; controls c12, c1, rv; NW 2; 721 monthly rows 1965-08
+.. 2025-08; predicted b > 0) **passes kill-only**: b +2.31, t +2.71; rank of t 1 of 41
+earlier-dose calendars (k 25..103 months; shifted median +0.56, SD 0.78, max +2.41 at k 25) and 1
+of 41 IAAFT surrogates (gating, acf1 0.998, end gap 1.89; phase 1 shown); regime line at
+1995-08 no flag, **at 2009 FLAG (easy side)**; as known (ALFRED, 2000-2025) +2.87. **Unreplicated**
+(no replication fixed on the card). Post hoc (not carded): 1965-2008 t +2.41, 2009-2025 t -1.77
+(rank 41 of 41). W100 `noncore-funding` (Hahm, Shin and Shin's noncore liabilities: the same
+design on (large time deposits + borrowings) / (deposits + borrowings), 409 rows 1991-08 ..
+2025-08; predicted b < 0) **fails**: t -1.44; rank 16 of 41 shifted (median -0.90, SD 0.75) and 5
+of 41 IAAFT (gating, acf1 0.998, end gap 1.76; phase 8 shown); regime lines FLAG (easy side).
+Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Lead's call after review (reversible by the
+owner): W99 new (intermediary risk appetite read from bank portfolio composition), W100 under
+W99's mechanism. **137 mechanisms, 29 tested by a strategy, none passed; 100 gates (main's 98
+after W101 and W102, plus W99 and W100), six kill-only passes (W32, W36, W45, W53, W73, W99): five
+killed by their replications, W99 pending its replication R99 (queued as a lane, carded before
+any number: another country's bank government-securities share against that market, pre-2008
+rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
+not reach the bar: nothing changes in the book. Record `wide-60.md`.
+
+## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W99 and W100 (wide-60, #391); desktop run; W103 under W24's mechanism, W104 under W36's mechanism, lead's call)
 
 W103 `profit-disagreement` (an uncertainty premium measured by forecaster disagreement, Anderson,
 Ghysels and Juergens 2009: French Mkt-RF of month m+2 on ln of the SPF interquartile range of
@@ -1573,6 +1596,7 @@ Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. The card proposed W103 n
 after review (Desktop lead 2026-12-07, reversible by the owner): W103 under W24's mechanism
 (forecaster disagreement as a priced state; profit-growth rather than inflation disagreement is a
 different variable, the same mechanism), W104 under W36's mechanism (counter-cyclical / output-gap
-premium): 0 mechanisms, +2 gates. **136 mechanisms, 29 tested by a strategy, none passed; 100
-gates (main's 98 plus W103 and W104), five kill-only passes (W32, W36, W45, W53, W73), each killed
-by its replication; family bar p < 0.10 / 136 = 0.00074.** Record `wide-62.md`.
+premium): 0 mechanisms, +2 gates. **137 mechanisms, 29 tested by a strategy, none passed; 102
+gates (main's 100 after W99 and W100, plus W103 and W104), six kill-only passes (W32, W36, W45,
+W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 =
+0.00073.** Record `wide-62.md`.
