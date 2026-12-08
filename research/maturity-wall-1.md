@@ -90,9 +90,10 @@ horizon -0.36; rows to 1995-06 +0.49, from 1995-07 -0.87, **from 2012-07 -4.16**
 One `note` row in `research/tries.md` (the gate with its cells). The dry run is not a try.
 Counting proposed (the lead decides): +1 gate, +1 mechanism (rollover risk of the corporate
 sector; reviewer options W38's cycle premium, W46's firm timing on the debt side, W91's
-duration supply). Count carried in from `main` 08e4f545: 141 mechanisms, 30 tested by a
-strategy, 112 gates, seven kill-only passes all killed; bar 0.10 / 141 = 0.00071. As proposed:
-142 / 113 / 0.00070 (other lanes tonight may take numbers first). No pass, so nothing changes in
+duration supply). Count at launch (`main` 08e4f545, in the card): 141 mechanisms, 112 gates. Recount on `main` after
+merging it into this branch (gate-null.md, R106b row, after W112 #462 and R106b #451): **142 mechanisms, 30 tested by a
+strategy, none passed; 114 gates; seven kill-only passes, all killed; bar 0.10 / 142 = 0.00070.** As proposed:
+143 / 115 / 0.10 / 143 = 0.00070. No pass, so nothing changes in
 any book.
 
 ## 6. Tests
