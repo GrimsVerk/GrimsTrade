@@ -15,7 +15,9 @@ import moneygrowth1 as mg  # type: ignore[import-not-found]  # noqa: E402
 from wide27 import mi  # type: ignore[import-not-found]  # noqa: E402
 
 
-def _series(first: int, last: int, rate: float = 0.005, bump: int | None = None) -> dict:
+def _series(
+    first: int, last: int, rate: float = 0.005, bump: int | None = None
+) -> dict[int, float]:
     """Levels growing at `rate` a month; from `bump` on, at 2 * rate."""
     out, x = {}, 100.0
     for j in range(first, last + 1):
