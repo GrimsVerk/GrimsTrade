@@ -30,12 +30,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
+from snaps import DATA_LONG4_FRENCH_PIN  # noqa: E402
 from wide25 import excess, mi, null_stats, parse_block, wsum, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FRED_DIR = "patent-gate-1/fred/2026-12-02"
-FRENCH_INTL = "data-long-4/french/2026-11-24/F-F_International_Countries.zip"
+FRENCH_INTL = f"{DATA_LONG4_FRENCH_PIN}/F-F_International_Countries.zip"
 
 MARKETS = {
     "AU": "Austrlia.Dat", "AT": "Austria.Dat", "BE": "Belgium.Dat", "CA": "Canada.Dat",

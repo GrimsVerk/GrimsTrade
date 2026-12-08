@@ -29,9 +29,10 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import wide37 as w  # noqa: E402
+from snaps import INSURE2_RAW_PIN  # noqa: E402
 
 OUT = HERE.parent / "results" / "reversal-3rd-1.md"
-YAHOO = "insure-2/raw-2026-11-18/yahoo"
+YAHOO = f"{INSURE2_RAW_PIN}/yahoo"
 BIS = "reversal-3rd-1/bis"
 MARKETS = {  # BIS area -> cached Yahoo file
     "BR": "BVSP",

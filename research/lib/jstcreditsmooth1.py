@@ -23,8 +23,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-
 import smoothscreen1 as ss  # noqa: E402
+from snaps import HH_CREDIT_FRED_PIN  # noqa: E402
 
 OUT = HERE.parent / "results" / "jst-credit-smooth.md"
 
@@ -323,7 +323,7 @@ def load_bis(kind: str) -> dict[str, dict[int, float]]:  # pragma: no cover
     out: dict[str, dict[int, float]] = {}
     for iso, c2 in ISO2.items():
         if kind == "H":
-            f = h.cache() / "hh-credit-1" / "fred" / "2026-12-02" / f"Q{c2}HAM770A.csv"
+            f = h.cache() / HH_CREDIT_FRED_PIN / f"Q{c2}HAM770A.csv"
         else:
             f = h.cache() / "corp-credit-1" / "fred" / f"Q{c2}NAM770A.csv"
         if f.exists():

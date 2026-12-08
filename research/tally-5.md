@@ -180,8 +180,9 @@ gate carries either (**right**). Not foreseen: check B1 failing (W66's dose leav
 - **Mirror-side finding:** queued as lane `tally-6` (measure on W41 with the same draws planted
   on the other side; fix the convention in tally-3's code; report whether any tally-3 / tally-4
   number moves).
-- **Counts unchanged** (main: 135 mechanisms, 29 tested by a strategy, 96 gates, five kill-only
-  passes, bar 0.10 / 135 = 0.00074; recount if #390 merged first).
+- **Counts unchanged** by this lane. Recount at review, #390 (wide-61) merged first: main has 136
+  mechanisms, 29 tested by a strategy, none passed; 98 gates, five kill-only passes; bar
+  0.10 / 136 = 0.00074.
 
 ## Review checks (independent reviewer, 2026-12-07)
 
