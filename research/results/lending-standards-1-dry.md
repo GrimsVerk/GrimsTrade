@@ -1,0 +1,11 @@
+# lending-standards-1 dry run (statistics only; no survey value or return printed)
+
+Checks: {"fed_pages": 123, "fed_rules": {"update": 68, "due+60": 1, "quarter": 54}, "fed_quarters_dated": 120, "fed_late_vs_rule": 0, "us_q1997_undated": 0, "boj_rounds": 107, "boj_list": 107, "boj_quarter_match": 107, "us_rounds": 147}
+
+- US: 141 rows, quarters 1990Q2 .. 2025Q2, date rules {'due+60': 1, 'quarter': 79, 'update': 61}; release lag from quarter start (days) min 29 / median 119 / max 122; dose SD 23.58, acf1 0.859, n_eff 23.2; corr(x, c12) -0.60, corr(x, rv) +0.53
+- Japan: 102 rows, quarters 2000Q2 .. 2025Q3, date rules {'list': 102}; release lag from quarter start (days) min 16 / median 21 / max 30; dose SD 4.19, acf1 0.737, n_eff 14.0; corr(x, c12) -0.34, corr(x, rv) -0.02
+- Shared quarters 101; corr of the two doses on them +0.36
+- Calendar placebo rows: min 149 (k 47), max 227
+
+- US: WLS US regime check: dose post-2008 shift -0.10 SD, outcome +0.24 SD, r_break -0.006; favours b < 0, predicted b < 0: no flag. Pre-window check (descriptive): dose gap n/a (0 dose values in the 47 periods before the window); shifted median t +nan, window-rotation median t +nan (0 rotations). Regime-step check (rule (b), DECISIONS.md 2026-12-08): monthly rows, 3-month outcome, 141 rows (74 before / 67 from 2009-01-01), dose acf1 0.859: out of scope (dose acf1 0.859 < 0.9); STEP no (Delta_x -0.10 SD, dose break 2020-02-03, +133 months from the cut, window +-24); FLAG no (Delta_y +0.24 SD, favours b < 0, predicted b < 0); verdict: out of scope.
+- Japan: WLS Japan regime check: dose post-2008 shift +0.63 SD, outcome +0.31 SD, r_break +0.044; favours b > 0, predicted b < 0: no flag. Pre-window check (descriptive): dose gap n/a (0 dose values in the 47 periods before the window); shifted median t +nan, window-rotation median t +nan (0 rotations). Regime-step check (rule (b), DECISIONS.md 2026-12-08): monthly rows, 3-month outcome, 102 rows (35 before / 67 from 2009-01-01), dose acf1 0.737: out of scope (dose acf1 0.737 < 0.9); STEP no (Delta_x +0.63 SD, dose break 2015-01-22, +72 months from the cut, window +-24); FLAG no (Delta_y +0.31 SD, favours b > 0, predicted b < 0); verdict: out of scope.
