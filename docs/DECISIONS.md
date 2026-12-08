@@ -2,6 +2,44 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-07 (agents' call, owner rule 2026-12-07; lane `eng-divwire-1`): **dividend
+  corrections, and the distribution check in the daily run.**
+  (1) The record is written only by the runner. A distribution its source never gives (TLT's
+  2026-12-01 ex-date: Yahoo's answer lacked it) is corrected by a row in
+  `corrections/dividends.csv` on `main`
+  (`symbol,ex_date,amount,pay_date,source,accessed,reason`), added through a reviewed PR like any
+  code. How to add one: verify the amount, ex-date and pay date against the issuer's own
+  published distribution data (read its robots.txt and terms first; where they forbid scripts,
+  use a copy a person or the browser agent fetched, and say so in `reason`), put the issuer's URL
+  in `source` and the date read in `accessed`, run `uv run pytest tests/test_divwire.py`, and do
+  the daily dry run on a local copy of `paper-trail` to show the row and the score changes.
+  The next daily run (`grimstrade.corrections`) applies each row once: stored if the record has no
+  row for that day and it passes the fetched rows' checks (`data.dividend_problem`); not stored if
+  a row for that day exists (a stored row is never rewritten; a wrong stored amount stays and is
+  only noted) or a check refuses it (also a problem line); waits while its ex-date is after the
+  newest stored bar. Each applied row, stored or not, gets one dated line in the append-only
+  `ledger/corrections.jsonl` (run time, row, source, outcome), checked like the other ledger
+  files; a row with such a line is never applied again, so a correction cannot be applied twice
+  or by hand. The runner's own fetch runs first, so a source that lists the day the same night
+  wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
+  runner writes the record, so every row in it comes from code reviewed on `main`, and the note
+  dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
+  row would; strategies do not see distributions, so no decision changes). First use: TLT
+  2026-12-01, 0.325283 per share, pay date 2026-12-04 (issuer's TLT page, read 2026-12-07 from
+  `yahoo-alt-1`'s copy; BlackRock's terms forbid automated access, so no new request was made).
+  In the dry run of 2026-12-08 it raises `sixty_forty` by 15.60 USD (+0.16%), `risk_parity`
+  12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book; `own_vol_70` then beats 2 of 4
+  yardsticks, not 3 (`sixty_forty` restarted at its start: +1.19% -> +1.35%, against its +1.21%).
+  (2) The daily run calls `grimstrade.divcheck` (ex `scripts/check-distributions.py`, which
+  stays as its command line) after the distributions and corrections are stored, and prints
+  `WARNING distribution check: ...` (missing month, off-window row, a paying ETF with at least 4
+  stored distributions it cannot check, or a record it cannot read) or `NOTE distribution
+  check: ...` (a young ETF, fewer than 4 stored: exit 3 expected) lines and a summary line with
+  the command line's exit code; on Actions each warning is also a `::warning::` annotation.
+  Never a problem line, never a stop: the run's exit code does not depend on it. Why not a
+  problem line: a missing distribution is fixed by a correction, not by the next run, and a red
+  run every night until then would hide real source failures.
+
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
   effect** from one PS run of `research/lib/panelpower1.py` (planted lag-0 slope on shared-phase
