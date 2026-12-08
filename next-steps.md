@@ -1859,6 +1859,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
+- **aqr-century-bar-1 DONE (PR #421)**: AQR's Century of Factor Premia (40 style series:
+  value, momentum, carry, defensive, multi-style in six asset classes and aggregates) plus 3
+  fixed inverse-vol combinations, each on the years after its style's first publication
+  (1985-2019 starts, to 2025-10) against AQR's own TSMOM of the same class, net of stated cost
+  priors. **43 fails, no near, no pass**; best Intl stock multi-style z +3.03 (2015-2025, gross
+  4.77; post hoc, US costs on Intl stocks); 2 strong and 14 cleaner negatives, 27 too short to
+  say; `C3` trend plus styles z +1.20 net (gross +2.76). N +43 proposed (5 family search rows +
+  3 variants); no new mechanism, no gate. Record `research/aqr-century-bar-1.md`. Follow-ups:
+  (a) WIDER Intl stock selection with international costs and JKP as the independent copy;
+  (b) DEEPER measured turnover for trend plus styles on tradable series (shared with bsv-bar-1
+  (a)); (c) DEEPER AQR vintage comparison (revision effect).
 
 ## Lane queue (each from `main`)
 
