@@ -837,6 +837,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
+  the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
+  (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
+  1,000 worlds each). **Both records stand.** Bonds: G p_J 0.000, G_cl p_J 0.000 (wording outcome A: the
+  bond line may add "also with countries drawn jointly"). Stocks: G p_J 0.028, G_cl p_J 0.092 (record 0.108):
+  "lower exposure" kept (kill-only), per-fall clause kept; check 6a survives (0.002 / 0.013). Bonds price
+  only fails at the cluster level (p_J 0.130), as the review found. Caveat: the joint worlds cluster only a
+  little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
+  the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
+  - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
