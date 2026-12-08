@@ -129,8 +129,9 @@ otherwise it is a cleaner negative.
   public `next-steps.md` item 14 only points there. Publisher D's terms pages answered 502/504
   today; the browser agent saves the terms page first.
 - **German database (item 13):** open by its licence, but its robots.txt gives named AI crawlers
-  `Disallow: /` for the whole site, so item 13 is marked "awaiting CoS decision (robots blocks AI
-  crawlers)".
+  `Disallow: /` for the whole site, so (CoS ruling 2026-12-08 10:58) the owner fetches the nine files by hand and no agent
+  accesses this host. The lane's saved robots copy turned out to be a 301 redirect page, not the
+  robots file; the CoS read the real file in a browser.
 - One CPU process at a time; no GPU.
 
 ## Follow-ups

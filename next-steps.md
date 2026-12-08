@@ -177,8 +177,8 @@ cached NBER chapter page, no network); most wanted first.
    individual stocks in an era no published signal was fitted on (sketch `german-mom-1871` in
    `research/ideas.md`). Scripts cannot get them: the host resets TLS from this machine, and its
    robots.txt gives named AI crawlers `Disallow: /` (`User-agent: *` may fetch the bitstreams).
-   Nine files fetched by a person in a browser are within that. **Awaiting CoS decision (robots
-   blocks AI crawlers).**
+   Nine files fetched by a person in a browser are within that. **CoS 2026-12-08 10:58: the owner fetches
+   these by hand; no agent access to this host (browser agent included).**
 14. (data-hunt-check-1) Browser fetch list for private dataset P15, kept in the private notes
    (30 files: 10 bond/rate series, 5 commodity series).
 
