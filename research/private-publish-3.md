@@ -198,8 +198,8 @@ now with the quarterly bands and the close line, non-interference, labels, openi
 `test_no_downloaded_data`, `test_rulekind`, and the new `test_leak_lp` (LP self-checks, the
 idealised record, the starting schedule failing, the real-code record and its summary).
 
-**Full suite** in five shards without `-n`, offline; ruff, ruff format and mypy (strict) clean.
-Results are in the PR.
+**Full suite** in five shards without `-n`, offline (at af069ad7; later commits are text only):
+2,721 passed, 2 skipped, 4 xfailed, 0 failed. ruff, ruff format and mypy (strict) clean.
 
 ## Not built / follow-ups
 
