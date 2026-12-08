@@ -213,6 +213,69 @@ def test_any_other_change_is_still_refused(trail: Path, edit: Callable[[bytes], 
         ledger.check_append_only(path)
 
 
+SECOND = "another made-up named thing, window 3"  # a second listed key, at stage 2
+
+
+@pytest.fixture
+def two_stages(tmp_path: Path, listed: Callable[..., None]) -> Path:
+    """Review of register-redact-1: two listed keys at stages 1 and 2, the first on two lines."""
+    second_row = f"| 2026-12-08 22:50 | made-up idea | {SECOND} | note |" + " - |" * 7
+    listed(entry(OLD_ROW, 1), entry(second_row, 2))
+    root = tmp_path / "trail2"
+    root.mkdir()
+    git(root, "init", "-q", "-b", "paper-trail")
+    (root / "ledger").mkdir()
+    rows = [floor_line("abc", PLAIN, 0.5), floor_line("abc", LINKED)]
+    rows += [floor_line("made-up idea", NAMED_KEY), floor_line("other idea", NAMED_KEY)]
+    rows += [floor_line("made-up idea", SECOND)]
+    (root / ledger.RESEARCH_FLOOR).write_text("".join(rows))
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "day 1")
+    return root
+
+
+def test_three_stages_one_by_one_pass(two_stages: Path) -> None:
+    path = two_stages / ledger.RESEARCH_FLOOR
+    original = path.read_bytes()
+    for k in (0, 1, 2):
+        path.write_bytes(ledger.opaque_floor(path.read_bytes(), k)[0])
+        git(two_stages, "commit", "-qam", f"stage {k}")
+    assert ledger.check_append_only(path) == 4
+    assert path.read_bytes() == ledger.opaque_floor(original)[0]
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        # stage 2 without stage 1: the second key replaced, the first left
+        lambda b: ledger.opaque_floor(b, 0)[0].replace(
+            json.dumps(SECOND).encode(), json.dumps(sid(SECOND)).encode()
+        ),
+        # stage 1 in part: one of the two lines with the same listed key
+        lambda b: ledger.opaque_floor(b, 0)[0].replace(
+            json.dumps(NAMED_KEY).encode(), json.dumps(sid(NAMED_KEY)).encode(), 1
+        ),
+    ],
+)
+def test_a_skipped_or_partial_stage_is_refused(
+    two_stages: Path, edit: Callable[[bytes], bytes]
+) -> None:
+    path = two_stages / ledger.RESEARCH_FLOOR
+    path.write_bytes(edit(path.read_bytes()))
+    with pytest.raises(ledger.LedgerTampered):
+        ledger.check_append_only(path)
+
+
+def test_reverting_a_redaction_is_refused(two_stages: Path) -> None:
+    path = two_stages / ledger.RESEARCH_FLOOR
+    original = path.read_bytes()
+    path.write_bytes(ledger.opaque_floor(original)[0])
+    git(two_stages, "commit", "-qam", "every stage")
+    path.write_bytes(original)
+    with pytest.raises(ledger.LedgerTampered):
+        ledger.check_append_only(path)
+
+
 def test_the_daily_step_logs_once_without_text(
     trail: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
