@@ -60,9 +60,9 @@ passing meanwhile).
   `invest1`, wide-31/32/35/49/50/58/59/60/61, `parkedgates1`, the two check scripts and the
   retired fetchers' stand-in URLs); vintage headers keyed by P8's ids are looked up with `p8_id`
   (wide-60) and file stems listed back to keys with `p8_key` (data-long-3's coverage table).
-- Code identifiers spelled as P8 mnemonics are renamed (`parkedgates1.DGS10` and
-  `wide35.DGS10` -> `UST10Y`, `wide35.ICSA` -> `CLAIMS_SA`, `strike1.UNRATE` -> `UNEMPLOYMENT`);
-  wide-35's NSA claims path is its own constant now (it was a string replace on the SA path).
+- Code identifiers spelled as P8 mnemonics are renamed (the 10-year yield constants of
+  `parkedgates1` and `wide35` -> `UST10Y`, wide-35's claims constant -> `CLAIMS_SA`, `strike1`'s
+  unemployment constant -> `UNEMPLOYMENT`); wide-35's NSA claims path is its own constant now (it was a string replace on the SA path).
 - Runner (`src/grimstrade`, `.github`): **no change**.
 
 ## 4. Checks
