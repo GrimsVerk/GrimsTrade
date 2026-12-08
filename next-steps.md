@@ -1635,7 +1635,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   agent; new "## Fetch list for the CoS browser agent" (8 items with URL, file and why; Riksbank,
   IFS, NBER non-US bonds, CBOE SPXTR dropped as unneeded). `docs/DECISIONS.md`: four dated entries; SUMMARY's "Open decisions for the owner"
   replaced by a pointer; `local.toml.example` notes `contact.toml`.
-  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
+  - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets; done: insider-tell-1, PR #412, W107) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 - DONE eng-runner-1 (engineering, live daily runner, PR #395; `research/cards/eng-runner-1.md`;
@@ -1921,6 +1921,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
+- **aqr-century-bar-1 DONE (PR #421)**: AQR's Century of Factor Premia (40 style series:
+  value, momentum, carry, defensive, multi-style in six asset classes and aggregates) plus 3
+  fixed inverse-vol combinations, each on the years after its style's first publication
+  (1985-2019 starts, to 2025-10) against AQR's own TSMOM of the same class, net of stated cost
+  priors. **43 fails, no near, no pass**; best Intl stock multi-style z +3.03 (2015-2025, gross
+  4.77; post hoc, US costs on Intl stocks); 2 strong and 14 cleaner negatives, 27 too short to
+  say; `C3` trend plus styles z +1.20 net (gross +2.76). N +43 proposed (5 family search rows +
+  3 variants); no new mechanism, no gate. Record `research/aqr-century-bar-1.md`. Follow-ups:
+  (a) WIDER Intl stock selection with international costs and JKP as the independent copy;
+  (b) DEEPER measured turnover for trend plus styles on tradable series (shared with bsv-bar-1
+  (a)); (c) DEEPER AQR vintage comparison (revision effect).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): counting
+    accepted: N + 43 (5 family `search` rows = 40, plus 3 `variant` rows); the duplicate series
+    ("All Macro Carry" = "All asset classes Carry") noted, the carded 40 stay in N; defensive
+    counts under the BAB mechanism (bsv-bar-1, #416), not twice; mechanisms and gates unchanged:
+    on main after #416 **139 mechanisms, 30 tested by a strategy, none passed; 105 gates; bar
+    0.10 / 139 = 0.00072** (`note` row in `research/tries.md`). Follow-ups: (a) Intl stock
+    selection is post hoc: its own card later, low priority; (b) covered by `bsv-turnover-1`
+    (running), no new lane; (c) noted only, not queued.
+  - Review (2026-12-08): re-run from cache reproduces C3 and three single series exactly; the
+    duplicate confirmed; publication years spot-checked (OSAP SignalDoc and the journals). Merged
+    main (tries.md and ideas.md: both sides kept, main's rows first).
 
 - DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
   (#242) run as written on the RAW NBER railroad index m11005 (hand download, pinned
@@ -2030,6 +2052,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     under `data/` (rule 2): needs its own lane (runner re-fetches instead of storing).
   - Follow-up: the daily job keeps saving a new intraday cache entry each run; changing where the
     intraday store lives is a separate runner change.
+
+- DONE `insider-tell-1` (WIDER, PR #412; `research/insider-tell-1.md`; wide-56's M5): W107
+  `insider-tell`, aggregate insider net buying (net purchase ratio of original Form 4 filings,
+  filing-date dated, SEC insider transactions data sets 2006-2025) against French Mkt-RF of m+2,
+  182 rows 2010-07 .. 2025-08: t +0.86 with the predicted sign, ranks 17/41 shifted (k 13..52,
+  wide null SD 2.01) and 14/41 phase: **dead**. Value-weighted and detrended cells have the other
+  sign; all rows 2006- t +0.02. Downloads 888 MB (79 SEC bulk zips, one request per 2 s at most;
+  the project contact read only from the private folder, never printed; a test checks it). Card's
+  counting proposal: W107 new (reviewer option W46's mechanism).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W107 counted
+    as a new mechanism (insiders' private information on corporate cash flows; distinct from
+    W46 `ipo-heat`'s issuance timing): +1 mechanism, +1 gate. On main after #405 R99, #411
+    W106 / R106 and #416 bsv-bar-1 (139 mechanisms, 30 tested, 105 gates; #410 not merged): 140
+    mechanisms, 30 tested by a strategy, 106 gates, six kill-only passes (all killed by their
+    replications), bar 0.10 / 140 = 0.00071.
+  - Raw SEC data sets cached at `<cache>/sec/insider-tell-1/2026-12-08/` (2006q1 .. 2025q3); not
+    pinned in `snaps.py` (no other lane reads them). `research/lib/insidertell1_fetch.py` holds
+    the contact-file reader (`read_contact`) a BLS lane can reuse.
+  - No gate follow-up (other windows, owner types or horizons are W107 redos).
 
 - IN PR #403 eng-divwire-1 (engineering, live daily runner; no try logged; DONE once merged):
   (1) `scripts/check-distributions.py` moved into
