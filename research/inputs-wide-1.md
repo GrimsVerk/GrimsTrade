@@ -53,6 +53,10 @@ Cache: `~/data/grimstrade/inputs-wide-1/2026-12-08/` (not committed), with `mani
 
 ## Finds (open: named; cached unless said otherwise)
 
+Attribution for find 1: Real-Time Historical Database for the OECD, Federal Reserve Bank of Dallas;
+underlying data from OECD Main Economic Indicators (OECD). Both are cited wherever find 1 is used
+(CoS ruling 2026-12-08: OECD and the Dallas Fed set are open with this attribution).
+
 Value columns follow data-value-1: **Y** = years with the input as known at the time; **N_eff** =
 roughly independent units (countries or series) after correlation; MDE80 at the mechanism bar
 from data-value-1's table (portfolio IR: 30 y 0.79, 40 y 0.69, 62 y 0.55). Every test below would
@@ -126,5 +130,11 @@ robots.txt: 29 copies from 27 hosts (in the cache's `robots/`, own manifest). Te
 philadelphiafed.org (terms 404 at the URL tried; the quote is money-growth-1's), richmondfed.org 2,
 boj.or.jp 4, stat-search.boj.or.jp 1, commission.europa.eu 1, economy-finance.ec.europa.eu 2,
 federalreserve.gov 3, minneapolisfed.org 1, bankofengland.co.uk 2, snb.ch 3, oecd.org 2 (403),
-jpx.co.jp 3, esri.cao.go.jp 4, newyorkfed.org 1, ifo.de 1, zew.de 1, loc.gov 1. Data: the manifest
-(381 files, 209 MB, no request refused). No Yahoo, FRED or ALFRED host; no Cboe file; no account, key or payment.
+newyorkfed.org 1, loc.gov 1, and the hosts of Z3 4, Z9 1, Z10 1 and Z14 3. Data: the manifest
+(381 files, 209 MB, no request refused). No request to the old price host, to the retired US macro
+data service (P8) or to the US options exchange's index files (P10); no account, key or payment.
+
+ECB data API host: no agent calls `data-api.ecb.europa.eu` (its robots.txt disallows Claude agents;
+CoS ruling 2026-12-08). This lane saved only its robots.txt (the 301 answer and the followed copy, in
+`robots/`); no data file in this lane's cache came from that host (manifest hosts checked), so nothing
+here needs quarantine.
