@@ -39,7 +39,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 RESULTS = HERE.parent / "results"
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "src"))
+
+from snaps import FED_H41_PIN, FRENCH_PIN, SHILLER_PIN, YAHOO_1D_PIN  # noqa: E402
 
 DEAD = "http://127.0.0.1:9"  # discard port: nothing listens, every request fails at once
 THREADS = "2"  # lane CPU cap: at most 2 worker processes; runs are serial
@@ -65,19 +68,19 @@ GATES = (
          ("data-long-4/jst/JSTdatasetR6.xlsx",)),
     Gate("W45", "W45 (+ R45)", "wide-28", "wide28", ("arms-fear.md",),
          ("wide-28/nics/2026-11-26/nics-firearm-background-checks.csv",
-          "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip",
-          "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip")),
+          f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip",
+          f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip")),
     Gate("W47", "W47", "wide-30", "wide30", ("payout-ratio.md",),
-         ("shiller/2026-11-12/ie_data.xls",
-          "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip",
-          "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip")),
+         (f"{SHILLER_PIN}/ie_data.xls",
+          f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip",
+          f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip")),
     Gate("W89", "W89", "wide-56", "wide56", ("wide-56.md",),
          ("treasury/tic-wide-56/s1_globl.txt",
-          "french/2026-11-12/F-F_Research_Data_Factors_CSV.zip",
-          "french/2026-11-12/F-F_Research_Data_Factors_daily_CSV.zip")),
+          f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip",
+          f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip")),
     Gate("W91", "W91", "wide-55", "wide55", ("duration-sink.md",),
-         ("fed-ddp/h41-2026-11-19/H41.zip", "yahoo-1d/2026-11-12/TLT.json",
-          "yahoo-1d/2026-11-12/IEF.json")),
+         (f"{FED_H41_PIN}/H41.zip", f"{YAHOO_1D_PIN}/TLT.json",
+          f"{YAHOO_1D_PIN}/IEF.json")),
 )  # fmt: skip
 
 
