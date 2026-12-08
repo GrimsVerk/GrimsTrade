@@ -1572,6 +1572,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 
+- DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
+  risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
+  two gated. W99 `bank-safe-share` (H.8 Treasury and agency securities / bank credit against its
+  own ten years, predicted b > 0): **kill-only pass, unreplicated**: t +2.71, rank 1/41 shifted
+  and 1/41 IAAFT; as known (ALFRED 2000-) +2.87; but the 2009 regime line flags the easy side and,
+  post hoc, 1965-2008 t +2.41 against 2009-2025 t -1.77. W100 `noncore-funding` (large time
+  deposits plus borrowings over deposits plus borrowings, Hahm-Shin-Shin): dead, t -1.44, ranks
+  16/41 and 5/41. Downloads 8.6 MB (FRED, ALFRED). Card's counting proposal: W99 new
+  (intermediary balance-sheet quantities), W100 under W99's mechanism; reviewer option W39's.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W99 counted
+    new (intermediary risk appetite read from bank portfolio composition); W100 under W99's
+    mechanism. W99 is a kill-only pass, unreplicated: six kill-only passes (W32, W36, W45, W53,
+    W73 killed by replication; W99 pending R99). On main after #390 (136 mechanisms, 98 gates):
+    137 mechanisms, 29 tested by a strategy, 100 gates, bar 0.10 / 137 = 0.00073. Nothing
+    changes in the book.
+  - DEEPER (wide-60, queued as a lane; needed before W99 can count for anything): replication
+    R99 carded before any number: another country's monthly bank government-securities share
+    against its market, pre-2008 rows gating and post-2008 shown (check the source's robots and
+    terms first; the ECB portal disallows scripts).
+  - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
+    quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
