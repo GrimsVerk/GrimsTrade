@@ -1,7 +1,8 @@
 """P0 held copy (p0-held-copy-1): the old price host is barred, the harness reads the held copy.
 
 - The documented rebuild (`research/lib/fetch.py`) and every research fetcher that asked the old
-  price host refuse before any request, with the "barred; use the held copy" message.
+  price host refuse before any request, with the "barred; use the held copy" message; the eu-1
+  and eu-2 fetches refuse before they create a folder or stamp.
 - Other hosts pass the guard.
 - `harness.bar_dirs()` takes `[p0] held_dir` (one path or a list, relative to the cache root),
   falls back to the old `research/data/`, and fails clearly with neither.
@@ -76,6 +77,20 @@ def test_other_fetchers_refuse_the_host(
     with pytest.raises(mods["p0held"].P0HeldError) as e:
         mods[lib].get(host_url(mods))
     assert BARRED in str(e.value)
+
+
+def test_eu_fetches_refuse_before_any_folder_or_stamp(
+    mods: dict[str, ModuleType], no_network: None, monkeypatch: Any, tmp_path: Path
+) -> None:
+    """eu1_data/eu2_data `fetch` swallow a failed ticker and then stamp a new raw-<date> folder,
+    which `newest_raw()` would pick over the cached one: the whole fetch refuses first."""
+    e1 = mods["eu1_data"]
+    monkeypatch.setattr(e1, "cache_root", lambda: tmp_path)
+    e2 = _load("eu2_data")  # imports the eu1_data loaded above (sys.modules)
+    for fetch in (e1.fetch, e2.fetch):
+        with pytest.raises(mods["p0held"].P0HeldError, match=r"barred; use the held copy"):
+            fetch()
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_guard_matches_the_host_and_its_subdomains_only(mods: dict[str, ModuleType]) -> None:

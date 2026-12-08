@@ -106,7 +106,7 @@ partial rebuild can overwrite anything) and `refuse(url)` in `get()`. The other 
 fetchers that asked the host call `refuse(url)` in their request function: `eu1_data.py` (and
 through it `eu2_data.py`), `survey5_fetch.py`, `fetch_insure2.py`, `fetch_insure3.py`,
 `long_x_fetch.py`. `diversifier1.py` goes through `fetch.yahoo_all` and is covered.
-`reversal3rd1_fetch.py` already made no request. Not covered (not research, or the runner):
+`eu1_data.fetch()` (without `fx_only`) and `eu2_data.fetch()` also call `refuse_rebuild()` first (review): their loops swallow a failed ticker and then stamp a new `raw-<date>` folder, which `newest_raw()` would pick over the cached one, so they must refuse before any folder, request or stamp. `reversal3rd1_fetch.py` already made no request. Not covered (not research, or the runner):
 `src/grimstrade/sources.py`, `src/grimstrade/intraday.py` (live runner), `scripts/snapshot_rolling.py`,
 `scripts/backfill/small.py`: see follow-ups.
 
