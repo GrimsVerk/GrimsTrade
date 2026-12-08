@@ -382,3 +382,13 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   the gate's own dose (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and adds a
   **kill-only** condition: the true |t| must also exceed that null's 95% |t| quantile on the
   predicted side (never adds a pass). Cards committed after #284 merges; past gates not re-scored.
+
+## Lesson note (added 2026-12-08, fed-text-1, #420; a lesson, not a rule)
+
+- **Placebo notes: for a dose fixed at a date, backward-shifted placebos are not a null.** When
+  the dose is fixed at the event (a text, a published figure) and carried to shifted windows,
+  a window moved back in time measures the outcome *before* the dose; if the dose responds to
+  the outcome's past (W110: the FOMC statement's tone follows the bond's move of the previous
+  weeks, backward shifts t -2.6 .. -5.1), those placebo t's are not draws from a null. A card
+  with such a dose should say how it treats backward shifts. No rule changes and no past gate is
+  re-scored (W110's verdict rests on its true t, -0.01).
