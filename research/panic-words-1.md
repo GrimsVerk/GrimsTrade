@@ -96,3 +96,11 @@ P4 `mass-casualty-mood`, P12 `strike-idleness`, Y3 `monsoon-gold`.
 `panic-words-1/americanstories/` (39 files, about 34 GB) and `panic-words-1/counts/` in the
 shared data cache: kept so the counts can be rebuilt; safe to delete (the monthly counts are in
 `results/panic-words-counts.csv`).
+
+## Note 2026-12-08 (appended; desktop lead's call after inputs-map-1, PR #408)
+
+Later records used this gate to park other text inputs as "narrative-text channel dead (W34)"
+(wide-25 P13 `beige-book-tone`, wide-49 M13 `fomc-novelty`). That reading is downgraded to
+**"one weak test (W34)"**: one fixed word in local newspapers 1925-1963, wrong sign at t +1.19.
+It does not speak to central-bank text or uncertainty dictionaries. Nothing above is changed;
+W34's verdict (dead, wrong sign) stands. See `research/inputs-map-1.md` ("Lead's calls").
