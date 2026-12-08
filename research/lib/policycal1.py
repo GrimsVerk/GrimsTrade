@@ -10,9 +10,9 @@ Each Record PDF opens with the Board's own press release ("For immediate release
 became public. Where it cannot be read, the date is derived from the Board's stated lag rule and
 marked `rule-derived`.
 
-    uv run python -I research/lib/policycal1.py extract    # text layers -> cache (not the repo)
-    uv run python -I research/lib/policycal1.py calendar   # writes research/results/policy-calendar-1.csv
-    uv run python -I research/lib/policycal1.py quality    # text quality per era (counts only)
+    uv run python -I research/lib/policycal1.py extract   # text layers -> cache (not the repo)
+    uv run python -I research/lib/policycal1.py calendar  # writes the calendar CSV
+    uv run python -I research/lib/policycal1.py quality   # text quality per era (counts only)
 
 The text layers go to `<cache>/OUT_PIN/layout/` with a manifest (pdf and txt sha256). No text
 is written to the repo; the calendar holds dates, file names, URLs and sha256 only.
@@ -20,6 +20,7 @@ is written to the repo; the calendar holds dates, file names, URLs and sha256 on
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import hashlib
 import json
@@ -66,7 +67,9 @@ MONTHS = (
 # scheduled meeting" (decided at the 1976-05-18 meeting, announced 1976-05-24 with the record of
 # the 1976-04-20 meeting, the first released under it).
 RULE_45_FROM = date(1975, 3, 18)  # meetings from this one on: 45-day rule
-RULE_NEXT_FROM = date(1976, 4, 20)  # meetings from this one on: next scheduled meeting + RULE_NEXT_DAYS
+RULE_NEXT_FROM = date(
+    1976, 4, 20
+)  # meetings from this one on: next scheduled meeting + RULE_NEXT_DAYS
 RULE_NEXT_DAYS = 3  # "a few days": our numeric reading, used only where no printed date exists
 
 ERAS: tuple[tuple[str, date, date], ...] = (
@@ -162,7 +165,9 @@ RELEASE_TIME = re.compile(
     re.I,
 )
 RECORD_HEAD = re.compile(r"RECORD\s+OF\s+POLICY\s+ACTIONS")  # the heading, upper case
-MEETING_PHRASE = re.compile(r"\bmeetings?\s+(?:held\s+)?(?:on|of)\s+(.{0,160}?(?:19[6-9]\d))", re.I | re.S)
+MEETING_PHRASE = re.compile(
+    r"\bmeetings?\s+(?:held\s+)?(?:on|of)\s+(.{0,160}?(?:19[6-9]\d))", re.I | re.S
+)
 ALSO_PHRASE = re.compile(r"also\s+includes?\s+(.{0,400}?(?:19[6-9]\d))", re.I | re.S)
 
 
@@ -201,10 +206,8 @@ def phrase_dates(phrase: str) -> list[date]:
         if tok.group(1):
             year = int(tok.group(1))
             for m, d in pending:
-                try:
+                with contextlib.suppress(ValueError):
                     out.append(date(year, m, d))
-                except ValueError:
-                    pass
             pending = []
         elif tok.group(2):
             m = month_number(tok.group(2))
@@ -426,7 +429,9 @@ def build(root: Path | None = None) -> list[Row]:
                 ev = "printed: release of the Record that holds this call"
             if named:
                 ev = "printed: release of the Record whose cover names this meeting"
-                notes.append(f"no year-page link; named on the {rec_day.isoformat()} Record's cover")
+                notes.append(
+                    f"no year-page link; named on the {rec_day.isoformat()} Record's cover"
+                )
             rel: date | None = cv.release
             rtime = cv.release_time
         else:
@@ -434,15 +439,11 @@ def build(root: Path | None = None) -> list[Row]:
             if cv.release is None:
                 notes.append("cover prints no release date")
             else:
-                notes.append(
-                    f"cover is another Record's (prints {cv.release.isoformat()}, before the meeting)"
-                )
+                notes.append(f"cover is another Record's (prints {cv.release}, before the meeting)")
             before = [r for d, r in own_release.items() if d < rec_day and r is not None]
             after = [r for d, r in own_release.items() if d > rec_day and r is not None]
             if before and after:
-                notes.append(
-                    f"neighbouring printed releases {max(before).isoformat()} .. {min(after).isoformat()}"
-                )
+                notes.append(f"neighbouring printed releases {max(before)} .. {min(after)}")
         if m.record_file and cv.meetings and m.last not in cv.meetings:
             notes.append("cover names other meeting dates")
         if m.record_file and not cv.meetings:
@@ -525,7 +526,9 @@ def calendar_summary(rows: Sequence[Row]) -> None:
     print("release time: " + str(Counter(r.release_time for r in rows if r.record_file)))
     notes = Counter(n.split(":")[0] for r in rows for n in r.notes)
     print("notes: " + str(notes))
-    print("era | rows with own Record | lag days min/median/max | release minus rule p10/median/p90")
+    print(
+        "era | rows with own Record | lag days min/median/max | release minus rule p10/median/p90"
+    )
     for name, _a, _b in ERAS:
         rs = [r for r in rows if r.record_file and r.release and era_of(r.meeting.last) == name]
         own = [r for r in rs if r.meeting.record_file]
@@ -737,7 +740,8 @@ def quality(root: Path | None = None, seed: int = 20261208, sample: int = 50) ->
         pool = [t for f in fs for t in layer_tokens(layers[f]) if t not in vocab]
         flagged[name] = sorted(rng.sample(pool, min(sample, len(pool))))
         print(
-            f"{name} | {len(fs)} | {_q(words, 0.5)} | {1000 * sp / nt:.1f} | {1000 * nw / nt:.1f} | "
+            f"{name} | {len(fs)} | {_q(words, 0.5)} | {1000 * sp / nt:.1f} | "
+            f"{1000 * nw / nt:.1f} | "
             f"{len(tgt_seen)}/{len(targets)}; {100 * ts / max(te, 1):.2f}; "
             f"{100 * tm / max(te, 1):.2f} | {len(dir_seen)}/{len(dirs)}; "
             f"{100 * ds / max(de, 1):.2f}; {100 * dm / max(de, 1):.2f} | {dfound}/{len(fs)}"
