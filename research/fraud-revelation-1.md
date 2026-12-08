@@ -88,7 +88,8 @@ Proposed: a new mechanism (trust and participation shock from revealed corporate
 one gate, id W-new for the lead to assign. The count carried in from `main` at launch is 141
 mechanisms, 30 tested by a strategy, none passed; 112 gates; bar 0.10 / 141 = 0.00071. As
 proposed this becomes 142 mechanisms and 113 gates, with the bar at 0.10 / 142 = 0.00070. No
-count section was written. The lead recounts.
+count section was written. The lead recounts. When main was merged (c8ef033), W113, W114 and
+W115 had been added by other lanes, so these numbers are already stale.
 
 ## Follow-ups (not done; listed only)
 
