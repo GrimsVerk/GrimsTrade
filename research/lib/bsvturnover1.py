@@ -1,11 +1,11 @@
-"""bsv-turnover-1: measured turnover of rebuilt BSV-style books, and the re-score of
+"""bsv-turnover-1: measured turnover of rebuilt P4-style books, and the re-score of
 bsv-bar-1's `trend-plus-styles-ew` with it.
 
     uv run python -I research/lib/bsvturnover1.py            # measure, re-score, write results
     uv run python -I research/lib/bsvturnover1.py --log      # the same, and append the tries rows
 
-Card: research/cards/bsv-turnover-1.md (fixed before any number). Rebuilt books mirror BSV's
-construction (Baltussen, Swinkels and Van Vliet 2021, JFE, appendix A.II) on cached
+Card: research/cards/bsv-turnover-1.md (fixed before any number). Rebuilt books mirror the
+construction of private dataset P4's paper (appendix A.II; named by its registry id only) on
 instrument-level files: Yahoo index closes (existing cached files, read as they are), the
 zc-curve-1 central-bank curves, the World Bank Pink Sheet (CC BY 4.0) and the Board's H.10.
 No FRED/ALFRED file, no module of fred-exit-1's section 5 list, no network. Licensed data:
@@ -33,9 +33,10 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "src"))
 import bsvbar1 as b  # noqa: E402
+from snaps import INSURE2_RAW_PIN, SHILLER_PIN, YAHOO_1D_PIN  # noqa: E402
 
 IDEA = "bsv-turnover-1"
-LAST = 2016 * 12 + 11  # 2016-12, BSV's end
+LAST = 2016 * 12 + 11  # 2016-12, P4's end
 SPLIT = 1981 * 12  # 1981-01
 VOL_WIN, VOL_MIN = 36, 24
 BETA_WIN, BETA_MIN = 36, 24
@@ -86,8 +87,11 @@ class Panel:
         self.levels = levels
 
 
-def panel_from(series: Mapping[str, Mapping[int, float]], **levels: Mapping[str, Mapping[int, float]]) -> Panel:
-    """Stack {name: {month: return}} (and level dicts) on the contiguous month range, cut at LAST."""
+def panel_from(
+    series: Mapping[str, Mapping[int, float]], **levels: Mapping[str, Mapping[int, float]]
+) -> Panel:
+    """Stack {name: {month: return}} (and level dicts) on the contiguous month range,
+    cut at LAST."""
     allm = [m for s in series.values() for m in s if m <= LAST]
     months = np.arange(min(allm), max(allm) + 1)
     names = sorted(series)
@@ -152,7 +156,9 @@ def betas(r: np.ndarray, win: int = BETA_WIN, mn: int = BETA_MIN) -> np.ndarray:
     """OLS beta of each instrument on the equal-weight class mean over the last `win` months."""
     t_, n = r.shape
     cnt = np.isfinite(r).sum(axis=1)
-    mkt = np.where(cnt > 0, np.nansum(np.where(np.isfinite(r), r, 0.0), axis=1) / np.maximum(cnt, 1), np.nan)
+    mkt = np.where(
+        cnt > 0, np.nansum(np.where(np.isfinite(r), r, 0.0), axis=1) / np.maximum(cnt, 1), np.nan
+    )
     out = np.full((t_, n), np.nan)
     for t in range(t_):
         lo = max(0, t - win + 1)
@@ -167,7 +173,9 @@ def betas(r: np.ndarray, win: int = BETA_WIN, mn: int = BETA_MIN) -> np.ndarray:
     return out
 
 
-def reversal(level: np.ndarray, log: bool, lo: int = VALUE_LO, hi: int = VALUE_HI, mn: int = VALUE_MIN) -> np.ndarray:
+def reversal(
+    level: np.ndarray, log: bool, lo: int = VALUE_LO, hi: int = VALUE_HI, mn: int = VALUE_MIN
+) -> np.ndarray:
     """Value as 5-year reversal: log: -(log P(t) - log mean P(t-hi..t-lo)); else
     y(t) - mean y(t-hi..t-lo) (a yield that rose is cheap)."""
     t_, n = level.shape
@@ -199,7 +207,7 @@ def ranks(x: np.ndarray) -> np.ndarray:
 
 
 def positions(sig: np.ndarray, size: np.ndarray, kind: str) -> np.ndarray:
-    """Unscaled positions (BSV A.II). kind 'sign' (trend), 'rank' (cross-sectional, long the
+    """Unscaled positions (P4's paper, A.II). kind 'sign' (trend), 'rank' (cross-sectional, long the
     high signal), 'bab' (rank of minus beta, sized by the beta). `size` is the volatility (or
     beta) matrix; it is floored per month at max(10% quantile, VOL_FLOOR / BETA_FLOOR)."""
     t_, n = sig.shape
@@ -271,11 +279,17 @@ def turnover(
     g = np.abs(w).sum(axis=1)
 
     def t_of(mask: np.ndarray) -> float:
-        return 12.0 * float(dw[mask].sum()) / float(g[mask].sum()) if g[mask].sum() > 0 else math.nan
+        return (
+            12.0 * float(dw[mask].sum()) / float(g[mask].sum()) if g[mask].sum() > 0 else math.nan
+        )
 
     out["T"] = t_of(use)
-    out["T_pre1981"] = t_of(use & (months < SPLIT)) if (use & (months < SPLIT)).sum() >= 24 else math.nan
-    out["T_post1981"] = t_of(use & (months >= SPLIT)) if (use & (months >= SPLIT)).sum() >= 24 else math.nan
+    out["T_pre1981"] = (
+        t_of(use & (months < SPLIT)) if (use & (months < SPLIT)).sum() >= 24 else math.nan
+    )
+    out["T_post1981"] = (
+        t_of(use & (months >= SPLIT)) if (use & (months >= SPLIT)).sum() >= 24 else math.nan
+    )
     out["n"] = int(use.sum())
     ms = months[use]
     out["first"] = int(ms[0]) if len(ms) else 0
@@ -307,13 +321,17 @@ def measure(p: Panel, sig: np.ndarray, kind: str) -> dict[str, float]:
 # ------------------------------------------------------------------ drags (pure)
 
 
-def t_table(measured: Mapping[tuple[str, str], float], prior_mult: float = 1.0) -> dict[tuple[str, str], float]:
+def t_table(
+    measured: Mapping[tuple[str, str], float], prior_mult: float = 1.0
+) -> dict[tuple[str, str], float]:
     """T per (factor, class): measured where present, else bsv-bar-1's prior (x prior_mult)."""
     out: dict[tuple[str, str], float] = {}
     for f in b.FACTORS:
         for c in b.CLASSES:
             v = measured.get((f, c))
-            out[(f, c)] = float(v) if v is not None and math.isfinite(v) else b.TURNOVER[f] * prior_mult
+            out[(f, c)] = (
+                float(v) if v is not None and math.isfinite(v) else b.TURNOVER[f] * prior_mult
+            )
     return out
 
 
@@ -324,7 +342,9 @@ def drag_sr(t: float, cls: str, month: int, s: Mapping[str, float] | None = None
     return t * c / (s or b.BOOK_VOL)[cls]
 
 
-def class_drag(t: float, cls: str, x: np.ndarray, months: np.ndarray, s: Mapping[str, float] | None = None) -> np.ndarray:
+def class_drag(
+    t: float, cls: str, x: np.ndarray, months: np.ndarray, s: Mapping[str, float] | None = None
+) -> np.ndarray:
     sd = float(np.nanstd(x, ddof=1))
     d = np.array([drag_sr(t, cls, int(m), s) for m in months]) * sd / math.sqrt(12)
     return np.where(np.isfinite(x), d, np.nan)
@@ -368,8 +388,8 @@ def load_eq() -> Panel:  # pragma: no cover - cache
     root = _root()
     rets: dict[str, dict[int, float]] = {}
     for n in EQ_FILES:
-        _, rets[n] = month_end_returns(_yahoo_daily(root / "insure-2/raw-2026-11-18/yahoo" / f"{n}.json"))
-    _, rets["GSPC"] = month_end_returns(_yahoo_daily(root / "yahoo-1d/2026-11-12/^GSPC.json"))
+        _, rets[n] = month_end_returns(_yahoo_daily(root / INSURE2_RAW_PIN / "yahoo" / f"{n}.json"))
+    _, rets["GSPC"] = month_end_returns(_yahoo_daily(root / YAHOO_1D_PIN / "^GSPC.json"))
     return panel_from(rets)
 
 
@@ -403,8 +423,12 @@ def load_fi() -> Panel:  # pragma: no cover - cache
 def load_com() -> Panel:  # pragma: no cover - cache
     import datawide2
 
-    rows = datawide2.read_xlsx_rows(_root() / "manual-2026-12-07/worldbank/CMO-Historical-Data-Monthly.xlsx", 1)
-    hi = next(i for i, r in enumerate(rows) if r and any(str(x).strip() == "Copper" for x in r if x))
+    rows = datawide2.read_xlsx_rows(
+        _root() / "manual-2026-12-07/worldbank/CMO-Historical-Data-Monthly.xlsx", 1
+    )
+    hi = next(
+        i for i, r in enumerate(rows) if r and any(str(x).strip() == "Copper" for x in r if x)
+    )
     hdr = [str(x).replace("**", "").strip() if x is not None else "" for x in rows[hi]]
     col = {n: hdr.index(n) for n in COM_NAMES}
     px: dict[str, dict[int, float]] = {n: {} for n in COM_NAMES}
@@ -447,7 +471,7 @@ def load_shiller() -> Panel:  # pragma: no cover - cache
     import wide21_events as ev
     import xlrd  # type: ignore[import-untyped]
 
-    sheet = xlrd.open_workbook(str(_root() / "shiller/2026-11-12/ie_data.xls")).sheet_by_name("Data")
+    sheet = xlrd.open_workbook(str(_root() / SHILLER_PIN / "ie_data.xls")).sheet_by_name("Data")
     sh = ev.parse_shiller((sheet.row_values(i) for i in range(sheet.nrows)), date(2016, 12, 31))
     p = {m: v for m, (v, _) in sh.items()}
     return panel_from({"US": {m: p[m] / p[m - 1] - 1.0 for m in p if m - 1 in p}})
@@ -471,10 +495,14 @@ def books(panels: Mapping[str, Panel]) -> dict[tuple[str, str], tuple[Panel, np.
 
 
 def rescore(
-    months: np.ndarray, s: Mapping[tuple[str, str], np.ndarray], tt: Mapping[tuple[str, str], float],
-    keys: Sequence[tuple[str, str]], bsv_s: Mapping[str, float] | None = None, mult: float = 1.0,
+    months: np.ndarray,
+    s: Mapping[tuple[str, str], np.ndarray],
+    tt: Mapping[tuple[str, str], float],
+    keys: Sequence[tuple[str, str]],
+    book_s: Mapping[str, float] | None = None,
+    mult: float = 1.0,
 ) -> dict[str, float]:  # pragma: no cover - needs the cache
-    drags = {k: class_drag(tt[k], k[1], s[k], months, bsv_s) for k in tt}
+    drags = {k: class_drag(tt[k], k[1], s[k], months, book_s) for k in tt}
     trends = [("Trend", c) for c in b.CLASSES]
     g, d = b.combine([s[k] for k in keys], [drags[k] for k in keys], "ew")
     tg, td = b.combine([s[k] for k in trends], [drags[k] for k in trends], "ew")
@@ -497,7 +525,9 @@ def run(log: bool) -> None:  # pragma: no cover - needs the cache
     meas: dict[str, dict[str, float]] = {}
     for (f, c), (p, sig, kind) in books(panels).items():
         meas[f"{f} {c}"] = measure(p, sig, kind)
-    trend120 = {c: measure(p, past_return(p.r, skip=0, length=12), "sign") for c, p in panels.items()}
+    trend120 = {
+        c: measure(p, past_return(p.r, skip=0, length=12), "sign") for c, p in panels.items()
+    }
     sp = load_shiller()
     shiller = measure(sp, past_return(sp.r), "sign")
     measured = {(k.split()[0], k.split()[1]): v["T"] for k, v in meas.items()}
@@ -521,7 +551,14 @@ def run(log: bool) -> None:  # pragma: no cover - needs the cache
     for pm in (0.5, 2.0):
         sens[f"priors x{pm}"] = rescore(months, s, t_table(measured, pm), styles + trends)
     # s measured too: T / s_meas per rebuilt (f, c) at the class's c, priors elsewhere
-    tt_s = {k: (tt[k] * b.BOOK_VOL[k[1]] / s_meas[k] if k in s_meas and math.isfinite(s_meas[k]) and s_meas[k] > 0 else tt[k]) for k in tt}
+    tt_s = {
+        k: (
+            tt[k] * b.BOOK_VOL[k[1]] / s_meas[k]
+            if k in s_meas and math.isfinite(s_meas[k]) and s_meas[k] > 0
+            else tt[k]
+        )
+        for k in tt
+    }
     sens["s measured"] = rescore(months, s, tt_s, styles + trends)
     tt120 = dict(tt)
     for c in b.CLASSES:
@@ -537,7 +574,11 @@ def run(log: bool) -> None:  # pragma: no cover - needs the cache
             return hi
         for _ in range(16):
             mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if rescore(months, s, tt, styles + trends, mult=mid)["z"] >= target else (lo, mid)
+            lo, hi = (
+                (mid, hi)
+                if rescore(months, s, tt, styles + trends, mult=mid)["z"] >= target
+                else (lo, mid)
+            )
         return (lo + hi) / 2
 
     res["breakeven_c_multiplier"] = {"pick": cross(PICK_Z), "mech": cross(MECH_Z)}
@@ -563,11 +604,13 @@ def render(res: Mapping[str, object]) -> str:  # pragma: no cover - formatting
     lines = [
         "# bsv-turnover-1: results (generated by `research/lib/bsvturnover1.py`)",
         "",
-        "Statistics only. Card `research/cards/bsv-turnover-1.md`; record `research/bsv-turnover-1.md`.",
+        "Statistics only. Card `research/cards/bsv-turnover-1.md`; "
+        "record `research/bsv-turnover-1.md`.",
         "",
         "## Turnover per factor-class (T = traded notional per unit gross per year)",
         "",
-        "| Factor-class | Prior (bsv-bar-1) | Measured T | T before 1981 | T 1981- | s per gross (measured) | Instruments | Months | Span | Used |",
+        "| Factor-class | Prior (bsv-bar-1) | Measured T | T before 1981 | T 1981- "
+        "| s per gross (measured) | Instruments | Months | Span | Used |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---|---:|",
     ]
     for f in b.FACTORS:
@@ -577,11 +620,15 @@ def render(res: Mapping[str, object]) -> str:  # pragma: no cover - formatting
             if m:
                 span = f"{b.ym_str(int(m['first']))}..{b.ym_str(int(m['last']))}" if m["n"] else "-"
                 lines.append(
-                    f"| {k} | {b.TURNOVER[f]:.0f} | {_f(m['T'])} | {_f(m['T_pre1981'])} | {_f(m['T_post1981'])} | "
-                    f"{_f(100 * m['s_meas'], 1)}% | {m['n_instr']} | {m['n']} | {span} | {_f(tused[k])} |"
+                    f"| {k} | {b.TURNOVER[f]:.0f} | {_f(m['T'])} | {_f(m['T_pre1981'])} | "
+                    f"{_f(m['T_post1981'])} | {_f(100 * m['s_meas'], 1)}% | {m['n_instr']} | "
+                    f"{m['n']} | {span} | {_f(tused[k])} |"
                 )
             else:
-                lines.append(f"| {k} | {b.TURNOVER[f]:.0f} | not rebuilt | - | - | - | - | - | - | {_f(tused[k])} (prior) |")
+                lines.append(
+                    f"| {k} | {b.TURNOVER[f]:.0f} | not rebuilt | - | - | - | - | - | - | "
+                    f"{_f(tused[k])} (prior) |"
+                )
     t120 = res["trend_12_0"]
     sh = res["shiller_us_trend"]
     assert isinstance(t120, dict) and isinstance(sh, dict)
@@ -606,7 +653,13 @@ def render(res: Mapping[str, object]) -> str:  # pragma: no cover - formatting
         )
     g = res["gross"]
     assert isinstance(g, dict)
-    lines += ["", f"Gross (no costs): z {g['z']:+.2f}.", "", "## Sensitivities (shown, not deciding)", ""]
+    lines += [
+        "",
+        f"Gross (no costs): z {g['z']:+.2f}.",
+        "",
+        "## Sensitivities (shown, not deciding)",
+        "",
+    ]
     sens = res["sensitivity"]
     assert isinstance(sens, dict)
     for k, c in sens.items():
@@ -614,7 +667,8 @@ def render(res: Mapping[str, object]) -> str:  # pragma: no cover - formatting
     be = res["breakeven_c_multiplier"]
     assert isinstance(be, dict)
     lines.append(
-        f"- Break-even multiplier on c with the measured T: pick bar {be['pick']:.2f}x, mechanism bar {be['mech']:.2f}x"
+        f"- Break-even multiplier on c with the measured T: pick bar {be['pick']:.2f}x, "
+        f"mechanism bar {be['mech']:.2f}x"
     )
     return "\n".join(lines) + "\n"
 
@@ -648,4 +702,3 @@ def tries_rows(res: Mapping[str, object], stamp: str) -> list[str]:
 
 if __name__ == "__main__":  # pragma: no cover
     run(log="--log" in sys.argv[1:])
-
