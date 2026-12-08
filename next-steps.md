@@ -58,6 +58,14 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    distributions from private data source P2 and switches the record to private mode
    (`docs/data-sources.md`, "The runner's data path").
 
+3. Hand downloads no agent may make (robots.txt names AI agents, the terms forbid automated
+   download, or the page shows a human check; the browser agent included). Action: in a normal
+   browser, download the items marked **owner by hand only** in "Fetch list for the CoS browser
+   agent" below (now: IMF IFS exports, the two OECD downloads; FINRA only if the browser agent's
+   retry fails again), plus the owner-by-hand items in the private notes, into the folder each
+   item names; the CoS then adds the manifest lines. Why: these sources are open for our use but
+   only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
+
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
@@ -65,157 +73,138 @@ the terms allow). A lane adds an entry here only when it needs the owner's hands
 
 ## Fetch list for the CoS browser agent
 
-Owner ruling 2026-12-07 (`docs/DECISIONS.md`): sites that refuse scripts are fetched by the
-Chief of Staff's browser agent, by hand in a browser, where the site's terms allow it; lanes
-never fetch these hosts themselves. Save every file under
-`<cache_root>/manual-2026-12-07/<source>/` (the cache root from `local.toml`; never committed)
-and add a line per file to `<cache_root>/manual-2026-12-07/MANIFEST.txt`: source, URL, file
-name, size, sha256, UTC time. **Downloads are delayed** (2026-12-07: the browser extension is
-not connected), so every lane below stays parked until its files are in the manifest. Worked
-out from the records that name each source (lane `owner-list-1`, from the records and the
-cached publisher D chapter page, no network); most wanted first.
+Current list, rebuilt by lane `browser-list-1` (2026-12-08 ~17:00 UTC) from the older items 1-18,
+every browser or hand-fetch item in `research/*.md`, and the CoS manifest
+(`<cache_root>/manual-2026-12-07/MANIFEST.txt`, cited below as "manifest l.N") plus the folders under
+`<cache_root>/manual-2026-12-08/`. Open sources only; the private-source items (P1, P7, P10, P15,
+P19 and the lane-local X, Y and Z labels that are not ruled open) are in the private notes
+(`<private_dir>/browser-list-2026-12-08.md`) and are never named here. The older numbering
+(items 1-18) is retired; old item numbers are given in brackets for the records that cite them.
 
-1. `<P15 folder>/` publisher D US railroad stock price index, raw (P15 a), American railroad stock prices, the RAW index
-   (01/1855-07/1914, 12/1914-01/1937). URLs:
-   `<publisher D file>` and
-   `<publisher D file>`. Save as
-   `P15 a's data file` and `the doc file of P15 a`, and ALSO copy both to `<cache_root>/e4-indep-1/<P15 folder>/`, where
-   `research/rail-1.md` (steps 1-2) and `research/lib/rail1.py` expect them (about 40 KB).
-   Why: rail-1 (#242) ran no rule because the cached US railroad stock price index, smoothed (P15 b) is Macaulay's smoothed curve; the
-   raw index is the only unspent pre-1871 US stock series (Lane queue 3(c), own-vol's clean
-   independent stock data, 8(b)). Low value (about 14 years of one market). Parked until there.
-   FETCHED 2026-12-07 (manual-2026-12-07/<P15 folder>/); used by rail-2 (#407).
-2. `<P15 folder>/` publisher D US long-term government bond yield (P15 m), US long-term government bond yield 1919-1944. URLs:
-   `<publisher D file>` and
-   `<publisher D file>`. Save as
-   `US long-term government bond yield (P15 m).dat`, `US long-term government bond yield (P15 m).txt`. Why: invest-rescore-1's DEEPER follow-up (a clean monthly US
-   long-bond yield 1919-1944 lets the bond sleeve back into 1927-1953 for a full (b);
-   `research/invest-rescore-1.md`, data-long-1's source table). Low value.
-3. `finra/` FINRA margin statistics, page
-   `https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics`: the
-   monthly margin-statistics spreadsheet linked there (debit balances in customers' securities
-   margin accounts, full history). Save the file under its own name plus the page as
-   `margin-statistics-page.html`; read the site's terms of use first. Why: wide-29 Q3
-   `margin-leverage` (score 4, parked on data: finra.org blocks scripts, `research/wide-29.md`
-   item 2) and parked-gates-1's Y5 source (`research/parked-gates-1.md`; W33 was gated on the
-   Z.1 substitute and is dead, do not redo it). Parked until there.
-4. `worldbank/` World Bank Commodity Price Data ("Pink Sheet"), monthly prices:
-   `https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx`
-   (CC BY 4.0; `research/lib/long_x_fetch.py` `PINK`). Save as `CMO-Historical-Data-Monthly.xlsx`
-   and copy to `<cache_root>/data-long-3/worldbank/2026-12-07/`, where `long_x.parse_pink`
-   reads it. Why: metals and softs from 1960 as monthly averages (data-long-3), platinum back to
-   the 1970s for survey-8's metal idea, a second long gold beside the datahub series
-   (asset-ledger-1). Parked until there.
-5. `measuringworth/` MeasuringWorth, the Dow Jones Industrial Average dataset page
-   (`https://www.measuringworth.com/datasets/DJA/`) and its terms: save the page and any terms
-   page as text (`dja-page.txt`, `terms.txt`). Download the daily DJIA file only if the terms
-   allow this use (the footer read by stale-checks-1: "may be used for non-profit educational
-   purposes if proper credit is given"; nothing on downloads). Why: stale-checks-1 (#220) took
-   its point series from an OCR of Schwert's appendix because MeasuringWorth's terms were
-   unclear (`research/stale-checks-1.md`, Lane queue 7(b)). A cross-check only; low value.
-6. `parlgov/` ParlGov licence: the Harvard Dataverse dataset page
-   `https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/2VZ5ZC`, its
-   "Terms" tab, saved as `dataverse-terms.txt` (no data file needed: wide-25's
-   `view_cabinet.csv` is cached). Why: wide-25 (#221) and w41-neg-1 used ParlGov but its licence
-   was never read (bot challenge), so nothing ParlGov-derived may be committed beyond statistics
-   until it is (`research/wide-25.md` "Data terms", Lane queue 7(c)).
-7. `<P15 folder>/` publisher D chapter IV (prices), single commodities that start before 1890
-   (27 series; ids from the chapter page cached by data-wide-2, listed in the private registry as
-   P15 x, `[P15] chapter4_ids`).
-   Per id: `<publisher D file>>.dat` and
-   the matching doc file, saved under the same names in `<P15 folder>/ch04/`. Why:
-   data-wide-2's rank 3 (a single-commodity trend pool 1841-1912, before the 1913 PPI groups
-   pooled-2 used; `research/data-wide-2.md`). No lane is carded yet, so last priority. The 59
-   further single-commodity series that start 1890-1903 (mostly the BLS wholesale block) are left
-   until a carded lane asks for them.
-8. `<publisher A folder>/` publisher A share prices, dataflow
-   `publisher A.SDD.STES,DSD_STES@DF_FINMARK` (publisher A's data explorer, "Financial market" data; measure
-   share prices, monthly, every reference area, full history), exported as CSV
-   a share-price CSV (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
-   emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
-   wanted"). Last priority.
-9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
-   Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
-   the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
-   id `1hBmVsCIzhVyzmt0FFno2oT-9aEcRVj1g`) and the "excel" file with all data up to 2025
-   (Google Sheets id `17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1`, File > Download > xlsx). Save under
-   their own names. Why: monthly US predictors 1871- (dividend and earnings yields, bill and
-   bond yields, credit spreads, inflation, variance), the standard century predictor set;
-   scripts may not fetch it (downloads go through `drive.usercontent.google.com`, robots.txt
-   `Disallow: /`; data-wide-3). No lane carded yet: low priority.
-10. `<P7 folder>/` P7 fund flow statistics: the weekly "Estimated Long-Term Mutual Fund Flows" and
-   "ETF net issuance" history files and the monthly "Trends in Mutual Fund Investing" history
-   (P7's statistics page), saved under their own names; read the site's terms
-   first. For first-published values (the lead's rule) also save the archived weekly releases
-   as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
-   asked for (data-wide-3); P7's host answers 403 to scripts. No lane carded yet.
-11. DONE `ishares/` TLT's distribution of ex-date 2026-12-01, confirmed by the CoS browser
-   agent by eye on the iShares TLT product page at 2026-12-08 05:44 UTC (no scraping): ex-date and
-   record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
-   return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
+Rules (owner 2026-12-07, CoS 2026-12-08): lanes never fetch these hosts themselves. Save under
+`<cache_root>/manual-2026-12-08/<folder>/` (or `manual-2026-12-07/` for older items), never
+committed, one manifest line per file (source, URL, file, bytes, sha256, UTC time). Read the host's
+robots.txt in the browser first. Two tiers (CoS 2026-12-08 16:57 UTC): **tier 1**, a robots.txt
+that names Claude or other AI agents with a Disallow: no agent access at all, the browser agent
+included, the item is **owner by hand only**; **tier 2**, a generic `User-agent: *` Disallow or a
+host that only refuses scripts: no scripted access, but the item is **browser agent, named files**:
+the browser agent may fetch the named files once the terms are read and allow our use, at most 15
+files per host per session, no bulk download, no crawling, never past a bot check (a bot check
+stops the item; note it). Items whose terms or a CoS ruling forbid any automated download are also
+owner by hand only. No logins, forms, CAPTCHAs or terms acceptance. The
+browser brief quotes the owner's standing instruction of 2026-12-07 ("manual downloads you should
+be able to deal with through the Chromium extension using an agent"). Value classes are
+data-value-1's (D = century multi-asset monthly, A/B = individual stocks, I = information
+inputs); "compliance" = re-sourcing inputs of existing records.
 
-12. `bea/` BEA NIPA and fixed-asset tables (p8-resource-1): apps.bea.gov's robots.txt
-   disallows scripts on the data paths (`/national/`), and the API needs a registered key. Save
-   the "Download" CSVs of NIPA Tables 2.4.5 (PCE by type, monthly and annual: housing and
-   utilities, PCE), 2.6 (personal income: wages and salaries, monthly), 1.1.5 and 1.1.6 (GDP,
-   real GDP, quarterly), 5.3.5 and 5.3.6 (private nonresidential fixed investment) and 5.7.5
-   (private inventories), plus Fixed Assets Table 4.1 (net stock, nonresidential), from
-   `https://apps.bea.gov/iTable/` (read BEA's terms page first; public domain, cite BEA). Why:
-   re-source the BEA series the records took from P8 (wide-31 W48 / gate-null-4, wide-58 W95
-   W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined P8 copies; ids and records in
-   `research/p8-resource-1.md` section 2. Parked until there.
-13. `goethe-de/` (data-hunt-check-1, most valuable new item) German stock exchanges 1871-1914,
-   "Historische Geld- und Kapitalmarktdatenbank" (Center for Financial Studies; licence CC BY-SA
-   4.0, quoted in `research/data-hunt-check-1.md`). Nine files, about 7.7 MB, from the repository
-   page `https://fif.hebis.de/xmlui/handle/123456789/58`. Each file is
-   `https://fif.hebis.de/xmlui/bitstream/handle/123456789/58/<file>?sequence=<n>&isAllowed=y`:
-   Berlin.xls (4), Frankfurt.xls (5), Hamburg.xls (6), Koeln.xls (7), Leipzig.xls (8),
-   Muenchen.xls (9), Anmerkungen.pdf (1), Datenbankbeschreibung.pdf (2), datadescr.doc (3). Save
-   them under their own names plus the repository page as `repository-page.html`. Why: monthly
-   individual stocks in an era no published signal was fitted on (sketch `german-mom-1871` in
-   `research/ideas.md`). Scripts cannot get them: the host resets TLS from this machine, and its
-   robots.txt gives named AI crawlers `Disallow: /` (`User-agent: *` may fetch the bitstreams).
-   Nine files fetched by a person in a browser are within that. **CoS 2026-12-08 10:58: the owner fetches
-   these by hand; no agent access to this host (browser agent included).**
-14. (data-hunt-check-1) Browser fetch list for private dataset P15, kept in the private notes
-   (30 files: 10 bond/rate series, 5 commodity series).
-15. `statcan/` (data-wide-4) Statistics Canada table 10-10-0122-01, "Financial market
-   statistics, last Wednesday unless otherwise stated, Bank of Canada" (monthly, 71 series, from
-   1934; discontinued 2023; Open Government Licence - Canada). First read
-   `https://www150.statcan.gc.ca/robots.txt` in the browser: if it disallows Claude agents, stop
-   and note it (a person may fetch by hand). Otherwise save `10100122-eng.zip` from
-   `https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip` and the open.canada.ca catalogue
-   record page. Why: Canadian monthly bill, bond and bank rates from 1934 (`research/data-wide-4.md`).
-   Low priority; no lane carded.
-16. `waldenstrom-se/` (data-wide-4) **Owner by hand** (Dropbox's robots.txt disallows `/s/`, `/sh/`
-   for every agent, browser agent included). From the author's page
+### Open, most valuable first
+
+1. `x1/` **Lisbon foundational-data methodology note** [old 18] (x1-fetch-1, x1-structure-1, lane
+   `lisbon-audit-1` in progress; class A/B, stock-level 1900-1987 outside the US; high: small, and
+   it completes a set already on disk). URL
+   `https://www.cmvm.pt/CKEditorReactive/FileDownload?GUID=e49f5a71-437a-47b7-8ca3-9bcf098cd596`
+   (listed on `https://library.novasbe.pt/databases/lisbon-stock-exchange-in-the-twentieth-century/`).
+   Save the pdf under its own name in `manual-2026-12-08/x1/`. Status: **failed** 2026-12-08
+   15:02-15:08 UTC, three clicks on the library page, no file landed (the other eight did).
+   Retry: open the link alone in a FRESH tab (Chrome blocks a second automatic download from the
+   same tab, and may show a pdf in its viewer instead of saving it: then use the viewer's
+   download button); look at `chrome://downloads` for a blocked or failed entry; if the CMVM app
+   shows an error, save its text as `methodology-note-error.txt` with the time. The library page
+   says CMVM is updating the series to 2024, so a missing file may be a server change: note it
+   and retry on a later day.
+2. `imf-ifs/` **IMF International Financial Statistics, monthly** [old 17] (data-wide-4, its Y1; class D,
+   about 1950-1970 for 20-40 countries: FX, bill and bond yields, share prices; medium). **Owner by
+   hand only** (CoS 11:28: IMF data open with attribution, but the terms forbid automated bulk
+   download; no agent, browser agent included). Save `https://www.imf.org/en/About/copyright-and-terms` as `imf-terms.txt`, then on
+   `https://data.imf.org/` (IFS) export as CSV, monthly, all countries, full history, at most 5
+   exports: (a) exchange rates, national currency per USD, end of period; (b) policy or discount
+   rate, Treasury bill rate, government bond yield; (c) share price index. If an account is
+   needed: stop and note it. Cite "Source: International Monetary Fund, <database>, <link>".
+   Status: **open**, not tried.
+3. `bea/` **BEA NIPA and fixed-asset tables** [old 12] (p8-resource-1; compliance: re-sources
+   the BEA inputs of wide-31 W48 / gate-null-4, wide-58 W95-W96, wide-59 W97 and wide-61
+   W101-W102 off quarantined copies; medium). **Browser agent, named files** (tier 2, at most 15
+   per session): `apps.bea.gov/robots.txt` (read
+   2026-12-08 16:50 UTC, copy in `<cache_root>/browser-list-1/2026-12-08/robots/`) is
+   `User-agent: *` `Disallow: /` with `Allow: /iTable/` and `/api/`, so the interactive tables are
+   allowed and `/national/` is not; use only `https://apps.bea.gov/iTable/` pages and their
+   "Download" CSV. Tables: NIPA 2.4.5 (monthly and annual), 2.6 (monthly), 1.1.5, 1.1.6, 5.3.5,
+   5.3.6, 5.7.5 and Fixed Assets 4.1; read BEA's terms page first (public domain, cite BEA). If a
+   download goes through a disallowed path or a bot check, stop and note it. Ids and records:
+   `research/p8-resource-1.md` section 2. Status: **open**, not tried.
+4. `waldenstrom-se/` **Swedish stock and bond returns (Waldenström)** [old 16] (data-wide-4;
+   class D, monthly Swedish legs before 1926 inside JST's years; low-medium). **Browser agent,
+   named files** (tier 2: Dropbox's robots.txt disallows `/s/`, `/sh/` and `/scl/` for
+   `User-agent: *`, without naming AI agents; the six files plus the page are within 15). From
    `https://sites.google.com/view/danielwaldenstrom/data-programs`: "Stock and bond returns
-   1901-2022" (folder link) and its appendix, "Bond yields 1856-2022" and its appendix,
-   "Monthly bond prices 1933-1948", "Monthly and weekly bond yields and prices 1933-1948"
-   (six links; save the page too). Why: Swedish monthly stock and bond legs before 1926 (no
-   licence stated; open by precedent, accepted by the lead 2026-12-08 as for Goyal-Welch;
-   `research/data-wide-4.md`). No lane carded.
-17. (data-wide-4) Private browser items Y1-Y3 (and Y6, low) are in the lane's private notes;
-   Y1-Y3 wait for a CoS ruling and stay private and unfetched until then.
-18. `x1-cmvm/` (x1-fetch-1) CMVM "Indice da Bolsa de Lisboa desde 1900" (data by Costa, Mata
-   and Justino; open: the site notice allows free use with the source named, no commercial use;
-   robots.txt allows the path). The links open a JavaScript app, so a script gets only an HTML
-   shell. From the library page
-   `https://library.novasbe.pt/databases/lisbon-stock-exchange-in-the-twentieth-century/` click the
-   nine links (all `https://www.cmvm.pt/CKEditorReactive/FileDownload?GUID=<guid>`):
-   4bfc85df-94ce-484c-a57c-98b3e52c8546 (Série final 1900 a 2013.xls),
-   2e621512-6fe0-40a3-9fc9-5b6105a908a5 (Cálculo da Série.xls),
-   e49f5a71-437a-47b7-8ca3-9bcf098cd596 (foundational data methodology note, pdf),
-   e0f0e70f-b253-4281-a5bb-808d850ac6a0 (Informação estatística.zip, foundational data 1900-1987),
-   b3491bf3-1652-4a41-85e3-9f2bb80242f7 (weekly index with dividends, methodology note, pdf),
-   3b767938-24b1-4b56-bd8b-afc242177cc3 (Informação estatística.zip, weekly index),
-   ae097acc-8372-486e-a51f-a2674e008575 (Impacto das nacionalizações.pdf),
-   5fbee16d-2a5e-4b85-bccd-98315ae56cfc (Cálculo das Indemnizações Corrigido.xls),
-   38631958-3a20-47e0-8101-dc96a54f8503 (Comparação da Capitalizações entre 1974 e 1978.xls).
-   The two zips share a name: save them as `fundacional-informacao-estatistica.zip` and
-   `semanal-informacao-estatistica.zip`. Sizes unknown (probably < 30 MB in all). Why: company-level
-   prices, volumes, bid/ask and cash dividends of one European exchange 1900-1987, a pre-1990
-   stock-level history outside the US (`research/x1-fetch-1.md`). No lane carded.
+   1901-2022" and its appendix, "Bond yields 1856-2022" and its appendix, "Monthly bond prices
+   1933-1948", "Monthly and weekly bond yields and prices 1933-1948"; save the page too. Open by
+   precedent (no licence; lead 2026-12-08). Status: **open**.
+5. `oecd-mei-revisions/` **OECD MEI Original Release Data and Revisions Database**
+   (inputs-wide-1, its Z1; class I, first-print macro for OECD members from 1999, splices onto the
+   Dallas Fed real-time set; low-medium). **Owner by hand only** (CoS 11:42: OECD open with
+   attribution; direct OECD downloads by hand only; Data Explorer shows a human check). Terms
+   already read (CoS round 2).
+   Status: **open**, not tried.
+6. `oecd-share-prices/` **OECD monthly share prices** [old 8] (reversal-3rd-1 WIDER; class B/D,
+   about 47 countries from the 1950s; low). **Owner by hand only** (as item 5). Dataflow
+   `OECD.SDD.STES,DSD_STES@DF_FINMARK`, measure share prices, monthly, every reference area, full
+   history, CSV. Status: **failed** 2026-12-08 (CoS round 2: Data Explorer asked "Please confirm
+   you're human"; not solved), now a person's item.
+7. `bde/` **Banco de España historical interest rates** (data-wide-4, its Y6; class D, Spanish
+   official rates 1873-1998; low). **Browser agent, named files** (tier 2; bde.es robots.txt blocks only search pages and
+   four register files; the repository answers 400 to scripts). Legal notice **DONE** (manifest
+   l.22, `manual-2026-12-08/y6/aviso-legal.txt`: free private use; published calculations allowed
+   citing the Banco de España). Remaining: "Tipos de interés del Banco de España seleccionados
+   1873-1998" (repositorio.bde.es handle 123456789/23478), from
+   `https://www.bde.es/webbe/es/estadisticas/otras-estadisticas/historicas/bloques/banco-espana.html`.
+   Status: **open** (optional; no lane carded).
+8. `statcan/` **Statistics Canada table 10-10-0122-01** [old 15] (data-wide-4; class D, Canadian
+   monthly bill, bond and bank rates 1934-2023; low). **Browser agent, named files** (tier 2: the host
+   refuses scripts), robots first: the script got a "Security Check" page (HTTP 403) for
+   `https://www150.statcan.gc.ca/robots.txt` on 2026-12-08 16:50 UTC, so the real file must be
+   read in the browser; if it names AI agents (tier 1), owner by hand only; if the browser too
+   meets the security check, stop and note it. Then `https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip` and the
+   open.canada.ca catalogue record (Open Government Licence - Canada). Status: **open**.
+9. `finra/` **FINRA margin statistics** [old 3] (wide-29 Q3 `margin-leverage`, parked-gates-1
+   Y5; class I, low prior: W33 on the Z.1 substitute is dead). **Browser agent, named files**
+   (tier 2 unless its robots.txt names AI agents: read it first). Page
+   `https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics`: the
+   monthly spreadsheet plus the page and the terms of use. Status: **failed** (CoS round 1, two
+   tries, 2026-12-07: the site refused the browser agent too). One retry on a later day; if it is
+   refused again, it moves to the owner by hand.
+10. `papers/` **Literature second pass** (survey-9, survey-8, survey-7b; reading, not data; low:
+   survey-8 and survey-7b say no verdict would change). In order: Zakamulin-Giner (2022) full
+   text (data source; whether the 1857-1925 values are averages), Greyserman-Kaminski's data
+   chapter, Geczy-Samonov (2017) time-series results, the Campbell-Grossman-Turner indices;
+   then survey-8's M1 table and L2 paper, survey-7b's V3, H3, D6. Only pages that open without a
+   challenge (SSRN, core.ac.uk and similar showed Cloudflare challenges; the agent does not solve
+   them). Status: **open**.
+11. **Goyal-Saretto option data** (data-wide-3; class E; only if a lane asks): same Google Drive
+   route as Goyal-Welch. Status: not listed for fetching.
+
+### Done (on disk; see the manifest)
+
+- [old 13] German exchanges 1871-1914 (CC BY-SA 4.0), nine files, **fetched by the owner by
+  hand** 2026-12-08 11:04 UTC into `manual-2026-12-08/goethe-de/` (own `MANIFEST.txt` there; the
+  host's robots.txt names AI crawlers, tier 1, so owner by hand only). german-audit-1: NO-GO, parked.
+- [old 18] Lisbon (CMVM) files: 8 of 9, manifest l.24-31, plus the site notice (l.21) and the
+  library page (l.23). Names differ from the old item: `1900 a 1987.zip` is the foundational data
+  (GUID e0f0e70f), `Quinquénio 1900-1987.zip` the weekly-index computation (GUID 3b767938),
+  matched by click order. File names have accents: NFC-normalise. The note is item 1 above.
+- [old 9] Goyal-Welch(-Zafirov) to 2025: manifest l.15-16 (`manual-2026-12-08/goyal-welch/`).
+  CoS note: `Data2025.xlsx` holds the raw series (Monthly, Quarterly, Annual sheets); the zip's
+  per-predictor CSVs (5-17 MB each) look like estimation output: check before use.
+- [old 4] World Bank Pink Sheet: manifest l.11, copied to `data-long-3/worldbank/2026-12-07/`
+  (l.19). The live URL now carries doc id `74e8be41ceb20fa0da750cda2f6b9e4e-0050012026`.
+- [old 6] ParlGov terms: manifest l.14, CC0 1.0 (2024 and 2022 releases). Which release #221 used
+  was not checked.
+- [old 5] MeasuringWorth DJIA page and terms: manifest l.12-13. Closed: non-profit educational use
+  only, so its data are NOT used (CoS); no data file fetched.
+- [old 11] One ETF distribution row read by eye (PR #403); the page copy is in quarantine.
+- [old 1, 2, 7, 10, 14, 17] Private-source items (P1, P7, P15, P19 and the private labels):
+  fetched ones (P1, P7, P15 a and m, P19's author page) and the open or closed rest are in the
+  private notes.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -858,6 +847,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
   the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
   - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
+- DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
+  fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
+  path and through an independent implementation that does not call the code under check (side
+  from the record, outcome from the gate's own code, fresh DK t, ranks, rule (d) and tally; outer
+  dose rebuilt). The two agree exactly (0 of 10,000 rule (d) booleans differ, t gap 2e-14); all
+  ten adapters sit on their predicted side against their records. J3s8 main r95 0.84% unchanged;
+  J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
+  - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
+
+- replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
+  W47, W89 and W91 re-run offline from committed code and the cache: every result file is
+  byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
+  No verdict changes. Record `research/replicate-old-1.md`. FOLLOW-UP (one lane): gates on
+  `harness.load_history` read gitignored Yahoo-origin bars in `research/data` that exist only in old
+  lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
+  under the cache root with manifest lines and point `harness` there. Also add manifest lines for
+  `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
+- [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
+
+- guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
+- lit-small-mkts-1 (2026-12-08, DONE, PR open): literature check before any `lisbon-mom-1900` card.
+  No published momentum, value or size sort of Lisbon shares found (any year before 1988); index-level
+  TSMOM on Lisbon 1900-2020 is published (Lobao and Rosario 2023) but on monthly averages of a weekly
+  index. the Dutch, Swiss and French markets (1900-1925) and Brussels (1873-1914) are used up for momentum, size
+  and beta. Proposal for the lead: a Lisbon card takes 1926-1973 as primary, 1901-1925 as replication.
+  Follow-ups: a person checks the 2017 book's chapters (host unreachable) and the agent-closed hosts
+  listed in the record; a data-hunt lane checks the Stockholm 1912- official lists (open archive,
+  terms unread) as a second post-1925 stock-level era. Record `research/lit-small-mkts-1.md`.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -2290,7 +2307,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `run_daily` and `reconcile.check_lines`, one PR with tests and a DECISIONS entry
     (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
     about 1.6 bp.
-- DONE data-audit-1 (engineering audit, owner-ordered; `research/data-audit-1.md`): downloaded
+- [folded: summary-29] DONE data-audit-1 (engineering audit, owner-ordered; `research/data-audit-1.md`): downloaded
   data on the current trees of `main`, `paper-trail` and the 18 open branches, by category and
   count (per-file list and source readings are private, in the registry's folder). Adds
   `tests/test_no_downloaded_data.py` (data-like files outside our own results, files above 1 MB,
@@ -2511,7 +2528,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOLLOW-UP (low): publisher-specific series codes (P11 benchmark ids, publisher B gold and
     publisher A dataflow ids, publisher D `m1xxxx` ids) are kept like P8 ids; move them to the
     registry if the CoS rules that series codes count as names.
-- DONE labels-2 (engineering and records, PR #442, no try logged; CoS 11:38 and 11:42 rulings):
+- [folded: summary-29] DONE labels-2 (engineering and records, PR #442, no try logged; CoS 11:38 and 11:42 rulings):
   in the current tree (history untouched) private dataset P8 is named only "P8": names, hosts
   (code keeps a SHA-256 digest; the old fetchers keep stand-in URLs on the reserved host
   `p8.invalid`), cache folders (`<P8>` / `<P8V>` resolved by `snaps.p8path` from the registry),
@@ -2710,7 +2727,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     unaffected (dry run: identical outputs, main vs branch).
   - Follow-up (low): `register2.py` family weights still read duplicates from `tries.jsonl`.
 
-- DONE inputs-wide-1 (data survey, PR #436; `research/inputs-wide-1.md`): non-price inputs with a
+- [folded: summary-29] DONE inputs-wide-1 (data survey, PR #436; `research/inputs-wide-1.md`): non-price inputs with a
   long real-time history. Open and cached (`~/data/grimstrade/inputs-wide-1/2026-12-08/`, manifest,
   never committed): Dallas Fed real-time OECD database (money and industrial production as printed
   in MEI, up to 147 vintages 1962-1998, 23 money countries), Philadelphia Fed manufacturing survey
@@ -2727,7 +2744,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lead: `data-api.ecb.europa.eu/robots.txt` redirects to a file that disallows Claude agents;
     data-wide-3 counted one request there. Check which cached file (if any) came from it.
 
-- DONE x1-fetch-1 (data lane; `research/x1-fetch-1.md`): data-hunt-check-1's X1, ruled open by
+- [folded: summary-29] DONE x1-fetch-1 (data lane; `research/x1-fetch-1.md`): data-hunt-check-1's X1, ruled open by
   the CoS, is the CMVM "Indice da Bolsa de Lisboa desde 1900" (company data 1900-1987 and index
   1900-2013 by Costa, Mata and Justino). cmvm.pt robots.txt (real file) allows the path; the site
   notice allows free use with the source named, no commercial use. **Not fetched**: the nine
@@ -2753,7 +2770,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   entry tripled here. No try logged. Merged after the fold, for summary-29: #436 inputs-wide-1
   and #441 x1-fetch-1 (data surveys, counts unchanged).
 
-- DONE x1-structure-1 (data lane; `research/x1-structure-1.md`, reader `research/lib/x1structure1.py`):
+- [folded: summary-29] DONE x1-structure-1 (data lane; `research/x1-structure-1.md`, reader `research/lib/x1structure1.py`):
   structure-only read of the 8 CMVM Lisbon files on disk (all sha256 match; the foundational
   methodology note is still missing). Company base: weekly (Wednesday) traded price, best bid
   and best offer, par and shares for every listed share line 1900-1974 (41-152 a year, about 625
@@ -2770,10 +2787,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: CoS retry of the foundational methodology note; literature check for published
     momentum work on these data.
 
-- DONE 2026-12-08 compliance-1 (lead, private findings in the CoS repo): nothing live reads private dataset P10 (live books, runner, reports, workflows, desktop jobs and gym do not); its readers are frozen research only, so the freeze breaks nothing. The last latent new-download path (`scripts/backfill/small.py` listing P10's indices) is removed. Private dataset P11 is ruled OPEN by the CoS (publisher's terms read; keyless, at most 5 calls a minute and 1,000 a day; cite the publisher and date; no raw rows committed). No model, RL or ML lane trained on P2.
+- [folded: summary-29] DONE 2026-12-08 compliance-1 (lead, private findings in the CoS repo): nothing live reads private dataset P10 (live books, runner, reports, workflows, desktop jobs and gym do not); its readers are frozen research only, so the freeze breaks nothing. The last latent new-download path (`scripts/backfill/small.py` listing P10's indices) is removed. Private dataset P11 is ruled OPEN by the CoS (publisher's terms read; keyless, at most 5 calls a minute and 1,000 a day; cite the publisher and date; no raw rows committed). No model, RL or ML lane trained on P2.
 - WATCH: the unfrozen proposal `fomc-bond-drift@1` pins `research/lib/ann1_event.py`, which reads P2 minute bars. It may not be frozen as it is: either drop the minute window first, or run it as plain code with no agent reading P2 rows (lead's call when it comes up).
 
-- DONE 2026-12-08 dose-rebuild-1 (data compliance; `research/dose-rebuild-1.md`, code
+- [folded: summary-29] DONE 2026-12-08 dose-rebuild-1 (data compliance; `research/dose-rebuild-1.md`, code
   `research/lib/doserebuild1.py`, card `research/cards/dose-rebuild-1.md`): the W81, W90 and
   W100 doses rebuilt from their publishers and each gate re-run on its frozen code path (three
   `note` rows; no re-gating). W100: dose from the Board's H.8 package identical on all 409 gate
@@ -2785,6 +2802,30 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive.
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
     (kept, not used; no reader).
+
+- DONE summary-29 (summary lane; branch `summary-29`, PR #449): folded #425, #436, #441 and
+  #443-#448 (#444 and #445 are the one-commit copies of #427 and #442, closed unmerged) into
+  `research/SUMMARY.md` ("Verdicts of 2026-12-08 (desktop lead, late afternoon, ...)": gates
+  re-run on publisher data, data found or described, data and rule changes, lessons; plus
+  Still open, Decisions, Where to read more). Counts unchanged, checked on main (no new count
+  section in `gate-null.md`, four `note` rows in `tries.md`): 141 mechanisms, 30 tested by a
+  strategy, none passed; 112 gates; seven kill-only passes, all killed by their replications;
+  bar 0.10 / 141 = 0.00071. `BAR.md` regenerated by the register: 5,787 distinct tries, N
+  1,448, N_eff 656, z 4.78 unchanged. Eight entries here marked `[folded: summary-29]`. No try
+  logged. Open drafts at the time of the fold, for summary-30: #450-#454.
+
+- DONE 2026-12-08 browser-list-1 (list only, no statistic, no card): "Fetch list for the CoS
+  browser agent" rebuilt as one deduplicated, current list (open sources, ordered by value, each
+  with URL, target folder, lane and value class, status fetched / failed how / open, manifest
+  line references); private-source items moved to the private notes; old item numbers kept in
+  brackets. New facts: apps.bea.gov robots.txt allows `/iTable/` (BEA stays a browser item);
+  StatCan's robots.txt answers scripts with a security-check page (read it in the browser);
+  one "Needs the owner's hands" entry for the owner-by-hand-only items. Labels follow the CoS
+  robots tiers of 16:57 UTC (tier 1 owner by hand only; tier 2 browser agent, named files). Two robots copies in
+  `<cache_root>/browser-list-1/2026-12-08/robots/` (manifest).
+  - CHECK (CoS): the private notes flag one robots question about a private source's data host.
+  - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
+    by their retry notes.
 
 ## Lane queue (each from `main`)
 
