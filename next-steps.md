@@ -837,7 +837,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 stockholm-hunt-1: data hunt for post-1925 small-market stock-level data (the Swedish exchange first; no statistic, no card); branch stockholm-hunt-1
+- stockholm-hunt-1 (2026-12-08, DONE, PR open): data hunt for post-1925 small-market stock-level data
+  (Swedish, Finnish, Norwegian, Danish, Belgian, Dutch, Swiss, Spanish, Italian). No free and open
+  stock-level base found; the firm-level sets (Z1-Z5) need an account, are unreleased or have unread
+  terms, so nothing can be pooled with X1 now. Record research/stockholm-hunt-1.md. Follow-ups: CoS
+  browser reads Z4's terms (host refuses scripts); Z5 has no terms page (a contact is the owner's call);
+  watch Z3's author page. Counts unchanged.
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
