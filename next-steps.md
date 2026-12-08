@@ -837,6 +837,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
+  frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
+  SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
+  (would have killed a pass). Bridge: W117's own countries through the same machinery t -4.87, so the gap is the
+  countries. W114's mechanism has no live gate. Not blind: R114's post-hoc industry cell (same computation) was seen
+  before the card; the card says so. +1 gate, no mechanism; R117 row in gate-null.md, no count section.
+  - Lead's call at review: R117 counts as a gate (+1 under W114's mechanism) although its main number was public before the card; every gating item is copied, and a known number could only confirm the kill.
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
