@@ -1885,6 +1885,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (add #410's gate if it merges first).
   - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
     noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
+- DONE strike-idleness-1 (WIDER, Lane queue 4, PR #413; `research/strike-idleness-1.md`, card
+  `cards/strike-idleness-1.md`): gate **W108 `strike-idleness`** (wide-20 P12). BLS major work
+  stoppages, days idle over the past twelve published months against the ten latest published
+  years, French Mkt-RF of m+2, wide-28 / wide-59 design: **fails**, t +0.02, ranks 18/41 shifted
+  and 21/41 IAAFT (gating); the long annual cell (708 rows from 1966) t +0.86. The sketch's
+  "monthly from 1947" was wrong: monthly only from 1981 (gate rows 1990-08 .. 2025-08). BLS
+  fetched as bulk flat files (167 KB) with the project contact read only from
+  `<private_dir>/contact.toml`; a test checks a dummy contact never appears in output, logs,
+  files or errors. Card's counting proposal: under W96's mechanism (reviewer option new).
+  Follow-ups: none for this mechanism; the contact helper in `research/lib/strike1_fetch.py` can
+  move to `src/grimstrade/` for SEC EDGAR (insider-tell).
+  - Lead's call (Desktop lead 2026-12-07, after review, reversible by the owner): W108 counted
+    under W96's mechanism (labour's claim on output as a priced risk), 0 mechanisms, +1 gate. On
+    main after #411 (W106, R106) and #416 (bsv-bar-1; 139 mechanisms, 30 tested by a strategy,
+    105 gates; #410, #412 not yet merged): 139 mechanisms, 30 tested by a strategy, 106 gates, six
+    kill-only passes (all six killed by their replications), bar 0.10 / 139 = 0.00072.
 
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
@@ -2128,7 +2144,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    fetched by hand; insurance Too few falls (1 fall), own-vol P4+ not confirmed, not contradicted.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
-   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
+   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (DONE 2026-12-08, strike-idleness-1, W108 dead; was still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    ~~skip it unless the owner provides a generic project contact.~~ UNPARKED 2026-12-07, queued as
    a lane: the contact is the project address in `<private_dir>/contact.toml` (key
