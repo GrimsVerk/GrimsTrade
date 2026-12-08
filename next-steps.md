@@ -1950,8 +1950,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     diversified styles on tradable series against the repo's own `tsmom12`, measured
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
-- DONE yale-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399: merge #399 first;
-  `research/yale-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (private dataset P1,
+- DONE p1-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399 (merged);
+  `research/p1-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (private dataset P1,
   Railways, Banks, Misc ordinary shares; 20 equal-weighted sector indices, 39 segments; the pool's
   own calendar at d = 25%: 27 falls in 10 clusters). **"Holds only as lower exposure"**: 10 of 10
   clusters and 27 of 27 falls lost less (S 0.59 against 0.32 fixed); the per-fall timing gap
@@ -1960,9 +1960,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   P1's government-stocks section is not equity; P1's cleaned type table is cut at
   Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
   No count change proposed (13 insure-check rows, 1 note).
-  - DEEPER (yale-stocks-1): `own_vol_70` / rule X on the P1 equity pool with #231's design (the
+  - DEEPER (p1-stocks-1): `own_vol_70` / rule X on the P1 equity pool with #231's design (the
     last unspent pre-1927 own-vol stock sample), after a stale-price check of the index.
-  - DEEPER (yale-stocks-1): a stale-price-robust P1 index (securities traded in the month only),
+  - DEEPER (p1-stocks-1): a stale-price-robust P1 index (securities traded in the month only),
     carded before any return; the same card on P1 preference shares and debentures.
   - Data (CoS browser agent, optional): a complete copy of P1's type table would replace the
     keyword equity filter for Misc.

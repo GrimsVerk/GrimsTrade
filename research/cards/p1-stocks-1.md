@@ -1,9 +1,9 @@
-# Card yale-stocks-1: does trend's crash insurance show timing on London-quoted equities 1869-1926?
+# Card p1-stocks-1: does trend's crash insurance show timing on London-quoted equities 1869-1926?
 
-Lane `yale-stocks-1`, written 2026-12-08 about 01:00-01:05 UTC, **after the data step and before any
+Lane `p1-stocks-1`, written 2026-12-08 about 01:00-01:05 UTC, **after the data step and before any
 return of this test was computed** (no index level, return, fall count, autocorrelation, rule
 position or episode on the pool; the data step reported counts and shares only,
-`research/results/yale-stocks-1-data.md`). Branch `yale-stocks-1`, built on `yale-bonds-1`
+`research/results/p1-stocks-1-data.md`). PR #415, built on `p1-bonds-1`
 (PR #399, merged into the branch to reuse its code unchanged). Research only: fake money, data
 already in the local cache, no download, no change to the gym, the daily runner or the live
 strategies. Train data only (everything is before 1930).
@@ -18,7 +18,7 @@ after the owner's rule; the first pushed version of this card named the source.)
 
 **The fourth file is not equity.** P1's government-stocks section (the brief's "stocks"; 220,072
 rows, complete, not cut) holds funds and loans: in the source's language "stocks" are funds and
-loans. It is the bond pool of yale-bonds-1 and is not used here. The equities are the ordinary
+loans. It is the bond pool of p1-bonds-1 and is not used here. The equities are the ordinary
 shares and stocks in the other three sections.
 
 ## Question
@@ -36,10 +36,10 @@ the level of single falls and at the level of crash clusters?**
 
 ## What had been seen when this was written
 
-- The data step (all of it, `results/yale-stocks-1-data.md`): rows, securities, equity shares,
+- The data step (all of it, `results/p1-stocks-1-data.md`): rows, securities, equity shares,
   pairs by decade and section, yield and share-count coverage by decade, months with 5+
   securities per group, the filter's agreement with the cleaned `Type`. No return of any kind.
-- yale-bonds-1 (PR #399): its card, code and record (bond pool, verdict "Holds, timing beyond
+- p1-bonds-1 (PR #399): its card, code and record (bond pool, verdict "Holds, timing beyond
   autocorrelation" on credit and war slides). Its design is reused here.
 - The SUMMARY stock and bond lines; #231's record line (own-vol on independent pre-1927 stocks,
   not shown); data-wide-2's source table (as it stood).
@@ -52,7 +52,7 @@ the level of single falls and at the level of crash clusters?**
 
 ## Rules tested (the book's rules, unchanged)
 
-- **`tsmom12`, monthly form**, exactly as yale-bonds-1: at the end of month k the group index is
+- **`tsmom12`, monthly form**, exactly as p1-bonds-1: at the end of month k the group index is
   held in month k+1 if its 12 monthly log total returns dated k-11..k sum to more than 0, else
   cash at 0 (`trend_where_long.signals` via `insure1709.build_seg`, code unchanged); 2 bps a side
   per flip.
@@ -67,7 +67,7 @@ the level of single falls and at the level of crash clusters?**
 - **Equity class:** the cleaned `Type` = "Common Stock" where a row of P1's type table matches the
   row on source id, month and late price (after A2: Railways 87.0%, Banks 88.7% of priced rows; Misc 3.6%,
   because the type table is cut at Excel's row limit); else the keyword filter in
-  `yalestocks1.is_equity` (no preference, debenture, bond, loan, mortgage, guaranteed, annuity,
+  `p1stocks1.is_equity` (no preference, debenture, bond, loan, mortgage, guaranteed, annuity,
   rent charge, percent rate, right or option in the description). Where the table classes, the filter
   calls 74% of its common-stock rows equity and 1.6% of the other rows. Check 5 uses the filter
   alone.
@@ -86,13 +86,13 @@ the level of single falls and at the level of crash clusters?**
   1920s, so cap weights cannot be built over the span. Each group month: the equal-weighted mean of
   the securities' simple total returns (monthly rebalanced), chained. **A month counts only with
   at least 5 securities**; a month with fewer breaks the series. Check 4 uses the median
-  (yale-bonds-1's construction).
+  (p1-bonds-1's construction).
 - **Groups (the series of the pool):** section x source page heading, by the fixed map in
-  `yalestocks1.group_of`: Banks: banks, insurance; Railways: mixed list (to 1894), British,
+  `p1stocks1.group_of`: Banks: banks, insurance; Railways: mixed list (to 1894), British,
   American, Indian, colonial, foreign, other; Misc: mines, breweries, trusts, land and finance,
   iron coal and steel, tramways, telegraphs, electric, gas and water, shipping and docks,
   plantations and oil, other. 21 groups, 20 with 5+ securities in some month.
-- **Months:** 1869-01 to 1926-12 (first return 1869-02), as yale-bonds-1 and #231 (before the
+- **Months:** 1869-01 to 1926-12 (first return 1869-02), as p1-bonds-1 and #231 (before the
   post-1927 calendars). 1927-1929 is check 10 only.
 - **Segments:** maximal runs of counted months of a group; 12 warm-up months, at least 60 scored
   months (`insure1709.MIN_SCORED`), else dropped. The 1914 closure breaks every group.
@@ -101,16 +101,16 @@ the level of single falls and at the level of crash clusters?**
 
 ## The pool's own crash calendar (fixed now, from holding levels only)
 
-As yale-bonds-1, unchanged: on each group segment's holding total-return index, confirmed falls by
+As p1-bonds-1, unchanged: on each group segment's holding total-return index, confirmed falls by
 `insure1.zigzag` with fall d and rise d; effective falls = linked clusters (`insure1.link`, single
 linkage on overlapping [peak, trough] windows across groups). **Threshold d:** ladder 25%, 20%,
 15%, 10%, 7.5%, 5%; d = the largest rung with at least 10 linked clusters; the last rung if none.
 These counts (falls, linked clusters, groups with a fall, per rung) and each segment's lag-1 acf
 are computed, committed and pushed **before any rule position exists**. No external anchor.
 
-## Statistics (yale-bonds-1's code, plus a cluster-level timing test)
+## Statistics (p1-bonds-1's code, plus a cluster-level timing test)
 
-- Per fall: I, B, N, C, S, the tie rule and the premium P as yale-bonds-1.
+- Per fall: I, B, N, C, S, the tie rule and the premium P as p1-bonds-1.
 - **Insurance (decisive):** sign test and bootstrap (10,000 draws, seed 0) on linked clusters
   (each cluster's mean I) **and** on single falls; passes only if all four p < 0.05.
 - **Timing gap, single falls (decisive):** G = mean per-fall S of the rule minus the mean over
@@ -135,7 +135,7 @@ are computed, committed and pushed **before any rule position exists**. No exter
 | **Does not hold** | insurance fails, with at least 8 linked clusters with I != 0 |
 | **Too few falls** | fewer than 8 linked clusters with I != 0 |
 
-Qualifiers, always reported (as yale-bonds-1): "at the claimed strength" if at least 0.80 of the
+Qualifiers, always reported (as p1-bonds-1): "at the claimed strength" if at least 0.80 of the
 clusters have I > 0; "kept" if N passes both tests on clusters, else "handed back in the
 rebound"; "cheaper than holding less" if P < P_fix. A timing verdict that turns into "lower
 exposure" under check 2, check 3 or check 7 is reported as **fragile** beside the verdict.
@@ -144,7 +144,7 @@ stock data the timing is not shown", now on the largest pre-1927 stock pool scor
 
 ## Checks (description, each a `tries.md` row; nulls at 200 worlds each)
 
-1. Cash at the Bank of England discount rate when out (yale-bonds-1's check 1 source).
+1. Cash at the Bank of England discount rate when out (p1-bonds-1's check 1 source).
 2. Price only (no dividend income) for every security.
 3. Income-complete era: months 1880-01 to 1926-12 only.
 4. Median instead of the equal-weighted mean in every group month.
@@ -154,14 +154,14 @@ stock data the timing is not shown", now on the largest pre-1927 stock pool scor
 8. Eras: segments cut at 1869-1899 and 1899-1926.
 9. Sections and pool as single series: `tsmom12` against holding on the pooled index and on each
    section index; falls of each by the ladder rule (largest rung with at least 5 falls); I per
-   fall, sign test (yale-bonds-1's check 9 rule).
+   fall, sign test (p1-bonds-1's check 9 rule).
 10. Span to 1929-12 (the London side of 1929), same rules.
 
 ## Bar, rows and counts
 
 Not a pick: no rule is selected, nothing is tuned, one configuration decides. `tries.md` (kind
-`insure-check`, idea `yale-stocks-1`): a before-scoring `note` row with the threshold counts, one
-row for the primary (`tsmom12m@yale-stocks-pool`: Sharpe, total return, worst drawdown and flips
+`insure-check`, idea `p1-stocks-1`): a before-scoring `note` row with the threshold counts, one
+row for the primary (`tsmom12m@p1-stocks-pool`: Sharpe, total return, worst drawdown and flips
 a year of `tsmom12` on the pooled equal-weighted index, cash at 0), one row per check. Rotations,
 null worlds and the fixed control get no rows. Counting proposal (the lead decides): no new
 mechanism and no gate (`tsmom12` is the bar strategy, already counted); counts unchanged.

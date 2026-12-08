@@ -1,6 +1,6 @@
-# yale-stocks-1: crash insurance of monthly `tsmom12` on London-quoted equities 1869-1926
+# p1-stocks-1: crash insurance of monthly `tsmom12` on London-quoted equities 1869-1926
 
-Card: `cards/yale-stocks-1.md`. Written by `lib/yalestocks1.py`. Data: private dataset P1 (London equity sections; not named here, raw data never committed). Only derived statistics appear here. Group index = chained equal-weighted mean of ordinary-share monthly total returns (price plus printed yield / 12), months with at least 5 securities; log points = 100 x natural log, rule minus holding. Cash earns 0 unless a row says otherwise.
+Card: `cards/p1-stocks-1.md`. Written by `lib/p1stocks1.py`. Data: private dataset P1 (London equity sections; not named here, raw data never committed). Only derived statistics appear here. Group index = chained equal-weighted mean of ordinary-share monthly total returns (price plus printed yield / 12), months with at least 5 securities; log points = 100 x natural log, rule minus holding. Cash earns 0 unless a row says otherwise.
 
 ## Before scoring (holding levels only; no rule position read)
 

@@ -5767,3 +5767,4 @@ Never edit or delete a row.
 | 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-era2-groupbook | insure-check | train | 1900-02-28 | 1926-12-31 | 2.08 | +852.7% | 12.7% | 0.57 |
 | 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-to1929-groupbook | insure-check | train | 1870-03-31 | 1929-12-31 | 1.83 | +9017.3% | 12.7% | 0.68 |
 | 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-pool-to1929 | insure-check | train | 1870-03-31 | 1929-12-31 | 1.52 | +7819.2% | 14.7% | 0.57 |
+| 2026-12-08 05:55 | p1-stocks-1 | naming note (not a try): the 14 rows of PR #415 stamped 2026-12-08 01:10 and 01:20 (the before-scoring note, the primary tsmom12m pool row, the group-book and cash rows and the check rows) refer to private dataset P1; the lane id is now p1-stocks-1 and their variants read tsmom12m@p1-stocks-*; numbers unchanged (owner data rule, CoS 2026-12-08 05:36 UTC) | note | train | - | - | - | - | - | - |

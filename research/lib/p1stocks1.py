@@ -1,18 +1,18 @@
-"""yale-stocks-1: trend's crash insurance on London-quoted equities 1869-1929 (private dataset P1).
+"""p1-stocks-1: trend's crash insurance on London-quoted equities 1869-1929 (private dataset P1).
 
-    uv run python -I research/lib/yalestocks1.py data             # completeness, no returns
-    uv run python -I research/lib/yalestocks1.py before [--log]   # threshold counts only
-    uv run python -I research/lib/yalestocks1.py run [--log] [--worlds N] [--check-worlds N]
+    uv run python -I research/lib/p1stocks1.py data             # completeness, no returns
+    uv run python -I research/lib/p1stocks1.py before [--log]   # threshold counts only
+    uv run python -I research/lib/p1stocks1.py run [--log] [--worlds N] [--check-worlds N]
 
-Card: research/cards/yale-stocks-1.md. Data: private dataset P1 (not free and open: never named,
-cited or committed in this public repo). Its file paths come from the private file
-`<private_dir>/data-p1-files.toml` (`private_dir` from the gitignored `local.toml`): the three
-equity-section files and the cleaned security-type table, as paths under the cache root. The
-files are streamed; only a compact parsed copy is written, into the cache. Only statistics leave
-the cache.
+Card: research/cards/p1-stocks-1.md. Data: private dataset P1 (not free and open: never named,
+cited or committed in this public repo). Its file paths come from the private registry
+`<private_dir>/datasets.toml`, section `[P1]` (`private_dir` from the gitignored `local.toml`):
+the three equity-section files and the cleaned security-type table, as paths under the cache
+root. The files are streamed; only a compact parsed copy is written, into the cache. Only
+statistics leave the cache.
 
 The rule, episodes, scores, tests, controls and null worlds are the code of `insure1709`,
-`insure1`, `insurebonds1` and `yalebonds1` (PR #399), unchanged; new here are the loader, the
+`insure1`, `insurebonds1` and `p1bonds1` (PR #399), unchanged; new here are the loader, the
 equity filter, the group indices and the cluster-level bootstrap.
 """
 
@@ -40,23 +40,25 @@ import harness  # noqa: E402
 import insure1 as i1  # noqa: E402
 import insure1709 as i17  # noqa: E402
 import insurebonds1 as ib  # noqa: E402
-import yalebonds1 as yb  # noqa: E402
+import p1bonds1 as yb  # noqa: E402
 
-IDEA = "yale-stocks-1"
+IDEA = "p1-stocks-1"
 ym, ym_str = i17.ym, i17.ym_str
 Levels = dict[int, float]
 
 SECTIONS = {"R": "Railways", "B": "Banks", "M": "Misc"}
-PARSED = "yale-stocks-1/quotes-v4.npz"  # under the cache root; derived, never committed
-DATA_OUT = harness.RESEARCH / "results" / "yale-stocks-1-data.md"
+PARSED = "p1-stocks-1/quotes-v4.npz"  # under the cache root; derived, never committed
+DATA_OUT = harness.RESEARCH / "results" / "p1-stocks-1-data.md"
 
 
-P1_FILES = "data-p1-files.toml"  # in private_dir: where P1's files sit under the cache root
+P1_FILES = (
+    "datasets.toml"  # private registry in private_dir; section [P1], paths under the cache root
+)
 
 
 def p1_files(root: Path | None = None) -> tuple[list[Path], Path]:
     """P1's three equity-section files (Railways, Banks, Misc, in that order) and its cleaned
-    security-type table, from `<private_dir>/data-p1-files.toml` (keys `equity_sections`, a list
+    security-type table, from `<private_dir>/datasets.toml` `[P1]` (keys `equity_sections`, a list
     of three paths, and `type_table`, paths under the cache root). Fails clearly when missing."""
     import tomllib
 
@@ -70,7 +72,9 @@ def p1_files(root: Path | None = None) -> tuple[list[Path], Path]:
     cfg_path = priv / P1_FILES
     if not cfg_path.exists():
         raise FileNotFoundError(f"{P1_FILES} not found in private_dir (see data registry, P1)")
-    cfg = tomllib.loads(cfg_path.read_text())
+    cfg = tomllib.loads(cfg_path.read_text()).get("P1", {})
+    if "equity_sections" not in cfg or "type_table" not in cfg:
+        raise SystemExit(f"{P1_FILES} has no [P1] equity_sections / type_table")
     secs = [root / x for x in cfg["equity_sections"]]
     if len(secs) != len(SECTIONS):
         raise ValueError(f"{P1_FILES}: equity_sections needs {len(SECTIONS)} paths")
@@ -266,8 +270,8 @@ def parse_all(root: Path | None = None) -> Parsed:
     types = type_table(root)
     codes: dict[object, int] = {}  # security key -> int code (keeps memory small)
     parts: list[dict[str, np.ndarray]] = []
-    for sec, path in zip(SECTIONS, p1_files(root)[0], strict=True):
-        with zipfile.ZipFile(path) as zf:
+    for sec, src in zip(SECTIONS, p1_files(root)[0], strict=True):
+        with zipfile.ZipFile(src) as zf:
             member = zf.namelist()[0]
             text = io.TextIOWrapper(zf.open(member), encoding="utf-8", errors="replace")
             cols = parse_rows(sec, csv.DictReader(text), types)
@@ -530,9 +534,9 @@ def data_step(log: bool) -> None:
     p = parse_all()
     pr = pairs_of(p)
     text = [
-        "# yale-stocks-1: data step (equity sections of private dataset P1, completeness only)",
+        "# p1-stocks-1: data step (equity sections of private dataset P1, completeness only)",
         "",
-        "Generated by `research/lib/yalestocks1.py data`. Counts and shares only: no return, "
+        "Generated by `research/lib/p1stocks1.py data`. Counts and shares only: no return, "
         "index level, fall or rule position. Data: private dataset P1 (not named here; raw files "
         "stay in the local cache, never committed).",
         "",
@@ -547,7 +551,7 @@ def data_step(log: bool) -> None:
 # --- scoring: the pool's group segments, calendar, cluster-level timing (card) ---
 
 FIRST, LAST, LAST_X = ym(1869, 1), ym(1926, 12), ym(1929, 12)
-OUT = harness.RESEARCH / "results" / "yale-stocks-1.md"
+OUT = harness.RESEARCH / "results" / "p1-stocks-1.md"
 WORLDS, CHECK_WORLDS = yb.WORLDS, yb.CHECK_WORLDS
 
 
@@ -605,7 +609,7 @@ def world_gaps(
     d: float,
     lag: int,
 ) -> tuple[float, float]:
-    """`yalebonds1.world_gap` (same draws), returning G and G_cl of the world."""
+    """`p1bonds1.world_gap` (same draws), returning G and G_cl of the world."""
     segs, prs = [], []
     for raw, x in zip(raws, paths, strict=True):
         r_all = np.concatenate([[np.nan], np.expm1(x)])
@@ -719,9 +723,9 @@ def setup() -> Ctx:
 
 
 HEADER = [
-    "# yale-stocks-1: crash insurance of monthly `tsmom12` on London-quoted equities 1869-1926",
+    "# p1-stocks-1: crash insurance of monthly `tsmom12` on London-quoted equities 1869-1926",
     "",
-    "Card: `cards/yale-stocks-1.md`. Written by `lib/yalestocks1.py`. Data: private dataset P1 "
+    "Card: `cards/p1-stocks-1.md`. Written by `lib/p1stocks1.py`. Data: private dataset P1 "
     "(London equity sections; not named here, raw data never committed). Only derived "
     "statistics appear here. Group index = chained equal-weighted mean of ordinary-share monthly "
     "total returns (price plus printed yield / 12), months with at least 5 securities; log "
@@ -766,7 +770,7 @@ def before(log: bool) -> None:
             f"before scoring (card), holding levels only: {len(c.segs)} segments in "
             f"{len({s.series for s in c.segs})} groups; falls:linked clusters at "
             f"25/20/15/10/7.5/5% {cc}; threshold {c.cnts[c.j].d:.1%} "
-            f"(research/results/yale-stocks-1.md)"
+            f"(research/results/p1-stocks-1.md)"
         )
         if f"| {IDEA} | before scoring" not in harness.TRIES.read_text():
             with harness.TRIES.open("a") as f:
@@ -863,7 +867,7 @@ def run(log: bool, worlds: int, check_worlds: int) -> None:
 
     def add(key: str, r: SResult, sg: list[i17.Seg]) -> None:
         print(sum_row(r), flush=True)
-        res.append((f"tsmom12m@yale-stocks-{key}", r, sg))
+        res.append((f"tsmom12m@p1-stocks-{key}", r, sg))
 
     cash = yb.boe_cash()
     segs_c = yb.pool_segs(levels, cash, lo=FIRST, hi=LAST)
@@ -963,12 +967,12 @@ def run(log: bool, worlds: int, check_worlds: int) -> None:
     )
     if log:
         now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
-        rows = [pool_row(now, views[0], "tsmom12m@yale-stocks-pool")]
-        rows.append(tries_row(now, "tsmom12m@yale-stocks-groupbook", segs))
-        rows.append(tries_row(now, "tsmom12m@yale-stocks-cash-boe-groupbook", segs_c, True))
+        rows = [pool_row(now, views[0], "tsmom12m@p1-stocks-pool")]
+        rows.append(tries_row(now, "tsmom12m@p1-stocks-groupbook", segs))
+        rows.append(tries_row(now, "tsmom12m@p1-stocks-cash-boe-groupbook", segs_c, True))
         rows += [tries_row(now, f"{key}-groupbook", sg) for key, _, sg in res]
         if v29:
-            rows.append(pool_row(now, v29, "tsmom12m@yale-stocks-pool-to1929"))
+            rows.append(pool_row(now, v29, "tsmom12m@p1-stocks-pool-to1929"))
         print(f"rows appended: {append_rows(rows)}")
     print(f"Primary verdict: {prim.verdict} ({prim.base.qualifiers})")
 

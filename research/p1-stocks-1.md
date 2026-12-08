@@ -1,15 +1,15 @@
-# yale-stocks-1: does trend's crash insurance show timing on London-quoted equities 1869-1926?
+# p1-stocks-1: does trend's crash insurance show timing on London-quoted equities 1869-1926?
 
-Lane `yale-stocks-1`, 2026-12-08 (UTC). Branch `yale-stocks-1`, PR #415 (built on `yale-bonds-1`,
+Lane `p1-stocks-1`, 2026-12-08 (UTC), PR #415 (built on `p1-bonds-1`,
 PR #399, merged into the branch to reuse its code unchanged). Research only: fake money, data
 already in the local cache (no download, no Yahoo), no change to the gym, the daily runner or the
-live strategies. Card: [`cards/yale-stocks-1.md`](cards/yale-stocks-1.md) (commit cfc2442b,
+live strategies. Card: [`cards/p1-stocks-1.md`](cards/p1-stocks-1.md) (commit cfc2442b,
 after a counts-only data step and before any return), amendment A and the deciding
 before-scoring counts on holding levels only: commit 446da8b4 (pushed before any rule position).
-Tables: [`results/yale-stocks-1.md`](results/yale-stocks-1.md); data step:
-[`results/yale-stocks-1-data.md`](results/yale-stocks-1-data.md). Code: `lib/yalestocks1.py`
-(reuses `insure1709`, `insure1`, `insurebonds1` and `yalebonds1` unchanged), tests
-`tests/test_yalestocks1.py`.
+Tables: [`results/p1-stocks-1.md`](results/p1-stocks-1.md); data step:
+[`results/p1-stocks-1-data.md`](results/p1-stocks-1-data.md). Code: `lib/p1stocks1.py`
+(reuses `insure1709`, `insure1`, `insurebonds1` and `p1bonds1` unchanged), tests
+`tests/test_p1stocks1.py`.
 
 **Data: private dataset P1** (owner rule of 2026-12-08: data that is not fully free and open is
 not named, cited or linked in this public repo; file locations come from the private data
@@ -17,7 +17,7 @@ registry via `private_dir`). P1's three equity-section files (Railways, Banks, M
 cleaned security-type table. Non-commercial research use; raw files never committed or
 redistributed; the files are streamed, a compact parsed copy lives in the cache only; agents saw
 statistics only, never raw rows. Check 1's short rate: Bank of England, "A millennium of
-macroeconomic data" (OGL v3), as yale-bonds-1.
+macroeconomic data" (OGL v3), as p1-bonds-1.
 
 ## The answer on one screen
 
@@ -92,11 +92,11 @@ no larger rung; the next smaller rung is 20% (6a).
 ## Data step and amendment A (what changed before any rule position)
 
 - P1's government-stocks section is not equity (220,072 rows, complete): it is
-  the bond pool of yale-bonds-1. The equities are the ordinary shares of Railways, Banks and Misc.
+  the bond pool of p1-bonds-1. The equities are the ordinary shares of Railways, Banks and Misc.
 - P1's cleaned type table has exactly 1,048,575 data rows (Excel's row limit): it is cut. The cut falls on
   the corporate and equity rows: its `Type` matches 87-89% of priced Railways and Banks rows
   but 3.6% of Misc rows. Government bonds are nearly complete in it (215,511 of the government section's
-  220,072 id-months; 1,281 of 1,330 ids), so yale-bonds-1's input is not materially affected
+  220,072 id-months; 1,281 of 1,330 ids), so p1-bonds-1's input is not materially affected
   (4,561 id-months, 49 ids missing; not rescored here).
 - Amendment A (card, before any rule position): the source id is the security (A1); 1908-01 to
   1914-07 carry the late price in `pricemonthlastday` (A2); a paid-up value printed in one month
@@ -113,7 +113,7 @@ no larger rung; the next smaller rung is 20% (6a).
 ## Rows and counts
 
 - `research/tries.md`: 1 before-scoring `note` row and 13 `insure-check` rows (idea
-  `yale-stocks-1`): `tsmom12m@yale-stocks-pool` (the pooled equal-weighted index, the card's
+  `p1-stocks-1`): `tsmom12m@p1-stocks-pool` (the pooled equal-weighted index, the card's
   primary row: Sharpe 1.54, worst drawdown 14.7%, 0.58 flips a year), the equal-slot group book
   of the primary and of each check (`*-groupbook`), cash at the BoE rate, and the pool to 1929.
 - **Counting proposal (the lead decides):** no new mechanism and no gate (`tsmom12` is the bar
@@ -132,7 +132,7 @@ no larger rung; the next smaller rung is 20% (6a).
   or with `lastbusiness` dated in the month) to see whether the timing gap or the autocorrelation
   moves; card the filter before any return.
 - DEEPER: the same card on P1's preference shares and debentures (corporate credit 1869-1929),
-  the pairing of yale-bonds-1's credit slides with company debt.
+  the pairing of p1-bonds-1's credit slides with company debt.
 - Data: if a complete copy of P1's type table (not cut at Excel's limit) is obtainable by the CoS
   browser agent, the keyword filter for Misc could be replaced by the cleaned `Type`.
 

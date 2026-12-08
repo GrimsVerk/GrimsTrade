@@ -1,4 +1,4 @@
-"""yale-stocks-1 (private dataset P1): equity filter, group map, pair rules, group index with
+"""p1-stocks-1 (private dataset P1): equity filter, group map, pair rules, group index with
 two-month fills, cluster ids for the cluster-level timing test."""
 
 from __future__ import annotations
@@ -14,12 +14,12 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH = ROOT / "research" / "lib" / "yalestocks1.py"
+PATH = ROOT / "research" / "lib" / "p1stocks1.py"
 
 
 @pytest.fixture(scope="module")
 def m() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("yalestocks1_under_test", PATH)
+    spec = importlib.util.spec_from_file_location("p1stocks1_under_test", PATH)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
