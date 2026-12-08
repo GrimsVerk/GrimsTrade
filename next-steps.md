@@ -120,7 +120,6 @@ cached NBER chapter page, no network); most wanted first.
    `oecd-mei-share-prices.csv` (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
-
 9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
    Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
    the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
@@ -136,6 +135,11 @@ cached NBER chapter page, no network); most wanted first.
    first. For first-published values (the lead's rule) also save the archived weekly releases
    as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
    asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
+
+11. DONE `ishares/` TLT's distribution of ex-date 2026-12-01, confirmed by the CoS browser
+   agent by eye on the iShares TLT product page at 2026-12-08 05:44 UTC (no scraping): ex-date and
+   record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
+   return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -1009,7 +1013,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
     W90's CPI): keep that use or not.
-  - CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
+  - IN PR #403 (eng-divwire-1; DONE once merged: the next daily run stores it through
+    `corrections/dividends.csv`, figure confirmed on the issuer page, fetch list item 11). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never? (#368's
     `scripts/check-distributions.py` flags it; see eng-divcheck-1.)
@@ -1072,7 +1077,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   from its own stored history (cadence, paying months, session-of-month window) and flags an
   expected ex-date with no stored row once 3 sessions past the window (exit 1). On the
   2026-12-07 record: TLT 2026-12 MISSING; SPY, QQQ December not due yet; GLD pays none.
-  - AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
+  - IN PR #403 (eng-divwire-1; DONE once merged: WARNING/NOTE lines in the daily run; TLT repaired
+    through the new correction path). AGENTS (decided by the agents 2026-12-07: wire it in as a warning, plus the TLT 2026-12-01 repair, queued;
     blind spots in eng-divcheck-3, PR #384. Was: OWNER): wire it into the daily runner or a
     workflow (a problem line / scoreboard note when it
     exits 1)? Not done here; needs the owner's yes and the daily dry run. Part of the owner item
@@ -1300,7 +1306,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2, low priority): a late regular row in a fully stored month still widens
     the learned window (up to 5 sessions) for every other month; a robust window (e.g. the
     central 90% of sessions) would keep it tight.
-  - divcheck-2 merged; wiring into the runner remains an OWNER decision (decided by the agents 2026-12-07: a
+  - IN PR #403 (eng-divwire-1). divcheck-2 merged; wiring into the runner remains an OWNER decision (decided by the agents 2026-12-07: a
     warning plus the TLT repair, queued) (with the TLT
     2026-12-01 missing distribution).
   - DONE by eng-divcheck-3 (PR #384, entry below). CODE (eng-divcheck-2 review, before wiring): a ticker that turns "not checked" (irregular
@@ -1506,7 +1512,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   as before; SPY window 14-15 (was 13-15; its one session-13 month left out, deadline unchanged),
   QQQ 15-16 (was 14-16); GLD pays none. Counts unchanged. Still not wired into the runner (OWNER; decided by the agents 2026-12-07: wiring
   as a warning plus the TLT repair, queued).
-  - AGENTS (decided by the agents 2026-12-07, for the queued wiring lane. Was: OWNER (when
+  - IN PR #403 (eng-divwire-1: a young ETF is a NOTE line, not a warning). AGENTS (decided by the agents 2026-12-07, for the queued wiring lane. Was: OWNER (when
     wiring)): exit 3 also fires for a newly added ETF with fewer than 4 stored
     distributions (too little history) until it has some; treat 3 as a note, not a failure, or
     skip young tickers.
@@ -2065,6 +2071,32 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     pinned in `snaps.py` (no other lane reads them). `research/lib/insidertell1_fetch.py` holds
     the contact-file reader (`read_contact`) a BLS lane can reuse.
   - No gate follow-up (other windows, owner types or horizons are W107 redos).
+
+- IN PR #403 eng-divwire-1 (engineering, live daily runner; no try logged; DONE once merged):
+  (1) `scripts/check-distributions.py` moved into
+  `grimstrade.divcheck` (the script stays its command line, same exit codes); the daily run calls
+  it after storing distributions and prints `WARNING distribution check:` lines (missing month,
+  off-window row, a paying ETF with 4+ stored distributions it cannot check, unreadable record;
+  also `::warning::` annotations on Actions), `NOTE distribution check:` for a young ETF (< 4
+  stored: exit 3 expected) and a summary line with the exit code; never a problem line or a stop.
+  (2) New documented correction path (`grimstrade.corrections`, `docs/DECISIONS.md` 2026-12-07,
+  `docs/DESIGN.md`): `corrections/dividends.csv` on main, applied once by the next run (stored
+  only if the record lacks that day and it passes `dividend_problem`; never rewrites a stored row),
+  with a dated line in the append-only `ledger/corrections.jsonl`. First row: TLT 2026-12-01,
+  0.325283, pay 2026-12-04, from the issuer's distribution table read on the page by the CoS
+  browser agent on 2026-12-08 (fetch list item 11, done; no scraping). Dry run on local clones of
+  paper-trail (network refused, nothing pushed): the row and its note appear, the check goes from
+  exit 1 (TLT 2026-12 MISSING) to exit 0; `sixty_forty` +15.60 USD (+0.16%), `risk_parity`
+  +12.57 (+0.14%), `equal_weight` +3.63 (+0.04%), other books and every yardstick column
+  unchanged. Counts unchanged.
+  - CHECK (after the first daily run on the merged code): `ledger/corrections.jsonl` on
+    paper-trail holds the TLT line with outcome "stored", and the run log shows
+    "distribution check: exit 0".
+  - CACHE: the script-fetched copies whose use the sites' terms did not allow (yahoo-alt-1's
+    issuer pages: iShares TLT, SSGA distributions page and xlsx, Cboe SPY history, two Invesco
+    pages) are deleted (lead, 2026-12-08). Nothing of them was committed.
+  - CODE (low priority): the run's distribution-check lines only reach the Actions log and
+    annotations; a line in `reports/scoreboard.md` would keep them on the record.
 
 ## Lane queue (each from `main`)
 
