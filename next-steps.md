@@ -2776,7 +2776,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
     (kept, not used; no reader).
 
-- IN PROGRESS 2026-12-08 sentiment-eu-1: out-of-sample replication gate of Schmeling (2009) consumer-confidence -> lower country returns on EC survey data, 2005-2025; branch sentiment-eu-1
+- DONE 2026-12-08 sentiment-eu-1 (PR #461; `research/sentiment-eu-1.md`, card
+  `research/cards/sentiment-eu-1.md`, code `research/lib/sentimenteu1.py`): gate SE1 (W number by
+  the lead), Schmeling (2009) out of sample. On 11 DG ECFIN countries, dose months 2006-01 ..
+  2024-12, high consumer confidence (the pre-2019 EC indicator) came before lower 12-month local
+  returns: b -0.88 % a month per 2 SD (paper -0.26), t -4.67, rank 1/41 calendars, shared-phase
+  joint null percentile 0.4%; rule (b) does not act. **Kill-only pass**; effective N about 27
+  country-years; no pick. Proposed new mechanism (142 / 113 gates; lead's call). Downloads 2.4 MB
+  from `ec.europa.eu` only.
+  - DEEPER (replication): SE1's design on the EC countries the paper did not use (PT, EL, central
+    Europe and Baltics) with JKP country returns; card first.
+  - DEEPER: an as-published check of the dose against the Commission's press-release archive.
+  - WIDER: the EC industry confidence indicator in the same design (its own gate).
+
 
 ## Lane queue (each from `main`)
 

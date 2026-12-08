@@ -1850,3 +1850,19 @@ replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested 
 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
+
+## Count after SE1 (sentiment-eu-1, 2026-12-08; on `main` e1ba0e5a; desktop run; out-of-sample replication of a published claim; W number and mechanism: proposal, the lead decides)
+
+SE1, fixed on its card before any number, tests Schmeling (2009, *JEF*; definitions from DP 407) on
+the years his 1985-2005 sample never saw. The dose is the pre-2019 DG ECFIN consumer confidence
+indicator (SA balances (Q2 + Q4 - Q7 + Q11) / 4) of 11 European countries; the outcome is French's
+local-currency value-weighted Mkt averaged over m+1 .. m+12. The paper's five controls come from
+Eurostat and French; the fit has country dummies and a DK t with 12 lags; 2,486 rows, dose months
+2006-01 .. 2024-12; predicted b < 0. **Kill-only pass:** b -0.44 % a month per SD (paper -0.13),
+t -4.67; rank 1 of 41 earlier-dose calendars; shared-phase joint null (1,000) percentile 0.4%, 95%
+|t| 3.38; rule (b) on the cross-country means does not act. Effective N about 27 country-years.
+The paper's own years rebuilt show the same sign (k = 12: t -2.67 without controls). **Proposed:
+142 mechanisms (new: investor sentiment as a contrarian country-return predictor; or 141 if the
+lead puts it under `gap`'s), 30 tested by a strategy, none passed; 113 gates; eight kill-only
+passes (SE1 open, unreplicated; the other seven killed by their replications); family bar p <
+0.10 / 142 = 0.00070.** Record `sentiment-eu-1.md`.
