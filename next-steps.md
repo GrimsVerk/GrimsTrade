@@ -837,6 +837,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 sentiment-eu-rep-1: R114, mandatory replication of W114 (consumer confidence -> lower 12-month country returns) on EC survey countries W114 did not use; branch sentiment-eu-rep-1
+
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
@@ -2835,6 +2837,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK (CoS): the private notes flag one robots question about a private source's data host.
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
+
+- DONE 2026-12-08 sentiment-eu-1 (PR #461; `research/sentiment-eu-1.md`, card
+  `research/cards/sentiment-eu-1.md`, code `research/lib/sentimenteu1.py`): gate SE1 (W number by
+  the lead), Schmeling (2009) out of sample. On 11 DG ECFIN countries, dose months 2006-01 ..
+  2024-12, high consumer confidence (the pre-2019 EC indicator) came before lower 12-month local
+  returns: b -0.88 % a month per 2 SD (paper -0.26), t -4.67, rank 1/41 calendars, shared-phase
+  joint null percentile 0.4%; rule (b) does not act. **Kill-only pass**; effective N about 27
+  country-years; no pick. Proposed new mechanism (142 / 113 gates; lead's call). Downloads 2.4 MB
+  from `ec.europa.eu` only.
+  - DEEPER (replication): SE1's design on the EC countries the paper did not use (PT, EL, central
+    Europe and Baltics) with JKP country returns; card first.
+  - DEEPER: an as-published check of the dose against the Commission's press-release archive.
+  - WIDER: the EC industry confidence indicator in the same design (its own gate).
 
 ## Lane queue (each from `main`)
 
