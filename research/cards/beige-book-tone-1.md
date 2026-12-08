@@ -1,7 +1,7 @@
 # beige-book-tone-1 card: is a Beige Book whose national summary reads stronger than the last one followed by higher US stock returns over the next four weeks? Gate "W-new (lead assigns)" `beige-book-tone`
 
 Lane `beige-book-tone-1` (desktop lead 2, 2026-12-08 evening; ideas-triage-2 rank 4, CARD-NEXT,
-weak). Written 2026-12-08 (22:15-22:45 UTC), **before any tone score, any H/D count or any
+weak). Written 2026-12-08 (22:00-22:22 UTC; first pushed in c3b3aac0), **before any tone score, any H/D count or any
 dose-outcome number of this test was computed**. Gate id: "W-new (lead assigns)".
 
 ## What had been read before this card
