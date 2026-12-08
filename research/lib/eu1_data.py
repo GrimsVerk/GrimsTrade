@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # for p0held under python -I
 RESEARCH = ROOT / "research"
 DATA = RESEARCH / "data"
 CONFIG = RESEARCH / "macro.local.json"
@@ -72,6 +73,9 @@ def cache_root() -> Path:
 
 
 def get(url: str) -> bytes:
+    from p0held import refuse as refuse_p0  # p0-held-copy-1: no request to the old price host
+
+    refuse_p0(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(5):
         try:
@@ -87,6 +91,12 @@ def get(url: str) -> bytes:
 
 
 def fetch(fx_only: bool = False) -> None:
+    if not fx_only:
+        # p0-held-copy-1: refuse before any folder, request or stamp, so that no empty
+        # raw-<date> folder can shadow the cached one in `newest_raw()`.
+        from p0held import refuse_rebuild
+
+        refuse_rebuild()
     now = datetime.now(UTC)
     out = cache_root() / "eu-1" / f"raw-{now:%Y-%m-%d}"
     (out / "yahoo").mkdir(parents=True, exist_ok=True)
