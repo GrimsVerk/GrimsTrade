@@ -29,6 +29,17 @@ r 0.5% on either side).
 - Compute: 4-5 processes x 2 BLAS threads, about 23 minutes for all runs (W41 about 16 minutes),
   peak about 2 GB RSS in all (W41 1.1 GB); report about 6 minutes, one process.
 
+## Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner)
+
+- **Headlines quote the corrected values, as proposed:** bond partial R^2 **about 1.7%
+  (1.6-1.8%)** at 95% (J2 1.73%, S4 1.60-1.84%, J 1.75%); equity IR **about 0.26** (0.265);
+  bond IR **about 0.38 with W74, 0.40 without** (0.380 / 0.401); tally-5's robust-map ranges
+  beside them read **equity 0.261-0.275, bond 0.396-0.422**. The mirror-side numbers stay in the
+  older records as history under their correction notes.
+- **Follow-up queued (small):** re-run tally-joint-1's J3s8 fallback with the corrected W41n
+  draws.
+- Counts unchanged by this lane.
+
 ## The bug and the fix
 
 `panelpower1`'s fitter plants a negative slope and rule (d) asks b < 0 and t <= -2: its negative
@@ -158,10 +169,11 @@ S4 bootstrap: equity IR95 0.260-0.270, bond 0.384-0.421.
 1. **The fix matters little for the readings but was real for two gates.** On the correct side
    the nine gates are, on average, about 2 points less powerful at r 1%, W41n 6 points and W66
    3 points (7 at r 2%); the failed-panel lines therefore move up (weaker) by 0-6%.
-2. **Proposed headlines (the lead decides):** bond partial R^2 **about 1.7%** stays (J2 1.73%,
-   S4 1.60-1.84%, J 1.75%; range 1.6-1.8%); equity IR **about 0.26** stays (0.265; 0.23 with the
-   additions, optimistic); bond IR **about 0.38** with W74 stays (0.380), 0.40 without W74; the
-   equity "about 0.6-0.7% without W41" stays (0.64%, calibrated 0.68%).
+2. **Proposed headlines (taken by the lead, see "Lead's calls" above):** bond partial R^2
+   **about 1.7%** stays (J2 1.73%, S4 1.60-1.84%, J 1.75%; range 1.6-1.8%); equity IR **about
+   0.26** stays (0.265; 0.23 with the additions, optimistic); bond IR **about 0.38** with W74
+   stays (0.380), 0.40 without W74; the equity "about 0.6-0.7% without W41" stays (0.64%,
+   calibrated 0.68%).
 3. **What it does not say:** nothing about any one mechanism; no verdict, count or rule changes.
    The mirror-side numbers are kept in the records as history with a correction note.
 

@@ -1883,9 +1883,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   0.401, tally-5 equity with additions 0.223 -> 0.227, bond with W74 0.376 -> 0.380, tally-joint-1
   unchanged. Dated correction notes appended in tally-3 / tally-4 / tally-5 / tally-joint-1.
   Counts unchanged.
-  - For the lead: whether the headlines quote the corrected values (proposal: bond "about 1.7%
-    (1.6-1.8%)", equity IR "about 0.26" (0.265), bond IR "about 0.38" with W74 (0.380)).
-  - DEEPER (small): re-run tally-joint-1's W41n J3s8 draws on the correct side (fallback only).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): headlines
+    quote the corrected values: bond **about 1.7% (1.6-1.8%)** at 95%, equity IR **about 0.26**
+    (0.265), bond IR **about 0.38 with W74, 0.40 without**; tally-5's robust-map ranges equity
+    **0.261-0.275**, bond **0.396-0.422**. Counts unchanged.
+  - DEEPER (small, queued): re-run tally-joint-1's J3s8 fallback with the corrected W41n draws.
 
 ## Lane queue (each from `main`)
 
