@@ -58,12 +58,13 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    distributions from private data source P2 and switches the record to private mode
    (`docs/data-sources.md`, "The runner's data path").
 
-3. Hand downloads no agent may make (robots.txt or terms shut out agents, the browser agent
-   included). Action: in a normal browser, download the items marked **By hand only** in "Fetch
-   list for the CoS browser agent" below (now: IMF IFS exports, the Swedish files, the two OECD
-   downloads, FINRA), plus the by-hand items in the private notes, into the folder each item
-   names; the CoS then adds the manifest lines. Why: these sources are open for our use but only a
-   person may fetch them. None blocks a running lane; value low to medium (order as listed).
+3. Hand downloads no agent may make (robots.txt names AI agents, the terms forbid automated
+   download, or the page shows a human check; the browser agent included). Action: in a normal
+   browser, download the items marked **owner by hand only** in "Fetch list for the CoS browser
+   agent" below (now: IMF IFS exports, the two OECD downloads; FINRA only if the browser agent's
+   retry fails again), plus the owner-by-hand items in the private notes, into the folder each
+   item names; the CoS then adds the manifest lines. Why: these sources are open for our use but
+   only a person may fetch them. None blocks a running lane; value low to medium (order as listed).
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the P1 terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
@@ -83,9 +84,14 @@ P19 and the lane-local X, Y and Z labels that are not ruled open) are in the pri
 Rules (owner 2026-12-07, CoS 2026-12-08): lanes never fetch these hosts themselves. Save under
 `<cache_root>/manual-2026-12-08/<folder>/` (or `manual-2026-12-07/` for older items), never
 committed, one manifest line per file (source, URL, file, bytes, sha256, UTC time). Read the host's
-robots.txt in the browser first: if it disallows Claude agents (a named rule or `User-agent: *`
-on the path), no agent fetches, the browser agent included; the item is **by hand only** (a
-person). Read the terms before any data file. No logins, forms, CAPTCHAs or terms acceptance. The
+robots.txt in the browser first. Two tiers (CoS 2026-12-08 16:57 UTC): **tier 1**, a robots.txt
+that names Claude or other AI agents with a Disallow: no agent access at all, the browser agent
+included, the item is **owner by hand only**; **tier 2**, a generic `User-agent: *` Disallow or a
+host that only refuses scripts: no scripted access, but the item is **browser agent, named files**:
+the browser agent may fetch the named files once the terms are read and allow our use, at most 15
+files per host per session, no bulk download, no crawling, never past a bot check (a bot check
+stops the item; note it). Items whose terms or a CoS ruling forbid any automated download are also
+owner by hand only. No logins, forms, CAPTCHAs or terms acceptance. The
 browser brief quotes the owner's standing instruction of 2026-12-07 ("manual downloads you should
 be able to deal with through the Chromium extension using an agent"). Value classes are
 data-value-1's (D = century multi-asset monthly, A/B = individual stocks, I = information
@@ -93,7 +99,7 @@ inputs); "compliance" = re-sourcing inputs of existing records.
 
 ### Open, most valuable first
 
-1. `x1/` **Lisbon foundational-data methodology note** (x1-fetch-1, x1-structure-1, lane
+1. `x1/` **Lisbon foundational-data methodology note** [old 18] (x1-fetch-1, x1-structure-1, lane
    `lisbon-audit-1` in progress; class A/B, stock-level 1900-1987 outside the US; high: small, and
    it completes a set already on disk). URL
    `https://www.cmvm.pt/CKEditorReactive/FileDownload?GUID=e49f5a71-437a-47b7-8ca3-9bcf098cd596`
@@ -106,10 +112,10 @@ inputs); "compliance" = re-sourcing inputs of existing records.
    shows an error, save its text as `methodology-note-error.txt` with the time. The library page
    says CMVM is updating the series to 2024, so a missing file may be a server change: note it
    and retry on a later day.
-2. `imf-ifs/` **IMF International Financial Statistics, monthly** (data-wide-4, its Y1; class D,
-   about 1950-1970 for 20-40 countries: FX, bill and bond yields, share prices; medium). **By hand
-   only** (CoS 11:28: IMF data open with attribution, but no agent bulk fetch, browser agent
-   included). Save `https://www.imf.org/en/About/copyright-and-terms` as `imf-terms.txt`, then on
+2. `imf-ifs/` **IMF International Financial Statistics, monthly** [old 17] (data-wide-4, its Y1; class D,
+   about 1950-1970 for 20-40 countries: FX, bill and bond yields, share prices; medium). **Owner by
+   hand only** (CoS 11:28: IMF data open with attribution, but the terms forbid automated bulk
+   download; no agent, browser agent included). Save `https://www.imf.org/en/About/copyright-and-terms` as `imf-terms.txt`, then on
    `https://data.imf.org/` (IFS) export as CSV, monthly, all countries, full history, at most 5
    exports: (a) exchange rates, national currency per USD, end of period; (b) policy or discount
    rate, Treasury bill rate, government bond yield; (c) share price index. If an account is
@@ -117,33 +123,36 @@ inputs); "compliance" = re-sourcing inputs of existing records.
    Status: **open**, not tried.
 3. `bea/` **BEA NIPA and fixed-asset tables** [old 12] (p8-resource-1; compliance: re-sources
    the BEA inputs of wide-31 W48 / gate-null-4, wide-58 W95-W96, wide-59 W97 and wide-61
-   W101-W102 off quarantined copies; medium). Browser agent: `apps.bea.gov/robots.txt` (read
+   W101-W102 off quarantined copies; medium). **Browser agent, named files** (tier 2, at most 15
+   per session): `apps.bea.gov/robots.txt` (read
    2026-12-08 16:50 UTC, copy in `<cache_root>/browser-list-1/2026-12-08/robots/`) is
    `User-agent: *` `Disallow: /` with `Allow: /iTable/` and `/api/`, so the interactive tables are
    allowed and `/national/` is not; use only `https://apps.bea.gov/iTable/` pages and their
    "Download" CSV. Tables: NIPA 2.4.5 (monthly and annual), 2.6 (monthly), 1.1.5, 1.1.6, 5.3.5,
    5.3.6, 5.7.5 and Fixed Assets 4.1; read BEA's terms page first (public domain, cite BEA). If a
-   download goes through a disallowed path, stop and note it (then by hand only). Ids and records:
+   download goes through a disallowed path or a bot check, stop and note it. Ids and records:
    `research/p8-resource-1.md` section 2. Status: **open**, not tried.
 4. `waldenstrom-se/` **Swedish stock and bond returns (Waldenström)** [old 16] (data-wide-4;
-   class D, monthly Swedish legs before 1926 inside JST's years; low-medium). **By hand only**
-   (Dropbox's robots.txt disallows `/s/` and `/sh/` for every agent). From
+   class D, monthly Swedish legs before 1926 inside JST's years; low-medium). **Browser agent,
+   named files** (tier 2: Dropbox's robots.txt disallows `/s/`, `/sh/` and `/scl/` for
+   `User-agent: *`, without naming AI agents; the six files plus the page are within 15). From
    `https://sites.google.com/view/danielwaldenstrom/data-programs`: "Stock and bond returns
    1901-2022" and its appendix, "Bond yields 1856-2022" and its appendix, "Monthly bond prices
    1933-1948", "Monthly and weekly bond yields and prices 1933-1948"; save the page too. Open by
    precedent (no licence; lead 2026-12-08). Status: **open**.
 5. `oecd-mei-revisions/` **OECD MEI Original Release Data and Revisions Database**
    (inputs-wide-1, its Z1; class I, first-print macro for OECD members from 1999, splices onto the
-   Dallas Fed real-time set; low-medium). **By hand only** (CoS 11:42: OECD open with attribution;
-   no agent on OECD hosts; Data Explorer shows a human check). Terms already read (CoS round 2).
+   Dallas Fed real-time set; low-medium). **Owner by hand only** (CoS 11:42: OECD open with
+   attribution; direct OECD downloads by hand only; Data Explorer shows a human check). Terms
+   already read (CoS round 2).
    Status: **open**, not tried.
 6. `oecd-share-prices/` **OECD monthly share prices** [old 8] (reversal-3rd-1 WIDER; class B/D,
-   about 47 countries from the 1950s; low). **By hand only** (as item 5). Dataflow
+   about 47 countries from the 1950s; low). **Owner by hand only** (as item 5). Dataflow
    `OECD.SDD.STES,DSD_STES@DF_FINMARK`, measure share prices, monthly, every reference area, full
    history, CSV. Status: **failed** 2026-12-08 (CoS round 2: Data Explorer asked "Please confirm
    you're human"; not solved), now a person's item.
 7. `bde/` **Banco de España historical interest rates** (data-wide-4, its Y6; class D, Spanish
-   official rates 1873-1998; low). Browser agent (bde.es robots.txt blocks only search pages and
+   official rates 1873-1998; low). **Browser agent, named files** (tier 2; bde.es robots.txt blocks only search pages and
    four register files; the repository answers 400 to scripts). Legal notice **DONE** (manifest
    l.22, `manual-2026-12-08/y6/aviso-legal.txt`: free private use; published calculations allowed
    citing the Banco de España). Remaining: "Tipos de interés del Banco de España seleccionados
@@ -151,17 +160,19 @@ inputs); "compliance" = re-sourcing inputs of existing records.
    `https://www.bde.es/webbe/es/estadisticas/otras-estadisticas/historicas/bloques/banco-espana.html`.
    Status: **open** (optional; no lane carded).
 8. `statcan/` **Statistics Canada table 10-10-0122-01** [old 15] (data-wide-4; class D, Canadian
-   monthly bill, bond and bank rates 1934-2023; low). Browser agent, robots first: the script got a
-   "Security Check" page (HTTP 403) for `https://www150.statcan.gc.ca/robots.txt` on 2026-12-08
-   16:50 UTC, so the real file must be read in the browser; if it disallows Claude agents, by
-   hand only. Then `https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip` and the
+   monthly bill, bond and bank rates 1934-2023; low). **Browser agent, named files** (tier 2: the host
+   refuses scripts), robots first: the script got a "Security Check" page (HTTP 403) for
+   `https://www150.statcan.gc.ca/robots.txt` on 2026-12-08 16:50 UTC, so the real file must be
+   read in the browser; if it names AI agents (tier 1), owner by hand only; if the browser too
+   meets the security check, stop and note it. Then `https://www150.statcan.gc.ca/n1/tbl/csv/10100122-eng.zip` and the
    open.canada.ca catalogue record (Open Government Licence - Canada). Status: **open**.
 9. `finra/` **FINRA margin statistics** [old 3] (wide-29 Q3 `margin-leverage`, parked-gates-1
-   Y5; class I, low prior: W33 on the Z.1 substitute is dead). **By hand only**: finra.org served
-   a Cloudflare "Sorry, you have been blocked" page to the browser itself (CoS round 1, two tries,
-   2026-12-07). Page
+   Y5; class I, low prior: W33 on the Z.1 substitute is dead). **Browser agent, named files**
+   (tier 2 unless its robots.txt names AI agents: read it first). Page
    `https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics`: the
-   monthly spreadsheet plus the page and the terms of use. Status: **failed (blocked)**.
+   monthly spreadsheet plus the page and the terms of use. Status: **failed** (CoS round 1, two
+   tries, 2026-12-07: the site refused the browser agent too). One retry on a later day; if it is
+   refused again, it moves to the owner by hand.
 10. `papers/` **Literature second pass** (survey-9, survey-8, survey-7b; reading, not data; low:
    survey-8 and survey-7b say no verdict would change). In order: Zakamulin-Giner (2022) full
    text (data source; whether the 1857-1925 values are averages), Greyserman-Kaminski's data
@@ -176,7 +187,7 @@ inputs); "compliance" = re-sourcing inputs of existing records.
 
 - [old 13] German exchanges 1871-1914 (CC BY-SA 4.0), nine files, **fetched by the owner by
   hand** 2026-12-08 11:04 UTC into `manual-2026-12-08/goethe-de/` (own `MANIFEST.txt` there; the
-  host's robots.txt shuts out AI crawlers, so by hand only). german-audit-1: NO-GO, parked.
+  host's robots.txt names AI crawlers, tier 1, so owner by hand only). german-audit-1: NO-GO, parked.
 - [old 18] Lisbon (CMVM) files: 8 of 9, manifest l.24-31, plus the site notice (l.21) and the
   library page (l.23). Names differ from the old item: `1900 a 1987.zip` is the foundational data
   (GUID e0f0e70f), `Quinquénio 1900-1987.zip` the weekly-index computation (GUID 3b767938),
@@ -191,7 +202,9 @@ inputs); "compliance" = re-sourcing inputs of existing records.
 - [old 5] MeasuringWorth DJIA page and terms: manifest l.12-13. Closed: non-profit educational use
   only, so its data are NOT used (CoS); no data file fetched.
 - [old 11] One ETF distribution row read by eye (PR #403); the page copy is in quarantine.
-- Private-source items fetched (P1, P7, P15 a and m, P19's author page): private notes.
+- [old 1, 2, 7, 10, 14, 17] Private-source items (P1, P7, P15, P19 and the private labels):
+  fetched ones (P1, P7, P15 a and m, P19's author page) and the open or closed rest are in the
+  private notes.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2758,7 +2771,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   line references); private-source items moved to the private notes; old item numbers kept in
   brackets. New facts: apps.bea.gov robots.txt allows `/iTable/` (BEA stays a browser item);
   StatCan's robots.txt answers scripts with a security-check page (read it in the browser);
-  one "Needs the owner's hands" entry for the by-hand-only items. Two robots copies in
+  one "Needs the owner's hands" entry for the owner-by-hand-only items. Labels follow the CoS
+  robots tiers of 16:57 UTC (tier 1 owner by hand only; tier 2 browser agent, named files). Two robots copies in
   `<cache_root>/browser-list-1/2026-12-08/robots/` (manifest).
   - CHECK (CoS): the private notes flag one robots question about a private source's data host.
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
