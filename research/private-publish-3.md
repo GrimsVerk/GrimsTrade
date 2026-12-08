@@ -342,3 +342,7 @@ offline, fixed clock 2026-12-09T04:00Z, every request refused, the branch's code
 `repo` for both): on the tip (afa9f9a2) and one run back (6cef9cbe, the new bars served from
 the tip's files, decisions written): working trees, stdout, stderr, problem lines and requests
 (Yahoo's wall-clock `period2` aside) byte-identical.
+
+**Checks after review 2's changes:** the full suite in four shards without `-n`, offline: 2,733
+passed, 2 skipped, 7 xfailed (the three new strict xfails among them), 0 failed; ruff, ruff
+format and mypy (strict, `src`) clean.
