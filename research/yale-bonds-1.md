@@ -117,7 +117,8 @@ before-scoring table: `results/yale-bonds-1.md`.)
   that precision: it says the observed G is outside every world drawn.
 - **Data.** London sterling quotes of sovereign, colonial and state loans: what a London holder
   earned, not the local market. Chained medians of 3+ loans damp but do not remove redemptions,
-  conversions and stale quotes (0 months above 0.4 in log terms in the scored primary segments;
+  conversions and stale quotes (4 months above 0.4 in log terms in the scored primary segments:
+  Turkey 3, Costa Rica 1, both default countries;
   check 4 with thin months has implausible book totals, so read it for its fall counts only).
   **Totaldata has no government-bond late prices for 1908-1914**: every segment ends in 1907
   and restarts in 1915 (scored from 1916-03). So 1914 is not in the sample. Defaulted loans are
