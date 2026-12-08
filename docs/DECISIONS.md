@@ -2,6 +2,35 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (decided by the agents, lane `fred-exit-1`, under the owner's rule of 2026-12-07
+  "FRED: stop downloads its terms forbid; use primary sources ... Your call how to treat existing
+  cached FRED inputs; record it"): **FRED and ALFRED are retired as a data source.** The FRED
+  Services Terms of Use (https://fred.stlouisfed.org/legal/) cover FRED, ALFRED, the graph CSVs
+  and the keyed API alike and forbid, without the Bank's written consent, to "Store, cache, or
+  archive any portion of the FRED® Services or FRED® Content ... or incorporate any FRED® Content
+  in any database, compilation, archive, cache, or other medium" (Prohibitions (p); API terms
+  (l)). Every lane caches what it reads, so there is no allowed FRED route here; robots.txt (which
+  allows the CSVs) was never the issue. (1) **No request** to any `*.stlouisfed.org` host: every
+  old fetcher calls `research/lib/fredexit.refuse` first, `scripts/backfill/fred.py` and the FRED
+  plans in `small.py` are removed, and `tests/test_fredexit.py` fails on new code that names a
+  FRED host. The live runner never used FRED (its bill rate: eng-runner-1, Treasury + H.15 file).
+  (2) **No new use** of the cached FRED-origin files (about 1,000 files, 76 MB, 25 folders;
+  `research/fred-exit-1.md` section 2): no new record, gate, replication, tally or lane reads them.
+  (3) They are **deleted by 2026-12-31**, each folder earlier as soon as its replacement from the
+  publisher is cached and checked; until then they are read only to check replacements and to
+  recompute results already published. This is a known, time-limited breach, chosen because
+  deleting today would break shared panels and tools running lanes use and leave about forty
+  records unreproducible before any replacement exists; it ends on that date. (4) **Recorded
+  verdicts stand** as historical results. The 22 cached copies of H.15 series equal the Board's
+  release file on every day (`research/fred-exit-1.md` section 4); records that read third-party
+  series via FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged
+  there, and none of the current claims rests on one (W53 and W73, the kill-only passes among
+  them, were killed by their replications). From 2027-01-01 a record whose FRED inputs were not
+  re-sourced reads "inputs deleted under fred-exit-1; not reproducible from the cache". (5) Series
+  come from their publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL,
+  EIA; third-party publishers only after their own terms are read). Rule and Limits line for
+  lanes: `docs/data-sources.md`, "FRED and ALFRED".
+
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
   decide and do properly (card or design note, the documented daily dry run for runner or

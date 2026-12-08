@@ -36,3 +36,15 @@ new gate: counts unchanged. A reproduction check (step 5) is logged as a try row
 6. Rule for future lanes: a Limits line template and the data-sources section; next-steps lines.
 
 Downloads: robots.txt and terms of every new host read before the first fetch; < 2 GB.
+
+## Result (added after the build, 2026-12-08)
+
+- Terms: no allowed FRED route for a caching project (Prohibitions (p), API (l)); robots.txt
+  allows the CSVs. Quoted in `research/fred-exit-1.md` section 1.
+- Inventory: runner none; about 1,000 FRED-origin cache files, 76 MB, 25 folders; table in the
+  record, section 2.
+- Code: guard in every old fetcher, FRED backfill removed, test-locked.
+- Step 5: data-level check only (no gate re-run): the 22 cached FRED copies of H.15 series equal
+  the Board's release file on every day. Gate re-runs are follow-ups.
+- Decision: DECISIONS 2026-12-08 (no new use; deleted by 2026-12-31; verdicts stand; third-party
+  inputs flagged).
