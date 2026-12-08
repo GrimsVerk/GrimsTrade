@@ -110,6 +110,16 @@ through it `eu2_data.py`), `survey5_fetch.py`, `fetch_insure2.py`, `fetch_insure
 `src/grimstrade/sources.py`, `src/grimstrade/intraday.py` (live runner), `scripts/snapshot_rolling.py`,
 `scripts/backfill/small.py`: see follow-ups.
 
+## Other cache folders: P0 too (lead's call, 2026-12-08)
+
+Every response ever fetched from the old price host is P0, wherever it lies: the bars held here
+and the eleven other cache folders with raw responses of the same host (daily and hourly
+snapshot folders and several lanes' raw downloads) alike. The same rules hold for all of it:
+held, frozen, reproduction only, never re-fetched, never named beyond what the repo already
+says until the runner's naming pass. The eleven folders stay where they are (downloaded data is
+never deleted or moved for this); they are not in `p0-held/manifest.jsonl` yet, and a later lane
+may add their sha256 lines to it.
+
 ## Manifest lines for two replicate-old-1 inputs (step 5)
 
 Appended to `<cache root>/manifest.jsonl` (hashes only, `fetched_at` = file mtime, no row read):
@@ -153,7 +163,7 @@ refund-runoff, the same on main), so `git status` stayed clean. W27's headline i
   the bars. To re-run one of those, point it at `harness.bar_dirs()` first.
 - Eleven other cache folders hold raw responses from the same host (daily and hourly snapshot
   folders and several lanes' raw downloads). They are outside `research/data` and outside this
-  copy; the CoS rules whether they are P0 too (they would stay in place, as they are).
+  copy.
 - The scripts and runner code listed under step 4 still name and call the host; they follow the
   runner switch and its naming pass.
 - The private registry has no P0 entry yet (host, held folder, versions): CoS.
