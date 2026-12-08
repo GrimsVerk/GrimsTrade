@@ -1969,6 +1969,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     generated-at line differs); an independent pandas re-computation of C1, C2 and the placebo
     and predictor counts matches. Merged main (tries.md: both sides kept, main's rows first).
 
+- DONE tally-6 (DEEPER / meta lane, PR #409; `research/tally-6.md`): tally-3's y flip was
+  reversed (its predicted sign passed as the flip), so all nine tally-3 gates were planted and
+  tested on the mirror side. Fixed (`tally3.flip_of`, a side check, known-effect tests) and re-run
+  on the same seeded draws (checks exact). Correct side is slightly weaker (about -2 points of
+  power at r 1%; W41n -6, W66 -3; W41 unchanged, saturated). **No headline moves by more than
+  10%:** bond J2 r95 1.66% -> 1.73% (J sensitivity 1.59% -> 1.75%, +10.1%, so the range reads
+  1.6-1.8%), equity without W41 0.62% -> 0.64%, tally-4 equity IR95 0.262 -> 0.265, bond 0.393 ->
+  0.401, tally-5 equity with additions 0.223 -> 0.227, bond with W74 0.376 -> 0.380, tally-joint-1
+  unchanged. Dated correction notes appended in tally-3 / tally-4 / tally-5 / tally-joint-1.
+  Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): headlines
+    quote the corrected values: bond **about 1.7% (1.6-1.8%)** at 95%, equity IR **about 0.26**
+    (0.265), bond IR **about 0.38 with W74, 0.40 without**; tally-5's robust-map ranges equity
+    **0.261-0.275**, bond **0.396-0.422**. Counts unchanged.
+  - DEEPER (small, queued): re-run tally-joint-1's J3s8 fallback with the corrected W41n draws.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale

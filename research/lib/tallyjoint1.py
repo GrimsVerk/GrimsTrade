@@ -282,7 +282,8 @@ def check(variant: str) -> str:  # pragma: no cover - needs the cache
          "### Check 1: real t of each loaded design", "",
          "| Design | rows | calendar offset | own span | real t | expected |",
          "|---|---:|---:|---:|---:|---|"]  # fmt: skip
-    expect = {**t2.RECORDED_T, "W38": -1.875, "W41n": 1.273}
+    # W41n: -1.273 since tally-6 (2026-12-08) fixed tally-3's flip (it was +1.273, mirror side)
+    expect = {**t2.RECORDED_T, "W38": -1.875, "W41n": -1.273}
     ok_all = True
     rows_a = []
     pairs: dict[str, list[float]] = {}
