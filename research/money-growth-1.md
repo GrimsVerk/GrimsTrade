@@ -108,30 +108,33 @@ lower later excess returns on stocks (dose one year older, t -2.54) and on gover
 -2.17), the sign of the inflation-proxy story (Fama 1981). These are shown cells on a design
 whose gate already failed; a test of that reading would need its own card and unseen data.
 
-## Lead's FRED ruling (message received 2026-12-08, after the real run)
+## Lead's ruling on the vintage source (Desktop lead 2026-12-07, after review)
 
-The lead relayed fred-exit-1's ruling: cached FRED / ALFRED folders are quarantined; take M2
-first-release values from the Board's own H.6 archive, or, if no allowed vintage source exists,
-card the test on the latest-vintage H.6 series with "revised data" as a Limit. How this lane
-stands against it:
+**The Philadelphia Fed Real-Time Data Set is an allowed vintage source.** It is the Federal
+Reserve Bank of Philadelphia's own product, published under its own terms, not FRED content, so
+fred-exit-1's quarantine of cached FRED / ALFRED files does not reach it. The terms clause the
+lane read before the fetch (the site's "Online Terms of Use and Privacy Notice", read
+2026-12-08): "The content provided on this website may be used for informational, educational,
+and research purposes only"; no clause on caching or scripted access; robots.txt disallows only
+`/api/`, error pages and search. Use stays research only, raw file never committed, the Federal
+Reserve Bank of Philadelphia cited. W106 stands as a real-time gate.
 
-- **No FRED or ALFRED file was opened, computed from or fetched at any point** (the card was
-  written against fred-exit-1's draft ruling; the cached `M2SL` vintages were never read).
-  Nothing has to be discarded.
-- **An allowed vintage source was used:** the Philadelphia Fed's Real-Time Data Set M2 file,
-  whose high-frequency source is the Board's H.6 release (deep history from the Board's money
-  stock revisions), collected as known on the 15th of each quarter's middle month; robots.txt and
-  terms read before the fetch (research use allowed).
+Background (as the lane recorded it): fred-exit-1's ruling, relayed after the real run, was to
+take M2 first-release values from the Board's own H.6 archive, or, without an allowed vintage
+source, to card the test on today's vintage with "revised data" as a Limit.
+
+- **No FRED or ALFRED file was opened, computed from or fetched at any point** (the cached
+  `M2SL` vintages were never read). Nothing had to be discarded.
+- The Philadelphia file's high-frequency source is the Board's H.6 release (deep history from the
+  Board's money stock revisions), collected as known on the 15th of each quarter's middle month.
 - **The Board's own H.6 pages were checked after the message** (2026-12-08, about 01:10 UTC):
   `www.federalreserve.gov/robots.txt` returns the site's "page not found" page (no rules
   published); the H.6 landing page links only the current release and a data package
   (`FRB_h6_xml.zip`, today's vintage), with no dated archive list. Dated release pages exist only
   for recent decades `[memory: from about 1996]`, so they cannot give first-release values for the
-  1970s-1980s that the gate's earlier-dose calendars need. The Philadelphia file is the Board's
-  numbers as known, the closest allowed equivalent.
-- No re-run on another source: after the gate numbers were seen, switching source would be a
-  second try at the same question (card rule). The lead may judge the Philadelphia file
-  acceptable or not; if not, the gate stands as "real time via a third-party collection of H.6".
+  1970s-1980s that the gate's earlier-dose calendars need.
+- No re-run on another source (switching source after the gate numbers were seen would be a
+  second try at the same question).
 
 ## Verdicts
 
@@ -170,17 +173,20 @@ stands against it:
 
 ## Counting
 
-- **W106 proposed new** (money growth as a priced liquidity state: the portfolio-balance and
+- Card's proposal: W106 new (money growth as a priced liquidity state: the portfolio-balance and
   excess-liquidity channel; the dose is the banks' monetary liabilities, not their lending or
-  their asset mix). Reviewer options, as on the card: W99's mechanism (bank balance sheets; W100's
-  noncore funding is the other half of the same liability side) or W51's (credit cycles). The
-  `liquidity` strategy was never a gate and holds no mechanism of its own.
-- R106 is W106's replication: no new gate, no new mechanism.
-- **As proposed, on `main` after W103 and W104 (wide-62, #394: 137 mechanisms, 102 gates): 138
-  mechanisms, 29 tested by a strategy, none passed; 103 gates (plus W106), six kill-only passes
-  (W32, W36, W45, W53, W73, W99), five killed by their replications, W99 pending R99; family bar
-  0.10 / 138 = 0.00072.** Under W99's or W51's mechanism: 137 mechanisms, 103 gates, bar
-  0.00073. The lead decides.
+  their asset mix); reviewer options W99's mechanism (bank balance sheets) or W51's (credit
+  cycles); R106 proposed as no new gate.
+- **Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner):** W106 counted
+  **new** (money growth as a priced liquidity state; distinct from W99's bank-portfolio
+  composition and W51's credit cycles). **R106 counts as one gate** (no mechanism), consistent
+  with R64 (`gate-null.md`, "Count after R64": "82 gates (main's 81 plus R64)", under W64's
+  mechanism) and R99. No follow-ups in this class; the post hoc JST bond lean is noted only.
+- **Count on `main` after W103 and W104 (wide-62, #394: 137 mechanisms, 102 gates): 138
+  mechanisms, 29 tested by a strategy, none passed; 104 gates (plus W106 and R106), six kill-only
+  passes (W32, W36, W45, W53, W73, W99), five killed by their replications, W99 pending R99;
+  family bar 0.10 / 138 = 0.00072.** If #410 (W105) or #405 (R99) merges first, its gates add to
+  this count (for example 139 / 106 / 0.10 / 139 = 0.00072 after both, with W105 new).
 
 ## Follow-ups (not done here)
 

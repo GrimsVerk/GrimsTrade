@@ -1771,11 +1771,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   25/41 IAAFT: FAIL. R106 (JST broad money, 15 countries other than the US, outcome t+2): t -1.09,
   wrong sign, rank 32/41: clean kill. Real time cannot reach the sketch's 1959-1993 gating years
   (first usable vintage 1973Q1); those years are shown cells only. No FRED / ALFRED file
-  (fred-exit-1); download 0.72 MB. Card's counting: W106 new (138 / 103 / 0.00072 as proposed on main after #394;
-  reviewer options W99's or W51's): the lead decides.
-  - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only:
-    JST cells lean to the inflation-proxy sign (bond outcome t -2.17); needs its own card and
-    unseen data, low prior, not queued.
+  (fred-exit-1); download 0.72 MB. Card's counting: W106 new, R106 no gate (reviewer options
+  W99's or W51's).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the
+    Philadelphia Fed Real-Time Data Set is an allowed vintage source (its own product under its
+    own terms, "may be used for informational, educational, and research purposes only"; not
+    FRED content); W106 counted new (money growth as a priced liquidity state; distinct from
+    W99's bank-portfolio composition and W51's credit cycles); R106 counts as one gate, as R64
+    and R99. On main after #394 (137 / 102): 138 mechanisms, 29 tested by a strategy, 104 gates,
+    six kill-only passes (W99 pending R99), bar 0.10 / 138 = 0.00072 (add #410's and #405's
+    gates if they merge first).
+  - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
+    noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
 
 ## Lane queue (each from `main`)
 
