@@ -131,6 +131,9 @@ def fed_major() -> inf.Obs | None:
 def fetch_fed() -> None:
     """One plain request for the public CSV. On 2026-11-18 FRED did not answer it (timeout, then
     a reset): the robustness row that needs this file was dropped, as the card allows."""
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(FED_URL)
     p = fed_path()
     if p.exists():
         print("already there:", p)
