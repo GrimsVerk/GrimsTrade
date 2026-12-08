@@ -2808,6 +2808,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
 
+- IN PROGRESS 2026-12-08 maturity-wall-1: card and kill-only test of the maturity-wall idea (Board Z.1 debt maturity data); branch maturity-wall-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
