@@ -244,8 +244,9 @@ listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 136 mechanisms counted, 29 tested by a strategy, none passed; 98 gates, five
-  kill-only passes, each killed by its own replication** (many gates can only kill an idea, never
+- **Borrowed ideas: 137 mechanisms counted, 29 tested by a strategy, none passed; 100 gates, six
+  kill-only passes, five killed by their own replication and the newest (W99) waiting for its
+  replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
   -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
@@ -257,7 +258,12 @@ listed under "Still open".
   of 17 OECD economies with higher unemployment than a year earlier, real-time vintages from
   2013, against the 21 French markets' USD excess, 1984-2024: DK t +3.42, rank 1 of 41 in both
   families and above the S null's 95% |t| 2.93; R73 on 1971-1983, US outcome, t +0.97, rank 11;
-  #311). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  #311); W99 `bank-safe-share` (banks' Treasury and agency share of bank credit against its own
+  ten years, to the US market's next month, 1965-2025: t +2.71, rank 1 of 41 in both families;
+  #391), **unreplicated**, its 2009 regime line flagged on the easy side and, post hoc, its sign
+  reversed after 2008 (1965-2008 t +2.41, 2009-2025 t -1.77); its replication R99 (another
+  country, pre-2008 rows gating) is queued, and its rank p (0.024) is far from the bar, so
+  nothing changes in the book. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -417,40 +423,41 @@ listed under "Still open".
   (#364, W9's mechanism), W89 `foreign-tide` (#367, W23's mechanism), W90 `hoard-cost` (#365, `ts-carry`'s mechanism) and W91
   `duration-sink` (#365, new), W93 `fear-quake` (#370, new), W95 `vault-flow` (#381, W23's
   mechanism) and W96 `wage-cover` (#381, new), W97 `shelter-share` (#387, new), W98
-  `starts-gap` (#387, W36's mechanism), W101 `invest-rate` (#390, W48's mechanism) and W102
+  `starts-gap` (#387, W36's mechanism), W99 `bank-safe-share` (#391, new), W100
+  `noncore-funding` (#391, W99's mechanism), W101 `invest-rate` (#390, W48's mechanism) and W102
   `public-capital` (#390, new), each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
-  but W53 and W73 failed at the gate. W42 and W52 are
+  but W53, W73 and W99 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate), W92
   (wide-56 returned it) and W94 (wide-57 returned it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 136 = 0.00074 (counted again by summary-27 in `gate-null.md` on main: its
-  verdict table's 79 rows through W79 and R64, plus W80-W91, W93, W95-W98, W101 and W102 in the
-  count sections, the last "Count after W101 and W102"). wide-57 (#370) closed one direction: methods from other sciences
+  test: p < 0.10 / 137 = 0.00073 (counted again by summary-27 in `gate-null.md` on main: its
+  verdict table's 79 rows through W79 and R64, plus W80-W91, W93 and W95-W102 in the count
+  sections, the last "Count after W99 and W100"). wide-57 (#370) closed one direction: methods from other sciences
   applied to the book's own prices (each is a transform of the asset's own price, and each
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-07/08 (desktop lead, night, #378, #384-#387, #390, #393, #400)
+## Verdicts of 2026-12-07/08 (desktop lead, night, #378, #384-#387, #390, #391, #393, #400)
 
-The desktop lead merged eight PRs after summary-26 (#389): two wide lanes with two gates each
-(W97, W98, W101, W102, all failed), three methods or meta lanes (descriptive or confirmatory,
+The desktop lead merged nine PRs after summary-26 (#389): three wide lanes with two gates each
+(W97, W98, W100, W101, W102 failed; W99 a kill-only pass, unreplicated), three methods or meta lanes (descriptive or confirmatory,
 nothing re-scored; one explanation line closed, one proposal not adopted), two engineering
 changes and one docs lane (who decides; the owner's data rulings). Counting calls by the lead
 (agent calls since the owner's "Who decides" rule; a later PR may revise them): W97 new, W98 under W36's
-mechanism, W101 under W48's, W102 new. **Counts, by counting `gate-null.md` on main
-(summary-27): the verdict table has 79 rows (78 gates through W79, plus R64); the count
-sections after it add 19 gates (W80-W91, W93, W95, W96, W97, W98, W101, W102); five rows read
-"pass (kill-only)" (W32, W36, W45, W53, W73), each killed by its replication, and no gate after
-the table passed. 136 mechanisms (134 after summary-26, plus W97 and W102), 29 tested by a
-strategy, none passed; 98 gates, five kill-only passes; bar 0.10 / 136 = 0.00074.** W42, W52,
-W67, W92 and W94 are unused; W99-W100 (wide-60, #391) and W103-W104 (wide-62, #394) are held by
-open PRs. Records written before #387 or #390 merged quote 134 / 94 / 0.00075 or 135 / 96
-(left as written; regime-null-3's and tally-joint-1's undated "counts unchanged" lines get a
+mechanism, W101 under W48's, W102 new, W99 new, W100 under W99's. **Counts, by counting
+`gate-null.md` on main (summary-27): the verdict table has 79 rows (78 gates through W79, plus
+R64); the count sections after it add 21 gates (W80-W91, W93, W95-W102); five rows read "pass
+(kill-only)" (W32, W36, W45, W53, W73), each killed by its replication, and one gate after the
+table passed kill-only (W99, unreplicated). 137 mechanisms (134 after summary-26, plus W97,
+W99 and W102), 29 tested by a strategy, none passed; 100 gates, six kill-only passes; bar
+0.10 / 137 = 0.00073.** W42, W52, W67, W92 and W94 are unused; W103-W104 (wide-62, #394) are
+held by an open PR. Records written before #387, #390 or #391 merged quote 134 / 94 / 0.00075,
+135 / 96 or 136 / 98 (left as written; regime-null-3's and tally-joint-1's undated "counts unchanged" lines get a
 dated count update by summary-27).
 
 - wide-59 (#387): housing as consumption and as construction; nine candidates screened on data
@@ -466,6 +473,22 @@ dated count update by summary-27).
   risk; +1 mechanism, +1 gate), **W98 under W36's mechanism** (the output-gap channel; +1 gate);
   the durables-share follow-up (Yogo 2006) is dropped. Downloads 1.8 MB (FRED, Philadelphia
   Fed); no Yahoo request. Record `research/wide-59.md`.
+- wide-60 (#391): the banking system's balance sheet as a risk-appetite state; ten candidates
+  screened on data and look-ahead before any number, two gated. **W99 `bank-safe-share` passes
+  kill-only, unreplicated:** banks' Treasury and agency securities over bank credit (H.8, FRED
+  today's vintage) against its own ten years, to the US market's next-month excess return, 721
+  rows 1965-2025, predicted b > 0: **b +2.31, t +2.71, rank 1 of 41 earlier-dose calendars and
+  1 of 41 IAAFT surrogates** (gating); as known (ALFRED vintages, 2000-2025) +2.87. Against it:
+  the 2009 regime line flags the easy side, and post hoc (not carded) the sign reverses after
+  2008 (1965-2008 t +2.41, 2009-2025 t -1.77, rank 41 of 41). No replication was fixed on the
+  card. **W100 `noncore-funding`** (Hahm, Shin and Shin's noncore liabilities share, 409 rows
+  1991-2025, predicted b < 0) **fails**: t -1.44, ranks 16 of 41 shifted and 5 of 41 IAAFT
+  (gating). **Lead's calls: W99 new** (intermediary risk appetite read from bank portfolio
+  composition; +1 mechanism, +1 gate), **W100 under W99's mechanism** (+1 gate); six kill-only
+  passes, W99 pending; **replication R99 queued as a lane, carded before any number** (another
+  country's bank government-securities share against that market, pre-2008 rows gating). W99's
+  smallest rank p (1/41 = 0.024) is far from the 0.00073 bar: nothing changes in the book.
+  Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Record `research/wide-60.md`.
 - wide-61 (#390): the real economy's physical side; nine candidates screened, two gated, **both
   fail.** W101 `invest-rate` (real business fixed investment over real output as known, RTDSM
   quarterly vintages, against its own ten years; Cochrane 1991 q-theory, 616 rows 1974-2025,
@@ -1907,10 +1930,9 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #400): this summary (summary-27, #404) and,
+- Open at the time of writing (2026-12-08, after #391): this summary (summary-27, #404) and,
   not folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1, adopted in
-  principle), #388 regime-null-4 (K and a gating regime flag for 2009-step doses), #391 wide-60
-  (W99, W100), #392 tally-5 (DK-lag-robust IR map; W64, R64, W74, R53 in the IR tally), #394
+  principle), #388 regime-null-4 (K and a gating regime flag for 2009-step doses), #392 tally-5 (DK-lag-robust IR map; W64, R64, W74, R53 in the IR tally), #394
   wide-62 (W103, W104), #395 eng-runner-1 (Stooq out, bill rate from the Treasury), #396
   eng-ownvol-1 (`own_vol_70`'s fixed-70% stretch), #397 halving-score-1 (the halving window's
   forward score), #398 data-exit-1 (a licensed data path off Yahoo), #399 yale-bonds-1, #401
@@ -1932,7 +1954,9 @@ live code versions (#166).
   family local in time and a second union stream for W53 / W54 (tally-joint-1), "nth weekday"
   payers modelled as anchor offsets in the distribution check (eng-divcheck-3), writers' dates
   tied to their `snaps.py` pins (eng-pins-2); W102's dose from primary BEA tables (wide-61, in
-  the FRED exit). #337-#400 are merged and folded except #376, #388 and #391-#399, still open. The desktop lead runs the lanes
+  the FRED exit); R99, W99's replication (wide-60, needed before W99 counts for anything), and
+  broker-dealer asset growth as a quarterly design (wide-60, optional). #337-#400 are merged and
+  folded except #376, #388, #392 and #394-#399, still open. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
   minutes since #346.
 - Leads still open: the halving window's one forward score (#137). Parked, not dead: `ecy-trend`
@@ -2001,6 +2025,7 @@ CoS browser agent where the terms allow.
   `rulec-speed-1.md`, `wide-57.md`, `tally-2.md`, `shift-wave-4.md`, `wide-58.md`,
   `step-dose-1.md`, `tally-3.md`, `rulec-speed-2.md`, `tally-4.md`, `wide-59.md`,
   `regime-null-3.md`, `trend-dgp-1.md`, `tally-joint-1.md`, `wide-61.md`,
+  `wide-60.md`,
   `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283, #346, #366, #368, #377, #384, #393; who decides and the owner's data rulings
