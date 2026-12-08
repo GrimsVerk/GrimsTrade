@@ -1572,22 +1572,46 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
 
+- [folded: summary-27] DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
+  risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
+  two gated. W99 `bank-safe-share` (H.8 Treasury and agency securities / bank credit against its
+  own ten years, predicted b > 0): **kill-only pass, unreplicated**: t +2.71, rank 1/41 shifted
+  and 1/41 IAAFT; as known (ALFRED 2000-) +2.87; but the 2009 regime line flags the easy side and,
+  post hoc, 1965-2008 t +2.41 against 2009-2025 t -1.77. W100 `noncore-funding` (large time
+  deposits plus borrowings over deposits plus borrowings, Hahm-Shin-Shin): dead, t -1.44, ranks
+  16/41 and 5/41. Downloads 8.6 MB (FRED, ALFRED). Card's counting proposal: W99 new
+  (intermediary balance-sheet quantities), W100 under W99's mechanism; reviewer option W39's.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W99 counted
+    new (intermediary risk appetite read from bank portfolio composition); W100 under W99's
+    mechanism. W99 is a kill-only pass, unreplicated: six kill-only passes (W32, W36, W45, W53,
+    W73 killed by replication; W99 pending R99). On main after #390 (136 mechanisms, 98 gates):
+    137 mechanisms, 29 tested by a strategy, 100 gates, bar 0.10 / 137 = 0.00073. Nothing
+    changes in the book.
+  - DEEPER (wide-60, queued as a lane; needed before W99 can count for anything): replication
+    R99 carded before any number: another country's monthly bank government-securities share
+    against its market, pre-2008 rows gating and post-2008 shown (check the source's robots and
+    terms first; the ECB portal disallows scripts).
+  - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
+    quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
+
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
-  #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #393
-  eng-pins-2 and #400 owner-list-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07/08
+  #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
+  #393 eng-pins-2 and #400 owner-list-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07/08
   (desktop lead, night, ...)", "What we know now", "Still open", "Where to read more", top line).
-  Lead's calls applied: W97 new, W98 under W36's, W101 under W48's, W102 new; TN and K not
+  Lead's calls applied: W97 new, W98 under W36's, W101 under W48's, W102 new, W99 new (a kill-only
+  pass, unreplicated, R99 queued), W100 under W99's; TN and K not
   adopted, SQ-both's oversize on D46 (10.2% / 9.4%) noted with regime-null-4 (#388) running;
   the rule-C vs rule-X explanation line closed, rule X stays the headline; tally-2's eight
   about 0.84-0.91% at 95%, S1 1.00% replaces S2 as the "nothing assumed" reading, IR stays the
   headline for mixed sets; divcheck wiring the agents' call (#400). SUMMARY's dangling "item (e)"
   reference: #400 had already repointed it (merge kept main's text). Counts by counting
-  `gate-null.md` on main (verdict table 79 rows through W79 and R64, plus 19 gates W80-W91, W93,
-  W95-W98, W101, W102 in the count sections): **136 mechanisms, 29 tested by a strategy, none
-  passed; 98 gates, five kill-only passes; bar 0.10 / 136 = 0.00074**. Dated "Count update
+  `gate-null.md` on main (verdict table 79 rows through W79 and R64, plus 21 gates W80-W91, W93,
+  W95-W102 in the count sections): **137 mechanisms, 29 tested by a strategy, none passed; 100
+  gates, six kill-only passes (W32, W36, W45, W53, W73 killed by replication; W99 pending R99);
+  bar 0.10 / 137 = 0.00073**. Dated "Count update
   (summary-27)" lines appended to `regime-null-3.md` and `tally-joint-1.md` (their undated
   134 / 94 / 0.00075 lines left as written). Regenerated `BAR.md` (register, estimate, register):
-  TRIES_PLACEHOLDER. Not folded (open at the time): #376, #388, #391, #392, #394-#399, #401-#403.
+  TRIES_PLACEHOLDER. Not folded (open at the time): #376, #388, #392, #394-#399, #401-#403.
 
 ## Lane queue (each from `main`)
 

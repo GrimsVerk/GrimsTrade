@@ -126,9 +126,9 @@ D46 PS by sign: SQ-both 46.8 (favoured b < 0) / 10.3, TN-both 23.0 / 10.7.
   the real rows of the slow monthly gates.
 - Counts unchanged: 134 mechanisms, 94 gates, bar 0.10 / 134 = 0.00075.
 - Count update (summary-27, 2026-12-08): the totals above were main's when this record was
-  written; main after #387 (wide-59) and #390 (wide-61) has 136 mechanisms, 29 tested by a
-  strategy, none passed; 98 gates, five kill-only passes; bar 0.10 / 136 = 0.00074. This
-  record's own counts are unchanged.
+  written; main after #387 (wide-59), #390 (wide-61) and #391 (wide-60) has 137 mechanisms, 29
+  tested by a strategy, none passed; 100 gates, six kill-only passes (W99 pending its
+  replication); bar 0.10 / 137 = 0.00073. This record's own counts are unchanged.
 
 ## Reading (the lines below beyond the card are post hoc)
 
