@@ -8,10 +8,20 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import partisanxc1 as px  # noqa: E402
+import partisanxc1 as px  # type: ignore[import-not-found]  # noqa: E402
 
 
-def _row(cid, country, start, party, seats, lr, cab="1", pm="0", prev=""):
+def _row(
+    cid: str,
+    country: str,
+    start: str,
+    party: str,
+    seats: str,
+    lr: str,
+    cab: str = "1",
+    pm: str = "0",
+    prev: str = "",
+) -> dict[str, str]:
     return {
         "cabinet_id": cid,
         "country_name_short": country,
@@ -36,7 +46,7 @@ ROWS = [
 ]
 
 
-def test_left_share_position_pm():
+def test_left_share_position_pm() -> None:
     cabs = px.parse_cabs(ROWS)
     assert px.left_share(cabs["1"]) == 0.6
     assert abs(px.position(cabs["1"]) - (60 * 0.7 + 40 * 0.4) / 100) < 1e-12
@@ -45,7 +55,7 @@ def test_left_share_position_pm():
     assert px.left_share(cabs["3"]) is None  # positioned parties hold under half the seats
 
 
-def test_monthly_uses_cabinet_in_office_at_month_end_without_look_ahead():
+def test_monthly_uses_cabinet_in_office_at_month_end_without_look_ahead() -> None:
     cabs = px.parse_cabs(ROWS)
     d = px.monthly(cabs, "XX", px.left_share, end=px.mi(1976, 5))
     assert d[px.mi(1975, 5)] == 0.6  # started in May: in office at the end of May
@@ -55,14 +65,14 @@ def test_monthly_uses_cabinet_in_office_at_month_end_without_look_ahead():
     assert px.mi(1975, 4) not in d
 
 
-def test_regime_counts():
+def test_regime_counts() -> None:
     d = {0: 0.0, 1: 0.0, 2: 0.3, 3: 0.7, 4: 0.7, 5: 0.2}
     assert px.regime_counts(d, 0, 5) == (3, 2)
 
 
-def test_fit_recovers_slope_net_of_two_way_effects():
+def test_fit_recovers_slope_net_of_two_way_effects() -> None:
     rng = np.random.default_rng(0)
-    rows = []
+    rows: list[px.Row] = []
     cs = [f"C{i}" for i in range(6)]
     month_fx = rng.normal(0, 3, 200)
     for j, c in enumerate(cs):
@@ -77,7 +87,7 @@ def test_fit_recovers_slope_net_of_two_way_effects():
     assert abs(t[0] - f.t) < 1e-6
 
 
-def test_make_rows_outcome_and_shift():
+def test_make_rows_outcome_and_shift() -> None:
     rets = {"XX": {m: float(m) for m in range(0, 40)}}
     doses = {"XX": {m: 1.0 for m in range(0, 30)}}
     ctrls = {"XX": {m: {"r12": 0.0, "r1": 0.0, "dp": 0.0} for m in range(0, 40)}}
