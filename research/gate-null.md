@@ -1854,4 +1854,21 @@ W111. Review re-ran R111 from cache: identical output.
 | Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
 |---|---|---|---:|---:|---:|
 | R106b | #451 (money-asknown-1) | replication of W106's mechanism under a new data vintage (money as first printed, OECD MEI via the Dallas Fed real-time database; R106-AK in the card, results and tries row): one gate, no mechanism; clean kill, wrong sign (t -2.68, phase rank 41 of 41); on main 625ac436 after W112 (#462); count section left to the summary lane | 142 | 30 | 114 |
-| W-new (lead assigns) | #475 (ip-asknown-1) | proposed: under W83's mechanism (`slow-variance-load`), no new mechanism; W83's design on industrial production as known in OECD Main Economic Indicators (Dallas Fed real-time database), 17 non-US markets, JKP daily returns, 2,034 rows 1986-11 .. 1999-01; fails, wrong sign (DK t +0.24, calendar rank 32 of 41, phase rank 24 of 41); count section left to the summary lane | 141 (142 if W112, #462, is counted new) | 30 | 114 (115 with W112) |
+
+## W113 `survey-mfg` (survey-mfg-1, #453, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W113 `survey-mfg` (survey-mfg-1, counted under W36's mechanism with W104, lead's call; +1 gate, no new mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (both gating, acf1 0.907; phase shown) | not used (earlier only) | t +0.67 (predicted < 0), rank 28 of 41; surrogate rank 27 | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
+
+## W115 `lending-standards` (lending-standards-1, #476, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W115 `lending-standards` (lending-standards-1, card label `WLS`; counted as a new mechanism, bank credit supply as a cash-flow signal, lead's call: no earlier gate tests lending standards or credit supply, and W39 (bank equity capital) and W38 (consumption) are other mechanisms; +1 gate, +1 mechanism; count section left to the summary lane) | joint earlier-dose calendars k = 8..47 quarters (40, both countries shifted together); joint block bootstrap (999, blocks of 4 quarters) | not used (earlier only) | pooled US + Japan b -1.02 % per SD, DK t -1.31 (predicted < 0), calendar rank 2 of 41, bootstrap p 0.113 | no: t above -2 and bootstrap p above 0.049 (pass needs all four); review re-ran it from cache, identical |
+
+## W-new (lead assigns) `slow-variance-load` outside the US (ip-asknown-1, #475, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W-new (lead assigns) `slow-variance-load` (ip-asknown-1; W83's design on industrial production as known in OECD Main Economic Indicators via the Dallas Fed real-time database, 17 non-US markets, JKP daily returns, 2,034 rows 1986-11 .. 1999-01; proposed under W83's mechanism, +1 gate, no new mechanism; count section left to the summary lane) | k = 25..103 months (odd), earlier only, all countries shifted together; 40 multivariate phase surrogates with shared phases (both gating, pooled acf1 0.927; multivariate IAAFT shown) | not used (earlier only) | DK t +0.24 (predicted < 0), calendar rank 32 of 41; surrogate rank 24 (IAAFT 27) | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
