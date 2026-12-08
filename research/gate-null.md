@@ -1893,3 +1893,9 @@ W111. Review re-ran R111 from cache: identical output.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | R117, replication of W117 (ec-industry-rep-1, `cards/ec-industry-rep-1.md`; W117's design frozen on R114's 16 new EC survey countries, JKP USD returns, four controls; main number known before the card from R114's post-hoc cell; one gate, no new mechanism, counted by the lead's call at review) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, seed 8114, gating kill); rule (b) on the cross-country means (STEP yes, FLAG yes; does not act without SQ-both) | not used (earlier only) | t -2.02 (predicted < 0), b -0.45 % a month per SD, rank 15 of 41; joint-null percentile 15.9% (5% quantile -3.27, 95% abs t 3.95) | no: misses conditions 3 and 4; **W117 dead**, killed by its replication |
+
+## R114, replication of W114 `consumer-confidence-xc` (sentiment-eu-rep-1, #480, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| R114, replication of W114 (sentiment-eu-rep-1, `cards/sentiment-eu-rep-1.md`; W114's design frozen on 16 EC survey countries W114 and the paper never used, JKP USD returns, four controls; one gate, no new mechanism, the lead decides) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, gating kill); rule (b) on the cross-country means (does not act) | not used (earlier only) | t -2.10 (predicted < 0), b -0.36 % a month per SD, rank 1 of 41; joint-null percentile 5.8% (5% quantile -2.15, 95% abs t 2.42) | no: misses the #284 kill condition; **W114 dead**, killed by its replication |
