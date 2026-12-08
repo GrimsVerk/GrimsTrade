@@ -860,6 +860,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
   the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
   - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
+- DONE 2026-12-08 yields-hunt-1 (data lane, `research/yields-hunt-1.md`): open daily non-US
+  government yields exist: UK BoE GLC curve 1979- (allowed, not cached), Japan MoF 1974-
+  (held), Swiss SNB curve 1988-2025-07 and daily average yield 1942-2001 (held), Canada BoC zero
+  curve 1986- (held; host now refuses scripts), Germany Bundesbank daily curve (Tier 2, browser
+  only); SWEA vendor benchmarks for 9 more markets 1982-1990-; Spain daily from BdE (start
+  unchecked). No statistic, no card. Lead (review 2026-12-08): month-end-bonds PARKED (fails
+  F1 strictly, found after the fact, dose form dead as W10: can never become a pick; ideas.md
+  row marked). Norway data host is Tier 1: zc-curve-1's 5 API files moved to
+  `<data root>/quarantine/2026-12-08/norway-host/` (NOTE.md, pointer left); future use only by
+  the owner's hand download.
+  - Lead: `zccurve1.py` Norway now fails at the missing files (drop Norway from that panel, or
+    wait for a hand download).
+  - WIDER (only for another bond idea): browser agent, Bundesbank six daily Svensson parameter
+    series (listed Federal securities), start date checked; agent (allowed), BoE daily GLC
+    archive (39.4 MB).
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
@@ -2943,6 +2958,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     central Europe and Baltics) with JKP country returns; card first.
   - DEEPER: an as-published check of the dose against the Commission's press-release archive.
   - WIDER: the EC industry confidence indicator in the same design (its own gate).
+- DONE 2026-12-08 lending-standards-1 (PR #476): gate W115 (card label WLS) `lending-standards` FAILS. Pooled US (Board SLOOS, 1990-2025) + Japan (BoJ survey, 2000-2025), net tightening dated by release, JKP excess return over the next quarter: b -1.02 % per SD, DK t -1.31, calendar rank 2/41, joint bootstrap p 0.113; US 2012-2025 t +0.86. Terms: Board public domain, BoJ API open, Bank of Canada data open (Valet) but its pages refuse scripts (tier 2), so no Canada release dates. Record `research/lending-standards-1.md`. Lead's call at review: +1 gate, +1 new mechanism (bank credit supply as a cash-flow signal; no earlier gate tests lending standards or credit supply); the summary lane recounts.
+  - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
 
 ## Lane queue (each from `main`)
 
