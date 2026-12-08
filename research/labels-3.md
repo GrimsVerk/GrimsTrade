@@ -89,6 +89,15 @@ passing meanwhile).
   count is unchanged.
 - Guard test (`tests/test_no_downloaded_data.py`): passes with the main clone's `local.toml`, and
   with the pending names merged into a temporary copy of the registry.
+- Fresh review (after merging main to `f84d0b98`): three files new on main followed P8's
+  mnemonics and were brought in line: the ip-asknown-1 card's dose formula (text), `h8cell1`
+  (P8 vintage headers keyed by the public key with `p8_key`, as its `P8_IDS` now holds public
+  keys; without this its re-run failed) and `fedrecord1` (asks `fedh15` for the Board's H.15
+  codes; without this it raised a KeyError). Offline re-runs equal main's: `h8-cell-1.md` and
+  `fed-record-tone-1.md` byte-identical, same stdout; wide-61 and wide-58 (full and dry)
+  byte-identical to the committed files; `data-long-3` equal to main's re-run after mapping
+  P8's ids to the public keys. Ten spot-checked Board and BLS codes are in the publishers'
+  cached files with matching descriptions.
 
 ## 5. Not done here (follow-ups)
 
