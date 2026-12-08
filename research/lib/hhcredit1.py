@@ -352,6 +352,10 @@ def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
 
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(URL)
+
     out = cache() / ALFRED_DIR
     out.mkdir(parents=True, exist_ok=True)
     dates = vintage_dates()

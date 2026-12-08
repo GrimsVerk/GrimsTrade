@@ -156,6 +156,10 @@ def fetch() -> None:  # pragma: no cover - network
     import subprocess
     import time
 
+    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+
+    refuse(URL)
+
     from grimstrade.cache import cache_root
 
     out = cache_root() / ALFRED_DIR

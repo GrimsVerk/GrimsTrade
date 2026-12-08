@@ -64,6 +64,7 @@ HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via F
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
 # Hand downloads by the CoS browser agent (sites that refuse scripts), one folder per source.
 MANUAL_NBER_PIN = "manual-2026-12-07/nber"  # NBER Macrohistory m11005 (raw railroads), m13033a
+PARKED_GATES_FRED_PIN = "parked-gates-1/fred/2026-11-25"  # FRED copies (retired, fred-exit-1)
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:
