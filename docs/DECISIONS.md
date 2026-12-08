@@ -2,6 +2,30 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (private-publish-3, CoS ruling 22:32 UTC; runner change, private mode only;
+  supersedes #483, which it contains; private mode stays off until the CoS passes the go):
+  **the binding rule for private-mode publishing is an LP leak test.** Over everything published
+  together (labels, the performance table, the public crypto prices and cash rate) no P2
+  instrument's return over any span of months may be bounded tighter than 1 percentage point,
+  for a reader who knows every book's exact P2 weights and every non-P2 part of its return
+  (`grimstrade.leaklp`, HiGHS via scipy; scipy and numpy are now runtime dependencies, against
+  the 2026-11-24 "standard library only" default, because the runner runs the check itself).
+  CI fails otherwise (`tests/test_leak_lp.py`: 200 idealised quarters, a real-code record); the
+  runner runs the same LP over the whole record's cells before writing the summary and withholds
+  any cell that would bring a span under 1.5 points (`weekly.PUBLISH_MIN`; fail closed).
+  **Schedule:** a book holding a P2 instrument publishes per calendar quarter in 5-point bands,
+  the yardsticks too; a book of coins and cash only (`weekly.P2_FREE`) per calendar month in
+  whole percent. The CoS's starting schedule (quarterly whole percent, monthly yardsticks)
+  fails the LP (narrowest 0.30 points). **Salt:** every keyed digest, commitment and salt is
+  derived from the separate random secret `PRIVATE_SALT_KEY` (Actions secret; desktop file named
+  by `[private] salt_file`, mode 600), never from the market-data key: rotating that key changes
+  nothing; changing the salt secret is a record break. Without it the private run refuses.
+  **Closing:** a book that leaves `LIVE` gets one final `close` line committing to its last
+  decision, then nothing. **Failures:** public problem lines and the Actions log's failure
+  stream are generic in private mode (kind and instrument or book only); detail only in the
+  private ledger. **Classes:** discrete vs continuous is read from each rule's code
+  (`grimstrade.rulekind`, conservative taint analysis), not a hand-kept list. Record:
+  `research/private-publish-3.md`.
 - 2026-12-08 (private-publish-2, CoS ruling 17:30 UTC; runner change, private mode only, the
   lead merges under the runner rule after an inverting review; private mode stays off until the
   CoS passes the go): **in private mode nothing public is a continuous function of a P2 price.**

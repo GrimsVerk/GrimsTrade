@@ -45,18 +45,28 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Market-data secrets (data-exit-1, merged as #430; data-exit-2, PR #427). **Only after data-exit-2
-   (the licence fix: nothing downloaded on GitHub, no recalculable numbers in public) is
-   merged; the lead says when.** The free market-data account and its key already exist (the key
-   files are on the desktop; the private registry says which account). In GrimsVerk/GrimsTrade,
-   Settings > Secrets and variables > Actions > New repository secret, twice:
+2. Private-mode secrets (data-exit-1, merged as #430; data-exit-2; private-publish-3, PR #499).
+   **Only when the lead says so** (after the private-mode PRs are merged and the CoS has passed the
+   go). The free market-data account and its key already exist (the key files are on the desktop;
+   the private registry says which account). In GrimsVerk/GrimsTrade, Settings > Secrets and
+   variables > Actions, three repository secrets:
    `MARKETDATA_API_KEY` = `<key id>:<secret key>` of that existing key (joined by one colon, no
-   spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in the private registry. No third
-   secret: the private ledger is rebuilt on the desktop and needs no token. **Never close the
-   free account** (its licence would then require deleting what was stored). Why: the keyless
-   ETF source disallows scripts; with the secrets set the daily job takes ETF bars and
-   distributions from private data source P2 and switches the record to private mode
-   (`docs/data-sources.md`, "The runner's data path").
+   spaces); `MARKETDATA_API_CONFIG` = the JSON line given in the private registry; and
+   `PRIVATE_SALT_KEY`, made with this ONE command in your own terminal with your own (admin) `gh`
+   login (it writes a new random salt to a mode-600 file outside every repository, refuses to
+   overwrite an existing one, sets the secret from that file, and prints no value; never show the
+   value or the file to an agent):
+
+   ```sh
+   (set -C; umask 077; mkdir -p ~/.config/grimstrade && openssl rand -hex 32 > ~/.config/grimstrade/private-salt.key) && gh secret set PRIVATE_SALT_KEY --repo GrimsVerk/GrimsTrade < ~/.config/grimstrade/private-salt.key
+   ```
+
+   Run it once only: a second salt breaks the record. An agent then adds the file's path (not its
+   value) to the desktop's `local.toml` (`[private] salt_file`). **Never close the free account**
+   (its licence would then require deleting what was stored). Why: the keyless ETF source
+   disallows scripts; with the secrets set the daily job takes ETF bars and distributions from
+   private data source P2 and switches the record to private mode (`docs/data-sources.md`, "The
+   runner's data path" and "The switch").
 
 3. Hand downloads no agent may make (robots.txt names AI agents, the terms forbid automated
    download, or the page shows a human check; the browser agent included). Action: in a normal
@@ -837,7 +847,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 private-publish-3: CoS 22:32 rulings on top of #483 (LP leak test in CI and before publish, PRIVATE_SALT_KEY, close line, generic failures, discrete-from-code-path); branch private-publish-3 (supersedes #483).
+- DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
+  mode only; private mode stays off until the CoS passes the go): CoS rulings 22:32 UTC. (1) LP leak test
+  (`grimstrade.leaklp`, scipy/HiGHS, now runtime dependencies): no P2 instrument's return over any span
+  bounded under 1 point; CI on 200 idealised quarters and a real-code record; the runner withholds any
+  cell that would go under 1.5 points (fail closed). Schedule: books holding a P2 instrument per quarter
+  in 5-point bands (yardsticks too), coin-and-cash books monthly whole percent. Margins: idealised raw
+  worst 1.11 points (3 seeds x 400 quarters; 1-2 spans under 1.5 per 400 quarters), after the check
+  >= 1.71 with 1 cell withheld per 400 quarters; real record 4.68 points. The CoS's starting schedule
+  fails (0.30). (2) `PRIVATE_SALT_KEY` keys every digest, commitment and salt (owner ask: item 2 of
+  "Needs the owner's hands"). (3a) close line; (3b) generic public failure lines; (3c) discrete vs
+  continuous read from the code (`grimstrade.rulekind`). Public mode byte-identical to main (two dry
+  runs). Record `research/private-publish-3.md`.
+  - Follow-ups: withholding is itself a signal (rare; record); label flips are not in the LP; a revised
+    source row can change a past cell; inverting review of this PR before the go.
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
   SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
