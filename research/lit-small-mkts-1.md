@@ -1,4 +1,4 @@
-# lit-small-mkts-1: no published cross-sectional test on Lisbon shares was found (momentum, value or size, any year before 1988); index-level time-series momentum on Lisbon 1900-2020 is published, but on monthly averages of a weekly index; Amsterdam, Zurich, Paris and Brussels before 1926 are already tested for momentum, size and beta
+# lit-small-mkts-1: no published cross-sectional test on Lisbon shares was found (momentum, value or size, any year before 1988); index-level time-series momentum on Lisbon 1900-2020 is published, but on monthly averages of a weekly index; the Dutch, Swiss, French and Belgian markets before 1926 are already tested for momentum, size and beta
 
 Lane `lit-small-mkts-1`, 2026-12-08 (UTC). Branch `lit-small-mkts-1` (from `main` e1ba0e5a).
 A literature check only, before anyone cards `lisbon-mom-1900` (from `x1-structure-1`) or a
@@ -17,7 +17,7 @@ CMVM files would be the first of its kind, as far as this search reaches. The au
 book could not be read: its host does not resolve.
 
 **Other small markets.** Before 1926 the ground is well covered:
-- 12-1 momentum: Amsterdam and Zurich 1900-1925 (with Paris, London, New York, Canada, Sydney,
+- 12-1 momentum: the Dutch and Swiss markets 1900-1925 (with Paris, London, New York, Canada, Sydney,
   Berlin and Vienna; Braggion, Driessen and Moore 2025), Brussels 1873-1914 (Annaert and Mensah
   2014), St Petersburg 1865-1914 and London 1820-1930. Momentum is positive almost everywhere.
 - Size, beta and long-term reversal: tested in the same 1900-1925 markets and, apart from
@@ -27,7 +27,7 @@ After 1926 and outside the US and UK, the search found almost nothing at stock l
 - No momentum, value or size test on Madrid or Bilbao. The one Madrid stock-level paper studies
   liquidity, and the 1900-1987 Madrid series are index-level.
 - None on Milan or Genoa (no stock-level price base found), Stockholm 1912-1978, Helsinki
-  1912-1969, Oslo or Copenhagen before 1940, Brussels between the wars, or Amsterdam after 1925.
+  1912-1969, Oslo or Copenhagen before 1940, Brussels between the wars, or the Dutch market after 1925.
 
 **For `lisbon-mom-1900`:**
 - The market is new. The era is only half new.
@@ -93,10 +93,10 @@ signal was fitted on these data"):
 
 | Paper | Data, window | Method | Result | New era for us? |
 |---|---|---|---|---|
-| Braggion, Driessen and Moore (2025), "The Cross-Section of Stock Returns Around the World in the Early Twentieth Century", *Review of Asset Pricing Studies* 15(1), 46-73; CEPR DP18850 (article page read, first half and part of the second) | Nine markets 1900-1925, nearly every stock, every four weeks: Amsterdam, Canada, London, New York, Paris, Sydney, Zurich (baseline); Berlin and Vienna apart. Sources: Amsterdam, "Nieuw Algemeen Effectenblad"; Zurich, bid/ask and dividends from the "Kursblatt der Zürcher Effektenbörse" (quoted). Replication data on Harvard Dataverse, doi 10.7910/DVN/7GODO2 (not accessed). | Value-weighted long-short quintile and decile sorts (terciles as a check): momentum, long-term reversal, size, beta, volatility, short-term reversal | Momentum alpha a month: Amsterdam 1.12% (t 4.24), Zurich 0.17% (t 1.20); pooled seven markets 0.74% (t 6.59). Size alpha: Amsterdam 1.23% (t 4.36), Zurich 0.40% (t 2.87). Beta sort: -0.63% (t -3.23), -0.69% (t -4.16), so low beta wins. Long-term reversal: -0.27% (t -1.01), -0.46% (t -2.07), so no reversal. Short-term reversal mixed. | Amsterdam, Zurich, Paris 1900-1925: **no** for momentum, size, BAB/low vol, LT reversal. |
-| Golez and Koudijs (2018), "Four centuries of return predictability", *JFE* `[memory]` | Amsterdam, London, US market level, 1629-2015 | Dividend-price ratio predicting market returns | Index-level predictability | Index-level only |
+| Braggion, Driessen and Moore (2025), "The Cross-Section of Stock Returns Around the World in the Early Twentieth Century", *Review of Asset Pricing Studies* 15(1), 46-73; CEPR DP18850 (article page read, first half and part of the second) | Nine markets 1900-1925, nearly every stock, every four weeks: the Netherlands, Canada, London, New York, Paris, Sydney, Zurich (baseline); Berlin and Vienna apart. Sources: Dutch prices, "Nieuw Algemeen Effectenblad"; Zurich, bid/ask and dividends from the "Kursblatt der Zürcher Effektenbörse" (quoted). Replication data on Harvard Dataverse, doi 10.7910/DVN/7GODO2 (not accessed). | Value-weighted long-short quintile and decile sorts (terciles as a check): momentum, long-term reversal, size, beta, volatility, short-term reversal | Momentum alpha a month: Dutch market 1.12% (t 4.24), Zurich 0.17% (t 1.20); pooled seven markets 0.74% (t 6.59). Size alpha: Dutch market 1.23% (t 4.36), Zurich 0.40% (t 2.87). Beta sort: -0.63% (t -3.23), -0.69% (t -4.16), so low beta wins. Long-term reversal: -0.27% (t -1.01), -0.46% (t -2.07), so no reversal. Short-term reversal mixed. | Dutch, Swiss, French markets 1900-1925: **no** for momentum, size, BAB/low vol, LT reversal. |
+| Golez and Koudijs (2018), "Four centuries of return predictability", *JFE* `[memory]` | Dutch, UK, US market level, 1629-2015 | Dividend-price ratio predicting market returns | Index-level predictability | Index-level only |
 | Ammann and Steiner (year `[memory]`); Rey and Schmid (2007) (snippets) | Swiss stocks 1990-2005; 1994- blue chips | Factor premia, momentum | Momentum strong, size negative | Modern only |
-| Nothing found | Amsterdam stock-level after 1925 or before 1900; Zurich or Geneva after 1925 | - | - | **yes** (gaps) |
+| Nothing found | Dutch stock-level after 1925 or before 1900; Zurich or Geneva after 1925 | - | - | **yes** (gaps) |
 
 ### Spain and Italy
 
@@ -132,10 +132,10 @@ single shares. "Index-level" means country or market indices.
 
 | Our mechanism | Our own tests | Published, small or pre-war markets | Still untested (as far as this search reaches) |
 |---|---|---|---|
-| Cross-sectional stock momentum (12-1; the stock leg of xs-century-1) | US stock-level 1927-2025 (xs-century-1, fails net of costs); country-index Momentum EQ 1800-2016 (bsv-bar-1, loses to trend); `german-mom-1871` parked NO-GO (german-audit-1) | London 1820-1930, St Petersburg 1865-1914, Brussels 1873-1914, Berlin 1900-1914, Amsterdam, Paris, Zurich, Canada, Sydney, NY 1900-1925, Vienna; Portugal 1988+ | **Lisbon 1900-1973** (all of it); Madrid, Bilbao, Italy, Stockholm, Helsinki, Oslo, Copenhagen before 1950s; Brussels 1919-1939; Amsterdam and Zurich after 1925; Germany 1876-1899 (parked for data) |
+| Cross-sectional stock momentum (12-1; the stock leg of xs-century-1) | US stock-level 1927-2025 (xs-century-1, fails net of costs); country-index Momentum EQ 1800-2016 (bsv-bar-1, loses to trend); `german-mom-1871` parked NO-GO (german-audit-1) | London 1820-1930, St Petersburg 1865-1914, Brussels 1873-1914, Berlin 1900-1914, the Netherlands, Paris, Zurich, Canada, Sydney, NY 1900-1925, Vienna; Portugal 1988+ | **Lisbon 1900-1973** (all of it); Madrid, Bilbao, Italy, Stockholm, Helsinki, Oslo, Copenhagen before 1950s; Brussels 1919-1939; the Dutch and Swiss markets after 1925; Germany 1876-1899 (parked for data) |
 | Value (HML; dividend yield) | US HML 1926- (xs-century-1); country-index Value EQ (bsv-bar-1, aqr-century-bar-1) | Brussels DY 1873-1914 (weak); Germany B/M 1881-1913 (reversed sign; Bossaerts and Fohlin) and 1904-1910 (negative); 1900-1925 DY pooled check (Braggion et al., robustness only, per german-lit-1) | Lisbon DY: possible only for 1928-1972 in the full list (dividends empty 1900-1926 outside the index sample, x1-structure-1). No book values. |
-| Size | No size-premium strategy test in our records (the word in `annual-size-1` etc. means test size, not firm size) | Amsterdam and Zurich 1900-1925 (small beats big, t 4.36, 2.87); Brussels 1873-1914 (none); Berlin prewar (negative) | Lisbon: shares outstanding mostly from 1926 only (x1-structure-1) |
-| Betting against beta / low risk | BAB, country-index and multi-asset (bsv-bar-1: new mechanism, fails against trend); AQR defensive (aqr-century-bar-1) | Amsterdam, Zurich and others 1900-1925 (low beta wins); Brussels 1873-1914 (flat beta) | Lisbon; the other small markets after 1925 |
+| Size | No size-premium strategy test in our records (the word in `annual-size-1` etc. means test size, not firm size) | the Dutch and Swiss markets 1900-1925 (small beats big, t 4.36, 2.87); Brussels 1873-1914 (none); Berlin prewar (negative) | Lisbon: shares outstanding mostly from 1926 only (x1-structure-1) |
+| Betting against beta / low risk | BAB, country-index and multi-asset (bsv-bar-1: new mechanism, fails against trend); AQR defensive (aqr-century-bar-1) | the Dutch and Swiss markets and others 1900-1925 (low beta wins); Brussels 1873-1914 (flat beta) | Lisbon; the other small markets after 1925 |
 | Long-term reversal | W64 country-index reversal on JST 1880-1977, which holds Portugal, Belgium, the Netherlands, Switzerland, Spain, Italy and the Nordics: fails; R64 on emerging markets: fails | 1900-1925 nine markets: no reversal | Stock-level reversal on any small market after 1925 |
 | Trend / `tsmom12` (index) | JST annual 1871-1965, 15 countries incl. the small ones (insure-1870-1); UK 1709-1866 (insure-1709-1); London-quoted 1869-1926 (p1-stocks-1, p1-bonds-1); country indices 1800-2016 (bsv-bar-1) | Portugal 1900-2020 (Lobão and Rosário 2023, monthly averages); century trend studies `[memory]` | Weekly Lisbon index trend: new frequency only (x1-structure-1: near-zero marginal power) |
 
@@ -156,7 +156,7 @@ single shares. "Index-level" means country or market indices.
      against 0.51 for 74. That is a cleaner-negative test at best.
    - The pre-card audit (exits, stale prices, share-line map) still comes first and can kill it.
 2. **Don't spend a test on:**
-   - momentum, size, beta or long-term reversal in Amsterdam, Zurich, Paris, London, Berlin or
+   - momentum, size, beta or long-term reversal in the Dutch, Swiss, French, UK, German or Austrian markets
      Vienna for 1900-1925;
    - momentum, size, beta or dividend yield in Brussels for 1873-1914;
    - momentum in St Petersburg or Victorian London.
