@@ -104,10 +104,12 @@ stated headline 141 / 30 / 112 (R111), difference (0, 0, +1) = R106b's table row
 `cfo-survey` (lead's call: new mechanism) has a `tries.md` row but no entry in `gate-null.md`
 yet, so the recount cannot see it (`unlisted_gates` lists it); with it, 142 / 30 / 114, which is
 what R106b's row states. The next summary lane's count section must add W112. Later on `main`
-7733302c (after W114 #461, W115 #476, W116 #471, each lead's call +1 gate, +1 new mechanism) the
-recount is unchanged at 141 / 30 / 113 and `unlisted_gates` lists W112, W114, W115 and W116: all
-four must get a `gate-null.md` entry in the next count section (with them 145 mechanisms, 117
-gates).
+7733302c (after W113 #453, W114 #461, W115 #476, W116 #471), with the script also reading the
+one-row verdict tables that gate PRs now append under their own "## W<n>" heading: **143
+mechanisms, 30 tested by a strategy, 116 gates** (W113 under W36's, W115 and W116 new, each the
+lead's call); `unlisted_gates` lists W112 and W114 (both lead's call: new mechanism), which have
+`tries.md` rows but no `gate-null.md` entry. With them 145 / 30 / 118, consistent with R106b's
+stated 142 / 114 plus W113-W116. The next summary lane's count section must add W112 and W114.
 
 ## Register against ledger
 

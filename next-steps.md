@@ -2941,9 +2941,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     headings) and 4 (note rows for early gates) declined, history stays; proposals 2 and 3 go to
     the next summary lane as appends (a fresh complete verdict table with its count section; a
     status line appended to `gate-power.md`).
-  - SUMMARY LANE: gates on main with a `tries.md` row but no `gate-null.md` entry yet (W112, W114,
-    W115, W116 at review; `unlisted_gates` in the script lists them) must get one in the next
-    count section.
+  - SUMMARY LANE: gates on main with a `tries.md` row but no `gate-null.md` entry yet (W112 and
+    W114 at review; `unlisted_gates` in the script lists them) must get one in the next count
+    section. Recount on main 7733302c: 143 / 30 / 116; with W112 and W114, 145 / 118.
   - CODE (low priority): the daily reports call about 5,900 logged tries of any kind "strategies
     tried"; "tries logged, of any kind" would be exact.
 

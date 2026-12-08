@@ -4,8 +4,10 @@ and list leftovers (duplicates, orphans, broken links). Report-only: reads, neve
 What it recounts (`research/gate-null.md` is the only input for the counts):
 
 - Gates: every row of the verdict table ("| Gate (run, branch) |", the 79 gates through W79
-  and R64) plus every gate id named in a "## Count after <ids> (...)" heading that is not in
-  the table. Unused ids never get a row or a heading, so they are not counted.
+  and R64, plus the one-row tables later gate PRs append under their own "## W<n>" heading),
+  every gate id named in a "## Count after <ids> (...)" heading that is not in a table, and
+  every gate id of a recount-1 style step table (R106b). Unused ids never get a row
+  or a heading, so they are not counted.
 - Mechanisms: from an anchor the record states (summary-6, #191: 101 mechanisms, 29 tested by a
   strategy, 28 gates, the first 28 table rows), +1 for every later gate whose classification is
   "new", +1 for every strategy-only mechanism step of the recount-1 table (a step with no gate id
@@ -92,20 +94,6 @@ def tables_after(text: str, header: str) -> list[list[str]]:
     return rows
 
 
-def table_after(text: str, header: str) -> list[list[str]]:
-    """Rows (cells) of the first markdown table whose header line starts with `header`."""
-    lines = text.splitlines()
-    for i, line in enumerate(lines):
-        if line.startswith(header):
-            rows = []
-            for row in lines[i + 2 :]:
-                if not row.startswith("|"):
-                    break
-                rows.append(cells(row))
-            return rows
-    return []
-
-
 def row_key(first: str) -> str:
     """The gate a verdict-table row stands for: its leading W/R id, else its early label."""
     s = first.lstrip("`")
@@ -174,7 +162,7 @@ def gates(gate_null: str, research: Path | None = None) -> list[Gate]:
     """Every gate of the family count, verdict-table rows first, then count-section ids."""
     out: list[Gate] = []
     seen: set[str] = set()
-    for c in table_after(gate_null, TABLE_HEADER):
+    for c in tables_after(gate_null, TABLE_HEADER):  # later gates append one-row tables
         key = row_key(c[0])
         if key in seen:
             continue

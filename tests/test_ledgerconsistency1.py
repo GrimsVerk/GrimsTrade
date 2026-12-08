@@ -174,6 +174,15 @@ def test_gates_from_an_appended_step_table_and_unlisted_gates() -> None:
         ]
     )
     assert lc.unlisted_gates(text, "# Tries\n" + tries) == [("W33", 2)]
+    # a later gate appended as its own one-row verdict table under a "## W<n>" heading
+    text += (
+        "\n## W33 `m` (m-1)\n\n"
+        + HEADER
+        + "| W33 `m` (m-1; counted under W5's mechanism) | s | no | t 0 | no |\n"
+    )  # noqa: E501
+    counts, calls = lc.recount(text)
+    assert dict(calls)["W33"] == "under" and counts.gates == 35
+    assert lc.unlisted_gates(text, "# Tries\n" + tries) == []
 
 
 def test_the_real_record_recount_is_a_tool_not_a_gate() -> None:
