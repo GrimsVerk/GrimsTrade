@@ -872,6 +872,32 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-ups: (a) check script terms of the Bank of Canada and Bank of Japan loan-officer surveys before a
   lending-standards card; (b) stale rows (patent-surge, deficit-premium, public-capital, dealer-cushion,
   basis-load, coin-top-exit, volume-screen) and inputs-map-1 line 70 (W6 never gated) for the next summary.
+- DONE cfo-survey-1 (2026-12-08, PR #462; `research/cfo-survey-1.md`, card `cards/cfo-survey-1.md`):
+  F2 answered first: met **with controls** (CFO expectations follow the past year, t +2.77, so c12/c1/rv
+  stay) and the waves can be dated from the survey's own documents at monthly resolution (65 of 97 by a
+  dated release, 23 by the archive's release month plus one month, 9 pre-2004 by a fallback; no stale
+  base level: the answer is a percent). Gate W112 `cfo-survey`: one-year expected S&P 500
+  return before Mkt-RF over the next 12 months, rows 2012-02..2024-08 (after Greenwood-Shleifer): b < 0,
+  t -3.21, shifted rank 1/41, phase surrogates 4/41 (gating): **FAIL**. Greenwood-Shleifer's own years
+  t +0.73; all rows t -1.51. Lead's call: +1 gate, +1 new mechanism (survey return expectations; W34
+  and W45 are other mechanisms), F2 met with controls accepted; count section left to a summary lane.
+  - DEEPER (optional, no re-gating): exact release days 2014Q3-2019Q4 from Duke's dated news pages
+    (robots and terms first), a dating audit only.
+- DONE lisbon-audit-1 (2026-12-08, PR #450; `research/lisbon-audit-1.md`): pre-card coverage
+  audit of the Lisbon full share list 1900-1973 for `lisbon-mom-1900`, thresholds pushed before
+  any number. **PARK (lead 2026-12-08, accepted)**: T5 fails (median 17 lines a month with a 12-1 signal and a
+  next-month price, rule 20; at least 9 in 81.7% of months, rule 90%), T6 narrowly (1960s exit
+  rate 1.4%, rule 1.5%); exits are visible and usable (T2: 75% of momentum-relevant line exits,
+  61% of firm exits, traded or quoted in their last 8 weeks), but none has a recorded outcome.
+  No return computed; counts unchanged. Lisbon reopens only as one market in a pooled
+  multi-era small-market momentum card (lit-small-mkts-1, stockholm-hunt-1); literature check done in lit-small-mkts-1.
+
+- money-asknown-1 (2026-12-08, DONE, PR #451): R106 re-run on money as first printed in OECD Main
+  Economic Indicators (Dallas Fed real-time vintages), 15 countries, outcome years 1967-1999:
+  clean kill again (wrong sign, DK t -2.68; JST revised dose on the same rows -3.41). R106 did
+  not depend on revised data. Lead's call: gate R106b, +1 gate under W106's mechanism, no new
+  mechanism (summary lane recounts). Record `research/money-asknown-1.md`. Follow-up (WIDER): an as-known
+  industrial-production gate outside the US on the same vintage files (parser reusable).
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
