@@ -108,7 +108,8 @@ the one-step redaction of day 1 byte for byte; `check_append_only` passes with t
 - **Unsalted ids**, as #485: whoever holds the exact old text can confirm it. The key is the whole
   lower-cased line, so guessing it is not practical; history is left as it is anyway.
 - **History stays.** The old text remains in main's history and on the branches that carry the
-  old register (4 remote refs besides main and this branch's base); they now map to the same row
+  old register (in the snapshot: main and 3 lane branches, `news-pessimism-day-1`,
+  `private-publish-3`, `summary-30`); they now map to the same row
   and key. A branch that merges main after this and does not regenerate could carry the old line
   back into main's register file: the guard test catches that in CI, and a regeneration fixes it.
 - **Merge order.** #485 first (after a daily run, CoS runner rule), then this. If the next daily
