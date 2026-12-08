@@ -90,6 +90,8 @@ EXTRAS = {
     "long/long_syu_cdbf0040.txt": f"{BOJ}long_syu/cdbf0040.txt",
     # "Discontinuity in the Data", judgment-survey DIs (Apr. 2, 2009).
     "long/dansa_tk3a.zip": f"{BOJ}dansa/tk3a.zip",
+    # General explanation of the Tankan (November 2001): survey months and timing before 2004.
+    "terms/tankan_tkyoko_2001.htm": f"{BOJ}long_syu/tkyoko.htm",
 }
 
 # Summary PDFs around each regular sample revision since 2004 (the December survey before and
