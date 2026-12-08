@@ -1700,13 +1700,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   1,000 worlds). It survives price only, a default flag, new countries only, a one-month-older
   signal and both neighbouring thresholds; handed back in the rebound. The falls are credit and
   war slides, so the bond line would read "exposure only on rate falls, timing on credit slides".
-  Counting proposal: no new mechanism or gate (counts unchanged: 137 / 29 / 100 on main at merge). IMM Totaldata has
-  no government-bond prices for 1908-1914.
+  Review (cluster level, resampling the 13 clusters): holds against the card's AR1/BB nulls but
+  thinly (per-cluster gap above the BB median in 10 of 13, sign p 0.046; cluster bootstrap p 0.008
+  fall-weighted, 0.044 cluster-weighted); not at equal cluster weights against AAFT (p 0.15) or
+  under price only (5 of 7 / 6 of 10 clusters, p 0.15-0.28). Lead's calls: counts unchanged
+  (`tsmom12` is the bar strategy; 137 / 29 / 100 on main at merge); SUMMARY bond line for the next
+  summary lane: "Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926
+  sovereign credit slides (Yale IMM, 13 clusters) trend shows timing beyond autocorrelation,
+  handed back in the rebound (#399)". IMM Totaldata has no government-bond prices for 1908-1914.
+  - DEEPER (yale-bonds-1, methods) FIRST: a cross-country joint-resampling null (calendar months
+    resampled jointly across countries, so falls keep their co-movement); the cluster-level
+    review margins (p 0.01-0.05) make this the deciding check.
   - DEEPER (yale-bonds-1): the same card on IMM corporate and railway bonds (private credit).
   - DEEPER (yale-bonds-1): sovereign pool split by default status, from a hindsight-free
     default list dated as London knew it.
-  - DEEPER (yale-bonds-1, methods): a cross-country block null that keeps the co-movement of
-    falls (the pooled nulls treat falls as independent).
   - WIDER (yale-bonds-1): `e4` and own-vol (rule X) on this pool, each with its own card.
 
 ## Lane queue (each from `main`)
