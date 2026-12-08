@@ -848,7 +848,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 tankan-api-1: read the Bank of Japan statistics API terms, fetch the TANKAN history if allowed, record series structure (descriptive only); branch tankan-api-1
+- tankan-api-1 (2026-12-08, DONE, PR #463): the Bank of Japan statistics API passes the source
+  test (anyone may use it, no key, no rate number; credit the Bank). All 372 TANKAN
+  business-conditions DI series are cached (large manufacturers 1974 Q2-2026 Q3, small from
+  1967 Q3), with first-release values at every sample revision checked (2004-2026). The API has
+  no release dates; the archive dates releases from March 2004, and a conservative rule is given
+  for earlier years. Data lane only: no idea added (one market, low power, probably W36's
+  mechanism). Follow-ups (only if a TANKAN gate is queued): check other sizes' revision
+  handling; find the pre-2004 survey months and release dates. Record
+  `research/tankan-api-1.md`.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
