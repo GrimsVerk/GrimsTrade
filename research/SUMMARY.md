@@ -503,7 +503,8 @@ check adopted for new gates.
 The desktop lead merged 42 PRs after summary-27 (#404): #376 and #392 (merged just before #404
 and not in it), #388, and #394-#439 except #400 (folded by summary-27), #404 itself, #398 and
 #435 (closed unmerged; they landed as one-commit copies, #430 for #398 and #439 for #435,
-because squash merges are disabled here) and #425, #427 and #436 (still open). **Counts, as
+because squash merges are disabled here) and #436 (merged after this fold; with #441 for the
+next summary). **Counts, as
 recount-1 (#429) set them and R111 (#428) moved them, checked by summary-28 in `gate-null.md`
 on main: 141 mechanisms, 30 tested by a strategy, none passed; 112 gates; seven kill-only passes
 (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications (R32, R36, R45,
@@ -2194,11 +2195,12 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #434): this summary (summary-28, #440), #425
-  data-audit-1 (downloaded data off the tree, a proposal and a guard test), #427 data-exit-2
-  (a private record mode for the P2 feed) and #436 (a survey of long real-time non-price
-  inputs). #337-#439 are merged and folded, except #425, #427 and #436 (open) and #398 and #435
-  (closed unmerged; their copies #430 and #439 are folded).
+- Open at the time of writing (2026-12-08, after #441): this summary (summary-28, #440), #425
+  data-audit-1 (downloaded data off the tree, a proposal and a guard test) and #427 data-exit-2
+  (a private record mode for the P2 feed). #337-#439 are merged and folded, except #425 and
+  #427 (open), #436 (merged after the fold) and #398 and #435 (closed unmerged; their copies
+  #430 and #439 are folded). Merged after the fold, for the next summary: #436 inputs-wide-1
+  and #441 x1-fetch-1 (data surveys; no test, counts unchanged).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
