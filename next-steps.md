@@ -1800,6 +1800,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the pooled seeds.
   - DEEPER (regime-null-4, low): panel analogues (per-market TN within regime, a pooled flag) on
     W39, W55, W56.
+- DONE p1-bonds-1 (DEEPER, lane queue 3(a), PR #399; `research/p1-bonds-1.md`): monthly
+  `tsmom12` insurance on London-quoted sovereign bonds 1870-1926 (private dataset P1, sterling
+  government loans, chained-median country total-return indices, 31 countries, 54 segments;
+  raw data stay in the cache, location in the private registry). Pool calendar = linked clusters
+  of country falls at d 20% (from holding counts): 41 falls, 13 clusters. Card verdict **"Holds,
+  timing beyond autocorrelation (not exposure only)"**: 12 of 13 clusters lost less (one
+  tie), S 0.56 against 0.30 fixed exposure, G +0.286 against AR1/BB medians +0.05/+0.06 (p 0.000,
+  1,000 worlds). It survives price only, a default flag, new countries only, a one-month-older
+  signal and both neighbouring thresholds; handed back in the rebound. The falls are credit and
+  war slides, so the bond line would read "exposure only on rate falls, timing on credit slides".
+  Review (cluster level, resampling the 13 clusters): holds against the card's AR1/BB nulls but
+  thinly (per-cluster gap above the BB median in 10 of 13, sign p 0.046; cluster bootstrap p 0.008
+  fall-weighted, 0.044 cluster-weighted); not at equal cluster weights against AAFT (p 0.15) or
+  under price only (5 of 7 / 6 of 10 clusters, p 0.15-0.28). Lead's calls: counts unchanged
+  (`tsmom12` is the bar strategy; 139 / 30 / 105 on main at merge, after #411); SUMMARY bond line for the next
+  summary lane: "Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926
+  sovereign credit slides (private dataset P1, 13 clusters) trend shows timing beyond autocorrelation,
+  handed back in the rebound (#399)". P1's file has no government-bond prices for 1908-1914.
+  - DEEPER (p1-bonds-1, methods) FIRST: a cross-country joint-resampling null (calendar months
+    resampled jointly across countries, so falls keep their co-movement); the cluster-level
+    review margins (p 0.01-0.05) make this the deciding check.
+  - DEEPER (p1-bonds-1): the same card on P1's corporate and railway bonds (private credit).
+  - DEEPER (p1-bonds-1): sovereign pool split by default status, from a hindsight-free
+    default list dated as London knew it.
+  - WIDER (p1-bonds-1): `e4` and own-vol (rule X) on this pool, each with its own card.
 
 - DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
   risk-premium states, eleven candidates screened on data and look-ahead before any number; two
@@ -1902,6 +1927,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
+- **bsv-bar-1 DONE (PR #416)**: BSV global factor premia 1800-2016 (24 class series + 6 MA
+  series, cached by data-wide-3) against BSV's own same-instrument Trend in the bar's
+  difference form, net of stated cost priors. 28 candidates, **none passes the pick bar**; 22 of
+  25 single premia have d < 0, 20 are strong cleaner negatives (d + 1.645 SE < 0).
+  `trend-plus-styles-ew` (equal weight of trend and all styles) is **near**: z +3.80 (mechanism
+  bar 3.18, pick 4.72), positive in both sub-samples, but z 4.72 needs costs under 0.48x the
+  priors and 3.18 fails above 1.33x; without seasonality z +3.49 (post hoc). Counting proposal:
+  BAB a new mechanism (138 / 30 tested / 103 gates / 0.00072), lead decides. Record
+  `research/bsv-bar-1.md`. Follow-ups: (a) WIDER "trend plus diversified styles" on tradable
+  series against the repo's `tsmom12` with measured turnover; (b) DEEPER measured turnover for
+  the rebuildable BSV signals (carry, trend) to replace the cost priors; (c) DEEPER overlap of
+  BSV post-1926 premia with `xs-century-1`'s book. Reads `snaps.DW3_BSV_PIN` (#401).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): family
+    mappings as proposed; BAB counted **new** (the register has no low-risk / low-beta /
+    defensive mechanism: low-vol and BAB appear only as `screen` rows of `multi-signal-screen`
+    and `breadth-screen`). On main after #411 (138 / 105): **139 mechanisms, 30 tested by a
+    strategy, none passed; 105 gates; bar 0.10 / 139 = 0.00072** (count note in `tries.md`).
+    Follow-ups queued in order: DEEPER `bsv-turnover-1` first (measured turnover for the
+    rebuildable signals, carry and trend, to replace the cost priors; decides whether the near
+    result survives); then, only if it survives, WIDER `trend-styles-tradable-1` (trend plus
+    diversified styles on tradable series against the repo's own `tsmom12`, measured
+    turnover); and the overlap measurement with `xs-century-1` before the two century tests
+    count as independent evidence.
 
 - DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
@@ -1920,6 +1968,48 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
     about 1.6 bp.
 
+- DONE osap-bar-1 (PR #419; uses `DW3_OSAP_PIN` from data-wide-3, #401): OSAP 2026.10's 212
+  predictors and 114 placebos at the pick bar (difference form vs `tsmom12` on the US market above
+  bills, z 4.72). Post-publication net: 0 of 208 clear 4.72, 3.27 or even 1.645; placebos 0 of 113;
+  equal-weight combination of all predictors from the year after publication (1994-2025) net SR
+  0.47 vs 0.69, z -0.75 (gross z +2.23); category-balanced z -1.19. Average post-publication
+  predictor earns 0.05% a month net. Methods: the difference-form bar's false-pass rate on placebos
+  is 0; the alpha form passes 1-4% of placebos at z 4.72. Record `research/osap-bar-1.md`.
+  - Counting proposal (lead decides): N + 208 (one `search` row) + 2 (C1, C2 `variant` rows);
+    placebos a `control` row, not counted. Bar after: z 4.77 (rho 0.55) to 4.99 (independent).
+  - DEEPER (eng/register): make the register count a `search` row as its stated N.
+  - DEEPER (methods): size of the NW alpha z on OSAP placebos with bootstrapped nulls before any
+    alpha-form pass on published long-short portfolios is believed.
+  - Lead's calls (Desktop lead 2026-12-07, after review): counting accepted: N + 208 (one `search`
+    row stating N = 208) + 2 (C1, C2 `variant` rows); placebos one `control` row, not counted; the
+    full-sample screen a `screen` row, not a second family; mechanisms and gates unchanged (`note`
+    row in `research/tries.md`). Queued: eng lane `eng-register-n` (the register counts a `search`
+    row as one try today: make it honour the row's stated N; check `BAR.md`'s N and the bar z
+    after; Lane queue 5(i)). Queued (methods): alpha-form placebo calibration against
+    bootstrapped nulls before any alpha-form pass on published long-short portfolios is believed.
+    `jkp-bar-1` deprioritised (likely the same verdict); stays in the queue, and if run its card
+    pre-registers the placebo-style calibration (JKP's weakest factors as the empirical null; JKP
+    data are CC BY-NC, non-commercial; CoS ruling 2026-12-08: free and open for our use).
+  - Review (2026-12-08): full re-run from cache reproduces the result file exactly (only the
+    generated-at line differs); an independent pandas re-computation of C1, C2 and the placebo
+    and predictor counts matches. Merged main (tries.md: both sides kept, main's rows first).
+
+- DONE tally-6 (DEEPER / meta lane, PR #409; `research/tally-6.md`): tally-3's y flip was
+  reversed (its predicted sign passed as the flip), so all nine tally-3 gates were planted and
+  tested on the mirror side. Fixed (`tally3.flip_of`, a side check, known-effect tests) and re-run
+  on the same seeded draws (checks exact). Correct side is slightly weaker (about -2 points of
+  power at r 1%; W41n -6, W66 -3; W41 unchanged, saturated). **No headline moves by more than
+  10%:** bond J2 r95 1.66% -> 1.73% (J sensitivity 1.59% -> 1.75%, +10.1%, so the range reads
+  1.6-1.8%), equity without W41 0.62% -> 0.64%, tally-4 equity IR95 0.262 -> 0.265, bond 0.393 ->
+  0.401, tally-5 equity with additions 0.223 -> 0.227, bond with W74 0.376 -> 0.380, tally-joint-1
+  unchanged. Dated correction notes appended in tally-3 / tally-4 / tally-5 / tally-joint-1.
+  Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): headlines
+    quote the corrected values: bond **about 1.7% (1.6-1.8%)** at 95%, equity IR **about 0.26**
+    (0.265), bond IR **about 0.38 with W74, 0.40 without**; tally-5's robust-map ranges equity
+    **0.261-0.275**, bond **0.396-0.422**. Counts unchanged.
+  - DEEPER (small, queued): re-run tally-joint-1's J3s8 fallback with the corrected W41n draws.
+
 - DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
   `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
   par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
@@ -1934,9 +2024,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (bond time-series momentum's class, mostly spent).
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W105 counted
     new (policy-news drift; distinct from `ann-1`'s announcement-day premium, which is about the
-    day itself). On main after #411 (money-growth-1, W106 and R106; 138 mechanisms, 29 tested, 105
-    gates): 139 mechanisms, 29 tested by a strategy, 106 gates, six kill-only passes, all six
-    killed by their replications, bar 0.10 / 139 = 0.00072. Follow-up decided: ONE carded re-test
+    day itself). On main after #411 (money-growth-1, W106 and R106) and #416 (bsv-bar-1, BAB new): 139
+    mechanisms, 30 tested, 105 gates; with W105: 140 mechanisms, 30 tested by a strategy, 106
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 140 =
+    0.00071. Follow-up decided: ONE carded re-test
     `policy-surprise-2` (WIDER) under W105's mechanism with a cleaner surprise measure, the USMPD /
     Bauer-Swanson 30-minute-window surprises cached by data-wide-3 (PR #401, merged); allowed
     because W105's card named the measurement noise in its Limits before any number; it counts
@@ -1997,6 +2088,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    and the bar are unaffected): a check in the register or a test that flags rows with the wrong
    number of cells, and a note to write `\|` or "abs(...)" in rows. Old rows stay as they are.
    DONE 2026-12-07 (eng-rows-1; see "Cloud lead 2026-12-07").
+   (i) `eng-register-n` (from osap-bar-1, #419; Desktop lead 2026-12-07): `register.py` counts
+   every row as one try, but a `search` row states how many tries it stands for (tries.md header;
+   osap-bar-1's row: N = 208). Make the register honour the stated N, regenerate, and check
+   `BAR.md`'s N and the bar z after (osap-bar-1 expects about z 4.77 at rho 0.55). Card first.
 6. Data, ~~owner only~~ (2026-12-07: the Pink Sheet and NBER ch. IV are on the "Fetch list for
    the CoS browser agent"; Riksbank, IFS/OECD via DBnomics, NBER non-US bonds and CBOE SPXTR
    dropped there, no record needs them; where the terms allow, being fetched by the CoS browser agent 2026-12-07 (delayed); the lanes that need it stay

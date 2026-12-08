@@ -1640,7 +1640,7 @@ W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 /
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
 
-## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411); desktop run; W105 counted new, lead's call)
+## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411) and bsv-bar-1 (#416); desktop run; W105 counted new, lead's call)
 
 W105 `policy-surprise-drift` (market-implied policy surprises, a new input class; wide-11's F1
 waived by the lead for information-class lanes): 20-year constant-maturity par bond excess
@@ -1653,10 +1653,10 @@ min -2.00) and 31 of 41 same-weekday non-FOMC draws (both gating; median -0.69, 
 Downloads 0 bytes (all inputs cached); no Yahoo request; no FRED. The card proposed W105 new;
 lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W105 counted **new**
 (policy-news drift: the weeks after a signed policy surprise; distinct from `ann-1`'s
-announcement-day premium, which is about the day itself): +1 mechanism, +1 gate. **139
-mechanisms, 29 tested by a strategy, none passed; 106 gates (main's 105 after W106 and R106,
-plus W105), six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their
-replications; family bar p < 0.10 / 139 = 0.00072.** Follow-up decided by the lead: one carded re-test `policy-surprise-2` under W105's
+announcement-day premium, which is about the day itself): +1 mechanism, +1 gate. **140
+mechanisms (main's 139 after bsv-bar-1's BAB, plus W105), 30 tested by a strategy, none passed;
+106 gates (main's 105 after W106 and R106, plus W105), six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their
+replications; family bar p < 0.10 / 140 = 0.00071.** Follow-up decided by the lead: one carded re-test `policy-surprise-2` under W105's
 mechanism with a cleaner surprise (USMPD / Bauer-Swanson 30-minute-window surprises, cached by
 data-wide-3, #401), allowed because W105's card named the measurement noise in its Limits before
 any number; it counts toward N; no further variants. Record `policy-surprise-1.md`.
