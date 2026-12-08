@@ -837,6 +837,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
+  the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
+  (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
+  1,000 worlds each). **Both records stand.** Bonds: G p_J 0.000, G_cl p_J 0.000 (wording outcome A: the
+  bond line may add "also with countries drawn jointly"). Stocks: G p_J 0.028, G_cl p_J 0.092 (record 0.108):
+  "lower exposure" kept (kill-only), per-fall clause kept; check 6a survives (0.002 / 0.013). Bonds price
+  only fails at the cluster level (p_J 0.130), as the review found. Caveat: the joint worlds cluster only a
+  little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
+  the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
+  - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
 - IN PROGRESS 2026-12-08 ip-asknown-1: as-known industrial-production gate outside the US on the OECD MEI real-time vintages (W83 design); branch ip-asknown-1
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
@@ -847,6 +857,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
   - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
 
+- stockholm-hunt-1 (2026-12-08, DONE, PR open): data hunt for post-1925 small-market stock-level data
+  (Swedish, Finnish, Norwegian, Danish, Belgian, Dutch, Swiss, Spanish, Italian). No free and open
+  stock-level base found; the firm-level sets (Z1-Z5) need an account, are unreleased or have unread
+  terms, so nothing can be pooled with X1 now. Record research/stockholm-hunt-1.md. Follow-ups: CoS
+  browser reads Z4's terms (host refuses scripts); Z5 has no terms page (a contact is the owner's call);
+  watch Z3's author page. Counts unchanged.
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
@@ -873,7 +889,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-ups: (a) check script terms of the Bank of Canada and Bank of Japan loan-officer surveys before a
   lending-standards card; (b) stale rows (patent-surge, deficit-premium, public-capital, dealer-cushion,
   basis-load, coin-top-exit, volume-screen) and inputs-map-1 line 70 (W6 never gated) for the next summary.
-
 - DONE cfo-survey-1 (2026-12-08, PR #462; `research/cfo-survey-1.md`, card `cards/cfo-survey-1.md`):
   F2 answered first: met **with controls** (CFO expectations follow the past year, t +2.77, so c12/c1/rv
   stay) and the waves can be dated from the survey's own documents at monthly resolution (65 of 97 by a
@@ -885,12 +900,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   and W45 are other mechanisms), F2 met with controls accepted; count section left to a summary lane.
   - DEEPER (optional, no re-gating): exact release days 2014Q3-2019Q4 from Duke's dated news pages
     (robots and terms first), a dating audit only.
+- DONE lisbon-audit-1 (2026-12-08, PR #450; `research/lisbon-audit-1.md`): pre-card coverage
+  audit of the Lisbon full share list 1900-1973 for `lisbon-mom-1900`, thresholds pushed before
+  any number. **PARK (lead 2026-12-08, accepted)**: T5 fails (median 17 lines a month with a 12-1 signal and a
+  next-month price, rule 20; at least 9 in 81.7% of months, rule 90%), T6 narrowly (1960s exit
+  rate 1.4%, rule 1.5%); exits are visible and usable (T2: 75% of momentum-relevant line exits,
+  61% of firm exits, traded or quoted in their last 8 weeks), but none has a recorded outcome.
+  No return computed; counts unchanged. Lisbon reopens only as one market in a pooled
+  multi-era small-market momentum card (lit-small-mkts-1, stockholm-hunt-1); literature check done in lit-small-mkts-1.
+
 - money-asknown-1 (2026-12-08, DONE, PR #451): R106 re-run on money as first printed in OECD Main
   Economic Indicators (Dallas Fed real-time vintages), 15 countries, outcome years 1967-1999:
   clean kill again (wrong sign, DK t -2.68; JST revised dose on the same rows -3.41). R106 did
   not depend on revised data. Lead's call: gate R106b, +1 gate under W106's mechanism, no new
   mechanism (summary lane recounts). Record `research/money-asknown-1.md`. Follow-up (WIDER): an as-known
   industrial-production gate outside the US on the same vintage files (parser reusable).
+
+- policy-calendar-1 (2026-12-08, DONE, PR #460): release calendar of the FOMC Record of Policy
+  Actions 1967-1992 (`research/results/policy-calendar-1.csv`, record `research/policy-calendar-1.md`,
+  code `research/lib/policycal1.py`). 269 of 272 Records dated by the Board's press release printed
+  on the PDF, 3 rule-derived; 357 year-page rows (297 printed, 4 rule-derived, 56 calls/meetings
+  with no Record). Text layers in the cache; OCR good after rejoining line-end splits. fed-text-1's
+  word list applies as a new era with three conditions (record). Follow-ups: card `fed-record-tone`
+  only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
+  an open copy outside Z15 turns up.
+
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -2829,6 +2863,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bar 0.10 / 141 = 0.00071. `BAR.md` regenerated by the register: 5,787 distinct tries, N
   1,448, N_eff 656, z 4.78 unchanged. Eight entries here marked `[folded: summary-29]`. No try
   logged. Open drafts at the time of the fold, for summary-30: #450-#454.
+- records-index-1 (2026-12-08, DONE, PR open): `research/INDEX.md`, one plain-language row per research
+  record (322), grouped in seven themes, each with date of first commit, what it asked, what it found,
+  a verdict word (134 fail, 91 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked), gate ids and PR;
+  linked by one line at the top of `research/SUMMARY.md`. No statistic, no card, no try. Follow-ups:
+  each new record lane adds its own row to INDEX.md (summary lanes check it); rows marked "see record"
+  (gate-power, era-break-1, survey-7b) could get a sharper line.
 
 - DONE 2026-12-08 browser-list-1 (list only, no statistic, no card): "Fetch list for the CoS
   browser agent" rebuilt as one deduplicated, current list (open sources, ordered by value, each
