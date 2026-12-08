@@ -81,6 +81,8 @@ def passes_counted() -> list[str]:
 
 # ------------------------------------------------------------------ pure pieces
 
+Cell = tuple[str, int]
+
 
 def combine(rho: float, n_cells: int) -> str:
     """'bound' if |rho| >= 0.20 on at least 30 common cells (Frechet, min of fail
@@ -119,8 +121,12 @@ def at_most(block: Sequence[np.ndarray], indep: Sequence[np.ndarray], k: int) ->
     return out
 
 
-def scaled_dose(dose: Mapping[int, Mapping[int, float]], country: np.ndarray, x: np.ndarray,
-                names: Mapping[int, str] = W115_MARKETS) -> dict[str, dict[int, float]]:  # fmt: skip
+def scaled_dose(
+    dose: Mapping[int, Mapping[int, float]],
+    country: np.ndarray,
+    x: np.ndarray,
+    names: Mapping[int, str] = W115_MARKETS,
+) -> dict[str, dict[int, float]]:
     """W115's dose dict, each country's raw dose divided by its SD over the k = 0 gate rows
     (lendstd1.scale's divisor), keyed by market name."""
     out = {}
@@ -131,8 +137,9 @@ def scaled_dose(dose: Mapping[int, Mapping[int, float]], country: np.ndarray, x:
     return out
 
 
-def w115_capture(rw: Any, sdose: Mapping[str, Mapping[int, float]],
-                 names: Mapping[int, str] = W115_MARKETS) -> tuple[t3.Captured, list[tuple[str, int]]]:  # fmt: skip
+def w115_capture(
+    rw: Any, sdose: Mapping[str, Mapping[int, float]], names: Mapping[int, str] = W115_MARKETS
+) -> tuple[t3.Captured, list[Cell]]:
     """W115's k = 0 design as tally-3's Captured: x = [scaled dose, per-country c12 and rv
     columns, country intercepts], DK period = data quarter, 2 lags; and the (market, quarter)
     cell of each row."""
@@ -313,8 +320,12 @@ def check() -> str:  # pragma: no cover - needs the cache
             r_k0 = int(1 + np.sum(k0 <= g.fit_t))
             gap = float(np.nanmax(np.abs(own - k0)))
             ok &= r_own == r_k0
-            info["W115_rescale"] = {"max_gap": gap, "rank_own": r_own, "rank_k0": r_k0,
-                                    "median_gap": float(np.nanmedian(np.abs(own - k0)))}  # fmt: skip
+            info["W115_rescale"] = {
+                "max_gap": gap,
+                "rank_own": r_own,
+                "rank_k0": r_k0,
+                "median_gap": float(np.nanmedian(np.abs(own - k0))),
+            }
             extra = (f" W115's own re-scaled calendars against the k = 0 scale: largest gap "
                      f"{gap:.3f}, median {np.nanmedian(np.abs(own - k0)):.3f}; real t's rank "
                      f"{r_own} of 41 (own) / {r_k0} of 41 (k = 0 scale).")  # fmt: skip
@@ -325,7 +336,8 @@ def check() -> str:  # pragma: no cover - needs the cache
                       "markets": list(d.p.markets), "ok": bool(ok)}  # fmt: skip
         sh = f"{dmax:.1e} ({'yes' if rows_ok else 'NO'}; {len(g.shifts_check)} shifts)"
         L.append(f"| {name} | {n0:,} ({rec_n:,}) | {d.p.lags} | {d.p.ctrl.shape[1]} | "
-                 f"{rec_t:+.2f} | {g.fit_t:+.6f} | {t_ad:+.6f} | {abs(t_ad - g.fit_t):.1e} | {sh} | "
+                 f"{rec_t:+.2f} | {g.fit_t:+.6f} | {t_ad:+.6f} | {abs(t_ad - g.fit_t):.1e} | "
+                 f"{sh} | "
                  f"{d.real_t:+.3f}, {side_exp:+.2f} ({'yes' if side_ok else 'NO'}) | "
                  f"**{'yes' if ok else 'NO'}** |")  # fmt: skip
         if extra:
@@ -351,8 +363,14 @@ def check() -> str:  # pragma: no cover - needs the cache
             ce[f"W115-{other}"] = {"rho": rho, "n": n, "how": combine(rho, n)}
             L.append(f"| W115 | {other} | {rho:+.3f} | {n} | {combine(rho, n)} |")
     info["check_E"] = ce
-    L += ["", "Entering: " + (", ".join(n for n, o in ok_gate.items() if o) or "none")
-          + "; dropped: " + (", ".join(n for n, o in ok_gate.items() if not o) or "none") + "."]
+    L += [
+        "",
+        "Entering: "
+        + (", ".join(n for n, o in ok_gate.items() if o) or "none")
+        + "; dropped: "
+        + (", ".join(n for n, o in ok_gate.items() if not o) or "none")
+        + ".",
+    ]
     (cache_dir() / "check-ok.json").write_text(json.dumps({"ok": ok_gate, "info": info},
                                                           default=float))  # fmt: skip
     return "\n".join(L) + "\n"
