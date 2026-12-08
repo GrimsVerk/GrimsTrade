@@ -837,7 +837,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 yields-hunt-1: data hunt for open daily non-US government bond yields (month-end-bonds idea); branch yields-hunt-1
+- DONE 2026-12-08 yields-hunt-1 (data lane, `research/yields-hunt-1.md`): open daily non-US
+  government yields exist: UK BoE GLC curve 1979- (allowed, not cached), Japan MoF 1974-
+  (held), Swiss SNB curve 1988-2025-07 and daily average yield 1942-2001 (held), Canada BoC zero
+  curve 1986- (held; host now refuses scripts), Germany Bundesbank daily curve (Tier 2, browser
+  only); SWEA vendor benchmarks for 9 more markets 1982-1990-; Spain daily from BdE (start
+  unchecked). No statistic, no card. Verdict: month-end-bonds fails F1, so at most one
+  mechanism-only card (non-US excess over the US move, 1990-2025, pre-1990 as placebo era).
+  - Lead to decide: whether month-end-bonds may be carded at all (F1 (b) liquidity-premium
+    reading or mechanism-only); whether Norway's cached generic/zero files from the now-Tier-1
+    data host are quarantined like the ECB API files.
+  - WIDER (browser agent): Bundesbank six daily Svensson parameter series (listed Federal
+    securities), start date checked. WIDER (agent, allowed): BoE daily GLC archive (39.4 MB)
+    only if a card is written.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
