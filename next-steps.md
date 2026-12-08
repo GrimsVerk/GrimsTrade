@@ -3089,6 +3089,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     other cache folders included (record, "Other cache folders"); they stay where they are
     (never deleted). NEXT (optional): a later lane may add them to the held manifest.
 
+- DONE 2026-12-08 R117 (#491, merged) killed W117 `ec-industry`; R114 (#480, merged) killed W114
+  `sentiment-eu`. The ideas-triage-2 and ec-industry-1 entries above that list R117 (and R114) as
+  next or pending are superseded: W114's mechanism has no live gate (W122, #492, failed too).
+- DONE summary-30 (summary lane; branch `summary-30`, PR #494; no statistic, no try): recount with
+  `research/lib/ledgerconsistency1.py` on main 69d38b18 (W124, #497, folded at review): **147 mechanisms, 30 tested by a
+  strategy, none passed; 126 gates; nine kill-only passes, all nine killed by their replications
+  (R114 and R117 the last two); bar 0.10 / 147 = 0.00068 (z 3.20)**. W123 pending (#495). Appended to `gate-null.md`:
+  entries for W112, W114, W117, W121, W122 (tries rows, no entry; the script saw only the first
+  three, because W121's and W122's rows start with the labels PX1 and TK1), "Count after
+  summary-30" with a step table, and a fresh complete verdict table of all 126 gates
+  (ledger-consistency-1 proposal 2). Status line appended to `gate-power.md` (proposal 3;
+  gate-power-2 #489 running). `SUMMARY.md`: #450-#493 folded (new section; P1 bond line with the
+  joint-null clause; survey-confidence wording "both killed by their replications (R114, R117)").
+  `INDEX.md`: 27 rows. `docs/guide-for-a-layman.md`: numbers refreshed. Register re-run: 5,853
+  distinct tries, N 1,761, N_eff 798, z 4.84 unchanged.
+  - CODE (small): `unlisted_gates` in `ledgerconsistency1.py` should also match a gate id inside
+    the first parenthesis ("PX1 (W121, ..."), or lanes should start gate rows with the gate id.
+  - Pending, not counted: W119 `fraud-revelation` (#477).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
