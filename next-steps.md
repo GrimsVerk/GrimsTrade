@@ -857,6 +857,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
+- lit-small-mkts-1 (2026-12-08, DONE, PR open): literature check before any `lisbon-mom-1900` card.
+  No published momentum, value or size sort of Lisbon shares found (any year before 1988); index-level
+  TSMOM on Lisbon 1900-2020 is published (Lobao and Rosario 2023) but on monthly averages of a weekly
+  index. the Dutch, Swiss and French markets (1900-1925) and Brussels (1873-1914) are used up for momentum, size
+  and beta. Proposal for the lead: a Lisbon card takes 1926-1973 as primary, 1901-1925 as replication.
+  Follow-ups: a person checks the 2017 book's chapters (host unreachable) and the agent-closed hosts
+  listed in the record; a data-hunt lane checks the Stockholm 1912- official lists (open archive,
+  terms unread) as a second post-1925 stock-level era. Record `research/lit-small-mkts-1.md`.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
