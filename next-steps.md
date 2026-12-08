@@ -2954,6 +2954,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
 - DONE 2026-12-08 maturity-wall-1 (PR #471; card pushed first): gate W116 `maturity-wall` FAILED, clean kill. The Board Z.1 short-term share of non-financial corporate debt against its own past five years, dated by each quarter's first listed Z.1 release, on next-year Mkt-RF with c12/c1/rv, term-spread and IP-growth controls: t -0.10, 708 rows 1965-2024, ranks 17/41 shifted and 23/41 phase; rule (b) in scope, does not act; real-time check on the 39 archived releases (2016-2026) b < 0. Z.1 revisions are large (first-release share against today corr 0.75). Lead's call: new mechanism (corporate rollover risk; not W38's, W46's or W91's); +1 gate, +1 mechanism; the summary lane recounts. Record `research/maturity-wall-1.md`.
   - LESSON for Z.1 gates on today's vintage: on the archived rows the same gate moves from t -0.26 (real-time) to -2.05 (today's values); 39 archived release files cached under `<cache>/maturity-wall-1/z1-archive/2026-12-08/`.
+- IN PROGRESS 2026-12-08 gate-power-2: per-gate power table W1..W118 + R rows (finish research/gate-power.md); branch gate-power-2
 
 ## Lane queue (each from `main`)
 
