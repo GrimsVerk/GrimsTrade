@@ -1,4 +1,4 @@
-# tally-7: results, 2026-12-08 22:13 UTC
+# tally-7: results, 2026-12-08 22:17 UTC
 
 Card `research/cards/tally-7.md`; checks `results/tally-7-check.md`. Post hoc, descriptive. New gates W115 (rule (d)) and R106b (rule (d'), no shift condition: upper bound), 1,000 PS draws each, SEED 3627; every other gate on its stored draws (tally-6's corrected side). W115 combined with the joint five by min(F_five, q_W115) (check E: |rho| >= 0.20 with W53 / W54 / W56); R106b independent (check E).
 
@@ -73,6 +73,6 @@ P(at most k passes) under a common effect; 'at most 0' is the all-fail reading w
 | W115 | equity | US + Japan panel, next-quarter excess return; fail | enters |
 | W116 | none | single market (US) | outside every family |
 | W117 | equity-pass | W114's design, other dose; kill-only pass | pass: sensitivity only |
-| W118 | none | 17-market panel, but a variance outcome (not a return) | pending (not merged): no headline |
+| W118 | none | 17-market panel, but a variance outcome (not a return) | outside every family |
 | W119 | none | single market (US) | pending (not merged): no headline |
 | R106b | equity | 15-market JST-outcome panel, one-year excess return; clean kill | enters |

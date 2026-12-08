@@ -63,7 +63,8 @@ FAMILY: dict[str, tuple[str, str, bool]] = {
     "W115": ("equity", "US + Japan panel, next-quarter excess return; fail", False),
     "W116": ("none", "single market (US)", False),
     "W117": ("equity-pass", "W114's design, other dose; kill-only pass", False),
-    "W118": ("none", "17-market panel, but a variance outcome (not a return)", True),
+    # W118 merged during the lane (#475, 21:56 UTC); outside by the rules either way
+    "W118": ("none", "17-market panel, but a variance outcome (not a return)", False),
     "W119": ("none", "single market (US)", True),
     "R106b": ("equity", "15-market JST-outcome panel, one-year excess return; clean kill", False),
 }

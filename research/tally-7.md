@@ -21,9 +21,9 @@ summaries 1.4 MB in the local cache (`tally-7/`).
   [`results/tally-7.md`](results/tally-7.md), every number in `results/tally-7.json`.
 - Compute: 2 processes x 1 BLAS thread, under 20 s per gate for 1,000 draws (only draws whose
   t passes need IAAFT / nested S); report about 1.5 minutes, one process.
-- Merge state used: W112-W117 and R106b on `main`; **W117 merged during the lane** (#482, merged
-  into this branch); **W118 (#475) and W119 (#477) not merged: shown as pending only**, never in
-  a number (they would not enter by the rules anyway).
+- Merge state used: W112-W117 and R106b on `main`; **W117 (#482) and W118 (#475, 21:56 UTC)
+  merged during the lane** (both merged into this branch); **W119 (#477) not merged: shown as
+  pending only**, never in a number. W118 and W119 would not enter by the rules either way.
 
 ## In plain words
 
@@ -45,7 +45,7 @@ of the older gates' doses. The bond family is untouched.
 | **W115** lending standards | US + Japan panel, next-quarter return, DK 2 | FAIL | **equity (enters)** |
 | W116 maturity wall | US only | FAIL | none (single market) |
 | W117 EC industry | W114's design, other dose | kill-only PASS | equity, as a pass (sensitivity only) |
-| W118 ip-asknown (pending) | 17-market panel, outcome log realised variance | FAIL | none (variance outcome); pending |
+| W118 ip-asknown (merged during the lane) | 17-market panel, outcome log realised variance | FAIL | none (variance outcome) |
 | W119 fraud-revelation (pending) | US only | FAIL | none (single market); pending |
 | **R106b** money as-known | 15-market JST outcome panel, one-year return, DK 2 | clean kill | **equity (enters)** |
 
@@ -135,6 +135,25 @@ outcome panel), so "at most 1" (0.98%, 0.290) is the fairer reading of one piece
 Both still await their replication (R114, #480; vintage check, #484); if R114 kills W114, the
 main reading (all fails) is the right one again for that pair.
 
+## Landed on `main` during the lane (not in any number here)
+
+While this lane ran, `main` took more gates. They are outside the brief and in no number above;
+by the same rules (assessed from the gate-null rows only):
+
+- **R117** (#491, replication of W117 on 16 new EC survey countries, 12-month return panel):
+  fails, **W117 is dead**. R117 would enter the equity family as a fail; W117 leaves the passes.
+- **W114**: sentiment-eu-vintage-1 (#484) calls its own result "now moot" after a failed
+  replication (R114, PR #480, open at the time of writing). If R114 stands, W114 leaves the
+  passes too and R114 would enter the equity family as a fail.
+- **W121 partisan-xc** (18-market panel, 12-month USD return, DK t; fails): would enter equity.
+- **W120 fed-record-tone** (US bond excess return over trading days): outside (single market,
+  day-level outcome).
+
+So the passes sensitivity (Result 3) is largely superseded: with W117 killed (and W114 likely),
+the all-fail readings of Result 2 are the right ones, and three to four more equity fails (R117,
+W121, R114 if merged) are waiting for a catch-up tally that would tighten the equity lines
+further.
+
 ## Reading (post hoc throughout)
 
 1. **Small tightening, no headline change beyond 10%.** One more fail with about 21% power at r
@@ -182,11 +201,11 @@ readings with them; the family assignment of W112-W119 and R106b.
 
 ## Follow-ups (not run)
 
-- **WIDER (catch-up):** assign every panel gate landed between tally-5 and W112 (R106, R111,
-  W99 / R99, W105-W111 where pooled) to a family by the same rules and re-read the equity tally.
-- **DEEPER (small):** when R114 lands, re-read the passes sensitivity (W114 becomes a fail pair
-  member or stays a pass).
-- **When W118 / W119 merge:** nothing to do for the tallies (neither enters by the rules).
+- **WIDER (catch-up, tally-8):** assign every panel gate landed between tally-5 and W112 (R106,
+  R111, W99 / R99, W105-W111 where pooled) and those landed during this lane (R117, W121, R114
+  once merged) to a family by the same rules and re-read the equity tally; drop W117 (and W114 if
+  R114 stands) from the passes.
+- **When W119 merges:** nothing to do for the tallies (single market).
 
 ## Rows in `tries.md`
 

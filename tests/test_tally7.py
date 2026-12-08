@@ -23,8 +23,8 @@ ma: Any = importlib.import_module("moneyasknown1")
 def test_family_assignment() -> None:
     assert [g for g in t7.FAMILY if t7.enters(g)] == ["W115", "R106b"]
     assert sorted(t7.passes_counted()) == ["W114", "W117"]
-    for g in ("W118", "W119"):  # pending gates never enter a headline
-        assert t7.FAMILY[g][2] and not t7.enters(g)
+    assert t7.FAMILY["W119"][2] and not t7.enters("W119")  # pending: never in a headline
+    assert t7.FAMILY["W118"][0] == "none" and not t7.enters("W118")  # variance outcome
     for g in ("W112", "W113", "W116"):
         assert t7.FAMILY[g][0] == "none"
     assert not any(f == "survey" for f, _, _ in t7.FAMILY.values())
