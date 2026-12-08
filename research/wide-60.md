@@ -22,7 +22,7 @@ request to any Yahoo host.**
   [`results/noncore-funding.md`](results/noncore-funding.md) (dry run
   [`results/wide-60-dry.md`](results/wide-60-dry.md), pushed a0ac287 before the real run).
 - **One fix between the first and second dry run, before any outcome number:** P8 serves H.8
-  borrowings (`H8B3094NCBAM`) in USD millions and the other five series in billions; the first
+  borrowings (`H.8 B3094NCBAM`) in USD millions and the other five series in billions; the first
   dose-only dry run showed W100's dose SD at 0.0035 (the share near 1), the units were checked
   (dose magnitudes only) and borrowings divided by 1,000. The pushed dry run is the second one.
   One real run; no code changed between the pushed dry run and the real run.
@@ -56,7 +56,7 @@ assets and of bank funding was never read.
 ## Step 2. W99 `bank-safe-share`
 
 French Mkt-RF of month m+2 (row m enters at the end of m+1) on D(m) = ln x(m) minus the mean of
-ln x over m-120 .. m-1, x = USGSEC / (INVEST + LOANS) (H.8, all commercial banks, SA, P8
+ln x over m-120 .. m-1, x = H.8 B1003NCBAM / (H.8 B1002NCBAM + H.8 B1020NCBAM) (H.8, all commercial banks, SA, P8
 today's vintage); controls c12, c1, rv; NW 2; 721 rows 1965-08 .. 2025-08; predicted b > 0 (a
 high safe share, risk-averse banks, a high premium).
 
@@ -134,7 +134,7 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
 - **Publication lag.** The H.8 monthly level for month m appears in the release in the second
   week of m+1 `[memory]`; the vintage dated the last day of m+1 holds month m in every P8 vintage
   file read (checked by dates). The row enters at the end of m+1, so the lag is covered.
-- **Borrowings units:** P8 serves `H8B3094NCBAM` in USD millions (the other series in
+- **Borrowings units:** P8 serves `H.8 B3094NCBAM` in USD millions (the other series in
   billions); converted before the pushed dry run. Borrowings are taken as P8 serves them
   (no seasonal adjustment applied).
 - **The 2009 regime:** both doses shift by about 1 to 1.5 SD after 2008 (ample reserves, QE,

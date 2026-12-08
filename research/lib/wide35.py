@@ -11,7 +11,8 @@ m+13. Predicted b > 0 (ranks on t).
     uv run python -I research/lib/wide35.py         # the one real run -> results/
 
 W61 `claims-slowing` (card research/cards/wide-35b.md): the lag-1 autocorrelation of weekly
-log initial claims (ICSA) around a linear trend inside the last 52 weeks released by the end of
+log initial claims (ETA 539 initial claims SA) around a linear trend inside the last 52 weeks
+released by the end of
 m+1, minus its mean over the previous 60 months; outcome French Mkt-RF m+2 .. m+13; b > 0.
 
     DRY=1 uv run python -I research/lib/wide35.py w61
@@ -48,8 +49,8 @@ from wide30 import detrend, passes_pos, pos_rank  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-CPI = f"{DATA_LONG4_P8V_PIN}/CPIAUCNS.csv"
-DGS10 = f"{DATA_LONG3_P8V_PIN}/DGS10.csv"
+CPI = p8path(f"{DATA_LONG4_P8V_PIN}/BLS CUUR0000SA0.csv")
+UST10Y = p8path(f"{DATA_LONG3_P8V_PIN}/H.15 RIFLGFCY10_N.B.csv")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 
 LAST = mi(2025, 10)  # last return month (train)
@@ -63,7 +64,8 @@ SEED = 2760
 ROWS = (mi(1991, 1), mi(2024, 9))
 REP = (mi(1964, 1), mi(1989, 9))
 CTRL = ("c12", "c1", "rv")
-ICSA = p8path("wide-35/<P8>/2026-12-02/ICSA.csv")
+CLAIMS_SA = p8path("wide-35/<P8>/2026-12-02/ETA 539 initial claims SA.csv")
+CLAIMS_NSA = p8path("wide-35/<P8>/2026-12-02/ETA 539 initial claims NSA.csv")
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 SEED61 = 2761
 REP61 = (mi(1973, 1), mi(1989, 9))
@@ -170,7 +172,7 @@ def claims_indicators(
 
 def past_seasonal(weekly: Sequence[tuple[date, float]], years: int = 5) -> list[tuple[date, float]]:
     """exp of ln x(w) - mean over j=1..years of [ln x(w-52j) - mean ln x(w-52j-26 .. w-52j+25)];
-    past weeks only (a review check of W61 on ICNSA, not on a card)."""
+    past weeks only (a review check of W61 on ETA 539 initial claims NSA, not on a card)."""
     lx_ = [math.log(v) for _, v in weekly]
     out: list[tuple[date, float]] = []
     for i, (d, _) in enumerate(weekly):
@@ -238,7 +240,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
     cpi_s = lx.parse_p8v(p8sub.read_copy(root, CPI))  # p8-resource-1: BLS
     cpi = {k_of(d): v for d, v in cpi_s if k_of(d) <= CPI_LAST}
-    y_s = lx.parse_p8v(p8sub.read_copy(root, DGS10))  # p8-resource-1: H.15
+    y_s = lx.parse_p8v(p8sub.read_copy(root, UST10Y))  # p8-resource-1: H.15
     me = lx.month_end(y_s)
     bond = {k_of(d): r * 100.0 for d, r in lx.bond_returns(me, 10.0, monthly=True)}
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -391,7 +393,7 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    weekly = lx.parse_p8v(p8sub.read_copy(root, ICSA))  # p8-resource-1: DOL
+    weekly = lx.parse_p8v(p8sub.read_copy(root, CLAIMS_SA))  # p8-resource-1: DOL
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / DAILY) as z:
@@ -402,7 +404,7 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
         s = sc.screen(lev, "price")
         cls, fl = sc.classify(s)
         screen_lines.append(
-            f"| ICSA {a}-{z} | {s.n} | {s.acf1.rho:+.2f} | {s.acf2.rho:+.2f} "
+            f"| ETA 539 initial claims SA {a}-{z} | {s.n} | {s.acf1.rho:+.2f} | {s.acf2.rho:+.2f} "
             f"| {s.vr[6][0]:.2f} | {cls} | {' '.join(fl) or '-'} |"
         )
     ac, lsd = claims_indicators(weekly, LAST - 1)
@@ -417,7 +419,7 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
     grows = {m: r for m, r in build_mkt(mkt, daily, spec).items() if m in dose}
     shift_ok = all(all((m - k) in dose for m in grows) for k in SHIFTS)
     sv = np.array([ac[m] for m in grows])
-    src = f"ICSA weeks {weekly[0][0]} .. {weekly[-1][0]}: {len(weekly)}"
+    src = f"ETA 539 initial claims SA weeks {weekly[0][0]} .. {weekly[-1][0]}: {len(weekly)}"
     print(src)
     print(f"dose {ym(full[0])} .. {ym(full[-1])}: {len(full)}, contiguous {contiguous}")
     print(f"gate rows {len(grows)} ({ym(min(grows))} .. {ym(max(grows))})")
@@ -483,7 +485,7 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
         f"{r_shift} of 41 (shifted), {r_surr} of 41 (surrogates). Pass: {ok}.**",
         f"- Shown, not gating: rank of t among 40 `{other}` surrogates: {r_other} of 41.",
         "",
-        "Smoothing screen (`smoothscreen1`, weekly log ICSA levels):",
+        "Smoothing screen (`smoothscreen1`, weekly log ETA 539 initial claims SA levels):",
         "",
         "| Period | Changes | acf1 | acf2 | VR6 | Class | Flags |",
         "|---|---:|---:|---:|---:|---|---|",
@@ -513,8 +515,9 @@ def main_w61() -> None:  # pragma: no cover - needs the cache
 
 
 def review_checks() -> None:  # pragma: no cover - needs the cache
-    """Post-review diagnostics (shown, not gating): W60 rho_k at the top shifts; W61 on ICNSA
-    with a past-only seasonal adjustment (as-known: ICNSA is not revised)."""
+    """Post-review diagnostics (shown, not gating): W60 rho_k at the top shifts; W61 on ETA 539
+    initial claims NSA with a past-only seasonal adjustment (as-known: ETA 539 initial claims NSA
+    is not revised)."""
     import long_x as lx
     from wide27 import parse_factors
     from wide28 import build as build_mkt
@@ -531,7 +534,7 @@ def review_checks() -> None:  # pragma: no cover - needs the cache
         a = np.array([dose[m] for m in rows])
         b = np.array([dose[m - k] for m in rows])
         print(f"W60 rho_k k={k}: {np.corrcoef(a, b)[0, 1]:+.3f}")
-    nsa = lx.parse_p8v(p8sub.read_copy(root, ICSA.replace("ICSA", "ICNSA")))
+    nsa = lx.parse_p8v(p8sub.read_copy(root, CLAIMS_NSA))
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / DAILY) as z:
@@ -543,7 +546,7 @@ def review_checks() -> None:  # pragma: no cover - needs the cache
     b, t, n = fit(grows, d61, spec)
     ts_shift = [fit(grows, d61, spec, k)[1] for k in SHIFTS]
     print(
-        f"W61 on ICNSA, past-only seasonal: b {b:+.3f}, t {t:+.2f}, rows {n}, "
+        f"W61 on ETA 539 initial claims NSA, past-only seasonal: b {b:+.3f}, t {t:+.2f}, rows {n}, "
         f"shifted rank {pos_rank(t, ts_shift)} of 41; dose {ym(min(d61))} .. {ym(max(d61))}"
     )
 

@@ -295,9 +295,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     fr = dose(fails(raw[OLD["receive"]], raw[NEW["receive"]]))
     cells.append(("Fails to receive", *fit(tlt, weeks, lambda w: fr.get(w, math.nan))))
     cells.append(("IEF", *fit(px["IEF"], weeks, tx)))
-    dg = latest_dated(root / p8path("<P8>") / "api" / "latest" / "DGS10", ".json")
+    dg = latest_dated(root / p8path("<P8>/api/latest/H.15 RIFLGFCY10_N.B"), ".json")
     ten = proxy_closes(load_dgs10(dg))
-    cells.append(("Par 10-year proxy (P8 DGS10)", *fit(ten, weeks, tx)))
+    cells.append(("Par 10-year proxy (P8 H.15 RIFLGFCY10_N.B)", *fit(ten, weeks, tx)))
     sub = {
         "Weeks from 2009-05-01 (fails charge)": [w for w in weeks if w >= date(2009, 5, 1)],
         "Without 2008-09-01 .. 2009-04-30": [

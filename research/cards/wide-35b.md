@@ -11,10 +11,10 @@ winner of K2-K4). Gate **W61**, replication **R61** fixed below. Card A
 
 - P8's robots.txt (2026-12-02): all robots allowed except a few graph and
   search paths, crawl delay 1 s.
-- P8 `ICSA` (initial claims, seasonally adjusted, weekly, week ending Saturday) and `ICNSA`
+- P8 `ETA 539 initial claims SA` (initial claims, seasonally adjusted, weekly, week ending Saturday) and `ETA 539 initial claims NSA`
   (not seasonally adjusted), downloaded 2026-12-02 about 18:09 UTC with P8's graph CSV
-  (keyless), cached under `wide-35/<P8>/2026-12-02/`: ICSA 56,292 bytes, sha256
-  `0de31121f29da6baa5378877086cdc450447fdbd2d6186059f586bf79543f25b`; ICNSA 56,294 bytes,
+  (keyless), cached under `wide-35/<P8>/2026-12-02/`: ETA 539 initial claims SA 56,292 bytes, sha256
+  `0de31121f29da6baa5378877086cdc450447fdbd2d6186059f586bf79543f25b`; ETA 539 initial claims NSA 56,294 bytes,
   sha256 `bff2a2410b2d1a764fd4cd91f1fb41e5ad71574ab3c3c0b13c06738b1c417b64`. Seen: headers, the
   first and last week (1967-01-07, 2026-11-21) and the line count (3,126). No value was printed.
 - Ken French monthly and daily factors (cached 2026-11-12): read by many lanes, never against
@@ -46,20 +46,20 @@ returns and its realised variance; placebo calendars use earlier doses only.
 
 ## Data (keyless, cached)
 
-- `ICSA`, weekly, week ending Saturday S, 1967-01-07 on; weeks after **2025-10-31** cut. Latest
+- `ETA 539 initial claims SA`, weekly, week ending Saturday S, 1967-01-07 on; weeks after **2025-10-31** cut. Latest
   vintage: the seasonal factors are revised each spring for about five years back; first
-  releases are not used (stated limitation; `ICNSA` is not revised but is seasonal). **Dating**:
+  releases are not used (stated limitation; `ETA 539 initial claims NSA` is not revised but is seasonal). **Dating**:
   the week ending S is released on Thursday S+5 (the advance figure; the latest-vintage value
   stands in for it).
 - Returns: French `Mkt-RF` monthly and daily, up to **2025-10**.
-- **Smoothing screen** (`smoothscreen1`) on weekly log ICSA levels in four periods (1967-1989,
+- **Smoothing screen** (`smoothscreen1`) on weekly log ETA 539 initial claims SA levels in four periods (1967-1989,
   1990-2007, 2008-2019, 2020-2025), reported in the result. If a period is `smoothed`, the
   phase/IAAFT surrogates (which keep the dose's spectrum) still gate, and the cell without
   2019-2021 rows is the check.
 
 ## Rule (frozen)
 
-- x(w) = ln ICSA(w). For row month m, the window is the last 52 weeks whose release day S+5
+- x(w) = ln ETA 539 initial claims SA(w). For row month m, the window is the last 52 weeks whose release day S+5
   falls on or before the last day of month m+1.
 - **Indicator** S(m): OLS of x on a linear time trend inside the window; S = lag-1 sample
   autocorrelation of the 52 residuals (sum of e(i) e(i-1) over the sum of e(i)^2).
@@ -94,7 +94,7 @@ t >= 2, t among the 2 highest of 41.
 - The other early-warning indicator: ln of the SD of the same window's residuals, detrended
   the same way (variance reading).
 - Level S(m), not detrended.
-- Indicator on `ICNSA` after removing seasonality by a 52-week log difference: not built
+- Indicator on `ETA 539 initial claims NSA` after removing seasonality by a 52-week log difference: not built
   (the difference changes the autocorrelation it measures); noted only.
 - Halves 1991-01 .. 2007-12 and 2008-01 .. 2024-09; without rows 2019-01 .. 2021-12 (the
   pandemic jump dominates any 52-week window that holds it).

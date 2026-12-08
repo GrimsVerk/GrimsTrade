@@ -343,10 +343,13 @@ def main() -> None:  # pragma: no cover - needs the cache
     printed = {k: {v: printed_by(rel, v, k) for v in rel} for k in LINES}
     arch = as_p8_units(av)
 
+    from snaps import p8_key
+
+    # vintage headers carry P8's own ids; key them by the public key, like P8_IDS (labels-3)
     vint: dict[str, dict[int, Series]] = {}
     for p in sorted((root / w.P8V).glob("*.csv")):
         for sid, v in w.parse_p8v(p.read_text()).items():
-            vint.setdefault(sid, {}).update(v)
+            vint.setdefault(p8_key(sid), {}).update(v)
 
     head = [
         f"archive: {len(rel)} sampled releases (last release of each month "

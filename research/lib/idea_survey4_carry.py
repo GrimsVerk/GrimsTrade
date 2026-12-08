@@ -52,7 +52,7 @@ def bill() -> macro.Step:
 
 
 def y10() -> macro.Step:
-    recs = [x for x in macro.market_records("DGS10") if x.obs <= TRAIN_LAST_BAR]
+    recs = [x for x in macro.market_records("H.15 RIFLGFCY10_N.B") if x.obs <= TRAIN_LAST_BAR]
     return macro.Step(r3.usable_from([x.obs for x in recs]), [x.value / 100 for x in recs])
 
 

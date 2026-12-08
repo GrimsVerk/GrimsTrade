@@ -48,7 +48,7 @@ SOYB, WEAT): the class cross-section grows over time (this is stated, not fixed)
 ## Signals: multi-signal's five, unchanged
 
 Exactly as in `cards/multi-signal.md` (formulas, windows, minimum bars, the `/ sigma_i` scaling,
-the P8 `DGS3MO`/`DGS10` lag of one day): `value` (AMP: ln mean close 5.5..4.5 years ago minus
+the P8 `H.15 RIFLGFCM03_N.B`/`H.15 RIFLGFCY10_N.B` lag of one day): `value` (AMP: ln mean close 5.5..4.5 years ago minus
 ln close, / sigma), `carry` (Koijen et al., / sigma), `xsmom` (AMP MOM2-12, / sigma), `lowvol`
 (-sigma), `bab` (FP, -beta to SPY, 252-day vol, 5-year 3-day correlation). Reference `tsmom12`
 (365-day log return > 0) and `z365`.
@@ -56,13 +56,13 @@ ln close, / sigma), `carry` (Koijen et al., / sigma), `xsmom` (AMP MOM2-12, / si
 Carry applies the card's rule for each kind of asset to the new members:
 
 - equity funds: the SPY/QQQ rule, trailing 365-day distribution yield (log adjusted minus log
-  close return) minus `DGS3MO`.
-- Treasury funds: the TLT rule, constant-maturity yield minus `DGS3MO`, at the cached maturity
-  nearest the fund: SHY `DGS2`, IEI the 5-year point interpolated linearly between `DGS2` and
-  `DGS10` (DGS5 is not cached), IEF and TLT `DGS10` (TLT as in the card; `DGS30` has a gap
+  close return) minus `H.15 RIFLGFCM03_N.B`.
+- Treasury funds: the TLT rule, constant-maturity yield minus `H.15 RIFLGFCM03_N.B`, at the cached maturity
+  nearest the fund: SHY `H.15 RIFLGFCY02_N.B`, IEI the 5-year point interpolated linearly between `H.15 RIFLGFCY02_N.B` and
+  `H.15 RIFLGFCY10_N.B` (H.15 RIFLGFCY05_N.B is not cached), IEF and TLT `H.15 RIFLGFCY10_N.B` (TLT as in the card; `H.15 RIFLGFCY30_N.B` has a gap
   2002-2006). IEF and TLT share a numerator, so they differ only by `sigma`. Roll-down left out
   (as in the card).
-- currency funds: the SPY/QQQ rule (trailing distribution yield minus `DGS3MO`): the trusts pay
+- currency funds: the SPY/QQQ rule (trailing distribution yield minus `H.15 RIFLGFCM03_N.B`): the trusts pay
   the foreign deposit rate, so this is foreign minus US short rate (Koijen et al.'s FX carry),
   floored at zero distributions when the foreign rate was at or below the fee.
 - commodity funds: **no carry**. The card's GLD rule (minus the bill, lease rate 0) gives every

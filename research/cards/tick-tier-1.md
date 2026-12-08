@@ -44,7 +44,7 @@ stock indices and currencies than on government bonds. A null here does not refu
 - Returns above bills, cash at the bill: pooled-2's series already are (bonds and FX in excess
   of the US bill or funded at the US rate; commodities spot with cash 0, as pooled-2). pooled-1's
   are total or price returns with cash at 0, so here each session's return is reduced by
-  position x the US 3-month bill (`DTB3`, last value on or before the previous session,
+  position x the US 3-month bill (`H.15 RIFSGFSM03_N.B`, last value on or before the previous session,
   calendar days / 365; `hold`: minus the full bill). The US bill is used for local-currency
   indices too (a convention, not a hedge); check: pooled-1's own cash at 0.
 

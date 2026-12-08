@@ -4,10 +4,13 @@
   (`rinvbfQvQd.xlsx`) and real output (`routputQvQd.xlsx`) -> `wide-61/phil/2026-12-07/`
   (W101's dose, as known).
 - P8 graph CSVs, today's series -> `wide-61/<P8>/2026-12-07/`: gross government investment
-  (`A782RC1Q027SBEA`, quarterly) and the government net capital stock (`K1GTOTL1ES000`, annual)
-  (W102's dose); private nonresidential fixed investment (`PNFI`), nominal GDP (`GDP`), the private
-  nonresidential net stock (`K1NTOTL1ES000`), real business fixed investment (`PNFIC1`) and real
-  GDP (`GDPC1`) (W101's shown cells).
+  (`BEA A782RC quarterly`, quarterly) and the government net capital stock (`BEA government net
+  capital stock annual`, annual)
+  (W102's dose); private nonresidential fixed investment (`BEA A008RC quarterly`), nominal GDP (`BEA
+  A191RC quarterly`), the private
+  nonresidential net stock (`BEA private nonresidential net capital stock annual`), real business
+  fixed investment (`BEA A008RX quarterly`) and real
+  GDP (`BEA A191RX quarterly`) (W101's shown cells).
 
 robots.txt read 2026-12-07: P8's host allows every agent except graph images and
 search pages (crawl delay 1 s); `www.philadelphiafed.org` disallows `/api/`, error pages and
@@ -26,7 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade.cache import cache_root, write_once  # noqa: E402
 
@@ -40,13 +43,13 @@ PHIL_URL = (
 PHIL_FILES = ("rinvbfQvQd.xlsx", "routputQvQd.xlsx")
 P8_URL = "https://p8.invalid/graph.csv?id={sid}"
 P8_IDS = (
-    "A782RC1Q027SBEA",
-    "K1GTOTL1ES000",
-    "PNFI",
-    "GDP",
-    "K1NTOTL1ES000",
-    "PNFIC1",
-    "GDPC1",
+    "BEA A782RC quarterly",
+    "BEA government net capital stock annual",
+    "BEA A008RC quarterly",
+    "BEA A191RC quarterly",
+    "BEA private nonresidential net capital stock annual",
+    "BEA A008RX quarterly",
+    "BEA A191RX quarterly",
 )
 AGENT = "research-script"  # generic; the Philadelphia Fed answers it, P8 takes curl's default
 
@@ -76,7 +79,7 @@ def main() -> None:  # pragma: no cover - network
     for name in PHIL_FILES:
         _once(root, f"{PHIL_DIR}/{name}", PHIL_URL.format(name=name), AGENT, 2.0)
     for sid in P8_IDS:
-        _once(root, f"{P8_DIR}/{sid}.csv", P8_URL.format(sid=sid), None, 1.5)
+        _once(root, p8path(f"{P8_DIR}/{sid}.csv"), P8_URL.format(sid=p8_id(sid)), None, 1.5)
 
 
 if __name__ == "__main__":

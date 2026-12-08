@@ -160,10 +160,10 @@ chop, stock-bond +).
 
 **1970s-style co-falls (description only, if the data reach).** DBC starts in 2006. For
 1962-2005 the cache has US stocks (Fama-French market and T-bill, monthly) and the 10-year
-Treasury yield (P8 DGS10, daily from 1962); a 10-year bond's monthly return is approximated
+Treasury yield (P8 H.15 RIFLGFCY10_N.B, daily from 1962); a 10-year bond's monthly return is approximated
 from the yield (carry plus duration times the yield change, duration from the yield, par
 bond). The commodity side needs a long series: the S&P GSCI is not free, so the proxy is
-P8's producer price index for all commodities (PPIACO, keyless graph CSV), a spot price
+P8's producer price index for all commodities (BLS WPU00000000, keyless graph CSV), a spot price
 index without roll yield or collateral (it is not what DBC earns). Gold (monthly, cache) as a
 second proxy. Same gate monthly (12-month stock and bond returns both at or below zero), same
 DBC trend condition on the proxy. Reported: months open, the proxy's mean return in them

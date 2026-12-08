@@ -51,7 +51,7 @@ overlap (a 1-month outcome on the same rows); (e) shift sets inside and beyond t
 ## Data and code
 
 No download. The cloud cache as wide-49 left it (fetched 2026-12-07): French factors, P8 vintage
-`INDPRO` vintages, P8 vintage `REVOLSL` vintages. Code `research/lib/shiftwave1.py` (pure
+`G.17 IP.B50001.S` vintages, P8 vintage `G.19 DTCTLR.M` vintages. Code `research/lib/shiftwave1.py` (pure
 functions plus a run script; imports `wide49`, `wide28`, `wide32`, `gatenull2`), offline tests
 `tests/test_shiftwave1.py`, pushed before the first run.
 
