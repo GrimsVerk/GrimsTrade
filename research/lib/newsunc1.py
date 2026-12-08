@@ -10,7 +10,7 @@ Shown only: the legacy sheet's copy of the news index, the Overall EMV tracker (
 SF Fed daily news sentiment index as a monthly mean (lexicon fixed after most of the sample).
 
 The gate code (`Gate`, `run_gate`, `cell`, `result_block`, `dose_head`) is wide55's, copied
-without wide55's top-level `macro` / `wide53` imports (fred-exit-1, section 5: no lane runs a
+without wide55's top-level `macro` / `wide53` imports (p8-exit-1, section 5: no lane runs a
 quarantined module). Only cached files are read (`snaps.DW3_EPU_PIN`, `snaps.DW3_SFFED_PIN`,
 `snaps.FRENCH_PIN`); no network.
 
@@ -391,7 +391,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         "(`Main News Index`, CC BY 4.0; cite Baker, Bloom and Davis 2016 and "
         "www.PolicyUncertainty.com), EMV (Baker, Bloom, Davis and Kost 2019), SF Fed Daily News "
         "Sentiment Index (Shapiro, Sudhof and Wilson; Buckman et al. 2020), cached French factors. "
-        "No Yahoo file, no FRED / ALFRED file, no network.", "",
+        "No Yahoo file, no P8 file, no network.", "",
         "## Dry run (as pushed before the real run)", "", *[f"- {x}" for x in head], "",
         "## Gate", "", *[f"- {x}" for x in result_block(g, r)], "",
         "## Shown cells (not gating)", "", *[f"- {x}" for x in cells], "",

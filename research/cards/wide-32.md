@@ -2,18 +2,18 @@
 
 Lane wide-32, written 2026-12-02 (about 12:40 UTC), **before any dose or return was computed for
 this rule** (card pushed first; the commit time is in git). Field: household finance (consumer
-credit). Reopens wide-30's parked Q2 `card-credit` (scored 4, parked because FRED was not
+credit). Reopens wide-30's parked Q2 `card-credit` (scored 4, parked because P8 was not
 reached from that lane's script). Gate **W51** (W48-W49 are wide-31's, W50 patent-gate-1's),
 replication **R51** fixed below.
 
 ## What was seen before this card (disclosed)
 
-- `fred.stlouisfed.org/robots.txt` and `alfred.stlouisfed.org/robots.txt` (read 2026-12-02;
-  `alfredgraph.csv` and `/series` are allowed; crawl delays 1 s and 2 s).
-- ALFRED's series page for `REVOLSL` (revolving consumer credit owned and securitized, G.19,
+- P8's robots.txt and P8's robots.txt (read 2026-12-02;
+  P8's vintage CSV and `/series` are allowed; crawl delays 1 s and 2 s).
+- P8's vintage series page for `REVOLSL` (revolving consumer credit owned and securitized, G.19,
   seasonally adjusted, monthly from 1968-01): **the real-time period starts 1996-12-06**; the
   units changed from millions to billions of dollars on 2025-02-06.
-- One test request of `alfredgraph.csv` with three vintage dates in one call (1996-12-06,
+- One test request of P8's vintage CSV with three vintage dates in one call (1996-12-06,
   1997-01-31, 2010-06-30), to check the format: the first rows (1968-01, 1968-02) and the last
   rows of the 2010 vintage (2010-02 .. 2010-04) were printed. No growth, dose or statistic was
   computed; no return was read.
@@ -41,7 +41,7 @@ placebo family uses earlier doses only.
 
 ## Data (keyless) and dating
 
-- **ALFRED `REVOLSL` vintages** (`alfred.stlouisfed.org/graph/alfredgraph.csv`, several vintage
+- **P8 vintage `REVOLSL` vintages** (P8's host, several vintage
   dates per request, at least 2 s apart). For each decision month e from **1996-12** to
   **2025-10**, the vintage v(e) is the series as known on the **last calendar day of e**.
   L(e) = the last observation month in v(e) (G.19 publishes month L about five weeks after it

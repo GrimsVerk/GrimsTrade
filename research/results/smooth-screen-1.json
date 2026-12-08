@@ -2992,7 +2992,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED DGS2 month-end"
+   "note": "P8 vintage DGS2 month-end"
   },
   {
    "group": "data-long-3",
@@ -3029,7 +3029,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DGS5 month-end"
+   "note": "P8 vintage DGS5 month-end"
   },
   {
    "group": "data-long-3",
@@ -3066,7 +3066,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DGS10 month-end"
+   "note": "P8 vintage DGS10 month-end"
   },
   {
    "group": "data-long-3",
@@ -3103,7 +3103,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DGS30 month-end"
+   "note": "P8 vintage DGS30 month-end"
   },
   {
    "group": "data-long-3",
@@ -3152,7 +3152,7 @@
     "3a",
     "3b"
    ],
-   "note": "ALFRED GS10 (monthly average); averaged"
+   "note": "P8 vintage GS10 (monthly average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3191,7 +3191,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01JPM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01JPM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3230,7 +3230,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01GBM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01GBM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3267,7 +3267,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED IRLTLT01CHM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01CHM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3306,7 +3306,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01CAM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01CAM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3345,7 +3345,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01DEM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01DEM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3384,7 +3384,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01AUM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01AUM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3423,7 +3423,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01NZM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01NZM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3462,7 +3462,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01SEM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01SEM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3501,7 +3501,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED IRLTLT01NOM156N (publisher A, average); averaged"
+   "note": "P8 vintage IRLTLT01NOM156N (publisher A, average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3538,7 +3538,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXJPUS"
+   "note": "P8 vintage DEXJPUS"
   },
   {
    "group": "data-long-3",
@@ -3575,7 +3575,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXUSUK"
+   "note": "P8 vintage DEXUSUK"
   },
   {
    "group": "data-long-3",
@@ -3612,7 +3612,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXSZUS"
+   "note": "P8 vintage DEXSZUS"
   },
   {
    "group": "data-long-3",
@@ -3649,7 +3649,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXCAUS"
+   "note": "P8 vintage DEXCAUS"
   },
   {
    "group": "data-long-3",
@@ -3688,7 +3688,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED EXGEUS+DEXUSEU; averaged"
+   "note": "P8 vintage EXGEUS+DEXUSEU; averaged"
   },
   {
    "group": "data-long-3",
@@ -3725,7 +3725,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXUSAL"
+   "note": "P8 vintage DEXUSAL"
   },
   {
    "group": "data-long-3",
@@ -3762,7 +3762,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXUSNZ"
+   "note": "P8 vintage DEXUSNZ"
   },
   {
    "group": "data-long-3",
@@ -3799,7 +3799,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXSDUS"
+   "note": "P8 vintage DEXSDUS"
   },
   {
    "group": "data-long-3",
@@ -3836,7 +3836,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED DEXNOUS"
+   "note": "P8 vintage DEXNOUS"
   },
   {
    "group": "data-long-3",
@@ -3878,7 +3878,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED PPIACO (BLS PPI)"
+   "note": "P8 vintage PPIACO (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -3917,7 +3917,7 @@
    "flags": [
     "3a"
    ],
-   "note": "ALFRED WPU01 (BLS PPI)"
+   "note": "P8 vintage WPU01 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -3957,7 +3957,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU012 (BLS PPI)"
+   "note": "P8 vintage WPU012 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -3994,7 +3994,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED WPU0121 (BLS PPI)"
+   "note": "P8 vintage WPU0121 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4031,7 +4031,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "ALFRED WPU013 (BLS PPI)"
+   "note": "P8 vintage WPU013 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4070,7 +4070,7 @@
    "flags": [
     "2"
    ],
-   "note": "ALFRED WPU051 (BLS PPI)"
+   "note": "P8 vintage WPU051 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4109,7 +4109,7 @@
    "flags": [
     "2"
    ],
-   "note": "ALFRED WPU0531 (BLS PPI)"
+   "note": "P8 vintage WPU0531 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4149,7 +4149,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU0561 (BLS PPI)"
+   "note": "P8 vintage WPU0561 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4192,7 +4192,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU10 (BLS PPI)"
+   "note": "P8 vintage WPU10 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4235,7 +4235,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU101 (BLS PPI)"
+   "note": "P8 vintage WPU101 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4277,7 +4277,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU102 (BLS PPI)"
+   "note": "P8 vintage WPU102 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4317,7 +4317,7 @@
     "2",
     "3a"
    ],
-   "note": "ALFRED WPU1022 (BLS PPI)"
+   "note": "P8 vintage WPU1022 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4356,7 +4356,7 @@
    "flags": [
     "2"
    ],
-   "note": "ALFRED WTISPLC; averaged"
+   "note": "P8 vintage WTISPLC; averaged"
   },
   {
    "group": "PPI",
@@ -4401,7 +4401,7 @@
    "note": "BLS mid-month point price"
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DCOILWTICO WTI daily",
    "freq": "D",
    "kind": "price",
@@ -4438,7 +4438,7 @@
    "note": ""
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DGS10 daily (level)",
    "freq": "D",
    "kind": "yield",
@@ -4477,7 +4477,7 @@
    "note": ""
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DEXJPUS daily (level)",
    "freq": "D",
    "kind": "price",
@@ -4516,7 +4516,7 @@
    "note": ""
   },
   {
-   "group": "ALFRED",
+   "group": "P8 vintage",
    "series": "DEXUSUK daily (level)",
    "freq": "D",
    "kind": "price",

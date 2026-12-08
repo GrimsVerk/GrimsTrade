@@ -25,7 +25,7 @@ root is `research/macro.local.json` (git-ignored, copy the `.example`) or GRIMST
   value-weight market and B/M, E/P, CE/P, D/P sorted portfolios from 1975, plus annual
   value-weight averages of B/M, E/P, CE/P and dividend yield). The files run past the train
   window; the parser cuts at 2025-10.
-- ALFRED vintage 2025-11-10: US CPI (BLS, public domain), publisher A CPI (cross-check) and
+- P8 vintage 2025-11-10: US CPI (BLS, public domain), publisher A CPI (cross-check) and
   publisher A share price indices.
 """
 
@@ -38,6 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import long_x_fetch as lxf  # noqa: E402
+from snaps import p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -58,7 +59,7 @@ JST = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx"
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{f}"
 FRENCH_FILES = ["F-F_International_Countries.zip", "F-F_International_Countries_Wout_Div.zip"]
 
-# publisher A CPI (ISO3 ids on FRED; AU and NZ are quarterly) and share price indices
+# publisher A CPI (ISO3 ids on P8; AU and NZ are quarterly) and share price indices
 MEI_CPI = [
     "GBRCPIALLMINMEI", "JPNCPIALLMINMEI", "CHECPIALLMINMEI", "CANCPIALLMINMEI",
     "DEUCPIALLMINMEI", "AUSCPIALLQINMEI", "NZLCPIALLQINMEI", "SWECPIALLMINMEI",
@@ -67,20 +68,20 @@ MEI_CPI = [
 SHARES = [
     f"SPASTT01{c}M661N" for c in ("US", "JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO")
 ]
-ALFRED_IDS = ["CPIAUCNS", *MEI_CPI, *SHARES]
+P8V_IDS = ["CPIAUCNS", *MEI_CPI, *SHARES]
 
 
 def plan() -> list[tuple[str, str]]:
     out = [(f"{DIR}/{rel}", url) for rel, url in BIS_FILES.items()]
     out += [(f"{DIR}/french/{SNAP}/{f}", FRENCH.format(f=f)) for f in FRENCH_FILES]
     out += [
-        (f"{DIR}/alfred/{VINTAGE}/{s}.csv", lxf.ALFRED.format(id=s, v=VINTAGE)) for s in ALFRED_IDS
+        (p8path(f"{DIR}/<P8V>/{VINTAGE}/{s}.csv"), lxf.P8V.format(id=s, v=VINTAGE)) for s in P8V_IDS
     ]
     return out
 
 
 def _looks_right(rel: str, data: bytes) -> bool:
-    if rel.endswith(".csv") and "/alfred/" in rel:
+    if rel.endswith(".csv") and p8path("/<P8V>/") in rel:
         return data.startswith(b"observation_date")
     if rel.endswith(".csv"):
         return data.startswith(b"FREQ,REF_AREA")

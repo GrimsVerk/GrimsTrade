@@ -11,7 +11,7 @@ strategies. Train only: no dose month after 2025-08, French data read to 2025-10
   Kost 2019, and www.PolicyUncertainty.com), SF Fed Daily News Sentiment Index
   (`snaps.DW3_SFFED_PIN`; cite Shapiro, Sudhof and Wilson; Buckman, Shapiro, Sudhof and Wilson
   2020); French factors (`snaps.FRENCH_PIN`). **No Yahoo file and no request to any Yahoo host;
-  no FRED or ALFRED file**; no module from fred-exit-1's section 5 list was run or imported (the
+  no P8 file**; no module from p8-exit-1's section 5 list was run or imported (the
   gate code of `wide55` was copied into `research/lib/newsunc1.py` without its top-level `macro`
   and `wide53` imports). Only statistics of the data are reported; no rows.
 - Card [`cards/news-uncertainty-1.md`](cards/news-uncertainty-1.md), pushed before any number

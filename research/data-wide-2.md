@@ -98,7 +98,7 @@ actually kept. Spans and counts are read from the files unless marked (doc).
 | 10 | publisher B via DBnomics | api.db.nomics.world/v22/series/publisher B/publisher B (indicators ENDA_XDC_USD_RATE, FIGB_PA, FPE_IX; monthly) | publisher B data free with attribution | monthly | (probe listing) FX for ~217 currencies 1950s-; 44 bond yields; 30 share indices | | **no: api.db.nomics.world robots.txt `Disallow: /`** (checked after four probe calls; those files are deleted) | | no (manual; or publisher B's own portal by hand) |
 | 11 | publisher A share prices (DSD_STES@DF_FINMARK) | publisher A's SDMX endpoint (own API); DBnomics mirror | publisher A CC BY 4.0 | monthly average | (probe listing) 47 countries, 1950-/55-/57- | | **no**: publisher A API Cloudflare 403; DBnomics robots disallow | | no (manual via publisher A's data explorer) |
 | 12 | Riksbank Historical Monetary Statistics of Sweden | riksbank.se/globalassets/media/forskning/monetar-statistik/volym2/volumeiich6stocksandbonds.xls ; volym1/volumeich6exchangerates1804_1914.xls ; volym-3/volumeiiich4bonds.xlsx | free, cite | stocks/bonds (doc: annual 1856-; frequency of the sheet not read), FX 1804-1914 | | | **no: robots.txt `Disallow: *.xls`**, which also matches `.xlsx` (no `$` anchor) | | no (manual). One .xlsx was fetched by mistake (annual issue volumes only) and is deleted |
-| 13 | FRED / ALFRED (mirror publisher D ch. IV, publisher A, many more) | fred.stlouisfed.org/graph/fredgraph.csv?id=... | mostly public domain | | | | no tonight: HTTP/2 reset then time-out from this machine | | no |
+| 13 | P8 (mirror publisher D ch. IV, publisher A, many more) | P8's host | mostly public domain | | | | no tonight: HTTP/2 reset then time-out from this machine | | no |
 | 14 | P9 (long EM index histories) | P9's monthly CSV endpoint | site terms | daily/monthly | | | no: TLS connection refused | | no |
 
 Paid or account-only (listed, not used):
@@ -216,7 +216,7 @@ allowed (total < 3 GB), with a loader in `research/lib/` and an offline test on 
   aggregate portfolios only (equal-weight and long/short), no single commodities.
 - 21:22 publisher D chapter pages read (its site allows it). **publisher D's data host's
   robots.txt is `Disallow: /` for every agent**: no scripted fetch of the .dat files from this
-  lane (manual download only). FRED and ALFRED (which mirror many publisher D series) reset the
+  lane (manual download only). P8 (which mirror many publisher D series) reset the
   connection from this machine tonight (HTTP/2 reset, then time-outs).
 - 21:25 P1 (P1's host, robots allow `/sites/default/files`, crawl delay 10 s, terms:
   academic research only, no redistribution, cite): St Petersburg and NYSE monthly indices,

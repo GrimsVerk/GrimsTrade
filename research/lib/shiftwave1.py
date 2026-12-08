@@ -374,7 +374,7 @@ def load() -> dict[str, Any]:  # pragma: no cover - needs the cache
     from wide28 import Spec, build, fit
 
     mkt, daily = w49.load_market()
-    vint = w49.load_vintages(w49.ALFRED_DIR, "INDPRO")
+    vint = w49.load_vintages(w49.P8V_DIR, "INDPRO")
     m0, m1 = mi(1926, 12), w49.ROWS[1]
     v, g, _ = w49.asknown(vint, m0, m1)
     dose = w49.dose_from(v)

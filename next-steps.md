@@ -25,9 +25,9 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 - Never: push to `main` or `paper-trail`, rewrite `main`, delete a lane branch (the tries
   register counts branches).
 - Public repo: no personal detail about the owner in files, commits or PR texts.
-- Data: never FRED or ALFRED (any host on `stlouisfed.org`, CSV or API; their terms forbid
+- Data: never P8 (any host on P8's host, CSV or API; their terms forbid
   caching). Take each series from its publisher; rule, publisher table and Limits lines in
-  `docs/data-sources.md`, "FRED and ALFRED" (fred-exit-1, DECISIONS 2026-12-08). Cached FRED files
+  `docs/data-sources.md`, "P8" (p8-exit-1, DECISIONS 2026-12-08). Cached P8 files
   are kept, not used: quarantined on disk (only a re-source checker reads them), never deleted.
 
 ## Needs the owner's hands
@@ -156,16 +156,16 @@ cached publisher D chapter page, no network); most wanted first.
    record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
    return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
 
-12. `bea/` BEA NIPA and fixed-asset tables (fred-resource-1): apps.bea.gov's robots.txt
+12. `bea/` BEA NIPA and fixed-asset tables (p8-resource-1): apps.bea.gov's robots.txt
    disallows scripts on the data paths (`/national/`), and the API needs a registered key. Save
    the "Download" CSVs of NIPA Tables 2.4.5 (PCE by type, monthly and annual: housing and
    utilities, PCE), 2.6 (personal income: wages and salaries, monthly), 1.1.5 and 1.1.6 (GDP,
    real GDP, quarterly), 5.3.5 and 5.3.6 (private nonresidential fixed investment) and 5.7.5
    (private inventories), plus Fixed Assets Table 4.1 (net stock, nonresidential), from
    `https://apps.bea.gov/iTable/` (read BEA's terms page first; public domain, cite BEA). Why:
-   re-source the BEA series the records took from FRED (wide-31 W48 / gate-null-4, wide-58 W95
-   W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined FRED copies; ids and records in
-   `research/fred-resource-1.md` section 2. Parked until there.
+   re-source the BEA series the records took from P8 (wide-31 W48 / gate-null-4, wide-58 W95
+   W96, wide-59 W97, wide-61 W101 W102) so they no longer rest on quarantined P8 copies; ids and records in
+   `research/p8-resource-1.md` section 2. Parked until there.
 13. `goethe-de/` (data-hunt-check-1, most valuable new item) German stock exchanges 1871-1914,
    "Historische Geld- und Kapitalmarktdatenbank" (Center for Financial Studies; licence CC BY-SA
    4.0, quoted in `research/data-hunt-check-1.md`). Nine files, about 7.7 MB, from the repository
@@ -336,7 +336,7 @@ w41-neg-1 (W41's negative side dead on JST 1921-1959, gate W41n; 111/29/41), #23
 ownvol-indep-1 (own-vol on independent pre-1927 stocks: not shown, not contradicted). SUMMARY
 night 6 covers through #231 (summary-11). Lead 3 stalled 00:20-08:10 UTC on an expired login
 (one review lost, no lane cut off). After 08:10 UTC (last weekly before the 09:00 reset) it merged
-#232 summary-11 (BAR regenerated: 4,555 tries, z 4.70), #233 patent-1 (item 7(a): FRED release 486
+#232 summary-11 (BAR regenerated: 4,555 tries, z 4.70), #233 patent-1 (item 7(a): P8 release 486
 answers scripts but has no as-known vintages; `patent-surge` stays parked), #234 gate-family-1
 (descriptive: 3 kill-only passes in 40 first gates is the card's "ordinary" band, P(>=3) 0.12 at a
 3% false-pass rate, 0.36-0.39 by the gates' own rank rules; all three passes are slow monthly US
@@ -346,7 +346,7 @@ doses, consistent with #207, post hoc) and #235 wide-29 (W46 `ipo-heat` fails, t
 CI-scope mypy clean), #239 gate-null-3 (descriptive: #207's proposed surrogate rule, not adopted,
 would have blocked 1 of the 3 replication-killed passes, W36, single seed; W32 and W45 pass it) and
 #240 wide-30 (W47 `payout-ratio` fails, t +0.80, rank 18/41; 114/29/45; Q2 `card-credit` parked,
-FRED not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #240
+P8 not reached). Lead 3 total: 13 PRs (#228-#240); SUMMARY covers through #240
 (summary-13, #243, covers #238-#240). No PR open, no lane running. Next lead: a short
 summary-13 for #238-#240, then new WIDER + DEEPER lanes from Lane queue items 3-4, 7 (b)-(c) and 8.
 
@@ -651,7 +651,7 @@ and 14.1% past abs 2):
 - WIDER (dk-bspec-1): R / G / GR cells on a second common-dose world design (joins common-dose-size-1's WIDER follow-up).
 - WIDER (wide-48): turnover on finer CES industries (1990 on) with the cycle control in the gate cell, carded as such (kill-only, short sample).
 - DEEPER (wide-48, method): card the cycle control in the gate cell for any macro dose with |corr| > 0.5 with employment growth in the dry run; W77's slopes flip sign with it.
-- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; FRED graph CSV bot-blocked today: try ALFRED or the BLS productivity API).
+- WIDER (wide-48): `goodwin-cycle` (Lotka-Volterra phase of labour share and employment, scored 4; P8 graph CSV bot-blocked today: try P8 vintage or the BLS productivity API).
 - WIDER (zc-widen-1): the uniformly zero-priced curve panel is now five countries (CA, CH, GB, US + JP bootstrapped, 10y legs from 1986-07): W76 `curve-carry` / W74's ACM TP on five, fresh card (S-null condition), knowing W74/W76.
 - WIDER (zc-widen-1): a pre-1986 zero panel for 2y-5y trades (US McCulloch-Kwon/GSW, GB BoE, JP bootstrapped from 1974-09): three countries, check if enough for a carry gate.
 - DEEPER (zc-widen-1): curve-trade sensitivity to the fitting method (US TNC vs GSW 10y-5y trade corr only 0.86 while levels agree to 0.9996): rerun W76's US leg on TNC as a descriptive check.
@@ -728,7 +728,7 @@ lane from now on: the desktop lead takes over the run. State:
   then: on a timeout cancel, re-run the failed job once.
 - Cloud data facts: the cloud lanes re-fetched their inputs on 2026-12-07 into a cloud cache
   (not the desktop's pinned snapshots; each record says so and reproduces one earlier number
-  first: W51 came out identical). FRED / ALFRED answer only `curl` with its default
+  first: W51 came out identical). P8 answer only `curl` with its default
   User-Agent. publisher D's data host's robots.txt disallows everything. Shiller's file was not
   reachable from the cloud.
 
@@ -764,13 +764,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   science, traffic flow, forestry, evolutionary game theory, epidemiology of information,
   immunology, acoustics, optics, central-bank linguistics), scored before any price; twelve are
   a tested mechanism in other words or fail a filter. **W80 `output-variability`** (as-known
-  variability of US industrial production, ALFRED vintages 1927 on, cycle control in the gate
+  variability of US industrial production, P8 vintages 1927 on, cycle control in the gate
   cell, French Mkt-RF m+2..m+13, 1,011 rows 1940-2024) **fails on the sign**: t -1.20, ranks
   41/41 shifted and 39/41 IAAFT. New mechanism by the card's call: 128 mechanisms, 79 gates,
   bar 0.10 / 128 = 0.00078 (127 if the lead counts it under W38's or W44's). W51's gate
   reproduced from re-fetched files first (t -0.416 against -0.42). Record
   `research/wide-49.md`. Do not redo W80 with other windows or horizons.
-- Cloud data facts found by wide-49 (2026-12-07): FRED and ALFRED answer `curl`'s default
+- Cloud data facts found by wide-49 (2026-12-07): P8 answer `curl`'s default
   User-Agent only; publisher D's data host is on the allowed list but its robots.txt disallows every
   agent (not fetched); Shiller's `ie_data.xls` is not reachable (`www.econ.yale.edu` resets,
   the file sits on blocked `img1.wsimg.com`); blocked by the proxy: `api.bls.gov`,
@@ -822,8 +822,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   anaesthesiology, naval architecture, pharmacodynamics, thermodynamics of computation), scored
   before any price, none gated; eight are a tested mechanism in other words or fail a filter.
 - Open follow-ups from wide-50 (not run; full text in the record):
-  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: FRED `A782RC1Q027SBEA` quarterly 1947 on and `K1GTOTL1ES000` annual 1925 on; ALFRED vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
-  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, FRED `BOGZ1FL104140006Q`, usable from 1952; ALFRED vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
+  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `A782RC1Q027SBEA` quarterly 1947 on and `K1GTOTL1ES000` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
+  - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 `BOGZ1FL104140006Q`, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
   - DEEPER (method): gates whose dose is a transform of a variable that stays in the regression (a kink, an interaction): the plain shifted family was tight and off-centre on W81 (SD 0.51, all 40 at or above -0.01), the pair-shifted one wider and off-centre too (SD 1.35, median +1.43); a planted-null size study with shift-wave-1's machinery, and the pair shift as the carded family for such gates.
   - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
 - Cloud data facts found by wide-50 (2026-12-07): blocked by the proxy: `coinmetrics.io` (the API host `community-api.coinmetrics.io` is reachable and has no robots.txt); the Philadelphia Fed's real-time workbooks and Livingston files are reachable (robots.txt disallows `/api/` and search only).
@@ -906,11 +906,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   plus W81), bar 0.10 / 130 = 0.00077; first written as 128 / 80 on the cloud's main. The
   reproduction could not run without a download: the gate's dose is the Philadelphia Fed
   real-time workbook `cumMvMd.xlsx` (manufacturing capacity utilisation, vintages 1979-08 on),
-  which is not in the desktop cache; FRED `TCU` feeds only shown cell 10, and the gate also
+  which is not in the desktop cache; P8 `TCU` feeds only shown cell 10, and the gate also
   reads `CUMFNS` (cell 9) and French files under `french/2026-12-07/` (the desktop has
   `french/2026-11-12/`, months to 2025-12). Nothing fetched; the record's cloud numbers stand.
   - Follow-up (lead's call, small): allow one fetch of `cumMvMd.xlsx` (about 1 MB; robots.txt
-    read by wide-50) plus FRED `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
+    read by wide-50) plus P8 `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
     re-run `research/lib/wide50.py` and compare `results/capacity-drop.md` with the record.
 - DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
   study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
@@ -990,7 +990,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (16 other indices plus ^BSESN as a check) before reading it, then stopped.
   - WIDER (reversal-3rd-1, low priority): only if wanted, a wider EM sample from publisher A
     share prices (47 countries from the 1950s) via a dated manual download from publisher A Data
-    Explorer (the API is behind a Cloudflare challenge, FRED unreachable from this machine).
+    Explorer (the API is behind a Cloudflare challenge, P8 unreachable from this machine).
 - DONE wide-53 (WIDER lane, PR #353): twelve mechanisms on when to hold or reduce risk from
   unused fields (hydraulics, nephrology, fisheries science, dendrochronology, fire science,
   volcanology, toxicology, entomology, aerodynamics, electrochemistry) plus wide-52's M3 and M7,
@@ -1055,7 +1055,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
 - [folded: summary-24] DONE yahoo-alt-1 (engineering survey, PR #363; `docs/yahoo-alternatives.md`; no runner change,
   no try logged): keyless alternatives for what the runner takes from Yahoo. Bill rate: the
-  Treasury CSV (public domain, robots allow) can be primary, Fed H.15 as fallback; FRED's terms
+  Treasury CSV (public domain, robots allow) can be primary, Fed H.15 as fallback; P8's terms
   forbid scraping and storing. Daily bars, distributions, hourly bars: no keyless source that
   robots.txt and the terms allow and a script can reach (P9, api.nasdaq.com, WSJ robots-
   disallowed; P10 blocks scripts; iShares terms forbid robots; SSGA xlsx covers SPY only).
@@ -1068,12 +1068,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     row, but the runner requested it on 4 of the 8 runs 2026-11-30 to 2026-12-07, 4 requests);
     Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch. (P9
     removal and the bill rate: built in eng-runner-1, below; the intraday switch stays open.)
-  - AGENTS (decided by the agents 2026-12-07: FRED / ALFRED exit, queued as a lane. Was: OWNER (summary-24,
-    from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
-    "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
+  - AGENTS (decided by the agents 2026-12-07: P8 exit, queued as a lane. Was: OWNER (summary-24,
+    from yahoo-alt-1's P8 row)): P8 terms forbid scraping and to
+    "store, cache, or archive" their content, while research lanes cache P8 vintages (e.g.
     W90's CPI): keep that use or not.
-    **Done by fred-exit-1 (PR #406, DECISIONS 2026-12-08)**: FRED/ALFRED retired, no code requests
-    them, cached FRED files kept, not used (quarantined on disk; see the fred-exit-1 entry under
+    **Done by p8-exit-1 (PR #406, DECISIONS 2026-12-08)**: P8 retired, no code requests
+    them, cached P8 files kept, not used (quarantined on disk; see the p8-exit-1 entry under
     "Desktop lead 2026-12-07").
   - IN PR #403 (eng-divwire-1; DONE once merged: the next daily run stores it through
     `corrections/dividends.csv`, figure confirmed on the issuer page, fetch list item 11). CHECK (yahoo-alt-1): the record lacks TLT's 2026-12-01 ex-date (issuer lists 0.325283) after
@@ -1342,14 +1342,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   return): t -1.05 (wrong sign), ranks 36/41 shifted and 29/41 phase. W96 `wage-cover` (wage and
   salary disbursements over PCE, ten-year detrend, a labour-share / operating-leverage premium ->
   US Mkt-RF next month): t -0.00, ranks 20/41 shifted and 24/41 IAAFT. Downloads 5.6 MB (publisher B
-  SDMX, keyless; FRED). Counting proposal: W95 under W23's, W96 new (lead decides); as proposed
+  SDMX, keyless; P8). Counting proposal: W95 under W23's, W96 new (lead decides); as proposed
   134 mechanisms, 94 gates, bar 0.00075. wide-56's M4 `vault-flow` follow-up is done.
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W95 counted
     under W23's mechanism (official reserve managers' flow pressure on a reserve asset, as W89);
     W96 counted new (labour-share / operating-leverage premium). On main after #370: 134
     mechanisms, 29 tested by a strategy, 94 gates, five kill-only passes, bar 0.10 / 134 =
     0.00075.
-  - WIDER (wide-58, low priority): W96 as known, from ALFRED vintages of A576RC1 and PCE (the
+  - WIDER (wide-58, low priority): W96 as known, from P8 vintages of A576RC1 and PCE (the
     vintage caveat only; not a redo of the gate's choices).
 
 - [folded: summary-26] DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
@@ -1480,10 +1480,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-27] DONE eng-pins-2 (engineering, Lane queue 5 (g) follow-up after eng-pins-1; no try logged):
   21 more pins in `research/lib/snaps.py`: the other shared folders read at a fixed date
   (`PHILLY_SPF_PIN`, `FED_H41_PIN`, `DATAHUB_GOLD_PIN`, `DAMODARAN_PIN`, `COINMETRICS_PIN`,
-  `snaps.p10_ratio`, `TREASURY_DTS_PIN`, `ECB_PIN`, `FRED_DGS10_PIN`, `FRENCH_GSY_PIN`) and the lane
+  `snaps.p10_ratio`, `TREASURY_DTS_PIN`, `ECB_PIN`, `P8_DGS10_PIN`, `FRENCH_GSY_PIN`) and the lane
   folders that other lanes read (`DATA_LONG3_*`, `DATA_LONG4_*`, `DATA_WIDE1_USGS_PIN`,
-  `snaps.p1_file`, `INSURE2_RAW_PIN`, `CORP_CREDIT_ALFRED_PIN`, `HOUSE_PRICE_ALFRED_PIN`,
-  `HH_CREDIT_FRED_PIN`, `PARKED_GATES_CLIMDIV_PIN`); 36 research modules use them. Pure refactor:
+  `snaps.p1_file`, `INSURE2_RAW_PIN`, `CORP_CREDIT_P8V_PIN`, `HOUSE_PRICE_P8V_PIN`,
+  `HH_CREDIT_P8_PIN`, `PARKED_GATES_CLIMDIV_PIN`); 36 research modules use them. Pure refactor:
   all 36 module ASTs equal old once pins are inlined and path joins flattened, and cached-data
   readers (`long_check.damodaran`, `onchain.load`, `halving2_core.load_rows`) hash the same; no
   `src/` change (no runner path is dated). `tests/test_cache_picks.py` now builds its patterns
@@ -1541,7 +1541,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-27] DONE wide-59 (WIDER, PR #387; `research/wide-59.md`): housing as consumption and as
   construction, nine candidates screened on data and look-ahead before any number; two gated,
   both dead. W97 `shelter-share` (housing share of PCE, Piazzesi-Schneider-Tuzel composition
-  risk, annual FRED, today's vintage): t -1.42 with the predicted sign, but rank 41/41 shifted (all
+  risk, annual P8, today's vintage): t -1.42 with the predicted sign, but rank 41/41 shifted (all
   40 earlier calendars more negative) and 4/41 phase; detrended, quarterly and 2002-2025 cells
   have the other sign. W98 `starts-gap` (housing starts as known, Philadelphia Fed RTDSM
   vintages, against their own ten years): t -0.17, ranks 36/41 and 15/41. Downloads 1.8 MB.
@@ -1673,14 +1673,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   RTDSM quarterly vintages, against its own ten years; Cochrane 1991 q-theory, predicted b < 0):
   t -0.54, ranks 31/41 shifted and 17/41 phase; halves +1.88 / -2.84 (post hoc: sign flips);
   Cochrane's level on today's data -1.42 (shown only). W102 `public-capital` (government
-  investment over the prior year's government stock, FRED revised; Belo and Yu 2013, predicted
+  investment over the prior year's government stock, P8 revised; Belo and Yu 2013, predicted
   b > 0): t -0.05, ranks 4/41 shifted (narrow, all-negative null) and 18/41 IAAFT; 2011-2025
   -1.60. Downloads 0.5 MB. Card's counting proposal: W101 under W48's mechanism, W102 new.
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W101 counted
     under W48's mechanism (q-theory investment); W102 counted new (public capital, Belo and Yu
     2013). On main after #387 (135 mechanisms, 96 gates): 136 mechanisms, 29 tested by a
     strategy, 98 gates, five kill-only passes, bar 0.10 / 136 = 0.00074. W102's dose came from
-    FRED; lane fred-exit-1 (owner rule 2026-12-07) may re-source it from primary BEA tables, the
+    P8; lane p8-exit-1 (owner rule 2026-12-07) may re-source it from primary BEA tables, the
     verdict is not expected to change.
   - No WIDER follow-up in this pool: the physical side is close to spent for single-series US
     gates (most meters are W36's or W48's). A cross-country investment-rate panel only if a lead
@@ -1691,7 +1691,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   one entry: the GitHub "Automatically delete head branches" setting); every technical item put
   to the owner re-labelled "decided by the agents 2026-12-07" in place, with the lane doing it
   (eng-runner-1 #395, eng-ownvol-1 #396, data-exit-1, eng-divcheck-3 #384, the queued divcheck
-  wiring and FRED exit); P1 blockers struck (Lane queue 1, 2, 3(a), 8(b)), P1 lanes queued
+  wiring and P8 exit); P1 blockers struck (Lane queue 1, 2, 3(a), 8(b)), P1 lanes queued
   (no browser download needed for them); `insider-tell` and `strike-idleness` unparked (project
   contact from the private folder); manual-download items marked as fetched by the CoS browser
   agent; new "## Fetch list for the CoS browser agent" (8 items with URL, file and why; Riksbank,
@@ -1721,10 +1721,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
   two gated. W99 `bank-safe-share` (H.8 Treasury and agency securities / bank credit against its
   own ten years, predicted b > 0): **kill-only pass, unreplicated**: t +2.71, rank 1/41 shifted
-  and 1/41 IAAFT; as known (ALFRED 2000-) +2.87; but the 2009 regime line flags the easy side and,
+  and 1/41 IAAFT; as known (P8 vintage 2000-) +2.87; but the 2009 regime line flags the easy side and,
   post hoc, 1965-2008 t +2.41 against 2009-2025 t -1.77. W100 `noncore-funding` (large time
   deposits plus borrowings over deposits plus borrowings, Hahm-Shin-Shin): dead, t -1.44, ranks
-  16/41 and 5/41. Downloads 8.6 MB (FRED, ALFRED). Card's counting proposal: W99 new
+  16/41 and 5/41. Downloads 8.6 MB (P8, its vintage archive). Card's counting proposal: W99 new
   (intermediary balance-sheet quantities), W100 under W99's mechanism; reviewer option W39's.
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W99 counted
     new (intermediary risk appetite read from bank portfolio composition); W100 under W99's
@@ -1754,8 +1754,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     counts toward N; F2 not waived; not retroactive. "Text channel dead (W34)" read as "one weak
     test (W34)" (note appended to `research/panic-words-1.md`). Queued in this order:
   - WIDER (inputs-map-1, queue 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day
-    change of the 2-year yield (primary source: US Treasury daily par yield curve, not FRED DGS2,
-    which lane fred-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
+    change of the 2-year yield (primary source: US Treasury daily par yield curve, not P8 DGS2,
+    which lane p8-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
     `derived/survey-2/fomc.csv` (drop 2025-12-10, held-out year); kill-only.
   - WIDER (inputs-map-1, queue 2): `money-growth-gate`: real M2 growth as known, 1959-1993
     gating; JST money panel as replication.
@@ -1858,8 +1858,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     wide-62 (#394; 137 mechanisms, 102 gates): 137 mechanisms, 29 tested by a strategy, 103
     gates, bar 0.10 / 137 = 0.00073. The post-2008
     Canadian result (t +2.84) is noted only, no lane (searching after a fail). The publisher B bill came
-    from FRED (the raw-return check without the bill gives t +0.29, so the verdict does not hinge
-    on it); fred-exit-1 (#406) added `r99_fetch.py`'s guard and lists `r99-1/fred/` in its
+    from P8 (the raw-return check without the bill gives t +0.29, so the verdict does not hinge
+    on it); p8-exit-1 (#406) added `r99_fetch.py`'s guard and lists `r99-1/<P8>/` in its
     quarantine inventory (kept, not used).
   - Follow-ups: none for W99 (dead; do not redo R99 with other countries or variants). Data note
     for later lanes: Bank of Canada Valet and the BoJ API (keyless since Feb 2026) are screened
@@ -1976,13 +1976,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Board's H.6 numbers; French Mkt-RF of m+2; predicted b > 0): t +0.08, ranks 10/41 shifted and
   25/41 IAAFT: FAIL. R106 (JST broad money, 15 countries other than the US, outcome t+2): t -1.09,
   wrong sign, rank 32/41: clean kill. Real time cannot reach the sketch's 1959-1993 gating years
-  (first usable vintage 1973Q1); those years are shown cells only. No FRED / ALFRED file
-  (fred-exit-1); download 0.72 MB. Card's counting: W106 new, R106 no gate (reviewer options
+  (first usable vintage 1973Q1); those years are shown cells only. No P8 file
+  (p8-exit-1); download 0.72 MB. Card's counting: W106 new, R106 no gate (reviewer options
   W99's or W51's).
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the
     Philadelphia Fed Real-Time Data Set is an allowed vintage source (its own product under its
     own terms, "may be used for informational, educational, and research purposes only"; not
-    FRED content); W106 counted new (money growth as a priced liquidity state; distinct from
+    P8 content); W106 counted new (money growth as a priced liquidity state; distinct from
     W99's bank-portfolio composition and W51's credit cycles); R106 counts as one gate, as R64
     and R99. On main after #405 (R99; 137 / 103): 138 mechanisms, 29 tested by a strategy, 105
     gates, six kill-only passes, all six killed by their replications, bar 0.10 / 138 = 0.00072
@@ -2031,39 +2031,39 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
     -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
     (bond time-series momentum's class, mostly spent).
-- DONE fred-exit-1 (data compliance, PR #406; `research/fred-exit-1.md`, card
-  `research/cards/fred-exit-1.md`; DECISIONS 2026-12-08; no try logged, counts unchanged): **FRED
-  and ALFRED are retired.** Their terms (https://fred.stlouisfed.org/legal/) forbid storing or
-  caching FRED content without written consent, for the CSVs and the keyed API alike; robots.txt
-  allows the CSVs, so robots was never the issue. The live runner never used FRED (bill rate:
-  #395). Every old fetcher now calls `research/lib/fredexit.refuse` first (test-locked; new code
-  naming a FRED host fails `tests/test_fredexit.py`); `scripts/backfill/fred.py` and the FRED plans
-  in `small.py` are gone. Inventory: about 1,000 FRED-origin files (76 MB, 25 cache folders)
+- DONE p8-exit-1 (data compliance, PR #406; `research/p8-exit-1.md`, card
+  `research/cards/p8-exit-1.md`; DECISIONS 2026-12-08; no try logged, counts unchanged): **P8
+  and P8 vintage are retired.** Their terms (P8's terms page) forbid storing or
+  caching P8 content without written consent, for the CSVs and the keyed API alike; robots.txt
+  allows the CSVs, so robots was never the issue. The live runner never used P8 (bill rate:
+  #395). Every old fetcher now calls `research/lib/p8exit.refuse` first (test-locked; new code
+  naming a P8 host fails `tests/test_p8exit.py`); `scripts/backfill/<P8 backfill>.py` and the P8 plans
+  in `small.py` are gone. Inventory: about 1,000 P8-origin files (76 MB, 25 cache folders)
   feeding about forty records; third-party series among them (BIS, publishers A-D,
   Eurostat, publishers E-G) are flagged. New loader `research/lib/fedh15.py` (Board's
-  H.15 release zip): all 22 cached FRED copies of H.15 series equal it on every day. Cached FRED
+  H.15 release zip): all 22 cached P8 copies of H.15 series equal it on every day. Cached P8
   files: **kept, not used** (owner's rule 2026-12-08, "never delete data", cancels the deletion
   first planned by the lane for 2026-12-31 and then by the lead for 2026-12-10): quarantined on
   disk from merge, with everything derived from them; no code reads them except a re-source
   checker comparing a replacement with the cached copy; no fetch, no new gate, replication or
   re-run on them. Verdicts stand as historical records (no re-scoring). W99 is dead already (R99
-  failed, #405); its verdict rested on FRED-held H.8 and ALFRED copies; no W99 re-run.
-  - CODE (fred-exit-1, first): the quarantine gate in code: a `fredexit` check at each read site
-    of a FRED-origin folder that raises outside the re-source checker (about thirty read sites;
-    reader list and quarantine inventory in `research/fred-exit-1.md` section 6; `macro.py` alone
+  failed, #405); its verdict rested on P8-held H.8 and P8 vintage copies; no W99 re-run.
+  - CODE (p8-exit-1, first): the quarantine gate in code: a `p8exit` check at each read site
+    of a P8-origin folder that raises outside the re-source checker (about thirty read sites;
+    reader list and quarantine inventory in `research/p8-exit-1.md` section 6; `macro.py` alone
     covers about ninety importers). Until it lands, no lane runs a module from that list.
-  - DEEPER (fred-exit-1): swap `long_x`'s H.15 series to `fedh15` (truncate at 2025-11-07) and its
+  - DEEPER (p8-exit-1): swap `long_x`'s H.15 series to `fedh15` (truncate at 2025-11-07) and its
     H.10 FX series to the Board's H.10 file; re-source W33 (Z.1 release zip) and re-run it; H.8
     for W100; G.17/G.19 current values for W80/W81/W51.
-  - WIDER (fred-exit-1): BEA, Census, Labor Department, EIA and BLS replacements for W48, W61,
+  - WIDER (p8-exit-1): BEA, Census, Labor Department, EIA and BLS replacements for W48, W61,
     W95-W98, W101, W102, R32 (BLS reads the contact from `<private_dir>/contact.toml`, which
     exists; a lane worktree needs an absolute `private_dir` in its own `local.toml`); third-party
     publishers (BIS, publishers A-D, Eurostat) only after reading their terms, with a look
-    at whether their revision archives can stand in for ALFRED vintages (W53-W56, W73, W80).
-  - CODE (fred-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users (no free
+    at whether their revision archives can stand in for P8 vintages (W53-W56, W73, W80).
+  - CODE (p8-exit-1): drop BAA10Y, AAA10Y, VIXCLS, UMCSENT from `macro.py` users (no free
     publisher route known; P10's own VIX file is cached under `p10/`).
-  - NOTES (fred-exit-1, summary lane): records whose FRED inputs are not re-sourced get an
-    appended dated note "inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not
+  - NOTES (p8-exit-1, summary lane): records whose P8 inputs are not re-sourced get an
+    appended dated note "inputs are P8 copies quarantined under p8-exit-1 (kept, not
     used); not re-run". Nothing is deleted.
 
 - DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
@@ -2074,7 +2074,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Eras 1927-1984 +1.04, 1985-2012 (Brogaard-Detzel's years) +2.70, 2013-2025 +1.53; 12 months
   +1.23; 2009 regime FLAG (easy side). Shown only: EMV (fails F2) +1.67; SF Fed sentiment
   (lexicon built after most of the sample) +0.49, -1.27 after 2017. Cached files only, no network,
-  no FRED / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
+  no P8 / Yahoo. Card's counting: W111 new (139 / 106 / 0.00072 as proposed; reviewer options
   W34's or W24's): the lead decides.
   - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W111 counted
     under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
@@ -2432,7 +2432,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE names-to-ids-1 (engineering and records, no try logged; owner data rule 3 of 2026-12-08):
   in the current tree (history untouched) every name, host, URL, file name and folder of the
   private datasets P1, P2, P7, P9, P10, P11 and publishers A-G (P12-P18, the letters as in
-  fred-resource-1) is replaced by its id; never-used paid vendors are "a paid vendor" / "a
+  p8-resource-1) is replaced by its id; never-used paid vendors are "a paid vendor" / "a
   commercial database"; JST's source note is generic. Private folders, file names and hosts now
   come from `<private_dir>/datasets.toml` through the new `grimstrade.privdata` (sections P1, P2,
   P10, P13, P15; `snaps.p1_file`, `snaps.p10_index`, `snaps.p10_ratio`, `snaps.p10_folder`,
@@ -2444,29 +2444,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `p10-<index>@insure3`; one `note` row in `tries.md` says earlier rows' source names are
   superseded by ids (rows not edited; the register mirror `research/register/tries.jsonl` not
   edited either). Kept named on purpose: working-paper and journal citations, other open data sets of
-  the same institutions, open hosts, the old SPF sponsor, FRED ids and FRED/ALFRED (P8, later
+  the same institutions, open hosts, the old SPF sponsor, P8 ids and P8 (P8, later
   lane), the old price host.
-  - FOLLOW-UP (P8 lane, after #414): FRED/ALFRED names and series ids by the same method.
+  - FOLLOW-UP (P8 lane, after #414): P8 names and series ids by the same method.
   - FOLLOW-UP (any lane touching them): open PRs written before this rule (#398, #414, #427 and
     others) still name some of these sources in their diffs or bodies; check before merging.
   - FOLLOW-UP (low): publisher-specific series codes (P11 benchmark ids, publisher B gold and
-    publisher A dataflow ids, publisher D `m1xxxx` ids) are kept like FRED ids; move them to the
+    publisher A dataflow ids, publisher D `m1xxxx` ids) are kept like P8 ids; move them to the
     registry if the CoS rules that series codes count as names.
 
-- DONE fred-resource-1 (data compliance, PR #414, builds on #406; `research/fred-resource-1.md`,
-  manifest `research/fred-resource-1-manifest.csv`; no try row, counts unchanged): 67 FRED ids
-  re-taken from their publishers through `research/lib/fredsub.py` (keyed by the FRED id): Board
+- DONE p8-resource-1 (data compliance, PR #414, builds on #406; `research/p8-resource-1.md`,
+  manifest `research/p8-resource-1-manifest.csv`; no try row, counts unchanged): 67 P8 ids
+  re-taken from their publishers through `research/lib/p8sub.py` (keyed by the P8 id): Board
   package zips (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1; H.15), BLS flat files (project contact in
   the User-Agent), Labor Department claims, Census housing, EIA oil; 99.7 MB downloaded. Checked
-  once against every cached FRED copy (71): 51 equal on every date; the rest differ only by
+  once against every cached P8 copy (71): 51 equal on every date; the rest differ only by
   publisher revisions after the copy (PPI 2025-05..08, M2, payrolls, G.17 history, G.19 from
-  2016), FRED's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
-  one ALFRED vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
+  2016), P8's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
+  one P8 vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
   series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
   bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
-  revisions). The FRED copies are kept, not used (owner data rule); record section 7 lists
+  revisions). The P8 copies are kept, not used (owner data rule); record section 7 lists
   the folders no code reads any more and those still read for inputs not re-sourced.
-  - DEEPER: ALFRED vintages from primary archives (record section 5): W100 from the H.8 release
+  - DEEPER: P8 vintages from primary archives (record section 5): W100 from the H.8 release
     archive (W99 is dead, no re-run), W51 family from the G.19 archive, macro.py's vintages (the
     Philadelphia Fed real-time data set, open, or release archives; card first: vintage dates
     shift); until rebuilt their as-known cells are "not reproducible from primary sources:
@@ -2476,7 +2476,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
     decides the existing direct cache of that index and macro.py's VIX feature.
-  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
+  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 P8 API copy).
 - DONE data-hunt-check-1 (data check, no try; `research/data-hunt-check-1.md`, PR see branch
   `data-hunt-check-1`): an outside agent's 38-row dataset list was checked at the sources.
   **Open and new:** the German six-exchange stock database 1871-1914 (CC BY-SA 4.0; monthly
@@ -2520,14 +2520,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   largest size 7.0% (D88 S, where (b) cannot act: equals SQ-both), M44 S 6.5% pooled; largest power
   cost 4.4 (W72), M49 3.9. **(b) qualifies for adoption under the card; the lead decides** (a
   DECISIONS entry before any gate card uses it). Screen W80-W105: 19 of 24 in the class, 9 with
-  FRED-origin doses. W99: STEP not re-runnable (FRED retired). Counts unchanged (main after recount-1: 141 / 111 gates / 0.00071).
-  - DEEPER: size (b) on FRED-free 1-month designs (W89, W95, W98, W101, W104; weekly W85, W91, W93),
+  P8-origin doses. W99: STEP not re-runnable (P8 retired). Counts unchanged (main after recount-1: 141 / 111 gates / 0.00071).
+  - DEEPER: size (b) on P8-free 1-month designs (W89, W95, W98, W101, W104; weekly W85, W91, W93),
     one seed, card first.
   - DEEPER (low): weekly gates starting 2008 (W87, W88) are out of (b)'s reach (trim); oversize
     7.0% stays under the line.
-  - Review note (after #414 fred-resource-1 merged): several FRED-origin screened-in doses now
+  - Review note (after #414 p8-resource-1 merged): several P8-origin screened-in doses now
     have publisher routes (H.8 for W99 / W100, G.17 for W81, H.15 / BLS for W90; not BEA, not
-    ALFRED vintages), so "not re-runnable" in the record holds only until a lane rebuilds them.
+    P8 vintages), so "not re-runnable" in the record holds only until a lane rebuilds them.
   - Lead's call (Desktop lead 2026-12-07, after review of #422, reversible by the owner): **(b)
     adopted** (DECISIONS.md 2026-12-08; pointer in `research/protocol.md`) for gate cards
     committed after the entry, nothing re-scored, counts unchanged; scope monthly rows with a 3-
@@ -2716,10 +2716,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    under the lead's fixed-lag convention (count of year t usable from 1 July t+1;
    `docs/DECISIONS.md`): **fails** (t +0.39, ranks 4/13 and 12/41), dead. The revision check
    is still open: web.archive.org refused the lane's network (429), so the 2004/2008/2012
-   PTMT snapshots were not compared with FRED (`research/patent-gate-1.md`). History: `patent-surge` (wide-27 O1, scored 6) was parked on data. 2026-11-26 (patent-1): FRED
-   and ALFRED do answer scripts with curl's default User-Agent (the browser-like UA was reset
-   by the CDN), and `fredgraph.csv` gives release 486 per-country series
-   (`PATENT4N<ISO2>UTILITY`, annual 1992-2020). But ALFRED's first vintage is 2021-03-19 for the
+   PTMT snapshots were not compared with P8 (`research/patent-gate-1.md`). History: `patent-surge` (wide-27 O1, scored 6) was parked on data. 2026-11-26 (patent-1): P8
+   and P8 vintage do answer scripts with curl's default User-Agent (the browser-like UA was reset
+   by the CDN), and P8's graph CSV gives release 486 per-country series
+   (`PATENT4N<ISO2>UTILITY`, annual 1992-2020). But P8's vintage first vintage is 2021-03-19 for the
    whole history and the series ends in 2020: no as-known vintages, no live feed. Needs either a
    lead/owner decision to accept a fixed release lag (count of year t usable from ~1 April t+1)
    or a dated source (PatentsView bulk, > 1 GB). See `research/patent-1.md`.
@@ -2750,9 +2750,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    disallows `curl` and AI agents by name: do not run `research/lib/eu1_data.py` / `eu8.py`
    fetchers again; ECB data only by manual download. Publisher A's SDMX API serves scripts a
    Cloudflare challenge.
-   (b) `alfredgraph.csv` returns at most 12 vintages per request, silently: batch by 12.
+   (b) P8's vintage CSV returns at most 12 vintages per request, silently: batch by 12.
    web.archive.org refuses this network (429; patent-gate-1, #244): lanes that need the Wayback Machine fail here.
-   (c) V1 `deficit-premium` (cross-country current account, score 6): FRED's publisher A
+   (c) V1 `deficit-premium` (cross-country current account, score 6): P8's publisher A
    current-account series end 2013-14; gated as W57 in wide-33 (#268, World Bank WDI with a
    fixed July t+1 lag): wrong sign, dead (item 15).
 10. Done and folded elsewhere: hh-credit-1's (a) panel shifted null (#259) and (b) corporate
@@ -2959,11 +2959,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    carriers of W54 (IE), W55 (NZ), W66 (DE) and W41 (JPN + NZL).
    (j4) WIDER, the same matched null for W41 (its random event-month surrogates) and W41n
    (shifts only), skipped by lomo-null-1's card.
-   Data notes: ALFRED has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
+   Data notes: P8 vintage has BIS credit vintages (`Q<ISO2>HAM770A`, `Q<ISO2>NAM770A`) from
    2016-06-06 and real property-price vintages (`Q<ISO2>R628BIS`) from 2014-06-08, whose first
    vintage holds short histories (only five markets before 1989); the BIS lag is two quarters in
    777 of 798 market-quarters. The IHPD archive (releases hp1102-hp2504, dated by file) is keyless
-   and vintaged; no publisher A price-to-rent series was found on FRED/ALFRED. Re-gating W55's
+   and vintaged; no publisher A price-to-rent series was found on P8. Re-gating W55's
    latest-vintage (t -1.81) or 2001-2024 (t -2.01) cells, or W56's latest-release cell
    (t -3.92, not as-known), would be a tuned second look: not without new years.
 15. From wide-33 (#268): W57 `deficit-premium` (b +0.385% per pp, t +1.91, -t ranks 21/21 and
@@ -3101,7 +3101,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    `research/size-post1950-1.md`.
    (m) DONE (wide-45, #311, do not redo; wide-43's WIDER follow-up): W73 `contraction-prevalence-
    monthly` (share of 17 publisher A economies with higher harmonised unemployment than a year earlier,
-   ALFRED real-time vintages from 2013-06, against the 21 French markets' USD excess, 1984-2024)
+   P8 vintage real-time vintages from 2013-06, against the 21 French markets' USD excess, 1984-2024)
    passed kill-only (DK t +3.42, ranks 1/41 and 1/41, above the #284 S 95% abs t 2.93) and was
    killed by its replication R73 (1971-1983, US outcome, t +0.97, rank 11); counted under W38.
    (m1) DONE (common-dose-size-1, #317, do not redo): W73's full rule keeps its size on its own

@@ -3,15 +3,15 @@
 The rule (research/protocol.md, "Macro tests"): a number may be used at the decision on day `d`
 only if it was public before `d`, that is, from the day after it became public.
 
-- Revised series (ALFRED vintages: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL): a record
+- Revised series (P8 vintages: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL): a record
   became public on its `realtime_start`. The feature on day `d` is computed from the vintage that
   was current on `d - 1`: for each observation, the record with `realtime_start <= d - 1 <=
   realtime_end`. Today's revised numbers are never used.
-- Before a series' first ALFRED vintage (WALCL: 2011-07-07) there is no record of what was
+- Before a series' first P8 vintage (WALCL: 2011-07-07) there is no record of what was
   known. Those observations take their value from the first vintage and count as public
   `FIRST_VINTAGE_LAG` days after the observation date (later than the real release).
 - Market series that are not revised (DFF, DGS10, T10Y2Y, BAA10Y, ...): the observation for day
-  `x` counts as public on `x`, so it is used from `x + 1` (the brief's rule; FRED posts daily
+  `x` counts as public on `x`, so it is used from `x + 1` (the brief's rule; P8 posts daily
   rates the next business day, and fills come at the next open after that).
 
 A feature is a `Step`: a list of (first decision day it may be used, value). `Step.at(d)` is
@@ -34,8 +34,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fredsub  # noqa: E402
-from snaps import latest_dated  # noqa: E402
+import p8sub  # noqa: E402
+from snaps import latest_dated, p8path  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
@@ -86,9 +86,9 @@ def _records(raw: Iterable[dict[str, str]]) -> list[Rec]:
 
 
 def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> list[Rec]:
-    """ALFRED records, plus a back-filled record for observations older than the first vintage."""
+    """P8 vintage records, plus a back-filled record for observations before the first vintage."""
     if raw is None:
-        path = cache_root() / "fred" / "api" / "vintages" / f"{series}.json"
+        path = cache_root() / p8path("<P8>") / "api" / "vintages" / f"{series}.json"
         raw = json.loads(path.read_text())["observations"]
     recs = _records(raw)
     first = min(r.start for r in recs)
@@ -103,18 +103,18 @@ def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) ->
 
 def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> list[Rec]:
     """An unrevised daily series: the value for day x is public on x (used from x + 1).
-    The public-domain series in `fredsub.COPY_LAST["fred-api"]` (H.15 rates and spreads, H.10,
-    H.4.1, EIA oil) come from their publishers since fred-resource-1, cut at the old FRED copy's
-    last day (equal on every day except FRED's own spreads: T10Y2Y on 3 of 12,609 days, T10Y3M on
-    2 of 11,218; research/fred-resource-1.md). BAA10Y, AAA10Y, VIXCLS (third-party publishers)
+    The public-domain series in `p8sub.COPY_LAST["p8-api"]` (H.15 rates and spreads, H.10,
+    H.4.1, EIA oil) come from their publishers since p8-resource-1, cut at the old P8 copy's
+    last day (equal on every day except P8's own spreads: T10Y2Y on 3 of 12,609 days, T10Y3M on
+    2 of 11,218; research/p8-resource-1.md). BAA10Y, AAA10Y, VIXCLS (third-party publishers)
     still read the retired copy (kept, not used for new work)."""
-    if raw is None and series in fredsub.COPY_LAST["fred-api"]:
+    if raw is None and series in p8sub.COPY_LAST["p8-api"]:
         raw = [
             {"date": (x := d.isoformat()), "value": repr(v), "realtime_start": x, "realtime_end": x}
-            for d, v in fredsub.series(series, fredsub.COPY_LAST["fred-api"][series], cache_root())
+            for d, v in p8sub.series(series, p8sub.COPY_LAST["p8-api"][series], cache_root())
         ]
     if raw is None:
-        folder = cache_root() / "fred" / "api" / "latest" / series
+        folder = cache_root() / p8path("<P8>") / "api" / "latest" / series
         path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]
@@ -139,7 +139,7 @@ class Step:
 
 
 def snapshot(recs: Sequence[Rec], asof: date) -> dict[date, float]:
-    """The vintage current on `asof`: what a reader of FRED saw that day. Slow; for checks."""
+    """The vintage current on `asof`: what a reader of P8 saw that day. Slow; for checks."""
     return {r.obs: r.value for r in recs if r.start <= asof <= r.end}
 
 

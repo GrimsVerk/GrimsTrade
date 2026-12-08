@@ -469,7 +469,7 @@ dated count update by summary-27).
 
 - wide-59 (#387): housing as consumption and as construction; nine candidates screened on data
   and look-ahead before any number, two gated, **both fail.** W97 `shelter-share` (the housing
-  share of PCE, Piazzesi, Schneider and Tuzel 2007 composition risk; annual FRED, today's
+  share of PCE, Piazzesi, Schneider and Tuzel 2007 composition risk; annual P8, today's
   vintage; US market's excess return, 944 monthly rows 1947-2025, predicted b < 0): **t -1.42
   with the predicted sign, but rank 41 of 41 shifted** (all 40 earlier calendars more negative:
   a slow level whose old values "forecast" better than its current one) and 4 of 41 phase
@@ -478,14 +478,14 @@ dated count update by summary-27).
   rows 1981-2025, predicted b < 0): **t -0.17**, ranks 36 of 41 shifted and 15 of 41 IAAFT
   (gating). No replication fixed for either. **Lead's calls: W97 new** (housing-composition
   risk; +1 mechanism, +1 gate), **W98 under W36's mechanism** (the output-gap channel; +1 gate);
-  the durables-share follow-up (Yogo 2006) is dropped. Downloads 1.8 MB (FRED, Philadelphia
+  the durables-share follow-up (Yogo 2006) is dropped. Downloads 1.8 MB (P8, Philadelphia
   Fed); no Yahoo request. Record `research/wide-59.md`.
 - wide-60 (#391): the banking system's balance sheet as a risk-appetite state; ten candidates
   screened on data and look-ahead before any number, two gated. **W99 `bank-safe-share` passes
-  kill-only, unreplicated:** banks' Treasury and agency securities over bank credit (H.8, FRED
+  kill-only, unreplicated:** banks' Treasury and agency securities over bank credit (H.8, P8
   today's vintage) against its own ten years, to the US market's next-month excess return, 721
   rows 1965-2025, predicted b > 0: **b +2.31, t +2.71, rank 1 of 41 earlier-dose calendars and
-  1 of 41 IAAFT surrogates** (gating); as known (ALFRED vintages, 2000-2025) +2.87. Against it:
+  1 of 41 IAAFT surrogates** (gating); as known (P8 vintages, 2000-2025) +2.87. Against it:
   the 2009 regime line flags the easy side, and post hoc (not carded) the sign reverses after
   2008 (1965-2008 t +2.41, 2009-2025 t -1.77, rank 41 of 41). No replication was fixed on the
   card. **W100 `noncore-funding`** (Hahm, Shin and Shin's noncore liabilities share, 409 rows
@@ -495,17 +495,17 @@ dated count update by summary-27).
   passes, W99 pending; **replication R99 queued as a lane, carded before any number** (another
   country's bank government-securities share against that market, pre-2008 rows gating). W99's
   smallest rank p (1/41 = 0.024) is far from the 0.00073 bar: nothing changes in the book.
-  Downloads 8.6 MB (FRED, ALFRED); no Yahoo request. Record `research/wide-60.md`.
+  Downloads 8.6 MB (P8, its vintage archive); no Yahoo request. Record `research/wide-60.md`.
 - wide-61 (#390): the real economy's physical side; nine candidates screened, two gated, **both
   fail.** W101 `invest-rate` (real business fixed investment over real output as known, RTDSM
   quarterly vintages, against its own ten years; Cochrane 1991 q-theory, 616 rows 1974-2025,
   predicted b < 0): **t -0.54**, ranks 31 of 41 shifted and 17 of 41 phase (gating); halves
   +1.88 / -2.84 (post hoc: the sign flips). W102 `public-capital` (government investment over
-  the prior year's government stock, FRED revised; Belo and Yu 2013, 832 rows 1956-2025,
+  the prior year's government stock, P8 revised; Belo and Yu 2013, 832 rows 1956-2025,
   predicted b > 0): **t -0.05**, ranks 4 of 41 shifted (a narrow, all-negative null) and 18 of
   41 IAAFT (gating); 2011-2025 -1.60. No replication fixed. **Lead's calls: W101 under W48's
   mechanism** (q-theory investment; +1 gate), **W102 new** (public capital as a shared input;
-  +1 mechanism, +1 gate). W102's dose may be re-sourced from primary BEA tables (FRED exit
+  +1 mechanism, +1 gate). W102's dose may be re-sourced from primary BEA tables (P8 exit
   lane); the verdict is not expected to change. No further WIDER follow-up in this pool: the
   physical side is close to spent for single-series US gates. Downloads 0.5 MB. Record
   `research/wide-61.md`.
@@ -569,7 +569,7 @@ dated count update by summary-27).
   owner's hands" (one entry: a GitHub admin setting). Every technical item once put to the owner
   is re-labelled "decided by the agents 2026-12-07" where it stands, with the lane doing it:
   P9 out and the bill rate from the Treasury (eng-runner-1, #395), the Yahoo exit design
-  (data-exit-1, #398), the FRED / ALFRED exit and the divcheck wiring (queued), `own_vol_70`'s
+  (data-exit-1, #398), the P8 exit and the divcheck wiring (queued), `own_vol_70`'s
   fixed-70% stretch labelled (eng-ownvol-1, #396), variance-null-1 (d) not adopted, the counting
   calls stand. This summary's "Open decisions for the owner" is replaced by a pointer (Decisions,
   below). Data rulings (`docs/DECISIONS.md`): P1 data may be used for rule tests as
@@ -612,11 +612,11 @@ after the table passed. 134 mechanisms (127 after W79, plus W80, W82, W83, W84, 
   disbursements over PCE, minus its trailing ten-year mean, to the US market's next-month excess
   return, 577 rows 1977-2025, predicted b > 0: **t -0.00**, rank 20 of 41 shifted and 24 of 41
   IAAFT (gating); no shown cell reaches abs t 1.6, the halves have opposite signs. Both doses
-  use today's revised vintages (no publisher B vintage history exists; an ALFRED rerun of W96 is a low
+  use today's revised vintages (no publisher B vintage history exists; a P8 vintage rerun of W96 is a low
   follow-up); no replication fixed for either. **Lead's calls: W95 under W23's mechanism**
   (official reserve managers' flow pressure on a reserve asset, as W89; +1 gate), **W96 new**
   (labour-share / operating-leverage premium; +1 mechanism, +1 gate). Downloads 5.6 MB (publisher B
-  SDMX, keyless; FRED); no Yahoo request. Record `research/wide-58.md`.
+  SDMX, keyless; P8); no Yahoo request. Record `research/wide-58.md`.
 - step-dose-1 (#379, methods): **step doses do not break the surrogate families.** On W93's
   1,652 real SPY rows (the statistic reproduces W93 exactly), null step doses (Hill of iid t4
   and of GARCH-t daily values, a single order statistic, a trailing maximum) and W93's own dose
@@ -826,7 +826,7 @@ summary-25. W42, W52, W67 and W92 are unused.
   source the terms allow exists (the Treasury CSV, with Fed H.15 as fallback); for daily bars,
   distributions and hourly bars none was found** that robots.txt and the terms allow and a
   script can reach. The runner's P9 fallback is robots-disallowed and never served a stored
-  row; FRED's terms forbid scraping and storing. TLT's 2026-12-01 distribution is missing from
+  row; P8's terms forbid scraping and storing. TLT's 2026-12-01 distribution is missing from
   the record (Yahoo's answer lacks it). Owner decisions below. Record
   `docs/yahoo-alternatives.md`.
 - wide-54 (#364): **W88 `dealer-cushion` fails** (dealers' net position / open interest in
@@ -994,7 +994,7 @@ mechanism). W42, W52 and W67 are unused.
   (key a misshapen row on its whole line) is taken in eng-ci-3 (pending merge). No parser changed, no row edited.
 - wide-49 (#338): **W80 `output-variability` fails on the sign** (cardiology's loss of
   heart-rate variability, read as the macro-volatility premium: the as-known SD of twelve monthly
-  changes of US industrial production, ALFRED vintages 1927 on, minus its own past 60-month
+  changes of US industrial production, P8 vintages 1927 on, minus its own past 60-month
   mean, predicted b > 0, with the cycle as a control in the gate cell; French Mkt-RF m+2..m+13,
   NW 12, 1,011 rows 1940-2024). t -1.20, ranks 41 of 41 shifted calendars and 39 of 41 IAAFT
   surrogates (acf1 0.959). Without the cycle control t -0.44; 1940-1982 -2.63, 1983-2024 +0.96
@@ -1292,7 +1292,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 - wide-45 (#311): **W73 `contraction-prevalence-monthly` passes kill-only (t +3.42, ranks 1/41
   and 1/41, above the S null's 95% |t|) and is killed by its replication R73 (t +0.97, rank 11 of
   41).** Dose: the share of 17 publisher A economies with a higher harmonised unemployment rate than a
-  year earlier (ALFRED vintages from 2013-06, the 2013 vintage with a fixed four-month lag
+  year earlier (P8 vintages from 2013-06, the 2013 vintage with a fixed four-month lag
   before); outcome each of 21 French markets' USD excess over m+1..m+12, 9,691 rows 1984-2024:
   b +21.1% per unit (+5.66% per SD), S percentile 99.0, 95% |t| 2.93, S 20.9% past |2|; shifted
   null median +1.46. R73 (1971-1983, up to ten economies, US outcome, 145 rows): b +18.0, t +0.97. The
@@ -1653,14 +1653,14 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 ## Verdicts of 2026-12-02 (afternoon, #258-#268)
 
 - corp-credit-1 (#258): **W54 `corp-credit` fails** (the three-year change of BIS credit to
-  non-financial corporations, % of GDP, across 21 markets 1978-2024, as known from ALFRED
+  non-financial corporations, % of GDP, across 21 markets 1978-2024, as known from P8 vintage
   vintages from 2016, W53's design): b -0.048% over twelve months per pp (-0.59% per SD), t
   -1.20, ranks 21 of 41 earlier-dose calendars and 7 of 41 IAAFT surrogates; R54 not run. With
   W53's household dose in the same regression the corporate slope is zero (t +0.10): what
   little it shows comes through the household channel R53 already killed. With W51 and W53,
   private credit to GDP on these markets is closed (households and firms).
 - house-price-1 (#261): **W55 `house-price` fails** (the three-year log change of BIS real
-  residential property prices, as known from ALFRED vintages from 2014, 21 markets): b -0.060
+  residential property prices, as known from P8 vintages from 2014, 21 markets): b -0.060
   per pp (-0.77% per SD), t -1.37, ranks 5 of 41 in both families; R55 not run. The sign is the
   predicted one in 10 of 11 shown cells, but the slope is all after 2000 (t -2.01; 1978-2000 t
   -0.29), the as-known rows show nothing (t -0.23) and the equal-weighted cross-sections have
@@ -1754,7 +1754,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   market against the other 19, t +0.39, rank 4 of 13 annual calendars and 12 of 41 IAAFT
   surrogates. The revision check could not run (web.archive.org refuses this network), so the
   lag is an unverified assumption.
-- wide-32 (#249): **W51 `card-credit` fails** on an as-known ALFRED dose (revolving consumer
+- wide-32 (#249): **W51 `card-credit` fails** on an as-known P8 vintage dose (revolving consumer
   credit growth, 1991-2024: t -0.42, rank 16 of 41 in both families; what sign there is comes
   from 2008-10). Of four more mechanisms, `deficit-premium` and `lending-standards` are parked on
   data and two were filtered; W52 is unused.
@@ -1881,7 +1881,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 - ownvol-indep-1 (#231): **own-vol on independent pre-1927 stocks: not shown, not
   contradicted** (D -0.007, SE 0.021, upper bound +0.028, below #110's +0.06; +0.010 with US
   dividends; five new markets 1975-2025 +0.010). See "What we know now".
-- patent-1 (#233): FRED release 486 now answers scripts, but has no as-known vintages (ALFRED's
+- patent-1 (#233): P8 release 486 now answers scripts, but has no as-known vintages (P8's vintage
   real-time period starts 2021-03-19). **`patent-surge` stays parked**, no gate.
 - gate-family-1 (#234, descriptive): **three kill-only passes in 40 first gates is the card's
   "ordinary" band**: P(>= 3) 0.12 at #207's 3% false-pass rate (0.046 at 2%), 0.36-0.39 by the
@@ -1899,7 +1899,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   (Shiller dividends over earnings and the US market over twelve months, 1991-2023: b +2.44%
   per unit, t +0.80, rank 18 of 41 earlier-dose calendars and 20 of 41 IAAFT surrogates; R47
   not run). What sign there is comes from 2008-09 (without it t -0.62). `card-credit` is parked:
-  the script did not reach FRED. Counts 114/29/45.
+  the script did not reach P8. Counts 114/29/45.
 - Data fix (eng-nits-1, #218): `infer_pos` dated a flip on a flat day one session late (78 of
   8,427 flips), and rounding-sized insurance values counted as wins or losses; ties now count
   as ties. Counts regenerated (US market 20 of 20 not tied, 13 developed 17 of 17); no verdict
@@ -1950,7 +1950,7 @@ live code versions (#166).
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
   passes both of tally-2's failed checks and a joint JST W38 / W39 draw (tally-2), why rule X
   costs a fast book on short histories and a DGP where returns co-move with volatility
-  (rulec-speed-1); added by summary-26: an ALFRED (as-known) rerun of W96 (wide-58), why W93's
+  (rulec-speed-1); added by summary-26: a P8 vintage (as-known) rerun of W96 (wide-58), why W93's
   real dose has a wider t than synthetic step doses and the same check for monthly step doses
   (step-dose-1), W64 / R64 / W74 / R53 in the bond tally (tally-3, on the IR yardstick per
   tally-4), a DK-lag-robust IR map (tally-4), why a noisy expanding k costs Sharpe (rulec-speed-2;
@@ -1961,7 +1961,7 @@ live code versions (#166).
   family local in time and a second union stream for W53 / W54 (tally-joint-1), "nth weekday"
   payers modelled as anchor offsets in the distribution check (eng-divcheck-3), writers' dates
   tied to their `snaps.py` pins (eng-pins-2); W102's dose from primary BEA tables (wide-61, in
-  the FRED exit); R99, W99's replication (wide-60, needed before W99 counts for anything), and
+  the P8 exit); R99, W99's replication (wide-60, needed before W99 counts for anything), and
   broker-dealer asset growth as a quarterly design (wide-60, optional). #337-#400 are merged and
   folded except #376, #388, #392 and #394-#399, still open. The desktop lead runs the lanes
   since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
@@ -1991,7 +1991,7 @@ hands"). Since 2026-12-07 the agents decide everything technical, the daily runn
 (owner's "Who decides", `docs/DECISIONS.md`), so the former "Open decisions for the owner" are
 agent items, each kept in `next-steps.md` with its full text: P9 out and the bill rate from
 the Treasury with H.15 as fallback (eng-runner-1, #395); the Yahoo exit design for prices,
-distributions and hourly bars (data-exit-1); the FRED / ALFRED exit (queued); the distribution
+distributions and hourly bars (data-exit-1); the P8 exit (queued); the distribution
 check wired in as a warning plus the TLT 2026-12-01 repair (queued; former item (e), #384 for
 its blind spots); `own_vol_70`'s fixed-70% stretch labelled and its forward record counted from
 the first active month (eng-ownvol-1, #396); variance-null-1 proposal (d) not adopted; the

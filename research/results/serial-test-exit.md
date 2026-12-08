@@ -1,7 +1,7 @@
 # W82 `serial-test-exit`: results
 
 Card: `research/cards/wide-51.md`. Code: `research/lib/wide51.py`. One real run. Inputs:
-desktop cache (ALFRED vintages cached 2026-11-12, French factors cached 2026-11-12).
+desktop cache (P8 vintages cached 2026-11-12, French factors cached 2026-11-12).
 
 - French months 1926-07 .. 2025-10; UNRATE vintages from 1960-03-15
 - trend-negative months in 1960-02 .. 2025-06: 176 in 24 spells; share of all months 0.22

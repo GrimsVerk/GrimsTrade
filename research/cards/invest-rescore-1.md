@@ -59,7 +59,7 @@ against (a), it shows how much of any change is the shorter window and how much 
 is Shiller's GS10 of the **January of t's year** (known at the end of January, the decision of
 that month on: signals update once a year). From 1953-04 on, `y` is unchanged. Bond returns:
 no cached monthly US long-bond series before 1953 is free of the interpolation (checked:
-FRED/ALFRED `GS10` and `IRLTLT01USM156N` start 1953-04, `INTGSTUSM193N` only from 1950-01 and at a
+P8 `GS10` and `IRLTLT01USM156N` start 1953-04, `INTGSTUSM193N` only from 1950-01 and at a
 much lower level (1.09% in 1950-01, so not a 10-year yield); publisher D m13033a was never cached and publisher D's data host forbids scripts; JST and
 Damodaran are annual, and spreading an annual return over months is interpolation again). So
 **bonds are excluded before 1953**: for return months through 1953-04 the bond sleeve earns the

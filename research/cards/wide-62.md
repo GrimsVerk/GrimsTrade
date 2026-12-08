@@ -63,8 +63,8 @@ recession probability, anxious, illusion, uncertainty. Found and **not redone**:
 | S3 | SPF inflation disagreement | as S1 | none | spent (W24, W66, W70, W74) |
 | S4 | Livingston expected real growth (Campbell and Diebold 2009) | Philadelphia Fed, semiannual; real GNP forecasts from 1971 `[memory]` | none | not gated: S2's counter-cyclical reading at half the frequency; a follow-up only if S2 shows a lead |
 | S5 | Livingston stock-price forecasts | semiannual 1952- | none | filtered (wide-50, F1 and F2) |
-| S6 | publisher G sentiment / expectations | FRED UMCSENT 1952- (gaps before 1978) | none | filtered (wide-20 P10: contrarian, not a premium) |
-| S7 | household-minus-professional inflation-expectation gap (publisher G MICH 1978- minus SPF CPI) | FRED, SPF | none | not gated: the reading is inflation illusion (a mispricing, F1) or the inflation-risk premium (W24's, spent) |
+| S6 | publisher G sentiment / expectations | P8 UMCSENT 1952- (gaps before 1978) | none | filtered (wide-20 P10: contrarian, not a premium) |
+| S7 | household-minus-professional inflation-expectation gap (publisher G MICH 1978- minus SPF CPI) | P8, SPF | none | not gated: the reading is inflation illusion (a mispricing, F1) or the inflation-risk premium (W24's, spent) |
 | S8 | SPF 10-year expected stock return (STOCK10) | annual Q1 survey from 1992, 34 values | none | not gated: too short for a monthly or quarterly design |
 | S9 | SPF forecast revisions (change in the mean forecast of a fixed quarter) | as S1 | none | not gated: news, not a state; no premium reading |
 | S10 | AAII / Investors Intelligence sentiment | AAII history behind membership `[memory]`; II not keyless | - | not gated: data, and contrarian (F1) |

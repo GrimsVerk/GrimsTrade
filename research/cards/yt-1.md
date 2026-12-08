@@ -31,7 +31,7 @@ indexes. A gate never acts on an asset the card does not name; such assets keep 
 decision only (the harness view). "Weekly close" = the last visible daily close of each ISO week;
 "monthly close" = the last close of each *completed* calendar month (a month counts as completed
 from the first bar of the next month). Macro and sentiment series are used from the day after
-they became public (`lib/macro.py`); `UMCSENT` from its ALFRED vintages (first vintage
+they became public (`lib/macro.py`); `UMCSENT` from its P8 vintages (first vintage
 1998-07-31; older months count as public 45 days after the 1st of the month, later than the real
 release). Fear & Greed's value for day `x` (UTC) is used from `x + 1`.
 

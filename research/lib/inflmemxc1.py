@@ -250,7 +250,7 @@ def load() -> tuple[Panel, Panel, Panel, Panel]:  # pragma: no cover - needs the
     sr: Panel = {}
     for c in WITH_US:
         cpi[c] = {mi(d.year, d.month): v for d, v in lmb.cpi(c) if mi(d.year, d.month) <= CPI_LAST}
-        ys = lx.consecutive(lxb.alfred(f"IRLTLT01{c}M156N"))
+        ys = lx.consecutive(lxb.p8v(f"IRLTLT01{c}M156N"))
         short = lxb.us_short() if c == "US" else lxb.short_rate(c)[0]
         s = {mi(d.year, d.month): v for d, v in short}
         bond = lx.bond_returns(ys, 10.0, monthly=True)

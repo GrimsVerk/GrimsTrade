@@ -4,8 +4,8 @@ Lane `bsv-turnover-1`, written 2026-12-08 about 05:50 UTC **before any turnover 
 and before any new statistic of any BSV series was computed**. Branch `bsv-turnover-1` from
 `origin/main` 8ef85805 with `origin/bsv-bar-1` (PR #416, open) merged in for its code
 (`research/lib/bsvbar1.py`). Research only, CPU, files already in the data cache, no network,
-no Yahoo request, no FRED/ALFRED file and no module from `research/fred-exit-1.md` section 5
-(PR #406, open; the lead's 01:00 UTC rule already bars FRED-origin folders).
+no Yahoo request, no P8 file and no module from `research/p8-exit-1.md` section 5
+(PR #406, open; the lead's 01:00 UTC rule already bars P8-origin folders).
 
 What was seen before this card: bsv-bar-1's record, card, results and code (its z +3.80 for
 `trend-plus-styles-ew` at 1x the cost priors, gross +5.50, 2x +1.86; post hoc no-seasonal

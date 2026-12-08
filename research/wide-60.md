@@ -4,15 +4,15 @@ Lane `wide-60` (WIDER, desktop lead), 2026-12-07 (UTC, about 20:30-21:05). Branc
 (from `main` fb2c570), PR #391 into `main`. Research only: fake money, keyless public data, no
 change to the gym, the daily runner or the live strategies. Train only: no dose month after
 2025-08, French data read to 2025-10. **Downloads 8.6 MB** to `<cache>/wide-60/` (not committed;
-`research/lib/wide60_fetch.py`): six FRED graph CSVs (0.10 MB) and ALFRED month-end vintages of
+`research/lib/wide60_fetch.py`): six P8 graph CSVs (0.10 MB) and P8 vintage month-end vintages of
 the same six H.8 series (113 files, 8.54 MB); scratch probes of coverage (about 0.3 MB) in the
-lead's scratch dir. robots.txt read for both hosts (FRED: all agents allowed but graph images,
-the graph landing page and search, crawl delay 1 s; ALFRED: the same, crawl delay 2 s, kept).
+lead's scratch dir. robots.txt read for both hosts (P8: all agents allowed but graph images,
+the graph landing page and search, crawl delay 1 s; P8 vintage: the same, crawl delay 2 s, kept).
 curl's default User-Agent, no contact e-mail. Cached: French factors. **No Yahoo file and no
 request to any Yahoo host.**
 
 - Card [`cards/wide-60.md`](cards/wide-60.md), pushed before any number (fa74953, 20:39:37
-  UTC); addendum a4ef9ff before any number (W100's ALFRED vintages start 2012-08 and 2019-08, so
+  UTC); addendum a4ef9ff before any number (W100's P8 vintages start 2012-08 and 2019-08, so
   its as-known cell is short and a cell 2c was added). Before the card only dates, counts, file
   sizes and HTTP status codes were printed (listed on the card).
 - Code `research/lib/wide60.py` (wide-28's monthly design through `wide55.Gate` / `run_gate`,
@@ -21,7 +21,7 @@ request to any Yahoo host.**
 - Output [`results/bank-safe-share.md`](results/bank-safe-share.md),
   [`results/noncore-funding.md`](results/noncore-funding.md) (dry run
   [`results/wide-60-dry.md`](results/wide-60-dry.md), pushed a0ac287 before the real run).
-- **One fix between the first and second dry run, before any outcome number:** FRED serves H.8
+- **One fix between the first and second dry run, before any outcome number:** P8 serves H.8
   borrowings (`H8B3094NCBAM`) in USD millions and the other five series in billions; the first
   dose-only dry run showed W100's dose SD at 0.0035 (the share near 1), the units were checked
   (dose magnitudes only) and borrowings divided by 1,000. The pushed dry run is the second one.
@@ -42,9 +42,9 @@ assets and of bank funding was never read.
 
 | # | Candidate | Data | Look-ahead | Decision |
 |---|---|---|---|---|
-| S1 | `bank-safe-share` (Treasury and agency securities / bank credit; Bernanke-Blinder, Adrian-Shin) | FRED H.8 monthly 1947- | revised; ALFRED vintages from 2000-01 | **W99** |
-| S2 | `noncore-funding` (large time deposits plus borrowings / deposits plus borrowings; Hahm, Shin and Shin 2013) | FRED H.8 monthly 1973- | revised; ALFRED from 2012-08 (2019-08 for borrowings) | **W100** |
-| S3 | commercial paper / financing mix (Kashyap, Stein and Wilcox) | FRED from 2001 only | low | not gated: short |
+| S1 | `bank-safe-share` (Treasury and agency securities / bank credit; Bernanke-Blinder, Adrian-Shin) | P8 H.8 monthly 1947- | revised; P8 vintages from 2000-01 | **W99** |
+| S2 | `noncore-funding` (large time deposits plus borrowings / deposits plus borrowings; Hahm, Shin and Shin 2013) | P8 H.8 monthly 1973- | revised; P8 vintage from 2012-08 (2019-08 for borrowings) | **W100** |
+| S3 | commercial paper / financing mix (Kashyap, Stein and Wilcox) | P8 from 2001 only | low | not gated: short |
 | S4 | broker-dealer asset growth (Adrian, Moench and Shin) | Z.1 quarterly 1945- | revised | not gated: quarterly; follow-up |
 | S5 | Treasury auction tails | when-issued yields not keyless | - | not gated; bid-to-cover is W9 / W88's |
 | S6 | excess bond premium (Gilchrist and Zakrajsek) | Fed CSV 1973- | **re-estimated on the full sample** | not gated: look-ahead |
@@ -56,7 +56,7 @@ assets and of bank funding was never read.
 ## Step 2. W99 `bank-safe-share`
 
 French Mkt-RF of month m+2 (row m enters at the end of m+1) on D(m) = ln x(m) minus the mean of
-ln x over m-120 .. m-1, x = USGSEC / (INVEST + LOANS) (H.8, all commercial banks, SA, FRED
+ln x over m-120 .. m-1, x = USGSEC / (INVEST + LOANS) (H.8, all commercial banks, SA, P8
 today's vintage); controls c12, c1, rv; NW 2; 721 rows 1965-08 .. 2025-08; predicted b > 0 (a
 high safe share, risk-averse banks, a high premium).
 
@@ -65,13 +65,13 @@ high safe share, risk-averse banks, a high premium).
   guessed negative: the safe share rises after market gains, as loans lag), corr(D, rv) -0.06;
   regime line at the mid-sample cut 1995-08-01 no flag, **at 2009 FLAG (easy side)**: the dose
   sits 0.98 SD higher after 2009 and the outcome 0.19 SD higher; smoothing screen `smoothed`
-  (a 120-month detrend of a stock ratio); the as-known dose (ALFRED, 308 rows 2000-01 ..) has
+  (a 120-month detrend of a stock ratio); the as-known dose (P8 vintage, 308 rows 2000-01 ..) has
   correlation +0.997 with today's.
 - **Gate: b +2.31 % a month per unit of D (+0.44 % per SD 0.19), NW t +2.71; rank of t 1 of 41
   earlier-dose calendars (most positive = 1; shifted median +0.56, SD 0.78, 5-95% +0.02 .. +2.29;
   the nearest calendars k 25..37 reach +2.07 .. +2.41) and 1 of 41 IAAFT surrogates (gating;
   median -0.18, SD 1.11; phase 1 of 41 shown). PASS (kill-only), unreplicated.**
-- Shown cells: 12 months t +2.99; **as known (ALFRED) 2000-01 .. 2025-08 +2.87** (today's same
+- Shown cells: 12 months t +2.99; **as known (P8 vintages) 2000-01 .. 2025-08 +2.87** (today's same
   rows +2.80); all securities over bank credit +1.82; no controls +2.49; halves 1965-1995
   **+1.54** / 1995-2025 +2.60; without 2008-09 .. 2009-06 +2.61; level ln x +1.92. Every cell
   has the predicted sign; revisions do not matter (as known and today's agree to 0.07 in t).
@@ -88,7 +88,7 @@ high safe share, risk-averse banks, a high premium).
 ## Step 3. W100 `noncore-funding`
 
 French Mkt-RF of month m+2 on D(m) = ln x(m) minus the mean of ln x over m-120 .. m-1, x = (large
-time deposits + borrowings) / (deposits + borrowings), H.8, FRED today's vintage; controls c12,
+time deposits + borrowings) / (deposits + borrowings), H.8, P8 today's vintage; controls c12,
 c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
 
 - Dry run: D 1983-01 .. 2025-08 (512 months), acf1 0.998, end gap 1.76, IAAFT gating (phase
@@ -125,24 +125,24 @@ c1, rv; NW 2; 409 rows 1991-08 .. 2025-08; predicted b < 0.
 
 - **Both gates use revised data, today's vintage.** H.8 levels are benchmarked and
   break-adjusted (structure changes, the 2010 consolidation of securitized loans `[memory]`).
-  As-known checks: W99's ALFRED cell covers 2000-01 .. 2025-08 (308 rows) and agrees with today's
-  (t +2.87 vs +2.80, dose corr +0.997); before 2000 no vintage is on ALFRED, so 1965-1999 rows
-  are revised-only. W100's series were renamed on the H.8 and ALFRED holds them only from 2012-08
+  As-known checks: W99's P8 vintage cell covers 2000-01 .. 2025-08 (308 rows) and agrees with today's
+  (t +2.87 vs +2.80, dose corr +0.997); before 2000 no vintage is on P8 vintage, so 1965-1999 rows
+  are revised-only. W100's series were renamed on the H.8 and P8 vintage holds them only from 2012-08
   (borrowings 2019-08); borrowings were revised substantially (a 2019 vintage shows January 2007
   about 15% below today's value, seen while checking units), so W100's pre-2012 rows rest on
   today's vintage alone.
 - **Publication lag.** The H.8 monthly level for month m appears in the release in the second
-  week of m+1 `[memory]`; the vintage dated the last day of m+1 holds month m in every ALFRED
+  week of m+1 `[memory]`; the vintage dated the last day of m+1 holds month m in every P8 vintage
   file read (checked by dates). The row enters at the end of m+1, so the lag is covered.
-- **Borrowings units:** FRED serves `H8B3094NCBAM` in USD millions (the other series in
-  billions); converted before the pushed dry run. Borrowings are taken as FRED serves them
+- **Borrowings units:** P8 serves `H8B3094NCBAM` in USD millions (the other series in
+  billions); converted before the pushed dry run. Borrowings are taken as P8 serves them
   (no seasonal adjustment applied).
 - **The 2009 regime:** both doses shift by about 1 to 1.5 SD after 2008 (ample reserves, QE,
   liquidity regulation), on the easy side for both predicted signs (`gatenull6` FLAG). The flag is
   descriptive by rule; for W99 the post hoc split above is the honest reading.
 - No replication was fixed on the card for either gate (no cached bank balance-sheet series for
   another market).
-- FRED / ALFRED use is under review by a separate lane (fred-exit-1; owner rule 2026-12-07:
+- P8 use is under review by a separate lane (p8-exit-1; owner rule 2026-12-07:
   only uses the terms allow); no action here, the verdicts are not expected to change.
 
 ## Counting

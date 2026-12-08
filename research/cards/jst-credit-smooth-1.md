@@ -24,7 +24,7 @@ No JST credit value, no BIS value and no statistic was looked at.
   `tloans` (bank loans to the non-financial private sector), `thh` (to households), `tbus` (to
   business), `gdp` (nominal). Raw annual values, **no bridging** (gaps stay gaps and are counted
   separately).
-- **BIS credit to GDP** via FRED (cached 2026-12-02 by hh-credit-1 and corp-credit-1, latest
+- **BIS credit to GDP** via P8 (cached 2026-12-02 by hh-credit-1 and corp-credit-1, latest
   vintage): `Q<ISO2>HAM770A` (households and NPISHs, all lenders, % of GDP, break-adjusted) and
   `Q<ISO2>NAM770A` (non-financial corporations, same). BIS private non-financial = H + N, so the
   tloans comparator is **H + N**; thh compares with H, tbus with N. Concept gap, stated up front:

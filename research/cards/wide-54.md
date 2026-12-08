@@ -10,7 +10,7 @@ Futures (TFF) futures-only zips (`cftc/tff/`): E-mini S&P 500 (13874A) 2006-06-1
 (097741), dollar index (098662), Eurodollar (132741) and S&P 500 annual dividend index (43874A,
 from 2017-06-27) by name and count; the TFF column names (`Dealer_`, `Asset_Mgr_`,
 `Lev_Money_`, `Other_Rept_`, `NonRept_Positions_Long_All` / `_Short_All`); and file names in
-the cache (`yahoo-1d/2026-11-12/`, `blockchain-com/`, `p10/`, `fred/api/latest/`). Gate ids
+the cache (`yahoo-1d/2026-11-12/`, `blockchain-com/`, `p10/`, `<P8>/api/latest/`). Gate ids
 **W88** and **W89** (reserved by the lead for this lane); **W89 is not used** (below).
 
 ## Fields

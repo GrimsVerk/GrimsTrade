@@ -52,42 +52,42 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   `money-growth-gate`, `fed-text-tone` (after data-wide-3 finds an allowed source for statement
   texts dated by release), `return-expectations`, `news-uncertainty-count`. For
   `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
-  FRED DGS2 (FRED use under review by lane `fred-exit-1`).
+  P8 DGS2 (P8 use under review by lane `p8-exit-1`).
 
-- 2026-12-08 (decided by the agents, lane `fred-exit-1`, under the owner's rule of 2026-12-07
-  "FRED: stop downloads its terms forbid; use primary sources ... Your call how to treat existing
-  cached FRED inputs; record it"): **FRED and ALFRED are retired as a data source.** The FRED
-  Services Terms of Use (https://fred.stlouisfed.org/legal/) cover FRED, ALFRED, the graph CSVs
+- 2026-12-08 (decided by the agents, lane `p8-exit-1`, under the owner's rule of 2026-12-07
+  "P8: stop downloads its terms forbid; use primary sources ... Your call how to treat existing
+  cached P8 inputs; record it"): **P8 are retired as a data source.** The P8
+  Services Terms of Use (P8's terms page) cover P8, its vintage archive, the graph CSVs
   and the keyed API alike and forbid, without the Bank's written consent, to "Store, cache, or
-  archive any portion of the FRED® Services or FRED® Content ... or incorporate any FRED® Content
+  archive any portion of the P8 Services or P8 Content ... or incorporate any P8 Content
   in any database, compilation, archive, cache, or other medium" (Prohibitions (p); API terms
-  (l)). Every lane caches what it reads, so there is no allowed FRED route here; robots.txt (which
-  allows the CSVs) was never the issue. (1) **No request** to any `*.stlouisfed.org` host: every
-  old fetcher calls `research/lib/fredexit.refuse` first, `scripts/backfill/fred.py` and the FRED
-  plans in `small.py` are removed, and `tests/test_fredexit.py` fails on new code that names a
-  FRED host. The live runner never used FRED (its bill rate: eng-runner-1, Treasury + H.15 file).
-  (2) **No new use** of the cached FRED-origin files (about 1,000 files, 76 MB, 25 folders;
-  `research/fred-exit-1.md` section 2): no new record, gate, replication, tally or lane reads them.
+  (l)). Every lane caches what it reads, so there is no allowed P8 route here; robots.txt (which
+  allows the CSVs) was never the issue. (1) **No request** to any P8's hosts host: every
+  old fetcher calls `research/lib/p8exit.refuse` first, `scripts/backfill/<P8 backfill>.py` and the P8
+  plans in `small.py` are removed, and `tests/test_p8exit.py` fails on new code that names a
+  P8 host. The live runner never used P8 (its bill rate: eng-runner-1, Treasury + H.15 file).
+  (2) **No new use** of the cached P8-origin files (about 1,000 files, 76 MB, 25 folders;
+  `research/p8-exit-1.md` section 2): no new record, gate, replication, tally or lane reads them.
   (3) **Kept, not used: quarantined on disk from merge.** Nothing is deleted (owner's rule
   2026-12-08, "never delete data", which cancels the deletion first planned for 2026-12-31 by the
-  lane and then for 2026-12-10 by the lead). The FRED-origin files and everything derived from
+  lane and then for 2026-12-10 by the lead). The P8-origin files and everything derived from
   them stay on disk; no code path reads them except a single re-source checker that compares a
   publisher's replacement with the cached copy as reproduction proof; no fetch, no new gate,
   replication or re-run on them. The read-side gate in code is a follow-up lane (readers and the
-  quarantine inventory in `research/fred-exit-1.md` section 6); until then the rule holds by
+  quarantine inventory in `research/p8-exit-1.md` section 6); until then the rule holds by
   instruction. Re-sourcing lanes take the series from the publishers, public-domain primary
   sources first (Board H.15/H.8/Z.1/G.17/G.19/H.10, BEA, Census, BLS, DOL, EIA, Treasury),
   third-party publishers only after their own terms are read. (4) **Recorded verdicts stand** as
   historical records; none is re-scored. The 22 cached copies of H.15 series equal the Board's release file
-  on every day (`research/fred-exit-1.md` section 4); records that read third-party series via
-  FRED (BIS, publishers A-D, Eurostat, publishers E-G) are flagged there, and
+  on every day (`research/p8-exit-1.md` section 4); records that read third-party series via
+  P8 (BIS, publishers A-D, Eurostat, publishers E-G) are flagged there, and
   none of the current claims rests on one (W53 and W73, the kill-only passes among them, were
   killed by their replications). W99 is dead already (R99 failed, PR #405); its verdict rested on
-  H.8 copies held from FRED and ALFRED, and no W99 re-run is planned. A record whose inputs are
-  FRED copies not yet re-sourced gets an appended dated note "inputs are FRED/ALFRED copies
-  quarantined under fred-exit-1 (kept, not used); not re-run". (5) Series come from their
+  H.8 copies held from P8, and no W99 re-run is planned. A record whose inputs are
+  P8 copies not yet re-sourced gets an appended dated note "inputs are P8 copies
+  quarantined under p8-exit-1 (kept, not used); not re-run". (5) Series come from their
   publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL, EIA; third-party publishers only after their own terms are read). Rule and Limits line for
-  lanes: `docs/data-sources.md`, "FRED and ALFRED".
+  lanes: `docs/data-sources.md`, "P8".
 
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
@@ -194,7 +194,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   Treasury: `home.treasury.gov` robots.txt "Allow: /", a US government work (public domain), the
   site policy sets no reuse limit. Fed: `www.federalreserve.gov` has no robots.txt (404); the
   Board's website policy: "information on Board's website is in the public domain and may be
-  copied and distributed without permission. Please cite to the Board as the source". FRED is
+  copied and distributed without permission. Please cite to the Board as the source". P8 is
   not used (its terms forbid scraping and storing), nor the Data Download Program (its custom
   builder was retired 2026-11-12, its packages go 2027-03-31, the pages 2027-07-01).
   - Convention: the **bank discount rate of the 13-week (3-month) bill, in percent**, as `^IRX`
@@ -380,8 +380,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
 
 - 2026-12-02 (run lead's call, the owner may reverse; applied first by lane `patent-gate-1`,
   W50 `patent-surge`): **a fixed, conservative release lag may stand in for missing as-known
-  vintages, for annual count series that are not revised in substance.** For FRED release 486
-  (US utility patents by country of first inventor, annual 1992-2020; ALFRED's first vintage is
+  vintages, for annual count series that are not revised in substance.** For P8 release 486
+  (US utility patents by country of first inventor, annual 1992-2020; P8's vintage first vintage is
   2021-03-19 for the whole history, so no vintages exist): the count for year t is usable from
   **1 July of year t+1** (wider than the ~3-month lag the first vintage suggests); a robustness
   row uses 1 January t+2. Why: grants are public weekly in the Official Gazette and annual

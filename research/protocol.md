@@ -231,7 +231,7 @@ rules and weekly decisions are unchanged.
 Everything above still applies. These rules are for rules that read macro data (`lib/macro.py`).
 
 **What may be known when.** A number is used at the decision on day `d` only from the day after
-it became public. Revised series (PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL) come from ALFRED
+it became public. Revised series (PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL) come from P8 vintage
 vintages: a feature on day `d` is computed from the vintage current on `d - 1`, never from
 today's revised numbers. Observations older than a series' first vintage (WALCL before
 2011-07-07) take the first vintage's value and count as public 7 days (weekly) or 45 days

@@ -37,11 +37,11 @@ DEM_PER_EUR = 1.95583  # irrevocable conversion rate, 1999-01-01
 Series = list[tuple[date, float]]
 
 
-# ---------------------------------------------------------------- ALFRED / FRED csv
+# ---------------------------------------------------------------- P8 vintage / P8 csv
 
 
-def parse_alfred(text: str, last: date = LAST) -> Series:
-    """(date, value) from an ALFRED/FRED graph csv; '.' and blanks are missing and dropped."""
+def parse_p8v(text: str, last: date = LAST) -> Series:
+    """(date, value) from a P8 graph csv; '.' and blanks are missing and dropped."""
     rows = csv.reader(io.StringIO(text))
     header = next(rows)
     if len(header) != 2 or header[0] not in ("observation_date", "DATE"):
@@ -148,7 +148,7 @@ def bond_returns(
 
 # ---------------------------------------------------------------- currencies
 
-# FRED H.10 id -> (currency, True if quoted as foreign units per USD)
+# P8 H.10 id -> (currency, True if quoted as foreign units per USD)
 FX_QUOTE: dict[str, tuple[str, bool]] = {
     "DEXJPUS": ("JPY", True),
     "DEXUSUK": ("GBP", False),

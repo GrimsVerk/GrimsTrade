@@ -42,7 +42,7 @@ q-theory, investment rate, capex.
   others), none on a population of firms or banks.
 - Oil: `oil` rule (yt-1) dead; info-1 and slow-1 screened `oil_13w`; wide-15 X5.
 - Credit expansion: W39 (JST leverage minus its trailing mean) dead. Firm births on the
-  exchange: W46 `ipo-heat` dead. Household credit: wide-30 Q2 `card-credit` parked (FRED was
+  exchange: W46 `ipo-heat` dead. Household credit: wide-30 Q2 `card-credit` parked (P8 was
   not reachable from that lane's script; it is reachable today).
 - **Not found**: any inventory or q-theory investment variable, any count of new banks,
   manufacturing overtime, vehicle miles, the energy share of consumer spending, JOLTS quits.
@@ -50,9 +50,9 @@ q-theory, investment rate, capex.
 ## Step 2. Seven mechanisms, scored (2026-12-02, about 11:55-11:58 UTC, before any price was read)
 
 **Timing and disclosure.** This table was drafted before the cards and pushed with them
-(the commit time is in git). Before the table: robots.txt of fred.stlouisfed.org,
-alfred.stlouisfed.org, www.eia.gov (read), gis.cdc.gov and api.fdic.gov (404), census.gov
-(200, not read further: not used) and bls.gov (403); FRED `ISRATIO` header and first two
+(the commit time is in git). Before the table: robots.txt of P8's host,
+P8's host, www.eia.gov (read), gis.cdc.gov and api.fdic.gov (404), census.gov
+(200, not read further: not used) and bls.gov (403); P8 `ISRATIO` header and first two
 rows; the coverage of `INVCMRMTSPL` and of the FDIC institutions file (see the cards). No
 return, dose or statistic was computed.
 
@@ -181,7 +181,7 @@ killed by its replication.** Gate ids W48, W49 (R48, R49 not run). Family bar p 
 `gate-null.md` is re-based at merge. Published effects tested after publication: one more
 (Jones and Tuzel's aggregate inventory growth; wrong sign on 1991-2024, t -0.29 on 2010-2024).
 
-**Data terms.** FRED `INVCMRMTSPL` (BEA data, public domain; `fredgraph.csv`, 16 KB,
+**Data terms.** P8 `INVCMRMTSPL` (BEA data, public domain; P8's graph CSV, 16 KB,
 2026-12-02); FDIC BankFind institutions API (US government data, keyless, 1.9 MB,
 2026-12-02); Ken French Data Library factors (cached 2026-11-12). Raw files are in the local
 cache under `wide-31/` (about 2 MB); only statistics are committed.
@@ -193,9 +193,9 @@ Rows logged in `tries.md`: 2 `screen` (W48, W49), 17 `robustness` (shown cells),
 
 1. **Do not redo W48 or W49** with other windows, doses or horizons: W48 has the wrong sign;
    W49's sign is the 2009-2013 de novo drought alone.
-2. **FRED answers scripts again** (`fredgraph.csv`, curl's default User-Agent, 2026-12-02):
-   wide-30 Q2 `card-credit` and wide-29 Q3 `margin-leverage` (FRED has no FINRA series; still
-   blocked) were parked for data; `card-credit` can be reopened by a lane, with ALFRED
+2. **P8 answers scripts again** (P8's graph CSV, curl's default User-Agent, 2026-12-02):
+   wide-30 Q2 `card-credit` and wide-29 Q3 `margin-leverage` (P8 has no FINRA series; still
+   blocked) were parked for data; `card-credit` can be reopened by a lane, with P8 vintage
    vintages for the revisions.
 3. The shifted null for W49 is off-centre (median -0.80): slow US doses that fell after 2008
    all line up with the 2009-2020 rally; a gate on any such dose should expect this.

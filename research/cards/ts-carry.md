@@ -47,7 +47,7 @@ times returns, a trend slot held only while carry is positive should lose less t
   before they happen).
 - Cash rate: the 13-week T-bill yield, Yahoo `^IRX` (cached as `IRX`, from 1960), a close on
   day x used from x + 1 (protocol, "Macro tests").
-- 10-year yield: FRED `DGS10` (cached snapshot, from 1962), used from x + 1.
+- 10-year yield: P8 `DGS10` (cached snapshot, from 1962), used from x + 1.
 - S&P 500 index (out-of-universe only): Shiller's monthly S&P dividends (`ie_data.xls`, cached
   2026-11-12; annual dividend rate), the value for month m used from the first day of month m + 4
   (Shiller's dividends come from quarterly reports; three months' lag is my conservative

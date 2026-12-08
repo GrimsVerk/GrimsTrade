@@ -6,7 +6,7 @@ dose-outcome number was read or computed**. What had been read: coverage only (f
 row counts, no value): P10 `the P10 VIX file` (from 1990-01-02, columns DATE, OPEN, HIGH, LOW,
 CLOSE) and `the P10 VVIX file` (from 2006-03-06, columns DATE, VVIX), cached 2026-11-12; Yahoo
 daily files cached 2026-11-12 for SPY (from 1993-01-29), EFA (2001-08-27), EEM (2003-04-14);
-file names in `fred/api/latest/` (BAA10Y, T10Y3M, ...), `blockchain-com/`, `p10-ratio/`,
+file names in `<P8>/api/latest/` (BAA10Y, T10Y3M, ...), `blockchain-com/`, `p10-ratio/`,
 `cftc/tff/`. Gate ids **W93** and **W94** (reserved by the lead for this lane); **W94 is not
 used** (below).
 
@@ -63,12 +63,12 @@ held asset unless said otherwise; every dose uses only bars dated on or before t
   p). Data: VIX. Outcome: SPY. Closest: `omori-clock` (the fitted rate is a smoothed volatility
   plus time since the shock).
 - **A3 `credit-slowing`** (ecology: critical slowing down, Dakos et al. 2012). Dose: lag-1
-  autocorrelation of the detrended daily changes of the BAA-Treasury spread (FRED `BAA10Y`,
+  autocorrelation of the detrended daily changes of the BAA-Treasury spread (P8 `BAA10Y`,
   cached) in a 252-bar window; the premium reading (shocks that persist carry a higher premium,
   b > 0). Outcome: SPY. Closest: W61 `claims-slowing` (the same mechanism on claims, dead).
 - **A4 `curve-flicker`** (ecology: flickering between alternative stable states before a
   transition; Sarle's bimodality coefficient). Dose: the bimodality coefficient of the daily
-  10-year less 3-month spread (FRED `T10Y3M`, cached) in a trailing year; read as a warning of a
+  10-year less 3-month spread (P8 `T10Y3M`, cached) in a trailing year; read as a warning of a
   recession regime (b < 0 for SPY). Closest: macro-1's yield-curve card (dead).
 - **A5 `hash-slowing`** (ecology: critical slowing down). Dose: lag-1 AC1 and variance of
   detrended daily hash-rate growth (blockchain.com, cached) in a 26-week window; a mining network

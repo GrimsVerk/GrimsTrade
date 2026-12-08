@@ -32,7 +32,11 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-from snaps import FED_H41_PIN, PHILLY_SPF_PIN  # noqa: E402
+from snaps import (  # noqa: E402
+    FED_H41_PIN,
+    PHILLY_SPF_PIN,
+    p8path,  # noqa: E402
+)
 
 TOL = 0.01  # rebuilt t must be within this of the stored (two-decimal) t
 
@@ -467,8 +471,8 @@ def w33() -> GateRows:  # pragma: no cover - needs the cache
     import wide17_events as e17
 
     px = _w17_px(["GSPC"], w.LAST)
-    recv = ev.parse_fred(w._read(f"fred/{w.SNAP}/{w.RECV}.csv"), w.LAST)
-    mv = ev.parse_fred(w._read(f"fred/{w.SNAP}/{w.MV}.csv"), w.LAST)
+    recv = ev.parse_p8(w._read(p8path(f"<P8>/{w.SNAP}/{w.RECV}.csv")), w.LAST)
+    mv = ev.parse_p8(w._read(p8path(f"<P8>/{w.SNAP}/{w.MV}.csv")), w.LAST)
     s3 = ev.monthly_known(ev.susceptible_dose(recv, mv), 3)
     lo, hi = e17.month_index(date(1965, 1, 1)), e17.month_index(date(2025, 9, 1))
     months = list(range(lo, hi + 1))
@@ -551,7 +555,7 @@ def w51() -> GateRows:  # pragma: no cover - needs the cache
     root = cache_root()
     vint = w.load_vintages()
     if not vint:
-        raise FileNotFoundError("ALFRED REVOLSL vintages not in the cache")
+        raise FileNotFoundError("P8 vintage REVOLSL vintages not in the cache")
     first = vint[w.month_end(w.FIRST_E)]
     with zipfile.ZipFile(root / w.FACTORS) as z:
         mkt = wide27.parse_factors(z.read(z.namelist()[0]).decode("latin-1"))

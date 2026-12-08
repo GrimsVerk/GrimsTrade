@@ -58,7 +58,7 @@ from today's revised data would leak the future.
 
 ## What was built
 
-- `lib/macro.py`: the macro layer. ALFRED vintages for the six revised series (CPI, M2, payrolls,
+- `lib/macro.py`: the macro layer. P8 vintages for the six revised series (CPI, M2, payrolls,
   unemployment, industrial production, Fed balance sheet): a feature on day `d` comes from the
   vintage current on `d - 1`, never from today's revised numbers. Market series (fed funds,
   Treasury yields, curve, Baa spread, VIX) are used from the day after the observation. Before

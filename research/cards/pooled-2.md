@@ -97,7 +97,7 @@ collateral; a futures position's excess return would be spot plus roll yield, un
 
 | Group | Series | Data | Freq | Span (first; last 2025-10) |
 |---|---|---|---|---|
-| USB3 | UST2, UST10, UST30 (UST5 sits between: left out) | ALFRED `DGS2/10/30` daily, excess over `DTB3` | weekly | 1976-06, 1962-01, 1977-02 (the tail after the last gap over 14 days) |
+| USB3 | UST2, UST10, UST30 (UST5 sits between: left out) | P8 vintage `DGS2/10/30` daily, excess over `DTB3` | weekly | 1976-06, 1962-01, 1977-02 (the tail after the last gap over 14 days) |
 | GOV9 | GOV10 JP, GB, CH, CA, DE, AU, NZ, SE, NO | `panel()`, averaged | monthly | 1955-02 (CA) .. 1989-02 (JP) |
 | FX9 | JPY, GBP, CHF, CAD, AUD, NZD, SEK, NOK (daily H.10) and EUR (`panel()`, monthly) | carry-inclusive excess | weekly (8), monthly (EUR) | from 1973-03-01 (floating) or the first month both rates exist |
 | COM8 (shown, not judged) | PPI grains, livestock, coal, natgas, crude, steel, primary nonferrous; gold (datahub, from 1971-01) | spot | monthly | 1913/1926/1947/1967 on; gold 1971 |

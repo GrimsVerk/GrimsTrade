@@ -1,14 +1,14 @@
-"""fred-resource-1: do the primary-source files reproduce the cached FRED copies? (statistics only)
+"""p8-resource-1: do the primary-source files reproduce the cached P8 copies? (statistics only)
 
-    uv run python research/lib/fredresource1_check.py [--json OUT]
+    uv run python research/lib/p8resource1_check.py [--json OUT]
 
-For every FRED copy of a public-domain US series named in `COPIES` (read-only, under the
-transition rule of DECISIONS 2026-12-08), loads the same FRED id from its publisher via
-`fredsub.load` and compares, up to the FRED file's last date: dates in both, dates on one side
+For every P8 copy of a public-domain US series named in `COPIES` (read-only, under the
+transition rule of DECISIONS 2026-12-08), loads the same P8 id from its publisher via
+`p8sub.load` and compares, up to the P8 file's last date: dates in both, dates on one side
 only, number of dates whose values differ by more than 1e-9, the largest absolute and relative
-differences with their dates. Prints a Markdown table; never prints a data row. The FRED copies
+differences with their dates. Prints a Markdown table; never prints a data row. The P8 copies
 are kept, not used for new work; this check documents the provenance of the replacements (the
-table in `research/fred-resource-1.md` comes from this script).
+table in `research/p8-resource-1.md` comes from this script).
 """
 
 from __future__ import annotations
@@ -24,39 +24,44 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-import fredsub  # noqa: E402
-from fredexit1_check import read_fred  # noqa: E402
-from snaps import DATA_LONG3_ALFRED_PIN, DATA_LONG4_ALFRED_PIN, PARKED_GATES_FRED_PIN  # noqa: E402
+import p8sub  # noqa: E402
+from p8exit1_check import read_p8  # noqa: E402
+from snaps import (  # noqa: E402
+    DATA_LONG3_P8V_PIN,
+    DATA_LONG4_P8V_PIN,
+    PARKED_GATES_P8_PIN,
+    p8path,  # noqa: E402
+)
 
 TOL = 1e-9
-API = "fred/api/latest/{sid}/2026-11-13.json"  # FRED API copies (backfill, 2026-11-13)
+API = p8path("<P8>/api/latest/{sid}/2026-11-13.json")  # P8 API copies (backfill, 2026-11-13)
 COPIES: list[tuple[str, list[str]]] = [
     (API, ["DFF", "DGS10", "DGS2", "DGS30", "DGS3MO", "FEDFUNDS", "T10Y2Y", "T10Y3M", "WALCL",
            "M2SL", "DTWEXBGS", "INDPRO", "CPIAUCSL", "PAYEMS", "DCOILWTICO"]),
-    (DATA_LONG3_ALFRED_PIN + "/{sid}.csv",
+    (DATA_LONG3_P8V_PIN + "/{sid}.csv",
      ["DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30", "DTB3", "GS1", "GS2", "GS5",
       "GS7", "GS10", "GS20", "GS30", "TB3MS", "DEXJPUS", "DEXUSUK", "DEXSZUS", "DEXCAUS",
       "DEXUSEU", "DEXUSAL", "DEXUSNZ", "DEXSDUS", "DEXNOUS", "PPIACO", "WPU01", "WPU012",
       "WPU0121", "WPU013", "WPU0211", "WPU051", "WPU0531", "WPU0561", "WPU10", "WPU101",
       "WPU102", "WPU1022", "DCOILWTICO"]),
-    (DATA_LONG4_ALFRED_PIN + "/{sid}.csv", ["CPIAUCNS"]),
-    (PARKED_GATES_FRED_PIN + "/{sid}.csv",
+    (DATA_LONG4_P8V_PIN + "/{sid}.csv", ["CPIAUCNS"]),
+    (PARKED_GATES_P8_PIN + "/{sid}.csv",
      ["BOGZ1FL663067003Q", "BOGZ1LM893064105Q", "DGS10", "CPIUFDSL"]),
-    ("wide-58/fred/fred-{sid}.csv", ["PRS85006173"]),
-    ("wide-60/fred/2026-12-07/{sid}.csv",
+    (p8path("wide-58/<P8>/<P8>-{sid}.csv"), ["PRS85006173"]),
+    (p8path("wide-60/<P8>/2026-12-07/{sid}.csv"),
      ["INVEST", "USGSEC", "LOANS", "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM"]),
-    ("wide-35/fred/2026-12-02/{sid}.csv", ["ICSA", "ICNSA"]),
-    ("wide-59/fred/2026-12-07/{sid}.csv", ["HOUST", "PERMIT"]),
-    # the newest vintage column (2025-11-30) of wide-32's last ALFRED file
-    ("wide-32/alfred/2026-12-02/{sid}_2024-12-31_2025-11-30.csv", ["REVOLSL"]),
+    (p8path("wide-35/<P8>/2026-12-02/{sid}.csv"), ["ICSA", "ICNSA"]),
+    (p8path("wide-59/<P8>/2026-12-07/{sid}.csv"), ["HOUST", "PERMIT"]),
+    # the newest vintage column (2025-11-30) of wide-32's last P8 vintage file
+    (p8path("wide-32/<P8V>/2026-12-02/{sid}_2024-12-31_2025-11-30.csv"), ["REVOLSL"]),
 ]  # fmt: skip
 
 
 def read_copy_file(path: Path) -> dict[date, float]:
-    """A FRED copy; for a multi-column alfredgraph CSV, its newest vintage (last column)."""
+    """A P8 copy; for a multi-column P8 vintage CSV, its newest vintage (last column)."""
     head = path.read_text().split("\n", 1)[0].split(",")
     if path.suffix == ".json" or len(head) <= 2:
-        return read_fred(path)
+        return read_p8(path)
     out: dict[date, float] = {}
     for r in csv.reader(io.StringIO(path.read_text())):
         if r and r[0] != head[0] and r[-1] not in (".", ""):
@@ -64,28 +69,28 @@ def read_copy_file(path: Path) -> dict[date, float]:
     return out
 
 
-def compare(fred: dict[date, float], prim: dict[date, float]) -> dict[str, object]:
-    """Statistics of a FRED copy against the primary series, up to the FRED copy's last date."""
-    last = max(fred)
-    p = {d: v for d, v in prim.items() if min(fred) <= d <= last}
-    both = sorted(fred.keys() & p.keys())
+def compare(p8: dict[date, float], prim: dict[date, float]) -> dict[str, object]:
+    """Statistics of a P8 copy against the primary series, up to the P8 copy's last date."""
+    last = max(p8)
+    p = {d: v for d, v in prim.items() if min(p8) <= d <= last}
+    both = sorted(p8.keys() & p.keys())
     out: dict[str, object] = {
-        "fred_first": str(min(fred)), "fred_last": str(last),
+        "p8_first": str(min(p8)), "p8_last": str(last),
         "prim_first": str(min(prim)) if prim else "", "prim_last": str(max(prim)) if prim else "",
-        "both": len(both), "fred_only": len(fred.keys() - p.keys()),
-        "prim_only": len(p.keys() - fred.keys()),
+        "both": len(both), "p8_only": len(p8.keys() - p.keys()),
+        "prim_only": len(p.keys() - p8.keys()),
     }  # fmt: skip
     n_diff, mabs, dabs, mrel, drel = 0, 0.0, "", 0.0, ""
     for d in both:
-        a = abs(fred[d] - p[d])
+        a = abs(p8[d] - p[d])
         if a > TOL:
             n_diff += 1
         if a > mabs:
             mabs, dabs = a, str(d)
-        r = a / abs(fred[d]) if fred[d] else (0.0 if a == 0 else math.inf)
+        r = a / abs(p8[d]) if p8[d] else (0.0 if a == 0 else math.inf)
         if r > mrel:
             mrel, drel = r, str(d)
-    first_diff = next((str(d) for d in both if abs(fred[d] - p[d]) > TOL), "")
+    first_diff = next((str(d) for d in both if abs(p8[d] - p[d]) > TOL), "")
     out.update(n_diff=n_diff, max_abs=mabs, max_abs_date=dabs, max_rel=mrel, max_rel_date=drel,
                first_diff=first_diff)  # fmt: skip
     return out
@@ -100,16 +105,16 @@ def main(argv: list[str]) -> None:  # pragma: no cover - needs the cache
         for sid in ids:
             path = root / pattern.format(sid=sid)
             if not path.exists():
-                rows.append({"copy": pattern.format(sid=sid), "sid": sid, "error": "no FRED copy"})
+                rows.append({"copy": pattern.format(sid=sid), "sid": sid, "error": "no P8 copy"})
                 continue
             try:
-                prim = fredsub.load(sid, root)
+                prim = p8sub.load(sid, root)
             except Exception as e:  # noqa: BLE001 - report and go on
                 rows.append({"copy": pattern.format(sid=sid), "sid": sid, "error": repr(e)[:120]})
                 continue
             rows.append({"copy": pattern.format(sid=sid), "sid": sid,
                          **compare(read_copy_file(path), prim)})  # fmt: skip
-    head = ("FRED copy | FRED id | FRED first | FRED last | Both | FRED only | Primary only | "
+    head = ("P8 copy | P8 id | P8 first | P8 last | Both | P8 only | Primary only | "
             "Differ | Max abs (date) | Max rel (date)")  # fmt: skip
     print(f"| {head} |\n|---|---|---|---|---:|---:|---:|---:|---|---|")
     for r in rows:
@@ -118,8 +123,8 @@ def main(argv: list[str]) -> None:  # pragma: no cover - needs the cache
             print(f"| `{folder}` | {r['sid']} | - | - | - | - | - | - | {r['error']} | - |")
             continue
         print(
-            f"| `{folder}` | {r['sid']} | {r['fred_first']} | {r['fred_last']} | {r['both']} | "
-            f"{r['fred_only']} | {r['prim_only']} | {r['n_diff']} | "
+            f"| `{folder}` | {r['sid']} | {r['p8_first']} | {r['p8_last']} | {r['both']} | "
+            f"{r['p8_only']} | {r['prim_only']} | {r['n_diff']} | "
             f"{r['max_abs']:.6g} ({r['max_abs_date'] or '-'}) | "
             f"{r['max_rel']:.3g} ({r['max_rel_date'] or '-'}) |"
         )

@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib")
 import wide31 as w  # type: ignore[import-not-found]  # noqa: E402
 
 
-def test_parse_fred_skips_blanks_and_months_after_the_train_cut() -> None:
+def test_parse_p8_skips_blanks_and_months_after_the_train_cut() -> None:
     text = "observation_date,X\n1967-01-01,10.5\n1967-02-01,.\n1967-03-01,\n2025-11-01,9\n"
-    assert w.parse_fred(text) == {w.mi(1967, 1): 10.5}
+    assert w.parse_p8(text) == {w.mi(1967, 1): 10.5}
 
 
 def test_log_growth_needs_both_months() -> None:

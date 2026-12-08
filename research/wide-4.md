@@ -39,7 +39,7 @@ Crisis", NY Fed *Current Issues* 18(3), 2012 (quotes and details on the card):
   sheet: 2018-19 and from 2022-06), before any number.
 
 Card `cards/tax-drain.md` pushed in 6b17ce8; one amendment before any value was read
-(491c15a: FRED refused automated downloads, so the first stage uses the Treasury's Daily
+(491c15a: P8 refused automated downloads, so the first stage uses the Treasury's Daily
 Treasury Statement, daily from 2005-10). Code pushed in 4717b0d before the logged run.
 
 ### Result (run once, 2026-11-18 19:28 UTC, train only)

@@ -6,7 +6,7 @@ re-score, no count change, **no change to gate code or `docs/DECISIONS.md`; adop
 lead's call**. Card: [`cards/regime-null-5.md`](cards/regime-null-5.md) (pushed before any
 number, 99c5d96a). Code: `research/lib/regimenull5.py` (regime-null-4's per-sim code without the
 BP t-null draws), offline tests `tests/test_regimenull5.py` (3). Numbers:
-[`results/regime-null-5-sim.md`](results/regime-null-5-sim.md). **No download**; no FRED-origin
+[`results/regime-null-5-sim.md`](results/regime-null-5-sim.md). **No download**; no P8-origin
 file read (M48 not re-run); no request to any Yahoo host (the cached SPY file read as it is, D88).
 CPU only, BLAS threads 1, three worker processes, about 1.2 GB RSS in total, about 75 minutes of
 wall time.
@@ -32,7 +32,7 @@ wall time.
    M72, M79J have outcomes that shift the other way, so SQ-both is within the line there (max
    6.7%, M79J S b > 0) and (b) trims it (4.9%).
 5. **Class screen W80-W105:** 19 of 24 gates are in the class (persistent monthly / weekly
-   single-series doses with 24 rows each side of 2009); 9 have FRED-origin doses; 10 can be sized
+   single-series doses with 24 rows each side of 2009); 9 have P8-origin doses; 10 can be sized
    from current inputs. Most predict a 1-month return, a kind no sized design covers (Limits).
 
 ## Size of (b) (false passes in %, b < 0 / b > 0; SQ-both in brackets)
@@ -87,8 +87,8 @@ Outside the class, reported only ((b) = SQ-both identically): D86 (13 rows befor
   gate with a monthly or weekly persistent dose fails if STEP (dose-only, card section 1 of
   regime-null-4) and #272's 2009 FLAG on the predicted side both hold. Kill-only.
 - Past passes (descriptive): (b) changes none of W32, W36, W45, W79 JP (regime-null-4).
-  **W99** (wide-60, killed by R99): inputs are FRED-origin H.8 copies, so STEP is **not
-  re-runnable (FRED retired)**. The record's 2009 line is FLAG on the easy side (Delta_x +0.98,
+  **W99** (wide-60, killed by R99): inputs are P8-origin H.8 copies, so STEP is **not
+  re-runnable (P8 retired)**. The record's 2009 line is FLAG on the easy side (Delta_x +0.98,
   Delta_y +0.19), so STEP's size condition holds; (b) would have killed W99 iff the dose's
   least-squares break lies in 2007-01..2011-01 (unknown). W99 is dead either way.
 - **W111** (news-uncertainty-1, kill-only pass pending R111; after the screen's range): dose acf1
@@ -102,39 +102,39 @@ Outside the class, reported only ((b) = SQ-both identically): D86 (13 rows befor
 
 In the class iff: (1) one outcome series, (2) monthly or weekly rows with a persistent dose (not
 an event study), (3) dose acf1 >= 0.9 as recorded, (4) >= 24 rows each side of 2009-01-01.
-"FRED-origin" = the gate's dose inputs are FRED / ALFRED copies (fred-exit-1's inventory or the
+"P8-origin" = the gate's dose inputs are P8 copies (p8-exit-1's inventory or the
 record's data line): sizing it would need re-sourced inputs first.
 
-| Gate | Record | Grid, rows, span | acf1 | Class | FRED-origin dose |
+| Gate | Record | Grid, rows, span | acf1 | Class | P8-origin dose |
 |---|---|---|---:|---|---|
-| W80 | wide-49 | monthly, 1,011, 1940-07..2024-09 | 0.959 | **in** | yes (ALFRED INDPRO) |
-| W81 | wide-50 | monthly, 543, 1979-07..2024-09 | 0.958 | **in** | yes (CUMFNS / TCU copies, fred-exit-1) |
+| W80 | wide-49 | monthly, 1,011, 1940-07..2024-09 | 0.959 | **in** | yes (P8 vintage INDPRO) |
+| W81 | wide-50 | monthly, 543, 1979-07..2024-09 | 0.958 | **in** | yes (CUMFNS / TCU copies, p8-exit-1) |
 | W82 | wide-51 | monthly spells, 176, 1960-03..2023-02 | 0.862 | out (3) | - |
-| W83 | wide-51 | monthly, 1,020, 1940-07..2025-06 (variance outcome) | 0.953 | **in** | yes (ALFRED INDPRO) |
+| W83 | wide-51 | monthly, 1,020, 1940-07..2025-06 (variance outcome) | 0.953 | **in** | yes (P8 vintage INDPRO) |
 | W84 | wide-52 | weekly, 249, 2021-01..2025-10 | 0.953 | out (4: no row before 2009) | - |
 | W85 | wide-52 | weekly, 1,020, 2005-11..2025-09 (variance outcome) | 0.941 | **in** | no (CFTC COT) |
 | W86 | wide-53 | weekly, 848, 2008-09..2025-09 | 0.966 | out (4: 13 rows before 2009) | no |
 | W87 | wide-53 | weekly, 886, 2008-06..2025-09 (variance outcome) | 0.995 | **in** (28 rows before 2009) | no (CFTC TFF) |
 | W88 | wide-54 | weekly, 886, 2008-06..2025-09 | 0.969 | **in**: sized here (D88) | no |
 | W89 | wide-56 | monthly, 448, 1985-12..2023-03 | 0.915 | **in** | no (Treasury TIC) |
-| W90 | wide-55 | monthly, 608, 1975-01..2025-08 | 0.983 | **in** | yes (DGS10, ALFRED CPI) |
+| W90 | wide-55 | monthly, 608, 1975-01..2025-08 | 0.983 | **in** | yes (DGS10, P8 vintage CPI) |
 | W91 | wide-55 | weekly, 1,084, 2004-12..2025-09 | 1.000 | **in** | no (H.4.1 file, MSPD) |
 | W93 | wide-57 | weekly, 1,652, 1994-02..2025-09 | 0.972 | **in** | no (P10 VIX) |
 | W95 | wide-58 | monthly, 608, 1975-01..2025-08 | 0.968 | **in** | no (publisher B gold) |
 | W96 | wide-58 | monthly, 577, 1977-08..2025-08 | 0.960 | **in** | yes (A576RC1, PCE) |
-| W97 | wide-59 | monthly, 944, 1947-01..2025-08 | 0.996 | **in** | yes (BEA annual via FRED) |
+| W97 | wide-59 | monthly, 944, 1947-01..2025-08 | 0.996 | **in** | yes (BEA annual via P8) |
 | W98 | wide-59 | monthly, 529, 1981-08..2025-08 | 0.991 | **in** | no (Philadelphia Fed RTDSM) |
-| W99 | wide-60 | monthly, 721, 1965-08..2025-08 | 0.998 | **in** (kill-only pass, killed by R99) | yes (H.8 via FRED / ALFRED) |
-| W100 | wide-60 | monthly, 409, 1991-08..2025-08 | 0.998 | **in** | yes (H.8 via FRED) |
+| W99 | wide-60 | monthly, 721, 1965-08..2025-08 | 0.998 | **in** (kill-only pass, killed by R99) | yes (H.8 via P8) |
+| W100 | wide-60 | monthly, 409, 1991-08..2025-08 | 0.998 | **in** | yes (H.8 via P8) |
 | W101 | wide-61 | monthly, 616, 1974-05..2025-08 | 0.984 | **in** | no (Philadelphia Fed RTDSM) |
-| W102 | wide-61 | monthly, 832, 1956-05..2025-08 | 0.995 | **in** | yes (BEA via FRED) |
+| W102 | wide-61 | monthly, 832, 1956-05..2025-08 | 0.995 | **in** | yes (BEA via P8) |
 | W103 | wide-62 | monthly, 578, 1977-07..2025-08 | 0.834 | out (3) | - |
 | W104 | wide-62 | monthly, 578, 1977-07..2025-08 | 0.926 | **in** | no (Philadelphia Fed SPF) |
 | W105 | policy-surprise-1 (#410, open) | 253 FOMC events, 1994-2025 | - | out (2: event study) | - |
 
 W92 and W94: unused numbers. **Screened in: 19 of 24 gates** (W80, W81, W83, W85, W87, W88,
-W89, W90, W91, W93, W95-W102, W104); 9 of them have FRED-origin doses (W80, W81, W83, W90, W96,
-W97, W99, W100, W102); 10 can be sized from FRED-free inputs (W85, W87, W88
+W89, W90, W91, W93, W95-W102, W104); 9 of them have P8-origin doses (W80, W81, W83, W90, W96,
+W97, W99, W100, W102); 10 can be sized from P8-free inputs (W85, W87, W88
 (done here), W89, W91, W93, W95, W98, W101, W104). Most are 1-month outcomes (m+2, NW 2), unlike
 every design sized so far (3- and 12-month outcomes, 4-week weekly outcomes): the 2009-step
 oversize needs the outcome's post-2009 shift, which a 1-month outcome carries with far less
@@ -155,7 +155,7 @@ rows start in 2008.
   M72, M77, M79J SQ-both S 8-13%: right for M77 (9.0) only; M72 3.3, M79J 6.7. (b) 4-7%: within.
 - Power cost 1-5: right (0.0-4.4); P(some over 5) 30%: none was.
 - P((b) qualifies) 45%: it did.
-- Screen: most monthly gates in the class: right (19 of 24); about half FRED-origin: 9 of 19.
+- Screen: most monthly gates in the class: right (19 of 24); about half P8-origin: 9 of 19.
 
 ## Limits
 
@@ -171,9 +171,9 @@ rows start in 2008.
 - R cells not run on M72, M77, M79J (their real dose starts 47-155 months after the grid start).
 - Generic SQ-both (earlier-only shifts, generic family choice) on every design: W43's own gate
   used both-way shifts and W79 IAAFT per leg; their own rules may size differently.
-- M48 enters as recorded (FRED-origin inputs, not re-run). If #406's quarantine gate lands at
+- M48 enters as recorded (P8-origin inputs, not re-run). If #406's quarantine gate lands at
   `wide31.py` / `wide53.py` read sites, the M49 / D88 loaders use only their FDIC, French, CFTC
-  and cached SPY reads, not the FRED ones.
+  and cached SPY reads, not the P8 ones.
 - STEP thresholds unchanged from regime-null-4 (not tuned, not sensitivity-tested).
 - Before the run: one 100-sim group of M77, D88, M44 G on a throwaway seed (timing); a reproduction
   of regime-null-4's first M49 R group on seed 7401 (exact match).
@@ -198,7 +198,7 @@ rows start in 2008.
 
 ## Follow-ups
 
-- **DEEPER**: size (b) on the FRED-free screened-in 1-month designs (W89, W95, W98, W101, W104
+- **DEEPER**: size (b) on the P8-free screened-in 1-month designs (W89, W95, W98, W101, W104
   monthly; W85, W91, W93 weekly), one seed, card first; the first test of (b) on m+2 outcomes.
 - **DEEPER (low)**: the D88 / D86 weekly step oversize (7.0 / 6.3%, under the line) has no fix;
   only worth a lane if a weekly gate with 2008 rows comes near a pass.

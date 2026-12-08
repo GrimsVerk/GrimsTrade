@@ -4,7 +4,7 @@ research/cards/wide-59.md).
 Both: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing); controls
 c12, c1, rv; NW 2; predicted b < 0.
 
-W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (FRED annual DHSGRC1A027NBEA / PCECA), Y(m) the
+W97: D(m) = ln s(Y(m)), s = PCE housing / total PCE (P8 annual DHSGRC1A027NBEA / PCECA), Y(m) the
 largest year Y with June of Y+1 <= m. Rows 1947-01 .. 2025-08.
 
 W98: in the Philadelphia Fed real-time vintage labelled m+1, L = the last observed month (<= m,
@@ -33,18 +33,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-import fredsub  # noqa: E402
-from snaps import FRENCH_PIN  # noqa: E402
+import p8sub  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
-from wide58 import keep, monthly, parse_fred_csv  # noqa: E402
+from wide58 import keep, monthly, parse_p8_csv  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED97, SEED98 = 5697, 5698
-FRED = "wide-59/fred/2026-12-07"
+P8 = p8path("wide-59/<P8>/2026-12-07")
 PHIL = "wide-59/phil/2026-12-07/hstartsMvMd.xlsx"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
@@ -191,9 +191,9 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     root = cache_root()
 
-    def fred(sid: str) -> dict[date, float]:
-        # fred-resource-1: HOUST, PERMIT from Census; the BEA series still read the FRED copy
-        return parse_fred_csv(fredsub.read_copy(root, f"{FRED}/{sid}.csv"))
+    def p8(sid: str) -> dict[date, float]:
+        # p8-resource-1: HOUST, PERMIT from Census; the BEA series still read the P8 copy
+        return parse_p8_csv(p8sub.read_copy(root, f"{P8}/{sid}.csv"))
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
@@ -201,8 +201,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         daily = parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
 
     # ---- W97
-    hous, hutl, pce = annual(fred("DHSGRC1A027NBEA")), annual(fred("DHUTRC1A027NBEA")), annual(
-        fred("PCECA"))  # fmt: skip
+    hous, hutl, pce = annual(p8("DHSGRC1A027NBEA")), annual(p8("DHUTRC1A027NBEA")), annual(
+        p8("PCECA"))  # fmt: skip
     share = {y: hous[y] / pce[y] for y in hous if y in pce}
     share_hu = {y: hutl[y] / pce[y] for y in hutl if y in pce}
     d97 = shelter_dose(share)
@@ -211,7 +211,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     g97 = Gate("W97", "shelter-share", rows97, d97, SEED97, SHIFTS, spec97, -1, m_label,
                lambda m: m_end(m + 1))  # fmt: skip
     head97 = [
-        f"FRED annual housing / PCE years {min(share)} .. {max(share)} ({len(share)}); French "
+        f"P8 annual housing / PCE years {min(share)} .. {max(share)} ({len(share)}); French "
         f"Mkt-RF to {m_label(max(mkt))}",
         *dose_head(g97, (date(1986, 5, 1), date(2009, 1, 1)), ("c12", "rv")),
     ]
@@ -247,7 +247,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c97.append(f"2. detrended (minus the previous ten years): "
                f"{cell(g97, dose=shelter_dose(share, detrend=10))}")  # fmt: skip
     c97.append(f"3. no controls: {cell(g97, spec=replace(spec97, ctrl=()))}")
-    hq, pq = fred("DHUTRC1Q027SBEA"), fred("PCEC")
+    hq, pq = p8("DHUTRC1Q027SBEA"), p8("PCEC")
     qshare = {d: hq[d] / pq[d] for d in hq if d in pq and mi(d.year, d.month) + 2 <= LAST_DOSE}
     c97.append(f"4. quarterly housing-and-utilities share (1959 on): "
                f"{cell(g97, dose=quarterly_dose(qshare))}")  # fmt: skip
@@ -268,9 +268,9 @@ def main() -> None:  # pragma: no cover - needs the cache
     c98.append(
         f"1. horizon 12 months, NW 12: {cell(g98, build(mkt, daily, spec12b), spec=spec12b)}"
     )
-    houst, permit = monthly(fred("HOUST")), monthly(fred("PERMIT"))
-    c98.append(f"2. today's FRED HOUST: {cell(g98, dose=today_gap(houst))}")
-    c98.append(f"3. today's FRED PERMIT: {cell(g98, dose=today_gap(permit))}")
+    houst, permit = monthly(p8("HOUST")), monthly(p8("PERMIT"))
+    c98.append(f"2. today's P8 HOUST: {cell(g98, dose=today_gap(houst))}")
+    c98.append(f"3. today's P8 PERMIT: {cell(g98, dose=today_gap(permit))}")
     c98.append(f"4. no controls: {cell(g98, spec=replace(spec98, ctrl=()))}")
     c98.append(
         f"5. rows 1981-08 .. 2003-07: {cell(g98, keep(rows98, 0, mi(2003, 7)))}; rows 2003-08 .. "

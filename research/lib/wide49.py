@@ -2,13 +2,13 @@
 research/cards/wide-49.md).
 
 Physiology's loss of variability on US industrial production: V(m) = SD of the twelve monthly
-log changes of `INDPRO` as known at the end of month m+1 (ALFRED vintage of that month-end);
+log changes of `INDPRO` as known at the end of month m+1 (P8 vintage of that month-end);
 dose D(m) = ln V(m) minus the mean of ln V over m-60 .. m-1, each from its own vintage. Entry
 at the end of m+1; outcome French Mkt-RF over m+2 .. m+13; controls c12, c1, rv
 (`wide28.build`) and the cycle G(m) = twelve-month log growth of production in the same
 vintage; NW 12. Predicted b > 0 (ranks on t).
 
-    uv run python -I research/lib/wide49_fetch.py   # French, FRED, ALFRED -> cache (once)
+    uv run python -I research/lib/wide49_fetch.py   # French, P8 and its vintages -> cache (once)
     REPRO=1 uv run python -I research/lib/wide49.py # W51's gate t from the re-fetched files
     DRY=1 uv run python -I research/lib/wide49.py   # counts, acf, rho_k, regime lines
     uv run python -I research/lib/wide49.py         # the one real run -> results/
@@ -37,7 +37,7 @@ from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import parse_vintages  # noqa: E402
 from wide46 import acf1_of, drop_rows, first_day, passes_pos, pos_rank, rho_k  # noqa: E402
 from wide48 import detrend  # noqa: E402
-from wide49_fetch import ALFRED_DIR, FRED_DIR, FRENCH_DIR, REVOLSL_DIR, month_end  # noqa: E402
+from wide49_fetch import FRENCH_DIR, P8_DIR, P8V_DIR, REVOLSL_DIR, month_end  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -156,8 +156,8 @@ def crash_rows(rows: Rows, mkt: Mapping[int, float], h: int = 12, level: float =
     return out
 
 
-def parse_fred(text: str) -> dict[int, float]:
-    """fredgraph.csv (observation_date, value) -> month index -> value."""
+def parse_p8(text: str) -> dict[int, float]:
+    """P8 graph CSV (observation_date, value) -> month index -> value."""
     out: dict[int, float] = {}
     for r in list(csv.reader(io.StringIO(text)))[1:]:
         if len(r) > 1 and r[1] not in ("", "."):
@@ -238,8 +238,8 @@ def main() -> None:  # pragma: no cover - needs the cache
         repro()
         return
     mkt, daily = load_market()
-    vint = load_vintages(ALFRED_DIR, "INDPRO")
-    cur = parse_fred((cache_root() / FRED_DIR / "INDPRO.csv").read_text())
+    vint = load_vintages(P8V_DIR, "INDPRO")
+    cur = parse_p8((cache_root() / P8_DIR / "INDPRO.csv").read_text())
     m0, m1 = mi(1926, 12), ROWS[1]
     v, g, lag = asknown(vint, m0, m1)
     dose = dose_from(v)
@@ -325,7 +325,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     cell("5a. Rows 1940-07 .. 1982-12", replace(SPEC, last=mi(1982, 12)))
     cell("5b. Rows 1983-01 .. 2024-09", replace(SPEC, first=mi(1983, 1)))
     cell("6. Post-sample rows 2009-01 .. 2024-09", replace(SPEC, first=mi(2009, 1)))
-    cell("7. Current-vintage dose (FRED 2026-12-07, L = m)", SPEC, dose_from(latest(cur)))
+    cell("7. Current-vintage dose (P8 2026-12-07, L = m)", SPEC, dose_from(latest(cur)))
     cell("8. Without rows 2019-10 .. 2021-12", SPEC, drop=span(mi(2019, 10), mi(2021, 12)))
     cell("9. Without rows 2008-01 .. 2009-12", SPEC, drop=span(mi(2008, 1), mi(2009, 12)))
     cell("10. Level dose ln V (no detrending)", SPEC, dose_from(v, norm=False))

@@ -164,8 +164,8 @@ matters it says so. No keys, accounts or payments were used.
 
 ## Summary for the owner (read this first)
 
-- **2026-12-08: FRED and ALFRED are retired** (their terms forbid caching): take each series
-  from its publisher; see "FRED and ALFRED" in section 5. FRED/ALFRED advice below is history.
+- **2026-12-08: P8 are retired** (their terms forbid caching): take each series
+  from its publisher; see "P8" in section 5. P8 advice below is history.
 - **Yes, there is much more free data.** The biggest win is **1-minute crypto bars**: free and
   keyless, BTC back to 2012 (Bitstamp), 2013 (Bitfinex), 2015 (Coinbase), and hundreds of coins
   since 2017 (Binance bulk files). For BTC that is ~6 million bars instead of ~4,000 daily ones.
@@ -177,8 +177,8 @@ matters it says so. No keys, accounts or payments were used.
   years only (a rolling window, so again: start saving now). Longer minute history (since 2016)
   needs a free P2 account, which only you can create.
 - **Long daily history is easy**: S&P 500 since 1927 (Yahoo), factor returns since 1926 (Ken
-  French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and VIX since 1990 (FRED).
-- **Macro without cheating**: FRED's sister site ALFRED gives each number **as it was known on a
+  French), monthly S&P since 1871 (Shiller), 10-year yield since 1962 and VIX since 1990 (P8).
+- **Macro without cheating**: P8's sister site P8 vintage gives each number **as it was known on a
   past date** (keyless, verified). That lets the agent use macro data with no look-ahead.
 - **Two warnings.** (1) P9, the former backup ETF source, shows a JavaScript bot check and its
   robots.txt disallows scripts: the fallback was removed from `sources.py` on 2026-12-07. (2) The repo is public; most exchange data
@@ -186,7 +186,7 @@ matters it says so. No keys, accounts or payments were used.
   a script can rebuild, not in git.
 - **Nothing here needs money.** Cheap paid options are listed at the end for you to decide.
 - **Recommended first three to add**: (1) intraday bars (Coinbase 1-min crypto + Yahoo hourly ETFs),
-  (2) crypto funding rates and open interest, (3) FRED/ALFRED macro with vintages.
+  (2) crypto funding rates and open interest, (3) P8 macro with vintages.
 
 ## How to read the entries
 
@@ -330,8 +330,8 @@ be committed raw (size and terms). Owner's call if you want to change the curren
   may have stopped).
 - **Verdict: LATER (investing agent)**, monthly only, and possibly no longer updated.
 
-### 2.5 FRED daily market series (RETIRED 2026-12-08: see "FRED and ALFRED" in section 5)
-- FRED (keyless `fredgraph.csv?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `VIXCLS`
+### 2.5 P8 daily market series (RETIRED 2026-12-08: see "P8" in section 5)
+- P8 (keyless `P8 graph CSV?id=`) has `DGS10` 10-year yield from 1962-01-02 (verified), `VIXCLS`
   from 1990-01-02 (verified), `DTWEXBGS` dollar index, `DCOILWTICO` oil, gold was removed. See 5.1.
 
 ## 3. Intraday ETF / stock history
@@ -415,54 +415,54 @@ be committed raw (size and terms). Owner's call if you want to change the curren
 
 ## 5. Macro
 
-### FRED and ALFRED (rule since 2026-12-08, fred-exit-1)
+### P8 (rule since 2026-12-08, p8-exit-1)
 
-**Do not use FRED or ALFRED** (`fred.stlouisfed.org`, `alfred.stlouisfed.org`, `api.stlouisfed.org`,
-CSV or keyed API). Their terms forbid storing, caching or archiving any FRED content without the
-St. Louis Fed's written consent (Prohibitions (p), API terms (l)); this project caches everything
-it reads. Code is locked: `research/lib/fredexit.refuse` and `tests/test_fredexit.py`. Decision
-and the cached FRED files (kept, not used: quarantined on disk from 2026-12-08, never deleted;
+**Do not use P8** (P8's host, P8's host, P8's host,
+CSV or keyed API). Their terms forbid storing, caching or archiving any P8 content without the
+P8's publisher's written consent (Prohibitions (p), API terms (l)); this project caches everything
+it reads. Code is locked: `research/lib/p8exit.refuse` and `tests/test_p8exit.py`. Decision
+and the cached P8 files (kept, not used: quarantined on disk from 2026-12-08, never deleted;
 only a re-source checker may read them): `docs/DECISIONS.md` 2026-12-08; terms, quarantine
-inventory, readers to gate and follow-ups: `research/fred-exit-1.md`.
+inventory, readers to gate and follow-ups: `research/p8-exit-1.md`.
 
-Take each series from its publisher (the FRED series notes name it; read that host's robots.txt
+Take each series from its publisher (the P8 series notes name it; read that host's robots.txt
 and terms before the first fetch):
 
-| FRED series family | Publisher's own file |
+| P8 series family | Publisher's own file |
 |---|---|
-| H.15 rates (`DGS*`, `GS*`, `DTB3`, `TB3MS`, `DFF`) | Board release zip `www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`; loader `research/lib/fedh15.py` (FRED ids mapped; equality checked) |
+| H.15 rates (`DGS*`, `GS*`, `DTB3`, `TB3MS`, `DFF`) | Board release zip `www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip`; loader `research/lib/fedh15.py` (P8 ids mapped; equality checked) |
 | Other Board releases (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1) | the release's own data file on `www.federalreserve.gov/releases/...` (public domain, cite the Board; the Data Download Program's packages end 2027-03-31) |
 | BLS (CPI, payrolls, PPI) | `download.bls.gov` flat files; needs the project contact (`contact.toml`) |
 | BEA (GDP, PCE, fixed assets) | BEA's interactive-table downloads or its API (the API needs a registered UserID) |
 | Census, Treasury, Labor Department, EIA | the agency's own release files |
 | Third party (BIS, publishers A-D, Eurostat, publishers E-G, ICE, S&P) | the publisher's site under its own terms, or not at all |
 
-**Loader (fred-resource-1, 2026-12-08):** `research/lib/fredsub.py` serves 67 old FRED ids from
-their publishers, keyed by the FRED id (`fredsub.load("DGS10")`, `fredsub.csv_text(id, last)` for
+**Loader (p8-resource-1, 2026-12-08):** `research/lib/p8sub.py` serves 67 old P8 ids from
+their publishers, keyed by the P8 id (`p8sub.load("DGS10")`, `p8sub.csv_text(id, last)` for
 parsers of the old CSVs): Board package zips (`fedboard.py`: H.4.1, H.6, H.8, H.10, G.17, G.19,
 Z.1; H.15 in `fedh15.py`), BLS flat files (`blsflat.py`; project contact from `contact.toml` in
 the User-Agent), Labor Department claims, Census housing, EIA oil (`usagency.py`). Mapping,
-terms and the check against the old copies: `research/fred-resource-1.md`; primary files and
-sha256: `research/fred-resource-1-manifest.csv`. BEA is not covered (robots.txt of apps.bea.gov
+terms and the check against the old copies: `research/p8-resource-1.md`; primary files and
+sha256: `research/p8-resource-1-manifest.csv`. BEA is not covered (robots.txt of apps.bea.gov
 disallows the data paths; the API needs a registered key).
 
-Real-time vintages (ALFRED's point) have no general replacement: the Philadelphia Fed Real-Time
+Real-time vintages (P8's vintage point) have no general replacement: the Philadelphia Fed Real-Time
 Data Set (5.4) covers some US series; elsewhere a gate needs the publisher's own revision
 archive or is designed without vintages.
 
 Limits line template for a record (use the line that fits):
 
-- `Limits (data source): <series> from <publisher> (<file or URL>, fetched <date>), not via FRED/ALFRED (fred-exit-1).`
-- A record whose FRED-origin inputs are not yet re-sourced (appended, dated):
-  `Limits (data source): inputs are FRED/ALFRED copies quarantined under fred-exit-1 (kept, not used); not re-run.`
+- `Limits (data source): <series> from <publisher> (<file or URL>, fetched <date>), not via P8 (p8-exit-1).`
+- A record whose P8-origin inputs are not yet re-sourced (appended, dated):
+  `Limits (data source): inputs are P8 copies quarantined under p8-exit-1 (kept, not used); not re-run.`
 
-No fetch, new gate, replication or re-run on the quarantined FRED copies: only a re-source
+No fetch, new gate, replication or re-run on the quarantined P8 copies: only a re-source
 checker (comparing a publisher's replacement with the cached copy) may read them.
 
-### 5.1 FRED (keyless CSV) - RETIRED 2026-12-08, see "FRED and ALFRED" above
-- **What:** St. Louis Fed database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
+### 5.1 P8 (keyless CSV) - RETIRED 2026-12-08, see "P8" above
+- **What:** P8's publisher database: rates (`DFF`, `FEDFUNDS`, `DGS2`, `DGS10`, `T10Y2Y`), money
   (`M2SL`, `WALCL`), credit (`BAA10Y`), inflation (`CPIAUCSL`), jobs (`PAYEMS`), VIX (`VIXCLS`).
-- **Access:** `fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>`; no key; be polite (~1 req/s).
+- **Access:** P8's host; no key; be polite (~1 req/s).
 - **Licence:** US-government series (Treasury, Fed, BLS, BEA) are public domain: committing them is
   fine. Some series are third-party copyrighted (S&P 500, ICE BofA spreads, P10 VIX): keep those
   out of git.
@@ -470,20 +470,20 @@ checker (comparing a publisher's replacement with the cached copy) may read them
 - **Probes 2026-11-12:** `DGS10` -> 200, 269 KB, from 1962-01-02. `VIXCLS` -> 200, from 1990-01-02.
 - **Verdict (2026-11-12): ADD (first wave)** together with 5.2. **Superseded 2026-12-08: do not use** (terms forbid caching).
 
-### 5.2 ALFRED vintages (keyless CSV) - RETIRED 2026-12-08, see "FRED and ALFRED" above
-- **What:** every past version of each FRED series, as it was published on a given date.
-- **Access:** `alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&vintage_date=2020-04-01`.
+### 5.2 P8 vintages (keyless CSV) - RETIRED 2026-12-08, see "P8" above
+- **What:** every past version of each P8 series, as it was published on a given date.
+- **Access:** P8's host.
   No key needed for the CSV (the JSON API does need a free key).
 - **Probe 2026-11-12:** that URL -> 200, 17 KB, column `PAYEMS_20200401`, rows from 1939.
 - **Verdict (2026-11-12): ADD (first wave); superseded 2026-12-08: do not use.** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
   time T must use the vintage as of T. Daily market rates (`DFF`, `DGS10`) are not revised, so
-  plain FRED plus "first seen" timestamps is enough for those.
+  plain P8 plus "first seen" timestamps is enough for those.
 
 ### 5.3 US Treasury daily yield curve
 - **What:** official par yield curve, 1-month to 30-year, daily since 1990.
 - **Probe 2026-11-12:** 1990 CSV from home.treasury.gov -> 200, 14 KB, `12/31/1990 ... 8.08` (10y).
 - **Licence:** public domain. **US runner:** yes.
-- **Verdict: LATER** (FRED's `DGS*` series carry the same numbers more simply).
+- **Verdict: LATER** (P8's `DGS*` series carry the same numbers more simply).
 - **Daily Treasury Bill Rates** (same site, `type=daily_treasury_bill_rates`): **USED** since
   2026-11-24 (fallback), since 2026-12-07 the cash rate's **primary** source ("13 WEEKS BANK
   DISCOUNT"); the Fed's H.15 release zip (`www.federalreserve.gov/releases/h15/data/
@@ -493,7 +493,7 @@ checker (comparing a publisher's replacement with the cached copy) may read them
 ### 5.4 Philadelphia Fed Real-Time Data Set
 - **What:** quarterly vintages of GDP, etc. since 1965, as Excel.
 - **Probe 2026-11-12:** `HEAD ROUTPUTQvQd.xlsx` -> 200, 245 KB.
-- **Verdict: LATER** (ALFRED covers this more conveniently).
+- **Verdict: LATER** (P8 vintage covers this more conveniently).
 
 ### 5.5 CFTC Commitments of Traders (legacy and TFF, futures only)
 - **What:** weekly positions by trader category (legacy: commercial / non-commercial /
@@ -511,9 +511,9 @@ checker (comparing a publisher's replacement with the cached copy) may read them
 
 ### 6.1 P10 index history (VIX, VIX9D, VIX3M, VVIX, SKEW)
 - **Probe 2026-11-12:** `P10's file host/.../the P10 VIX file` -> 307 redirect behind Cloudflare; not
-  followed (it would need a browser-like client). FRED `VIXCLS` (5.1) gives VIX daily since 1990
+  followed (it would need a browser-like client). P8 `VIXCLS` (5.1) gives VIX daily since 1990
   keyless; Yahoo has `^VIX`, `^VIX3M`, `^VVIX`, `^SKEW`.
-- **Verdict: use FRED/Yahoo for VIX; LATER** for the term structure (VIX3M/VIX ratio is a known
+- **Verdict: use P8/Yahoo for VIX; LATER** for the term structure (VIX3M/VIX ratio is a known
   risk-off signal).
 
 ### 6.2 Coin Metrics Community API (on-chain)
@@ -571,14 +571,14 @@ Prices are from memory, **not verified today**; check before paying.
 | Another paid vendor's plan | ~30 USD/month | 30+ years EOD, single-exchange intraday, news |
 | Tardis.dev | from ~50 USD/month | tick-level order books for crypto |
 
-Free-with-account (no money, but the owner must sign up): P2 (3.2), FRED API key (JSON
+Free-with-account (no money, but the owner must sign up): P2 (3.2), P8 API key (JSON
 access), two other vendors' free tiers (2 years, 5 calls/min).
 
 ## 8. Ranking for GrimsTrade (RL first)
 
 1. Crypto 1-minute bars: Coinbase (1.2) for BTC/ETH/more, Binance archive (1.1) for breadth.
 2. Crypto funding and open interest: Kraken Futures (4.1, start saving now), Binance archive (4.2).
-3. Macro with vintages: FRED + ALFRED (5.1, 5.2).
+3. Macro with vintages: P8 + P8 vintage (5.1, 5.2).
 4. ETF hourly bars from Yahoo (3.1, start saving now); ETF minute bars from P2 (3.2, needs
    account).
 5. Long daily history: Yahoo indexes from 1927 (2.1), Ken French factors from 1926 (2.3).
@@ -623,17 +623,17 @@ Shared rules for all three:
 - Append-only: rows keyed by (symbol, timestamp); new rows only; a changed past value goes to
   `revisions.jsonl`.
 
-**3. Macro with vintages (FRED + ALFRED).**
+**3. Macro with vintages (P8 + P8 vintage).**
 - What: daily `DFF`, `DGS2`, `DGS10`, `T10Y2Y`, `BAA10Y`, `VIXCLS`; weekly `WALCL`; monthly `M2SL`,
   `CPIAUCSL`, `PAYEMS`.
 - Why: the macro/cycle lane in BACKLOG; slow features for the investing agent and regime inputs
   for RL.
 - Size: under 5 MB total including vintages; US-government series may be committed (public domain);
   `VIXCLS` (P10-owned) stays in the local cache.
-- No look-ahead: monthly series are backfilled from ALFRED so each observation's value is the one
+- No look-ahead: monthly series are backfilled from P8 vintage so each observation's value is the one
   published at that time, with `available_at` = its release date; the daily job stores each new
   value with the date it first appeared. Daily market rates use the observation date + 1 day
-  (FRED posts them the next morning).
+  (P8 posts them the next morning).
 - Append-only: a later revision is a new row (new vintage), never an edit.
 
 ## 10. Code requests (for a later `src/` session)
@@ -647,9 +647,8 @@ Shared rules for all three:
 Lane `data-long-3` (record `research/data-long-3.md`, code `research/lib/long_x*.py`). Keyless,
 cached under `<cache_root>/data-long-3/`, nothing raw committed.
 
-- **ALFRED graph CSV works where FRED's does not.** `alfred.stlouisfed.org/graph/alfredgraph.csv?
-  id=<ID>&vintage_date=2025-11-10` answered for 80+ series; `fred.stlouisfed.org/graph/fredgraph.csv`
-  reset or timed out (as on 2026-11-18). The St. Louis Fed CDN reset requests with browser-like or
+- **P8 vintage graph CSV works where P8's does not.** P8's host answered for 80+ series; P8's host
+  reset or timed out (as on 2026-11-18). The P8's publisher CDN reset requests with browser-like or
   "research script" User-Agents and answered urllib's default one. A fixed `vintage_date` gives
   the series as known that day: nothing from the held-out year, no later revision.
 - **Rates:** Fed H.15 constant maturity daily `DGS1..DGS30` (1962 on; 2y 1976, 30y 1977), monthly
@@ -658,7 +657,7 @@ cached under `<cache_root>/data-long-3/`, nothing raw committed.
   (1955-2002 on); publisher B T-bill and discount rates as gap fillers (1950s on). US public domain
   (Fed); publisher A and publisher B under their own terms (attribution; keep out of git).
 - **Currencies:** Fed H.10 daily noon rates, 8 G10 currencies from 1971-01, euro from 1999-01.
-  The daily mark (`DEXGEUS`) is not on ALFRED and not in the Fed's H.10 package; only the monthly
+  The daily mark (`DEXGEUS`) is not on P8 vintage and not in the Fed's H.10 package; only the monthly
   average `EXGEUS` (1971-2001). H.10 is a weekly release: a day's rate is public the next Monday.
 - **Commodities:** BLS PPI commodity indices (all commodities 1913, groups 1926/1947, natural
   gas 1967): mid-month point prices, revised 4 months after release; WTI monthly average

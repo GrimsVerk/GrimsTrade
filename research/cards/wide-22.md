@@ -91,7 +91,7 @@ the idea; a pass says only "not dead yet".
 
 **Replication fixed now, run only if the gate passes (R36):** an independent earlier period,
 before the paper's sample. publisher D "Electric Power Production for United States"
-(FRED `M01128USM247NNBR`, keyless `fredgraph.csv`, monthly from 1919), dose 100 x ln(P(m) /
+(P8 `M01128USM247NNBR`, keyless P8's graph CSV, monthly from 1919), dose 100 x ln(P(m) /
 P(m - 12)), outcome French `Mkt-RF` of month m + 3, usage months from 1926-04 (first outcome
 1926-07) to the earlier of the series' end and 1955-12; NW 3 lags; earlier-only placebos k =
 25..103 odd; pass needs b < 0, t <= -2 and rank <= 2 of 41. Total (not industrial) production

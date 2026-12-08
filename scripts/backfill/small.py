@@ -8,17 +8,30 @@ Sources: docs/data-sources.md sections 2, 4.3, 5, 6. Sizes and paths: docs/data-
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
 from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
 
 from grimstrade.cache import cache_root, fetch_file, start_job
 from grimstrade.sources import http_get
 
-# FRED/ALFRED are retired as a data source (fred-exit-1, DECISIONS 2026-12-08: their terms forbid
-# caching). No FRED URL is planned any more; this skip is a second lock.
-SKIP_HOSTS = ("stlouisfed.org",)
+# Private dataset P8 is retired as a data source (p8-exit-1, DECISIONS 2026-12-08: its terms forbid
+# caching). No P8 URL is planned any more; this skip is a second lock. The host is kept as its
+# SHA-256 (as in research/lib/p8exit.py) so this public file does not name it.
+SKIP_HOST_SHA256 = ("6ca81fe7d7004a608b0072dd0fda98791e436c989ae2339dd488ad89341a746e",)
+
+
+def _skipped(url: str) -> bool:
+    """True if `url`'s host, or a parent domain of it, is a skipped host."""
+    labels = (urlsplit(url).hostname or "").lower().rstrip(".").split(".")
+    return any(
+        hashlib.sha256(".".join(labels[i:]).encode()).hexdigest() in SKIP_HOST_SHA256
+        for i in range(len(labels))
+    )
+
 
 TODAY = datetime.now(UTC).date()
 NOW = int(time.time())
@@ -188,7 +201,7 @@ def main() -> int:
         page += 1
         time.sleep(1)
     for i, (rel, url) in enumerate(jobs):
-        if (root / rel).exists() or any(h in url for h in SKIP_HOSTS):
+        if (root / rel).exists() or _skipped(url):
             continue
         try:
             fetch_file(root, rel, url, http_get)

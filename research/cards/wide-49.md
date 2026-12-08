@@ -45,19 +45,19 @@ for; the survivors of the filters are few, as the table shows.
   next year rises with output variability**. The finance twin is the macro-volatility premium
   (Bansal and Yaron 2004; Bansal, Khatchatrian and Yaron 2005; Lettau, Ludvigson and Wachter
   2008 `[memory]`). Dose: SD of the twelve monthly log changes of US industrial production,
-  **as known** (ALFRED vintages of `INDPRO`, keyless, from 1927), against its own past five
+  **as known** (P8 vintages of `INDPRO`, keyless, from 1927), against its own past five
   years. Dated by the vintage of the month-end. Outcome: French Mkt-RF, next twelve months.
 - **M2 `underwriting-cycle`** (insurance mathematics: ruin theory and the capacity-constraint
   model of the underwriting cycle; Gron 1994; Winter 1994 `[memory]`). Claim: when insurance
   prices rise fast, insurers' capital is scarce; a capital-constrained class of investors asks
   a higher premium, so market returns are higher after a hard market. Dose: growth of the CPI
-  for motor-vehicle insurance against all items (BLS; FRED id not found, see reality check).
+  for motor-vehicle insurance against all items (BLS; P8 id not found, see reality check).
   Outcome: French Mkt-RF, next twelve months.
 - **M3 `order-bullwhip`** (control engineering: delay in a feedback loop amplifies; Forrester
   1961; Lee, Padmanabhan and Whang 1997 `[memory]`). Claim: when new orders run ahead of
   shipments, the supply chain is in its amplifying phase and firms are building at a low cost
   of capital, so returns are lower after. Dose: growth of manufacturers' new orders minus
-  growth of shipments (Census M3; FRED `AMTMNO`, `AMTMVS`). Outcome: French Mkt-RF.
+  growth of shipments (Census M3; P8 `AMTMNO`, `AMTMVS`). Outcome: French Mkt-RF.
 - **M4 `policy-gain`** (control engineering: loop gain; the Taylor principle, Clarida, Gali and
   Gertler 2000 `[memory]`). Claim: when the central bank's response to inflation has a gain
   under one, inflation is unanchored and nominal bonds carry a higher premium. Dose: a rolling
@@ -65,12 +65,12 @@ for; the survivors of the filters are few, as the table shows.
 - **M5 `bottleneck-minimum`** (soil science: Liebig's law of the minimum). Claim: growth is set
   by the scarcest input; when the tightest industry is at its ceiling while the average is not,
   extra demand turns into prices, an inflation risk for bonds. Dose: the highest industry
-  capacity-utilisation rate against its own norm, minus the aggregate's (Fed G.17; FRED).
+  capacity-utilisation rate against its own norm, minus the aggregate's (Fed G.17; P8).
   Outcome: 10-year bond excess return; the sign is not clear in advance.
 - **M6 `capacity-drop`** (traffic flow: the fundamental diagram; flow falls once density passes
   a critical value). Claim: beyond a critical utilisation more demand lowers throughput, so the
   premium falls faster than linearly near the ceiling. Dose: a hinge of total capacity
-  utilisation (FRED `TCU`, 1967 on) above its own past 90th percentile. Outcome: French Mkt-RF.
+  utilisation (P8 `TCU`, 1967 on) above its own past 90th percentile. Outcome: French Mkt-RF.
 - **M7 `building-rotation`** (forestry: even-aged stands come up for felling together; the
   Kuznets building cycle). Claim: homes built in one boom age together, so replacement demand
   comes in echo waves that move the building cycle. Dose: the age-cohort imbalance of the
@@ -124,25 +124,25 @@ Tie rule (wide-10): fewest data fetches, then the higher prior. No tie at the to
 
 ## Data reality check (top candidates only; coverage, no values)
 
-Read on 2026-12-07 from the cloud container. robots.txt: `fred.stlouisfed.org` and
-`alfred.stlouisfed.org` allow every agent (crawl delay 1 s and 2 s; only the graph image and
+Read on 2026-12-07 from the cloud container. robots.txt: P8's host and
+P8's host allow every agent (crawl delay 1 s and 2 s; only the graph image and
 search paths are disallowed); `www.philadelphiafed.org` disallows `/api/` and search only;
 `mba.tuck.dartmouth.edu` disallows course and campaign folders only; `www.federalreserve.gov`
 has no robots.txt (404); **publisher D's data host disallows every path for every agent**, so publisher D
 files are closed to this lane although the host is on the cloud's allowed list.
-FRED and ALFRED answer `curl` with its default User-Agent only (the repo's standing fallback,
+P8 answer `curl` with its default User-Agent only (the repo's standing fallback,
 `parkedgates1._get`); a named generic User-Agent gets an empty reply.
 
-- **M1**: FRED `INDPRO` 1919-01 .. 2026-10 (1,294 rows). ALFRED `alfredgraph.csv?id=INDPRO&
+- **M1**: P8 `INDPRO` 1919-01 .. 2026-10 (1,294 rows). P8 vintage `P8 vintage CSV?id=INDPRO&
   vintage_date=<month-end>` answers from **1927-01-31** (history from 1919-01, last month
   1926-12); the vintages of 1927-12, 1935-12, 1950-12 and 1975-12 each hold 1919-01 up to the
   month before. A request for ten vintages at once that included 1926-12-31 answered 404
   (no vintage that early). Gateable: about 1,010 rows.
-- **M6**: FRED `TCU` 1967-01 .. 2026-10; one industry series (`CAPUTLG3311A2S`) from 1972.
+- **M6**: P8 `TCU` 1967-01 .. 2026-10; one industry series (`CAPUTLG3311A2S`) from 1972.
   Gateable, not picked.
-- **M2**: FRED ids `CUSR0000SETE` and `CUUR0000SETE` answer 404; the BLS API is **blocked in the
+- **M2**: P8 ids `CUSR0000SETE` and `CUUR0000SETE` answer 404; the BLS API is **blocked in the
   cloud: `api.bls.gov`** (proxy 403). Parked.
-- **M3**: FRED `AMTMNO` from 1992-02, `AMTMVS` from 1992-01 (the older SIC series were not
+- **M3**: P8 `AMTMNO` from 1992-02, `AMTMVS` from 1992-01 (the older SIC series were not
   looked for). Gateable on a short sample, not picked.
 - **M8**: the Livingston files (`medians.xlsx`, `individualdata.xlsx`) are linked from the
   Philadelphia Fed's page (200); not downloaded. Gateable on about 146 surveys, not picked.
@@ -182,9 +182,9 @@ premium) by judgement; either leaves 127.
 
 ## Data
 
-- **Dose**: ALFRED `INDPRO` (Federal Reserve industrial production index, seasonally adjusted),
+- **Dose**: P8 vintage `INDPRO` (Federal Reserve industrial production index, seasonally adjusted),
   one vintage per month-end from 1927-01-31 to 2024-10-31, fetched into
-  `wide-49/alfred/2026-12-07/` (twelve vintages a request, 2.5 s apart; nothing raw in git).
+  `wide-49/<P8V>/2026-12-07/` (twelve vintages a request, 2.5 s apart; nothing raw in git).
   Values are used as published, with their rounding.
 - **Outcome**: Ken French's monthly and daily Mkt-RF, re-fetched into `french/2026-12-07/`
   (the desktop's pinned `french/2026-11-12/` is not in the cloud). Last return month 2025-10
@@ -197,7 +197,7 @@ premium) by judgement; either leaves 127.
 
 ## Rule (frozen)
 
-- Row month m. **Vintage of m**: the ALFRED vintage as of the last day of month m+1. L = its
+- Row month m. **Vintage of m**: the P8 vintage as of the last day of month m+1. L = its
   last observed month (normally m). If L < m - 1 the row is dropped (counted in the dry run);
   if L = m - 1 the window below ends at L (the dose is then one month staler, as the market's
   was).
@@ -238,14 +238,14 @@ surrogates (when gating).
 bar 0.00078. A pass is a lead to replicate, never a strategy input.
 
 **Replication R80 (fixed now, run only after a pass, carded before its data is read):** the same
-rule, current-vintage dose, on the industrial production of the other G7 economies (FRED's publisher A
+rule, current-vintage dose, on the industrial production of the other G7 economies (P8's publisher A
 series) against the French country market returns.
 
 ## Shown, not gating
 
 1. Horizon 3 months (NW 3). 2. Horizon 6 months (NW 6). 3. **No cycle control** (c12, c1, rv
 only). 4. No controls at all. 5. Rows 1940-07 .. 1982-12 / 1983-01 .. 2024-09. 6. Post-sample:
-rows 2009-01 .. 2024-09. 7. **Current-vintage dose** (FRED `INDPRO` as fetched 2026-12-07, L = m;
+rows 2009-01 .. 2024-09. 7. **Current-vintage dose** (P8 `INDPRO` as fetched 2026-12-07, L = m;
 look-ahead through revisions, shown to size the vintage effect). 8. Without rows 2019-10 ..
 2021-12. 9. Without rows 2008-01 .. 2009-12. 10. Level dose ln V(m), no detrending. 11. A
 24-month window for V. 12. **Crash cell** (the physiological claim itself): y = 1 if the summed

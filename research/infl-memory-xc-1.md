@@ -156,5 +156,5 @@ family bar p < 0.10 / 125 = 0.0008.**
 
 ## Data size
 
-No new download (0 bytes): BIS CPI (data-long-4), publisher A long and short rates via ALFRED
+No new download (0 bytes): BIS CPI (data-long-4), publisher A long and short rates via P8 vintage
 (data-long-3). Runtime about 9 seconds.

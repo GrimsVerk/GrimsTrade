@@ -6,12 +6,12 @@ first; the commit time is in git). Same role as `cards/parked-gates-1b.md` for R
 
 ## Why a second card
 
-`cards/wide-22.md` fixed R36 on FRED `M01128USM247NNBR` (publisher D m01128, electric
+`cards/wide-22.md` fixed R36 on P8 `M01128USM247NNBR` (publisher D m01128, electric
 power production) "to the earlier of the series' end and 1955-12", and said: "If the series
 cannot be fetched keylessly or has fewer than 240 usable months, R36 is reported as not
-runnable." Fetched 2026-11-25 21:13 UTC (keyless `fredgraph.csv`): the series covers only
+runnable." Fetched 2026-11-25 21:13 UTC (keyless P8's graph CSV): the series covers only
 1919-01 .. 1938-12 (240 rows), so the usable usage months 1926-04 .. 1938-12 are 153: **R36 as
-written is not runnable** (reported in the write-up). FRED's notes for the same publisher D indicator
+written is not runnable** (reported in the write-up). P8's notes for the same publisher D indicator
 say it "is presented as two variables": 1919-1938 (`M01128USM247NNBR`) and 1936-1957
 (`M0128AUSM247NNBR`, m01128a, fetched the same night; 1936-01 .. 1957-01, 253 rows; only the
 date range and the first value of each file were printed, no growth rate or return computed).

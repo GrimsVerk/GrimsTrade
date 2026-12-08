@@ -88,7 +88,7 @@ def load_ust30(bill: Mapping[date, float]) -> cd.Ser:
 
     from grimstrade.data import ETF
 
-    y = p2._tail_after_gap(lb.alfred("DGS30"))
+    y = p2._tail_after_gap(lb.p8v("DGS30"))
     rets = [(d, x) for d, x in lx.bond_returns(y, 30.0) if d <= LAST]
     sym = "AL1-UST30"
     UNIVERSE[sym] = ETF  # research process only; src/ is untouched

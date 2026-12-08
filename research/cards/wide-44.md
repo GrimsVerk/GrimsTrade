@@ -17,7 +17,7 @@ that are not keyless. Score 5 rows, untested:
 
 | Candidate | Why not picked |
 |---|---|
-| `lending-standards` (wide-32 V2) | US SLOOS is keyless (FRED), but the candidate as scored ("tightening predicts **lower** returns", Chava, Gallmeyer and Park, JME 2015, who trace it to cash-flow news) is an under-reaction to a public quarterly survey: not a premium, so it fails F1 on a strict reading; the premium reading (tightening, then **higher** returns) is the intermediary / bad-times premium of W39 and W38/W59/W71, not a new mechanism. Its own row says power 1 needs euro-area BLS data, whose host disallows scripts and AI agents; BoE IADB disallows `/boeapps/iadb` in robots.txt. |
+| `lending-standards` (wide-32 V2) | US SLOOS is keyless (P8), but the candidate as scored ("tightening predicts **lower** returns", Chava, Gallmeyer and Park, JME 2015, who trace it to cash-flow news) is an under-reaction to a public quarterly survey: not a premium, so it fails F1 on a strict reading; the premium reading (tightening, then **higher** returns) is the intermediary / bad-times premium of W39 and W38/W59/W71, not a new mechanism. Its own row says power 1 needs euro-area BLS data, whose host disallows scripts and AI agents; BoE IADB disallows `/boeapps/iadb` in robots.txt. |
 | `river-freight` (wide-21 S3) | fails its own size check (stated in its row) |
 | `crackdown-shock`, `fraud-revelation`, `jackpot-substitution` | no keyless dated data (their rows) |
 | `scotus-business` / `news-novelty` | cause 0 / narrative channel dead (W34) |

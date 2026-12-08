@@ -7,7 +7,7 @@ d44df84, 20:03 UTC). Code: `research/lib/w54lomo1.py` (pushed before the first r
 tests `tests/test_w54lomo1.py` (4, offline; the FWL split sums to `hhcredit1.fit`'s slope).
 Results: [`results/w54-lomo-1.md`](results/w54-lomo-1.md) (the card's run, 20:05 UTC) and
 [`results/w54-lomo-1-posthoc.md`](results/w54-lomo-1-posthoc.md) (shown after it). No download
-(0 bytes): W54's cached ALFRED files and French returns through `gatenull5` / `hhcredit1` /
+(0 bytes): W54's cached P8 vintage files and French returns through `gatenull5` / `hhcredit1` /
 `panelepisodes1` / `panelnull` (imported, not edited). W54 reproduces exactly (t -1.20, shifted
 median -1.21, SD 1.34, rank 21 of 41, 3,077 rows).
 

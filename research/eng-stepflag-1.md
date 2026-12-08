@@ -5,7 +5,7 @@ entry of 2026-12-08 ("regime-step kill, rule (b), adopted"). This is tooling, no
 no gate, no card, no tries row, counts unchanged. **No past verdict changes and no past gate is
 re-scored**: existing callers of `gatenull6.dry_run_line` print exactly what they printed before.
 No download. The only data read are cached MoF JGB yields (zc-widen-1 cache, for the real-row
-check in section 3). No FRED-origin file, no Yahoo host.
+check in section 3). No P8-origin file, no Yahoo host.
 
 ## 1. What was built
 
@@ -69,7 +69,7 @@ the test above checks the glue around them (grid, cut, window, order, NaN, sides
 `research/lib/engstepflag1.py` runs the helper on W79's JP leg. These are the real rows of
 regime-null-5's M79J design (spread-unseen-1's `build("JP", jp_curve())`, 458 monthly rows,
 12-month outcome). W79 JP is the one row of `research/results/regime-null-4-past.md` whose inputs
-are free, cached and not FRED-origin.
+are free, cached and not P8-origin.
 
 | | Delta_x | Delta_y | break | STEP | FLAG |
 |---|---:|---:|---|---|---|

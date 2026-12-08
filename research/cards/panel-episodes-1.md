@@ -43,8 +43,8 @@ undefined drop out at that k).
 
 ## Cells, per gate
 
-For each of W53, W54 and W55 (W55 only if its cached ALFRED inputs are in the local cache under
-`house-price-1/alfred/2026-12-02`; else skipped and said so):
+For each of W53, W54 and W55 (W55 only if its cached P8 vintage inputs are in the local cache under
+`house-price-1/<P8V>/2026-12-02`; else skipped and said so):
 
 1. Base (reproduction: must match each record's b, t, rows, shifted median and SD).
 2. Drop all five episodes together.
@@ -95,8 +95,8 @@ here.
 
 ## Data and code
 
-No download. Cached inputs only: hh-credit-1 and corp-credit-1 ALFRED files and the French
-international returns via `hhcredit1` / `gatenull5` (imported, never edited), W55's ALFRED files
+No download. Cached inputs only: hh-credit-1 and corp-credit-1 P8 vintage files and the French
+international returns via `hhcredit1` / `gatenull5` (imported, never edited), W55's P8 vintage files
 from the house-price-1 cache. Code `research/lib/panelepisodes1.py`, `research/lib/panelnull.py`,
 tests `tests/test_panelnull.py`. At most one heavy process. Results
 `research/results/panel-episodes-1.md`, record `research/panel-episodes-1.md`, tries.md note rows.

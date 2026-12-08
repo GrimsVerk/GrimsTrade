@@ -1,6 +1,6 @@
-"""Federal Reserve Board statistical releases from the Board's own package files (fred-resource-1).
+"""Federal Reserve Board statistical releases from the Board's own package files (p8-resource-1).
 
-Replaces the FRED copies of Board series (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1; H.15 is in
+Replaces the P8 copies of Board series (H.4.1, H.6, H.8, H.10, G.17, G.19, Z.1; H.15 is in
 `fedh15.py`). Each release's full package is one zip of SDMX XML, the same format as the H.15
 release zip, served by the Board's Data Download Program:
 
@@ -15,7 +15,7 @@ snapshot; a later refresh takes the release page's own data file instead.
 
     uv run python research/lib/fedboard.py fetch H8 H10 Z1 G17 G19 H6   # write-once, today
 
-`load(root, rel, snap, names)` returns {series name: {day: value}}; `fredsub.py` maps the old FRED
+`load(root, rel, snap, names)` returns {series name: {day: value}}; `p8sub.py` maps the old P8
 ids to these names.
 """
 
@@ -43,7 +43,7 @@ def path(root: Path, rel: str, snap: str) -> Path:
 def parse(body: bytes, names: Iterable[str]) -> dict[str, dict[date, float]]:
     """{series name: {period date: value}}; status "A" only (the H.15 parser, same SDMX format).
     Monthly and quarterly periods are dated by the release's own TIME_PERIOD (period end for
-    monthly/quarterly packages); callers re-date where FRED dated the first day of the period."""
+    monthly/quarterly packages); callers re-date where P8 dated the first day of the period."""
     return fedh15.parse(body, names)
 
 

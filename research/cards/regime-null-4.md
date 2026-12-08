@@ -139,5 +139,5 @@ verdict, count or record outside this lane changes.
 (reuses `regimenull2.py` / `regimenull3.py`; checkpoints per cell in the lead's scratch dir),
 offline tests `tests/test_regimenull4.py` (STEP rule, break estimator, masks). One `note` row in
 `tries.md` (methods study, not a try). No download: French factors, Ritter IPO, Shiller,
-FRED, FDIC and Philadelphia Fed files as the gate lanes cached them; no request to any Yahoo
+P8, FDIC and Philadelphia Fed files as the gate lanes cached them; no request to any Yahoo
 host. CPU only, BLAS threads 1, at most 6 processes, total RSS < 3 GB.

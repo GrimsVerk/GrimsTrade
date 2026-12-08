@@ -114,7 +114,7 @@ neither: 85%.
 ## Data
 
 No new download (0 bytes): BIS CPI (data-long-4), publisher A 10-year yields and 3-month rates via
-ALFRED (data-long-3), through `inflmemxc1.load()`. Train only: no return or CPI after 2025-09.
+P8 vintage (data-long-3), through `inflmemxc1.load()`. Train only: no return or CPI after 2025-09.
 
 ## Count
 

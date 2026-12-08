@@ -47,7 +47,7 @@ and report.
 Cache: invest1's `_latest()` picks the last-sorted folder under `<cache>/yahoo-1d`, which is now
 a folder without `^GSPC`. As in invest-rescore-1, the run sets `GRIMSTRADE_DATA` to a view
 (symlinks) under the job tmp dir named `ecy-parts-1-cache` holding only `shiller`, `french`,
-`fred` and `yahoo-1d/2026-11-12`. `invest1.py` is not changed.
+`<P8>` and `yahoo-1d/2026-11-12`. `invest1.py` is not changed.
 
 ## Ablations (each in both ways; comparator `tsmom12-m` on the same data)
 

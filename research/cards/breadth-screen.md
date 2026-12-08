@@ -48,7 +48,7 @@ SOYB, WEAT): the class cross-section grows over time (this is stated, not fixed)
 ## Signals: multi-signal's five, unchanged
 
 Exactly as in `cards/multi-signal.md` (formulas, windows, minimum bars, the `/ sigma_i` scaling,
-the FRED `DGS3MO`/`DGS10` lag of one day): `value` (AMP: ln mean close 5.5..4.5 years ago minus
+the P8 `DGS3MO`/`DGS10` lag of one day): `value` (AMP: ln mean close 5.5..4.5 years ago minus
 ln close, / sigma), `carry` (Koijen et al., / sigma), `xsmom` (AMP MOM2-12, / sigma), `lowvol`
 (-sigma), `bab` (FP, -beta to SPY, 252-day vol, 5-year 3-day correlation). Reference `tsmom12`
 (365-day log return > 0) and `z365`.

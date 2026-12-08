@@ -8,11 +8,11 @@ fluctuation analysis) applied to inflation. Candidate K1 of `research/wide-35.md
 
 ## What was seen before this card (disclosed)
 
-- `CPIAUCNS` (BLS CPI-U, all items, not seasonally adjusted, 1982-84 = 100), ALFRED vintage
-  2025-11-10, cached by data-long-4 under `data-long-4/alfred/2025-11-10/CPIAUCNS.csv`: the
+- `CPIAUCNS` (BLS CPI-U, all items, not seasonally adjusted, 1982-84 = 100), P8 vintage
+  2025-11-10, cached by data-long-4 under `data-long-4/<P8V>/2025-11-10/CPIAUCNS.csv`: the
   header and the 1913-01 .. 1915-08 rows (9.7 .. 10.2) were printed. No inflation rate,
   exponent or dose was computed.
-- `DGS10` (daily 10-year constant-maturity Treasury yield), ALFRED vintage 2025-11-10, cached by
+- `DGS10` (daily 10-year constant-maturity Treasury yield), P8 vintage 2025-11-10, cached by
   data-long-3: the header and the first two rows (1962-01-02 4.06, 1962-01-03 4.03). Used by
   other lanes for bond returns, never against an inflation-persistence dose.
 - Ken French monthly and daily factors (cached 2026-11-12): RF used by many lanes.

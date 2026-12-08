@@ -200,7 +200,7 @@ B-flag (shown): SQ-both and not FLAG. STEP / FLAG / S&F: firing rates.
 - power: largest (b) cost 4.4 points (M72); met
 - **Adoption rule: both lines hold: (b) qualifies for adoption.**
 
-M48 (W48's rows; FRED-origin inputs, not re-run) enters the rule as recorded by
+M48 (W48's rows; P8-origin inputs, not re-run) enters the rule as recorded by
 regime-null-4 (seed 7401): (b) largest null rate 4.3%, power cost 4.1 points.
 
 Status quo (SQ-both) over the line: D46 S b<0 11.5; D46 D b<0 8.8; M47 S b<0 11.2; M47 D b<0 10.0; M44 S b<0 13.5; M44 D b<0 8.4; M49 S b<0 11.6; M49 D b<0 11.1; M77 S b<0 9.0

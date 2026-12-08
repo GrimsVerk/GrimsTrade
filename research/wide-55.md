@@ -12,7 +12,7 @@ to the gym, the daily runner or the live strategies. Train only: nothing after 2
   [`results/duration-sink.md`](results/duration-sink.md) (dry run:
   [`results/wide-55-dry.md`](results/wide-55-dry.md)).
 - One dry run, one real run (14:44 UTC); no code changed between them.
-- **Data.** Desktop cache: datahub monthly gold (2026-11-18), FRED `DGS10`, ALFRED `CPIAUCSL`
+- **Data.** Desktop cache: datahub monthly gold (2026-11-18), P8 `DGS10`, P8 vintage `CPIAUCSL`
   vintages, the H.4.1 file (2026-11-19), Yahoo daily TLT, IEF, GLD, BTC-USD (cached 2026-11-12;
   **no new Yahoo request**). **One new download**: MSPD table 1 from fiscaldata.treasury.gov
   (robots.txt allows all; five pages, 0.7 MB, 2001-01 .. 2026-11, months after 2025-10 not read),
@@ -32,7 +32,7 @@ review).
   about TLT was seen before the dry run.
 - **Deviation found in the dry run (data, not a choice):** the card fixed W90's dose series as
   1966-06 .. 2025-08. Through `lib/macro.py`'s as-known rule the cached CPI vintages give an
-  inflation rate only from 1972-01 (ALFRED's first CPI vintage, 1972-07-21, holds no
+  inflation rate only from 1972-01 (P8's vintage first CPI vintage, 1972-07-21, holds no
   observations before about 1971; the older ones appear first in a 1994 vintage). The gate rows
   (1975-01 ..) all have a dose; for the earlier-dose calendars, k months back of the first rows
   reach before 1972, so 67 of 608 rows miss some shifted doses and each shifted fit runs on the
@@ -75,7 +75,7 @@ relation, both `[memory]`). Claim: the higher the as-known real 10-year yield, t
 return over the next month, beyond its own past returns and volatility (b > 0).
 
 **Rule (frozen).** Month ends 1975-01 .. 2025-08. Dose R(m) = DGS10 at the last observation dated
-<= m_end - 1, minus CPI y/y from the ALFRED vintage current on m_end - 1 (percent). Outcome
+<= m_end - 1, minus CPI y/y from the P8 vintage current on m_end - 1 (percent). Outcome
 ln(G(m+2) / G(m+1)), G the datahub monthly gold figure (a month average, so both months lie after
 the decision). Controls c1, c12, v12; NW 2. Pass: b > 0, t >= 2, rank <= 2 of 41 earlier-dose
 calendars (k 25..103 months) and of 41 surrogates (gating if acf >= 0.8).

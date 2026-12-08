@@ -1,6 +1,6 @@
-"""DOL claims, Census starts/permits, EIA WTI spot from their publishers (fred-resource-1).
+"""DOL claims, Census starts/permits, EIA WTI spot from their publishers (p8-resource-1).
 
-Replaces the FRED copies of five public-domain US series, keyed by the old FRED id; files are
+Replaces the P8 copies of five public-domain US series, keyed by the old P8 id; files are
 cached under `<cache_root>/<folder>/<snap>/`:
 
 - ICSA, ICNSA: Labor Department, Employment and Training Administration (ETA 539 national
@@ -35,7 +35,7 @@ Terms (read 2026-12-08):
   claims tables are works of the US Government (17 U.S.C. 105: no copyright). Cite "U.S.
   Department of Labor, Employment and Training Administration".
 
-Units, as FRED: claims in persons (number), week ending Saturday; HOUST and PERMIT thousands of
+Units, as P8: claims in persons (number), week ending Saturday; HOUST and PERMIT thousands of
 units, seasonally adjusted annual rate, dated the first of the month; DCOILWTICO dollars per
 barrel, business days.
 
@@ -58,7 +58,7 @@ DOL_URL = "https://oui.doleta.gov/unemploy/wkclaims/report.asp"
 CENSUS_URL = "https://www.census.gov/construction/nrc/xls/{name}"
 EIA_URL = "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls"
 
-# FRED id -> (cache folder, file name)
+# P8 id -> (cache folder, file name)
 FILES = {
     "ICSA": ("dol-eta", "claims-us.xml"),
     "ICNSA": ("dol-eta", "claims-us.xml"),
@@ -138,21 +138,21 @@ def parse_eia(body: bytes) -> dict[date, float]:
     return out
 
 
-def path(root: Path, snap: str, fred_id: str) -> Path:
-    folder, name = FILES[fred_id]
+def path(root: Path, snap: str, p8_id: str) -> Path:
+    folder, name = FILES[p8_id]
     return root / folder / snap / name
 
 
-def load(root: Path, snap: str, fred_id: str) -> dict[date, float]:
-    """{date: value} for one old FRED id from the cached primary file of snapshot `snap`."""
-    p = path(root, snap, fred_id)
-    if fred_id in ("ICSA", "ICNSA"):
-        return parse_dol(p.read_bytes(), seasonal=fred_id == "ICSA")
-    if fred_id in CENSUS_SHEET:
-        return parse_census(long_x.xlsx_rows(p, CENSUS_SHEET[fred_id]))
-    if fred_id == "DCOILWTICO":
+def load(root: Path, snap: str, p8_id: str) -> dict[date, float]:
+    """{date: value} for one old P8 id from the cached primary file of snapshot `snap`."""
+    p = path(root, snap, p8_id)
+    if p8_id in ("ICSA", "ICNSA"):
+        return parse_dol(p.read_bytes(), seasonal=p8_id == "ICSA")
+    if p8_id in CENSUS_SHEET:
+        return parse_census(long_x.xlsx_rows(p, CENSUS_SHEET[p8_id]))
+    if p8_id == "DCOILWTICO":
         return parse_eia(p.read_bytes())
-    raise KeyError(fred_id)
+    raise KeyError(p8_id)
 
 
 def fetch(snap: str) -> None:  # pragma: no cover - network

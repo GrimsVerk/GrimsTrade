@@ -1,6 +1,6 @@
 # W111 `news-uncertainty` (news-uncertainty-1; card research/cards/news-uncertainty-1.md)
 
-Code `research/lib/newsunc1.py`, one real run. Inputs: Baker-Bloom-Davis news-based EPU (`Main News Index`, CC BY 4.0; cite Baker, Bloom and Davis 2016 and www.PolicyUncertainty.com), EMV (Baker, Bloom, Davis and Kost 2019), SF Fed Daily News Sentiment Index (Shapiro, Sudhof and Wilson; Buckman et al. 2020), cached French factors. No Yahoo file, no FRED / ALFRED file, no network.
+Code `research/lib/newsunc1.py`, one real run. Inputs: Baker-Bloom-Davis news-based EPU (`Main News Index`, CC BY 4.0; cite Baker, Bloom and Davis 2016 and www.PolicyUncertainty.com), EMV (Baker, Bloom, Davis and Kost 2019), SF Fed Daily News Sentiment Index (Shapiro, Sudhof and Wilson; Buckman et al. 2020), cached French factors. No Yahoo file, no P8 file, no network.
 
 ## Dry run (as pushed before the real run)
 

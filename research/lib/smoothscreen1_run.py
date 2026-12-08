@@ -29,8 +29,8 @@ import smoothscreen1 as ss  # noqa: E402
 from snaps import (  # noqa: E402
     DAMODARAN_PIN,
     DATA_LONG3_YAHOO_PIN,
-    DATA_LONG4_ALFRED_PIN,
     DATA_LONG4_FRENCH_PIN,
+    DATA_LONG4_P8V_PIN,
     FRENCH_GSY_PIN,
     FRENCH_PIN,
     INSURE2_RAW_PIN,
@@ -509,7 +509,7 @@ def load_long_x(root: Path) -> list[Item]:
             )
         )
     # raw inputs: PPI all commodities as a level (reference for AQR), daily WTI
-    ppi = lx.consecutive(lb.alfred("PPIACO"))
+    ppi = lx.consecutive(lb.p8v("PPIACO"))
     out.append(
         Item(
             "PPI",
@@ -521,13 +521,14 @@ def load_long_x(root: Path) -> list[Item]:
             note="BLS mid-month point price",
         )
     )
-    w = lb.alfred("DCOILWTICO")
-    out.append(daily_item("ALFRED", "DCOILWTICO WTI daily", [d for d, _ in w], [v for _, v in w]))
+    w = lb.p8v("DCOILWTICO")
+    days, vals = [d for d, _ in w], [v for _, v in w]
+    out.append(daily_item("P8 vintage", "DCOILWTICO WTI daily", days, vals))
     for sid in ("DGS10", "DEXJPUS", "DEXUSUK"):
-        s = lb.alfred(sid)
+        s = lb.p8v(sid)
         out.append(
             Item(
-                "ALFRED",
+                "P8 vintage",
                 f"{sid} daily (level)",
                 "D",
                 "yield" if sid.startswith("DGS") else "price",
@@ -542,10 +543,10 @@ def load_puba_shares(root: Path) -> list[Item]:
     import long_x as lx
 
     out = []
-    folder = root / DATA_LONG4_ALFRED_PIN
+    folder = root / DATA_LONG4_P8V_PIN
     for f in sorted(folder.glob("SPASTT01*M661N.csv")):
         cc = f.stem[8:10]
-        s = lx.parse_alfred(f.read_text())
+        s = lx.parse_p8v(f.read_text())
         lev = {ym(d.year, d.month): v for d, v in s}
         out.append(
             Item(

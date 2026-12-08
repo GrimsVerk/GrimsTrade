@@ -113,7 +113,7 @@ def parse_yahoo(obj: Mapping, adj: bool, last: date = LAST_DAY) -> Px:
     return Px(days, c)
 
 
-def parse_fred(obj: Mapping, last: date = LAST_DAY) -> Px:
+def parse_p8(obj: Mapping, last: date = LAST_DAY) -> Px:
     days, c = [], []
     for o in obj["observations"]:
         d = date.fromisoformat(o["date"])
@@ -661,7 +661,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     if res7["pass"]:
         leg = load_legacy(root, CORE, R87_LAST)
         r_dose, r_when = net_share(leg, CORE, sign=-1.0)
-        dgs = parse_fred(json.loads((root / snaps.FRED_DGS10_PIN).read_text()))
+        dgs = parse_p8(json.loads((root / snaps.P8_DGS10_PIN).read_text()))
         r_rows = rows_for([dgs], r_when, R87_FIRST, R87_LAST, kind="lnrv", level=True)
         rep87 = "R87 (legacy NC net short, DGS10 changes, 1994-2006) " + replicate(
             r_rows, r_dose, SEED87

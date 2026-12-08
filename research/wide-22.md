@@ -125,7 +125,7 @@ size or channel above.
 
 **Picked by the rule.** E1 scores 7 (highest), with keyless monthly data from 1973 (EIA) and
 US market returns from 1926 (French), and a fixed replication on an independent earlier
-period (publisher D electric power production 1919-, FRED keyless). **Gated: E1 as W36
+period (publisher D electric power production 1919-, P8 keyless). **Gated: E1 as W36
 `grid-load-premium`** (card `cards/wide-22.md`, pushed before any return was read; W36 is the
 next free id after W35 on `main`'s `gate-null.md`, provisional since parallel lanes may take
 it too; replication R36). E2 (score 5) is the next candidate: power 0 (about five storage-deficit
@@ -215,9 +215,9 @@ gives: one large episode moves t by one unit.
 
 ### R36, the replication (card b, one real run, 2026-11-25 21:15:27 UTC): fails, W36 is dead
 
-R36 as first written (`cards/wide-22.md`) was not runnable: FRED `M01128USM247NNBR` ends in
+R36 as first written (`cards/wide-22.md`) was not runnable: P8 `M01128USM247NNBR` ends in
 1938-12 (153 usable usage months, under the card's 240). `cards/wide-22b.md`, pushed after the
-W36 number and before any R36 number (21:14:54 UTC), splices publisher D indicator's two FRED
+W36 number and before any R36 number (21:14:54 UTC), splices publisher D indicator's two P8
 variables (`M01128` to 1938, `M0128A` from 1939) on year-on-year growth and keeps the rest of
 R36.
 
@@ -269,7 +269,7 @@ Published effects tested after publication: 1 more (Da, Huang and Yun
 W36 too; the lead renumbers).
 
 Rows logged in `tries.md`: 2 `screen` (W36, R36), 1 `robustness` (post hoc), 12 `note` (one per
-candidate scored but not gated). Data downloaded: 0.6 MB (EIA) + 8 kB (two FRED files).
+candidate scored but not gated). Data downloaded: 0.6 MB (EIA) + 8 kB (two P8 files).
 
 ## Next
 

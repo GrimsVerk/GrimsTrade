@@ -15,16 +15,16 @@ averages).
 
 Sources to try, in order (spans as documented, to be read from the files):
 
-1. **ALFRED keyless CSV**, vintage 2025-11-10 (`alfredgraph.csv?id=<ID>&vintage_date=2025-11-10`):
+1. **P8 vintage keyless CSV**, vintage 2025-11-10 (`P8 vintage CSV?id=<ID>&vintage_date=2025-11-10`):
    the series as known on 2025-11-10, so the files hold nothing from the held-out year and no
-   later revision. Plain `fredgraph.csv` timed out from this machine tonight (HTTP/2 reset, then
-   no answer), as on 2026-11-18; ALFRED answered.
+   later revision. Plain P8's graph CSV timed out from this machine tonight (HTTP/2 reset, then
+   no answer), as on 2026-11-18; P8 vintage answered.
    - US Treasury constant-maturity yields: daily `DGS1`, `DGS2`, `DGS5`, `DGS7`, `DGS10`,
      `DGS20`, `DGS30`; monthly averages `GS1`, `GS5`, `GS10`; bills `DTB3`, `TB3MS`.
    - FX spot (Fed H.10 noon buying rates, New York): `DEXJPUS`, `DEXUSUK`, `DEXSZUS`,
      `DEXCAUS`, `DEXGEUS` (to 2001) + `DEXUSEU` (from 1999), `DEXUSAL`, `DEXUSNZ`, `DEXSDUS`,
      `DEXNOUS`.
-   - Foreign short and long rates (publisher A's indicator set via FRED, monthly):
+   - Foreign short and long rates (publisher A's indicator set via P8, monthly):
      `IR3TIB01<cc>M156N` (3-month interbank), `IRLTLT01<cc>M156N` (10y government) for the
      same currencies.
    - Commodities: `PPIACO` and PPI commodity groups (BLS), `WTISPLC` (WTI monthly),
@@ -91,26 +91,26 @@ use a value before that day.
 
 | Source (all keyless) | Series | Span in the cache (to 2025-10) | Freq | Available | Revised? | Terms |
 |---|---|---|---|---|---|---|
-| ALFRED, Fed H.15 | `DGS1/2/5/7/10/20/30`, `DTB3` | 1962-01 (2y 1976-06, 30y 1977-02 (no gap in the cached vintage: 2002-02..2006-02 has values), 20y gap 1987-1993), bills 1954 | daily | next business day | no (rare corrections) | US public domain |
-| ALFRED, Fed H.15 | `GS1/2/5/7/10/20/30`, `TB3MS` | 1953-04 (bills 1934) | monthly average | first business day of next month | no | US public domain |
-| ALFRED, Fed H.10 | `DEXJPUS`, `DEXUSUK`, `DEXSZUS`, `DEXCAUS`, `DEXUSAL`, `DEXUSNZ`, `DEXSDUS`, `DEXNOUS` (1971-01), `DEXUSEU` (1999-01) | 1971-01-04 | daily (noon New York buying rates) | the Monday after the week (H.10 is weekly) | no | US public domain |
-| ALFRED, Fed H.10 | `EXGEUS` (mark per USD) | 1971-01..2001-12 | monthly average | as above | no | US public domain |
-| ALFRED, publisher A | `IR3TIB01<cc>M156N` (3m interbank), `IRSTCI01<cc>M156N` (call money), `IRLTLT01<cc>M156N` (long-term government) | per country, 1955-2002 (table in results) | monthly average | about 2 months later (coded: start of m+3) | occasionally | publisher A data, attribution (publisher A terms; FRED marks them "copyright publisher A"): do not commit |
-| ALFRED, publisher B | `INTGST<cc>M193N` (T-bill), `INTDSR<cc>M193N` (discount) | 1950-1964 on, most end 2013-2021 | monthly | not coded (gap fillers before 1986 only) | occasionally | publisher B terms, attribution: do not commit |
-| ALFRED, BLS PPI | `PPIACO`, `WPU01`, `WPU012`, `WPU0121`, `WPU013`, `WPU051`, `WPU0531`, `WPU0561`, `WPU10`, `WPU101`, `WPU102`, `WPU1022` | 1913-01 / 1926-01 / 1947-01 (natgas 1967) to 2025-08 | monthly; the price of the Tuesday of the week with the 13th, not an average | about the 16th of the next month | yes, 4 months after first release | US public domain |
-| ALFRED | `WTISPLC` (WTI, monthly average, 1946), `DCOILWTICO` (WTI daily, EIA, 1986) | | | | no | WTISPLC: third-party source on FRED (do not commit); EIA public domain |
-| ALFRED, publisher B PCPS | `POILWTIUSDM`, `PCOPPUSDM`, `PWHEAMTUSDM`, `PMAIZMTUSDM`, `PNGASUSUSDM` | 1990-01 | monthly average | | | publisher B terms; cross-checks only |
+| P8 vintage, Fed H.15 | `DGS1/2/5/7/10/20/30`, `DTB3` | 1962-01 (2y 1976-06, 30y 1977-02 (no gap in the cached vintage: 2002-02..2006-02 has values), 20y gap 1987-1993), bills 1954 | daily | next business day | no (rare corrections) | US public domain |
+| P8 vintage, Fed H.15 | `GS1/2/5/7/10/20/30`, `TB3MS` | 1953-04 (bills 1934) | monthly average | first business day of next month | no | US public domain |
+| P8 vintage, Fed H.10 | `DEXJPUS`, `DEXUSUK`, `DEXSZUS`, `DEXCAUS`, `DEXUSAL`, `DEXUSNZ`, `DEXSDUS`, `DEXNOUS` (1971-01), `DEXUSEU` (1999-01) | 1971-01-04 | daily (noon New York buying rates) | the Monday after the week (H.10 is weekly) | no | US public domain |
+| P8 vintage, Fed H.10 | `EXGEUS` (mark per USD) | 1971-01..2001-12 | monthly average | as above | no | US public domain |
+| P8 vintage, publisher A | `IR3TIB01<cc>M156N` (3m interbank), `IRSTCI01<cc>M156N` (call money), `IRLTLT01<cc>M156N` (long-term government) | per country, 1955-2002 (table in results) | monthly average | about 2 months later (coded: start of m+3) | occasionally | publisher A data, attribution (publisher A terms; P8 marks them "copyright publisher A"): do not commit |
+| P8 vintage, publisher B | `INTGST<cc>M193N` (T-bill), `INTDSR<cc>M193N` (discount) | 1950-1964 on, most end 2013-2021 | monthly | not coded (gap fillers before 1986 only) | occasionally | publisher B terms, attribution: do not commit |
+| P8 vintage, BLS PPI | `PPIACO`, `WPU01`, `WPU012`, `WPU0121`, `WPU013`, `WPU051`, `WPU0531`, `WPU0561`, `WPU10`, `WPU101`, `WPU102`, `WPU1022` | 1913-01 / 1926-01 / 1947-01 (natgas 1967) to 2025-08 | monthly; the price of the Tuesday of the week with the 13th, not an average | about the 16th of the next month | yes, 4 months after first release | US public domain |
+| P8 vintage | `WTISPLC` (WTI, monthly average, 1946), `DCOILWTICO` (WTI daily, EIA, 1986) | | | | no | WTISPLC: third-party source on P8 (do not commit); EIA public domain |
+| P8 vintage, publisher B PCPS | `POILWTIUSDM`, `PCOPPUSDM`, `PWHEAMTUSDM`, `PMAIZMTUSDM`, `PNGASUSUSDM` | 1990-01 | monthly average | | | publisher B terms; cross-checks only |
 | Yahoo chart API | `FXE`, `FXY`, `FXB`, `FXF`, `FXC`, `FXA` (new); `IEF`, `TLT`, `SHY`, `USO`, `^GSPC` (cache of 2026-11-12) | 2005-2007 on | daily | | | Yahoo terms, no redistribution; validation only |
 
-Vintage: every ALFRED file is the vintage of 2025-11-10, the series as known that day. So no
+Vintage: every P8 vintage file is the vintage of 2025-11-10, the series as known that day. So no
 observation from the held-out year is on disk, and no revision published later is used. For
 PPI this means revised values (final), not the first releases a trader saw: a next lane that
-wants first releases can fetch each month's vintage from ALFRED (not done here; revisions to
+wants first releases can fetch each month's vintage from P8 vintage (not done here; revisions to
 12-month commodity changes are expected to be small, not measured).
 
 Not reachable or not available (2026-11-24, from this machine):
-- `fred.stlouisfed.org/graph/fredgraph.csv`: HTTP/2 stream reset, then no answer over HTTP/1.1
-  (as on 2026-11-18). ALFRED's graph CSV answered. The St. Louis Fed CDN also reset requests
+- P8's host: HTTP/2 stream reset, then no answer over HTTP/1.1
+  (as on 2026-11-18). P8's vintage graph CSV answered. The P8's publisher CDN also reset requests
   carrying browser-like or "research script" User-Agents; urllib's default agent was answered.
 - World Bank "Pink Sheet" (`CMO-Historical-Data-Monthly.xlsx`, CC BY 4.0, monthly from 1960,
   about 70 commodities incl. gold, silver, copper, oil, grains): HTTP 403 to the script (a
@@ -118,7 +118,7 @@ Not reachable or not available (2026-11-24, from this machine):
   on a generated workbook) read it if someone downloads it by hand in a browser into
   `<cache_root>/data-long-3/worldbank/<date>/`. It would add metals (copper, gold, silver) and
   softs from 1960 as monthly averages.
-- Daily German mark (`DEXGEUS`, `DEXFRUS`): 404 on ALFRED, not in the Fed's H.10 data package;
+- Daily German mark (`DEXGEUS`, `DEXFRUS`): 404 on P8 vintage, not in the Fed's H.10 data package;
   Bundesbank's API answers a JavaScript bot check; LBMA gold JSON: HTTP 403. Gold stays the
   datahub monthly series (data-long-2).
 
@@ -237,7 +237,7 @@ next lane's card must settle before any number:
    months.
 2. **Frequency.** US bonds and the eight non-EUR currencies have daily data: pooled-1's weekly
    engine (365-day lookbacks, Friday decisions, one-session fill) can run nearly unchanged on
-   them from the daily series (`lx.bond_returns(alfred("DGS10"), 10.0)`, daily FX from
+   them from the daily series (`lx.bond_returns(p8v("DGS10"), 10.0)`, daily FX from
    `lx.usd_per_unit`, daily carry = monthly rate / 365 per calendar day). Foreign bonds, PPI
    commodities, `FX-EUR` before 1999 and `WTI-avg` are monthly only: a monthly version of each
    rule must be frozen in the card (e4 as 1/3/6/12-month signs; own-vol sigma from the last 36

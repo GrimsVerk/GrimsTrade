@@ -3,7 +3,7 @@ number: research/cards/wide-60.md).
 
 Both: French Mkt-RF of month m+2 (row m enters at the end of m+1, wide-28's timing); controls
 c12, c1, rv; NW 2; D(m) = ln x(m) minus the mean of ln x over m-120 .. m-1 (H.8, all commercial
-banks, FRED today's series).
+banks, P8 today's series).
 
 W99: x = USGSEC / (INVEST + LOANS); predicted b > 0; rows 1965-08 .. 2025-08.
 W100: x = (LTD + BOR) / (DEP + BOR); predicted b < 0; rows 1991-08 .. 2025-08.
@@ -31,28 +31,28 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-import fredsub  # noqa: E402
-from snaps import FRENCH_PIN  # noqa: E402
+import p8sub  # noqa: E402
+from snaps import FRENCH_PIN, p8path  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
-from wide58 import keep, monthly, parse_fred_csv  # noqa: E402
+from wide58 import keep, monthly, parse_p8_csv  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED99, SEED100 = 5699, 5700
-FRED = "wide-60/fred/2026-12-07"
-ALFRED = "wide-60/alfred/2026-12-07"
+P8 = p8path("wide-60/<P8>/2026-12-07")
+P8V = p8path("wide-60/<P8V>/2026-12-07")
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
 LAST_DOSE = mi(2025, 8)  # no dose month after the last gate row is read
 ROWS99 = (mi(1965, 8), mi(2025, 8))
 ROWS100 = (mi(1991, 8), mi(2025, 8))
-AK_FIRST = mi(2000, 1)  # first row with an ALFRED vintage (dated 2000-02-29)
+AK_FIRST = mi(2000, 1)  # first row with a P8 vintage (dated 2000-02-29)
 CRISIS = (mi(2008, 9), mi(2009, 6))
 WIN = 120
-BOR_UNIT = 1e-3  # FRED serves borrowings in USD millions, the other H.8 series in billions
+BOR_UNIT = 1e-3  # P8 serves borrowings in USD millions, the other H.8 series in billions
 STALE = 1  # as known: the vintage's newest month must be m or m-1
 
 Series = dict[int, float]
@@ -128,13 +128,13 @@ def level_dose(x: Mapping[int, float], last: int = LAST_DOSE) -> Series:
     return {m: math.log(v) for m, v in x.items() if m <= last and v > 0}
 
 
-# --- ALFRED, as known ---
+# --- P8 vintage, as known ---
 
 _ACOL = re.compile(r"^(.+)_(\d{4})(\d{2})(\d{2})$")
 
 
-def parse_alfred(text: str) -> dict[str, Vintages]:
-    """alfredgraph CSV (columns SID_YYYYMMDD) -> {sid: {vintage month: {obs month: value}}}."""
+def parse_p8v(text: str) -> dict[str, Vintages]:
+    """P8 vintage CSV (columns SID_YYYYMMDD) -> {sid: {vintage month: {obs month: value}}}."""
     rows = list(csv.reader(text.splitlines()))
     head = rows[0]
     cols: dict[int, tuple[str, int]] = {}
@@ -187,13 +187,13 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     root = cache_root()
 
-    def fred(sid: str) -> Series:
-        # fred-resource-1: the Board's H.8 package (equal to the FRED copy on every month)
-        return monthly(parse_fred_csv(fredsub.read_copy(root, f"{FRED}/{sid}.csv")), 10**9)
+    def p8(sid: str) -> Series:
+        # p8-resource-1: the Board's H.8 package (equal to the P8 copy on every month)
+        return monthly(parse_p8_csv(p8sub.read_copy(root, f"{P8}/{sid}.csv")), 10**9)
 
     vint: dict[str, Vintages] = {}
-    for p in sorted((root / ALFRED).glob("*.csv")):
-        for sid, v in parse_alfred(p.read_text()).items():
+    for p in sorted((root / P8V).glob("*.csv")):
+        for sid, v in parse_p8v(p.read_text()).items():
             vint.setdefault(sid, {}).update(v)
 
     with zipfile.ZipFile(root / FACTORS) as z:
@@ -203,8 +203,8 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     safe_ids, nc_ids = ("INVEST", "USGSEC", "LOANS"), ("LTDACBM027SBOG", "DPSACBM027SBOG",
                                                        "H8B3094NCBAM")  # fmt: skip
-    p99 = {s: fred(s) for s in safe_ids}
-    p100 = {s: fred(s) for s in nc_ids}
+    p99 = {s: p8(s) for s in safe_ids}
+    p100 = {s: p8(s) for s in nc_ids}
     x99, x100 = combine(p99, safe_share), combine(p100, noncore_share)
     d99, d100 = gap_dose(x99), gap_dose(x100)
     ak99 = asknown({s: vint[s] for s in safe_ids}, safe_share)
@@ -222,20 +222,20 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     def ak_line(ak: Series, d: Series) -> str:
         c, n = corr_on(ak, d)
-        return (f"as-known dose (ALFRED, vintage of m+1): rows {m_label(min(ak))} .. "
+        return (f"as-known dose (P8 vintage, vintage of m+1): rows {m_label(min(ak))} .. "
                 f"{m_label(max(ak))} ({len(ak)}); corr with today's dose {c:+.3f} on {n} shared "
                 f"months")  # fmt: skip
 
     vlab = sorted(vint["INVEST"])
     head99 = [
-        f"FRED H.8 x months {m_label(min(x99))} .. {m_label(max(x99))} ({len(x99)}); ALFRED "
+        f"P8 H.8 x months {m_label(min(x99))} .. {m_label(max(x99))} ({len(x99)}); P8 vintage "
         f"vintages {m_label(vlab[0])} .. {m_label(vlab[-1])} ({len(vlab)}); French Mkt-RF to "
         f"{m_label(max(mkt))}",
         *dose_head(g99, (date(1995, 8, 1), date(2009, 1, 1)), ("c12", "rv")),
         ak_line(ak99, d99),
     ]
     head100 = [
-        f"FRED H.8 x months {m_label(min(x100))} .. {m_label(max(x100))} ({len(x100)})",
+        f"P8 H.8 x months {m_label(min(x100))} .. {m_label(max(x100))} ({len(x100)})",
         *dose_head(g100, (date(2008, 8, 1), date(2009, 1, 1)), ("c12", "rv")),
         ak_line(ak100, d100),
         "large time deposits / deposits "
@@ -257,11 +257,11 @@ def main() -> None:  # pragma: no cover - needs the cache
         s12 = replace(spec, h=12, lags=12)
         c.append(f"1. horizon 12 months, NW 12: {cell(g, build(mkt, daily, s12), spec=s12)}")
         rak = keep(rows, min(ak), 10**9)
-        c.append(f"2. as known (ALFRED), rows {m_label(min(ak))} on: {cell(g, rak, dose=ak)}; "
+        c.append(f"2. as known (P8 vintages), rows {m_label(min(ak))} on: {cell(g, rak, dose=ak)}; "
                  f"2b. today's dose, same rows: {cell(g, rak)}")  # fmt: skip
         if ak_alt:
             ra = keep(rows, min(ak_alt), 10**9)
-            c.append(f"2c. {alt_name} as known (ALFRED), rows {m_label(min(ak_alt))} on: "
+            c.append(f"2c. {alt_name} as known (P8 vintages), rows {m_label(min(ak_alt))} on: "
                      f"{cell(g, ra, dose=ak_alt)}; today's {alt_name}, same rows: "
                      f"{cell(g, ra, dose=gap_dose(alt))}")  # fmt: skip
         c.append(f"3. {alt_name}: {cell(g, dose=gap_dose(alt))}")

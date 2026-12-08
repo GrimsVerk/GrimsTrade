@@ -2,7 +2,7 @@
 
 ## W99 `bank-safe-share`
 
-- FRED H.8 x months 1947-01 .. 2026-10 (958); ALFRED vintages 2000-01 .. 2025-09 (309); French Mkt-RF to 2025-10
+- P8 H.8 x months 1947-01 .. 2026-10 (958); P8 vintages 2000-01 .. 2025-09 (309); French Mkt-RF to 2025-10
 - dose 1957-01 .. 2025-08: 824 periods, gaps > 1 0; SD 0.2004; on gate rows mean -0.0171, SD 0.1915
 - lag-1 acf 0.998; |end - start| / SD 1.89; surrogate family iaaft; gating True
 - gate rows 721 (1965-08 .. 2025-08); rows with all 40 shifted doses defined 721
@@ -11,11 +11,11 @@
 - regime, cut 1995-08-01: W99 regime check: dose from-1995-08-01 shift +0.49 SD, outcome +0.08 SD, r_break +0.010; favours b > 0, predicted b > 0: no flag.
 - regime, cut 2009-01-01 (shown): W99 regime check: dose from-2009-01-01 shift +0.98 SD, outcome +0.19 SD, r_break +0.038; favours b > 0, predicted b > 0: FLAG (easy side).
 - smoothing screen (bank-safe-share): n 823, acf1 +0.52, acf2 +0.36, VR(6) 2.91, zero share 0.00, class smoothed (1a 1b 1c 3a)
-- as-known dose (ALFRED, vintage of m+1): rows 2000-01 .. 2025-08 (308); corr with today's dose +0.997 on 308 shared months
+- as-known dose (P8 vintage, vintage of m+1): rows 2000-01 .. 2025-08 (308); corr with today's dose +0.997 on 308 shared months
 
 ## W100 `noncore-funding`
 
-- FRED H.8 x months 1973-01 .. 2026-10 (646)
+- P8 H.8 x months 1973-01 .. 2026-10 (646)
 - dose 1983-01 .. 2025-08: 512 periods, gaps > 1 0; SD 0.2064; on gate rows mean -0.0692, SD 0.2118
 - lag-1 acf 0.998; |end - start| / SD 1.76; surrogate family iaaft; gating True
 - gate rows 409 (1991-08 .. 2025-08); rows with all 40 shifted doses defined 409
@@ -24,5 +24,5 @@
 - regime, cut 2008-08-01: W100 regime check: dose from-2008-08-01 shift -1.48 SD, outcome +0.10 SD, r_break -0.038; favours b < 0, predicted b < 0: FLAG (easy side).
 - regime, cut 2009-01-01 (shown): W100 regime check: dose from-2009-01-01 shift -1.52 SD, outcome +0.20 SD, r_break -0.076; favours b < 0, predicted b < 0: FLAG (easy side).
 - smoothing screen (noncore-funding): n 511, acf1 +0.54, acf2 +0.37, VR(6) 3.13, zero share 0.00, class smoothed (1a 1b 1c 3a)
-- as-known dose (ALFRED, vintage of m+1): rows 2019-07 .. 2025-08 (74); corr with today's dose +0.999 on 74 shared months
-- large time deposits / deposits as-known dose (ALFRED, vintage of m+1): rows 2012-07 .. 2025-08 (158); corr with today's dose +0.998 on 158 shared months
+- as-known dose (P8 vintage, vintage of m+1): rows 2019-07 .. 2025-08 (74); corr with today's dose +0.999 on 74 shared months
+- large time deposits / deposits as-known dose (P8 vintage, vintage of m+1): rows 2012-07 .. 2025-08 (158); corr with today's dose +0.998 on 158 shared months

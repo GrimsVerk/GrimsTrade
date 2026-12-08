@@ -3,7 +3,7 @@
 Lane `inputs-wide-1`, 2026-12-08 (UTC). Branch `inputs-wide-1` (from `main` 63bccf92). Data survey
 only: no strategy, no backtest, no gate, no return statistic, no tries row. Free sources without an
 account only; nothing bought, nobody contacted. Continues data-wide-1/-2/-3, data-long-*,
-data-hunt-check-1, fred-resource-1, inputs-map-1 and the text and survey lanes (fed-text-1,
+data-hunt-check-1, p8-resource-1, inputs-map-1 and the text and survey lanes (fed-text-1,
 news-uncertainty-1, policy-surprise-1/2, money-growth-1, insider-tell-1); does not repeat them.
 Sources that are not free and open, or whose terms or robots.txt could not be read, are named
 only as **Z1, Z2, ...** (private registry file, `private_dir`); the lead assigns registry ids.

@@ -20,7 +20,7 @@ marked (doc) it was not yet read from the file header.
 | publisher D, ch. 13 | <publisher D file> (index: publisher D's index page) | m13033a: US long-term govt bond yield; ch. 13 has many more rate series | **m13033a: 1919-01 to 1944-02, read from file** (other ch. 13 series reach back to 1850s per index) | monthly | yield | public, cite publisher D | yes (plain text read) |
 | Ken French Data Library | https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html | US equity factors, Rf (1-mo T-bill) | 1926-now | monthly/daily | total return (equity factors, bill) | free, cite; **no long bond or gold** | yes (html) |
 | Fed H.15 (Data Download Program) | https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H15 | constant-maturity Treasury yields (10y from 1962, 20y, 30y from 1977) | 1953/1962-now | daily/monthly | yield (rebuild TR from yield + duration) | US public domain | yes (html) |
-| FRED csv (no key) | https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10 ; `LTGOVTBD` (long govt bond yield 1925-2000); `M1333BUSM156NNBR` (publisher D long bond yield); `PPIACO` (all-commodity PPI 1913-); `IRLTLT01USM156N` | yields, commodity price index | 1913/1925-now (doc) | monthly | yield / price index | public domain mostly (check per series); the JSON **API** needs a free key (not signed up) | **no**: curl timed out (000) from here, 6 tries incl. one 30 s; retry or use browser |
+| P8 csv (no key) | P8's host ; `LTGOVTBD` (long govt bond yield 1925-2000); `M1333BUSM156NNBR` (publisher D long bond yield); `PPIACO` (all-commodity PPI 1913-); `IRLTLT01USM156N` | yields, commodity price index | 1913/1925-now (doc) | monthly | yield / price index | public domain mostly (check per series); the JSON **API** needs a free key (not signed up) | **no**: curl timed out (000) from here, 6 tries incl. one 30 s; retry or use browser |
 | LBMA gold price | https://www.lbma.org.uk/prices-and-data/precious-metal-prices | LBMA Gold PM/AM | 1968-now | daily | price | page free to view; bulk/historic download is licensed via ICE/LBMA (paid, price on request) | page yes, data download not checked |
 | World Gold Council Goldhub | https://www.gold.org/goldhub/data/gold-prices | gold price, many currencies | 1978-now daily, 1971 monthly-ish (doc) | daily | price | free with a **Goldhub account** (excluded: no accounts) | page yes |
 | MeasuringWorth gold | https://www.measuringworth.com/datasets/gold/ | US/UK gold price | 1257-now (US from 1786) | annual | price | free for research, cite; no bulk API | yes (html form) |
@@ -36,7 +36,7 @@ LBMA/ICE historic bulk feed (licensed, price on request); terminal vendors (ente
 Nothing crypto exists before 2009. Proxies with long free history:
 - Gold itself (Damodaran 1928-, datahub 1833-): but the US gold price was fixed until 1971, so
   pre-1971 gold is near-flat and says nothing about drawdowns. Usable span for gold risk is 1971+.
-- FRED `PPIACO` all-commodity price index 1913- (price, no roll/collateral return) once FRED is
+- P8 `PPIACO` all-commodity price index 1913- (price, no roll/collateral return) once P8 is
   reachable; JST has no commodity series.
 - Equity-like risky proxies with real drawdowns: Ken French small-cap / momentum deciles 1926-,
   JST `housing_tr` 1870-. These are a stress stand-in, not the same asset.

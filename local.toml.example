@@ -22,4 +22,4 @@ root = "~/data/grimstrade"
 # section under its earlier name keeps working (that name is in the private registry).
 env_file = "~/.config/grimstrade/marketdata.env"
 
-# [fred] is gone: FRED/ALFRED are retired as a data source (fred-exit-1, DECISIONS 2026-12-08).
+# [p8] is gone: P8 are retired as a data source (p8-exit-1, DECISIONS 2026-12-08).

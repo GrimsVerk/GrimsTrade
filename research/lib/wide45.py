@@ -3,8 +3,8 @@ pushed before this script's first run).
 
 Is world equity's excess return over the US bill higher over the twelve months after a larger
 share of developed economies had higher unemployment than a year earlier, as known in real
-time? Dose B(m): share of 17 economies whose publisher A harmonised unemployment rate (FRED/ALFRED
-`LRHUTTTT<cc>M156S`) is strictly higher than twelve months earlier; from 2013-06 the ALFRED
+time? Dose B(m): share of 17 economies whose publisher A harmonised unemployment rate (P8
+`LRHUTTTT<cc>M156S`) is strictly higher than twelve months earlier; from 2013-06 the P8 vintage
 vintage of the last day of month m (L = its last month), before that the first vintage
 (2013-06-03) with L = m - 4. Outcome: each of the 21 French markets' USD log excess over the US
 bill in months m+1..m+12, pooled with market dummies, Driscoll-Kraay t by month (18 lags).
@@ -12,7 +12,7 @@ bill in months m+1..m+12, pooled with market dummies, Driscoll-Kraay t by month 
 Descriptive only: no strategy, no backtest. Nothing after 2025-10 (returns) or 2025-11-30
 (vintages) is used. The cached files are untrusted downloads: run with `python -I`.
 
-    FETCH=1 uv run python -I research/lib/wide45.py  # ALFRED vintages -> cache (2.5 s apart)
+    FETCH=1 uv run python -I research/lib/wide45.py  # P8 vintages -> cache (2.5 s apart)
     DRY=1 uv run python -I research/lib/wide45.py    # counts, acf, rho_k, regime line only
     uv run python -I research/lib/wide45.py          # the one real run -> results/
     R73=1 uv run python -I research/lib/wide45.py    # replication, only if W73 passes
@@ -42,14 +42,15 @@ import gatepower as gp  # noqa: E402
 import hhcredit1 as hh  # noqa: E402
 import paneldksize1 as pds  # noqa: E402
 import panelnull  # noqa: E402
+from snaps import p8path  # noqa: E402
 from wide25 import excess, mi, null_stats, wsum, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
 R73 = bool(os.environ.get("R73"))
-ALFRED_DIR = "wide-45/alfred/2026-12-03"
-URL = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={ids}&vintage_date={dates}"
+P8V_DIR = p8path("wide-45/<P8V>/2026-12-03")
+URL = "https://p8.invalid/vintages.csv?id={ids}&vintage_date={dates}"
 BATCH = 12
 
 ECON = ("AT", "AU", "BE", "CA", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IT", "JP", "NL", "NO",
@@ -107,7 +108,7 @@ def _month(d: str) -> int:
 
 
 def parse_vintages(text: str) -> dict[str, Series]:
-    """alfredgraph.csv with columns <ID>_yyyymmdd -> {yyyy-mm-dd: {month: value}}."""
+    """P8 vintage CSV with columns <ID>_yyyymmdd -> {yyyy-mm-dd: {month: value}}."""
     rows = list(csv.reader(io.StringIO(text)))
     out: dict[str, Series] = {}
     for j, name in enumerate(rows[0][1:], start=1):
@@ -392,7 +393,7 @@ def _get(sid: str, dates: Sequence[str], out: Path) -> None:  # pragma: no cover
     import subprocess
     import time
 
-    from fredexit import refuse  # fred-exit-1: no request to a FRED Services host
+    from p8exit import refuse  # p8-exit-1: no request to a P8 Services host
 
     refuse(URL)
 
@@ -408,7 +409,7 @@ def _get(sid: str, dates: Sequence[str], out: Path) -> None:  # pragma: no cover
 
 
 def fetch() -> None:  # pragma: no cover - network
-    out = cache() / ALFRED_DIR
+    out = cache() / P8V_DIR
     out.mkdir(parents=True, exist_ok=True)
     for c in ECON:
         _get(hur_id(c), vintage_dates(), out)
@@ -418,7 +419,7 @@ def fetch() -> None:  # pragma: no cover - network
 
 def load(sid: str) -> dict[str, Series]:  # pragma: no cover - needs the cache
     v: dict[str, Series] = {}
-    for p in sorted((cache() / ALFRED_DIR).glob(f"{sid}_*.csv")):
+    for p in sorted((cache() / P8V_DIR).glob(f"{sid}_*.csv")):
         v.update(parse_vintages(p.read_text()))
     return v
 

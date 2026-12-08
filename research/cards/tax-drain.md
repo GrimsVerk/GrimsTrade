@@ -74,15 +74,15 @@ dates). The September 2019 repo spike happened on exactly this mechanism.
 
 - Prices: the six assets, the 8 other ETFs and the S&P 500 index, as every run (cache copied
   from wide-3's worktree).
-- Treasury's account at the Fed, to check that the drain exists (the first stage): FRED
+- Treasury's account at the Fed, to check that the drain exists (the first stage): P8
   `WDTGAL` (TGA, Wednesday level) or, if it does not exist or starts later than 2002,
-  `WTREGEN` (week average); and `WRESBAL` (reserve balances, week average), both from FRED's
-  keyless CSV download (`fred.stlouisfed.org/graph/fredgraph.csv?id=...`), saved to a new
-  directory under `<cache_root>/fred/graph-2026-11-18/`, parsed with `python -I` by
-  `lib/wide4_fred.py` into `<cache_root>/derived/wide-4/`. The download script prints only
+  `WTREGEN` (week average); and `WRESBAL` (reserve balances, week average), both from P8's
+  keyless CSV download (P8's host), saved to a new
+  directory under `<cache_root>/<P8>/graph-2026-11-18/`, parsed with `python -I` by
+  `lib/wide4_<P8>.py` into `<cache_root>/derived/wide-4/`. The download script prints only
   the number of rows and the first and last date of each series. Values after 2025-11-10 are
   dropped.
-- **Amendment (2026-11-18, before any value was read).** FRED refused every automated
+- **Amendment (2026-11-18, before any value was read).** P8 refused every automated
   download (HTTP/2 stream reset, three series, also over HTTP/1.1 and the `.txt` route). The
   first stage uses the Treasury's own Daily Treasury Statement instead (fiscaldata.treasury.gov,
   `accounting/dts/operating_cash_balance`, public and keyless; saved under

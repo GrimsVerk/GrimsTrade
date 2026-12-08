@@ -18,11 +18,11 @@ Ireland's share go when the ratio's denominator has no jump?
 
 ## The outside fact, from data
 
-Ireland's nominal GDP (FRED/ALFRED `CPMNACNSAB1GQIE`, Eurostat) grows +35.7% in 2015 (Q4
+Ireland's nominal GDP (P8 `CPMNACNSAB1GQIE`, Eurostat) grows +35.7% in 2015 (Q4
 four-quarter sums, latest vintage; +9.7% in 2014, +1.3% in 2016); modified GNI (GNI*, CSO
-PxStat NA001) grows +11.5%. (The card's +35.8% is the calendar-year sum of the latest FRED CSV
-fetched on 2026-12-02; +35.7% is the Q4 four-quarter sum in the 2025-11-30 ALFRED vintage the
-run reads.) As known at the time: the ALFRED GDP vintages of June 2016 show
+PxStat NA001) grows +11.5%. (The card's +35.8% is the calendar-year sum of the latest P8 CSV
+fetched on 2026-12-02; +35.7% is the Q4 four-quarter sum in the 2025-11-30 P8 vintage the
+run reads.) As known at the time: the P8 vintage GDP vintages of June 2016 show
 +13.5% for 2015, those from 2016-09-30 on +32.4% (the July 2016 revision), and Ireland's BIS
 household ratio for 2015Q4 drops from 69.7% to 58.5% of GDP between the same two vintages. So
 the jump is real, it enters the as-known dose from the 2016-09-30 vintage, and the lane's
@@ -120,9 +120,9 @@ yes, but V2 says "partly", so "depends on the denominator"**), W53's true t weak
 
 ## Size and data
 
-Downloads 0.2 MB in `~/data/grimstrade/irish-dose-1/2026-12-02/` (cache, not git): four ALFRED
-requests for the 40 GDP vintages, the latest FRED GDP CSV, the ALFRED series page, CSO NA001
-(robots.txt read first: alfred and fred allow with crawl delays, data.cso.ie allows all,
+Downloads 0.2 MB in `~/data/grimstrade/irish-dose-1/2026-12-02/` (cache, not git): four P8 vintage
+requests for the 40 GDP vintages, the latest P8 GDP CSV, the P8 vintage series page, CSO NA001
+(robots.txt read first: p8v and p8 allow with crawl delays, data.cso.ie allows all,
 ws.cso.ie has none). Runtime about 5 minutes (2 gates x 4 variants, plus 1,561 drops x 2
 variants per gate); one process.
 
@@ -135,6 +135,6 @@ gate.
 
 1. **Do not redo**: Ireland's GDP-denominator variants on W53/W54 (this lane).
 2. **DEEPER**: W54's numerator: rebuild Ireland's corporate dose from bank-only credit (a BIS
-   bank-credit series for Ireland, if one is keyless on FRED/ALFRED; not checked here) and see
+   bank-credit series for Ireland, if one is keyless on P8; not checked here) and see
    whether the 2016-2018 swings and the 10-17% band share go.
 3. **WIDER**: none from this lane.

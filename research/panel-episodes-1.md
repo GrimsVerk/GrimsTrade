@@ -7,7 +7,7 @@ Code: `research/lib/panelepisodes1.py` (lane script), `research/lib/panelnull.py
 helpers), tests `tests/test_panelnull.py` (7, offline). Results:
 [`results/panel-episodes-1.md`](results/panel-episodes-1.md) (the card's run, 16:30 UTC) and
 [`results/panel-episodes-1-posthoc.md`](results/panel-episodes-1-posthoc.md) (shown after it).
-No download: cached inputs only (hh-credit-1, corp-credit-1 and house-price-1 ALFRED files,
+No download: cached inputs only (hh-credit-1, corp-credit-1 and house-price-1 P8 vintage files,
 French international returns), through `hhcredit1` / `gatenull5` (imported, not edited).
 
 **Question.** The three cross-country BIS panel gates W53 `hh-credit` (t -2.71, passed, killed by

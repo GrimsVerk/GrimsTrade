@@ -30,7 +30,7 @@ series whose dose is set by something outside markets.
 ## Already in the project (not repeated)
 
 From `docs/data-sources.md` on branch `data-search-1` and the wide/survey lanes: exchange
-bars, funding and open interest, FRED/ALFRED, Treasury yield curve and auctions
+bars, funding and open interest, P8, Treasury yield curve and auctions
 (fiscaldata), NY Fed operations, CFTC COT, P10 put/call, Ken French, Shiller, Coin Metrics,
 blockchain.com hash rate, Fear & Greed, GDELT events (30 files probed), GFZ Kp/Ap, NHC
 hurricane tracks, CPC ENSO, Wikimedia pageviews, DefiLlama stablecoins.

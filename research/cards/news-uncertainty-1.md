@@ -26,8 +26,8 @@ computed**. Gate id **W111** (given by the lead, 05:30 UTC). No replication leg 
   of April 2021, the series was updated to use underlying data from Factiva" (24 newspapers
   listed).
 - **French factors** monthly and daily (`snaps.FRENCH_PIN`), as W106. No Yahoo file and no
-  request to any Yahoo host. No FRED or ALFRED file. No network: cached files only. No module
-  from fred-exit-1's section 5 list is run or imported (the gate machinery is rebuilt from the
+  request to any Yahoo host. No P8 file. No network: cached files only. No module
+  from p8-exit-1's section 5 list is run or imported (the gate machinery is rebuilt from the
   pure helpers of `wide27`, `wide28`, `gatenull2`, `gatenull6`, `smoothscreen1`; `wide55` is not
   imported because it imports `macro` and `wide53` at the top).
 - Records read: `money-growth-1.md` and its card (the design copied here), `data-wide-3.md`
@@ -165,7 +165,7 @@ b < 0 (good news = low risk). Shown as SF Fed cells, with the look-ahead flag ab
 - Machinery: `wide28.build` / `fit` (NW through `gatepower.dk_fit`), `gatenull2.surrogate_doses`,
   `gatenull6.regime_flag` / `dry_run_line` / `pre_window_check`, `smoothscreen1.screen`; the gate,
   rank and report code of `wide55` (`Gate`, `run_gate`, `cell`, `result_block`) copied into
-  `research/lib/newsunc1.py` unchanged in logic, without its FRED-reading imports.
+  `research/lib/newsunc1.py` unchanged in logic, without its P8-reading imports.
 
 ## Tries
 

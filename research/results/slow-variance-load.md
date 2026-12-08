@@ -1,7 +1,7 @@
 # W83 `slow-variance-load`: results
 
 Card: `research/cards/wide-51.md`. Code: `research/lib/wide51.py`. One real run. Inputs:
-desktop cache (ALFRED vintages cached 2026-11-12, French factors cached 2026-11-12).
+desktop cache (P8 vintages cached 2026-11-12, French factors cached 2026-11-12).
 
 - INDPRO vintages from 1927-01-26; first-vintage months 0; lag counts {0: 1175, 1: 10}
 - corr(G, rv12) on gate rows -0.202

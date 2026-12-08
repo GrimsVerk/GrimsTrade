@@ -1,6 +1,6 @@
 """Pick the latest dated snapshot in the shared data cache.
 
-Snapshot folders (and FRED files) are named by their fetch date, `YYYY-MM-DD`. Other lanes add
+Snapshot folders (and P8 files) are named by their fetch date, `YYYY-MM-DD`. Other lanes add
 named folders next to them (e.g. `yahoo-1d/combo2-spgsci`), which sort after the dated ones;
 "last-sorted entry" therefore is not "latest snapshot". Only dated names count here.
 """
@@ -11,6 +11,22 @@ import re
 from pathlib import Path
 
 from grimstrade import privdata
+
+
+def p8path(rel: str) -> str:
+    """`rel` with P8's cache folder names filled in from the private registry: `<P8V>` ->
+    `[P8] vintage_dir` (vintage copies), `<P8>` -> `[P8] dir` (latest copies). The P8 copies are
+    kept, not used for new work (p8-exit-1); only their old readers and checkers resolve them.
+    Without a private registry (CI, another machine) `rel` comes back unchanged, so a read of a
+    P8 copy then fails on the `<P8>` path while code that never touches the cache still runs."""
+    if "<P8" not in rel:
+        return rel
+    try:
+        vdir, ldir = privdata.text("P8", "vintage_dir"), privdata.text("P8", "dir")
+    except privdata.PrivateDataError:
+        return rel
+    return rel.replace("<P8V>", vdir).replace("<P8>", ldir)
+
 
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -47,22 +63,24 @@ COINMETRICS_PIN = "coinmetrics/full/2026-11-13"  # Coin Metrics community pages 
 TREASURY_DTS_PIN = "treasury/dts-2026-11-18"  # Daily Treasury Statement pages
 TREASURY_CURVE_PIN = "treasury/2026-11-12"  # daily par yield curve, one CSV a year
 ECB_PIN = "ecb-2026-11-18"  # ECB yield-curve files read by eu-8
-FRED_DGS10_PIN = "fred/api/latest/DGS10/2026-11-13.json"  # one FRED file read as pinned (wide-53)
+P8_DGS10_PIN = p8path(
+    "<P8>/api/latest/DGS10/2026-11-13.json"
+)  # one P8 file read as pinned (wide-53)
 FRENCH_GSY_PIN = "french-gsy/2026-11-18"  # extra daily French files fetched by gsy
 # A lane's own dated folder is named once in that lane's module. When other lanes read it too, it
 # gets a pin here (eng-pins-2); the writer (fetch script) may still spell the date itself.
-DATA_LONG3_ALFRED_PIN = "data-long-3/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
+DATA_LONG3_P8V_PIN = p8path("data-long-3/<P8V>/2025-11-10")  # P8 vintage 2025-11-10
 DATA_LONG3_YAHOO_PIN = "data-long-3/yahoo/2026-11-24"
-DATA_LONG4_ALFRED_PIN = "data-long-4/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
+DATA_LONG4_P8V_PIN = p8path("data-long-4/<P8V>/2025-11-10")  # P8 vintage 2025-11-10
 DATA_LONG4_FRENCH_PIN = "data-long-4/french/2026-11-24"  # French international country files
 DATA_WIDE1_USGS_PIN = "data-wide-1/usgs/2026-11-19"
-CORP_CREDIT_ALFRED_PIN = "corp-credit-1/alfred/2026-12-02"  # W54's ALFRED files
+CORP_CREDIT_P8V_PIN = p8path("corp-credit-1/<P8V>/2026-12-02")  # W54's P8 vintage files
 INSURE2_RAW_PIN = "insure-2/raw-2026-11-18"  # insure-2's raw Yahoo and French files
-HOUSE_PRICE_ALFRED_PIN = "house-price-1/alfred/2026-12-02"  # W55's ALFRED files
-HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via FRED
+HOUSE_PRICE_P8V_PIN = p8path("house-price-1/<P8V>/2026-12-02")  # W55's P8 vintage files
+HH_CREDIT_P8_PIN = p8path("hh-credit-1/<P8>/2026-12-02")  # BIS household credit via P8
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
 # Hand downloads by the CoS browser agent (sites that refuse scripts), one folder per source.
-PARKED_GATES_FRED_PIN = "parked-gates-1/fred/2026-11-25"  # FRED copies (retired, fred-exit-1)
+PARKED_GATES_P8_PIN = p8path("parked-gates-1/<P8>/2026-11-25")  # P8 copies (retired, p8-exit-1)
 
 
 # Private datasets (owner rule 2026-12-08): their pinned folders and file names are not named here
