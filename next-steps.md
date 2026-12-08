@@ -837,6 +837,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
+  #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
+  was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
+- DONE ec-industry-1 (WIDER follow-up of W114, PR #482; `research/ec-industry-1.md`): the EC industry confidence
+  indicator (Q2 - Q4 + Q5) / 3 in W114's design. **Kill-only PASS**: b -0.65 % a month per SD, DK t -4.91,
+  joint-null percentile 0.1%, calendar rank 1/41, rule (b) does not act; 11 of 11 countries b < 0. Not independent of
+  W114: doses correlate +0.65; both in one regression industry -0.55 (t -2.93), consumer -0.17 (t -1.31). Weak or
+  reversed in 1985-2005 (t -1.10 no controls, +1.01 with controls). Gate W117 (lead's call at review), counted
+  under W114's mechanism: +1 gate, no new mechanism. No count section added. Review: F2 cell ranks 3/41 (calendars wide).
+  - DEEPER (replication): W114's planned replication on the other EC countries, run with both doses.
+  - DEEPER: shared-phase joint null for the two-dose regression; as-published vintage check incl. industry.
 - DONE ideas-triage-2 (meta, reading and arithmetic only; `research/ideas-triage-2.md`): eight card candidates ready today.
   CARD-NEXT: (1) R117, W117's frozen design on R114's 16 EC countries (mandatory; N_eff about 51, power 0.11 at IR 0.3);
   (2) `partisan-xc`, partisan government and country returns, ParlGov x French international 1975-2025 (N_eff about 120,
