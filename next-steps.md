@@ -1599,15 +1599,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   century-long multi-asset monthly style book, 3.7% at the plausible top); at the mechanism bar
   eight classes could pass, best D2 century multi-asset style book 40%, broad futures carry 29%,
   fundamentals composite 25%, US + international stocks 21%, US stocks 1866- 20%; intraday,
-  options, crypto order book and alternative data at most 3% (cost-bound or short histories:
-  cleaner negatives only). A new input kind adds mechanisms, not observations. Record
-  `research/data-value-1.md`. Counts unchanged (1 note row).
-  - DEEPER (data-value-1): measure rho per class where the cache allows (coin cross-correlation,
-    commodity spot difference series, regions' factor returns) instead of the assumed values.
-  - WIDER (data-value-1): the same map in the bar's difference form against `tsmom12`
-    (uncorrelated books need more there), and with the class's own placebo null width.
+  options, crypto order book and alternative data at most 3% (options and alternative data:
+  cleaner negatives only; intraday, post hoc, and crypto order books: neither, cost-bound or no
+  published edge). A new input kind adds mechanisms, not observations. Record
+  `research/data-value-1.md`. Counts unchanged (1 note row; main 137 mechanisms, 29 tested by a
+  strategy, 100 gates, bar 0.00073; no chance moves by more than 0.002).
+  - Lead's calls (Desktop lead 2026-12-07, after review): shrinkage is a power-planning input
+    only and never changes a pass line; a card testing a genuinely new era (data before the
+    original paper's sample, e.g. pre-1926 stocks, multi-asset before 1966) may plan power at
+    0.74 x published as the central case but must show 0.5 beside it; post-publication samples
+    stay at 0.5.
+  - DEEPER (data-value-1, queued by the lead): measure rho per class where the cache allows (coin
+    cross-correlation, commodity spot difference series, regions' factor returns) instead of the
+    assumed values.
+  - WIDER (data-value-1, queued by the lead): the same map in the bar's difference form against
+    `tsmom12` (uncorrelated books need more there), and with the class's own placebo null width.
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
-    a test on a new era cards its haircut (0.5 vs 0.74) before the run.
+    a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
 
 ## Lane queue (each from `main`)
 

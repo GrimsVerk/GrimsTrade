@@ -1,4 +1,4 @@
-# data-value-1: no data class we lack makes a pass at the pick bar likely; at the mechanism bar the best bets are century-long multi-asset monthly data, broad futures with carry, and stock-level fundamentals (20-40% at the plausible top); intraday, options, crypto order books and alternative data mostly buy cleaner negatives
+# data-value-1: no data class we lack makes a pass at the pick bar likely; at the mechanism bar the best bets are century-long multi-asset monthly data, broad futures with carry, and stock-level fundamentals (20-40% at the plausible top); options and alternative data buy only cleaner negatives, intraday (cost-bound) and crypto order books neither
 
 Methods / meta lane `data-value-1`, 2026-12-07/08 (UTC). Branch `data-value-1` (from `main`
 efbb679), PR #402. Owner priority 2026-12-07 (DATA: results stay undecidable for lack of data):
@@ -128,14 +128,31 @@ signals tried so far (unknown until tested), or when it comes with its own long 
 many countries (for example policy rates or yield curves for 16 countries back to 1900), in
 which case it inherits the power of the century-long rows (D) rather than of the six-asset book.
 
+## Lead's calls (Desktop lead 2026-12-07, after review)
+
+- **Shrinkage is a power-planning input only.** The haircut (0.5, 0.74 or 0.1 x published)
+  sizes a card's expected chance and MDE; it never changes a pass line, a bar or a verdict.
+- **New era: 0.74 central, 0.5 beside it.** A card that tests a genuinely new era (data before
+  the original paper's sample, for example US stocks before 1926 or multi-asset series before
+  1966) may plan power at 0.74 x published as its central case, but must show the 0.5 case next
+  to it. Post-publication samples stay at 0.5. (Reviewer's note: "new" means new for the signal
+  under test; the card's own sources, Baltussen, Swinkels and Van Vliet 2021 and Baltussen,
+  Van Vliet and Van Vliet 2023, already used multi-asset data from 1800 and US stocks 1866-1925
+  for the classic style premia.)
+- **Counts**: main's 137 mechanisms, 29 tested by a strategy, 100 gates, bar 0.10 / 137 =
+  0.00073 (below); no chance in this record moves by more than 0.002.
+- **Follow-ups queued**: measuring the correlations from the cache instead of the assumed rho
+  (DEEPER); the same map in the bar's difference form against `tsmom12` (WIDER).
+
 ## Reading for the next lanes (not adopted; the lead decides)
 
 1. If the project acquires one data class for edge tests, the arithmetic favours **long monthly
    multi-asset, multi-country history** (D), then **broad futures with roll returns** (C2), then
    **stock-level prices with fundamentals** (H2 / A2 / B2). None makes a pick-bar pass likely; all
    give a fair mechanism-bar test of the effects with the best live record (style premia).
-2. A test on a new era should card its haircut before the run (0.5 vs 0.74 decides between
-   "could pass" and "decides" for D2).
+2. A test on a new era cards its haircut before the run (0.5 vs 0.74 decides between
+   "could pass" and "decides" for D2); per the lead's call, 0.74 may be the central case there,
+   with 0.5 shown beside it.
 3. Intraday, crypto order-book, options and alternative-data lanes: only as cost or descriptive
    studies, or as kill-only refutations of published sizes, labelled so on the card.
 4. New input kinds: test them where long multi-country histories exist, and count each as a
@@ -158,6 +175,7 @@ which case it inherits the power of the century-long rows (D) rather than of the
 - The table ranks classes; it does not predict any one test, and "what we already have" is the
   records' summary, not an audit of the cache.
 
-Counts unchanged by this lane. The card and run used main's 135 mechanisms (bar 0.00074, z 3.178);
-main has since moved to 137 mechanisms / 100 gates / bar 0.10 / 137 = 0.00073 (z 3.183): every
-mechanism-bar chance above moves by less than 0.002, no label or rank changes. Tries: one `note` row.
+Counts unchanged by this lane: main's 137 mechanisms, 29 tested by a strategy, 100 gates,
+family bar p < 0.10 / 137 = 0.00073 (z 3.183). The card and run used main's 135 mechanisms (bar
+0.00074, z 3.178); no chance in this record moves by more than 0.002 at 137 (D2 0.404 -> 0.402,
+C2 0.294 -> 0.292), no label or rank changes. Tries: one `note` row.
