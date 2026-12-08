@@ -6,10 +6,11 @@ strategy, no pick, and no change to the runner or the live books. The card
 `lib/ecindustry1.py`, which reuses W114's `lib/sentimenteu1.py`. Offline tests:
 `tests/test_ecindustry1.py` (6). The dry run
 [`results/ec-industry-1-dry.md`](results/ec-industry-1-dry.md) was pushed (c68a2e55) before the one
-real run. Tables: [`results/ec-industry-1.md`](results/ec-industry-1.md). Gate label **EI1**; the lead
-assigns the W number. This is the WIDER follow-up of W114 (`sentiment-eu-1.md`).
+real run. Tables: [`results/ec-industry-1.md`](results/ec-industry-1.md). Gate **W117** (label EI1 on
+the card; the lead assigned the number at review). This is the WIDER follow-up of W114
+(`sentiment-eu-1.md`).
 
-**Verdict: EI1 passes, kill-only. In 2006-2025, high EC industry confidence was followed by lower
+**Verdict: W117 (EI1) passes, kill-only. In 2006-2025, high EC industry confidence was followed by lower
 12-month returns in 11 European markets. The true t sits at the 0.1st percentile of the
 shared-phase joint null (one-sided p about 0.001-0.002) and ranks 1 of 41 among the earlier-dose
 calendars. This is not independent of W114: the two doses correlate +0.65 and cover the same years.
@@ -117,18 +118,17 @@ time. The comparison is about relative size, not significance.
   2021-2023, Swedish 2020-2021, German revisions). The unadjusted rebuild (t -4.89) removes the
   seasonal part; the back-cast corrections remain.
 
-## Counting (proposal; the lead decides)
+## Counting (lead's call at review)
 
-**One gate, EI1 (W number by the lead), proposed under W114's mechanism:** survey confidence as a
-contrarian predictor of country returns. The reasons are the same survey programme, the same sign,
-the same years and a dose correlated +0.65 with W114's. The joint cell shows that the two measure
-largely one thing. The case for a new mechanism would be the business-cycle reading. But the joint
-cell makes that a reason to merge the two, not to separate them: if EI1 were counted new, W114's
-own mechanism would be partly the same cycle. This is a kill-only pass that needs its replication
-(Follow-ups). No count section is added to `gate-null.md`; there is one design row with gate id
-"W-new (lead assigns)". There are two `note` rows in `tries.md` (pick and gate). Count carried in
-(`gate-null.md` on `main`, last section R111): 141 mechanisms / 112 gates / bar 0.00071, before
-the summary lane recounts W112, W114 and this gate.
+**W117 is one gate, counted under W114's mechanism** (survey confidence as a contrarian predictor
+of country returns): the same survey programme, the same sign, the same years and a dose that
+correlates +0.65 with W114's. That is +1 gate and no new mechanism. The kill-only passes in this
+mechanism are W114 and W117, and they count as one mechanism, not two independent results. The
+card proposed this; the lead confirmed it. No count section is added to `gate-null.md`; there is
+one design row (W117). There are two `note` rows in `tries.md` (pick and gate), plus one `note`
+row for the review checks below. Count carried in (`gate-null.md` on `main`, last section R111):
+141 mechanisms / 112 gates / bar 0.00071, before the summary lane recounts the gates after
+R111, W117 among them. The card keeps its pre-registered wording ("the lead assigns the W number").
 
 ## Data and requests
 
@@ -139,6 +139,47 @@ the summary lane recounts W112, W114 and this gate.
   country files are as W114 read them. Nothing is committed; every file holds statistics only.
 - No Yahoo request, no P8 file, no private-id source, no ECB API call. CPU: one process, BLAS
   threads 2.
+
+## Review checks (post hoc, after the result; not gating, they do not change the verdict)
+
+The fresh review re-ran the dry run and the gate offline from the cache: identical files (b
+-0.654, t -4.91, 2,489 rows, rank 1/41, null percentile 0.1%, 5% -3.15, 95% |t| 3.50). The card
+(85704c56) was pushed before the code and results commits and has not changed since. The window is
+W114's (dose months 2006-01..2024-12, outcomes to 2025-12); "2006-2025" in both records means the
+outcome years, so no year was added. Then three checks on the primary design (k = 12, 11
+countries, five controls, seed 8112), each with its own shared-phase null and earlier-dose
+calendars on its own rows:
+
+| Check | b per SD | DK t | Null percentile | Calendar rank |
+|---|---:|---:|---:|---:|
+| Dose from the Commission's unadjusted balances (no seasonal factors, so none estimated on later years) | -0.61 | -4.89 | 0.1% | 1/41 |
+| Past 12-month and 1-month local return added as controls (F2, carded cell 12) | -0.67 | -4.19 | 0.5% | **3/41** |
+| Dose of month m-1 used at m (release one month later than assumed) | -0.65 | -4.40 | 0.3% | 2/41 |
+
+- **Seasonal adjustment.** Without any seasonal factor the result is the same (t -4.89, 0.1%,
+  1/41). The re-estimated factors do not drive the pass. The back-cast country corrections remain
+  in both files (Limits).
+- **Release dating.** The survey of month m is published with the Commission's ESI at the end of
+  month m, and the outcome starts at m+1 (`sentimenteu1.fwd_mean`); HICP is m-1, production m-2,
+  rates and the dividend yield end at m. With a further month of delay the pass holds (rank 2/41).
+- **F2 is the weakest cell.** With the market's own past returns as controls, b and the null
+  percentile hold, but the true t ranks **3 of 41** among the earlier-dose calendars (5% -4.13).
+  Had F2 been the primary, condition 3 would have failed. The calendars are wide in every version
+  (5% -3.6 to -4.1, against -1.7 for W114): industry confidence of two to eight years earlier also
+  "predicts" in this sample, which is what a few long shared cycles produce. The joint null is
+  the stronger evidence, and it holds in all three checks.
+- **Rule (b), FLAG yes.** Under DECISIONS 2026-12-08, FLAG yes means the 2009 regime line alone
+  favours the predicted sign (mean dose 0.50 SD lower and mean outcome 1.12 SD higher from 2009 on),
+  so part of the pooled slope could be a between-period contrast. The rule kills only when STEP is
+  also yes (a dose break within 24 months of 2009-01); the break is 2015-03, so STEP is no and (b)
+  does not act. The record says this. The rows from 2009-01 alone give t -5.87 (cell 11), so the
+  slope is not only the contrast across the cut.
+- **Stambaugh bias.** Monthly dose changes and same-month local returns correlate +0.111 (pooled,
+  2006-2025), smaller than W114's +0.164; the bias points toward b < 0. The earlier-dose
+  calendars keep this link and centre near zero (median +0.05), so it does not explain the pass.
+- **The two-dose cell** is uncalibrated, as the record says: industry t -2.93 sits inside the
+  joint null's 95% |t| band (3.50). The card's fixed reading (industry keeps its size, consumer
+  shrinks) is met on point estimates only; it does not establish that the two signals separate.
 
 ## Follow-ups
 
