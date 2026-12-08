@@ -837,6 +837,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
+  #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
+  was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
+- DONE ec-industry-1 (WIDER follow-up of W114, PR #482; `research/ec-industry-1.md`): the EC industry confidence
+  indicator (Q2 - Q4 + Q5) / 3 in W114's design. **Kill-only PASS**: b -0.65 % a month per SD, DK t -4.91,
+  joint-null percentile 0.1%, calendar rank 1/41, rule (b) does not act; 11 of 11 countries b < 0. Not independent of
+  W114: doses correlate +0.65; both in one regression industry -0.55 (t -2.93), consumer -0.17 (t -1.31). Weak or
+  reversed in 1985-2005 (t -1.10 no controls, +1.01 with controls). Gate W117 (lead's call at review), counted
+  under W114's mechanism: +1 gate, no new mechanism. No count section added. Review: F2 cell ranks 3/41 (calendars wide).
+  - DEEPER (replication): W114's planned replication on the other EC countries, run with both doses.
+  - DEEPER: shared-phase joint null for the two-dose regression; as-published vintage check incl. industry.
+- DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
+  replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
+  YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
+  is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
+  all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
 - DONE sentiment-eu-vintage-1 (DEEPER kill-only robustness of W114, PR #484; `research/sentiment-eu-vintage-1.md`):
   W114 re-run on the consumer confidence balances DG ECFIN printed in each month's press release (open archive,
   223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
@@ -852,6 +868,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
   the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
   - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
+- DONE 2026-12-08 yields-hunt-1 (data lane, `research/yields-hunt-1.md`): open daily non-US
+  government yields exist: UK BoE GLC curve 1979- (allowed, not cached), Japan MoF 1974-
+  (held), Swiss SNB curve 1988-2025-07 and daily average yield 1942-2001 (held), Canada BoC zero
+  curve 1986- (held; host now refuses scripts), Germany Bundesbank daily curve (Tier 2, browser
+  only); SWEA vendor benchmarks for 9 more markets 1982-1990-; Spain daily from BdE (start
+  unchecked). No statistic, no card. Lead (review 2026-12-08): month-end-bonds PARKED (fails
+  F1 strictly, found after the fact, dose form dead as W10: can never become a pick; ideas.md
+  row marked). Norway data host is Tier 1: zc-curve-1's 5 API files moved to
+  `<data root>/quarantine/2026-12-08/norway-host/` (NOTE.md, pointer left); future use only by
+  the owner's hand download.
+  - Lead: `zccurve1.py` Norway now fails at the missing files (drop Norway from that panel, or
+    wait for a hand download).
+  - WIDER (only for another bond idea): browser agent, Bundesbank six daily Svensson parameter
+    series (listed Federal securities), start date checked; agent (allowed), BoE daily GLC
+    archive (39.4 MB).
+- ip-asknown-1 (2026-12-08, DONE, PR #475): W83 `slow-variance-load` outside the US on industrial
+  production as known in OECD Main Economic Indicators (Dallas Fed real-time vintages), 17 markets,
+  JKP daily returns, 2,034 rows 1986-11..1999-01: FAILS, wrong sign (DK t +0.24; calendar rank 32/41,
+  phase rank 24/41). Lead's call: W118, +1 gate under W83's mechanism, no new mechanism; gate row only
+  in gate-null.md. Record `research/ip-asknown-1.md`. No follow-ups in this class.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
@@ -877,6 +913,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   mechanism). Follow-ups (only if a TANKAN gate is queued): check other sizes' revision
   handling; find the pre-2004 survey months and release dates. Record
   `research/tankan-api-1.md`.
+- tally-bond-indep-1 (2026-12-08, DONE, PR #469): W70 (the bond gate whose real t -2.49 sits
+  against its b > 0 prediction; a flip would have made it a rule (d) pass) re-computed from scratch
+  on tally-6's joint J2 draws: 0 of 10,000 rule (d) booleans differ from the fixed code path, t to
+  5e-14; all six bond adapters on their predicted side against gate-null; fresh tally reproduces
+  the bond headline (r95 1.73%, r90 1.37%). Nothing moves, no count change. Record
+  `research/tally-bond-indep-1.md`. Follow-up (optional, small): same check on the J variant.
 - replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
   W47, W89 and W91 re-run offline from committed code and the cache: every result file is
   byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
@@ -885,6 +927,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
   under the cache root with manifest lines and point `harness` there. Also add manifest lines for
   `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
+
+- survey-mfg-1 (2026-12-08, DONE, PR #453): gate W113 `survey-mfg` on the
+  Philadelphia Fed factory survey's six-months-ahead general-activity index (unadjusted, never
+  revised) before next-month US excess return, predicted b < 0 (Campbell-Diebold): FAILS, t +0.67
+  (wrong side), ranks 28/41 shifted and 27/41 IAAFT; counted under W36's mechanism with W104
+  (+1 gate, no new mechanism; lead's call).
+  Record `research/survey-mfg-1.md`. Follow-ups: none (the channel is spent with W104).
+
 - [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
@@ -2921,6 +2971,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     central Europe and Baltics) with JKP country returns; card first.
   - DEEPER: an as-published check of the dose against the Commission's press-release archive.
   - WIDER: the EC industry confidence indicator in the same design (its own gate).
+- DONE 2026-12-08 lending-standards-1 (PR #476): gate W115 (card label WLS) `lending-standards` FAILS. Pooled US (Board SLOOS, 1990-2025) + Japan (BoJ survey, 2000-2025), net tightening dated by release, JKP excess return over the next quarter: b -1.02 % per SD, DK t -1.31, calendar rank 2/41, joint bootstrap p 0.113; US 2012-2025 t +0.86. Terms: Board public domain, BoJ API open, Bank of Canada data open (Valet) but its pages refuse scripts (tier 2), so no Canada release dates. Record `research/lending-standards-1.md`. Lead's call at review: +1 gate, +1 new mechanism (bank credit supply as a cash-flow signal; no earlier gate tests lending standards or credit supply); the summary lane recounts.
+  - FOLLOW-UP (CoS browser, tier 2, optional, low value): Bank of Canada SLOS release list pages (2008 on) for the card's shown Canada leg; it cannot change the verdict.
+- DONE 2026-12-08 maturity-wall-1 (PR #471; card pushed first): gate W116 `maturity-wall` FAILED, clean kill. The Board Z.1 short-term share of non-financial corporate debt against its own past five years, dated by each quarter's first listed Z.1 release, on next-year Mkt-RF with c12/c1/rv, term-spread and IP-growth controls: t -0.10, 708 rows 1965-2024, ranks 17/41 shifted and 23/41 phase; rule (b) in scope, does not act; real-time check on the 39 archived releases (2016-2026) b < 0. Z.1 revisions are large (first-release share against today corr 0.75). Lead's call: new mechanism (corporate rollover risk; not W38's, W46's or W91's); +1 gate, +1 mechanism; the summary lane recounts. Record `research/maturity-wall-1.md`.
+  - LESSON for Z.1 gates on today's vintage: on the archived rows the same gate moves from t -0.26 (real-time) to -2.05 (today's values); 39 archived release files cached under `<cache>/maturity-wall-1/z1-archive/2026-12-08/`.
 
 ## Lane queue (each from `main`)
 
