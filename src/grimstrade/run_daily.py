@@ -167,7 +167,7 @@ def run(
             print(f"{sym}: FAILED {e}", file=sys.stderr)
 
     problems += _dividends(root, get)
-    problems += corrections.apply_dividends(root, repo, now)
+    problems += _corrections(root, repo, now)
     _distribution_check(root)
     problems += _rates(root, now, get)
     problems += _overdue(root, now)
@@ -243,6 +243,16 @@ def _dividends(root: Path, get: sources.Get) -> list[str]:
     return out
 
 
+def _corrections(root: Path, repo: Path, now: datetime) -> list[str]:
+    """Apply the reviewed corrections on `main` (`grimstrade.corrections`) not applied yet. A
+    failure is a problem line, never a stop."""
+    try:
+        return corrections.apply_dividends(root, repo, now)
+    except Exception as e:  # noqa: BLE001 - one bad correction must not stop the run
+        print(f"corrections: FAILED {e}", file=sys.stderr)
+        return [f"corrections: not applied: {e}"]
+
+
 def _distribution_check(root: Path) -> None:
     """Print the distribution check's lines (`divcheck.run_lines`) in the run's log: WARNING for
     a missing or off-window distribution or a paying ETF it cannot check, NOTE for a young ETF.
@@ -250,7 +260,11 @@ def _distribution_check(root: Path) -> None:
     whatever the check finds (eng-divwire-1). On GitHub Actions each warning is also an
     annotation on the run's page."""
     actions = os.environ.get("GITHUB_ACTIONS") == "true"
-    for line in divcheck.run_lines(root):
+    try:
+        lines = divcheck.run_lines(root)
+    except Exception as e:  # noqa: BLE001 - run_lines never raises; belt and braces
+        lines = [f"{divcheck.WARNING} the check raised {e!r}; not checked"]
+    for line in lines:
         print(line)
         if actions and line.startswith(divcheck.WARNING):
             text = line.removeprefix(divcheck.WARNING).strip().replace("%", "%25")
