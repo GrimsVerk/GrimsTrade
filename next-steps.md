@@ -837,6 +837,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 private-publish-2: private mode publishes no price-continuous fields (CoS ruling 17:30 UTC): book classes, state labels, salted commitments, monthly whole-percent performance, leak test; branch private-publish-2
+
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
