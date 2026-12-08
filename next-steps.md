@@ -837,6 +837,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
+  W47, W89 and W91 re-run offline from committed code and the cache: every result file is
+  byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
+  No verdict changes. Record `research/replicate-old-1.md`. FOLLOW-UP (one lane): gates on
+  `harness.load_history` read gitignored Yahoo-origin bars in `research/data` that exist only in old
+  lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
+  under the cache root with manifest lines and point `harness` there. Also add manifest lines for
+  `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
 - [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
