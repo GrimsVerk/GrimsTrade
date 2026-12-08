@@ -2,7 +2,7 @@
 
 Lane `fed-text-1` (WIDER, desktop lead 2026-12-08; a new input class: central-bank text; owner
 theme; inputs-map-1 sketch `fed-text-tone`, data-wide-3's `policy-text-1`). Written 2026-12-08
-(01:40-01:55 UTC), **before any tone score or any dose-outcome number of this test was
+(01:08-01:15 UTC; first pushed in 92babbd4), **before any tone score or any dose-outcome number of this test was
 computed**. Gate id **W110** (the lead named it; next free after W109).
 
 ## What had been read before this card
