@@ -24,6 +24,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE))
+from fredexit import refuse  # noqa: E402  fred-exit-1: no request to a FRED Services host
 
 BOC = "https://www.bankofcanada.ca/valet/observations"
 FILES = {
@@ -46,6 +48,7 @@ def main() -> None:  # pragma: no cover - network
         if p.exists() and p.stat().st_size > 0:
             print(f"kept {rel} ({p.stat().st_size} bytes)")
             continue
+        refuse(url)  # the FRED copies already cached stay retired (fred-exit-1); never re-fetched
         p.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["curl", "-sSfL", "-m", "120", "-o", str(p), url], check=True)
         print(f"fetched {rel} ({p.stat().st_size} bytes)")
