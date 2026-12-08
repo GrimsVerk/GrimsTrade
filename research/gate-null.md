@@ -1578,3 +1578,19 @@ killed by their replications, W99 pending its replication R99 (queued as a lane,
 any number: another country's bank government-securities share against that market, pre-2008
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
+
+## Count after W106 (money-growth-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391); desktop run; card: W106 new, R106 its replication, the lead decides)
+
+W106 `money-growth` (F1 waived by the lead for this information-class lane: French Mkt-RF of
+month m+2 on US M2 12-month growth minus its previous 120 months, as known from the Philadelphia
+Fed real-time M2 vintages (the Board's H.6 numbers); controls c12, c1, rv; NW 2; 529 monthly rows
+1981-08 .. 2025-08; predicted b > 0) **fails**: t +0.08; rank 10 of 41 shifted (median -0.43, SD
+0.75) and 25 of 41 IAAFT (gating, acf1 0.971, end gap 1.13; phase 20 shown); regime lines no
+flag; without 2020-03 .. 2021-12 -1.11. R106 (JST broad money growth minus its previous ten years,
+15 countries other than the US, outcome year t+2, W39's pooled design; 1,095 country-years,
+outcome years 1925-2020 without 1939-1946) **clean kill**: t -1.09 against predicted b > 0, rank
+32 of 41 shifted, bootstrap p 0.870. Download 0.72 MB (Philadelphia Fed); no FRED / ALFRED file;
+no Yahoo request. As proposed (the lead decides): **138 mechanisms, 29 tested by a strategy, none
+passed; 101 gates (main's 100 plus W106), six kill-only passes (W32, W36, W45, W53, W73, W99),
+five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 = 0.00072** (under
+W99's or W51's mechanism: 137 / 101 / 0.00073). Record `money-growth-1.md`.

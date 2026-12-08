@@ -1632,6 +1632,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (wide-60, optional): broker-dealer asset growth (Adrian, Moench and Shin; Z.1
     quarterly) as a quarterly design, under W99's mechanism (W99 counted new).
 
+- DONE money-growth-1 (WIDER, PR #411; `research/money-growth-1.md`): money supply as a gate
+  (owner theme; inputs-map-1 sketch 4; F1 waived by the lead). W106 `money-growth` (US M2 12-month
+  growth minus its previous ten years, as known from the Philadelphia Fed real-time vintages, the
+  Board's H.6 numbers; French Mkt-RF of m+2; predicted b > 0): t +0.08, ranks 10/41 shifted and
+  25/41 IAAFT: FAIL. R106 (JST broad money, 15 countries other than the US, outcome t+2): t -1.09,
+  wrong sign, rank 32/41: clean kill. Real time cannot reach the sketch's 1959-1993 gating years
+  (first usable vintage 1973Q1); those years are shown cells only. No FRED / ALFRED file
+  (fred-exit-1); download 0.72 MB. Card's counting: W106 new (138 / 101 / 0.00072 as proposed;
+  reviewer options W99's or W51's): the lead decides.
+  - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only:
+    JST cells lean to the inflation-proxy sign (bond outcome t -2.17); needs its own card and
+    unseen data, low prior, not queued.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
