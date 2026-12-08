@@ -1851,18 +1851,12 @@ kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
 
-## Count after SE1 (sentiment-eu-1, 2026-12-08; on `main` e1ba0e5a; desktop run; out-of-sample replication of a published claim; W number and mechanism: proposal, the lead decides)
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| R106b | #451 (money-asknown-1) | replication of W106's mechanism under a new data vintage (money as first printed, OECD MEI via the Dallas Fed real-time database; R106-AK in the card, results and tries row): one gate, no mechanism; clean kill, wrong sign (t -2.68, phase rank 41 of 41); on main 625ac436 after W112 (#462); count section left to the summary lane | 142 | 30 | 114 |
 
-SE1, fixed on its card before any number, tests Schmeling (2009, *JEF*; definitions from DP 407) on
-the years his 1985-2005 sample never saw. The dose is the pre-2019 DG ECFIN consumer confidence
-indicator (SA balances (Q2 + Q4 - Q7 + Q11) / 4) of 11 European countries; the outcome is French's
-local-currency value-weighted Mkt averaged over m+1 .. m+12. The paper's five controls come from
-Eurostat and French; the fit has country dummies and a DK t with 12 lags; 2,486 rows, dose months
-2006-01 .. 2024-12; predicted b < 0. **Kill-only pass:** b -0.44 % a month per SD (paper -0.13),
-t -4.67; rank 1 of 41 earlier-dose calendars; shared-phase joint null (1,000) percentile 0.4%, 95%
-|t| 3.38; rule (b) on the cross-country means does not act. Effective N about 27 country-years.
-The paper's own years rebuilt show the same sign (k = 12: t -2.67 without controls). **Proposed:
-142 mechanisms (new: investor sentiment as a contrarian country-return predictor; or 141 if the
-lead puts it under `gap`'s), 30 tested by a strategy, none passed; 113 gates; eight kill-only
-passes (SE1 open, unreplicated; the other seven killed by their replications); family bar p <
-0.10 / 142 = 0.00070.** Record `sentiment-eu-1.md`.
+## W113 `survey-mfg` (survey-mfg-1, #453, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W113 `survey-mfg` (survey-mfg-1, counted under W36's mechanism with W104, lead's call; +1 gate, no new mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (both gating, acf1 0.907; phase shown) | not used (earlier only) | t +0.67 (predicted < 0), rank 28 of 41; surrogate rank 27 | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
