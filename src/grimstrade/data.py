@@ -245,8 +245,9 @@ SOURCES_LOG = Path("data/sources.jsonl")
 
 def log_source(root: Path, symbol: str, source: str, bars: Sequence[Bar], seen: str) -> None:
     """One line per run and symbol that stored bars: the source and the days it supplied. The
-    sources are different exchanges and vendors (Kraken/Coinbase, Yahoo/Stooq) with slightly
-    different prices; without this a mixed series cannot be recognised afterwards."""
+    sources are different exchanges and vendors (Kraken/Coinbase; until 2026-12-07 Yahoo/Stooq)
+    with slightly different prices; without this a mixed series cannot be recognised
+    afterwards."""
     log_days(root, symbol, source, [b.date for b in bars], seen)
 
 

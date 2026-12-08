@@ -928,8 +928,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - AGENTS (decided by the agents 2026-12-07: the runner leaves Yahoo; Stooq out and the bill rate in lane
     eng-runner-1, PR #395; the exit design for prices, distributions and hourly bars in lane
     data-exit-1. Was: OWNER (open)): Yahoo Finance's robots.txt disallows all agents; lanes stopped, but the daily
-    runner still fetches ETF prices, dividends and `^IRX` from it (`src/grimstrade/sources.py`,
-    `intraday.py`): keep or move. (Split into parts (a)-(e) by yahoo-alt-1 and eng-divcheck-1,
+    runner still fetches ETF prices and dividends from it (`src/grimstrade/sources.py`,
+    `intraday.py`; `^IRX` no more since eng-runner-1): keep or move. (Split into parts (a)-(e) by yahoo-alt-1 and eng-divcheck-1,
     below, and in SUMMARY's "Open decisions for the owner", summary-24.)
   - AGENTS (decided by the agents 2026-12-07: not adopted. Was: OWNER (open)): variance-null-1 proposal (d), above.
   - AGENTS (decided by the agents 2026-12-07: the calls stand. Was: OWNER (reversible)): the lead's counting calls of 2026-12-07 (W80, W82, W83, W84 new; W85
@@ -957,14 +957,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   70% (identical daily returns). With its inputs present the live code gives 1.205-1.212 /
   14.9-15.1% against the research form's 1.204 / 15.1%: the live module matches the rule; the
   engines agree exactly. 10 `robustness` rows, no count change.
-  - AGENTS (decided by the agents 2026-12-07: options (a) and (c), label the fixed-70% stretch and count the
-    forward record from the first month with an active sigma, in lane eng-ownvol-1, PR #396,
-    reports only. Was: OWNER (decide)): the live paper book itself is in that fixed-70% state ("no sigma yet") until
-    its own 52-week sigma exists, about 2027-01 (DECISIONS 2026-11-24). Options: (a) keep it and
-    label that stretch of its forward record "fixed 70%, own-vol not yet active"; (b) bridge the
-    gap with a sigma for the months from 2025-11 (a rule change: own card and tests); (c) count
-    its forward Sharpe only from the first month with an active sigma. The fixed-70% record runs
-    from 2026-11-25: under two weeks on 2026-12-07, about five weeks by 2027-01.
+  - DECIDED (agents, eng-ownvol-1, DECISIONS 2026-12-07): keep the rule; the reports label the
+    fixed-70% stretch and count the record from the first decision with an active sigma.
   - Engineering (cheap): a comment or test in `own_vol.py` stating that `plan()` returns the
     target for months inside `PRIOR` (replays of `LIVE["own_vol_70"]` before 2025-11 are fixed 70%).
   - DEEPER (low priority): hedge-books-1 with the research-form own-vol as its book 12.
@@ -981,7 +975,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - AGENTS (decided by the agents 2026-12-07: Stooq out, Treasury primary with H.15 fallback, in lane
     eng-runner-1, PR #395. Was: OWNER (go needed; then CODE)): remove the Stooq fallback (robots disallow all; never served a
     row, but the runner requested it on 4 of the 8 runs 2026-11-30 to 2026-12-07, 4 requests);
-    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch.
+    Treasury primary + H.15 fallback for the cash rate; a per-series intraday off switch. (Stooq
+    removal and the bill rate: built in eng-runner-1, below; the intraday switch stays open.)
   - AGENTS (decided by the agents 2026-12-07: FRED / ALFRED exit, queued as a lane. Was: OWNER (summary-24,
     from yahoo-alt-1's FRED row)): FRED / ALFRED terms forbid scraping and to
     "store, cache, or archive" their content, while research lanes cache ALFRED vintages (e.g.
@@ -990,8 +985,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the 2026-12-07 run; no dividend row was added since 2026-11-25. Not a failed fetch (no problem
     line, bars through 2026-12-04): Yahoo's answer lacks it. Late listing or never? (#368's
     `scripts/check-distributions.py` flags it; see eng-divcheck-1.)
-  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 DDP
-    answers from Actions.
+  - CHECK (yahoo-alt-1): how soon SSGA's xlsx lists SPY's December ex-date; whether H.15 answers
+    from Actions (the runner now uses the release zip, not the DDP; see eng-runner-1).
 - [folded: summary-24] DONE wide-54 (WIDER lane, PR #364; `research/wide-54.md`): twelve mechanisms from ten unused
   fields, all on a held asset's return; W88 `dealer-cushion` (wide-53's N4: TFF dealers' net / OI
   in E-mini S&P 500 futures -> SPY four-week return) **fails**: t +1.42, rank 20 of 41 shifted,
@@ -1609,6 +1604,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lanes (queued): `insider-tell` (wide-56 M5, SEC insider data sets) and `strike-idleness`
     (Lane queue 4, BLS), both reading the contact only from `<private_dir>/contact.toml`; the
     Yale lanes (their files are in data-wide-2's cache; no manual download needed).
+- DONE eng-runner-1 (engineering, live daily runner, PR #395; `research/cards/eng-runner-1.md`;
+  DECISIONS 2026-12-07, two entries; no try logged, counts unchanged): (a) the **Stooq fallback is
+  removed** (robots.txt disallows it): the ETFs have Yahoo only; Yahoo failing is one problem line
+  per ETF ("all sources failed: yahoo: ..."), no other host is asked, the run goes on and exits 1.
+  (b) The **cash rate comes from the Treasury's daily bill-rate CSV ("13 WEEKS BANK DISCOUNT")
+  first and the Fed's H.15 release zip (`RIFSGFSM03_N.B`, 3-month bill, discount basis) as
+  fallback**; Yahoo `^IRX` is no longer asked. Same convention as `^IRX`, no conversion. On
+  2024-12-11..2026-12-03 Treasury and H.15 are identical (494 days); stored `^IRX` sits 0.013
+  points below them on average (median 0.010, largest 0.080; 93.9% within 0.03): idle cash earns
+  about 1.3 bp a year more from the switch. Dry run on a copy of `paper-trail` in the PR.
+  - CHECK (eng-runner-1): on 2026-12-07 21:00 UTC neither the Treasury nor H.15 had published
+    2026-12-04 yet; a lag of a business day or more is now the normal case for the newest rate
+    (the gym carries the last one forward). Watch the next runs' `rates:` line; if the newest
+    rate often trails by more than two sessions, add an overdue line for the rate like `_overdue`.
+  - CHECK (eng-runner-1): the H.15 zip (about 4 MB) is fetched only on runs where the Treasury
+    lacks a settled session; whether it answers from Actions shows on the first such run.
 
 - [folded: summary-27] DONE wide-60 (WIDER, PR #391; `research/wide-60.md`): the banking system's balance sheet as a
   risk-appetite state, ten plumbing candidates screened on data and look-ahead before any number;
@@ -1719,6 +1730,41 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the data-survey lane: rank candidate sources by the classes D, C2, H2/A2/B2 first;
     a test on a new era cards its haircut before the run (0.74 central, 0.5 beside it).
 
+- DONE wide-62 (WIDER, PR #394; `research/wide-62.md`): professional forecasters' surveys as
+  risk-premium states, eleven candidates screened on data and look-ahead before any number; two
+  gated (Philadelphia Fed SPF, as known, quarterly step entering one month after the survey
+  quarter), both dead. W103 `profit-disagreement` (dispersion of next-quarter corporate-profit
+  growth forecasts, uncertainty premium): t -0.13 against a predicted b > 0, ranks 33/41 shifted
+  and 24/41 phase. W104 `anxious-index` (mean probability of a fall in real output next quarter,
+  counter-cyclical premium): t +0.20, ranks 29/41 and 19/41; without 2008-09 .. 2009-06 -0.10.
+  Downloads 0.82 MB. Card's counting proposal: W103 new (options W24's or W44's), W104 under
+  W36's mechanism; as proposed, on main after #390 (136 / 98): 137 mechanisms, 100 gates, bar
+  0.10 / 137 = 0.00073. Follow-ups: none (the
+  Livingston expected-growth candidate is W104's reading at half the frequency: not recommended).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W103 counted
+    under W24's mechanism (forecaster disagreement as a priced state; profit-growth vs inflation
+    disagreement is a different variable, the same mechanism); W104 counted under W36's mechanism
+    (counter-cyclical / output-gap premium). wide-62 adds 0 mechanisms, +2 gates. On main after
+    #391 (137 mechanisms, 100 gates): 137 mechanisms, 29 tested by a strategy, 102 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073.
+
+- DONE eng-ownvol-1 (engineering, reports only, PR #396; no try logged, counts unchanged):
+  `own_vol_70`'s fixed-70% stretch ("no sigma yet") is its own row "own_vol_70 (fixed 70%)" in
+  `scoreboard.md`, `weekly.md` and `backtest.md` (no deflated Sharpe, not in the deflation
+  spread, not judged against the yardsticks), with a note; the row `own_vol_70` counts from the
+  book's first decision with an active sigma, restarted with fresh cash then (yardsticks too).
+  Convention and why "first decision" not "first whole month": `docs/DECISIONS.md` 2026-12-07.
+  Rule, record, state and reconcile untouched. Tests `tests/test_ownvol_report.py`. Replaces the
+  owner item on the `own_vol_70` forward record (options a/c taken, b not done).
+  - Engineering (cheap, still open from #357): a comment or test in `own_vol.py` that `plan()`
+    returns the target for months inside `PRIOR`; note that any edit to `own_vol.py` changes its
+    fingerprint and shows as "Code changed under the same name" on the scoreboard, so bundle it
+    with a real change or put the test outside the module.
+  - SUMMARY (summary lane): the "`own_vol_70` forward record" owner item in `research/SUMMARY.md`
+    is decided (DECISIONS 2026-12-07); drop it from the owner list when folding #396, and word
+    the start as "from its first decision with an active sigma" (SUMMARY now says "first active
+    month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
+
 - DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
   `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
   par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
@@ -1731,6 +1777,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
     -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
     (bond time-series momentum's class, mostly spent).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W105 counted
+    new (policy-news drift; distinct from `ann-1`'s announcement-day premium, which is about the
+    day itself). On main after #394 (137 mechanisms, 29 tested, 102 gates): 138 mechanisms, 29
+    tested by a strategy, 103 gates, six kill-only passes (W99 pending R99), bar 0.10 / 138 =
+    0.00072 (if #405's R99 merges first, +1 gate). Follow-up decided: ONE carded re-test
+    `policy-surprise-2` (WIDER) under W105's mechanism with a cleaner surprise measure, the USMPD /
+    Bauer-Swanson 30-minute-window surprises cached by data-wide-3 (PR #401; needs #401 merged
+    first); allowed because W105's card named the measurement noise in its Limits before any
+    number; it counts toward N; no further variants.
 
 ## Lane queue (each from `main`)
 

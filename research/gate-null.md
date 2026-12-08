@@ -1579,7 +1579,29 @@ any number: another country's bank government-securities share against that mark
 rows gating); family bar p < 0.10 / 137 = 0.00073.** W99's smallest rank p (1/41 = 0.024) does
 not reach the bar: nothing changes in the book. Record `wide-60.md`.
 
-## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W99 and W100 (wide-60, #391) and #408; desktop run; proposed new, the lead decides)
+## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W99 and W100 (wide-60, #391); desktop run; W103 under W24's mechanism, W104 under W36's mechanism, lead's call)
+
+W103 `profit-disagreement` (an uncertainty premium measured by forecaster disagreement, Anderson,
+Ghysels and Juergens 2009: French Mkt-RF of month m+2 on ln of the SPF interquartile range of
+next-quarter corporate-profit growth forecasts, a quarterly step entering one month after the
+survey quarter (1990Q2 from 1990-08); controls c12, c1, rv; NW 2; 578 monthly rows 1977-07 ..
+2025-08; predicted b > 0) **fails**: t -0.13; rank 33 of 41 shifted (median +0.39, SD 0.93) and 24
+of 41 phase (gating, acf1 0.834, end gap 0.19; IAAFT 19 shown); real-output disagreement -0.58,
+12 months -0.56. W104 `anxious-index` (the counter-cyclical premium through the SPF mean
+probability of negative real-output growth next quarter, RECESS2; same design and rows; predicted
+b > 0) **fails**: t +0.20; rank 29 of 41 shifted (median +0.61, SD 0.94; k 45..61 at +1.1..+2.6,
+the opposite phase of an eight-to-nine-year survey cycle) and 19 of 41 IAAFT (gating, acf1 0.926,
+end gap 1.18; phase 19 shown); without 2008-09 .. 2009-06 -0.10. No replication fixed for either.
+Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. The card proposed W103 new; lead's call
+after review (Desktop lead 2026-12-07, reversible by the owner): W103 under W24's mechanism
+(forecaster disagreement as a priced state; profit-growth rather than inflation disagreement is a
+different variable, the same mechanism), W104 under W36's mechanism (counter-cyclical / output-gap
+premium): 0 mechanisms, +2 gates. **137 mechanisms, 29 tested by a strategy, none passed; 102
+gates (main's 100 after W99 and W100, plus W103 and W104), six kill-only passes (W32, W36, W45,
+W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 137 =
+0.00073.** Record `wide-62.md`.
+
+## Count after W105 (policy-surprise-1, 2026-12-08; on `main` after W103 and W104 (wide-62, #394); desktop run; W105 counted new, lead's call)
 
 W105 `policy-surprise-drift` (market-implied policy surprises, a new input class; wide-11's F1
 waived by the lead for information-class lanes): 20-year constant-maturity par bond excess
@@ -1589,8 +1611,14 @@ each scheduled FOMC day, on the day-0 change of the 2-year par yield; OLS, HC1; 
 shifted FOMC calendars (k = +-3 .. +-41 sessions, odd, whole event moved; median -0.26, SD 1.06,
 min -2.00) and 31 of 41 same-weekday non-FOMC draws (both gating; median -0.69, SD 0.80, min
 -2.72). Dose acf1 +0.06: no surrogate family. Regime line no flag. Shown cells all abs(t) <= 1.14.
-Downloads 0 bytes (all inputs cached); no Yahoo request; no FRED. Proposed: W105 new (policy-news
-drift); reviewer options: `ann-1`'s mechanism or bond time-series momentum. **As proposed: 138
-mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passes (W32, W36, W45,
-W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
-0.00072.** Record `policy-surprise-1.md`.
+Downloads 0 bytes (all inputs cached); no Yahoo request; no FRED. The card proposed W105 new;
+lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W105 counted **new**
+(policy-news drift: the weeks after a signed policy surprise; distinct from `ann-1`'s
+announcement-day premium, which is about the day itself): +1 mechanism, +1 gate. **138
+mechanisms, 29 tested by a strategy, none passed; 103 gates (main's 102 after W103 and W104, plus
+W105), six kill-only passes (W32, W36, W45, W53, W73, W99): five killed by their replications, W99
+pending R99; family bar p < 0.10 / 138 = 0.00072.** (If #405's R99 merges first, its gate adds
+one more.) Follow-up decided by the lead: one carded re-test `policy-surprise-2` under W105's
+mechanism with a cleaner surprise (USMPD / Bauer-Swanson 30-minute-window surprises, cached by
+data-wide-3, #401), allowed because W105's card named the measurement noise in its Limits before
+any number; it counts toward N; no further variants. Record `policy-surprise-1.md`.
