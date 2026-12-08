@@ -108,6 +108,16 @@ cached NBER chapter page, no network); most wanted first.
    `oecd-mei-share-prices.csv` (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
+9. `ishares/` (no file needed) CONFIRM TLT's distribution of ex-date 2026-12-01 on the iShares
+   TLT product page, `https://www.ishares.com/us/products/239454/`, "Distributions" table:
+   ex-date 2026-12-01, record date 2026-12-01, payable 2026-12-04, total 0.325283 per share
+   (all income). Read BlackRock's terms first: they forbid "any robot, spider ... automatic
+   device ... to search, monitor or copy this Website" and allow personal non-commercial use;
+   if they do not allow a browser agent either, the owner reads the one figure himself (a
+   minute). Report confirmed / differs (with the page's values) to the lead, who notes it in
+   `docs/DECISIONS.md` (2026-12-07, dividend corrections) and, if it differs, adds no second row
+   (a stored row is never rewritten) but records the gap. Why: `corrections/dividends.csv`'s TLT
+   row (PR #403) has no allowed source yet. Wanted before or soon after #403 merges.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -1704,8 +1714,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `docs/DESIGN.md`): `corrections/dividends.csv` on main, applied once by the next run (stored
   only if the record lacks that day and it passes `dividend_problem`; never rewrites a stored row),
   with a dated line in the append-only `ledger/corrections.jsonl`. First row: TLT 2026-12-01,
-  0.325283, pay 2026-12-04, from the issuer's TLT page (read from yahoo-alt-1's cached copy of
-  2026-12-07; BlackRock's terms forbid automated access, so no new request). Dry run on local
+  0.325283, pay 2026-12-04, as the issuer publishes it; source confirmation PENDING (no allowed
+  scripted source; fetch list item 9; the figure was first read from a script-fetched copy of the
+  issuer page, not an allowed use, not cited as the source). Dry run on local
   clones of paper-trail (network refused, nothing pushed): the row and its note appear, the check
   goes from exit 1 (TLT 2026-12 MISSING) to exit 0; `sixty_forty` +15.60 USD (+0.16%),
   `risk_parity` +12.57 (+0.14%), `equal_weight` +3.63 (+0.04%), other books unchanged;
@@ -1713,8 +1724,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK (after the first daily run on the merged code): `ledger/corrections.jsonl` on
     paper-trail holds the TLT line with outcome "stored", and the run log shows
     "distribution check: exit 0".
-  - Browser agent (optional): confirm TLT 2026-12-01 = 0.325283 on the issuer page by a person's
-    browser (the value came from a cached script fetch).
+  - Browser agent (REQUIRED, fetch list item 9): confirm TLT 2026-12-01 on the issuer page.
+  - CACHE (CoS): delete the script-fetched copies whose use the sites' terms do not allow, in
+    yahoo-alt-1's scratch folder on the desktop (path given to the lead; outside the repo):
+    `ishares-tlt.html` (BlackRock), and with it `ssga-hist-dist.xlsx` and `ssga-dist.html`
+    (SSGA: no copying without consent) and `cboe-spy-hist.json` (Cboe blocks scripts).
   - CODE (low priority): the run's distribution-check lines only reach the Actions log and
     annotations; a line in `reports/scoreboard.md` would keep them on the record.
 

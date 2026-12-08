@@ -66,11 +66,14 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   2026-12-01 ex-date: Yahoo's answer lacked it) is corrected by a row in
   `corrections/dividends.csv` on `main`
   (`symbol,ex_date,amount,pay_date,source,accessed,reason`), added through a reviewed PR like any
-  code. How to add one: verify the amount, ex-date and pay date against the issuer's own
-  published distribution data (read its robots.txt and terms first; where they forbid scripts,
-  use a copy a person or the browser agent fetched, and say so in `reason`), put the issuer's URL
-  in `source` and the date read in `accessed`, run `uv run pytest tests/test_divwire.py`, and do
-  the daily dry run on a local copy of `paper-trail` to show the row and the score changes.
+  code. How to add one: verify the amount, ex-date and pay date from a source whose robots.txt
+  AND terms allow the way it is read (owner rule 2026-12-07): the issuer's published data, read
+  by script only where its terms allow scripts, else by the CoS browser agent where they allow
+  that (next-steps "Fetch list for the CoS browser agent"); never from a copy someone fetched by
+  script against the terms. Put the source's URL in `source` and the date read in `accessed`
+  (say in `reason` when a confirmation is still pending), run
+  `uv run pytest tests/test_divwire.py`, and do the daily dry run on a local copy of
+  `paper-trail` to show the row and the score changes.
   The next daily run (`grimstrade.corrections`) applies each row once: stored if the record has no
   row for that day and it passes the fetched rows' checks (`data.dividend_problem`); not stored if
   a row for that day exists (a stored row is never rewritten; a wrong stored amount stays and is
@@ -83,8 +86,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   runner writes the record, so every row in it comes from code reviewed on `main`, and the note
   dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
   row would; strategies do not see distributions, so no decision changes). First use: TLT
-  2026-12-01, 0.325283 per share, pay date 2026-12-04 (issuer's TLT page, read 2026-12-07 from
-  `yahoo-alt-1`'s copy; BlackRock's terms forbid automated access, so no new request was made).
+  2026-12-01, 0.325283 per share, pay date 2026-12-04, as the issuer publishes it on its TLT
+  page; **source confirmation pending**: no allowed scripted source was found (BlackRock's terms
+  forbid automated access; Nasdaq's quote API and Data Link are disallowed by robots.txt; the
+  Alpaca account's licence forbids redistribution and feeding its data to AI tools; no US
+  press release was found, and SEC filings show fund distributions only in the periodic
+  reports, months later), so the CoS browser agent confirms it on the issuer page where its
+  terms allow (next-steps fetch list). The figure was first read from a copy of that page
+  fetched by script on 2026-12-07, which was not an allowed use: it is not the source and the
+  copy is to be deleted.
   In the dry run of 2026-12-08 it raises `sixty_forty` by 15.60 USD (+0.16%), `risk_parity`
   12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book; `own_vol_70` then beats 2 of 4
   yardsticks, not 3 (`sixty_forty` restarted at its start: +1.19% -> +1.35%, against its +1.21%).
