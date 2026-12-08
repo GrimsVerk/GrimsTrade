@@ -209,3 +209,9 @@ idealised record, the starting schedule failing, the real-code record and its su
 - `report.rule_starts` reads a line's `reason`, which a private line does not carry, so in
   private mode `own_vol_70` stays in its fixed stretch in the reports (as in #483; not touched).
 - An inverting review of this PR before the go, then the owner's three secrets.
+
+## Inverting review 2 (fresh reviewer, 2026-12-08 night; in progress)
+
+Offline only (`unshare -rn`), fake keys, a placeholder host, synthetic prices; nothing under the
+key folder or the private ledger opened; no P2 request. Scratch scripts are not committed.
+Findings are added here as they come.

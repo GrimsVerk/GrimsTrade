@@ -847,6 +847,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 private-publish-3 inverting review 2: try to recover a P2 return under 1 point from every public private-mode field; findings in research/private-publish-3.md, "Inverting review 2"; branch private-publish-3
 - DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
   mode only; private mode stays off until the CoS passes the go): CoS rulings 22:32 UTC. (1) LP leak test
   (`grimstrade.leaklp`, scipy/HiGHS, now runtime dependencies): no P2 instrument's return over any span
