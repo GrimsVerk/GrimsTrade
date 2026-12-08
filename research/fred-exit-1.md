@@ -1,0 +1,194 @@
+# fred-exit-1: FRED and ALFRED retired as a data source
+
+Lane fred-exit-1, 2026-12-08 (data compliance; card `research/cards/fred-exit-1.md`, pushed before
+any change). Decided by the agents under the owner's rule of 2026-12-07 ("FRED: stop downloads
+its terms forbid; use primary sources (Treasury, Fed, BLS, BEA) or an allowed route. Your call
+how to treat existing cached FRED inputs; record it."). No new mechanism, no gate, no try row:
+counts unchanged. Decision: `docs/DECISIONS.md` 2026-12-08. Rule for future lanes:
+`docs/data-sources.md`, "FRED and ALFRED".
+
+## 1. What the terms allow (read 2026-12-08)
+
+Sources, fetched once each with a generic User-Agent and kept in a scratch folder (nothing
+committed): https://fred.stlouisfed.org/legal/ (FAQ, Summarized and Full FRED Services Terms of
+Use, the latter with the Additional Terms for the FRED API), https://fred.stlouisfed.org/docs/api/terms_of_use.html,
+and the robots.txt of the three hosts.
+
+| Question | Answer | Clause (quoted) |
+|---|---|---|
+| Which services do the terms cover? | All of them: FRED, ALFRED, the graph CSVs, the API | "These terms of use apply to all of the 'FRED® Services,' which include ... FRED®, ALFRED®, ... FRED® Graphs, ... the FRED® API" (Introduction and Applicability) |
+| robots.txt | Allows the CSV paths we used; only graph images, search and widgets are disallowed | fred: `Crawl-delay: 1`, `Disallow: /graph/graph-landing.php`, `/graph/image.php`, `/graph/fredgraph.png`, `/searchresults`, `/fred-glance-widget.php`, `/seriesBeta`; alfred: `Crawl-delay: 2`, the same plus `/search`; api: `Crawl-delay: 2`, `Disallow:` (nothing) |
+| Scripted CSV downloads (`fredgraph.csv`, `alfredgraph.csv`) | Not forbidden as such when polite; the general licence is for personal, non-commercial use | Prohibitions (g): no scripts, bots or scrapers "in any manner that is excessive, disruptive, or adversely impacts the stability ... of the FRED® Services". FAQ: "Don't do any data mining, scraping or extraction of FRED data." General License: "download or print a copy of any portion of the FRED® Content ... solely for your personal, non-commercial use" |
+| Caching / a local data store | **Forbidden** without the Bank's prior written consent, for every series | Prohibitions (p): "Store, cache, or archive any portion of the FRED® Services or FRED® Content; provide any stored, cached, or archived portion ... to any third party; or incorporate any FRED® Content in any database, compilation, archive, cache, or other medium." Property Rights: FRED Content may not be "downloaded, scraped ... nor ... incorporated in any other database or compilation ... without the Bank's prior written permission" except as the terms expressly provide |
+| The keyed API | **No way out**: the API terms repeat the cache ban | API Prohibitions (l): "Use the FRED® API in connection with storing, caching, or archiving any portion of the FRED® Services or FRED® Content ..."; (m): no "wholesale downloading" |
+| Research use | Allowed as personal use | Intended and Permissible Use: "Conduct research, and support your own policy positions with FRED data on social media or a personal blog"; cite the source "and note that it was accessed via FRED" |
+| Publishing derived statistics | Graphs and maps may be published under the graph licence; publishing results is not addressed; derivative works of the Services are forbidden | FRED Graphs License (publish, "so long as your use is not excessive and does not attempt to replicate the FRED® Services"); Prohibitions (q): no "derivative works of ... the FRED® Services" |
+| Third-party series (copyright notice) | Beyond personal use only with the owner's permission, which FRED cannot give | "BEFORE USING DATA SERIES OWNED BY THIRD PARTIES FOR ANYTHING OTHER THAN YOUR OWN PERSONAL USE, YOU MUST CONTACT THE DATA OWNER TO OBTAIN PERMISSION." Three labels: "Copyrighted: Pre-approval required", "Copyrighted: Citation required", "Public Domain: Citation requested" |
+| AI use | Forbidden | Prohibited Use: FRED Content may not be used "in connection with the development or training of any ... machine learning ... deep learning ..." (relevant to the RL agent plans: no FRED data in any training set) |
+
+Reading: robots.txt was never the problem. The terms are: this project keeps every download in a
+cache (by design: write-once, pinned snapshots, reproducible reruns), so every FRED or ALFRED use
+here broke (p), whether by CSV or by key, and whatever the series. There is no allowed FRED route
+for a caching research project short of the Bank's written consent. US government series are
+public domain at their publishers (Federal Reserve Board: "Unless otherwise indicated,
+information on Board's website is in the public domain and may be copied and distributed without
+permission. Please cite to the Board as the source of the information.",
+https://www.federalreserve.gov/disclaimer.htm; BLS, BEA, Census, Treasury likewise): taking the
+same numbers from the publisher is free of the FRED contract.
+
+## 2. Inventory (code and cache, 2026-12-08)
+
+**Live runner: no FRED use.** `src/` and `.github/workflows/` name no FRED host. The cash rate
+was Yahoo `^IRX` with the Treasury as fallback; eng-runner-1 (PR #395) moves it to the
+Treasury's bill-rate CSV with the Board's H.15 release zip as fallback (not FRED, not the Data
+Download Program); not duplicated here.
+
+**Code that requested FRED** (all stopped in this PR, see 3): `scripts/backfill/fred.py` (keyed
+API, 21 series plus 7 ALFRED vintage sets, 2026-11-12; removed), `scripts/backfill/small.py`
+(planned fredgraph and ALFRED URLs, already skipped by host; removed), and the research fetchers
+`hhcredit1`, `corpcredit1`, `houseprice1`, `irishdose1`, `wide32`, `wide45`, `wide49_fetch`,
+`wide50_fetch`, `wide59_fetch`, `wide61_fetch`, `long_x_fetch` (also used by `long_macro_fetch`
+and `reversal3rd1_fetch`), `parkedgates1`, `usd1`. Others (`patentgate1`, `wide31`, `wide35`,
+`wide58`, `wide22`) read files fetched by hand.
+
+**Cached FRED-origin files**: 974 files carry the FRED/ALFRED format signature (CSV header
+`observation_date`, or API JSON with `realtime_start`) plus a few older `DATE`-header CSVs and
+saved FRED pages, about 76 MB in 25 folders of the cache root. By folder (publisher as named in
+FRED's series notes; "third party" = a non-US-government owner whose own terms apply):
+
+| Cache folder | Series (count) | Original publisher | Status of the data at its publisher | Read by (records; gates) |
+|---|---|---|---|---|
+| `fred/api/latest`, `fred/api/vintages` | DFF, FEDFUNDS, DGS3MO, DGS2, DGS10, DGS30, T10Y2Y, T10Y3M (H.15; the spreads computed by FRED), WALCL (H.4.1), M2SL (H.6), DTWEXBGS (H.10), INDPRO (G.17), RRPONTSYD (NY Fed), CPIAUCSL, PAYEMS, UNRATE (BLS), DCOILWTICO (EIA); **BAA10Y, AAA10Y (Moody's), VIXCLS (Cboe), UMCSENT (U. Michigan)**; 7 vintage sets (21 series) | Fed Board, NY Fed, BLS, EIA; third party in bold | public domain except the bold ones | `macro.py` (macro-1, info-1, rl-1, wide-27, wide-55 and others), `invest1` (ecy-parts-1, invest-rescore-1), `combo2_longrun` (combo-2), `wide53` (R87, not run: W87 failed) |
+| `data-long-3/alfred/2025-11-10` | DGS1-DGS30, DTB3, GS1-GS30, TB3MS (H.15); DEX*, EXGEUS (H.10); WPU*, PPIACO (BLS); DCOILWTICO, WTISPLC; **INTDSR*, INTGST* (IMF IFS); IR3TIB01*, IRLTLT01*, IRSTCI01* (OECD MEI); PCOPPUSDM and other commodity prices (IMF)** (86) | Fed Board, BLS, EIA; IMF and OECD | mixed | `long_x`/`long_x_build` and everything built on them: data-long-3 panels, `pooled2` (pooled-2 asset panel and the rule tests on it), `xs_century_run`, ts-carry family (W76, W78, W79, R76), `assetledger1`, `smoothscreen1_run`, `ticktier1`, `acfrule1`, `dfagrid1`, JST and panel lanes through `long_macro_build` |
+| `data-long-4/alfred/2025-11-10` | CPIAUCNS (BLS); **xxxCPIALLMINMEI (OECD MEI CPI), SPASTT01* (OECD share prices)** (22) | BLS; OECD | mixed | `long_macro_build`: infl-memory-xc-1 (W63), JST gates (W38, W39), wide-36..wide-43 (W62, W64, W65, W68, W69, W71), panel lanes |
+| `hh-credit-1/alfred`, `hh-credit-1/fred` | **Q..HAM770A, BIS household credit to GDP** (22 x vintages) | BIS | third party | hh-credit-1 (W53, kill-only pass killed by R53), jst-credit-smooth-1, irish-dose-1, gate-null-5, panel lanes (panel-episodes-1, panel-lomo-2, ...) |
+| `corp-credit-1/alfred`, `corp-credit-1/fred` | **Q..NAM770A, BIS corporate credit to GDP** | BIS | third party | corp-credit-1 (W54, R54), w54-lomo-1, panel lanes, gate-null-5 |
+| `house-price-1/alfred`, `house-price-1/fred` | **Q..R628BIS, BIS real house prices** | BIS | third party | house-price-1 (W55), house-value-1 (W56), panel-episodes-1, panel-lomo-2 |
+| `irish-dose-1/2026-12-02` | **CPMNACNSAB1GQIE (Eurostat, Irish GDP)** | Eurostat | third party | irish-dose-1 (no gate) |
+| `patent-gate-1/fred` | **PATENT4N..UTILITY (WIPO)** (21) | WIPO | third party | patent-gate-1 (W50) |
+| `parked-gates-1/fred` | BOGZ1FL663067003Q, BOGZ1LM893064105Q (Z.1); DGS10 (H.15); CPIUFDSL (BLS) | Fed Board, BLS | public domain | parked-gates-1: W33 (Z.1), R32 (DGS10, CPIUFDSL; W32 itself reads NOAA); gate-null-2 and gate-null-6 re-scores |
+| `r99-1/fred` | **IR3TTS01CAM156N (OECD), INTGSTCAM193N, TBSMCAN (IMF)** | OECD, IMF | third party | r99-1 |
+| `wide-22/2026-11-25/fred` | **M01128USM247NNBR, M0128AUSM247NNBR (NBER Macrohistory)** | NBER | third party (free at nber.org) | wide-22: R36 (W36 kill-only pass killed by R36) |
+| `wide-31/fred` | INVCMRMTSPL (BEA) | BEA | public domain | wide-31 (W48) |
+| `wide-32/alfred`, `wide-32/fred-ca` | REVOLSL vintages (G.19); **BPBLTT01..Q188S (OECD current account)** | Fed Board; OECD | mixed | wide-32 (W51), shift-wave-1/3/4, wide-49, wide-50, gate-null-6 |
+| `wide-35/fred` | ICSA, ICNSA (Labor Department) | DOL | public domain | wide-35 (W61) |
+| `wide-45/alfred`, `fred-latest`, `fred-lrun` | **LRHUTTTT*, LMUNRRTT*, LRUNTTTT* (OECD unemployment)** (275 files) | OECD | third party | wide-45 (W73, kill-only pass killed by R73), common-dose-size-1, dk-bspec-1, w73-power-1 |
+| `wide-58/fred` | A576RC1, PCE (BEA), PRS85006173 (BLS) | BEA, BLS | public domain | wide-58 (W95, W96) |
+| `wide-59/fred` | DHSGRC1A027NBEA, DHUTRC1A027NBEA, DHUTRC1Q027SBEA, PCEC, PCECA (BEA), HOUST, PERMIT (Census) | BEA, Census | public domain | wide-59 (W97, W98) |
+| `wide-60/fred`, `wide-60/alfred` | INVEST, USGSEC, LOANS, LTDACBM027SBOG, DPSACBM027SBOG, H8B3094NCBAM (H.8) + vintages | Fed Board | public domain | wide-60 (W99, W100) |
+| `wide-61/fred` | GDP, GDPC1, PNFI, PNFIC1, A782RC1Q027SBEA, K1GTOTL1ES000, K1NTOTL1ES000 (BEA) | BEA | public domain | wide-61 (W101, W102) |
+| not in the shared cache (lane-local) | INDPRO + vintages, REVOLSL vintages (wide-49); CUMFNS, TCU (wide-50) | Fed Board (G.17, G.19) | public domain | wide-49 (W80), wide-50 (W81) |
+| saved pages, robots files | FRED/ALFRED HTML pages and robots.txt copies in 9 folders | - | - | none (scouting) |
+
+Allowed under the terms? **No row is**: every one is FRED Content held in a cache (p). The
+publisher column decides the way out: public-domain US series can be re-taken from the publisher
+with no restriction beyond a citation; the bold third-party series need the publisher's own terms
+read first (BIS, OECD, IMF, WIPO, Eurostat, NBER all publish these data openly, but each under
+its own licence), and the real-time vintages ALFRED adds have no equivalent at most publishers.
+
+The repo itself holds no FRED data beyond a few format lines in tests (made-up values, or two
+H.15 values that are public domain at the Board).
+
+## 3. Code changes in this PR
+
+- `research/lib/fredexit.py`: `refuse(url)` raises for every `*.stlouisfed.org` host. Every old
+  fetcher calls it before any request (at the top of FRED-only fetch functions; inside the
+  shared curl/urllib helper of mixed fetchers, so their Philadelphia Fed or French downloads still
+  work). `scripts/backfill/fred.py` is removed, the FRED and ALFRED plans in `small.py` are
+  removed (its host skip stays as a second lock), and `local.toml.example` drops `[fred]`.
+- `tests/test_fredexit.py`: every old fetcher raises before touching the network (network calls
+  stubbed to fail the test); other hosts pass; the set of code files that name a FRED host is
+  frozen (a new one fails the test), and each of them that fetches carries the guard.
+- `research/lib/fedh15.py` (tested in `tests/test_fedh15.py`): H.15 from the Board's own release
+  zip, keyed by the old FRED ids (`DGS10` -> `RIFLGFCY10_N.B`, `DFF` -> `RIFSPFF_N.D`, `GS10` ->
+  `RIFLGFCY10_N.M` re-dated to the first of the month, ...), so a lane swaps its loader in one line.
+
+## 4. Reproduction from the primary source
+
+`research/lib/fredexit1_check.py` compares every cached FRED copy of an H.15 series with the
+Board's release file `fed-h15/2026-12-08/FRB_h15_xml.zip` (4,291,899 bytes; the only download of
+this lane apart from the terms pages and robots files). Days compared: up to each FRED file's
+last day.
+
+| FRED copy | Series | H.15 name | First | Last | Both | FRED only | H.15 only | Max diff |
+|---|---|---|---|---|---:|---:|---:|---:|
+| `fred` | DGS10 | RIFLGFCY10_N.B | 1962-01-02 | 2026-11-10 | 16200 | 0 | 0 | 0.0000 |
+| `fred` | DGS2 | RIFLGFCY02_N.B | 1976-06-01 | 2026-11-10 | 12608 | 0 | 0 | 0.0000 |
+| `fred` | DGS30 | RIFLGFCY30_N.B | 1977-02-15 | 2026-11-10 | 12430 | 0 | 0 | 0.0000 |
+| `fred` | DGS3MO | RIFLGFCM03_N.B | 1981-09-01 | 2026-11-10 | 11298 | 0 | 0 | 0.0000 |
+| `fred` | DFF | RIFSPFF_N.D | 1954-07-01 | 2026-11-11 | 26432 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS1 | RIFLGFCY01_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS2 | RIFLGFCY02_N.B | 1976-06-01 | 2025-11-07 | 12357 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS5 | RIFLGFCY05_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS7 | RIFLGFCY07_N.B | 1969-07-01 | 2025-11-07 | 14079 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS10 | RIFLGFCY10_N.B | 1962-01-02 | 2025-11-07 | 15949 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS20 | RIFLGFCY20_N.B | 1962-01-02 | 2025-11-07 | 14260 | 0 | 0 | 0.0000 |
+| `data-long-3` | DGS30 | RIFLGFCY30_N.B | 1977-02-15 | 2025-11-07 | 12179 | 0 | 0 | 0.0000 |
+| `data-long-3` | DTB3 | RIFSGFSM03_N.B | 1954-01-04 | 2025-11-07 | 17955 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS1 | RIFLGFCY01_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS2 | RIFLGFCY02_N.M | 1976-06-01 | 2025-10-01 | 593 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS5 | RIFLGFCY05_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS7 | RIFLGFCY07_N.M | 1969-07-01 | 2025-10-01 | 676 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS10 | RIFLGFCY10_N.M | 1953-04-01 | 2025-10-01 | 871 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS20 | RIFLGFCY20_N.M | 1953-04-01 | 2025-10-01 | 790 | 0 | 0 | 0.0000 |
+| `data-long-3` | GS30 | RIFLGFCY30_N.M | 1977-02-01 | 2025-10-01 | 585 | 0 | 0 | 0.0000 |
+| `data-long-3` | TB3MS | RIFSGFSM03_N.M | 1934-01-01 | 2025-10-01 | 1102 | 0 | 0 | 0.0000 |
+| `parked-gates-1` | DGS10 | RIFLGFCY10_N.B | 1962-01-02 | 2026-11-23 | 16208 | 0 | 0 | 0.0000 |
+
+All 22 copies equal the Board's file on every day, with no day missing on either side. So any
+computation that reads only these series, truncated at the same last day, gives the same numbers
+from H.15. That covers the H.15 inputs of the ts-carry family, combo-2, R32's yield leg and
+`macro.py`'s rate series. **No gate was re-run.** With identical inputs and deterministic code a
+re-run would only exercise the loader swap; the swaps themselves (truncate H.15 at the FRED file's
+last day, then point the loader at `fedh15.load`) are follow-ups. The first gate to re-run when
+its other inputs arrive is W33 (Z.1 only, from the Board's Z.1 release zip).
+
+## 5. Decision on the cached inputs (summary; full text in DECISIONS 2026-12-08)
+
+1. No new use from today: no new record, gate, replication, tally or lane reads a FRED-origin
+   file, and no code fetches one (section 3).
+2. The cached FRED-origin files are retired. Each folder is deleted as soon as its replacement
+   from the publisher is cached and checked against it, and **all are deleted by 2026-12-31**,
+   replaced or not. Until then they are read only to check replacements and to recompute
+   results already published (gate-null re-scores, tallies). This is a known, time-limited
+   breach of (p), kept on purpose: deleting today would break shared code that running lanes use
+   (the `long_x`/`long_macro` panels, `pooled2`, the panel and gate-null tools) and leave about
+   forty records unreproducible before any replacement exists. The breach ends on a fixed date.
+3. Recorded verdicts stand as historical results. None is withdrawn: the H.15 inputs are proven
+   identical (section 4), and the other public-domain series are the publishers' numbers passed
+   on by FRED. Records that read **third-party** series via FRED are flagged here: W50 (WIPO),
+   W51 (OECD current account), W53/R53, W54/R54, W55, W56 and the BIS panel lanes, W63 and the
+   data-long-4 consumers (OECD CPI and share prices), W73/R73 and its follow-ups (OECD), R36
+   (NBER), r99-1 and the data-long-3 consumers (IMF, OECD), and any `macro.py` user of BAA10Y,
+   AAA10Y, VIXCLS or UMCSENT. No current claim rests on one of them: the two kill-only passes
+   among them (W53, W73) were already killed by their replications, and no strategy passed.
+4. From 2027-01-01 a record whose FRED inputs were not re-sourced reads "inputs deleted under
+   fred-exit-1; not reproducible from the cache". The summary lane adds that line.
+
+## 6. Follow-ups (re-sourcing, each its own lane; robots.txt and terms of every host first)
+
+- DEEPER (cheap, Board release files, public domain): swap `long_x` (data-long-3) H.15 series to
+  `fedh15` (truncate at 2025-11-07) and the H.10 FX series to the Board's H.10 release file; Z.1
+  for W33 (re-run W33: Z.1 only); H.8 for W99/W100; G.17/G.19 for W80/W81 and W51's REVOLSL
+  (current values; the vintages need ALFRED-free sources: Philadelphia Fed RTDSM where it covers
+  the series, otherwise the gate is marked not reproducible after 2026-12-31).
+- WIDER (public domain, other agencies): BEA (W48, W95-W98, W101, W102; BEA's API needs a free
+  registered UserID, so check its bulk table downloads first), Census (HOUST, PERMIT), Labor
+  Department claims (W61), BLS (CPIUFDSL for R32, PPI, CPI; BLS needs the project contact in
+  `contact.toml`, absent on 2026-12-08), EIA (oil).
+- WIDER (third party, read the publisher's terms first): BIS data portal (W53-W56, panels), OECD
+  data explorer (W51 current account, W63, W73 family, MEI rates and CPI), IMF (IFS rates,
+  commodity prices), WIPO (W50), NBER Macrohistory (R36), Eurostat (irish-dose-1). Vintages:
+  OECD's MEI revisions database and BIS vintages, if any, decide whether the real-time gates can
+  be rebuilt; otherwise they become "not reproducible" on 2027-01-01.
+- `macro.py` users: BAA10Y/AAA10Y (Moody's) and VIXCLS (Cboe) have no free publisher route known
+  here; drop them from `macro.py` before 2026-12-31 (Cboe's own VIX history file is already
+  cached under `cboe/`, read under Cboe's terms as before).
+- Cleanup lane on 2026-12-31: delete every remaining FRED-origin file, found as here: folders
+  named `fred*` or `alfred*`, plus any CSV whose first line starts `observation_date` (or `DATE,`
+  in an older FRED folder) and any JSON holding `"realtime_start"`; then the derived files built
+  from them. The manifest lines stay as the record of what was held.
+
+Downloads of this lane: H.15 release zip 4.3 MB; FRED legal page and API terms page (two
+requests), robots.txt of fred, alfred, api and www.federalreserve.gov, the Board's site policy
+page. No Yahoo host.
