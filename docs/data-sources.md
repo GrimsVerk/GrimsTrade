@@ -25,8 +25,13 @@ Issuer distribution files (the brief's first choice for distributions) were chec
 yahoo-alt-1 and are not usable for all three payers: SSGA's xlsx (SPY) says it "may not be
 reproduced, copied or transmitted ... without ... express written consent"; BlackRock's terms
 (TLT) forbid "any robot, spider ... automatic device ... to search, monitor or copy this
-Website"; Invesco (QQQ) publishes no documented file. GLD pays none. So distributions come from
-the same licensed vendor as the bars, whose licence covers automated use.
+Website"; Invesco (QQQ) publishes no documented file. GLD pays none. So no issuer allows
+scripted reading for all three payers (robots.txt alone is not enough: BlackRock's robots.txt
+allows the product pages, its terms do not), and this design fetches **nothing** from any
+issuer site (lane data-exit-1 made no request to ishares.com, ssga.com or invesco.com and cached
+nothing from them). SEC filings are no daily route either: fund reports list distributions
+semi-annually, weeks late. So distributions come from the same licensed vendor as the bars,
+whose licence covers automated use.
 
 ### Why Alpaca (licences read 2026-12-07; robots.txt of every host read first)
 
