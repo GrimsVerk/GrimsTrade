@@ -1537,6 +1537,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     strategy, 96 gates, five kill-only passes, bar 0.00074).
   - DEEPER (trend-dgp-1, LOW priority; the only C-X item still queued): order beyond a year: per
     market, real G against G with the two halves of the history swapped or time-reversed.
+- DONE eng-dryline-1 (#376, engineering, shared gate tooling): regime-null-1's pre-window line
+  (#360, adopted in principle, descriptive only) built into `gatenull6.dry_run_line` as an
+  optional `pre=` (from `gatenull6.pre_window_check`): dose gap over the largest-shift span before
+  the window in gate-row SD, window-rotation (F1) median t beside the shifted median, a 1 SD mark,
+  and whether the shifted median sits on the side the #272 regime shifts favour. Without `pre`
+  the line is byte-identical to #272's. Reproduces W86 exactly (+3.28 SD, -1.28, -0.34). Tests:
+  verdicts byte-identical with and without on wide53's and wide55's gate code. DECISIONS.md
+  2026-12-07 entry; protocol bullet extended. No gate, no try, counts unchanged.
+  - DEEPER (eng-dryline-1, from wide-54's open follow-up; needs a card, not run here): print the
+    full line (regime check + pre-window sentence) for the weekly TFF gates W85-W88 and say whether
+    the regime line's favoured side, or the pre-window gap, predicts where the shifted median sits
+    (W86 all-negative, W88 +1.34). Descriptive, over old gates, no verdict change.
+  - DEEPER (low; regime-null-1's own follow-up, now cheap): the same line over the other
+    single-series gates in the record, as gate-null-6 Part B did for #272's flag.
 
 - DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
   nine candidates screened on data and look-ahead before any number; two gated, both dead.
