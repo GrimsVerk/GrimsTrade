@@ -228,3 +228,15 @@ r 0-4%); the equity-with-additions and bond-with-W74 IR tallies above.
 
 Two `note` rows (the robust maps and checks; the additions and tallies), none counted as a try of
 a strategy or gate.
+
+## Correction (tally-6, 2026-12-08; appended, nothing above edited)
+
+The mirror-side finding above is settled by [`tally-6`](tally-6.md): tally-3's nine gates re-run
+on the same seeded draws on the correct side (V and the planted shift per draw unchanged, so the
+A ratios stand; only pass rates move). On the correct side, tally-4's map: **equity with additions
+IR95 0.223 -> 0.227** (IR90 0.184 -> 0.188; E-S2 0.351 unchanged; without W41 0.245 -> 0.249);
+**bond with W74 IR95 0.376 -> 0.380** (IR90 0.336 -> 0.338); robust maps: equity main 0.275 (A1)
+/ 0.261 (A3), bond J2 0.400 (A1) / 0.422 (A2) / 0.396 (A3), so the lead's ranges read equity
+0.261-0.275 and bond 0.396-0.422. Leave one out: no gate carries any reading (largest W39 +16%,
+W76 +16%). No headline moves by more than 10%; numbers above this note are the mirror-side
+history.
