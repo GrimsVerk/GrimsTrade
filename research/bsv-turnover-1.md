@@ -129,6 +129,14 @@ None change: two `robustness` rows (the re-score and the post hoc no-seasonal re
 Main after #416 (lead's call: BAB new): 139 mechanisms, 30 tested by a strategy, none passed;
 105 gates; mechanism bar 0.10 / 139, z 3.19 (the card's 3.19 holds).
 
+**Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner).** PR #416's
+near result for `trend-plus-styles-ew` (z +3.80 at the cost priors) does **not** survive
+measured costs (z +2.86, below the mechanism bar 3.19). `trend-styles-tradable-1` is
+**dropped** from the queue. Lesson for every future trend-plus-styles test: measure turnover
+**and** book volatility from the start; take neither from priors. Counts unchanged (robustness
+rows only): 139 mechanisms, 30 tested by a strategy, none passed; 105 gates. `tries.md`
+carries a `note` row.
+
 ## Follow-ups
 
 - None for the "trend plus styles" book on BSV premia. If the idea is pursued at all, a

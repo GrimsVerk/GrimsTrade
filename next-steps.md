@@ -1961,6 +1961,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `robustness` rows, N and counts unchanged. Record `research/bsv-turnover-1.md`. Follow-ups:
   none needed; `trend-styles-tradable-1` NOT recommended on this evidence (optional DEEPER: FX
   carry turnover from primary short rates; cannot change the verdict).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): PR #416's
+    near result does **not** survive measured costs; `trend-styles-tradable-1` is **dropped**
+    (the queue entry under bsv-bar-1 above is superseded). Lesson: future trend-plus-styles
+    tests measure turnover **and** book volatility from the start. Counts unchanged
+    (robustness rows only; 139 / 30 tested / 105 gates); `tries.md` note row.
 
 - DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
