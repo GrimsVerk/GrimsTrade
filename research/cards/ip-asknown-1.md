@@ -23,8 +23,8 @@ Sources (all open; files never committed; no re-fetch):
 ## W83 (the design followed)
 
 W83 `slow-variance-load` (wide-51, `cards/wide-51.md`, `research/wide-51.md`): US rows 1940-07 ..
-2025-06; dose G(m) = 100 ln(INDPRO(L) / INDPRO(L-12)) in the P8 vintage of the end of m+1 (L the
-last month <= m, staler than m-1 dropped); outcome y(m) = ln of the sum of squared daily Mkt-RF
+2025-06; dose G(m) = 100 ln(IP(L) / IP(L-12)), IP = `G.17 IP.B50001.S` in the P8 vintage of the
+end of m+1 (L the last month <= m, staler than m-1 dropped); outcome y(m) = ln of the sum of squared daily Mkt-RF
 over months m+2 .. m+4; controls rv (ln RV of m-1 .. m+1), rv12 (ln RV of m-10 .. m+1), c12, c1;
 NW 3; pass b < 0, t <= -2, rank of -t <= 2 of 41 among 40 earlier-dose calendars (G(m-k), k 25
 .. 103 odd) and <= 2 of 41 among 40 surrogates (family by the end-gap rule, gating if the dose's
