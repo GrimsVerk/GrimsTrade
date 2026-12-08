@@ -1910,9 +1910,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     row as one try today: make it honour the row's stated N; check `BAR.md`'s N and the bar z
     after; Lane queue 5(i)). Queued (methods): alpha-form placebo calibration against
     bootstrapped nulls before any alpha-form pass on published long-short portfolios is believed.
-    The queued lane on private dataset P3 (provisional id, owner data rules 2026-12-08)
-    deprioritised (likely the same verdict); stays in the queue, and if run its card pre-registers
-    the placebo-style calibration (the set's weakest factors as the empirical null).
+    `jkp-bar-1` deprioritised (likely the same verdict); stays in the queue, and if run its card
+    pre-registers the placebo-style calibration (JKP's weakest factors as the empirical null; JKP
+    data are CC BY-NC, non-commercial; CoS ruling 2026-12-08: free and open for our use).
   - Review (2026-12-08): full re-run from cache reproduces the result file exactly (only the
     generated-at line differs); an independent pandas re-computation of C1, C2 and the placebo
     and predictor counts matches. Merged main (tries.md: both sides kept, main's rows first).
