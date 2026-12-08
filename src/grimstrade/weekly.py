@@ -7,13 +7,15 @@ Written by the daily runner on every run, so it is always current; it reads as "
 
 from __future__ import annotations
 
+import dataclasses
 import math
+import re
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from grimstrade import data, gym, leaklp, ledger, report
+from grimstrade import data, gym, leaklp, ledger, publish, report
 from grimstrade.data import History
 from grimstrade.gym import Result
 from grimstrade.strategies import BENCHMARKS
@@ -280,6 +282,28 @@ class Candidate:
     end: date
     text: str
     cell: leaklp.Cell
+    known: float = 0.0  # the part of the book's return that is not a private P2 return (pp)
+
+
+def _public_months(root: Path, history: History) -> set[tuple[str, str]]:
+    """{(P2 instrument, "YYYY-MM")} whose monthly return a reader has without us: both month-end
+    closes are in the bars the record branch shows (the frozen pre-switch files; inverting
+    review 2, finding 1). Empty when the branch has none (a record started in private mode)."""
+    out = set()
+    for sym, bars in history.items():
+        if data.UNIVERSE.get(sym) != data.ETF or not bars:
+            continue
+        rows = publish.published(root, data.bars_path(Path(), sym)).decode().splitlines()
+        days = [r.split(",", 1)[0] for r in rows if r and r[0].isdigit()]
+        if not days:
+            continue
+        until = date.fromisoformat(days[-1])
+        ends: dict[str, date] = {}
+        for b in bars:
+            ends[f"{b.date:%Y-%m}"] = b.date
+        months = sorted(ends)
+        out |= {(sym, cur) for cur in months[1:] if ends[cur] <= until}
+    return out
 
 
 def _p2_month_returns(history: History) -> dict[tuple[str, str], float]:
@@ -348,6 +372,7 @@ def candidates(root: Path, history: History, results: dict[str, Result]) -> list
     first = min(r.equity[0][0] for r in results.values() if r.equity)
     weights = _mean_weights(ledger.in_force(root)[0], first, newest)
     x = _p2_month_returns(history)
+    public = _public_months(root, history)
     out = []
     for name, res in results.items():
         if not res.equity:
@@ -363,28 +388,111 @@ def candidates(root: Path, history: History, results: dict[str, Result]) -> list
             value = 100 * (equity_on(res, nxt) / equity_on(res, end) - 1)
             coef = {}
             p2_part = 0.0
-            for m in _months_between(end, nxt):
+            months = _months_between(end, nxt)
+            for m in months:
                 for sym, w in weights.get(base, {}).get(m, {}).items():
-                    if w and (sym, m) in x:
+                    # A public month's return is part of what the reader knows (`known`).
+                    if w and (sym, m) in x and (sym, m) not in public:
                         coef[sym, m] = w
                         p2_part += w * x[sym, m]
-            lo, hi = band_of(value, band)
-            known = value - p2_part
-            cell = leaklp.Cell(name, period_label(period, nxt), coef, lo - known, hi - known)
-            out.append(Candidate(name, period, nxt, band_text(value, band), cell))
+            # A P2 book's period that straddles the switch is never published: every book's
+            # cell would bound the same short private stretch (inverting review 2, finding 1).
+            # Decided from the dates alone, so the dash says nothing about the value.
+            seen = {(s, m) in public for s, m in x if m in months}
+            mixed = period == QUARTER and seen == {True, False}
+            label = period_label(period, nxt)
+            if mixed:  # shown as a dash, constrains nothing
+                out.append(Candidate(name, period, nxt, "-", leaklp.Cell(name, label, {}, 0, 0)))
+            else:
+                lo, hi = band_of(value, band)
+                known = value - p2_part
+                cell = leaklp.Cell(name, label, coef, lo - known, hi - known)
+                out.append(Candidate(name, period, nxt, band_text(value, band), cell, known))
             end = nxt
     return sorted(out, key=lambda c: (c.end, c.period, c.book))
 
 
+def row_label(book: str) -> str:
+    """A book's row name in the public summary."""
+    plain = PLAIN.get(book, report.plain_name(book))
+    return f"{plain} (yardstick)" if book in BENCHMARKS else plain
+
+
+_BAND = re.compile(r"([+-]\d+) to ([+-]\d+)%")
+_WHOLE = re.compile(r"[+-]\d+%|0%")
+
+
+def parse_band(text: str, band: int) -> tuple[float, float] | None:
+    """The interval a cell's text states (the inverse of `band_text`); None if it is not one."""
+    if band == 1 and _WHOLE.fullmatch(text):
+        n = int(text[:-1])
+        return n - 0.5, n + 0.5
+    m = _BAND.fullmatch(text)
+    if band != 1 and m:
+        lo, hi = int(m[1]), int(m[2])
+        if hi - lo == band and lo % band == 0:
+            return float(lo), float(hi)
+    return None
+
+
+def page_cells(text: str) -> dict[tuple[str, str], str]:
+    """{(row name, period label): cell text} of a summary page `render_public` wrote."""
+    out: dict[tuple[str, str], str] = {}
+    header: list[str] = []
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            header = []
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0] == "Strategy":
+            header = cells
+        elif header and len(cells) == len(header) and not set(cells[0]) <= set("-:"):
+            out.update({(cells[0], p): t for p, t in zip(header[1:], cells[1:], strict=True)})
+    return out
+
+
 def published_cells(
-    root: Path, history: History, results: dict[str, Result], minimum: float = PUBLISH_MIN
+    root: Path,
+    history: History,
+    results: dict[str, Result],
+    minimum: float = PUBLISH_MIN,
+    previous: str | None = None,
 ) -> tuple[list[Candidate], list[Candidate]]:
     """(published, withheld): the schedule's cells after the LP check over the whole record,
-    oldest first (`leaklp.admit`; fail closed)."""
+    oldest first (`leaklp.admit`; fail closed).
+
+    A cell the previous page (`previous`, default the record's `reports/weekly.md`) already
+    showed keeps that text, a dash included (inverting review 2): a revised source row, a line
+    that no longer reopens or a closed book's cells leaving the check could otherwise change a
+    published cell or let a withheld one through, and both versions would stay public in the
+    branch's history. Its slab in the check spans the old and the new band."""
     cands = candidates(root, history, results)
-    kept, _ = leaklp.admit([c.cell for c in cands], threshold=minimum)
+    if previous is None:
+        page = root / "reports" / "weekly.md"
+        previous = page.read_text() if page.exists() else ""
+    frozen = page_cells(previous)
+    pinned: list[Candidate] = []
+    dashes: list[Candidate] = []
+    fresh: list[Candidate] = []
+    for c in cands:
+        old = frozen.get((row_label(c.book), period_label(c.period, c.end)))
+        band = schedule(c.book)[1]
+        now = parse_band(c.text, band)
+        then = parse_band(old, band) if old is not None else None
+        if old == "-" and c.text != "-":
+            dashes.append(c)
+        elif old is not None and then is not None and now is not None:
+            lo, hi = min(then[0], now[0]) - c.known, max(then[1], now[1]) - c.known
+            cell = leaklp.Cell(c.cell.book, c.cell.period, c.cell.coef, lo, hi)
+            pinned.append(dataclasses.replace(c, text=old, cell=cell))
+        else:
+            fresh.append(c)
+    kept, _ = leaklp.admit([c.cell for c in fresh], [c.cell for c in pinned], threshold=minimum)
     ids = {id(c) for c in kept}
-    return [c for c in cands if id(c.cell) in ids], [c for c in cands if id(c.cell) not in ids]
+    shown = pinned + [c for c in fresh if id(c.cell) in ids]
+    withheld = dashes + [c for c in fresh if id(c.cell) not in ids]
+    key = lambda c: (c.end, c.period, c.book)  # noqa: E731
+    return sorted(shown, key=key), sorted(withheld, key=key)
 
 
 def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
@@ -425,9 +533,6 @@ def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
                   "| Strategy | " + " | ".join(period_label(period, e) for e in ends) + " |",
                   "|---|" + "---:|" * len(ends)]  # fmt: skip
         for name in books:
-            plain = PLAIN.get(name, report.plain_name(name))
-            if name in BENCHMARKS:
-                plain += " (yardstick)"
             cells = [text.get((name, period, e), "-") for e in ends]
-            lines.append(f"| {plain} | " + " | ".join(cells) + " |")
+            lines.append(f"| {row_label(name)} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"

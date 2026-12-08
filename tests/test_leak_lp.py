@@ -283,3 +283,74 @@ def test_the_real_summary_shows_exactly_the_admitted_cells(long_record: tuple[Pa
             assert row[header.index(label)] == c.text
     assert all(math.isfinite(c.cell.lo) for c in shown)
     assert date(2026, 12, 31) in {c.end for c in shown}
+
+
+# --- inverting review 2: the switch quarter and frozen cells ---
+
+
+def test_the_public_months_are_those_on_the_record_branch(long_record: tuple[Path, Path]) -> None:
+    """The bars up to the switch stay public on the branch: their months are known to a reader."""
+    _, full = long_record  # the branch's files as committed, the private rows re-fetched
+    public = weekly._public_months(full, data.load_all(full))
+    assert ("SPY", "2026-02") in public
+    assert ("SPY", "2026-04") not in public and ("SPY", "2026-03") not in public
+
+
+def test_a_quarter_that_straddles_the_switch_is_a_dash(
+    long_record: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Finding 1: with the switch inside a quarter, every P2 book's band would bound the same
+    short private stretch. Such a quarter is never published, whatever its values."""
+    _, full = long_record
+    monkeypatch.setattr(weekly, "_public_months", lambda root, history: {
+        (s, "2026-04") for s in ETFS})  # fmt: skip
+    cands, shown = real_cells(full)
+    q2 = [c for c in cands if c.period == weekly.QUARTER and c.end == date(2026, 6, 30)]
+    assert q2 and all(c.text == "-" and not c.cell.coef for c in q2)
+    q3 = [c for c in shown if c.period == weekly.QUARTER and c.end == date(2026, 9, 30)]
+    assert q3 and all(c.text != "-" for c in q3)
+    monthly = [c for c in cands if c.period == weekly.MONTH and c.end == date(2026, 4, 30)]
+    assert monthly and all(c.text != "-" for c in monthly)
+
+
+def set_cell(page: str, row: str, period: str, text: str) -> str:
+    """`page` with the cell of `row` under `period` replaced by `text`."""
+    out, head = [], []
+    for line in page.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("| Strategy |"):
+            head = cells
+        elif line.startswith("|") and cells[0] == row and period in head:
+            cells[head.index(period)] = text
+            line = "| " + " | ".join(cells) + " |"
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def test_a_published_cell_keeps_its_text(long_record: tuple[Path, Path]) -> None:
+    """A cell the page already shows is never published with another text (a revised row, a
+    line that no longer reopens, a closed book leaving the check), and a dash stays a dash."""
+    trail, full = long_record
+    from grimstrade import publish
+    from grimstrade.strategies import DISCRETE, LIVE
+
+    history = data.load_all(full)
+    publish.reopen(full, SALT, history, LIVE, DISCRETE)
+    results = report.book_results(full, history)
+    page = (trail / "reports" / "weekly.md").read_text()
+    shown, _ = weekly.published_cells(full, history, results, previous=page)
+    a, b = [c for c in shown if c.period == weekly.QUARTER and c.end == date(2026, 9, 30)][:2]
+    label = weekly.period_label(a.period, a.end)
+    assert weekly.page_cells(page)[weekly.row_label(a.book), label] == a.text
+    band = weekly.parse_band(a.text, weekly.BAND)
+    assert band is not None
+    moved = f"{int(band[0]) + 5:+d} to {int(band[1]) + 5:+d}%"
+    edited = set_cell(set_cell(page, weekly.row_label(a.book), label, moved),
+                      weekly.row_label(b.book), label, "-")  # fmt: skip
+    again, withheld = weekly.published_cells(full, history, results, previous=edited)
+    texts = {(c.book, c.end): c.text for c in again if c.period == weekly.QUARTER}
+    assert texts[a.book, a.end] == moved
+    assert (b.book, b.end) not in texts
+    assert any((c.book, c.end) == (b.book, b.end) for c in withheld)
+    assert weekly.parse_band("+3%", 1) == (2.5, 3.5) and weekly.parse_band("0%", 1) == (-0.5, 0.5)
+    assert weekly.parse_band("+3 to +8%", weekly.BAND) is None
