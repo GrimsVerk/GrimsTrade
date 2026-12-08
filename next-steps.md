@@ -853,11 +853,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
   is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
   all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
-- DONE sentiment-eu-vintage-1 (DEEPER kill-only robustness of W114, PR #484; `research/sentiment-eu-vintage-1.md`):
+- DONE, MOOT sentiment-eu-vintage-1 (DEEPER kill-only robustness of W114, PR #484; `research/sentiment-eu-vintage-1.md`; moot: R114 #480 killed W114):
   W114 re-run on the consumer confidence balances DG ECFIN printed in each month's press release (open archive,
   223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
   percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
-  seasonal factors do not drive the pass. Counts unchanged; one note row. W114 still needs its replication (its own DEEPER item).
+  seasonal factors do not drive the pass. Counts unchanged; one note row. Moot after R114.
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;

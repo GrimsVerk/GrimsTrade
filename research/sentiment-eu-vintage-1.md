@@ -8,7 +8,11 @@ number; fetch `lib/sentimentvint1_fetch.py`, parser and run `lib/sentimentvint1.
 [`results/sentiment-eu-vintage-1.md`](results/sentiment-eu-vintage-1.md). Label **W114-AP** (as
 published): a kill-only robustness re-run of W114 (sentiment-eu-1, PR #461), not a new gate.
 
-**Verdict: W114 survives the as-published dose. Re-run on the confidence balances the Commission
+**MOOT (lead, after the run): W114 is dead. Its replication R114 (PR #480) killed it, and R117
+(#491) killed W117. This check was finished before that news reached the lane and no longer decides
+anything; it is kept as a data-vintage note only.**
+
+**Verdict (as computed, now moot): W114 survives the as-published dose. Re-run on the confidence balances the Commission
 printed in each month's press release (real-time seasonal adjustment, no later level
 corrections), W114's design gives b -0.43 % a month per SD, DK t -4.72, and the true t sits at the
 0.5th percentile of the shared-phase joint null (card threshold 5%). Rule (b) does not act. W114
@@ -85,16 +89,15 @@ W114's pre-2019 definition and timing.
   as-published dose -4.72; the slope is the same to 0.01. Real-time seasonal adjustment and the
   later back-cast corrections are not what produced W114's pass. W114's review had already removed
   the seasonal factors (unadjusted balances, t -4.77); this check removes the revisions too.
-- What it does not change: W114 is still one cycle-dominated sample with about 27 effective
-  country-years, and a pass at p about 0.005 is far from the bar 0.10 / 141 = 0.00071. W114 still
-  needs its out-of-sample replication on other countries (W114's DEEPER follow-up).
+- What it does not change: W114 was one cycle-dominated sample with about 27 effective
+  country-years; its replication R114 (#480) has since killed it, so the vintage question is moot.
 - The same-month link between dose changes and returns (Stambaugh direction, W114's review) is a
   property of the survey, not of its vintage; it is not re-checked here.
 
 ## Counting
 
 No gate row, no new mechanism, no change to the bar (as R106-AK for R106). One `note` row in
-`tries.md`. W114's status is unchanged: a kill-only pass awaiting replication.
+`tries.md`. W114 itself is dead (R114, #480); this result does not revive it.
 
 ## What was seen before the card
 
@@ -105,5 +108,6 @@ was fitted before the one run.
 
 ## Follow-ups
 
-- None new from this check. W114's own DEEPER replication (other EC countries, JKP returns) stays
-  the open item.
+- None. Reusable for any later survey gate: the Commission's press-release archive gives
+  as-published consumer (and business) survey balances by country from 2002, parser in
+  `lib/sentimentvint1.py`.
