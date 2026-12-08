@@ -90,9 +90,9 @@ numbers stay public.
 | `reports/scoreboard.md`, `reports/backtest.md` | full | a short page pointing to the private ledger |
 | `data/sources.jsonl` | dates and source ids | the same (each run logs the re-fetched span: first day, last day, rows, source) |
 
-**Digests.** The HMAC key is derived from the market-data secret (`publish.digest_key`:
-SHA-256 of a fixed label and the secret), so the runner and the owner's desktop share it with no
-further secret, and nobody without it can test a guessed price against a digest (a plain hash
+**Digests.** The HMAC key is derived from the salt secret `PRIVATE_SALT_KEY`
+(`publish.digest_key`: SHA-256 of a fixed label and the secret; private-publish-3, before that
+the market-data secret), so the runner and the owner's desktop share it, and nobody without it can test a guessed price against a digest (a plain hash
 could "identify" the vendor's rows). Each run compares what it re-fetched with the newest digest
 of each row (`publish.compare`): a revised row, or a row the source no longer lists, is a problem
 line naming the file and the day, no number; the revised version gets its own digest line, so
@@ -134,12 +134,15 @@ supersedes review-444's whole-percent weights as the end state. Private mode sta
 inverting review passes and the CoS passes the go to the owner. Record:
 `research/private-publish-2.md`.
 
-- **Book classes** (`strategies.DISCRETE`, `strategies.CONTINUOUS`; every live book in exactly
-  one, a test checks). Discrete: `buy_hold_btc`, `buy_hold_spy`, `sixty_forty`, `equal_weight`,
-  `xs_momentum`, `crypto_mean_reversion`, `preset_middle` (weights from a small fixed set, chosen
-  by comparisons). Continuous: `ts_momentum`, `vol_target_spy`, `risk_parity`, `preset_careful`,
-  `own_vol_70` (weights scaled by realized volatility). A new book is continuous unless shown
-  discrete.
+- **Book classes** (`strategies.DISCRETE`, `strategies.CONTINUOUS`), read from each rule's
+  own code (CoS ruling 22:32 UTC (c), lane private-publish-3; `grimstrade.rulekind`): a book is
+  discrete only if no value derived from the prices can reach the weights its decide function
+  returns (prices may only steer comparisons; weights are built from constants and counts);
+  anything the analysis cannot follow is continuous, and `tests/test_rulekind.py` shows that a
+  continuous rule can never be registered as discrete. Today: discrete `buy_hold_btc`,
+  `buy_hold_spy`, `sixty_forty`, `equal_weight`, `xs_momentum`, `crypto_mean_reversion`,
+  `preset_middle`; continuous `ts_momentum`, `vol_target_spy`, `risk_parity`, `preset_careful`,
+  `own_vol_70` (weights scaled by realized volatility).
 - **Per day, public:** a continuous book's line holds no weight, unit, cash, equity or reason;
   only `time`, `strategy`, `kind`, `data_through`, `commitment` (and the code ids). A discrete
   book's line adds its `state` label: each held asset with its weight as a small fraction
@@ -148,9 +151,13 @@ inverting review passes and the CoS passes the go to the owner. Record:
   a continuous number).
 - **Commitment:** `sha256(salt || canonical JSON of the record)`; the record holds the traded
   weights (whole percent), the strategy's reason, `data_through`, the code fingerprint and, for a
-  discrete book, the label. The salt is an HMAC (key derived from the market-data secret, label
-  `grimstrade decision salt v1`) of the book and the decision time: the runner and the desktop
-  make the same salt, nothing public holds it, one opened salt says nothing of another.
+  discrete book, the label. The salt is an HMAC (key derived from the salt secret
+  `PRIVATE_SALT_KEY`, label `grimstrade decision salt v1`) of the book and the decision time:
+  the runner and the desktop make the same salt, nothing public holds it, one opened salt says
+  nothing of another. **The salt secret is its own random secret** (CoS ruling 22:32 UTC, lane
+  private-publish-3): the keyed row digests, the state digest and every salt come from it, never
+  from the market-data key, so rotating the market-data key changes nothing in the record, and
+  the data vendor, which knows its own credential, cannot open a commitment.
 - **Openings (CoS ruling 2026-12-08 22:22 UTC):** today nobody receives an opening and none is
   published; every record and salt stays in the private ledger. Any later change is the owner's
   call: the owner decides who may ask.
@@ -167,8 +174,29 @@ inverting review passes and the CoS passes the go to the owner. Record:
   replay. **So in private mode a live book's rule is never changed in place** (CoS ruling
   2026-12-08 22:22 UTC): a changed rule becomes a new book, with a new name and its own start
   date, and the old book is closed with a final commitment.
-- **Performance:** per book and calendar month, whole percent (above); no daily or weekly
-  equity; the yardsticks (equity = price) the same.
+- **Closing a book** (ruling 22:32 UTC (a)): when a book with private lines leaves `LIVE`, the
+  next run writes one final line for it, `kind` `close`, committing to {name, time, the bars
+  seen, the commitment of its last decision} (`publish.close_record`), then nothing more. The
+  close record is rebuilt from the ledger alone, so it reopens without prices; a closed book is
+  no longer replayed.
+- **Performance** (ruling 22:32 UTC; the binding rule is the LP leak test): over everything
+  published together (the labels, the table, the public crypto prices and the cash rate) no P2
+  instrument's return over any span of months may be bounded tighter than 1 percentage point
+  (`grimstrade.leaklp`: the strongest reader knows every book's P2 weights month by month and
+  every non-P2 part of its return; each published cell is a slab; HiGHS finds the narrowest
+  shadow on every instrument and span). The schedule that passes (`weekly.schedule`): a book
+  that holds a P2 instrument publishes per **calendar quarter in 5-point bands** (`+5 to +10%`),
+  yardsticks included; a book of coins and cash only (`buy_hold_btc`, `crypto_mean_reversion`)
+  per calendar month in whole percent (it bounds no P2 price). Before publishing, the runner runs
+  the LP over the whole record's cells, oldest first, and withholds any cell that would bring a
+  P2 span under 1.5 points (`weekly.PUBLISH_MIN`, the margin over the CI's 1-point fail line;
+  fail closed; shown as `-`). The build fails if the idealised record or the real-code record
+  breaches 1 point (`tests/test_leak_lp.py`). No daily or weekly equity anywhere.
+- **Failure messages** (ruling 22:32 UTC (b)): in private mode every public problem line and
+  every line of the Actions log's failure stream is generic: the kind of failure and the
+  instrument or book, no count, day, amount or quoted exception (`publish.generic`). The detail is
+  rebuilt into the private ledger's `verify.jsonl` by the desktop (row revisions, lines that do
+  not reopen, the record checks).
 - **Leak tests** (`tests/test_private_publish.py`, synthetic answers, placeholder host, fake
   key): an allowlist of every public file a private run writes and the type of each field in it;
   non-interference (private prices moved by a cent give the same public bytes once the opaque
@@ -326,8 +354,9 @@ Proposed:
   single-exchange source while the secret is set.
 - A malformed secret or a missing or malformed `MARKETDATA_API_CONFIG`: the run stops with an
   error that shows neither value.
-- A re-fetched row that differs from its digest, or is gone: a problem line without numbers; the
-  run uses today's row (there is no stored copy to prefer, by rule).
+- A re-fetched row that differs from its digest, or is gone: a generic problem line naming the
+  instrument only (private-publish-3; the day and the file are in the desktop's `verify.jsonl`);
+  the run uses today's row (there is no stored copy to prefer, by rule).
 - A run that changed a frozen row, or left a downloaded file changed: `split` or `guard` refuses
   and nothing is committed that day.
 - The desktop's rebuild that does not match the runner's digest: `verify.jsonl` says so and the
@@ -335,16 +364,35 @@ Proposed:
 
 ### The switch
 
-Two secrets: `MARKETDATA_API_KEY` = `<key id>:<secret key>` of the private market-data account
-(the job derives `PRIVATE_RECORD` from this one alone), and `MARKETDATA_API_CONFIG` = P2's
-endpoints as one JSON object (`marketdata.endpoints`; the value is in the private registry). No
-third secret: the private ledger needs no token (above). The run steps get both as environment
-variables; `marketdata.authorize` registers the key as request headers for the configured host
-only (`sources.HEADERS`, unredirected), so it never appears in a URL, a log line or an error
-message. Removing the key switches back to public mode on the next run: the frozen files would
-then grow again from the switch day, missing the private stretch, so switching back is a record
-break to note in DECISIONS, not a free toggle. The desktop's `local.toml` needs a `[marketdata]`
-section (`local.toml.example`) naming the existing key file and the endpoint file.
+Three Actions secrets (private-publish-3): `MARKETDATA_API_KEY` = `<key id>:<secret key>` of
+the private market-data account (the job derives `PRIVATE_RECORD` from this one alone),
+`MARKETDATA_API_CONFIG` = P2's endpoints as one JSON object (`marketdata.endpoints`; the value is
+in the private registry), and `PRIVATE_SALT_KEY` = a random 256-bit hex string, the salt secret
+every keyed digest, commitment and salt is derived from (independent of the market-data key:
+rotating that key changes nothing in the record). With the key set and the salt secret missing or
+malformed the run refuses (exit 2) and says which secret, never a value. The run steps get them
+as environment variables; `marketdata.authorize` registers the key as request headers for the
+configured host only (`sources.HEADERS`, unredirected), so it never appears in a URL, a log line
+or an error message. Removing the key switches back to public mode on the next run: the frozen
+files would then grow again from the switch day, missing the private stretch, so switching back
+is a record break to note in DECISIONS, not a free toggle. Changing the salt secret is a record
+break too (no earlier private line reopens): it is made once and kept.
+
+**The owner's ask** (in next-steps.md, "Needs the owner's hands"): in GrimsVerk/GrimsTrade,
+Settings > Secrets and variables > Actions, set `MARKETDATA_API_KEY` and `MARKETDATA_API_CONFIG`
+as described there, and make the salt secret with this one command, run by the owner himself in
+his own terminal with his own (admin) `gh` login, never shown to an agent:
+
+```sh
+(set -C; umask 077; mkdir -p ~/.config/grimstrade && openssl rand -hex 32 > ~/.config/grimstrade/private-salt.key) && gh secret set PRIVATE_SALT_KEY --repo GrimsVerk/GrimsTrade < ~/.config/grimstrade/private-salt.key
+```
+
+It writes the salt into a new mode-600 file outside every repository (`set -C` refuses to
+overwrite an existing one: a second salt would break the record) and feeds the same file to
+`gh secret set`; nothing prints the value. The desktop's `local.toml` then needs `[private]
+salt_file = "~/.config/grimstrade/private-salt.key"` (`local.toml.example`; a path, not a
+secret, so an agent may add it), next to the `[marketdata]` section naming the existing key file
+and the endpoint file. Agents never open the salt file.
 
 ### Dry run (2026-12-07, re-run 2026-12-08 by the review; local, offline, nothing pushed)
 
