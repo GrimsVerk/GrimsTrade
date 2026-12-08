@@ -138,10 +138,12 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     import macro
 
-    def mac() -> Any:
-        return [macro.market_records(s) for s in ("DFF", "DGS10", "T10Y2Y")]
+    api_ids = sorted(fredsub.COPY_LAST["fred-api"])  # taken before old_path() empties it
 
-    rows.append(check("`macro.market_records` DFF, DGS10, T10Y2Y", mac))
+    def mac() -> Any:
+        return [macro.market_records(s) for s in api_ids]
+
+    rows.append(check("`macro.market_records`, every id in COPY_LAST fred-api", mac))
 
     import combo2_longrun
 

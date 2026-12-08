@@ -57,6 +57,7 @@ class Source:
     scale: float = 1.0
     redate: str = ""
     url: str = ""
+    first: date | None = None  # FRED's series starts here (a spread FRED begins later)
 
 
 def _ddp(rel: str) -> str:
@@ -78,7 +79,11 @@ SOURCES: dict[str, Source] = {
     # FRED's own spreads of two H.15 yields (FRED computes them; we compute the same difference)
     "T10Y2Y": Source("Federal Reserve Board (H.15), difference", "diff", "DGS10-DGS2", url=H15_URL),
     "T10Y3M": Source(
-        "Federal Reserve Board (H.15), difference", "diff", "DGS10-DGS3MO", url=H15_URL
+        "Federal Reserve Board (H.15), difference",
+        "diff",
+        "DGS10-DGS3MO",
+        url=H15_URL,
+        first=date(1982, 1, 4),
     ),
     # H.4.1
     "WALCL": Source(
@@ -263,7 +268,8 @@ def load(fred_id: str, root: Path | None = None) -> Values:
     if src.kind == "diff":
         a, b = src.name.split("-")
         va, vb = load(a, root), load(b, root)
-        return {d: round(va[d] - vb[d], 2) for d in va if d in vb}
+        first = src.first or date.min
+        return {d: round(va[d] - vb[d], 2) for d in va if d in vb and d >= first}
     if src.kind == "board":
         snap = BOARD_SNAP.get(src.rel, BOARD_DEFAULT_SNAP)
         vals = fedboard.load(root, src.rel, snap, [src.name])[src.name]
@@ -321,10 +327,18 @@ COPY_LAST: dict[str, dict[str, date]] = {
         "DGS10": date(2026, 11, 23),
         "CPIUFDSL": date(2026, 10, 1),
     },
-    "fred-api": {  # fred/api/latest/<id>/2026-11-13.json (macro.py, combo2_longrun)
+    "fred-api": {  # fred/api/latest/<id>/2026-11-13.json (macro.py, combo2_longrun, invest1)
         "DFF": date(2026, 11, 11),
         "DGS10": date(2026, 11, 10),
+        "DGS2": date(2026, 11, 10),
+        "DGS30": date(2026, 11, 10),
+        "DGS3MO": date(2026, 11, 10),
         "T10Y2Y": date(2026, 11, 12),
+        "T10Y3M": date(2026, 11, 12),
+        "FEDFUNDS": date(2026, 10, 1),
+        "WALCL": date(2026, 11, 11),
+        "DTWEXBGS": date(2026, 11, 6),
+        "DCOILWTICO": date(2026, 11, 11),
         "CPIAUCSL": date(2026, 10, 1),
     },
 }  # fmt: skip

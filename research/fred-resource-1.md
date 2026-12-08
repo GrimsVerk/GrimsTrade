@@ -21,7 +21,9 @@ gate, no try row, nothing re-run or re-scored: **counts unchanged**. No cache fi
   weeks; 743 oil days in one ALFRED vintage).
 - **Shared loaders switched** (behaviour-preserving, section 4): `long_x_build.alfred` (data-long-3,
   so `pooled2`, the long_x panels, ts-carry family, `long_macro_build`), data-long-4's US CPI,
-  `macro.py`'s market series DFF / DGS10 / T10Y2Y, `parkedgates1._read` (W33, R32 and the
+  `macro.py`'s market series (H.15 rates and FRED's two spreads, H.10 broad dollar, H.4.1, EIA
+  oil; also read through `macro.market_records` by usd-1, `breadth_screen`, `multisignal_ic`,
+  `wide1_yields`, `idea_yt`), `parkedgates1._read` (W33, R32 and the
   gate-null-2/6 re-scores that call it), `combo2_longrun.dgs10`, `invest1` (CPI, DGS10), and the
   lane readers of wide-35, wide-58, wide-59, wide-60 (`fredsub.read_copy`). Three gates' inputs are
   **identical** from the new sources: W33 (4,792 values), R32 (3,422), and the pooled-2 bond and
@@ -191,6 +193,11 @@ Reading the differences:
 
 ## 4. Shared loaders switched; three gates' inputs
 
+Readers not switched (lane-specific, listed for their own follow-up): `wide33b` (DGS10 via the
+latest FRED API copy), `wide53` (DGS10 pin; R87 was never run), and the vintage readers of
+section 5 (`macro.vintage_records`, `wide51`, `variancenull1`, `shiftwave1`, `wide49`, `wide60`'s
+ALFRED cells, `gatenull6_rows`' REVOLSL vintages).
+
 Each switched reader takes the primary series cut at the last observation the FRED copy held
 (`fredsub.COPY_LAST`, `fredsub.COPY_FILES`), so a series the publisher has since extended gains no
 later point and a revision-free series gives exactly the old input. Third-party series and the
@@ -233,7 +240,7 @@ value (leaves = values and keys compared):
 | `read_copy` wide-59/fred/2026-12-07/HOUST.csv (parsed) | 1628 | 0 | 0 |
 | `read_copy` wide-59/fred/2026-12-07/PERMIT.csv (parsed) | 1604 | 0 | 0 |
 | `read_copy` wide-58/fred/fred-PRS85006173.csv (parsed) | 638 | 0 | 0 |
-| `macro.market_records` DFF, DGS10, T10Y2Y | 441928 | 3 | 0.02 |
+| `macro.market_records`, every id in COPY_LAST fred-api | 965104 | 5 | 0.1 |
 | `combo2_longrun.dgs10()` | 1558 | 0 | 0 |
 
 - **W33** (margin-susceptibles, Z.1 only), **R32** (DGS10 month-end and CPIUFDSL as R32 parses
@@ -245,7 +252,9 @@ value (leaves = values and keys compared):
   `long_x_build.panel()` (the monthly panel `pooled2` and data-long-3 records read): 34 of 58,862
   values differ, all PPI commodity returns in 2025-05 .. 2025-08 (largest 0.061, coal WPU051).
   A re-run of a record using the PPI commodity series would differ in those months only.
-- `macro.market_records`: the 3 T10Y2Y days above. wide-35's ICSA/ICNSA: the 2 newest weeks
+- `macro.market_records` (12 ids): only FRED's own spread values differ (T10Y2Y 3 days, T10Y3M
+  2 days; the T10Y3M loader starts on FRED's first day, 1982-01-04, though H.15 has both yields
+  from 1981-09-01). wide-35's ICSA/ICNSA: the 2 newest weeks
   (after the held-out start, outside every gate window). The H.8, Census and BLS productivity
   copies of wide-58/59/60 are identical.
 
