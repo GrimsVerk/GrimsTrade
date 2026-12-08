@@ -36,13 +36,16 @@ import fredsub  # noqa: E402
 def old_path() -> Iterator[None]:
     """Route the switched loaders back to the FRED copies for the duration."""
     saved = {k: dict(v) for k, v in fredsub.COPY_LAST.items()}
+    files = dict(fredsub.COPY_FILES)
     for v in fredsub.COPY_LAST.values():
         v.clear()
+    fredsub.COPY_FILES.clear()
     try:
         yield
     finally:
         for k, v in saved.items():
             fredsub.COPY_LAST[k].update(v)
+        fredsub.COPY_FILES.update(files)
 
 
 def flat(x: Any) -> list[Any]:
@@ -123,6 +126,15 @@ def main() -> None:  # pragma: no cover - needs the cache
     rows.append(f"| `long_x_build.alfred`, the other {len(same)} ids | - | 0 | 0 |")
     rows.append(check("`long_x_build.panel()`", lb.panel))
     rows.append(check("data-long-4 `alfred4('CPIAUCNS')`", lambda: lmb.alfred4("CPIAUCNS")))
+
+    from wide58 import parse_fred_csv
+
+    from grimstrade.cache import cache_root
+
+    root = cache_root()
+    for rel in [r for r in fredsub.COPY_FILES if r.startswith("wide-")]:
+        rows.append(check(f"`read_copy` {rel} (parsed)", lambda rel=rel: parse_fred_csv(
+            fredsub.read_copy(root, rel))))  # fmt: skip
 
     import macro
 

@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blsflat  # noqa: E402
 import fedboard  # noqa: E402
 import fedh15  # noqa: E402
+from snaps import DATA_LONG3_ALFRED_PIN, DATA_LONG4_ALFRED_PIN  # noqa: E402
 
 H15_SNAP = "2026-12-08"
 BOARD_SNAP = {"H41": "2026-11-19"}  # default 2026-12-08 for the other packages
@@ -264,7 +265,9 @@ def load(fred_id: str, root: Path | None = None) -> Values:
         vals = fedboard.load(root, src.rel, snap, [src.name])[src.name]
         vals = _redate(vals, src.redate)
         if src.scale != 1.0:
-            vals = {d: v * src.scale for d, v in vals.items()}
+            # round off the binary noise of the scaling, so 596878.7 (millions) gives exactly
+            # float("596.8787") as FRED's text does
+            vals = {d: round(v * src.scale, 9) for d, v in vals.items()}
         return vals
     if src.kind == "bls":
         return blsflat.load(root, BLS_SNAP, src.rel, [src.name])[src.name]
@@ -325,3 +328,30 @@ COPY_LAST: dict[str, dict[str, date]] = {
 def copy_text(copy: str, fred_id: str, root: Path | None = None) -> str:
     """`csv_text` cut at the last observation of the named FRED copy (`COPY_LAST`)."""
     return csv_text(fred_id, COPY_LAST[copy][fred_id], root)
+
+
+# The retired FRED copies (CSV files, cache-relative) that lane modules read through `read_copy`,
+# with the FRED id and the copy's last observation.
+COPY_FILES: dict[str, tuple[str, date]] = {
+    **{f"wide-60/fred/2026-12-07/{i}.csv": (i, date(2026, 10, 1))
+       for i in ("INVEST", "USGSEC", "LOANS", "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM")},
+    **{f"wide-35/fred/2026-12-02/{i}.csv": (i, date(2026, 11, 21)) for i in ("ICSA", "ICNSA")},
+    **{f"wide-59/fred/2026-12-07/{i}.csv": (i, date(2026, 10, 1)) for i in ("HOUST", "PERMIT")},
+    "wide-58/fred/fred-PRS85006173.csv": ("PRS85006173", date(2026, 7, 1)),
+    **{f"{DATA_LONG3_ALFRED_PIN}/{i}.csv": (i, d) for i, d in COPY_LAST["data-long-3"].items()},
+    **{f"{DATA_LONG4_ALFRED_PIN}/{i}.csv": (i, d) for i, d in COPY_LAST["data-long-4"].items()},
+}  # fmt: skip
+
+
+def read_copy(root: Path, rel: str) -> str:
+    """Text of the retired FRED copy `rel` as the primary source gives it (`csv_text`, cut at the
+    copy's last observation) when it is in `COPY_FILES`; otherwise the cached file itself, which
+    fails clearly once the FRED folders are deleted (third-party and BEA series)."""
+    if rel in COPY_FILES:
+        sid, last = COPY_FILES[rel]
+        return csv_text(sid, last, root)
+    p = root / rel
+    if not p.exists():
+        raise FileNotFoundError(f"{rel}: retired FRED copy deleted and not re-sourced "
+                                "(research/fred-resource-1.md)")  # fmt: skip
+    return p.read_text()
