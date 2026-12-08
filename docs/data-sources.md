@@ -275,6 +275,23 @@ rate from the Treasury, decisions without `prices`, `guard` empty, and the commi
 digests, `sources.jsonl`, ledger, state and reports, never a bar file; a bar line injected after
 `split` made `guard` refuse (exit 2), a changed private line made `overlay` refuse.
 
+### Dry runs of data-exit-2 (2026-12-08; local, offline, nothing pushed)
+
+Scratch clones of `paper-trail` (tip "Daily run 2026-12-07T03:43Z"), fixed clock. **A/B** (secret
+absent, clock 2026-12-08T04:00Z, every request refused locally, so the fetch, failure, replay,
+state, reconcile and report paths run with no new data): `main` (35f7b7e5) and this branch gave
+byte-identical stdout, stderr, request lists and record files. This exercises no append path;
+the synthetic tests cover those. **C** (this branch, dummy secret, synthetic answers that continue
+each stored series: P2 at a placeholder host, Kraken, the Treasury; nothing sent; two daily
+cycles run, split, guard, commit): no problems, `guard` empty, commits touched no downloaded file,
+public state keys `fills` and `marked_on` only, no `prices` in decisions. Leak scan over the
+commits' added lines and the scrubbed log (8,731 and 507 numbers): 1 and 0 within 0.01% of a
+synthetic price or rate; traced to integers in other lanes' research-tries text (a PR number,
+"658 months"), not prices. A first scan over whole files flagged 15: the pre-switch public
+decision lines (their `prices`, the frozen keyless-era closes the synthetic series start from).
+The desktop rebuild of the private ledger from the second commit: `state_matches_runner` true, no
+row problems.
+
 ## Data scout catalogue (data-search-1, 2026-11-12)
 
 Data scout run `data-search-1`, 2026-11-12. Every "probe" line is a real fetch made that day from

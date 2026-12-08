@@ -41,19 +41,18 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Market-data account (data-exit-1, PR #398). **Do not set the secrets yet: switch on only
-   after #398 AND the licence fix for published state are merged** (the lead says when; today's
-   `state/portfolio.json` and reports would publish numbers that recalculate the source's
-   closes, which its licence and the rule "downloaded data never goes on GitHub" forbid). Then:
-   open the private market-data account (see the private registry: which one, the sign-up
-   steps; free, no funding, no paid plan) and generate its API key (a key id and a secret key,
-   shown together, the secret only once). In GrimsVerk/GrimsTrade, Settings > Secrets and
-   variables > Actions > New repository secret, twice: `MARKETDATA_API_KEY` = `<key id>:<secret
-   key>` (joined by one colon, no spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in
-   the private registry. Nothing else to set. Why: the keyless ETF source disallows scripts and
-   its terms forbid the database the record builds; with the secrets set, the daily job takes
-   ETF bars, distributions and ETF hours from private data source P2 (`docs/data-sources.md`,
-   "The runner's data path") and keeps downloaded numbers off `paper-trail`.
+2. Market-data secrets (data-exit-1 PR #398, data-exit-2). **Only after #398 AND data-exit-2
+   (the licence fix: nothing downloaded on GitHub, no recalculable numbers in public) are both
+   merged; the lead says when.** The free market-data account and its key already exist (the key
+   files are on the desktop; the private registry says which account). In GrimsVerk/GrimsTrade,
+   Settings > Secrets and variables > Actions > New repository secret, twice:
+   `MARKETDATA_API_KEY` = `<key id>:<secret key>` of that existing key (joined by one colon, no
+   spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in the private registry. No third
+   secret: the private ledger is rebuilt on the desktop and needs no token. **Never close the
+   free account** (its licence would then require deleting what was stored). Why: the keyless
+   ETF source disallows scripts; with the secrets set the daily job takes ETF bars and
+   distributions from private data source P2 and switches the record to private mode
+   (`docs/data-sources.md`, "The runner's data path").
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the Yale ICF terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
@@ -784,7 +783,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- data-exit-2 (2026-12-08, ON HOLD at the lead's token-limit call; branch `data-exit-2`, no PR yet): built and pushed: private mode re-fetches downloaded rows each run (no Actions cache), keyed digests, coarse public state/weekly, scrubbed logs, desktop collector and private-ledger rebuild, design note in `docs/data-sources.md`, tests green before the main merge; dry runs: no-secret A/B byte-identical (all requests refused locally), private run C on a paper-trail clone OK, desktop rebuild matches. TODO on resume: re-run dry run C scanning only added lines (scratch script `data-exit-2-dry-c.py`), seed the desktop collector from the newest rescued store and set `INTRADAY_ON_GITHUB: "no"` with the rescue-before-merge order, full pytest, PR.
+- data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
+  secret set the runner re-fetches every downloaded row since the switch day on each run and
+  persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
+  keyed digests per row and per state; public state without cash/units/equity, a weekly public
+  summary in whole points vs SPY, scrubbed reasons/problems/logs; the private ledger is rebuilt
+  on the desktop (`grimstrade.desktop ledger`) and checked against the runner's digest; the
+  hourly store moves to the desktop collector (seeded from the newest rescued cache entry) and
+  the GitHub hourly steps are switched off (kept in the file); `cache-rescue.yml` removed;
+  `intraday-48013811327-1` rescued and verified on 2026-12-08. Follow-ups: install the desktop
+  timers after merge (`scripts/desktop/install-timers.sh`, needs `[marketdata]` in the desktop
+  `local.toml` and `<private_dir>/marketdata-config.json`); the lead deletes the two remaining
+  cache entries and the rescue artifact; hand corrections in private mode (skipped for now);
+  a post-switch ETF split needs a documented correction; AGENTS.md append-only rule wording
+  (proposal in the design note); `scripts/backfill/` still names the P2 vendor (pre-existing).
 
 - DONE summary-21 (summary lane; branch `summary-21`): folded #337 eng-rows-1, #338 wide-49 (W80
   fails) and #339 shift-wave-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07 (cloud lead,

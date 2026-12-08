@@ -1,9 +1,9 @@
 """Backfill US ETF 1-minute bars from Alpaca's market-data API (free account) into the cache.
 
 Market data only (`data.alpaca.markets/v2/stocks/bars`): this script never calls a trading or
-order endpoint. Keys come from the env file named in `local.toml` (`[marketdata] env_file`), are sent
-only as request headers and are never printed or logged. Tries the SIP feed first and falls back
-to IEX if the free plan refuses it; the feed is part of the path
+order endpoint. Keys come from the env file named in `local.toml` (`[marketdata] env_file`), are
+sent only as request headers and are never printed or logged. Tries the SIP feed first and
+falls back to IEX if the free plan refuses it; the feed is part of the path
 (`alpaca/1m-<feed>/<SYM>/<YYYY-MM>.json`, one file per symbol and finished month, all pages).
 Raw prices (`adjustment=raw`). Free plan limit ~200 requests/min. Resumable: re-run.
 """
