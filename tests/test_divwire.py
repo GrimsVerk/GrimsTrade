@@ -39,7 +39,9 @@ def first_sessions() -> list[Dividend]:
     return [Dividend(d, 0.3) for (y, m), d in sorted(firsts.items()) if m != 1]
 
 
-def write_record(root: Path, divs: dict[str, list[Dividend]], sessions: list[date] = SESSIONS):
+def write_record(
+    root: Path, divs: dict[str, list[Dividend]], sessions: list[date] = SESSIONS
+) -> None:
     bars = root / "data" / "bars"
     bars.mkdir(parents=True, exist_ok=True)
     rows = "".join(f"{d},90,91,89,90,1000\n" for d in sessions)
