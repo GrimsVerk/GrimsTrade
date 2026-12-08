@@ -2776,6 +2776,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
     (kept, not used; no reader).
 
+- IN PROGRESS 2026-12-08 summary-29: fold every PR merged after #440 (#425, #436, #441, #443-#448 and later) into research/SUMMARY.md; branch summary-29
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
