@@ -837,6 +837,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
+  #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
+  was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
 - DONE sentiment-joint-null-1 (W117 DEEPER follow-up, PR #487; `research/sentiment-joint-null-1.md`): calibrated nulls
   for the two-dose (EC consumer + industry confidence) regression, 10,000 draws each, no gate. Consumer adds nothing beyond
   industry (conditional p 0.21; joint-null percentile 21%). Industry beyond consumer borderline (conditional p 0.020, joint
@@ -881,6 +884,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER (only for another bond idea): browser agent, Bundesbank six daily Svensson parameter
     series (listed Federal securities), start date checked; agent (allowed), BoE daily GLC
     archive (39.4 MB).
+- ip-asknown-1 (2026-12-08, DONE, PR #475): W83 `slow-variance-load` outside the US on industrial
+  production as known in OECD Main Economic Indicators (Dallas Fed real-time vintages), 17 markets,
+  JKP daily returns, 2,034 rows 1986-11..1999-01: FAILS, wrong sign (DK t +0.24; calendar rank 32/41,
+  phase rank 24/41). Lead's call: W118, +1 gate under W83's mechanism, no new mechanism; gate row only
+  in gate-null.md. Record `research/ip-asknown-1.md`. No follow-ups in this class.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
