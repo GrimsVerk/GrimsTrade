@@ -848,7 +848,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 review-444: adversarial post-merge review of #444 (private record mode: leaks, partial failure, guard, scrubber); branch review-444
+- review-444 (2026-12-08, DONE, PR open): post-merge review of #444. Fixed: a full-precision
+  vol-scaled weight gave the first private close back to the cent (private mode now trades
+  whole-percent weights; a mitigation, see the record), P2 error text no longer echoed into
+  public problem lines, desktop journal stderr scrubbed. Follow-ups: (a) lead decides whether
+  whole percent is enough before the key is set; (b) private mode: when one ETF's re-fetch fails,
+  write no decisions that run (today they use bars frozen at the switch day); (c) crypto
+  re-fetch window limit about two years after the switch. Record: `research/review-444.md`.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);

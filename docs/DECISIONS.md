@@ -2,6 +2,17 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (review-444, post-merge review of #444; runner change, the lead merges under the
+  runner rule): **private mode trades and records whole-percent weights** (`publish.coarse`:
+  each weight rounded down to 1%, the lost percents of the total given back to the largest
+  remainders, ties by symbol; the total never grows). **Why:** a decision's weights are public,
+  and a volatility-scaled one (`vol_target_spy`, later `risk_parity`) at full precision fixes the
+  variance of the window it came from; with the public bars up to the switch day the first
+  private close came back to the cent (synthetic test `tests/test_private_weights.py`). **Cost:**
+  books trade up to 1% differently (equal weight: four 17% and two 16%), from the switch day on
+  only. **Limit:** a mitigation: whole percent still bounds an ordinary day's close to about
+  0.2-0.3% for an attacker who knows the other twenty returns exactly (only true on the first
+  private day; `research/review-444.md`). Public mode is unchanged.
 - 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
   `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
   gate cards committed after this entry; no past gate is re-scored; counts unchanged.
