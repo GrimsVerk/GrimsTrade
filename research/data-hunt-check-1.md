@@ -43,6 +43,15 @@ request to each host, with at least 2 s between requests (5 s where the script f
 | X6 | private | Scanned quotation records and bulletins from a publisher that also owns a private set. | The report quotes a scraping ban and personal non-commercial use. | not fetched | no |
 | X7-X9 | not released | US pre-1926 stock-level research set, proprietary long-run futures, and an asset-level Nordic list ("on request"). | n/a | n/a | no |
 
+Status X1, 2026-12-08 15:00 UTC (x1-fetch-1, appended; the X1 row above is left as written): X1 is
+ruled **open** by the CoS (11:32 UTC) and named in `research/x1-fetch-1.md`: the CMVM "Indice da
+Bolsa de Lisboa desde 1900" (Costa, Mata and Justino). The site notice reads "A informação
+disponível neste site é gratuita, podendo ser utilizada livremente, desde que seja mencionada a
+fonte de informação. No entanto, é proibida a sua utilização para fins comerciais ou ofensivos."
+cmvm.pt robots.txt allows the path. Nine files are linked, not ten; a script gets only the
+JavaScript app's HTML shell, so the files are on the CoS browser list (`next-steps.md` item 18).
+Not cached yet.
+
 The report's paid rows (multi-country vendors, individual futures contracts, US stocks with
 delistings, fundamentals, sentiment and policy-probability feeds) got no action: no contact, no
 account, no price check.
