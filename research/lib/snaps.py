@@ -10,6 +10,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from grimstrade import privdata
+
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # Pinned snapshots, relative to the cache root. Lanes whose records cite a fixed fetch read these
@@ -19,7 +21,6 @@ YAHOO_1D_PIN = "yahoo-1d/2026-11-12"
 FRENCH_PIN = "french/2026-11-12"  # Ken French's factor and industry files
 FRENCH_WIDE49_PIN = "french/2026-12-07"  # factor files fetched by wide-49, read by wide-50
 SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
-CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
 # data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
@@ -43,7 +44,6 @@ FED_H41_PIN = "fed-ddp/h41-2026-11-19"  # Fed DDP H.4.1 release (H41.zip)
 DATAHUB_GOLD_PIN = "datahub-gold/2026-11-18"  # monthly gold price (monthly.csv)
 DAMODARAN_PIN = "damodaran/2026-11-18"  # Damodaran's histretSP.xls
 COINMETRICS_PIN = "coinmetrics/full/2026-11-13"  # Coin Metrics community pages (assets/<coin>/)
-CBOE_PC_PIN = "cboe-pc/2026-11-13"  # Cboe put/call ratio histories
 TREASURY_DTS_PIN = "treasury/dts-2026-11-18"  # Daily Treasury Statement pages
 TREASURY_CURVE_PIN = "treasury/2026-11-12"  # daily par yield curve, one CSV a year
 ECB_PIN = "ecb-2026-11-18"  # ECB yield-curve files read by eu-8
@@ -56,15 +56,47 @@ DATA_LONG3_YAHOO_PIN = "data-long-3/yahoo/2026-11-24"
 DATA_LONG4_ALFRED_PIN = "data-long-4/alfred/2025-11-10"  # ALFRED vintage 2025-11-10
 DATA_LONG4_FRENCH_PIN = "data-long-4/french/2026-11-24"  # French international country files
 DATA_WIDE1_USGS_PIN = "data-wide-1/usgs/2026-11-19"
-DATA_WIDE2_YALE_PIN = "data-wide-2/yale/2026-11-25"
 CORP_CREDIT_ALFRED_PIN = "corp-credit-1/alfred/2026-12-02"  # W54's ALFRED files
 INSURE2_RAW_PIN = "insure-2/raw-2026-11-18"  # insure-2's raw Yahoo and French files
 HOUSE_PRICE_ALFRED_PIN = "house-price-1/alfred/2026-12-02"  # W55's ALFRED files
 HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via FRED
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
 # Hand downloads by the CoS browser agent (sites that refuse scripts), one folder per source.
-MANUAL_NBER_PIN = "manual-2026-12-07/nber"  # NBER Macrohistory m11005 (raw railroads), m13033a
 PARKED_GATES_FRED_PIN = "parked-gates-1/fred/2026-11-25"  # FRED copies (retired, fred-exit-1)
+
+
+# Private datasets (owner rule 2026-12-08): their pinned folders and file names are not named here
+# but in the private registry `<private_dir>/datasets.toml` (`grimstrade.privdata`), by id.
+
+
+def p1_file(key: str) -> str:
+    """A held P1 file of the 2026-11-25 snapshot, relative to the cache root: `bonds_zip` (the
+    clean all-securities file; member `bonds_member`), `nyse_index` (NYSE 1815-1925 price-weighted
+    index), `spse_index` (St Petersburg / NYSE 1865-1917 comparison)."""
+    return privdata.text("P1", key)
+
+
+def p15_manual_dir() -> str:
+    """Hand download of publisher D (P15) by the CoS browser agent (m11005, m13033a), relative to
+    the cache root (`[P15] manual_dir`)."""
+    return privdata.text("P15", "manual_dir")
+
+
+def p10_index(name: str) -> str:
+    """Held P10 daily index history `name` (VIX, VIX3M, ...), relative to the cache root
+    (`[P10] index_dir`, the pinned 2026-11-12 snapshot, and `index_file`)."""
+    return f"{privdata.text('P10', 'index_dir')}/{privdata.text('P10', 'index_file', name=name)}"
+
+
+def p10_ratio(kind: str) -> str:
+    """Held P10 put/call ratio history `kind` (total, equity, index), relative to the cache root
+    (`[P10] ratio_dir`, the pinned 2026-11-13 snapshot, and `ratio_file`)."""
+    return f"{privdata.text('P10', 'ratio_dir')}/{privdata.text('P10', 'ratio_file', kind=kind)}"
+
+
+def p10_folder() -> str:
+    """Sub-folder name of P10 files inside a lane's own raw folder (insure-3, survey-6)."""
+    return privdata.text("P10", "lane_folder")
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:

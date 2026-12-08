@@ -16,7 +16,7 @@ consols: 1361 months 1753-08 to 1866-12, 1 runs of consecutive months: 1753-08..
 | shares | Gayer-Rostow-Schwartz excl. mines (63 companies) 1811-03-1825-03 | not stated | no | 169 | 0 | +0.498 (167) | 0.127 | +0.259 | 6.0% | yes |
 | shares | Acheson et al. (681 companies, cap-weighted) 1825-04-1866-12 | end month | no | 501 | 0 | +0.232 (499) | 0.074 | +0.025 | 2.4% | yes |
 | consols | Neal (3% consols) 1753-08-1822-12 | end month | no | 833 | 0 | +0.032 (831) | 0.057 | +0.007 | 4.2% | no |
-| consols | Odlyzko / NBER 1823-01-1866-12 | not stated | no | 528 | 0 | +0.028 (526) | 0.072 | -0.014 | 1.1% | no |
+| consols | Odlyzko / publisher D 1823-01-1866-12 | not stated | no | 528 | 0 | +0.028 (526) | 0.072 | -0.014 | 1.1% | no |
 
 Monthly log returns, demeaned per source period, pairs exactly 1 (2) months apart within the period. Noise line 1.645/sqrt(pairs). Stale-suspect: lag-1 acf above its noise line or more than 20% zero-change months (card).
 

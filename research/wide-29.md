@@ -117,7 +117,7 @@ run.** Held-out data untouched.
 - **The first-day-return cell** has only 81 rows: column C is blank in months without
   qualifying IPOs, and the twelve-month mean needs every month. Shown, not read.
 - **Dating.** The net count is Ritter's later screen (SPACs, units, penny stocks and more
-  excluded, CRSP-listed only): the market saw each IPO on its day but not this exact count.
+  excluded, major-exchange-listed only): the market saw each IPO on its day but not this exact count.
   Not material to the verdict (fail).
 - My guess (b negative, t -2.5 .. -0.5, middle-to-high ranks; pass 5%) matched.
 

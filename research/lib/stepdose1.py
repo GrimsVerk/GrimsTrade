@@ -11,7 +11,7 @@ weeks against W93's real SPY outcome rows (as gate-null-6, #272, did for spike d
     uv run python -I research/lib/stepdose1.py report <dir>     # results/step-dose-1-sim.md
 
 Cells: G, H0, HG, QG, MG, R (nulls); HG-pow, R-pow (planted, r2 1%, sign +).
-Needs the cache (Cboe VIX, the cached Yahoo SPY file read as cached) for everything but the pure
+Needs the cache (P10 VIX, the cached Yahoo SPY file read as cached) for everything but the pure
 functions, which tests/test_stepdose1.py covers offline.
 """
 
@@ -173,13 +173,14 @@ class Design:
 
 
 def load() -> tuple[Design, np.ndarray, dict[int, float], dict]:  # pragma: no cover
+    import snaps
     import wide53 as w
     import wide57 as w57
 
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    vix = w.parse_cboe((root / w57.CBOE / "VIX_History.csv").read_text())
+    vix = w.parse_p10((root / snaps.p10_index("VIX")).read_text())
     spy = w.yahoo(root, "SPY")  # the cached file, read as cached; no request
     d93, when93 = w57.weekly(w57.daily_stat(vix, w57.hill))
     rows = w57.rows_from([spy], when93, w57.W93_FIRST, w57.W93_LAST)

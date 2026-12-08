@@ -1,11 +1,11 @@
-# eng-runner-1: runner data layer (no Stooq; bill rate from the Treasury, Fed H.15 fallback)
+# eng-runner-1: runner data layer (no P9; bill rate from the Treasury, Fed H.15 fallback)
 
 Design note (engineering, live daily runner; decided by the agents under the owner's 2026-12-07
 rule). No backtest, no gate, no try row: counts unchanged.
 
 ## Why
 
-- **Stooq**: `stooq.com/robots.txt` disallows every agent but two search engines, and the
+- **P9**: P9's robots.txt disallows every agent but two search engines, and the
   runner's ETF fallback asks it on every run that finds no new session at Yahoo (yahoo-alt-1,
   `docs/yahoo-alternatives.md`). It never served a stored row. A disallowed use is not kept.
 - **Bill rate**: the cash rate came from Yahoo `^IRX` (robots.txt of `query1.finance.yahoo.com`
@@ -16,7 +16,7 @@ rule). No backtest, no gate, no try row: counts unchanged.
 
 ## Plan (fixed before the code)
 
-1. `sources.SOURCES`: the ETFs keep Yahoo only; `sources.stooq` and its fixture and test go.
+1. `sources.SOURCES`: the ETFs keep Yahoo only; the P9 source function and its fixture and test go.
    Failure policy unchanged (DECISIONS 2026-11-25 and the runner docstring): a symbol whose only
    source fails is a problem line ("all sources failed: yahoo: ..."), the run goes on with what
    it has and exits 1; an empty Yahoo answer is "nothing new" (no second source asked), and the

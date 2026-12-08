@@ -10,7 +10,7 @@ per country. Not a panel gate (reasons below), so #284's S kill does not apply.
 ## Earlier work (searched in `ideas.md`, `tries.md`, `gate-null.md`, `next-steps.md`, open PRs)
 
 - **tp-country-1** (#330, post hoc, not carded): each country's own term spread predicts its own
-  bond excess return, NW t +2.4 to +5.5, in CA, CH, GB, US 1995-2024 (OECD par, uncalibrated
+  bond excess return, NW t +2.4 to +5.5, in CA, CH, GB, US 1995-2024 (publisher A par, uncalibrated
   single-series cells). **Those four samples are seen**; this card uses none of their months for
   CA, CH, GB, and no US month after 1990-01 (rows) / 1991-02 (outcome).
 - **W78** (tp-rt-gate-1): real-time ACM TP10 on relative returns, t -0.35, dead; its cell 6
@@ -21,7 +21,7 @@ per country. Not a panel gate (reasons below), so #284's S kill does not apply.
   **`yield-curve`** (inversion as a stock signal, dead): the spread as a timing rule on a book,
   not as a fitted predictor of bond excess returns.
 - Literature: Fama and Bliss (1987), Campbell and Shiller (1991), Cochrane and Piazzesi (2005).
-  **The US 1952-1990 sample is the literature's own sample** (Fama-Bliss's CRSP data run from
+  **The US 1952-1990 sample is the literature's own sample** (Fama-Bliss's commercial data run from
   1964, Campbell-Shiller's McCulloch data from 1952): "unseen" means unseen by this repo, not by
   the field. A US pass is a replication of a published in-sample finding on an independent zero
   fit, not new evidence. JP 1986-2024 is less studied but not untouched (JGB return

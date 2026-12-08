@@ -12,7 +12,8 @@ instead of data is skipped and reported, never worked around.
 Sources:
 - CFTC Commitments of Traders, futures only: legacy report (1986-) and Traders in Financial
   Futures (2006-), yearly zips from cftc.gov/files/dea/history.
-- Cboe put/call ratio history (total, equity, index), cdn.cboe.com (about 2006-2019).
+- Private dataset P10's put/call ratio history (total, equity, index; about 2006-2019): held in
+  the cache, no new downloads (private registry ruling 2026-12-08), so no longer fetched here.
 - AAII sentiment survey: not fetched (aaii.com answered 403 to a plain client, 2026-11-13).
 """
 
@@ -33,7 +34,6 @@ UA = "grimstrade-research/0.1 (personal non-commercial research; python urllib)"
 PAUSE_S = 2.0
 TODAY = datetime.now(UTC).date().isoformat()
 CFTC = "https://www.cftc.gov/files/dea/history/"
-CBOE = "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/"
 
 
 def cache_root() -> Path:
@@ -52,8 +52,6 @@ def jobs() -> list[tuple[str, str]]:
     for y in range(2017, 2026):
         out.append((f"cftc/legacy/deacot{y}.zip", CFTC + f"deacot{y}.zip"))
         out.append((f"cftc/tff/fut_fin_txt_{y}.zip", CFTC + f"fut_fin_txt_{y}.zip"))
-    for name in ("totalpc.csv", "equitypc.csv", "indexpc.csv"):
-        out.append((f"cboe-pc/{TODAY}/{name}", CBOE + name))
     return out
 
 

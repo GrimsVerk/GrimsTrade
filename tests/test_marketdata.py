@@ -128,7 +128,7 @@ def test_hourly_bars_by_open_time() -> None:
     assert rows[0][1:] == (200.5, 202.0, 200.0, 201.5, 1200.0)
 
 
-def test_licensed_sources_ask_no_yahoo_and_no_stooq() -> None:
+def test_licensed_sources_ask_no_yahoo_and_no_p9() -> None:
     table = sources.licensed_sources(marketdata.daily_source(SECRET))
     assert set(table) == set(sources.SOURCES)
     names = {s.__name__ for choices in table.values() for s, _ in choices}
@@ -141,9 +141,9 @@ def test_licensed_sources_ask_no_yahoo_and_no_stooq() -> None:
 
 def p2_market(url: str) -> bytes:
     """P2 for ETFs (synthetic daily bars, one TLT payout), the Treasury for
-    the bill rate, Kraken for crypto (from `fake_market`); every Yahoo or Stooq call fails the
+    the bill rate, Kraken for crypto (from `fake_market`); every Yahoo call fails the
     test."""
-    assert "yahoo" not in url and "stooq" not in url, url
+    assert "yahoo" not in url, url  # P9 has no code path left (DECISIONS, 2026-12-07)
     days = [DAY0 + timedelta(days=i) for i in range(60)]
     if url.startswith(f"https://{HOST}/bars/"):
         bars = [{"t": f"{d}T05:00:00Z", "o": 50 + i, "h": 51 + i, "l": 49 + i, "c": 50.5 + i,

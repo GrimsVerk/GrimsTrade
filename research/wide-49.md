@@ -65,7 +65,7 @@ main finding of the scoring step. Only M1 and M8 would be new, and M8 is contest
   `www.federalreserve.gov` (no robots.txt, 404), `shillerdata.com` (only `/404` disallowed).
 - FRED and ALFRED answer `curl` with its default User-Agent only; a named generic User-Agent
   got an empty reply (the repo's standing fallback in `parkedgates1._get` is the same).
-- **`data.nber.org` is on the allowed list but its robots.txt disallows every path for every
+- **publisher D's data host is on the allowed list but its robots.txt disallows every path for every
   agent**: not fetched (Open decisions item 10).
 - **Shiller's `ie_data.xls` is not reachable from the cloud**: `www.econ.yale.edu` reset the
   connection twice, and `shillerdata.com` links the file on `img1.wsimg.com`, which is blocked.
@@ -209,9 +209,9 @@ thirteen candidates, the reproduction check, the count).
   nulls would say whether the detrending window itself makes it (the dose anti-correlates with
   itself at 4-5 years) and whether shifts should stop short of the window.
 - **DEEPER (cloud data)**: Shiller's `ie_data.xls` cannot be fetched in the cloud
-  (`www.econ.yale.edu` resets, the file sits on `img1.wsimg.com`), `data.nber.org` forbids every
+  (`www.econ.yale.edu` resets, the file sits on `img1.wsimg.com`), publisher D's data host forbids every
   agent in robots.txt, and BLS (`api.bls.gov`) is not on the allowed list: lanes that need
-  them (W47's line, the NBER macrohistory series, W77's line) wait for the desktop or for the
+  them (W47's line, publisher D series, W77's line) wait for the desktop or for the
   owner to widen the list.
 - Parked from the pick, with the reason: M2 (BLS blocked), M9 (`wikimedia.org` blocked), M4,
   M7, M13 (score 3 or less), M5 (sign unclear); filtered: M10 (F2), M11 (F1), M12 (F1).

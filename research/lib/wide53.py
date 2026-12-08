@@ -124,7 +124,7 @@ def parse_fred(obj: Mapping, last: date = LAST_DAY) -> Px:
     return Px(days, c)
 
 
-def parse_cboe(text: str, last: date = LAST_DAY) -> Px:
+def parse_p10(text: str, last: date = LAST_DAY) -> Px:
     days, c = [], []
     for row in csv.DictReader(io.StringIO(text)):
         d = datetime.strptime(row["DATE"], "%m/%d/%Y").date()
@@ -451,7 +451,7 @@ def report(
         "",
         "Card: `research/cards/wide-53.md`. Code: `research/lib/wide53.py`. One real run. Inputs:",
         "desktop cache (CFTC TFF zips; Yahoo daily files cached 2026-11-12, read as cached, no new",
-        "Yahoo request; Cboe VIX history cached 2026-11-12), read to 2025-10-31.",
+        "Yahoo request; P10 VIX history cached 2026-11-12), read to 2025-10-31.",
         "",
         *[f"- {h}" for h in g.head],
         f"- **Gate: b {res['b']:+.4f} {unit} per unit of the dose "
@@ -568,7 +568,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     # W86 real run and cells
     res = run_gate(g86)
     cells: list[tuple[str, float, float, int]] = []
-    vix_px = parse_cboe((root / snaps.CBOE_PIN / "VIX_History.csv").read_text())
+    vix_px = parse_p10((root / snaps.p10_index("VIX")).read_text())
 
     def lnvix(t: date) -> dict[str, float] | None:
         i = vix_px.idx_le(t)

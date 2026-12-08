@@ -1,6 +1,6 @@
 # r99-1 dry run (R99 doses, nulls, regime lines, screens; no dose-outcome fit)
 
-- C3 x months 1959-01 .. 2020-09 (741); credit-denominator x 1981-11 .. 2020-09 (467); local Mkt 1977-01 .. 2025-12 (588); bill IFS 1950-01 .. 2017-04, BoC V122531 2005-01 .. 2026-11
+- C3 x months 1959-01 .. 2020-09 (741); credit-denominator x 1981-11 .. 2020-09 (467); local Mkt 1977-01 .. 2025-12 (588); bill publisher B 1950-01 .. 2017-04, BoC V122531 2005-01 .. 2026-11
 - gate rows with a dose: 1977-11 .. 2008-12 (374); all rows with a dose: 1977-11 .. 2020-09 (515)
 - gate (rows <= 2008-12, dose to 2008-12):
 - dose 1969-01 .. 2008-12: 480 periods, gaps > 1 0; SD 0.3271; on gate rows mean -0.1411, SD 0.3547

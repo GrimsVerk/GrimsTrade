@@ -22,7 +22,7 @@ Labels from the JST appendix (`RORE_documentation.pdf`): the paper states the ye
 | Group | Scored years | Lag-1 acf, log return | Lag-1 acf, over bills | Pairs | Episodes | S rule | S fixed | S random | Gap rule - random |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | AUS Brailsford et al. | 80 | +0.09 | +0.09 | 78 | 1 | 0.97 | 0.30 | 0.23 | +0.74 |
-| AUS IMM London listings | 11 | -0.02 | -0.01 | 10 | 0 | - | - | - | - |
+| AUS London listings in a historical periodical | 11 | -0.02 | -0.01 | 10 | 0 | - | - | - | - |
 | BEL Buelens SCOB | 90 | +0.32 | +0.32 | 88 | 3 | 0.89 | 0.57 | 0.55 | +0.35 |
 | CHE Moore Zurich microdata | 25 | +0.29 | +0.30 | 24 | 1 | 1.04 | 0.50 | 0.51 | +0.53 |
 | CHE Pictet | 34 | +0.12 | +0.12 | 33 | 1 | 1.16 | 0.56 | 0.50 | +0.66 |
@@ -31,7 +31,7 @@ Labels from the JST appendix (`RORE_documentation.pdf`): the paper states the ye
 | DEU Gielen | 6 | -0.19 | -0.20 | 5 | 0 | - | - | - | - |
 | DEU Ronge top-30 | 57 | +0.34 | +0.34 | 53 | 3 | 0.69 | 0.51 | 0.44 | +0.25 |
 | DNK Green microdata | 25 | +0.22 | +0.28 | 24 | 0 | - | - | - | - |
-| DNK LoN/UN/IMF price index + Nielsen-Risager yields | 43 | +0.10 | +0.08 | 42 | 0 | - | - | - | - |
+| DNK LoN/UN/publisher B price index + Nielsen-Risager yields | 43 | +0.10 | +0.08 | 42 | 0 | - | - | - | - |
 | DNK yearbook selection | 22 | +0.42 | +0.43 | 21 | 1 | 1.32 | 0.62 | 0.56 | +0.76 |
 | ESP IGBM | 26 | +0.27 | +0.27 | 25 | 1 | 0.31 | 0.39 | 0.37 | -0.06 |
 | ESP Madrid microdata | 35 | +0.22 | +0.22 | 34 | 1 | 1.18 | 0.51 | 0.45 | +0.74 |

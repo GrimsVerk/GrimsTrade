@@ -59,16 +59,16 @@ FX = [
     "DEXJPUS", "DEXUSUK", "DEXSZUS", "DEXCAUS", "EXGEUS", "DEXUSEU",
     "DEXUSAL", "DEXUSNZ", "DEXSDUS", "DEXNOUS",
 ]  # fmt: skip
-# OECD Main Economic Indicators via FRED: 3-month interbank, call money, 10y government
+# publisher A's indicator set via FRED: 3-month interbank, call money, 10y government
 COUNTRIES = ["JP", "GB", "CH", "CA", "DE", "EZ", "AU", "NZ", "SE", "NO", "US"]
-OECD = (
+PUB_A = (
     [f"IR3TIB01{c}M156N" for c in COUNTRIES]
     + [f"IRSTCI01{c}M156N" for c in COUNTRIES]
     + [f"IRLTLT01{c}M156N" for c in COUNTRIES]
 )
-# IMF International Financial Statistics via FRED (monthly; fill the OECD short-rate gaps
+# publisher B's financial statistics via FRED (monthly; fill publisher A short-rate gaps
 # before the mid-1980s): discount rate, Treasury bill rate (money market INTMMR*: 404)
-IMF = [
+PUB_B = [
     f"{k}{c}M193N"
     for k in ("INTDSR", "INTGST")
     for c in ("JP", "GB", "CH", "CA", "DE", "AU", "NZ", "SE", "NO", "US")
@@ -81,8 +81,8 @@ COMMOD = [
     "PPIACO", "WPU01", "WPU012", "WPU0121", "WPU013", "WPU051", "WPU0531", "WPU0561",
     "WPU10", "WPU101", "WPU102", "WPU1022", "WTISPLC", "DCOILWTICO",
 ]  # fmt: skip
-# IMF Primary Commodity Prices via FRED (monthly averages, from 1990): cross-checks only
-IMF_PCPS = ["POILWTIUSDM", "PCOPPUSDM", "PWHEAMTUSDM", "PMAIZMTUSDM", "PNGASUSUSDM"]
+# publisher B's commodity prices via FRED (monthly averages, from 1990): cross-checks only
+PUB_B_PCPS = ["POILWTIUSDM", "PCOPPUSDM", "PWHEAMTUSDM", "PMAIZMTUSDM", "PNGASUSUSDM"]
 YAHOO_ETFS = ["FXE", "FXY", "FXB", "FXF", "FXC", "FXA"]
 
 
@@ -116,7 +116,7 @@ def _get(url: str, tries: int = 3) -> bytes:
 def plan() -> list[tuple[str, str]]:
     out = [
         (f"data-long-3/alfred/{VINTAGE}/{s}.csv", ALFRED.format(id=s, v=VINTAGE))
-        for s in RATES_US + FX + OECD + COMMOD + IMF + IMF_PCPS
+        for s in RATES_US + FX + PUB_A + COMMOD + PUB_B + PUB_B_PCPS
     ]
     out += [(f"data-long-3/yahoo/{SNAP}/{t}.json", YAHOO.format(t=t)) for t in YAHOO_ETFS]
     return out

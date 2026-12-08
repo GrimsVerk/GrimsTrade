@@ -105,9 +105,9 @@ URL: no page opened (EconBiz record returned an access-denied page).
 Western Asset Management blog, 2022-11-29.
 URL: https://www.westernasset.com/us/en/research/blog/when-diversification-fails-and-recovers-2022-11-29.cfm
 
-- Claim: in 2022 bonds fell nearly as much as stocks. A 60/40 of S&P 500 and the Bloomberg US Aggregate was down close to 20% year to date, "on course to be the deepest annual drawdown for this portfolio since 2008". Simultaneous 12-month declines in stocks and bonds happened in only four quarters since 1973 (2%).
+- Claim: in 2022 bonds fell nearly as much as stocks. A 60/40 of S&P 500 and the US aggregate bond index was down close to 20% year to date, "on course to be the deepest annual drawdown for this portfolio since 2008". Simultaneous 12-month declines in stocks and bonds happened in only four quarters since 1973 (2%).
 - Cause given: high and persistent inflation plus aggressive central-bank tightening (1994 cited as the other such regime).
-- Other 2022 reports seen only in search snippets `[not opened]`: the RPAR Risk Parity ETF fell more than 32% from its November 2021 high (Bloomberg via BNN); AQR's multi-asset fund returned -10.5% in 2022 (CAIA). An unverified site claimed about -22% for Bridgewater All Weather; I could not confirm it.
+- Other 2022 reports seen only in search snippets `[not opened]`: the RPAR Risk Parity ETF fell more than 32% from its November 2021 high (a news wire); AQR's multi-asset fund returned -10.5% in 2022 (CAIA). An unverified site claimed about -22% for Bridgewater All Weather; I could not confirm it.
 - Implication (my inference): risk parity assumes the bond leg hedges the equity leg. In an inflation shock that fails, and levered risk parity suffers most. Unlevered, our risk-parity book would have lost less than levered funds, but TLT (long duration, about -30% in 2022 `[from memory, unverified]`) would have been its largest weight among the ETFs. Any risk-parity test must include 2022 and report it separately; a backtest that starts in 2010 and ends in 2021 is the bond bull market only.
 
 ---

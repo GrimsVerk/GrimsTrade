@@ -3,7 +3,7 @@
 Lane `rail-1`, written 2026-12-02 ~12:00 UTC, **before any number on the tested series was
 computed** (no return, autocorrelation, fall count, rule position, Sharpe or episode). Seen so
 far: the first five levels of the file (1857-01 to 1857-05: 21.0, 20.6, 20.0, 19.4, 18.7, a
-glance at the raw format), its NBER documentation header, and e4-indep-1's note that the cached
+glance at the raw format), its publisher D documentation header, and e4-indep-1's note that the cached
 file has 168 monthly levels 1857-01 to 1870-12 with no gap. Research only: fake money, cached
 keyless data (no fetch), no change to the gym, the daily runner, the scoreboard, the workflows,
 the live strategies or the `own_vol_70` paper book. Train data only (everything before 1871).
@@ -23,13 +23,13 @@ US stock months.
 
 ## Data
 
-- NBER Macrohistory m11005a, "American railroad stock prices", F.R. Macaulay (1938), monthly
-  1857-01 to 1929-12, cached by e4-indep-1 at `<cache_root>/e4-indep-1/nber/m11005a.dat`
-  (fetched by script on 2026-11-25, before the robots.txt rule for data.nber.org was noticed;
-  **no new fetch**: data.nber.org disallows scripts). Used: levels 1857-01 to 1870-12 only (168
+- publisher D m11005a, "American railroad stock prices", F.R. Macaulay (1938), monthly
+  1857-01 to 1929-12, cached by e4-indep-1 at `<cache_root>/e4-indep-1/<P15 folder>/m11005a.dat`
+  (fetched by script on 2026-11-25, before the robots.txt rule for publisher D's data host was noticed;
+  **no new fetch**: publisher D's data host disallows scripts). Used: levels 1857-01 to 1870-12 only (168
   levels, 167 monthly returns).
 - **What the series is.** An index (not individual stocks): per-share value weighted by
-  shares outstanding (NBER doc), about 25 railroads early rising to about 50 later, all
+  shares outstanding (publisher D doc), about 25 railroads early rising to about 50 later, all
   railroads with actively traded stocks, mostly Northeast and mid-Atlantic (Schwert 1990, NBER
   WP 2985, section 2.2, cached OCR by survey-9). **Prices only, no dividends** (Macaulay did not
   measure dividends; railroad dividends were large, so the price index understates holding's
@@ -47,7 +47,7 @@ US stock months.
 - **No overlap.** No scored series covers US stocks before 1871: Shiller/Cowles from 1871
   (e4-indep-1, ownvol-indep-1, stale-checks-1 from 1885), JST US from 1871 (insure-1870-1),
   `datawide2.SEEN[("stock", "USA")] = [(1871, 2025)]`. data-wide-2 counted falls (no rule) on
-  the Yale NYSE series 1815-1870, which this lane does not read. Literature: Zakamulin and
+  the P1 NYSE series 1815-1870, which this lane does not read. Literature: Zakamulin and
   Giner (2022) ran TSMOM on a US monthly composite from 1857 (survey-9 row 12), so these years
   are not unseen by the trend literature, only by this project. Prior knowledge of the writer:
   the broad history (1857 panic, the 1861 outbreak of war, the 1864 gold peak, 1869 "Black
@@ -94,7 +94,7 @@ US stock months.
   `pooled_of` / `reading`. d = Sharpe(own-vol) - Sharpe(`tsmom12`) per market; D = equal-weight
   mean over markets; SE from the joint circular 12-month block bootstrap of calendar months
   (2,000 draws, seed 0).
-- Railroad spec: `Spec("US", "P4", "nber:m11005a", 1, None, 1870-12)`. **Gap g = 1**
+- Railroad spec: `Spec("US", "P4", "p15:m11005a", 1, None, 1870-12)`. **Gap g = 1**
   (e4-indep-1's convention: 1 for time-averaged or undated observations; Schwert's evidence
   says averaged). 167 returns, about 154 scored months; sizing starts after 36 + 24 + g scored
   months, so about 93 sized months (60%).
@@ -134,8 +134,8 @@ The card's before-scoring step (lag-1 acf of the series) stopped the lane. The c
 m11005a has a lag-1 acf of **+0.961** (lag 2 +0.911; 166 pairs) and a monthly sd of log changes
 of 0.017, the same in 1871-1900 (+0.964) and 1901-1929 (+0.970); over 1871-1925 its monthly
 changes correlate only 0.45 with Shiller's (whose sd is 0.033). Its levels move in smooth runs
-(1857: 21.0, 20.6, 20.0, 19.4, 18.7, ... 15.7; the 1857 panic is a gentle slide). The NBER doc
-cites Macaulay's "The Smoothing of Time Series" (1931), and the NBER chapter XI index lists a
+(1857: 21.0, 20.6, 20.0, 19.4, 18.7, ... 15.7; the 1857 panic is a gentle slide). The publisher D doc
+cites Macaulay's "The Smoothing of Time Series" (1931), and publisher D chapter XI index lists a
 separate raw series **m11005, 01/1855-07/1914, 12/1914-01/1937**, while m11005a stops in 1929.
 So m11005a is Macaulay's smoothed (graduated) curve, not the index Schwert (1990) describes
 (lag-1 acf .40, sd .05 in 1857-1862). A two-sided smoother puts later prices into each month:
@@ -144,14 +144,14 @@ the m11005a levels 1857-01 to 1862-12 and the statistics above; no rule position
 count or Sharpe.
 
 What changes for the next lane (when m11005 is downloaded by hand; nothing else changes): the
-deciding series is **m11005**, read from `<cache_root>/e4-indep-1/nber/m11005.dat`, levels from
-its first month (01/1855 per the NBER index; Schwert dates Macaulay's index from 1857, so the
+deciding series is **m11005**, read from `<cache_root>/e4-indep-1/<P15 folder>/m11005.dat`, levels from
+its first month (01/1855 per publisher D index; Schwert dates Macaulay's index from 1857, so the
 next lane must read `docs/m11005.txt` and use only the months that are Macaulay's index) to
 1870-12. `lib/rail1.py` refuses any series whose lag-1 acf is 0.80 or more (`check_raw`).
 
 ## Addendum 2 (2026-12-08, lane rail-2, before any number on the raw file)
 
 The raw m11005 is now cached (hand download). The carded tests are run as written by lane
-`rail-2`; the only changes (FIRST_YM 1857-01 from the NBER doc, the file pinned in
+`rail-2`; the only changes (FIRST_YM 1857-01 from publisher D doc, the file pinned in
 `snaps.py`, the railroad `Spec`s starting at 1857-02) are listed in
 [`cards/rail-2.md`](rail-2.md).

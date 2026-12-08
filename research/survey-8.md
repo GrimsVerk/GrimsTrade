@@ -46,7 +46,7 @@ cross-asset momentum (bond-to-stock lead-lag; `xtsmom` dead, survey-3); Goyal-We
 2024 (survey-2026-11 item 14); Kelly-Malamud-Zhou and Nagel's reply (survey-2026-11 items 22,
 23); Etula et al. "dash for cash" (survey-2026-11 E3); Greenwood-Vayanos duration supply
 (wide-12 D4); Cieslak-Morse-Vissing-Jorgensen (`fomc-cycle`); GPR index (W25); foreign official
-custody flows (W23); COT hedging pressure (W22); Z.1 margin receivables (W33); ICI fund flows,
+custody flows (W23); COT hedging pressure (W22); Z.1 margin receivables (W33); P7 fund flows,
 ETF shares outstanding, FINRA margin debt (filtered F2 by `data-wide-1.md`); EPU daily
 (`data-wide-1.md` row 5, scored 3, "heavily studied, fails unseen"); news-implied volatility
 (wide-15 X10, filtered); the Fed balance sheet, M2, credit spread, curve inversion, real rate,
@@ -281,7 +281,7 @@ vintages are used, so any card here must use vintages or the second lag, as Melo
   the same paper opened.
 - `biopen.bi.no` (AMP's open-access copy): DNS lookup failed from this machine.
 - `www.wu.ac.at` (Jeanneret-Sokolovski PDF): TLS error on a plain script fetch.
-- The fetch tool returns binary PDF for EDHEC, Manela's slides and NBER; text came from a
+- The fetch tool returns binary PDF for EDHEC, Manela's slides and publisher D; text came from a
   local `pdftotext` of the saved file.
 - Paywalled: RFS, JF, Management Science, QJE, JFE publisher pages. SSRN not tried (earlier
   surveys record 403).
@@ -300,7 +300,7 @@ vintages are used, so any card here must use vintages or the second lag, as Melo
 | 6 | `dealer-treasury-position` | I6 (JFE 2023) | pass | with controls | `yield-curve`, `ts-carry` (the term spread with a minus sign) | NY Fed dealer positions, weekly | 2023- | no | dead (overlap) |
 | 7 | `rebalance-threshold` | R1 (NBER 2025/2026) | calendar part **fails** | threshold part **fails** | `rebalance-pressure`, `month-end-*` (dead) | SPY, TLT daily | 2023- | no (one-day effect, weekly book) | dead (filters, overlap) |
 | 8 | `gold-platinum` | L1 (JFE 2019; IJMF 2021) | pass | pass with controls (SPY); fail (GLD) | `oil` (dead) | platinum history not keyless before recent decades | about 2019-2025 | no (one global dose) | dead on power |
-| 9 | `commodity-currency` | L2 (WP 2023; MS 2025) | pass | pass with controls | none | commodity export prices (IMF); FX from data-long-4 | post-2021 | not applicable to the six; B7 | parked |
+| 9 | `commodity-currency` | L2 (WP 2023; MS 2025) | pass | pass with controls | none | commodity export prices (publisher B); FX from data-long-4 | post-2021 | not applicable to the six; B7 | parked |
 | 10 | `ml-macro-bonds` | M2 (RFS 2021 + corrigendum) | pass | fail (forward rates) / pass (macro) | `ml-*`, `slow-1`, `y10` (dead) | FRED-MD vintages `[memory]` | post-2016 | no (single TLT signal) | dead on power |
 | 11 | `principal-portfolios` | L3 (JF 2023) | pass | fail | `xtsmom`, `contagion-catchup`, `transfer-entropy`, `spillover` (dead) | yes | - | no | dead (overlap) |
 

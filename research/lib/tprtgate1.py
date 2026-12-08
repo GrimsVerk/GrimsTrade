@@ -191,7 +191,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     say()
     say(
         "| Country | RT TP10 | months abs RT > 5 pp | RT mean / SD (pp) | FS mean / SD | "
-        "dose D | bond excess (OECD) | gate rows |"
+        "dose D | bond excess (publisher A) | gate rows |"
     )
     say("|---|---|---:|---|---|---|---|---:|")
     for c in PANEL:

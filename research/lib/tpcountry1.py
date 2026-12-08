@@ -1,9 +1,9 @@
 """Lane tp-country-1: calibration of W78's seen single-country cells (card pushed before any
 number: research/cards/tp-country-1.md). Descriptive, no gate, no count change.
 
-W78's per-country cell: local OECD 10-year excess over the 3-month rate summed over m+3 .. m+14
-on the country's own real-time ACM TP10 level, c12 + c36 on local excess, constant, NW 18
-(`inflmemxc1.fit` on one country). Nulls that keep outcome, controls and rows and replace the
+W78's per-country cell: local publisher A 10-year excess over the 3-month rate summed over
+m+3 .. m+14 on the country's own real-time ACM TP10 level, c12 + c36 on local excess, constant,
+NW 18 (`inflmemxc1.fit` on one country). Nulls that keep outcome, controls and rows and replace the
 dose: (a) own IAAFT, (b) shifted calendars with clean offsets (linear, circular), (c) a joint
 shared-phase null of the four doses for the max over four countries.
 

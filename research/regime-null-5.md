@@ -119,8 +119,8 @@ record's data line): sizing it would need re-sourced inputs first.
 | W89 | wide-56 | monthly, 448, 1985-12..2023-03 | 0.915 | **in** | no (Treasury TIC) |
 | W90 | wide-55 | monthly, 608, 1975-01..2025-08 | 0.983 | **in** | yes (DGS10, ALFRED CPI) |
 | W91 | wide-55 | weekly, 1,084, 2004-12..2025-09 | 1.000 | **in** | no (H.4.1 file, MSPD) |
-| W93 | wide-57 | weekly, 1,652, 1994-02..2025-09 | 0.972 | **in** | no (Cboe VIX) |
-| W95 | wide-58 | monthly, 608, 1975-01..2025-08 | 0.968 | **in** | no (IMF IL) |
+| W93 | wide-57 | weekly, 1,652, 1994-02..2025-09 | 0.972 | **in** | no (P10 VIX) |
+| W95 | wide-58 | monthly, 608, 1975-01..2025-08 | 0.968 | **in** | no (publisher B gold) |
 | W96 | wide-58 | monthly, 577, 1977-08..2025-08 | 0.960 | **in** | yes (A576RC1, PCE) |
 | W97 | wide-59 | monthly, 944, 1947-01..2025-08 | 0.996 | **in** | yes (BEA annual via FRED) |
 | W98 | wide-59 | monthly, 529, 1981-08..2025-08 | 0.991 | **in** | no (Philadelphia Fed RTDSM) |

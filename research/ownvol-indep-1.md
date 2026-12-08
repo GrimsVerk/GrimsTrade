@@ -50,9 +50,9 @@ four markets (N5's upper bound, +0.052, points the same way). Own-vol wins in 2 
 | Market | Years | `tsmom12` Sharpe | own-vol Sharpe | d | Mean share |
 |---|---:|---:|---:|---:|---:|
 | US (Shiller, g 1) | 55.3 | +0.412 | +0.329 | -0.083 | 0.59 |
-| GB (NBER, g 0) | 50.8 | +0.394 | +0.442 | +0.048 | 0.76 |
-| DE (NBER, g 1) | 42.8 | +0.541 | +0.533 | -0.009 | 0.86 |
-| FR (NBER, g 0 / 1) | 21.8 | +0.355 | +0.370 | +0.015 | 0.64 |
+| GB (publisher D, g 0) | 50.8 | +0.394 | +0.442 | +0.048 | 0.76 |
+| DE (publisher D, g 1) | 42.8 | +0.541 | +0.533 | -0.009 | 0.86 |
+| FR (publisher D, g 0 / 1) | 21.8 | +0.355 | +0.370 | +0.015 | 0.64 |
 | **P4 (deciding)** | 171 | | | **-0.007** (SE 0.021, z -0.34, upper +0.028) | |
 
 `tsmom12`'s Sharpes equal e4-indep-1's to three decimals (same data and code: a consistency
@@ -102,6 +102,6 @@ e4-indep-1 logged them), 18 `robustness` per market and rule (P4 4 x 2, N5 5 x 2
   the monthly form gave +0.022 on pooled-2's 10 monthly markets (#159: nine foreign
   government bonds and FX-EUR, a non-stock set), so the form alone does not erase the effect
   there, but it is a stated deviation, not tested here.
-- **What is left.** e4-indep-1's list: a US-only pool before 1871 (NBER railroads, cached),
-  GIP NYSE 1815-1925 (not checked), and Yale ICF data (owner decision on its terms pending,
+- **What is left.** e4-indep-1's list: a US-only pool before 1871 (publisher D railroads, cached),
+  GIP NYSE 1815-1925 (not checked), and P1 data (owner decision on its terms pending,
   data-wide-2). Clean independent stock data for own-vol are otherwise spent.
