@@ -45,12 +45,24 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
+2. Market-data account (data-exit-1, PR #398). **Do not set the secrets yet: switch on only
+   after #398 AND the licence fix for published state are merged** (the lead says when; today's
+   `state/portfolio.json` and reports would publish numbers that recalculate the source's
+   closes, which its licence and the rule "downloaded data never goes on GitHub" forbid). Then:
+   open the private market-data account (see the private registry: which one, the sign-up
+   steps; free, no funding, no paid plan) and generate its API key (a key id and a secret key,
+   shown together, the secret only once). In GrimsVerk/GrimsTrade, Settings > Secrets and
+   variables > Actions > New repository secret, twice: `MARKETDATA_API_KEY` = `<key id>:<secret
+   key>` (joined by one colon, no spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in
+   the private registry. Nothing else to set. Why: the keyless ETF source disallows scripts and
+   its terms forbid the database the record builds; with the secrets set, the daily job takes
+   ETF bars, distributions and ETF hours from private data source P2 (`docs/data-sources.md`,
+   "The runner's data path") and keeps downloaded numbers off `paper-trail`.
 
 Not on this list (owner rulings of 2026-12-07, `docs/DECISIONS.md`): the Yale ICF terms
 (accepted), the contact for hosts that require one (a project address in the private folder;
 no owner action left), and sites that refuse scripts (fetched by the CoS browser agent where
-the terms allow). A lane adds an entry here only when it needs the owner's hands, for example
-data-exit-1 if its Yahoo exit design needs a new account or an Actions secret.
+the terms allow). A lane adds an entry here only when it needs the owner's hands.
 
 ## Fetch list for the CoS browser agent
 
@@ -1721,6 +1733,47 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     answer wide-50's F2 and stale-base-level points).
   - WIDER (inputs-map-1, queue 5): `news-uncertainty-count` (BBD core terms on cached American
     Stories 1925-1963; W34 already seen on the same corpus).
+- DONE data-exit-1 (engineering, PR #398; design note `docs/data-sources.md`, "The runner's data
+  path"; no try logged, counts unchanged): a dormant licensed data path behind the Actions secret
+  `MARKETDATA_API_KEY` (endpoints in `MARKETDATA_API_CONFIG`). With it: ETF daily bars
+  (consolidated, split-adjusted), distributions (per unit, ex-date) and ETF hours from private data
+  source P2's free tier (`marketdata.py`; credentials only as unredirected request headers; source
+  id `p2`); crypto from the exchanges as before; the bill rate from the Treasury and H.15 (#395); no
+  keyless ETF source. Downloaded numbers leave `paper-trail` from the switch day: bars, dividends
+  and revisions go to a private Actions cache (`record-private-*`), the branch gets per-line HMAC
+  digests (`publish.py` overlay / split / guard; the run refuses a store that does not match; the
+  commit waits until GitHub confirms the store was saved), decision lines drop `prices`. Six
+  vendors' free tiers compared (private registry); issuer distribution files ruled out. Without the
+  secret: dry run byte-identical to `main`. The owner's ask is item 2 of "Needs the owner's hands".
+  - AGENTS (land order): #395 (eng-runner-1) landed first and `main` is merged into #398 (review
+    2026-12-08: the rate's switch dropped, #395's Treasury + H.15 path serves both modes). #403
+    (eng-divwire-1) conflicts with #398 in `run_daily.py` (the `_dividends`/`_rates` calls; keep
+    both: #398's `key, now` arguments plus #403's `_corrections` and `_distribution_check`), and
+    its new log lines need the no-downloaded-numbers rule below. Merge under the runner merge rule.
+  - AGENTS (first run with the secrets): check that P2 serves its consolidated feed to a free
+    account (one P2 page says single-exchange only, another that consolidated history is free once
+    15 min old). If refused, the ETF fetch fails loudly (no single-exchange fallback): then switch
+    to the runner-up vendor (private registry; same secrets).
+  - REQUIRED BEFORE THE SECRETS ARE SET (review of #398, 2026-12-08; a lane, then the owner's
+    switch), required by P2's licence (derived data that can recalculate its data is its data,
+    "regardless of form, delay, aggregation", so a delay fixes nothing) AND by the owner rule
+    "downloaded data never goes on GitHub". In private mode (a) `state/portfolio.json` must not
+    publish cash, units or equity (buy_hold_spy's (equity - cash) / units is the stored close,
+    shown exactly in the review's dry run; cash/units changes give fill prices = opens; cash jumps
+    give distributions); (b) the reports must not publish daily USD equity or returns of any book
+    (with the units already public, buy_hold_spy's whole-dollar equity gives each close to about
+    5 cents; books with known weights give the other assets): keep them in the private store and
+    publish only coarse aggregates at a slow cadence (the lead decides which); the same for the
+    crypto books; (c) messages that quote downloaded numbers, in `ledger/problems.jsonl` AND in the
+    public Actions log: `data.append` jump (open, previous close), `append_dividends` (amount,
+    previous close), `reconcile` fill price, and (since #403) the `corrections.apply_dividends`
+    outcome "a row for that day exists (amount ...)" in the corrections ledger and the log; (d) a
+    rule in DECISIONS: no P2 data (private store, ETF hours) ever feeds the RL/ML work (its
+    licence bars training or evaluating any AI tool);
+    (e) read P2's product terms (private registry), not read yet; (f) the licence's deletion duty
+    on termination clashes with "never delete data": owner's call before any termination.
+  - DEEPER (private mode): build the store-rebuild correction (refetch, keep lines whose digests
+    match); until then a lost store (7 days without a run) stops the record.
 
 - DONE summary-27 (summary lane; branch `summary-27`, PR #404): folded #378 regime-null-3,
   #384 eng-divcheck-3, #385 tally-joint-1, #386 trend-dgp-1, #387 wide-59, #390 wide-61, #391 wide-60,
@@ -2323,6 +2376,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     fixed at a date; use forward shifts beyond the true window or same-weekday draws.
   - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
     shifts); expect a null.~~ Closed by the lead's call (class closed).
+
+- DONE recount-1 (reconciliation, no try; `research/gate-null.md` "Current counts (recount-1,
+  2026-12-08)", one `note` row in `research/tries.md`): the count statements written by #405,
+  #410-#413, #416, #418-#421, #423 and #424 against the main each saw are superseded by one
+  recount on main 141ad1c3, using the lead's calls as written in each record: **141 mechanisms,
+  30 tested by a strategy, none passed; 111 gates; seven kill-only passes, six killed by their
+  replications, W111 open (pending R111); bar 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** N
+  for a new pick: 1,236 by the register's rule (search rows not counted), 1,484 with the search
+  rows at their stated N as accepted for osap-bar-1 (+208) and aqr-century-bar-1 (+40); N_eff
+  560 / 673, z 4.73 / 4.79. Every earlier count line of 2026-12-08 in this section (e.g. 140 /
+  106, 140 / 107, 138 / 105) is stale; quote these numbers.
+  - Card vs lead disagreements (lead's call used): W103 (card new; W24's), R106 (card no gate;
+    one gate), W111 (card new; W27's).
+  - For summary-28: regenerate `BAR.md` (main shows N 1,189 from 00:30) and fold the counts.
+  - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
+    duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
+    also dedup lines that git merges duplicated, or a test could flag a repeated note row.
 
 - DONE fred-resource-1 (data compliance, PR #414, builds on #406; `research/fred-resource-1.md`,
   manifest `research/fred-resource-1-manifest.csv`; no try row, counts unchanged): 67 FRED ids
