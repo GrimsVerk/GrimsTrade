@@ -2062,6 +2062,27 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     diversified styles on tradable series against the repo's own `tsmom12`, measured
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
+- DONE p1-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399 (merged);
+  `research/p1-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (private dataset P1,
+  Railways, Banks, Misc ordinary shares; 20 equal-weighted sector indices, 39 segments; the pool's
+  own calendar at d = 25%: 27 falls in 10 clusters). **"Holds only as lower exposure"**: 10 of 10
+  clusters and 27 of 27 falls lost less (S 0.59 against 0.32 fixed); the per-fall timing gap
+  beats AR1/BB worlds (p 0.010 / 0.018) but the carded cluster-level gap does not (p 0.093 /
+  0.108). Fragile both ways (d = 20%: timing; price only and medians: clearly exposure only).
+  P1's government-stocks section is not equity; P1's cleaned type table is cut at
+  Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
+  No count change proposed (13 insure-check rows, 1 note).
+  - Desktop lead 2026-12-07: SUMMARY wording for the next summary lane: "London equities
+    1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing beats
+    autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown." Follow-ups
+    queued in this order (1, then 2); preference shares and debentures noted only.
+  - DEEPER (p1-stocks-1), queued 1: the stale-price check of the P1 equity index (a
+    stale-price-robust index, securities traded in the month only), carded before any return.
+  - DEEPER (p1-stocks-1), queued 2: `own_vol_70` / rule X on the P1 equity pool with #231's
+    design (the last unspent pre-1927 own-vol stock sample), after queued 1.
+  - Noted only (not queued): the same card on P1 preference shares and debentures.
+  - Data (CoS browser agent, optional): a complete copy of P1's type table would replace the
+    keyword equity filter for Misc.
 
 - **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
   rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
