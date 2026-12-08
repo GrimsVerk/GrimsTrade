@@ -24,11 +24,12 @@ def m() -> ModuleType:
     return mod
 
 
-def _write(root: Path, sid: str, vals: dict[tuple[int, int], float]) -> None:
-    d = root / "e4-indep-1" / "nber"
-    d.mkdir(parents=True, exist_ok=True)
+def _write(root: Path, sid: str, vals: dict[tuple[int, int], float], folder: str) -> None:
     lines = [f"{y} {mo:4d} {v:.4f}" for (y, mo), v in sorted(vals.items())]
-    (d / f"{sid}.dat").write_text("\n".join(lines) + "\n", encoding="latin-1")
+    for sub in (folder, "e4-indep-1/nber"):  # the pinned hand download and its twin
+        d = root / sub
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{sid}.dat").write_text("\n".join(lines) + "\n", encoding="latin-1")
 
 
 def _months(y0: int, y1: int) -> list[tuple[int, int]]:
@@ -43,19 +44,29 @@ def test_missing_file_asks_for_a_manual_download(m: ModuleType, tmp_path: Path) 
 def test_raw_series_is_cut_at_1870_12(m: ModuleType, tmp_path: Path) -> None:
     # alternating up/down months: strongly negative lag-1 acf, clearly not smoothed
     vals = {ym: 20.0 * (1.05 if i % 2 else 1.0) for i, ym in enumerate(_months(1855, 1872))}
-    _write(tmp_path, m.SID, vals)
-    lev = m.levels(tmp_path)
+    _write(tmp_path, m.SID, vals, m.snaps.MANUAL_NBER_PIN)
+    lev = m.levels(tmp_path, sha=None)
     assert max(lev) == m.iu.ym(1870, 12)
-    assert min(lev) == m.iu.ym(1855, 1)
-    assert len(lev) == 16 * 12
+    assert min(lev) == m.iu.ym(1857, 1)  # FIRST_YM: 1855-1856 are an unreliable splice
+    assert len(lev) == 14 * 12
+
+
+def test_copies_that_differ_are_refused(m: ModuleType, tmp_path: Path) -> None:
+    vals = {ym: 20.0 * (1.05 if i % 2 else 1.0) for i, ym in enumerate(_months(1855, 1872))}
+    _write(tmp_path, m.SID, vals, m.snaps.MANUAL_NBER_PIN)
+    with pytest.raises(ValueError, match="sha256"):
+        m.levels(tmp_path)  # the pinned digest is the real file's
+    (tmp_path / "e4-indep-1" / "nber" / f"{m.SID}.dat").write_text("1857    1 1.0\n")
+    with pytest.raises(ValueError, match="differ"):
+        m.levels(tmp_path, sha=None)
 
 
 def test_smoothed_series_is_refused(m: ModuleType, tmp_path: Path) -> None:
     # a slow smooth wave, like Macaulay's graduated curve (m11005a): lag-1 acf near 1
     vals = {ym: 20.0 * math.exp(0.2 * math.sin(i / 10)) for i, ym in enumerate(_months(1857, 1870))}
-    _write(tmp_path, m.SID, vals)
+    _write(tmp_path, m.SID, vals, m.snaps.MANUAL_NBER_PIN)
     with pytest.raises(ValueError, match="smoothed"):
-        m.levels(tmp_path)
+        m.levels(tmp_path, sha=None)
 
 
 def test_pooled_count_adds_the_uk_falls(m: ModuleType) -> None:
