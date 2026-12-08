@@ -144,3 +144,15 @@ def test_the_private_files_are_the_ones_with_vendor_numbers() -> None:
             "data/revisions.jsonl"} <= names  # fmt: skip
     assert "data/rates.csv" not in names  # US Treasury: public domain
     assert "ledger/decisions.jsonl" not in names
+
+
+def test_the_daily_check_refuses_a_digest_file_that_shrank(trail: Path, tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    from grimstrade import ledger, run_daily
+
+    store = tmp_path / "private"
+    stored_one_day(trail, store)
+    (trail / publish.digest_path(BARS)).write_text("")
+    with pytest.raises(ledger.LedgerTampered, match="digests"):
+        run_daily.check_record(trail, datetime(2026, 12, 8, 3, 45, tzinfo=UTC))

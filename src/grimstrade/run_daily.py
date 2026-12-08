@@ -33,6 +33,7 @@ from grimstrade import (
     intraday,
     ledger,
     marketdata,
+    publish,
     rates,
     reconcile,
     report,
@@ -62,7 +63,9 @@ def check_record(root: Path, now: datetime) -> None:
     ledger.check_history(root, now)
     bars = [data.bars_path(root, sym).relative_to(root) for sym in data.UNIVERSE]
     record = (data.REVISIONS, data.SOURCES_LOG, data.DIVIDENDS, rates.RATES)
-    for rel in (*ledger.APPEND_ONLY, *bars, *record):
+    # The digests of the private record files (data-exit-1; none exist without the secret).
+    digests = sorted(p.relative_to(root) for p in (root / publish.DIGESTS).glob("*.sha256"))
+    for rel in (*ledger.APPEND_ONLY, *bars, *record, *digests):
         ledger.refuse_links(root, rel)
         ledger.check_append_only(root / rel)
     for name in WRITTEN_EACH_RUN:  # a link here would swallow what the run writes
