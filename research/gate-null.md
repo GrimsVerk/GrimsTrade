@@ -1860,3 +1860,9 @@ W111. Review re-ran R111 from cache: identical output.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | W113 `survey-mfg` (survey-mfg-1, counted under W36's mechanism with W104, lead's call; +1 gate, no new mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (both gating, acf1 0.907; phase shown) | not used (earlier only) | t +0.67 (predicted < 0), rank 28 of 41; surrogate rank 27 | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
+
+## R114, replication of W114 `consumer-confidence-xc` (sentiment-eu-rep-1, #480, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| R114, replication of W114 (sentiment-eu-rep-1, `cards/sentiment-eu-rep-1.md`; W114's design frozen on 16 EC survey countries W114 and the paper never used, JKP USD returns, four controls; one gate, no new mechanism, the lead decides) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, gating kill); rule (b) on the cross-country means (does not act) | not used (earlier only) | t -2.10 (predicted < 0), b -0.36 % a month per SD, rank 1 of 41; joint-null percentile 5.8% (5% quantile -2.15, 95% abs t 2.42) | no: misses the #284 kill condition; **W114 dead**, killed by its replication |

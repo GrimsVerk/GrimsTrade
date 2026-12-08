@@ -852,7 +852,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
   the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
   - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
-- IN PROGRESS 2026-12-08 sentiment-eu-rep-1: R114, mandatory replication of W114 (consumer confidence -> lower 12-month country returns) on EC survey countries W114 did not use; branch sentiment-eu-rep-1
+- DONE sentiment-eu-rep-1 (DEEPER, PR #480; `research/sentiment-eu-rep-1.md`): R114, the mandatory
+  replication of W114 (consumer confidence before lower 12-month country returns), W114's design frozen on
+  16 EC survey countries W114 and the paper never used (JKP USD returns, four controls, no dividend yield).
+  **Fails: W114 is dead.** b -0.36 % a month per SD (W114 -0.44), DK t -2.10, rank 1 of 41, but the
+  joint-null percentile is 5.8% (kill condition 4 missed). Effective N about 51 country-years. Bridge: W114's
+  own countries through the same JKP/four-control changes still give t -4.24, so the countries, not the
+  deviations, make the gap. One gate, no mechanism (lead's call); gate-null row only, no count section.
+  - No follow-ups on W114. WIDER (unchanged): the EC industry confidence indicator as its own gate.
 
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
