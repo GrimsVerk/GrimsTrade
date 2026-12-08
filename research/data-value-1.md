@@ -158,4 +158,6 @@ which case it inherits the power of the century-long rows (D) rather than of the
 - The table ranks classes; it does not predict any one test, and "what we already have" is the
   records' summary, not an audit of the cache.
 
-Counts unchanged: 135 mechanisms / 96 gates / bar 0.10 / 135 = 0.00074. Tries: one `note` row.
+Counts unchanged by this lane. The card and run used main's 135 mechanisms (bar 0.00074, z 3.178);
+main has since moved to 137 mechanisms / 100 gates / bar 0.10 / 137 = 0.00073 (z 3.183): every
+mechanism-bar chance above moves by less than 0.002, no label or rank changes. Tries: one `note` row.

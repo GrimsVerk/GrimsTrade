@@ -25,12 +25,12 @@ import gatenull2 as g2  # noqa: E402
 import parkedgates1_events as pe  # noqa: E402
 import wide17_events as e17  # noqa: E402
 import wide26_events as ev  # noqa: E402
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, PARKED_GATES_CLIMDIV_PIN  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
 LAST = 2025 * 12 + 9  # 2025-10: nothing later is read
-PDSI_FILE = "parked-gates-1/climdiv/2026-11-25/climdiv-pdsist-v1.0.0-20261105"
+PDSI_FILE = f"{PARKED_GATES_CLIMDIV_PIN}/climdiv-pdsist-v1.0.0-20261105"
 IND_FILE = "wide-26/french/2026-11-25/49_Industry_Portfolios_CSV.zip"
 FAC_FILE = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 GATE = (1960 * 12, 2025 * 12 + 6)  # dose months 1960-01 .. 2025-07

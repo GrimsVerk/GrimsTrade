@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import macro  # noqa: E402
+from snaps import TREASURY_DTS_PIN  # noqa: E402
 
 CUT = date(2025, 11, 10)
 TGA = {
@@ -37,7 +38,7 @@ def num(x: object) -> float | None:
 
 
 def main() -> None:
-    src = macro.cache_root() / "treasury" / "dts-2026-11-18"
+    src = macro.cache_root() / TREASURY_DTS_PIN
     tga: dict[date, float] = {}
     ttl: dict[date, float] = {}
     for p in sorted(src.glob("ocb-p*.json")):

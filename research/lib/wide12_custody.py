@@ -25,6 +25,7 @@ import harness  # noqa: E402
 import macro  # noqa: E402
 import wide11_events as w11  # noqa: E402
 import wide12_events as ev  # noqa: E402
+from snaps import FED_H41_PIN  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "results" / "custody-selling.md"
 DRY = bool(os.environ.get("DRY"))
@@ -44,7 +45,7 @@ def week_of(d: date) -> int:
 
 
 def main() -> None:
-    h = ev.read_h41(macro.cache_root() / "fed-ddp" / "h41-2026-11-19" / "H41.zip", ev.SERIES, LAST)
+    h = ev.read_h41(macro.cache_root() / FED_H41_PIN / "H41.zip", ev.SERIES, LAST)
     f = ev.flows(h)
     z = w11.zscores(f)
     hist = harness.load_history("train", syms=GATE_ASSETS + SHOWN)

@@ -18,9 +18,9 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-
 import long_bond as lb  # noqa: E402
 import long_gold as lg  # noqa: E402
+from snaps import DAMODARAN_PIN  # noqa: E402
 
 FIRST, LAST = 1928, 2024
 OUT = lb.RESEARCH / "results" / "data-long-2-crosscheck.md"
@@ -28,7 +28,7 @@ OUT = lb.RESEARCH / "results" / "data-long-2-crosscheck.md"
 
 def damodaran(path: Path | None = None) -> dict[int, tuple[float, float]]:
     """Year -> (10y T-bond TR, gold return) from sheet "Returns by year"."""
-    path = path or lg.cache_root() / "damodaran" / "2026-11-18" / "histretSP.xls"
+    path = path or lg.cache_root() / DAMODARAN_PIN / "histretSP.xls"
     xlrd: Any = importlib.import_module("xlrd")
     sh = xlrd.open_workbook(str(path)).sheet_by_name("Returns by year")
     rows = [sh.row_values(i) for i in range(sh.nrows)]
