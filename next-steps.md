@@ -848,7 +848,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 cfo-survey-1: answer F2 for the CFO Survey expected-return dose (survey dates before 2020 from primary documents), then card and gate if F2 can be met; branch cfo-survey-1
+- DONE cfo-survey-1 (2026-12-08, PR #462; `research/cfo-survey-1.md`, card `cards/cfo-survey-1.md`):
+  F2 answered first: met **with controls** (CFO expectations follow the past year, t +2.77, so c12/c1/rv
+  stay) and the waves can be dated from the survey's own documents at monthly resolution (65 of 97 by a
+  dated release, 23 by the archive's release month plus one month, 9 pre-2004 by a fallback; no stale
+  base level: the answer is a percent). Gate `cfo-survey` (W number to assign): one-year expected S&P 500
+  return before Mkt-RF over the next 12 months, rows 2012-02..2024-08 (after Greenwood-Shleifer): b < 0,
+  t -3.21, shifted rank 1/41, phase surrogates 4/41 (gating): **FAIL**. Greenwood-Shleifer's own years
+  t +0.73; all rows t -1.51. Proposed +1 gate, +1 mechanism (reviewer option: under W45/W34).
+  - DEEPER (optional, no re-gating): exact release days 2014Q3-2019Q4 from Duke's dated news pages
+    (robots and terms first), a dating audit only.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
