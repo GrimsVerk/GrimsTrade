@@ -22,6 +22,11 @@ SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 CBOE_PIN = "cboe/2026-11-12"  # Cboe index histories (VIX, ...)
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
+# data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
+DW3_OSAP_PIN = "data-wide-3/osap/2026-12-08"  # Open Source Asset Pricing, release 2026.10
+DW3_JKP_PIN = "data-wide-3/jkp/2026-12-08"  # Jensen-Kelly-Pedersen global factor returns
+DW3_AQR_PIN = "data-wide-3/aqr/2026-12-08"  # AQR data library sets not cached before
+DW3_GLOBALQ_PIN = "data-wide-3/globalq/2026-12-08"  # Hou-Xue-Zhang q5 factors
 # Other shared top-level folders pinned by date (eng-pins-2).
 PHILLY_SPF_PIN = "philly-spf/2026-11-19"  # Survey of Professional Forecasters (Dispersion_1.xlsx)
 FED_H41_PIN = "fed-ddp/h41-2026-11-19"  # Fed DDP H.4.1 release (H41.zip)
