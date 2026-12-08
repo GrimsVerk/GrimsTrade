@@ -226,7 +226,7 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,781 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,787 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,448 (1,188 selectable tries, 248 from six `search` rows, 12 live books), worth
@@ -487,6 +487,91 @@ listed under "Still open".
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-08 (desktop lead, late afternoon, #425, #436, #441, #443-#448)
+
+In plain words: no new test of an idea was run, so nothing passed or failed for the first time.
+One lane re-ran three old gates (W81, W90, W100) on data taken straight from their publishers
+instead of the retired data aggregator (P8): all three give the same answer as before (fail).
+The rest was data and housekeeping: a survey of long histories of non-price inputs, the Lisbon
+stock-exchange files 1900-2013 found, downloaded and described, a guard test that stops
+downloaded data from entering the repo, the daily runner's market data moved off GitHub, and
+the remaining private source names and series codes replaced by plain-words labels.
+
+The desktop lead merged nine PRs after summary-28 (#440): #425, #436, #441, #443, #444 (the
+one-commit copy of #427), #445 (the copy of #442), #446, #447 and #448. #427 and #442 were closed
+unmerged and are folded through their copies. **Counts unchanged, checked on main: 141
+mechanisms, 30 tested by a strategy, none passed; 112 gates; seven kill-only passes, all killed
+by their replications; family bar p < 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** None of
+these PRs added a count section to `gate-null.md`; `tries.md` gained four `note` rows only
+(labels-2's naming note and dose-rebuild-1's three re-runs). **Pick bar: N 1,448, N_eff 656,
+z 4.78** (register re-run by summary-29: 5,787 distinct tries, N unchanged).
+
+### Gates re-run on publisher data (no verdict changes)
+
+- **dose-rebuild-1 (#448):** the doses of three gates that had used P8 copies, rebuilt from the
+  publishers and each gate re-run on its frozen code (re-runs, not new tries). W100
+  `noncore-funding`: the Board's H.8 data equal the old copy on all 409 gate months, and the gate
+  reproduces digit for digit (t -1.44). W90 `hoard-cost`: inflation as known at the time from the
+  Philadelphia Fed real-time CPI files; the dose matches closely (correlation 0.99968, largest
+  gap 0.53 points in 1978-06), and the gate barely moves (t -0.58 against -0.61; ranks 6 and 31
+  against 6 and 34). W81 `capacity-drop`: its gating dose never came from P8; two shown cells
+  rebuilt from the Board's G.17 data, every number equal. **All three still fail.**
+
+### Data found or described (no test, counts unchanged)
+
+- **inputs-wide-1 (#436): non-price inputs with a long real-time history.** Open and cached
+  (never committed): the Dallas Fed real-time OECD database (money and industrial production as
+  first printed, 1962-1998), the Philadelphia Fed manufacturing survey (1968-, answers not
+  revised), the European Commission business and consumer surveys (1985-, 12-17 countries),
+  the FOMC Record of Policy Actions 1967-1992 (released 30-90 days after each meeting), and the
+  CFO Survey's expected stock returns (2001-); Japan's TANKAN needs the central bank's API.
+  Sources that are not free and open appear only as private labels (Z1-Z15). No free record of
+  the market's expected policy path before 1988 was found.
+- **x1-fetch-1 (#441) and x1-structure-1 (#443): Lisbon stock exchange 1900-2013** (the
+  Portuguese securities regulator's files, data by Costa, Mata and Justino; free use with the
+  source named, no commercial use). A script could not download them (the links open a web app),
+  so the CoS browser agent downloaded them by hand: 8 of the 9 files, the methodology note still
+  missing. What they hold: weekly prices, bids, offers, par and shares for every listed share line 1900-1974
+  (41-152 a year), then only a 14-65-firm sample to 1987; only 20% of firm-weeks have a trade,
+  29% a quote only, 51% neither. A weekly total-return index runs 1900-2014, with the 8-week closure of
+  1914 and the 1974-1977 closure bridged by one step. Value: 74 years of one small market, N_eff
+  about 10-25 share lines; at best a cleaner negative, at most 0.12% power at the pick bar.
+  One sketch (`lisbon-mom-1900`, momentum across firms) waits behind a coverage audit; no card.
+
+### Data and rule changes
+
+- **Guard test against downloaded data (#425, data-audit-1):** an audit of `main`,
+  `paper-trail` and the open branches found a few small downloaded files on `main` (5.1 KB) and
+  the stored daily bars, dividends and rates on `paper-trail` (about 0.3 MB). The new test
+  `tests/test_no_downloaded_data.py` fails on any data-like file outside our own results, any
+  file above 1 MB (except the two tries logs) and any CSV with price-bar headers; the eight
+  existing small files pass by content hash until synthetic fixtures replace them.
+- **Market data off GitHub (#444, the copy of #427, data-exit-2):** once the market-data secrets
+  are set, the daily job re-fetches every downloaded row it needs on each run and stores none
+  on GitHub (no Actions cache; the downloaded files already on `paper-trail` stay frozen).
+  Public state and reports carry no cash, units or equity that would let someone recompute the
+  provider's prices; a weekly public summary shows each book in whole points against SPY. The
+  full record is rebuilt on the desktop into a private ledger, checked against digests the
+  runner publishes, and never committed; agents never read it. The hourly price store moved to
+  a desktop job; the GitHub hourly steps are switched off. The no-key daily dry run is
+  byte-identical to main. Still to do: install the desktop timers; the owner's two secrets
+  ("Needs the owner's hands", item 2) were asked of the owner on 2026-12-08 and are not set yet.
+- **Names to plain-words labels (#445, the copy of #442, labels-2):** the current tree names the
+  retired aggregator only as P8, and private sources' own series codes and file ids appear as
+  plain-words labels with the id (for example "US equity implied-volatility index (P10 a)");
+  records renamed `p8-exit-1` and `p8-resource-1`. No number changed in any results file.
+- **Smaller fixes:** the hand-read distribution correction now cites its source in plain words
+  (#446; already applied, nothing re-run); the manual backfill script no longer lists P10's
+  indices, so no run can fetch P10 anew (#447, compliance-1: nothing live reads P10).
+
+### Lessons
+
+- **Re-sourcing a dose is cheap insurance for a verdict** (#448): three gates moved off a retired
+  source without a verdict change, and one turned out never to have used it. Check where a
+  gating dose came from before assuming a re-run is needed.
+- **Old exchange files are often web apps, not files** (#441): a script sees only an empty
+  page; plan a browser download, and check the terms first.
 
 ## Verdicts of 2026-12-08 (desktop lead, day, #376, #388, #392, #394-#439)
 
@@ -2195,12 +2280,9 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #441): this summary (summary-28, #440), #425
-  data-audit-1 (downloaded data off the tree, a proposal and a guard test) and #427 data-exit-2
-  (a private record mode for the P2 feed). #337-#439 are merged and folded, except #425 and
-  #427 (open), #436 (merged after the fold) and #398 and #435 (closed unmerged; their copies
-  #430 and #439 are folded). Merged after the fold, for the next summary: #436 inputs-wide-1
-  and #441 x1-fetch-1 (data surveys; no test, counts unchanged).
+- Open at the time of writing (2026-12-08, after #448): this summary (summary-29, #449).
+  #337-#448 are merged and folded, except #398, #427, #435 and #442 (closed unmerged; their
+  one-commit copies #430, #444, #439 and #445 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
@@ -2224,9 +2306,19 @@ live code versions (#166).
   ids to ids (p8-exit-1, names-to-ids); BEA series and as-known vintages from allowed routes
   (p8-resource-1); correlations measured from the cache instead of an assumed rho and the
   data map in the bar's difference form (data-value-1); `paper-trail`'s stored downloaded bars
-  under the owner's rule 2 (cache-rescue-1; #425, #427 open). Done or dropped this run: R99 (W99
+  under the owner's rule 2 (cache-rescue-1; the guard test and the private record mode are now
+  merged, #425, #444); added by summary-29: install the desktop timers and the owner's two
+  market-data secrets (data-exit-2; asked of the owner on 2026-12-08, not set yet); synthetic, neutrally named fixtures in
+  place of the eight grandfathered files (data-audit-1); P8 mnemonics of open publishers'
+  series relabelled if the CoS wants it, and smooth-screen-1's results refreshed (labels-2);
+  W100's shown as-known cell from the Board's weekly H.8 archive (dose-rebuild-1); a gate card
+  on EC consumer confidence, a TANKAN fetch by the central bank's API and a release calendar
+  for the Record of Policy Actions (inputs-wide-1); a coverage audit of the Lisbon 1900-1973
+  share list before any card, and the missing methodology note (x1-structure-1); whether
+  `fomc-bond-drift@1` may be frozen while its event code reads P2 minute bars (compliance-1). Done or dropped this run: R99 (W99
   dead), K and the gating flag (rule (b) adopted), W64 / R64 / W74 / R53 in the tallies and the
-  DK-lag-robust IR map (tally-5), the P8 exit, the distribution check's wiring and the TLT repair
+  DK-lag-robust IR map (tally-5), the P8 exit, the W81 / W90 / W100 doses re-sourced
+  (#448), private names and series codes to labels (#445), the distribution check's wiring and the TLT repair
   (#403), the tradable trend-plus-styles follow-up (dropped, #424), the German momentum sketch
   (parked, #437). The desktop lead runs the lanes (`next-steps.md`, "Desktop lead 2026-12-07");
   CI's limit is 30 minutes since #346.
@@ -2252,15 +2344,16 @@ target aimed at 70% held 61% on average, grew 13.8% a year with a worst loss of 
 None of the rows is a proven edge.
 
 Needs the owner's hands: one list near the top of `next-steps.md` ("## Needs the owner's
-hands"), two entries: a GitHub admin setting (stop deleting merged head branches) and, only when
-the lead says so, the private market-data account and its two Actions secrets (P2; the dormant
-path is merged as #430, and its secrets must not be set before the licence fix for published
-state lands). Since 2026-12-07 the agents decide everything technical, the daily runner
+hands"), two entries: a GitHub admin setting (stop deleting merged head branches) and the two Actions
+secrets of the existing market-data account (P2; the dormant path is merged as #430 and the
+licence fix for published state as #444, the private record mode; asked of the owner on
+2026-12-08, not set yet). Since 2026-12-07 the agents decide everything technical, the daily runner
 included (owner's "Who decides", `docs/DECISIONS.md`); the former owner items are agent items,
 each kept in `next-steps.md` with its full text. Done this run: P9 out and the bill rate from
 the Treasury with H.15 as fallback (#395); the P8 exit and re-sourcing (#406, #414); the
 distribution check wired in as a warning plus the TLT 2026-12-01 repair (#403); `own_vol_70`'s
-fixed-70% stretch labelled (#396); the dormant P2 path (#430). Data rules: the owner's rulings
+fixed-70% stretch labelled (#396); the dormant P2 path (#430) and the private record mode with the
+market data off GitHub (#444); the guard test against downloaded data in the repo (#425). Data rules: the owner's rulings
 of 2026-12-07 (P1 usable for non-commercial research with raw files never committed; a project
 contact kept in the private folder for hosts that require one; sites that refuse scripts
 fetched by the CoS browser agent where the terms allow) and of 2026-12-08 (never delete
@@ -2309,12 +2402,13 @@ waiver for information classes are in `docs/DECISIONS.md` (2026-12-08).
   `osap-bar-1.md`, `fed-text-1.md`, `aqr-century-bar-1.md`, `regime-null-5.md`,
   `news-uncertainty-1.md`, `bsv-turnover-1.md`, `r111-1.md`, `data-hunt-check-1.md`,
   `german-lit-1.md`, `german-audit-1.md`, `data-wide-4.md`, `eng-stepflag-1.md`,
-  `eng-register-n.md`; the superseding count in `gate-null.md` ("Current counts (recount-1,
+  `eng-register-n.md`, `inputs-wide-1.md`, `x1-fetch-1.md`, `x1-structure-1.md`,
+  `data-audit-1.md`, `dose-rebuild-1.md`; the superseding count in `gate-null.md` ("Current counts (recount-1,
   2026-12-08)", #429);
   `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
   #257, #264, #283, #346, #366, #368, #377, #384, #393, #376, #395, #396, #403, #426, #430,
-  #433, #434, #439; who decides and the owner's data rulings
+  #433, #434, #439, #444, #445, #446, #447; who decides and the owner's data rulings
   in #400 (`docs/DECISIONS.md`).
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
