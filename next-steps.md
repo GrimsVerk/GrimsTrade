@@ -848,7 +848,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 p1-joint-null-1: cross-country joint-resampling null for the cluster-level results of p1-bonds-1 / p1-stocks-1 (kill-only robustness check); branch p1-joint-null-1
+- DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
+  the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
+  (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
+  1,000 worlds each). **Both records stand.** Bonds: G p_J 0.000, G_cl p_J 0.000 (wording outcome A: the
+  bond line may add "also with countries drawn jointly"). Stocks: G p_J 0.028, G_cl p_J 0.092 (record 0.108):
+  "lower exposure" kept (kill-only), per-fall clause kept; check 6a survives (0.002 / 0.013). Bonds price
+  only fails at the cluster level (p_J 0.130), as the review found. Caveat: the joint worlds cluster only a
+  little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
+  the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
+  - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
