@@ -899,6 +899,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
   under the cache root with manifest lines and point `harness` there. Also add manifest lines for
   `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
+
+- survey-mfg-1 (2026-12-08, DONE, PR #453): gate W113 `survey-mfg` on the
+  Philadelphia Fed factory survey's six-months-ahead general-activity index (unadjusted, never
+  revised) before next-month US excess return, predicted b < 0 (Campbell-Diebold): FAILS, t +0.67
+  (wrong side), ranks 28/41 shifted and 27/41 IAAFT; counted under W36's mechanism with W104
+  (+1 gate, no new mechanism; lead's call).
+  Record `research/survey-mfg-1.md`. Follow-ups: none (the channel is spent with W104).
+
 - [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
