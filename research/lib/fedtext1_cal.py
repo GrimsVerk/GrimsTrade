@@ -212,9 +212,18 @@ def write_calendar(docs: Sequence[Doc], root: Path | None = None) -> None:
     with CALENDAR.open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
-            ["kind", "meeting_id", "release_date", "release_basis", "release_time_et",
-             "scheduled", "url", "bytes", "sha256"]
-        )  # fmt: skip
+            [
+                "kind",
+                "meeting_id",
+                "release_date",
+                "release_basis",
+                "release_time_et",
+                "scheduled",
+                "url",
+                "bytes",
+                "sha256",
+            ]
+        )
         for d in docs:
             r = man.get(d.url, {})
             rt = "-"
@@ -239,9 +248,7 @@ def fetch(docs: Sequence[Doc], root: Path | None = None) -> None:
     folder = (root or macro.cache_root()) / FT1_PIN
     folder.mkdir(parents=True, exist_ok=True)
     man = manifest(root)
-    todo = [
-        d for d in docs if d.kind == "statement" and d.meeting <= LAST and d.url not in man
-    ]
+    todo = [d for d in docs if d.kind == "statement" and d.meeting <= LAST and d.url not in man]
     print(f"{len(todo)} statement pages to fetch")
     with (folder / "manifest.jsonl").open("a") as mf:
         for i, d in enumerate(todo):
@@ -308,14 +315,21 @@ def build_docs(root: Path | None = None) -> list[Doc]:
 def summary(docs: Sequence[Doc]) -> None:
     st = [d for d in docs if d.kind == "statement"]
     mi = [d for d in docs if d.kind == "minutes"]
-    print(f"statements {len(st)} ({st[0].meeting} .. {st[-1].meeting}); scheduled "
-          f"{sum(d.scheduled == 'yes' for d in st)}, unscheduled {sum(d.scheduled == 'no' for d in st)}")  # fmt: skip
-    print(f"minutes {len(mi)} ({mi[0].meeting} .. {mi[-1].meeting}); with Released label "
-          f"{sum(d.release is not None for d in mi)}")  # fmt: skip
+    print(
+        f"statements {len(st)} ({st[0].meeting} .. {st[-1].meeting}); scheduled "
+        f"{sum(d.scheduled == 'yes' for d in st)}, unscheduled "
+        f"{sum(d.scheduled == 'no' for d in st)}"
+    )
+    print(
+        f"minutes {len(mi)} ({mi[0].meeting} .. {mi[-1].meeting}); dated "
+        f"{sum(d.release is not None for d in mi)}"
+    )
     lags = sorted((d.release - d.meeting).days for d in mi if d.release is not None)
     if lags:
-        print(f"minutes lag (release - meeting id), days: min {lags[0]} median "
-              f"{lags[len(lags) // 2]} max {lags[-1]}")  # fmt: skip
+        print(
+            f"minutes lag (release - meeting id), days: min {lags[0]} median "
+            f"{lags[len(lags) // 2]} max {lags[-1]}"
+        )
 
 
 def _main(argv: Sequence[str]) -> None:
