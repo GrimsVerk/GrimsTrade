@@ -120,11 +120,13 @@ def test_harness_passes_the_band(lib: dict[str, ModuleType]) -> None:
     assert wide.score.turnover < default.score.turnover
 
 
-def test_train_loader_stops_at_the_cut(lib: dict[str, ModuleType], monkeypatch: Any) -> None:
+def test_train_loader_stops_at_the_cut(
+    lib: dict[str, ModuleType], monkeypatch: Any, tmp_path: Path
+) -> None:
     h = lib["harness"]
-    late = {"SPY": [Bar(date(2025, 11, 10), 1, 1, 1, 1, 1), Bar(date(2025, 11, 11), 1, 1, 1, 1, 1)]}
-    monkeypatch.setattr(
-        h.data, "load_all", lambda root, syms, universe=None: {s: list(late[s]) for s in syms}
-    )
+    (tmp_path / "bars").mkdir()
+    rows = ["date,open,high,low,close,volume", "2025-11-10,1,1,1,1,1", "2025-11-11,1,1,1,1,1"]
+    (tmp_path / "bars" / "SPY.csv").write_text("\n".join(rows) + "\n")
+    monkeypatch.setattr(h, "bar_dirs", lambda config=None: [tmp_path])
     got = h.load_history("train", adjusted=False, syms=["SPY"])
     assert [b.date for b in got["SPY"]] == [date(2025, 11, 10)]
