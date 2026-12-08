@@ -45,13 +45,13 @@ tally-3's mirror-side cache) were still mirror side.
 - **A (existing code path, fixed):** `tallyjoint1.run("W41n", "J3s8", 0, 40)` unchanged in every
   seed into a new folder; tally-joint-1's report code with W41n's J3s8 draws from there and
   W41n's / W50's own runs from `tally-6/`.
-- **B (independent):** imports none of `panelpower1`, `tally1`-`tally3`, `tally6`, `tallyjoint1`
+- **B (independent):** calls none of `panelpower1`, `tally1`-`tally3`, `tally6`, `tallyjoint1`
   or `gatenull5`'s statistics for anything with a sign or a tally. Outcome and design from W41n's
   own gate code, in the gate's own orientation, no flip; side s = -1 from the record; plant
   y' = y + s sqrt(r / (1 - r)) (sd_y / sd_D) D; fresh Driscoll-Kraay t (least-squares
   projection, Bartlett 2 lags); fresh shifted ranks (k = 2..21), IAAFT rank (40), nested S 95%
   (1,000), rule (d) on side s; fresh tally (all-fail shares, sqrt(r) interpolation, first r
-  below 0.10 / 0.05). Shared with A, sign-free: the JST union stack and the IAAFT and
+  below 0.10 / 0.05). Shared with A, sign-free: the JST union stack (tally-2's stack fill, read through `tallyjoint1.Cluster`) and the IAAFT and
   shared-phase generators on A's seed streams (so the comparison is per draw). W41n's J3s8
   outer dose draw is **rebuilt fresh** from the union stack.
 - **Fresh DK t against the gate's own statistic** (`w41neg1.fit` -> `gatepower.dk_fit`) on the

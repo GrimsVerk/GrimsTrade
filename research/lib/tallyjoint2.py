@@ -5,7 +5,9 @@ descriptive.
 A (existing code path, fixed by tally-6): `tallyjoint1.run("W41n", "J3s8", ...)` unchanged in
 every seed into the cache folder `tally-joint-2/codepath/`, then tally-joint-1's report code for
 J3s8 with W41n's draws from there and W41n's / W50's own runs from `tally-6/`.
-B (independent): `tallyjoint2_indep.py`, which imports none of the code under check.
+B (independent): `tallyjoint2_indep.py`, which calls none of the code under check for
+anything with a sign or a tally; it reads the JST union stack (tally-2's stack fill) through
+`tallyjoint1.Cluster` as data only.
 This file runs A and compares A, B and the original. Cached files are untrusted downloads: run
 with `python -I`.
 
