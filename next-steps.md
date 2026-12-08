@@ -848,7 +848,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 replicate-old-1: reproducibility audit of six older gate records (re-run from committed code and cache, compare headline numbers); branch replicate-old-1
+- replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
+  W47, W89 and W91 re-run offline from committed code and the cache: every result file is
+  byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
+  No verdict changes. Record `research/replicate-old-1.md`. FOLLOW-UP (one lane): gates on
+  `harness.load_history` read gitignored Yahoo-origin bars in `research/data` that exist only in old
+  lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
+  under the cache root with manifest lines and point `harness` there. Also add manifest lines for
+  `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
