@@ -53,7 +53,7 @@ replication of W117's claim; data facts from `research/tankan-api-1.md` (#463).
 - **Controls source:** Ministry of Finance, JGB par yields (`jgbcme_all.csv`, daily from
   1974-09, cached by zc-curve-1 under `<cache>/zc-curve-1/2026-12-02/jp/`; government open data,
   credited). The last trading day of each month is used.
-- No Yahoo file or request, no P8 (FRED/ALFRED-origin) file, no private-id source, no ECB API
+- No Yahoo file or request, no P8 file, no private-id source, no ECB API
   call. Files never committed; statistics only.
 
 ## TK1 design (W117's, for one country and a quarterly survey)
@@ -90,7 +90,7 @@ replication of W117's claim; data facts from `research/tankan-api-1.md` (#463).
     JGB stands in for W117's 3-month rate, which is not held openly for Japan over 1979-2025);
   - **inflation and industrial-production growth: dropped.** No open monthly Japanese CPI or
     production series covering 1979-2025 is in the cache: the Dallas Fed real-time production
-    vintages end in the late 1990s, and the copies that exist are FRED/ALFRED-origin (P8, not
+    vintages end in the late 1990s, and the copies that exist are P8 (not
     used). Not fetched (brief: compute from the cache). Named under Limits.
 - **Gate rows:** months m with x(m), all three controls and the full outcome present, dose
   months **1979-07 .. 2024-12** (m + 12 <= 2025-12). About 546 rows.
