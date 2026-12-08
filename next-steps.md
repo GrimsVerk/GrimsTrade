@@ -784,6 +784,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- data-exit-2 (2026-12-08, ON HOLD at the lead's token-limit call; branch `data-exit-2`, no PR yet): built and pushed: private mode re-fetches downloaded rows each run (no Actions cache), keyed digests, coarse public state/weekly, scrubbed logs, desktop collector and private-ledger rebuild, design note in `docs/data-sources.md`, tests green before the main merge; dry runs: no-secret A/B byte-identical (all requests refused locally), private run C on a paper-trail clone OK, desktop rebuild matches. TODO on resume: re-run dry run C scanning only added lines (scratch script `data-exit-2-dry-c.py`), seed the desktop collector from the newest rescued store and set `INTRADAY_ON_GITHUB: "no"` with the rescue-before-merge order, full pytest, PR.
+
 - DONE summary-21 (summary lane; branch `summary-21`): folded #337 eng-rows-1, #338 wide-49 (W80
   fails) and #339 shift-wave-1 into `research/SUMMARY.md` ("Verdicts of 2026-12-07 (cloud lead,
   #337-#340)", to become #337-#341 once wide-50 is folded in; counts 128 / 29 / 79 gates, bar 0.10 / 128 = 0.00078, W80 as a new mechanism by
