@@ -2691,6 +2691,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   entry tripled here. No try logged. Merged after the fold, for summary-29: #436 inputs-wide-1
   and #441 x1-fetch-1 (data surveys, counts unchanged).
 
+- DONE x1-structure-1 (data lane; `research/x1-structure-1.md`, reader `research/lib/x1structure1.py`):
+  structure-only read of the 8 CMVM Lisbon files on disk (all sha256 match; the foundational
+  methodology note is still missing). Company base: weekly (Wednesday) traded price, best bid
+  and best offer, par and shares for every listed share line 1900-1974 (41-152 a year, about 625
+  lines after spelling links), then only a 14-65-firm sample 1978-1987; 20% of firm-weeks
+  traded, 29% bid/ask only, 51% neither; dividends empty in the base before 1927 but recorded
+  in the index-sample files from 1900; shares/par mostly from 1926. Index: weekly, cap-weighted,
+  chained, total return with gross dividends, base 1,000 on 3 Jan 1900 (and 5 Jan 1988),
+  1900-2014, Overseas index to 1974; 1914 gap of 10 weeks; 1974-1977 bridged by one level step
+  (survivors' capitalisation plus discounted compensation bonds). Value: 74 years, N_eff about
+  10-25, about 1-7% at the mechanism bar, under 0.2% at the pick bar: cleaner negatives only.
+  One sketch, `lisbon-mom-1900` in `ideas.md` (no card, no gate). Counts unchanged.
+  - DEEPER: pre-card coverage audit of the 1900-1973 full list (exit coverage, stale prices,
+    share-line map, colour-coded net/gross dividends) before any card.
+  - WIDER: CoS retry of the foundational methodology note; literature check for published
+    momentum work on these data.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1

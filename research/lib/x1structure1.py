@@ -84,9 +84,11 @@ def scratch() -> Path:
 
 
 def src_file(name: str) -> Path:
-    """The source file whose NFC name equals `name` (disk names may be NFD)."""
-    for p in src_dir().iterdir():
-        if nfc(p.name) == nfc(name):
+    """The named source file; one fixed hand-downloaded folder, so no dated pick is involved.
+    Disk names may be NFD, so both normal forms are tried."""
+    for form in ("NFC", "NFD"):
+        p = src_dir() / unicodedata.normalize(form, name)
+        if p.exists():
             return p
     raise FileNotFoundError(name)
 
