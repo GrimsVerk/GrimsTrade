@@ -144,7 +144,7 @@ def yield_of(r: dict[str, str]) -> float:
 class Parsed:
     sec: np.ndarray  # section code (str)
     grp: np.ndarray  # group label (str)
-    sid: np.ndarray  # section + id + security key (str)
+    sid: np.ndarray  # int code of (section, IMM id, description)
     m: np.ndarray  # ym (int)
     price: np.ndarray
     paid: np.ndarray
@@ -212,33 +212,36 @@ def parse_rows(
     return out
 
 
+DTYPES: dict[str, object] = {
+    "sec": "U1",
+    "grp": "U24",
+    "sid": np.int64,
+    "m": np.int32,
+    "equity": bool,
+    "has_price": bool,
+    "filter_eq": bool,
+    "by_yale": bool,
+}
+
+
 def parse_all(root: Path | None = None) -> Parsed:
     root = root or i17.cache_root()
     path = root / PARSED
     if path.exists():
         z = np.load(path, allow_pickle=False)
         return Parsed(**{k: z[k] for k in z.files})
-    cols: dict[str, list[object]] = defaultdict(list)
     yale = yale_types(root)
+    codes: dict[object, int] = {}  # security key -> int code (keeps memory small)
+    parts: list[dict[str, np.ndarray]] = []
     for sec, name in FILES.items():
         with zipfile.ZipFile(root / snaps.MANUAL_YALE_PIN / f"{name}.csv.zip") as zf:
             text = io.TextIOWrapper(zf.open(f"{name}.csv"), encoding="utf-8", errors="replace")
-            for k, v in parse_rows(sec, csv.DictReader(text), yale).items():
-                cols[k] += v
-    p = Parsed(
-        sec=np.array(cols["sec"]),
-        grp=np.array(cols["grp"]),
-        sid=np.array(cols["sid"]),
-        m=np.array(cols["m"], dtype=np.int32),
-        price=np.array(cols["price"], dtype=float),
-        paid=np.array(cols["paid"], dtype=float),
-        yld=np.array(cols["yld"], dtype=float),
-        shares=np.array(cols["shares"], dtype=float),
-        equity=np.array(cols["equity"], dtype=bool),
-        has_price=np.array(cols["has_price"], dtype=bool),
-        filter_eq=np.array(cols["filter_eq"], dtype=bool),
-        by_yale=np.array(cols["by_yale"], dtype=bool),
-    )
+            cols = parse_rows(sec, csv.DictReader(text), yale)
+        cols["sid"] = [codes.setdefault(k, len(codes)) for k in cols["sid"]]
+        parts.append({k: np.array(v, dtype=DTYPES.get(k, float)) for k, v in cols.items()})
+        del cols
+    del yale
+    p = Parsed(**{k: np.concatenate([q[k] for q in parts]) for k in parts[0]})
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez(path, **p.__dict__)
     return p
