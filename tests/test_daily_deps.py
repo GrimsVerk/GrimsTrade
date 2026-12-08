@@ -120,8 +120,8 @@ def test_the_daily_job_installs_and_runs_without_the_dev_group() -> None:
     lines = (ROOT / ".github" / "workflows" / "daily.yml").read_text().splitlines()
     uv = [line.strip() for line in lines if "uv sync" in line or "uv run" in line]
     uv = [line for line in uv if not line.startswith("#")]
-    # One sync, the record run, the intraday run; and the three dormant private-record steps
-    # (overlay, split, guard; data-exit-1), skipped unless MARKETDATA_API_KEY is set.
-    assert len(uv) == 6, uv
+    # One sync, the record run, the intraday run; and the two dormant private-record steps
+    # (split, guard; data-exit-2), skipped unless MARKETDATA_API_KEY is set.
+    assert len(uv) == 5, uv
     assert all("--no-dev" in line for line in uv), uv
     assert any("uv sync --locked --no-dev" in line for line in uv)
