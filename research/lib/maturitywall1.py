@@ -50,6 +50,7 @@ H15_SNAP = "2026-12-08"
 G17_SNAP = "2026-12-08"
 TEN, BILL = "RIFLGFCY10_N.M", "RIFSGFSM03_N.M"
 IP = "IP.B50001.S"
+BASE = ("c12", "c1", "rv")  # wide-28's controls, built by wide28.build
 
 Quarterly = dict[date, float]  # quarter-end date -> value
 Mon = dict[int, float]  # month index (12 * year + month - 1) -> value
@@ -239,7 +240,11 @@ def main() -> None:  # pragma: no cover - needs the cache
     days = release_days((root / ARCHIVE / "release-dates.htm").read_text("utf-8", "replace"))
     known, lmax, n_listed = known_days(sorted(s), days)
     known_l, _, _ = known_days(sorted(s), days, lmax_only=True)
-    lags = sorted((known[q] - q).days for q in s if known[q] != q + timedelta(days=lmax))
+    lags = sorted(
+        (known[q] - q).days
+        for q in s
+        if q >= days[0] - timedelta(days=LIST_BACK) and first_release(q, days) is not None
+    )
     d = demeaned(s)
     last_row = mi(2024, 9)
     x = step_dose(d, known, mi(1950, 1), last_row)
@@ -251,7 +256,7 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     spec = Spec(h=12, lags=12, ctrl=("c12", "c1", "rv", "ts", "ip"), first=first_row,
                 last=last_row)  # fmt: skip
-    rows = add_controls(build(mkt, daily, spec), ten, bill, ip)
+    rows = add_controls(build(mkt, daily, replace(spec, ctrl=BASE)), ten, bill, ip)
     g = Gate(GID, "maturity-wall", rows, x, SEED, SHIFTS, spec, +1, m_label,
              lambda m: m_end(m + 1))  # fmt: skip
 
@@ -328,7 +333,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     rt = fit(rt_rows, x_rt, spec)
     ok = bool(r["pass"]) and sc.verdict != g6.B_KILLS and rt[0] > 0
     s3 = replace(spec, h=3, lags=3)
-    rows3 = add_controls(build(mkt, daily, s3), ten, bill, ip)
+    rows3 = add_controls(build(mkt, daily, replace(s3, ctrl=BASE)), ten, bill, ip)
     xl = step_dose(d, known_l, mi(1950, 1), last_row)
     xraw = step_dose({q: s[q] for q in d}, known, mi(1950, 1), last_row)
     cells = [
