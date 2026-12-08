@@ -1885,6 +1885,48 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     (add #410's gate if it merges first).
   - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
     noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
+- DONE strike-idleness-1 (WIDER, Lane queue 4, PR #413; `research/strike-idleness-1.md`, card
+  `cards/strike-idleness-1.md`): gate **W108 `strike-idleness`** (wide-20 P12). BLS major work
+  stoppages, days idle over the past twelve published months against the ten latest published
+  years, French Mkt-RF of m+2, wide-28 / wide-59 design: **fails**, t +0.02, ranks 18/41 shifted
+  and 21/41 IAAFT (gating); the long annual cell (708 rows from 1966) t +0.86. The sketch's
+  "monthly from 1947" was wrong: monthly only from 1981 (gate rows 1990-08 .. 2025-08). BLS
+  fetched as bulk flat files (167 KB) with the project contact read only from
+  `<private_dir>/contact.toml`; a test checks a dummy contact never appears in output, logs,
+  files or errors. Card's counting proposal: under W96's mechanism (reviewer option new).
+  Follow-ups: none for this mechanism; the contact helper in `research/lib/strike1_fetch.py` can
+  move to `src/grimstrade/` for SEC EDGAR (insider-tell).
+  - Lead's call (Desktop lead 2026-12-07, after review, reversible by the owner): W108 counted
+    under W96's mechanism (labour's claim on output as a priced risk), 0 mechanisms, +1 gate. On
+    main after #411 (W106, R106) and #416 (bsv-bar-1; 139 mechanisms, 30 tested by a strategy,
+    105 gates; #410, #412 not yet merged): 139 mechanisms, 30 tested by a strategy, 106 gates, six
+    kill-only passes (all six killed by their replications), bar 0.10 / 139 = 0.00072.
+
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
+
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
 
 - DONE news-uncertainty-1 (WIDER, PR #423; `research/news-uncertainty-1.md`): news counts as a
   gate (owner theme; inputs-map-1 class 7; F1 waived by the lead, F2 with controls). W111
@@ -1900,10 +1942,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     under **W27's mechanism** (the policy-risk / political-uncertainty premium of Pastor and
     Veronesi, JFE 2013, which W27 `congress-workload` named and W75 `rule-intensity` was
     counted under as a second dose; W111's card cites the same premium; a newspaper count is a
-    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #412
-    (140 / 30 / 106): **140 mechanisms, 30 tested by a strategy, none passed; 107 gates, seven
+    third dose, not a new mechanism; W41 `cabinet-collapse` cites it too). On main after #420
+    (141 / 30 / 110): **141 mechanisms, 30 tested by a strategy, none passed; 111 gates, seven
     kill-only passes (W32, W36, W45, W53, W73, W99, W111), six killed by their replications,
-    W111 pending R111; bar 0.10 / 140 = 0.00071** (count note in `tries.md`). Review re-ran the
+    W111 pending R111; bar 0.10 / 141 = 0.00071** (count note in `tries.md`). Review re-ran the
     gate from cache: t +2.40 / +2.41 / +2.21 with NW 6 / 12 / 24 lags, rank 1 of 41 in each;
     the dose's one-year root phi_12 0.91 (persistent beneath jitter, acf-rule-1's proposed flag,
     not a rule): both surrogate families rank it 1 and 2 anyway. No other variants of W111.
@@ -2009,6 +2051,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     diversified styles on tradable series against the repo's own `tsmom12`, measured
     turnover); and the overlap measurement with `xs-century-1` before the two century tests
     count as independent evidence.
+
+- **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
+  rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
+  25 indices, 8 bond markets, 25 commodities, 10 currencies; FI and COM value; FI carry; five
+  cells keep priors). Trend T 2.4-2.8 (prior 3; matches a published 2.29 and Shiller's 2.29);
+  momentum 4.4-5.5 (prior 4), value 2.3-2.4 (prior 1), seasonal 13.7-15.9 (prior 10). Re-score
+  of `trend-plus-styles-ew` vs `trend-ew`: **z +2.86 (was +3.80): below the mechanism bar 3.19**;
+  post hoc no-seasonal +3.10, also below; with book volatility measured too z +0.28. Three
+  `robustness` rows, N and counts unchanged. Record `research/bsv-turnover-1.md`. Follow-ups:
+  none needed; `trend-styles-tradable-1` NOT recommended on this evidence (optional DEEPER: FX
+  carry turnover from primary short rates; cannot change the verdict).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): PR #416's
+    near result does **not** survive measured costs; `trend-styles-tradable-1` is **dropped**
+    (the queue entry under bsv-bar-1 above is superseded). Lesson: future trend-plus-styles
+    tests measure turnover **and** book volatility from the start. Counts unchanged
+    (robustness rows only; 139 / 30 tested / 105 gates); `tries.md` note row.
 
 - DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
   `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
@@ -2129,6 +2187,70 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CODE (low priority): the run's distribution-check lines only reach the Actions log and
     annotations; a line in `reports/scoreboard.md` would keep them on the record.
 
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W105 counted
+    new (policy-news drift; distinct from `ann-1`'s announcement-day premium, which is about the
+    day itself). On main after #411 (money-growth-1, W106 and R106) and #416 (bsv-bar-1, BAB new): 139
+    mechanisms, 30 tested, 105 gates; with W105: 140 mechanisms, 30 tested by a strategy, 106
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 140 =
+    0.00071. Follow-up decided: ONE carded re-test
+    `policy-surprise-2` (WIDER) under W105's mechanism with a cleaner surprise measure, the USMPD /
+    Bauer-Swanson 30-minute-window surprises cached by data-wide-3 (PR #401, merged); allowed
+    because W105's card named the measurement noise in its Limits before any number; it counts
+    toward N; no further variants.
+
+- DONE policy-surprise-2 (DEEPER, the one carded re-test of W105; PR #418;
+  `research/policy-surprise-2.md`): W109 `policy-surprise-drift-hf`, W105's outcome, window,
+  sign and 253 events on the USMPD 30-minute statement surprise (SF Fed `mps.R` method rebuilt
+  on train rows; cached by data-wide-3): **fails**, t -0.71 (predicted < 0), ranks 14/41 shifted
+  calendars and 12/41 same-weekday days (both with the true surprise carried to the placebo
+  day). Shown: Bauer-Swanson -0.90, day-0 reaction -2.37; power too low to see a drift as large
+  as the day-0 move (t about -0.5). Proposal: W109 under W105's mechanism (+0 / +1); with W105
+  as proposed, on main after R99: 138 / 105 / 0.00072. Downloads 0 bytes. The class is closed for daily outcomes
+  (lead's brief): no further surprise series, windows or maturities.
+  - Merge order: #418 contains #410 (policy-surprise-1); merge #410 first, or review it inside
+    #418.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W109 counted
+    under W105's mechanism (+0 / +1); W105 counted new (#410's call). On main after R99 (137 /
+    29 / 103 / 0.00073): 138 mechanisms, 29 tested by a strategy, 105 gates, six kill-only
+    passes (all killed), bar 0.10 / 138 = 0.00072 (#411-#413 not merged at review, not
+    included). Class closed for daily outcomes. The carried-dose placebo change is accepted
+    (carded before any number).
+
+- DONE fed-text-1 (WIDER, new input class: central-bank text; PR #420; `research/fed-text-1.md`;
+  F1 waived by the lead): (A) calendar of FOMC statements (247, 1994-2026) and minutes (270)
+  dated by real release (statements by release URL date; minutes by the Board's own
+  "Released" labels, all 270; never the meeting day) in
+  `research/results/fed-text-1-calendar.csv`; 239 statement texts fetched from federalreserve.gov
+  (public domain, 15 MB, cache only). (B) W110 `fed-text-tone`: tone change of 222 scheduled
+  statements (fixed word list on the card, no language model) against the 20-year par bond
+  excess return over days +2..+20: **fails**, t -0.01, ranks 37/41 and 27/41; shown cells abs(t)
+  <= 1.39. Post hoc: the tone follows the bond's move in the weeks before the statement.
+  Proposal: W110 under W105's mechanism; on main after #411 with W105 new: 139 / 107 / 0.00072.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W110 counted
+    under W105's mechanism (policy-news drift), +1 gate; W105 counted new as #410 proposes. On
+    main after #416 (139 / 30 / 105), plus W105 and W110: 140 mechanisms, 30 tested by a
+    strategy, 107 gates, six kill-only passes, all six killed by their replications, bar
+    0.10 / 140 = 0.00071 (108 gates if W109, #418, merges first). The class is closed: no more
+    word lists, windows or tone formulas on FOMC texts. The backward-shift lesson is a dated
+    lesson note in `research/protocol.md` (no rule change). The cached TLT file's host mention
+    stays as is until the CoS rules (data-audit-1).
+  - Lesson (for any text-dose card): backward-shifted placebo windows are not a null for a dose
+    fixed at a date; use forward shifts beyond the true window or same-weekday draws.
+  - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
+    shifts); expect a null.~~ Closed by the lead's call (class closed).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
@@ -2159,7 +2281,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    fetched by hand; insurance Too few falls (1 fall), own-vol P4+ not confirmed, not contradicted.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
-   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
+   (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (DONE 2026-12-08, strike-idleness-1, W108 dead; was still not
    run) needs BLS, which asks for a contact e-mail in the User-Agent: never send a personal one;
    ~~skip it unless the owner provides a generic project contact.~~ UNPARKED 2026-12-07, queued as
    a lane: the contact is the project address in `<private_dir>/contact.toml` (key
