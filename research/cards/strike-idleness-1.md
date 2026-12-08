@@ -1,7 +1,8 @@
 # strike-idleness-1 card: gate W108 `strike-idleness` (does US labour-dispute idleness, BLS major work stoppages as published, against its own past ten years, forecast the US market's next-month excess return?)
 
 Lane `strike-idleness-1` (WIDER, Lane queue 4, desktop lead, unparked 2026-12-07), written
-2026-12-08 (00:45-01:00 UTC), **before any dose-outcome number was read or computed and before
+2026-12-08 (00:35-00:49 UTC; pushed bc50fd91 at 00:49:14 UTC, the first commit of branch
+`strike-idleness-1`), **before any dose-outcome number was read or computed and before
 any dose value was printed**. Gate id **W108** (given by the lead in the brief). Sketch: wide-20
 P12 (`research/wide-20.md`, scored 4, parked on data until 2026-12-07); conventions of wide-21..24
 (series dated as the market could know them) and the wide-28 / wide-59 monthly design and gate.
