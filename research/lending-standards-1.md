@@ -1,4 +1,4 @@
-# lending-standards-1: banks' net tightening of lending standards (US and Japanese loan-officer surveys, dated by release) does not forecast the next quarter's equity excess return: t -1.31, bootstrap p 0.11; gate `WLS` fails
+# lending-standards-1: banks' net tightening of lending standards (US and Japanese loan-officer surveys, dated by release) does not forecast the next quarter's equity excess return: t -1.31, bootstrap p 0.11; gate W115 fails
 
 **Verdict: FAIL.** Pooled over the US (1990-2025) and Japan (2000-2025), more net tightening
 went with a lower next-quarter excess return (b -1.02% per country-SD), as predicted, but the
@@ -6,6 +6,8 @@ Driscoll-Kraay t is -1.31 (needs -2) and the joint block bootstrap p is 0.113 (n
 the earlier-dose calendar condition held (rank 2 of 41). In the US years after the published
 sample (2012-2025) the sign turns (t +0.86). Rule (b) is out of scope in both countries (dose
 acf1 below 0.9). Nothing changes in the book.
+
+Gate **W115** (label `WLS` on the card; the lead assigned the number at review).
 
 Lane `lending-standards-1`, 2026-12-08 (UTC). Branch `lending-standards-1`, PR #476. Card
 [`cards/lending-standards-1.md`](cards/lending-standards-1.md), pushed before any number
@@ -39,8 +41,11 @@ nothing went to the private notes. Raw files stay in the cache and are never com
 | Bank of Canada, Senior Loan Officer Survey | A script gets 403 ("Access Denied", the CDN's block page) for `/robots.txt` and for the SLOS page; read through the web-fetch tool, the file is `User-agent: *` / `Disallow: /wp-admin/` / `Allow: /wp-admin/admin-ajax.php` (no rule naming AI agents) | https://www.bankofcanada.ca/terms/ (read through the web-fetch tool): "the Bank permits you to freely use, copy, distribute and transmit its website content under the following terms:" 1.1 "You must attribute the Bank of Canada as the source of the content, and indicate if changes were made."; 1.2 "You must exercise due diligence in ensuring the accuracy of any content you reproduce."; prohibited: "Circumvent such limit or limits imposed by the Bank with respect to the number or frequency of requests made to a Bank Site, including the retrieval of financial data and information using Bank of Canada services (e.g., the Valet API)." | Valet API (answers scripts, 200): group `SLOS` and three series, 4 calls | data open (attribution); the **pages are tier 2** (they refuse scripts): no release dates read by script |
 
 Two-tier rule (CoS 16:57 UTC): no host here names Claude or AI agents (no tier 1). The Bank of
-Canada's web pages refuse scripts (tier 2): they were not fetched by script, and only its
-robots.txt and terms page were read once through the web-fetch tool to settle the source test.
+Canada's web pages refuse scripts (tier 2): the fetch script's one request each for
+`/robots.txt` and the SLOS publication page got the CDN's 403 block page (397 bytes, no content;
+kept as `robots/boc-slos-probe.html`), and no other page was requested by script; only its
+robots.txt and terms page were then read once through the web-fetch tool to settle the source
+test. No Canada value enters the gate or any shown cell.
 Its Valet API, which its terms name as a service for retrieving data, answered normally.
 
 ## 2. Release dates (as known)
@@ -133,17 +138,27 @@ go the other way. Japan alone adds little (t -0.58). No cell is a gate.
   fix every 1997-2026 data quarter has a page, and no release is later than the conservative
   rule.
 
-## 6. Count (proposal; the lead decides)
+## 6. Count (lead's call at review)
 
-On `main` 479a5ba0 (merged before marking the PR ready): 142 mechanisms, 30 tested by a strategy,
-none passed, 114 gates after R106b (#451), plus W114 (sentiment-eu-1, counted new by the lead,
-no count row yet): **143 mechanisms, 30 tested by a strategy, 115 gates; bar 0.10 / 143 =
-0.00070.** The card proposes a new mechanism (bank credit supply as a cash-flow signal): 144 / 30
-/ 116 gates, bar 0.10 / 144 = 0.00069. Reviewer option: under W39 / W38's credit and bad-times
-premium (the same input read as a premium), giving 143 / 30 / 116. Recount if W113 lands first.
-No kill-only pass; the Canada replication leg is not needed (Canada may run as a shown
-cell once its release dates are on disk). Gate number: `WLS` in the card and results, for the
-lead to replace.
+The card proposed a new mechanism (bank credit supply as a cash-flow signal), with W39 / W38's
+premium as the reviewer's option. **Lead's call: W115 is +1 gate and +1 new mechanism, bank
+credit supply as a cash-flow signal.** W39 `bank-capital-premium` (jst-gates-1) reads bank equity
+capital over decades, not credit supply; W38 is consumption. The review searched `research/` for
+lending standards, credit supply, SLOOS and senior loan officer: no earlier gate tests either;
+the loan-officer surveys were only screened and parked (wide-32 V2, wide-33, wide-44, wide-59
+S6). The nearest gated idea, W99 `bank-safe-share` (wide-60), reads banks' safe-asset share of
+bank credit as intermediary risk appetite with a premium sign (b > 0), a different input and
+channel. No kill-only pass. The count section is left to the summary lane, which recounts on
+main after W113 (#453, under W36's mechanism) and W114 (sentiment-eu-1, new). The Canada
+replication leg is not needed (Canada may run as a shown cell once its release dates are on
+disk).
+
+Review note on times: the card and its amendment state writing times ("from about 17:20", "about
+17:50 UTC") later than their commits (fca43972 at 17:14:13 UTC, 37f79e3f at 17:15:31 UTC); the
+commit and push times govern. Order on the branch: card, amendment, code and dry run (e955608b,
+17:19:29), then the real run (results written 17:19:36); the title-parsing fix (section 5) was in
+the code before its first commit, so git cannot show it separately; the record's statement that no
+dose-outcome number was seen before it stands as the lane's word.
 
 ## 7. Data and requests
 
@@ -158,6 +173,6 @@ existing snapshots.
 
 - **Canada (shown only now):** the CoS browser agent saves the Bank of Canada's SLOS release list
   pages (tier 2, a few named pages: the publication list from 2008 and the release notices from
-  2020); then the card's Canada leg runs as a shown cell. It cannot rescue W-LS (the gate failed).
+  2020); then the card's Canada leg runs as a shown cell. It cannot rescue W115 (the gate failed).
 - Do not redo with other series, dates, horizons or countries; the post-2012 US sign is the
   forward test's answer so far.

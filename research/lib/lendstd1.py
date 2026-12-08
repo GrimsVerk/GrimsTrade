@@ -548,7 +548,7 @@ def country_lines(dt: Data, rw: Rows, sq_both: bool | None, ts: Mapping[int, np.
             continue
         tsh = ts[c] if ts is not None else []
         pw = g6.pre_window(dt.dose[c], [int(q) for q in sub.slot], SHIFTS, tsh, [])
-        out.append(f"- {name}: " + g6.dry_run_line(f"WLS {name}", rf, SIGN, pre=pw, step=sc))
+        out.append(f"- {name}: " + g6.dry_run_line(f"W115 {name}", rf, SIGN, pre=pw, step=sc))
         if sc.verdict == g6.B_KILLS:
             kills.append(name)
     return out, kills
@@ -621,7 +621,7 @@ def real() -> str:  # pragma: no cover - needs the cache
         per_c[c] = calendars(sub, dt.dose)
     lines, kills = country_lines(dt, rw, bool(sq_both), per_c)
     passed = sq_both and not kills
-    L = ["# lending-standards-1 gate `WLS` `lending-standards` (statistics only)", ""]
+    L = ["# lending-standards-1 gate `W115` `lending-standards` (statistics only)", ""]
     L.append(
         f"Rows: {len(rw.y)} ({int((rw.country == 0).sum())} US, {int((rw.country == 1).sum())} Japan)."  # noqa: E501
     )

@@ -224,3 +224,7 @@ Shown cells are reported in the gate row and the record.
    start from the slots both countries share (2000 Q2 onward, circular there), so both
    countries take residuals from the same source quarters; a block of US-only slots (before
    2000 Q2) draws from the whole US range (circular).
+
+## Review note (after the run; the card above is unchanged)
+
+`WLS` on this card is gate **W115** (number assigned by the lead at review, 2026-12-08).
