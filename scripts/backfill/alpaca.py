@@ -1,7 +1,7 @@
 """Backfill US ETF 1-minute bars from Alpaca's market-data API (free account) into the cache.
 
 Market data only (`data.alpaca.markets/v2/stocks/bars`): this script never calls a trading or
-order endpoint. Keys come from the env file named in `local.toml` (`[alpaca] env_file`), are sent
+order endpoint. Keys come from the env file named in `local.toml` (`[marketdata] env_file`), are sent
 only as request headers and are never printed or logged. Tries the SIP feed first and falls back
 to IEX if the free plan refuses it; the feed is part of the path
 (`alpaca/1m-<feed>/<SYM>/<YYYY-MM>.json`, one file per symbol and finished month, all pages).
@@ -51,7 +51,10 @@ PAUSE = 0.35  # ~170 requests/min, under the free plan's 200
 
 def keys() -> dict[str, str]:
     with LOCAL_CONFIG.open("rb") as f:
-        path = os.path.expanduser(str(tomllib.load(f)["alpaca"]["env_file"]))
+        cfg = tomllib.load(f)
+    # `[marketdata]` since data-exit-2 (neutral names); the older section name still works.
+    section = cfg.get("marketdata") or cfg["alpaca"]
+    path = os.path.expanduser(str(section["env_file"]))
     env: dict[str, str] = {}
     with open(path) as f:
         for line in f:

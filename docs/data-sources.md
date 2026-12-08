@@ -1,9 +1,15 @@
 # Data sources for GrimsTrade
 
-## The runner's data path (design, lane `data-exit-1`, 2026-12-07; vendor-neutral 2026-12-08)
+## The runner's data path (design, lanes `data-exit-1` 2026-12-07 and `data-exit-2` 2026-12-08)
 
 Status: built and **dormant**. Nothing changes until the Actions secret `MARKETDATA_API_KEY` is
-set; with it absent the daily job runs exactly as before (dry run below). Why it exists: the
+set; with it absent the daily job runs exactly as before (dry runs below). Setting it switches
+the ETF source to P2 **and** the record to private mode (data-exit-2): from then on nothing
+downloaded is persisted on GitHub, the runner re-fetches what it needs on every run, and the
+public record carries only our own computed numbers, none from which a price can be
+recalculated; the detailed ledger is rebuilt privately on the owner's desktop. The two go
+together on purpose: the keyless ETF source is disallowed anyway, and the switch day is the one
+clean break for both. Why it exists: the
 keyless source the runner uses for ETF bars disallows scripts in its robots.txt and its terms
 forbid building a database from its data (lead call 2026-12-07; DECISIONS 2026-11-13), and
 yahoo-alt-1 found no keyless allowed source for ETF daily bars. The owner's rule of 2026-12-07:
@@ -23,7 +29,7 @@ host, endpoints, plan and licence text are in the private registry, not in this 
 | ETF distributions (per unit, ex-date) | today's keyless source | **P2**: cash distributions per unit on the ex-date; ex-dates after today are left out. |
 | BTC, ETH daily bars | the crypto exchanges (keyless) | unchanged |
 | 13-week T-bill rate | US Treasury Daily Bill Rates CSV, Fed H.15 for days the Treasury lacks (#395) | unchanged (both public domain) |
-| ETF 1-hour bars (collected, never read by trading or scoring) | today's keyless source | **P2**, 1-hour bars, same feed and adjustment |
+| ETF 1-hour bars (collected, never read by trading or scoring) | today's keyless source | **not collected** (data-exit-2: P2 rows may not sit in an Actions cache nor feed the RL work; Yahoo disallows scripts) |
 | crypto 1-hour bars, futures funding and open interest | the crypto exchanges (keyless) | unchanged |
 
 Fund issuers' distribution files were checked by yahoo-alt-1 and are not usable for all three
@@ -57,91 +63,192 @@ Points to watch, each checked on the first run with the secret:
   for the consolidated feed only and has **no single-exchange fallback** (such bars have other
   opens and closes). If refused, the ETF fetch fails like a source that is down (problem lines,
   nothing stored), and the fix is the runner-up vendor (follow-up), not the single-exchange feed.
-- **AI tools**: P2's data must not reach AI tools or ML training. The private store lives only
-  inside Actions caches of this repo; no agent reads it, research and the RL work never use it.
+- **AI tools**: P2's data must not reach AI tools or ML training. P2 rows exist only inside a
+  running job (the runner on GitHub, the desktop's rebuild); no agent reads them, research and
+  the RL work never use them, and no log carries a number from them (`publish.scrub`).
 - **Termination** clashes with the owner's rule "never delete data": the licence would require
   deleting the private store within days of closing the account. Owner's call before any
   termination; the account is free and need never be closed.
-- **Who can read the store.** A workflow run for a pull request can restore caches of the
-  default branch, and a fork's pull request runs the fork's own workflow file. So "nobody outside
-  can download it" holds only while pull requests are limited to collaborators (repo setting,
-  owner's; same exposure as the hourly store) and outside contributors' runs need approval.
+### What is stored where (private mode, data-exit-2, 2026-12-08)
 
-### What is stored where (the record split)
+The CoS ruling of 2026-12-08 05:55 (rule 2 covers Actions caches, artifacts, releases and logs:
+no downloaded data persisted on GitHub in any form; transient use inside a running job is fine)
+replaced #398's private Actions-cache store. The runner now **re-fetches** what it needs on each
+run and persists only what we compute. All downloaded rows count, the free ones too (the
+Treasury and H.15 rates, the exchanges' crypto bars, the distributions): only our own computed
+numbers stay public.
 
-With the secret set, downloaded numbers leave the public `paper-trail` branch from the switch day
-on (owner rule 2026-12-08: downloaded data never goes on GitHub):
-
-| File | Today | With the secret |
+| File on `paper-trail` | Public mode (secret absent, today) | Private mode (secret set) |
 |---|---|---|
-| `data/bars/*.csv` (all six symbols), `data/dividends.csv`, `data/revisions.jsonl` | on `paper-trail` | frozen on `paper-trail` as they were on the switch day (history not rewritten); new lines go to the **private store**, an Actions cache `record-private-<run>-<attempt>` that nobody outside can download (same reasoning as the hourly store, DECISIONS 2026-11-13) |
-| `data/digests/<file>.sha256` | - | on `paper-trail`, append-only: one HMAC-SHA-256 per private line, in order |
-| `ledger/decisions.jsonl` | weights, `prices` (closes seen), `data_through`, reason | the same without `prices` |
-| `data/rates.csv` (Treasury, public domain), `data/sources.jsonl` (dates and source ids; P2 is `p2`), `ledger/*`, `state/*`, `reports/*` | on `paper-trail` | unchanged **for now: `state/*` and `reports/*` must change before the switch** (below) |
+| `data/bars/*.csv` (six symbols), `data/dividends.csv`, `data/revisions.jsonl`, `data/rates.csv` | appended each run | **frozen** as they are on the switch day (history not rewritten, nothing removed). Each run re-fetches every row since then into its own checkout, uses it, and puts the file back (`publish split`); nothing re-fetched is saved anywhere |
+| `data/digests/<file>.sha256` | - | append-only, `<day> <HMAC> [<seen>]` per row version first used (row key `SYMBOL:ex_date` for distributions); `seen`, rates only, is when the rate was first stored (our own time stamp) |
+| `ledger/state-digests.jsonl` | - | append-only, one line per run: time, `data_through`, HMAC of the detailed state |
+| `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | weights, `data_through`, reason scrubbed of numbers (`publish.scrub`); no `prices` |
+| `ledger/problems.jsonl`, the Actions log | as now | scrubbed: a number that is not a date, a time or a count under 100 becomes `<n>` |
+| `state/portfolio.json` | cash, units, equity, marked_on, fills per book | `marked_on` and `fills` only |
+| `reports/weekly.md` | dollars, weekly and total returns | `weekly.render_public`, below |
+| `reports/scoreboard.md`, `reports/backtest.md` | full | a short page pointing to the private ledger |
+| `data/sources.jsonl` | dates and source ids | the same (each run logs the re-fetched span: first day, last day, rows, source) |
 
-The digests are keyed (HMAC; the random key lives only in the private store as `digest.key`)
-because a plain hash of a price row could be checked against the source's data by anyone holding
-it, and P2's outputs must not be usable "to identify" its data. What they still do: the private
-store can't be changed after the fact without the next run noticing, because each day's commit
-on `paper-trail` fixes the digests of the lines that run stored.
+**Digests.** The HMAC key is derived from the market-data secret (`publish.digest_key`:
+SHA-256 of a fixed label and the secret), so the runner and the owner's desktop share it with no
+further secret, and nobody without it can test a guessed price against a digest (a plain hash
+could "identify" the vendor's rows). Each run compares what it re-fetched with the newest digest
+of each row (`publish.compare`): a revised row, or a row the source no longer lists, is a problem
+line naming the file and the day, no number; the revised version gets its own digest line, so
+the next run is quiet and the revision stays on record. If every row differs at once, it says so
+in one line (the secret was changed: a record break to note in DECISIONS; a new secret starts a
+new digest key). Rates keep the time they were first stored (`publish.first_seen`), so the replay
+credits interest from when a rate was known, as before.
 
-The daily job (`.github/workflows/daily.yml`, steps skipped when `PRIVATE_RECORD` is not `true`):
-1. restore the newest `record-private-` cache into `private/`;
-2. `python -m grimstrade.publish overlay`: put the private lines back under `trail/`, **refusing**
-   (the run is skipped, the job fails) unless each private file continues the public file and its
-   extra lines match the digests in order. Lines past the digests (a run whose push failed after
-   the store was saved) are left out of today's run (they stay in the older cache entry); the next
-   fetch brings those days again;
-3. the run, unchanged, on the full record (every check and replay sees every bar);
-4. `publish split`: copy the private files into `private/`, append the digests of the new lines,
-   put the public files back as the branch has them;
-5. save the store as a new cache entry, **before** the record is pushed (so every digest on the
-   branch has its line in a saved store), then ask GitHub that the entry exists (`gh cache list`):
-   `actions/cache/save` only warns when a save fails, so its step's success proves nothing;
-6. commit and push only if the store was saved, after `publish guard` confirms no private file
-   differs from the branch's version.
+**Checking the public record without vendor data.** The promise "decided before the outcome"
+is unchanged: decisions are public, timestamped and committed before any outcome. The outcomes
+(the books' values) are a pure function of the public decisions, the public commit times and the
+downloaded rows the digests list. So anyone with access to the same sources can re-fetch and
+recompute every result; the owner's desktop does it every day (below) and checks the detailed
+state against the runner's keyed digest of it. What can no longer be checked from the branch
+alone: the exact prices (they are not on GitHub, by rule), and revisions smaller than a changed
+row (a digest says "changed", not by how much; volume is part of the row, so a volume revision
+also shows).
+
+**The public weekly summary** (`weekly.render_public`): as of the last Friday (it changes once a
+week), each book's rank, its lead or lag on holding the US stock market (SPY) over the same time
+in **whole percentage points**, how many of the four yardsticks it beats and how sure we are (the
+deflated Sharpe in words, without its number); crypto books included. No dollar figure, no daily
+or weekly return, no return of a single asset. What it still gives away, said plainly: a book
+that was all in cash for a stretch, compared with SPY, gives SPY's return over the stretch to
+within half a point, so a reader could estimate a weekly SPY close to about 0.5% from it and the
+frozen public bars. That is far coarser than any free delayed quote and is the lead's "coarse,
+slow aggregates" bar; if the CoS wants it stricter, drop the points and keep the ranks.
+
+**The test** (`tests/test_private_record.py`, synthetic answers only): a switch day in public
+mode and a week of private runs, committed like the job does. Nothing downloaded is committed
+after the switch day; the state attack of #398's review ((equity - cash) / units) has nothing to
+work on; and no number in anything committed after the switch (state, reports, decisions with
+their reasons, problem lines, sources log, digests) equals or comes within 0.01% of any
+downloaded price, rate or distribution. The same attack on a public-mode record recovers the
+close to the cent, so the attacker does work.
+
+### The daily job in private mode (`.github/workflows/daily.yml`)
+
+1. Check out `paper-trail` into `trail/` (unchanged); the record checks run on the frozen files
+   and the append-only digest files.
+2. Run (unchanged command; the secrets as environment variables). Each symbol's fetch starts the
+   day after the newest frozen row, so it brings the whole stretch since the switch day: one P2
+   request per ETF for bars (a page holds 10,000), one for its distributions; Kraken (720 daily
+   bars, Coinbase as fallback) for crypto; the Treasury (one CSV per year, H.15 for gaps) for the
+   rate. The usual checks, decisions, replay and reconcile then run on the full record. Revision
+   checks come from the digests (`compare`); the old `_revisions` step (which logs prices) is
+   skipped. Output streams are scrubbed (`publish.Scrubbed`).
+3. `publish split` (always, after the run): digest lines for new row versions, every downloaded
+   file back as the branch has it. Refuses (exit 2) if the run changed a frozen row.
+4. Commit only if split succeeded and `publish guard` finds no downloaded file changed and no
+   cash, units or equity in the public state.
+5. The hourly step (best effort, unchanged otherwise) takes no ETF hours in private mode: P2 rows
+   may not sit in an Actions cache, and nothing from P2 may feed the RL work. P2's hourly path of
+   #398 is removed.
+
+**Rate limits.** P2's free tier: 200 requests a minute, and consolidated history only for
+requests ending 15+ minutes ago (each request ends 20 minutes before now). A run sends about ten
+P2 requests (twenty with the desktop's rebuild, at another hour); `marketdata` keeps 0.35 s
+between two P2 requests (at most about 170 a minute) even when a request pages. The re-fetch grows
+by one row per ETF per day: one page lasts about 40 years.
+
+**Known limits.** A split in an ETF after the switch day: P2 adjusts its whole history, the
+re-fetched rows then jump against the frozen ones and `data.append` refuses them (the same guard
+as today); it needs a documented correction (a DECISIONS note and a new frozen point), not yet
+built. Kraken serves 720 daily bars: about two years after the switch the crypto re-fetch falls to
+Coinbase (300 per page, paged by date) or needs one more source. A decision counts from its
+commit time in the desktop's rebuild but from its own time stamp during the run (`in_force`);
+fills are at the next open, so this changes nothing unless a run commits across a crypto
+midnight.
+
+### The private ledger (CoS ruling (c)): rebuilt on the desktop
+
+Two ways were weighed. (1) The runner pushes the detailed state and reports to a new private
+repository with a fine-grained token secret. (2) A desktop job rebuilds them from the public
+record and the sources into the private folder. **Chosen: (2)**, because:
+- no new repository, no token: a write token to a private repository, held by a public
+  repository's Actions, is a standing exposure (any compromised action or workflow change on
+  `main` could read or write it), and the owner would have to create and rotate it;
+- it adds no owner step beyond the two secrets already needed: the desktop reads the same
+  market-data key from the local key file and derives the same digest key;
+- it is honest: the ledger is rebuilt from the public record with the runner's own code and
+  checked against the runner's keyed state digest (`verify.jsonl` says whether it matched and
+  lists revised rows); a mismatch makes the job exit 1;
+- it is resumable: the whole ledger is rebuilt each time from the record, so days the desktop was
+  off need no catch-up, and any machine with the key file and the private folder can do it.
+The cost: the owner's detailed view is as fresh as the desktop's last run (daily at 07:15 UTC and
+at boot if missed), and it lives in the private repository (our own computed numbers, private
+because they would let the vendor's prices be recalculated).
+
+`python -m grimstrade.desktop ledger --commit` (`src/grimstrade/desktop.py`): a scratch clone of
+`paper-trail` under the cache root, `restore` (re-fetch exactly the rows the digests list, rates
+with their first-seen times), the runner's replay, then `<private_dir>/ledger/`: `state.json`
+(cash, units, equity per book), `daily/<run date>.json`, the full `scoreboard.md`, `backtest.md`
+and `weekly.md`, `verify.jsonl`. It commits only that folder in the private repository and
+pushes; it never stashes, rebases or touches other files, so a refused push waits for the next
+run. Its log is scrubbed like the runner's. P2 rows exist only inside that run and in the scratch
+clone under the cache root, which no agent reads.
+
+### The hourly store moves off GitHub (CoS ruling (d))
+
+`python -m grimstrade.desktop intraday`, hourly by a systemd user timer: crypto hours, futures
+funding and open interest (`grimstrade.intraday`, keyless exchanges, unchanged code) into
+`<cache root>/intraday-desktop/`. No ETF hours: Yahoo's robots.txt disallows scripts (no new
+Yahoo request anywhere), and P2's may not feed the RL work. Gaps while the desktop is off are
+accepted and logged (`collect-log.jsonl`: a `gap` entry with its length); each series asks its
+source from its newest stored row on, so a gap inside the source's window is filled by the next
+run (crypto hours: Kraken serves 720 hours, 30 days; funding and open interest likewise from the
+newest stored row); a longer one stays a gap.
+`scripts/desktop/install-timers.sh` installs both timers (user units, no sudo,
+`Persistent=true`).
+
+**The switch, and why nothing is removed yet.** The GitHub-side hourly store and its workflow
+steps stay as they are. `INTRADAY_ON_GITHUB: "yes"` in `daily.yml` (job `env`) is the switch: a
+one-line PR sets it to `"no"` once the desktop collector has run for some days **and**
+cache-rescue-1 (PR #426) has verified its rescue of the stored cache entries. Deleting the
+GitHub cache entries waits for that verified rescue too (and is never done to downloaded data on
+disk: owner rule 1).
+
+### Proposal: AGENTS.md's append-only rule (not changed by this PR)
+
+AGENTS.md says: "Never rewrite lines in `ledger/` or rows in `data/bars/` on the `paper-trail`
+branch. Append only." In private mode `data/bars/` stops growing, so the rule needs new words.
+Proposed:
+
+> Never rewrite lines in `ledger/` or rows in `data/` on the `paper-trail` branch: they are only
+> ever appended to. In private mode (docs/data-sources.md) the downloaded files in `data/` (bars,
+> distributions, revisions, rates) are frozen at the switch day and get no new rows at all;
+> their replacement, `data/digests/` and `ledger/state-digests.jsonl`, is append-only. Never
+> commit a downloaded row to any branch.
 
 ### Failure policy
 
-- A source answer that fails: a problem line, the run goes on, the next run catches up
-  (unchanged rule). No silent fallback to a keyless or single-exchange source while the secret is
-  set.
-- A malformed secret (not `<key id>:<secret key>`) or a missing or malformed
-  `MARKETDATA_API_CONFIG`: the run stops with an error that shows neither value.
-- A private store that is missing, short, changed or without its key while digests exist: the
-  record stops (overlay refuses) rather than run on doubtful bars. Recovery is a documented
-  correction, not built yet: rebuild the store by refetching the days from P2 and keeping only
-  lines whose digests match; days that no longer match are listed and the owner-visible report
-  says so. GitHub deletes a cache entry not read for 7 days: a daily job that stops for a week
-  loses the store (the same exposure the hourly store accepts).
-
-### Open points for the lead (technical; agents decide)
-
-- **Published state recalculates P2's prices: must be fixed before the secret is set** (review
-  of #398, 2026-12-08), required both by P2's licence (derived data that can recalculate its
-  data counts as its data "regardless of form, delay, aggregation"; redistribution covers
-  "derived, delayed" forms, so a publication delay is no fix) and by the owner's rule that
-  downloaded data never goes on GitHub. `state/portfolio.json` gives buy_hold_spy's close exactly
-  ((equity - cash) / units; the review's dry run with synthesized bars recovered the stored close
-  to the cent), its cash/units changes give fill prices (opens), cash jumps give distributions;
-  the reports' daily USD equity, with units already public, gives each close to about 5 cents.
-  Required in private mode: no cash, units or equity in the public state; no daily per-book USD
-  equity or returns in the public reports (coarse aggregates at a slow cadence only, the lead's
-  call); crypto books likewise; no downloaded number in problem lines or the public Actions log
-  (`data.append` jump, `append_dividends`, `reconcile` fill price). No P2 data feeds the RL work.
-  Read P2's product terms (in the registry) before the switch. Queued in `next-steps.md`.
+- A source answer that fails: a problem line, the run goes on; because every run re-fetches the
+  whole stretch, the next run has the day again. No silent fallback to a keyless or
+  single-exchange source while the secret is set.
+- A malformed secret or a missing or malformed `MARKETDATA_API_CONFIG`: the run stops with an
+  error that shows neither value.
+- A re-fetched row that differs from its digest, or is gone: a problem line without numbers; the
+  run uses today's row (there is no stored copy to prefer, by rule).
+- A run that changed a frozen row, or left a downloaded file changed: `split` or `guard` refuses
+  and nothing is committed that day.
+- The desktop's rebuild that does not match the runner's digest: `verify.jsonl` says so and the
+  job exits 1; the lead looks at it (revised rows are listed in the same line).
 
 ### The switch
 
 Two secrets: `MARKETDATA_API_KEY` = `<key id>:<secret key>` of the private market-data account
-(issued together; the job derives `PRIVATE_RECORD` from this one alone), and
-`MARKETDATA_API_CONFIG` = P2's endpoints as one JSON object (`marketdata.endpoints`; the value to
-paste is in the private registry). The run steps get both as environment variables;
-`marketdata.authorize` registers the key as request headers for the configured host only
-(`sources.HEADERS`, unredirected), so it never appears in a URL, a log line or an error message.
-Removing the key switches everything back to today's path on the next run; the digests and
-frozen files stay on the branch, and the private store's lines would then be missing from the
-public bars, so switching back is a record break to note in DECISIONS, not a free toggle.
+(the job derives `PRIVATE_RECORD` from this one alone), and `MARKETDATA_API_CONFIG` = P2's
+endpoints as one JSON object (`marketdata.endpoints`; the value is in the private registry). No
+third secret: the private ledger needs no token (above). The run steps get both as environment
+variables; `marketdata.authorize` registers the key as request headers for the configured host
+only (`sources.HEADERS`, unredirected), so it never appears in a URL, a log line or an error
+message. Removing the key switches back to public mode on the next run: the frozen files would
+then grow again from the switch day, missing the private stretch, so switching back is a record
+break to note in DECISIONS, not a free toggle. The desktop's `local.toml` needs a `[marketdata]`
+section (`local.toml.example`) naming the existing key file and the endpoint file.
 
 ### Dry run (2026-12-07, re-run 2026-12-08 by the review; local, offline, nothing pushed)
 
