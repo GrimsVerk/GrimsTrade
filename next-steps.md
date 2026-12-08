@@ -848,7 +848,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 survey-mfg-1: gate card + test, Philadelphia Fed manufacturing survey six-months-ahead expectation vs next-month US equity excess return; branch survey-mfg-1
+- survey-mfg-1 (2026-12-08, DONE, PR #453): gate `survey-mfg` (W number from the lead) on the
+  Philadelphia Fed factory survey's six-months-ahead general-activity index (unadjusted, never
+  revised) before next-month US excess return, predicted b < 0 (Campbell-Diebold): FAILS, t +0.67
+  (wrong side), ranks 28/41 shifted and 27/41 IAAFT; proposed under W36's mechanism (+1 gate).
+  Record `research/survey-mfg-1.md`. Follow-ups: none (the channel is spent with W104).
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);

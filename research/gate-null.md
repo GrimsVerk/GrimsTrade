@@ -1850,3 +1850,23 @@ replication. Recount on `main` after recount-1 (#429; 141 mechanisms, 30 tested 
 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications
 (R32, R36, R45, R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071.** No follow-ups on
 W111. Review re-ran R111 from cache: identical output.
+
+## Count after `survey-mfg` (survey-mfg-1, 2026-12-08; on `main` e1ba0e5 after R111 (#428); desktop run; gate number from the lead; proposed under W36's mechanism, the lead decides)
+
+`survey-mfg` (inputs-wide-1's find 2; card pushed before any number): French Mkt-RF of month m+2
+on the Philadelphia Fed Manufacturing Business Outlook Survey's six-months-ahead general-activity
+diffusion index, not seasonally adjusted and never revised, of survey month m+1 (released on its
+third Thursday, inside m+1), minus the same calendar month's mean over the five previous years;
+controls c12, c1, rv; NW 2; 629 rows 1973-04 .. 2025-08; predicted b < 0 (Campbell and Diebold
+2009, counter-cyclical premium). **Fails**: b +0.0046 % per point (+0.13 per SD 27.5), t +0.67
+(wrong side); rank 28 of 41 earlier-dose calendars (k = 25 .. 103 odd; median -0.20, SD 1.08, 5-95%
+-1.70 .. +1.57) and 27 of 41 IAAFT surrogates (gating, acf1 0.907, end gap 1.03; median -0.32, SD
+1.37); phase 30 shown. Rule (b): out of scope (1-month outcome), STEP no, FLAG no; the 12-month
+cell in scope, STEP no, FLAG no. Shown: surveys 2003-03 .. 2025-09 (after Campbell-Diebold's
+sample) t +2.86 on the wrong side (step 6: noted only); outcome one month later -0.01; 12-month
+change +1.39; no other cell past abs(t) 1.4. Downloads 0 bytes; no Yahoo request; no P8 file.
+Proposed under W36's mechanism (W104, the SPF reading of the same channel, is counted there): +1
+gate, no mechanism. **As proposed: 141 mechanisms, 30 tested by a strategy, none passed; 113
+gates (main's 112 plus this one), seven kill-only passes (W32, W36, W45, W53, W73, W99, W111),
+all seven killed by their replications; family bar p < 0.10 / 141 = 0.00071.** Record
+`survey-mfg-1.md`.
