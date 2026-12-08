@@ -1583,6 +1583,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W36's mechanism; as proposed, on main after #390 (136 / 98): 137 mechanisms, 100 gates, bar
   0.10 / 137 = 0.00073. Follow-ups: none (the
   Livingston expected-growth candidate is W104's reading at half the frequency: not recommended).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W103 counted
+    under W24's mechanism (forecaster disagreement as a priced state; profit-growth vs inflation
+    disagreement is a different variable, the same mechanism); W104 counted under W36's mechanism
+    (counter-cyclical / output-gap premium). wide-62 adds 0 mechanisms, +2 gates. On main after
+    #390 (136 mechanisms, 98 gates): 136 mechanisms, 29 tested by a strategy, 100 gates, five
+    kill-only passes, bar 0.10 / 136 = 0.00074.
 
 ## Lane queue (each from `main`)
 

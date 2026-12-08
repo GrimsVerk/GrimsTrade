@@ -1556,7 +1556,7 @@ capital), W102 new (public capital as a shared input, Belo and Yu 2013).
 five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; family bar
 p < 0.10 / 136 = 0.00074.** Record `wide-61.md`.
 
-## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W101 and W102 (wide-61, #390); desktop run; card proposes W103 new, W104 under W36's mechanism; the lead decides)
+## Count after W103 and W104 (wide-62, 2026-12-07; on `main` after W101 and W102 (wide-61, #390); desktop run; W103 under W24's mechanism, W104 under W36's mechanism, lead's call)
 
 W103 `profit-disagreement` (an uncertainty premium measured by forecaster disagreement, Anderson,
 Ghysels and Juergens 2009: French Mkt-RF of month m+2 on ln of the SPF interquartile range of
@@ -1569,7 +1569,10 @@ probability of negative real-output growth next quarter, RECESS2; same design an
 b > 0) **fails**: t +0.20; rank 29 of 41 shifted (median +0.61, SD 0.94; k 45..61 at +1.1..+2.6,
 the opposite phase of an eight-to-nine-year survey cycle) and 19 of 41 IAAFT (gating, acf1 0.926,
 end gap 1.18; phase 19 shown); without 2008-09 .. 2009-06 -0.10. No replication fixed for either.
-Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. As proposed: **137 mechanisms, 29 tested
-by a strategy, none passed; 100 gates (main's 98 plus W103 and W104), five kill-only passes (W32,
-W36, W45, W53, W73), each killed by its replication; family bar p < 0.10 / 137 = 0.00073** (136
-mechanisms and bar 0.00074 if W103 goes under W24's or W44's). Record `wide-62.md`.
+Downloads 0.82 MB (Philadelphia Fed); no Yahoo request. The card proposed W103 new; lead's call
+after review (Desktop lead 2026-12-07, reversible by the owner): W103 under W24's mechanism
+(forecaster disagreement as a priced state; profit-growth rather than inflation disagreement is a
+different variable, the same mechanism), W104 under W36's mechanism (counter-cyclical / output-gap
+premium): 0 mechanisms, +2 gates. **136 mechanisms, 29 tested by a strategy, none passed; 100
+gates (main's 98 plus W103 and W104), five kill-only passes (W32, W36, W45, W53, W73), each killed
+by its replication; family bar p < 0.10 / 136 = 0.00074.** Record `wide-62.md`.

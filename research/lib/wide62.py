@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import FRENCH_PIN, PHILLY_SPF_PIN  # noqa: E402
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
@@ -42,7 +42,7 @@ RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
 SHIFTS = tuple(range(25, 104, 2))  # 40 earlier-dose calendars, k months
 SEED103, SEED104 = 5703, 5704
-DISP = "philly-spf/2026-11-19/Dispersion_2.xlsx"  # wide-12's cache copy
+DISP = f"{PHILLY_SPF_PIN}/Dispersion_2.xlsx"  # wide-12's cache copy
 PROB = "wide-62/spf/2026-12-07/prob.xlsx"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"

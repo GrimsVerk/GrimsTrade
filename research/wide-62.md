@@ -27,6 +27,8 @@ and no request to any Yahoo host.**
   [`results/wide-62-dry.md`](results/wide-62-dry.md), pushed 5853c51 before the real run). One
   dry run (rerun once for a cosmetic survey-label fix before it was pushed; the gate code did not
   change), one real run; no code changed between the pushed dry run and the real run.
+- Review 2026-12-08: the dispersion path now reads `snaps.PHILLY_SPF_PIN` (the same folder,
+  eng-pins-2's pin test); dry and real run re-run from the cache, results files byte-identical.
 
 **Count carried in** (`gate-null.md` on `main` 8710f47, recounted): **135 mechanisms, 29 tested by
 a strategy, none passed; 96 gates, five kill-only passes (W32, W36, W45, W53, W73), each killed by
@@ -156,6 +158,15 @@ of negative real-output growth in the quarter after the survey quarter; controls
   W104), five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication; bar
   0.10 / 137 = 0.00073.** If W103 goes under W24's or W44's mechanism: 136 mechanisms, 100
   gates, bar 0.00074. The lead decides.
+- **Lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W103 counted
+  under W24's mechanism** (forecaster disagreement as a priced state; disagreement about profit
+  growth rather than inflation is a different variable, the same mechanism): +1 gate, no
+  mechanism. **W104 counted under W36's mechanism** (the counter-cyclical / output-gap premium):
+  +1 gate, no mechanism. wide-62 adds 0 mechanisms, +2 gates.
+- On `main` after W101 and W102 (wide-61, #390; unchanged by #385, #393 and #400): 136
+  mechanisms, 98 gates. After this lane: **136 mechanisms, 29 tested by a strategy, none passed;
+  100 gates (main's 98 plus W103 and W104), five kill-only passes (W32, W36, W45, W53, W73), each
+  killed by its replication; bar 0.10 / 136 = 0.00074.**
 
 ## Follow-ups (not done here)
 
