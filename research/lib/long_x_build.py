@@ -39,15 +39,15 @@ def root() -> Path:
 def alfred(sid: str) -> Series:
     """The series data-long-3 read from its ALFRED vintage 2025-11-10. Public-domain US series
     (H.15, H.10, BLS PPI, EIA oil) come from their publishers since fred-resource-1, cut at the
-    vintage's last observation (`fredsub.COPY_LAST`); the third-party ones (OECD, IMF), EXGEUS
-    and WTISPLC still read the retired FRED file and fail once it is deleted
+    vintage's last observation (`fredsub.COPY_LAST`); the third-party ones, EXGEUS and WTISPLC
+    still read the retired FRED file (kept, not used for new work)
     (research/fred-resource-1.md)."""
     if sid in fredsub.COPY_LAST["data-long-3"]:
         return lx.parse_alfred(fredsub.copy_text("data-long-3", sid, root()))
     p = root() / f"data-long-3/alfred/{fx.VINTAGE}/{sid}.csv"
     if not p.exists():
         raise FileNotFoundError(
-            f"{sid}: retired FRED copy deleted and not re-sourced (research/fred-resource-1.md)"
+            f"{sid}: retired FRED copy missing and not re-sourced (research/fred-resource-1.md)"
         )
     return lx.parse_alfred(p.read_text())
 

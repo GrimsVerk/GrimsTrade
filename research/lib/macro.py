@@ -106,8 +106,8 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
     The public-domain series in `fredsub.COPY_LAST["fred-api"]` (H.15 rates and spreads, H.10,
     H.4.1, EIA oil) come from their publishers since fred-resource-1, cut at the old FRED copy's
     last day (equal on every day except FRED's own spreads: T10Y2Y on 3 of 12,609 days, T10Y3M on
-    2 of 11,218; research/fred-resource-1.md). BAA10Y, AAA10Y, VIXCLS (Moody's, Cboe) still read
-    the retired copy and fail once it is deleted."""
+    2 of 11,218; research/fred-resource-1.md). BAA10Y, AAA10Y, VIXCLS (third-party publishers)
+    still read the retired copy (kept, not used for new work)."""
     if raw is None and series in fredsub.COPY_LAST["fred-api"]:
         raw = [
             {"date": (x := d.isoformat()), "value": repr(v), "realtime_start": x, "realtime_end": x}

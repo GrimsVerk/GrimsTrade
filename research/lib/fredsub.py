@@ -14,7 +14,7 @@ is one line. `series(fred_id, last)` gives the sorted (date, value) list `long_x
 returned. The equality with the cached FRED copies (statistics only) is in the record, section 3.
 
 Snapshots are pinned below (write-once cache folders). Not here: third-party series that came via
-FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) and BEA (its scriptable
+FRED (non-US-government publishers) and BEA (its scriptable
 paths are robots-disallowed or keyed); see the record, sections 4 and 5.
 """
 
@@ -365,12 +365,13 @@ COPY_FILES: dict[str, tuple[str, date]] = {
 def read_copy(root: Path, rel: str) -> str:
     """Text of the retired FRED copy `rel` as the primary source gives it (`csv_text`, cut at the
     copy's last observation) when it is in `COPY_FILES`; otherwise the cached file itself, which
-    fails clearly once the FRED folders are deleted (third-party and BEA series)."""
+    fails clearly if that file is missing (third-party and BEA series; the FRED copies are kept,
+    not used for new work)."""
     if rel in COPY_FILES:
         sid, last = COPY_FILES[rel]
         return csv_text(sid, last, root)
     p = root / rel
     if not p.exists():
-        raise FileNotFoundError(f"{rel}: retired FRED copy deleted and not re-sourced "
+        raise FileNotFoundError(f"{rel}: retired FRED copy missing and not re-sourced "
                                 "(research/fred-resource-1.md)")  # fmt: skip
     return p.read_text()

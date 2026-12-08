@@ -1949,16 +1949,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   one ALFRED vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
   series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
   bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
-  revisions). Folders safe to delete after merge: record section 7.
-  - DEEPER: ALFRED vintages from primary archives (record section 5): macro.py from the
-    Philadelphia Fed RTDSM (card first: vintage dates shift), W99/W100 from the H.8 release
-    archive, W51 family from the G.19 archive; until rebuilt their as-known cells are "not
-    reproducible: vintages retired" once the folders go.
+  revisions). The FRED copies are kept, not used (owner data rule); record section 7 lists
+  the folders no code reads any more and those still read for inputs not re-sourced.
+  - DEEPER: ALFRED vintages from primary archives (record section 5): W99/W100 from the H.8
+    release archive, W51 family from the G.19 archive, macro.py's vintages (private dataset P6
+    once ruled on, or release archives; card first: vintage dates shift); until rebuilt their
+    as-known cells are "not reproducible from primary sources: vintages retired".
   - WIDER: BEA series via the CoS browser (fetch list item 11); third-party re-source where the
-    terms allow (BIS, Eurostat; OECD once its terms page is read by hand); EXGEUS (EUR before
-    1999) and WTISPLC have no primary route here.
-  - Cboe: its terms read as forbidding storage; decide the `cboe/` cache and macro.py's VIX
-    (record section 6).
+    terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
+    hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
+  - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
+    decides the existing direct cache of that index and macro.py's VIX feature.
   - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 FRED API copy).
 
 ## Lane queue (each from `main`)

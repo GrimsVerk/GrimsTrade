@@ -6,8 +6,9 @@ For every FRED copy of a public-domain US series named in `COPIES` (read-only, u
 transition rule of DECISIONS 2026-12-08), loads the same FRED id from its publisher via
 `fredsub.load` and compares, up to the FRED file's last date: dates in both, dates on one side
 only, number of dates whose values differ by more than 1e-9, the largest absolute and relative
-differences with their dates. Prints a Markdown table; never prints a data row. Run once before
-the FRED copies are deleted; the table in `research/fred-resource-1.md` comes from this script.
+differences with their dates. Prints a Markdown table; never prints a data row. The FRED copies
+are kept, not used for new work; this check documents the provenance of the replacements (the
+table in `research/fred-resource-1.md` comes from this script).
 """
 
 from __future__ import annotations

@@ -71,7 +71,7 @@ def policy_rate(area: str) -> Series:
 
 def alfred4(sid: str) -> Series:
     """data-long-4's ALFRED vintage 2025-11-10. US CPI (CPIAUCNS) comes from BLS since
-    fred-resource-1, cut at the vintage's last month; the OECD series still read the retired
+    fred-resource-1, cut at the vintage's last month; the third-party series still read the retired
     FRED file (research/fred-resource-1.md)."""
     if sid in lxb.fredsub.COPY_LAST["data-long-4"]:
         return lx.parse_alfred(lxb.fredsub.copy_text("data-long-4", sid, lxb.root()))

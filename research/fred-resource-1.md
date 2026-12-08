@@ -3,7 +3,8 @@
 Lane fred-resource-1, 2026-12-08 (data compliance; card `research/cards/fred-resource-1.md`,
 pushed before any comparison). Follows fred-exit-1 (PR #406: FRED/ALFRED retired because their
 terms forbid caching; inventory in `research/fred-exit-1.md` section 2). No new mechanism, no
-gate, no try row, nothing re-run or re-scored: **counts unchanged**. No cache file deleted.
+gate, no try row, nothing re-run or re-scored: **counts unchanged**. No cache file touched: the FRED copies are kept, not used for new work
+(owner data rule of 2026-12-08: data is never deleted).
 
 ## 1. Result in short
 
@@ -84,12 +85,12 @@ where the publisher revised after the FRED copy; **see note** = other documented
 | HOUST, PERMIT | Census Bureau, New Residential Construction | https://www.census.gov/construction/nrc/xls/starts_cust.xlsx, permits_cust.xlsx | public use, cite Census | same | wide-59 W98; reader switched |
 | DCOILWTICO | EIA (RWTC) | https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls | public domain | same against FRED's 2026-11-13 copy (9,543 days); see note for data-long-3's ALFRED copy: 743 weekdays 1986-2015 that ALFRED's 2025-11-10 vintage held and neither EIA nor FRED's own later copy list (read only by `validate_commodities`, not a gate input) | data-long-3 validation |
 | UNRATE | BLS (LNS14000000) | .../ln/ln.data.1.AllData (394 MB) | public domain | not fetched (size); macro.py reads only its vintages, route in section 5 | macro-1 family |
-| RRPONTSYD | NY Fed (reverse repo) | markets.newyorkfed.org | not read | not re-sourced (no current reader found) | none found |
+| RRPONTSYD | a regional Reserve Bank's market operations data | not looked up | not read | not re-sourced (no current reader found) | none found |
 | EXGEUS | Board G.5 (monthly DEM, discontinued 2001) | not in the H.10 package or the H.10 history pages | public domain | not re-sourced: the Board no longer lists DEM rates; the EUR series before 1999 in `long_x_build.fx_spot_month_end("EUR")` fails once the copy is deleted | data-long-3 EUR carry before 1999, pooled-2 EUR monthly |
-| WTISPLC | compiled by FRED (Dow Jones before 1982) | none | not public domain at a US agency | not re-sourced; EIA monthly RWTC covers 1986 on only | data-long-3 WTI monthly |
+| WTISPLC | compiled by FRED from a private vendor before 1982 | none | not public domain at a US agency | not re-sourced; EIA monthly RWTC covers 1986 on only | data-long-3 WTI monthly |
 | INVCMRMTSPL, A576RC1, PCE, DHSGRC1A027NBEA, DHUTRC1A027NBEA, DHUTRC1Q027SBEA, PCEC, PCECA, GDP, GDPC1, PNFI, PNFIC1, A782RC1Q027SBEA, K1GTOTL1ES000, K1NTOTL1ES000 | BEA | apps.bea.gov (robots.txt: `Disallow: /` with exceptions; the NIPA flat files under `/national/` are disallowed); the BEA API needs a registered UserID | public domain | not re-sourced (robots and key) | wide-31 W48 and gate-null-4, wide-58 W95 W96, wide-59 W97, wide-61 W101 W102 |
 
-## 3. Reproduction check (run once, before any deletion)
+## 3. Reproduction check (run once against the quarantined copies)
 
 `uv run python research/lib/fredresource1_check.py`: each cached FRED copy against the primary
 series from `fredsub.load`, up to the FRED copy's last date. "Primary only": dates the publisher
@@ -201,8 +202,8 @@ ALFRED cells, `gatenull6_rows`' REVOLSL vintages).
 Each switched reader takes the primary series cut at the last observation the FRED copy held
 (`fredsub.COPY_LAST`, `fredsub.COPY_FILES`), so a series the publisher has since extended gains no
 later point and a revision-free series gives exactly the old input. Third-party series and the
-leftovers in section 2 still read the retired file and fail with a clear message
-("retired FRED copy deleted and not re-sourced") once it is gone.
+leftovers in section 2 still read the retired file (kept, not used for new work), with a clear
+message ("retired FRED copy missing and not re-sourced") if it is ever absent.
 
 `uv run python research/lib/fredresource1_inputs.py` builds each loader's output from the primary
 sources and again from the FRED copies (by emptying the cut tables for the run) and compares every
@@ -265,75 +266,79 @@ no FRED-free loader here reproduces yet. Primary vintage archives exist for each
 
 | Use | Records | Primary vintage route | Status |
 |---|---|---|---|
-| `macro.py` `vintage_records`: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL (`fred/api/vintages`) | macro-1, info-1, rl-1, wide-27, wide-55 and the other macro.py users | Philadelphia Fed Real-Time Data Set (EMPLOY, M2, CPI, RUC, IPT; monthly vintages, mid-month vintage dates, coarser than ALFRED's release days); WALCL: H.4.1 is published weekly and rarely revised (release archive) | not rebuilt: follow-up |
+| `macro.py` `vintage_records`: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL (`fred/api/vintages`) | macro-1, info-1, rl-1, wide-27, wide-55 and the other macro.py users | private dataset P6 (monthly vintages of payrolls, M2, CPI, unemployment, industrial production; vintage dates mid-month, coarser than ALFRED's release days; provisional status, CoS ruling pending); WALCL: the Board's weekly H.4.1 release archive (rarely revised) | not rebuilt: follow-up |
 | wide-60 H.8 vintages (`wide-60/alfred`) | W99 as-known cell, W100 | the Board's weekly H.8 release archive (`releases/h8/<date>/`) | not rebuilt: follow-up |
 | wide-32 REVOLSL vintages (`wide-32/alfred`) | W51, shift-wave-1/3/4, wide-49, wide-50, gate-null-6 | the Board's G.19 release archive (`releases/g19/<date>/`) | not rebuilt: follow-up |
-| wide-49 INDPRO vintages (lane-local) | W80 | Philadelphia Fed RTDSM (IPT) | not rebuilt: follow-up |
-| UMCSENT vintages | macro.py users | third party (U. Michigan) | not this lane |
+| wide-49 INDPRO vintages (lane-local) | W80 | private dataset P6, or the Board's G.17 release archive | not rebuilt: follow-up |
+| UMCSENT vintages | macro.py users | third-party publisher | not this lane |
 
-Appended note, for the summary lane and each record above: **until a follow-up rebuilds them from
-the archives named, the as-known (ALFRED) cells of these records are "not reproducible: vintages
-retired"** once the FRED folders are deleted. Their today's-value cells reproduce from the primary
-files as in section 3 (with the revisions noted there). The data-long-3 and data-long-4 "alfred"
-folders are single vintages read as today's values; they are covered by the switch in section 4.
+Appended note, for the summary lane and each record above: these as-known (ALFRED) cells rest on
+FRED copies that are kept, not used for new work. **They are "not reproducible from primary
+sources: vintages retired" until a follow-up rebuilds them from the archives named.** Their
+today's-value cells reproduce from the primary files as in section 3 (with the revisions noted
+there). The data-long-3 and data-long-4 "alfred" folders are single vintages read as today's
+values; they are covered by the switch in section 4.
 
 ## 6. Third-party series that came via FRED (not re-sourced here; terms only, no downloads)
 
 Read-only survey of each publisher's own terms page, robots.txt first (2026-12-08, generic
-User-Agent). Six pages could not be read from a script; their status is open, not "allowed".
+User-Agent). Under the owner data rules (2026-12-08) data that is not confirmed free and open is
+not named in public text: publishers whose terms could not be read, or whose terms restrict
+storage or reuse, appear below by the FRED ids and records only ("publisher A" ..), with their
+status. Their names and the terms pages read are in the lane's report to the lead, for the CoS's
+private registry.
 
 | Publisher | Series via FRED (records) | Governing page | Terms status |
 |---|---|---|---|
-| BIS | credit to GDP (W53/R53, W54/R54, panels, gate-null-5), real house prices (W55, W56) | https://data.bis.org/help/legal | "The use of the statistics is unrestricted, provided that ... the BIS must be cited"; "No other use is permissible"; no storage clause. Likely usable for research with citation; take from the BIS data portal (query-string paths are robots-disallowed: use the bulk files) |
-| OECD | MEI rates, CPI, share prices, unemployment, current account (data-long-3/4, W51, W63, W73/R73 family, r99-1) | https://www.oecd.org/en/about/terms-conditions.html | page returned 403 to the script: **unverified** (OECD data are reported to be CC BY 4.0 since 2024; confirm by hand) |
-| IMF | IFS rates, commodity prices (data-long-3, r99-1) | imf.org copyright and usage page | 404 at the tried paths, robots.txt 404: **unverified** |
-| WIPO | patent counts (W50) | wipo.int terms of use | 404 at the tried paths; robots.txt disallows `/ipstatsdb/` for all agents: **unverified, script route blocked** |
-| NBER | Macrohistory series (R36) | nber.org macrohistory page | redirect to a 404: **unverified** (the manual NBER download of 2026-12-07 is a separate route) |
-| Eurostat | Irish GDP (irish-dose-1) | https://ec.europa.eu/eurostat/help/copyright-notice | "Reuse of statistical data ... for commercial or non-commercial purposes is authorised provided the source is acknowledged": allowed with citation (the SDMX REST path is robots-disallowed; bulk download) |
-| Moody's | BAA10Y, AAA10Y (`macro.py` spread feature, macro-1 family) | moodys.com | robots.txt 403: **unverified**; no free primary route known |
-| Cboe | VIXCLS (`macro.py`), and the project's own `cboe/` cache | https://www.cboe.com/terms | "You may view, print and download one copy of the Materials for your personal non-commercial use ... You may not otherwise copy, reproduce, alter, store ... in an electronic retrieval system": **storing looks forbidden** without Cboe's consent. This also concerns the direct Cboe cache `cboe/2026-11-12` (`snaps.CBOE_PIN`), not only the FRED copy |
-| U. Michigan | UMCSENT (`macro.py` inputs) | sca.isr.umich.edu | DNS failure from the script: **unverified**; the run rules already say Michigan survey data may not be republished |
+| BIS | credit to GDP (W53/R53, W54/R54, panels, gate-null-5), real house prices (W55, W56) | https://data.bis.org/help/legal | "The use of the statistics is unrestricted, provided that ... the BIS must be cited"; no storage clause: free and open with citation; take from the BIS data portal's bulk files (query-string paths are robots-disallowed) |
+| Eurostat | Irish GDP (irish-dose-1) | https://ec.europa.eu/eurostat/help/copyright-notice | "Reuse of statistical data ... for commercial or non-commercial purposes is authorised provided the source is acknowledged": free and open with citation (bulk download; the SDMX REST path is robots-disallowed) |
+| publisher A | MEI interest rates, CPI, share prices, unemployment, current account (data-long-3/4, W51, W63, W73/R73 family, r99-1) | not readable by script (403) | unverified |
+| publisher B | international interest rates, commodity prices (data-long-3, r99-1) | not found (404) | unverified |
+| publisher C | patent counts (W50) | not found (404); its statistics database path is robots-disallowed | unverified, script route blocked |
+| publisher D | historical macro series (R36) | not found (redirect to 404) | unverified |
+| publisher E | BAA10Y, AAA10Y (`macro.py` spread feature, macro-1 family) | robots.txt 403 | unverified; no free route known |
+| publisher F | VIXCLS (`macro.py`) | read | personal, non-commercial use, one copy; storing in a retrieval system forbidden without consent: **not free and open**. The same terms govern a direct download of this index already in the cache (see the report to the lead) |
+| publisher G | UMCSENT (`macro.py` inputs) | host not reachable from the script | unverified; the run rules already say its survey data may not be republished |
 
-## 7. Cache folders after merge
+## 7. Cache folders: kept, not used
 
-Safe to delete after this PR merges (every series in them re-sourced and checked, every reader
-switched; nothing reproducible is lost beyond the revisions and the 2 claims weeks noted):
+Nothing is deleted (owner data rule, 2026-12-08). Folders whose every series is now served from
+its publisher and whose readers are switched (no code path reads them any more):
 
 - `parked-gates-1/fred/2026-11-25` (4 files: W33, R32, gate-null-2/6)
 - `wide-60/fred/2026-12-07` (6 files: W99, W100 today's values)
-- `wide-35/fred/2026-12-02` (ICSA, ICNSA: W61)
+- `wide-35/fred/2026-12-02` (ICSA, ICNSA: W61; the 2 newest weeks are only in the FRED copy)
 - `fred/api/latest/` subfolders DFF, DGS10, DGS2, DGS30, DGS3MO, FEDFUNDS, T10Y2Y, T10Y3M,
-  DTWEXBGS, CPIAUCSL, DCOILWTICO (readers switched or none left), and WALCL, M2SL, INDPRO, PAYEMS
-  (no current reader: macro.py reads their vintages, not these)
+  DTWEXBGS, CPIAUCSL, DCOILWTICO, WALCL (readers switched), and M2SL, INDPRO, PAYEMS (no current
+  reader: macro.py reads their vintages, not these)
 
-Deleting these loses inputs that are not re-sourced (the deletion deadline stands; the losses are
-the price of the terms):
+Folders still read by existing code for inputs not re-sourced (kept, not used for new work):
 
-- `data-long-3/alfred/2025-11-10`: 38 of 86 files re-sourced; deleting loses the OECD and IMF
-  series, EXGEUS (EUR before 1999) and WTISPLC: the ts-carry short rates and foreign bonds, the
-  commodity series from IMF, `long_x_build.short_rate`, and the data-long-3 / pooled-2 rows built
-  on them.
-- `data-long-4/alfred/2025-11-10`: CPIAUCNS re-sourced; the OECD CPI and share prices are lost
-  (W63, JST gates W38/W39, wide-36..43, panel lanes).
-- `wide-58/fred`, `wide-59/fred` (PRS85006173, HOUST, PERMIT re-sourced; the BEA files lost:
+- `data-long-3/alfred/2025-11-10`: 38 of 86 files re-sourced; still read: the third-party rates
+  and commodity series, EXGEUS (EUR before 1999) and WTISPLC (the ts-carry short rates and
+  foreign bonds, `long_x_build.short_rate`, and the data-long-3 / pooled-2 rows built on them).
+- `data-long-4/alfred/2025-11-10`: CPIAUCNS re-sourced; still read: the third-party CPI and share
+  prices (W63, JST gates W38/W39, wide-36..43, panel lanes).
+- `wide-58/fred`, `wide-59/fred` (PRS85006173, HOUST, PERMIT re-sourced; BEA files still read:
   W95-W97), `wide-61/fred`, `wide-31/fred` (BEA: W101, W102, W48, gate-null-4).
 - `fred/api/vintages`, `wide-60/alfred`, `wide-32/alfred`, wide-49's lane-local vintages: the
   as-known cells of section 5.
-- `fred/api/latest/` AAA10Y, BAA10Y, VIXCLS, UMCSENT, UNRATE, RRPONTSYD (`macro.py`'s spread and
-  VIX features, invest-1 users of them, if any), and every third-party folder (hh-credit-1,
-  corp-credit-1, house-price-1, irish-dose-1, patent-gate-1, r99-1, wide-22, wide-32/fred-ca,
-  wide-45).
+- `fred/api/latest/` AAA10Y, BAA10Y, VIXCLS, UMCSENT, UNRATE, RRPONTSYD, and every third-party
+  folder (hh-credit-1, corp-credit-1, house-price-1, irish-dose-1, patent-gate-1, r99-1, wide-22,
+  wide-32/fred-ca, wide-45).
 
 ## 8. Follow-ups
 
-- DEEPER: vintages from primary archives (section 5): macro.py from the Philadelphia Fed RTDSM
-  (needs a card: RTDSM vintage dates are mid-month, so as-known features shift by days; a re-run
-  is a new try), W99/W100 from the H.8 release archive, W51 family from the G.19 archive.
+- DEEPER: vintages from primary archives (section 5): W99/W100 from the H.8 release archive, the
+  W51 family from the G.19 archive, macro.py's vintages (private dataset P6 once the CoS rules on
+  it, or the Board's and BLS's release archives; needs a card: vintage dates shift, so a re-run
+  is a new try).
 - WIDER: BEA series. The CoS browser agent downloads the NIPA tables by hand (robots.txt
   disallows scripts on the data paths; next-steps fetch list item 11).
-- WIDER: third-party re-source for the publishers whose terms allow it (BIS, Eurostat; OECD once
-  its terms are read by hand), each with its own reproduction check before deletion.
-- Cboe: decide the `cboe/` cache (terms look like they forbid storing) and `macro.py`'s VIX.
+- WIDER: third-party re-source where the terms are free and open (BIS, Eurostat), each with its
+  own reproduction check; publishers A-D, E and G once their terms are read by hand.
+- Publisher F: its terms forbid storing; the lead decides the existing direct-download cache of
+  that index and `macro.py`'s VIX feature (details in the report to the lead).
 - `long_x_build`: EUR before 1999 without EXGEUS (drop the pre-1999 EUR months or find a
   permitted DEM source), WTI monthly before 1986 without WTISPLC.
 - Refresh path: the DDP is being retired; a future refresh of `fedboard` should read each
