@@ -342,7 +342,7 @@ Not a card and not a strategy: no rule is selected, nothing goes through the har
 patterns can be looked for in bond yields before TLT and IEF existed. Fixed here, before any of
 this data was read:
 
-- **Data.** P8 `DGS10` (10-year Treasury yield, daily from 1962) and `DGS30` (30-year, from
+- **Data.** P8 `H.15 RIFLGFCY10_N.B` (10-year Treasury yield, daily from 1962) and `H.15 RIFLGFCY30_N.B` (30-year, from
   1977; not published 2002-02 to 2006-02), the cached snapshot, cut at 2025-11-10. Stocks: the
   S&P 500 index (price only) to 1993-01, SPY (total return) after. The auction calendar (from
   1979-10) as before.

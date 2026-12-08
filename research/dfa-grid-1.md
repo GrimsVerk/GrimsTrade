@@ -58,7 +58,7 @@ that noise cost W60's and W63's gate designs power to find a real, small term-pr
 
 | Series | months | dose acf1 current / grid / calendar | month-to-month SD of the dose, grid / current | corr(a_cur, a_grid) | jitter share |
 |---|---:|---|---:|---:|---:|
-| US (W60, CPIAUCNS) | 405 | 0.894 / 0.996 / 0.974 | 0.18 | 0.54 | 0.85 |
+| US (W60, BLS CUUR0000SA0) | 405 | 0.894 / 0.996 / 0.974 | 0.18 | 0.54 | 0.85 |
 | CA | 403 | 0.784 / 0.996 / 0.980 | 0.14 | 0.42 | 1.12 |
 | CH | 403 | 0.797 / 0.998 / 0.985 | 0.09 | 0.82 | 0.35 |
 | DE | 267 | 0.797 / 0.996 / 0.978 | 0.11 | 0.67 | 0.59 |

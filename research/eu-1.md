@@ -19,7 +19,7 @@ on a new universe, not a new selection.
   the response's `currency` field).
 - **USD per EUR:** the ECB euro reference rate (`data-api.ecb.europa.eu`, series
   `EXR/D.USD.EUR.SP00.A`, set around 14:15 CET), from 1999-01-04. P8's graph CSV
-  (`DEXUSEU`) timed out from this machine, so the ECB rate is the only one used. There is no
+  (`H.10 RXI$US_N.B.EU`) timed out from this machine, so the ECB rate is the only one used. There is no
   euro before 1999, so nothing is converted before 1999-01-04.
 - **US twins and coins in EUR:** the existing research cache (`lib/fetch.py`: Yahoo ETFs,
   Bitstamp/Coinbase coins in USD) divided by that day's rate (the last rate carried over ECB

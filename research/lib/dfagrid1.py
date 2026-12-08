@@ -214,7 +214,7 @@ def us_part() -> tuple[
     }
     ps = w.seasonal_adjust(w.inflation(cpi))
     a = rolling_modes(ps)
-    y_s = lx.parse_p8v((root / w.DGS10).read_text())
+    y_s = lx.parse_p8v((root / w.UST10Y).read_text())
     me = lx.month_end(y_s)
     bond = {w.k_of(d): r * 100.0 for d, r in lx.bond_returns(me, 10.0, monthly=True)}
     with zipfile.ZipFile(root / w.FACTORS) as z:
@@ -302,7 +302,7 @@ def main() -> None:  # pragma: no cover - needs the cache
             f"| {jitter_share(a['cur'], a['grid'], ms):.2f} |"
         )
 
-    row("US (W60, CPIAUCNS)", a_us, d_us, us_months)
+    row("US (W60, BLS CUUR0000SA0)", a_us, d_us, us_months)
     for c in xc.GATE:
         row(c, a_c[c], {md: own[md][c] for md in MODES}, pan_months)
     say()
@@ -327,10 +327,10 @@ def main() -> None:  # pragma: no cover - needs the cache
         + "."
     )
     n_ok = sum(1 for c in xc.GATE if ratios[c] <= 0.8)
-    premise = ratios["US (W60, CPIAUCNS)"] <= 0.8 and n_ok >= 5
+    premise = ratios["US (W60, BLS CUUR0000SA0)"] <= 0.8 and n_ok >= 5
     say(
         "Premise check (card): SD of the dose's month-to-month change, grid / current <= 0.80 "
-        f"in the US ({ratios['US (W60, CPIAUCNS)']:.2f}) and in at least 5 of 7 countries "
+        f"in the US ({ratios['US (W60, BLS CUUR0000SA0)']:.2f}) and in at least 5 of 7 countries "
         f"({n_ok} of 7): "
         f"{'holds' if premise else 'does not hold'}."
     )

@@ -24,7 +24,7 @@ rate rose fastest in 1980-82 and 2022-23; inside our train window that is about 
 
 ## Rule (fixed)
 
-Real policy rate = 30-day mean of `DFF` minus CPI inflation over 12 months (`CPIAUCSL`, the
+Real policy rate = 30-day mean of `H.15 RIFSPFF_N.D` minus CPI inflation over 12 months (`BLS CUSR0000SA0`, the
 vintage published by then). Hostile when it is more than 1.0 point above its level 365 days
 earlier.
 

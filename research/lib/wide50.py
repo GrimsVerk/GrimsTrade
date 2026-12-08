@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_WIDE49_PIN  # noqa: E402
+from snaps import FRENCH_WIDE49_PIN, p8path  # noqa: E402
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import neg_rank, passes_neg  # noqa: E402
@@ -246,8 +246,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     mkt, daily = load_market()
     vint = load_vintages()
     root = cache_root()
-    cur_m = parse_p8((root / P8_DIR / "CUMFNS.csv").read_text())
-    cur_t = parse_p8((root / P8_DIR / "TCU.csv").read_text())
+    cur_m = parse_p8((root / p8path(f"{P8_DIR}/G.17 CAPUTL.B00004.S.csv")).read_text())
+    cur_t = parse_p8((root / p8path(f"{P8_DIR}/G.17 CAPUTL.B50001.S.csv")).read_text())
     g_all, growth, lag = asknown(vint, mi(1958, 1), ROWS[1])
     gap = {m: x for m, x in g_all.items() if m >= DOSE_FIRST}
     dose = hinge(gap)
@@ -353,9 +353,14 @@ def main() -> None:  # pragma: no cover - needs the cache
         hinge(g_all),
         g_all,
     )
-    cell("9. Current-vintage dose (P8 CUMFNS 2026-12-07, L = m)", SPEC, hinge(cur_gap), cur_gap)
+    cell(
+        "9. Current-vintage dose (P8 G.17 CAPUTL.B00004.S 2026-12-07, L = m)",
+        SPEC,
+        hinge(cur_gap),
+        cur_gap,
+    )
     tcu = latest(cur_t)
-    cell("10. Total industry (P8 TCU, current vintage)", SPEC, hinge(tcu), tcu)
+    cell("10. Total industry (P8 G.17 CAPUTL.B50001.S, current vintage)", SPEC, hinge(tcu), tcu)
     q90 = past_quantile(gap, 0.9)
     h90 = hinge(gap, q90)
     r90 = [m for m in rm if m in h90]

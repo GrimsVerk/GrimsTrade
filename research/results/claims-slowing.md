@@ -2,20 +2,20 @@
 
 Card: `research/cards/wide-35b.md`. Code: `research/lib/wide35.py w61`. One real run.
 
-- ICSA weeks 1967-01-07 .. 2025-10-25: 3069; dose SD 0.180; gate rows 405.
+- ETA 539 initial claims SA weeks 1967-01-07 .. 2025-10-25: 3069; dose SD 0.180; gate rows 405.
 - AC1 S(m) on the gate rows: mean 0.49, SD 0.19.
 - Lag-1 acf 0.866; |end - start| / SD 1.66; surrogates `iaaft`, gating: True.
 - **Gate: b +6.345 % per unit of D over 12 months, t +0.69; rank of t 16 of 41 (shifted), 6 of 41 (surrogates). Pass: False.**
 - Shown, not gating: rank of t among 40 `phase` surrogates: 11 of 41.
 
-Smoothing screen (`smoothscreen1`, weekly log ICSA levels):
+Smoothing screen (`smoothscreen1`, weekly log ETA 539 initial claims SA levels):
 
 | Period | Changes | acf1 | acf2 | VR6 | Class | Flags |
 |---|---:|---:|---:|---:|---|---|
-| ICSA 1967-1989 | 1199 | -0.32 | -0.07 | 0.39 | raw | - |
-| ICSA 1990-2007 | 938 | -0.21 | -0.24 | 0.37 | raw | - |
-| ICSA 2008-2019 | 625 | -0.20 | -0.19 | 0.36 | raw | - |
-| ICSA 2020-2025 | 303 | +0.32 | +0.02 | 1.50 | raw | - |
+| ETA 539 initial claims SA 1967-1989 | 1199 | -0.32 | -0.07 | 0.39 | raw | - |
+| ETA 539 initial claims SA 1990-2007 | 938 | -0.21 | -0.24 | 0.37 | raw | - |
+| ETA 539 initial claims SA 2008-2019 | 625 | -0.20 | -0.19 | 0.36 | raw | - |
+| ETA 539 initial claims SA 2020-2025 | 303 | +0.32 | +0.02 | 1.50 | raw | - |
 
 | Cell | b, % | t | Rows |
 |---|---:|---:|---:|

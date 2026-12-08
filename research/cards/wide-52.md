@@ -143,7 +143,7 @@ price that the forecast moves).
 | M2 `crowding-load` | pass (b): quantity of risk | with controls (speculators follow trends: c4, c52, past variances) | 0 (unwinds are choices; margin calls are contract but not the trigger the dose measures) | 2 | 1 (BNP's sample ends 2006 `[memory]`) | 0 (GLD rows 2005-2025: about 1,040 weekly rows, about 260 non-overlapping four-week windows) | 1 (W22 and info-1 used the same COT family against returns only) | 1 (W22 `hedging-pressure` is a premium on returns, dead; this is crowding into crash risk) | -1 | **4** | **new** (the lead may count it under W22's if the dose's overlap with W22's weighs more than the outcome) |
 | M3 `basis-load` | pass (b) | with controls (TFF leveraged funds include trend followers who short bond futures in bond bear markets) | 1 (repo haircuts and margins by contract) | 2 | 0 (Barth and Kahn 2021, Schrimpf, Shin and Sushko 2020 `[memory]`) | 0 (rows 2008-2025 after shifts: about 230 non-overlapping windows) | 1 | 1 | -1 | 4 | new; not gated (lower prior: the TFF category mixes the basis trade with trend followers, and one large unwind, 2020, carries the story) |
 | M5 `peg-seepage` | pass (b) | with controls (discounts appear after coin falls) | 1 (redemption terms) | 2 | 0 | 0 (2019 on; three or four depeg episodes) | 1 | 1 | -1 | 4 | new; **parked: data** (no cached USDT/USD series found by name; a fetch loses the tie in any case) and power |
-| M13 `migration-count` | contested: published weekly flows read as persistence | with controls (flows follow hedged yield gaps and the yen) | 0 | 2 | 0 (no literature known to me) | 1 (weekly 2005 on) | 1 | 1 | -1 | 4 | new; parked: an FX outcome the book does not hold, two fetches (MOF weekly file, P8 `DEXJPUS`), prior 2% |
+| M13 `migration-count` | contested: published weekly flows read as persistence | with controls (flows follow hedged yield gaps and the yen) | 0 | 2 | 0 (no literature known to me) | 1 (weekly 2005 on) | 1 | 1 | -1 | 4 | new; parked: an FX outcome the book does not hold, two fetches (MOF weekly file, P8 `H.10 RXI_N.B.JA`), prior 2% |
 | M11 `reserve-bid` | contested (a): a reported flow, persistence needed | pass? (central banks say they are price-insensitive; unverified) | 0 | 2 | 0 (a post-2022 story) | 0 (monthly, revised, no vintages) | 1 | 1 | 0 | 4 | parked: data (new host, revised series without vintages) |
 | M7 `position-concentration` | pass (b) | with controls (the largest shorts are swap dealers hedging, scaled with the trend) | 0 | 2 | 0 (formed today) | 0 | 1 | 1 | -1 | 3 | new; parked (follow-up: a shown cell would spend its unseen point, so it is not shown in W85) |
 | M4 `venue-gradient` | **fail**: a public price spread read as news of coming flow (the ground wide-49 used for M12 `gdi-parallax`) | with controls | - | - | - | - | - | - | - | filtered | - |
@@ -259,7 +259,7 @@ that coincides with a dose extreme (episode-drop cells).
   (crowded longs crash down). NW 12.
 - **R85 (kill-only replication, only if W85 passes; fixed now):** BNP's own market, the yen:
   legacy COT code 097741 (Japanese yen, CME), the same |NC net| / OI dose, outcome ln RV of
-  daily USD/JPY log changes from P8 `DEXJPUS` (one keyless file, fetched only after a pass),
+  daily USD/JPY log changes from P8 `H.10 RXI_N.B.JA` (one keyless file, fetched only after a pass),
   report dates 1988-01-05 .. 2005-09-27 (years W85 never sees), shifted family k 27..105 and
   IAAFT rank, same pass rule. W85 stands only if R85 also passes.
 

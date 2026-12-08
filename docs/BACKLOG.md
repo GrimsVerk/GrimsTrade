@@ -23,9 +23,9 @@ Ideas not started yet. Move one to `next-steps.md` when you start it; delete it 
   test whether knowing which phase we are in helps the agent. Not yet tested by any research run
   (runs 1-3 only used prices; run 2 named P8 rates and credit spreads as the next kind of
   information). Candidates, each a card with its pass bar fixed first:
-  - Fed policy: hiking vs cutting, level and direction of the fed funds rate (P8 `FEDFUNDS`,
-    `DFF`), real rates, yield curve (`T10Y2Y`). Cheap money tends to lift asset prices.
-  - Money supply / liquidity: M2 growth (`M2SL`), Fed balance sheet (`WALCL`), "money printing".
+  - Fed policy: hiking vs cutting, level and direction of the fed funds rate (P8 `H.15 RIFSPFF_N.M`,
+    `H.15 RIFSPFF_N.D`), real rates, yield curve (`H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B`). Cheap money tends to lift asset prices.
+  - Money supply / liquidity: M2 growth (`H.6 M2.M`), Fed balance sheet (`H.4.1 RESPPMA_N.WW`), "money printing".
   - Bitcoin's ~4-year cycle around the halvings (2012, 2016, 2020, 2024): phase since the last
     halving as a signal. Warning: only ~3 full cycles of data, so very easy to fool ourselves;
     out-of-sample check is hard. Treat any result with deep suspicion.

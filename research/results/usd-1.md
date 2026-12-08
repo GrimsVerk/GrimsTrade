@@ -241,4 +241,4 @@ P = the mean over the three sets of S / null sd.
 | left out: LQD from 2000 | 2003-08-01 | 2025-10-10 | 1159 | 1159 | 1 | +0.015 | 0.402 | 0.061 | 273 | 0.150 | +0.016 (+0.01..+0.03) | +0.015 (0.402) | -0.020 |  | 8 of 9 |
 | left out: GSPC from 2000 | 2000-01-07 | 2025-10-10 | 1345 | 1345 | 1 | +0.036 | 0.205 | 0.046 | 478 | 0.114 | +0.036 (+0.02..+0.07) | +0.036 (0.205) | -0.028 |  | 8 of 11 |
 
-Fridays inside a Fed series' span with no value under the 21-day rule, carried forward: {'DTWEXBGS': 0}.
+Fridays inside a Fed series' span with no value under the 21-day rule, carried forward: {'H.10 JRXWTFB_N.B': 0}.

@@ -9,11 +9,13 @@ Gate inputs checked (no gate is re-run or re-scored):
 
 - W33 `margin-susceptibles` (parked-gates-1): Z.1 receivables and market value -> the dose
   `susceptible_dose` and its 3- and 6-month known versions.
-- R32 (parked-gates-1b): DGS10 month-end yields and CPIUFDSL, as the gate parses them.
+- R32 (parked-gates-1b): H.15 RIFLGFCY10_N.B month-end yields and BLS CUSR0000SAF1, as the gate
+parses them.
 - pooled-2 (`pooled2.load_bonds`, `load_fx_daily`): the US bond and G10 FX specs every pooled-2
   rule test reads (ts-carry family W76/W78/W79, R76 and the other pooled-2 rows).
 Plus the other switched loaders: every data-long-3 id (`long_x_build.p8v`), data-long-4
-CPIAUCNS, `macro.py`'s DFF / DGS10 / T10Y2Y features, `combo2_longrun.dgs10`.
+BLS CUUR0000SA0, `macro.py`'s H.15 RIFSPFF_N.D / H.15 RIFLGFCY10_N.B / H.15 RIFLGFCY10_N.B minus
+RIFLGFCY02_N.B features, `combo2_longrun.dgs10`.
 """
 
 from __future__ import annotations
@@ -107,13 +109,13 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     def r32() -> Any:
         ye = ev.month_end_values(
-            ev.parse_p8_daily(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.DGS10}.csv")), pg.LAST)
+            ev.parse_p8_daily(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.UST10Y}.csv")), pg.LAST)
         )
         cpi = ev.parse_p8_monthly(pg._read(p8path(f"<P8>/{pg.SNAP}/{pg.FOOD}.csv")), pg.LAST)
         return [ye, cpi]
 
     rows.append(check("W33 inputs (Z.1 receivables, market value, dose, known 3/6 m)", w33))
-    rows.append(check("R32 inputs (DGS10 month-end, CPIUFDSL)", r32))
+    rows.append(check("R32 inputs (H.15 RIFLGFCY10_N.B month-end, BLS CUSR0000SAF1)", r32))
     rows.append(check("pooled-2 `load_bonds()`", pooled2.load_bonds))
     rows.append(check("pooled-2 `load_fx_daily()`", pooled2.load_fx_daily))
     ids = sorted(p8sub.COPY_LAST["data-long-3"])
@@ -126,7 +128,7 @@ def main() -> None:  # pragma: no cover - needs the cache
             rows.append(r)
     rows.append(f"| `long_x_build.p8v`, the other {len(same)} ids | - | 0 | 0 |")
     rows.append(check("`long_x_build.panel()`", lb.panel))
-    rows.append(check("data-long-4 `p8v4('CPIAUCNS')`", lambda: lmb.p8v4("CPIAUCNS")))
+    rows.append(check("data-long-4 `p8v4('BLS CUUR0000SA0')`", lambda: lmb.p8v4("BLS CUUR0000SA0")))
 
     from wide58 import parse_p8_csv
 
@@ -154,7 +156,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         from snaps import latest_dated
 
         path = latest_dated(
-            combo2_longrun.ROOT / p8path("<P8>") / "api" / "latest" / "DGS10", ".json"
+            combo2_longrun.ROOT / p8path("<P8>/api/latest/H.15 RIFLGFCY10_N.B"), ".json"
         )
         out = {}
         for o in json.loads(path.read_text())["observations"]:
