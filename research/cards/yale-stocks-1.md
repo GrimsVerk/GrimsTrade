@@ -1,6 +1,6 @@
 # Card yale-stocks-1: does trend's crash insurance show timing on London-quoted equities 1869-1926?
 
-Lane `yale-stocks-1`, written 2026-12-08 01:05-01:20 UTC, **after the data step and before any
+Lane `yale-stocks-1`, written 2026-12-08 about 01:00-01:05 UTC, **after the data step and before any
 return of this test was computed** (no index level, return, fall count, autocorrelation, rule
 position or episode on the pool; the data step reported counts and shares only,
 `research/results/yale-stocks-1-data.md`). Branch `yale-stocks-1`, built on `yale-bonds-1`
@@ -169,7 +169,7 @@ a year of `tsmom12` on the pooled equal-weighted index, cash at 0), one row per 
 null worlds and the fixed control get no rows. Counting proposal (the lead decides): no new
 mechanism and no gate (`tsmom12` is the bar strategy, already counted); counts unchanged.
 
-## Amendment A (2026-12-08 01:40-02:10 UTC, before any rule position; pushed before the run)
+## Amendment A (2026-12-08 01:05-01:10 UTC, before any rule position; pushed before the run)
 
 The first before-scoring pass (holding levels only: segment list, lag-1 acf, fall and cluster
 counts on the ladder; no rule position, episode score or test) showed every group broken at
