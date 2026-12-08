@@ -1552,6 +1552,30 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (low; regime-null-1's own follow-up, now cheap): the same line over the other
     single-series gates in the record, as gate-null-6 Part B did for #272's flag.
 
+- DONE tally-5 (DEEPER + WIDER / meta lane, PR #392; `research/tally-5.md`): tally-4's two
+  follow-ups, post hoc. **A:** the IR map recomputed per draw with a doubled Bartlett window (A1),
+  non-overlapping annual blocks (A2) and blocks covering the DK window (A3), all draws regenerated
+  (check A0 gap 0): every equity / bond IR95 moves 1-5% (equity main 0.257-0.271, bond J2
+  0.386-0.414); card rule proposes **keeping tally-4's map** with the range beside it. **B:** R53,
+  W64, R64 (rule (d'), no shifted calendars: upper bound) and W74 (rule (d); own PS draws, since
+  W66's dose leaves the US out) all reproduce; **equity with additions IR95 0.223** (from 0.262),
+  **bond with W74 0.376** (from 0.393); no gate carries either. Counts unchanged.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): tally-4's map
+    stays the headline map, with the range beside it (equity 0.257-0.271, bond 0.386-0.414, A1 to
+    A3). Equity headline stays about 0.26 (rule (d) set), with "0.22 with R53 / W64 / R64
+    added, optimistic (rule (d'))" beside it. Bond headline becomes about 0.38 with W74 (rule
+    (d), entered as independent; 0.39 without). Counts unchanged by this lane (recount at review,
+    #390 and #391 merged first: main 137 mechanisms, 29 tested by a strategy, 100 gates, six
+    kill-only passes (W99 pending R99), bar 0.10 / 137 = 0.00073).
+  - QUEUED lane `tally-6` (DEEPER, from the lead's calls): tally-3's code passes its `SIGN` as
+    the y flip, the reverse of its stated convention (all nine tally-3 gates planted on the
+    mirror side: W41, W41n, W50 and the six bond gates; W50 added at review). Measure on W41 with
+    the same draws planted on the other side; fix the convention in tally-3's code; report
+    whether any tally-3 / tally-4 number moves (skewed doses besides W41's: W41n, W78, W66 / W70).
+  - DEEPER (tally-5): earlier-dose shifted calendars for R53 / W64 / R64 so they enter on rule (d).
+  - WIDER (tally-5): a joint bond draw with W74's four-country dose as its own column (re-runs the
+    six); the day / week panels still need their own fitter.
+
 - DONE wide-61 (WIDER, PR #390; `research/wide-61.md`): the real economy's physical side,
   nine candidates screened on data and look-ahead before any number; two gated, both dead.
   W101 `invest-rate` (real business fixed investment over real output as known, Philadelphia Fed
