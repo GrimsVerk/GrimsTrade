@@ -2010,6 +2010,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     **0.261-0.275**, bond **0.396-0.422**. Counts unchanged.
   - DEEPER (small, queued): re-run tally-joint-1's J3s8 fallback with the corrected W41n draws.
 
+- cache-rescue-1 (2026-12-08, IN PROGRESS): downloaded data must not be kept on GitHub, caches
+  included. Before the intraday-store Actions caches (`intraday-<run>-<attempt>`, 9 entries, about
+  1.8 MiB each, append-only snapshots) are retired, copy every entry to the desktop data folder
+  and verify it (sha256, line counts, first/last timestamps, row counts against the daily logs'
+  per-series `+N`). New one-off `workflow_dispatch` workflow `cache-rescue.yml` (main only, no
+  secrets, read-only permissions): restores an exact key, never saves, and uploads the files only
+  ENCRYPTED to a one-time public key (1-day artifact; an artifact of a public repo is readable by
+  any signed-in user). After merge: dispatch, download, decrypt, verify; then the lead decides on
+  deleting the cache entries and artifacts, and removes the workflow.
+  - Found (report only): no releases; artifacts are gitleaks SARIF only; daily logs print computed
+    weights, not bars. The `paper-trail` branch holds downloaded daily bars, rates and dividends
+    under `data/` (rule 2): needs its own lane (runner re-fetches instead of storing).
+  - Follow-up: the daily job keeps saving a new intraday cache entry each run; changing where the
+    intraday store lives is a separate runner change.
+
 - DONE `insider-tell-1` (WIDER, PR #412; `research/insider-tell-1.md`; wide-56's M5): W107
   `insider-tell`, aggregate insider net buying (net purchase ratio of original Form 4 filings,
   filing-date dated, SEC insider transactions data sets 2006-2025) against French Mkt-RF of m+2,
