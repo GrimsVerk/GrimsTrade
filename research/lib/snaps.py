@@ -46,6 +46,7 @@ INSURE2_RAW_PIN = "insure-2/raw-2026-11-18"  # insure-2's raw Yahoo and French f
 HOUSE_PRICE_ALFRED_PIN = "house-price-1/alfred/2026-12-02"  # W55's ALFRED files
 HH_CREDIT_FRED_PIN = "hh-credit-1/fred/2026-12-02"  # BIS household credit via FRED
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
+PARKED_GATES_FRED_PIN = "parked-gates-1/fred/2026-11-25"  # FRED copies (retired, fred-exit-1)
 
 
 def latest_dated(base: Path, suffix: str = "", need: str | None = None) -> Path:

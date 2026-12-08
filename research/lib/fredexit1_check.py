@@ -22,11 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 import fedh15  # noqa: E402
+from snaps import DATA_LONG3_ALFRED_PIN, FRED_DGS10_PIN, PARKED_GATES_FRED_PIN  # noqa: E402
 
 H15_SNAP = "2026-12-08"
-API = "fred/api/latest/{sid}/2026-11-13.json"  # FRED API copies (scripts/backfill/fred.py)
-LONG3 = "data-long-3/alfred/2025-11-10/{sid}.csv"  # ALFRED vintage 2025-11-10 (data-long-3)
-PG = "parked-gates-1/fred/2026-11-25/{sid}.csv"  # fredgraph.csv copies (parked-gates-1)
+API = FRED_DGS10_PIN.replace("DGS10", "{sid}")  # FRED API copies of 2026-11-13 (backfill)
+LONG3 = DATA_LONG3_ALFRED_PIN + "/{sid}.csv"  # ALFRED vintage 2025-11-10 (data-long-3)
+PG = PARKED_GATES_FRED_PIN + "/{sid}.csv"  # fredgraph.csv copies (parked-gates-1)
 PAIRS = [
     (API, ["DGS10", "DGS2", "DGS30", "DGS3MO", "DFF"]),
     (LONG3, ["DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30", "DTB3"]),
