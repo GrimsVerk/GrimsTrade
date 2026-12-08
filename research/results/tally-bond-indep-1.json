@@ -1,0 +1,135 @@
+{
+ "draws": 1000,
+ "r_grid": [
+  0.0,
+  0.0025,
+  0.005,
+  0.0075,
+  0.01,
+  0.0125,
+  0.015,
+  0.02,
+  0.03,
+  0.04
+ ],
+ "A_vs_tally6": {
+  "b": 0.0,
+  "t": 0.0,
+  "rS": 0.0,
+  "rI": 0.0,
+  "s95": 0.0,
+  "betas": 0.0,
+  "sd_w": 0.0
+ },
+ "B_dose_gap": 0.0,
+ "B_dose_nan_same": true,
+ "B_vs_A": {
+  "b (B + A)": 5.1514348342607263e-14,
+  "t (B + A)": 4.618527782440651e-14,
+  "betas (B + A)": 0.0,
+  "sd_d": 0.0,
+  "rS cells differing": 0,
+  "rI cells differing": 0,
+  "s95 computed cells differing": 0,
+  "s95": 2.5757174171303632e-14,
+  "rule (d) booleans differing": 0,
+  "rule (d) booleans": 10000
+ },
+ "A_vs_tally3": {
+  "t at r 0 (A + tally-3)": 0.0,
+  "betas": 0.0,
+  "sd_w": 0.0
+ },
+ "power": {
+  "B": [
+   1.0999999999999999,
+   12.1,
+   23.3,
+   45.4,
+   75.6
+  ],
+  "A": [
+   1.0999999999999999,
+   12.1,
+   23.3,
+   45.4,
+   75.6
+  ],
+  "tally-3 mirror": [
+   1.2,
+   14.299999999999999,
+   26.3,
+   44.0,
+   71.89999999999999
+  ]
+ },
+ "real": {
+  "b": -2.5261067056861792,
+  "t": -2.490524405482532,
+  "rows": 2471,
+  "side +1": {
+   "t_cond": false,
+   "shift_rank": 41
+  },
+  "side -1": {
+   "t_cond": true,
+   "shift_rank": 1
+  }
+ },
+ "sides": [
+  {
+   "gate": "W63",
+   "pred": 1,
+   "record_t": -0.7,
+   "adapter_t": 0.6974633878706281,
+   "own_fit_t": -0.697463387870631,
+   "side_ok": true
+  },
+  {
+   "gate": "W66",
+   "pred": 1,
+   "record_t": -1.59,
+   "adapter_t": 1.592055148677984,
+   "own_fit_t": -1.5920551486780163,
+   "side_ok": true
+  },
+  {
+   "gate": "W70",
+   "pred": 1,
+   "record_t": -2.49,
+   "adapter_t": 2.4905244054825313,
+   "own_fit_t": -2.4905244054825286,
+   "side_ok": true
+  },
+  {
+   "gate": "W76",
+   "pred": 1,
+   "record_t": 2.67,
+   "adapter_t": -2.6742309027311055,
+   "own_fit_t": 2.674230902731107,
+   "side_ok": true
+  },
+  {
+   "gate": "R76",
+   "pred": 1,
+   "record_t": 1.25,
+   "adapter_t": -1.2490941822208306,
+   "own_fit_t": 1.2490941822208277,
+   "side_ok": true
+  },
+  {
+   "gate": "W78",
+   "pred": 1,
+   "record_t": -0.35,
+   "adapter_t": 0.3497506457123228,
+   "own_fit_t": -0.3497506457123231,
+   "side_ok": true
+  }
+ ],
+ "tally": {
+  "r90": 0.0137,
+  "r95": 0.0173,
+  "tally-6 r90": 0.0137,
+  "tally-6 r95": 0.0173
+ }
+}
