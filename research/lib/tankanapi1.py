@@ -89,6 +89,23 @@ EXTRAS = {
     "long/dansa_tk3a.zip": f"{BOJ}dansa/tk3a.zip",
 }
 
+# Summary PDFs around each regular sample revision since 2004 (the December survey before and
+# the March survey of the revision), to check which basis the API stores for the December survey.
+REVISION_YEARS = (2007, 2010, 2015, 2018, 2022, 2024, 2026)
+
+
+def _summary_url(yy: int, mm: int) -> str:
+    year = 2000 + yy
+    group = max(g for g in (2001, 2006, 2011, 2016, 2021, 2026) if g <= year)
+    return f"{BOJ}gaiyo/{group}/tka{yy:02d}{mm:02d}.pdf"
+
+
+RELEASES = {
+    f"release/tka{yy:02d}{mm:02d}.pdf": _summary_url(yy, mm)
+    for y in REVISION_YEARS
+    for (yy, mm) in (((y - 1) % 100, 12), (y % 100, 3))
+}
+
 
 def cache_root() -> Path:
     cfg = tomllib.loads((ROOT / "local.toml").read_text())
@@ -161,6 +178,11 @@ def manifest_existing() -> None:
 
 def extras() -> None:
     for rel, url in EXTRAS.items():
+        _fetch_to(rel, url)
+
+
+def releases() -> None:
+    for rel, url in RELEASES.items():
         _fetch_to(rel, url)
 
 
@@ -259,6 +281,7 @@ if __name__ == "__main__":
     cmds = {
         "manifest-existing": manifest_existing,
         "extras": extras,
+        "releases": releases,
         "meta": meta,
         "select": select,
         "data": data,
