@@ -184,3 +184,19 @@ last-print quarterly ln IP changes (`smoothscreen1`), and the regime line at the
 - Dry run: `DRY=1 uv run python -I research/lib/ipasknown1.py`; real run without `DRY`.
 - Results: `research/results/ip-asknown-1.md`. Record: `research/ip-asknown-1.md`.
 - Workers: one process (no pool).
+
+## Dry-run output (appended and pushed before the real run; dose and coverage numbers only, plus the regime line as W83 printed it)
+
+- countries entering (17): AUS 120, AUT 96, BEL 101, CAN 147, CHE 131, DEU 147, ESP 140, FRA 144, GBR 147, GRC 69, IRL 45, ITA 147, JPN 147, NLD 144, NOR 113, PRT 84, SWE 112; left out (< 24 rows): LUX 0
+- gate rows 2034, months 1986-11 .. 1999-01 (147 distinct); US cell rows 147
+- months in the row span without an as-known dose (stale or skipped issue): AUS 27, AUT 15, BEL 15, CHE 3, FRA 3, GRC 3, NLD 3, PRT 6
+- dose age at entry (end of m+1 minus L's end month, months): {3: 51, 4: 51, 5: 51, 6: 554, 7: 557, 8: 558, 9: 69, 10: 70, 11: 73}
+- dose on gate rows: mean +2.32, SD 4.22 pp; pooled lag-1 acf 0.927 (gating surrogates: True)
+- end gap |end - start| / SD per country on 1977-01 .. 1999-01: median 0.98 (min 0.01, max 4.54); family phase
+- dependence: mean pairwise cross-country dose corr +0.29 (136 pairs); N_eff per month 17 / (1 + 16 rho) = 3.0; DK by month: about 147 months, 49 non-overlapping quarters
+- shifted calendars: rows min 1977, max 2002
+- corr(G, rv12) pooled +0.071
+- regime line at 1993-01 (shown; rule (b) out of scope): Delta_x -0.03, Delta_y -0.50
+- smoothing screen (last-print quarterly ln IP changes): AUS stale, AUT raw, BEL stale, CAN mild, CHE stale, DEU stale, ESP raw, FRA stale, GBR stale, GRC raw, IRL raw, ITA raw, JPN smoothed, NLD stale, NOR stale, PRT raw, SWE stale
+
+Notes: the surrogate family is phase by the rule (median end gap 0.98, just under 1); IAAFT is shown. The smoothing classes are descriptive (W83 printed its class too); no rule depends on them.
