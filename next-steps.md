@@ -2262,7 +2262,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
     shifts); expect a null.~~ Closed by the lead's call (class closed).
 
-- IN PROGRESS regime-null-5 (PR #422, draft; card pushed 99c5d96a): sims on seed 7501 running/finished in the lead's scratch dir (`regime-null-5-ckpt`, logs `regime-null-5-logs`); resume: `REGIME_NULL_5_CKPT=... REGIME_NULL_4_CKPT=... uv run python -I research/lib/regimenull5.py sim` (skips finished cells), then `report`, record, tries note, screen draft `regime-null-5-screen.md` in the scratch dir.
+- DONE regime-null-5 (DEEPER methods lane, PR #422; `research/regime-null-5.md`): rule (b)
+  (step-gated 2009 regime flag) on a second seed (7501) for M44 / M49, pooled with 7401, and sized on
+  D88, W43, W72, W77, W79 JP rows. Both card lines hold on the pooled seeds across the sized class:
+  largest size 7.0% (D88 S, where (b) cannot act: equals SQ-both), M44 S 6.5% pooled; largest power
+  cost 4.4 (W72), M49 3.9. **(b) qualifies for adoption under the card; the lead decides** (a
+  DECISIONS entry before any gate card uses it). Screen W80-W105: 19 of 24 in the class, 9 with
+  FRED-origin doses. W99: STEP not re-runnable (FRED retired). Counts unchanged.
+  - DEEPER: size (b) on FRED-free 1-month designs (W89, W95, W98, W101, W104; weekly W85, W91, W93),
+    one seed, card first.
+  - DEEPER (low): weekly gates starting 2008 (W87, W88) are out of (b)'s reach (trim); oversize
+    7.0% stays under the line.
 
 ## Lane queue (each from `main`)
 
