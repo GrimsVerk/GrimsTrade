@@ -2,6 +2,7 @@
 
 import hashlib
 import hmac
+import os
 import subprocess
 from pathlib import Path
 
@@ -17,7 +18,11 @@ DAY7 = b"2026-12-07,3.0,3.0,3.0,3.0,0.0\n"
 
 def git(repo: Path, *args: str) -> None:
     cmd = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
-    subprocess.run([*cmd, *args], cwd=repo, check=True, capture_output=True)
+    # Commits dated before the fixed clocks below, not by the real one (the record's check
+    # refuses a commit dated after its `now`).
+    stamp = "2026-12-07T22:30:00Z"
+    env = {**os.environ, "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp}
+    subprocess.run([*cmd, *args], cwd=repo, check=True, capture_output=True, env=env)
 
 
 @pytest.fixture
