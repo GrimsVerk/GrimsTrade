@@ -5668,3 +5668,16 @@ Never edit or delete a row.
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-era2 | insure-check | train | 1900-02-28 | 1926-12-31 | 2.20 | +199.2% | 4.2% | 0.52 |
 | 2026-12-07 21:23 | yale-bonds-1 | tsmom12m@yale-bonds-cash-discount | insure-check | train | 1870-03-31 | 1926-12-31 | 2.14 | +3250.8% | 7.3% | 0.39 |
 | 2026-12-08 01:10 | yale-stocks-1 | before scoring (card), holding levels only: 39 segments in 20 groups; falls:linked clusters at 25/20/15/10/7.5/5% 27:10/34:9/68:15/108:21/163:23/266:28; threshold 25.0% (research/results/yale-stocks-1.md) | note | train | - | - | - | - | - | - |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-pool | insure-check | train | 1870-03-31 | 1926-12-31 | 1.54 | +6451.7% | 14.7% | 0.58 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.82 | +6926.6% | 12.7% | 0.69 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-cash-boe-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 2.02 | +10356.1% | 10.4% | 0.69 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-price-only-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.22 | +1101.9% | 12.0% | 0.91 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-median-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 2.30 | +1075.6% | 6.7% | 0.32 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-1880on-groupbook | insure-check | train | 1881-02-28 | 1926-12-31 | 1.92 | +3029.5% | 12.7% | 0.67 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-filter-only-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.86 | +6939.7% | 12.1% | 0.70 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-d0.200-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.82 | +6926.6% | 12.7% | 0.69 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-lag1-groupbook | insure-check | train | 1870-04-30 | 1926-12-31 | 1.75 | +5378.1% | 15.6% | 0.69 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-era1-groupbook | insure-check | train | 1870-03-31 | 1899-12-31 | 1.63 | +643.1% | 4.9% | 0.83 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-era2-groupbook | insure-check | train | 1900-02-28 | 1926-12-31 | 2.08 | +852.7% | 12.7% | 0.57 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-to1929-groupbook | insure-check | train | 1870-03-31 | 1929-12-31 | 1.83 | +9017.3% | 12.7% | 0.68 |
+| 2026-12-08 01:20 | yale-stocks-1 | tsmom12m@yale-stocks-pool-to1929 | insure-check | train | 1870-03-31 | 1929-12-31 | 1.52 | +7819.2% | 14.7% | 0.57 |
