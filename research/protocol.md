@@ -398,3 +398,11 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   weeks, backward shifts t -2.6 .. -5.1), those placebo t's are not draws from a null. A card
   with such a dose should say how it treats backward shifts. No rule changes and no past gate is
   re-scored (W110's verdict rests on its true t, -0.01).
+
+## Register counting (added 2026-12-08, eng-register-n; engineering, no verdict re-scored)
+
+- **`search` rows count at their stated N** in the register's N for a new pick (selectable rows
+  + every `search` row's N + live strategies). A new `search` row states N in its Variant cell
+  exactly once as `counts as <N> tries`; the register stops on a `search` row without it.
+- **Exact duplicate rows count once** (identical in every cell); the register file keeps them
+  and `BAR.md` reports how many were ignored. Details and numbers: `research/eng-register-n.md`.
