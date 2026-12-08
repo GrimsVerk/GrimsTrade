@@ -1727,3 +1727,32 @@ proposed and W109, 138 mechanisms, 29 tested by a strategy, none passed; 105 gat
 passes (W32, W36, W45, W53, W73, W99), all six killed by their replications; family bar
 p < 0.10 / 138 = 0.00072** (W106-W108 pending in other lanes, not included). Record
 `policy-surprise-2.md`.
+
+## Count after W110 (fed-text-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411), with W105 as proposed in #410; desktop run; W110 under W105's mechanism, W105 new, lead's call)
+
+W110 `fed-text-tone` (central-bank text, a new input class; wide-11's F1 waived by the lead for
+information-class lanes, channel on the card; F2 not waived): the 20-year constant-maturity par
+bond excess return (Treasury par curve) over days +2..+20 after each scheduled FOMC statement, on
+the change in the statement's tone against the previous scheduled statement; tone = (H - D) /
+(H + D) from a noun-direction word list fixed on the card before any count (no language model);
+statements fetched from federalreserve.gov (public domain) and dated by their release; 222 events
+1994-03-22 .. 2025-09-17; OLS, HC1 **fails**: b -0.002, t -0.01 (predicted b < 0); rank 37 of 41
+shifted FOMC calendars (doses carried; median -1.09, SD 1.50) and 27 of 41 same-weekday non-FOMC
+draws (median -0.50, SD 0.92). Dose acf1 -0.20: no surrogate family. Regime line no flag. Shown
+cells all abs(t) <= 1.39. Post hoc: backward-shifted windows (the weeks before the statement)
+give t down to -5.1: the tone follows the bond's earlier move; for a dose fixed at a date,
+backward shifts are not a null (a lesson for later text cards; the verdict does not depend on it).
+Downloads 15 MB; no Yahoo request; no FRED. Proposed: W110 under W105's mechanism (policy-news
+drift). **As proposed, with W105 new: 139 mechanisms, 29 tested by a strategy, none passed; 107
+gates (main's 105 after W106 and R106, plus W105 and W110), six kill-only passes, all six killed
+by their replications; family bar p < 0.10 / 139 = 0.00072.** Record `fed-text-1.md`.
+
+Lead's calls (Desktop lead 2026-12-07, after review of #420, reversible by the owner): W110
+counted under W105's mechanism (policy-news drift), +1 gate, no mechanism; W105 counted new as
+#410 proposes. Recount on `main` after #416 (BAB new; 139 mechanisms, 30 tested by a strategy,
+105 gates), plus W105 (+1 mechanism, +1 gate) and W110 (+1 gate): **140 mechanisms, 30 tested by
+a strategy, none passed; 107 gates, six kill-only passes (W32, W36, W45, W53, W73, W99), all six
+killed by their replications; family bar p < 0.10 / 140 = 0.00071** (108 gates if W109, #418,
+merges first). The class is closed (no more word lists, windows or tone formulas on FOMC texts);
+the backward-shift lesson is a dated lesson note in `protocol.md`, no rule change. This paragraph
+supersedes the "as proposed" count above.

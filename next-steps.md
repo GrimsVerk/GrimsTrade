@@ -1915,6 +1915,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
     (bond time-series momentum's class, mostly spent).
 
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
+
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
   `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
@@ -2167,6 +2180,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     passes (all killed), bar 0.10 / 138 = 0.00072 (#411-#413 not merged at review, not
     included). Class closed for daily outcomes. The carried-dose placebo change is accepted
     (carded before any number).
+
+- DONE fed-text-1 (WIDER, new input class: central-bank text; PR #420; `research/fed-text-1.md`;
+  F1 waived by the lead): (A) calendar of FOMC statements (247, 1994-2026) and minutes (270)
+  dated by real release (statements by release URL date; minutes by the Board's own
+  "Released" labels, all 270; never the meeting day) in
+  `research/results/fed-text-1-calendar.csv`; 239 statement texts fetched from federalreserve.gov
+  (public domain, 15 MB, cache only). (B) W110 `fed-text-tone`: tone change of 222 scheduled
+  statements (fixed word list on the card, no language model) against the 20-year par bond
+  excess return over days +2..+20: **fails**, t -0.01, ranks 37/41 and 27/41; shown cells abs(t)
+  <= 1.39. Post hoc: the tone follows the bond's move in the weeks before the statement.
+  Proposal: W110 under W105's mechanism; on main after #411 with W105 new: 139 / 107 / 0.00072.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W110 counted
+    under W105's mechanism (policy-news drift), +1 gate; W105 counted new as #410 proposes. On
+    main after #416 (139 / 30 / 105), plus W105 and W110: 140 mechanisms, 30 tested by a
+    strategy, 107 gates, six kill-only passes, all six killed by their replications, bar
+    0.10 / 140 = 0.00071 (108 gates if W109, #418, merges first). The class is closed: no more
+    word lists, windows or tone formulas on FOMC texts. The backward-shift lesson is a dated
+    lesson note in `research/protocol.md` (no rule change). The cached TLT file's host mention
+    stays as is until the CoS rules (data-audit-1).
+  - Lesson (for any text-dose card): backward-shifted placebo windows are not a null for a dose
+    fixed at a date; use forward shifts beyond the true window or same-weekday draws.
+  - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
+    shifts); expect a null.~~ Closed by the lead's call (class closed).
 
 ## Lane queue (each from `main`)
 
