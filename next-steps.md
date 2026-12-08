@@ -2514,6 +2514,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Open: the Stückzinsen convention and the year a dividend row belongs to are not in the shipped
     documents (Eube 1998 / Weigt 2005 via a library route).
 
+- DONE german-audit-1 (coverage audit, no card, no try; `research/german-audit-1.md`, parser
+  `research/lib/germanstocks.py`, PR see branch `german-audit-1`): ran the german-lit-1 checklist
+  on the owner's hand-downloaded files (hashes match; counts only, no return computed).
+  **NO-GO; `german-mom-1871` parked.** The database is survivor-built: 1,275 firms, only 143
+  endings before 1914-03 (5 in the 1870s); 0 of 141 Berlin firms first quoted in 1872 end within
+  five years (benchmark: half failed; B5 threshold 25%), 0 of 224 for 1870-83 and 0 of 190 for
+  1884-96. 104 of the 143 exits (73%; 65% in 1877-1899) have no recorded outcome (C5 stop at
+  50%). C8 blind re-classification 20/20. B4 start month would be 1888-01. Stückzinsen and the
+  dividend year stay unsettled. Coverage, stale-price, dividend and cross-listing tables in the
+  record.
+  - Reopen only with a source for the missing failures (1870s-1880s firm lists joined to these
+    prices), a hand-collection project.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
