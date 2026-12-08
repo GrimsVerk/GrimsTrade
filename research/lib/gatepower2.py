@@ -1,0 +1,551 @@
+"""Lane gate-power-2: per-gate power table (research/cards/gate-power-2.md; card pushed before this
+script's first run). Post hoc, descriptive. Nothing re-scored, no verdict or count change.
+
+Step 1 (`gatepower2_capture.py`) records every gate's own fit calls. This module finds each gate's
+true call by its record t, turns it into a `gatenull5.Panel` (markets from the market-dummy
+columns, controls the other columns), recovers the gate's own shift family from its placebo calls
+and rebuilds the dose grid, then runs the tally lanes' planted-effect method unchanged
+(`panelpower1`: shared-phase surrogates of the gate's own dose, real outcome as noise, planted
+partial R^2 r on the predicted side; gates predicted positive get y -> -y).
+
+    uv run python -I research/lib/gatepower2.py check            # reproduction table
+    uv run python -I research/lib/gatepower2.py run W45 b        # rule (b) draws -> cache
+    uv run python -I research/lib/gatepower2.py run W45 d        # rule (d) draws -> cache
+    uv run python -I research/lib/gatepower2.py report           # results/gate-power.md / .json
+
+Pure pieces are tested offline in tests/test_gatepower2.py. Cached files are untrusted downloads:
+run with `python -I`.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import pickle
+import sys
+import time
+import zlib
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+RESULTS = HERE.parent / "results"
+SEED = 4417
+R_GRID = (0.0, 0.005, 0.01, 0.02, 0.04)
+N_DRAWS = 1000
+BATCH = 25
+REC_TOL = 0.0051  # two-decimal record
+LOOSE_TOL = 0.05
+FIT_TOL = 1e-6
+MIN_SHIFTS = 20
+SHIFT_TOL = 0.01  # adapter t at a recovered shift must match the gate's own placebo t
+BAR_FAMILY = 3.19  # one-sided normal p 0.10 / 141
+BAR_PICK = 4.78
+
+
+# ------------------------------------------------------------------ pure pieces
+
+
+def is_binary(c: np.ndarray) -> bool:
+    return bool(np.all((c == 0.0) | (c == 1.0)))
+
+
+def split_columns(
+    x: np.ndarray, j: int, per: np.ndarray | None = None
+) -> tuple[np.ndarray, list[int]] | None:
+    """(market index per row, control column indices) from a design with dose column j; markets
+    are the 0/1 columns that partition the rows (a constant column is one market), or a constant
+    plus 0/1 columns that are at most one per row (the rows with none are one more market).
+    None if no market structure is found (no constant and no partition). With `per`, a 0/1
+    column whose rows all share one period is a period dummy and stays a control."""
+    n, k = x.shape
+    others = [c for c in range(k) if c != j]
+    binc = [c for c in others if is_binary(x[:, c]) and x[:, c].any()]
+    if per is not None:
+        binc = [c for c in binc if len(np.unique(per[x[:, c] == 1.0])) > 1 or x[:, c].all()]
+    if binc:
+        s = x[:, binc].sum(axis=1)
+        if np.all(s == 1.0):
+            mk = np.argmax(x[:, binc], axis=1)
+            return mk.astype(int), [c for c in others if c not in binc]
+    const = [c for c in binc if np.all(x[:, c] == 1.0)]
+    if const:
+        rest = [c for c in binc if c not in const]
+        # keep only the 0/1 columns that are at most one per row with the others: market dummies
+        if rest and np.all(x[:, rest].sum(axis=1) <= 1.0):
+            mk = np.where(x[:, rest].any(axis=1), np.argmax(x[:, rest], axis=1) + 1, 0)
+            return mk.astype(int), [c for c in others if c not in const and c not in rest]
+        return np.zeros(n, dtype=int), [c for c in others if c not in const]
+    return None
+
+
+def infer_shift(
+    known: Mapping[tuple[int, int], float], rows: Sequence[tuple[int, int]], vals: np.ndarray,
+    max_try: int = 40,
+) -> int | None:  # fmt: skip
+    """The k with known[(m, p - k)] == vals[i] for every row i = (m, p) whose (m, p - k) is known
+    (at least 10 such rows, at least half of the rows); None if no single k fits."""
+    by_val: dict[tuple[int, float], list[int]] = {}
+    for (m, p), v in known.items():
+        by_val.setdefault((m, v), []).append(p)
+    votes: dict[int, int] = {}
+    tried = 0
+    step = max(1, len(rows) // (5 * max_try))
+    for (m, p), v in list(zip(rows, vals, strict=True))[::step]:
+        ps = by_val.get((m, float(v)))
+        if ps is None or len(ps) > 50:
+            continue
+        for q in ps:
+            votes[p - q] = votes.get(p - q, 0) + 1
+        tried += 1
+        if tried >= 5 * max_try:
+            break
+    if not votes:
+        return None
+    cand = sorted(votes, key=lambda k: (-votes[k], abs(k)))[:10]
+    for k in cand:
+        hit = tot = 0
+        ok = True
+        for (m, p), v in zip(rows, vals, strict=True):
+            w = known.get((m, p - k))
+            if w is None:
+                continue
+            tot += 1
+            if w != float(v):
+                ok = False
+                break
+            hit += 1
+        if ok and hit >= 10 and hit >= len(rows) // 2:
+            return k
+    return None
+
+
+def n_eff_series(v: np.ndarray) -> float:
+    """N / (1 + 2 sum of the autocorrelations up to the first non-positive lag)."""
+    n = len(v)
+    if n < 3:
+        return float(n)
+    z = v - v.mean()
+    den = float(z @ z)
+    if den <= 0:
+        return math.nan
+    s = 0.0
+    for lag in range(1, n // 2):
+        a = float(z[lag:] @ z[:-lag]) / den
+        if a <= 0:
+            break
+        s += a
+    return n / (1 + 2 * s)
+
+
+def need_of(k: int, own: int | None = None) -> int:
+    if own is not None:
+        return own
+    return max(1, math.floor(0.05 * (k + 1)))
+
+
+def rule_b(b: np.ndarray, t: np.ndarray, rs: np.ndarray, need: int) -> np.ndarray:
+    """Fitter's negative side (the predicted side after the flip): b < 0, t <= -2, rank <= need."""
+    out: np.ndarray = (b < 0) & (t <= -2.0) & (rs <= need)
+    return out
+
+
+def r_at(rates: Sequence[float], level: float, grid: Sequence[float] = R_GRID) -> float:
+    """Smallest r with power >= level by linear interpolation on the grid; inf if not reached."""
+    for i, (r, p) in enumerate(zip(grid, rates, strict=True)):
+        if p >= level:
+            if i == 0:
+                return float(r)
+            r0, p0 = grid[i - 1], rates[i - 1]
+            return float(r0 + (level - p0) * (r - r0) / (p - p0)) if p > p0 else float(r)
+    return math.inf
+
+
+# ------------------------------------------------------------------ gates and records
+
+
+@dataclass
+class Rec:
+    gid: str
+    lane: str
+    t: float | None
+    sign: int | None
+    modules: tuple[str, ...]
+    note: str = ""
+
+
+MODULES: dict[str, tuple[str, ...]] = {
+    "ann-1": ("ann1_event",), "wide-6": ("wide6_csd", "wide6_lunar"),
+    "wide-7": ("wide7_rmd", "wide7_festival", "wide7_washsale"),
+    "wide-8": ("wide8_catclaims", "wide8_geomag"), "wide-9": ("wide9_fork", "wide9_enso"),
+    "survey-7": ("survey7_season",), "wide-10": ("wide10_fedflow", "wide10_mint"),
+    "wide-11": ("wide11_hp",), "wide-12": ("wide12_custody", "wide12_spf"),
+    "wide-13": ("wide13",), "weather-1": ("weather1_hdd",), "weather-2": ("weather2_rev",),
+    "wide-15": ("wide15",), "wide-17": ("wide17",), "wide-20": ("wide20",),
+    "parked-gates-1": ("parkedgates1",), "panic-words-1": ("panicwords1",),
+    "wide-21": ("wide21",), "wide-22": ("wide22",), "wide-23": ("wide23",),
+    "jst-gates-1": ("jstgates1",), "wide-24": ("wide24",), "wide-25": ("wide25",),
+    "wide-26": ("wide26", "wide26_w18"), "wide-27": ("wide27",), "w41-neg-1": ("w41neg1",),
+    "wide-28": ("wide28",), "wide-29": ("wide29",), "wide-30": ("wide30",),
+    "wide-31": ("wide31_w48", "wide31_w49"), "patent-gate-1": ("patentgate1",),
+    "wide-32": ("wide32",), "hh-credit-1": ("hhcredit1", "hhcredit1_r53"),
+    "corp-credit-1": ("corpcredit1",), "house-price-1": ("houseprice1",),
+    "house-value-1": ("houseval1",), "wide-33": ("wide33", "wide33b"), "wide-34": ("wide34",),
+    "wide-35": ("wide35",), "wide-36": ("wide36",), "infl-memory-xc-1": ("inflmemxc1",),
+    "wide-37": ("wide37",), "wide-38": ("wide38",), "wide-39": ("wide39",),
+    "wide-41": ("wide41",), "wide-42": ("wide42",), "zc-curve-1": ("zccurve1gate",),
+    "wide-43": ("wide43",), "wide-44": ("wide44",), "wide-45": ("wide45",),
+    "affine-tp-1": ("affinetp1",), "wide-46": ("wide46",), "wide-47": ("wide47",),
+    "par-carry-1": ("parcarry1",), "wide-48": ("wide48",), "tp-rt-gate-1": ("tprtgate1",),
+    "spread-unseen-1": ("spreadunseen1",), "reversal-3rd-1": ("reversal3rd1",),
+    "survey-mfg-1": ("surveymfg1",), "lending-standards-1": ("lendstd1",),
+    "maturity-wall-1": ("maturitywall1",), "wide-49": ("wide49",), "wide-50": ("wide50",),
+    "wide-51": ("wide51",), "wide-52": ("wide52",), "wide-53": ("wide53",),
+    "wide-54": ("wide54",), "wide-55": ("wide55",), "wide-56": ("wide56",),
+    "wide-57": ("wide57",), "wide-58": ("wide58",), "wide-59": ("wide59",),
+    "wide-60": ("wide60",), "wide-61": ("wide61",), "wide-62": ("wide62",), "r99-1": ("r99",),
+    "money-growth-1": ("moneygrowth1",), "insider-tell-1": ("insidertell1",),
+    "strike-idleness-1": ("strike1",), "policy-surprise-1": ("polsurp1",),
+    "policy-surprise-2": ("polsurp2",), "fed-text-1": ("fedtext1",),
+    "news-uncertainty-1": ("newsunc1",), "r111-1": ("r111",), "money-asknown-1": ("moneyasknown1",),
+}  # fmt: skip
+
+# Record corrections where the automatic gate-null.md reading picks the wrong number or side
+# (read by hand from the gate's row / section / record; listed in the results' check table).
+RECORD_FIX: dict[str, tuple[float | None, int | None]] = {}
+
+
+def records() -> dict[str, Rec]:
+    raw = json.loads((HERE / "gatepower2_records.json").read_text())
+    out = {}
+    for gid, (lane, t, sg) in raw.items():
+        t, sg = RECORD_FIX.get(gid, (t, sg))
+        out[gid] = Rec(gid, lane, t, sg, MODULES.get(lane, ()))
+    return out
+
+
+# ------------------------------------------------------------------ capture -> design
+
+
+@dataclass
+class Call:
+    x: np.ndarray
+    y: np.ndarray
+    p: np.ndarray
+    lags: int
+    j: int
+    t: float
+    module: str
+    idx: int
+
+
+def calls_of(module: str, cdir: Path) -> tuple[list[Call], str]:
+    f = cdir / f"{module}.pkl"
+    if not f.exists():
+        return [], "no capture file"
+    d = pickle.loads(f.read_bytes())
+    out = []
+    for i, c in enumerate(d["calls"]):
+        x, y, p = c["x"], c["y"], c["p"]
+        ok = ~(np.isnan(x).any(axis=1) | np.isnan(y))
+        x, y, p = x[ok], y[ok], np.asarray(p)[ok]
+        if c["f"] == "dk":
+            out.append(Call(x, y, p, c["lags"], c["j"], c["t"], module, i))
+        else:
+            for jj, tj in enumerate(c["ts"]):
+                if math.isfinite(tj) and not np.all(x[:, jj] == x[0, jj]):  # not a constant
+                    out.append(Call(x, y, p, c["lags"], jj, float(tj), module, i))
+    return out, d["err"]
+
+
+def first_of_outcome(calls: Sequence[Call]) -> set[int]:
+    """Positions of the calls that are the first with their outcome vector (a gate's true fit
+    comes before its placebos, which reuse its outcome rows)."""
+    seen: set[tuple[str, int, float]] = set()
+    out: set[int] = set()
+    for i, c in enumerate(calls):
+        key = (c.module, len(c.y), round(float(c.y.sum()), 8))
+        if key not in seen:
+            seen.add(key)
+            out.add(i)
+    return out
+
+
+def find_true(calls: Sequence[Call], t_rec: float) -> tuple[Call | None, str]:
+    """The first call whose t matches the record, preferring calls that open a new outcome."""
+    first = first_of_outcome(calls)
+    for tol, flag in ((REC_TOL, ""),):
+        hits = [i for i, c in enumerate(calls) if abs(c.t - t_rec) <= tol]
+        pref = [i for i in hits if i in first]
+        if pref or hits:
+            return calls[(pref or hits)[0]], flag
+    return None, ""
+
+
+@dataclass
+class Built:
+    gid: str
+    panel: Any
+    grid: np.ndarray
+    demeaned: bool
+    shifts: tuple[int, ...]
+    flip: int
+    t_capture: float
+    t_adapter: float
+    n: int
+    periods: int
+    markets: int
+    lags: int
+    n_eff: float
+    shift_note: str
+    placebo_check: float
+    notes: list[str] = field(default_factory=list)
+
+
+def build(gid: str, true: Call, calls: Sequence[Call], sign: int) -> Built:
+    import gatenull5 as g5
+
+    x, y, per = true.x, true.y, true.p.astype(np.int64)
+    keep_cols = x.any(axis=0)
+    if not keep_cols[true.j]:
+        raise RuntimeError("dose column is all zero")
+    sp = split_columns(x, true.j, per)
+    if sp is None:
+        raise RuntimeError("no constant / market dummies in the design")
+    mk, ctrl_cols = sp
+    ctrl_cols = [c for c in ctrl_cols if keep_cols[c]]
+    cells = list(zip(mk.tolist(), per.tolist(), strict=True))
+    if len(set(cells)) != len(cells):
+        raise RuntimeError("more than one row per (market, period): not a panel of one dose")
+    dose = x[:, true.j]
+    known: dict[tuple[int, int], float] = {c: float(v) for c, v in zip(cells, dose, strict=True)}
+    row_y = {c: float(v) for c, v in zip(cells, y, strict=True)}
+    shifts: list[int] = []
+    pl_t: list[tuple[int, float, Call]] = []
+    for c in calls:
+        if c is true or c.x.shape[1] != x.shape[1] or c.j != true.j or c.lags != true.lags:
+            continue
+        sp2 = split_columns(c.x, c.j, c.p.astype(np.int64))
+        if sp2 is None:
+            continue
+        mk2 = sp2[0]
+        cl2 = list(zip(mk2.tolist(), c.p.astype(np.int64).tolist(), strict=True))
+        same_y = [row_y[cc] == float(v) for cc, v in zip(cl2, c.y, strict=True) if cc in row_y]
+        if len(same_y) < 10 or not all(same_y):
+            continue  # another outcome or sample: not a placebo of this fit
+        k = infer_shift(known, cl2, c.x[:, c.j])
+        if k is None or k == 0 or k in shifts:
+            continue
+        clash = False
+        for cc, v in zip(cl2, c.x[:, c.j], strict=True):
+            key = (cc[0], cc[1] - k)
+            w = known.get(key)
+            if w is not None and w != float(v):
+                clash = True
+                break
+        if clash:
+            continue
+        for cc, v in zip(cl2, c.x[:, c.j], strict=True):
+            known.setdefault((cc[0], cc[1] - k), float(v))
+        shifts.append(k)
+        pl_t.append((k, c.t, c))
+    nm = int(mk.max()) + 1
+    q0 = min(p for _, p in known)
+    q1 = max(p for _, p in known)
+    grid = np.full((q1 - q0 + 1, nm), np.nan)
+    for (m, p), v in known.items():
+        grid[p - q0, m] = v
+    mask = ~np.isnan(grid)
+    ctrl = x[:, ctrl_cols] if ctrl_cols else np.zeros((len(y), 0))
+    flip = -1 if sign > 0 else 1
+    panel = g5.Panel(markets=[str(i) for i in range(nm)], mk=mk, d=per, y=flip * y,
+                     ctrl=ctrl.copy(), lags=int(true.lags), q0=int(q0), mask=mask)  # fmt: skip
+    x0 = g5.row_values(panel, grid[:, :, None], 0)
+    if not np.array_equal(x0[:, 0], dose[g5.sub(panel, 0).keep]):
+        raise RuntimeError("dose grid does not give the captured dose column")
+    t_ad = float(g5.dk_t(panel, 0, x0)[1][0]) * flip
+    if not abs(t_ad - true.t) <= FIT_TOL * max(1.0, abs(true.t)):
+        raise RuntimeError(f"adapter t {t_ad:+.6f} != captured {true.t:+.6f}")
+    worst = 0.0
+    good: list[int] = []
+    for k, tk, _c in pl_t:
+        xk = g5.row_values(panel, grid[:, :, None], k)
+        tk_ad = float(g5.dk_t(panel, k, xk)[1][0]) * flip
+        if abs(tk_ad - tk) <= SHIFT_TOL:
+            good.append(k)
+            worst = max(worst, abs(tk_ad - tk))
+    found = len(shifts)
+    shifts = good
+    demeaned = False
+    if nm > 1:
+        sums = np.nansum(grid, axis=1)
+        cnt = mask.sum(axis=1)
+        demeaned = bool(np.all(np.abs(sums[cnt > 1]) < 1e-9 * max(1.0, np.nanmax(np.abs(grid)))))
+    note = "" if len(shifts) >= MIN_SHIFTS else f"only {len(shifts)} shifts recovered"
+    if found > len(shifts):
+        note = (
+            note + f"; {found - len(shifts)} placebo fits dropped (t off by > {SHIFT_TOL})"
+        ).strip("; ")
+    ne = 0.0
+    for m in range(nm):
+        rows = np.flatnonzero(mk == m)
+        if len(rows) > 2:
+            o = np.argsort(per[rows])
+            ne += n_eff_series(dose[rows][o])
+    return Built(gid, panel, grid, demeaned, tuple(shifts), flip, true.t, t_ad, len(y),
+                 len(set(per.tolist())), nm, int(true.lags), ne, note, worst)  # fmt: skip
+
+
+# ------------------------------------------------------------------ runs (need the cache)
+
+
+def cache_dir(sub: str = "") -> Path:  # pragma: no cover - needs the cache
+    sys.path.insert(0, str(HERE.parents[1] / "src"))
+    from grimstrade.cache import cache_root
+
+    c = cache_root() / "gate-power-2" / sub if sub else cache_root() / "gate-power-2"
+    c.mkdir(parents=True, exist_ok=True)
+    return c
+
+
+def load(gid: str) -> tuple[Built | None, str]:  # pragma: no cover - needs the cache
+    rec = records()[gid]
+    if rec.t is None or rec.sign is None:
+        return None, "record gives no regression t or no predicted side"
+    if not rec.modules:
+        return None, "no module mapped"
+    cdir = cache_dir("capture")
+    allc: list[Call] = []
+    errs = []
+    for m in rec.modules:
+        cs, err = calls_of(m, cdir)
+        allc += cs
+        if err:
+            errs.append(f"{m}: {err}")
+    if not allc:
+        return None, "no shared-fit call captured (" + "; ".join(
+            errs or ["statistic not dk_fit / ols_dk"]
+        ) + ")"
+    true, flag = find_true(allc, rec.t)
+    if true is None:
+        near = sorted({round(c.t, 2) for c in allc[:60]}, key=lambda v: abs(v - rec.t))[:3]
+        return None, f"record t {rec.t:+.2f} not among the captured fits (nearest {near})"
+    same = [c for c in allc if c.module == true.module]
+    try:
+        b = build(gid, true, same, rec.sign)
+    except RuntimeError as e:
+        return None, f"adapter: {e}"
+    if flag:
+        b.notes.append("record t matched within 0.05 only")
+    return b, ""
+
+
+def design_of(b: Built) -> Any:  # pragma: no cover - needs the cache
+    import panelpower1 as pp
+
+    gi = zlib.crc32(b.gid.encode())
+    return pp.Design(b.gid, b.panel, b.grid, b.demeaned, b.shifts, [SEED, gi, 1], Path("-"),
+                     [SEED, gi, 4], None)  # fmt: skip
+
+
+def stats_b(d: Any, dz: np.ndarray, betas: np.ndarray) -> dict[str, np.ndarray]:
+    """batch_stats' first part (b, t at k = 0, shifted rank), without the IAAFT / nested S."""
+    import gatenull5 as g5
+    import panelpower1 as pp
+
+    p = d.p
+    w0 = pp.row0(d, dz)
+    l0 = pp.dk_lin(p, 0, w0, w0)
+    t0 = l0.t(betas)
+    b0 = l0.coef(betas)
+    sh = np.empty((betas.shape[0], dz.shape[2], len(d.shifts)))
+    for i, k in enumerate(d.shifts):
+        lk = pp.dk_lin(p, k, g5.row_values(p, dz, k), pp.planted_rows(p, dz, k))
+        sh[:, :, i] = lk.t(betas)
+    return {"b": b0, "t": t0, "rS": pp.rank_pred(t0, sh)}
+
+
+def run(gid: str, rule: str, n: int = N_DRAWS) -> None:  # pragma: no cover - needs the cache
+    import panelpower1 as pp
+
+    b, why = load(gid)
+    if b is None:
+        raise SystemExit(f"{gid}: {why}")
+    if not b.shifts:
+        raise SystemExit(f"{gid}: no shift family")
+    d = design_of(b)
+    gi = zlib.crc32(gid.encode())
+    sy = pp.sd_y(d)
+    out = cache_dir(f"draws-{rule}")
+    t0 = time.time()
+    for bi, dz in enumerate(pp.outer_batches(d, "PS", n)):
+        f = out / f"{gid}-{bi:03d}.npz"
+        if f.exists():
+            continue
+        w0 = pp.row0(d, dz)
+        sw = pp.resid_sd(d.p, w0)
+        betas = np.vstack([pp.beta_for(r, sy, sw) for r in R_GRID])
+        if rule == "b":
+            z = stats_b(d, dz, betas)
+        else:
+            z = pp.batch_stats(d, dz, betas, np.random.default_rng([SEED, gi, bi, 1]),
+                               np.random.default_rng([SEED, gi, bi, 2]), pp.N_IN)  # fmt: skip
+        np.savez(f, betas=betas, sd_w=sw, **z)
+    print(f"{gid} rule {rule}: {n} draws {time.time() - t0:.0f}s", flush=True)
+
+
+def load_draws(gid: str, rule: str) -> dict[str, np.ndarray] | None:  # pragma: no cover
+    fs = sorted(cache_dir(f"draws-{rule}").glob(f"{gid}-[0-9][0-9][0-9].npz"))
+    if len(fs) * BATCH < N_DRAWS:
+        return None
+    zs = [np.load(f) for f in fs]
+    return {
+        k: np.concatenate([z[k] for z in zs], axis=1) for k in zs[0].files if k not in ("sd_w",)
+    }
+
+
+def gate_ids() -> list[str]:
+    return list(records())
+
+
+def check() -> str:  # pragma: no cover - needs the cache
+    rows = ["| Gate | lane | record t | side | captured t | adapter t | N | T | M | lags | K | "
+            "demeaned | N_eff | placebo t gap | status |", "|" + "---|" * 15]  # fmt: skip
+    info: dict[str, Any] = {}
+    for gid in gate_ids():
+        rec = records()[gid]
+        b, why = load(gid)
+        if b is None:
+            rows.append(f"| {gid} | {rec.lane} | {rec.t} | {rec.sign} | | | | | | | | | | | "
+                        f"not re-run: {why} |")  # fmt: skip
+            info[gid] = {"ok": False, "why": why, "lane": rec.lane}
+            continue
+        st = "; ".join([b.shift_note, *b.notes]).strip("; ") or "ok"
+        rows.append(f"| {gid} | {rec.lane} | {rec.t:+.2f} | {rec.sign:+d} | {b.t_capture:+.4f} | "
+                    f"{b.t_adapter:+.4f} | {b.n} | {b.periods} | {b.markets} | {b.lags} | "
+                    f"{len(b.shifts)} | {'yes' if b.demeaned else 'no'} | {b.n_eff:.0f} | "
+                    f"{b.placebo_check:.1e} | {st} |")  # fmt: skip
+        info[gid] = {"ok": True, "lane": rec.lane, "t": b.t_capture, "sign": rec.sign, "n": b.n,
+                     "T": b.periods, "M": b.markets, "lags": b.lags, "K": len(b.shifts),
+                     "shifts": list(b.shifts), "n_eff": b.n_eff, "note": st,
+                     "demeaned": b.demeaned, "placebo_gap": b.placebo_check}  # fmt: skip
+    (cache_dir() / "check.json").write_text(json.dumps(info, indent=1))
+    return "\n".join(rows)
+
+
+def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
+    if argv[0] == "check":
+        print(check())
+    elif argv[0] == "run":
+        run(argv[1], argv[2])
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    main(sys.argv[1:])
