@@ -20,7 +20,6 @@ from datetime import date
 import numpy as np
 
 FEATS = ["mvrv", "adr_growth", "fee_growth"]
-SNAPSHOT = "full/2026-11-13"
 STALE_DAYS = 7
 
 
@@ -48,8 +47,9 @@ def from_rows(rows: list[dict[str, str | None]]) -> Series:
 
 def load(coin: str) -> Series | None:
     import macro
+    from snaps import COINMETRICS_PIN
 
-    path = macro.cache_root() / "coinmetrics" / SNAPSHOT / "assets" / coin.lower() / "page-000.json"
+    path = macro.cache_root() / COINMETRICS_PIN / "assets" / coin.lower() / "page-000.json"
     if not path.exists():
         return None
     return from_rows(json.loads(path.read_text())["data"])

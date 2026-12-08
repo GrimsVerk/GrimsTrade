@@ -35,15 +35,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN  # noqa: E402
+from snaps import DATA_LONG3_ALFRED_PIN, DATA_LONG4_ALFRED_PIN, FRENCH_PIN  # noqa: E402
 from wide27 import acf1, mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, fit  # noqa: E402
 from wide30 import detrend, passes_pos, pos_rank  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-CPI = "data-long-4/alfred/2025-11-10/CPIAUCNS.csv"
-DGS10 = "data-long-3/alfred/2025-11-10/DGS10.csv"
+CPI = f"{DATA_LONG4_ALFRED_PIN}/CPIAUCNS.csv"
+DGS10 = f"{DATA_LONG3_ALFRED_PIN}/DGS10.csv"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 
 LAST = mi(2025, 10)  # last return month (train)

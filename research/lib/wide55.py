@@ -36,8 +36,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
-
 import macro  # noqa: E402
+from snaps import DATAHUB_GOLD_PIN, FED_H41_PIN  # noqa: E402
 from wide27 import null_stats  # noqa: E402
 from wide28 import Spec, fit  # noqa: E402
 from wide53 import Px, acf1_of, ctrl_at, end_gap, rho_k, screen_line, window, yahoo  # noqa: E402
@@ -49,8 +49,8 @@ N_SURR = 40
 SEED90, SEED91 = 5590, 5591
 SHIFTS90 = tuple(range(25, 104, 2))  # months
 SHIFTS91 = tuple(range(27, 106, 2))  # weeks
-GOLD_FILE = "datahub-gold/2026-11-18/monthly.csv"
-H41_ZIP = "fed-ddp/h41-2026-11-19/H41.zip"
+GOLD_FILE = f"{DATAHUB_GOLD_PIN}/monthly.csv"
+H41_ZIP = f"{FED_H41_PIN}/H41.zip"
 MSPD_DIR = "fiscaldata/wide-55"
 H41_LONG = "RESPPALGUMY10P_N.WW"  # Treasuries held outright, over 10 years, Wednesday level
 H41_MID = "RESPPALGUMY05T10_N.WW"  # over 5 to 10 years
