@@ -17,10 +17,10 @@ What had been read before this card (coverage only; dates and counts, no values)
   Printed: vintage labels, first and last observed quarters, counts. No value.
 - **P8 graph CSVs** (P8's robots.txt read 2026-12-07: all agents allowed except
   graph images and search pages; crawl delay 1 s kept): gross government investment
-  `A782RC1Q027SBEA`, private nonresidential fixed investment `PNFI`, nominal `GDP`, real `GDPC1`
-  (1947Q1 .. 2026Q3, 319 quarters each, none missing); government net stock `K1GTOTL1ES000` and
-  private nonresidential net stock `K1NTOTL1ES000` (annual 1925 .. 2024, 100 years); real
-  business fixed investment `PNFIC1` (2007Q1 .. 2026Q3 only; not used). First and last dates
+  `BEA A782RC quarterly`, private nonresidential fixed investment `BEA A008RC quarterly`, nominal `BEA A191RC quarterly`, real `BEA A191RX quarterly`
+  (1947Q1 .. 2026Q3, 319 quarters each, none missing); government net stock `BEA government net capital stock annual` and
+  private nonresidential net stock `BEA private nonresidential net capital stock annual` (annual 1925 .. 2024, 100 years); real
+  business fixed investment `BEA A008RX quarterly` (2007Q1 .. 2026Q3 only; not used). First and last dates
   only.
 - **Cached, no download**: French factors monthly and daily (`snaps.FRENCH_PIN`, as wide-59).
   No Yahoo file is used; **no request to any Yahoo host**.
@@ -33,9 +33,9 @@ files 487 KB; seven P8 CSVs 30 KB. **Total 0.5 MB.**
 A state variable from the real economy's physical side (output, capacity, inventories, vehicles,
 freight, resources, business formation, disasters) with a risk-premium reading. Grepped
 `gate-null.md`, `ideas.md`, `SUMMARY.md` and the wide-59 record on 2026-12-07 for electricity,
-capacity utilisation, TCU, inventory, ISRATIO, vehicle, TOTALSA, tonnage, rail, truck, business
-formation, BFS, disaster, hurricane, billion-dollar, INDPRO, industrial production, mining,
-investment, q-theory, production-based, Cochrane, Lamont, Goyal, nonresidential, PNFI, Belo,
+capacity utilisation, G.17 CAPUTL.B50001.S, inventory, ISRATIO, vehicle, TOTALSA, tonnage, rail, truck, business
+formation, BFS, disaster, hurricane, billion-dollar, G.17 IP.B50001.S, industrial production, mining,
+investment, q-theory, production-based, Cochrane, Lamont, Goyal, nonresidential, BEA A008RC quarterly, Belo,
 public capital. Spent: electricity (W36 `grid-load-premium`, R36), capacity utilisation (W81),
 inventory growth (W48 `inventory-build`, q-theory, Jones and Tuzel 2013), industrial production
 (W80 variability, W83 variance), output gap (W36's mechanism, W59, W71), freight and trade volume
@@ -49,13 +49,13 @@ was scored 5 by wide-50 (P1 `public-capital`, "new, WIDER follow-up") and never 
 
 | # | Candidate | Data (keyless, robots, length) | Look-ahead risk | Decision |
 |---|---|---|---|---|
-| S1 | `invest-rate`: real business fixed investment over real output, against its own past ten years (Cochrane 1991, production-based) | RTDSM quarterly vintages 1965Q4 on, every vintage from 1947Q1 or 1959; P8 PNFI, GDP, private net stock today's | **as known** (vintages); advance GDP about a month after the quarter | **gated as W101** |
+| S1 | `invest-rate`: real business fixed investment over real output, against its own past ten years (Cochrane 1991, production-based) | RTDSM quarterly vintages 1965Q4 on, every vintage from 1947Q1 or 1959; P8 BEA A008RC quarterly, BEA A191RC quarterly, private net stock today's | **as known** (vintages); advance GDP about a month after the quarter | **gated as W101** |
 | S2 | `public-capital`: gross government investment over the government capital stock (Belo and Yu 2013) | P8 quarterly 1947 on, annual stock 1925 on; P8 vintages of the investment series only from 2012-13 (wide-50) | revised; government investment was first published apart from government consumption in the 1996 comprehensive revision `[memory]`, so before 1996 the series is a later construction | **gated as W102**, today's vintage, with the stock a year behind |
 | S3 | inventory-to-sales ratio (P8 `ISRATIO` 1992 on; real M&T ratio 1967 on) | short or 1967 on | revised | not gated: inventory q-theory, W48's dose class (inventory growth) |
 | S4 | new orders over shipments of durables (Jones and Tuzel, RFS 2013) | P8 NAICS series from 1992 only | revised | not gated: short; W48's mechanism |
 | S5 | light-vehicle sales (`TOTALSA` 1976 on) | keyless, 50 years | seasonal factors revised | not gated: a durable-spending cycle meter, W36's / W38's premium |
 | S6 | rail carloads, truck tonnage | P8 from 2000 only | low | not gated: short; freight parked under W36 |
-| S7 | non-energy mining output (IP metal mining; USGS annual minerals) | keyless | revised IP | not gated: an INDPRO component with no premium reading of its own |
+| S7 | non-energy mining output (IP metal mining; USGS annual minerals) | keyless | revised IP | not gated: an G.17 IP.B50001.S component with no premium reading of its own |
 | S8 | business formation (Census BFS) | 2004 on | back-filled before 2018 (wide-28 P5) | not gated: short, look-ahead |
 | S9 | natural-disaster damage (NOAA billion-dollar disasters 1980 on) | keyless while hosted; the database was retired in 2025 `[memory]` | **high**: events are selected by later, CPI-adjusted cost estimates (a threshold set ex post); dates known, costs not | not gated: look-ahead; rare-disaster channel W30 dead |
 
@@ -115,8 +115,8 @@ market's own past return and volatility are controls.
 - **Rows.** m from **1974-05** (the first m whose D(m - 103) is defined) to **2025-08**. Seed
   **5701**. Mid-sample regime cut **2000-01-01**.
 - **Shown cells (not gating).** 1. Horizon 12 months (Mkt-RF of m+2 .. m+13), NW 12. 2.
-  Cochrane's level, today's vintage: ln(PNFI(q) / K1NTOTL1ES000(year(q) - 1)), q the latest
-  quarter usable at m by W102's rule below. 3. Today's nominal ln(PNFI / GDP) minus its previous
+  Cochrane's level, today's vintage: ln(BEA A008RC quarterly(q) / BEA private nonresidential net capital stock annual(year(q) - 1)), q the latest
+  quarter usable at m by W102's rule below. 3. Today's nominal ln(BEA A008RC quarterly / BEA A191RC quarterly) minus its previous
   40 quarters, q the latest quarter whose last month is <= m-1. 4. No controls. 5. Rows 1974-05
   .. 1999-12 / 2000-01 .. 2025-08. 6. Without rows 2008-09 .. 2009-06. 7. As-known four-quarter
   log growth of RINVBF (aggregate investment growth) as the dose. 8. The same dose from the
@@ -126,7 +126,7 @@ market's own past return and volatility are controls.
 
 ## W102 `public-capital` (frozen)
 
-- **Rate.** s(q) = A782RC1Q027SBEA(q) (SAAR) / K1GTOTL1ES000(year(q) - 1) (P8, today's vintage).
+- **Rate.** s(q) = BEA A782RC quarterly(q) (SAAR) / BEA government net capital stock annual(year(q) - 1) (P8, today's vintage).
 - **Usable at row m** if the last month of q is <= m-1 (advance GDP about a month after the
   quarter) and m >= October of year(q) (the fixed-asset stock of year Y appears around late
   September of Y+1 `[memory]`). D(m) = ln s(q*), q* the latest usable quarter (a step series that

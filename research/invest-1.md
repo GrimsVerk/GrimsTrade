@@ -17,7 +17,7 @@ Monthly, decisions at each month end `t`, the new weights earn month `t+1`.
 - **Bonds:** a constant-maturity 10-year par Treasury, return computed from yields:
   `r = y(t-1)/12 + price change of a 10-year par bond (coupon y(t-1)) repriced at y(t) with
   9 11/12 years left`. Yields: Shiller's `GS10` before 1962 (monthly *averages*: smooths bond
-  returns by about half a month; train period only), P8 `DGS10` last daily value of each
+  returns by about half a month; train period only), P8 `H.15 RIFLGFCY10_N.B` last daily value of each
   month from 1962 (month-end, clean).
 - **Cash:** French `RF` (1-month T-bill), earned on whatever is not in stocks or bonds.
 - **Gold:** no keyless monthly gold history before 2000 in the cache (and the price was fixed
@@ -25,7 +25,7 @@ Monthly, decisions at each month end `t`, the new weights earn month `t+1`.
 - **Valuation:** Shiller `ie_data.xls` (P, E, CPI from 1871; ends 2023-09). After that, P is the
   monthly average of `^GSPC` daily closes (Shiller's own definition of P), and E stays at its
   last known value (stale earnings: the 10-year average moves little in two years; disclosed).
-- **CPI:** Shiller's CPI to 1946-12, P8 `CPIAUCSL` (latest values, rarely revised) from 1947.
+- **CPI:** Shiller's CPI to 1946-12, P8 `BLS CUSR0000SA0` (latest values, rarely revised) from 1947.
 
 The cache holds data into 2026. Nothing after 2025-10 is loaded: the protocol's held-out year
 (2025-11-11 .. 2026-11-09) is not touched by this run.

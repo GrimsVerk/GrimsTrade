@@ -88,5 +88,5 @@ def test_vintage_dates_and_batches() -> None:
 
 
 def test_parse_p8() -> None:
-    text = "observation_date,INDPRO\n1919-01-01,4.8\n1919-02-01,.\n1919-03-01,4.5\n"
+    text = "observation_date,G.17 IP.B50001.S\n1919-01-01,4.8\n1919-02-01,.\n1919-03-01,4.5\n"
     assert w.parse_p8(text) == {w.mi(1919, 1): 4.8, w.mi(1919, 3): 4.5}

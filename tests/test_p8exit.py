@@ -38,7 +38,7 @@ import wide59_fetch  # type: ignore[import-not-found]  # noqa: E402
 import wide60_fetch  # type: ignore[import-not-found]  # noqa: E402
 import wide61_fetch  # type: ignore[import-not-found]  # noqa: E402
 
-P8_CSV = p8exit.url("graph.csv?id=DGS10")
+P8_CSV = p8exit.url("graph.csv?id=H.15 RIFLGFCY10_N.B")
 FAKE = "blocked.example"  # made-up registrable host standing in for P8's
 
 
@@ -52,7 +52,7 @@ def fake_host(monkeypatch: pytest.MonkeyPatch) -> None:
     [
         P8_CSV,
         f"https://vintages.{FAKE}/graph.csv?id=GDP&vintage_date=2020-01-01",
-        f"https://api.{FAKE}/series/observations?series_id=DGS10",
+        f"https://api.{FAKE}/series/observations?series_id=H.15 RIFLGFCY10_N.B",
         "http://MAIN.Blocked.Example./graph.csv?id=X",
         f"{FAKE}/anything",
     ],

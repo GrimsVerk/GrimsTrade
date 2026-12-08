@@ -300,7 +300,7 @@ def load() -> dict[str, Any]:  # pragma: no cover - needs the cache
     from wide28 import fit
 
     vint, mkt, _rf, daily = w.load()
-    ip = vint["INDPRO"]
+    ip = vint["G.17 IP.B50001.S"]
     g, lag_g, _ = w.asknown_dose(ip, mi(1927, 1), w.LAST_DOSE, w.growth12)
     rows = w.subset(w.build_var(mkt, daily, w.SPEC83), lambda m: m in lag_g)
     rows_l = w.subset(w.build_var(mkt, daily, w.SPEC83, log=False), lambda m: m in lag_g)

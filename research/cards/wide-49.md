@@ -45,7 +45,7 @@ for; the survivors of the filters are few, as the table shows.
   next year rises with output variability**. The finance twin is the macro-volatility premium
   (Bansal and Yaron 2004; Bansal, Khatchatrian and Yaron 2005; Lettau, Ludvigson and Wachter
   2008 `[memory]`). Dose: SD of the twelve monthly log changes of US industrial production,
-  **as known** (P8 vintages of `INDPRO`, keyless, from 1927), against its own past five
+  **as known** (P8 vintages of `G.17 IP.B50001.S`, keyless, from 1927), against its own past five
   years. Dated by the vintage of the month-end. Outcome: French Mkt-RF, next twelve months.
 - **M2 `underwriting-cycle`** (insurance mathematics: ruin theory and the capacity-constraint
   model of the underwriting cycle; Gron 1994; Winter 1994 `[memory]`). Claim: when insurance
@@ -70,7 +70,7 @@ for; the survivors of the filters are few, as the table shows.
 - **M6 `capacity-drop`** (traffic flow: the fundamental diagram; flow falls once density passes
   a critical value). Claim: beyond a critical utilisation more demand lowers throughput, so the
   premium falls faster than linearly near the ceiling. Dose: a hinge of total capacity
-  utilisation (P8 `TCU`, 1967 on) above its own past 90th percentile. Outcome: French Mkt-RF.
+  utilisation (P8 `G.17 CAPUTL.B50001.S`, 1967 on) above its own past 90th percentile. Outcome: French Mkt-RF.
 - **M7 `building-rotation`** (forestry: even-aged stands come up for felling together; the
   Kuznets building cycle). Claim: homes built in one boom age together, so replacement demand
   comes in echo waves that move the building cycle. Dose: the age-cohort imbalance of the
@@ -133,12 +133,12 @@ files are closed to this lane although the host is on the cloud's allowed list.
 P8 answer `curl` with its default User-Agent only (the repo's standing fallback,
 `parkedgates1._get`); a named generic User-Agent gets an empty reply.
 
-- **M1**: P8 `INDPRO` 1919-01 .. 2026-10 (1,294 rows). P8 vintage `P8 vintage CSV?id=INDPRO&
+- **M1**: P8 `G.17 IP.B50001.S` 1919-01 .. 2026-10 (1,294 rows). P8 vintage `P8 vintage CSV?id=G.17 IP.B50001.S&
   vintage_date=<month-end>` answers from **1927-01-31** (history from 1919-01, last month
   1926-12); the vintages of 1927-12, 1935-12, 1950-12 and 1975-12 each hold 1919-01 up to the
   month before. A request for ten vintages at once that included 1926-12-31 answered 404
   (no vintage that early). Gateable: about 1,010 rows.
-- **M6**: P8 `TCU` 1967-01 .. 2026-10; one industry series (`CAPUTLG3311A2S`) from 1972.
+- **M6**: P8 `G.17 CAPUTL.B50001.S` 1967-01 .. 2026-10; one industry series (`CAPUTLG3311A2S`) from 1972.
   Gateable, not picked.
 - **M2**: P8 ids `CUSR0000SETE` and `CUUR0000SETE` answer 404; the BLS API is **blocked in the
   cloud: `api.bls.gov`** (proxy 403). Parked.
@@ -170,7 +170,7 @@ vintage). wide-48's W77 showed why: its slope changed sign once the cycle was co
 and its record asked for the cycle control in the gate cell of any cycle-linked macro dose.
 
 **Earlier work searched** (`ideas.md`, `gate-null.md`, `SUMMARY.md`, `tries.md`, cards; terms:
-industrial production, INDPRO, macro vol, output vol, variability, long-run risk, Bansal,
+industrial production, G.17 IP.B50001.S, macro vol, output vol, variability, long-run risk, Bansal,
 Lettau, Minsky, great moderation): no gate, screen or strategy on the variability of a real
 activity series. `macro-1` used production growth as a phase input (a level, dead). Nearest
 gates: W44 `revision-noise` (payroll revision size as data uncertainty, dead), W66
@@ -182,7 +182,7 @@ premium) by judgement; either leaves 127.
 
 ## Data
 
-- **Dose**: P8 vintage `INDPRO` (Federal Reserve industrial production index, seasonally adjusted),
+- **Dose**: P8 vintage `G.17 IP.B50001.S` (Federal Reserve industrial production index, seasonally adjusted),
   one vintage per month-end from 1927-01-31 to 2024-10-31, fetched into
   `wide-49/<P8V>/2026-12-07/` (twelve vintages a request, 2.5 s apart; nothing raw in git).
   Values are used as published, with their rounding.
@@ -245,7 +245,7 @@ series) against the French country market returns.
 
 1. Horizon 3 months (NW 3). 2. Horizon 6 months (NW 6). 3. **No cycle control** (c12, c1, rv
 only). 4. No controls at all. 5. Rows 1940-07 .. 1982-12 / 1983-01 .. 2024-09. 6. Post-sample:
-rows 2009-01 .. 2024-09. 7. **Current-vintage dose** (P8 `INDPRO` as fetched 2026-12-07, L = m;
+rows 2009-01 .. 2024-09. 7. **Current-vintage dose** (P8 `G.17 IP.B50001.S` as fetched 2026-12-07, L = m;
 look-ahead through revisions, shown to size the vintage effect). 8. Without rows 2019-10 ..
 2021-12. 9. Without rows 2008-01 .. 2009-12. 10. Level dose ln V(m), no detrending. 11. A
 24-month window for V. 12. **Crash cell** (the physiological claim itself): y = 1 if the summed

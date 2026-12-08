@@ -329,13 +329,18 @@ class Data:
     r10: np.ndarray
 
 
+H15_CODES = ("RIFLGFCY10_N.B", "RIFLGFCY20_N.B", "RIFLGFCY01_N.B", "RIFSGFSM03_N.B")
+
+
 def load_data(root: Path | None = None) -> Data:
-    s = fedh15.load(root or pc.cache_root(), H15_SNAP, ["DGS10", "DGS20", "DGS1", "DTB3"])
-    days = sorted(d for d in s["DGS10"] if FIRST <= d <= LAST)
-    bill = ps.ffill([s["DTB3"].get(d, math.nan) for d in days])
-    y10 = [s["DGS10"][d] for d in days]
-    y20 = [s["DGS20"].get(d, math.nan) for d in days]
-    y1 = [s["DGS1"].get(d, math.nan) for d in days]
+    # H.15 series by the Board's own codes (labels-3): 10-, 20-, 1-year yields, 3-month bill
+    b10, b20, b1, b3m = (f"H.15 {c}" for c in H15_CODES)
+    s = fedh15.load(root or pc.cache_root(), H15_SNAP, [b10, b20, b1, b3m])
+    days = sorted(d for d in s[b10] if FIRST <= d <= LAST)
+    bill = ps.ffill([s[b3m].get(d, math.nan) for d in days])
+    y10 = [s[b10][d] for d in days]
+    y20 = [s[b20].get(d, math.nan) for d in days]
+    y1 = [s[b1].get(d, math.nan) for d in days]
     r10 = ps.excess_returns(days, y10, list(bill), 10)
     r20 = ps.excess_returns(days, y20, list(bill), 20)
     r1 = ps.excess_returns(days, y1, list(bill), 1)

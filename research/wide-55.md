@@ -12,7 +12,7 @@ to the gym, the daily runner or the live strategies. Train only: nothing after 2
   [`results/duration-sink.md`](results/duration-sink.md) (dry run:
   [`results/wide-55-dry.md`](results/wide-55-dry.md)).
 - One dry run, one real run (14:44 UTC); no code changed between them.
-- **Data.** Desktop cache: datahub monthly gold (2026-11-18), P8 `DGS10`, P8 vintage `CPIAUCSL`
+- **Data.** Desktop cache: datahub monthly gold (2026-11-18), P8 `H.15 RIFLGFCY10_N.B`, P8 vintage `BLS CUSR0000SA0`
   vintages, the H.4.1 file (2026-11-19), Yahoo daily TLT, IEF, GLD, BTC-USD (cached 2026-11-12;
   **no new Yahoo request**). **One new download**: MSPD table 1 from fiscaldata.treasury.gov
   (robots.txt allows all; five pages, 0.7 MB, 2001-01 .. 2026-11, months after 2025-10 not read),
@@ -74,7 +74,7 @@ only holders who are paid for it keep the hoard, so gold should be priced to ear
 relation, both `[memory]`). Claim: the higher the as-known real 10-year yield, the higher gold's
 return over the next month, beyond its own past returns and volatility (b > 0).
 
-**Rule (frozen).** Month ends 1975-01 .. 2025-08. Dose R(m) = DGS10 at the last observation dated
+**Rule (frozen).** Month ends 1975-01 .. 2025-08. Dose R(m) = H.15 RIFLGFCY10_N.B at the last observation dated
 <= m_end - 1, minus CPI y/y from the P8 vintage current on m_end - 1 (percent). Outcome
 ln(G(m+2) / G(m+1)), G the datahub monthly gold figure (a month average, so both months lie after
 the decision). Controls c1, c12, v12; NW 2. Pass: b > 0, t >= 2, rank <= 2 of 41 earlier-dose
@@ -97,7 +97,7 @@ surrogates (gating; median +0.05, SD 1.14), IAAFT 28 of 41 shown.
 |---|---:|---:|---:|
 | 1. Horizon 3 months (NW 4) | -0.0009 | -0.44 | 606 |
 | 2. No controls | -0.0012 | -1.42 | 608 |
-| 3. DGS10 alone as the dose | -0.0004 | -0.51 | 608 |
+| 3. H.15 RIFLGFCY10_N.B alone as the dose | -0.0004 | -0.51 | 608 |
 | 4. Inflation alone (predicted b < 0) | -0.0001 | -0.11 | 608 |
 | 5a. Rows 1975-1999 | -0.0014 | -1.00 | 300 |
 | 5b. Rows 2000-2025 | +0.0023 | +1.98 | 308 |

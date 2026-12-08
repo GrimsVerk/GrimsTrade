@@ -19,7 +19,7 @@ already moves toward next January's value, and the bond return of t+1 lies on th
 look-ahead in about 26 of the 63 train years.
 
 invest-1's verdict ("no slow signal passed") cannot flip: a pass also needed the clean
-1990-2025 sample, which uses month-end `DGS10`. What can change is the train evidence behind
+1990-2025 sample, which uses month-end `H.15 RIFLGFCY10_N.B`. What can change is the train evidence behind
 "`ecy-trend` parked, not dead": train Sharpe 0.62 against `tsmom12-m`'s 0.53, **+0.09, p 0.002**
 (and `ecy-tilt` +0.08 against 60/40, p 0.002).
 
@@ -41,7 +41,7 @@ Stocks (French), T-bills (French RF), CPI, P and E are untouched.
 Two ways, plus one sensitivity and one window check:
 
 **(a) `post53`: bonds and yield signals only from 1953-04.** `y` = NaN before 1953-04 (from
-1953-04 Shiller's monthly GS10 as before, `DGS10` month-end from 1962 as before). `B` =
+1953-04 Shiller's monthly GS10 as before, `H.15 RIFLGFCY10_N.B` month-end from 1962 as before). `B` =
 `bond_returns(y)`, so the first bond return is 1953-05. Train window for **every** rule:
 return months 1953-05..1989-12 (36.7 years). Consequences, stated now: `ecy`, `term`, `real`
 start in 1953-04, so their expanding percentile has its own history only from then and stays
@@ -59,7 +59,7 @@ against (a), it shows how much of any change is the shorter window and how much 
 is Shiller's GS10 of the **January of t's year** (known at the end of January, the decision of
 that month on: signals update once a year). From 1953-04 on, `y` is unchanged. Bond returns:
 no cached monthly US long-bond series before 1953 is free of the interpolation (checked:
-P8 `GS10` and `IRLTLT01USM156N` start 1953-04, `INTGSTUSM193N` only from 1950-01 and at a
+P8 `H.15 RIFLGFCY10_N.M` and `IRLTLT01USM156N` start 1953-04, `INTGSTUSM193N` only from 1950-01 and at a
 much lower level (1.09% in 1950-01, so not a 10-year yield); publisher D US long-term government bond yield (P15 m) was never cached and publisher D's data host forbids scripts; JST and
 Damodaran are annual, and spreading an annual return over months is interpolation again). So
 **bonds are excluded before 1953**: for return months through 1953-04 the bond sleeve earns the

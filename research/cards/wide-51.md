@@ -3,8 +3,8 @@
 Lane `wide-51` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (09:20-09:33 UTC; pushed 8f7d697 at 09:33:55 UTC; its first time stamp, "09:32-09:55", was a slip, fixed before any number), **before
 any price, return, variance, dose or dose-outcome number was read or computed**. What had been
 read: the coverage of three cached files (first and last dates and counts only, no value): the
-P8 vintage files of `UNRATE` (801 vintages 1960-03-15 .. 2026-11-06, observations 1948-01 ..
-2026-10) and `INDPRO` (1,224 vintages 1927-01-26 .. 2026-10-16, observations 1919-01 .. 2026-09),
+P8 vintage files of `BLS LNS14000000` (801 vintages 1960-03-15 .. 2026-11-06, observations 1948-01 ..
+2026-10) and `G.17 IP.B50001.S` (1,224 vintages 1927-01-26 .. 2026-10-16, observations 1919-01 .. 2026-09),
 cached 2026-11-12 under `<P8>/api/vintages/`, and the French daily factor file cached
 2026-11-12 (days 1926-07-01 .. 2026-09-30; read to 2025-10 only). Gate ids **W82** and **W83**
 (reserved by the lead; W81 is wide-50's, PR #341, open).
@@ -50,7 +50,7 @@ quantity of risk rather than its price.
   (predicted b < 0). Practitioner source: "Growth-Trend Timing" (P. Livermore, 2016, US data
   1930s-2016, unemployment above its 12-month average confirming a price below its 10-month
   average) `[memory]`; finance twins: fundamental against non-fundamental price falls (Cutler,
-  Poterba and Summers 1989) `[memory]`. Dose: `UNRATE` as known (P8 vintage of the
+  Poterba and Summers 1989) `[memory]`. Dose: `BLS LNS14000000` as known (P8 vintage of the
   month-end). Outcome: French Mkt-RF. **Gated as W82.**
 - **M2 `slow-variance-load`** (numerical analysis: a multigrid solver adds a coarse-grid
   correction because smooth error components are invisible to fine-grid relaxation; finance
@@ -60,7 +60,7 @@ quantity of risk rather than its price.
   industrial production has grown less over the past year, the market's realised variance over
   the next three months is higher than its own past variance predicts** (predicted b < 0 on
   growth). For the live book this is a risk dial input (own-vol sizing), not a return forecast.
-  Dose: twelve-month log growth of `INDPRO` as known (P8 vintages). Outcome: log realised variance of
+  Dose: twelve-month log growth of `G.17 IP.B50001.S` as known (P8 vintages). Outcome: log realised variance of
   daily French Mkt-RF. **Gated as W83.**
 - **M3 `regional-transport`** (optimal transport: the Wasserstein-1 distance between this year's
   and last year's cross-state distribution of unemployment rates measures how much regional
@@ -72,7 +72,7 @@ quantity of risk rather than its price.
   the premium is higher (b > 0). Dose: depth of the P8 vintage vector. Outcome: Mkt-RF, 12 months.
 - **M5 `policy-hysteresis`** (glaciology: an ice sheet advanced by forcing retreats along a
   different path; hysteresis loop). Claim: when the policy rate sits far below its own five-year
-  maximum, policy is on its retreat branch and risk assets earn more. Dose: DFF minus its
+  maximum, policy is on its retreat branch and risk assets earn more. Dose: H.15 RIFSPFF_N.D minus its
   five-year max. Outcome: Mkt-RF.
 - **M6 `backlog-half-life`** (nuclear physics: decay of a stock at a constant rate; the backlog's
   half-life is unfilled orders over shipments). Claim: a long backlog is a demand cushion, lower
@@ -133,12 +133,12 @@ Gate order follows the reserved ids (W82 first). Priors that the gate passes: M1
 
 ## Data (cached on the desktop; no download needed)
 
-- P8 vintage `UNRATE` vintages (P8 API JSON, cached 2026-11-12; `realtime_start` / `realtime_end`
+- P8 vintage `BLS LNS14000000` vintages (P8 API JSON, cached 2026-11-12; `realtime_start` / `realtime_end`
   per observation). A value is read as known at a month-end if that day lies inside its real-time
   period. Before the first vintage (1960-03-15) the first vintage's values count as public
   (protocol's macro as-of rule: values older than a series' first vintage take the first
   vintage's value); used only by shifted placebo doses, never by a gate row.
-- P8 vintage `INDPRO` vintages (same file type, from 1927-01-26).
+- P8 vintage `G.17 IP.B50001.S` vintages (same file type, from 1927-01-26).
 - French daily and monthly factors (cached 2026-11-12), Mkt-RF and RF, read to 2025-10.
 - Today's revised series (shown cells only): the latest observation of each date in the same
   vintage files.
@@ -172,23 +172,23 @@ Gate order follows the reserved ids (W82 first). Priors that the gate passes: M1
   (the unconditional slope: the cycle premium's sign check); **trend-positive months** (is the
   link special to exits?); today's revised series as the dose; without 2008-01 .. 2009-12;
   without 2020-01 .. 2020-12; crash cell (100 if summed Mkt-RF from m+2 reaches -15% within six
-  months, predicted b > 0); production instead of unemployment (minus the gap of ln INDPRO to
+  months, predicted b > 0); production instead of unemployment (minus the gap of ln G.17 IP.B50001.S to
   its 12-month mean, as known; predicted b < 0).
-- **R82 (kill-only replication, only if W82 passes):** the production form on 1927-1959 (INDPRO
+- **R82 (kill-only replication, only if W82 passes):** the production form on 1927-1959 (G.17 IP.B50001.S
   vintages), trend-negative months 1928-01 .. 1959-12, same rule, IAAFT rank only (no earlier
   doses exist). W82 stands only if R82 also passes.
 
 ## W83 `slow-variance-load` (frozen)
 
 - **Rows.** m from 1940-07 to 2025-06 (W80's first row; the outcome ends 2025-10), all months.
-- **Dose.** G(m) = 100 x ln(INDPRO(L) / INDPRO(L-12)) in the vintage of the end of m+1 (L as
+- **Dose.** G(m) = 100 x ln(G.17 IP.B50001.S(L) / G.17 IP.B50001.S(L-12)) in the vintage of the end of m+1 (L as
   in W80: the last month <= m, staler than m-1 dropped). W80's cycle control, here the dose.
 - **Outcome.** y(m) = ln of the sum of squared daily Mkt-RF over months m+2 .. m+4.
 - **Controls.** rv = ln RV of months m-1 .. m+1 (as `wide28.build`), rv12 = ln RV of months
   m-10 .. m+1, c12, c1 (falls raise variance: the leverage effect). NW 3.
 - **Pass.** b < 0, t <= -2, rank of -t <= 2 of 41 earlier-dose calendars (k 25 .. 103 odd), rank
   <= 2 of 41 surrogates (end-gap rule; gating if acf >= 0.8; seed 5183).
-- **Dry run:** as W82 (regime line with predicted sign -1; smoothing screen on as-known INDPRO
+- **Dry run:** as W82 (regime line with predicted sign -1; smoothing screen on as-known G.17 IP.B50001.S
   log changes), plus corr(G, rv12).
 - **Shown cells:** h 1 (NW 0) and h 6 (NW 6); no rv12; no controls; rows 1940-1982 / 1983-2025;
   post-sample rows 2011-2025; today's revised series; without 2008-2009; without 2020; the

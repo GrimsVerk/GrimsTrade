@@ -3,7 +3,8 @@
 - Philadelphia Fed real-time data set, capacity utilisation in manufacturing, monthly vintages
   1979:M8 on, each with the history from 1948 -> `wide-50/phil/2026-12-07/cumMvMd.xlsx` (the
   dose, as known).
-- P8 `CUMFNS` (manufacturing) and `TCU` (total industry), today's series ->
+- P8 `G.17 CAPUTL.B00004.S` (manufacturing) and `G.17 CAPUTL.B50001.S` (total industry), today's
+series ->
   `wide-50/<P8>/2026-12-07/` (shown cells only).
 - Ken French's factor files are read from `french/2026-12-07/` (fetched by wide-49's fetcher
   on the same day; fetched here only if missing).
@@ -26,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 from wide49_fetch import FRENCH_DIR, FRENCH_FILES, FRENCH_URL  # noqa: E402
 
 from grimstrade.cache import cache_root, write_once  # noqa: E402
@@ -40,7 +41,7 @@ PHIL_URL = (
 )
 PHIL_FILES = ("cumMvMd.xlsx",)
 P8_URL = "https://p8.invalid/graph.csv?id={sid}"
-P8_IDS = ("CUMFNS", "TCU")
+P8_IDS = ("G.17 CAPUTL.B00004.S", "G.17 CAPUTL.B50001.S")
 AGENT = "research-script"  # generic; the Philadelphia Fed answers it, P8 does not
 
 
@@ -71,7 +72,7 @@ def main() -> None:  # pragma: no cover - network
     for name in PHIL_FILES:
         _once(root, f"{PHIL_DIR}/{name}", PHIL_URL.format(name=name), AGENT, 2.0)
     for sid in P8_IDS:
-        _once(root, f"{P8_DIR}/{sid}.csv", P8_URL.format(sid=sid), None, 1.5)
+        _once(root, p8path(f"{P8_DIR}/{sid}.csv"), P8_URL.format(sid=p8_id(sid)), None, 1.5)
 
 
 if __name__ == "__main__":

@@ -62,7 +62,7 @@ from today's revised data would leak the future.
   unemployment, industrial production, Fed balance sheet): a feature on day `d` comes from the
   vintage current on `d - 1`, never from today's revised numbers. Market series (fed funds,
   Treasury yields, curve, Baa spread, US equity implied-volatility index (P10 a)) are used from the day after the observation. Before
-  WALCL's first vintage (2011-07-07) its values count as public a week late. Standard library
+  H.4.1 RESPPMA_N.WW's first vintage (2011-07-07) its values count as public a week late. Standard library
   only. Cache path in `research/macro.local.json` (git-ignored; copy the `.example`) or
   `GRIMSTRADE_DATA`.
 - `tests/test_macro_asof.py` (in the repo's checks): a value is not used on the day it was
@@ -72,7 +72,7 @@ from today's revised data would leak the future.
   before it. The test found one bug on its first run (a vintage that dropped a value was not
   re-read until the next release), fixed before any backtest.
 - `lib/macro_check.py`: the same check on the real cache (all four revised series checked match
-  on 60 dates from 1995 to 2023; T10Y2Y uses the last observation strictly before the day).
+  on 60 dates from 1995 to 2023; H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B uses the last observation strictly before the day).
 - `protocol.md` "Macro tests" (written before any test): the as-of rule, risk and safe assets,
   rule shapes, card bar 6 (not behind `tsmom12` since 2003), episode counting.
 - Six cards (`cards/fed-hiking.md`, `real-rate`, `yield-curve`, `liquidity`, `credit-spread`,
@@ -127,7 +127,7 @@ a window picked from the same data could give, which is the second reason not to
   month. Inside 1994-2025 no series needed it; the S&P 500 1962-1993 test used it for CPI before
   1972-07 and M2 before 1980-02, with the earliest vintage's values (the first prints are not on
   record).
-- FEDFUNDS (monthly) is not used; DFF (daily) is.
+- H.15 RIFSPFF_N.M (monthly) is not used; H.15 RIFSPFF_N.D (daily) is.
 - Not used yet: the Treasury curve files, Shiller, Ken French, beyond US equity implied-volatility index (P10 a), Coin Metrics,
   Fear & Greed, Deribit. They are inputs for later work.
 
