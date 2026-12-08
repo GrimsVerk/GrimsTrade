@@ -465,8 +465,8 @@ def main(argv: list[str] | None = None) -> None:
         p.error("--fetch-cap must be a positive number of seconds")
     key = marketdata.key()
     if key is not None:  # private mode: the Actions log is public too
-        sys.stdout = publish.Scrubbed(sys.stdout)  # type: ignore[assignment]
-        sys.stderr = publish.Scrubbed(sys.stderr)  # type: ignore[assignment]
+        sys.stdout = publish.Scrubbed(sys.stdout)
+        sys.stderr = publish.Scrubbed(sys.stderr)
     if args.intraday is not None:
         if key is None:
             collect_intraday(args.intraday, args.root, datetime.now(UTC))

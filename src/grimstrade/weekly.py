@@ -189,7 +189,7 @@ PRIVATE_STUB = (
     "Kept private since the record switched to the licensed price feed: its daily figures in "
     "dollars would let anyone recalculate the feed's prices, which its licence forbids "
     "publishing. The owner reads the full version in the private ledger, rebuilt from this "
-    "branch and the feed (docs/data-sources.md, \"The runner's data path\"). The public summary "
+    'branch and the feed (docs/data-sources.md, "The runner\'s data path"). The public summary '
     "is `weekly.md`.\n"
 )
 YARDSTICK = "buy_hold_spy"  # the yardstick every strategy is measured against in public
@@ -251,7 +251,8 @@ def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
         "compared with simply holding the US stock market (SPY) over the same time, rounded to "
         "whole percentage points.",
         "",
-        "| Rank | Strategy | Against holding the US stock market | Beats yardsticks* | How sure** |",
+        "| Rank | Strategy | Against holding the US stock market | Beats yardsticks* "
+        "| How sure** |",
         "|---:|---|---|---|---|",
     ]
     for i, name in enumerate(ranked, 1):
@@ -267,10 +268,15 @@ def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
         s = scores.get(name)
         sure = plain_sureness(s.dsr if s else None, of > 0 and won == of)
         lines.append(f"| {i} | {plain} | {points(lead(name))} | {won} of {of} | {sure} |")
-    week = [r for r in ledger.problem_runs(root) if r["time"][:10] > (end - timedelta(days=7)).isoformat()]
+    week = [
+        r
+        for r in ledger.problem_runs(root)
+        if r["time"][:10] > (end - timedelta(days=7)).isoformat()
+    ]
     if week:
-        lines += ["", f"**Note:** {len(week)} run{'s' * (len(week) != 1)} that week reported "
-                  "problems (a price source or a strategy failing); see `ledger/problems.jsonl`."]  # fmt: skip
+        runs = f"{len(week)} run{'s' * (len(week) != 1)}"
+        lines += ["", f"**Note:** {runs} that week reported problems (a price source or a "
+                  "strategy failing): `ledger/problems.jsonl`."]  # fmt: skip
     lines += [
         "",
         "\\* Yardsticks: holding the US stock market, holding Bitcoin, 60/40, equal parts; each "
