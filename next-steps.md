@@ -2751,7 +2751,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
     (kept, not used; no reader).
 
-- IN PROGRESS 2026-12-08 ledger-consistency-1: report-only audit of the research record's internal consistency (gates vs tries/cards/records, recounts, merge leftovers, register vs ledger); branch ledger-consistency-1
+- DONE 2026-12-08 ledger-consistency-1 (report-only audit; `research/ledger-consistency-1.md`, code
+  `research/lib/ledgerconsistency1.py`, tests `tests/test_ledgerconsistency1.py`; no card, no try,
+  counts unchanged): the headline counts recount mechanically from `gate-null.md` alone and match
+  (141 mechanisms, 30 tested by a strategy, 112 gates, seven kill-only passes); verdict words agree
+  for every gate across `gate-null.md`, `tries.md` rows and records. Register 5,818 distinct
+  research tries against the ledger's 5,880: two documented rules, the 62 fully accounted for.
+  Applied: two stale copies of the policy-surprise-1 DONE entry removed here.
+  - LEAD (proposals, history): merge the two "Count after W105" headings in `gate-null.md` and mark
+    the orphaned "As proposed" paragraph; append the 33 gates after R64 to the verdict table and fix
+    its "78 gates" paragraph; a status line in `gate-power.md` (cut off after W25); optional `note`
+    rows for the 16 early gates without a `tries.md` row (findings 5, 7, 8, 11 in the record).
+  - CODE (low priority): the daily reports call about 5,900 logged tries of any kind "strategies
+    tried"; "tries logged, of any kind" would be exact.
 
 ## Lane queue (each from `main`)
 
