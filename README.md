@@ -28,5 +28,6 @@ after fees, and after allowing for how many ideas we tried (more tries means mor
   backtest (hindsight, easy to flatter), so it is kept apart from the real forward record.
 - The logbook of every decision: `ledger/decisions.jsonl` on the same branch.
 - What's being worked on: `next-steps.md`.
+- New here? A plain-words guide with a glossary: [`docs/guide-for-a-layman.md`](docs/guide-for-a-layman.md).
 
 Agents: start with `AGENTS.md`. License: MIT.
