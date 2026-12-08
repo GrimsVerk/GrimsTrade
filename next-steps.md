@@ -199,6 +199,25 @@ cached publisher D chapter page, no network); most wanted first.
    `research/data-wide-4.md`). No lane carded.
 17. (data-wide-4) Private browser items Y1-Y3 (and Y6, low) are in the lane's private notes;
    Y1-Y3 wait for a CoS ruling and stay private and unfetched until then.
+18. `x1-cmvm/` (x1-fetch-1) CMVM "Indice da Bolsa de Lisboa desde 1900" (data by Costa, Mata
+   and Justino; open: the site notice allows free use with the source named, no commercial use;
+   robots.txt allows the path). The links open a JavaScript app, so a script gets only an HTML
+   shell. From the library page
+   `https://library.novasbe.pt/databases/lisbon-stock-exchange-in-the-twentieth-century/` click the
+   nine links (all `https://www.cmvm.pt/CKEditorReactive/FileDownload?GUID=<guid>`):
+   4bfc85df-94ce-484c-a57c-98b3e52c8546 (Série final 1900 a 2013.xls),
+   2e621512-6fe0-40a3-9fc9-5b6105a908a5 (Cálculo da Série.xls),
+   e49f5a71-437a-47b7-8ca3-9bcf098cd596 (foundational data methodology note, pdf),
+   e0f0e70f-b253-4281-a5bb-808d850ac6a0 (Informação estatística.zip, foundational data 1900-1987),
+   b3491bf3-1652-4a41-85e3-9f2bb80242f7 (weekly index with dividends, methodology note, pdf),
+   3b767938-24b1-4b56-bd8b-afc242177cc3 (Informação estatística.zip, weekly index),
+   ae097acc-8372-486e-a51f-a2674e008575 (Impacto das nacionalizações.pdf),
+   5fbee16d-2a5e-4b85-bccd-98315ae56cfc (Cálculo das Indemnizações Corrigido.xls),
+   38631958-3a20-47e0-8101-dc96a54f8503 (Comparação da Capitalizações entre 1974 e 1978.xls).
+   The two zips share a name: save them as `fundacional-informacao-estatistica.zip` and
+   `semanal-informacao-estatistica.zip`. Sizes unknown (probably < 30 MB in all). Why: company-level
+   prices, volumes, bid/ask and cash dividends of one European exchange 1900-1987, a pre-1990
+   stock-level history outside the US (`research/x1-fetch-1.md`). No lane carded.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -2645,6 +2664,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     any text gate on 1967-1992.
   - Lead: `data-api.ecb.europa.eu/robots.txt` redirects to a file that disallows Claude agents;
     data-wide-3 counted one request there. Check which cached file (if any) came from it.
+
+- DONE x1-fetch-1 (data lane; `research/x1-fetch-1.md`): data-hunt-check-1's X1, ruled open by
+  the CoS, is the CMVM "Indice da Bolsa de Lisboa desde 1900" (company data 1900-1987 and index
+  1900-2013 by Costa, Mata and Justino). cmvm.pt robots.txt (real file) allows the path; the site
+  notice allows free use with the source named, no commercial use. **Not fetched**: the nine
+  links (not ten) open a JavaScript app, so a script gets only an HTML shell (kept on disk,
+  manifest lines). Moved to the CoS browser list (item 18). Value (planning arithmetic, from the
+  page's description): about 84 independent years of one small market, N_eff perhaps 15-25,
+  class B1-B2 / new era; worth the download, no test sketched yet.
+  - Follow-up (after the browser download): structure-only read of the nine files (types,
+    sheets, headers, date ranges, firm count, frequency, dividends), then re-value; a card only
+    if the firm count and frequency support it.
 
 ## Lane queue (each from `main`)
 
