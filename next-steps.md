@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 sentiment-eu-vintage-1: re-run W114 (sentiment-eu-1) on the consumer confidence dose as the Commission published it at the time, if open vintages exist (kill-only robustness); branch sentiment-eu-vintage-1 STATE 21:4x UTC: card pushed (open vintage archive found: monthly press releases 2006-2024, 7 months missing), draft PR #484; fetch of releases running/done under <cache>/sentiment-eu-vintage-1/2026-12-08/releases (re-run research/lib/sentimentvint1_fetch.py, it skips existing files); NEXT: parser fixes in sentimentvint1.py (letter-spaced headings like 'Con sumer', de-space before matching; decimal commas and '-21. 8' in rows; header months with >= 3 names), then `uv run python research/lib/sentimentvint1.py parse` until few unreadable releases, then the run, record, note row.
+- DONE sentiment-eu-vintage-1 (DEEPER kill-only robustness of W114, PR #484; `research/sentiment-eu-vintage-1.md`):
+  W114 re-run on the consumer confidence balances DG ECFIN printed in each month's press release (open archive,
+  223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
+  percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
+  seasonal factors do not drive the pass. Counts unchanged; one note row. W114 still needs its replication (its own DEEPER item).
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
