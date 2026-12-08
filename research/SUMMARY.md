@@ -503,8 +503,8 @@ check adopted for new gates.
 The desktop lead merged 42 PRs after summary-27 (#404): #376 and #392 (merged just before #404
 and not in it), #388, and #394-#439 except #400 (folded by summary-27), #404 itself, #398 and
 #435 (closed unmerged; they landed as one-commit copies, #430 for #398 and #439 for #435,
-because squash merges are disabled here) and #436 (merged after this fold; with #441 for the
-next summary). **Counts, as
+because squash merges are disabled here), #425 and #427 (still open) and #436 (merged after
+this fold; with #441 for the next summary). **Counts, as
 recount-1 (#429) set them and R111 (#428) moved them, checked by summary-28 in `gate-null.md`
 on main: 141 mechanisms, 30 tested by a strategy, none passed; 112 gates; seven kill-only passes
 (W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications (R32, R36, R45,
