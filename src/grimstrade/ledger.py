@@ -24,6 +24,7 @@ import os
 import re
 import subprocess
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -314,7 +315,8 @@ Key = tuple[str, str | None]  # (idea, variant); variant None = an idea tried wi
 # of the SHA-256 of the variant as recorded. The id does not show the text; it is unsalted, so
 # whoever holds the old text can recompute it (the append-only check does exactly that). Main
 # carries such keys in a cleaned form of its own; this id is distinct from it, so each recorded
-# try stays one distinct key and the count of tries does not move.
+# try stays one distinct key and the count of tries does not move. Keys whose text names a source
+# that became private later are listed by hash in `REDACTED_KEYS` and get the same kind of id.
 VIDEO_LINK = re.compile(
     r"(?<![a-z0-9.-])(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/", re.I
 )
@@ -323,18 +325,72 @@ OPAQUE_PREFIX = "src-"
 REDACTED = (RESEARCH_FLOOR,)
 
 
-def opaque_variant(variant: str | None) -> str | None:
-    """`variant` as the record keeps it: an opaque id if it holds a video link, else unchanged."""
-    if not isinstance(variant, str) or not VIDEO_LINK.search(variant):
+@dataclass(frozen=True)
+class Redaction:
+    """A research key kept only as an opaque id although it holds no video link: its text names
+    a source that is private now (owner privacy rule; register-redact-1). Listed by hashes only,
+    never by its text.
+
+    `key`: SHA-256 (hex) of the variant as the record keys it (`register_key_variant`: stripped,
+    lower case; a row split by a literal bar is keyed by its whole line). Its id is the video-link
+    id's rule: `src-` + the first 12 hex of that hash, so a branch that still shows the old text
+    maps to the same id and adds no second key.
+    `row`: the register id of the row that carries it (`register.line_hash` of the old line and
+    its occurrence); the register keeps that id and replaces the row's text (`register.redact`).
+    `redacted`: SHA-256 of that register line after the redaction, so a hand edit is caught.
+    `stage`: the migration it belongs to. Stage 0 is the video links (trail-privacy-1); the
+    append-only check accepts a record that applies all of stages 0..k at once, for any k."""
+
+    key: str
+    row: str
+    redacted: str
+    stage: int
+
+    @property
+    def id(self) -> str:
+        return OPAQUE_PREFIX + self.key[:12]
+
+
+REDACTED_KEYS: tuple[Redaction, ...] = (
+    # register-redact-1: a note row (2026-12-08) whose Variant named a source later made private.
+    Redaction(
+        key="e5cc396fdfefc2ad349846b27e3ea03ad6c589179006758c0bc770c4f2a599e2",
+        row="07292d37170ff6ea-1",
+        redacted="16d0b50e199371c6b1abd4e820d48827f4a09dca2639c18a793def0516428088",
+        stage=1,
+    ),
+)
+_LISTED = {r.key: r for r in REDACTED_KEYS}
+STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS}))
+
+
+def register_key_variant(line: str, variant: str) -> str:
+    """The variant the record keys a register row by, as `_register_rows` and
+    `_visible_research` compute it: its whole line if a literal bar split it, else its Variant;
+    stripped, lower case."""
+    return (line.strip() if _split_by_a_bar(line) else variant).strip().lower()
+
+
+def opaque_variant(variant: str | None, stage: int | None = None) -> str | None:
+    """`variant` as the record keeps it: an opaque id if it holds a video link or its SHA-256 is
+    listed in `REDACTED_KEYS` (at `stage` or earlier; None: every stage), else unchanged."""
+    if not isinstance(variant, str):
         return variant
-    return OPAQUE_PREFIX + hashlib.sha256(variant.encode()).hexdigest()[:12]
+    digest = hashlib.sha256(variant.encode()).hexdigest()
+    listed = _LISTED.get(digest)
+    if VIDEO_LINK.search(variant) or (
+        listed is not None and (stage is None or listed.stage <= stage)
+    ):
+        return OPAQUE_PREFIX + digest[:12]
+    return variant
 
 
-def opaque_floor(data: bytes) -> tuple[bytes, int]:
+def opaque_floor(data: bytes, stage: int | None = None) -> tuple[bytes, int]:
     """`data` (the bytes of `ledger/research_tries.jsonl`) with every recorded variant that holds
-    a video link replaced by its opaque id (`opaque_variant`), and how many were replaced. Only
-    the variant's own JSON string changes; every other byte of the file stays as it is, lines that
-    are not JSON objects included. Applying it twice changes nothing more (an id holds no link)."""
+    a video link or is listed in `REDACTED_KEYS` (up to `stage`; None: all) replaced by its opaque
+    id (`opaque_variant`), and how many were replaced. Only the variant's own JSON string changes;
+    every other byte of the file stays as it is, lines that are not JSON objects included.
+    Applying it twice changes nothing more (an id holds no link and is not listed)."""
     out, replaced = [], 0
     for raw in data.split(b"\n"):
         try:
@@ -342,7 +398,7 @@ def opaque_floor(data: bytes) -> tuple[bytes, int]:
         except ValueError:
             row = None
         variant = row.get("variant") if isinstance(row, dict) else None
-        new = opaque_variant(variant)
+        new = opaque_variant(variant, stage)
         if isinstance(variant, str) and new != variant:
             old_token = b'"variant":' + json.dumps(variant).encode()
             new_token = b'"variant":' + json.dumps(new).encode()
@@ -356,10 +412,11 @@ def opaque_floor(data: bytes) -> tuple[bytes, int]:
 
 
 def migrate_research_floor(root: Path) -> int:
-    """One-off privacy migration of the record (trail-privacy-1), run by the daily job before it
-    writes anything: replace every recorded research variant that holds a video link by its
-    opaque id. Returns how many were replaced; 0 once applied (idempotent). The append-only check
-    accepts exactly this change (`check_append_only`), nothing else."""
+    """Privacy migration of the record (trail-privacy-1, register-redact-1), run by the daily job
+    before it writes anything: replace every recorded research variant that holds a video link or
+    is listed in `REDACTED_KEYS` by its opaque id. Returns how many were replaced; 0 once applied
+    (idempotent). The append-only check accepts exactly this change (`check_append_only`), nothing
+    else."""
     path = root / RESEARCH_FLOOR
     if not path.exists():
         return 0
@@ -553,13 +610,16 @@ def check_append_only(path: Path) -> int:
     def read(blob_id: str) -> bytes:
         return _git(top, "cat-file", "blob", blob_id) if blob_id else b""  # "" = file absent
 
-    # The one sanctioned non-append (trail-privacy-1): the research record's video-link variants
-    # replaced by their opaque ids, which anyone can recompute from the parent's bytes. A child
-    # may start with the parent's bytes or with exactly that redaction of them, nothing else.
+    # The one sanctioned non-append (trail-privacy-1, register-redact-1): the research record's
+    # video-link and listed variants replaced by their opaque ids, which anyone can recompute from
+    # the parent's bytes. A child may start with the parent's bytes or with exactly the redaction
+    # of them through some stage k (stages 0..k all applied, each in full), nothing else.
     redacts = rel in {r.as_posix() for r in REDACTED}
 
     def grew(older: bytes, newer: bytes) -> bool:
-        return newer.startswith(older) or (redacts and newer.startswith(opaque_floor(older)[0]))
+        if newer.startswith(older):
+            return True
+        return redacts and any(newer.startswith(opaque_floor(older, k)[0]) for k in STAGES)
 
     changed = 0
     for commit, *parents in graph:
