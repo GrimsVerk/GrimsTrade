@@ -1815,7 +1815,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `trend-plus-styles-ew` (equal weight of trend and all styles) is **near**: z +3.80 (mechanism
   bar 3.18, pick 4.72), positive in both sub-samples, but z 4.72 needs costs under 0.48x the
   priors and 3.18 fails above 1.33x; without seasonality z +3.49 (post hoc). Counting proposal:
-  BAB a new mechanism (138 / 30 tested / 102 gates / 0.00072), lead decides. Record
+  BAB a new mechanism (138 / 30 tested / 103 gates / 0.00072), lead decides. Record
   `research/bsv-bar-1.md`. Follow-ups: (a) WIDER "trend plus diversified styles" on tradable
   series against the repo's `tsmom12` with measured turnover; (b) DEEPER measured turnover for
   the rebuildable BSV signals (carry, trend) to replace the cost priors; (c) DEEPER overlap of

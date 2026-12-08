@@ -121,12 +121,12 @@ negatives (the data rule out any Sharpe edge over trend), 4 more are cleaner neg
 
 ## Counts (proposal; the lead decides)
 
-Main before this lane: 137 mechanisms, 29 tested by a strategy, none passed; 102 gates; bar
-0.10 / 137 = 0.00073 (`gate-null.md`, counted on main 8c30be30). Proposal: mechanisms per
+Main before this lane: 137 mechanisms, 29 tested by a strategy, none passed; 103 gates (after
+R99, r99-1); bar 0.10 / 137 = 0.00073 (`gate-null.md`, counted on main after merging it). Proposal: mechanisms per
 premium family: trend is `tsmom12` (none), momentum and value are `xs-century-1`'s style book,
 carry is `ts-carry`'s, seasonality is `seasonal-20y`'s; **BAB (low-beta / leverage-constraint
 premium) is new: +1 mechanism, tested by a strategy, failed**: 138 mechanisms, 30 tested by a
-strategy, none passed; gates unchanged (102; this is not a gate test); bar 0.10 / 138 =
+strategy, none passed; gates unchanged (103; this is not a gate test); bar 0.10 / 138 =
 0.00072. Register: 28 `variant`, 7 `baseline`, 9 `robustness` rows added (the register counts
 them at its next run).
 
