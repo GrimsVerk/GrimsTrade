@@ -145,6 +145,36 @@ cached NBER chapter page, no network); most wanted first.
    record date 2026-12-01, payable 2026-12-04, 0.325283 per share, all income (capital gains 0,
    return of capital 0). The row is in `corrections/dividends.csv` (PR #403).
 
+12. `goethe-de/` (data-hunt-check-1, most valuable new item) German stock exchanges 1871-1914,
+   "Historische Geld- und Kapitalmarktdatenbank" (Center for Financial Studies; licence CC BY-SA
+   4.0, quoted in `research/data-hunt-check-1.md`). Nine files, about 7.7 MB, from the repository
+   page `https://fif.hebis.de/xmlui/handle/123456789/58`. Each file is
+   `https://fif.hebis.de/xmlui/bitstream/handle/123456789/58/<file>?sequence=<n>&isAllowed=y`:
+   Berlin.xls (4), Frankfurt.xls (5), Hamburg.xls (6), Koeln.xls (7), Leipzig.xls (8),
+   Muenchen.xls (9), Anmerkungen.pdf (1), Datenbankbeschreibung.pdf (2), datadescr.doc (3). Save
+   them under their own names plus the repository page as `repository-page.html`. Why: monthly
+   individual stocks in an era no published signal was fitted on (sketch `german-mom-1871` in
+   `research/ideas.md`). Scripts cannot get them: the host resets TLS from this machine, and its
+   robots.txt gives named AI crawlers `Disallow: /` (`User-agent: *` may fetch the bitstreams).
+   Nine files fetched by a person in a browser are within that; the CoS decides.
+13. `nber/` (data-hunt-check-1) NBER Macrohistory, at most 20 files on data.nber.org, most valuable
+   first. Save NBER's terms page `https://www.nber.org/terms-and-conditions` as `nber-terms.txt`
+   first (it answered 502/504 to this lane; see the P15 note in `research/data-hunt-check-1.md`).
+   Per id: `https://data.nber.org/databases/macrohistory/rectdata/<ch>/<id>.dat` and
+   `.../rectdata/<ch>/docs/<id>.txt` into `nber/ch<ch>/`.
+   Batch A (10 series, 20 files): ch 13 m13018 (Berlin private discount rate 1876-1939: the German
+   test's short rate), ch 11 m11020 (German 3.5% government bond prices 1877-1925), ch 13 m13028a
+   (German bond yields 1870-1913), ch 11 m11021 (French 3% rentes 1873-1940), ch 13 m13027 (French
+   security yields 1898-1939), ch 11 m11019 (GB fixed-interest price index 1867-1914), ch 13
+   m13028b, m13028c (Berlin bond yields 1924-1935), ch 13 m13034a, m13034b (GB fixed-interest
+   yield index 1919-1934). The GB consol series (m11017a/b, m13041a-c) are left out because the
+   cached Bank of England consols cover them.
+   Batch B (5 series, 10 files; these replace item 7 for a first pass): ch 04 m04001a (Chicago
+   wheat 1841-1944), m04006a (cotton 1870-1945), m04008 (Chicago hogs 1858-1940), m04015a (Lake
+   copper 1860-1912), m04011a (Philadelphia pig iron 1842-1914). One series each from grains,
+   softs, livestock, base metals and iron, for a first single-commodity trend pool before 1913
+   (data-wide-2 rank 3). Corn (m04005) is left out because it moves with wheat.
+
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
   1804-1914): only listed in data-wide-2's source table (row 12), not ranked, no lane or follow-up
@@ -2330,6 +2360,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Found: the three W105 rows stamped 00:47 appear three times each in `tries.md` (merge
     duplicates, `note` kind, N unaffected; the register counts each copy). eng-register-n could
     also dedup lines that git merges duplicated, or a test could flag a repeated note row.
+
+- DONE data-hunt-check-1 (data check, no try; `research/data-hunt-check-1.md`, PR see branch
+  `data-hunt-check-1`): an outside agent's 38-row dataset list was checked at the sources.
+  **Open and new:** the German six-exchange stock database 1871-1914 (CC BY-SA 4.0; monthly
+  prices, dividends, share capital, a notes file on mergers; the firm count of 1,459 is
+  unverified). It cannot be fetched by script (TLS reset; AI crawlers are named in robots.txt),
+  so it is fetch-list item 12. DFIH Paris is open for visible pages, but its bulk export needs
+  an account, so it is not used. SNB `histz_rd` (Confederation yields at month end 1899-1990) is
+  cached in `<cache_root>/data-hunt-check-1/2026-12-08/snb/`. **NBER:** 14 (not 17) non-US bond
+  series exist; 15 series in two batches are on fetch-list item 13. **Private or unreleased:**
+  X1-X9; the proposed registry rows are in `<private_dir>/data-hunt-check-1.md`, which the lead
+  commits. Best candidate: `german-mom-1871` (sketch in `research/ideas.md`, no card).
+  - Lead's call: registry row P15 (NBER via FRED, "private until terms read") against the
+    public NBER fetch items 1, 2, 7 and 13. NBER's terms pages answered 502/504 today.
+  - Lead's call (private file): X1 needs a browser read of its publisher's terms before it can be
+    ruled open. The browser item is in the private file only.
+  - WIDER: once item 12 is on disk, a coverage-only audit (exits, duplicates, stale prices) and a
+    literature check, then a card. Blocked tracks (multi-country panels, non-price inputs) were
+    not continued.
 
 ## Lane queue (each from `main`)
 
