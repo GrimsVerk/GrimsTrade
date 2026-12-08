@@ -1778,3 +1778,51 @@ replication R111 (mandatory before any further step; to be carded before any num
 indices outside the US against each country's market excess return); family bar p < 0.10 / 141
 = 0.00071.** W111's smallest rank p (1/41 = 0.024) does not reach the bar: nothing changes in
 the book. Record `news-uncertainty-1.md`.
+
+## Current counts (recount-1, 2026-12-08)
+
+Reconciliation only, no new gate or try; on `main` 141ad1c3 (after #423). Twelve PRs merged
+between 01:11 and 10:23 UTC, each writing its own "count after this PR" against the main it saw,
+so the count sections above disagree (W107: 140 / 106; W108: 139 / 106; W105: 140 / 106, plus an
+empty duplicate heading and an orphaned "as proposed 138 / 101" paragraph left by a merge; W109:
+138 / 105; W110: 140 / 107). This section supersedes them all. Classifications are the lead's
+calls as written in each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor:
+summary-27 (#404), 137 mechanisms, 29 tested by a strategy, 100 gates, six kill-only passes.
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #404 (summary-27) | after W99 / W100 (#391) | 137 | 29 | 100 |
+| W103 | #394 (wide-62) | under W24's mechanism (card: new) | 137 | 29 | 101 |
+| W104 | #394 (wide-62) | under W36's mechanism | 137 | 29 | 102 |
+| R99 | #405 (r99-1) | replication gate, fails: W99 killed | 137 | 29 | 103 |
+| W106 | #411 (money-growth-1) | new mechanism (money growth as a priced liquidity state) | 138 | 29 | 104 |
+| R106 | #411 (money-growth-1) | one gate, no mechanism (card: no gate) | 138 | 29 | 105 |
+| BAB | #416 (bsv-bar-1) | new mechanism, tested by a strategy (failed); no gate | 139 | 30 | 105 |
+| osap-bar-1 | #419 | N + 210; no mechanism, no gate | 139 | 30 | 105 |
+| aqr-century-bar-1 | #421 | N + 43; defensive under BAB; no mechanism, no gate | 139 | 30 | 105 |
+| W107 | #412 (insider-tell-1) | new mechanism (insiders' private information) | 140 | 30 | 106 |
+| W108 | #413 (strike-idleness-1) | under W96's mechanism | 140 | 30 | 107 |
+| W105 | #410 (policy-surprise-1) | new mechanism (policy-news drift) | 141 | 30 | 108 |
+| W109 | #418 (policy-surprise-2) | under W105's mechanism | 141 | 30 | 109 |
+| W110 | #420 (fed-text-1) | under W105's mechanism | 141 | 30 | 110 |
+| W111 | #423 (news-uncertainty-1) | under W27's mechanism (card: new); kill-only pass, open | 141 | 30 | 111 |
+| others | #399, #407, #409, #415, #417, #424 and engineering PRs | counts unchanged (robustness, methods or P1 rows) | 141 | 30 | 111 |
+
+**141 mechanisms, 30 tested by a strategy, none passed; 111 gates; seven kill-only passes (W32,
+W36, W45, W53, W73, W99, W111), six killed by their replications (R32, R36, R45, R53, R73, R99), W111
+open, pending its replication R111; family bar p < 0.10 / 141 = 0.00071 (mechanism-bar z
+3.19).** Gate ids W92 and W94 are unused (held by the lead), as are W42, W52 and W67.
+
+N for a new pick (computed read-only with `grimstrade.register`'s own functions on the fetched
+remotes; `BAR.md` not regenerated here, it still shows N 1,189 from 00:30): **1,236** by the
+register's rule (1,224 selectable rows plus 12 live; measured N_eff 560, z 4.73). The register
+counts only `variant` and `baseline` rows, so the six `search` rows are not in N at all; with
+them at their stated N as the lead accepted (osap-bar-1 208, aqr-century-bar-1 9 + 9 + 6 + 7 +
+9 = 40): **1,484** (N_eff 673, z 4.79). The second number is the one the lead's calls imply;
+`eng-register-n` (Lane queue 5(i)) makes the register produce it.
+
+Disagreements between a card's proposal and the lead's call (the lead's call is used above):
+W103 (card new; lead W24's), R106 (card no gate; lead one gate), W111 (card new, reviewer options
+W34's or W24's; lead W27's). Merge artefact noted, not edited (append-only): the three W105 rows
+stamped 2026-12-08 00:47 in `tries.md` (pick note, gate row, count note) each appear three times
+on `main`; all are `note` rows, so N is unaffected, but the register counts each copy as a try.
