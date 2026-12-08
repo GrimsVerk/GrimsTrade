@@ -305,7 +305,7 @@ def _mfg_row(pdf: Path) -> list[float]:
 def breaks() -> None:
     """Which basis does the API store for the December survey before each sample revision?
 
-    Result 2026-12-08 (research/tankan-api-1.md): the original December release, 2007-2026.
+    Result 2026-12-08 (research/tankan-api-1.md): the original December release, 2004-2026.
 
     Large-manufacturer business-conditions DI only. Prints match flags, never a value.
     Dec Summary row: Sept actual, Sept forecast, Dec actual, change, Dec forecast, change.
@@ -321,24 +321,22 @@ def breaks() -> None:
     act = api["TK99F1000601GCQ01000"]
     fc = api["TK99F1000601GCQ11000"]
     print("year  dec_orig==retab(act,fc)  api==orig(act,fc)  api==retab(act,fc)  march_ok")
-    # 2004: the December 2003 Summary is not in the online archive. Compare the API with the
-    # 2009 discontinuity file gq601101 (large enterprises; Manufacturing forecast/actual in
-    # columns 3/4, forecast dated by target quarter) and with the March 2004 Summary, whose
-    # December 2003 column is "based on the post-revision in March 2004 survey". Printed as
-    # (file == March re-tab), (API == file), (API == March re-tab), march_ok.
+    # 2004: the December 2003 Summary is not in the online archive. The 2009 discontinuity file
+    # gq601101 (large enterprises; Manufacturing forecast/actual in columns 3/4, forecast dated
+    # by target quarter) holds the old basis up to 2003.04 (actual) / 2004.01 (forecast), then a
+    # "B" line, then the new basis from 2003.04 (the re-tabulated December 2003). The first
+    # occurrence of each date is the old basis (the original December 2003 release).
     gq = base_dir() / "long/dansa_tk3a/gq601101.txt"
     if not gq.exists():
         import zipfile
 
         with zipfile.ZipFile(base_dir() / "long/dansa_tk3a.zip") as z:
             z.extract("gq601101.txt", gq.parent)
-    rows = {
-        r[0]: r
-        for r in (
-            line.split("\t") for line in gq.read_bytes().decode("cp932", "replace").splitlines()
-        )
-        if r[0][:1].isdigit()
-    }
+    rows: dict[str, list[str]] = {}
+    for line in gq.read_bytes().decode("cp932", "replace").splitlines():
+        r = line.split("\t")
+        if r[0][:1].isdigit():
+            rows.setdefault(r[0], r)  # first occurrence = old basis
     mar04 = _mfg_row(base_dir() / "release/tka0403.pdf")
     o_a, o_f = float(rows["2003.04"][4]), float(rows["2004.01"][3])
     a_a, a_f = act.get(200304), fc.get(200401)
