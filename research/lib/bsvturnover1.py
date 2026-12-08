@@ -405,7 +405,7 @@ def load_com() -> Panel:  # pragma: no cover - cache
 
     rows = datawide2.read_xlsx_rows(_root() / "manual-2026-12-07/worldbank/CMO-Historical-Data-Monthly.xlsx", 1)
     hi = next(i for i, r in enumerate(rows) if r and any(str(x).strip() == "Copper" for x in r if x))
-    hdr = [str(x).strip() if x is not None else "" for x in rows[hi]]
+    hdr = [str(x).replace("**", "").strip() if x is not None else "" for x in rows[hi]]
     col = {n: hdr.index(n) for n in COM_NAMES}
     px: dict[str, dict[int, float]] = {n: {} for n in COM_NAMES}
     for r in rows[hi + 1 :]:
