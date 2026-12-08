@@ -15,6 +15,12 @@ consumer confidence was again followed by lower 12-month returns (b -0.36 % a mo
 at the 5.8th percentile, which misses the kill-only condition 4 (it needed t below -2.15 and |t|
 above 2.42). By the card's rule, one missed condition kills W114.**
 
+**W114: killed by R114.** Counting: +1 gate (R114) under W114's mechanism, no new mechanism. W117
+(ec-industry-1, the industry-confidence gate counted under the same mechanism) is **not** killed by
+R114: it is a separate gate with its own frozen design and stands or falls by its own replication,
+R117 (lane ec-industry-rep-1, not merged when this line was written). Until R117 is merged, the
+mechanism keeps one kill-only pass on `main` (W117).
+
 ## The test (the card's, unchanged)
 
 - **Frozen to W114:** the pre-2019 EC consumer confidence indicator rebuilt from seasonally
@@ -59,7 +65,10 @@ countries move together less. The calibrated one-sided p is about 0.06.
 -0.22 per SD), expecting t of -1.6 to -2.7 and P(pass) of 10-20%. The estimate came out larger,
 at -0.36 per SD (81% of W114's size), with t -2.10. The SD of y_12 here is 2.36 % a month. The
 point estimate fits a real effect of W114's order. The evidence does not reach the 5% line of
-the joint null, and the pass line was fixed before the run.
+the joint null, and the pass line was fixed before the run. The pass lines are the protocol's: -2.15 and 2.42
+are the 5% quantile and 95% |t| quantile of R114's own shared-phase null (#284, protocol.md, panel
+gates), as on W114's card; the 0.5 x haircut sized the power plan only and never a pass line
+(data-value-1, lead's call).
 
 ## Shown cells (not gating)
 
@@ -127,8 +136,11 @@ nothing** (`sentimenteurep1.py posthoc-indu`,
 
 R114 is one more gate under W114's mechanism (consumer sentiment as a contrarian predictor of
 country returns, counted new by the lead at W114's review), with no new mechanism, as R32, R36,
-R45, R53, R73, R99 and R111 were. W114 is killed by its replication, so every kill-only pass so
-far has been killed by its replication. Per the brief and the lead's current practice, `gate-null.md`
+R45, R53, R73, R99 and R111 were: **+1 gate, +0 mechanisms**. W114 is killed by its replication,
+so every kill-only pass that has been replicated so far has failed its replication. **W117
+(ec-industry-1), under the same mechanism, is not killed by R114**: a replication kills only the
+gate it replicates. W117 stays a kill-only pass, unreplicated, until R117 (its own card, W117's
+frozen design on these 16 countries) reports; the post-hoc industry cell below decides nothing for it. Per the brief and the lead's current practice, `gate-null.md`
 gets only the R114 row and no count section; the summary lane recounts. Two `note` rows in
 `tries.md` (pick and gate).
 
@@ -151,5 +163,7 @@ gets only the R114 row and no count section; the summary lane recounts. Two `not
 
 - None on W114 (dead). If the idea comes back, it is as a new mechanism test with a new card,
   not as a re-run of SE1.
-- WIDER (unchanged from sentiment-eu-1): the EC industry confidence indicator as its own gate.
-  It would share these countries and years, so plan it against this result.
+- The EC industry confidence indicator (sentiment-eu-1's WIDER follow-up) is now W117
+  (ec-industry-1, kill-only pass); its replication R117 runs in its own lane on these 16
+  countries; R117's card (ec-industry-rep-1) says it was written with the post-hoc industry cell
+  below already public.
