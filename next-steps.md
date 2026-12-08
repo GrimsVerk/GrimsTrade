@@ -900,6 +900,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   pricing t +0.21. Gate W124 (card label W-new); lead's call: NEW mechanism (slow diffusion of real-activity news),
   +1 mechanism, +1 gate. No count section; the summary lane recounts. Post-2009 cell (t +2.13) and backward
   shifts are post hoc, not leads. No follow-up proposed (do not redo).
+- DONE news-pessimism-day-1 (PR #495; `research/news-pessimism-day-1.md`): daily P20 negative-word share (a published
+  general-purpose dictionary) of keyword-filtered financial articles (American Stories, cached) vs the next session's French Mkt. **Kill-only PASS,
+  unreplicated, borderline**: b -8.15 bp per SD, NW t -2.11, rank 2/41 earlier-dose calendars. Only 1927-05..1936-05
+  (2,525 sessions): the card's frozen floor of 20 financial articles a session fails after 1936. No reversal
+  (t+2..t+5 -15 bp); all-article dose nothing (t +0.31); the score follows past returns strongly. Gate W123 (card label
+  W-new), lead's call: new mechanism (daily news-tone price pressure), +1 mechanism, +1 gate. Replication not commissioned.
+  - DEEPER: replication on 1936-1963 (new card: lower floor or weekly pooling fixed first); 1880-1922 if a daily index exists.
+  - DEEPER: non-linear past-return control check (card first).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
