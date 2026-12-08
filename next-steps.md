@@ -2509,7 +2509,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Note for the lead: on weekly rows the sized code counts "from 2009-01-01" from the grid
     week of the cut (Saturday 2008-12-27), so a row dated 2008-12-27..31 is "post" for STEP /
     FLAG but "pre" in #272's date-based regime line; the helper follows the sized code. One row
-    out of hundreds; FLAG can differ from #272's line only at a threshold.
+    out of hundreds; FLAG can differ from #272's line only at a threshold. DECIDED (lead,
+    review of #433): the grid-week split is the rule (what was sized); clarification appended
+    to the DECISIONS entry of 2026-12-08.
 
 - DONE german-lit-1 (literature check and audit design, no card, no try; `research/german-lit-1.md`,
   PR see branch `german-lit-1`): for sketch `german-mom-1871`. **Verdict (b), partly done:** 12-1

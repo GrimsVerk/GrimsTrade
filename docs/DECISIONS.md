@@ -26,6 +26,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   trim puts the earliest break past the 104-week window, so STEP never fires); one seed per newly
   sized design (D88, M43, M72, M77, M79J; M44 and M49 on two). Records: `research/regime-null-4.md`,
   `research/regime-null-5.md`.
+  Clarification (desktop lead, review of eng-stepflag-1): on weekly rows "from 2009-01-01" means
+  from the grid week of the cut (`regimenull2.wk`, Saturday 2008-12-27), as in the sized code.
 - 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
   now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
   17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the

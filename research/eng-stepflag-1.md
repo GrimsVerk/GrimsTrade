@@ -108,6 +108,10 @@ date-based `regime_flag` line counts it as before 2009. The helper follows the s
 brief asks; the tests pin this. It moves one row out of hundreds, so the two FLAG answers can
 differ only when a Delta sits at its threshold. Monthly rows are unaffected (month index = date).
 
+**Lead's call (review of PR #433):** this convention is the rule. The weekly split follows the
+sized code (grid week of the cut, from Saturday 2008-12-27), because that is what was sized; the
+DECISIONS entry of 2026-12-08 carries it as a one-line clarification.
+
 ## Checks
 
 `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy`, `uv run pytest -q` (full
