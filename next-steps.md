@@ -2792,6 +2792,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
 
+- IN PROGRESS 2026-12-08 p0-held-copy-1: inventory and hold one dated copy of the P0 bars (manifest), point the harness at it, bar the rebuild path, re-run W27 byte-identical; branch p0-held-copy-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
