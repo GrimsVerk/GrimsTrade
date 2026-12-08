@@ -1916,7 +1916,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   BSV post-1926 premia with `xs-century-1`'s book. Reads `snaps.DW3_BSV_PIN` (#401).
 
 - **bsv-turnover-1 DONE (PR #424)**: PR #416's cost priors replaced by turnover measured on
-  rebuilt P4-style books (private dataset P4's construction; trend, momentum, seasonal, BAB on
+  rebuilt BSV-style books (Baltussen-Swinkels-Van Vliet construction; trend, momentum, seasonal, BAB on
   25 indices, 8 bond markets, 25 commodities, 10 currencies; FI and COM value; FI carry; five
   cells keep priors). Trend T 2.4-2.8 (prior 3; matches a published 2.29 and Shiller's 2.29);
   momentum 4.4-5.5 (prior 4), value 2.3-2.4 (prior 1), seasonal 13.7-15.9 (prior 10). Re-score

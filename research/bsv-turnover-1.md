@@ -3,14 +3,16 @@
 Lane `bsv-turnover-1`, 2026-12-08 (UTC). Branch `bsv-turnover-1` from `main` 8ef85805 with
 PR #416 (open) merged in for its code; PR #424. Research only, CPU, no
 network, 0 bytes downloaded, no Yahoo request (existing cached Yahoo files read as they are),
-no FRED/ALFRED file and no module of fred-exit-1's section 5 list. The premia set is named
-only as **private dataset P4** ("P4" below) (owner data rule, 2026-12-08 05:36 UTC). Licensed data: code read
+no FRED/ALFRED file and no module of fred-exit-1's section 5 list. Premia data: Baltussen, G., Swinkels, L., and Van Vliet, P. (2021),
+"Global factor premiums", JFE 142(3), 1128-1154 ("BSV"), dataset CC BY 4.0; the authors ask
+for explicit consent for commercial use, and this is non-commercial research (CoS ruling
+2026-12-08 05:42 UTC: free and open for our use; its files are never committed). Licensed data: code read
 the files; this record shows statistics only.
 
 - Card [`cards/bsv-turnover-1.md`](cards/bsv-turnover-1.md), pushed before any number
-  (b35a893f, 05:31 UTC; the card's "about 05:50" was a wrong estimate of the clock). Redacted
-  after the run (dataset names replaced by "P4", the earlier lane by "PR #416"; nothing else
-  changed).
+  (b35a893f, 05:31 UTC; the card's "about 05:50" was a wrong estimate of the clock). (Between the
+  05:36 and 05:42 UTC data rulings a redacted copy was pushed; the card is back to its
+  pre-number text, b35a893f.)
 - Code `research/lib/premiaturnover1.py` (pushed 7f1d922c before the run as `bsvturnover1.py`, renamed after it to a neutral name; one loader fix after a
   load error and before any number: the Pink Sheet header marks some names with "**"), tests
   `tests/test_premiaturnover1.py` (11, offline). One run: `uv run python -I
@@ -37,7 +39,7 @@ no tradable-series follow-up recommended on this evidence.
 
 ## Method (the card's, as run)
 
-Rebuilt books mirror P4's construction (its paper's appendix A.II): trend long or short by the
+Rebuilt books mirror BSV's construction (its paper's appendix A.II): trend long or short by the
 sign of the 12-1 month return; momentum, seasonality (same calendar month over 20 years), BAB
 (minus beta on the class mean, 36 months), value and carry by rank minus the mean; positions
 divided by a 36-month volatility (BAB: beta) floored at max(10% quantile, 2.5% / 0.25); each
@@ -103,8 +105,8 @@ check removes the edge).
 
 ## Limits
 
-- **Rebuilt signals differ from P4's**: other instruments (25 indices, 8 bond markets, 25
-  commodities, 10 currencies; P4 uses its own sets), shorter spans (1928/1960/1971 on, against
+- **Rebuilt signals differ from BSV's**: other instruments (25 indices, 8 bond markets, 25
+  commodities, 10 currencies; BSV uses its own sets), shorter spans (1928/1960/1971 on, against
   1800 on), price-index and spot returns instead of excess futures returns, monthly average
   prices for commodities (smoother: trend and momentum turnover a little understated, book
   volatility understated), no roll-down in FI carry, simplified floors and minimums.
@@ -128,9 +130,9 @@ Main as counted in the lane rules: 138 mechanisms, 105 gates (PR #416's BAB prop
 
 ## Follow-ups
 
-- None for the "trend plus styles" book on P4 premia. If the idea is pursued at all, a
+- None for the "trend plus styles" book on BSV premia. If the idea is pursued at all, a
   tradable-series test must carry measured turnover and measured book volatility from the
   start (WIDER, low priority).
 - DEEPER (cheap, optional): carry turnover for FX on short rates from a primary source, to
   close the last unmeasured cells; the sensitivity shows it cannot change the verdict.
-- The measured T table is reusable by any lane that charges costs on P4-style premia.
+- The measured T table is reusable by any lane that charges costs on BSV-style premia.

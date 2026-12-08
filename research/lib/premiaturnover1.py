@@ -1,11 +1,11 @@
-"""bsv-turnover-1: measured turnover of rebuilt P4-style books, and the re-score of
+"""bsv-turnover-1: measured turnover of rebuilt BSV-style books, and the re-score of
 PR #416's `trend-plus-styles-ew` with it.
 
     uv run python -I research/lib/premiaturnover1.py  # measure, re-score, write results
     uv run python -I research/lib/premiaturnover1.py --log  # the same, and append the tries rows
 
 Card: research/cards/bsv-turnover-1.md (fixed before any number). Rebuilt books mirror the
-construction of private dataset P4's paper (appendix A.II; named by its registry id only) on
+construction of Baltussen, Swinkels and Van Vliet (2021, JFE; BSV), appendix A.II, on
 instrument-level files: Yahoo index closes (existing cached files, read as they are), the
 zc-curve-1 central-bank curves, the World Bank Pink Sheet (CC BY 4.0) and the Board's H.10.
 No FRED/ALFRED file, no module of fred-exit-1's section 5 list, no network. Licensed data:
@@ -36,7 +36,7 @@ import bsvbar1 as b  # noqa: E402
 from snaps import INSURE2_RAW_PIN, SHILLER_PIN, YAHOO_1D_PIN  # noqa: E402
 
 IDEA = "bsv-turnover-1"
-LAST = 2016 * 12 + 11  # 2016-12, P4's end
+LAST = 2016 * 12 + 11  # 2016-12, BSV's end
 SPLIT = 1981 * 12  # 1981-01
 VOL_WIN, VOL_MIN = 36, 24
 BETA_WIN, BETA_MIN = 36, 24
@@ -207,7 +207,7 @@ def ranks(x: np.ndarray) -> np.ndarray:
 
 
 def positions(sig: np.ndarray, size: np.ndarray, kind: str) -> np.ndarray:
-    """Unscaled positions (P4's paper, A.II). kind 'sign' (trend), 'rank' (cross-sectional, long the
+    """Unscaled positions (BSV A.II). kind 'sign' (trend), 'rank' (cross-sectional, long the
     high signal), 'bab' (rank of minus beta, sized by the beta). `size` is the volatility (or
     beta) matrix; it is floored per month at max(10% quantile, VOL_FLOOR / BETA_FLOOR)."""
     t_, n = sig.shape
