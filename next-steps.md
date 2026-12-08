@@ -848,6 +848,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   under W114's mechanism: +1 gate, no new mechanism. No count section added. Review: F2 cell ranks 3/41 (calendars wide).
   - DEEPER (replication): W114's planned replication on the other EC countries, run with both doses.
   - DEEPER: shared-phase joint null for the two-dose regression; as-published vintage check incl. industry.
+- DONE ideas-triage-2 (meta, reading and arithmetic only; `research/ideas-triage-2.md`): eight card candidates ready today.
+  CARD-NEXT: (1) R117, W117's frozen design on R114's 16 EC countries (mandatory; N_eff about 51, power 0.11 at IR 0.3);
+  (2) `partisan-xc`, partisan government and country returns, ParlGov x French international 1975-2025 (N_eff about 120,
+  power 0.44 at IR 0.3; the lead rules new vs W27's first; ParlGov data still to fetch, robots first); (3) `tankan-xc`,
+  TANKAN as first published before Japan's 12-month return (W117's second replication; 0.11); (4) `beige-book-tone` only if
+  counted new. Listed: swiss-consumer, news-pessimism-day, accruals-agg, short-interest-agg. month-end-bonds left out (F1).
+  W114 family: most informative next = R117, then TANKAN; no third consumer panel after R114. Lead's call: R117, partisan-xc
+  and tankan-xc launched now; beige-book-tone waits; counting on each card (same economic channel as an earlier gate: under
+  it, else new). Counts unchanged; no tries row.
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
