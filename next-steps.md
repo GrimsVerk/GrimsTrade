@@ -2280,6 +2280,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `run_daily` and `reconcile.check_lines`, one PR with tests and a DECISIONS entry
     (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
     about 1.6 bp.
+- DONE data-audit-1 (engineering audit, owner-ordered; `research/data-audit-1.md`): downloaded
+  data on the current trees of `main`, `paper-trail` and the 18 open branches, by category and
+  count (per-file list and source readings are private, in the registry's folder). Adds
+  `tests/test_no_downloaded_data.py` (data-like files outside our own results, files above 1 MB,
+  price-bar CSV headers; existing files pass by content hash only). No tries row, no gate.
+  - FOLLOW-UP names-to-ids-1: replace non-open source names on `main` with registry ids (43 files
+    for the two ruled ids; 32 files of never-used paid vendors get generic wording; more if the
+    pending rulings add ids).
+  - FOLLOW-UP (after data-exit-1 #398 merges): one documented correction commit on `paper-trail`
+    moving the existing bars, dividends, revisions and vendor-backfilled rates into the private
+    store with digests; freeze old decision lines with prices; round single-asset book units; a
+    durable second home for the store. Crypto bars go private too.
+  - FOLLOW-UP: synthetic, neutrally named fixtures replace the 8 grandfathered files; single-
+    instrument buy-and-hold rows leave the return store. Four open branches will trip the guard
+    on merge (see the proposal, section 3).
 
 - [folded: summary-28] DONE osap-bar-1 (PR #419; uses `DW3_OSAP_PIN` from data-wide-3, #401): OSAP 2026.10's 212
   predictors and 114 placebos at the pick bar (difference form vs `tsmom12` on the US market above
