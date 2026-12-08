@@ -4,6 +4,7 @@ import json
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 from test_run_daily import DAY0, fake_market
@@ -173,3 +174,43 @@ def test_the_licensed_hourly_path_reads_alpaca_not_yahoo(tmp_path: Path) -> None
     out = intraday.collect(tmp_path, now, get, key=SECRET)
     assert out["etf-1h/QQQ"] == "+3"
     assert all(v.startswith("error") for k, v in out.items() if not k.startswith("etf-1h"))
+
+
+def test_credentials_are_not_carried_onto_a_redirect(monkeypatch: pytest.MonkeyPatch) -> None:
+    """urllib copies ordinary request headers onto a redirect to any host; the vendor's
+    credentials must reach the vendor's host only (loopback servers, no outside network)."""
+    import http.server
+    import threading
+
+    seen: list[Any] = []  # the received headers (case-insensitive lookups)
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            seen.append(self.headers)
+            if self.path == "/start":
+                self.send_response(302)
+                self.send_header("Location", f"http://localhost:{port}/landed")
+                self.end_headers()
+            else:
+                self.send_response(200)
+                self.send_header("Content-Length", "2")
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        monkeypatch.setitem(sources.HEADERS, "127.0.0.1", {"APCA-API-SECRET-KEY": "SECRETXYZ"})
+        monkeypatch.setenv("no_proxy", "*")
+        assert sources.http_get(f"http://127.0.0.1:{port}/start") == b"ok"
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert len(seen) == 2
+    assert seen[0].get("APCA-API-SECRET-KEY") == "SECRETXYZ"  # the registered host gets them
+    assert seen[1].get("APCA-API-SECRET-KEY") is None  # the redirect target does not

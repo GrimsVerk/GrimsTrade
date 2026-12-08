@@ -50,7 +50,11 @@ def http_get(
     the per-operation socket timeout only."""
     deadline = None if cap is None else clock() + cap
     host = urllib.parse.urlsplit(url).hostname or ""
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **HEADERS.get(host, {})})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    # Unredirected: urllib copies a request's ordinary headers onto a redirect to any host (even
+    # plain http), which would hand the vendor's credentials to wherever a redirect points.
+    for name, value in HEADERS.get(host, {}).items():
+        req.add_unredirected_header(name, value)
     with urllib.request.urlopen(req, timeout=SOCKET_TIMEOUT) as resp:
         chunks = []
         while chunk := resp.read1(1 << 16):
