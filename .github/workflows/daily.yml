@@ -33,11 +33,12 @@ jobs:
     # (the branch gets keyed digests only), and the public state and reports carry no figure a
     # price could be recalculated from. Not set: every "private" step below is skipped and the
     # job runs exactly as before.
-    # INTRADAY_ON_GITHUB: "no" stops the hourly collection here once the desktop collector runs
-    # (grimstrade.desktop) and cache-rescue-1 has verified its rescue of the stored entries.
+    # INTRADAY_ON_GITHUB: "no" (data-exit-2): the hourly store moved to the desktop collector
+    # (grimstrade.desktop), which starts from the last rescued cache entry; the steps below stay
+    # in place, skipped, until the lead removes them. "yes" turns them back on.
     env:
       PRIVATE_RECORD: ${{ secrets.MARKETDATA_API_KEY != '' }}
-      INTRADAY_ON_GITHUB: "yes"
+      INTRADAY_ON_GITHUB: "no"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

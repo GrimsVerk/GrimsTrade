@@ -9,7 +9,9 @@ scripts, and the licensed feed's rows may not feed the RL work this store is for
 appends one line to `collect-log.jsonl` there; a gap since the previous run (the desktop was off)
 is written into that line. Each series asks its source from its newest stored row on (crypto
 hours: up to 30 days back, the exchange's window), so a gap shorter than the source's window is
-filled by the next run; a longer one stays a gap and the log says so.
+filled by the next run; a longer one stays a gap and the log says so. The first run seeds the
+folder with a copy of the newest GitHub cache entry rescued to
+`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`, so the series continue.
 
 `python -m grimstrade.desktop ledger`: the private ledger. In private mode the public record has
 no cash, units, equity or daily returns; the owner reads them here. The job fetches the record
@@ -33,6 +35,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -94,9 +97,34 @@ def secrets_from(cfg: Mapping[str, Any], base: Path = LOCAL.parent) -> dict[str,
 
 # --- the hourly collector ---
 
+RESCUED = "actions-cache-rescue"  # <cache root>/<this>/intraday-<run>-<attempt>/store
 
-def collect(base: Path, now: datetime, get: sources.Get = sources.http_get) -> dict[str, Any]:
-    """One collector run into `base`; appends its line to `base/collect-log.jsonl`."""
+
+def newest_rescue(root: Path) -> Path | None:
+    """The store of the newest GitHub cache entry rescued to `root` (by run number), or None."""
+    found = []
+    for d in (root / RESCUED).glob("intraday-*-*"):
+        parts = d.name.split("-")
+        if (d / "store").is_dir() and parts[1].isdigit() and parts[2].isdigit():
+            found.append(((int(parts[1]), int(parts[2])), d / "store"))
+    return max(found)[1] if found else None
+
+
+def seed(base: Path, rescued: Path | None) -> str | None:
+    """Before the first run: copy (never move) the newest rescued GitHub store into `base`, so
+    every series continues where the GitHub collection stopped. Only into an empty `base`."""
+    if rescued is None or (base.exists() and any(base.rglob("*.csv"))):
+        return None
+    shutil.copytree(rescued, base, dirs_exist_ok=True)
+    return rescued.parent.name
+
+
+def collect(
+    base: Path, now: datetime, get: sources.Get = sources.http_get, rescued: Path | None = None
+) -> dict[str, Any]:
+    """One collector run into `base`; appends its line to `base/collect-log.jsonl`. The first
+    run seeds `base` from `rescued` (`seed`)."""
+    seeded = seed(base, rescued)
     log = base / "collect-log.jsonl"
     previous = None
     if log.exists() and (lines := log.read_text().splitlines()):
@@ -106,6 +134,8 @@ def collect(base: Path, now: datetime, get: sources.Get = sources.http_get) -> d
     except Exception as e:  # noqa: BLE001 - a log line is written whatever happens
         results = {"intraday": f"error: {e!r}"}
     entry: dict[str, Any] = {"time": ledger.iso(now), "results": results}
+    if seeded:
+        entry["seeded_from"] = seeded
     if previous is not None and now - previous > GAP:
         entry["gap"] = {
             "from": ledger.iso(previous),
@@ -235,7 +265,7 @@ def main(argv: list[str] | None = None, clock: Callable[[], datetime] | None = N
     cfg = settings()
     root = cache_root(cfg)
     if args.job == "intraday":
-        entry = collect(root / "intraday-desktop", now)
+        entry = collect(root / "intraday-desktop", now, rescued=newest_rescue(root))
         print(json.dumps(entry, sort_keys=True))
         return
     secret = secrets_from(cfg)

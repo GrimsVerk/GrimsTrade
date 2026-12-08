@@ -289,3 +289,22 @@ def test_local_key_files_in_either_shape(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="missing") as bad:
         desktop.secrets_from({"marketdata": {"env_file": "a.env"}}, tmp_path)
     assert "xyz" not in str(bad.value)
+
+
+def test_the_first_collector_run_continues_the_newest_rescued_store(tmp_path: Path) -> None:
+    for name in ("intraday-100-1", "intraday-200-1"):
+        store = tmp_path / desktop.RESCUED / name / "store" / "crypto-1h"
+        store.mkdir(parents=True)
+        (store / "XBTUSD.csv").write_text(f"open_time,from {name}\n")
+    rescued = desktop.newest_rescue(tmp_path)
+    assert rescued is not None and rescued.parent.name == "intraday-200-1"
+    base = tmp_path / "intraday-desktop"
+
+    def get(url: str) -> bytes:
+        raise OSError("blocked")
+
+    now = datetime(2026, 12, 8, 6, 0, tzinfo=UTC)
+    assert desktop.collect(base, now, get, rescued)["seeded_from"] == "intraday-200-1"
+    assert "intraday-200-1" in (base / "crypto-1h" / "XBTUSD.csv").read_text()
+    assert (rescued / "crypto-1h" / "XBTUSD.csv").exists()  # copied, never moved
+    assert "seeded_from" not in desktop.collect(base, now + timedelta(hours=1), get, rescued)

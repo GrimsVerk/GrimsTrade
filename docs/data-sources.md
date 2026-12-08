@@ -144,9 +144,9 @@ close to the cent, so the attacker does work.
    file back as the branch has it. Refuses (exit 2) if the run changed a frozen row.
 4. Commit only if split succeeded and `publish guard` finds no downloaded file changed and no
    cash, units or equity in the public state.
-5. The hourly step (best effort, unchanged otherwise) takes no ETF hours in private mode: P2 rows
-   may not sit in an Actions cache, and nothing from P2 may feed the RL work. P2's hourly path of
-   #398 is removed.
+5. The hourly steps are switched off (`INTRADAY_ON_GITHUB: "no"`, below). Turned back on, they
+   would take no ETF hours in private mode: P2 rows may not sit in an Actions cache, and nothing
+   from P2 may feed the RL work. P2's hourly path of #398 is removed.
 
 **Rate limits.** P2's free tier: 200 requests a minute, and consolidated history only for
 requests ending 15+ minutes ago (each request ends 20 minutes before now). A run sends about ten
@@ -204,12 +204,24 @@ newest stored row); a longer one stays a gap.
 `scripts/desktop/install-timers.sh` installs both timers (user units, no sudo,
 `Persistent=true`).
 
-**The switch, and why nothing is removed yet.** The GitHub-side hourly store and its workflow
-steps stay as they are. `INTRADAY_ON_GITHUB: "yes"` in `daily.yml` (job `env`) is the switch: a
-one-line PR sets it to `"no"` once the desktop collector has run for some days **and**
-cache-rescue-1 (PR #426) has verified its rescue of the stored cache entries. Deleting the
-GitHub cache entries waits for that verified rescue too (and is never done to downloaded data on
-disk: owner rule 1).
+The first collector run seeds the folder with a copy of the newest rescued GitHub entry
+(`<cache root>/actions-cache-rescue/intraday-<run>-<attempt>/store`), so every series continues
+where the GitHub collection stopped.
+
+**The switch, and the rescue order.** This PR sets `INTRADAY_ON_GITHUB: "no"` in `daily.yml`
+(job `env`): the GitHub-side hourly steps stay in the file, skipped, and no new cache entry is
+written after it merges. It also removes the one-off `cache-rescue.yml`. Order, so that no entry
+is ever lost (CoS, 2026-12-08: every entry is rescued to `~/data/grimstrade/` before any
+removal):
+1. Before merging: `gh cache list --key intraday-`; every key newer than the last one under
+   `~/data/grimstrade/actions-cache-rescue/` is rescued first with `cache-rescue.yml` (still on
+   `main` until this merges) and verified (tar and manifest hashes; each file extends the
+   previous entry's). Done on 2026-12-08 for `intraday-48013811327-1` (the 07:48 run's entry;
+   `VERIFY-2026-12-08-intraday-48013811327-1.txt` there). Merge only when no daily run is queued
+   or running (runner merge rule), and re-check the list right before.
+2. Merge; install the desktop timers from `main` (`scripts/desktop/install-timers.sh`).
+3. The lead deletes the GitHub cache entries and the encrypted rescue artifacts once the desktop
+   collector has run; the rescued copies on disk are never deleted (owner rule 1).
 
 ### Proposal: AGENTS.md's append-only rule (not changed by this PR)
 
