@@ -837,6 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
+  replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
+  YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
+  is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
+  all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
@@ -940,6 +945,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
   an open copy outside Z15 turns up.
 
+- DONE jkp-bar-1 (PR #458; `research/jkp-bar-1.md`): killed. The 153 JKP global factors after
+  publication and class-haircut costs vs `tsmom12`'s rule on the US market: 0 of 140 (US) and 0 of
+  140 (world ex US) reach z 3.19 or 4.78 (max net z -0.02 and +0.72); 0 of 26 themes; fixed
+  combinations all below trend net (C1 US z -2.77, XUS -2.46; trend plus C1: US -1.55, XUS -1.28).
+  Even gross nothing reaches 3.19 (best: trend plus C1 ex US, z +3.00). Orig. Signif. 0 factors as
+  the empirical null: 0 difference-form passes; alpha form full sample 1 of 34 at 4.78. Li-Ji
+  effective N 47 (US) and 49 (XUS) of 140. Counting (lead's call, register re-run on the branch):
+  the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
+  **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
+  unchanged. Follow-ups: none on this evidence.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -2897,6 +2912,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK (CoS): the private notes flag one robots question about a private source's data host.
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
+
+- DONE 2026-12-08 sentiment-eu-1 (PR #461; `research/sentiment-eu-1.md`, card
+  `research/cards/sentiment-eu-1.md`, code `research/lib/sentimenteu1.py`): gate W114 (card label
+  SE1), Schmeling (2009) out of sample. On 11 DG ECFIN countries, dose months 2006-01 ..
+  2024-12, high consumer confidence (the pre-2019 EC indicator) came before lower 12-month local
+  returns: b -0.88 % a month per 2 SD (paper -0.26), t -4.67, rank 1/41 calendars, shared-phase
+  joint null percentile 0.4%; rule (b) does not act. **Kill-only pass**; effective N about 27
+  country-years; no pick. Lead's call: new mechanism (consumer sentiment as a contrarian predictor
+  of country returns; not `gap`'s); the summary lane recounts. Review re-ran it from cache
+  (identical) and added post-hoc checks (unadjusted dose, past-return controls): unchanged.
+  Downloads 2.4 MB from `ec.europa.eu` only.
+  - DEEPER (replication R114): W114's design on the EC countries the paper did not use (PT, EL,
+    central Europe and Baltics) with JKP country returns; card first.
+  - DEEPER: an as-published check of the dose against the Commission's press-release archive.
+  - WIDER: the EC industry confidence indicator in the same design (its own gate).
 
 ## Lane queue (each from `main`)
 
