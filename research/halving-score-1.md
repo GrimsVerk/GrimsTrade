@@ -83,16 +83,31 @@ the source.
 - **Not blind:** the card disclosed that the writer's general knowledge included BTC's late-2025
   fall in outline. The pass line was the protocol's and the claim's own, not chosen for it.
 - **Counts.** As far as this lane can find, `halving` is a protocol idea (`ideas.md`), not one
-  of the borrowed-ideas family's 135 mechanisms, so "29 tested by a strategy" does not include
+  of the borrowed-ideas family's mechanisms, so "29 tested by a strategy" does not include
   it. Proposal (the lead decides): no change to mechanisms, gates or bar; this is a held-out
-  look, not a gate and not a new strategy test.
+  look, not a gate and not a new strategy test. The lead agreed (below).
 
 ## Caveats
 
-- One episode; F1's margin comes from four weeks. A rule that exits on any 30-40% fall from a
-  high would have done much the same this year.
-- BTC only. ETH, the other coin of the original six-asset test, was not scored (follow-up).
+- One episode; F1's margin comes from four weeks. A drawdown exit would not have matched it
+  this year: BTC first closed 30% below its 2025-10-06 high on 2025-11-20 (already 19% below
+  the window's start close) and 40% below on 2026-02-04 (32% below), so a 30-40% stop lands
+  next to `tsmom12`, not next to the calendar exit (reviewer's check, same Coin Metrics file).
+- BTC only. ETH, the other coin of the original six-asset test, was not scored, and will not
+  be (lead's call below: it would be a second look at a spent window).
 - Cash earns 0 (the original convention); with bill interest the rule's lead would be slightly
   larger.
 - The run started three weeks before the protocol's held-out year (the window opens inside
   train); the `tries.md` rows say so in their From cells.
+
+## Lead's calls (lead, 2026-12-08, after review, reversible by the owner)
+
+- The stated protocol deviation (card A6: a held-out look for an idea that failed train) is
+  **accepted**: kill-only, disclosed before the run, and the owner asked for the window to be
+  scored as carded.
+- The result is recorded as **not contradicted, one episode, kill-only**. It cannot promote
+  `halving` to an M3 candidate (the idea failed train; the protocol needs a train pass).
+- Counts unchanged: no new mechanism, gate or bar change.
+- The ETH shown-only follow-up is **not queued**: it would be a second look at a spent window.
+- The next unseen window (about 2029-10, 18 months after the next halving) stays a pointer
+  only, not a lane.

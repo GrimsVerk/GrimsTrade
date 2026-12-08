@@ -1601,9 +1601,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   rule +2.9%, `tsmom12` -21.4%, `bh` -23.5%; F1 and F2 pass: **not contradicted** (kill-only).
   BTC peaked 535 days after the halving; the twin gap is the four weeks before `tsmom12`'s
   exit. Idea `halving`'s one held-out look is spent (6 `heldout` rows); a stated protocol
-  deviation (held-out look for a failed-train idea). Counts: no change proposed (`halving` is
-  not in the borrowed-ideas family). Follow-ups: ETH on the same window (shown only, DEEPER);
-  next unseen window about 2029-10.
+  deviation (held-out look for a failed-train idea).
+  - Lead's calls (lead, 2026-12-08, after review, reversible by the owner): the stated
+    protocol deviation is accepted (a held-out look for a failed-train idea, kill-only,
+    disclosed; the owner asked for the window to be scored as carded). The result is recorded
+    as **not contradicted, one episode, kill-only**; it cannot promote `halving` to an M3
+    candidate. Counts unchanged (mechanisms, gates, bar). The ETH shown-only follow-up is NOT
+    queued (it would be a second look at a spent window). The next unseen window, about
+    2029-10, stays a pointer only (no lane).
 
 ## Lane queue (each from `main`)
 
