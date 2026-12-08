@@ -837,6 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
+  replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
+  YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
+  is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
+  all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
