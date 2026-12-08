@@ -837,6 +837,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 fed-record-tone-1: fed-text-1 word list on the FOMC Record of Policy Actions 1967-1992 as a new era (card first, kill-only); branch fed-record-tone-1
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
@@ -884,6 +885,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   and W45 are other mechanisms), F2 met with controls accepted; count section left to a summary lane.
   - DEEPER (optional, no re-gating): exact release days 2014Q3-2019Q4 from Duke's dated news pages
     (robots and terms first), a dating audit only.
+- policy-calendar-1 (2026-12-08, DONE, PR #460): release calendar of the FOMC Record of Policy
+  Actions 1967-1992 (`research/results/policy-calendar-1.csv`, record `research/policy-calendar-1.md`,
+  code `research/lib/policycal1.py`). 269 of 272 Records dated by the Board's press release printed
+  on the PDF, 3 rule-derived; 357 year-page rows (297 printed, 4 rule-derived, 56 calls/meetings
+  with no Record). Text layers in the cache; OCR good after rejoining line-end splits. fed-text-1's
+  word list applies as a new era with three conditions (record). Follow-ups: card `fed-record-tone`
+  only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
+  an open copy outside Z15 turns up.
+
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
