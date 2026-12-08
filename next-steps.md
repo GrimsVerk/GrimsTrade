@@ -837,9 +837,41 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
+  fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
+  path and through an independent implementation that does not call the code under check (side
+  from the record, outcome from the gate's own code, fresh DK t, ranks, rule (d) and tally; outer
+  dose rebuilt). The two agree exactly (0 of 10,000 rule (d) booleans differ, t gap 2e-14); all
+  ten adapters sit on their predicted side against their records. J3s8 main r95 0.84% unchanged;
+  J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
+  - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
+
+- replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
+  W47, W89 and W91 re-run offline from committed code and the cache: every result file is
+  byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
+  No verdict changes. Record `research/replicate-old-1.md`. FOLLOW-UP (one lane): gates on
+  `harness.load_history` read gitignored Yahoo-origin bars in `research/data` that exist only in old
+  lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
+  under the cache root with manifest lines and point `harness` there. Also add manifest lines for
+  `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
 - [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
+- lit-small-mkts-1 (2026-12-08, DONE, PR open): literature check before any `lisbon-mom-1900` card.
+  No published momentum, value or size sort of Lisbon shares found (any year before 1988); index-level
+  TSMOM on Lisbon 1900-2020 is published (Lobao and Rosario 2023) but on monthly averages of a weekly
+  index. the Dutch, Swiss and French markets (1900-1925) and Brussels (1873-1914) are used up for momentum, size
+  and beta. Proposal for the lead: a Lisbon card takes 1926-1973 as primary, 1901-1925 as replication.
+  Follow-ups: a person checks the 2017 book's chapters (host unreachable) and the agent-closed hosts
+  listed in the record; a data-hunt lane checks the Stockholm 1912- official lists (open archive,
+  terms unread) as a second post-1925 stock-level era. Record `research/lit-small-mkts-1.md`.
+- ideas-triage-1 (2026-12-08, DONE, PR open): every untested row of `research/ideas.md` triaged in
+  `research/ideas-triage-1.md` (no statistic, no card, no tries row). 4 CARD-NEXT (Portuguese momentum, ideas.md L879,
+  audit first; lending-standards; maturity-wall; fraud-revelation), 2 NEEDS-DATA (month-end-bonds: open daily
+  non-US government yields; crackdown-shock: dated list); most others DUPLICATE of dead gates or LOW-VALUE.
+  Follow-ups: (a) check script terms of the Bank of Canada and Bank of Japan loan-officer surveys before a
+  lending-standards card; (b) stale rows (patent-surge, deficit-premium, public-capital, dealer-cushion,
+  basis-load, coin-top-exit, volume-screen) and inputs-map-1 line 70 (W6 never gated) for the next summary.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
