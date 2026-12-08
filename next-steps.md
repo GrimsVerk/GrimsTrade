@@ -934,6 +934,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   +2..+20 (forced: no open daily 20-year 1987-1993). 252 events: t -0.64, forward-shift rank 5/41,
   same-weekday rank 8/41: **FAIL**. Lead's call: gate W120, under W105's mechanism as W110 (+1 gate,
   no mechanism); gate row only, count section left to a summary lane. No follow-ups (class closed).
+- DONE sentiment-eu-rep-1 (DEEPER, PR #480; `research/sentiment-eu-rep-1.md`): R114, the mandatory
+  replication of W114 (consumer confidence before lower 12-month country returns), W114's design frozen on
+  16 EC survey countries W114 and the paper never used (JKP USD returns, four controls, no dividend yield).
+  **Fails: W114 is dead.** b -0.36 % a month per SD (W114 -0.44), DK t -2.10, rank 1 of 41, but the
+  joint-null percentile is 5.8% (kill condition 4 missed). Effective N about 51 country-years. Bridge: W114's
+  own countries through the same JKP/four-control changes still give t -4.24, so the countries, not the
+  deviations, make the gap. One gate, no mechanism (lead's call); gate-null row only, no count section.
+  - W114: killed by R114 (+1 gate under W114's mechanism, no new mechanism). W117 (same mechanism) is NOT
+    killed by R114; it stands or falls by its own replication R117 (ec-industry-rep-1). No follow-ups on W114.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side

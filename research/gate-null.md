@@ -1894,6 +1894,12 @@ W111. Review re-ran R111 from cache: identical output.
 |---|---|---|---|---|
 | R117, replication of W117 (ec-industry-rep-1, `cards/ec-industry-rep-1.md`; W117's design frozen on R114's 16 new EC survey countries, JKP USD returns, four controls; main number known before the card from R114's post-hoc cell; one gate, no new mechanism, counted by the lead's call at review) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, seed 8114, gating kill); rule (b) on the cross-country means (STEP yes, FLAG yes; does not act without SQ-both) | not used (earlier only) | t -2.02 (predicted < 0), b -0.45 % a month per SD, rank 15 of 41; joint-null percentile 15.9% (5% quantile -3.27, 95% abs t 3.95) | no: misses conditions 3 and 4; **W117 dead**, killed by its replication |
 
+## R114, replication of W114 `consumer-confidence-xc` (sentiment-eu-rep-1, #480, 2026-12-08)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| R114, replication of W114 (sentiment-eu-rep-1, `cards/sentiment-eu-rep-1.md`; W114's design frozen on 16 EC survey countries W114 and the paper never used, JKP USD returns, four controls; one gate, no new mechanism, the lead decides) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, gating kill); rule (b) on the cross-country means (does not act) | not used (earlier only) | t -2.10 (predicted < 0), b -0.36 % a month per SD, rank 1 of 41; joint-null percentile 5.8% (5% quantile -2.15, 95% abs t 2.42) | no: misses the #284 kill condition; **W114 dead**, killed by its replication |
+
 ## W112 `cfo-survey` (cfo-survey-1, #462, 2026-12-08)
 
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
@@ -1904,7 +1910,7 @@ W111. Review re-ran R111 from cache: identical output.
 
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
-| W114 `sentiment-eu` (sentiment-eu-1, card label SE1; out-of-sample replication of Schmeling 2009 on 2006-2025; counted as a new mechanism, consumer sentiment as a contrarian predictor of country returns, lead's call: not `gap`'s, whose low sentiment is bearish; +1 gate, +1 mechanism; entry appended by summary-30, ledger-consistency-1 found it missing) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, gating); rule (b) on the cross-country means (in scope, STEP no, FLAG no, does not act) | not used (earlier only) | b -0.44 % a month per SD, DK t -4.67 (predicted < 0), rank 1 of 41; joint-null percentile 0.4 (95% abs t 3.38, P(abs t >= 2) 0.283); 11 countries, 2,486 rows, dose months 2006-01..2024-12, effective N about 27 country-years: **pass (kill-only)** | open: one-sided p about 0.004, far above the bar 0.00071; its replication R114 (#480) is not on `main` |
+| W114 `sentiment-eu` (sentiment-eu-1, card label SE1; out-of-sample replication of Schmeling 2009 on 2006-2025; counted as a new mechanism, consumer sentiment as a contrarian predictor of country returns, lead's call: not `gap`'s, whose low sentiment is bearish; +1 gate, +1 mechanism; entry appended by summary-30, ledger-consistency-1 found it missing) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, gating); rule (b) on the cross-country means (in scope, STEP no, FLAG no, does not act) | not used (earlier only) | b -0.44 % a month per SD, DK t -4.67 (predicted < 0), rank 1 of 41; joint-null percentile 0.4 (95% abs t 3.38, P(abs t >= 2) 0.283); 11 countries, 2,486 rows, dose months 2006-01..2024-12, effective N about 27 country-years: **pass (kill-only)** | killed by its replication R114 (#480: t -2.10, rank 1 of 41, joint-null percentile 5.8, misses the #284 kill condition); one-sided p about 0.004 was far above the bar 0.00071 anyway |
 
 ## W117 `ec-industry` (ec-industry-1, #482, 2026-12-08)
 
@@ -1925,13 +1931,13 @@ W111. Review re-ran R111 from cache: identical output.
 |---|---|---|---|---|
 | W122 `tankan-xc` (tankan-xc-1, card label W-new, gate TK1; W117's design on Japan's TANKAN large-manufacturer business-conditions index as first published; counted under W114's mechanism, lead's call: +1 gate, no new mechanism; entry appended by summary-30: the tries row starts with the label TK1, so the unlisted-gate check does not see it) | earlier-dose calendars (40, on the 443 rows from 1988-02, gating); 1,000 phase surrogates (seed 8112, gating); rule (b) in scope, STEP no, FLAG no, does not act | not used (earlier only) | b -0.33 % a month per SD (predicted < 0), NW t -1.30, rank 19 of 41; phase-null percentile 19.2 (5% quantile -2.62, P(abs t >= 2) 0.197); 527 rows, dose months 1981-02..2024-12, effective N about 44 years | no: fails conditions 2-4 |
 
-## Count after summary-30 (2026-12-08; on `main` c261104b after #462, #451, #461, #453, #476, #471, #482, #475, #478, #491, #493, #492; reconciliation only, no new gate or try)
+## Count after summary-30 (2026-12-08; on `main` 9741d8d4 after #462, #451, #461, #453, #476, #471, #482, #475, #478, #491, #493, #492, #480; reconciliation only, no new gate or try)
 
 Recounted with `research/lib/ledgerconsistency1.py` (#466) on this branch after the entries above.
 Before them the script gave 143 mechanisms, 30 tested by a strategy, 118 gates and seven kill-only
 passes on `main` ae7aa417, and listed W112, W114 and W117 as gates with a `tries.md` row but no
 `gate-null.md` entry (the lead's brief named W112 and W114; W117 was missing too). After main
-moved to c261104b, R117 (#491) had its entry but W121 (#493) and W122 (#492) had none; the
+moved to 9741d8d4, R117 (#491) and R114 (#480) had their entries but W121 (#493) and W122 (#492) had none; the
 script did not list them, because their `tries.md` rows start with the card labels PX1 and TK1,
 not the gate ids. The entries for W112, W114, W117, W121 and W122 are appended above. Classifications are the lead's calls as written in
 each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the R111 section
@@ -1942,7 +1948,7 @@ each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the
 | anchor | #428 (r111-1) | after R111; recount-1 (#429) plus R111 | 141 | 30 | 112 |
 | W112 | #462 (cfo-survey-1) | new mechanism (survey return expectations); fails | 142 | 30 | 113 |
 | R106b | #451 (money-asknown-1) | replication under W106's mechanism, one gate; clean kill | 142 | 30 | 114 |
-| W114 | #461 (sentiment-eu-1) | new mechanism (consumer sentiment as a contrarian predictor of country returns); kill-only pass, open | 143 | 30 | 115 |
+| W114 | #461 (sentiment-eu-1) | new mechanism (consumer sentiment as a contrarian predictor of country returns); kill-only pass, killed by R114 | 143 | 30 | 115 |
 | W113 | #453 (survey-mfg-1) | under W36's mechanism; fails | 143 | 30 | 116 |
 | W115 | #476 (lending-standards-1) | new mechanism (bank credit supply); fails | 144 | 30 | 117 |
 | W116 | #471 (maturity-wall-1) | new mechanism (corporate rollover risk); fails | 145 | 30 | 118 |
@@ -1952,13 +1958,14 @@ each PR's record (Desktop lead 2026-12-07, reversible by the owner); anchor: the
 | R117 | #491 (ec-industry-rep-1) | replication of W117 under W114's mechanism, one gate; fails, W117 dead | 145 | 30 | 122 |
 | W121 | #493 (partisan-xc-1) | new mechanism (partisan risk-aversion premium); fails | 146 | 30 | 123 |
 | W122 | #492 (tankan-xc-1) | under W114's mechanism (W117's design on Japan's TANKAN); fails | 146 | 30 | 124 |
-| others | #484, #487 and the records, data and engineering PRs since #449 | counts unchanged (#484 is a kill-only robustness run of W114, not a gate; #487 a calibration note, no gate) | 146 | 30 | 124 |
+| R114 | #480 (sentiment-eu-rep-1) | replication of W114 under W114's mechanism, one gate; fails, W114 dead | 146 | 30 | 125 |
+| others | #484, #487 and the records, data and engineering PRs since #449 | counts unchanged (#484 is a kill-only robustness run of W114, not a gate; #487 a calibration note, no gate) | 146 | 30 | 125 |
 
-**146 mechanisms, 30 tested by a strategy, none passed; 124 gates; nine kill-only passes (W32,
-W36, W45, W53, W73, W99, W111, W114, W117): eight killed by their replications (R32, R36, R45,
-R53, R73, R99, R111, R117), W114 open, pending its replication R114 (#480, not on `main`);
-family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z 3.20).** W114 and W117 count as one
-mechanism (the lead's call at #482): one survey-confidence signal, not two results. Gate ids W42,
+**146 mechanisms, 30 tested by a strategy, none passed; 125 gates; nine kill-only passes (W32,
+W36, W45, W53, W73, W99, W111, W114, W117), all nine killed by their replications (R32, R36,
+R45, R53, R73, R99, R111, R114, R117); family bar p < 0.10 / 146 = 0.00068 (mechanism-bar z
+3.20).** W114 and W117 were one survey-confidence signal; both were killed by their replications
+(R114, R117); W122 (TANKAN, Japan) under the same mechanism fails too. Gate ids W42,
 W52, W67, W92 and W94 are unused; W119 is held for fraud-revelation-1 (#477, not on `main`).
 
 Mechanism list, change since the R111 section: +5, all the lead's calls: survey return
@@ -1973,15 +1980,15 @@ lane): **N 1,761** (1,195 selectable rows, 9 search rows at their stated N 554, 
 day's gate rows are `note` rows).
 
 Pending, not counted: W119 `fraud-revelation` (#477; the PR's own record says it fails; owner
-action is open on it), R114 (#480; the PR reports a fail, which would kill W114).
+action is open on it).
 
-## Verdict table after summary-30 (all 124 gates on `main` c261104b)
+## Verdict table after summary-30 (all 125 gates on `main` 9741d8d4)
 
 Appended as ledger-consistency-1 proposal 2 asked (lead's call at #466); the table above at the
 top of this file, the one-row tables and the "Count after" sections stay as written. The first
 79 rows repeat the old table in its order; the rows for W80 to R111 and R106b are new, written
 from their "Count after" sections and records; the rows from W112 on repeat the one-row tables.
-A row says **pass (kill-only)** only for the nine kill-only passes.
+A row says **pass (kill-only)** only for the nine kill-only passes, all killed.
 
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
@@ -2100,7 +2107,8 @@ A row says **pass (kill-only)** only for the nine kill-only passes.
 | R111, replication of W111 (r111-1, `cards/r111-1.md`; news-based EPU of 19 non-US countries against their JKP market excess returns) | 41 earlier-dose calendars (gating); surrogate panels shown (pooled acf1 0.677) | not used | b +0.50 % a month per log point, DK t +1.47 (predicted > 0), rank 4 of 41; surrogate ranks 6 and 5; 5,791 country-months 1990-2025 | no: t < 2 and rank 4; W111 dead |
 | W112 `cfo-survey` (cfo-survey-1, card label `cfo-survey`; counted as a new mechanism, survey return expectations, lead's call: W34's panic words and W45's arms fear are other mechanisms; F2 accepted as met with controls c12, c1, rv fixed on the card; +1 gate, +1 mechanism; entry appended by summary-30, ledger-consistency-1 found it missing) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.864, end gap 0.14; IAAFT shown) | not used (earlier only) | b -3.88 % per point of expected return (-4.67 % per SD), NW t -3.21 (predicted < 0), rank 1 of 41; phase-surrogate rank 4 (IAAFT 1, shown); 151 rows 2012-02..2024-08, about 13 effective years | no: gating surrogate rank 4 > 2; kill-only anyway; review re-ran it from cache, identical |
 | W113 `survey-mfg` (survey-mfg-1, counted under W36's mechanism with W104, lead's call; +1 gate, no new mechanism) | k = 25..103 months (odd), earlier only; 40 IAAFT surrogates (both gating, acf1 0.907; phase shown) | not used (earlier only) | t +0.67 (predicted < 0), rank 28 of 41; surrogate rank 27 | no: wrong sign, t and both ranks; no replication (carded only after a pass) |
-| W114 `sentiment-eu` (sentiment-eu-1, card label SE1; out-of-sample replication of Schmeling 2009 on 2006-2025; counted as a new mechanism, consumer sentiment as a contrarian predictor of country returns, lead's call: not `gap`'s, whose low sentiment is bearish; +1 gate, +1 mechanism; entry appended by summary-30, ledger-consistency-1 found it missing) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, gating); rule (b) on the cross-country means (in scope, STEP no, FLAG no, does not act) | not used (earlier only) | b -0.44 % a month per SD, DK t -4.67 (predicted < 0), rank 1 of 41; joint-null percentile 0.4 (95% abs t 3.38, P(abs t >= 2) 0.283); 11 countries, 2,486 rows, dose months 2006-01..2024-12, effective N about 27 country-years: **pass (kill-only)** | open: one-sided p about 0.004, far above the bar 0.00071; its replication R114 (#480) is not on `main` |
+| W114 `sentiment-eu` (sentiment-eu-1, card label SE1; out-of-sample replication of Schmeling 2009 on 2006-2025; counted as a new mechanism, consumer sentiment as a contrarian predictor of country returns, lead's call: not `gap`'s, whose low sentiment is bearish; +1 gate, +1 mechanism; entry appended by summary-30, ledger-consistency-1 found it missing) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, gating); rule (b) on the cross-country means (in scope, STEP no, FLAG no, does not act) | not used (earlier only) | b -0.44 % a month per SD, DK t -4.67 (predicted < 0), rank 1 of 41; joint-null percentile 0.4 (95% abs t 3.38, P(abs t >= 2) 0.283); 11 countries, 2,486 rows, dose months 2006-01..2024-12, effective N about 27 country-years: **pass (kill-only)** | killed by its replication R114 (#480: t -2.10, rank 1 of 41, joint-null percentile 5.8, misses the #284 kill condition); one-sided p about 0.004 was far above the bar 0.00071 anyway |
+| R114, replication of W114 (sentiment-eu-rep-1, `cards/sentiment-eu-rep-1.md`; W114's design frozen on 16 EC survey countries W114 and the paper never used, JKP USD returns, four controls; one gate, no new mechanism, the lead decides) | k = 25..103 months (odd), earlier only; 1,000 shared-phase joint surrogates (#284, gating kill); rule (b) on the cross-country means (does not act) | not used (earlier only) | t -2.10 (predicted < 0), b -0.36 % a month per SD, rank 1 of 41; joint-null percentile 5.8% (5% quantile -2.15, 95% abs t 2.42) | no: misses the #284 kill condition; **W114 dead**, killed by its replication |
 | W115 `lending-standards` (lending-standards-1, card label `WLS`; counted as a new mechanism, bank credit supply as a cash-flow signal, lead's call: no earlier gate tests lending standards or credit supply, and W39 (bank equity capital) and W38 (consumption) are other mechanisms; +1 gate, +1 mechanism; count section left to the summary lane) | joint earlier-dose calendars k = 8..47 quarters (40, both countries shifted together); joint block bootstrap (999, blocks of 4 quarters) | not used (earlier only) | pooled US + Japan b -1.02 % per SD, DK t -1.31 (predicted < 0), calendar rank 2 of 41, bootstrap p 0.113 | no: t above -2 and bootstrap p above 0.049 (pass needs all four); review re-ran it from cache, identical |
 | W116 `maturity-wall` (maturity-wall-1, card label `maturity-wall`; counted as a new mechanism, corporate rollover risk, lead's call: no earlier gate tests the refinancing risk of corporate debt falling due, and W38 (a business-cycle consumption premium), W46 (firms timing equity issues) and W91 (Treasury duration supply on bond returns) are other channels; +1 gate, +1 mechanism; count section left to the summary lane) | k = 25..103 months (odd), earlier only; 40 phase surrogates (both gating, acf1 0.989, end gap 0.12; IAAFT shown) | not used (earlier only) | b -0.17 % per SD, NW t -0.10 (predicted > 0), rank 17 of 41; surrogate rank 23; real-time check on the 39 archived Z.1 releases b -0.35 (98 rows) | no: wrong sign, t, both ranks and the real-time condition; rule (b) in scope, does not act; review re-ran it from cache, identical |
 | W117 `ec-industry` (ec-industry-1, card label EI1; WIDER follow-up of W114 on the EC industry confidence indicator; counted under W114's mechanism, lead's call: same survey programme, sign and years, dose correlation +0.65 with W114's; +1 gate, no new mechanism; entry appended by summary-30, ledger-consistency-1 found it missing) | earlier-dose calendars s = 25..103 months (gating); 1,000 shared-phase joint surrogates (#284, seed 8112, gating); rule (b) on the cross-country means (in scope, STEP no, FLAG yes, does not act) | not used (earlier only) | b -0.65 % a month per SD, DK t -4.91 (predicted < 0), rank 1 of 41; joint-null percentile 0.1 (5% quantile -3.15, 95% abs t 3.50, P(abs t >= 2) 0.369); 11 countries, 2,489 rows, dose months 2006-01..2024-12; with W114's dose in the same fit: industry t -2.93, consumer t -1.31: **pass (kill-only)** | killed by its replication R117 (#491: t -2.02, rank 15 of 41, joint-null percentile 15.9); with W114 one survey-confidence signal, not two independent results |
