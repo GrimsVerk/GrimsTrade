@@ -2492,7 +2492,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     committed after the entry, nothing re-scored, counts unchanged; scope monthly rows with a 3-
     or 12-month outcome or weekly rows; 1-month-outcome gates stay on SQ-both until sized; PS
     power cost accepted. Follow-up (engineering): a `gatenull6` dry-run helper printing STEP,
-    FLAG and the break date.
+    FLAG and the break date. DONE (eng-stepflag-1, below).
+
+- DONE eng-stepflag-1 (engineering lane; `research/eng-stepflag-1.md`): rule (b)'s helper
+  `gatenull6.regime_step_check(dose, outcome, rows, predicted_sign, freq, horizon, sq_both=None)`
+  (scope, STEP, FLAG, break date, verdict "out of scope" / "(b) kills" / "(b) kills if the gate
+  passes SQ-both" / "(b) does not act"), on `regimenull4`'s own `delta_cols` / `ls_break` /
+  `step_mask` / `flag_mask`; `dry_run_line(..., step=...)` appends its sentence (existing callers
+  unchanged). Equality: identical to `regimenull4.masks` (STEP, FLAG, B) on 240 synthetic designs
+  per sign (monthly and weekly), and on W79 JP's real rows equal to regime-null-4's recorded
+  past table (Delta_x -1.02, Delta_y -0.45, break 2012-05, STEP no, FLAG yes). Tests
+  `tests/test_stepflag.py` (13). No verdict changed, nothing re-scored, no tries row.
+  - New gate cards in scope (DECISIONS 2026-12-08) call `regime_step_check` and print
+    `dry_run_line(gid, rf, sign, pre=..., step=sc)`; the record states the verdict with the
+    gate's SQ-both result (`sq_both=True/False`).
+  - Note for the lead: on weekly rows the sized code counts "from 2009-01-01" from the grid
+    week of the cut (Saturday 2008-12-27), so a row dated 2008-12-27..31 is "post" for STEP /
+    FLAG but "pre" in #272's date-based regime line; the helper follows the sized code. One row
+    out of hundreds; FLAG can differ from #272's line only at a threshold.
 
 ## Lane queue (each from `main`)
 

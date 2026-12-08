@@ -14,7 +14,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   #272's regime line at 2009-01-01 flags on the predicted side: |Delta_x| >= 0.25, |Delta_y| >=
   0.10 and sign(Delta_x Delta_y) = the predicted sign. Delta = (mean on rows from 2009-01-01 minus
   mean on earlier rows) / SD over all gate rows; x the dose, y the outcome. The record prints STEP,
-  FLAG and the break date (a dry-run helper in `gatenull6` is an open engineering follow-up). Kill-only: it never adds a pass. Code:
+  FLAG and the break date (helper: `gatenull6.regime_step_check`, printed by `dry_run_line(..., step=...)`; lane eng-stepflag-1). Kill-only: it never adds a pass. Code:
   `research/lib/regimenull4.py` (`step_mask`, `flag_mask`, `ls_break`). **Why:** on the sized
   class (D46, D46f, M44, M47, M48, M49, D88, M43, M72, M77, M79J) it keeps every null rate at or
   under 7.5% (largest 7.0%, D88 S, where it never acts; M44 S 6.5% on two seeds) at a power cost of
