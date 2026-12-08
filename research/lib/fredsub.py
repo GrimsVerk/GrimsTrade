@@ -158,6 +158,10 @@ SOURCES: dict[str, Source] = {
         redate="m",
         url=_ddp("G17"),
     ),
+    # G.19 (billions; revised by the Board from 2016 on since the FRED copy, see the record)
+    "REVOLSL": Source(
+        "Federal Reserve Board (G.19)", "board", "DTCTLR.M", "G19", redate="m", url=_ddp("G19")
+    ),
     # Z.1 (quarterly levels, millions of dollars)
     "BOGZ1FL663067003Q": Source(
         "Federal Reserve Board (Z.1)", "board", "FL663067003.Q", "Z1", redate="q", url=_ddp("Z1")
@@ -321,6 +325,7 @@ COPY_LAST: dict[str, dict[str, date]] = {
         "DFF": date(2026, 11, 11),
         "DGS10": date(2026, 11, 10),
         "T10Y2Y": date(2026, 11, 12),
+        "CPIAUCSL": date(2026, 10, 1),
     },
 }  # fmt: skip
 

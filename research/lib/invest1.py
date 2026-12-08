@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fredsub  # noqa: E402
 from macro import cache_root  # noqa: E402
 from snaps import latest_dated  # noqa: E402
 from stats import sharpe_diff_boot  # noqa: E402
@@ -112,6 +113,10 @@ def load_french(root: Path) -> tuple[np.ndarray, np.ndarray]:
 
 
 def _fred(root: Path, sid: str) -> list[tuple[date, float]]:
+    """CPIAUCSL (BLS) and DGS10 (H.15) from their publishers since fred-resource-1, cut at the
+    old FRED copy's last observation (equal on every date, research/fred-resource-1.md)."""
+    if sid in fredsub.COPY_LAST["fred-api"]:
+        return fredsub.series(sid, fredsub.COPY_LAST["fred-api"][sid], root)
     d = json.loads(latest_dated(root / "fred" / "api" / "latest" / sid, ".json").read_text())
     return [(date.fromisoformat(o["date"]), float(o["value"])) for o in d["observations"]
             if o["value"] not in (".", "")]  # fmt: skip

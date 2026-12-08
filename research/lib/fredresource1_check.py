@@ -12,6 +12,8 @@ the FRED copies are deleted; the table in `research/fred-resource-1.md` comes fr
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import math
 import sys
@@ -44,7 +46,21 @@ COPIES: list[tuple[str, list[str]]] = [
      ["INVEST", "USGSEC", "LOANS", "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM"]),
     ("wide-35/fred/2026-12-02/{sid}.csv", ["ICSA", "ICNSA"]),
     ("wide-59/fred/2026-12-07/{sid}.csv", ["HOUST", "PERMIT"]),
+    # the newest vintage column (2025-11-30) of wide-32's last ALFRED file
+    ("wide-32/alfred/2026-12-02/{sid}_2024-12-31_2025-11-30.csv", ["REVOLSL"]),
 ]  # fmt: skip
+
+
+def read_copy_file(path: Path) -> dict[date, float]:
+    """A FRED copy; for a multi-column alfredgraph CSV, its newest vintage (last column)."""
+    head = path.read_text().split("\n", 1)[0].split(",")
+    if path.suffix == ".json" or len(head) <= 2:
+        return read_fred(path)
+    out: dict[date, float] = {}
+    for r in csv.reader(io.StringIO(path.read_text())):
+        if r and r[0] != head[0] and r[-1] not in (".", ""):
+            out[date.fromisoformat(r[0])] = float(r[-1])
+    return out
 
 
 def compare(fred: dict[date, float], prim: dict[date, float]) -> dict[str, object]:
@@ -91,7 +107,7 @@ def main(argv: list[str]) -> None:  # pragma: no cover - needs the cache
                 rows.append({"copy": pattern.format(sid=sid), "sid": sid, "error": repr(e)[:120]})
                 continue
             rows.append({"copy": pattern.format(sid=sid), "sid": sid,
-                         **compare(read_fred(path), prim)})  # fmt: skip
+                         **compare(read_copy_file(path), prim)})  # fmt: skip
     head = ("FRED copy | FRED id | FRED first | FRED last | Both | FRED only | Primary only | "
             "Differ | Max abs (date) | Max rel (date)")  # fmt: skip
     print(f"| {head} |\n|---|---|---|---|---:|---:|---:|---:|---|---|")
