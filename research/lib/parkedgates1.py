@@ -25,6 +25,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import datawide1 as dw  # noqa: E402
+import fredsub  # noqa: E402
 import harness  # noqa: E402
 import parkedgates1_events as ev  # noqa: E402
 import wide11_events as e11  # noqa: E402
@@ -84,6 +85,13 @@ def fetch() -> None:
 
 
 def _read(rel: str) -> str:
+    """A cached file of this lane. The four FRED copies (`fred/<SNAP>/<id>.csv`: Z.1 for W33,
+    H.15 and BLS CPI for R32) come from their publishers since fred-resource-1, cut at the old
+    copy's last observation (`fredsub.COPY_LAST`; equal on every date; see
+    research/fred-resource-1.md)."""
+    sid = rel.removeprefix(f"fred/{SNAP}/").removesuffix(".csv")
+    if rel.startswith("fred/") and sid in fredsub.COPY_LAST["parked-gates-1"]:
+        return fredsub.copy_text("parked-gates-1", sid, dw.cache_root())
     return (dw.cache_root() / "parked-gates-1" / rel).read_text(encoding="utf-8", errors="replace")
 
 

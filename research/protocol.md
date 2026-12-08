@@ -382,6 +382,12 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   the gate's own dose (`paneldksize1.shared_phase`, 1,000 draws) beside the DK t, and adds a
   **kill-only** condition: the true |t| must also exceed that null's 95% |t| quantile on the
   predicted side (never adds a pass). Cards committed after #284 merges; past gates not re-scored.
+- **Single-series gates, regime-step kill (regime-null-5, #422; DECISIONS.md 2026-12-08, lead
+  decision, reversible by the owner):** rule (b), **kill-only**: in scope (monthly rows with a 3-
+  or 12-month outcome, or weekly rows; dose acf1 >= 0.9; >= 24 rows each side of 2009-01-01) a
+  gate that passes SQ-both fails if the dose's STEP at 2009 and #272's FLAG on the predicted side
+  both hold; the record prints STEP, FLAG and the break date. 1-month outcomes stay on SQ-both.
+  Exact text and limits in the DECISIONS entry. Cards committed after it; past gates not re-scored.
 
 ## Lesson note (added 2026-12-08, fed-text-1, #420; a lesson, not a rule)
 

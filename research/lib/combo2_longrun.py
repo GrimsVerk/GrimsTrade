@@ -24,11 +24,12 @@ import csv
 import io
 import json
 import zipfile
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 
+import fredsub
 import macro
 import numpy as np
-from snaps import DATAHUB_GOLD_PIN, FRENCH_PIN, latest_dated
+from snaps import DATAHUB_GOLD_PIN, FRENCH_PIN
 
 ROOT = macro.cache_root()
 RESULT = macro.RESEARCH / "results" / "combo-2-longrun.md"
@@ -52,14 +53,12 @@ def french() -> tuple[dict[Month, float], dict[Month, float]]:
 
 
 def dgs10() -> dict[Month, float]:
-    """Month-end 10-year yield (fraction)."""
-    path = latest_dated(ROOT / "fred" / "api" / "latest" / "DGS10", ".json")
-    obs = json.loads(path.read_text())["observations"]
+    """Month-end 10-year yield (fraction). From the Board's H.15 since fred-resource-1, cut at the
+    last day of the FRED copy it replaced (equal on every day, research/fred-resource-1.md)."""
+    obs = fredsub.series("DGS10", fredsub.COPY_LAST["fred-api"]["DGS10"], ROOT)
     out: dict[Month, float] = {}
-    for o in obs:
-        if o["value"] not in (".", ""):
-            d = date.fromisoformat(o["date"])
-            out[(d.year, d.month)] = float(o["value"]) / 100  # last one in the month wins
+    for d, v in obs:
+        out[(d.year, d.month)] = v / 100  # last one in the month wins
     return out
 
 
