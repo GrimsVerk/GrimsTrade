@@ -7,9 +7,20 @@ branches; the leads' night log is on branch `summary-1` (closed PR #28, branch k
 
 - Every lane branches from current `main` and opens a PR to `main`. No lane on an unmerged lane.
 - The GrimsTrade lead merges (rebase; a merge commit for long-diverged branches) when the checks
-  pass and a fresh review agent finds no required fix. Changes to the daily runner, scoreboard or
-  workflows also need a passing dry run of the daily job
-  (`uv run python -m grimstrade.run_daily --root <copy of paper-trail>`, then `--intraday <dir>`).
+  pass and a fresh review agent finds no required fix.
+- **Runner merge rule** (CoS 2026-12-08; replaces every fixed clock window, such as "no merge
+  03:50-05:00 UTC" or "21:30-22:30 UTC"). For PRs that touch the daily runner, scoreboard,
+  workflows or gate tooling: (1) a passing dry run of the daily job
+  (`uv run python -m grimstrade.run_daily --root <copy of paper-trail>`, then `--intraday <dir>`;
+  never push the copy) and a fresh review; (2) never merge while a daily run is queued or in
+  progress (`gh run list --workflow daily.yml --limit 1`); (3) prefer merging soon after a
+  scheduled run finished; if today's run has not started and it is 02:30-04:30 UTC, wait for it
+  (GitHub creates a late scheduled run only when it starts, so an overdue slot does not show in
+  (2); today's run has happened once the newest scheduled run's `createdAt` is after 22:30 UTC
+  yesterday: `gh run list --workflow daily.yml --event schedule --limit 1 --json createdAt`); (4)
+  after any such merge, check that the next scheduled run succeeds and paper-trail's
+  new rows look sane; revert at once if not. Why: `daily.yml` (cron 22:30 UTC) starts late and
+  irregularly, 02:01-06:13 UTC on 22 of 26 slots and up to 23 h late (`research/eng-latecron-1.md`).
 - Research records land when the result is written, negative ones too.
 - Never: push to `main` or `paper-trail`, rewrite `main`, delete a lane branch (the tries
   register counts branches).
@@ -1891,6 +1902,47 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
   - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
     score the 1857 panic); the independent pre-1927 own-vol pool is spent.
+- **bsv-bar-1 DONE (PR #416)**: BSV global factor premia 1800-2016 (24 class series + 6 MA
+  series, cached by data-wide-3) against BSV's own same-instrument Trend in the bar's
+  difference form, net of stated cost priors. 28 candidates, **none passes the pick bar**; 22 of
+  25 single premia have d < 0, 20 are strong cleaner negatives (d + 1.645 SE < 0).
+  `trend-plus-styles-ew` (equal weight of trend and all styles) is **near**: z +3.80 (mechanism
+  bar 3.18, pick 4.72), positive in both sub-samples, but z 4.72 needs costs under 0.48x the
+  priors and 3.18 fails above 1.33x; without seasonality z +3.49 (post hoc). Counting proposal:
+  BAB a new mechanism (138 / 30 tested / 103 gates / 0.00072), lead decides. Record
+  `research/bsv-bar-1.md`. Follow-ups: (a) WIDER "trend plus diversified styles" on tradable
+  series against the repo's `tsmom12` with measured turnover; (b) DEEPER measured turnover for
+  the rebuildable BSV signals (carry, trend) to replace the cost priors; (c) DEEPER overlap of
+  BSV post-1926 premia with `xs-century-1`'s book. Reads `snaps.DW3_BSV_PIN` (#401).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): family
+    mappings as proposed; BAB counted **new** (the register has no low-risk / low-beta /
+    defensive mechanism: low-vol and BAB appear only as `screen` rows of `multi-signal-screen`
+    and `breadth-screen`). On main after #411 (138 / 105): **139 mechanisms, 30 tested by a
+    strategy, none passed; 105 gates; bar 0.10 / 139 = 0.00072** (count note in `tries.md`).
+    Follow-ups queued in order: DEEPER `bsv-turnover-1` first (measured turnover for the
+    rebuildable signals, carry and trend, to replace the cost priors; decides whether the near
+    result survives); then, only if it survives, WIDER `trend-styles-tradable-1` (trend plus
+    diversified styles on tradable series against the repo's own `tsmom12`, measured
+    turnover); and the overlap measurement with `xs-century-1` before the two century tests
+    count as independent evidence.
+
+- DONE eng-latecron-1 (engineering audit of the live daily runner, PR #417;
+  `research/eng-latecron-1.md`, script `research/lib/latecron1.py`; no try logged, counts
+  unchanged, runner and workflow unchanged): late starts of `daily.yml` keep the record honest
+  (decision stamped with the real start, bars closed by then, fills at the first open after; 0 of 48
+  late lines differ when re-run). Crypto: same bar and same fill for any start 00:15-24:00 UTC the
+  next day. ETFs: a start after 13:30 UTC fills a session late; after ~21:15 it also sees the next
+  ETF close. Of 26 slots, 2 fell outside the 00:15-13:30 window (12-02 17:41, 12-03 21:40): the
+  ETF close of 12-02 was never decided on. Replay against 03:30 starts: 8 of 12 books 0.0 bp,
+  equal_weight +16.4, sixty_forty -2.3, mean |diff| 1.6 bp. `concurrency` (group daily, no
+  cancel-in-progress) is already set; a slot that meets the next one makes it skip (no new data),
+  never decide twice. Merge rule (1)-(4) put into "Rules since 2026-11-24" above.
+  - DEEPER (engineering, after the runner stops asking Yahoo): a second cron entry inside
+    00:15-13:30 UTC plus a fixed information cut (bars closed by 00:15 UTC of the run's day) in
+    `run_daily` and `reconcile.check_lines`, one PR with tests and a DECISIONS entry
+    (`docs/BACKLOG.md`). Not now: it would double the runner's Yahoo requests, and the gain is
+    about 1.6 bp.
+
 - DONE osap-bar-1 (PR #419; uses `DW3_OSAP_PIN` from data-wide-3, #401): OSAP 2026.10's 212
   predictors and 114 placebos at the pick bar (difference form vs `tsmom12` on the US market above
   bills, z 4.72). Post-publication net: 0 of 208 clear 4.72, 3.27 or even 1.645; placebos 0 of 113;
