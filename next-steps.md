@@ -837,6 +837,61 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
+  replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
+  YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
+  is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
+  all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
+- DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
+  the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
+  (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
+  1,000 worlds each). **Both records stand.** Bonds: G p_J 0.000, G_cl p_J 0.000 (wording outcome A: the
+  bond line may add "also with countries drawn jointly"). Stocks: G p_J 0.028, G_cl p_J 0.092 (record 0.108):
+  "lower exposure" kept (kill-only), per-fall clause kept; check 6a survives (0.002 / 0.013). Bonds price
+  only fails at the cluster level (p_J 0.130), as the review found. Caveat: the joint worlds cluster only a
+  little more than the per-segment ones (bonds 2.1 falls a cluster in JBB worlds against 3.15 observed), so
+  the check rules out same-month co-movement, not the crisis calendar. Counts unchanged; 2 note rows.
+  - DEEPER (p1-joint-null-1, optional, low, not queued): a crisis-calendar null with a trend-absorption control.
+- DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
+  fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
+  path and through an independent implementation that does not call the code under check (side
+  from the record, outcome from the gate's own code, fresh DK t, ranks, rule (d) and tally; outer
+  dose rebuilt). The two agree exactly (0 of 10,000 rule (d) booleans differ, t gap 2e-14); all
+  ten adapters sit on their predicted side against their records. J3s8 main r95 0.84% unchanged;
+  J3s8 side reading 0.69% -> 0.71%; no headline moves. Counts unchanged.
+  - DEEPER (small): the same independent from-scratch check for one bond gate of tally-3 / tally-6.
+
+- stockholm-hunt-1 (2026-12-08, DONE, PR open): data hunt for post-1925 small-market stock-level data
+  (Swedish, Finnish, Norwegian, Danish, Belgian, Dutch, Swiss, Spanish, Italian). No free and open
+  stock-level base found; the firm-level sets (Z1-Z5) need an account, are unreleased or have unread
+  terms, so nothing can be pooled with X1 now. Record research/stockholm-hunt-1.md. Follow-ups: CoS
+  browser reads Z4's terms (host refuses scripts); Z5 has no terms page (a contact is the owner's call);
+  watch Z3's author page. Counts unchanged.
+
+- tankan-api-1 (2026-12-08, DONE, PR #463): the Bank of Japan statistics API passes the source
+  test (anyone may use it, no key, no rate number; credit the Bank). All 372 TANKAN
+  business-conditions DI series are cached (large manufacturers 1974 Q2-2026 Q3, small from
+  1967 Q3), with first-release values at every sample revision checked (2004-2026). The API has
+  no release dates; the archive dates releases from March 2004, and a conservative rule is given
+  for earlier years. Data lane only: no idea added (one market, low power, probably W36's
+  mechanism). Follow-ups (only if a TANKAN gate is queued): check other sizes' revision
+  handling; find the pre-2004 survey months and release dates. Record
+  `research/tankan-api-1.md`.
+- tally-bond-indep-1 (2026-12-08, DONE, PR #469): W70 (the bond gate whose real t -2.49 sits
+  against its b > 0 prediction; a flip would have made it a rule (d) pass) re-computed from scratch
+  on tally-6's joint J2 draws: 0 of 10,000 rule (d) booleans differ from the fixed code path, t to
+  5e-14; all six bond adapters on their predicted side against gate-null; fresh tally reproduces
+  the bond headline (r95 1.73%, r90 1.37%). Nothing moves, no count change. Record
+  `research/tally-bond-indep-1.md`. Follow-up (optional, small): same check on the J variant.
+- replicate-old-1 (2026-12-08, DONE, PR #455): reproducibility audit. W27/W28, W38/W39, W45/R45,
+  W47, W89 and W91 re-run offline from committed code and the cache: every result file is
+  byte-identical, and two hand-run numbers (R45 phase ranks, W38 lags 2-3) were rebuilt and match.
+  No verdict changes. Record `research/replicate-old-1.md`. FOLLOW-UP (one lane): gates on
+  `harness.load_history` read gitignored Yahoo-origin bars in `research/data` that exist only in old
+  lane worktrees (main clone has none; `fetch.py` would call Yahoo, now barred). Move a dated copy
+  under the cache root with manifest lines and point `harness` there. Also add manifest lines for
+  `wide-28/nics/2026-11-26/` and `treasury/tic-wide-56/`.
+
 - survey-mfg-1 (2026-12-08, DONE, PR #453): gate W113 `survey-mfg` on the
   Philadelphia Fed factory survey's six-months-ahead general-activity index (unadjusted, never
   revised) before next-month US excess return, predicted b < 0 (Campbell-Diebold): FAILS, t +0.67
@@ -847,6 +902,67 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-29] data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
 
 - guide-1 (2026-12-08, DONE, PR #452): `docs/guide-for-a-layman.md`, a plain-words guide for newcomers (the path from idea to test, the bar and why, what the record shows, the daily paper record and its limits, data rules) with a 30-term glossary pointing to the defining files; linked from `README.md`. Docs only, no count change. Follow-up: refresh its numbers (141 / 112 / N 1,448) when a summary lane moves them.
+- lit-small-mkts-1 (2026-12-08, DONE, PR open): literature check before any `lisbon-mom-1900` card.
+  No published momentum, value or size sort of Lisbon shares found (any year before 1988); index-level
+  TSMOM on Lisbon 1900-2020 is published (Lobao and Rosario 2023) but on monthly averages of a weekly
+  index. the Dutch, Swiss and French markets (1900-1925) and Brussels (1873-1914) are used up for momentum, size
+  and beta. Proposal for the lead: a Lisbon card takes 1926-1973 as primary, 1901-1925 as replication.
+  Follow-ups: a person checks the 2017 book's chapters (host unreachable) and the agent-closed hosts
+  listed in the record; a data-hunt lane checks the Stockholm 1912- official lists (open archive,
+  terms unread) as a second post-1925 stock-level era. Record `research/lit-small-mkts-1.md`.
+- ideas-triage-1 (2026-12-08, DONE, PR open): every untested row of `research/ideas.md` triaged in
+  `research/ideas-triage-1.md` (no statistic, no card, no tries row). 4 CARD-NEXT (Portuguese momentum, ideas.md L879,
+  audit first; lending-standards; maturity-wall; fraud-revelation), 2 NEEDS-DATA (month-end-bonds: open daily
+  non-US government yields; crackdown-shock: dated list); most others DUPLICATE of dead gates or LOW-VALUE.
+  Follow-ups: (a) check script terms of the Bank of Canada and Bank of Japan loan-officer surveys before a
+  lending-standards card; (b) stale rows (patent-surge, deficit-premium, public-capital, dealer-cushion,
+  basis-load, coin-top-exit, volume-screen) and inputs-map-1 line 70 (W6 never gated) for the next summary.
+- DONE cfo-survey-1 (2026-12-08, PR #462; `research/cfo-survey-1.md`, card `cards/cfo-survey-1.md`):
+  F2 answered first: met **with controls** (CFO expectations follow the past year, t +2.77, so c12/c1/rv
+  stay) and the waves can be dated from the survey's own documents at monthly resolution (65 of 97 by a
+  dated release, 23 by the archive's release month plus one month, 9 pre-2004 by a fallback; no stale
+  base level: the answer is a percent). Gate W112 `cfo-survey`: one-year expected S&P 500
+  return before Mkt-RF over the next 12 months, rows 2012-02..2024-08 (after Greenwood-Shleifer): b < 0,
+  t -3.21, shifted rank 1/41, phase surrogates 4/41 (gating): **FAIL**. Greenwood-Shleifer's own years
+  t +0.73; all rows t -1.51. Lead's call: +1 gate, +1 new mechanism (survey return expectations; W34
+  and W45 are other mechanisms), F2 met with controls accepted; count section left to a summary lane.
+  - DEEPER (optional, no re-gating): exact release days 2014Q3-2019Q4 from Duke's dated news pages
+    (robots and terms first), a dating audit only.
+- DONE lisbon-audit-1 (2026-12-08, PR #450; `research/lisbon-audit-1.md`): pre-card coverage
+  audit of the Lisbon full share list 1900-1973 for `lisbon-mom-1900`, thresholds pushed before
+  any number. **PARK (lead 2026-12-08, accepted)**: T5 fails (median 17 lines a month with a 12-1 signal and a
+  next-month price, rule 20; at least 9 in 81.7% of months, rule 90%), T6 narrowly (1960s exit
+  rate 1.4%, rule 1.5%); exits are visible and usable (T2: 75% of momentum-relevant line exits,
+  61% of firm exits, traded or quoted in their last 8 weeks), but none has a recorded outcome.
+  No return computed; counts unchanged. Lisbon reopens only as one market in a pooled
+  multi-era small-market momentum card (lit-small-mkts-1, stockholm-hunt-1); literature check done in lit-small-mkts-1.
+
+- money-asknown-1 (2026-12-08, DONE, PR #451): R106 re-run on money as first printed in OECD Main
+  Economic Indicators (Dallas Fed real-time vintages), 15 countries, outcome years 1967-1999:
+  clean kill again (wrong sign, DK t -2.68; JST revised dose on the same rows -3.41). R106 did
+  not depend on revised data. Lead's call: gate R106b, +1 gate under W106's mechanism, no new
+  mechanism (summary lane recounts). Record `research/money-asknown-1.md`. Follow-up (WIDER): an as-known
+  industrial-production gate outside the US on the same vintage files (parser reusable).
+
+- policy-calendar-1 (2026-12-08, DONE, PR #460): release calendar of the FOMC Record of Policy
+  Actions 1967-1992 (`research/results/policy-calendar-1.csv`, record `research/policy-calendar-1.md`,
+  code `research/lib/policycal1.py`). 269 of 272 Records dated by the Board's press release printed
+  on the PDF, 3 rule-derived; 357 year-page rows (297 printed, 4 rule-derived, 56 calls/meetings
+  with no Record). Text layers in the cache; OCR good after rejoining line-end splits. fed-text-1's
+  word list applies as a new era with three conditions (record). Follow-ups: card `fed-record-tone`
+  only if the lead wants a text gate (sketch in ideas.md; prior low); Bulletin cross-check only if
+  an open copy outside Z15 turns up.
+
+- DONE jkp-bar-1 (PR #458; `research/jkp-bar-1.md`): killed. The 153 JKP global factors after
+  publication and class-haircut costs vs `tsmom12`'s rule on the US market: 0 of 140 (US) and 0 of
+  140 (world ex US) reach z 3.19 or 4.78 (max net z -0.02 and +0.72); 0 of 26 themes; fixed
+  combinations all below trend net (C1 US z -2.77, XUS -2.46; trend plus C1: US -1.55, XUS -1.28).
+  Even gross nothing reaches 3.19 (best: trend plus C1 ex US, z +3.00). Orig. Signif. 0 factors as
+  the empirical null: 0 difference-form passes; alpha form full sample 1 of 34 at 4.78. Li-Ji
+  effective N 47 (US) and 49 (XUS) of 140. Counting (lead's call, register re-run on the branch):
+  the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
+  **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
+  unchanged. Follow-ups: none on this evidence.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -2785,6 +2901,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bar 0.10 / 141 = 0.00071. `BAR.md` regenerated by the register: 5,787 distinct tries, N
   1,448, N_eff 656, z 4.78 unchanged. Eight entries here marked `[folded: summary-29]`. No try
   logged. Open drafts at the time of the fold, for summary-30: #450-#454.
+- records-index-1 (2026-12-08, DONE, PR open): `research/INDEX.md`, one plain-language row per research
+  record (322), grouped in seven themes, each with date of first commit, what it asked, what it found,
+  a verdict word (134 fail, 91 data, 51 tool, 25 killed, 10 pass, 8 open, 3 parked), gate ids and PR;
+  linked by one line at the top of `research/SUMMARY.md`. No statistic, no card, no try. Follow-ups:
+  each new record lane adds its own row to INDEX.md (summary lanes check it); rows marked "see record"
+  (gate-power, era-break-1, survey-7b) could get a sharper line.
 
 - DONE 2026-12-08 browser-list-1 (list only, no statistic, no card): "Fetch list for the CoS
   browser agent" rebuilt as one deduplicated, current list (open sources, ordered by value, each
@@ -2798,6 +2920,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CHECK (CoS): the private notes flag one robots question about a private source's data host.
   - NEXT: CoS browser round 5 = public item 1 (Lisbon note), then items 3, 7, 8; private items
     by their retry notes.
+
+- DONE 2026-12-08 sentiment-eu-1 (PR #461; `research/sentiment-eu-1.md`, card
+  `research/cards/sentiment-eu-1.md`, code `research/lib/sentimenteu1.py`): gate W114 (card label
+  SE1), Schmeling (2009) out of sample. On 11 DG ECFIN countries, dose months 2006-01 ..
+  2024-12, high consumer confidence (the pre-2019 EC indicator) came before lower 12-month local
+  returns: b -0.88 % a month per 2 SD (paper -0.26), t -4.67, rank 1/41 calendars, shared-phase
+  joint null percentile 0.4%; rule (b) does not act. **Kill-only pass**; effective N about 27
+  country-years; no pick. Lead's call: new mechanism (consumer sentiment as a contrarian predictor
+  of country returns; not `gap`'s); the summary lane recounts. Review re-ran it from cache
+  (identical) and added post-hoc checks (unadjusted dose, past-return controls): unchanged.
+  Downloads 2.4 MB from `ec.europa.eu` only.
+  - DEEPER (replication R114): W114's design on the EC countries the paper did not use (PT, EL,
+    central Europe and Baltics) with JKP country returns; card first.
+  - DEEPER: an as-published check of the dose against the Commission's press-release archive.
+  - WIDER: the EC industry confidence indicator in the same design (its own gate).
 
 ## Lane queue (each from `main`)
 
