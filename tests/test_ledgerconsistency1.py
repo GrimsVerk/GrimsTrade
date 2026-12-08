@@ -1,6 +1,6 @@
 """Offline tests for the record's counting script (lane ledger-consistency-1,
 `research/lib/ledgerconsistency1.py`). Synthetic gate-null texts, plus one check on the real file:
-its latest stated count must be the mechanical recount."""
+the mechanical recount is never below its latest stated count."""
 
 from __future__ import annotations
 
@@ -149,9 +149,39 @@ def test_headings_entries_and_links(tmp_path: Path) -> None:
     assert lc.broken_links(md, tmp_path) == ["cards/missing.md#s"]
 
 
-def test_the_real_record_recounts_to_its_latest_stated_count() -> None:
-    """The headline count the record states last must be recountable from gate-null.md."""
+def test_gates_from_an_appended_step_table_and_unlisted_gates() -> None:
+    step_table = (
+        "| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |\n"  # noqa: E501
+        "|---|---|---|---:|---:|---:|\n"
+    )
+    text = (
+        synthetic()
+        + "\n"
+        + step_table
+        + "| R32b | #9 (r32b-1) | replication: one gate, no mechanism; clean kill | 103 | 29 | 35 |\n"  # noqa: E501
+    )
+    gs = {g.key: g for g in lc.gates(text)}
+    assert gs["R32b"].source == "step" and gs["R32b"].lane == "r32b-1"
+    assert lc.gate_null_verdict(gs["R32b"]) == "fail"
+    counts, calls = lc.recount(text)
+    assert dict(calls)["R32b"] == "under" and counts.gates == 34
+    tries = "\n".join(
+        [
+            "| 2026-12-08 17:02 | x | W33 x (lead's call: new) | screen | train | - | - | - | - | - | - |",  # noqa: E501
+            "| 2026-12-08 17:03 | x | W33 shown: t +1 | note | train | - | - | - | - | - | - |",
+            "| 2026-12-08 17:04 | y | R7 bonds only: IR +0.4 | robustness | train | - | - | - | - | - | - |",  # noqa: E501
+            "| 2026-12-08 17:05 | z | W30 again | note | train | - | - | - | - | - | - |",
+        ]
+    )
+    assert lc.unlisted_gates(text, "# Tries\n" + tries) == [("W33", 2)]
+
+
+def test_the_real_record_recount_is_a_tool_not_a_gate() -> None:
+    """Gate PRs may land with only a gate row and leave the count section to a summary lane, so
+    the recount may run ahead of the last stated count; it must never fall behind it."""
     text = (LIB.parent / "gate-null.md").read_text(encoding="utf-8")
     counts, _ = lc.recount(text)
     m, t, g = lc.stated_counts(text)[-1]
-    assert (counts.mechanisms, counts.tested, counts.gates) == (m, t, g)
+    diff = (counts.mechanisms - m, counts.tested - t, counts.gates - g)
+    print("recount - last stated (mechanisms, tested, gates):", diff)
+    assert min(diff) >= 0

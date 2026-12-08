@@ -33,11 +33,15 @@ history is a proposal for the lead.
   after the anchor plus BAB (#416) = **141**; tested **29 + 1 = 30**.
 - **Kill-only passes**: gates whose own verdict in `gate-null.md` is a pass: W32, W36, W45, W53,
   W73, W99, W111 = **7**, each with its replication gate (R32, R36, R45, R53, R73, R99, R111).
-- The test `test_the_real_record_recounts_to_its_latest_stated_count` checks that the last
-  "<m> mechanisms, <t> tested by a strategy, none passed; <g> gates" statement in `gate-null.md`
-  equals the recount. A future count section written in a wording the parser does not know will
-  fail it; that is intended (the count must stay recountable), and the lead may drop the test if
-  it gets in the way.
+- The recount is a tool, not a gate (lead's call at review): gate PRs now land with only a gate
+  row and leave the count section to a summary lane, so the recount may run ahead of the last
+  stated "<m> mechanisms, <t> tested by a strategy, none passed; <g> gates". The test
+  `test_the_real_record_recount_is_a_tool_not_a_gate` only checks that the recount is never
+  below that statement and prints the difference; the script prints it too.
+- Review addition: gates that landed with only a row in an appended recount-1 style table
+  ("| Step | PR (lane) | Classification (lead's call) |", e.g. R106b) are read as gates, and
+  `unlisted_gates` lists gate ids that have their own `tries.md` row but no entry in
+  `gate-null.md` at all.
 
 | Count | Stated (SUMMARY.md, gate-null.md "Count after R111") | Recounted | Agree |
 |---|---:|---:|---|
@@ -83,6 +87,24 @@ count statements already written). Every "proposal" is for the lead; nothing of 
 | 13 | Count sections written while PRs merged in parallel state other counts (W105, W107-W110: 138-140 mechanisms, 101-110 gates) | `gate-null.md` | none: recount-1 supersedes them and says so; this lane's recount agrees with recount-1 plus R111 | - | - |
 | 14 | Register and ledger try counts differ (next section) | `research/register/`, `ledger/research_tries.jsonl` on `paper-trail` | none: two counts by two documented rules | - | - |
 
+## Lead's calls (Desktop lead 2026-12-07, at review of #466, reversible by the owner)
+
+- The recount is a tool, not a gate (see "How the recount works"); applied in this PR.
+- Proposals 1 (merge the duplicate "Count after W105" headings, finding 5) and 4 (note rows for
+  the 16 early gates without a `tries.md` row, finding 8): declined; history stays as written.
+- Proposals 2 and 3: done by the next summary lane, as appends only: a fresh complete verdict
+  table appended with the next count section (finding 7), and a status line appended to
+  `gate-power.md` (finding 11).
+- The removal of the two stale duplicate DONE entries in `next-steps.md` (finding 6) stands:
+  `next-steps.md` is a working file, not a ledger.
+
+Recount on `main` 7e3ab934 at review (after W112 (#462) and R106b (#451) landed without count
+sections): **141 mechanisms, 30 tested by a strategy, 113 gates, seven kill-only passes**; last
+stated headline 141 / 30 / 112 (R111), difference (0, 0, +1) = R106b's table row. W112
+`cfo-survey` (lead's call: new mechanism) has a `tries.md` row but no entry in `gate-null.md`
+yet, so the recount cannot see it (`unlisted_gates` lists it); with it, 142 / 30 / 114, which is
+what R106b's row states. The next summary lane's count section must add W112.
+
 ## Register against ledger
 
 Computed read-only on the fetched remotes (2026-12-08 evening; `paper-trail` last written by the
@@ -121,8 +143,8 @@ code is out of this lane's scope).
 
 - `research/lib/ledgerconsistency1.py`: the recount and the duplicate, orphan and link checks;
   `uv run python -I research/lib/ledgerconsistency1.py` prints the audit of the checkout.
-- `tests/test_ledgerconsistency1.py`: synthetic texts for every rule above, plus the real record's
-  latest stated count.
+- `tests/test_ledgerconsistency1.py`: synthetic texts for every rule above, plus a check that the
+  real record's recount is not below its latest stated count.
 - `next-steps.md`: two stale copies of the policy-surprise-1 DONE entry removed (finding 6).
 
 Nothing else edited. No data read, no download, no statistic, no `tries.md` row.

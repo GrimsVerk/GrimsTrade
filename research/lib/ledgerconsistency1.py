@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "research"
 
-GATE_ID = re.compile(r"\b([WR]\d+n?)\b")
+GATE_ID = re.compile(r"\b([WR]\d+[a-z]?)\b")  # W41n side gate, R106b second replication
 TABLE_HEADER = "| Gate (run, branch) |"
 RECOUNT_HEADER = "| Step | PR (lane) | Classification (lead's call) |"
 COUNT_HEADING = re.compile(r"^## Count after (?P<ids>[^(]*?)\s*\((?P<paren>.*)\)\s*$")
@@ -78,6 +78,20 @@ def cells(line: str) -> list[str]:
     return [c.strip() for c in s.split("|")]
 
 
+def tables_after(text: str, header: str) -> list[list[str]]:
+    """Rows (cells) of every markdown table whose header line starts with `header`, in order
+    (later PRs append a fresh table with the same header instead of extending the old one)."""
+    lines = text.splitlines()
+    rows: list[list[str]] = []
+    for i, line in enumerate(lines):
+        if line.startswith(header):
+            for row in lines[i + 2 :]:
+                if not row.startswith("|"):
+                    break
+                rows.append(cells(row))
+    return rows
+
+
 def table_after(text: str, header: str) -> list[list[str]]:
     """Rows (cells) of the first markdown table whose header line starts with `header`."""
     lines = text.splitlines()
@@ -95,7 +109,7 @@ def table_after(text: str, header: str) -> list[list[str]]:
 def row_key(first: str) -> str:
     """The gate a verdict-table row stands for: its leading W/R id, else its early label."""
     s = first.lstrip("`")
-    m = re.match(r"([WR]\d+n?)\b", s)
+    m = re.match(r"([WR]\d+[a-z]?)\b", s)
     if m:
         return m.group(1)
     for label in EARLY_LABELS:
@@ -179,12 +193,19 @@ def gates(gate_null: str, research: Path | None = None) -> list[Gate]:
             out.append(
                 Gate(gid, heading_lane(heading), "section", heading + "\n" + "\n".join(bodies))
             )
+    # gates that landed with only a row in a recount-1 style table (no count section yet)
+    for s in recount_steps(gate_null):
+        if s["step"] in seen or not GATE_ID.fullmatch(s["step"]):
+            continue
+        seen.add(s["step"])
+        lane = lane_candidates(s.get("pr", ""))
+        out.append(Gate(s["step"], lane[0] if lane else "", "step", " | ".join(s.values())))
     return out
 
 
 def recount_steps(gate_null: str) -> list[dict[str, str]]:
     keys = ("step", "pr", "classification", "mechanisms", "tested", "gates")
-    return [dict(zip(keys, c, strict=False)) for c in table_after(gate_null, RECOUNT_HEADER)]
+    return [dict(zip(keys, c, strict=False)) for c in tables_after(gate_null, RECOUNT_HEADER)]
 
 
 def classify(g: Gate, gate_null: str, steps: list[dict[str, str]]) -> str:
@@ -220,6 +241,8 @@ def gate_null_verdict(g: Gate) -> str:
     if g.source == "table":
         rest = " | ".join(g.text.split(" | ")[1:])
         return "pass" if "pass (kill-only)" in rest else "fail"
+    if g.source == "step":
+        return first_verdict(g.text, g.key)
     body = g.text.split("\n", 1)[1] if "\n" in g.text else ""
     return first_verdict(body, g.key)
 
@@ -271,6 +294,20 @@ def recount(gate_null: str) -> tuple[Counts, list[tuple[str, str]]]:
 HEADLINE = re.compile(
     r"(\d+) mechanisms,\s+(\d+)\s+tested by a strategy,\s+none passed;\s+(\d+)\s+gates"
 )
+
+
+def unlisted_gates(gate_null: str, tries_md: str) -> list[tuple[str, int]]:
+    """Gate ids that have their own tries.md row but no entry in gate-null.md (no verdict-table
+    row, no count heading, no recount-table step): (id, first tries line). Such a gate is missing
+    from the recount and from every count stated in gate-null.md that predates its entry."""
+    known = {g.key for g in gates(gate_null)}
+    pat = re.compile(r"^`?([WR]\d+[a-z]?)`?(?![\w-])(?! shown)")
+    out: dict[str, int] = {}
+    for i, _, c in tries_rows(tries_md):
+        m = pat.match(c[2]) if len(c) > 3 and c[3] != "robustness" else None
+        if m and m.group(1) not in known and m.group(1) not in out:
+            out[m.group(1)] = i
+    return list(out.items())
 
 
 def stated_counts(text: str) -> list[tuple[int, int, int]]:
@@ -474,6 +511,7 @@ def audit(research: Path = RESEARCH) -> dict[str, object]:
         "counts": counts,
         "calls": calls,
         "stated": stated_counts(gate_null),
+        "unlisted": unlisted_gates(gate_null, tries_md),
         "per_gate": per_gate,
         "dup_rows": duplicate_lines(tries_md),
         "dup_headings": duplicate_headings(gate_null),
@@ -485,6 +523,14 @@ def audit(research: Path = RESEARCH) -> dict[str, object]:
 def main() -> None:  # pragma: no cover - prints the audit of the checked-out repo
     a = audit()
     print("recount:", a["counts"])
+    c, last = a["counts"], a["stated"][-1]  # type: ignore[index]
+    print(
+        "last stated (mechanisms, tested, gates):",
+        last,
+        "difference recount - stated:",
+        (c.mechanisms - last[0], c.tested - last[1], c.gates - last[2]),  # type: ignore[attr-defined]
+    )
+    print("gates with a tries row but no gate-null entry:", a["unlisted"])
     print("calls (after the anchor):", " ".join(f"{k}:{c}" for k, c in a["calls"]))  # type: ignore[attr-defined]
     for p in a["per_gate"]:  # type: ignore[attr-defined]
         print(p)
