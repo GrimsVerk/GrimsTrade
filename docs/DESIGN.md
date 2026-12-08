@@ -32,6 +32,15 @@ keeps score per strategy against the benchmarks.
 - `register.py`: the project-wide tries register and its bar (`research/register/`; not used by
   the daily runner, which only reads the register through `ledger.py`).
 - `run_daily.py`: the entry point, `uv run python -m grimstrade.run_daily --root trail`.
+- `corrections.py`: reviewed corrections to the record's data. A distribution the source never
+  gave goes in `corrections/dividends.csv` on `main` (with its issuer URL and access date); the
+  next daily run stores it once in `data/dividends.csv` and writes a dated line in
+  `ledger/corrections.jsonl`. It never rewrites a stored row. The only way to amend the record
+  besides the runner's own fetches; how to add one: `docs/DECISIONS.md` (2026-12-07, dividend
+  corrections).
+- `divcheck.py`: flags expected ETF distributions the record lacks (cadence learned from the
+  stored history); the daily run prints its WARNING / NOTE lines in its log (never a stop), and
+  `scripts/check-distributions.py` runs it by hand.
 - `gym_env.py`: a Gymnasium environment for RL agents over the same replay, train data only by
   default (`docs/gym-env.md`; optional `rl` dependency group, never imported by the runner).
 

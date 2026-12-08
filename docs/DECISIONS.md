@@ -28,6 +28,41 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   `policy-surprise-drift` the primary 2-year source is the US Treasury daily par yield curve, not
   FRED DGS2 (FRED use under review by lane `fred-exit-1`).
 
+- 2026-12-08 (decided by the agents, lane `fred-exit-1`, under the owner's rule of 2026-12-07
+  "FRED: stop downloads its terms forbid; use primary sources ... Your call how to treat existing
+  cached FRED inputs; record it"): **FRED and ALFRED are retired as a data source.** The FRED
+  Services Terms of Use (https://fred.stlouisfed.org/legal/) cover FRED, ALFRED, the graph CSVs
+  and the keyed API alike and forbid, without the Bank's written consent, to "Store, cache, or
+  archive any portion of the FRED® Services or FRED® Content ... or incorporate any FRED® Content
+  in any database, compilation, archive, cache, or other medium" (Prohibitions (p); API terms
+  (l)). Every lane caches what it reads, so there is no allowed FRED route here; robots.txt (which
+  allows the CSVs) was never the issue. (1) **No request** to any `*.stlouisfed.org` host: every
+  old fetcher calls `research/lib/fredexit.refuse` first, `scripts/backfill/fred.py` and the FRED
+  plans in `small.py` are removed, and `tests/test_fredexit.py` fails on new code that names a
+  FRED host. The live runner never used FRED (its bill rate: eng-runner-1, Treasury + H.15 file).
+  (2) **No new use** of the cached FRED-origin files (about 1,000 files, 76 MB, 25 folders;
+  `research/fred-exit-1.md` section 2): no new record, gate, replication, tally or lane reads them.
+  (3) **Kept, not used: quarantined on disk from merge.** Nothing is deleted (owner's rule
+  2026-12-08, "never delete data", which cancels the deletion first planned for 2026-12-31 by the
+  lane and then for 2026-12-10 by the lead). The FRED-origin files and everything derived from
+  them stay on disk; no code path reads them except a single re-source checker that compares a
+  publisher's replacement with the cached copy as reproduction proof; no fetch, no new gate,
+  replication or re-run on them. The read-side gate in code is a follow-up lane (readers and the
+  quarantine inventory in `research/fred-exit-1.md` section 6); until then the rule holds by
+  instruction. Re-sourcing lanes take the series from the publishers, public-domain primary
+  sources first (Board H.15/H.8/Z.1/G.17/G.19/H.10, BEA, Census, BLS, DOL, EIA, Treasury),
+  third-party publishers only after their own terms are read. (4) **Recorded verdicts stand** as
+  historical records; none is re-scored. The 22 cached copies of H.15 series equal the Board's release file
+  on every day (`research/fred-exit-1.md` section 4); records that read third-party series via
+  FRED (BIS, OECD, IMF, WIPO, NBER, Eurostat, Moody's, Cboe, U. Michigan) are flagged there, and
+  none of the current claims rests on one (W53 and W73, the kill-only passes among them, were
+  killed by their replications). W99 is dead already (R99 failed, PR #405); its verdict rested on
+  H.8 copies held from FRED and ALFRED, and no W99 re-run is planned. A record whose inputs are
+  FRED copies not yet re-sourced gets an appended dated note "inputs are FRED/ALFRED copies
+  quarantined under fred-exit-1 (kept, not used); not re-run". (5) Series come from their
+  publisher (Federal Reserve Board release files, BLS, BEA, Census, Treasury, DOL, EIA; third-party publishers only after their own terms are read). Rule and Limits line for
+  lanes: `docs/data-sources.md`, "FRED and ALFRED".
+
 - 2026-12-07 (owner ruling, written down by lane `owner-list-1`): **who decides.** GrimsTrade is
   managed by the agents. Everything technical, the live daily runner included, is the agents' to
   decide and do properly (card or design note, the documented daily dry run for runner or
@@ -168,6 +203,54 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
     2026-12-04 (Treasury and H.15 not yet published on 2026-12-07 at 21:00 UTC: both can lag a
     business day or more; the gym carries the last rate forward meanwhile). Days only the
     Treasury has: bond-market sessions with the stock market closed (2025-01-09, 2026-04-03).
+
+- 2026-12-07 (agents' call, owner rule 2026-12-07; lane `eng-divwire-1`): **dividend
+  corrections, and the distribution check in the daily run.**
+  (1) The record is written only by the runner. A distribution its source never gives (TLT's
+  2026-12-01 ex-date: Yahoo's answer lacked it) is corrected by a row in
+  `corrections/dividends.csv` on `main`
+  (`symbol,ex_date,amount,pay_date,source,accessed,reason`), added through a reviewed PR like any
+  code. How to add one: verify the amount, ex-date and pay date from a source whose robots.txt
+  AND terms allow the way it is read (owner rule 2026-12-07): the issuer's published data, read
+  by script only where its terms allow scripts, else by the CoS browser agent where they allow
+  that (next-steps "Fetch list for the CoS browser agent"); never from a copy someone fetched by
+  script against the terms; a row lands only once its figure is confirmed that way. Put the
+  source's URL in `source` and the date read in `accessed`, run
+  `uv run pytest tests/test_divwire.py`, and do the daily dry run on a local copy of
+  `paper-trail` to show the row and the score changes.
+  The next daily run (`grimstrade.corrections`) applies each row once: stored if the record has no
+  row for that day and it passes the fetched rows' checks (`data.dividend_problem`); not stored if
+  a row for that day exists (a stored row is never rewritten; a wrong stored amount stays and is
+  only noted) or a check refuses it (also a problem line); waits while its ex-date is after the
+  newest stored bar. Each applied row, stored or not, gets one dated line in the append-only
+  `ledger/corrections.jsonl` (run time, row, source, outcome), checked like the other ledger
+  files; a row with such a line is never applied again, so a correction cannot be applied twice.
+  The runner's own fetch runs first, so a source that lists the day the same night
+  wins and the correction is noted "not stored". Why not a hand commit to `paper-trail`: only the
+  runner writes the record, so every row in it comes from code reviewed on `main`, and the note
+  dates when the row went in (it pays out from its ex-date in every replay, as a late-fetched
+  row would; strategies do not see distributions, so no decision changes). First use: TLT
+  2026-12-01, 0.325283 per share, all income, record date 2026-12-01, pay date 2026-12-04, from
+  the issuer's distribution table on its TLT product page, read on 2026-12-08 05:44 UTC by the
+  Chief of Staff's browser agent, by eye, with no scraping or automated download (owner ruling
+  2026-12-07: sites that refuse scripts are read through the browser agent). No allowed scripted
+  source existed: BlackRock's terms forbid automated access; Nasdaq's quote API and Data Link are
+  disallowed by robots.txt; the Alpaca account's licence forbids redistribution and feeding its
+  data to AI tools; no US press release was found, and SEC filings show fund distributions only
+  in the periodic reports, months later. The figure had first been read from a copy of the issuer
+  page fetched by script, which was not an allowed use; that copy is deleted and is not the
+  source. In the dry run of 2026-12-08 the row raises `sixty_forty` by 15.60 USD (+0.16%),
+  `risk_parity` 12.57 (+0.14%), `equal_weight` 3.63 (+0.04%), no other book (`own_vol_70`'s
+  yardstick column stays "-" until its own-vol record starts, #396).
+  (2) The daily run calls `grimstrade.divcheck` (ex `scripts/check-distributions.py`, which
+  stays as its command line) after the distributions and corrections are stored, and prints
+  `WARNING distribution check: ...` (missing month, off-window row, a paying ETF with at least 4
+  stored distributions it cannot check, or a record it cannot read) or `NOTE distribution
+  check: ...` (a young ETF, fewer than 4 stored: exit 3 expected) lines and a summary line with
+  the command line's exit code; on Actions each warning is also a `::warning::` annotation.
+  Never a problem line, never a stop: the run's exit code does not depend on it. Why not a
+  problem line: a missing distribution is fixed by a correction, not by the next run, and a red
+  run every night until then would hide real source failures.
 
 - 2026-12-07 (lead's call after the review of PR #348, written down by lane `panel-power-1`;
   reversible by the owner): **every new panel gate card states its design's minimum detectable
