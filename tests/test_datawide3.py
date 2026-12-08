@@ -30,6 +30,7 @@ def test_parse_date_formats() -> None:
     assert dw.parse_date("2024-03-31") == date(2024, 3, 31)
     assert dw.parse_date("2024-03-31 00:00:00") == date(2024, 3, 31)
     assert dw.parse_date("1985-01") == date(1985, 1, 1)
+    assert dw.parse_date("1940-Q2") == date(1940, 4, 1)
     assert dw.parse_date("12/31/1999") == date(1999, 12, 31)
     assert dw.parse_date(36525.0) == date(1999, 12, 31)  # Excel serial
     for bad in (None, "", ".", "DATE", "abc", True, "201913"):
@@ -104,3 +105,25 @@ def test_done_names_reads_manifest(tmp_path: Path) -> None:
     assert fetch.done_names(m) == set()
     m.write_text('{"file": "a.csv", "bytes": 1}\n\n{"file": "b.zip", "bytes": 2}\n')
     assert fetch.done_names(m) == {"a.csv", "b.zip"}
+
+
+def test_year_month_columns_and_bare_years() -> None:
+    assert dw.parse_date(1800.0) == date(1800, 1, 1)
+    header = ["Year", "Month", "EQ", None, "FI"]
+    rows = [
+        [1800.0, 1.0, 0.1, None, None],
+        [1800.0, 2.0, 0.2, None, 0.3],
+        [1800.0, 3.0, 0.1, None, 0.3],
+    ]
+    s = dw.describe_table("bsv-like", header, rows)
+    assert (s.rows, s.series, s.freq) == (3, 2, "monthly")
+    assert (s.first, s.start_max) == (date(1800, 1, 1), date(1800, 2, 1))
+    daily = dw.describe_table(
+        "epu-like", ["day", "month", "year", "x"], [[1, 1, 1985, 5], [2, 1, 1985, 6]]
+    )
+    assert (daily.first, daily.last, daily.series) == (date(1985, 1, 1), date(1985, 1, 2), 1)
+
+
+def test_find_header_with_empty_first_cell() -> None:
+    rows = [["Inflation expectations"], [], [None, "Median 1y", "Median 3y"], [201306.0, 3.1, 3.4]]
+    assert dw.find_header(rows) == 2

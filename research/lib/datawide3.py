@@ -33,7 +33,7 @@ MISSING = {"", ".", "NA", "N/A", "NaN", "nan", "-99.99", "-999", "#N/A", "None"}
 
 
 def parse_date(x: object) -> date | None:
-    """A date from one label cell, or None. Ints/strings YYYYMM and YYYYMMDD, ISO
+    """A date from one label cell, or None. A bare year 1600-2099 (January 1), YYYYMM, YYYYMMDD, ISO
     `YYYY-MM-DD` (with or without a time), `m/d/YYYY`, and Excel serials (floats 1..80,000
     that are not YYYYMM-shaped). Monthly labels give the first of the month."""
     if x is None or isinstance(x, bool):
@@ -46,10 +46,15 @@ def parse_date(x: object) -> date | None:
     if re.fullmatch(r"\d+\.0+", s):
         s = s.split(".")[0]
     try:
+        if re.fullmatch(r"(1[6-9]|20)\d{2}", s):  # a bare year (before the Excel-serial rule)
+            return date(int(s), 1, 1)
         if re.fullmatch(r"(1[6-9]|20)\d{2}(0[1-9]|1[0-2])", s):
             return date(int(s[:4]), int(s[4:]), 1)
         if re.fullmatch(r"(1[6-9]|20)\d{6}", s):
             return date(int(s[:4]), int(s[4:6]), int(s[6:8]))
+        m = re.fullmatch(r"((?:1[6-9]|20)\d{2})-Q([1-4])", s)
+        if m:
+            return date(int(m[1]), 3 * int(m[2]) - 2, 1)
         m = re.match(r"((?:1[6-9]|20)\d{2})-(\d{1,2})(?:-(\d{1,2}))?", s)
         if m:
             return date(int(m[1]), int(m[2]), int(m[3] or 1))
@@ -111,6 +116,7 @@ def guess_freq(dates: Sequence[date]) -> str:
         ("daily", 1, 4),
         ("weekly", 5, 9),
         ("monthly", 27, 32),
+        ("semiannual", 175, 190),
         ("quarterly", 85, 95),
         ("annual", 360, 370),
     ):
@@ -119,19 +125,43 @@ def guess_freq(dates: Sequence[date]) -> str:
     return "?"
 
 
+def _ymd_cols(header: Sequence[object]) -> tuple[int, int | None, int | None] | None:
+    """Positions of `year`, `month`, `day` columns (by header name), or None without a year."""
+    names = [str(h).strip().lower() if h is not None else "" for h in header]
+    if "year" not in names:
+        return None
+    pos = {n: names.index(n) for n in ("year", "month", "day") if n in names}
+    return pos["year"], pos.get("month"), pos.get("day")
+
+
+def _row_date(
+    r: Sequence[object], date_col: int, ymd: tuple[int, int | None, int | None] | None
+) -> date | None:
+    if ymd is None:
+        return parse_date(r[date_col]) if len(r) > date_col else None
+    try:
+        y, m, d = (int(float(str(r[i]))) if i is not None and i < len(r) else 1 for i in ymd)
+        return date(y, m, d)
+    except (TypeError, ValueError):
+        return None
+
+
 def describe_table(
     name: str, header: Sequence[object], rows: Sequence[Sequence[object]], date_col: int = 0
 ) -> TableStats:
-    """Counts and dates of one table. Rows without a parsable date in `date_col` are skipped;
+    """Counts and dates of one table. The date is built from `year`/`month`/`day` columns when
+    the header has a `year` column, else read from `date_col`. Rows without a date are skipped;
     every other column with a numeric value somewhere is one series."""
+    ymd = _ymd_cols(header)
+    skip = {i for i in ymd if i is not None} if ymd else {date_col}
     dated: list[tuple[date, Sequence[object]]] = []
     for r in rows:
-        d = parse_date(r[date_col]) if len(r) > date_col else None
+        d = _row_date(r, date_col, ymd)
         if d is not None:
             dated.append((d, r))
     starts: list[date] = []
     for j in range(len(header)):
-        if j == date_col:
+        if j in skip:
             continue
         ds = [d for d, r in dated if len(r) > j and is_value(r[j])]
         if ds:
@@ -152,16 +182,14 @@ def describe_table(
 
 
 def find_header(rows: Sequence[Sequence[object]], max_rows: int = 60) -> int:
-    """Index of the header row: the first row whose first cell is a non-date label, that has 2+
-    filled cells, and whose next row starts with a date."""
+    """Index of the header row: the first row with 2+ filled cells, whose first cell is empty or
+    a non-date label (or `Year`), and whose next row starts with a date or a year."""
     for i in range(min(max_rows, len(rows) - 1)):
         r, nxt = rows[i], rows[i + 1]
         filled = [c for c in r if c not in (None, "")]
         if (
             len(filled) >= 2
-            and r
-            and r[0] not in (None, "")
-            and parse_date(r[0]) is None
+            and (not r or r[0] in (None, "") or parse_date(r[0]) is None)
             and nxt
             and parse_date(nxt[0]) is not None
         ):
