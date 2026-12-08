@@ -109,6 +109,22 @@ cached NBER chapter page, no network); most wanted first.
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
 
+9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
+   Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
+   the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
+   id `1hBmVsCIzhVyzmt0FFno2oT-9aEcRVj1g`) and the "excel" file with all data up to 2025
+   (Google Sheets id `17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1`, File > Download > xlsx). Save under
+   their own names. Why: monthly US predictors 1871- (dividend and earnings yields, bill and
+   bond yields, credit spreads, inflation, variance), the standard century predictor set;
+   scripts may not fetch it (downloads go through `drive.usercontent.google.com`, robots.txt
+   `Disallow: /`; data-wide-3). No lane carded yet: low priority.
+10. `ici/` ICI fund flow statistics: the weekly "Estimated Long-Term Mutual Fund Flows" and
+   "ETF net issuance" history files and the monthly "Trends in Mutual Fund Investing" history
+   (`https://www.ici.org/research/stats`), saved under their own names; read the site's terms
+   first. For first-published values (the lead's rule) also save the archived weekly releases
+   as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
+   asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
+
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
   1804-1914): only listed in data-wide-2's source table (row 12), not ranked, no lane or follow-up
@@ -1776,6 +1792,42 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
     -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
     (bond time-series momentum's class, mostly spent).
+
+- DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
+  `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
+  `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
+  `results/data-wide-3.md`. Price sets: Baltussen-Swinkels-van Vliet global factor premiums
+  (30 series monthly 1800-2016, CC BY 4.0, commercial use needs consent), JKP global factors
+  (153 factors x 71 countries, 95 country markets, 1926-2025, CC BY-NC 4.0), OSAP (212 US
+  predictors monthly and daily 1926-2025 + 114 placebos, CC BY 4.0), AQR (Century of Factor
+  Premia 1926-, VME, HML Devil and BAB daily), q5 factors. New input kinds: FOMC calendars
+  (statement and minutes dates with real release labels), ECB speeches 1997-, Bauer-Swanson
+  and USMPD policy surprises, ECB EA-MPD, Kim-Wright and TIPS curves, Livingston 1946-, NY Fed
+  SCE 2013-, SF Fed news sentiment 1980-, EPU/EMV, CFTC disaggregated COT 2006-, Japan MOF
+  weekly flows 2005-, BIS credit / debt service / credit gaps / global liquidity. Not found: a
+  free source of single stocks with delistings or instrument-level futures. Matches
+  data-value-1's order (D2 century multi-asset first: BSV, AQR Century). Counts unchanged.
+  - Proposed first lanes (card first; the lead decides): `bsv-bar-1`, `jkp-bar-1`,
+    `osap-bar-1`, `aqr-century-bar-1`: each tests the published premia on its long or broad
+    sample against `tsmom12` at the bar, including "does any combination clear it net of
+    costs"; expect cleaner negatives, not a pass (#170). `policy-text-1` (descriptive): a
+    real-release-date calendar of FOMC statements and minutes joined to the USMPD and
+    Bauer-Swanson surprises.
+  - Browser: Goyal-Welch predictors and ICI flows added to "Fetch list for the CoS browser
+    agent" (items 9-10).
+  - Lead's calls (2026-12-08): lanes accepted in this order: `bsv-bar-1` (launched),
+    `aqr-century-bar-1`, `jkp-bar-1`, `osap-bar-1` (OSAP placebos as an empirical null),
+    `policy-text-1` (descriptive FOMC statement/minutes calendar by real release joined to the
+    surprises; feeds `fed-text-tone`). Fetch-list items 9 and 10 accepted for the CoS browser
+    agent. SEC EDGAR bulk fundamentals **unparked**: the lane's "contact.toml missing" was wrong;
+    the file exists in the private folder, but the main clone's `private_dir` is relative to the
+    main clone and a lane worktree's `local.toml` needs an absolute `private_dir`.
+  - Review (2026-12-08): terms re-read for AQR, Figshare/BSV, JKP, OSAP, CFTC; found terms for
+    SF Fed (Site Policies) and EPU (CC BY 4.0); none for global-q, only "All rights reserved"
+    for the Philadelphia Fed. No folder to delete.
+  - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
+    Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
+    replication packages one by one, JKP daily all-factor file (570 MB).
 
 ## Lane queue (each from `main`)
 
