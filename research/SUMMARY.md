@@ -2192,44 +2192,50 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
-  3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
+  3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #391): this summary (summary-27, #404) and,
-  not folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1, adopted in
-  principle), #388 regime-null-4 (K and a gating regime flag for 2009-step doses), #392 tally-5 (DK-lag-robust IR map; W64, R64, W74, R53 in the IR tally), #394
-  wide-62 (W103, W104), #395 eng-runner-1 (P9 out, bill rate from the Treasury), #396
-  eng-ownvol-1 (`own_vol_70`'s fixed-70% stretch), #397 halving-score-1 (the halving window's
-  forward score), #398 data-exit-1 (a licensed data path off Yahoo), #399 p1-bonds-1, #401
-  data-wide-3, #402 data-value-1 and #403 eng-divwire-1 (the distribution check in the daily
-  run, the TLT correction path).
+- Open at the time of writing (2026-12-08, after #434): this summary (summary-28, #440), #425
+  data-audit-1 (downloaded data off the tree, a proposal and a guard test), #427 data-exit-2
+  (a private record mode for the P2 feed) and #436 (a survey of long real-time non-price
+  inputs). #337-#439 are merged and folded, except #425, #427 and #436 (open) and #398 and #435
+  (closed unmerged; their copies #430 and #439 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
   passes both of tally-2's failed checks and a joint JST W38 / W39 draw (tally-2), why rule X
   costs a fast book on short histories and a DGP where returns co-move with volatility
-  (rulec-speed-1); added by summary-26: an ALFRED (as-known) rerun of W96 (wide-58), why W93's
+  (rulec-speed-1); added by summary-26: an as-known rerun of W96 (wide-58), why W93's
   real dose has a wider t than synthetic step doses and the same check for monthly step doses
-  (step-dose-1), W64 / R64 / W74 / R53 in the bond tally (tally-3, on the IR yardstick per
-  tally-4), a DK-lag-robust IR map (tally-4), why a noisy expanding k costs Sharpe (rulec-speed-2;
-  its trend-DGP follow-up is #386), a robust learned window in the distribution check
-  (eng-divcheck-2; in #384); added by summary-27: K or a cheaper gating flag for 2009-step
-  doses (regime-null-3; running as #388), a cheap "order beyond a year" check of the real
-  rule-C gap (trend-dgp-1, low priority; the explanation line is otherwise closed), a surrogate
-  family local in time and a second union stream for W53 / W54 (tally-joint-1), "nth weekday"
-  payers modelled as anchor offsets in the distribution check (eng-divcheck-3), writers' dates
-  tied to their `snaps.py` pins (eng-pins-2); W102's dose from primary BEA tables (wide-61, in
-  the FRED exit); R99, W99's replication (wide-60, needed before W99 counts for anything), and
-  broker-dealer asset growth as a quarterly design (wide-60, optional). #337-#400 are merged and
-  folded except #376, #388, #392 and #394-#399, still open. The desktop lead runs the lanes
-  since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
-  minutes since #346.
+  (step-dose-1), why a noisy expanding k costs Sharpe (rulec-speed-2); added by summary-27: a
+  cheap "order beyond a year" check of the real rule-C gap (trend-dgp-1, low priority; the
+  explanation line is otherwise closed), a surrogate family local in time and a second union
+  stream for W53 / W54 (tally-joint-1), "nth weekday" payers modelled as anchor offsets in the
+  distribution check (eng-divcheck-3), writers' dates tied to their `snaps.py` pins
+  (eng-pins-2), W102's dose from primary BEA tables (wide-61), broker-dealer asset growth as a
+  quarterly design (wide-60, optional); added by summary-28: a cross-country joint-resampling
+  null for p1-bonds-1 (first) and the same card on P1's corporate and railway bonds; the
+  stale-price check of the P1 equity index, then own-vol on the P1 equity pool (p1-stocks-1);
+  rule (b) sized on the 1-month-outcome designs (regime-null-5); tally-joint-1's J3s8 fallback
+  re-run with the corrected W41n draws (tally-6); the alpha-form calibration against
+  bootstrapped nulls before any alpha-form pass is believed (osap-bar-1); `jkp-bar-1`
+  (deprioritised); the read-side quarantine gate in code for P8 files and P8's names and series
+  ids to ids (fred-exit-1, names-to-ids); BEA series and as-known vintages from allowed routes
+  (fred-resource-1); correlations measured from the cache instead of an assumed rho and the
+  data map in the bar's difference form (data-value-1); `paper-trail`'s stored downloaded bars
+  under the owner's rule 2 (cache-rescue-1; #425, #427 open). Done or dropped this run: R99 (W99
+  dead), K and the gating flag (rule (b) adopted), W64 / R64 / W74 / R53 in the tallies and the
+  DK-lag-robust IR map (tally-5), the P8 exit, the distribution check's wiring and the TLT repair
+  (#403), the tradable trend-plus-styles follow-up (dropped, #424), the German momentum sketch
+  (parked, #437). The desktop lead runs the lanes (`next-steps.md`, "Desktop lead 2026-12-07");
+  CI's limit is 30 minutes since #346.
 - Leads still open: none from the halving family. The halving window's one forward score
   (#137) is spent (halving-score-1, #397): not contradicted, one episode, kill-only; `halving`
   stays failed on train, next unseen window about 2029-10. Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
 - Live: 12 books trade fake money daily, `own_vol_70` included (#135; it holds a fixed 70%
-  until its own sigma exists, about 2027-01, #357). The record is days old: description only.
+  until its own sigma exists, about 2027-01, #357; the reports label that stretch and count its
+  record from the first active sigma, #396). The record is days old: description only.
 
 ## Decisions
 
@@ -2244,19 +2250,21 @@ target aimed at 70% held 61% on average, grew 13.8% a year with a worst loss of 
 None of the rows is a proven edge.
 
 Needs the owner's hands: one list near the top of `next-steps.md` ("## Needs the owner's
-hands"). Since 2026-12-07 the agents decide everything technical, the daily runner included
-(owner's "Who decides", `docs/DECISIONS.md`), so the former "Open decisions for the owner" are
-agent items, each kept in `next-steps.md` with its full text: P9 out and the bill rate from
-the Treasury with H.15 as fallback (eng-runner-1, #395); the Yahoo exit design for prices,
-distributions and hourly bars (data-exit-1); the FRED / ALFRED exit (queued); the distribution
-check wired in as a warning plus the TLT 2026-12-01 repair (queued; former item (e), #384 for
-its blind spots); `own_vol_70`'s fixed-70% stretch labelled and its forward record counted from
-the first active month (eng-ownvol-1, #396); variance-null-1 proposal (d) not adopted; the
-lead's counting calls stand. Owner data rulings of 2026-12-07 (`docs/DECISIONS.md`): P1
-data may be used for rule tests as non-commercial research (raw files never committed, P1
-cited); the contact for SEC EDGAR and BLS is a project address kept in the private folder
-(`insider-tell` and `strike-idleness` unparked); sites that refuse scripts are fetched by the
-CoS browser agent where the terms allow.
+hands"), two entries: a GitHub admin setting (stop deleting merged head branches) and, only when
+the lead says so, the private market-data account and its two Actions secrets (P2; the dormant
+path is merged as #430, and its secrets must not be set before the licence fix for published
+state lands). Since 2026-12-07 the agents decide everything technical, the daily runner
+included (owner's "Who decides", `docs/DECISIONS.md`); the former owner items are agent items,
+each kept in `next-steps.md` with its full text. Done this run: P9 out and the bill rate from
+the Treasury with H.15 as fallback (#395); the P8 exit and re-sourcing (#406, #414); the
+distribution check wired in as a warning plus the TLT 2026-12-01 repair (#403); `own_vol_70`'s
+fixed-70% stretch labelled (#396); the dormant P2 path (#430). Data rules: the owner's rulings
+of 2026-12-07 (P1 usable for non-commercial research with raw files never committed; a project
+contact kept in the private folder for hosts that require one; sites that refuse scripts
+fetched by the CoS browser agent where the terms allow) and of 2026-12-08 (never delete
+downloaded data; downloaded data never on GitHub in any form; private sources named only by id
+with a plain-words label; summarised in the 2026-12-08 verdicts above). Rule (b) and the F1
+waiver for information classes are in `docs/DECISIONS.md` (2026-12-08).
 
 ## Where to read more
 
@@ -2291,10 +2299,20 @@ CoS browser agent where the terms allow.
   `rulec-speed-1.md`, `wide-57.md`, `tally-2.md`, `shift-wave-4.md`, `wide-58.md`,
   `step-dose-1.md`, `tally-3.md`, `rulec-speed-2.md`, `tally-4.md`, `wide-59.md`,
   `regime-null-3.md`, `trend-dgp-1.md`, `tally-joint-1.md`, `wide-61.md`,
-  `wide-60.md`,
+  `wide-60.md`; 2026-12-08: `tally-5.md`, `regime-null-4.md`, `wide-62.md`,
+  `halving-score-1.md`, `p1-bonds-1.md`, `data-wide-3.md`, `data-value-1.md`, `r99-1.md`,
+  `fred-exit-1.md`, `rail-2.md`, `inputs-map-1.md`, `tally-6.md`, `policy-surprise-1.md`,
+  `money-growth-1.md`, `insider-tell-1.md`, `strike-idleness-1.md`, `fred-resource-1.md`,
+  `p1-stocks-1.md`, `bsv-bar-1.md`, `eng-latecron-1.md`, `policy-surprise-2.md`,
+  `osap-bar-1.md`, `fed-text-1.md`, `aqr-century-bar-1.md`, `regime-null-5.md`,
+  `news-uncertainty-1.md`, `bsv-turnover-1.md`, `r111-1.md`, `data-hunt-check-1.md`,
+  `german-lit-1.md`, `german-audit-1.md`, `data-wide-4.md`, `eng-stepflag-1.md`,
+  `eng-register-n.md`; the superseding count in `gate-null.md` ("Current counts (recount-1,
+  2026-12-08)", #429);
   `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
-  #257, #264, #283, #346, #366, #368, #377, #384, #393; who decides and the owner's data rulings
+  #257, #264, #283, #346, #366, #368, #377, #384, #393, #376, #395, #396, #403, #426, #430,
+  #433, #434, #439; who decides and the owner's data rulings
   in #400 (`docs/DECISIONS.md`).
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
