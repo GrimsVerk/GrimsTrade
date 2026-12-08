@@ -1,7 +1,7 @@
 """eu-8: idle cash earning a money-market rate (step 1) for the small coin-free euro book
 (cards/eu-8.md).
 
-    uv run python research/lib/eu8.py fetch                            # ECB rates, keyless
+    uv run python research/lib/eu8.py fetch                            # refused: Tier 1 host
     uv run --with numpy --with xlrd python research/lib/eu8.py check   # plumbing: no number
     uv run --with numpy --with xlrd python research/lib/eu8.py cash    # step 1: 16 rows
 
@@ -65,10 +65,22 @@ RateFn = Callable[[date], float]  # daily rate (already divided by the day count
 # ---- the rates ----
 
 
+# The ECB data API host is Tier 1 (its robots.txt names Claude agents): `fetch` refuses before any
+# folder or request (research/lib/tier1.py, guards-2); the held files stay where they are.
+ECB_HAND = (
+    "the two SDMX csvdata files of ECB_FILES (EONIA monthly average, EUR STR), saved under "
+    "<cache root>/<a new dated folder> with a sha256 manifest, and ECB_PIN pointed at it."
+)
+
+
 def fetch() -> None:
+    from tier1 import refuse, refuse_fetch
+
+    refuse_fetch(next(iter(ECB_FILES.values())), ECB_HAND)
     out = long_bond.cache_root() / ECB_DIR
     out.mkdir(parents=True, exist_ok=True)
     for name, url in ECB_FILES.items():
+        refuse(url, ECB_HAND)
         subprocess.run(["curl", "-sf", "-o", str(out / name), url], check=True)
         print("saved", out / name, flush=True)
 
