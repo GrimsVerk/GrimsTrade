@@ -130,7 +130,9 @@ def _pages(url: str, get: Get, field: str) -> list[Any]:
         if not isinstance(payload, dict):
             raise ValueError(f"{NAME}: the answer is not an object")
         if "message" in payload and field not in payload:  # the error shape
-            raise ValueError(f"{NAME}: {str(payload['message'])[:200]}")
+            # Not echoed (review-444): the vendor's own text may name it or link its site, and
+            # problem lines and the Actions log are public.
+            raise ValueError(f"{NAME}: the source answered with an error (its text not shown)")
         items = payload.get(field)
         if isinstance(items, dict):  # distributions: {kind: [...]}
             items = [x for group in items.values() for x in group]
