@@ -58,6 +58,7 @@ cached NBER chapter page, no network); most wanted first.
    Why: rail-1 (#242) ran no rule because the cached m11005a is Macaulay's smoothed curve; the
    raw index is the only unspent pre-1871 US stock series (Lane queue 3(c), own-vol's clean
    independent stock data, 8(b)). Low value (about 14 years of one market). Parked until there.
+   FETCHED 2026-12-07 (manual-2026-12-07/nber/); used by rail-2 (#407).
 2. `nber/` NBER Macrohistory m13033a, US long-term government bond yield 1919-1944. URLs:
    `https://data.nber.org/databases/macrohistory/rectdata/13/m13033a.dat` and
    `https://data.nber.org/databases/macrohistory/rectdata/13/docs/m13033a.txt`. Save as
@@ -108,6 +109,22 @@ cached NBER chapter page, no network); most wanted first.
    `oecd-mei-share-prices.csv` (CC BY 4.0). Why: reversal-3rd-1's WIDER follow-up (a wider
    emerging-market sample, 47 countries from the 1950s; `next-steps.md`, low priority, "only if
    wanted"). Last priority.
+
+9. `goyal-welch/` Goyal-Welch(-Zafirov) equity premium predictor data up to 2025, from Amit
+   Goyal's site (`https://sites.google.com/view/agoyal145`, entry "A Comprehensive 2022 Look at
+   the Empirical Performance of Equity Premium Prediction"): the "zipped csv" file (Google Drive
+   id `1hBmVsCIzhVyzmt0FFno2oT-9aEcRVj1g`) and the "excel" file with all data up to 2025
+   (Google Sheets id `17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1`, File > Download > xlsx). Save under
+   their own names. Why: monthly US predictors 1871- (dividend and earnings yields, bill and
+   bond yields, credit spreads, inflation, variance), the standard century predictor set;
+   scripts may not fetch it (downloads go through `drive.usercontent.google.com`, robots.txt
+   `Disallow: /`; data-wide-3). No lane carded yet: low priority.
+10. `ici/` ICI fund flow statistics: the weekly "Estimated Long-Term Mutual Fund Flows" and
+   "ETF net issuance" history files and the monthly "Trends in Mutual Fund Investing" history
+   (`https://www.ici.org/research/stats`), saved under their own names; read the site's terms
+   first. For first-published values (the lead's rule) also save the archived weekly releases
+   as far back as the site keeps them. Why: positioning and flows, a new input kind the owner
+   asked for (data-wide-3); `www.ici.org` answers 403 to scripts. No lane carded yet.
 
 Dropped (no record needs them; say so if a lane later does):
 - Riksbank Historical Monetary Statistics of Sweden (stocks and bonds, exchange rates
@@ -1807,6 +1824,73 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     is decided (DECISIONS 2026-12-07); drop it from the owner list when folding #396, and word
     the start as "from its first decision with an active sigma" (SUMMARY now says "first active
     month"; the two coincide in normal running, DECISIONS gives why the first decision is used).
+- DONE money-growth-1 (WIDER, PR #411; `research/money-growth-1.md`): money supply as a gate
+  (owner theme; inputs-map-1 sketch 4; F1 waived by the lead). W106 `money-growth` (US M2 12-month
+  growth minus its previous ten years, as known from the Philadelphia Fed real-time vintages, the
+  Board's H.6 numbers; French Mkt-RF of m+2; predicted b > 0): t +0.08, ranks 10/41 shifted and
+  25/41 IAAFT: FAIL. R106 (JST broad money, 15 countries other than the US, outcome t+2): t -1.09,
+  wrong sign, rank 32/41: clean kill. Real time cannot reach the sketch's 1959-1993 gating years
+  (first usable vintage 1973Q1); those years are shown cells only. No FRED / ALFRED file
+  (fred-exit-1); download 0.72 MB. Card's counting: W106 new, R106 no gate (reviewer options
+  W99's or W51's).
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): the
+    Philadelphia Fed Real-Time Data Set is an allowed vintage source (its own product under its
+    own terms, "may be used for informational, educational, and research purposes only"; not
+    FRED content); W106 counted new (money growth as a priced liquidity state; distinct from
+    W99's bank-portfolio composition and W51's credit cycles); R106 counts as one gate, as R64
+    and R99. On main after #405 (R99; 137 / 103): 138 mechanisms, 29 tested by a strategy, 105
+    gates, six kill-only passes, all six killed by their replications, bar 0.10 / 138 = 0.00072
+    (add #410's gate if it merges first).
+  - No follow-up in this class (other aggregates, windows, deflators: do not redo). Post hoc only,
+    noted, not queued: JST cells lean to the inflation-proxy sign (bond outcome t -2.17).
+
+- DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
+  `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
+  `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
+  `results/data-wide-3.md`. Price sets: Baltussen-Swinkels-van Vliet global factor premiums
+  (30 series monthly 1800-2016, CC BY 4.0, commercial use needs consent), JKP global factors
+  (153 factors x 71 countries, 95 country markets, 1926-2025, CC BY-NC 4.0), OSAP (212 US
+  predictors monthly and daily 1926-2025 + 114 placebos, CC BY 4.0), AQR (Century of Factor
+  Premia 1926-, VME, HML Devil and BAB daily), q5 factors. New input kinds: FOMC calendars
+  (statement and minutes dates with real release labels), ECB speeches 1997-, Bauer-Swanson
+  and USMPD policy surprises, ECB EA-MPD, Kim-Wright and TIPS curves, Livingston 1946-, NY Fed
+  SCE 2013-, SF Fed news sentiment 1980-, EPU/EMV, CFTC disaggregated COT 2006-, Japan MOF
+  weekly flows 2005-, BIS credit / debt service / credit gaps / global liquidity. Not found: a
+  free source of single stocks with delistings or instrument-level futures. Matches
+  data-value-1's order (D2 century multi-asset first: BSV, AQR Century). Counts unchanged.
+  - Proposed first lanes (card first; the lead decides): `bsv-bar-1`, `jkp-bar-1`,
+    `osap-bar-1`, `aqr-century-bar-1`: each tests the published premia on its long or broad
+    sample against `tsmom12` at the bar, including "does any combination clear it net of
+    costs"; expect cleaner negatives, not a pass (#170). `policy-text-1` (descriptive): a
+    real-release-date calendar of FOMC statements and minutes joined to the USMPD and
+    Bauer-Swanson surprises.
+  - Browser: Goyal-Welch predictors and ICI flows added to "Fetch list for the CoS browser
+    agent" (items 9-10).
+  - Lead's calls (2026-12-08): lanes accepted in this order: `bsv-bar-1` (launched),
+    `aqr-century-bar-1`, `jkp-bar-1`, `osap-bar-1` (OSAP placebos as an empirical null),
+    `policy-text-1` (descriptive FOMC statement/minutes calendar by real release joined to the
+    surprises; feeds `fed-text-tone`). Fetch-list items 9 and 10 accepted for the CoS browser
+    agent. SEC EDGAR bulk fundamentals **unparked**: the lane's "contact.toml missing" was wrong;
+    the file exists in the private folder, but the main clone's `private_dir` is relative to the
+    main clone and a lane worktree's `local.toml` needs an absolute `private_dir`.
+  - Review (2026-12-08): terms re-read for AQR, Figshare/BSV, JKP, OSAP, CFTC; found terms for
+    SF Fed (Site Policies) and EPU (CC BY 4.0); none for global-q, only "All rights reserved"
+    for the Philadelphia Fed. No folder to delete.
+  - Follow-ups (WIDER): JPX investor-type flows, Cleveland Fed expectations,
+    Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
+    replication packages one by one, JKP daily all-factor file (570 MB).
+
+- DONE rail-2 (DEEPER, Lane queue 3(c), PR #407; `research/rail-2.md`): rail-1's carded tests
+  (#242) run as written on the RAW NBER railroad index m11005 (hand download, pinned
+  `snaps.MANUAL_NBER_PIN`; FIRST_YM 1857-01 from the NBER doc; addendum `cards/rail-2.md` before
+  any number). Raw file not smoothed: lag-1 acf +0.240 (166 pairs), lag-2 -0.063, sd 0.041
+  (m11005a: +0.961). Insurance: **Too few falls** (one 25% fall 1858-1870, 1864-04 to 1865-04,
+  lost less: I +14, S +0.46; p_rot 0.295, p_AR 0.560). Own-vol: **P4+ not confirmed, not
+  contradicted** (D -0.002, SE 0.019, upper +0.029; P4 -0.007/0.021). Pooled pre-1871 count
+  (description) 8 of 8. The 1857 panic (at least 39%) lies inside the 12-month warm-up, not
+  scored. Counting proposal: no new mechanism, no gate (the card's own rules); counts unchanged.
+  - Follow-ups: none needed. DEEPER only if a weighted 1855-1857 US stock series appears (to
+    score the 1857 panic); the independent pre-1927 own-vol pool is spent.
 
 ## Lane queue (each from `main`)
 
@@ -1834,7 +1918,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    hand to `<cache_root>/e4-indep-1/nber/m11005.dat` (+ `docs/m11005.txt`), then
    `research/lib/rail1.py` runs the carded tests as is (`research/rail-1.md`); first set
    `FIRST_YM` from `docs/m11005.txt` (the raw file starts 1855, Schwert's series 1857). Low
-   value: about 14 years of one market, "too few falls" expected.
+   value: about 14 years of one market, "too few falls" expected. DONE rail-2 (#407): raw file
+   fetched by hand; insurance Too few falls (1 fall), own-vol P4+ not confirmed, not contradicted.
 4. WIDER next: further fields per wide-21..24 conventions (events dated as the market could
    know them; robots.txt read before the first fetch; crawl delays kept); `crackdown-shock`
    (wide-23 C2) needs a hindsight-free dated list first. `strike-idleness` (still not
