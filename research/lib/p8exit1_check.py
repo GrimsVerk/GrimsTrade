@@ -22,17 +22,50 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 import fedh15  # noqa: E402
-from snaps import DATA_LONG3_P8V_PIN, P8_DGS10_PIN, PARKED_GATES_P8_PIN  # noqa: E402
+from snaps import DATA_LONG3_P8V_PIN, PARKED_GATES_P8_PIN, p8path  # noqa: E402
 
 H15_SNAP = "2026-12-08"
-API = P8_DGS10_PIN.replace("DGS10", "{sid}")  # P8 API copies of 2026-11-13 (backfill)
+API = p8path("<P8>/api/latest/{sid}/2026-11-13.json")  # P8 API copies of 2026-11-13 (backfill)
 LONG3 = DATA_LONG3_P8V_PIN + "/{sid}.csv"  # P8 vintage 2025-11-10 (data-long-3)
 PG = PARKED_GATES_P8_PIN + "/{sid}.csv"  # P8 graph CSV copies (parked-gates-1)
 PAIRS = [
-    (API, ["DGS10", "DGS2", "DGS30", "DGS3MO", "DFF"]),
-    (LONG3, ["DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30", "DTB3"]),
-    (LONG3, ["GS1", "GS2", "GS5", "GS7", "GS10", "GS20", "GS30", "TB3MS"]),
-    (PG, ["DGS10"]),
+    (
+        API,
+        [
+            "H.15 RIFLGFCY10_N.B",
+            "H.15 RIFLGFCY02_N.B",
+            "H.15 RIFLGFCY30_N.B",
+            "H.15 RIFLGFCM03_N.B",
+            "H.15 RIFSPFF_N.D",
+        ],
+    ),
+    (
+        LONG3,
+        [
+            "H.15 RIFLGFCY01_N.B",
+            "H.15 RIFLGFCY02_N.B",
+            "H.15 RIFLGFCY05_N.B",
+            "H.15 RIFLGFCY07_N.B",
+            "H.15 RIFLGFCY10_N.B",
+            "H.15 RIFLGFCY20_N.B",
+            "H.15 RIFLGFCY30_N.B",
+            "H.15 RIFSGFSM03_N.B",
+        ],
+    ),
+    (
+        LONG3,
+        [
+            "H.15 RIFLGFCY01_N.M",
+            "H.15 RIFLGFCY02_N.M",
+            "H.15 RIFLGFCY05_N.M",
+            "H.15 RIFLGFCY07_N.M",
+            "H.15 RIFLGFCY10_N.M",
+            "H.15 RIFLGFCY20_N.M",
+            "H.15 RIFLGFCY30_N.M",
+            "H.15 RIFSGFSM03_N.M",
+        ],
+    ),
+    (PG, ["H.15 RIFLGFCY10_N.B"]),
 ]
 
 
@@ -72,7 +105,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     for pattern, ids in PAIRS:
         h15 = fedh15.load(root, H15_SNAP, ids)
         for sid in ids:
-            p8 = read_p8(root / pattern.format(sid=sid))
+            p8 = read_p8(root / p8path(pattern.format(sid=sid)))
             n, fo, ho, mx = compare(p8, h15[sid])
             print(
                 f"| `{pattern.split('/')[0]}` | {sid} | {fedh15.P8_TO_H15[sid]} | {min(p8)} | "

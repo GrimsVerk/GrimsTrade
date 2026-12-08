@@ -2206,7 +2206,7 @@
    "working": false,
    "refs": [
     {
-     "name": "PPIACO all commodities",
+     "name": "BLS WPU00000000 all commodities",
      "point": true,
      "c0": 0.271,
      "lead": 0.4989,
@@ -2292,7 +2292,7 @@
    "working": false,
    "refs": [
     {
-     "name": "PPIACO all commodities",
+     "name": "BLS WPU00000000 all commodities",
      "point": true,
      "c0": 0.2456,
      "lead": 0.4756,
@@ -2611,7 +2611,7 @@
    "working": false,
    "refs": [
     {
-     "name": "PPIACO all commodities",
+     "name": "BLS WPU00000000 all commodities",
      "point": true,
      "c0": 0.034,
      "lead": 0.0932,
@@ -2694,7 +2694,7 @@
    "working": false,
    "refs": [
     {
-     "name": "PPIACO all commodities",
+     "name": "BLS WPU00000000 all commodities",
      "point": true,
      "c0": 0.0295,
      "lead": 0.0771,
@@ -2992,7 +2992,7 @@
    "flags": [
     "3a"
    ],
-   "note": "P8 vintage DGS2 month-end"
+   "note": "P8 vintage H.15 RIFLGFCY02_N.B month-end"
   },
   {
    "group": "data-long-3",
@@ -3029,7 +3029,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DGS5 month-end"
+   "note": "P8 vintage H.15 RIFLGFCY05_N.B month-end"
   },
   {
    "group": "data-long-3",
@@ -3066,7 +3066,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DGS10 month-end"
+   "note": "P8 vintage H.15 RIFLGFCY10_N.B month-end"
   },
   {
    "group": "data-long-3",
@@ -3103,7 +3103,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DGS30 month-end"
+   "note": "P8 vintage H.15 RIFLGFCY30_N.B month-end"
   },
   {
    "group": "data-long-3",
@@ -3152,7 +3152,7 @@
     "3a",
     "3b"
    ],
-   "note": "P8 vintage GS10 (monthly average); averaged"
+   "note": "P8 vintage H.15 RIFLGFCY10_N.M (monthly average); averaged"
   },
   {
    "group": "data-long-3",
@@ -3538,7 +3538,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXJPUS"
+   "note": "P8 vintage H.10 RXI_N.B.JA"
   },
   {
    "group": "data-long-3",
@@ -3575,7 +3575,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXUSUK"
+   "note": "P8 vintage H.10 RXI$US_N.B.UK"
   },
   {
    "group": "data-long-3",
@@ -3612,7 +3612,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXSZUS"
+   "note": "P8 vintage H.10 RXI_N.B.SZ"
   },
   {
    "group": "data-long-3",
@@ -3649,7 +3649,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXCAUS"
+   "note": "P8 vintage H.10 RXI_N.B.CA"
   },
   {
    "group": "data-long-3",
@@ -3688,7 +3688,7 @@
    "flags": [
     "3a"
    ],
-   "note": "P8 vintage EXGEUS+DEXUSEU; averaged"
+   "note": "P8 vintage G.5 monthly German mark rate (P8 copy)+H.10 RXI$US_N.B.EU; averaged"
   },
   {
    "group": "data-long-3",
@@ -3725,7 +3725,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXUSAL"
+   "note": "P8 vintage H.10 RXI$US_N.B.AL"
   },
   {
    "group": "data-long-3",
@@ -3762,7 +3762,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXUSNZ"
+   "note": "P8 vintage H.10 RXI$US_N.B.NZ"
   },
   {
    "group": "data-long-3",
@@ -3799,7 +3799,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXSDUS"
+   "note": "P8 vintage H.10 RXI_N.B.SD"
   },
   {
    "group": "data-long-3",
@@ -3836,7 +3836,7 @@
    "refs": [],
    "class": "raw",
    "flags": [],
-   "note": "P8 vintage DEXNOUS"
+   "note": "P8 vintage H.10 RXI_N.B.NO"
   },
   {
    "group": "data-long-3",
@@ -3878,7 +3878,7 @@
     "2",
     "3a"
    ],
-   "note": "P8 vintage PPIACO (BLS PPI)"
+   "note": "P8 vintage BLS WPU00000000 (BLS PPI)"
   },
   {
    "group": "data-long-3",
@@ -4356,11 +4356,11 @@
    "flags": [
     "2"
    ],
-   "note": "P8 vintage WTISPLC; averaged"
+   "note": "P8 vintage spliced monthly WTI spot price (P8 copy); averaged"
   },
   {
    "group": "PPI",
-   "series": "PPIACO all commodities",
+   "series": "BLS WPU00000000 all commodities",
    "freq": "M",
    "kind": "price",
    "period": "1913-",
@@ -4402,7 +4402,7 @@
   },
   {
    "group": "P8 vintage",
-   "series": "DCOILWTICO WTI daily",
+   "series": "EIA RWTC WTI daily",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -4439,7 +4439,7 @@
   },
   {
    "group": "P8 vintage",
-   "series": "DGS10 daily (level)",
+   "series": "H.15 RIFLGFCY10_N.B daily (level)",
    "freq": "D",
    "kind": "yield",
    "period": "all",
@@ -4478,7 +4478,7 @@
   },
   {
    "group": "P8 vintage",
-   "series": "DEXJPUS daily (level)",
+   "series": "H.10 RXI_N.B.JA daily (level)",
    "freq": "D",
    "kind": "price",
    "period": "all",
@@ -4517,7 +4517,7 @@
   },
   {
    "group": "P8 vintage",
-   "series": "DEXUSUK daily (level)",
+   "series": "H.10 RXI$US_N.B.UK daily (level)",
    "freq": "D",
    "kind": "price",
    "period": "all",

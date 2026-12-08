@@ -37,7 +37,7 @@ scales {6, 8, 10, 12, 15, 20, 24, 30}, slope of ln F on ln s, as `wide35.dfa_alp
   index = 0 mod s (y * 12 + month - 1), fully inside the window; most boxes then stay the same
   from one month to the next.
 
-Doses built from each a exactly as in the gates: W60 (US, P8 vintage CPIAUCNS, `wide35`): D =
+Doses built from each a exactly as in the gates: W60 (US, P8 vintage BLS CUUR0000SA0, `wide35`): D =
 a - mean over m-60 .. m-1. W63 (7 countries, BIS CPI, `inflmemxc1`): stale rule, own detrend,
 demeaned across JP, GB, CH, CA, DE, SE, NO by month.
 

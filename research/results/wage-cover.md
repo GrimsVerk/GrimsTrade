@@ -4,7 +4,7 @@ Code `research/lib/wide58.py`, one real run. Inputs under `<cache>/wide-58/` (do
 
 ## Dry run (as pushed before the real run)
 
-- P8 A576RC1 / PCE months 1959-01 .. 2025-08 (800); French Mkt-RF to 2025-10
+- P8 BEA A576RC / BEA DPCERC monthly months 1959-01 .. 2025-08 (800); French Mkt-RF to 2025-10
 - dose 1969-01 .. 2025-08: 680 periods, gaps > 1 0; SD 0.0280; on gate rows mean -0.0257, SD 0.0264
 - lag-1 acf 0.960; |end - start| / SD 2.02; surrogate family iaaft; gating True
 - gate rows 577 (1977-08 .. 2025-08); rows with all 40 shifted doses defined 577

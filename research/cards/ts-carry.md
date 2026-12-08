@@ -47,7 +47,7 @@ times returns, a trend slot held only while carry is positive should lose less t
   before they happen).
 - Cash rate: the 13-week T-bill yield, Yahoo `^IRX` (cached as `IRX`, from 1960), a close on
   day x used from x + 1 (protocol, "Macro tests").
-- 10-year yield: P8 `DGS10` (cached snapshot, from 1962), used from x + 1.
+- 10-year yield: P8 `H.15 RIFLGFCY10_N.B` (cached snapshot, from 1962), used from x + 1.
 - S&P 500 index (out-of-universe only): Shiller's monthly S&P dividends (`ie_data.xls`, cached
   2026-11-12; annual dividend rate), the value for month m used from the first day of month m + 4
   (Shiller's dividends come from quarterly reports; three months' lag is my conservative
@@ -57,7 +57,7 @@ times returns, a trend slot held only while carry is positive should lose less t
 
 - Equity funds (SPY, QQQ; IWM, EFA, EEM, VNQ; the S&P 500 index): trailing dividend yield minus
   the bill yield. EFA and EEM use the US bill (R6 uses each country's rate; accepted).
-- Bond funds (TLT; IEF, LQD): DGS10 minus the bill yield (R6's slope term; the roll-down needs a
+- Bond funds (TLT; IEF, LQD): H.15 RIFLGFCY10_N.B minus the bill yield (R6's slope term; the roll-down needs a
   9-year yield we do not have, and is positive whenever the curve slopes up, so it rarely
   changes the sign). LQD's credit spread is ignored (accepted).
 - GLD, DBC, SLV, coins: no carry is measurable from spot data (commodity carry needs the futures

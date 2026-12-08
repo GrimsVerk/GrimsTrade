@@ -30,7 +30,7 @@ Also, before this card: one 100-sim group each of M77, D88 and M44 cell G on a t
 (1) to time the run (18, 13 and 8 s; output discarded).
 
 P8 retirement (p8-exit-1, lane rules 01:00 UTC): no P8-origin file is read. M48 (W48's
-rows, P8 INVCMRMTSPL) is **not re-run (P8 retired)**; its regime-null-4 numbers stand as
+rows, P8 BEA real manufacturing and trade inventories (P8 copy)) is **not re-run (P8 retired)**; its regime-null-4 numbers stand as
 recorded and enter the rule as recorded (section 4). Inputs here: Philadelphia Fed RTDSM (ruled open, CoS 05:42 UTC) and
 French factors (M44), FDIC (M49), CFTC TFF and the cached Yahoo SPY file read as it is (D88; no
 request to any Yahoo host), NOAA nClimDiv and French industries (M43), EIA (M72), BLS CES json

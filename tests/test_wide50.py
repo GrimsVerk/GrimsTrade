@@ -109,4 +109,4 @@ def test_gate_rows_and_fetch_targets() -> None:
     assert w.ROWS[1] - w.ROWS[0] + 1 == 543
     assert w.ym(w.DOSE_FIRST) == "1970-12"
     assert wf.PHIL_URL.format(name=wf.PHIL_FILES[0]).endswith("/xlsx/cumMvMd.xlsx")
-    assert wf.P8_IDS == ("CUMFNS", "TCU")
+    assert wf.P8_IDS == ("G.17 CAPUTL.B00004.S", "G.17 CAPUTL.B50001.S")

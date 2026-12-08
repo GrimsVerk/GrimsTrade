@@ -3,7 +3,7 @@
 Research run wide-35, 2026-12-02 (WIDER lane, from about 18:00 UTC). Branch `wide-35` (from
 `main` 6c20f95), PR into `main`. Research only: fake money, keyless public data, no change to the
 gym, the daily runner or the live strategies. Train only: no return after 2025-10 and no data
-release dated after 2025-11-30 is used, except W61's `ICSA`, the 2026-12-02 vintage (seasonal
+release dated after 2025-11-30 is used, except W61's `ETA 539 initial claims SA`, the 2026-12-02 vintage (seasonal
 factors revised in spring 2026); see Step 4.
 
 Task (run lead): bring in hypotheses from other fields (ecology, physics, epidemiology,
@@ -68,8 +68,8 @@ phase or IAAFT by the end-mismatch test; the rule section governs (phase, |end -
 
 ### Data
 
-No new download, so no new host: `CPIAUCNS` (data-long-4's P8 vintage 2025-11-10) and
-`DGS10` (data-long-3's), French factors (2026-11-12). The NSA CPI-U is not revised, so the
+No new download, so no new host: `BLS CUUR0000SA0` (data-long-4's P8 vintage 2025-11-10) and
+`H.15 RIFLGFCY10_N.B` (data-long-3's), French factors (2026-11-12). The NSA CPI-U is not revised, so the
 latest vintage is the as-known value; CPI for m is used from the end of m+1.
 
 **Smoothing screen** (`smoothscreen1` on monthly log CPI levels): `smoothed` in 1962-1979 (flags
@@ -138,15 +138,15 @@ more offline tests pushed before the first run (145ec87). Result:
 ### Data
 
 One new keyless download (host P8's host, robots.txt read first: all robots
-allowed, crawl delay 1 s; two files 2 s apart): `ICSA` and `ICNSA` P8's graph CSV, 112,586
-bytes in all, cached under `wide-35/<P8>/2026-12-02/` (hashes on the card). `ICNSA` was not used
-(the card names why). `ICSA` is the 2026-12-02 vintage, not as-known for any row: each week's seasonally adjusted value uses factors re-estimated up to five years after the week, and the spring-2026 revision (after the 2025-11-30 cut) rewrote about 2021-2025. This departs from `protocol.md`'s macro rule (revised series from P8 vintages); the gate fails, so it cannot have produced a pass. A post-review check on the unrevised `ICNSA` with a past-only seasonal adjustment is shown in Step 4. **Smoothing screen** on weekly log ICSA levels: `raw` in
+allowed, crawl delay 1 s; two files 2 s apart): `ETA 539 initial claims SA` and `ETA 539 initial claims NSA` P8's graph CSV, 112,586
+bytes in all, cached under `wide-35/<P8>/2026-12-02/` (hashes on the card). `ETA 539 initial claims NSA` was not used
+(the card names why). `ETA 539 initial claims SA` is the 2026-12-02 vintage, not as-known for any row: each week's seasonally adjusted value uses factors re-estimated up to five years after the week, and the spring-2026 revision (after the 2025-11-30 cut) rewrote about 2021-2025. This departs from `protocol.md`'s macro rule (revised series from P8 vintages); the gate fails, so it cannot have produced a pass. A post-review check on the unrevised `ETA 539 initial claims NSA` with a past-only seasonal adjustment is shown in Step 4. **Smoothing screen** on weekly log ETA 539 initial claims SA levels: `raw` in
 all four periods (acf1 of weekly changes -0.32, -0.21, -0.20 in 1967-2019; +0.32 in 2020-2025,
 VR6 1.50, the pandemic jump and its decay, still `raw` by the card thresholds).
 
 ### Dry run (counts only)
 
-ICSA weeks 1967-01-07 .. 2025-10-25 (3,069); dose 1972-12 .. 2025-09 (634 months, contiguous);
+ETA 539 initial claims SA weeks 1967-01-07 .. 2025-10-25 (3,069); dose 1972-12 .. 2025-09 (634 months, contiguous);
 gate rows 405; lag-1 acf 0.866; |end - start| / SD 1.66, so IAAFT surrogates gate; AC1 S(m) on
 the gate rows mean 0.49, SD 0.19.
 
@@ -175,16 +175,16 @@ phase SD 1.23. The gate's t is inside both nulls.
 Reading (no rule): a weak positive slope, stable across halves and without the pandemic years,
 and the variance reading points the same way; none of it is near the bar. In the premium reading
 nothing distinguishes slow recovery of layoffs from noise at a twelve-month horizon; in the crash
-reading (not gated) the sign is wrong on `ICSA`, so the record gives no support to critical
+reading (not gated) the sign is wrong on `ETA 539 initial claims SA`, so the record gives no support to critical
 slowing down as a warning for the US market either.
 
 **Post-review checks (shown, not gating; `research/lib/wide35.py review`)**:
 
-- As-known W61: the same rule on the unrevised `ICNSA` after a past-only seasonal adjustment
+- As-known W61: the same rule on the unrevised `ETA 539 initial claims NSA` after a past-only seasonal adjustment
   (ln x(w) minus the mean over the five previous years of that week's deviation from its
   centred 52-week mean; 52-week years drift about one day a year): b -8.48% per unit, t -1.05,
   405 rows, shifted rank 34 of 41 on t (dose 1978-05 .. 2025-09). The sign flips against
-  `ICSA`'s +0.69: the slope rests on how the seasonal pattern is removed, and neither version is
+  `ETA 539 initial claims SA`'s +0.69: the slope rests on how the seasonal pattern is removed, and neither version is
   near the bar in either direction.
 - W60 rho_k (correlation of D(m) with D(m-k) on the gate rows) at the top shifts: k 25 +0.26,
   k 27 +0.23, k 29 +0.26 (shifted t +2.50, +2.45, +1.70); k 37 and 39 -0.11 (t -2.06, -2.61).
@@ -202,4 +202,4 @@ US equity dose at a twelve-month horizon, either sign.
 
 ## Data size
 
-New downloads this run: 112,586 bytes (`ICSA`, `ICNSA`). Everything else was already cached.
+New downloads this run: 112,586 bytes (`ETA 539 initial claims SA`, `ETA 539 initial claims NSA`). Everything else was already cached.

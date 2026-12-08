@@ -84,7 +84,7 @@ any number of it; the card says "about 01:15", it was committed at 01:07:23 UTC,
 same dose on the 10-year yield over the 40 years before TLT, dose months 1962-01 .. 2002-03,
 483 rows, no outcome month shared with W32.
 
-| Cut (DGS10 change, end of m+1 to end of m+4) | b, bp per PDSI unit (food CPI: % per unit) | t | Rows |
+| Cut (H.15 RIFLGFCY10_N.B change, end of m+1 to end of m+4) | b, bp per PDSI unit (food CPI: % per unit) | t | Rows |
 |---|---:|---:|---:|
 | **R32 gate: 1962-01 .. 2002-03** (predicted > 0) | **-0.32** | **-0.19** | 483 |
 | Same design, 2002-07 .. 2025-06 (W32's years) | +4.36 | +3.01 | 276 |

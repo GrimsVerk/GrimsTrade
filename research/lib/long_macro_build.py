@@ -70,7 +70,7 @@ def policy_rate(area: str) -> Series:
 
 
 def p8v4(sid: str) -> Series:
-    """data-long-4's P8 vintage 2025-11-10. US CPI (CPIAUCNS) comes from BLS since
+    """data-long-4's P8 vintage 2025-11-10. US CPI (BLS CUUR0000SA0) comes from BLS since
     p8-resource-1, cut at the vintage's last month; the third-party series still read the retired
     P8 file (research/p8-resource-1.md)."""
     if sid in lxb.p8sub.COPY_LAST["data-long-4"]:
@@ -228,7 +228,7 @@ def cpi_checks() -> dict[str, Any]:
             else:
                 row["vs_mei_yoy"] = compare(lm.yoy(m), lm.yoy(mei))
         if a == "US":
-            row["vs_bls_yoy"] = compare(lm.yoy(m), lm.yoy(p8v4("CPIAUCNS")))
+            row["vs_bls_yoy"] = compare(lm.yoy(m), lm.yoy(p8v4("BLS CUUR0000SA0")))
         if a in lm.JST_ISO.values():
             ann = cpi(a, annual=True)
             row["vs_jst_yoy"] = compare(_annual_change(ann), _annual_change(jst("cpi", a)))
@@ -343,7 +343,7 @@ def render(res: dict[str, Any]) -> str:
         )
     us = res["cpi"]["US"].get("vs_bls_yoy")
     L.append(
-        f"\nUS against BLS `CPIAUCNS`: 12-month inflation corr {_c(us)}, mean abs gap "
+        f"\nUS against BLS `BLS CUUR0000SA0`: 12-month inflation corr {_c(us)}, mean abs gap "
         f"{_c(us, 'mean_abs_gap', '.3f')} points, n {us['n'] if us else 0}.\n"
     )
     L.append("## Policy rates (BIS)\n")

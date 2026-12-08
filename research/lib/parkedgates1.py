@@ -31,7 +31,7 @@ import parkedgates1_events as ev  # noqa: E402
 import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 
 from grimstrade import cache  # noqa: E402
 
@@ -44,8 +44,8 @@ CLIMDIV = (
     "climdiv-pdsist-v1.0.0-20261105"
 )
 P8 = "https://p8.invalid/graph.csv?id={id}"
-RECV, MV = "BOGZ1FL663067003Q", "BOGZ1LM893064105Q"
-DGS10, FOOD = "DGS10", "CPIUFDSL"  # R32 (cards/parked-gates-1b.md)
+RECV, MV = "Z.1 FL663067003.Q", "Z.1 LM893064105.Q"
+UST10Y, FOOD = "H.15 RIFLGFCY10_N.B", "BLS CUSR0000SAF1"  # R32 (cards/parked-gates-1b.md)
 UA = "Mozilla/5.0 (daily-bar research script)"
 
 Key = Hashable
@@ -77,10 +77,10 @@ def fetch() -> None:
     rel = f"parked-gates-1/climdiv/{SNAP}/climdiv-pdsist-v1.0.0-20261105"
     if not (root / rel).exists():
         cache.write_once(root, rel, _get(CLIMDIV), CLIMDIV)
-    for sid in (RECV, MV, DGS10, FOOD):
+    for sid in (RECV, MV, UST10Y, FOOD):
         rel = p8path(f"parked-gates-1/<P8>/{SNAP}/{sid}.csv")
         if not (root / rel).exists():
-            url = P8.format(id=sid)
+            url = P8.format(id=p8_id(sid))
             cache.write_once(root, rel, _get(url), url)
     print("fetched into", root / "parked-gates-1")
 
@@ -349,7 +349,7 @@ def margin_susceptibles(px: dict[str, e13.Closes]) -> None:
 def replication(px: dict[str, e13.Closes]) -> None:
     pdsi = ev.parse_pdsi(_read(f"climdiv/{SNAP}/climdiv-pdsist-v1.0.0-20261105"), LAST)
     d = ev.drought_dose(pdsi)
-    ye = ev.month_end_values(ev.parse_p8_daily(_read(p8path(f"<P8>/{SNAP}/{DGS10}.csv")), LAST))
+    ye = ev.month_end_values(ev.parse_p8_daily(_read(p8path(f"<P8>/{SNAP}/{UST10Y}.csv")), LAST))
     cpi = ev.parse_p8_monthly(_read(p8path(f"<P8>/{SNAP}/{FOOD}.csv")), LAST)
     mi = e17.month_index
 
@@ -403,7 +403,8 @@ def replication(px: dict[str, e13.Closes]) -> None:
         "# Drought and the 10-year yield, 1962-2002 (parked-gates-1, R32: replication of W32)",
         "",
         "Rule: `research/cards/parked-gates-1b.md` (pushed after W32's result, before this ran).",
-        "Dose D(m) = -PDSI(m), contiguous US. y = DGS10 at the end of month m+4 minus DGS10 at",
+        "Dose D(m) = -PDSI(m), contiguous US. y = H.15 RIFLGFCY10_N.B at the end of month m+4 "
+        "minus H.15 RIFLGFCY10_N.B at",
         "the end of month m+1 (percentage points). Newey-West t, 3 lags, one row a dose month.",
         "",
         "## Gate",

@@ -3,7 +3,7 @@
 Lane `wide-55` (WIDER, desktop lead 2026-12-07), written 2026-12-07 (14:20-14:40 UTC; pushed ce09b18 at 14:40:04 UTC, stamp fixed before any number), **before any
 price, return, yield, dose or dose-outcome number of either gate was read or computed**. What
 had been read: coverage only (file names, first and last dates, column and series names; no
-value) of the cached datahub monthly gold file, the P8 `DGS10` and P8 vintage `CPIAUCSL` cache
+value) of the cached datahub monthly gold file, the P8 `H.15 RIFLGFCY10_N.B` and P8 vintage `BLS CUSR0000SA0` cache
 files, the Federal Reserve H.4.1 data file (series codes; the distribution code `Y10GT`,
 "Maturing in over 10 years") and the Yahoo daily files (symbols); fiscaldata.treasury.gov's
 robots.txt (allows all) and **one format probe of the MSPD table 1 endpoint, which printed the
@@ -45,8 +45,8 @@ keyless series with long history preferred. All twelve target the **return** of 
   Gibson's-paradox reading of Barsky and Summers 1988 and the level relation in Erb and Harvey
   2013 `[memory]`: gold's real price is low when real rates are high). **Claim: the higher the
   as-known real 10-year yield, the higher gold's return over the next month, beyond gold's own
-  past returns and volatility (b > 0).** Dose: P8 `DGS10` (unrevised market series) minus
-  CPI inflation over 12 months from the P8 vintage `CPIAUCSL` vintage current the day before.
+  past returns and volatility (b > 0).** Dose: P8 `H.15 RIFLGFCY10_N.B` (unrevised market series) minus
+  CPI inflation over 12 months from the P8 vintage `BLS CUSR0000SA0` vintage current the day before.
   Outcome: gold (datahub monthly; GLD and BTC shown). **Gated as W90.**
 - **P2 `duration-sink`** (semiconductor physics: a reverse-biased junction sweeps carriers out
   of the depletion region, and the fewer free carriers, the higher the resistance; object: the
@@ -129,8 +129,8 @@ F1 / F2 or repeat a tested mechanism.
 - **Gold**: datahub `core/gold-prices` monthly file cached 2026-11-18 (`lib/long_gold.py`;
   monthly average of the London fixings, not a month-end price; used from 1975-01, when US
   holding became legal; months after 2025-10 not read).
-- **DGS10**: P8 cache `<P8>/api/latest/DGS10/` (daily from 1962-01-02; a value is used from the
-  day after its date). **CPIAUCSL**: P8 vintages `<P8>/api/vintages/CPIAUCSL.json` through
+- **H.15 RIFLGFCY10_N.B**: P8 cache `<P8>/api/latest/H.15 RIFLGFCY10_N.B/` (daily from 1962-01-02; a value is used from the
+  day after its date). **BLS CUSR0000SA0**: P8 vintages `<P8>/api/vintages/BLS CUSR0000SA0.json` through
   `lib/macro.py` (`vintage_records`, the vintage current on the day before; observations older
   than the first vintage follow the protocol's 45-day rule).
 - **H.4.1**: Federal Reserve DDP file cached 2026-11-19 (`fed-ddp/h41-2026-11-19/H41.zip`): the
@@ -147,7 +147,7 @@ F1 / F2 or repeat a tested mechanism.
 ## W90 `hoard-cost` (frozen)
 
 - **Rows.** Month ends m from **1975-01** to **2025-08** (the outcome's last month 2025-10).
-- **Dose.** R(m) = DGS10 at the last observation dated <= m_end - 1 day, minus pi(m) = 100 x
+- **Dose.** R(m) = H.15 RIFLGFCY10_N.B at the last observation dated <= m_end - 1 day, minus pi(m) = 100 x
   (CPI of the vintage's latest month / CPI 12 months earlier - 1), vintage current on m_end - 1.
   Percent.
 - **Outcome.** y(m) = ln(G(m+2) / G(m+1)), G the monthly gold figure (both months lie after the
@@ -166,7 +166,7 @@ F1 / F2 or repeat a tested mechanism.
   predicted sign +1) at the **mid-sample cut 2000-01-01** and at the #272 cut 2009-01-01, and the
   smoothing screen (`smoothscreen1`, kind `yield`) on the monthly R series.
 - **Shown cells (not gating).** 1. Horizon 3 months, ln(G(m+4) / G(m+1)), NW 4. 2. No controls.
-  3. DGS10 alone as the dose. 4. Inflation pi alone as the dose (predicted b < 0). 5. Rows
+  3. H.15 RIFLGFCY10_N.B alone as the dose. 4. Inflation pi alone as the dose (predicted b < 0). 5. Rows
   1975-1999 / 2000-2025. 6. Without rows 1979-01 .. 1982-12 (the Volcker years). 7. GLD:
   month-end decisions 2005-12 .. 2025-09, outcome ln of GLD adjusted close from the first bar
   >= m_end + 1 day to the first bar >= m_end + 29 days, same controls from GLD's month-end

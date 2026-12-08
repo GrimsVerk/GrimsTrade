@@ -54,7 +54,7 @@ gate carries the bond's own past relative returns, and the shifted placebos use 
   monthly), minus the local 3-month rate of the month before (`long_x_build.short_rate(cc)`:
   publisher A 3-month interbank, then call money, publisher B T-bill, publisher B discount): exactly
   `long_x_build.panel()`'s `GOV10-<cc>`, a local-currency excess return (a hedged holder's).
-  US for the shown cell and the replication: the same build from `IRLTLT01USM156N` (= `GS10`)
+  US for the shown cell and the replication: the same build from `IRLTLT01USM156N` (= `H.15 RIFLGFCY10_N.M`)
   minus `long_x_build.us_short()`. Returns to 2025-09 (CH 2025-08).
 - **Averaging gap**: an averaged-yield return of month t covers roughly mid t-1 to mid t
   (data-long-3). Entry is at the end of m+1, so the first return fully after entry is e(m+3):

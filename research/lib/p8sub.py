@@ -77,81 +77,86 @@ SOURCES: dict[str, Source] = {
         k: Source("Federal Reserve Board (H.15)", "h15", v, url=H15_URL)
         for k, v in fedh15.P8_TO_H15.items()
     },  # fmt: skip
-    "FEDFUNDS": Source(
+    "H.15 RIFSPFF_N.M": Source(
         "Federal Reserve Board (H.15)", "h15", "RIFSPFF_N.M", redate="m", url=H15_URL
     ),
     # P8's own spreads of two H.15 yields (P8 computes them; we compute the same difference)
-    "T10Y2Y": Source("Federal Reserve Board (H.15), difference", "diff", "DGS10-DGS2", url=H15_URL),
-    "T10Y3M": Source(
+    "H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B": Source(
         "Federal Reserve Board (H.15), difference",
         "diff",
-        "DGS10-DGS3MO",
+        "H.15 RIFLGFCY10_N.B-H.15 RIFLGFCY02_N.B",
+        url=H15_URL,
+    ),
+    "H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B": Source(
+        "Federal Reserve Board (H.15), difference",
+        "diff",
+        "H.15 RIFLGFCY10_N.B-H.15 RIFLGFCM03_N.B",
         url=H15_URL,
         first=date(1982, 1, 4),
     ),
     # H.4.1
-    "WALCL": Source(
+    "H.4.1 RESPPMA_N.WW": Source(
         "Federal Reserve Board (H.4.1)", "board", "RESPPMA_N.WW", "H41", url=_ddp("H41")
     ),
     # H.6
-    "M2SL": Source(
+    "H.6 M2.M": Source(
         "Federal Reserve Board (H.6)", "board", "M2.M", "H6", redate="m", url=_ddp("H6")
     ),
-    # H.8 (the package is in millions; P8 in billions except H8B3094NCBAM)
-    "INVEST": Source(
+    # H.8 (the package is in millions; P8 in billions except H.8 B3094NCBAM)
+    "H.8 B1002NCBAM": Source(
         "Federal Reserve Board (H.8)", "board", "B1002NCBAM", "H8", 0.001, "m", _ddp("H8")
     ),
-    "USGSEC": Source(
+    "H.8 B1003NCBAM": Source(
         "Federal Reserve Board (H.8)", "board", "B1003NCBAM", "H8", 0.001, "m", _ddp("H8")
     ),
-    "LOANS": Source(
+    "H.8 B1020NCBAM": Source(
         "Federal Reserve Board (H.8)", "board", "B1020NCBAM", "H8", 0.001, "m", _ddp("H8")
     ),
-    "LTDACBM027SBOG": Source(
+    "H.8 B1072NCBAM": Source(
         "Federal Reserve Board (H.8)", "board", "B1072NCBAM", "H8", 0.001, "m", _ddp("H8")
     ),
-    "DPSACBM027SBOG": Source(
+    "H.8 B1058NCBAM": Source(
         "Federal Reserve Board (H.8)", "board", "B1058NCBAM", "H8", 0.001, "m", _ddp("H8")
     ),
-    "H8B3094NCBAM": Source(
+    "H.8 B3094NCBAM": Source(
         "Federal Reserve Board (H.8)", "board", "B3094NCBAM", "H8", 1.0, "m", _ddp("H8")
     ),
     # H.10 (daily noon buying rates; P8's DEX ids keep the Board's quote direction)
-    "DTWEXBGS": Source(
+    "H.10 JRXWTFB_N.B": Source(
         "Federal Reserve Board (H.10)", "board", "JRXWTFB_N.B", "H10", url=_ddp("H10")
     ),
-    "DEXJPUS": Source(
+    "H.10 RXI_N.B.JA": Source(
         "Federal Reserve Board (H.10)", "board", "RXI_N.B.JA", "H10", url=_ddp("H10")
     ),
-    "DEXUSUK": Source(
+    "H.10 RXI$US_N.B.UK": Source(
         "Federal Reserve Board (H.10)", "board", "RXI$US_N.B.UK", "H10", url=_ddp("H10")
     ),
-    "DEXSZUS": Source(
+    "H.10 RXI_N.B.SZ": Source(
         "Federal Reserve Board (H.10)", "board", "RXI_N.B.SZ", "H10", url=_ddp("H10")
     ),
-    "DEXCAUS": Source(
+    "H.10 RXI_N.B.CA": Source(
         "Federal Reserve Board (H.10)", "board", "RXI_N.B.CA", "H10", url=_ddp("H10")
     ),
-    "DEXUSEU": Source(
+    "H.10 RXI$US_N.B.EU": Source(
         "Federal Reserve Board (H.10)", "board", "RXI$US_N.B.EU", "H10", url=_ddp("H10")
     ),
-    "DEXUSAL": Source(
+    "H.10 RXI$US_N.B.AL": Source(
         "Federal Reserve Board (H.10)", "board", "RXI$US_N.B.AL", "H10", url=_ddp("H10")
     ),
-    "DEXUSNZ": Source(
+    "H.10 RXI$US_N.B.NZ": Source(
         "Federal Reserve Board (H.10)", "board", "RXI$US_N.B.NZ", "H10", url=_ddp("H10")
     ),
-    "DEXSDUS": Source(
+    "H.10 RXI_N.B.SD": Source(
         "Federal Reserve Board (H.10)", "board", "RXI_N.B.SD", "H10", url=_ddp("H10")
     ),
-    "DEXNOUS": Source(
+    "H.10 RXI_N.B.NO": Source(
         "Federal Reserve Board (H.10)", "board", "RXI_N.B.NO", "H10", url=_ddp("H10")
     ),
     # G.17 (revised by the Board after the P8 copy; see the record)
-    "INDPRO": Source(
+    "G.17 IP.B50001.S": Source(
         "Federal Reserve Board (G.17)", "board", "IP.B50001.S", "G17", redate="m", url=_ddp("G17")
     ),
-    "TCU": Source(
+    "G.17 CAPUTL.B50001.S": Source(
         "Federal Reserve Board (G.17)",
         "board",
         "CAPUTL.B50001.S",
@@ -159,7 +164,7 @@ SOURCES: dict[str, Source] = {
         redate="m",
         url=_ddp("G17"),
     ),
-    "CUMFNS": Source(
+    "G.17 CAPUTL.B00004.S": Source(
         "Federal Reserve Board (G.17)",
         "board",
         "CAPUTL.B00004.S",
@@ -168,39 +173,39 @@ SOURCES: dict[str, Source] = {
         url=_ddp("G17"),
     ),
     # G.19 (billions; revised by the Board from 2016 on since the P8 copy, see the record)
-    "REVOLSL": Source(
+    "G.19 DTCTLR.M": Source(
         "Federal Reserve Board (G.19)", "board", "DTCTLR.M", "G19", redate="m", url=_ddp("G19")
     ),
     # Z.1 (quarterly levels, millions of dollars)
-    "BOGZ1FL663067003Q": Source(
+    "Z.1 FL663067003.Q": Source(
         "Federal Reserve Board (Z.1)", "board", "FL663067003.Q", "Z1", redate="q", url=_ddp("Z1")
     ),
-    "BOGZ1LM893064105Q": Source(
+    "Z.1 LM893064105.Q": Source(
         "Federal Reserve Board (Z.1)", "board", "LM893064105.Q", "Z1", redate="q", url=_ddp("Z1")
     ),
     # BLS
-    "CPIAUCSL": Source(
+    "BLS CUSR0000SA0": Source(
         "BLS (CPI)",
         "bls",
         "CUSR0000SA0",
         "cu/cu.data.1.AllItems",
         url=BLS + "cu/cu.data.1.AllItems",
     ),
-    "CPIAUCNS": Source(
+    "BLS CUUR0000SA0": Source(
         "BLS (CPI)",
         "bls",
         "CUUR0000SA0",
         "cu/cu.data.1.AllItems",
         url=BLS + "cu/cu.data.1.AllItems",
     ),
-    "CPIUFDSL": Source(
+    "BLS CUSR0000SAF1": Source(
         "BLS (CPI)",
         "bls",
         "CUSR0000SAF1",
         "cu/cu.data.11.USFoodBeverage",
         url=BLS + "cu/cu.data.11.USFoodBeverage",
     ),  # fmt: skip
-    "PAYEMS": Source(
+    "BLS CES0000000001": Source(
         "BLS (CES)",
         "bls",
         "CES0000000001",
@@ -214,7 +219,7 @@ SOURCES: dict[str, Source] = {
         "pr/pr.data.1.AllData",
         url=BLS + "pr/pr.data.1.AllData",
     ),
-    "PPIACO": Source(
+    "BLS WPU00000000": Source(
         "BLS (PPI)",
         "bls",
         "WPU00000000",
@@ -232,7 +237,13 @@ for _rel, _ids in _WP.items():
     for _i in _ids:
         SOURCES[_i] = Source("BLS (PPI)", "bls", _i, _rel, url=BLS + _rel)
 # Labor Department, Census, EIA: filled from usagency.py when that module is present.
-AGENCY_IDS = ("ICSA", "ICNSA", "HOUST", "PERMIT", "DCOILWTICO")
+AGENCY_IDS = (
+    "ETA 539 initial claims SA",
+    "ETA 539 initial claims NSA",
+    "Census NRC starts total SAAR",
+    "Census NRC permits total SAAR",
+    "EIA RWTC",
+)
 
 
 def _root() -> Path:
@@ -309,43 +320,82 @@ def csv_text(p8_id: str, last: date | None = None, root: Path | None = None) -> 
 COPY_LAST: dict[str, dict[str, date]] = {
     "data-long-3": {
         **dict.fromkeys(
-            ("DGS1", "DGS2", "DGS5", "DGS7", "DGS10", "DGS20", "DGS30", "DTB3", "DEXJPUS",
-             "DEXUSUK", "DEXSZUS", "DEXCAUS", "DEXUSEU", "DEXUSAL", "DEXUSNZ", "DEXSDUS",
-             "DEXNOUS"),
+            (
+                "H.15 RIFLGFCY01_N.B",
+                "H.15 RIFLGFCY02_N.B",
+                "H.15 RIFLGFCY05_N.B",
+                "H.15 RIFLGFCY07_N.B",
+                "H.15 RIFLGFCY10_N.B",
+                "H.15 RIFLGFCY20_N.B",
+                "H.15 RIFLGFCY30_N.B",
+                "H.15 RIFSGFSM03_N.B",
+                "H.10 RXI_N.B.JA",
+                "H.10 RXI$US_N.B.UK",
+                "H.10 RXI_N.B.SZ",
+                "H.10 RXI_N.B.CA",
+                "H.10 RXI$US_N.B.EU",
+                "H.10 RXI$US_N.B.AL",
+                "H.10 RXI$US_N.B.NZ",
+                "H.10 RXI_N.B.SD",
+                "H.10 RXI_N.B.NO",
+            ),
             date(2025, 11, 7),
         ),
         **dict.fromkeys(
-            ("GS1", "GS2", "GS5", "GS7", "GS10", "GS20", "GS30", "TB3MS"), date(2025, 10, 1)
+            (
+                "H.15 RIFLGFCY01_N.M",
+                "H.15 RIFLGFCY02_N.M",
+                "H.15 RIFLGFCY05_N.M",
+                "H.15 RIFLGFCY07_N.M",
+                "H.15 RIFLGFCY10_N.M",
+                "H.15 RIFLGFCY20_N.M",
+                "H.15 RIFLGFCY30_N.M",
+                "H.15 RIFSGFSM03_N.M",
+            ),
+            date(2025, 10, 1),
         ),
         **dict.fromkeys(
-            ("PPIACO", "WPU01", "WPU012", "WPU0121", "WPU013", "WPU0211", "WPU051", "WPU0531",
-             "WPU0561", "WPU10", "WPU101", "WPU102", "WPU1022"),
+            (
+                "BLS WPU00000000",
+                "WPU01",
+                "WPU012",
+                "WPU0121",
+                "WPU013",
+                "WPU0211",
+                "WPU051",
+                "WPU0531",
+                "WPU0561",
+                "WPU10",
+                "WPU101",
+                "WPU102",
+                "WPU1022",
+            ),
             date(2025, 8, 1),
         ),
-        "DCOILWTICO": date(2025, 11, 3),
+        "EIA RWTC": date(2025, 11, 3),
     },
-    "data-long-4": {"CPIAUCNS": date(2025, 9, 1)},
+    "data-long-4": {"BLS CUUR0000SA0": date(2025, 9, 1)},
     "parked-gates-1": {
-        "BOGZ1FL663067003Q": date(2026, 4, 1),
-        "BOGZ1LM893064105Q": date(2026, 4, 1),
-        "DGS10": date(2026, 11, 23),
-        "CPIUFDSL": date(2026, 10, 1),
+        "Z.1 FL663067003.Q": date(2026, 4, 1),
+        "Z.1 LM893064105.Q": date(2026, 4, 1),
+        "H.15 RIFLGFCY10_N.B": date(2026, 11, 23),
+        "BLS CUSR0000SAF1": date(2026, 10, 1),
     },
     "p8-api": {  # <P8>/api/latest/<id>/2026-11-13.json (macro.py, combo2_longrun, invest1)
-        "DFF": date(2026, 11, 11),
-        "DGS10": date(2026, 11, 10),
-        "DGS2": date(2026, 11, 10),
-        "DGS30": date(2026, 11, 10),
-        "DGS3MO": date(2026, 11, 10),
-        "T10Y2Y": date(2026, 11, 12),
-        "T10Y3M": date(2026, 11, 12),
-        "FEDFUNDS": date(2026, 10, 1),
-        "WALCL": date(2026, 11, 11),
-        "DTWEXBGS": date(2026, 11, 6),
-        "DCOILWTICO": date(2026, 11, 11),
-        "CPIAUCSL": date(2026, 10, 1),
+        "H.15 RIFSPFF_N.D": date(2026, 11, 11),
+        "H.15 RIFLGFCY10_N.B": date(2026, 11, 10),
+        "H.15 RIFLGFCY02_N.B": date(2026, 11, 10),
+        "H.15 RIFLGFCY30_N.B": date(2026, 11, 10),
+        "H.15 RIFLGFCM03_N.B": date(2026, 11, 10),
+        "H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B": date(2026, 11, 12),
+        "H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B": date(2026, 11, 12),
+        "H.15 RIFSPFF_N.M": date(2026, 10, 1),
+        "H.4.1 RESPPMA_N.WW": date(2026, 11, 11),
+        "H.10 JRXWTFB_N.B": date(2026, 11, 6),
+        "EIA RWTC": date(2026, 11, 11),
+        "BLS CUSR0000SA0": date(2026, 10, 1),
     },
-}  # fmt: skip
+}
 
 
 def copy_text(copy: str, p8_id: str, root: Path | None = None) -> str:
@@ -356,16 +406,33 @@ def copy_text(copy: str, p8_id: str, root: Path | None = None) -> str:
 # The retired P8 copies (CSV files, cache-relative) that lane modules read through `read_copy`,
 # with the P8 id and the copy's last observation.
 COPY_FILES: dict[str, tuple[str, date]] = {
-    **{p8path(f"wide-60/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
-       for i in ("INVEST", "USGSEC", "LOANS", "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM")},
-    **{p8path(f"wide-35/<P8>/2026-12-02/{i}.csv"): (i, date(2026, 11, 21))
-       for i in ("ICSA", "ICNSA")},
-    **{p8path(f"wide-59/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
-       for i in ("HOUST", "PERMIT")},
+    **{
+        p8path(f"wide-60/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
+        for i in (
+            "H.8 B1002NCBAM",
+            "H.8 B1003NCBAM",
+            "H.8 B1020NCBAM",
+            "H.8 B1072NCBAM",
+            "H.8 B1058NCBAM",
+            "H.8 B3094NCBAM",
+        )
+    },
+    **{
+        p8path(f"wide-35/<P8>/2026-12-02/{i}.csv"): (i, date(2026, 11, 21))
+        for i in ("ETA 539 initial claims SA", "ETA 539 initial claims NSA")
+    },
+    **{
+        p8path(f"wide-59/<P8>/2026-12-07/{i}.csv"): (i, date(2026, 10, 1))
+        for i in ("Census NRC starts total SAAR", "Census NRC permits total SAAR")
+    },
     p8path("wide-58/<P8>/<P8>-PRS85006173.csv"): ("PRS85006173", date(2026, 7, 1)),
-    **{f"{DATA_LONG3_P8V_PIN}/{i}.csv": (i, d) for i, d in COPY_LAST["data-long-3"].items()},
-    **{f"{DATA_LONG4_P8V_PIN}/{i}.csv": (i, d) for i, d in COPY_LAST["data-long-4"].items()},
-}  # fmt: skip
+    **{
+        p8path(f"{DATA_LONG3_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-3"].items()
+    },
+    **{
+        p8path(f"{DATA_LONG4_P8V_PIN}/{i}.csv"): (i, d) for i, d in COPY_LAST["data-long-4"].items()
+    },
+}
 
 
 def read_copy(root: Path, rel: str) -> str:
@@ -373,6 +440,7 @@ def read_copy(root: Path, rel: str) -> str:
     copy's last observation) when it is in `COPY_FILES`; otherwise the cached file itself, which
     fails clearly if that file is missing (third-party and BEA series; the P8 copies are kept,
     not used for new work)."""
+    rel = p8path(rel)  # labels-3: public keys in `rel` -> the copy's own file name
     if rel in COPY_FILES:
         sid, last = COPY_FILES[rel]
         return csv_text(sid, last, root)

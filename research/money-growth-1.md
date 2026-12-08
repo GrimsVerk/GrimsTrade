@@ -14,7 +14,7 @@ Train only: no dose month after 2025-08, French data read to 2025-10.
   informational, educational, and research purposes only", no clause on caching or scripted
   access. Generic User-Agent. Two documentation PDFs (60 KB) read in the lead's scratch folder.
 - **No P8 file read or fetched** (p8-exit-1, PR #406: no new use of cached P8
-  data); the cached P8 vintage `M2SL` vintages were not opened. **No Yahoo file and no request to
+  data); the cached P8 vintage `H.6 M2.M` vintages were not opened. **No Yahoo file and no request to
   any Yahoo host.** Cached: French factors (`snaps.FRENCH_PIN`), JST R6 (CC BY-NC-SA 4.0;
   statistics only).
 - Card [`cards/money-growth-1.md`](cards/money-growth-1.md), pushed before any number (4922e7d,
@@ -124,7 +124,7 @@ take M2 first-release values from the Board's own H.6 archive, or, without an al
 source, to card the test on today's vintage with "revised data" as a Limit.
 
 - **No P8 file was opened, computed from or fetched at any point** (the cached
-  `M2SL` vintages were never read). Nothing had to be discarded.
+  `H.6 M2.M` vintages were never read). Nothing had to be discarded.
 - The Philadelphia file's high-frequency source is the Board's H.6 release (deep history from the
   Board's money stock revisions), collected as known on the 15th of each quarter's middle month.
 - **The Board's own H.6 pages were checked after the message** (2026-12-08, about 01:10 UTC):

@@ -44,7 +44,7 @@ are on the card.
 ## Step 2. W97 `shelter-share`
 
 French Mkt-RF of month m+2 (row m enters at the end of m+1) on D(m) = ln s(Y), s = PCE housing
-over total PCE (P8 annual `DHSGRC1A027NBEA` / `PCECA`), Y the latest year known by June of Y+1;
+over total PCE (P8 annual `BEA DHSGRC annual` / `BEA DPCERC annual`), Y the latest year known by June of Y+1;
 controls c12, c1, rv; NW 2; 944 rows 1947-01 .. 2025-08; predicted b < 0 (a low housing share,
 high composition risk, a high premium).
 
@@ -83,9 +83,9 @@ controls c12, c1, rv; NW 2; 529 rows 1981-08 .. 2025-08; predicted b < 0.
 - **Gate: b -0.11 % a month per unit of D (-0.04 % per SD 0.337), NW t -0.17; rank of t 36 of
   41 earlier-dose calendars (shifted median -0.94, SD 0.76, 5-95% -2.20 .. +0.20) and 15 of 41
   IAAFT surrogates (gating; phase 20 shown). FAIL on the t and both ranks.**
-- Shown cells: 12 months t -0.50; today's HOUST -0.10; today's permits -0.03; no controls
+- Shown cells: 12 months t -0.50; today's Census NRC starts total SAAR -0.10; today's permits -0.03; no controls
   -0.22; halves -0.37 / +0.14; without 2008-09 .. 2009-06 +0.12; as-known 12-month change
-  +0.95; today's HOUST on rows 1977-10 .. 2025-08 +0.01. No cell reaches abs t 1. Vintage or
+  +0.95; today's Census NRC starts total SAAR on rows 1977-10 .. 2025-08 +0.01. No cell reaches abs t 1. Vintage or
   today's series makes no difference (the revisions to starts are small).
 - The shifted null leans negative at k 29..53 months (t -1.5 .. -2.3): starts two to four years
   earlier line up with the market's next month because the starts cycle has a period near

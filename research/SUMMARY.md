@@ -1907,8 +1907,8 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
   predicted b > 0, ranks 15 and 31 of 41; without 2020-2023 the slope is near zero (t -0.22). W61 (the lag-1
   autocorrelation of detrended weekly initial claims, critical slowing down read as a premium,
   US market excess over twelve months): t +0.69 on the predicted sign, ranks 16 and 6 of 41;
-  it used today's revised `ICSA` vintage (not as-known; the gate fails, so it cannot have made a
-  pass), and the as-known `ICNSA` check flips the sign (t -1.05). Two new mechanisms.
+  it used today's revised `ETA 539 initial claims SA` vintage (not as-known; the gate fails, so it cannot have made a
+  pass), and the as-known `ETA 539 initial claims NSA` check flips the sign (t -1.05). Two new mechanisms.
 - wide-36 (#278): **W62 `cycle-sync` fails** (Kuramoto synchronisation of 17 countries' JST
   real GDP cycles, causal phases, GDP of year t used for the world equity excess over bills of
   year t+2, dose years 1950-2018): b -0.016 per unit, NW t -0.21 against a predicted b > 0, ranks
