@@ -1902,6 +1902,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     105 gates; #410, #412 not yet merged): 139 mechanisms, 30 tested by a strategy, 106 gates, six
     kill-only passes (all six killed by their replications), bar 0.10 / 139 = 0.00072.
 
+- DONE policy-surprise-1 (WIDER, new input class: market-implied policy surprises; PR #410;
+  `research/policy-surprise-1.md`; F1 waived by the lead): W105 `policy-surprise-drift`, 20-year
+  par bond excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025 on the day-0
+  2-year par yield change (Treasury par curve, cached): **fails**, t +0.00 (predicted < 0), ranks
+  24/41 shifted FOMC calendars and 31/41 same-weekday non-FOMC days; shown cells abs(t) <= 1.14
+  (2-year bond +0.62, wrong sign). Downloads 0 bytes. Card's proposal: W105 new (policy-news
+  drift), 138 / 101 / 0.00072; reviewer options ann-1's mechanism or bond momentum.
+  - WIDER (policy-surprise-1): only a cleaner surprise (fed funds futures or a 30-minute window,
+    free and allowed by its terms) would justify a new card in this class; a data question first.
+  - DEEPER (policy-surprise-1, low priority): both placebo nulls sit below zero (median -0.26 /
+    -0.69): descriptive check of ordinary-day 2-year moves against next-month long-bond returns
+    (bond time-series momentum's class, mostly spent).
+
 - DONE `data-wide-3` (PR #401, data survey, no test; record `research/data-wide-3.md`, card
   `cards/data-wide-3.md`): 514 MB from 14 free sources cached and pinned (`snaps.DW3_*_PIN`,
   `<cache_root>/data-wide-3/<source>/2026-12-08/`, sha256 manifests), coverage statistics only in
@@ -2136,6 +2149,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     Bauer-Swanson 30-minute-window surprises cached by data-wide-3 (PR #401, merged); allowed
     because W105's card named the measurement noise in its Limits before any number; it counts
     toward N; no further variants.
+
+- DONE policy-surprise-2 (DEEPER, the one carded re-test of W105; PR #418;
+  `research/policy-surprise-2.md`): W109 `policy-surprise-drift-hf`, W105's outcome, window,
+  sign and 253 events on the USMPD 30-minute statement surprise (SF Fed `mps.R` method rebuilt
+  on train rows; cached by data-wide-3): **fails**, t -0.71 (predicted < 0), ranks 14/41 shifted
+  calendars and 12/41 same-weekday days (both with the true surprise carried to the placebo
+  day). Shown: Bauer-Swanson -0.90, day-0 reaction -2.37; power too low to see a drift as large
+  as the day-0 move (t about -0.5). Proposal: W109 under W105's mechanism (+0 / +1); with W105
+  as proposed, on main after R99: 138 / 105 / 0.00072. Downloads 0 bytes. The class is closed for daily outcomes
+  (lead's brief): no further surprise series, windows or maturities.
+  - Merge order: #418 contains #410 (policy-surprise-1); merge #410 first, or review it inside
+    #418.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W109 counted
+    under W105's mechanism (+0 / +1); W105 counted new (#410's call). On main after R99 (137 /
+    29 / 103 / 0.00073): 138 mechanisms, 29 tested by a strategy, 105 gates, six kill-only
+    passes (all killed), bar 0.10 / 138 = 0.00072 (#411-#413 not merged at review, not
+    included). Class closed for daily outcomes. The carried-dose placebo change is accepted
+    (carded before any number).
 
 ## Lane queue (each from `main`)
 
