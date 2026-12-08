@@ -1890,6 +1890,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER (yale-bonds-1, methods): a cross-country block null that keeps the co-movement of
     falls (the pooled nulls treat falls as independent).
   - WIDER (yale-bonds-1): `e4` and own-vol (rule X) on this pool, each with its own card.
+- DONE yale-stocks-1 (DEEPER, data-wide-2 rank 1, PR #415, built on #399: merge #399 first;
+  `research/yale-stocks-1.md`): monthly `tsmom12` on London equities 1869-1926 (Yale ICF IMM
+  Railways, Banks, Misc ordinary shares; 20 equal-weighted sector indices, 39 segments; the pool's
+  own calendar at d = 25%: 27 falls in 10 clusters). **"Holds only as lower exposure"**: 10 of 10
+  clusters and 27 of 27 falls lost less (S 0.59 against 0.32 fixed); the per-fall timing gap
+  beats AR1/BB worlds (p 0.010 / 0.018) but the carded cluster-level gap does not (p 0.093 /
+  0.108). Fragile both ways (d = 20%: timing; price only and medians: clearly exposure only).
+  `Stocks_new.csv` is the government-stocks section (not equity); `Totaldata.csv` is cut at
+  Excel's row limit (government bonds 98% complete in it, so #399 is not materially affected).
+  No count change proposed (13 insure-check rows, 1 note).
+  - DEEPER (yale-stocks-1): `own_vol_70` / rule X on the IMM equity pool with #231's design (the
+    last unspent pre-1927 own-vol stock sample), after a stale-price check of the index.
+  - DEEPER (yale-stocks-1): a stale-price-robust IMM index (securities traded in the month only),
+    carded before any return; the same card on IMM preference shares and debentures.
+  - Data (CoS browser agent, optional): a complete `Totaldata.csv` from Yale ICF would replace the
+    keyword equity filter for Misc.
 
 ## Lane queue (each from `main`)
 
