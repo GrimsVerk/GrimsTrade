@@ -83,11 +83,12 @@ The card proposed **W108 under W96's mechanism** (labour's claim on output as a 
 the share paid, W108 the conflict over it); reviewer option new (labour-conflict / distribution
 risk, Danthine and Donaldson 2002). **Lead's call after review (Desktop lead 2026-12-07, reversible
 by the owner): W108 counted under W96's mechanism, +1 gate, no new mechanism.** Recounted on the
-merged head (current `main` after #405 R99 and #411 W106 / R106, plus #388, #401, #407; #410
-W105 and #412 W107 not merged yet): main has 138 mechanisms, 105 gates; after W108: **138
-mechanisms, 29 tested by a strategy, none passed; 106 gates, six kill-only passes (W32, W36, W45,
-W53, W73, W99), all six killed by their replications; bar 0.10 / 138 = 0.00072.** Whichever of
-#410, #412 merges after this PR recounts on top of it.
+merged head (current `main` after #405 R99, #411 W106 / R106 and #416 bsv-bar-1 (BAB a new
+mechanism, tested by a strategy), plus engineering and other lanes without gates; #410 W105 and
+#412 W107 not merged yet): main has 139 mechanisms, 30 tested by a strategy, 105 gates; after
+W108: **139 mechanisms, 30 tested by a strategy, none passed; 106 gates, six kill-only passes
+(W32, W36, W45, W53, W73, W99), all six killed by their replications; bar 0.10 / 139 =
+0.00072.** Whichever of #410, #412 merges after this PR recounts on top of it.
 
 ## Follow-ups
 

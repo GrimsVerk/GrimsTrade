@@ -1640,7 +1640,7 @@ W45, W53, W73, W99), all six killed by their replications; family bar p < 0.10 /
 0.00072.** No follow-ups in this class; the post hoc JST bond lean (t -2.17) is
 noted only. Record `money-growth-1.md`.
 
-## Count after W108 (strike-idleness-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411); desktop run; W108 under W96's mechanism, lead's call)
+## Count after W108 (strike-idleness-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411) and bsv-bar-1 (#416, BAB new); desktop run; W108 under W96's mechanism, lead's call)
 
 W108 `strike-idleness` (labour sociology: French Mkt-RF of month m+2 on ln(1 + BLS major
 work-stoppage days idle over m-12 .. m-1) minus the mean of ln(1 + annual days idle) over the ten
@@ -1651,7 +1651,7 @@ the shown 2009 cut; the long annual step dose on 708 rows from 1966-09 has t +0.
 167 KB (BLS flat files, project contact from the private folder); no Yahoo request. The card
 proposed W108 under W96's mechanism (reviewer option new: labour-conflict / distribution risk);
 lead's call after review (Desktop lead 2026-12-07, reversible by the owner): W108 under W96's
-mechanism (labour's claim on output as a priced risk): 0 mechanisms, +1 gate. **138 mechanisms,
-29 tested by a strategy, none passed; 106 gates (main's 105 after W106 and R106, plus W108),
-six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their replications;
-family bar p < 0.10 / 138 = 0.00072.** Record `strike-idleness-1.md`.
+mechanism (labour's claim on output as a priced risk): 0 mechanisms, +1 gate. **139 mechanisms,
+30 tested by a strategy, none passed; 106 gates (main's 105 after W106, R106 and bsv-bar-1, plus
+W108), six kill-only passes (W32, W36, W45, W53, W73, W99), all six killed by their
+replications; family bar p < 0.10 / 139 = 0.00072.** Record `strike-idleness-1.md`.
