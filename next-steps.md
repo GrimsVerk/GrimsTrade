@@ -1943,10 +1943,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   excess return over days +2..+20: **fails**, t -0.01, ranks 37/41 and 27/41; shown cells abs(t)
   <= 1.39. Post hoc: the tone follows the bond's move in the weeks before the statement.
   Proposal: W110 under W105's mechanism; on main after #411 with W105 new: 139 / 107 / 0.00072.
+  - Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner): W110 counted
+    under W105's mechanism (policy-news drift), +1 gate; W105 counted new as #410 proposes. On
+    main after #416 (139 / 30 / 105), plus W105 and W110: 140 mechanisms, 30 tested by a
+    strategy, 107 gates, six kill-only passes, all six killed by their replications, bar
+    0.10 / 140 = 0.00071 (108 gates if W109, #418, merges first). The class is closed: no more
+    word lists, windows or tone formulas on FOMC texts. The backward-shift lesson is a dated
+    lesson note in `research/protocol.md` (no rule change). The cached TLT file's host mention
+    stays as is until the CoS rules (data-audit-1).
   - Lesson (for any text-dose card): backward-shifted placebo windows are not a null for a dose
     fixed at a date; use forward shifts beyond the true window or same-weekday draws.
-  - WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
-    shifts); expect a null.
+  - ~~WIDER (low): minutes tone dated by the minutes' release day (card first, forward-only
+    shifts); expect a null.~~ Closed by the lead's call (class closed).
 
 ## Lane queue (each from `main`)
 

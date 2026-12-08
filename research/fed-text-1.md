@@ -99,19 +99,30 @@ run pushed 3a8b63f8 (05:23 UTC); the one real run 05:23 UTC. Numbers:
 
 ## Tries and counting
 
-- `research/tries.md`: pick note (01:16), the gate row and a count note (05:25), and a count note after merging main (superseding the 05:25 one).
+- `research/tries.md`: pick note (01:16), the gate row and a count note (05:25), a count note after merging main (superseding the 05:25 one), and a count note with the lead's calls (superseding both).
 - **Proposal (the lead decides):** W110 under W105's mechanism, "policy-news drift" (if W105 is
   counted new; with `ann-1`'s mechanism if W105 goes there; a new mechanism "central-bank text
   tone" only if W105 is not merged). On `main` after W106 and R106 (#411): 138 mechanisms, 105
   gates. With W105 as #410 proposes and W110 under it: **139 mechanisms, 29 tested by a
   strategy, none passed; 107 gates, six kill-only passes, all six killed by their replications;
   bar 0.10 / 139 = 0.00072** (W107-W109 pending in other PRs; recount at merge).
+- **Lead's calls (Desktop lead 2026-12-07, after review, reversible by the owner):** W110 counted
+  under W105's mechanism (policy-news drift): +1 gate, no mechanism; W105 counted new as #410
+  proposes. On `main` after #416 (BAB new): 139 mechanisms, 30 tested by a strategy, 105 gates.
+  With W105 (+1 mechanism, +1 gate) and W110 (+1 gate): **140 mechanisms, 30 tested by a
+  strategy, none passed; 107 gates, six kill-only passes, all six killed by their replications;
+  bar 0.10 / 140 = 0.00071** (108 gates if W109, #418, merges first). The class is closed: no
+  more word lists, windows or tone formulas on FOMC texts (the minutes-tone follow-up below is
+  closed with it). The post hoc lesson goes into `protocol.md` as a dated lesson note, no rule
+  change. Superseding count note in `research/tries.md`.
 
 ## Follow-ups
 
-- WIDER (low): the same calendar feeds a minutes-tone test dated by the minutes' release day
+- ~~WIDER (low): the same calendar feeds a minutes-tone test dated by the minutes' release day
   (the one text that arrives three weeks after the decision, when the policy surprise is old
-  news); card first, forward-only shifts. Expect a null: statement tone carried nothing.
+  news); card first, forward-only shifts. Expect a null: statement tone carried nothing.~~
+  Closed by the lead's call (the class is closed); the minutes calendar stays as a descriptive
+  index.
 - WIDER (data): ECB speeches (data-wide-3) could give R-type checks for any future text pass;
   none needed now.
 - Do not redo: no other word lists, windows, maturities or tone formulas on these statements

@@ -1656,7 +1656,7 @@ mechanisms, 29 tested by a strategy, none passed; 101 gates, six kill-only passe
 W53, W73, W99): five killed by their replications, W99 pending R99; family bar p < 0.10 / 138 =
 0.00072.** Record `policy-surprise-1.md`.
 
-## Count after W110 (fed-text-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411), with W105 as proposed in #410; desktop run; proposed under W105's mechanism, the lead decides)
+## Count after W110 (fed-text-1, 2026-12-08; on `main` after W106 and R106 (money-growth-1, #411), with W105 as proposed in #410; desktop run; W110 under W105's mechanism, W105 new, lead's call)
 
 W110 `fed-text-tone` (central-bank text, a new input class; wide-11's F1 waived by the lead for
 information-class lanes, channel on the card; F2 not waived): the 20-year constant-maturity par
@@ -1674,3 +1674,13 @@ Downloads 15 MB; no Yahoo request; no FRED. Proposed: W110 under W105's mechanis
 drift). **As proposed, with W105 new: 139 mechanisms, 29 tested by a strategy, none passed; 107
 gates (main's 105 after W106 and R106, plus W105 and W110), six kill-only passes, all six killed
 by their replications; family bar p < 0.10 / 139 = 0.00072.** Record `fed-text-1.md`.
+
+Lead's calls (Desktop lead 2026-12-07, after review of #420, reversible by the owner): W110
+counted under W105's mechanism (policy-news drift), +1 gate, no mechanism; W105 counted new as
+#410 proposes. Recount on `main` after #416 (BAB new; 139 mechanisms, 30 tested by a strategy,
+105 gates), plus W105 (+1 mechanism, +1 gate) and W110 (+1 gate): **140 mechanisms, 30 tested by
+a strategy, none passed; 107 gates, six kill-only passes (W32, W36, W45, W53, W73, W99), all six
+killed by their replications; family bar p < 0.10 / 140 = 0.00071** (108 gates if W109, #418,
+merges first). The class is closed (no more word lists, windows or tone formulas on FOMC texts);
+the backward-shift lesson is a dated lesson note in `protocol.md`, no rule change. This paragraph
+supersedes the "as proposed" count above.
