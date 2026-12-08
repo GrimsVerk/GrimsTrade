@@ -105,7 +105,8 @@ def test_borrowings_go_to_p8_units_so_the_frozen_share_applies() -> None:
     av = {"LTD": {1: {0: 100.0}}, "DEP": {1: {0: 1000.0}}, "BOR": {1: {0: 50.0}}}
     a = h.as_p8_units(av)
     v = {sid: a[sid][1][0] for sid in a}
-    assert v["H8B3094NCBAM"] == 50000.0
+    assert len(set(h.P8_IDS.values())) == 3
+    assert v[h.P8_IDS["BOR"]] == 50000.0
     assert abs(w.noncore_share(v) - 150.0 / 1050.0) < 1e-12
 
 

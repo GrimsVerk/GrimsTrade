@@ -251,7 +251,19 @@ def load_releases(root: Path) -> dict[int, dict[str, Series]]:  # pragma: no cov
 
 # --- comparison ---
 
-P8_IDS = {"LTD": "LTDACBM027SBOG", "DEP": "DPSACBM027SBOG", "BOR": "H8B3094NCBAM"}
+# The Board's own H.8 series code of each line. The P8 keys that wide-60's frozen combine
+# functions expect come from p8sub's map, so no P8 code is written in this lane's code.
+BOARD_CODE = {"LTD": "B1072NCBAM", "DEP": "B1058NCBAM", "BOR": "B3094NCBAM"}
+
+
+def _p8_ids() -> dict[str, str]:
+    import p8sub
+
+    by = {s.name: k for k, s in p8sub.SOURCES.items() if s.rel == "H8"}
+    return {k: by[c] for k, c in BOARD_CODE.items()}
+
+
+P8_IDS = _p8_ids()
 P8_SCALE = {"LTD": 1.0, "DEP": 1.0, "BOR": 1000.0}  # P8 served borrowings in USD millions
 PUBLISHED = {"2": ("+5.1201", "+2.02", 74), "2c": ("+1.1459", "+0.62", 158)}
 
