@@ -27,8 +27,15 @@ listed under "Still open".
   on the count (7 of 7), with the same autocorrelation caveat as the annual JST data (#212).
   The annual JST timing rests on last year's return: a year-older signal removes it (S 0.72 ->
   0.37, p 0.73); averaged prices barely move the 12-month timing on US 1885-1925 (#220).
-  **On bonds and floating currencies no timing is shown: where the insurance holds, it is what
-  holding less gives.** Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
+  London equities 1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing
+  beats autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown (#415).
+  The raw US railroad share index 1857-1870 (P15 series 1) has one fall, too few to score
+  (#407).
+  **Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign
+  credit slides (private dataset P1, 13 clusters) trend shows timing beyond autocorrelation,
+  handed back in the rebound (#399).** That last reading is one sample, a sterling holder, 13
+  clusters, cluster-level p 0.01-0.05; a cross-country joint-resampling null is queued first.
+  On floating currencies no timing is shown. Norwegian bonds 1823-1984 do not hold (4 of 11 falls of 5%), UK
   consols 1867-1926 are in between (9 of 10; share 0.42 against 0.24 fixed, p_rot 0.069, not
   shown) (#219); JST bonds in 14 countries lost less in 9 of 12 falls of 10%, timing gap below
   the null medians (#225); floating currencies 1791-1970 lost less in 10 of 11 clusters, by
@@ -219,10 +226,12 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,656 tries logged
-  (45 new since summary-26's 5,611; the register reads every pushed branch, open ones
-  included), worth between 11 and 539 independent shots depending on how they are counted; the
-  bar uses the cautious 539. A new rule must beat `tsmom12` at z >= 4.72, which is
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,781 distinct tries
+  logged (the register reads every pushed branch, open ones included; since #434 rows identical
+  in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
+  a new pick is 1,448 (1,188 selectable tries, 248 from six `search` rows, 12 live books), worth
+  between 14 and 656 independent shots depending on how they are counted; the bar uses the
+  cautious 656. A new rule must beat `tsmom12` at z >= 4.78 (4.72 before #434), which is
   +0.31 to +0.57 Sharpe for rules correlated 0.77-0.93 with `tsmom12` (others use the z column
   in `BAR.md`) (#92, #100). The growth barely moves it (night 5: 4,126 tries, N_eff 506,
   z 4.70). The weekly returns behind it are committed, so `BAR.md` regenerates from a clean
@@ -231,6 +240,8 @@ listed under "Still open".
   3.27 the bar would be if tries were counted by clusters, the coin rebalance band (z 2.76,
   #145) and the century long-short style book in alpha form (z 2.75, #170). Re-scored in alpha
   form, none of 341 stored series reaches the bar; the 2 above 3.29 are known artefacts (#154).
+  bsv-bar-1's +3.80 (trend plus 20 style premia, 1800-2016, #416) was never established: it
+  rested on cost priors, and with measured turnover it is +2.86 (#424).
 - **The bar is out of reach for every class we can test, and the one exception failed on costs**
   (#150, #170). With edges of the size the records show, no strategy class we can test has a
   realistic chance to clear the bar. Power depends on years of data, not on bar frequency.
@@ -244,9 +255,23 @@ listed under "Still open".
   insignificant (z 0.75), negative in the 2010s. Managing it by market volatility does not help
   (#179), and neither does the published real-rate currency value in place of the proxy (z 2.74,
   #197). It needs shorts in any case (B7).
-- **Borrowed ideas: 137 mechanisms counted, 29 tested by a strategy, none passed; 100 gates, six
-  kill-only passes, five killed by their own replication and the newest (W99) waiting for its
-  replication** (many gates can only kill an idea, never
+- **Published premia do not clear the bar against trend, and the best combination was a cost
+  artefact** (2026-12-08). Baltussen, Swinkels and Van Vliet's 1800-2016 premia: all 28
+  candidates fail; 22 of 25 single premia earn less than trend on the same instruments (#416),
+  and the one near result fell to z +2.86 with measured turnover (#424). AQR's century style
+  premia after publication against AQR's own trend series: 43 fails, best z +3.03 (#421). The
+  Open Source Asset Pricing set: 0 of 208 published US stock signals reach even z 1.645 net
+  after publication; the all-signal combination z -0.75 (#419). In alpha form 1-4% of OSAP's
+  placebos pass at 4.72, so an alpha-form pass on published long-short books needs a placebo
+  calibration first.
+- **New kinds of input, tested for the first time, all failed** (2026-12-08; F1 waived for
+  them by the lead, #408): policy surprises on FOMC days (W105, W109), the tone of Fed statements
+  (W110), money growth (W106, R106), insiders' net buying (W107), strike idleness (W108),
+  forecaster surveys (W103, W104) and a newspaper count of policy uncertainty (W111: passed
+  kill-only in the US, killed by its replication outside the US, R111). Low power is the honest
+  caveat for the daily FOMC designs (#418).
+- **Borrowed ideas: 141 mechanisms counted, 30 tested by a strategy, none passed; 112 gates,
+  seven kill-only passes, all seven killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
   -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
@@ -260,10 +285,12 @@ listed under "Still open".
   families and above the S null's 95% |t| 2.93; R73 on 1971-1983, US outcome, t +0.97, rank 11;
   #311); W99 `bank-safe-share` (banks' Treasury and agency share of bank credit against its own
   ten years, to the US market's next month, 1965-2025: t +2.71, rank 1 of 41 in both families;
-  #391), **unreplicated**, its 2009 regime line flagged on the easy side and, post hoc, its sign
-  reversed after 2008 (1965-2008 t +2.41, 2009-2025 t -1.77); its replication R99 (another
-  country, pre-2008 rows gating) is queued, and its rank p (0.024) is far from the bar, so
-  nothing changes in the book. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  #391; its 2009 regime line flagged on the easy side and, post hoc, its sign reversed after
+  2008); R99 on Canada 1977-2008 t +0.60, rank 21 (#405); and W111 `news-uncertainty` (a
+  newspaper count of US policy uncertainty against its own five years, to the US market of
+  month m+2, 1927-2025: t +2.41, rank 1 of 41 earlier-dose calendars; #423); R111 on 19 other
+  countries 1990-2025 t +1.47, rank 4 (#428). Seven passes in 112 gates, each at a rank p near
+  0.024, is about what chance gives, and replication caught every one. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -397,8 +424,14 @@ listed under "Still open".
   holds size but gains nothing on the weekly designs and costs 6.4 points of power on D46, so
   **TN is not adopted in any form, nor the kill-only K** (lead's call, per the card). Post hoc,
   the gate as it stands (shifted plus surrogate legs) is **oversized on D46's 2009 step (10.2%)
-  and dip (9.4%)** against the 7.5% line; regime-null-4 (#388, open) sizes K and a gating
-  regime flag for doses with a 2009 step.
+  and dip (9.4%)** against the 7.5% line. regime-null-4 (#388) and regime-null-5 (#422) sized
+  the fixes: K fails its power line; **rule (b), a kill-only regime-step check (a gate that
+  passes fails when its dose steps near 2009 and the 2009 regime line flags on the predicted
+  side), keeps every null rate at or under 7.5% (largest 7.0%) at a power cost of at most 4.4
+  points, and is adopted for gate cards after the `docs/DECISIONS.md` entry of 2026-12-08**
+  (lead's call; nothing re-scored; 1-month-outcome gates stay on the old rule until sized there;
+  accepted cost: a real effect that comes with a 2009 dose step loses much more power). The dry
+  run prints it (helper, #433).
   Night 6 added W36 with R36 (#202),
   W37 `hack-drift` (#205), W38 `consumption-cycle` and W39 `bank-capital-premium` (#210), W40
   `quake-drift` (#215), W41 `cabinet-collapse` (#221), W43 `drought-food-margin` and the first
@@ -432,22 +465,247 @@ listed under "Still open".
   mechanism) and W96 `wage-cover` (#381, new), W97 `shelter-share` (#387, new), W98
   `starts-gap` (#387, W36's mechanism), W99 `bank-safe-share` (#391, new), W100
   `noncore-funding` (#391, W99's mechanism), W101 `invest-rate` (#390, W48's mechanism) and W102
-  `public-capital` (#390, new), each counting by
+  `public-capital` (#390, new); 2026-12-08 added W103 `profit-disagreement` (#394, W24's
+  mechanism), W104 `anxious-index` (#394, W36's mechanism), R99 (#405), W105
+  `policy-surprise-drift` (#410, new), W106 `money-growth` with R106 (#411, new), W107
+  `insider-tell` (#412, new), W108 `strike-idleness` (#413, W96's mechanism), W109
+  `policy-surprise-drift-hf` and W110 `fed-text-tone` (#418, #420, both W105's mechanism), W111
+  `news-uncertainty` (#423, W27's mechanism) and R111 (#428); each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
-  but W53, W73 and W99 failed at the gate. W42 and W52 are
+  but W53, W73, W99 and W111 failed at the gate. W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate), W92
   (wide-56 returned it) and W94 (wide-57 returned it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 137 = 0.00073 (counted again by summary-27 in `gate-null.md` on main: its
-  verdict table's 79 rows through W79 and R64, plus W80-W91, W93 and W95-W102 in the count
-  sections, the last "Count after W99 and W100"). wide-57 (#370) closed one direction: methods from other sciences
+  test: p < 0.10 / 141 = 0.00071 (`gate-null.md` on main: the superseding "Current counts
+  (recount-1, 2026-12-08)" section, #429, plus "Count after R111", #428; checked by summary-28).
+  The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
+  tested by a strategy. wide-57 (#370) closed one direction: methods from other sciences
   applied to the book's own prices (each is a transform of the asset's own price, and each
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-08 (desktop lead, day, #376, #388, #392, #394-#439)
+
+In plain words: the run tested nine new gates and three replications; all failed except W111,
+which passed kill-only and was then killed by its replication, as W99 (from the night before)
+was. All seven kill-only passes so far have died that way. Three lanes put published long-short
+premia (two centuries of them, and 208 US stock signals) against trend at the pick bar: none
+clears it, and the one near result was a cost artefact. On old London data trend's crash
+insurance shows real timing on sovereign bonds, but not on equities. The rest was housekeeping
+on data and rules: the owner's new data rules, one economic-data aggregator retired, private
+sources referred to by id, the register counting tries more honestly, and a kill-only regime
+check adopted for new gates.
+
+The desktop lead merged 42 PRs after summary-27 (#404): #376 and #392 (merged just before #404
+and not in it), #388, and #394-#439 except #400 (folded by summary-27), #404 itself, #398 and
+#435 (closed unmerged; they landed as one-commit copies, #430 for #398 and #439 for #435,
+because squash merges are disabled here), #425 and #427 (still open) and #436 (merged after
+this fold; with #441 for the next summary). **Counts, as
+recount-1 (#429) set them and R111 (#428) moved them, checked by summary-28 in `gate-null.md`
+on main: 141 mechanisms, 30 tested by a strategy, none passed; 112 gates; seven kill-only passes
+(W32, W36, W45, W53, W73, W99, W111), all seven killed by their replications (R32, R36, R45,
+R53, R73, R99, R111); family bar p < 0.10 / 141 = 0.00071 (mechanism-bar z 3.19).** From
+summary-27's 137 / 29 / 100: +4 mechanisms (W105, W106 and W107 new; BAB new by a strategy
+test, which also makes 30 tested by a strategy) and +12 gates (W103-W111, R99, R106, R111).
+Where a card proposed something else, the lead's call is used: W103 under W24's mechanism (card:
+new), R106 one gate (card: no gate), W111 under W27's mechanism (card: new). W42, W52, W67, W92
+and W94 are unused. **Pick bar: N 1,448 (register after #434), N_eff 656, z 4.78.** Records
+written while these PRs merged in quick succession quote other counts (138-140 mechanisms,
+101-110 gates); recount-1 supersedes them, and they are left as written. Merge leftovers
+recount-1 found, known and not edited (append-only files): the three W105 `note` rows of 00:47
+appear three times each in `tries.md` (the register now counts exact duplicates once), and
+`gate-null.md` holds an empty duplicate "Count after W105" heading above the real one; the
+policy-surprise-1 DONE entry also appears three times in `next-steps.md`.
+
+### Gates and replications (all fail; W111 passed kill-only, then died)
+
+- wide-62 (#394): **forecaster surveys as risk-premium states, both fail.** W103
+  `profit-disagreement` (the spread of professional forecasts of next-quarter profit growth,
+  Philadelphia Fed SPF, 578 rows 1977-2025, to the US market two months on): t -0.13, ranks 33
+  and 24 of 41. W104 `anxious-index` (forecasters' probability of a fall in output next
+  quarter): t +0.20, ranks 29 and 19. Lead's calls: W103 under W24's mechanism (forecaster
+  disagreement), W104 under W36's (the counter-cyclical premium); +2 gates, no mechanism.
+  Record `research/wide-62.md`.
+- r99-1 (#405): **R99 fails, so W99 `bank-safe-share` is dead.** W99's dose on Canada (Bank of
+  Canada: government securities over chartered banks' Canadian-dollar assets), 374 rows
+  1977-2008: t +0.60, ranks 21 and 14 of 41. The post-2008 cell (t +2.84, the opposite sign of
+  the US's -1.77) decides nothing by the card. +1 gate. Record `research/r99-1.md`.
+- policy-surprise-1 (#410): **W105 `policy-surprise-drift` fails**: the long Treasury bond's
+  excess return over days +2..+20 after 253 scheduled FOMC days 1994-2025, on the day-0 change
+  of the 2-year yield (US Treasury par curve): t +0.00, ranks 24 and 31 of 41. Lead's call: new
+  mechanism, "policy-news drift". Record `research/policy-surprise-1.md`.
+- policy-surprise-2 (#418): **W109, the one carded re-test of W105 on a 30-minute FOMC surprise
+  (SF Fed method rebuilt), fails**: t -0.71, ranks 14 and 12 of 41. Power is low (a drift as
+  large as the whole day-0 move would give t about -0.5), so it says the drift cannot be used
+  on daily data, not that it is zero. Under W105's mechanism; the class is closed for daily
+  outcomes. Record `research/policy-surprise-2.md`.
+- fed-text-1 (#420): **W110 `fed-text-tone` fails** (a word-count tone of FOMC statements, word
+  list fixed on the card, no language model; 222 events): t -0.01, ranks 37 and 27 of 41. Part
+  A built a calendar of 247 statements and 270 minutes dated by their real release (committed
+  as dates, URLs and hashes only). Post hoc: backward-shifted windows give t down to -5.1,
+  because the tone follows the bond's move in the weeks before the statement. Under W105's
+  mechanism; the FOMC-text class is closed. Record `research/fed-text-1.md`.
+- money-growth-1 (#411): **W106 `money-growth` fails, and R106 is a clean kill.** US M2 growth
+  against its own ten years, as known (Philadelphia Fed real-time vintages), 529 rows
+  1981-2025: t +0.08, ranks 10 and 25 of 41. R106, 15 countries' broad money (JST): t -1.09,
+  the wrong sign. Lead's calls: W106 new (money growth as a priced liquidity state), R106 one
+  gate; the Philadelphia Fed real-time set is an allowed vintage source (its own terms, not
+  P8's). Record `research/money-growth-1.md`.
+- insider-tell-1 (#412): **W107 `insider-tell` fails**: US insiders' net purchase ratio from SEC
+  Form 4 filings (3.79 million filings, bulk files, the contact read only from the private
+  folder), 182 rows 2010-2025: t +0.86, ranks 17 and 14 of 41. New mechanism (insiders' private
+  information). Record `research/insider-tell-1.md`.
+- strike-idleness-1 (#413): **W108 `strike-idleness` fails**: days idle in major US work
+  stoppages (BLS) against their own ten years, 421 rows 1990-2025: t +0.02, ranks 18 and 21 of
+  41. Under W96's mechanism (labour's claim on output). Record `research/strike-idleness-1.md`.
+- news-uncertainty-1 (#423): **W111 `news-uncertainty` passed kill-only** (the Baker-Bloom-Davis
+  newspaper count of US policy uncertainty, a dictionary count, against its own five years, to
+  the US market of month m+2, 1,180 rows 1927-2025: t +2.41, rank 1 of 41 earlier-dose
+  calendars; surrogates not gating at acf1 0.67), its 2009 regime line flagged on the easy
+  side. Lead's call: under W27's mechanism (the policy-uncertainty premium; a third dose after
+  W27 and W75). Record `research/news-uncertainty-1.md`.
+- r111-1 (#428): **R111 fails, so W111 is dead**: the same count for 19 other countries
+  (5,791 country-months 1990-2025, JKP market returns): t +1.47, rank 4 of 41; with W111's US
+  dose as a control t +0.53. One gate under W27's mechanism. Record `research/r111-1.md`.
+
+### Published premia at the pick bar (all fail)
+
+- bsv-bar-1 (#416): **Baltussen, Swinkels and Van Vliet's global premia 1800-2016 against
+  trend on the same instruments: all 28 candidates fail**; 22 of 25 single premia earn less than
+  their class trend (20 strong cleaner negatives). Trend plus all 20 style premia was "near" at
+  z +3.80 on cost priors. Lead's call: BAB (betting against beta) counts as a new mechanism,
+  tested by a strategy. Record `research/bsv-bar-1.md`.
+- bsv-turnover-1 (#424): **that +3.80 was never established**: with turnover measured on
+  rebuilt books (a year: trend 2.4-2.8, momentum 4.4-5.5, value 2.3-2.4, seasonal 13.7-15.9) it
+  is z +2.86, under the mechanism bar (3.19); with book volatility measured too, +0.28. Lead's
+  calls: the tradable follow-up is dropped; every future trend-plus-styles test measures
+  turnover and book volatility from the start. Robustness rows only. Record
+  `research/bsv-turnover-1.md`.
+- aqr-century-bar-1 (#421): **AQR's 40 century style series and 3 combinations, scored only on
+  the years after each style was published, against AQR's own trend series: 43 fails, none
+  near**; best z +3.03 (international stock multi-style, 2015-2025, charged US costs). N +43;
+  no new mechanism (defensive counts under BAB). Record `research/aqr-century-bar-1.md`.
+- osap-bar-1 (#419): **after publication and costs, 0 of 208 published US stock signals clear
+  the pick bar, the 3.27 cluster bar or even z 1.645**; 0 of 113 placebos; the equal-weight
+  combination z -0.75 (gross +2.23). The average signal earns 0.31% a month gross, 0.05% net
+  after publication. Methods: in the bar's difference form no placebo passes; in alpha form
+  1-4% do, so alpha-form passes need a placebo calibration (queued). N +210. Record
+  `research/osap-bar-1.md`.
+
+### Crash insurance on old data, and the halving window
+
+- p1-bonds-1 (#399): **on London-quoted sovereign bonds 1870-1926 (private dataset P1; 31
+  borrowers, 41 falls of 20% or more in 13 linked clusters) trend lost less in 12 of 13
+  clusters (the 13th a tie)**; it avoided 0.56 of each fall against 0.30 for the same exposure,
+  with a timing gap far beyond autocorrelated and block-bootstrap worlds, robust to price only,
+  a default flag, new countries only and an older signal. At cluster level it holds only
+  thinly (p 0.01-0.05). Lead's SUMMARY line, applied above: "Bond insurance: exposure only on
+  rate-driven falls (#219, #225); on 1870-1926 sovereign credit slides (private dataset P1, 13
+  clusters) trend shows timing beyond autocorrelation, handed back in the rebound (#399)".
+  Counts unchanged. Record `research/p1-bonds-1.md`.
+- p1-stocks-1 (#415): **on London equities the insurance holds only as lower exposure.** Lead's
+  SUMMARY line, applied above: "London equities 1869-1926 (private dataset P1): trend lost less
+  in 10/10 clusters; timing beats autocorrelated worlds per fall but not per cluster (p 0.11):
+  timing not shown." Fragile both ways (a 20% threshold gives timing, an older signal "in
+  between"). Data finding: P1's "stocks" file is the government-stocks section, not equity.
+  Record `research/p1-stocks-1.md`.
+- rail-2 (#407): **rail-1's carded tests on the raw US railroad share index 1857-1870 (P15
+  series 1): too few falls** (one 25% fall, which trend lost less in) and own-vol not confirmed,
+  not contradicted. Low value, as expected. Record `research/rail-2.md`.
+- halving-score-1 (#397): **the halving rule's one forward window (BTC 2025-10 to 2026-10): not
+  contradicted, one episode, kill-only** (+2.9% against `tsmom12`'s -21.4% and holding's
+  -23.5%; a four-week earlier exit). It cannot promote `halving` (it failed train); the next
+  unseen window, about 2029-10, is a pointer only. Record `research/halving-score-1.md`.
+
+### Methods and meta (descriptive; nothing re-scored)
+
+- regime-null-4 (#388) and regime-null-5 (#422): **rule (b), a kill-only regime-step check, is
+  adopted for gate cards after 2026-12-08** (see "Borrowed ideas" above). On the pooled seeds
+  its largest null rate is 7.0% and its largest power cost 4.4 points; K fails its power line
+  and is not adopted. Helper and dry-run sentence: eng-stepflag-1 (#433). Records
+  `research/regime-null-4.md`, `research/regime-null-5.md`, `research/eng-stepflag-1.md`.
+- tally-5 (#392) and tally-6 (#409): **the failed-panel tallies hold, after a sign bug was
+  fixed.** tally-5: the IR map is robust to the DK lag choice (readings move 1-5%); with R53,
+  W64 and R64 added the equity reading is about 0.22 (optimistic), with W74 the bond reading
+  about 0.38. On the way it found that tally-3's code planted all nine of its gates on the
+  mirror side of their prediction; tally-6 fixed it and re-ran the same draws: no headline
+  moves by more than 10% (lead's headlines, in "Borrowed ideas" above: bond partial R^2 about
+  1.7%, equity IR about 0.26, bond IR about 0.38 with W74). Records `research/tally-5.md`,
+  `research/tally-6.md`.
+- inputs-map-1 (#408): **every input class tested so far has failed; four had never been
+  tested** (policy surprises, central-bank text, news-based uncertainty, surveys of expected
+  returns). Lead's calls: F1 ("not announced") waived for these information classes (the card
+  states the economic channel; placebo gate and family bar unchanged; each test counts toward
+  N); "text channel dead (W34)" now reads "one weak test". The queue it set ran as W105-W111
+  above; the expected-returns survey was dropped (it fails F2). Record
+  `research/inputs-map-1.md`.
+- data-value-1 (#402): **no missing data class makes a pick-bar pass likely** (best: a century
+  of monthly multi-asset style data, 3.7% at a plausible edge); at the mechanism bar eight
+  classes could pass, best that same class (40%). Intraday, options and alternative data give
+  cleaner negatives at most. Lead's call: a haircut on published effects is a power-planning
+  input only (0.74 central for a genuinely new era, 0.5 beside it). Record
+  `research/data-value-1.md`.
+- data-wide-3 (#401), data-wide-4 (#438), data-hunt-check-1 (#431), german-lit-1 (#432) and
+  german-audit-1 (#437): **data hunting.** data-wide-3 cached 514 MB from 14 free sources (the
+  BSV, JKP, OSAP and AQR factor sets, FOMC calendars, policy surprises, surveys; raw files
+  never committed) and fed the lanes above. data-wide-4: no free and open monthly panel of 20+
+  countries from 1900 exists. The German 1870-1914 share database (open, CC BY-SA) was hand
+  downloaded and audited before any card: **no-go, the database lacks the failed firms** (0 of
+  141 Berlin firms first quoted in 1872 end within five years, against about half in the
+  literature; 73% of exits have no recorded outcome); the sketch is parked. One robots.txt
+  breach (one page read before its robots file) is reported in `german-lit-1.md`.
+
+### Data and rule changes of the run
+
+- **Owner data rules (2026-12-08):** downloaded data is never deleted (what may no longer be
+  used is "kept, not used", set aside, never removed); downloaded data never goes on GitHub in
+  any form (commits, caches, artifacts, logs); data that is not fully free and open is named in
+  public text only by its private id with a plain-words label, and a source's own series codes
+  count as names; agents see statistics of licensed data, never its rows; non-price inputs are
+  dated by their real release; text inputs use word counts fixed in advance, not a language
+  model that has read the future.
+- **Names to ids (#439, the copy of #435):** the current tree refers to private sources by id
+  (P1, P2, P7, P9-P11, publishers A-G); paths come from the private registry; history is not
+  rewritten. The aggregator retired below (P8) and some series codes are left to a later lane.
+- **P8 retired (#406) and re-sourced (#414):** the economic-data aggregator's terms forbid
+  caching, so no code fetches from it; its cached files are kept, not used; recorded verdicts
+  stand. 67 of its series now come from their public-domain publishers (the Board, BLS, the
+  Labor Department, Census, EIA); 51 of 71 cached copies are equal on every date, the rest
+  differ only by later revisions or rounding.
+- **Register (#434):** a `search` row counts at its stated N and rows identical in every cell
+  count once: N 1,236 -> 1,448, pick bar z 4.73 -> 4.78 (lead's call: applied as built). No past
+  verdict flips.
+- **Rule (b) adopted** (#422, #433; above) and **F1 waived for information classes** (#408).
+- **Engineering, live runner:** the P9 price fallback dropped and the bill rate taken from the
+  Treasury with the Board's H.15 file as fallback (#395; about 1.3 bp a year more on idle cash);
+  the distribution check runs in the daily job as warnings, never a stop, with a reviewed
+  correction path for dividends (first row TLT 2026-12-01; #403); `own_vol_70`'s fixed-70%
+  stretch is labelled and its record counted from its first active sigma (#396); late daily
+  starts keep the record honest (replay: mean 1.6 bp) and merges follow the CoS rule (1)-(4)
+  (#417); a dormant private-store data path for the P2 market-data feed, secrets not set
+  (#430); a one-off encrypted rescue of the intraday store from the Actions cache (#426); the
+  pre-window dry-run line in the gate tooling, descriptive (#376).
+
+### Lessons
+
+- **A kill-only pass is not a finding.** Seven of 112 gates passed at a rank p near 0.024, about
+  what chance gives, and seven of seven died in replication. Only a passed replication would
+  mean anything.
+- **Cost priors can make a near result.** bsv-bar-1's +3.80 vanished with measured turnover and
+  volatility: measure both from the start.
+- **For a dose fixed at a date, backward shifts are not a null** (#420): text written after a
+  market move follows the move.
+- **A check that runs through the code it checks cannot catch that code's bug** (#409): tally-3's
+  reproduction check multiplied the wrong sign back in.
+- **Alpha-form passes on published long-short books need a placebo calibration** (#419).
+- **Audit the data before carding** (#415, #437): a file named "stocks" held government bonds,
+  and a database without its failed firms cannot test momentum.
+- **Many fast merges write conflicting counts** (#429): count on main before quoting, and let one
+  recount supersede.
 
 ## Verdicts of 2026-12-07/08 (desktop lead, night, #378, #384-#387, #390, #391, #393, #400)
 
@@ -1935,44 +2193,51 @@ live code versions (#166).
 ## Still open or running
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
-  3.5-19 h late): the 2026-12-06 slot started 2026-12-07 03:41 UTC and passed, as did every
+  3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #391): this summary (summary-27, #404) and,
-  not folded here: #376 eng-dryline-1 (the pre-window dry-run line, regime-null-1, adopted in
-  principle), #388 regime-null-4 (K and a gating regime flag for 2009-step doses), #392 tally-5 (DK-lag-robust IR map; W64, R64, W74, R53 in the IR tally), #394
-  wide-62 (W103, W104), #395 eng-runner-1 (P9 out, bill rate from the Treasury), #396
-  eng-ownvol-1 (`own_vol_70`'s fixed-70% stretch), #397 halving-score-1 (the halving window's
-  forward score), #398 data-exit-1 (a licensed data path off Yahoo), #399 p1-bonds-1, #401
-  data-wide-3, #402 data-value-1 and #403 eng-divwire-1 (the distribution check in the daily
-  run, the TLT correction path).
+- Open at the time of writing (2026-12-08, after #441): this summary (summary-28, #440), #425
+  data-audit-1 (downloaded data off the tree, a proposal and a guard test) and #427 data-exit-2
+  (a private record mode for the P2 feed). #337-#439 are merged and folded, except #425 and
+  #427 (open), #436 (merged after the fold) and #398 and #435 (closed unmerged; their copies
+  #430 and #439 are folded). Merged after the fold, for the next summary: #436 inputs-wide-1
+  and #441 x1-fetch-1 (data surveys; no test, counts unchanged).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
   passes both of tally-2's failed checks and a joint JST W38 / W39 draw (tally-2), why rule X
   costs a fast book on short histories and a DGP where returns co-move with volatility
-  (rulec-speed-1); added by summary-26: an ALFRED (as-known) rerun of W96 (wide-58), why W93's
+  (rulec-speed-1); added by summary-26: an as-known rerun of W96 (wide-58), why W93's
   real dose has a wider t than synthetic step doses and the same check for monthly step doses
-  (step-dose-1), W64 / R64 / W74 / R53 in the bond tally (tally-3, on the IR yardstick per
-  tally-4), a DK-lag-robust IR map (tally-4), why a noisy expanding k costs Sharpe (rulec-speed-2;
-  its trend-DGP follow-up is #386), a robust learned window in the distribution check
-  (eng-divcheck-2; in #384); added by summary-27: K or a cheaper gating flag for 2009-step
-  doses (regime-null-3; running as #388), a cheap "order beyond a year" check of the real
-  rule-C gap (trend-dgp-1, low priority; the explanation line is otherwise closed), a surrogate
-  family local in time and a second union stream for W53 / W54 (tally-joint-1), "nth weekday"
-  payers modelled as anchor offsets in the distribution check (eng-divcheck-3), writers' dates
-  tied to their `snaps.py` pins (eng-pins-2); W102's dose from primary BEA tables (wide-61, in
-  the FRED exit); R99, W99's replication (wide-60, needed before W99 counts for anything), and
-  broker-dealer asset growth as a quarterly design (wide-60, optional). #337-#400 are merged and
-  folded except #376, #388, #392 and #394-#399, still open. The desktop lead runs the lanes
-  since the cloud lead's handoff (`next-steps.md`, "Desktop lead 2026-12-07"); CI's limit is 30
-  minutes since #346.
+  (step-dose-1), why a noisy expanding k costs Sharpe (rulec-speed-2); added by summary-27: a
+  cheap "order beyond a year" check of the real rule-C gap (trend-dgp-1, low priority; the
+  explanation line is otherwise closed), a surrogate family local in time and a second union
+  stream for W53 / W54 (tally-joint-1), "nth weekday" payers modelled as anchor offsets in the
+  distribution check (eng-divcheck-3), writers' dates tied to their `snaps.py` pins
+  (eng-pins-2), W102's dose from primary BEA tables (wide-61), broker-dealer asset growth as a
+  quarterly design (wide-60, optional); added by summary-28: a cross-country joint-resampling
+  null for p1-bonds-1 (first) and the same card on P1's corporate and railway bonds; the
+  stale-price check of the P1 equity index, then own-vol on the P1 equity pool (p1-stocks-1);
+  rule (b) sized on the 1-month-outcome designs (regime-null-5); tally-joint-1's J3s8 fallback
+  re-run with the corrected W41n draws (tally-6); the alpha-form calibration against
+  bootstrapped nulls before any alpha-form pass is believed (osap-bar-1); `jkp-bar-1`
+  (deprioritised); the read-side quarantine gate in code for P8 files and P8's names and series
+  ids to ids (fred-exit-1, names-to-ids); BEA series and as-known vintages from allowed routes
+  (fred-resource-1); correlations measured from the cache instead of an assumed rho and the
+  data map in the bar's difference form (data-value-1); `paper-trail`'s stored downloaded bars
+  under the owner's rule 2 (cache-rescue-1; #425, #427 open). Done or dropped this run: R99 (W99
+  dead), K and the gating flag (rule (b) adopted), W64 / R64 / W74 / R53 in the tallies and the
+  DK-lag-robust IR map (tally-5), the P8 exit, the distribution check's wiring and the TLT repair
+  (#403), the tradable trend-plus-styles follow-up (dropped, #424), the German momentum sketch
+  (parked, #437). The desktop lead runs the lanes (`next-steps.md`, "Desktop lead 2026-12-07");
+  CI's limit is 30 minutes since #346.
 - Leads still open: none from the halving family. The halving window's one forward score
   (#137) is spent (halving-score-1, #397): not contradicted, one episode, kill-only; `halving`
   stays failed on train, next unseen window about 2029-10. Parked, not dead: `ecy-trend`
   (#250, #254: a real-bond-yield tilt inside trend; out of sample +0.04, p 0.13-0.23). `e4` is
   closed as a lead (#198); `coin-drift-run` is dead (#157, #190).
 - Live: 12 books trade fake money daily, `own_vol_70` included (#135; it holds a fixed 70%
-  until its own sigma exists, about 2027-01, #357). The record is days old: description only.
+  until its own sigma exists, about 2027-01, #357; the reports label that stretch and count its
+  record from the first active sigma, #396). The record is days old: description only.
 
 ## Decisions
 
@@ -1987,19 +2252,21 @@ target aimed at 70% held 61% on average, grew 13.8% a year with a worst loss of 
 None of the rows is a proven edge.
 
 Needs the owner's hands: one list near the top of `next-steps.md` ("## Needs the owner's
-hands"). Since 2026-12-07 the agents decide everything technical, the daily runner included
-(owner's "Who decides", `docs/DECISIONS.md`), so the former "Open decisions for the owner" are
-agent items, each kept in `next-steps.md` with its full text: P9 out and the bill rate from
-the Treasury with H.15 as fallback (eng-runner-1, #395); the Yahoo exit design for prices,
-distributions and hourly bars (data-exit-1); the FRED / ALFRED exit (queued); the distribution
-check wired in as a warning plus the TLT 2026-12-01 repair (queued; former item (e), #384 for
-its blind spots); `own_vol_70`'s fixed-70% stretch labelled and its forward record counted from
-the first active month (eng-ownvol-1, #396); variance-null-1 proposal (d) not adopted; the
-lead's counting calls stand. Owner data rulings of 2026-12-07 (`docs/DECISIONS.md`): P1
-data may be used for rule tests as non-commercial research (raw files never committed, P1
-cited); the contact for SEC EDGAR and BLS is a project address kept in the private folder
-(`insider-tell` and `strike-idleness` unparked); sites that refuse scripts are fetched by the
-CoS browser agent where the terms allow.
+hands"), two entries: a GitHub admin setting (stop deleting merged head branches) and, only when
+the lead says so, the private market-data account and its two Actions secrets (P2; the dormant
+path is merged as #430, and its secrets must not be set before the licence fix for published
+state lands). Since 2026-12-07 the agents decide everything technical, the daily runner
+included (owner's "Who decides", `docs/DECISIONS.md`); the former owner items are agent items,
+each kept in `next-steps.md` with its full text. Done this run: P9 out and the bill rate from
+the Treasury with H.15 as fallback (#395); the P8 exit and re-sourcing (#406, #414); the
+distribution check wired in as a warning plus the TLT 2026-12-01 repair (#403); `own_vol_70`'s
+fixed-70% stretch labelled (#396); the dormant P2 path (#430). Data rules: the owner's rulings
+of 2026-12-07 (P1 usable for non-commercial research with raw files never committed; a project
+contact kept in the private folder for hosts that require one; sites that refuse scripts
+fetched by the CoS browser agent where the terms allow) and of 2026-12-08 (never delete
+downloaded data; downloaded data never on GitHub in any form; private sources named only by id
+with a plain-words label; summarised in the 2026-12-08 verdicts above). Rule (b) and the F1
+waiver for information classes are in `docs/DECISIONS.md` (2026-12-08).
 
 ## Where to read more
 
@@ -2034,10 +2301,20 @@ CoS browser agent where the terms allow.
   `rulec-speed-1.md`, `wide-57.md`, `tally-2.md`, `shift-wave-4.md`, `wide-58.md`,
   `step-dose-1.md`, `tally-3.md`, `rulec-speed-2.md`, `tally-4.md`, `wide-59.md`,
   `regime-null-3.md`, `trend-dgp-1.md`, `tally-joint-1.md`, `wide-61.md`,
-  `wide-60.md`,
+  `wide-60.md`; 2026-12-08: `tally-5.md`, `regime-null-4.md`, `wide-62.md`,
+  `halving-score-1.md`, `p1-bonds-1.md`, `data-wide-3.md`, `data-value-1.md`, `r99-1.md`,
+  `fred-exit-1.md`, `rail-2.md`, `inputs-map-1.md`, `tally-6.md`, `policy-surprise-1.md`,
+  `money-growth-1.md`, `insider-tell-1.md`, `strike-idleness-1.md`, `fred-resource-1.md`,
+  `p1-stocks-1.md`, `bsv-bar-1.md`, `eng-latecron-1.md`, `policy-surprise-2.md`,
+  `osap-bar-1.md`, `fed-text-1.md`, `aqr-century-bar-1.md`, `regime-null-5.md`,
+  `news-uncertainty-1.md`, `bsv-turnover-1.md`, `r111-1.md`, `data-hunt-check-1.md`,
+  `german-lit-1.md`, `german-audit-1.md`, `data-wide-4.md`, `eng-stepflag-1.md`,
+  `eng-register-n.md`; the superseding count in `gate-null.md` ("Current counts (recount-1,
+  2026-12-08)", #429);
   `docs/yahoo-alternatives.md`; every gate in
   `gate-null.md`; conventions in `docs/DECISIONS.md` (#272, #273, #284); engineering in PRs #247, #252,
-  #257, #264, #283, #346, #366, #368, #377, #384, #393; who decides and the owner's data rulings
+  #257, #264, #283, #346, #366, #368, #377, #384, #393, #376, #395, #396, #403, #426, #430,
+  #433, #434, #439; who decides and the owner's data rulings
   in #400 (`docs/DECISIONS.md`).
 - Night 6: `research/e4-indep-1.md`, `fx-value-real-1.md`, `calm-drag-1.md`,
   `jst-autocorr-2.md`, `wide-22.md`, `wide-23.md`, `survey-8.md`, `registry-moments-1.md`,
