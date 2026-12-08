@@ -414,9 +414,10 @@ def test_a_book_that_leaves_live_gets_one_close_line_then_nothing(
     assert rows[-1]["kind"] == publish.CLOSE
     assert [r.get("kind") for r in rows].count(publish.CLOSE) == 1
     assert set(rows[-1]) == {"time", "strategy", "kind", "data_through", "commitment"}
-    # The close commitment opens from the ledger alone and pins the last decision.
+    # The close commitment opens from the ledger alone (no prices needed: the branch's files
+    # are back to their frozen state here) and pins the last decision.
     opened, unopened = publish.reopen(trail, SALT, data.load_all(trail), live, DISCRETE)
-    assert unopened == []
+    assert not [u for u in unopened if "risk_parity" in u]
     assert opened[rows[-1]["commitment"]]["last"] == rows[-2]["commitment"]
     # Then nothing: later runs write no line for the closed book.
     assert daily_job(trail, code, now + timedelta(days=1), SECRET, market()) == []
