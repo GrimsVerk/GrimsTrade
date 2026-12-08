@@ -29,6 +29,7 @@ PLAIN: dict[str, str] = {
     "preset_careful": "Careful preset: trend, calmed when wild, 5% per coin",
     "preset_middle": "Middle preset: trend, 10% per coin",
     "own_vol_70": "Trend, sized by its own swings (aims at 70% in)",
+    report.fixed_name("own_vol_70"): "Trend at a fixed 70% (own-vol not active yet)",
 }
 
 
@@ -82,7 +83,7 @@ def verdict(days: int, proven: int, early: int) -> str:
 
 
 def render(root: Path, history: History, repo: Path = Path(".")) -> str:
-    results = report.live_results(root, history)
+    results = report.book_results(root, history)
     marks = [r.equity[-1][0] for r in results.values() if r.equity]
     if not marks:
         return "# Weekly summary\n\nNo trading days recorded yet.\n"
@@ -91,7 +92,9 @@ def render(root: Path, history: History, repo: Path = Path(".")) -> str:
     trials = report.count_tries(root, repo)
     scores = {s.name: s for s in report.live_scores(root, history, trials)}
     benches = [b for b in BENCHMARKS if b in results]
-    others = [n for n in results if n not in BENCHMARKS]
+    # A book's fixed stretch is listed but not judged (DECISIONS 2026-12-07).
+    others = [n for n in results if n not in BENCHMARKS and not report.is_fixed(n)]
+    fixed = [n for n in results if report.is_fixed(n)]
 
     def row(name: str) -> list[str]:
         r, s = results[name], scores[name]
@@ -131,6 +134,10 @@ def render(root: Path, history: History, repo: Path = Path(".")) -> str:
         lines.append(
             "| " + " | ".join([*row(name), f"{won} of {of}", sureness(s.dsr, ahead)]) + " |"
         )
+    for name in fixed:
+        lines.append(
+            "| " + " | ".join([*row(name), "-", "not judged: fixed 70%, not the rule"]) + " |"
+        )
     days = max(s.days for s in scores.values())
     strong = [n for n in ahead_of_all if (scores[n].dsr or 0) >= 0.95]
     proven = [n for n in strong if scores[n].days >= PROOF_DAYS]
@@ -158,6 +165,7 @@ def render(root: Path, history: History, repo: Path = Path(".")) -> str:
     fresh = report.freshness(history)
     if "STALE" in fresh:  # a stopped price source makes whoever holds that asset look calm
         lines[4:4] = [f"**Warning, old prices.** {fresh}", ""]
+    lines += report.warm_up_note(root, lambda n: PLAIN.get(n, report.row_name(n)))
     lines += [
         "",
         "\\* Compared with each yardstick started afresh at the moment the strategy started "

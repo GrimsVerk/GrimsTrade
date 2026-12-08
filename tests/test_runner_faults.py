@@ -9,9 +9,11 @@ refusal, exit 2).
 
 import http.client
 import inspect
+import io
 import json
 import re
 import urllib.request
+import zipfile
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -153,12 +155,6 @@ YAHOO_JUNK = {
     "no result": b'{"chart":{"result":[],"error":null}}',
     "plain text": b"Too Many Requests\r\n",
 }
-STOOQ_JUNK = {
-    "empty body": b"",
-    "no data": b"No data",
-    "a row too short": b"Date,Open,High,Low,Close,Volume\n2026-11-03,1,2\n",
-    "a price that is no number": b"Date,Open,High,Low,Close,Volume\n2026-11-03,1,2,x,1,1\n",
-}
 
 
 @pytest.mark.parametrize("junk", KRAKEN_JUNK.values(), ids=KRAKEN_JUNK)
@@ -169,15 +165,63 @@ def test_a_crypto_answer_that_is_not_data_falls_back_to_the_second_source(junk: 
 
 
 @pytest.mark.parametrize("junk", YAHOO_JUNK.values(), ids=YAHOO_JUNK)
-def test_an_etf_answer_that_is_not_data_falls_back_to_the_second_source(junk: bytes) -> None:
-    got = sources.fetch_from("SPY", date(2026, 10, 30), FIRST, market(yahoo=body(junk)))
-    assert got[0] == "stooq" and got[1][0].date == date(2026, 10, 30)
+def test_an_etf_answer_that_is_not_data_fails_and_no_other_host_is_asked(junk: bytes) -> None:
+    """Yahoo is the ETFs' only source since the Stooq fallback went (robots.txt; DECISIONS,
+    2026-12-07): a bad answer is a failure naming Yahoo, never a request elsewhere."""
+    asked: list[str] = []
+
+    def get(url: str) -> bytes:
+        asked.append(url)
+        return market(yahoo=body(junk))(url)
+
+    with pytest.raises(RuntimeError, match=r"^SPY: all sources failed: yahoo: "):
+        sources.fetch_from("SPY", date(2026, 10, 30), FIRST, get)
+    assert asked and all(u.startswith("https://query1.finance.yahoo.com/") for u in asked)
+
+
+def test_yahoo_down_is_one_problem_line_per_etf_and_nothing_else_is_asked_for_bars(
+    tmp_path: Path,
+) -> None:
+    """The runner's failure policy for a symbol whose source fails (DECISIONS, 2026-11-25): a
+    problem line, the rest of the run goes on, exit 1; the overdue check names a longer stall."""
+    run_daily.run(tmp_path, FIRST, market(), tmp_path)
+    before = {s: data.bars_path(tmp_path, s).read_bytes() for s in ("SPY", "QQQ", "GLD", "TLT")}
+    asked: list[str] = []
+
+    def get(url: str) -> bytes:
+        asked.append(url)
+        return market(yahoo=raise_(OSError("429 Too Many Requests")))(url)
+
+    problems = run_daily.run(tmp_path, FIRST + timedelta(days=1), get, tmp_path)
+    etf = [p for p in problems if "all sources failed" in p]
+    assert etf == [f"{s}: all sources failed: yahoo: 429 Too Many Requests" for s in before]
+    assert {s: data.bars_path(tmp_path, s).read_bytes() for s in before} == before
+    hosts = {u.split("/")[2] for u in asked}
+    assert "stooq.com" not in hosts and hosts <= {
+        "query1.finance.yahoo.com", "api.kraken.com", "home.treasury.gov"
+    }  # fmt: skip
+    assert len(ledger.decisions(tmp_path, "buy_hold_btc")) == 2  # crypto still decided
+    # Two sessions later, still down: the overdue line joins the failure line.
+    later = run_daily.run(tmp_path, FIRST + timedelta(days=2), get, tmp_path)
+    assert "SPY: no new bar for 2 sessions (newest stored: 2026-11-02)" in later
+
+
+def test_an_empty_yahoo_answer_is_nothing_new_and_no_other_host_is_asked() -> None:
+    asked: list[str] = []
+    empty = b'{"chart":{"result":[{"timestamp":[],"indicators":{"quote":[{}]}}],"error":null}}'
+
+    def get(url: str) -> bytes:
+        asked.append(url)
+        return empty
+
+    assert sources.fetch_from("SPY", date(2026, 11, 3), FIRST, get) == ("yahoo", [])
+    assert len(asked) == 1 and asked[0].startswith("https://query1.finance.yahoo.com/")
 
 
 @pytest.mark.parametrize(
     ("symbol", "first", "second"),
     [("BTC", k, c) for k in KRAKEN_JUNK.values() for c in COINBASE_JUNK.values()][::7]
-    + [("SPY", y, s) for y in YAHOO_JUNK.values() for s in STOOQ_JUNK.values()][::3],
+    + [("SPY", y, b"") for y in YAHOO_JUNK.values()],
 )
 def test_two_answers_that_are_not_data_store_nothing_and_are_one_problem_line(
     tmp_path: Path, symbol: str, first: bytes, second: bytes
@@ -186,8 +230,7 @@ def test_two_answers_that_are_not_data_store_nothing_and_are_one_problem_line(
     before = data.bars_path(tmp_path, symbol).read_bytes()
     junk = {"kraken": body(first), "coinbase": body(second)}
     if symbol == "SPY":
-        junk = {"query1.finance.yahoo.com/v8/finance/chart/SPY?": body(first),
-                "stooq": body(second)}  # fmt: skip
+        junk = {"query1.finance.yahoo.com/v8/finance/chart/SPY?": body(first)}  # one source
     problems = run_daily.run(tmp_path, FIRST + timedelta(days=1), market(**junk), tmp_path)
     mine = [p for p in problems if p.startswith(f"{symbol}: all sources failed")]
     assert len(mine) == 1
@@ -422,37 +465,48 @@ def test_a_contradicting_answer_from_every_source_stores_nothing_and_is_one_prob
     ]
 
 
-# --- the cash rate: a session Yahoo lacks while the Treasury is down ---
+# --- the cash rate: a session the Treasury lacks while H.15 is down ---
 
 
-def irx_without(missing: date) -> bytes:
+def treasury_without(missing: date) -> bytes:
     sessions = [d for d in DAYS if d.weekday() < 5 and d != missing]
-    ts = [int(datetime(d.year, d.month, d.day, 14, 30, tzinfo=UTC).timestamp()) for d in sessions]
-    quote = {k: [4.0] * len(ts) for k in ("open", "high", "low", "close")}
-    result = {"timestamp": ts, "indicators": {"quote": [quote | {"volume": [0] * len(ts)}]}}
-    return json.dumps({"chart": {"result": [result], "error": None}}).encode()
+    rows = [f"{d:%m/%d/%Y},4.00" for d in reversed(sessions)]
+    return "\n".join(['Date,"13 WEEKS BANK DISCOUNT"', *rows]).encode()
 
 
-def test_a_rate_gap_yahoo_leaves_with_the_treasury_down_is_a_problem_line(tmp_path: Path) -> None:
-    """Yahoo `^IRX` lacks a session inside its answer and the Treasury request fails: the rows
-    are stored (the gym carries the previous rate over that day), and the gap, which stays for
-    good, is said. Before, only stderr had the Treasury failure."""
+def test_a_rate_gap_the_treasury_leaves_with_h15_down_is_a_problem_line(tmp_path: Path) -> None:
+    """The Treasury lacks a session inside its answer and the H.15 request fails: the rows are
+    stored (the gym carries the previous rate over that day), and the gap, which stays for good,
+    is said."""
     run_daily.run(tmp_path, FIRST, market(), tmp_path)
     later = FIRST + timedelta(days=3)  # Thursday evening: Tue, Wed, Thu are new
-    get = market(**{"%5EIRX": body(irx_without(date(2026, 11, 4)))})  # Treasury: blocked
+    get = market(treasury=body(treasury_without(date(2026, 11, 4))))  # H.15: blocked
     problems = run_daily.run(tmp_path, later, get, tmp_path)
     assert [p for p in problems if p.startswith("rates")] == [
-        "rates: no rate stored for 2026-11-04 (a holiday, or a gap that stays: Yahoo lacks it "
-        "and treasury: blocked)"
+        "rates: no rate stored for 2026-11-04 (a holiday, or a gap that stays: the Treasury "
+        "lacks it and h15: blocked)"
     ]
     stored = [r.date for r in rates.load(tmp_path)]
     assert stored[-2:] == [date(2026, 11, 3), date(2026, 11, 5)]
 
 
+def h15_zip(days: list[date]) -> bytes:
+    obs = "".join(
+        f'<Obs OBS_STATUS="A" OBS_VALUE="4.00" TIME_PERIOD="{d.isoformat()}"/>' for d in days
+    )
+    xml = f'<m><Series SERIES_NAME="{rates.H15_SERIES}">{obs}</Series></m>'
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("H15_data.xml", xml)
+    return buf.getvalue()
+
+
 def test_a_rate_day_both_sources_lack_is_a_holiday_and_no_problem(tmp_path: Path) -> None:
     run_daily.run(tmp_path, FIRST, market(), tmp_path)
-    csv = b"Date,13 WEEKS BANK DISCOUNT\n11/05/2026,4.0\n11/03/2026,4.0\n"
-    get = market(**{"%5EIRX": body(irx_without(date(2026, 11, 4))), "treasury": body(csv)})
+    get = market(
+        treasury=body(treasury_without(date(2026, 11, 4))),
+        federalreserve=body(h15_zip([date(2026, 11, 3), date(2026, 11, 5)])),
+    )
     problems = run_daily.run(tmp_path, FIRST + timedelta(days=3), get, tmp_path)
     assert not any(p.startswith("rates") for p in problems), problems
 
@@ -636,20 +690,24 @@ def cut_at(needles: tuple[str, ...]) -> Callable[..., Answer]:
     return urlopen
 
 
-@pytest.mark.parametrize(
-    ("symbol", "cut", "second"),
-    [("BTC", "kraken", "coinbase"), ("SPY", "query1.finance.yahoo.com", "stooq")],
-)
 def test_a_body_cut_short_at_the_first_source_falls_back_to_the_second(
-    monkeypatch: pytest.MonkeyPatch, symbol: str, cut: str, second: str
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """`fetch_from` moves on after `http.client.IncompleteRead` (#199): the cut answer is a
     failed source, not a shorter answer and not the end of the symbol's fetch."""
-    monkeypatch.setattr(urllib.request, "urlopen", cut_at((cut,)))
+    monkeypatch.setattr(urllib.request, "urlopen", cut_at(("kraken",)))
     since = date(2026, 10, 30)
-    name, bars = sources.fetch_from(symbol, since, FIRST, sources.runner_get)
-    assert name == second and bars[0].date == since
-    assert bars == sources.fetch_from(symbol, since, FIRST, market())[1]
+    name, bars = sources.fetch_from("BTC", since, FIRST, sources.runner_get)
+    assert name == "coinbase" and bars[0].date == since
+    assert bars == sources.fetch_from("BTC", since, FIRST, market())[1]
+
+
+def test_an_etf_body_cut_short_is_a_failure_not_a_shorter_answer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(urllib.request, "urlopen", cut_at(("query1.finance.yahoo.com",)))
+    with pytest.raises(RuntimeError, match=r"SPY: all sources failed: yahoo: IncompleteRead"):
+        sources.fetch_from("SPY", date(2026, 10, 30), FIRST, sources.runner_get)
 
 
 def test_a_body_cut_short_at_every_source_is_one_problem_line_naming_it(

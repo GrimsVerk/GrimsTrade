@@ -12,28 +12,34 @@ DAY0 = date(2026, 10, 1)
 
 
 def fake_market(url: str) -> bytes:
-    """Kraken-style JSON for crypto, Stooq CSV for ETFs (Yahoo's ETF prices 'down', its dividend
-    events up but empty, the T-bill rate ^IRX up at 4%). Prices rise 1/day."""
+    """Kraken-style JSON for crypto, Yahoo chart JSON for the ETFs (their dividend events up but
+    empty), the Treasury's bill-rate CSV at 4% for the cash rate (H.15 down: not needed).
+    Prices rise 1/day."""
     days = [DAY0 + timedelta(days=i) for i in range(60)]
+    sessions = [d for d in days if d.weekday() < 5]
     if "yahoo" in url and "events=div" in url:
         return json.dumps({"chart": {"result": [{"meta": {}}], "error": None}}).encode()
-    if "yahoo" in url and "%5EIRX" in url:
-        sessions = [d for d in days if d.weekday() < 5]
+    if "yahoo" in url and "events=history" in url:
+        i_of = {d: i for i, d in enumerate(days)}
         ts = [int(datetime(d.year, d.month, d.day, 14, 30, tzinfo=UTC).timestamp())
               for d in sessions]  # fmt: skip
-        quote = {k: [4.0] * len(ts) for k in ("open", "high", "low", "close")}
-        result = {"timestamp": ts, "indicators": {"quote": [quote | {"volume": [0] * len(ts)}]}}
+        quote = {
+            "open": [50.0 + i_of[d] for d in sessions],
+            "high": [51.0 + i_of[d] for d in sessions],
+            "low": [49.0 + i_of[d] for d in sessions],
+            "close": [50.5 + i_of[d] for d in sessions],
+            "volume": [1000] * len(sessions),
+        }
+        result = {"timestamp": ts, "indicators": {"quote": [quote]}}
         return json.dumps({"chart": {"result": [result], "error": None}}).encode()
+    if url.startswith("https://home.treasury.gov/"):
+        lines = [f"{d:%m/%d/%Y},4.00" for d in reversed(sessions)]
+        return "\n".join(['Date,"13 WEEKS BANK DISCOUNT"', *lines]).encode()
     if "kraken" in url:
         ts = [int(datetime(d.year, d.month, d.day, tzinfo=UTC).timestamp()) for d in days]
         rows = [[t, str(100 + i), str(101 + i), str(99 + i), str(100.5 + i), "0", "10", 1]
                 for i, t in enumerate(ts)]  # fmt: skip
         return json.dumps({"error": [], "result": {"PAIR": rows, "last": ts[-1]}}).encode()
-    if "stooq" in url:
-        lines = ["Date,Open,High,Low,Close,Volume"]
-        lines += [f"{d},{50 + i},{51 + i},{49 + i},{50.5 + i},1000"
-                  for i, d in enumerate(days) if d.weekday() < 5]  # fmt: skip
-        return "\n".join(lines).encode()
     raise OSError("blocked")
 
 
@@ -75,7 +81,9 @@ def test_daily_runs_build_an_append_only_record(tmp_path: Path) -> None:
     assert "Backtest" not in board
     backtest = (tmp_path / "reports" / "backtest.md").read_text()
     assert backtest.startswith("# Backtest (hindsight, NOT the record)")
-    assert all(f"| {name} |" in backtest for name in LIVE)
+    # A book still in its fixed stretch shows under its label (DECISIONS 2026-12-07).
+    shown = [report.fixed_name(n) if n in report.WARM_UP else n for n in LIVE]
+    assert all(f"| {name} |" in backtest for name in shown)
 
 
 def test_a_failing_source_is_reported_but_the_rest_still_runs(tmp_path: Path) -> None:
