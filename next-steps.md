@@ -848,6 +848,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 h8-cell-1: rebuild W100 shown as-known cell 2 from the Board's own weekly H.8 release archive (no P8), compare with the P8-based cell; NOTE.txt for the two HTML-error cache files; branch h8-cell-1
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
