@@ -141,14 +141,17 @@ error.
 | tally-joint-1 | J3 main r95 / r90 (headline) | 0.84% / 0.65% | 0.84% / 0.65% | 0 |
 | tally-joint-1 | side reading (W41n in the JST draw, W50) r95 | 0.66% | 0.67% | +1.5% |
 
-Of the 148 readings compared (every r90 / r95 / IR90 / IR95 / per-gate IR95 in the four reports,
-leave-one-out included), **one moves by more than 10%** (bond J, above), two by 5-6% (tally-3
+Of the 148 readings compared (every r90 / r95 / IR90 / IR95 and per-gate IR95 in the four
+reports), **one moves by more than 10%** (bond J, above), two by 5-6% (tally-3
 equity as carded, +5.6%, one step of the 0.01% grid; bond J r90 +5.4%), the rest by 0-5%. The
 E-S2 bounds do not move (they take the JST group's minimum, which W41n does not set). The
 headline map range of tally-5's lead call becomes equity 0.261-0.275 (from 0.257-0.271) and bond
 0.396-0.422 (from 0.386-0.414). tally-joint-1's headline does not move (W41n's outcome does not
-enter W38 / W39's draws), as the card expected. Leave one out: no reading is carried by one gate
-(tally-4's / tally-5's 25% rule) on the new draws either.
+enter W38 / W39's draws), as the card expected. Leave one out (read separately on the new draws):
+equity main 0.265, largest W39 0.320 (+21%), W41 0.291 (+10%); bond J2 0.401, largest W76 0.463
+(+15%); bond with W74 0.380, largest W76 0.441 (+16%); equity with additions 0.227, largest W39
+0.263 (+16%). No reading is carried by one gate (the 25% rule) on the new draws either. tally-4's
+S4 bootstrap: equity IR95 0.260-0.270, bond 0.384-0.421.
 
 ## Reading (post hoc throughout)
 
