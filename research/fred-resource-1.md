@@ -266,10 +266,10 @@ no FRED-free loader here reproduces yet. Primary vintage archives exist for each
 
 | Use | Records | Primary vintage route | Status |
 |---|---|---|---|
-| `macro.py` `vintage_records`: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL (`fred/api/vintages`) | macro-1, info-1, rl-1, wide-27, wide-55 and the other macro.py users | private dataset P6 (monthly vintages of payrolls, M2, CPI, unemployment, industrial production; vintage dates mid-month, coarser than ALFRED's release days; provisional status, CoS ruling pending); WALCL: the Board's weekly H.4.1 release archive (rarely revised) | not rebuilt: follow-up |
+| `macro.py` `vintage_records`: PAYEMS, M2SL, CPIAUCSL, UNRATE, INDPRO, WALCL (`fred/api/vintages`) | macro-1, info-1, rl-1, wide-27, wide-55 and the other macro.py users | the Philadelphia Fed Real-Time Data Set (open, ruled 2026-12-08; files never committed; monthly vintages of payrolls, M2, CPI, unemployment, industrial production; vintage dates mid-month, coarser than ALFRED's release days); WALCL: the Board's weekly H.4.1 release archive (rarely revised) | not rebuilt: follow-up |
 | wide-60 H.8 vintages (`wide-60/alfred`) | W99 as-known cell, W100 | the Board's weekly H.8 release archive (`releases/h8/<date>/`) | not rebuilt: follow-up |
 | wide-32 REVOLSL vintages (`wide-32/alfred`) | W51, shift-wave-1/3/4, wide-49, wide-50, gate-null-6 | the Board's G.19 release archive (`releases/g19/<date>/`) | not rebuilt: follow-up |
-| wide-49 INDPRO vintages (lane-local) | W80 | private dataset P6, or the Board's G.17 release archive | not rebuilt: follow-up |
+| wide-49 INDPRO vintages (lane-local) | W80 | the Philadelphia Fed Real-Time Data Set, or the Board's G.17 release archive | not rebuilt: follow-up |
 | UMCSENT vintages | macro.py users | third-party publisher | not this lane |
 
 Appended note, for the summary lane and each record above: these as-known (ALFRED) cells rest on
@@ -292,7 +292,7 @@ private registry.
 |---|---|---|---|
 | BIS | credit to GDP (W53/R53, W54/R54, panels, gate-null-5), real house prices (W55, W56) | https://data.bis.org/help/legal | "The use of the statistics is unrestricted, provided that ... the BIS must be cited"; no storage clause: free and open with citation; take from the BIS data portal's bulk files (query-string paths are robots-disallowed) |
 | Eurostat | Irish GDP (irish-dose-1) | https://ec.europa.eu/eurostat/help/copyright-notice | "Reuse of statistical data ... for commercial or non-commercial purposes is authorised provided the source is acknowledged": free and open with citation (bulk download; the SDMX REST path is robots-disallowed) |
-| publisher A | MEI interest rates, CPI, share prices, unemployment, current account (data-long-3/4, W51, W63, W73/R73 family, r99-1) | not readable by script (403) | unverified |
+| publisher A | interest rates, CPI, share prices, unemployment, current account (data-long-3/4, W51, W63, W73/R73 family, r99-1) | not readable by script (403) | unverified |
 | publisher B | international interest rates, commodity prices (data-long-3, r99-1) | not found (404) | unverified |
 | publisher C | patent counts (W50) | not found (404); its statistics database path is robots-disallowed | unverified, script route blocked |
 | publisher D | historical macro series (R36) | not found (redirect to 404) | unverified |
@@ -329,12 +329,12 @@ Folders still read by existing code for inputs not re-sourced (kept, not used fo
 
 ## 8. Follow-ups
 
-- DEEPER: vintages from primary archives (section 5): W99/W100 from the H.8 release archive, the
-  W51 family from the G.19 archive, macro.py's vintages (private dataset P6 once the CoS rules on
-  it, or the Board's and BLS's release archives; needs a card: vintage dates shift, so a re-run
-  is a new try).
+- DEEPER: vintages from primary archives (section 5): W100 from the H.8 release archive (W99 is
+  dead: no re-run), the W51 family from the G.19 archive, macro.py's vintages (the Philadelphia
+  Fed Real-Time Data Set, or the Board's and BLS's release archives; needs a card: vintage dates
+  shift, so a re-run is a new try).
 - WIDER: BEA series. The CoS browser agent downloads the NIPA tables by hand (robots.txt
-  disallows scripts on the data paths; next-steps fetch list item 11).
+  disallows scripts on the data paths; next-steps fetch list item 12).
 - WIDER: third-party re-source where the terms are free and open (BIS, Eurostat), each with its
   own reproduction check; publishers A-D, E and G once their terms are read by hand.
 - Publisher F: its terms forbid storing; the lead decides the existing direct-download cache of
@@ -344,6 +344,6 @@ Folders still read by existing code for inputs not re-sourced (kept, not used fo
 - Refresh path: the DDP is being retired; a future refresh of `fedboard` should read each
   release's own data file.
 
-Owner's hands: none needed. BEA goes to the CoS browser fetch list (`next-steps.md`, item 11).
+Owner's hands: none needed. BEA goes to the CoS browser fetch list (`next-steps.md`, item 12).
 A free BEA API UserID registered by the owner would allow scripted BEA fetches instead; not
 requested.

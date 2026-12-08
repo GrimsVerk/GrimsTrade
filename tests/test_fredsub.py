@@ -147,6 +147,61 @@ def test_contact_errors_never_hold_a_value(tmp_path: Path) -> None:
     assert blsflat.read_contact(cfg) == "x@example.org"
 
 
+def test_contact_only_in_user_agent_never_in_output_or_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """blsflat.fetch puts the (dummy) contact into the request header only: not into stdout,
+    stderr, the cached file, the cache manifest or an error message."""
+    import urllib.request
+
+    import grimstrade.cache as gc
+
+    dummy = "dummy-contact-7f3a@example.invalid"
+    priv = tmp_path / "priv"
+    priv.mkdir()
+    (priv / "contact.toml").write_text(f'contact_email = "{dummy}"\n')
+    cfg = tmp_path / "local.toml"
+    cfg.write_text(f'private_dir = "{priv}"\n')
+    orig = blsflat.read_contact
+    monkeypatch.setattr(blsflat, "read_contact", lambda config=cfg: orig(config))
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    monkeypatch.setattr(gc, "cache_root", lambda: cache)
+    monkeypatch.setattr(blsflat.time, "sleep", lambda s: None)
+    agents: list[str] = []
+    bodies = {"cu/cu.data.1.AllItems": (BLS_HEAD + "CUUR0000SA0\t2025\tM01\t1.0\t\n").encode()}
+
+    class Resp:
+        def __init__(self, body: bytes) -> None:
+            self.body = body
+
+        def __enter__(self) -> Resp:
+            return self
+
+        def __exit__(self, *a: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return self.body
+
+    def fake_urlopen(req: urllib.request.Request, timeout: float = 0) -> Resp:
+        agents.append(str(req.get_header("User-agent")))
+        rel = req.full_url.removeprefix(blsflat.BASE)
+        return Resp(bodies.get(rel, b"<html>Access Denied</html>"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    blsflat.fetch(["cu/cu.data.1.AllItems"], "2026-01-01")
+    with pytest.raises(SystemExit) as e:
+        blsflat.fetch(["cu/cu.data.99.Missing"], "2026-01-01")
+    assert agents and all(dummy in a for a in agents)  # used where it belongs
+    out = capsys.readouterr()
+    assert dummy not in out.out + out.err + str(e.value)
+    files = [f for f in tmp_path.rglob("*") if f.is_file() and f.parent != priv]
+    assert any(f.name == "cu.data.1.AllItems" for f in files)
+    for f in files:
+        assert dummy.encode() not in f.read_bytes(), f
+
+
 def test_every_switched_copy_id_has_a_source() -> None:
     for ids in fredsub.COPY_LAST.values():
         for sid in ids:
