@@ -1817,6 +1817,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     Warsaw GPW daily all-stock files (international single stocks; terms first), Zenodo
     replication packages one by one, JKP daily all-factor file (570 MB).
 
+- DONE osap-bar-1 (PR #419; branch merges `data-wide-3` for `DW3_OSAP_PIN`): OSAP 2026.10's 212
+  predictors and 114 placebos at the pick bar (difference form vs `tsmom12` on the US market above
+  bills, z 4.72). Post-publication net: 0 of 208 clear 4.72, 3.27 or even 1.645; placebos 0 of 113;
+  equal-weight combination of all predictors from the year after publication (1994-2025) net SR
+  0.47 vs 0.69, z -0.75 (gross z +2.23); category-balanced z -1.19. Average post-publication
+  predictor earns 0.05% a month net. Methods: the difference-form bar's false-pass rate on placebos
+  is 0; the alpha form passes 1-4% of placebos at z 4.72. Record `research/osap-bar-1.md`.
+  - Counting proposal (lead decides): N + 208 (one `search` row) + 2 (C1, C2 `variant` rows);
+    placebos a `control` row, not counted. Bar after: z 4.77 (rho 0.55) to 4.99 (independent).
+  - DEEPER (eng/register): make the register count a `search` row as its stated N.
+  - DEEPER (methods): size of the NW alpha z on OSAP placebos with bootstrapped nulls before any
+    alpha-form pass on published long-short portfolios is believed.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the Yale ICF ruling is still pending (no rule test on Yale data until then;~~ the Yale
