@@ -14,7 +14,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   #272's regime line at 2009-01-01 flags on the predicted side: |Delta_x| >= 0.25, |Delta_y| >=
   0.10 and sign(Delta_x Delta_y) = the predicted sign. Delta = (mean on rows from 2009-01-01 minus
   mean on earlier rows) / SD over all gate rows; x the dose, y the outcome. The record prints STEP,
-  FLAG and the break date (a dry-run helper in `gatenull6` is an open engineering follow-up). Kill-only: it never adds a pass. Code:
+  FLAG and the break date (helper: `gatenull6.regime_step_check`, printed by `dry_run_line(..., step=...)`; lane eng-stepflag-1). Kill-only: it never adds a pass. Code:
   `research/lib/regimenull4.py` (`step_mask`, `flag_mask`, `ls_break`). **Why:** on the sized
   class (D46, D46f, M44, M47, M48, M49, D88, M43, M72, M77, M79J) it keeps every null rate at or
   under 7.5% (largest 7.0%, D88 S, where it never acts; M44 S 6.5% on two seeds) at a power cost of
@@ -26,6 +26,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   trim puts the earliest break past the 104-week window, so STEP never fires); one seed per newly
   sized design (D88, M43, M72, M77, M79J; M44 and M49 on two). Records: `research/regime-null-4.md`,
   `research/regime-null-5.md`.
+  Clarification (desktop lead, review of eng-stepflag-1): on weekly rows "from 2009-01-01" means
+  from the grid week of the cut (`regimenull2.wk`, Saturday 2008-12-27), as in the sized code.
 - 2026-12-08 (lane `eng-latecron-1`, CoS finding): **late daily starts need no runner change for
   now.** Of 26 scheduled slots (2026-11-12..12-07), 22 started 02:01-06:13 UTC; 12-01 11:02, 12-02
   17:41, 12-03 21:40 and 12-04 11:09 UTC were late. The record stays honest at any start (the

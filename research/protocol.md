@@ -388,6 +388,9 @@ and reasons: `docs/DECISIONS.md`, entries of 2026-12-02.
   gate that passes SQ-both fails if the dose's STEP at 2009 and #272's FLAG on the predicted side
   both hold; the record prints STEP, FLAG and the break date. 1-month outcomes stay on SQ-both.
   Exact text and limits in the DECISIONS entry. Cards committed after it; past gates not re-scored.
+  Helper (eng-stepflag-1): `gatenull6.regime_step_check(dose, outcome, rows, sign, freq,
+  horizon, sq_both)` decides scope and gives STEP, FLAG, the break date and (b)'s verdict;
+  the dry run prints it with `gatenull6.dry_run_line(..., step=...)`.
 
 ## Lesson note (added 2026-12-08, fed-text-1, #420; a lesson, not a rule)
 

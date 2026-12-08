@@ -13,6 +13,10 @@ Since #360 (lane eng-dryline-1): `pre_window_check` and `dry_run_line(..., pre=.
 regime-null-1's pre-window sentence (dose gap before the window, window-rotation median t beside
 the shifted median). Descriptive only, never part of a verdict.
 
+Since lane eng-stepflag-1: `regime_step_check` and `dry_run_line(..., step=...)` apply rule (b)
+of DECISIONS.md 2026-12-08 (regime-step kill, kill-only, gate cards committed after that entry):
+scope, STEP, FLAG, the dose's break date and the verdict, on regime-null-4's own functions.
+
     uv run python -I research/lib/gatenull6.py calib   # dose-only calibration (no outcome)
     uv run python -I research/lib/gatenull6.py real    # reproduce W58 with the fast statistic
     uv run python -I research/lib/gatenull6.py sim1 <cell> <outdir>  # one Part A cell
@@ -95,11 +99,19 @@ def regime_flag(
     return RegimeFlag(n_pre, n_post, dx, dy, p * (1 - p) * dx * dy, fav, flag)
 
 
-def dry_run_line(gid: str, rf: RegimeFlag, sign: int, pre: PreWindow | None = None) -> str:
+def dry_run_line(
+    gid: str,
+    rf: RegimeFlag,
+    sign: int,
+    pre: PreWindow | None = None,
+    step: StepCheck | None = None,
+) -> str:
     """One line for a gate's dry run (DECISIONS.md 2026-12-02, #272). With `pre` (from
     `pre_window_check`; DECISIONS.md 2026-12-07, #360) the pre-window sentence is appended.
-    Descriptive only: nothing here is a pass or kill condition. Without `pre` the text is
-    exactly the #272 line, so existing callers print what they printed before."""
+    With `step` (from `regime_step_check`; DECISIONS.md 2026-12-08, rule (b)) the regime-step
+    sentence is appended last: scope, STEP, FLAG, break date and (b)'s verdict, the one part of
+    the line that can be a (kill-only) condition. Without `pre` and `step` the text is exactly
+    the #272 line, so existing callers print what they printed before."""
     sg = {1: "b > 0", -1: "b < 0", 0: "none"}
     if rf.flag is None:
         line = (
@@ -112,9 +124,11 @@ def dry_run_line(gid: str, rf: RegimeFlag, sign: int, pre: PreWindow | None = No
             f"{rf.delta_y:+.2f} SD, r_break {rf.r_break:+.3f}; favours {sg[rf.favoured]}, "
             f"predicted {sg[sign]}: {'FLAG (easy side)' if rf.flag else 'no flag'}."
         )
-    if pre is None:
-        return line
-    return f"{line} {pre_window_text(pre, rf.favoured if rf.flag is not None else 0)}"
+    if pre is not None:
+        line = f"{line} {pre_window_text(pre, rf.favoured if rf.flag is not None else 0)}"
+    if step is not None:
+        line = f"{line} {step_check_text(step)}"
+    return line
 
 
 # ------------------------------------------------------------------ pre-window line (#360)
@@ -224,6 +238,156 @@ def pre_window_text(pw: PreWindow, favoured: int = 0) -> str:
         side = "on" if np.sign(pw.med_shift) == favoured else "against"
         out += f"; shifted median {side} the side the regime shifts favour"
     return out + "."
+
+
+# ------------------------------------------------------------------ rule (b) step check
+
+
+B_KILLS = "(b) kills"
+B_KILLS_IF = "(b) kills if the gate passes SQ-both"
+B_NO_ACT = "(b) does not act"
+B_OUT = "out of scope"
+SCOPE_ACF = 0.9  # DECISIONS.md 2026-12-08: dose lag-1 acf on the gate rows >= 0.9
+SCOPE_H_M = (3, 12)  # monthly outcomes rule (b) was sized on (months)
+
+
+@dataclass
+class StepCheck:
+    """Rule (b) of DECISIONS.md 2026-12-08 (regime-null-4/5) on one gate's rows. STEP, FLAG,
+    the Deltas and the break are computed whenever there are rows on both sides (shown even
+    out of scope); the verdict uses them only in scope. Rows are on the gate's grid index (month
+    `12 y + m - 1`, or `regimenull2.wk` week, Saturday to Friday) and "from 2009-01-01" means
+    from the cut's grid step, exactly as in regime-null-4/5's simulation code."""
+
+    freq: str  # "monthly" or "weekly"
+    horizon: int  # outcome horizon (months for monthly rows, weeks for weekly rows)
+    n_rows: int
+    n_pre: int
+    n_post: int
+    acf1: float  # dose lag-1 acf on the gate rows (as `acf1_cols` / gatenull2.acf1)
+    in_scope: bool
+    why_out: str  # "" in scope
+    delta_x: float
+    delta_y: float
+    break_date: date | None  # first row of the later segment of the dose's LS mean break
+    break_steps: int | None  # break minus the cut, in grid steps (months or weeks)
+    step: bool
+    flag: bool
+    favoured: int
+    sign: int
+    sq_both: bool | None
+    verdict: str
+
+
+def _grid(d: date, weekly: bool) -> int:
+    import regimenull2 as r2
+
+    return r2.wk(d) if weekly else r2.mi(d.year, d.month)
+
+
+def regime_step_check(
+    dose: Sequence[float],
+    outcome: Sequence[float],
+    rows: Sequence[date],
+    predicted_sign: int,
+    freq: str,
+    horizon: int,
+    sq_both: bool | None = None,
+) -> StepCheck:
+    """Rule (b) (DECISIONS.md 2026-12-08). `dose`, `outcome` and the row dates `rows` are
+    aligned, one outcome series (a panel gate is out of scope and must not call this); `freq`
+    "monthly" or "weekly"; `horizon` the outcome's length in grid steps; `sq_both` whether the
+    gate passes the status-quo rule (None in a dry run, before the true t is known).
+
+    Scope: monthly rows with a 3- or 12-month outcome, or weekly rows; dose lag-1 acf >= 0.9
+    on the gate rows; >= 24 rows on each side of 2009-01-01. STEP and FLAG reuse
+    `regimenull4.step_mask` / `flag_mask` / `ls_break` / `delta_cols` unchanged (the sized
+    code): STEP |Delta_x| >= 0.5 and the dose's least-squares single mean break (each segment
+    >= 15% of the rows) within 24 months / 104 weeks of 2009-01-01; FLAG |Delta_x| >= 0.25,
+    |Delta_y| >= 0.10, sign(Delta_x Delta_y) = predicted sign. Rows with a NaN dose or outcome
+    are dropped (as `regime_flag`). Kill-only: the verdict never turns a fail into a pass."""
+    import regimenull4 as r4
+
+    if freq not in ("monthly", "weekly"):
+        raise ValueError(f"freq must be 'monthly' or 'weekly', not {freq!r}")
+    if predicted_sign not in (-1, 1):
+        raise ValueError("predicted_sign must be -1 or 1")
+    weekly = freq == "weekly"
+    x = np.asarray(dose, dtype=float)
+    yy = np.asarray(outcome, dtype=float)
+    if not len(x) == len(yy) == len(rows):
+        raise ValueError("dose, outcome and rows must have the same length")
+    ok = ~(np.isnan(x) | np.isnan(yy))
+    c = np.array([_grid(d, weekly) for d in rows], dtype=int)[ok]
+    ds = [d for d, k in zip(rows, ok, strict=True) if k]
+    x, yy = x[ok], yy[ok]
+    order = np.argsort(c, kind="stable")
+    c, x, yy = c[order], x[order], yy[order]
+    ds = [ds[i] for i in order]
+    if len(c) and (np.diff(c) == 0).any():
+        raise ValueError(f"two rows on one {'week' if weekly else 'month'} of the grid")
+    cut = _grid(CUT, weekly)
+    window = r4.STEP_WINDOW_W if weekly else r4.STEP_WINDOW_M
+    n_pre, n_post = r4.sides(c, cut) if len(c) else (0, 0)
+    a1 = float(acf1_cols(x[:, None])[0]) if len(x) >= 3 else math.nan
+    why = []
+    if not weekly and horizon not in SCOPE_H_M:
+        why.append(f"monthly {horizon}-month outcome (sized on 3 and 12; stays on SQ-both)")
+    if not a1 >= SCOPE_ACF:
+        why.append(f"dose acf1 {a1:.3f} < {SCOPE_ACF}")
+    if n_pre < r4.MIN_SIDE or n_post < r4.MIN_SIDE:
+        why.append(f"{n_pre} / {n_post} rows before / from 2009-01-01 (needs {r4.MIN_SIDE} a side)")
+    dx = dy = math.nan
+    brk_date: date | None = None
+    brk_steps: int | None = None
+    step = flag = False
+    fav = 0
+    if n_pre >= 2 and n_post >= 2:
+        post = c >= cut
+        dxa = r4.delta_cols(x[:, None], post)
+        dya = r4.delta_cols(yy[:, None], post)
+        dx, dy = float(dxa[0]), float(dya[0])
+        fav = int(np.sign(dx * dy))
+        brk = r4.ls_break(x[:, None])
+        brk_date = ds[int(brk[0])]
+        brk_steps = int(c[int(brk[0])] - cut)
+        step = bool(r4.step_mask(dxa, brk, c, cut, window)[0])
+        flag = bool(r4.flag_mask(dxa, dya, predicted_sign, c, cut)[0])
+    in_scope = not why
+    if not in_scope:
+        verdict = B_OUT
+    elif step and flag and sq_both is None:
+        verdict = B_KILLS_IF
+    elif step and flag and sq_both:
+        verdict = B_KILLS
+    else:
+        verdict = B_NO_ACT
+    return StepCheck(
+        freq, horizon, len(c), n_pre, n_post, a1, in_scope, "; ".join(why), dx, dy, brk_date,
+        brk_steps, step, flag, fav, predicted_sign, sq_both, verdict,
+    )  # fmt: skip
+
+
+def step_check_text(sc: StepCheck) -> str:
+    """The rule (b) sentence for a gate's dry run and record: scope, STEP, FLAG, break date,
+    verdict. Appended by `dry_run_line(..., step=sc)`."""
+    sg = {1: "b > 0", -1: "b < 0", 0: "none"}
+    unit = "week" if sc.freq == "weekly" else "month"
+    grid = f"{sc.freq} rows, {sc.horizon}-{unit} outcome"
+    scope = "in scope" if sc.in_scope else f"out of scope ({sc.why_out})"
+    head = (
+        f"Regime-step check (rule (b), DECISIONS.md 2026-12-08): {grid}, {sc.n_rows} rows "
+        f"({sc.n_pre} before / {sc.n_post} from 2009-01-01), dose acf1 {sc.acf1:.3f}: {scope}"
+    )
+    if sc.break_date is None:
+        return f"{head}; STEP, FLAG n/a (fewer than 2 rows on a side); verdict: {sc.verdict}."
+    lim = 104 if sc.freq == "weekly" else 24
+    return (
+        f"{head}; STEP {'yes' if sc.step else 'no'} (Delta_x {sc.delta_x:+.2f} SD, dose break "
+        f"{sc.break_date.isoformat()}, {sc.break_steps:+d} {unit}s from the cut, window "
+        f"+-{lim}); FLAG {'yes' if sc.flag else 'no'} (Delta_y {sc.delta_y:+.2f} SD, favours "
+        f"{sg[sc.favoured]}, predicted {sg[sc.sign]}); verdict: {sc.verdict}."
+    )
 
 
 # ------------------------------------------------------------------ Part A: doses
