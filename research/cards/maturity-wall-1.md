@@ -227,3 +227,8 @@ and the results file.
 - Other countries' financial accounts with release dates (sector short-term debt shares):
   terms and robots first (the ECB data API refuses agents; Eurostat, Bank of Canada, Bank of
   Japan flow-of-funds unread).
+
+## Review note (after the run; the card above is unchanged)
+
+`maturity-wall` on this card is gate **W116** (number assigned by the lead at review,
+2026-12-08), counted as a new mechanism (corporate rollover risk).

@@ -1,10 +1,10 @@
-# maturity-wall-1: the short-term share of US corporate debt does not predict the US market (gate `maturity-wall`, FAIL)
+# maturity-wall-1: the short-term share of US corporate debt does not predict the US market (gate W116 `maturity-wall`, FAIL)
 
 Lane `maturity-wall-1`, 2026-12-08 (desktop lead 2; ideas-triage-1 rank 3, PR #468). Card
 `research/cards/maturity-wall-1.md`, pushed (d625da84, 17:09 UTC) before any number; code
 `research/lib/maturitywall1.py` and its fetcher; dry run `research/results/maturity-wall-1-dry.md`
 (pushed 296e73fb before the real run); results `research/results/maturity-wall.md`; tests
-`tests/test_maturitywall1.py`. Gate id: the lead assigns the W number.
+`tests/test_maturitywall1.py`. Gate id: **W116** (assigned by the lead at review; the card and code call it `maturity-wall`).
 
 **Verdict: FAIL, a clean kill.** When more of US non-financial corporate debt falls due within a
 year than over the past five years, the US market's next-year excess return is not higher: t
@@ -88,12 +88,10 @@ horizon -0.36; rows to 1995-06 +0.49, from 1995-07 -0.87, **from 2012-07 -4.16**
 ## 5. Tries and counts
 
 One `note` row in `research/tries.md` (the gate with its cells). The dry run is not a try.
-Counting proposed (the lead decides): +1 gate, +1 mechanism (rollover risk of the corporate
-sector; reviewer options W38's cycle premium, W46's firm timing on the debt side, W91's
-duration supply). Count at launch (`main` 08e4f545, in the card): 141 mechanisms, 112 gates. Recount on `main` after
+Counting, lead's call at review: a new mechanism, corporate rollover risk (the refinancing risk of the corporate sector's debt falling due); W38 (a business-cycle consumption premium), W46 (firms timing equity issues) and W91 (Treasury duration supply on bond returns) test other channels: +1 gate, +1 mechanism; the count section is left to the summary lane.
+The card's proposal was the same (reviewer options W38's, W46's or W91's). Count at launch (`main` 08e4f545, in the card): 141 mechanisms, 112 gates. Recount on `main` after
 merging it into this branch (gate-null.md, R106b row, after W112 #462 and R106b #451): **142 mechanisms, 30 tested by a
-strategy, none passed; 114 gates; seven kill-only passes, all killed; bar 0.10 / 142 = 0.00070.** As proposed:
-143 / 115 / 0.10 / 143 = 0.00070. No pass, so nothing changes in
+strategy, none passed; 114 gates; seven kill-only passes, all killed; bar 0.10 / 142 = 0.00070.** Main has moved since; the summary lane recounts. No pass, so nothing changes in
 any book.
 
 ## 6. Tests

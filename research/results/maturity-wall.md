@@ -1,4 +1,4 @@
-# Gate `maturity-wall` (maturity-wall-1; card research/cards/maturity-wall-1.md)
+# Gate W116 `maturity-wall` (maturity-wall-1; card research/cards/maturity-wall-1.md)
 
 Code `research/lib/maturitywall1.py`, one real run. Inputs: the Board's Z.1 package (`fed-ddp/z1-2026-12-08/`), the Board's Z.1 release-dates page and archived release data files (`maturity-wall-1/z1-archive/2026-12-08/`), H.15 and G.17 packages, cached French factors (no Yahoo file, no P8 file). Source: Board of Governors of the Federal Reserve System.
 
