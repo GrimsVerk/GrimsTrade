@@ -43,3 +43,77 @@ All pass: **yes**.
 | W64 | tally-5/W64-[0-9][0-9][0-9].npz; tally-5/A-W64.npz | 41 | `57d1c86dd980cdc9...` | tally5.src_w64 | data-long-4/jst | none |
 | R64 | tally-5/R64-[0-9][0-9][0-9].npz; tally-5/A-R64.npz | 41 | `7ac0a9d204f0c819...` | tally5.src_r64 | insure-2/raw-2026-11-18, reversal-3rd-1/bis | none |
 | shared | tally-8/check-ok.json; tally-5/check-ok.json; tally-9/hmap.json | 3 | `b94f96e904cadc98...` | - | - | none |
+
+## Check E on open doses (abs(rho) >= 0.20 on >= 30 cells binds)
+
+| Gate | with | kind | rho | cells | combination | recorded (tally-7 / tally-9) | sensitivities rho (cells) |
+|---|---|---|---:|---:|---|---|---|
+| W115 | W56 | same calendar (quarterly; tally-7's fixed factor) | +0.201 | 232 | bound | +0.201 (232) | - |
+| W115 | W59 | same calendar (quarterly; tally-7's fixed factor) | -0.137 | 232 | independent | -0.137 (232) | - |
+| W125 | W38 | same calendar (annual) | +0.193 | 724 | independent | +0.193 (724) | - |
+| W125 | W39 | same calendar (annual) | -0.012 | 1712 | independent | -0.012 (1712) | - |
+| W125 | W41n | same calendar (annual) | +0.021 | 327 | independent | +0.021 (327) | - |
+| W125 | R53 | same calendar (annual) | +0.230 | 1092 | bound | +0.230 (1092) | - |
+| W125 | W64 | same calendar (annual) | +0.160 | 916 | independent | +0.160 (916) | - |
+| W125 | R64 | same calendar (annual) | - | 0 | independent | - | - |
+| W125 | R106b | same calendar (annual) | -0.066 | 427 | independent | -0.066 (427) | - |
+| W125 | R106 | same calendar (annual) | -0.125 | 1562 | independent | -0.125 (1562) | - |
+| R114 | R111 | same calendar (monthly) | -0.313 | 272 | bound | -0.313 (272) | - |
+| R114 | R117 | same calendar (monthly) | +0.574 | 5534 | bound | +0.574 (5534) | - |
+| R114 | W121 | same calendar (monthly) | - | 0 | independent | - | - |
+| R114 | W41 | same calendar (monthly) | - | 0 | independent | - | - |
+| R111 | W56 | monthly -> quarterly | +0.058 | 128 | independent | +0.058 (128) | +0.07 (128); +0.08 (128); +0.03 (128) |
+| R111 | W59 | monthly -> quarterly | +0.104 | 128 | independent | +0.104 (128) | +0.08 (128); +0.05 (128); +0.07 (128) |
+| R111 | W115 | monthly -> quarterly | +0.448 | 101 | bound | +0.448 (101) | +0.35 (101); +0.37 (102); +0.51 (100) |
+| R111 | W38 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R111 | W39 | monthly -> annual | +0.007 | 187 | independent | +0.007 (187) | +0.02 (179); -0.02 (179); -0.05 (195) |
+| R111 | W57 | monthly -> annual | -0.058 | 125 | independent (a sensitivity binds) | -0.058 (125) | -0.00 (121); -0.26 (126); -0.03 (124) |
+| R111 | W41n | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R111 | R106b | monthly -> annual | +0.461 | 18 | independent | +0.461 (18) | +0.26 (14); +0.48 (14); +0.10 (21) |
+| R111 | R106 | monthly -> annual | -0.014 | 227 | independent | -0.014 (227) | -0.01 (218); +0.07 (218); -0.16 (236) |
+| R111 | R53 | monthly -> annual | +0.070 | 236 | independent | +0.070 (236) | +0.11 (227); +0.06 (227); +0.04 (245) |
+| R111 | W64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R111 | R64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R111 | W125 | monthly -> annual | +0.159 | 170 | independent | +0.159 (170) | +0.07 (163); +0.09 (163); +0.18 (177) |
+| R117 | W56 | monthly -> quarterly | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | W59 | monthly -> quarterly | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | W115 | monthly -> quarterly | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | W38 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | W39 | monthly -> annual | +0.185 | 34 | independent (a sensitivity binds) | +0.185 (34) | +0.33 (33); +0.21 (33); +0.11 (35) |
+| R117 | W57 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | W41n | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | R106b | monthly -> annual | -0.241 | 13 | independent | -0.241 (13) | -0.22 (12); -0.35 (12); +0.06 (14) |
+| R117 | R106 | monthly -> annual | +0.233 | 35 | bound | +0.233 (35) | +0.28 (34); +0.22 (34); +0.06 (36) |
+| R117 | R53 | monthly -> annual | -0.062 | 36 | independent | -0.062 (36) | -0.07 (35); -0.02 (35); -0.02 (37) |
+| R117 | W64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | R64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R117 | W125 | monthly -> annual | -0.086 | 36 | independent (a sensitivity binds) | -0.086 (36) | +0.08 (35); +0.06 (35); -0.22 (37) |
+| W121 | W56 | monthly -> quarterly | +0.219 | 143 | bound | +0.219 (143) | +0.22 (144); +0.21 (144); +0.23 (142) |
+| W121 | W59 | monthly -> quarterly | -0.042 | 178 | independent | -0.042 (178) | -0.01 (179); -0.04 (179); -0.01 (177) |
+| W121 | W115 | monthly -> quarterly | +0.067 | 90 | independent | +0.067 (90) | +0.06 (91); +0.06 (91); +0.16 (89) |
+| W121 | W38 | monthly -> annual | -0.068 | 448 | independent | -0.068 (448) | -0.10 (447); -0.10 (437); -0.05 (463) |
+| W121 | W39 | monthly -> annual | -0.075 | 1458 | independent | -0.075 (1458) | -0.08 (1459); -0.08 (1445); -0.05 (1472) |
+| W121 | W57 | monthly -> annual | +0.021 | 389 | independent | +0.021 (389) | +0.01 (401); +0.01 (400); +0.03 (378) |
+| W121 | W41n | monthly -> annual | -0.096 | 674 | independent | -0.096 (674) | -0.09 (676); -0.09 (662); -0.06 (674) |
+| W121 | R106b | monthly -> annual | -0.003 | 385 | independent | -0.003 (385) | -0.01 (386); -0.04 (384); +0.01 (386) |
+| W121 | R106 | monthly -> annual | -0.040 | 1436 | independent | -0.040 (1436) | -0.04 (1435); -0.04 (1425); -0.05 (1449) |
+| W121 | R53 | monthly -> annual | -0.049 | 1066 | independent | -0.049 (1066) | -0.03 (1066); -0.05 (1062); -0.07 (1054) |
+| W121 | W64 | monthly -> annual | +0.000 | 602 | independent | +0.000 (602) | -0.00 (603); +0.05 (596); -0.02 (607) |
+| W121 | R64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| W121 | W125 | monthly -> annual | +0.001 | 1178 | independent | +0.001 (1178) | +0.01 (1181); +0.01 (1172); -0.01 (1171) |
+| R114 | W56 | monthly -> quarterly | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | W59 | monthly -> quarterly | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | W115 | monthly -> quarterly | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | W38 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | W39 | monthly -> annual | +0.377 | 34 | bound | +0.377 (34) | +0.52 (34); +0.45 (33); +0.32 (35) |
+| R114 | W57 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | W41n | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | R106b | monthly -> annual | -0.225 | 13 | independent | - | -0.29 (13); -0.50 (12); +0.14 (14) |
+| R114 | R106 | monthly -> annual | -0.015 | 35 | independent | - | -0.09 (35); -0.18 (34); +0.12 (36) |
+| R114 | R53 | monthly -> annual | -0.285 | 36 | bound | -0.285 (36) | -0.30 (36); -0.26 (35); -0.23 (37) |
+| R114 | W64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | R64 | monthly -> annual | - | 0 | independent | - | - (0); - (0); - (0) |
+| R114 | W125 | monthly -> annual | -0.011 | 36 | independent (a sensitivity binds) | - | +0.15 (36); +0.30 (35); -0.27 (37) |
+| W125 | W41 | monthly -> annual | +0.035 | 1193 | independent | +0.035 (1193) | +0.05 (1192); +0.06 (1186); +0.01 (1186) |
+
+Every recomputed pair equals its recorded value (tally-7, tally-9, tally-r114) to the shown digits.
