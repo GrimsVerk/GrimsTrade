@@ -857,14 +857,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `test_audit_stats.py` into `research_memo` (~100 s); share the private-mode synthetic trails of
   `test_private_publish.py`/`test_leak_lp.py` after profiling (~105 s). DEEPER: memo inside `ledger.py` (runner
   change: dry run + review); bound the every-branch read using the register.
-- DONE p8-slip-2 (branch p8-slip-2; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1 withdrawn. per-market-ir-1
-  results withdrawn (stub); check cells with W50 / W53-W56 and their rebuilt real t withdrawn in tally-7, -9, -joint-2;
-  notes in tally-7, -8, -9, -joint-2, -r114; #529 commented; figures in the private note; `snaps.p8_guard` +
-  GRIMSTRADE_P8_REPRODUCE in every P8-origin reader and the P8-gate draw loaders (`tests/test_p8guard.py`).
-  - OPEN (lead + CoS, before merge): every equity reading of tally-7/8/9/joint-2/r114 rests on cached W50 / W53-W55 draws
-    (tally-2 J, tally-3 / tally-6 W50-PS, tally-5 A-files), not only via check E; headlines unchanged pending the ruling.
-  - Follow-ups: gate the built panels derived from P8 copies (data-long-3 / data-long-4 `long_x` outputs) by path; a
-    re-tally of the equity family without W50 / W53-W55 under a new card if the CoS withdraws those headlines.
+- DONE p8-slip-2 (PR #542; `research/p8-slip-2.md`; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1.
+  Withdrawn: per-market-ir-1's results, check-E cells with W50 / W53-W55 (tally-7, -9), their rebuilt real t
+  (tally-joint-2), #529. Provisional (CoS 13:27): tally-7/8/9/joint-2/r114 readings and the bond family (W63).
+  W56 shown clean (IHPD + French only) and restored. `snaps.p8_guard` + GRIMSTRADE_P8_REPRODUCE in every
+  P8-origin reader and the P8-built draw loaders.
+  - Follow-ups: re-tally without W50 / W53-W55 (separate lane, launched by the lead); W63 re-sourcing (separate lane);
+    gate-power-2 rebuilt W50 / W53-W56 designs after #406 (cache times 2026-12-08 22:10-22:36 UTC), lead to rule;
+    a W56-only loader before any W56 joint-draw rebuild; gate the data-long-3 / data-long-4 built panels by path.
 - DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
   **Results withdrawn under p8-exit-1** (p8-slip-2, 2026-12-09): its readings rested on W50 / W53-W56 designs rebuilt from
   P8-origin files after the rule; the record is a stub, figures only in a private note.

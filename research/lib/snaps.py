@@ -70,12 +70,18 @@ def p8_id(key: str) -> str:
 # the gate being re-run (comma- or space-separated gate ids, e.g. "W53" or "W54,W55").
 P8_REPRODUCE_ENV = "GRIMSTRADE_P8_REPRODUCE"
 # Gates whose designs were rebuilt from P8-origin files (W50 patent grants; W53-W55 BIS series via
-# P8). W56's own dose is the Dallas Fed IHPD (not P8), but its cached draws were made jointly with
-# W53-W55's and it is listed in the CoS ruling of 2026-12-09, so it is gated too.
-P8_GATES = ("W50", "W53", "W54", "W55", "W56")
-# A cached file named after one of those gates (`W53-J-003.npz`, `A-W50.npz`, `W55-PS-010.npz`,
-# `W53-F0.npz`, `W56-PB.json`, ...) is a draw or design built from it.
+# P8): every cached file named after one of them (`W53-J-003.npz`, `A-W50.npz`, `W55-PS-010.npz`,
+# `W53-F0.npz`, ...) is a draw or design built from P8 data.
+P8_GATES = ("W50", "W53", "W54", "W55")
 _P8_DERIVED = re.compile(r"^(?:A-|dose-)?(" + "|".join(P8_GATES) + r")(?:[-_.]|$)")
+# W56's own dose and design are the Dallas Fed IHPD and French returns only (p8-slip-2, CoS ruling
+# 2026-12-09 13:27 UTC; evidence in research/p8-slip-2.md): its own per-gate caches pass. Refused:
+# its joint draws with W53-W55 (tally-2 `W56-J*`, tally-joint-1 `W56-J3*`, whose calendar and
+# fill come from the P8-built designs), tally-5's `A-W56` (built on those joint batches), and
+# gate-power-2's W56 draws (captured by running house-value-1 with its P8 control reads after
+# p8-exit-1).
+_P8_BUILT_W56 = re.compile(r"^(?:A-W56\.|W56-J)")
+_P8_BUILT_DIRS = {"W56": ("gate-power-2",)}
 _GATE_ID = re.compile(r"^[WR]\d+[a-z]?$")
 
 
@@ -94,13 +100,21 @@ def _p8_dir_names() -> tuple[str, ...]:
 
 def p8_origin(path: str | Path) -> str | None:
     """Why `path` is P8-origin: "raw" (a folder or file of P8 copies), the gate id whose draws or
-    design it holds (a cached file named after one of `P8_GATES`), or None."""
+    design it holds (a cached file named after one of `P8_GATES`, or one of W56's P8-built
+    caches), or None."""
     parts = Path(path).parts
     names = _p8_dir_names()
     if any(p == n or p.startswith(n + "-") for p in parts for n in names):
         return "raw"
-    m = _P8_DERIVED.match(parts[-1]) if parts else None
-    return m.group(1) if m else None
+    if not parts:
+        return None
+    m = _P8_DERIVED.match(parts[-1])
+    if m:
+        return m.group(1)
+    w56 = re.match(r"^(?:A-)?W56(?:[-_.]|$)", parts[-1])
+    if w56 and (_P8_BUILT_W56.match(parts[-1]) or any(d in parts for d in _P8_BUILT_DIRS["W56"])):
+        return "W56"
+    return None
 
 
 def p8_reproduce() -> frozenset[str]:

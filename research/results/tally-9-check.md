@@ -19,7 +19,7 @@
 | R111 | W53 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
 | R111 | W54 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
 | R111 | W55 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
-| R111 | W56 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
+| R111 | W56 | monthly -> quarterly | +0.058 | 128 | independent | +0.07 (128); +0.08 (128); +0.03 (128) |
 | R111 | W59 | monthly -> quarterly | +0.104 | 128 | independent | +0.08 (128); +0.05 (128); +0.07 (128) |
 | R111 | W115 | monthly -> quarterly | +0.448 | 101 | bound | +0.35 (101); +0.37 (102); +0.51 (100) |
 | R111 | W38 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
@@ -36,7 +36,7 @@
 | R117 | W53 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
 | R117 | W54 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
 | R117 | W55 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
-| R117 | W56 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
+| R117 | W56 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
 | R117 | W59 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
 | R117 | W115 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
 | R117 | W38 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
@@ -53,7 +53,7 @@
 | W121 | W53 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
 | W121 | W54 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
 | W121 | W55 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | independent as used in the readings (its basis is withdrawn) | withdrawn (P8-origin, p8-exit-1) |
-| W121 | W56 | monthly -> quarterly | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) | bound (stays: conservative default) | withdrawn (P8-origin, p8-exit-1) |
+| W121 | W56 | monthly -> quarterly | +0.219 | 143 | bound | +0.22 (144); +0.21 (144); +0.23 (142) |
 | W121 | W59 | monthly -> quarterly | -0.042 | 178 | independent | -0.01 (179); -0.04 (179); -0.01 (177) |
 | W121 | W115 | monthly -> quarterly | +0.067 | 90 | independent | +0.06 (91); +0.06 (91); +0.16 (89) |
 | W121 | W38 | monthly -> annual | -0.068 | 448 | independent | -0.10 (447); -0.10 (437); -0.05 (463) |

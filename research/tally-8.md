@@ -1,5 +1,7 @@
 # tally-8: four catch-up fails (R106, R111, R117, W121) enter the equity family, R114 is dropped at the check; every equity headline moves by more than 10%: equity IR (the like-for-like headline) 0.256 -> 0.223, with additions 0.220 -> 0.193; common r without W41 (post hoc) 0.61% -> 0.35%, J3 0.79% -> 0.51%; bond unchanged
 
+**Readings provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).** (p8-slip-2; see the note at the end.)
+
 **Verdict: the equity "ruled out" lines tighten a lot. Four panel fails landed since tally-5
 enter the equity family (R106, R111, R117, W121); R114 was dropped by the card's rank-side rule;
 none of W99-W111 is a panel gate. Every equity headline moves by more than 10%. The
@@ -206,4 +208,4 @@ a try of a strategy or gate. No gate row.
 
 ## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
 
-After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane read cached draws built from P8-origin designs (W50 and W53-W55, via `tally5.load_tg` and the tally-2 / tally-3 caches); no check-E cell of this record pairs a gate with W50 or W53-W56, so no cell is withdrawn. The equity readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.
+This lane read no P8-origin file: its readings use cached null draws that include W50 and W53-W55's (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), built from P8-origin designs before the rule. Under the CoS ruling of 2026-12-09 13:27 UTC its cells stay as recorded; the headline readings, computed before 08:55 UTC that day, are marked provisional: nothing new may build on them and no decision may cite them; a re-tally without those gates is pending. The bond readings are provisional too (W63, re-sourcing pending).

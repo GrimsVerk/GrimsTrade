@@ -104,17 +104,29 @@
    "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R111~W56": {
-   "rho": "withdrawn (P8-origin, p8-exit-1)",
-   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "rho": 0.05775486495210831,
+   "n": 128,
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": "withdrawn (P8-origin, p8-exit-1)",
+   "sens": [
+    [
+     0.06793846015738025,
+     128
+    ],
+    [
+     0.08490519885395988,
+     128
+    ],
+    [
+     0.03268528764935888,
+     128
+    ]
+   ],
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ],
-   "note": "independent as used in the readings; its basis is withdrawn"
+   ]
   },
   "R111~W59": {
    "rho": 0.10360655859530375,
@@ -469,17 +481,29 @@
    "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R117~W56": {
-   "rho": "withdrawn (P8-origin, p8-exit-1)",
-   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "rho": NaN,
+   "n": 0,
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": "withdrawn (P8-origin, p8-exit-1)",
+   "sens": [
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ],
+    [
+     NaN,
+     0
+    ]
+   ],
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ],
-   "note": "independent as used in the readings; its basis is withdrawn"
+   ]
   },
   "R117~W59": {
    "rho": NaN,
@@ -834,17 +858,29 @@
    "note": "independent as used in the readings; its basis is withdrawn"
   },
   "W121~W56": {
-   "rho": "withdrawn (P8-origin, p8-exit-1)",
-   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "rho": 0.21900059431173333,
+   "n": 143,
    "how": "bound",
    "kind": "monthly -> quarterly",
-   "sens": "withdrawn (P8-origin, p8-exit-1)",
+   "sens": [
+    [
+     0.2153164726896558,
+     144
+    ],
+    [
+     0.20775046603519592,
+     144
+    ],
+    [
+     0.23230228302541012,
+     142
+    ]
+   ],
    "sens_bound": [
     "bound",
     "bound",
     "bound"
-   ],
-   "note": "bound stays (conservative default)"
+   ]
   },
   "W121~W59": {
    "rho": -0.041703998222772175,

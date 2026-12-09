@@ -1,5 +1,7 @@
 # tally-joint-2: J3s8 fallback re-run on the correct side; an independent implementation agrees with the fixed code exactly; only the side reading moves (0.69% -> 0.71%)
 
+**Readings provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).** (p8-slip-2; see the note at the end.)
+
 **Verdict: the fixed code path is confirmed by an independent implementation (0 of 10,000 rule (d)
 booleans differ, t to 2e-14); on the correct side only the J3s8 side reading moves, r95 0.69% ->
 0.71% (+2.9%); J3s8's main reading stays 0.84%; no headline moves.**
@@ -79,7 +81,7 @@ original differ only by W41n's side, as expected (same draws, t at r 0 exactly n
 **Side check of every gate in the readings** (independent of the adapters' flip code): each
 loaded adapter's real t equals -(predicted sign) x record t for all ten (W38, W39, W41n, W53,
 W54, W55, W56, W59, W57, W50; W50 the only one predicted > 0). The loaded adapter t's of W50 and
-W53-W56 are withdrawn (P8-origin, p8-exit-1; p8-slip-2); their record t's stand. So every adapter puts its gate's predicted side where the fitter plants.
+W53-W55 are withdrawn (P8-origin, p8-exit-1; p8-slip-2); their record t's stand. So every adapter puts its gate's predicted side where the fitter plants.
 
 **W41n's J3s8 rule (d) power (%):**
 
@@ -162,4 +164,4 @@ strategy or gate.
 
 ## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
 
-After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane rebuilt the W50 and W53-W56 designs from P8-origin files for its side check; their loaded real t's are withdrawn (P8-origin, p8-exit-1) and kept only in a private note, while their record t's stand. The J3s8 readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC; the rule: no lane reads a P8-origin file) this lane read P8-origin files: it rebuilt the W50 and W53-W55 designs for its side check. Their loaded real t's are withdrawn (P8-origin, p8-exit-1) and kept only in a private note; their record t's stand; W56's loaded t stands (open IHPD dose; `research/p8-slip-2.md`). The J3s8 readings were computed before 08:55 UTC 2026-12-09 from cached null draws that include W53-W55's: they stay as recorded, marked provisional (CoS ruling 2026-12-09 13:27 UTC); nothing new may build on them and no decision may cite them.

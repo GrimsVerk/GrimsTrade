@@ -1,5 +1,7 @@
 # tally-9: on one yearly scale the equity common r without W41 is 0.39% (tally-8: 0.35%); W125 enters and tightens every equity reading, but check E across calendars binds three more pairs, and the Frechet bound then loosens the readings past tally-8's: common r 0.47%, J3 0.58%, equity IR 0.224 / 0.213; bond unchanged
 
+**Readings provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).** (p8-slip-2; see the note at the end.)
+
 **Verdict: the equity "ruled out" lines move in both directions and end looser than tally-8's.
 (1) The horizon map (post hoc, the DEEPER item) puts every gate on a one-year scale. On
 tally-8's own set it moves the common r without W41 from 0.35% to 0.39% (+11%), because R111's
@@ -7,8 +9,7 @@ monthly r is about 2.1 times larger as a one-year r. W41 counts more on this sca
 reading with W41 drops from 0.14% to 0.09%. (2) W125 enters the equity family by tally-7's
 rules. With 76% power at r 1% it tightens every reading: common r 0.30%, J3 0.41%, IR 0.199.
 (3) Check E across calendars (the WIDER item) finds three bound pairs that tally-8 did not
-check: R111 with W115 (+0.45), W121 with W56 (value withdrawn under p8-exit-1; the bound stays as
-the conservative default), R117 with R106 (+0.23 on 35 cells). The
+check: R111 with W115 (+0.45), W121 with W56 (+0.22), R117 with R106 (+0.23 on 35 cells). The
 Frechet bound chains them into one minimum. That throws away the independent information of
 R111, R117, W121 and R106, and the readings loosen: horizon-matched common r without W41
 0.47% (+34% on tally-8), J3 0.58% (+14%), equity IR 0.224 (+0%) / with additions 0.213
@@ -87,8 +88,7 @@ Monthly doses go to quarterly / annual cells by when the outcome starts (mean ov
 period's months). 51 cross-calendar pairs plus W125 against W41 (results/tally-9-check.md):
 
 - **Bound (|rho| >= 0.20 on >= 30 cells):** **R111-W115 +0.45** (101 Japan quarters;
-  sensitivities +0.35 to +0.51), **W121-W56** (value, cells and
-  sensitivities withdrawn, P8-origin, p8-exit-1; bound stays as the conservative default), **R117-R106
+  sensitivities +0.35 to +0.51), **W121-W56 +0.22** (143 cells; +0.21 to +0.23), **R117-R106
   +0.23** (35 cells, just past the 30-cell floor; +0.06 to +0.28).
 - Independent: every other pair. Four pairs cross the line under one sensitivity only (shown,
   they do not decide): R111-W55 (withdrawn, P8-origin), R111-W57 (-0.26 moved +1), R117-W39 (+0.33
@@ -213,4 +213,4 @@ readings), not counted as a try of a strategy or gate. No gate row.
 
 ## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
 
-After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane rebuilt the W50 and W53-W56 designs from P8-origin files for check E (through `panelcycle1.load_gates` and `patentgate1.load_counts`); every check-E cell pairing a gate with W50 or W53-W56 is withdrawn (P8-origin, p8-exit-1), the figures are kept only in a private note, W121-W56 stays bound (the conservative default), and the other withdrawn pairs stay as used in the readings (independent), which is a dependence on a withdrawn basis that the lead decides. The equity readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC; the rule: no lane reads a P8-origin file) this lane read P8-origin files: it rebuilt the W50 and W53-W55 designs for check E (through `panelcycle1.load_gates` and `patentgate1.load_counts`). Every check-E cell pairing a gate with W50, W53, W54 or W55 is withdrawn (P8-origin, p8-exit-1) and kept only in a private note; those pairs stay as used in the readings (independent; their basis is withdrawn). The W56 cells stand (W56's dose is the open IHPD series; `research/p8-slip-2.md`), so W121-W56 stays bound. The headline readings were computed before 08:55 UTC 2026-12-09 from cached null draws that include W50 and W53-W55's: they stay as recorded, marked provisional (CoS ruling 2026-12-09 13:27 UTC); nothing new may build on them and no decision may cite them; the bond readings are provisional too (W63, re-sourcing pending).
