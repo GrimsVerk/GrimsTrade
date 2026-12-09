@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
 import h8cell1 as h  # type: ignore[import-not-found]  # noqa: E402
@@ -117,3 +119,25 @@ def test_input_match_splits_printed_and_older_months() -> None:
     assert st["printed"] == {"pairs": 1, "equal": 0, "max_rel": 1.0 / 21.0, "at": (5, 4)}
     older = st["older"]
     assert older["pairs"] == 1 and older["equal"] == 1
+
+
+@pytest.mark.parametrize("flag", [None, "W99", "W53"])
+def test_p8_vintages_refused_unless_the_flag_names_w100(
+    flag: str | None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """p8-gap-3 (hook-replay-1's finding): the P8 vintage folder is refused before it is listed
+    unless GRIMSTRADE_P8_REPRODUCE names W100, the gate h8-cell-1 re-runs; W99 (another gate of
+    wide-60's reader) does not pass."""
+    import snaps  # type: ignore[import-not-found]  # the module h8cell1 calls (tests may reload it)
+
+    monkeypatch.delenv(snaps.P8_REPRODUCE_ENV, raising=False)
+    if flag is not None:
+        monkeypatch.setenv(snaps.P8_REPRODUCE_ENV, flag)
+    with pytest.raises(snaps.P8QuarantineError):
+        h.p8_vintages(tmp_path)
+
+
+def test_p8_vintages_read_with_w100(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W100")
+    (tmp_path / w.P8V).mkdir(parents=True)
+    assert h.p8_vintages(tmp_path) == {}
