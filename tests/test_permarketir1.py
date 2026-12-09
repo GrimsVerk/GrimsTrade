@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import permarketir1 as pm  # noqa: E402
+pm: Any = importlib.import_module("permarketir1")
 
 
 def _panel(n_m: int, n_t: int, common: float, seed: int = 0) -> tuple[np.ndarray, ...]:
