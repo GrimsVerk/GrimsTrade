@@ -29,8 +29,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from grimstrade.cache import cache_root  # noqa: E402
 from long_x import LAST, bond_returns, parse_pink, stats_pair, xlsx_rows  # noqa: E402
+
+from grimstrade.cache import cache_root  # noqa: E402
 
 P0 = "p0-held/2026-11-13T0543Z/adj"
 CURVE = "treasury/2026-11-12"
@@ -91,10 +92,7 @@ def french_daily(root: Path, zname: str, cols: Sequence[str]) -> dict[str, dict[
             continue
         rec = dict(zip(header, cells, strict=False))
         for c in cols:
-            if c == "MKT":
-                v = float(rec["Mkt-RF"]) + float(rec["RF"])
-            else:
-                v = float(rec[c])
+            v = float(rec["Mkt-RF"]) + float(rec["RF"]) if c == "MKT" else float(rec[c])
             out[c][d] = math.log1p(v / 100.0)
     return out
 
@@ -152,7 +150,9 @@ def span(a: dict[date, float], b: dict[date, float], start: date) -> str:
 
 def main() -> None:
     root = cache_root()
-    print("| Proxy vs ETF (ETF minus proxy) | Window | Steps | Corr | TE a year | Gap a year | Beta |")
+    print(
+        "| Proxy vs ETF (ETF minus proxy) | Window | Steps | Corr | TE a year | Gap a year | Beta |"
+    )  # noqa: E501
     print("|---|---|---:|---:|---:|---:|---:|")
 
     # TLT: Treasury par yields, 20y and the 20/30 mean
@@ -179,7 +179,11 @@ def main() -> None:
     gm = to_monthly(gld)
     gm = {d: v for d, v in gm.items() if d > date(2004, 11, 1)}  # first full GLD month 2004-12
     a, b = paired(gm, rgold, date(2004, 12, 1))
-    print(line("GLD (month end) vs monthly-average gold", a, b, 12, span(gm, rgold, date(2004, 12, 1))))
+    print(
+        line(
+            "GLD (month end) vs monthly-average gold", a, b, 12, span(gm, rgold, date(2004, 12, 1))
+        )
+    )
     # the averaging effect alone: GLD's own monthly average vs the same
     g_px = etf_tr(root, "GLD")
     avg: dict[date, list[float]] = {}
@@ -188,7 +192,15 @@ def main() -> None:
     gavg = sorted((k, sum(v) / len(v)) for k, v in avg.items() if k >= date(2004, 12, 1))
     rga = {d1: math.log(p1 / p0) for (_, p0), (d1, p1) in zip(gavg, gavg[1:], strict=False)}
     a, b = paired(rga, rgold, date(2005, 1, 1))
-    print(line("GLD (monthly average) vs monthly-average gold", a, b, 12, span(rga, rgold, date(2005, 1, 1))))
+    print(
+        line(
+            "GLD (monthly average) vs monthly-average gold",
+            a,
+            b,
+            12,
+            span(rga, rgold, date(2005, 1, 1)),
+        )
+    )
 
     # SPY, QQQ: French daily market and HiTec
     ff = french_daily(root, "F-F_Research_Data_Factors_daily_CSV.zip", ["MKT"])["MKT"]
@@ -201,7 +213,9 @@ def main() -> None:
             a, b = paired(r, p, start)
             print(line(f"{sym} vs {pname}, daily", a, b, 252, span(r, p, start)))
             a, b = paired(r, p, RUNNER_START)
-            print(line(f"{sym} vs {pname}, daily (runner era)", a, b, 252, span(r, p, RUNNER_START)))
+            print(
+                line(f"{sym} vs {pname}, daily (runner era)", a, b, 252, span(r, p, RUNNER_START))
+            )
             mr, mp = to_monthly(r), to_monthly(p)
             ms = date(start.year, start.month + 1, 1) if start.month < 12 else start
             a, b = paired(mr, mp, ms)
