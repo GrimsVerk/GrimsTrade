@@ -857,6 +857,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `test_audit_stats.py` into `research_memo` (~100 s); share the private-mode synthetic trails of
   `test_private_publish.py`/`test_leak_lp.py` after profiling (~105 s). DEEPER: memo inside `ledger.py` (runner
   change: dry run + review); bound the every-branch read using the register.
+- DONE p8-resource-2 (PR #541; `research/p8-resource-2.md`): BIS household and corporate credit and real house prices
+  now have an open copy (BIS bulk files, cite the BIS; open readers `hhcredit1.load_open`, `gatenull5.load_w54_open`,
+  `panelepisodes1.load_w55_open`). All five recorded gate t's reproduce from their run inputs (W50 +0.39, W53 -2.71,
+  W54 -1.20, W55 -1.37, W56 -2.24, exact rows). The as-known gates W53-W55 cannot be rebuilt from the one-vintage open
+  copy (open values on their calendar: -2.72 / -1.57 / -1.22). W56's dose is the Dallas Fed IHPD (open, no P8).
+  Stays quarantined: W50 patent counts (P14, no open copy) and the W53-W55 vintages. Follow-ups: bond-gate ten-year
+  yields from publisher A need a CoS hand download first; dated BIS snapshots from now on for open vintages.
 - DONE p8-slip-2 (PR #542; `research/p8-slip-2.md`; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1.
   Withdrawn: per-market-ir-1's results, check-E cells with W50 / W53-W55 (tally-7, -9), their rebuilt real t
   (tally-joint-2), #529. Provisional (CoS 13:27): tally-7/8/9/joint-2/r114 readings and the bond family (W63).

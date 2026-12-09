@@ -2,6 +2,18 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (decided by the agents, lane `p8-resource-2`, under the CoS ruling of 08:55 on
+  P8-origin data): **the BIS series behind W53-W55 are taken from the BIS; their as-known gates
+  stay reproducible only from P8's vintages.** BIS terms ("The use of the statistics is
+  unrestricted, provided that ... the BIS must be cited") pass the source test; total credit is
+  read from data-wide-3's held bulk file, real residential property prices from one BIS bulk file
+  (`snaps.P8R2_BIS_PIN`), through `p8resource2.load_open` and the open readers
+  `hhcredit1.load_open`, `gatenull5.load_w54_open`, `panelepisodes1.load_w55_open`. A bulk file is
+  one current vintage, so new work on these series uses a latest-vintage dose and says so; the
+  gates' recorded numbers stand (all five recorded t's reproduce, `research/p8-resource-2.md`).
+  W56's gate dose is the Dallas Fed IHPD (open, cite Mack and Martinez-Garcia 2011): no P8 input.
+  W50's patent counts (P14) have no open copy and stay quarantined. The P8 read gate on the old
+  readers is p8-slip-2's (`snaps.p8_guard`).
 - 2026-12-09 (CoS rulings 08:49, 08:55 and 13:27 UTC, lane `p8-slip-2`, PR #542; extends
   p8-exit-1 of 2026-12-08; record `research/p8-slip-2.md`): **P8-origin reads after the rule were
   a slip; the rule is now in code.** The rule lanes broke was p8-exit-1's (#406, merged 2026-12-08

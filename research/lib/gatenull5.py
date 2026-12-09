@@ -561,6 +561,18 @@ def load_w54() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - n
     return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
 
 
+def load_w54_open() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - cache
+    """W54's design on the open BIS copy (p8-resource-2): one current vintage, so the dose is
+    the latest-vintage cell's (L = d - 2 for every d), not the gate's as-known dose."""
+    x = {
+        c: hc.dose_fixed(s, 0, hc.LAST_D) for c, s in hc.p8r2.load_open("corp", hc.MARKETS).items()
+    }
+    dose = hc.demean(x)
+    rets, _ = hc.load_rets(0)
+    spec = hc.Spec()
+    return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
+
+
 def real_report(gate: str = "W53") -> str:  # pragma: no cover - needs the cache
     dose, rows, spec = load_real() if gate == "W53" else load_w54()
     surr_seed = hc.SEED if gate == "W53" else 5454  # each gate's own IAAFT seed
