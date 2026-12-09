@@ -5957,3 +5957,5 @@ Never edit or delete a row.
 | 2026-12-09 19:37 | p1-stale-ownvol-1 | before scoring (card), holding levels only: robust index (both ends traded) 39 segments; segment lag-1 acf median +0.20 (base-A4z +0.23); group Delta -0.015 (sign p 0.002); smoothness line +0.15 not met; falls:linked clusters at 25/20/15/10/7.5/5% 30:9/44:13/81:18/147:22/205:25/325:31 (research/results/p1-stale-ownvol-1.md) | note | train | - | - | - | - | - | - |
 | 2026-12-09 19:42 | p1-stale-ownvol-1 | tsmom12m@p1-stale-robust-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.63 | +9772.3% | 16.9% | 0.78 |
 | 2026-12-09 19:42 | p1-stale-ownvol-1 | tsmom12m@p1-stale-robust-pool | insure-check | train | 1870-03-31 | 1926-12-31 | 1.31 | +8021.7% | 18.6% | 0.62 |
+| 2026-12-09 19:43 | p1-stale-ownvol-1 | tsmom12m@p1-stale-end-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.65 | +8714.5% | 16.1% | 0.80 |
+| 2026-12-09 19:46 | p1-stale-ownvol-1 | tsmom12m@p1-stale-base-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.82 | +6932.3% | 12.7% | 0.69 |
