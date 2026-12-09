@@ -39,8 +39,10 @@ paper's.
 
 ## Data (open, on disk, no fetch)
 
-Bank of England, "A millennium of macroeconomic data" v3.1 (Open Government Licence v3; ruled open
-by earlier lanes): the monthly long CSV `<cache_root>/jst-autocorr-2/boe/monthly.csv` (series
+Bank of England, "A millennium of macroeconomic data" v3.1 (licence wording corrected by amendment 2:
+free to download; the publisher's website terms allow personal or internal non-commercial use;
+reuse or republication needs permission; third-party series inside it, the share index from
+1962-05, remain their owners'; open in our sense, CoS ruling 2026-12-09): the monthly long CSV `<cache_root>/jst-autocorr-2/boe/monthly.csv` (series
 values) and the workbook `<cache_root>/insure-1709-1/boe/millennium.xlsx` (notes and source columns,
 for splice identification only). Read with `python -I`; nothing committed.
 
@@ -167,3 +169,18 @@ open series).
   differ. The publisher's terms are read and quoted in the record before any number.
 - **R1 reading confirmed by the CoS:** pooled IR = the direct per-period (annualised) Sharpe of the
   implied portfolio; both readings simulated; the guard uses the lower power.
+
+## Amendment 2 (2026-12-09, after the step-1 numbers; CoS ruling and the lead's decision, about 23:40 UTC)
+
+- **Licence wording corrected.** The workbook is not under the Open Government Licence (that
+  sentence on the publisher's legal page covers its statistical database). It is free to download;
+  the publisher's website terms allow personal or internal non-commercial use; reuse or
+  republication needs permission; third-party series inside it (the share index from 1962-05)
+  remain their owners'. The CoS rules it **open in our sense**; only our own statistics go public
+  (no series, per-year tables or charts). Terms quoted and dated in the record. The Data line
+  above was corrected in place to this wording; nothing else in the card changed.
+- **Untouched-leg rule (CoS).** A gate runs only if the guard is met on the untouched leg alone,
+  with "seen" decided generously: Geczy and Samonov's 1800-2014 sample counts as seen, so the
+  untouched leg is 1755-1799, whose dose-only power at pooled IR 0.30 is 0.06 (record).
+- **Lead's decision: the lane STOPS at step 1.** No step 2, no replication run; **W130 is
+  released**. No outcome was read.

@@ -3604,9 +3604,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
-- DONE 2026-12-09 xtsmom-uk-long-1 step 1 (PR #585; card `research/cards/xtsmom-uk-long-1.md`, record `research/xtsmom-uk-long-1.md`; no outcome read, no gate): re-test of `xtsmom` on UK shares and consols, monthly 1755-2017 (Bank of England millennium workbook). Dose-only power at pooled IR 0.30 = 0.926 (lower of the two readings, own null critical value 3.313) against the earlier best 0.268: the re-test guard holds. Unseen 1755-1979 0.88, but 1755-1799 only 0.06; the slow-noise stress cell reads 0.29. Counts unchanged.
-  - LEAD: go or no-go for step 2 (gate W130 reserved).
-  - CoS: the publisher's terms (record, "The publisher's terms"): the OGL sentence on the Bank's legal page covers its statistical database, not this workbook, which falls under the general terms (download and internal non-commercial use allowed; reuse needs permission; the post-1962 share index is third-party). Is the workbook still "open" for our use?
+- STOPPED 2026-12-09 xtsmom-uk-long-1 at step 1 (PR #585; card `research/cards/xtsmom-uk-long-1.md` with amendment 2, record `research/xtsmom-uk-long-1.md`; no outcome read, no gate, W130 released, counts unchanged): re-test of `xtsmom` on UK shares and consols, monthly 1755-2017 (Bank of England millennium workbook). Dose-only power at pooled IR 0.30 = 0.926 on the full span against the earlier best 0.268, but the CoS rule (a gate runs only if the guard holds on the untouched leg alone; Geczy and Samonov's 1800-2014 sample counts as seen) leaves 1755-1799, power 0.06: lead stopped the lane.
+  - Licence wording (CoS ruling): the workbook is NOT OGL v3; it is free to download; the publisher's website terms allow personal or internal non-commercial use; reuse or republication needs permission; third-party series inside it (the share index from 1962-05) remain their owners'. Open in our sense; own statistics only in public.
+  - WIDER (low): a naming pass on earlier records that call this workbook "OGL v3" (data-wide-2, insure-1709-1, ideas-hunt-9 and others).
 
 ## Lane queue (each from `main`)
 

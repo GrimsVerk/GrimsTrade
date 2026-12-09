@@ -1,7 +1,8 @@
 # ruff: noqa: E501  (long table rows)
 """Lane xtsmom-uk-long-1, STEP 1 ONLY: the dose of a cross-asset time-series momentum re-test of
-`xtsmom` on UK shares and consols (Bank of England "A millennium of macroeconomic data" v3.1,
-OGL v3), its properties (coverage, persistence, splices) and its dose-only power by simulation.
+`xtsmom` on UK shares and consols (Bank of England "A millennium of macroeconomic data" v3.1:
+free to download; the publisher's website terms allow personal or internal non-commercial use;
+reuse or republication needs permission; third-party series inside it remain their owners'), its properties (coverage, persistence, splices) and its dose-only power by simulation.
 Card: research/cards/xtsmom-uk-long-1.md (pushed before any number).
 
 This module never reads an outcome against the dose: no later return is lined up with a dose, no

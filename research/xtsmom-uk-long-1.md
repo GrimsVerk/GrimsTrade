@@ -1,4 +1,4 @@
-# xtsmom-uk-long-1 (step 1): the guard passes: dose-only power 0.93 at pooled IR 0.30 on 1755-2017 against the earlier best 0.27; the unseen part has 0.88 (1755-1979) but only 0.06 before 1800
+# xtsmom-uk-long-1 (step 1; STOPPED): the full-span guard passes, but the untouched 1755-1799 leg has power 0.06, so no gate runs: dose-only power 0.93 at pooled IR 0.30 on 1755-2017 against the earlier best 0.27; the unseen part has 0.88 (1755-1979) but only 0.06 before 1800
 
 Lane `xtsmom-uk-long-1`, 2026-12-09 (UTC). Branch `xtsmom-uk-long-1` from `main` 4ddf76ab. **Step 1
 only:** card, dose properties, dose-only power. **No share or consol return was read against the
@@ -17,6 +17,10 @@ p < 0.10 / 150 = 0.000667, z 3.209. **This step adds no gate and changes no coun
 
 ## In plain words
 
+- **Stopped at step 1 (lead's decision, 2026-12-09).** The CoS rules that a gate runs only if the
+  guard holds on the untouched leg alone, with "seen" decided generously: the 1800-2014 multi-asset
+  momentum sample counts as seen, so the untouched leg is 1755-1799, with power 0.06 at pooled IR
+  0.30. No outcome was read, no gate ran, W130 is released, counts are unchanged.
 - **The dose is usable.** UK shares and consols give one unbroken monthly design: 3,139 dose
   months (August 1755 to February 2017, outcomes to April 2017), two legs, 6,277 rows, no gap, no
   month on an interpolated source. The 12-month dose is persistent as expected (lag-1
@@ -64,15 +68,14 @@ pages below were read once each (two pages, `www.bankofengland.co.uk`).
   Government Licence** sentence on that page is about the Bank's statistical **Database** only:
   "Reproduction of data in the Database is subject to the terms of the UK Open Government
   Licence, allowing and encouraging free and flexible data reuse."
-- **Reading (for the CoS; not a ruling).** The "OGL v3" label earlier lanes gave this workbook
-  is not found on the publisher's pages: the OGL sentence covers the Bank's statistical database,
-  and the workbook falls under the general Resources terms. Those allow download and internal,
-  non-commercial use, which is our use (code reads the file locally; only our own statistics are
-  published; no raw value is committed or republished). Reproducing the data would need the
-  Bank's permission, and some series inside are third-party (the share index from 1962-05 is the
-  FTSE All-Share). Whether this still passes the owner's "free and open" test is the CoS's call;
-  this lane changed nothing on the strength of it and computed only dose properties and synthetic
-  power. The cached monthly CSV (a third-party mirror) was used only as a cross-check: it equals
+- **CoS ruling (2026-12-09, labelled 23:40 UTC).** The workbook stays **open in our sense**, but
+  the "OGL v3" label earlier lanes gave it is wrong: the Open Government Licence sentence covers
+  the Bank's statistical database only. Correct wording: **free to download; the publisher's
+  website terms allow personal or internal non-commercial use; reuse or republication needs
+  permission; third-party series inside it (the share index from 1962-05) remain their owners'.**
+  Only our own statistics go public: no series, per-year tables or charts. This lane's results
+  are summary statistics only (dose moments, splice dates, synthetic power); no value of any
+  series is committed. The cached monthly CSV (a third-party mirror) was used only as a cross-check: it equals
   the workbook in every common month (shares 3,695, consols 3,162, prime-paper rate 3,583, Bank
   Rate 3,867 months; 0 differ).
 
@@ -168,14 +171,19 @@ wide even with serially independent noise (size at z 0.05-0.10% against 0.067% n
 1. Power at pooled IR 0.30, primary cell, lower reading, against max(z, own null critical
    value), full span: **0.926 >= 0.70**: holds.
 2. At least twice the earlier best: 2 x 0.268 = 0.536 <= 0.926: **holds**.
-3. The lead's go: **pending**. This lane stops here.
+3. The lead's go: **not given.** CoS rule (2026-12-09): a gate runs only if the guard is met on
+   the untouched leg alone, with "seen" decided generously; Geczy and Samonov's 1800-2014 sample
+   counts as seen, so the untouched leg is 1755-1799, with power **0.06** at pooled IR 0.30 (needs
+   0.70). **Lead's decision: STOP at step 1; no replication run; W130 released.**
 
 Beside the guard, for the lead's decision (not part of the card's rule): the unseen-part power is
 0.88 on 1755-1979 and 0.06 on 1755-1799; the slow-noise cell's lower reading is 0.29.
 
 ## Next
 
-- **Stop for the lead's go** (card). If go: step 2 runs the card's statistic once as W130, with
-  the real-outcome block-bootstrap null and the #284 / #272 lines, and records the verdict.
-- For the CoS: the terms reading above (is the workbook still "open" under the general Resources
-  terms, given no OGL line covers it?).
+- **Stopped at step 1** (lead's decision after the CoS's untouched-leg rule). No outcome was read,
+  no gate run, W130 released; counts unchanged. The dose code and power tables stay for any later
+  lane that finds an untouched long leg (another country's open monthly shares and government
+  bonds before 1800, or a source the 1800-2014 multi-asset studies did not use).
+- Earlier lanes' records that call this workbook "OGL v3" (data-wide-2, insure-1709-1, ideas-hunt-9,
+  and others) carry the wrong label; a naming pass can correct them to the CoS wording.
