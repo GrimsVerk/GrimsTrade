@@ -837,6 +837,31 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
+  folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
+  or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
+  open daily proxy (Treasury 20y par bond; fidelity to TLT not measured: the only ETF data held is frozen for
+  reproduction), and no book is TLT-only, so private mode with P2 stays the route; today's mode is not a
+  lasting option. Optional later: a lagged "open shadow" book set on Ken French + Treasury data, sketched in
+  `research/open-shadow-sketch.md` (no card, no code). No gate, one note row.
+  - Browser items for the CoS (Tier 2): (1) a central bank's daily gold series and its terms (could give GLD an
+    open proxy), (2) QQQ issuer's terms page; optional (3) the listing exchange's and index provider's terms.
+    Names and URLs in the private notes.
+
+- DONE ledger-consistency-2 (engineering, no statistic, no try; branch `ledger-consistency-2`): `ledgerconsistency1.py`
+  now reads a tries row's gate id where the house formats put it (`row_gate_id`: leading id, "gate W113",
+  or the first token of a card label's parenthesis, "PX1 (W121, ..."); `unlisted_gates` and `gate_rows` use
+  it, so summary-30's misses (W121, W122) are listed on a gate-null cut before their entries. Only the
+  first token of the parenthesis counts: W117's row "EI1 (W number by the lead; proposed under W114's
+  mechanism)" would otherwise parse as W114; it stays unparsed (frozen). Gates with no id-carrying row
+  (frozen, listed in the test): the five early labels, W3, W12-W17, W19-W31 (logged by idea name), W35
+  (renumbered from W34), R106b (row "R106-AK"). New rows after `TRIES_CUTOFF` (the W123 row of 2026-12-08
+  22:26) that look like gate rows must carry the id (test). Also: verdict-table rows saying "kill-only
+  PASS" count as passes (W123 was missed). Recount on main 5ccd26e7: **148 mechanisms, 30 tested, 127
+  gates, ten kill-only passes** (step from summary-30's 147/30/126/9: W123, #495, new, unreplicated pass).
+  Convention line in `research/protocol.md` ("Counting tries").
+  - Not done: no count section for W123 in gate-null.md (summary lane).
+
 - DONE news-pessimism-rep-1 (R123, required replication of W123, PR #504; `research/news-pessimism-rep-1.md`): W123's
   design frozen on 1936-05-19 .. 1963 of the same American Stories counts (W123's floor fails there; floor fixed from
   counts only at 2 financial articles and 200 tokens a session). **FAIL, W123 dead**: b +0.07 bp per SD, NW t +0.07,
