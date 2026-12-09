@@ -152,3 +152,11 @@ power used 0.10 / 149 (z 3.207); at 0.10 / 150 the power at IR 0.30 is 0.826 to 
 - None for this mechanism on these data (dead, no re-run). The owner hand item from #532 (the RFS
   2020 Internet Appendix) is no longer needed for a gate; drop it unless a later lane wants the
   published panel for another reason.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc, nothing re-scored)
+
+The power figure the lead's rule was met on (0.826 at IR 0.30, >= 0.60) is on the **per-row**
+scale. On the **pooled per-period scale** of CoS ruling R1 (`docs/DECISIONS.md`, #575):
+P = Phi(0.30 x sqrt(109 years) - 3.209) = **0.469**, before the small-sample correction (the
+gate's real null SD was 1.54, so its own critical value is higher). **The result stands and counts
+as counted.** `research/power-scale-recompute-1.md`.

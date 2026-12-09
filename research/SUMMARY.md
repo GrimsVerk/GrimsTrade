@@ -326,12 +326,21 @@ listed under "Still open".
   withdrawn, 19 kept; all 84 kept rows 41.5%); for those 19, about 8.0 passes were expected if each
   had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
-  the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
+  the r classes). Those IR figures are on the pooled per-period scale of the anchors, not per row,
+  but they measure the kill-only rule at |t| >= 2: at the bar (3.209) the 67 kept rows that could
+  be rebuilt had a median 15.9% power at a pooled IR of 0.30 (5.2% at 0.15), and 5.0% (1.2%)
+  against each design's own real-null critical value, which is above the bar in 60 of 67 (median
+  3.99; power-scale-recompute-1, #578, post hoc); on the lower of that and the direct Sharpe of
+  the implied portfolio (the lead's note under R1) 12.8% and 2.6% (4.1% and 0.7% at 0.15). The short-panel DK t over-rejects (about 1% of
+  null draws pass a 3.2 bar on about 22 annual periods, against 0.067% nominal), so past kill-only
+  passes on short annual panels were likelier to be noise than stated; no count change. **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
   at IR 0.30 of at least 0.70 and at least twice its best earlier gate's; +1 gate in N whatever
   it finds; a pass is only kill-only and needs its own replication. Used twice so far, both
   fail: W125 (#512, W48's mechanism, t -1.31) and W126 (#515, `fed-hiking`'s mechanism, t -2.07,
-  missed narrowly; its guard passed only on the month-demeaned dose). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  missed narrowly; its guard passed only on the month-demeaned dose). Both guards (and W128's power rule) were met on
+  the per-row scale; on the pooled scale of the CoS ruling R1 (#575) they would not be (analytic
+  0.56, 0.06, 0.47 at IR 0.30); results and counts stand (#578). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
