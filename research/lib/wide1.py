@@ -28,7 +28,7 @@ def calendar(sym: str) -> list[date]:
     """All trading dates of the symbol, future ones included: dates only, known in advance
     (the rule `month-end-liquidity` already uses)."""
     if sym not in _calendar:
-        _calendar[sym] = [b.date for b in data.load(harness.RESEARCH, sym, harness.UNIVERSE)]
+        _calendar[sym] = [b.date for b in harness.load_raw(sym)]
     return _calendar[sym]
 
 
