@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import xtsmomuklong1 as x  # noqa: E402
-from insure1709 import ym  # noqa: E402
+import xtsmomuklong1 as x  # type: ignore[import-not-found]  # noqa: E402
+from insure1709 import ym  # type: ignore[import-not-found]  # noqa: E402
 
 
 def test_consol_return_is_a_perpetuity_with_coupon_accrual() -> None:
