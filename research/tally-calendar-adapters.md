@@ -97,8 +97,7 @@ cached per-draw summaries (tally-1 / tally-2 / tally-5 / tally-6 / tally-joint-1
 `F5` curve in `results/tally-2.json`), which were built from P8-origin files. Under p8-exit-1
 section 5.1 that is excluded.
 
-- The reading was computed on this branch in e1fcedff. It showed no change: every reading moved
-  by 0.
+- The reading was computed on this branch in e1fcedff. Its content is not repeated here.
 - It is withdrawn in the commit that adds this record: the results files, the note row in
   `tries.md` and the code that computed it (`World`, `ir_q`, `p8_pairs` in the earlier
   `tallycaladapt_report.py`).
