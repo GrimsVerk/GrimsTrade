@@ -52,7 +52,7 @@ loans, which is not on disk (CoS browser item below).
   side can carry a verdict and the other is a description. Clusters that hold falls of both kinds
   (the 1875-77 and 1916-23 clusters mix defaulters with others) are split by fall, which lowers
   the counts further. No power figure is stated here: a split card would simulate it on its own
-  design (CoS R1 rule, `research/power-calib-1.md` on branch power-calib-1).
+  design (CoS R1 rule, `research/power-calib-1.md`, #575).
 - Index: a split card should use #399's plain chained-median bond index as its primary, because
   the question is where #399's own result lives; p1-stale-ownvol-1's (#571, in review)
   stale-quote filter was built and tested on the equity index, so on bonds it would be a check,
