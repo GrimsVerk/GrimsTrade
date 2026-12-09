@@ -2,7 +2,7 @@
 
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10).
-Needs GFZ's keyless Kp/Ap file in research/data/kp/ (CC BY 4.0; see wide-8.md).
+Needs GFZ's keyless Kp/Ap file in `kp/` (`harness.held_data`; CC BY 4.0; see wide-8.md).
 
 Run: `uv run python -I research/lib/wide8_geomag.py`  (DRY=1: counts only)
 Output: research/results/geomagnetic-storm.md
