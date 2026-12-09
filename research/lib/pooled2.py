@@ -7,7 +7,7 @@ pooled-1's 41 equity markets. Card: research/cards/pooled-2.md. Engine: pooled2_
 Data (read-only, nothing after 2025-10-31 parsed): the data-long-3 cache through
 `long_x_build` (P8 vintage daily yields, bills and H.10 rates; `panel()` for the monthly series),
 datahub gold (`long_gold`), and pooled-1's equity inputs through `pooled1.load_all()` (Ken French,
-insure-2's Yahoo indices, `research/data/adj/<ETF>.csv`, git-ignored). Cache root from
+insure-2's Yahoo indices, the held P0 copy's `adj/<ETF>.csv`). Cache root from
 `research/macro.local.json` (git-ignored) or GRIMSTRADE_DATA.
 """
 
