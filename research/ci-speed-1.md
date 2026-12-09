@@ -63,6 +63,7 @@ process), so the baseline is a little pessimistic.
 |---|---|---:|
 | df71247c (main f09d5037 plus this lane's handoff line) | 2883 passed, 3 skipped, 7 xfailed | 1,078 s (17:58) |
 | b4fc14c1 (this change) | 2884 passed, 3 skipped, 7 xfailed (the one extra pass is the new memo test) | 361 s (6:01) |
+| 4ce04079 (this change merged with main e12af99b) | 2885 passed, 3 skipped, 7 xfailed (main added one test meanwhile) | 373 s (6:13) |
 
 `tests/test_audit_data.py` alone: 641 s before (an earlier lone run), 13.5 s after; the first
 test pays the one reading (11.4 s), the other four run-based tests take 0.4-0.5 s each.
