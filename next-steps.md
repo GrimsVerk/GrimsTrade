@@ -874,6 +874,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CFTC (CoS 08:14 UTC): www.cftc.gov refuses AI agents since about 2026-12-09 (Tier 1, owner's hand only); held files stay usable;
     new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
     private lane file).
+
+- DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
+  outcome. Counting: new mechanism by the lane's reading (market liquidity premium), not W9's or W114's; lead to
+  rule. Under either dead mechanism the re-test guard fails (0.66 < 0.70). Source open: World Bank WDI
+  `CM.MKT.TRNR` (CC BY 4.0 on the series; archive vintages from 1998) instead of GFDD. Power on the dose only:
+  N_eff 169, P 0.08 / 0.66 / 1.00 at IR 0.15 / 0.30 / 0.50. Follow-ups: the lead's counting call; if new, a card
+  lane uses the outline in the record (first-published vintages, own-past and year demeaning, controls for own
+  past returns and volatility).
+
 - DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
   ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
   148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
