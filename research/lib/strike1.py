@@ -201,7 +201,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"7. annual step dose, rows 1966-09 .. 2025-08: "
         f"{cell(g, build(mkt, daily, spec_l), dose=annual_dose(idle_a), spec=spec_l)}"
     )
-    gap = gap_series(parse_unemp(p8_guard(root / UNEMPLOYMENT).read_text()))
+    gap = gap_series(parse_unemp(p8_guard(root / UNEMPLOYMENT, "W108").read_text()))
     c.append(f"8. residual on the unemployment gap: {cell(g, dose=residualise(d, gap))}")
 
     out = ["# W108 `strike-idleness` (strike-idleness-1; card research/cards/strike-idleness-1.md)",

@@ -27,7 +27,10 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     root = cache_root()
     parts = {
-        s: monthly(parse_p8_csv(p8_guard(root / p8path(f"{w.P8}/{s}.csv")).read_text()), 10**9)
+        s: monthly(
+            parse_p8_csv(p8_guard(root / p8path(f"{w.P8}/{s}.csv"), reader="wide60").read_text()),
+            10**9,
+        )
         for s in ("H.8 B1002NCBAM", "H.8 B1003NCBAM", "H.8 B1020NCBAM")
     }
     d = w.gap_dose(w.combine(parts, w.safe_share))

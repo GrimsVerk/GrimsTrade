@@ -93,7 +93,9 @@ def _read(rel: str) -> str:
     sid = rel.removeprefix(p8path(f"<P8>/{SNAP}/")).removesuffix(".csv")
     if rel.startswith(p8path("<P8>/")) and sid in p8sub.COPY_LAST["parked-gates-1"]:
         return p8sub.copy_text("parked-gates-1", sid, dw.cache_root())
-    p8_guard(rel)  # a retired P8 copy: reproduction only (p8-slip-2); other files pass
+    p8_guard(
+        rel, reader="parkedgates1"
+    )  # a retired P8 copy: reproduction only (p8-slip-2); other files pass
     return (dw.cache_root() / "parked-gates-1" / rel).read_text(encoding="utf-8", errors="replace")
 
 

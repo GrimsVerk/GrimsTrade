@@ -33,6 +33,8 @@ Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%
 
 ## Table (83 gates re-run; 63 with the full rule (b), 20 rule (a) only)
 
+p8-slip-3 (2026-12-09): the W50 and W53-W55 rows were computed by re-running their gates on P8-origin files after p8-exit-1 (#406) and are withdrawn; the counts, medians and sums below still include them (left as recorded, for the lead).
+
 | Gate | lane | N | T | M | N_eff | K/need | size r 0 | 0.5% | 1% | 2% | 4% | rule (d) r 0 / 1% / 4% | t >= 3.19 at 1% / 4% | IR at 1% | r50 | r80 | class |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | W22 | wide-11 | 1,484 | 371 | 4 | 42 | 12/1 | 6.2 | 41.1 | 59.6 | 84.0 | 98.2 (a) | 1.9 / 34.7 / 90.0 | 27.8 / 87.1 | 0.90 | 0.74% | 1.84% | realistic |
@@ -63,12 +65,12 @@ Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%
 | W47 | wide-30 | 390 | 390 | 1 | 23 | 40/2 | 7.7 | 15.6 | 20.9 | 30.8 | 42.8 | 1.1 / 7.6 / 25.2 | 9.5 / 28.5 | 0.17 | > 4% | > 4% | large only |
 | W48 | wide-31 | 403 | 403 | 1 | 22 | 40/2 | 5.3 | 13.5 | 18.2 | 25.9 | 38.9 | 1.7 / 7.1 / 21.6 | 4.6 / 18.8 | 0.15 | > 4% | > 4% | large only |
 | W49 | wide-31 | 402 | 402 | 1 | 8 | 40/2 | 8.8 | 18.4 | 22.4 | 30.2 | 40.7 | 2.8 / 10.0 / 24.5 | 8.1 / 24.7 | 0.15 | > 4% | > 4% | large only |
-| W50 | patent-gate-1 | 534 | 28 | 20 | 477 | 12/1 | 3.5 | 43.4 | 65.7 | 89.7 | 99.6 (a) | 1.3 / 43.6 / 96.4 | 29.5 / 92.5 | 0.50 | 0.65% | 1.60% | realistic |
+| W50 | patent-gate-1 | withdrawn (P8-origin, p8-exit-1) | | | | | | | | | | | | | | | withdrawn (P8-origin, p8-exit-1) |
 | W51 | wide-32 | 406 | 406 | 1 | 19 | 40/2 | 3.3 | 10.3 | 13.9 | 22.2 | 35.7 | 2.4 / 7.6 / 23.0 | 2.6 / 10.5 | 0.15 | > 4% | > 4% | large only |
-| W53 | hh-credit-1 | 3,114 | 187 | 21 | 136 | 40/2 | 12.2 | 45.2 | 59.6 | 79.6 | 97.0 | 2.8 / 38.1 / 88.6 | 47.5 / 92.3 | 0.43 | 0.67% | 2.05% | realistic |
+| W53 | hh-credit-1 | withdrawn (P8-origin, p8-exit-1) | | | | | | | | | | | | | | | withdrawn (P8-origin, p8-exit-1) |
 | R53 | hh-credit-1 | 415 | 80 | 13 | 133 | none | 1.9 | 43.8 | 72.5 | 95.4 | 99.9 (a) | 1.3 / 60.8 / 99.3 | 30.8 / 96.1 | 0.28 | 0.61% | 1.33% | realistic |
-| W54 | corp-credit-1 | 3,077 | 187 | 21 | 205 | 40/2 | 2.6 | 36.5 | 56.9 | 85.0 | 98.2 | 0.6 / 40.5 / 90.5 | 40.4 / 94.4 | 0.41 | 0.83% | 1.82% | realistic |
-| W55 | house-price-1 | 2,500 | 187 | 21 | 171 | 40/2 | 6.5 | 37.3 | 58.1 | 80.5 | 95.4 | 2.6 / 36.9 / 88.7 | 35.1 / 90.4 | 0.39 | 0.81% | 1.98% | realistic |
+| W54 | corp-credit-1 | withdrawn (P8-origin, p8-exit-1) | | | | | | | | | | | | | | | withdrawn (P8-origin, p8-exit-1) |
+| W55 | house-price-1 | withdrawn (P8-origin, p8-exit-1) | | | | | | | | | | | | | | | withdrawn (P8-origin, p8-exit-1) |
 | W56 | house-value-1 | 2,615 | 151 | 18 | 134 | 40/2 | 11.5 | 45.7 | 63.2 | 81.1 | 97.4 | 3.2 / 32.0 / 82.1 | 49.9 / 91.0 | 0.50 | 0.62% | 1.94% | realistic |
 | W57 | wide-33 | 710 | 47 | 21 | 278 | 11/1 | 2.6 | 34.5 | 56.1 | 77.4 | 93.0 (a) | 1.6 / 46.8 / 89.2 | 19.6 / 76.8 | 0.32 | 0.86% | 2.33% | realistic |
 | W58 | wide-33 | 1,021 | 1021 | 1 | 65 | 40/2 | 4.0 | 33.2 | 53.6 | 79.7 | 96.8 | 2.4 / 44.9 / 95.2 | 22.7 / 86.2 | 0.49 | 0.91% | 2.04% | realistic |
@@ -121,7 +123,7 @@ Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%
 
 ## Summary
 
-- Realistic (39): W22, W25, W26, W28, W30, W33, W34, W35, W36, W40, W41, W18, W50, W53, R53, W54, W55, W56, W57, W58, W59, W63, W113, W83, W90, W89, W93, W96, W97, W98, W101, W102, W99, W103, W104, W106, W111, R111, R106b.
+- Realistic (39): W22, W25, W26, W28, W30, W33, W34, W35, W36, W40, W41, W18, W50: withdrawn (P8-origin, p8-exit-1), W53: withdrawn (P8-origin, p8-exit-1), R53, W54: withdrawn (P8-origin, p8-exit-1), W55: withdrawn (P8-origin, p8-exit-1), W56, W57, W58, W59, W63, W113, W83, W90, W89, W93, W96, W97, W98, W101, W102, W99, W103, W104, W106, W111, R111, R106b.
 - Moderate (11): W23, W29, W39, W43, W41n, W85, W88, W95, W100, R99, W108.
 - Large only (33): W24, W32, R32, W38, W44, W45, R45, W46, W47, W48, W49, W51, W60, W62, W65, W66, W68, W69, W71, W72, W73, R73, W74, W75, W77, W78, W116, W82, W84, W86, W87, W91, W107.
 - Expected number of gate passes (sum of the main-rule power over the re-run gates) if
@@ -141,10 +143,10 @@ Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%
 | W39 | 27.6 | 54.5 |
 | W41 | 100.0 | 100.0 |
 | W41n | 28.6 | 27.6 |
-| W50 | 43.6 | 44.6 |
-| W53 | 38.1 | 35.8 |
-| W54 | 40.5 | 39.1 |
-| W55 | 36.9 | 43.2 |
+| W50 | withdrawn (P8-origin, p8-exit-1) | 44.6 |
+| W53 | withdrawn (P8-origin, p8-exit-1) | 35.8 |
+| W54 | withdrawn (P8-origin, p8-exit-1) | 39.1 |
+| W55 | withdrawn (P8-origin, p8-exit-1) | 43.2 |
 | W56 | 32.0 | 31.5 |
 | W57 | 46.8 | 44.7 |
 | W59 | 58.9 | 53.8 |

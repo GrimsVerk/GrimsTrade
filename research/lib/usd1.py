@@ -90,7 +90,8 @@ def fed_path() -> Path:
         macro.cache_root()
         / "downloads"
         / "usd-1"
-        / p8path(f"<P8>-graph/{FED_STAMP}/H.10 major-currencies dollar index (P8 copy).csv")
+        / p8path(f"<P8>-graph/{FED_STAMP}/H.10 major-currencies dollar index (P8 copy).csv"),
+        reader="usd1",
     )
 
 

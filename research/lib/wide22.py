@@ -213,12 +213,14 @@ def run() -> None:
 def r36() -> None:
     root = dw.cache_root()
     p1 = ev.parse_p8(
-        p8_guard(root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY)}.csv")).read_text(),
+        p8_guard(
+            root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY)}.csv"), "R36"
+        ).read_text(),
         LAST,
     )
     p2 = ev.parse_p8(
         p8_guard(
-            root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY_LATER)}.csv")
+            root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY_LATER)}.csv"), "R36"
         ).read_text(),
         LAST,
     )

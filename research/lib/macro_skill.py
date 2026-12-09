@@ -35,7 +35,7 @@ def spearman(x: np.ndarray, y: np.ndarray) -> float:
 
 def main() -> None:
     f = macro.features()
-    feats = {k: v for k, v in vars(f).items() if isinstance(v, macro.Step)}
+    feats = {k: v for k, v in f.steps().items() if isinstance(v, macro.Step)}
     hist = harness.load_history("train")
     out = [
         "# Macro features scored alone (no model)",

@@ -79,7 +79,11 @@ def p8v4(sid: str) -> Series:
     P8 file (research/p8-resource-1.md)."""
     if sid in lxb.p8sub.COPY_LAST["data-long-4"]:
         return lx.parse_p8v(lxb.p8sub.copy_text("data-long-4", sid, lxb.root()))
-    return lx.parse_p8v(p8_guard(root() / p8path(f"<P8V>/{mf.VINTAGE}/{sid}.csv")).read_text())
+    return lx.parse_p8v(
+        p8_guard(
+            root() / p8path(f"<P8V>/{mf.VINTAGE}/{sid}.csv"), reader="long_macro_build"
+        ).read_text()
+    )
 
 
 @cache
