@@ -850,7 +850,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 country-risk-xc-1: step 1 (dose side only) for the country-risk premium, design A (governance scores as known); branch country-risk-xc-1
+- DONE 2026-12-09 country-risk-xc-1 step 1 (branch country-risk-xc-1; card `research/cards/country-risk-xc-1.md`, record
+  `research/country-risk-xc-1-step1.md`; dose side only, no return read): design A (WGI governance change) has NO as-known
+  route: the open WDI archive holds the estimates only from its 2023-12 vintage, so return years 2024-2025 (177 rows), power at
+  most 0.69 at IR 0.30: the re-test guard (W27 line 0.74, W41 0.70) FAILS; design A stops. The revised current release would
+  have N_eff 356 (0.98) but its dose correlates only 0.83 with first-published values. Counts unchanged.
+  - Lead: counting call (W27 by the card) does not change the verdict. Only rescue: past WGI release files from a web archive or
+    a third-party compilation (neither ruled; CoS check only if the lead wants the idea alive).
 - DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
