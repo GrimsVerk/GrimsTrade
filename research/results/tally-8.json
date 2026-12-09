@@ -1,0 +1,619 @@
+{
+ "check_E": {
+  "R106~W38": {
+   "rho": 0.07339932145353237,
+   "n": 855,
+   "how": "independent"
+  },
+  "R106~W39": {
+   "rho": 0.3046018410860444,
+   "n": 1839,
+   "how": "bound"
+  },
+  "R106~W41n": {
+   "rho": 0.11518219571242143,
+   "n": 503,
+   "how": "independent"
+  },
+  "R106~R53": {
+   "rho": 0.022895493511317467,
+   "n": 1154,
+   "how": "independent"
+  },
+  "R106~W64": {
+   "rho": -0.2776449404111238,
+   "n": 878,
+   "how": "bound"
+  },
+  "R106~R64": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent"
+  },
+  "R106~R106b": {
+   "rho": 0.38113619842085156,
+   "n": 408,
+   "how": "bound"
+  },
+  "R111~R117": {
+   "rho": -0.43552648555087525,
+   "n": 272,
+   "how": "bound"
+  },
+  "R111~W121": {
+   "rho": -0.029343192243467642,
+   "n": 2780,
+   "how": "independent"
+  },
+  "R111~W41": {
+   "rho": 0.04761066341319982,
+   "n": 2832,
+   "how": "independent"
+  },
+  "R117~W121": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent"
+  },
+  "R117~W41": {
+   "rho": NaN,
+   "n": 0,
+   "how": "independent"
+  },
+  "W121~W41": {
+   "rho": -0.01743292636072197,
+   "n": 22673,
+   "how": "independent"
+  }
+ },
+ "entering": [
+  "R106",
+  "R111",
+  "R117",
+  "W121"
+ ],
+ "per_gate": {
+  "R106": {
+   "rates": [
+    0.024,
+    0.157,
+    0.251,
+    0.352,
+    0.45,
+    0.542,
+    0.623,
+    0.76,
+    0.895,
+    0.955
+   ],
+   "power": [
+    0.024,
+    0.251,
+    0.45,
+    0.76,
+    0.955
+   ],
+   "r50": 0.0114,
+   "r95": 0.0392,
+   "IR_r1": 0.24447156425145156,
+   "years": 88.0,
+   "rows": 1095,
+   "mean_t0": 0.013238738284233857,
+   "draws": 1000,
+   "A0": [
+    0.0,
+    0.0
+   ]
+  },
+  "R111": {
+   "rates": [
+    0.029,
+    0.345,
+    0.591,
+    0.74,
+    0.846,
+    0.899,
+    0.936,
+    0.985,
+    0.997,
+    1.0
+   ],
+   "power": [
+    0.029,
+    0.591,
+    0.846,
+    0.985,
+    1.0
+   ],
+   "r50": 0.004,
+   "r95": 0.0164,
+   "IR_r1": 0.7551651839082151,
+   "years": 35.666666666666664,
+   "rows": 5791,
+   "mean_t0": -0.016606325715967405,
+   "draws": 1000,
+   "A0": [
+    0.0,
+    0.0
+   ]
+  },
+  "R117": {
+   "rates": [
+    0.029,
+    0.078,
+    0.116,
+    0.151,
+    0.181,
+    0.221,
+    0.25,
+    0.297,
+    0.406,
+    0.495
+   ],
+   "power": [
+    0.029,
+    0.116,
+    0.181,
+    0.297,
+    0.495
+   ],
+   "r50": Infinity,
+   "r95": Infinity,
+   "IR_r1": 0.3995445545978296,
+   "years": 19.0,
+   "rows": 2873,
+   "mean_t0": -0.04695132959394098,
+   "draws": 1000,
+   "A0": [
+    0.0,
+    0.0
+   ]
+  },
+  "W121": {
+   "rates": [
+    0.02,
+    0.338,
+    0.573,
+    0.741,
+    0.857,
+    0.91,
+    0.949,
+    0.988,
+    0.999,
+    1.0
+   ],
+   "power": [
+    0.02,
+    0.573,
+    0.857,
+    0.988,
+    1.0
+   ],
+   "r50": 0.0042,
+   "r95": 0.0152,
+   "IR_r1": 0.5553235481763883,
+   "years": 47.0,
+   "rows": 9225,
+   "mean_t0": -0.038685194484853205,
+   "draws": 1000,
+   "A0": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "readings": {
+  "tally-3 equity, common r :: main (tally-2 J main x three new, independent) / r95": {
+   "current": 0.0018,
+   "baseline": 0.0018,
+   "new": 0.0014,
+   "rel": -0.2222222222222222
+  },
+  "tally-3 equity, common r :: main (tally-2 J main x three new, independent) / r90": {
+   "current": 0.0013,
+   "baseline": 0.0013,
+   "new": 0.0009,
+   "rel": -0.3076923076923077
+  },
+  "tally-3 equity, common r :: post hoc: without W41 (tally-2 J main x W41n x W50) / r95": {
+   "current": 0.0061,
+   "baseline": 0.0061,
+   "new": 0.0035,
+   "rel": -0.42622950819672134
+  },
+  "tally-3 equity, common r :: post hoc: without W41 (tally-2 J main x W41n x W50) / r90": {
+   "current": 0.0045,
+   "baseline": 0.0045,
+   "new": 0.0026,
+   "rel": -0.42222222222222217
+  },
+  "tally-3 equity, common r :: post hoc: without W41, calibrated / r95": {
+   "current": 0.0064,
+   "baseline": 0.0064,
+   "new": 0.0036,
+   "rel": -0.4375
+  },
+  "tally-3 equity, common r :: post hoc: without W41, calibrated / r90": {
+   "current": 0.0049,
+   "baseline": 0.0049,
+   "new": 0.0027,
+   "rel": -0.44897959183673464
+  },
+  "tally-3 equity, common r :: post hoc: without W41, E-S2 bounds / r95": {
+   "current": 0.011,
+   "baseline": 0.011,
+   "new": 0.0064,
+   "rel": -0.4181818181818181
+  },
+  "tally-3 equity, common r :: post hoc: without W41, E-S2 bounds / r90": {
+   "current": 0.0081,
+   "baseline": 0.0081,
+   "new": 0.0048,
+   "rel": -0.40740740740740744
+  },
+  "tally-3 equity, common r :: post hoc: without W41 (tally-2 J main x W41n x W50), new gates without R111 (post hoc) / r95": {
+   "current": NaN,
+   "baseline": 0.0061,
+   "new": 0.0043,
+   "rel": -0.29508196721311475
+  },
+  "tally-3 equity, common r :: post hoc: without W41 (tally-2 J main x W41n x W50), new gates without R111 (post hoc) / r90": {
+   "current": NaN,
+   "baseline": 0.0045,
+   "new": 0.0032,
+   "rel": -0.28888888888888875
+  },
+  "tally-joint-1 J3 (tally-2's eight), common r :: main x R106b x one-year new / r95": {
+   "current": 0.0079,
+   "baseline": 0.0079,
+   "new": 0.0051,
+   "rel": -0.35443037974683544
+  },
+  "tally-joint-1 J3 (tally-2's eight), common r :: main x R106b x one-year new / r90": {
+   "current": 0.006,
+   "baseline": 0.006,
+   "new": 0.0038,
+   "rel": -0.3666666666666667
+  },
+  "tally-joint-1 J3 (tally-2's eight), common r :: S1: W57 bounded with the five x R106b x one-year new / r95": {
+   "current": 0.0093,
+   "baseline": 0.0093,
+   "new": 0.0057,
+   "rel": -0.38709677419354827
+  },
+  "tally-joint-1 J3 (tally-2's eight), common r :: S1: W57 bounded with the five x R106b x one-year new / r90": {
+   "current": 0.0071,
+   "baseline": 0.0071,
+   "new": 0.0043,
+   "rel": -0.3943661971830986
+  },
+  "tally-2 (eight), common r :: main, calibrated x R106b x one-year new / r95": {
+   "current": 0.0082,
+   "baseline": 0.0082,
+   "new": 0.0052,
+   "rel": -0.36585365853658547
+  },
+  "tally-2 (eight), common r :: main, calibrated x R106b x one-year new / r90": {
+   "current": 0.006,
+   "baseline": 0.006,
+   "new": 0.0038,
+   "rel": -0.3666666666666667
+  },
+  "tally-4 / tally-5 equity, IR :: equity main (eleven) / IR95": {
+   "current": 0.256,
+   "baseline": 0.256,
+   "new": 0.223,
+   "rel": -0.12890625
+  },
+  "tally-4 / tally-5 equity, IR :: equity main (eleven) / IR90": {
+   "current": 0.215,
+   "baseline": 0.215,
+   "new": 0.182,
+   "rel": -0.15348837209302324
+  },
+  "tally-4 / tally-5 equity, IR :: equity without W41 (ten) / IR95": {
+   "current": 0.281,
+   "baseline": 0.281,
+   "new": 0.246,
+   "rel": -0.1245551601423488
+  },
+  "tally-4 / tally-5 equity, IR :: equity without W41 (ten) / IR90": {
+   "current": 0.242,
+   "baseline": 0.242,
+   "new": 0.204,
+   "rel": -0.15702479338842978
+  },
+  "tally-4 / tally-5 equity, IR :: equity with additions / IR95": {
+   "current": 0.22,
+   "baseline": 0.22,
+   "new": 0.193,
+   "rel": -0.12272727272727268
+  },
+  "tally-4 / tally-5 equity, IR :: equity with additions / IR90": {
+   "current": 0.181,
+   "baseline": 0.181,
+   "new": 0.155,
+   "rel": -0.14364640883977897
+  },
+  "tally-4 / tally-5 equity, IR :: equity with additions, E-S2 / IR95": {
+   "current": 0.351,
+   "baseline": 0.351,
+   "new": 0.32,
+   "rel": -0.08831908831908819
+  },
+  "tally-4 / tally-5 equity, IR :: equity with additions, E-S2 / IR90": {
+   "current": 0.311,
+   "baseline": 0.311,
+   "new": 0.281,
+   "rel": -0.09646302250803851
+  },
+  "tally-4 / tally-5 equity, IR :: equity with additions, without W41 / IR95": {
+   "current": 0.241,
+   "baseline": 0.241,
+   "new": 0.211,
+   "rel": -0.12448132780082988
+  },
+  "tally-4 / tally-5 equity, IR :: equity with additions, without W41 / IR90": {
+   "current": 0.202,
+   "baseline": 0.202,
+   "new": 0.173,
+   "rel": -0.1435643564356437
+  },
+  "bond (no new gate) :: bond J2 six, IR95": {
+   "current": 0.401,
+   "baseline": 0.401,
+   "new": 0.401,
+   "rel": 0.0
+  },
+  "bond (no new gate) :: bond with W74, IR95": {
+   "current": 0.38,
+   "baseline": 0.38,
+   "new": 0.38,
+   "rel": 0.0
+  },
+  "bond (no new gate) :: bond J2 joint r95 (headline)": {
+   "current": 0.0173,
+   "baseline": 0.0173,
+   "new": 0.0173,
+   "rel": 0.0
+  },
+  "bond (no new gate) :: bond J2 joint r90": {
+   "current": 0.0137,
+   "baseline": 0.0137,
+   "new": 0.0137,
+   "rel": 0.0
+  }
+ },
+ "family": {
+  "R106": [
+   "equity",
+   "JST 15-country panel, one-year excess return; fail",
+   false
+  ],
+  "R111": [
+   "equity",
+   "19-country panel, next-month excess return; fail",
+   false
+  ],
+  "R114": [
+   "equity",
+   "16-country panel, 12-month return; fail (W114 dead)",
+   false
+  ],
+  "R117": [
+   "equity",
+   "16-country panel, 12-month return; fail (W117 dead)",
+   false
+  ],
+  "W121": [
+   "equity",
+   "18-country panel, 12-month return, country and month effects; fail",
+   false
+  ],
+  "W99": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W100": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W101": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W102": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W103": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W104": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W106": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W107": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W108": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W111": [
+   "none",
+   "single market (US), monthly",
+   false
+  ],
+  "W105": [
+   "none",
+   "single market (US), FOMC events",
+   false
+  ],
+  "W109": [
+   "none",
+   "single market (US), FOMC events",
+   false
+  ],
+  "W110": [
+   "none",
+   "single market (US), FOMC events",
+   false
+  ],
+  "R99": [
+   "none",
+   "single market (Canada)",
+   false
+  ],
+  "W114": [
+   "dropped",
+   "kill-only pass, killed by R114: out of the pass sensitivity",
+   false
+  ],
+  "W117": [
+   "dropped",
+   "kill-only pass, killed by R117: out of the pass sensitivity",
+   false
+  ],
+  "W112": [
+   "none",
+   "single market (US)",
+   false
+  ],
+  "W113": [
+   "none",
+   "single market (US)",
+   false
+  ],
+  "W116": [
+   "none",
+   "single market (US)",
+   false
+  ],
+  "W118": [
+   "none",
+   "17-market panel, but a variance outcome (not a return)",
+   false
+  ],
+  "W119": [
+   "none",
+   "single market (US)",
+   true
+  ],
+  "W120": [
+   "none",
+   "single market (US), event days",
+   false
+  ],
+  "W122": [
+   "none",
+   "single market (Japan)",
+   false
+  ],
+  "W123": [
+   "none",
+   "single market (US), daily; kill-only pass, killed by R123 (#504)",
+   false
+  ],
+  "R123": [
+   "none",
+   "single market (US), daily; replication of W123, fails (#504)",
+   false
+  ],
+  "W124": [
+   "none",
+   "single market (US), event days",
+   false
+  ]
+ },
+ "dropped": [
+  "R114"
+ ],
+ "ir_baseline_curve_gap": 0.0,
+ "baseline_ok": true,
+ "baseline_max_gap": 0.0,
+ "mc": {
+  "common r without W41": [
+   0.0034,
+   0.0035,
+   0.0035
+  ],
+  "J3 main x one-year": [
+   0.005,
+   0.0051,
+   0.0053
+  ],
+  "IR with additions": [
+   0.192,
+   0.193,
+   0.195
+  ],
+  "IR eleven": [
+   0.221,
+   0.223,
+   0.225
+  ]
+ },
+ "loo": {
+  "equity main (eleven)": {
+   "W53": 0.228,
+   "W54": 0.227,
+   "W55": 0.228,
+   "W56": 0.226,
+   "W59": 0.232,
+   "W38": 0.232,
+   "W39": 0.236,
+   "W57": 0.237,
+   "W41": 0.246,
+   "W41n": 0.23,
+   "W50": 0.23,
+   "W115": 0.223,
+   "R106b": 0.231,
+   "R106": 0.223,
+   "R111": 0.231,
+   "R117": 0.223,
+   "W121": 0.242
+  },
+  "equity with additions": {
+   "W53": 0.198,
+   "W54": 0.197,
+   "W55": 0.197,
+   "W56": 0.196,
+   "W59": 0.201,
+   "W38": 0.2,
+   "W39": 0.211,
+   "W57": 0.203,
+   "W41": 0.211,
+   "W41n": 0.199,
+   "W50": 0.199,
+   "R53": 0.211,
+   "W64": 0.201,
+   "R64": 0.196,
+   "W115": 0.193,
+   "R106b": 0.199,
+   "R106": 0.193,
+   "R111": 0.2,
+   "R117": 0.193,
+   "W121": 0.208
+  }
+ },
+ "carried": {
+  "equity main (eleven)": [],
+  "equity with additions": []
+ }
+}
