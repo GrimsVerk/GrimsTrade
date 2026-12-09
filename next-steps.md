@@ -837,7 +837,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 register-redact-2: next REDACTED_KEYS stage for the remaining case-insensitive guard hits (paper-trail ledger + register), guard test case-insensitive, new rows always checked; branch register-redact-2
+- DONE register-redact-2 (runner + register tooling + guard test, PR #507; `research/register-redact-2.md`,
+  DECISIONS 2026-12-09): stage 2 of `ledger.REDACTED_KEYS` (hashes only, `src/grimstrade/redactions.py`): 63
+  keys on 65 register rows that match a private guard name case-insensitively (62 in `paper-trail`'s research
+  record, 1 not yet: register row `bd6d8f6e5c07ccbe-1`). Chain main -> this -> this: 8, 63, 0 replaced; N, N_eff,
+  pick bar, Sharpes identical. Guard test: research keys and both logs matched case-insensitively, the register
+  checked from line 1 (it is sorted by time at regeneration, so a fixed start line can be overtaken); line 5817
+  was a pre-guard row (in the register when the guard was set), not a late insert.
+  - TIMING: the regenerated register is committed last, after a daily run; merge before the next run (else
+    main's code reads 63 ids from the branch as new keys: +63 record lines, see the record).
+  - Lead's call: 36 lines in 16 files hit only when the non-English case words are folded (possibly
+    lower-case private series codes): a names pass, then fold everywhere.
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
   folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
   or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
