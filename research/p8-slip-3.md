@@ -170,6 +170,10 @@ Tests (`tests/test_p8guard.py`):
 
 `tests/test_p8sub.py` now uses W63 for `long_x_build` and checks that W36 is refused.
 
+## 5. `macro` reads nothing at import (lead, 2026-12-09)
+
+`idea_macro` builds `F = macro.features()` at import, and `Features.__init__` read every series, so on a checkout with a local `research/macro.local.json` the import hit a P8 path and `tests/test_live_universe.py` failed (CI has no such file). Each feature is now a `functools.cached_property`, read on first use; values and attribute names are unchanged. Checked: with a dummy local file (and with one pointing at the real cache) the live-universe tests pass; the old `macro.py` fails the same import.
+
 ## For the CoS (not acted on)
 
 1. **Headline dependency:** the aggregates in section 1 include the withdrawn rows.
