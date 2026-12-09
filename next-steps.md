@@ -855,6 +855,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   re-run 5,865 tries, N 1,761 / N_eff 798 / z 4.84 unchanged; #514 (trilemma-shock-xc-1, stopped, no statistic) folded.
   - For the lead: the re-test rule (CoS-confirmed) is in SUMMARY and gate-null.md but not in docs/DECISIONS.md; add it
     there if it should bind cards. The audit still lists W117's frozen "EI1 (...)" tries row as unparsed (by design).
+- DONE invest-rate-xc-1 (PR #512; `research/invest-rate-xc-1.md`): Cochrane (1991) investment-return link on the
+  JST panel (16 countries, 1,585 rows, 1880-2020; trailing-demeaned iy, outcome year t+2, country and year effects,
+  DK t). Power guard passed on the card before any number (0.83 at IR 0.30 vs W48's best 18.8%). FAIL: b < 0 but
+  t -1.31, calendar rank 5 of 41, shared-phase percentile 17. +1 gate under W48's mechanism: gate W125 (card label W-new; number given by
+  the lead). No follow-ups; do not redo.
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
