@@ -39,9 +39,11 @@ LIVE: dict[str, Strategy] = {
     "own_vol_70": own_vol.decide,
 }
 
-# Private mode (docs/data-sources.md, "Private-mode publishing"; CoS rulings 2026-12-08): what a
-# book may publish per day depends on its rule. DISCRETE: the weights take a few fixed levels
-# chosen by comparisons (in / out, a set of picks); the public line carries the state label.
+# Private mode (docs/data-sources.md, "Private-mode publishing"; CoS rulings 2026-12-08): a book
+# that reads or holds an instrument priced by P2 publishes its commitment only, whatever its rule
+# (`grimstrade.pricesource`, measured from what its code touches; ruling 23:50 UTC). For a
+# coin-only book, what it publishes per day depends on its rule. DISCRETE: the weights take a
+# few fixed levels chosen by comparisons (in / out, a set of picks); the line carries the label.
 # CONTINUOUS: the weights move with the prices themselves (volatility scaling, inverse-vol,
 # a share re-solved from realized swings); the public line carries no weight, state or reason,
 # only the commitment. Not a hand-kept list (ruling 22:32 UTC, (c)): `rulekind.classify` reads

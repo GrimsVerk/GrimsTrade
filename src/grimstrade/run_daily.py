@@ -160,9 +160,11 @@ def run(
     files are where the fetch starts) and checked against its digest (`publish.compare`);
     decision lines leave out the closes and their reasons are scrubbed of numbers; the public
     state and reports carry no cash, units, equity or daily returns (`publish.public_state`,
-    `weekly.render_public`). `salt`: the salt secret (`publish.salt_secret`), required with
-    `key`: every keyed digest, commitment and salt is derived from it, never from `key`
-    (private-publish-3)."""
+    `weekly.render_public`). A book that reads or holds a P2-priced instrument
+    (`pricesource`) publishes its commitment line only, for good; a coin-only book also its
+    label (if discrete) and its monthly whole-percent returns (private-publish-4). `salt`: the
+    salt secret (`publish.salt_secret`), required with `key`: every keyed digest, commitment
+    and salt is derived from it, never from `key` (private-publish-3)."""
     private = key is not None
     if private and salt is None:
         raise ValueError(f"private mode needs the salt secret {publish.SALT_SECRET}")
