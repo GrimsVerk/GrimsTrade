@@ -837,6 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
+  statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
+  the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
+  0.89 (twice impossible). Follow-ups for the lead: re-open only by a new-mechanism counting call; guards built on
+  gate-power-2 alone miss R106 (no row there); invest-rate-xc's card must list all of W48's earlier gates.
 - DONE summary-31 (PR #513, branch summary-31): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 128 gates /
   ten kill-only passes, all ten killed (W123 new, killed by R123); matches the brief, no difference. gate-null.md: "Count
   after summary-31" (bar 0.10/148 = 0.00068, z 3.20) and verdict rows for W123, R123. SUMMARY: verdicts of 2026-12-09
