@@ -1,0 +1,147 @@
+# register-redact-3: stage 3 (the last) of the hash-listed research keys, idea ids, and the one-off clean-up of the old log rows (2026-12-09)
+
+Engineering change (runner, register tooling, guard test) under the CoS rulings of 2026-12-09
+08:00 and 08:33 UTC (stage 3 is the last stage; it needs an idea-level redaction in code; the
+guard's research-key check moves to the substring matcher) and 08:36 UTC (the old rows of the two
+append-only logs are cleaned in the same change). No strategy or gate tested; one note row in
+`research/tries.md`. Decision: `docs/DECISIONS.md` (2026-12-09, `register-redact-3`). Nothing below
+quotes or describes a matched text: counts, line numbers, ids and hashes only. The map old text ->
+id (keys, the idea, and each cleaned row before and after) is in the private registry directory
+(`register-redact-3-map.toml`).
+
+## What stage 3 covers
+
+Matcher: the private registry's `[guard]` names (words, case words, every registry host) as
+substrings in any case, joined to other words by `_`, `-`, digits or a case change; a hit is
+excused only when the whole ASCII run of letters and digits around it is on the registry's
+`[guard] allow_runs` list (and is not the name itself in capitals) or is a digest (names-pass-4's
+matcher; the allow list is private because it would hint at the names).
+
+| Where | Hits | Listed by |
+|---|---|---|
+| `paper-trail` c46dfbdf, `ledger/research_tries.jsonl` (6,127 lines) | 77 variant keys on 77 lines; 1 idea name on 8 lines (7 of them among the 77) | stage 3 |
+| same, stage-2 keys (migrated at the first run after #507) | 63 lines | stage 2 |
+| main's register `research/register/tries.jsonl` | 77 rows (the stage-2 rows are already redacted) | stage 3 |
+| main's `research/tries.md` | 141 rows: 64 with a stage-2 key, 77 with a stage-3 key (7 of them also the idea) | stages 2, 3 |
+| every remote branch (439 refs, 497 distinct copies of `research/tries.md`, the register and `research/ideas.md`; 6,248 distinct keys) | no key outside stages 1-3 | - |
+
+**77, not 76.** names-pass-4's list has 76 variant keys; it allowed one run that the CoS ruled a
+private series code at 08:33 (the registry's `allow_runs` has 92 runs, not 93). That run sits in one
+more key (a 2026-12-02 screen note, record line 5121, register row `9031bf15e6a3e4b0-1`), so stage 3
+lists 77. With the registry's list, no other key in the record or on any branch hits.
+
+The idea: one idea name holds a private name (record lines 8: its seven variant lines and its
+variant-less line; 7 register rows; 7 rows of `research/tries.md`; its row in `research/ideas.md`).
+`REDACTED_KEYS` replaces only a variant, so stage 3 adds an idea-level list.
+
+## Change
+
+- **Stage 3 of `ledger.REDACTED_KEYS`** (`src/grimstrade/redactions.py`, hashes only): 77 entries
+  (key hash, register row id, hash of the redacted register line), stage 3. Same method as stages
+  1-2: `src-` + 12 hex ids, one runner migration with one corrections line, stages accepted only in
+  full and in order, a branch that still shows an old text maps to the same id (no second key).
+- **Idea-level redaction** (`ledger.REDACTED_IDEAS`, `ledger.opaque_idea`): the listed idea is kept
+  as `idea-` + the first 12 hex of the SHA-256 of the idea as the record keys it (stripped, lower
+  case), wherever it appears: `opaque_floor` replaces the record's `idea` field in the same
+  migration (stage 3), `_recorded_research`, `_visible_research` (tables, register, `ideas.md`, any
+  branch) and `tree_research_keys` key it by its id, and `register.redact` writes the id into the
+  register row (a register row with a listed idea but no listed key stops the regeneration: no
+  guess). **Why `idea-`, not `src-`**: an idea id then never looks like a variant id in the record
+  (the guard and readers that skip `src-` variants do not skip an idea by accident), the
+  corrections line can state one rule per field, and no idea or variant on record starts with
+  `idea-` (checked on main and the record). Both are unsalted 48-bit prefixes of SHA-256, as before.
+- **Runner** (`run_daily.privacy_migration`): one `privacy-ids` corrections line per run, as
+  before; when idea names were replaced it also carries `ideas` (count) and the idea rule. A run
+  with nothing to replace writes nothing.
+- **Append-only check**: unchanged in shape (`grew`): a child may start with the parent's bytes or
+  with `opaque_floor(parent, k)` for a stage k, which now includes the idea ids of stage 3. So the
+  variants of stage 3 without its idea, the idea without its variants, the idea on some lines
+  only, or stage 3 before stage 2 are refused (tests).
+- **One-off clean-up of `research/tries.md`** (CoS 08:36; `redactions.LOG_ROWS`,
+  `register.clean_log`, `python -m grimstrade.register --clean-log`): the 141 rows whose key the
+  record keeps as a listed id get that id in the Variant cell (and the idea's id in the Idea cell
+  for the 7 rows of the idea); every other character of each row stays (checked: 0 rows with any
+  other cell changed). Each row is pinned by line number with the SHA-256 of the stripped line
+  before and after; `clean_log` changes a row only from its exact old form to its exact pinned new
+  form and stops on a row in neither. A cleaned row keeps the register id of the line it replaced
+  (`register.LOG_ALIASES`, used by `register.parse`), so the census of a branch that still holds
+  the old line and of one that holds the new line give the same id: the register does not grow.
+  Row count, order, every key (`tree_research_keys` before = after) and every count are unchanged.
+  The second append-only log (the register) is cleaned by its own regeneration (77 rows of stage 3;
+  its 65 stage-2 rows were cleaned by #507). Its note is the `research/tries.md` note row, which the
+  register copies like any row.
+- **Guard test** (`tests/test_no_downloaded_data.py`): `test_no_private_source_in_research_keys`
+  uses the substring matcher with the registry's `allow_runs`; a variant id (`src-`) and an idea
+  id (`idea-`) are skipped. With the private registry it passes on this branch; without stage 3
+  it would fail on the 77 keys and the idea. The line check of other files is names-ids-4's
+  (#533): its matcher (`name_patterns`/`hits`/`Excuses`) is the same rule; this branch adds a
+  minimal loader (`substring_terms`, `allow_runs`, `substring_hit`) because #533 had not merged.
+  When both are on main, `named_keys` should call #533's `hits` and keep this branch's `idea-` skip.
+- **Tests** (`tests/test_register_redact3.py`, made-up texts): the shipped lists (77 entries, 77
+  keys, one idea, `STAGES == (0, 1, 2, 3)`, 141 pinned rows), idea ids on every line in one stage,
+  tree and branch copies keyed by the id, register redaction of the idea, `clean_line` changes only
+  the two cells, `clean_log` keeps ids, keys and counts and stops on a third form, stage 3 in full
+  accepted, four partial forms refused. Pin test on the real tree: every pinned row is in its old
+  or its new form, all in the same form, and cleaned exactly when the register's stage-3 rows are
+  redacted (so once the held commit lands, only the pinned new form passes).
+  `tests/test_register_redact1.py`'s committed-register test accepts the stage-3 rows in their old
+  form only all together (the held state); stages 1-2 stay strict. `test_register_redact2`'s
+  `STAGES` check reads `(0, 1, 2, 3)`.
+
+## Chain (offline, fixed clocks)
+
+CHAIN_PLACEHOLDER
+
+## Held step: the cleaned `research/tries.md` and the regenerated register are NOT committed
+
+The daily runner reads every branch's `research/tries.md` and register. Main's code does not know
+stage 3: a pushed branch whose `research/tries.md` or register shows the stage-3 ids would make
+main's next run append them as new keys for good (77 + the idea's lines; #501's F2 and #507's
+held-register hazard, now also for `research/tries.md`). So this branch carries the code, tests,
+record and note row only; the clean-up and the regeneration are one commit made after a finished
+daily run, and the PR merges before the next run starts.
+
+Exact post-run steps (whoever merges; nothing else may be in that commit):
+
+1. Wait for a finished daily run with none queued: `gh run list --workflow daily.yml --limit 2`
+   (CoS runner rule). Expected first: the next run applies stage 2 (`63 keys replaced`).
+2. In the worktree of this branch: `git fetch origin && git merge origin/main` (append-only files:
+   main's rows first; no rebase, no force-push), then
+   `uv run python -m grimstrade.register --clean-log` (offline is fine after the fetch; inside
+   `unshare -rn` if wanted). It prints `141 listed rows cleaned` and the register summary.
+3. Check before committing: `git diff --stat` shows only `research/tries.md`,
+   `research/register/tries.jsonl` and `research/register/BAR.md`; `research/tries.md` differs in
+   exactly 141 lines (the pinned ones); the register changes exactly the 77 stage-3 rows (same ids,
+   same order) plus any rows new from lane branches; `BAR.md` equals main's code's regeneration on
+   the same refs byte for byte (N, N_eff, pick bar unchanged); `uv run pytest tests/test_register_redact1.py
+   tests/test_register_redact2.py tests/test_register_redact3.py tests/test_tries_rows.py tests/test_no_downloaded_data.py`
+   passes with the private registry.
+4. Commit ("register-redact-3: held step: research/tries.md clean-up and register regenerated"),
+   push, run the three-state replay of that run (`replay3.sh <paper-trail run commit>` with S3 =
+   this branch; expect only the 77 keys and 8 idea lines to change), merge before the next daily
+   run. If a run is about to start first: `git revert` the held commit on the branch (no
+   force-push) and redo it after.
+5. After the merge: the next run's corrections line must say `77 keys replaced ... 8 idea names`
+   (count 77, ideas 8); its record has 0 substring guard hits; research N, scoreboard N and the
+   Sharpes digest equal the previous run's (plus this PR's note row, +1, if no run recorded it
+   yet). Then delete from the private registry's `[guard.existing]` note (names-ids-4) the
+   register lines and keys it covers for stage 3 (lead's message, 08:5x UTC).
+
+## Caveats
+
+- **Fix forward only.** After a run has applied stage 3, only code with stage 3 accepts the
+  record. Never revert `src/grimstrade/redactions.py`, `REDACTED_KEYS`, `REDACTED_IDEAS`,
+  `STAGES`, `opaque_floor`/`opaque_floor_counts`/`opaque_variant`/`opaque_idea`, `check_append_only`'s
+  `grew`, or `register.LOG_ALIASES`/`LOG_ROWS` (without the alias the cleaned rows would be new
+  register tries). A wrong entry costs only an opaque id and stays; a guard-test problem is fixed
+  in the test; a regeneration problem in `register.redact` or `clean_log`.
+- **Old code refuses the migrated record** (CHAIN_OLD) and cannot regenerate a register with
+  stage-3 rows (`read_register` refuses unlisted redacted rows): a lane merges main first.
+- **Unsalted ids**: whoever holds an exact old text can confirm it (as stages 0-2).
+- **History stays**: old texts remain in git history and on branches carrying old copies of
+  `research/tries.md` and the register; all map to the same ids.
+- **Not covered here (follow-up):** two generated files of `research/register2.py` carry one
+  stage-3 variant in plain text: `research/register/moments.jsonl` (one row) and the weekly-returns
+  store `research/register/returns/` (one row of one family file). A hand edit would be undone at
+  the next estimate run and a store row is keyed by its text across branches, so the fix is in
+  `register2.py` (write the register's variant id); `BAR.md` reads only ids and kinds from them.
