@@ -857,6 +857,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE top-share-xc-1 (branch top-share-xc-1; `research/top-share-xc-1-step1.md`): step 1 only, no statistic. Top 1% income share (Toda-Walsh RFS 2020, b < 0, 1-year): counted NEW by the lane (wealth distribution, not W38's consumption cycle); under W38 the re-test guard fails. WID ruled open by its own open-access statement (CoS may override). Gate leg JST fiscal share, dose T-3: 680 rows, N_eff 127, power 0.05 / 0.47 / 0.98 at IR 0.15 / 0.30 / 0.50; untouched replication WID x JKP outside JST 2017+: N_eff 101, 0.34 at IR 0.30.
   - For the lead: counting call; whether a 0.47-at-IR-0.30 gate is worth a slot. CoS browser item: Toda-Walsh 2017 working paper (AEA 2017 meeting page, terms forbid scripts) for the international panel (countries, years, dose). Owner hand item if that does not settle it: RFS 2020 version + Internet Appendix.
   - Lead's ruling 2026-12-09 (record, last section): NEW mechanism (wealth-share heterogeneity premium), no guard; no card until the paper's international panel is known, then the gate goes on markets/years the paper did not use (JKP or JST, decided on the card before any outcome); dose years only WID quality >= 4 or tax-based. Power of the chosen leg after both filters to be measured on the card (step 1: JKP outside JST quality >= 4 is also 0.47 at IR 0.30).
+
+- DONE turnover-us-long-1 (branch turnover-us-long-1; `research/turnover-us-long-1.md`): stopped at step 1, no statistic.
+  No open US turnover ratio before 1975 (open: 1975 Census volume, NYSE share volume 1900-1970 without a denominator;
+  World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
+  items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
+  unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
+
 - DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
   commodity idea hunt. One mechanism new by the lane's search with some power: `cycle-fx-xc` (business-cycle currency premium, Colacito,
   Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
