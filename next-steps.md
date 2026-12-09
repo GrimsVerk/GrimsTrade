@@ -863,6 +863,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
   items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
   unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
+- DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
+  commodity idea hunt. One mechanism new by the lane's search with some power: `cycle-fx-xc` (business-cycle currency premium, Colacito,
+  Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
+  (BIS + Dallas Fed real-time vintages) as its replication leg. Ranks 3-6 weak (us-fiscal-fx, infl-experience-bonds, fiscal-cyclicality-fx,
+  oi-growth). Commodities: nothing new with open data. Counts unchanged.
+  - Lead's ruling 2026-12-09: `cycle-fx-xc` is a NEW mechanism (business-cycle currency premium, not W36's) but PARKED (0.44 power at
+    IR 0.30 on an assumed N_eff; exchange-rate averaging doubt). Reopened only with a design whose power at IR 0.30 is at least 0.70,
+    stated with a measured N_eff before any outcome. `cycle-fx-modern` parked with it; ranks 3-6 dropped.
+  - CFTC (CoS 08:14 UTC): www.cftc.gov refuses AI agents since about 2026-12-09 (Tier 1, owner's hand only); held files stay usable;
+    new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
+    private lane file).
 - DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
   ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
   148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
