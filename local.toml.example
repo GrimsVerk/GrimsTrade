@@ -48,4 +48,13 @@ env_file = "~/.config/grimstrade/marketdata.env"
 # in the private registry), in a file in the private folder. Read by `grimstrade.desktop ledger`.
 config_file = "/path/to/private/grimstrade/marketdata-config.json"
 
+[private]
+# The salt secret of private mode (the Actions secret PRIVATE_SALT_KEY; private-publish-3): a
+# random 256-bit hex string from which every keyed digest, commitment and salt of the private
+# record is derived, independent of the market-data key. The owner writes this file and the
+# Actions secret with the one command in docs/data-sources.md ("The switch"); mode 600, outside
+# every repository. Read by `grimstrade.desktop ledger`; never commit, print or open it in an
+# agent session.
+salt_file = "~/.config/grimstrade/private-salt.key"
+
 # [p8] is gone: P8 are retired as a data source (p8-exit-1, DECISIONS 2026-12-08).
