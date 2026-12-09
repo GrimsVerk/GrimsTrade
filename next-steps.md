@@ -866,6 +866,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Follow-up DEEPER: `data.visible` is days x bars per replay; a bisect would make it linear (src change: review +
   dry run).
 - DONE p8-audit-ci (PR #551; `research/p8-audit-ci.md`): open-audit hook `research/lib/p8audit.py` refuses P8-origin opens/listings without `GRIMSTRADE_P8_REPRODUCE` naming an allowed gate; installed by `tests/conftest.py` for every session (CI too; a swallowed refusal still fails the test); lane runs: `uv run python -I research/lib/p8audit.py <script> [args]` (exit 3 on any refusal). Full suite, real cache root, flag unset: 3005 passed, 509 cache-root opens, 0 P8-origin. Lead: paste the record's lane-common wording into the lane brief. Follow-up: run the gate-power/tally capture scripts under the hook; WIDER: same hook for P0/P10.
+- DONE gate-power-cure-1 (PR #554, first based on #550's branch, now on main after #550; `research/gate-power-cure-1.md`): W82 not
+  cured: the RTDS unemployment vintages are quarterly (the on-disk 2026-11-12 file was a 404 page;
+  `rucQvMd.xlsx` fetched), t +0.515 on 105 rows vs recorded +0.425 on 176; no switch, W82 held,
+  aggregates unchanged (on #550 head 9d11198e: 65 rows 46.3%, 84 rows 41.5%, 38.6 expected
+  passes). `p8_guard` now refuses gate-power-2 draws and designs of every held row and of W58,
+  W91, W95, W98-W101, W108. Lead's rulings: W82 / W90 stay held (rebuilt rows = a later,
+  separate lane, outside the aggregates). No held row is curable from files on disk. Follow-ups:
+  CoS to rule on W95's script-fetched publisher B copies (no manifest line); re-run
+  `gpcure1.py --aggregates` if #550 changes again before it lands.
+- DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
+  `research/gate-power-custody.md`): run-time audit of the 32 listed gate-power rows; 17 untouched, 14 held
+  (P8 on the row's path, open copy not on disk), R36 withdrawn (review of #550 moved W95, W99, W100, W101
+  from held to untouched); gate-power-2's kept 65 rows median 46.3% at r 1% (46.3% on 83 as recorded), all
+  84 kept rows 41.5%; no re-test guard use changes. W95's publisher B gold files were fetched by script on
+  2026-12-07 (before the hand-download-only ruling) and have no manifest line: custody question for the lead. Follow-ups: cure W82 on the
+  Philadelphia Fed real-time unemployment vintages (on disk); cure the other held rows as open copies land
+  (publisher A, BEA, Board G.19 / G.17 release archives, Philadelphia Fed monthly CPI, publisher B);
+  lead: should `snaps.p8_guard` refuse gate-power-2's cached draws of W58, W74, W91, W95, W98-W101, W108 as it does
+  W56's; remove the scratch checkouts `grimstrade-lanes/gpc-old-*` after merge.
 - DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
   (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
   (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve

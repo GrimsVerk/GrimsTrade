@@ -91,12 +91,27 @@ _P8_DERIVED = re.compile(
 #   draws (2026-12-07, before #406) pass; gate-power-2's W74 draws were captured on 2026-12-08 by
 #   running affine-tp-1's code, which then loaded the P8 bond yields (`inflmemxc1.load`) after
 #   p8-exit-1, so they are refused as W56's are.
+# - gate-power-cure-1 (after gate-power-custody #550; lead's rulings 2026-12-09): gate-power-2's
+#   draws and designs (files under `gate-power-2/` named after the gate; `gatepower2.load` checks
+#   `gate-power-2/<gid>` before the cache) are refused for
+#   - GP2_UNTOUCHED_P8_RUN: rows untouched by the audit (their own inputs hold no P8 value), whose
+#     capture run also read P8 copies (W58, W108 after the row's fits; W91, W95, W98, W99, W100,
+#     W101 before them: an earlier gate's inputs, W96's or W102's BEA series, the H.8 as-known
+#     vintages of a shown cell). Their recorded power figures stand; only the cached draws are
+#     refused.
+#   - GP2_HELD: every row gate-power-custody holds (P8 on the row's own path; W63, W66, W78 are
+#     refused everywhere already as bond gates). W82 among them: its open copy does not reproduce
+#     its t (gate-power-cure-1).
+#   Their other caches (tally lanes, panel-power-1, ...) pass.
+GP2_UNTOUCHED_P8_RUN = ("W58", "W91", "W95", "W98", "W99", "W100", "W101", "W108")
+GP2_HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99")
 _P8_BUILT_FILE: dict[str, re.Pattern[str] | None] = {
     "W56": re.compile(r"^(?:A-W56\.|W56-J)"),
     "W74": None,
+    **dict.fromkeys((*GP2_UNTOUCHED_P8_RUN, *GP2_HELD)),
 }
-_P8_BUILT_DIRS = {"W56": ("gate-power-2",), "W74": ("gate-power-2",)}
-_P8_BUILT_GATE = re.compile(r"^(?:A-)?(W56|W74)(?:[-_.]|$)")
+_P8_BUILT_DIRS = {g: ("gate-power-2",) for g in _P8_BUILT_FILE}
+_P8_BUILT_GATE = re.compile(r"^(?:A-)?(" + "|".join(_P8_BUILT_FILE) + r")(?:[-_.]|$)")
 # Readers of raw P8 copies that serve more than one gate, or none (p8-slip-3: closes the gap where
 # such a reader passed on ANY gate id, e.g. W99). Each reader names the gates whose recorded
 # inputs it serves; `p8_guard(path, reader=...)` passes only when the flag names one of them. The
@@ -231,6 +246,9 @@ FRENCH_WIDE49_PIN = "french/2026-12-07"  # factor files fetched by wide-49, read
 SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
+# gate-power-cure-1: RTDS unemployment-rate vintages (rucQvMd.xlsx, quarterly vintages); the
+# 2026-11-12 folder's ruc_qvmd.xlsx is a 404 page
+GPCURE1_RTDS_UR_PIN = "gate-power-cure-1/phil/2026-12-09"
 # data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
 DW3_OSAP_PIN = "data-wide-3/osap/2026-12-08"  # Open Source Asset Pricing, release 2026.10
 DW3_JKP_PIN = "data-wide-3/jkp/2026-12-08"  # Jensen-Kelly-Pedersen global factor returns
