@@ -77,9 +77,11 @@ def classify(text: str) -> dict[str, object]:
     for agents, rules in groups(text):
         dis = [v for f, v in rules if f == "disallow" and v]
         for f, v in rules:
-            if f == "crawl-delay" and delay is None and ("*" in agents or any(
-                a in CLAUDE_AGENTS for a in agents
-            )):
+            if (
+                f == "crawl-delay"
+                and delay is None
+                and ("*" in agents or any(a in CLAUDE_AGENTS for a in agents))
+            ):
                 delay = v
         claude = any(a in CLAUDE_AGENTS or a.startswith("claude") for a in agents)
         if claude:
@@ -128,7 +130,8 @@ def fetch(market: str, host: str, out: Path) -> dict[str, object]:
     status, ctype, final, body = 0, "", url, b""
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            status, ctype, final, body = r.status, r.headers.get("Content-Type", ""), r.url, r.read()
+            status, final, body = r.status, r.url, r.read()
+            ctype = r.headers.get("Content-Type", "")
     except urllib.error.HTTPError as e:
         status, ctype, final = e.code, e.headers.get("Content-Type", ""), e.url
         body = e.read() if e.fp else b""
