@@ -456,10 +456,11 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
     for gid, r in out["rows"].items():
         if "dir_ir" not in r:
             continue
+        fb = " (mean-t only: direct not reached)" if not math.isfinite(r["a_dir"]["0.3"]) else ""
         L.append(f"| {gid} | {r['M']} | {r['ir'][3]:.2f} | {r['dir_ir'][3]:.2f} | "
                  f"{p(r['a_dir']['0.15'])} / {p(r['a_dir']['0.3'])} | "
                  f"{p(r['b_dir']['0.15'])} / {p(r['b_dir']['0.3'])} | "
-                 f"{p(r['a_low']['0.3'])} | {p(r['b_low']['0.3'])} |")  # fmt: skip
+                 f"{p(r['a_low']['0.3'])}{fb} | {p(r['b_low']['0.3'])}{fb} |")  # fmt: skip
     L += ["", "## Rows", "",
           "| gate | src | rows | years | draws | null SD | size at 3.209 | c_own | IR at r 1% | "
           "old 0.15 / 0.30 | (a) 0.15 / 0.30 | (b) 0.15 / 0.30 | repro (3.19 at r 1% / 4%: "
@@ -475,7 +476,8 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
         )
     L += ["", "No years (no pooled figure, as in the old IR columns): "
           f"{', '.join(out['no_years'])}.",
-          f"Missing draws: {', '.join(out['missing']) or 'none'}. Reproduction failed: "
+          f"Refused by the code gate (snaps.p8_guard; no draws): "
+          f"{', '.join(out['missing']) or 'none'}. Reproduction failed: "
           f"{', '.join(out['failed_repro']) or 'none'}.", ""]  # fmt: skip
     return "\n".join(L)
 

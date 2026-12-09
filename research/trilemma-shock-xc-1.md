@@ -139,5 +139,6 @@ On the **pooled per-period scale** of CoS ruling R1 (`docs/DECISIONS.md`, #575),
 analytic form P = Phi(0.30 x sqrt(years) - 3.205) gives the candidate at most **0.615** (136
 years, an upper bound) and R106 **0.348** (88 years); this lane's simulation of R106's own design
 on real surrogates gives 40.2% at the bar and 28.0% against its own null critical value (3.64) at
-pooled IR 0.30 (`research/power-scale-recompute-1.md`). The candidate stays below 0.70 and below
-twice R106 on every reading, so **the stop stands**; no count changes.
+pooled IR 0.30 (`research/power-scale-recompute-1.md`). The candidate stays below the 0.70 bar on every reading, so **the stop stands** on that bar alone
+(it would clear twice R106 against R106's own critical value, 2 x 28.0% = 56% < 0.615, but not
+the 0.70 floor); no count changes.

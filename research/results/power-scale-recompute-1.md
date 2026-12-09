@@ -70,11 +70,11 @@ Rows: reaching / >=50% / median / expected passes. 'lower' = per row the lower o
 | W57 | 21 | 0.32 | 0.25 | 5.1 / 32.7 | 4.2 / 29.5 | 17.1 | 14.7 |
 | W59 | 18 | 0.51 | 0.68 | 8.5 / 15.4 | 1.6 / 3.1 | 15.4 | 3.1 |
 | W60 | 1 | 0.16 | 0.32 | 1.2 / 3.1 | 0.3 / 0.9 | 3.1 | 0.9 |
-| W62 | 1 | 0.11 | 0.08 | 19.2 / - | 8.3 / - | 29.4 | 14.1 |
-| W65 | 1 | 0.11 | 0.09 | 12.3 / - | 4.5 / - | 26.7 | 12.4 |
-| W68 | 1 | 0.09 | 0.09 | 1.1 / - | 5.3 / - | 17.7 | 34.5 |
-| W69 | 1 | 0.09 | 0.06 | 37.2 / - | 2.4 / - | 36.7 | 2.2 |
-| W71 | 1 | 0.10 | 0.08 | 13.0 / - | 1.6 / - | 25.7 | 4.6 |
+| W62 | 1 | 0.11 | 0.08 | 19.2 / - | 8.3 / - | 29.4 (mean-t only: direct not reached) | 14.1 (mean-t only: direct not reached) |
+| W65 | 1 | 0.11 | 0.09 | 12.3 / - | 4.5 / - | 26.7 (mean-t only: direct not reached) | 12.4 (mean-t only: direct not reached) |
+| W68 | 1 | 0.09 | 0.09 | 1.1 / - | 5.3 / - | 17.7 (mean-t only: direct not reached) | 34.5 (mean-t only: direct not reached) |
+| W69 | 1 | 0.09 | 0.06 | 37.2 / - | 2.4 / - | 36.7 (mean-t only: direct not reached) | 2.2 (mean-t only: direct not reached) |
+| W71 | 1 | 0.10 | 0.08 | 13.0 / - | 1.6 / - | 25.7 (mean-t only: direct not reached) | 4.6 (mean-t only: direct not reached) |
 | W72 | 1 | 0.25 | 0.34 | 2.8 / 7.6 | 0.5 / 2.0 | 7.6 | 2.0 |
 | W75 | 1 | 0.28 | 0.33 | 0.5 / 2.3 | 0.4 / 2.1 | 2.3 | 2.1 |
 | W77 | 1 | 0.15 | 0.30 | 3.1 / 8.7 | 0.3 / 1.6 | 8.7 | 1.6 |
@@ -83,7 +83,7 @@ Rows: reaching / >=50% / median / expected passes. 'lower' = per row the lower o
 | W84 | 1 | 0.51 | 0.12 | 11.8 / 34.9 | 1.6 / 8.6 | 4.7 | 0.3 |
 | W85 | 1 | 0.42 | 0.07 | 68.5 / 98.5 | 40.0 / 94.3 | 10.1 | 1.7 |
 | W86 | 1 | 0.44 | 0.68 | 1.6 / 2.9 | 0.8 / 1.5 | 2.9 | 1.5 |
-| W87 | 1 | 0.40 | 0.06 | 65.1 / - | 17.7 / - | 15.1 | 0.8 |
+| W87 | 1 | 0.40 | 0.06 | 65.1 / - | 17.7 / - | 15.1 (mean-t only: direct not reached) | 0.8 (mean-t only: direct not reached) |
 | W88 | 1 | 0.46 | 0.73 | 1.6 / 2.8 | 0.6 / 1.2 | 2.8 | 1.2 |
 | W89 | 1 | 0.37 | 0.33 | 3.4 / 18.7 | 2.2 / 14.7 | 13.8 | 10.6 |
 | W93 | 1 | 0.46 | 0.60 | 4.9 / 8.9 | 0.9 / 1.7 | 8.9 | 1.7 |
@@ -180,4 +180,4 @@ Rows: reaching / >=50% / median / expected passes. 'lower' = per row the lower o
 | W79 | gp3 | 457 | 38.1 | 20,000 | 1.28 | 0.4 | 3.85 | 0.15 | 21.6 / 44.2 | 4.4 / 17.7 | 1.3 / 8.3 | 3.7 / 20.4 vs 3.7 / 20.4 |
 
 No years (no pooled figure, as in the old IR columns): W120, W123, R123, W124, W105, W109, W110.
-Missing draws: W56, W58, W74, W91, W95, W98, W101, W99, W100, W108. Reproduction failed: none.
+Refused by the code gate (snaps.p8_guard; no draws): W56, W58, W74, W91, W95, W98, W101, W99, W100, W108. Reproduction failed: none.

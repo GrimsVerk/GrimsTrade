@@ -205,4 +205,9 @@ columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
 bound), not power at the bar. Power at pooled IR 0.15 / 0.30 at the bar (3.209) and against
 each design's own null critical value from 20,000 real shared-phase surrogates (R1 (b)'s
 real-null value; R1's synthetic value is a floor under it, not computed there), for the kept rows:
-`research/power-scale-recompute-1.md`. Nothing here is re-scored; counts unchanged.
+`research/power-scale-recompute-1.md`. On the direct per-year Sharpe of the implied portfolio (the lead's clarification of R1, a
+dated note under R1 in `docs/DECISIONS.md`) the mean-t yardstick reads far high for sparse event
+and single-series rows (IR at r 1%: W40 8.09 against 0.49, W18 8.99 against 1.46, W118 0.60
+against 0.10; the weekly W84, W85, W87) and low for the survey panels (W114, R114, W117, R117);
+median power at the bar at pooled IR 0.30 falls from 15.9% to 12.8% on the lower of the two
+readings (`research/power-scale-recompute-1.md`, section 2b). Nothing here is re-scored; counts unchanged.

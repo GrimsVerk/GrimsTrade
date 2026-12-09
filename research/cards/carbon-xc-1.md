@@ -261,4 +261,4 @@ price).
 
 The power bar above was met on the per-row scale (1.000). On the pooled per-period scale (CoS
 ruling 2026-12-09): 0.088 simulated (the record's reviewer check), 0.036 analytic; not met. No
-gate has run; counts unchanged. `research/power-scale-recompute-1.md`.
+gate has run; counts unchanged. Lead's ruling (2026-12-09, review of #578): CX1 does not run. `research/power-scale-recompute-1.md`.

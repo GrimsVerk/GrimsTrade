@@ -126,5 +126,5 @@ counts as it was counted** (W126, +1 gate, failed); no count changes.
 R1 (`docs/DECISIONS.md`, #575) would state this guard by simulating the card's design
 (`powercalib1.design_power`, at least 100,000 null draws for the critical value, a floor under the
 real-null value); not done here, and the analytic figure above is before that correction, so if
-anything high. Whether past guards are
-re-stated is the lead's call. Details: `research/power-scale-recompute-1.md`.
+anything high. Lead's ruling (2026-12-09, review of #578): this dated re-read note only, no re-statement of the
+guard; results and counts stand. Details: `research/power-scale-recompute-1.md`.

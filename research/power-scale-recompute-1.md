@@ -17,7 +17,12 @@ portfolio scale, and each card reports its design's own simulated null critical 
 
 1. **The IR columns of gate-power-2, gate-power-3 and the custody recompute are on the pooled
    per-period scale**, not per row (read from the code: section 1). They do not overstate power on
-   the scale of the CoS ruling. The per-row scale is the cards' analytic guard formula.
+   the scale of the CoS ruling the way a per-row reading would. The per-row scale is the cards'
+   analytic guard formula. On the direct per-year Sharpe reading (point 4, section 2b) the
+   mean-t yardstick reads far high for sparse event and single-series rows (IR at r 1%: W40 8.09
+   against 0.49, W18 8.99 against 1.46, W118 0.60 against 0.10; the weekly W84, W85, W87) and low
+   for the survey panels (W114, R114, W117, R117); median power at the bar falls 15.9% -> 12.8%
+   on the lower of the two.
 2. **At the bar, on that scale, the gates were much weaker than the old columns read.** Over the
    67 kept rows that could be rebuilt (77 with a period calendar, less 10 whose cached draws the
    code gate refuses), at a pooled IR of 0.30: median power **36.5%** on the old column (the
@@ -52,7 +57,9 @@ gate's pooled position as its DK t sees it (mean t = IR x sqrt(years); #575's re
 periods this yardstick runs about 15% above the true pooled Sharpe, so short-panel IRs read a
 little high). **So the IR columns of
 gate-power-2, gate-power-3 and gate-power-custody are on the pooled per-period scale, not per
-row**; they do not overstate power on that scale, and the SUMMARY / layman-guide sentence the
+row**; they do not overstate power on that scale the way a per-row reading would (but see
+section 2b: on the direct per-year Sharpe the mean-t yardstick reads far high for sparse event
+and single-series rows and low for the survey panels), and the SUMMARY / layman-guide sentence the
 brief asked for in the per-row case is not needed. The per-row (market-year) scale is the cards'
 analytic guard formula (P = Phi(IR x sqrt(N_eff) / 1.08 - z), N_eff in unit-years). A dated
 note saying this is appended to each of the three records.
@@ -110,7 +117,7 @@ pooled IR of 0.30, and about 1-in-100 at a realistic live 0.15.
 
 ## 2b. Card amendment: the direct Sharpe of the implied portfolio (post hoc to the first recompute)
 
-The lead's clarification of R1 (confirmed by the CoS 23:20 UTC; a dated note under R1 in
+The lead's clarification of R1 (CoS confirmed 2026-12-09, message labelled 23:20 UTC; a dated note under R1 in
 `docs/DECISIONS.md`): the pooled IR is the per-year (annualised) Sharpe of the tradable portfolio
 the statistic implies (equal weight per period), whatever the sampling frequency;
 where period sizes are uneven, mean t / sqrt(T) and that Sharpe differ, and the guard takes the
@@ -173,8 +180,11 @@ are refused by the code gate (W101: `snaps.GP2_UNTOUCHED_P8_RUN`; W48 held), so 
 for them here. Under R1 these guards would be stated by simulating each card's design with a
 100,000-draw synthetic floor; not done here (the analytic figures are before any small-sample
 correction, so if anything high). **Results stand and count as counted (W125, W126 and W128: +1
-gate each, all failed; the stops stand; carbon-xc-1: no gate has run)**; whether past guards are re-stated, and whether CX1 may run, is
-the lead's call. Notes: `invest-rate-xc-1.md`, `policy-rate-xc-1.md`, `carbon-xc-1.md` (and these
+gate each, all failed; the stops stand; carbon-xc-1: no gate has run)**. **Lead's rulings
+(2026-12-09, review of #578):** W125 and W126 get these dated re-read notes only, no re-statement
+of their guards (results and counts stand); **CX1 (carbon-xc-1) does not run** (the pooled bar is
+not met); the 10 code-gate-refused rows stay out until a held-rows rebuild gives an open dose.
+Notes: `invest-rate-xc-1.md`, `policy-rate-xc-1.md`, `carbon-xc-1.md` (and these
 three cards), `top-share-xc-2.md`, `trilemma-shock-xc-1.md`, `top-share-xc-1-step1.md`,
 `turnover-xc-1-step1.md`, `country-risk-xc-1-step1.md`.
 
@@ -194,12 +204,12 @@ three cards), `top-share-xc-2.md`, `trilemma-shock-xc-1.md`, `top-share-xc-1-ste
 
 ## Follow-ups
 
-- DEEPER (lead's call): state the re-test guard and the 0.70 bar on the pooled scale with the
-  design's own null critical value (`powercalib1.design_power`, now on main), and decide
-  whether W125's and W126's guards are re-stated in the record (counts stay).
+- DEEPER: state the re-test guard and the 0.70 bar on the pooled scale with the design's own
+  null critical value (`powercalib1.design_power`, now on main) in new cards (R1).
 - For the lead / CoS: the direct-Sharpe reading moves the sparse-event and weekly single-series
   rows most; which of the two scales a guard should plant on for such doses (the note plants on
   the direct one) is now in DECISIONS as the lead's call.
 - DEEPER: a finer r grid (r 0.01-0.1%) for the sparse event rows W41, W40, W18.
-- WIDER: pooled figures for the refused rows when the lead decides how their draws come back
-  (a rebuild alone from the as-run code, as gate-power-custody did for W95 and W98-W101).
+- WIDER: pooled figures for the 10 refused rows (W56, W74 and the eight of
+  `snaps.GP2_UNTOUCHED_P8_RUN`) once a held-rows rebuild gives each an open dose (lead's ruling:
+  they stay out until then).
