@@ -22,7 +22,7 @@ Review fix (18995fd8): the IR benchmark line is now computed per frame from that
 effective number of components (it had quoted frame A's 0.53 for both frames), and a line lists
 the dose months without rows. Re-run at 22:54 UTC, seed 5661, same hook, exit 0. Every number is
 identical to the first run; only the header time, the two benchmark lines and the two gap lines
-differ (first run's file kept in the lane's scratch).
+differ (the first run's file is in commit ab847a05).
 
 ## In plain words
 
