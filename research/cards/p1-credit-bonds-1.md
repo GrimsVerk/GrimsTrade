@@ -192,3 +192,26 @@ strategy); counts unchanged.
 - The railway debentures of P1's equity-section files (1908-1914 prices; ids past the row-limit
   cut), with a carded bond classifier: a second, larger private-credit pool.
 - USD-quoted corporate bonds (85k rows) with a gold-parity conversion before 1914.
+
+## Amendment A1 (2026-12-09, before any rule position; holding levels only were seen)
+
+The first before-scoring pass (holding levels only: segment table, ladder counts; no rule
+position, episode score or test; its note row was written locally and removed before any commit)
+showed segment means of the coupon index far above their price-only means in a few countries
+(e.g. one 1916-1926 segment at +0.046 a month with a price-only mean of +0.003; others between
++0.015 and +0.085). Counts only showed why: some securities with a blank `CapitalPar` are quoted
+per bond of a small nominal (median late price under 25 for about 95 of the 1,440 securities),
+so c/12 on that price credits several times the real coupon. Over the 1,050 securities that print
+a yield, the ratio (c / P x 100) / printed yield has a median of 0.99-1.00 in every price bin from
+40 up, and above 2 for most securities with a median price under 25 (71 securities above 2, 2
+below 0.5).
+
+- **A1, quoted per 100 nominal (per security):** kept when the median over its rows with a
+  printed yield of (c / P x 100) / printed yield lies in [0.5, 1.5]; a security that never prints
+  a yield is kept when its median late price is at least 40. Applied to every run (price only
+  included), so all runs score the same securities. The screen's counts are reported.
+
+Disclosed: the first pass's ladder counts (falls:linked clusters at 25/20/15/10/7.5/5%) were
+5:5, 10:7, 19:11, 32:17, 49:24, 78:30 on 50 segments in 28 countries (rung 15%), with 0
+two-month gaps filled. The counts recomputed with A1 and pushed before any rule position are the
+deciding ones. Nothing else changes.

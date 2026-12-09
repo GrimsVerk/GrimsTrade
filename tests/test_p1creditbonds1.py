@@ -53,7 +53,7 @@ def test_row_filter(m: ModuleType) -> None:
         row(NewID="8", PriceMonthLate=""),
         row(NewID="9", Year="1927"),
     ]
-    q = m.parse_rows(rows)
+    q = m.parse_rows(rows, screen=False)
     assert [x.sid for x in q] == ["1", "2"]
     assert q[0].coupon == 4.5 and q[0].price == 90 and not q[0].has_yield
 
@@ -122,3 +122,14 @@ def test_sovereign_overlap(m: ModuleType) -> None:
     clusters = [[(10, 20)], [(30, 35)], [(50, 55)]]
     sov = [("ARG", 15, 25), ("BRA", 33, 40)]
     assert m.sovereign_overlap(falls, clusters, sov) == (1, 3, 2, 3)
+
+
+def test_per_100_screen(m: ModuleType) -> None:
+    assert m.per_100([1.0, 0.98, 1.02], [90.0])
+    assert not m.per_100([4.8, 5.1], [18.0])  # quoted per bond: income far above the yield
+    assert m.per_100([], [88.0]) and not m.per_100([], [20.0])
+    rows = [row(NewID="1", YieldInvt="5.0")] + [
+        row(NewID="2", PriceMonthLate="18", YieldInvt="5.0", Month=str(k)) for k in (1, 2)
+    ]
+    assert [x.sid for x in m.parse_rows(rows)] == ["1"]
+    assert m.SCREEN["kept"] == 1 and m.SCREEN["dropped_by_ratio"] == 1

@@ -69,8 +69,24 @@ def keep_row(r: dict[str, str]) -> bool:
     )
 
 
-def parse_rows(rows: object) -> list[yb.Quote]:
+RATIO_BAND = (0.5, 1.5)  # amendment A1: c / P x 100 over the printed yield, per 100 nominal
+MIN_PRICE_NO_YIELD = 40.0  # amendment A1: securities that never print a yield
+SCREEN: dict[str, int] = {}  # counts of the last screen (for the report)
+
+
+def per_100(ratios: Sequence[float], prices: Sequence[float]) -> bool:
+    """Amendment A1: a security is quoted per 100 nominal when the median over its rows with a
+    printed yield of (coupon / price x 100) / printed yield lies in RATIO_BAND; a security that
+    never prints a yield, when its median late price is at least MIN_PRICE_NO_YIELD."""
+    if ratios:
+        return RATIO_BAND[0] <= statistics.median(ratios) <= RATIO_BAND[1]
+    return statistics.median(prices) >= MIN_PRICE_NO_YIELD
+
+
+def parse_rows(rows: object, screen: bool = True) -> list[yb.Quote]:
     out = []
+    ratios: dict[str, list[float]] = defaultdict(list)
+    prices: dict[str, list[float]] = defaultdict(list)
     for r in rows:  # type: ignore[attr-defined]
         if not keep_row(r):
             continue
@@ -84,10 +100,28 @@ def parse_rows(rows: object) -> list[yb.Quote]:
             continue
         if c is None or not p > 0:
             continue
-        out.append(
-            yb.Quote(r["NewID"], r["ISO"], m, p, c, bool((r.get("YieldInvt") or "").strip()))
-        )
-    return out
+        yt = (r.get("YieldInvt") or "").strip()
+        try:
+            y = float(yt)
+        except ValueError:
+            y = math.nan
+        if y > 0:
+            ratios[r["NewID"]].append(c / p * 100 / y)
+        prices[r["NewID"]].append(p)
+        out.append(yb.Quote(r["NewID"], r["ISO"], m, p, c, bool(yt)))
+    if not screen:
+        return out
+    keep = {k for k in prices if per_100(ratios[k], prices[k])}
+    SCREEN.clear()
+    SCREEN.update(
+        securities=len(prices),
+        kept=len(keep),
+        dropped_by_ratio=sum(1 for k in prices if ratios[k] and k not in keep),
+        dropped_no_yield=sum(1 for k in prices if not ratios[k] and k not in keep),
+        rows_dropped=sum(len(v) for k, v in prices.items() if k not in keep),
+        rows=sum(len(v) for v in prices.values()),
+    )
+    return [q for q in out if q.sid in keep]
 
 
 def load_quotes(root: Path | None = None) -> list[yb.Quote]:
@@ -254,6 +288,12 @@ HEADER = [
 def before_lines(c: Ctx) -> list[str]:
     return [
         *yb.before_section(c.levels, c.nsec, c.segs, c.cnts, c.j),
+        f"Amendment A1 screen (quoted per 100 nominal): {SCREEN.get('kept', 0)} of "
+        f"{SCREEN.get('securities', 0)} securities kept; dropped "
+        f"{SCREEN.get('dropped_by_ratio', 0)} by the yield ratio, "
+        f"{SCREEN.get('dropped_no_yield', 0)} without a printed yield and a "
+        f"median price under {MIN_PRICE_NO_YIELD:.0f}; {SCREEN.get('rows_dropped', 0):,} of "
+        f"{SCREEN.get('rows', 0):,} priced rows. "
         f"Two-month gaps filled by the card's rule (first month flat): {c.filled} runs. "
         f"Chosen rung {c.cnts[c.j].d:.1%} with {c.cnts[c.j].linked} linked clusters (stop rule: "
         f"fewer than {STOP_CLUSTERS}).",
