@@ -3552,6 +3552,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
   - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
 
+- DONE 2026-12-09 power-calib-1 (PR #575; record `research/power-calib-1.md`; card first; synthetic panels only): at the per-market IR the cards quote, the analytic formula understates power in every gate-shaped synthetic panel (IR 0.30: simulated 99-100% vs formula 30-89%; IR 0.15: 53-98% vs 3-16%), because with one-period outcomes dose persistence and co-movement cost no information; R106's 0.71 (gate-power-3) vs 0.89 (analytic) is a yardstick difference (the synthetic R106 shape reproduces 72.3% at the pooled yardstick). Helper `powercalib1.design_power` (dose only) for cards.
+  - LEAD (answers to the 2026-12-09 evening questions, record section "The lead's questions"): (1) cite the pooled per-year portfolio IR (the scale of the 0.15 / 0.30 anchors); on it a 22-24-year panel has mean t about 1.4 at IR 0.30 and 1-9% power at the bar, and 0.70 needs about 155 years, so carbon-xc and tax-wedge-xc would stop at step 1; (2) yes, the DK t on about 22 periods needs a small-sample correction (null SD 1.2-1.3, own null critical value about 4.5-4.7 against 3.209). ADOPTED by the CoS (ruling R1, `docs/DECISIONS.md` 2026-12-09): pooled-scale guards by simulation, own null critical value as a floor; NEXT: dated re-read notes for the W125 / W126 and step-1 guards passed on the per-row scale (results and counts stand).
+  - DEEPER: overlapping-outcome and near-unit-root dose cells (where the dose cap has a basis); unbalanced masks of real gate doses through the helper (dose only, under the hook).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
