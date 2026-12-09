@@ -2,6 +2,16 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (CoS brief 14:25 UTC, lane `p8-audit-ci`, PR #551): **the P8 rule is checked by an
+  open-audit hook, not by static search.** `research/lib/p8audit.py` installs a `sys.addaudithook`
+  hook (events `open`, `os.listdir`, `os.scandir`) that refuses a P8-origin path (`snaps.p8_origin`,
+  the guard's own test) unless `GRIMSTRADE_P8_REPRODUCE` names a gate allowed for it
+  (`snaps.p8_allowed`: the gate a built file is named after; for raw copies any gate a guarded
+  reader reads them for). `tests/conftest.py` installs it for every pytest session, CI included,
+  and fails a test on any refusal, even a swallowed one. Lane scripts that touch the cache run
+  under it: `uv run python -I research/lib/p8audit.py <script> [args]`. The daily runner never
+  loads it (no research import under `src/`; tested). Why: a static list of readers missed some
+  (p8-slip-2, p8-slip-3); the hook makes every run its own proof. Record `research/p8-audit-ci.md`.
 - 2026-12-09 (CoS "prefer cure to withdrawal", lane `gate-power-cure-1`): **a held power row is
   cured only when its open copy reproduces the recorded t (gap < 1e-10 on the same rows); W82
   does not.** The Philadelphia Fed RTDS unemployment vintages are quarterly (the monthly file is
