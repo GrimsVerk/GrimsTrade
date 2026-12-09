@@ -30,7 +30,6 @@ import bondres1 as br  # noqa: E402
 import inflmemxc1 as ix  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_build as lxb  # noqa: E402
-from wide27 import mi  # noqa: E402
 from wide30 import detrend  # noqa: E402
 
 RESULTS = HERE.parent / "results"
@@ -161,7 +160,7 @@ def _carry(par: bool) -> Fit:  # pragma: no cover - needs the cache
 
     _cpi, _ex, _ly, sr = ix.load()
     panel = pc.PANEL if par else w47.PANEL
-    curves = {c: zc.curve(c) for c in (*w47.PANEL, *w47.PAR)}
+    curves = {c: zc.curve(c) for c in panel}  # main() also loads the other sample (cells only)
     loc, car = w47.trades(curves, sr, panel)
     dose = ix.demean(car, panel)
     grows = w47.rows_gap(ix.relative(loc, panel), dose, *(pc.ROWS if par else w47.ROWS))
@@ -186,17 +185,14 @@ def w78() -> Fit:  # pragma: no cover - needs the cache
     return ix.fit(grows, dose)
 
 
-def w74() -> Fit:  # pragma: no cover - needs the cache
-    """affinetp1's gate path with `ix.load` cut to the one input it uses (BIS CPI) and every P8
-    read made to fail: the t it gives is P8-free by construction."""
+def w74(p8_free: bool = False) -> Fit:  # pragma: no cover - needs the cache
+    """affinetp1's gate path. As recorded, CPI came out of `ix.load` (which also reads the P8
+    rates, unused here); with `p8_free` it comes from `ix.load_cpi`, the one input the gate
+    uses, and the check makes every P8 read fail."""
     import affinetp1 as at
-    import long_macro_build as lmb
     import wide39 as w39
 
-    cpi = {
-        c: {mi(d.year, d.month): v for d, v in lmb.cpi(c) if mi(d.year, d.month) <= ix.CPI_LAST}
-        for c in at.PANEL
-    }
+    cpi = ix.load_cpi(at.PANEL) if p8_free else ix.load()[0]
     fits = {}
     for c in at.PANEL:
         yd, short, _ = at.country_data(c)
@@ -250,6 +246,31 @@ def ym(d: date) -> str:
     return f"{d.year}-{d.month:02d}"
 
 
+def gate_row(g: str, root: Path, have_open: bool) -> str:  # pragma: no cover - needs the cache
+    """The table cells after 'recorded t, rows' for one gate."""
+    with reproducing(g):
+        if g == "W74":
+            _, t, n = w74()
+            with source(no_p8):
+                _, tf, nf = w74(p8_free=True)
+            return (
+                f"{t:+.12f} | {n} | {recorded_match(g, t, n)} | - | - | {tf:+.12f} (no P8 read) "
+                f"| {nf} | {abs(tf - t):.2e} | {verdict(t, n, tf, nf)}"
+            )
+        _, t, n = GATES[g]()
+        with source(drop_b):
+            _, tb, nb = GATES[g]()
+        cells = ["-", "-", "-", "-"]
+        if have_open:
+            with source(open_swap(root)):
+                _, to, no = GATES[g]()
+            cells = [f"{to:+.12f}", str(no), f"{abs(to - t):.2e}", str(verdict(t, n, to, no))]
+    return (
+        f"{t:+.12f} | {n} | {recorded_match(g, t, n)} | {tb:+.12f} ({nb}) | {abs(tb - t):.2e} | "
+        + " | ".join(cells)
+    )
+
+
 def main() -> None:  # pragma: no cover - needs the cache
     root = lxb.root()
     gates = [g for g in sys.argv[1:] if g in GATES] or list(GATES)
@@ -277,29 +298,13 @@ def main() -> None:  # pragma: no cover - needs the cache
     )
     say("|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---|")
     for g in gates:
-        with reproducing(g):
-            if g == "W74":
-                with source(no_p8):
-                    b, t, n = GATES[g]()
-            else:
-                b, t, n = GATES[g]()
-            nb = "-", "-"
-            if g != "W74":
-                with source(drop_b):
-                    _, tb, nbr = GATES[g]()
-                nb = f"{tb:+.12f} ({nbr})", f"{abs(tb - t):.2e}"
-            cells = ["-", "-", "-", "-"]
-            if have_open and g != "W74":
-                with source(open_swap(root)):
-                    _, to, no = GATES[g]()
-                cells = [f"{to:+.12f}", str(no), f"{abs(to - t):.2e}", str(verdict(t, n, to, no))]
-            elif g == "W74":
-                cells = ["(no P8 read)", "-", "-", str(recorded_match(g, t, n))]
         _, rt, rn = RECORDED[g]
-        say(
-            f"| {g} | {PATH[g]} | {rt:+.2f}, {rn} | {t:+.12f} | {n} | "
-            f"{recorded_match(g, t, n)} | {nb[0]} | {nb[1]} | " + " | ".join(cells) + " |"
-        )
+        try:
+            row = gate_row(g, root, have_open)
+        except FileNotFoundError as e:
+            what = Path(e.filename).name if e.filename else str(e)
+            row = f"blocked: input missing ({what})" + " | -" * 9
+        say(f"| {g} | {PATH[g]} | {rt:+.2f}, {rn} | {row} |")
     say()
     say("## Short-rate sources on the P8 side (spans, `long_x_build.short_rate`)")
     say()
