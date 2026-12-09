@@ -235,6 +235,14 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
             stored = cur7.get(f"tally-3 equity, common r :: {k} / {lv}", math.nan)
             rows.append(("tally-3 equity, common r", f"{k} / {lv}", stored, r_of(old_c[k])[lv],
                          r_of(new_c[k])[lv], False))  # fmt: skip
+    # post hoc (after the rates): R111's outcome is one month, so its r is a far larger
+    # yearly effect than a one-year gate's; the headline without it, for comparison
+    no111 = [n for n in new if n != "R111"]
+    k1 = list(old_c)[1]
+    for lv in ("r95", "r90"):
+        nv = r_of(old_c[k1] * new_factor(qf, ["W39", "R106b"], no111))[lv]
+        rows.append(("tally-3 equity, common r", f"{k1}, new gates without R111 (post hoc) / {lv}",
+                     math.nan, r_of(old_c[k1])[lv], nv, False))  # fmt: skip
     # ---- J3 and tally-2's calibrated eight (one-year new gates)
     one = [n for n in new if n in t8.ONE_YEAR]
     j3 = r7.j3_curves(None)
@@ -253,7 +261,8 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     oldcal = c8["main, calibrated"] * q106b
     newcal = oldcal * new_factor(qf, ["W39", "R106b"], one)
     for lv in ("r95", "r90"):
-        stored = cur7.get(f"tally-2 (eight), common r :: main, calibrated (post hoc) x R106b / {lv}",
+        stored = cur7.get("tally-2 (eight), common r :: main, calibrated (post hoc) x R106b"
+                          f" / {lv}",
                           math.nan)  # fmt: skip
         rows.append(("tally-2 (eight), common r", f"main, calibrated x R106b x one-year new / {lv}",
                      stored, r_of(oldcal)[lv], r_of(newcal)[lv], False))  # fmt: skip
@@ -290,7 +299,8 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
           f"largest gap {base_gap:.2g}; IR curves against tally-7's code {gap_t7:.1e}: "
           f"**{'passes' if base_ok and gap_t7 < 1e-12 else 'FAILS'}**. Change = new / baseline - "
           "1; **bold** = more than 10%.", "",
-          f"| Family / record | Reading | tally-7 | baseline | **with {', '.join(new)}** | change |",
+          f"| Family / record | Reading | tally-7 | baseline | **with {', '.join(new)}** | "
+          "change |",
           "|---|---|---:|---:|---:|---:|"]  # fmt: skip
     for fam, k, s, b, nv, ir in rows:
         f = r7.fi if ir else r7.fr
@@ -311,7 +321,8 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
             qq[n] = 1 - t2.on_fine(v["passes"][:, idx].mean(axis=1), R2)
             m2[n] = mix[n][:, idx]
         mc["common r without W41"].append(
-            r_of(old_c[k_w41] * new_factor(qq, ["W39", "R106b"], new))["r95"])
+            r_of(old_c[k_w41] * new_factor(qq, ["W39", "R106b"], new))["r95"]
+        )
         mc["J3 main x one-year"].append(r_of(whole_bound(j3["main"] * q106b, qq, one,
                                                          ["R106"]))["r95"])  # fmt: skip
         ic = ir_curves(m2, add_eq, new)

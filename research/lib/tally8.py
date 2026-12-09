@@ -239,7 +239,8 @@ EC_ISO3 = {"BG": "BGR", "CY": "CYP", "CZ": "CZE", "EE": "EST", "EL": "GRC", "HR"
            "HU": "HUN", "LT": "LTU", "LU": "LUX", "LV": "LVA", "MT": "MLT", "PL": "POL",
            "PT": "PRT", "RO": "ROU", "RS": "SRB", "SI": "SVN", "SK": "SVK", "TR": "TUR",
            "AT": "AUT", "BE": "BEL", "DK": "DNK", "FI": "FIN", "FR": "FRA", "DE": "DEU",
-           "IE": "IRL", "IT": "ITA", "NL": "NLD", "ES": "ESP", "SE": "SWE", "UK": "GBR"}  # fmt: skip
+           "IE": "IRL", "IT": "ITA", "NL": "NLD", "ES": "ESP", "SE": "SWE",
+           "UK": "GBR"}  # fmt: skip
 
 
 def iso3(c: str) -> str:
@@ -539,11 +540,13 @@ def check_gate(name: str) -> tuple[bool, dict[str, Any], list[str]]:  # pragma: 
         info["rescale"] = {"max_gap": gap, "median_gap": float(np.nanmedian(np.abs(own - k0a))),
                            "rank_own": r_own, "rank_k0": r_k0, "same_side": bool(same_side),
                            "own_extra_rows_total": extra_rows}  # fmt: skip
-        L.append(f"{name}: its own calendars (own rows; R114 / R117 re-scaled) against the adapter's (k = 0 scale, "
+        L.append(f"{name}: its own calendars (own rows; R114 / R117 re-scaled) against the "
+                 f"adapter's (k = 0 scale, "
                  f"k = 0 rows): largest gap {gap:.3f}, median {info['rescale']['median_gap']:.3f}; "
                  f"real t's rank {r_own} of 41 (own) / {r_k0} of 41 (k = 0 scale): "
                  f"{'same side' if same_side else 'DIFFERENT SIDE'} of the rank line; its own "
-                 f"calendars use {extra_rows} rows in all (over the 40) that the k = 0 rows lack.")  # fmt: skip
+                 f"calendars use {extra_rows} rows in all (over the 40) that the k = 0 rows "
+                 "lack.")  # fmt: skip
     info["ok"] = bool(ok)
     row = (f"| {name} | {n0:,} ({rec_n if rec_n else '-'}) | {d.p.lags} | {d.p.ctrl.shape[1]} | "
            f"{rec_t:+.2f} | {g.fit_t:+.6f} | {t_ad:+.6f} | {abs(t_ad - g.fit_t):.1e} | "
@@ -600,7 +603,8 @@ def check_md(ck: Mapping[str, Any]) -> str:
             L.append(f"| {a} | {b} | {v['rho']:+.3f} | {v['n']} | {v['how']} |")
     ent = [n for n in NEW if ck["ok"].get(n)]
     L += ["", f"Entering: {', '.join(ent) or 'none'}; dropped: "
-          f"{', '.join(n for n in NEW if n in ck['ok'] and not ck['ok'][n]) or 'none'}."]  # fmt: skip
+          f"{', '.join(n for n in NEW if n in ck['ok'] and not ck['ok'][n]) or 'none'}."
+          ]  # fmt: skip
     return "\n".join(L) + "\n"
 
 
