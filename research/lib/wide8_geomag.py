@@ -2,7 +2,7 @@
 
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10).
-Needs GFZ's keyless Kp/Ap file in research/data/kp/ (CC BY 4.0; see wide-8.md).
+Needs GFZ's keyless Kp/Ap file in `kp/` (`harness.held_data`; CC BY 4.0; see wide-8.md).
 
 Run: `uv run python -I research/lib/wide8_geomag.py`  (DRY=1: counts only)
 Output: research/results/geomagnetic-storm.md
@@ -22,7 +22,7 @@ import harness  # noqa: E402
 import wide6_rules as r6  # noqa: E402
 import wide8_events as ev  # noqa: E402
 
-KP = harness.DATA / "kp" / "Kp_ap_Ap_SN_F107_since_1932.txt"
+KP = harness.held_data("kp/Kp_ap_Ap_SN_F107_since_1932.txt")
 OUT = Path(__file__).resolve().parents[1] / "results" / "geomagnetic-storm.md"
 DRY = bool(os.environ.get("DRY"))
 POST = (date(2003, 1, 1), date(2025, 11, 10))

@@ -2,7 +2,8 @@
 
 Method study: no strategy, no backtest, no tries row. Train bars only (cut at 2025-11-10);
 doses cut where each gate cut them. Reads the existing caches (data-wide-1, cftc, weather-1,
-research/data); fetches nothing. Untrusted downloads: run with `python -I`.
+the held P0 bars and ONI through the harness); fetches nothing. Untrusted downloads: run
+with `python -I`.
 
 Run: `uv run --with xlrd python -I research/lib/gatepower_run.py`  GATE=W25|W26|W22|W19|HDD
 (default all); N_SIM to override 200; DRY=1 prints the rebuild check only.

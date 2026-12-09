@@ -40,6 +40,13 @@ def sid(variant: str) -> str:
     return "src-" + hashlib.sha256(variant.encode()).hexdigest()[:12]
 
 
+@pytest.fixture(autouse=True)
+def _commits_before_now(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Commit at a fixed time before NOW, so the record checks do not depend on the real clock."""
+    monkeypatch.setenv("GIT_AUTHOR_DATE", "2026-12-09T03:00:00+00:00")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2026-12-09T03:00:00+00:00")
+
+
 @pytest.fixture
 def trail(tmp_path: Path) -> Path:
     git(tmp_path, "init", "-q", "-b", "paper-trail")

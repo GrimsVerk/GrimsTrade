@@ -95,13 +95,15 @@ def _weekly(rows: list[e1.Row]) -> dict[tuple[int, int], float]:
 def check() -> None:
     """Coverage, gaps, largest move, and per-year return against the S&P 500 in USD (SPY) and
     in EUR unhedged (SXR8): the hedge's carry. Up to the train cut; no strategy numbers."""
-    spy = e1.read_rows(e1.DATA / "adj" / "SPY.csv")
-    sxr8 = e1.read_rows(e1.DATA / "adj" / "SXR8.csv")
+    import harness  # the bars come from the held copy (P0, reproduction only)
+
+    spy = e1.read_rows(harness.bar_path("SPY"))
+    sxr8 = e1.read_rows(harness.bar_path("SXR8"))
     print("| Sym | First | Bars | Gaps >5d | Zero-vol bars | Biggest day | Weekly corr SPY (USD) |")
     print("|---|---|---:|---:|---:|---|---:|")
     for sym in HEDGED:
-        p = e1.DATA / "adj" / f"{sym}.csv"
-        if not p.exists():
+        p = harness.find_bar(sym, "adj")
+        if p is None:
             continue
         rows = [r for r in e1.read_rows(p) if r[0] <= TRAIN_LAST_BAR]
         gaps = sum(1 for a, b in zip(rows, rows[1:]) if (b[0] - a[0]).days > 5)  # noqa: B905
@@ -124,8 +126,8 @@ def check() -> None:
         "| IUSE - SXR8 |"
     )
     print("|---|---:|---:|---:|---:|---:|---:|")
-    iuse = e1.read_rows(e1.DATA / "adj" / "IUSEL.csv")
-    ibcf = e1.read_rows(e1.DATA / "adj" / "IBCF.csv")
+    iuse = e1.read_rows(harness.bar_path("IUSEL"))
+    ibcf = e1.read_rows(harness.bar_path("IBCF"))
     d_spy, d_sxr8 = [], []
     for y in range(2011, 2026):
         a, i, b, s = _year(iuse, y), _year(ibcf, y), _year(spy, y), _year(sxr8, y)

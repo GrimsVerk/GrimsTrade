@@ -2137,3 +2137,156 @@ A row says **pass (kill-only)** only for the nine kill-only passes, all killed.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | R123, replication of W123 (news-pessimism-rep-1, `cards/news-pessimism-rep-1.md`; W123's design frozen on the sessions after its last gate row, 1936-05-19 .. 1963, same American Stories counts and P20 list (a published general-purpose negative-word dictionary); only change the floor, 2 financial articles and 200 tokens a session, fixed from counts only; 7,238 sessions; one gate under W123's mechanism, no new mechanism; no count section) | k = 25..103 sessions (odd), earlier dose only (40; SD 1.12, 8% with abs(t) >= 2, median -0.19, 5-95% -1.61..+1.44) | not used (earlier only) | b +0.07 bp per SD, NW t +0.07 (predicted < 0), rank 24 of 41 | no: misses all three conditions; **W123 dead**, killed by its replication (bridge: W123's own span at the new floor t -2.38, so the years, not the floor, make the gap) |
+
+## Count after summary-31 (2026-12-09; on `main` 493e9ba6 after #495, #485, #501, #508, #506, #509, #489, #504, #510, #505; reconciliation only, no new gate or try)
+
+Recounted with `research/lib/ledgerconsistency1.py` (#466, extended by ledger-consistency-2,
+#506) on this branch: **148 mechanisms, 30 tested by a strategy, 128 gates, ten kill-only
+passes**, as the brief expected. The script lists no gate with a `tries.md` row but no
+`gate-null.md` entry. It lists one row that looks like a gate row but has no id it can read:
+W117's frozen row "EI1 (W number by the lead; ...", which ledger-consistency-2 leaves unparsed
+on purpose; W117 has its entry. Two gates landed since summary-30, each with its own one-row
+table above (W123, #495; R123, #504); neither has a count section, so this section counts them.
+Classifications are the lead's calls as written in each PR's record (Desktop lead 2026-12-07,
+reversible by the owner). Anchor: "Count after summary-30" (147 mechanisms, 30 tested by a
+strategy, 126 gates, nine kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #494 (summary-30) | after W124; count after summary-30 | 147 | 30 | 126 |
+| W123 | #495 (news-pessimism-day-1) | new mechanism (daily news-tone price pressure); kill-only pass, killed by R123 | 148 | 30 | 127 |
+| R123 | #504 (news-pessimism-rep-1) | replication of W123 under W123's mechanism, one gate; fails, W123 dead | 148 | 30 | 128 |
+| others | #485, #489, #490, #496, #501, #505, #506, #508, #509, #510 | counts unchanged (#489 gate-power-2 and #490 / #505 tally-7 / tally-8 are descriptive power and tally lanes, no gate; #510 ideas-triage-3 a reading lane, no card; #508 a data-source note; #485, #496, #501, #506, #509 engineering) | 148 | 30 | 128 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 128 gates; ten kill-only passes (W32,
+W36, W45, W53, W73, W99, W111, W114, W117, W123), all ten killed by their replications (R32,
+R36, R45, R53, R73, R99, R111, R114, R117, R123); family bar p < 0.10 / 148 = 0.00068
+(0.000676; mechanism-bar z 3.20, 3.205).** Gate ids W42, W52, W67, W92 and W94 are unused;
+W119 is held for fraud-revelation-1 (#477, open, not on `main`; its own record says it fails).
+
+Mechanism list, change since summary-30: +1, the lead's call: daily news-tone price pressure
+(W123; R123 under it). No mechanism tested by a strategy was added.
+
+Re-test rule for dead mechanisms (lead's rule after ideas-triage-3, #510, confirmed by the CoS;
+no gate has used it yet): a dead mechanism may be re-tested only if the card shows, computed and
+pushed before any outcome, power at IR 0.30 of at least 0.70 and at least twice its best earlier
+gate's; it counts +1 gate in N whatever it finds, and a pass is only kill-only and needs its own
+replication. Full wording (every earlier gate of the mechanism at the same IR, commit order as proof,
+replication on untouched data): `docs/DECISIONS.md`, 2026-12-09.
+
+N for a new pick: `BAR.md` regenerated on this branch (`uv run python -m grimstrade.register`,
+`register2.py estimate`, then the register again, on the remotes as fetched at the start of the
+lane): **N 1,761** (1,195 selectable rows, 9 search rows at their stated N 554, 12 live), N_eff
+798 at measured rho 0.55, **pick-bar z 4.84**, unchanged (5,863 distinct tries; the new rows are
+gate and `note` rows, none selectable).
+
+## Verdict table rows after summary-31 (W123 and R123)
+
+Appended to "Verdict table after summary-30" (that table and the one-row tables above stay as
+written); with them the verdict tables list all 128 gates. A row says **pass (kill-only)** only
+for a kill-only pass.
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W123 `news-pessimism-day` (news-pessimism-day-1, card label W-new; counted as a new mechanism, daily news-tone price pressure (Tetlock's daily channel), lead's call: not W34's monthly single-word panic share; +1 gate, +1 mechanism; count section by summary-31; daily P20 (a published general-purpose negative-word dictionary) negative-word share of keyword-filtered financial articles in American Stories, word counts only, no language model) | k = 25..103 sessions (odd), earlier dose only (40, gating) | not used (earlier only) | b -8.15 bp per SD, NW t -2.11 (predicted < 0), rank 2 of 41; 2,525 sessions 1927-05..1936-05: **pass (kill-only)** | killed by its replication R123 (#504: t +0.07, rank 24 of 41); fragile anyway (t just past -2, rank exactly 2, one placebo at -2.54; the score loads on the last five returns) |
+| R123, replication of W123 (news-pessimism-rep-1, `cards/news-pessimism-rep-1.md`; W123's design frozen on the sessions after its last gate row, 1936-05-19..1963, same counts and word list; only change the floor, fixed from counts only; one gate under W123's mechanism, no new mechanism) | k = 25..103 sessions (odd), earlier dose only (40, gating) | not used (earlier only) | b +0.07 bp per SD, NW t +0.07 (predicted < 0), rank 24 of 41; 7,238 sessions | no: misses all three conditions; **W123 dead**, killed by its replication (W123's own span at the new floor t -2.38, so the years, not the floor, make the gap) |
+
+## W125 `invest-rate-xc` (invest-rate-xc-1, #512, 2026-12-09)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W125 `invest-rate-xc` (invest-rate-xc-1, `cards/invest-rate-xc-1.md`, card label W-new, number given by the lead, gate IX1; under W48's mechanism, lead's rulings: +1 gate, no new mechanism, counted whatever it finds; re-test of a dead mechanism allowed by the power guard shown on the card before any number (analytic power 0.83 at IR 0.30 against W48's best 18.8%); JST R6, 16 countries, investment / GDP minus its trailing 10 kept years, outcome the log equity excess return of year t+2, controls own past returns and eq_dp, country and year effects, DK t by year 2 lags; as-known caveat: JST values are later reconstructions; no count section) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 4801, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b -0.00211 per pp of GDP (-0.0060 per SD 2.87 pp; predicted < 0), DK t -1.31, rank 5 of 41; shared-phase percentile 17.2 (5% quantile -2.48); 1,585 rows, outcome years 1880-2020 | no: misses t, calendar rank and the shared-phase condition; halves and suspect-free b keep the sign (t -1.60 / -0.57, -1.89); dead, no re-run |
+
+## Count after W125 (invest-rate-xc-1, #512, 2026-12-09; count note appended by ideas-hunt-4 at the lead's request, reconciliation only, no new gate or try; W125 counted under W48's mechanism, lead's call)
+
+W125 `invest-rate-xc` (#512) landed after "Count after summary-31" with only its one-row table
+above and no count section, so `research/lib/ledgerconsistency1.py` fell back to "new" and
+printed 149 mechanisms. Its row and its record say the lead's rulings: +1 gate, no new
+mechanism (under W48's mechanism, re-test of a dead mechanism allowed by the power guard on its
+card), counted whatever it finds; it fails. This section only states that count. Anchor:
+"Count after summary-31" (148 mechanisms, 30 tested by a strategy, 128 gates, ten kill-only
+passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #513 (summary-31) | after R123; count after summary-31 | 148 | 30 | 128 |
+| W125 | #512 (invest-rate-xc-1) | under W48's mechanism (re-test of a dead mechanism, power guard passed); fails | 148 | 30 | 129 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 148 = 0.00068 (0.000676; mechanism-bar z 3.205).
+## W126 `policy-rate-xc` (policy-rate-xc-1, #515, 2026-12-09)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W126 `policy-rate-xc` (policy-rate-xc-1, `cards/policy-rate-xc-1.md`, card label W-new, number given by the lead, gate PRX1; under `fed-hiking`'s mechanism (lead's mapping in the brief), re-test of a dead strategy-tested mechanism allowed by the power guard on the card before any number: analytic power 0.759 at IR 0.30 on the month-demeaned dose (participation ratio 6.65 of 57) against 0.162 for fed-hiking's best earlier test, deep-1 hike-and@idx 1962-2025; on the raw dose 0.23 (mean-corr formula) or 0.54 (participation ratio); +1 gate whatever it finds, no new mechanism; BIS policy rates (cite BIS), 57 JKP markets, hike flag H = 1 if the rate at the end of m is more than 0.25 points above six months earlier, outcome the JKP USD market return of m+1, controls c12, c1, rv, ln(1 + rate), country and month effects, DK t by month 12 lags; no count section) | 40 earlier-dose calendars s = 25..103 months (odd, gating); 1,000 shared-phase joint surrogates (#284, seed 1209, gating); rule (b) out of scope (panel, 1-month outcome) | not used (earlier only) | b -0.345 % a month (predicted < 0), DK t -2.07, calendar rank 2 of 41 (calendar median +0.14, 5/95% -1.54/+2.12, extremes -3.28/+3.88); shared-phase null median -0.02, SD 1.07, 5% -1.75, 95% abs t 2.14, percentile 2.8; 17,445 rows, dose months 1996-01..2025-09 | no, but narrowly: conditions 1-3 met, the #284 abs t condition missed (2.07 < 2.14); shown cells lean the same way (developed -2.17, emerging -1.92, one euro dose -2.55, no month effects -2.00) but the Jensen-Mercer-Johnson dose (last change a cut, b +0.065, t +0.53) and the three-state dose (t -1.10) do not; third launch (first valid; the NaN launch's shown cells were seen); dead, no re-run |
+
+## Count after W126 (policy-rate-xc-1, #515, 2026-12-09; count note appended at review at the lead's request, reconciliation only, no new gate or try; W126 counted under fed-hiking's mechanism, lead's call)
+
+W126 `policy-rate-xc` (#515) has its one-row table above (card label W-new; number given by the
+lead at review). Its row and its record say the lead's rulings: +1 gate, no new mechanism (under
+`fed-hiking`'s mechanism, a strategy-tested mechanism with no earlier W gate; re-test of a dead
+mechanism allowed by the power guard on its card, 0.759 at IR 0.30 on the month-demeaned dose
+against 0.162), counted whatever it finds; it fails (the #284 abs t condition). This section
+only states that count. Anchor: "Count after W125" (148 mechanisms, 30 tested by a strategy,
+129 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #512 (invest-rate-xc-1) | after W125; count after W125 | 148 | 30 | 129 |
+| W126 | #515 (policy-rate-xc-1) | under fed-hiking's mechanism (re-test of a dead mechanism, power guard passed on the month-demeaned dose); fails | 148 | 30 | 130 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 130 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 148 = 0.00068 (0.000676; mechanism-bar z 3.205).
+
+
+## Count after summary-32 (2026-12-09; on `main` 1edeea6c after #514, #512, #516, #517, #511, #520, #521, #519, #518, #515; reconciliation only, no new gate or try)
+
+Recounted with `research/lib/ledgerconsistency1.py` (#466, #506) on this branch: **148
+mechanisms, 30 tested by a strategy, 130 gates, ten kill-only passes**, as the brief expected
+(148 / 30 / 130); difference recount - stated (0, 0, 0). The script lists no gate with a
+`tries.md` row but no `gate-null.md` entry, and the same one unparsed gate-like row as before
+(W117's frozen "EI1 (W number by the lead; ..." row, unparsed on purpose). Two gates landed since
+summary-31, each with its one-row table and a count note: W125 `invest-rate-xc` (#512; note
+"Count after W125", appended by ideas-hunt-4, #521, at the lead's request) and W126
+`policy-rate-xc` (#515; note "Count after W126", appended at review); this section confirms both
+counts. Classifications are the lead's calls as written in each PR's record (Desktop lead
+2026-12-07, reversible by the owner). Anchor: "Count after summary-31" (148 mechanisms, 30
+tested by a strategy, 128 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #513 (summary-31) | after R123; count after summary-31 | 148 | 30 | 128 |
+| W125 | #512 (invest-rate-xc-1) | under W48's mechanism (first re-test of a dead mechanism under the re-test rule; power guard 0.83 at IR 0.30 against W48's best 18.8%); fails | 148 | 30 | 129 |
+| W126 | #515 (policy-rate-xc-1) | under fed-hiking's mechanism (re-test of a dead strategy-tested mechanism; power guard 0.759 at IR 0.30 on the month-demeaned dose against 0.162; the raw dose would have failed it, 0.24 or 0.53); fails narrowly (DK t -2.07 against the #284 95% abs t 2.14) | 148 | 30 | 130 |
+| others | #511, #514, #516, #517, #518, #519, #520, #521 | counts unchanged (#514 trilemma-shock-xc-1 and #516 demography-xc-1 stopped at step 1 with no statistic, no card, no gate; #518 gate-power-3 and #519 tally-9 descriptive power and tally lanes, no gate; #521 ideas-hunt-4 a reading lane, no card; #520 runner-health-1 a read-only audit; #511, #517 engineering) | 148 | 30 | 130 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 130 gates; ten kill-only passes (W32,
+W36, W45, W53, W73, W99, W111, W114, W117, W123), all ten killed by their replications (R32,
+R36, R45, R53, R73, R99, R111, R114, R117, R123); family bar p < 0.10 / 148 = 0.00068
+(0.000676; mechanism-bar z 3.20, 3.205).** Gate ids W42, W52, W67, W92 and W94 are unused;
+W119 is held for fraud-revelation-1 (#477, open, not on `main`).
+
+Mechanism list: unchanged since summary-31 (W125 is under W48's mechanism, W126 under
+`fed-hiking`'s). The re-test rule (`docs/DECISIONS.md`, 2026-12-09) has now been used twice
+(W125 and W126: power guard passed on the card before any outcome, both gates failed, +1 gate in
+N each).
+
+N for a new pick: `BAR.md` regenerated on this branch (`grimstrade.register`, `register2.py
+estimate`, then the register again) on a scratch clone holding every remote branch as fetched after
+merging #515, except `register-redact-2` (open #507: its register rows are redacted
+under a list that `main`'s code does not have yet, so `main`'s register refuses them; the tries
+themselves are on other branches too). **N 1,761** (1,195 selectable rows, 9 search rows at
+their stated N 554, 12 live), N_eff 798 at measured rho 0.55, **pick-bar z 4.84**, unchanged
+(5,876 distinct tries; the eleven new rows since summary-31 are gate and `note` rows, none
+selectable).
+
+## Verdict table rows after summary-32 (W125 and W126)
+
+Appended to "Verdict table after summary-30" and its rows after summary-31 (those tables and the
+one-row tables above stay as written); with them the verdict tables list all 130 gates. A row
+says **pass (kill-only)** only for a kill-only pass.
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W125 `invest-rate-xc` (invest-rate-xc-1, `cards/invest-rate-xc-1.md`, card label W-new, number given by the lead, gate IX1; counted under W48's mechanism; count note "Count after W125" by ideas-hunt-4, count section by summary-32, lead's rulings: +1 gate, no new mechanism, counted whatever it finds; re-test of a dead mechanism allowed by the power guard shown on the card before any number (analytic power 0.83 at IR 0.30 against W48's best 18.8%); JST R6, 16 countries, investment / GDP minus its trailing 10 kept years, outcome the log equity excess return of year t+2, controls own past returns and eq_dp, country and year effects, DK t by year 2 lags; as-known caveat: JST values are later reconstructions) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 4801, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b -0.00211 per pp of GDP (-0.0060 per SD 2.87 pp; predicted < 0), DK t -1.31, rank 5 of 41; shared-phase percentile 17.2 (5% quantile -2.48); 1,585 rows, outcome years 1880-2020 | no: misses t, calendar rank and the shared-phase condition; halves and suspect-free b keep the sign (t -1.60 / -0.57, -1.89); dead, no re-run |
+| W126 `policy-rate-xc` (policy-rate-xc-1, `cards/policy-rate-xc-1.md`, card label W-new, number given by the lead, gate PRX1; counted under `fed-hiking`'s mechanism; count note "Count after W126" at review, count section by summary-32 (lead's mapping in the brief), re-test of a dead strategy-tested mechanism allowed by the power guard on the card before any number: analytic power 0.759 at IR 0.30 on the month-demeaned dose (participation ratio 6.65 of 57) against 0.162 for fed-hiking's best earlier test, deep-1 hike-and@idx 1962-2025; on the raw dose 0.24 (mean-corr formula) or 0.53 (participation ratio); +1 gate whatever it finds, no new mechanism; BIS policy rates (cite BIS), 57 JKP markets, hike flag H = 1 if the rate at the end of m is more than 0.25 points above six months earlier, outcome the JKP USD market return of m+1, controls c12, c1, rv, ln(1 + rate), country and month effects, DK t by month 12 lags) | 40 earlier-dose calendars s = 25..103 months (odd, gating); 1,000 shared-phase joint surrogates (#284, seed 1209, gating); rule (b) out of scope (panel, 1-month outcome) | not used (earlier only) | b -0.345 % a month (predicted < 0), DK t -2.07, calendar rank 2 of 41 (calendar median +0.14, 5/95% -1.54/+2.12, extremes -3.28/+3.88); shared-phase null median -0.02, SD 1.07, 5% -1.75, 95% abs t 2.14, percentile 2.8; 17,445 rows, dose months 1996-01..2025-09 | no, but narrowly: conditions 1-3 met, the #284 abs t condition missed (2.07 < 2.14); shown cells lean the same way (developed -2.17, emerging -1.92, one euro dose -2.55, no month effects -2.00) but the Jensen-Mercer-Johnson dose (last change a cut, b +0.065, t +0.53) and the three-state dose (t -1.10) do not; third launch (first valid; the NaN launch's shown cells were seen); dead, no re-run |

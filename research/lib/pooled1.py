@@ -6,8 +6,8 @@ Card: research/cards/pooled-1.md. Engine: pooled1_core.py.
 
 Data (nothing after 2025-10-31 is parsed): Ken French 10 industries daily (cache `french/`),
 insure-2's 23 Yahoo index files (cache `insure-2/raw-2026-11-18/yahoo/`), the harness's 8 other
-ETFs (dividend-adjusted, `research/data/adj/<SYM>.csv`, git-ignored). `--random` replaces every
-market's closes by a seeded random walk on the same dates (plumbing; writes
+ETFs (dividend-adjusted, `adj/<SYM>.csv` of the held P0 copy, `harness.bar_path`). `--random`
+replaces every market's closes by a seeded random walk on the same dates (plumbing; writes
 results/pooled-1-plumbing.md, logs nothing). The real run writes results/pooled-1.md and
 results/pooled-1.json and, with `--log`, appends the card's rows to research/tries.md once.
 """
@@ -88,11 +88,12 @@ def load_indices() -> list[tuple[str, str, list[date], np.ndarray]]:
 
 
 def load_etfs() -> list[tuple[str, str, list[date], np.ndarray]]:
-    adj = RESEARCH / "data" / "adj"
+    import harness  # the held bar copy (P0, reproduction only)
+
     out = []
     for s in ETF8:
         days, px = [], []
-        with (adj / f"{s}.csv").open(newline="") as f:
+        with harness.bar_path(s, "adj").open(newline="") as f:
             for row in csv.DictReader(f):
                 d = date.fromisoformat(row["date"])
                 if d > LAST:

@@ -3,7 +3,7 @@
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10);
 stablecoin snapshots after 2025-11-10 are not read. Supply: DefiLlama (keyless), one JSON file
-in research/data/stablecoins/.
+in `stablecoins/` (`harness.held_data`: `[research_data] held_dir`, else the old research/data/).
 
 Run: `uv run python -I research/lib/wide10_mint.py`  (DRY=1: counts only)
 Output: research/results/stablecoin-mint.md
@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402
 import wide10_events as ev  # noqa: E402
 
-FILE = harness.DATA / "stablecoins" / "all.json"
+FILE = harness.held_data("stablecoins/all.json")
 OUT = Path(__file__).resolve().parents[1] / "results" / "stablecoin-mint.md"
 DRY = bool(os.environ.get("DRY"))
 GATE = (date(2018, 4, 6), date(2025, 10, 31))

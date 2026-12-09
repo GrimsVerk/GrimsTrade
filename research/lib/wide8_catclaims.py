@@ -2,7 +2,7 @@
 
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10).
-Needs NOAA's keyless HURDAT2 file in research/data/hurdat/ (see wide-8.md).
+Needs NOAA's keyless HURDAT2 file in `hurdat/` (`harness.held_data`; see wide-8.md).
 
 Run: `uv run python -I research/lib/wide8_catclaims.py`  (DRY=1: event counts only)
 Output: research/results/cat-claims.md
@@ -23,7 +23,7 @@ import harness  # noqa: E402
 import wide6_rules as r6  # noqa: E402
 import wide8_events as ev  # noqa: E402
 
-HURDAT = harness.DATA / "hurdat" / "hurdat2-1851-2025-092326.txt"
+HURDAT = harness.held_data("hurdat/hurdat2-1851-2025-092326.txt")
 OUT = Path(__file__).resolve().parents[1] / "results" / "cat-claims.md"
 DRY = bool(os.environ.get("DRY"))
 FIRST = date(2002, 8, 1)

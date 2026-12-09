@@ -2,6 +2,14 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
+  summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
+  re-tested only if its card shows, computed and pushed before any outcome number (commit order
+  proves it), analytic power at IR 0.30 of at least 0.70 and at least twice the best earlier gate
+  of that mechanism at the same IR — every earlier gate, not only those in gate-power-2's table.
+  The re-test counts as +1 gate in N whatever it finds; a pass is only a kill-only pass and needs
+  its own replication on untouched data. First use: trilemma-shock-xc-1 (#514) stopped at step 1,
+  because W106's replication R106 already had 0.89 at IR 0.30 against its 0.80.
 - 2026-12-08 (lane `register-redact-1`, extends the entry below; owner privacy rule): **research
   keys that name a source made private later are redacted by hash, in the record and in the
   register.** A list in code, `ledger.REDACTED_KEYS`, holds per key only hashes: the SHA-256 of the

@@ -172,3 +172,42 @@ def test_load_history_reads_the_first_held_folder_with_the_file(
     assert raw["QQQ"][-1].date == date(2025, 11, 11) and raw["QQQ"][-1].close == 1
     with pytest.raises(FileNotFoundError, match=r"no bars for GLD"):
         harness.load_history("train", syms=["GLD"])
+
+
+def test_bar_path_and_load_raw_read_the_held_folders(
+    harness: ModuleType, monkeypatch: Any, tmp_path: Path
+) -> None:
+    """data-paths-2: the loaders the moved research libs use."""
+    a, b = tmp_path / "a", tmp_path / "b"
+    write_bars(a, "adj", "SPY", [1, 2, 3, 4, 5])
+    write_bars(b, "adj", "SPY", [9, 9, 9, 9, 9])  # shadowed by a
+    write_bars(b, "bars", "IRX", [4, 4, 4, 4, 4])
+    monkeypatch.setattr(harness, "bar_dirs", lambda config=None: [a, b])
+    assert harness.bar_path("SPY") == a / "adj" / "SPY.csv"
+    assert harness.bar_path("IRX", "bars") == b / "bars" / "IRX.csv"
+    assert harness.find_bar("IRX", "adj") is None
+    with pytest.raises(FileNotFoundError, match=r"no adj/GLD.csv .*P0 is held"):
+        harness.bar_path("GLD")
+    with pytest.raises(ValueError):
+        harness.find_bar("SPY", "runs")
+    assert [x.close for x in harness.load_raw("IRX")] == [4, 4, 4, 4, 4]
+    assert harness.load_raw("GLD") == []  # as grimstrade.data.load gives for a missing file
+
+
+def test_held_data_takes_the_first_held_folder_then_the_old_folder(
+    harness: ModuleType, tmp_path: Path
+) -> None:
+    """data-paths-2: older downloads (not P0) through `[research_data] held_dir`."""
+    cfg = config(tmp_path, '[research_data]\nheld_dir = ["held/a", "held/b"]\n')
+    a, b = tmp_path / "cache/held/a", tmp_path / "cache/held/b"
+    (b / "oni").mkdir(parents=True)
+    (b / "oni" / "oni.ascii.txt").write_text("x\n")
+    assert harness.held_data("oni/oni.ascii.txt", cfg) == b / "oni" / "oni.ascii.txt"
+    (a / "oni").mkdir(parents=True)
+    (a / "oni" / "oni.ascii.txt").write_text("x\n")
+    assert harness.held_data("oni/oni.ascii.txt", cfg) == a / "oni" / "oni.ascii.txt"
+    (harness.DATA / "kp").mkdir(parents=True)
+    (harness.DATA / "kp" / "k.txt").write_text("x\n")
+    assert harness.held_data("kp/k.txt", cfg) == harness.DATA / "kp" / "k.txt"  # fallback
+    assert harness.held_data("nyfed", cfg) == a / "nyfed"  # missing: names the held folder
+    assert harness.held_data("nyfed", tmp_path / "no-such.toml") == harness.DATA / "nyfed"
