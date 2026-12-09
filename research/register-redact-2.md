@@ -149,13 +149,11 @@ rows (same ids) and adds 4 rows from lane branches, none matching a guard name.
   `read_register` refuses stage-2 rows it does not list. A lane must merge main before it
   regenerates. The daily runner and CI do not call it.
 
-**Status at hand-back (2026-12-09 04:3x UTC):** today's daily run had not started, so the
-regenerated register is NOT committed yet (held for the reason above). Last step, right after a
-daily run has finished: in this branch's worktree, fetch, regenerate inside `unshare -rn`
-(`python -m grimstrade.register`), check that only the 65 listed rows change (plus new rows) and
-that the guard test with the private registry passes, commit `research/register/tries.jsonl` and
-`BAR.md`, push, merge before the next run. Until then the guard test with the private registry
-fails on those 65 register lines (CI skips it: no registry there).
+**Register committed after the daily run** (paper-trail c46dfbdf, 2026-12-09 06:58Z, which applied
+stages 0 and 1: 8 replaced): main merged in (5a11d4e7), regenerated inside `unshare -rn`: 5,907 ->
+5,915 lines, exactly the 65 listed rows changed (same ids, order kept), 8 new rows from lane
+branches, 0 guard hits (folded) in the register; guard test with the private registry and the
+redaction tests pass (51). Merge this before the next daily run (timing above).
 
 ## Caveats
 

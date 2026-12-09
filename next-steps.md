@@ -887,8 +887,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   pick bar, Sharpes identical. Guard test: research keys and both logs matched case-insensitively, the register
   checked from line 1 (it is sorted by time at regeneration, so a fixed start line can be overtaken); line 5817
   was a pre-guard row (in the register when the guard was set), not a late insert.
-  - TIMING: the regenerated register is committed last, after a daily run; merge before the next run (else
-    main's code reads 63 ids from the branch as new keys: +63 record lines, see the record).
+  - TIMING: the regenerated register was committed after the 2026-12-09 06:58Z run; merge before the next
+    run (else main's code reads 63 ids from the branch as new keys: +63 record lines, see the record).
   - Lead's call: 36 lines in 16 files hit only when the non-English case words are folded (possibly
     lower-case private series codes): a names pass, then fold everywhere.
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
