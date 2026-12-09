@@ -82,8 +82,8 @@ publisher B never reaches a gate.
 ## 4. Reproduction (2026-12-09; `GRIMSTRADE_P8_REPRODUCE=<gate>` set during each gate's run)
 
 Same code as each gate (the setup lines of each module's `main` up to `inflmemxc1.fit`). #542's
-read gate has not landed on main; the flag is set anyway so the check runs unchanged once it
-does. "Without publisher B": the same run with publisher B's series read as empty.
+read gate (`snaps.p8_guard`) had not landed when these ran; it has since, and a review re-run of
+W63, W66, W76, W78 under it gave the same t and rows. "Without publisher B": the same run with publisher B's series read as empty.
 
 | Gate | recorded t, rows | t, P8 copies | rows | without publisher B (gap) | open copy | verdict |
 |---|---|---:|---:|---|---|---|
