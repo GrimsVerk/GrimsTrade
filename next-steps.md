@@ -850,7 +850,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 bis-vintage-1: dated open snapshots of the BIS bulk files (tool, first vintage, as-of reader, diff vs earlier copies); branch bis-vintage-1
+- DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
+  six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
+  `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
+  as-of reader `bisvintage.file_for(as_of, flow)` raises instead of falling back. First vintage 2026-12-09:
+  byte-identical to data-wide-3's and p8-resource-2's copies (0 differing values). Counts unchanged.
+  - NEXT (monthly, from about 2027-01-12): `uv run python -I research/lib/p8audit.py research/lib/bisvintage.py
+    snapshot`, then `... verify` and `... compare`; note the revision counts. Cadence (desktop timer or manual
+    habit; no GitHub workflow, owner data rule 2) is the CoS's call: record section 6.
+  - WIDER: add `WS_GLI` / `WS_XRU` to `FLOWS` if a gate needs them.
 - DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
