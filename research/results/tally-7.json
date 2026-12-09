@@ -17,24 +17,28 @@
    "how": "independent"
   },
   "W115-W53": {
-   "rho": 0.29405167335377325,
-   "n": 244,
-   "how": "bound"
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "how": "bound",
+   "note": "combination as used; bound is the conservative default (W115 enters bound with the five)"
   },
   "W115-W54": {
-   "rho": 0.3174330057694514,
-   "n": 244,
-   "how": "bound"
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "how": "bound",
+   "note": "combination as used; bound is the conservative default (W115 enters bound with the five)"
   },
   "W115-W55": {
-   "rho": 0.11903205216112069,
-   "n": 244,
-   "how": "independent"
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "how": "independent",
+   "note": "combination as used; bound is the conservative default (W115 enters bound with the five)"
   },
   "W115-W56": {
-   "rho": 0.20144603004406772,
-   "n": 232,
-   "how": "bound"
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
+   "how": "bound",
+   "note": "combination as used; bound is the conservative default (W115 enters bound with the five)"
   },
   "W115-W59": {
    "rho": -0.1370486327573146,

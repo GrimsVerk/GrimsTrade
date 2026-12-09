@@ -65,104 +65,56 @@
    "sens_bound": []
   },
   "R111~W53": {
-   "rho": 0.04898208434226245,
-   "n": 134,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.04405763015349036,
-     134
-    ],
-    [
-     0.04798716698200367,
-     134
-    ],
-    [
-     0.052519734595981374,
-     134
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R111~W54": {
-   "rho": 0.07060776201587486,
-   "n": 134,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.057813794801850435,
-     134
-    ],
-    [
-     0.05262899481789468,
-     134
-    ],
-    [
-     0.09365443226887799,
-     134
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R111~W55": {
-   "rho": 0.18906599396588283,
-   "n": 134,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.1782612642573786,
-     134
-    ],
-    [
-     0.20812509675871207,
-     134
-    ],
-    [
-     0.15842376128674981,
-     134
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "bound",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R111~W56": {
-   "rho": 0.05775486495210831,
-   "n": 128,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.06793846015738025,
-     128
-    ],
-    [
-     0.08490519885395988,
-     128
-    ],
-    [
-     0.03268528764935888,
-     128
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R111~W59": {
    "rho": 0.10360655859530375,
@@ -315,29 +267,17 @@
    ]
   },
   "R111~W50": {
-   "rho": -0.04610680904174925,
-   "n": 112,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> annual",
-   "sens": [
-    [
-     0.056315012494916196,
-     109
-    ],
-    [
-     0.18837579435518817,
-     109
-    ],
-    [
-     -0.13689369156076023,
-     115
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R111~R106b": {
    "rho": 0.46107122303196707,
@@ -490,104 +430,56 @@
    ]
   },
   "R117~W53": {
-   "rho": NaN,
-   "n": 0,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R117~W54": {
-   "rho": NaN,
-   "n": 0,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R117~W55": {
-   "rho": NaN,
-   "n": 0,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R117~W56": {
-   "rho": NaN,
-   "n": 0,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R117~W59": {
    "rho": NaN,
@@ -740,29 +632,17 @@
    ]
   },
   "R117~W50": {
-   "rho": NaN,
-   "n": 0,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> annual",
-   "sens": [
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ],
-    [
-     NaN,
-     0
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "R117~R106b": {
    "rho": -0.24069935840883205,
@@ -915,104 +795,56 @@
    ]
   },
   "W121~W53": {
-   "rho": 0.017788212074172548,
-   "n": 217,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.013989033266408896,
-     218
-    ],
-    [
-     0.0200672303995334,
-     218
-    ],
-    [
-     0.018807296983830223,
-     216
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "W121~W54": {
-   "rho": 0.13993208836860238,
-   "n": 217,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.13475344756142152,
-     218
-    ],
-    [
-     0.15161994446536545,
-     218
-    ],
-    [
-     0.13591235853925843,
-     216
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "W121~W55": {
-   "rho": 0.037159049292737514,
-   "n": 248,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.026409737592822252,
-     249
-    ],
-    [
-     -0.004058448056712846,
-     249
-    ],
-    [
-     0.07832099876028525,
-     247
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "W121~W56": {
-   "rho": 0.21900059431173333,
-   "n": 143,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "bound",
    "kind": "monthly -> quarterly",
-   "sens": [
-    [
-     0.2153164726896558,
-     144
-    ],
-    [
-     0.20775046603519592,
-     144
-    ],
-    [
-     0.23230228302541012,
-     142
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "bound",
     "bound",
     "bound"
-   ]
+   ],
+   "note": "bound stays (conservative default)"
   },
   "W121~W59": {
    "rho": -0.041703998222772175,
@@ -1165,29 +997,17 @@
    ]
   },
   "W121~W50": {
-   "rho": 0.048623357497015456,
-   "n": 292,
+   "rho": "withdrawn (P8-origin, p8-exit-1)",
+   "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
    "kind": "monthly -> annual",
-   "sens": [
-    [
-     0.054406308243449455,
-     293
-    ],
-    [
-     0.026703597689715336,
-     292
-    ],
-    [
-     0.10803394118905153,
-     292
-    ]
-   ],
+   "sens": "withdrawn (P8-origin, p8-exit-1)",
    "sens_bound": [
     "independent",
     "independent",
     "independent"
-   ]
+   ],
+   "note": "independent as used in the readings; its basis is withdrawn"
   },
   "W121~R106b": {
    "rho": -0.0027380319392032357,
