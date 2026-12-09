@@ -850,6 +850,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 carbon-xc-1: step 1 (dose side only, no return read) of carbon-xc under W29 as a re-test: card, World Bank archive vintages of CO2 per unit of real GDP, dose acf / N_eff / power, re-test guard; branch carbon-xc-1
+
 - DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
