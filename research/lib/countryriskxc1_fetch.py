@@ -6,6 +6,7 @@ estimates `CC.EST`, `GE.EST`, `PV.EST`, `RQ.EST`, `RL.EST`, `VA.EST` (series met
 on, so each value is dated by the archive vintage that first holds it. Robots and terms copies,
 and the quotes, are in `research/country-risk-xc-1-step1.md`.
 
+The current release (source 3, series `GOV_WGI_<code>`) is fetched once per estimate.
 `GE.EST` is fetched for every annual vintage first; the other five only for the vintages whose
 `GE.EST` holds at least one value. Raw JSON goes to `<cache>/country-risk-xc-1/2026-12-09/api/`,
 one sha256 line per file in `manifest.jsonl` there. Nothing is committed. Polite: one request at
@@ -92,6 +93,10 @@ def main() -> None:  # pragma: no cover - network
     pp = "per_page=25000"
     ver = get(f"{API}/sources/57/version?format=json&per_page=500", d / "src57_versions.json", man)
     vintages = annual_vintages(ver)
+    for s in SERIES:
+        url = f"{API}/country/all/indicator/GOV_WGI_{s}?source=3&format=json&{pp}"
+        get(url, d / f"cur_{s}.json", man)
+        print("current", s, flush=True)
     holding: list[str] = []
     for v in vintages:
         url = f"{API}/sources/57/country/all/series/GE.EST/version/{v}/time/all?format=json&{pp}"
