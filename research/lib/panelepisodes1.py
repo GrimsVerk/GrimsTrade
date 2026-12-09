@@ -97,6 +97,17 @@ def load_w55() -> tuple[hc.Dose, list[hc.Row], hc.Spec] | None:  # pragma: no co
     return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
 
 
+def load_w55_open() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - cache
+    """W55's design on the open BIS copy (p8-resource-2): one current vintage, so the dose is
+    the latest-vintage cell's (100 x 3-year log change, L = d - 2), not the as-known dose."""
+    hp = hc.p8r2.load_open("hp", hc.MARKETS)
+    x = {c: hc.dose_fixed(_logs(s), 0, hc.LAST_D) for c, s in hp.items()}
+    dose = hc.demean(x)
+    rets, _ = hc.load_rets(0)
+    spec = hc.Spec()
+    return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
+
+
 def cell(
     rows: Sequence[hc.Row], dose: hc.Dose, spec: hc.Spec
 ) -> tuple[float, float, int, list[float]]:
