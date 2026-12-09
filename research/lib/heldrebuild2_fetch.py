@@ -62,7 +62,10 @@ G19_SAMPLE: tuple[str, ...] = (
 
 
 def get(url: str) -> tuple[str, str, bytes]:  # pragma: no cover - network
-    """(HTTP status, content type, body) for one GET; redirects followed."""
+    """(HTTP status, content type, body) for one GET; redirects followed. Refuses P8 URLs."""
+    from p8exit import refuse
+
+    refuse(url)
     r = subprocess.run(
         [
             "curl",

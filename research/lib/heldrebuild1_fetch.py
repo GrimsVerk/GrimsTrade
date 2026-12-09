@@ -24,6 +24,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from p8exit import refuse  # noqa: E402
+
 from grimstrade.cache import cache_root, write_once  # noqa: E402
 
 SNAP = "2026-12-09"
@@ -43,6 +45,7 @@ def main() -> None:  # pragma: no cover - network
         if (root / rel).exists():
             continue
         url = PHIL_URL.format(name=name)
+        refuse(url)  # never a P8 URL (as doserebuild1._curl)
         r = subprocess.run(
             ["curl", "-sS", "-f", "-L", "-m", "180", "-A", AGENT, url], capture_output=True
         )
