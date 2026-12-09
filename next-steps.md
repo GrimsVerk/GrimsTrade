@@ -850,6 +850,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
+  >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
+  module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite
+  1,078 s -> 361 s (2883 -> 2884 passed, one new memo test). Follow-ups: WIDER opt `test_audit_ledger.py` and
+  `test_audit_stats.py` into `research_memo` (~100 s); share the private-mode synthetic trails of
+  `test_private_publish.py`/`test_leak_lp.py` after profiling (~105 s). DEEPER: memo inside `ledger.py` (runner
+  change: dry run + review); bound the every-branch read using the register.
 - DONE p8-resource-2 (PR #541; `research/p8-resource-2.md`): BIS household and corporate credit and real house prices
   now have an open copy (BIS bulk files, cite the BIS; open readers `hhcredit1.load_open`, `gatenull5.load_w54_open`,
   `panelepisodes1.load_w55_open`). All five recorded gate t's reproduce from their run inputs (W50 +0.39, W53 -2.71,

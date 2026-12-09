@@ -8,15 +8,17 @@ below that registration leaked into every later test module, so the runner tests
 symbols instead of six (main red since 2026-11-26).
 """
 
+import hashlib
 import os
 import socket
+import subprocess
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
 
-from grimstrade import data
+from grimstrade import data, ledger
 
 # Taken when conftest loads, before any test module is collected (and so before any test
 # module can import research code).
@@ -91,3 +93,52 @@ def live_universe() -> Iterator[None]:
     _forget_research()
     yield
     _forget_research()
+
+
+def _research_state(repo: Path) -> tuple[str, str]:
+    """Everything `ledger._visible_research(repo)` reads, as a digest: the bytes of its three
+    working-tree files (or their absence) and every ref under `ledger._RESEARCH_REFS` with the
+    object it points at. Git objects never change under their ids, so equal digests mean equal
+    inputs."""
+    h = hashlib.sha256()
+    for rel in (ledger.RESEARCH_TRIES, ledger.RESEARCH_REGISTER, ledger.RESEARCH_IDEAS):
+        path = repo / rel
+        h.update(rel.encode() + b"\0")
+        h.update(path.read_bytes() if path.exists() else b"\0absent\0")
+    try:
+        refs = subprocess.run(
+            [*ledger._GIT, "for-each-ref", "--format=%(refname) %(objectname) %(symref)",
+             *ledger._RESEARCH_REFS],
+            cwd=repo, check=True, capture_output=True,
+        ).stdout  # fmt: skip
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        refs = b"\0no git\0"
+    h.update(refs)
+    return str(repo.resolve()), h.hexdigest()
+
+
+def memo_research(
+    real: Callable[[Path], dict[ledger.Key, float | None]],
+) -> Callable[[Path], dict[ledger.Key, float | None]]:
+    """`real` (`ledger._visible_research`), computed once per distinct input state
+    (`_research_state`) and handed out as a fresh copy each time. A daily run asks for it nine
+    times (record, scoreboard, backtest, weekly) on the same, unchanged repo (ci-speed-1)."""
+    seen: dict[tuple[str, str], dict[ledger.Key, float | None]] = {}
+
+    def visible(repo: Path) -> dict[ledger.Key, float | None]:
+        state = _research_state(repo)
+        if state not in seen:
+            seen[state] = real(repo)
+        return dict(seen[state])
+
+    return visible
+
+
+@pytest.fixture(scope="module")
+def research_memo() -> Iterator[None]:
+    """Opt-in (`pytestmark = pytest.mark.usefixtures("research_memo")`) for modules whose tests
+    run the daily job on this checkout: the research tally of the repo is read once per module
+    instead of nine times per run. Same values: a changed file or ref is read afresh."""
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(ledger, "_visible_research", memo_research(ledger._visible_research))
+        yield
