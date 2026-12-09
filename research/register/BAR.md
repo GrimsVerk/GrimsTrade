@@ -15,9 +15,9 @@ Rows through 2026-12-09 07:54. Remote branches with a `research/tries.md`: 433.
 
 | What | Count |
 |---|---:|
-| Distinct tries, project-wide (`research/register/tries.jsonl`, exact duplicates counted once) | **5,875** |
+| Distinct tries, project-wide (`research/register/tries.jsonl`, exact duplicates counted once) | **5,876** |
 | Families (the `Idea` column) | 588 |
-| Tries without a Sharpe | 1,474 |
+| Tries without a Sharpe | 1,475 |
 | Selectable tries (`variant` or `baseline`, period `train`) | 1,195 |
 | Search rows (`search`), counted at their stated N | 9 rows, N 554 |
 | Live strategies | 12 (lines of `ledger/tries.jsonl` on the remote `paper-trail`) |
@@ -25,7 +25,7 @@ Rows through 2026-12-09 07:54. Remote branches with a `research/tries.md`: 433.
 | Exact duplicate rows ignored (identical in every cell; kept in the register) | 42 |
 | Tries whose shape the harness logged (`research/tries-shape.jsonl`) | 410 (61 selectable) |
 
-By kind: robustness 2,842, variant 727, note 665, control 543, baseline 494, screen 319, insure-check 202, t_true 28, replication 25, live-check 19, search 9, mean exp(i theta) 1, t 1.
+By kind: robustness 2,842, variant 727, note 666, control 543, baseline 494, screen 319, insure-check 202, t_true 28, replication 25, live-check 19, search 9, mean exp(i theta) 1, t 1.
 
 ## The bar for a new pick at N = 1,761
 
