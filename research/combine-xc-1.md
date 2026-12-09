@@ -18,6 +18,11 @@ Card `research/cards/combine-xc-1.md`, pushed in 83796e2e before any outcome num
 `research/results/combine-xc-1-design.md`. Results `research/results/combine-xc-1.md`, from one
 run at 19:37-19:38 UTC under the open-audit hook
 (`uv run python -I research/lib/p8audit.py research/lib/combinexc1.py run`; exit 0, no refusal).
+Review fix (18995fd8): the IR benchmark line is now computed per frame from that frame's
+effective number of components (it had quoted frame A's 0.53 for both frames), and a line lists
+the dose months without rows. Re-run at 22:54 UTC, seed 5661, same hook, exit 0. Every number is
+identical to the first run; only the header time, the two benchmark lines and the two gap lines
+differ (first run's file kept in the lane's scratch).
 
 ## In plain words
 
@@ -48,6 +53,11 @@ run at 19:37-19:38 UTC under the open-audit hook
 ## Results (one run)
 
 ### Frame A (primary): W121, W126, W127, W128; 2,501 market-months, 18 developed markets, dose months 2002-12 .. 2022-11
+
+216 of the span's 240 dose months have rows: W127 has no dose for these 18 markets in outcome
+years 2008 and 2015 (dose months 2007-12 .. 2008-11 and 2014-12 .. 2015-11). Its gate keys hold
+only data years first published in the year before the outcome year, and for 2015 none was (as in
+W127's own rows). Frame B lacks only 2015.
 
 | component alone (signed) | b (% a month per SD) | DK t |
 |---|---:|---:|
@@ -81,9 +91,8 @@ Additive benchmark -0.72.
 | EW | -0.082 | -0.93 | 5,613 | 31 of 41 | +0.00, 1.05; +1.72; 1.98 | 0.801 | no signal is the better reading |
 | XW | -0.485 | -0.43 | 5,036 | 20 of 41 | +0.07, 1.05; +1.80; 2.05 | 0.679 | no signal is the better reading |
 
-EW implied IR (N_eff 227) -0.066, one-sided 95% upper bound +0.052. (The results file's line for
-frame B quotes frame A's 0.53 benchmark; for frame B's three components, 2.76 effective, the
-benchmark is 0.249 x sqrt(2.76) = 0.41.)
+EW implied IR (N_eff 227) -0.066, one-sided 95% upper bound +0.052. Frame B's benchmark: three
+components, 2.76 effective, each at the tally's IR95 would give about 0.249 x sqrt(2.76) = 0.41.
 
 ## Reading
 
