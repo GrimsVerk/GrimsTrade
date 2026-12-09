@@ -848,6 +848,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     open proxy), (2) QQQ issuer's terms page; optional (3) the listing exchange's and index provider's terms.
     Names and URLs in the private notes.
 
+- DONE ledger-consistency-2 (engineering, no statistic, no try; branch `ledger-consistency-2`): `ledgerconsistency1.py`
+  now reads a tries row's gate id where the house formats put it (`row_gate_id`: leading id, "gate W113",
+  or the first token of a card label's parenthesis, "PX1 (W121, ..."); `unlisted_gates` and `gate_rows` use
+  it, so summary-30's misses (W121, W122) are listed on a gate-null cut before their entries. Only the
+  first token of the parenthesis counts: W117's row "EI1 (W number by the lead; proposed under W114's
+  mechanism)" would otherwise parse as W114; it stays unparsed (frozen). Gates with no id-carrying row
+  (frozen, listed in the test): the five early labels, W3, W12-W17, W19-W31 (logged by idea name), W35
+  (renumbered from W34), R106b (row "R106-AK"). New rows after `TRIES_CUTOFF` (the W123 row of 2026-12-08
+  22:26) that look like gate rows must carry the id (test). Also: verdict-table rows saying "kill-only
+  PASS" count as passes (W123 was missed). Recount on main 5ccd26e7: **148 mechanisms, 30 tested, 127
+  gates, ten kill-only passes** (step from summary-30's 147/30/126/9: W123, #495, new, unreplicated pass).
+  Convention line in `research/protocol.md` ("Counting tries").
+  - Not done: no count section for W123 in gate-null.md (summary lane).
+
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
   SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
