@@ -13,7 +13,7 @@ oracle constant k, on rulec-speed-1's synthetic null cells. Card: research/cards
 Rule C (`fastcap_stocks1.build_books`) and rule X (`kfair1.expanding_k_x` + `kfair1.x_share`,
 `rs-42` from the two X shares) are #347's code, imported unchanged; synthetic null series are
 rulec-speed-1's (`rulecspeed1.synthetic`). Needs the 26 markets' cached data (bonds and FX from the
-macro cache, ETFs from the git-ignored research/data/adj/); no download.
+macro cache, ETFs from the held P0 copy through the harness); no download.
 """
 
 from __future__ import annotations

@@ -5,7 +5,8 @@ Null run (train bars only; never computes a December anchor):
     uv run python -I research/lib/wide8_turn.py          (DRY=1: window counts only)
 writes research/results/turn-of-year-null.md and research/forward/proposed-wide8.jsonl.
 
-Forward scoring (from 2027-01-12, after research/lib/fetch.py has refreshed research/data/adj):
+Forward scoring (from 2027-01-12; reads `adj/` through `harness.bar_path`; the refresh by
+research/lib/fetch.py is barred (P0), so it needs bars from another source first):
     SCORE=1 uv run python -I research/lib/wide8_turn.py
 reads the frozen null from the entry and prints the verdict for the first scoreable turn from
 2026/27 on. It refuses any turn before 2026/27 (those years suggested the lead or are held out).
