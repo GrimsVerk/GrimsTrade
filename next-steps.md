@@ -863,7 +863,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
   items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
   unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
-
 - DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
   commodity idea hunt. One mechanism new by the lane's search with some power: `cycle-fx-xc` (business-cycle currency premium, Colacito,
   Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
@@ -875,6 +874,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CFTC (CoS 08:14 UTC): www.cftc.gov refuses AI agents since about 2026-12-09 (Tier 1, owner's hand only); held files stay usable;
     new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
     private lane file).
+
+- DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
+  outcome. Counting: new mechanism by the lane's reading (market liquidity premium), not W9's or W114's; lead to
+  rule. Under either dead mechanism the re-test guard fails (0.66 < 0.70). Source open: World Bank WDI
+  `CM.MKT.TRNR` (CC BY 4.0 on the series; archive vintages from 1998) instead of GFDD. Power on the dose only:
+  N_eff 169, P 0.08 / 0.66 / 1.00 at IR 0.15 / 0.30 / 0.50. Follow-ups: the lead's counting call; if new, a card
+  lane uses the outline in the record (first-published vintages, own-past and year demeaning, controls for own
+  past returns and volatility).
+
+- DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
+  ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
+  148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
+  2026-12-09 early morning (#511, #512, #515-#521: W125 and W126 fail as the first two re-tests; tally-9 wording with post hoc
+  labels, equity IR about 0.22 / 0.21; gate-power-3; demography-xc-1 stopped; ideas-hunt-4's two candidates at step 1; runner
+  health), What we know now, Still open. INDEX: ten rows (370; labels-3 and trilemma-shock-xc-1 had been missed). Guide counts.
+  Register re-run: 5,876 tries, N 1,761 / N_eff 798 / z 4.84 unchanged.
+  - For the lead: the register refuses the open `register-redact-2` branch (#507): its redacted rows do not check under
+    main's list ("does not match its own line"), so every register run on a full fetch fails until #507 merges or the branch
+    is excluded; summary-32 ran on a scratch clone without that ref.
 - DONE log-guard-1 (PR #522, branch log-guard-1; `research/log-guard-1.md`): P9's name in the 4-7 Dec logs came
   from its own parser and label, gone since #395. New test `tests/test_log_names.py` (offline, private registry names;
   skips on CI). One live leak fixed (bill-rate parsers quoted unreadable answers; `rates.py` only). Runner change:
