@@ -91,6 +91,8 @@ class TwoWayPanel(g5.Panel):
     keep_subs: bool = True  # False: keep only k = 0 and the last shift built (big designs)
     dt: np.ndarray | None = None  # dose period per row when it is not the DK period (W127)
     keeps: dict[int, np.ndarray] | None = None  # rows of the gate's own calendar at each shift
+    period_fe: bool = True  # False: market dummies only (W115: market-specific control slopes)
+    rescale: bool = False  # True: each market's dose divided by its SD on the kept rows (W115)
 
 
 _ORIG_SUB = g5.sub
@@ -122,6 +124,17 @@ def row_values_dt(p: g5.Panel, dz: np.ndarray, k: int) -> np.ndarray:
     """`gatenull5.row_values` on the panel's dose period."""
     s = g5.sub(p, k)
     out: np.ndarray = dz[_dose_period(p)[s.keep] - k - p.q0, p.mk[s.keep]]
+    if getattr(p, "rescale", False):
+        out = rescale_by_market(out, p.mk[s.keep])
+    return out
+
+
+def rescale_by_market(x: np.ndarray, mk: np.ndarray) -> np.ndarray:
+    """Each market's rows of every column divided by their SD (ddof 1): `lendstd1.scale`."""
+    out = np.array(x, float)
+    for m in np.unique(mk):
+        r = mk == m
+        out[r] = out[r] / np.std(out[r], axis=0, ddof=1)
     return out
 
 
@@ -143,7 +156,8 @@ def sub_two_way(p: g5.Panel, k: int) -> g5.Sub:
         keep = np.flatnonzero(defined_dt(p, k))
         mk = p.mk[keep]
         dd = p.d[keep]
-        z = np.column_stack([p.ctrl[keep], dummies(mk, False), dummies(dd, True)])
+        fe = [dummies(mk, False)] + ([dummies(dd, True)] if p.period_fe else [])
+        z = np.column_stack([p.ctrl[keep], *fe])
         q = basis(z)
         p0 = dd - dd.min()
         p.sub[k] = g5.Sub(keep=keep, q=q, p0=p0, np_=int(p0.max()) + 1)
@@ -407,6 +421,74 @@ def capture(gid: str) -> None:  # pragma: no cover - needs the cache
           file=sys.__stdout__)  # fmt: skip
 
 
+# ------------------------------------------------------------------ W115 (lendstd1)
+
+
+def capture_w115() -> None:  # pragma: no cover - needs the cache
+    """lendstd1.real's gate lines (rows, scaled dose, fit, calendars) through the module's own
+    functions; the bootstrap and shown cells are not run."""
+    import gatepower2_capture as cap
+
+    cap._block_network()
+    import lendstd1 as ls
+
+    dt = ls.load()
+    rw = ls.gate_rows(dt)
+    x = ls.scale(rw, rw.x)
+    b, t = ls.fit(rw, x)
+    ts = ls.calendars(rw, dt.dose)
+    d = {"country": rw.country, "slot": rw.slot, "raw": rw.x, "x": x, "y": rw.y,
+         "c12": rw.c12, "rv": rw.rv, "t": t, "ts": ts, "shifts": list(ls.SHIFTS),
+         "lags": ls.LAGS, "dose": {int(c): {int(q): float(v) for q, v in dd.items()}
+                                   for c, dd in dt.dose.items()}}  # fmt: skip
+    with (cache_dir("capture") / "W115.pkl").open("wb") as f:
+        pickle.dump(d, f)
+    print(f"W115: t {t:+.4f}, {len(ts)} calendars", file=sys.__stdout__)
+
+
+def build_w115(d: Mapping[str, Any], sign: int) -> gp2.Built:
+    """W115's design: market intercepts and market-specific c12 / rv slopes, no period effects,
+    the dose rescaled per market on each shift's rows, as lendstd1.fit / calendars."""
+    mk = np.asarray(d["country"], int)
+    per = np.asarray(d["slot"], np.int64)
+    ms = sorted(set(mk.tolist()))
+    ctrl = np.column_stack([(mk == m) * np.asarray(d[c], float) for m in ms for c in ("c12", "rv")])
+    dose = d["dose"]
+    q0 = min(min(v) for v in dose.values())
+    q1 = max(max(v) for v in dose.values())
+    grid = np.full((q1 - q0 + 1, len(ms)), np.nan)
+    for m in ms:
+        for q, v in dose[m].items():
+            grid[q - q0, m] = v
+    flip = -1 if sign > 0 else 1
+    panel = TwoWayPanel(markets=[str(m) for m in ms], mk=mk, d=per,
+                        y=flip * np.asarray(d["y"], float), ctrl=ctrl, lags=int(d["lags"]),
+                        q0=int(q0), mask=~np.isnan(grid), period_fe=False,
+                        rescale=True)  # fmt: skip
+    x0 = g5.row_values(panel, grid[:, :, None], 0)
+    if len(x0) != len(per) or not np.allclose(x0[:, 0], d["x"], rtol=1e-12, atol=1e-12):
+        raise RuntimeError("dose grid does not give the gate's scaled dose")
+    t_ad = float(g5.dk_t(panel, 0, x0)[1][0]) * flip
+    if not abs(t_ad - d["t"]) <= gp2.FIT_TOL * max(1.0, abs(d["t"])):
+        raise RuntimeError(f"adapter t {t_ad:+.6f} != gate t {d['t']:+.6f}")
+    good, worst = [], 0.0
+    for k, tk in zip(d["shifts"], d["ts"], strict=True):
+        xk = g5.row_values(panel, grid[:, :, None], k)
+        tk_ad = float(g5.dk_t(panel, k, xk)[1][0]) * flip
+        if abs(tk_ad - tk) <= gp2.SHIFT_TOL:
+            good.append(int(k))
+            worst = max(worst, abs(tk_ad - tk))
+    note = "" if len(good) >= gp2.MIN_SHIFTS else f"only {len(good)} shifts recovered"
+    ne = 0.0
+    for m in ms:
+        rr = np.flatnonzero(mk == m)
+        v = gp2.n_eff_series(np.asarray(d["raw"])[rr][np.argsort(per[rr])])
+        ne += v if math.isfinite(v) else 0.0
+    return gp2.Built("W115", panel, grid, False, tuple(good), flip, float(d["t"]), t_ad,
+                     len(per), len(set(per.tolist())), len(ms), int(d["lags"]), ne, note,
+                     worst)  # fmt: skip
+
+
 def records() -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = json.loads((RESULTS / "gate-power-4-records.json").read_text())
     return out
@@ -418,6 +500,13 @@ def load(gid: str) -> tuple[gp2.Built | None, str]:  # pragma: no cover - needs 
     if not f.exists():
         return None, "no capture file"
     d = pickle.loads(f.read_bytes())
+    if gid == "W115":
+        if abs(d["t"] - rec["t"]) > gp2.REC_TOL:
+            return None, f"gate t {d['t']:+.4f} is not the record t {rec['t']:+.2f}"
+        try:
+            return build_w115(d, rec["sign"]), ""
+        except (RuntimeError, np.linalg.LinAlgError, ValueError) as e:
+            return None, f"adapter: {e}"
     if d["err"]:
         return None, f"capture stopped: {d['err']}"
     calls = [RowCall(**{k: v for k, v in c["rows"].items()}, args=tuple(c["args"]), t=c["t"],
@@ -441,7 +530,7 @@ def check() -> str:  # pragma: no cover - needs the cache
             "demeaned | N_eff | calendar t gap | status |", "|" + "---|" * 15]  # fmt: skip
     info: dict[str, Any] = {}
     for gid, rec in records().items():
-        if gid not in TWO_WAY:
+        if gid not in TWO_WAY and gid != "W115":
             continue
         b, why = load(gid)
         if b is None:
@@ -722,7 +811,7 @@ def write_results(day: str) -> str:  # pragma: no cover - needs the cache
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "capture":
-        capture(argv[1])
+        capture_w115() if argv[1] == "W115" else capture(argv[1])
     elif argv[0] == "check":
         print(check())
     elif argv[0] == "run":

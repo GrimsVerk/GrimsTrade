@@ -1,7 +1,38 @@
 {
- "W121": {"lane": "partisan-xc-1", "t": 0.52, "sign": 1, "note": "two-way design (country and month effects)"},
- "W125": {"lane": "invest-rate-xc-1", "t": -1.31, "sign": -1, "note": "two-way design (country and year effects); card analytic power 0.83 at IR 0.30"},
- "W126": {"lane": "policy-rate-xc-1", "t": -2.07, "sign": -1, "note": "two-way design (country and month effects); card analytic power 0.759 at IR 0.30"},
- "W127": {"lane": "turnover-xc-2", "t": -1.40, "sign": -1, "note": "two-way design (market and year effects); card analytic power 0.536 at IR 0.30 on the card's rows"},
- "W128": {"lane": "top-share-xc-2", "t": 0.19, "sign": -1, "note": "two-way design (country and year effects)"}
+ "W121": {
+  "lane": "partisan-xc-1",
+  "t": 0.52,
+  "sign": 1,
+  "note": "two-way design (country and month effects)"
+ },
+ "W125": {
+  "lane": "invest-rate-xc-1",
+  "t": -1.31,
+  "sign": -1,
+  "note": "two-way design (country and year effects); card analytic power 0.83 at IR 0.30"
+ },
+ "W126": {
+  "lane": "policy-rate-xc-1",
+  "t": -2.07,
+  "sign": -1,
+  "note": "two-way design (country and month effects); card analytic power 0.759 at IR 0.30"
+ },
+ "W127": {
+  "lane": "turnover-xc-2",
+  "t": -1.4,
+  "sign": -1,
+  "note": "two-way design (market and year effects); card analytic power 0.536 at IR 0.30 on the card's rows"
+ },
+ "W128": {
+  "lane": "top-share-xc-2",
+  "t": 0.19,
+  "sign": -1,
+  "note": "two-way design (country and year effects)"
+ },
+ "W115": {
+  "lane": "lending-standards-1",
+  "t": -1.31,
+  "sign": -1,
+  "note": "market intercepts and market-specific control slopes, dose rescaled per market on each calendar's rows (own fit, lendstd1.fit)"
+ }
 }
