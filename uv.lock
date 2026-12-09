@@ -138,6 +138,7 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "xlrd" },
 ]
 rl = [
@@ -156,6 +157,7 @@ dev = [
     { name = "pytest", specifier = ">=8.3" },
     { name = "ruff", specifier = "~=0.15.22" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
+    { name = "scipy", specifier = ">=1.18.1" },
     { name = "xlrd", specifier = ">=2.0.1" },
 ]
 rl = [

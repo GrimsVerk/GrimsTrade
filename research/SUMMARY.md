@@ -435,7 +435,10 @@ listed under "Still open".
   additions about 0.21 (0.213)**; the equity common r without W41 on one yearly scale
   (horizon-matched) about 0.33-0.47% (links ignored / bounded), J3 about 0.41-0.58%; bond
   unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
-  independent information); a joint simulation is running (#529). A common IR is gross, in sample, and gives
+  independent information); a joint simulation is running (#529). **Per market (per-market-ir-1,
+  #527, 2026-12-09): about 0.08-0.09 per market, no cross-market breadth, beside the pooled about
+  0.22 / 0.21; per market the IR and the horizon-matched r agree within each gate's k of about
+  1.3 (post hoc reading).** A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by

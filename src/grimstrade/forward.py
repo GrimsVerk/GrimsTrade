@@ -37,7 +37,7 @@ import math
 import subprocess
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import NormalDist
 from typing import Any
@@ -693,6 +693,9 @@ class Obs:
     end: datetime
     value: float
     rule_hash: str
+    # The P2-priced instruments the code that made it read (`observe`, measured by
+    # `grimstrade.pricesource`); None when not measured (private mode: counts as P2-scored).
+    p2_read: tuple[str, ...] | None = None
 
 
 def read_obs(path: Path) -> list[Obs]:
@@ -713,9 +716,55 @@ def read_obs(path: Path) -> list[Obs]:
                     ledger.parse_time(r["end"]),
                     float(r["value"]),
                     r["rule_hash"],
+                    None if r.get("p2_read") is None else tuple(r["p2_read"]),
                 )
             )
     return out
+
+
+# --- private mode (docs/forward-registry.md rule 7; CoS ruling 2026-12-09 03:38 UTC) ---
+#
+# One rule for every P2-priced thing: a forward rule scored on P2 prices publishes commitments
+# only, like a P2-priced book (`grimstrade.pricesource`, private-publish-4): no observation, no
+# estimate, no p-value, no verdict, no count, no whole-percent figure. Which rules are scored on
+# P2 comes from the same split: an observation is coin-only only if `observe` measured the code
+# that made it and it read no P2-priced instrument; one observation unmeasured or reading P2 (or
+# no observation yet) makes the rule P2-scored (fail closed).
+
+
+def observe(
+    value: Callable[[Mapping[str, Sequence[Any]]], float],
+    history: Mapping[str, Sequence[Any]],
+    p2: frozenset[str],
+    start: datetime,
+    end: datetime,
+    rule_hash: str,
+) -> dict[str, Any]:
+    """One observation line, `value` computed on `history` and measured by the price-source
+    split: `p2_read` lists the P2-priced instruments it read (`pricesource.measure`)."""
+    from grimstrade import pricesource
+
+    got, read = pricesource.measure(value, history, p2)
+    return {"start": ledger.iso(start), "end": ledger.iso(end), "value": float(got),
+            "rule_hash": rule_hash, "p2_read": sorted(read)}  # fmt: skip
+
+
+def p2_scored(obs: Sequence[Obs]) -> bool:
+    """Whether a rule counts as scored on P2 prices in private mode (see above)."""
+    return not obs or any(o.p2_read is None or o.p2_read for o in obs)
+
+
+def commitment_row(sc: Score, secret: str, as_of: str) -> str:
+    """The public table row of a P2-scored rule in private mode: its id, the sample its test
+    needs (public in the registry) and a salted commitment of the score as of `as_of`, nothing
+    else. The salt covers the time, so the commitment changes on every scoring whether or not an
+    observation was added (a count or an event's timing is not shown either)."""
+    from grimstrade import publish
+
+    record = {"rule": sc.rule_id, "as_of": as_of, "n": sc.n, "min_sample": sc.min_sample,
+              "estimate": sc.estimate, "p": sc.p, "verdict": sc.verdict}  # fmt: skip
+    c = publish.commit(publish.decision_salt(secret, f"forward:{sc.rule_id}", as_of), record)
+    return f"| `{sc.rule_id}` | - | {sc.min_sample} | - | - | commitment-only {c} |"
 
 
 @dataclass(frozen=True)
@@ -816,17 +865,38 @@ def main(argv: Sequence[str] | None = None) -> None:
     s.add_argument("--obs", type=Path, default=Path("research/forward/obs"))
     s.add_argument("--repo", type=Path, default=Path())
     s.add_argument("--ref", default=None, help="check frozen code at this commit, not on disk")
+    s.add_argument(
+        "--private",
+        action="store_true",
+        help="private mode (also on when the market-data key is set): a rule scored "
+        "on P2 prices shows its commitment only (docs/forward-registry.md rule 7)",
+    )
     args = p.parse_args(argv)
     if args.cmd == "table":
         rows = [json.loads(line) for line in args.file.read_text().splitlines() if line.strip()]
         print(table(rows))
         return
+    from grimstrade import marketdata, publish
+
+    secret: str | None = None
+    if args.private or marketdata.key() is not None:
+        try:  # these messages name a secret, never its value
+            secret = publish.salt_secret()
+        except ValueError as e:
+            raise SystemExit(f"REFUSING: {e}") from None
+        if secret is None:
+            raise SystemExit(f"REFUSING: private mode needs the salt secret {publish.SALT_SECRET}")
+    as_of = ledger.iso(datetime.now(UTC))
     frozen = freeze_times(args.registry)
     print("| Id | n | Needed | Estimate | p (one-sided) | Verdict |")
     print("|---|---:|---:|---:|---:|---|")
     for r in read(args.registry):
         check_code(r, args.repo, args.ref)
-        sc = score(r, frozen[r["id"]], read_obs(args.obs / f"{r['id']}.jsonl"))
+        obs = read_obs(args.obs / f"{r['id']}.jsonl")
+        sc = score(r, frozen[r["id"]], obs)
+        if secret is not None and p2_scored(obs):
+            print(commitment_row(sc, secret, as_of))
+            continue
         est = "-" if sc.estimate is None else f"{sc.estimate:.3g}"
         pv = "-" if sc.p is None else f"{sc.p:.3g}"
         print(f"| `{sc.rule_id}` | {sc.n} | {sc.min_sample} | {est} | {pv} | {sc.verdict} |")

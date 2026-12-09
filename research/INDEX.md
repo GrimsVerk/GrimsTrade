@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 146 fail, 109 data, 60 tool, 32 killed, 11 pass, 8 open, 4 parked.
+Counts in this index: 146 fail, 110 data, 60 tool, 32 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
@@ -34,7 +34,7 @@ Counts in this index: 146 fail, 109 data, 60 tool, 32 killed, 11 pass, 8 open, 4
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (24)
 - [Data surveys](#data-surveys) (28)
-- [Engineering and rules](#engineering-and-rules) (95)
+- [Engineering and rules](#engineering-and-rules) (96)
 
 ## Trend and timing
 
@@ -453,4 +453,5 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [data-paths-2](data-paths-2.md) | 2026-12-09 | Can every research lib read downloaded data through the harness loaders instead of `research/data/`? | Yes: 19 libs moved, outputs byte-identical; the P0 held manifest covers the in-place folders; a guard test freezes the rest. | tool | - | #511 |
 | [runner-health-1](runner-health-1.md) | 2026-12-09 | Is the daily runner healthy before the private-mode PR? | Yes: 27 of 27 scheduled runs succeeded (start delay median 5.2 h); the trail checks pass; a post-run checklist and revert commands are written down. | tool | - | #520 |
 | [tally-9](tally-9.md) | 2026-12-09 | Do W125, a one-year horizon map and a cross-calendar check move the family tallies? | Equity IR about 0.22 (0.21 with additions); common r without W41 0.33-0.47% on one yearly scale; the chained bound loosens the upper ends (post hoc). | data | - | #519 |
+| [per-market-ir-1](per-market-ir-1.md) | 2026-12-09 | What common IR do the failed equity panels rule out per market, without cross-market breadth? | About 0.08-0.09 per market (pooled about 0.22); effective breadth 3-9 markets for most gates; per market the IR and the horizon-matched r agree within the gates' k of about 1.3 (post hoc). | data | - | #527 |
 | [gate-power-3](gate-power-3.md) | 2026-12-09 | How much power did the 20 gates gate-power-2 could not re-run have? | No more than the others: median 36% at r 1%; R106 about 71% at IR 0.30 (post hoc), so the trilemma call stands. | data | - | #518 |

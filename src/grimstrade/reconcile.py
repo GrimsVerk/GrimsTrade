@@ -23,7 +23,7 @@ from __future__ import annotations
 import bisect
 import json
 import traceback
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -241,15 +241,21 @@ def check_state(
 
 
 def check_lines(
-    rows: Sequence[Mapping[str, Any]], history: History, strategies: Mapping[str, Strategy]
+    rows: Sequence[Mapping[str, Any]],
+    history: History,
+    strategies: Mapping[str, Strategy],
+    coarsen: Callable[[Mapping[str, float]], Mapping[str, float]] | None = None,
 ) -> list[str]:
     """Each ledger line in `rows` against its strategy re-run on `history` as visible at the
-    line's own time."""
+    line's own time. `coarsen`: what the run did to the weights before writing them (private
+    mode: `publish.coarse`)."""
     out = []
     for r in rows:
         book = r.get("strategy", "?")
         try:
             got, _ = strategies[book](visible_history(history, ledger.parse_time(r["time"])))
+            if coarsen is not None:
+                got = dict(coarsen(got))
             wrote = r["weights"]
             off = sorted(
                 s for s in set(got) | set(wrote) if not same(got.get(s, 0.0), wrote.get(s, 0.0))

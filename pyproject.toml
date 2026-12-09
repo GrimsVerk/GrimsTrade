@@ -5,6 +5,8 @@ description = "Paper-trading agent: real market data, fake money, honest forward
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+# The daily runner needs nothing beyond the standard library: no optional dependency can stop
+# the public run (CoS ruling 2026-12-08 23:50 UTC; private-publish-4).
 dependencies = []
 
 [dependency-groups]
@@ -17,6 +19,8 @@ dev = [
     "pytest>=8.3",
     "ruff~=0.15.22",
     "scikit-learn>=1.9.1",
+    # HiGHS for the LP leak test on a simulated record (tests/test_leak_lp.py); tests only.
+    "scipy>=1.18.1",
     "xlrd>=2.0.1",
 ]
 # The Gymnasium environment (`grimstrade.gym_env`, docs/gym-env.md). The daily runner never
@@ -39,6 +43,10 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# A table of hashes, one entry per line (register-redact-2).
+"src/grimstrade/redactions.py" = ["E501"]
 
 [tool.mypy]
 strict = true
