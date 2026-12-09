@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """policy-rate-xc-1 step 1 (c): the analytic power guard, dose side only (no return is read).
 
 DECISIONS 2026-12-09 (re-test rule for a dead mechanism): the card must show analytic power at IR
@@ -43,20 +44,76 @@ IRS = (0.15, 0.30, 0.50)
 
 # BIS area -> JKP location (only areas whose market is in the JKP file)
 ISO3 = {
-    "AR": "arg", "AT": "aut", "AU": "aus", "BE": "bel", "BR": "bra", "CA": "can", "CH": "che",
-    "CL": "chl", "CN": "chn", "CO": "col", "CZ": "cze", "DE": "deu", "DK": "dnk", "ES": "esp",
-    "FR": "fra", "GB": "gbr", "GR": "grc", "HK": "hkg", "HR": "hrv", "HU": "hun", "ID": "idn",
-    "IL": "isr", "IN": "ind", "IS": "isl", "IT": "ita", "JP": "jpn", "KR": "kor", "KW": "kwt",
-    "MA": "mar", "MX": "mex", "MY": "mys", "NL": "nld", "NO": "nor", "NZ": "nzl", "PE": "per",
-    "PH": "phl", "PL": "pol", "PT": "prt", "RO": "rou", "RS": "srb", "RU": "rus", "SA": "sau",
-    "SE": "swe", "TH": "tha", "TR": "tur", "US": "usa", "ZA": "zaf",
+    "AR": "arg",
+    "AT": "aut",
+    "AU": "aus",
+    "BE": "bel",
+    "BR": "bra",
+    "CA": "can",
+    "CH": "che",
+    "CL": "chl",
+    "CN": "chn",
+    "CO": "col",
+    "CZ": "cze",
+    "DE": "deu",
+    "DK": "dnk",
+    "ES": "esp",
+    "FR": "fra",
+    "GB": "gbr",
+    "GR": "grc",
+    "HK": "hkg",
+    "HR": "hrv",
+    "HU": "hun",
+    "ID": "idn",
+    "IL": "isr",
+    "IN": "ind",
+    "IS": "isl",
+    "IT": "ita",
+    "JP": "jpn",
+    "KR": "kor",
+    "KW": "kwt",
+    "MA": "mar",
+    "MX": "mex",
+    "MY": "mys",
+    "NL": "nld",
+    "NO": "nor",
+    "NZ": "nzl",
+    "PE": "per",
+    "PH": "phl",
+    "PL": "pol",
+    "PT": "prt",
+    "RO": "rou",
+    "RS": "srb",
+    "RU": "rus",
+    "SA": "sau",
+    "SE": "swe",
+    "TH": "tha",
+    "TR": "tur",
+    "US": "usa",
+    "ZA": "zaf",
 }
 # euro members -> first month on the euro-area rate (JKP locations)
 EURO = {
-    "aut": "1999-01", "bel": "1999-01", "deu": "1999-01", "esp": "1999-01", "fin": "1999-01",
-    "fra": "1999-01", "irl": "1999-01", "ita": "1999-01", "lux": "1999-01", "nld": "1999-01",
-    "prt": "1999-01", "grc": "2001-01", "svn": "2007-01", "cyp": "2008-01", "mlt": "2008-01",
-    "svk": "2009-01", "est": "2011-01", "lva": "2014-01", "ltu": "2015-01", "hrv": "2023-01",
+    "aut": "1999-01",
+    "bel": "1999-01",
+    "deu": "1999-01",
+    "esp": "1999-01",
+    "fin": "1999-01",
+    "fra": "1999-01",
+    "irl": "1999-01",
+    "ita": "1999-01",
+    "lux": "1999-01",
+    "nld": "1999-01",
+    "prt": "1999-01",
+    "grc": "2001-01",
+    "svn": "2007-01",
+    "cyp": "2008-01",
+    "mlt": "2008-01",
+    "svk": "2009-01",
+    "est": "2011-01",
+    "lva": "2014-01",
+    "ltu": "2015-01",
+    "hrv": "2023-01",
 }
 JKP_FILE = "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
 
@@ -86,7 +143,9 @@ def jkp_locations() -> set[str]:
         return {row[0] for row in r}
 
 
-def rates_by_market(bis: dict[str, dict[int, float]], locs: set[str]) -> dict[str, dict[int, float]]:
+def rates_by_market(
+    bis: dict[str, dict[int, float]], locs: set[str]
+) -> dict[str, dict[int, float]]:
     own = {ISO3[a]: s for a, s in bis.items() if a in ISO3}
     out: dict[str, dict[int, float]] = {}
     for loc in sorted(locs):
@@ -148,9 +207,19 @@ def stats(panel: dict[str, dict[int, float]], lo: int, hi: int, min_months: int 
     meff = mbar / (1 + (mbar - 1) * rb)
     years = len(months) / 12
     neff = min(years * meff, cap)
-    return {"markets": len(p), "country_months": cm, "mbar": mbar, "pairs": len(cs), "rbar": rb,
-            "meff": meff, "acf1": float(np.median(acfs)), "years": years, "cap": cap,
-            "neff": neff, "power": {ir: power(ir, neff) for ir in IRS}}
+    return {
+        "markets": len(p),
+        "country_months": cm,
+        "mbar": mbar,
+        "pairs": len(cs),
+        "rbar": rb,
+        "meff": meff,
+        "acf1": float(np.median(acfs)),
+        "years": years,
+        "cap": cap,
+        "neff": neff,
+        "power": {ir: power(ir, neff) for ir in IRS},
+    }
 
 
 def participation(panel: dict[str, dict[int, float]], lo: int, hi: int) -> float:
@@ -204,11 +273,19 @@ def main() -> None:
     locs = jkp_locations()
     rates = rates_by_market(bis, locs)
     print(f"JKP locations {len(locs)}; with a BIS policy rate (own or euro) {len(rates)}")
-    doses = {"hike flag (primary)": {k: hike(r) for k, r in rates.items()},
-             "three-state (shown)": {k: three_state(r) for k, r in rates.items()},
-             "last change a cut (shown)": {k: last_cut(r) for k, r in rates.items()}}
-    for lo, hi, tag in (("1996-01", "2025-09", "dose months 1996-01..2025-09 (after the papers; train ends 2025-11-09)"),
-                        ("1986-01", "2025-09", "dose months 1986-01..2025-09 (shown)")):
+    doses = {
+        "hike flag (primary)": {k: hike(r) for k, r in rates.items()},
+        "three-state (shown)": {k: three_state(r) for k, r in rates.items()},
+        "last change a cut (shown)": {k: last_cut(r) for k, r in rates.items()},
+    }
+    for lo, hi, tag in (
+        (
+            "1996-01",
+            "2025-09",
+            "dose months 1996-01..2025-09 (after the papers; train ends 2025-11-09)",
+        ),
+        ("1986-01", "2025-09", "dose months 1986-01..2025-09 (shown)"),
+    ):
         print(f"--- {tag}")
         for name, d in doses.items():
             show(name, stats(d, mi(lo), mi(hi)))
@@ -216,16 +293,20 @@ def main() -> None:
         dm = demean(h)
         show("hike flag, month-demeaned (design with month effects)", stats(dm, mi(lo), mi(hi)))
         one_euro = {k: v for k, v in h.items() if k not in EURO or k == "deu"}
-        show("hike flag, month-demeaned, euro members other than deu dropped",
-             stats(demean(one_euro), mi(lo), mi(hi)))
+        show(
+            "hike flag, month-demeaned, euro members other than deu dropped",
+            stats(demean(one_euro), mi(lo), mi(hi)),
+        )
         st = stats(dm, mi(lo), mi(hi))
         for lab, pan in (("raw", h), ("month-demeaned", dm)):
             pr = participation(pan, mi(lo), mi(hi))
             ne = min(st["years"] * pr, stats(pan, mi(lo), mi(hi))["cap"])
             pw = " / ".join(f"{power(ir, ne):.3f}" for ir in IRS)
             print(f"participation ratio, {lab} hike flag: {pr:.2f}; N_eff {ne:.0f}; power {pw}")
-    print("--- earlier tests of fed-hiking's mechanism (US Fed dose; BIS US monthly as proxy of "
-          "H.15 daily)")
+    print(
+        "--- earlier tests of fed-hiking's mechanism (US Fed dose; BIS US monthly as proxy of "
+        "H.15 daily)"
+    )
     us = bis["US"]
     for label, lo, hi in (
         ("fed-hiking hike-and / hike-alone, train 1994-02..2025-10", "1994-02", "2025-10"),

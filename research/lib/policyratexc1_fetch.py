@@ -60,9 +60,16 @@ def main() -> None:
         if rel in done or not p.exists():
             continue
         body = p.read_bytes()
-        _append(manifest, {"path": rel, "url": url, "bytes": len(body),
-                           "sha256": hashlib.sha256(body).hexdigest(),
-                           "fetched_at": SNAP + " (by hand, curl, same UA)"})
+        _append(
+            manifest,
+            {
+                "path": rel,
+                "url": url,
+                "bytes": len(body),
+                "sha256": hashlib.sha256(body).hexdigest(),
+                "fetched_at": SNAP + " (by hand, curl, same UA)",
+            },
+        )
     for rel, url in FILES:
         if rel in done:
             continue
@@ -74,9 +81,16 @@ def main() -> None:
         tmp = out.with_suffix(out.suffix + ".part")
         tmp.write_bytes(body)
         tmp.rename(out)
-        _append(manifest, {"path": rel, "url": url, "bytes": len(body),
-                           "sha256": hashlib.sha256(body).hexdigest(),
-                           "fetched_at": datetime.now(UTC).isoformat(timespec="seconds")})
+        _append(
+            manifest,
+            {
+                "path": rel,
+                "url": url,
+                "bytes": len(body),
+                "sha256": hashlib.sha256(body).hexdigest(),
+                "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            },
+        )
         print(rel, len(body))
         time.sleep(DELAY)
 
