@@ -33,7 +33,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
 import hhcredit1 as h  # noqa: E402
-from snaps import CORP_CREDIT_P8V_PIN  # noqa: E402
+from snaps import CORP_CREDIT_P8V_PIN, p8_guard  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -73,6 +73,10 @@ def fetch() -> None:  # pragma: no cover - network
 def load_vintages(
     folder: str, sidf: Callable[[str], str]
 ) -> dict[str, dict[str, h.Series]]:  # pragma: no cover - needs the cache
+    gate = {h.P8V_DIR: "W53", P8V_DIR: "W54"}.get(
+        folder, "W55" if "house-price-1" in folder else None
+    )
+    p8_guard(folder, gate)  # P8-origin vintage files: reproduction only (p8-slip-2)
     out: dict[str, dict[str, h.Series]] = {}
     for c in h.MARKETS:
         v: dict[str, h.Series] = {}

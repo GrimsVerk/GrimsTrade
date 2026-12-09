@@ -28,7 +28,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hhcredit1 as hc  # noqa: E402
 import panelepisodes1 as pe  # noqa: E402
 import panelnull as pn  # noqa: E402
-from snaps import CORP_CREDIT_P8V_PIN  # noqa: E402
+from snaps import (
+    CORP_CREDIT_P8V_PIN,  # noqa: E402
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 BAND = tuple(range(24, 38))  # the 14 shifts with t_k <= -2 on W54's record
@@ -144,7 +147,7 @@ def run_cell(rows: Sequence[hc.Row], dose: hc.Dose, spec: hc.Spec) -> tuple[Stat
 
 def load_x() -> dict[str, dict[int, float]]:  # pragma: no cover - needs the cache
     """W54's raw (not demeaned) dose x(i, d), as gatenull5.load_w54 builds it."""
-    folder = hc.cache() / W54_DIR
+    folder = p8_guard(hc.cache() / W54_DIR, "W54")
     x = {}
     for c in hc.MARKETS:
         v: dict[str, hc.Series] = {}

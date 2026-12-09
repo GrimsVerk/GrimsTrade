@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,7 +24,7 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 146 fail, 110 data, 60 tool, 32 killed, 11 pass, 8 open, 4 parked.
+Counts in this index: 146 fail, 110 data, 61 tool, 32 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
@@ -34,7 +34,7 @@ Counts in this index: 146 fail, 110 data, 60 tool, 32 killed, 11 pass, 8 open, 4
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (24)
 - [Data surveys](#data-surveys) (28)
-- [Engineering and rules](#engineering-and-rules) (96)
+- [Engineering and rules](#engineering-and-rules) (97)
 
 ## Trend and timing
 
@@ -443,15 +443,16 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [replicate-old-1](replicate-old-1.md) | 2026-12-08 | Do six older gate records reproduce from their committed code and the cache? | Yes: all six reproduce exactly; no verdict can change. | tool | - | #455 |
 | [tally-6](tally-6.md) | 2026-12-08 | Does fixing tally-3's mirror-side plant move the headlines? | By 0-6%; the headlines stay. | data | - | #409 |
 | [tally-bond-indep-1](tally-bond-indep-1.md) | 2026-12-08 | Does an independent re-implementation of W70's tally draws agree with the fixed code? | Yes: 0 of 10,000 booleans differ. | tool | - | #469 |
-| [tally-joint-2](tally-joint-2.md) | 2026-12-08 | Does tally-joint-1's fallback joint draw change when re-run on the correct side, checked by independent code? | Independent code agrees exactly; only the side reading moves (0.69% to 0.71%). | data | - | #457 |
+| [tally-joint-2](tally-joint-2.md) | 2026-12-08 | Does tally-joint-1's fallback joint draw change when re-run on the correct side, checked by independent code? | Independent code agrees exactly; only the side reading moves (0.69% to 0.71%). (provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).) | data | - | #457 |
 | [gate-power-2](gate-power-2.md) | 2026-12-08 | How much power did each gate have to see a real effect? | Most could see only large effects: median 46% at a partial R^2 of 1% (upper bound), 33 of 83 under 80% even at 4%; about 20% at a realistic IR of 0.15 (post hoc). | data | - | #489 |
-| [tally-7](tally-7.md) | 2026-12-08 | Do the gates landed since tally-6 move the family tallies? | W115 and R106b enter the equity family; no headline moves by more than 10%. | data | - | #490 |
+| [tally-7](tally-7.md) | 2026-12-08 | Do the gates landed since tally-6 move the family tallies? | W115 and R106b enter the equity family; no headline moves by more than 10%. (provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).) | data | - | #490 |
 | [trail-privacy-1](trail-privacy-1.md) | 2026-12-08 | How can personal keys leave the record branch without breaking append-only? | One sanctioned runner migration to hash ids, logged in the corrections file; N unchanged. | tool | - | #485 |
 | [register-redact-1](register-redact-1.md) | 2026-12-08 | Can a research key from a source made private later be redacted in the record and the register? | Yes: hash-listed redaction in both, checked against the listed hash; N and the bar unchanged. | tool | - | #501 |
-| [tally-8](tally-8.md) | 2026-12-09 | Do four catch-up panel fails (R106, R111, R117, W121) move the tallies? | Yes, by more than 10%: equity IR 0.26 to 0.22 (0.22 to 0.19 with additions); bond unchanged. | data | - | #505 |
+| [tally-8](tally-8.md) | 2026-12-09 | Do four catch-up panel fails (R106, R111, R117, W121) move the tallies? | Yes, by more than 10%: equity IR 0.26 to 0.22 (0.22 to 0.19 with additions); bond unchanged. (provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).) | data | - | #505 |
 | [labels-3](labels-3.md) | 2026-12-08 | Can open publishers' series be keyed by the publisher's own code instead of a private source's mnemonics? | Yes: a mechanical relabel of the current tree; history untouched, no number changed. | tool | - | #473 |
 | [data-paths-2](data-paths-2.md) | 2026-12-09 | Can every research lib read downloaded data through the harness loaders instead of `research/data/`? | Yes: 19 libs moved, outputs byte-identical; the P0 held manifest covers the in-place folders; a guard test freezes the rest. | tool | - | #511 |
 | [runner-health-1](runner-health-1.md) | 2026-12-09 | Is the daily runner healthy before the private-mode PR? | Yes: 27 of 27 scheduled runs succeeded (start delay median 5.2 h); the trail checks pass; a post-run checklist and revert commands are written down. | tool | - | #520 |
-| [tally-9](tally-9.md) | 2026-12-09 | Do W125, a one-year horizon map and a cross-calendar check move the family tallies? | Equity IR about 0.22 (0.21 with additions); common r without W41 0.33-0.47% on one yearly scale; the chained bound loosens the upper ends (post hoc). | data | - | #519 |
-| [per-market-ir-1](per-market-ir-1.md) | 2026-12-09 | What common IR do the failed equity panels rule out per market, without cross-market breadth? | About 0.08-0.09 per market (pooled about 0.22); effective breadth 3-9 markets for most gates; per market the IR and the horizon-matched r agree within the gates' k of about 1.3 (post hoc). | data | - | #527 |
+| [tally-9](tally-9.md) | 2026-12-09 | Do W125, a one-year horizon map and a cross-calendar check move the family tallies? | Equity IR about 0.22 (0.21 with additions); common r without W41 0.33-0.47% on one yearly scale; the chained bound loosens the upper ends (post hoc). (provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).) | data | - | #519 |
+| [per-market-ir-1](per-market-ir-1.md) | 2026-12-09 | What common IR do the failed equity panels rule out per market, without cross-market breadth? | Results withdrawn under p8-exit-1 (p8-slip-2): the readings rested on designs rebuilt from P8-origin files. | data | - | #527 |
 | [gate-power-3](gate-power-3.md) | 2026-12-09 | How much power did the 20 gates gate-power-2 could not re-run have? | No more than the others: median 36% at r 1%; R106 about 71% at IR 0.30 (post hoc), so the trilemma call stands. | data | - | #518 |
+| [p8-slip-2](p8-slip-2.md) | 2026-12-09 | What did lanes compute from P8-origin inputs after p8-exit-1, and how is it handled? | Files read after #406: withdrawn (per-market-ir-1, check-E cells with W50 / W53-W55, #529); the five tallies' readings stay, marked provisional; W56 shown clean and restored; a read gate in code. | tool | - | #542 |

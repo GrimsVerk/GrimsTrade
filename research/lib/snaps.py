@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import contextlib
 import functools
+import os
 import re
 from pathlib import Path
 
@@ -58,6 +59,91 @@ def p8_id(key: str) -> str:
     file names, folder names and column headers of the retired P8 copies (labels-3). A key
     without an entry, and every key without the registry, comes back unchanged."""
     return _p8_ids()[0].get(key, key)
+
+
+# ---------------------------------------------------------------- P8 read gate (p8-slip-2)
+# p8-exit-1 (DECISIONS 2026-12-08) quarantined the P8-origin files; p8-slip-2 (DECISIONS
+# 2026-12-09) puts the rule in code. A gate's RECORDED results (t, counts, pass or fail) may be
+# used freely; raw P8-origin files, and designs, panels and cached draws built from them, may only
+# be read to re-run that gate and check its recorded number. Every reader of such a path calls
+# `p8_guard(path, gate)`, which raises unless the environment variable `P8_REPRODUCE_ENV` names
+# the gate being re-run (comma- or space-separated gate ids, e.g. "W53" or "W54,W55").
+P8_REPRODUCE_ENV = "GRIMSTRADE_P8_REPRODUCE"
+# Gates whose designs were rebuilt from P8-origin files (W50 patent grants; W53-W55 BIS series via
+# P8): every cached file named after one of them (`W53-J-003.npz`, `A-W50.npz`, `W55-PS-010.npz`,
+# `W53-F0.npz`, ...) is a draw or design built from P8 data.
+P8_GATES = ("W50", "W53", "W54", "W55")
+_P8_DERIVED = re.compile(r"^(?:A-|dose-)?(" + "|".join(P8_GATES) + r")(?:[-_.]|$)")
+# W56's own dose and design are the Dallas Fed IHPD and French returns only (p8-slip-2, CoS ruling
+# 2026-12-09 13:27 UTC; evidence in research/p8-slip-2.md): its own per-gate caches pass. Refused:
+# its joint draws with W53-W55 (tally-2 `W56-J*`, tally-joint-1 `W56-J3*`, whose calendar and
+# fill come from the P8-built designs), tally-5's `A-W56` (built on those joint batches), and
+# gate-power-2's W56 draws (captured by running house-value-1 with its P8 control reads after
+# p8-exit-1).
+_P8_BUILT_W56 = re.compile(r"^(?:A-W56\.|W56-J)")
+_P8_BUILT_DIRS = {"W56": ("gate-power-2",)}
+_GATE_ID = re.compile(r"^[WR]\d+[a-z]?$")
+
+
+class P8QuarantineError(RuntimeError):
+    """A P8-origin file (or a draw or design built from one) was read outside a reproduction."""
+
+
+@functools.cache
+def _p8_dir_names() -> tuple[str, ...]:
+    names = ["<P8>", "<P8V>"]
+    for key in ("dir", "vintage_dir"):
+        with contextlib.suppress(privdata.PrivateDataError):
+            names.append(privdata.text("P8", key))
+    return tuple(names)
+
+
+def p8_origin(path: str | Path) -> str | None:
+    """Why `path` is P8-origin: "raw" (a folder or file of P8 copies), the gate id whose draws or
+    design it holds (a cached file named after one of `P8_GATES`, or one of W56's P8-built
+    caches), or None."""
+    parts = Path(path).parts
+    names = _p8_dir_names()
+    if any(p == n or p.startswith(n + "-") for p in parts for n in names):
+        return "raw"
+    if not parts:
+        return None
+    m = _P8_DERIVED.match(parts[-1])
+    if m:
+        return m.group(1)
+    w56 = re.match(r"^(?:A-)?W56(?:[-_.]|$)", parts[-1])
+    if w56 and (_P8_BUILT_W56.match(parts[-1]) or any(d in parts for d in _P8_BUILT_DIRS["W56"])):
+        return "W56"
+    return None
+
+
+def p8_reproduce() -> frozenset[str]:
+    """The gate ids named in `GRIMSTRADE_P8_REPRODUCE` (empty when unset)."""
+    raw = os.environ.get(P8_REPRODUCE_ENV, "")
+    return frozenset(t for t in re.split(r"[,\s]+", raw.strip()) if t)
+
+
+def p8_guard(path: str | Path, gate: str | None = None) -> Path:
+    """Return `path` unchanged (as a Path) if it is not P8-origin. Otherwise raise
+    `P8QuarantineError` unless `GRIMSTRADE_P8_REPRODUCE` names the gate being re-run: `gate`
+    (the reader's own gate), else the gate a derived file is named after. A generic reader of raw
+    P8 copies that serves no single gate (gate None) still needs the flag to name some gate id;
+    the person reproducing names the gate whose recorded number is being checked."""
+    why = p8_origin(path)
+    if why is None:
+        return Path(path)
+    want = gate or (why if why != "raw" else None)
+    named = p8_reproduce()
+    if want is not None and want in named:
+        return Path(path)
+    if want is None and named and all(_GATE_ID.match(t) for t in named):
+        return Path(path)
+    need = f"name {want}" if want else "name the gate being re-run"
+    raise P8QuarantineError(
+        f"P8-origin input ({'raw P8 copies' if why == 'raw' else 'built from ' + why}) is "
+        f"quarantined (p8-exit-1, p8-slip-2): read only to re-run a gate and check its recorded "
+        f"number; set {P8_REPRODUCE_ENV} to {need}. Recorded results may be used freely."
+    )
 
 
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")

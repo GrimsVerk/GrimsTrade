@@ -21,6 +21,7 @@ import tally3 as t3
 import tally4 as t4
 import tally6 as t6
 import tally7 as t7
+from snaps import p8_guard  # P8-origin draws: reproduction only (p8-slip-2)
 
 R2 = t2.R2
 FINE = t2.R_FINE
@@ -141,7 +142,7 @@ def new_passes() -> dict[str, dict[str, Any]]:  # pragma: no cover - needs the c
     out = {}
     for n in t7.NEW:
         z = t7.load_draws(n)
-        a = np.load(t7.cache_dir() / f"A-{n}.npz")
+        a = np.load(p8_guard(t7.cache_dir() / f"A-{n}.npz"))
         out[n] = {"z": z, "passes": t2.rule_d(z, 2), "years": float(a["distinct"]) / t7.PER_YEAR[n],
                   "rows": int(a["rows"]), "A0": (float(a["gap0"]), float(a["gap1"]))}  # fmt: skip
     return out

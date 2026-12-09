@@ -1,5 +1,7 @@
 # tally-9: on one yearly scale the equity common r without W41 is 0.39% (tally-8: 0.35%); W125 enters and tightens every equity reading, but check E across calendars binds three more pairs, and the Frechet bound then loosens the readings past tally-8's: common r 0.47%, J3 0.58%, equity IR 0.224 / 0.213; bond unchanged
 
+**Readings provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).** (p8-slip-2; see the note at the end.)
+
 **Verdict: the equity "ruled out" lines move in both directions and end looser than tally-8's.
 (1) The horizon map (post hoc, the DEEPER item) puts every gate on a one-year scale. On
 tally-8's own set it moves the common r without W41 from 0.35% to 0.39% (+11%), because R111's
@@ -89,7 +91,7 @@ period's months). 51 cross-calendar pairs plus W125 against W41 (results/tally-9
   sensitivities +0.35 to +0.51), **W121-W56 +0.22** (143 cells; +0.21 to +0.23), **R117-R106
   +0.23** (35 cells, just past the 30-cell floor; +0.06 to +0.28).
 - Independent: every other pair. Four pairs cross the line under one sensitivity only (shown,
-  they do not decide): R111-W55 (+0.21 moved +1), R111-W57 (-0.26 moved +1), R117-W39 (+0.33
+  they do not decide): R111-W55 (withdrawn, P8-origin), R111-W57 (-0.26 moved +1), R117-W39 (+0.33
   last month only), R117-W125 (-0.22 moved -1). R111-R106b is +0.46 on 18 cells (below the
   floor). W121 against the annual cabinet gates is near 0 (W41n -0.10), against my guess.
 - Several pairs share no cell (R117's EC countries against the quarterly five; R111 against
@@ -208,3 +210,7 @@ horizon-map parameters of R111, W115, W41; the cross-calendar check E pairs list
 
 One `note` row (W125's entry and draws, the horizon map, cross-calendar check E, the re-read
 readings), not counted as a try of a strategy or gate. No gate row.
+
+## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
+
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC; the rule: no lane reads a P8-origin file) this lane read P8-origin files: it rebuilt the W50 and W53-W55 designs for check E (through `panelcycle1.load_gates` and `patentgate1.load_counts`). Every check-E cell pairing a gate with W50, W53, W54 or W55 is withdrawn (P8-origin, p8-exit-1) and kept only in a private note; those pairs stay as used in the readings (independent; their basis is withdrawn). The W56 cells stand (W56's dose is the open IHPD series; `research/p8-slip-2.md`), so W121-W56 stays bound. The headline readings were computed before 08:55 UTC 2026-12-09 from cached null draws that include W50 and W53-W55's: they stay as recorded, marked provisional (CoS ruling 2026-12-09 13:27 UTC); nothing new may build on them and no decision may cite them; the bond readings are provisional too (W63, re-sourcing pending).

@@ -39,7 +39,7 @@ import macro  # noqa: E402
 import rl2_data  # noqa: E402
 import rl_env  # noqa: E402
 import slow1_ic as s1  # noqa: E402
-from snaps import p8path  # noqa: E402
+from snaps import p8_guard, p8path  # noqa: E402
 
 HORIZONS = (13, 4)  # 13 weeks carries the bar; 4 weeks is a secondary reading
 N_ROT = 2000
@@ -86,7 +86,7 @@ def out_dir() -> Path:
 
 
 def fed_path() -> Path:
-    return (
+    return p8_guard(
         macro.cache_root()
         / "downloads"
         / "usd-1"
