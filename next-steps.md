@@ -837,7 +837,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 names-ids-4: swap the six private-source (P8) series codes for plain-word ids in the current tree (no number changes) and fold the safe guard case words; branch names-ids-4
+- DONE names-ids-4 (PR #533; `research/names-ids-4.md`): names built from six of P8's own series codes renamed to plain
+  words in the current tree (94 lines in 26 files -> 0); frozen rows keep the old spelling, reached via `snaps.old_variant`
+  (`[P8] variant_tokens`, private). No number changed (six modules re-run offline, equal after the rename); runner untouched.
+  - Follow-ups: stage 3 of `REDACTED_KEYS` after #507 (8 frozen keys, hashes in the private follow-up list); the names built
+    from P8's other codes; slow-1 `--report` re-prints three P10-derived names from its saved screen. Guard switch to
+    substring matching: separate PR (guard-substring-1).
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
