@@ -27,12 +27,12 @@ strong markets for most of the time. Very few episodes.
 
 - `m2-and` (primary): hostile when M2 growth over 12 months minus CPI inflation over 12 months
   (both `H.6 M2.M` and `BLS CUSR0000SA0` vintages published by then) is below 0.
-- `walcl-and`: hostile when the Fed balance sheet (`H.4.1 RESPPMA_N.WW`) is smaller than 52 weeks earlier.
+- `fed-assets-and`: hostile when the Fed balance sheet (`H.4.1 RESPPMA_N.WW`) is smaller than 52 weeks earlier.
   Data from 2003 (vintages from 2011; earlier values count as public a week late).
 
 ## Variants (all that will be run)
 
-1. `m2-and` (primary). 2. `m2-alone`. 3. `walcl-and`.
+1. `m2-and` (primary). 2. `m2-alone`. 3. `fed-assets-and`.
 
 ## Twin and baselines
 
