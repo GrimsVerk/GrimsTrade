@@ -1,12 +1,15 @@
-# tally-8: four catch-up fails (R106, R111, R117, W121) enter the equity family, R114 is dropped at the check; every equity headline moves by more than 10%: common r without W41 0.61% -> 0.35%, J3 0.79% -> 0.51%, equity IR 0.256 -> 0.223, with additions 0.220 -> 0.193; bond unchanged
+# tally-8: four catch-up fails (R106, R111, R117, W121) enter the equity family, R114 is dropped at the check; every equity headline moves by more than 10%: equity IR (the like-for-like headline) 0.256 -> 0.223, with additions 0.220 -> 0.193; common r without W41 (post hoc) 0.61% -> 0.35%, J3 0.79% -> 0.51%; bond unchanged
 
 **Verdict: the equity "ruled out" lines tighten a lot. Four panel fails landed since tally-5
 enter the equity family (R106, R111, R117, W121); R114 was dropped by the card's rank-side rule;
-none of W99-W111 is a panel gate. Every equity headline moves by more than 10%: common r
-without W41 0.61% -> 0.35% (-43%), tally-2's eight with the one-year gates (J3) 0.79% -> 0.51%,
-equity IR 0.256 -> 0.223 (eleven), 0.220 -> 0.193 (with tally-5's additions). Almost all of
-the move comes from two well-powered gates, W121 (18 countries, 47 years) and R111 (19 countries,
-monthly). The common-r drop leans on R111, whose outcome is one month: without R111 it is 0.43%.
+none of W99-W111 is a panel gate. Every equity headline moves by more than 10%. The
+headline is the equity IR, which puts every horizon on one yearly scale: 0.256 -> 0.223
+(eleven), 0.220 -> 0.193 (with tally-5's additions), -12% to -13%. The common r without W41
+(a post hoc reading: tally-3's carded reading includes W41) goes 0.61% -> 0.35% (-43%), and
+tally-2's eight with the one-year gates (J3) 0.79% -> 0.51%. Almost all of the move comes from
+two well-powered gates, W121 (18 countries, 47 years) and R111 (19 countries, monthly). The
+common-r drop leans on R111, whose outcome is one month: without R111 (also post hoc) it is
+0.43%.
 Bond takes no new gate and does not move (1.73%, IR 0.401 / 0.380).**
 
 WIDER / meta lane `tally-8`, 2026-12-09 (UTC; descriptive, **post hoc by construction**;
@@ -69,8 +72,9 @@ sensitivity has nothing to count and was not re-computed.
   controls) on the k = 0 rows. The gap to the gates' own calendars is printed, and the card's
   rank-side rule is applied to all three: R111 rank 4 (own) / 4 (adapter), R117 15 / 16, both on
   the same side; **R114 rank 1 (own) / 4 (adapter): different side, so R114 is dropped** (card).
-  Dropping R114 can only loosen the readings: it would have been bound with R117 (same countries)
-  and entered by a minimum, which can only lower the curve.
+  Dropping R114 can only loosen the readings (see Reading 4): its countries overlap only R111 /
+  R117 among the gates checked, already one minimum, and any further factor or minimum can only
+  lower the curve.
 - **Check E** (|rho| >= 0.20 on at least 30 cells binds): R106 is bound with W39 (+0.31), W64
   (-0.28) and R106b (+0.38) and enters as min(product of those present, q_R106); in J3, where W39
   sits inside the joint JST cluster and cannot be separated, R106 is bounded against the whole
@@ -99,7 +103,7 @@ IR curves identical to tally-7's code).
 
 | Reading (95%; 90% in brackets) | tally-7 | **tally-8** | change |
 |---|---:|---:|---:|
-| equity common r, **without W41** (SUMMARY's working figure) | 0.61% (0.45%) | **0.35%** (0.26%) | **-43%** |
+| equity common r, **without W41** (post hoc; SUMMARY's working figure) | 0.61% (0.45%) | **0.35%** (0.26%) | **-43%** |
 | same, new gates without R111 (post hoc) | 0.61% | 0.43% | -30% |
 | without W41, calibrated | 0.64% | 0.36% | -44% |
 | as carded (with W41) | 0.18% | 0.14% | -22% |
@@ -136,15 +140,20 @@ headlines move by more than 10%** (common r -43%, J3 -35%, IR -13% / -12%). The 
    monthly panels have been in tally-3's common r since W41. Without R111 the common-r headline
    is 0.43%, not 0.35%. The IR readings put every horizon on one yearly scale, so they are the
    like-for-like ones: -12% to -13%.
-3. **Proposed for SUMMARY (the lead decides):** equity common r without W41 **about 0.35%
-   (0.43% without R111's one-month outcome)**, down from 0.61%; tally-2's eight with the one-year
-   panel fails (J3) **about 0.51-0.57%** (was 0.79-0.93%); equity IR **about 0.22 (0.223)**, with
-   tally-5's additions **0.19 (0.193)**; bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40
-   without). No passes remain in the equity family (W114 and W117 were both killed), so the
-   "counted as passes" line in SUMMARY goes.
+3. **Proposed for SUMMARY (the lead decides):** headline, the like-for-like yardstick: equity
+   IR **about 0.22 (0.223)**, with tally-5's additions **0.19 (0.193)** (were 0.26 / 0.22);
+   bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40 without). Beside it, for comparison:
+   equity common r without W41 (post hoc) **about 0.35%** (0.43% also without R111's one-month
+   outcome, post hoc too), down from 0.61%; tally-2's eight with the one-year panel fails (J3)
+   **about 0.51-0.57%** (was 0.79-0.93%). No kill-only pass remains in the equity family (W114
+   and W117 were both killed by R114 / R117; SUMMARY's nine kill-only passes are all killed, and
+   W123, merged since, is killed by R123), so tally-7's proposed "counted as passes" sentence is dropped.
 4. **What it does not say:** nothing about any one mechanism; no verdict, count or rule change.
-   R114 is out only because of the adapter's fixed scaling (card rule). If it entered it would be
-   bound with R117 and could only lower the curves further.
+   R114 is out only because of the adapter's fixed scaling (card rule). Entering it could only
+   lower the curves: each added factor is at most 1 and a minimum over more curves is no higher.
+   The one way an added gate could raise a curve is by binding two separate factors into one
+   Frechet minimum; R114 has R117's 16 countries, which share no market with W121 or W41, so
+   its only possible partners within check E are R111 and R117, already one minimum.
 
 ## Guess against result
 
