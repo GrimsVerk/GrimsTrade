@@ -313,13 +313,14 @@ listed under "Still open".
   (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
   0.05) are about what chance gives in 130 gates; W114 and W117 were one signal; replication
   caught every one.
-  **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc): of 83
-  gates re-run with planted effects, the median had 46% power at a partial R^2 of 1% (an upper
-  bound), and 33 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
-  median gate had about 20% power at a realistic live IR of 0.15 and 38% at the in-sample paper
-  size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; all
-  103 rows 42%); for those 20, about 8.4 passes were expected if each had a true effect of r 1%
-  and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). So the record is good evidence against large effects and weak evidence against
+  **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc; figures after gate-power-custody, which held 14
+  rows and withdrew one that were built from P8-origin reads after #406): of 65 kept gates re-run
+  with planted effects, the median had 46% power at a partial R^2 of 1% (an upper bound; 46%
+  over the 83 as first recorded too), and 26 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
+  median gate had about 20% power at a realistic live IR of 0.15 and 37% at the in-sample paper
+  size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; R36
+  withdrawn, 19 kept; all 84 kept rows 41.5%); for those 19, about 8.0 passes were expected if each
+  had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
   the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
@@ -645,12 +646,12 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
   need not agree. The joint simulation in place of the chain (#529) and the per-market IR (#527)
   are withdrawn under p8-exit-1 (p8-slip-2); the R114 adapter (#528) is in (tally-r114).
 - **gate-power-3 (#518): the 20 gates gate-power-2 could not re-run are no stronger** (median 36%
-  power at r 1%; all 103 rows 42%; 4 realistic, 7 moderate, 9 large only, and two of the four
+  power at r 1%; all 84 rows kept after gate-power-custody 41.5%, first recorded over 103 rows 42%; of the 19 kept (R36 withdrawn, gate-power-custody) 4 realistic, 6 moderate, 9 large only, and two of the four
   realistic ones are daily rows where a small R^2 is a huge effect). Several rule (a) rows are
   oversized (W64 28.7% false passes at r 0), so their power is overstated. **R106**, the gate the
   re-test rule leaned on for trilemma-shock-xc-1, has 51.6% at r 1%, post hoc about 71% at IR 0.30
   (simulated, an upper bound) against the analytic 0.89; either way it is W106's best earlier gate
-  and the call stands. If all 20 gates had a true effect of r 1%, about 8.4 would have passed
+  and the call stands. If all 19 kept gates had a true effect of r 1%, about 8.0 would have passed
   their own gate; with no effect about 1.5; observed 3 (W114, W117, W123), all killed by their
   replications, nearer no effect (a rough comparison: the gates' own rules are not the simulated
   one). Which power number a guard should cite is open for the lead.
@@ -720,15 +721,18 @@ distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
 - **gate-power-2 (#489): most gates could see only large effects.** The per-gate power table
   that `research/gate-power.md` had planned, finished for 83 of 116 gate ids (the other 33 use
   their own statistic or could not be rebuilt; each reason listed): planted effects of the
-  gate's own dose on its own outcome, 1,000 draws each, the gate's own shifted calendars. Median
-  power (rule (b), an upper bound on each gate's own rule) 46% at a partial R^2 of 1%, 92% at
-  4%; 39 gates "realistic" (at least 50% at 1%), 33 "large only" (under 80% even at 4%).
-  Read on an information-ratio scale (post hoc, not the card's yardstick), the median gate had
-  about 20% power at a realistic live IR of 0.15 (only W35 had 50%) and 38% at the in-sample
-  paper size of 0.30. The tally rule (rule (d)) gives a median 32% at r 1%. Seven kill-only
-  passes among these 83 is near what size alone gives (about 4). Reading (post hoc): the record
+  gate's own dose on its own outcome, 1,000 draws each, the gate's own shifted calendars.
+  Figures after gate-power-custody (65 rows kept: W50 and W53-W55 withdrawn by p8-slip-3, 14
+  rows held because their runs read P8-origin copies after #406 and await an open copy; first
+  recorded over 83 rows in brackets): median power (rule (b), an upper bound on each gate's own
+  rule) 46% (46%) at a partial R^2 of 1%, 92% (92%) at 4%; 29 (39) gates "realistic" (at least
+  50% at 1%), 26 (33) "large only" (under 80% even at 4%). Read on an information-ratio scale
+  (post hoc, not the card's yardstick), the median gate had about 20% power at a realistic live
+  IR of 0.15 (only W35 had 50%) and 37% (38%) at the in-sample paper size of 0.30. The tally
+  rule (rule (d)) gives a median 29% (32%) at r 1%. Five kill-only passes among the 65 kept
+  (seven among the 83) is near what size alone gives (about 3; about 4). Reading (post hoc): the record
   rules out large effects and says little about small ones; about 40% of the gates could not
-  even see an effect of in-sample paper size. Sparse event doses (W40, W41, W18) look powerful
+  even see an effect of in-sample paper size (40% of the 65 kept). Sparse event doses (W40, W41, W18) look powerful
   only because a small R^2 on very many rows is a huge per-event effect.
 - **tally-7 (#490) and tally-8 (#505): the family tallies tighten** (*provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*). tally-7 added W115 and
   R106b to the equity family (no headline moved by more than 10%). tally-8 added R106, R111, R117
