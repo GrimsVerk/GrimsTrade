@@ -62,7 +62,7 @@ def use(monkeypatch: pytest.MonkeyPatch):  # type: ignore[no-untyped-def]
 
 
 def test_stage_2_is_shipped_in_order_and_holds_hashes_only() -> None:
-    assert ledger.STAGES == (0, 1, 2)
+    assert ledger.STAGES == (0, 1, 2, 3)  # stage 3: register-redact-3
     two = [r for r in ledger.REDACTED_KEYS if r.stage == 2]
     assert len(two) == len(redactions.STAGE_2) == 65
     assert len({r.key for r in two}) == 63
