@@ -850,7 +850,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 ideas-hunt-7: up to 3 new mechanisms with power >= 0.70 at IR 0.30 on open cross-country/cross-asset panels (no outcome read); branch ideas-hunt-7
+- DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
+  no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
+  Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years before about 2020, 1 year now;
+  assumed N_eff 200, power 0.11 / 0.76 at IR 0.15 / 0.30; new by search or W29's; counter-evidence Zhang JF 2025).
+  Rank 2 `country-risk-xc` (WGI design 0.95 at IR 0.30 but revised values; OECD design 0.58; under W57 or W27 the
+  re-test guard fails). Rank 3 `tax-wedge-xc` (Sialm; OECD dividend tax, 0.66, under the line).
+  - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
+    archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
+    WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
 - DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
