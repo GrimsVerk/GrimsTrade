@@ -160,3 +160,19 @@ surrogates; rule (d) was not run for the own-statistic rows.
   early own-statistic gates (most need a dose definition first: several records give no t or side).
 - DEEPER (lead's call): the re-test guard cites analytic power; for R106 the simulated upper bound
   at IR 0.30 is 0.71 against the analytic 0.89. A guard could state both, or fix one method.
+
+## Scale note (power-scale-recompute-1, 2026-12-09)
+
+**Which IR scale the IR columns here are on, read from the code: the pooled per-period scale,
+not per row.** `research/lib/gatepower2.py`: `ir_at` divides the mean planted shift of the gate's
+DK t (predicted side, paired within draws) by `sqrt(years)`, and `years_of` is the calendar years
+spanned by the gate's DK periods; the number of markets or rows never enters. gate-power-3
+(`gatepower3.report`, `ir_power`) and the custody recompute (`gpcustody_recompute.ir_of`) reuse
+these two functions unchanged. This is tally-4's yardstick: the annual IR of the gate's pooled
+position as its DK t sees it (mean t = IR x sqrt(years)), the scale of the 0.15 / 0.30 anchors
+and of the CoS ruling of 2026-12-09 (power-calib-1, #575). So these columns do **not** overstate
+power on the pooled scale; the per-row (market-year) scale belongs to the cards' analytic guard
+formula. What the columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
+bound), not power at the bar. Power at pooled IR 0.15 / 0.30 at the bar (3.209) and against
+each design's own simulated null critical value, for the kept rows:
+`research/power-scale-recompute-1.md`. Nothing here is re-scored; counts unchanged.
