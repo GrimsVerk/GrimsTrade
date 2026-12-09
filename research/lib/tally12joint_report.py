@@ -550,6 +550,11 @@ def fmt(x: float, ir: bool) -> str:
     return r11.fmt(x, ir)
 
 
+def nc(x: float, ir: bool) -> str:
+    """A column tally-11-open did not fill (NaN) shows '-', not 'not reached'."""
+    return "-" if isinstance(x, float) and math.isnan(x) else fmt(x, ir)
+
+
 def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
     L = [f"# tally-12-joint: results, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
          "Card `research/cards/tally-12-joint.md`; trace and checks "
@@ -576,7 +581,7 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
         elif r[f"tightens {lv}"] and not r[f"tightens_bounded {lv}"]:
             tt += " (bounded: no)"
         L.append(f"| {r['fam']} | {r['name']} | {fmt(r['chain ' + lv], ir)} | "
-                 f"{fmt(r['nocross ' + lv], ir)} | {fmt(r['chain_iso3 ' + lv], ir)} | "
+                 f"{nc(r['nocross ' + lv], ir)} | {fmt(r['chain_iso3 ' + lv], ir)} | "
                  f"{fmt(r['product ' + lv], ir)} | {fmt(r['random ' + lv], ir)} | "
                  f"**{fmt(r['joint ' + lv], ir)}** | {fmt(r['bounded ' + lv], ir)} | "
                  f"{r11.fchg(r['change ' + lv])} | {tt} |")  # fmt: skip
