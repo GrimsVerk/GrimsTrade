@@ -69,6 +69,22 @@ def p8_open_audit() -> Iterator[None]:
         )
 
 
+def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
+    """Refusals outside every test's window (collection, a module- or session-scoped fixture) that
+    the code swallowed: the per-test check never saw them, so the session fails on them."""
+    if P8AUDIT.refused and session.exitstatus == 0:
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
+
+
+def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
+    if P8AUDIT.refused:
+        terminalreporter.write_line(
+            "p8-audit-ci: P8-origin paths opened outside any test (collection or a module or "
+            "session fixture), without GRIMSTRADE_P8_REPRODUCE: " + "; ".join(P8AUDIT.refused),
+            red=True,
+        )
+
+
 @pytest.fixture
 def p8audit() -> ModuleType:
     """The installed open-audit module (for tests of the hook itself)."""

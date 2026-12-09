@@ -116,6 +116,62 @@ def test_swallowed_refusal_is_recorded(tmp_path: Path, p8audit: ModuleType) -> N
     assert got == ["R76-J2-001.npz (built from R76)"]
 
 
+def test_dotdot_and_symlinks_inside_the_root_refused(
+    tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A P8 path reached by `..` from outside the root, by a relative path, or through a symlink
+    inside the root (to a P8 folder or a P8-built file) is refused like the path itself."""
+    root = tmp_path / "cache"
+    raw = _make(root / "<P8V>" / "x.csv", monkeypatch, "W53")
+    built = _make(root / "tally-6" / "W63-J-001.npz", monkeypatch, "W63")
+    (root / "alias").symlink_to(raw.parent)
+    (root / "plain.npz").symlink_to(built)
+    (tmp_path / "out").mkdir()
+    monkeypatch.chdir(tmp_path / "out")
+    paths: list[str | Path] = [
+        str(tmp_path / "out" / ".." / "cache" / "tally-6" / "W63-J-001.npz"),
+        "../cache/tally-6/W63-J-001.npz",
+        root / "alias" / "x.csv",
+        root / "plain.npz",
+    ]
+    with p8audit.watching(root), p8audit.expected() as got:
+        for p in paths:
+            with pytest.raises(p8audit.P8AuditError):
+                open(p).close()  # noqa: SIM115
+        with pytest.raises(p8audit.P8AuditError):
+            os.listdir(root / "alias")
+    assert got == [
+        "W63-J-001.npz (built from W63)",
+        "W63-J-001.npz (built from W63)",
+        "<P8 copies> (raw P8 copies)",
+        "W63-J-001.npz (built from W63)",
+        "<P8 copies> (raw P8 copies)",
+    ]
+
+
+def test_refusal_outside_every_test_fails_the_session(tmp_path: Path) -> None:
+    """A refusal swallowed in a module-scoped fixture (outside the per-test window) still fails
+    the session (conftest's `pytest_sessionfinish`)."""
+    (tmp_path / "test_x.py").write_text(
+        "import contextlib\nimport pytest\n\n"
+        "@pytest.fixture(scope='module', autouse=True)\n"
+        "def swallow():\n"
+        "    with contextlib.suppress(Exception):\n"
+        "        open('<P8>/x.csv')\n\n"
+        "def test_ok():\n    pass\n"
+    )
+    env = {k: v for k, v in os.environ.items() if k != ENV and not k.startswith("PYTEST_")}
+    env["PYTHONPATH"] = str(REPO / "tests")
+    out = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "conftest",
+         str(tmp_path / "test_x.py")],
+        cwd=tmp_path, env=env, capture_output=True, text=True, check=False, timeout=300,
+    )  # fmt: skip
+    assert out.returncode == 1, out.stdout[-2000:]
+    assert "1 passed" in out.stdout
+    assert "outside any test" in out.stdout and "<P8 copies>" in out.stdout
+
+
 def test_other_paths_pass(tmp_path: Path, p8audit: ModuleType) -> None:
     """Open files pass under the watched root; P8-like names outside every watched root are not
     tested at all (a test's own temporary files)."""

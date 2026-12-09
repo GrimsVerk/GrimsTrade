@@ -38,9 +38,19 @@ nothing re-scored, no count change, no download.
   install, never inside the hook.
 - **Messages and the record** never name a private folder, a series or the machine: raw copies
   show as `<P8 copies>`, a built file by its file name only; the traceback names the reader.
-- **Limit.** A bare file name opened relative to a directory descriptor (`dir_fd`, as
+- **Path forms** (review, 2026-12-09): `str`, `bytes` and `pathlib` paths, relative paths, `.`,
+  `//`, and a `..` that leads into the root from outside it are normalised before the root test; a
+  symlink inside the root (to a P8 folder or a P8-built file) is tested by its target (`realpath`,
+  paid only by paths under the root). Case variants of P8 names are other (missing) paths on this
+  file system; the cache holds none and no symlinks (checked, counts only).
+- **Session end.** A refusal swallowed outside every test's window (collection, a module- or
+  session-scoped fixture) fails the session (`pytest_sessionfinish`) and is listed in the summary.
+- **Limits.** A bare file name opened relative to a directory descriptor (`dir_fd`, as
   `shutil.rmtree` and `os.fwalk` do) is taken relative to the working directory; no reader in
-  research/lib opens that way.
+  research/lib opens that way. A symlink outside the root that points into it is not followed
+  (`realpath` on every open would cost about 10 microseconds each). Files opened by native code
+  without Python's `open` (pyarrow, polars) raise no audit event; every P8-origin file in the cache
+  is `.csv`, `.json`, `.html`, `.txt` or `.npz`, all read through Python's `open`.
 
 ## Where it runs
 
@@ -100,6 +110,10 @@ Operational note: a fresh lane worktree also needs the gitignored `research/macr
   opens or listings under the cache root, none of them P8-origin**: the session hook was
   exercised on the real cache and never had to refuse.
 - No test needed a flag; no reproduction test was changed.
+- Review timing (same desktop, one process each, back to back): the full suite took 251.2 s with
+  the hook and 252.9 s with the install skipped (scratch switch, not committed): no measurable
+  cost. Per call: about 0.2-0.3 microseconds for a path outside the root, 0.8 for a relative one,
+  about 11 under the root (now including `realpath`).
 
 So nothing in the test suite reads P8 copies or P8-built caches today, and from now on a test
 that does fails at once.

@@ -91,6 +91,17 @@ def _redact(rel: str, why: str) -> str:
     return parts[-1] if parts else rel
 
 
+_UP, _DOT, _DOUBLE = os.sep + "..", os.sep + "." + os.sep, os.sep + os.sep
+
+
+def _under(s: str) -> str | None:
+    """`s` (absolute) relative to the watched root it lies under, normalised; None if none."""
+    if not s.startswith(_roots):
+        return None
+    s = os.path.normpath(s)
+    return next((s[len(r) :] for r in _roots if s.startswith(r)), None)
+
+
 def check(path: object) -> None:
     """Raise `P8AuditError` if `path` (as an audited call got it) is a P8-origin path under a
     watched root, or holds the `<P8` placeholder in a path with a folder, and the reproduction
@@ -108,20 +119,24 @@ def check(path: object) -> None:
     placeholder = PLACEHOLDER in s and os.sep in s
     if not s.startswith(os.sep):
         s = os.path.join(os.getcwd(), s)
-    if s.startswith(_roots):
+    if _UP in s or _DOT in s or _DOUBLE in s:  # `x/../cache/...` may lead into the root
         s = os.path.normpath(s)
-        rel = next((s[len(r) :] for r in _roots if s.startswith(r)), None)
-        if rel is None:  # `..` led out of the root
-            if not placeholder:
-                return
-            rel = s
-    elif placeholder:
+    rel = _under(s)
+    inside = rel is not None
+    if rel is None:
+        if not placeholder:
+            return
         rel = os.path.normpath(s)
-    else:
-        return
     snaps = _snaps
     assert snaps is not None
     why = snaps.p8_origin(rel)
+    if why is None and inside:
+        # A symlink inside the root (to a P8 folder or a P8-built file) is tested by its target.
+        # Only paths under the root pay for `realpath`; a link from outside the root into it is
+        # not followed (the cache holds no links).
+        real = os.path.realpath(s)
+        if real != s and (r := _under(real)) is not None and (why := snaps.p8_origin(r)):
+            rel = r
     if why is None:
         return
     named = snaps.p8_reproduce()
