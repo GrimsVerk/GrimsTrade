@@ -877,6 +877,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   P10's indices by public names (`snaps.new_input` / `old_input`, whole names). Re-runs equal (labels only). No number changed.
   - CoS: 55 `[guard.existing]` line entries no longer match the tree (list in the lane's hand-back); drop them.
   - Stage 3 (#538): the `research/ideas.md` idea key, the `moments.jsonl` row, the register rows, then the rest of the note.
+- DONE combine-xc-1 (PR #566; `research/combine-xc-1.md`; post hoc, descriptive, no gate, nothing counted): the combination of
+  the failed open country-panel doses W121, W126, W127 and W128 is not clearly stronger than the best single dose. Primary (18
+  developed markets, 2003-2022, equal-weight): t +2.23 against the best single +1.75, rank 1 of 41, but inside the shared-phase
+  null (3.9% tail, 95% abs q 2.59): "adds, but not beyond noise". The expanding-window combination (t +0.00) and both
+  combinations on the wider 43-market frame without W121 (t -0.93, -0.43, wrong sign) show nothing. "No signal" stays the better
+  reading. Implied IR 0.22 (95% upper 0.38, below the 0.53 four components at the tally IR95 0.249 would give).
+  WIDER (low value, lead's call): a pre-registered combination on future years is not worth a card now (power far below 0.70 on
+  about 18 markets x 5 years). DEEPER (optional): add the EC confidence doses (W114 / R114 / W117) on a European frame.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
