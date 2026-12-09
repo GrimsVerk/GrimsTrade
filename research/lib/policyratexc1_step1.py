@@ -37,6 +37,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from policyratexc1_fetch import base  # noqa: E402
+from snaps import DW3_JKP_PIN  # noqa: E402
 
 MECHANISMS = 148
 Z = NormalDist().inv_cdf(1 - 0.10 / MECHANISMS)
@@ -115,7 +116,7 @@ EURO = {
     "ltu": "2015-01",
     "hrv": "2023-01",
 }
-JKP_FILE = "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
+JKP_FILE = DW3_JKP_PIN + "/all_countries_mkt_monthly_vw_cap.zip"
 
 
 def mi(s: str) -> int:
