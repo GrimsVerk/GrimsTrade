@@ -30,7 +30,11 @@ No new gate, no re-score, **no count change**. Code: `research/lib/gpcure1_fetch
 `research/results/gate-power-cure-1.json`; tests `tests/test_gpcure1.py`, `tests/test_p8guard.py`.
 Download: one file, 579,372 bytes, `<cache>/gate-power-cure-1/phil/2026-12-09/` (manifest line
 with sha256). The source is open (P6 ruled open 2026-12-08); its files are never committed;
-robots.txt allows the path; the request used a generic User-Agent.
+robots.txt allows the path (copy of 2026-12-08, inputs-wide-1: `www.philadelphiafed.org`
+disallows `/api/`, error pages and search only); the site's terms, as quoted by money-growth-1:
+"The content provided on this website may be used for informational, educational, and research
+purposes only", no clause on scripts. Same host and file path as the RTDS files fetched under
+`snaps.PHILLY_RTDSM_PIN` (wide-59, wide-61, dose-rebuild-1). The request used a generic User-Agent.
 
 ## 1. W82 on the open copy (card step 1)
 

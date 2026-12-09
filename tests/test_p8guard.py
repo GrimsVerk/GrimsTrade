@@ -278,14 +278,33 @@ def test_bond_dir_loader_refuses(tmp_path: Path) -> None:
 def test_gate_power_2_draws_of_untouched_rows_need_their_gate(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """gate-power-cure-1: gate-power-2's W58 / W91 / W98 / W108 / W82 draws pass only when the
-    flag names that gate."""
+    """gate-power-cure-1: a gate-power-2 draw passes only when the flag names its own gate."""
     f = "gate-power-2/draws-b-v2/W108-000.npz"
     monkeypatch.setenv(ENV, "W58")
     with pytest.raises(snaps.P8QuarantineError):
         snaps.p8_guard(f)
     monkeypatch.setenv(ENV, "W108")
     assert snaps.p8_guard(f) == Path(f)
+
+
+@pytest.mark.parametrize("gid", (*snaps.GP2_HELD, *snaps.GP2_UNTOUCHED_P8_RUN))
+def test_every_listed_gate_power_2_row_needs_its_flag(
+    gid: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """gate-power-cure-1: every GP2_HELD / GP2_UNTOUCHED_P8_RUN id's gate-power-2 draws and design
+    are refused without the flag and pass with it; its caches outside gate-power-2 pass."""
+    inside = (f"gate-power-2/draws-b-v2/{gid}-000.npz", f"gate-power-2/{gid}")
+    monkeypatch.delenv(ENV, raising=False)
+    for f in inside:
+        with pytest.raises(snaps.P8QuarantineError):
+            snaps.p8_guard(f)
+    for f in (f"tally-5/A-{gid}.npz", f"panel-power-1/{gid}-PS-003.npz"):
+        assert snaps.p8_guard(f) == Path(f)
+    with pytest.raises(snaps.P8QuarantineError):
+        importlib.import_module("gatepower2").load(gid)
+    monkeypatch.setenv(ENV, gid)
+    for f in inside:
+        assert snaps.p8_guard(f) == Path(f)
 
 
 def test_every_held_gate_power_row_is_refused_in_gate_power_2() -> None:
