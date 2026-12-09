@@ -837,6 +837,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
+  mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
+  (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
+  1 invest-rate-xc (JST iy, W48's; 0.77 at IR 0.3), 2 trilemma-shock-xc (JST instrument; sign to fix; 0.77),
+  3 noncore-xc (W99's; 0.44), 4 policy-rate-xc (BIS, fed-hiking's; 0.36), 5-7 bond-supply-xc, crisis-premium-xc,
+  oil-diffusion-xc (0.05-0.15). Follow-ups: lead rules condition 3 and each counting; BIS full policy-rate
+  fetch (about 40 banks) would roughly double rank 4's N_eff. No gate, one note row.
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
   folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
   or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
