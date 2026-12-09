@@ -6,9 +6,15 @@ Each test module also starts from the live universe: research code (research/lib
 extra symbols in the in-process `grimstrade.data.UNIVERSE` when imported, and without the reset
 below that registration leaked into every later test module, so the runner tests fetched 33
 symbols instead of six (main red since 2026-11-26).
+
+Every session also runs under the P8 open audit (research/lib/p8audit.py, p8-audit-ci): a test
+that opens or lists a P8-origin path without GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it
+fails, even when the code swallows the error. CI included (it has no P8 copies: the hook then
+watches only the `<P8` placeholder paths and the roots a test adds).
 """
 
 import hashlib
+import importlib.util
 import os
 import socket
 import subprocess
@@ -16,6 +22,7 @@ import sys
 from collections.abc import Callable, Iterator, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -27,6 +34,61 @@ _LIVE_UNIVERSE = dict(data.UNIVERSE)
 _RESEARCH = str(Path(__file__).resolve().parents[1] / "research") + os.sep
 
 _LOOPBACK = frozenset({"127.0.0.1", "::1", "localhost"})
+
+
+def _load_p8audit() -> ModuleType:
+    """research/lib/p8audit.py, kept out of sys.modules: `_forget_research` cannot unload it and a
+    test's own import of p8audit gets a separate copy, while this one holds the installed hook."""
+    spec = importlib.util.spec_from_file_location(
+        "_conftest_p8audit", Path(__file__).resolve().parents[1] / "research" / "lib" / "p8audit.py"
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# Installed when conftest loads, before any test module is collected or imports research code.
+P8AUDIT = _load_p8audit()
+P8AUDIT.install()
+
+
+@pytest.fixture(autouse=True)
+def p8_open_audit() -> Iterator[None]:
+    """Fail the test if the open-audit hook refused a P8-origin path during it, even if the code
+    under test caught the error (p8-audit-ci)."""
+    n = len(P8AUDIT.refused)
+    yield
+    new = list(P8AUDIT.refused[n:])
+    if new:
+        del P8AUDIT.refused[n:]
+        pytest.fail(
+            "opened P8-origin paths without GRIMSTRADE_P8_REPRODUCE (p8-audit-ci): "
+            + "; ".join(new),
+            pytrace=False,
+        )
+
+
+def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
+    """Refusals outside every test's window (collection, a module- or session-scoped fixture) that
+    the code swallowed: the per-test check never saw them, so the session fails on them."""
+    if P8AUDIT.refused and session.exitstatus == 0:
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
+
+
+def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
+    if P8AUDIT.refused:
+        terminalreporter.write_line(
+            "p8-audit-ci: P8-origin paths opened outside any test (collection or a module or "
+            "session fixture), without GRIMSTRADE_P8_REPRODUCE: " + "; ".join(P8AUDIT.refused),
+            red=True,
+        )
+
+
+@pytest.fixture
+def p8audit() -> ModuleType:
+    """The installed open-audit module (for tests of the hook itself)."""
+    return P8AUDIT
 
 
 def pytest_configure(config: pytest.Config) -> None:

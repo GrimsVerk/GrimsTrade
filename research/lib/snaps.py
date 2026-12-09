@@ -128,6 +128,22 @@ P8_READERS: dict[str, frozenset[str]] = {
     "jstcreditsmooth1": frozenset(),
     "smoothscreen1_run": frozenset(),
 }
+# Gates whose own readers read raw P8 copies under their own id (`p8_guard(path, "W53")`); kept
+# in step with the call sites by tests/test_p8audit.py.
+P8_DIRECT_GATES = frozenset(
+    ("R36", "R99", "W48", "W50", "W51", "W53", "W54", "W55", "W58", "W80", "W81", "W100", "W108")
+)
+
+
+def p8_allowed(why: str) -> frozenset[str]:
+    """The gate ids a reproduction flag may name to read a P8-origin path of kind `why` (what
+    `p8_origin` returned): the gate itself for a draw or design built from P8 data; for raw P8
+    copies, every gate that reads them through a guarded reader (`P8_DIRECT_GATES` and every
+    `P8_READERS` set). The open-audit hook (p8audit.py, p8-audit-ci) sees only the path, not the
+    reader, so it allows this union; `p8_guard` at the reader stays the narrow check."""
+    if why != "raw":
+        return frozenset((why,))
+    return P8_DIRECT_GATES.union(*P8_READERS.values())
 
 
 class P8QuarantineError(RuntimeError):
