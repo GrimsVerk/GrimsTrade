@@ -33,7 +33,7 @@ have passed a realistic effect, and what does that say about the record of no ga
 - **Not re-runnable**, listed with the reason, never estimated by another route in the main
   table: statistics that are not that regression (cross-sectional window ranks, HC1 season
   tests, permutation-of-years tests, event counts), inputs not in the cache (or on a private /
-  quarantined id the rules forbid reading for new work: P8 FRED/ALFRED-origin folders are
+  quarantined id the rules forbid reading for new work: P8-origin folders (the retired macro data host) are
   "kept, not used"; P0 held price bars are reproduction-only, which this lane is, so allowed),
   code that no longer runs, and gates whose captured t misses the record by more than 0.05.
 

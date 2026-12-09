@@ -222,7 +222,7 @@ RECORD_FIX: dict[str, tuple[float | None, int | None]] = {}
 
 
 def records() -> dict[str, Rec]:
-    raw = json.loads((HERE / "gatepower2_records.json").read_text())
+    raw = json.loads((RESULTS / "gate-power-2-records.json").read_text())
     out = {}
     for gid, (lane, t, sg) in raw.items():
         t, sg = RECORD_FIX.get(gid, (t, sg))

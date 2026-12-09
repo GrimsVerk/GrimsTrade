@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import gatepower2 as gp  # noqa: E402
+gp: Any = importlib.import_module("gatepower2")
 
 
 def test_split_columns_partition_dummies() -> None:

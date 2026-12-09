@@ -7,10 +7,12 @@ table that `research/gate-power.md` (2026-11-19) planned and was cut off from af
 no verdict or count change, nothing adopted**. No download (0 bytes, no network: sockets blocked
 in-process); per-draw summaries in the local cache (`gate-power-2/`).
 
-- Card [`cards/gate-power-2.md`](cards/gate-power-2.md), pushed before any number (b4960719).
+- Card [`cards/gate-power-2.md`](cards/gate-power-2.md), pushed before any number (b4960719). One
+  wording fix after the runs: the card had named the retired macro data host behind P8 in plain
+  words (owner data rule 3); it now says "P8-origin folders" (the guard test caught it).
 - Code: `research/lib/gatepower2_capture.py` (runs a gate module as `__main__` with the shared fits
   wrapped), `research/lib/gatepower2.py` (record match, adapter, draws, report),
-  `research/lib/gatepower2_records.json` (record t and predicted side per gate, read from
+  `research/results/gate-power-2-records.json` (record t and predicted side per gate, read from
   `gate-null.md`, hand-corrected where the automatic reading took the wrong number; the
   corrections are listed in the script that wrote it, see "Checks"); offline tests
   `tests/test_gatepower2.py` (13).
