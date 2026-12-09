@@ -13,9 +13,10 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   order. One-off exception to the append-only `research/tries.md`: the 141 rows whose key the
   record keeps as an id show that id (Variant, and Idea for a listed idea), every other character
   unchanged, pinned by line and hash before and after (`redactions.LOG_ROWS`); a cleaned row keeps
-  its old register id, so N does not move. No later stage: a new name found later is reworded in
-  new rows; the guard's key check (substring matcher) fails on it first. Counts and the held-commit
-  steps in `research/register-redact-3.md`.
+  its old register id, so N does not move. Ruled the last stage: a new row naming a private source
+  fails the guard's key check (substring matcher) before it is pushed and is reworded; a source
+  ruled private later is a CoS call. Counts and the held-commit steps in
+  `research/register-redact-3.md`.
 - 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
   summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
   re-tested only if its card shows, computed and pushed before any outcome number (commit order
