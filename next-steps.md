@@ -863,6 +863,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   lead's ruling; unseen part 0.60), credit-spread-uk-long 0.72 (fails at c 3.40), consol-slope-long 0.80 (F2). Record
   `research/ideas-hunt-9.md`. Follow-ups: step-1 lane for xtsmom-uk-long (F1 accepted; read Geczy and Samonov for the unseen span, then
   dose-only power with #575's helper); step-1 for short-rate-uk-long (splice months and the usury cap of the short rate).
+- DONE power-scale-recompute-1 (PR #578; post hoc, counts unchanged): gate-power-2 / -3 / custody IR columns were
+  already on the pooled per-period scale (code: mean t shift / sqrt(years of DK periods)); dated notes in the three
+  records. 67 kept rows rebuilt (20,000 shared-phase draws each, all reproduce): at pooled IR 0.30 median power 36.5%
+  (old kill-only rule) -> 15.9% at the bar 3.209 -> 5.0% against each design's own real-null critical value
+  (median 3.99, above the bar in 60 of 67); IR 0.15: 20.2 / 5.2 / 1.2%. On the lower of the mean-t and direct-Sharpe
+  readings (lead's note under R1, now in DECISIONS): 12.8% / 2.6% at IR 0.30, 4.1% / 0.7% at 0.15. Re-read notes (pooled analytic at IR 0.30):
+  W125 0.558, W126 0.058, W128 0.469, carbon-xc-1 0.036 (0.088 simulated); trilemma, top-share, turnover and
+  country-risk stops hold. SUMMARY power bullet: result plus the short-panel DK t sentence (R1 (d)).
+  Lead's rulings at review: W125 / W126 re-read notes only (no re-statement), CX1 does NOT run (pooled bar not
+  met), the 10 code-gate-refused rows stay out until a held-rows rebuild gives an open dose. Follow-ups: finer r grid for W41 / W40 / W18; R1's synthetic floor
+  (`powercalib1.design_power`, on main) beside c_own. The R1 note (per-year Sharpe, uneven designs) is CoS-confirmed (message labelled 23:20 UTC).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
