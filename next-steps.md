@@ -850,7 +850,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 tax-wedge-xc-1: card and dose-side step 1 (coverage, N_eff, power; no return read) for the tax-wedge country panel with an alternative corporate-rate source; branch tax-wedge-xc-1
+- DONE tax-wedge-xc-1 step 1 (PR #562; `research/tax-wedge-xc-1-step1.md`, card `research/cards/tax-wedge-xc-1.md`):
+  ideas-hunt-7 rank 3 on the Tax Foundation corporate rate dataset (open: CC BY-NC 4.0 by its copyright notice; eight
+  editions 2019-2026 via the GitHub API). Dose side only, no return read: 90 JKP markets, three-year rate change,
+  N_eff 640 whole panel / 378 untouched leg (return years 1984-2002 and 2019-2024), power 0.31 / 0.99 at IR 0.15 / 0.30
+  on the untouched leg (event-count check 0.18 / 0.92). Weak theory: a corporate rate is not Sialm's investor-level wedge;
+  the card tests a corporate-tax risk wedge (b > 0); Wang and Macy (2021) point the other way. Prior about 4%.
+  - Lead decides: counting (new by the lane, or under W124: re-test guard passes) and go / no go for gate TW1.
+  - CoS: confirm the open reading of the Tax Foundation dataset. WIDER: OECD dividend-income rate (hand download) for
+    the combined wedge.
 - DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
