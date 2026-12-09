@@ -2137,3 +2137,56 @@ A row says **pass (kill-only)** only for the nine kill-only passes, all killed.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | R123, replication of W123 (news-pessimism-rep-1, `cards/news-pessimism-rep-1.md`; W123's design frozen on the sessions after its last gate row, 1936-05-19 .. 1963, same American Stories counts and P20 list (a published general-purpose negative-word dictionary); only change the floor, 2 financial articles and 200 tokens a session, fixed from counts only; 7,238 sessions; one gate under W123's mechanism, no new mechanism; no count section) | k = 25..103 sessions (odd), earlier dose only (40; SD 1.12, 8% with abs(t) >= 2, median -0.19, 5-95% -1.61..+1.44) | not used (earlier only) | b +0.07 bp per SD, NW t +0.07 (predicted < 0), rank 24 of 41 | no: misses all three conditions; **W123 dead**, killed by its replication (bridge: W123's own span at the new floor t -2.38, so the years, not the floor, make the gap) |
+
+## Count after summary-31 (2026-12-09; on `main` 493e9ba6 after #495, #485, #501, #508, #506, #509, #489, #504, #510, #505; reconciliation only, no new gate or try)
+
+Recounted with `research/lib/ledgerconsistency1.py` (#466, extended by ledger-consistency-2,
+#506) on this branch: **148 mechanisms, 30 tested by a strategy, 128 gates, ten kill-only
+passes**, as the brief expected. The script lists no gate with a `tries.md` row but no
+`gate-null.md` entry. It lists one row that looks like a gate row but has no id it can read:
+W117's frozen row "EI1 (W number by the lead; ...", which ledger-consistency-2 leaves unparsed
+on purpose; W117 has its entry. Two gates landed since summary-30, each with its own one-row
+table above (W123, #495; R123, #504); neither has a count section, so this section counts them.
+Classifications are the lead's calls as written in each PR's record (Desktop lead 2026-12-07,
+reversible by the owner). Anchor: "Count after summary-30" (147 mechanisms, 30 tested by a
+strategy, 126 gates, nine kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #494 (summary-30) | after W124; count after summary-30 | 147 | 30 | 126 |
+| W123 | #495 (news-pessimism-day-1) | new mechanism (daily news-tone price pressure); kill-only pass, killed by R123 | 148 | 30 | 127 |
+| R123 | #504 (news-pessimism-rep-1) | replication of W123 under W123's mechanism, one gate; fails, W123 dead | 148 | 30 | 128 |
+| others | #485, #489, #490, #496, #501, #505, #506, #508, #509, #510 | counts unchanged (#489 gate-power-2 and #490 / #505 tally-7 / tally-8 are descriptive power and tally lanes, no gate; #510 ideas-triage-3 a reading lane, no card; #508 a data-source note; #485, #496, #501, #506, #509 engineering) | 148 | 30 | 128 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 128 gates; ten kill-only passes (W32,
+W36, W45, W53, W73, W99, W111, W114, W117, W123), all ten killed by their replications (R32,
+R36, R45, R53, R73, R99, R111, R114, R117, R123); family bar p < 0.10 / 148 = 0.00068
+(0.000676; mechanism-bar z 3.20, 3.205).** Gate ids W42, W52, W67, W92 and W94 are unused;
+W119 is held for fraud-revelation-1 (#477, open, not on `main`; its own record says it fails).
+
+Mechanism list, change since summary-30: +1, the lead's call: daily news-tone price pressure
+(W123; R123 under it). No mechanism tested by a strategy was added.
+
+Re-test rule for dead mechanisms (lead's rule after ideas-triage-3, #510, confirmed by the CoS;
+no gate has used it yet): a dead mechanism may be re-tested only if the card shows, computed and
+pushed before any outcome, power at IR 0.30 of at least 0.70 and at least twice its best earlier
+gate's; it counts +1 gate in N whatever it finds, and a pass is only kill-only and needs its own
+replication. Full wording (every earlier gate of the mechanism at the same IR, commit order as proof,
+replication on untouched data): `docs/DECISIONS.md`, 2026-12-09.
+
+N for a new pick: `BAR.md` regenerated on this branch (`uv run python -m grimstrade.register`,
+`register2.py estimate`, then the register again, on the remotes as fetched at the start of the
+lane): **N 1,761** (1,195 selectable rows, 9 search rows at their stated N 554, 12 live), N_eff
+798 at measured rho 0.55, **pick-bar z 4.84**, unchanged (5,863 distinct tries; the new rows are
+gate and `note` rows, none selectable).
+
+## Verdict table rows after summary-31 (W123 and R123)
+
+Appended to "Verdict table after summary-30" (that table and the one-row tables above stay as
+written); with them the verdict tables list all 128 gates. A row says **pass (kill-only)** only
+for a kill-only pass.
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W123 `news-pessimism-day` (news-pessimism-day-1, card label W-new; counted as a new mechanism, daily news-tone price pressure (Tetlock's daily channel), lead's call: not W34's monthly single-word panic share; +1 gate, +1 mechanism; count section by summary-31; daily P20 (a published general-purpose negative-word dictionary) negative-word share of keyword-filtered financial articles in American Stories, word counts only, no language model) | k = 25..103 sessions (odd), earlier dose only (40, gating) | not used (earlier only) | b -8.15 bp per SD, NW t -2.11 (predicted < 0), rank 2 of 41; 2,525 sessions 1927-05..1936-05: **pass (kill-only)** | killed by its replication R123 (#504: t +0.07, rank 24 of 41); fragile anyway (t just past -2, rank exactly 2, one placebo at -2.54; the score loads on the last five returns) |
+| R123, replication of W123 (news-pessimism-rep-1, `cards/news-pessimism-rep-1.md`; W123's design frozen on the sessions after its last gate row, 1936-05-19..1963, same counts and word list; only change the floor, fixed from counts only; one gate under W123's mechanism, no new mechanism) | k = 25..103 sessions (odd), earlier dose only (40, gating) | not used (earlier only) | b +0.07 bp per SD, NW t +0.07 (predicted < 0), rank 24 of 41; 7,238 sessions | no: misses all three conditions; **W123 dead**, killed by its replication (W123's own span at the new floor t -2.38, so the years, not the floor, make the gap) |
