@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-from heldrebuild2 import coverage  # noqa: E402
+coverage = importlib.import_module("heldrebuild2").coverage
 
 
 def _to_ym(d: float) -> tuple[int, int]:
