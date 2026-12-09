@@ -35,6 +35,7 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
 
 import gzip
 import hashlib
+import json
 import re
 import subprocess
 import tomllib
@@ -363,3 +364,49 @@ def test_rules_catch_examples(tmp_path: Path) -> None:
     assert looks_like_bars('"Date"\t"Open"\t"High"\t"Low"\t"Close"')
     assert not looks_like_bars("source,idea,variant,start,sharpe,first_friday,micro_returns")
     assert not looks_like_bars("month,scans,articles,panic,crash,titles")
+
+
+def test_folded_names_match_lower_case_whole_words() -> None:
+    reg = {"guard": {"words": ["Acme Data"], "case_words": ["ZQX"], "patterns": [r"\bq\d{4}\b"]}}
+    plain, folded = name_patterns(reg), name_patterns(reg, fold=True)
+
+    def hit(pats: list[re.Pattern[str]], s: str) -> bool:
+        return any(p.search(s) for p in pats)
+
+    assert not hit(plain, "zqx rule, window 20") and hit(folded, "zqx rule, window 20")
+    assert hit(plain, "series Q1234") and hit(folded, "series Q1234")  # patterns fold everywhere
+    assert not hit(folded, "zqxy rule") and not hit(folded, "pre-zqx") and not hit(folded, "zqx_a")
+
+
+def test_every_register_line_and_every_research_key_is_checked(tmp_path: Path) -> None:
+    """A row's position does not matter (register-redact-2): the register has no start line, and
+    research keys are read from every row of the tree, as the record keeps them (lower case)."""
+    assert ledger.RESEARCH_REGISTER not in LOG_CHECKED_FROM
+    assert {ledger.RESEARCH_TRIES, ledger.RESEARCH_REGISTER} <= FOLDED
+    head = (
+        "| UTC time | Idea | Variant | Kind | Period | From | To | Sharpe | Return | MaxDD "
+        "| Turn |\n|---|---|---|---|---|---|---|---:|---:|---:|---:|\n"
+    )
+    rows = [
+        "| 2026-01-01 00:00 | idea a | ZQX rule, window 20 | note | - | - | - | - | - | - | - |",
+        "| 2026-01-02 00:00 | idea b | plain rule | note | - | - | - | - | - | - | - |",
+    ]
+    (tmp_path / "research" / "register").mkdir(parents=True)
+    (tmp_path / ledger.RESEARCH_TRIES).write_text(head + "\n".join(rows) + "\n")
+    reg_row = {"idea": "Idea C", "variant": "from Acme Data", "line": "| x |", "kind": "note"}
+    (tmp_path / ledger.RESEARCH_REGISTER).write_text(json.dumps(reg_row) + "\n")
+    (tmp_path / ledger.RESEARCH_IDEAS).write_text(
+        "| Idea | Status |\n|---|---|\n| zqx carry | tested |\n| calm-vol | new |\n"
+    )
+    keys = ledger.tree_research_keys(tmp_path)
+    assert keys[ledger.RESEARCH_TRIES][0] == ("idea a", "zqx rule, window 20")
+    reg = {"guard": {"words": ["Acme Data"], "case_words": ["ZQX"]}}
+    bad = named_keys(keys, name_patterns(reg, fold=True))
+    assert bad == [
+        f"{ledger.RESEARCH_TRIES} row 1",
+        f"{ledger.RESEARCH_REGISTER} row 1",
+        f"{ledger.RESEARCH_IDEAS} row 1",
+    ]
+    # An opaque id is what the record keeps for a listed key: not checked.
+    keys[ledger.RESEARCH_TRIES][0] = ("idea a", ledger.OPAQUE_PREFIX + "0" * 12)
+    assert f"{ledger.RESEARCH_TRIES} row 1" not in named_keys(keys, name_patterns(reg, fold=True))
