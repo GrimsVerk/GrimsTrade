@@ -3,8 +3,8 @@
 1. Coverage of the top 1% income share (WID group percentile p99p100, share series `s...`), per
    country: the fiscal-income series (`sfiinc`, tax data; the concept Toda and Walsh use for the
    US) and the pre-tax national income series (`sptinc992j`, adults, equal split; the
-   distributional national accounts). Source: the global inequality database's per-country bulk
-   files (source label TS1 in the public record), cached under
+   distributional national accounts). Source: the World Inequality Database's per-country bulk
+   files (wid.world; ruled open in `research/top-share-xc-1-step1.md`), cached under
    `<cache>/top-share-xc-1/2026-12-09/wid/` with a sha256 manifest; never committed.
 2. Gate rows of the long leg by presence of cells only (JST R6 `eq_tr`, `bill_rate`, `eq_dp`;
    `cpi` only for the house hyperinflation drop rule): outcome years T with the dose of T - L
