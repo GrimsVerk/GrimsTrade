@@ -2727,12 +2727,13 @@ live code versions (#166).
 
 ## Still open or running
 
-- Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
-  3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
-  scheduled run before it.
-- Open at the time of writing (2026-12-09, after #514): this summary (summary-31, #513); gates
-  W119 `fraud-revelation` (#477) and `invest-rate-xc-1` (#512); engineering #467, #483, #499,
-  #502, #507 and #511. #337-#510 and #514 are merged and folded, except
+- Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
+  5.2 h, longest 23.2 h, runner-health-1, #520): the 2026-12-08 slot started 2026-12-09 06:55 UTC
+  and passed, as did every scheduled run before it.
+- Open at the time of writing (2026-12-09, after #515): this summary (summary-32, #526); gate
+  W119 `fraud-revelation` (#477); step-1 lanes `turnover-xc-1` (#523), `turnover-us-long-1`
+  (#524) and `top-share-xc-1` (branch); tally and yardstick lanes #527, #528 and #529; CI health
+  #525; engineering #467, #483, #499, #502, #507, #522 and #530. #337-#521 are merged and folded, except
   #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
   #439, #445, #465 and #508 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
@@ -2776,8 +2777,16 @@ live code versions (#166).
   horizon-matched common r, a cross-calendar check E and an R114 adapter that re-scales per
   calendar (tally-8); adapters for the 19 own-statistic gates and the two-way W64 / R64, and a
   card line stating power at IR 0.15 and 0.30 (gate-power-2); browser items for an open gold
-  series and an issuer's terms (etf-open-alternatives-1). Done or dropped this run: R123 (W123
-  dead), the catch-up tally (tally-8); the
+  series and an issuer's terms (etf-open-alternatives-1); added by summary-32: adapters on the
+  row builders of W121 / W125 and W115, the 15 early own-statistic gates and rule (d) for W123 /
+  R123 (gate-power-3); whether a re-test guard states the simulated power beside the analytic
+  one (gate-power-3, the lead's call); the lead's F1 call on `demography-xc` (drop unless a
+  longer open age panel turns up); counting calls and source rulings for `top-share-xc` and
+  `turnover-xc` (ideas-hunt-4); 86 downloaded files kept only in old lane worktrees, to be held
+  or the worktrees kept (data-paths-2); the post-run checklist before #502 (runner-health-1).
+  Done or dropped this run: W125 and W126 (both dead), the horizon map, W125's entry and check E
+  across calendars (tally-9), gate-power-2's missing rows (gate-power-3), `demography-xc`
+  (stopped at step 1), R123 (W123 dead), the catch-up tally (tally-8); the
   joint-resampling null for the P1 bonds (#456), W100's H.8 cell (#454), the EC confidence
   gate (#461), the TANKAN fetch (#463), the Record of Policy Actions calendar (#460), the Lisbon
   coverage audit (parked, #450), `jkp-bar-1` (#458); R99 (W99
