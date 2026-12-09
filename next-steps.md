@@ -3543,6 +3543,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
   - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
 
+- IN PROGRESS 2026-12-09 p1-default-split-1: split the P1 sovereign pool by default status (p1-bonds-1 follow-up 3); step A first (does P1 carry dated default notes, counts only); branch p1-default-split-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
