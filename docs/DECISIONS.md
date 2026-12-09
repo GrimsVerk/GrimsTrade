@@ -12,6 +12,28 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   under it: `uv run python -I research/lib/p8audit.py <script> [args]`. The daily runner never
   loads it (no research import under `src/`; tested). Why: a static list of readers missed some
   (p8-slip-2, p8-slip-3); the hook makes every run its own proof. Record `research/p8-audit-ci.md`.
+- 2026-12-09 (CoS "prefer cure to withdrawal", lane `gate-power-cure-1`): **a held power row is
+  cured only when its open copy reproduces the recorded t (gap < 1e-10 on the same rows); W82
+  does not.** The Philadelphia Fed RTDS unemployment vintages are quarterly (the monthly file is
+  not served): W82's t +0.515 on 105 rows against +0.425 on 176. W82 stays held; the aggregates
+  of gate-power-custody stand as #550 holds them. A rebuilt row on a different open dose is a
+  new computation, not a cure: W82 and W90 stay held (lead's ruling). gate-power-2's cached
+  draws and designs of every held row, and of the untouched rows whose capture runs read P8
+  copies (W58, W91, W95, W98-W101, W108; their recorded figures stay in the aggregates),
+  are refused by `snaps.p8_guard` like W56's and W74's (`research/gate-power-cure-1.md`).
+- 2026-12-09 (CoS plan 14:25 UTC, lane `gate-power-custody`): **power rows built from P8-origin
+  reads after #406 are cured, held or withdrawn, and the aggregates are recomputed once over the
+  rest.** A run-time audit (each capture re-run from the code as it ran, every P8-origin open
+  blocked by an audit hook) decides whether a row read P8 on its own path. Such a row is cured
+  (rebuilt on the open copy, labelled with its source) when the open copy is on disk; held (out
+  of every aggregate, figures kept with a mark) when an open route exists but the copy is not on
+  disk; withdrawn (figures only in the private note) when no open route exists. gate-power-2 /
+  -3: 14 rows held, R36 withdrawn, none cured yet; aggregates recomputed over the kept 65 + 19
+  rows (`research/gate-power-custody.md`; W95, W99, W100 and W101 first held, found untouched at
+  review: their runs' P8 open was another gate's input). A row whose module run stops at another
+  gate's P8 read is rebuilt alone before it is held. "Before" is always the result files as
+  recorded. A cure lane that brings rows back states its own
+  before / after. No re-test guard use changes (W125 still qualifies).
 - 2026-12-09 (lane `bond-resource-1`, CoS rulings 2026-12-08 11:42 and 2026-12-09 08:55): **the
   bond family's publisher A rates switch to an open copy id by id, only after reproduction.**
   Publisher A (OECD) is open with attribution but downloaded by hand only, so its monthly
