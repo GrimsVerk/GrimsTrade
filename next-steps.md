@@ -850,7 +850,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 gate-power-custody: audit gate-power-2/-3 rows for P8-origin reads at run time, mark the aggregates provisional, cure on open copies or withdraw, recompute once; branch gate-power-custody
+- DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
+  `research/gate-power-custody.md`): run-time audit of the 32 listed gate-power rows; 13 untouched, 18 held
+  (P8 on the row's path, open copy not on disk), R36 withdrawn; gate-power-2's kept 61 rows median 43.1% at
+  r 1% (46.3% on 83), all 80 kept rows 40.0%; no re-test guard use changes. Follow-ups: cure W82 on the
+  Philadelphia Fed real-time unemployment vintages (on disk); cure the other held rows as open copies land
+  (publisher A, BEA, Board G.19 / G.17 / H.8 release archives, Philadelphia Fed monthly CPI, publisher B);
+  lead: should `snaps.p8_guard` refuse gate-power-2's cached draws of W58, W74, W91, W98, W108 as it does
+  W56's; remove the scratch checkouts `grimstrade-lanes/gpc-old-*` after merge.
 - DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
   (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
   (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve
