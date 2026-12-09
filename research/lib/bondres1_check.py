@@ -1,7 +1,7 @@
 """bond-resource-1: reproduction check of the bond family on publisher A's open copy.
 
-    uv run python -I research/lib/bondres1_check.py            # P8 side now; open side once the file exists
-    uv run python -I research/lib/bondres1_check.py W63 W66    # some gates only
+    uv run python -I research/lib/bondres1_check.py          # P8 side; open side once on disk
+    uv run python -I research/lib/bondres1_check.py W63 W66  # some gates only
 
 For each gate (W63, W66, W70, W74, W76, W78, R76) the gate t and row count are computed with the
 gate's own code (the setup lines of each module's `main`, up to `inflmemxc1.fit`) from the P8
@@ -88,13 +88,26 @@ def family_ids() -> list[str]:
     return [br.p8_id(p, c) for p in br.MEASURES for c in br.BOND_FAMILY]
 
 
+PUB_B = ("INTGST", "INTDSR")  # publisher B (P13) bill and discount rates, short_rate's fallbacks
+
+
+def drop_b(sid: str) -> lx.Series:
+    """p8v without publisher B: its bill and discount rates read as empty."""
+    return [] if sid.startswith(PUB_B) else ORIG_P8V(sid)
+
+
 def open_swap(root: Path) -> Callable[[str], lx.Series]:
     """p8v with every publisher A id the P8 vintage held replaced by the open series, cut at the
-    P8 copy's last month (ids the vintage lacked stay absent, so no source mix changes)."""
+    P8 copy's last month (ids the vintage lacked stay absent, so no source mix changes), and
+    publisher B empty: no P8 copy of a third-party series is read."""
     opened = br.load_open(root)
 
     def p8v(sid: str) -> lx.Series:
-        if sid in opened and sid in br._KEY.values() and ORIG_HAS(sid):
+        if sid.startswith(PUB_B):
+            return []
+        if sid in br._KEY.values() and ORIG_HAS(sid):
+            if sid not in opened:
+                raise KeyError(f"{sid}: in the P8 vintage but not in the open copy")
             last = ORIG_P8V(sid)[-1][0]
             return br.open_series(sid, root, last)
         return ORIG_P8V(sid)
@@ -252,13 +265,17 @@ def main() -> None:  # pragma: no cover - needs the cache
         print(s, flush=True)
         lines.append(s)
 
-    say(f"Open copy on disk: {'yes' if have_open else 'no'} (`{br.open_dir(Path('<cache root>'))}`).")
+    where = br.open_dir(Path("<cache root>"))
+    say(f"Open copy on disk: {'yes' if have_open else 'no'} (`{where}`).")
     say()
     say("## Gates")
     say()
-    say("| Gate | P8-origin input on the t path | recorded t, rows | t from P8 copy | rows "
-        "| recorded matched | t open copy | rows | gap | reproduces |")
-    say("|---|---|---|---:|---:|---|---:|---:|---:|---|")
+    say(
+        "| Gate | P8-origin input on the t path | recorded t, rows | t from P8 copy | rows "
+        "| recorded matched | t P8 without publisher B | gap | t open copy | rows | gap "
+        "| reproduces |"
+    )
+    say("|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---|")
     for g in gates:
         with reproducing(g):
             if g == "W74":
@@ -266,6 +283,11 @@ def main() -> None:  # pragma: no cover - needs the cache
                     b, t, n = GATES[g]()
             else:
                 b, t, n = GATES[g]()
+            nb = "-", "-"
+            if g != "W74":
+                with source(drop_b):
+                    _, tb, nbr = GATES[g]()
+                nb = f"{tb:+.12f} ({nbr})", f"{abs(tb - t):.2e}"
             cells = ["-", "-", "-", "-"]
             if have_open and g != "W74":
                 with source(open_swap(root)):
@@ -274,8 +296,10 @@ def main() -> None:  # pragma: no cover - needs the cache
             elif g == "W74":
                 cells = ["(no P8 read)", "-", "-", str(recorded_match(g, t, n))]
         _, rt, rn = RECORDED[g]
-        say(f"| {g} | {PATH[g]} | {rt:+.2f}, {rn} | {t:+.12f} | {n} | "
-            f"{recorded_match(g, t, n)} | " + " | ".join(cells) + " |")
+        say(
+            f"| {g} | {PATH[g]} | {rt:+.2f}, {rn} | {t:+.12f} | {n} | "
+            f"{recorded_match(g, t, n)} | {nb[0]} | {nb[1]} | " + " | ".join(cells) + " |"
+        )
     say()
     say("## Short-rate sources on the P8 side (spans, `long_x_build.short_rate`)")
     say()
@@ -299,8 +323,10 @@ def main() -> None:  # pragma: no cover - needs the cache
                     continue
                 last = p8[-1][0] if p8 else lx.LAST
                 k = compare(p8, [(d, v) for d, v in op if d <= last])
-                say(f"| {sid} | {k['both']} | {k['only_a']} | {k['only_b']} | {k['differ']} "
-                    f"| {k['max']:.4g} |")
+                say(
+                    f"| {sid} | {k['both']} | {k['only_a']} | {k['only_b']} | {k['differ']} "
+                    f"| {k['max']:.4g} |"
+                )
     if len(gates) == len(GATES):
         (RESULTS / "bond-resource-1.md").write_text("\n".join(lines) + "\n")
 
