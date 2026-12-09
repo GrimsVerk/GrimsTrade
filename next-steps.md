@@ -837,7 +837,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 turnover-xc-1: step 1 only (counting vs W9/W114, World Bank GFDD turnover source, power); branch turnover-xc-1
+- DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
+  outcome. Counting: new mechanism by the lane's reading (market liquidity premium), not W9's or W114's; lead to
+  rule. Under either dead mechanism the re-test guard fails (0.66 < 0.70). Source open: World Bank WDI
+  `CM.MKT.TRNR` (CC BY 4.0 on the series; archive vintages from 1998) instead of GFDD. Power on the dose only:
+  N_eff 169, P 0.08 / 0.66 / 1.00 at IR 0.15 / 0.30 / 0.50. Follow-ups: the lead's counting call; if new, a card
+  lane uses the outline in the record (first-published vintages, own-past and year demeaning, controls for own
+  past returns and volatility).
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
