@@ -85,6 +85,7 @@ DW3_ECB_PIN = "data-wide-3/ecb/2026-12-08"  # ECB speeches, EA-MPD
 DW3_CFTC_PIN = "data-wide-3/cftc/2026-12-08"  # CFTC disaggregated COT, futures only
 DW3_MOF_PIN = "data-wide-3/mof/2026-12-08"  # Japan MOF weekly portfolio flows
 DW3_BIS_PIN = "data-wide-3/bis/2026-12-08"  # BIS credit, debt service, credit gap, global liquidity
+P8R2_BIS_PIN = "p8-resource-2/bis/2026-12-09"  # BIS property prices (WS_SPP)
 # Other shared top-level folders pinned by date (eng-pins-2).
 PHILLY_SPF_PIN = "philly-spf/2026-11-19"  # Survey of Professional Forecasters (Dispersion_1.xlsx)
 FED_H41_PIN = "fed-ddp/h41-2026-11-19"  # Fed DDP H.4.1 release (H41.zip)

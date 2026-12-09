@@ -547,6 +547,7 @@ def load_w54() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - n
     """W54 `corp-credit`'s dose and rows (corp-credit-1, PR #258), rebuilt here from its cached
     P8 vintage files with hhcredit1's functions (corpcredit1.doses: Q<ISO2>NAM770A, as-known from
     2016Q2, lagged first vintage before), so this branch does not depend on #258."""
+    hc.p8r2.require_p8("corporate credit vintages")  # quarantined (p8-resource-2)
     folder = hc.cache() / CORP_CREDIT_P8V_PIN
     x = {}
     for c in hc.MARKETS:
@@ -554,6 +555,18 @@ def load_w54() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - n
         for f in sorted(folder.glob(f"Q{c}NAM770A_*.csv")):
             v.update(hc.parse_vintages(f.read_text()))
         x[c] = hc.dose_asknown(v, v.get(hc.FIRST_VINTAGE, {}), 0, hc.LAST_D)
+    dose = hc.demean(x)
+    rets, _ = hc.load_rets(0)
+    spec = hc.Spec()
+    return dose, hc.base_rows(hc.excess(rets), dose, spec), spec
+
+
+def load_w54_open() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - cache
+    """W54's design on the open BIS copy (p8-resource-2): one current vintage, so the dose is
+    the latest-vintage cell's (L = d - 2 for every d), not the gate's as-known dose."""
+    x = {
+        c: hc.dose_fixed(s, 0, hc.LAST_D) for c, s in hc.p8r2.load_open("corp", hc.MARKETS).items()
+    }
     dose = hc.demean(x)
     rets, _ = hc.load_rets(0)
     spec = hc.Spec()

@@ -33,7 +33,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatepower as gp  # noqa: E402
 import hhcredit1 as h  # noqa: E402
-from snaps import CORP_CREDIT_P8V_PIN  # noqa: E402
+import p8resource2 as p8r2  # noqa: E402
+from snaps import CORP_CREDIT_P8V_PIN, HOUSE_PRICE_P8V_PIN  # noqa: E402
 from wide25 import excess, null_stats, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -41,6 +42,11 @@ DRY = bool(os.environ.get("DRY"))
 FETCH = bool(os.environ.get("FETCH"))
 P8V_DIR = CORP_CREDIT_P8V_PIN
 SEED = 5454
+P8_FOLDERS = {
+    h.P8V_DIR: "household credit vintages",
+    CORP_CREDIT_P8V_PIN: "corporate credit vintages",
+    HOUSE_PRICE_P8V_PIN: "real house price vintages",
+}
 
 
 def sid(c: str) -> str:
@@ -73,6 +79,8 @@ def fetch() -> None:  # pragma: no cover - network
 def load_vintages(
     folder: str, sidf: Callable[[str], str]
 ) -> dict[str, dict[str, h.Series]]:  # pragma: no cover - needs the cache
+    """P8's dated vintages in `folder` (quarantined: reproduction flag only, p8-resource-2)."""
+    p8r2.require_p8(P8_FOLDERS[folder])
     out: dict[str, dict[str, h.Series]] = {}
     for c in h.MARKETS:
         v: dict[str, h.Series] = {}

@@ -37,6 +37,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
+import p8resource2 as p8r2  # noqa: E402
 from snaps import (  # noqa: E402
     DATA_LONG4_FRENCH_PIN,
     FRENCH_PIN,
@@ -376,6 +377,9 @@ def fetch() -> None:  # pragma: no cover - network
 
 
 def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs the cache
+    """P8's dated vintages (quarantined: only with GRIMSTRADE_P8_REPRODUCE naming a gate that
+    read them, p8-resource-2); new work reads `load_open`."""
+    p8r2.require_p8("household credit vintages")
     out: dict[str, dict[str, Series]] = {}
     for c in MARKETS:
         v: dict[str, Series] = {}
@@ -383,6 +387,12 @@ def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs
             v.update(parse_vintages(p.read_text()))
         out[c] = v
     return out
+
+
+def load_open() -> dict[str, Series]:  # pragma: no cover - needs the cache
+    """Household credit to GDP per market from the BIS total credit bulk file (open copy, one
+    current vintage; p8-resource-2). Cite the BIS."""
+    return p8r2.load_open("hh", MARKETS)
 
 
 def load_rets(block: int = 0) -> tuple[dict[str, dict[int, float]], dict[int, float]]:
