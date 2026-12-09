@@ -3517,6 +3517,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: Board G.19 release archive for W51 (save and read a real robots.txt of the Board's site first; the saved copy is a 404 page); Dallas Fed `<country>unemp.xls` for W73 / R73 (check coverage past 2013-06 first); BEA rebuilt rows when fetch-list item 3 lands.
   - LEAD: whether rebuilt rows ever enter an aggregate (kept out per gate-power-cure-1 ruling 1).
 
+- IN PROGRESS 2026-12-09 p1-railway-issuer-1: issuer-level private-credit pool from P1 railway debentures (equity-section files), card first, insurance checks as p1-bonds-1; branch p1-railway-issuer-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
