@@ -23,6 +23,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import bondres1  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_fetch as fx  # noqa: E402
 import p8sub  # noqa: E402
@@ -42,7 +43,10 @@ def p8v(sid: str) -> Series:
     vintage's last observation (`p8sub.COPY_LAST`); the third-party ones, G.5 monthly German mark
     rate (P8 copy) and spliced monthly WTI spot price (P8 copy)
     still read the retired P8 file (kept, not used for new work)
-    (research/p8-resource-1.md)."""
+    (research/p8-resource-1.md). Publisher A's monthly rates switch to the hand-downloaded open
+    copy id by id once their gates reproduce (`bondres1.SWITCHED`, research/bond-resource-1.md)."""
+    if bondres1.switched(sid):
+        return bondres1.open_series(sid, root(), bondres1.SWITCHED[sid])
     if sid in p8sub.COPY_LAST["data-long-3"]:
         return lx.parse_p8v(p8sub.copy_text("data-long-3", sid, root()))
     p = root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}/{sid}.csv")
@@ -54,7 +58,7 @@ def p8v(sid: str) -> Series:
 
 
 def has(sid: str) -> bool:
-    if sid in p8sub.COPY_LAST["data-long-3"]:
+    if bondres1.switched(sid) or sid in p8sub.COPY_LAST["data-long-3"]:
         return True
     return (root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}/{sid}.csv")).exists()
 
