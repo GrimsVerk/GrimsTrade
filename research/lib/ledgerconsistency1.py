@@ -18,6 +18,11 @@ What it recounts (`research/gate-null.md` is the only input for the counts):
 - Kill-only passes: gates whose own verdict in gate-null.md is a pass (table: "pass
   (kill-only)"; sections: the first verdict word after the gate's id).
 
+A gate's tries.md rows are found by the id the row carries (`row_gate_id`): the Variant cell
+starts with the gate id ("W123 (card label ...", "R114, ...", "gate W113 ..."), or with a short
+card label whose parenthesis opens with it ("PX1 (W121, ..."; ledger-consistency-2). Rows after
+`TRIES_CUTOFF` that look like a gate row must carry the id that way (`unparsed_gate_rows`).
+
     uv run python -I research/lib/ledgerconsistency1.py      # prints the audit tables
 
 Stdlib only; no data, no statistic.
@@ -46,6 +51,8 @@ PASS_WORDS = re.compile(
     r"\*\*pass(?:es)?\b|\bpass(?:es)? (?:the )?kill-only|\bpass \(kill-only\)|\bPASS\b"
     r"|\bkill-only pass\b|\bpass(?:es)? its kill-only"
 )
+# A verdict-table row's pass: "pass (kill-only)", or "kill-only PASS" (W123's row, #495).
+TABLE_PASS = re.compile(r"\bpass \(kill-only\)|\bkill-only PASS\b")
 FAIL_WORDS = re.compile(r"\*\*fails\b|\b[Ff]ails\b|\bFAIL\b|\bclean kill\b|\bfailed\b")
 # Records also say "dead" or "wrong sign" for a gate that failed.
 RECORD_FAIL = re.compile(FAIL_WORDS.pattern + r"|\bdead\b|\bwrong sign\b|\bmiss(?:es|ed)?\b")
@@ -228,7 +235,7 @@ def gate_null_verdict(g: Gate) -> str:
     """'pass' or 'fail' as gate-null.md states it for this gate."""
     if g.source == "table":
         rest = " | ".join(g.text.split(" | ")[1:])
-        return "pass" if "pass (kill-only)" in rest else "fail"
+        return "pass" if TABLE_PASS.search(rest) else "fail"
     if g.source == "step":
         return first_verdict(g.text, g.key)
     body = g.text.split("\n", 1)[1] if "\n" in g.text else ""
@@ -289,12 +296,11 @@ def unlisted_gates(gate_null: str, tries_md: str) -> list[tuple[str, int]]:
     row, no count heading, no recount-table step): (id, first tries line). Such a gate is missing
     from the recount and from every count stated in gate-null.md that predates its entry."""
     known = {g.key for g in gates(gate_null)}
-    pat = re.compile(r"^`?([WR]\d+[a-z]?)`?(?![\w-])(?! shown)")
     out: dict[str, int] = {}
     for i, _, c in tries_rows(tries_md):
-        m = pat.match(c[2]) if len(c) > 3 and c[3] != "robustness" else None
-        if m and m.group(1) not in known and m.group(1) not in out:
-            out[m.group(1)] = i
+        gid = row_gate_id(c[2]) if len(c) > 3 and c[3] != "robustness" else None
+        if gid and gid not in known and gid not in out:
+            out[gid] = i
     return list(out.items())
 
 
@@ -316,13 +322,89 @@ def tries_rows(tries_md: str) -> list[tuple[int, str, list[str]]]:
     ]
 
 
-def gate_rows(rows: list[tuple[int, str, list[str]]], key: str) -> list[tuple[int, str]]:
-    """The gate's own rows: Variant cell starting with its id, not a 'shown' cell."""
-    pat = re.compile(rf"^`?{re.escape(key)}`?(?![\w-])(?! shown)")
-    return [(i, line) for i, line, c in rows if len(c) > 2 and pat.match(c[2])]
-
-
 GATE_KINDS = ("screen", "note", "control")
+
+# Where the house formats put a gate row's id (ledger-consistency-2), first match wins:
+#   leading id      "W123 (card label W-new; ...", "R114, sentiment-eu-rep-1 ...", "`W80` ...",
+#                   also after the word gate: "gate W113 survey-mfg ...";
+#   label + paren   "PX1 (W121, card label W-new; ...": a short card label, then the gate id as
+#                   the FIRST token of the first parenthesis.
+# Only the first token of the parenthesis counts: "EI1 (W number by the lead; proposed under
+# W114's mechanism)" is W117's row, so the first id anywhere in the parenthesis (W114) would be
+# wrong; such a row has no parseable id. Not a gate row's id: "W44 shown: ..." (a shown cell)
+# and "R106-AK, ..." / "W114-AP, ..." (a suffixed run name).
+LEADING_ID = re.compile(r"^(?:gate )?`?([WR]\d+[a-z]?)`?(?![\w-])(?! shown)")
+LABEL_PAREN_ID = re.compile(r"^`?[A-Z][A-Za-z]{0,3}\d*[a-z]?`? \(`?([WR]\d+[a-z]?)`?(?![\w-])")
+
+
+def row_gate_id(variant: str) -> str | None:
+    """The gate id a tries row's Variant cell carries in a house format, else None."""
+    m = LEADING_ID.match(variant) or LABEL_PAREN_ID.match(variant)
+    return m.group(1) if m else None
+
+
+# A row that claims to be a gate row (for the new-row check): a gate-count or card-label marker
+# in its Variant, and no "not a try" / "not gating" / "no gate" disclaimer.
+GATE_MARKER = re.compile(
+    r"\+1 gate|card label|gate id|\b[WR] number\b|number given by the lead"
+    r"|lead's call: (?:new mechanism|under)\b|\breplication of [WR]\d+"
+)
+GATE_DISCLAIMER = re.compile(
+    r"not a try|not gating|not a gate|no gate\b|\bshown\b|^(?:methods|count note|superseding"
+    r"|pick|renumber|candidate|wide-\d+ (?:candidate|scoring))",
+    re.IGNORECASE,
+)
+
+
+def claims_gate(c: list[str]) -> bool:
+    """True if a dated row (its cells) looks like a gate's own row: kind screen/note/control,
+    a gate marker in the Variant and no disclaimer."""
+    return (
+        len(c) > 3
+        and c[3] in GATE_KINDS
+        and bool(GATE_MARKER.search(c[2]))
+        and not GATE_DISCLAIMER.search(c[2])
+    )
+
+
+# The last tries.md row on main when the gate-id convention was written down (2026-12-09,
+# ledger-consistency-2): (time, idea, start of the Variant). Rows after it are "new" and every
+# new row that claims to be a gate row must carry its gate id in a house format.
+TRIES_CUTOFF = ("2026-12-08 22:26", "news-pessimism-day", "W123 (card label W-new")
+
+
+def cutoff_line(tries_md: str, cutoff: tuple[str, str, str] = TRIES_CUTOFF) -> int:
+    """The line number of the cut-off row (ValueError unless it occurs exactly once)."""
+    hits = [
+        i
+        for i, _, c in tries_rows(tries_md)
+        if len(c) > 2 and (c[0], c[1]) == cutoff[:2] and c[2].startswith(cutoff[2])
+    ]
+    if len(hits) != 1:
+        raise ValueError(f"tries.md cut-off row {cutoff} found {len(hits)} times, expected once")
+    return hits[0]
+
+
+def unparsed_gate_rows(tries_md: str, after: int = 0) -> list[tuple[int, str]]:
+    """(line, Variant) of rows after line `after` that look like a gate's own row but carry no
+    parseable gate id: they claim a gate (`claims_gate`), or they open with a card label and a
+    parenthesis that names a W/R id later than its first token ("EI1 (W number by the lead;
+    proposed under W114's mechanism)")."""
+    out = []
+    for i, _, c in tries_rows(tries_md):
+        if i <= after or len(c) < 4 or c[3] == "robustness" or row_gate_id(c[2]):
+            continue
+        m = re.match(r"^`?[A-Z][A-Za-z]{0,3}\d*[a-z]?`? \(([^)]*)", c[2])
+        if claims_gate(c) or (m and GATE_ID.search(m.group(1))):
+            out.append((i, c[2]))
+    return out
+
+
+def gate_rows(rows: list[tuple[int, str, list[str]]], key: str) -> list[tuple[int, str]]:
+    """The gate's own rows: Variant cell carrying its id in a house format (`row_gate_id`)."""
+    return [(i, line) for i, line, c in rows if len(c) > 2 and row_gate_id(c[2]) == key]
+
+
 NOT_GATE = re.compile(
     r"^(?:shown|renumber|pick|count|candidate|survey|card|merge|superseding|wide-\d+ candidate)",
     re.IGNORECASE,
@@ -500,6 +582,7 @@ def audit(research: Path = RESEARCH) -> dict[str, object]:
         "calls": calls,
         "stated": stated_counts(gate_null),
         "unlisted": unlisted_gates(gate_null, tries_md),
+        "unparsed": unparsed_gate_rows(tries_md),
         "per_gate": per_gate,
         "dup_rows": duplicate_lines(tries_md),
         "dup_headings": duplicate_headings(gate_null),
@@ -519,6 +602,9 @@ def main() -> None:  # pragma: no cover - prints the audit of the checked-out re
         (c.mechanisms - last[0], c.tested - last[1], c.gates - last[2]),  # type: ignore[attr-defined]
     )
     print("gates with a tries row but no gate-null entry:", a["unlisted"])
+    print("rows that look like gate rows but carry no parseable gate id:")
+    for i, v in a["unparsed"]:  # type: ignore[attr-defined]
+        print("  ", i, v[:120])
     print("calls (after the anchor):", " ".join(f"{k}:{c}" for k, c in a["calls"]))  # type: ignore[attr-defined]
     for p in a["per_gate"]:  # type: ignore[attr-defined]
         print(p)
