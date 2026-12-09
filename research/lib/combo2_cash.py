@@ -13,6 +13,7 @@ Writes research/results/combo-2-cash.md.
 from __future__ import annotations
 
 import dataclasses
+import functools
 import math
 import os
 from datetime import date, timedelta
@@ -30,7 +31,15 @@ from grimstrade import gym, report
 
 IDEA = "combo-2"
 DRY = bool(os.environ.get("COMBO_DRY"))
-RATES = harness.bill_rates("train")
+
+
+@functools.cache
+def rates() -> gym.Rates:
+    """The train-period bill rates, read on first use, not at import: they come from the held
+    P0 copy, which only a reproduction may open (restricted-audit-2)."""
+    return harness.bill_rates("train")
+
+
 PENDING: list[tuple[c.Run, str, date, date]] = []
 MAP_GYM = ["tsmom12", "trend-vol", "where-vol", "stop-0.25", "inverse-vol", "sixty-forty"]
 
@@ -45,7 +54,7 @@ def cash_run(name: str, u: c.Ctx, tag: str | None = None) -> c.Run:
     """A logged configuration replayed with T-bill cash at protocol costs."""
     return harness.run(
         IDEA, tag or name, make(name, u), period=u.period, panel=u.panel, history=u.hist,
-        start=u.start, end=u.end, costs=cb.PROTO, log=False, rates=RATES,
+        start=u.start, end=u.end, costs=cb.PROTO, log=False, rates=rates(),
     )  # fmt: skip
 
 
@@ -55,7 +64,7 @@ def bill_rets(u: c.Ctx) -> np.ndarray:
     res = gym.simulate(
         [gym.Decision(harness.decide_time(u.start), {})],
         u.hist,
-        rates=RATES,
+        rates=rates(),
         universe=harness.UNIVERSE,
     )
     _, eq = harness._calendar(res.equity)
@@ -147,7 +156,7 @@ def blend(name: str, u: c.Ctx, runs: dict[str, c.Run]) -> tuple[c.Run, np.ndarra
         )
         for k in range(n_dec)
     ]
-    res = gym.simulate(decs, u.hist, costs=cb.PROTO, rates=RATES, universe=harness.UNIVERSE)
+    res = gym.simulate(decs, u.hist, costs=cb.PROTO, rates=rates(), universe=harness.UNIVERSE)
     tag = f"{name} cash" if u.name == "six" else f"{name} cash@{u.name}"
     cal, eq = harness._calendar(res.equity)
     run = c.Run(IDEA, tag, "train", report.score(f"{IDEA}/{tag}", res), cal, eq,
@@ -254,5 +263,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    assert not math.isnan(RATES[-1][1])
+    assert not math.isnan(rates()[-1][1])
     main()
