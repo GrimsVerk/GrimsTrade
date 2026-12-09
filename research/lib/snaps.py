@@ -73,16 +73,61 @@ P8_REPRODUCE_ENV = "GRIMSTRADE_P8_REPRODUCE"
 # P8): every cached file named after one of them (`W53-J-003.npz`, `A-W50.npz`, `W55-PS-010.npz`,
 # `W53-F0.npz`, ...) is a draw or design built from P8 data.
 P8_GATES = ("W50", "W53", "W54", "W55")
-_P8_DERIVED = re.compile(r"^(?:A-|dose-)?(" + "|".join(P8_GATES) + r")(?:[-_.]|$)")
-# W56's own dose and design are the Dallas Fed IHPD and French returns only (p8-slip-2, CoS ruling
-# 2026-12-09 13:27 UTC; evidence in research/p8-slip-2.md): its own per-gate caches pass. Refused:
-# its joint draws with W53-W55 (tally-2 `W56-J*`, tally-joint-1 `W56-J3*`, whose calendar and
-# fill come from the P8-built designs), tally-5's `A-W56` (built on those joint batches), and
-# gate-power-2's W56 draws (captured by running house-value-1 with its P8 control reads after
-# p8-exit-1).
-_P8_BUILT_W56 = re.compile(r"^(?:A-W56\.|W56-J)")
-_P8_BUILT_DIRS = {"W56": ("gate-power-2",)}
-_GATE_ID = re.compile(r"^[WR]\d+[a-z]?$")
+# The bond family whose yields or short rates are P8 copies (p8-slip-3, CoS ruling 2026-12-09
+# 13:59 UTC): their cached null and power draws (tally-3 / tally-6 `W63-J*`, tally-5 `A-W63`,
+# tally-bond-indep-1 `W70-J2-*`, panel-snull-2 `W63-S`, w63-si-1 `W63-t`, gate-power-2's
+# `W63-*`, ...) were built from P8 data and are reproduction-only from 2026-12-09 08:55 UTC.
+P8_BOND_GATES = ("W63", "W66", "W70", "W76", "W78", "R76")
+_P8_DERIVED = re.compile(
+    r"^(?:A-|dose-)?(" + "|".join((*P8_GATES, *P8_BOND_GATES)) + r")(?:[-_.]|$)"
+)
+# Gates whose own dose and design hold no P8 value, so their own per-gate caches pass; refused are
+# only the caches built WITH P8 data or by a run that read P8 copies after p8-exit-1:
+# - W56 (p8-slip-2, CoS ruling 2026-12-09 13:27 UTC; evidence in research/p8-slip-2.md): its joint
+#   draws with W53-W55 (tally-2 `W56-J*`, tally-joint-1 `W56-J3*`, whose calendar and fill come
+#   from the P8-built designs), tally-5's `A-W56` (built on those joint batches), and
+#   gate-power-2's W56 draws (captured by running house-value-1 with its P8 control reads).
+# - W74 (p8-slip-3): its t path reads no P8 value (bond-resource-1, #544), and tally-5's own
+#   draws (2026-12-07, before #406) pass; gate-power-2's W74 draws were captured on 2026-12-08 by
+#   running affine-tp-1's code, which then loaded the P8 bond yields (`inflmemxc1.load`) after
+#   p8-exit-1, so they are refused as W56's are.
+_P8_BUILT_FILE: dict[str, re.Pattern[str] | None] = {
+    "W56": re.compile(r"^(?:A-W56\.|W56-J)"),
+    "W74": None,
+}
+_P8_BUILT_DIRS = {"W56": ("gate-power-2",), "W74": ("gate-power-2",)}
+_P8_BUILT_GATE = re.compile(r"^(?:A-)?(W56|W74)(?:[-_.]|$)")
+# Readers of raw P8 copies that serve more than one gate, or none (p8-slip-3: closes the gap where
+# such a reader passed on ANY gate id, e.g. W99). Each reader names the gates whose recorded
+# inputs it serves; `p8_guard(path, reader=...)` passes only when the flag names one of them. The
+# sets come from the callers on main (code search, 2026-12-09); an empty set means the reader
+# serves no gate (a data check, a backtest), so its P8 copies cannot be read at all. A
+# reproduction refused here for a gate that truly reads through the reader adds the gate in a
+# reviewed PR.
+P8_READERS: dict[str, frozenset[str]] = {
+    # inflmemxc1.load: ten-year yields and short rates of the bond family (W74 until #544)
+    "long_x_build": frozenset((*P8_BOND_GATES, "W74")),
+    # macro records: wide-55's and dose-rebuild-1's W90 (real 10-year yield); W91, panic-words-1
+    # (W34) and news-pessimism-day-1 (W123) import macro but read no P8 value through it
+    "macro": frozenset(("W90",)),
+    # copies not re-sourced: wide-35 (W60, W61), wide-58 (W96), wide-59 (W97, W98), wide-60 (W99,
+    # W100); h8-cell-1 and dose-rebuild-1 (W100)
+    "p8sub": frozenset(("W60", "W61", "W96", "W97", "W98", "W99", "W100")),
+    # W33's margin series and R32's yields and food prices (W32 reads only climdiv)
+    "parkedgates1": frozenset(("R32", "W33")),
+    "wide45": frozenset(("W73", "R73")),
+    "wide51": frozenset(("W82", "W83")),
+    "wide53": frozenset(("R87",)),  # the R87 replication's ten-year yield (W86, W87 read none)
+    "wide58": frozenset(("W96",)),  # W96's wages and PCE (W95 reads none)
+    "wide60": frozenset(("W99", "W100")),
+    "wide61": frozenset(("W101", "W102")),
+    # serve no gate: data-long-4 checks, a replication outside the gates, backtests, descriptive
+    "long_macro_build": frozenset(),
+    "usd1": frozenset(),
+    "invest1": frozenset(),
+    "jstcreditsmooth1": frozenset(),
+    "smoothscreen1_run": frozenset(),
+}
 
 
 class P8QuarantineError(RuntimeError):
@@ -100,8 +145,8 @@ def _p8_dir_names() -> tuple[str, ...]:
 
 def p8_origin(path: str | Path) -> str | None:
     """Why `path` is P8-origin: "raw" (a folder or file of P8 copies), the gate id whose draws or
-    design it holds (a cached file named after one of `P8_GATES`, or one of W56's P8-built
-    caches), or None."""
+    design it holds (a cached file named after one of `P8_GATES` or `P8_BOND_GATES`, or one of
+    W56's or W74's P8-built caches), or None."""
     parts = Path(path).parts
     names = _p8_dir_names()
     if any(p == n or p.startswith(n + "-") for p in parts for n in names):
@@ -111,9 +156,12 @@ def p8_origin(path: str | Path) -> str | None:
     m = _P8_DERIVED.match(parts[-1])
     if m:
         return m.group(1)
-    w56 = re.match(r"^(?:A-)?W56(?:[-_.]|$)", parts[-1])
-    if w56 and (_P8_BUILT_W56.match(parts[-1]) or any(d in parts for d in _P8_BUILT_DIRS["W56"])):
-        return "W56"
+    b = _P8_BUILT_GATE.match(parts[-1])
+    if b:
+        g = b.group(1)
+        pat = _P8_BUILT_FILE[g]
+        if (pat is not None and pat.match(parts[-1])) or any(d in parts for d in _P8_BUILT_DIRS[g]):
+            return g
     return None
 
 
@@ -123,22 +171,32 @@ def p8_reproduce() -> frozenset[str]:
     return frozenset(t for t in re.split(r"[,\s]+", raw.strip()) if t)
 
 
-def p8_guard(path: str | Path, gate: str | None = None) -> Path:
+def p8_guard(path: str | Path, gate: str | None = None, reader: str | None = None) -> Path:
     """Return `path` unchanged (as a Path) if it is not P8-origin. Otherwise raise
     `P8QuarantineError` unless `GRIMSTRADE_P8_REPRODUCE` names the gate being re-run: `gate`
-    (the reader's own gate), else the gate a derived file is named after. A generic reader of raw
-    P8 copies that serves no single gate (gate None) still needs the flag to name some gate id;
-    the person reproducing names the gate whose recorded number is being checked."""
+    (the reader's own gate), else the gate a derived file is named after, else (raw P8 copies read
+    by a reader that serves several gates or none) one of the gates in `P8_READERS[reader]`. A raw
+    P8 read with neither `gate` nor `reader` is always refused (p8-slip-3)."""
+    if reader is not None and reader not in P8_READERS:
+        raise ValueError(f"p8_guard: unknown reader {reader!r}; add it to snaps.P8_READERS")
     why = p8_origin(path)
     if why is None:
         return Path(path)
-    want = gate or (why if why != "raw" else None)
     named = p8_reproduce()
-    if want is not None and want in named:
-        return Path(path)
-    if want is None and named and all(_GATE_ID.match(t) for t in named):
-        return Path(path)
-    need = f"name {want}" if want else "name the gate being re-run"
+    if gate is not None or why != "raw":
+        want = gate or why
+        if want in named:
+            return Path(path)
+        need = f"name {want}"
+    else:
+        serves = P8_READERS.get(reader or "", frozenset())
+        if named & serves:
+            return Path(path)
+        need = (
+            "name one of the gates this reader serves: " + ", ".join(sorted(serves))
+            if serves
+            else "(nothing: this reader serves no gate, so the copies are not read)"
+        )
     raise P8QuarantineError(
         f"P8-origin input ({'raw P8 copies' if why == 'raw' else 'built from ' + why}) is "
         f"quarantined (p8-exit-1, p8-slip-2): read only to re-run a gate and check its recorded "

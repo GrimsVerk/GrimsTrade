@@ -571,7 +571,7 @@ def load_puba_shares(root: Path) -> list[Item]:
     import long_x as lx
 
     out = []
-    folder = p8_guard(root / DATA_LONG4_P8V_PIN)
+    folder = p8_guard(root / DATA_LONG4_P8V_PIN, reader="smoothscreen1_run")
     for f in sorted(folder.glob("SPASTT01*M661N.csv")):
         cc = f.stem[8:10]
         s = lx.parse_p8v(f.read_text())

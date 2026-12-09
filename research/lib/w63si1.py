@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import outcomeswap1 as os1  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2/-3)
 
 OUT = HERE.parent / "results" / "w63-si-1.md"
 N_DRAWS = 5000
@@ -227,7 +228,7 @@ def run() -> str:  # pragma: no cover - needs the cache
     rng_syn = {o: np.random.default_rng([*LANE, k]) for k, o in enumerate(("O1r", "O2", "O3"), 1)}
     ts = {(d, o): np.full(N_DRAWS, np.nan) for d in DOSES for o in OUTS}
     ydiag: dict[str, list[np.ndarray]] = {o: [] for o in ("O1r", "O2", "O3")}
-    stored = np.load(ps2.cache_dir() / f"{name}-S.npz")["t"]
+    stored = np.load(p8_guard(ps2.cache_dir() / f"{name}-S.npz"))["t"]
     lines_ok: list[str] = []
     for a in range(0, N_DRAWS, CHUNK):
         n = CHUNK

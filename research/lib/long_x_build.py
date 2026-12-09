@@ -54,7 +54,9 @@ def p8v(sid: str) -> Series:
         return bondres1.open_series(sid, root(), bondres1.SWITCHED[sid])
     if sid in p8sub.COPY_LAST["data-long-3"]:
         return lx.parse_p8v(p8sub.copy_text("data-long-3", sid, root()))
-    p = p8_guard(root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}/{sid}.csv"))
+    p = p8_guard(
+        root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}/{sid}.csv"), reader="long_x_build"
+    )
     if not p.exists():
         raise FileNotFoundError(
             f"{sid}: retired P8 copy missing and not re-sourced (research/p8-resource-1.md)"
@@ -496,7 +498,11 @@ def correlations(p: Sequence[Entry], since: date = date(1977, 3, 1)) -> dict[str
 
 def coverage() -> list[dict[str, Any]]:
     rows = []
-    for p in sorted(p8_guard(root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}")).glob("*.csv")):
+    for p in sorted(
+        p8_guard(root() / p8path(f"data-long-3/<P8V>/{fx.VINTAGE}"), reader="long_x_build").glob(
+            "*.csv"
+        )
+    ):
         s = lx.parse_p8v(p.read_text())
         rows.append(
             {

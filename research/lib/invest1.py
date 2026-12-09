@@ -123,7 +123,9 @@ def _p8(root: Path, sid: str) -> list[tuple[date, float]]:
     if sid in p8sub.COPY_LAST["p8-api"]:
         return p8sub.series(sid, p8sub.COPY_LAST["p8-api"][sid], root)
     d = json.loads(
-        latest_dated(p8_guard(root / p8path(f"<P8>/api/latest/{sid}")), ".json").read_text()
+        latest_dated(
+            p8_guard(root / p8path(f"<P8>/api/latest/{sid}"), reader="invest1"), ".json"
+        ).read_text()
     )
     return [(date.fromisoformat(o["date"]), float(o["value"])) for o in d["observations"]
             if o["value"] not in (".", "")]  # fmt: skip

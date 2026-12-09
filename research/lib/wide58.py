@@ -179,8 +179,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
 
     # ---- W96
-    wages = monthly(parse_p8_csv(p8_guard(root / P8_WAGES).read_text()))
-    pce = monthly(parse_p8_csv(p8_guard(root / P8_PCE).read_text()))
+    wages = monthly(parse_p8_csv(p8_guard(root / P8_WAGES, reader="wide58").read_text()))
+    pce = monthly(parse_p8_csv(p8_guard(root / P8_PCE, reader="wide58").read_text()))
     share = {k: wages[k] / pce[k] for k in wages if k in pce}
     d96 = wage_dose(share)
     with zipfile.ZipFile(root / FACTORS) as z:

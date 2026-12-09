@@ -34,6 +34,7 @@ import sys
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
+from functools import cached_property
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -100,7 +101,9 @@ def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) ->
     """P8 vintage records, plus a back-filled record for observations before the first vintage."""
     if raw is None:
         sid = p8_copy(series)  # a private publisher's series held as a P8 copy (labels-2)
-        path = p8_guard(cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json")
+        path = p8_guard(
+            cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json", reader="macro"
+        )
         raw = json.loads(path.read_text())["observations"]
     recs = _records(raw)
     first = min(r.start for r in recs)
@@ -128,7 +131,9 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
             for d, v in p8sub.series(series, p8sub.COPY_LAST["p8-api"][series], cache_root())
         ]
     if raw is None:
-        folder = p8_guard(cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series))
+        folder = p8_guard(
+            cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series), reader="macro"
+        )
         path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]
@@ -274,34 +279,92 @@ def days_since_halving(d: date) -> float:
 
 
 class Features:
-    """All macro features, loaded once. Attributes are `Step`s indexed by decision day."""
+    """All macro features, each loaded once, on first use (p8-slip-3: nothing is read when the
+    object is built, so importing a module that calls `features()` reads no file). Attributes are
+    `Step`s indexed by decision day."""
 
-    def __init__(self) -> None:
-        ffr = market_records("H.15 RIFSPFF_N.D")
-        self.ffr30 = market_feature(ffr, rolling_mean(30))  # fed funds, 30-day mean, percent
-        self.ffr_chg182 = lagged_change(self.ffr30, 182)
-        cpi = vintage_records("BLS CUSR0000SA0")
-        self.cpi_yoy = vintage_feature(cpi, yoy)
-        self.real_ff = combine(self.ffr30, self.cpi_yoy, lambda a, b: a - b)
-        self.real_ff_chg365 = lagged_change(self.real_ff, 365)
-        self.curve = market_feature(
+    def steps(self) -> dict[str, Step]:
+        """Every feature by name, in definition order (loads them all; `vars()` holds only the
+        features already used)."""
+        return {
+            k: getattr(self, k)
+            for k, v in vars(type(self)).items()
+            if isinstance(v, cached_property)
+        }
+
+    @cached_property
+    def ffr30(self) -> Step:  # fed funds, 30-day mean, percent
+        return market_feature(market_records("H.15 RIFSPFF_N.D"), rolling_mean(30))
+
+    @cached_property
+    def ffr_chg182(self) -> Step:
+        return lagged_change(self.ffr30, 182)
+
+    @cached_property
+    def cpi_yoy(self) -> Step:
+        return vintage_feature(vintage_records("BLS CUSR0000SA0"), yoy)
+
+    @cached_property
+    def real_ff(self) -> Step:
+        return combine(self.ffr30, self.cpi_yoy, lambda a, b: a - b)
+
+    @cached_property
+    def real_ff_chg365(self) -> Step:
+        return lagged_change(self.real_ff, 365)
+
+    @cached_property
+    def curve(self) -> Step:
+        return market_feature(
             market_records("H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B"), last_value
         )
-        self.curve_min365 = window_min(self.curve, 365)
-        self.baa20 = market_feature(
+
+    @cached_property
+    def curve_min365(self) -> Step:
+        return window_min(self.curve, 365)
+
+    @cached_property
+    def baa20(self) -> Step:
+        return market_feature(
             market_records("lower-grade corporate minus ten-year Treasury spread (P16 a, P8 copy)"),
             rolling_mean(20),
         )
-        self.baa_rise = combine(self.baa20, window_min(self.baa20, 365), lambda a, b: a - b)
-        self.m2_yoy = vintage_feature(vintage_records("H.6 M2.M"), yoy)
-        self.real_m2 = combine(self.m2_yoy, self.cpi_yoy, lambda a, b: a - b)
-        self.fed_assets_yoy = vintage_feature(vintage_records("H.4.1 RESPPMA_N.WW"), yoy_weekly)
-        # inputs listed for the RL agent (scored, not traded)
-        self.unemp_rise = vintage_feature(vintage_records("BLS LNS14000000"), change_3m)
-        self.ip_yoy = vintage_feature(vintage_records("G.17 IP.B50001.S"), yoy)
-        self.payrolls_yoy = vintage_feature(vintage_records("BLS CES0000000001"), yoy)
-        self.ust10y = market_feature(market_records("H.15 RIFLGFCY10_N.B"), last_value)
-        self.iv = market_feature(
+
+    @cached_property
+    def baa_rise(self) -> Step:
+        return combine(self.baa20, window_min(self.baa20, 365), lambda a, b: a - b)
+
+    @cached_property
+    def m2_yoy(self) -> Step:
+        return vintage_feature(vintage_records("H.6 M2.M"), yoy)
+
+    @cached_property
+    def real_m2(self) -> Step:
+        return combine(self.m2_yoy, self.cpi_yoy, lambda a, b: a - b)
+
+    @cached_property
+    def fed_assets_yoy(self) -> Step:
+        return vintage_feature(vintage_records("H.4.1 RESPPMA_N.WW"), yoy_weekly)
+
+    # inputs listed for the RL agent (scored, not traded)
+    @cached_property
+    def unemp_rise(self) -> Step:
+        return vintage_feature(vintage_records("BLS LNS14000000"), change_3m)
+
+    @cached_property
+    def ip_yoy(self) -> Step:
+        return vintage_feature(vintage_records("G.17 IP.B50001.S"), yoy)
+
+    @cached_property
+    def payrolls_yoy(self) -> Step:
+        return vintage_feature(vintage_records("BLS CES0000000001"), yoy)
+
+    @cached_property
+    def ust10y(self) -> Step:
+        return market_feature(market_records("H.15 RIFLGFCY10_N.B"), last_value)
+
+    @cached_property
+    def iv(self) -> Step:
+        return market_feature(
             market_records("US equity implied-volatility index (P10 a, P8 copy)"), last_value
         )
 

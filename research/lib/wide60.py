@@ -198,7 +198,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         return monthly(parse_p8_csv(p8sub.read_copy(root, f"{P8}/{sid}.csv")), 10**9)
 
     vint: dict[str, Vintages] = {}
-    for p in sorted(p8_guard(root / P8V).glob("*.csv")):
+    for p in sorted(p8_guard(root / P8V, reader="wide60").glob("*.csv")):
         for sid, v in parse_p8v(p.read_text()).items():
             vint.setdefault(sid, {}).update(v)  # keyed by P8's own id (file header)
 

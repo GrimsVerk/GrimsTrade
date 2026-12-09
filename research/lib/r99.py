@@ -141,7 +141,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c3 = parse_valet((root / C3).read_text(encoding="utf-8-sig"))
     tb_boc = parse_valet((root / TB_BOC).read_text(encoding="utf-8-sig"))["V122531"]
     tb_pubb = {mi(d.year, d.month): v for d, v in
-              parse_p8_csv(p8_guard(root / TB_PUBB).read_text()).items()}  # fmt: skip
+              parse_p8_csv(p8_guard(root / TB_PUBB, "R99").read_text()).items()}  # fmt: skip
     with zipfile.ZipFile(root / INTL) as z:
         mkt = parse_local_mkt(z.read("Canada.Dat").decode("latin-1"))
     with zipfile.ZipFile(root / DAILY_US) as z:
