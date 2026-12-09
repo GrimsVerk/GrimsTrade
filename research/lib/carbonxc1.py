@@ -389,8 +389,10 @@ def w29_reference(ir: float = 0.30, z: float | None = None) -> dict[str, float]:
     grid = sorted(W29_RULEB)
     lo = max(g for g in grid if g <= r)
     hi = min(g for g in grid if g >= r)
-    pb = W29_RULEB[lo] if hi == lo else (
-        W29_RULEB[lo] + (r - lo) / (hi - lo) * (W29_RULEB[hi] - W29_RULEB[lo])
+    pb = (
+        W29_RULEB[lo]
+        if hi == lo
+        else (W29_RULEB[lo] + (r - lo) / (hi - lo) * (W29_RULEB[hi] - W29_RULEB[lo]))
     )
     return {
         "analytic_years": power(ir, W29_ROWS / 12, z),
@@ -432,7 +434,9 @@ def step1() -> None:  # pragma: no cover - needs the cache
     print(
         "  "
         + " ".join(
-            f"{t}:{st.median(v):.0f}/{min(v)}/{len(v)}" for t, v in sorted(lags.items()) if t >= 1980
+            f"{t}:{st.median(v):.0f}/{min(v)}/{len(v)}"
+            for t, v in sorted(lags.items())
+            if t >= 1980
         )
     )
     jkp = jkp_years(root)
@@ -445,9 +449,7 @@ def step1() -> None:  # pragma: no cover - needs the cache
         "R > 2024": sum(1 for w in allrows if w.r > LAST_R),
         "R - t > 7": sum(1 for w in allrows if w.r - w.t > STALE),
         "no JKP R or R-1": sum(
-            1
-            for w in allrows
-            if not ({w.r, w.r - 1} <= jkp.get(w.market, set()))
+            1 for w in allrows if not ({w.r, w.r - 1} <= jkp.get(w.market, set()))
         ),
         "no fuel control": sum(1 for w in allrows if w.fuel is None),
     }
@@ -466,11 +468,13 @@ def step1() -> None:  # pragma: no cover - needs the cache
     print("  R - t: " + " ".join(f"{k}:{v}" for k, v in sorted(rt.items())))
     wz = winsor([w.dose for w in rows])
     capped = [Row(w.market, w.r, w.t, w.v, x, w.fuel, w.g) for w, x in zip(rows, wz, strict=True)]
+    gx = [(w.dose, w.g) for w in capped if w.g is not None]
+    fx = [(w.dose, w.fuel) for w in capped if w.fuel is not None]
+    c_g = st.correlation([a for a, _ in gx], [b for _, b in gx])
+    c_f = st.correlation([a for a, _ in fx], [b for _, b in fx])
     print(
         f"  dose SD {st.pstdev([w.dose for w in rows]):.4f} raw, {st.pstdev(wz):.4f} winsorised; "
-        f"corr(dose, growth as known) "
-        f"{st.correlation([w.dose for w in capped if w.g is not None], [w.g for w in capped if w.g is not None]):.3f}; "  # type: ignore[misc]
-        f"corr(dose, fuel share) {st.correlation([w.dose for w in capped], [w.fuel for w in capped]):.3f}"  # type: ignore[misc]
+        f"corr(dose, growth as known) {c_g:.3f}; corr(dose, fuel share) {c_f:.3f}"
     )
     designs = {
         "gate rows (central)": capped,
