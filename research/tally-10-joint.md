@@ -108,6 +108,25 @@ calibrated readings, E-S2. Bond: no new gate, unchanged (1.73%, IR 0.401 / 0.380
 (+38%) and by W121 (+28%)**, which is now an independent strong fail. W125 +21%, R111 +14%, W39
 +10%, the rest at most 7%. With the whole linked set dropped the reading is 0.94%.
 
+## Post hoc: R114 (after #528)
+
+#528 (tally-r114) put R114 into the equity family while this lane ran. The card's gate set was
+fixed before, so **R114 stays out of the headline**. It is shown here as a post hoc cell. Its four
+links from tally-r114's check E (R117 +0.57 on 5,534 cells, R111 -0.31, W39 +0.38 on 34, R53 -0.29
+on 36) are re-paired on top of the main tuples, which stay unchanged. This merges the W125-R53
+pair into the linked set. **Check A fails on all four R114 edges**: R114-R117 reaches only +0.18
+against +0.57. R114's regenerated doses reproduce its stored t (gap 0).
+
+| Reading | joint main (without R114) | with R114, joint (A failed) | with R114, product |
+|---|---:|---:|---:|
+| equity common r without W41, horizon-matched | 0.29% | 0.29% | 0.28% |
+| equity IR, eleven | 0.181 | 0.181 | 0.173 |
+| equity IR, with additions | 0.162 | 0.161 | 0.153 |
+
+Bounded instead, R114 changes nothing (its fail rate is above R117's at every r, as tally-r114
+found), so the readings are those without R114. Either way R114 moves no joint reading by more
+than 0.001.
+
 ## Reading (post hoc throughout)
 
 1. **The Frechet chain was the expensive assumption.** Most of tally-9's loosening (0.33% ->
@@ -164,6 +183,8 @@ monthly x five pairs on all markets), and the readings above.
 
 ## Follow-ups (not run)
 
+- R114 (post hoc cell above): its links could not be re-paired to their real correlation;
+  a fresh joint draw would be needed there too.
 - **DEEPER, part B:** J3 and tally-2's calibrated eight with the same re-pairing (tallyjoint1's J3
   cluster draws; tree Q(W56)-W121 is now void, JST(W39)-R106-{R106b, R117}).
 - **DEEPER:** check V (W55-W56 / W53-W56 own runs re-paired against tally-2's J joint draws).
