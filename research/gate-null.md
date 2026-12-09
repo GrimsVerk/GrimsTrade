@@ -2214,3 +2214,26 @@ passes).
 
 **148 mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes**
 (unchanged list); family bar p < 0.10 / 148 = 0.00068 (0.000676; mechanism-bar z 3.205).
+## W126 `policy-rate-xc` (policy-rate-xc-1, #515, 2026-12-09)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W126 `policy-rate-xc` (policy-rate-xc-1, `cards/policy-rate-xc-1.md`, card label W-new, number given by the lead, gate PRX1; under `fed-hiking`'s mechanism (lead's mapping in the brief), re-test of a dead strategy-tested mechanism allowed by the power guard on the card before any number: analytic power 0.759 at IR 0.30 on the month-demeaned dose (participation ratio 6.65 of 57) against 0.162 for fed-hiking's best earlier test, deep-1 hike-and@idx 1962-2025; on the raw dose 0.23 (mean-corr formula) or 0.54 (participation ratio); +1 gate whatever it finds, no new mechanism; BIS policy rates (cite BIS), 57 JKP markets, hike flag H = 1 if the rate at the end of m is more than 0.25 points above six months earlier, outcome the JKP USD market return of m+1, controls c12, c1, rv, ln(1 + rate), country and month effects, DK t by month 12 lags; no count section) | 40 earlier-dose calendars s = 25..103 months (odd, gating); 1,000 shared-phase joint surrogates (#284, seed 1209, gating); rule (b) out of scope (panel, 1-month outcome) | not used (earlier only) | b -0.345 % a month (predicted < 0), DK t -2.07, calendar rank 2 of 41 (calendar median +0.14, 5/95% -1.54/+2.12, extremes -3.28/+3.88); shared-phase null median -0.02, SD 1.07, 5% -1.75, 95% abs t 2.14, percentile 2.8; 17,445 rows, dose months 1996-01..2025-09 | no, but narrowly: conditions 1-3 met, the #284 abs t condition missed (2.07 < 2.14); shown cells lean the same way (developed -2.17, emerging -1.92, one euro dose -2.55, no month effects -2.00) but the Jensen-Mercer-Johnson dose (last change a cut, b +0.065, t +0.53) and the three-state dose (t -1.10) do not; third launch (first valid; the NaN launch's shown cells were seen); dead, no re-run |
+
+## Count after W126 (policy-rate-xc-1, #515, 2026-12-09; count note appended at review at the lead's request, reconciliation only, no new gate or try; W126 counted under fed-hiking's mechanism, lead's call)
+
+W126 `policy-rate-xc` (#515) has its one-row table above (card label W-new; number given by the
+lead at review). Its row and its record say the lead's rulings: +1 gate, no new mechanism (under
+`fed-hiking`'s mechanism, a strategy-tested mechanism with no earlier W gate; re-test of a dead
+mechanism allowed by the power guard on its card, 0.759 at IR 0.30 on the month-demeaned dose
+against 0.162), counted whatever it finds; it fails (the #284 abs t condition). This section
+only states that count. Anchor: "Count after W125" (148 mechanisms, 30 tested by a strategy,
+129 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #512 (invest-rate-xc-1) | after W125; count after W125 | 148 | 30 | 129 |
+| W126 | #515 (policy-rate-xc-1) | under fed-hiking's mechanism (re-test of a dead mechanism, power guard passed on the month-demeaned dose); fails | 148 | 30 | 130 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 130 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 148 = 0.00068 (0.000676; mechanism-bar z 3.205).
