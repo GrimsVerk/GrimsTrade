@@ -112,3 +112,30 @@ rank, an upper bound) power at the same pooled IR from the result files as recor
 
 Nothing here changes a verdict or a count. If (b) differs much from (a) on short annual rows, the
 record says which rows, and that a kill-only pass on such a design was likelier noise.
+
+## Amendment 2026-12-09 (lead's clarification of R1, from the review of #562; written and pushed before any direct-Sharpe number; post hoc with respect to the first recompute, whose numbers had been seen)
+
+Lead: "Pooled IR in R1 means the per-period Sharpe of the tradable portfolio the card's statistic
+implies (equal weight per period). Where the design's period sizes are very uneven, mean t /
+sqrt(T) and that direct Sharpe differ: a card simulates both, plants the effect on the direct-Sharpe
+scale, and the guard uses the LOWER of the two powers."
+
+Added for the same 67 rows, on the same draws (same seeds, so the same surrogates and planted
+grid):
+
+1. **The implied portfolio.** At k = 0, x~ = the surrogate dose residualised on the design's
+   controls and dummies (the statistic's own projection, `gatenull5.sub(p, 0).q`). Per period t:
+   P_t(r) = sum_i x~_it (y_it + beta_r w_it) / sum_i |x~_it| for designs with more than one market
+   (equal gross weight per period, dollar-neutral after period effects); for single-series
+   designs (M = 1) P_t(r) = x~_t (y_t + beta_r w_t) (the linear timing position; all periods have
+   one row). Periods with no row are skipped.
+2. **Direct pooled IR** at each r: the mean over draws of [Sharpe(P(r)) - Sharpe(P(0))], Sharpe =
+   mean / SD of P_t times sqrt(periods per year), periods per year = periods with rows / years.
+3. **Power on the direct scale:** rules (a) and (b) unchanged (the same t and c_own), interpolated
+   at direct IR 0.15 and 0.30 (linear in IR).
+4. **Lower of the two:** per row and rule, min(power at mean-t IR, power at direct IR); the
+   aggregates (median, rows >= 50%, expected passes) are reported for the direct scale and for
+   the lower of the two, beside the first recompute. A row whose direct grid does not reach the
+   target is "not reached" on that scale and its "lower" figure is the mean-t one only if the
+   direct one is missing (marked).
+5. Same CPU cap (3 workers), same audit hook, per-draw Sharpes in the cache only.
