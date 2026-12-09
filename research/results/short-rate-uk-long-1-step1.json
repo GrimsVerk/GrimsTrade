@@ -1,0 +1,846 @@
+{
+ "z": 3.208706910435002,
+ "mechanisms": 150,
+ "spliced_span": [
+  "1718-03",
+  "2017-02",
+  3588
+ ],
+ "segments": [
+  {
+   "source": "East India bonds, end quarter 1718-1797",
+   "col": 4,
+   "first": "1718-03",
+   "last": "1797-12",
+   "months": 958
+  },
+  {
+   "source": "East India bonds, April obs. interpolated 1797-1825",
+   "col": 5,
+   "first": "1798-01",
+   "last": "1825-04",
+   "months": 328
+  },
+  {
+   "source": "prime bills 3m, month avg of weekly 1824-1939",
+   "col": 6,
+   "first": "1825-05",
+   "last": "1854-12",
+   "months": 356
+  },
+  {
+   "source": "prime bills 3m, month avg 1855-1914",
+   "col": 7,
+   "first": "1855-01",
+   "last": "1869-12",
+   "months": 180
+  },
+  {
+   "source": "prime bank bills 3m, end month 1870-1982",
+   "col": 9,
+   "first": "1870-01",
+   "last": "1975-01",
+   "months": 1261
+  },
+  {
+   "source": "eligible bills, end month 1975-2005",
+   "col": 10,
+   "first": "1975-02",
+   "last": "2005-07",
+   "months": 366
+  },
+  {
+   "source": "3m sterling euro-commercial paper, end month",
+   "col": 12,
+   "first": "2005-08",
+   "last": "2013-04",
+   "months": 93
+  },
+  {
+   "source": "unmatched",
+   "col": -1,
+   "first": "2013-05",
+   "last": "2017-02",
+   "months": 46
+  }
+ ],
+ "as_known_obs": {
+  "quarter_end_obs": 320,
+  "quarter_end_months": 958,
+  "april_obs": 28,
+  "april_months": 328,
+  "changed_by_rule_in_window": 417
+ },
+ "main": {
+  "rows": 2426,
+  "first": "1781-01",
+  "last": "2005-07",
+  "splice_drop": 47,
+  "usury_drop": 211,
+  "usury_first_last": [
+   "1783-06",
+   "1827-04"
+  ],
+  "sd": 0.9760388558911324,
+  "acf1": 0.8257890626100749,
+  "acf12": -0.0950613085340396,
+  "end_gap_sd": 0.16314525815237846,
+  "family": "phase",
+  "surrogates_gating": true,
+  "corr_lvl": 0.2838364504002094,
+  "eras": {
+   "1781-1824": {
+    "n": 316,
+    "sd": 0.2265538020630397,
+    "acf1": 0.8652677350991365,
+    "acf12": -0.35537000170921457,
+    "zero_share": 0.07278481012658228
+   },
+   "1825-1913": {
+    "n": 1022,
+    "sd": 1.0146508000991121,
+    "acf1": 0.7715433035793152,
+    "acf12": -0.05059986611804811,
+    "zero_share": 0.016634050880626222
+   },
+   "1914-1951": {
+    "n": 456,
+    "sd": 0.7525116430056504,
+    "acf1": 0.8089014434949757,
+    "acf12": -0.16328582757293553,
+    "zero_share": 0.16447368421052633
+   },
+   "1952-end": {
+    "n": 632,
+    "sd": 1.2467121598591062,
+    "acf1": 0.8872065304691761,
+    "acf12": -0.12231180675712372,
+    "zero_share": 0.012658227848101266
+   }
+  }
+ },
+ "bank_rate": {
+  "rows": 2062,
+  "first": "1845-01",
+  "last": "2016-10",
+  "splice_drop": 0,
+  "usury_drop": 0,
+  "usury_first_last": null,
+  "sd": 0.9907431655995086,
+  "acf1": 0.8362226507069082,
+  "acf12": -0.062111329281824716,
+  "end_gap_sd": 0.0630839577502214,
+  "family": "phase",
+  "surrogates_gating": true,
+  "corr_lvl": 0.2720333727640522,
+  "eras": {
+   "1825-1913": {
+    "n": 828,
+    "sd": 1.0417956910046149,
+    "acf1": 0.7751373901923219,
+    "acf12": -0.029465117665297944,
+    "zero_share": 0.050724637681159424
+   },
+   "1914-1951": {
+    "n": 456,
+    "sd": 0.598339449524035,
+    "acf1": 0.8137341895105134,
+    "acf12": -0.25293795418685366,
+    "zero_share": 0.5921052631578947
+   },
+   "1952-end": {
+    "n": 778,
+    "sd": 1.1117144035252593,
+    "acf1": 0.8984956520906503,
+    "acf12": -0.060520504332181244,
+    "zero_share": 0.13496143958868895
+   }
+  },
+  "span": [
+   "1694-11",
+   "2017-11"
+  ]
+ },
+ "power": {
+  "main 1781-2005 (gate)": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.017306353879659,
+    "ratio_s": 0.9826683692380077,
+    "null_crit": 3.298833687996003,
+    "years": 202.16666666666666,
+    "rows_n": 2426,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14744820911414858,
+      "t_mean_t": 2.1095975060781798,
+      "t_power_z": 0.145,
+      "t_power_crit": 0.126,
+      "s_per_market_ir": 0.15264559712684633,
+      "s_mean_t": 2.1844072767302567,
+      "s_power_z": 0.1605,
+      "s_power_crit": 0.141
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.29489641822829715,
+      "t_mean_t": 4.231926391268232,
+      "t_power_z": 0.832,
+      "t_power_crit": 0.8065,
+      "s_per_market_ir": 0.30529119425369267,
+      "s_mean_t": 4.381545932572386,
+      "s_power_z": 0.864,
+      "s_power_crit": 0.8435
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4914940303804953,
+      "t_mean_t": 7.061698238188302,
+      "t_power_z": 1.0,
+      "t_power_crit": 1.0,
+      "s_per_market_ir": 0.5088186570894878,
+      "s_mean_t": 7.311064140361894,
+      "s_power_z": 1.0,
+      "s_power_crit": 1.0
+     }
+    ]
+   },
+   {
+    "cell": "t(4)",
+    "ratio_t": 1.014175090019184,
+    "ratio_s": 0.9748583736955906,
+    "null_crit": 3.316856627935248,
+    "years": 202.16666666666666,
+    "rows_n": 2426,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14790345520827436,
+      "t_mean_t": 2.121569051649546,
+      "t_power_z": 0.1495,
+      "t_power_crit": 0.123,
+      "s_per_market_ir": 0.153868504438614,
+      "s_mean_t": 2.207897040073163,
+      "s_power_z": 0.1745,
+      "s_power_crit": 0.1445
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.2958069104165487,
+      "t_mean_t": 4.26207238632294,
+      "t_power_z": 0.8305,
+      "t_power_crit": 0.8045,
+      "s_per_market_ir": 0.307737008877228,
+      "s_mean_t": 4.434728363170175,
+      "s_power_z": 0.8645,
+      "s_power_crit": 0.842
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4930115173609146,
+      "t_mean_t": 7.116076832554134,
+      "t_power_z": 0.9995,
+      "t_power_crit": 0.9995,
+      "s_per_market_ir": 0.51289501479538,
+      "s_mean_t": 7.4038367939661915,
+      "s_power_z": 0.9995,
+      "s_power_crit": 0.9995
+     }
+    ]
+   },
+   {
+    "cell": "slow20",
+    "ratio_t": 0.7572590092697677,
+    "ratio_s": 0.990311631775007,
+    "null_crit": 3.500576034325345,
+    "years": 202.16666666666666,
+    "rows_n": 2426,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.19808281996492383,
+      "t_mean_t": 2.1159754752893782,
+      "t_power_z": 0.152,
+      "t_power_crit": 0.0965,
+      "s_per_market_ir": 0.15146747264913385,
+      "s_mean_t": 1.6131306531733498,
+      "s_power_z": 0.071,
+      "s_power_crit": 0.0375
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.39616563992984766,
+      "t_mean_t": 4.2527164008635685,
+      "t_power_z": 0.8325,
+      "t_power_crit": 0.7445,
+      "s_per_market_ir": 0.3029349452982677,
+      "s_mean_t": 3.2470267566315116,
+      "s_power_z": 0.51,
+      "s_power_crit": 0.404
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.6602760665497461,
+      "t_mean_t": 7.1017043016291534,
+      "t_power_z": 0.9985,
+      "t_power_crit": 0.998,
+      "s_per_market_ir": 0.5048915754971128,
+      "s_mean_t": 5.425554894575726,
+      "s_power_z": 0.9765,
+      "s_power_crit": 0.951
+     }
+    ]
+   }
+  ],
+  "unseen part (1781-1875, 1914-1951)": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0365553949342179,
+    "ratio_s": 0.9569821600060576,
+    "null_crit": 3.3684419810922455,
+    "years": 111.5,
+    "rows_n": 1338,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.1447100663727859,
+      "t_mean_t": 1.5632052615905845,
+      "t_power_z": 0.072,
+      "t_power_crit": 0.05,
+      "s_per_market_ir": 0.15674273384474638,
+      "s_mean_t": 1.6947135771413337,
+      "s_power_z": 0.081,
+      "s_power_crit": 0.0685
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.2894201327455718,
+      "t_mean_t": 3.1447811770115686,
+      "t_power_z": 0.465,
+      "t_power_crit": 0.4025,
+      "s_per_market_ir": 0.31348546768949276,
+      "s_mean_t": 3.4077978081130667,
+      "s_power_z": 0.5575,
+      "s_power_crit": 0.5075
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.48236688790928645,
+      "t_mean_t": 5.253549064239549,
+      "t_power_z": 0.9655,
+      "t_power_crit": 0.9535,
+      "s_per_market_ir": 0.522475779482488,
+      "s_mean_t": 5.691910116075378,
+      "s_power_z": 0.9875,
+      "s_power_crit": 0.982
+     }
+    ]
+   }
+  ],
+  "from 1825-01": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0175730435655195,
+    "ratio_s": 0.9851967382173459,
+    "null_crit": 3.3028740581882303,
+    "years": 175.83333333333334,
+    "rows_n": 2110,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14740956528723315,
+      "t_mean_t": 1.9674158035083547,
+      "t_power_z": 0.117,
+      "t_power_crit": 0.102,
+      "s_per_market_ir": 0.15225385365304392,
+      "s_mean_t": 2.032496435203892,
+      "s_power_z": 0.128,
+      "s_power_crit": 0.1115
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.2948191305744663,
+      "t_mean_t": 3.947790814741208,
+      "t_power_z": 0.749,
+      "t_power_crit": 0.7165,
+      "s_per_market_ir": 0.30450770730608784,
+      "s_mean_t": 4.077952078132282,
+      "s_power_z": 0.79,
+      "s_power_crit": 0.76
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.49136521762411056,
+      "t_mean_t": 6.588290829718348,
+      "t_power_z": 1.0,
+      "t_power_crit": 1.0,
+      "s_per_market_ir": 0.5075128455101464,
+      "s_mean_t": 6.805226268703471,
+      "s_power_z": 1.0,
+      "s_power_crit": 1.0
+     }
+    ]
+   }
+  ],
+  "from 1833-08": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0175109403981557,
+    "ratio_s": 0.9844348206756101,
+    "null_crit": 3.3133507413346273,
+    "years": 169.25,
+    "rows_n": 2031,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14741856234126038,
+      "t_mean_t": 1.930648676791728,
+      "t_power_z": 0.1095,
+      "t_power_crit": 0.093,
+      "s_per_market_ir": 0.15237169272116577,
+      "s_mean_t": 1.9958948983325795,
+      "s_power_z": 0.123,
+      "s_power_crit": 0.1025
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.29483712468252077,
+      "t_mean_t": 3.8725527737994363,
+      "t_power_z": 0.7225,
+      "t_power_crit": 0.685,
+      "s_per_market_ir": 0.30474338544233154,
+      "s_mean_t": 4.003045216881138,
+      "s_power_z": 0.7635,
+      "s_power_crit": 0.7325
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4913952078042013,
+      "t_mean_t": 6.46175823647638,
+      "t_power_z": 1.0,
+      "t_power_crit": 0.9995,
+      "s_per_market_ir": 0.5079056424038859,
+      "s_mean_t": 6.67924564161255,
+      "s_power_z": 1.0,
+      "s_power_crit": 1.0
+     }
+    ]
+   }
+  ],
+  "Bank Rate variant 1845-2016": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0212298336695456,
+    "ratio_s": 0.9801665085073945,
+    "null_crit": 3.322390445282649,
+    "years": 171.83333333333334,
+    "rows_n": 2062,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14688172540064837,
+      "t_mean_t": 1.9626180448769406,
+      "t_power_z": 0.115,
+      "t_power_crit": 0.094,
+      "s_per_market_ir": 0.15303522278925977,
+      "s_mean_t": 2.044866301763916,
+      "s_power_z": 0.1255,
+      "s_power_crit": 0.111
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.29376345080129673,
+      "t_mean_t": 3.925853765934241,
+      "t_power_z": 0.7495,
+      "t_power_crit": 0.709,
+      "s_per_market_ir": 0.30607044557851953,
+      "s_mean_t": 4.090350279708192,
+      "s_power_z": 0.795,
+      "s_power_crit": 0.766
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.48960575133549455,
+      "t_mean_t": 6.543501394010642,
+      "t_power_z": 0.9995,
+      "t_power_crit": 0.999,
+      "s_per_market_ir": 0.5101174092975326,
+      "s_mean_t": 6.817662250300559,
+      "s_power_z": 0.9995,
+      "s_power_crit": 0.9995
+     }
+    ]
+   }
+  ]
+ },
+ "earlier": {
+  "fed-hiking hike-and / hike-alone, train 1994-2025": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.076283320307486,
+    "ratio_s": 0.9605784263758559,
+    "null_crit": 3.698852002235524,
+    "years": 31.75,
+    "rows_n": 381,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.13936850750148774,
+      "t_mean_t": 0.8080504923666836,
+      "t_power_z": 0.0225,
+      "t_power_crit": 0.009,
+      "s_per_market_ir": 0.15615591177279664,
+      "s_mean_t": 0.9104069506586326,
+      "s_power_z": 0.026,
+      "s_power_crit": 0.0115
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.2787370150029755,
+      "t_mean_t": 1.6578106217315163,
+      "t_power_z": 0.091,
+      "t_power_crit": 0.0445,
+      "s_per_market_ir": 0.3123118235455933,
+      "s_mean_t": 1.8625235383154135,
+      "s_power_z": 0.1215,
+      "s_power_crit": 0.063
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4645616916716258,
+      "t_mean_t": 2.7908241275512924,
+      "t_power_z": 0.342,
+      "t_power_crit": 0.2215,
+      "s_per_market_ir": 0.5205197059093222,
+      "s_mean_t": 3.1320123218577884,
+      "s_power_z": 0.453,
+      "s_power_crit": 0.294
+     }
+    ]
+   }
+  ],
+  "hike-and@GSPC 1962-1993": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0418804389463645,
+    "ratio_s": 1.0034893246694452,
+    "null_crit": 3.537718905619313,
+    "years": 31.083333333333332,
+    "rows_n": 373,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14397045418348806,
+      "t_mean_t": 0.8412398768677981,
+      "t_power_z": 0.013,
+      "t_power_crit": 0.0075,
+      "s_per_market_ir": 0.14947842125715768,
+      "s_mean_t": 0.8730602210660439,
+      "s_power_z": 0.014,
+      "s_power_crit": 0.0075
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.2879409083669761,
+      "t_mean_t": 1.672978582859043,
+      "t_power_z": 0.0755,
+      "t_power_crit": 0.0455,
+      "s_per_market_ir": 0.29895684251431537,
+      "s_mean_t": 1.7366192712555348,
+      "s_power_z": 0.0815,
+      "s_power_crit": 0.052
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4799015139449602,
+      "t_mean_t": 2.7819635241807035,
+      "t_power_z": 0.3335,
+      "t_power_crit": 0.2325,
+      "s_per_market_ir": 0.4982614041905256,
+      "s_mean_t": 2.888031338174857,
+      "s_power_z": 0.366,
+      "s_power_crit": 0.2635
+     }
+    ]
+   }
+  ],
+  "deep-1 hike-and@idx 1962-2025": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0219603773408685,
+    "ratio_s": 0.9924712184323494,
+    "null_crit": 3.3863561861250235,
+    "years": 63.833333333333336,
+    "rows_n": 766,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14677672767539052,
+      "t_mean_t": 1.215101503790941,
+      "t_power_z": 0.0265,
+      "t_power_crit": 0.016,
+      "s_per_market_ir": 0.15113788411610704,
+      "s_mean_t": 1.2507331154255337,
+      "s_power_z": 0.0285,
+      "s_power_crit": 0.017
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.29355345535078103,
+      "t_mean_t": 2.4142997964040522,
+      "t_power_z": 0.206,
+      "t_power_crit": 0.169,
+      "s_per_market_ir": 0.3022757682322141,
+      "s_mean_t": 2.4855630196732386,
+      "s_power_z": 0.228,
+      "s_power_crit": 0.1805
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4892557589179684,
+      "t_mean_t": 4.0132308532215335,
+      "t_power_z": 0.7775,
+      "t_power_crit": 0.7215,
+      "s_per_market_ir": 0.5037929470536902,
+      "s_mean_t": 4.132002892003511,
+      "s_power_z": 0.8145,
+      "s_power_crit": 0.7575
+     }
+    ]
+   }
+  ],
+  "hike-and@N225 1966-2025": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.0271243726370458,
+    "ratio_s": 1.019417569020417,
+    "null_crit": 3.3125003316223665,
+    "years": 59.833333333333336,
+    "rows_n": 718,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14603878945535,
+      "t_mean_t": 1.2155640187951553,
+      "t_power_z": 0.03,
+      "t_power_crit": 0.023,
+      "s_per_market_ir": 0.1471428436770406,
+      "s_mean_t": 1.224339811171998,
+      "s_power_z": 0.03,
+      "s_power_crit": 0.0235
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.2920775789107,
+      "t_mean_t": 2.3763820928053128,
+      "t_power_z": 0.2045,
+      "t_power_crit": 0.1805,
+      "s_per_market_ir": 0.2942856873540812,
+      "s_mean_t": 2.393933677558999,
+      "s_power_z": 0.2095,
+      "s_power_crit": 0.1855
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.4867959648511667,
+      "t_mean_t": 3.9241395248188558,
+      "t_power_z": 0.7395,
+      "t_power_crit": 0.7,
+      "s_per_market_ir": 0.4904761455901354,
+      "s_mean_t": 3.953392166075,
+      "s_power_z": 0.748,
+      "s_power_crit": 0.7125
+     }
+    ]
+   }
+  ],
+  "hike-and@FTSE 1985-2025": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.067825388299763,
+    "ratio_s": 0.9925329887351416,
+    "null_crit": 3.632300475664651,
+    "years": 40.833333333333336,
+    "rows_n": 490,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.14047240461180302,
+      "t_mean_t": 0.9497532149060269,
+      "t_power_z": 0.018,
+      "t_power_crit": 0.0075,
+      "s_per_market_ir": 0.1511284780480255,
+      "s_mean_t": 1.022349169877877,
+      "s_power_z": 0.021,
+      "s_power_crit": 0.0085
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.28094480922360604,
+      "t_mean_t": 1.9067406475678035,
+      "t_power_z": 0.1205,
+      "t_power_crit": 0.0525,
+      "s_per_market_ir": 0.302256956096051,
+      "s_mean_t": 2.0519325575115035,
+      "s_power_z": 0.148,
+      "s_power_crit": 0.074
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.46824134870601014,
+      "t_mean_t": 3.1827238911168405,
+      "t_power_z": 0.4815,
+      "t_power_crit": 0.333,
+      "s_per_market_ir": 0.5037615934934183,
+      "s_mean_t": 3.4247104076896724,
+      "s_power_z": 0.556,
+      "s_power_crit": 0.412
+     }
+    ]
+   }
+  ],
+  "hike-and@GDAXI 1988-2025": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 1.079941731396433,
+    "ratio_s": 0.9822847612371676,
+    "null_crit": 3.7269001722298447,
+    "years": 36.916666666666664,
+    "rows_n": 443,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.13889638268357357,
+      "t_mean_t": 0.8865039349047483,
+      "t_power_z": 0.022,
+      "t_power_crit": 0.0085,
+      "s_per_market_ir": 0.15270520924205122,
+      "s_mean_t": 0.9775260444802905,
+      "s_power_z": 0.0255,
+      "s_power_crit": 0.011
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.27779276536714714,
+      "t_mean_t": 1.8020518064586093,
+      "t_power_z": 0.1045,
+      "t_power_crit": 0.0515,
+      "s_per_market_ir": 0.30541041848410244,
+      "s_mean_t": 1.9840960256096933,
+      "s_power_z": 0.1345,
+      "s_power_crit": 0.0665
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.46298794227857865,
+      "t_mean_t": 3.0227823018637583,
+      "t_power_z": 0.4165,
+      "t_power_crit": 0.2575,
+      "s_per_market_ir": 0.5090173641401707,
+      "s_mean_t": 3.32618933378223,
+      "s_power_z": 0.516,
+      "s_power_crit": 0.346
+     }
+    ]
+   }
+  ],
+  "W126 policy-rate-xc (57 markets, 1996-2025, two-way)": [
+   {
+    "cell": "Gaussian",
+    "ratio_t": 7.437415142814219,
+    "ratio_s": 6.495262765862616,
+    "null_crit": 3.4193343724870697,
+    "years": 29.75,
+    "rows_n": 17921,
+    "readings": [
+     {
+      "pooled_ir": 0.15,
+      "t_per_market_ir": 0.02016829733444757,
+      "t_mean_t": 0.7988500731872313,
+      "t_power_z": 0.016,
+      "t_power_crit": 0.009,
+      "s_per_market_ir": 0.023093753926070604,
+      "s_mean_t": 0.91741876490933,
+      "s_power_z": 0.02,
+      "s_power_crit": 0.014
+     },
+     {
+      "pooled_ir": 0.3,
+      "t_per_market_ir": 0.04033659466889514,
+      "t_mean_t": 1.6162707233706068,
+      "t_power_z": 0.079,
+      "t_power_crit": 0.0545,
+      "s_per_market_ir": 0.04618750785214121,
+      "s_mean_t": 1.8534081068148045,
+      "s_power_z": 0.117,
+      "s_power_crit": 0.084
+     },
+     {
+      "pooled_ir": 0.5,
+      "t_per_market_ir": 0.0672276577814919,
+      "t_mean_t": 2.7061649236151077,
+      "t_power_z": 0.3115,
+      "t_power_crit": 0.2515,
+      "s_per_market_ir": 0.07697917975356867,
+      "s_mean_t": 3.101393896022105,
+      "s_power_z": 0.4365,
+      "s_power_crit": 0.3685
+     }
+    ]
+   }
+  ]
+ },
+ "guard": {
+  "new": 0.404,
+  "best_earlier": 0.1805,
+  "best_earlier_name": "hike-and@N225 1966-2025",
+  "unseen": 0.4025,
+  "passes": false
+ },
+ "posthoc": [
+  {
+   "cell": "stale (POST HOC)",
+   "ratio_t": 0.7736939543334611,
+   "ratio_s": 0.9794527209080744,
+   "null_crit": 3.3805239228511628,
+   "years": 202.16666666666666,
+   "rows_n": 2426,
+   "readings": [
+    {
+     "pooled_ir": 0.15,
+     "t_per_market_ir": 0.19387510935021496,
+     "t_mean_t": 2.100233687400148,
+     "t_power_z": 0.152,
+     "t_power_crit": 0.1155,
+     "s_per_market_ir": 0.1531467489935924,
+     "s_mean_t": 1.652260437172697,
+     "s_power_z": 0.0715,
+     "s_power_crit": 0.048
+    },
+    {
+     "pooled_ir": 0.3,
+     "t_per_market_ir": 0.3877502187004299,
+     "t_mean_t": 4.23267560534974,
+     "t_power_z": 0.824,
+     "t_power_crit": 0.7775,
+     "s_per_market_ir": 0.3062934979871848,
+     "s_mean_t": 3.3367291048948373,
+     "s_power_z": 0.5405,
+     "s_power_crit": 0.4805
+    },
+    {
+     "pooled_ir": 0.5,
+     "t_per_market_ir": 0.6462503645007166,
+     "t_mean_t": 7.075931495949196,
+     "t_power_z": 0.999,
+     "t_power_crit": 0.999,
+     "s_per_market_ir": 0.5104891633119747,
+     "s_mean_t": 5.582687328524357,
+     "s_power_z": 0.985,
+     "s_power_crit": 0.979
+    }
+   ]
+  }
+ ]
+}

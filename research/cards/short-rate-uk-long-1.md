@@ -254,3 +254,14 @@ resting on seen years.
 mechanism. Step 1 adds no gate and no try (one `note` row). Counts carried in (`main` 9c9207be,
 `ledgerconsistency1.py`): **150 mechanisms, 30 tested, 132 gates, ten kill-only passes; bar 0.10
 / 150 = 0.000667, z 3.209.**
+
+## Amendment A (2026-12-09, step 1, after dose-side coverage only; no outcome read)
+
+The source match of rule 1 left the spliced column's months between the East India end-quarter
+observations unmatched (the column fills them; 638 months in 1718-1797), so every quarter would
+have been its own segment. **Reading added:** an unmatched run bounded on both sides by months of
+one source belongs to that source (filled months, never observations under rule 2). Only the
+end-quarter era is affected; its as-known R is unchanged by this (it used quarter-end values
+only). The run after 2005-07 matches the euro-commercial-paper column 12 (2005-08 .. 2013-04;
+added to the match list), so the gate's last three dose months leave by the splice dummies and the
+gate rows end at 2005-07. Nothing else changed.

@@ -485,8 +485,13 @@ def report_md(o: Mapping[str, Any]) -> str:
           "|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|"]  # fmt: skip
     for name, res in o["earlier"].items():
         rows_of(name, res, NULL_SHOWN if "W126" in name else NULL_GUARD)
+    if "posthoc" in o:
+        L += ["", "POST HOC (after the carded run; never changes the guard figure below): a short-memory 'stale' noise cell on the gate design.", "",
+              "| Design | Cell | Years | Rows | Own crit (null draws) | pooled / per-market (i) | (ii) | IR 0.15 (i) | (ii) | **IR 0.30 (i)** | **(ii)** | IR 0.50 (i) | (ii) | analytic IR 0.30 at crit |",
+              "|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|"]  # fmt: skip
+        rows_of("main 1781-2005 (gate)", o["posthoc"], NULL_GUARD)
     g = o["guard"]
-    L += ["", "## Guard", "",
+    L += ["", "## Guard (the card's rule: lowest over the three carded cells and both readings)", "",
           f"- New design, lowest power at pooled IR 0.30 over cells and readings, own critical value: **{100 * g['new']:.1f}%**.",
           f"- Best earlier (the larger of each earlier test's lower reading): **{100 * g['best_earlier']:.1f}%** ({g['best_earlier_name']}); twice: {100 * 2 * g['best_earlier']:.1f}%.",
           f"- Guard (>= 70% and >= twice the best earlier): **{'PASSES' if g['passes'] else 'FAILS'}**.",
@@ -506,9 +511,29 @@ def guard_of(o: Mapping[str, Any]) -> dict[str, Any]:
             "passes": bool(new >= 0.70 and new >= 2 * best)}  # fmt: skip
 
 
+POSTHOC_CELL = {"name": "stale (POST HOC)", "df": None, "w_slow": 0.6, "phi_slow": 0.5**12}
+
+
+def posthoc() -> list[dict[str, Any]]:  # pragma: no cover - minutes of CPU, needs the cache
+    """POST HOC (after the carded run showed the guard failing on the slow20 cell's direct-Sharpe
+    reading): a short-memory noise cell closer to a stale index (60% of the variance in an AR(1)
+    part with monthly autocorrelation 0.5: lag-1 0.30, lag-2 0.15, lag-12 about 0), on the gate
+    design. Information for the lead; never changes the card's guard figure."""
+    cols = load_m9()
+    spl = cols[SPLICED]
+    src = source_of(spl, {c: cols[c] for c in SOURCES})
+    r, seg = as_known(spl, src)
+    g = design_grid(relative(r, seg, LO, HI), LO, HI)
+    return [guard_power(g, 12, "market", LAGS, NULL_GUARD, POSTHOC_CELL)]
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     js = RESULTS / "short-rate-uk-long-1-step1.json"
-    if argv[1:2] == ["report"]:
+    if argv[1:2] == ["posthoc"]:
+        o = json.loads(js.read_text())
+        o["posthoc"] = posthoc()
+        js.write_text(json.dumps(o, indent=1) + "\n")
+    elif argv[1:2] == ["report"]:
         o = json.loads(js.read_text())
     else:
         o = run()
