@@ -207,8 +207,8 @@ def main() -> None:
     doses = {"hike flag (primary)": {k: hike(r) for k, r in rates.items()},
              "three-state (shown)": {k: three_state(r) for k, r in rates.items()},
              "last change a cut (shown)": {k: last_cut(r) for k, r in rates.items()}}
-    for lo, hi, tag in (("1996-01", "2025-10", "dose months 1996-01..2025-10 (after the papers)"),
-                        ("1986-01", "2025-10", "dose months 1986-01..2025-10 (shown)")):
+    for lo, hi, tag in (("1996-01", "2025-09", "dose months 1996-01..2025-09 (after the papers; train ends 2025-11-09)"),
+                        ("1986-01", "2025-09", "dose months 1986-01..2025-09 (shown)")):
         print(f"--- {tag}")
         for name, d in doses.items():
             show(name, stats(d, mi(lo), mi(hi)))
