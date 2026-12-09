@@ -3236,6 +3236,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
   - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
 
+- IN PROGRESS 2026-12-08 tally-r114: build the R114 adapter (reproduce gate exactly) and add R114 to the equity family if tally-7's rules admit it; branch tally-r114
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
