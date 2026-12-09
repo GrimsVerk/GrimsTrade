@@ -850,7 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 names-ids-5: plain words for the 10-year yield column label and the wide-49 cache-folder constant, slow-1 report names; branch names-ids-5
+- DONE 2026-12-09 names-ids-5 (PR #574; record `research/names-ids-5.md`): names-ids-4's follow-ups. Shiller's 10-year
+  yield column label in plain words (48 lines, 21 files; unused `long_bond.YIELD_LABEL` removed), wide-49's credit
+  folder constant `CREDIT_DIR` resolved from the registry (same path), slow-1 `--report` renders the inputs named after
+  P10's indices by public names (`snaps.new_input` / `old_input`, whole names). Re-runs equal (labels only). No number changed.
+  - CoS: 55 `[guard.existing]` line entries no longer match the tree (list in the lane's hand-back); drop them.
+  - Stage 3 (#538): the `research/ideas.md` idea key, the `moments.jsonl` row, the register rows, then the rest of the note.
 - DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
