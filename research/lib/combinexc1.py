@@ -41,7 +41,13 @@ from collections.abc import Iterable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
-import numpy as np
+if __name__ == "__main__":  # BLAS threads before numpy loads (cap: 2 worker processes)
+    import os
+
+    for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ.setdefault(_v, "2")
+
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -460,6 +466,19 @@ def frame_report(
     out.append(
         f"Rows {len(rows)}, markets {len({r[0] for r in rows})}, months {len(set(ms))}, dose months {ym(min(ms))} .. {ym(max(ms))}."
     )
+    present = set(ms)
+    gap = [k for k in range(min(ms), max(ms) + 1) if k not in present]
+    if gap:
+        runs: list[list[int]] = []
+        for g in gap:
+            if runs and g == runs[-1][1] + 1:
+                runs[-1][1] = g
+            else:
+                runs.append([g, g])
+        txt = ", ".join(f"{ym(a)} .. {ym(b)}" for a, b in runs)
+        out.append(
+            f"Dose months in the span with no row (a component has no dose there): {len(gap)}: {txt}."
+        )
     y, c, m, cs = arrays(rows)
     q = twoway_basis(cs, list(m))
     s = signed_matrix(rows, comps)
@@ -478,6 +497,8 @@ def frame_report(
     t_best = max(singles.values())
     k_best = max(singles, key=lambda k: singles[k])
     cr = np.corrcoef(resid(q, s).T)
+    kk = len(comps)
+    keff = kk / (1 + (kk - 1) * float(cr[np.triu_indices(kk, 1)].mean()))
     t_add = sum(singles.values()) / math.sqrt(float(cr.sum()))
     out += [
         "",
@@ -546,7 +567,7 @@ def frame_report(
     out += [
         "",
         f"EW implied IR (N_eff {neff:.0f}): {lg['ir']:+.3f}; one-sided 95% upper bound {lg['ir_up']:+.3f} "
-        f"(tally-11-open IR95 {IR95}; four independent components each at IR95 would give about {IR95 * math.sqrt(4.57):.2f} in frame A).",
+        f"(tally-11-open IR95 {IR95}; {kk} components, {keff:.2f} effective, each at IR95 would give about {IR95 * math.sqrt(keff):.2f}).",
     ]
     return out, logs
 
@@ -573,10 +594,6 @@ def run() -> str:  # pragma: no cover - needs the cache
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
-    import os
-
-    for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
-        os.environ.setdefault(v, "2")
     cmd = argv[0] if argv else ""
     if cmd == "design":
         txt = design_report()
