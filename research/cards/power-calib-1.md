@@ -111,3 +111,16 @@ cited by head SHA only if pushed.
 grid (T x M, NaN where missing; a card's own dose, dose only), plants the IR on synthetic noise and
 returns the simulated (A) / (B) power and the formula's two predictions. It never reads an outcome
 and never computes a gate's t. Offline tests in `tests/test_powercalib1.py`.
+
+## Addendum (post hoc, before the full run; written after a timing smoke run)
+
+A timing smoke run (20-100 draws of each shape's `base` cell, to size batches) printed mean t's:
+at IR 0.30 they were far above the formula's IR x sqrt(N_eff) / 1.08 (about 6.6-10.9 against
+about 3-5). Seen before this addendum. With serially independent outcomes, dose persistence does
+not cost the OLS slope any information, so the formula's cap cannot bind there. Two cells are
+added to every shape, **post hoc** and labelled so in the record: `slow20` (20% of the noise
+variance in a slow AR(1) part, annual autocorrelation 0.5) and `slow40` (40%, 0.7), the same
+factor structure as `base`. The headline reading rule stays on the `base` cells as carded; the
+slow cells are shown beside it, with each cell's null SD of the DK t next to the real gates'
+recorded shared-phase null SD (a realism check, read from the public records only). The helper
+takes the same two noise parameters.
