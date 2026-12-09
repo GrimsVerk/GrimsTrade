@@ -22,6 +22,7 @@ named once in that lane's module); one that other lanes read gets one.
 from __future__ import annotations
 
 import ast
+import functools
 import re
 from collections import Counter
 from pathlib import Path
@@ -240,13 +241,16 @@ def pinned_literals(tree: ast.AST) -> list[int]:
     return out
 
 
-def _sources() -> list[tuple[str, str, ast.AST]]:
+@functools.cache
+def _sources() -> tuple[tuple[str, str, ast.AST], ...]:
+    """Every scanned file, parsed once per test session (ci-speed-2): both scans only read the
+    trees, and the files do not change while the tests run."""
     out: list[tuple[str, str, ast.AST]] = []
     for base in SCANNED:
         for p in sorted((ROOT / base).rglob("*.py")):
             text = p.read_text(encoding="utf-8")
             out.append((p.relative_to(ROOT).as_posix(), text, ast.parse(text)))
-    return out
+    return tuple(out)
 
 
 def test_no_cache_pick_bypasses_latest_dated() -> None:
