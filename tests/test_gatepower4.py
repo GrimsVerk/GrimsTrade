@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import gatenull5 as g5  # noqa: E402
-import gatepower as gpw  # noqa: E402
-import gatepower4 as g4  # noqa: E402
+g5: Any = importlib.import_module("gatenull5")
+gpw: Any = importlib.import_module("gatepower")
+g4: Any = importlib.import_module("gatepower4")
 
 
 def test_basis_drops_dependent_columns() -> None:
@@ -46,7 +48,7 @@ def _gate_fit(m: np.ndarray, p: np.ndarray, y: np.ndarray, d: np.ndarray, c: np.
     return float(gpw.dk_fit(z[:, 1:], z[:, 0], p, 2, 0)[1])
 
 
-def _synthetic(sep: bool = False) -> tuple[g4.RowCall, list[g4.RowCall]]:
+def _synthetic(sep: bool = False) -> tuple[Any, list[Any]]:
     rng = np.random.default_rng(7)
     mk = ["A", "B", "C"]
     dose = {c: {t: float(rng.standard_normal()) for t in range(0, 80)} for c in mk}
@@ -60,7 +62,7 @@ def _synthetic(sep: bool = False) -> tuple[g4.RowCall, list[g4.RowCall]]:
                 (c, p, float(rng.standard_normal() + 0.1 * i), dt, float(rng.standard_normal()))
             )
 
-    def call(k: int, idx: int) -> g4.RowCall:
+    def call(k: int, idx: int) -> Any:
         rr = [
             r
             for r in rows
@@ -100,7 +102,7 @@ def test_build_two_way_with_separate_dose_period() -> None:
 
 
 def test_stats_b_all_matches_dk_t() -> None:
-    import panelpower1 as pp
+    pp: Any = importlib.import_module("panelpower1")
 
     true, calls = _synthetic()
     b = g4.build_two_way("X", true, calls, -1)
