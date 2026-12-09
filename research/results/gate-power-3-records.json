@@ -1,0 +1,200 @@
+{
+ "R106": {
+  "lane": "money-growth-1",
+  "t": 1.09,
+  "sign": -1,
+  "tags": [
+   "moneygrowth1"
+  ],
+  "note": "the code fits jstgates1 on the sign-flipped feed z = -d; the record's t -1.09 (predicted > 0) is +1.09 (predicted < 0) on the fitted feed"
+ },
+ "R36": {
+  "lane": "wide-22",
+  "t": -0.32,
+  "sign": -1,
+  "tags": [
+   "wide22_r36"
+  ],
+  "note": "run through the module's r36 entry"
+ },
+ "W61": {
+  "lane": "wide-35",
+  "t": 0.69,
+  "sign": 1,
+  "tags": [
+   "wide35_w61"
+  ],
+  "note": "run through the module's w61 entry"
+ },
+ "W64": {
+  "lane": "wide-37",
+  "t": -0.54,
+  "sign": -1,
+  "tags": [
+   "wide37"
+  ],
+  "note": "two-way design"
+ },
+ "R64": {
+  "lane": "reversal-3rd-1",
+  "t": -0.96,
+  "sign": -1,
+  "tags": [
+   "reversal3rd1"
+  ],
+  "note": "two-way design"
+ },
+ "W112": {
+  "lane": "cfo-survey-1",
+  "t": -3.21,
+  "sign": -1,
+  "tags": [
+   "cfosurvey1"
+  ],
+  "note": ""
+ },
+ "W114": {
+  "lane": "sentiment-eu-1",
+  "t": -4.67,
+  "sign": -1,
+  "tags": [
+   "sentimenteu1"
+  ],
+  "note": ""
+ },
+ "R114": {
+  "lane": "sentiment-eu-rep-1",
+  "t": -2.1,
+  "sign": -1,
+  "tags": [
+   "sentimenteurep1"
+  ],
+  "note": ""
+ },
+ "W117": {
+  "lane": "ec-industry-1",
+  "t": -4.91,
+  "sign": -1,
+  "tags": [
+   "ecindustry1"
+  ],
+  "note": ""
+ },
+ "R117": {
+  "lane": "ec-industry-rep-1",
+  "t": -2.02,
+  "sign": -1,
+  "tags": [
+   "ecindustryrep1"
+  ],
+  "note": ""
+ },
+ "W118": {
+  "lane": "ip-asknown-1",
+  "t": 0.24,
+  "sign": -1,
+  "tags": [
+   "ipasknown1"
+  ],
+  "note": ""
+ },
+ "W120": {
+  "lane": "fed-record-tone-1",
+  "t": -0.64,
+  "sign": -1,
+  "tags": [
+   "fedrecord1_real"
+  ],
+  "note": "HC1 event regression"
+ },
+ "W121": {
+  "lane": "partisan-xc-1",
+  "t": 0.52,
+  "sign": 1,
+  "tags": [
+   "partisanxc1"
+  ],
+  "note": ""
+ },
+ "W122": {
+  "lane": "tankan-xc-1",
+  "t": -1.3,
+  "sign": -1,
+  "tags": [
+   "tankanxc1"
+  ],
+  "note": ""
+ },
+ "W123": {
+  "lane": "news-pessimism-day-1",
+  "t": -2.11,
+  "sign": -1,
+  "tags": [
+   "newspess1"
+  ],
+  "note": ""
+ },
+ "R123": {
+  "lane": "news-pessimism-rep-1",
+  "t": 0.07,
+  "sign": -1,
+  "tags": [
+   "newspessrep1"
+  ],
+  "note": ""
+ },
+ "W124": {
+  "lane": "beige-book-tone-1",
+  "t": 0.42,
+  "sign": 1,
+  "tags": [
+   "beigebook1_real"
+  ],
+  "note": "HC1 event regression"
+ },
+ "W125": {
+  "lane": "invest-rate-xc-1",
+  "t": -1.31,
+  "sign": -1,
+  "tags": [
+   "investratexc1_run"
+  ],
+  "note": "two-way design"
+ },
+ "W105": {
+  "lane": "policy-surprise-1",
+  "t": 0.0,
+  "sign": -1,
+  "tags": [
+   "polsurp1_real"
+  ],
+  "note": "HC1 event regression"
+ },
+ "W109": {
+  "lane": "policy-surprise-2",
+  "t": -0.71,
+  "sign": -1,
+  "tags": [
+   "polsurp2_real"
+  ],
+  "note": "HC1 event regression"
+ },
+ "W110": {
+  "lane": "fed-text-1",
+  "t": -0.01,
+  "sign": -1,
+  "tags": [
+   "fedtext1_real"
+  ],
+  "note": "HC1 event regression"
+ },
+ "W79": {
+  "lane": "spread-unseen-1",
+  "t": 1.7,
+  "sign": 1,
+  "tags": [
+   "spreadunseen1_real"
+  ],
+  "note": "own Newey-West"
+ }
+}
