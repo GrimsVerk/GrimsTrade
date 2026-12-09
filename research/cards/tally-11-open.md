@@ -140,3 +140,29 @@ binding flag); the before / after change and tighten flag.
 SUMMARY wording: SUMMARY quotes only this re-tally once it merges), `results/tally-11-open.md` /
 `.json` and `results/tally-11-open-check.md`, one `note` row in `tries.md` (eleven cells), **no
 gate row, no count change.**
+
+## Amendment (lead, 2026-12-09, after #546 merged; written before any reading of this lane)
+
+tally-calendar-adapters merged to main as #546 while the pair's draws were being made (only the
+design checks and the pair's draws existed then; no reading had been computed). By the lead's
+instruction, **every gate is now on one yardstick**: the three gates that re-scale their dose on
+every comparison calendar use the per-calendar adapter.
+
+- **R117 and W115** use their per-calendar draws from `tally-calendar-adapters/` (1,000 PS draws
+  each, the same seeds as before; `tallycaladapt.passes`), not tally-7 / tally-8's k = 0-scaled
+  draws. This replaces the card's "not used in the main readings" line above.
+- **R114 enters** on its own per-calendar draws (`tally-r114/`, SEED 3628, gate index 24), added
+  last to the Frechet order as tally-r114's reading B did, in J3 (one-year outcome). Its check E
+  is **recomputed here from open doses** (same calendar against R111, R117, W121, W41; across
+  calendars against the kept quarterly and annual gates), because tally-r114's stored
+  cross-calendar file holds pairs with W50 / W53-W55; recomputed values must match tally-r114's
+  recorded ones (R117 +0.574 on 5,534 cells, R111 -0.313 on 272, W39 +0.377 on 34, R53 -0.285 on
+  36).
+- The horizon map keeps tally-9's stored parameters (W115's k = 0 design and real dose are the
+  same on either adapter).
+- Monte Carlo error resamples W115 and R114 as well (their draws are new to the readings).
+- Consequence for the before / after table: it now moves three things at once against tally-9's
+  recorded numbers (the custody drop, the per-calendar adapter of R117 / W115, R114 in). The
+  record shows the custody drop alone where it can (the same set with R117 / W115 on tally-9's
+  k = 0 draws and no R114) as a decomposition column, so the custody effect stays visible.
+- Trace: the `tally-calendar-adapters/` and `tally-r114/` draw files join the trace table.
