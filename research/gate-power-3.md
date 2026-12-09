@@ -1,5 +1,9 @@
 # gate-power-3: 20 more gates in the power table; the new rows look like gate-power-2's (median 36% power at r 1%, most "moderate" or "large only"), and R106, the gate the re-test rule leans on, has 52% at r 1% and about 71% at IR 0.30 (post hoc; simulated upper bound, against the analytic 0.89)
 
+**Mark (gate-power-custody, 2026-12-09):** the aggregates below (gate counts, medians, size counts,
+classes, expected passes, rule (d) median, the IR table, and gate-power-3's all-103 figures) are
+provisional: may include rows built from P8-origin reads after #406; audit pending. Rows on the audit list: `research/gate-power-custody.md`.
+
 **Verdict, plainly:** the gates gate-power-2 could not re-run were no stronger than the ones it
 did. Of 20 new rows, 4 could have passed an effect of realistic size on the card's reading, and two
 of those four (W123 and R123, daily rows) only because a partial R^2 of 1% on thousands of days is

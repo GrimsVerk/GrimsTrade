@@ -187,6 +187,9 @@ independent observations, sum over countries of T_i (1 - rho) / (1 + rho).
 | Same analytic method on the old gates | W48 2.9% (N_eff 22), W101 1.2% (N_eff 12) | P formula above with gate-power-2's N_eff column |
 | **IX1 (this card)** | **83%** (range 68-85%) | analytic, above |
 
+Mark (gate-power-custody, 2026-12-09, added after the run; the card's numbers are unchanged): W48
+and W101 are on the P8-origin audit list, so their gate-power-2 figures above are provisional: may include rows built from P8-origin reads after #406; audit pending.
+
 - Condition (a) IR 0.30 power >= 0.70: **0.83, met** (the low end of the range, 0.68, is just
   below; the central value is the one the guard reads).
 - Condition (b) at least twice the best earlier gate at IR 0.30: best is W48's 18.8%, twice is

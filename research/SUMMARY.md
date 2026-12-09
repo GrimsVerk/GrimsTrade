@@ -313,7 +313,7 @@ listed under "Still open".
   (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
   0.05) are about what chance gives in 130 gates; W114 and W117 were one signal; replication
   caught every one.
-  **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc): of 83
+  **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc; the aggregates of gate-power-2 and -3 here are provisional: may include rows built from P8-origin reads after #406; audit pending, gate-power-custody): of 83
   gates re-run with planted effects, the median had 46% power at a partial R^2 of 1% (an upper
   bound), and 33 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
   median gate had about 20% power at a realistic live IR of 0.15 and 38% at the in-sample paper
@@ -645,7 +645,7 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
   need not agree. The joint simulation in place of the chain (#529) and the per-market IR (#527)
   are withdrawn under p8-exit-1 (p8-slip-2); the R114 adapter (#528) is in (tally-r114).
 - **gate-power-3 (#518): the 20 gates gate-power-2 could not re-run are no stronger** (median 36%
-  power at r 1%; all 103 rows 42%; 4 realistic, 7 moderate, 9 large only, and two of the four
+  power at r 1%; all 103 rows 42%, provisional: may include rows built from P8-origin reads after #406; audit pending; 4 realistic, 7 moderate, 9 large only, and two of the four
   realistic ones are daily rows where a small R^2 is a huge effect). Several rule (a) rows are
   oversized (W64 28.7% false passes at r 0), so their power is overstated. **R106**, the gate the
   re-test rule leaned on for trilemma-shock-xc-1, has 51.6% at r 1%, post hoc about 71% at IR 0.30
@@ -717,7 +717,8 @@ distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
 
 ### Methods (descriptive, post hoc; nothing re-scored)
 
-- **gate-power-2 (#489): most gates could see only large effects.** The per-gate power table
+- **gate-power-2 (#489): most gates could see only large effects** (the counts, medians, classes,
+  expected passes and IR figures below are provisional: may include rows built from P8-origin reads after #406; audit pending, gate-power-custody). The per-gate power table
   that `research/gate-power.md` had planned, finished for 83 of 116 gate ids (the other 33 use
   their own statistic or could not be rebuilt; each reason listed): planted effects of the
   gate's own dose on its own outcome, 1,000 draws each, the gate's own shifted calendars. Median

@@ -1,5 +1,9 @@
 # gate-power-2: most gates could see only effects of in-sample paper size or larger; at a realistic live effect (IR about 0.15, a post-hoc yardstick) the median gate had about 20% power, so 0 real passes in 118 says little about small true effects
 
+**Mark (gate-power-custody, 2026-12-09):** the aggregates below (gate counts, medians, size counts,
+classes, expected passes, rule (d) median, the IR table, and gate-power-3's all-103 figures) are
+provisional: may include rows built from P8-origin reads after #406; audit pending. Rows on the audit list: `research/gate-power-custody.md`.
+
 Method / meta lane `gate-power-2`, 2026-12-08 (UTC; descriptive, **post hoc by construction**;
 desktop cache). Branch `gate-power-2` from `main` 7733302c, PR #489. Finishes the per-gate power
 table that `research/gate-power.md` (2026-11-19) planned and was cut off from after W25
