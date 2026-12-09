@@ -161,6 +161,19 @@ minimum). IR eleven: no single gate (largest W125 +16%, W41 +9%); IR with additi
 5. **What it does not say:** nothing about any mechanism; W50 and W53-W55's recorded fails stand.
    No verdict, count or rule change.
 
+## Review re-run under #542's guard (2026-12-09)
+
+After p8-slip-2 (#542) merged, origin/main was merged into this branch and `checkE`, `report` and
+`check` were re-run in fresh processes with `snaps.p8_guard` active and GRIMSTRADE_P8_REPRODUCE
+unset: `check-E-open.json`, `check-ok.json` and `results/tally-11-open.json` are byte-identical
+(the results page differs only in its time stamp). An independent rebuild of W56 / W59 under a
+separate audit hook and call profiler called no W53-W55 loader, opened only data-long-4, french
+and house-value-1, and gave t -2.237796 (2,615 rows) and -0.229419 (3,030 rows); J batch 7 of W56
+and J3 batch 11 of W59 regenerate identically; every trace set sha256 matches the files on disk.
+
+SUMMARY now quotes this re-tally in the CoS's wording: IR95 about 0.25 (with additions about
+0.24); common r without W41 about 0.4 to 0.65%, headline 0.63%; J3 about 0.5 to 0.7%.
+
 ## Proposed SUMMARY wording (the lead decides; SUMMARY quotes only this re-tally once it merges)
 
 "Equity tally on open-built gates only (tally-11-open, post hoc custody re-tally: W50 and

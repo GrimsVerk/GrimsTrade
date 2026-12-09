@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -456,3 +456,4 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [per-market-ir-1](per-market-ir-1.md) | 2026-12-09 | What common IR do the failed equity panels rule out per market, without cross-market breadth? | Results withdrawn under p8-exit-1 (p8-slip-2): the readings rested on designs rebuilt from P8-origin files. | data | - | #527 |
 | [gate-power-3](gate-power-3.md) | 2026-12-09 | How much power did the 20 gates gate-power-2 could not re-run have? | No more than the others: median 36% at r 1%; R106 about 71% at IR 0.30 (post hoc), so the trilemma call stands. | data | - | #518 |
 | [p8-slip-2](p8-slip-2.md) | 2026-12-09 | What did lanes compute from P8-origin inputs after p8-exit-1, and how is it handled? | Files read after #406: withdrawn (per-market-ir-1, check-E cells with W50 / W53-W55, #529); the five tallies' readings stay, marked provisional; W56 shown clean and restored; a read gate in code. | tool | - | #542 |
+| [tally-11-open](tally-11-open.md) | 2026-12-09 | What do the equity tallies read without W50 and W53-W55, on open-built gates and draws only? | Looser, none tighter: equity IR95 about 0.25 (about 0.24 with additions); common r without W41 about 0.4 to 0.65% (headline 0.63%); J3 about 0.5 to 0.7%. Post hoc re-reading forced by the P8 custody rule, not a new test; W125 now carries most of the common-r headline. SUMMARY quotes only this re-tally. | data | - | #545 |
