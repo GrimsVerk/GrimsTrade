@@ -202,6 +202,42 @@ def _table(*rows: str) -> str:
     )
 
 
+def test_the_test_memo_of_the_research_tally_reads_every_change(tmp_path: Path) -> None:
+    """ci-speed-1: `research_memo` (tests/conftest.py) hands the daily-run tests one reading of
+    the research tally per repo state. It must read afresh whenever any input changes: a
+    working-tree file, a new branch, a branch moved to another commit, a deleted file."""
+    from conftest import memo_research
+
+    calls: list[Path] = []
+
+    def real(repo: Path) -> dict[ledger.Key, float | None]:
+        calls.append(repo)
+        return ledger._visible_research(repo)
+
+    visible = memo_research(real)
+    git(tmp_path, "init", "-q", "-b", "main")
+    git(tmp_path, "commit", "-q", "--allow-empty", "-m", "start")
+    assert visible(tmp_path) == {} and visible(tmp_path) == {} and len(calls) == 1
+    _branch_with_tries(tmp_path, "lane-1", _table("lane"))  # a new branch
+    assert set(visible(tmp_path)) == {("lane", "variant")} and len(calls) == 2
+    git(tmp_path, "checkout", "-q", "lane-1")  # the same branch moved to a new commit
+    (tmp_path / "research" / "tries.md").write_text(_table("moved"))
+    git(tmp_path, "commit", "-qam", "moved")
+    git(tmp_path, "checkout", "-q", "main")
+    got = visible(tmp_path)
+    assert set(got) == {("moved", "variant")} and len(calls) == 3
+    got.clear()  # each caller gets its own copy
+    assert visible(tmp_path) and len(calls) == 3
+    (tmp_path / "research").mkdir()
+    (tmp_path / "research" / "tries.md").write_text(_table("tree"))  # a working-tree file
+    assert ("tree", "variant") in visible(tmp_path) and len(calls) == 4
+    (tmp_path / "research" / "tries.md").write_text(_table("tree2"))  # changed in place
+    assert ("tree2", "variant") in visible(tmp_path) and len(calls) == 5
+    (tmp_path / "research" / "tries.md").unlink()  # deleted: back to an earlier state
+    assert set(visible(tmp_path)) == {("moved", "variant")} and len(calls) == 5
+    assert visible(tmp_path) == real(tmp_path)
+
+
 def test_research_tries_read_every_branch_whatever_its_name(tmp_path: Path) -> None:
     """dsr-1 (2026-11-18): the count read only `main` and `research-*` branches, so lanes named
     `carry-2`, `eu-4`, ... after 2026-11-13 were never counted (307 tries seen, 2,811 logged)."""
