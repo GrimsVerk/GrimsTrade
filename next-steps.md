@@ -884,6 +884,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W-new), lead's call: new mechanism (daily news-tone price pressure), +1 mechanism, +1 gate. Replication not commissioned.
   - DEEPER: replication on 1936-1963 (new card: lower floor or weekly pooling fixed first); 1880-1922 if a daily index exists.
   - DEEPER: non-linear past-return control check (card first).
+- DONE register-redact-1 (runner + register tooling, PR #501, on top of #485; `research/register-redact-1.md`,
+  DECISIONS 2026-12-08): a hash-only list `ledger.REDACTED_KEYS` gives a now-private research key #485's opaque
+  id (`src-` + 12 hex) in the generated register (row kept by id, text replaced at regeneration) and in
+  `paper-trail`'s research record (same runner migration, stage 1; append-only check accepts stages 0..k in
+  full). Register regenerated: one row changed, BAR.md identical, N 1,761 / N_eff 798 / z 4.84; guard test
+  passes. The text had NOT reached `paper-trail` (tip afa9f9a2) but the next run with main's code writes it;
+  this code's first run then replaces it (chain dry run: 8, then 1, then 0). Private map in the private dir
+  (`register-redact-1-map.toml`).
+  - Merge #485 first (after a daily run), then #501, per the CoS runner rule; check the next run logs
+    "1 keys replaced" (or 9 if both land before one run), then nothing.
+  - Do not revert #501 after that run without keeping `STAGES`/`REDACTED_KEYS`/`grew`.
+  - Lead's call: the 8 older guard hits in `paper-trail`'s research record and 61 pre-guard register rows on
+    main (other patterns) could be listed the same way (next stage).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
@@ -931,6 +944,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
   percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
   seasonal factors do not drive the pass. Counts unchanged; one note row. Moot (R114 #480 killed W114, R117 #491 killed W117): neither revives nor strengthens W114.
+
 
 - DONE trail-privacy-1 (runner, PR #485; `research/trail-privacy-1.md`, DECISIONS 2026-12-08): one-off privacy
   migration of `paper-trail`'s `ledger/research_tries.jsonl`, applied by the daily run itself on its first run

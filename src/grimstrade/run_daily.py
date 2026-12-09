@@ -118,10 +118,11 @@ PRIVACY_KIND = "privacy-ids"
 
 
 def privacy_migration(root: Path, now: datetime) -> int:
-    """One-off, idempotent (trail-privacy-1, docs/DECISIONS.md 2026-12-08): replace each research
-    variant in `ledger/research_tries.jsonl` that holds a video link by its opaque id
-    (`ledger.migrate_research_floor`), and log that it happened in `ledger/corrections.jsonl`:
-    when, which file, how many, the rule, and the code commit. No old text goes anywhere. The
+    """Idempotent (trail-privacy-1, register-redact-1; docs/DECISIONS.md 2026-12-08): replace each
+    research variant in `ledger/research_tries.jsonl` that holds a video link or is listed in
+    `ledger.REDACTED_KEYS` by its opaque id (`ledger.migrate_research_floor`), and log that it
+    happened in `ledger/corrections.jsonl`: when, which file, how many, the rule, and the code
+    commit. No old text goes anywhere. The
     change lands in this run's commit; the run after it finds nothing to replace and writes
     nothing. Returns how many were replaced."""
     replaced = ledger.migrate_research_floor(root)
@@ -133,6 +134,7 @@ def privacy_migration(root: Path, now: datetime) -> int:
         "file": ledger.RESEARCH_FLOOR.as_posix(),
         "count": replaced,
         "rule": "variant -> 'src-' + first 12 hex of sha256(variant as recorded)",
+        "which": "variants with a video link or a sha256 listed in ledger.REDACTED_KEYS",
         "reason": "owner privacy rule: research keys replaced by opaque ids; history left as is",
         "outcome": "replaced in the commit that adds this line",
     }
