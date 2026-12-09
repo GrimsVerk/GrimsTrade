@@ -3564,6 +3564,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD (answers to the 2026-12-09 evening questions, record section "The lead's questions"): (1) cite the pooled per-year portfolio IR (the scale of the 0.15 / 0.30 anchors); on it a 22-24-year panel has mean t about 1.4 at IR 0.30 and 1-9% power at the bar, and 0.70 needs about 155 years, so carbon-xc and tax-wedge-xc would stop at step 1; (2) yes, the DK t on about 22 periods needs a small-sample correction (null SD 1.2-1.3, own null critical value about 4.5-4.7 against 3.209). ADOPTED by the CoS (ruling R1, `docs/DECISIONS.md` 2026-12-09): pooled-scale guards by simulation, own null critical value as a floor; NEXT: dated re-read notes for the W125 / W126 and step-1 guards passed on the per-row scale (results and counts stand).
   - DEEPER: overlapping-outcome and near-unit-root dose cells (where the dose cap has a basis); unbalanced masks of real gate doses through the helper (dose only, under the hook).
 
+- IN PROGRESS 2026-12-09 xtsmom-uk-long-1: step 1 only (card + dose-only power, no outcome) for the UK shares/consols cross-asset momentum re-test of xtsmom, 1755-2016 monthly; branch xtsmom-uk-long-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
