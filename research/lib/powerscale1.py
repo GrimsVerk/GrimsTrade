@@ -99,6 +99,44 @@ def row_figures(t_pred: np.ndarray, years: float, z_bar: float = Z_BAR) -> dict[
     }
 
 
+def direct_sharpe(
+    xt: np.ndarray, y: np.ndarray, w: np.ndarray, p0: np.ndarray, np_: int,
+    betas: np.ndarray, multi: bool, ppy: float,
+) -> np.ndarray:  # fmt: skip
+    """Annual Sharpe of the implied portfolio per (r, draw) (card amendment): per period
+    P_t = sum x~ (y + beta w) / sum |x~| (multi-market) or x~ (y + beta w) (single series).
+    xt, w (n, S); y (n,); betas (R, S); p0 (n,) period index in 0..np_-1."""
+    s = xt.shape[1]
+    a = np.zeros((np_, s))
+    b = np.zeros((np_, s))
+    d = np.zeros((np_, s))
+    np.add.at(a, p0, xt * y[:, None])
+    np.add.at(b, p0, xt * w)
+    np.add.at(d, p0, np.abs(xt))
+    has = np.zeros(np_, dtype=bool)
+    has[p0] = True
+    a, b, d = a[has], b[has], d[has]
+    if multi:
+        d = np.where(d > 0, d, np.nan)
+        a, b = a / d, b / d
+    pr = a[None, :, :] + betas[:, None, :] * b[None, :, :]  # (R, T, S)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out: np.ndarray = np.nanmean(pr, axis=1) / np.nanstd(pr, axis=1, ddof=1) * math.sqrt(ppy)
+    return out
+
+
+def direct_ir(sh: np.ndarray) -> list[float]:
+    """Mean over draws of Sharpe(r) - Sharpe(0), per r (paired within draws)."""
+    out: list[float] = np.nanmean(sh - sh[0][None, :], axis=1).tolist()
+    return out
+
+
+def lower(a: float, b: float) -> float:
+    """The lower of two powers; the one present if the other is missing (card amendment 4)."""
+    got = [x for x in (a, b) if math.isfinite(x)]
+    return min(got) if got else math.nan
+
+
 def aggregate(vals: Sequence[float]) -> dict[str, Any]:
     got = [x for x in vals if math.isfinite(x)]
     return {
@@ -209,7 +247,60 @@ def _job(a: tuple[str, str]) -> str:  # pragma: no cover - needs the cache
         return f"{a[0]}: ERROR {type(e).__name__}: {e}"
 
 
-def draws(ids: Sequence[str]) -> None:  # pragma: no cover - needs the cache
+def run_direct(gid: str, src: str) -> str:  # pragma: no cover - needs the cache
+    """The card amendment's direct Sharpe on the same draws as run_row."""
+    import gatenull5 as g5
+    import panelpower1 as pp
+
+    if gid in OUT:
+        raise SystemExit(f"{gid}: held or withdrawn (gate-power-custody, p8-slip-3): refused")
+    f = cache_dir() / f"{gid}-direct.npz"
+    if f.exists():
+        return f"{gid}: direct cached"
+    base = cache_dir() / f"{gid}.npz"
+    if not base.exists():
+        return f"{gid}: no first-recompute draws"
+    n = int(np.load(base)["n"])
+    if src == "gp2":
+        b, why = gp2.load(gid)
+    else:
+        import gatepower3 as gp3
+
+        b, why, _, _ = gp3.load(gid)
+    if b is None:
+        return f"{gid}: not built ({why})"
+    d = gp2.design_of(b)
+    sy = pp.sd_y(d)
+    s0 = g5.sub(d.p, 0)
+    y = d.p.y[s0.keep]
+    years = float(recorded_rows()[gid]["years"])
+    ppy = len(np.unique(s0.p0)) / years
+    multi = int(recorded_rows()[gid]["M"]) > 1
+    t0 = time.time()
+    out: list[np.ndarray] = []
+    done = 0
+    for dz in batches(d, n):
+        w0 = pp.row0(d, dz)
+        sw = pp.resid_sd(d.p, w0)
+        betas = np.vstack([pp.beta_for(r, sy, sw) for r in R_GRID])
+        xt = w0 - s0.q @ (s0.q.T @ w0)  # predicted side is b < 0 here: the portfolio is -x~
+        out.append(direct_sharpe(xt, -y, w0, s0.p0, s0.np_, -betas, multi, ppy))
+        done += dz.shape[2]
+        if done >= n:
+            break
+    sh = np.concatenate(out, axis=1)
+    np.savez(f, sharpe=sh, n=n)
+    return f"{gid}: direct {sh.shape[1]} draws {time.time() - t0:.0f}s"
+
+
+def _job_direct(a: tuple[str, str]) -> str:  # pragma: no cover - needs the cache
+    try:
+        return run_direct(*a)
+    except Exception as e:  # noqa: BLE001 - one row's failure is reported, the rest run
+        return f"{a[0]}: ERROR {type(e).__name__}: {e}"
+
+
+def draws(ids: Sequence[str], direct: bool = False) -> None:  # pragma: no cover - needs the cache
     import multiprocessing as mp
 
     rows = recorded_rows()
@@ -217,7 +308,7 @@ def draws(ids: Sequence[str]) -> None:  # pragma: no cover - needs the cache
             and math.isfinite(float(rows[g].get("years") or math.nan))]  # fmt: skip
     todo.sort(key=lambda a: -int(rows[a[0]].get("n") or 0))  # largest first
     with mp.get_context("fork").Pool(WORKERS, maxtasksperchild=1) as pool:
-        for msg in pool.imap_unordered(_job, todo):
+        for msg in pool.imap_unordered(_job_direct if direct else _job, todo):
             print(msg, flush=True)
 
 
@@ -259,6 +350,16 @@ def report() -> None:  # pragma: no cover - needs the cache
             "repro_ok": all(abs(a - b) <= 0.001 for a, b in zip(rep, rec, strict=True)),
             "old": {str(v): old_ir(g, v) for v in IR_TARGETS}, "main_rule": g["main_rule"],
         })  # fmt: skip
+        fd = cache_dir() / f"{gid}-direct.npz"
+        if fd.exists():  # card amendment: the direct Sharpe of the implied portfolio
+            dir_ir = direct_ir(np.load(fd)["sharpe"])
+            fig["dir_ir"] = dir_ir
+            for rule, rates in (("a", fig["rates_a"]), ("b", fig["rates_b"])):
+                fig[rule + "_dir"] = {str(v): at_ir(rates, dir_ir, v) for v in IR_TARGETS}
+                fig[rule + "_low"] = {
+                    str(v): lower(fig[rule][str(v)], fig[rule + "_dir"][str(v)])
+                    for v in IR_TARGETS
+                }  # fmt: skip
         out["rows"][gid] = fig
     ok = {k: v for k, v in out["rows"].items() if v["repro_ok"]}
     agg: dict[str, Any] = {}
@@ -274,6 +375,13 @@ def report() -> None:  # pragma: no cover - needs the cache
                 # added after the first look (presentation only): (a) / (b) on the old rows
                 "a_same": aggregate([r["a"][k] for r in rs if math.isfinite(r["old"][k])]),
                 "b_same": aggregate([r["b"][k] for r in rs if math.isfinite(r["old"][k])]),
+                **{
+                    f"{rule}_{sc}": aggregate(
+                        [r[f"{rule}_{sc}"][k] for r in rs if f"{rule}_{sc}" in r]
+                    )
+                    for rule in ("a", "b")
+                    for sc in ("dir", "low")
+                },  # fmt: skip
             }
         cs = [r["c_own"] for r in rs if math.isfinite(r["c_own"])]
         agg[part]["c_own_median"] = statistics.median(cs) if cs else math.nan
@@ -327,6 +435,31 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
             L.append(f"| {part} | {v:.2f} | " + " | ".join(
                 f"{x[r]['reaching']} rows: {p(x[r]['median'])} / {x[r]['expected']:.1f}"
                 for r in ("old", "a_same", "b_same")) + " |")  # fmt: skip
+    L += ["", "## Card amendment: direct Sharpe of the implied portfolio "
+          "(lead's clarification of R1)",
+          "", "Rows: reaching / >=50% / median / expected passes. 'lower' = per row the lower of "
+          "the mean-t and the direct-Sharpe power (the guard's reading).", "",
+          "| set | IR | (a) direct | (b) direct | (a) lower | (b) lower |",
+          "|---|---:|---|---|---|---|"]  # fmt: skip
+    for part, a in out["aggregates"].items():
+        for v in IR_TARGETS:
+            x = a[str(v)]
+            if "a_dir" not in x:
+                continue
+            L.append(f"| {part} | {v:.2f} | " + " | ".join(
+                f"{x[c]['reaching']} / {x[c]['ge50']} / {p(x[c]['median'])} / "
+                f"{x[c]['expected']:.1f}"
+                for c in ("a_dir", "b_dir", "a_low", "b_low")) + " |")  # fmt: skip
+    L += ["", "| gate | M | mean-t IR at r 1% | direct IR at r 1% | (a) direct 0.15 / 0.30 | "
+          "(b) direct 0.15 / 0.30 | (a) lower 0.30 | (b) lower 0.30 |",
+          "|" + "---|" * 8]  # fmt: skip
+    for gid, r in out["rows"].items():
+        if "dir_ir" not in r:
+            continue
+        L.append(f"| {gid} | {r['M']} | {r['ir'][3]:.2f} | {r['dir_ir'][3]:.2f} | "
+                 f"{p(r['a_dir']['0.15'])} / {p(r['a_dir']['0.3'])} | "
+                 f"{p(r['b_dir']['0.15'])} / {p(r['b_dir']['0.3'])} | "
+                 f"{p(r['a_low']['0.3'])} | {p(r['b_low']['0.3'])} |")  # fmt: skip
     L += ["", "## Rows", "",
           "| gate | src | rows | years | draws | null SD | size at 3.209 | c_own | IR at r 1% | "
           "old 0.15 / 0.30 | (a) 0.15 / 0.30 | (b) 0.15 / 0.30 | repro (3.19 at r 1% / 4%: "
@@ -350,6 +483,8 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     if argv[:1] == ["draws"]:
         draws(argv[1:])
+    elif argv[:1] == ["direct"]:
+        draws(argv[1:], direct=True)
     elif argv[:1] == ["report"]:
         report()
     else:

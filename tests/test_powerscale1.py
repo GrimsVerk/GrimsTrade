@@ -60,3 +60,27 @@ def test_row_figures_own_crit_above_bar_lowers_power() -> None:
     assert f["b"]["0.3"] < f["a"]["0.3"]
     agg = ps.aggregate([f["a"]["0.3"], math.nan, 0.6])
     assert agg["reaching"] == 2 and agg["ge50"] == 1
+
+
+def test_direct_sharpe_equal_weight_per_period_and_single_series() -> None:
+    # two periods, period 0 has 3 rows, period 1 has 1 row; one draw
+    xt = np.array([[1.0], [-1.0], [2.0], [1.0]])
+    y = np.array([0.1, -0.1, 0.0, 0.3])
+    w = np.zeros((4, 1))
+    p0 = np.array([0, 0, 0, 1])
+    betas = np.zeros((1, 1))
+    sh = ps.direct_sharpe(xt, y, w, p0, 3, betas, True, 1.0)  # period 2 empty: skipped
+    p_0, p_1 = (0.1 + 0.1 + 0.0) / 4.0, 0.3 / 1.0
+    want = np.mean([p_0, p_1]) / np.std([p_0, p_1], ddof=1)
+    assert abs(sh[0, 0] - want) < 1e-12
+    single = ps.direct_sharpe(xt, y, w, np.arange(4), 4, betas, False, 4.0)
+    q = xt[:, 0] * y
+    assert abs(single[0, 0] - q.mean() / q.std(ddof=1) * 2.0) < 1e-12
+
+
+def test_direct_ir_and_lower() -> None:
+    sh = np.array([[0.1, -0.1], [0.4, 0.2], [0.9, 0.7]])
+    assert np.allclose(ps.direct_ir(sh), [0.0, 0.3, 0.8])
+    assert ps.lower(0.4, 0.2) == 0.2
+    assert ps.lower(0.4, math.nan) == 0.4
+    assert math.isnan(ps.lower(math.nan, math.nan))
