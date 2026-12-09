@@ -1,4 +1,4 @@
-# tally-12-joint: results, 2026-12-09 19:29 UTC
+# tally-12-joint: results, 2026-12-09 22:54 UTC
 
 Card `research/cards/tally-12-joint.md`; trace and checks `results/tally-12-joint-check.md`. **Post hoc, descriptive.** Gate set: tally-11-open's (W50, W53, W54, W55 out, bound by the P8 custody rule). Linked gates drawn jointly by constrained re-pairing of their own stored draws (1000 tuples in part A, 1000 in part B (J3)).
 
@@ -42,7 +42,7 @@ tally-11-open's (its resampling): HM common r without W41 0.62% / 0.63% / 0.65%;
 
 Bounded variant, other cuts (review check): every minimal pair of passed part-A edges whose cut leaves no failed edge inside a part, in place of the end rule:
 
-- none: no pair of passed part-A edges is such a minimal cut (a single edge, R111-R117 or R114-R111, already is one; single cuts not read here, see the record).
+- none: no pair of passed part-A edges is such a minimal cut (a single edge, R111-R117 or R114-R111, already is one; read in allfrechet, see the record).
 
 Leave one out, joint HM common r without W41 (0.35%): F2 0.41% (+17%); W115 0.36% (+3%); W38 0.37% (+6%); W39 0.38% (+9%); W57 0.38% (+9%); W41n 0.37% (+6%); R106b 0.36% (+3%); R106 0.38% (+9%); R111 0.40% (+14%); R117 0.36% (+3%); W121 0.45% (+29%); W125 0.42% (+20%); R114 0.36% (+3%); linked component (all) 2.52% (+620%). **Carried by: W121, linked component (all).**
 
