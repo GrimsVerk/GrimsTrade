@@ -862,6 +862,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Convention line in `research/protocol.md` ("Counting tries").
   - Not done: no count section for W123 in gate-null.md (summary lane).
 
+- DONE news-pessimism-rep-1 (R123, required replication of W123, PR #504; `research/news-pessimism-rep-1.md`): W123's
+  design frozen on 1936-05-19 .. 1963 of the same American Stories counts (W123's floor fails there; floor fixed from
+  counts only at 2 financial articles and 200 tokens a session). **FAIL, W123 dead**: b +0.07 bp per SD, NW t +0.07,
+  rank 24/41, 7,238 sessions. Bridge: W123's own span at the new floor t -2.38, so the years, not the floor, make the
+  gap. +1 gate under W123's mechanism, no mechanism; R123 row in gate-null.md, no count section. Follow-ups: none
+  (W123's DEEPER items lose their purpose).
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
   SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
