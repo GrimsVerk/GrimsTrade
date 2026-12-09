@@ -119,8 +119,9 @@ checked by hand). A row not found before a P8 stop goes to step B and the decisi
 Note on running: step C was run by a scratch driver with the same module list, arguments and
 file handling as the committed `research/lib/p8gap3_stepc.py` (committed after the run; it calls
 `p8audit.py` with the running interpreter instead of `uv run python`). The step A / B outputs of
-W59 were written to gate-power-custody's audit folder before the folder copy was taken; copies
-are under `<cache>/p8-gap-3/audit/`.
+W59 were written to gate-power-custody's audit folder before the folder copy was taken; after
+review they were moved out to `<cache>/p8-gap-3/audit/moved-from-gate-power-custody/` (copies
+also in `<cache>/p8-gap-3/audit/`), so that folder again holds only gate-power-custody's files.
 
 ## 4. W59: result
 
