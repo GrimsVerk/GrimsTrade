@@ -850,7 +850,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 power-scale-recompute-1: scale notes on the power tables and a recompute of gate-power-2/-3 on the pooled per-period IR scale; branch power-scale-recompute-1
+- DONE power-scale-recompute-1 (PR #578; post hoc, counts unchanged): gate-power-2 / -3 / custody IR columns were
+  already on the pooled per-period scale (code: mean t shift / sqrt(years of DK periods)); dated notes in the three
+  records. 67 kept rows rebuilt (20,000 shared-phase draws each, all reproduce): at pooled IR 0.30 median power 36.5%
+  (old kill-only rule) -> 15.9% at the bar 3.209 -> 5.0% against each design's own real-null critical value
+  (median 3.99, above the bar in 60 of 67); IR 0.15: 20.2 / 5.2 / 1.2%. Re-read notes (pooled analytic at IR 0.30):
+  W125 0.558, W126 0.058, W128 0.469, carbon-xc-1 0.036 (0.088 simulated); trilemma, top-share, turnover and
+  country-risk stops hold. SUMMARY power bullet: result plus the short-panel DK t sentence (R1 (d)).
+  Follow-ups: lead's call whether to re-state W125 / W126 guards and whether CX1 runs; pooled rows for the 10
+  code-gate-refused rows when their draws come back; finer r grid for W41 / W40 / W18; R1's synthetic floor
+  (`powercalib1.design_power`) beside c_own once #575 merges.
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse

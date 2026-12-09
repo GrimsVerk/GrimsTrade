@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import importlib
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import powerscale1 as ps  # noqa: E402
+ps: Any = importlib.import_module("powerscale1")
 
 
 def test_bar_is_the_one_sided_z_of_the_family_bar() -> None:

@@ -143,5 +143,6 @@ Step 1b's guard number (1.000 at IR 0.30) is on the **per-row** scale. On the **
 per-period portfolio scale** of the CoS ruling of 2026-12-09, the record's own reviewer check
 already gives 0.088 (simulated, t >= 3.211); the analytic form P = Phi(0.30 x sqrt(22) - 3.211)
 gives 0.036, and against the design's own null critical value (power-calib-1's Sc22 shape: 4.61-4.68)
-about 1-2%. Neither 0.70 nor the conditional re-test line (0.626) is met on that scale. No gate
+about 1-2% (that synthetic value is a floor under R1 (b), `docs/DECISIONS.md`, #575: the
+gate would be judged against the larger of it and the real-null value). Neither 0.70 nor the conditional re-test line (0.626) is met on that scale. No gate
 has run and no count changes; whether CX1 runs is the lead's call.

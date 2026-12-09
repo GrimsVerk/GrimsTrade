@@ -131,3 +131,13 @@ gates, bar 0.10 / 148 = 0.000676.
   written, because no outcome number exists.
 - Guard test `tests/test_no_downloaded_data.py` passes. No data file committed.
 - Place names: only historical and market facts (base countries as ISO codes).
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc, nothing re-scored)
+
+This guard compared two analytic figures on the **per-row** scale (candidate 0.80, R106 0.89).
+On the **pooled per-period scale** of CoS ruling R1 (`docs/DECISIONS.md`, #575), the same
+analytic form P = Phi(0.30 x sqrt(years) - 3.205) gives the candidate at most **0.615** (136
+years, an upper bound) and R106 **0.348** (88 years); this lane's simulation of R106's own design
+on real surrogates gives 40.2% at the bar and 28.0% against its own null critical value (3.64) at
+pooled IR 0.30 (`research/power-scale-recompute-1.md`). The candidate stays below 0.70 and below
+twice R106 on every reading, so **the stop stands**; no count changes.

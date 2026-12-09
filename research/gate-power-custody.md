@@ -187,9 +187,14 @@ spanned by the gate's DK periods; the number of markets or rows never enters. ga
 (`gatepower3.report`, `ir_power`) and the custody recompute (`gpcustody_recompute.ir_of`) reuse
 these two functions unchanged. This is tally-4's yardstick: the annual IR of the gate's pooled
 position as its DK t sees it (mean t = IR x sqrt(years)), the scale of the 0.15 / 0.30 anchors
-and of the CoS ruling of 2026-12-09 (power-calib-1, #575). So these columns do **not** overstate
-power on the pooled scale; the per-row (market-year) scale belongs to the cards' analytic guard
-formula. What the columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
+and of the CoS ruling R1 of 2026-12-09 (`docs/DECISIONS.md`, power-calib-1, #575). So these
+columns do **not** overstate power on the pooled scale the way a per-row reading would. One
+caveat from #575's review: on 22-24 periods the DK-t yardstick runs about 15% above the true
+Sharpe of the pooled position, so on short panels an IR read here is a slightly high reading of
+the true pooled Sharpe (power at a true pooled IR is a little lower than the column says).
+The per-row (market-year) scale belongs to the cards' analytic guard formula. What the
+columns give is the gate's kill-only rule (|t| >= 2 with the rank, an upper
 bound), not power at the bar. Power at pooled IR 0.15 / 0.30 at the bar (3.209) and against
-each design's own simulated null critical value, for the kept rows:
+each design's own null critical value from 20,000 real shared-phase surrogates (R1 (b)'s
+real-null value; R1's synthetic value is a floor under it, not computed there), for the kept rows:
 `research/power-scale-recompute-1.md`. Nothing here is re-scored; counts unchanged.

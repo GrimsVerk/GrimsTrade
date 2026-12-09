@@ -1,4 +1,4 @@
-# power-scale-recompute-1: the power tables' IR columns were already on the pooled per-period scale; at the bar and on that scale the kept gates had a median power of about @A30@% at IR 0.30 (@A15@% at 0.15), and against each design's own null critical value about @B30@% (@B15@%)
+# power-scale-recompute-1: the power tables' IR columns were already on the pooled per-period scale; at the bar and on that scale the kept gates had a median power of about 16% at IR 0.30 (5% at 0.15), and against each design's own null critical value about 5% (1%)
 
 Methods lane `power-scale-recompute-1`, 2026-12-09 (UTC). Branch from `main` e5ebb488, PR #578.
 Card [`cards/power-scale-recompute-1.md`](cards/power-scale-recompute-1.md), pushed before any
@@ -6,7 +6,7 @@ number (216b4de2). **Post hoc by construction** (every row is a past gate): no g
 nothing re-scored, **no count change** (150 mechanisms, 132 gates, ten kill-only passes; bar
 0.10 / 150, z 3.209), no download. CPU: 3 worker processes, one BLAS thread each, under the
 audit hook. Context: power-calib-1 (PR #575, not merged; read with `git show`, nothing copied)
-and the CoS ruling of 2026-12-09 (about 19:58 UTC): the guard is stated on the pooled per-period
+and the CoS ruling R1 of 2026-12-09 (about 19:58 UTC; its DECISIONS entry is on #575): the guard is stated on the pooled per-period
 portfolio scale, and each card reports its design's own simulated null critical value.
 
 - Code: `research/lib/powerscale1.py`; tests `tests/test_powerscale1.py` (6, offline).
@@ -15,7 +15,27 @@ portfolio scale, and each card reports its design's own simulated null critical 
 
 ## Verdict, plainly
 
-@VERDICT@
+1. **The IR columns of gate-power-2, gate-power-3 and the custody recompute are on the pooled
+   per-period scale**, not per row (read from the code: section 1). They do not overstate power on
+   the scale of the CoS ruling. The per-row scale is the cards' analytic guard formula.
+2. **At the bar, on that scale, the gates were much weaker than the old columns read.** Over the
+   67 kept rows that could be rebuilt (77 with a period calendar, less 10 whose cached draws the
+   code gate refuses), at a pooled IR of 0.30: median power **36.5%** on the old column (the
+   kill-only rule |t| >= 2 with the rank, 60 rows reaching the IR), **15.9%** at the bar 3.209
+   (rule (a)), **5.0%** against each design's own null critical value (rule (b)). At IR 0.15:
+   20.2% / **5.2%** / **1.2%**. If every gate had carried a pooled IR of 0.30, about **12.3**
+   passes at the bar would have been expected (6.3 against the designs' own critical values),
+   against 22.4 kill-only passes on the old column; at IR 0.15, 4.2 (1.4) against 13.7. One gate
+   of 67 (W35, 153 years of monthly rows) had 50% at the bar at IR 0.30.
+3. **The designs' own (real-null) critical values are above the nominal bar in 60 of 67 rows** (median
+   3.99, range 2.42-10.68): under no effect the DK t reaches 3.209 in a median 0.5% of draws (8 x
+   the nominal 0.067%); summed over the 67 rows, about 1.1 false passes at the bar against 0.04
+   nominal. Short panels are worse (under 25 years of periods: median c_own 4.24, size 0.95%).
+4. **Guards passed on the per-row scale fail on the pooled one** (W125 0.558, W126 0.058,
+   W128 0.469, carbon-xc-1 0.036-0.088 at IR 0.30); the stopped step-1 guards still fail. Results stand, counts unchanged (section 4).
+5. Plainly: the record's "0 real passes in 132 gates" says even less about small effects than
+   gate-power-2 said. At a realistic live pooled IR of 0.15 a typical gate had about a 1-5%
+   chance of clearing the bar. Nothing is re-scored and no count changes.
 
 ## 1. Which scale the tables are on (from the code)
 
@@ -23,7 +43,9 @@ portfolio scale, and each card reports its design's own simulated null critical 
 within draws) by `sqrt(years)`, and `gatepower2.years_of` is the calendar years spanned by the
 gate's DK periods; the number of markets or rows never enters. gate-power-3 and the custody
 recompute reuse both functions unchanged. This is tally-4's yardstick: the annual IR of the
-gate's pooled position as its DK t sees it (mean t = IR x sqrt(years)). **So the IR columns of
+gate's pooled position as its DK t sees it (mean t = IR x sqrt(years); #575's review: on 22-24
+periods this yardstick runs about 15% above the true pooled Sharpe, so short-panel IRs read a
+little high). **So the IR columns of
 gate-power-2, gate-power-3 and gate-power-custody are on the pooled per-period scale, not per
 row**; they do not overstate power on that scale, and the SUMMARY / layman-guide sentence the
 brief asked for in the per-row case is not needed. The per-row (market-year) scale is the cards'
@@ -35,7 +57,51 @@ upper bound), not power at the bar. That is what the recompute adds.
 
 ## 2. The recompute (card method, as run)
 
-@RECOMPUTE@
+Per row, from the gate-power-2 / -3 design (adapter unchanged): 20,000 shared-phase surrogates
+of the gate's own dose (the design's own seed: the first 1,000 are gate-power-2's draws), the
+real outcome as noise, planted r = 0, 0.25, 0.5, 1, 2, 4, 8, 16%; true-position t only (the shared
+DK fit; W79 its own Newey-West). Pooled IR per r = mean planted shift / sqrt(years). (a) share
+with t >= 3.209; (b) share with t >= c_own, the (1 - 0.10/150) quantile of the 20,000 null t's.
+Power at pooled IR 0.15 / 0.30 by linear interpolation in IR. In the terms of CoS ruling R1
+(the DECISIONS entry on #575's branch, head c9900280, read before its merge), c_own is the **real-null
+critical value** (real outcome, the gate's own dose, 20,000 >= 15,000 surrogates); R1's synthetic
+design value (`powercalib1.design_power`, 100,000 draws) is a **floor** under it and a gate is
+judged against the larger of the two. The floor is not computed here, so (b) can only fall if it
+were added. The cost rule (40 minutes) never
+bound: the two daily panels took about 4 minutes each.
+
+**Reproduction:** in all 67 rows the share of the first 1,000 draws with t >= 3.19 at r 1% and
+4% equals the recorded `bar_family` figures exactly.
+
+**Rows not computed.** 7 kept rows have no period calendar (W105, W109, W110, W120, W123, R123,
+W124; no pooled figure before either). 10 kept rows were refused by the code gate when their
+design was loaded: W56 and W74 (gate-power-2's draws refused since p8-slip-3) and the eight of
+`snaps.GP2_UNTOUCHED_P8_RUN` (W58, W91, W95, W98, W99, W100, W101, W108: untouched by the custody
+audit, but their capture runs also read P8 copies, and gate-power-cure-1's rulings refuse their
+cached designs). As the card says, a refusal is reported, not worked around; their recorded
+figures stand.
+
+| set (rows) | pooled IR | old: main rule, median (expected; rows reaching) | (a) bar 3.209: median (expected) | (b) own c_own: median (expected) |
+|---|---:|---|---|---|
+| gate-power-2 (55) | 0.15 | 19.3% (10.8; 55) | 4.4% (3.1) | 1.3% (1.3) |
+| gate-power-2 (55) | 0.30 | 34.3% (18.0; 49) | 15.3% (9.7) | 5.5% (5.7) |
+| gate-power-3 (12) | 0.15 | 24.6% (2.9; 12) | 7.8% (1.2) | 0.6% (0.1) |
+| gate-power-3 (12) | 0.30 | 37.5% (4.4; 11) | 18.6% (2.5) | 2.2% (0.6) |
+| **all (67)** | **0.15** | **20.2% (13.7; 67)** | **5.2% (4.2)** | **1.2% (1.4)** |
+| **all (67)** | **0.30** | **36.5% (22.4; 60)** | **15.9% (12.3)** | **5.0% (6.3)** |
+
+On the same 60 rows the old column reaches at IR 0.30 (added after the first look, presentation
+only): (a) 15.2% (10.4), (b) 4.8% (5.5). Rows with power >= 50% at IR 0.30: old 10, (a) 1, (b) 1
+(W35 both: 65.5% / 89.1%; its own c_own is 2.42, below the bar). The old figures are the custody
+recompute's IR figures restricted to these 67 rows (65 + 19 kept rows recorded 19.8% / 36.6% at
+IR 0.15 / 0.30). Seven rows have c_own below 3.209 (W35 2.42, W68 2.67, R32 2.88, W103 3.02, W32
+3.07, W41 3.17, W106 3.18), where (b) is the higher of the two. Every row:
+`results/power-scale-recompute-1.md`.
+
+Reading (post hoc): the old columns measured the gates' kill-only rule at |t| >= 2, which no
+gate could turn into a project pass; at the bar that a pass would be read at, and with the
+design's own null, a median kept gate had about a 1-in-20 chance at an in-sample paper-size
+pooled IR of 0.30, and about 1-in-100 at a realistic live 0.15.
 
 ## 3. The short-panel DK t
 
@@ -43,14 +109,20 @@ upper bound), not power at the bar. That is what the recompute adds.
 periods (power-calib-1's tails: 0.61-1.02% at 3.209 on 22-24 periods, 9-15 x the nominal 0.067%;
 carbon-xc-1 step 1b: 1.1% on its real rows), so past kill-only passes on short annual panels were
 likelier to be noise than stated; no count changes** (all ten kill-only passes were killed by
-their replications anyway). @DKROWS@
+their replications anyway). In this recompute the same holds for the past gates' own designs: on the 25 kept rows with
+fewer than 25 years of periods the median null size at 3.209 is 0.95% and the median own critical
+value 4.24 (the 42 longer rows: 0.41%, 3.95); among the kill-only passes' rows, W45 (15 years)
+4.61, W114 and W117 (19 years) 5.47 and 5.21, against W32 3.07, W36 3.78, W111 3.53. The gates'
+kill-only rule read |t| >= 2 (with the rank, and the #284 condition from its adoption), so the
+oversize there is the #284 question, already measured; at the bar it is larger.
 
 ## 4. Re-read of the guards passed on the per-row scale (dated notes added; results stand)
 
-Cards grepped for the re-test guard: W125 (invest-rate-xc-1) and W126 (policy-rate-xc-1) passed
-it; carbon-xc-1 step 1b met its power bar (and the conditional re-test line); country-risk-xc-1,
-top-share-xc-1, turnover-xc-1 and trilemma-shock-xc-1 failed or stopped (nothing to re-read);
-demography-xc-1 had no guard. On the pooled scale, with power-calib-1's analytic form
+Cards grepped for the re-test guard (R1 (c) asks for W125, W126 and the step-1 guards since):
+W125 (invest-rate-xc-1) and W126 (policy-rate-xc-1) passed it; carbon-xc-1 step 1b met its power
+bar (and the conditional re-test line); W128 (top-share-xc-2) met the lead's per-row 0.60 rule;
+trilemma-shock-xc-1, top-share-xc-1, turnover-xc-1 and country-risk-xc-1 failed or stopped at
+step 1 (re-read too, to check the stop holds on the pooled scale); demography-xc-1 had no guard. On the pooled scale, with power-calib-1's analytic form
 P = Phi(IR x sqrt(years) - z) (before any small-sample correction, so if anything high):
 
 | Use | per-row figure on the card | years | pooled analytic at IR 0.30 (0.15) | on the pooled scale |
@@ -58,14 +130,21 @@ P = Phi(IR x sqrt(years) - z) (before any small-sample correction, so if anythin
 | W125 invest-rate-xc-1 | 0.83 | 125 | 0.558 (0.063) | below 0.70 (still > 2 x W101's 12.8%) |
 | W126 policy-rate-xc-1 | 0.759 | 29.75 | 0.058 (0.008) | far below 0.70 |
 | carbon-xc-1 step 1b | 1.000 (simulated) | 22 | 0.036 (0.006); simulated 0.088 (its reviewer) | far below 0.70 |
+| W128 top-share-xc-2 (lead's >= 0.60 rule) | 0.826 | 109 | 0.469 | below 0.60 and 0.70 |
+| trilemma-shock-xc-1 (stopped) | 0.80 vs R106 0.89 | 136 (upper bound) vs 88 | 0.615 vs R106 0.348 (R106 simulated here: 40.2% bar, 28.0% own c) | still fails (< 0.70); stop stands |
+| turnover-xc-1 step 1 (conditional guard) | 0.66 | 24 | 0.041 | fails on both scales |
+| country-risk-xc-1 step 1 | at most 0.69 | 2 as-known | about nil | fails on both scales |
 
 W125's guard also set the per-row 0.83 beside earlier gates' figures that were already on the
 pooled scale (W48 18.8%, W101 12.8%): two different effect sizes. W101's and W48's cached draws
 are refused by the code gate (W101: `snaps.GP2_UNTOUCHED_P8_RUN`; W48 held), so no new figure
-for them here. **Results stand and count as counted (W125 and W126: +1 gate each, both failed;
-carbon-xc-1: no gate has run)**; whether past guards are re-stated, and whether CX1 may run, is
-the lead's call. Notes: `invest-rate-xc-1.md`, `policy-rate-xc-1.md`, `carbon-xc-1.md` and their
-cards.
+for them here. Under R1 these guards would be stated by simulating each card's design with a
+100,000-draw synthetic floor; not done here (the analytic figures are before any small-sample
+correction, so if anything high). **Results stand and count as counted (W125, W126 and W128: +1
+gate each, all failed; the stops stand; carbon-xc-1: no gate has run)**; whether past guards are re-stated, and whether CX1 may run, is
+the lead's call. Notes: `invest-rate-xc-1.md`, `policy-rate-xc-1.md`, `carbon-xc-1.md` (and these
+three cards), `top-share-xc-2.md`, `trilemma-shock-xc-1.md`, `top-share-xc-1-step1.md`,
+`turnover-xc-1-step1.md`, `country-risk-xc-1-step1.md`.
 
 ## Limits
 
@@ -79,7 +158,7 @@ cards.
   doses (W41, W40, W18) the first grid step (r 0.25%) is already far above IR 0.30, so their
   figures at 0.15 / 0.30 are linear guesses across a wide gap (rough; probably high).
 - `years` is the calendar span of the DK periods; on panels with gaps it is a span, not a count.
-- 7 kept rows have no period calendar (no pooled figure, as before); @REFUSED@
+- 7 kept rows have no period calendar (no pooled figure, as before); 10 were refused by the code gate (section 2); the 14 held rows and R36 are out by the custody rules.
 
 ## Follow-ups
 

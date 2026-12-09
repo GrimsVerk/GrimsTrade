@@ -139,5 +139,9 @@ IR 0.30 (0.063 at IR 0.15), before any small-sample correction; 0.558 is below 0
 scale the guard would not have passed (it would still be more than twice W101's 12.8%). W101's
 cached gate-power-2 draws are refused by the code gate (`snaps.GP2_UNTOUCHED_P8_RUN`), so this
 lane has no new figure for it; W48's row is held. **The result stands and counts as it was
-counted** (W125, +1 gate under W48's mechanism, failed); no count changes. Whether past guards
+counted** (W125, +1 gate under W48's mechanism, failed); no count changes.
+R1 (`docs/DECISIONS.md`, #575) would state this guard by simulating the card's design
+(`powercalib1.design_power`, at least 100,000 null draws for the critical value, a floor under the
+real-null value); not done here, and the analytic figure above is before that correction, so if
+anything high. Whether past guards
 are re-stated is the lead's call. Details: `research/power-scale-recompute-1.md`.
