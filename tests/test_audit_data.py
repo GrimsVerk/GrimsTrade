@@ -14,6 +14,11 @@ from grimstrade import data, gym, run_daily, sources
 from grimstrade.data import Bar, History
 from grimstrade.gym import Decision
 
+# Nearly all of a daily run's time here goes to reading this checkout's research tally (every
+# branch's research/tries.md), nine times per run and the same each time: read it once per
+# distinct repo state instead (ci-speed-1; `research_memo` in conftest.py).
+pytestmark = pytest.mark.usefixtures("research_memo")
+
 NO_COSTS = {"crypto": gym.Costs(0, 0), "etf": gym.Costs(0, 0)}
 Row = tuple[date, float | None, float | None, float | None, float | None, float | None]
 
