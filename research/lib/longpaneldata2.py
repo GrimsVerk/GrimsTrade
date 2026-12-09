@@ -98,9 +98,9 @@ def unpack(date: str) -> None:
     root = cache_root()
     for name in ARCHIVES:
         target = lane_dir(date) / name
-        if target.exists() and any(target.iterdir()):
-            raise FileExistsError(f"{target} is not empty: unpack only into a new folder")
-        target.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            raise FileExistsError(f"{target} exists: unpack only into a new folder")
+        target.mkdir(parents=True)
         with zipfile.ZipFile(root / INPUTS[name]) as z:
             for info in safe_members(z):
                 dest = target / info.filename
