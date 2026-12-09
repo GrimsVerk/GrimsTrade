@@ -133,5 +133,18 @@ Interpolated power there is about 0.18 at t >= 3.211. Even the overshooting cell
 0.42. **No calibration reaches 0.70.** At the design's own critical value of 4.81, power at pooled
 0.30 is 0.01-0.11.
 
-Note: the "i.i.d. check" line of the `step1b_pooled` output ran with central noise (the check call
-passes no noise argument). It is a duplicate of the central check, not an i.i.d. figure.
+Note: the i.i.d. check is a real i.i.d. run. It matches the central 1.148 because, at a large
+planted effect, the direct IR is set by the unequal year sizes, not by the noise.
+
+- **Precision of the critical value:** the simulated critical value of 4.81 rests on about 13 tail
+  draws out of 20,000. DECISIONS (#575) asks for at least 100,000 draws for a guard. The stop does
+  not depend on this value: the guard fails at 3.211 already.
+- **Two readings of "pooled IR".** On this design the direct portfolio IR saturates as the planted
+  effect grows: 0.247, 0.481 and 1.148 at per-row IR 0.039, 0.078 and 0.30. The lead's review puts
+  the ceiling near 1.4. This happens because 1984-1987 have only 1-2 rows a year, while later years
+  have 21-83. So "mean t / sqrt(T)" and the direct portfolio Sharpe are different scales. Power at
+  pooled IR 0.30 under each:
+  (a) mean t / sqrt(T) (k = 7.65, as fixed in amendment 2): **0.109**;
+  (b) direct portfolio Sharpe of 0.30 (between per-row 0.039 and 0.078): **about 0.18**
+  interpolated, and at most 0.42.
+  **The stop holds under both.**
