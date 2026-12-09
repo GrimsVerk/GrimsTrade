@@ -201,6 +201,19 @@ def check_on_recaptures(kind: str) -> None:  # pragma: no cover - needs the cach
 
     lane2 = lane_dir("gp2")
     g2.cache_dir = lambda sub="": lane_dir("gp2", sub) if sub else lane2  # type: ignore[assignment,misc]
+    # gatepower2.load raises at the first P8-built gate (p8_guard, flag unset) and stops the whole
+    # check; here a refusal by the reader's own guard becomes that row's "not re-run" reason.
+    import snaps
+
+    o_load = g2.load
+
+    def load(gid: str) -> Any:
+        try:
+            return o_load(gid)
+        except snaps.P8QuarantineError as e:
+            return None, f"refused by p8_guard: {str(e)[:60]}"
+
+    g2.load = load  # type: ignore[assignment]
     if kind == "gp2":
         g2.check()
         stored = root() / "gate-power-2" / "check.json"
