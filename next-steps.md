@@ -850,7 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 tally-11-open: re-tally the equity family and J3 without W50 and W53-W55 (P8-origin custody; post hoc re-reading, not a new test); branch tally-11-open
+- DONE tally-11-open (PR #545; `research/tally-11-open.md`): post hoc custody re-tally of tally-9's equity
+  readings without W50 and W53-W55 (P8 rule), W56 / W59 re-simulated from open data, every gate on one yardstick
+  (R117 / W115 per-calendar, R114 in). Common r without W41 0.47% -> 0.63% (links ignored 0.33% -> 0.41%), J3
+  0.58% -> 0.70%, IR95 0.224 -> 0.249 / with additions 0.213 -> 0.237; E-S2 unchanged; no reading tightens.
+  Follow-ups: SUMMARY to quote this re-tally once merged (wording in the record); joint simulation of the
+  cross-calendar linked gates (DEEPER); bond family custody after #541's hand-download item.
 - DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
   module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite
