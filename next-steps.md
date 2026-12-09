@@ -3227,7 +3227,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
   - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
 
-- IN PROGRESS 2026-12-09 ideas-hunt-4: literature and open-data hunt for NEW mechanisms with real power (long panels); record research/ideas-hunt-4.md, sketch rows in ideas.md; branch ideas-hunt-4
+- DONE 2026-12-09 ideas-hunt-4 (branch ideas-hunt-4; `research/ideas-hunt-4.md`; no statistic, no card, no gate): two mechanisms new by the lane's search, with real power on open long panels: `top-share-xc` (top 1% income share predicts lower premia, Toda and Walsh 2020; WID x JST, N_eff about 150, power 0.58 at IR 0.3; replication leg `top-share-wide` on WID x JKP) and `turnover-xc` (aggregate turnover predicts lower returns, Jones 2002; World Bank GFDD CC BY 4.0 x JKP, power 0.49; published counter-evidence in emerging markets). Ranks 4-5 weak. Counts unchanged.
+  - LEAD: counting calls (top-share-xc new or W38's; turnover-xc new or W9's / W114's).
+  - CoS: WID licence (no text found; Goyal-Welch precedent?), Chinn-Ito ('All rights reserved', use invited), the tier of the host of Jones's data (names Claude agents, partial Disallow); the Toda-Walsh working paper's host is Tier 1 (owner by hand).
+  - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
+  - SUMMARY lane: W125 has no count section, so `ledgerconsistency1.py` prints 149 / 129 (W125 read as new); its row says under W48 (148 / 129).
 
 ## Lane queue (each from `main`)
 
