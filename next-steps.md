@@ -3622,6 +3622,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
+- DONE 2026-12-09 p1-default-split-1 (PR #582; record `research/p1-default-split-1.md`; step A only, no card, no return read): P1's cleaned bond file carries no dated default or arrears notes (no note or payment column; keyword hits only in loan names, which date settlements, not defaults; the printed-yield flag is missing on the whole pool through 1869-1879, where the 1875-77 cluster sits). Lane stopped as the brief says. Counts unchanged.
+  - CoS browser item: P1's original section file for government loans (same host and way as the three section files of 2026-12-07; page in the lead's hand-back). The cached railway, bank and miscellaneous sections carry a source-note column and month-dated last-payment fields: if the government section does too, it gives a hindsight-free arrears clock.
+  - DEEPER (after the file lands): step A again on it (columns, fill, payment-date shape, match to the cleaned loans), then a split card on #399's plain index; at most one of the two groups can reach #399's 8-cluster line (13 clusters in all).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
