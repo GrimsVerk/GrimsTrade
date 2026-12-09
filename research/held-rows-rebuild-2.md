@@ -26,6 +26,8 @@
 - **No P8 fetch, no P8-origin file opened.** Every script step ran under the audit hook
   (`research/lib/p8audit.py`), `GRIMSTRADE_P8_REPRODUCE` unset, exit 0 each time. No gate, no
   re-score, no aggregate or count change.
+- **No power figure** is computed or quoted here, so the CoS ruling that power figures state
+  their IR scale (per row or pooled per-period portfolio IR, #575) has nothing to apply to.
 
 Meta lane `held-rows-rebuild-2`, 2026-12-09 (UTC). Brief: the two WIDER follow-ups of
 held-rows-rebuild-1 (#561, section 3 and "Follow-ups"), from `main`, not stacked on #561 (still
