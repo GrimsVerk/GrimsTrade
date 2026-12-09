@@ -29,6 +29,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from grimstrade import redactions
 from grimstrade.data import History, ends_mid_line
 
 DECISIONS = Path("ledger/decisions.jsonl")
@@ -277,30 +278,65 @@ def _register_rows(repo: Path) -> list[dict[str, str]]:
     """The committed register's tries, in the shape of a `research/tries.md` table row. A line
     that is not a JSON object with an idea is skipped: the tables are still read, and a bad line
     must not stop the daily run."""
+    return [
+        r for text in _research_texts(repo, RESEARCH_REGISTER) for r in _register_text_rows(text)
+    ]
+
+
+def _register_text_rows(text: str) -> list[dict[str, str]]:
+    """`_register_rows` for one register text."""
     rows = []
-    for text in _research_texts(repo, RESEARCH_REGISTER):
-        for line in text.splitlines():
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            if not isinstance(r, dict) or not isinstance(r.get("idea"), str):
-                continue
-            sharpe = r.get("sharpe")
-            row_line = r.get("line")
-            variant = str(r.get("variant") or "")
-            if isinstance(row_line, str) and _split_by_a_bar(row_line):
-                variant = row_line.strip()  # its key is its whole line, as in `_table_rows`
-            rows.append(
-                {
-                    "idea": r["idea"],
-                    "variant": variant,
-                    "kind": str(r.get("kind") or "variant"),
-                    "period": str(r.get("period") or "train"),
-                    "sharpe": "" if sharpe is None else str(sharpe),
-                }
-            )
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or not isinstance(r.get("idea"), str):
+            continue
+        sharpe = r.get("sharpe")
+        row_line = r.get("line")
+        variant = str(r.get("variant") or "")
+        if isinstance(row_line, str) and _split_by_a_bar(row_line):
+            variant = row_line.strip()  # its key is its whole line, as in `_table_rows`
+        rows.append(
+            {
+                "idea": r["idea"],
+                "variant": variant,
+                "kind": str(r.get("kind") or "variant"),
+                "period": str(r.get("period") or "train"),
+                "sharpe": "" if sharpe is None else str(sharpe),
+            }
+        )
     return rows
+
+
+def tree_research_keys(repo: Path) -> dict[str, list[tuple[str, str]]]:
+    """The research keys (idea, variant) the record would take from `repo`'s working tree alone,
+    as `_visible_research` keys them (stripped, lower case, video-link and listed variants as
+    their opaque ids), by file: `research/tries.md` rows, register rows, and every idea named
+    in `research/ideas.md` (variant ""). Reads no branch. For the private-name guard test."""
+    out: dict[str, list[tuple[str, str]]] = {}
+
+    def text(rel: str) -> str:
+        path = repo / rel
+        return path.read_text(errors="replace") if path.exists() else ""
+
+    rows = {
+        RESEARCH_TRIES: _table_rows(text(RESEARCH_TRIES), tries=True),
+        RESEARCH_REGISTER: _register_text_rows(text(RESEARCH_REGISTER)),
+    }
+    for rel, found in rows.items():
+        out[rel] = [
+            (
+                r.get("idea", "").strip().lower(),
+                opaque_variant(r.get("variant", "").strip().lower()) or "",
+            )
+            for r in found
+        ]
+    out[RESEARCH_IDEAS] = [
+        (r.get("idea", "").strip().lower(), "") for r in _table_rows(text(RESEARCH_IDEAS))
+    ]
+    return out
 
 
 def _split_by_a_bar(line: str) -> bool:
@@ -407,6 +443,10 @@ REDACTED_KEYS: tuple[Redaction, ...] = (
         redacted="16d0b50e199371c6b1abd4e820d48827f4a09dca2639c18a793def0516428088",
         stage=1,
     ),
+    # register-redact-2: every key whose text matches a guard name of the private registry,
+    # matched case-insensitively (the record keeps variants in lower case); one entry per register
+    # row, so a key on three duplicate rows has three entries (same key, same id).
+    *(Redaction(key, row, redacted, 2) for key, row, redacted in redactions.STAGE_2),
 )
 _LISTED = {r.key: r for r in REDACTED_KEYS}
 STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS}))
