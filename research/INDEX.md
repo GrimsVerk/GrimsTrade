@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -484,3 +484,4 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [gate-power-custody](gate-power-custody.md) | 2026-12-09 | Which gate-power rows read P8-origin copies after #406, and what do the kept rows say? | 14 held, R36 withdrawn; kept 65 rows median 46.3% at r 1%, all 84 kept rows 41.5%; no re-test guard changes. | data | - | #550 |
 | [p8-audit-ci](p8-audit-ci.md) | 2026-12-09 | Can every test and lane run be stopped from opening P8-origin files? | Yes: an open-audit hook for every pytest session and lane script; full suite 0 P8-origin opens. | tool | - | #551 |
 | [gate-power-cure-1](gate-power-cure-1.md) | 2026-12-09 | Can W82's power row be cured on the open unemployment vintages? | No: they are quarterly (t +0.515 on 105 rows against +0.425 on 176); W82 stays held, aggregates unchanged; more draw sets gated. | data | - | #554 |
+| [held-rows-rebuild-1](held-rows-rebuild-1.md) | 2026-12-09 | Do the held gate-power rows have open routes, and what power do they show on open doses? | Three rebuilt as new labelled rows outside the aggregates: W90-rb 50.8% at r 1% (held 50.0%), W83-rb 41.0% (held 53.3%, fewer rows), W82-rb 21.8% (held 24.9%); the other 11 have no open copy on disk (BEA: CoS browser item; publisher A and B: owner by hand; W51: Board archive fetch lane). | data | - | #561 |

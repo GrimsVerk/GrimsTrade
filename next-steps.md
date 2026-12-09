@@ -864,6 +864,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   audit hook; BIS snapshots; private mode off), counts in What we know now, Still open. Pooled tally wording untouched
   (tally-12-joint, #553). INDEX: 27 rows (400). Guide counts. Register re-run on every remote branch: 5,913 tries, N 1,761 /
   N_eff 798 / z 4.84 unchanged. 32 entries here marked `[folded: summary-33]`. No statistic, no try.
+- DONE 2026-12-09 country-risk-xc-1 step 1 (branch country-risk-xc-1; card `research/cards/country-risk-xc-1.md`, record
+  `research/country-risk-xc-1-step1.md`; dose side only, no return read): design A (WGI governance change) has NO as-known
+  route: the open WDI archive holds the estimates only from its 2023-12 vintage, so return years 2024-2025 (177 rows), power at
+  most 0.69 at IR 0.30: the re-test guard (W27 line 0.74, W41 0.70) FAILS; design A stops. The revised current release would
+  have N_eff 356 (0.98) but its dose correlates only 0.83 with first-published values. Counts unchanged.
+  - Lead: counting call (W27 by the card) does not change the verdict. Only rescue: past WGI release files from a web archive or
+    a third-party compilation (neither ruled; CoS check only if the lead wants the idea alive).
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
@@ -873,6 +880,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
     archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
     WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
+- DONE carbon-xc-1 steps 1 and 1b (PR #557, branch carbon-xc-1; `research/carbon-xc-1.md`): dose side only, no return read.
+  37 WDI archive vintages on disk (795 MB, sha256 manifest). Analytic: N_eff 738 (88 markets, 22 return years 2000-2024),
+  power 1.00 at IR 0.30. Step 1b (lead's condition): CX1's own DK t simulated on the real rows and dose, 2,000 draws:
+  power 1.000 at IR 0.30 per row (about 2.7 as a yearly portfolio IR); 0.088 at a yearly portfolio IR of 0.30;
+  0.965 at IR 0.15 per row; bar met; null size about 1% at t >= 3.211 (DK t oversized on 22 years, SD 1.27).
+  NEW accepted by the lead (CoS may still rule re-test; same bar); gate W129 reserved. Next: a fresh review merges #557;
+  the go for step 2 (gate W129 = CX1, card unchanged) waits for power-calib-1.
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
@@ -3498,6 +3512,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - [folded: summary-33] DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Family readings WITHHELD under p8-exit-1 5.1 (they read W50 / joint-five draws); a reading computed earlier on the branch was withdrawn. Every number traced to R117 / W115 / R114 inputs and draws (file list in the record). No gate, no count change.
   - After the p8-exit-1 rebuild of the tallies (without W50 / W53-W56): re-read the equity readings with this lane's R117 / W115 draws (cache `tally-calendar-adapters/`); tally-10-joint too when it resumes.
+
+- DONE 2026-12-09 held-rows-rebuild-1 (record `research/held-rows-rebuild-1.md`; card first): W82, W83 and W90 rebuilt as new labelled power rows on open Philadelphia Fed real-time doses (gate-power-2's method unchanged), outside every aggregate; the recorded rows stay held. Rule (b) / (a) power at r 1%: W90-rb 50.8% (held 50.0%), W83-rb 41.0% (held 53.3%; open vintages start 1962-11, 753 rows instead of 1,020), W82-rb 21.8% rule (a) (held 24.9%; known-family rule (b) 14.0%). No aggregate, verdict or count change. The other 11 held rows: no open copy on disk; routes listed in the record, section 3.
+  - WIDER: Board G.19 release archive for W51 (save and read a real robots.txt of the Board's site first; the saved copy is a 404 page); Dallas Fed `<country>unemp.xls` for W73 / R73 (check coverage past 2013-06 first); BEA rebuilt rows when fetch-list item 3 lands.
+  - LEAD: whether rebuilt rows ever enter an aggregate (kept out per gate-power-cure-1 ruling 1).
 
 - DONE 2026-12-09 power-calib-1 (PR #575; record `research/power-calib-1.md`; card first; synthetic panels only): at the per-market IR the cards quote, the analytic formula understates power in every gate-shaped synthetic panel (IR 0.30: simulated 99-100% vs formula 30-89%; IR 0.15: 53-98% vs 3-16%), because with one-period outcomes dose persistence and co-movement cost no information; R106's 0.71 (gate-power-3) vs 0.89 (analytic) is a yardstick difference (the synthetic R106 shape reproduces 72.3% at the pooled yardstick). Helper `powercalib1.design_power` (dose only) for cards.
   - LEAD (answers to the 2026-12-09 evening questions, record section "The lead's questions"): (1) cite the pooled per-year portfolio IR (the scale of the 0.15 / 0.30 anchors); on it a 22-24-year panel has mean t about 1.4 at IR 0.30 and 1-9% power at the bar, and 0.70 needs about 155 years, so carbon-xc and tax-wedge-xc would stop at step 1; (2) yes, the DK t on about 22 periods needs a small-sample correction (null SD 1.2-1.3, own null critical value about 4.5-4.7 against 3.209). ADOPTED by the CoS (ruling R1, `docs/DECISIONS.md` 2026-12-09): pooled-scale guards by simulation, own null critical value as a floor; NEXT: dated re-read notes for the W125 / W126 and step-1 guards passed on the per-row scale (results and counts stand).
