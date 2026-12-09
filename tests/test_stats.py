@@ -238,6 +238,90 @@ def test_the_test_memo_of_the_research_tally_reads_every_change(tmp_path: Path) 
     assert visible(tmp_path) == real(tmp_path)
 
 
+def test_the_test_memo_of_the_backtest_reuses_only_decisions_that_cannot_differ() -> None:
+    """ci-speed-2: `backtest_memo` (tests/conftest.py) reuses earlier decisions of a strategy only
+    for days whose visible bars are the same bar for bar; every answer equals a fresh
+    `gym.backtest`, and only the days it could not reuse are replayed."""
+    from conftest import memo_backtest
+
+    from grimstrade import gym
+    from grimstrade.data import Bar, History, Universe
+
+    calls: list[tuple[date, date]] = []
+
+    def real(
+        strategy: gym.Strategy,
+        history: History,
+        start: date,
+        end: date,
+        universe: Universe | None = None,
+    ) -> list[gym.Decision]:
+        calls.append((start, end))
+        return gym.backtest(strategy, history, start, end, universe)
+
+    def decide(h: History) -> tuple[dict[str, float], str]:
+        return {s: sum(b.close for b in bars) for s, bars in h.items()}, "sums"
+
+    def other(h: History) -> tuple[dict[str, float], str]:
+        return {s: float(len(bars)) for s, bars in h.items()}, "counts"
+
+    d0 = date(2026, 1, 1)
+
+    def bars(days: int, etf_days: bool, bump: tuple[int, float] = (-1, 0.0)) -> list[Bar]:
+        out = []
+        for i in range(days):
+            d = d0 + timedelta(days=i)
+            if etf_days and d.weekday() >= 5:
+                continue
+            c = 100.0 + i + (bump[1] if i == bump[0] else 0.0)
+            out.append(Bar(d, c, c, c, c, 1.0))
+        return out
+
+    def hist(days: int, bump: tuple[int, float] = (-1, 0.0)) -> dict[str, list[Bar]]:
+        return {"BTC": bars(days, False, bump), "SPY": bars(days, True)}
+
+    memo = memo_backtest(real)
+    first, last = d0 + timedelta(days=5), d0 + timedelta(days=40)
+    h40, h70 = hist(41), hist(71)
+    end70 = d0 + timedelta(days=70)
+
+    def same(
+        strategy: gym.Strategy,
+        history: History,
+        start: date,
+        end: date,
+        want_calls: list[tuple[date, date]],
+    ) -> list[gym.Decision]:
+        calls.clear()
+        got = memo(strategy, history, start, end)
+        assert calls == want_calls
+        assert got == gym.backtest(strategy, history, start, end)
+        return got
+
+    same(decide, h40, first, last, [(first, last)])
+    got = same(decide, h40, first, last, [])  # the same question: nothing replayed
+    got[0].weights.clear()  # each caller gets its own copy
+    same(decide, h40, first, last, [])
+    # A longer record with the same early bars: only the new days are replayed.
+    same(decide, h70, first, end70, [(last + timedelta(days=1), end70)])
+    same(decide, h70, first, d0 + timedelta(days=20), [])  # a shorter question: all reused
+    # One early bar moved: the bars seen differ, so everything is replayed.
+    same(decide, hist(71, (10, 0.5)), first, end70, [(first, end70)])
+    # A missing bar: the days decided before it closed are reused (the shorter question above
+    # ended on day 20, when the bar of day 20 had not closed), the rest replayed.
+    gap = hist(71)
+    del gap["BTC"][20]
+    same(decide, gap, first, end70, [(d0 + timedelta(days=21), end70)])
+    gap = hist(71)
+    del gap["BTC"][10]
+    same(decide, gap, first, end70, [(first, end70)])
+    same(other, h70, first, end70, [(first, end70)])  # another strategy
+    later = first + timedelta(days=1)
+    same(decide, h70, later, end70, [(later, end70)])  # another start
+    same(decide, {"BTC": h70["BTC"]}, first, end70, [(first, end70)])  # another symbol set
+    assert same(decide, h70, last, first, []) == []  # an empty range
+
+
 def test_research_tries_read_every_branch_whatever_its_name(tmp_path: Path) -> None:
     """dsr-1 (2026-11-18): the count read only `main` and `research-*` branches, so lanes named
     `carry-2`, `eu-4`, ... after 2026-11-13 were never counted (307 tries seen, 2,811 logged)."""

@@ -13,12 +13,13 @@ import os
 import socket
 import subprocess
 import sys
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from grimstrade import data, ledger
+from grimstrade import data, gym, ledger
 
 # Taken when conftest loads, before any test module is collected (and so before any test
 # module can import research code).
@@ -134,11 +135,91 @@ def memo_research(
     return visible
 
 
+# The session's memos, one per patched function (keyed by it, in case a module replaced it).
+_MEMOS: dict[tuple[str, object], Callable[..., object]] = {}
+
+
 @pytest.fixture(scope="module")
 def research_memo() -> Iterator[None]:
     """Opt-in (`pytestmark = pytest.mark.usefixtures("research_memo")`) for modules whose tests
-    run the daily job on this checkout: the research tally of the repo is read once per module
-    instead of nine times per run. Same values: a changed file or ref is read afresh."""
+    run the daily job on this checkout: the research tally of the repo is read once per input
+    state instead of nine times per run. Same values: a changed file or ref is read afresh. One
+    memo for the whole session (ci-speed-2: the opted-in modules share it), patched in only while
+    an opted-in module runs."""
+    real = ledger._visible_research
+    memo = _MEMOS.setdefault(("research", real), memo_research(real))
     with pytest.MonkeyPatch.context() as mp:
-        mp.setattr(ledger, "_visible_research", memo_research(ledger._visible_research))
+        mp.setattr(ledger, "_visible_research", memo)
+        yield
+
+
+_Backtest = Callable[..., list[gym.Decision]]
+# (last day, the bars visible at its decision time per symbol, the decisions from the start)
+_Replayed = tuple[date, dict[str, tuple[data.Bar, ...]], list[gym.Decision]]
+
+
+def memo_backtest(real: _Backtest) -> _Backtest:
+    """`real` (`gym.backtest`) with its decisions reused where they cannot differ (ci-speed-2).
+
+    `gym.backtest(strategy, history, start, end, universe)` makes one decision per day `d` from
+    `strategy(visible_history(history, t_d, universe))`, `t_d` = `d` at `gym.DECIDE_AT`, and the
+    strategies are pure functions of that history. So a decision made before is valid again for
+    the same strategy, start, asset classes and clock constants on every day up to `e` whenever
+    both histories show the same bars at `t_e`: what is visible at an earlier `t_d` is those
+    bars filtered by their close time, in the same order. The memo checks exactly that (bar for
+    bar, at the last shared day), reuses the shared days and computes the rest with `real`. Any
+    other change (an earlier bar moved, a new symbol, another strategy or start) computes afresh.
+    Each caller gets its own copies."""
+    seen: dict[tuple[object, ...], list[_Replayed]] = {}
+
+    def t_of(d: date) -> datetime:
+        return datetime.combine(d, gym.DECIDE_AT, tzinfo=UTC)
+
+    def copies(ds: Sequence[gym.Decision]) -> list[gym.Decision]:
+        return [gym.Decision(x.time, dict(x.weights)) for x in ds]
+
+    def backtest(
+        strategy: gym.Strategy,
+        history: data.History,
+        start: date,
+        end: date,
+        universe: data.Universe | None = None,
+    ) -> list[gym.Decision]:
+        u = data.UNIVERSE if universe is None else universe
+        classes = tuple(sorted((s, u[s]) for s in history))
+        key = (strategy, start, classes, gym.DECIDE_AT, data.ETF_CLOSE_UTC)
+        reused: list[gym.Decision] = []
+        for until, shown, decided in seen.get(key, []):
+            upto = min(until, end)
+            n = (upto - start).days + 1
+            if n <= len(reused):  # no more days than already found
+                continue
+            t = t_of(upto)
+            if all(
+                tuple(data.visible(history[s], c, t)) == tuple(data.visible(shown[s], c, t))
+                for s, c in classes
+            ):
+                reused = decided[:n]
+        rest_from = start + timedelta(days=len(reused))
+        rest = real(strategy, history, rest_from, end, universe) if rest_from <= end else []
+        out = reused + rest
+        if end >= start:
+            t = t_of(end)
+            shown_now = {s: tuple(data.visible(history[s], c, t)) for s, c in classes}
+            seen.setdefault(key, []).append((end, shown_now, copies(out)))
+        return copies(out)
+
+    return backtest
+
+
+@pytest.fixture(scope="module")
+def backtest_memo() -> Iterator[None]:
+    """Opt-in (as `research_memo`) for modules whose daily runs replay the live strategies on
+    synthetic records that share their early bars (the public-mode switch day renders the
+    backtest page): `gym.backtest` through `memo_backtest`, one memo for the whole session, so
+    the private-mode modules share it. Patched only while the opted-in module runs."""
+    real = gym.backtest
+    memo = _MEMOS.setdefault(("backtest", real), memo_backtest(real))
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(gym, "backtest", memo)
         yield
