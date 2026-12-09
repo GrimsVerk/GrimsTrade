@@ -184,9 +184,10 @@ def test_reader_never_falls_back_past_an_incomplete_newest_folder(tmp_path: Path
 def test_reader_raises_for_a_flow_the_snapshot_does_not_hold(tmp_path: Path) -> None:
     folder, _, _ = take(tmp_path, date(2026, 12, 9))
     done = json.loads((folder / "complete.json").read_text())
-    assert "WS_XRU_csv_flat.zip" not in done["files"]
-    with pytest.raises(bv.NoVintageError, match="holds no WS_XRU"):
-        bv.file_for(date(2026, 12, 9), "WS_XRU", tmp_path)
+    assert "WS_XRU_csv_flat.zip" in done["files"]
+    assert "WS_GLI_csv_flat.zip" not in done["files"]
+    with pytest.raises(bv.NoVintageError, match="holds no WS_GLI"):
+        bv.file_for(date(2026, 12, 9), "WS_GLI", tmp_path)
 
 
 HEAD = (

@@ -28,7 +28,7 @@ TRIES = RESEARCH / "tries.md"
 RESULTS = RESEARCH / "results" / "ecy-parts-1.md"
 IDEA = "ecy-parts-1"
 
-K53 = inv.mi(1953, 4)  # first month of Shiller's real monthly GS10 (before: interpolated)
+K53 = inv.mi(1953, 4)  # first month of Shiller's real monthly 10-year yield (before: interpolated)
 NAN = float("nan")
 TRAIN = (inv.mi(1927, 1), inv.mi(1989, 12))
 TRAIN53 = (inv.mi(1953, 5), inv.mi(1989, 12))
