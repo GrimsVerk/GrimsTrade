@@ -153,3 +153,7 @@ calendar and across calendars).
 
 One `note` row (R114's entry, adapter checks, power, check E, readings A and B unchanged), not
 counted as a try of a strategy or gate. No gate row, no count change.
+
+## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
+
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane's check E paired R114 with W50 and W53-W56 built from P8-origin designs; those pairs share no cell (n = 0), so no number came from them and none is withdrawn. The equity readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.

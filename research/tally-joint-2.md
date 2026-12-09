@@ -78,8 +78,8 @@ original differ only by W41n's side, as expected (same draws, t at r 0 exactly n
 
 **Side check of every gate in the readings** (independent of the adapters' flip code): each
 loaded adapter's real t equals -(predicted sign) x record t for all ten (W38, W39, W41n, W53,
-W54, W55, W56, W59, W57, W50; W50 the only one predicted > 0, adapter t -0.392 against record
-+0.39). So every adapter puts its gate's predicted side where the fitter plants.
+W54, W55, W56, W59, W57, W50; W50 the only one predicted > 0). The loaded adapter t's of W50 and
+W53-W56 are withdrawn (P8-origin, p8-exit-1; p8-slip-2); their record t's stand. So every adapter puts its gate's predicted side where the fitter plants.
 
 **W41n's J3s8 rule (d) power (%):**
 
@@ -159,3 +159,7 @@ path and by an independent implementation; the J3s8 readings re-read on them.
 
 One `note` row (the re-run, the independent check and the readings), not counted as a try of a
 strategy or gate.
+
+## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
+
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane rebuilt the W50 and W53-W56 designs from P8-origin files for its side check; their loaded real t's are withdrawn (P8-origin, p8-exit-1) and kept only in a private note, while their record t's stand. The J3s8 readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.

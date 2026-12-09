@@ -66,9 +66,10 @@ variance outcome has no shared outcome or unit.
 - **R106b on rule (d')** (its shifts were shown, not gating): its power is an upper bound, which
   leans every reading with R106b low (too tight).
 - **Check E:** R106b with W39 +0.12 (431 cells: independent); no common cells with W38 or W41n
-  (their spans end 1947 / 1958). **W115 with W53 +0.29, W54 +0.32, W56 +0.20** (232-244 US / Japan
-  cells): above the card's 0.20 line, so W115 enters by **min(F_five, q_W115)** (Frechet bound
-  with the joint five); W55 +0.12, W59 -0.14. Since F_five is far below W115's own fail rate at
+  (their spans end 1947 / 1958). **W115 with W53, W54, W56: correlations
+  withdrawn (P8-origin, p8-exit-1; p8-slip-2)**; W115 enters by **min(F_five, q_W115)** (Frechet
+  bound with the joint five), which stays as the conservative default; W55 withdrawn likewise,
+  W59 -0.14. Since F_five is far below W115's own fail rate at
   every r, the bound means **W115 changes no main reading**; its independent value is shown in
   the sensitivity's "at most 0" column.
 
@@ -164,9 +165,9 @@ tally family.
 ## Reading (post hoc throughout)
 
 1. **Small tightening, no headline change beyond 10%.** One more fail with about 21% power at r
-   1% (R106b) lowers the equity lines by 3-8%, as expected from one weak gate. W115's dose moves
-   with W53 / W54's (+0.29 / +0.32), so by the card's dependence rule it adds no information
-   beyond the quarterly five.
+   1% (R106b) lowers the equity lines by 3-8%, as expected from one weak gate. W115 is bound with
+   the quarterly five (the conservative default; the correlations that bound it are withdrawn
+   under p8-exit-1), so it adds no information beyond them.
 2. **Proposed for SUMMARY (the lead decides):** equity common r without W41 **about 0.6%
    (0.61%)**; tally-2's eight with R106b **about 0.79-0.82%** (the eight alone stay 0.84-0.91%);
    equity IR **about 0.26 (0.256)**, with additions **0.22**; bond unchanged. Beside them: two
@@ -183,7 +184,7 @@ Both adapters reproduce, W115's re-scale gap under 0.1 with the same rank (**rig
 2 both); W115 power at r 1% 10-25% (**right**, 15.5%); R106b under 15% (**wrong**, 21.0%: the PS
 draw replaces the real dose, so the real outcome's wrong-sign lean does not carry into the
 draws); check E R106b under 0.20 (**right**, +0.12 / no overlap); W115 under 0.20 with the five
-(**wrong**: +0.29 / +0.32 / +0.20 with W53 / W54 / W56); without W41 0.58-0.63% (**right**,
+(**wrong**; values withdrawn, P8-origin, p8-exit-1); without W41 0.58-0.63% (**right**,
 0.61%); IR with additions 0.21-0.225 (**right**, 0.220); eleven 0.24-0.26 (**right**, 0.256); no
 move above 10% (**right**); passes raise the readings by 15-40% (**wrong**: +62% IR, +134% common
 r at "at most 2"); bond unchanged (**right**).
@@ -218,3 +219,7 @@ readings with them; the family assignment of W112-W119 and R106b.
 
 One `note` row (family assignment, the two gates' draws, the re-read readings), not counted as a
 try of a strategy or gate. No gate row.
+
+## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
+
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane rebuilt the W53-W56 designs from P8-origin files for check E (through `panelcycle1.load_gates`); the W115 cells with W53-W56 are withdrawn (P8-origin, p8-exit-1), the figures are kept only in a private note, and W115 stays bound with the five (the conservative default), so no reading changes through check E. The equity readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.

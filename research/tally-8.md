@@ -203,3 +203,7 @@ per-draw V; the family assignment of the gates landed up to W124; R114's drop at
 
 One `note` row (family assignment, the four gates' draws, the re-read readings), not counted as
 a try of a strategy or gate. No gate row.
+
+## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
+
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC) this lane read cached draws built from P8-origin designs (W50 and W53-W55, via `tally5.load_tg` and the tally-2 / tally-3 caches); no check-E cell of this record pairs a gate with W50 or W53-W56, so no cell is withdrawn. The equity readings above also rest on cached null draws of W50 and W53-W55 (tally-2's joint draws, tally-3 / tally-6's W50 own runs, tally-5's A-files), which were built from P8-origin designs; under the CoS line of 2026-12-09 those may only be read to re-run a gate, so whether these readings stand is with the lead and the CoS: they are not changed here.
