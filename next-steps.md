@@ -858,10 +858,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   0 requests, verified (`research/bis-vintage-1.md` section 9).
 - DONE 2026-12-09 ideas-hunt-8 (PR #559, branch ideas-hunt-8; `research/ideas-hunt-8.md`; no statistic, no card, no gate): wider hunt in seven
   unmined fields. Step, wave and world doses (legal events, demography, shipping, technology diffusion) fail on power. Four candidates,
-  each next to a dead mechanism: `heat-shock-xc` (local heat under-reaction; power 0.94 JKP / 0.99 JST at IR 0.30; dead at once if
-  counted under W43, guard needs 1.11), `privatisation-xc` (0.82; likely W27/W41), `migrant-housing-xc` (0.48), `demog-demand-ind`
-  (0.24, dropped). Follow-ups: the lead's counting call on heat-shock-xc (new, W43, W124 or W29, sign follows); CoS source test for
-  lane id H8-a (private file `ideas-hunt-8.md`). Counts unchanged.
+  each next to a dead mechanism: `heat-shock-xc` (local heat under-reaction; near W43), `privatisation-xc` (likely W27/W41),
+  `migrant-housing-xc`, `demog-demand-ind`. Review fix: guards shown on both readings (strict / analytic); superseded by CoS R1
+  (#575, pooled per-period IR): annual designs need about 155 years for 0.70 at pooled IR 0.30, so all fail (heat JST 1902-2020 about
+  0.52, the rest 0.03-0.14). No step-1 lane. Counts unchanged.
 - DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
