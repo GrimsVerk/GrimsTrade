@@ -7,7 +7,7 @@ Descriptive re-score of pooled-1's (#142) logged rules `e4`, `or3-12`, `arm3-12`
 equity series (`pooled1.load_all()`, nothing after 2025-10-31 parsed), with e4-anatomy-1's
 (#168) regimes, plus ten diagnostic sleeves (mechanism checks, not candidates). Cache root from
 `research/macro.local.json` (git-ignored) or GRIMSTRADE_DATA; the ETFs from
-`research/data/adj/` (git-ignored). Writes research/results/reentry-reconcile-1.md and .json.
+the held P0 copy (harness). Writes research/results/reentry-reconcile-1.md and .json.
 Logs nothing (the two `note` rows are written by hand).
 """
 

@@ -109,6 +109,54 @@ def write_decision(
     return entry
 
 
+def write_private_decision(
+    root: Path,
+    time: datetime,
+    strategy: str,
+    seen: History,
+    commitment: str,
+    kind: str,
+    state: str | None = None,
+    code_hash: str | None = None,
+) -> dict[str, Any]:
+    """Append one private-mode decision line (CoS ruling 2026-12-08, docs/data-sources.md,
+    "Private-mode publishing"): no weights, prices or reason, only the salted commitment of the
+    full record (`publish.decision_record`), the book's `kind` (`discrete` / `continuous`) and,
+    for a discrete book, its state label. The weights reach the replay through `open_records`."""
+    entry: dict[str, Any] = {
+        "time": iso(time),
+        "strategy": strategy,
+        "kind": kind,
+        "data_through": {s: b[-1].date.isoformat() for s, b in seen.items() if b},
+        "commitment": commitment,
+    }
+    if state is not None:
+        entry["state"] = state
+    code = os.environ.get("GITHUB_SHA")
+    if code:
+        entry["code"] = code
+    if code_hash:
+        entry["code_hash"] = code_hash
+    _append(root / DECISIONS, entry)
+    return entry
+
+
+# Private mode: commitment -> the full decision record it commits to, put here by
+# `publish.reopen` (which checks each against its commitment) and by the run for its own new
+# decisions. `in_force` takes a private line's weights from here; a line with no opened record
+# is left out of the replay (the run says so in a problem line).
+_OPENED: dict[str, dict[str, Any]] = {}
+
+
+def open_records(records: Mapping[str, Mapping[str, Any]]) -> None:
+    _OPENED.update({c: dict(r) for c, r in records.items()})
+
+
+def forget_records() -> None:
+    """Empty the opened records (the run does, before its books decide: inverting review 3)."""
+    _OPENED.clear()
+
+
 def decisions(root: Path, strategy: str | None = None) -> list[dict[str, Any]]:
     rows = _read(root / DECISIONS)
     return [r for r in rows if strategy is None or r["strategy"] == strategy]
@@ -794,6 +842,13 @@ def in_force(root: Path) -> tuple[list[tuple[datetime, dict[str, Any]]], int]:
     # the file into lines that could disagree with it.
     for raw, at in _lines_recorded(root / DECISIONS):
         row: dict[str, Any] = json.loads(raw)
+        if row.get("kind") == "close":  # a closed book's final line: no decision
+            continue
+        if "weights" not in row:  # a private-mode line: its weights are in the opened record
+            opened = _OPENED.get(row.get("commitment", ""))
+            if opened is None:
+                continue
+            row = {**row, "weights": opened["weights"]}
         stamped = parse_time(row["time"])
         counts_from = max(stamped, at) if at is not None else stamped
         late += counts_from - stamped > LATE

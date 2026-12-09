@@ -24,11 +24,15 @@ DIRECT = re.compile(
     # RESEARCH / "data", parents[1] / "data", .parent.parent / "data", "research" / "data"
     r"""(?:RESEARCH|parents\[1\]|parent\.parent|["']research["'])\s*/\s*["']data["']"""
     r"""|(?:RESEARCH|parents\[1\])\.joinpath\(\s*["']data["']"""  # RESEARCH.joinpath("data", ...)
-    r"""|\bjoin\(\s*(?:harness\.)?RESEARCH\s*,\s*["']data["']"""  # os.path.join(RESEARCH, "data")
-    r"""|["']research/data(?:/|["'])"""  # a "research/data/..." string
+    r"""|\bjoin\(\s*(?:\w+\.)?RESEARCH\s*,\s*["']data["']"""  # os.path.join(RESEARCH, "data")
+    # Path(ROOT, "research", "data"), os.path.join(ROOT, "research", "data"), joinpath(...)
+    r"""|["']research["']\s*,\s*["']data["']"""
+    r"""|["'/}]research/data(?:/|["'])"""  # a "research/data/..." string, f"{ROOT}/research/data/"
+    r"""|\{(?:\w+\.)?RESEARCH\}/data(?:/|["'])"""  # f"{RESEARCH}/data/..."
     r"""|\b(?:harness|e1|f|fetch|eu1_data)\.DATA\b"""  # the harness's (or a builder's) DATA
+    r"""|\bgetattr\(\s*\w+\s*,\s*["']DATA["']"""  # getattr(harness, "DATA")
     # data.load(RESEARCH, ...), data.load_all(RESEARCH, ...), data.bars_path(RESEARCH, ...)
-    r"""|\b(?:data\.)?(?:load|load_all|bars_path)\(\s*(?:harness\.)?RESEARCH\b"""
+    r"""|\b(?:data\.)?(?:load|load_all|bars_path)\(\s*(?:\w+\.)?RESEARCH\b"""
 )
 # A bare `DATA` counts only in a file that binds it to research/data.
 BINDS_DATA = re.compile(
@@ -37,6 +41,38 @@ BINDS_DATA = re.compile(
     re.M,
 )
 BARE_DATA = re.compile(r"(?<![\w.])DATA\b")
+# Aliases (data-paths-3), resolved per file: a module that owns DATA imported under another
+# name (`import harness as h` -> `h.DATA`), DATA imported under another name (`from harness
+# import DATA as D` -> `D`), and a name bound to the research folder (`R = harness.RESEARCH`,
+# `R = ROOT / "research"` -> `R / "data"`). Still a text check: a path computed from pieces
+# (`"da" + "ta"`, a variable holding "data") passes it; review remains the backstop.
+OWNERS = r"(?:harness|fetch|eu1_data)"
+MODULE_ALIAS = re.compile(rf"\bimport\s+{OWNERS}\s+as\s+(\w+)")
+DATA_ALIAS = re.compile(rf"\bfrom\s+{OWNERS}\s+import\s+[^\n]*?\bDATA\s+as\s+(\w+)")
+RESEARCH_ALIAS = re.compile(
+    r"""^[ \t]*(\w+)[ \t]*(?::[^=\n]*)?=[ \t]*"""
+    r"""(?:(?:\w+\.)?RESEARCH|[^\n]*/[ \t]*["']research["'])[ \t]*$""",
+    re.M,
+)
+KNOWN = {"harness", "fetch", "eu1_data", "e1", "f", "DATA", "RESEARCH"}  # already in DIRECT
+
+
+def alias_hits(code: str) -> int:
+    n = 0
+    for a in set(MODULE_ALIAS.findall(code)) - KNOWN:
+        n += len(re.findall(rf"(?<![\w.]){a}\.DATA\b", code))
+    for a in set(DATA_ALIAS.findall(code)) - KNOWN:
+        n += len(re.findall(rf"(?<![\w.]){a}\b", code))
+    for a in set(RESEARCH_ALIAS.findall(code)) - KNOWN:
+        n += len(
+            re.findall(
+                rf"""(?<![\w.]){a}\s*/\s*["']data["']|(?<![\w.]){a}\.joinpath\(\s*["']data["']"""
+                rf"""|\bjoin\(\s*{a}\s*,\s*["']data["']|\{{{a}\}}/data(?:/|["'])""",
+                code,
+            )
+        )
+    return n
+
 
 # Frozen 2026-12-09 (data-paths-2). Lower a count when you remove a read; never raise one.
 ALLOWED: dict[str, int] = {
@@ -58,7 +94,7 @@ ALLOWED: dict[str, int] = {
     "research/lib/fetch.py": 10,  # the barred rebuild (refuses before any request or write)
     "research/lib/fm1_eval.py": 1,  # own outputs: fm/
     "research/lib/fm1_forecast.py": 1,  # own outputs: fm/
-    "research/lib/gatenull2_rescore_a.py": 1,  # audit: points the harness at a lane's old folder
+    "research/lib/gatenull2_rescore_a.py": 1,  # audit: optional GATENULL2_DATA lane folder
     "research/lib/gsy.py": 1,  # own outputs: runs/
     "research/lib/harness.py": 8,  # owns DATA: the fallbacks and runs/
     "research/lib/insure1.py": 1,  # own outputs: trend-1926's runs/
@@ -106,7 +142,7 @@ def code_only(text: str) -> str:
 
 def hits(text: str) -> int:
     code = code_only(text)
-    n = len(DIRECT.findall(code))
+    n = len(DIRECT.findall(code)) + alias_hits(code)
     if BINDS_DATA.search(code):
         n += len(BARE_DATA.findall(code))
     return n
@@ -146,6 +182,23 @@ def test_the_detector_sees_each_form() -> None:
         'p = Path(__file__).resolve().parent.parent / "data" / "adj"\n',
         'p = RESEARCH.joinpath("data", "adj")\n',
         'p = os.path.join(RESEARCH, "data", "adj")\n',
+        # aliases and other spellings (data-paths-3)
+        'import harness as h\np = h.DATA / "adj"\n',
+        'import eu1_data as ed\np = ed.DATA / "bars"\n',
+        'from harness import DATA as D\np = D / "adj"\n',
+        'from harness import TRAIN_END, DATA as D\np = D / "adj"\n',
+        'R = harness.RESEARCH\np = R / "data" / "adj"\n',
+        'import harness as h\nR = h.RESEARCH\np = R.joinpath("data", "adj")\n',
+        'base = ROOT / "research"\np = base / "data" / "adj"\n',
+        'base: Path = ROOT / "research"\np = os.path.join(base, "data")\n',
+        'p = h.RESEARCH / "data"\n',
+        'p = os.path.join(h.RESEARCH, "data")\n',
+        'bars = data.load(h.RESEARCH, "IRX", h.UNIVERSE)\n',
+        'p = Path(ROOT, "research", "data", "adj")\n',
+        'p = os.path.join(ROOT, "research", "data")\n',
+        'p = Path(f"{ROOT}/research/data/adj")\n',
+        'p = Path(f"{RESEARCH}/data/adj")\n',
+        'p = getattr(harness, "DATA") / "adj"\n',
     ]
     for text in bad:
         assert hits(text) >= 1, text
@@ -156,6 +209,12 @@ def test_the_detector_sees_each_form() -> None:
         'p = cache_root() / "data-wide-1" / "x"\n',
         'DATA = cache_root() / "other"\nq = DATA / "x"\n',
         'rows = json.loads(t)["data"]\n',
+        'import harness as h\nbars = h.load_history("train")\np = h.held_data("kp")\n',
+        'R = harness.RESEARCH\np = R / "results" / "x.md"\n',
+        'from harness import DATA_SET as D\nq = D / "x"\n',
+        'L.append("see `research/data-long-4.md`")\n',
+        'p = ROOT / "research" / "data-wide-1.md"\n',
+        'cfg = {"research": 1, "data": 2}\n',
     ]
     for text in ok:
         assert hits(text) == 0, text

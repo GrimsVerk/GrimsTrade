@@ -98,10 +98,48 @@ def test_pages_are_followed() -> None:
 
 def test_an_error_answer_or_a_refused_request_fails_the_source() -> None:
     def refused(url: str) -> bytes:
-        return b'{"message": "subscription does not permit querying recent data"}'
+        return b'{"message": "VendorCo: subscription does not permit; see docs.vendor.invalid"}'
 
-    with pytest.raises(ValueError, match="subscription"):
+    # The vendor's own text is not echoed (review-444): it may name the vendor or its site, and
+    # the error becomes a public problem line.
+    with pytest.raises(ValueError, match="answered with an error") as e:
         marketdata.daily("SPY", date(2026, 12, 1), refused)
+    assert "Vendor" not in str(e.value) and "vendor.invalid" not in str(e.value)
+
+
+def test_no_text_from_the_source_side_reaches_a_failure() -> None:
+    """review-444 (second look): a failed request's reason phrase or a certificate's host name,
+    and a malformed row's value, came from P2's side and were echoed into the public problem
+    line. Now only the HTTP status or the error's kind."""
+    import ssl
+    import urllib.error
+
+    def phrase(url: str) -> bytes:
+        raise urllib.error.HTTPError(url, 403, "VendorCo says no", {}, None)  # type: ignore[arg-type]
+
+    def cert(url: str) -> bytes:
+        why = "certificate is not valid for 'api.vendorco.invalid'"
+        raise urllib.error.URLError(ssl.SSLCertVerificationError(1, why))
+
+    def row(field: str, value: str) -> Any:
+        bar = {"t": "2026-12-01T05:00:00Z", "o": 1, "h": 1, "l": 1, "c": 1, field: value}
+        return lambda url: json.dumps({"bars": [bar]}).encode()
+
+    def payout(url: str) -> bytes:
+        item = {"symbol": "SPY", "ex_date": "see vendorco.invalid/notice", "rate": 1}
+        return json.dumps({"items": [item]}).encode()
+
+    seen = []
+    for get in (phrase, cert, row("c", "see vendorco.invalid"), row("t", "vendorco.i")):
+        with pytest.raises((OSError, ValueError)) as e:
+            marketdata.daily("SPY", date(2026, 12, 1), get)
+        seen.append(str(e.value))
+    with pytest.raises(ValueError) as e:
+        marketdata.dividends("SPY", date(2026, 11, 1), payout, datetime(2026, 12, 2, tzinfo=UTC))
+    seen.append(str(e.value))
+    assert seen[0] == "p2: the request failed (HTTP 403; its text not shown)"
+    assert seen[1] == "p2: the request failed (URLError; its text not shown)"
+    assert all("vendorco" not in s.lower() and "invalid" not in s for s in seen), seen
 
 
 def test_dividends_are_per_unit_on_the_ex_date_and_none_from_the_future() -> None:
@@ -153,7 +191,7 @@ def p2_market(url: str) -> bytes:
 
 def test_a_licensed_run_takes_no_yahoo_and_publishes_no_closes(tmp_path: Path) -> None:
     first = datetime(2026, 11, 2, 22, 30, tzinfo=UTC)
-    problems = run_daily.run(tmp_path, first, p2_market, tmp_path, key=SECRET)
+    problems = run_daily.run(tmp_path, first, p2_market, tmp_path, key=SECRET, salt="ab" * 32)
     assert problems == []
     assert data.load(tmp_path, "SPY")[-1].close == pytest.approx(50.5 + (first.date() - DAY0).days)
     sources_log = [json.loads(x) for x in (tmp_path / data.SOURCES_LOG).read_text().splitlines()]
