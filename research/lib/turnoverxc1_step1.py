@@ -27,7 +27,7 @@ Panel = dict[str, dict[int, float]]  # market (ISO3) -> year -> turnover ratio (
 JKP_PIN = "data-wide-3/jkp/2026-12-08/all_countries_mkt_monthly_vw_cap.zip"
 LOOKBACK = 5  # trailing years for the dose's own past mean
 LAG = 2  # dose year t against the return of year t + LAG (R106's timing)
-FIRST_DOSE, LAST_RET = 1990, 2024
+FIRST_DOSE, LAST_RET = 1990, 2025
 
 
 def phi(x: float) -> float:
@@ -194,76 +194,154 @@ def main() -> None:  # pragma: no cover - needs the cache
     gfdd = read_indicator(api / "gfdd_current.json")
     vint = {p.stem[4:]: read_archive(p) for p in sorted(api.glob("wda_*.json"))}
     jk = jkp_years(root)
+    last_full = max(y for ys in jk.values() for y in ys)
+    n_last = sum(1 for ys in jk.values() if last_full in ys)
+    print(f"JKP last full return year: {last_full}; markets with it: {n_last}")
     print("== sources")
     for name, pnl in (("WDI current CM.MKT.TRNR", wdi), ("GFDD final GFDD.EM.01", gfdd)):
         ys = sorted({y for s in pnl.values() for y in s})
-        print(f"{name}: {len(pnl)} economies, {sum(len(s) for s in pnl.values())} values, "
-              f"years {ys[0]}-{ys[-1]}")
+        print(
+            f"{name}: {len(pnl)} economies, {sum(len(s) for s in pnl.values())} values, "
+            f"years {ys[0]}-{ys[-1]}"
+        )
         per = {y: sum(1 for s in pnl.values() if y in s) for y in ys}
-        print("  economies per year:", " ".join(f"{y}:{n}" for y, n in per.items() if y % 5 == 0 or y >= 2019))
+        print(
+            "  economies per year:",
+            " ".join(f"{y}:{n}" for y, n in per.items() if y % 5 == 0 or y >= 2019),
+        )
     print(f"JKP markets with full return years: {len(jk)}")
     for name, pnl in (("WDI", wdi), ("GFDD", gfdd)):
         both = {m for m in pnl if m in jk}
         print(f"{name} economies with JKP returns: {len(both)}")
     # overlap WDI vs GFDD on log scale (dose-side statistic)
-    pairs = [(math.log(wdi[m][y]), math.log(gfdd[m][y])) for m in wdi if m in gfdd
-             for y in wdi[m] if y in gfdd[m] and wdi[m][y] > 0 and gfdd[m][y] > 0]
+    pairs = [
+        (math.log(wdi[m][y]), math.log(gfdd[m][y]))
+        for m in wdi
+        if m in gfdd
+        for y in wdi[m]
+        if y in gfdd[m] and wdi[m][y] > 0 and gfdd[m][y] > 0
+    ]
     if len(pairs) > 2:
         a, b = zip(*pairs, strict=True)
-        print(f"log WDI vs log GFDD: n {len(pairs)}, corr {st.correlation(a, b):.3f}, "
-              f"median abs diff {st.median(abs(x - y) for x, y in pairs):.3f}")
+        print(
+            f"log WDI vs log GFDD: n {len(pairs)}, corr {st.correlation(a, b):.3f}, "
+            f"median abs diff {st.median(abs(x - y) for x, y in pairs):.3f}"
+        )
 
     print("== vintages (WDI Database Archives, last vintage of each calendar year)")
     for v, pnl in vint.items():
         ys = sorted({y for s in pnl.values() for y in s})
         span = f"{ys[0]}-{ys[-1]}" if ys else "-"
-        print(f"  {v}: {len(pnl)} economies, {sum(len(s) for s in pnl.values())} values, years {span}")
+        print(
+            f"  {v}: {len(pnl)} economies, {sum(len(s) for s in pnl.values())} values, years {span}"
+        )
     first = first_vintages(vint)
     lags: dict[int, list[int]] = defaultdict(list)
     for (_m, y), v in first.items():
         lags[y].append(int(v[:4]) - y)
     print("  publication lag (first annual vintage year - data year), by data year: median, min")
-    print("   ", " ".join(f"{y}:{st.median(L):.0f}/{min(L)}" for y, L in sorted(lags.items()) if y >= 1985))
-    rev = [abs(math.log(vint[first[(m, y)]][m][y]) - math.log(wdi[m][y]))
-           for (m, y) in first if m in wdi and y in wdi[m] and wdi[m][y] > 0
-           and vint[first[(m, y)]][m][y] > 0]
+    print(
+        "   ",
+        " ".join(f"{y}:{st.median(L):.0f}/{min(L)}" for y, L in sorted(lags.items()) if y >= 1985),
+    )
+    rev = [
+        abs(math.log(vint[first[(m, y)]][m][y]) - math.log(wdi[m][y]))
+        for (m, y) in first
+        if m in wdi and y in wdi[m] and wdi[m][y] > 0 and vint[first[(m, y)]][m][y] > 0
+    ]
     if rev:
         q = st.quantiles(rev, n=10)
-        print(f"  first-published vs current, abs log diff: n {len(rev)}, median {st.median(rev):.3f}, "
-              f"p90 {q[-1]:.3f}, share > 0.10: {sum(r > 0.10 for r in rev) / len(rev):.2f}")
+        print(
+            f"  first-published vs current, abs log diff: n {len(rev)}, "
+            f"median {st.median(rev):.3f}, "
+            f"p90 {q[-1]:.3f}, share > 0.10: {sum(r > 0.10 for r in rev) / len(rev):.2f}"
+        )
         for lo, hi in ((1989, 2014), (2015, 2025)):
-            sub = [abs(math.log(vint[first[(m, y)]][m][y]) - math.log(wdi[m][y]))
-                   for (m, y) in first if lo <= y <= hi and m in wdi and y in wdi[m]
-                   and wdi[m][y] > 0 and vint[first[(m, y)]][m][y] > 0]
+            sub = [
+                abs(math.log(vint[first[(m, y)]][m][y]) - math.log(wdi[m][y]))
+                for (m, y) in first
+                if lo <= y <= hi
+                and m in wdi
+                and y in wdi[m]
+                and wdi[m][y] > 0
+                and vint[first[(m, y)]][m][y] > 0
+            ]
             if sub:
-                print(f"    data years {lo}-{hi}: n {len(sub)}, median {st.median(sub):.3f}, "
-                      f"share > 0.10: {sum(r > 0.10 for r in sub) / len(sub):.2f}")
+                print(
+                    f"    data years {lo}-{hi}: n {len(sub)}, median {st.median(sub):.3f}, "
+                    f"share > 0.10: {sum(r > 0.10 for r in sub) / len(sub):.2f}"
+                )
 
     print("== dose (log TR minus trailing 5-year own mean), rows with a JKP return at t+2")
     z148, z149 = z_bar(148), z_bar(149)
     print(f"z at 0.10/148 = {z148:.3f}; at 0.10/149 = {z149:.3f}")
 
     def restrict(d: Panel) -> Panel:
-        out = {m: {t: v for t, v in s.items() if FIRST_DOSE <= t <= LAST_RET - LAG
-                   and (t + LAG) in jk.get(m, set())} for m, s in d.items()}
+        out = {
+            m: {
+                t: v
+                for t, v in s.items()
+                if FIRST_DOSE <= t <= LAST_RET - LAG and (t + LAG) in jk.get(m, set())
+            }
+            for m, s in d.items()
+        }
         return {m: s for m, s in out.items() if s}
 
     designs = {
-        "current WDI, own-past demeaned": restrict({m: {t: x for t in s if (x := dose(s, t)) is not None}
-                                                    for m, s in wdi.items()}),
+        "current WDI, own-past demeaned": restrict(
+            {m: {t: x for t in s if (x := dose(s, t)) is not None} for m, s in wdi.items()}
+        ),
         "as-known (first vintage), own-past demeaned": restrict(as_known_dose(vint, first)),
     }
-    designs["as-known, plus year effects"] = year_demean(designs["as-known (first vintage), own-past demeaned"])
-    designs["current WDI, plus year effects"] = year_demean(designs["current WDI, own-past demeaned"])
+    ak = as_known_dose(vint, first)
+    late = {
+        m: {
+            t: v
+            for t, v in s.items()
+            if t >= FIRST_DOSE
+            and (ry := max(t + LAG, int(first[(m, t)][:4]) + 1)) <= LAST_RET
+            and ry in jk.get(m, set())
+        }
+        for m, s in ak.items()
+    }
+    designs["as-known, return year max(t+2, first vintage year + 1)"] = {
+        m: s for m, s in late.items() if s
+    }
+    strict = {
+        m: {t: v for t, v in s.items() if int(first[(m, t)][:4]) <= t + 1}
+        for m, s in restrict(ak).items()
+    }
+    designs["as-known, only rows published by the end of t+1"] = {
+        m: s for m, s in strict.items() if s
+    }
+    designs["as-known, plus year effects"] = year_demean(
+        designs["as-known (first vintage), own-past demeaned"]
+    )
+    designs["current WDI, plus year effects"] = year_demean(
+        designs["current WDI, own-past demeaned"]
+    )
     for name, d in designs.items():
         r = n_eff(d)
         print(f"-- {name}")
-        print("   " + ", ".join(f"{k} {v:.3f}" if isinstance(v, float) else f"{k} {v}" for k, v in r.items()))
-        print("   power at z(149) IR 0.15 / 0.30 / 0.50: "
-              + " / ".join(f"{power(ir, r['n_eff'], z149):.3f}" for ir in (0.15, 0.30, 0.50)))
+        print(
+            "   "
+            + ", ".join(
+                f"{k} {v:.3f}" if isinstance(v, float) else f"{k} {v}" for k, v in r.items()
+            )
+        )
+        print(
+            "   power at z(149) IR 0.15 / 0.30 / 0.50: "
+            + " / ".join(f"{power(ir, r['n_eff'], z149):.3f}" for ir in (0.15, 0.30, 0.50))
+        )
         ys = sorted({y for s in d.values() for y in s})
-        print(f"   dose years {ys[0]}-{ys[-1]}; markets per year: "
-              + " ".join(f"{y}:{sum(1 for s in d.values() if y in s)}" for y in ys if y % 5 == 0 or y == ys[-1]))
+        print(
+            f"   dose years {ys[0]}-{ys[-1]}; markets per year: "
+            + " ".join(
+                f"{y}:{sum(1 for s in d.values() if y in s)}"
+                for y in ys
+                if y % 5 == 0 or y == ys[-1]
+            )
+        )
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -80,8 +80,16 @@ def main() -> None:  # pragma: no cover - network
     d = out_dir()
     man = d / "manifest.jsonl"
     pp = "per_page=25000"
-    get(f"{API}/country/all/indicator/{SERIES}?source=2&format=json&{pp}", d / "wdi_current.json", man)
-    get(f"{API}/country/all/indicator/GFDD.EM.01?source=32&format=json&{pp}", d / "gfdd_current.json", man)
+    get(
+        f"{API}/country/all/indicator/{SERIES}?source=2&format=json&{pp}",
+        d / "wdi_current.json",
+        man,
+    )
+    get(
+        f"{API}/country/all/indicator/GFDD.EM.01?source=32&format=json&{pp}",
+        d / "gfdd_current.json",
+        man,
+    )
     ver = get(f"{API}/sources/57/version?format=json&per_page=500", d / "src57_versions.json", man)
     for v in annual_vintages(ver):
         url = f"{API}/sources/57/country/all/series/{SERIES}/version/{v}/time/all?format=json&{pp}"
