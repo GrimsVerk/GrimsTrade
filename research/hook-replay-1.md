@@ -8,15 +8,22 @@ research code changed, no new statistic, no gate, **counts unchanged**. One proc
 
 ## 1. Result in short
 
-- **The open-audit hook refused nothing in any run (0 refusals in every item).** Every P8 read
-  attempted with the flag unset was stopped one step earlier, by the reader's own
-  `snaps.p8_guard` (a `P8QuarantineError` raised in the script), as designed; the hook, the
-  backstop for readers that skip the guard, never had to fire.
+- **The open-audit hook refused one open, in one item: h8-cell-1 (#454).** `h8cell1.py`'s main
+  lists and reads private dataset P8's H.8 vintage folder (`(root / w.P8V).glob("*.csv")`, then
+  `read_text`, `research/lib/h8cell1.py` lines 350-351) without `snaps.p8_guard`; with the flag
+  unset the hook stopped it (exit 3). Its record's P8 comparison numbers (section 2 of
+  `research/h8-cell-1.md`) were therefore not replayed. Item stopped, code not touched: a custody
+  finding for the CoS (section 4, item 0).
+- In every other run the hook refused nothing (0 refusals). Each P8 read attempted with the flag
+  unset was stopped one step earlier, by the reader's own `snaps.p8_guard` (a
+  `P8QuarantineError` in the script), as designed.
 - **Every number that could be re-run without the flag reproduced exactly.** All 14 Tier A items
-  pass on what they can run: results files byte-identical to `main`'s or different only in the
+  and 15 Tier B items pass on what they can run (4 more Tier B step-1 scripts ran clean but print
+  only to the screen and were spot-checked): results files byte-identical to `main`'s or different only in the
   run time stamp in the title line; every re-captured gate-power fit equal bit for bit (t gap 0).
-- **Three things cannot be replayed without the flag** (the reader's guard stops them; listed for
-  the lead, section 4): tally-r114's `checkx` and `report` (they read W50's P8 draws); 12 of the
+- **Some things cannot be replayed without the flag** (the reader's guard stops them; listed for
+  the lead, section 4): tally-r114's `checkx` and `report` and the tally-7 / 8 / 9 reports (they
+  read W50's P8-built draws); p8-resource-2's check; 12 of the
   65 kept gate-power-2 rows (W33, W56, W58, W59, W74, W91, W95, W98-W101, W108); and the P8 sides
   of gate-power-cure-1 and bond-resource-1 (re-run with the flag the record names; both reproduce).
 - **One custody question for the CoS (not a hook refusal):** W59's kept gate-power-2 row comes from
@@ -75,6 +82,14 @@ Tier B: section 5.
 
 ## 4. For the lead (custody; no research code touched)
 
+0. **Hook refusal, h8-cell-1** (`research/lib/h8cell1.py`, `main`, lines 350-351): the P8 vintage
+   folder is listed and its files read with no `p8_guard` call. Under the CoS ruling of
+   2026-12-09 08:55 those reads are allowed only to re-run W100 and check its recorded number,
+   with the flag set; the reader should refuse them otherwise. Its open-route numbers (the
+   archive's cell 2 b +5.1275, t +2.02, n 74; cell 2c) come from the same run, so they were not
+   replayed either. Lead's call: a small guard fix in a later lane (add `p8_guard` with gate W100
+   on that read; then replay with and without the flag), or a CoS ruling that the comparison is a
+   W100 reproduction.
 1. **Not replayable with the flag unset, by the readers' own guard** (expected under p8-slip-2 /
    p8-exit-1; a reproduction needs the flag naming the gate):
    - tally-r114 `checkx` and `report` (W50). Its record's family readings (tally-8 / tally-9 move
@@ -94,9 +109,31 @@ Tier B: section 5.
    a lane's documented commands in order does not rebuild the committed file. Harmless for the
    numbers; worth a note in those records.
 
-## 5. Tier B
+## 5. Tier B (other records since the cut-off)
 
-(filled when the run ends)
+| # | Record | Command under the hook | Refusals | Reproduced | Gap |
+|---|---|---|---:|---|---|
+| B1-B3 | tally-7, tally-8, tally-9 | `tally7.py report`, `tally8.py report`, `tally9.py report` | 0 | **not re-runnable unflagged**: each stops at `p8_guard` on W50-built draws (their family readings include W50; tally-11-open re-tallied without it) | stop |
+| B4 | turnover-xc-1 step 1 | `turnoverxc1_step1.py` | 0 | ran clean; stdout only, numbers spot-checked (record prose mixes this run with literature values and arithmetic; not compared digit by digit) | spot check |
+| B5 | top-share-xc-1 step 1 | `topsharexc1_step1.py` | 0 | yes: all 48 numeric lines equal `results/top-share-xc-1-step1.md` | 0 |
+| B6 | top-share-xc-2 step A | `topsharexc2_stepa.py` | 0 | yes: 22 of 22 lines equal `results/top-share-xc-2-stepa.md` | 0 |
+| B7 | policy-rate-xc-1 step 1 | `policyratexc1_step1.py` | 0 | yes: 27 of 27 lines equal `results/policy-rate-xc-1-step1.md` | 0 |
+| B8 | per-market-ir-1 | - | - | not replayable: its code and results were withdrawn by p8-slip-2 (a94a5118); nothing left on `main` to replay | - |
+| B9 | demography-xc-1 | `demographyxc1_step1.py` | 0 | ran clean; stdout only, spot-checked | spot check |
+| B10 | trilemma-shock-xc-1 | `trilemmashock1_step1.py` | 0 | ran clean; stdout only, spot-checked | spot check |
+| B11 | turnover-us-long-1 | `turnoverusl1_step1.py` | 0 | ran clean; stdout only, spot-checked | spot check |
+| B12 | news-pessimism-day-1 (W123) | `newspess1.py` | 0 | yes: results file byte-identical (stdout equals it) | 0 |
+| B13 | beige-book-tone-1 (W124) | `beigebook1.py real` | 0 | yes, byte-identical (t +0.42, n 334, rank 13 of 41) | 0 |
+| B14 | fed-record-tone-1 (W120) | `fedrecord1.py real` | 0 | yes, byte-identical | 0 |
+| B15 | tankan-xc-1 | `tankanxc1.py` | 0 | yes, byte-identical | 0 |
+| B16 | sentiment-eu-rep-1 | `sentimenteurep1.py` | 0 | yes, results files unchanged; 70 of 70 numeric lines in the record's results | 0 |
+| B17 | sentiment-joint-null-1 | `sentimentjoint1.py 1` (one worker; reads its stored draws) | 0 | yes, results file unchanged; 31 of 31 lines | 0 |
+| B18 | sentiment-eu-vintage-1 | `sentimentvint1.py` | 0 | yes, results file unchanged; 75 of 75 lines | 0 |
+| B19 | ec-industry-rep-1 | `ecindustryrep1.py` | 0 | yes, results files unchanged; 97 of 97 lines | 0 |
+| B20 | h8-cell-1 | `h8cell1.py` | **1** | **STOPPED: hook refusal** (section 4, item 0) | stop |
+| B21 | p8-resource-2 | `p8resource2_check.py` | 0 | not re-runnable unflagged: stops at `p8_guard` (it re-runs P8 gates by design; the card allowed the flag only for A13 / A14) | stop |
+| B22 | gate-power-custody-2 | `gpcustody_recompute.py` | 0 | yes: stdout equals `results/gate-power-custody.json` | 0 |
+| B23 | ledger-consistency | `ledgerconsistency1.py` | 0 | yes: recount 150 mechanisms / 30 tested / 132 gates / 10 kill-only, difference to the stated counts 0 | 0 |
 
 ## 6. Files
 
