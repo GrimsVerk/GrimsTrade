@@ -8,15 +8,22 @@ gate's rank function patched to record the true t and its placebo t); W25-W28 ca
 module-level `Panel.fit` / `Design.fit` directly. The true t must match the stored value to
 0.02, else the gate is written as not reproduced.
 
-Bars: the gates read `research/data/` of the lane that ran them (gitignored, not in this
-worktree). Point `GATENULL2_DATA` at such a folder (it must hold `bars/`, and `adj/` where the
-gate had it): W20, W21 ran on lane wide-10's folder (it also holds `nyfed/` and
-`stablecoins/`), W22 on wide-11's, W23, W24 on wide-12's, W25, W26 on wide-13's (bars only,
-no `adj/`), W27, W28 on wide-15's. Doses come from the shared cache (`macro.local.json`).
+Bars (P0, reproduction only) and older downloads: by default through the harness loaders, as
+every research reader since data-paths-2: the bars from the held copy (`[p0] held_dir` in
+local.toml, `harness.bar_dirs`), NY Fed operations and stablecoin supply through
+`harness.held_data` (`[research_data] held_dir`). The gates originally read `research/data/` of
+the lane that ran them (`LANE`: W20, W21 wide-10, W22 wide-11, W23, W24 wide-12, W25, W26
+wide-13, W27, W28 wide-15); those folders hold version A of the held copy. Wide-13's folder had
+bars only (no `adj/`), so W25 and W26 read the raw closes (`adjusted=False`), which is what they
+got there. Doses come from the shared cache (`macro.local.json`).
+
+Audit of a lane's own old copy (optional): `GATENULL2_DATA=<lane>/research/data` points
+`harness.DATA` at that folder (it must hold `bars/`, and `adj/` where the gate had it); without
+`[p0] held_dir` the bars then come from it, with the key the held copy still wins.
+`GATENULL2_LANE` overrides the lane label written to the output.
 
 Run (one gate per process):
-  `GATENULL2_DATA=<lane>/research/data uv run --with xlrd python -I \
-     research/lib/gatenull2_rescore_a.py W25`
+  `uv run --with xlrd python -I research/lib/gatenull2_rescore_a.py W25`
 Output: research/results/gate-null-2-rescore/<gate>.json
 """
 
@@ -60,14 +67,30 @@ STORED: dict[str, tuple[str, float, int]] = {
 }
 
 
+# The lane whose gitignored research/data/ each gate originally read (the output's label).
+LANE: dict[str, str] = {
+    "W20": "wide-10",
+    "W21": "wide-10",
+    "W22": "wide-11",
+    "W23": "wide-12",
+    "W24": "wide-12",
+    "W25": "wide-13",
+    "W26": "wide-13",
+    "W27": "wide-15",
+    "W28": "wide-15",
+}
+
+
 def use_data() -> None:
-    """Point harness at the lane's research/data folder and memoise price loading."""
+    """Read the bars through the harness loaders (the held copy), or, with `GATENULL2_DATA`
+    set, point the harness at that lane's old folder; memoise price loading either way."""
     d = os.environ.get("GATENULL2_DATA")
-    if not d:
-        raise SystemExit("set GATENULL2_DATA to a research/data folder (see the docstring)")
-    p = Path(d).expanduser().resolve()
-    harness.DATA = p
-    harness.RESEARCH = p.parent
+    if d:
+        p = Path(d).expanduser().resolve()
+        harness.DATA = p
+        harness.RESEARCH = p.parent
+    else:
+        harness.bar_dirs()  # fails clearly (P0 held, set [p0] held_dir) before any gate runs
     orig = harness.load_history
     memo: dict[tuple[Any, ...], Any] = {}
 
@@ -288,7 +311,7 @@ def w25() -> dict[str, Any]:
     import wide13 as mod
 
     ev, e11, dw = mod.ev, mod.e11, mod.dw
-    hist = harness.load_history("train", syms=["GLD", "TLT"])
+    hist = harness.load_history("train", adjusted=False, syms=["GLD", "TLT"])  # raw, as on wide-13
     px = {a: ev.Closes({b.date: b.close for b in bars}) for a, bars in hist.items()}
     rows = [r for r in dw.read_gpr_xls(dw.snapshot("gpr") / "data_gpr_daily_recent.xls")]
     rows = [r for r in rows if r.day <= mod.LAST]
@@ -307,7 +330,7 @@ def w26() -> dict[str, Any]:
     import wide13 as mod
 
     ev, dw = mod.ev, mod.dw
-    hist = harness.load_history("train", syms=["XLF"])
+    hist = harness.load_history("train", adjusted=False, syms=["XLF"])  # raw, as on wide-13
     px = {a: ev.Closes({b.date: b.close for b in bars}) for a, bars in hist.items()}
     fs = dw.parse_fdic_failures((dw.snapshot("fdic") / "failures.json").read_text())
     fs = [f for f in fs if f.kind in ("FAILURE", "ASSISTANCE")]
@@ -411,7 +434,7 @@ def record(
         gate, f"{name}: {design}", 1, st, sr, t, sh, sur["phase"], sur["iaaft"], dose
     )
     rec["reproduced"] = abs(t - st) <= 0.02 and rec["shift_rank"] == sr
-    rec["data_dir_lane"] = os.environ.get("GATENULL2_LANE", "")
+    rec["data_dir_lane"] = os.environ.get("GATENULL2_LANE") or LANE[gate]
     if not rec["reproduced"]:
         rec["note"] = f"true t {t:+.3f} or shift rank {rec['shift_rank']} differs from stored"
     return rec
