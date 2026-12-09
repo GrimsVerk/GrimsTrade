@@ -209,7 +209,7 @@ def sovereign_structure(date: str) -> dict[str, Any]:
         k = (r["c"], r["y"] * 12 + r["m"] - 1)
         cm[k] = cm.get(k, 0) + 1
     month_countries: dict[int, int] = {}
-    for (_c, t) in cm:
+    for _c, t in cm:
         month_countries[t] = month_countries.get(t, 0) + 1
     eras = []
     for lo, hi in ERAS:
@@ -241,12 +241,22 @@ def sovereign_structure(date: str) -> dict[str, Any]:
     for (c, t), f in flag.items():
         if f and not flag.get((c, t - 1), False) and (c, t - 1) in flag:
             starts.append((c, t))
-    res["default_starts"] = {name: sum(1 for (_c, t) in starts if in_window(t // 12, w)) for name, w in WINDOWS.items()}
+    res["default_starts"] = {
+        name: sum(1 for (_c, t) in starts if in_window(t // 12, w)) for name, w in WINDOWS.items()
+    }
     res["default_bond_months"] = sum(r["db"] for r in rows)
     hc = list(csv.DictReader((d / "haircuts_final_sample.tab").open(newline=""), delimiter="\t"))
     yrs = [int(v) for v in (_num(h["year_combined_deal"]) for h in hc) if v is not None]
-    res["restructurings_final"] = {"n": len(hc), "by_window": {name: sum(1 for y in yrs if in_window(y, w)) for name, w in WINDOWS.items()}}
-    oth = list(csv.DictReader((d / "other_asset_classes_returnsWithoutProprietaryData.tab").open(newline=""), delimiter="\t"))
+    res["restructurings_final"] = {
+        "n": len(hc),
+        "by_window": {name: sum(1 for y in yrs if in_window(y, w)) for name, w in WINDOWS.items()},
+    }
+    oth = list(
+        csv.DictReader(
+            (d / "other_asset_classes_returnsWithoutProprietaryData.tab").open(newline=""),
+            delimiter="\t",
+        )
+    )
     res["other_assets"] = {}
     for col in ("ryrealDomBonds", "ryDomBonds", "ryDomEquity", "ryrealDomEquity"):
         ys = [int(_num(o["y"]) or 0) for o in oth if _num(o[col]) is not None]
@@ -261,8 +271,15 @@ def series_cover(years: Sequence[int], cols: dict[str, Sequence[float | None]]) 
     per = {}
     for name, v in cols.items():
         ok = [y for y, x in zip(years, v, strict=True) if x is not None and x > 0]
-        per[name] = {"first": ok[0], "last": ok[-1], "n": len(ok), "gaps": (ok[-1] - ok[0] + 1) - len(ok)} if ok else None
-    count = {y: sum(1 for v in cols.values() if (x := v[i]) is not None and x > 0) for i, y in enumerate(years)}
+        per[name] = (
+            {"first": ok[0], "last": ok[-1], "n": len(ok), "gaps": (ok[-1] - ok[0] + 1) - len(ok)}
+            if ok
+            else None
+        )
+    count = {
+        y: sum(1 for v in cols.values() if (x := v[i]) is not None and x > 0)
+        for i, y in enumerate(years)
+    }
     thr = {}
     for k in (1, 5, 10, 15, 20, 30):
         ys = [y for y, n in count.items() if n >= k]
@@ -303,10 +320,49 @@ def structure(date: str) -> dict[str, Any]:
     out["fourcentury"] = {"years": [y4[0], y4[-1]], **series_cover(y4, c4)}
     yj, cj = jacks_grid()
     out["jacks"] = {"years": [yj[0], yj[-1]], **series_cover(yj, cj)}
+    out["fourcentury"]["repeats"] = repeat_counts(y4, c4)
+    out["jacks"]["repeats"] = repeat_counts(yj, cj)
+    out["default_dose"] = default_dose(date)
     for sh in ("Indices", "Sub-indices"):
         ys, cs = jacks_grid(sh)
         out["jacks_" + sh.lower()] = {"years": [ys[0], ys[-1]], **series_cover(ys, cs)}
     return out
+
+
+def repeat_counts(years: list[int], cols: dict[str, list[float | None]]) -> dict[str, int]:
+    """Data-quality count per series: years whose value equals the previous year's exactly (a sign
+    of filled or interpolated stretches). A count of ties only: no change is measured or kept."""
+    out = {}
+    for name, v in cols.items():
+        out[name] = sum(
+            1
+            for a, b in zip(v[:-1], v[1:], strict=True)
+            if a is not None and b is not None and a > 0 and a == b
+        )
+    return out
+
+
+def default_dose(date: str) -> dict[str, Any]:
+    """A dose-only property set (no price enters): the world count of country default-spell starts
+    in the trailing 12 months, monthly 1823-1980, from the deposit's default flags."""
+    rows = sovereign_rows(lane_dir(date) / "sovereign" / SOV_FILE)
+    flag: dict[tuple[str, int], bool] = {}
+    for r in rows:
+        k = (r["c"], r["y"] * 12 + r["m"] - 1)
+        flag[k] = flag.get(k, False) or r["dc"]
+    t0, t1 = 1822 * 12, 1981 * 12
+    starts = [0] * (t1 - t0)
+    for (c, t), f in flag.items():
+        if f and (c, t - 1) in flag and not flag[(c, t - 1)] and t0 <= t < t1:
+            starts[t - t0] += 1
+    trail = [sum(starts[max(0, i - 11) : i + 1]) for i in range(len(starts))][12:]
+    n = len(trail)
+    mu = sum(trail) / n
+    var = sum((x - mu) ** 2 for x in trail) / n
+    acf1 = sum((trail[i] - mu) * (trail[i - 1] - mu) for i in range(1, n)) / (n * var)
+    acf12 = sum((trail[i] - mu) * (trail[i - 12] - mu) for i in range(12, n)) / (n * var)
+    return {"months": n, "starts": sum(starts), "share_months_nonzero": sum(1 for x in trail if x > 0) / n,
+            "max_trailing": max(trail), "acf1": acf1, "acf12": acf12}  # fmt: skip
 
 
 # ------------------------------------------------------------------ power (dose-free: real coverage mask, synthetic dose)
@@ -366,6 +422,7 @@ def masks(date: str) -> dict[str, tuple[Any, int, int, str]]:
     out: dict[str, tuple[Any, int, int, str]] = {}
     y4, c4 = fourcentury_grid(date)
     g4 = np.array([[x is not None and x > 0 for x in v] for v in c4.values()]).T  # (years, series)
+
     # outcome year t needs the price at t and t-1 (and the dose's own look-back)
     def cut(grid: Any, years: list[int], lo: int, hi: int, look: int) -> Any:
         idx = [i for i, y in enumerate(years) if lo <= y <= hi]
@@ -378,12 +435,32 @@ def masks(date: str) -> dict[str, tuple[Any, int, int, str]]:
 
     n4 = g4.sum(axis=1)
     first10 = y4[int(np.argmax(n4 >= 10))]
-    out["C4-all"] = (cut(g4, y4, first10 + 1, 2005, 1), 1, 2, f"four-century, years with >= 10 series ({first10}) on, 1-year dose")
-    out["C4-pre1877"] = (cut(g4, y4, first10 + 1, 1876, 1), 1, 2, "four-century before 1877 (before the futures-era commodity factor samples)")
-    out["C4-all-5y"] = (cut(g4, y4, first10 + 5, 2005, 5), 1, 2, "four-century, 5-year look-back dose")
+    out["C4-all"] = (
+        cut(g4, y4, first10 + 1, 2005, 1),
+        1,
+        2,
+        f"four-century, years with >= 10 series ({first10}) on, 1-year dose",
+    )
+    out["C4-pre1877"] = (
+        cut(g4, y4, first10 + 1, 1876, 1),
+        1,
+        2,
+        "four-century before 1877 (before the futures-era commodity factor samples)",
+    )
+    out["C4-all-5y"] = (
+        cut(g4, y4, first10 + 5, 2005, 5),
+        1,
+        2,
+        "four-century, 5-year look-back dose",
+    )
     yj, cj = jacks_grid()
     gj = np.array([[x is not None and x > 0 for x in v] for v in cj.values()]).T
-    out["CJ-all"] = (cut(gj, yj, 1851, 2024, 1), 1, 2, "1850-2025 file, outcomes 1851-2024 (2025 overlaps the held-out year)")
+    out["CJ-all"] = (
+        cut(gj, yj, 1851, 2024, 1),
+        1,
+        2,
+        "1850-2025 file, outcomes 1851-2024 (2025 overlaps the held-out year)",
+    )
     out["CJ-5y"] = (cut(gj, yj, 1855, 2024, 5), 1, 2, "1850-2025 file, 5-year look-back dose")
     rows = sovereign_rows(lane_dir(date) / "sovereign" / SOV_FILE)
     cs = sorted({r["c"] for r in rows if r["priced"]})
@@ -398,10 +475,20 @@ def masks(date: str) -> dict[str, tuple[Any, int, int, str]]:
     ok[0] = False
     yrs = np.arange(g.shape[0]) // 12 + 1822
     keep_all = ok.any(axis=1)
-    out["S-all"] = (ok[keep_all], 12, 12, "sovereign panel 1822-1980, country has a priced bond this and last month")
+    out["S-all"] = (
+        ok[keep_all],
+        12,
+        12,
+        "sovereign panel 1822-1980, country has a priced bond this and last month",
+    )
     outside = keep_all & (((yrs >= 1822) & (yrs <= 1868)) | ((yrs >= 1930) & (yrs <= 1980)))
     sub = ok[outside]
-    out["S-outsideP1"] = (sub[:, sub.any(axis=0)], 12, 12, "sovereign, outside the P1-source years (1822-1868 and 1930-1980; gap rows dropped)")
+    out["S-outsideP1"] = (
+        sub[:, sub.any(axis=0)],
+        12,
+        12,
+        "sovereign, outside the P1-source years (1822-1868 and 1930-1980; gap rows dropped)",
+    )
     w = ok[keep_all & (yrs <= 1868)]
     out["S-1822-1868"] = (w[:, w.any(axis=0)], 12, 12, "sovereign, 1822-1868 only")
     w = ok[keep_all & (yrs >= 1930)]
@@ -428,11 +515,22 @@ def power(date: str, names: Sequence[str] = (), draws: int = 1000, null_annual: 
             continue
         rho, cg = DOSES[name]
         dose = synthetic_dose(mask, rho, cg, seed=4242)
-        kw: dict[str, Any] = {"ppy": ppy, "lags": lags, "effects": "market", "batch": 50 if ppy == 12 else 250}
+        kw: dict[str, Any] = {
+            "ppy": ppy,
+            "lags": lags,
+            "effects": "market",
+            "batch": 50 if ppy == 12 else 250,
+        }
         probe = pc.design_power(dose, irs=(0.0, 0.30), draws=500, **kw)
         ratio = probe["rows"][1]["yardstick_ir"] / 0.30
         nd = null_annual if ppy == 1 else null_monthly
-        out = pc.design_power(dose, irs=(0.0, 0.15 / ratio, 0.30 / ratio, 0.50 / ratio), draws=draws, null_draws=nd, **kw)
+        out = pc.design_power(
+            dose,
+            irs=(0.0, 0.15 / ratio, 0.30 / ratio, 0.50 / ratio),
+            draws=draws,
+            null_draws=nd,
+            **kw,
+        )
         years = mask.shape[0] / ppy
         r = {"design": name, "note": note, "periods": int(mask.shape[0]), "ppy": ppy, "years": years,
              "markets": int(mask.shape[1]), "rows": int(mask.sum()), "rho": rho, "cg": cg, "ratio": ratio,
@@ -451,7 +549,9 @@ if __name__ == "__main__":  # pragma: no cover - CLI
     cmd, date = sys.argv[1], sys.argv[2]
     if cmd == "power":
         res_p = power(date, sys.argv[3:])
-        (lane_dir(date) / ("power-" + "-".join(sys.argv[3:] or ["all"]) + ".json")).write_text(json.dumps(res_p, indent=1))
+        (lane_dir(date) / ("power-" + "-".join(sys.argv[3:] or ["all"]) + ".json")).write_text(
+            json.dumps(res_p, indent=1)
+        )
     elif cmd == "structure":
         res = structure(date)
         (lane_dir(date) / "structure.json").write_text(json.dumps(res, indent=1))
