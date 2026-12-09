@@ -107,8 +107,29 @@ Module re-runs (stdout and every rewritten file compared; "files" = result files
 from the committed ones, in either worktree):
 
 | Module (args) | Before = after | Exit | Files |
-|---|---|---:|---:|
-RERUNS
+|---|---|---:|---|
+| `eu1_check` | SAME | 0 | 0 |
+| `eu2_data check` | SAME | 0 | 0 |
+| `cash_interest` | SAME | 0 | 1 (`results/cash-interest.md`: main's file is older than the code; identical before and after) |
+| `idea_month_end_liquidity` | SAME | 0 | its result, a register returns file and its tries rows (this older driver logs on every run); identical before and after |
+| `idea_survey4_carry` (ts-carry) | SAME | 0 | as above |
+| `idea_wide3_attention_peak` | SAME | 0 | as above |
+| `wide8_turn` (DRY=1, and SCORE=1) | SAME | 0 | 0 |
+| `lstrend2_run <cache> B` | SAME | 0 | 0 |
+| `fastcap1` | SAME | 0 | 0 |
+| `fastcap_stocks1` | SAME | 0 | 0 |
+| `pooled1 --random`, `pooled1` | SAME | 0 | 0 |
+| `rulecspeed1 --draws 20 --workers 2` | SAME | 0 | 2 (fewer draws than the committed run, so its result files differ from main by design; identical before and after) |
+| `wide8_geomag`, `wide8_catclaims`, `wide9_enso`, `wide10_fedflow`, `wide10_mint` | SAME | 0 | 0 |
+
+"0" means each result file the module rewrote is byte-identical to the one on `main`, and
+nothing else changed. Not re-run: `eu8` (its plumbing step reads the quarantined euro reference
+rate; its moved loader `_irx` is in the loader table) and `wide1` (an idea library with no
+driver of its own; `calendar` is in the loader table). The modules ran in sequence in the
+same two scratch worktrees, so the older drivers' files accumulate down the list; the lists
+match before and after at every step. `eu1_check` first failed under `python -I` on the branch
+(it now imports the harness, and isolated mode leaves the script's folder off `sys.path`); fixed
+in the branch the way the other libs do it, then re-run as above.
 
 ## P0 folders outside the held copy (task 2)
 
@@ -252,7 +273,10 @@ d4628c71ab1c1cc5a061baa7bcb884dc3c562b7e5fd3fca927b1e9678e88a904     374285  nyf
   harmless look-alikes.
 - `tests/test_p0held.py`: `bar_path`, `find_bar`, `load_raw` and `held_data` (first folder wins,
   fallback, the missing case).
-- Full suite in shards, ruff, ruff format, mypy: see the PR.
+- Full suite in four shards under `unshare -rn`: 2,758 passed, 4 xfailed, 1 failed:
+  `test_marketdata.py::test_credentials_are_not_carried_onto_a_redirect` needs a loopback
+  `localhost`, which the empty network namespace does not have; it passes outside it (18/18 in
+  that file). ruff, ruff format, mypy clean.
 
 ## Follow-ups
 
