@@ -850,6 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
+  session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
+  switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
+  bars are identical; cache-picks parses once. Offline suite 377 s -> 221 s (2943 -> 2944 passed, one new memo test).
+  Follow-up DEEPER: `data.visible` is days x bars per replay; a bisect would make it linear (src change: review +
+  dry run).
 - DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
   (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
   (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve
