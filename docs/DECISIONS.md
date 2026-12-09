@@ -2,6 +2,22 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (CoS ruling 17:40 UTC, owner privacy rule; lane `trail-privacy-1`): **one sanctioned
+  non-append on `paper-trail`.** Eight keys in `ledger/research_tries.jsonl` were a personal detail
+  (owner privacy rule). Main's tree was cleaned earlier; the record branch's current tree is
+  cleaned once now, its history is left as it is. Privacy outranks append-only here, once. **How:**
+  the daily run (`run_daily.privacy_migration`, before it writes anything) replaces every recorded
+  research variant that holds a video link (`ledger.VIDEO_LINK`, a generic host pattern) by
+  `src-` + the first 12 hex digits of the SHA-256 of the variant as recorded, changes no other
+  byte, and logs one line (`kind` `privacy-ids`: time, file, count, rule, code commit) in
+  `ledger/corrections.jsonl`. It is idempotent: the next run finds nothing and writes nothing.
+  `ledger.check_append_only` accepts, for that file only, a child that starts with exactly that
+  redaction of its parent; any other change is still refused. The ids are not main's: main's
+  cleaned keys need a private list to compute, and reusing them would merge each old key into
+  main's (N would fall by 8); the sha ids keep every try a distinct key, so N, N_eff and the pick
+  bar do not move. Visible research rows that hold a link are keyed by the same id, so the old
+  text is never written back. The map old key -> id is private (chief-of-staff). Record:
+  `research/trail-privacy-1.md`.
 - 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
   `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
   gate cards committed after this entry; no past gate is re-scored; counts unchanged.

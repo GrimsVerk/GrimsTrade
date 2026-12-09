@@ -931,6 +931,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
   percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
   seasonal factors do not drive the pass. Counts unchanged; one note row. Moot (R114 #480 killed W114, R117 #491 killed W117): neither revives nor strengthens W114.
+
+- DONE trail-privacy-1 (runner, PR #485; `research/trail-privacy-1.md`, DECISIONS 2026-12-08): one-off privacy
+  migration of `paper-trail`'s `ledger/research_tries.jsonl`, applied by the daily run itself on its first run
+  after the merge: 8 keys replaced by opaque ids (`src-` + 12 hex of sha256), one `privacy-ids` line in
+  `ledger/corrections.jsonl`, idempotent; history untouched; `check_append_only` accepts exactly that change.
+  Dry runs: N 5,898 / scoreboard N 5,910 / register N 1,761 / N_eff 798.104 / bar z 4.8353 identical before
+  and after; A/B daily dry run identical but for the migration. Map old -> id is in the private
+  dir (`<private_dir>/trail-privacy-1-map.toml`, 8 entries). Other ledgers: 0 hits.
+  - After the merge (CoS runner rule 4): check that the next daily run logs "8 keys replaced" once, then 0.
+  - Do not revert this PR after that run without keeping the `check_append_only` exception (the runner would
+    refuse the record).
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;

@@ -112,6 +112,38 @@ def check_record(root: Path, now: datetime) -> None:
         raise ledger.LedgerTampered("a stored cash rate claims to be stored in the future")
 
 
+# The record line `privacy_migration` writes (in `ledger/corrections.jsonl`, the log of changes
+# the runner made to the record other than its own daily appends).
+PRIVACY_KIND = "privacy-ids"
+
+
+def privacy_migration(root: Path, now: datetime) -> int:
+    """One-off, idempotent (trail-privacy-1, docs/DECISIONS.md 2026-12-08): replace each research
+    variant in `ledger/research_tries.jsonl` that holds a video link by its opaque id
+    (`ledger.migrate_research_floor`), and log that it happened in `ledger/corrections.jsonl`:
+    when, which file, how many, the rule, and the code commit. No old text goes anywhere. The
+    change lands in this run's commit; the run after it finds nothing to replace and writes
+    nothing. Returns how many were replaced."""
+    replaced = ledger.migrate_research_floor(root)
+    if not replaced:
+        return 0
+    entry: dict[str, Any] = {
+        "time": ledger.iso(now),
+        "kind": PRIVACY_KIND,
+        "file": ledger.RESEARCH_FLOOR.as_posix(),
+        "count": replaced,
+        "rule": "variant -> 'src-' + first 12 hex of sha256(variant as recorded)",
+        "reason": "owner privacy rule: research keys replaced by opaque ids; history left as is",
+        "outcome": "replaced in the commit that adds this line",
+    }
+    code = os.environ.get("GITHUB_SHA")
+    if code:
+        entry["code"] = code
+    ledger.record_correction(root, entry)
+    print(f"research tries: {replaced} keys replaced by opaque ids (privacy migration)")
+    return replaced
+
+
 def fingerprint(decide: gym.Strategy) -> str:
     """A short hash of the code behind a strategy: its own file plus the shared signal helpers.
     Written into each decision, so a strategy that changes under the same name cannot pass as
@@ -161,6 +193,7 @@ def run(
     `weekly.render_public`)."""
     private = key is not None
     check_record(root, now)
+    privacy_migration(root, now)
     if fetch_cap is not None:
         get = sources.Budget(get, fetch_cap, clock)
     table = None if key is None else sources.licensed_sources(marketdata.daily_source(key))
