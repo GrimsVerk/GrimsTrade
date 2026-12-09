@@ -3227,11 +3227,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
   - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
 
-- DONE 2026-12-09 ideas-hunt-4 (branch ideas-hunt-4; `research/ideas-hunt-4.md`; no statistic, no card, no gate): two mechanisms new by the lane's search, with real power on open long panels: `top-share-xc` (top 1% income share predicts lower premia, Toda and Walsh 2020; WID x JST, N_eff about 150, power 0.58 at IR 0.3; replication leg `top-share-wide` on WID x JKP) and `turnover-xc` (aggregate turnover predicts lower returns, Jones 2002; World Bank GFDD CC BY 4.0 x JKP, power 0.49; published counter-evidence in emerging markets). Ranks 4-5 weak. Counts unchanged.
+- DONE 2026-12-09 runner-health-1 (record `research/runner-health-1.md`): read-only runner audit before #502. 27 of 27 scheduled daily runs succeeded; start delay median 5.2 h after 22:30 UTC (3.5-23.2 h); paper-trail's last 7 commits pass `check_record`; offline dry run of main on the tip passes and logs the #485/#501 migration as 8 replaced (the listed ninth key arrives as its id), then 0. The record holds the post-run checklist for #502's first run and the revert commands (#501 must never be plainly reverted: it would put the redacted text back in the register).
+  - FOLLOW-UP: after the next run, the lead works through section 4a, merges #502, then 4b after its first run.
+
+- DONE 2026-12-09 ideas-hunt-4 (branch ideas-hunt-4; `research/ideas-hunt-4.md`; no statistic, no card, no gate): two mechanisms new by the lane's search, with real power on open long panels: `top-share-xc` (top 1% income share predicts lower premia, Toda and Walsh 2020; WID (licence not yet ruled) x JST, assumed N_eff about 150, power 0.58 at IR 0.3; replication leg `top-share-wide` on WID x JKP) and `turnover-xc` (aggregate turnover predicts lower returns, Jones 2002; World Bank GFDD CC BY 4.0 x JKP, power 0.49 at an assumed N_eff; published counter-evidence in emerging markets). Ranks 4-5 weak. Counts unchanged.
   - LEAD: counting calls (top-share-xc new or W38's; turnover-xc new or W9's / W114's).
-  - CoS: WID licence (no text found; Goyal-Welch precedent?), Chinn-Ito ('All rights reserved', use invited), the tier of the host of Jones's data (names Claude agents, partial Disallow); the Toda-Walsh working paper's host is Tier 1 (owner by hand).
+  - CoS: WID licence and Chinn-Ito licence (both not yet ruled; details in the private lane file), the tier of the host of Jones's data (names Claude agents, partial Disallow); the Toda-Walsh working paper's host is Tier 1 (owner by hand).
   - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
-  - SUMMARY lane: W125 has no count section, so `ledgerconsistency1.py` prints 149 / 129 (W125 read as new); its row says under W48 (148 / 129).
+  - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
 
 ## Lane queue (each from `main`)
 
