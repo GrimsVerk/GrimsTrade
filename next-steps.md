@@ -837,6 +837,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 data-paths-2: move the research libs that read `research/data` to the house loaders (byte-identical re-runs), list P0 folders outside the held manifest, add a guard test; branch data-paths-2
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
