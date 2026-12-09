@@ -610,7 +610,8 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
 - **ideas-hunt-4 (#521), a reading lane: two mechanisms look new and have real power on long open
   panels**, both now at **step 1 (running)**: `top-share-xc`, a rising top 1% income share before
   lower equity premia (Toda and Walsh 2020; about 14 countries from about 1910, power about 0.58
-  at IR 0.30; source licence open (WID, CoS 2026-12-09); branch `top-share-xc-1`), and `turnover-xc`, high
+  at IR 0.30; source licence open (WID, CoS 2026-12-09); step 1 since merged as #532, after this
+  summary's range: a new mechanism by the lead's ruling, no card until the paper's panel is known), and `turnover-xc`, high
   aggregate turnover before low returns (Jones 2002; World Bank GFDD, CC BY 4.0, about 45 markets
   1988-2021, power about 0.49; published counter-evidence in emerging markets; #523). A weak long
   US turnover series is at step 1 too (#524). Counting calls (new mechanism or an old one's) are
@@ -2731,8 +2732,8 @@ live code versions (#166).
   5.2 h, longest 23.2 h, runner-health-1, #520): the 2026-12-08 slot started 2026-12-09 06:55 UTC
   and passed, as did every scheduled run before it.
 - Open at the time of writing (2026-12-09, after #515): this summary (summary-32, #526); gate
-  W119 `fraud-revelation` (#477); step-1 lanes `turnover-xc-1` (#523), `turnover-us-long-1`
-  (#524) and `top-share-xc-1` (branch); tally and yardstick lanes #527, #528 and #529; CI health
+  W119 `fraud-revelation` (#477); step-1 lanes `turnover-xc-1` (#523) and `turnover-us-long-1`
+  (#524) (`top-share-xc-1`'s step 1 merged as #532, after this summary's range); tally and yardstick lanes #527, #528 and #529; CI health
   #525; engineering #467, #483, #499, #502, #507, #522 and #530. #337-#521 are merged and folded, except
   #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
   #439, #445, #465 and #508 are folded).
@@ -2781,8 +2782,8 @@ live code versions (#166).
   row builders of W121 / W125 and W115, the 15 early own-statistic gates and rule (d) for W123 /
   R123 (gate-power-3); whether a re-test guard states the simulated power beside the analytic
   one (gate-power-3, the lead's call); the lead's F1 call on `demography-xc` (drop unless a
-  longer open age panel turns up); counting calls for `top-share-xc` and `turnover-xc` and
-  the remaining source rulings (ideas-hunt-4; WID ruled open by the CoS 2026-12-09); 86 downloaded files kept only in old lane worktrees, to be held
+  longer open age panel turns up); the counting call for `turnover-xc` (`top-share-xc`: new, lead's ruling in #532)
+  and the remaining source rulings (ideas-hunt-4; WID ruled open by the CoS 2026-12-09); 86 downloaded files kept only in old lane worktrees, to be held
   or the worktrees kept (data-paths-2); the post-run checklist before #502 (runner-health-1).
   Done or dropped this run: W125 and W126 (both dead), the horizon map, W125's entry and check E
   across calendars (tally-9), gate-power-2's missing rows (gate-power-3), `demography-xc`
