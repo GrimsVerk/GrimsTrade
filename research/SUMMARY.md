@@ -434,8 +434,10 @@ listed under "Still open".
   not read), W56 and W59 re-simulated from open data, every gate on one yardstick (R117, W115 and
   R114 per calendar). **Equity IR95 about 0.25 (with additions about 0.24)** (0.249 / 0.237);
   for comparison, the equity common r without W41 on one yearly scale (horizon-matched) **about
-  0.4 to 0.65%, headline 0.63%** (0.41% with the cross-calendar links ignored, 0.63% with them
-  bounded), J3 **about 0.5 to 0.7%** (0.48% / 0.70%). The reading became looser because four
+  0.63% by the chain method (the bound we rely on); a joint simulation gives about 0.46%**
+  (tally-12-joint, #553, post hoc; 0.41% with the cross-calendar links ignored), J3 **0.70%
+  relied on, 0.51% joint** (0.48% links ignored); IR95 unchanged. No decision, guard or bar uses
+  the joint figures. The reading became looser because four
   gates whose inputs are held for reproduction only were left out, and one remaining gate (W125)
   now carries most of it (the common-r headline; no single gate carries the IR readings). No
   reading tightens; bond unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
@@ -630,13 +632,24 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
   reproduce: -2.2378 on 2,615 rows, -0.2294 on 3,030), every draw set traced under an audit hook
   that refuses every P8 path, every gate on one yardstick (R117, W115 and R114 per calendar).
   **Equity IR95 about 0.25 (with additions about 0.24)** (0.249 / 0.237); for comparison, the
-  equity common r without W41 on one yearly scale **about 0.4 to 0.65%, headline 0.63%** (0.41%
-  with the cross-calendar links ignored, 0.63% with them bounded), J3 **about 0.5 to 0.7%**
-  (0.48% / 0.70%). The reading became looser because four gates whose inputs are held for
+  equity common r without W41 on one yearly scale **about 0.63% by the chain method (the bound we
+  rely on); a joint simulation gives about 0.46%** (tally-12-joint, below; 0.41% with the
+  cross-calendar links ignored), J3 **0.70% relied on, 0.51% joint** (0.48% links ignored). The
+  reading became looser because four gates whose inputs are held for
   reproduction only were left out, and one remaining gate (W125) now carries most of it (the
   common-r headline: +41% without it; no single gate carries the IR readings). No reading
   tightens (E-S2 and the reading with W41 do not move); Monte Carlo error under 0.02 points.
   Bond unchanged (about 1.7%, IR 0.38 / 0.40; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*).
+- **Joint re-reading (tally-12-joint, #553, 2026-12-09; post hoc, descriptive): the custody
+  re-tally's chain stays the bound relied on.** The linked gates' own stored draws were re-paired
+  so that their doses keep the real correlations, in place of the chained Frechet bound. The joint
+  reading is near independent (common r 0.35%), but re-pairing cannot reach five real links; with
+  those bounded, common r without W41 0.45%, J3 0.51%, and the IR readings come out above the
+  chain (0.251 / 0.292), so IR95 stays 0.249 / 0.237. A keying error was found and corrected:
+  W121-W56 is +0.030 on 2,406 cells, not +0.22 on US and Japan cells only; the chain with only
+  that corrected gives 0.46% (not carded). Quoted as "a joint simulation gives about 0.46%" (J3
+  0.51%) beside the chain; no decision, guard or bar uses these tighter figures (CoS ruling
+  2026-12-09).
 - **tally-9 (#519): W125 joins the equity family; the cross-calendar check loosens the bounds.**
   Post hoc throughout; *provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*; its numbers are quoted only in its own record. W125
   reproduces (gap 4e-14) and has 76.5% power at r 1%; check E across calendars binds three pairs

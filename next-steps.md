@@ -869,14 +869,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     habit; no GitHub workflow, owner data rule 2) is the CoS's call: record section 6.
   - WIDER: add `WS_GLI` / `WS_XRU` to `FLOWS` if a gate needs them.
 - DONE tally-12-joint (PR #553; `research/tally-12-joint.md`): joint re-pairing of the linked gates on
-  tally-11-open's open set (post hoc). EVERY re-read reading TIGHTENS against tally-11-open's chain:
-  horizon-matched common r without W41 0.63% -> 0.35% (A-failed edges bounded 0.35%), J3 0.70% ->
-  0.44% (0.51%), equity IR95 0.249 -> 0.192 (0.196), with additions 0.237 -> 0.175 (0.197). Part of
-  the move is a keying error: W121-W56 is +0.030 on all markets, not +0.219 (two-letter codes met US /
-  JP only); the chain with only that corrected gives 0.46% / J3 0.50% / IR 0.232. No SUMMARY wording
-  proposed (lead decides). Follow-ups: DEEPER true joint simulation of the five under-reached edges
-  (R114-R117, R106-W39 / W64 / R106b, W125-R53); a correction note on tally-9 / tally-11-open's
-  W121-W56 binding (lead).
+  tally-11-open's open set (post hoc). Review verdict OVERSTATED, corrected: the bounded variant missed
+  failed edges inside a joint part (fixed, `bound_inner`; report re-run under p8audit). Joint (near
+  independent) HM common r without W41 0.35%; with the five under-reached links bounded 0.45%
+  (ordinary 0.39%), J3 0.51%, IR95 0.251 / 0.292 (above the chain). Keying error: W121-W56 is +0.030
+  on all markets, not +0.22 (two-letter codes met US / JP only); the chain with only that corrected
+  gives 0.46% (not carded). SUMMARY (CoS ruling 2026-12-09): chain relied on (0.63%, J3 0.70%, IR95
+  0.249 / 0.237), "a joint simulation gives about 0.46%" (J3 0.51%) beside it; no decision, guard or
+  bar uses the tighter figures. Correction lines appended to tally-11-open / tally-9. Merge waits on a
+  fresh adversarial review of the corrected code (CoS launches it). Follow-ups: DEEPER true joint
+  simulation of the five under-reached edges (R114-R117, R106-W39 / W64 / R106b, W125-R53); bounded
+  variant on single-edge cuts (R111-R117, R114-R111) and why its IR exceeds the chain.
 - DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
