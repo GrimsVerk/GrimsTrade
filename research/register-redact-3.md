@@ -138,12 +138,23 @@ pushed yet); days 2-3 see the held commit as main (merged).
   held commit on day 1): main's code then counts research N 6,037 instead of 5,960 and 684 Sharpes
   instead of 678: the 77 cleaned rows read as 77 new keys, which its run would append for good.
   That is why the clean-up and the regeneration are one held commit (below).
+  **Review re-run (inverting review, 2026-12-09, 445 refs, main e12af99b, branch c028216a):**
+  run on purpose, with main's code seeing the held commit on day 1, the hazard is real but smaller
+  than "for good" in the counts. That day's run appends 77 lines and publishes research N 6,043
+  instead of 5,966 (scoreboard 6,055 instead of 5,978; 684 Sharpes instead of 678). Once this
+  code runs (day 2), stage 3 maps those 77 lines and the old ones to the same keys: N 5,966,
+  scoreboard 5,978 and the Sharpes digest 09b5f3e4 are back, with no further change on day 3. What
+  stays for good is one wrong day of published counts, and 77 duplicate record lines (6,233 lines
+  for 6,156 distinct keys). The normal order (main's tree on day 1) reproduces the lane's chain:
+  63, then 77 + 8 idea lines, then 0, with N 5,966, scoreboard 5,978 and Sharpes 678 / 09b5f3e4
+  on every day.
 
 ## Held step: the cleaned `research/tries.md` and the regenerated register are NOT committed
 
 The daily runner reads every branch's `research/tries.md` and register. Main's code does not know
 stage 3: a pushed branch whose `research/tries.md` or register shows the stage-3 ids would make
-main's next run append them as new keys for good (77 + the idea's lines; #501's F2 and #507's
+main's next run append them as new keys (77 lines, and a wrong N for that run; this code later
+maps them back onto the same keys, see the review re-run above; #501's F2 and #507's
 held-register hazard, now also for `research/tries.md`). So this branch carries the code, tests,
 record and note row only; the clean-up and the regeneration are one commit made after a finished
 daily run, and the PR merges before the next run starts.
@@ -201,3 +212,47 @@ Guard tests with the private registry pass. Still needed before merging: the inv
   store `research/register/returns/` (one row of one family file). A hand edit would be undone at
   the next estimate run and a store row is keyed by its text across branches, so the fix is in
   `register2.py` (write the register's variant id); `BAR.md` reads only ids and kinds from them.
+
+## Inverting review (2026-12-09, fresh reviewer)
+
+Assumed broken and tried to prove it; offline (`unshare -rn`, loopback up), fixed clocks, a fresh
+paper-trail copy of c46dfbdf, 445 frozen refs, main e12af99b (#533 merged), this branch after the
+merge of main. Verdict: **no break found**; one overstated hazard corrected (above), two small guard
+hardenings, one scope note.
+
+- **Chain re-run**: replaced 63 (day 1, main's code), then 77 variants + 8 idea lines (day 2,
+  one corrections line, count 77, ideas 8), then 0 (day 3). Research N 5,966, scoreboard N 5,978,
+  Sharpes 678 / 09b5f3e4 unchanged on every day (the absolute numbers are above the lane's because
+  three more refs exist now). The day-2 record is the full redaction of the day-1 record byte for
+  byte; `check_record` passes before and after each day; main's code refuses the final record.
+- **Held step in scratch** (not on the branch): `--clean-log` changed exactly the 141 pinned lines
+  of `research/tries.md`; the register kept every id in the same order, changed exactly the 77
+  stage-3 rows and added 8 note rows from lane branches; `BAR.md` is byte-identical to main's
+  code's regeneration on the same refs (register N 1,761, N_eff 798, pick bar z 4.84). After it,
+  no line of either log and no research key hits the matcher even without the `existing` note.
+- **Private map** (checked, nothing printed): every key text hashes to a listed stage-3 key and
+  its id; the idea text hashes to the listed idea; each of the 141 old/new row pairs hashes to its
+  pin, differs only in the Variant cell (and the Idea cell on the idea's 7 rows), and equals
+  `clean_line` of the old row.
+- **Ids**: no idea or variant on the record, main's tree or its register starts with `idea-`;
+  every `src-` variant on the record is exactly `src-` + 12 hex.
+- **Append-only**: partial or out-of-order stage-3 forms are refused (tests); a corrections line
+  changes nothing the check accepts, so a forged one gains nothing.
+- **Guard (merge with #533)**: the lane's own loader is dropped; `named_keys` now skips only a key
+  that is exactly an id (before: anything starting with `src-` or `idea-`, so `idea-x <name>` in an
+  Idea cell passed the key check, though the line check still caught it in the files); and the
+  key check matches the registry's `patterns` in any case (`key_patterns`): keys are lower case,
+  and one registry pattern has capitals, so under #533's as-written rule it could never hit a key.
+  Neither change finds anything on the tree today.
+- **Scope note**: without names-ids-4's `existing` note, about 58 lines in 25 other files
+  (records, cards, research code, one results file, 3 lines of `research/ideas.md`, the idea's row
+  among them) still hit the matcher. They are not research keys and stay under names-ids-4's note.
+  `research/ideas.md`'s row of the idea can be rewritten to its `idea-` id once a run has applied
+  stage 3 (this code keys the id as itself, so the count does not move; main's old code would count
+  it as a new idea).
+- **Fragility, not a break**: `register.redact` returns a row unchanged when its Variant is
+  already the id. The register already holds all 141 rows, so it always wins over the cleaned
+  `research/tries.md` line. A register rebuilt from nothing would take the cleaned line,
+  with its Return/MaxDD/Turnover cells, and the next `read_register` would refuse it (hash
+  mismatch). A new `research/tries.md` row with the listed idea and an unlisted variant stops
+  the regeneration (by design, no guess).
