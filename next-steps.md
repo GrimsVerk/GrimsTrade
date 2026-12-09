@@ -845,11 +845,67 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   change; SUMMARY wording proposed in the record (lead decides).
   - Follow-ups: DEEPER joint PS simulation of the cross-calendar linked gates (replace the chained Frechet bound by an estimate);
     a per-market IR (no breadth) to compare the yardsticks; R114 adapter (tally-8's) still open.
+- DONE 2026-12-09 gate-power-3 (PR #518; card first; record `research/gate-power-3.md`): 20 more gates in the power table (section appended to `research/results/gate-power.md`). Median rule (b)/(a) power at r 1% 36% (103 rows: 42%). R106 51.6% at r 1% (rule (d) 45.3%), post hoc about 71% at IR 0.30 against the analytic 0.89 the re-test rule used; the trilemma call stands. R106 was missed by gate-power-2 because money-growth-1 fits the negated dose; R36 / W61 run through module subcommands. No count change.
+  - WIDER: adapters on the row builders of W121 / W125 (within-transformed two-way designs) and W115; the 15 early own-statistic gates (ann-1, critical-slowing, W3, W12-W17, W19, seasonal-20y, weather-1/2, W31, W37); rule (d) for W123 / R123 (daily, slow).
+  - DEEPER (lead's call): the re-test guard cites analytic power; say whether a guard states the simulated number too (R106: 0.71 vs 0.89 at IR 0.30).
+- DONE 2026-12-09 data-paths-3 (engineering, no statistic, no card, one note row; PR #530; record
+  `research/data-paths-3.md`): `gatenull2_rescore_a` reads through the harness loaders by default
+  (`[p0] held_dir`, `held_data`), `GATENULL2_DATA` optional; W25/W26 use raw closes as on wide-13's
+  folder; W20-W28 outputs byte-identical to main offline. 17 reader docstrings reworded (AST
+  unchanged). The guard test catches module/name aliases, research-folder aliases, f-strings,
+  getattr; counts unchanged. No follow-ups needed.
+
+- DONE top-share-xc-1 (branch top-share-xc-1; `research/top-share-xc-1-step1.md`): step 1 only, no statistic. Top 1% income share (Toda-Walsh RFS 2020, b < 0, 1-year): counted NEW by the lane (wealth distribution, not W38's consumption cycle); under W38 the re-test guard fails. WID ruled open by its own open-access statement (CoS may override). Gate leg JST fiscal share, dose T-3: 680 rows, N_eff 127, power 0.05 / 0.47 / 0.98 at IR 0.15 / 0.30 / 0.50; untouched replication WID x JKP outside JST 2017+: N_eff 101, 0.34 at IR 0.30.
+  - For the lead: counting call; whether a 0.47-at-IR-0.30 gate is worth a slot. CoS browser item: Toda-Walsh 2017 working paper (AEA 2017 meeting page, terms forbid scripts) for the international panel (countries, years, dose). Owner hand item if that does not settle it: RFS 2020 version + Internet Appendix.
+  - Lead's ruling 2026-12-09 (record, last section): NEW mechanism (wealth-share heterogeneity premium), no guard; no card until the paper's international panel is known, then the gate goes on markets/years the paper did not use (JKP or JST, decided on the card before any outcome); dose years only WID quality >= 4 or tax-based. Power of the chosen leg after both filters to be measured on the card (step 1: JKP outside JST quality >= 4 is also 0.47 at IR 0.30).
+
+- DONE turnover-us-long-1 (branch turnover-us-long-1; `research/turnover-us-long-1.md`): stopped at step 1, no statistic.
+  No open US turnover ratio before 1975 (open: 1975 Census volume, NYSE share volume 1900-1970 without a denominator;
+  World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
+  items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
+  unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
+- DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
+  commodity idea hunt. One mechanism new by the lane's search with some power: `cycle-fx-xc` (business-cycle currency premium, Colacito,
+  Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
+  (BIS + Dallas Fed real-time vintages) as its replication leg. Ranks 3-6 weak (us-fiscal-fx, infl-experience-bonds, fiscal-cyclicality-fx,
+  oi-growth). Commodities: nothing new with open data. Counts unchanged.
+  - Lead's ruling 2026-12-09: `cycle-fx-xc` is a NEW mechanism (business-cycle currency premium, not W36's) but PARKED (0.44 power at
+    IR 0.30 on an assumed N_eff; exchange-rate averaging doubt). Reopened only with a design whose power at IR 0.30 is at least 0.70,
+    stated with a measured N_eff before any outcome. `cycle-fx-modern` parked with it; ranks 3-6 dropped.
+  - CFTC (CoS 08:14 UTC): www.cftc.gov refuses AI agents since about 2026-12-09 (Tier 1, owner's hand only); held files stay usable;
+    new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
+    private lane file).
+
+- DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
+  outcome. Counting: new mechanism by the lane's reading (market liquidity premium), not W9's or W114's; lead to
+  rule. Under either dead mechanism the re-test guard fails (0.66 < 0.70). Source open: World Bank WDI
+  `CM.MKT.TRNR` (CC BY 4.0 on the series; archive vintages from 1998) instead of GFDD. Power on the dose only:
+  N_eff 169, P 0.08 / 0.66 / 1.00 at IR 0.15 / 0.30 / 0.50. Follow-ups: the lead's counting call; if new, a card
+  lane uses the outline in the record (first-published vintages, own-past and year demeaning, controls for own
+  past returns and volatility).
+
+- DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
+  ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
+  148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
+  2026-12-09 early morning (#511, #512, #515-#521: W125 and W126 fail as the first two re-tests; tally-9 wording with post hoc
+  labels, equity IR about 0.22 / 0.21; gate-power-3; demography-xc-1 stopped; ideas-hunt-4's two candidates at step 1; runner
+  health), What we know now, Still open. INDEX: ten rows (370; labels-3 and trilemma-shock-xc-1 had been missed). Guide counts.
+  Register re-run: 5,876 tries, N 1,761 / N_eff 798 / z 4.84 unchanged.
+  - For the lead: the register refuses the open `register-redact-2` branch (#507): its redacted rows do not check under
+    main's list ("does not match its own line"), so every register run on a full fetch fails until #507 merges or the branch
+    is excluded; summary-32 ran on a scratch clone without that ref.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
   needed), and wide-20 filtered the idea on F1 (waiver not retroactive). For the lead: rule on F1; drop
   `demography-xc` from the queue unless a longer open age panel turns up (HMD needs an account).
+- DONE policy-rate-xc-1 (PR #515, branch policy-rate-xc-1; `research/policy-rate-xc-1.md`): BIS host open (robots allow,
+  terms: unrestricted use, cite BIS); WS_CBPOL fetched once (4.2 MB, cached). Power guard passed only with month effects
+  (0.759 at IR 0.30 vs fed-hiking's best 0.162; raw dose 0.23-0.54). PRX1 (W126, card label W-new; under fed-hiking's
+  mechanism, +1 gate): 57 markets 1996-2025, b -0.345 % a month, DK t -2.07, calendar rank 2/41, but #284 joint null 95%
+  abs t 2.14: FAIL, dead. Three launches disclosed (one stopped before output, one NaN primary with six shown cells seen).
+  Gate id W126 given by the lead at review. For the lead: decide whether the guard should be read
+  on the raw dose (it would have failed).
 - DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
   statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
   the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
@@ -3237,6 +3293,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - DONE 2026-12-09 runner-health-1 (record `research/runner-health-1.md`): read-only runner audit before #502. 27 of 27 scheduled daily runs succeeded; start delay median 5.2 h after 22:30 UTC (3.5-23.2 h); paper-trail's last 7 commits pass `check_record`; offline dry run of main on the tip passes and logs the #485/#501 migration as 8 replaced (the listed ninth key arrives as its id), then 0. The record holds the post-run checklist for #502's first run and the revert commands (#501 must never be plainly reverted: it would put the redacted text back in the register).
   - FOLLOW-UP: after the next run, the lead works through section 4a, merges #502, then 4b after its first run.
+
+- DONE 2026-12-09 ideas-hunt-4 (branch ideas-hunt-4; `research/ideas-hunt-4.md`; no statistic, no card, no gate): two mechanisms new by the lane's search, with real power on open long panels: `top-share-xc` (top 1% income share predicts lower premia, Toda and Walsh 2020; WID (licence not yet ruled) x JST, assumed N_eff about 150, power 0.58 at IR 0.3; replication leg `top-share-wide` on WID x JKP) and `turnover-xc` (aggregate turnover predicts lower returns, Jones 2002; World Bank GFDD CC BY 4.0 x JKP, power 0.49 at an assumed N_eff; published counter-evidence in emerging markets). Ranks 4-5 weak. Counts unchanged.
+  - LEAD: counting calls (top-share-xc new or W38's; turnover-xc new or W9's / W114's).
+  - CoS: WID licence and Chinn-Ito licence (both not yet ruled; details in the private lane file), the tier of the host of Jones's data (names Claude agents, partial Disallow); the Toda-Walsh working paper's host is Tier 1 (owner by hand).
+  - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
+  - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
 
 ## Lane queue (each from `main`)
 

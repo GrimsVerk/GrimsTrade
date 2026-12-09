@@ -124,3 +124,10 @@ This lane was cut off on 2026-11-19 after W25 (`results/gate-power-w25.md`); the
 not run here. The per-gate table was finished by lane `gate-power-2` with the tally lanes' method
 (planted partial R^2 r, not this card's f in vol units): record
 [`gate-power-2.md`](gate-power-2.md), table [`results/gate-power.md`](results/gate-power.md).
+
+## Status (2026-12-09, lane gate-power-3)
+
+The gates gate-power-2 could not re-run, and the gates merged since, were added by lane
+`gate-power-3` (20 rows: R106, R36, W61, W64, R64, W105, W109, W110, W112, W114, R114, W117, R117,
+W118, W120, W122, W123, R123, W124, W79; same method): record [`gate-power-3.md`](gate-power-3.md),
+section appended to [`results/gate-power.md`](results/gate-power.md).

@@ -5,7 +5,7 @@ Card: research/cards/ownvol-anatomy-1.md. Engine: ownvolanatomy_core.py.
 
 Data and rules: pooled-1's 41 stock markets (`pooled1.load_all`, `pooled1_core.run_market`),
 pooled-2's 29 non-equity series (`pooled2.load_nonequity`, its costs, lags and engines) and
-risk-menu-3's six-asset book (`riskmenu3_run.vt_expanding`, needs research/data/bars and adj).
+risk-menu-3's six-asset book (`riskmenu3_run.vt_expanding`, needs the held P0 bars and adj).
 Nothing after 2025-10-31 is parsed (the loaders stop there). Writes
 results/ownvol-anatomy-1.md (+ .json); with `--log` appends one `note` row to tries.md once.
 """

@@ -2,7 +2,7 @@
 
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10).
-Needs NOAA's keyless HURDAT2 file in research/data/hurdat/ (see wide-8.md).
+Needs NOAA's keyless HURDAT2 file in `hurdat/` (`harness.held_data`; see wide-8.md).
 
 Run: `uv run python -I research/lib/wide8_catclaims.py`  (DRY=1: event counts only)
 Output: research/results/cat-claims.md

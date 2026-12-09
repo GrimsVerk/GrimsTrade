@@ -40,7 +40,7 @@ to 0.39%). Second, a new well-powered failed gate (W125, investment rate in 16 c
 with the dose of some quarterly and annual gates, which nobody had checked. The tally's rule
 then treats those gates as possibly the same evidence counted twice and keeps only the
 strongest of each linked set. That rule is deliberately cautious, and here it gives back more
-than W125 added. The truth lies between "W125 in, links ignored" (0.33% on the one-year ruler)
+than W125 added. If the links work the way their positive signs suggest, the truth lies between "W125 in, links ignored" (0.33% on the one-year ruler)
 and "W125 in, links bounded" (0.47%).
 
 ## W125 enters (tally-7's rules, decided on the card)
@@ -146,17 +146,20 @@ W41 +34%, J3 +14%, IR with additions +10.4%. IR eleven does not move (+0.4%). Bo
    the horizon-matched headline in leave-one-out (+30%).
 3. **The cross-calendar dependence is the larger effect, and it is a bound, not an estimate.**
    The three correlations are moderate (0.22-0.45). Under the Frechet rule they merge most of
-   the strong gates into one minimum. The real joint fail rate lies between the independent
+   the strong gates into one minimum. If the links are positive dependence (as the signs of
+   the three bound pairs suggest; not proven for the fail events), the real joint fail rate
+   lies between the independent
    product (+ W125 column: 0.30%, or 0.33% horizon-matched) and the chained bound (0.47%). A
    joint simulation of the linked gates on common draws (as tally-joint-1 did for J3) would
    narrow it (follow-up).
 4. **Proposed for SUMMARY (the lead decides):** headline, the like-for-like yardstick: equity
    IR **about 0.22 (0.224)**, with tally-5's additions **about 0.21 (0.213)** (tally-8: 0.22 /
-   0.19; the change comes from W125 in and the cross-calendar bounds). Beside it, for
+   0.19; the change comes from W125 in and the cross-calendar bounds; post hoc, the chained
+   bound included). Beside it, for
    comparison: equity common r without W41 **on one yearly scale (horizon-matched, post hoc)
    about 0.33-0.47%**: 0.33% with the cross-calendar links ignored, 0.47% with them bounded
    (tally-8: 0.35% per period, 0.39% on the yearly scale). tally-2's eight with the one-year
-   panel fails (J3) **about 0.41-0.58%** (same two ends). Bond unchanged (about 1.7%, IR 0.38 /
+   panel fails (J3) **about 0.41-0.58%** (same two ends, post hoc). Bond unchanged (about 1.7%, IR 0.38 /
    0.40).
 5. **What it does not say:** nothing about any one mechanism. No verdict, count or rule change.
    The horizon map assumes the PS plant (a lag-0 linear effect, noise independent of the dose
