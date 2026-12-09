@@ -28,8 +28,8 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   (rebuilt on the open copy, labelled with its source) when the open copy is on disk; held (out
   of every aggregate, figures kept with a mark) when an open route exists but the copy is not on
   disk; withdrawn (figures only in the private note) when no open route exists. gate-power-2 /
-  -3: 15 rows held, R36 withdrawn, none cured yet; aggregates recomputed over the kept 64 + 19
-  rows (`research/gate-power-custody.md`; W99, W100 and W101 first held, found untouched at
+  -3: 14 rows held, R36 withdrawn, none cured yet; aggregates recomputed over the kept 65 + 19
+  rows (`research/gate-power-custody.md`; W95, W99, W100 and W101 first held, found untouched at
   review: their runs' P8 open was another gate's input). A row whose module run stops at another
   gate's P8 read is rebuilt alone before it is held. "Before" is always the result files as
   recorded. A cure lane that brings rows back states its own
