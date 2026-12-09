@@ -485,8 +485,15 @@ def append_rows(rows: Sequence[str]) -> int:
     return len(new)
 
 
+def base_verdict(v: str) -> str:
+    """p1-bonds-1's verdict text without its "(not exposure only)" tail, so it compares with
+    p1-joint-null-1's ORDER (#565's copy compared the full text and never matched)."""
+    return v.split(" (", 1)[0]
+
+
 def final_verdict(card: str, joint: str) -> str:
-    return jn.weaker(card, joint) if card in jn.ORDER else card
+    c = base_verdict(card)
+    return jn.weaker(c, joint) if c in jn.ORDER else card
 
 
 ANSWER = {
@@ -637,7 +644,7 @@ def run(log: bool, worlds: int, check_worlds: int, workers: int) -> None:
             ("tsmom12m@p1-rail-yield-flag", "check 3"),
             ("tsmom12m@p1-rail-lag1", "check 7"),
         )
-        if card_v == jn.ORDER[2] and results[key].verdict != jn.ORDER[2]
+        if base_verdict(card_v) == jn.ORDER[2] and base_verdict(results[key].verdict) != jn.ORDER[2]
     ]
 
     sov = yb.setup()
@@ -656,7 +663,7 @@ def run(log: bool, worlds: int, check_worlds: int, workers: int) -> None:
     sh_h, tot_h, mdd_h = yb.book_stats(bv.hold)
     k1 = sum(e.ins_tb > 0 for e in ev_c.eps)
 
-    quals = prim.qualifiers if card_v in jn.ORDER else "-"
+    quals = prim.qualifiers if base_verdict(card_v) in jn.ORDER else "-"
     text = list(HEADER)
     text += [
         "## Answer (card rules)",

@@ -4,10 +4,10 @@ Card: `cards/p1-railway-issuer-1.md`. Written by `lib/p1railissuer1.py`. Data: p
 
 ## Answer (card rules)
 
-- Card verdict (per-segment nulls): **Holds, timing beyond autocorrelation (not exposure only)** (-).
+- Card verdict (per-segment nulls): **Holds, timing beyond autocorrelation (not exposure only)** (at the claimed strength; handed back in the rebound; cheaper than holding less).
 - Joint nulls: p_J G 0.002, p_J G_cl 0.085, p_boot_cl 0.022; joint verdict Holds, timing beyond autocorrelation; wording outcome (B).
-- **Final verdict (weaker of the two): Holds, timing beyond autocorrelation (not exposure only). Answer: Holds, timing beyond autocorrelation (not exposure only).**
-- Fragility flags (card verdict lost under checks 2, 3, 7): none.
+- **Final verdict (weaker of the two): Holds, timing beyond autocorrelation. Answer: Holds: timing shows issuer by issuer.**
+- Fragility flags (card verdict lost under checks 2, 3, 7): check 2.
 - Falls at 20.0% by region group: american 20, british 12, colonial 14, foreign 55, indian 9, mixed 10; issuers with a fall 66, most falls on one issuer 6.
 - Overlap with the sovereign calendar (p1-bonds-1 primary, d 20%): 7 of 10 linked clusters of this pool overlap a sovereign cluster window.
 
