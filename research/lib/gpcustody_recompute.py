@@ -1,11 +1,12 @@
 """Lane gate-power-custody, step 3: the one recompute of gate-power-2's and gate-power-3's
 aggregates (card `research/cards/gate-power-custody.md`, pushed before this script's first run).
 
-Reads only the committed `research/results/gate-power.json` and `gate-power-3.json` (no draw, no
-cache) and prints the before / after table: "before" over every row as recorded, "after" without
-the rows p8-slip-3 withdrew (W50, W53-W55) and the rows this lane holds or withdraws. The
-committed output's "before" was computed before R36's entry in `gate-power-3.json` was
-withdrawn; a rerun now counts gate-power-3's "before" as 19 rows.
+Reads only `research/results/gate-power.json` and `gate-power-3.json` AS RECORDED, i.e. as
+committed at gate-power-3's merge (`AS_RECORDED`, read with `git show`; no draw, no cache): since
+then p8-slip-3 (#547) removed W50 and W53-W55 from `gate-power.json` and this lane removed R36
+from `gate-power-3.json`, so the current files would give a smaller "before". Prints the before /
+after table: "before" over every row as recorded (83 + 20), "after" without the rows p8-slip-3
+withdrew (W50, W53-W55) and the rows this lane holds or withdraws.
 
     uv run python -I research/lib/gpcustody_recompute.py
     # -> research/results/gate-power-custody.json
@@ -16,6 +17,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
+import subprocess
 import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -27,16 +29,22 @@ import gatepower2 as gp2  # noqa: E402
 from gatepower3 import IR_TARGETS, ir_power  # noqa: E402
 
 RESULTS = HERE.parent / "results"
+# merge of gate-power-3 (#518): both result files as their lanes wrote them
+AS_RECORDED = "778929d7"
 P8_SLIP3 = ("W50", "W53", "W54", "W55")  # withdrawn by p8-slip-3 (#547)
 # confirmed rows (the audit, research/gate-power-custody.md): open route, copy not on disk
-HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W95", "W96", "W97", "W99", "W100",
-        "W101", "W102", "R99", "W63", "W66", "W78")  # fmt: skip
+# (review of #550: W99, W100 and W101 are untouched, their run's P8 open fed other gates' inputs)
+HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W95", "W96", "W97", "W102", "R99",
+        "W63", "W66", "W78")  # fmt: skip
 WITHDRAWN = ("R36",)  # confirmed, no open route (publisher D via P8)
 NOT_USED = ("W39",)  # gate-power-2's "not used" row, kept in the counts as there
 
 
 def rows_of(path: Path) -> list[dict[str, Any]]:
-    gates = json.loads(path.read_text())["gates"]
+    rel = path.relative_to(HERE.parents[1]).as_posix()
+    text = subprocess.run(["git", "show", f"{AS_RECORDED}:{rel}"], cwd=HERE, check=True,
+                          capture_output=True, text=True).stdout  # fmt: skip
+    gates = json.loads(text)["gates"]
     seq = gates.values() if isinstance(gates, dict) else gates
     return [g for g in seq if g.get("ok") and "main" in g]
 
