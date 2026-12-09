@@ -108,3 +108,27 @@ def test_w29_reference_reads_gate_power_grid() -> None:
     assert 0.5 < ref["r_at_ir"] < 1.0
     assert 0.27 < ref["gp2_rule_b"] < 0.407
     assert ref["analytic_years"] < 0.1
+
+
+def _sim_panel() -> tuple[list[str], list[int], "cx.np.ndarray", "cx.np.ndarray", "cx.np.ndarray"]:
+    rng = cx.np.random.default_rng(7)
+    mk = [f"M{i:02d}" for i in range(30) for _ in range(12)]
+    yr = [2000 + j + (2 if j >= 6 else 0) for _ in range(30) for j in range(12)]  # a 2-year gap
+    zd = cx.zscore(rng.standard_normal(len(mk)).tolist())
+    return mk, yr, zd, rng.uniform(0, 50, len(mk)), rng.normal(0.03, 0.02, len(mk))
+
+
+def test_sim_dk_null_is_centred_and_planted_effect_is_found() -> None:
+    mk, yr, zd, fuel, g = _sim_panel()
+    for noise in ("central", "iid"):
+        _, t0 = cx.sim_dk(mk, yr, zd, fuel, g, 0.0, 60, 1, noise)
+        b1, t1 = cx.sim_dk(mk, yr, zd, fuel, g, 0.5, 60, 2, noise)
+        assert abs(float(t0.mean())) < 0.6
+        assert float(t1.mean()) > 4.0 and bool((b1 > 0).all())
+
+
+def test_sim_dk_is_seeded() -> None:
+    mk, yr, zd, fuel, g = _sim_panel()
+    a = cx.sim_dk(mk, yr, zd, fuel, g, 0.3, 5, 11)
+    b = cx.sim_dk(mk, yr, zd, fuel, g, 0.3, 5, 11)
+    assert (a[1] == b[1]).all()

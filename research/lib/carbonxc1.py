@@ -28,9 +28,11 @@ import urllib.error
 import urllib.request
 import zipfile
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -410,11 +412,15 @@ def _fmt(r: Mapping[str, float]) -> str:
     return ", ".join(f"{k} {v:.3f}" if isinstance(v, float) else f"{k} {v}" for k, v in r.items())
 
 
-def step1() -> None:  # pragma: no cover - needs the cache
-    root = cache_root()
+def load_vintages() -> dict[int, Vintage]:  # pragma: no cover - needs the cache
     d = api_dir()
     vids = sorted({p.name.split("_")[1] for p in d.glob("wda_*_q1.json")})
-    vints = {int(v[:4]): read_vintage(d, v) for v in vids}
+    return {int(v[:4]): read_vintage(d, v) for v in vids}
+
+
+def step1() -> None:  # pragma: no cover - needs the cache
+    root = cache_root()
+    vints = load_vintages()
     z151 = z_bar(151)
     print(f"bar: 0.10/151 = {0.10 / 151:.6f}, z {z151:.3f}")
     print("== vintages (year-end): series present, economies with a value, data years")
@@ -506,5 +512,103 @@ def step1() -> None:  # pragma: no cover - needs the cache
     print("   bar (new mechanism): central power at IR 0.30 >= 0.70")
 
 
+# --- step 1b: simulated power of CX1's own DK t (card amendment 2); no return is read ---
+
+SIM_DRAWS = 2000
+SIM_SEEDS = {"central": 129001, "iid": 129002}
+SIM_IRS = (0.0, 0.15, 0.30)
+DK_LAGS = 2
+
+
+def zscore(xs: Sequence[float]) -> np.ndarray:
+    a = np.asarray(xs, dtype=float)
+    return (a - a.mean()) / a.std()
+
+
+def sim_dk(
+    market: Sequence[str],
+    year: Sequence[int],
+    zd: np.ndarray,
+    fuel: np.ndarray,
+    g: np.ndarray,
+    ir: float,
+    draws: int,
+    seed: int,
+    noise: str = "central",
+    lags: int = DK_LAGS,
+) -> tuple[np.ndarray, np.ndarray]:
+    """(b, DK t) of z(d) in each of `draws` synthetic outcomes y = b0 z(d) + e, b0 = ir x SD of
+    the two-way-projected noise; regressors z(d), fuel, fuel x oil (synthetic), g, r1 (synthetic);
+    exact country and year projection, DK t by calendar year with `lags` Bartlett lags (CX1)."""
+    from gatepower import dk_fit
+    from policyratexc1 import resid, twoway_basis
+
+    rng = np.random.default_rng(seed)
+    mi = np.unique(np.asarray(market), return_inverse=True)[1]
+    yr = np.asarray(year, dtype=int)
+    yi = yr - yr.min() + 1  # index 0 is the year before the first return year (r1's factor)
+    n_m, n_y = int(mi.max()) + 1, int(yi.max()) + 1
+    q = twoway_basis(list(zip(market, year, strict=True)))
+    t_scale = math.sqrt(5.0 / 3.0)
+
+    def draw_noise(f: np.ndarray, s: np.ndarray, beta: np.ndarray, idx: np.ndarray) -> np.ndarray:
+        if noise == "iid":
+            return rng.standard_normal(len(zd))
+        u = rng.standard_t(5, size=len(zd)) / t_scale
+        out: np.ndarray = s[mi] * (beta[mi] * f[idx] + u)
+        return out
+
+    bs, ts = np.empty(draws), np.empty(draws)
+    for k in range(draws):
+        beta = rng.normal(1.0, 0.5, n_m)
+        s = np.exp(rng.normal(0.0, 0.4, n_m))
+        f = rng.standard_normal(n_y)
+        e = draw_noise(f, s, beta, yi)
+        r1 = draw_noise(f, s, beta, yi - 1)
+        oil = rng.standard_normal(n_y)
+        b0 = ir * float(resid(q, e)[:, 0].std())
+        y = b0 * zd + e
+        x = np.column_stack([zd, fuel, fuel * oil[yi], g, r1])
+        z = resid(q, np.column_stack([y, x]))
+        bs[k], ts[k] = dk_fit(z[:, 1:], z[:, 0], yr, lags, 0)
+    return bs, ts
+
+
+def gate_design() -> list[Row]:  # pragma: no cover - needs the cache
+    """Step 1's gate rows with the winsorised dose (the card's rows, rebuilt exactly)."""
+    vints = load_vintages()
+    rows = gate_rows(as_known_rows(vints, first_publication(vints)), jkp_years(cache_root()))
+    wz = winsor([w.dose for w in rows])
+    return [Row(w.market, w.r, w.t, w.v, x, w.fuel, w.g) for w, x in zip(rows, wz, strict=True)]
+
+
+def step1b() -> None:  # pragma: no cover - needs the cache
+    rows = gate_design()
+    z151 = z_bar(151)
+    ys = sorted({w.r for w in rows})
+    print(
+        f"step 1b: {len(rows)} rows, {len({w.market for w in rows})} markets, "
+        f"{len(ys)} return years {ys[0]}-{ys[-1]}; z {z151:.3f}; DK lags {DK_LAGS}; "
+        f"{SIM_DRAWS} draws per cell"
+    )
+    mk = [w.market for w in rows]
+    yr = [w.r for w in rows]
+    zd = zscore([w.dose for w in rows])
+    fuel = np.array([float(w.fuel) for w in rows])  # type: ignore[arg-type]
+    g = np.array([float(w.g) for w in rows])  # type: ignore[arg-type]
+    print("noise | IR | P(b>0, t>=z) | P(t>=2) | P(|t|>=1.96) | mean t | SD t | mean t/sqrt(years)")
+    for noise, seed in SIM_SEEDS.items():
+        for ir in SIM_IRS:
+            b, t = sim_dk(mk, yr, zd, fuel, g, ir, SIM_DRAWS, seed + int(round(ir * 100)), noise)
+            print(
+                f"{noise} | {ir:.2f} | {float(np.mean((b > 0) & (t >= z151))):.4f} | "
+                f"{float(np.mean(t >= 2)):.4f} | {float(np.mean(np.abs(t) >= 1.96)):.4f} | "
+                f"{float(t.mean()):.3f} | {float(t.std()):.3f} | "
+                f"{float(t.mean()) / math.sqrt(len(ys)):.3f}",
+                flush=True,
+            )
+    print("guard: the central row at IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 2)")
+
+
 if __name__ == "__main__":  # pragma: no cover
-    {"fetch": fetch, "probe": probe, "step1": step1}[sys.argv[1]]()
+    {"fetch": fetch, "probe": probe, "step1": step1, "step1b": step1b}[sys.argv[1]]()
