@@ -29,6 +29,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from grimstrade import redactions
 from grimstrade.data import History, ends_mid_line
 
 DECISIONS = Path("ledger/decisions.jsonl")
@@ -359,6 +360,10 @@ REDACTED_KEYS: tuple[Redaction, ...] = (
         redacted="16d0b50e199371c6b1abd4e820d48827f4a09dca2639c18a793def0516428088",
         stage=1,
     ),
+    # register-redact-2: every key whose text matches a guard name of the private registry,
+    # matched case-insensitively (the record keeps variants in lower case); one entry per register
+    # row, so a key on three duplicate rows has three entries (same key, same id).
+    *(Redaction(key, row, redacted, 2) for key, row, redacted in redactions.STAGE_2),
 )
 _LISTED = {r.key: r for r in REDACTED_KEYS}
 STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS}))
