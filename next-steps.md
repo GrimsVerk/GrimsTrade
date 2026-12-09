@@ -3519,6 +3519,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - DONE 2026-12-09 held-rows-rebuild-2 (PR #576; record `research/held-rows-rebuild-2.md`; no card, no statistic): W73 / R73 have no open script route: the Dallas Fed real-time OECD files end with the 1998-11 vintage (US unemployment file checked: 148 quarterly-observation vintages 1962-02 .. 1998-11), W73 reads vintages from 2013-06. W51: the Board's robots.txt is a real HTTP 404 (no rule) and its terms say public domain with no clause on scripts, so a script may fetch the G.19 archive (367 releases); but each release prints only 13 periods of revolving credit, against W51's 73-month one-vintage dose: only a chained rebuild (back revisions the releases do not print are missed) is possible. Counts unchanged.
   - LEAD: go / no-go for the G.19 archive fetch (346 release pages, 5 s apart, about 29 minutes, under 40 MB; plan in the record, section 3) and whether a chained W51-rb dose with that stated gap is worth a rebuilt row.
+  - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
 ## Lane queue (each from `main`)

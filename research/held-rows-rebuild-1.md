@@ -137,3 +137,7 @@ to the first vintage (about 286-287 of its 608 rows by month count, roughly half
 about 300) use CPI as revised by late 1998, not as first known. This is the same rule as the
 recorded W90 row and dose-rebuild-1's publisher dose, so the comparison in section 2 is like for
 like; it is a limit of all three, not a difference between them. No number changes.
+
+Note added 2026-12-09 (held-rows-rebuild-2, after the review of #576): the exact count is **286 of
+608** rows (the reviewer recomputed it with the dose taken at each row's month end and the first
+vintage dated 1998-11-15); it replaces "about 286-287" above.

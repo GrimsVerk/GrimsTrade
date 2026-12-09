@@ -1,8 +1,8 @@
 # held-rows-rebuild-2: no open route rebuilds W73 / R73 (the Dallas Fed real-time OECD files end with the 1998-11 vintage), and W51's Board G.19 archive is open to scripts but prints too few months per release for W51's one-vintage dose
 
 **Verdict, plainly:**
-- **W73 / R73: no rebuilt row.** The Dallas Fed Real-Time Historical Database for the OECD ends
-  with the **1998-11** vintage. Checked on the US file (`usunemp.xls`): 148 issue vintages
+- **W73 / R73: no rebuilt row.** The Dallas Fed Real-Time Historical Database for the OECD ends,
+  for unemployment, with the **1998-11** vintage (checked on the US file, `usunemp.xls`): 148 issue vintages
   1962-02 .. 1998-11, quarterly observations 1956Q1 .. 1998Q3. W73 reads monthly harmonised
   unemployment vintages from **2013-06** to 2024-10 (and the 2013-06-03 vintage for its earlier
   months), R73 the 2025-11-30 vintage. Not one vintage W73 or R73 reads is in this database, so
@@ -108,10 +108,13 @@ the archive does not hold either.
 
 No browser item is needed for the Board (scripts allowed).
 
+Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
+
 ## Follow-ups
 
 - LEAD: go / no-go for the G.19 archive fetch (346 pages, about 29 minutes) and for a chained
   W51-rb dose with its stated gap.
+  Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
 - W73 / R73: no open route by script; publisher A's revisions database stays the owner's hand
   item (fetch-list item 5).
 
