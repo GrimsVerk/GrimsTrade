@@ -98,6 +98,7 @@ ALLOWED: dict[str, int] = {
     "research/lib/gsy.py": 1,  # own outputs: runs/
     "research/lib/harness.py": 8,  # owns DATA: the fallbacks and runs/
     "research/lib/insure1.py": 1,  # own outputs: trend-1926's runs/
+    "research/lib/p8audit.py": 1,  # open audit: watches the old bar folders (P0), never reads them
     "research/lib/replicateold1.py": 2,  # audit: hashes a lane's old copy for the record
     "research/lib/risk_map.py": 1,  # own outputs: runs/
     "research/lib/rl2_data.py": 2,  # own outputs: rl/

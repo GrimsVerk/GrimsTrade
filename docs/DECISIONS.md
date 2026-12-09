@@ -2,6 +2,16 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (lane `restricted-audit-2`, PR #558): **the open-audit hook enforces every
+  restricted source whose rule code can check, from one table.** `research/lib/p8audit.py`
+  (`SOURCES`) now also refuses P0 paths (held copy `p0-held/`, the manifest's in-place folders,
+  rescued ETF hours, old `research/data/{bars,adj}`) unless `GRIMSTRADE_P0_REPRODUCE` names a gate
+  or replication recorded before the P0 ruling (W1-W111, R1-R111; `snaps.P0_LAST_GATE`) or a lane
+  that read the held versions (`snaps.P0_LANES`), and always refuses P2 rows (the registry's row
+  folder), the private ledger, the table built from P2 rows and the key and salt files: no flag
+  opens those. P10 is not covered: the public records hold no reproduction-only ruling for it.
+  Why: the P0 and P2 rules were written but checked by nobody; the hook makes every test session
+  and lane run its own proof, as for P8. Record `research/restricted-audit-2.md`.
 - 2026-12-09 (decided by the agents, lane `bis-vintage-1`, PR #555): **open BIS vintages are our own dated snapshots of the BIS bulk files, read through an as-of reader that never falls back silently.** `research/lib/bisvintage.py snapshot` keeps total credit, property prices, long CPI, policy rates, debt service and credit gaps under `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest, robots and terms re-read and saved each run); `bisvintage.file_for(as_of, flow)` gives the newest complete snapshot on or before `as_of` and raises when there is none, it is incomplete or a hash fails. A snapshot's date is our fetch day, so values are stale by at most the snapshot gap, never early; a rule deciding at the open of day D reads as-of D - 1. Why: the BIS bulk file holds only current values (p8-resource-2), so W53-W55 stay reproduction-only and only snapshots taken from now on give later gates open as-known BIS inputs. First vintage 2026-12-09 (byte-identical to the held copies). Cadence (monthly desktop timer or manual habit; not a GitHub workflow, owner data rule 2) is open for the CoS: `research/bis-vintage-1.md` section 6.
 - 2026-12-09 (CoS brief 14:25 UTC, lane `p8-audit-ci`, PR #551): **the P8 rule is checked by an
   open-audit hook, not by static search.** `research/lib/p8audit.py` installs a `sys.addaudithook`
