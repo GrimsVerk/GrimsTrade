@@ -2313,3 +2313,26 @@ summary-32" (148 mechanisms, 30 tested by a strategy, 130 gates, ten kill-only p
 
 **149 mechanisms, 30 tested by a strategy, none passed; 131 gates; ten kill-only passes**
 (unchanged list); family bar p < 0.10 / 149 = 0.00067 (0.000671; mechanism-bar z 3.207).
+
+## W128 `top-share-xc` (top-share-xc-2, #535, 2026-12-09)
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W128 `top-share-xc` (top-share-xc-2, `cards/top-share-xc-2.md`, card label W-new, number given by the lead, gate TS1; NEW mechanism "wealth-share heterogeneity premium", lead's ruling on #532: +1 mechanism, +1 gate whatever it finds; Toda, Walsh and Van Nieuwerburgh RFS 2020; WID top 1% income share (fiscal, or pre-tax with quality >= 4, data points only) of year T-3 minus its trailing 10 kept years, on country-years the 2017 working paper's 29-country panel did not use (JST 16 before each span; JKP markets outside the 29 and the 29 outside their span); outcome the log equity excess return of year T (JKP part in USD); controls own past returns per part, eq_dp (JST); country and year effects, DK t by year 2 lags; analytic power 0.826 at IR 0.30 on the card, assumed N_eff 223; count note "Count after W128" at review) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 9121, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b +0.00119 per pp (+0.0023 per SD 1.92 pp; predicted < 0), DK t +0.19, calendar rank 24 of 41 (calendar median -0.23, 5/95% -1.47/+1.92); shared-phase null median +0.02, SD 1.54, 5% -2.43, 95% abs t 2.88, percentile 54.8; 801 rows, outcome years 1882-2025 (109 distinct) | no: wrong sign; the JST part leans the paper's way (t -1.21) but the JKP part does not (t +0.77); the paper's own specification on these rows (country effects and a trend) is t +0.90; dead, no re-run |
+
+## Count after W128 (top-share-xc-2, #535, 2026-12-09; count note appended at review at the lead's request, reconciliation only, no new gate or try; W128 counted new, lead's call)
+
+W128 `top-share-xc` (#535) has its one-row table above (card label W-new; number given by the
+lead at review). Its card, row and record say the lead's ruling on #532: NEW mechanism, the
+wealth-share heterogeneity premium (Toda, Walsh and Van Nieuwerburgh 2020; not W38's aggregate
+consumption cycle), +1 mechanism, +1 gate whatever it finds; it fails (b > 0, DK t +0.19,
+calendar rank 24 of 41, #284 percentile 54.8). This section only states that count. Anchor:
+"Count after W127" (149 mechanisms, 30 tested by a strategy, 131 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #534 (turnover-xc-2) | after W127; count after W127 | 149 | 30 | 131 |
+| W128 | #535 (top-share-xc-2) | new mechanism (wealth-share heterogeneity premium); fails | 150 | 30 | 132 |
+
+**150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 150 = 0.00067 (0.000667; mechanism-bar z 3.209).
