@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (349 after summary-30's rows of the same day). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,17 +24,17 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 143 fail, 98 data, 55 tool, 30 killed, 11 pass, 8 open, 4 parked.
+Counts in this index: 144 fail, 104 data, 57 tool, 32 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
 - [Trend and timing](#trend-and-timing) (97)
 - [Cross-section premia](#cross-section-premia) (15)
-- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (98)
-- [Text and news](#text-and-news) (6)
+- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (99)
+- [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (24)
-- [Data surveys](#data-surveys) (24)
-- [Engineering and rules](#engineering-and-rules) (85)
+- [Data surveys](#data-surveys) (27)
+- [Engineering and rules](#engineering-and-rules) (90)
 
 ## Trend and timing
 
@@ -280,6 +280,8 @@ Word counts and news indices.
 | [news-uncertainty-1](news-uncertainty-1.md) | 2026-12-08 | Does news-based policy uncertainty forecast US returns next month? | Kill-only pass, later killed by its replication R111 (r111-1). | killed | W111 | #423 |
 | [policy-calendar-1](policy-calendar-1.md) | 2026-12-08 | When was each FOMC Record of Policy Actions 1967-1992 released? | 269 of 272 Records dated by the Board's printed press release; calendar committed. | data | - | #460 |
 | [r111-1](r111-1.md) | 2026-12-08 | Does W111 replicate on 19 other countries? | Fails (t +1.47); W111 is dead. | killed | R111 | #428 |
+| [news-pessimism-day-1](news-pessimism-day-1.md) | 2026-12-08 | Does daily newspaper pessimism (a fixed negative-word share of financial articles, word counts only) predict a lower US market the next session? | Kill-only pass on 1927-1936 (t -2.11, rank 2 of 41), later killed by its replication R123. | killed | W123 | #495 |
+| [news-pessimism-rep-1](news-pessimism-rep-1.md) | 2026-12-09 | Does W123 replicate on 1936-1963? | Fails (t +0.07, rank 24 of 41); W123 is dead. | killed | R123 | #504 |
 
 ## Old and historical markets
 
@@ -342,6 +344,9 @@ Literature surveys and data hunts: what exists, what is free and open, what was 
 | [p8-resource-1](p8-resource-1.md) | 2026-12-08 | Can the public-domain US series be re-taken from their publishers? | Yes: one loader maps each old id to its publisher. | data | - | #414 |
 | [tankan-api-1](tankan-api-1.md) | 2026-12-08 | Does the Bank of Japan statistics API pass the source test for TANKAN? | Yes; 372 series cached, first releases checked from 2004. | data | - | #463 |
 | [yields-hunt-1](yields-hunt-1.md) | 2026-12-08 | Are there open daily non-US government yields? | Yes (UK, Japan, Switzerland, Canada); month-end bond idea parked. | data | - | #481 |
+| [ideas-triage-3](ideas-triage-3.md) | 2026-12-09 | Which card candidates are ready after W124? | None with a new mechanism; seven under dead mechanisms (best two: JST investment-rate and trilemma-shock panels); led to the re-test rule. | data | - | #510 |
+| [etf-open-alternatives-1](etf-open-alternatives-1.md) | 2026-12-09 | Is there an open daily price source for the runner's ETF books? | No for SPY, QQQ and GLD; only TLT has an open proxy (Treasury 20-year par yield); private mode with P2 stays the route. | data | - | #503 (c) |
+| [open-shadow-sketch](open-shadow-sketch.md) | 2026-12-09 | What could a separate public set of books on fully open data be? | A sketch only (no card, no code): open stand-ins, one to two months late for equities; no open daily series for gold or coins. | data | - | #503 (c) |
 
 ## Engineering and rules
 
@@ -434,3 +439,8 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [tally-6](tally-6.md) | 2026-12-08 | Does fixing tally-3's mirror-side plant move the headlines? | By 0-6%; the headlines stay. | data | - | #409 |
 | [tally-bond-indep-1](tally-bond-indep-1.md) | 2026-12-08 | Does an independent re-implementation of W70's tally draws agree with the fixed code? | Yes: 0 of 10,000 booleans differ. | tool | - | #469 |
 | [tally-joint-2](tally-joint-2.md) | 2026-12-08 | Does tally-joint-1's fallback joint draw change when re-run on the correct side, checked by independent code? | Independent code agrees exactly; only the side reading moves (0.69% to 0.71%). | data | - | #457 |
+| [gate-power-2](gate-power-2.md) | 2026-12-08 | How much power did each gate have to see a real effect? | Most could see only large effects: median 46% at a partial R^2 of 1% (upper bound), 33 of 83 under 80% even at 4%; about 20% at a realistic IR of 0.15 (post hoc). | data | - | #489 |
+| [tally-7](tally-7.md) | 2026-12-08 | Do the gates landed since tally-6 move the family tallies? | W115 and R106b enter the equity family; no headline moves by more than 10%. | data | - | #490 |
+| [trail-privacy-1](trail-privacy-1.md) | 2026-12-08 | How can personal keys leave the record branch without breaking append-only? | One sanctioned runner migration to hash ids, logged in the corrections file; N unchanged. | tool | - | #485 |
+| [register-redact-1](register-redact-1.md) | 2026-12-08 | Can a research key from a source made private later be redacted in the record and the register? | Yes: hash-listed redaction in both, checked against the listed hash; N and the bar unchanged. | tool | - | #501 |
+| [tally-8](tally-8.md) | 2026-12-09 | Do four catch-up panel fails (R106, R111, R117, W121) move the tallies? | Yes, by more than 10%: equity IR 0.26 to 0.22 (0.22 to 0.19 with additions); bond unchanged. | data | - | #505 |
