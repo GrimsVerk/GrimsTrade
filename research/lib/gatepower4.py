@@ -139,9 +139,19 @@ def rescale_by_market(x: np.ndarray, mk: np.ndarray) -> np.ndarray:
 
 
 def planted_rows_dt(p: g5.Panel, dz: np.ndarray, k: int) -> np.ndarray:
-    """`panelpower1.planted_rows` on the panel's dose period."""
+    """`panelpower1.planted_rows` on the panel's dose period. With `rescale` the planted dose is
+    the dose as the gate enters it at k = 0 (each market divided by its SD on the true rows),
+    so the planted slope's scale matches `beta_for`'s SD of the k = 0 dose."""
     s = g5.sub(p, k)
-    out: np.ndarray = dz[_dose_period(p)[s.keep] - p.q0, p.mk[s.keep]]
+    dp = _dose_period(p)
+    out: np.ndarray = dz[dp[s.keep] - p.q0, p.mk[s.keep]]
+    if getattr(p, "rescale", False):
+        s0 = g5.sub(p, 0)
+        v0 = dz[dp[s0.keep] - p.q0, p.mk[s0.keep]]
+        mk0, mkk = p.mk[s0.keep], p.mk[s.keep]
+        out = np.array(out, float)
+        for m in np.unique(mkk):
+            out[mkk == m] /= np.std(v0[mk0 == m], axis=0, ddof=1)
     return out
 
 

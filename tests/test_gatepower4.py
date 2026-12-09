@@ -120,3 +120,16 @@ class _Design:
     def __init__(self, b: object) -> None:
         self.p = b.panel  # type: ignore[attr-defined]
         self.shifts = b.shifts  # type: ignore[attr-defined]
+
+
+def test_rescaled_planted_dose_matches_entered_dose() -> None:
+    rng = np.random.default_rng(5)
+    q, m = 30, 2
+    grid = rng.standard_normal((q, m)) * np.array([10.0, 0.5])
+    mk = np.repeat([0, 1], 20)
+    d = np.concatenate([np.arange(5, 25), np.arange(8, 28)])
+    p = g4.TwoWayPanel(markets=["0", "1"], mk=mk, d=d, y=rng.standard_normal(40),
+                       ctrl=np.zeros((40, 0)), lags=1, q0=0, mask=np.ones((q, m), bool),
+                       period_fe=False, rescale=True)  # fmt: skip
+    dz = grid[:, :, None]
+    assert np.allclose(g4.planted_rows_dt(p, dz, 0), g5.row_values(p, dz, 0))
