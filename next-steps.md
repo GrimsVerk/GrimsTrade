@@ -3485,7 +3485,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Family readings WITHHELD under p8-exit-1 5.1 (they read W50 / joint-five draws); a reading computed earlier on the branch was withdrawn. Every number traced to R117 / W115 / R114 inputs and draws (file list in the record). No gate, no count change.
   - After the p8-exit-1 rebuild of the tallies (without W50 / W53-W56): re-read the equity readings with this lane's R117 / W115 draws (cache `tally-calendar-adapters/`); tally-10-joint too when it resumes.
 
-- IN PROGRESS 2026-12-09 p1-credit-bonds-1: p1-bonds-1's timing checks on P1's corporate and railway bonds (follow-up 2); branch p1-credit-bonds-1
+- DONE 2026-12-09 p1-credit-bonds-1 (PR #565; record `research/p1-credit-bonds-1.md`; card first, amendment A1 before any rule position): p1-bonds-1's card on P1's corporate and railway bonds (country medians, 1,163 securities, 23 countries). Card verdict **Too few falls**: 19 falls in 11 clusters at 15%, 11 of the falls Russian 1918-1925, only 6 clusters with I != 0 (card needs 8). Description: per fall G +0.198 beats per-segment and joint nulls (p 0.025 / p_J 0.025), per cluster it does not (G_cl +0.091, p_J 0.170, wording C); price only weaker; 10 of 11 clusters overlap the sovereign calendar. Sovereign finding unchanged. No gate, counts unchanged.
+  - DEEPER: an issuer-level private-credit pool (P1's railway debentures of the equity-section files, 1908-1914 prices, one index per company or company group, a carded bond classifier): the country median hides company-level slides.
+  - DEEPER (lower): the same pool with a dated default flag (shares p1-default-split-1's source question).
 
 ## Lane queue (each from `main`)
 
