@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 367 after summary-32's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,17 +24,17 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 145 fail, 107 data, 60 tool, 32 killed, 11 pass, 8 open, 4 parked.
+Counts in this index: 146 fail, 109 data, 60 tool, 32 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
 - [Trend and timing](#trend-and-timing) (97)
 - [Cross-section premia](#cross-section-premia) (15)
-- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (102)
+- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (103)
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (24)
 - [Data surveys](#data-surveys) (28)
-- [Engineering and rules](#engineering-and-rules) (93)
+- [Engineering and rules](#engineering-and-rules) (95)
 
 ## Trend and timing
 
@@ -270,6 +270,7 @@ Macro and policy data, credit, rates and term premia, flows and positioning, plu
 | [trilemma-shock-xc-1](trilemma-shock-xc-1.md) | 2026-12-09 | Can trilemma policy-rate shocks on the JST panel be re-tested under the re-test rule? | Stopped at step 1, no statistic: the sign puts it under W106's mechanism, and R106 already had more power (0.89 against 0.80 at IR 0.30). | data | - | #514 |
 | [demography-xc-1](demography-xc-1.md) | 2026-12-09 | Can the middle-aged / young ratio be tested on an open long panel? | Stopped at step 1, no statistic: new mechanism and the UN data pass, but power at IR 0.30 is 0.03-0.08 (dose too persistent); wide-20 had filtered it on F1. | data | - | #516 |
 | [invest-rate-xc-1](invest-rate-xc-1.md) | 2026-12-09 | Does a high investment rate come before lower equity returns in 16 JST countries, 1880-2020 (Cochrane 1991)? | No: predicted sign but t -1.31, rank 5 of 41, shared-phase percentile 17; W48's mechanism stays dead (first re-test under the re-test rule). | fail | W125 | #512 |
+| [policy-rate-xc-1](policy-rate-xc-1.md) | 2026-12-09 | Do markets earn less in the month after their central bank has been hiking (BIS rates, 57 markets, 1996-2025)? | No, narrowly: t -2.07, rank 2 of 41, but the shared-phase null's 95% abs t is 2.14; `fed-hiking`'s mechanism stays dead (power guard passed only on the month-demeaned dose). | fail | W126 | #515 |
 
 ## Text and news
 
@@ -451,3 +452,5 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [labels-3](labels-3.md) | 2026-12-08 | Can open publishers' series be keyed by the publisher's own code instead of a private source's mnemonics? | Yes: a mechanical relabel of the current tree; history untouched, no number changed. | tool | - | #473 |
 | [data-paths-2](data-paths-2.md) | 2026-12-09 | Can every research lib read downloaded data through the harness loaders instead of `research/data/`? | Yes: 19 libs moved, outputs byte-identical; the P0 held manifest covers the in-place folders; a guard test freezes the rest. | tool | - | #511 |
 | [runner-health-1](runner-health-1.md) | 2026-12-09 | Is the daily runner healthy before the private-mode PR? | Yes: 27 of 27 scheduled runs succeeded (start delay median 5.2 h); the trail checks pass; a post-run checklist and revert commands are written down. | tool | - | #520 |
+| [tally-9](tally-9.md) | 2026-12-09 | Do W125, a one-year horizon map and a cross-calendar check move the family tallies? | Equity IR about 0.22 (0.21 with additions); common r without W41 0.33-0.47% on one yearly scale; the chained bound loosens the upper ends (post hoc). | data | - | #519 |
+| [gate-power-3](gate-power-3.md) | 2026-12-09 | How much power did the 20 gates gate-power-2 could not re-run have? | No more than the others: median 36% at r 1%; R106 about 71% at IR 0.30 (post hoc), so the trilemma call stands. | data | - | #518 |
