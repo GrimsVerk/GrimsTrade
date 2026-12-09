@@ -35,6 +35,12 @@ WALKS = {"iterdir", "listdir", "scandir"}
 # (file, the flagged line stripped, reason). A line that occurs twice in a file is listed twice.
 ALLOWED: list[tuple[str, str, str]] = [
     (
+        "research/lib/bisvintage.py",
+        "found = base.iterdir() if base.is_dir() else iter(())",
+        "bis-vintage as-of reader: newest snapshot ON OR BEFORE a date (not the latest); raises,"
+        " never falls back",
+    ),
+    (
         "research/lib/snaps.py",
         "for p in base.iterdir():",
         "latest_dated itself",
