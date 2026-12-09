@@ -3,7 +3,9 @@ aggregates (card `research/cards/gate-power-custody.md`, pushed before this scri
 
 Reads only the committed `research/results/gate-power.json` and `gate-power-3.json` (no draw, no
 cache) and prints the before / after table: "before" over every row as recorded, "after" without
-the rows p8-slip-3 withdrew (W50, W53-W55) and the rows this lane holds or withdraws.
+the rows p8-slip-3 withdrew (W50, W53-W55) and the rows this lane holds or withdraws. The
+committed output's "before" was computed before R36's entry in `gate-power-3.json` was
+withdrawn; a rerun now counts gate-power-3's "before" as 19 rows.
 
     uv run python -I research/lib/gpcustody_recompute.py
     # -> research/results/gate-power-custody.json

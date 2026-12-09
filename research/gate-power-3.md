@@ -1,8 +1,14 @@
 # gate-power-3: 20 more gates in the power table; the new rows look like gate-power-2's (median 36% power at r 1%, most "moderate" or "large only"), and R106, the gate the re-test rule leans on, has 52% at r 1% and about 71% at IR 0.30 (post hoc; simulated upper bound, against the analytic 0.89)
 
-**Mark (gate-power-custody, 2026-12-09):** the aggregates below (gate counts, medians, size counts,
-classes, expected passes, rule (d) median, the IR table, and gate-power-3's all-103 figures) are
-provisional: may include rows built from P8-origin reads after #406; audit pending. Rows on the audit list: `research/gate-power-custody.md`.
+**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 19 rows whose capture read
+P8-origin copies after #406 on the row's own path. **Held** (figures below kept, marked here, out
+of every aggregate until an open copy is on disk and a cure lane rebuilds them): W48, W51, W63,
+W66, W73, R73, W78, W82, W83, W90, W95-W97, W99-W102, R99. **Withdrawn** (no open route): R36.
+W50 and W53-W55 are withdrawn by p8-slip-3. The aggregates below are as first recorded; the
+recomputed ones (61 gate-power-2 rows: median 43.1% at r 1%, 17 of 61 above 6% at r 0, classes
+27 / 8 / 26, expected passes 3.0 / 20.3 / 28.4 / 38.0 / 46.4, rule (d) median 27.9%; 19
+gate-power-3 rows; all 80 kept rows 40.0%) and the audit table are in
+`research/gate-power-custody.md`.
 
 **Verdict, plainly:** the gates gate-power-2 could not re-run were no stronger than the ones it
 did. Of 20 new rows, 4 could have passed an effect of realistic size on the card's reading, and two
@@ -63,7 +69,7 @@ bars (P0) were not needed for any gate run here. Per-draw summaries in the local
 | Gate | rows | main rule | size r 0 | power r 1% | power r 4% | rule (d) r 1% | class |
 |---|---|---|---:|---:|---:|---:|---|
 | R106 | 1,095 country-years | (b), 25 shifts | 2.8 | **51.6** | 97.8 | 45.3 | realistic |
-| R36 | 357 months | (b) | 2.8 | 40.4 | 92.4 | 33.0 | moderate |
+| R36 | withdrawn (P8-origin, p8-exit-1) | | | | | | |
 | W61 | 405 months | (b) | 4.2 | 17.6 | 39.2 | 10.2 | large only |
 | W64 | 1,056 market-years | (a) | **28.7** | 63.8 | 89.6 | 30.0 | realistic (size artefact) |
 | R64 | 157 market-years | (a) | 11.6 | 31.0 | 53.8 | 10.7 | large only |

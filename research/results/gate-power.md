@@ -1,8 +1,14 @@
 # gate-power-2: per-gate power table
 
-**Mark (gate-power-custody, 2026-12-09):** the aggregates below (gate counts, medians, size counts,
-classes, expected passes, rule (d) median, the IR table, and gate-power-3's all-103 figures) are
-provisional: may include rows built from P8-origin reads after #406; audit pending. Rows on the audit list: `research/gate-power-custody.md`.
+**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 19 rows whose capture read
+P8-origin copies after #406 on the row's own path. **Held** (figures below kept, marked here, out
+of every aggregate until an open copy is on disk and a cure lane rebuilds them): W48, W51, W63,
+W66, W73, R73, W78, W82, W83, W90, W95-W97, W99-W102, R99. **Withdrawn** (no open route): R36.
+W50 and W53-W55 are withdrawn by p8-slip-3. The aggregates below are as first recorded; the
+recomputed ones (61 gate-power-2 rows: median 43.1% at r 1%, 17 of 61 above 6% at r 0, classes
+27 / 8 / 26, expected passes 3.0 / 20.3 / 28.4 / 38.0 / 46.4, rule (d) median 27.9%; 19
+gate-power-3 rows; all 80 kept rows 40.0%) and the audit table are in
+`research/gate-power-custody.md`.
 
 Lane `gate-power-2` (card `research/cards/gate-power-2.md`, pushed before any number; record
 `research/gate-power-2.md`). Post hoc, descriptive: nothing re-scored, no verdict or count
@@ -199,7 +205,7 @@ numbers (no calendar span).
 | Gate | lane | N | T | M | N_eff | K/need | size r 0 | 0.5% | 1% | 2% | 4% | rule (d) r 0 / 1% / 4% | t >= 3.19 at 1% / 4% | IR at 1% | r50 | r80 | class |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | R106 | money-growth-1 | 1,095 | 88 | 15 | 445 | 25/1 | 2.8 | 28.4 | 51.6 | 80.6 | 97.8 | 2.2 / 45.3 / 96.3 | 19.4 / 88.2 | 0.23 | 0.97% | 1.98% | realistic |
-| R36 | wide-22 | 357 | 357 | 1 | 23 | 40/2 | 2.8 | 24.2 | 40.4 | 66.8 | 92.4 | 1.8 / 33.0 / 87.2 | 14.7 / 67.5 | 0.35 | 1.36% | 3.03% | moderate |
+| R36 | wide-22 | withdrawn (P8-origin, p8-exit-1) |
 | W61 | wide-35 | 405 | 405 | 1 | 42 | 40/2 | 4.2 | 12.1 | 17.6 | 25.0 | 39.2 | 1.9 / 10.2 / 29.0 | 3.7 / 18.4 | 0.17 | > 4% | > 4% | large only |
 | W64 | wide-37 | 1,056 | 74 | 16 | 307 | none | 28.7 | 52.0 | 63.8 | 77.9 | 89.6 (a) | 4.9 / 30.0 / 65.1 | 48.7 / 80.9 | 0.30 | 0.46% | 2.36% | realistic (oversized: size 28.7%) |
 | R64 | reversal-3rd-1 | 157 | 20 | 8 | 63 | none | 11.6 | 26.0 | 31.0 | 40.4 | 53.8 (a) | 2.8 / 10.7 / 24.6 | 11.2 / 28.3 | 0.21 | 3.43% | > 4% | large only (oversized: size 11.6%) |
@@ -240,7 +246,7 @@ Record notes:
 ### Summary (this lane's rows)
 
 - Realistic (4): R106, W64, W123, R123.
-- Moderate (7): R36, W118, W120, W124, W105, W109, W110.
+- Moderate (7): R36 (withdrawn (P8-origin, p8-exit-1)), W118, W120, W124, W105, W109, W110.
 - Large only (9): W61, R64, W112, W114, R114, W117, R117, W122, W79.
 - Median main-rule power at r 1%: 36.0% (with gate-power-2's rows, 103 gates: 42.2%).
 - Expected passes (sum of the main-rule power): if all 20 gates had a true effect of r 1%, about 8.4 would pass; with no effect at all, about 1.5 would pass by chance (raised by the oversized rows). All r, this lane's rows: r 0%: 1.5, r 0.5%: 6.3, r 1%: 8.4, r 2%: 11.3, r 4%: 14.7; with gate-power-2's rows (103 gates): r 0%: 5.6, r 0.5%: 33.3, r 1%: 47.0, r 2%: 63.9, r 4%: 79.0.
@@ -258,7 +264,7 @@ Record notes:
 | Gate | power at IR 0.15 | IR 0.30 | IR 0.50 |
 |---|---:|---:|---:|
 | R106 | 26.1 | 71.1 | - |
-| R36 | 15.7 | 32.0 | 66.2 |
+| R36 | withdrawn (P8-origin, p8-exit-1) | | |
 | W61 | 15.2 | 32.6 | - |
 | W64 | 45.4 | 64.1 | 82.9 |
 | R64 | 26.1 | 40.4 | - |

@@ -117,7 +117,8 @@ summary-32"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
   (`research/SUMMARY.md`, "Lessons").
 - Most gates could see only large effects (`research/gate-power-2.md`, `research/gate-power-3.md`):
   "nothing passed" is good evidence against large effects and weak evidence against small ones
-  (a post hoc reading; the power figures behind it are provisional: may include rows built from P8-origin reads after #406; audit pending).
+  (a post hoc reading; after gate-power-custody took out the rows built from P8-origin reads, the
+  kept rows say the same: median power 43% at a partial R^2 of 1%).
 - A dead idea may be tested again only with a design that has real power, shown before any
   result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed.
 

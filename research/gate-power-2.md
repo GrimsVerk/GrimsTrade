@@ -1,8 +1,14 @@
 # gate-power-2: most gates could see only effects of in-sample paper size or larger; at a realistic live effect (IR about 0.15, a post-hoc yardstick) the median gate had about 20% power, so 0 real passes in 118 says little about small true effects
 
-**Mark (gate-power-custody, 2026-12-09):** the aggregates below (gate counts, medians, size counts,
-classes, expected passes, rule (d) median, the IR table, and gate-power-3's all-103 figures) are
-provisional: may include rows built from P8-origin reads after #406; audit pending. Rows on the audit list: `research/gate-power-custody.md`.
+**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 19 rows whose capture read
+P8-origin copies after #406 on the row's own path. **Held** (figures below kept, marked here, out
+of every aggregate until an open copy is on disk and a cure lane rebuilds them): W48, W51, W63,
+W66, W73, R73, W78, W82, W83, W90, W95-W97, W99-W102, R99. **Withdrawn** (no open route): R36.
+W50 and W53-W55 are withdrawn by p8-slip-3. The aggregates below are as first recorded; the
+recomputed ones (61 gate-power-2 rows: median 43.1% at r 1%, 17 of 61 above 6% at r 0, classes
+27 / 8 / 26, expected passes 3.0 / 20.3 / 28.4 / 38.0 / 46.4, rule (d) median 27.9%; 19
+gate-power-3 rows; all 80 kept rows 40.0%) and the audit table are in
+`research/gate-power-custody.md`.
 
 Method / meta lane `gate-power-2`, 2026-12-08 (UTC; descriptive, **post hoc by construction**;
 desktop cache). Branch `gate-power-2` from `main` 7733302c, PR #489. Finishes the per-gate power

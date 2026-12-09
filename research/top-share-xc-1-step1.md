@@ -74,8 +74,10 @@ Counts are unchanged: 148 mechanisms, 129 gates, bar 0.10 / 148 = 0.000676 (`gat
   | W77 | **34%** | 0.13 |
   | W82 (if counted there) | 28% | 0.05 |
 
-  Mark (gate-power-custody, 2026-12-09): the simulated column cites gate-power-2 rows; W73, R73
-  and W82 are on the P8-origin audit list, so those three figures are provisional: may include rows built from P8-origin reads after #406; audit pending.
+  Re-check (gate-power-custody, 2026-12-09): W73, R73 and W82 are held (their gate-power-2 runs
+  read P8-origin copies after #406). Without them the best simulated earlier gate is still W77's
+  34% (twice: 0.68 > 0.47) and the analytic best is still W59's 1.00, so the guard fails on both
+  readings as before. Nothing changes (the lead later counted the idea new, W128).
 
   The analytic method caps the best earlier gate (W59) at 1.00 at IR 0.30, so "twice" cannot be
   met. On the simulated numbers, twice W77's 34% is 0.68, and condition one asks for 0.70. This
