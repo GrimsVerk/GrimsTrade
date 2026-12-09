@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 367 after summary-32's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,17 +24,17 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 144 fail, 104 data, 57 tool, 32 killed, 11 pass, 8 open, 4 parked.
+Counts in this index: 145 fail, 107 data, 60 tool, 32 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
 - [Trend and timing](#trend-and-timing) (97)
 - [Cross-section premia](#cross-section-premia) (15)
-- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (99)
+- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (102)
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (24)
-- [Data surveys](#data-surveys) (27)
-- [Engineering and rules](#engineering-and-rules) (90)
+- [Data surveys](#data-surveys) (28)
+- [Engineering and rules](#engineering-and-rules) (93)
 
 ## Trend and timing
 
@@ -267,6 +267,9 @@ Macro and policy data, credit, rates and term premia, flows and positioning, plu
 | [survey-mfg-1](survey-mfg-1.md) | 2026-12-08 | Does the Philadelphia Fed factory survey's outlook predict lower next-month US returns? | No: wrong side (t +0.67). | fail | W113 | #453 |
 | [tankan-xc-1](tankan-xc-1.md) | 2026-12-08 | Does Japan's TANKAN business-conditions index (first published) predict lower 12-month returns, in W117's design? | No: t -1.30, rank 19 of 41, 19th percentile of the phase null. | fail | W122 | #492 |
 | [beige-book-tone-1](beige-book-tone-1.md) | 2026-12-08 | Does a Beige Book that reads stronger than the last one predict higher US returns over the next four weeks? | No: t +0.42, rank 13 of 41 shifted calendars, 28 of 41 random days. | fail | W124 | #497 |
+| [trilemma-shock-xc-1](trilemma-shock-xc-1.md) | 2026-12-09 | Can trilemma policy-rate shocks on the JST panel be re-tested under the re-test rule? | Stopped at step 1, no statistic: the sign puts it under W106's mechanism, and R106 already had more power (0.89 against 0.80 at IR 0.30). | data | - | #514 |
+| [demography-xc-1](demography-xc-1.md) | 2026-12-09 | Can the middle-aged / young ratio be tested on an open long panel? | Stopped at step 1, no statistic: new mechanism and the UN data pass, but power at IR 0.30 is 0.03-0.08 (dose too persistent); wide-20 had filtered it on F1. | data | - | #516 |
+| [invest-rate-xc-1](invest-rate-xc-1.md) | 2026-12-09 | Does a high investment rate come before lower equity returns in 16 JST countries, 1880-2020 (Cochrane 1991)? | No: predicted sign but t -1.31, rank 5 of 41, shared-phase percentile 17; W48's mechanism stays dead (first re-test under the re-test rule). | fail | W125 | #512 |
 
 ## Text and news
 
@@ -347,6 +350,7 @@ Literature surveys and data hunts: what exists, what is free and open, what was 
 | [ideas-triage-3](ideas-triage-3.md) | 2026-12-09 | Which card candidates are ready after W124? | None with a new mechanism; seven under dead mechanisms (best two: JST investment-rate and trilemma-shock panels); led to the re-test rule. | data | - | #510 |
 | [etf-open-alternatives-1](etf-open-alternatives-1.md) | 2026-12-09 | Is there an open daily price source for the runner's ETF books? | No for SPY, QQQ and GLD; only TLT has an open proxy (Treasury 20-year par yield); private mode with P2 stays the route. | data | - | #503 (c) |
 | [open-shadow-sketch](open-shadow-sketch.md) | 2026-12-09 | What could a separate public set of books on fully open data be? | A sketch only (no card, no code): open stand-ins, one to two months late for equities; no open daily series for gold or coins. | data | - | #503 (c) |
+| [ideas-hunt-4](ideas-hunt-4.md) | 2026-12-09 | Which mechanisms not among the 148 can be tested with real power on long open panels? | Two look new: the top 1% income share (Toda and Walsh 2020) and aggregate turnover (Jones 2002), power about 0.5-0.6 at IR 0.30; both await counting and source rulings. | data | - | #521 |
 
 ## Engineering and rules
 
@@ -444,3 +448,6 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [trail-privacy-1](trail-privacy-1.md) | 2026-12-08 | How can personal keys leave the record branch without breaking append-only? | One sanctioned runner migration to hash ids, logged in the corrections file; N unchanged. | tool | - | #485 |
 | [register-redact-1](register-redact-1.md) | 2026-12-08 | Can a research key from a source made private later be redacted in the record and the register? | Yes: hash-listed redaction in both, checked against the listed hash; N and the bar unchanged. | tool | - | #501 |
 | [tally-8](tally-8.md) | 2026-12-09 | Do four catch-up panel fails (R106, R111, R117, W121) move the tallies? | Yes, by more than 10%: equity IR 0.26 to 0.22 (0.22 to 0.19 with additions); bond unchanged. | data | - | #505 |
+| [labels-3](labels-3.md) | 2026-12-08 | Can open publishers' series be keyed by the publisher's own code instead of a private source's mnemonics? | Yes: a mechanical relabel of the current tree; history untouched, no number changed. | tool | - | #473 |
+| [data-paths-2](data-paths-2.md) | 2026-12-09 | Can every research lib read downloaded data through the harness loaders instead of `research/data/`? | Yes: 19 libs moved, outputs byte-identical; the P0 held manifest covers the in-place folders; a guard test freezes the rest. | tool | - | #511 |
+| [runner-health-1](runner-health-1.md) | 2026-12-09 | Is the daily runner healthy before the private-mode PR? | Yes: 27 of 27 scheduled runs succeeded (start delay median 5.2 h); the trail checks pass; a post-run checklist and revert commands are written down. | tool | - | #520 |
