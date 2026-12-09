@@ -41,7 +41,7 @@ minutes.
 4. **Lead's two questions (post hoc, answered in the section below):** the guard should cite the
    **pooled per-year portfolio IR**, and on about 22 annual periods the DK t needs a
    **small-sample correction** (its own simulated null critical value at the bar is 4.5-4.7, not
-   3.209). On that scale and with that correction a 22-24-year panel has about 1-2% power at
+   3.209; a floor, since real nulls were wider). Both adopted by the CoS (R1, `docs/DECISIONS.md`). On that scale and with that correction a 22-24-year panel has about 1-2% power at
    IR 0.30 at the bar (7-10% against 3.209; about 20% for the gate's own kill-only rule).
 5. **Consequence for guards:** a guard that sets an analytic number at the per-market IR beside a
    gate-power row read on tally-4's yardstick compares two different effect sizes, by a factor of
@@ -110,14 +110,22 @@ Numbers: `results/power-calib-1-tails.md` (DK t under no effect, 20,000 draws pe
 `results/power-calib-1-pooled.md` (power at a pooled IR, one synthetic dose per shape, 2,000
 planted draws, the design's own null critical value from 20,000 draws). Shapes: S127 (24 years x
 49 markets), Sc22 (carbon-xc-1 step 1b's shape: 22 years x 88 markets, dose rho 0.25), S128 (109
-years x 7); `base` and `slow40` noise.
+years x 7); `base` and `slow40` noise. **Review correction (#575 adversarial review):** the
+pooled check runs through `design_power`, which has no regional block noise (eb = 0); its cells
+labelled `base` therefore differ from the carded `base` (eb 0.10): they are eg 0.40, eb 0 (and
+`slow40` the same with the slow part). The pooled / per-row ratios below depend on that setup:
+the reviewer found 8.9 for Sc22 with eb 0.10 and 3.8-3.9 with strong regional blocks.
 
 **1. Which IR scale should the guard cite? The pooled per-year portfolio IR (tally-4's yardstick),
 not the per-row IR.** Reason: the anchors the guard uses, 0.15 "realistic live" and 0.30 "paper
 size" (review-2, gate-power-2), are Sharpe ratios of a tradable position. A per-row IR of 0.30 on
-a broad panel with period effects is a pooled position with an annual Sharpe of 2.3-11 (pooled /
-per-row ratio: S128 2.3-2.5, S106 2.4, S125 3.3, S126 5.9, S127 7.7-8.0, Sc22 10.7-10.9), far
-beyond any paper's effect, so 100% power there says nothing. carbon-xc-1 step 1b's own scaling
+a broad panel with period effects is a pooled position with an annual Sharpe of up to about
+2.3-11 on the DK-t yardstick under weak residual cross-market correlation (pooled / per-row ratio:
+S128 2.3-2.5, S106 2.4, S125 3.3, S126 5.9, S127 7.7-8.0, Sc22 10.7-10.9 in the eb 0 setup only;
+8.9 with eb 0.10, 3.8-3.9 with strong regional blocks, reviewer). The range is an upper one: on
+22-24 periods the DK-t yardstick runs about 15% above the true Sharpe (reviewer's oracle-SD
+checks: Sc22 7.65 against DK 8.91; S127 6.30 against 7.20). Even the low end is beyond any
+paper's effect, so 100% power at a per-row IR 0.30 says nothing. carbon-xc-1 step 1b's own scaling
 (mean t about 1.4 at a per-year IR of 0.30 on 22 years) is reproduced: 1.46 on Sc22.
 At a pooled IR of 0.30:
 
@@ -143,11 +151,14 @@ reaches 3.209 in 0.61-1.02% of draws (9-15 x the nominal 0.067%; carbon-xc-1 ste
 (0.29-0.50%). The design's own simulated null critical value at the bar is 4.46-4.68 (from
 20,000 null draws, about 13 beyond it: a noisy estimate). On 109 periods the gap is small (null
 SD 1.05-1.17, critical value 3.29-3.77). Recommended: a guard states power against the design's
-own simulated null critical value (`design_power(..., null_draws=20000)`), and on short panels
-says so beside the normal-z number. The gates' kill-only rule at t >= 2 already carries the #284
+own simulated null critical value (`design_power(..., null_draws=...)`), and on short panels
+says so beside the normal-z number. **That value is a floor** (review correction): it comes from
+synthetic noise, and the real gates' nulls were wider (shared-phase null SD W127 1.47, W128 1.54
+against 1.2-1.3 and 1.05-1.17 here). A pass at the bar must also be checked against the gate's
+real null with at least 15,000 surrogates at the bar. The gates' kill-only rule at t >= 2 already carries the #284
 condition at the 95% level; the oversize matters at the bar, where a pass would be read.
 
-## Proposal for the DECISIONS line (lead's call; not adopted here)
+## Proposal for the DECISIONS line (lead's call; superseded by the CoS ruling below)
 
 By the card's fixed rule (the formula did not overstate in the majority of `base` cells):
 
@@ -163,6 +174,10 @@ Post hoc, after the lead's questions (this lane's recommendation, beyond the car
 the IR a guard cites is the **pooled per-year portfolio IR** (tally-4's yardstick), and the power
 is taken against the design's **own simulated null critical value** at the bar; the per-row
 analytic formula is then replaced by P = Phi(IR x sqrt(years) - c) or the helper's simulation.
+
+**Adopted (CoS ruling R1, 2026-12-09, on the lead's call after this lane and its adversarial
+review):** the pooled-scale version, with the simulated null critical value as a floor; text in
+`docs/DECISIONS.md` (entry of 2026-12-09, "CoS ruling on the lead's call after power-calib-1").
 
 Also post hoc, beside the proposal: the analytic number is conservative for one-period outcomes, so
 cards that passed the 0.70 bar on it were not overstated; but it is not a measure of how much a

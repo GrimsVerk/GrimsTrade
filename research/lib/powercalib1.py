@@ -482,9 +482,9 @@ def design_power(
     the size at IR 0, and the formula's power by methods F1 and F2 on the same dose. Per IR also
     `yardstick_ir`, the same plant on tally-4's pooled scale (mean t shift / sqrt(years)): a card
     that means a pooled (per-year portfolio) IR theta plants theta x ir / yardstick_ir per market.
-    With null_draws > 0 (>= 20,000 advised) the design's own IR-0 critical value at the mechanism
+    With null_draws > 0 (at least 100,000 for a guard, DECISIONS 2026-12-09) the design's own IR-0 critical value at the mechanism
     bar is simulated (`null_crit`) and `power_a_null` = share of draws beyond it (the small-sample
-    correction for a DK t on few periods). Never reads an outcome, never computes a gate's t."""
+    correction for a DK t on few periods; a floor: real nulls are wider). Never reads an outcome, never computes a gate's t."""
     if irs[0] != 0.0:
         raise ValueError("irs must start with 0 (the null draws set the #284 thresholds)")
     x = np.asarray(dose, dtype=float)
