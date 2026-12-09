@@ -278,9 +278,37 @@ d4628c71ab1c1cc5a061baa7bcb884dc3c562b7e5fd3fca927b1e9678e88a904     374285  nyf
   `localhost`, which the empty network namespace does not have; it passes outside it (18/18 in
   that file). ruff, ruff format, mypy clean.
 
+## Review (2026-12-09)
+
+Fresh review of #511 at 1257ed18 (`origin/main` already merged).
+
+- `src/grimstrade`: no change. Three moved loaders re-fingerprinted offline against `main`'s code
+  (main's `research/lib` reading a `research/data/` of per-file links into the held copy, first
+  folder wins): `pooled1.load_etfs` `76079a8633dae8a5`, `rulecspeed1.load_close("SPY")`
+  `cd421769e7daac31`, `lstrend2_run.gspc_prices` `6803f58cadb22fc4`: identical before and after.
+- P0 manifest: no byte copy of the 243-line file was kept, so its prefix was checked line by line:
+  each of the first 243 lines parses, names a file under `p0-held/` whose bytes and sha256 match,
+  and the 243 paths are exactly the held files on disk; the 232 lines after them all carry
+  `added_by: data-paths-2`, and the script appends (`open("a")`). sha256 of the first 243 lines now:
+  `34b803666ab0eea40a0d9ab4da2d8354ef08126a8fd8cf5c04201f701c0f2e29` (for later checks).
+- Guard test: now also catches single quotes, `parent.parent / "data"`, `RESEARCH.joinpath("data")`
+  and `os.path.join(RESEARCH, "data")`. It stays a text check: an alias (`import harness as h;
+  h.DATA`) or a computed string still passes it; review remains the backstop.
+- The 86 listed files are now copied (`cp -n --preserve=timestamps`; originals left in place) to
+  `<cache root>/research-data-held/2026-12-09/<same path as under research/data/>`: 84 files (ONI
+  once), 29,142,500 bytes; every source and every copy matched the sha256 list above. A `NOTE.md`
+  there holds the manifest. The main clone's local config has `[research_data] held_dir` pointing
+  there (absolute: that clone has no `[cache] root`, and a relative `held_dir` would resolve against
+  the working directory); `wide9_enso.ONI` and the other readers' files resolve to the held folder
+  with it.
+
 ## Follow-ups
 
-- Lead: copy the 86 files above to a held folder (or keep the five lane worktrees).
+- Done in the review: the 86 files are held (see Review). Lane worktrees then need the same
+  `[research_data] held_dir` in their own local config to use them.
+- `harness._held_dirs` resolves a relative `held_dir` against the working directory when the
+  config has no `[cache] root`; a clone without it should use absolute paths (as the main clone
+  now does) or gain a `[cache] root`.
 - The private registry still has no P0 entry (p0-held-copy-1's follow-up; CoS).
 - Optional: point `gatenull2_rescore_a`'s `GATENULL2_DATA` at `[p0] held_dir` instead of
   `harness.DATA`; reword the old docstrings that say "research/data" for the bars.

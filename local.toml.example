@@ -29,7 +29,8 @@ held_dir = ["p0-held/<version>", "p0-held/<extras date>", "p0-held/<extras date>
 
 [research_data]
 # Downloaded files (not P0) that older lanes kept in their gitignored `research/data/` (data-paths-2):
-# held copies under the cache root, one folder or a list, relative to the cache root; for each file
+# held copies under the cache root, one folder or a list, relative to the cache root (an absolute or
+# ~ path also works, e.g. in a clone without [cache] root); for each file
 # the first folder that has it wins. Read through `harness.held_data()`; without this key the
 # readers fall back to `research/data/`.
 held_dir = ["research-data-held/<date>"]

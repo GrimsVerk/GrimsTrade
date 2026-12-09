@@ -21,7 +21,10 @@ SCANNED = ("research/lib", "scripts")
 
 # Code (not comments, not docstrings) that builds a path into research/data or reads through it.
 DIRECT = re.compile(
-    r"""(?:RESEARCH|parents\[1\]|"research")\s*/\s*"data"(?![\w-])"""  # RESEARCH / "data"
+    # RESEARCH / "data", parents[1] / "data", .parent.parent / "data", "research" / "data"
+    r"""(?:RESEARCH|parents\[1\]|parent\.parent|["']research["'])\s*/\s*["']data["']"""
+    r"""|(?:RESEARCH|parents\[1\])\.joinpath\(\s*["']data["']"""  # RESEARCH.joinpath("data", ...)
+    r"""|\bjoin\(\s*(?:harness\.)?RESEARCH\s*,\s*["']data["']"""  # os.path.join(RESEARCH, "data")
     r"""|["']research/data(?:/|["'])"""  # a "research/data/..." string
     r"""|\b(?:harness|e1|f|fetch|eu1_data)\.DATA\b"""  # the harness's (or a builder's) DATA
     # data.load(RESEARCH, ...), data.load_all(RESEARCH, ...), data.bars_path(RESEARCH, ...)
@@ -139,6 +142,10 @@ def test_the_detector_sees_each_form() -> None:
         'bars = data.load(harness.RESEARCH, "IRX", harness.UNIVERSE)\n',
         'open("research/data/bars/SPY.csv")\n',
         'from harness import DATA, TRAIN_END\np = DATA / "bars"\n',
+        "p = RESEARCH / 'data' / 'adj'\n",
+        'p = Path(__file__).resolve().parent.parent / "data" / "adj"\n',
+        'p = RESEARCH.joinpath("data", "adj")\n',
+        'p = os.path.join(RESEARCH, "data", "adj")\n',
     ]
     for text in bad:
         assert hits(text) >= 1, text
