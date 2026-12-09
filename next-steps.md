@@ -863,6 +863,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   hosts, about 2,000 PDFs) and a power guard against every earlier W105-mechanism gate. `flu-xc` PARKED until the CoS reads the
   international surveillance database's terms (CoS item); counting call (new vs W30) at its step 1. Re-tests W31 via cloud cover and
   W123 via GDELT: not queued (W31's F1 filter and W18's power; W123 already killed by R123). No card, no gate, counts unchanged.
+- DONE 2026-12-09 turnover-xc-2 (PR #534; card first d83e1d0e; record `research/turnover-xc-2.md`): TX1 (gate W127) FAILS. Market-wide liquidity premium (lead: NEW mechanism): WDI turnover ratio as first published, ln minus own trailing 5-year mean, as-known year-demeaned, against the next-year JKP USD excess return, 84 markets, 1,170 rows, return years 1999-2022: b -1.72 % a year per SD, DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4. +1 mechanism, +1 gate (149 / 131, bar 0.000671). Under-powered at IR 0.15 (stated on the card).
+  - Gate id W127 given by the lead at review (tries row, gate-null row and "Count after W127" note filled in). No follow-ups needed.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
