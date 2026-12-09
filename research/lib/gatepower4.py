@@ -870,7 +870,7 @@ SCALES = (
     "- Power columns `size r 0` .. `4%`, `rule (d)`, `t >= 3.19` and the rule (d) table: **per "
     "row** (planted partial R^2 r of each row of the gate's own design). Not an IR. A fixed r is "
     "a far larger pooled effect on designs with many rows per year (W126's 17,445 "
-    "market-months, the daily W123 / R123, weather-2's 1,327 days), so **these columns "
+    "market-months, the daily W123 / R123), so **these columns "
     "overstate power on the pooled scale**; they are comparable across gate-power-2 / -3 / -4, "
     "not with a guard.",
     "- `IR at 1%` and the post hoc IR table: **pooled** (tally-4's yardstick, the mean planted t "
@@ -997,8 +997,10 @@ _P0 = (
 )
 NOT_RUN: list[tuple[str, str, str]] = [
     ("weather-2", "weather-2", "its outcome is a cached price file of the old price host, "
-     "i.e. held price bars (P0): " + _P0 + "; the adapter was built (own HC1, t reproduced) and "
-     "draws run before this was applied, and no figure is reported"),
+     "i.e. held price bars (P0, reproduction only); a power simulation uses them as the noise of "
+     "new draws, which this lane does not count as a reproduction; the adapter was built "
+     "(own HC1, t reproduced) and draws run before this was applied, and no figure is "
+     "reported"),
     ("W19", "wide-9", _P0),
     ("W31", "wide-20", _P0),
     ("W37", "wide-23", _P0),
