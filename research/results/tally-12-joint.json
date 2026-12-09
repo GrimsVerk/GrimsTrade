@@ -636,6 +636,62 @@
    "R106b"
   ]
  ],
+ "chained_A": [
+  [
+   "R114",
+   "R117"
+  ],
+  [
+   "R106",
+   "W39"
+  ],
+  [
+   "R106",
+   "W64"
+  ],
+  [
+   "R106",
+   "R106b"
+  ],
+  [
+   "W125",
+   "R53"
+  ],
+  [
+   "R111",
+   "R117"
+  ],
+  [
+   "R117",
+   "R106"
+  ],
+  [
+   "R114",
+   "R111"
+  ],
+  [
+   "R114",
+   "W39"
+  ],
+  [
+   "R114",
+   "R53"
+  ]
+ ],
+ "chained_B": [
+  [
+   "R114",
+   "R117"
+  ],
+  [
+   "R106",
+   "JST3"
+  ],
+  [
+   "R106",
+   "R106b"
+  ]
+ ],
  "check_M": {
   "A F2": 4.218847493575595e-15,
   "A W115": 2.1094237467877974e-15,
@@ -756,7 +812,7 @@
    "product r95": 0.0034,
    "random r95": 0.0035,
    "joint r95": 0.0035,
-   "bounded r95": 0.0035,
+   "bounded r95": 0.0045,
    "change r95": -0.4444444444444444,
    "tightens r95": true,
    "tightens_bounded r95": true,
@@ -766,7 +822,7 @@
    "product r90": 0.0025,
    "random r90": 0.0026,
    "joint r90": 0.0026,
-   "bounded r90": 0.0026,
+   "bounded r90": 0.0034,
    "change r90": -0.45833333333333326,
    "tightens r90": true,
    "tightens_bounded r90": true
@@ -781,17 +837,17 @@
    "product r95": 0.0008,
    "random r95": 0.0009,
    "joint r95": 0.0009,
-   "bounded r95": 0.0009,
+   "bounded r95": 0.001,
    "change r95": -0.10000000000000009,
    "tightens r95": true,
-   "tightens_bounded r95": true,
+   "tightens_bounded r95": false,
    "chain r90": 0.0008,
    "nocross r90": 0.0007,
    "chain_iso3 r90": 0.0007,
    "product r90": 0.0006,
    "random r90": 0.0006,
    "joint r90": 0.0006,
-   "bounded r90": 0.0006,
+   "bounded r90": 0.0007,
    "change r90": -0.2500000000000001,
    "tightens r90": true,
    "tightens_bounded r90": true
@@ -831,7 +887,7 @@
    "product r95": 0.0031,
    "random r95": 0.0032,
    "joint r95": 0.0032,
-   "bounded r95": 0.0032,
+   "bounded r95": 0.0039,
    "change r95": -0.4285714285714285,
    "tightens r95": true,
    "tightens_bounded r95": true,
@@ -841,7 +897,7 @@
    "product r90": 0.0022,
    "random r90": 0.0023,
    "joint r90": 0.0023,
-   "bounded r90": 0.0023,
+   "bounded r90": 0.003,
    "change r90": -0.4651162790697675,
    "tightens r90": true,
    "tightens_bounded r90": true
@@ -906,17 +962,17 @@
    "product IR95": 0.189,
    "random IR95": 0.191,
    "joint IR95": 0.192,
-   "bounded IR95": 0.196,
+   "bounded IR95": 0.251,
    "change IR95": -0.22891566265060237,
    "tightens IR95": true,
-   "tightens_bounded IR95": true,
+   "tightens_bounded IR95": false,
    "chain IR90": 0.212,
    "nocross IR90": NaN,
    "chain_iso3 IR90": 0.196,
    "product IR90": 0.155,
    "random IR90": 0.156,
    "joint IR90": 0.16,
-   "bounded IR90": 0.162,
+   "bounded IR90": 0.209,
    "change IR90": -0.24528301886792447,
    "tightens IR90": true,
    "tightens_bounded IR90": true
@@ -931,20 +987,20 @@
    "product IR95": 0.204,
    "random IR95": 0.205,
    "joint IR95": 0.206,
-   "bounded IR95": 0.211,
+   "bounded IR95": 0.277,
    "change IR95": -0.23985239852398532,
    "tightens IR95": true,
-   "tightens_bounded IR95": true,
+   "tightens_bounded IR95": false,
    "chain IR90": 0.235,
    "nocross IR90": NaN,
    "chain_iso3 IR90": 0.216,
    "product IR90": 0.172,
    "random IR90": 0.174,
    "joint IR90": 0.176,
-   "bounded IR90": 0.179,
+   "bounded IR90": 0.235,
    "change IR90": -0.25106382978723407,
    "tightens IR90": true,
-   "tightens_bounded IR90": true
+   "tightens_bounded IR90": false
   },
   {
    "fam": "equity IR",
@@ -956,20 +1012,20 @@
    "product IR95": 0.17,
    "random IR95": 0.169,
    "joint IR95": 0.175,
-   "bounded IR95": 0.197,
+   "bounded IR95": 0.292,
    "change IR95": -0.2616033755274262,
    "tightens IR95": true,
-   "tightens_bounded IR95": true,
+   "tightens_bounded IR95": false,
    "chain IR90": 0.2,
    "nocross IR90": NaN,
    "chain_iso3 IR90": 0.185,
    "product IR90": 0.135,
    "random IR90": 0.133,
    "joint IR90": 0.14,
-   "bounded IR90": 0.162,
+   "bounded IR90": 0.246,
    "change IR90": -0.29999999999999993,
    "tightens IR90": true,
-   "tightens_bounded IR90": true
+   "tightens_bounded IR90": false
   },
   {
    "fam": "equity IR",
@@ -981,20 +1037,20 @@
    "product IR95": 0.182,
    "random IR95": 0.181,
    "joint IR95": 0.188,
-   "bounded IR95": 0.214,
+   "bounded IR95": 0.326,
    "change IR95": -0.2713178294573644,
    "tightens IR95": true,
-   "tightens_bounded IR95": true,
+   "tightens_bounded IR95": false,
    "chain IR90": 0.222,
    "nocross IR90": NaN,
    "chain_iso3 IR90": 0.204,
    "product IR90": 0.148,
    "random IR90": 0.146,
    "joint IR90": 0.155,
-   "bounded IR90": 0.179,
+   "bounded IR90": 0.283,
    "change IR90": -0.30180180180180183,
    "tightens IR90": true,
-   "tightens_bounded IR90": true
+   "tightens_bounded IR90": false
   }
  ],
  "tightened": [
@@ -1022,7 +1078,6 @@
  "tightened_bounded": [
   "without W41 (equity common r (HM)) r95",
   "without W41 (equity common r (HM)) r90",
-  "main (equity common r (HM)) r95",
   "main (equity common r (HM)) r90",
   "without W41, new gates without R111 (post hoc) (equity common r (HM)) r95",
   "without W41, new gates without R111 (post hoc) (equity common r (HM)) r90",
@@ -1032,15 +1087,9 @@
   "J3 main (J3) r90",
   "J3 S1 (J3) r95",
   "J3 S1 (J3) r90",
-  "equity main (eleven) (equity IR) IR95",
-  "equity main (eleven) (equity IR) IR90",
-  "equity without W41 (ten) (equity IR) IR95",
-  "equity without W41 (ten) (equity IR) IR90",
-  "equity with additions (equity IR) IR95",
-  "equity with additions (equity IR) IR90",
-  "equity with additions, without W41 (equity IR) IR95",
-  "equity with additions, without W41 (equity IR) IR90"
+  "equity main (eleven) (equity IR) IR90"
  ],
+ "bounded_cuts_A": {},
  "not_reread": {
   "without W41, calibrated / r95": 0.0065,
   "without W41, calibrated / r90": 0.005,
@@ -1058,9 +1107,9 @@
    0.0037
   ],
   "HM common r without W41 / bounded": [
-   0.0034,
-   0.0035,
-   0.0037
+   0.0043,
+   0.0045,
+   0.0047
   ],
   "common r without W41 / joint": [
    0.003,
@@ -1068,9 +1117,9 @@
    0.0033
   ],
   "common r without W41 / bounded": [
-   0.003,
-   0.0032,
-   0.0033
+   0.0037,
+   0.0039,
+   0.004
   ],
   "J3 main / joint": [
    0.0042,
@@ -1088,9 +1137,9 @@
    0.196
   ],
   "IR eleven / bounded": [
-   0.191,
-   0.196,
-   0.2
+   0.246,
+   0.251,
+   0.255
   ],
   "IR with additions / joint": [
    0.17,
@@ -1098,9 +1147,9 @@
    0.18
   ],
   "IR with additions / bounded": [
-   0.192,
-   0.197,
-   0.202
+   0.287,
+   0.292,
+   0.296
   ]
  },
  "mc_t11": {
