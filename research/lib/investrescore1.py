@@ -1,4 +1,4 @@
-"""invest-rescore-1: invest-1's rules without Shiller's interpolated GS10 (before 1953-04).
+"""invest-rescore-1: invest-1's rules without Shiller's interpolated 10-year yield (pre 1953-04).
 
 Card: research/cards/invest-rescore-1.md. Record: research/invest-rescore-1.md.
 
@@ -25,7 +25,7 @@ TRIES = RESEARCH / "tries.md"
 RESULTS = RESEARCH / "results" / "invest-rescore-1.md"
 IDEA = "invest-rescore-1"
 
-K53 = inv.mi(1953, 4)  # first month of Shiller's real monthly GS10 (before: interpolated)
+K53 = inv.mi(1953, 4)  # first month of Shiller's real monthly 10-year yield (before: interpolated)
 NAN = float("nan")
 
 
