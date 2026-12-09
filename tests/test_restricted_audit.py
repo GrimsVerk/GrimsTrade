@@ -202,7 +202,9 @@ def test_old_lane_copies_of_the_bars_are_p0(p8audit: ModuleType) -> None:
 
 
 def test_one_table_and_the_names_it_relies_on(p8audit: ModuleType) -> None:
-    from grimstrade import desktop
+    from grimstrade import data, desktop
+
+    assert set(p8audit.COINS) == {k for k, v in data.UNIVERSE.items() if v == data.CRYPTO}
 
     assert set(p8audit.SOURCES) == {"P8", "P0", "P10", "P2", "keys"}
     assert p8audit.SOURCES["P2"].flag is None and p8audit.SOURCES["keys"].flag is None
