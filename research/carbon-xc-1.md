@@ -1,4 +1,4 @@
-# carbon-xc-1 steps 1 and 1b: the dose side clears the power bar, by the analytic method (P 1.00 at IR 0.30, N_eff 738) and by simulating CX1's own DK t on the real rows (P 1.000 at IR 0.30, 0.96 at IR 0.15); the DK t is oversized on 22 years (null size 1.1% at the bar against 0.07%); no return read; gate W129 waits for review and the lead's go
+# carbon-xc-1 steps 1 and 1b: the dose side clears the power bar: simulated power of CX1's own DK t 1.000 at IR 0.30 per row (about 2.7 as a yearly portfolio IR); 0.088 at a yearly portfolio IR of 0.30 (reviewer's check); analytic P 1.00 on N_eff 738; the DK t is oversized on 22 years (null size about 1% at the bar against 0.07%); no return read; gate W129 waits for review and the lead's go
 
 Lane `carbon-xc-1`, 2026-12-09 (UTC), branch `carbon-xc-1` from `main` 5b2ee51f. Idea:
 `research/ideas-hunt-7.md` rank 1 (`carbon-xc`, #556). Card `research/cards/carbon-xc-1.md`
@@ -31,10 +31,12 @@ W128" in `gate-null.md`).
 - **What the card's IR means in portfolio terms (shown, post hoc reading of the pre-registered
   column).** The card's IR is per independent unit-year. Planted at 0.30 per row, the mean t over
   sqrt(22 years) is 2.65: the yearly cross-country portfolio would have an information ratio of
-  about 2.7, a very large effect. A per-year portfolio IR of 0.30 would give a mean t of about
-  1.4 (0.30 x sqrt(22)), and the gate would almost never reach 3.211 (a linear scaling of the
-  table, not a run). That is a property of the bar on 22 years, true for any annual design of
-  this length, not of this dose. The lead should know it before giving the go.
+  about 2.7, a very large effect. At a yearly portfolio IR of 0.30 the reviewer's check of
+  #557 (2,000 central draws, seed 777001) gives P(b > 0, t >= 3.211) = 0.088, mean t 1.45,
+  P(t >= 2) 0.31, against 0.6-1.1% under the null (null size Monte Carlo error about +-0.2
+  points; a second seed, 777002, gave 0.006). That is a property of the bar on 22 years, true
+  for any annual design of this length, not of this dose. The lead should know it before
+  giving the go. (Erratum 2026-12-09 below, item c.)
 
 Step 1 (analytic):
 
@@ -116,3 +118,21 @@ gate number comes from the lead.
 - Lead: NEW accepted (CoS may still rule re-test; the bar is the same), gate W129 reserved; the go for step 2 follows a fresh review and merge of #557.
 - Step 2 should report the DK t's size on these 22 years (the #284 null does this) and keep the
   R - t <= 4 cell as shown only.
+
+## Erratum 2026-12-09 (review of #557 at c23e90cc; text only, every number stands; the card and its amendments are not edited)
+
+a. **Time of the CoS ruling.** The ruling is dated "19:30 UTC" in this record and in card amendment
+   1; the 19:30 label came from the sender's own clock. The ruling arrived at **about 19:21 UTC**.
+   Amendment 1 was pushed at 19:22:24 UTC, before step 1 computed any statistic, so the order
+   stated in the card holds.
+b. **Seeds of step 1b.** The code seeds each cell with seed + round(100 x IR), not the base seed
+   alone as card amendment 2 and the first step-1b tries row say. Exact seeds: central 129001
+   (IR 0), 129016 (IR 0.15), **129031 (IR 0.30, the guard cell)**; i.i.d. 129002, 129017, 129032.
+   Each cell's seed is also listed in `research/results/carbon-xc-1-step1.md`; a new tries note row
+   corrects the earlier one (rows are never edited).
+c. **Yearly portfolio IR 0.30.** The first text said the gate "would almost never reach 3.211"
+   there, from a linear scaling, not a run. The reviewer ran it instead: P(b > 0, t >= 3.211) =
+   0.088 (2,000 central draws, seed 777001; mean t 1.45; P(t >= 2) 0.31), against 0.6-1.1% under
+   the null (null size Monte Carlo error about +-0.2 points; second seed 777002 gave 0.006).
+d. **Headline:** power 1.000 at IR 0.30 per row (about 2.7 as a yearly portfolio IR); 0.088 at a
+   yearly portfolio IR of 0.30.

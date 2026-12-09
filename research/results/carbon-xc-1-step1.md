@@ -87,3 +87,9 @@ iid | 0.15 | 0.9695 | 0.9995 | 1.0000 | 5.978 | 1.809 | 1.275
 iid | 0.30 | 1.0000 | 1.0000 | 1.0000 | 12.080 | 3.088 | 2.575
 guard: the central row at IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 2)
 ```
+
+Seeds per cell (erratum 2026-12-09, review of #557): the code seeds each cell with base seed +
+round(100 x IR): central 129001 (IR 0), 129016 (IR 0.15), 129031 (IR 0.30, the guard cell);
+i.i.d. 129002 (IR 0), 129017 (IR 0.15), 129032 (IR 0.30). Reviewer's check, central noise, yearly
+portfolio IR 0.30, 2,000 draws, seed 777001: P(b > 0, t >= 3.211) 0.088, mean t 1.45, P(t >= 2)
+0.31; null size at 3.211 0.006 on seed 777002 (0.011 above), Monte Carlo error about +-0.2 points.

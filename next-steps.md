@@ -869,9 +869,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE carbon-xc-1 steps 1 and 1b (PR #557, branch carbon-xc-1; `research/carbon-xc-1.md`): dose side only, no return read.
   37 WDI archive vintages on disk (795 MB, sha256 manifest). Analytic: N_eff 738 (88 markets, 22 return years 2000-2024),
   power 1.00 at IR 0.30. Step 1b (lead's condition): CX1's own DK t simulated on the real rows and dose, 2,000 draws:
-  power 1.000 at IR 0.30 (0.965 at 0.15), bar met; null size 1.1% at t >= 3.211 (DK t oversized on 22 years, SD 1.27).
-  NEW accepted by the lead (CoS may still rule re-test; same bar); gate W129 reserved. Next: a fresh review merges #557,
-  then the lead's go for step 2 (gate W129 = CX1, card unchanged).
+  power 1.000 at IR 0.30 per row (about 2.7 as a yearly portfolio IR); 0.088 at a yearly portfolio IR of 0.30;
+  0.965 at IR 0.15 per row; bar met; null size about 1% at t >= 3.211 (DK t oversized on 22 years, SD 1.27).
+  NEW accepted by the lead (CoS may still rule re-test; same bar); gate W129 reserved. Next: a fresh review merges #557;
+  the go for step 2 (gate W129 = CX1, card unchanged) waits for power-calib-1.
 
 - DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
