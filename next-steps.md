@@ -885,6 +885,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   reading. Implied IR 0.22 (95% upper 0.38, below the 0.53 four components at the tally IR95 0.249 would give).
   WIDER (low value, lead's call): a pre-registered combination on future years is not worth a card now (power far below 0.70 on
   about 18 markets x 5 years). DEEPER (optional): add the EC confidence doses (W114 / R114 / W117) on a European frame.
+- DONE tax-wedge-xc-1 step 1 (PR #562; `research/tax-wedge-xc-1-step1.md`, card `research/cards/tax-wedge-xc-1.md`):
+  ideas-hunt-7 rank 3 on the Tax Foundation corporate rate dataset (open: CC BY-NC 4.0 by its copyright notice; eight
+  editions 2019-2026 via the GitHub API). Dose side only, no return read: 90 JKP markets, three-year rate change,
+  N_eff 640 whole panel / 378 untouched leg (return years 1984-2002 and 2019-2024), power 0.31 / 0.99 at IR 0.15 / 0.30
+  on the untouched leg (event-count check 0.18 / 0.92). Weak theory: a corporate rate is not Sialm's investor-level wedge;
+  the card tests a corporate-tax risk wedge (b > 0); Wang and Macy (2021) point the other way. Prior about 4%.
+  - Step 1b: per-row scale 0.918 / 0.9995 at IR 0.15 / 0.30 (superseded). Pooled per-year portfolio scale (CoS
+    ruling): 0.043 / 0.109 at pooled IR 0.15 / 0.30 (2,000 draws), simulated null critical value 4.81 (SD t 1.30).
+    STOPPED at step 1: no TW1 gate, W131 not used by this lane, counts unchanged.
+  - CoS confirmed the Tax Foundation dataset open for non-commercial, no-republication use. WIDER: OECD
+    dividend-income rate (hand download) for the combined wedge, only with a design that has pooled-scale power.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
