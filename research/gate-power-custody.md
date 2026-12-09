@@ -1,20 +1,22 @@
-# gate-power-custody: 16 more gate-power rows read P8-origin copies on their own path after #406; 15 held, R36 withdrawn; on the 83 kept rows the median power at r 1% is 41% (gate-power-2's kept 64: 45%, was 46%), and no re-test guard changes
+# gate-power-custody: 15 more gate-power rows read P8-origin copies on their own path after #406; 14 held, R36 withdrawn; on the 84 kept rows the median power at r 1% is 41.5% (gate-power-2's kept 65: 46.3%, as recorded), and no re-test guard changes
 
 **Verdict, plainly:**
-- A run-time audit of the 32 listed rows (plus W74, W36 and R123 as checks) found **16 whose power capture
-  read a P8-origin copy after #406 on the row's own path**. 15 have an open route (a copy from
+- A run-time audit of the 32 listed rows (plus W74, W36 and R123 as checks) found **15 whose power capture
+  read a P8-origin copy after #406 on the row's own path**. 14 have an open route (a copy from
   the publisher) that is not on disk yet: **held** (out of every aggregate, figures kept with a
   mark). R36 has none (publisher D's series, private): **withdrawn**. The other listed rows are
   **untouched**: their runs opened no P8-origin file, or opened one only for another gate's
   inputs or cells (after the row's own fits, or before them but off the row's path).
-- **Corrected at review (#550):** the first version held W99, W100 and W101 too. Review found
-  that their runs' P8 open at call 0 was another input (W102's dose; the H.8 vintages that feed
-  only W99 / W100's shown cells). Rebuilt alone from the as-run code with every P8-origin open
-  blocked, all three reproduce their true-fit t (section 1), so they are untouched. The card's
+- **Corrected at review (#550):** the first version held W95, W99, W100 and W101 too. Review
+  (and, for W95, gate-power-cure-1) found that their runs' P8 open at call 0 was another gate's
+  input (W102's dose; the H.8 vintages that feed only W99 / W100's shown cells; W96's BEA copy,
+  read before W95's run because wide-58 builds both gates first). Rebuilt alone from the as-run
+  code with every P8-origin open blocked, all four reproduce their true-fit t (section 1), so they
+  are untouched. The card's
   rule did not change; the audit was applied wrongly to them in the first version.
 - Recomputed once over the kept rows, the reading does not change: gate-power-2's median rule
-  (b) power at r 1% is 45.1% over 64 rows (46.3% over 83 as recorded), rule (d) 28.3% (31.8%),
-  about 20% at IR 0.15 either way; all 83 kept rows of both lanes 40.9% (42.2% over 103).
+  (b) power at r 1% is 46.3% over 65 rows (46.3% over 83 as recorded), rule (d) 28.6% (31.8%),
+  about 20% at IR 0.15 either way; all 84 kept rows of both lanes 41.5% (42.2% over 103).
 - **Re-test guard:** no past use changes. W125 still qualifies (W101's simulated 12.8% stands, W48
   falls back to its card's analytic 2.9%: 0.83 >= 2 x 12.8%); top-share-xc-1-step1's guard still
   fails on both readings.
@@ -44,7 +46,9 @@ dose column were kept. A row is reached "before the first P8 open" when a call w
 gate-power t (within 1e-6) was recorded before the hook first blocked. Where the module's run
 stops at another gate's P8 read before the row's fit, the row was also rebuilt alone
 (`gpcustody_audit.py --rebuild`: the as-run module's own lines for that one gate, then its
-`run_gate`) under the same hook; done for W98, W99, W100 and W101 after review. Series are named by their
+`run_gate`) under the same hook; done for W95, W98, W99, W100 and W101 after review, the W95,
+W99 and W100 rebuilds also under the permanent audit hook of p8-audit-ci (#551,
+`research/lib/p8audit.py`: no refusal, exit 0). Series are named by their
 public key or in plain words; P8's own names are never printed.
 
 | Rows | Capture opened a P8-origin path? | Series read through P8 | Open route | Treatment |
@@ -61,6 +65,7 @@ public key or in plain words; P8's own names are never printed.
 | W91 (wide-55) | yes, before its fit: W90's inputs load first; W91's own inputs are H.4.1, Treasury debt files and held bars only (as-run code) | - | - | untouched |
 | W98 (wide-59) | yes, before its fit: W97's inputs load first; W98's own dose is the Philadelphia Fed real-time starts vintages. Rebuilt alone: 0 P8 opens, true fit t equal within 1e-6, 120 same-design calls | - | - | untouched |
 | W99, W100 (wide-60) | yes, before their fits: the run first reads the H.8 as-known vintages, which feed only shown cells and the dose head; the gate doses are the Board's own H.8 package (`p8sub.read_copy`). Rebuilt alone: 0 P8 opens, true fit t equal within 1e-6, 120 same-design calls each | - | - | untouched (review) |
+| W95 (wide-58) | yes, before its fit: wide-58 builds W95 and W96 first, and W96's BEA copy is opened before W95's run (the audit label read "P8 folder listing"). W95's own inputs are publisher B's gold holdings files under the lane's `wide-58/` folder, the gold price and French factors. Rebuilt alone: 0 P8 opens, true fit t equal within 1e-6, 120 same-design calls (its 41st recovered shift, k -1, is a shown cell on the same open dose) | - | - | untouched (review) |
 | W101 (wide-61) | yes, before its fit: the file opened is W102's dose; W101's dose is the Philadelphia Fed real-time investment and output vintages. Rebuilt alone: 0 P8 opens, true fit t equal within 1e-6, 120 same-design calls | - | - | untouched (review) |
 | W48 (wide-31 w48) | **yes**, at call 0 | BEA real manufacturing and trade inventories | BEA (public domain); its scriptable paths are robots-disallowed or keyed: hand download | **held** |
 | W51 (wide-32) | **yes**, at call 0 | Board G.19 consumer credit, as-known vintages | Board G.19 release archive (public domain); not fetched | **held** |
@@ -68,7 +73,6 @@ public key or in plain words; P8's own names are never printed.
 | W82 (wide-51) | **yes**, at call 0 | US unemployment rate vintages (`BLS LNS14000000`) | Philadelphia Fed real-time unemployment vintages, **on disk** | **held, cure follow-up** |
 | W83 (wide-51) | **yes**, at call 0 | US industrial production vintages (`G.17 IP.B50001.S`) | Philadelphia Fed real-time or Board G.17 archive; not on disk | **held** |
 | W90 (wide-55) | **yes**, at call 0 | CPI vintages (`BLS CUSR0000SA0`) | Philadelphia Fed real-time CPI (the monthly file is not on disk) | **held** |
-| W95 (wide-58) | **yes**, at call 0 | publisher B world official gold holdings (a copy kept in a P8-origin folder) | publisher B, open with attribution, hand download only | **held** |
 | W96 (wide-58) | **yes** | BEA wages and PCE (labour share via p8sub) | BEA hand download | **held** |
 | W97 (wide-59) | **yes**, at call 0 | BEA housing and total PCE, annual (`BEA DHSGRC annual`) | BEA hand download | **held** |
 | W102 (wide-61) | **yes**, at call 0 | BEA government investment and capital stock (`BEA A782RC quarterly` first) | BEA hand download | **held** |
@@ -76,10 +80,16 @@ public key or in plain words; P8's own names are never printed.
 | W63 (infl-memory-xc-1), W66 (wide-39), W78 (tp-rt-gate-1) | **yes**, at call 0 | publisher A ten-year yields | publisher A hand download (bond-resource-1's loader waits for it) | **held** |
 | R36 (wide-22 r36, gate-power-3) | **yes**, at call 0 | publisher D electric power output (P15 via P8) | none: P15 stays private and unfetched | **withdrawn** |
 
-Counts: 32 listed rows audited: 16 untouched (W32, R32, W33, W34, W58, W60, W61, W86, W87, W91,
-W98, W99, W100, W101, W108, W123), 15 held, 1 withdrawn; the checks W74, W36 and R123 are
+Counts: 32 listed rows audited: 17 untouched (W32, R32, W33, W34, W58, W60, W61, W86, W87, W91,
+W95, W98, W99, W100, W101, W108, W123), 14 held, 1 withdrawn; the checks W74, W36 and R123 are
 untouched too. For W91 the "untouched" call rests on the as-run code's loaders (H.4.1, Treasury
-debt files, held bars), as W56's did in p8-slip-3; W98-W101 were also rebuilt (above).
+debt files, held bars), as W56's did in p8-slip-3; W95 and W98-W101 were also rebuilt (above).
+
+**Custody note on W95's inputs.** Publisher B's gold holdings files (P13) behind W95 were fetched
+by script on 2026-12-07 by wide-58, before the CoS ruling that publisher B data is downloaded by
+hand only (2026-12-08 11:28 UTC), and they have no line in the manual-download manifest. They
+are not P8-origin, so W95 is untouched under this lane's rule; whether those held copies stay in
+use is a separate custody question for the lead. Nothing was fetched here.
 
 ## 2. Treatment
 
@@ -87,34 +97,34 @@ debt files, held bars), as W56's did in p8-slip-3; W98-W101 were also rebuilt (a
   IR table) and `results/gate-power-3.json` now read "withdrawn (P8-origin, p8-exit-1)". The
   originals are only in the private note, under "gate-power-custody, one-off, not to be repeated".
   R36's recorded gate result (t -0.32, rank 13; W36 killed) is untouched.
-- **Held: 15 rows.** Their figures stay in the tables; the heads of `gate-power-2.md`,
+- **Held: 14 rows.** Their figures stay in the tables; the heads of `gate-power-2.md`,
   `gate-power-3.md` and `results/gate-power.md` list them as held, and they are out of every
   aggregate below. A cure lane rebuilds each one when its open copy is on disk (card, step 1).
-- **Untouched rows** keep their figures. The cached gate-power-2 draws of W58, W74, W91, W98, W99,
-  W100, W101 and W108 come from runs that also read P8 copies (after or beside the row), like W56's; whether the
+- **Untouched rows** keep their figures. The cached gate-power-2 draws of W58, W74, W91, W95, W98,
+  W99, W100, W101 and W108 come from runs that also read P8 copies (after or beside the row), like W56's; whether the
   code gate should refuse them is for the lead (they were not read here).
 
 ## 3. Recompute (once; before = as recorded, after = kept rows)
 
-Corrected at review: the first version's "after" left out W99, W100 and W101 as well (61 rows,
-median 43.1%); the table below is the one recompute with the corrected held set. "Before" is
+Corrected at review: the first version's "after" left out W95, W99, W100 and W101 as well (61
+rows, median 43.1%); the table below is the one recompute with the corrected held set. "Before" is
 over the result files as recorded (`778929d7`), 83 + 20 rows.
 
 gate-power-2 (rule (b) / (a) main rule; W39 stays in the counts as its "not used" row):
 
-| Figure | before (83 rows) | after (64 rows) |
+| Figure | before (83 rows) | after (65 rows) |
 |---|---:|---:|
-| size at r 0: median; rows above 6% | 4.0%; 23 of 83 | 4.1%; 17 of 64 |
-| median power r 0 / 0.5 / 1 / 2 / 4% | 4.0 / 29.4 / **46.3** / 72.2 / 91.5% | 4.1 / 28.5 / **45.1** / 66.7 / 90.9% |
-| median at r 1% without W39 | 47.6% | 43.9% |
-| classes realistic / moderate / large only | 39 / 11 / 33 | 29 / 9 / 26 |
-| expected passes r 0 / 0.5 / 1 / 2 / 4% | 4.1 / 27.0 / 38.6 / 52.6 / 64.4 | 3.1 / 21.4 / 30.2 / 40.4 / 49.3 |
-| expected passes at r 1% without W39 | 38.2 | 29.7 |
-| rule (d): median at r 1% (rows) | 31.8% (81) | 28.3% (62) |
-| rule (d): expected passes r 0 / r 1% | 1.6 / 27.7 | 1.2 / 21.7 |
-| IR 0.15: rows >= 50% / median | 1 of 83 / 20.2% | 1 of 64 / 19.7% |
-| IR 0.30: rows >= 50% / median | 11 of 75 / 37.8% | 9 of 58 / 36.5% |
-| IR 0.50: rows >= 50% / median | 46 of 61 / 67.8% | 34 of 48 / 62.1% |
+| size at r 0: median; rows above 6% | 4.0%; 23 of 83 | 4.1%; 17 of 65 |
+| median power r 0 / 0.5 / 1 / 2 / 4% | 4.0 / 29.4 / **46.3** / 72.2 / 91.5% | 4.1 / 29.2 / **46.3** / 67.0 / 91.5% |
+| median at r 1% without W39 | 47.6% | 45.1% |
+| classes realistic / moderate / large only | 39 / 11 / 33 | 29 / 10 / 26 |
+| expected passes r 0 / 0.5 / 1 / 2 / 4% | 4.1 / 27.0 / 38.6 / 52.6 / 64.4 | 3.1 / 21.7 / 30.7 / 41.2 / 50.2 |
+| expected passes at r 1% without W39 | 38.2 | 30.2 |
+| rule (d): median at r 1% (rows) | 31.8% (81) | 28.6% (63) |
+| rule (d): expected passes r 0 / r 1% | 1.6 / 27.7 | 1.3 / 22.1 |
+| IR 0.15: rows >= 50% / median | 1 of 83 / 20.2% | 1 of 65 / 19.8% |
+| IR 0.30: rows >= 50% / median | 11 of 75 / 37.8% | 9 of 59 / 36.6% |
+| IR 0.50: rows >= 50% / median | 46 of 61 / 67.8% | 35 of 49 / 62.8% |
 | kill-only passes among the rows | 7 (W32, W36, W45, W53, W73, W99, W111) | 5 (W32, W36, W45, W99, W111) |
 
 gate-power-3 and both lanes:
@@ -124,13 +134,13 @@ gate-power-3 and both lanes:
 | gate-power-3 rows; median at r 1% | 20; 36.0% | 19; 36.0% |
 | gate-power-3 classes | 4 / 7 / 9 | 4 / 6 / 9 |
 | gate-power-3 expected passes r 0 / r 1% / r 4% | 1.5 / 8.4 / 14.7 | 1.5 / 8.0 / 13.8 |
-| all rows; median at r 1% | 103; 42.2% | 83; 40.9% |
-| all rows: expected passes r 0 / r 1% | 5.6 / 47.0 | 4.6 / 38.2 |
+| all rows; median at r 1% | 103; 42.2% | 84; 41.5% |
+| all rows: expected passes r 0 / r 1% | 5.6 / 47.0 | 4.7 / 38.6 |
 
-Reading: the held rows were a little stronger than the rest (the median falls from 46% to 45%);
+Reading: the median at r 1% does not move (46.3%); without W39 it falls from 47.6% to 45.1%;
 the conclusion of gate-power-2 and -3 stands: the record
 is good evidence against large effects and weak evidence against small ones (post hoc, as
-before). Five kill-only passes among the 64 kept rows against about 3 expected from size alone.
+before). Five kill-only passes among the 65 kept rows against about 3 expected from size alone.
 
 The provisional marks of #549 are replaced by these figures in `SUMMARY.md` (three passages),
 `INDEX.md` (two rows), the layman's guide, and the heads of the two records and the results table.
@@ -155,11 +165,11 @@ No past re-test would have failed to qualify. W125's and W126's results stand an
   labelled with the source.
 - WIDER (needs files): the held rows come back as their open copies land: publisher A (W63, W66,
   W73, R73, W78; bond-resource-1's hand-download item), BEA hand downloads (W48, W96, W97, W102),
-  Board release archives for G.19 and G.17 vintages (W51, W83; scriptable, public domain), the Philadelphia Fed monthly CPI vintages (W90), publisher B (W95, R99).
+  Board release archives for G.19 and G.17 vintages (W51, W83; scriptable, public domain), the
+  Philadelphia Fed monthly CPI vintages (W90), publisher B (R99).
 - For the lead: whether the code gate (`snaps.p8_guard`) should also refuse the cached
-  gate-power-2 draws of W58, W74, W91, W98, W99, W100, W101 and W108 (runs that read P8 copies
-  beside the row),
-  as it refuses W56's; whether held figures should stay visible with the mark (this lane's reading
+  gate-power-2 draws of W58, W74, W91, W95, W98, W99, W100, W101 and W108 (runs that read P8
+  copies beside the row), as it refuses W56's; whether held figures should stay visible with the mark (this lane's reading
   of the plan) or be withdrawn until cured.
 - The detached audit checkouts (`grimstrade-lanes/gpc-old-*`) are scratch; removable once merged.
 

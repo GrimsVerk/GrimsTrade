@@ -577,6 +577,25 @@
    }
   }
  },
+ "wide58 rebuild W95": {
+  "argv": [],
+  "cache_files_opened": 2,
+  "calls": 121,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide58",
+  "p8_listings": [],
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W95": {
+    "K": 41,
+    "before_first_p8": true,
+    "same_design_later": 120,
+    "true_fit_index": 0
+   }
+  }
+ },
  "wide59": {
   "argv": [],
   "cache_files_opened": 2,
