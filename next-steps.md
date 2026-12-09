@@ -850,7 +850,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 longpanel-data-2: structure, coverage and pooled-IR power of the three long-panel sources (sovereign bonds since 1815, four-century and 1850-2025 commodity prices), step 1, no outcome statistic; branch longpanel-data-2
+- DONE 2026-12-09 longpanel-data-2 (PR #584; record `research/longpanel-data-2.md`; no card, no outcome statistic): structure, coverage and pooled-IR power of the three long panels ruled open (ids P20-P22 retired, sources named). Power at pooled IR 0.30, own null crit: four-century commodities 1674-2005 0.98, before 1877 0.77; 1850-2025 commodities 0.65; sovereign bonds 1822-1980 0.68, outside P1's source years 0.33 (no prices after 1980). Proposals: (1) commodity trend on the four-century panel 1675-1876 (one-year skip dose), card only after the lead's go and three checks (paper's data appendix on early-year construction, averages or year-end, count ruling); (2) five-year reversal, 0.78, likely fails the re-test guard under bsv-bar-1. Sovereign: cross-check cells only.
+  - DEEPER: read the four-century paper's data appendix (CoS browser item if the journal page needs it). WIDER: an open monthly commodity source before 1877.
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse

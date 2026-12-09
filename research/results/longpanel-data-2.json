@@ -1,0 +1,1382 @@
+{
+ "structure": {
+  "sovereign": {
+   "rows": 235382,
+   "priced_rows": 209890,
+   "return_rows": 0,
+   "bonds": 911,
+   "countries": 54,
+   "priced_years": [
+    1822,
+    1980
+   ],
+   "embig_rows": 0,
+   "currencies": [
+    "GBP",
+    "USD"
+   ],
+   "years_without_price": [],
+   "eras": [
+    {
+     "era": "1815-1869",
+     "countries": 30,
+     "bond_months": 12070,
+     "bonds": 140,
+     "by_currency": {
+      "GBP": 12070
+     }
+    },
+    {
+     "era": "1870-1913",
+     "countries": 45,
+     "bond_months": 74884,
+     "bonds": 437,
+     "by_currency": {
+      "GBP": 74330,
+      "USD": 554
+     }
+    },
+    {
+     "era": "1914-1945",
+     "countries": 52,
+     "bond_months": 78257,
+     "bonds": 507,
+     "by_currency": {
+      "GBP": 53208,
+      "USD": 25049
+     }
+    },
+    {
+     "era": "1946-1980",
+     "countries": 43,
+     "bond_months": 44679,
+     "bonds": 312,
+     "by_currency": {
+      "USD": 29555,
+      "GBP": 15124
+     }
+    },
+    {
+     "era": "1981-1994",
+     "countries": 0,
+     "bond_months": 0,
+     "bonds": 0,
+     "by_currency": {}
+    },
+    {
+     "era": "1995-2016",
+     "countries": 0,
+     "bond_months": 0,
+     "bonds": 0,
+     "by_currency": {}
+    }
+   ],
+   "windows": [
+    {
+     "window": "1815-1868",
+     "country_months_1plus": 7323,
+     "country_months_3plus": 665,
+     "countries": 24,
+     "months": 559,
+     "years_with_any": 47,
+     "months_5plus_countries": 556,
+     "months_10plus_countries": 500,
+     "median_countries_per_month": 13.0
+    },
+    {
+     "window": "1870-1926 (P1 years)",
+     "country_months_1plus": 23383,
+     "country_months_3plus": 11811,
+     "countries": 53,
+     "months": 683,
+     "years_with_any": 57,
+     "months_5plus_countries": 683,
+     "months_10plus_countries": 683,
+     "median_countries_per_month": 33.0
+    },
+    {
+     "window": "1927-1980",
+     "country_months_1plus": 22486,
+     "country_months_3plus": 11242,
+     "countries": 52,
+     "months": 648,
+     "years_with_any": 54,
+     "months_5plus_countries": 648,
+     "months_10plus_countries": 614,
+     "median_countries_per_month": 34.0
+    },
+    {
+     "window": "1930-1980",
+     "country_months_1plus": 20662,
+     "country_months_3plus": 10118,
+     "countries": 50,
+     "months": 612,
+     "years_with_any": 51,
+     "months_5plus_countries": 612,
+     "months_10plus_countries": 578,
+     "median_countries_per_month": 33.0
+    },
+    {
+     "window": "1981-1994",
+     "country_months_1plus": 0,
+     "country_months_3plus": 0,
+     "countries": 0,
+     "months": 0,
+     "years_with_any": 0,
+     "months_5plus_countries": 0,
+     "months_10plus_countries": 0,
+     "median_countries_per_month": 0.0
+    },
+    {
+     "window": "outside P1 (1815-1868 + 1927-1994)",
+     "country_months_1plus": 29809,
+     "country_months_3plus": 11907,
+     "countries": 53,
+     "months": 1207,
+     "years_with_any": 101,
+     "months_5plus_countries": 1204,
+     "months_10plus_countries": 1114,
+     "median_countries_per_month": 23.0
+    }
+   ],
+   "default_starts": {
+    "1815-1868": 22,
+    "1870-1926 (P1 years)": 43,
+    "1927-1980": 52,
+    "1930-1980": 51,
+    "1981-1994": 0,
+    "outside P1 (1815-1868 + 1927-1994)": 74
+   },
+   "default_bond_months": 40493,
+   "restructurings_final": {
+    "n": 313,
+    "by_window": {
+     "1815-1868": 26,
+     "1870-1926 (P1 years)": 58,
+     "1927-1980": 61,
+     "1930-1980": 60,
+     "1981-1994": 113,
+     "outside P1 (1815-1868 + 1927-1994)": 200
+    }
+   },
+   "other_assets": {
+    "ryrealDomBonds": [
+     1740,
+     1871,
+     2015
+    ],
+    "ryDomBonds": [
+     1740,
+     1871,
+     2015
+    ],
+    "ryDomEquity": [
+     1740,
+     1871,
+     2015
+    ],
+    "ryrealDomEquity": [
+     1740,
+     1871,
+     2015
+    ]
+   }
+  },
+  "fourcentury": {
+   "years": [
+    1650,
+    2005
+   ],
+   "series": {
+    "ALUMINUM": {
+     "first": 1850,
+     "last": 2005,
+     "n": 156,
+     "gaps": 0
+    },
+    "BANANA": {
+     "first": 1900,
+     "last": 2005,
+     "n": 106,
+     "gaps": 0
+    },
+    "BEEF": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "COCOA": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "COFFEE": {
+     "first": 1800,
+     "last": 2005,
+     "n": 206,
+     "gaps": 0
+    },
+    "COPPER": {
+     "first": 1709,
+     "last": 2005,
+     "n": 297,
+     "gaps": 0
+    },
+    "COTTON": {
+     "first": 1800,
+     "last": 2005,
+     "n": 206,
+     "gaps": 0
+    },
+    "HIDE": {
+     "first": 1670,
+     "last": 2005,
+     "n": 336,
+     "gaps": 0
+    },
+    "JUTE": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "LAMB": {
+     "first": 1800,
+     "last": 2005,
+     "n": 206,
+     "gaps": 0
+    },
+    "LEAD": {
+     "first": 1900,
+     "last": 2005,
+     "n": 106,
+     "gaps": 0
+    },
+    "RICE": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "SILVER": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "SUGAR": {
+     "first": 1840,
+     "last": 2005,
+     "n": 166,
+     "gaps": 0
+    },
+    "TEA": {
+     "first": 1859,
+     "last": 2005,
+     "n": 147,
+     "gaps": 0
+    },
+    "TIN": {
+     "first": 1782,
+     "last": 2005,
+     "n": 224,
+     "gaps": 0
+    },
+    "TOBACCO": {
+     "first": 1687,
+     "last": 2005,
+     "n": 319,
+     "gaps": 0
+    },
+    "WHEAT": {
+     "first": 1687,
+     "last": 2005,
+     "n": 319,
+     "gaps": 0
+    },
+    "WOOL": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "ZINC": {
+     "first": 1673,
+     "last": 2005,
+     "n": 333,
+     "gaps": 0
+    },
+    "PIG IRON": {
+     "first": 1808,
+     "last": 2005,
+     "n": 198,
+     "gaps": 0
+    },
+    "COAL": {
+     "first": 1741,
+     "last": 2005,
+     "n": 265,
+     "gaps": 0
+    },
+    "NICKEL": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "GOLD": {
+     "first": 1650,
+     "last": 2005,
+     "n": 356,
+     "gaps": 0
+    },
+    "OIL": {
+     "first": 1853,
+     "last": 2005,
+     "n": 153,
+     "gaps": 0
+    }
+   },
+   "years_with_k_series": {
+    "1": [
+     356,
+     1650,
+     2005
+    ],
+    "5": [
+     356,
+     1650,
+     2005
+    ],
+    "10": [
+     333,
+     1673,
+     2005
+    ],
+    "15": [
+     224,
+     1782,
+     2005
+    ],
+    "20": [
+     166,
+     1840,
+     2005
+    ],
+    "30": [
+     0,
+     null,
+     null
+    ]
+   },
+   "repeats": {
+    "ALUMINUM": 0,
+    "BANANA": 0,
+    "BEEF": 0,
+    "COCOA": 0,
+    "COFFEE": 0,
+    "COPPER": 0,
+    "COTTON": 0,
+    "HIDE": 0,
+    "JUTE": 1,
+    "LAMB": 0,
+    "LEAD": 0,
+    "RICE": 0,
+    "SILVER": 1,
+    "SUGAR": 0,
+    "TEA": 0,
+    "TIN": 0,
+    "TOBACCO": 0,
+    "WHEAT": 0,
+    "WOOL": 0,
+    "ZINC": 0,
+    "PIG IRON": 0,
+    "COAL": 0,
+    "NICKEL": 0,
+    "GOLD": 0,
+    "OIL": 0
+   }
+  },
+  "jacks": {
+   "years": [
+    1850,
+    2025
+   ],
+   "series": {
+    "Beef": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Hides": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Lamb": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Pork": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Coal": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Natural gas": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Petroleum": {
+     "first": 1860,
+     "last": 2025,
+     "n": 166,
+     "gaps": 0
+    },
+    "Barley": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Corn": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Rice": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Rye": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Wheat": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Aluminum": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Chromium": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Copper": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Lead": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Manganese": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Nickel": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Steel": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Tin": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Zinc": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Bauxite": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Iron ore": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Phosphate": {
+     "first": 1880,
+     "last": 2025,
+     "n": 146,
+     "gaps": 0
+    },
+    "Potash": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Sulfur": {
+     "first": 1870,
+     "last": 2025,
+     "n": 156,
+     "gaps": 0
+    },
+    "Gold": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Platinum": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Silver": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Cocoa": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Coffee": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Cotton": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Cottonseed": {
+     "first": 1874,
+     "last": 2025,
+     "n": 152,
+     "gaps": 0
+    },
+    "Palm oil": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Peanuts": {
+     "first": 1870,
+     "last": 2025,
+     "n": 156,
+     "gaps": 0
+    },
+    "Rubber": {
+     "first": 1890,
+     "last": 2025,
+     "n": 136,
+     "gaps": 0
+    },
+    "Saw logs": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Soybeans": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Sugar": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Tea": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Tobacco": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    },
+    "Wool": {
+     "first": 1850,
+     "last": 2025,
+     "n": 176,
+     "gaps": 0
+    }
+   },
+   "years_with_k_series": {
+    "1": [
+     176,
+     1850,
+     2025
+    ],
+    "5": [
+     176,
+     1850,
+     2025
+    ],
+    "10": [
+     176,
+     1850,
+     2025
+    ],
+    "15": [
+     176,
+     1850,
+     2025
+    ],
+    "20": [
+     176,
+     1850,
+     2025
+    ],
+    "30": [
+     156,
+     1870,
+     2025
+    ]
+   },
+   "repeats": {
+    "Beef": 1,
+    "Hides": 2,
+    "Lamb": 2,
+    "Pork": 0,
+    "Coal": 3,
+    "Natural gas": 0,
+    "Petroleum": 0,
+    "Barley": 0,
+    "Corn": 0,
+    "Rice": 1,
+    "Rye": 0,
+    "Wheat": 0,
+    "Aluminum": 1,
+    "Chromium": 1,
+    "Copper": 0,
+    "Lead": 1,
+    "Manganese": 0,
+    "Nickel": 3,
+    "Steel": 4,
+    "Tin": 0,
+    "Zinc": 0,
+    "Bauxite": 0,
+    "Iron ore": 0,
+    "Phosphate": 0,
+    "Potash": 0,
+    "Sulfur": 1,
+    "Gold": 12,
+    "Platinum": 0,
+    "Silver": 3,
+    "Cocoa": 2,
+    "Coffee": 0,
+    "Cotton": 1,
+    "Cottonseed": 0,
+    "Palm oil": 2,
+    "Peanuts": 1,
+    "Rubber": 0,
+    "Saw logs": 1,
+    "Soybeans": 0,
+    "Sugar": 0,
+    "Tea": 0,
+    "Tobacco": 0,
+    "Wool": 0
+   }
+  },
+  "default_dose": {
+   "months": 1896,
+   "starts": 117,
+   "share_months_nonzero": 0.3924050632911392,
+   "max_trailing": 10,
+   "acf1": 0.9452930343728879,
+   "acf12": 0.3435164124746547
+  },
+  "jacks_indices": {
+   "years": [
+    1900,
+    2025
+   ],
+   "series": {
+    "(1975 shares)": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "(2019 shares)": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "(42 commodities)": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    }
+   },
+   "years_with_k_series": {
+    "1": [
+     126,
+     1900,
+     2025
+    ],
+    "5": [
+     0,
+     null,
+     null
+    ],
+    "10": [
+     0,
+     null,
+     null
+    ],
+    "15": [
+     0,
+     null,
+     null
+    ],
+    "20": [
+     0,
+     null,
+     null
+    ],
+    "30": [
+     0,
+     null,
+     null
+    ]
+   }
+  },
+  "jacks_sub-indices": {
+   "years": [
+    1900,
+    2025
+   ],
+   "series": {
+    "Commodities to be grown": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "Commodities in the ground": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    },
+    "In the ground, ex-energy": {
+     "first": 1900,
+     "last": 2025,
+     "n": 126,
+     "gaps": 0
+    }
+   },
+   "years_with_k_series": {
+    "1": [
+     126,
+     1900,
+     2025
+    ],
+    "5": [
+     0,
+     null,
+     null
+    ],
+    "10": [
+     0,
+     null,
+     null
+    ],
+    "15": [
+     0,
+     null,
+     null
+    ],
+    "20": [
+     0,
+     null,
+     null
+    ],
+    "30": [
+     0,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ "power": [
+  {
+   "design": "C4-all",
+   "note": "four-century, years with >= 10 series (1673) on, 1-year dose",
+   "periods": 332,
+   "ppy": 1,
+   "years": 332.0,
+   "markets": 25,
+   "rows": 6379,
+   "rho": 0.0,
+   "cg": 0.3,
+   "ratio": 2.4404497667669482,
+   "null_crit": 3.3235755784573495,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.061464080122704816,
+     "sim_z": 0.312,
+     "sim_own_crit": 0.281,
+     "gate_rule_b": 0.753,
+     "mean_t": 2.7300423762119643,
+     "analytic": 0.31718794038246145,
+     "analytic_own_crit": 0.27744600532281827
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12292816024540963,
+     "sim_z": 0.984,
+     "sim_own_crit": 0.98,
+     "gate_rule_b": 1.0,
+     "mean_t": 5.4554422685314865,
+     "analytic": 0.9880132365597531,
+     "analytic_own_crit": 0.9839307823631638
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.20488026707568274,
+     "sim_z": 1.0,
+     "sim_own_crit": 1.0,
+     "gate_rule_b": 1.0,
+     "mean_t": 9.089308791624186,
+     "analytic": 0.9999999982014162,
+     "analytic_own_crit": 0.9999999964142424
+    }
+   ]
+  },
+  {
+   "design": "C4-pre1877",
+   "note": "four-century before 1877 (before the futures-era commodity factor samples)",
+   "periods": 203,
+   "ppy": 1,
+   "years": 203.0,
+   "markets": 23,
+   "rows": 3202,
+   "rho": 0.0,
+   "cg": 0.3,
+   "ratio": 2.5613510473969363,
+   "null_crit": 3.322072289518219,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.05856284329024044,
+     "sim_z": 0.149,
+     "sim_own_crit": 0.129,
+     "gate_rule_b": 0.521,
+     "mean_t": 2.1086783912462956,
+     "analytic": 0.14196427261350797,
+     "analytic_own_crit": 0.11802824415100682
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.11712568658048088,
+     "sim_z": 0.805,
+     "sim_own_crit": 0.773,
+     "gate_rule_b": 0.985,
+     "mean_t": 4.242873773714554,
+     "analytic": 0.8567056970430615,
+     "analytic_own_crit": 0.8295199063138922
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.19520947763413482,
+     "sim_z": 1.0,
+     "sim_own_crit": 1.0,
+     "gate_rule_b": 1.0,
+     "mean_t": 7.088467617005566,
+     "analytic": 0.9999548346980983,
+     "analytic_own_crit": 0.9999281846943433
+    }
+   ]
+  },
+  {
+   "design": "C4-all-5y",
+   "note": "four-century, 5-year look-back dose",
+   "periods": 328,
+   "ppy": 1,
+   "years": 328.0,
+   "markets": 25,
+   "rows": 6279,
+   "rho": 0.8,
+   "cg": 0.3,
+   "ratio": 2.3553259628857117,
+   "null_crit": 3.377173714137448,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.06368545261405013,
+     "sim_z": 0.305,
+     "sim_own_crit": 0.25,
+     "gate_rule_b": 0.723,
+     "mean_t": 2.6725817365258417,
+     "analytic": 0.3113273767463455,
+     "analytic_own_crit": 0.2544478502513162
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12737090522810027,
+     "sim_z": 0.973,
+     "sim_own_crit": 0.958,
+     "gate_rule_b": 0.999,
+     "mean_t": 5.387221205628486,
+     "analytic": 0.9869434009920166,
+     "analytic_own_crit": 0.9801115066045498
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.2122848420468338,
+     "sim_z": 1.0,
+     "sim_own_crit": 1.0,
+     "gate_rule_b": 1.0,
+     "mean_t": 9.006740497765342,
+     "analytic": 0.9999999974925688,
+     "analytic_own_crit": 0.9999999931944791
+    }
+   ]
+  },
+  {
+   "design": "CJ-5y",
+   "note": "1850-2025 file, 5-year look-back dose",
+   "periods": 170,
+   "ppy": 1,
+   "years": 170.0,
+   "markets": 42,
+   "rows": 6546,
+   "rho": 0.8,
+   "cg": 0.3,
+   "ratio": 2.7410465069675896,
+   "null_crit": 3.348650957236854,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.05472362457868126,
+     "sim_z": 0.123,
+     "sim_own_crit": 0.107,
+     "gate_rule_b": 0.394,
+     "mean_t": 1.9376676311499432,
+     "analytic": 0.1051126453992588,
+     "analytic_own_crit": 0.08182649278885012
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.10944724915736252,
+     "sim_z": 0.721,
+     "sim_own_crit": 0.681,
+     "gate_rule_b": 0.933,
+     "mean_t": 3.895787641597346,
+     "analytic": 0.7589143303464412,
+     "analytic_own_crit": 0.7132384605207767
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.18241208192893754,
+     "sim_z": 0.999,
+     "sim_own_crit": 0.999,
+     "gate_rule_b": 1.0,
+     "mean_t": 6.50661432219388,
+     "analytic": 0.9995343452430475,
+     "analytic_own_crit": 0.9992392505657849
+    }
+   ]
+  },
+  {
+   "design": "C4-pre1877-skip",
+   "note": "four-century before 1877, dose = change two years back (one-year skip against annual averaging)",
+   "periods": 202,
+   "ppy": 1,
+   "years": 202.0,
+   "markets": 23,
+   "rows": 3179,
+   "rho": 0.0,
+   "cg": 0.3,
+   "ratio": 2.4292959484370567,
+   "null_crit": 3.3770008509005467,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.06174628500759899,
+     "sim_z": 0.143,
+     "sim_own_crit": 0.115,
+     "gate_rule_b": 0.531,
+     "mean_t": 2.1068060070988976,
+     "analytic": 0.1407833939594994,
+     "analytic_own_crit": 0.10654744370914937
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12349257001519798,
+     "sim_z": 0.822,
+     "sim_own_crit": 0.774,
+     "gate_rule_b": 0.983,
+     "mean_t": 4.2358679115434015,
+     "analytic": 0.8543088802256363,
+     "analytic_own_crit": 0.8124067789260814
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.20582095002532996,
+     "sim_z": 1.0,
+     "sim_own_crit": 1.0,
+     "gate_rule_b": 1.0,
+     "mean_t": 7.074617117469408,
+     "analytic": 0.9999514303177887,
+     "analytic_own_crit": 0.9999040068662726
+    }
+   ]
+  },
+  {
+   "design": "C4-pre1877-5y",
+   "note": "four-century before 1877, 5-year look-back dose",
+   "periods": 199,
+   "ppy": 1,
+   "years": 199.0,
+   "markets": 23,
+   "rows": 3110,
+   "rho": 0.8,
+   "cg": 0.3,
+   "ratio": 2.352111226305437,
+   "null_crit": 3.290238570885386,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.06377249439670908,
+     "sim_z": 0.165,
+     "sim_own_crit": 0.149,
+     "gate_rule_b": 0.537,
+     "mean_t": 2.1235874331039803,
+     "analytic": 0.1372635355420424,
+     "analytic_own_crit": 0.12015182197773883
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12754498879341816,
+     "sim_z": 0.803,
+     "sim_own_crit": 0.783,
+     "gate_rule_b": 0.982,
+     "mean_t": 4.246257622808367,
+     "analytic": 0.8469202692304683,
+     "analytic_own_crit": 0.8268479257986086
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.2125749813223636,
+     "sim_z": 1.0,
+     "sim_own_crit": 0.999,
+     "gate_rule_b": 1.0,
+     "mean_t": 7.076484542414213,
+     "analytic": 0.999939640416308,
+     "analytic_own_crit": 0.9999160998461918
+    }
+   ]
+  },
+  {
+   "design": "CJ-all",
+   "note": "1850-2025 file, outcomes 1851-2024 (2025 overlaps the held-out year)",
+   "periods": 174,
+   "ppy": 1,
+   "years": 174.0,
+   "markets": 42,
+   "rows": 6714,
+   "rho": 0.0,
+   "cg": 0.3,
+   "ratio": 2.6206543611800455,
+   "null_crit": 3.4461831848534583,
+   "null_draws": 100000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.05723761294963637,
+     "sim_z": 0.104,
+     "sim_own_crit": 0.07,
+     "gate_rule_b": 0.447,
+     "mean_t": 1.9433828536960298,
+     "analytic": 0.10933525616601908,
+     "analytic_own_crit": 0.07111361722553694
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.11447522589927274,
+     "sim_z": 0.735,
+     "sim_own_crit": 0.649,
+     "gate_rule_b": 0.963,
+     "mean_t": 3.9170782609046277,
+     "analytic": 0.7729402458662014,
+     "analytic_own_crit": 0.6953554918521068
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.19079204316545456,
+     "sim_z": 0.999,
+     "sim_own_crit": 0.999,
+     "gate_rule_b": 1.0,
+     "mean_t": 6.548672137182757,
+     "analytic": 0.9996463659086059,
+     "analytic_own_crit": 0.9991816049554916
+    }
+   ]
+  },
+  {
+   "design": "S-all",
+   "note": "sovereign panel 1822-1980, country has a priced bond this and last month",
+   "periods": 1900,
+   "ppy": 12,
+   "years": 158.33333333333334,
+   "markets": 54,
+   "rows": 52667,
+   "rho": 0.92,
+   "cg": 0.3,
+   "ratio": 2.422943820712425,
+   "null_crit": 3.2359603167417768,
+   "null_draws": 20000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.061908162590371185,
+     "sim_z": 0.091,
+     "sim_own_crit": 0.087,
+     "gate_rule_b": 0.429,
+     "mean_t": 1.8416286094236174,
+     "analytic": 0.09320929286039825,
+     "analytic_own_crit": 0.0887485356075633
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12381632518074237,
+     "sim_z": 0.692,
+     "sim_own_crit": 0.679,
+     "gate_rule_b": 0.957,
+     "mean_t": 3.7248385136161377,
+     "analytic": 0.7143745879955741,
+     "analytic_own_crit": 0.7050417031824336
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.20636054196790396,
+     "sim_z": 0.999,
+     "sim_own_crit": 0.999,
+     "gate_rule_b": 1.0,
+     "mean_t": 6.235785052539502,
+     "analytic": 0.9989747604467074,
+     "analytic_own_crit": 0.9988768281304405
+    }
+   ]
+  },
+  {
+   "design": "S-outsideP1",
+   "note": "sovereign, outside the P1-source years (1822-1868 and 1930-1980; gap rows dropped)",
+   "periods": 1170,
+   "ppy": 12,
+   "years": 97.5,
+   "markets": 51,
+   "rows": 27336,
+   "rho": 0.92,
+   "cg": 0.3,
+   "ratio": 2.3472321336589994,
+   "null_crit": 3.3207140563349427,
+   "null_draws": 20000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.06390505559676854,
+     "sim_z": 0.045,
+     "sim_own_crit": 0.029,
+     "gate_rule_b": 0.277,
+     "mean_t": 1.425850761286005,
+     "analytic": 0.04203217148501631,
+     "analytic_own_crit": 0.03291476073555322
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12781011119353708,
+     "sim_z": 0.373,
+     "sim_own_crit": 0.33,
+     "gate_rule_b": 0.809,
+     "mean_t": 2.9074240431310963,
+     "analytic": 0.4026691733193795,
+     "analytic_own_crit": 0.3600027631006326
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.21301685198922846,
+     "sim_z": 0.945,
+     "sim_own_crit": 0.929,
+     "gate_rule_b": 0.998,
+     "mean_t": 4.882855085591217,
+     "analytic": 0.9580415086654234,
+     "analytic_own_crit": 0.946995029166424
+    }
+   ]
+  },
+  {
+   "design": "S-1822-1868",
+   "note": "sovereign, 1822-1868 only",
+   "periods": 558,
+   "ppy": 12,
+   "years": 46.5,
+   "markets": 24,
+   "rows": 6874,
+   "rho": 0.92,
+   "cg": 0.3,
+   "ratio": 2.3409219815519284,
+   "null_crit": 3.4372173627811744,
+   "null_draws": 20000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.06407731704948004,
+     "sim_z": 0.022,
+     "sim_own_crit": 0.012,
+     "gate_rule_b": 0.162,
+     "mean_t": 1.0522299895226197,
+     "analytic": 0.01441353644614135,
+     "analytic_own_crit": 0.007881575208469938
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.12815463409896008,
+     "sim_z": 0.148,
+     "sim_own_crit": 0.101,
+     "gate_rule_b": 0.495,
+     "mean_t": 2.0725553157681196,
+     "analytic": 0.12241887833346077,
+     "analytic_own_crit": 0.0820384285781196
+    },
+    {
+     "pooled_ir": 0.5,
+     "per_market_ir": 0.21359105683160015,
+     "sim_z": 0.582,
+     "sim_own_crit": 0.499,
+     "gate_rule_b": 0.873,
+     "mean_t": 3.432989084095453,
+     "analytic": 0.5795875766075669,
+     "analytic_own_crit": 0.48896190246758636
+    }
+   ]
+  },
+  {
+   "design": "S-1930-1980",
+   "note": "sovereign, 1930-1980 only",
+   "periods": 612,
+   "ppy": 12,
+   "years": 51.0,
+   "markets": 50,
+   "rows": 20462,
+   "rho": 0.92,
+   "cg": 0.3,
+   "ratio": 2.8974648596114005,
+   "null_crit": 3.392646912945063,
+   "null_draws": 20000,
+   "draws": 1000,
+   "per_ir": [
+    {
+     "pooled_ir": 0.15,
+     "per_market_ir": 0.051769394028170386,
+     "sim_z": 0.025,
+     "sim_own_crit": 0.017,
+     "gate_rule_b": 0.176,
+     "mean_t": 1.0591166465005535,
+     "analytic": 0.016278971605764636,
+     "analytic_own_crit": 0.010131752585245679
+    },
+    {
+     "pooled_ir": 0.3,
+     "per_market_ir": 0.10353878805634077,
+     "sim_z": 0.151,
+     "sim_own_crit": 0.125,
+     "gate_rule_b": 0.555,
+     "mean_t": 2.1293479607266788,
+     "analytic": 0.14314890945855308,
+     "analytic_own_crit": 0.10560989140328608
+    },
+    {
+     "pooled_ir": 0.49999999999999994,
+     "per_market_ir": 0.17256464676056796,
+     "sim_z": 0.618,
+     "sim_own_crit": 0.563,
+     "gate_rule_b": 0.928,
+     "mean_t": 3.5563230463615128,
+     "analytic": 0.6413267137866571,
+     "analytic_own_crit": 0.5706649393203193
+    }
+   ]
+  }
+ ]
+}
