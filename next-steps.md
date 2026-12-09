@@ -857,11 +857,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   row, no gate, no count change; SUMMARY wording proposed in the record (lead decides).
   - Follow-ups: DEEPER decompose k (overlap, persistence, market differences; bears on tally-4's DK-lag caveat); WIDER the
     same per-market reading for the bond six.
+- DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
+  dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
+  Lead's ruling 2026-12-09: `fsr-tone-xc` counts under W105 (re-test rule); PARKED until a separate data lane (30-35 central-bank
+  hosts, about 2,000 PDFs) and a power guard against every earlier W105-mechanism gate. `flu-xc` PARKED until the CoS reads the
+  international surveillance database's terms (CoS item); counting call (new vs W30) at its step 1. Re-tests W31 via cloud cover and
+  W123 via GDELT: not queued (W31's F1 filter and W18's power; W123 already killed by R123). No card, no gate, counts unchanged.
+- DONE 2026-12-09 turnover-xc-2 (PR #534; card first d83e1d0e; record `research/turnover-xc-2.md`): TX1 (gate W127) FAILS. Market-wide liquidity premium (lead: NEW mechanism): WDI turnover ratio as first published, ln minus own trailing 5-year mean, as-known year-demeaned, against the next-year JKP USD excess return, 84 markets, 1,170 rows, return years 1999-2022: b -1.72 % a year per SD, DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4. +1 mechanism, +1 gate (149 / 131, bar 0.000671). Under-powered at IR 0.15 (stated on the card).
+  - Gate id W127 given by the lead at review (tries row, gate-null row and "Count after W127" note filled in). No follow-ups needed.
 - DONE top-share-xc-2 (PR #535; `research/top-share-xc-2.md`): top 1% income share (WID) on country-years the 2017
   Toda-Walsh panel did not use; step A power 0.826 at IR 0.30 (N_eff 223, dose only) passed the lead's 0.60 rule; TS1
   FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
-  premium" (+1 mechanism, +1 gate: 149 / 131, bar 0.000671). Gate id: W-new (lead assigns); three ledger tests fail
-  until the id is set. Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
+  premium" (+1 mechanism, +1 gate: 150 / 132 after W127, bar 0.10 / 150 = 0.000667). Gate id W128 given by
+  the lead at review (tries row, gate-null row, "Count after W128" note filled in). Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
@@ -967,6 +975,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   3 noncore-xc (W99's; 0.44), 4 policy-rate-xc (BIS, fed-hiking's; 0.36), 5-7 bond-supply-xc, crisis-premium-xc,
   oil-diffusion-xc (0.05-0.15). Follow-ups: lead rules condition 3 and each counting; BIS full policy-rate
   fetch (about 40 banks) would roughly double rank 4's N_eff. No gate, one note row.
+
+- DONE register-redact-2 (runner + register tooling + guard test, PR #507; `research/register-redact-2.md`,
+  DECISIONS 2026-12-09): stage 2 of `ledger.REDACTED_KEYS` (hashes only, `src/grimstrade/redactions.py`): 63
+  keys on 65 register rows that match a private guard name case-insensitively (62 in `paper-trail`'s research
+  record, 1 not yet: register row `bd6d8f6e5c07ccbe-1`). Chain main -> this -> this: 8, 63, 0 replaced; N, N_eff,
+  pick bar, Sharpes identical. Guard test: research keys and both logs matched case-insensitively, the register
+  checked from line 1 (it is sorted by time at regeneration, so a fixed start line can be overtaken); line 5817
+  was a pre-guard row (in the register when the guard was set), not a late insert.
+  - TIMING: the regenerated register was committed after the 2026-12-09 06:58Z run; merge before the next
+    run (else main's code reads 63 ids from the branch as new keys: +63 record lines, see the record).
+  - Lead's call: 36 lines in 16 files hit only when the non-English case words are folded (possibly
+    lower-case private series codes): a names pass, then fold everywhere.
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
   folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
   or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
@@ -3362,6 +3382,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CoS: WID licence and Chinn-Ito licence (both not yet ruled; details in the private lane file), the tier of the host of Jones's data (names Claude agents, partial Disallow); the Toda-Walsh working paper's host is Tier 1 (owner by hand).
   - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
   - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
+
+- DONE 2026-12-09 tally-r114 (PR #528; record `research/tally-r114.md`; card first): R114 now reproduces exactly (per-calendar adapter, all 40 calendars to 2e-15) and enters the equity family by tally-7's rules, but changes no reading: power at r 1% 14.2%, below R117's at every r, and bound to R117 / R111 (and across calendars W39 / R53), so every Frechet minimum is unchanged. tally-8 and tally-9 readings move by exactly 0; SUMMARY's numbers stand. No gate, no count change.
+  - DEEPER: R117 and W115 (z-within-country designs) on the per-calendar adapter (`tallyr114.Rescaled`), one yardstick for the R114 / R117 pair; R117 sets the J3 minimum.
+  - tally-10-joint: include R114 in the joint simulation (under a joint null it is no longer dominated by a minimum).
 
 ## Lane queue (each from `main`)
 

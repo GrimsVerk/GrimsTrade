@@ -214,3 +214,5 @@ sets, filters or controls.
 +1 mechanism ("wealth-share heterogeneity premium"), +1 gate (TS1, "W-new (lead assigns)"),
 whatever it finds: 149 mechanisms, 131 gates, bar 0.10 / 149 = 0.000671 after it. One try row in
 `research/tries.md` (eleven cells). Record: `research/top-share-xc-2.md`.
+
+_Mapping note (review, after the result; the card above is unchanged): the lead gave the gate id W128 for "W-new" and counted it as a NEW mechanism, "wealth-share heterogeneity premium" (+1 mechanism, +1 gate), as the card said; after W127 (#534) the counts are 150 mechanisms / 132 gates, bar 0.10 / 150 = 0.000667._
