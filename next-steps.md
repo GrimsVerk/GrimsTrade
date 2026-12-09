@@ -850,6 +850,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ci-speed-3 (PR #569; `research/ci-speed-3.md`): the open-audit hook costs 0.11 s per session (left as is). The
+  session's one research-tally reading was mostly re-parsing the same rows of ~565 branch versions of `research/tries.md`;
+  `research_memo` now reads it under `parse_once` (tests/conftest.py: per-line memos, identical rows applied once, order
+  kept; exact, tested on a scratch repo and on the real checkout). One reading 10.8 s -> 5.3 s CPU; passed counts equal
+  (+1 new test). Register bound not done (not provably equal). Follow-up DEEPER: the same rules inside `ledger`
+  (runner change: review + dry run) would halve each of the daily run's nine readings.
+- DONE 2026-12-09 ideas-hunt-9 (PR #579; records only, counts unchanged): on the pooled-IR guard (CoS R1, #575) t is about IR x sqrt(years)
+  whatever the frequency, so daily, weekly and event designs gain nothing from more periods; a design needs about 155 years (171 at a null
+  critical value of 3.40). Only the open UK monthly series (BoE millennium, 1709-2017, on disk) clear it with margin; four re-tests of dead
+  mechanisms (guard floor 0.70 binds): xtsmom-uk-long 0.95 (unseen span unverified), short-rate-uk-long 0.90 (under fed-hiking,
+  lead's ruling; unseen part 0.60), credit-spread-uk-long 0.72 (fails at c 3.40), consol-slope-long 0.80 (F2). Record
+  `research/ideas-hunt-9.md`. Follow-ups: step-1 lane for xtsmom-uk-long (F1 accepted; read Geczy and Samonov for the unseen span, then
+  dose-only power with #575's helper); step-1 for short-rate-uk-long (splice months and the usury cap of the short rate).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
@@ -885,6 +898,17 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   reading. Implied IR 0.22 (95% upper 0.38, below the 0.53 four components at the tally IR95 0.249 would give).
   WIDER (low value, lead's call): a pre-registered combination on future years is not worth a card now (power far below 0.70 on
   about 18 markets x 5 years). DEEPER (optional): add the EC confidence doses (W114 / R114 / W117) on a European frame.
+- DONE tax-wedge-xc-1 step 1 (PR #562; `research/tax-wedge-xc-1-step1.md`, card `research/cards/tax-wedge-xc-1.md`):
+  ideas-hunt-7 rank 3 on the Tax Foundation corporate rate dataset (open: CC BY-NC 4.0 by its copyright notice; eight
+  editions 2019-2026 via the GitHub API). Dose side only, no return read: 90 JKP markets, three-year rate change,
+  N_eff 640 whole panel / 378 untouched leg (return years 1984-2002 and 2019-2024), power 0.31 / 0.99 at IR 0.15 / 0.30
+  on the untouched leg (event-count check 0.18 / 0.92). Weak theory: a corporate rate is not Sialm's investor-level wedge;
+  the card tests a corporate-tax risk wedge (b > 0); Wang and Macy (2021) point the other way. Prior about 4%.
+  - Step 1b: per-row scale 0.918 / 0.9995 at IR 0.15 / 0.30 (superseded). Pooled per-year portfolio scale (CoS
+    ruling): 0.043 / 0.109 at pooled IR 0.15 / 0.30 (2,000 draws), simulated null critical value 4.81 (SD t 1.30).
+    STOPPED at step 1: no TW1 gate, W131 not used by this lane, counts unchanged.
+  - CoS confirmed the Tax Foundation dataset open for non-commercial, no-republication use. WIDER: OECD
+    dividend-income rate (hand download) for the combined wedge, only with a design that has pooled-scale power.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
@@ -907,6 +931,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   0.965 at IR 0.15 per row; bar met; null size about 1% at t >= 3.211 (DK t oversized on 22 years, SD 1.27).
   NEW accepted by the lead (CoS may still rule re-test; same bar); gate W129 reserved. Next: a fresh review merges #557;
   the go for step 2 (gate W129 = CX1, card unchanged) waits for power-calib-1.
+- DONE p1-stale-ownvol-1 (DEEPER, PR #571; `research/p1-stale-ownvol-1.md`): stale-price check of the P1 equity
+  index (London equities 1869-1926, private dataset P1), then own-vol if the index passed the card's smoothness line.
+  Robust index (only pairs with the month's high above its low at both ends; keeps 0.96 of group-months, 19 groups):
+  segment lag-1 acf median +0.200 against +0.231 unfiltered (Delta -0.015, card's "moves" needs -0.05): the smoothness
+  is not mainly stale prices; line +0.15 not met, so own-vol (part 2) was NOT run (power would be 0.21 at +0.022).
+  The timing verdict moves toward timing: robust primary "Holds, timing beyond autocorrelation" (d 20%, 13 clusters,
+  G_cl +0.269, p_null_cl 0.001 / 0.001) against the unfiltered control's "lower exposure" (d 25%, p_cl 0.093 / 0.105);
+  post hoc at the same rung the filter still raises G_cl by about +0.045, through re-clustering (more, shorter
+  clusters), not a larger gap in shared falls (mean change there -0.034). Construction-dependent, one data set
+  scored about 16 ways. SUMMARY P1 stock line replaced by the lead's ruling (this PR).
+  Counts unchanged (no gate, no mechanism).
+  - DEEPER: #456's joint (calendar-month) resampling null on the robust index.
+  - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
+  - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
+  - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
