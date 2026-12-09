@@ -1,6 +1,6 @@
 """eu-1 data: European-listed UCITS ETFs/ETCs, EUR rates, US twins in EUR. Stdlib only.
 
-    uv run python -I research/lib/eu1_data.py fetch   # public Yahoo chart + ECB rate CSV
+    uv run python -I research/lib/eu1_data.py fetch   # refused: P0 host and Tier 1 ECB host
     uv run python -I research/lib/eu1_data.py build   # parse the saved files into research/data
 
 `fetch` saves the raw responses under `<cache root>/eu-1/raw-<UTC date>/` (cache root from the
@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # for p0held under python -I
 RESEARCH = ROOT / "research"
 DATA = RESEARCH / "data"
 CONFIG = RESEARCH / "macro.local.json"
@@ -65,6 +66,12 @@ ECB_URL = (
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
     "?format=csvdata&startPeriod=1999-01-01"
 )
+# The ECB data API host is Tier 1 (its robots.txt names Claude agents): `fetch-fx` and `fetch`
+# refuse (research/lib/tier1.py). A newer rate needs the owner's hand download.
+ECB_HAND = (
+    "the daily USD per EUR reference rate as SDMX csvdata (columns TIME_PERIOD, OBS_VALUE), "
+    "saved as <cache root>/eu-1/raw-<YYYY-MM-DD>/ecb/USD-EUR.csv, then `eu1_data.py build`."
+)
 
 
 def cache_root() -> Path:
@@ -72,6 +79,11 @@ def cache_root() -> Path:
 
 
 def get(url: str) -> bytes:
+    from p0held import refuse as refuse_p0  # p0-held-copy-1: no request to the old price host
+    from tier1 import refuse as refuse_tier1  # guards-2: no request to a Tier 1 host
+
+    refuse_p0(url)
+    refuse_tier1(url, ECB_HAND)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(5):
         try:
@@ -87,6 +99,17 @@ def get(url: str) -> bytes:
 
 
 def fetch(fx_only: bool = False) -> None:
+    if not fx_only:
+        # p0-held-copy-1: refuse before any folder, request or stamp, so that no empty
+        # raw-<date> folder can shadow the cached one in `newest_raw()`.
+        from p0held import refuse_rebuild
+
+        refuse_rebuild()
+    # guards-2: both modes end with the ECB rate, from a Tier 1 host: refuse before any folder,
+    # request or stamp (the same reason as above).
+    from tier1 import refuse_fetch
+
+    refuse_fetch(ECB_URL, ECB_HAND)
     now = datetime.now(UTC)
     out = cache_root() / "eu-1" / f"raw-{now:%Y-%m-%d}"
     (out / "yahoo").mkdir(parents=True, exist_ok=True)
@@ -240,7 +263,7 @@ def build() -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "fetch-fx":  # the ECB rate alone, into today's raw folder
+    if sys.argv[1] == "fetch-fx":  # the ECB rate alone: refused (Tier 1 host, tier1.py)
         fetch(fx_only=True)
     else:
         {"fetch": fetch, "build": build}[sys.argv[1]]()

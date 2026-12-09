@@ -48,7 +48,7 @@ at its native frequency, by source period where a record names one:
    stale-checks-1 (c), and after), plus the spot aggregate if the file has it.
 8. **datahub gold monthly**: 1833-1970 and 1971-2025-10.
 9. **data-long-3 panel** (`long_x_build.panel()` as pooled-2 scored it, plus raw inputs): US
-   bond returns rebuilt from month-end DGS (UST2/5/10/30) and from GS10 (UST10-avg); GOV10 of 9
+   bond returns rebuilt from month-end DGS (UST2/5/10/30) and from H.15 RIFLGFCY10_N.M (UST10-avg); GOV10 of 9
    countries (publisher A monthly averages); FX of 9 currencies (month-end H.10 spot; EUR before 1999 =
    monthly-average mark); 12 BLS PPI indices (mid-month point prices); WTI monthly average and
    daily WTI.
@@ -97,7 +97,7 @@ and also on month-end levels. A period needs 24 changes (annual: 20) to be class
    ref_t) (the series follows the reference: trailing averaging or stale prices). CI 1.96/sqrt(n).
    Pairs fixed now: Shiller P and Cowles era vs Schwert Dow (1885-1925); Shiller P vs French
    market (1926-07..); US railroad stock price index, smoothed (P15 b) vs Schwert Dow and vs Shiller; GB publisher D vs BoE share index; datahub
-   gold vs GLD month-end (2004-12..); GS10-based UST10-avg vs month-end UST10; publisher A share price
+   gold vs GLD month-end (2004-12..); H.15 RIFLGFCY10_N.M-based UST10-avg vs month-end UST10; publisher A share price
    averages vs French country month-end returns (same country); AQR commodities vs PPI all
    commodities (1913-..); JST US `eq_capgain` vs Shiller December-to-December; JST GB vs BoE
    December-to-December; Norges Bank stocks (annual Dec-Dec) vs JST NO; Yahoo `^GSPC` month-end

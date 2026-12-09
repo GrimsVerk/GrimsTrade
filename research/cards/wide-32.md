@@ -10,7 +10,7 @@ replication **R51** fixed below.
 
 - P8's robots.txt and P8's robots.txt (read 2026-12-02;
   P8's vintage CSV and `/series` are allowed; crawl delays 1 s and 2 s).
-- P8's vintage series page for `REVOLSL` (revolving consumer credit owned and securitized, G.19,
+- P8's vintage series page for `G.19 DTCTLR.M` (revolving consumer credit owned and securitized, G.19,
   seasonally adjusted, monthly from 1968-01): **the real-time period starts 1996-12-06**; the
   units changed from millions to billions of dollars on 2025-02-06.
 - One test request of P8's vintage CSV with three vintage dates in one call (1996-12-06,
@@ -41,7 +41,7 @@ placebo family uses earlier doses only.
 
 ## Data (keyless) and dating
 
-- **P8 vintage `REVOLSL` vintages** (P8's host, several vintage
+- **P8 vintage `G.19 DTCTLR.M` vintages** (P8's host, several vintage
   dates per request, at least 2 s apart). For each decision month e from **1996-12** to
   **2025-10**, the vintage v(e) is the series as known on the **last calendar day of e**.
   L(e) = the last observation month in v(e) (G.19 publishes month L about five weeks after it

@@ -57,8 +57,8 @@ with a lag). If so, dropping the stock slots in those spells cuts risk more than
 ## Data
 
 - Prices: the six assets, the 8 other ETFs, the four indexes, as every run (train only).
-- Bond signal: the 10-year Treasury constant-maturity yield, P8 `DGS10` (from 1962), the
-  cached snapshot (`<cache_root>/<P8>/api/latest/DGS10/`), cut at 2025-11-10. Turned into the
+- Bond signal: the 10-year Treasury constant-maturity yield, P8 `H.15 RIFLGFCY10_N.B` (from 1962), the
+  cached snapshot (`<cache_root>/<P8>/api/latest/H.15 RIFLGFCY10_N.B/`), cut at 2025-11-10. Turned into the
   return of a 10-year par bond exactly as wide-1 step 4 did (`wide1_yields.bond`): each day,
   -duration x change in yield + yield x days / 365; days across a gap of more than 10 days
   count as 0. The bond's 12-month return is the sum of those returns over the last 365

@@ -41,7 +41,7 @@ independent stock-index data show S +0.013, and an effect of slow-1's size (0.16
 caught four times in five. Not sure about a crypto-only effect: 33 quarters, a handful of
 dollar-up spells, all in one era. A small true effect of 0.10 could still hide in the 1971-1999
 set about half the time. The 4-week rows say the same (`before` -0.013; `markets` +0.036, p
-0.17). One robustness check (the Fed's `DTWEXM` index) was dropped, see Disclosures; it could
+0.17). One robustness check (the Fed's `H.10 major-currencies dollar index (P8 copy)` index) was dropped, see Disclosures; it could
 not change the verdict.
 
 **Not done.** The post-hoc reading listed in Status (leave-one-year-out, dollar-up spells) was
@@ -78,7 +78,7 @@ transformation.
 
 **Why DXY and not the Fed's index.** It is the series the screen used, so the input is the same
 variable and not a cousin of it, and the same file reaches back to 1971. The Fed's broad index
-(`DTWEXBGS`) only starts in 2006; the Fed's older major-currencies index (`DTWEXM`, 1973-2019)
+(`H.10 JRXWTFB_N.B`) only starts in 2006; the Fed's older major-currencies index (`H.10 major-currencies dollar index (P8 copy)`, 1973-2019)
 is discontinued and not in the cache. Both are used as robustness checks only (below). DXY is the
 dollar against six rich-country currencies (euro 58%, yen 14%, pound 12%): it says little about
 emerging-market currencies. Its values before March 1973 are a back-calculation over the last
@@ -207,9 +207,9 @@ the screen already counted. Outcomes, named now:
   1. `coins` on the protocol's six other coins (LTC, XRP, BCH, ETC, XLM, DASH; gym bars and
      opens, slow-1's target exactly) instead of the Coin Metrics book.
   2. `before` from 1974 only (the dollar floats; no back-calculated index values).
-  3. `before` with the Fed's major-currencies index (`DTWEXM`) in place of DXY, if P8's
+  3. `before` with the Fed's major-currencies index (`H.10 major-currencies dollar index (P8 copy)`) in place of DXY, if P8's
      keyless download serves it (to `<cache_root>/downloads/usd-1/`); dropped and said if not.
-  4. `markets` and `coins` with the Fed's broad index (`DTWEXBGS`, from 2006). For both Fed
+  4. `markets` and `coins` with the Fed's broad index (`H.10 JRXWTFB_N.B`, from 2006). For both Fed
      series a value counts as public 7 days after its date (the H.10 release was weekly).
   5. The left-outs, shown only: IEF, LQD, and the S&P 500 index from 2000.
 
@@ -253,7 +253,7 @@ under `<cache_root>/derived/usd-1/`.
   dressing a script up as a browser to get past a server that had just refused it is not a
   "keyless public download". Nothing was downloaded; nothing was tried after that. The check
   that Yahoo's early DXY values are sound therefore rests on row 2 (`before` from 1974) and on
-  the file having about 250 closes in every year from 1971. Getting `DTWEXM` properly (the
+  the file having about 250 closes in every year from 1971. Getting `H.10 major-currencies dollar index (P8 copy)` properly (the
   Fed's own H.10 download page, or the P8 API with the owner's key) is listed for the owner.
 - Details the card left open, fixed in the code before the run: p is the share of rotations
   with S at least as large (slow-1's convention, no +1); `coins` gets the pooled walk-forward

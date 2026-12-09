@@ -7,6 +7,7 @@ named folders next to them (e.g. `yahoo-1d/combo2-spgsci`), which sort after the
 
 from __future__ import annotations
 
+import functools
 import re
 from pathlib import Path
 
@@ -14,18 +15,48 @@ from grimstrade import privdata
 
 
 def p8path(rel: str) -> str:
-    """`rel` with P8's cache folder names filled in from the private registry: `<P8V>` ->
-    `[P8] vintage_dir` (vintage copies), `<P8>` -> `[P8] dir` (latest copies). The P8 copies are
-    kept, not used for new work (p8-exit-1); only their old readers and checkers resolve them.
-    Without a private registry (CI, another machine) `rel` comes back unchanged, so a read of a
-    P8 copy then fails on the `<P8>` path while code that never touches the cache still runs."""
-    if "<P8" not in rel:
-        return rel
+    """`rel` with P8's cache names filled in from the private registry: `<P8V>` ->
+    `[P8] vintage_dir` (vintage copies), `<P8>` -> `[P8] dir` (latest copies), and every public
+    series key in it (an open publisher's own code, e.g. 'H.15 RIFLGFCY10_N.B') -> P8's own id
+    (`[P8.ids]`; labels-3: the copies' file and folder names are P8's ids, public text and code
+    name the publisher's code). The P8 copies are kept, not used for new work (p8-exit-1); only
+    their old readers and checkers resolve them. Without a private registry (CI, another machine)
+    `rel` comes back unchanged, so a read of a P8 copy then fails on the `<P8>` path while code
+    that never touches the cache still runs."""
     try:
         vdir, ldir = privdata.text("P8", "vintage_dir"), privdata.text("P8", "dir")
     except privdata.PrivateDataError:
         return rel
+    ids, keys = _p8_ids()
+    if keys is not None:
+        rel = keys.sub(lambda m: ids[m.group(0)], rel)
     return rel.replace("<P8V>", vdir).replace("<P8>", ldir)
+
+
+@functools.cache
+def _p8_ids() -> tuple[dict[str, str], re.Pattern[str] | None]:
+    try:
+        ids = {str(k): str(v) for k, v in privdata.value("P8", "ids").items()}
+    except privdata.PrivateDataError:
+        return {}, None
+    alt = "|".join(re.escape(k) for k in sorted(ids, key=len, reverse=True))
+    return ids, re.compile(alt) if ids else None
+
+
+def p8_key(p8id: str) -> str:
+    """The public key of the series whose P8 copy is named `p8id` (the reverse of `p8_id`), for
+    lists built from the copies' file names. Other names, and every name without the registry,
+    come back unchanged."""
+    ids = _p8_ids()[0]
+    return next((k for k, v in ids.items() if v == p8id), p8id)
+
+
+def p8_id(key: str) -> str:
+    """P8's own id of the series with public key `key` (the publisher named and its own code,
+    e.g. 'H.15 RIFLGFCY10_N.B', 'BLS CUSR0000SA0'), from the private registry (`[P8.ids]`): the
+    file names, folder names and column headers of the retired P8 copies (labels-3). A key
+    without an entry, and every key without the registry, comes back unchanged."""
+    return _p8_ids()[0].get(key, key)
 
 
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -63,8 +94,8 @@ COINMETRICS_PIN = "coinmetrics/full/2026-11-13"  # Coin Metrics community pages 
 TREASURY_DTS_PIN = "treasury/dts-2026-11-18"  # Daily Treasury Statement pages
 TREASURY_CURVE_PIN = "treasury/2026-11-12"  # daily par yield curve, one CSV a year
 ECB_PIN = "ecb-2026-11-18"  # ECB yield-curve files read by eu-8
-P8_DGS10_PIN = p8path(
-    "<P8>/api/latest/DGS10/2026-11-13.json"
+P8_UST10Y_PIN = p8path(
+    "<P8>/api/latest/H.15 RIFLGFCY10_N.B/2026-11-13.json"
 )  # one P8 file read as pinned (wide-53)
 FRENCH_GSY_PIN = "french-gsy/2026-11-18"  # extra daily French files fetched by gsy
 # A lane's own dated folder is named once in that lane's module. When other lanes read it too, it
@@ -184,10 +215,11 @@ def p15_file(label: str) -> str:
 def p8_copy(label: str, **fmt: str) -> str:
     """P8's series id of a private publisher's series held as a P8 copy, labelled
     '... (P10 a, P8 copy)', from the private registry (`[P8] copies`, `{c}`-style fields filled
-    from `fmt`). A string without a P8-copy tag comes back unchanged."""
+    from `fmt`). A string without a P8-copy tag is a public key of an open publisher's series and
+    comes back as `p8_id(label)` (labels-3)."""
     t = _tag(label)
     if not t or not t[2]:
-        return label
+        return p8_id(label)
     key = f"{t[0]} {t[1]}".strip()
     return str(privdata.value("P8", "copies")[key]).format(**fmt)
 

@@ -25,7 +25,7 @@ About six hiking phases since 1994: very few independent tests.
 
 ## Rule (fixed)
 
-Fed funds rate = 30-day mean of the daily effective rate (`DFF`). Hostile when it is more than
+Fed funds rate = 30-day mean of the daily effective rate (`H.15 RIFSPFF_N.D`). Hostile when it is more than
 0.25 points above its level 182 days earlier.
 
 ## Variants (all that will be run)

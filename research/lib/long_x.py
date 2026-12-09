@@ -150,16 +150,16 @@ def bond_returns(
 
 # P8 H.10 id -> (currency, True if quoted as foreign units per USD)
 FX_QUOTE: dict[str, tuple[str, bool]] = {
-    "DEXJPUS": ("JPY", True),
-    "DEXUSUK": ("GBP", False),
-    "DEXSZUS": ("CHF", True),
-    "DEXCAUS": ("CAD", True),
-    "DEXGEUS": ("DEM", True),
-    "DEXUSEU": ("EUR", False),
-    "DEXUSAL": ("AUD", False),
-    "DEXUSNZ": ("NZD", False),
-    "DEXSDUS": ("SEK", True),
-    "DEXNOUS": ("NOK", True),
+    "H.10 RXI_N.B.JA": ("JPY", True),
+    "H.10 RXI$US_N.B.UK": ("GBP", False),
+    "H.10 RXI_N.B.SZ": ("CHF", True),
+    "H.10 RXI_N.B.CA": ("CAD", True),
+    "H.10 daily German mark rate (P8 copy)": ("DEM", True),
+    "H.10 RXI$US_N.B.EU": ("EUR", False),
+    "H.10 RXI$US_N.B.AL": ("AUD", False),
+    "H.10 RXI$US_N.B.NZ": ("NZD", False),
+    "H.10 RXI_N.B.SD": ("SEK", True),
+    "H.10 RXI_N.B.NO": ("NOK", True),
 }
 
 

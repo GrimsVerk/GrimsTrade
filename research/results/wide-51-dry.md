@@ -1,11 +1,11 @@
 # wide-51 dry run (W82, W83): no outcome statistic
 
 ## W82
-French months 1926-07 .. 2025-10; UNRATE vintages from 1960-03-15
+French months 1926-07 .. 2025-10; BLS LNS14000000 vintages from 1960-03-15
 trend-negative months in 1960-02 .. 2025-06: 176 in 24 spells; share of all months 0.22
 dose months from the first vintage (placebo shifts only): 133; lag m - L on as-known months: {0: 787, 1: 1}
 corr(U, c12) on gate rows -0.474
-smoothing screen (UNRATE latest vintage 1948-2025, first differences): n 932, acf1 +0.04, acf2 -0.04, VR(6) 1.01, zero share 0.24, class stale (2)
+smoothing screen (BLS LNS14000000 latest vintage 1948-2025, first differences): n 932, acf1 +0.04, acf2 -0.04, VR(6) 1.01, zero share 0.24, class stale (2)
 dose 1949-01 .. 2025-09: 921 months, contiguous True; SD 0.778; on gate rows mean +0.231, SD 0.681
 lag-1 acf 0.862; |end - start| / SD 0.48; surrogate family phase; gating True
 gate rows 176 (1960-03 .. 2023-02); all 40 shifts defined True
@@ -14,9 +14,9 @@ regime, cut 2009-01-01: W82 regime check: dose post-2008 shift +0.06 SD, outcome
 regime, cut 1984-01-01: W82 regime check: dose from 1984-01-01 shift -0.10 SD, outcome -0.00 SD, r_break +0.000; favours b > 0, predicted b < 0: no flag. (shown)
 
 ## W83
-INDPRO vintages from 1927-01-26; first-vintage months 0; lag counts {0: 1175, 1: 10}
+G.17 IP.B50001.S vintages from 1927-01-26; first-vintage months 0; lag counts {0: 1175, 1: 10}
 corr(G, rv12) on gate rows -0.202
-smoothing screen (INDPRO latest vintage 1919-2025, log changes): n 1281, acf1 +0.49, acf2 +0.19, VR(6) 2.14, zero share 0.02, class smoothed (1c 3a)
+smoothing screen (G.17 IP.B50001.S latest vintage 1919-2025, log changes): n 1281, acf1 +0.49, acf2 +0.19, VR(6) 2.14, zero share 0.02, class smoothed (1c 3a)
 dose 1927-01 .. 2025-09: 1185 months, contiguous True; SD 9.917; on gate rows mean +2.547, SD 7.349
 lag-1 acf 0.953; |end - start| / SD 0.09; surrogate family phase; gating True
 gate rows 1020 (1940-07 .. 2025-06); all 40 shifts defined True

@@ -203,19 +203,19 @@ def oil_shock() -> Callable[[date], bool]:
         hit = (a > 0 and x >= 1.5 * a) or (b > 0 and x >= 2 * b)
         return 1.0 if hit else 0.0
 
-    return sticky(macro.market_feature(macro.market_records("DCOILWTICO"), shock), 182)
+    return sticky(macro.market_feature(macro.market_records("EIA RWTC"), shock), 182)
 
 
 def y10_change(rise: float = 0.75) -> Callable[[date], bool]:
     def chg(obs: list[date], vals: list[float], i: int) -> float:
         return vals[i] - _price_before(obs, vals, i, 91)
 
-    step = macro.market_feature(macro.market_records("DGS10"), chg)
+    step = macro.market_feature(macro.market_records("H.15 RIFLGFCY10_N.B"), chg)
     return lambda d: step.at(d) > rise
 
 
 def y10_level(level: float) -> Callable[[date], bool]:
-    step = macro.market_feature(macro.market_records("DGS10"), macro.last_value)
+    step = macro.market_feature(macro.market_records("H.15 RIFLGFCY10_N.B"), macro.last_value)
     return lambda d: step.at(d) > level
 
 

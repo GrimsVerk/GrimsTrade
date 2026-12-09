@@ -23,7 +23,7 @@
 
 - 1. horizon 3 months, NW 4: b -0.0009, t -0.44, n 606
 - 2. no controls: b -0.0012, t -1.42, n 608
-- 3. DGS10 alone as dose: b -0.0004, t -0.51, n 608
+- 3. H.15 RIFLGFCY10_N.B alone as dose: b -0.0004, t -0.51, n 608
 - 4. inflation alone as dose (predicted b < 0): b -0.0001, t -0.11, n 608
 - 5. rows 1975-1999: b -0.0014, t -1.00, n 300; rows 2000-2025: b +0.0023, t +1.98, n 308
 - 6. without 1979-01 .. 1982-12: b -0.0003, t -0.49, n 560

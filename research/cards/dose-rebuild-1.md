@@ -14,7 +14,7 @@ a new gate"), eleven cells, no vertical bar.
   Philadelphia Fed Real-Time Data Set's capacity-utilisation vintages (open; never P8). P8 fed
   only shown cells 9 (today's manufacturing utilisation) and 10 (today's total-industry
   utilisation). wide-50 ran in the cloud: none of its inputs is on this machine.
-- **W90 `hoard-cost`** (wide-55, `research/lib/wide55.py`): dose = DGS10 (H.15, already from the
+- **W90 `hoard-cost`** (wide-55, `research/lib/wide55.py`): dose = H.15 RIFLGFCY10_N.B (H.15, already from the
   Board since p8-resource-1, equal on every day) minus CPI y/y from the **P8 vintages** of
   CPI-U SA (`macro.vintage_records`).
 - **W100 `noncore-funding`** (wide-60, `research/lib/wide60.py`): dose from **P8's today's H.8
@@ -27,7 +27,7 @@ a new gate"), eleven cells, no vertical bar.
 - W81: Philadelphia Fed RTDS `cumMvMd.xlsx` (capacity utilisation, manufacturing, monthly
   vintages), fetched fresh (host already used; robots.txt re-read 2026-12-08: only `/api/`,
   error and search pages disallowed; RTDS ruled free and open, 2026-12-08); cells 9 and 10 from
-  the Board's G.17 package (`fed-ddp/g17-2026-12-08`, `p8sub` ids CUMFNS and TCU). Ken French's
+  the Board's G.17 package (`fed-ddp/g17-2026-12-08`, `p8sub` ids G.17 CAPUTL.B00004.S and G.17 CAPUTL.B50001.S). Ken French's
   factor files: the cloud pin `french/2026-12-07` is not on this machine; the two monthly and
   daily factor zips are fetched fresh (Tuck host already used) and the desktop pin
   `french/2026-11-12` is run beside them (shown).

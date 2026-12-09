@@ -1,10 +1,12 @@
 """Lane wide-49: fetch the inputs of gate W80 `output-variability` into the cache (cloud run).
 
 - Ken French's monthly and daily factor files -> `french/2026-12-07/` (the outcome).
-- P8 `INDPRO`, today's series -> `wide-49/<P8>/2026-12-07/INDPRO.csv` (shown cell 7).
-- P8 vintage `INDPRO`, one vintage per month-end 1927-01 .. 2024-10, twelve a request ->
+- P8 `G.17 IP.B50001.S`, today's series -> `wide-49/<P8>/2026-12-07/G.17 IP.B50001.S.csv` (shown
+cell 7).
+- P8 vintage `G.17 IP.B50001.S`, one vintage per month-end 1927-01 .. 2024-10, twelve a request ->
   `wide-49/<P8V>/2026-12-07/` (the dose, as known).
-- P8 vintage `REVOLSL`, wide-32's vintage dates -> `wide-49/<P8V>-revolsl/2026-12-07/` (only to
+- P8 vintage `G.19 DTCTLR.M`, wide-32's vintage dates -> `wide-49/<P8V>-revolsl/2026-12-07/` (only
+to
   reproduce W51's published gate t from re-fetched data before the gate).
 
 robots.txt of the three hosts read 2026-12-07 (crawl delays 1 s P8, 2 s P8 vintage kept). P8
@@ -26,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import p8path  # noqa: E402
+from snaps import p8_id, p8path  # noqa: E402
 from wide27 import mi  # noqa: E402
 
 from grimstrade.cache import cache_root, write_once  # noqa: E402
@@ -41,10 +43,10 @@ FRENCH_FILES = (
     "F-F_Research_Data_Factors_CSV.zip",
     "F-F_Research_Data_Factors_daily_CSV.zip",
 )
-P8_URL = "https://p8.invalid/graph.csv?id=INDPRO"
+P8_URL = "https://p8.invalid/graph.csv?id=G.17 IP.B50001.S"
 P8V_URL = "https://p8.invalid/vintages.csv?id={ids}&vintage_date={dates}"
 BATCH = 12  # P8 vintage CSV returns at most 12 series per request (wide-32)
-FIRST_E = mi(1927, 1)  # first month-end with an INDPRO vintage
+FIRST_E = mi(1927, 1)  # first month-end with an G.17 IP.B50001.S vintage
 LAST_E = mi(2024, 10)  # vintage of the last gate row (m = 2024-09)
 
 
@@ -72,10 +74,10 @@ def _curl(url: str) -> bytes:  # pragma: no cover - network
 
 def _vintages(root: Path, folder: str, sid: str, dates: list[str]) -> None:  # pragma: no cover
     for chunk in batches(dates):
-        rel = f"{folder}/{sid}_{chunk[0]}_{chunk[-1]}.csv"
+        rel = p8path(f"{folder}/{sid}_{chunk[0]}_{chunk[-1]}.csv")
         if (root / rel).exists():
             continue
-        url = P8V_URL.format(ids=",".join([sid] * len(chunk)), dates=",".join(chunk))
+        url = P8V_URL.format(ids=",".join([p8_id(sid)] * len(chunk)), dates=",".join(chunk))
         data = _curl(url)
         if not data.startswith(b"observation_date"):
             raise SystemExit(f"{rel}: unexpected answer {data[:80]!r}")
@@ -95,12 +97,12 @@ def main() -> None:  # pragma: no cover - network
             write_once(root, rel, _curl(url), url)
             print(rel, (root / rel).stat().st_size, flush=True)
             time.sleep(1)
-    rel = f"{P8_DIR}/INDPRO.csv"
+    rel = f"{P8_DIR}/G.17 IP.B50001.S.csv"
     if not (root / rel).exists():
         write_once(root, rel, _curl(P8_URL), P8_URL)
         print(rel, (root / rel).stat().st_size, flush=True)
     _vintages(root, REVOLSL_DIR, wide32.SID, wide32.vintage_dates())
-    _vintages(root, P8V_DIR, "INDPRO", vintage_dates())
+    _vintages(root, P8V_DIR, "G.17 IP.B50001.S", vintage_dates())
 
 
 if __name__ == "__main__":

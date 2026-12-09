@@ -2,7 +2,8 @@
 research/cards/wide-31.md and research/cards/wide-31b.md).
 
 W48: does the US market earn less in the twelve months after fast real inventory growth? Dose:
-yoy log growth of BEA real manufacturing and trade inventories (P8 INVCMRMTSPL) minus its mean
+yoy log growth of BEA real manufacturing and trade inventories (P8 BEA real manufacturing and trade
+inventories (P8 copy)) minus its mean
 over the previous 60 months. Row m enters at the end of m+3; outcome French Mkt-RF m+4 .. m+15.
 
 W49: does it earn less after a wave of new commercial banks? Dose: ln(1 + twelve-month count of
@@ -43,7 +44,9 @@ from wide30 import detrend, reindex  # noqa: E402
 
 RESULTS = HERE.parent / "results"
 DRY = bool(os.environ.get("DRY"))
-INVENTORY = p8path("wide-31/<P8>/2026-12-02/INVCMRMTSPL.csv")
+INVENTORY = p8path(
+    "wide-31/<P8>/2026-12-02/BEA real manufacturing and trade inventories (P8 copy).csv"
+)
 FDIC_DIR = "wide-31/fdic/2026-12-02"
 FACTORS = f"{FRENCH_PIN}/F-F_Research_Data_Factors_CSV.zip"
 DAILY = f"{FRENCH_PIN}/F-F_Research_Data_Factors_daily_CSV.zip"
@@ -150,7 +153,10 @@ def main(gate: str) -> None:  # pragma: no cover - needs the cache
         rows_card = (mi(1991, 1), mi(2024, 7))
         rep_card = (mi(1973, 1), mi(1989, 12))
         inv = parse_p8((root / INVENTORY).read_text())
-        src = f"INVCMRMTSPL months {ym(min(inv))} .. {ym(max(inv))}: {len(inv)}"
+        src = (
+            "BEA real manufacturing and trade inventories (P8 copy) months "
+            f"{ym(min(inv))} .. {ym(max(inv))}: {len(inv)}"
+        )
         base = w48_dose(inv)
         alt["Quarterly-growth dose ln I(m) - ln I(m-3), detrended"] = reindex(w48_dose(inv, 3), lag)
         drop_card = (mi(2008, 1), mi(2009, 12))

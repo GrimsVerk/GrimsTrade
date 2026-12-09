@@ -112,6 +112,12 @@ Single process, numpy only, light (< 1 GB). About 10 x 200 x 81 regressions per 
 
 (Filled in after the runs.)
 
+Status (summary-30, 2026-12-08, ledger-consistency-1 finding 11, appended by the lead's call at
+#466): this lane was cut off on 2026-11-19 (commit 27c93472) after W25 only; its result is
+`research/results/gate-power-w25.md`, and `research/results/gate-power.md` was never written. The
+per-gate table for the other gates is the job of lane `gate-power-2` (card
+`research/cards/gate-power-2.md` on its branch, PR #489, running, not on `main`).
+
 ## Status (2026-12-08, lane gate-power-2)
 
 This lane was cut off on 2026-11-19 after W25 (`results/gate-power-w25.md`); the other gates were

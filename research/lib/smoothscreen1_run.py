@@ -489,7 +489,7 @@ def load_aqr(root: Path) -> list[Item]:
                 "price",
                 lev,
                 [("1877-1912", ym(1877, 3), ym(1912, 12)), ("1913-", ym(1913, 1), LAST_YM)],
-                [("PPI|PPIACO all commodities|M", True)] if "xcess" in lab else [],
+                [("PPI|BLS WPU00000000 all commodities|M", True)] if "xcess" in lab else [],
             )
         )
     return out
@@ -536,11 +536,11 @@ def load_long_x(root: Path) -> list[Item]:
             )
         )
     # raw inputs: PPI all commodities as a level (reference for AQR), daily WTI
-    ppi = lx.consecutive(lb.p8v("PPIACO"))
+    ppi = lx.consecutive(lb.p8v("BLS WPU00000000"))
     out.append(
         Item(
             "PPI",
-            "PPIACO all commodities",
+            "BLS WPU00000000 all commodities",
             "M",
             "price",
             {ym(d.year, d.month): v for d, v in ppi},
@@ -548,10 +548,10 @@ def load_long_x(root: Path) -> list[Item]:
             note="BLS mid-month point price",
         )
     )
-    w = lb.p8v("DCOILWTICO")
+    w = lb.p8v("EIA RWTC")
     days, vals = [d for d, _ in w], [v for _, v in w]
-    out.append(daily_item("P8 vintage", "DCOILWTICO WTI daily", days, vals))
-    for sid in ("DGS10", "DEXJPUS", "DEXUSUK"):
+    out.append(daily_item("P8 vintage", "EIA RWTC WTI daily", days, vals))
+    for sid in ("H.15 RIFLGFCY10_N.B", "H.10 RXI_N.B.JA", "H.10 RXI$US_N.B.UK"):
         s = lb.p8v(sid)
         out.append(
             Item(

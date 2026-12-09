@@ -84,8 +84,8 @@ size that would matter.
 ## Assumptions (noted, not tuned)
 
 - Commodities have no carry (the futures basis is not in the cached data; the card's GLD rule
-  would rank only vol). Treasury carry uses cached `DGS2`/`DGS10` (IEI interpolated, IEF and TLT
-  share `DGS10`). Equity and currency carry = trailing distribution yield minus the bill.
+  would rank only vol). Treasury carry uses cached `H.15 RIFLGFCY02_N.B`/`H.15 RIFLGFCY10_N.B` (IEI interpolated, IEF and TLT
+  share `H.15 RIFLGFCY10_N.B`). Equity and currency carry = trailing distribution yield minus the bill.
 - QQQ left out (as in ls-trend-1's wide set). Placebo B is 2,000 random within-class relabels.
 - The equity class qualifies from 1997 (country funds' first year), Treasuries from 2003,
   currencies from 2007, commodities from 2008.
