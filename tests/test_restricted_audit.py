@@ -1,9 +1,13 @@
 """The open audit widened to P0, P2 and the key files (restricted-audit-2, DECISIONS 2026-12-09).
 
 The hook of p8-audit-ci (research/lib/p8audit.py) now also refuses:
-- P0 paths (held, frozen, reproduction only) unless GRIMSTRADE_P0_REPRODUCE names a gate recorded
-  before the ruling or a lane that read the held versions;
-- P2 row files and what is built from them, and the key and salt files: no flag opens them.
+- P0 paths (held, frozen, reproduction only) unless GRIMSTRADE_P0_REPRODUCE names a gate or
+  replication run before the ruling or a lane that read the held versions; runner-written P0 copies
+  only for a replay or reconciliation of that run;
+- P10 paths (held, frozen, reproduction only) unless GRIMSTRADE_P10_REPRODUCE names a gate or lane
+  that read P10 before its ruling;
+- P2 row files and what is built from them, copies of unknown writer, and the key and salt files:
+  no flag opens them.
 Offline: synthetic paths under a temporary root, so this runs in CI (no cache, no registry).
 """
 
@@ -24,12 +28,14 @@ REPO = Path(__file__).resolve().parents[1]
 LIB = REPO / "research" / "lib"
 P0 = "GRIMSTRADE_P0_REPRODUCE"
 P8 = "GRIMSTRADE_P8_REPRODUCE"
+P10 = "GRIMSTRADE_P10_REPRODUCE"
 
 
 @pytest.fixture(autouse=True)
 def _no_flags(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv(P0, raising=False)
     monkeypatch.delenv(P8, raising=False)
+    monkeypatch.delenv(P10, raising=False)
 
 
 def _write(path: Path, data: bytes = b"x") -> Path:
@@ -44,7 +50,6 @@ def _write(path: Path, data: bytes = b"x") -> Path:
     [
         "p0-held/2026-11-13T0138Z/adj/SPY.csv",
         "p0-held/manifest.jsonl",
-        "actions-cache-rescue/intraday-1-1/store/etf-1h/SPY.csv",
     ],
 )
 def test_p0_paths_open_only_for_a_record_before_the_ruling(
@@ -52,7 +57,7 @@ def test_p0_paths_open_only_for_a_record_before_the_ruling(
 ) -> None:
     f = _write(tmp_path / rel)
     with p8audit.watching(tmp_path), p8audit.expected() as got:
-        for flag in (None, "W112", "R200", "W0", "new-lane", ""):
+        for flag in (None, "W112", "R200", "W0", "W42", "R89", "runner-faults-2", "new-lane", ""):
             if flag is None:
                 monkeypatch.delenv(P0, raising=False)
             else:
@@ -67,7 +72,7 @@ def test_p0_paths_open_only_for_a_record_before_the_ruling(
         for flag in ("W27", "W112, W111", "R36", "ideas-1", "eu-3"):
             monkeypatch.setenv(P0, flag)
             assert f.read_bytes() == b"x"
-    assert len(got) == 7
+    assert len(got) == 10
     assert all(g.endswith("(P0)") and g.startswith("<P0 ") for g in got)
 
 
@@ -199,19 +204,21 @@ def test_old_lane_copies_of_the_bars_are_p0(p8audit: ModuleType) -> None:
 def test_one_table_and_the_names_it_relies_on(p8audit: ModuleType) -> None:
     from grimstrade import desktop
 
-    assert set(p8audit.SOURCES) == {"P8", "P0", "P2", "keys"}
+    assert set(p8audit.SOURCES) == {"P8", "P0", "P10", "P2", "keys"}
     assert p8audit.SOURCES["P2"].flag is None and p8audit.SOURCES["keys"].flag is None
     assert p8audit.ORIGINS["private-ledger"][0] == "P2"
     assert desktop.LEDGER_DIR == "private-ledger"
     assert '"derived" / "micro-1"' in (LIB / "micro1_days.py").read_text()
     s = p8audit._snaps
-    assert s.P0_REPRODUCE_ENV == P0
-    assert [
-        g for g in ("W1", "W111", "R111", "W112", "R112", "W0", "W", "x1") if s.p0_allowed(g)
-    ] == [
-        "W1",
-        "W111",
-        "R111",
+    assert s.P0_REPRODUCE_ENV == P0 and s.P10_REPRODUCE_ENV == P10
+    names = ("W1", "W111", "R111", "W112", "R112", "W0", "W", "x1", "W42", "W94", "R89", "R93")
+    assert [g for g in names if s.p0_allowed(g)] == ["W1", "W111", "R111"]
+    assert len(s.P0_RECORDS) == 106 + 10 and not s.P0_RECORDS & s.P0_UNUSED
+    assert not [g for g in (*s.P0_RECORDS, *s.P0_LANES) if s.p0_allowed(g, "runner")]
+    assert all(s.p0_allowed(g, "runner") and not s.p0_allowed(g) for g in s.P0_RUNNER_RECORDS)
+    assert [g for g in ("W93", "insure-3", "W94", "W27", "R93") if s.p10_allowed(g)] == [
+        "W93",
+        "insure-3",
     ]
 
 
@@ -233,3 +240,138 @@ def test_lane_run_refuses_p0_without_the_flag(tmp_path: Path) -> None:
     assert "1 restricted path(s) refused: <P0 old lane copy> (P0)" in out.stderr
     out = _run(tmp_path, "W27")
     assert (out.returncode, out.stdout.strip()) == (0, "FileNotFoundError")
+
+
+RESCUE = "actions-cache-rescue/intraday-1-1"
+
+
+@pytest.mark.parametrize(
+    ("rel", "label"),
+    [
+        ("reconcile-x/pt/data/bars/SPY.csv", "<P0 runner copy>"),
+        ("reconcile-x/pt/data/rates.csv", "<P0 runner copy>"),
+        ("reconcile-x/pt/data/revisions.jsonl", "<P0 runner copy>"),
+        ("faults-x/intraday/etf-1h/GLD.csv", "<P0 ETF hours>"),
+        (f"{RESCUE}/store/etf-1h/SPY.csv", "<P0 ETF hours>"),
+        (f"{RESCUE}/store/revisions.jsonl", "<P0 ETF hours>"),
+        (f"{RESCUE}/_rescue/store.tar.enc", "<P0 ETF hours>"),
+        ("held-x/s/data-exit-2-dry/C2-desktop/data/bars/TLT.csv", "<P0 runner copy>"),
+    ],
+)
+def test_runner_written_p0_opens_only_for_a_replay_of_that_run(
+    rel: str, label: str, tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ETF and index bars, rates and revisions written by the daily runner or copied from
+    paper-trail (CoS ruling 2026-12-09 23:25 UTC): a gate's or held lane's flag does not open them,
+    only a replay or reconciliation of that run does."""
+    f = _write(tmp_path / rel)
+    with p8audit.watching(tmp_path), p8audit.expected() as got:
+        for flag in (None, "W27", "R111", "ideas-1", "eu-3", "replay-x"):
+            if flag is None:
+                monkeypatch.delenv(P0, raising=False)
+            else:
+                monkeypatch.setenv(P0, flag)
+            with pytest.raises(p8audit.P0AuditError) as err:
+                f.read_bytes()
+            assert "P0_RUNNER_RECORDS" in str(err.value) and str(tmp_path) not in str(err.value)
+        for flag in ("runner-faults-2", "W27 reconcile-reuse-1", "review-444", "data-exit-2"):
+            monkeypatch.setenv(P0, flag)
+            assert f.read_bytes() == b"x"
+    assert got == [f"{label} (P0)"] * 6
+
+
+@pytest.mark.parametrize(
+    "rel",
+    [
+        "reconcile-x/pt/data/bars/BTC.csv",
+        "reconcile-x/pt/data/bars/ETH.csv",
+        "reconcile-x/pt/data/sources.jsonl",
+        "reconcile-x/pt/ledger/2026-11.jsonl",
+        f"{RESCUE}/store/crypto-1h/BTC-USD.csv",
+        f"{RESCUE}/store/funding/PF_XBTUSD.csv",
+        f"{RESCUE}/_rescue/MANIFEST.txt",
+        "held-x/s/data-exit-1-dry/private/data/bars/ETH.csv",
+        "held-x/s/data-exit-1-dry/sideA/crypto-1h/BTC-USD.csv",
+    ],
+)
+def test_coin_bars_and_metadata_beside_runner_copies_stay_open(
+    rel: str, tmp_path: Path, p8audit: ModuleType
+) -> None:
+    f = _write(tmp_path / rel)
+    with p8audit.watching(tmp_path), p8audit.expected() as got:
+        assert f.read_bytes() == b"x"
+    assert got == []
+
+
+@pytest.mark.parametrize(
+    "rel",
+    [
+        "research-data-held/s/data-exit-1-dry/private/data/bars/SPY.csv",
+        "research-data-held/s/data-exit-1-rev/private/data/revisions.jsonl",
+        "intraday-desktop/crypto-1h/BTC-USD.csv",
+    ],
+)
+def test_unknown_writer_and_desktop_store_are_p2(
+    rel: str, tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A copy whose writer is not established, and the desktop's hourly store: P2, no flag."""
+    f = _write(tmp_path / rel)
+    monkeypatch.setenv(P0, "W27 runner-faults-2 reconcile-reuse-1 data-exit-2")
+    monkeypatch.setenv(P10, "W93")
+    with (
+        p8audit.watching(tmp_path),
+        p8audit.expected() as got,
+        pytest.raises(p8audit.P2AuditError) as err,
+    ):
+        f.read_bytes()
+    assert "No flag opens it" in str(err.value) and "SPY" not in str(err.value)
+    assert len(got) == 1 and got[0].endswith("(P2)")
+
+
+@pytest.mark.parametrize(
+    "rel", ["actions-cache-rescue/_keys-intraday-1-1/priv.pem", f"{RESCUE}/_rescue/aes.key.enc"]
+)
+def test_rescued_key_material_never_opens(
+    rel: str, tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    f = _write(tmp_path / rel, b"-----BEGIN")
+    monkeypatch.setenv(P0, "runner-faults-2")
+    with (
+        p8audit.watching(tmp_path),
+        p8audit.expected() as got,
+        pytest.raises(p8audit.KeyFileAuditError),
+    ):
+        f.read_bytes()
+    assert got == ["<key or salt file> (keys)"]
+
+
+def test_p10_opens_only_for_a_record_that_read_it(
+    tmp_path: Path, p8audit: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """P10's snapshot folders and its lane sub-folder (synthetic names: CI has no registry)."""
+    origin = ("P10", "<P10 held files>")
+    snap = _write(tmp_path / "p10x" / "2026-11-12" / "A.csv")
+    lane = _write(tmp_path / "insure-x" / "raw-2026-11-24" / "p10y" / "B.csv")
+    other = _write(tmp_path / "insure-x" / "raw-2026-11-24" / "open" / "B.csv")
+    with (
+        p8audit.watching(tmp_path, {"p10x": origin}, {"p10y": origin}),
+        p8audit.expected() as got,
+    ):
+        for flag in (None, "W27", "W94", "R93", "new-lane"):
+            if flag is None:
+                monkeypatch.delenv(P10, raising=False)
+            else:
+                monkeypatch.setenv(P10, flag)
+            for f in (snap, lane):
+                with pytest.raises(p8audit.P10AuditError) as err:
+                    f.read_bytes()
+                assert str(tmp_path) not in str(err.value)
+        monkeypatch.delenv(P10)
+        monkeypatch.setenv(P0, "W93")  # the P0 flag does not open P10
+        with pytest.raises(p8audit.P10AuditError):
+            os.listdir(lane.parent)
+        assert other.read_bytes() == b"x"
+        for flag in ("W93", "insure-3", "W1 survey-6"):
+            monkeypatch.setenv(P10, flag)
+            assert snap.read_bytes() == lane.read_bytes() == b"x"
+    assert got == ["<P10 held files> (P10)"] * 11

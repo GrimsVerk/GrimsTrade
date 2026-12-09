@@ -9,10 +9,11 @@ symbols instead of six (main red since 2026-11-26).
 
 Every session also runs under the open audit for restricted sources (research/lib/p8audit.py;
 p8-audit-ci, widened by restricted-audit-2): a test that opens or lists a P8-origin path without
-GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it, a P0 path without GRIMSTRADE_P0_REPRODUCE
-naming a record allowed for it, or any P2 row file or key file (no flag opens those) fails, even
-when the code swallows the error. CI included (it has no cache: the hook then watches only the
-`<P8` placeholder paths and the roots a test adds).
+GRIMSTRADE_P8_REPRODUCE naming a gate allowed for it, a P0 or P10 path without
+GRIMSTRADE_P0_REPRODUCE or GRIMSTRADE_P10_REPRODUCE naming a record allowed for it, or any P2 row
+file or key file (no flag opens those) fails, even when the code swallows the error. CI
+included (it has no cache: the hook then watches only the `<P8` placeholder paths and the roots
+a test adds).
 """
 
 import hashlib
@@ -65,8 +66,8 @@ def p8_open_audit() -> Iterator[None]:
     if new:
         del P8AUDIT.refused[n:]
         pytest.fail(
-            "opened restricted paths (P8, P0, P2 or key files) without a reproduction flag that "
-            "allows them (p8-audit-ci, restricted-audit-2): " + "; ".join(new),
+            "opened restricted paths (P8, P0, P10, P2 or key files) without a reproduction flag "
+            "that allows them (p8-audit-ci, restricted-audit-2): " + "; ".join(new),
             pytrace=False,
         )
 

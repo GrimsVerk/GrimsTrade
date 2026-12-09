@@ -1,5 +1,5 @@
 """The open audit for restricted sources (p8-audit-ci; widened to P0, P2 and the key files by
-restricted-audit-2, DECISIONS 2026-12-09).
+restricted-audit-2, DECISIONS 2026-12-09; P10 by the CoS ruling of 2026-12-09 23:20 UTC).
 
 `snaps.p8_guard` refuses a P8-origin read at the reader that calls it. This module is the
 backstop for every restricted source whose rule code can enforce: a `sys.addaudithook` hook that
@@ -11,13 +11,24 @@ the cache root), `snaps.p8_origin` (P8) and a few absolute paths (`install`):
 - P8 (retired, reproduction only): `GRIMSTRADE_P8_REPRODUCE` naming a gate allowed for the
   path (`snaps.p8_allowed`), as before.
 - P0 (held, frozen, reproduction only): the held copy `<cache root>/p0-held/`, the in-place
-  folders its manifest marks "held in place", the ETF hours in the rescued intraday stores, and
-  a worktree's old `research/data/{bars,adj}/`; `GRIMSTRADE_P0_REPRODUCE` naming a gate recorded
-  before the ruling or a lane that read the held versions (`snaps.p0_allowed`).
+  folders its manifest marks "held in place", and a worktree's old `research/data/{bars,adj}/`
+  open only when `GRIMSTRADE_P0_REPRODUCE` names a gate or replication run before the ruling or a
+  lane that read the held versions (`snaps.P0_RECORDS`, `P0_LANES`); what the daily runner wrote
+  (the ETF and index bars, rates and revisions of a trail copy, the intraday ETF hours and their
+  archives) opens only for a replay or reconciliation of that run (`snaps.P0_RUNNER_RECORDS`).
+  A name opens every path of its kind: the flag is not bound to one gate's files or version.
+- P10 (held, frozen, reproduction only): its snapshot folders and its lane sub-folders (private
+  registry `[P10]`); `GRIMSTRADE_P10_REPRODUCE` naming a record that read P10 before its ruling
+  (`snaps.P10_RECORDS`).
 - P2 (plain code only; no agent reads P2 rows): its row folder (private registry `[P2]
-  minute_base`), the desktop's private ledger, and the table built from P2 rows; no flag at all.
+  minute_base`), the desktop's private ledger and hourly store, the table built from P2 rows, and
+  copies whose writer is not established; no flag at all.
 - Key files (the market-data key, its endpoint config, the private-mode salt; local.toml
-  `[marketdata]`, `[private]`, and `~/.config/grimstrade/`): no flag at all.
+  `[marketdata]`, `[private]`, `~/.config/grimstrade/`, and the key material rescued with the
+  GitHub cache entries): no flag at all.
+
+Paths are classified by the code that wrote them (CoS ruling 2026-12-09 23:25 UTC), not by folder
+alone: coin bars beside a runner copy stay open.
 
 Every refusal is also recorded in `refused`, so a caller that swallows the error still fails the
 test (tests/conftest.py checks the record after each test and at session end).
@@ -78,6 +89,10 @@ class P2AuditError(RestrictedAuditError):
     """A P2 row file (plain code only) was opened or listed by a test or a lane run."""
 
 
+class P10AuditError(RestrictedAuditError):
+    """A P10 path (held, frozen, reproduction only) was opened or listed outside a reproduction."""
+
+
 class KeyFileAuditError(RestrictedAuditError):
     """A key or salt file was opened by a test or a lane run."""
 
@@ -110,10 +125,18 @@ SOURCES: dict[str, Source] = {
     "P0": Source(
         P0AuditError,
         lambda s: str(s.P0_REPRODUCE_ENV),
-        lambda s, why, named: any(s.p0_allowed(n) for n in named),
+        lambda s, why, named: any(s.p0_allowed(n, why) for n in named),
         "open-audit (restricted-audit-2): P0 path {shown} opened outside a reproduction; P0 is "
         "held, frozen, reproduction only (never a new test, gate, feature or re-score). Set "
         "{flag} to {need} only to re-run it and check its recorded number.",
+    ),
+    "P10": Source(
+        P10AuditError,
+        lambda s: str(s.P10_REPRODUCE_ENV),
+        lambda s, why, named: any(s.p10_allowed(n) for n in named),
+        "open-audit (restricted-audit-2): P10 path {shown} opened outside a reproduction; P10 is "
+        "held, frozen, reproduction only (never a new test, feature or reading). Set {flag} to "
+        "{need} only to re-run it and check its recorded number.",
     ),
     "P2": Source(
         P2AuditError,
@@ -134,19 +157,53 @@ SOURCES: dict[str, Source] = {
 }
 # Folders under the cache root of a restricted origin (other than P8's, which `snaps.p8_origin`
 # names): relative folder -> (source, label shown instead of the path). The private registry's P2
-# row folder and the P0 manifest's in-place folders are added at install (`_load_origins`).
+# row folder, P10's folders and the P0 manifest's in-place folders are added at install.
 ORIGINS: dict[str, tuple[str, str]] = {
     "p0-held": ("P0", "<P0 held copy>"),
     "private-ledger": ("P2", "<private ledger>"),  # grimstrade.desktop.LEDGER_DIR
     "derived/micro-1": ("P2", "<table built from P2 rows>"),  # micro1_days.py's daily table
+    # the desktop's hourly store (grimstrade.desktop, `intraday`): written by a desktop job that
+    # holds the private feed's key; P2 by the CoS ruling of 2026-12-09 23:25 UTC
+    "intraday-desktop": ("P2", "<desktop hourly store>"),
 }
-# Patterns under the cache root: the ETF hours of the old price host in the intraday stores
-# rescued from GitHub's cache (the runner's `etf-1h/` series, intraday.py).
+# Labels of P0 paths written by the daily runner (kind "runner" in `snaps.p0_allowed`): only a
+# replay or reconciliation of a recorded run opens them, never a gate's flag.
+RUNNER_LABELS = frozenset(("<P0 runner copy>", "<P0 ETF hours>"))
+# The live coins (grimstrade.data.UNIVERSE, kind crypto): open exchange data wherever stored.
+COINS = ("BTC", "ETH")
+_NOT_COIN = r"(?!(?:" + "|".join(COINS) + r")\.csv$)"
+# Patterns under the cache root, by the code that wrote the file (CoS ruling 2026-12-09 23:25 UTC),
+# first match wins:
 PATTERNS: tuple[tuple[re.Pattern[str], str, str], ...] = (
+    # key material rescued with the GitHub cache entries: the key pair and the wrapped AES key
+    (re.compile(r"^actions-cache-rescue/_keys-[^/]+(?:/|$)"), "keys", "<key or salt file>"),
+    (re.compile(r"^actions-cache-rescue/[^/]+/_rescue/aes[^/]*$"), "keys", "<key or salt file>"),
+    # copies whose writer is not established (a private-mode dry run of lane data-exit-1; private
+    # custody note): P2 until established, except their coin bars
     (
-        re.compile(r"^actions-cache-rescue/[^/]+/store/etf-1h(?:/|$)"),
+        re.compile(
+            r"^research-data-held/[^/]+/data-exit-1-(?:dry|rev)/private/data/"
+            r"(?:bars/" + _NOT_COIN + r"[^/]+|revisions\.jsonl|rates\.csv)$"
+        ),
+        "P2",
+        "<copy of unknown writer>",
+    ),
+    # the runner's intraday ETF hours (intraday.py, `etf-1h/`; fetched from the old price host),
+    # wherever a store was copied (rescued GitHub caches, a lane's runs), and the runner's
+    # revisions log beside them (stored and new ETF hour values) and the archives holding both
+    (re.compile(r"(?:^|/)etf-1h(?:/|$)"), "P0", "<P0 ETF hours>"),
+    (re.compile(r"(?:^|/)store/revisions\.jsonl$"), "P0", "<P0 ETF hours>"),
+    (
+        re.compile(r"^actions-cache-rescue/[^/]+/_rescue/store\.tar(?:\.enc)?$"),
         "P0",
-        "<P0 rescued ETF hours>",
+        "<P0 ETF hours>",
+    ),
+    # a copy of the runner's record (paper-trail or a replay of it): its ETF and index bars, the
+    # bill rates and the revisions log; the coin bars stay open
+    (
+        re.compile(r"(?:^|/)data/(?:bars/" + _NOT_COIN + r"[^/]+|rates\.csv|revisions\.jsonl)$"),
+        "P0",
+        "<P0 runner copy>",
     ),
 )
 P0_MANIFEST = "p0-held/manifest.jsonl"
@@ -159,6 +216,7 @@ _abs: dict[str, tuple[str, str]] = {}  # absolute watched prefix (ends in os.sep
 _abs_files: dict[str, tuple[str, str]] = {}  # absolute watched file -> origin
 _watch: tuple[str, ...] = ()  # every prefix the fast test checks
 _origins: dict[str, tuple[str, str]] = dict(ORIGINS)
+_segments: dict[str, tuple[str, str]] = {}  # folder name -> origin, wherever it is under a root
 _installed = False
 _local = threading.local()
 _snaps: ModuleType | None = None
@@ -221,6 +279,29 @@ def _p2_folders() -> dict[str, tuple[str, str]]:
     except snaps.privdata.PrivateDataError:
         return {}
     return {os.path.normpath(base): ("P2", "<P2 rows>")} if base else {}
+
+
+def _p10_folders() -> tuple[dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
+    """P10's folders from the private registry: the folders holding its pinned index and ratio
+    snapshots (`[P10] index_dir`, `ratio_dir`: every dated snapshot beside them too), and the
+    sub-folder name its files have inside a lane's own raw folder (`lane_folder`), P10 wherever it
+    appears under the root. None without the registry."""
+    snaps = _snaps
+    assert snaps is not None
+    origin = ("P10", "<P10 held files>")
+    folders: dict[str, tuple[str, str]] = {}
+    names: dict[str, tuple[str, str]] = {}
+    for key in ("index_dir", "ratio_dir"):
+        with contextlib.suppress(snaps.privdata.PrivateDataError):
+            d = os.path.normpath(str(snaps.privdata.text("P10", key)).strip("/"))
+            top = os.path.dirname(d) or d
+            if top not in ("", "."):
+                folders[top] = origin
+    with contextlib.suppress(snaps.privdata.PrivateDataError):
+        name = str(snaps.privdata.text("P10", "lane_folder")).strip("/")
+        if name and "/" not in name:
+            names[name] = origin
+    return folders, names
 
 
 def _in_place(root: str) -> dict[str, tuple[str, str]]:
@@ -311,9 +392,12 @@ def classify(rel: str) -> tuple[str, str, str] | None:
         hit = _origins.get("/".join(parts[:n]))
         if hit is not None:
             return hit[0], hit[0], hit[1]
+    for part in parts:
+        if (seg := _segments.get(part)) is not None:
+            return seg[0], seg[0], seg[1]
     for pat, src, label in PATTERNS:
-        if pat.match(posix):
-            return src, src, label
+        if pat.search(posix):
+            return src, "runner" if label in RUNNER_LABELS else src, label
     return None
 
 
@@ -370,11 +454,12 @@ def check(path: object) -> None:
         need = f"name {why}" if why != "raw" else "name the gate being re-run"
     else:
         refused.append(f"{shown} ({src})")
-        need = (
-            f"name the gate (W1-W{snaps.P0_LAST_GATE} or its R) or the lane being re-run"
-            if src == "P0"
-            else ""
-        )
+        need = {
+            "P0": "name the gate, replication or lane being re-run (snaps.P0_RECORDS, P0_LANES)",
+            "P10": "name the gate or lane being re-run (snaps.P10_RECORDS)",
+        }.get(src, "")
+        if src == "P0" and why == "runner":
+            need = "name the replay or reconciliation of that run (snaps.P0_RUNNER_RECORDS)"
     raise source.error(source.message.format(shown=shown, flag=flag, need=need))
 
 
@@ -407,6 +492,9 @@ def install(roots: Iterable[Path] | None = None) -> None:
         _snaps._p8_dir_names()  # read the private registry now, never inside the hook
         _snaps._p8_ids()
         _origins.update(_p2_folders())
+        p10_folders, p10_names = _p10_folders()
+        _origins.update(p10_folders)
+        _segments.update(p10_names)
         old = REPO / "research" / "data"
         for sub in ("bars", "adj"):  # a worktree's old copies of the P0 bars
             _abs[os.path.normpath(old / sub) + os.sep] = ("P0", "<P0 old lane copy>")
@@ -423,19 +511,25 @@ def install(roots: Iterable[Path] | None = None) -> None:
 
 
 @contextlib.contextmanager
-def watching(root: Path, origins: Mapping[str, tuple[str, str]] | None = None) -> Iterator[None]:
+def watching(
+    root: Path,
+    origins: Mapping[str, tuple[str, str]] | None = None,
+    segments: Mapping[str, tuple[str, str]] | None = None,
+) -> Iterator[None]:
     """Also watch `root` while the block runs (a test's synthetic cache root), with the in-place
-    folders of its own P0 manifest, if any, and `origins` (extra folder -> (source, label), e.g.
-    a synthetic P2 row folder, which CI's missing registry cannot name)."""
-    global _roots, _origins
-    before, before_origins = _roots, dict(_origins)
+    folders of its own P0 manifest, if any, `origins` (extra folder -> (source, label), e.g. a
+    synthetic P2 row folder, which CI's missing registry cannot name) and `segments` (extra folder
+    name -> origin, e.g. P10's lane sub-folder)."""
+    global _roots, _origins, _segments
+    before, before_origins, before_segments = _roots, dict(_origins), dict(_segments)
     _add_root(_prefixes([root]))
     _origins.update(origins or {})
+    _segments.update(segments or {})
     _rewatch()
     try:
         yield
     finally:
-        _roots, _origins = before, before_origins
+        _roots, _origins, _segments = before, before_origins, before_segments
         _rewatch()
 
 

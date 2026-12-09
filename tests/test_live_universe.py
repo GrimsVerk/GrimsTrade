@@ -97,7 +97,8 @@ def test_importing_every_research_module_keeps_the_live_universe() -> None:
         k: v
         for k, v in os.environ.items()
         if not k.startswith("PYTEST_")
-        and k not in ("GRIMSTRADE_P8_REPRODUCE", "GRIMSTRADE_P0_REPRODUCE")
+        and k
+        not in ("GRIMSTRADE_P8_REPRODUCE", "GRIMSTRADE_P0_REPRODUCE", "GRIMSTRADE_P10_REPRODUCE")
     }
     lib = REPO / "research" / "lib"
     out = subprocess.run(
