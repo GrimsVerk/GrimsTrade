@@ -181,3 +181,42 @@ count with b > 0.
 Code `research/lib/carbonxc1.py` (fetch, dose, step-1 statistics; prints statistics only), tests
 `tests/test_carbonxc1.py` (offline, synthetic), step-1 output `research/results/carbon-xc-1-step1.md`,
 record `research/carbon-xc-1.md`.
+
+## Amendment 2026-12-09 (CoS ruling 19:30 UTC; written and pushed before step 1 computed any dose statistic, N_eff or power of this test)
+
+The CoS ruled that carbon-xc counts as a **re-test under W29** unless the lane states in two
+sentences why the economic channel differs; in doubt it is a re-test. The World Bank vintage
+fetch was running when the ruling arrived; no file of it had been parsed into a statistic.
+
+**Which: NEW mechanism ("carbon-transition premium"), stated in two sentences.** W29 prices
+*physical* climate risk: a world temperature shock raises long-run consumption risk for every
+investor at once (Bansal, Kiku and Ochoa 2016), so its dose is one world series against one US
+market and it needs temperature to move. carbon-xc prices *transition* risk: a market whose
+economy has become more carbon-intensive is more exposed to future carbon taxes, regulation and
+stranded assets, a cross-section that differs across markets in the same year and would exist
+with no change in temperature at all, and the year effects remove whatever it shares with the
+world temperature path. (The climate-finance literature treats physical and transition risk as
+separate risk factors; Bolton and Kacperczyk title theirs "carbon-transition risk".)
+
+**The re-test guard, written now in case the lead or the CoS overrules the classification.**
+W29 is the only gate of `temperature-premium` (no R29; `gate-null.md`). Its recorded power at
+IR 0.30, every route in the repo (computed from the recorded W29 rows only, by
+`carbonxc1.w29_reference`; no number of this test):
+
+| W29 route at IR 0.30 | power |
+|---|---:|
+| gate-power-2 rule (b), interpolated at r = (0.30 / 0.37)^2 = 0.66% between r 0.5% (27.0%) and 1% (40.7%) (`results/gate-power.md`; an upper bound, \|t\| >= 2) | 0.313 |
+| gate-power-2 t >= 3.19 share, IR 0.37 -> 0.30 (`investratexc1.interp_power` from 26.5% / 74.3%) | 0.192 |
+| analytic, 393 months as 32.75 years | 0.053 |
+| analytic, gate-power-2's N_eff 22 | 0.028 |
+
+Best (largest, the conservative choice): **0.313**. Guard lines, both required if re-test:
+1. analytic power at IR 0.30 on the central N_eff **>= 0.70**;
+2. **>= 2 x 0.313 = 0.626**.
+
+Line 1 binds, so **the step-1 bar is the same whichever count applies: power at IR 0.30 >= 0.70**
+on the card's central N_eff, computed with the stricter z 3.211 (0.10 / 151; a re-test would
+leave 150 mechanisms, z 3.209, a slightly easier bar that is not used). If the bar fails, the
+lane stops at step 1 and nothing is counted. Only the count after a gate run differs: NEW gives
++1 mechanism and +1 gate; re-test gives +1 gate under W29 and a pass would be kill-only and need
+its own replication (the card already requires both).
