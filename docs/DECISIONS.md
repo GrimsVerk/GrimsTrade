@@ -13,6 +13,15 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   under it: `uv run python -I research/lib/p8audit.py <script> [args]`. The daily runner never
   loads it (no research import under `src/`; tested). Why: a static list of readers missed some
   (p8-slip-2, p8-slip-3); the hook makes every run its own proof. Record `research/p8-audit-ci.md`.
+- 2026-12-09 (CoS "prefer cure to withdrawal", lane `gate-power-cure-1`): **a held power row is
+  cured only when its open copy reproduces the recorded t (gap < 1e-10 on the same rows); W82
+  does not.** The Philadelphia Fed RTDS unemployment vintages are quarterly (the monthly file is
+  not served): W82's t +0.515 on 105 rows against +0.425 on 176. W82 stays held; the aggregates
+  of gate-power-custody stand as #550 holds them. A rebuilt row on a different open dose is a
+  new computation, not a cure: W82 and W90 stay held (lead's ruling). gate-power-2's cached
+  draws and designs of every held row, and of the untouched rows whose capture runs read P8
+  copies (W58, W91, W95, W98-W101, W108; their recorded figures stay in the aggregates),
+  are refused by `snaps.p8_guard` like W56's and W74's (`research/gate-power-cure-1.md`).
 - 2026-12-09 (CoS plan 14:25 UTC, lane `gate-power-custody`): **power rows built from P8-origin
   reads after #406 are cured, held or withdrawn, and the aggregates are recomputed once over the
   rest.** A run-time audit (each capture re-run from the code as it ran, every P8-origin open
