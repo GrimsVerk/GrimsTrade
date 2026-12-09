@@ -29,8 +29,12 @@ listed under "Still open".
   on the count (7 of 7), with the same autocorrelation caveat as the annual JST data (#212).
   The annual JST timing rests on last year's return: a year-older signal removes it (S 0.72 ->
   0.37, p 0.73); averaged prices barely move the 12-month timing on US 1885-1925 (#220).
-  London equities 1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing
-  beats autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown (#415).
+  London equities 1869-1926 (P1): timing beyond autocorrelation on a stale-price-filtered
+  index (p_cl 0.001, 13 clusters) and on the unfiltered index one rung lower (p_cl 0.035, 9
+  clusters), but not at the unfiltered index's own threshold (p_cl 0.11, #415). The filter
+  splits the same fall windows into more, shorter clusters rather than raising the gap in the
+  same falls. One data set scored about 16 ways: fragile, threshold- and
+  construction-dependent; own-vol not run (index too smooth) (#415, #571).
   The raw US railroad share index 1857-1870 (P15 series 1) has one fall, too few to score
   (#407).
   **Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign
