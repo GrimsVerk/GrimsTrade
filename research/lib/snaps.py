@@ -91,12 +91,23 @@ _P8_DERIVED = re.compile(
 #   draws (2026-12-07, before #406) pass; gate-power-2's W74 draws were captured on 2026-12-08 by
 #   running affine-tp-1's code, which then loaded the P8 bond yields (`inflmemxc1.load`) after
 #   p8-exit-1, so they are refused as W56's are.
+# - W58, W91, W98, W108 (gate-power-cure-1, after gate-power-custody #550): their rows are
+#   untouched (the row's own inputs hold no P8 value), but gate-power-2's runs that captured them
+#   also read P8 copies (W58, W108 after the row's fits; W91, W98 the earlier gate's inputs), so
+#   gate-power-2's draws of them are refused as W56's and W74's are; their other caches pass.
+# - W82 (gate-power-cure-1): gate-power-2's W82 draws are built from the P8 unemployment
+#   vintages themselves (row held; the open copy does not reproduce its t, gate-power-cure-1).
 _P8_BUILT_FILE: dict[str, re.Pattern[str] | None] = {
     "W56": re.compile(r"^(?:A-W56\.|W56-J)"),
     "W74": None,
+    "W58": None,
+    "W82": None,
+    "W91": None,
+    "W98": None,
+    "W108": None,
 }
-_P8_BUILT_DIRS = {"W56": ("gate-power-2",), "W74": ("gate-power-2",)}
-_P8_BUILT_GATE = re.compile(r"^(?:A-)?(W56|W74)(?:[-_.]|$)")
+_P8_BUILT_DIRS = {g: ("gate-power-2",) for g in _P8_BUILT_FILE}
+_P8_BUILT_GATE = re.compile(r"^(?:A-)?(" + "|".join(_P8_BUILT_FILE) + r")(?:[-_.]|$)")
 # Readers of raw P8 copies that serve more than one gate, or none (p8-slip-3: closes the gap where
 # such a reader passed on ANY gate id, e.g. W99). Each reader names the gates whose recorded
 # inputs it serves; `p8_guard(path, reader=...)` passes only when the flag names one of them. The

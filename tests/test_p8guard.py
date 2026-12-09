@@ -64,6 +64,18 @@ def _no_flag(monkeypatch: pytest.MonkeyPatch) -> None:
         ("tally-5/W74-000.npz", None),
         ("tally-5/A-W74.npz", None),
         ("gate-power-2/draws-b-v2/W74-003.npz", "W74"),
+        # gate-power-cure-1: gate-power-2's draws of runs that read P8 copies beside the row
+        ("gate-power-2/draws-b/W58-000.npz", "W58"),
+        ("gate-power-2/draws-d-v2/W91-039.npz", "W91"),
+        ("gate-power-2/draws-b-v2/W98-012.npz", "W98"),
+        ("gate-power-2/W108-000.npz", "W108"),
+        ("gate-power-2/draws-b-v2/W82-000.npz", "W82"),
+        ("tally-5/A-W58.npz", None),
+        ("tally-3/W91-J-001.npz", None),
+        ("panel-power-1/W108-PS-003.npz", None),
+        ("gate-power-cure-1/draws-b/W82-000.npz", None),
+        ("gate-power-2/draws-b-v2/W1080-000.npz", None),
+        ("gate-power-2/draws-b-v2/W59-000.npz", None),
         ("tally-3/W630-J-001.npz", None),
         ("tally-5/A-W64.npz", None),
         ("panel-snull-2/W38-S.npz", None),
@@ -225,6 +237,11 @@ def test_leaf_reader_wrong_gate_refused(monkeypatch: pytest.MonkeyPatch) -> None
         ("tally5", "load_tg", ("W78", {})),
         ("gatepower2", "load", ("W66",)),
         ("gatepower2", "load", ("W74",)),
+        ("gatepower2", "load", ("W58",)),
+        ("gatepower2", "load", ("W82",)),
+        ("gatepower2", "load", ("W91",)),
+        ("gatepower2", "load", ("W98",)),
+        ("gatepower2", "load", ("W108",)),
         ("gatepower2", "load", ("W53",)),
     ],
 )
@@ -244,3 +261,16 @@ def test_bond_dir_loader_refuses(tmp_path: Path) -> None:
     mod = importlib.import_module("tallybondindep1")
     with pytest.raises(snaps.P8QuarantineError):
         mod.load_dir(tmp_path, "W70-J2")
+
+
+def test_gate_power_2_draws_of_untouched_rows_need_their_gate(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """gate-power-cure-1: gate-power-2's W58 / W91 / W98 / W108 / W82 draws pass only when the
+    flag names that gate."""
+    f = "gate-power-2/draws-b-v2/W108-000.npz"
+    monkeypatch.setenv(ENV, "W58")
+    with pytest.raises(snaps.P8QuarantineError):
+        snaps.p8_guard(f)
+    monkeypatch.setenv(ENV, "W108")
+    assert snaps.p8_guard(f) == Path(f)
