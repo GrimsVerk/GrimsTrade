@@ -106,8 +106,10 @@ def synthetic(
 
 
 def load_close(sym: str) -> tuple[list[date], np.ndarray]:
+    import harness  # the held bar copy (P0, reproduction only)
+
     days, px = [], []
-    with (RESEARCH / "data" / "adj" / f"{sym}.csv").open(newline="") as f:
+    with harness.bar_path(sym, "adj").open(newline="") as f:
         for row in csv.DictReader(f):
             d = date.fromisoformat(row["date"])
             if d > END:

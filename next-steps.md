@@ -861,6 +861,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   DK t). Power guard passed on the card before any number (0.83 at IR 0.30 vs W48's best 18.8%). FAIL: b < 0 but
   t -1.31, calendar rank 5 of 41, shared-phase percentile 17. +1 gate under W48's mechanism: gate W125 (card label W-new; number given by
   the lead). No follow-ups; do not redo.
+- DONE 2026-12-09 data-paths-2 (engineering, no statistic, no card, no tries row; PR #511;
+  record `research/data-paths-2.md`): every research reader of the gitignored `research/data/`
+  now reads through the harness: 13 libs on the P0 bars (`harness.bar_path`/`find_bar`/`load_raw`;
+  the record's eight plus `fastcap1`, `cash_interest`, `eu8`, `idea_month_end_liquidity`,
+  `wide1`) and 6 on older open downloads (`harness.held_data`, new `[research_data] held_dir`).
+  Loader outputs and offline module re-runs byte-identical before/after. The eleven in-place P0
+  folders (232 files, 146 MB) added to `<cache root>/p0-held/manifest.jsonl` as "held in place".
+  `tests/test_no_research_data_reads.py` freezes the remaining writers/own-output users.
+  - LEAD: 86 older downloads (29 MB: kp, HURDAT2, ONI, NY Fed operations, stablecoin supply,
+    page views) exist only in five old lane worktrees' `research/data/` (list with sha256 in the
+    record): copy to `<cache root>/research-data-held/<date>/` and set `[research_data] held_dir`,
+    or keep those worktrees.
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
@@ -3215,6 +3227,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 gate-power-2 (PR #489; card first): per-gate power table, `research/results/gate-power.md`, record `research/gate-power-2.md`. 83 of 116 gate ids re-run from their own code (shared fit captured, tally lanes' planted-effect method, 1,000 draws per r). Rule (b) (upper bound) median power 46% at partial R^2 1%, rule (d) 32%; r 1% is a median annual IR of 0.36, and at IR 0.15 (realistic live size; post-hoc yardstick, not on the card) the median gate had about 20% power. Post-hoc reading: the 0-of-118 record rules out large effects, not realistic small ones. No gate row, no count change.
   - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
   - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
+
+- DONE 2026-12-09 runner-health-1 (record `research/runner-health-1.md`): read-only runner audit before #502. 27 of 27 scheduled daily runs succeeded; start delay median 5.2 h after 22:30 UTC (3.5-23.2 h); paper-trail's last 7 commits pass `check_record`; offline dry run of main on the tip passes and logs the #485/#501 migration as 8 replaced (the listed ninth key arrives as its id), then 0. The record holds the post-run checklist for #502's first run and the revert commands (#501 must never be plainly reverted: it would put the redacted text back in the register).
+  - FOLLOW-UP: after the next run, the lead works through section 4a, merges #502, then 4b after its first run.
 
 ## Lane queue (each from `main`)
 
