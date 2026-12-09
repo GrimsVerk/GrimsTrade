@@ -610,7 +610,7 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
 - **ideas-hunt-4 (#521), a reading lane: two mechanisms look new and have real power on long open
   panels**, both now at **step 1 (running)**: `top-share-xc`, a rising top 1% income share before
   lower equity premia (Toda and Walsh 2020; about 14 countries from about 1910, power about 0.58
-  at IR 0.30; source licence not yet ruled; branch `top-share-xc-1`), and `turnover-xc`, high
+  at IR 0.30; source licence open (WID, CoS 2026-12-09); branch `top-share-xc-1`), and `turnover-xc`, high
   aggregate turnover before low returns (Jones 2002; World Bank GFDD, CC BY 4.0, about 45 markets
   1988-2021, power about 0.49; published counter-evidence in emerging markets; #523). A weak long
   US turnover series is at step 1 too (#524). Counting calls (new mechanism or an old one's) are
@@ -2781,8 +2781,8 @@ live code versions (#166).
   row builders of W121 / W125 and W115, the 15 early own-statistic gates and rule (d) for W123 /
   R123 (gate-power-3); whether a re-test guard states the simulated power beside the analytic
   one (gate-power-3, the lead's call); the lead's F1 call on `demography-xc` (drop unless a
-  longer open age panel turns up); counting calls and source rulings for `top-share-xc` and
-  `turnover-xc` (ideas-hunt-4); 86 downloaded files kept only in old lane worktrees, to be held
+  longer open age panel turns up); counting calls for `top-share-xc` and `turnover-xc` and
+  the remaining source rulings (ideas-hunt-4; WID ruled open by the CoS 2026-12-09); 86 downloaded files kept only in old lane worktrees, to be held
   or the worktrees kept (data-paths-2); the post-run checklist before #502 (runner-health-1).
   Done or dropped this run: W125 and W126 (both dead), the horizon map, W125's entry and check E
   across calendars (tally-9), gate-power-2's missing rows (gate-power-3), `demography-xc`
@@ -2796,6 +2796,9 @@ live code versions (#166).
   (#403), the tradable trend-plus-styles follow-up (dropped, #424), the German momentum sketch
   (parked, #437). The desktop lead runs the lanes (`next-steps.md`, "Desktop lead 2026-12-07");
   CI's limit is 30 minutes since #346.
+- CFTC data (CoS 2026-12-09): the agency's main host is Tier 1 (no agent, script or browser
+  agent; refreshes by hand only); held CFTC files stay fully usable and the source stays open;
+  cards using them state the data end date.
 - Leads still open: none from the halving family. The halving window's one forward score
   (#137) is spent (halving-score-1, #397): not contradicted, one episode, kill-only; `halving`
   stays failed on train, next unseen window about 2029-10. Parked, not dead: `ecy-trend`
