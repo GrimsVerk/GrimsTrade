@@ -20,7 +20,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p8sub  # noqa: E402
 from macro import cache_root  # noqa: E402
-from snaps import latest_dated, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    latest_dated,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from stats import sharpe_diff_boot  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -118,7 +122,9 @@ def _p8(root: Path, sid: str) -> list[tuple[date, float]]:
     research/p8-resource-1.md)."""
     if sid in p8sub.COPY_LAST["p8-api"]:
         return p8sub.series(sid, p8sub.COPY_LAST["p8-api"][sid], root)
-    d = json.loads(latest_dated(root / p8path(f"<P8>/api/latest/{sid}"), ".json").read_text())
+    d = json.loads(
+        latest_dated(p8_guard(root / p8path(f"<P8>/api/latest/{sid}")), ".json").read_text()
+    )
     return [(date.fromisoformat(o["date"]), float(o["value"])) for o in d["observations"]
             if o["value"] not in (".", "")]  # fmt: skip
 

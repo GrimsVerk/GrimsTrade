@@ -672,7 +672,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     if res7["pass"]:
         leg = load_legacy(root, CORE, R87_LAST)
         r_dose, r_when = net_share(leg, CORE, sign=-1.0)
-        dgs = parse_p8(json.loads((root / snaps.P8_UST10Y_PIN).read_text()))
+        dgs = parse_p8(json.loads(snaps.p8_guard(root / snaps.P8_UST10Y_PIN).read_text()))
         r_rows = rows_for([dgs], r_when, R87_FIRST, R87_LAST, kind="lnrv", level=True)
         rep87 = "R87 (legacy NC net short, H.15 RIFLGFCY10_N.B changes, 1994-2006) " + replicate(
             r_rows, r_dose, SEED87

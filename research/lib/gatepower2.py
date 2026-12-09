@@ -35,6 +35,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
+
 RESULTS = HERE.parent / "results"
 SEED = 4417
 R_GRID = (0.0, 0.005, 0.01, 0.02, 0.04)
@@ -515,7 +517,7 @@ def load_draws(gid: str, rule: str) -> dict[str, np.ndarray] | None:  # pragma: 
     fs = sorted(cache_dir(f"draws-{rule}-{DRAW_TAG}").glob(f"{gid}-[0-9][0-9][0-9].npz"))
     if len(fs) * BATCH < N_DRAWS:
         return None
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     return {
         k: np.concatenate([z[k] for z in zs], axis=1) for k in zs[0].files if k not in ("sd_w",)
     }

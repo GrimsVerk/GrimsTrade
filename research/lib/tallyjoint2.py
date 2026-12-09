@@ -26,6 +26,7 @@ from typing import Any
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 LANE = "tally-joint-2"
@@ -41,7 +42,7 @@ def cache(sub: str) -> Path:  # pragma: no cover - needs the cache
 
 def load_npz(folder: Path, tag: str) -> dict[str, np.ndarray]:  # pragma: no cover
     fs = sorted(folder.glob(f"{tag}-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     if not zs:
         return {}
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)

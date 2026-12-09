@@ -14,6 +14,44 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   W56's gate dose is the Dallas Fed IHPD (open, cite Mack and Martinez-Garcia 2011): no P8 input.
   W50's patent counts (P14) have no open copy and stay quarantined. The P8 read gate on the old
   readers is p8-slip-2's (`snaps.p8_guard`).
+- 2026-12-09 (CoS rulings 08:49, 08:55 and 13:27 UTC, lane `p8-slip-2`, PR #542; extends
+  p8-exit-1 of 2026-12-08; record `research/p8-slip-2.md`): **P8-origin reads after the rule were
+  a slip; the rule is now in code.** The rule lanes broke was p8-exit-1's (#406, merged 2026-12-08
+  10:21 UTC): **no lane reads a P8-origin file.** **The line** (CoS correction: it applies from
+  08:55 UTC 2026-12-09 forward): a gate's RECORDED results in the public record (t, counts, pass
+  or fail) may be used freely; raw P8-origin files, and designs, panels and cached draws built
+  from them, may only be read to re-run that gate and check its recorded number. (1) **Withdrawn**
+  (computed by reading P8-origin files after #406): per-market-ir-1's results (#527; stub record,
+  results and code removed, SUMMARY / INDEX / ideas-hunt-6 quotes removed); the check-E cells
+  pairing a gate with W50, W53, W54 or W55 in tally-7 (#490) and tally-9 (#519) and those gates'
+  rebuilt real t in tally-joint-2 (#457), each cell reading "withdrawn (P8-origin, p8-exit-1)",
+  bound pairs staying bound (conservative default); tally-10-joint (#529, closed unmerged; PR
+  comment). tally-r114 (#528) read them for check E with n = 0: nothing to withdraw. The figures
+  are kept only in a private note ("one-off, not to be repeated"). (2) **Provisional:** the
+  headline readings of tally-7, -8 (#505), -9, -joint-2 and -r114, computed before 08:55 UTC
+  from cached null draws built from P8-origin designs (W50 and W53-W55), stay as recorded,
+  marked in each record and wherever SUMMARY or INDEX quotes them: "provisional: rests on null
+  draws built from a source copy now held for reproduction only; a re-tally without those gates
+  is pending; direction of the correction: looser (conservative)". Nothing new may build on them
+  and no decision may cite them; the re-tally is a separate lane. tally-8 keeps its cells (it
+  read no P8-origin file). (3) **Bond family (W63):** the same treatment; recorded readings
+  stay, marked provisional, "re-sourcing pending" (a separate lane). (4) **W56 is clean:** its
+  dose and rows come from the Dallas Fed IHPD releases and French files only (code path and
+  sha256 of the 61 files opened in `research/p8-slip-2.md`; `research/lib/p8slip2_audit.py`),
+  so its cells are restored; its own per-gate draws (panel-dk-size-1, panel-power-1) pass the
+  gate; its joint draws with W53-W55 (tally-2 `W56-J*`, tally-joint-1 `W56-J3*`), tally-5's
+  `A-W56` and gate-power-2's W56 draws stay refused (P8-built). house-value-1's two control cells
+  (W55's and W53's doses as controls) stay withdrawn (p8-resource-2, #541). (5) **Code gate
+  (stays as built):** `snaps.p8_guard(path, gate)` raises `P8QuarantineError` for a raw
+  P8-origin path (`<P8>` / `<P8V>`), a cached file named after W50, W53, W54 or W55, or one of
+  W56's P8-built caches, unless `GRIMSTRADE_P8_REPRODUCE` names the gate being re-run (generic
+  readers: the flag must name some gate id). Called in the four leaf readers, in
+  `corpcredit1.load_vintages`, `macro.py`, `parkedgates1._read`, `p8sub.read_copy`'s fallback,
+  every pinned P8 reader in `research/lib`, and the draw loaders of tally-1/2/3/5/6,
+  tally-joint-1/2, panel-power-1, gate-power-2, panel-dk-size-1, dk-smallt-1, panel-snull-2 and
+  shiftwave2; `tests/test_p8guard.py`. (6) **Brief rule:** any "cached designs only" claim in a
+  brief or record names the cache file and its origin.
+
 - 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
   summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
   re-tested only if its card shows, computed and pushed before any outcome number (commit order

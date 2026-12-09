@@ -43,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import panelpower1 as pp  # noqa: E402
 import tally2 as t2  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 3623
@@ -547,8 +548,9 @@ def run_bond(name: str, variant: str, b0: int, b1: int) -> None:  # pragma: no c
 
 
 def load_draws(tag: str) -> dict[str, np.ndarray]:  # pragma: no cover - needs the cache
+    p8_guard(f"{tag}.npz")  # refuse P8-gate draws before touching the cache
     fs = sorted(cache_dir().glob(f"{tag}-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     if not zs:
         return {}
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)

@@ -31,7 +31,14 @@ import wide11_events as e11  # noqa: E402
 import wide13_events as e13  # noqa: E402
 import wide17_events as e17  # noqa: E402
 import wide22_events as ev  # noqa: E402
-from snaps import ELECTRICITY, ELECTRICITY_LATER, FRENCH_PIN, p8_copy, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    ELECTRICITY,
+    ELECTRICITY_LATER,
+    FRENCH_PIN,
+    p8_copy,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 DRY = bool(os.environ.get("DRY"))
@@ -206,10 +213,13 @@ def run() -> None:
 def r36() -> None:
     root = dw.cache_root()
     p1 = ev.parse_p8(
-        (root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY)}.csv")).read_text(), LAST
+        p8_guard(root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY)}.csv")).read_text(),
+        LAST,
     )
     p2 = ev.parse_p8(
-        (root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY_LATER)}.csv")).read_text(),
+        p8_guard(
+            root / p8path(f"wide-22/2026-11-25/<P8>/{p8_copy(ELECTRICITY_LATER)}.csv")
+        ).read_text(),
         LAST,
     )
     _, _, mkt = load()

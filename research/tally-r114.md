@@ -1,5 +1,7 @@
 # tally-r114: R114 now reproduces exactly and enters the equity family, but it changes no reading: it is weaker than R117 at every effect size and bound to it, so the Frechet minimum never picks it (every equity reading of tally-8 and tally-9 moves by exactly 0)
 
+**Readings provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative).** (p8-slip-2; see the note at the end.)
+
 **Verdict: R114 is in, and nothing moves. A new adapter fits each earlier-dose calendar on the
 gate's own rows and re-scales the dose and controls within country on each calendar, as the
 gate itself does. It reproduces R114 exactly: the k = 0 fit and all 40 calendars to 2e-15, rows
@@ -153,3 +155,7 @@ calendar and across calendars).
 
 One `note` row (R114's entry, adapter checks, power, check E, readings A and B unchanged), not
 counted as a try of a strategy or gate. No gate row, no count change.
+
+## Note 2026-12-09 (p8-slip-2): P8-origin inputs read after p8-exit-1
+
+After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC; the rule: no lane reads a P8-origin file) this lane read P8-origin files for check E (R114 against W50 and W53-W55's designs); those pairs share no cell (n = 0), so no number came from them and none is withdrawn. The readings were computed before 08:55 UTC 2026-12-09 from cached null draws that include W50 and W53-W55's: they stay as recorded, marked provisional (CoS ruling 2026-12-09 13:27 UTC); nothing new may build on them and no decision may cite them; the bond readings are provisional too (W63, re-sourcing pending).

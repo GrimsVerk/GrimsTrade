@@ -32,6 +32,7 @@ import fedh15  # noqa: E402
 from snaps import (  # noqa: E402
     DATA_LONG3_P8V_PIN,
     DATA_LONG4_P8V_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
     p8path,  # noqa: E402
 )
 
@@ -444,7 +445,7 @@ def read_copy(root: Path, rel: str) -> str:
     if rel in COPY_FILES:
         sid, last = COPY_FILES[rel]
         return csv_text(sid, last, root)
-    p = root / rel
+    p = p8_guard(root / rel)  # a retired copy not re-sourced: reproduction only (p8-slip-2)
     if not p.exists():
         raise FileNotFoundError(f"{rel}: retired P8 copy missing and not re-sourced "
                                 "(research/p8-resource-1.md)")  # fmt: skip

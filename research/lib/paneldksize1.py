@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import gatenull6  # noqa: E402
 import hhcredit1 as hc  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 from wide25 import mi, wsum  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -567,7 +568,7 @@ def report() -> str:  # pragma: no cover - needs the cache
                 continue
             if gp is None:
                 gp = load_gate(name)
-            z = np.load(path)
+            z = np.load(p8_guard(path))
             dr = Draws(z["b"], z["t"], z["shift_t"], z["surr_t"])
             n = len(dr.t)
             dg = z["diag"].mean(axis=1)
