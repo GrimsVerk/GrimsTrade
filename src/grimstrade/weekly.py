@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from pathlib import Path
 
-from grimstrade import gym, ledger, report
+from grimstrade import gym, ledger, publish, report
 from grimstrade.data import History
 from grimstrade.gym import Result
 from grimstrade.strategies import BENCHMARKS
@@ -192,97 +192,131 @@ PRIVATE_STUB = (
     'branch and the feed (docs/data-sources.md, "The runner\'s data path"). The public summary '
     "is `weekly.md`.\n"
 )
-YARDSTICK = "buy_hold_spy"  # the yardstick every strategy is measured against in public
+MONTHS_SHOWN = 12
 
 
-def week_end(day: date) -> date:
-    """The last Friday on or before `day`: the public summary moves once a week."""
-    return day - timedelta(days=(day.weekday() - 4) % 7)
+def month_end(day: date) -> date:
+    """The last day of `day`'s month."""
+    nxt = date(day.year + day.month // 12, day.month % 12 + 1, 1)
+    return nxt - timedelta(days=1)
 
 
-def points(x: float) -> str:
-    """A return difference in whole percentage points, in words."""
-    n = round(100 * x)
-    if n == 0:
-        return "level"
-    return f"{abs(n)} point{'s' * (abs(n) != 1)} {'ahead' if n > 0 else 'behind'}"
+def whole_percent(n: int) -> str:
+    return f"{n:+d}%" if n else "0%"
 
 
-def plain_sureness(dsr: float | None, ahead: bool = True) -> str:
-    """`sureness` without the number in brackets."""
-    return sureness(dsr, ahead).split(" (")[0]
+def monthly_returns(res: Result, newest: date) -> dict[date, int]:
+    """{month end: the book's return over that calendar month, in whole percent} for every
+    month the book was in the record from its first day (it had a mark on or before the
+    previous month's end) and that ended before `newest`."""
+    if not res.equity:
+        return {}
+    out: dict[date, int] = {}
+    end = month_end(res.equity[0][0])
+    while True:
+        nxt = month_end(end + timedelta(days=1))
+        if nxt >= newest:
+            return out
+        out[nxt] = round(100 * (equity_on(res, nxt) / equity_on(res, end) - 1))
+        end = nxt
+
+
+# --- the performance table in private mode (CoS ruling 2026-12-08 23:50 UTC; private-publish-4) ---
+#
+# Only coin-only books have figures: a book none of whose private lines read or held an
+# instrument priced by P2 (`publish.coin_only_books`, measured by `grimstrade.pricesource`). Its
+# return is a function of the public coin prices and the cash rate, so it is shown per calendar
+# month in whole percent, as before. A P2-priced book, the ETF yardsticks included, has no row,
+# no figure, no band and no dash: its public trail is its daily commitment line only. No linear
+# program and no optional dependency runs here (the LP is a CI test on a simulated record,
+# tests/test_leak_lp.py). A cell the previous page showed keeps its text (frozen; a revised row
+# or a line that no longer reopens cannot publish a second version).
+
+
+def base_book(book: str) -> str:
+    """The live book a report row belongs to (a warm-up's fixed stretch -> its book)."""
+    return next((b for b in report.WARM_UP if book == report.fixed_name(b)), book)
+
+
+def row_label(book: str) -> str:
+    """A book's row name in the public summary."""
+    plain = PLAIN.get(book, report.plain_name(book))
+    return f"{plain} (yardstick)" if book in BENCHMARKS else plain
+
+
+def page_cells(text: str) -> dict[tuple[str, str], str]:
+    """{(row name, column header): cell text} of a summary page `render_public` wrote."""
+    out: dict[tuple[str, str], str] = {}
+    header: list[str] = []
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            header = []
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0] == "Strategy":
+            header = cells
+        elif header and len(cells) == len(header) and not set(cells[0]) <= set("-:"):
+            out.update({(cells[0], p): t for p, t in zip(header[1:], cells[1:], strict=True)})
+    return out
+
+
+def public_cells(
+    root: Path, history: History, results: dict[str, Result], previous: str | None = None
+) -> dict[str, dict[date, str]]:
+    """{coin-only book: {month end: cell text}} for every complete month of its record; a cell
+    the previous page (`previous`, default the record's `reports/weekly.md`) showed keeps that
+    text."""
+    del history  # the figures come from the replay alone
+    coin = publish.coin_only_books(root)
+    marks = [r.equity[-1][0] for r in results.values() if r.equity]
+    if not marks:
+        return {}
+    newest = max(marks)
+    if previous is None:
+        page = root / "reports" / "weekly.md"
+        previous = page.read_text() if page.exists() else ""
+    frozen = page_cells(previous)
+    out: dict[str, dict[date, str]] = {}
+    for name, res in results.items():
+        if base_book(name) not in coin:
+            continue
+        row = {}
+        for end, pct in monthly_returns(res, newest).items():
+            row[end] = frozen.get((row_label(name), f"{end:%Y-%m}"), whole_percent(pct))
+        out[name] = row
+    return out
 
 
 def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
-    """The public weekly summary in private mode: as of the last Friday, each book's rank, its
-    lead or lag on holding the US stock market in whole percentage points, how many yardsticks
-    it beats and how sure we are, in words. No dollars, no daily figures, no returns of a single
-    asset (each of those would let a reader recalculate the licensed prices)."""
+    """The public summary in private mode (CoS ruling 2026-12-08 23:50 UTC): the coin-only
+    books' returns per calendar month in whole percent, nothing else. Nothing per day or per
+    week, no dollars, no rank, no lead on a yardstick, no sureness words, and nothing at all
+    about a book that reads or holds a P2-priced instrument. The full summary is in the private
+    ledger."""
+    del repo  # the try count is public in `ledger/tries.jsonl`; nothing here depends on it
     results = report.book_results(root, history)
-    marks = [r.equity[-1][0] for r in results.values() if r.equity]
-    title = "# Weekly summary"
-    if not marks:
-        return f"{title}\n\nNo trading days recorded yet.\n"
-    end = week_end(max(marks))
-    starts = {n: r.equity[0][0] for n, r in results.items() if r.equity}
-    books = [n for n in results if n in starts and starts[n] <= end]
-    if YARDSTICK not in books or not books:
-        return f"{title}\n\nThe first weekly figures come after the first full week.\n"
-    trials = report.count_tries(root, repo)
-    scores = {s.name: s for s in report.live_scores(root, history, trials)}
-    beaten = report.yardsticks_beaten(root, history, list(scores.values()))
-    spy = results[YARDSTICK]
-
-    def lead(name: str) -> float:
-        r = results[name]
-        start = starts[name] - timedelta(days=1)
-        return (equity_on(r, end) / r.start_cash - 1) - change(spy, start, end)
-
-    def total(name: str) -> float:
-        return equity_on(results[name], end) / results[name].start_cash - 1
-
-    ranked = sorted(books, key=total, reverse=True)
+    cells = public_cells(root, history, results)
     lines = [
-        f"{title}: as of {end:%A %d %B %Y}",
+        "# Performance summary",
         "",
-        "Fake money on real prices, after trading fees and slippage. This page changes once a "
-        "week and shows no dollar figures: the record's prices come from a licensed feed whose "
-        "licence forbids publishing anything they could be recalculated from. Each strategy is "
-        "compared with simply holding the US stock market (SPY) over the same time, rounded to "
-        "whole percentage points.",
-        "",
-        "| Rank | Strategy | Against holding the US stock market | Beats yardsticks* "
-        "| How sure** |",
-        "|---:|---|---|---|---|",
+        "Fake money on real prices, after trading fees and slippage. The record's ETF prices "
+        "come from a licensed feed whose licence forbids publishing anything they could be "
+        "recalculated from. So a book that reads or holds an ETF publishes only a daily "
+        "commitment line in `ledger/decisions.jsonl`: proof that a decision was fixed that day, "
+        'nothing about what it was or how it did (docs/data-sources.md, "Private-mode '
+        'publishing"). Only the books of coins and cash, whose prices are public, are shown '
+        "here: per calendar month, in whole percent. Daily and weekly figures, dollar amounts, "
+        "the books' weights and every ETF book's full record stay in the private ledger.",
     ]
-    for i, name in enumerate(ranked, 1):
-        plain = PLAIN.get(name, report.plain_name(name))
-        if name in BENCHMARKS:
-            vs = "the yardstick itself" if name == YARDSTICK else points(lead(name))
-            lines.append(f"| {i} | {plain} (yardstick) | {vs} | - | - |")
-            continue
-        if report.is_fixed(name):
-            lines.append(f"| {i} | {plain} | {points(lead(name))} | - | not judged |")
-            continue
-        won, of = beaten.get(name, (0, 0))
-        s = scores.get(name)
-        sure = plain_sureness(s.dsr if s else None, of > 0 and won == of)
-        lines.append(f"| {i} | {plain} | {points(lead(name))} | {won} of {of} | {sure} |")
-    week = [
-        r
-        for r in ledger.problem_runs(root)
-        if r["time"][:10] > (end - timedelta(days=7)).isoformat()
-    ]
-    if week:
-        runs = f"{len(week)} run{'s' * (len(week) != 1)}"
-        lines += ["", f"**Note:** {runs} that week reported problems (a price source or a "
-                  "strategy failing): `ledger/problems.jsonl`."]  # fmt: skip
-    lines += [
-        "",
-        "\\* Yardsticks: holding the US stock market, holding Bitcoin, 60/40, equal parts; each "
-        "started afresh when the strategy started.  ",
-        "\\*\\* Whether its return for the risk taken is more than luck, allowing for every "
-        f"strategy we have tried ({trials.count}). Real money is only discussed after 6 months, "
-        "beating every yardstick, with strong evidence.",
-    ]
+    ends = sorted({e for row in cells.values() for e in row})[-MONTHS_SHOWN:]
+    if not ends:
+        return "\n".join([*lines, "", "The first figures come after the first complete "
+                          "calendar month."]) + "\n"  # fmt: skip
+    names = sorted(cells, key=lambda n: (n not in BENCHMARKS, n))
+    lines += ["", "## Per month", "",
+              "| Strategy | " + " | ".join(f"{e:%Y-%m}" for e in ends) + " |",
+              "|---|" + "---:|" * len(ends)]  # fmt: skip
+    for name in names:
+        lines.append(f"| {row_label(name)} | " +
+                     " | ".join(cells[name].get(e, "-") for e in ends) + " |")  # fmt: skip
     return "\n".join(lines) + "\n"
