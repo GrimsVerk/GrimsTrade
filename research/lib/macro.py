@@ -277,12 +277,12 @@ class Features:
     """All macro features, loaded once. Attributes are `Step`s indexed by decision day."""
 
     def __init__(self) -> None:
-        dff = market_records("H.15 RIFSPFF_N.D")
-        self.dff30 = market_feature(dff, rolling_mean(30))  # fed funds, 30-day mean, percent
-        self.dff_chg182 = lagged_change(self.dff30, 182)
+        ffr = market_records("H.15 RIFSPFF_N.D")
+        self.ffr30 = market_feature(ffr, rolling_mean(30))  # fed funds, 30-day mean, percent
+        self.ffr_chg182 = lagged_change(self.ffr30, 182)
         cpi = vintage_records("BLS CUSR0000SA0")
         self.cpi_yoy = vintage_feature(cpi, yoy)
-        self.real_ff = combine(self.dff30, self.cpi_yoy, lambda a, b: a - b)
+        self.real_ff = combine(self.ffr30, self.cpi_yoy, lambda a, b: a - b)
         self.real_ff_chg365 = lagged_change(self.real_ff, 365)
         self.curve = market_feature(
             market_records("H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B"), last_value
@@ -295,19 +295,19 @@ class Features:
         self.baa_rise = combine(self.baa20, window_min(self.baa20, 365), lambda a, b: a - b)
         self.m2_yoy = vintage_feature(vintage_records("H.6 M2.M"), yoy)
         self.real_m2 = combine(self.m2_yoy, self.cpi_yoy, lambda a, b: a - b)
-        self.walcl_yoy = vintage_feature(vintage_records("H.4.1 RESPPMA_N.WW"), yoy_weekly)
+        self.fed_assets_yoy = vintage_feature(vintage_records("H.4.1 RESPPMA_N.WW"), yoy_weekly)
         # inputs listed for the RL agent (scored, not traded)
         self.unrate_rise = vintage_feature(vintage_records("BLS LNS14000000"), change_3m)
         self.indpro_yoy = vintage_feature(vintage_records("G.17 IP.B50001.S"), yoy)
         self.payems_yoy = vintage_feature(vintage_records("BLS CES0000000001"), yoy)
-        self.dgs10 = market_feature(market_records("H.15 RIFLGFCY10_N.B"), last_value)
+        self.ust10y = market_feature(market_records("H.15 RIFLGFCY10_N.B"), last_value)
         self.iv = market_feature(
             market_records("US equity implied-volatility index (P10 a, P8 copy)"), last_value
         )
 
     # Hostile phases (True = step risk assets aside). NaN inputs count as "not hostile".
     def fed_hiking(self, d: date) -> bool:
-        return self.dff_chg182.at(d) > 0.25
+        return self.ffr_chg182.at(d) > 0.25
 
     def real_rate_rising(self, d: date) -> bool:
         return self.real_ff_chg365.at(d) > 1.0
@@ -319,7 +319,7 @@ class Features:
         return self.real_m2.at(d) < 0
 
     def qt(self, d: date) -> bool:
-        return self.walcl_yoy.at(d) < 0
+        return self.fed_assets_yoy.at(d) < 0
 
     def spread_widening(self, d: date) -> bool:
         return self.baa_rise.at(d) > 0.5

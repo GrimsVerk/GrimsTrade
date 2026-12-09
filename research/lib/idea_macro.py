@@ -26,7 +26,7 @@ def _card(name: str, title: str, gates: dict[str, Callable[[date], bool]], coins
     variants: dict[str, c.ResearchStrategy] = {}
     for tag, gate in gates.items():
         variants[f"{tag}-and"] = c.weekly(G(gate, trend=True, coins_only=coins))
-        if tag != "walcl":
+        if tag != "fed-assets":
             variants[f"{tag}-alone"] = c.weekly(G(gate, trend=False, coins_only=coins))
     CARDS[name] = (title, gates, variants)
 
@@ -37,7 +37,7 @@ _card("real-rate", "real-rate: step aside while the real policy rate rises fast"
 _card("yield-curve", "yield-curve: step aside for a year after an inversion",
       {"curve": F.curve_inverted})  # fmt: skip
 _card("liquidity", "liquidity: step aside when real M2 shrinks (or the Fed runs QT)",
-      {"m2": F.real_m2_negative, "walcl": F.qt})  # fmt: skip
+      {"m2": F.real_m2_negative, "fed-assets": F.qt})  # fmt: skip
 _card("credit-spread", "credit-spread: step aside when corporate spreads widen",
       {"spread": F.spread_widening})  # fmt: skip
 _card("halving", "halving: out of coins in the bear year after a halving",

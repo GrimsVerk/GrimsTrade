@@ -359,8 +359,13 @@ def main() -> None:  # pragma: no cover - needs the cache
         hinge(cur_gap),
         cur_gap,
     )
-    tcu = latest(cur_t)
-    cell("10. Total industry (P8 G.17 CAPUTL.B50001.S, current vintage)", SPEC, hinge(tcu), tcu)
+    cap_util = latest(cur_t)
+    cell(
+        "10. Total industry (P8 G.17 CAPUTL.B50001.S, current vintage)",
+        SPEC,
+        hinge(cap_util),
+        cap_util,
+    )
     q90 = past_quantile(gap, 0.9)
     h90 = hinge(gap, q90)
     r90 = [m for m in rm if m in h90]

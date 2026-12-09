@@ -1234,8 +1234,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     registry's `[guard] case_words`.
   - FOLLOW-UP: BIS and Eurostat ids in P8 form (hh-credit-1, corp-credit-1, house-price-1,
     irish-dose-1 and their readers), publisher A/B ids in P8 form, P8 ids named only as card
-    candidates, and lower-case feature/variant names from P8 mnemonics (`walcl-and`,
-    `unrate_rise`, `dgs10`, `dff30`, ...; need `snaps.old_variant` tokens); record section 5.
+    candidates, and lower-case feature/variant names from P8 mnemonics (`fed-assets-and`,
+    `unrate_rise`, `ust10y`, `ffr30`, ...; need `snaps.old_variant` tokens); record section 5.
+    (names-ids-4 renamed six of them; new spelling shown.)
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -1902,7 +1903,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-27] DONE eng-pins-2 (engineering, Lane queue 5 (g) follow-up after eng-pins-1; no try logged):
   21 more pins in `research/lib/snaps.py`: the other shared folders read at a fixed date
   (`PHILLY_SPF_PIN`, `FED_H41_PIN`, `DATAHUB_GOLD_PIN`, `DAMODARAN_PIN`, `COINMETRICS_PIN`,
-  `snaps.p10_ratio`, `TREASURY_DTS_PIN`, `ECB_PIN`, `P8_DGS10_PIN`, `FRENCH_GSY_PIN`) and the lane
+  `snaps.p10_ratio`, `TREASURY_DTS_PIN`, `ECB_PIN`, `P8_UST10Y_PIN`, `FRENCH_GSY_PIN`) and the lane
   folders that other lanes read (`DATA_LONG3_*`, `DATA_LONG4_*`, `DATA_WIDE1_USGS_PIN`,
   `snaps.p1_file`, `INSURE2_RAW_PIN`, `CORP_CREDIT_P8V_PIN`, `HOUSE_PRICE_P8V_PIN`,
   `HH_CREDIT_P8_PIN`, `PARKED_GATES_CLIMDIV_PIN`); 36 research modules use them. Pure refactor:

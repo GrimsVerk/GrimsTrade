@@ -109,9 +109,10 @@ passing meanwhile).
 - P8 ids named only as candidates or search terms in cards (never fetched), e.g. in the
   wide-49/50/59/61 cards.
 - Lower-case names derived from P8 mnemonics that are feature or variant names in frozen tries
-  rows or RL observation vectors (`walcl-and`, `walcl_yoy`, `unrate_rise`, `indpro_yoy`,
-  `payems_yoy`, `dgs10`, `dff30`, `dff_chg182`, `dgs10_chg91`), and helper names
-  (`combo2_longrun.dgs10`, `wide33b.load_dgs10`, `strike1.parse_unrate`, `REVOLSL_DIR` and the
+  rows or RL observation vectors (`fed-assets-and`, `fed_assets_yoy`, `unrate_rise`, `indpro_yoy`,
+  `payems_yoy`, `ust10y`, `ffr30`, `ffr_chg182`, `ust10y_chg91`; names-ids-4 renamed those built
+  from six of the codes, shown here in the new spelling), and helper names
+  (`combo2_longrun.ust10y`, `wide33b.load_ust10y`, `strike1.parse_unrate`, `REVOLSL_DIR` and the
   cache folder `<P8V>-revolsl`): renaming them needs `snaps.old_variant` tokens for the P8
   mnemonics in every module that matches frozen rows (deep-1, slow-1, rl).
 - `p8sub`'s parameter names still say `p8_id` where they now take a public key.
