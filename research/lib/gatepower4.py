@@ -30,7 +30,7 @@ import statistics
 import sys
 import time
 import zlib
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -489,6 +489,157 @@ def build_w115(d: Mapping[str, Any], sign: int) -> gp2.Built:
                      worst)  # fmt: skip
 
 
+# ------------------------------------------------------------------ early own-statistic gates
+
+# gate -> (module run, entry, (module, function) wrapped, kind); kinds: "xy" = f(x, y) -> (b, t,
+# ...) with an HC1 t on [1, x]; "w9" = f(x, y, lags) -> (b, t); "cols" = f(cols, y, lags) ->
+# (beta, t) on [1, *cols], dose = cols[0]
+OWN: dict[str, tuple[str, str, tuple[str, str], str]] = {
+    "W19": ("wide9_enso", "main", ("wide9_enso", "fit"), "w9"),
+    "W31": ("wide20", "main", ("wide20_events", "ols_hc1"), "xy"),
+    "W37": ("wide23", "run", ("wide23_events", "ols_nw"), "cols"),
+    "weather-2": ("weather2_rev", "main", ("weather2_rev", "ols_hc1"), "xy"),
+}
+_OWN_ORIG: dict[tuple[str, str], Callable[..., Any]] = {}
+
+
+def own_refit(kind: str, mod: str, fn: str) -> Callable[..., tuple[float, float]]:
+    """(b, t) of column 1 from (x, y, period, lags, j) with the gate's own (unwrapped) function."""
+    f = _OWN_ORIG.get((mod, fn)) or getattr(__import__(mod), fn)
+
+    def g(x: np.ndarray, y: np.ndarray, p: np.ndarray, lags: int, j: int) -> tuple[float, float]:
+        if j != 1:
+            raise ValueError("own fits report column 1 (after the constant)")
+        if kind == "xy":
+            r = f(x[:, 1], y)
+            return float(r[0]), float(r[1])
+        if kind == "w9":
+            r = f(x[:, 1], y, lags)
+            return float(r[0]), float(r[1])
+        beta, tt = f([x[:, c] for c in range(1, x.shape[1])], y, lags)
+        return float(beta[1]), float(tt[1])
+
+    return g
+
+
+def capture_own(gid: str) -> None:  # pragma: no cover - needs the cache
+    import gatepower2_capture as cap
+
+    module, entry, (wm, wf), kind = OWN[gid]
+    out = cache_dir("capture")
+    sink = out.parent / "sink" / module
+    sink.mkdir(parents=True, exist_ok=True)
+    cap._block_network()
+    cap._redirect_writes(sink)
+    sys.path.insert(0, str(HERE.parents[1] / "src"))
+    wmod = __import__(wm)
+    orig = getattr(wmod, wf)
+    lags_default = getattr(wmod, "LAGS", 0)
+    calls: list[dict[str, Any]] = []
+
+    def note(x: np.ndarray, y: np.ndarray, lags: int, b: float, t: float) -> None:
+        ok = ~(np.isnan(x).any(axis=1) | np.isnan(y))
+        calls.append({"f": "own", "own": kind, "name": f"{wm}.{wf}", "x": x[ok], "y": y[ok],
+                      "p": np.arange(int(ok.sum())), "lags": int(lags), "j": 1, "b": b,
+                      "t": t})  # fmt: skip
+        if len(calls) >= cap.MAX_CALLS:
+            raise cap.Enough
+
+    def wrapped(*a: Any, **k: Any) -> Any:
+        res = orig(*a, **k)
+        if kind == "xy":
+            x = np.column_stack([np.ones(len(a[0])), np.asarray(a[0], float)])
+            note(x, np.asarray(a[1], float), 0, float(res[0]), float(res[1]))
+        elif kind == "w9":
+            lags = a[2] if len(a) > 2 else k.get("lags", lags_default)
+            x = np.column_stack([np.ones(len(a[0])), np.asarray(a[0], float)])
+            note(x, np.asarray(a[1], float), lags, float(res[0]), float(res[1]))
+        else:
+            cols = [np.asarray(c, float) for c in a[0]]
+            lags = a[2] if len(a) > 2 else k["lags"]
+            x = np.column_stack([np.ones(len(a[1])), *cols])
+            note(x, np.asarray(a[1], float), lags, float(res[0][1]), float(res[1][1]))
+        return res
+
+    setattr(wmod, wf, wrapped)
+    m = __import__(module)
+    t0 = time.time()
+    err = ""
+    sys.argv = [module]
+    try:
+        getattr(m, entry)()
+    except cap.Enough:
+        err = ""
+    except (Exception, SystemExit) as e:  # noqa: BLE001 - a gate's failure is data here
+        err = f"{type(e).__name__}: {str(e)[:300]}"
+    with (out / f"{gid}.pkl").open("wb") as f:
+        pickle.dump({"gid": gid, "calls": calls, "err": err, "secs": time.time() - t0}, f)
+    print(f"{gid}: {len(calls)} own calls, {time.time() - t0:.0f}s, {err or 'ok'}",
+          file=sys.__stdout__)  # fmt: skip
+
+
+def _patch_gp3() -> Any:
+    import gatepower3 as gp3
+
+    orig = gp3.refit_fn
+
+    def refit(kind: str) -> Callable[..., tuple]:
+        for gid, (_m, _e, (wm, wf), k) in OWN.items():
+            if kind == f"{gid}:{k}":
+                return own_refit(k, wm, wf)
+        return orig(kind)
+
+    gp3.refit_fn = refit
+    return gp3
+
+
+def load_own(gid: str) -> tuple[Any, str, str | None, Any]:  # pragma: no cover - needs cache
+    """gatepower3.load on this lane's own-fit capture: (Built or None, reason, kind, true)."""
+    gp3 = _patch_gp3()
+    rec = records()[gid]
+    f = cache_dir("capture") / f"{gid}.pkl"
+    if not f.exists():
+        return None, "no capture file", None, None
+    d = pickle.loads(f.read_bytes())
+    kind = f"{gid}:{OWN[gid][3]}"
+    calls = [gp2.Call(c["x"], c["y"], np.asarray(c["p"]), c["lags"], c["j"], c["t"], gid, i)
+             for i, c in enumerate(d["calls"])]  # fmt: skip
+    if not calls:
+        return None, f"no own fit captured ({d['err'] or '-'})", None, None
+    cands = gp2.find_true(calls, rec["t"])
+    if not cands:
+        near = sorted({round(c.t, 2) for c in calls[:40]}, key=lambda v: abs(v - rec["t"]))[:3]
+        return (
+            None,
+            f"record t {rec['t']:+.2f} not among the captured fits (nearest {near})",
+            None,
+            None,
+        )
+    best, best_true, errs = None, None, []
+    for true in cands:
+        same = [c for c in calls if c.x.shape[1] == true.x.shape[1]]
+        try:
+            with gp3.own_stat(kind, true.x, true.j):
+                b = gp2.build(gid, true, same, rec["sign"])
+        except (RuntimeError, np.linalg.LinAlgError, ValueError) as e:
+            errs.append(str(e))
+            continue
+        if best is None or len(b.shifts) > len(best.shifts):
+            best, best_true = b, true
+    if best is None:
+        return None, f"adapter: {errs[0]}", None, None
+    return best, "", kind, best_true
+
+
+def run_own(gid: str) -> None:  # pragma: no cover - needs the cache
+    """gatepower3.run (own statistic, rule (b) / (a)) on this lane's capture and cache."""
+    gp3 = _patch_gp3()
+    orig_cd = gp3.cache_dir
+    gp3.load = load_own
+    gp3.cache_dir = lambda sub="": cache_dir(sub) if sub.startswith("draws-") else orig_cd(sub)
+    gp3.run(gid, "b")
+
+
 def records() -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = json.loads((RESULTS / "gate-power-4-records.json").read_text())
     return out
@@ -811,11 +962,16 @@ def write_results(day: str) -> str:  # pragma: no cover - needs the cache
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "capture":
-        capture_w115() if argv[1] == "W115" else capture(argv[1])
+        if argv[1] == "W115":
+            capture_w115()
+        elif argv[1] in OWN:
+            capture_own(argv[1])
+        else:
+            capture(argv[1])
     elif argv[0] == "check":
         print(check())
     elif argv[0] == "run":
-        run(argv[1], argv[2])
+        run_own(argv[1]) if argv[1] in OWN else run(argv[1], argv[2])
     elif argv[0] == "run3":
         run3(argv[1], argv[2])
     elif argv[0] == "report":
