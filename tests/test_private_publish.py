@@ -1,6 +1,6 @@
-"""private-publish-2 (CoS ruling 2026-12-08 17:30 UTC): in private mode nothing public is a
-continuous function of a P2 price. The leak tests of docs/data-sources.md, "Private-mode
-publishing".
+"""private-publish-2 and -4 (CoS rulings 2026-12-08 17:30 and 23:50 UTC): in private mode
+nothing public says anything about a P2 price. The leak tests of docs/data-sources.md,
+"Private-mode publishing".
 
 Offline, synthetic answers only: a placeholder host stands in for private data source P2 and the
 key is fake (`test_private_record`'s harness). A record of about two years of synthetic random-walk
@@ -8,20 +8,22 @@ prices is switched to private mode late in one month and run every few days unti
 months are complete, each run committed like the daily job does (run, split, guard, commit).
 
 What is checked:
-1. every live book is classified, discrete or continuous; a discrete book's weights are small
-   fractions (its label), a continuous book's are refused as a label;
-2. the public decision line of a continuous book holds no number at all (nothing to invert:
-   review-444's quadratic needs a weight); a discrete book's holds its state label only;
+1. every live book is classified, discrete or continuous (`rulekind`, for the coin-only books'
+   labels); a book that reads or holds a P2-priced instrument publishes commitment lines only
+   (`grimstrade.pricesource`), a coin-only book its label if discrete;
+2. a commitment-only or continuous line holds no number at all (nothing to invert);
 3. every public file the private run writes is on an allowlist, each field of an allowed type
-   (dates, names, kinds, labels, hex digests, whole-percent monthly cells, scrubbed text);
-4. non-interference: the same record with private prices moved by a cent here and there gives the
-   same public files byte for byte, once the opaque hashes are set aside (commitments, keyed row
-   digests, the keyed state digest); the labels and the monthly cells do not move;
+   (dates, names, kinds, coin-only labels, hex digests, the coin-only books' whole-percent
+   monthly cells, scrubbed text);
+4. non-interference: the same record with the private ETF prices replaced by another random walk
+   after the switch gives the same public files byte for byte, once the opaque hashes are set
+   aside (commitments, keyed row digests, the keyed state digest); and a record with prices moved
+   by a cent here and there (coins too) likewise;
 5. a discrete rule's label tells which side of the rule's own threshold a price is on and nothing
-   finer: every close on the same side gives the same label (the honest bound, one-sided at the
-   threshold, is in research/private-publish-2.md);
-6. the yardsticks (buy and hold) publish monthly whole percent only, like every book;
-7. a commitment opens with its record and salt and with nothing else.
+   finer (kept from private-publish-2; such labels are now published for coin-only books only);
+6. the ETF yardsticks publish no figure at all; the coin yardstick its monthly whole percent;
+7. a commitment opens with its record and salt and with nothing else;
+8. a book that reads an ETF on one day stays commitment-only for good.
 """
 
 import json
@@ -42,9 +44,13 @@ from test_private_record import (  # noqa: F401 - p2_config is an autouse fixtur
     p2_config,
 )
 
-from grimstrade import data, ledger, publish, weekly
+from grimstrade import data, ledger, publish, run_daily, weekly
 from grimstrade.data import Bar
 from grimstrade.strategies import BENCHMARKS, CONTINUOUS, DISCRETE, LIVE, NOTES, presets
+
+# The books of coins and cash (what `grimstrade.pricesource` finds on these records; the runner
+# derives it from the code, this list is the test's expectation).
+COIN_ONLY = frozenset({"buy_hold_btc", "crypto_mean_reversion"})
 
 START = date(2025, 1, 1)
 END = date(2027, 1, 10)
@@ -133,6 +139,25 @@ def build(tmp: Path, bars: Path_) -> Path:
     return trail
 
 
+def other_etfs(bars: Path_, seed: int = 23) -> Path_:
+    """`bars` with every ETF bar after the switch day replaced by an independent random walk
+    (from the switch day's close; daily sd about 2%): the coins and the pre-switch bars, which
+    are public, stay as they are."""
+    out = dict(bars)
+    for sym in ETFS:
+        rng = random.Random(f"{seed}-{sym}")
+        close = bars[sym, SWITCH.date()][3]
+        for d in DAYS:
+            if d <= SWITCH.date():
+                continue
+            o = close * (1 + rng.gauss(0, 0.005))
+            c = o * (1 + rng.gauss(0, 0.02))
+            h, lo = max(o, c) * 1.004, min(o, c) * 0.996
+            out[sym, d] = (round(o, 2), round(h, 2), round(lo, 2), round(c, 2))
+            close = c
+    return out
+
+
 def nudged(bars: Path_, seed: int = 11) -> Path_:
     """`bars` with one private-era ETF or coin bar in five moved by a cent (all four prices)."""
     rng = random.Random(seed)
@@ -145,7 +170,7 @@ def nudged(bars: Path_, seed: int = 11) -> Path_:
 
 
 @pytest.fixture(scope="module")
-def trails(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+def trails(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path, Path]:
     mp = pytest.MonkeyPatch()  # the autouse p2_config fixture is function-scoped
     from test_private_record import CONFIG
 
@@ -158,11 +183,12 @@ def trails(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
         base = paths()
         one = build(tmp_path_factory.mktemp("one"), base)
         two = build(tmp_path_factory.mktemp("two"), nudged(base))
+        three = build(tmp_path_factory.mktemp("three"), other_etfs(base))
     finally:
         mp.undo()
         sources.HEADERS.clear()
         sources.HEADERS.update(saved)
-    return one, two
+    return one, two, three
 
 
 def after_switch(trail: Path) -> dict[str, str]:
@@ -194,17 +220,24 @@ def test_a_continuous_weight_is_refused_as_a_label() -> None:
         publish.state_label({"SPY": 0.7150042})
 
 
-def test_discrete_books_label_on_the_record(trails: tuple[Path, Path]) -> None:
-    one, _ = trails
+def test_only_coin_only_books_publish_more_than_a_commitment(
+    trails: tuple[Path, Path, Path],
+) -> None:
+    one = trails[0]
     lines = private_lines(one)
     assert {r["strategy"] for r in lines} == set(LIVE)
     for r in lines:
         name = str(r["strategy"])
-        assert r["kind"] == ("discrete" if name in DISCRETE else "continuous")
-        assert ("state" in r) == (name in DISCRETE)
-    # The synthetic paths make the rules move: some discrete book changes state after the switch.
-    labels = {(r["strategy"], r["state"]) for r in lines if "state" in r}
-    assert len(labels) > len(DISCRETE)
+        if name in COIN_ONLY:
+            assert r["kind"] == ("discrete" if name in DISCRETE else "continuous")
+            assert ("state" in r) == (name in DISCRETE)
+        else:  # every book that reads or holds an ETF, the ETF yardsticks included
+            assert r["kind"] == publish.COMMITMENT_ONLY and "state" not in r, r
+    assert publish.coin_only_books(one) == COIN_ONLY
+    assert publish.commitment_only_books(one) == set(LIVE) - COIN_ONLY
+    # The coin book's rule moves on these paths: its label changes after the switch.
+    labels = {r["state"] for r in lines if r["strategy"] == "crypto_mean_reversion"}
+    assert len(labels) > 1
 
 
 # --- 2./3. what the public files hold: an allowlist of field types ---
@@ -228,7 +261,9 @@ def check_decision(r: Mapping[str, object]) -> list[str]:
     allowed = {"time", "strategy", "kind", "data_through", "commitment", "state", "code",
                "code_hash"}  # fmt: skip
     bad = [f"field {k}" for k in set(r) - allowed]
-    kind = "discrete" if r["strategy"] in DISCRETE else "continuous"
+    name = r["strategy"]
+    kind = (publish.COMMITMENT_ONLY if name not in COIN_ONLY
+            else "discrete" if name in DISCRETE else "continuous")  # fmt: skip
     ok = (
         TIME.match(str(r["time"])) and isinstance(r["strategy"], str)
         and dates_of(r["data_through"]) and is_hex(r["commitment"], 64)
@@ -241,7 +276,6 @@ def check_decision(r: Mapping[str, object]) -> list[str]:
     return bad if ok else [*bad, f"a value in {sorted(r)}"]
 
 
-BAND = re.compile(r"^([+-]\d{1,3}) to ([+-]\d{1,3})%$")
 PERIOD = {"M": re.compile(r"^\d{4}-\d{2}$"), "Q": re.compile(r"^\d{4}-Q[1-4]$")}
 
 
@@ -263,25 +297,21 @@ def tables(text: str) -> list[tuple[str, list[str], list[list[str]]]]:
 
 
 def check_monthly(text: str) -> list[str]:
-    """The public summary (private-publish-3): prose, then a quarterly table (5-point bands,
-    books with a P2 instrument) and a monthly one (whole percent, books of coins and cash only).
-    Each cell is its period's figure or '-'. Outside the tables no number at all."""
+    """The public summary (private-publish-4): prose, then one monthly table of the coin-only
+    books (whole percent). Each cell is its month's figure or '-'. No other table, no row for a
+    book that reads or holds an ETF, and outside the table no number at all."""
     bad = []
     for kind, header, rows in tables(text):
         assert header[0] == "Strategy" and all(PERIOD[kind].match(c) for c in header[1:])
+        if kind != "M":
+            bad.append(f"a {kind} table")
         for cells in rows:
             name = cells[0].removesuffix(" (yardstick)")  # a fixed plain name, never a figure
             book = next((b for b, p in weekly.PLAIN.items() if p == name), name)
-            bad += [] if book in weekly.PLAIN or book in LIVE else [cells[0]]
-            if weekly.schedule(book)[0] != kind:
-                bad.append(f"{cells[0]} in the {kind} table")
+            if weekly.base_book(book) not in COIN_ONLY:
+                bad.append(f"{cells[0]}: not a coin-only book")
             for c in cells[1:]:
-                if c == "-":
-                    continue
-                m = BAND.match(c)
-                if kind == "M":
-                    bad += [] if PCT.match(c) else [c]
-                elif not m or int(m[2]) - int(m[1]) != weekly.BAND or int(m[1]) % weekly.BAND:
+                if c != "-" and not PCT.match(c):
                     bad.append(c)
     prose = "\n".join(x for x in text.splitlines() if not x.startswith("|"))
     bad += re.findall(r"\d[\d.,]*", prose)
@@ -330,8 +360,8 @@ def allowlist_problems(path: str, text: str) -> list[str]:
     return [f"{path}: not a file a private-mode run may write"]
 
 
-def test_every_public_file_is_on_the_allowlist(trails: tuple[Path, Path]) -> None:
-    one, _ = trails
+def test_every_public_file_is_on_the_allowlist(trails: tuple[Path, Path, Path]) -> None:
+    one = trails[0]
     files = after_switch(one)
     assert {"ledger/decisions.jsonl", "reports/weekly.md", "state/portfolio.json"} <= set(files)
     problems = {p: allowlist_problems(p, t) for p, t in files.items()}
@@ -340,11 +370,12 @@ def test_every_public_file_is_on_the_allowlist(trails: tuple[Path, Path]) -> Non
 
 def test_the_allowlist_catches_what_it_must() -> None:
     """The checker itself: a weight, a fill count, a weekly figure or a decimal are refused."""
-    line = {"time": "2026-12-01T22:30:00Z", "strategy": "vol_target_spy", "kind": "continuous",
+    line = {"time": "2026-12-01T22:30:00Z", "strategy": "vol_target_spy",
+            "kind": publish.COMMITMENT_ONLY,
             "data_through": {"SPY": "2026-12-01"}, "commitment": "a" * 64}  # fmt: skip
     assert check_decision(line) == []
     assert check_decision({**line, "weights": {"SPY": 0.71}}) == ["field weights"]
-    assert check_decision({**line, "state": "SPY 1/1"}) != []  # continuous: no label
+    assert check_decision({**line, "state": "SPY 1/1"}) != []  # commitment only: no label
     assert allowlist_problems("state/portfolio.json", '{"b": {"marked_on": "2026-12-01", '
                               '"fills": 3}}') == ["b"]  # fmt: skip
     table = "# M\n\nText.\n\n| Strategy | 2026-11 |\n|---|---:|\n| Hold Bitcoin | +3% |\n"
@@ -352,19 +383,31 @@ def test_the_allowlist_catches_what_it_must() -> None:
     assert check_monthly(table.replace("+3%", "+3.2%")) == ["+3.2%"]
     assert check_monthly(table + "\nAs of the week to 2026-12-04: 1.07\n") != []
     quarter = ("# Q\n\nText.\n\n| Strategy | 2026-Q4 |\n|---|---:|\n"
-               "| Hold the US stock market (SPY) (yardstick) | +5 to +10% |\n")  # fmt: skip
-    assert check_monthly(quarter) == []
-    assert check_monthly(quarter.replace("+5 to +10%", "+6%")) == ["+6%"]  # whole percent
-    assert check_monthly(quarter.replace("+5 to +10%", "+5 to +7%")) == ["+5 to +7%"]
-    assert check_monthly(quarter.replace("2026-Q4", "2026-12")) != []  # SPY is not monthly
+               "| Hold Bitcoin (yardstick) | +5 to +10% |\n")  # fmt: skip
+    assert check_monthly(quarter) != []  # no quarterly table, no band
+    spy = table.replace("Hold Bitcoin", "Hold the US stock market (SPY) (yardstick)")
+    assert check_monthly(spy) != []  # an ETF book: no row at all
+    assert check_monthly(spy.replace("+3%", "-")) != []  # not even a dash
+    ccl = {
+        "time": "2026-12-01T22:30:00Z",
+        "strategy": "preset_middle",
+        "kind": "discrete",
+        "data_through": {"SPY": "2026-12-01"},
+        "commitment": "a" * 64,
+        "state": "SPY 1/1",
+    }
+    assert check_decision(ccl) != []  # an ETF book with a label
+    assert check_decision({**ccl, "kind": publish.COMMITMENT_ONLY}) != []
+    assert check_decision({k: v for k, v in ccl.items() if k != "state"}
+                          | {"kind": publish.COMMITMENT_ONLY}) == []  # fmt: skip
 
 
-def test_a_continuous_line_holds_no_number_to_invert(trails: tuple[Path, Path]) -> None:
+def test_a_continuous_line_holds_no_number_to_invert(trails: tuple[Path, Path, Path]) -> None:
     """review-444's quadratic (research/review-444.md) needs a weight; the line has none, and
     no number of any kind (its data_through dates are dates of bars the digests list anyway)."""
-    one, _ = trails
+    one = trails[0]
     for r in private_lines(one):
-        if r["strategy"] in CONTINUOUS:
+        if r["strategy"] in CONTINUOUS or r["kind"] == publish.COMMITMENT_ONLY:
             flat = json.dumps({k: v for k, v in r.items() if k != "data_through"})
             assert not re.search(r"\d+\.\d+", flat), r
             assert set(r) <= {"time", "strategy", "kind", "data_through", "commitment", "code",
@@ -389,8 +432,8 @@ def masked(path: str, text: str) -> str:
     return text
 
 
-def test_moving_private_prices_moves_no_public_byte(trails: tuple[Path, Path]) -> None:
-    one, two = trails
+def test_moving_private_prices_moves_no_public_byte(trails: tuple[Path, Path, Path]) -> None:
+    one, two, _ = trails
     a, b = after_switch(one), after_switch(two)
     assert set(a) == set(b)
     differ = [p for p in a if masked(p, a[p]) != masked(p, b[p])]
@@ -402,6 +445,25 @@ def test_moving_private_prices_moves_no_public_byte(trails: tuple[Path, Path]) -
     assert any(x != y for x, y in zip(ca, cb, strict=True))
     spy = publish.digest_path(data.bars_path(Path(), "SPY")).as_posix()
     assert a[spy] != b[spy]
+
+
+def test_other_etf_prices_entirely_move_no_public_byte(trails: tuple[Path, Path, Path]) -> None:
+    """The proof that the public set bounds no P2 price at all: after the switch the ETF prices
+    of the third record are an independent random walk (the books decide differently on them),
+    and every public file is the same byte for byte once the opaque hashes are set aside. So no
+    reader of the public files, whatever its model, learns anything about a P2 price from them
+    beyond the hashes (salted with a 256-bit secret)."""
+    one, _, three = trails
+    a, c = after_switch(one), after_switch(three)
+    assert set(a) == set(c)
+    assert [p for p in a if masked(p, a[p]) != masked(p, c[p])] == []
+    # The books did see different prices: the ETF books' records differ.
+    ra = {(r["strategy"], r["time"]): r["commitment"] for r in private_lines(one)}
+    rc = {(r["strategy"], r["time"]): r["commitment"] for r in private_lines(three)}
+    assert ra.keys() == rc.keys()
+    moved = {k[0] for k in ra if ra[k] != rc[k]}
+    assert {"preset_middle", "vol_target_spy", "risk_parity"} <= moved
+    assert not moved & {"buy_hold_btc"}  # (its record depends on the coins only)
 
 
 # --- 5. a discrete rule's threshold ---
@@ -444,29 +506,28 @@ def test_a_discrete_label_says_only_which_side_of_its_threshold() -> None:
 # --- 6. yardsticks ---
 
 
-def test_the_yardsticks_publish_only_what_the_schedule_allows(trails: tuple[Path, Path]) -> None:
+def test_the_etf_yardsticks_publish_no_figure(trails: tuple[Path, Path, Path]) -> None:
     """Buy and hold: equity = price. The coin yardstick (public prices only) has whole-percent
-    month cells; the ETF yardsticks only quarterly 5-point bands, and none before a complete
-    quarter of private record (this record has none: the switch is late in November)."""
-    one, _ = trails
+    month cells; the ETF yardsticks have no row at all, and no other ETF book has one."""
+    one = trails[0]
     text = (one / "reports" / "weekly.md").read_text()
     assert check_monthly(text) == []
     found = {kind: (header, rows) for kind, header, rows in tables(text)}
+    assert set(found) == {"M"}
     header, rows = found["M"]
     assert "2026-12" in header and "2027-01" not in header  # January is not complete
     btc = next(r for r in rows if r[0].startswith(weekly.PLAIN["buy_hold_btc"]))
     assert btc[header.index("2026-12")] != "-"
-    names = [r[0] for r in rows]
-    for b in BENCHMARKS:
-        assert any(n.startswith(weekly.PLAIN[b]) for n in names) == (b in weekly.P2_FREE)
-    assert "Q" not in found  # no complete private quarter yet
+    assert {r[0] for r in rows} == {weekly.row_label(b) for b in COIN_ONLY}
+    for b in set(BENCHMARKS) - COIN_ONLY:
+        assert weekly.PLAIN[b] not in text
 
 
 # --- 7. opening a commitment ---
 
 
-def test_a_commitment_opens_with_its_record_and_salt_only(trails: tuple[Path, Path]) -> None:
-    one, _ = trails
+def test_a_commitment_opens_with_its_record_and_salt_only(trails: tuple[Path, Path, Path]) -> None:
+    one = trails[0]
     line = [r for r in private_lines(one) if r["strategy"] == "vol_target_spy"][-1]
     c = str(line["commitment"])
     record = ledger._OPENED[c]  # the runner's record, opened in this process
@@ -483,3 +544,37 @@ def test_a_commitment_opens_with_its_record_and_salt_only(trails: tuple[Path, Pa
     text = json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     assert hashlib.sha256(bytes.fromhex(salt) + text.encode()).hexdigest() == c
     assert math.isclose(sum(record["weights"].values()), record["weights"].get("SPY", 0.0))
+
+
+# --- 8. sticky: one ETF read and the book is commitment-only for good ---
+
+
+def test_a_book_that_reads_an_etf_once_stays_commitment_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A coin book that looks at SPY on one run only (its coin bars reach a date): its lines
+    are coin-only before, commitment-only from that run on, also after it stops looking, and it
+    never gets a row in the summary."""
+    from grimstrade.strategies import buy_hold_btc
+
+    peek_on = date(2026, 12, 5)
+
+    def flip(history: data.History) -> tuple[dict[str, float], str]:
+        last = history["BTC"][-1].date
+        if peek_on <= last < peek_on + timedelta(days=3):
+            history.get("SPY")
+        return {"BTC": 1.0}, "btc"
+
+    live = {"buy_hold_btc": buy_hold_btc.decide, "flip": flip}
+    monkeypatch.setattr(run_daily, "LIVE", live)
+    monkeypatch.setattr(run_daily, "NOTES", {**NOTES, "flip": "test book"})
+    trail = build(tmp_path, paths())
+    kinds = [(r["data_through"]["BTC"], r["kind"]) for r in private_lines(trail)
+             if r["strategy"] == "flip"]  # fmt: skip
+    first = next(i for i, (_, k) in enumerate(kinds) if k == publish.COMMITMENT_ONLY)
+    assert 0 < first < len(kinds) - 2  # coin-only lines before, several after
+    assert all(k == "continuous" for _, k in kinds[:first])
+    assert all(k == publish.COMMITMENT_ONLY for _, k in kinds[first:])
+    assert date.fromisoformat(kinds[first][0]) >= peek_on
+    assert publish.coin_only_books(trail) == {"buy_hold_btc"}
+    assert "flip" not in (trail / "reports" / "weekly.md").read_text()
