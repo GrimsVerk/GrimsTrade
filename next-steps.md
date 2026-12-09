@@ -3227,6 +3227,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
   - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
 
+- IN PROGRESS 2026-12-09 runner-health-1: read-only health audit of the daily runner before #502 merges (run timing, paper-trail sanity, offline dry run, post-run checklist); branch runner-health-1
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
