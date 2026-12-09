@@ -91,7 +91,7 @@ def test_periods_lines_and_coverage() -> None:
 
 def test_monthly_periods_are_zero_padded() -> None:
     t = _table(quarterly=True)
-    t["Data_Rows"][1][2:] = [_cell("M1"), _cell("M2"), _cell("M12")]  # type: ignore[index]
+    t["Data_Rows"][1][2:] = [_cell("JAN"), _cell("FEB"), _cell("DEC")]  # type: ignore[index]
     assert bf.periods(t) == ["1947M01", "1947M02", "1948M12"]
 
 
@@ -113,3 +113,33 @@ def test_table_of_and_download_data_round_trip() -> None:
 def test_table_of_without_table_raises() -> None:
     with pytest.raises(ValueError):
         bf.table_of(b'{"Steps": [{"Prompts": [{"UIControl": "Tree", "PromtData": "{}"}]}]}')
+
+
+def test_line_span_counts_inner_gaps_and_unknown_line_raises() -> None:
+    t = _table(quarterly=True)
+    assert bf.line_span(t, "1") == {
+        "label": "Gross investment",
+        "first": "1947Q1",
+        "last": "1948Q1",
+        "n": 2,
+        "gaps": 1,
+    }
+    assert bf.line_span(t, "2")["n"] == 0
+    with pytest.raises(KeyError):
+        bf.line_span(t, "9")
+
+
+def test_agree_overlap_and_splice_ratio() -> None:
+    a = {"1997M01": 100.0, "1997M02": 102.0, "1996M12": 99.0}
+    b = {"1997M01": 100.0, "1997M02": 104.0, "1997M03": 105.0}
+    got = bf.agree(a, b)
+    assert got["overlap"] == 2 and got["first"] == "1997M01" and got["last"] == "1997M02"
+    assert got["differ"] == 1
+    assert abs(got["max_abs_log_ratio"] - 0.019418) < 1e-6
+    assert bf.agree({}, b)["overlap"] == 0
+
+
+def test_every_needed_table_is_fetched() -> None:
+    stems = {t[0] for t in bf.TABLES}
+    for needs in bf.NEEDS.values():
+        assert {s for s, _ in needs} <= stems

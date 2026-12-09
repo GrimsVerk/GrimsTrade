@@ -13,6 +13,7 @@ Stages (each runs only when named; nothing runs by default):
   sends (no data request).
 - `lists`, `lists2`: the three table lists (NIPA, NIPA underlying detail, Fixed Assets), to read
   each table's key. `probe3`, `probe3all`: one table view (1.1.5) to read the step format.
+- `report <out.json>`: coverage of the cached tables for the held rows (no request).
 - `tables`: the named tables in `TABLES` only: per table and frequency the table view's own
   data request (`GetSteps`, step 3, all years) and then its Download button's CSV request
   (`Downloads`, the page posts the table it shows back as base64 and gets CSV).
@@ -173,22 +174,26 @@ def number(cv: str) -> float | None:
         return None
 
 
+MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+
+
 def periods(t: dict[str, Any]) -> list[str]:
-    """Column labels of the data columns: '1947' (annual), '1947Q1', '1959M01' (header rows)."""
+    """Column labels of the data columns: '1947' (annual), '1947Q1', '1959M01' (header rows;
+    the tables label months JAN .. DEC)."""
     rows = t["Data_Rows"]
     nh = _int_or_none(t.get("Number_Of_Header_Rows")) or 1
     years = [c["CV"].strip() for c in rows[0][2:]]
     if nh < 2:
         return years
-    subs = [c["CV"].strip() for c in rows[1][2:]]
+    subs = [c["CV"].strip().upper() for c in rows[1][2:]]
     out = []
     for y, s in zip(years, subs, strict=True):
-        if s.upper().startswith("Q"):
-            out.append(f"{y}{s.upper()}")
-        elif s.upper().startswith("M"):
-            out.append(f"{y}M{int(s[1:]):02d}")
-        else:
+        if s in MONTHS:
+            out.append(f"{y}M{MONTHS.index(s) + 1:02d}")
+        elif s.startswith("Q") or not s:
             out.append(f"{y}{s}")
+        else:
+            raise ValueError(f"unknown period label {s!r}")
     return out
 
 
@@ -230,6 +235,104 @@ def coverage(t: dict[str, Any]) -> dict[str, Any]:
         "lines_with_data": len(spans),
         "per_line": per_line,
     }
+
+
+# The lines each held row's dose reads (stem, line number). Labels are checked at report time.
+NEEDS: dict[str, tuple[tuple[str, str], ...]] = {
+    "W48 real manufacturing and trade inventories, monthly": (
+        ("underlying-1AU2-m", "1"),
+        ("underlying-1BU-m", "1"),
+    ),
+    "W96 wages and salaries / PCE, monthly": (("nipa-2.6-m", "3"), ("nipa-2.6-m", "29")),
+    "W97 PCE housing / PCE, annual (and housing and utilities)": (
+        ("nipa-2.4.5-a", "50"),
+        ("nipa-2.4.5-a", "1"),
+        ("nipa-2.4.5-a", "49"),
+        ("nipa-2.4.5-q", "49"),
+        ("nipa-2.4.5-q", "1"),
+        ("underlying-2.4.5U-m", "153"),
+        ("underlying-2.4.5U-m", "1"),
+    ),
+    "W102 gross government investment / government net stock": (
+        ("nipa-3.9.5-q", "3"),
+        ("nipa-3.9.5-a", "3"),
+        ("nipa-5.9.5-a", "1"),
+        ("fa-7.1-a", "1"),
+    ),
+    "W101 shown cells (not a held row)": (
+        ("nipa-1.1.5-q", "1"),
+        ("nipa-1.1.5-q", "9"),
+        ("nipa-1.1.6-q", "1"),
+        ("nipa-1.1.6-q", "9"),
+        ("nipa-5.3.5-q", "2"),
+        ("nipa-5.3.6-q", "2"),
+        ("fa-4.1-a", "1"),
+    ),
+}
+
+
+def line_span(t: dict[str, Any], line: str) -> dict[str, Any]:
+    """Label, first and last period with a number, and the count of empty cells inside that span
+    (gaps) for one line of a table."""
+    ps = periods(t)
+    for ln, label, _, vals in lines(t):
+        if ln == line:
+            idx = [i for i, v in enumerate(vals) if v is not None]
+            if not idx:
+                return {"label": label, "first": None, "last": None, "n": 0, "gaps": 0}
+            gaps = sum(1 for v in vals[idx[0] : idx[-1] + 1] if v is None)
+            return {
+                "label": label,
+                "first": ps[idx[0]],
+                "last": ps[idx[-1]],
+                "n": len(idx),
+                "gaps": gaps,
+            }
+    raise KeyError(f"line {line} not in {t.get('Title')}")
+
+
+def series(t: dict[str, Any], line: str) -> dict[str, float]:
+    """One line as {period: value}, numbers only."""
+    ps = periods(t)
+    for ln, _, _, vals in lines(t):
+        if ln == line:
+            return {p: v for p, v in zip(ps, vals, strict=True) if v is not None}
+    raise KeyError(line)
+
+
+def agree(a: dict[str, float], b: dict[str, float], tol: float = 0.05) -> dict[str, Any]:
+    """Overlap of two series: periods in both, how many differ by more than `tol` (absolute),
+    and the largest absolute log ratio (for a splice of two levels)."""
+    import math
+
+    common = sorted(set(a) & set(b))
+    diff = [p for p in common if abs(a[p] - b[p]) > tol]
+    logs = [abs(math.log(a[p] / b[p])) for p in common if a[p] > 0 and b[p] > 0]
+    return {
+        "overlap": len(common),
+        "first": common[0] if common else None,
+        "last": common[-1] if common else None,
+        "differ": len(diff),
+        "max_abs_log_ratio": round(max(logs), 6) if logs else None,
+    }
+
+
+def report(tables: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Coverage only (no outcome): per table its revision note and span, per held row the lines
+    its dose reads, plus two consistency checks (A782RC's two candidate tables; W48's splice)."""
+    out: dict[str, Any] = {"tables": {}, "rows": {}, "checks": {}}
+    for stem, t in tables.items():
+        c = coverage(t)
+        out["tables"][stem] = {k: v for k, v in c.items() if k != "per_line"}
+    for row, needs in NEEDS.items():
+        out["rows"][row] = {f"{s} line {ln}": line_span(tables[s], ln) for s, ln in needs}
+    out["checks"]["3.9.5 line 3 (annual) vs 5.9.5 line 1"] = agree(
+        series(tables["nipa-3.9.5-a"], "3"), series(tables["nipa-5.9.5-a"], "1")
+    )
+    out["checks"]["1AU2 line 1 vs 1BU line 1 (splice)"] = agree(
+        series(tables["underlying-1AU2-m"], "1"), series(tables["underlying-1BU-m"], "1"), 0.5
+    )
+    return out
 
 
 def allowed(url: str) -> bool:
@@ -347,5 +450,15 @@ def main(argv: list[str]) -> None:  # pragma: no cover - network
             )
 
 
+def main_report(out: Path) -> None:  # pragma: no cover - reads the cache
+    d = cache_root() / BASE / "tables"
+    tables = {t[0]: table_of((d / f"{t[0]}.json").read_bytes()) for t in TABLES}
+    out.write_text(json.dumps(report(tables), indent=1) + "\n")
+    print(f"wrote {out}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["report"]:
+        main_report(Path(sys.argv[2]))
+        sys.exit(0)
     main(sys.argv[1:])

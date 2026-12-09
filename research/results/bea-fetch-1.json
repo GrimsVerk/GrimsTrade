@@ -1,0 +1,346 @@
+{
+ "tables": {
+  "nipa-1.1.5-q": {
+   "title": "Table 1.1.5. Gross Domestic Product",
+   "units": "[Billions of dollars] Seasonally adjusted at annual rates",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 319,
+   "first": "1947Q1",
+   "last": "2026Q3",
+   "lines": 26,
+   "lines_with_data": 26
+  },
+  "nipa-1.1.5-a": {
+   "title": "Table 1.1.5. Gross Domestic Product",
+   "units": "[Billions of dollars]",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 97,
+   "first": "1929",
+   "last": "2025",
+   "lines": 27,
+   "lines_with_data": 26
+  },
+  "nipa-1.1.6-q": {
+   "title": "Table 1.1.6. Real Gross Domestic Product, Chained Dollars",
+   "units": "[Billions of chained (2017) dollars] Seasonally adjusted at annual rates",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 319,
+   "first": "1947Q1",
+   "last": "2026Q3",
+   "lines": 27,
+   "lines_with_data": 27
+  },
+  "nipa-2.4.5-a": {
+   "title": "Table 2.4.5. Personal Consumption Expenditures by Type of Product",
+   "units": "[Billions of dollars]",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 97,
+   "first": "1929",
+   "last": "2025",
+   "lines": 114,
+   "lines_with_data": 113
+  },
+  "nipa-2.4.5-q": {
+   "title": "Table 2.4.5. Personal Consumption Expenditures by Type of Product",
+   "units": "[Billions of dollars] Seasonally adjusted at annual rates",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 319,
+   "first": "1947Q1",
+   "last": "2026Q3",
+   "lines": 113,
+   "lines_with_data": 113
+  },
+  "nipa-2.6-m": {
+   "title": "Table 2.6. Personal Income and Its Disposition, Monthly",
+   "units": "[Billions of dollars; months are seasonally adjusted at annual rates]",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 814,
+   "first": "1959M01",
+   "last": "2026M10",
+   "lines": 47,
+   "lines_with_data": 43
+  },
+  "nipa-3.9.5-q": {
+   "title": "Table 3.9.5. Government Consumption Expenditures and Gross Investment",
+   "units": "[Billions of dollars] Seasonally adjusted at annual rates",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 319,
+   "first": "1947Q1",
+   "last": "2026Q3",
+   "lines": 40,
+   "lines_with_data": 40
+  },
+  "nipa-3.9.5-a": {
+   "title": "Table 3.9.5. Government Consumption Expenditures and Gross Investment",
+   "units": "[Billions of dollars]",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 97,
+   "first": "1929",
+   "last": "2025",
+   "lines": 41,
+   "lines_with_data": 40
+  },
+  "nipa-5.3.5-q": {
+   "title": "Table 5.3.5. Private Fixed Investment by Type",
+   "units": "[Billions of dollars] Seasonally adjusted at annual rates",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 319,
+   "first": "1947Q1",
+   "last": "2026Q3",
+   "lines": 32,
+   "lines_with_data": 31
+  },
+  "nipa-5.3.6-q": {
+   "title": "Table 5.3.6. Real Private Fixed Investment by Type, Chained Dollars",
+   "units": "[Billions of chained (2017) dollars] Seasonally adjusted at annual rates",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 79,
+   "first": "2007Q1",
+   "last": "2026Q3",
+   "lines": 33,
+   "lines_with_data": 32
+  },
+  "nipa-5.9.5-a": {
+   "title": "Table 5.9.5. Gross Government Fixed Investment by Type",
+   "units": "[Billions of dollars]",
+   "revised": "Last Revised on: September 30, 2026",
+   "columns": 97,
+   "first": "1929",
+   "last": "2025",
+   "lines": 78,
+   "lines_with_data": 75
+  },
+  "underlying-2.4.5U-m": {
+   "title": "Table 2.4.5U. Personal Consumption Expenditures by Type of Product",
+   "units": "[Millions of dollars; quarters and months are seasonally adjusted at annual rates]",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 814,
+   "first": "1959M01",
+   "last": "2026M10",
+   "lines": 408,
+   "lines_with_data": 402
+  },
+  "underlying-1BU-m": {
+   "title": "Table 1BU. Real Manufacturing and Trade Inventories, Seasonally Adjusted, End of Period [Chained 2017 dollars, 1997 forward, NAICS]",
+   "units": "[Millions of chained (2017) dollars]",
+   "revised": "Last Revised on: November 25, 2026 - Next Release Date December 23, 2026",
+   "columns": 357,
+   "first": "1997M01",
+   "last": "2026M09",
+   "lines": 60,
+   "lines_with_data": 60
+  },
+  "underlying-1AU2-m": {
+   "title": "Table 1AU2. Real Manufacturing and Trade Inventories, Seasonally Adjusted, End of Period [Chained 2017 dollars, 1967-96, SIC]",
+   "units": "[Millions of chained (2017) dollars; seasonally adjusted, end of period]",
+   "revised": "Last Revised on: September 28, 2023",
+   "columns": 372,
+   "first": "1967M01",
+   "last": "1997M12",
+   "lines": 64,
+   "lines_with_data": 64
+  },
+  "fa-4.1-a": {
+   "title": "Table 4.1. Current-Cost Net Stock of Private Nonresidential Fixed Assets by Industry Group and Legal Form of Organization",
+   "units": "[Billions of dollars; yearend estimates]",
+   "revised": "Last Revised on: September 30, 2026",
+   "columns": 101,
+   "first": "1925",
+   "last": "2025",
+   "lines": 83,
+   "lines_with_data": 76
+  },
+  "fa-7.1-a": {
+   "title": "Table 7.1. Current-Cost Net Stock of Government Fixed Assets",
+   "units": "[Billions of dollars; yearend estimates]",
+   "revised": "Last Revised on: September 30, 2026",
+   "columns": 101,
+   "first": "1925",
+   "last": "2025",
+   "lines": 92,
+   "lines_with_data": 90
+  }
+ },
+ "rows": {
+  "W48 real manufacturing and trade inventories, monthly": {
+   "underlying-1AU2-m line 1": {
+    "label": "Manufacturing and trade",
+    "first": "1967M01",
+    "last": "1997M12",
+    "n": 372,
+    "gaps": 0
+   },
+   "underlying-1BU-m line 1": {
+    "label": "Manufacturing and trade industries",
+    "first": "1997M01",
+    "last": "2026M09",
+    "n": 357,
+    "gaps": 0
+   }
+  },
+  "W96 wages and salaries / PCE, monthly": {
+   "nipa-2.6-m line 3": {
+    "label": "Wages and salaries",
+    "first": "1959M01",
+    "last": "2026M10",
+    "n": 814,
+    "gaps": 0
+   },
+   "nipa-2.6-m line 29": {
+    "label": "Personal consumption expenditures",
+    "first": "1959M01",
+    "last": "2026M10",
+    "n": 814,
+    "gaps": 0
+   }
+  },
+  "W97 PCE housing / PCE, annual (and housing and utilities)": {
+   "nipa-2.4.5-a line 50": {
+    "label": "Housing",
+    "first": "1929",
+    "last": "2025",
+    "n": 97,
+    "gaps": 0
+   },
+   "nipa-2.4.5-a line 1": {
+    "label": "Personal consumption expenditures",
+    "first": "1929",
+    "last": "2025",
+    "n": 97,
+    "gaps": 0
+   },
+   "nipa-2.4.5-a line 49": {
+    "label": "Housing and utilities",
+    "first": "1929",
+    "last": "2025",
+    "n": 97,
+    "gaps": 0
+   },
+   "nipa-2.4.5-q line 49": {
+    "label": "Housing and utilities",
+    "first": "1959Q1",
+    "last": "2026Q3",
+    "n": 271,
+    "gaps": 0
+   },
+   "nipa-2.4.5-q line 1": {
+    "label": "Personal consumption expenditures",
+    "first": "1947Q1",
+    "last": "2026Q3",
+    "n": 319,
+    "gaps": 0
+   },
+   "underlying-2.4.5U-m line 153": {
+    "label": "Housing",
+    "first": "1959M01",
+    "last": "2026M10",
+    "n": 814,
+    "gaps": 0
+   },
+   "underlying-2.4.5U-m line 1": {
+    "label": "Personal consumption expenditures",
+    "first": "1959M01",
+    "last": "2026M10",
+    "n": 814,
+    "gaps": 0
+   }
+  },
+  "W102 gross government investment / government net stock": {
+   "nipa-3.9.5-q line 3": {
+    "label": "Gross investment<sup>2</sup>",
+    "first": "1947Q1",
+    "last": "2026Q3",
+    "n": 319,
+    "gaps": 0
+   },
+   "nipa-3.9.5-a line 3": {
+    "label": "Gross investment<sup>2</sup>",
+    "first": "1929",
+    "last": "2025",
+    "n": 97,
+    "gaps": 0
+   },
+   "nipa-5.9.5-a line 1": {
+    "label": "Gross government fixed investment<sup>1</sup>",
+    "first": "1929",
+    "last": "2025",
+    "n": 97,
+    "gaps": 0
+   },
+   "fa-7.1-a line 1": {
+    "label": "Government fixed assets <sup>1</sup>",
+    "first": "1925",
+    "last": "2025",
+    "n": 101,
+    "gaps": 0
+   }
+  },
+  "W101 shown cells (not a held row)": {
+   "nipa-1.1.5-q line 1": {
+    "label": "Gross domestic product",
+    "first": "1947Q1",
+    "last": "2026Q3",
+    "n": 319,
+    "gaps": 0
+   },
+   "nipa-1.1.5-q line 9": {
+    "label": "Nonresidential",
+    "first": "1947Q1",
+    "last": "2026Q3",
+    "n": 319,
+    "gaps": 0
+   },
+   "nipa-1.1.6-q line 1": {
+    "label": "Gross domestic product",
+    "first": "1947Q1",
+    "last": "2026Q3",
+    "n": 319,
+    "gaps": 0
+   },
+   "nipa-1.1.6-q line 9": {
+    "label": "Nonresidential",
+    "first": "2007Q1",
+    "last": "2026Q3",
+    "n": 79,
+    "gaps": 0
+   },
+   "nipa-5.3.5-q line 2": {
+    "label": "Nonresidential",
+    "first": "1947Q1",
+    "last": "2026Q3",
+    "n": 319,
+    "gaps": 0
+   },
+   "nipa-5.3.6-q line 2": {
+    "label": "Nonresidential",
+    "first": "2007Q1",
+    "last": "2026Q3",
+    "n": 79,
+    "gaps": 0
+   },
+   "fa-4.1-a line 1": {
+    "label": "Private nonresidential fixed assets",
+    "first": "1925",
+    "last": "2025",
+    "n": 101,
+    "gaps": 0
+   }
+  }
+ },
+ "checks": {
+  "3.9.5 line 3 (annual) vs 5.9.5 line 1": {
+   "overlap": 97,
+   "first": "1929",
+   "last": "2025",
+   "differ": 0,
+   "max_abs_log_ratio": 0.0
+  },
+  "1AU2 line 1 vs 1BU line 1 (splice)": {
+   "overlap": 12,
+   "first": "1997M01",
+   "last": "1997M12",
+   "differ": 12,
+   "max_abs_log_ratio": 0.03076
+  }
+ }
+}
