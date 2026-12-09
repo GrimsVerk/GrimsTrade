@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import combinexc1 as cx  # noqa: E402
+import combinexc1 as cx  # type: ignore[import-not-found]  # noqa: E402
 
 
 def test_spread_year_covers_dose_months_of_the_outcome_year() -> None:
@@ -21,7 +22,9 @@ def test_spread_year_covers_dose_months_of_the_outcome_year() -> None:
     assert all((m + 1) // 12 == 2010 for m in ms)
 
 
-def _panel(n_mk: int = 6, lo: int = cx.mi(2000, 1), n_m: int = 120, seed: int = 1):
+def _panel(
+    n_mk: int = 6, lo: int = cx.mi(2000, 1), n_m: int = 120, seed: int = 1
+) -> tuple[Any, Any, Any, Any]:
     rng = np.random.default_rng(seed)
     doses: dict[str, dict[str, dict[int, float]]] = {k: {} for k in cx.COMP}
     ret, ns, ctrls = {}, {}, {}
@@ -78,7 +81,7 @@ def test_planted_combination_is_found() -> None:
         for m in list(ret[c]):
             d = {k: doses[k][c].get(m - 1) for k in cx.COMP}
             if None not in d.values():
-                ret[c][m] += 0.6 * sum(cx.SIGN[k] * d[k] for k in cx.COMP)  # type: ignore[operator]
+                ret[c][m] += 0.6 * sum(cx.SIGN[k] * d[k] for k in cx.COMP)
     rows = cx.frame_rows(doses, cx.COMP, ret, ns, ctrls, lo=cx.mi(2000, 1), hi=cx.mi(2016, 6))
     b, t, n, _, _ = cx.comb_t(rows, cx.COMP, "EW")
     assert b > 0 and t > 5 and n == len(rows)
