@@ -837,7 +837,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 data-paths-2: move the research libs that read `research/data` to the house loaders (byte-identical re-runs), list P0 folders outside the held manifest, add a guard test; branch data-paths-2
+- DONE 2026-12-09 data-paths-2 (engineering, no statistic, no card, no tries row; PR #511;
+  record `research/data-paths-2.md`): every research reader of the gitignored `research/data/`
+  now reads through the harness: 13 libs on the P0 bars (`harness.bar_path`/`find_bar`/`load_raw`;
+  the record's eight plus `fastcap1`, `cash_interest`, `eu8`, `idea_month_end_liquidity`,
+  `wide1`) and 6 on older open downloads (`harness.held_data`, new `[research_data] held_dir`).
+  Loader outputs and offline module re-runs byte-identical before/after. The eleven in-place P0
+  folders (232 files, 146 MB) added to `<cache root>/p0-held/manifest.jsonl` as "held in place".
+  `tests/test_no_research_data_reads.py` freezes the remaining writers/own-output users.
+  - LEAD: 86 older downloads (29 MB: kp, HURDAT2, ONI, NY Fed operations, stablecoin supply,
+    page views) exist only in five old lane worktrees' `research/data/` (list with sha256 in the
+    record): copy to `<cache root>/research-data-held/<date>/` and set `[research_data] held_dir`,
+    or keep those worktrees.
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
