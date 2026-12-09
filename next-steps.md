@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 p8-slip-2: withdraw P8-origin figures (W50, W53-W56) from per-market-ir-1, tally-7/9/joint-2; add a code gate refusing P8-origin reads without GRIMSTRADE_P8_REPRODUCE; branch p8-slip-2
 - DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
   Breadth B 3-9 for most gates (B / N mostly 0.25-0.55; R117 1.47). Per-market IR95: eleven 0.082, without W41 0.090, with
   additions 0.079 / 0.087, E-S2 0.175 (pooled 0.224 / 0.244 / 0.213 / 0.232 / 0.474). r-equivalent of the ten 0.80% against
