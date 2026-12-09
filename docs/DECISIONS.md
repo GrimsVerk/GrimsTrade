@@ -2,6 +2,25 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (private-publish-4, CoS ruling 2026-12-08 23:50 UTC; runner change, private mode
+  only; supersedes #499 and #483, which it contains; private mode stays off until the CoS passes
+  the go and the owner decides): **in private mode a book that reads or holds a P2-priced
+  instrument publishes commitment lines only**: no daily label, no performance figure of any kind
+  (no quarterly band, no dash, no decoy), for every ETF book including the ETF yardsticks. Only
+  coin-only books (open exchange prices and cash) keep their labels and monthly whole-percent
+  returns, cells frozen once shown. The split is measured from what each book's code touches
+  (`grimstrade.pricesource`: a read-logging history, an audit hook for reads around it, a second
+  run without the P2 instruments; holding a P2 instrument counts), never from a list or from the
+  rule's shape, and is sticky once a book reads one. **Plainly: with the private feed on, the
+  public sees for the ETF books only that a decision was fixed each day, nothing about what it was
+  or how it did; the full trail is private. Whether that is worth switching on is the owner's
+  decision.** The runner needs no LP and no scipy/numpy again (the 2026-11-24 "standard library
+  only" default is restored; private-publish-3's runtime dependency is removed): the LP is a CI
+  test on a simulated record (scipy in the dev group) showing the public set bounds no P2 return
+  beyond the reader's prior. Kept from private-publish-3: frozen cells (coin-only books), the
+  switch handled by date alone, the separate `PRIVATE_SALT_KEY` and the one-command owner ask,
+  the close-a-book commitment, generic public failure text. Record:
+  `research/private-publish-4.md`.
 - 2026-12-08 (private-publish-3, CoS ruling 22:32 UTC; runner change, private mode only;
   supersedes #483, which it contains; private mode stays off until the CoS passes the go):
   **the binding rule for private-mode publishing is an LP leak test.** Over everything published

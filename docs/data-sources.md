@@ -126,7 +126,16 @@ their reasons, problem lines, sources log, digests) equals or comes within 0.01%
 downloaded price, rate or distribution. The same attack on a public-mode record recovers the
 close to the cent, so the attacker does work.
 
-### Private-mode publishing (CoS ruling 2026-12-08 17:30 UTC; lane private-publish-2)
+### Private-mode publishing (CoS rulings 2026-12-08 17:30 and 23:50 UTC; lanes private-publish-2 to -4)
+
+**What this means, plainly (CoS ruling 23:50 UTC; lane private-publish-4).** With the private
+feed on, the public sees, for every book that reads or holds an ETF (all ETF books, the ETF
+yardsticks included), only that a decision was fixed each day: one commitment line per decision.
+Nothing about what the decision was or how the book did: no label, no weight, no return, no band,
+no dash. The full trail (weights, reasons, returns, the whole performance summary) is private, in
+the private ledger the desktop rebuilds. Only the books of coins and cash, whose prices are public
+exchange data, keep their labels and their monthly whole-percent returns. Whether that is worth
+switching on is **the owner's decision**. Record: `research/private-publish-4.md`.
 
 The ruling: nothing public may be a continuous function of a P2 price, not rounded and not
 delayed (P2's terms count derived data that can recalculate prices "regardless of delay"). It
@@ -134,7 +143,22 @@ supersedes review-444's whole-percent weights as the end state. Private mode sta
 inverting review passes and the CoS passes the go to the owner. Record:
 `research/private-publish-2.md`.
 
-- **Book classes** (`strategies.DISCRETE`, `strategies.CONTINUOUS`), read from each rule's
+- **P2-priced or coin-only** (ruling 23:50 UTC; `grimstrade.pricesource`), measured from what
+  the book's code touches on every decision, not from a list and not from the rule's shape: the
+  P2 instruments are those the run's source table prices from anything but an open exchange
+  (every ETF in private mode). The book's history is a mapping that notes every P2 key touched (a
+  subscript, `get`, `in`, and any walk over the keys, which counts as reading every P2 instrument
+  present); an audit hook notes reads around it (a non-code file opened, a socket, a subprocess, a
+  frame or garbage-collector walk); a book with no such read is run again on a history holding
+  only the coins and must decide the same. A book is **P2-priced** if it read a P2 instrument or
+  holds one (a buy-and-hold ETF yardstick reads nothing but holds SPY). Once a book has written a
+  commitment-only line it stays commitment-only for good (`publish.commitment_only_books`; the
+  first P2 read is reached through open data only, so the switch itself says nothing about a P2
+  price). Today: coin-only `buy_hold_btc`, `crypto_mean_reversion`; every other book is
+  P2-priced. Not seen: a strategy written to evade the check (digging into the mapping's own
+  attributes, or reading module state other code filled); `tests/test_pricesource.py` checks that
+  no live strategy imports anything beyond the bar types, the signal helpers and the gym.
+- **Book classes for the coin-only books** (`strategies.DISCRETE`, `strategies.CONTINUOUS`), read from each rule's
   own code (CoS ruling 22:32 UTC (c), lane private-publish-3; `grimstrade.rulekind`): a book is
   discrete only if no value derived from the prices can reach the weights its decide function
   returns (prices may only steer comparisons; weights are built from constants and counts);
@@ -143,9 +167,10 @@ inverting review passes and the CoS passes the go to the owner. Record:
   `buy_hold_spy`, `sixty_forty`, `equal_weight`, `xs_momentum`, `crypto_mean_reversion`,
   `preset_middle`; continuous `ts_momentum`, `vol_target_spy`, `risk_parity`, `preset_careful`,
   `own_vol_70` (weights scaled by realized volatility).
-- **Per day, public:** a continuous book's line holds no weight, unit, cash, equity or reason;
-  only `time`, `strategy`, `kind`, `data_through`, `commitment` (and the code ids). A discrete
-  book's line adds its `state` label: each held asset with its weight as a small fraction
+- **Per day, public:** a P2-priced book's line is `kind` `commitment-only`: `time`, `strategy`,
+  `kind`, `data_through` (bar dates), `commitment` and the code ids, nothing else. A coin-only
+  continuous book's line is the same with `kind` `continuous`. A coin-only discrete book's line
+  adds its `state` label: each held asset with its weight as a small fraction
   (`SPY 3/5, TLT 2/5`, `cash`; `publish.state_label`, which refuses any weight that is not a
   fraction with denominator up to 120, so a misclassified book fails loudly instead of publishing
   a continuous number).
@@ -179,19 +204,16 @@ inverting review passes and the CoS passes the go to the owner. Record:
   seen, the commitment of its last decision} (`publish.close_record`), then nothing more. The
   close record is rebuilt from the ledger alone, so it reopens without prices; a closed book is
   no longer replayed.
-- **Performance** (ruling 22:32 UTC; the binding rule is the LP leak test): over everything
-  published together (the labels, the table, the public crypto prices and the cash rate) no P2
-  instrument's return over any span of months may be bounded tighter than 1 percentage point
-  (`grimstrade.leaklp`: the strongest reader knows every book's P2 weights month by month and
-  every non-P2 part of its return; each published cell is a slab; HiGHS finds the narrowest
-  shadow on every instrument and span). The schedule that passes (`weekly.schedule`): a book
-  that holds a P2 instrument publishes per **calendar quarter in 5-point bands** (`+5 to +10%`),
-  yardsticks included; a book of coins and cash only (`buy_hold_btc`, `crypto_mean_reversion`)
-  per calendar month in whole percent (it bounds no P2 price). Before publishing, the runner runs
-  the LP over the whole record's cells, oldest first, and withholds any cell that would bring a
-  P2 span under 1.5 points (`weekly.PUBLISH_MIN`, the margin over the CI's 1-point fail line;
-  fail closed; shown as `-`). The build fails if the idealised record or the real-code record
-  breaches 1 point (`tests/test_leak_lp.py`). No daily or weekly equity anywhere.
+- **Performance** (ruling 23:50 UTC; replaces private-publish-3's LP-checked quarterly bands,
+  which two inverting reviews could still narrow under 1 point): only the coin-only books have a
+  public figure, per calendar month in whole percent (`weekly.render_public`); a cell the
+  previous page showed keeps its text (frozen). A P2-priced book has no row at all: no band, no
+  dash, no decoy. No daily or weekly equity anywhere. The runner runs no LP and needs no
+  scipy or numpy (no runtime dependency at all, so no optional install can stop the public run);
+  the LP is a CI test (`tests/test_leak_lp.py`, scipy in the dev group): on a simulated private
+  record the strongest reader (every book's exact P2 weights month by month, every non-P2 part
+  of its return) gets nothing but the reader's prior on every P2 instrument's return over every
+  run of months, while one quarterly band of #499's kind bounds SPY's quarter to about 5 points.
 - **Failure messages** (ruling 22:32 UTC (b)): in private mode every public problem line and
   every line of the Actions log's failure stream is generic: the kind of failure and the
   instrument or book, no count, day, amount or quoted exception (`publish.generic`). The detail is
@@ -199,8 +221,9 @@ inverting review passes and the CoS passes the go to the owner. Record:
   not reopen, the record checks).
 - **Leak tests** (`tests/test_private_publish.py`, synthetic answers, placeholder host, fake
   key): an allowlist of every public file a private run writes and the type of each field in it;
-  non-interference (private prices moved by a cent give the same public bytes once the opaque
-  hashes are set aside); a discrete label is the same for every close on one side of its rule's
+  non-interference: a record whose ETF prices after the switch are an independent random walk
+  gives the same public bytes as the original once the opaque hashes are set aside (and so does
+  one with prices moved by a cent); a book that reads an ETF on one run stays commitment-only; a discrete label is the same for every close on one side of its rule's
   threshold; review-444's quadratic has no weight to work on (`tests/test_private_weights.py`
   shows it would still pin the close to under 1% from the private whole-percent weight).
 
@@ -377,6 +400,11 @@ or an error message. Removing the key switches back to public mode on the next r
 files would then grow again from the switch day, missing the private stretch, so switching back
 is a record break to note in DECISIONS, not a free toggle. Changing the salt secret is a record
 break too (no earlier private line reopens): it is made once and kept.
+
+**Before the ask, the owner decides whether it is worth it** (private-publish-4): switching on
+means the public trail of every ETF book shrinks to "a decision was fixed today" (see
+"Private-mode publishing" above); its record and returns become private. Only the coin books stay
+fully visible in summary.
 
 **The owner's ask** (in next-steps.md, "Needs the owner's hands"): in GrimsVerk/GrimsTrade,
 Settings > Secrets and variables > Actions, set `MARKETDATA_API_KEY` and `MARKETDATA_API_CONFIG`
