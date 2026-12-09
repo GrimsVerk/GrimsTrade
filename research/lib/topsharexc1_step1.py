@@ -70,7 +70,7 @@ REP_FIRST, REP_LAST, REP_UNTOUCHED = 1990, 2025, 2017
 def cache() -> Path:
     import long_macro_build as lmb
 
-    return lmb.mf.lxf.cache_root()
+    return lmb.root().parent  # lmb.root() = <cache>/<long-macro dir>
 
 
 # --- the dose source ---
@@ -90,13 +90,15 @@ def load_wid(d: Path) -> dict[str, dict[str, dict[int, float]]]:  # pragma: no c
                 ok = row[0] == a2 and row[2] == "p99p100" and row[4] != ""
                 if ok and v[0] == "s" and v[1:6] in ("fiinc", "ptinc"):
                     s.setdefault(v, {})[int(row[3])] = float(row[4])
+                    if len(row) > 7 and row[7] != "":
+                        s.setdefault(v + ":q", {})[int(row[3])] = float(row[7])
         out[a2] = s
     return out
 
 
 def fiscal(s: Mapping[str, Mapping[int, float]]) -> tuple[str, dict[int, float]]:
     """The fiscal-income series with the most years (one population unit; no splicing)."""
-    c = [(len(v), k) for k, v in s.items() if k.startswith("sfiinc")]
+    c = [(len(v), k) for k, v in s.items() if k.startswith("sfiinc") and ":" not in k]
     if not c:
         return "-", {}
     k = max(c)[1]
@@ -194,9 +196,30 @@ def m_eff(d: Panel, ks: Sequence[tuple[str, int]], lag: int) -> tuple[float, flo
     return rb, m / (1 + (m - 1) * max(rb, 0.0)), len(rs)
 
 
-def report(name: str, d: Panel, ks: Sequence[tuple[str, int]], lag: int) -> list[str]:
+def report(
+    name: str,
+    d: Panel,
+    ks: Sequence[tuple[str, int]],
+    lag: int,
+    like: Sequence[tuple[str, int]] | None = None,
+) -> list[str]:
+    """`like`: take the dose acf and M_eff from these keys instead (a short window's own acf
+    and cross-correlation are biased or undefined)."""
     if len(ks) < 30:
         return [f"- {name}: {len(ks)} rows, too few"]
+    if like is not None:
+        rho_l = ix.acf1_on(d, like, lag)
+        _, me_l, _ = m_eff(d, like, lag)
+        yrs_l = len({t for _, t in ks})
+        ne_l = min(ix.cap(ks, rho_l), yrs_l * me_l)
+        pw_l = " / ".join(f"{ix.power(r, ne_l):.3f}" for r in (0.15, 0.30, 0.50))
+        extra = [
+            f"  - with the full-window acf {rho_l:+.3f} and M_eff {me_l:.1f}: cap "
+            f"{ix.cap(ks, rho_l):.0f}, years x M_eff {yrs_l * me_l:.0f}; **N_eff {ne_l:.0f}**; "
+            f"power IR 0.15 / 0.30 / 0.50: **{pw_l}**"
+        ]
+    else:
+        extra = []
     yrs = sorted({t for _, t in ks})
     per: dict[str, int] = {}
     for i, _ in ks:
@@ -215,6 +238,7 @@ def report(name: str, d: Panel, ks: Sequence[tuple[str, int]], lag: int) -> list
         f"{rb:+.3f} ({npair} pairs), M_eff {me:.1f}",
         f"  - cap {cap:.0f} (two-way acf: {ix.cap(ks, rho2):.0f}); years x M_eff {side:.0f}; "
         f"**N_eff {ne:.0f}**; power IR 0.15 / 0.30 / 0.50: **{pw}**",
+        *extra,
     ]
 
 
@@ -262,13 +286,45 @@ def main() -> None:  # pragma: no cover - cache
         + ", ".join(f"{c} {span(fiscal(wid[I3[c]])[1])}" for c in fis_out)
     )
     out += ["", "## Replication leg (JKP outside JST, presence only)", ""]
-    for lag, first, nm in (
-        (3, REP_FIRST, "all JKP years"),
-        (3, REP_UNTOUCHED, f"outcome years >= {REP_UNTOUCHED} only"),
-        (2, REP_FIRST, "all JKP years, dose of T-2"),
-    ):
-        ks = rep_keys(outside, dpt, lag, first, REP_LAST)
-        out += report(f"pre-tax share, dose of T-{lag}, {nm}", dpt, ks, lag)
+    full = rep_keys(outside, dpt, 3, REP_FIRST, REP_LAST)
+    out += report("pre-tax share, dose of T-3, all JKP years", dpt, full, 3)
+    late = rep_keys(outside, dpt, 3, REP_UNTOUCHED, REP_LAST)
+    out += report(
+        f"pre-tax share, dose of T-3, outcome years >= {REP_UNTOUCHED}", dpt, late, 3, full
+    )
+    out += report(
+        "pre-tax share, dose of T-2, all JKP years",
+        dpt,
+        rep_keys(outside, dpt, 2, REP_FIRST, REP_LAST),
+        2,
+    )
+    # dose years whose own value has a data-quality score >= 3 (the database's 0-5 score)
+    qual = {c: wid.get(I3[c], {}).get(PTINC + ":q", {}) for c in outside}
+    for qmin in (3, 4):
+        dq: Panel = {
+            c: {t: v for t, v in dpt[c].items() if qual[c].get(t, -1) >= qmin} for c in dpt
+        }
+        kq = rep_keys(outside, dq, 3, REP_FIRST, REP_LAST)
+        out += report(f"pre-tax share, dose of T-3, dose-year quality >= {qmin}", dq, kq, 3)
+    qc: dict[float, int] = {}
+    for c, t in full:
+        q = qual[c].get(t - 3, -1.0)
+        qc[q] = qc.get(q, 0) + 1
+    out.append(
+        "- quality score of the dose year over the all-years rows: "
+        + ", ".join(f"{k:g}: {v}" for k, v in sorted(qc.items()))
+    )
+    # same score for the long leg's pre-tax rows (JST)
+    qj = {i3: wid.get(a2, {}).get(PTINC + ":q", {}) for i3, a2 in JST_A2.items()}
+    kj = ix.keys(cs, yp, dpt_jst, dpp, hy, lag=3)
+    qcj: dict[float, int] = {}
+    for i, t in kj:
+        q = qj[i].get(t - 3, -1.0)
+        qcj[q] = qcj.get(q, 0) + 1
+    out.append(
+        "- (JST pre-tax rows) quality score of the dose year: "
+        + ", ".join(f"{k:g}: {v}" for k, v in sorted(qcj.items()))
+    )
     print("\n".join(out))
 
 
