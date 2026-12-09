@@ -865,6 +865,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W123 via GDELT: not queued (W31's F1 filter and W18's power; W123 already killed by R123). No card, no gate, counts unchanged.
 - DONE 2026-12-09 turnover-xc-2 (PR #534; card first d83e1d0e; record `research/turnover-xc-2.md`): TX1 (gate W127) FAILS. Market-wide liquidity premium (lead: NEW mechanism): WDI turnover ratio as first published, ln minus own trailing 5-year mean, as-known year-demeaned, against the next-year JKP USD excess return, 84 markets, 1,170 rows, return years 1999-2022: b -1.72 % a year per SD, DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4. +1 mechanism, +1 gate (149 / 131, bar 0.000671). Under-powered at IR 0.15 (stated on the card).
   - Gate id W127 given by the lead at review (tries row, gate-null row and "Count after W127" note filled in). No follow-ups needed.
+- DONE top-share-xc-2 (PR #535; `research/top-share-xc-2.md`): top 1% income share (WID) on country-years the 2017
+  Toda-Walsh panel did not use; step A power 0.826 at IR 0.30 (N_eff 223, dose only) passed the lead's 0.60 rule; TS1
+  FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
+  premium" (+1 mechanism, +1 gate: 150 / 132 after W127, bar 0.10 / 150 = 0.000667). Gate id W128 given by
+  the lead at review (tries row, gate-null row, "Count after W128" note filled in). Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
