@@ -78,12 +78,12 @@ runs"). So every result is judged against how many ideas were tried, not on its 
 
 The project keeps two counts, each giving a bar:
 
-- **The family bar, per mechanism.** On `main` there are **148 mechanisms, 30 of them tested by a
-  full strategy, none passed** (`research/gate-null.md`, "Count after summary-32"). The next
-  strategy test must reach p < 0.10 / 148 = **0.00068** (same section; the rule's origin:
+- **The family bar, per mechanism.** On `main` there are **150 mechanisms, 30 of them tested by a
+  full strategy, none passed** (`research/gate-null.md`, "Count after summary-33"). The next
+  strategy test must reach p < 0.10 / 150 = **0.00067** (same section; the rule's origin:
   `research/wide-6.md`, "Family count").
 - **The pick bar, per try.** The register collects every try from every pushed branch: about
-  **5,800 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
+  **5,900 distinct tries** (the exact, current count is in `research/register/BAR.md`, "Counts"),
   of which the ones that could have been picked, plus search rows at their
   stated size, plus **12 live strategies**, give **N = 1,761** for a new pick
   (`research/register/BAR.md`, "Counts"). Tries are correlated (average correlation 0.55), so
@@ -96,7 +96,7 @@ The project keeps two counts, each giving a bar:
 
 Why the gate needs **kill-only** and **replication** on top: a gate usually compares the true
 result with 40 placebos. The best it can say is "the true result beats all 40", a p of about
-0.024, far above 0.00068, and a design with about ten independent episodes cannot honestly claim
+0.024, far above 0.00067, and a design with about ten independent episodes cannot honestly claim
 more (`research/gate-null.md`, step 7). So a gate pass is not evidence; only a replication on
 independent data that also passes would be (`research/SUMMARY.md`, "Lessons").
 
@@ -107,10 +107,10 @@ check for a step in the input around 2009 that lines up with the outcome's own p
 ## 4. What the record shows so far
 
 **Nothing has passed.** In plain numbers on `main` (`research/gate-null.md`, "Count after
-summary-32"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
+summary-33"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
 
-- 148 mechanisms written down, 30 tested by a full strategy, none passed.
-- 130 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
+- 150 mechanisms written down, 30 tested by a full strategy, none passed.
+- 132 gates run. Ten passed kill-only (W32, W36, W45, W53, W73, W99, W111, W114, W117, W123),
   and **all ten were killed by their replications** (R32, R36, R45, R53, R73, R99, R111, R114,
   R117, R123). W114 and W117 were one survey-confidence signal.
 - The first seven passes, at a rank p near 0.024 each, are "about what chance gives"
@@ -118,9 +118,11 @@ summary-32"; `research/SUMMARY.md`, "Verdicts of 2026-12-09"):
 - Most gates could see only large effects (`research/gate-power-2.md`, `research/gate-power-3.md`):
   "nothing passed" is good evidence against large effects and weak evidence against small ones
   (a post hoc reading; after gate-power-custody took out the rows built from P8-origin reads, the
-  kept rows say the same: median power 46% at a partial R^2 of 1%).
+  kept rows say the same: median power 46% at a partial R^2 of 1% over gate-power-2's 65 kept
+  rows, 41.5% over all 84 kept rows).
 - A dead idea may be tested again only with a design that has real power, shown before any
-  result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed.
+  result (`docs/DECISIONS.md`, 2026-12-09). The first two such re-tests (W125, W126) both failed, and so did the two new ideas
+  tested after them (W127 share turnover, W128 top income share).
 
 **Why that is still useful:**
 
@@ -236,7 +238,7 @@ Each term in one or two sentences, with the file that defines it.
     test one mechanism, and the count sets the family bar. `research/wide-1.md`,
     `research/gate-null.md` ("Current counts").
 12. **Family bar.** The p-value the next strategy test must beat: 0.10 divided by the number of
-    mechanisms (0.10 / 148 = 0.00068). `research/gate-null.md` ("Count after summary-32"),
+    mechanisms (0.10 / 150 = 0.00067). `research/gate-null.md` ("Count after summary-33"),
     `research/wide-6.md` ("Family count").
 13. **Register and N.** The register collects every try from every pushed branch; N for a new
     pick is the selectable tries plus search rows at their stated size plus live strategies

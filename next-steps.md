@@ -850,7 +850,34 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
+- [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
+  2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
+  method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
+  (`research/wide-58.md`, custody note). bis-vintage-1: no desktop timer until the owner says yes; a lane takes
+  the dated snapshot when a lead runs near the 12th (irregular dates); today's run found 2026-12-09 complete,
+  0 requests, verified (`research/bis-vintage-1.md` section 9).
+- DONE summary-33 (PR #563, branch summary-33): recount with ledgerconsistency1.py = 150 mechanisms / 30 tested / 132 gates /
+  ten kill-only passes, all ten killed (W127 and W128 new, both fail); difference 0 against "Count after W128". gate-null.md:
+  "Count after summary-33" (bar 0.10/150 = 0.00067, z 3.21) and verdict rows for W127, W128. SUMMARY: verdicts of 2026-12-09
+  day (#502 with #467/#483/#499, #507, #523-#537, #541-#551, #554-#556, #564: W127, W128; step-1 and idea-hunt lanes; P8 custody,
+  gate-power-custody's kept rows 65 at 46.3% and 84 at 41.5%, 38.6 expected passes at r 1%, 14 held, R36 withdrawn, W82 held;
+  audit hook; BIS snapshots; private mode off), counts in What we know now, Still open. Pooled tally wording untouched
+  (tally-12-joint, #553). INDEX: 27 rows (400). Guide counts. Register re-run on every remote branch: 5,913 tries, N 1,761 /
+  N_eff 798 / z 4.84 unchanged. 32 entries here marked `[folded: summary-33]`. No statistic, no try.
+- DONE 2026-12-09 country-risk-xc-1 step 1 (branch country-risk-xc-1; card `research/cards/country-risk-xc-1.md`, record
+  `research/country-risk-xc-1-step1.md`; dose side only, no return read): design A (WGI governance change) has NO as-known
+  route: the open WDI archive holds the estimates only from its 2023-12 vintage, so return years 2024-2025 (177 rows), power at
+  most 0.69 at IR 0.30: the re-test guard (W27 line 0.74, W41 0.70) FAILS; design A stops. The revised current release would
+  have N_eff 356 (0.98) but its dose correlates only 0.83 with first-published values. Counts unchanged.
+  - Lead: counting call (W27 by the card) does not change the verdict. Only rescue: past WGI release files from a web archive or
+    a third-party compilation (neither ruled; CoS check only if the lead wants the idea alive).
+- DONE 2026-12-09 names-ids-5 (PR #574; record `research/names-ids-5.md`): names-ids-4's follow-ups. Shiller's 10-year
+  yield column label in plain words (48 lines, 21 files; unused `long_bond.YIELD_LABEL` removed), wide-49's credit
+  folder constant `CREDIT_DIR` resolved from the registry (same path), slow-1 `--report` renders the inputs named after
+  P10's indices by public names (`snaps.new_input` / `old_input`, whole names). Re-runs equal (labels only). No number changed.
+  - CoS: 55 `[guard.existing]` line entries no longer match the tree (list in the lane's hand-back); drop them.
+  - Stage 3 (#538): the `research/ideas.md` idea key, the `moments.jsonl` row, the register rows, then the rest of the note.
+- [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
   assumed N_eff 200, power 0.11 / 0.76 at IR 0.15 / 0.30; new by search or W29's; counter-evidence Zhang JF 2025).
@@ -859,7 +886,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
     archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
     WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
-- DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
+- DONE 2026-12-09 ideas-hunt-8 (PR #559, branch ideas-hunt-8; `research/ideas-hunt-8.md`; no statistic, no card, no gate): wider hunt in seven
+  unmined fields. Step, wave and world doses (legal events, demography, shipping, technology diffusion) fail on power. Four candidates,
+  each next to a dead mechanism: `heat-shock-xc` (local heat under-reaction; near W43), `privatisation-xc` (likely W27/W41),
+  `migrant-housing-xc`, `demog-demand-ind`. Review fix: guards shown on both readings (strict / analytic); superseded by CoS R1
+  (#575, pooled per-period IR): annual designs need about 155 years for 0.70 at pooled IR 0.30, so all fail (heat JST 1902-2020 about
+  0.52, the rest 0.03-0.14). No step-1 lane. Counts unchanged.
+- DONE carbon-xc-1 steps 1 and 1b (PR #557, branch carbon-xc-1; `research/carbon-xc-1.md`): dose side only, no return read.
+  37 WDI archive vintages on disk (795 MB, sha256 manifest). Analytic: N_eff 738 (88 markets, 22 return years 2000-2024),
+  power 1.00 at IR 0.30. Step 1b (lead's condition): CX1's own DK t simulated on the real rows and dose, 2,000 draws:
+  power 1.000 at IR 0.30 per row (about 2.7 as a yearly portfolio IR); 0.088 at a yearly portfolio IR of 0.30;
+  0.965 at IR 0.15 per row; bar met; null size about 1% at t >= 3.211 (DK t oversized on 22 years, SD 1.27).
+  NEW accepted by the lead (CoS may still rule re-test; same bar); gate W129 reserved. Next: a fresh review merges #557;
+  the go for step 2 (gate W129 = CX1, card unchanged) waits for power-calib-1.
+- [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
   as-of reader `bisvintage.file_for(as_of, flow)` raises instead of falling back. First vintage 2026-12-09:
@@ -868,14 +908,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     snapshot`, then `... verify` and `... compare`; note the revision counts. Cadence (desktop timer or manual
     habit; no GitHub workflow, owner data rule 2) is the CoS's call: record section 6.
   - WIDER: add `WS_GLI` / `WS_XRU` to `FLOWS` if a gate needs them.
-- DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
+- DONE tally-12-joint (PR #553; `research/tally-12-joint.md`): joint re-pairing of the linked gates on
+  tally-11-open's open set (post hoc). Two reviews: the bounded variant missed failed edges inside a
+  joint part (fixed, `bound_inner`); tally-11-open's chain is not the most cautious reading of its own
+  links. Readings (HM common r without W41): joint 0.35%, bounded 0.45%, ISO3-keyed chain 0.46% (not
+  carded), tally-11-open's chain 0.63%, every link bounded (`allfrechet`) 0.70%; IR95 joint 0.192 /
+  0.175, chain 0.249 / 0.237, every link bounded 0.275 / 0.321; J3 joint 0.44%, bounded 0.51%, every
+  link bounded 0.64%, chain 0.70%. Keying error: W121-W56 is +0.030 on all markets, not +0.22 (two-letter
+  codes met Japan cells only); correction lines appended to tally-11-open / tally-9. SUMMARY (CoS ruling
+  R2) relies on the most cautious: common r about 0.70%, IR95 about 0.275 / 0.32, J3 0.70% (chain);
+  chain and joint figures named beside it. Follow-ups: DEEPER true joint simulation of the five
+  under-reached edges (R114-R117, R106-W39 / W64 / R106b, W125-R53); a carded rule for which links a
+  tally bounds (readings run 0.35% to 0.70% on that choice).
+- [folded: summary-33] DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
   bars are identical; cache-picks parses once. Offline suite 377 s -> 221 s (2943 -> 2944 passed, one new memo test).
   Follow-up DEEPER: `data.visible` is days x bars per replay; a bisect would make it linear (src change: review +
   dry run).
-- DONE p8-audit-ci (PR #551; `research/p8-audit-ci.md`): open-audit hook `research/lib/p8audit.py` refuses P8-origin opens/listings without `GRIMSTRADE_P8_REPRODUCE` naming an allowed gate; installed by `tests/conftest.py` for every session (CI too; a swallowed refusal still fails the test); lane runs: `uv run python -I research/lib/p8audit.py <script> [args]` (exit 3 on any refusal). Full suite, real cache root, flag unset: 3005 passed, 509 cache-root opens, 0 P8-origin. Lead: paste the record's lane-common wording into the lane brief. Follow-up: run the gate-power/tally capture scripts under the hook; WIDER: same hook for P0/P10.
-- DONE gate-power-cure-1 (PR #554, first based on #550's branch, now on main after #550; `research/gate-power-cure-1.md`): W82 not
+- [folded: summary-33] DONE p8-audit-ci (PR #551; `research/p8-audit-ci.md`): open-audit hook `research/lib/p8audit.py` refuses P8-origin opens/listings without `GRIMSTRADE_P8_REPRODUCE` naming an allowed gate; installed by `tests/conftest.py` for every session (CI too; a swallowed refusal still fails the test); lane runs: `uv run python -I research/lib/p8audit.py <script> [args]` (exit 3 on any refusal). Full suite, real cache root, flag unset: 3005 passed, 509 cache-root opens, 0 P8-origin. Lead: paste the record's lane-common wording into the lane brief. Follow-up: run the gate-power/tally capture scripts under the hook; WIDER: same hook for P0/P10.
+- [folded: summary-33] DONE gate-power-cure-1 (PR #554, first based on #550's branch, now on main after #550; `research/gate-power-cure-1.md`): W82 not
   cured: the RTDS unemployment vintages are quarterly (the on-disk 2026-11-12 file was a 404 page;
   `rucQvMd.xlsx` fetched), t +0.515 on 105 rows vs recorded +0.425 on 176; no switch, W82 held,
   aggregates unchanged (on #550 head 9d11198e: 65 rows 46.3%, 84 rows 41.5%, 38.6 expected
@@ -884,7 +936,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   separate lane, outside the aggregates). No held row is curable from files on disk. Follow-ups:
   CoS to rule on W95's script-fetched publisher B copies (no manifest line); re-run
   `gpcure1.py --aggregates` if #550 changes again before it lands.
-- DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
+- [folded: summary-33] DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
   `research/gate-power-custody.md`): run-time audit of the 32 listed gate-power rows; 17 untouched, 14 held
   (P8 on the row's path, open copy not on disk), R36 withdrawn (review of #550 moved W95, W99, W100, W101
   from held to untouched); gate-power-2's kept 65 rows median 46.3% at r 1% (46.3% on 83 as recorded), all
@@ -894,7 +946,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (publisher A, BEA, Board G.19 / G.17 release archives, Philadelphia Fed monthly CPI, publisher B);
   lead: should `snaps.p8_guard` refuse gate-power-2's cached draws of W58, W74, W91, W95, W98-W101, W108 as it does
   W56's; remove the scratch checkouts `grimstrade-lanes/gpc-old-*` after merge.
-- DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
+- [folded: summary-33] DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
   (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
   (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve
   files quarantined). Publisher A's open copy is a CoS hand download (private item
@@ -903,28 +955,28 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     `uv run python -I research/lib/bondres1_check.py`; put ids whose gates reproduce to 1e-10 into
     `bondres1.SWITCHED`; record gaps for the rest.
 
-- DONE tally-11-open (PR #545; `research/tally-11-open.md`): post hoc custody re-tally of tally-9's equity
+- [folded: summary-33] DONE tally-11-open (PR #545; `research/tally-11-open.md`): post hoc custody re-tally of tally-9's equity
   readings without W50 and W53-W55 (P8 rule), W56 / W59 re-simulated from open data, every gate on one yardstick
   (R117 / W115 per-calendar, R114 in). Common r without W41 0.47% -> 0.63% (links ignored 0.33% -> 0.41%), J3
   0.58% -> 0.70%, IR95 0.224 -> 0.249 / with additions 0.213 -> 0.237; E-S2 unchanged; no reading tightens.
   Follow-ups: SUMMARY to quote this re-tally once merged (wording in the record); joint simulation of the
   cross-calendar linked gates (DEEPER); bond family custody after #541's hand-download item.
-- DONE p8-slip-3 (PR #547; `research/p8-slip-3.md`): gate-power-2's W50 and W53-W55 power figures withdrawn ("withdrawn (P8-origin, p8-exit-1)"), W56's kept (draws used no P8 value); bond draws gated (W63/66/70/76/78, R76; gate-power-2's W74 draws); raw P8 readers limited to their own gate sets (`snaps.P8_READERS`). Lead item: `macro.Features` loads lazily, so importing `idea_macro` reads no P8 path. For the lead/CoS: the gate-power-2/-3 aggregates still include the withdrawn rows; more gate-power-2/-3 rows may have read P8 copies after #406 (static list in the record, unverified); tally-bond-indep-1's independent path read P8 short rates on 2026-12-08; re-test guard tables cite W48/W73/R73/W82/W101 rows from that list. Follow-ups: gate the tally-3 / gate-power captures of P8-reading modules by path; verify the candidate rows' t paths.
-- DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
+- [folded: summary-33] DONE p8-slip-3 (PR #547; `research/p8-slip-3.md`): gate-power-2's W50 and W53-W55 power figures withdrawn ("withdrawn (P8-origin, p8-exit-1)"), W56's kept (draws used no P8 value); bond draws gated (W63/66/70/76/78, R76; gate-power-2's W74 draws); raw P8 readers limited to their own gate sets (`snaps.P8_READERS`). Lead item: `macro.Features` loads lazily, so importing `idea_macro` reads no P8 path. For the lead/CoS: the gate-power-2/-3 aggregates still include the withdrawn rows; more gate-power-2/-3 rows may have read P8 copies after #406 (static list in the record, unverified); tally-bond-indep-1's independent path read P8 short rates on 2026-12-08; re-test guard tables cite W48/W73/R73/W82/W101 rows from that list. Follow-ups: gate the tally-3 / gate-power captures of P8-reading modules by path; verify the candidate rows' t paths.
+- [folded: summary-33] DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
   module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite
   1,078 s -> 361 s (2883 -> 2884 passed, one new memo test). Follow-ups: WIDER opt `test_audit_ledger.py` and
   `test_audit_stats.py` into `research_memo` (~100 s); share the private-mode synthetic trails of
   `test_private_publish.py`/`test_leak_lp.py` after profiling (~105 s). DEEPER: memo inside `ledger.py` (runner
   change: dry run + review); bound the every-branch read using the register.
-- DONE p8-resource-2 (PR #541; `research/p8-resource-2.md`): BIS household and corporate credit and real house prices
+- [folded: summary-33] DONE p8-resource-2 (PR #541; `research/p8-resource-2.md`): BIS household and corporate credit and real house prices
   now have an open copy (BIS bulk files, cite the BIS; open readers `hhcredit1.load_open`, `gatenull5.load_w54_open`,
   `panelepisodes1.load_w55_open`). All five recorded gate t's reproduce from their run inputs (W50 +0.39, W53 -2.71,
   W54 -1.20, W55 -1.37, W56 -2.24, exact rows). The as-known gates W53-W55 cannot be rebuilt from the one-vintage open
   copy (open values on their calendar: -2.72 / -1.57 / -1.22). W56's dose is the Dallas Fed IHPD (open, no P8).
   Stays quarantined: W50 patent counts (P14, no open copy) and the W53-W55 vintages. Follow-ups: bond-gate ten-year
   yields from publisher A need a CoS hand download first; dated BIS snapshots from now on for open vintages.
-- DONE p8-slip-2 (PR #542; `research/p8-slip-2.md`; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1.
+- [folded: summary-33] DONE p8-slip-2 (PR #542; `research/p8-slip-2.md`; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1.
   Withdrawn: per-market-ir-1's results, check-E cells with W50 / W53-W55 (tally-7, -9), their rebuilt real t
   (tally-joint-2), #529. Provisional (CoS 13:27): tally-7/8/9/joint-2/r114 readings and the bond family (W63).
   W56 shown clean (IHPD + French only) and restored. `snaps.p8_guard` + GRIMSTRADE_P8_REPRODUCE in every
@@ -932,24 +984,24 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: re-tally without W50 / W53-W55 (separate lane, launched by the lead); W63 re-sourcing (separate lane);
     gate-power-2 rebuilt W50 / W53-W56 designs after #406 (cache times 2026-12-08 22:10-22:36 UTC), lead to rule;
     a W56-only loader before any W56 joint-draw rebuild; gate the data-long-3 / data-long-4 built panels by path.
-- DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
+- [folded: summary-33] DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
   **Results withdrawn under p8-exit-1** (p8-slip-2, 2026-12-09): its readings rested on W50 / W53-W56 designs rebuilt from
   P8-origin files after the rule; the record is a stub, figures only in a private note.
   - Follow-ups: none from its results; a per-market reading only on gates not resting on P8-origin files, under a new card.
-- DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
+- [folded: summary-33] DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
   dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
   Lead's ruling 2026-12-09: `fsr-tone-xc` counts under W105 (re-test rule); PARKED until a separate data lane (30-35 central-bank
   hosts, about 2,000 PDFs) and a power guard against every earlier W105-mechanism gate. `flu-xc` PARKED until the CoS reads the
   international surveillance database's terms (CoS item); counting call (new vs W30) at its step 1. Re-tests W31 via cloud cover and
   W123 via GDELT: not queued (W31's F1 filter and W18's power; W123 already killed by R123). No card, no gate, counts unchanged.
-- DONE 2026-12-09 turnover-xc-2 (PR #534; card first d83e1d0e; record `research/turnover-xc-2.md`): TX1 (gate W127) FAILS. Market-wide liquidity premium (lead: NEW mechanism): WDI turnover ratio as first published, ln minus own trailing 5-year mean, as-known year-demeaned, against the next-year JKP USD excess return, 84 markets, 1,170 rows, return years 1999-2022: b -1.72 % a year per SD, DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4. +1 mechanism, +1 gate (149 / 131, bar 0.000671). Under-powered at IR 0.15 (stated on the card).
+- [folded: summary-33] DONE 2026-12-09 turnover-xc-2 (PR #534; card first d83e1d0e; record `research/turnover-xc-2.md`): TX1 (gate W127) FAILS. Market-wide liquidity premium (lead: NEW mechanism): WDI turnover ratio as first published, ln minus own trailing 5-year mean, as-known year-demeaned, against the next-year JKP USD excess return, 84 markets, 1,170 rows, return years 1999-2022: b -1.72 % a year per SD, DK t -1.40, calendar rank 4 of 21, #284 percentile 19.4. +1 mechanism, +1 gate (149 / 131, bar 0.000671). Under-powered at IR 0.15 (stated on the card).
   - Gate id W127 given by the lead at review (tries row, gate-null row and "Count after W127" note filled in). No follow-ups needed.
-- DONE top-share-xc-2 (PR #535; `research/top-share-xc-2.md`): top 1% income share (WID) on country-years the 2017
+- [folded: summary-33] DONE top-share-xc-2 (PR #535; `research/top-share-xc-2.md`): top 1% income share (WID) on country-years the 2017
   Toda-Walsh panel did not use; step A power 0.826 at IR 0.30 (N_eff 223, dose only) passed the lead's 0.60 rule; TS1
   FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
   premium" (+1 mechanism, +1 gate: 150 / 132 after W127, bar 0.10 / 150 = 0.000667). Gate id W128 given by
   the lead at review (tries row, gate-null row, "Count after W128" note filled in). Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
-- DONE names-ids-4 (PR #533; `research/names-ids-4.md`): names built from private sources' own series codes renamed to
+- [folded: summary-33] DONE names-ids-4 (PR #533; `research/names-ids-4.md`): names built from private sources' own series codes renamed to
   plain words in the current tree: 129 lines in 40 files outside the two logs -> 10 lines in 6 files (substring matcher);
   frozen rows keep the old spelling via `snaps.old_variant` (`[P8] variant_tokens`, private). No number changed (six
   modules re-run offline, equal after the rename); runner untouched. Guard: substring matching in any case with a private
@@ -967,23 +1019,23 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 gate-power-3 (PR #518; card first; record `research/gate-power-3.md`): 20 more gates in the power table (section appended to `research/results/gate-power.md`). Median rule (b)/(a) power at r 1% 36% (103 rows: 42%). R106 51.6% at r 1% (rule (d) 45.3%), post hoc about 71% at IR 0.30 against the analytic 0.89 the re-test rule used; the trilemma call stands. R106 was missed by gate-power-2 because money-growth-1 fits the negated dose; R36 / W61 run through module subcommands. No count change.
   - WIDER: adapters on the row builders of W121 / W125 (within-transformed two-way designs) and W115; the 15 early own-statistic gates (ann-1, critical-slowing, W3, W12-W17, W19, seasonal-20y, weather-1/2, W31, W37); rule (d) for W123 / R123 (daily, slow).
   - DEEPER (lead's call): the re-test guard cites analytic power; say whether a guard states the simulated number too (R106: 0.71 vs 0.89 at IR 0.30).
-- DONE 2026-12-09 data-paths-3 (engineering, no statistic, no card, one note row; PR #530; record
+- [folded: summary-33] DONE 2026-12-09 data-paths-3 (engineering, no statistic, no card, one note row; PR #530; record
   `research/data-paths-3.md`): `gatenull2_rescore_a` reads through the harness loaders by default
   (`[p0] held_dir`, `held_data`), `GATENULL2_DATA` optional; W25/W26 use raw closes as on wide-13's
   folder; W20-W28 outputs byte-identical to main offline. 17 reader docstrings reworded (AST
   unchanged). The guard test catches module/name aliases, research-folder aliases, f-strings,
   getattr; counts unchanged. No follow-ups needed.
 
-- DONE top-share-xc-1 (branch top-share-xc-1; `research/top-share-xc-1-step1.md`): step 1 only, no statistic. Top 1% income share (Toda-Walsh RFS 2020, b < 0, 1-year): counted NEW by the lane (wealth distribution, not W38's consumption cycle); under W38 the re-test guard fails. WID ruled open by its own open-access statement (CoS may override). Gate leg JST fiscal share, dose T-3: 680 rows, N_eff 127, power 0.05 / 0.47 / 0.98 at IR 0.15 / 0.30 / 0.50; untouched replication WID x JKP outside JST 2017+: N_eff 101, 0.34 at IR 0.30.
+- [folded: summary-33] DONE top-share-xc-1 (branch top-share-xc-1; `research/top-share-xc-1-step1.md`): step 1 only, no statistic. Top 1% income share (Toda-Walsh RFS 2020, b < 0, 1-year): counted NEW by the lane (wealth distribution, not W38's consumption cycle); under W38 the re-test guard fails. WID ruled open by its own open-access statement (CoS may override). Gate leg JST fiscal share, dose T-3: 680 rows, N_eff 127, power 0.05 / 0.47 / 0.98 at IR 0.15 / 0.30 / 0.50; untouched replication WID x JKP outside JST 2017+: N_eff 101, 0.34 at IR 0.30.
   - For the lead: counting call; whether a 0.47-at-IR-0.30 gate is worth a slot. CoS browser item: Toda-Walsh 2017 working paper (AEA 2017 meeting page, terms forbid scripts) for the international panel (countries, years, dose). Owner hand item if that does not settle it: RFS 2020 version + Internet Appendix.
   - Lead's ruling 2026-12-09 (record, last section): NEW mechanism (wealth-share heterogeneity premium), no guard; no card until the paper's international panel is known, then the gate goes on markets/years the paper did not use (JKP or JST, decided on the card before any outcome); dose years only WID quality >= 4 or tax-based. Power of the chosen leg after both filters to be measured on the card (step 1: JKP outside JST quality >= 4 is also 0.47 at IR 0.30).
 
-- DONE turnover-us-long-1 (branch turnover-us-long-1; `research/turnover-us-long-1.md`): stopped at step 1, no statistic.
+- [folded: summary-33] DONE turnover-us-long-1 (branch turnover-us-long-1; `research/turnover-us-long-1.md`): stopped at step 1, no statistic.
   No open US turnover ratio before 1975 (open: 1975 Census volume, NYSE share volume 1900-1970 without a denominator;
   World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
   items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
   unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
-- DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
+- [folded: summary-33] DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
   commodity idea hunt. One mechanism new by the lane's search with some power: `cycle-fx-xc` (business-cycle currency premium, Colacito,
   Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
   (BIS + Dallas Fed real-time vintages) as its replication leg. Ranks 3-6 weak (us-fiscal-fx, infl-experience-bonds, fiscal-cyclicality-fx,
@@ -995,7 +1047,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
     private lane file).
 
-- DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
+- [folded: summary-33] DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
   outcome. Counting: new mechanism by the lane's reading (market liquidity premium), not W9's or W114's; lead to
   rule. Under either dead mechanism the re-test guard fails (0.66 < 0.70). Source open: World Bank WDI
   `CM.MKT.TRNR` (CC BY 4.0 on the series; archive vintages from 1998) instead of GFDD. Power on the dose only:
@@ -1013,7 +1065,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - For the lead: the register refuses the open `register-redact-2` branch (#507): its redacted rows do not check under
     main's list ("does not match its own line"), so every register run on a full fetch fails until #507 merges or the branch
     is excluded; summary-32 ran on a scratch clone without that ref.
-- DONE ci-health-1 (PR #525; `research/ci-health-1.md`): the cancels are the concurrency group (every newer push
+- [folded: summary-33] DONE ci-health-1 (PR #525; `research/ci-health-1.md`): the cancels are the concurrency group (every newer push
   cancels the run in progress); runs now take ~27 min against a 30-min limit, so merge bursts leave main hours without a
   finished run. Main was RED at 08:08-08:30 UTC 2026-12-09: #532 and #523 added dated paths that
   `test_pinned_snapshots_are_named_once` refuses (a `fix-cache-pins` worktree is on it). The PR (runner-adjacent, ci.yml
@@ -1070,7 +1122,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   oil-diffusion-xc (0.05-0.15). Follow-ups: lead rules condition 3 and each counting; BIS full policy-rate
   fetch (about 40 banks) would roughly double rank 4's N_eff. No gate, one note row.
 
-- DONE register-redact-2 (runner + register tooling + guard test, PR #507; `research/register-redact-2.md`,
+- [folded: summary-33] DONE register-redact-2 (runner + register tooling + guard test, PR #507; `research/register-redact-2.md`,
   DECISIONS 2026-12-09): stage 2 of `ledger.REDACTED_KEYS` (hashes only, `src/grimstrade/redactions.py`): 63
   keys on 65 register rows that match a private guard name case-insensitively (62 in `paper-trail`'s research
   record, 1 not yet: register row `bd6d8f6e5c07ccbe-1`). Chain main -> this -> this: 8, 63, 0 replaced; N, N_eff,
@@ -1121,9 +1173,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: DEEPER horizon-matched common r (r per year, so R111 / W41 enter like one-year gates); WIDER cross-calendar
     check E (monthly vs quarterly / annual doses); an R114 adapter that re-scales per calendar.
 
-- DONE 2026-12-09 private-publish-4 (PR #502, supersedes #499 and #483, which it contains; runner change, private mode only, stays off): CoS ruling 23:50 UTC built. In private mode every book that reads or holds a P2-priced instrument (all ETF books, the ETF yardsticks included) publishes commitment lines only: no label, no performance figure, no band, no dash. The coin books (`buy_hold_btc`, `crypto_mean_reversion`) keep labels and monthly whole-percent returns (frozen cells). The split is measured from what each book's code touches (`grimstrade.pricesource`: read-logging history, audit hook, second run without the ETFs, holding counts; sticky), not a list and not `rulekind`. No LP, scipy or numpy at run time (no runtime dependency at all); the LP is a CI test showing the public set bounds no P2 return beyond the prior, and a record with an independent ETF walk after the switch gives byte-identical public files (hashes aside). Public mode byte-identical to main (two dry runs). Follow-ups: an inverting review of this design; forward-registry item 7 (P2-scored forward rules may still publish whole-percent figures) is for the CoS; the owner decides whether the thin public ETF trail is worth switching on (item 2 of "Needs the owner's hands"). Record `research/private-publish-4.md`.
-- DONE 2026-12-08 private-publish-3 inverting review 2 (PR #499; research/private-publish-3.md, "Inverting review 2"): **NOT READY for the secrets**. Fixed on the branch: the quarter that straddles the switch is never published (it pinned a P2 return to 0.03-0.21 points in about 2% of switch quarters; the runner treated the public pre-switch months as unknown), and a cell already on the page keeps its text (revisions, reopen failures and closed books could publish a second version). Open, for the CoS: (a) labels plus quarterly bands reach 0.17 points (1 of 300 idealised two-year records, month-end labels only; the runner's LP has no labels): options are label half-spaces in the LP, labels only at quarter ends, or no labels for books whose label compares a P2 price with anything but itself; (b) a withheld cell's dash names the withheld band (0.54 points; all 4 withheld cells in 2,400 quarters had one cutting band): proposed keyed decoys (withhold each P2 cell also with about 2% probability from a coin keyed by the salt secret); (c) `rulekind` calls a rule of many clean comparisons discrete (strict xfail tests). Public mode byte-identical to main (two dry runs).
-- DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
+- [folded: summary-33] DONE 2026-12-09 private-publish-4 (PR #502, supersedes #499 and #483, which it contains; runner change, private mode only, stays off): CoS ruling 23:50 UTC built. In private mode every book that reads or holds a P2-priced instrument (all ETF books, the ETF yardsticks included) publishes commitment lines only: no label, no performance figure, no band, no dash. The coin books (`buy_hold_btc`, `crypto_mean_reversion`) keep labels and monthly whole-percent returns (frozen cells). The split is measured from what each book's code touches (`grimstrade.pricesource`: read-logging history, audit hook, second run without the ETFs, holding counts; sticky), not a list and not `rulekind`. No LP, scipy or numpy at run time (no runtime dependency at all); the LP is a CI test showing the public set bounds no P2 return beyond the prior, and a record with an independent ETF walk after the switch gives byte-identical public files (hashes aside). Public mode byte-identical to main (two dry runs). Follow-ups: an inverting review of this design; forward-registry item 7 (P2-scored forward rules may still publish whole-percent figures) is for the CoS; the owner decides whether the thin public ETF trail is worth switching on (item 2 of "Needs the owner's hands"). Record `research/private-publish-4.md`.
+- [folded: summary-33] DONE 2026-12-08 private-publish-3 inverting review 2 (PR #499; research/private-publish-3.md, "Inverting review 2"): **NOT READY for the secrets**. Fixed on the branch: the quarter that straddles the switch is never published (it pinned a P2 return to 0.03-0.21 points in about 2% of switch quarters; the runner treated the public pre-switch months as unknown), and a cell already on the page keeps its text (revisions, reopen failures and closed books could publish a second version). Open, for the CoS: (a) labels plus quarterly bands reach 0.17 points (1 of 300 idealised two-year records, month-end labels only; the runner's LP has no labels): options are label half-spaces in the LP, labels only at quarter ends, or no labels for books whose label compares a P2 price with anything but itself; (b) a withheld cell's dash names the withheld band (0.54 points; all 4 withheld cells in 2,400 quarters had one cutting band): proposed keyed decoys (withhold each P2 cell also with about 2% probability from a coin keyed by the salt secret); (c) `rulekind` calls a rule of many clean comparisons discrete (strict xfail tests). Public mode byte-identical to main (two dry runs).
+- [folded: summary-33] DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
   mode only; private mode stays off until the CoS passes the go): CoS rulings 22:32 UTC. (1) LP leak test
   (`grimstrade.leaklp`, scipy/HiGHS, now runtime dependencies): no P2 instrument's return over any span
   bounded under 1 point; CI on 200 idealised quarters and a real-code record; the runner withholds any
@@ -1234,7 +1286,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOR THE SUMMARY LANE (lead decides): equity figures above; note the two passes beside them.
   - WIDER (tally-8): catch-up tally for panel fails landed between tally-5 and W112 (R106, R111, pooled
     W99-W111) and during tally-7 (R117, W121, R114 once merged); W117 is dead (R117), so drop it from the passes.
-- private-publish-2 (2026-12-08, DONE, PR #483, not merged: needs an inverting review; private
+- [folded: summary-33] private-publish-2 (2026-12-08, DONE, PR #483, not merged: needs an inverting review; private
   mode stays off until the CoS passes the go): CoS ruling 17:30 UTC implemented in private mode
   only (merges #467). Continuous books (ts_momentum, vol_target_spy, risk_parity,
   preset_careful, own_vol_70) publish no per-day number; discrete books (buy_hold_btc,
@@ -1442,7 +1494,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the publisher's own series code with the publisher named (`H.15 RIFLGFCY10_N.B`,
   `BLS CUSR0000SA0`, `G.17 CAPUTL.B50001.S`, `EIA RWTC`, ...) or plain words, in text and code
   alike; P8 copies are found through `snaps.p8path` / `p8_id` / `p8_key` (private `[P8.ids]`).
-  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's column `Rate GS10` kept. No number
+  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's 10-year yield column label kept (plain words since names-ids-5). No number
   changed; runner untouched; one `note` row in `tries.md`.
   - LEAD: after merge, move the names in `<private_dir>/labels-3-guard-pending.toml` into the
     registry's `[guard] case_words`.
@@ -1451,7 +1503,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     candidates, and lower-case feature/variant names from P8 mnemonics (`fed-assets-and`,
     `unemp_rise`, `ust10y`, `ffr30`, ...; need `snaps.old_variant` tokens); record section 5.
     (names-ids-4 renamed them; new spelling shown.)
-- review-444 (2026-12-08, DONE, PR open): post-merge review of #444. Fixed: a full-precision
+- [folded: summary-33] review-444 (2026-12-08, DONE, PR open): post-merge review of #444. Fixed: a full-precision
   vol-scaled weight gave the first private close back to the cent (private mode now trades
   whole-percent weights; a mitigation, see the record), P2 error text no longer echoed into
   public problem lines, desktop journal stderr scrubbed. Follow-ups: (a) lead decides whether
@@ -3478,12 +3530,27 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
   - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
 
-- DONE 2026-12-09 tally-r114 (PR #528; record `research/tally-r114.md`; card first): R114 now reproduces exactly (per-calendar adapter, all 40 calendars to 2e-15) and enters the equity family by tally-7's rules, but changes no reading: power at r 1% 14.2%, below R117's at every r, and bound to R117 / R111 (and across calendars W39 / R53), so every Frechet minimum is unchanged. tally-8 and tally-9 readings move by exactly 0; SUMMARY's numbers stand. No gate, no count change.
+- [folded: summary-33] DONE 2026-12-09 tally-r114 (PR #528; record `research/tally-r114.md`; card first): R114 now reproduces exactly (per-calendar adapter, all 40 calendars to 2e-15) and enters the equity family by tally-7's rules, but changes no reading: power at r 1% 14.2%, below R117's at every r, and bound to R117 / R111 (and across calendars W39 / R53), so every Frechet minimum is unchanged. tally-8 and tally-9 readings move by exactly 0; SUMMARY's numbers stand. No gate, no count change.
   - DEEPER: R117 and W115 (z-within-country designs) on the per-calendar adapter (`tallyr114.Rescaled`), one yardstick for the R114 / R117 pair; R117 sets the J3 minimum.
   - tally-10-joint: include R114 in the joint simulation (under a joint null it is no longer dominated by a minimum).
 
-- DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Family readings WITHHELD under p8-exit-1 5.1 (they read W50 / joint-five draws); a reading computed earlier on the branch was withdrawn. Every number traced to R117 / W115 / R114 inputs and draws (file list in the record). No gate, no count change.
+- [folded: summary-33] DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Family readings WITHHELD under p8-exit-1 5.1 (they read W50 / joint-five draws); a reading computed earlier on the branch was withdrawn. Every number traced to R117 / W115 / R114 inputs and draws (file list in the record). No gate, no count change.
   - After the p8-exit-1 rebuild of the tallies (without W50 / W53-W56): re-read the equity readings with this lane's R117 / W115 draws (cache `tally-calendar-adapters/`); tally-10-joint too when it resumes.
+
+- DONE 2026-12-09 held-rows-rebuild-1 (record `research/held-rows-rebuild-1.md`; card first): W82, W83 and W90 rebuilt as new labelled power rows on open Philadelphia Fed real-time doses (gate-power-2's method unchanged), outside every aggregate; the recorded rows stay held. Rule (b) / (a) power at r 1%: W90-rb 50.8% (held 50.0%), W83-rb 41.0% (held 53.3%; open vintages start 1962-11, 753 rows instead of 1,020), W82-rb 21.8% rule (a) (held 24.9%; known-family rule (b) 14.0%). No aggregate, verdict or count change. The other 11 held rows: no open copy on disk; routes listed in the record, section 3.
+  - WIDER: Board G.19 release archive for W51 (save and read a real robots.txt of the Board's site first; the saved copy is a 404 page); Dallas Fed `<country>unemp.xls` for W73 / R73 (check coverage past 2013-06 first); BEA rebuilt rows when fetch-list item 3 lands.
+  - LEAD: whether rebuilt rows ever enter an aggregate (kept out per gate-power-cure-1 ruling 1).
+- DONE 2026-12-09 cycle-fx-modern-1 (PR #568; record `research/cycle-fx-modern-1.md`; card first; no outcome read): the monthly as-known route for `cycle-fx-xc` (relative output gap from OECD MEI industrial-production issues via the Dallas Fed real-time database, against next-month dollar excess returns) has measured N_eff 42 (16 currencies, 1974-1998: the vintages end in 1998; c 0.57, rho 0.978), power 0.079 at IR 0.30; even with month effects credited 0.17. Below the lead's 0.70 bar: stays parked. `WS_XRU` added to the BIS vintage list (first held by the next snapshot, near 2027-01-12). Counts unchanged.
+  - LEAD: keep `cycle-fx-xc` parked (lane's reading); reopening needs more as-known months, not another design.
+  - CoS hand item, only if the lead wants it: OECD MEI revisions database, industrial production vintages from 1999 (hand download); rough scaling gives N_eff about 90-100 for 1974-2026, power about 0.3: a long shot.
+- DONE 2026-12-09 p1-credit-bonds-1 (PR #565; record `research/p1-credit-bonds-1.md`; card first, amendment A1 before any rule position): p1-bonds-1's card on P1's corporate and railway bonds (country medians, 1,163 securities, 23 countries). Card verdict **Too few falls**: 19 falls in 11 clusters at 15%, 11 of the falls Russian 1918-1925, only 6 clusters with I != 0 (card needs 8). Description: per fall G +0.198 beats per-segment and joint nulls (p 0.025 / p_J 0.025), per cluster it does not (G_cl +0.091, p_J 0.170, wording C); price only weaker; 10 of 11 clusters overlap the sovereign calendar. Sovereign finding unchanged. No gate, counts unchanged.
+  - DEEPER: an issuer-level private-credit pool (P1's railway debentures of the equity-section files, 1908-1914 prices, one index per company or company group, a carded bond classifier): the country median hides company-level slides.
+  - DEEPER (lower): the same pool with a dated default flag (shares p1-default-split-1's source question).
+
+- DONE 2026-12-09 longpanel-data-1 (PR #573; record `research/longpanel-data-1.md`; step 1, no card, no statistic): both long data leads have deposits, but no agent route to the files. The sovereign-bond panel (proposed P20) and the four-century commodity set (proposed P22) carry a CC0 dedication in their registry metadata on a Tier 2 repository; the 1850+ commodity set (proposed P21) sits on a Tier 2 author host and a Tier 1 repository. All three stay private until the CoS reads the hosts' terms. P20's 1869-1929 London prices come mostly from P1's source and its 1990-2016 prices from a licensed vendor: independent windows 1815-1868 and 1930-1980 (assumed 10-22 clusters together). Commodity sets are annual. Counts unchanged.
+  - CoS: three browser items (P20 and P22 deposits: terms tab, readme, one zip each; P21: the author's data page and its conditions); hosts and exact pages in the private lane file. Then rule open or private and assign the ids.
+  - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
+  - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
 
 - IN PROGRESS 2026-12-09 gate-power-4: power rows for open gate-power-3 follow-ups (W121/W125/W115 adapters, W126-W128, cheap early own-statistic gates, rule (d) for W123/R123); held rows excluded; branch gate-power-4
 

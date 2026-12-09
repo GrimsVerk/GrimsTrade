@@ -3,7 +3,7 @@
 One row per lane record in `research/` (not cards, results, reviews, lib or notes; not the
 ledgers `SUMMARY.md`, `tries.md`, `gate-null.md`, `ideas.md`, `protocol.md`, `pr-map.md`,
 `owner-decisions.md`). Built by lane `records-index-1` on 2026-12-08 from each record's own
-title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's). Where a record is unclear the row says "see record".
+title and answer section; 322 records (350 after summary-30's rows of the same day, 360 after summary-31's, 370 after summary-32's, 371 after per-market-ir-1's, 372 after p8-slip-2's, 373 after tally-11-open's, 400 after summary-33's, 401 after held-rows-rebuild-1's). Where a record is unclear the row says "see record".
 Private sources appear only by their ids (P1, P8, P10, P15, X1). The record itself is always the
 authority: a row is a pointer, not a result.
 
@@ -24,17 +24,17 @@ PR: the lane's own pull request; "(c)" means that PR was closed unmerged and the
 - **parked**: stopped for lack of usable data; may reopen.
 - **open**: undecided (too few events, a weak test, or a kill-only score that did not contradict).
 
-Counts in this index: 146 fail, 110 data, 61 tool, 32 killed, 11 pass, 8 open, 4 parked.
+Counts in this index: 148 fail, 123 data, 74 tool, 32 killed, 11 pass, 8 open, 4 parked.
 
 ## Themes
 
 - [Trend and timing](#trend-and-timing) (97)
 - [Cross-section premia](#cross-section-premia) (15)
-- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (103)
+- [Macro, policy and other non-price inputs](#macro-policy-and-other-non-price-inputs) (108)
 - [Text and news](#text-and-news) (8)
 - [Old and historical markets](#old-and-historical-markets) (24)
-- [Data surveys](#data-surveys) (28)
-- [Engineering and rules](#engineering-and-rules) (97)
+- [Data surveys](#data-surveys) (34)
+- [Engineering and rules](#engineering-and-rules) (114)
 
 ## Trend and timing
 
@@ -271,6 +271,11 @@ Macro and policy data, credit, rates and term premia, flows and positioning, plu
 | [demography-xc-1](demography-xc-1.md) | 2026-12-09 | Can the middle-aged / young ratio be tested on an open long panel? | Stopped at step 1, no statistic: new mechanism and the UN data pass, but power at IR 0.30 is 0.03-0.08 (dose too persistent); wide-20 had filtered it on F1. | data | - | #516 |
 | [invest-rate-xc-1](invest-rate-xc-1.md) | 2026-12-09 | Does a high investment rate come before lower equity returns in 16 JST countries, 1880-2020 (Cochrane 1991)? | No: predicted sign but t -1.31, rank 5 of 41, shared-phase percentile 17; W48's mechanism stays dead (first re-test under the re-test rule). | fail | W125 | #512 |
 | [policy-rate-xc-1](policy-rate-xc-1.md) | 2026-12-09 | Do markets earn less in the month after their central bank has been hiking (BIS rates, 57 markets, 1996-2025)? | No, narrowly: t -2.07, rank 2 of 41, but the shared-phase null's 95% abs t is 2.14; `fed-hiking`'s mechanism stays dead (power guard passed only on the month-demeaned dose). | fail | W126 | #515 |
+| [turnover-xc-1-step1](turnover-xc-1-step1.md) | 2026-12-09 | Can aggregate share turnover (Jones 2002) be tested across markets on an open source? | Step 1, no outcome statistic: new mechanism by the lane's reading, World Bank WDI turnover ratio open with vintages from 1998, power 0.66 at IR 0.30 (0.08 at 0.15) on N_eff 169. | data | - | #523 |
+| [turnover-us-long-1](turnover-us-long-1.md) | 2026-12-09 | Is there an open long US turnover ratio for a turnover gate? | Stopped at step 1, no statistic: none before 1975, and power at IR 0.30 is 0.014 on a level dose. | data | - | #524 |
+| [top-share-xc-1-step1](top-share-xc-1-step1.md) | 2026-12-09 | Can the top 1% income share (Toda and Walsh) be tested on an open panel? | Step 1, no outcome statistic: new mechanism (lead's ruling), WID open by its own statement; the JST leg has 0.47 power at IR 0.30. | data | - | #532 |
+| [turnover-xc-2](turnover-xc-2.md) | 2026-12-09 | Does share turnover above its own past (first-published WDI) come before lower next-year returns in 84 markets? | No: predicted sign but t -1.40, calendar rank 4 of 21, shared-phase percentile 19.4; new mechanism, dead. | fail | W127 | #534 |
+| [top-share-xc-2](top-share-xc-2.md) | 2026-12-09 | Does a rising top 1% income share come before lower equity returns on country-years the 2017 paper did not use? | No: wrong sign, t +0.19, calendar rank 24 of 41; new mechanism, dead. | fail | W128 | #535 |
 
 ## Text and news
 
@@ -352,6 +357,12 @@ Literature surveys and data hunts: what exists, what is free and open, what was 
 | [etf-open-alternatives-1](etf-open-alternatives-1.md) | 2026-12-09 | Is there an open daily price source for the runner's ETF books? | No for SPY, QQQ and GLD; only TLT has an open proxy (Treasury 20-year par yield); private mode with P2 stays the route. | data | - | #503 (c) |
 | [open-shadow-sketch](open-shadow-sketch.md) | 2026-12-09 | What could a separate public set of books on fully open data be? | A sketch only (no card, no code): open stand-ins, one to two months late for equities; no open daily series for gold or coins. | data | - | #503 (c) |
 | [ideas-hunt-4](ideas-hunt-4.md) | 2026-12-09 | Which mechanisms not among the 148 can be tested with real power on long open panels? | Two look new: the top 1% income share (Toda and Walsh 2020) and aggregate turnover (Jones 2002), power about 0.5-0.6 at IR 0.30; both await counting and source rulings. | data | - | #521 |
+| [ideas-hunt-5](ideas-hunt-5.md) | 2026-12-09 | Which bond, currency and commodity mechanisms are new and testable on long open panels? | One: the business-cycle currency premium (power 0.44 at IR 0.30, assumed N_eff); new but parked by the lead until a design reaches 0.70. | data | - | #531 |
+| [ideas-hunt-6](ideas-hunt-6.md) | 2026-12-09 | Do daily and event-level doses give real power on the annual-IR yardstick? | Only when the dose differs across many markets (N_eff counts unit-years); two candidates parked (financial-stability report tone under W105; influenza pending terms). | data | - | #536 |
+| [p8-resource-2](p8-resource-2.md) | 2026-12-09 | Do the W50 and W53-W56 inputs have open copies? | BIS credit and house prices do (open BIS bulk files); all five recorded t's reproduce; the as-known W53-W55 cannot be rebuilt from one vintage; W50's patent counts stay quarantined. | data | - | #541 |
+| [bond-resource-1](bond-resource-1.md) | 2026-12-09 | Can the bond family's P8 inputs be reproduced and re-sourced? | Reproduced exactly (W63, W66, W74, W76, W78); W74 cured; W70 and R76 not re-runnable; publisher A's open copy awaits a hand download. | data | - | #544 |
+| [bis-vintage-1](bis-vintage-1.md) | 2026-12-09 | Can dated open snapshots of the BIS bulk files be kept for as-known gates? | Yes: six files under the cache root with a sha256 manifest and an as-of reader that never falls back; the first vintage equals the earlier copies. | tool | - | #555 |
+| [ideas-hunt-7](ideas-hunt-7.md) | 2026-12-09 | Which mechanisms fit broad country panels with as-known open doses? | Three candidates, none carded: carbon-transition premium (0.76 at IR 0.30), country risk (re-test guard fails under W57 or W27), tax wedge (0.66). | data | - | #556 |
 
 ## Engineering and rules
 
@@ -457,3 +468,20 @@ The bar, the register, gate methods (size, power, nulls), gate anatomies and tal
 | [gate-power-3](gate-power-3.md) | 2026-12-09 | How much power did the 20 gates gate-power-2 could not re-run have? | No more than the others: median 36% at r 1%; R106 about 71% at IR 0.30 (post hoc), so the trilemma call stands. After gate-power-custody: R36 withdrawn (P8-origin, no open route), 19 rows kept; all 84 kept rows of both lanes 41.5% at r 1%. | data | - | #518 |
 | [p8-slip-2](p8-slip-2.md) | 2026-12-09 | What did lanes compute from P8-origin inputs after p8-exit-1, and how is it handled? | Files read after #406: withdrawn (per-market-ir-1, check-E cells with W50 / W53-W55, #529); the five tallies' readings stay, marked provisional; W56 shown clean and restored; a read gate in code. | tool | - | #542 |
 | [tally-11-open](tally-11-open.md) | 2026-12-09 | What do the equity tallies read without W50 and W53-W55, on open-built gates and draws only? | Looser, none tighter: equity IR95 about 0.25 (about 0.24 with additions); common r without W41 about 0.4 to 0.65% (headline 0.63%); J3 about 0.5 to 0.7%. Post hoc re-reading forced by the P8 custody rule, not a new test; W125 now carries most of the common-r headline. SUMMARY quotes only this re-tally. | data | - | #545 |
+| [review-444](review-444.md) | 2026-12-08 | Can the private record mode's public fields be inverted to recover P2 prices? | Yes on the first private day (a weight gave a close to the cent): whole-percent weights as a stopgap, later replaced by private-publish-2 to -4. | tool | - | #467 |
+| [private-publish-2](private-publish-2.md) | 2026-12-08 | Can private mode publish no field that is a continuous function of a P2 price? | Yes: commitments, discrete state labels and monthly whole-percent returns only. | tool | - | #483 |
+| [private-publish-3](private-publish-3.md) | 2026-12-08 | Can a leak test bound what all published cells together reveal about P2 returns? | Yes: an LP reader fails the build if any P2 return is bounded tighter than 1 point; a separate salt secret; close lines; generic failures. | tool | - | #499 |
+| [private-publish-4](private-publish-4.md) | 2026-12-09 | What is the simplest private mode with nothing to invert? | Commitment lines only for the P2-priced books; coin books keep labels and monthly returns; private mode stays off. | tool | - | #502 |
+| [register-redact-2](register-redact-2.md) | 2026-12-09 | Can stage 2 of the research-key redaction run, with the guard checking case-insensitively? | Yes: 63 keys on 65 register rows; N, N_eff and the bar identical. | tool | - | #507 |
+| [ci-health-1](ci-health-1.md) | 2026-12-09 | Why do main's CI runs show cancelled? | The concurrency group cancelled every run on a new push; runs on main now finish, timeout 45 minutes. | tool | - | #525 |
+| [tally-r114](tally-r114.md) | 2026-12-09 | Does R114 on a per-calendar adapter move the equity tally? | It reproduces exactly and enters the family but moves no reading (weaker than R117 and bound to it; post hoc). | data | - | #528 |
+| [data-paths-3](data-paths-3.md) | 2026-12-09 | Can the last research readers and old docstrings go through the harness loaders? | Yes: outputs byte-identical; the guard test catches aliases and f-strings. | tool | - | #530 |
+| [names-ids-4](names-ids-4.md) | 2026-12-09 | Can names built from private sources' series codes be replaced by plain words? | Yes: 129 lines in 40 files down to 10 in 6; no number changed; the guard matches substrings. | tool | - | #533 |
+| [ci-speed-1](ci-speed-1.md) | 2026-12-09 | Why are the audit-data tests slow? | They re-read every branch's tally nine times; a memo cut the offline suite from 1,078 s to 361 s, no check weakened. | tool | - | #543 |
+| [tally-calendar-adapters](tally-calendar-adapters.md) | 2026-12-09 | Do R117 and W115 reproduce on the per-calendar adapter? | Yes, exactly; R117 is weaker on it (15.8% at r 1%); the family readings are withheld under p8-exit-1. | data | - | #540 (c) |
+| [p8-slip-3](p8-slip-3.md) | 2026-12-09 | Which gate-power figures rest on P8-origin reads, and how are the bond draws guarded? | W50 and W53-W55 power rows withdrawn, W56's kept; bond draws gated; raw P8 readers limited to their gates. | tool | - | #547 |
+| [ci-speed-2](ci-speed-2.md) | 2026-12-09 | Can the next slow tests share their fixtures? | Yes: a session memo of the backtest replay cut the offline suite from 377 s to 221 s. | tool | - | #548 |
+| [gate-power-custody](gate-power-custody.md) | 2026-12-09 | Which gate-power rows read P8-origin copies after #406, and what do the kept rows say? | 14 held, R36 withdrawn; kept 65 rows median 46.3% at r 1%, all 84 kept rows 41.5%; no re-test guard changes. | data | - | #550 |
+| [p8-audit-ci](p8-audit-ci.md) | 2026-12-09 | Can every test and lane run be stopped from opening P8-origin files? | Yes: an open-audit hook for every pytest session and lane script; full suite 0 P8-origin opens. | tool | - | #551 |
+| [gate-power-cure-1](gate-power-cure-1.md) | 2026-12-09 | Can W82's power row be cured on the open unemployment vintages? | No: they are quarterly (t +0.515 on 105 rows against +0.425 on 176); W82 stays held, aggregates unchanged; more draw sets gated. | data | - | #554 |
+| [held-rows-rebuild-1](held-rows-rebuild-1.md) | 2026-12-09 | Do the held gate-power rows have open routes, and what power do they show on open doses? | Three rebuilt as new labelled rows outside the aggregates: W90-rb 50.8% at r 1% (held 50.0%), W83-rb 41.0% (held 53.3%, fewer rows), W82-rb 21.8% (held 24.9%); the other 11 have no open copy on disk (BEA: CoS browser item; publisher A and B: owner by hand; W51: Board archive fetch lane). | data | - | #561 |

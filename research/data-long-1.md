@@ -15,7 +15,7 @@ marked (doc) it was not yet read from the file header.
 | Source | URL | Series | Span | Freq | TR or price | Licence / terms | Verified |
 |---|---|---|---|---|---|---|---|
 | Damodaran, Historical Returns | https://pages.stern.nyu.edu/~adamodar/pc/datasets/histretSP.xls (page: .../New_Home_Page/datafile/histretSP.html) | S&P 500 TR, small cap, 3-mo T-bill, 10y US T-bond TR, Baa corp bond TR, real estate, **gold** (sheets incl. "T. Bond yield & return", "Gold Prices") | **1928-2025, read from file** | annual | total return (bonds), price (gold) | free to use, cite the source; no formal licence | yes (header read) |
-| Shiller, Irrational Exuberance data | http://www.econ.yale.edu/~shiller/data/ie_data.xls ; current file at https://shillerdata.com/ | S&P price, dividend, earnings, CPI, GS10 long rate, CAPE, total-return price; cols 17-18 look like monthly bond return and real total bond return index (labels split across rows, confirm) | **1871-01 to 2023-09 in the P1 file, read from file** (Yale copy is stale; shillerdata.com has the updated one) | monthly | yield + bond return index | free, academic; cite | yes (header and tail read) |
+| Shiller, Irrational Exuberance data | http://www.econ.yale.edu/~shiller/data/ie_data.xls ; current file at https://shillerdata.com/ | S&P price, dividend, earnings, CPI, 10-year long rate, CAPE, total-return price; cols 17-18 look like monthly bond return and real total bond return index (labels split across rows, confirm) | **1871-01 to 2023-09 in the P1 file, read from file** (Yale copy is stale; shillerdata.com has the updated one) | monthly | yield + bond return index | free, academic; cite | yes (header and tail read) |
 | Jorda-Schularick-Taylor Macrohistory, R6 | https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.xlsx | `bond_tr`, `bill_rate`, `bond_rate`, `ltrate`, `eq_tr`, `housing_tr`, `risky_tr`, `safe_tr`, `capital_tr`, 18 countries | **USA 1870-2020; US `bond_tr` 1871-2020, read from file** | annual | total return | CC BY-NC-SA 4.0 (non-commercial; fine for fake-money research, cite) | yes; note the ".xlsx" link served a **Stata .dta** file this time (read with `pandas.read_stata`) |
 | publisher D, ch. 13 | <publisher D file> (index: publisher D's index page) | US long-term government bond yield (P15 m): US long-term govt bond yield; ch. 13 has many more rate series | **US long-term government bond yield (P15 m): 1919-01 to 1944-02, read from file** (other ch. 13 series reach back to 1850s per index) | monthly | yield | public, cite publisher D | yes (plain text read) |
 | Ken French Data Library | https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html | US equity factors, Rf (1-mo T-bill) | 1926-now | monthly/daily | total return (equity factors, bill) | free, cite; **no long bond or gold** | yes (html) |
@@ -44,7 +44,7 @@ Nothing crypto exists before 2009. Proxies with long free history:
 ## Caveats
 
 - Bond total return before 1953 rests on few, illiquid long issues; Damodaran's 10y TR is built
-  from the yield with a constant-maturity bond formula, Shiller's likewise from GS10. Fine for
+  from the yield with a constant-maturity bond formula, Shiller's likewise from the 10-year yield. Fine for
   annual worst-loss questions, not for daily trend signals.
 - Annual series (Damodaran, JST) cap what a monthly trend rule can test; Shiller (monthly 1871-)
   is the only free monthly long-bond series confirmed reachable here.
@@ -52,7 +52,7 @@ Nothing crypto exists before 2009. Proxies with long free history:
 
 ## Recommendation: wire first
 
-1. **Shiller `ie_data.xls`** (take it from shillerdata.com; the Yale copy stops at 2023-09): monthly 1871-now, GS10 yield plus a bond TR column. Gives the bond
+1. **Shiller `ie_data.xls`** (take it from shillerdata.com; the Yale copy stops at 2023-09): monthly 1871-now, 10-year yield plus a bond TR column. Gives the bond
    slot ~150 years monthly, including 1940-1981 (the long bond bear market, the real worst case,
    far worse than 2022 in real terms). One file, no key, reachable.
 2. **Damodaran `histretSP.xls`**: annual 1928-now for 10y T-bond TR, T-bill, Baa and gold; a

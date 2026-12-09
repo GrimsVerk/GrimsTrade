@@ -118,3 +118,24 @@ NW 2; 577 rows 1977-08 .. 2025-08; predicted b > 0.
   (publisher A unit labour cost shares against French country returns) only if a lead appears; none did.
 - DEEPER: none. Both doses are spent: do not redo with other windows, aggregates, delays or
   detrending lengths.
+
+## Custody note (2026-12-09, lane custody-notes-1)
+
+W95's three publisher B (P13) files were fetched by script on 2026-12-07, one keyless request per
+file, the day before the ruling of 2026-12-08 that publisher B data is hand-download only. They had
+no line in the cache root's sha256 manifest. CoS ruling 2026-12-09: keep them in use; no script
+requests that host again. Lines now appended to `<cache root>/manifest.jsonl` (same fields as the
+cache's other late lines: `fetched_at` = the mtime of the lane's scratch original, the real fetch
+time; `url` null; `method` "script, before the hand-only ruling of 8 Dec"; hashes only, no row
+read; the cache copies are byte-identical to the scratch originals):
+
+| File (cache folder `wide-58/`, P13 registry key) | Fetched (UTC) | Bytes | sha256 |
+|---|---|---:|---|
+| world holdings `rgv-G001.csv` (`gold_world`) | 2026-12-07 19:04:16 | 1,147,989 | `58efe5977b2cd1a6c5c8ca85b9d649a328c296bcdb1507aa3811521e4c0515c0` |
+| countries-only holdings `rgv-GX010.csv` (`gold_countries`) | 2026-12-07 19:04:14 | 1,148,825 | `2485bf98c02949630a4e2c70a5bf313af102b3fcb17c3cb57243cb5b36950dfb` |
+| dataflow structure `il-flow.xml` | 2026-12-07 19:03:56 | 3,407,259 | `17e9a717d8d6a43f11404f06d932f17cf0663df8290676fa69789b7f778f7d6e` |
+
+No fetch function for that host exists in the repo (the 2026-12-07 requests were one-off lane
+commands; `wide58.py` only reads the cached files through the private registry), so there was
+nothing to make refuse and no test was added. Any future publisher B file comes by hand download.
+No tries row: no configuration was run. W95's result and the counts are unchanged.
