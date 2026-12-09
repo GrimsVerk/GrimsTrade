@@ -3227,6 +3227,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
   - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
 
+- DONE 2026-12-09 runner-health-1 (record `research/runner-health-1.md`): read-only runner audit before #502. 27 of 27 scheduled daily runs succeeded; start delay median 5.2 h after 22:30 UTC (3.5-23.2 h); paper-trail's last 7 commits pass `check_record`; offline dry run of main on the tip passes and logs the #485/#501 migration as 8 replaced (the listed ninth key arrives as its id), then 0. The record holds the post-run checklist for #502's first run and the revert commands (#501 must never be plainly reverted: it would put the redacted text back in the register).
+  - FOLLOW-UP: after the next run, the lead works through section 4a, merges #502, then 4b after its first run.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
