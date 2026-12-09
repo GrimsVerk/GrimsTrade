@@ -107,6 +107,7 @@ the same main. Wall times are noisy: other lanes shared the machine.
 | base2 | main | 3075 passed, 7 xfailed | 0 | 265 s |
 | wide2 | branch a0e8623a | 3088 passed, 7 xfailed | 0 | 305 s |
 | wide3 | branch a0e8623a | 3088 passed, 7 xfailed | 0 | 552 s (machine under load) |
+| final | branch merged with main 4e6b277b (d3433ff7) | 3114 passed, 7 xfailed | 0 | 335 s |
 
 Counted with a scratch plugin that wraps the hook's `check` (counts by origin only, prints no
 path; not committed): the whole suite makes 615 opens or listings under watched paths, 522 of
