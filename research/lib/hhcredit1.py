@@ -40,6 +40,7 @@ import gatepower as gp  # noqa: E402
 from snaps import (  # noqa: E402
     DATA_LONG4_FRENCH_PIN,
     FRENCH_PIN,
+    p8_guard,
     p8path,  # noqa: E402
 )
 from wide25 import excess, mi, null_stats, parse_block, wsum, ym  # noqa: E402
@@ -376,6 +377,7 @@ def fetch() -> None:  # pragma: no cover - network
 
 
 def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs the cache
+    p8_guard(P8V_DIR, "W53")  # P8-origin: reproduction of W53 only (p8-slip-2)
     out: dict[str, dict[str, Series]] = {}
     for c in MARKETS:
         v: dict[str, Series] = {}

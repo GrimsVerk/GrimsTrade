@@ -41,6 +41,7 @@ import panelpower1 as pp  # noqa: E402
 import tally2 as t2  # noqa: E402
 import tally3 as t3  # noqa: E402
 import tally4 as t4  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 3625
@@ -497,7 +498,7 @@ def run_b(name: str) -> None:  # pragma: no cover - needs the cache
 
 def t3_like_draws(name: str) -> dict[str, np.ndarray]:  # pragma: no cover - needs the cache
     fs = sorted(cache_dir().glob(f"{name}-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)
             for k in zs[0].files}  # fmt: skip
 
@@ -591,7 +592,7 @@ def tallies(mix: Mapping[str, np.ndarray], added: Sequence[str]) -> dict[str, An
 
 
 def load_tg(name: str, t4js: Mapping[str, Any]) -> TG:  # pragma: no cover - needs the cache
-    a = np.load(cache_dir() / f"A-{name}.npz")
+    a = np.load(p8_guard(cache_dir() / f"A-{name}.npz"))
     if name in ADDED:
         z = t3_like_draws(name)
         grid, passes = tuple(t2.R2), t2.rule_d(z, 2)
@@ -630,7 +631,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     mixes: dict[str, dict[str, np.ndarray]] = {m: {} for m in MAPS}
     ir1: dict[str, dict[str, float]] = {}
     for n, g in gs.items():
-        a = np.load(cache_dir() / f"A-{n}.npz")
+        a = np.load(p8_guard(cache_dir() / f"A-{n}.npz"))
         pg: dict[str, Any] = {"lags": int(a["lags"]), "A0_gap_r0": float(a["gap0"]),
                               "A0_gap_r1": float(a["gap1"]), "nb_A2": int(a["nb_A2"]),
                               "nb_A3": int(a["nb_A3"]), "years": g.years, "rows": g.rows,

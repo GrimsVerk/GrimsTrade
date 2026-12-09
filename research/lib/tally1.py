@@ -34,6 +34,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import panelpower1 as pp  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 3621
@@ -212,7 +213,7 @@ def check() -> str:  # pragma: no cover - needs the cache
         d = load(name)
         dz = np.concatenate(pp.outer_batches(d, "PS", 1000), axis=2)
         st = pp.dk_lin(d.p, 0, pp.row0(d, dz), pp.row0(d, dz)).t(0.0)
-        sd = float(np.max(np.abs(st - np.load(d.s_file)["t"][:1000])))
+        sd = float(np.max(np.abs(st - np.load(p8_guard(d.s_file))["t"][:1000])))
         ok = sd < 1e-8 and (name != "W38" or abs(d.real_t + 1.875289) < 1e-6)
         ok_all &= ok
         lines.append(
@@ -251,7 +252,7 @@ def load_cell(name: str) -> dict[str, np.ndarray]:  # pragma: no cover - needs t
     if name in CACHED:
         return pp.load_cell(name, "PS")
     fs = sorted(cache_dir().glob(f"{name}-PS-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     out = {}
     for k in zs[0].files:
         ax = 0 if zs[0][k].ndim == 1 else 1

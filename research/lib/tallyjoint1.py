@@ -39,6 +39,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import panelpower1 as pp  # noqa: E402
 import tally2 as t2  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 3625
@@ -352,7 +353,7 @@ def run(name: str, variant: str, b0: int, b1: int) -> None:  # pragma: no cover
 
 
 def load_npz(files: Sequence[Path]) -> dict[str, np.ndarray]:  # pragma: no cover
-    zs = [np.load(f) for f in files]
+    zs = [np.load(p8_guard(f)) for f in files]
     if not zs:
         return {}
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)

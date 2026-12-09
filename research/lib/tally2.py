@@ -36,6 +36,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull5 as g5  # noqa: E402
 import panelpower1 as pp  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2)
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SEED = 3622
@@ -381,7 +382,7 @@ def run(name: str, b0: int, b1: int, variant: str = "J") -> None:  # pragma: no 
 
 def load_joint(name: str, variant: str = "J") -> dict[str, np.ndarray]:  # pragma: no cover
     fs = sorted(cache_dir().glob(f"{name}-{variant}-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)
             for k in zs[0].files}  # fmt: skip
 
@@ -393,7 +394,7 @@ def load_outside(name: str) -> dict[str, np.ndarray]:  # pragma: no cover - need
     import hhcredit1 as hc
 
     fs = sorted((hc.cache() / "tally-1").glob(f"{name}-PS-[0-9][0-9][0-9].npz"))
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)
             for k in zs[0].files}  # fmt: skip
 

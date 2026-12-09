@@ -38,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p8sub  # noqa: E402
-from snaps import latest_dated, p8_copy, p8path  # noqa: E402
+from snaps import latest_dated, p8_copy, p8_guard, p8path  # noqa: E402
 
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
@@ -100,7 +100,7 @@ def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) ->
     """P8 vintage records, plus a back-filled record for observations before the first vintage."""
     if raw is None:
         sid = p8_copy(series)  # a private publisher's series held as a P8 copy (labels-2)
-        path = cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json"
+        path = p8_guard(cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json")
         raw = json.loads(path.read_text())["observations"]
     recs = _records(raw)
     first = min(r.start for r in recs)
@@ -128,7 +128,7 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
             for d, v in p8sub.series(series, p8sub.COPY_LAST["p8-api"][series], cache_root())
         ]
     if raw is None:
-        folder = cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series)
+        folder = p8_guard(cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series))
         path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]

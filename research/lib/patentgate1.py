@@ -31,7 +31,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
-from snaps import DATA_LONG4_FRENCH_PIN, PATENT_GRANTS, p8_copy, p8path  # noqa: E402
+from snaps import DATA_LONG4_FRENCH_PIN, PATENT_GRANTS, p8_copy, p8_guard, p8path  # noqa: E402
 from wide25 import excess, mi, null_stats, parse_block, wsum, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -232,6 +232,7 @@ def cache() -> Path:
 
 
 def load_counts() -> Counts:
+    p8_guard(P8_DIR, "W50")  # P8-origin: reproduction of W50 only (p8-slip-2)
     d = cache() / P8_DIR
     return {c: parse_p8((d / f"{p8_copy(PATENT_GRANTS, c=c)}.csv").read_text()) for c in MARKETS}
 
