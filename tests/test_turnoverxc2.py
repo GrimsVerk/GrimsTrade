@@ -27,7 +27,9 @@ def test_year_demeaning_uses_only_values_published_no_later() -> None:
     assert out["C"][2000] == 11.0 - 5.0  # all three known by 2002
 
 
-def _cov(markets: list[str], years: range, stocks: float = 50) -> dict:
+def _cov(
+    markets: list[str], years: range, stocks: float = 50
+) -> dict[str, dict[int, tuple[int, float]]]:
     return {m: {y: (12, stocks) for y in years} for m in markets}
 
 
@@ -65,7 +67,9 @@ def test_shifted_doses_must_be_published_before_the_return_year() -> None:
     assert row[3] == 0.25 and row[2] == 1.0 and math.isclose(row[4]["rv"], math.log(4.0))
 
 
-def _rows(seed: int = 0, n_c: int = 8, n_y: int = 24) -> list:
+def _rows(
+    seed: int = 0, n_c: int = 8, n_y: int = 24
+) -> list[tuple[str, int, float, float, dict[str, float]]]:
     rng = np.random.default_rng(seed)
     rows = []
     for c in range(n_c):
