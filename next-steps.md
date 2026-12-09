@@ -3572,7 +3572,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
-- DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads were the allowed re-source comparison, no slip. W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
+- DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads: comparisons allowed; its re-run of cells 2 and 2c on P8 a minor slip, no new value (CoS ruling 23:36 UTC; slip sentence in the record, no private note). W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
   - Done here: the three hook-replay-1 corrections are a dated note in `research/hook-replay-1.md` (#572 merged meanwhile).
 
 ## Lane queue (each from `main`)

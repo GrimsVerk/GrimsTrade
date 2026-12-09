@@ -23,7 +23,7 @@ Replay under the hook (`uv run python -I research/lib/p8audit.py research/lib/h8
 
 ## 2. Did h8-cell-1 compute a new number from P8-origin files after the rule?
 
-**No slip.** Dates from git: the rule is p8-exit-1's (#406, merged 2026-12-08 10:21 UTC);
+**Minor slip: one reproduction-only re-run outside the card and p8-exit-1's letter, no new value (digits equal W100's recorded cells).** **CoS ruling (2026-12-09 23:36 UTC): confirmed, minor slip, no new value**: the re-run of two cells was outside the card and the rule, its digits equal the recorded ones, nothing moves; this one slip sentence in the record, no private note; the guard to W100 stays. Dates from git: the rule is p8-exit-1's (#406, merged 2026-12-08 10:21 UTC);
 h8-cell-1's card was pushed 16:51 UTC, its code 16:53-16:54, its only results commit 17:16 UTC
 (`5fdf4dc3`; the later commits 22:07 and 22:21 change labels only), merged 22:08 UTC (#454). So
 its P8 reads came after the rule. What it computed from them:
@@ -36,16 +36,21 @@ its P8 reads came after the rule. What it computed from them:
 | first rows of the archive cells (2019-07, 2012-07) | taken from the P8 dose's first month | equal to the recorded cell rows |
 | archive cells 2 / 2b / 2c (b, t, n) | no (Board archive, Board H.8 package, French files) | the lane's new numbers, open inputs |
 
-p8-exit-1 (DECISIONS 2026-12-08 (3); `research/p8-exit-1.md` section 5, item 2) allowed exactly one kind of read after
-the rule: "a re-source checker that compares a replacement from the publisher with the cached
-copy, as reproduction proof" (`p8exit1_check.py` named as the first such checker). h8-cell-1 is a
-re-sourcing lane (its card: data compliance, replace W100's shown cells' P8 vintages by the
-Board's own archive), and every figure it drew from P8 is that comparison or a reproduction of a
-recorded W100 number; under the 2026-12-09 08:55 line the same reads are a W100 reproduction.
-So nothing goes to a private note and no slip sentence is needed. One reservation for the lead:
-the "older months" row (how far P8's later revisions moved old months) says more about the copy
-than pass or fail; it is still a replacement-versus-copy statistic, and the code now reads it
-only with `GRIMSTRADE_P8_REPRODUCE=W100`.
+p8-exit-1 (DECISIONS 2026-12-08 (3); `research/p8-exit-1.md` section 5, item 2) allowed exactly
+one kind of read after the rule: "a re-source checker that compares a replacement from the
+publisher with the cached copy, as reproduction proof" (`p8exit1_check.py` named as the first such
+checker). h8-cell-1's card (6dbcc104) read P8 "for comparisons 1 and 2 only" under that use. The
+input and dose matches are those comparisons: allowed, pre-declared on the card (the "older
+months" row describes how far P8's later revisions moved old months, more than pass or fail, but
+it is still a replacement-versus-copy statistic). The **re-run of cells 2 and 2c on the P8
+vintages** is not: it is outside the card, and p8-exit-1 says "no new gate, replication or re-run
+on them" (section 5, item 1). The 2026-12-09 08:55 line, which allows reading to re-run a gate and
+check its recorded number, applies forward only, so it does not cover a 2026-12-08 read; and
+p8-slip-2 treated pre-08:55 reproductions from P8 as slips (tally-joint-2's rebuilt real t). Harm:
+none in content, the re-run gives W100's recorded cells digit for digit, and the archive cells'
+first rows taken from the P8 dose equal the recorded rows. (A first version of this section said
+"no slip"; corrected at the lead's review of #580.) The code now reads the P8 vintages only with
+`GRIMSTRADE_P8_REPRODUCE=W100`.
 
 ## 3. W59 and the other gate-power rows: audit method (written before the audit ran)
 
@@ -97,7 +102,7 @@ changes, and because the capture run read P8 copies after #406, W59 joins
    `GP2_HELD` / `GP2_UNTOUCHED_P8_RUN` / held / withdrawn, and not a P8-built gate (W50, W53-W56,
    the bond gates) gets steps A and B and the same decision rule.
 
-**Amendment to step C.2 (before any step C run; 23:2x UTC).** A dry look at the static
+**Amendment to step C.2 (before any step C run; 23:03 UTC).** A dry look at the static
 intersection (no data read) flags nearly every capture module: shared readers (`snaps`, `p8sub`,
 `macro`, `long_x`, ...) gained guard and label lines since the capture commits, so the
 intersection cannot separate a changed data path from an added guard. Replaced by the run-time
@@ -140,7 +145,7 @@ kept rows 41.5%, expected passes at r 1% 38.6. `results/` unchanged.
 
 ## 5. Step C: the other kept rows
 
-57 runs of step A (all 62 kept rows of gate-power-2 and -3 that no audit had covered, by capture
+56 runs of step A (all 62 kept rows of gate-power-2 and -3 that no audit had covered, by capture
 module; `<cache>/p8-gap-3/stepC-summary.json`), flag unset, under `p8audit.py`: **every run exited
 0, with no P8-origin open or listing at all** (the hook refuses both and makes the run exit 3).
 Each row's true fit was found among the recorded calls, except where the run records no fit
