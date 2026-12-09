@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import taxwedgexc1_step1 as tw  # noqa: E402
+import taxwedgexc1_step1 as tw  # type: ignore[import-not-found]  # noqa: E402
 
 CSV = (
     '"","iso_2","iso_3","continent","country","2017","2018","2018.1","2019"\n'
