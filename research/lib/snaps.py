@@ -235,6 +235,37 @@ def p8_guard(path: str | Path, gate: str | None = None, reader: str | None = Non
     )
 
 
+# ------------------------------------------------ P0 reproduction flag (restricted-audit-2)
+# P0 (CoS ruling 2026-12-08 17:02 UTC; research/p0-held-copy-1.md): the old price host's bars and
+# every raw response ever fetched from it are held, frozen and REPRODUCTION ONLY (re-run and
+# verify past gates; never a new test, gate, feature or re-score). The open audit
+# (research/lib/p8audit.py) refuses every open or listing of a P0 path unless `P0_REPRODUCE_ENV`
+# names a record allowed to re-run on it (`p0_allowed`).
+P0_REPRODUCE_ENV = "GRIMSTRADE_P0_REPRODUCE"
+# The gates on main's research/gate-null.md at the ruling (commit d25102a9, 2026-12-08 17:02 UTC)
+# end at W111: a gate or replication numbered higher came after the ruling and may not read P0.
+P0_LAST_GATE = 111
+_P0_GATE = re.compile(r"^[WR]([1-9]\d*)$")
+# Lanes whose train tries read the held versions without a gate id (p0-held-copy-1, "Which past
+# gates used which version"): ideas-1 (version B), the eu-* lanes, diversifier-1, breadth-book-1.
+P0_LANES = frozenset(
+    ("ideas-1", "diversifier-1", "breadth-book-1", *(f"eu-{i}" for i in range(1, 9)))
+)
+
+
+def p0_allowed(name: str) -> bool:
+    """Whether the reproduction flag may name `name` to read P0: a gate or replication recorded
+    before the ruling (`W1`-`W111`, `R1`-`R111`) or one of `P0_LANES`."""
+    m = _P0_GATE.match(name)
+    return bool(m and int(m.group(1)) <= P0_LAST_GATE) or name in P0_LANES
+
+
+def p0_reproduce() -> frozenset[str]:
+    """The records named in `GRIMSTRADE_P0_REPRODUCE` (empty when unset)."""
+    raw = os.environ.get(P0_REPRODUCE_ENV, "")
+    return frozenset(t for t in re.split(r"[,\s]+", raw.strip()) if t)
+
+
 DATED = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # Pinned snapshots, relative to the cache root. Lanes whose records cite a fixed fetch read these
