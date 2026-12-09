@@ -45,18 +45,31 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Market-data secrets (data-exit-1, merged as #430; data-exit-2, PR #427). **Only after data-exit-2
-   (the licence fix: nothing downloaded on GitHub, no recalculable numbers in public) is
-   merged; the lead says when.** The free market-data account and its key already exist (the key
-   files are on the desktop; the private registry says which account). In GrimsVerk/GrimsTrade,
-   Settings > Secrets and variables > Actions > New repository secret, twice:
+2. Private-mode secrets (data-exit-1, merged as #430; data-exit-2; private-publish-3 and -4,
+   PR #502, which supersedes #499). **Only when the lead says so** (after the private-mode PRs are
+   merged and the CoS has passed the go). **First, your decision: is it worth it?** With the
+   private feed on, the public sees for every ETF book (all books but the two coin books) only
+   that a decision was fixed each day, nothing about what it was or how it did; the full trail is
+   private (research/private-publish-4.md, "What this means, plainly"). The free market-data account and its key already exist (the key files are on the desktop;
+   the private registry says which account). In GrimsVerk/GrimsTrade, Settings > Secrets and
+   variables > Actions, three repository secrets:
    `MARKETDATA_API_KEY` = `<key id>:<secret key>` of that existing key (joined by one colon, no
-   spaces), and `MARKETDATA_API_CONFIG` = the JSON line given in the private registry. No third
-   secret: the private ledger is rebuilt on the desktop and needs no token. **Never close the
-   free account** (its licence would then require deleting what was stored). Why: the keyless
-   ETF source disallows scripts; with the secrets set the daily job takes ETF bars and
-   distributions from private data source P2 and switches the record to private mode
-   (`docs/data-sources.md`, "The runner's data path").
+   spaces); `MARKETDATA_API_CONFIG` = the JSON line given in the private registry; and
+   `PRIVATE_SALT_KEY`, made with this ONE command in your own terminal with your own (admin) `gh`
+   login (it writes a new random salt to a mode-600 file outside every repository, refuses to
+   overwrite an existing one, sets the secret from that file, and prints no value; never show the
+   value or the file to an agent):
+
+   ```sh
+   (set -C; umask 077; mkdir -p ~/.config/grimstrade && openssl rand -hex 32 > ~/.config/grimstrade/private-salt.key) && gh secret set PRIVATE_SALT_KEY --repo GrimsVerk/GrimsTrade < ~/.config/grimstrade/private-salt.key
+   ```
+
+   Run it once only: a second salt breaks the record. An agent then adds the file's path (not its
+   value) to the desktop's `local.toml` (`[private] salt_file`). **Never close the free account**
+   (its licence would then require deleting what was stored). Why: the keyless ETF source
+   disallows scripts; with the secrets set the daily job takes ETF bars and distributions from
+   private data source P2 and switches the record to private mode (`docs/data-sources.md`, "The
+   runner's data path" and "The switch").
 
 3. Hand downloads no agent may make (robots.txt names AI agents, the terms forbid automated
    download, or the page shows a human check; the browser agent included). Action: in a normal
@@ -837,6 +850,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
+  Breadth B 3-9 for most gates (B / N mostly 0.25-0.55; R117 1.47). Per-market IR95: eleven 0.082, without W41 0.090, with
+  additions 0.079 / 0.087, E-S2 0.175 (pooled 0.224 / 0.244 / 0.213 / 0.232 / 0.474). r-equivalent of the ten 0.80% against
+  tally-9's 0.47%: the gap is mostly each gate's own ratio k = per-market IR / one-market sqrt(s_A) = 1.1-1.8 (W41 6.6). Note
+  row, no gate, no count change; SUMMARY wording proposed in the record (lead decides).
+  - Follow-ups: DEEPER decompose k (overlap, persistence, market differences; bears on tally-4's DK-lag caveat); WIDER the
+    same per-market reading for the bond six.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
@@ -863,7 +883,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
   items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
   unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
-
 - DONE 2026-12-09 ideas-hunt-5 (PR #531, branch ideas-hunt-5; `research/ideas-hunt-5.md`; no statistic, no card, no gate): bond, currency and
   commodity idea hunt. One mechanism new by the lane's search with some power: `cycle-fx-xc` (business-cycle currency premium, Colacito,
   Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
@@ -875,6 +894,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CFTC (CoS 08:14 UTC): www.cftc.gov refuses AI agents since about 2026-12-09 (Tier 1, owner's hand only); held files stay usable;
     new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
     private lane file).
+
+- DONE turnover-xc-1 step 1 (branch turnover-xc-1; `research/turnover-xc-1-step1.md`): no statistic on any
+  outcome. Counting: new mechanism by the lane's reading (market liquidity premium), not W9's or W114's; lead to
+  rule. Under either dead mechanism the re-test guard fails (0.66 < 0.70). Source open: World Bank WDI
+  `CM.MKT.TRNR` (CC BY 4.0 on the series; archive vintages from 1998) instead of GFDD. Power on the dose only:
+  N_eff 169, P 0.08 / 0.66 / 1.00 at IR 0.15 / 0.30 / 0.50. Follow-ups: the lead's counting call; if new, a card
+  lane uses the outline in the record (first-published vintages, own-past and year demeaning, controls for own
+  past returns and volatility).
+
+- DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
+  ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
+  148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
+  2026-12-09 early morning (#511, #512, #515-#521: W125 and W126 fail as the first two re-tests; tally-9 wording with post hoc
+  labels, equity IR about 0.22 / 0.21; gate-power-3; demography-xc-1 stopped; ideas-hunt-4's two candidates at step 1; runner
+  health), What we know now, Still open. INDEX: ten rows (370; labels-3 and trilemma-shock-xc-1 had been missed). Guide counts.
+  Register re-run: 5,876 tries, N 1,761 / N_eff 798 / z 4.84 unchanged.
+  - For the lead: the register refuses the open `register-redact-2` branch (#507): its redacted rows do not check under
+    main's list ("does not match its own line"), so every register run on a full fetch fails until #507 merges or the branch
+    is excluded; summary-32 ran on a scratch clone without that ref.
 - IN PROGRESS 2026-12-08 ci-health-1: why main CI runs show cancelled; any merged commit without a full CI run; branch ci-health-1
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
@@ -965,6 +1003,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Follow-ups: DEEPER horizon-matched common r (r per year, so R111 / W41 enter like one-year gates); WIDER cross-calendar
     check E (monthly vs quarterly / annual doses); an R114 adapter that re-scales per calendar.
 
+- DONE 2026-12-09 private-publish-4 (PR #502, supersedes #499 and #483, which it contains; runner change, private mode only, stays off): CoS ruling 23:50 UTC built. In private mode every book that reads or holds a P2-priced instrument (all ETF books, the ETF yardsticks included) publishes commitment lines only: no label, no performance figure, no band, no dash. The coin books (`buy_hold_btc`, `crypto_mean_reversion`) keep labels and monthly whole-percent returns (frozen cells). The split is measured from what each book's code touches (`grimstrade.pricesource`: read-logging history, audit hook, second run without the ETFs, holding counts; sticky), not a list and not `rulekind`. No LP, scipy or numpy at run time (no runtime dependency at all); the LP is a CI test showing the public set bounds no P2 return beyond the prior, and a record with an independent ETF walk after the switch gives byte-identical public files (hashes aside). Public mode byte-identical to main (two dry runs). Follow-ups: an inverting review of this design; forward-registry item 7 (P2-scored forward rules may still publish whole-percent figures) is for the CoS; the owner decides whether the thin public ETF trail is worth switching on (item 2 of "Needs the owner's hands"). Record `research/private-publish-4.md`.
+- DONE 2026-12-08 private-publish-3 inverting review 2 (PR #499; research/private-publish-3.md, "Inverting review 2"): **NOT READY for the secrets**. Fixed on the branch: the quarter that straddles the switch is never published (it pinned a P2 return to 0.03-0.21 points in about 2% of switch quarters; the runner treated the public pre-switch months as unknown), and a cell already on the page keeps its text (revisions, reopen failures and closed books could publish a second version). Open, for the CoS: (a) labels plus quarterly bands reach 0.17 points (1 of 300 idealised two-year records, month-end labels only; the runner's LP has no labels): options are label half-spaces in the LP, labels only at quarter ends, or no labels for books whose label compares a P2 price with anything but itself; (b) a withheld cell's dash names the withheld band (0.54 points; all 4 withheld cells in 2,400 quarters had one cutting band): proposed keyed decoys (withhold each P2 cell also with about 2% probability from a coin keyed by the salt secret); (c) `rulekind` calls a rule of many clean comparisons discrete (strict xfail tests). Public mode byte-identical to main (two dry runs).
+- DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
+  mode only; private mode stays off until the CoS passes the go): CoS rulings 22:32 UTC. (1) LP leak test
+  (`grimstrade.leaklp`, scipy/HiGHS, now runtime dependencies): no P2 instrument's return over any span
+  bounded under 1 point; CI on 200 idealised quarters and a real-code record; the runner withholds any
+  cell that would go under 1.5 points (fail closed). Schedule: books holding a P2 instrument per quarter
+  in 5-point bands (yardsticks too), coin-and-cash books monthly whole percent. Margins: idealised raw
+  worst 1.11 points (3 seeds x 400 quarters; 1-2 spans under 1.5 per 400 quarters), after the check
+  >= 1.71 with 1 cell withheld per 400 quarters; real record 4.68 points. The CoS's starting schedule
+  fails (0.30). (2) `PRIVATE_SALT_KEY` keys every digest, commitment and salt (owner ask: item 2 of
+  "Needs the owner's hands"). (3a) close line; (3b) generic public failure lines; (3c) discrete vs
+  continuous read from the code (`grimstrade.rulekind`). Public mode byte-identical to main (two dry
+  runs). Record `research/private-publish-3.md`.
+  - Follow-ups: withholding is itself a signal (rare; record); label flips are not in the LP; a revised
+    source row can change a past cell; inverting review of this PR before the go.
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
   SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
@@ -1062,6 +1116,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOR THE SUMMARY LANE (lead decides): equity figures above; note the two passes beside them.
   - WIDER (tally-8): catch-up tally for panel fails landed between tally-5 and W112 (R106, R111, pooled
     W99-W111) and during tally-7 (R117, W121, R114 once merged); W117 is dead (R117), so drop it from the passes.
+- private-publish-2 (2026-12-08, DONE, PR #483, not merged: needs an inverting review; private
+  mode stays off until the CoS passes the go): CoS ruling 17:30 UTC implemented in private mode
+  only (merges #467). Continuous books (ts_momentum, vol_target_spy, risk_parity,
+  preset_careful, own_vol_70) publish no per-day number; discrete books (buy_hold_btc,
+  buy_hold_spy, sixty_forty, equal_weight, xs_momentum, crypto_mean_reversion, preset_middle)
+  publish a state label; every book a salted sha256 commitment (records and salts in the desktop
+  private ledger); public summary monthly whole percent; state `marked_on` only. Leak tests
+  `tests/test_private_publish.py` (allowlist, non-interference, discrete threshold, yardsticks,
+  opening). Public-mode dry run byte-identical. Record `research/private-publish-2.md`.
+  Follow-ups: (a) inverting review incl. many label flips combined with the monthly cells;
+  (b) CoS: remedy for third-party checkability (openings to entitled parties); (c) in private
+  mode a live book's rule may not change in place (new name); (d) watch the reopen cost after
+  months of private days.
+
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
@@ -1264,6 +1332,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     irish-dose-1 and their readers), publisher A/B ids in P8 form, P8 ids named only as card
     candidates, and lower-case feature/variant names from P8 mnemonics (`walcl-and`,
     `unrate_rise`, `dgs10`, `dff30`, ...; need `snaps.old_variant` tokens); record section 5.
+- review-444 (2026-12-08, DONE, PR open): post-merge review of #444. Fixed: a full-precision
+  vol-scaled weight gave the first private close back to the cent (private mode now trades
+  whole-percent weights; a mitigation, see the record), P2 error text no longer echoed into
+  public problem lines, desktop journal stderr scrubbed. Follow-ups: (a) lead decides whether
+  whole percent is enough before the key is set; (b) private mode: when one ETF's re-fetch fails,
+  write no decisions that run (today they use bars frozen at the switch day); (c) crypto
+  re-fetch window limit about two years after the switch. Record: `research/review-444.md`.
+  Second review (fresh, same day): public mode byte-identical to `main` in two dry runs; P2
+  failures no longer echo the source's reason phrase, certificate host or row values (fixed).
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);

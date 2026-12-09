@@ -83,16 +83,16 @@ numbers stay public.
 | `data/bars/*.csv` (six symbols), `data/dividends.csv`, `data/revisions.jsonl`, `data/rates.csv` | appended each run | **frozen** as they are on the switch day (history not rewritten, nothing removed). Each run re-fetches every row since then into its own checkout, uses it, and puts the file back (`publish split`); nothing re-fetched is saved anywhere |
 | `data/digests/<file>.sha256` | - | append-only, `<day> <HMAC> [<seen>]` per row version first used (row key `SYMBOL:ex_date` for distributions); `seen`, rates only, is when the rate was first stored (our own time stamp) |
 | `ledger/state-digests.jsonl` | - | append-only, one line per run: time, `data_through`, HMAC of the detailed state |
-| `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | weights, `data_through`, reason scrubbed of numbers (`publish.scrub`); no `prices` |
+| `ledger/decisions.jsonl` | weights, `prices`, `data_through`, reason | per book and run: `kind` (discrete / continuous), `data_through`, a salted sha256 `commitment` of the full private decision record, and for a discrete book its `state` label; no weights, prices or reason (private-publish-2, below) |
 | `ledger/problems.jsonl`, the Actions log | as now | scrubbed: a number that is not a date, a time or a count under 100 becomes `<n>`, also when glued to a letter, an underscore or a dot (`SPY512.34`, `px_512.34`) |
-| `state/portfolio.json` | cash, units, equity, marked_on, fills per book | `marked_on` and `fills` only |
-| `reports/weekly.md` | dollars, weekly and total returns | `weekly.render_public`, below |
+| `state/portfolio.json` | cash, units, equity, marked_on, fills per book | `marked_on` only (a fill count marks a band crossing) |
+| `reports/weekly.md` | dollars, weekly and total returns | the monthly summary (`weekly.render_public`): whole-percent returns per book and calendar month |
 | `reports/scoreboard.md`, `reports/backtest.md` | full | a short page pointing to the private ledger |
 | `data/sources.jsonl` | dates and source ids | the same (each run logs the re-fetched span: first day, last day, rows, source) |
 
-**Digests.** The HMAC key is derived from the market-data secret (`publish.digest_key`:
-SHA-256 of a fixed label and the secret), so the runner and the owner's desktop share it with no
-further secret, and nobody without it can test a guessed price against a digest (a plain hash
+**Digests.** The HMAC key is derived from the salt secret `PRIVATE_SALT_KEY`
+(`publish.digest_key`: SHA-256 of a fixed label and the secret; private-publish-3, before that
+the market-data secret), so the runner and the owner's desktop share it, and nobody without it can test a guessed price against a digest (a plain hash
 could "identify" the vendor's rows). Each run compares what it re-fetched with the newest digest
 of each row (`publish.compare`): a revised row, or a row the source no longer lists, is a problem
 line naming the file and the day, no number; the revised version gets its own digest line, so
@@ -101,8 +101,10 @@ in one line (the secret was changed: a record break to note in DECISIONS; a new 
 new digest key). Rates keep the time they were first stored (`publish.first_seen`), so the replay
 credits interest from when a rate was known, as before.
 
-**Checking the public record without vendor data.** The promise "decided before the outcome"
-is unchanged: decisions are public, timestamped and committed before any outcome. The outcomes
+**Checking the public record without vendor data.** (Since private-publish-2 the decisions
+themselves are committed, not shown: see "Private-mode publishing" and its record for what a
+reader can no longer check.) The promise "decided before the outcome" is unchanged: every
+decision is timestamped and committed before any outcome. The outcomes
 (the books' values) are a pure function of the public decisions, the public commit times and the
 downloaded rows the digests list. So anyone with access to the same sources can re-fetch and
 recompute every result; the owner's desktop does it every day (below) and checks the detailed
@@ -111,15 +113,10 @@ alone: the exact prices (they are not on GitHub, by rule), and revisions smaller
 row (a digest says "changed", not by how much; volume is part of the row, so a volume revision
 also shows).
 
-**The public weekly summary** (`weekly.render_public`): as of the last Friday (it changes once a
-week), each book's rank, its lead or lag on holding the US stock market (SPY) over the same time
-in **whole percentage points**, how many of the four yardsticks it beats and how sure we are (the
-deflated Sharpe in words, without its number); crypto books included. No dollar figure, no daily
-or weekly return, no return of a single asset. What it still gives away, said plainly: a book
-that was all in cash for a stretch, compared with SPY, gives SPY's return over the stretch to
-within half a point, so a reader could estimate a weekly SPY close to about 0.5% from it and the
-frozen public bars. That is far coarser than any free delayed quote and is the lead's "coarse,
-slow aggregates" bar; if the CoS wants it stricter, drop the points and keep the ranks.
+**The public summary** (`weekly.render_public`; replaced the weekly page of data-exit-2 under
+the CoS ruling below): per book and calendar month, its return in whole percent, for the last
+twelve complete months; the buy-and-hold yardsticks the same way. No rank, no lead on a
+yardstick, no sureness words, nothing per day or week.
 
 **The test** (`tests/test_private_record.py`, synthetic answers only): a switch day in public
 mode and a week of private runs, committed like the job does. Nothing downloaded is committed
@@ -128,6 +125,107 @@ work on; and no number in anything committed after the switch (state, reports, d
 their reasons, problem lines, sources log, digests) equals or comes within 0.01% of any
 downloaded price, rate or distribution. The same attack on a public-mode record recovers the
 close to the cent, so the attacker does work.
+
+### Private-mode publishing (CoS rulings 2026-12-08 17:30 and 23:50 UTC; lanes private-publish-2 to -4)
+
+**What this means, plainly (CoS ruling 23:50 UTC; lane private-publish-4).** With the private
+feed on, the public sees, for every book that reads or holds an ETF (all ETF books, the ETF
+yardsticks included), only that a decision was fixed each day: one commitment line per decision.
+Nothing about what the decision was or how the book did: no label, no weight, no return, no band,
+no dash. The full trail (weights, reasons, returns, the whole performance summary) is private, in
+the private ledger the desktop rebuilds. Only the books of coins and cash, whose prices are public
+exchange data, keep their labels and their monthly whole-percent returns. Whether that is worth
+switching on is **the owner's decision**. Record: `research/private-publish-4.md`.
+
+The ruling: nothing public may be a continuous function of a P2 price, not rounded and not
+delayed (P2's terms count derived data that can recalculate prices "regardless of delay"). It
+supersedes review-444's whole-percent weights as the end state. Private mode stays off until an
+inverting review passes and the CoS passes the go to the owner. Record:
+`research/private-publish-2.md`.
+
+- **P2-priced or coin-only** (ruling 23:50 UTC; `grimstrade.pricesource`), measured from what
+  the book's code touches on every decision, not from a list and not from the rule's shape: the
+  P2 instruments are those the run's source table prices from anything but an open exchange
+  (every ETF in private mode). The book's history is a mapping that notes every P2 key touched (a
+  subscript, `get`, `in`, and any walk over the keys, which counts as reading every P2 instrument
+  present); an audit hook notes reads around it (a non-code file opened, a socket, a subprocess, a
+  frame or garbage-collector walk); a book with no such read is run again on a history holding
+  only the coins and must decide the same. A book is **P2-priced** if it read a P2 instrument or
+  holds one (a buy-and-hold ETF yardstick reads nothing but holds SPY). Once a book has written a
+  commitment-only line it stays commitment-only for good (`publish.commitment_only_books`; the
+  first P2 read is reached through open data only, so the switch itself says nothing about a P2
+  price). Today: coin-only `buy_hold_btc`, `crypto_mean_reversion`; every other book is
+  P2-priced. Not seen: a strategy written to evade the check (digging into the mapping's own
+  attributes, or reading module state other code filled); `tests/test_pricesource.py` checks that
+  no live strategy imports anything beyond the bar types, the signal helpers and the gym.
+- **Book classes for the coin-only books** (`strategies.DISCRETE`, `strategies.CONTINUOUS`), read from each rule's
+  own code (CoS ruling 22:32 UTC (c), lane private-publish-3; `grimstrade.rulekind`): a book is
+  discrete only if no value derived from the prices can reach the weights its decide function
+  returns (prices may only steer comparisons; weights are built from constants and counts);
+  anything the analysis cannot follow is continuous, and `tests/test_rulekind.py` shows that a
+  continuous rule can never be registered as discrete. Today: discrete `buy_hold_btc`,
+  `buy_hold_spy`, `sixty_forty`, `equal_weight`, `xs_momentum`, `crypto_mean_reversion`,
+  `preset_middle`; continuous `ts_momentum`, `vol_target_spy`, `risk_parity`, `preset_careful`,
+  `own_vol_70` (weights scaled by realized volatility).
+- **Per day, public:** a P2-priced book's line is `kind` `commitment-only`: `time`, `strategy`,
+  `kind`, `data_through` (bar dates), `commitment` and the code ids, nothing else. A coin-only
+  continuous book's line is the same with `kind` `continuous`. A coin-only discrete book's line
+  adds its `state` label: each held asset with its weight as a small fraction
+  (`SPY 3/5, TLT 2/5`, `cash`; `publish.state_label`, which refuses any weight that is not a
+  fraction with denominator up to 120, so a misclassified book fails loudly instead of publishing
+  a continuous number).
+- **Commitment:** `sha256(salt || canonical JSON of the record)`; the record holds the traded
+  weights (whole percent), the strategy's reason, `data_through`, the code fingerprint and, for a
+  discrete book, the label. The salt is an HMAC (key derived from the salt secret
+  `PRIVATE_SALT_KEY`, label `grimstrade decision salt v1`) of the book and the decision time:
+  the runner and the desktop make the same salt, nothing public holds it, one opened salt says
+  nothing of another. **The salt secret is its own random secret** (CoS ruling 22:32 UTC, lane
+  private-publish-3): the keyed row digests, the state digest and every salt come from it, never
+  from the market-data key, so rotating the market-data key changes nothing in the record, and
+  the data vendor, which knows its own credential, cannot open a commitment.
+- **Openings (CoS ruling 2026-12-08 22:22 UTC):** today nobody receives an opening and none is
+  published; every record and salt stays in the private ledger. Any later change is the owner's
+  call: the owner decides who may ask.
+- **Opening a commitment** (only if the owner so decides): hand over the record (JSON) and the
+  salt (hex); the checker computes `sha256(bytes.fromhex(salt) +
+  json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode())` and
+  compares it with the public `commitment` (`publish.opens`). The desktop's private ledger keeps
+  every record with its salt in `openings.jsonl` (append-only).
+- **How the runner replays without public weights:** every run re-runs each earlier private
+  line's strategy on the bars that line saw (its time and `data_through`), rebuilds the record,
+  and uses it only if it hashes to the commitment (`publish.reopen`); the desktop does the same,
+  first from its `openings.jsonl`. A line that does not reopen (the strategy's code changed what
+  it decides, or the source revised a row it saw) is a problem line and is left out of the
+  replay. **So in private mode a live book's rule is never changed in place** (CoS ruling
+  2026-12-08 22:22 UTC): a changed rule becomes a new book, with a new name and its own start
+  date, and the old book is closed with a final commitment.
+- **Closing a book** (ruling 22:32 UTC (a)): when a book with private lines leaves `LIVE`, the
+  next run writes one final line for it, `kind` `close`, committing to {name, time, the bars
+  seen, the commitment of its last decision} (`publish.close_record`), then nothing more. The
+  close record is rebuilt from the ledger alone, so it reopens without prices; a closed book is
+  no longer replayed.
+- **Performance** (ruling 23:50 UTC; replaces private-publish-3's LP-checked quarterly bands,
+  which two inverting reviews could still narrow under 1 point): only the coin-only books have a
+  public figure, per calendar month in whole percent (`weekly.render_public`); a cell the
+  previous page showed keeps its text (frozen). A P2-priced book has no row at all: no band, no
+  dash, no decoy. No daily or weekly equity anywhere. The runner runs no LP and needs no
+  scipy or numpy (no runtime dependency at all, so no optional install can stop the public run);
+  the LP is a CI test (`tests/test_leak_lp.py`, scipy in the dev group): on a simulated private
+  record the strongest reader (every book's exact P2 weights month by month, every non-P2 part
+  of its return) gets nothing but the reader's prior on every P2 instrument's return over every
+  run of months, while one quarterly band of #499's kind bounds SPY's quarter to about 5 points.
+- **Failure messages** (ruling 22:32 UTC (b)): in private mode every public problem line and
+  every line of the Actions log's failure stream is generic: the kind of failure and the
+  instrument or book, no count, day, amount or quoted exception (`publish.generic`). The detail is
+  rebuilt into the private ledger's `verify.jsonl` by the desktop (row revisions, lines that do
+  not reopen, the record checks).
+- **Leak tests** (`tests/test_private_publish.py`, synthetic answers, placeholder host, fake
+  key): an allowlist of every public file a private run writes and the type of each field in it;
+  non-interference: a record whose ETF prices after the switch are an independent random walk
+  gives the same public bytes as the original once the opaque hashes are set aside (and so does
+  one with prices moved by a cent); a book that reads an ETF on one run stays commitment-only; a discrete label is the same for every close on one side of its rule's
+  threshold; review-444's quadratic has no weight to work on (`tests/test_private_weights.py`
+  shows it would still pin the close to under 1% from the private whole-percent weight).
 
 ### The daily job in private mode (`.github/workflows/daily.yml`)
 
@@ -200,7 +298,7 @@ included, where agents read):
 - next to them, from the runner's replay: `state.json` (cash, units, equity per book),
   `daily/<run date>.json`, the full `scoreboard.md`, `backtest.md` and `weekly.md`, and
   `verify.jsonl` (append-only). These are our own numbers, recomputable from the run folders.
-Its log (the systemd journal) is scrubbed like the runner's.
+Its log (the systemd journal, stdout and stderr) is scrubbed like the runner's.
 
 **Agents never read `<cache root>/private-ledger/` (plain code only).** It holds P2 rows and
 numbers from which P2 prices can be recalculated. Like every P2 row (CoS ruling 2026-12-08
@@ -279,8 +377,9 @@ Proposed:
   single-exchange source while the secret is set.
 - A malformed secret or a missing or malformed `MARKETDATA_API_CONFIG`: the run stops with an
   error that shows neither value.
-- A re-fetched row that differs from its digest, or is gone: a problem line without numbers; the
-  run uses today's row (there is no stored copy to prefer, by rule).
+- A re-fetched row that differs from its digest, or is gone: a generic problem line naming the
+  instrument only (private-publish-3; the day and the file are in the desktop's `verify.jsonl`);
+  the run uses today's row (there is no stored copy to prefer, by rule).
 - A run that changed a frozen row, or left a downloaded file changed: `split` or `guard` refuses
   and nothing is committed that day.
 - The desktop's rebuild that does not match the runner's digest: `verify.jsonl` says so and the
@@ -288,16 +387,40 @@ Proposed:
 
 ### The switch
 
-Two secrets: `MARKETDATA_API_KEY` = `<key id>:<secret key>` of the private market-data account
-(the job derives `PRIVATE_RECORD` from this one alone), and `MARKETDATA_API_CONFIG` = P2's
-endpoints as one JSON object (`marketdata.endpoints`; the value is in the private registry). No
-third secret: the private ledger needs no token (above). The run steps get both as environment
-variables; `marketdata.authorize` registers the key as request headers for the configured host
-only (`sources.HEADERS`, unredirected), so it never appears in a URL, a log line or an error
-message. Removing the key switches back to public mode on the next run: the frozen files would
-then grow again from the switch day, missing the private stretch, so switching back is a record
-break to note in DECISIONS, not a free toggle. The desktop's `local.toml` needs a `[marketdata]`
-section (`local.toml.example`) naming the existing key file and the endpoint file.
+Three Actions secrets (private-publish-3): `MARKETDATA_API_KEY` = `<key id>:<secret key>` of
+the private market-data account (the job derives `PRIVATE_RECORD` from this one alone),
+`MARKETDATA_API_CONFIG` = P2's endpoints as one JSON object (`marketdata.endpoints`; the value is
+in the private registry), and `PRIVATE_SALT_KEY` = a random 256-bit hex string, the salt secret
+every keyed digest, commitment and salt is derived from (independent of the market-data key:
+rotating that key changes nothing in the record). With the key set and the salt secret missing or
+malformed the run refuses (exit 2) and says which secret, never a value. The run steps get them
+as environment variables; `marketdata.authorize` registers the key as request headers for the
+configured host only (`sources.HEADERS`, unredirected), so it never appears in a URL, a log line
+or an error message. Removing the key switches back to public mode on the next run: the frozen
+files would then grow again from the switch day, missing the private stretch, so switching back
+is a record break to note in DECISIONS, not a free toggle. Changing the salt secret is a record
+break too (no earlier private line reopens): it is made once and kept.
+
+**Before the ask, the owner decides whether it is worth it** (private-publish-4): switching on
+means the public trail of every ETF book shrinks to "a decision was fixed today" (see
+"Private-mode publishing" above); its record and returns become private. Only the coin books stay
+fully visible in summary.
+
+**The owner's ask** (in next-steps.md, "Needs the owner's hands"): in GrimsVerk/GrimsTrade,
+Settings > Secrets and variables > Actions, set `MARKETDATA_API_KEY` and `MARKETDATA_API_CONFIG`
+as described there, and make the salt secret with this one command, run by the owner himself in
+his own terminal with his own (admin) `gh` login, never shown to an agent:
+
+```sh
+(set -C; umask 077; mkdir -p ~/.config/grimstrade && openssl rand -hex 32 > ~/.config/grimstrade/private-salt.key) && gh secret set PRIVATE_SALT_KEY --repo GrimsVerk/GrimsTrade < ~/.config/grimstrade/private-salt.key
+```
+
+It writes the salt into a new mode-600 file outside every repository (`set -C` refuses to
+overwrite an existing one: a second salt would break the record) and feeds the same file to
+`gh secret set`; nothing prints the value. The desktop's `local.toml` then needs `[private]
+salt_file = "~/.config/grimstrade/private-salt.key"` (`local.toml.example`; a path, not a
+secret, so an agent may add it), next to the `[marketdata]` section naming the existing key file
+and the endpoint file. Agents never open the salt file.
 
 ### Dry run (2026-12-07, re-run 2026-12-08 by the review; local, offline, nothing pushed)
 
