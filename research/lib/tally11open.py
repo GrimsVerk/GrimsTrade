@@ -22,6 +22,7 @@ tests/test_tally11open.py.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -100,10 +101,8 @@ def p8_dir_names() -> list[str]:  # pragma: no cover - reads the private registr
 
     names = ["<P8>", "<P8V>"]
     for key in ("dir", "vintage_dir"):
-        try:
+        with contextlib.suppress(privdata.PrivateDataError):
             names.append(str(privdata.text("P8", key)))
-        except privdata.PrivateDataError:
-            pass
     return names
 
 
@@ -291,11 +290,17 @@ def check() -> str:  # pragma: no cover - needs the cache
                  f"{'yes' if ok else 'NO'} |")  # fmt: skip
     real = {n: pr.on_union(n, ds[n].grid) for n in PAIR}
     rr = t2.pair_corr(real["W56"], real["W59"])
-    L += ["", f"Union calendar of the pair: offsets {pr.offsets}, {pr.cluster.g} quarters, "
-          f"{len(pr.cluster.union)} markets.", "",
-          "## Dependence kept (pooled dose correlation W56-W59, real against the mean of the "
-          "first 200 draws; abs diff <= 0.10)", "",
-          "| Construction | real | draws mean | 5-95% | ok |", "|---|---:|---:|---|---|"]  # fmt: skip
+    L += [
+        "",
+        f"Union calendar of the pair: offsets {pr.offsets}, {pr.cluster.g} quarters, "
+        f"{len(pr.cluster.union)} markets.",
+        "",
+        "## Dependence kept (pooled dose correlation W56-W59, real against the mean of the "
+        "first 200 draws; abs diff <= 0.10)",
+        "",
+        "| Construction | real | draws mean | 5-95% | ok |",
+        "|---|---:|---:|---|---|",
+    ]
     dep = {}
     for variant in ("J", "J3"):
         dz: dict[str, list[np.ndarray]] = {n: [] for n in PAIR}
