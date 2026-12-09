@@ -37,7 +37,8 @@ bars (P0) were not needed for any gate run here. Per-draw summaries in the local
 4. **Two-way** (W64, R64: year dummies holding the constant, first-dropped market dummies): split
    into markets plus period-dummy controls; the t reproduces.
 5. **Draws and rules** exactly as gate-power-2: 1,000 shared-phase draws per r, r 0 .. 4%, rule (b)
-   with at least 20 recovered shifts, rule (a) otherwise; rule (d) for the shared-fit rows.
+   with at least 20 recovered shifts, rule (a) otherwise; rule (d) for the shared-fit rows (W123 /
+   R123's daily rule (d) was stopped unfinished after about 10 minutes for cost and is shown `-`).
 
 ## Step 0: why gate-power-2 found no fit with the record t (R36, W61, R106)
 
@@ -60,13 +61,13 @@ bars (P0) were not needed for any gate run here. Per-draw summaries in the local
 | R106 | 1,095 country-years | (b), 25 shifts | 2.8 | **51.6** | 97.8 | 45.3 | realistic |
 | R36 | 357 months | (b) | 2.8 | 40.4 | 92.4 | 33.0 | moderate |
 | W61 | 405 months | (b) | 4.2 | 17.6 | 39.2 | 10.2 | large only |
-| W64 | 1,056 market-years | (a) | **28.7** | 63.8 | 89.6 | see table | realistic (size artefact) |
+| W64 | 1,056 market-years | (a) | **28.7** | 63.8 | 89.6 | 30.0 | realistic (size artefact) |
 | R64 | 157 market-years | (a) | 11.6 | 31.0 | 53.8 | 10.7 | large only |
 | W112 | 151 months | (b) | 5.6 | 11.2 | 20.0 | 4.9 | large only |
-| W114, R114, W117, R117 | 2,486-2,873 country-months | (a) | 11-17 | 34-42 | 56-71 | see table | large only |
-| W118 | 2,034 market-months | (b) | 10.4 | 40.9 | 80.4 | see table | moderate |
-| W122 | 527 months | (a) | 9.7 | 23.6 | 46.5 | see table | large only |
-| W123, R123 | 2,525 / 7,238 days | (b) | 2.5 / 1.8 | 99.7 / 100 | 100 | see table | realistic (daily rows) |
+| W114, R114, W117, R117 | 2,486-2,873 country-months | (a) | 11-17 | 34-42 | 56-71 | 10.0-13.5 | large only |
+| W118 | 2,034 market-months | (b) | 10.4 | 40.9 | 80.4 | 22.2 | moderate |
+| W122 | 527 months | (a) | 9.7 | 23.6 | 46.5 | 6.6 | large only |
+| W123, R123 | 2,525 / 7,238 days | (b) | 2.5 / 1.8 | 99.7 / 100 | 100 | not finished | realistic (daily rows) |
 | W105, W109, W110, W120, W124 | 222-334 events | (a), own HC1 | 1.9-3.1 | 30-47 | 87-96 | not run | moderate |
 | W79 | 457 months | (b), own NW | 4.9 | 21.7 | 45.0 | not run | large only |
 
@@ -97,7 +98,8 @@ touched here; which power number a guard should cite is a call for the lead (fol
   W114 (12%), R64 (12%), R114 (11%) and W122 (10%) have oversized DK t's on these designs; their
   own gates used a permutation or joint shared-phase null for exactly this reason, which this
   method does not carry over (rule (a) only). Their power columns overstate what the gates could
-  do; W64's "realistic" class is mostly this size (power minus size about 35 points at r 1%).
+  do; W64's "realistic" class is mostly this size (power minus size about 35 points at r 1%;
+  its rule (d), whose nested-S line corrects the size to 4.9%, gives 30.0% at r 1%).
 - **Daily rows.** W123 / R123 behave like W40 / W18 in gate-power-2: a partial R^2 of 0.5% on
   2,500-7,200 daily rows is a huge per-day effect, so 100% power says nothing about a plausible
   effect.
