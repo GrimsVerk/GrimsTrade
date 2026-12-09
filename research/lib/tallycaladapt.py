@@ -296,9 +296,9 @@ def check_md(info: dict[str, Any]) -> str:
         "",
     ]
     for n in GATES:
-        L.append(
-            f"**{n} {'passes every check and goes on the per-calendar adapter' if info[n]['ok'] else 'FAILS a check: stays on its stored draws'}.**"
-        )  # noqa: E501
+        ok_txt = "passes every check and goes on the per-calendar adapter"
+        bad_txt = "FAILS a check: stays on its stored draws"
+        L.append(f"**{n} {ok_txt if info[n]['ok'] else bad_txt}.**")
     return "\n".join(L) + "\n"
 
 

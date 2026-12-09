@@ -133,7 +133,7 @@ def test_ir_q_drop() -> None:
 
 
 def test_p8_pairs() -> None:
-    ce = [("R111~W53", {}), ("R111~W38", {}), ("W121~W56", {}), ("R114~W50", {}),
-          ("W115~W55", {}), ("R111~W53", {})]  # fmt: skip
+    keys = ("R111~W53", "R111~W38", "W121~W56", "R114~W50", "W115~W55", "R111~W53")
+    ce: list[tuple[str, dict[str, Any]]] = [(k, {}) for k in keys]
     out = tcr.p8_pairs(ce, ["R111", "W121", "R114"], [("W121", "W56")])
     assert out == [("R111", "W53"), ("R114", "W50")]
