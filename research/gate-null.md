@@ -2214,3 +2214,50 @@ passes).
 
 **148 mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes**
 (unchanged list); family bar p < 0.10 / 148 = 0.00068 (0.000676; mechanism-bar z 3.205).
+
+## Count after summary-32 (2026-12-09; on `main` e6af11a3 after #514, #512, #516, #517, #511, #520, #521; reconciliation only, no new gate or try)
+
+Recounted with `research/lib/ledgerconsistency1.py` (#466, #506) on this branch: **148
+mechanisms, 30 tested by a strategy, 129 gates, ten kill-only passes**, as the brief expected
+(148 / 30 / 129); difference recount - stated (0, 0, 0). The script lists no gate with a
+`tries.md` row but no `gate-null.md` entry, and the same one unparsed gate-like row as before
+(W117's frozen "EI1 (W number by the lead; ..." row, unparsed on purpose). One gate landed since
+summary-31: W125 `invest-rate-xc` (#512), with its one-row table and the count note "Count
+after W125" that ideas-hunt-4 (#521) appended at the lead's request; this section confirms that
+count. Classifications are the lead's calls as written in each PR's record (Desktop lead
+2026-12-07, reversible by the owner). Anchor: "Count after summary-31" (148 mechanisms, 30
+tested by a strategy, 128 gates, ten kill-only passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #513 (summary-31) | after R123; count after summary-31 | 148 | 30 | 128 |
+| W125 | #512 (invest-rate-xc-1) | under W48's mechanism (first re-test of a dead mechanism under the re-test rule; power guard 0.83 at IR 0.30 against W48's best 18.8%); fails | 148 | 30 | 129 |
+| others | #511, #514, #516, #517, #520, #521 | counts unchanged (#514 trilemma-shock-xc-1 and #516 demography-xc-1 stopped at step 1 with no statistic, no card, no gate; #521 ideas-hunt-4 a reading lane, no card; #520 runner-health-1 a read-only audit; #511, #517 engineering) | 148 | 30 | 129 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes (W32,
+W36, W45, W53, W73, W99, W111, W114, W117, W123), all ten killed by their replications (R32,
+R36, R45, R53, R73, R99, R111, R114, R117, R123); family bar p < 0.10 / 148 = 0.00068
+(0.000676; mechanism-bar z 3.20, 3.205).** Gate ids W42, W52, W67, W92 and W94 are unused;
+W119 is held for fraud-revelation-1 (#477, open, not on `main`).
+
+Mechanism list: unchanged since summary-31 (W125 is under W48's mechanism). The re-test rule
+(`docs/DECISIONS.md`, 2026-12-09) has now been used once (W125: power guard passed on the card
+before any outcome, the gate failed, +1 gate in N).
+
+N for a new pick: `BAR.md` regenerated on this branch (`grimstrade.register`, `register2.py
+estimate`, then the register again) on a scratch clone holding every remote branch as fetched at
+the start of the lane except `register-redact-2` (open #507: its register rows are redacted
+under a list that `main`'s code does not have yet, so `main`'s register refuses them; the tries
+themselves are on other branches too). **N 1,761** (1,195 selectable rows, 9 search rows at
+their stated N 554, 12 live), N_eff 798 at measured rho 0.55, **pick-bar z 4.84**, unchanged
+(5,875 distinct tries; the ten new rows are gate and `note` rows, none selectable).
+
+## Verdict table rows after summary-32 (W125)
+
+Appended to "Verdict table after summary-30" and its rows after summary-31 (those tables and the
+one-row tables above stay as written); with them the verdict tables list all 129 gates. A row
+says **pass (kill-only)** only for a kill-only pass.
+
+| Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
+|---|---|---|---|---|
+| W125 `invest-rate-xc` (invest-rate-xc-1, `cards/invest-rate-xc-1.md`, card label W-new, number given by the lead, gate IX1; counted under W48's mechanism; count note "Count after W125" by ideas-hunt-4, count section by summary-32, lead's rulings: +1 gate, no new mechanism, counted whatever it finds; re-test of a dead mechanism allowed by the power guard shown on the card before any number (analytic power 0.83 at IR 0.30 against W48's best 18.8%); JST R6, 16 countries, investment / GDP minus its trailing 10 kept years, outcome the log equity excess return of year t+2, controls own past returns and eq_dp, country and year effects, DK t by year 2 lags; as-known caveat: JST values are later reconstructions) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 4801, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b -0.00211 per pp of GDP (-0.0060 per SD 2.87 pp; predicted < 0), DK t -1.31, rank 5 of 41; shared-phase percentile 17.2 (5% quantile -2.48); 1,585 rows, outcome years 1880-2020 | no: misses t, calendar rank and the shared-phase condition; halves and suspect-free b keep the sign (t -1.60 / -0.57, -1.89); dead, no re-run |
