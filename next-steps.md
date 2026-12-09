@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 demography-xc-1: life-cycle (middle-aged/young ratio) cross-country equity-return test, step 1 counting/data/power first; branch demography-xc-1
+- DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
+  The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
+  vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
+  needed), and wide-20 filtered the idea on F1 (waiver not retroactive). For the lead: rule on F1; drop
+  `demography-xc` from the queue unless a longer open age panel turns up (HMD needs an account).
 - DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
   statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
   the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
