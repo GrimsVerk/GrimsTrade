@@ -28,6 +28,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2/-3)
 
 OUT = HERE.parent / "results" / "outcome-swap-1.md"
 LANE_SEED = 5063
@@ -156,7 +157,7 @@ def run_gate(name: str, L: list[str]) -> dict[str, Any]:  # pragma: no cover - n
     ]
     s_doses = ps2.grid_doses(mk, p0, np.concatenate(xs, axis=2), mask)
     ts_s = np.array([g.fit(rows, d, 0)[1] for d in s_doses])
-    stored = np.load(ps2.cache_dir() / f"{name}-S.npz")["t"]
+    stored = np.load(p8_guard(ps2.cache_dir() / f"{name}-S.npz"))["t"]
     same = bool(np.allclose(ts_s, stored, rtol=0, atol=1e-12))
     ps = p2(ts_s)
     # outcome construction check: the real monthly panel through f gives the rows' y

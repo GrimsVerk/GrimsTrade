@@ -422,7 +422,7 @@ def fetch() -> None:  # pragma: no cover - network
 
 def load(sid: str) -> dict[str, Series]:  # pragma: no cover - needs the cache
     v: dict[str, Series] = {}
-    for p in sorted(p8_guard(cache() / P8V_DIR).glob(f"{sid}_*.csv")):
+    for p in sorted(p8_guard(cache() / P8V_DIR, reader="wide45").glob(f"{sid}_*.csv")):
         v.update(parse_vintages(p.read_text()))
     return v
 

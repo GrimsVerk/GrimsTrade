@@ -185,7 +185,7 @@ def load_vintages() -> dict[str, dict[int, float]]:  # pragma: no cover - needs 
     from grimstrade.cache import cache_root
 
     vint: dict[str, dict[int, float]] = {}
-    for p in sorted(p8_guard(cache_root() / P8V_DIR).glob(f"{p8_id(SID)}_*.csv")):
+    for p in sorted(p8_guard(cache_root() / P8V_DIR, "W51").glob(f"{p8_id(SID)}_*.csv")):
         vint.update(parse_vintages(p.read_text()))
     return vint
 

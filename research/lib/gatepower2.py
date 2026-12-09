@@ -416,6 +416,7 @@ def cache_dir(sub: str = "") -> Path:  # pragma: no cover - needs the cache
 
 
 def load(gid: str) -> tuple[Built | None, str]:  # pragma: no cover - needs the cache
+    p8_guard(Path("gate-power-2") / gid)  # P8-built designs (p8-slip-3): refused before the cache
     rec = records()[gid]
     if rec.t is None or rec.sign is None:
         return None, "record gives no regression t or no predicted side"

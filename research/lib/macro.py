@@ -100,7 +100,9 @@ def vintage_records(series: str, raw: Iterable[dict[str, str]] | None = None) ->
     """P8 vintage records, plus a back-filled record for observations before the first vintage."""
     if raw is None:
         sid = p8_copy(series)  # a private publisher's series held as a P8 copy (labels-2)
-        path = p8_guard(cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json")
+        path = p8_guard(
+            cache_root() / p8path("<P8>") / "api" / "vintages" / f"{sid}.json", reader="macro"
+        )
         raw = json.loads(path.read_text())["observations"]
     recs = _records(raw)
     first = min(r.start for r in recs)
@@ -128,7 +130,9 @@ def market_records(series: str, raw: Iterable[dict[str, str]] | None = None) -> 
             for d, v in p8sub.series(series, p8sub.COPY_LAST["p8-api"][series], cache_root())
         ]
     if raw is None:
-        folder = p8_guard(cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series))
+        folder = p8_guard(
+            cache_root() / p8path("<P8>") / "api" / "latest" / p8_copy(series), reader="macro"
+        )
         path = latest_dated(folder, ".json")
         raw = json.loads(path.read_text())["observations"]
     return [Rec(r.obs, r.obs, FAR, r.value) for r in sorted(_records(raw), key=lambda r: r.obs)]

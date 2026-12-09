@@ -40,6 +40,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import gatepower2 as gp2  # noqa: E402
+from snaps import p8_guard  # noqa: E402  (P8-origin draws: reproduction only, p8-slip-2/-3)
 
 RESULTS = HERE.parent / "results"
 SPLIT_ONE_WAY = gp2.split_columns  # gate-power-2's market split, unchanged
@@ -397,7 +398,7 @@ def load_draws(gid: str, rule: str) -> dict[str, np.ndarray] | None:  # pragma: 
     fs = sorted(cache_dir(f"draws-{rule}-{DRAW_TAG}").glob(f"{gid}-[0-9][0-9][0-9].npz"))
     if len(fs) * gp2.BATCH < gp2.N_DRAWS:
         return None
-    zs = [np.load(f) for f in fs]
+    zs = [np.load(p8_guard(f)) for f in fs]
     return {
         k: np.concatenate([z[k] for z in zs], axis=1) for k in zs[0].files if k not in ("sd_w",)
     }

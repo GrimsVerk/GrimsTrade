@@ -5,7 +5,9 @@ Offline: the readers raise before touching the cache, so these run in CI without
 
 from __future__ import annotations
 
+import ast
 import importlib
+import re
 import sys
 from pathlib import Path
 
@@ -47,6 +49,24 @@ def _no_flag(monkeypatch: pytest.MonkeyPatch) -> None:
         ("tally-5/A-W56.npz", "W56"),
         ("gate-power-2/W56-007.npz", "W56"),
         ("tally-2/W59-J-003.npz", None),
+        # p8-slip-3: the bond family's draws (P8 yields and short rates)
+        ("tally-3/W63-J-003.npz", "W63"),
+        ("tally-6/R76-J2-001.npz", "R76"),
+        ("tally-5/A-W78.npz", "W78"),
+        ("tally-3/W66-J2-039.npz", "W66"),
+        ("tally-6/W76-J-000.npz", "W76"),
+        ("tally-bond-indep-1/indep/W70-J2-000.npz", "W70"),
+        ("panel-snull-2/W63-S.npz", "W63"),
+        ("w63-si-1/W63-t.npz", "W63"),
+        ("gate-power-2/draws-b-v2/W66-000.npz", "W66"),
+        ("gate-power-2/draws-d-v2/W78-039.npz", "W78"),
+        # W74: own draws pass (t path reads no P8 value); gate-power-2's run read P8 copies
+        ("tally-5/W74-000.npz", None),
+        ("tally-5/A-W74.npz", None),
+        ("gate-power-2/draws-b-v2/W74-003.npz", "W74"),
+        ("tally-3/W630-J-001.npz", None),
+        ("tally-5/A-W64.npz", None),
+        ("panel-snull-2/W38-S.npz", None),
         ("tally-5/A-W57.npz", None),
         ("tally-3/W500-PS-001.npz", None),
         ("french/2026-11-12/x.csv", None),
@@ -80,14 +100,87 @@ def test_flag_must_name_the_gate(monkeypatch: pytest.MonkeyPatch) -> None:
     assert snaps.p8_guard("tally-2/W53-J-001.npz") == Path("tally-2/W53-J-001.npz")
 
 
-def test_generic_reader_needs_a_gate_id(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_bond_draws_need_their_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:
+    """p8-slip-3: the bond draws pass only with the flag naming that gate."""
     with pytest.raises(snaps.P8QuarantineError):
-        snaps.p8_guard("<P8>/api/latest/x")
-    monkeypatch.setenv(ENV, "yes")
+        snaps.p8_guard("tally-3/W63-J-003.npz")
+    monkeypatch.setenv(ENV, "W66")
     with pytest.raises(snaps.P8QuarantineError):
-        snaps.p8_guard("<P8>/api/latest/x")
-    monkeypatch.setenv(ENV, "W33")
-    assert snaps.p8_guard("<P8>/api/latest/x") == Path("<P8>/api/latest/x")
+        snaps.p8_guard("tally-3/W63-J-003.npz")
+    assert snaps.p8_guard("tally-6/W66-J2-001.npz") == Path("tally-6/W66-J2-001.npz")
+    monkeypatch.setenv(ENV, "R76")
+    assert snaps.p8_guard("tally-5/A-R76.npz") == Path("tally-5/A-R76.npz")
+    with pytest.raises(snaps.P8QuarantineError):
+        snaps.p8_guard("tally-5/A-W76.npz")
+
+
+def test_raw_read_without_gate_or_reader_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    """p8-slip-3 closes p8-slip-2's gap: a raw P8 read that names neither its gate nor a reader
+    no longer passes on any gate id."""
+    for flag in ("", "yes", "W33", "W99", "W53"):
+        monkeypatch.setenv(ENV, flag)
+        with pytest.raises(snaps.P8QuarantineError):
+            snaps.p8_guard("<P8>/api/latest/x")
+
+
+def test_reader_passes_only_on_a_gate_it_serves(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(ENV, "W99")  # the reviewer's example: unrelated to the macro readers
+    with pytest.raises(snaps.P8QuarantineError):
+        snaps.p8_guard("<P8>/api/latest/x", reader="macro")
+    monkeypatch.setenv(ENV, "W34")
+    assert snaps.p8_guard("<P8>/api/latest/x", reader="macro") == Path("<P8>/api/latest/x")
+    monkeypatch.setenv(ENV, "W99, W63")
+    assert snaps.p8_guard("data-long-3/<P8V>/x", reader="long_x_build") == Path(
+        "data-long-3/<P8V>/x"
+    )
+    with pytest.raises(ValueError, match="unknown reader"):
+        snaps.p8_guard("<P8>/x", reader="no_such_reader")
+
+
+@pytest.mark.parametrize("reader", sorted(snaps.P8_READERS))
+def test_every_reader_set(reader: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each reader passes on each gate of its own small set and on nothing else; a reader that
+    serves no gate never passes."""
+    serves = snaps.P8_READERS[reader]
+    assert len(serves) <= 8
+    assert all(re.match(r"^[WR]\d+$", g) for g in serves)
+    other = sorted({"W99", "W33", "W53", "W1", "R76"} - serves)
+    monkeypatch.setenv(ENV, ",".join(other))
+    with pytest.raises(snaps.P8QuarantineError):
+        snaps.p8_guard("<P8V>/x", reader=reader)
+    for g in serves:
+        monkeypatch.setenv(ENV, g)
+        assert snaps.p8_guard("<P8V>/x", reader=reader) == Path("<P8V>/x")
+
+
+def _guard_calls() -> list[tuple[str, int, ast.Call, str]]:
+    out = []
+    for f in sorted(LIB.glob("*.py")):
+        src = f.read_text()
+        if "p8_guard(" not in src or f.stem == "snaps":
+            continue
+        for n in ast.walk(ast.parse(src)):
+            if isinstance(n, ast.Call) and "p8_guard" in (
+                getattr(n.func, "id", None),
+                getattr(n.func, "attr", None),
+            ):
+                out.append((f.stem, n.lineno, n, src))
+    return out
+
+
+def test_raw_call_sites_name_a_gate_or_reader() -> None:
+    """Static: every p8_guard call whose path mentions P8 names its gate or a known reader; every
+    reader named is in `snaps.P8_READERS`."""
+    calls = _guard_calls()
+    assert len(calls) > 40
+    for mod, line, n, src in calls:
+        kw = {k.arg: k.value for k in n.keywords}
+        if "reader" in kw:
+            v = kw["reader"]
+            assert isinstance(v, ast.Constant) and v.value in snaps.P8_READERS, (mod, line)
+        named = len(n.args) > 1 or "gate" in kw or "reader" in kw
+        arg = ast.get_source_segment(src, n.args[0]) or ""
+        assert named or "p8" not in arg.lower(), (mod, line, arg)
 
 
 @pytest.mark.parametrize(
@@ -122,6 +215,14 @@ def test_leaf_reader_wrong_gate_refused(monkeypatch: pytest.MonkeyPatch) -> None
         ("tallyjoint1", "load_joint", ("W55", "J3")),
         ("tally6", "load_npz", ("tally-6", "W50-PS")),
         ("tally5", "load_tg", ("W54", {})),
+        # p8-slip-3: the bond family
+        ("tally3", "load_draws", ("W63-J",)),
+        ("tally3", "load_draws", ("R76-J2",)),
+        ("tally6", "load_npz", ("tally-6", "W70-J2")),
+        ("tally5", "load_tg", ("W78", {})),
+        ("gatepower2", "load", ("W66",)),
+        ("gatepower2", "load", ("W74",)),
+        ("gatepower2", "load", ("W53",)),
     ],
 )
 def test_draw_loaders_refuse_p8_gate_draws(
@@ -132,3 +233,11 @@ def test_draw_loaders_refuse_p8_gate_draws(
     mod = importlib.import_module(module)
     with pytest.raises(snaps.P8QuarantineError):
         getattr(mod, func)(*args)
+
+
+def test_bond_dir_loader_refuses(tmp_path: Path) -> None:
+    """tally-bond-indep-1's draw loader (unguarded before p8-slip-3) refuses W70's draws."""
+    (tmp_path / "W70-J2-000.npz").write_bytes(b"")
+    mod = importlib.import_module("tallybondindep1")
+    with pytest.raises(snaps.P8QuarantineError):
+        mod.load_dir(tmp_path, "W70-J2")

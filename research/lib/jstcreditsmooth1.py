@@ -327,9 +327,14 @@ def load_bis(kind: str) -> dict[str, dict[int, float]]:  # pragma: no cover
     out: dict[str, dict[int, float]] = {}
     for iso, c2 in ISO2.items():
         if kind == "H":
-            f = p8_guard(h.cache() / HH_CREDIT_P8_PIN / f"Q{c2}HAM770A.csv")
+            f = p8_guard(
+                h.cache() / HH_CREDIT_P8_PIN / f"Q{c2}HAM770A.csv", reader="jstcreditsmooth1"
+            )
         else:
-            f = p8_guard(h.cache() / "corp-credit-1" / p8path("<P8>") / f"Q{c2}NAM770A.csv")
+            f = p8_guard(
+                h.cache() / "corp-credit-1" / p8path("<P8>") / f"Q{c2}NAM770A.csv",
+                reader="jstcreditsmooth1",
+            )
         if f.exists():
             out[iso] = h.parse_p8(f.read_text())
     return out
