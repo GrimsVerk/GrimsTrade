@@ -23,6 +23,7 @@ import sys
 import zipfile
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -266,10 +267,285 @@ def data_step() -> None:
     print("\n".join(L))
 
 
+# --- part 1: the robust index, its smoothness, and p1-stocks-1's primary on it ---
+
+OUT = RES / "p1-stale-ownvol-1.md"
+MODES = {"robust": "both", "base": "all", "end": "end"}
+LABEL = {
+    "robust": "robust (both ends traded)",
+    "base": "base-A4z (unfiltered)",
+    "end": "end-only (end month traded)",
+}
+LINE = 0.15  # card: part 2 runs only if the robust median segment lag-1 acf is at most this
+MOVE = -0.05  # card: the acf moves down if Delta <= this and the sign test p < 0.05
+SE_ONE, Y_ONE = 0.042, 42.75  # #231: SE 0.021 x sqrt(4) as one market's SE at 42.75 years
+D41, SE41, D110 = 0.022, 0.016, 0.06
+
+
+def levels_of(pr: ps.Pairs, key: np.ndarray | None = None) -> dict[str, ps.Levels]:
+    """Group (or `key`) indices as p1-stocks-1, A4 filled without the next month's price."""
+    lv, _ = ps.index_levels(pr, ps.names(pr.grp) if key is None else key, first_zero=True)
+    return lv
+
+
+def segs_of(lv: dict[str, ps.Levels]) -> list[i17.Seg]:
+    return yb.pool_segs(lv, lo=FIRST, hi=LAST)
+
+
+@dataclass
+class Smooth:
+    seg_acf: np.ndarray
+    n_above: int
+    group_acf: dict[str, float]
+    pool_acf: float
+    pool_vol: float
+    zero_share: float
+
+
+def smooth_of(pr: ps.Pairs) -> Smooth:
+    segs = segs_of(levels_of(pr))
+    acfs = np.array([yb.seg_stat(s).acf1 for s in segs])
+    noise = np.array([1.645 / math.sqrt(len(s.months) - 2) for s in segs])
+    by: dict[str, tuple[list[int], list[float]]] = {}
+    zero = tot = 0
+    for s in segs:
+        ms, xs = by.setdefault(s.series, ([], []))
+        ms += s.months[1:]
+        xs += np.log1p(s.r[1:]).tolist()
+        zero += int((s.r[1:] == 0).sum())
+        tot += len(s.r) - 1
+    gacf = {k: i17.acf(np.array(m), np.array(x), 1)[0] for k, (m, x) in by.items()}
+    pool = levels_of(pr, np.full(len(pr.m), "pool"))["pool"]
+    ms = sorted(pool)
+    x = np.array(
+        [math.log(pool[b] / pool[a]) for a, b in zip(ms, ms[1:], strict=False) if b == a + 1]
+    )
+    mx = np.array([b for a, b in zip(ms, ms[1:], strict=False) if b == a + 1])
+    sel = (mx >= FIRST) & (mx <= LAST)
+    return Smooth(
+        acfs,
+        int((acfs > noise).sum()),
+        gacf,
+        i17.acf(mx[sel], x[sel], 1)[0],
+        float(x[sel].std(ddof=1) * math.sqrt(12)),
+        zero / max(tot, 1),
+    )
+
+
+def sign_p(diffs: Sequence[float]) -> tuple[int, int, float]:
+    """(negatives, non-zero, one-sided binomial p of at least that many negatives)."""
+    nz = [d for d in diffs if d != 0]
+    k, n = sum(1 for d in nz if d < 0), len(nz)
+    p = sum(math.comb(n, j) for j in range(k, n + 1)) / 2**n if n else math.nan
+    return k, n, p
+
+
+# --- part 2 units (counted here only for the power line; no own-vol return) ---
+
+MIN_SCORED2 = 48  # e4indep1.MIN_SCORED
+
+
+@dataclass
+class Unit:
+    name: str
+    section: str
+    segs: list[tuple[list[int], np.ndarray]]  # (months of each return, simple returns)
+
+    def scored(self, gap: int) -> int:
+        return sum(len(r) - 12 - gap for _, r in self.segs)
+
+
+def units_of(lv: dict[str, ps.Levels], gap: int = 0) -> list[Unit]:
+    """Per group: maximal runs of counted months in FIRST..LAST; a run's first month is its
+    base; a run counts with at least MIN_SCORED2 scored months (returns - 12 - gap)."""
+    out = []
+    for g in sorted(lv):
+        ms = [m for m in sorted(lv[g]) if FIRST <= m <= LAST]
+        runs: list[list[int]] = []
+        for m in ms:
+            if runs and m == runs[-1][-1] + 1:
+                runs[-1].append(m)
+            else:
+                runs.append([m])
+        segs = []
+        for run in runs:
+            r = np.array([lv[g][b] / lv[g][a] - 1 for a, b in zip(run, run[1:], strict=False)])
+            if len(r) - 12 - gap >= MIN_SCORED2:
+                segs.append((run[1:], r))
+        if segs:
+            out.append(Unit(g, g.split(".", 1)[0], segs))
+    return out
+
+
+def power_of(units: Sequence[Unit]) -> dict[str, float]:
+    """The card's power line: mean pairwise correlation c of the units' monthly returns on
+    common months, mean scored years, expected SE and power at +0.022 / +0.06."""
+    ser = {
+        u.name: dict(kv for ms, r in u.segs for kv in zip(ms, r.tolist(), strict=True))
+        for u in units
+    }
+    cs = []
+    names = list(ser)
+    for i, a in enumerate(names):
+        for b in names[i + 1 :]:
+            common = sorted(set(ser[a]) & set(ser[b]))
+            if len(common) >= 36:
+                xa, xb = [ser[a][m] for m in common], [ser[b][m] for m in common]
+                cs.append(float(np.corrcoef(xa, xb)[0, 1]))
+    m = len(units)
+    c = float(np.mean(cs)) if cs else math.nan
+    yb_ = float(np.mean([u.scored(0) / 12 for u in units]))
+    se = SE_ONE * math.sqrt(Y_ONE / yb_) * math.sqrt((1 + (m - 1) * c) / m)
+    phi = _ncdf
+    return {
+        "M": m,
+        "c": c,
+        "years": yb_,
+        "se": se,
+        "power_022": phi(D41 / se - 1.645),
+        "power_060": phi(D110 / se - 1.645),
+    }
+
+
+def _ncdf(x: float) -> float:
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def before(log: bool) -> None:
+    c = setup()
+    sm = {k: smooth_of(c.pairs(v)) for k, v in MODES.items()}
+    rb, bs = sm["robust"], sm["base"]
+    common = sorted(set(rb.group_acf) & set(bs.group_acf))
+    diffs = [rb.group_acf[g] - bs.group_acf[g] for g in common]
+    delta = float(np.median(diffs))
+    k, n, p = sign_p(diffs)
+    moves = delta <= MOVE and p < 0.05
+    med = float(np.median(rb.seg_acf))
+    line_ok = med <= LINE
+    segs_r = segs_of(levels_of(c.pairs("both")))
+    cnts = yb.fall_counts(segs_r)
+    j = yb.choose(cnts)
+    pw = power_of(units_of(levels_of(c.pairs("both"))))
+    L = [
+        "# p1-stale-ownvol-1: stale-price check of the P1 equity index, then own-vol",
+        "",
+        "Card: `cards/p1-stale-ownvol-1.md`. Written by `lib/p1staleownvol1.py`. Data: private "
+        "dataset P1 (London equity sections; not named here, raw data never committed). Only "
+        "derived statistics appear here. Indices as p1-stocks-1 (equal-weighted group means of "
+        "monthly total returns, 5+ securities a month), A4 filled without the next month's "
+        "price (A4z). Robust = only pairs whose start and end months are traded (high above "
+        "low).",
+        "",
+        "## Part 1, before scoring: smoothness (holding levels only; no rule position)",
+        "",
+        "| Index | Segments | Segment lag-1 acf median (range) | Above noise line | Pooled "
+        "index lag-1 acf | Pooled index vol a year | Group months with return exactly 0 |",
+        "|---|---:|---|---:|---:|---:|---:|",
+    ]
+    for key, x in sm.items():
+        L.append(
+            f"| {LABEL[key]} | {len(x.seg_acf)} | {np.median(x.seg_acf):+.3f} "
+            f"({x.seg_acf.min():+.2f} to {x.seg_acf.max():+.2f}) | {x.n_above} | "
+            f"{x.pool_acf:+.3f} | {x.pool_vol:.1%} | {x.zero_share:.3f} |"
+        )
+    L += [
+        "",
+        "| Group | acf base-A4z | acf robust | robust - base |",
+        "|---|---:|---:|---:|",
+    ]
+    for g, d in zip(common, diffs, strict=True):
+        L.append(f"| {g} | {bs.group_acf[g]:+.3f} | {rb.group_acf[g]:+.3f} | {d:+.3f} |")
+    L += [
+        "",
+        f"Delta (median over {len(common)} groups of robust - base acf) = **{delta:+.3f}**; "
+        f"groups with lower acf {k} of {n}, one-sided sign p {p:.3f}. Card: moves down if "
+        f"Delta <= {MOVE:+.2f} and p < 0.05: **{'moves down' if moves else 'does not move'}**.",
+        "",
+        f"Smoothness line (card): robust median segment acf {med:+.3f} against the line "
+        f"{LINE:+.2f}: **{'met, part 2 runs' if line_ok else 'NOT met, part 2 stops'}**.",
+        "",
+        "Robust index fall counts on the ladder (card rule: the largest d with at least "
+        f"{yb.MIN_LINKED} linked clusters):",
+        "",
+        *yb.counts_rows(cnts, j),
+        "Part 2 power (card formula; part 1 index returns only, no own-vol return): "
+        f"M {pw['M']:.0f} groups with a 48-month segment, mean scored years {pw['years']:.1f}, "
+        f"mean pairwise return correlation c {pw['c']:+.3f}; expected SE {pw['se']:.3f}; power "
+        f"at D +0.022 {pw['power_022']:.2f}, at +0.06 {pw['power_060']:.2f}.",
+        "",
+    ]
+    text = "\n".join(L).replace("| Countries with a fall |", "| Groups with a fall |")
+    OUT.write_text(text)
+    print(text)
+    if log:
+        now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
+        cc = "/".join(f"{x.falls}:{x.linked}" for x in cnts)
+        note = (
+            f"before scoring (card), holding levels only: robust index (both ends traded) "
+            f"{len(segs_r)} segments; segment lag-1 acf median {med:+.2f} (base-A4z "
+            f"{np.median(bs.seg_acf):+.2f}); group Delta {delta:+.3f} (sign p {p:.3f}); "
+            f"smoothness line {LINE:+.2f} {'met' if line_ok else 'not met'}; falls:linked "
+            f"clusters at 25/20/15/10/7.5/5% {cc} (research/results/p1-stale-ownvol-1.md)"
+        )
+        if f"| {IDEA} | before scoring" not in harness.TRIES.read_text():
+            with harness.TRIES.open("a") as f:
+                f.write(f"| {now} | {IDEA} | {note} | note | train | - | - | - | - | - | - |\n")
+
+
+def part1(which: str, worlds: int, log: bool) -> None:
+    c = setup()
+    pr = c.pairs(MODES[which])
+    lv = levels_of(pr)
+    segs = segs_of(lv)
+    cnts = yb.fall_counts(segs)
+    d = cnts[yb.choose(cnts)].d
+    r = ps.evaluate(f"{LABEL[which]} (d = {d:.1%})", segs, lv, d, worlds)
+    out = RES / f"p1-stale-ownvol-1-part1-{which}.md"
+    L = [
+        f"## Part 1: {LABEL[which]}, p1-stocks-1's primary ({worlds} worlds per null)",
+        "",
+        *ps.SUM_HEAD,
+        ps.sum_row(r),
+        "",
+        f"**Verdict: {r.verdict}** ({r.base.qualifiers}).",
+        "",
+        *yb.test_rows(r.base),
+        *yb.control_rows(r.base),
+        *ps.cluster_null_rows(r),
+        *yb.cluster_rows(r.base),
+    ]
+    view = None
+    if which == "robust":
+        pool = levels_of(pr, np.full(len(pr.m), "pool"))["pool"]
+        view = ps.series_view("pool (robust)", pool)
+        if view is not None:
+            L += ["Pooled robust index as one series (description):", ""]
+            L += ps.series_rows([view])
+    text = "\n".join(L).replace("| Countries |", "| Groups |").replace("| Country |", "| Group |")
+    out.write_text(text + "\n")
+    print(text)
+    if log:
+        now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
+        rows = [ps.tries_row(now, f"tsmom12m@p1-stale-{which}-groupbook", segs)]
+        if view is not None:
+            rows.append(ps.pool_row(now, view, "tsmom12m@p1-stale-robust-pool"))
+        rows = [x.replace(f"| {ps.IDEA} |", f"| {IDEA} |") for x in rows]
+        text = harness.TRIES.read_text()
+        new = [x for x in rows if f"| {IDEA} | {x.split(' | ')[2]} |" not in text]
+        with harness.TRIES.open("a") as f:
+            f.writelines(new)
+        print(f"rows appended: {len(new)}")
+
+
 def main(argv: Sequence[str]) -> None:
     cmd = argv[0] if argv else "data"
+    worlds = int(argv[argv.index("--worlds") + 1]) if "--worlds" in argv else yb.WORLDS
     if cmd == "data":
         data_step()
+    elif cmd == "before":
+        before("--log" in argv)
+    elif cmd == "part1":
+        part1(argv[1], worlds, "--log" in argv)
     else:
         raise SystemExit(f"unknown command {cmd}")
 
