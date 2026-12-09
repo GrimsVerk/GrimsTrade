@@ -15,7 +15,7 @@ uses plain-words labels and the ids PROPOSED to the CoS (P20-P22, not yet in the
   own terms pages, all three stay private (licence not confirmed on the host).
 - **The sovereign-bond panel (P20) is less independent of P1 than hoped.** By its paper's own
   source list, its 1869-1929 London prices come mostly from the same source as P1. Its
-  1990-2016 prices are a licensed index vendor's bond-level data, which a public-domain label on
+  modern prices (from 1989) are a licensed index vendor's bond-level data, which a public-domain label on
   the deposit may not cover. The independent parts are London 1815-1868, London 1930-1980 (two
   newspapers, incomplete coverage) and New York from 1905, mostly 1927-1978 outside P1's years.
 - **The commodity leads (P21, P22) are annual.** That suits only multi-year slumps, and annual
@@ -26,9 +26,9 @@ uses plain-words labels and the ids PROPOSED to the CoS (P20-P22, not yet in the
 
 | Proposed id | Plain-words label | Deposit licence (registry metadata) | Route for files | Status |
 |---|---|---|---|---|
-| P20 | long external sovereign-bond price panel 1815-2016 (about 91 borrowers, London and New York, monthly) | CC0 1.0 and "open access" (deposit v1.1, 2022) | university data repository: bot check on every script request, generic `Disallow: /` (Tier 2) | private; CoS browser item 1 |
-| P21 | long-run annual real commodity prices from 1850 (42 commodities, author's update to 2024) | none in the repository record; the author's own statement ("freely provided to all comers", cite the paper) seen only as a search-engine snippet | author host: bot check (Tier 2); repository copy: Tier 1; the author's old university page is gone (404) | private (licence silence on the host); CoS browser item 3 |
-| P22 | four-century annual real commodity prices (25 commodities) | CC0 1.0 and "open access" (deposit v3.0, 2010, updated 2014) | same repository as P20 (Tier 2) | private; CoS browser item 2 |
+| P20 | long external sovereign-bond price panel from 1815 to the 2010s (about 90 borrowers, London and New York, monthly) | CC0 1.0 and "open access" | university data repository: bot check on every script request, generic `Disallow: /` (Tier 2) | private; CoS browser item 1 |
+| P21 | long-run annual real commodity prices from 1850 (a few dozen commodities, updated to recent years) | none in the repository record; the author's own page reportedly offers the data free to all, with a citation request (seen only as a search-engine snippet) | author host: bot check (Tier 2); repository copy: Tier 1; the author's old university page is gone (404) | private (licence silence on the host); CoS browser item 3 |
+| P22 | four-century annual real commodity prices (about two dozen commodities) | CC0 1.0 and "open access" | same repository as P20 (Tier 2) | private; CoS browser item 2 |
 
 How this was established (2026-12-09, plain curl, a generic user agent with no contact address):
 robots.txt read on 10 hosts (copies kept; two hosts served a bot-check page instead of a
@@ -38,40 +38,44 @@ is CC0. Two open hosts each supplied one paper PDF or item page: the bond paper'
 PDF and the paper's item page at an international organisation's repository, whose "link to data
 set" field is empty. One request to a third open host timed out and was not retried. No Tier 1
 host was touched. The one Tier 2 host that got a request beyond robots served a bot-check page
-and was then left alone. 23 requests in all, 4.27 MB, sha256 manifest under the cache root
-(`longpanel-data-1/2026-12-09/MANIFEST.sha256`, 22 files), nothing committed.
+and was then left alone. The terms of the five hosts that got a request beyond robots were
+checked after those requests, not before (a slip in order): the three open hosts' terms (paper
+PDF host, the organisation's repository, the old university page's host) were read and do not
+forbid automated access or our reading; the bot-check catalog host's and the timed-out host's
+terms were not read, and neither host was touched again. 28 requests in all, 4.51 MB, sha256
+manifest under the cache root (`longpanel-data-1/2026-12-09/MANIFEST.sha256`, 28 files), nothing
+committed.
 
 ## Structure and coverage (from the papers' own text, not from the files)
 
 **P20 (sovereign bonds).** It holds foreign-currency (sterling and dollar) bonds of central
 governments, and the prices are end-of-month quotes. Colonial, sub-national, local-currency and
-guaranteed bonds are excluded. Default and haircut data cover 313 restructurings in 91
-countries; 68 of the 91 defaulters have price series. Coverage by era, from the paper's own
-table:
+guaranteed bonds are excluded. Default and haircut data cover a few hundred restructurings;
+most defaulters have price series. Coverage by era, rounded from the paper's own table:
 
-| Era | Countries | Bond-month prices | Active bonds (GBP / USD) | Source class |
-|---|---:|---:|---|---|
-| 1815-1869 | 30 | 12,070 | 140 (140 / 0) | London periodicals |
-| 1870-1913 | 45 | 74,884 | 437 (430 / 7) | London, mostly the P1 source |
-| 1914-1945 | 52 | 78,257 | 507 (335 / 172) | London (P1 source to 1929, then two newspapers) and New York |
-| 1946-1980 | 43 | 44,679 | 313 (108 / 204) | London newspapers and New York |
-| 1989-2016 | 67 | 56,244 | 641 (0 / 641) | a licensed index vendor's bond-level data |
+| Era | Countries | Bond-month prices | Currency | Source class |
+|---|---|---|---|---|
+| 1815-1869 | about 30 | about 10 thousand | sterling | London periodicals |
+| 1870-1913 | dozens | tens of thousands | sterling (a few dollar) | London, mostly the P1 source |
+| 1914-1945 | about 50 | tens of thousands | sterling and dollar | London (P1 source to 1929, then two newspapers) and New York |
+| 1946-1980 | dozens | tens of thousands | mostly dollar | London newspapers and New York |
+| 1989-2010s | dozens | tens of thousands | dollar | a licensed index vendor's bond-level data |
 
 There is a gap from 1981 to 1989 (the bank-loan era). After 1939, bonds of enemy states were
 barred from trading in London and New York, so their falls are not seen.
 
 Overlap with P1's span (P1 sovereign pool 1870-1926, p1-bonds-1): the 1870-1929 London part is
 the same source, so it is a re-measurement, not an independent sample. Outside P1's years there
-are 1815-1868 (about 54 years, 30 countries) and 1930-1980 (about 51 years, 43 or more
+are 1815-1868 (about 54 years, about 30 countries) and 1930-1980 (about 51 years, dozens of
 countries, two markets).
 
-**P21 (commodities, author's update).** Annual real prices of 42 commodities, 1850-2024, plus
-three price indices from 1900 (repository description; the per-commodity start years are not
+**P21 (commodities, author's update).** Annual real prices of a few dozen commodities from 1850
+to recent years, plus price indices from 1900 (repository description; the per-commodity start years are not
 known until the file is read).
 
-**P22 (commodities, four centuries).** Annual real prices of 25 commodities from the 17th
-century to 2005. The start years per commodity are not known. The deposit holds 8 plain-text
-files, 0.24 MB.
+**P22 (commodities, four centuries).** Annual real prices of about two dozen commodities from
+the 17th century to the 2000s. The start years per commodity are not known. The deposit is
+small (plain-text files).
 
 ## Planning arithmetic (no data read; every cluster count below is ASSUMED, not counted)
 
@@ -79,13 +83,13 @@ files, 0.24 MB.
 
 - P1's yardstick (p1-bonds-1, primary): 13 linked clusters and 41 falls on 10,795 country-months
   over 57 years. That is 0.23 clusters a year and 3.8 falls per 1,000 country-months.
-- The 1815-1868 window (54 years) holds 12,070 bond-months across 30 countries. That is too thin
+- The 1815-1868 window (54 years) holds about ten thousand bond-months across about 30 countries. That is too thin
   for p1-bonds-1's 3-priced-loans index rule. A card would have to use its check-4 rule (one
   priced loan or more). Assumed country-months: 4,000-8,000, which at P1's rate means 15-30
   falls. At P1's yearly rate the window would have about 12 clusters. Assumed: 6-12, because
   fewer simultaneous borrowers link fewer falls.
-- The 1930-1980 window (51 years): bond-months are about 45,000 for 1946-1980, plus an unknown
-  share of 1914-1945's 78,257 (fewer than 200 traded bonds after 1939). Assumed country-months:
+- The 1930-1980 window (51 years): bond-months are in the tens of thousands for 1946-1980, plus an
+  unknown share of 1914-1945's (fewer than 200 traded bonds after 1939). Assumed country-months:
   15,000-25,000. P1's yearly rate gives about 12 clusters, but single linkage would likely merge
   the 1931-33 default wave into one cluster, and the war years are unobserved for enemy
   borrowers. Assumed: 4-10 clusters. This window holds sterling and dollar bonds, so the card
@@ -103,19 +107,19 @@ files, 0.24 MB.
   Fewer than 5 clusters is p1-bonds-1's "too few falls". Each window alone sits near that line at
   the low end of its assumed range. Both windows together (assumed 10-22 clusters) would carry
   the card's checks.
-- The 1990-2016 part is not counted. Its vendor data is not open unless the deposit's readme
+- The modern part (from 1989) is not counted. Its vendor data is not open unless the deposit's readme
   shows otherwise.
 
 **(b) Commodity crash insurance before 1960 (on P21 or P22).**
 
-- Units: P21 has at most 42 commodities x 110 years (1850-1959), which is at most 4,620
-  commodity-years. Fewer are likely, since not all series start in 1850. P22 has at most 25
+- Units: P21 has at most about 40 commodities x 110 years (1850-1959), under 5,000
+  commodity-years. Fewer are likely, since not all series start in 1850. P22 has about two dozen
   commodities over about three centuries before 1960.
 - The data are annual. A 12-month trend rule becomes a one-observation sign rule, so only falls
   spanning two or more annual observations can be avoided at all. A within-year crash (1920-21,
   1929-30 at their monthly speed) shows up as one annual drop that no rule can step out of.
 - Breadth: commodity prices share the deflator and the world cycle. At an assumed mean
-  correlation of 0.3, 42 series are worth about 3.2 independent units (1.95 at 0.5). The cluster
+  correlation of 0.3, 40 series are worth about 3.2 independent units (2.0 at 0.5). The cluster
   count, not the number of series, limits the test.
 - Assumed clusters on annual real prices, 1850-1959, at a 20% fall threshold: 8-12. These are
   assumed from general economic history (the 1870s, 1890s, 1920-21, 1929-32, 1937-38 and the
@@ -128,9 +132,9 @@ files, 0.24 MB.
 ## Items for the CoS (browser; Tier 2 hosts; exact pages in the private lane file)
 
 1. P20's deposit: read the Terms tab and the readme; if the public-domain dedication stands with
-   no restricting terms, download the deposit as one zip (about 43 MB). Record whether the
-   1990-2016 vendor prices are inside.
-2. P22's deposit: Terms tab, then one zip (about 0.24 MB).
+   no restricting terms, download the deposit as one zip (size in the private file). Record whether
+   the modern vendor prices are inside.
+2. P22's deposit: Terms tab, then one zip.
 3. P21: the author's data page. Quote its conditions with the date; download the data file if
    they allow our use. The Tier 1 repository copy is owner-by-hand only and not needed if the
    author page works.
