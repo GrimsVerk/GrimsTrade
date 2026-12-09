@@ -850,6 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
+  2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
+  method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
+  (`research/wide-58.md`, custody note). bis-vintage-1: no desktop timer until the owner says yes; a lane takes
+  the dated snapshot when a lead runs near the 12th (irregular dates); today's run found 2026-12-09 complete,
+  0 requests, verified (`research/bis-vintage-1.md` section 9).
 - DONE 2026-12-09 ideas-hunt-8 (PR #559, branch ideas-hunt-8; `research/ideas-hunt-8.md`; no statistic, no card, no gate): wider hunt in seven
   unmined fields. Step, wave and world doses (legal events, demography, shipping, technology diffusion) fail on power. Four candidates,
   each next to a dead mechanism: `heat-shock-xc` (local heat under-reaction; power 0.94 JKP / 0.99 JST at IR 0.30; dead at once if
