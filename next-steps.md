@@ -837,7 +837,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 etf-open-alternatives-1: list open alternatives for the ETF books' daily closes (stay, open EOD/NAV/index sources, open proxies) for the owner's data decision; branch etf-open-alternatives-1
+- DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
+  folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
+  or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
+  open daily proxy (Treasury 20y par bond: monthly TE 2.5% a year, daily 4.5%, beta 1.1), and no book is
+  TLT-only, so private mode with P2 stays the route; today's mode is not a lasting option. Optional later: a
+  lagged "open shadow" book set on Ken French + Treasury data (not designed). No gate, one note row.
+  - Browser items for the CoS (Tier 2): (1) a central bank's daily gold series and its terms (could give GLD an
+    open proxy), (2) QQQ issuer's terms page; optional (3) the listing exchange's and index provider's terms.
+    Names and URLs in the private notes.
 
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
