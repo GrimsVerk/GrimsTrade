@@ -144,6 +144,54 @@ def make_rows(
     return out
 
 
+def twoway_basis(rows: Sequence[Row]) -> np.ndarray:
+    """Orthonormal basis (QR) of the country and month dummies of the rows (one month dummy
+    dropped). Residuals X - Q (Q'X) are the exact two-way fixed-effect residuals, the limit of
+    `partisanxc1.demean_fe`'s alternating projections, which converge too slowly on this
+    unbalanced panel for 1,000 surrogate columns."""
+    ci = np.unique([r[0] for r in rows], return_inverse=True)[1]
+    mo = np.unique([r[1] for r in rows], return_inverse=True)[1]
+    d = np.zeros((len(rows), int(ci.max()) + 1 + int(mo.max())))
+    d[np.arange(len(rows)), ci] = 1.0
+    keep = mo > 0
+    d[np.arange(len(rows))[keep], int(ci.max()) + mo[keep]] = 1.0
+    q, _ = np.linalg.qr(d)
+    return q
+
+
+def resid(q: np.ndarray, x: np.ndarray) -> np.ndarray:
+    x = np.asarray(x, dtype=float)
+    if x.ndim == 1:
+        x = x[:, None]
+    return x - q @ (q.T @ x)
+
+
+def fit(
+    rows: Sequence[Row], ctrl: Sequence[str] = CTRL, fe: str = "both", lags: int = LAGS
+) -> px.Fit:
+    """As `partisanxc1.fit`; the two-way case by the exact projection (`twoway_basis`)."""
+    if fe != "both" or not rows:
+        return px.fit(rows, ctrl=ctrl, fe=fe, lags=lags)
+    y, d, c, m = px.design(rows, ctrl)
+    z = resid(twoway_basis(rows), np.column_stack([y, d, c]))
+    b, t = px.gp.dk_fit(z[:, 1:], z[:, 0], m, lags, 0)
+    return px.Fit(b, t, len(rows), len(set(m.tolist())))
+
+
+def fit_many(
+    rows: Sequence[Row], doses: np.ndarray, ctrl: Sequence[str] = CTRL, lags: int = LAGS
+) -> np.ndarray:
+    """DK t of each column of `doses` swapped in for the dose, two-way FE, same rows."""
+    y, _, c, m = px.design(rows, ctrl)
+    q = twoway_basis(rows)
+    yc = resid(q, np.column_stack([y, c]))
+    dd = resid(q, doses)
+    out = np.empty(doses.shape[1])
+    for j in range(doses.shape[1]):
+        out[j] = px.gp.dk_fit(np.column_stack([dd[:, j], yc[:, 1:]]), yc[:, 0], m, lags, 0)[1]
+    return out
+
+
 def rank_low(true: float, others: Sequence[float]) -> int:
     """Rank of `true` among itself and `others`, most negative = 1."""
     return 1 + sum(1 for o in others if o < true)
@@ -195,7 +243,7 @@ def run() -> str:  # pragma: no cover - needs the cache
     H = {k: hike(r) for k, r in rates.items()}
     rows = make_rows(H, ret, ns, ctrls)
     keys = {(r[0], r[1]) for r in rows}
-    per = {}
+    per: dict[str, int] = {}
     for r in rows:
         per[r[0]] = per.get(r[0], 0) + 1
     out = [f"# PRX1 results (policy-rate-xc-1), run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
@@ -210,16 +258,16 @@ def run() -> str:  # pragma: no cover - needs the cache
     out.append(f"Dose on the gate rows: share of hiking months {d.mean():.3f}.")
     if DRY:
         return "\n".join(out)
-    prim = px.fit(rows, ctrl=CTRL, lags=LAGS)
+    prim = fit(rows, ctrl=CTRL, lags=LAGS)
     cal, cal_n = [], []
     for s in SHIFTS:
         rs = [r for r in make_rows(H, ret, ns, ctrls, shift=s) if (r[0], r[1]) in keys]
-        f = px.fit(rs, ctrl=CTRL, lags=LAGS)
+        f = fit(rs, ctrl=CTRL, lags=LAGS)
         cal.append(f.t)
         cal_n.append(f.n)
     rk = rank_low(prim.t, cal)
     sur = px.surrogate_doses(rows, N_S, seed=SEED)
-    ts = px.fit_many(rows, sur, ctrl=CTRL, lags=LAGS)
+    ts = fit_many(rows, sur, ctrl=CTRL, lags=LAGS)
     q05 = float(np.quantile(ts, 0.05))
     qa = float(np.quantile(np.abs(ts), 0.95))
     pct = float(np.mean(ts <= prim.t))
@@ -250,56 +298,54 @@ def run() -> str:  # pragma: no cover - needs the cache
         "| cell | b | t | rows | months |",
         "|---|---:|---:|---:|---:|",
     ]
-    out.append(line("1 no controls", px.fit(rows, ctrl=(), lags=LAGS)))
-    out.append(line("2 without lvl", px.fit(rows, ctrl=("c12", "c1", "rv"), lags=LAGS)))
+    out.append(line("1 no controls", fit(rows, ctrl=(), lags=LAGS)))
+    out.append(line("2 without lvl", fit(rows, ctrl=("c12", "c1", "rv"), lags=LAGS)))
     out.append(
         line(
             "3 country effects only (no month effects)",
-            px.fit(rows, ctrl=CTRL, fe="country", lags=LAGS),
+            fit(rows, ctrl=CTRL, fe="country", lags=LAGS),
         )
     )
     T3 = {k: three_state(r) for k, r in rates.items()}
     out.append(
         line(
             "4 three-state dose (+1 / 0 / -1)",
-            px.fit(make_rows(T3, ret, ns, ctrls), ctrl=CTRL, lags=LAGS),
+            fit(make_rows(T3, ret, ns, ctrls), ctrl=CTRL, lags=LAGS),
         )
     )
     LC = {k: last_cut(r) for k, r in rates.items()}
     out.append(
         line(
             "5 last change a cut (predicted b > 0)",
-            px.fit(make_rows(LC, ret, ns, ctrls), ctrl=CTRL, lags=LAGS),
+            fit(make_rows(LC, ret, ns, ctrls), ctrl=CTRL, lags=LAGS),
         )
     )
     out.append(
-        line("6a developed", px.fit([r for r in rows if r[0] in DEVELOPED], ctrl=CTRL, lags=LAGS))
+        line("6a developed", fit([r for r in rows if r[0] in DEVELOPED], ctrl=CTRL, lags=LAGS))
     )
     out.append(
-        line(
-            "6b emerging", px.fit([r for r in rows if r[0] not in DEVELOPED], ctrl=CTRL, lags=LAGS)
-        )
+        line("6b emerging", fit([r for r in rows if r[0] not in DEVELOPED], ctrl=CTRL, lags=LAGS))
     )
     out.append(
         line(
             "7 dose months 1986-1995 (seen)",
-            px.fit(make_rows(H, ret, ns, ctrls, lo=SEEN[0], hi=SEEN[1]), ctrl=CTRL, lags=LAGS),
+            fit(make_rows(H, ret, ns, ctrls, lo=SEEN[0], hi=SEEN[1]), ctrl=CTRL, lags=LAGS),
         )
     )
     out.append(
         line(
             "8 without rows with rate > 20%",
-            px.fit([r for r in rows if r[4]["rate"] <= 20], ctrl=CTRL, lags=LAGS),
+            fit([r for r in rows if r[4]["rate"] <= 20], ctrl=CTRL, lags=LAGS),
         )
     )
     out.append(
         line(
             "9 euro members other than deu dropped",
-            px.fit([r for r in rows if r[0] not in EURO or r[0] == "deu"], ctrl=CTRL, lags=LAGS),
+            fit([r for r in rows if r[0] not in EURO or r[0] == "deu"], ctrl=CTRL, lags=LAGS),
         )
     )
     for lg in (2, 24):
-        out.append(line(f"11 DK lags {lg}", px.fit(rows, ctrl=CTRL, lags=lg)))
+        out.append(line(f"11 DK lags {lg}", fit(rows, ctrl=CTRL, lags=lg)))
     out += [
         "",
         "Cell 10, each market alone (NW t, 12 lags, constant, no controls):",
@@ -313,7 +359,7 @@ def run() -> str:  # pragma: no cover - needs the cache
         if len({r[3] for r in rc}) < 2:
             out.append(f"| {cc} | no variation | | {len(rc)} |")
             continue
-        f = px.fit(rc, ctrl=(), fe="none", lags=LAGS)
+        f = fit(rc, ctrl=(), fe="none", lags=LAGS)
         nvar += 1
         nneg += f.b < 0
         out.append(f"| {cc} | {px.fmt(f.b, 3)} | {px.fmt(f.t)} | {f.n} |")
