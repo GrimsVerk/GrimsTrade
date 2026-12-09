@@ -490,6 +490,15 @@ def report_md(o: Mapping[str, Any]) -> str:
               "| Design | Cell | Years | Rows | Own crit (null draws) | pooled / per-market (i) | (ii) | IR 0.15 (i) | (ii) | **IR 0.30 (i)** | **(ii)** | IR 0.50 (i) | (ii) | analytic IR 0.30 at crit |",
               "|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|"]  # fmt: skip
         rows_of("main 1781-2005 (gate)", o["posthoc"], NULL_GUARD)
+    if "amend_b" in o:
+        ab = o["amend_b"]
+        L += ["", "## Card amendment B (CoS ruling 2026-12-09, labelled 23:40 UTC): the untouched leg alone, and the years before 1962-05", "",
+              "| Design | Cell | Years | Rows | Own crit (null draws) | pooled / per-market (i) | (ii) | IR 0.15 (i) | (ii) | **IR 0.30 (i)** | **(ii)** | IR 0.50 (i) | (ii) | analytic IR 0.30 at crit |",
+              "|---|---|---:|---:|---|---:|---:|---|---|---|---|---|---|---:|"]  # fmt: skip
+        rows_of("untouched leg (1781-1875, 1914-1951)", ab["untouched"], NULL_GUARD)
+        rows_of("outcome month before 1962-05 (shown)", ab["pre_1962_05"], NULL_SHOWN)
+        ok = ab["untouched_lowest"] >= 0.70
+        L += ["", f"- Untouched-leg guard figure (lowest over the three cells and both readings): **{100 * ab['untouched_lowest']:.1f}%**; needs >= 70%: **{'MET' if ok else 'NOT MET: the lane stops at step 1'}**."]  # fmt: skip
     g = o["guard"]
     L += ["", "## Guard (the card's rule: lowest over the three carded cells and both readings)", "",
           f"- New design, lowest power at pooled IR 0.30 over cells and readings, own critical value: **{100 * g['new']:.1f}%**.",
@@ -527,9 +536,38 @@ def posthoc() -> list[dict[str, Any]]:  # pragma: no cover - minutes of CPU, nee
     return [guard_power(g, 12, "market", LAGS, NULL_GUARD, POSTHOC_CELL)]
 
 
+SHARE_3P = 1962 * 12 + 4  # 1962-05: the share index rests on a third party's index from here
+
+
+def amend_b() -> dict[str, Any]:  # pragma: no cover - minutes of CPU, needs the cache
+    """Card amendment B (CoS ruling 2026-12-09, labelled 23:40 UTC): the guard on the untouched
+    leg alone (dose months 1781-1875 and 1914-1951; seen: 1876-1913 Stuart 2022, 1952- the
+    post-war papers), the card's three noise cells, 100,000 null draws; and, shown, the
+    pre-registered sample whose outcome month (m + 2) is before 1962-05."""
+    cols = load_m9()
+    spl = cols[SPLICED]
+    src = source_of(spl, {c: cols[c] for c in SOURCES})
+    r, seg = as_known(spl, src)
+    main = relative(r, seg, LO, HI)
+    unseen = [m for m in main.rows if any(a <= m <= b for a, b in UNSEEN)]
+    pre = [m for m in main.rows if m + 2 < SHARE_3P]
+    g_un = design_grid(main, LO, HI, unseen)
+    g_pre = design_grid(main, LO, HI, pre)
+    out = {
+        "untouched": [guard_power(g_un, 12, "market", LAGS, NULL_GUARD, c) for c in CELLS],
+        "pre_1962_05": [guard_power(g_pre, 12, "market", LAGS, NULL_SHOWN, CELLS[0])],
+    }
+    out["untouched_lowest"] = lowest(out["untouched"])
+    return out
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     js = RESULTS / "short-rate-uk-long-1-step1.json"
-    if argv[1:2] == ["posthoc"]:
+    if argv[1:2] == ["amendb"]:
+        o = json.loads(js.read_text())
+        o["amend_b"] = amend_b()
+        js.write_text(json.dumps(o, indent=1) + "\n")
+    elif argv[1:2] == ["posthoc"]:
         o = json.loads(js.read_text())
         o["posthoc"] = posthoc()
         js.write_text(json.dumps(o, indent=1) + "\n")

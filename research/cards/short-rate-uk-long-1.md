@@ -265,3 +265,29 @@ end-quarter era is affected; its as-known R is unchanged by this (it used quarte
 only). The run after 2005-07 matches the euro-commercial-paper column 12 (2005-08 .. 2013-04;
 added to the match list), so the gate's last three dose months leave by the splice dummies and the
 gate rows end at 2005-07. Nothing else changed.
+
+## Amendment B (2026-12-09, CoS ruling labelled 23:40 UTC, relayed by the lead; before any outcome)
+
+Written after the step-1 results above (the guard failed by this card's rule; the untouched
+leg's Gaussian-cell power, 40.2%, was already shown) and before the computation below.
+
+1. **Terms, corrected wording** (replaces the "Reading" of the Terms section): the Bank of
+   England's "A millennium of macroeconomic data" v3.1 is **free to download; the publisher's
+   website terms allow personal or internal non-commercial use; reuse or republication needs
+   permission; third-party series inside it (the share index from 1962-05) remain their
+   owners'.** It is **not** under the Open Government Licence (the BoE legal page, read
+   2026-12-09, states that licence for its Database only; quotes in the Terms section above).
+   No row, rebuilt copy or derived series of it goes in any public file (no chart, no per-year
+   table); only our own statistics.
+2. **A gate may run only if the guard is met on the UNTOUCHED leg alone**, "seen" decided
+   generously: any published paper's sample counts as seen. Seen: 1876-1913 (Stuart 2022, this
+   rate on UK monthly returns) and 1952-2005 (the post-war papers named above). **Untouched leg:
+   dose months 1781-01 .. 1875-12 and 1914-01 .. 1951-12.** Guard figure on it: the lowest power
+   at pooled IR 0.30 over this card's three noise cells and both readings, against its own
+   simulated null critical value (100,000 draws). If it is below 0.70, **the lane stops at step
+   1** (lead's choice tonight: no replication run).
+3. **Third-party share index.** The outcome's share index rests on a third party's index from
+   1962-05 (the workbook's own note); outcome months from 1962-05 on (dose months from 1962-03)
+   rest on it. **Pre-registered beside the full sample** (if a gate ever runs): the same
+   statistic, controls and placebos on the gate rows whose outcome month m+2 is before 1962-05
+   (dose months 1781-01 .. 1962-02). Its dose-only power is shown in step 1.
