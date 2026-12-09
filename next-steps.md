@@ -850,6 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
+  2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
+  method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
+  (`research/wide-58.md`, custody note). bis-vintage-1: no desktop timer until the owner says yes; a lane takes
+  the dated snapshot when a lead runs near the 12th (irregular dates); today's run found 2026-12-09 complete,
+  0 requests, verified (`research/bis-vintage-1.md` section 9).
 - DONE tax-wedge-xc-1 step 1 (PR #562; `research/tax-wedge-xc-1-step1.md`, card `research/cards/tax-wedge-xc-1.md`):
   ideas-hunt-7 rank 3 on the Tax Foundation corporate rate dataset (open: CC BY-NC 4.0 by its copyright notice; eight
   editions 2019-2026 via the GitHub API). Dose side only, no return read: 90 JKP markets, three-year rate change,
