@@ -837,7 +837,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 tally-10-joint: joint permutation/PS simulation of tally-9's cross-calendar linked gates (replace the chained Frechet bound); branch tally-10-joint (based on tally-9, PR #519)
+- DONE tally-10-joint (PR #529; `research/tally-10-joint.md`): tally-9's linked gates drawn jointly (constrained re-pairing of each
+  gate's own PS draws) instead of the Frechet chain. Fails are near independent: equity common r without W41 (horizon-matched)
+  0.29% (MC 0.28-0.31; chain 0.47%; with the four under-reached links bounded 0.31%), equity IR 0.181 / 0.162 with additions
+  (chain 0.224 / 0.213; bounded 0.190 / 0.181). Found at the check: tally-9's check E coded the five's markets by two-letter code;
+  W56-W121 is +0.03 on all markets (not +0.22), no monthly x five pair binds. No gate, no count change; SUMMARY wording proposed.
+  - Follow-ups: J3 re-read with the same re-pairing (part B); check V (validation inside the five); fresh joint draws for R106's
+    annual group (check A failed there); fix `tally9_report.all_doses` market codes in the next tally.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,

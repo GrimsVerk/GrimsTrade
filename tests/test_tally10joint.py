@@ -2,17 +2,19 @@
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import tally2 as t2  # noqa: E402
-import tally3 as t3  # noqa: E402
-import tally9 as t9  # noqa: E402
-import tally10joint as tj  # noqa: E402
-import tally10joint_report as rj  # noqa: E402
+t2: Any = importlib.import_module("tally2")
+t3: Any = importlib.import_module("tally3")
+t9: Any = importlib.import_module("tally9")
+tj: Any = importlib.import_module("tally10joint")
+rj: Any = importlib.import_module("tally10joint_report")
 
 
 def _ar1(rng: np.random.Generator, g: int, m: int, s: int, phi: float) -> np.ndarray:
