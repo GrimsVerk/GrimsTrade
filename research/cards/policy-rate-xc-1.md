@@ -202,3 +202,9 @@ dead mechanism, so the re-test rule applies), whatever it finds; a pass is kill-
 its own replication. No new mechanism. One gate row "W-new (lead assigns)" in
 `research/gate-null.md`, no count section. Counts as carried in: 148 mechanisms, 128 gates, bar
 0.10 / 148 = 0.00068.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; added after the run, post hoc)
+
+The power guard above (0.759) is on the per-row scale. On the pooled per-period scale (CoS
+ruling 2026-12-09): 0.058 at IR 0.30 (analytic, 29.75 years, z 3.209). W126's result and count
+stand. `research/power-scale-recompute-1.md`.
