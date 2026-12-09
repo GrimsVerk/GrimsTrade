@@ -26,10 +26,11 @@ import inspect
 import json
 import math
 import pickle
+import statistics
 import sys
 import time
 import zlib
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -156,10 +157,32 @@ g5.defined = defined_dt
 g5.row_values = row_values_dt
 
 
+def surrogate_rows_dt(
+    rng: np.random.Generator, p: g5.Panel, dz: np.ndarray, m: int, rounds: int
+) -> np.ndarray:  # pragma: no cover - rule (d) runs only
+    """`paneldksize1.surrogate_rows` on the panel's dose period (same IAAFT draws)."""
+    import gatenull6
+
+    n, s = len(p.d), dz.shape[2]
+    dp = _dose_period(p)
+    out = np.empty((n, s, m))
+    for j in range(p.mask.shape[1]):
+        rows = np.flatnonzero(p.mk == j)
+        if not len(rows):
+            continue
+        idx = np.flatnonzero(p.mask[:, j])
+        pos = np.searchsorted(idx, dp[rows] - p.q0)
+        sur, _ = gatenull6.iaaft_batch(rng, dz[idx, j, :], m, rounds)
+        out[rows] = sur[pos]
+    return out
+
+
 def _patch_pp() -> None:
+    import paneldksize1 as pdk
     import panelpower1 as pp
 
     pp.planted_rows = planted_rows_dt
+    pdk.surrogate_rows = surrogate_rows_dt
 
 
 def rows_arrays(rows: Sequence[tuple[Any, ...]], ctrl: Sequence[str]) -> dict[str, np.ndarray]:
@@ -512,6 +535,191 @@ def load_draws(gid: str, rule: str) -> dict[str, np.ndarray] | None:  # pragma: 
     }
 
 
+# ------------------------------------------------------------------ report
+
+HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "R99", "W63",
+        "W66", "W78")  # gate-power-custody's held rows (out of every aggregate)  # fmt: skip
+WITHDRAWN = ("R36", "W50", "W53", "W54", "W55")
+IR_TARGETS = (0.15, 0.30, 0.50)
+ANALYTIC_IR30 = {"W125": 0.83, "W126": 0.759, "W127": 0.536}  # the gates' cards, before any number
+RULE_D3 = ("W123", "R123")  # rule (d) for gate-power-3's rows (its rule (b) rows stand)
+
+
+def kept_rows(rows: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Rows of an earlier result file that enter the aggregates (custody's kept set)."""
+    return [g for g in rows if g.get("main") and g["gid"] not in HELD + WITHDRAWN]
+
+
+def aggregate(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """gate-power-2's aggregates: n, median main-rule power per r, classes, expected passes."""
+    k = len(gp2.R_GRID)
+    return {
+        "n": len(rows),
+        "median": [statistics.median(g["main"][i] for g in rows) for i in range(k)],
+        "expected": [sum(g["main"][i] for g in rows) for i in range(k)],
+        "classes": {
+            c: sum(1 for g in rows if g["class"] == c)
+            for c in ("realistic", "moderate", "large only")
+        },  # fmt: skip
+        "size_above_6": sum(1 for g in rows if g["main"][0] > 0.06),
+    }
+
+
+def report() -> tuple[list[dict[str, Any]], dict[str, Any]]:  # pragma: no cover - needs cache
+    import gatepower3 as gp3
+
+    info = json.loads((cache_dir() / "check.json").read_text())
+    out = []
+    for gid, rec in records().items():
+        g = info.get(gid)
+        z = load_draws(gid, "b") if g and g["ok"] else None
+        if z is None:
+            continue
+        k = int(g["K"])
+        need = gp2.need_of(k)
+        main_rule = "b" if k >= gp2.MIN_SHIFTS else "a"
+        rr = gp2.gate_rates(z, k, need)
+        pw = rr[main_rule]
+        zd = load_draws(gid, "d")
+        dd = gp2.rule_d_rates(zd, k, need) if zd is not None else None
+        yrs = gp2.years_of(g)
+        ir = gp2.ir_at(z, yrs)
+        out.append({**g, "gid": gid, "need": need, "main_rule": main_rule, **rr, "d": dd,
+                    "class": gp2.classify(pw[2], pw[4]), "r50": gp2.r_at(pw, 0.5),
+                    "r80": gp2.r_at(pw, 0.8), "years": yrs, "ir": ir, "main": pw,
+                    "ir_power": {str(v): gp3.ir_power(pw, ir, v) for v in IR_TARGETS},
+                    "record_note": rec["note"]})  # fmt: skip
+    g3 = {g["gid"]: g for g in json.loads((RESULTS / "gate-power-3.json").read_text())["gates"]}
+    d3 = {}
+    for gid in RULE_D3:
+        zd = load_draws(gid, "d")
+        if zd is None or gid not in g3:
+            d3[gid] = None
+            continue
+        k = int(g3[gid]["K"])
+        d3[gid] = gp2.rule_d_rates(zd, k, int(g3[gid]["need"]))
+    return out, d3
+
+
+def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
+               prev: Sequence[Mapping[str, Any]],
+               not_run: Sequence[tuple[str, str, str]], day: str) -> str:  # fmt: skip
+    """The appended section: table, rule (d) for W123 / R123, summary, aggregate line, IR."""
+    n = len(rows)
+    nb = sum(1 for g in rows if g["main_rule"] == "b")
+    own = aggregate(rows) if rows else None
+    allr = aggregate([*prev, *rows])
+    cls = {c: [g["gid"] for g in rows if g["class"] == c]
+           for c in ("realistic", "moderate", "large only")}  # fmt: skip
+    fmt_r = ", ".join
+    md = [
+        "",
+        f"## gate-power-4 ({day}): two-way designs W121, W125-W128; rule (d) for W123 / R123",
+        "",
+        "Lane `gate-power-4` (card `research/cards/gate-power-4.md`, pushed before any number;",
+        "record `research/gate-power-4.md`). Appended; every part above is unchanged. Same",
+        "method, columns and reading as gate-power-2; generated by `research/lib/gatepower4.py`.",
+        "Two-way gates: the gate's own row-level fit is wrapped, its true rows become a panel",
+        "whose projection holds market and period dummies (exact two-way), and each recovered",
+        "shift uses the rows of the gate's own calendar at that shift. Every capture and draw",
+        "ran under the P8 open-audit hook (no refusal).",
+        "",
+        f"### Table ({n} gates; {nb} with the full rule (b), {n - nb} rule (a) only)",
+        "",
+        gp2_size_flagged(rows),
+        "",
+        "Record notes: " + "; ".join(f"{g['gid']} {g['record_note']}" for g in rows) + ".",
+        "",
+        "### Rule (d) for W123 and R123 (gate-power-3's rule (b) rows stand)",
+        "",
+        "| Gate | rule (d) r 0 | 0.5% | 1% | 2% | 4% |",
+        "|---|---:|---:|---:|---:|---:|",
+        *[
+            f"| {g} | "
+            + (
+                " | ".join(gp2.pct(v) for v in d3[g])
+                if d3.get(g)
+                else "not finished in this lane | | | |"
+            )
+            + " |"
+            for g in RULE_D3
+        ],  # fmt: skip
+        "",
+        "### Summary (this lane's rows)",
+        "",
+        f"- Realistic ({len(cls['realistic'])}): {fmt_r(cls['realistic']) or '-'}.",
+        f"- Moderate ({len(cls['moderate'])}): {fmt_r(cls['moderate']) or '-'}.",
+        f"- Large only ({len(cls['large only'])}): {fmt_r(cls['large only']) or '-'}.",
+    ]
+    if own:
+        md += [
+            f"- Median main-rule power at r 1%: {gp2.pct(own['median'][2])}%.",
+            "- Expected passes (sum of the main-rule power), this lane's rows: "
+            + ", ".join(
+                f"r {100 * r:g}%: {e:.1f}" for r, e in zip(gp2.R_GRID, own["expected"], strict=True)
+            )  # fmt: skip
+            + ". Observed: none of these gates passed its own gate.",
+        ]
+    md += [
+        f"- **With gate-power-4 rows** (all kept rows of gate-power-2, -3 and -4: {allr['n']} "
+        f"gates; held and withdrawn rows out, as gate-power-custody): median main-rule power at "
+        f"r 1% {gp2.pct(allr['median'][2])}%; classes realistic / moderate / large only "
+        f"{allr['classes']['realistic']} / {allr['classes']['moderate']} / "
+        f"{allr['classes']['large only']}; expected passes "
+        + " / ".join(f"{e:.1f}" for e in allr["expected"])
+        + " at r 0 / 0.5 / 1 / 2 / 4%; size above 6% at r 0 on "
+        f"{allr['size_above_6']} rows.",
+        "",
+        "### Post hoc: power at an annual IR (tally-4's yardstick, not on the card's classes)",
+        "",
+        "| Gate | power at IR 0.15 | IR 0.30 | IR 0.50 | card's analytic power at IR 0.30 |",
+        "|---|---:|---:|---:|---:|",
+        *[
+            f"| {g['gid']} | "
+            + " | ".join(
+                gp2.pct(g["ir_power"][str(v)]) if math.isfinite(g["ir_power"][str(v)]) else "-"
+                for v in IR_TARGETS
+            )
+            + f" | {gp2.pct(ANALYTIC_IR30[g['gid']]) if g['gid'] in ANALYTIC_IR30 else '-'} |"
+            for g in rows
+        ],
+        "",
+        "### Not run in gate-power-4, and why",
+        "",
+        "| Gate | lane | reason |",
+        "|---|---|---|",
+        *[f"| {g} | {lane} | {why} |" for g, lane, why in not_run],
+        "",
+    ]
+    return "\n".join(md)
+
+
+def gp2_size_flagged(rows: Sequence[dict[str, Any]]) -> str:
+    import gatepower3 as gp3
+
+    return gp3.size_flagged(gp2.table_md(rows), rows)
+
+
+NOT_RUN: list[tuple[str, str, str]] = []  # filled at the end of the lane (card's stop rule)
+
+
+def write_results(day: str) -> str:  # pragma: no cover - needs the cache
+    rows, d3 = report()
+    prev = [
+        *kept_rows(json.loads((RESULTS / "gate-power.json").read_text())["gates"]),
+        *kept_rows(json.loads((RESULTS / "gate-power-3.json").read_text())["gates"]),
+    ]
+    text = section_md(rows, d3, prev, NOT_RUN, day)
+    with (RESULTS / "gate-power.md").open("a") as f:
+        f.write(text)
+    js = {"gates": rows, "rule_d_w123_r123": d3, "not_run": NOT_RUN,
+          "aggregate_this_lane": aggregate(rows) if rows else None,
+          "aggregate_with_gate_power_4": aggregate([*prev, *rows]),
+          "r_grid": list(gp2.R_GRID)}  # fmt: skip
+    (RESULTS / "gate-power-4.json").write_text(json.dumps(js, indent=1, default=str))
+    return text
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "capture":
         capture(argv[1])
@@ -521,6 +729,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         run(argv[1], argv[2])
     elif argv[0] == "run3":
         run3(argv[1], argv[2])
+    elif argv[0] == "report":
+        print(write_results(argv[1]))
     else:
         raise SystemExit(__doc__)
 
