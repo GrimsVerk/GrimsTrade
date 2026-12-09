@@ -2,6 +2,13 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (CoS "prefer cure to withdrawal", lane `gate-power-cure-1`): **a held power row is
+  cured only when its open copy reproduces the recorded t (gap < 1e-10 on the same rows); W82
+  does not.** The Philadelphia Fed RTDS unemployment vintages are quarterly (the monthly file is
+  not served): W82's t +0.515 on 105 rows against +0.425 on 176. W82 stays held; the aggregates
+  of gate-power-custody stand as #550 holds them. gate-power-2's
+  cached draws of W58, W82, W91, W98 and W108 are refused by `snaps.p8_guard` like W56's and
+  W74's (`research/gate-power-cure-1.md`).
 - 2026-12-09 (CoS plan 14:25 UTC, lane `gate-power-custody`): **power rows built from P8-origin
   reads after #406 are cured, held or withdrawn, and the aggregates are recomputed once over the
   rest.** A run-time audit (each capture re-run from the code as it ran, every P8-origin open

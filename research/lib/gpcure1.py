@@ -203,5 +203,39 @@ def main() -> None:  # pragma: no cover - needs the cache
     print(json.dumps(res, indent=1))
 
 
+# rows this lane brings back (card step 1): none, W82 does not reproduce on the open copy
+CURED: tuple[str, ...] = ()
+
+
+def aggregates() -> dict[str, Any]:
+    """Before / after over gate-power-custody's kept rows: before = its held list as the branch
+    holds it, after = the same with `CURED` back in. Headline figures only."""
+    import gpcustody_recompute as gc
+
+    gp2_rows = gc.rows_of(RESULTS / "gate-power.json")
+    gp3_rows = gc.rows_of(RESULTS / "gate-power-3.json")
+    base = set(gc.P8_SLIP3) | set(gc.WITHDRAWN)
+
+    def head(held: set[str]) -> dict[str, Any]:
+        out_ = base | held
+        a = gc.summary([g for g in gp2_rows if g["gid"] not in out_])
+        b = gc.summary([g for g in gp2_rows + gp3_rows if g["gid"] not in out_])
+        return {
+            "held": sorted(held),
+            "gp2_rows": a["n"],
+            "gp2_median_r1": a["median"][2],
+            "gp2_expected_r1": a["expected"][2],
+            "all_rows": b["n"],
+            "all_median_r1": b["median"][2],
+            "all_expected_r1": b["expected"][2],
+        }
+
+    held = set(gc.HELD)
+    return {"cured": list(CURED), "before": head(held), "after": head(held - set(CURED))}
+
+
 if __name__ == "__main__":
-    main()
+    if "--aggregates" in sys.argv:
+        print(json.dumps(aggregates(), indent=1))
+    else:
+        main()

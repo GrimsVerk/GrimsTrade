@@ -850,7 +850,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 gate-power-cure-1: cure W82 on the open Philadelphia Fed real-time unemployment vintages (reproduce recorded t first), gate W58/W74/W91/W98/W108 cached draws, list curable held rows; branch gate-power-cure-1 (based on gate-power-custody-2, PR #550).
+- DONE gate-power-cure-1 (PR #554, based on #550's branch; `research/gate-power-cure-1.md`): W82 not
+  cured: the RTDS unemployment vintages are quarterly (the on-disk 2026-11-12 file was a 404 page;
+  `rucQvMd.xlsx` fetched), t +0.515 on 105 rows vs recorded +0.425 on 176; no switch, W82 held,
+  aggregates unchanged. gate-power-2 draws of W58, W82, W91, W98, W108 now refused by `p8_guard`.
+  Follow-ups: check W95's hold (its own inputs look open; audit label slip); lead to decide
+  whether W82 / W90 may return as rebuilt (not reproduced) rows, and whether the other held rows'
+  gate-power-2 draws (and W99, W100, W101's, untouched after #550's review) get refused too.
 - DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
   `research/gate-power-custody.md`): run-time audit of the 32 listed gate-power rows; 13 untouched, 18 held
   (P8 on the row's path, open copy not on disk), R36 withdrawn; gate-power-2's kept 61 rows median 43.1% at
