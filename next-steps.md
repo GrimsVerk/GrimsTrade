@@ -850,6 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ci-speed-3 (PR #569; `research/ci-speed-3.md`): the open-audit hook costs 0.11 s per session (left as is). The
+  session's one research-tally reading was mostly re-parsing the same rows of ~565 branch versions of `research/tries.md`;
+  `research_memo` now reads it under `parse_once` (tests/conftest.py: per-line memos, identical rows applied once, order
+  kept; exact, tested on a scratch repo and on the real checkout). One reading 10.8 s -> 5.3 s CPU; passed counts equal
+  (+1 new test). Register bound not done (not provably equal). Follow-up DEEPER: the same rules inside `ledger`
+  (runner change: review + dry run) would halve each of the daily run's nine readings.
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
