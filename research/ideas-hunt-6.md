@@ -78,6 +78,13 @@ As `ideas-hunt-5.md`, with one clarification for daily doses:
   are common. **Every N_eff here is assumed**: no row was read. None could be measured from a small
   sample without a fetch, and the two event doses have no persistence by construction (the cap
   does not bind), so the uncertainty is in the effective breadth, not in an autocorrelation.
+- **Breadth check** (`per-market-ir-1`, #527, merged while this lane ran): the panel gates' effective
+  number of independent markets B was 3-9 against 8-21 markets (B / N mostly 0.25-0.55). Those
+  doses were slow and largely common across markets. A country-dated event dose should do better,
+  because the shared world move drops out of a relative outcome, but nothing here measures that.
+  At B / N of 0.4, rank 1's assumed N_eff would fall from 400 to about 220 (power 0.82 at IR 0.30,
+  0.13 at IR 0.15), near the low end of its range. Rank 2's 200 already assumes about 10 effective
+  of 40 markets (B / N 0.25), because flu seasons are hemisphere-synchronised.
 - **IR for an event dose**: a dose active on a few windows a year needs a large per-window effect
   to reach a given annual IR. IR 0.15 with two report windows a year means a per-window Sharpe of
   about 0.11 (for example a 10-day mean of 0.4% against a 10-day SD of about 3.5%). The paper sizes
