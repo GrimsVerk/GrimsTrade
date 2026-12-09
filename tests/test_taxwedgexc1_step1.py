@@ -66,3 +66,26 @@ def test_demean_and_zero_share() -> None:
     dm = tw.demean_by_year(d)
     assert dm == {"A": {1: -1.0, 2: 0.0}, "B": {1: 1.0, 2: 0.0}}
     assert tw.zero_share(d) == 0.5
+
+
+def test_gate_arrays_demean_and_zscore() -> None:
+    g = {"A": {2000: 1.0, 2001: 0.0}, "B": {2000: 3.0, 2001: 2.0}}
+    mk, yr, zd = tw.gate_arrays(g)
+    assert mk == ["A", "A", "B", "B"] and yr == [2000, 2001, 2000, 2001]
+    assert abs(float(zd.mean())) < 1e-12 and abs(float(zd.std()) - 1.0) < 1e-12
+    assert zd[0] < 0 < zd[2]  # A below B within 2000
+
+
+def test_sim_dk_size_and_power_on_a_small_panel() -> None:
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+    mk = [f"M{i}" for i in range(30) for _ in range(20)]
+    yr = [y for _ in range(30) for y in range(1990, 2010)]
+    zd = tw.zscore(rng.standard_normal(600).tolist())
+    b0, t0 = tw.sim_dk(mk, yr, zd, 0.0, 200, 1)
+    b3, t3 = tw.sim_dk(mk, yr, zd, 0.30, 200, 2)
+    assert float(np.mean(t0 >= 2)) < 0.15  # roughly sized under the null
+    assert float(np.mean(t3)) > float(np.mean(t0)) + 3  # a planted effect moves t
+    b1, t1 = tw.sim_dk(mk, yr, zd, 0.30, 5, 2)
+    assert np.allclose(t1, t3[:5])  # seeded: reproducible

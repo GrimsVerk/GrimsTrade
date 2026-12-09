@@ -15,11 +15,14 @@ import contextlib
 import csv
 import io
 import json
+import math
 import sys
 import zipfile
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -39,6 +42,11 @@ TOUCHED = range(2003, 2019)  # return years seen by Wang and Macy (2002-2017 dos
 MECHANISMS = 151  # if counted new
 MIN_STOCKS = 10
 JKP_FILE = "all_countries_mkt_monthly_vw_cap.zip"
+# step 1b (card amendment 1)
+DK_LAGS = 2
+SIM_DRAWS = 2000
+SIM_IRS = (0.0, 0.15, 0.30)
+SIM_SEEDS = {"central": 131001, "iid": 131002}
 
 
 # --- readers ---
@@ -274,5 +282,96 @@ def main() -> None:  # pragma: no cover - needs the cache
     print(json.dumps(res, indent=1, default=str))
 
 
+# --- step 1b: simulated power of TW1's actual statistic (no return read) ---
+
+
+def zscore(xs: Sequence[float]) -> np.ndarray:
+    a = np.asarray(xs, dtype=float)
+    return (a - a.mean()) / a.std()
+
+
+def gate_arrays(g: Panel) -> tuple[list[str], list[int], np.ndarray]:
+    """(market, return year, z-scored dose) of the gate panel, same-year mean removed first."""
+    dm = demean_by_year(g)
+    keys = sorted((m, r) for m, s in dm.items() for r in s)
+    return [m for m, _ in keys], [r for _, r in keys], zscore([dm[m][r] for m, r in keys])
+
+
+def sim_dk(
+    market: Sequence[str],
+    year: Sequence[int],
+    zd: np.ndarray,
+    ir: float,
+    draws: int,
+    seed: int,
+    noise: str = "central",
+    lags: int = DK_LAGS,
+) -> tuple[np.ndarray, np.ndarray]:
+    """(b, DK t) of the dose in `draws` synthetic outcomes y = b0 z(d) + e, b0 = ir x SD of the
+    two-way-projected noise; regressors z(d), r0, r1 (synthetic draws of the noise model for
+    years R - 1 and R - 2); exact country and year projection; DK t by calendar year (TW1)."""
+    from gatepower import dk_fit
+    from policyratexc1 import resid, twoway_basis
+
+    rng = np.random.default_rng(seed)
+    mi = np.unique(np.asarray(market), return_inverse=True)[1]
+    yr = np.asarray(year, dtype=int)
+    yi = yr - yr.min() + 2  # indices 0 and 1: the two years before the first return year
+    n_m, n_y = int(mi.max()) + 1, int(yi.max()) + 1
+    q = twoway_basis(list(zip(market, year, strict=True)))
+    t_scale = math.sqrt(5.0 / 3.0)
+
+    def draw_noise(f: np.ndarray, sc: np.ndarray, beta: np.ndarray, idx: np.ndarray) -> np.ndarray:
+        if noise == "iid":
+            return rng.standard_normal(len(zd))
+        u = rng.standard_t(5, size=len(zd)) / t_scale
+        out: np.ndarray = sc[mi] * (beta[mi] * f[idx] + u)
+        return out
+
+    bs, ts = np.empty(draws), np.empty(draws)
+    for k in range(draws):
+        beta = rng.normal(1.0, 0.5, n_m)
+        sc = np.exp(rng.normal(0.0, 0.4, n_m))
+        f = rng.standard_normal(n_y)
+        e = draw_noise(f, sc, beta, yi)
+        r0 = draw_noise(f, sc, beta, yi - 1)
+        r1 = draw_noise(f, sc, beta, yi - 2)
+        b0 = ir * float(resid(q, e)[:, 0].std())
+        y = b0 * zd + e
+        z = resid(q, np.column_stack([y, zd, r0, r1]))
+        bs[k], ts[k] = dk_fit(z[:, 1:], z[:, 0], yr, lags, 0)
+    return bs, ts
+
+
+def step1b() -> None:  # pragma: no cover - needs the cache
+    root = cache_root()
+    eds, _, _ = read_editions(root / "tax-wedge-xc-1" / "2026-12-09")
+    cov = jkp_coverage(_jkp_lines(root))
+    untouched = [r for r in range(FIRST_R, LAST_R + 1) if r not in TOUCHED]
+    g = gate_panel(doses(eds, first_edition(eds), 3), cov, untouched)
+    mk, yr, zd = gate_arrays(g)
+    z = z_bar(MECHANISMS)
+    ys = sorted(set(yr))
+    print(
+        f"step 1b: {len(mk)} rows, {len(set(mk))} markets, {len(ys)} return years "
+        f"{ys[0]}-{ys[-1]}; z {z:.3f}; DK lags {DK_LAGS}; {SIM_DRAWS} draws per cell"
+    )
+    print(
+        "noise | IR | P(b>0, t>=z) | P(t>=z) | P(t>=2) | P(|t|>=1.96) | mean t | SD t"
+        " | mean t/sqrt(years)"
+    )
+    for noise, seed in SIM_SEEDS.items():
+        for ir in SIM_IRS:
+            b, t = sim_dk(mk, yr, zd, ir, SIM_DRAWS, seed + int(round(ir * 100)), noise)
+            print(
+                f"{noise} | {ir:.2f} | {float(np.mean((b > 0) & (t >= z))):.4f} | "
+                f"{float(np.mean(t >= z)):.4f} | {float(np.mean(t >= 2)):.4f} | "
+                f"{float(np.mean(np.abs(t) >= 1.96)):.4f} | {float(t.mean()):.3f} | "
+                f"{float(t.std()):.3f} | {float(t.mean()) / math.sqrt(len(ys)):.3f}",
+                flush=True,
+            )
+    print("guard: the central row at IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 1)")
+
+
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    {"step1": main, "step1b": step1b}[sys.argv[1] if len(sys.argv) > 1 else "step1"]()
