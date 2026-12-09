@@ -1,13 +1,13 @@
 # gate-power-2: per-gate power table
 
-**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 19 rows whose capture read
+**Custody (gate-power-custody, 2026-12-09):** a run-time audit found 16 rows whose capture read
 P8-origin copies after #406 on the row's own path. **Held** (figures below kept, marked here, out
 of every aggregate until an open copy is on disk and a cure lane rebuilds them): W48, W51, W63,
-W66, W73, R73, W78, W82, W83, W90, W95-W97, W99-W102, R99. **Withdrawn** (no open route): R36.
+W66, W73, R73, W78, W82, W83, W90, W95-W97, W102, R99. **Withdrawn** (no open route): R36.
 W50 and W53-W55 are withdrawn by p8-slip-3. The aggregates below are as first recorded; the
-recomputed ones (61 gate-power-2 rows: median 43.1% at r 1%, 17 of 61 above 6% at r 0, classes
-27 / 8 / 26, expected passes 3.0 / 20.3 / 28.4 / 38.0 / 46.4, rule (d) median 27.9%; 19
-gate-power-3 rows; all 80 kept rows 40.0%) and the audit table are in
+recomputed ones (64 gate-power-2 rows: median 45.1% at r 1%, 17 of 64 above 6% at r 0, classes
+29 / 9 / 26, expected passes 3.1 / 21.4 / 30.2 / 40.4 / 49.3, rule (d) median 28.3%; 19
+gate-power-3 rows; all 83 kept rows 40.9%) and the audit table are in
 `research/gate-power-custody.md`.
 
 Lane `gate-power-2` (card `research/cards/gate-power-2.md`, pushed before any number; record

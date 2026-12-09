@@ -82,6 +82,56 @@ def label_parts(parts: tuple[str, ...], dirnames: tuple[str, ...], key: Any) -> 
     return "/".join(out) or "P8 folder listing"
 
 
+def rebuild(gid: str) -> None:  # pragma: no cover - needs the cache and an old checkout
+    """Review check (gate-power-custody, after review of #550): build ONE row's gate from the
+    as-run module's own functions, without the module's other gates or shown cells, and run its
+    `run_gate` (true fit, shifted fits, surrogates). Mirrors the as-run `main()` lines of that
+    gate (wide-59 W98, wide-60 W99 / W100, wide-61 W101) and nothing else."""
+    import zipfile
+
+    from grimstrade.cache import cache_root
+
+    root = cache_root()
+    mod = {"W98": "wide59", "W99": "wide60", "W100": "wide60", "W101": "wide61"}[gid]
+    m = __import__(mod)
+    with zipfile.ZipFile(root / m.FACTORS) as z:
+        mkt = m.parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
+    with zipfile.ZipFile(root / m.DAILY) as z:
+        daily = m.parse_daily(z.read(z.namelist()[0]).decode("latin-1"))
+    if gid == "W98":
+        from datawide2 import read_xlsx_rows
+
+        dose = m.asknown(m.parse_vintages([r for r in read_xlsx_rows(root / m.PHIL) if r]))
+        spec = m.Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=m.ROWS98[0], last=m.ROWS98[1])
+        seed, sign = m.SEED98, -1
+    elif gid == "W101":
+        from datawide2 import read_xlsx_rows
+
+        inv = m.parse_vintages([r for r in read_xlsx_rows(root / f"{m.PHIL}/rinvbfQvQd.xlsx") if r])
+        out = m.parse_vintages(
+            [r for r in read_xlsx_rows(root / f"{m.PHIL}/routputQvQd.xlsx") if r]
+        )
+        dose = m.invest_asknown(inv, out)
+        spec = m.Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=m.ROWS101[0], last=m.ROWS101[1])
+        seed, sign = m.SEED101, -1
+    else:
+        import p8sub
+
+        ids = ("INVEST", "USGSEC", "LOANS") if gid == "W99" else (
+            "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM")  # fmt: skip
+        ser = {s: m.monthly(m.parse_p8_csv(p8sub.read_copy(root, f"{m.P8}/{s}.csv")), 10**9)
+               for s in ids}  # fmt: skip
+        fn = m.safe_share if gid == "W99" else m.noncore_share
+        dose = m.gap_dose(m.combine(ser, fn))
+        lo, hi = m.ROWS99 if gid == "W99" else m.ROWS100
+        spec = m.Spec(h=1, lags=2, ctrl=("c12", "c1", "rv"), first=lo, last=hi)
+        seed, sign = (m.SEED99, 1) if gid == "W99" else (m.SEED100, -1)
+    rows = m.build(mkt, daily, spec)
+    g = m.Gate(gid, gid, rows, dose, seed, m.SHIFTS, spec, sign, m.m_label,
+               lambda k: m.m_end(k + 1))  # fmt: skip
+    m.run_gate(g)
+
+
 def main() -> None:  # pragma: no cover - needs the cache and an old checkout
     ap = argparse.ArgumentParser()
     ap.add_argument("tree")
@@ -89,6 +139,7 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
     ap.add_argument("argv", nargs="*")
     ap.add_argument("--gates", required=True)
     ap.add_argument("--check", required=True, choices=["gate-power-2", "gate-power-3"])
+    ap.add_argument("--rebuild", action="store_true", help="build only the one gate in --gates")
     a = ap.parse_args()
     tree = Path(a.tree).resolve()
 
@@ -196,7 +247,10 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
     stdout = sys.stdout
     sys.stdout = io.StringIO()  # the gate's own report is not needed (and may print numbers)
     try:
-        runpy.run_module(a.module, run_name="__main__", alter_sys=True)
+        if a.rebuild:
+            rebuild(a.gates)
+        else:
+            runpy.run_module(a.module, run_name="__main__", alter_sys=True)
     except Enough:
         err = "stopped at MAX_CALLS"
     except (Exception, SystemExit) as e:  # noqa: BLE001 - a gate's failure is data here
@@ -222,7 +276,7 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
            "p8_touch_count": len(touches), "first_p8_after_calls": first,
            "p8_listings": sorted(listings),
            "cache_files_opened": len(opened), "rows": rows}  # fmt: skip
-    tag = "_".join([a.module, *a.argv])
+    tag = "_".join([a.module, *a.argv] + (["rebuild", a.gates] if a.rebuild else []))
     (out_dir / f"{tag}.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res))
 
