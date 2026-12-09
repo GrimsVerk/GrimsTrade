@@ -492,17 +492,22 @@ def before(log: bool) -> None:
                 f.write(f"| {now} | {IDEA} | {note} | note | train | - | - | - | - | - | - |\n")
 
 
-def part1(which: str, worlds: int, log: bool) -> None:
+def part1(which: str, worlds: int, log: bool, d_fix: float | None = None) -> None:
+    """p1-stocks-1's primary on one index; `d_fix` (post hoc, description only) scores a fixed
+    rung instead of the index's own ladder choice."""
     c = setup()
     pr = c.pairs(MODES[which])
     lv = levels_of(pr)
     segs = segs_of(lv)
     cnts = yb.fall_counts(segs)
-    d = cnts[yb.choose(cnts)].d
-    r = ps.evaluate(f"{LABEL[which]} (d = {d:.1%})", segs, lv, d, worlds)
-    out = RES / f"p1-stale-ownvol-1-part1-{which}.md"
+    d = cnts[yb.choose(cnts)].d if d_fix is None else d_fix
+    tag = which if d_fix is None else f"{which}-d{d_fix:.2f}"
+    post = "" if d_fix is None else " (post hoc, fixed rung, description only)"
+    r = ps.evaluate(f"{LABEL[which]} (d = {d:.1%}){post}", segs, lv, d, worlds)
+    out = RES / f"p1-stale-ownvol-1-part1-{tag}.md"
     L = [
-        f"## Part 1: {LABEL[which]}, p1-stocks-1's primary ({worlds} worlds per null)",
+        f"## Part 1: {LABEL[which]}, p1-stocks-1's primary at d = {d:.1%}{post} ({worlds} "
+        "worlds per null)",
         "",
         *ps.SUM_HEAD,
         ps.sum_row(r),
@@ -526,7 +531,7 @@ def part1(which: str, worlds: int, log: bool) -> None:
     print(text)
     if log:
         now = f"{datetime.now(UTC):%Y-%m-%d %H:%M}"
-        rows = [ps.tries_row(now, f"tsmom12m@p1-stale-{which}-groupbook", segs)]
+        rows = [ps.tries_row(now, f"tsmom12m@p1-stale-{tag}-groupbook", segs)]
         if view is not None:
             rows.append(ps.pool_row(now, view, "tsmom12m@p1-stale-robust-pool"))
         rows = [x.replace(f"| {ps.IDEA} |", f"| {IDEA} |") for x in rows]
@@ -545,7 +550,8 @@ def main(argv: Sequence[str]) -> None:
     elif cmd == "before":
         before("--log" in argv)
     elif cmd == "part1":
-        part1(argv[1], worlds, "--log" in argv)
+        d_fix = float(argv[argv.index("--d") + 1]) if "--d" in argv else None
+        part1(argv[1], worlds, "--log" in argv, d_fix)
     else:
         raise SystemExit(f"unknown command {cmd}")
 
