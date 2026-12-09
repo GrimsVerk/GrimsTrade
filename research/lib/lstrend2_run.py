@@ -6,7 +6,7 @@ Card: research/cards/ls-trend-2.md.
     uv run --with openpyxl python -I research/lib/lstrend2_run.py <cache_root> B
 
 Reads the ETF series written by `lstrend1_fetch.py`, survey-5's fund series and AQR workbook,
-the repo's price cache (`research/data/`). Appends the card's rows to `tries.md` (first run of
+the held P0 bars (harness, `[p0] held_dir`). Appends the card's rows to `tries.md` (first run of
 each part only) and writes `research/results/ls-trend-2-blend.md` (A) or
 `research/results/ls-trend-2-hop.md` (B). No day after 2025-10-31 is read.
 """

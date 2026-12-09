@@ -2,7 +2,8 @@
 
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10).
-Operations: NY Fed Markets API (keyless), one JSON file per quarter in research/data/nyfed/.
+Operations: NY Fed Markets API (keyless), one JSON file per quarter in
+`nyfed/` (`harness.held_data`: `[research_data] held_dir`, else the old research/data/).
 
 Run: `uv run python -I research/lib/wide10_fedflow.py`  (DRY=1: counts only; FETCH=1 downloads)
 Output: research/results/fed-purchase-flow.md
