@@ -312,8 +312,8 @@ def run(name: str, part: int = 0, parts: int = 1) -> None:  # pragma: no cover -
     r = BUILD[name]().r
     d = r.d
     sd, gi = SEED[name], GI[name]
-    if d.seed != [sd, gi, 1]:
-        raise SystemExit(f"{name}: design seed {d.seed} is not the earlier lane's")
+    if list(d.s_seed) != [sd, gi, 1]:
+        raise SystemExit(f"{name}: design seed {d.s_seed} is not the earlier lane's")
     sy = pp.sd_y(d)
     bs = pp.outer_batches(d, "PS", N_DRAWS)
     t0 = time.time()
