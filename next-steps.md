@@ -837,6 +837,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
+  the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
+  calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
+  J3 0.58%, IR 0.224 / 0.213 (tally-8 0.223 / 0.193). Range with links ignored: 0.33% / J3 0.41% / IR 0.199 / 0.189. No gate row, no count
+  change; SUMMARY wording proposed in the record (lead decides).
+  - Follow-ups: DEEPER joint PS simulation of the cross-calendar linked gates (replace the chained Frechet bound by an estimate);
+    a per-market IR (no breadth) to compare the yardsticks; R114 adapter (tally-8's) still open.
 - IN PROGRESS 2026-12-09 top-share-xc-1: step 1 only (counting vs W38, source ruling, coverage, power) for top income share -> equity premium; branch top-share-xc-1
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
@@ -3230,6 +3237,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 - DONE 2026-12-09 runner-health-1 (record `research/runner-health-1.md`): read-only runner audit before #502. 27 of 27 scheduled daily runs succeeded; start delay median 5.2 h after 22:30 UTC (3.5-23.2 h); paper-trail's last 7 commits pass `check_record`; offline dry run of main on the tip passes and logs the #485/#501 migration as 8 replaced (the listed ninth key arrives as its id), then 0. The record holds the post-run checklist for #502's first run and the revert commands (#501 must never be plainly reverted: it would put the redacted text back in the register).
   - FOLLOW-UP: after the next run, the lead works through section 4a, merges #502, then 4b after its first run.
+
+- DONE 2026-12-09 ideas-hunt-4 (branch ideas-hunt-4; `research/ideas-hunt-4.md`; no statistic, no card, no gate): two mechanisms new by the lane's search, with real power on open long panels: `top-share-xc` (top 1% income share predicts lower premia, Toda and Walsh 2020; WID (licence not yet ruled) x JST, assumed N_eff about 150, power 0.58 at IR 0.3; replication leg `top-share-wide` on WID x JKP) and `turnover-xc` (aggregate turnover predicts lower returns, Jones 2002; World Bank GFDD CC BY 4.0 x JKP, power 0.49 at an assumed N_eff; published counter-evidence in emerging markets). Ranks 4-5 weak. Counts unchanged.
+  - LEAD: counting calls (top-share-xc new or W38's; turnover-xc new or W9's / W114's).
+  - CoS: WID licence and Chinn-Ito licence (both not yet ruled; details in the private lane file), the tier of the host of Jones's data (names Claude agents, partial Disallow); the Toda-Walsh working paper's host is Tier 1 (owner by hand).
+  - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
+  - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
 
 ## Lane queue (each from `main`)
 
