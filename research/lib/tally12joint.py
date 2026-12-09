@@ -286,6 +286,26 @@ def subcomponents(members: Sequence[str], edges: Sequence[tuple[str, str]]) -> l
     return list(out.values())
 
 
+def bound_inner(members: Sequence[str], failed: Sequence[tuple[str, str]],
+                passed: Sequence[tuple[str, str]]
+                ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:  # fmt: skip
+    """Review fix (post hoc): a failed edge whose two ends sit in one part joined by passed edges
+    would stay inside a joint curve, not bounded. Every passed edge at an end of such an edge is
+    chained as well, repeated until no failed edge lies inside a part. Returns (chained edges,
+    passed edges kept); unchanged when no failed edge is inside a part."""
+    fl = [(a, b) for a, b in failed if a in members and b in members]
+    ps = [(a, b) for a, b in passed if a in members and b in members]
+    while True:
+        where = {m: i for i, part in enumerate(subcomponents(members, ps)) for m in part}
+        inner = [(a, b) for a, b in fl if where[a] == where[b]]
+        if not inner:
+            return fl, ps
+        ends = {x for e in inner for x in e}
+        dem = [e for e in ps if e[0] in ends or e[1] in ends]
+        ps = [e for e in ps if e not in dem]
+        fl = fl + dem
+
+
 def component_curve(members: Sequence[str], per: Mapping[str, np.ndarray],
                     tup: Mapping[str, np.ndarray], failed: Sequence[tuple[str, str]] = (),
                     passed: Sequence[tuple[str, str]] | None = None,
@@ -293,10 +313,11 @@ def component_curve(members: Sequence[str], per: Mapping[str, np.ndarray],
     """The linked component's fail curve. No failed edge: the joint curve of all members. With
     failed edges (post hoc variant): the parts joined by passed edges keep their joint curve
     (same tuples), and the parts are chained over the failed edges by tally-9's Frechet rule
-    (`tally9.add_gate`), in members' order."""
+    (`tally9.add_gate`), in members' order. A failed edge inside a passed part is bounded too
+    (`bound_inner`, review fix)."""
     if not failed:
         return joint_curve(members, per, tup, idx)
-    pe = list(passed or [])
+    failed, pe = bound_inner(members, failed, list(passed or []))
     parts = subcomponents(members, pe)
     q: dict[str, np.ndarray] = {}
     groups: dict[str, tuple[str, ...]] = {}

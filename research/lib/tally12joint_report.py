@@ -411,6 +411,10 @@ def report() -> None:  # pragma: no cover - needs the cache
     fA, pA = split("A", tj.NODE_A)
     fB, pB = split("B", tj.NODE_B)
     js["failed_A"], js["failed_B"] = fA, fB
+    # review fix: failed edges inside a passed part are bounded too (tj.bound_inner)
+    nB = [x for o in tj.ORDERS_B for x in o]
+    js["chained_A"] = tj.bound_inner(list(tj.ORDER_A), fA, pA)[0]
+    js["chained_B"] = tj.bound_inner(nB, fB, pB)[0]
     _ = (eA, eB)
     gm = {}
     for tag, tups in (("A", tA[0]), ("B", tB[0])):
@@ -473,6 +477,28 @@ def report() -> None:  # pragma: no cover - needs the cache
     js["tightened_bounded"] = [f"{r['name']} ({r['fam']}) {lv}" for r in rows for lv in
                                (("IR95", "IR90") if r["ir"] else ("r95", "r90"))
                                if r[f"tightens_bounded {lv}"]]  # fmt: skip
+    # review check: every minimal pair of passed part-A edges whose cut leaves no failed edge
+    # inside a part (in place of bound_inner's end rule), three part-A headline readings
+    import itertools
+
+    cuts: dict[str, dict[str, float]] = {}
+    for cut in itertools.combinations(pA, 2):
+        p2 = [e for e in pA if e not in cut]
+        f2 = [*fA, *cut]
+        if tj.bound_inner(list(tj.ORDER_A), f2, p2)[1] != p2:
+            continue
+        if any(tj.bound_inner(list(tj.ORDER_A), [*fA, c], [e for e in pA if e != c])[1]
+               == [e for e in pA if e != c] for c in cut):  # fmt: skip
+            continue
+        cuts[", ".join(f"{a}-{b}" for a, b in cut)] = {
+            "HM common r without W41": r7.r_of(reading(common_sets()["without W41"], qa, per_a,
+                                                       cA, tA, f2, p2))["r95"],
+            "IR eleven": r7.ir_of(reading(ir_sets(fin["add_eq"])["equity main (eleven)"], qi,
+                                          fi, cA, tA, f2, p2))["IR95"],
+            "IR with additions": r7.ir_of(reading(ir_sets(fin["add_eq"])["equity with additions"],
+                                                  qi, fi, cA, tA, f2, p2))["IR95"],
+        }  # fmt: skip
+    js["bounded_cuts_A"] = cuts
     js["not_reread"] = {r["name"]: r["after"] for r in js11["readings"] if r["name"].startswith(
         ("without W41, calibrated", "without W41, E-S2", "tally-2 calibrated",
          "equity with additions, E-S2"))}  # fmt: skip
@@ -564,9 +590,13 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
          f"{js['n']['B']} in part B (J3)).", "",
          f"Baseline: tally-11-open's reading trees on this lane's inputs reproduce its record, "
          f"largest gap {js['baseline_gap']:.2g}.", "",
-         "Edges bounded in the post hoc variant (check A failed): part A "
+         "Edges that fail check A: part A "
          + (", ".join(f"{a}-{b}" for a, b in js["failed_A"]) or "none") + "; part B "
-         + (", ".join(f"{a}-{b}" for a, b in js["failed_B"]) or "none") + ".", "",
+         + (", ".join(f"{a}-{b}" for a, b in js["failed_B"]) or "none") + ". Edges chained by "
+         "Frechet in the bounded variant (review fix: a failed edge inside a part of passed edges "
+         "also chains the passed edges at its ends): part A "
+         + (", ".join(f"{a}-{b}" for a, b in js["chained_A"]) or "none") + "; part B "
+         + (", ".join(f"{a}-{b}" for a, b in js["chained_B"]) or "none") + ".", "",
          "## Readings (95%; 90% in the json)", "",
          "| Family | Reading | tally-11-open chain | links ignored (tally-11-open) | chain, ISO3 "
          "bindings | product | random pairing | **joint** | joint, A-failed edges bounded | "
@@ -598,6 +628,15 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
     L += ["", "tally-11-open's (its resampling): "
           + "; ".join(f"{k} {' / '.join(fmt(x, k.startswith('IR')) for x in v)}"
                       for k, v in js["mc_t11"].items()) + ".", ""]  # fmt: skip
+    L += [
+        "Bounded variant, other cuts (review check): every minimal pair of passed part-A "
+        "edges whose cut leaves no failed edge inside a part, in place of the end rule:",
+        "",
+    ]
+    for k, v in js["bounded_cuts_A"].items():
+        L.append(f"- cut {k}: " + "; ".join(f"{a} {fmt(x, a.startswith('IR'))}"
+                                             for a, x in v.items()))  # fmt: skip
+    L.append("")
     for key, lab, ir in (("loo", "HM common r without W41", False),
                          ("loo_ir", "IR eleven", True)):  # fmt: skip
         lo = js[key]

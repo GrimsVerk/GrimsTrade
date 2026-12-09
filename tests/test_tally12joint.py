@@ -120,6 +120,23 @@ def test_bounded_variant_joint_without_failures_frechet_with_all() -> None:
     assert np.allclose(part, np.minimum(ab, m["c"]))
 
 
+def test_bounded_variant_bounds_a_failed_edge_inside_a_passed_part() -> None:
+    # review: a failed a-c with a-b and b-c passed would stay inside the joint part {a, b, c}
+    rng = np.random.default_rng(4)
+    n = 200
+    per = {k: rng.random((7, n)) for k in ("a", "b", "c", "d")}
+    tup = {k: rng.permutation(n) for k in per}
+    mem = ["a", "b", "c", "d"]
+    fl, ps = tj.bound_inner(mem, [("a", "c")], [("a", "b"), ("b", "c"), ("c", "d")])
+    assert ps == [] and set(fl) == {("a", "c"), ("a", "b"), ("b", "c"), ("c", "d")}
+    assert tj.bound_inner(mem, [("c", "d")], [("a", "b")]) == ([("c", "d")], [("a", "b")])
+    got = tj.component_curve(mem, per, tup, failed=[("a", "c")],
+                             passed=[("a", "b"), ("b", "c")])  # fmt: skip
+    m = {k: per[k][:, tup[k]].mean(axis=1) for k in mem}
+    assert np.allclose(got, np.minimum(np.minimum(m["a"], m["b"]), m["c"]) * m["d"])
+    assert not np.allclose(got, tj.joint_curve(["a", "b", "c"], per, tup) * m["d"])
+
+
 def test_subcomponents() -> None:
     assert tj.subcomponents(["a", "b", "c", "d"], [("a", "c")]) == [["a", "c"], ["b"], ["d"]]
 
