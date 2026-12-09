@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 longpanel-data-2: structure, coverage and pooled-IR power of the three long-panel sources (sovereign bonds since 1815, four-century and 1850-2025 commodity prices), step 1, no outcome statistic; branch longpanel-data-2
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
