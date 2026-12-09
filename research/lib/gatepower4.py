@@ -62,8 +62,8 @@ TWO_WAY: dict[str, tuple[str, list[str]]] = {
 
 
 def basis(z: np.ndarray, tol: float = RANK_TOL) -> np.ndarray:
-    """Orthonormal basis of the column space of z (zero columns dropped; QR, and an SVD when
-    the QR shows a rank deficiency)."""
+    """Orthonormal basis of the column space of z (zero columns dropped; a Householder
+    factorisation, with a rank-revealing fallback when its diagonal shows dependent columns)."""
     z = z[:, np.abs(z).sum(axis=0) > 0]
     if z.shape[1] == 0:
         return np.zeros((z.shape[0], 0))
