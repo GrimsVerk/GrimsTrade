@@ -254,6 +254,7 @@ HOUSE_PRICE_P8V_PIN = p8path("house-price-1/<P8V>/2026-12-02")  # W55's P8 vinta
 HH_CREDIT_P8_PIN = p8path("hh-credit-1/<P8>/2026-12-02")  # BIS household credit via P8
 PARKED_GATES_CLIMDIV_PIN = "parked-gates-1/climdiv/2026-11-25"  # nClimDiv PDSI file
 # Hand downloads by the CoS browser agent (sites that refuse scripts), one folder per source.
+BOND_RES1_FINMARK_PIN = "manual-2026-12-09/oecd-finmark"  # publisher A (OECD) rates, by hand
 PARKED_GATES_P8_PIN = p8path("parked-gates-1/<P8>/2026-11-25")  # P8 copies (retired, p8-exit-1)
 
 

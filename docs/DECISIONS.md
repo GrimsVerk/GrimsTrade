@@ -2,6 +2,17 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (lane `bond-resource-1`, CoS rulings 2026-12-08 11:42 and 2026-12-09 08:55): **the
+  bond family's publisher A rates switch to an open copy id by id, only after reproduction.**
+  Publisher A (OECD) is open with attribution but downloaded by hand only, so its monthly
+  long-term, three-month and call-money rates come from one hand-downloaded export
+  (`snaps.BOND_RES1_FINMARK_PIN`, read by `bondres1.load_open`; never committed). An id enters
+  `bondres1.SWITCHED` (read by `long_x_build.p8v`) only when every gate reading it reproduces
+  its P8-path t to 1e-10 with the same rows on the open copy; until then the P8 path is
+  reproduction only. W74 reads no P8 input on its t path (proven: same t, same rows with every
+  P8 read failing), so `affinetp1` now loads only BIS CPI (`inflmemxc1.load_cpi`). Publisher B's
+  bill and discount rates never reach a bond-family gate (t unchanged without them) and are not
+  re-sourced for it. Record `research/bond-resource-1.md`.
 - 2026-12-09 (CoS ruling 13:59 UTC, lane `p8-slip-3`): **gate-power-2's W50 and W53-W55 power figures are withdrawn (computed by re-running those gates on P8-origin files after #406); W56's stay (its draws used no P8 value); the bond draws are gated; a raw P8 reader passes only on a gate it serves.** The figures now read "withdrawn (P8-origin, p8-exit-1)"; the aggregates that include them (gate-power-2 and -3 medians, classes, expected passes) are left as recorded for the lead. `snaps.p8_guard` refuses cached files named after W63, W66, W70, W76, W78 or R76 (`P8_BOND_GATES`) and gate-power-2's W74 draws unless `GRIMSTRADE_P8_REPRODUCE` names that gate; W74's own tally-5 draws pass (its t path reads no P8 value). A raw P8 read must name its gate or a reader in `snaps.P8_READERS` (each with a small explicit gate set, empty for readers that serve no gate); a read naming neither is refused. Why: the any-gate-id fallback let a reader pass on an unrelated gate (e.g. W99). Evidence and the open questions for the CoS: `research/p8-slip-3.md`.
 - 2026-12-09 (decided by the agents, lane `p8-resource-2`, under the CoS ruling of 08:55 on
   P8-origin data): **the BIS series behind W53-W55 are taken from the BIS; their as-known gates
