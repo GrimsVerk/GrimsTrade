@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6; updated 2026-12-08)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-09)
 
 Every research record in one plain-language table, by theme: [`INDEX.md`](INDEX.md).
 
@@ -229,7 +229,7 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,853 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,863 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
@@ -280,9 +280,11 @@ listed under "Still open".
   consumer surveys passed kill-only (W114 consumer, W117 industry): **W114 and W117 were one
   survey-confidence signal; both were killed by their replications (R114, R117)** (#480, #491),
   and Japan's TANKAN survey in the same design failed (W122, #492); the word tone of the Fed's
-  Beige Book failed too (W124, #497). Low power is the honest caveat for the daily FOMC designs (#418).
-- **Borrowed ideas: 147 mechanisms counted, 30 tested by a strategy, none passed; 126 gates,
-  nine kill-only passes, all nine killed by their own replication** (many gates can only kill an idea, never
+  Beige Book failed too (W124, #497). Daily newspaper pessimism (a fixed negative-word share of
+  financial articles, word counts only) before the next session's US market passed kill-only on
+  1927-1936 (W123, #495) and failed on 1936-1963 (R123, #504): dead. Low power is the honest caveat for the daily FOMC designs (#418).
+- **Borrowed ideas: 148 mechanisms counted, 30 tested by a strategy, none passed; 128 gates,
+  ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
   -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
@@ -306,8 +308,21 @@ listed under "Still open".
   percentile of a null that redraws all countries together; #461, #482), one signal, as their
   doses correlate +0.65 (#487); R114 on 16 other European countries t -2.10, rank 1, but only
   at the 5.8th percentile of the joint null (#480), and R117 on the same countries t -2.02, rank
-  15 (#491). The first seven passes in 126 gates, each at a rank p near 0.024, are about what
-  chance gives; W114 and W117 were one signal; replication caught every one. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  15 (#491); and W123 `news-pessimism-day` (daily newspaper pessimism before the next session's
+  US market, 1927-1936: NW t -2.11, rank 2 of 41; #495); R123 on 1936-1963 t +0.07, rank 24
+  (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
+  0.05) are about what chance gives in 128 gates; W114 and W117 were one signal; replication
+  caught every one.
+  **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc): of 83
+  gates re-run with planted effects, the median had 46% power at a partial R^2 of 1% (an upper
+  bound), and 33 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
+  median gate had about 20% power at a realistic live IR of 0.15 and 38% at the in-sample paper
+  size of 0.30. So the record is good evidence against large effects and weak evidence against
+  small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
+  the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
+  confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
+  at IR 0.30 of at least 0.70 and at least twice its best earlier gate's; +1 gate in N whatever
+  it finds; a pass is only kill-only and needs its own replication. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -398,7 +413,19 @@ listed under "Still open".
   about 1.7% (1.6-1.8%)** (joint 1.73%, band 1.60-1.84%, zero-fill 1.75%; without W41 the
   equity figure is 0.64%), **equity IR about 0.26** (0.265), **bond IR about 0.38 with W74
   (tally-5, #392), 0.40 without**; robust-map ranges equity 0.261-0.275, bond 0.396-0.422. The
-  values quoted above this correction are the mirror-side history. A common IR is gross, in sample, and gives
+  values quoted above this correction are the mirror-side history. **Update (tally-7, #490, and
+  tally-8, #505, 2026-12-08/09; post hoc by construction):** tally-7 added W115 and R106b (no
+  headline moved by more than 10%); tally-8 added four well-powered panel fails (R106, R111,
+  R117, W121; R114 dropped at the check by the card's rank-side rule), and every equity headline
+  moves by more than 10%. **The like-for-like headline, the equity IR (every horizon on one
+  yearly scale), is now about 0.22 (0.223; was 0.26), with tally-5's additions about 0.19
+  (0.193; was 0.22); bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40 without).** Beside it,
+  for comparison: the equity common r without W41 (post hoc) about 0.35% (was 0.61%; 0.43% also
+  without R111's one-month outcome, post hoc too), and tally-2's eight with the one-year panel
+  fails (J3) about 0.51-0.57% (was 0.79-0.93%). Almost all of the move comes from W121 (18
+  countries, 47 years) and R111 (19 countries, monthly), each with about 85% power at r 1%; no
+  single gate carries the IR readings (leave one out). No kill-only pass remains in the equity
+  family. A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
