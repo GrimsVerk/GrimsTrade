@@ -84,8 +84,8 @@ dropped) -2.55; DK lags 2 -1.89, 24 -2.02; each market alone, b < 0 in 40 of 57.
 - Card 133d953c pushed before any outcome number; dry run 8185d37a (coverage only); projection
   fix f7009540 and NaN fix a6116c4e committed before launches 2 and 3.
 - Data: BIS WS_CBPOL (cite BIS), JKP country returns (CC BY-NC 4.0; cite Jensen, Kelly and
-  Pedersen, JF 2023; statistics only, no rows printed or committed). No Yahoo, P0-P19, FRED
-  origin or ECB data API file. Download 4.2 MB.
+  Pedersen, JF 2023; statistics only, no rows printed or committed). No Yahoo, P0-P19 (P8 included)
+  or ECB data API file. Download 4.2 MB.
 - `tests/test_no_downloaded_data.py` passes; `tests/test_policyratexc1.py` (4) passes.
 - The three ledger-consistency tests that need a gate id fail until the lead puts the number in
   the "W-new (lead assigns)" rows (expected, coordinator's note; tests not changed).
