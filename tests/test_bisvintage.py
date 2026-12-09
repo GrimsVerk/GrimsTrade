@@ -117,10 +117,17 @@ def test_robots_block_page_and_wildcard_rules_refuse() -> None:
     assert not bv.is_robots_file(200, "text/html", b"<html>blocked</html>")
     assert not bv.is_robots_file(403, "text/plain", b"User-agent: *")
     assert bv.is_robots_file(200, "text/plain; charset=utf-8", ROBOTS)
-    with pytest.raises(bv.RefusedError, match="wildcard"):
+    with pytest.raises(bv.RefusedError, match="rule"):
         bv.robots_delay(ROBOTS.decode(), ["https://data.bis.org/topics/TC/data?rows=5"])
-    with pytest.raises(bv.RefusedError, match="wildcard"):
+    with pytest.raises(bv.RefusedError, match="rule"):
         bv.robots_delay("User-agent: *\nDisallow: /*.zip$\n", [bv.data_files()[0][1]])
+    # the standard-library parser stops at a leading `Allow: /`; a later plain Disallow counts
+    with pytest.raises(bv.RefusedError, match="rule"):
+        bv.robots_delay("User-agent: *\nAllow: /\nDisallow: /static/\n", [bv.data_files()[0][1]])
+    # a short token names our agents too (`Claude` covers ClaudeBot), wildcards included
+    claude = "User-agent: Claude\nDisallow: /*bulk\n\nUser-agent: *\nAllow: /\n"
+    with pytest.raises(bv.RefusedError):
+        bv.robots_delay(claude, [bv.data_files()[0][1]])
     # a wildcard rule for some other agent does not apply to us
     other = "User-agent: SomeBot\nDisallow: /*bulk\n\nUser-agent: *\nAllow: /\n"
     assert bv.robots_delay(other, [bv.data_files()[0][1]]) == bv.MIN_DELAY

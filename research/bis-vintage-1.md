@@ -63,8 +63,10 @@ central-bank policy rates, debt service ratios and credit-to-GDP gaps (snapshot 
   UTC), `meta/` (robots and terms copies), `complete.json` written last.
 - **Each run, before any data request**: robots.txt of both hosts (must be a real plain-text
   file, not a block page); a Disallow for our agent or for a named Claude/Anthropic agent stops
-  the run; wildcard rules (which the standard-library parser ignores) are checked
-  conservatively; a crawl delay is honoured, minimum 4 s between requests to one host. The two
+  the run; every Disallow in a group for `*`, our agent or a Claude/Anthropic agent is also
+  checked conservatively, wildcards included (the standard-library parser stops at the first
+  match, so data.bis.org's leading `Allow: /` would hide any later Disallow; review fix
+  2026-12-09); a crawl delay is honoured, minimum 4 s between requests to one host. The two
   terms pages must still carry the quoted sentences, else the run stops for a fresh reading by
   hand.
 - **Idempotent**: a complete folder makes no request and is only re-verified; a partial one is
@@ -76,8 +78,12 @@ central-bank policy rates, debt service ratios and credit-to-GDP gaps (snapshot 
   `... verify` (re-hash every snapshot), `... compare [as-of]` (section 5's table).
 - **As-of semantics**: a snapshot's date is the UTC day we fetched it, not the BIS release
   date. A value published between two snapshots is first seen at the later one, so the
-  reader can be stale (up to the snapshot gap) but never early. A rule deciding at the open of
-  day D should ask for as-of D - 1 (the fetch on day D may be after its decision).
+  reader can be stale (up to the snapshot gap) but never early, provided as-of is a UTC date
+  and the day before the decision. A rule deciding at moment T asks for as-of (UTC date of T)
+  - 1: a fetch at 23:59 UTC on D is dated D, so it is after any open on D, and after a far-east
+  open whose local date is D + 1 (00:00 UTC on D + 1 is 09:00 in Tokyo); as-of = T's UTC date
+  minus one excludes both, as-of = T's own or local date does not. A run that crossed midnight
+  would put next-day fetches in folder D, so the CLI starts no run after 23:45 UTC.
 - **Tests** (15, offline, fake web and clock): request order (robots, terms, data), counts,
   the delay, re-run makes no request, partial day filled without re-fetching, corrupted file
   stops run and reader, named-AI-agent Disallow, block page, wildcard rules (ours and another

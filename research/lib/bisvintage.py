@@ -18,7 +18,11 @@ a file that fails its hash stops the run. Nothing is deleted or overwritten. Nev
 
 Reader: `snapshot_for(as_of)` gives the newest complete snapshot dated on or before `as_of`,
 `file_for(as_of, flow)` one bulk file in it. No snapshot, an incomplete newest folder, a missing
-file or a hash mismatch raises; there is no silent fall-back to an older folder.
+file or a hash mismatch raises; there is no silent fall-back to an older folder. A folder's date
+is the UTC day of the fetch, which can be any time up to 23:59 UTC that day: a rule deciding at
+moment T must ask for as-of (UTC date of T) - 1 day, never T's local date (a fetch at 23:59 UTC
+on D is after an open on D, and after a far-east open dated D + 1 locally). The CLI starts no
+run after `LATE_UTC` (23:45), so no folder holds a file fetched on the next UTC day.
 
 Data: Bank for International Settlements, BIS Data Portal bulk downloads (cite the BIS as the
 source; non-commercial use; https://data.bis.org/help/legal). Run under the open audit:
@@ -84,6 +88,7 @@ TERMS: dict[str, tuple[str, ...]] = {
 # named AI agents: a Disallow for any of them on a path we need stops the run (robots tier 1)
 AI_AGENTS = ("ClaudeBot", "Claude-User", "Claude-SearchBot", "Claude-Web", "anthropic-ai")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LATE_UTC = (23, 45)  # (hour, minute) UTC after which the CLI starts no run (it takes ~1 minute)
 
 Fetch = Callable[[str], tuple[int, str, bytes]]  # url -> (HTTP status, content type, body)
 
@@ -132,13 +137,15 @@ def http_fetch(url: str) -> tuple[int, str, bytes]:  # pragma: no cover - networ
 # ---------------------------------------------------------------- robots and terms
 
 
-def _wild_disallows(text: str) -> list[re.Pattern[str]]:
-    """Disallow rules with `*` or `$` in the groups for `*`, our agent or a named AI agent.
+def _disallows(text: str) -> list[re.Pattern[str]]:
+    """Every Disallow rule in the groups for `*`, our agent or a named AI agent, as a pattern.
 
-    The standard-library parser matches rules as plain prefixes, so a wildcard rule never
-    fires there; these are checked separately and conservatively (any match refuses, an Allow
-    does not override)."""
-    names = {n.lower() for n in ("*", USER_AGENT.split("/")[0], *AI_AGENTS)}
+    The standard-library parser takes the first matching rule and reads rules as plain
+    prefixes: after `Allow: /` (data.bis.org's first line) it never sees a later Disallow, and
+    a wildcard rule never fires. So every Disallow is checked here too, conservatively (any
+    match refuses, an Allow does not override). A group applies when its token is `*` or is
+    part of one of our agent names (the standard-library rule, so `Claude` covers ClaudeBot)."""
+    ours = [n.lower() for n in (USER_AGENT.split("/")[0], *AI_AGENTS)]
     out: list[re.Pattern[str]] = []
     agents: list[str] = []
     in_rules = False
@@ -154,8 +161,8 @@ def _wild_disallows(text: str) -> list[re.Pattern[str]]:
             agents.append(value.lower())
         elif field in ("allow", "disallow"):
             in_rules = True
-            hit = any(a in names or (a != "*" and a in USER_AGENT.lower()) for a in agents)
-            if field == "disallow" and hit and value and ("*" in value or value.endswith("$")):
+            hit = any(a == "*" or any(a in n for n in ours) for a in agents)
+            if field == "disallow" and hit and value:
                 body = re.escape(value.rstrip("$")).replace(r"\*", ".*")
                 out.append(re.compile(body + ("$" if value.endswith("$") else "")))
     return out
@@ -166,15 +173,16 @@ def robots_delay(text: str, urls: Iterable[str]) -> float:
     agent or for a named Claude/Anthropic agent."""
     rp = urllib.robotparser.RobotFileParser()
     rp.parse(text.splitlines())
-    wild = _wild_disallows(text)
+    rules = _disallows(text)
     for url in urls:
         for agent in (USER_AGENT, *AI_AGENTS):
             if not rp.can_fetch(agent, url):
                 raise RefusedError(f"robots.txt disallows {url} for {agent}")
         parts = urllib.parse.urlsplit(url)
         path = parts.path + (f"?{parts.query}" if parts.query else "")
-        if any(w.match(path) for w in wild):
-            raise RefusedError(f"robots.txt disallows {url} (wildcard rule)")
+        hit = next((r.pattern for r in rules if r.match(path)), None)
+        if hit is not None:
+            raise RefusedError(f"robots.txt disallows {url} (rule {hit})")
     delays = [rp.crawl_delay(a) for a in (USER_AGENT, *AI_AGENTS)]
     return max([MIN_DELAY, *(float(d) for d in delays if d is not None)])
 
@@ -341,8 +349,9 @@ def snapshots(base: Path) -> list[tuple[date, Path]]:
 
 
 def snapshot_for(as_of: date, root: Path | None = None, check: bool = True) -> Path:
-    """The newest snapshot folder dated on or before `as_of`. Raises `NoVintageError` if there
-    is none and `SnapshotError` if that folder is incomplete or fails a hash (no fall-back)."""
+    """The newest snapshot folder dated on or before `as_of` (a UTC date; for a decision at
+    moment T pass T's UTC date minus one day). Raises `NoVintageError` if there is none and
+    `SnapshotError` if that folder is incomplete or fails a hash (no fall-back)."""
     base = default_root() if root is None else root
     dated = [(d, p) for d, p in snapshots(base) if p.is_dir()]
     usable = [p for d, p in dated if d <= as_of]
@@ -434,7 +443,11 @@ def main(argv: list[str]) -> int:  # pragma: no cover - CLI
     cmd = argv[0] if argv else "snapshot"
     root = default_root()
     if cmd in ("snapshot", "meta"):
-        today = datetime.now(UTC).date()
+        now = datetime.now(UTC)
+        if (now.hour, now.minute) >= LATE_UTC:
+            print(f"{now:%H:%M} UTC is too close to midnight: start after 00:00 UTC")
+            return 2
+        today = now.date()
         folder, n = snapshot(root, today, meta_only=cmd == "meta")
         state = "complete" if (folder / "complete.json").exists() else "meta only"
         print(f"{folder.name}: {state}, {n} requests")
