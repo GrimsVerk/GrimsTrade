@@ -12,10 +12,10 @@ with the existing parsers; `uv run --with xlrd python research/lib/smoothscreen1
 ## The answer on one screen
 
 **One past result can carry look-ahead from a graduated series: invest-1's train period
-(1927-1989) built bond returns and yield signals from Shiller's GS10, which is a straight line
+(1927-1989) built bond returns and yield signals from Shiller's 10-year yield, which is a straight line
 between January values before 1953-04 (acf(1) of monthly changes +0.92, 92% of steps equal to
 the previous one against 2% shuffled).** invest-1 (2026-11-13) predates data-long-2's finding
-(2026-11-18) and used GS10 from 1926. Its verdict ("no slow signal passed") cannot turn into a
+(2026-11-18) and used the 10-year yield from 1926. Its verdict ("no slow signal passed") cannot turn into a
 pass, because the pass also needed the clean 1990-2025 sample. But the train-period evidence
 behind "`ecy-trend` parked, not dead" (train p 0.002 against the trend rule; `ecy-tilt` train p
 0.002 against 60/40) could depend on it. **Every other scored verdict either never used a flagged month, already applied a
@@ -30,9 +30,9 @@ filter).
 
 | Class (card thresholds) | Series-periods | Examples |
 |---|---:|---|
-| smoothed or interpolated | 45 | US railroad stock price index, smoothed (P15 b) railroads (acf +0.97/+0.92, VR(6) 5.5, leads the Dow), Shiller GS10 and bond return before 1953-04 (+0.92, steps 0.92), BoE shares 1811-1825 (+0.50/+0.26, VR 2.7), BoE corporate bond yields 1854-1913 (steps 0.71), PPI steel/metals/all (+0.49..+0.59), JST housing (26 of 36), Damodaran real estate and T-bill |
+| smoothed or interpolated | 45 | US railroad stock price index, smoothed (P15 b) railroads (acf +0.97/+0.92, VR(6) 5.5, leads the Dow), Shiller 10-year yield and bond return before 1953-04 (+0.92, steps 0.92), BoE shares 1811-1825 (+0.50/+0.26, VR 2.7), BoE corporate bond yields 1854-1913 (steps 0.71), PPI steel/metals/all (+0.49..+0.59), JST housing (26 of 36), Damodaran real estate and T-bill |
 | stale | 43 | datahub gold 1833-1970 (95% zero months), publisher D FR 1899-1914 (31%, whole-number index), Norway bond yields (9-23%), consols 1914-1926 (10%), pegged FX (USD/GBP 13-22%, NOK/USD 49%), PPI crude/coal/natgas (8-33%), WTI-avg (40%), Shiller and BoE 1914 closure |
-| mildly averaged / lagged | 56 | Shiller P both eras (+0.27..+0.29, Working-consistent), datahub gold 1971- (+0.26), GOV10 9 of 9, publisher A share prices 11 of 11, GS10 after 1953 (+0.31), publisher D DE 1890-1913, Frickey, JST equity NOR/PRT/SWE before 1966 |
+| mildly averaged / lagged | 56 | Shiller P both eras (+0.27..+0.29, Working-consistent), datahub gold 1971- (+0.26), GOV10 9 of 9, publisher A share prices 11 of 11, the 10-year yield after 1953 (+0.31), publisher D DE 1890-1913, Frickey, JST equity NOR/PRT/SWE before 1966 |
 | raw | 461 | Schwert's Dow (+0.02), all French daily and monthly US series, French country files (19 of 21), Yahoo indices and ETFs (most), FX month-end (8 of 9), UST rebuilds 5/10/30, JST equity and bonds (most), P1 NYSE 1815-1925 |
 | too short | 1 | JST housing PRT before 1966 |
 
@@ -70,7 +70,7 @@ stale; a yield interpolated between Januaries reads interpolated (step share > 0
 | Schwert Dow month-end 1885-1925 | raw | acf +0.02, VR(6) 1.11 | yes |
 | Shiller P 1885-1925 (Cowles) | mildly averaged, Working | acf +0.29 [Working-consistent], lag against the Dow +0.51, lead -0.02 (trailing averaging, no look-ahead) | **class "stale" in the letter**: the 1914 exchange closure is four unchanged months (Aug-Nov 1914), which trips the zero-run rule. Every averaging statistic reads as expected. Reported, thresholds not changed. |
 | datahub gold 1833-1970 | stale | 95% zero months (an annual value repeated) | yes |
-| Shiller GS10 before 1953-04 | interpolated | steps 0.92 against 0.02 shuffled; acf +0.92 / +0.84 | yes |
+| Shiller 10-year yield before 1953-04 | interpolated | steps 0.92 against 0.02 shuffled; acf +0.92 / +0.84 | yes |
 
 The zero-run rule also fires on single closures elsewhere (BoE shares 1908-1963: 1914; ^GSPC
 daily: three days in 1943; ^N225 daily: 20 filled days in 1972-04), and on daily yields quoted to
@@ -81,7 +81,7 @@ listed as "stale" in the table and read as harmless below.
 
 | Series (period) | Key numbers | Reading | Scored by |
 |---|---|---|---|
-| Shiller GS10 and monthly bond return, 1871-1953-03 | acf +0.92 / +0.84, VR(6) 5.1, steps 0.92 | **interpolated** between January values (data-long-2): each month carries the next January's yield | **invest-1 (train 1927-1989)**; trend-where-long and eu-6 used only 1953-04 on |
+| Shiller 10-year yield and monthly bond return, 1871-1953-03 | acf +0.92 / +0.84, VR(6) 5.1, steps 0.92 | **interpolated** between January values (data-long-2): each month carries the next January's yield | **invest-1 (train 1927-1989)**; trend-where-long and eu-6 used only 1953-04 on |
 | publisher D US railroad stock price index, smoothed (P15 b) US railroads, 1857-1929 | acf +0.97, lead +0.34 vs Dow | **two-sided graduation** (Macaulay; rail-1) | none (rail-1 ran no rule) |
 | BoE shares, Gayer-Rostow-Schwartz 1811-03..1825-03 | acf +0.50 / +0.26, VR(6) 2.71, 6% zero | smoothed beyond within-month averaging (acf(2) 0.26 is what an AR(1) of 0.5 gives; Working averaging gives 0); construction "not stated" in insure-1709-1's sources | insure-1709-1 |
 | BoE corporate bond yields 1854-1913 | acf +0.60, steps 0.71 against 0.05 | interpolated | none (data-wide-2 fall counts only) |
@@ -104,7 +104,7 @@ listed as "stale" in the table and read as harmless below.
 Mildly averaged series of note (no verdict at stake unless a rule reads them without a gap):
 Shiller P and total return in both eras (Working-consistent, lag against a point reference
 +0.51 to +0.60, lead about 0: trailing averaging, no look-ahead); datahub gold 1971- (+0.26,
-lag +0.56 and lead -0.07 against GLD month-end); GS10 1953- (+0.31) and UST10-avg (lag +0.61
+lag +0.56 and lead -0.07 against GLD month-end); 10-year yield 1953- (+0.31) and UST10-avg (lag +0.61
 against the month-end rebuild); all 9 GOV10 (+0.17..+0.34); FX-EUR (+0.20, the mark's monthly
 average before 1999); all 11 publisher A share price indices (+0.13..+0.29, lag +0.22..+0.60 against
 French's month-end country returns); publisher D GB 1867-1914 (+0.20 on documented end-of-month data:
@@ -124,11 +124,11 @@ countries above.
 
 | Record (PR) | Flagged series in the months it scored | Could the verdict depend on it? |
 |---|---|---|
-| **invest-1** (2026-11-13) | Shiller GS10 1926-07..1953-03 (interpolated): bond return and the yield inputs of `ecy`, `term`, `real`, bond `mom12` / `sma10`, `xmom` in train 1927-1989 (about 26 of the 63 train years) | **Yes, for the train-period evidence.** A signal on y(t) at month t reads a yield that already moves toward next January's value, and the bond return of t+1 lies on the same straight line. The published verdict ("no slow signal passed"; nothing adds to the trend rule) cannot become a pass, since the pass also needed 1990-2025, which uses month-end H.15 RIFLGFCY10_N.B. But `ecy-tilt` train p 0.002, `ecy-trend` train p 0.04 against 60/40 and p 0.002 against `tsmom12-m`, and "parked, not dead", rest partly on these years. **Follow-up DEEPER:** rescore invest-1's train with bonds from 1953-04 only, or with pre-1953 yields read once a year at their January points. |
+| **invest-1** (2026-11-13) | Shiller 10-year yield 1926-07..1953-03 (interpolated): bond return and the yield inputs of `ecy`, `term`, `real`, bond `mom12` / `sma10`, `xmom` in train 1927-1989 (about 26 of the 63 train years) | **Yes, for the train-period evidence.** A signal on y(t) at month t reads a yield that already moves toward next January's value, and the bond return of t+1 lies on the same straight line. The published verdict ("no slow signal passed"; nothing adds to the trend rule) cannot become a pass, since the pass also needed 1990-2025, which uses month-end H.15 RIFLGFCY10_N.B. But `ecy-tilt` train p 0.002, `ecy-trend` train p 0.04 against 60/40 and p 0.002 against `tsmom12-m`, and "parked, not dead", rest partly on these years. **Follow-up DEEPER:** rescore invest-1's train with bonds from 1953-04 only, or with pre-1953 yields read once a year at their January points. |
 | insure-1709-1 (#212) | BoE shares 1811-03..1825-03 (smoothed by 1a/1b/1c); fall 6 (1809-11..1816-09, S 0.86) has its trough there | **Unlikely.** The count is 7 of 7 (p 0.008); without fall 6 it is 6 of 6 (p 0.016). The verdict already reads "timing not separable from autocorrelation" (block bootstrap p 0.115), and its AR(1) null used this period's own acf (+0.50). Follow-up only if someone re-claims timing on 1709-1866: drop 1811-1825 or use a block null per source period. |
 | e4-indep-1 (#198), ownvol-indep-1 (#231), rl-7 (#209) | publisher D GB 1919-1924 (1c), GB 1925-1927 (stale), FR 1899-1914 (stale by rounding), GB 1867-1914 / DE 1890-1913 / FR 1919- / Shiller (mild); GB and FR 1899-1914 read with g = 0 | **No for e4-indep-1 and rl-7; Unlikely for ownvol-indep-1.** Positive autocorrelation of uncorrected series favours `e4`'s short legs, so the flags bias toward `e4`, against "contradicted". Both records ran "g = 1 for every series": `e4` D -0.124 (more negative), own-vol D -0.009 (unchanged reading). For own-vol that check only covers signal staleness: g = 1 does not undo smoothing of the scored returns themselves (lower measured volatility, more persistent sigma). The smoothed or stale pieces (GB 1919-1924, GB 1925-1927, FR 1899-1914) span at most 286 of its about 2,050 market-months (14%, an upper bound from the series spans; warm-up months drop some), and the rest is raw or mild. rl-7's learner "not shown" (D +0.016): stale series (PPI, publisher D) favour a learner that can pick up persistence, so the flags cannot produce its negative reading. |
 | pooled-2 (#159), xs-century-1 (#170) | 9 GOV10 and FX-EUR (averaged), gold 1971- (averaged), 7 PPI commodities (6 flagged smoothed or stale) | **No for the judged verdicts** (bonds and currencies: monthly gap 1 for averaged series, publisher A gap 3 in xs-century-1). **Yes for pooled-2's shown, not judged commodity numbers**: own-vol +0.056 (z 2.15) comes from PPI steel (+0.24) and primary nonferrous (+0.15), both flagged; pooled-2 already said so. |
-| trend-where-long (data-long-2), asset-ledger-1 (#214), eu-6 | gold 1971- and GS10 1953- (mild, Working-consistent) | **No**: one-month gap used; data-long-2's own "-lag0" sensitivity and asset-ledger-1's "averaging flatters" note measure the effect. |
+| trend-where-long (data-long-2), asset-ledger-1 (#214), eu-6 | gold 1971- and 10-year yield 1953- (mild, Working-consistent) | **No**: one-month gap used; data-long-2's own "-lag0" sensitivity and asset-ledger-1's "averaging flatters" note measure the effect. |
 | insure-bonds-1 (#219) | Norway A4 yields, all periods (stale); consols 1914-1926 (stale) | **No**: verdict "Too few falls" for both. Staleness hides falls; it cannot create a pass. The bond timing description (p_rot 0.069) could depend; it decides nothing. |
 | fx-peg-1 (#222) | USD/GBP and NOK pegs (stale); NOK/USD 1914- is a monthly average (acf +0.41) | **Unlikely**: the filter removes the pegged months, and the premium verdict already reads "not separable from autocorrelation". A rescore should give NOK/USD from 1914 a one-month gap. |
 | insure-1870-1 (#186), stale-checks-1 (#220), jst-gates-1, w41-neg-1, insure-jstbonds-1 | JST equity NOR/PRT/SWE before 1966 (mild); no JST equity or bond period is smoothed or stale at the card's annual thresholds | **No new information**: #192/#204 already require an AR-preserving null before 1966 and #220 ran the year-older signal. |
@@ -154,7 +154,7 @@ countries above.
 
 ## Follow-ups for a DEEPER lane
 
-1. **invest-1 train rescore** without interpolated GS10 (bonds from 1953-04, or pre-1953 yields
+1. **invest-1 train rescore** without interpolated 10-year yield (bonds from 1953-04, or pre-1953 yields
    only at January points with a 12-month hold): does `ecy-trend`'s "parked, not dead" survive?
 2. A one-month gap for NOK/USD (Norges Table A2, monthly average) in any rescore of fx-peg-1.
 3. Before any new rule on BoE shares 1811-1825, BoE corporate bonds 1854-1913, Norges stocks

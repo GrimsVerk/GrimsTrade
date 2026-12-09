@@ -14,7 +14,7 @@ Held-out year not loaded. Research only, fake money.
 inflation), and puts each sleeve in cash while its 12-month return is not positive. It is
 parked: train 1927-1989 +0.09 excess Sharpe over the trend rule `tsmom12-m` (p 0.002), out of
 sample 1990-2025 +0.04 (p 0.13). invest-rescore-1 (PR #250) showed the train edge survives
-without Shiller's interpolated pre-1953 GS10. This lane asks which of the parts makes that
+without Shiller's interpolated pre-1953 10-year yield. This lane asks which of the parts makes that
 train edge.
 
 ## In plain words

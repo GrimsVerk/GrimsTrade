@@ -5,9 +5,9 @@ Source: https://shillerdata.com/ (ie_data.xls). Download it by hand into
 `research/macro.local.json` (git-ignored, copy the `.example`).
 
 Sheet "Data": the header is split over the rows above the row whose first cell is "Date".
-Column labels confirmed on the Yale copy (2023-09): "Rate GS10" (long rate, %),
-"Monthly Total Bond Returns" (gross one-month return on a 10y bond rebuilt from GS10, 0.98 =
--2%), "Real Total Bond Returns" (CPI-deflated index). Dates are year.month floats, so
+Column labels confirmed on the Yale copy (2023-09): the 10-year yield column (long rate, %),
+"Monthly Total Bond Returns" (gross one-month return on a 10y bond rebuilt from that yield,
+0.98 = -2%), "Real Total Bond Returns" (CPI-deflated index). Dates are year.month floats, so
 1871.1 is October 1871. The shillerdata.com file (fetched 2026-11-18, the "ie_data.xls" link on
 the home page) parses to 1,870 months, 1871-01 to 2026-10.
 """
@@ -25,7 +25,6 @@ from typing import Any
 RESEARCH = Path(__file__).resolve().parents[1]
 CONFIG = RESEARCH / "macro.local.json"
 RETURN_LABEL = "Monthly Total Bond Returns"
-YIELD_LABEL = "Rate GS10"
 
 
 def cache_root() -> Path:

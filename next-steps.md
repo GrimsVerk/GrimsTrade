@@ -1443,7 +1443,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the publisher's own series code with the publisher named (`H.15 RIFLGFCY10_N.B`,
   `BLS CUSR0000SA0`, `G.17 CAPUTL.B50001.S`, `EIA RWTC`, ...) or plain words, in text and code
   alike; P8 copies are found through `snaps.p8path` / `p8_id` / `p8_key` (private `[P8.ids]`).
-  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's column `Rate GS10` kept. No number
+  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's 10-year yield column label kept (plain words since names-ids-5). No number
   changed; runner untouched; one `note` row in `tries.md`.
   - LEAD: after merge, move the names in `<private_dir>/labels-3-guard-pending.toml` into the
     registry's `[guard] case_words`.

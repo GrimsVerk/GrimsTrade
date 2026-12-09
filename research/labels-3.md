@@ -46,7 +46,7 @@ passing meanwhile).
 |---|---|---|
 | WPU01, WPU012, WPU0121, WPU013, WPU0211, WPU051, WPU0531, WPU0561, WPU10, WPU101, WPU102, WPU1022 | BLS, PPI commodity indexes | `series_id` column of BLS's `wp` flat files (cached 2026-12-08: farm products, processed foods, fuels, metals) |
 | PRS85006173 | BLS, productivity and costs | `series_id` column of BLS's `pr.data.1.AllData` (cached 2026-12-08) |
-| GS10 (only as `Rate GS10` and in text about it) | Shiller's `ie_data.xls` column label (an open third-party file) | the file's own header, read by `research/lib/long_bond.py` |
+| Shiller's 10-year yield column label (plain words since names-ids-5: the CoS ruled 2026-12-09 that it counts as P8's code) | Shiller's `ie_data.xls` column label (an open third-party file) | the file's own header; no code reads it by name since names-ids-5 |
 
 ## 3. Code
 

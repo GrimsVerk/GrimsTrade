@@ -16,7 +16,7 @@ Monthly, decisions at each month end `t`, the new weights earn month `t+1`.
   month-end to month-end), 1926-07 onward.
 - **Bonds:** a constant-maturity 10-year par Treasury, return computed from yields:
   `r = y(t-1)/12 + price change of a 10-year par bond (coupon y(t-1)) repriced at y(t) with
-  9 11/12 years left`. Yields: Shiller's `GS10` before 1962 (monthly *averages*: smooths bond
+  9 11/12 years left`. Yields: Shiller's 10-year yield before 1962 (monthly *averages*: smooths bond
   returns by about half a month; train period only), P8 `H.15 RIFLGFCY10_N.B` last daily value of each
   month from 1962 (month-end, clean).
 - **Cash:** French `RF` (1-month T-bill), earned on whatever is not in stocks or bonds.
@@ -254,7 +254,7 @@ forecasts, ETF check, write-up. Held-out year (2025-11..2026-11) untouched. Draf
 valuation source; a gold and international-stocks extension (needs keyless long gold history);
 re-check `ecy-trend` on the held-out year only if a later card gives a reason.
 
-Later check (invest-rescore-1, PR #250, 2026-12-02): Shiller's GS10 before 1953-04 is
+Later check (invest-rescore-1, PR #250, 2026-12-02): Shiller's 10-year yield before 1953-04 is
 interpolated between January values (look-ahead in the train bonds and yield signals); rescored
 without it, `ecy-trend` keeps its train edge over the trend rule (+0.11, p 0.001 on January
 points (bonds as bills before 1953); +0.06, p 0.099 from 1953) and stays parked; see

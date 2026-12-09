@@ -10,7 +10,7 @@ loader stops at 2025-10).
 
 ## Why
 
-smooth-screen-1 found that Shiller's `Rate GS10` before 1953-04 is a straight line between
+smooth-screen-1 found that Shiller's 10-year yield column before 1953-04 is a straight line between
 January values (acf(1) of monthly changes +0.92, 92% of steps equal to the previous one).
 data-long-2 had documented it on 2026-11-18, after invest-1 ran (2026-11-13). invest-1 built,
 from that series, the monthly bond return and the yield inputs of `ecy`, `term`, `real`, the
@@ -41,7 +41,7 @@ Stocks (French), T-bills (French RF), CPI, P and E are untouched.
 Two ways, plus one sensitivity and one window check:
 
 **(a) `post53`: bonds and yield signals only from 1953-04.** `y` = NaN before 1953-04 (from
-1953-04 Shiller's monthly GS10 as before, `H.15 RIFLGFCY10_N.B` month-end from 1962 as before). `B` =
+1953-04 Shiller's monthly 10-year yield as before, `H.15 RIFLGFCY10_N.B` month-end from 1962 as before). `B` =
 `bond_returns(y)`, so the first bond return is 1953-05. Train window for **every** rule:
 return months 1953-05..1989-12 (36.7 years). Consequences, stated now: `ecy`, `term`, `real`
 start in 1953-04, so their expanding percentile has its own history only from then and stays
@@ -56,7 +56,7 @@ history (and the bond `mom12` of 1953-54) still reach back into the interpolated
 against (a), it shows how much of any change is the shorter window and how much the data.
 
 **(b) `jan-points`: 1927-1953 with the January yields only.** Before 1953-04, `y` at month t
-is Shiller's GS10 of the **January of t's year** (known at the end of January, the decision of
+is Shiller's 10-year yield of the **January of t's year** (known at the end of January, the decision of
 that month on: signals update once a year). From 1953-04 on, `y` is unchanged. Bond returns:
 no cached monthly US long-bond series before 1953 is free of the interpolation (checked:
 P8 `H.15 RIFLGFCY10_N.M` and `IRLTLT01USM156N` start 1953-04, `INTGSTUSM193N` only from 1950-01 and at a
