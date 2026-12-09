@@ -150,7 +150,9 @@ def resid(q: np.ndarray, x: np.ndarray) -> np.ndarray:
 
 def signed_matrix(rows: Sequence[Row], comps: Sequence[str]) -> np.ndarray:
     """(n, K) doses times their card's predicted sign."""
-    return np.array([[SIGN[k] * r[3][k] for k in comps] for r in rows]).reshape(len(rows), len(comps))
+    return np.array([[SIGN[k] * r[3][k] for k in comps] for r in rows]).reshape(
+        len(rows), len(comps)
+    )
 
 
 def ew_dose(rows: Sequence[Row], comps: Sequence[str], q: np.ndarray | None = None) -> np.ndarray:
@@ -180,7 +182,7 @@ def expanding_forecasts(rows: Sequence[Row], comps: Sequence[str], burn: int = B
     sxx = np.stack([np.bincount(inv, smd[:, j] ** 2) for j in range(s.shape[1])], axis=1)
     cxy, cxx = np.cumsum(sxy, axis=0), np.cumsum(sxx, axis=0)
     out = np.full(len(rows), np.nan)
-    for g, m in enumerate(um):
+    for g in range(len(um)):
         if g < burn:  # strictly earlier dose months available: g of them
             continue
         a, b = cxy[g - 1], cxx[g - 1]
@@ -195,13 +197,17 @@ def expanding_forecasts(rows: Sequence[Row], comps: Sequence[str], burn: int = B
 # --- fits ---
 
 
-def dk_t(q: np.ndarray, y: np.ndarray, d: np.ndarray, c: np.ndarray, m: np.ndarray) -> tuple[float, float]:
+def dk_t(
+    q: np.ndarray, y: np.ndarray, d: np.ndarray, c: np.ndarray, m: np.ndarray
+) -> tuple[float, float]:
     """(b, DK t) of d in y ~ d + c with market and month effects (exact projection), LAGS lags."""
     z = resid(q, np.column_stack([y, d, c]))
     return gp.dk_fit(z[:, 1:], z[:, 0], m, LAGS, 0)
 
 
-def dk_many(q: np.ndarray, y: np.ndarray, dd: np.ndarray, c: np.ndarray, m: np.ndarray) -> np.ndarray:
+def dk_many(
+    q: np.ndarray, y: np.ndarray, dd: np.ndarray, c: np.ndarray, m: np.ndarray
+) -> np.ndarray:
     yc = resid(q, np.column_stack([y, c]))
     dz = resid(q, dd)
     out = np.empty(dd.shape[1])
@@ -300,7 +306,9 @@ def _jkp(name: str) -> Iterable[dict[str, str]]:  # pragma: no cover - needs the
         yield from csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
 
 
-def load_jkp(values: bool) -> tuple[Panel, Panel, dict[str, dict[int, dict[str, float]]]]:  # pragma: no cover
+def load_jkp(
+    values: bool,
+) -> tuple[Panel, Panel, dict[str, dict[int, dict[str, float]]]]:  # pragma: no cover
     """(returns %, n_stocks, controls). With values=False the returns are not kept (design):
     the controls c12, c1 and rv are built and used only for row presence, never shown."""
     ret: Panel = defaultdict(dict)
@@ -358,12 +366,17 @@ def neff_stats(rows: Sequence[Row], dose: np.ndarray) -> dict:  # pragma: no cov
 def design_report() -> str:  # pragma: no cover - needs the cache
     doses = load_doses()
     _, ns, ctrls = load_jkp(values=False)
-    out = [f"# combine-xc-1 design (doses and coverage only, no return value), {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", ""]
+    out = [
+        f"# combine-xc-1 design (doses and coverage only, no return value), {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+    ]
     for k in COMP:
         d = doses[k]
         n = sum(len(s) for s in d.values())
         allm = [m for s in d.values() for m in s]
-        out.append(f"- {k}: {len(d)} markets, {n} market-months, dose months {ym(min(allm))} .. {ym(max(allm))}")
+        out.append(
+            f"- {k}: {len(d)} markets, {n} market-months, dose months {ym(min(allm))} .. {ym(max(allm))}"
+        )
     for name, comps in FRAMES.items():
         rows = frame_rows(doses, comps, {}, ns, ctrls)
         out += ["", f"## Frame {name}: {', '.join(comps)}", ""]
@@ -372,7 +385,9 @@ def design_report() -> str:  # pragma: no cover - needs the cache
             continue
         ms = [r[1] for r in rows]
         mk = sorted({r[0] for r in rows})
-        out.append(f"Rows {len(rows)}, markets {len(mk)}, months {len(set(ms))}, dose months {ym(min(ms))} .. {ym(max(ms))}.")
+        out.append(
+            f"Rows {len(rows)}, markets {len(mk)}, months {len(set(ms))}, dose months {ym(min(ms))} .. {ym(max(ms))}."
+        )
         out.append(f"Markets: {', '.join(mk)}.")
         q = twoway_basis([r[0] for r in rows], ms)
         z = resid(q, signed_matrix(rows, comps))
@@ -383,13 +398,19 @@ def design_report() -> str:  # pragma: no cover - needs the cache
         out.append("| | " + " | ".join(comps) + " |")
         out.append("|---" * (len(comps) + 1) + "|")
         for i, k in enumerate(comps):
-            out.append(f"| {k} | " + " | ".join(f"{cr[i, j]:+.3f}" for j in range(len(comps))) + " |")
+            out.append(
+                f"| {k} | " + " | ".join(f"{cr[i, j]:+.3f}" for j in range(len(comps))) + " |"
+            )
         off = cr[np.triu_indices(len(comps), 1)]
         kf = len(comps) / (1 + (len(comps) - 1) * off.mean())
         out.append("")
-        out.append(f"Mean off-diagonal {off.mean():+.3f}; effective components K/(1+(K-1)c) {kf:.2f}.")
+        out.append(
+            f"Mean off-diagonal {off.mean():+.3f}; effective components K/(1+(K-1)c) {kf:.2f}."
+        )
         ew = ew_dose(rows, comps, q)
-        for lab, v in [("EW combination", ew)] + [(k, signed_matrix(rows, comps)[:, i]) for i, k in enumerate(comps)]:
+        for lab, v in [("EW combination", ew)] + [
+            (k, signed_matrix(rows, comps)[:, i]) for i, k in enumerate(comps)
+        ]:
             st = neff_stats(rows, v)
             out.append(
                 f"- N_eff {lab}: markets {st['markets']}, mean pairwise corr {st['rbar']:.3f}, M_eff {st['meff']:.2f}, "
@@ -398,12 +419,157 @@ def design_report() -> str:  # pragma: no cover - needs the cache
             )
         f = expanding_forecasts([(r[0], r[1], 0.0, r[3], r[4]) for r in rows], comps)
         ok = np.isfinite(f).sum()
-        out.append(f"- Expanding-window combination: forecasts need {BURN} earlier dose months; rows with a forecast {ok} (counted with a zero outcome, presence only).")
+        out.append(
+            f"- Expanding-window combination: forecasts need {BURN} earlier dose months; rows with a forecast {ok} (counted with a zero outcome, presence only)."
+        )
     return "\n".join(out) + "\n"
 
 
+def arrays(rows: Sequence[Row]) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str]]:
+    y = np.array([r[2] for r in rows])
+    c = np.array([[r[4][k] for k in CTRL] for r in rows]).reshape(len(rows), len(CTRL))
+    m = np.array([r[1] for r in rows])
+    return y, c, m, [r[0] for r in rows]
+
+
+def comb_t(
+    rows: Sequence[Row], comps: Sequence[str], kind: str
+) -> tuple[float, float, int, np.ndarray, list[Row]]:
+    """(b, DK t, rows used, combined dose, rows) of combination `kind` ("EW" or "XW")."""
+    if kind == "EW":
+        sub = list(rows)
+        q = twoway_basis([r[0] for r in sub], [r[1] for r in sub])
+        d = ew_dose(sub, comps, q)
+    else:
+        f = expanding_forecasts(rows, comps)
+        ok = np.isfinite(f)
+        sub = [r for r, k in zip(rows, ok, strict=True) if k]
+        d = f[ok]
+        q = twoway_basis([r[0] for r in sub], [r[1] for r in sub])
+    y, c, m, _ = arrays(sub)
+    b, t = dk_t(q, y, d, c, m)
+    return b, t, len(sub), d, sub
+
+
+def frame_report(
+    name: str, comps: Sequence[str], doses, ret, ns, ctrls, neff: float
+) -> tuple[list[str], list[dict]]:  # pragma: no cover
+    rows = frame_rows(doses, comps, ret, ns, ctrls)
+    ms = [r[1] for r in rows]
+    out = ["", f"## Frame {name}: {', '.join(comps)}", ""]
+    out.append(
+        f"Rows {len(rows)}, markets {len({r[0] for r in rows})}, months {len(set(ms))}, dose months {ym(min(ms))} .. {ym(max(ms))}."
+    )
+    y, c, m, cs = arrays(rows)
+    q = twoway_basis(cs, list(m))
+    s = signed_matrix(rows, comps)
+    sd = resid(q, s).std(axis=0)
+    out += [
+        "",
+        "Each component alone (signed: predicted direction positive; b in % a month per SD of its demeaned dose):",
+        "",
+    ]
+    out += ["| component | b | DK t |", "|---|---:|---:|"]
+    singles = {}
+    for i, k in enumerate(comps):
+        b, t = dk_t(q, y, s[:, i] / sd[i], c, m)
+        singles[k] = t
+        out.append(f"| {k} | {b:+.3f} | {t:+.2f} |")
+    t_best = max(singles.values())
+    k_best = max(singles, key=lambda k: singles[k])
+    cr = np.corrcoef(resid(q, s).T)
+    t_add = sum(singles.values()) / math.sqrt(float(cr.sum()))
+    out += [
+        "",
+        f"Best single: {k_best}, t {t_best:+.2f}. Additive benchmark t_add = sum t / sqrt(1'R1) = {t_add:+.2f}.",
+        "",
+    ]
+    out += [
+        "| combination | b | DK t | rows | calendar rank (of 41) | calendar t median, 5% / 95% | null median, SD | null 95% q | null 95% abs q | share of null >= true t | t > t_best | t >= 2 | rank <= 2 | beyond null | reading |",
+        "|---|---:|---:|---:|---:|---|---|---:|---:|---:|---|---|---|---|---|",
+    ]
+    logs = []
+    for kind in ("EW", "XW"):
+        b, t, n, d, sub = comb_t(rows, comps, kind)
+        cal = []
+        for sh in SHIFTS:
+            rs = frame_rows(doses, comps, ret, ns, ctrls, shift=sh)
+            cal.append(comb_t(rs, comps, kind)[1] if len(rs) > 100 else math.nan)
+        rk = rank_high(t, cal)
+        ys, cs2, ms2, mk2 = arrays(sub)
+        q2 = twoway_basis(mk2, list(ms2))
+        sur = surrogates(sub, d, N_S)
+        nt = dk_many(q2, ys, sur, cs2, ms2)
+        nt = nt[np.isfinite(nt)]
+        q95 = float(np.quantile(nt, 0.95))
+        qa = float(np.quantile(np.abs(nt), 0.95))
+        share = float((nt >= t).mean())
+        conds = [t > t_best, t >= 2, rk <= 2, t > q95 and abs(t) > qa]
+        if not conds[0]:
+            reading = "no signal is the better reading"
+        elif all(conds[1:]):
+            reading = "many small signals survives (post hoc)"
+        else:
+            reading = "adds, but not beyond noise"
+        ca = np.array([x for x in cal if not math.isnan(x)])
+        yn = lambda v: "yes" if v else "no"  # noqa: E731
+        out.append(
+            f"| {kind} | {b:+.3f} | {t:+.2f} | {n} | {rk} | {np.median(ca):+.2f}, {np.quantile(ca, 0.05):+.2f} / {np.quantile(ca, 0.95):+.2f} "
+            f"| {np.median(nt):+.2f}, {nt.std():.2f} | {q95:+.2f} | {qa:.2f} | {share:.3f} | {yn(conds[0])} | {yn(conds[1])} | {yn(conds[2])} | {yn(conds[3])} | {reading} |"
+        )
+        nnan = sum(1 for x in cal if math.isnan(x))
+        if nnan:
+            out.append(
+                f"| ({kind}: {nnan} calendars with <= 100 rows or no t) | | | | | | | | | | | | | | |"
+            )
+        logs.append(
+            {
+                "frame": name,
+                "kind": kind,
+                "b": b,
+                "t": t,
+                "rows": n,
+                "rank": rk,
+                "share": share,
+                "reading": reading,
+                "lo": ym(min(r[1] for r in sub)),
+                "hi": ym(max(r[1] for r in sub)),
+                "t_best": t_best,
+                "k_best": k_best,
+            }
+        )
+        if kind == "EW":
+            ir = t * 1.08 / math.sqrt(neff)
+            up = (t + 1.645) * 1.08 / math.sqrt(neff)
+            logs[-1]["ir"], logs[-1]["ir_up"] = ir, up
+    lg = logs[0]
+    out += [
+        "",
+        f"EW implied IR (N_eff {neff:.0f}): {lg['ir']:+.3f}; one-sided 95% upper bound {lg['ir_up']:+.3f} "
+        f"(tally-11-open IR95 {IR95}; four independent components each at IR95 would give about {IR95 * math.sqrt(4.57):.2f} in frame A).",
+    ]
+    return out, logs
+
+
 def run() -> str:  # pragma: no cover - needs the cache
-    raise SystemExit("run: written after the card is pushed")
+    doses = load_doses()
+    ret, ns, ctrls = load_jkp(values=True)
+    out = [
+        f"# combine-xc-1 results (post hoc, descriptive, no gate), run {datetime.now(UTC):%Y-%m-%d %H:%M} UTC",
+        "",
+    ]
+    out.append(
+        "Card `research/cards/combine-xc-1.md` (pushed 83796e2e before any outcome number). Outcome: JKP USD market return of m + 1, % a month; market and month effects; controls c12, c1, rv; DK t by month, 12 lags; 40 earlier-dose calendars s = 25..103; 1,000 shared-phase surrogates, seed 5661."
+    )
+    allogs = []
+    for name, neff in (("A", 121.0), ("B", 227.0)):
+        o, lg = frame_report(name, FRAMES[name], doses, ret, ns, ctrls, neff)
+        out += o
+        allogs += lg
+    out += ["", "Log lines:", ""]
+    for lg in allogs:
+        out.append(f"- {lg}")
+    return "\n".join(out) + "\n"
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
