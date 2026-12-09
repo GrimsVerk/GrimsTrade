@@ -5,12 +5,9 @@ description = "Paper-trading agent: real market data, fake money, honest forward
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-# scipy (HiGHS) for the LP leak test before a private-mode table is published (private-publish-3;
-# `grimstrade.leaklp`, imported only in private mode); numpy comes with it.
-dependencies = [
-    "numpy>=2.5.4",
-    "scipy>=1.18.1",
-]
+# The daily runner needs nothing beyond the standard library: no optional dependency can stop
+# the public run (CoS ruling 2026-12-08 23:50 UTC; private-publish-4).
+dependencies = []
 
 [dependency-groups]
 # Keep ruff in step with the rev in .pre-commit-config.yaml.
@@ -22,6 +19,8 @@ dev = [
     "pytest>=8.3",
     "ruff~=0.15.22",
     "scikit-learn>=1.9.1",
+    # HiGHS for the LP leak test on a simulated record (tests/test_leak_lp.py); tests only.
+    "scipy>=1.18.1",
     "xlrd>=2.0.1",
 ]
 # The Gymnasium environment (`grimstrade.gym_env`, docs/gym-env.md). The daily runner never

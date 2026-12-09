@@ -7,15 +7,10 @@ Written by the daily runner on every run, so it is always current; it reads as "
 
 from __future__ import annotations
 
-import dataclasses
-import math
-import re
-from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
 
-from grimstrade import data, gym, leaklp, ledger, publish, report
+from grimstrade import gym, ledger, publish, report
 from grimstrade.data import History
 from grimstrade.gym import Result
 from grimstrade.strategies import BENCHMARKS
@@ -226,190 +221,21 @@ def monthly_returns(res: Result, newest: date) -> dict[date, int]:
         end = nxt
 
 
-# --- the performance table in private mode (CoS ruling 2026-12-08 22:32 UTC; private-publish-3) ---
+# --- the performance table in private mode (CoS ruling 2026-12-08 23:50 UTC; private-publish-4) ---
 #
-# The binding rule is the LP leak test (`grimstrade.leaklp`): over everything published together,
-# no P2 instrument's return over any span of months may be bounded tighter than 1 percentage
-# point. The schedule below was chosen by running that LP on many synthetic quarters with exact
-# weights (research/private-publish-3.md): a book whose return involves a P2 instrument is
-# published per calendar quarter in 5-point bands; a book that never holds one (its return is a
-# function of the public crypto prices and the cash rate only) per calendar month in whole
-# percent. Before publishing, every candidate cell goes through `leaklp.admit` over the whole
-# history the record has (each period adds constraints): a cell that would bring any P2 span
-# under PUBLISH_MIN is withheld (fail closed) and shows as "-".
-
-QUARTER, MONTH = "Q", "M"
-P2_FREE = frozenset({"buy_hold_btc", "crypto_mean_reversion"})  # coins and cash only, by rule
-BAND = 5  # percentage points, the quarterly cells
-PUBLISH_MIN = 1.5  # pp: the runner's margin over leaklp.THRESHOLD (the CI's fail line)
-QUARTERS_SHOWN = 4
+# Only coin-only books have figures: a book none of whose private lines read or held an
+# instrument priced by P2 (`publish.coin_only_books`, measured by `grimstrade.pricesource`). Its
+# return is a function of the public coin prices and the cash rate, so it is shown per calendar
+# month in whole percent, as before. A P2-priced book, the ETF yardsticks included, has no row,
+# no figure, no band and no dash: its public trail is its daily commitment line only. No linear
+# program and no optional dependency runs here (the LP is a CI test on a simulated record,
+# tests/test_leak_lp.py). A cell the previous page showed keeps its text (frozen; a revised row
+# or a line that no longer reopens cannot publish a second version).
 
 
-def schedule(book: str) -> tuple[str, int]:
-    """(period, band in percentage points) of a book's public cells."""
-    base = next((b for b in report.WARM_UP if book == report.fixed_name(b)), book)
-    return (MONTH, 1) if base in P2_FREE else (QUARTER, BAND)
-
-
-def quarter_end(day: date) -> date:
-    return month_end(date(day.year, 3 * ((day.month - 1) // 3) + 3, 1))
-
-
-def period_label(period: str, end: date) -> str:
-    return f"{end.year}-Q{(end.month - 1) // 3 + 1}" if period == QUARTER else f"{end:%Y-%m}"
-
-
-def band_of(value: float, band: int) -> tuple[float, float]:
-    """The interval a published cell says `value` (percentage points) lies in."""
-    if band == 1:
-        c = round(value)
-        return c - 0.5, c + 0.5
-    k = math.floor(value / band)
-    return float(k * band), float(k * band + band)
-
-
-def band_text(value: float, band: int) -> str:
-    if band == 1:
-        return whole_percent(round(value))
-    lo, hi = band_of(value, band)
-    return f"{int(lo):+d} to {int(hi):+d}%"
-
-
-@dataclass(frozen=True)
-class Candidate:
-    book: str
-    period: str  # MONTH / QUARTER
-    end: date
-    text: str
-    cell: leaklp.Cell
-    known: float = 0.0  # the part of the book's return that is not a private P2 return (pp)
-
-
-def _public_months(root: Path, history: History) -> set[tuple[str, str]]:
-    """{(P2 instrument, "YYYY-MM")} whose monthly return a reader has without us: both month-end
-    closes are in the bars the record branch shows (the frozen pre-switch files; inverting
-    review 2, finding 1). Empty when the branch has none (a record started in private mode)."""
-    out = set()
-    for sym, bars in history.items():
-        if data.UNIVERSE.get(sym) != data.ETF or not bars:
-            continue
-        rows = publish.published(root, data.bars_path(Path(), sym)).decode().splitlines()
-        days = [r.split(",", 1)[0] for r in rows if r and r[0].isdigit()]
-        if not days:
-            continue
-        until = date.fromisoformat(days[-1])
-        ends: dict[str, date] = {}
-        for b in bars:
-            ends[f"{b.date:%Y-%m}"] = b.date
-        months = sorted(ends)
-        out |= {(sym, cur) for cur in months[1:] if ends[cur] <= until}
-    return out
-
-
-def _p2_month_returns(history: History) -> dict[tuple[str, str], float]:
-    """{(P2 instrument, "YYYY-MM"): its close-to-close return over the month, in pp}."""
-    out = {}
-    for sym, bars in history.items():
-        if data.UNIVERSE.get(sym) != data.ETF or not bars:
-            continue
-        ends: dict[str, float] = {}
-        for b in bars:
-            ends[f"{b.date:%Y-%m}"] = b.close
-        months = sorted(ends)
-        for prev, cur in zip(months, months[1:], strict=False):
-            out[sym, cur] = 100 * (ends[cur] / ends[prev] - 1)
-    return out
-
-
-def _mean_weights(
-    counted: list[tuple[datetime, dict[str, Any]]], first: date, last: date
-) -> dict[str, dict[str, dict[str, float]]]:
-    """{book: {"YYYY-MM": {P2 instrument: its weight in force, averaged over the month's days
-    (taken at each day's start)}}} from the decisions in force."""
-    by: dict[str, list[tuple[datetime, dict[str, float]]]] = {}
-    for t, row in counted:
-        by.setdefault(row["strategy"], []).append((t, row["weights"]))
-    out: dict[str, dict[str, dict[str, float]]] = {}
-    for book, steps in by.items():
-        sums: dict[str, dict[str, float]] = {}
-        days: dict[str, int] = {}
-        i, w = 0, {}
-        d = first
-        while d <= last:
-            at = datetime(d.year, d.month, d.day, tzinfo=UTC)
-            while i < len(steps) and steps[i][0] <= at:
-                w = steps[i][1]
-                i += 1
-            m = f"{d:%Y-%m}"
-            days[m] = days.get(m, 0) + 1
-            acc = sums.setdefault(m, {})
-            for sym, x in w.items():
-                if data.UNIVERSE.get(sym) == data.ETF:
-                    acc[sym] = acc.get(sym, 0.0) + x
-            d += timedelta(days=1)
-        out[book] = {m: {s: x / days[m] for s, x in acc.items()} for m, acc in sums.items()}
-    return out
-
-
-def _months_between(start: date, end: date) -> list[str]:
-    """The "YYYY-MM" of every month after `start`'s up to `end`'s."""
-    out, d = [], month_end(start) + timedelta(days=1)
-    while d <= end:
-        out.append(f"{d:%Y-%m}")
-        d = month_end(d) + timedelta(days=1)
-    return out
-
-
-def candidates(root: Path, history: History, results: dict[str, Result]) -> list[Candidate]:
-    """Every cell the schedule would publish over the whole record, oldest period first, each
-    with the slab the strongest reader sees (`leaklp`): the book's mean P2 weights per month
-    (known exactly, labels or not) and the rest of its return (coins, cash, costs, drift),
-    computed from the true path so the true P2 returns satisfy it exactly."""
-    marks = [r.equity[-1][0] for r in results.values() if r.equity]
-    if not marks:
-        return []
-    newest = max(marks)
-    first = min(r.equity[0][0] for r in results.values() if r.equity)
-    weights = _mean_weights(ledger.in_force(root)[0], first, newest)
-    x = _p2_month_returns(history)
-    public = _public_months(root, history)
-    out = []
-    for name, res in results.items():
-        if not res.equity:
-            continue
-        base = next((b for b in report.WARM_UP if name == report.fixed_name(b)), name)
-        period, band = schedule(name)
-        step = quarter_end if period == QUARTER else month_end
-        end = step(res.equity[0][0])
-        while True:
-            nxt = step(end + timedelta(days=1))
-            if nxt >= newest:
-                break
-            value = 100 * (equity_on(res, nxt) / equity_on(res, end) - 1)
-            coef = {}
-            p2_part = 0.0
-            months = _months_between(end, nxt)
-            for m in months:
-                for sym, w in weights.get(base, {}).get(m, {}).items():
-                    # A public month's return is part of what the reader knows (`known`).
-                    if w and (sym, m) in x and (sym, m) not in public:
-                        coef[sym, m] = w
-                        p2_part += w * x[sym, m]
-            # A P2 book's period that straddles the switch is never published: every book's
-            # cell would bound the same short private stretch (inverting review 2, finding 1).
-            # Decided from the dates alone, so the dash says nothing about the value.
-            seen = {(s, m) in public for s, m in x if m in months}
-            mixed = period == QUARTER and seen == {True, False}
-            label = period_label(period, nxt)
-            if mixed:  # shown as a dash, constrains nothing
-                out.append(Candidate(name, period, nxt, "-", leaklp.Cell(name, label, {}, 0, 0)))
-            else:
-                lo, hi = band_of(value, band)
-                known = value - p2_part
-                cell = leaklp.Cell(name, label, coef, lo - known, hi - known)
-                out.append(Candidate(name, period, nxt, band_text(value, band), cell, known))
-            end = nxt
-    return sorted(out, key=lambda c: (c.end, c.period, c.book))
+def base_book(book: str) -> str:
+    """The live book a report row belongs to (a warm-up's fixed stretch -> its book)."""
+    return next((b for b in report.WARM_UP if book == report.fixed_name(b)), book)
 
 
 def row_label(book: str) -> str:
@@ -418,25 +244,8 @@ def row_label(book: str) -> str:
     return f"{plain} (yardstick)" if book in BENCHMARKS else plain
 
 
-_BAND = re.compile(r"([+-]\d+) to ([+-]\d+)%")
-_WHOLE = re.compile(r"[+-]\d+%|0%")
-
-
-def parse_band(text: str, band: int) -> tuple[float, float] | None:
-    """The interval a cell's text states (the inverse of `band_text`); None if it is not one."""
-    if band == 1 and _WHOLE.fullmatch(text):
-        n = int(text[:-1])
-        return n - 0.5, n + 0.5
-    m = _BAND.fullmatch(text)
-    if band != 1 and m:
-        lo, hi = int(m[1]), int(m[2])
-        if hi - lo == band and lo % band == 0:
-            return float(lo), float(hi)
-    return None
-
-
 def page_cells(text: str) -> dict[tuple[str, str], str]:
-    """{(row name, period label): cell text} of a summary page `render_public` wrote."""
+    """{(row name, column header): cell text} of a summary page `render_public` wrote."""
     out: dict[tuple[str, str], str] = {}
     header: list[str] = []
     for line in text.splitlines():
@@ -451,88 +260,63 @@ def page_cells(text: str) -> dict[tuple[str, str], str]:
     return out
 
 
-def published_cells(
-    root: Path,
-    history: History,
-    results: dict[str, Result],
-    minimum: float = PUBLISH_MIN,
-    previous: str | None = None,
-) -> tuple[list[Candidate], list[Candidate]]:
-    """(published, withheld): the schedule's cells after the LP check over the whole record,
-    oldest first (`leaklp.admit`; fail closed).
-
-    A cell the previous page (`previous`, default the record's `reports/weekly.md`) already
-    showed keeps that text, a dash included (inverting review 2): a revised source row, a line
-    that no longer reopens or a closed book's cells leaving the check could otherwise change a
-    published cell or let a withheld one through, and both versions would stay public in the
-    branch's history. Its slab in the check spans the old and the new band."""
-    cands = candidates(root, history, results)
+def public_cells(
+    root: Path, history: History, results: dict[str, Result], previous: str | None = None
+) -> dict[str, dict[date, str]]:
+    """{coin-only book: {month end: cell text}} for every complete month of its record; a cell
+    the previous page (`previous`, default the record's `reports/weekly.md`) showed keeps that
+    text."""
+    del history  # the figures come from the replay alone
+    coin = publish.coin_only_books(root)
+    marks = [r.equity[-1][0] for r in results.values() if r.equity]
+    if not marks:
+        return {}
+    newest = max(marks)
     if previous is None:
         page = root / "reports" / "weekly.md"
         previous = page.read_text() if page.exists() else ""
     frozen = page_cells(previous)
-    pinned: list[Candidate] = []
-    dashes: list[Candidate] = []
-    fresh: list[Candidate] = []
-    for c in cands:
-        old = frozen.get((row_label(c.book), period_label(c.period, c.end)))
-        band = schedule(c.book)[1]
-        now = parse_band(c.text, band)
-        then = parse_band(old, band) if old is not None else None
-        if old == "-" and c.text != "-":
-            dashes.append(c)
-        elif old is not None and then is not None and now is not None:
-            lo, hi = min(then[0], now[0]) - c.known, max(then[1], now[1]) - c.known
-            cell = leaklp.Cell(c.cell.book, c.cell.period, c.cell.coef, lo, hi)
-            pinned.append(dataclasses.replace(c, text=old, cell=cell))
-        else:
-            fresh.append(c)
-    kept, _ = leaklp.admit([c.cell for c in fresh], [c.cell for c in pinned], threshold=minimum)
-    ids = {id(c) for c in kept}
-    shown = pinned + [c for c in fresh if id(c.cell) in ids]
-    withheld = dashes + [c for c in fresh if id(c.cell) not in ids]
-    key = lambda c: (c.end, c.period, c.book)  # noqa: E731
-    return sorted(shown, key=key), sorted(withheld, key=key)
+    out: dict[str, dict[date, str]] = {}
+    for name, res in results.items():
+        if base_book(name) not in coin:
+            continue
+        row = {}
+        for end, pct in monthly_returns(res, newest).items():
+            row[end] = frozen.get((row_label(name), f"{end:%Y-%m}"), whole_percent(pct))
+        out[name] = row
+    return out
 
 
 def render_public(root: Path, history: History, repo: Path = Path(".")) -> str:
-    """The public summary in private mode (CoS rulings 2026-12-08 17:30 and 22:32 UTC): per
-    book, its return per calendar quarter in 5-point bands (books with a P2 instrument) or per
-    calendar month in whole percent (books of coins and cash only), each cell only if the LP
-    leak test admits it. Nothing per day or per week, no dollars, no rank, no lead on a
-    yardstick, no sureness words. The full summary is in the private ledger."""
+    """The public summary in private mode (CoS ruling 2026-12-08 23:50 UTC): the coin-only
+    books' returns per calendar month in whole percent, nothing else. Nothing per day or per
+    week, no dollars, no rank, no lead on a yardstick, no sureness words, and nothing at all
+    about a book that reads or holds a P2-priced instrument. The full summary is in the private
+    ledger."""
     del repo  # the try count is public in `ledger/tries.jsonl`; nothing here depends on it
     results = report.book_results(root, history)
-    title = "# Performance summary"
-    shown, _ = published_cells(root, history, results)
-    cand = candidates(root, history, results)
-    if not cand:
-        return f"{title}\n\nThe first figures come after the first complete calendar month.\n"
-    text = {(c.book, c.period, c.end): c.text for c in shown}
+    cells = public_cells(root, history, results)
     lines = [
-        title,
+        "# Performance summary",
         "",
         "Fake money on real prices, after trading fees and slippage. The record's ETF prices "
         "come from a licensed feed whose licence forbids publishing anything they could be "
-        "recalculated from, so each book's return is shown only as coarsely as a linear-"
-        'programming leak test allows (docs/data-sources.md, "Private-mode publishing"): per '
-        "calendar quarter in five-point bands for a book that holds ETFs, per calendar month in "
-        "whole percent for a book of coins and cash only. A dash is a period not complete for "
-        "the book, or a figure the test withheld. Daily and weekly figures, dollar amounts and "
-        "the books' weights stay in the private ledger.",
+        "recalculated from. So a book that reads or holds an ETF publishes only a daily "
+        "commitment line in `ledger/decisions.jsonl`: proof that a decision was fixed that day, "
+        'nothing about what it was or how it did (docs/data-sources.md, "Private-mode '
+        'publishing"). Only the books of coins and cash, whose prices are public, are shown '
+        "here: per calendar month, in whole percent. Daily and weekly figures, dollar amounts, "
+        "the books' weights and every ETF book's full record stay in the private ledger.",
     ]
-    names = sorted({c.book for c in cand}, key=lambda n: (n not in BENCHMARKS, n))
-    for period, shown_n, head in ((QUARTER, QUARTERS_SHOWN, "Per quarter"),
-                                  (MONTH, MONTHS_SHOWN, "Per month")):  # fmt: skip
-        ends = sorted({c.end for c in cand if c.period == period})[-shown_n:]
-        books = [n for n in names if schedule(n)[0] == period and
-                 any(c.book == n for c in cand)]  # fmt: skip
-        if not ends or not books:
-            continue
-        lines += ["", f"## {head}", "",
-                  "| Strategy | " + " | ".join(period_label(period, e) for e in ends) + " |",
-                  "|---|" + "---:|" * len(ends)]  # fmt: skip
-        for name in books:
-            cells = [text.get((name, period, e), "-") for e in ends]
-            lines.append(f"| {row_label(name)} | " + " | ".join(cells) + " |")
+    ends = sorted({e for row in cells.values() for e in row})[-MONTHS_SHOWN:]
+    if not ends:
+        return "\n".join([*lines, "", "The first figures come after the first complete "
+                          "calendar month."]) + "\n"  # fmt: skip
+    names = sorted(cells, key=lambda n: (n not in BENCHMARKS, n))
+    lines += ["", "## Per month", "",
+              "| Strategy | " + " | ".join(f"{e:%Y-%m}" for e in ends) + " |",
+              "|---|" + "---:|" * len(ends)]  # fmt: skip
+    for name in names:
+        lines.append(f"| {row_label(name)} | " +
+                     " | ".join(cells[name].get(e, "-") for e in ends) + " |")  # fmt: skip
     return "\n".join(lines) + "\n"

@@ -293,8 +293,10 @@ def coarse(weights: Mapping[str, float]) -> dict[str, float]:
 # --- Private-mode publishing (CoS ruling 2026-12-08 17:30 UTC; private-publish-2) ---
 #
 # Nothing public may be a continuous function of a P2 price. Per day and book the public line
-# holds only the book's kind, its state label if its rule is discrete (`strategies.DISCRETE`),
-# and a salted sha256 commitment of its full decision record. The salt is derived from the salt
+# holds the book's kind and a salted sha256 commitment of its full decision record; a coin-only
+# book (it reads and holds no P2-priced instrument, `grimstrade.pricesource`; private-publish-4)
+# also its state label if its rule is discrete (`strategies.DISCRETE`). A P2-priced book's line
+# is the commitment only (`COMMITMENT_ONLY`). The salt is derived from the salt
 # secret PRIVATE_SALT_KEY (`decision_salt`), so the runner and the desktop, which both hold it,
 # make the same salt without storing it anywhere public; the desktop writes each salt and record
 # to the private ledger (`grimstrade.desktop`).
@@ -371,6 +373,25 @@ def decision_record(
 
 
 CLOSE = "close"  # the `kind` of a book's final private line
+# The `kind` of a P2-priced book's line (CoS ruling 2026-12-08 23:50 UTC; private-publish-4): the
+# book read or held an instrument priced by P2 (`grimstrade.pricesource`), so its line carries the
+# commitment and nothing else that is about the decision: no state label, and no performance
+# figure anywhere. Coin-only books keep `discrete` (with the label) or `continuous`.
+COMMITMENT_ONLY = "commitment-only"
+
+
+def commitment_only_books(root: Path) -> frozenset[str]:
+    """The books with a commitment-only line: they stay commitment-only for good."""
+    return frozenset(r["strategy"] for r in ledger.decisions(root)
+                     if r.get("kind") == COMMITMENT_ONLY)  # fmt: skip
+
+
+def coin_only_books(root: Path) -> frozenset[str]:
+    """The books whose private decision lines are all coin-only (at least one, no
+    commitment-only line): the only books with a public performance figure."""
+    rows = [r for r in ledger.decisions(root) if "commitment" in r and r.get("kind") != CLOSE]
+    seen = {r["strategy"] for r in rows}
+    return frozenset(seen - {r["strategy"] for r in rows if r.get("kind") == COMMITMENT_ONLY})
 
 
 def close_record(

@@ -128,10 +128,6 @@ wheels = [
 name = "grimstrade"
 version = "0.1.0"
 source = { editable = "." }
-dependencies = [
-    { name = "numpy" },
-    { name = "scipy" },
-]
 
 [package.dev-dependencies]
 dev = [
@@ -142,6 +138,7 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "xlrd" },
 ]
 rl = [
@@ -150,10 +147,6 @@ rl = [
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "numpy", specifier = ">=2.5.4" },
-    { name = "scipy", specifier = ">=1.18.1" },
-]
 
 [package.metadata.requires-dev]
 dev = [
@@ -164,6 +157,7 @@ dev = [
     { name = "pytest", specifier = ">=8.3" },
     { name = "ruff", specifier = "~=0.15.22" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
+    { name = "scipy", specifier = ">=1.18.1" },
     { name = "xlrd", specifier = ">=2.0.1" },
 ]
 rl = [

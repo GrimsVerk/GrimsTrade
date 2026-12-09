@@ -37,6 +37,7 @@ from grimstrade import (
     intraday,
     ledger,
     marketdata,
+    pricesource,
     publish,
     rates,
     reconcile,
@@ -213,8 +214,15 @@ def run(
     through = {s: b[-1].date.isoformat() for s, b in seen.items() if b}
     lines_before = len(ledger.decisions(root))
     records: list[dict[str, Any]] = []  # private mode: this run's full decision records
+    p2: frozenset[str] = frozenset()
+    held_back: frozenset[str] = frozenset()
     if key is not None:  # the earlier private lines' weights, for the replay
         problems += publish.reopen(root, salt_key, history, LIVE, DISCRETE)[1]
+        # The instruments P2 prices, from the source table this run used; a book that reads or
+        # holds one publishes its commitment only, for good (private-publish-4).
+        assert table is not None
+        p2 = pricesource.p2_symbols(table, sources.OPEN_SOURCES, sources.DIVIDEND_TICKERS)
+        held_back = publish.commitment_only_books(root)
     for name, decide in LIVE.items():
         ledger.register_try(root, name, NOTES[name], now)
         previous = ledger.decisions(root, name)
@@ -222,9 +230,13 @@ def run(
             print(f"{name}: no new data since the last decision, skipped")
             continue
         try:
-            weights, reason = decide(seen)
+            if key is None:
+                weights, reason = decide(seen)
+            else:
+                weights, reason, read = pricesource.decide(decide, seen, p2)
             gym.validate(weights)
             if key is not None:
+                p2_priced = name in held_back or pricesource.p2_priced(read, weights, p2)
                 record = publish.decision_record(name, ledger.iso(now), through,
                                                  fingerprint(decide), weights, reason,
                                                  name in DISCRETE)  # fmt: skip
@@ -232,11 +244,15 @@ def run(
             problems.append(f"{name}: {e}")
             print(f"{name}: FAILED {e}", file=sys.stderr)
             continue
-        if key is not None:  # the public line: the commitment, and a discrete book's state
+        if key is not None:  # the public line: the commitment (and a coin-only book's state)
             c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
             ledger.open_records({c: record})
-            kind = "discrete" if name in DISCRETE else "continuous"
-            ledger.write_private_decision(root, now, name, seen, c, kind, record.get("state"),
+            if p2_priced:
+                kind, state = publish.COMMITMENT_ONLY, None
+            else:
+                kind = "discrete" if name in DISCRETE else "continuous"
+                state = record.get("state")
+            ledger.write_private_decision(root, now, name, seen, c, kind, state,
                                           record["code_hash"])  # fmt: skip
             records.append(record)
             print(f"{name}: decided ({kind}; record committed, kept private)")
