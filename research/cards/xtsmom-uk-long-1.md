@@ -144,3 +144,26 @@ open series).
 - Consol callability and conversions after 1888: the yield-priced perpetuity is an approximation.
 - My guess before any number: power above 0.70 on the full span; at step 2, a small positive
   slope with t below the bar (the paper's effect was "modest" in the UK).
+
+## Amendment 1 (2026-12-09, about 23:50 UTC; before any number of this lane, after the lead's review notes on #579)
+
+- **Earlier reads of these series, disclosed.** `insure-1709-1` read own-asset `tsmom12` outcomes
+  on these exact UK share (1709-1866) and consol series; `insure-bonds-1` read consols 1867-1926
+  (own-asset trend, no gates). Neither lined up one asset's past return with the other's later
+  return, but both saw how these series' own past returns relate to their own later returns. The
+  card already controls for the outcome asset's own past 12-month return (and its month-m
+  return); that stays.
+- **Possible prior.** Geczy and Samonov ("215 Years of Global Multi-Asset Momentum: 1800-2014",
+  SSRN 2015; FAJ 2016 as "Two Centuries of Price-Return Momentum") used long country equity and
+  government bond series from 1800. Search summaries describe only own-return and across-asset-class
+  momentum (ranking whole asset classes by their own past return), not a bond-to-equity signal;
+  the full text was not read (SSRN refuses automated reading). Unverified either way, so the record
+  reports, beside the full-span guard, the unseen-part power on **1755-1979** and on **1755-1799**
+  (outcome months to 1799-12: the part no known long-history paper covered). The guard stays on the
+  full span, as the card says.
+- **Values from the publisher's own workbook.** Series values (spliced share index M13, spliced
+  consol yield M10, spliced prime-paper rate and Bank Rate M9) are read from the Bank of England
+  workbook on disk; the cached CSV (a mirror) is only a cross-check, reported as months that
+  differ. The publisher's terms are read and quoted in the record before any number.
+- **R1 reading confirmed by the CoS:** pooled IR = the direct per-period (annualised) Sharpe of the
+  implied portfolio; both readings simulated; the guard uses the lower power.
