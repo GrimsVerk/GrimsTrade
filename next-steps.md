@@ -3382,6 +3382,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: R117 and W115 (z-within-country designs) on the per-calendar adapter (`tallyr114.Rescaled`), one yardstick for the R114 / R117 pair; R117 sets the J3 minimum.
   - tally-10-joint: include R114 in the joint simulation (under a joint null it is no longer dominated by a minimum).
 
+- IN PROGRESS 2026-12-09 tally-calendar-adapters: R117 and W115 on tally-r114's per-calendar adapter, recompute tally-9 readings (note row, no gate); branch tally-calendar-adapters
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
