@@ -9,8 +9,6 @@ import common as c
 import harness
 import timing
 
-from grimstrade import data
-
 IDEA = "month-end-liquidity"
 SPLIT = date(2014, 1, 1)  # the paper's sample ends December 2013
 _calendar: dict[str, list[date]] = {}
@@ -19,7 +17,7 @@ _calendar: dict[str, list[date]] = {}
 def calendar(sym: str) -> list[date]:
     """All trading dates of the symbol, including future ones: dates only, known in advance."""
     if sym not in _calendar:
-        _calendar[sym] = [b.date for b in data.load(harness.RESEARCH, sym, harness.UNIVERSE)]
+        _calendar[sym] = [b.date for b in harness.load_raw(sym)]
     return _calendar[sym]
 
 

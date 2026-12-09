@@ -837,6 +837,49 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
+  The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
+  vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
+  needed), and wide-20 filtered the idea on F1 (waiver not retroactive). For the lead: rule on F1; drop
+  `demography-xc` from the queue unless a longer open age panel turns up (HMD needs an account).
+- DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
+  statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
+  the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
+  0.89 (twice impossible). Follow-ups for the lead: re-open only by a new-mechanism counting call; guards built on
+  gate-power-2 alone miss R106 (no row there); invest-rate-xc's card must list all of W48's earlier gates.
+- DONE summary-31 (PR #513, branch summary-31): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 128 gates /
+  ten kill-only passes, all ten killed (W123 new, killed by R123); matches the brief, no difference. gate-null.md: "Count
+  after summary-31" (bar 0.10/148 = 0.00068, z 3.20) and verdict rows for W123, R123. SUMMARY: verdicts of 2026-12-09
+  (W123/R123, gate-power-2, tally-7/8 with the equity IR as headline, re-test rule, ETF open-source finding); INDEX rows
+  for ten records (its header counts were one row behind since summary-30: corrected to 360); guide counts; register
+  re-run 5,865 tries, N 1,761 / N_eff 798 / z 4.84 unchanged; #514 (trilemma-shock-xc-1, stopped, no statistic) folded.
+  - For the lead: the re-test rule (CoS-confirmed) is in SUMMARY and gate-null.md but not in docs/DECISIONS.md; add it
+    there if it should bind cards. The audit still lists W117's frozen "EI1 (...)" tries row as unparsed (by design).
+- DONE invest-rate-xc-1 (PR #512; `research/invest-rate-xc-1.md`): Cochrane (1991) investment-return link on the
+  JST panel (16 countries, 1,585 rows, 1880-2020; trailing-demeaned iy, outcome year t+2, country and year effects,
+  DK t). Power guard passed on the card before any number (0.83 at IR 0.30 vs W48's best 18.8%). FAIL: b < 0 but
+  t -1.31, calendar rank 5 of 41, shared-phase percentile 17. +1 gate under W48's mechanism: gate W125 (card label W-new; number given by
+  the lead). No follow-ups; do not redo.
+- DONE 2026-12-09 data-paths-2 (engineering, no statistic, no card, no tries row; PR #511;
+  record `research/data-paths-2.md`): every research reader of the gitignored `research/data/`
+  now reads through the harness: 13 libs on the P0 bars (`harness.bar_path`/`find_bar`/`load_raw`;
+  the record's eight plus `fastcap1`, `cash_interest`, `eu8`, `idea_month_end_liquidity`,
+  `wide1`) and 6 on older open downloads (`harness.held_data`, new `[research_data] held_dir`).
+  Loader outputs and offline module re-runs byte-identical before/after. The eleven in-place P0
+  folders (232 files, 146 MB) added to `<cache root>/p0-held/manifest.jsonl` as "held in place".
+  `tests/test_no_research_data_reads.py` freezes the remaining writers/own-output users.
+  - LEAD: 86 older downloads (29 MB: kp, HURDAT2, ONI, NY Fed operations, stablecoin supply,
+    page views) exist only in five old lane worktrees' `research/data/` (list with sha256 in the
+    record): copy to `<cache root>/research-data-held/<date>/` and set `[research_data] held_dir`,
+    or keep those worktrees.
+- DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
+  mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
+  (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
+  1 invest-rate-xc (JST iy, W48's; 0.77 at IR 0.3), 2 trilemma-shock-xc (JST instrument; sign to fix; 0.77),
+  3 noncore-xc (W99's; 0.44), 4 policy-rate-xc (BIS, fed-hiking's; 0.36), 5-7 bond-supply-xc, crisis-premium-xc,
+  oil-diffusion-xc (0.05-0.15). Follow-ups: lead rules condition 3 and each counting; BIS full policy-rate
+  fetch (about 40 banks) would roughly double rank 4's N_eff. No gate, one note row.
+
 - DONE register-redact-2 (runner + register tooling + guard test, PR #507; `research/register-redact-2.md`,
   DECISIONS 2026-12-09): stage 2 of `ledger.REDACTED_KEYS` (hashes only, `src/grimstrade/redactions.py`): 63
   keys on 65 register rows that match a private guard name case-insensitively (62 in `paper-trail`'s research
@@ -879,6 +922,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   rank 24/41, 7,238 sessions. Bridge: W123's own span at the new floor t -2.38, so the years, not the floor, make the
   gap. +1 gate under W123's mechanism, no mechanism; R123 row in gate-null.md, no count section. Follow-ups: none
   (W123's DEEPER items lose their purpose).
+
+- DONE tally-8 (PR #505; `research/tally-8.md`): catch-up tally. R106, R111, R117, W121 enter the equity family (R114
+  dropped at the check by the card's rank-side rule; W99-W111, R99, W123 / R123 single-market; no pass left). Every equity
+  headline moves by more than 10%: common r without W41 0.61% -> 0.35% (0.43% without R111's one-month outcome), J3 0.79% ->
+  0.51%, equity IR 0.256 -> 0.223, with additions 0.220 -> 0.193; bond unchanged. No gate row, no count change; SUMMARY
+  wording proposed in the record (lead decides).
+  - Follow-ups: DEEPER horizon-matched common r (r per year, so R111 / W41 enter like one-year gates); WIDER cross-calendar
+    check E (monthly vs quarterly / annual doses); an R114 adapter that re-scales per calendar.
+
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
   SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes

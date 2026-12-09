@@ -2,6 +2,14 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
+  summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
+  re-tested only if its card shows, computed and pushed before any outcome number (commit order
+  proves it), analytic power at IR 0.30 of at least 0.70 and at least twice the best earlier gate
+  of that mechanism at the same IR — every earlier gate, not only those in gate-power-2's table.
+  The re-test counts as +1 gate in N whatever it finds; a pass is only a kill-only pass and needs
+  its own replication on untouched data. First use: trilemma-shock-xc-1 (#514) stopped at step 1,
+  because W106's replication R106 already had 0.89 at IR 0.30 against its 0.80.
 - 2026-12-09 (lane `register-redact-2`, CoS ruling 02:58 UTC, extends the entry below): **stage 2
   lists every research key that matches a guard name of the private registry, matched without
   regard to case, and the guard checks research rows the same way, wherever they sit.** Stage 2 of

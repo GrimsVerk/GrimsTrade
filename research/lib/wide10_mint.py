@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402
 import wide10_events as ev  # noqa: E402
 
-FILE = harness.DATA / "stablecoins" / "all.json"
+FILE = harness.held_data("stablecoins/all.json")
 OUT = Path(__file__).resolve().parents[1] / "results" / "stablecoin-mint.md"
 DRY = bool(os.environ.get("DRY"))
 GATE = (date(2018, 4, 6), date(2025, 10, 31))

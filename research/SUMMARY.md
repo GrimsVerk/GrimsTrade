@@ -1,4 +1,4 @@
-# Research summary (2026-11-25/26, night 6; updated 2026-12-08)
+# Research summary (2026-11-25/26, night 6; updated 2026-12-09)
 
 Every research record in one plain-language table, by theme: [`INDEX.md`](INDEX.md).
 
@@ -229,7 +229,7 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,853 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,865 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
@@ -280,9 +280,11 @@ listed under "Still open".
   consumer surveys passed kill-only (W114 consumer, W117 industry): **W114 and W117 were one
   survey-confidence signal; both were killed by their replications (R114, R117)** (#480, #491),
   and Japan's TANKAN survey in the same design failed (W122, #492); the word tone of the Fed's
-  Beige Book failed too (W124, #497). Low power is the honest caveat for the daily FOMC designs (#418).
-- **Borrowed ideas: 147 mechanisms counted, 30 tested by a strategy, none passed; 126 gates,
-  nine kill-only passes, all nine killed by their own replication** (many gates can only kill an idea, never
+  Beige Book failed too (W124, #497). Daily newspaper pessimism (a fixed negative-word share of
+  financial articles, word counts only) before the next session's US market passed kill-only on
+  1927-1936 (W123, #495) and failed on 1936-1963 (R123, #504): dead. Low power is the honest caveat for the daily FOMC designs (#418).
+- **Borrowed ideas: 148 mechanisms counted, 30 tested by a strategy, none passed; 128 gates,
+  ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
   -0.19, rank 21; #188), W36 `grid-load-premium` (t -2.31, rank 1 of 41 on the US market
@@ -306,8 +308,21 @@ listed under "Still open".
   percentile of a null that redraws all countries together; #461, #482), one signal, as their
   doses correlate +0.65 (#487); R114 on 16 other European countries t -2.10, rank 1, but only
   at the 5.8th percentile of the joint null (#480), and R117 on the same countries t -2.02, rank
-  15 (#491). The first seven passes in 126 gates, each at a rank p near 0.024, are about what
-  chance gives; W114 and W117 were one signal; replication caught every one. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  15 (#491); and W123 `news-pessimism-day` (daily newspaper pessimism before the next session's
+  US market, 1927-1936: NW t -2.11, rank 2 of 41; #495); R123 on 1936-1963 t +0.07, rank 24
+  (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
+  0.05) are about what chance gives in 128 gates; W114 and W117 were one signal; replication
+  caught every one.
+  **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc): of 83
+  gates re-run with planted effects, the median had 46% power at a partial R^2 of 1% (an upper
+  bound), and 33 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
+  median gate had about 20% power at a realistic live IR of 0.15 and 38% at the in-sample paper
+  size of 0.30. So the record is good evidence against large effects and weak evidence against
+  small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
+  the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
+  confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
+  at IR 0.30 of at least 0.70 and at least twice its best earlier gate's; +1 gate in N whatever
+  it finds; a pass is only kill-only and needs its own replication. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -398,7 +413,19 @@ listed under "Still open".
   about 1.7% (1.6-1.8%)** (joint 1.73%, band 1.60-1.84%, zero-fill 1.75%; without W41 the
   equity figure is 0.64%), **equity IR about 0.26** (0.265), **bond IR about 0.38 with W74
   (tally-5, #392), 0.40 without**; robust-map ranges equity 0.261-0.275, bond 0.396-0.422. The
-  values quoted above this correction are the mirror-side history. A common IR is gross, in sample, and gives
+  values quoted above this correction are the mirror-side history. **Update (tally-7, #490, and
+  tally-8, #505, 2026-12-08/09; post hoc by construction):** tally-7 added W115 and R106b (no
+  headline moved by more than 10%); tally-8 added four well-powered panel fails (R106, R111,
+  R117, W121; R114 dropped at the check by the card's rank-side rule), and every equity headline
+  moves by more than 10%. **The like-for-like headline, the equity IR (every horizon on one
+  yearly scale), is now about 0.22 (0.223; was 0.26), with tally-5's additions about 0.19
+  (0.193; was 0.22); bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40 without).** Beside it,
+  for comparison: the equity common r without W41 (post hoc) about 0.35% (was 0.61%; 0.43% also
+  without R111's one-month outcome, post hoc too), and tally-2's eight with the one-year panel
+  fails (J3) about 0.51-0.57% (was 0.79-0.93%). Almost all of the move comes from W121 (18
+  countries, 47 years) and R111 (19 countries, monthly), each with about 85% power at r 1%; no
+  single gate carries the IR readings (leave one out). No kill-only pass remains in the equity
+  family. A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
@@ -493,26 +520,134 @@ listed under "Still open".
   new), W117 `ec-industry` (#482, W114's mechanism) with R117 (#491), W118 (W83's design
   outside the US, #475, W83's mechanism), W120 `fed-record-tone` (#478, W105's mechanism) and
   W121 `partisan-xc` (#493, new), W122 `tankan-xc` (#492, W114's mechanism), R114 (#480) and
-  W124 `beige-book-tone` (#497, new);
+  W124 `beige-book-tone` (#497, new); that night W123 `news-pessimism-day` (#495, new) with R123
+  (#504);
   each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
-  but W53, W73, W99, W111, W114 and W117 failed at the gate. W119 is held for fraud-revelation-1
-  (#477, not merged). W42 and W52 are
+  but W53, W73, W99, W111, W114, W117 and W123 failed at the gate. W119 is held for
+  fraud-revelation-1 (#477, not merged). W42 and W52 are
   unused (wide-34 left W60 unused; wide-35 then took the id), W67 (wide-40 ran no gate), W92
   (wide-56 returned it) and W94 (wide-57 returned it).
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 147 = 0.00068 (`gate-null.md`: "Count after summary-30", recounted with
-  `research/lib/ledgerconsistency1.py`, #466; it supersedes "Current counts (recount-1)", #429,
-  and "Count after R111", #428).
+  test: p < 0.10 / 148 = 0.00068 (`gate-null.md`: "Count after summary-31", recounted with
+  `research/lib/ledgerconsistency1.py`, #466, #506; it supersedes "Count after summary-30",
+  "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
   tested by a strategy. wide-57 (#370) closed one direction: methods from other sciences
   applied to the book's own prices (each is a transform of the asset's own price, and each
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-09 (desktop lead, night, #485-#510)
+
+In plain words: one new idea was tested and died. Daily newspaper pessimism (the share of
+negative words in financial articles, counted with a fixed published word list, no language
+model) came before a lower US market the next session in 1927-1936, just enough for a kill-only
+pass (W123), and did nothing in 1936-1963 (R123): dead. Two method lanes changed how the record
+reads, not what it says. A per-gate power table found that most gates could see only large
+effects, so "nothing passed" is strong evidence against large effects and weak evidence against
+small ones. The family tallies took four well-powered failed country panels and tightened: the
+equity effect that the run of fails still allows is about 0.22 in information-ratio terms (was
+0.26). A rule now says when a dead mechanism may be tested again. For the runner's ETFs no open
+daily price source exists.
+
+The desktop lead merged eleven PRs after summary-30 (#494): #485, #489, #495, #501, #504-#506,
+#508-#510 and #514; tally-7 (#490), #498 and #500 merged during summary-30's review and are folded here
+(guards-2, #496, was folded there). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` in "Count after summary-31" (`gate-null.md`): 148
+mechanisms, 30 tested by a strategy, none passed; 128 gates; ten kill-only passes, all ten killed
+by their replications; family bar p < 0.10 / 148 = 0.00068 (mechanism-bar z 3.20).** W123 and
+R123 landed without count sections; summary-31 counts them and appends their verdict-table rows.
+**Pick bar unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-31: 5,865
+distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
+
+### Gates and replications (W123 passed kill-only, then died)
+
+- **news-pessimism-day-1 (#495): W123 `news-pessimism-day` passes kill-only.** Tetlock's (2007)
+  daily channel on old newspapers: the share of negative words (a published general-purpose
+  dictionary, P20) in keyword-filtered financial articles of the open American Stories corpus,
+  against its own previous 250 sessions, before the next session's US market return (Ken French's daily series),
+  controlling for the last five returns: b -8.15 bp per SD, NW t -2.11, rank 2 of 41
+  earlier-dose calendars, 2,525 sessions 1927-1936 (the card's frozen floor of articles a day
+  leaves no later sessions). Fragile from the start: t just past -2, rank exactly 2, one placebo
+  stronger (-2.54), the score loads heavily on the last five returns, and there is no reversal
+  afterwards. Lead's call: a new mechanism, daily news-tone price pressure (not W34's monthly
+  single-word panic share).
+- **news-pessimism-rep-1 (#504): R123 kills it.** W123's design frozen on the sessions after its
+  last row, 1936-05 to 1963, same counts and word list, only the article floor changed (fixed
+  from counts alone): b +0.07 bp per SD, NW t +0.07, rank 24 of 41, 7,238 sessions. W123's own
+  span at the new floor gives t -2.38, so the years, not the floor, make the gap. One gate under
+  W123's mechanism.
+
+### Methods (descriptive, post hoc; nothing re-scored)
+
+- **gate-power-2 (#489): most gates could see only large effects.** The per-gate power table
+  that `research/gate-power.md` had planned, finished for 83 of 116 gate ids (the other 33 use
+  their own statistic or could not be rebuilt; each reason listed): planted effects of the
+  gate's own dose on its own outcome, 1,000 draws each, the gate's own shifted calendars. Median
+  power (rule (b), an upper bound on each gate's own rule) 46% at a partial R^2 of 1%, 92% at
+  4%; 39 gates "realistic" (at least 50% at 1%), 33 "large only" (under 80% even at 4%).
+  Read on an information-ratio scale (post hoc, not the card's yardstick), the median gate had
+  about 20% power at a realistic live IR of 0.15 (only W35 had 50%) and 38% at the in-sample
+  paper size of 0.30. The tally rule (rule (d)) gives a median 32% at r 1%. Seven kill-only
+  passes among these 83 is near what size alone gives (about 4). Reading (post hoc): the record
+  rules out large effects and says little about small ones; about 40% of the gates could not
+  even see an effect of in-sample paper size. Sparse event doses (W40, W41, W18) look powerful
+  only because a small R^2 on very many rows is a huge per-event effect.
+- **tally-7 (#490) and tally-8 (#505): the family tallies tighten.** tally-7 added W115 and
+  R106b to the equity family (no headline moved by more than 10%). tally-8 added R106, R111, R117
+  and W121 (R114 dropped at the check by the card's rank-side rule; the US-only gates W99-W111,
+  W123 and R123 stay out by the rules). **The like-for-like headline, the equity IR, is now
+  about 0.22 (0.223; was 0.26), 0.19 (0.193) with tally-5's additions; bond unchanged (about
+  1.7%, IR 0.38 with W74 / 0.40 without).** Beside it, for comparison: the equity common r
+  without W41 about 0.35% (post hoc; was 0.61%), 0.43% also without R111 (post hoc too: R111's
+  outcome is one month, so its r means a far larger yearly effect); J3 about 0.51-0.57% (was
+  0.79-0.93%). W121 and R111, each with about 85% power at r 1%, make almost all of the move; no
+  single gate carries the IR readings. No kill-only pass remains in the equity family.
+- **ideas-triage-3 (#510) and the re-test rule.** No ready candidate with a new mechanism was
+  found; seven ready ones all fall under dead mechanisms (best: an investment-rate panel and
+  trilemma policy shocks on the JST database, about 77% power at IR 0.30). **Re-test rule
+  (lead's, confirmed by the CoS): a dead mechanism may be re-tested only if the card shows,
+  computed and pushed before any outcome, power at IR 0.30 of at least 0.70 and at least twice
+  its best earlier gate's; it adds one gate to N whatever it finds, and a pass is only kill-only
+  and needs its own replication** (full wording, incl. every earlier gate at the same IR and
+  replication on untouched data: `docs/DECISIONS.md`, 2026-12-09). The first candidate under it, **trilemma-shock-xc-1 (#514),
+  stopped at step 1 with no statistic**: the paper's sign puts it under W106's mechanism, and
+  W106's own JST replication R106 already had more power (0.89 at IR 0.30 against this test's
+  0.80), so "twice the best earlier gate" cannot be met. No card, no gate, counts unchanged.
+
+### Data for the runner (no test, counts unchanged)
+
+- **etf-open-alternatives-1 (#508, copy of #503; #509 fixed its snapshot pins): there is no open
+  daily source for the ETF books** (SPY, QQQ and GLD: issuers, exchanges, index providers and
+  the gold benchmark are licensed, non-open or refuse agents; TLT alone has an open proxy, the
+  Treasury 20-year par yield, and no book holds TLT alone). So private mode with P2 stays the
+  route. An optional lagged "open shadow" set of books on open data is sketched, no card and no
+  code (`research/open-shadow-sketch.md`); see `research/etf-open-alternatives-1.md`.
+
+### Records, tools and rule changes
+
+- **trail-privacy-1 (#485) and register-redact-1 (#501):** the one sanctioned non-append on
+  `paper-trail` (the runner replaces eight personal keys by hash ids once, logged in
+  `ledger/corrections.jsonl`), and hash-listed redaction of research keys in the record and the
+  register; N, N_eff and the pick bar unchanged (`docs/DECISIONS.md`, 2026-12-08).
+- **ledger-consistency-2 (#506):** the recount reads a gate id from a card label's parenthesis
+  ("PX1 (W121, ..."), counts "kill-only PASS" table rows, and a test fails on new gate rows
+  without an id; the convention is in `research/protocol.md` ("Counting tries").
+- **fix-tankan-card-name (#498) and fix-live-universe-p0 (#500):** a P-id in place of a source
+  name on the TANKAN card; the live-universe test treats the held P0 copy's error like the other
+  local-cache errors.
+
+### Lessons
+
+- **A fail is only as informative as the gate's power.** "No gate passed" reads better as "no
+  idea showed a large effect" than as "no idea is real" (gate-power-2; a post hoc reading).
+- **Two well-powered gates can move a tally more than ten weak ones** (tally-8: W121 and R111).
+- **A borderline daily pass on one decade is a weak lead** (W123: t -2.11, rank 2, one era).
 
 ## Verdicts of 2026-12-08 (desktop lead, evening, #450-#497)
 
@@ -2475,12 +2610,11 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-08, after #497): this summary (summary-30, #494);
-  gates W119 `fraud-revelation` (#477) and W123 news pessimism (#495);
-  methods gate-power-2 (#489) and tally-7 (#490); engineering #467, #483 and #485.
-  #337-#493, #496 and #497 are merged and folded,
-  except #398, #427, #435, #442 and #464 (closed unmerged; their one-commit copies #430, #444,
-  #439, #445 and #465 are folded).
+- Open at the time of writing (2026-12-09, after #514): this summary (summary-31, #513); gates
+  W119 `fraud-revelation` (#477) and `invest-rate-xc-1` (#512); engineering #467, #483, #499,
+  #502, #507 and #511. #337-#510 and #514 are merged and folded, except
+  #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
+  #439, #445, #465 and #508 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
@@ -2518,7 +2652,12 @@ live code versions (#166).
   crisis-calendar null for the P1 bonds (p1-joint-null-1, optional), the eight libraries that
   still read the old bars directly and a P0 entry in the private registry (p0-held-copy-1),
   "tries logged, of any kind" in the daily reports (ledger-consistency-1), exact release days of
-  the CFO Survey 2014-2019 (cfo-survey-1, a dating audit only). Done or dropped this run: the
+  the CFO Survey 2014-2019 (cfo-survey-1, a dating audit only); added by summary-31: a
+  horizon-matched common r, a cross-calendar check E and an R114 adapter that re-scales per
+  calendar (tally-8); adapters for the 19 own-statistic gates and the two-way W64 / R64, and a
+  card line stating power at IR 0.15 and 0.30 (gate-power-2); browser items for an open gold
+  series and an issuer's terms (etf-open-alternatives-1). Done or dropped this run: R123 (W123
+  dead), the catch-up tally (tally-8); the
   joint-resampling null for the P1 bonds (#456), W100's H.8 cell (#454), the EC confidence
   gate (#461), the TANKAN fetch (#463), the Record of Policy Actions calendar (#460), the Lisbon
   coverage audit (parked, #450), `jkp-bar-1` (#458); R99 (W99
@@ -2559,7 +2698,9 @@ each kept in `next-steps.md` with its full text. Done this run: P9 out and the b
 the Treasury with H.15 as fallback (#395); the P8 exit and re-sourcing (#406, #414); the
 distribution check wired in as a warning plus the TLT 2026-12-01 repair (#403); `own_vol_70`'s
 fixed-70% stretch labelled (#396); the dormant P2 path (#430) and the private record mode with the
-market data off GitHub (#444); the guard test against downloaded data in the repo (#425). Data rules: the owner's rulings
+market data off GitHub (#444); the guard test against downloaded data in the repo (#425). For
+the runner's ETFs no open daily source exists (#508, `research/etf-open-alternatives-1.md`), so
+private mode with P2 stays the route. Data rules: the owner's rulings
 of 2026-12-07 (P1 usable for non-commercial research with raw files never committed; a project
 contact kept in the private folder for hosts that require one; sites that refuse scripts
 fetched by the CoS browser agent where the terms allow) and of 2026-12-08 (never delete

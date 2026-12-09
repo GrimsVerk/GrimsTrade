@@ -23,7 +23,7 @@ import harness  # noqa: E402
 import wide6_rules as r6  # noqa: E402
 import wide8_events as ev  # noqa: E402
 
-HURDAT = harness.DATA / "hurdat" / "hurdat2-1851-2025-092326.txt"
+HURDAT = harness.held_data("hurdat/hurdat2-1851-2025-092326.txt")
 OUT = Path(__file__).resolve().parents[1] / "results" / "cat-claims.md"
 DRY = bool(os.environ.get("DRY"))
 FIRST = date(2002, 8, 1)
