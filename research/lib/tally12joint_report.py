@@ -638,8 +638,8 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
                                              for a, x in v.items()))  # fmt: skip
     if not js["bounded_cuts_A"]:
         L.append(
-            "- none: no pair of passed part-A edges is such a minimal cut; the end rule is "
-            "the only cut computed."
+            "- none: no pair of passed part-A edges is such a minimal cut (a single edge, "
+            "R111-R117 or R114-R111, already is one; single cuts not read here, see the record)."
         )
     L.append("")
     for key, lab, ir in (("loo", "HM common r without W41", False),
