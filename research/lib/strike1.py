@@ -141,7 +141,7 @@ def residualise(d: Mapping[int, float], z: Mapping[int, float]) -> dict[int, flo
     return {m: float(v) for m, v in zip(ms, r, strict=True)}
 
 
-def parse_unrate(text: str) -> dict[int, float]:
+def parse_unemp(text: str) -> dict[int, float]:
     out = {}
     for o in json.loads(text)["observations"]:
         if o["value"] not in (".", ""):
@@ -201,7 +201,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"7. annual step dose, rows 1966-09 .. 2025-08: "
         f"{cell(g, build(mkt, daily, spec_l), dose=annual_dose(idle_a), spec=spec_l)}"
     )
-    gap = gap_series(parse_unrate(p8_guard(root / UNEMPLOYMENT).read_text()))
+    gap = gap_series(parse_unemp(p8_guard(root / UNEMPLOYMENT).read_text()))
     c.append(f"8. residual on the unemployment gap: {cell(g, dose=residualise(d, gap))}")
 
     out = ["# W108 `strike-idleness` (strike-idleness-1; card research/cards/strike-idleness-1.md)",

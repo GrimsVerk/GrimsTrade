@@ -25,7 +25,7 @@ gate, no try row, nothing re-run or re-scored: **counts unchanged**. No cache fi
   `macro.py`'s market series (H.15 rates and P8's two spreads, H.10 broad dollar, H.4.1, EIA
   oil; also read through `macro.market_records` by usd-1, `breadth_screen`, `multisignal_ic`,
   `wide1_yields`, `idea_yt`), `parkedgates1._read` (W33, R32 and the
-  gate-null-2/6 re-scores that call it), `combo2_longrun.dgs10`, `invest1` (CPI, H.15 RIFLGFCY10_N.B), and the
+  gate-null-2/6 re-scores that call it), `combo2_longrun.ust10y`, `invest1` (CPI, H.15 RIFLGFCY10_N.B), and the
   lane readers of wide-35, wide-58, wide-59, wide-60 (`p8sub.read_copy`). Three gates' inputs are
   **identical** from the new sources: W33 (4,792 values), R32 (3,422), and the pooled-2 bond and
   FX specs (578,188 values) every pooled-2 rule test reads. The one input difference in a shared
@@ -242,7 +242,7 @@ value (leaves = values and keys compared):
 | `read_copy` wide-59/<P8>/2026-12-07/Census NRC permits total SAAR.csv (parsed) | 1604 | 0 | 0 |
 | `read_copy` wide-58/<P8>/<P8>-PRS85006173.csv (parsed) | 638 | 0 | 0 |
 | `macro.market_records`, every id in COPY_LAST p8-api | 965104 | 5 | 0.1 |
-| `combo2_longrun.dgs10()` | 1558 | 0 | 0 |
+| `combo2_longrun.ust10y()` | 1558 | 0 | 0 |
 
 - **W33** (margin-susceptibles, Z.1 only), **R32** (H.15 RIFLGFCY10_N.B month-end and BLS CUSR0000SAF1 as R32 parses
   them) and **pooled-2** (`load_bonds`, `load_fx_daily`: the US bond and G10 FX specs every
