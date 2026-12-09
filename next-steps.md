@@ -859,7 +859,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
     archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
     WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
-- IN PROGRESS 2026-12-09 restricted-audit-2: widen the permanent P8 open-audit hook to P0, P2 and other reproduction-only/never-read sources; branch restricted-audit-2
+- DONE restricted-audit-2 (PR #558; `research/restricted-audit-2.md`): the open-audit hook `research/lib/p8audit.py`
+  now also refuses P0 paths (unless `GRIMSTRADE_P0_REPRODUCE` names W1-W111, R1-R111 or a held-version lane), P2 rows,
+  the private ledger, the P2-built table and the key files (no flag), one origin table. Full suite, real cache root,
+  flags unset: 0 refusals under main's hook and under the widened one (after `combo2_cash` stopped reading P0 at import).
+  W27/W28, W20, W25 reproduce byte-identically behind the flag. Counts unchanged.
+  - Lead/CoS decides: P10 is not covered (no reproduction-only ruling, no list of allowed records); once ruled, one
+    `ORIGINS` line and a flag. Lane-common wording for the widened hook: record, last section.
 - DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);

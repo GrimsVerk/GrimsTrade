@@ -19,7 +19,15 @@
   rescores of W20 and W25 re-run under the hook from a fresh worktree with the flag and rewrite
   their committed result files byte-identically; without the flag W27's run stops at its first
   bar read.
-- **No false refusals**: FULLSUITE
+- **No false refusals after one fix**: the full suite with the real cache root and every flag
+  unset gives 0 refusals under main's hook (3075 passed) and, after the fix below, 0 under the
+  widened hook (3088 passed: main's tests plus the 13 new ones). The first widened run found one
+  true positive: importing `combo2_cash` (and `combo2_cofall` through it) read the held P0 bill
+  rates at import, so the import-all test refused two `<P0 held copy>` opens. The module now
+  reads them on first use (`combo2_cash.rates()`, cached; same call, same arguments, so combo-2's
+  numbers cannot change); nothing else in the suite touched a restricted path.
+- **P10 is not covered and needs a ruling**: no public custody record makes it reproduction-only
+  or lists the records allowed to read it; it is left out until the CoS rules (section below).
 - The daily runner and the desktop jobs are untouched and never load the hook (nothing under
   `src/` imports research code; tested since #551). The desktop's ledger job is the only code that
   reads P2 rows from disk; it is plain code and needs no flag, so there is no gap to document on
@@ -88,7 +96,26 @@ Fresh detached worktree of this branch (9d5aa60d), local.toml with the cache roo
 
 ## Full suite under the widened hook, real cache root, flags unset
 
-FULLSUITE_DETAIL
+One pytest process at a time (`uv run pytest -q -p no:cacheprovider`, no `-n`, BLAS threads 2),
+base = a detached worktree of main 24681687 (main's P8-only hook), wide = this branch merged with
+the same main. Wall times are noisy: other lanes shared the machine.
+
+| Run | Code | Result | Refusals | Wall time |
+|---|---|---|---|---|
+| base1 | main | 3075 passed, 7 xfailed | 0 | 274 s |
+| wide1 | branch before the combo-2 fix | 1 failed (import-all test: 2 `<P0 held copy>` refusals in `combo2_cash`, `combo2_cofall`), 3087 passed | 2 | 274 s |
+| base2 | main | 3075 passed, 7 xfailed | 0 | 265 s |
+| wide2 | branch a0e8623a | 3088 passed, 7 xfailed | 0 | 305 s |
+| wide3 | branch a0e8623a | 3088 passed, 7 xfailed | 0 | 552 s (machine under load) |
+
+Counted with a scratch plugin that wraps the hook's `check` (counts by origin only, prints no
+path; not committed): the whole suite makes 615 opens or listings under watched paths, 522 of
+them of open origin; the other 93 (P0 48, P8 36, P2 7, keys 2) all come from the hook's own
+tests (`tests/test_restricted_audit.py`, `tests/test_p8audit.py`: synthetic roots, expected
+refusals and flagged reproductions). Without those two files: 509 watched opens, all of open
+origin, 0 P0, 0 P2, 0 P8, 0 key files (p8-audit-ci counted the same 509 cache-root opens). The
+import-all subprocess is checked by its own exit code (0 refusals since the fix). The hook adds
+no cost visible above the noise.
 
 ## Wording for lane-common (for the lead)
 
@@ -109,5 +136,7 @@ FULLSUITE_DETAIL
 - `tests/test_restricted_audit.py` (new, offline): P0 paths and listings with and without the
   flag, manifest in-place folders, P2 paths refused whatever the flags, a swallowed P2 refusal,
   key files, old lane bar folders, the table, a lane run.
+- `research/lib/combo2_cash.py`, `combo2_cofall.py`: the bill rates are read on first use, not at
+  import (the one refusal the full suite found).
 - `tests/conftest.py`, `tests/test_p8audit.py`, `tests/test_live_universe.py`: wording, the
   lane-run summary line, the import-all check unsets the P0 flag too.
