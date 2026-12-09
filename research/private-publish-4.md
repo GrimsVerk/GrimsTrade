@@ -123,7 +123,35 @@ book has a label, a band or a dash.
 
 ## Checks
 
-(filled in below as they finish)
+**Public mode byte-identical to main.** Fresh local clones of `paper-trail` (no network), fixed
+clock 2026-12-09T04:00Z, every request refused locally and logged, the three secrets and
+`GITHUB_SHA` unset, `origin/main`'s research export as `repo` for both; code `origin/main`
+(5ccd26e7) vs this branch after merging it (01799edb; later commits touch tests and text only).
+1. On the tip (afa9f9a2, "Daily run 2026-12-08T07:50Z"): the working tree after the run, stdout,
+   stderr and the problem lines byte-identical; the 20 requests identical except Yahoo's
+   `period2` (the wall clock).
+2. Decisions exercised: the clone one run back (6cef9cbe, 2026-12-07), the new bars served from
+   the tip's stored files (a local stand-in for `sources.fetch_from`), other requests refused:
+   12 decisions written; the tree (14 files changed by the run: bars, decisions, state, sources
+   log, reports, problems, corrections, research tries), stdout, stderr, problems and the 18
+   requests (wall clock aside) byte-identical.
+
+**Private-mode dry run with dummy keys** on the same one-run-back clone (fake key, the tests'
+placeholder host, the test salt, the tip's bars served locally, every request refused): 12
+private lines, `buy_hold_btc` `discrete` `BTC 1/1`, `crypto_mean_reversion` `discrete` `cash`,
+the other ten `commitment-only` with no label; the split put every downloaded file back and
+`publish.guard` passed; every changed public file passed the leak tests' allowlist (which now also
+covers the runner's research-tries lines and its privacy-id migration line, both written in
+either mode and holding nothing from the run's prices); the summary has no figure yet (the record
+began on 2026-11-11, so no complete month); the problem lines are generic (the refused
+distributions and rates). The private-mode leak tests pass offline: `test_private_publish`,
+`test_private_record`, `test_private_weights`, `test_private_logs`, `test_publish`,
+`test_marketdata` (loopback up), `test_no_downloaded_data`, `test_rulekind`, `test_pricesource`,
+`test_leak_lp`.
+
+**Full suite** in four shards without `-n`, offline, loopback up: before the merge (000429e6)
+2,752 passed, 2 skipped, 7 xfailed, 0 failed; after merging main (9801e380): 2,784 passed, 2 skipped, 7 xfailed, 1 failed (`test_cache_picks`, on a research file main had just broken and fixed in its next commit); after merging that (708e2e46) the failing file, main's new test files and every private-mode test file pass again (138 + 12 passed, 1 skipped, 3 xfailed). ruff, ruff format and mypy
+(strict, `src` and `tests`) clean.
 
 ## Not built / follow-ups
 
