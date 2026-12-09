@@ -65,7 +65,7 @@ saw; the lead accepted this for W38, W39, W69 and R106, and it holds here too. T
 - Countries: every JST country with `iy`, equity returns, bill rates and `eq_dp`: **AUS BEL CHE
   DEU DNK ESP FIN FRA GBR ITA JPN NLD NOR PRT SWE USA (16)**; R6 has no Canadian or Irish
   returns (as R106 found).
-- No P0-P19 file, no FRED-origin file, no Yahoo request.
+- No P0-P19 file, no P8-origin file, no Yahoo request.
 
 ## IX1 design
 

@@ -23,22 +23,19 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
    Without `local.toml` or that table (CI) the check skips and says why. Commit messages and branch
    names are out of reach of a tree test (the push hook covers those).
 
-   The research rows are matched without regard to case (register-redact-2): `paper-trail`'s record
-   keeps every research key in lower case, so a name written in capitals in a row reaches it in
-   lower case. Every research key the record would take from the tree (`ledger.tree_research_keys`:
-   rows of `research/tries.md` and of the register, ideas of `research/ideas.md`) is checked with
-   every name folded, wherever the row sits; a key listed in `ledger.REDACTED_KEYS` is skipped,
-   since the record keeps only its opaque id. The two logs are checked line by line the same way;
-   other files keep the case rule of the registry's `case_words` (folded there, those words also
-   hit plain lower-case words of ordinary text).
-
-   Research keys match names as substrings (register-redact-3; names-pass-4's matcher, CoS
-   2026-12-09): every name of the `[guard]` table and every registry host, in any case, the parts
-   of a multi-word name joined by any run of spaces, `_` or `-`; joined to other words by `_`,
-   `-`, digits or a case change it still counts. A hit is excused only when the whole ASCII run
-   of letters and digits around it is a digest (7+ hex characters with a digit) or is on the
-   registry's `[guard] allow_runs` list (private: it would hint at the names) and is not the name
-   itself in capitals. The registry's `patterns` match without regard to case, no excuse.
+   Names match as substrings, without regard to case (CoS 2026-12-09; names-pass-4's matcher;
+   names-ids-4): joined by `_`, `-`, digits or a case change they still count. A hit is excused
+   only when the whole ASCII run of letters and digits around it is a digest (7+ hex characters
+   with a digit) or is on the registry's `allow_runs` list (ordinary words, open sources' own
+   labels) and is not the name itself in capitals; or when its line, or its research key, is on
+   the registry's dated `existing` note (file and line hash, or key hash; never the matched text in
+   public; kept until the clean-up stage 3). A new or edited line has no excuse but `allow_runs`.
+   The registry's `patterns` are matched as written. Every research key the record would take from
+   the tree (`ledger.tree_research_keys`: rows of `research/tries.md` and of the register, ideas of
+   `research/ideas.md`) is checked the same way wherever its row sits (register-redact-2), with
+   the `patterns` in any case too (the record keeps keys in lower case); a key listed in
+   `ledger.REDACTED_KEYS` is skipped, since the record keeps only its opaque id, and so is an idea
+   listed in `ledger.REDACTED_IDEAS` (its `idea-` id; register-redact-3).
 """
 
 import gzip
@@ -48,6 +45,7 @@ import re
 import subprocess
 import tomllib
 from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -252,8 +250,6 @@ def test_metadata_csvs_are_manifests() -> None:
 # pushed later lands above any fixed line (register-redact-2); every register line is checked, its
 # pre-guard hits being redacted (`ledger.REDACTED_KEYS`, stage 2).
 LOG_CHECKED_FROM = {"research/tries.md": 5844}
-# Files whose rows the record copies in lower case: matched with every name folded.
-FOLDED = {ledger.RESEARCH_TRIES, ledger.RESEARCH_REGISTER}
 
 
 def _strings(x: Any) -> Iterator[str]:
@@ -267,19 +263,80 @@ def _strings(x: Any) -> Iterator[str]:
             yield from _strings(v)
 
 
-def name_patterns(registry: dict[str, Any], fold: bool = False) -> list[re.Pattern[str]]:
-    """Whole-word patterns from the registry's `[guard]` table plus every URL host in it. Words,
-    hosts and patterns match without regard to case; `case_words` only with `fold` (as the record
-    sees a research key: in lower case)."""
+def name_patterns(registry: dict[str, Any]) -> list[tuple[str, re.Pattern[str]]]:
+    """(term, pattern) for every name of the registry's `[guard]` table (`words`, `case_words`)
+    and every URL host in it: a substring in any case, the parts of a multi-word name joined by
+    any run of spaces, `_` or `-`; then the table's `patterns` as written."""
     g = registry["guard"]
     hosts = {urlsplit(s).hostname for s in _strings(registry) if s.startswith(("http:", "https:"))}
-    word = r"(?<![\w-]){}(?![\w-])"
-    case = re.I if fold else 0
-    pats = [re.compile(word.format(re.escape(w)), re.I) for w in g.get("words", [])]
-    pats += [re.compile(word.format(re.escape(h)), re.I) for h in sorted(h for h in hosts if h)]
-    pats += [re.compile(word.format(re.escape(w)), case) for w in g.get("case_words", [])]
-    pats += [re.compile(p, re.I) for p in g.get("patterns", [])]
+    terms = [*g.get("words", []), *sorted(h for h in hosts if h), *g.get("case_words", [])]
+    pats = [
+        (t, re.compile(r"[\s_\-]*".join(re.escape(p) for p in re.split(r"[\s\-]+", t)), re.I))
+        for t in terms
+    ]
+    pats += [("", re.compile(p)) for p in g.get("patterns", [])]
     return pats
+
+
+def key_patterns(registry: dict[str, Any]) -> list[tuple[str, re.Pattern[str]]]:
+    """`name_patterns` for research keys: the record keeps a key in lower case, so the registry's
+    `patterns` match it without regard to case too (a pattern written with capitals would
+    otherwise never hit a key; register-redact-3)."""
+    return [(t, p if t else re.compile(p.pattern, re.I)) for t, p in name_patterns(registry)]
+
+
+@dataclass(frozen=True)
+class Excuses:
+    """What excuses a hit (registry `[guard]`): `allow_runs` (the whole ASCII run of letters and
+    digits around a hit, lower case; never the name itself in capitals) and the dated `existing`
+    lines (`"<path> <sha256 of the line>"`)."""
+
+    runs: frozenset[str] = frozenset()
+    lines: frozenset[str] = frozenset()
+
+
+NO_EXCUSES = Excuses()
+HEX_RUN = re.compile(r"[0-9a-fA-F]{7,}")  # a digest or id: not text (with a digit)
+
+
+def excuses(registry: dict[str, Any]) -> Excuses:
+    g = registry["guard"]
+    return Excuses(
+        frozenset(str(w).lower() for w in g.get("allow_runs", [])),
+        frozenset(g.get("existing", {}).get("lines", []))
+        | frozenset(g.get("existing", {}).get("keys", [])),
+    )
+
+
+def _run(s: str, a: int, b: int) -> str:
+    while a > 0 and s[a - 1].isascii() and s[a - 1].isalnum():
+        a -= 1
+    while b < len(s) and s[b].isascii() and s[b].isalnum():
+        b += 1
+    return s[a:b]
+
+
+def hits(text: str, pats: list[tuple[str, re.Pattern[str]]], ex: Excuses = NO_EXCUSES) -> bool:
+    """True if `text` holds a private name that no allowed run excuses."""
+    for term, pat in pats:
+        for m in pat.finditer(text):
+            if not term:
+                return True  # a registry pattern: no excuse
+            run = _run(text, m.start(), m.end())
+            if HEX_RUN.fullmatch(run) and any(c.isdigit() for c in run):
+                continue
+            if run.lower() in ex.runs and run != term.upper():
+                continue
+            return True
+    return False
+
+
+def line_key(path: str, line: str) -> str:
+    return f"{path} {hashlib.sha256(line.encode()).hexdigest()}"
+
+
+def key_key(idea: str, variant: str) -> str:
+    return "key " + hashlib.sha256(f"{idea}\n{variant}".encode()).hexdigest()
 
 
 def private_registry() -> dict[str, Any]:
@@ -297,122 +354,101 @@ def private_registry() -> dict[str, Any]:
 
 
 def named(
-    paths: list[str], pats: list[re.Pattern[str]], folded: list[re.Pattern[str]] | None = None
+    paths: list[str],
+    pats: list[tuple[str, re.Pattern[str]]],
+    ex: Excuses = NO_EXCUSES,
+    root: Path = ROOT,
 ) -> list[str]:
-    """`path:line` for each tracked text line that matches a private name (names not shown);
-    lines of the `FOLDED` logs are matched with `folded` (default `pats`)."""
-    hits = []
+    """`path:line` for each tracked text line that matches a private name (names not shown)."""
+    found = []
     for p in paths:
-        raw = (ROOT / p).read_bytes()
+        raw = (root / p).read_bytes()
         if b"\0" in raw[:8192]:
             continue
         start = LOG_CHECKED_FROM.get(p, 1)
-        use = folded if folded is not None and p in FOLDED else pats
         for i, line in enumerate(raw.decode("utf-8", "replace").splitlines(), 1):
-            if i >= start and any(pat.search(line) for pat in use):
-                hits.append(f"{p}:{i}")
-    return hits
-
-
-Terms = list[tuple[str, re.Pattern[str]]]
-HEX_RUN = re.compile(r"[0-9a-fA-F]{7,}")  # a digest or an id, not text (with a digit)
-
-
-def substring_terms(registry: dict[str, Any]) -> Terms:
-    """(name, pattern) for every name of the registry's `[guard]` table (`words`, `case_words`)
-    and every URL host in it, matched as a substring in any case, the parts of a multi-word name
-    joined by any run of spaces, `_` or `-`; then the table's `patterns` (name "": no excuse)."""
-    g = registry["guard"]
-    hosts = {urlsplit(s).hostname for s in _strings(registry) if s.startswith(("http:", "https:"))}
-    names = [*g.get("words", []), *sorted(h for h in hosts if h), *g.get("case_words", [])]
-    out = [
-        (t, re.compile(r"[\s_\-]*".join(re.escape(p) for p in re.split(r"[\s\-]+", t)), re.I))
-        for t in names
-    ]
-    return out + [("", re.compile(p, re.I)) for p in g.get("patterns", [])]
-
-
-def allow_runs(registry: dict[str, Any]) -> frozenset[str]:
-    """The registry's `[guard] allow_runs`: whole runs (lower case) a substring hit may sit in."""
-    return frozenset(str(w).lower() for w in registry["guard"].get("allow_runs", []))
-
-
-def _run(s: str, a: int, b: int) -> str:
-    """The whole ASCII run of letters and digits around `s[a:b]`."""
-    while a > 0 and s[a - 1].isascii() and s[a - 1].isalnum():
-        a -= 1
-    while b < len(s) and s[b].isascii() and s[b].isalnum():
-        b += 1
-    return s[a:b]
-
-
-def substring_hit(text: str, terms: Terms, allow: frozenset[str] = frozenset()) -> bool:
-    """True if `text` holds a private name that no allowed run or digest excuses."""
-    for term, pat in terms:
-        for m in pat.finditer(text):
-            if not term:
-                return True  # a registry pattern: no excuse
-            run = _run(text, m.start(), m.end())
-            if HEX_RUN.fullmatch(run) and any(c.isdigit() for c in run):
-                continue
-            if run.lower() in allow and run != term.upper():
-                continue
-            return True
-    return False
+            if i >= start and hits(line, pats, ex) and line_key(p, line) not in ex.lines:
+                found.append(f"{p}:{i}")
+    return found
 
 
 def named_keys(
-    keys: dict[str, list[tuple[str, str]]], terms: Terms, allow: frozenset[str] = frozenset()
+    keys: dict[str, list[tuple[str, str]]],
+    pats: list[tuple[str, re.Pattern[str]]],
+    ex: Excuses = NO_EXCUSES,
 ) -> list[str]:
-    """`path row n` for each research key (idea, variant) that holds a private name
-    (`substring_hit`); an opaque id (`ledger.OPAQUE_PREFIX` for a variant, `ledger.IDEA_PREFIX`
-    for an idea) is what the record keeps for a listed key and is not checked."""
-    hits = []
+    """`path row n` for each research key (idea, variant) that matches a private name; an opaque
+    id (`ledger.OPAQUE_PREFIX` for a variant, `ledger.IDEA_PREFIX` for an idea; register-redact-3)
+    is what the record keeps for a listed key and is not checked."""
+    found = []
     for rel, rows in keys.items():
         for n, (idea, variant) in enumerate(rows, 1):
-            if variant.startswith(ledger.OPAQUE_PREFIX):
-                variant = ""
-            if idea.startswith(ledger.IDEA_PREFIX):
-                idea = ""
-            if substring_hit(idea, terms, allow) or substring_hit(variant, terms, allow):
-                hits.append(f"{rel} row {n}")
-    return hits
+            if key_key(idea, variant) in ex.lines:
+                continue
+            text = "" if variant.startswith(ledger.OPAQUE_PREFIX) else variant
+            name = "" if idea.startswith(ledger.IDEA_PREFIX) else idea
+            if hits(name, pats, ex) or hits(text, pats, ex):
+                found.append(f"{rel} row {n}")
+    return found
 
 
 def test_no_private_source_named() -> None:
     reg = private_registry()
-    bad = named(tracked(), name_patterns(reg), name_patterns(reg, fold=True))
+    bad = named(tracked(), name_patterns(reg), excuses(reg))
     assert not bad, (
         "lines naming a private source (owner data rule 3; use the id and a plain-words label "
         f"from the private registry): {bad}"
     )
 
 
+def test_name_check_matches_substrings(tmp_path: Path) -> None:
+    reg = {
+        "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
+        "guard": {
+            "words": ["Acme Data"],
+            "case_words": ["ZQX", "LEND", "BEEF"],
+            "patterns": [r"\bq\d{4}\b"],
+            "allow_runs": ["lending", "lend"],
+        },
+    }
+    pats, ex = name_patterns(reg), excuses(reg)
+
+    def hit(s: str) -> bool:
+        return hits(s, pats, ex)
+
+    assert hit("- requests: 12 to feed.example-vendor.test, robots.txt read")
+    assert hit("source: acme data, monthly") and hit("the ZQX index") and hit("series q1234")
+    assert hit("acme_data") and hit("acme-data") and hit("AcmeData") and hit("acme database")
+    # joined forms count: separators, digits, case changes
+    assert hit("zqx is lower case") and hit("ZQXY") and hit("zqx30") and hit("load_zqx")
+    assert hit("pre-zqx") and hit("loadZqx")
+    # an allowed run excuses only itself; the name itself in capitals is never excused
+    assert not hit("bank lending rose") and not hit("they lend") and not hit("Lending")
+    assert hit("the LEND series") and hit("lend_zqx") and hit("lend30")
+    # digests are not text
+    assert not hit("sha256 0a1b2c3beef4e5f60") and not hit("id src-1d2beef4a5b6")
+    assert hit("beef_rate") and hit("beef30") and not hit("q12345")
+
+
+def test_existing_lines_are_excused_by_path_and_hash(tmp_path: Path) -> None:
+    reg: dict[str, Any] = {"guard": {"case_words": ["ZQX"]}}
+    old = "the ZQX rule, as written before"
+    (tmp_path / "a.md").write_text(old + "\nthe ZQX rule, new line\n")
+    reg["guard"]["existing"] = {"date": "2026-12-09", "lines": [line_key("a.md", old)]}
+    pats = name_patterns(reg)
+    assert named(["a.md"], pats, excuses(reg), tmp_path) == ["a.md:2"]
+    assert named(["a.md"], pats, root=tmp_path) == ["a.md:1", "a.md:2"]
+
+
 def test_no_private_source_in_research_keys() -> None:
     """Every research key the record would take from this tree, wherever its row sits, matched as
-    the record keeps it (lower case) with every name as a substring (register-redact-2, -3)."""
+    the record keeps it (lower case) with the same matcher (register-redact-2, names-ids-4)."""
     reg = private_registry()
-    bad = named_keys(ledger.tree_research_keys(ROOT), substring_terms(reg), allow_runs(reg))
+    bad = named_keys(ledger.tree_research_keys(ROOT), key_patterns(reg), excuses(reg))
     assert not bad, (
         "research keys naming a private source (the record keeps them in lower case; reword the "
         "row, or list its key in ledger.REDACTED_KEYS by hash): " + ", ".join(bad)
     )
-
-
-def test_name_check_matches_whole_words(tmp_path: Path) -> None:
-    reg = {
-        "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
-        "guard": {"words": ["Acme Data"], "case_words": ["ZQX"], "patterns": [r"\bq\d{4}\b"]},
-    }
-    pats = name_patterns(reg)
-
-    def hit(s: str) -> bool:
-        return any(p.search(s) for p in pats)
-
-    assert hit("- requests: 12 to feed.example-vendor.test, robots.txt read")
-    assert hit("source: acme data, monthly") and hit("the ZQX index") and hit("series q1234")
-    assert not hit("zqx is lower case") and not hit("ZQXY") and not hit("q12345")
-    assert not hit("feed.example-vendor.tested") and not hit("acme database")
 
 
 def test_rules_catch_examples(tmp_path: Path) -> None:
@@ -427,23 +463,10 @@ def test_rules_catch_examples(tmp_path: Path) -> None:
     assert not looks_like_bars("month,scans,articles,panic,crash,titles")
 
 
-def test_folded_names_match_lower_case_whole_words() -> None:
-    reg = {"guard": {"words": ["Acme Data"], "case_words": ["ZQX"], "patterns": [r"\bq\d{4}\b"]}}
-    plain, folded = name_patterns(reg), name_patterns(reg, fold=True)
-
-    def hit(pats: list[re.Pattern[str]], s: str) -> bool:
-        return any(p.search(s) for p in pats)
-
-    assert not hit(plain, "zqx rule, window 20") and hit(folded, "zqx rule, window 20")
-    assert hit(plain, "series Q1234") and hit(folded, "series Q1234")  # patterns fold everywhere
-    assert not hit(folded, "zqxy rule") and not hit(folded, "pre-zqx") and not hit(folded, "zqx_a")
-
-
 def test_every_register_line_and_every_research_key_is_checked(tmp_path: Path) -> None:
     """A row's position does not matter (register-redact-2): the register has no start line, and
     research keys are read from every row of the tree, as the record keeps them (lower case)."""
     assert ledger.RESEARCH_REGISTER not in LOG_CHECKED_FROM
-    assert {ledger.RESEARCH_TRIES, ledger.RESEARCH_REGISTER} <= FOLDED
     head = (
         "| UTC time | Idea | Variant | Kind | Period | From | To | Sharpe | Return | MaxDD "
         "| Turn |\n|---|---|---|---|---|---|---|---:|---:|---:|---:|\n"
@@ -461,8 +484,8 @@ def test_every_register_line_and_every_research_key_is_checked(tmp_path: Path) -
     )
     keys = ledger.tree_research_keys(tmp_path)
     assert keys[ledger.RESEARCH_TRIES][0] == ("idea a", "zqx rule, window 20")
-    reg = {"guard": {"words": ["Acme Data"], "case_words": ["ZQX"]}}
-    bad = named_keys(keys, substring_terms(reg))
+    reg: dict[str, Any] = {"guard": {"words": ["Acme Data"], "case_words": ["ZQX"]}}
+    bad = named_keys(keys, name_patterns(reg))
     assert bad == [
         f"{ledger.RESEARCH_TRIES} row 1",
         f"{ledger.RESEARCH_REGISTER} row 1",
@@ -470,16 +493,23 @@ def test_every_register_line_and_every_research_key_is_checked(tmp_path: Path) -
     ]
     # An opaque id is what the record keeps for a listed key: not checked.
     keys[ledger.RESEARCH_TRIES][0] = ("idea a", ledger.OPAQUE_PREFIX + "0" * 12)
-    assert f"{ledger.RESEARCH_TRIES} row 1" not in named_keys(keys, substring_terms(reg))
+    assert f"{ledger.RESEARCH_TRIES} row 1" not in named_keys(keys, name_patterns(reg))
     # So is an idea's opaque id (register-redact-3).
     keys[ledger.RESEARCH_IDEAS][0] = (ledger.IDEA_PREFIX + "0" * 12, "")
-    assert f"{ledger.RESEARCH_IDEAS} row 1" not in named_keys(keys, substring_terms(reg))
+    assert f"{ledger.RESEARCH_IDEAS} row 1" not in named_keys(keys, name_patterns(reg))
+    keys[ledger.RESEARCH_IDEAS][0] = ("zqx carry", "")
+    # A dated key note excuses an existing key, not a new one.
+    reg["guard"]["existing"] = {"keys": [key_key("idea c", "from acme data")]}
+    bad = named_keys(keys, name_patterns(reg), excuses(reg))
+    assert (
+        f"{ledger.RESEARCH_REGISTER} row 1" not in bad and f"{ledger.RESEARCH_IDEAS} row 1" in bad
+    )
 
 
 def test_research_keys_match_names_as_substrings() -> None:
     """register-redact-3: a name joined to other words by `_`, `-`, digits or a case change still
-    counts in a research key; only an allowed whole run (never the name in capitals) or a digest
-    excuses it. Made-up names."""
+    counts in a research key (idea or variant); only an allowed whole run (never the name in
+    capitals) or a digest excuses it; an opaque id is skipped. Made-up names."""
     reg = {
         "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
         "guard": {
@@ -489,14 +519,16 @@ def test_research_keys_match_names_as_substrings() -> None:
             "allow_runs": ["lending", "lend"],
         },
     }
-    terms, allow = substring_terms(reg), allow_runs(reg)
+    pats, ex = key_patterns(reg), excuses(reg)
 
     def hit(s: str) -> bool:
-        return bool(named_keys({"k": [("idea", s)]}, terms, allow))
+        return bool(named_keys({"k": [("idea", s)]}, pats, ex))
 
     assert hit("zqx30 h=4w") and hit("load_zqx") and hit("pre-zqx@spy") and hit("zqxy rule")
     assert hit("loadZqx") and hit("acme_data rule") and hit("acmedata") and hit("Q1234 rule")
     assert hit("from feed.example-vendor.test") and hit("the LEND series") and hit("lend30")
     assert not hit("bank lending rose") and not hit("they lend") and not hit("plain rule")
     assert not hit("digest 0a1b2beef3c4d5") and hit("beef30") and hit("beef_rate")
-    assert bool(named_keys({"k": [("zqx-call-1", "")]}, terms, allow))  # an idea name too
+    assert named_keys({"k": [("zqx-call-1", "")]}, pats, ex)  # an idea name too
+    assert not named_keys({"k": [(ledger.IDEA_PREFIX + "0a1b2c3d4e5f", "")]}, pats, ex)
+    assert not named_keys({"k": [("idea", ledger.OPAQUE_PREFIX + "0a1b2c3d4e5f")]}, pats, ex)

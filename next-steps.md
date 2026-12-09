@@ -879,6 +879,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
   premium" (+1 mechanism, +1 gate: 150 / 132 after W127, bar 0.10 / 150 = 0.000667). Gate id W128 given by
   the lead at review (tries row, gate-null row, "Count after W128" note filled in). Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
+- DONE names-ids-4 (PR #533; `research/names-ids-4.md`): names built from private sources' own series codes renamed to
+  plain words in the current tree: 129 lines in 40 files outside the two logs -> 10 lines in 6 files (substring matcher);
+  frozen rows keep the old spelling via `snaps.old_variant` (`[P8] variant_tokens`, private). No number changed (six
+  modules re-run offline, equal after the rename); runner untouched. Guard: substring matching in any case with a private
+  allow list and a dated private note for what is left (134 lines, 78 research keys; until stage 3).
+  - Follow-ups: stage 3 of `REDACTED_KEYS` (#507 merged; names-pass-4's private set; the six codes' 8 keys are in it);
+    swap the 10-year column label (48 lines, CoS: SWAP) and wide-49's cache-folder constant, then shrink the note;
+    slow-1 `--report` re-prints three P10-derived names from its saved screen.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
@@ -1370,8 +1378,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     registry's `[guard] case_words`.
   - FOLLOW-UP: BIS and Eurostat ids in P8 form (hh-credit-1, corp-credit-1, house-price-1,
     irish-dose-1 and their readers), publisher A/B ids in P8 form, P8 ids named only as card
-    candidates, and lower-case feature/variant names from P8 mnemonics (`walcl-and`,
-    `unrate_rise`, `dgs10`, `dff30`, ...; need `snaps.old_variant` tokens); record section 5.
+    candidates, and lower-case feature/variant names from P8 mnemonics (`fed-assets-and`,
+    `unemp_rise`, `ust10y`, `ffr30`, ...; need `snaps.old_variant` tokens); record section 5.
+    (names-ids-4 renamed them; new spelling shown.)
 - review-444 (2026-12-08, DONE, PR open): post-merge review of #444. Fixed: a full-precision
   vol-scaled weight gave the first private close back to the cent (private mode now trades
   whole-percent weights; a mitigation, see the record), P2 error text no longer echoed into
@@ -2047,7 +2056,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-27] DONE eng-pins-2 (engineering, Lane queue 5 (g) follow-up after eng-pins-1; no try logged):
   21 more pins in `research/lib/snaps.py`: the other shared folders read at a fixed date
   (`PHILLY_SPF_PIN`, `FED_H41_PIN`, `DATAHUB_GOLD_PIN`, `DAMODARAN_PIN`, `COINMETRICS_PIN`,
-  `snaps.p10_ratio`, `TREASURY_DTS_PIN`, `ECB_PIN`, `P8_DGS10_PIN`, `FRENCH_GSY_PIN`) and the lane
+  `snaps.p10_ratio`, `TREASURY_DTS_PIN`, `ECB_PIN`, `P8_UST10Y_PIN`, `FRENCH_GSY_PIN`) and the lane
   folders that other lanes read (`DATA_LONG3_*`, `DATA_LONG4_*`, `DATA_WIDE1_USGS_PIN`,
   `snaps.p1_file`, `INSURE2_RAW_PIN`, `CORP_CREDIT_P8V_PIN`, `HOUSE_PRICE_P8V_PIN`,
   `HH_CREDIT_P8_PIN`, `PARKED_GATES_CLIMDIV_PIN`); 36 research modules use them. Pure refactor:

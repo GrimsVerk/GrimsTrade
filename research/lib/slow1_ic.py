@@ -31,6 +31,7 @@ import numpy as np
 import rl2_data
 import rl3_plant
 import rl_env
+from snaps import new_variant, old_variant
 
 HORIZONS = (4, 13)
 N_ROT = 1000
@@ -47,6 +48,16 @@ COMBOS = ["slow4", "all-sign", "all-ridge"]
 BAR_WF, NEAR_WF, BAR_GAIN = 0.10, 0.05, 0.05
 PLANT_RHO = 0.10
 IDEA = "slow-1-screen"
+
+
+def saved() -> dict[Any, Any]:
+    """The saved screen (`slow1.json`) with input names in today's spelling: a screen saved
+    before names-ids-4 holds the old ones (`snaps.new_variant`). The rotations in `nulls.npz`
+    stay keyed by the saved spelling (`snaps.old_variant`)."""
+    res = json.loads((out_dir() / "slow1.json").read_text())
+    for r in res["recs"]:
+        r["name"] = new_variant(r["name"])
+    return dict(res)
 
 
 def out_dir() -> Path:
@@ -773,13 +784,13 @@ POSTHOC_ERAS = [("2004-09", 2004, 2009), ("2010-16", 2010, 2016), ("2017-21", 20
 def posthoc(closest: str = "usd_13w") -> str:
     """Written after the table was seen. Family-adjusted p-values of the closest inputs (from
     the saved rotations), and where the closest input's walk-forward IC comes from."""
-    res = json.loads((out_dir() / "slow1.json").read_text())
+    res = saved()
     nulls = np.load(out_dir() / "nulls.npz")
     fam = []
     for r in res["recs"]:
         for mdl in ("per", "pool"):
             if "ic" in r and np.isfinite(r[f"z_{mdl}"]):
-                v = nulls[f"{r['name']}|{r['h']}|{mdl}"]
+                v = nulls[f"{old_variant(r['name'])}|{r['h']}|{mdl}"]
                 fam.append((r, mdl, (v - r[f"mean_{mdl}"]) / r[f"sd_{mdl}"]))
     zmax = np.nanmax(np.column_stack([f[2] for f in fam]), axis=1)
     out = [
@@ -847,7 +858,7 @@ if __name__ == "__main__":
     elif "--posthoc" in sys.argv:
         print(posthoc())
     elif "--report" in sys.argv:
-        print(render(json.loads((out_dir() / "slow1.json").read_text())))
+        print(render(saved()))
     elif "--run" in sys.argv:
         run("--log" in sys.argv)
     else:

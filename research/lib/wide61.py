@@ -252,13 +252,13 @@ def main() -> None:  # pragma: no cover - needs the cache
     c101.append(
         f"1. horizon 12 months, NW 12: {cell(g101, build(mkt, daily, spec12), spec=spec12)}"
     )
-    pnfi, gdp = to_q(p8("BEA A008RC quarterly")), to_q(p8("BEA A191RC quarterly"))
+    nonres_inv, gdp = to_q(p8("BEA A008RC quarterly")), to_q(p8("BEA A191RC quarterly"))
     kp = {d.year: v for d, v in p8("BEA private nonresidential net capital stock annual").items()}
-    ik = quarter_dose(rate_over_stock(pnfi, kp), stock=True)
+    ik = quarter_dose(rate_over_stock(nonres_inv, kp), stock=True)
     c101.append(f"2. Cochrane's level ln(BEA A008RC quarterly / private nonresidential stock of "
                 "the year before), "
                 f"today's: {cell(g101, dose=ik)}")  # fmt: skip
-    lr_nom = log_ratio(pnfi, gdp)
+    lr_nom = log_ratio(nonres_inv, gdp)
     c101.append("3. today's nominal ln(BEA A008RC quarterly / BEA A191RC quarterly) minus its "
                 "previous 40 quarters: "
                 f"{cell(g101, dose=quarter_dose(lr_nom, False, detrended(lr_nom)))}")  # fmt: skip
