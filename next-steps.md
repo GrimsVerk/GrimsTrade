@@ -837,6 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
+  statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
+  the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
+  0.89 (twice impossible). Follow-ups for the lead: re-open only by a new-mechanism counting call; guards built on
+  gate-power-2 alone miss R106 (no row there); invest-rate-xc's card must list all of W48's earlier gates.
 - DONE invest-rate-xc-1 (PR #512; `research/invest-rate-xc-1.md`): Cochrane (1991) investment-return link on the
   JST panel (16 countries, 1,585 rows, 1880-2020; trailing-demeaned iy, outcome year t+2, country and year effects,
   DK t). Power guard passed on the card before any number (0.83 at IR 0.30 vs W48's best 18.8%). FAIL: b < 0 but
@@ -880,6 +885,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   rank 24/41, 7,238 sessions. Bridge: W123's own span at the new floor t -2.38, so the years, not the floor, make the
   gap. +1 gate under W123's mechanism, no mechanism; R123 row in gate-null.md, no count section. Follow-ups: none
   (W123's DEEPER items lose their purpose).
+
+- DONE tally-8 (PR #505; `research/tally-8.md`): catch-up tally. R106, R111, R117, W121 enter the equity family (R114
+  dropped at the check by the card's rank-side rule; W99-W111, R99, W123 / R123 single-market; no pass left). Every equity
+  headline moves by more than 10%: common r without W41 0.61% -> 0.35% (0.43% without R111's one-month outcome), J3 0.79% ->
+  0.51%, equity IR 0.256 -> 0.223, with additions 0.220 -> 0.193; bond unchanged. No gate row, no count change; SUMMARY
+  wording proposed in the record (lead decides).
+  - Follow-ups: DEEPER horizon-matched common r (r per year, so R111 / W41 enter like one-year gates); WIDER cross-calendar
+    check E (monthly vs quarterly / annual doses); an R114 adapter that re-scales per calendar.
+
 - DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
   frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
   SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
