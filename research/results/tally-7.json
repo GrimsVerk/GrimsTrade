@@ -32,7 +32,7 @@
    "rho": "withdrawn (P8-origin, p8-exit-1)",
    "n": "withdrawn (P8-origin, p8-exit-1)",
    "how": "independent",
-   "note": "combination as used; bound is the conservative default (W115 enters bound with the five)"
+   "note": "pairwise label as computed; W115 still enters bound with the five as one block (conservative default)"
   },
   "W115-W56": {
    "rho": 0.20144603004406772,
