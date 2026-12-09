@@ -7,12 +7,19 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import partisanxc1 as px  # noqa: E402
-import policyratexc1 as pr  # noqa: E402
-from policyratexc1_step1 import hike, last_cut, mi, three_state  # noqa: E402
+import partisanxc1 as px  # type: ignore[import-not-found]  # noqa: E402
+import policyratexc1 as pr  # type: ignore[import-not-found]  # noqa: E402
+from policyratexc1_step1 import (  # type: ignore[import-not-found]  # noqa: E402
+    hike,
+    last_cut,
+    mi,
+    three_state,
+)
+
+Row = tuple[str, int, float, float, dict[str, float]]
 
 
-def _rows(seed: int = 0, n_c: int = 6, n_m: int = 60) -> list:
+def _rows(seed: int = 0, n_c: int = 6, n_m: int = 60) -> list[Row]:
     rng = np.random.default_rng(seed)
     rows = []
     for c in range(n_c):
