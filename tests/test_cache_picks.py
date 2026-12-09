@@ -35,6 +35,12 @@ WALKS = {"iterdir", "listdir", "scandir"}
 # (file, the flagged line stripped, reason). A line that occurs twice in a file is listed twice.
 ALLOWED: list[tuple[str, str, str]] = [
     (
+        "research/lib/hookreplay1.py",
+        "for f in sorted(os.listdir(stored)):",
+        "hook-replay-1: lists EVERY stored gate-power capture to re-capture it (a fixed folder of"
+        " this repo's own output, not a dated snapshot pick); P8-origin names are skipped",
+    ),
+    (
         "research/lib/bisvintage.py",
         "found = base.iterdir() if base.is_dir() else iter(())",
         "bis-vintage as-of reader: newest snapshot ON OR BEFORE a date (not the latest); raises,"
