@@ -45,8 +45,9 @@ tested / 132 gates / 10 kill-only passes, recounted on main 24681687).
   `research/bis-vintage-1.md` (open; cite the BIS). No new request to any BIS host in this lane.
 - **`WS_XRU` added to `research/lib/bisvintage.py`'s `FLOWS`** (brief; bis-vintage-1's WIDER
   follow-up). The 2026-12-09 snapshot was already complete, so the tool makes no request today;
-  the first snapshot holding `WS_XRU` is the next run's (UTC 2026-12-10 or later), after the
-  tool's own robots and terms checks. A gate lane reads the monthly end-of-period series
+  the first snapshot holding `WS_XRU` is the next run's (by the cadence note in
+  `research/bis-vintage-1.md` section 9, near 2027-01-12; the card said "2026-12-10 or later"),
+  after the tool's own robots and terms checks. A gate lane reads the monthly end-of-period series
   (`FREQ` M, `COLLECTION` E) from that snapshot. The existing snapshot re-verifies (`verify`: ok);
   the reader test now uses `WS_GLI` as the flow a snapshot does not hold.
 
