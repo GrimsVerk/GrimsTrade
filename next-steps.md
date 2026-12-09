@@ -3166,6 +3166,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     the first parenthesis ("PX1 (W121, ..."), or lanes should start gate rows with the gate id.
   - Pending, not counted: W119 `fraud-revelation` (#477).
 
+- DONE 2026-12-09 gate-power-2 (PR #489; card first): per-gate power table, `research/results/gate-power.md`, record `research/gate-power-2.md`. 83 of 116 gate ids re-run from their own code (shared fit captured, tally lanes' planted-effect method, 1,000 draws per r). Rule (b) (upper bound) median power 46% at partial R^2 1%, rule (d) 32%; r 1% is a median annual IR of 0.36, and at IR 0.15 (realistic live size; post-hoc yardstick, not on the card) the median gate had about 20% power. Post-hoc reading: the 0-of-118 record rules out large effects, not realistic small ones. No gate row, no count change.
+  - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
+  - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
