@@ -18,7 +18,7 @@ The pattern was **found by looking**, not predicted. Everything below was seen b
 - TLT and IEF, 2003-07-31 to 2025-11-10 (wide-1, step 4): last four sessions +39 bps (TLT) and
   +24 bps (IEF) a month, both halves. This is where the pattern was found. **No test on TLT or
   IEF from 2003-07-31 on can confirm anything**, and none is run here.
-- Bond returns built from Treasury yields, 1962 to 2025 (`DGS10`, `DGS30`; wide-1, step 4):
+- Bond returns built from Treasury yields, 1962 to 2025 (`H.15 RIFLGFCY10_N.B`, `H.15 RIFLGFCY30_N.B`; wide-1, step 4):
   not confirmed on 1962-2003 pooled; present 1990-2003. The 10-year table's "1990-2003/07" row
   contains the 12 months of TLT's first year as 12 of its 163 months, pooled, never shown alone.
 - LQD is **not untouched**, though wide-1 never looked at it alone for this pattern:

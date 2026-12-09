@@ -10,16 +10,16 @@ What had been read before this card (coverage only; dates, counts and file sizes
 
 - **P8 graph CSVs** (P8's robots.txt read 2026-12-07: every agent allowed
   except graph images, the graph landing page, search and widgets; crawl delay 1 s kept), probes
-  to the lead's scratch dir (prefixed `wide-60`): `INVEST` (securities in bank credit), `USGSEC`
-  (Treasury and agency securities), `LOANS` (loans and leases in bank credit), `BUSLOANS` (C&I
+  to the lead's scratch dir (prefixed `wide-60`): `H.8 B1002NCBAM` (securities in bank credit), `H.8 B1003NCBAM`
+  (Treasury and agency securities), `H.8 B1020NCBAM` (loans and leases in bank credit), `BUSLOANS` (C&I
   loans), all commercial banks, monthly 1947-01 .. 2026-10 (958 months each); `TOTBKCR` (weekly,
-  1973-); `LTDACBM027SBOG` (large time deposits), `DPSACBM027SBOG` (deposits),
-  `H8B3094NCBAM` (borrowings), `CASACBM027SBOG` (cash assets), monthly 1973-01 .. 2026-10 (646
+  1973-); `H.8 B1072NCBAM` (large time deposits), `H.8 B1058NCBAM` (deposits),
+  `H.8 B3094NCBAM` (borrowings), `CASACBM027SBOG` (cash assets), monthly 1973-01 .. 2026-10 (646
   each); `COMPAPER` (commercial paper, weekly 2001-01 ..); Z.1 `BOGZ1FL664090005Q`,
   `BOGZ1FL664190005Q` (security brokers and dealers, quarterly 1945Q4 .. 2026Q2). Two P8 series
   pages read for their titles only.
 - **P8 vintage** (P8's robots.txt read: as P8, crawl delay 2 s kept): vintages of
-  `INVEST`, `LOANS` at 1985-01-31, 1995-01-31 (empty: no vintage yet), 2000-01-31 (history
+  `H.8 B1002NCBAM`, `H.8 B1020NCBAM` at 1985-01-31, 1995-01-31 (empty: no vintage yet), 2000-01-31 (history
   1973-01 .. 1999-12), 2005-01-31 (1947-01 .. 2004-12), 2010-01-31 (1947-01 .. 2009-12). So the
   vintage dated the last day of month m+1 holds month m. Printed: column names, first and last
   dates, row counts. No value.
@@ -117,7 +117,7 @@ follows the credit cycle), so the market's own past return and volatility are co
 
 ## W99 `bank-safe-share` (frozen)
 
-- **Share.** x(m) = USGSEC(m) / (INVEST(m) + LOANS(m)): Treasury and agency securities over bank
+- **Share.** x(m) = H.8 B1003NCBAM(m) / (H.8 B1002NCBAM(m) + H.8 B1020NCBAM(m)): Treasury and agency securities over bank
   credit (securities plus loans and leases), all commercial banks, seasonally adjusted, P8
   today's vintage.
 - **Dose.** D(m) as above, defined from 1957-01. **Predicted b > 0.**
@@ -126,7 +126,7 @@ follows the credit cycle), so the market's own past return and volatility are co
 - **Shown cells (not gating).** 1. Horizon 12 months (Mkt-RF of m+2 .. m+13), NW 12. 2. As known:
   D(m) from the P8 vintage dated the last day of m+1 (the newest month in that vintage must be
   m or m-1, used as "x(m)"), rows 2000-01 .. 2025-08; and today's dose on the same rows (2b). 3.
-  All securities: INVEST / (INVEST + LOANS) as x. 4. No controls. 5. Rows 1965-08 .. 1995-07 /
+  All securities: H.8 B1002NCBAM / (H.8 B1002NCBAM + H.8 B1020NCBAM) as x. 4. No controls. 5. Rows 1965-08 .. 1995-07 /
   1995-08 .. 2025-08. 6. Without rows 2008-09 .. 2009-06. 7. Level: ln x(m).
 - **No replication fixed** (no cached bank balance-sheet series for another market). A pass
   stands as "kill-only pass, unreplicated".
@@ -134,7 +134,7 @@ follows the credit cycle), so the market's own past return and volatility are co
 ## W100 `noncore-funding` (frozen)
 
 - **Share.** x(m) = (LTD(m) + BOR(m)) / (DEP(m) + BOR(m)): LTD large time deposits
-  (`LTDACBM027SBOG`), DEP deposits (`DPSACBM027SBOG`), BOR borrowings (`H8B3094NCBAM`), all
+  (`H.8 B1072NCBAM`), DEP deposits (`H.8 B1058NCBAM`), BOR borrowings (`H.8 B3094NCBAM`), all
   commercial banks, P8 today's vintage (deposits seasonally adjusted; borrowings as P8 serves
   them).
 - **Dose.** D(m) as above, defined from 1983-01. **Predicted b < 0.**
@@ -178,8 +178,8 @@ note. Shown cells are reported in the gate row and the results file, not as sepa
 ## Addendum before any number (2026-12-07, about 20:55 UTC; data coverage only)
 
 The fetch showed that P8 vintage holds no vintage of W100's three series before their H.8 renaming:
-the first month-end vintages are **2012-08** for `LTDACBM027SBOG` and `DPSACBM027SBOG` and
-**2019-08** for `H8B3094NCBAM` (found by bisection on HTTP status codes; no value read). W99's
+the first month-end vintages are **2012-08** for `H.8 B1072NCBAM` and `H.8 B1058NCBAM` and
+**2019-08** for `H.8 B3094NCBAM` (found by bisection on HTTP status codes; no value read). W99's
 three series have vintages from 2000-01, as carded. So W100's shown cell 2 (as known, the full
 noncore share) covers rows **2019-07 .. 2025-08** only, and a cell **2c** is added: large time
 deposits over deposits as known (vintages from 2012-08, rows 2012-07 .. 2025-08), next to today's

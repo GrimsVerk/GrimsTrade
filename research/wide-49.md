@@ -41,7 +41,7 @@ not killed 1; passing F2 only with controls costs 1).
 | # | Candidate (field) | Score | Counts under | Status after this lane |
 |---|---|---:|---|---|
 | M1 | `output-variability` (physiology: loss of heart-rate variability; macro-volatility premium) | **6** | new (card) | **gated as W80: fails, wrong sign** |
-| M6 | `capacity-drop` (traffic flow: flow falls beyond a critical density; a hinge of capacity utilisation) | 5 | W36 `grid-load-premium` (output gap) | not gated; data reachable (P8 `TCU`, 1967 on) |
+| M6 | `capacity-drop` (traffic flow: flow falls beyond a critical density; a hinge of capacity utilisation) | 5 | W36 `grid-load-premium` (output gap) | not gated; data reachable (P8 `G.17 CAPUTL.B50001.S`, 1967 on) |
 | M2 | `underwriting-cycle` (insurance mathematics: scarce insurer capital in a hard market) | 4 | W39 `bank-capital-premium` | parked: blocked in the cloud: `api.bls.gov`; no P8 series found |
 | M3 | `order-bullwhip` (control engineering: delay amplifies orders over shipments) | 4 | W48 `inventory-build` | not gated; P8 `AMTMNO` / `AMTMVS` from 1992 only |
 | M5 | `bottleneck-minimum` (soil science: Liebig's law of the minimum on industry capacity) | 4 | W36 / W32 | not gated; sign not clear in advance |
@@ -90,7 +90,7 @@ low variability lulls (stability on quantities, not on prices), high variability
 macro-volatility risk that long-run-risk models price. Both readings predict a higher market
 excess return after high variability (b > 0).
 
-**Data.** P8 vintage `INDPRO`, one vintage per month-end 1927-01-31 .. 2024-10-31 (1,174 vintages,
+**Data.** P8 vintage `G.17 IP.B50001.S`, one vintage per month-end 1927-01-31 .. 2024-10-31 (1,174 vintages,
 each with the history from 1919-01), so every dose month is read as it was known at the end of
 the following month. French Mkt-RF monthly and daily, months to 2025-10.
 
@@ -196,7 +196,7 @@ thirteen candidates, the reproduction check, the count).
 
 - **Do not redo W80** with other windows, horizons, detrending or sample halves: the gate
   failed on the sign, and cells 5a, 10 and 11 were seen.
-- **WIDER**: M6 `capacity-drop` (score 5; P8 `TCU` 1967 on, reachable in the cloud) as a hinge
+- **WIDER**: M6 `capacity-drop` (score 5; P8 `G.17 CAPUTL.B50001.S` 1967 on, reachable in the cloud) as a hinge
   term beside linear utilisation, cycle control in the gate cell; counts under W36's mechanism,
   low prior.
 - **WIDER**: M8 `forecaster-switching` on the Livingston Survey (Philadelphia Fed, reachable):

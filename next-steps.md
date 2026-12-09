@@ -828,7 +828,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   anaesthesiology, naval architecture, pharmacodynamics, thermodynamics of computation), scored
   before any price, none gated; eight are a tested mechanism in other words or fail a filter.
 - Open follow-ups from wide-50 (not run; full text in the record):
-  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `A782RC1Q027SBEA` quarterly 1947 on and `K1GTOTL1ES000` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
+  - WIDER: P1 `public-capital` (score 5, new; Belo and Yu 2013: a high government investment rate, a higher premium), ready to card: P8 `BEA A782RC quarterly` quarterly 1947 on and `BEA government net capital stock annual` annual 1925 on; P8 vintages of the investment series from 2012-13 only (the Philadelphia Fed's real-time government purchases were not opened); about 290 quarterly rows, kill-only; cycle control in the gate cell.
   - WIDER: P2 `maturity-wall` (score 4, new; short-term share of non-financial corporate debt, P8 `BOGZ1FL104140006Q`, usable from 1952; P8 vintages from 2019 only, so today's vintage with the revision caveat; cycle control in the gate cell).
   - DEEPER (method): gates whose dose is a transform of a variable that stays in the regression (a kink, an interaction): the plain shifted family was tight and off-centre on W81 (SD 0.51, all 40 at or above -0.01), the pair-shifted one wider and off-centre too (SD 1.35, median +1.43); a planted-null size study with shift-wave-1's machinery, and the pair shift as the carded family for such gates.
   - Parked with the reason: P4 `coin-resuspension` (score 4; no active-supply metric in Coin Metrics' community tier), P3, P7, P8, P9 (score 3, a tested mechanism in other words), P11 `difficulty-drop` (wide-1's C4, killed), P6 (score 2); filtered P5, P10 (F1); the Livingston expected change read as a required return (b > 0; power 0); the output-gap class across countries (wide-22's item, low prior).
@@ -837,9 +837,65 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ec-industry-rep-1 (R117, mandatory replication of W117, PR #491; `research/ec-industry-rep-1.md`): W117's design
+  frozen on R114's 16 new EC countries (JKP USD, four controls, seed 8114). **FAIL, W117 dead**: b -0.45 % a month per
+  SD, DK t -2.02, calendar rank 15/41, joint-null percentile 15.9% (95% abs t 3.95); rule (b) STEP and FLAG both yes
+  (would have killed a pass). Bridge: W117's own countries through the same machinery t -4.87, so the gap is the
+  countries. W114's mechanism has no live gate. Not blind: R114's post-hoc industry cell (same computation) was seen
+  before the card; the card says so. +1 gate, no mechanism; R117 row in gate-null.md, no count section.
+  - Lead's call at review: R117 counts as a gate (+1 under W114's mechanism) although its main number was public before the card; every gating item is copied, and a known number could only confirm the kill.
+
+- DONE partisan-xc-1 (PR #493; `research/partisan-xc-1.md`): gate PX1, cabinet left share (ParlGov, CC0) against
+  12-month country dollar returns, 18 markets 1976-2022, country and month effects. **FAIL**: b +0.69% a year per unit
+  share, DK t +0.52, rank 14/41, joint-null 30th percentile from the top; 7 of 17 countries b > 0. Lead's call: gate W121,
+  new mechanism (partisan risk-aversion premium; not W27's policy uncertainty nor W41's cabinet-change events). No fetch possible: parlgov.org refuses TLS, Dataverse is a
+  bot challenge (Tier 2); wide-25's cached table used. Browser item for the CoS (optional): ParlGov 2024 release
+  view_cabinet and view_party.
+- DONE tankan-xc-1 (W117's second replication, PR #492; `research/tankan-xc-1.md`): TANKAN large-manufacturer
+  business-conditions DI as first published, minus its trailing 10-year mean, release-dated, vs Japan's 12-month
+  return (French local), W117's design for one country. **Kill-only FAIL**: b -0.33 % a month per SD, NW t -1.30,
+  phase-null percentile 19%, calendar rank 19/41; 527 rows 1981-2024, effective N about 44 years. Sign as W117 but
+  only before 2004; 2004-2025 (first-release, archive-dated) slope zero (t +0.06). Gate W122 (card label W-new),
+  under W114's mechanism by the lead's call: +1 gate, no new mechanism (no live gate left there: R114, R117). No count section.
+  - DEEPER: pre-2004 TANKAN release dates; sample-revision steps sized (only if a new card re-opens TANKAN).
+- DONE guards-2 (branch guards-2): Tier 1 hosts refused before any folder or request
+  (`research/lib/tier1.py`, hosts by hash): eu-1 `fetch-fx` and `get`, eu-8 `fetch` (ECB data API
+  host); no code path reaches the Norway data API host (zc-curve-1 fetched it by hand), its hash is
+  in the guard for future fetchers. `scripts/backfill/small.py`: CPI file now pcpiMvMd.xlsx, the
+  unemployment-rate file dropped (no current name on disk), and an HTML page is never saved under a
+  zip/xlsx/xls name. Offline tests `tests/test_tier1.py` (audit hook: zero socket events).
+  Runner untouched.
+  - NEXT: the cached ECB data API files (eu-1 `raw-2026-11-18/ecb/`, `ecb-2026-11-18/` read by
+    eu-8) are still in place and read by `eu1_data.py build` and eu-8: move them to the quarantine
+    with a note (CoS 11:42 ruling) and make those readers fail clearly; the euro rate then needs an
+    allowed source or the owner's hand download.
+  - NEXT: `small.py` still asks the P0 host and a Yahoo host (runner switch pending; not run).
+- DONE beige-book-tone-1 (PR #497; `research/beige-book-tone-1.md`): Beige Book national-summary tone change
+  (fed-text-1's direction words, activity targets fixed on the card; no language model), 334 Books 1983-2025 dated by
+  publication, French Mkt-RF days +2..+20. **FAIL**: t +0.42 (predicted b > 0), ranks 13/41 and 28/41; release-day
+  pricing t +0.21. Gate W124 (card label W-new); lead's call: NEW mechanism (slow diffusion of real-activity news),
+  +1 mechanism, +1 gate. No count section; the summary lane recounts. Post-2009 cell (t +2.13) and backward
+  shifts are post hoc, not leads. No follow-up proposed (do not redo).
+- DONE news-pessimism-day-1 (PR #495; `research/news-pessimism-day-1.md`): daily P20 negative-word share (a published
+  general-purpose dictionary) of keyword-filtered financial articles (American Stories, cached) vs the next session's French Mkt. **Kill-only PASS,
+  unreplicated, borderline**: b -8.15 bp per SD, NW t -2.11, rank 2/41 earlier-dose calendars. Only 1927-05..1936-05
+  (2,525 sessions): the card's frozen floor of 20 financial articles a session fails after 1936. No reversal
+  (t+2..t+5 -15 bp); all-article dose nothing (t +0.31); the score follows past returns strongly. Gate W123 (card label
+  W-new), lead's call: new mechanism (daily news-tone price pressure), +1 mechanism, +1 gate. Replication not commissioned.
+  - DEEPER: replication on 1936-1963 (new card: lower floor or weekly pooling fixed first); 1880-1922 if a daily index exists.
+  - DEEPER: non-linear past-return control check (card first).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
+- DONE sentiment-joint-null-1 (W117 DEEPER follow-up, PR #487; `research/sentiment-joint-null-1.md`): calibrated nulls
+  for the two-dose (EC consumer + industry confidence) regression, 10,000 draws each, no gate. Consumer adds nothing beyond
+  industry (conditional p 0.21; joint-null percentile 21%). Industry beyond consumer borderline (conditional p 0.020, joint
+  5.06th percentile; card's weaker reading: not established). Proposed SUMMARY wording: W114 and W117 are one survey-confidence
+  signal; W114 is not a separate consumer-sentiment result; "industry carries more" only as borderline. No count change.
+  Lead's note (review): R114 (#480) and R117 (#491) killed W114 and W117 since; the joint null stands as a description of
+  2006-2025, and the SUMMARY wording becomes "W114 and W117 were one survey-confidence signal; both were killed by their
+  replications (R114, R117)".
+  - DEEPER: W114's replication on the other EC countries with both doses and these two-dose nulls; lead-lag projection check.
 - DONE ec-industry-1 (WIDER follow-up of W114, PR #482; `research/ec-industry-1.md`): the EC industry confidence
   indicator (Q2 - Q4 + Q5) / 3 in W114's design. **Kill-only PASS**: b -0.65 % a month per SD, DK t -4.91,
   joint-null percentile 0.1%, calendar rank 1/41, rule (b) does not act; 11 of 11 countries b < 0. Not independent of
@@ -857,11 +913,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W114 family: most informative next = R117, then TANKAN; no third consumer panel after R114. Lead's call: R117, partisan-xc
   and tankan-xc launched now; beige-book-tone waits; counting on each card (same economic channel as an earlier gate: under
   it, else new). Counts unchanged; no tries row.
+- DONE tally-7 (PR #490; `research/tally-7.md`): gates landed since tally-6 put into the tally families by their rules.
+  Only W115 and R106b enter (equity); W112 / W113 / W116 single-market, W118 variance outcome (pending), W119 pending,
+  W114 / W117 kill-only passes (sensitivity only; W117 since killed by R117). No reading moves by more than 10%: equity common r without W41
+  0.64% -> 0.61%, tally-2's eight x R106b 0.84% -> 0.79%, equity IR 0.265 -> 0.256, with additions 0.227 -> 0.220;
+  bond unchanged. W115 adds nothing (check E bounds it with the quarterly five). Passes counted: common r 1.36%.
+  - FOR THE SUMMARY LANE (lead decides): equity figures above; note the two passes beside them.
+  - WIDER (tally-8): catch-up tally for panel fails landed between tally-5 and W112 (R106, R111, pooled
+    W99-W111) and during tally-7 (R117, W121, R114 once merged); W117 is dead (R117), so drop it from the passes.
 - DONE fix-cache-picks-1 (PR on branch fix-cache-picks-1): tests/test_cache_picks.py green again.
   replicateold1.py input paths now built from the snaps pins (FRENCH_PIN, SHILLER_PIN, FED_H41_PIN,
   YAHOO_1D_PIN; the drivers it re-runs read the same pins), and the cfosurvey1_dates release-page walk
   is allowlisted (it walks one fixed archive, SNAP, not a latest pick). Re-runs offline: replicate-old-1
   all six gates still exact, output equal to main's code byte for byte; W112 dry and real files unchanged.
+- DONE, MOOT sentiment-eu-vintage-1 (DEEPER kill-only robustness of W114, PR #484; `research/sentiment-eu-vintage-1.md`; moot: R114 #480 killed W114):
+  W114 re-run on the consumer confidence balances DG ECFIN printed in each month's press release (open archive,
+  223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
+  percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
+  seasonal factors do not drive the pass. Counts unchanged; one note row. Moot (R114 #480 killed W114, R117 #491 killed W117): neither revives nor strengthens W114.
+
 - DONE trail-privacy-1 (runner, PR #485; `research/trail-privacy-1.md`, DECISIONS 2026-12-08): one-off privacy
   migration of `paper-trail`'s `ledger/research_tries.jsonl`, applied by the daily run itself on its first run
   after the merge: 8 keys replaced by opaque ids (`src-` + 12 hex of sha256), one `privacy-ids` line in
@@ -902,6 +972,22 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   JKP daily returns, 2,034 rows 1986-11..1999-01: FAILS, wrong sign (DK t +0.24; calendar rank 32/41,
   phase rank 24/41). Lead's call: W118, +1 gate under W83's mechanism, no new mechanism; gate row only
   in gate-null.md. Record `research/ip-asknown-1.md`. No follow-ups in this class.
+- DONE fed-record-tone-1 (2026-12-08, PR #478; `research/fed-record-tone-1.md`, card
+  `cards/fed-record-tone-1.md`; built on #460 policy-calendar-1, merged): fed-text-1's
+  frozen word list on the FOMC Record of Policy Actions 1967-1992 (directive's first paragraph,
+  tone change vs the previous release, printed release dates), 10-year par bond excess return days
+  +2..+20 (forced: no open daily 20-year 1987-1993). 252 events: t -0.64, forward-shift rank 5/41,
+  same-weekday rank 8/41: **FAIL**. Lead's call: gate W120, under W105's mechanism as W110 (+1 gate,
+  no mechanism); gate row only, count section left to a summary lane. No follow-ups (class closed).
+- DONE sentiment-eu-rep-1 (DEEPER, PR #480; `research/sentiment-eu-rep-1.md`): R114, the mandatory
+  replication of W114 (consumer confidence before lower 12-month country returns), W114's design frozen on
+  16 EC survey countries W114 and the paper never used (JKP USD returns, four controls, no dividend yield).
+  **Fails: W114 is dead.** b -0.36 % a month per SD (W114 -0.44), DK t -2.10, rank 1 of 41, but the
+  joint-null percentile is 5.8% (kill condition 4 missed). Effective N about 51 country-years. Bridge: W114's
+  own countries through the same JKP/four-control changes still give t -4.24, so the countries, not the
+  deviations, make the gap. One gate, no mechanism (lead's call); gate-null row only, no count section.
+  - W114: killed by R114 (+1 gate under W114's mechanism, no new mechanism). W117 (same mechanism) is NOT
+    killed by R114; it stands or falls by its own replication R117 (ec-industry-rep-1). No follow-ups on W114.
 - DONE tally-joint-2 (DEEPER / meta lane, PR #457; `research/tally-joint-2.md`): tally-joint-1's J3s8
   fallback re-run for W41n on the correct side (tally-6's queued follow-up), through the fixed code
   path and through an independent implementation that does not call the code under check (side
@@ -1013,6 +1099,29 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the three `search` rows at their stated N 140 / 140 / 26 + 6 variants + 1 baseline = N + 313:
   **pick bar moved, N 1,448 -> 1,761, N_eff 656 -> 798, z 4.78 -> 4.84**; mechanisms and gates
   unchanged. Follow-ups: none on this evidence.
+- DONE 2026-12-08 h8-cell-1 (data compliance; `research/h8-cell-1.md`, code
+  `research/lib/h8cell1.py`, card `research/cards/h8-cell-1.md`): W100's shown as-known cells 2
+  and 2c rebuilt from the Board's weekly H.8 release archive (266 month-end releases
+  2003-08 .. 2025-09, 176 MB under `<cache>/h8-cell-1/`, sha256 manifest) instead of the P8
+  vintages. Printed months equal P8's vintage values; dose corr 0.999997 (cell 2) and 0.99965
+  (2c). Cell 2 t +2.02 (published +2.02), 2c t +0.65 (+0.62). One `note` row. **Verdict
+  unchanged (fail); counts unchanged.** No W100 number rests on P8 now. `NOTE.txt` written beside
+  the two RTDS error pages in `philly-rtdsm/2026-11-12/` (kept; no reader, so no fetch).
+  - CHECK: `scripts/backfill/small.py` still asks for the two wrong RTDS names; fix or drop
+    them and refuse non-zip bodies.
+- DONE labels-3 (engineering and records, no try; record `research/labels-3.md`): open
+  publishers' series (Board, BLS, ETA, Census, EIA, BEA, NY Fed) are keyed in the current tree by
+  the publisher's own series code with the publisher named (`H.15 RIFLGFCY10_N.B`,
+  `BLS CUSR0000SA0`, `G.17 CAPUTL.B50001.S`, `EIA RWTC`, ...) or plain words, in text and code
+  alike; P8 copies are found through `snaps.p8path` / `p8_id` / `p8_key` (private `[P8.ids]`).
+  BLS's own ids (PPI `WPU*`, `PRS85006173`) and Shiller's column `Rate GS10` kept. No number
+  changed; runner untouched; one `note` row in `tries.md`.
+  - LEAD: after merge, move the names in `<private_dir>/labels-3-guard-pending.toml` into the
+    registry's `[guard] case_words`.
+  - FOLLOW-UP: BIS and Eurostat ids in P8 form (hh-credit-1, corp-credit-1, house-price-1,
+    irish-dose-1 and their readers), publisher A/B ids in P8 form, P8 ids named only as card
+    candidates, and lower-case feature/variant names from P8 mnemonics (`walcl-and`,
+    `unrate_rise`, `dgs10`, `dff30`, ...; need `snaps.old_variant` tokens); record section 5.
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);
@@ -1105,11 +1214,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   plus W81), bar 0.10 / 130 = 0.00077; first written as 128 / 80 on the cloud's main. The
   reproduction could not run without a download: the gate's dose is the Philadelphia Fed
   real-time workbook `cumMvMd.xlsx` (manufacturing capacity utilisation, vintages 1979-08 on),
-  which is not in the desktop cache; P8 `TCU` feeds only shown cell 10, and the gate also
-  reads `CUMFNS` (cell 9) and French files under `french/2026-12-07/` (the desktop has
+  which is not in the desktop cache; P8 `G.17 CAPUTL.B50001.S` feeds only shown cell 10, and the gate also
+  reads `G.17 CAPUTL.B00004.S` (cell 9) and French files under `french/2026-12-07/` (the desktop has
   `french/2026-11-12/`, months to 2025-12). Nothing fetched; the record's cloud numbers stand.
   - Follow-up (lead's call, small): allow one fetch of `cumMvMd.xlsx` (about 1 MB; robots.txt
-    read by wide-50) plus P8 `CUMFNS` and `TCU` with `research/lib/wide50_fetch.py`, then
+    read by wide-50) plus P8 `G.17 CAPUTL.B00004.S` and `G.17 CAPUTL.B50001.S` with `research/lib/wide50_fetch.py`, then
     re-run `research/lib/wide50.py` and compare `results/capacity-drop.md` with the record.
 - DONE variance-null-1 (DEEPER methods lane, PR #351; `research/variance-null-1.md`): size
   study on W83's real variance design (2,000 null doses each: white noise, AR at W83's acf,
@@ -1548,7 +1657,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     W96 counted new (labour-share / operating-leverage premium). On main after #370: 134
     mechanisms, 29 tested by a strategy, 94 gates, five kill-only passes, bar 0.10 / 134 =
     0.00075.
-  - WIDER (wide-58, low priority): W96 as known, from P8 vintages of A576RC1 and PCE (the
+  - WIDER (wide-58, low priority): W96 as known, from P8 vintages of BEA A576RC and BEA DPCERC monthly (the
     vintage caveat only; not a redo of the gate's choices).
 
 - [folded: summary-26] DONE eng-divcheck-2 (engineering, offline; no try logged; runner untouched; PR #377):
@@ -1953,7 +2062,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     counts toward N; F2 not waived; not retroactive. "Text channel dead (W34)" read as "one weak
     test (W34)" (note appended to `research/panic-words-1.md`). Queued in this order:
   - WIDER (inputs-map-1, queue 1): `policy-surprise-drift`: TLT days +2..+20 on the FOMC-day
-    change of the 2-year yield (primary source: US Treasury daily par yield curve, not P8 DGS2,
+    change of the 2-year yield (primary source: US Treasury daily par yield curve, not P8 H.15 RIFLGFCY02_N.B,
     which lane p8-exit-1 is reviewing; 3-month bill second dose), 2017-2025 gating,
     `derived/survey-2/fomc.csv` (drop 2025-12-10, held-out year); kill-only.
   - WIDER (inputs-map-1, queue 2): `money-growth-gate`: real M2 growth as known, 1959-1993
@@ -2656,8 +2765,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `snaps.old_variant`. No number changed in any results file (51 checked); insure3, insure4,
   ivcall1 and e4indep1 re-run byte-identical, smoothscreen1_run identical to main's re-run after
   relabelling; daily dry run main vs branch identical. One `note` row in `tries.md`.
-  - FOLLOW-UP: open publishers' series under P8 mnemonics (T10Y2Y, T10Y3M, UNRATE, PAYEMS,
-    WTISPLC, EXGEUS, RRPONTSYD, BEA ids such as A576RC1 and PCEC, BIS ids Q..HAM770A) still
+  - FOLLOW-UP: open publishers' series under P8 mnemonics (H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B, H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B, BLS LNS14000000, BLS CES0000000001,
+    spliced monthly WTI spot price (P8 copy), G.5 monthly German mark rate (P8 copy), NY Fed overnight reverse repo total (P8 copy), BEA ids such as BEA A576RC and BEA DPCERC quarterly, BIS ids Q..HAM770A) still
     carry P8's ids; relabel them with their publishers' own names if the CoS wants that too
     (cache file names are P8 ids, so code needs registry lookups like `p8_copy`).
   - FOLLOW-UP: smooth-screen-1's committed results predate p8-resource-1: a re-run (main or this
@@ -2671,7 +2780,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the User-Agent), Labor Department claims, Census housing, EIA oil; 99.7 MB downloaded. Checked
   once against every cached P8 copy (71): 51 equal on every date; the rest differ only by
   publisher revisions after the copy (PPI 2025-05..08, M2, payrolls, G.17 history, G.19 from
-  2016), P8's own rounding of T10Y2Y/T10Y3M (5 days), 2 newest claims weeks, 743 oil days in
+  2016), P8's own rounding of H.15 RIFLGFCY10_N.B minus RIFLGFCY02_N.B/H.15 RIFLGFCY10_N.B minus RIFLGFCM03_N.B (5 days), 2 newest claims weeks, 743 oil days in
   one P8 vintage. Shared loaders switched (long_x/pooled-2, data-long-4 CPI, macro.py market
   series, parked-gates-1, combo-2, invest-1, wide-35/58/59/60 readers): W33, R32 and the pooled-2
   bond/FX inputs identical; `long_x_build.panel()` differs in 34 of 58,862 values (PPI
@@ -2684,10 +2793,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     vintages retired".
   - WIDER: BEA series via the CoS browser (fetch list item 12); third-party re-source where the
     terms are free and open (BIS, Eurostat); the other publishers once their terms are read by
-    hand; EXGEUS (EUR before 1999) and WTISPLC have no primary route here.
+    hand; G.5 monthly German mark rate (P8 copy) (EUR before 1999) and spliced monthly WTI spot price (P8 copy) have no primary route here.
   - Publisher F of record section 6 (a volatility index): its terms forbid storing; the lead
     decides the existing direct cache of that index and macro.py's US equity implied-volatility index (P10 a) feature.
-  - Not switched yet (lane-specific): `wide33b`, `wide53` (DGS10 P8 API copy).
+  - Not switched yet (lane-specific): `wide33b`, `wide53` (H.15 RIFLGFCY10_N.B P8 API copy).
 - [folded: summary-28] DONE data-hunt-check-1 (data check, no try; `research/data-hunt-check-1.md`, PR see branch
   `data-hunt-check-1`): an outside agent's 38-row dataset list was checked at the sources.
   **Open and new:** the German six-exchange stock database 1871-1914 (CC BY-SA 4.0; monthly
@@ -2912,9 +3021,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   against -0.61, ranks 6 and 31 against 6 and 34. W81: the gating dose was never P8 (RTDS);
   shown cells 9 and 10 rebuilt from G.17; everything reproduces. **All three verdicts unchanged
   (fail); counts unchanged.** Downloads 2.5 MB, no new host.
-  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive.
+  - DEEPER: W100's shown as-known cell 2 from the Board's weekly H.8 release archive (DONE: h8-cell-1).
   - CHECK: `philly-rtdsm/2026-11-12/pcpiqvqd.xlsx` and `ruc_qvmd.xlsx` are HTML error pages
-    (kept, not used; no reader).
+    (kept, not used; no reader). DONE: NOTE.txt beside them (h8-cell-1).
 
 - DONE summary-29 (summary lane; branch `summary-29`, PR #449): folded #425, #436, #441 and
   #443-#448 (#444 and #445 are the one-commit copies of #427 and #442, closed unmerged) into
@@ -2999,6 +3108,25 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     other cache folders included (record, "Other cache folders"); they stay where they are
     (never deleted). NEXT (optional): a later lane may add them to the held manifest.
 
+- DONE 2026-12-08 R117 (#491, merged) killed W117 `ec-industry`; R114 (#480, merged) killed W114
+  `sentiment-eu`. The ideas-triage-2 and ec-industry-1 entries above that list R117 (and R114) as
+  next or pending are superseded: W114's mechanism has no live gate (W122, #492, failed too).
+- DONE summary-30 (summary lane; branch `summary-30`, PR #494; no statistic, no try): recount with
+  `research/lib/ledgerconsistency1.py` on main 69d38b18 (W124, #497, folded at review): **147 mechanisms, 30 tested by a
+  strategy, none passed; 126 gates; nine kill-only passes, all nine killed by their replications
+  (R114 and R117 the last two); bar 0.10 / 147 = 0.00068 (z 3.20)**. W123 pending (#495). Appended to `gate-null.md`:
+  entries for W112, W114, W117, W121, W122 (tries rows, no entry; the script saw only the first
+  three, because W121's and W122's rows start with the labels PX1 and TK1), "Count after
+  summary-30" with a step table, and a fresh complete verdict table of all 126 gates
+  (ledger-consistency-1 proposal 2). Status line appended to `gate-power.md` (proposal 3;
+  gate-power-2 #489 running). `SUMMARY.md`: #450-#493 folded (new section; P1 bond line with the
+  joint-null clause; survey-confidence wording "both killed by their replications (R114, R117)").
+  `INDEX.md`: 27 rows. `docs/guide-for-a-layman.md`: numbers refreshed. Register re-run: 5,853
+  distinct tries, N 1,761, N_eff 798, z 4.84 unchanged.
+  - CODE (small): `unlisted_gates` in `ledgerconsistency1.py` should also match a gate id inside
+    the first parenthesis ("PX1 (W121, ..."), or lanes should start gate rows with the gate id.
+  - Pending, not counted: W119 `fraud-revelation` (#477).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
@@ -3042,7 +3170,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    any changed `src/grimstrade/strategies/*` or `signals.py` file; the full checks still run
    only on `main`. (f) `tests/test_cache_picks.py` fails on `sorted(...)[-1]`, `max/min` over a
    folder listing and `iterdir()/listdir()/scandir()` in `src/` and `research/` unless the line
-   is on its allowlist with a reason (wide33b's DGS10 pick now uses `latest_dated`, same file).
+   is on its allowlist with a reason (wide33b's H.15 RIFLGFCY10_N.B pick now uses `latest_dated`, same file).
    (g) `snaps.YAHOO_1D_PIN` names the pinned Yahoo folder; the same test fails on a dated
    `yahoo-1d` path elsewhere. Left: the other folders pinned at `2026-11-12` (`french/`,
    `shiller/`, `p10/`, `fear-greed/`, `philly-rtdsm/`, about 25 research modules) are still
@@ -3343,8 +3471,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
    `fincycle-sync` (synchronisation of JST credit-to-GDP cycles, world equity minus bonds), W66
    (inflation uncertainty, AR(4) residual SD, on W63's panel; with W24, inflation uncertainty as
    a term-premium dose on bond excess returns is closed, US or this panel, 3 or 12 months).
-   Notes: W60 left unused by wide-34 was taken by wide-35; W61 used today's revised `ICSA`
-   (not as-known; the as-known `ICNSA` check flips the sign, t -1.05); the smoothing screen
+   Notes: W60 left unused by wide-34 was taken by wide-35; W61 used today's revised `ETA 539 initial claims SA`
+   (not as-known; the as-known `ETA 539 initial claims NSA` check flips the sign, t -1.05); the smoothing screen
    flags 8 of 12 JST credit-to-GDP series after 1985 (W65) and DEU, FRA, JPN (1950-84) and ESP,
    NOR, PRT (1985-2020) JST real GDP (W62). Open:
    (a) DONE (reversal-3rd-1, #350, do not redo): R64, the skip-year (s-5..s-2) country

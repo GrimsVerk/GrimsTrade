@@ -35,7 +35,7 @@ unspent P1. Grepped terms and the full table are on the card.
 
 | # | Candidate | Data | Look-ahead | Decision |
 |---|---|---|---|---|
-| S1 | `invest-rate` (Cochrane 1991; Goyal-Welch `ik`) | RTDSM quarterly vintages 1965Q4-, P8 PNFI, GDP, private stock | **as known** | **W101** |
+| S1 | `invest-rate` (Cochrane 1991; Goyal-Welch `ik`) | RTDSM quarterly vintages 1965Q4-, P8 BEA A008RC quarterly, BEA A191RC quarterly, private stock | **as known** | **W101** |
 | S2 | `public-capital` (Belo and Yu 2013) | P8 quarterly 1947-, annual stock 1925- | revised; no separate series in real time before 1996 `[memory]` | **W102** |
 | S3 | inventory-to-sales ratio | 1967- / 1992- | revised | W48's class |
 | S4 | new orders / shipments (Jones and Tuzel 2013) | 1992- only | revised | short; W48's |
@@ -64,8 +64,8 @@ rows 1974-05 .. 2025-08; predicted b < 0 (a high investment rate, a low cost of 
 - The shifted null leans negative: calendars k 79..89 months give t -2.0 .. -2.5. They sit in
   the anti-phase of the eleven-year cycle (rho_k -0.2 .. -0.3), so it is slow-dose width again,
   as W97 and W98; the true dose is less negative than three quarters of its own past.
-- Shown cells: 12 months t -0.54; **Cochrane's level ln(PNFI / private nonresidential stock of
-  the year before), today's vintage, -1.42**; today's nominal PNFI / GDP detrended -0.50; no
+- Shown cells: 12 months t -0.54; **Cochrane's level ln(BEA A008RC quarterly / private nonresidential stock of
+  the year before), today's vintage, -1.42**; today's nominal BEA A008RC quarterly / BEA A191RC quarterly detrended -0.50; no
   controls -0.32; **rows 1974-05 .. 1999-12 +1.88, 2000-01 .. 2025-08 -2.84**; without 2008-09 ..
   2009-06 -0.38; as-known four-quarter investment growth -0.25; newest vintage -0.83.
 - Post hoc, not a test: the sign flips between the halves (wrong sign to 1999, the predicted

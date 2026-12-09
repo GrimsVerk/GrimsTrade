@@ -122,7 +122,7 @@ in cash while its 12-month total return is <= 0. `ey` and `infl10` exactly as in
 and 2 months); no bond yield in the signal (it enters only through the bond return and its
 `mom12`). Its percentile uses the signal's own full history (no yield is needed, so no
 availability mask). Scored against `tsmom12-m`: train (b), train (a), and **out of sample
-1990-01..2025-10 on invest-1's inputs** (yields after 1990 are month-end `DGS10`; the signal does
+1990-01..2025-10 on invest-1's inputs** (yields after 1990 are month-end `H.15 RIFLGFCY10_N.B`; the signal does
 not use them). This is the only rule built from this lane, and its OOS number is reported
 whatever the ablations say. Bar for "adds to the trend rule" OOS is invest-1's: gain > 0 and
 p < 0.10. Caveat fixed now: the OOS window is not virgin for this rule (invest-1's `ecy-trend`

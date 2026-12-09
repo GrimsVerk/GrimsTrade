@@ -12,7 +12,7 @@ data read to 2025-10. Sketch: wide-20 P12 (`research/wide-20.md`; scored 4, park
   `research/lib/strike1_fetch.py`). Source: U.S. Bureau of Labor Statistics, retrieved
   2026-12-08 (public domain; BLS asks to be cited). BLS.gov cannot vouch for the data or analyses
   derived from these data after the data have been retrieved from BLS.gov. Cached, no download:
-  French factors (`snaps.FRENCH_PIN`), P8 UNRATE (cached 2026-11-13, one shown cell). **No Yahoo
+  French factors (`snaps.FRENCH_PIN`), P8 BLS LNS14000000 (cached 2026-11-13, one shown cell). **No Yahoo
   file and no request to any Yahoo host.**
 - **Rules read first** (quoted on the card): `www.bls.gov/robots.txt` (only admin, script and
   print paths disallowed), `download.bls.gov/robots.txt` (404, no rules), the BLS policies page

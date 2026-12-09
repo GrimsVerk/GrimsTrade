@@ -109,7 +109,7 @@ sentiment is driven by inflation and gas prices, not by future earnings.
 
 ## 8. `oil`: oil supply shock regime (video 3)
 
-**Rule (fixed).** WTI spot (`DCOILWTICO`, daily from 1986, used from the day after). Shock on day
+**Rule (fixed).** WTI spot (`EIA RWTC`, daily from 1986, used from the day after). Shock on day
 `d` when the latest price is at least 1.5x the price 182 days earlier, or at least 2x the price
 365 days earlier (a base at or below 0 gives no shock). Stocks are hostile on a shock day and for
 182 days after the last one. Gate acts on stocks only. The "favour energy" half is not tested
@@ -123,7 +123,7 @@ crashes (1999, 2009, 2020-21) also double the price and are bullish.
 
 ## 9. `y10`: 10-year yield stress (video 3)
 
-**Rule (fixed).** 10-year Treasury yield (`DGS10`, used from the day after). Gate acts on stocks
+**Rule (fixed).** 10-year Treasury yield (`H.15 RIFLGFCY10_N.B`, used from the day after). Gate acts on stocks
 and on TLT (the claim: underweight long bonds and equities). Four variants, as the note asks
 (a range of levels and the 3-month change):
 

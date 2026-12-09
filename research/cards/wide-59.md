@@ -7,10 +7,10 @@ printed**. Gate ids **W97** and **W98** (held by the lead for this lane).
 What had been read before this card (coverage only; dates and counts, no values):
 
 - **P8 graph CSVs** (P8's robots.txt read 2026-12-07: all agents allowed except
-  graph images and search pages; crawl delay 1 s kept): annual PCE housing `DHSGRC1A027NBEA`,
-  housing and utilities `DHUTRC1A027NBEA`, total PCE `PCECA` (1929 .. 2025, 97 years each);
-  quarterly housing and utilities `DHUTRC1Q027SBEA` (1959Q1 .. 2026Q3), quarterly PCE `PCEC`
-  (1947Q1 .. 2026Q3); housing starts `HOUST` (1959-01 .. 2026-10), permits `PERMIT` (1960-01 ..
+  graph images and search pages; crawl delay 1 s kept): annual PCE housing `BEA DHSGRC annual`,
+  housing and utilities `BEA DHUTRC annual`, total PCE `BEA DPCERC annual` (1929 .. 2025, 97 years each);
+  quarterly housing and utilities `BEA DHUTRC quarterly` (1959Q1 .. 2026Q3), quarterly PCE `BEA DPCERC quarterly`
+  (1947Q1 .. 2026Q3); housing starts `Census NRC starts total SAAR` (1959-01 .. 2026-10), permits `Census NRC permits total SAAR` (1960-01 ..
   2026-10). Probes that answered 404 (no monthly housing-only PCE on P8): `DHSGRC1M027SBEA`,
   `DHUTRC1M027SBEA`, `DHSGRC1Q027SBEA`. Probe files went to the lead's scratch dir (prefixed
   `wide-59`), then the fetcher wrote the cache copies; only their first and last dates were
@@ -37,7 +37,7 @@ Spent and not redone: wide-57 (other sciences on the book's prices), wide-54 (po
 and W95 (foreign holdings, official reserves, gold holdings), W96 (labour share), and every row of
 `ideas.md` / `gate-null.md`. Grepped 2026-12-07 for freight, shipping, Baltic, Cass, trade volume,
 inventory, crude, petroleum, natural gas, loan officer, SLOOS, housing start, permit, demography,
-MY ratio, electricity, industrial production, INDPRO, capacity utilisation, issuance, new issues,
+MY ratio, electricity, industrial production, G.17 IP.B50001.S, capacity utilisation, issuance, new issues,
 equity share, consumer and bank credit, M2, vehicle, claims, durable, Piazzesi, housing share,
 Yogo, Leamer, residential investment. Housing appears only as house **prices** (W55 `house-price`,
 W56 `house-value`: price booms and price-to-income); housing **consumption shares** and housing
@@ -48,7 +48,7 @@ W56 `house-value`: price booms and price-to-income); housing **consumption share
 | # | Candidate | Data (keyless, robots, length) | Look-ahead risk | Decision |
 |---|---|---|---|---|
 | S1 | `shelter-share`: housing services over total PCE (Piazzesi, Schneider and Tuzel 2007, composition risk) | P8 annual 1929 .. 2024 (housing only); quarterly housing-and-utilities 1959 on; no monthly housing-only series | revised NIPA, today's vintage; annual figures out in the advance Q4 release (late January) and revised each July `[memory]`; pre-1947 years are a later reconstruction | **gated as W97**, year Y used from June of Y+1 |
-| S2 | `starts-gap`: housing starts as known, against their own trailing ten years (the housing cycle as the leading output-gap meter) | Philadelphia Fed RTDSM vintages 1968 on, real-time ten-year windows from vintage 1973-02; P8 HOUST, PERMIT today's | **as known** (vintages); starts out about the 17th of the next month | **gated as W98**, dose from the vintage of m+1 |
+| S2 | `starts-gap`: housing starts as known, against their own trailing ten years (the housing cycle as the leading output-gap meter) | Philadelphia Fed RTDSM vintages 1968 on, real-time ten-year windows from vintage 1973-02; P8 Census NRC starts total SAAR, Census NRC permits total SAAR today's | **as known** (vintages); starts out about the 17th of the next month | **gated as W98**, dose from the vintage of m+1 |
 | S3 | durables share of PCE (Yogo 2006, durable consumption risk) | P8 `PCEDG`, monthly 1959 on | revised NIPA | not gated: a consumption-composition state like S1 with a weaker published predictive claim; a follow-up |
 | S4 | world trade volume (CPB World Trade Monitor) | keyless, monthly from 1991 only | heavily revised | not gated: short; the same output-gap channel as S2 (W36's, as wide-22's `freight-gauge` was parked) |
 | S5 | freight (Cass index on P8 from 1990, Baltic Dry not keyless) | short or not keyless | - | not gated: data; parked duplicate of W36 (wide-22 T1) |
@@ -99,7 +99,7 @@ cyclical, so the market's own past return and volatility are controls.
 
 ## W97 `shelter-share` (frozen)
 
-- **Share.** s(Y) = DHSGRC1A027NBEA(Y) / PCECA(Y), year Y (P8, today's vintage).
+- **Share.** s(Y) = BEA DHSGRC annual(Y) / BEA DPCERC annual(Y), year Y (P8, today's vintage).
 - **Dose.** D(m) = ln s(Y(m)), Y(m) = the largest Y with mi(Y+1, 6) <= m: year Y is used from row
   June of Y+1 (entry at the end of July, after the annual NIPA revision `[memory]`). A step
   series: it changes once a year. Defined from 1930-06. step-dose-1 (#379) found the full
@@ -109,10 +109,10 @@ cyclical, so the market's own past return and volatility are controls.
   defined) to **2025-08**. Seed **5697**. Mid-sample regime cut **1986-05-01**.
 - **Shown cells (not gating).** 1. Horizon 12 months (Mkt-RF of m+2 .. m+13), NW 12. 2. Detrended
   dose: ln s(Y(m)) minus the mean of ln s over the ten years Y(m)-10 .. Y(m)-1. 3. No controls.
-  4. Quarterly housing-and-utilities share DHUTRC1Q027SBEA / PCEC, ln, latest quarter whose last
+  4. Quarterly housing-and-utilities share BEA DHUTRC quarterly / BEA DPCERC quarterly, ln, latest quarter whose last
   month is <= m-2, on the gate rows where defined. 5. Rows 1947-01 .. 2001-12 (to the end of the
   paper's sample) / 2002-01 .. 2025-08 (after it). 6. Annual housing-and-utilities share
-  DHUTRC1A027NBEA / PCECA as s. 7. Without rows 2008-09 .. 2009-06.
+  BEA DHUTRC annual / BEA DPCERC annual as s. 7. Without rows 2008-09 .. 2009-06.
 - **No replication fixed** (no cached housing-share series for another market). A pass stands as
   "kill-only pass, unreplicated"; its post-2001 cell is the only out-of-paper sample.
 
@@ -127,10 +127,10 @@ cyclical, so the market's own past return and volatility are controls.
   1970-1972 vintages are not contiguous with it).
 - **Rows.** m from **1981-08** (the first m whose D(m - 103) is defined) to **2025-08**. Seed
   **5698**. Mid-sample regime cut **2003-08-01**.
-- **Shown cells (not gating).** 1. Horizon 12 months, NW 12. 2. Today's P8 HOUST, the same
-  dose. 3. Today's P8 PERMIT (permits), the same dose. 4. No controls. 5. Rows 1981-08 ..
+- **Shown cells (not gating).** 1. Horizon 12 months, NW 12. 2. Today's P8 Census NRC starts total SAAR, the same
+  dose. 3. Today's P8 Census NRC permits total SAAR (permits), the same dose. 4. No controls. 5. Rows 1981-08 ..
   2003-07 / 2003-08 .. 2025-08. 6. Without rows 2008-09 .. 2009-06. 7. As-known 12-month change
-  ln(mean S(L-2..L) / mean S(L-14..L-12)) as the dose. 8. Today's HOUST on the long rows
+  ln(mean S(L-2..L) / mean S(L-14..L-12)) as the dose. 8. Today's Census NRC starts total SAAR on the long rows
   1977-10 .. 2025-08 (the first m whose D(m-103) exists from 1959).
 - **No replication fixed** (no cached starts series for another market). A pass stands as
   "kill-only pass, unreplicated".
