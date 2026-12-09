@@ -91,6 +91,7 @@ Every configuration run through the harness appends a row to `tries.md` at the m
 `variant` (could have been selected), `baseline`, or `robustness` (same configuration on other
 data, costs or prices, after the choice was made). Cards fix the variants in advance; the number
 of variants per idea is kept small because each one raises the bar the deflated Sharpe sets.
+A gate's own row starts its Variant cell with the gate id (`W130 (card label ...`, `R130, lane-1 ...`) or puts it first in the card label's parenthesis (`AB1 (W130, ...`); `research/lib/ledgerconsistency1.py` reads it only there, and a test fails on new rows that do not (ledger-consistency-2).
 
 ## Disclosures
 

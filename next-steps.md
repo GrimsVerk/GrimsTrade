@@ -861,6 +861,26 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     open proxy), (2) QQQ issuer's terms page; optional (3) the listing exchange's and index provider's terms.
     Names and URLs in the private notes.
 
+- DONE ledger-consistency-2 (engineering, no statistic, no try; branch `ledger-consistency-2`): `ledgerconsistency1.py`
+  now reads a tries row's gate id where the house formats put it (`row_gate_id`: leading id, "gate W113",
+  or the first token of a card label's parenthesis, "PX1 (W121, ..."); `unlisted_gates` and `gate_rows` use
+  it, so summary-30's misses (W121, W122) are listed on a gate-null cut before their entries. Only the
+  first token of the parenthesis counts: W117's row "EI1 (W number by the lead; proposed under W114's
+  mechanism)" would otherwise parse as W114; it stays unparsed (frozen). Gates with no id-carrying row
+  (frozen, listed in the test): the five early labels, W3, W12-W17, W19-W31 (logged by idea name), W35
+  (renumbered from W34), R106b (row "R106-AK"). New rows after `TRIES_CUTOFF` (the W123 row of 2026-12-08
+  22:26) that look like gate rows must carry the id (test). Also: verdict-table rows saying "kill-only
+  PASS" count as passes (W123 was missed). Recount on main 5ccd26e7: **148 mechanisms, 30 tested, 127
+  gates, ten kill-only passes** (step from summary-30's 147/30/126/9: W123, #495, new, unreplicated pass).
+  Convention line in `research/protocol.md` ("Counting tries").
+  - Not done: no count section for W123 in gate-null.md (summary lane).
+
+- DONE news-pessimism-rep-1 (R123, required replication of W123, PR #504; `research/news-pessimism-rep-1.md`): W123's
+  design frozen on 1936-05-19 .. 1963 of the same American Stories counts (W123's floor fails there; floor fixed from
+  counts only at 2 financial articles and 200 tokens a session). **FAIL, W123 dead**: b +0.07 bp per SD, NW t +0.07,
+  rank 24/41, 7,238 sessions. Bridge: W123's own span at the new floor t -2.38, so the years, not the floor, make the
+  gap. +1 gate under W123's mechanism, no mechanism; R123 row in gate-null.md, no count section. Follow-ups: none
+  (W123's DEEPER items lose their purpose).
 - DONE 2026-12-09 private-publish-4 (PR #502, supersedes #499 and #483, which it contains; runner change, private mode only, stays off): CoS ruling 23:50 UTC built. In private mode every book that reads or holds a P2-priced instrument (all ETF books, the ETF yardsticks included) publishes commitment lines only: no label, no performance figure, no band, no dash. The coin books (`buy_hold_btc`, `crypto_mean_reversion`) keep labels and monthly whole-percent returns (frozen cells). The split is measured from what each book's code touches (`grimstrade.pricesource`: read-logging history, audit hook, second run without the ETFs, holding counts; sticky), not a list and not `rulekind`. No LP, scipy or numpy at run time (no runtime dependency at all); the LP is a CI test showing the public set bounds no P2 return beyond the prior, and a record with an independent ETF walk after the switch gives byte-identical public files (hashes aside). Public mode byte-identical to main (two dry runs). Follow-ups: an inverting review of this design; forward-registry item 7 (P2-scored forward rules may still publish whole-percent figures) is for the CoS; the owner decides whether the thin public ETF trail is worth switching on (item 2 of "Needs the owner's hands"). Record `research/private-publish-4.md`.
 - DONE 2026-12-08 private-publish-3 inverting review 2 (PR #499; research/private-publish-3.md, "Inverting review 2"): **NOT READY for the secrets**. Fixed on the branch: the quarter that straddles the switch is never published (it pinned a P2 return to 0.03-0.21 points in about 2% of switch quarters; the runner treated the public pre-switch months as unknown), and a cell already on the page keeps its text (revisions, reopen failures and closed books could publish a second version). Open, for the CoS: (a) labels plus quarterly bands reach 0.17 points (1 of 300 idealised two-year records, month-end labels only; the runner's LP has no labels): options are label half-spaces in the LP, labels only at quarter ends, or no labels for books whose label compares a P2 price with anything but itself; (b) a withheld cell's dash names the withheld band (0.54 points; all 4 withheld cells in 2,400 quarters had one cutting band): proposed keyed decoys (withhold each P2 cell also with about 2% probability from a coin keyed by the salt secret); (c) `rulekind` calls a rule of many clean comparisons discrete (strict xfail tests). Public mode byte-identical to main (two dry runs).
 - DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
@@ -3203,6 +3223,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CODE (small): `unlisted_gates` in `ledgerconsistency1.py` should also match a gate id inside
     the first parenthesis ("PX1 (W121, ..."), or lanes should start gate rows with the gate id.
   - Pending, not counted: W119 `fraud-revelation` (#477).
+
+- DONE 2026-12-09 gate-power-2 (PR #489; card first): per-gate power table, `research/results/gate-power.md`, record `research/gate-power-2.md`. 83 of 116 gate ids re-run from their own code (shared fit captured, tally lanes' planted-effect method, 1,000 draws per r). Rule (b) (upper bound) median power 46% at partial R^2 1%, rule (d) 32%; r 1% is a median annual IR of 0.36, and at IR 0.15 (realistic live size; post-hoc yardstick, not on the card) the median gate had about 20% power. Post-hoc reading: the 0-of-118 record rules out large effects, not realistic small ones. No gate row, no count change.
+  - WIDER: adapters for the 19 own-statistic gates (early wide-6 .. wide-10, W105, W109, W110, W115) and the two-way designs W64 / R64; W80 / W81 once their pinned French snapshot (2026-12-07) is on the desktop.
+  - DEEPER (lead's call): a gate card states its rule (b) power at IR 0.15 and 0.30 from `research/lib/gatepower2.py` before it runs.
 
 ## Lane queue (each from `main`)
 
