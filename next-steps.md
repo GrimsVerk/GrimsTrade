@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 gate-power-cure-1: cure W82 on the open Philadelphia Fed real-time unemployment vintages (reproduce recorded t first), gate W58/W74/W91/W98/W108 cached draws, list curable held rows; branch gate-power-cure-1 (based on gate-power-custody-2, PR #550).
 - DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
   `research/gate-power-custody.md`): run-time audit of the 32 listed gate-power rows; 13 untouched, 18 held
   (P8 on the row's path, open copy not on disk), R36 withdrawn; gate-power-2's kept 61 rows median 43.1% at
