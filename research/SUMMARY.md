@@ -544,26 +544,29 @@ listed under "Still open".
 
 ## Verdicts of 2026-12-09 (desktop lead, early morning, #511-#521)
 
-In plain words: one more old idea was tested again and died. Countries that invest a larger share
+In plain words: two old ideas were tested again and died. Countries that invest a larger share
 of their output than in their own previous decade had slightly lower stock returns the next year
-(16 countries, 1880-2020), but far too weakly to pass (W125). It was the first test allowed under
-the rule for re-testing a dead idea, and it counts as one more gate. Two other candidates were
+(16 countries, 1880-2020), but far too weakly to pass (W125). Markets did earn a little less in
+the month after their central bank had been raising rates (57 markets, 1996-2025), and that one
+missed the gate only narrowly (W126). They were the first two tests allowed under the rule for
+re-testing a dead idea, and each counts as one more gate. Two other candidates were
 stopped before any number because they could not have seen a realistic effect. The family tally
 took W125 in and checked how the gates' calendars overlap; the equity effect that the run of
 fails still allows stays about 0.22 in information-ratio terms (a post hoc reading). A search for
 new ideas found two with real power on long open panels; both are at step 1. The daily runner is
 healthy.
 
-The desktop lead merged nine PRs after summary-31 (#513): #511, #512 and #516-#521 (#514 was
+The desktop lead merged eleven PRs after summary-31 (#513): #511, #512 and #515-#521 (#514 was
 folded by summary-31; its record row is added to the index here). **Counts, recounted with
 `research/lib/ledgerconsistency1.py` in "Count after summary-32" (`gate-null.md`): 148
-mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes, all ten killed
+mechanisms, 30 tested by a strategy, none passed; 130 gates; ten kill-only passes, all ten killed
 by their replications; family bar p < 0.10 / 148 = 0.00068 (mechanism-bar z 3.20).** W125 is
-under W48's mechanism (lead's call), so the mechanism count and the bar do not move. **Pick bar
+under W48's mechanism and W126 under `fed-hiking`'s (lead's calls), so the mechanism count and
+the bar do not move. **Pick bar
 unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-32: 5,876 distinct tries).
-W119 (`fraud-revelation`, #477) and `policy-rate-xc-1` (#515) are still open, not counted.
+W119 (`fraud-revelation`, #477) is still open, not counted.
 
-### Gates (W125 fails; the first re-test of a dead mechanism)
+### Gates (W125 and W126 fail; the first two re-tests of dead mechanisms)
 
 - **invest-rate-xc-1 (#512): W125 `invest-rate-xc` fails; W48's mechanism stays dead.**
   Cochrane's (1991) investment-return link on 16 JST countries, 1,585 country-years, outcome
@@ -573,6 +576,16 @@ W119 (`fraud-revelation`, #477) and `policy-rate-xc-1` (#515) are still open, no
   -1.31, rank 5 of 41 earlier-dose calendars, 17th percentile of the shared-phase null. The card
   showed the re-test rule's power guard before any number (analytic 0.83 at IR 0.30 against W48's
   best earlier gate, 18.8%). +1 gate under W48's mechanism, no new mechanism (lead's call).
+- **policy-rate-xc-1 (#515): W126 `policy-rate-xc` fails, narrowly; `fed-hiking`'s mechanism
+  stays dead.** BIS policy rates for 57 JKP markets, 1996-2025: a market whose central bank had
+  raised its rate by more than 0.25 points over six months earned less the next month (b -0.345%
+  a month, DK t -2.07, rank 2 of 41 earlier-dose calendars), but the shared-phase joint null's
+  95% abs t is 2.14 (percentile 2.8), so the #284 condition is missed; the paper's own dose (last
+  change a cut) gives nothing (t +0.53). +1 gate under `fed-hiking`'s mechanism (a
+  strategy-tested mechanism with no earlier W gate), no new mechanism (lead's call). Caveat: the
+  power guard passed only on the month-demeaned dose (0.759 at IR 0.30 against 0.162); on the
+  raw dose it would have failed (0.24 / 0.53), because rate cycles move together across
+  countries, so the test is a country-relative reading.
 
 ### Stopped at step 1 (no statistic, no card, no gate)
 
@@ -613,7 +626,10 @@ W119 (`fraud-revelation`, #477) and `policy-rate-xc-1` (#515) are still open, no
   oversized (W64 28.7% false passes at r 0), so their power is overstated. **R106**, the gate the
   re-test rule leaned on for trilemma-shock-xc-1, has 51.6% at r 1%, post hoc about 71% at IR 0.30
   (simulated, an upper bound) against the analytic 0.89; either way it is W106's best earlier gate
-  and the call stands. Which power number a guard should cite is open for the lead.
+  and the call stands. If all 20 gates had a true effect of r 1%, about 8.4 would have passed
+  their own gate; with no effect about 1.5; observed 3 (W114, W117, W123), all killed by their
+  replications, nearer no effect (a rough comparison: the gates' own rules are not the simulated
+  one). Which power number a guard should cite is open for the lead.
 
 ### Runner, records and tools (counts unchanged)
 
@@ -629,8 +645,8 @@ W119 (`fraud-revelation`, #477) and `policy-rate-xc-1` (#515) are still open, no
 
 ### Lessons
 
-- **A re-test under the power guard can be run and still fail cleanly** (W125: guard 0.83, t
-  -1.31): the guard buys a fair test, not a pass.
+- **A re-test under the power guard buys a fair test, not a pass** (W125: guard 0.83, t -1.31;
+  W126: guard 0.76, t -2.07, missed narrowly).
 - **A tally bound that chains linked gates is loose by construction** (tally-9): a joint
   simulation, not a Frechet chain, is the way to tighten it.
 
