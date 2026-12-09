@@ -71,3 +71,19 @@ as-known rows (all): 4676; gate rows: 1446
    analytic_years 0.053, analytic_gp2_neff 0.028, r_at_ir 0.657, gp2_rule_b 0.313, gp2_t319 0.192
    bar (new mechanism): central power at IR 0.30 >= 0.70
 ```
+
+## Step 1b (card amendment 2, c10a0243; code 80397ab9): simulated power of CX1's own DK t
+
+Produced by `uv run python -I research/lib/p8audit.py research/lib/carbonxc1.py step1b`; synthetic outcomes only, no return or oil value read; one process, about 9 s.
+
+```
+step 1b: 1446 rows, 88 markets, 22 return years 2000-2024; z 3.211; DK lags 2; 2000 draws per cell
+noise | IR | P(b>0, t>=z) | P(t>=2) | P(|t|>=1.96) | mean t | SD t | mean t/sqrt(years)
+central | 0.00 | 0.0110 | 0.0530 | 0.1070 | 0.017 | 1.267 | 0.004
+central | 0.15 | 0.9645 | 0.9990 | 0.9990 | 6.146 | 1.952 | 1.310
+central | 0.30 | 1.0000 | 1.0000 | 1.0000 | 12.434 | 3.310 | 2.651
+iid | 0.00 | 0.0090 | 0.0425 | 0.0915 | 0.022 | 1.200 | 0.005
+iid | 0.15 | 0.9695 | 0.9995 | 1.0000 | 5.978 | 1.809 | 1.275
+iid | 0.30 | 1.0000 | 1.0000 | 1.0000 | 12.080 | 3.088 | 2.575
+guard: the central row at IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 2)
+```

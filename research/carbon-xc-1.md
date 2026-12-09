@@ -1,4 +1,4 @@
-# carbon-xc-1 step 1: the dose side clears the power bar (P 1.00 at IR 0.30, 0.71 at IR 0.15, N_eff 738); no return read, no gate run; the gate (CX1) waits for the lead's go
+# carbon-xc-1 steps 1 and 1b: the dose side clears the power bar, by the analytic method (P 1.00 at IR 0.30, N_eff 738) and by simulating CX1's own DK t on the real rows (P 1.000 at IR 0.30, 0.96 at IR 0.15); the DK t is oversized on 22 years (null size 1.1% at the bar against 0.07%); no return read; gate W129 waits for review and the lead's go
 
 Lane `carbon-xc-1`, 2026-12-09 (UTC), branch `carbon-xc-1` from `main` 5b2ee51f. Idea:
 `research/ideas-hunt-7.md` rank 1 (`carbon-xc`, #556). Card `research/cards/carbon-xc-1.md`
@@ -12,6 +12,31 @@ gate, no try, no count change: 150 mechanisms, 30 tested by a strategy, 132 gate
 W128" in `gate-null.md`).
 
 ## In plain words
+
+- **Step 1b (the lead's condition for a go; card amendment 2 pushed before any draw).** The
+  analytic power treats 738 rows as independent; CX1's DK t rests on 22 year sums. So step 1b
+  ran the gate's exact statistic (two-way projection, the card's regressors, DK t by return year,
+  2 Bartlett lags over calendar distance, the empty years kept) on the real 1,446 rows and the
+  real dose, with synthetic outcomes: a world year factor with unequal loadings, unequal market
+  volatility and t(5) shocks; 2,000 draws per cell. **Guard number: share of draws with b > 0 and
+  DK t >= 3.211 at IR 0.30 = 1.000 (needs 0.70): met.** At IR 0.15: 0.965. i.i.d. noise gives
+  the same (1.000 / 0.970).
+- **Size under the null is too large, as feared, but not in a way that touches the bar's
+  verdict.** With no planted effect, the DK t has SD 1.27 instead of 1. 1.1% of draws reach
+  t >= 3.211 (nominal 0.066%), 5.3% reach t >= 2 (nominal 2.3%) and 10.7% reach |t| >= 1.96
+  (nominal 5%). So a DK t on these 22 years must never be read against normal tails. CX1's
+  gating conditions do not rely on it: rank 1 of 21 among earlier-dose calendars and the #284
+  shared-phase null are both measured on the same statistic. Deflating the planted t by 1.27
+  still leaves a mean t near 9.8 at IR 0.30, far above the bar.
+- **What the card's IR means in portfolio terms (shown, post hoc reading of the pre-registered
+  column).** The card's IR is per independent unit-year. Planted at 0.30 per row, the mean t over
+  sqrt(22 years) is 2.65: the yearly cross-country portfolio would have an information ratio of
+  about 2.7, a very large effect. A per-year portfolio IR of 0.30 would give a mean t of about
+  1.4 (0.30 x sqrt(22)), and the gate would almost never reach 3.211 (a linear scaling of the
+  table, not a run). That is a property of the bar on 22 years, true for any annual design of
+  this length, not of this dose. The lead should know it before giving the go.
+
+Step 1 (analytic):
 
 - **Counting.** The lead first called carbon-xc a new mechanism ("carbon-transition premium");
   the CoS then ruled (19:30 UTC) that it is a re-test under W29 unless the lane states in two
@@ -88,6 +113,6 @@ gate number comes from the lead.
 
 ## Follow-ups
 
-- Lead: confirm NEW or re-test (the bar is met either way) and give the gate number and the go.
+- Lead: NEW accepted (CoS may still rule re-test; the bar is the same), gate W129 reserved; the go for step 2 follows a fresh review and merge of #557.
 - Step 2 should report the DK t's size on these 22 years (the #284 null does this) and keep the
   R - t <= 4 cell as shown only.
