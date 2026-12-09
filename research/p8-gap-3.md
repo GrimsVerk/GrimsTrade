@@ -110,3 +110,101 @@ argv), under `p8audit.py`. A row is clean when its true fit is found among the r
 a run that the hook either never stopped or stopped only after it (the hook stops the run at the
 first P8-origin open or listing; a run that exits 3 but continues past a swallowed refusal is
 checked by hand). A row not found before a P8 stop goes to step B and the decision rule.
+
+Note on running: step C was run by a scratch driver with the same module list, arguments and
+file handling as the committed `research/lib/p8gap3_stepc.py` (committed after the run; it calls
+`p8audit.py` with the running interpreter instead of `uv run python`). The step A / B outputs of
+W59 were written to gate-power-custody's audit folder before the folder copy was taken; copies
+are under `<cache>/p8-gap-3/audit/`.
+
+## 4. W59: result
+
+| Step | Run (as-run tree `5c810d8e`, under `p8audit.py`, flag unset) | Exit | Result |
+|---|---|---:|---|
+| A | `gpcustody_audit.py <tree> wide34 --gates W59 --check gate-power-2` | 3 | stopped by the hook at the first P8-origin open, after 0 recorded fit calls and 62 cache files opened (the IHPD releases and French files); W59's true fit not reached |
+| B | the same with `--rebuild` (W59's gate lines only) | 0 | 0 P8-origin opens or listings; true fit at call 0, t equal to gate-power-2's within 1e-6; 40 later same-design calls (K 40); 82 calls in all |
+
+Reading (code path, `wide34.main` as run): the dose (IHPD real disposable income releases), the
+outcome and controls (French files) and the rows are built first; the P8 open is the next line,
+`cc.load_vintages(hp.P8V_DIR, hp.sid)`, W55's P8 vintages for the dry-run line "corr with W55's
+dose", which feeds no fit. So under the fixed rule W59 is **untouched**: no P8 value reaches its
+design, its recorded power figures stand, it stays in every aggregate. Its capture run did read
+P8 copies after #406, so it joins `snaps.GP2_UNTOUCHED_P8_RUN` (W58, **W59**, W91, W95, W98-W101,
+W108): `p8_guard` now refuses its cached gate-power-2 draws and design without
+`GRIMSTRADE_P8_REPRODUCE=W59` (tests in `tests/test_p8guard.py`).
+
+**Aggregates: no change** (re-run of the existing code under the hook, flag unset, nothing
+written): `gpcure1.py --aggregates` and `gpcustody_recompute.py` print before = after =
+gate-power-2 65 kept rows, median rule (b) power at r 1% 46.3%, expected passes 30.7; all 84
+kept rows 41.5%, expected passes at r 1% 38.6. `results/` unchanged.
+
+## 5. Step C: the other kept rows
+
+57 runs of step A (all 62 kept rows of gate-power-2 and -3 that no audit had covered, by capture
+module; `<cache>/p8-gap-3/stepC-summary.json`), flag unset, under `p8audit.py`: **every run exited
+0, with no P8-origin open or listing at all** (the hook refuses both and makes the run exit 3).
+Each row's true fit was found among the recorded calls, except where the run records no fit
+calls: beige-book-tone-1 (W124), fed-record-tone-1 (W120), fed-text-1 (W110), policy-surprise-1 /
+-2 (W105, W109) and spread-unseen-1 (W79) are time-series gates whose fit function this audit does
+not wrap; their runs went to the end (6 to 512 cache files opened) without touching a P8-origin
+path, which settles them the same way. Eleven runs stop at 400 recorded calls, as their stored
+captures did (gate-power-2 / -3 stop at the same limit), so nothing after that point ran in the
+capture either.
+
+The rows covered: R53, W107, W38, W39, W116, R106b, W106, W111, R111, W113, W41n, W22, W23, W24,
+W25, W26, W28, W29, W30, W35, W40, W41, W18, W43, W44, W45, R45, W46, W47, W49, W57, W62, W65,
+W68, W69, W71, W72, W75, W77, W84, W85, W88, W89, W93, W103, W104 (gate-power-2) and W64, W114,
+R64, R106, W124, W112, W117, R117, W120, W110, W118, W105, W109, W79, W122, R114 (gate-power-3): 46 + 16 = 62, which with the 22 audited before makes the 84 kept rows.
+Together with #550's audit (32 rows and three checks), p8-slip-2 (W56) and W59 here, every kept
+row of both lanes has now had a run-time audit. **No other row is affected**; hook-replay-1's
+list of capture modules that stop at a P8 guard today maps only to rows already audited, held,
+withdrawn or P8-built, apart from W59 and W33 (section 6).
+
+## 6. W33 (lead's addition after the #572 review)
+
+#550 lists W33 "untouched (the run read the p8sub copies)", but on today's tree `parkedgates1`
+stops at `p8_guard` at call 50, before W33's fit (hook-replay-1). Same audit:
+
+| Run (under `p8audit.py`, flag unset) | Exit | Result |
+|---|---:|---|
+| as-run tree `5c810d8e` | 0 | 140 calls to the end, no P8-origin open or listing; W32, R32, W33 true fits at calls 0, 28, 50 (within 1e-6) |
+| today's tree, after the fix below | 0 | the same 140 calls and true fits; no P8 touch |
+
+Cause of today's stop: a labels-3 regression in `parkedgates1._read`. `snaps.p8path` now names
+a copy by its own id (from the private registry), while `p8sub.COPY_LAST` is keyed by public key,
+so the four re-sourced series (Z.1 for W33; H.15 and BLS CPI for R32) missed the lookup and fell
+through to the raw-copy path, which the guard refuses. In CI, without the registry, the names
+agree, so no test saw it. Fixed by mapping the file name back with `snaps.p8_key`; test
+`tests/test_parkedgates1.py` (made-up ids). **W33 (and W32, R32) stay untouched**; their capture
+read no P8-origin file, so their draws are not refused and no aggregate changes.
+
+## 7. Corrections to hook-replay-1's record (lead's review of #572)
+
+Written here because #572 is not merged; once it is, the same three lines belong as a dated note
+in `research/hook-replay-1.md`:
+1. The h8-cell-1 refusal exited **1** (the hook's `P8AuditError` was not caught, so the script
+   failed), not 3 (its run log: exit 1, one refusal).
+2. tally-11-open's replay also rewrote `doses-pair.json` and `manifest-read.jsonl` in its cache
+   folder (deterministic); the three files the record names are byte-identical to the #545
+   reviewer's pre-replay copies.
+3. Of the 28 stored gate-power-2 captures with no fit call, `wide10_mint`, `wide8_catclaims` and
+   `wide8_geomag` failed on missing lane data files, and `parcarry1`, `wide47` and `zccurve1gate`
+   now stop at `p8_guard`; none has fit calls, so no number moves.
+
+## 8. Files and counts
+
+- Code: `research/lib/h8cell1.py` (`p8_vintages`, guarded), `research/lib/snaps.py`
+  (W59 in `GP2_UNTOUCHED_P8_RUN`), `research/lib/gpcustody_audit.py` (`--rebuild W59`),
+  `research/lib/parkedgates1.py` (`_read` key fix), `research/lib/p8gap3_stepc.py` (step C).
+- Tests: `tests/test_h8cell1.py`, `tests/test_p8guard.py`, `tests/test_parkedgates1.py`.
+- Cache (never committed): `<cache>/p8-gap-3/` (audit JSONs, the step C summary, a copy of
+  gate-power-custody's audit folder taken before step C, whose files were restored after each run).
+- One note row in `research/tries.md`. **No count change**, no gate, no statistic beyond the
+  re-run of the existing recompute (unchanged).
+
+## Follow-ups
+
+- When #572 merges: the three corrections of section 7 as a dated note in its record.
+- Labels-3 class of bug: any other reader that strips
+  `p8path(...)` prefixes and looks the remainder up by public key (a grep of `removeprefix(p8path`
+  found only `parkedgates1`; worth a test that runs with a fake registry).
