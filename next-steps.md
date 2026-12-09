@@ -902,6 +902,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     snapshot`, then `... verify` and `... compare`; note the revision counts. Cadence (desktop timer or manual
     habit; no GitHub workflow, owner data rule 2) is the CoS's call: record section 6.
   - WIDER: add `WS_GLI` / `WS_XRU` to `FLOWS` if a gate needs them.
+- DONE tally-12-joint (PR #553; `research/tally-12-joint.md`): joint re-pairing of the linked gates on
+  tally-11-open's open set (post hoc). Two reviews: the bounded variant missed failed edges inside a
+  joint part (fixed, `bound_inner`); tally-11-open's chain is not the most cautious reading of its own
+  links. Readings (HM common r without W41): joint 0.35%, bounded 0.45%, ISO3-keyed chain 0.46% (not
+  carded), tally-11-open's chain 0.63%, every link bounded (`allfrechet`) 0.70%; IR95 joint 0.192 /
+  0.175, chain 0.249 / 0.237, every link bounded 0.275 / 0.321; J3 joint 0.44%, bounded 0.51%, every
+  link bounded 0.64%, chain 0.70%. Keying error: W121-W56 is +0.030 on all markets, not +0.22 (two-letter
+  codes met Japan cells only); correction lines appended to tally-11-open / tally-9. SUMMARY (CoS ruling
+  R2) relies on the most cautious: common r about 0.70%, IR95 about 0.275 / 0.32, J3 0.70% (chain);
+  chain and joint figures named beside it. Follow-ups: DEEPER true joint simulation of the five
+  under-reached edges (R114-R117, R106-W39 / W64 / R106b, W125-R53); a carded rule for which links a
+  tally bounds (readings run 0.35% to 0.70% on that choice).
 - [folded: summary-33] DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
