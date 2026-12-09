@@ -847,7 +847,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   after summary-31" (bar 0.10/148 = 0.00068, z 3.20) and verdict rows for W123, R123. SUMMARY: verdicts of 2026-12-09
   (W123/R123, gate-power-2, tally-7/8 with the equity IR as headline, re-test rule, ETF open-source finding); INDEX rows
   for ten records (its header counts were one row behind since summary-30: corrected to 360); guide counts; register
-  re-run 5,863 tries, N 1,761 / N_eff 798 / z 4.84 unchanged.
+  re-run 5,865 tries, N 1,761 / N_eff 798 / z 4.84 unchanged; #514 (trilemma-shock-xc-1, stopped, no statistic) folded.
   - For the lead: the re-test rule (CoS-confirmed) is in SUMMARY and gate-null.md but not in docs/DECISIONS.md; add it
     there if it should bind cards. The audit still lists W117's frozen "EI1 (...)" tries row as unparsed (by design).
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new

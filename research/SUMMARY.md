@@ -229,7 +229,7 @@ listed under "Still open".
   the same seven (t -1.59 on the wrong side, #291) and on a duration-neutral 5y-10y curve trade
   (t -2.49 on the wrong side, largely from mixing zero-curve and par pricing by a post hoc
   check, #303).
-- **The bar for a new rule is measured, and rebuilds on any computer.** 5,863 distinct tries
+- **The bar for a new rule is measured, and rebuilds on any computer.** 5,865 distinct tries
   logged (the register reads every pushed branch, open ones included; since #434 rows identical
   in every cell count once, 42 such copies, and a `search` row counts at the N it states). N for
   a new pick is 1,761 (1,195 selectable tries, 554 from nine `search` rows, 12 live books), worth
@@ -555,14 +555,14 @@ equity effect that the run of fails still allows is about 0.22 in information-ra
 0.26). A rule now says when a dead mechanism may be tested again. For the runner's ETFs no open
 daily price source exists.
 
-The desktop lead merged ten PRs after summary-30 (#494): #485, #489, #495, #501, #504-#506 and
-#508-#510; tally-7 (#490), #498 and #500 merged during summary-30's review and are folded here
+The desktop lead merged eleven PRs after summary-30 (#494): #485, #489, #495, #501, #504-#506,
+#508-#510 and #514; tally-7 (#490), #498 and #500 merged during summary-30's review and are folded here
 (guards-2, #496, was folded there). **Counts, recounted with
 `research/lib/ledgerconsistency1.py` in "Count after summary-31" (`gate-null.md`): 148
 mechanisms, 30 tested by a strategy, none passed; 128 gates; ten kill-only passes, all ten killed
 by their replications; family bar p < 0.10 / 148 = 0.00068 (mechanism-bar z 3.20).** W123 and
 R123 landed without count sections; summary-31 counts them and appends their verdict-table rows.
-**Pick bar unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-31: 5,863
+**Pick bar unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-31: 5,865
 distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
 
 ### Gates and replications (W123 passed kill-only, then died)
@@ -614,7 +614,10 @@ distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
   (lead's, confirmed by the CoS): a dead mechanism may be re-tested only if the card shows,
   computed and pushed before any outcome, power at IR 0.30 of at least 0.70 and at least twice
   its best earlier gate's; it adds one gate to N whatever it finds, and a pass is only kill-only
-  and needs its own replication.**
+  and needs its own replication.** The first candidate under it, **trilemma-shock-xc-1 (#514),
+  stopped at step 1 with no statistic**: the paper's sign puts it under W106's mechanism, and
+  W106's own JST replication R106 already had more power (0.89 at IR 0.30 against this test's
+  0.80), so "twice the best earlier gate" cannot be met. No card, no gate, counts unchanged.
 
 ### Data for the runner (no test, counts unchanged)
 
@@ -2606,9 +2609,9 @@ live code versions (#166).
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
   3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
   scheduled run before it.
-- Open at the time of writing (2026-12-09, after #510): this summary (summary-31, #513); gates
-  W119 `fraud-revelation` (#477), `invest-rate-xc-1` (#512) and `trilemma-shock-xc-1` (#514);
-  engineering #467, #483, #499, #502, #507 and #511. #337-#510 are merged and folded, except
+- Open at the time of writing (2026-12-09, after #514): this summary (summary-31, #513); gates
+  W119 `fraud-revelation` (#477) and `invest-rate-xc-1` (#512); engineering #467, #483, #499,
+  #502, #507 and #511. #337-#510 and #514 are merged and folded, except
   #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
   #439, #445, #465 and #508 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
