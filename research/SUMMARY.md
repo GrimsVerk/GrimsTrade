@@ -2750,7 +2750,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 - Data quality (smooth-screen-1, #246, descriptive): **606 cached series-periods screened for
   smoothing, averaging, interpolation and staleness**: 45 smoothed or interpolated, 43 stale, 56
   mildly averaged, 461 raw, 1 too short. One past result could carry look-ahead: invest-1's train period used
-  Shiller's GS10, a straight line between January values before 1953-04 (rescored in #250: the
+  Shiller's 10-year yield, a straight line between January values before 1953-04 (rescored in #250: the
   edge stays). Every other scored verdict is unaffected or would only get stronger.
 - Data fix (rail-1, #242): **the cached publisher D railroad file (US railroad stock price index, smoothed (P15 b)) is Macaulay's smoothed
   curve, not the price index** (lag-1 autocorrelation +0.96, a two-sided smoother, so a trend rule
