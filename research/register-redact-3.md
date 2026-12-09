@@ -70,19 +70,18 @@ variant-less line; 7 register rows; 7 rows of `research/tries.md`; its row in `r
   The second append-only log (the register) is cleaned by its own regeneration (77 rows of stage 3;
   its 65 stage-2 rows were cleaned by #507). Its note is the `research/tries.md` note row, which the
   register copies like any row.
-- **Guard test** (`tests/test_no_downloaded_data.py`): `test_no_private_source_in_research_keys`
-  uses the substring matcher with the registry's `allow_runs`; a variant id (`src-`) and an idea
-  id (`idea-`) are skipped. With the private registry it passes on this branch; without stage 3
-  it would fail on the 77 keys and the idea. The line check of other files is names-ids-4's
-  (#533): its matcher (`name_patterns`/`hits`/`Excuses`) is the same rule. #533 was still in
-  review, so this branch is NOT based on it; it adds a minimal loader of the same rule
-  (`substring_terms`, `allow_runs`, `substring_hit`; no `existing` excuses, which stage 3 makes
-  unnecessary for research keys). Whichever merges second resolves `tests/test_no_downloaded_data.py`
-  by taking #533's functions and test, plus this branch's two additions: `named_keys` skips an idea
-  id (`ledger.IDEA_PREFIX`) as it skips a variant id, and `test_research_keys_match_names_as_substrings`
-  (rewritten on #533's `hits`/`excuses`). After the held step and the run that applies stage 3,
-  the `[guard.existing]` lines and keys that cover these rows are deleted from the private
-  registry (lead, 2026-12-09).
+- **Guard test** (`tests/test_no_downloaded_data.py`): since #533 (names-ids-4) merged, the
+  research-key check uses its matcher and loader (`name_patterns`, `excuses`, `hits`,
+  `named_keys`); the lane's own minimal loader is gone (merge of main, review). This branch adds
+  only: `named_keys` skips a variant that is exactly a variant id (`src-` + 12 hex) and an idea
+  that is exactly an idea id (`idea-` + 12 hex; a key that only starts like one is checked as
+  text); `key_patterns` matches the registry's `patterns` in any case for research keys (the
+  record keeps keys in lower case, so a pattern written with capitals would never hit one); and
+  `test_research_keys_match_names_as_substrings`. With the private registry it passes on this
+  branch; without stage 3 it would fail on the 77 keys and the idea. After the held step and the
+  run that applies stage 3, the `[guard.existing]` lines and keys that cover these rows are
+  deleted from the private registry (lead, 2026-12-09); the other files' `existing` lines stay
+  (names-ids-4's scope: about 58 lines in 25 files, counted at review without the note).
 - **Tests** (`tests/test_register_redact3.py`, made-up texts): the shipped lists (77 entries, 77
   keys, one idea, `STAGES == (0, 1, 2, 3)`, 141 pinned rows), idea ids on every line in one stage,
   tree and branch copies keyed by the id, register redaction of the idea, `clean_line` changes only

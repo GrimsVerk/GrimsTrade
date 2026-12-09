@@ -372,6 +372,11 @@ def named(
     return found
 
 
+# Exactly an opaque id, nothing after it: a key that only starts like one is checked as text.
+OPAQUE_ID = re.compile(re.escape(ledger.OPAQUE_PREFIX) + "[0-9a-f]{12}")
+IDEA_ID = re.compile(re.escape(ledger.IDEA_PREFIX) + "[0-9a-f]{12}")
+
+
 def named_keys(
     keys: dict[str, list[tuple[str, str]]],
     pats: list[tuple[str, re.Pattern[str]]],
@@ -385,8 +390,8 @@ def named_keys(
         for n, (idea, variant) in enumerate(rows, 1):
             if key_key(idea, variant) in ex.lines:
                 continue
-            text = "" if variant.startswith(ledger.OPAQUE_PREFIX) else variant
-            name = "" if idea.startswith(ledger.IDEA_PREFIX) else idea
+            text = "" if OPAQUE_ID.fullmatch(variant) else variant
+            name = "" if IDEA_ID.fullmatch(idea) else idea
             if hits(name, pats, ex) or hits(text, pats, ex):
                 found.append(f"{rel} row {n}")
     return found
@@ -532,3 +537,6 @@ def test_research_keys_match_names_as_substrings() -> None:
     assert named_keys({"k": [("zqx-call-1", "")]}, pats, ex)  # an idea name too
     assert not named_keys({"k": [(ledger.IDEA_PREFIX + "0a1b2c3d4e5f", "")]}, pats, ex)
     assert not named_keys({"k": [("idea", ledger.OPAQUE_PREFIX + "0a1b2c3d4e5f")]}, pats, ex)
+    # only exactly an id is skipped: one followed by text is checked as text
+    assert named_keys({"k": [(ledger.IDEA_PREFIX + "0a1b2c3d4e5f zqx", "")]}, pats, ex)
+    assert named_keys({"k": [("idea", ledger.OPAQUE_PREFIX + "0a1b2c3d4e5f zqx")]}, pats, ex)
