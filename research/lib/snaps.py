@@ -437,6 +437,37 @@ def new_variant(var: str) -> str:
     return var
 
 
+# names-ids-5: input names labels-2 renamed from P10's index names (a = the implied-volatility
+# index, b = its volatility index), public token -> P10 letter. A cache saved before the rename
+# (slow-1's screen) spells these inputs with P10's names in lower case.
+P10_INPUT_TOKENS = {"iv": "a", "volvol": "b"}
+P10_INPUTS = ("iv", "iv_term", "iv_term6", "volvol_iv")
+
+
+def _p10_inputs() -> dict[str, str]:
+    """Public input name -> its spelling before labels-2 (tokens joined by `_`; P10's names from
+    the private registry, `[P10] names`). No registry gives an empty map."""
+    try:
+        names = privdata.value("P10", "names")
+    except privdata.PrivateDataError:
+        return {}
+    tok = {k: str(names[v]).lower() for k, v in P10_INPUT_TOKENS.items()}
+    return {n: "_".join(tok.get(t, t) for t in n.split("_")) for n in P10_INPUTS}
+
+
+def new_input(name: str) -> str:
+    """The public name of an input read back from a cache saved before labels-2 (slow-1's
+    screen), matched as a whole name; any other name, and every name without the private
+    registry, comes back unchanged."""
+    return {old: new for new, old in _p10_inputs().items()}.get(name, name)
+
+
+def old_input(name: str) -> str:
+    """The reverse of `new_input`: the saved spelling of a public input name (keys of slow-1's
+    saved rotations); whole names only."""
+    return _p10_inputs().get(name, name)
+
+
 def p10_index(name: str) -> str:
     """Held P10 daily index history labelled `name` ('US equity implied-volatility index (P10 a)',
     ...), relative to the cache root (`[P10] index_dir`, the pinned 2026-11-12 snapshot, and

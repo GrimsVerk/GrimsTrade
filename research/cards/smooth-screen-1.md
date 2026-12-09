@@ -11,9 +11,9 @@ rail-1 (PR #242) found that the cached publisher D railroad file US railroad sto
 graduated curve (lag-1 acf of monthly log changes +0.96, against +0.26..0.40 for raw averaged
 indices, Schwert 1990). A two-sided smoother puts later prices into each month: any trend
 result on it would carry look-ahead. Earlier records found averaging or unexplained
-autocorrelation one series at a time (data-long-2: Shiller GS10 interpolated before 1953-04,
+autocorrelation one series at a time (data-long-2: Shiller 10-year yield interpolated before 1953-04,
 datahub gold a monthly average and one annual value repeated before 1960; data-long-3: publisher A
-long rates and GS10 are monthly averages; stale-checks-1 #220: Shiller/Cowles 1885-1925 acf
+long rates and the 10-year yield are monthly averages; stale-checks-1 #220: Shiller/Cowles 1885-1925 acf
 +0.250 against Schwert's month-end Dow +0.015; jst-autocorr-1/2 #192 #204: early JST annual
 equity acf +0.14..0.19 of unknown origin; insure-1709-1: BoE shares +0.25..+0.50 by source
 period; insure-bonds-1: Norway 1822-1842 bonds 23% unchanged-yield months). There is no single
@@ -30,7 +30,7 @@ at its native frequency, by source period where a record names one:
 
 1. **Shiller `ie_data.xls`** (cache of 2026-11-12): stock price P 1871-01..1925-12 (Cowles
    high-low averages) and 1926-01..end (monthly average of daily S&P closes); P+D/12 total
-   return; GS10 long rate 1871-01..1953-03 (interpolated per data-long-2) and 1953-04..end;
+   return; 10-year long rate 1871-01..1953-03 (interpolated per data-long-2) and 1953-04..end;
    Shiller's monthly bond return column if present.
 2. **Schwert (1990) Dow Jones month-end composite**, 1885-1925 (stale-checks-1's transcription):
    the point-sampled reference for item 1 and item 3.
@@ -141,7 +141,7 @@ a DEEPER lane.
 
 The rules must put the known cases where the records put them: US railroad stock price index, smoothed (P15 b) smoothed (1a); Schwert's
 Dow raw; Shiller P 1885-1925 mildly averaged and Working-consistent; datahub gold 1833-1970
-stale; Shiller GS10 before 1953-04 interpolated (1d). If one of them lands elsewhere, the
+stale; Shiller 10-year yield before 1953-04 interpolated (1d). If one of them lands elsewhere, the
 miss is reported as a weakness of the thresholds; the thresholds are **not** changed after
 seeing the table. Offline tests on synthetic series: a random walk gives acf(1) near 0 and
 reads raw; a within-period average of a random walk (Working) gives acf(1) near 0.25 and reads
