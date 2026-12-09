@@ -120,8 +120,9 @@ notes.
 | A central bank's copy of the gold benchmark (non-open source I) | robots.txt behind a bot challenge on both hosts (Tier 2) | not read (browser item) | - | 1 day | unknown | high, if still published |
 | SEC filings (N-PORT, N-CSR) | not requested (yahoo-alt-1: no daily route) | public | - | quarterly to semi-annual, weeks late | yes | no daily price |
 
-Requests: 13 robots.txt hosts, 4 terms pages, 2 on one more host (robots and one policy link);
-19 in all, no data file downloaded (no sample was needed: no candidate passed the terms check
+Requests: 13 robots.txt hosts, 4 terms pages, 2 on one more host (robots and one policy link),
+and later one robots.txt of the Ken French data host for the shadow sketch (data path not
+disallowed); 20 in all, no data file downloaded (no sample was needed: no candidate passed the terms check
 except the Treasury, whose files are already cached). Hosts behind Tier 1 or Tier 2 got exactly
 one request (their robots.txt) and nothing more.
 
