@@ -5,11 +5,15 @@ because nothing here is a strategy statistic. No workflow was dispatched or re-r
 `gh run list --workflow ci.yml --branch main -L 400` (391 runs, 2026-11-11 to 2026-12-09),
 `gh run view` for the job and step timings, and `git log --first-parent origin/main`.
 
-The short answer: the cancels are the concurrency group doing what it was set up to do. No
-merged content is untested in total: main HEAD e6af11a3 passed (run 48229537976). But
+Update, 08:30 UTC: main is RED again (section 5). #532 and #523 each added a dated path that
+`test_pinned_snapshots_are_named_once` refuses. This lane found it with a local run on 88a3a629
+and 3fcb3e16 before any CI run on them had finished.
+
+The short answer: the cancels are the concurrency group doing what it was set up to do. As of
+05:02 UTC, no merged content was untested in total: main HEAD e6af11a3 passed (run 48229537976). But
 three things have changed since the workflow was written. A run now takes about as long as the
 30-minute job limit allows. Merges arrive minutes apart. So with `cancel-in-progress: true`, main can
-go hours without a finished run. One real failure (2026-12-08) was found about 25 minutes after
+go hours without a finished run. The 2026-12-08 failure was found about 25 minutes after
 the bad merge and fixed about 4.5 hours later. The PR changes two lines in `ci.yml`
 (runner-adjacent; see section 4).
 
@@ -52,8 +56,8 @@ Since 2026-11-11 there are 450 first-parent commits on main. 124 have their own 
 - 1 run is stuck as "queued" with no jobs: 47899662146, b012f530, created 2026-12-07 19:13 and
   never started. This looks like a GitHub glitch, and it is harmless.
 
-Each of the 326 is an ancestor of a later commit whose run finished. The latest of those is main
-HEAD e6af11a3, which passed. So every merged change has been tested as part of main's combined
+Each of the 326 is an ancestor of a later commit whose run finished. The latest of those is
+e6af11a3, which passed (main HEAD at 05:02 UTC; see section 5 for what merged after it). So every merged change has been tested as part of main's combined
 tree, but not on its own. Below are the stretches of 5 or more first-parent commits, up to and
 including the next finished run, with no finished run on any of them (times as in git, mixed
 offsets):
@@ -78,7 +82,7 @@ offsets):
 
 Earlier stretches (2026-11-11 to 11-25: 9, 16, 5 and 5 commits) date from before PR merges.
 
-## 3. The one real failure on main (2026-12-08)
+## 3. The 2026-12-08 failure on main
 
 Run 48119548701 on 7733302c (#471) failed in
 `tests/test_cache_picks.py::test_pinned_snapshots_are_named_once`. The test lists dated paths to
@@ -111,14 +115,39 @@ the next push to main finishes a run and is not cancelled.
 
 ## 5. Local run of the CI suite on main HEAD (offline)
 
-LOCAL-RUN-PLACEHOLDER
+All runs were offline (`unshare -rn`), single process (pytest without `-n`), with no `local.toml`, as on CI.
+
+| Tree | ruff | format | mypy | pytest |
+|---|---|---|---|---|
+| e6af11a3 (CI green) | pass | pass | pass | 2768 passed, 1 failed, 17:38 min |
+| 88a3a629 (7 merges past e6af11a3, no finished CI run) | pass | pass | pass | 2787 passed, 1 failed, 15:22 min |
+| 3fcb3e16 (main at 08:25 UTC, `tests/test_cache_picks.py` only) | - | - | - | 4 passed, 1 failed |
+
+- e6af11a3: the one failure, `tests/test_marketdata.py::test_credentials_are_not_carried_onto_a_redirect`,
+  comes from the sandbox: `unshare -rn` leaves loopback down, and the test runs a local HTTP
+  server. With `ip link set lo up` inside the same namespace (still no outside network) the file
+  passes, 18 of 18. All later runs bring loopback up.
+- 88a3a629: REAL FAILURE. `tests/test_cache_picks.py::test_pinned_snapshots_are_named_once` flags
+  `research/lib/topsharexc1_step1.py:47`, a dated path to a pinned source. It came with #532
+  (top-share-xc-1, 215284d3, merged 08:08 UTC). The test has not changed since 2026-12-08, so the
+  PR went in without passing the full suite against main.
+- 3fcb3e16: the same test also flags `research/lib/turnoverxc1_step1.py:27`, which came with #523
+  (turnover-xc-1, 5b845f59, 08:11 UTC). #502 (private-publish-4, a runner change) merged on top of
+  this red main at 08:25 UTC. Its CI run was still in progress when this was written.
+- Two merged commits are untested as of this record: 215284d3 (#532) and 5b845f59 (#523). They
+  carry this failure, and main has been red since 08:08 UTC. A separate worktree, `fix-cache-pins`,
+  had uncommitted edits to exactly these two files. This lane left that work alone and did not
+  fix the failure itself.
+- Durations: the five slowest tests are all in `tests/test_audit_data.py` (236, 168, 157, 131 and
+  76 s; together about 13 of the 17.6 minutes on e6af11a3). Next come `test_audit_ledger.py`
+  (44 and 23 s) and `test_audit_stats.py` (25 and 21 s). Everything else is under 13 s each.
 
 ## Follow-ups (not done here)
 
-- WIDER: pytest takes 26 minutes on one CPU and grows about 1-2 minutes a day.
-  `pytest --durations` shows where the time goes (section 5). Candidates: mark the slowest
-  simulation tests `slow` and run them in a separate job, or run pytest with 2-4 workers on the
-  4-core hosted runner (`pytest-xdist`; locally the CPU cap still holds).
+- WIDER: pytest takes 26 minutes on CI and grows about 1-2 minutes a day. About 13 minutes of it
+  is five tests in `tests/test_audit_data.py` (section 5). Speeding those up, or running them in
+  a parallel job, would bring the run back near 10 minutes. Another route is pytest with 2-4
+  workers on the 4-core hosted runner (`pytest-xdist`; locally the CPU cap still holds).
 - DEEPER: nothing tests a PR against the current main. Two options for the lead: (a) GitHub's
   merge queue, or "require branches to be up to date" with a pytest job on pull requests (both are
   admin settings, so they go to the owner's list); (b) a lane rule to `git merge origin/main` and
