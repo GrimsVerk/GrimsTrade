@@ -387,7 +387,7 @@ def load() -> dict[str, Any]:  # pragma: no cover - needs the cache
         {m: r for m, r in build(mkt, daily, spec1).items() if m in rows}, "G", g
     )
     d80h1 = replace(_arrays(rows1, w49.SPEC.ctrl), name="D80h1", lags=3)
-    v51 = w49.load_vintages(w49.REVOLSL_DIR, w32.SID)
+    v51 = w49.load_vintages(w49.CREDIT_DIR, w32.SID)
     dose51 = w32.reindex(
         w32.dose_asknown(v51, v51[w32.month_end(w32.FIRST_E)], mi(1968, 1), w32.LAST)
     )
