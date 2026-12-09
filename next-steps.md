@@ -853,6 +853,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   folder; W20-W28 outputs byte-identical to main offline. 17 reader docstrings reworded (AST
   unchanged). The guard test catches module/name aliases, research-folder aliases, f-strings,
   getattr; counts unchanged. No follow-ups needed.
+
+- DONE top-share-xc-1 (branch top-share-xc-1; `research/top-share-xc-1-step1.md`): step 1 only, no statistic. Top 1% income share (Toda-Walsh RFS 2020, b < 0, 1-year): counted NEW by the lane (wealth distribution, not W38's consumption cycle); under W38 the re-test guard fails. WID ruled open by its own open-access statement (CoS may override). Gate leg JST fiscal share, dose T-3: 680 rows, N_eff 127, power 0.05 / 0.47 / 0.98 at IR 0.15 / 0.30 / 0.50; untouched replication WID x JKP outside JST 2017+: N_eff 101, 0.34 at IR 0.30.
+  - For the lead: counting call; whether a 0.47-at-IR-0.30 gate is worth a slot. CoS browser item: Toda-Walsh 2017 working paper (AEA 2017 meeting page, terms forbid scripts) for the international panel (countries, years, dose). Owner hand item if that does not settle it: RFS 2020 version + Internet Appendix.
+  - Lead's ruling 2026-12-09 (record, last section): NEW mechanism (wealth-share heterogeneity premium), no guard; no card until the paper's international panel is known, then the gate goes on markets/years the paper did not use (JKP or JST, decided on the card before any outcome); dose years only WID quality >= 4 or tax-based. Power of the chosen leg after both filters to be measured on the card (step 1: JKP outside JST quality >= 4 is also 0.47 at IR 0.30).
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
