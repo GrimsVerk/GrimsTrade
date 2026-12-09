@@ -87,8 +87,8 @@ dropped) -2.55; DK lags 2 -1.89, 24 -2.02; each market alone, b < 0 in 40 of 57.
   Pedersen, JF 2023; statistics only, no rows printed or committed). No Yahoo, P0-P19 (P8 included)
   or ECB data API file. Download 4.2 MB.
 - `tests/test_no_downloaded_data.py` passes; `tests/test_policyratexc1.py` (4) passes.
-- The three ledger-consistency tests that need a gate id fail until the lead puts the number in
-  the "W-new (lead assigns)" rows (expected, coordinator's note; tests not changed).
+- Full suite: 2,774 passed, 1 failed: `test_ledgerconsistency1.py::test_every_parsed_id_is_a_gate_and_every_gate_has_a_row`,
+  which fails until the lead puts the gate number in the "W-new (lead assigns)" rows (expected, coordinator's note; tests not changed).
 
 ## Counting
 

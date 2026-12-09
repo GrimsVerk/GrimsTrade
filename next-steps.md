@@ -847,7 +847,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (0.759 at IR 0.30 vs fed-hiking's best 0.162; raw dose 0.23-0.54). PRX1 (W-new, lead assigns; under fed-hiking's
   mechanism, +1 gate): 57 markets 1996-2025, b -0.345 % a month, DK t -2.07, calendar rank 2/41, but #284 joint null 95%
   abs t 2.14: FAIL, dead. Three launches disclosed (one stopped before output, one NaN primary with six shown cells seen).
-  For the lead: assign the gate id (three ledger-consistency tests fail until then); decide whether the guard should be read
+  For the lead: assign the gate id (one ledger-consistency test fails until then); decide whether the guard should be read
   on the raw dose (it would have failed).
 - DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
   statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
