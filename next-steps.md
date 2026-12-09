@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 tally-11-open: re-tally the equity family and J3 without W50 and W53-W55 (P8-origin custody; post hoc re-reading, not a new test); branch tally-11-open
 - DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
   module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite
