@@ -837,6 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
+  statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
+  the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
+  0.89 (twice impossible). Follow-ups for the lead: re-open only by a new-mechanism counting call; guards built on
+  gate-power-2 alone miss R106 (no row there); invest-rate-xc's card must list all of W48's earlier gates.
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
