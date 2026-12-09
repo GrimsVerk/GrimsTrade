@@ -34,6 +34,21 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   bar do not move. Visible research rows that hold a link are keyed by the same id, so the old
   text is never written back. The map old key -> id is private (chief-of-staff). Record:
   `research/trail-privacy-1.md`.
+- 2026-12-09 (private-publish-4, CoS ruling 03:38 UTC; forward registry rule 7, private mode
+  only): **a forward rule scored on P2 prices publishes commitments only**, like a P2-priced
+  book: no observation, estimate, p-value, verdict, count or whole-percent figure (rule 7 had
+  allowed "pass/fail with whole-percent figures"). One rule for every P2-priced thing. Which
+  rules are P2-scored comes from the same split (`pricesource.measure`): an observation is
+  coin-only only if `forward.observe` measured the code that made it and it read no P2-priced
+  instrument; an unmeasured observation, one that read P2, or none yet makes the rule P2-scored
+  (fail closed). `python -m grimstrade.forward score` in private mode (`--private`, or the
+  market-data key set) prints for such a rule its id, the registered sample and a salted
+  commitment (salt from `PRIVATE_SALT_KEY`, covering the scoring time so it changes on every
+  scoring), and refuses to run without the salt secret. Same lane, inverting review 3: the
+  opened records stay out of module state until every book has decided, each strategy run gets
+  its own bar lists, the run without the P2 instruments comes first, and the audit hook sees
+  traceback and generator frames (four routes around the split, each shown by a probe; tests
+  added). Record: `research/private-publish-4.md`, "Inverting review 3".
 - 2026-12-09 (private-publish-4, CoS ruling 2026-12-08 23:50 UTC; runner change, private mode
   only; supersedes #499 and #483, which it contains; private mode stays off until the CoS passes
   the go and the owner decides): **in private mode a book that reads or holds a P2-priced

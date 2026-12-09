@@ -134,13 +134,38 @@ def _install() -> None:
         _INSTALLED = True
 
 
-def _run(strategy: Callable[[History], Decision], view: History, read: set[str]) -> Decision:
+def _run[T](fn: Callable[[History], T], view: History, read: set[str]) -> T:
     _install()
     _CURRENT.append(read)
     try:
-        return strategy(view)
+        return fn(view)
     finally:
         _CURRENT.pop()
+
+
+def measure[T](
+    fn: Callable[[History], T], history: History, p2: frozenset[str]
+) -> tuple[T, frozenset[str]]:
+    """(fn's answer on the full history, the P2 instruments it read): the split for anything
+    computed from a history, a book's decision (`decide`) or a forward rule's observation
+    (`grimstrade.forward.observe`)."""
+    # Each run gets its own copy of every bar list (bars are frozen), so code that changes a
+    # list in place cannot pass anything to the code run after it (inverting review 3: an ETF
+    # book appending to the shared BTC list moved a coin book's decision unseen). The run
+    # without the P2 instruments comes first, so a value kept in module state from the full run
+    # cannot answer for it there (review 3).
+    again: set[str] = set()
+    open_only = {s: list(b) for s, b in history.items() if s not in p2}
+    try:
+        bare: tuple[T] | None = (_run(fn, ReadLog(open_only, p2, again), again),)
+    except Exception:  # noqa: BLE001 - it needed something that is not there
+        bare = None
+    read: set[str] = set()
+    full = {s: list(b) for s, b in history.items()}
+    answer = _run(fn, ReadLog(full, p2, read), read)
+    if not read and (again or bare != (answer,)):  # it read them somehow
+        read.add(DIFFERS)
+    return answer, frozenset(read)
 
 
 def decide(
@@ -148,23 +173,8 @@ def decide(
 ) -> tuple[dict[str, float], str, frozenset[str]]:
     """(weights, reason, the P2 instruments read) for one decision on `history`. The weights
     and reason are the strategy's answer on the full history, as without this module."""
-    # Each run gets its own copy of every bar list (bars are frozen), so a book that changes a
-    # list in place cannot pass anything to the books after it (inverting review 3: an ETF book
-    # appending to the shared BTC list moved a coin book's decision unseen). The run without the
-    # P2 instruments comes first, so a value a book keeps in module state from its full run
-    # cannot answer for it there (review 3).
-    again: set[str] = set()
-    open_only = {s: list(b) for s, b in history.items() if s not in p2}
-    try:
-        bare: Decision | None = _run(strategy, ReadLog(open_only, p2, again), again)
-    except Exception:  # noqa: BLE001 - it needed something that is not there
-        bare = None
-    read: set[str] = set()
-    full = {s: list(b) for s, b in history.items()}
-    weights, reason = _run(strategy, ReadLog(full, p2, read), read)
-    if not read and (again or bare != (weights, reason)):  # it read them somehow
-        read.add(DIFFERS)
-    return weights, reason, frozenset(read)
+    (weights, reason), read = measure(strategy, history, p2)
+    return weights, reason, read
 
 
 def p2_priced(read: Iterable[str], weights: Mapping[str, float], p2: frozenset[str]) -> bool:

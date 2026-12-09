@@ -72,13 +72,23 @@ value edited) raises `LedgerTampered` and nothing is scored.
    happens to dip under alpha.
 6. Overlapping observations are refused (each bar counts once).
 
-7. **Private-mode prices (CoS ruling 2026-12-08 22:22 UTC).** A rule scored on P2 prices
-   publishes no per-bar observation (each is a continuous function of the prices): it commits
-   each observation (salted sha256, as the runner's decision lines, docs/data-sources.md,
-   "Private-mode publishing") and publishes its verdict as pass/fail with whole-percent figures.
-   Nobody receives an opening and none is published; they stay in the private ledger (the owner
-   decides who may ask). A rule is never changed in place: a changed rule is a new id with its
-   own freeze (rule 3), and the old one is closed with a final commitment.
+7. **Private-mode prices (CoS rulings 2026-12-08 22:22 UTC and 2026-12-09 03:38 UTC).** A rule
+   scored on P2 prices publishes **commitments only**, like a P2-priced book of the daily runner
+   (docs/data-sources.md, "Private-mode publishing"; `research/private-publish-4.md`): no
+   per-bar observation, no estimate, no p-value, no verdict, no count and no whole-percent
+   figure. Its observations stay in the private ledger; each is committed (salted sha256, salt
+   from `PRIVATE_SALT_KEY`), on a fixed calendar (one commitment per scheduled period whether or
+   not an event happened, so neither the count nor the timing of commitments says anything).
+   Which rules are scored on P2 comes from the same split as the books' (`grimstrade.pricesource`,
+   measured from what the code reads, never a list): an observation counts as coin-only only if
+   `forward.observe` measured the code that made it (`p2_read` empty); one observation
+   unmeasured or reading a P2-priced instrument, or none yet, makes the rule P2-scored (fail
+   closed). `python -m grimstrade.forward score` in private mode (`--private`, or the market-data
+   key set) prints for such a rule only its id, its registered sample and a commitment of the
+   score that covers the scoring time, and refuses to run without the salt secret. Nobody
+   receives an opening and none is published (the owner decides who may ask). A rule is never
+   changed in place: a changed rule is a new id with its own freeze (rule 3), and the old one is
+   closed with a final commitment.
 
 ### Power and minimum sample
 

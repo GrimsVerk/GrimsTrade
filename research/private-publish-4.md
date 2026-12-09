@@ -155,10 +155,118 @@ distributions and rates). The private-mode leak tests pass offline: `test_privat
 
 ## Not built / follow-ups
 
-- `docs/forward-registry.md` item 7 (from #499) still lets a P2-scored forward rule publish its
-  verdict "as pass/fail with whole-percent figures". The ruling here is about books; whether a
-  forward rule on P2 prices may publish more than commitments is for the CoS (not changed).
+- `docs/forward-registry.md` rule 7: done (CoS ruling 2026-12-09 03:38 UTC; see "Inverting
+  review 3" below).
 - An inverting review of this design before the go (it should be short: the non-interference
   test is the claim to attack, plus the evasion paths named above).
 - `report.rule_starts` and own_vol_70's fixed stretch in private mode: moot for the public (a
   P2-priced book), unchanged in the private ledger.
+
+## Inverting review 3 (2026-12-09, fresh Opus reviewer)
+
+Offline (`unshare -rn`, loopback up), fake key, placeholder host, synthetic prices; no P2
+request, nothing under the local key folder or the private ledger opened. The job: recover
+anything about a P2 price or an ETF decision from everything a private run makes public, and
+fool `pricesource` into calling an ETF-reading book coin-only.
+
+**Verdict: READY-FOR-SECRETS** after the fixes below, with the residuals listed (each needs a P2
+price to cross a fixed threshold or a deliberate code change in review).
+
+### 1. Independent walks, attacked
+
+A wider harness than the test: for the base record and each variant it compares **every
+commit's** tree (hashes masked as in the test), the commit messages and dates, the run's
+**stdout as the Actions log shows it** (`publish.Scrubbed`), its **stderr** (`publish.Generic`)
+and the problem lists, run by run. Variants of the ETF prices after the switch: an independent
+walk (sd 2% a day), a wild one (sd 6%: the vol-scaled books hit their caps), a crash (-3% a
+day: the trend books go to cash). **All three: zero differences** (before and after the fixes).
+A 45% overnight gap in SPY does show (see residual R1). Not price-driven, so not required to be
+identical, and checked by reading the code: a failed fetch, a holiday, a revised row (a digest
+line keyed by the day plus a generic "SPY: a data problem"), a book closing (one close line).
+Line order is LIVE's order, line lengths are fixed (dates, kinds, 64-hex commitments), the
+public state holds `marked_on` only (bar availability, identical across the variants), commit
+times depend on the clock.
+
+### 2. Commitments
+
+The record (weights in whole percent, the reason, dates, code hash) is low-entropy, so the salt
+carries all the hiding: `decision_salt` = HMAC-SHA-256 under `sha256(label || PRIVATE_SALT_KEY)`
+of a label, the book and the time; the secret must be 64+ hex digits (256 bits); the
+market-data key enters nowhere (keyed digests, state digest, salts). One opening gives one
+record and one HMAC output; HMAC being a PRF, it says nothing about any other salt, and row
+digests and salts are domain-separated (a row line starts with a digit, a salt input with the
+label). The state digest is deterministic in the state, but the state holds the coin books'
+daily equity, so it never repeats.
+
+### 3. Fail-closed paths
+
+Key without salt: `main` refuses (exit 2), `run` raises; a malformed salt: refused without
+echoing it; the key without its endpoint config: refused. A crashed run still commits what it
+wrote (decision lines are per book; the guard refuses any downloaded row), with generic text.
+
+### 4. Public mode
+
+Repeated on today's `paper-trail` tip (afa9f9a2) and one run back (12 decisions written), code
+at the merge base with main (eecedfe8) vs this branch after the first fix below (acee4ee6):
+working trees, stdout, stderr, problem lines identical; requests identical but Yahoo's
+wall-clock `period2`. The later commits touch only private-mode and forward-registry code.
+
+### 5. No scipy or numpy
+
+A fresh interpreter importing `run_daily`, `publish`, `weekly`, `pricesource`, `desktop`,
+`marketdata` and `forward` loads no scipy, numpy or pandas; `[project] dependencies = []`.
+
+### Routes around the split: found, fixed (each shown by a probe first, then a test)
+
+- **F1, opened records in module state (the route the lane named).** `publish.reopen` ran before
+  the books decided and each new record was opened inside the loop, so every ETF book's weights
+  sat in `ledger._OPENED` while later books decided. A coin book reading
+  `sys.modules["grimstrade.ledger"]._OPENED` (`import sys` passes the import test) was called
+  coin-only, its label driven by ETF weights. **Fix:** the run empties the opened records before
+  the loop and opens them (this run's as known) only after every book has decided;
+  `test_no_record_is_open_while_the_books_decide` (fails on the old runner).
+- **F2, shared bar lists.** Every strategy got the same list objects: an ETF book appending to
+  BTC's list only when SPY rose changed what the next coin book saw, unseen by both checks.
+  Accidental code can do this (`bars.sort()`, `pop`). **Fix:** each run gets its own lists (bars
+  are frozen dataclasses).
+- **F3, a traceback's frame.** `e.__traceback__.tb_frame.f_back` reaches `decide`'s local
+  `history` (the full one) without `sys._getframe`, and the second run saw the same frame, so
+  the book came out coin-only. **Fix:** the audit hook also counts the `object.__getattr__` event
+  Python raises for `tb_frame`, `gi_frame`, `cr_frame`, `ag_frame`.
+- **F4, a value kept in module state between the two runs.** A book that peeks around the log on
+  the full run and keeps the answer in a module global passed the second run. **Fix:** the run
+  without the P2 instruments now comes first (`pricesource.measure`).
+
+### Residuals (stated, not fixed)
+
+- **R1, the split-guard threshold.** `data.append` refuses an ETF bar that opens more than 40%
+  from the previous close: then "SPY: a data problem" on every run and SPY's `data_through` stops
+  in every public line. One bit, a threshold crossing of a P2 price ratio. A 40% overnight move
+  of a broad ETF is a split, bad data or a market event everyone sees; left as is.
+- **R2, distribution and revision events.** A new distribution adds a digest line keyed
+  `SYMBOL:ex_date` and a "+1 dividends" log line; a revised row adds a digest line keyed by its
+  day. That says when the source served something new, not a value; the events are public facts.
+- **R3, a price-dependent failure.** A book or replay that raised for some prices only would show
+  as a generic problem and a missing line that day. No live book does on the walks above
+  (vol to 6%, a long crash); a crash in the replay would stop the summary update the same way.
+- **R4, deliberate evasion.** Code written to evade still can (e.g. `object.__setattr__` on a
+  frozen bar, the `__closure__` of a helper, a record kept on disk by a book, a book that encodes
+  bits in its coin weights). It takes a strategy change in review; the switch day of a book
+  caught only by the run without the ETFs (`DIFFERS`) depends on the ETF prices, which only such
+  code can reach.
+
+### Forward registry rule 7 (CoS ruling 2026-12-09 03:38 UTC)
+
+Rule 7 let a forward rule scored on P2 prices publish "pass/fail with whole-percent figures";
+now it publishes commitments only, with one rule for every P2-priced thing
+(`docs/forward-registry.md` rule 7, DECISIONS 2026-12-09). Code: `pricesource.measure` is the
+split for anything computed from a history (`decide` uses it); `forward.observe` makes an
+observation line with `p2_read` measured; `forward.p2_scored` fails closed (unmeasured, read
+P2, or nothing yet); `forward score` in private mode (`--private` or the market-data key)
+prints for such a rule its id, its registered sample and a commitment salted from
+`PRIVATE_SALT_KEY` over the scoring time (so it changes on every scoring, and neither the count
+nor an event's timing shows), and refuses without the salt secret. Attacked the same way: a
+commitment row holds no count, figure or verdict; the commitment changes with the scoring time
+whether or not an observation was added. No frozen rule exists yet, and no code writes a P2
+rule's observation commitments: the rule says they go on a fixed calendar when one is built.
+Tests: `tests/test_forward.py` (private-mode rows, the salt refusal, `observe`).
