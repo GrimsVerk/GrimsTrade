@@ -519,7 +519,8 @@ def size_flagged(table: str, rows: Sequence[dict[str, Any]]) -> str:
         if g["main"][0] >= SIZE_FLAG:
             c = g["class"]
             assert body[i].endswith(f"| {c} |"), body[i]
-            body[i] = body[i][: -len(f"{c} |")] + f"{c} (oversized: size {gp2.pct(g['main'][0])}%) |"
+            flag = f"{c} (oversized: size {gp2.pct(g['main'][0])}%) |"
+            body[i] = body[i][: -len(f"{c} |")] + flag
     return "\n".join([*lines[:2], *body])
 
 
