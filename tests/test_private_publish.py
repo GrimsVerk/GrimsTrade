@@ -327,6 +327,11 @@ def allowlist_problems(path: str, text: str) -> list[str]:
         keys = {"name", "note", "first_tried"}
         return [str(r) for r in jl if r["name"] not in NOTES or r["note"] != NOTES[r["name"]]
                 or not TIME.match(r["first_tried"]) or set(r) - keys]  # fmt: skip
+    if path == "ledger/research_tries.jsonl":  # from the code repo's research files, not prices
+        return [str(r) for r in jl if not set(r) <= {"idea", "seen", "sharpe", "variant", "kind",
+                                                       "period", "note"}]  # fmt: skip
+    if path == "ledger/corrections.jsonl":  # only the runner's privacy-id migration line
+        return [str(r) for r in jl if r.get("kind") != "privacy-ids"]
     if path == "ledger/problems.jsonl":  # scrubbed: dates, times and small counts only
         return [p for r in jl for p in r["problems"] if publish.scrub(p) != p]
     if path == publish.STATE_DIGESTS.as_posix():
