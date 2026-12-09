@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 log-guard-1: no private source name in current runner output or new Actions logs (offline output test, filter if needed); branch log-guard-1
+- DONE log-guard-1 (PR #522, branch log-guard-1; `research/log-guard-1.md`): P9's name in the 4-7 Dec logs came
+  from its own parser and label, gone since #395. New test `tests/test_log_names.py` (offline, private registry names;
+  skips on CI). One live leak fixed (bill-rate parsers quoted unreadable answers; `rates.py` only). Runner change:
+  merge after a daily run with a fresh review. Its three P2 cases are expected-to-fail until #502 merges (switch off
+  by themselves). Follow-up (optional): quote only status codes for open hosts' error text too.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
