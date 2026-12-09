@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 per-market-ir-bonds: per-market IR95 and k-factor for the bond six (per-market-ir-1's WIDER follow-up), note row, no gate; branch per-market-ir-bonds
 - DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
   Breadth B 3-9 for most gates (B / N mostly 0.25-0.55; R117 1.47). Per-market IR95: eleven 0.082, without W41 0.090, with
   additions 0.079 / 0.087, E-S2 0.175 (pooled 0.224 / 0.244 / 0.213 / 0.232 / 0.474). r-equivalent of the ten 0.80% against
