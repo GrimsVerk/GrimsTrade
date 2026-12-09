@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 gate-power-custody: audit gate-power-2/-3 rows for P8-origin reads at run time, mark the aggregates provisional, cure on open copies or withdraw, recompute once; branch gate-power-custody
 - DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
   (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
   (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve
