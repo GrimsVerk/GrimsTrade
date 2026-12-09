@@ -3543,7 +3543,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
   - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
 
-- IN PROGRESS 2026-12-09 p8-gap-3: custody fix for hook-replay-1 findings (p8_guard in h8cell1.py; W59's gate-power-2 row custody audit); branch p8-gap-3
+- DONE 2026-12-09 p8-gap-3 (record `research/p8-gap-3.md`; custody fix, no card by the brief, method pushed before the audit): h8cell1's P8 vintage read is guarded (W100; replay refused unflagged, byte-identical with the flag); h8-cell-1's post-rule P8 reads were the allowed re-source comparison, no slip. W59 untouched (rebuilt alone reproduces with no P8 open), joins GP2_UNTOUCHED_P8_RUN (draws refused), aggregates unchanged. Run-time audit of the 62 kept power rows no audit had covered: none touched P8. W33 untouched; parkedgates1 labels-3 key mismatch fixed.
+  - LEAD: once #572 merges, put the three hook-replay-1 corrections (record section 7) as a dated note in its record.
 
 ## Lane queue (each from `main`)
 

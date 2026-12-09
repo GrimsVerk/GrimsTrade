@@ -154,7 +154,7 @@ capture either.
 The rows covered: R53, W107, W38, W39, W116, R106b, W106, W111, R111, W113, W41n, W22, W23, W24,
 W25, W26, W28, W29, W30, W35, W40, W41, W18, W43, W44, W45, R45, W46, W47, W49, W57, W62, W65,
 W68, W69, W71, W72, W75, W77, W84, W85, W88, W89, W93, W103, W104 (gate-power-2) and W64, W114,
-R64, R106, W124, W112, W117, R117, W120, W110, W118, W105, W109, W79, W122, R114 (gate-power-3): 46 + 16 = 62, which with the 22 audited before makes the 84 kept rows.
+R64, R106, W124, W112, W117, R117, W120, W110, W118, W105, W109, W79, W122, R114 (gate-power-3): 46 + 16 = 62, which with the 22 audited by #550, p8-slip-2 and sections 4 and 6 here makes the 84 kept rows.
 Together with #550's audit (32 rows and three checks), p8-slip-2 (W56) and W59 here, every kept
 row of both lanes has now had a run-time audit. **No other row is affected**; hook-replay-1's
 list of capture modules that stop at a P8 guard today maps only to rows already audited, held,
