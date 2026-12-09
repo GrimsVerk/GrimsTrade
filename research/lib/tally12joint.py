@@ -80,10 +80,10 @@ NODE_GATES = {"F2": PAIR, "Q3": PAIR, "JST3": ("W38", "W39")}
 
 
 def iso3(c: str) -> str:
-    """Any market code of the gate set -> ISO3 (three-letter codes pass through)."""
+    """Any market code of the gate set -> ISO3 (three-letter codes upper-cased, as tally8.iso3)."""
     c = str(c)
-    if len(c) == 3 and c.isupper():
-        return c
+    if len(c) == 3 and c.isalpha():
+        return c.upper()
     if c in ISO2_3:
         return ISO2_3[c]
     raise KeyError(f"market code {c!r} has no ISO3 entry")
@@ -114,8 +114,12 @@ def is_bound(rho: float, n: int) -> bool:
 # ------------------------------------------------------------------ pure pieces
 
 
-def key_offsets(markets: Sequence[str], mask: np.ndarray, grid: np.ndarray,
-                real: Mapping[str, Mapping[int, float]]) -> tuple[list[str], list[int]]:  # fmt: skip
+def key_offsets(
+    markets: Sequence[str],
+    mask: np.ndarray,
+    grid: np.ndarray,
+    real: Mapping[str, Mapping[int, float]],
+) -> tuple[list[str], list[int]]:
     """Each grid column's ISO3 market (by its own name) and the one period offset o with
     real[iso][i + o] == grid[i, j] on every defined cell i (exact to 1e-9)."""
     isos, offs = [], []
@@ -615,8 +619,9 @@ def edge_corr(a: str, b: str, pa: Any, pb: Any, n: int) -> tuple[np.ndarray, flo
     return corr_matrix(va, vb, gid), float(real), int(len(ra))
 
 
-def match(tag: str, orders: Sequence[Sequence[str]], part: Mapping[str, str],
-          randomise: bool = False) -> dict[str, Any]:  # pragma: no cover - needs the cache
+def match(
+    tag: str, orders: Sequence[Sequence[str]], part: Mapping[str, str], randomise: bool = False
+) -> dict[str, Any]:  # pragma: no cover - needs the cache
     """Joint tuples: each order's first node keeps draw order 0..n-1; every later node is placed
     against all earlier nodes it shares an edge with. randomise: a random permutation (check I)."""
     guard()
