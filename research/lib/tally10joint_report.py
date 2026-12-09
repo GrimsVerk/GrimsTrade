@@ -73,8 +73,8 @@ R106_GROUP = ("W39", "R106b", "W64")  # R106's tally-8 partners (check A failed 
 
 def reading(gates: Sequence[str], marg: Mapping[str, np.ndarray],
             per: Mapping[str, np.ndarray] | None, tup: Mapping[str, np.ndarray] | None,
-            idx: Mapping[str, np.ndarray] | None = None, bound_failed: bool = False
-            ) -> np.ndarray:  # fmt: skip
+            idx: Mapping[str, np.ndarray] | None = None, bound_failed: bool = False,
+            comps: Sequence[Sequence[str]] = (COMP, PAIR)) -> np.ndarray:  # fmt: skip
     """Joint component(s) from the tuples (per is None: every gate independent), the rest a
     product of marginals. bound_failed (post hoc, after check A): the edges whose matched
     correlation fell short (R106 with W39 / R106b / W64; W125 with R53) get the Frechet bound
@@ -83,7 +83,7 @@ def reading(gates: Sequence[str], marg: Mapping[str, np.ndarray],
     out = np.ones_like(next(iter(marg.values())))
     rest = list(gates)
     if per is not None and tup is not None:
-        for comp in (COMP, PAIR):
+        for comp in comps:
             mem = [g for g in comp if g in gates]
             rest = [g for g in rest if g not in mem]
             ii = None if idx is None else idx[comp[0]]
@@ -127,8 +127,13 @@ def fail_inputs() -> dict[str, Any]:  # pragma: no cover - needs the cache
     hj = json.loads((t9.cache_dir() / "hmap.json").read_text())
     hm = r9.hm_objects(hj)
     qa = r9.carried(qf, hm)
+    import tallyr114_report as rr
+
+    p114 = rr.r114_passes()
+    qf["R114"] = 1 - t2.on_fine(p114["passes"].mean(axis=1), R2)
+    qa["R114"] = qf["R114"]  # one-year outcome (joins J3): identity map
     allp = {**newp7, **newp}
-    mix, add_t5 = r7.ir_mixes(allp)
+    mix, add_t5 = r7.ir_mixes({**allp, "R114": p114})
     add_eq = [n for n in ("R53", "W64", "R64") if n in add_t5]
     # per-draw fine curves of the linked nodes
     passes: dict[str, tuple[np.ndarray, tuple[float, ...]]] = {}
@@ -145,7 +150,8 @@ def fail_inputs() -> dict[str, Any]:  # pragma: no cover - needs the cache
 
     for n in ("R53", "W64"):
         passes[n] = (t2.rule_d(t5.t3_like_draws(n), 2), tuple(R2))
-    per = {n: tj.fine_curves(*passes[n]) for n in (*COMP, *PAIR)}
+    passes["R114"] = (p114["passes"], tuple(R2))
+    per = {n: tj.fine_curves(*passes[n]) for n in (*COMP, *PAIR, "R114")}
     per_a = dict(per)
     for n, h in hm.items():
         if n in per_a:
@@ -226,6 +232,31 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     for k, gs in ir_sets(fin["add_eq"]).items():
         r_line("equity IR", k, k, gs, fin["qi"], fin["fi"], True)
     js["readings"] = out
+    # ---- post hoc (after #528): R114 added, its four links re-paired (tuples "r114")
+    t114 = {k: np.asarray(v) for k, v in json.loads(
+        (tj.cache_dir() / "match-r114.json").read_text())["tuples"].items()}  # fmt: skip
+    js["edges_r114"] = json.loads((tj.cache_dir() / "match-r114.json").read_text())["edges"]
+    allc = ((*COMP, *PAIR, "R114"),)
+    ph = {}
+    for fam, k, gs, q, per, ir in (
+        ("equity common r (HM)", "without W41", common_sets()["without W41"], fin["qa"],
+         fin["per_a"], False),
+        ("equity IR", "equity main (eleven)", ir_sets(fin["add_eq"])["equity main (eleven)"],
+         fin["qi"], fin["fi"], True),
+        ("equity IR", "equity with additions", ir_sets(fin["add_eq"])["equity with additions"],
+         fin["qi"], fin["fi"], True),
+    ):  # fmt: skip
+        f = r7.ir_of if ir else r7.r_of
+        lv = "IR95" if ir else "r95"
+        g2 = (*gs, "R114")
+        ph[f"{fam} :: {k}"] = {
+            "without R114 (joint main)": f(reading(gs, q, per, tups["main"]))[lv],
+            "with R114, joint (A failed on its edges)": f(reading(g2, q, per, t114,
+                                                                  comps=allc))[lv],
+            "with R114, product": f(reading(g2, q, None, None))[lv],
+            "ir": ir,
+        }  # fmt: skip
+    js["post_hoc_r114"] = ph
     # ---- Monte Carlo error: bootstrap of whole tuples
     nb = 2000
     rb = np.random.default_rng([tj.SEED, 4])
@@ -350,6 +381,20 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
           "95%): " + "; ".join(f"{k} " + " / ".join(r7.fi(x) if k.startswith("IR") else
                                                      r7.fr(x) for x in v)
                                 for k, v in js["mc"].items()) + ".", ""]  # fmt: skip
+    L += ["## Post hoc: R114 added (after #528; the card's gate set was fixed before)", "",
+          "R114's four links (R117 +0.57, R111 -0.31, W39 +0.38, R53 -0.29) re-paired on top of "
+          "the main tuples; check A fails on all four (R114-R117 reaches "
+          f"{js['edges_r114']['R114~R117']['mean']:+.2f}). Bounded instead, R114 changes "
+          "nothing (its fail rate is above R117's at every r, tally-r114), i.e. the reading "
+          "without R114.", "",
+          "| Reading | joint main (without R114) | with R114, joint | with R114, product |",
+          "|---|---:|---:|---:|"]  # fmt: skip
+    for k, v in js["post_hoc_r114"].items():
+        f = r7.fi if v["ir"] else r7.fr
+        L.append(f"| {k} | {f(v['without R114 (joint main)'])} | "
+                 f"{f(v['with R114, joint (A failed on its edges)'])} | "
+                 f"{f(v['with R114, product'])} |")  # fmt: skip
+    L.append("")
     lo = js["loo"]
     L += [f"Leave one out on the joint HM common r without W41 ({r7.fr(lo['base'])}): "
           + "; ".join(f"{g} {r7.fr(x)} ({100 * (x / lo['base'] - 1):+.0f}%)"

@@ -48,7 +48,8 @@ ISO2_3 = {
 
 # calendar class of each gate's dose: M monthly (month index), Q quarterly, A annual (JST cell)
 CAL = {**dict.fromkeys(FIVE, "Q"), "W115": "Q", "R111": "M", "R117": "M", "W121": "M",
-       "R106": "A", "W39": "A", "R106b": "A", "W64": "A", "W125": "A", "R53": "A"}  # fmt: skip
+       "R106": "A", "W39": "A", "R106b": "A", "W64": "A", "W125": "A", "R53": "A",
+       "R114": "M"}  # fmt: skip
 NODE_OF = {**dict.fromkeys(FIVE, "F5")}
 
 # card's edges (tally-7 / tally-8 / tally-9 bindings): (gate a, gate b)
@@ -59,6 +60,11 @@ EDGES_CARD: tuple[tuple[str, str], ...] = (
     ("W125", "R53"),  # tally-9 same calendar
 )  # fmt: skip
 # placement order: each node is matched to the tuples of the nodes placed before it
+# post hoc (after #528 put R114 in the equity family; the card's gate set was fixed before):
+# R114's bindings from tally-r114's check E, shown, not the headline
+EDGES_R114: tuple[tuple[str, str], ...] = (
+    ("R114", "R117"), ("R114", "R111"), ("R114", "W39"), ("R114", "R53"),
+)  # fmt: skip
 ORDER_MAIN = ("F5", "W115", "W121", "R111", "R117", "R106", "W39", "R106b", "W64")
 ORDER_PAIR = ("W125", "R53")
 
@@ -229,6 +235,16 @@ def load_node(name: str) -> NodeData:  # pragma: no cover - needs the cache
         d = t8.load_new(name).design
         z = t8.load_draws(name)
         grid = tuple(t2.R2)
+    elif name == "R114":
+        import tallyr114 as tr
+
+        rr = tr.build().r
+        d = rr.d
+        z = tr.load_draws()
+        n = z["t"].shape[1]
+        return NodeData(name, (name,), {name: d},
+                        lambda: [{name: b} for b in pp.outer_batches(d, "PS", n)], {name: z},
+                        {name: tuple(t2.R2)}, {"x0": rr.x0})  # fmt: skip
     elif name == "W125":
         d = t9.load_w125().design
         z = t9.load_draws()
@@ -256,7 +272,9 @@ def load_node(name: str) -> NodeData:  # pragma: no cover - needs the cache
 def real_dose_dicts() -> dict[str, dict[str, dict[int, float]]]:  # pragma: no cover
     import tally9_report as r9
 
-    return r9.all_doses()
+    out = r9.all_doses()
+    out["R114"] = r9.monthly_iso("R114")
+    return out
 
 
 def key_map(
@@ -314,7 +332,7 @@ def months_of(own: str, cls: str) -> tuple[int, int]:
 
 
 def prep(
-    name: str, edges: Sequence[tuple[str, str]] = EDGES_CARD
+    name: str, edges: Sequence[tuple[str, str]] = (*EDGES_CARD, *EDGES_R114)
 ) -> str:  # pragma: no cover - needs the cache
     """Regenerate a node's surrogate doses, check R, and save its cell values per needed class
     (ISO3-fixed keys and tally-9's keys) -> cache prep-<node>.npz / .json."""
@@ -334,7 +352,8 @@ def prep(
         n = z["t"].shape[1]
         dz = np.concatenate(dzs[g], axis=2)[:, :, :n]
         w0 = pp.row0(d, dz)
-        t0 = pp.dk_lin(d.p, 0, w0, w0).t(np.zeros((1, w0.shape[1])))[0]
+        x0 = nd.extra["x0"](dz) if "x0" in nd.extra else w0  # R114: re-scaled fitted dose
+        t0 = pp.dk_lin(d.p, 0, x0, w0).t(np.zeros((1, w0.shape[1])))[0]
         gap = float(np.nanmax(np.abs(t0 - z["t"][0, :n])))
         info["n"][g] = int(n)
         info["R"][g] = gap
@@ -402,8 +421,10 @@ def match(
     cm: dict[tuple[str, str], tuple[np.ndarray, float, int]] = {}
     for a, b in edges:
         cm[(a, b)] = edge_corr(a, b, preps, n=n)
+    tuples: dict[str, np.ndarray] = {}
     for order in orders:
-        tuples: dict[str, np.ndarray] = {order[0]: np.arange(n)}
+        if order[0] not in tuples:
+            tuples[order[0]] = np.arange(n)
         for new in order[1:]:
             cost = np.zeros((n, n))
             for (a, b), (c, rho, _) in cm.items():
@@ -421,7 +442,7 @@ def match(
             if not cost.any():
                 raise RuntimeError(f"{new}: no edge to a placed node")
             tuples[new] = assign(cost)  # tuple t gets draw col[t] of the new node
-        out["tuples"].update({k: v.tolist() for k, v in tuples.items()})
+    out["tuples"] = {k: v.tolist() for k, v in tuples.items()}
     for (a, b), (c, rho, cells) in cm.items():
         ta = np.array(out["tuples"][node(a)])
         tb = np.array(out["tuples"][node(b)])
@@ -445,8 +466,12 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         for nn in argv[1:] or (*ORDER_MAIN, *ORDER_PAIR):
             print(prep(nn), flush=True)
     elif cmd == "match":
-        for tag, sp in (("main", False), ("spread", True)):
-            m = match(EDGES_CARD, (ORDER_MAIN, ORDER_PAIR), tag, sp)
+        which = argv[1:] or ["main", "spread", "r114"]
+        for tag in which:
+            if tag == "r114":
+                m = match((*EDGES_CARD, *EDGES_R114), (ORDER_MAIN, (*ORDER_PAIR, "R114")), tag)
+            else:
+                m = match(EDGES_CARD, (ORDER_MAIN, ORDER_PAIR), tag, tag == "spread")
             print(tag, json.dumps(m["edges"], indent=1))
     elif cmd == "report":
         import tally10joint_report as rj
