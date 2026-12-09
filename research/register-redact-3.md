@@ -165,9 +165,11 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
    tests/test_register_redact2.py tests/test_register_redact3.py tests/test_tries_rows.py tests/test_no_downloaded_data.py`
    passes with the private registry.
 4. Commit ("register-redact-3: held step: research/tries.md clean-up and register regenerated"),
-   push, run the three-state replay of that run (`replay3.sh <paper-trail run commit>` with S3 =
-   this branch; expect only the 77 keys and 8 idea lines to change), merge before the next daily
-   run. If a run is about to start first: `git revert` the held commit on the branch (no
+   push, run the three-state replay of that run (the CoS's `replay3.sh <paper-trail run commit>`
+   with `PR507_HEAD=<this branch's head>` so S3 = main + this branch (#502 and #507 are already in
+   main: S2 = S1), `EXPECT_KEYS=77 EXPECT_ROWS=77`; its migration-line pattern must also accept the
+   new `, 8 idea names` suffix; expect only the 77 keys and the 8 idea lines to change, BAR.md
+   identical), merge before the next daily run. If a run is about to start first: `git revert` the held commit on the branch (no
    force-push) and redo it after.
 5. After the merge: the next run's corrections line must say `77 keys replaced ... 8 idea names`
    (count 77, ideas 8); its record has 0 substring guard hits; research N, scoreboard N and the
