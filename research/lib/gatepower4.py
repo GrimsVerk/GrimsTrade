@@ -931,6 +931,8 @@ def section_md(rows: Sequence[dict[str, Any]], d3: Mapping[str, Any],
             for g in RULE_D3
         ],  # fmt: skip
         "",
+        RULE_D_NOT_RUN,
+        "",
         "### Summary (this lane's rows)",
         "",
         f"- Realistic ({len(cls['realistic'])}): {fmt_r(cls['realistic']) or '-'}.",
@@ -1011,8 +1013,9 @@ NOT_RUN: list[tuple[str, str, str]] = [
     ("R36, W50, W53-W55", "-", "withdrawn (P8-origin)"),
 ]  # fmt: skip
 RULE_D_NOT_RUN = (
-    "rule (d) not run for W121 / W126 in this lane (cost: their panels are 9,225 and 17,445 "
-    "rows with month effects) or for the own-statistic rows (gate-power-3's rule)"
+    "Rule (d) is not run for W126 (cost: 17,445 rows with month effects, an estimated 40-60 "
+    "minutes on the one worker; its rule (b) power is 100% from r 0.5%, so rule (d) would add "
+    "little) nor for W115 (own design, gate-power-3's rule for own-statistic rows)."
 )
 
 
