@@ -24,6 +24,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
+from p8exit import refuse  # noqa: E402
+
 from grimstrade.cache import cache_root, write_once  # noqa: E402
 
 SNAP = "2026-12-09"
@@ -36,6 +38,14 @@ PHIL_FILES = ("iptMvMd.xlsx",)  # industrial production index, total: monthly vi
 AGENT = "research-script"
 
 
+def _curl(url: str) -> subprocess.CompletedProcess[bytes]:  # pragma: no cover - network
+    """One GET by curl; refuses a P8 URL before any request (as doserebuild1._curl)."""
+    refuse(url)
+    return subprocess.run(
+        ["curl", "-sS", "-f", "-L", "-m", "180", "-A", AGENT, url], capture_output=True
+    )
+
+
 def main() -> None:  # pragma: no cover - network
     root = cache_root()
     for name in PHIL_FILES:
@@ -43,9 +53,7 @@ def main() -> None:  # pragma: no cover - network
         if (root / rel).exists():
             continue
         url = PHIL_URL.format(name=name)
-        r = subprocess.run(
-            ["curl", "-sS", "-f", "-L", "-m", "180", "-A", AGENT, url], capture_output=True
-        )
+        r = _curl(url)
         if r.returncode != 0 or not r.stdout.startswith(b"PK"):
             print(f"{name}: not served (curl {r.returncode}, {len(r.stdout)} bytes); skipped")
         else:
