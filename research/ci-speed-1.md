@@ -62,11 +62,13 @@ process), so the baseline is a little pessimistic.
 | Tree | Result | Wall |
 |---|---|---:|
 | df71247c (main f09d5037 plus this lane's handoff line) | 2883 passed, 3 skipped, 7 xfailed | 1,078 s (17:58) |
-| AFTER_SHA (this change) | AFTER_RESULT | AFTER_WALL |
+| b4fc14c1 (this change) | 2884 passed, 3 skipped, 7 xfailed (the one extra pass is the new memo test) | 361 s (6:01) |
 
 `tests/test_audit_data.py` alone: 641 s before (an earlier lone run), 13.5 s after; the first
 test pays the one reading (11.4 s), the other four run-based tests take 0.4-0.5 s each.
-AFTER_NOTE
+The whole suite: 1,078 s to 361 s (-717 s, -67%). On CI, where pytest took 26.4 min on e6af11a3,
+the same share would bring pytest to roughly 9 min; that is an estimate, not a measured CI run.
+The next ten slowest durations in the after run are those of section 4, within a few percent.
 
 ## 4. The next ten slowest tests (baseline durations; not changed here)
 
