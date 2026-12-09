@@ -801,6 +801,7 @@ HELD = ("W48", "W51", "W73", "R73", "W82", "W83", "W90", "W96", "W97", "W102", "
 WITHDRAWN = ("R36", "W50", "W53", "W54", "W55")
 IR_TARGETS = (0.15, 0.30, 0.50)
 ANALYTIC_IR30 = {"W125": 0.83, "W126": 0.759, "W127": 0.536}  # the gates' cards, before any number
+P0_OUT = ("weather-2",)  # held price bars (P0): no figure reported (see NOT_RUN)
 RULE_D3 = ("W123", "R123")  # rule (d) for gate-power-3's rows (its rule (b) rows stand)
 
 
@@ -830,6 +831,8 @@ def report() -> tuple[list[dict[str, Any]], dict[str, Any]]:  # pragma: no cover
     info = json.loads((cache_dir() / "check.json").read_text())
     out = []
     for gid, rec in records().items():
+        if gid in P0_OUT:
+            continue
         g = info.get(gid)
         z = load_draws(gid, "b") if g and g["ok"] else None
         if z is None:
@@ -991,6 +994,9 @@ _P0 = (
     "(left out, as the card did for W3 / W16)"
 )
 NOT_RUN: list[tuple[str, str, str]] = [
+    ("weather-2", "weather-2", "its outcome is a cached price file of the old price host, "
+     "i.e. held price bars (P0): " + _P0 + "; the adapter was built (own HC1, t reproduced) and "
+     "draws run before this was applied, and no figure is reported"),
     ("W19", "wide-9", _P0),
     ("W31", "wide-20", _P0),
     ("W37", "wide-23", _P0),
