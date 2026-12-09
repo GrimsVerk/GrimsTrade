@@ -1,0 +1,673 @@
+{
+ "affinetp1": {
+  "argv": [],
+  "cache_files_opened": 9,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "affinetp1",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#2184a957"
+   }
+  ],
+  "rows": {
+   "W74": {
+    "K": 58,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "inflmemxc1": {
+  "argv": [],
+  "cache_files_opened": 1,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "inflmemxc1",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#2184a957"
+   }
+  ],
+  "rows": {
+   "W63": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "newspess1": {
+  "argv": [],
+  "cache_files_opened": 42,
+  "calls": 48,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "newspess1",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W123": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 43,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "newspessrep1": {
+  "argv": [],
+  "cache_files_opened": 41,
+  "calls": 72,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "newspessrep1",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "R123": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 42,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "panicwords1": {
+  "argv": [],
+  "cache_files_opened": 42,
+  "calls": 88,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "panicwords1",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W34": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 42,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "parkedgates1": {
+  "argv": [],
+  "cache_files_opened": 4,
+  "calls": 140,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "parkedgates1",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "R32": {
+    "K": 6,
+    "before_first_p8": true,
+    "same_design_later": 19,
+    "true_fit_index": 28
+   },
+   "W32": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 47,
+    "true_fit_index": 0
+   },
+   "W33": {
+    "K": 0,
+    "before_first_p8": true,
+    "same_design_later": 45,
+    "true_fit_index": 50
+   }
+  }
+ },
+ "r99": {
+  "argv": [],
+  "cache_files_opened": 2,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "r99",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#c0951387"
+   }
+  ],
+  "rows": {
+   "R99": {
+    "K": 41,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "strike1": {
+  "argv": [],
+  "cache_files_opened": 3,
+  "calls": 129,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 129,
+  "module": "strike1",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 129,
+    "event": "open",
+    "series": "unkeyed#14c2529e/unkeyed#5e1e2bca/BLS LNS14000000"
+   }
+  ],
+  "rows": {
+   "W108": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 122,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "tprtgate1": {
+  "argv": [],
+  "cache_files_opened": 1,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "tprtgate1",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#2184a957"
+   }
+  ],
+  "rows": {
+   "W78": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide22": {
+  "argv": [],
+  "cache_files_opened": 3,
+  "calls": 132,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide22",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W36": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 85,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "wide22 r36": {
+  "argv": [
+   "r36"
+  ],
+  "cache_files_opened": 0,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide22",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#af5c526a"
+   }
+  ],
+  "rows": {
+   "R36": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide31 w48": {
+  "argv": [
+   "w48"
+  ],
+  "cache_files_opened": 2,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide31",
+  "p8_listings": [],
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "BEA real manufacturing and trade inventories (P8 copy)"
+   }
+  ],
+  "rows": {
+   "W48": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide31_w48": {
+  "argv": [],
+  "cache_files_opened": 0,
+  "calls": 0,
+  "err": "ImportError: No module named wide31_w48",
+  "first_p8_after_calls": null,
+  "module": "wide31_w48",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W48": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide32": {
+  "argv": [],
+  "cache_files_opened": 0,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide32",
+  "p8_listings": [
+   "P8 folder listing"
+  ],
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#707e959a"
+   }
+  ],
+  "rows": {
+   "W51": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide33": {
+  "argv": [],
+  "cache_files_opened": 24,
+  "calls": 69,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide33",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W58": {
+    "K": 40,
+    "before_first_p8": null,
+    "nearest": {
+     "index": 65,
+     "n": 710,
+     "n_true": 1021,
+     "t_gap": 0.027827369521468803
+    },
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide33b": {
+  "argv": [],
+  "cache_files_opened": 1,
+  "calls": 87,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 87,
+  "module": "wide33b",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 87,
+    "event": "os.listdir",
+    "series": "unkeyed#14c2529e/unkeyed#5e1e2bca/H.15 RIFLGFCY10_N.B"
+   }
+  ],
+  "rows": {
+   "W58": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 83,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "wide35": {
+  "argv": [],
+  "cache_files_opened": 4,
+  "calls": 132,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide35",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W60": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 122,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "wide35 w61": {
+  "argv": [
+   "w61"
+  ],
+  "cache_files_opened": 4,
+  "calls": 130,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide35",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W61": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 122,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "wide39": {
+  "argv": [],
+  "cache_files_opened": 1,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide39",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#2184a957"
+   }
+  ],
+  "rows": {
+   "W66": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide45": {
+  "argv": [],
+  "cache_files_opened": 0,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide45",
+  "p8_listings": [
+   "P8 folder listing"
+  ],
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#24989d99"
+   }
+  ],
+  "rows": {
+   "R73": {
+    "K": 0,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W73": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide51": {
+  "argv": [],
+  "cache_files_opened": 0,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide51",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#14c2529e/unkeyed#5f9af5a7/BLS LNS14000000"
+   }
+  ],
+  "rows": {
+   "W82": {
+    "K": 0,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W83": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide53": {
+  "argv": [],
+  "cache_files_opened": 17,
+  "calls": 265,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide53",
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W86": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 83,
+    "true_fit_index": 0
+   },
+   "W87": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 83,
+    "true_fit_index": 133
+   }
+  }
+ },
+ "wide55": {
+  "argv": [],
+  "cache_files_opened": 2,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide55",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#14c2529e/unkeyed#5f9af5a7/BLS CUSR0000SA0"
+   }
+  ],
+  "rows": {
+   "W90": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W91": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide58": {
+  "argv": [],
+  "cache_files_opened": 3,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide58",
+  "p8_listings": [],
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "P8 folder listing"
+   }
+  ],
+  "rows": {
+   "W95": {
+    "K": 41,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W96": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide59": {
+  "argv": [],
+  "cache_files_opened": 2,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide59",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "BEA DHSGRC annual"
+   }
+  ],
+  "rows": {
+   "W97": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W98": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide60": {
+  "argv": [],
+  "cache_files_opened": 0,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide60",
+  "p8_listings": [
+   "P8 folder listing"
+  ],
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "unkeyed#f20918ad"
+   }
+  ],
+  "rows": {
+   "W100": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W99": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ },
+ "wide61": {
+  "argv": [],
+  "cache_files_opened": 4,
+  "calls": 0,
+  "err": "P8Blocked: gate-power-custody audit: P8-origin path blocked",
+  "first_p8_after_calls": 0,
+  "module": "wide61",
+  "p8_touch_count": 1,
+  "p8_touches": [
+   {
+    "after_calls": 0,
+    "event": "open",
+    "series": "BEA A782RC quarterly"
+   }
+  ],
+  "rows": {
+   "W101": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   },
+   "W102": {
+    "K": 40,
+    "before_first_p8": null,
+    "same_design_later": null,
+    "true_fit_index": null
+   }
+  }
+ }
+}

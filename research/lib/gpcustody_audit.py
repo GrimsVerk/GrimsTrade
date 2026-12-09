@@ -4,8 +4,9 @@ P8-origin path at run time, and before or after the row's own fits?
 Re-runs one gate module's capture step exactly as gate-power-2 / -3 ran it (the module as
 `__main__` from a checkout of the code AS RUN, `gatepower.dk_fit` and `wide11_events.ols_dk`
 wrapped, network blocked, repo writes sent to a scratch sink, at most 400 recorded calls), in a
-fresh process, under an audit hook that BLOCKS every P8-origin open or listing (`snaps.p8_origin`
-of the current tree; the hook raises before any byte is read). No P8-origin value is read, no
+fresh process, under an audit hook that BLOCKS every P8-origin open (`snaps.p8_origin` of the
+current tree; the hook raises before any byte is read; folder listings are noted, not
+blocked). No P8-origin value is read, no
 draw is made, no statistic is computed: per call only its t, its row count, its column count,
 lags and dose column are kept, to tell whether the row's true fit (the t and rows of
 gate-power-2's / -3's `check.json`) and its shifted fits were reached before the first P8 touch.
@@ -124,6 +125,7 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
     calls: list[dict[str, Any]] = []
     touches: list[dict[str, Any]] = []
     opened: set[str] = set()
+    listings: set[str] = set()
 
     def hook(event: str, args: tuple[Any, ...]) -> None:
         if event not in ("open", "os.listdir", "os.scandir") or not args:
@@ -138,6 +140,9 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
                 opened.add(os.path.relpath(p, root))
             return
         lab = label_parts(Path(p).parts, dirnames, p8_key) if why == "raw" else f"draws of {why}"
+        if event != "open":  # a folder listing reads no value: noted, not blocked
+            listings.add(lab)
+            return
         touches.append({"event": event, "series": lab, "after_calls": len(calls)})
         raise P8Blocked("gate-power-custody audit: P8-origin path blocked")
 
@@ -215,6 +220,7 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
     res = {"module": a.module, "argv": a.argv,
            "calls": len(calls), "err": err, "p8_touches": touches[:20],
            "p8_touch_count": len(touches), "first_p8_after_calls": first,
+           "p8_listings": sorted(listings),
            "cache_files_opened": len(opened), "rows": rows}  # fmt: skip
     tag = "_".join([a.module, *a.argv])
     (out_dir / f"{tag}.json").write_text(json.dumps(res, indent=1) + "\n")
