@@ -24,13 +24,13 @@ Each loaded adapter's real t must equal -(predicted sign) x (record t): the adap
 | W38 | < 0 | -1.88 | -1.88 | -1.875 | yes |
 | W39 | < 0 | +0.17 | +0.17 | +0.173 | yes |
 | W41n | < 0 | -1.27 | -1.27 | -1.273 | yes |
-| W53 | < 0 | -2.71 | -2.71 | -2.712 | yes |
-| W54 | < 0 | -1.20 | -1.20 | -1.201 | yes |
-| W55 | < 0 | -1.37 | -1.37 | -1.367 | yes |
+| W53 | < 0 | -2.71 | -2.71 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) |
+| W54 | < 0 | -1.20 | -1.20 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) |
+| W55 | < 0 | -1.37 | -1.37 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) |
 | W56 | < 0 | -2.24 | -2.24 | -2.238 | yes |
 | W59 | < 0 | -0.23 | -0.23 | -0.229 | yes |
 | W57 | < 0 | +1.91 | +1.91 | +1.911 | yes |
-| W50 | > 0 | +0.39 | -0.39 | -0.392 | yes |
+| W50 | > 0 | +0.39 | -0.39 | withdrawn (P8-origin, p8-exit-1) | withdrawn (P8-origin, p8-exit-1) |
 
 ## 3. W41n rule (d) power (%), J3s8 joint draws
 

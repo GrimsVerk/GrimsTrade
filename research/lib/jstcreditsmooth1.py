@@ -24,7 +24,11 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import smoothscreen1 as ss  # noqa: E402
-from snaps import HH_CREDIT_P8_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    HH_CREDIT_P8_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 
 OUT = HERE.parent / "results" / "jst-credit-smooth.md"
 
@@ -323,9 +327,9 @@ def load_bis(kind: str) -> dict[str, dict[int, float]]:  # pragma: no cover
     out: dict[str, dict[int, float]] = {}
     for iso, c2 in ISO2.items():
         if kind == "H":
-            f = h.cache() / HH_CREDIT_P8_PIN / f"Q{c2}HAM770A.csv"
+            f = p8_guard(h.cache() / HH_CREDIT_P8_PIN / f"Q{c2}HAM770A.csv")
         else:
-            f = h.cache() / "corp-credit-1" / p8path("<P8>") / f"Q{c2}NAM770A.csv"
+            f = p8_guard(h.cache() / "corp-credit-1" / p8path("<P8>") / f"Q{c2}NAM770A.csv")
         if f.exists():
             out[iso] = h.parse_p8(f.read_text())
     return out

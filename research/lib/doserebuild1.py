@@ -27,6 +27,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
+from snaps import p8_guard  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
 
 SNAP = "2026-12-08"
 PHIL_DIR = f"dose-rebuild-1/phil/{SNAP}"
@@ -205,7 +206,8 @@ def w100(root: Path) -> list[str]:  # pragma: no cover - needs the cache
 
     ids = ("H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM")
     old = {
-        s: monthly(parse_p8_csv((root / p8path(f"{w.P8}/{s}.csv")).read_text()), 10**9) for s in ids
+        s: monthly(parse_p8_csv(p8_guard(root / p8path(f"{w.P8}/{s}.csv")).read_text()), 10**9)
+        for s in ids
     }
     new = {s: monthly(parse_p8_csv(p8sub.read_copy(root, f"{w.P8}/{s}.csv")), 10**9) for s in ids}
     d_old = w.gap_dose(w.combine(old, w.noncore_share))

@@ -34,7 +34,11 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import p8sub  # noqa: E402
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from wide27 import parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import (  # noqa: E402
@@ -175,8 +179,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     ]
 
     # ---- W96
-    wages = monthly(parse_p8_csv((root / P8_WAGES).read_text()))
-    pce = monthly(parse_p8_csv((root / P8_PCE).read_text()))
+    wages = monthly(parse_p8_csv(p8_guard(root / P8_WAGES).read_text()))
+    pce = monthly(parse_p8_csv(p8_guard(root / P8_PCE).read_text()))
     share = {k: wages[k] / pce[k] for k in wages if k in pce}
     d96 = wage_dose(share)
     with zipfile.ZipFile(root / FACTORS) as z:

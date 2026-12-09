@@ -864,13 +864,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   copy (open values on their calendar: -2.72 / -1.57 / -1.22). W56's dose is the Dallas Fed IHPD (open, no P8).
   Stays quarantined: W50 patent counts (P14, no open copy) and the W53-W55 vintages. Follow-ups: bond-gate ten-year
   yields from publisher A need a CoS hand download first; dated BIS snapshots from now on for open vintages.
+- DONE p8-slip-2 (PR #542; `research/p8-slip-2.md`; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1.
+  Withdrawn: per-market-ir-1's results, check-E cells with W50 / W53-W55 (tally-7, -9), their rebuilt real t
+  (tally-joint-2), #529. Provisional (CoS 13:27): tally-7/8/9/joint-2/r114 readings and the bond family (W63).
+  W56 shown clean (IHPD + French only) and restored. `snaps.p8_guard` + GRIMSTRADE_P8_REPRODUCE in every
+  P8-origin reader and the P8-built draw loaders.
+  - Follow-ups: re-tally without W50 / W53-W55 (separate lane, launched by the lead); W63 re-sourcing (separate lane);
+    gate-power-2 rebuilt W50 / W53-W56 designs after #406 (cache times 2026-12-08 22:10-22:36 UTC), lead to rule;
+    a W56-only loader before any W56 joint-draw rebuild; gate the data-long-3 / data-long-4 built panels by path.
 - DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
-  Breadth B 3-9 for most gates (B / N mostly 0.25-0.55; R117 1.47). Per-market IR95: eleven 0.082, without W41 0.090, with
-  additions 0.079 / 0.087, E-S2 0.175 (pooled 0.224 / 0.244 / 0.213 / 0.232 / 0.474). r-equivalent of the ten 0.80% against
-  tally-9's 0.47%: the gap is mostly each gate's own ratio k = per-market IR / one-market sqrt(s_A) = 1.1-1.8 (W41 6.6). Note
-  row, no gate, no count change; SUMMARY wording proposed in the record (lead decides).
-  - Follow-ups: DEEPER decompose k (overlap, persistence, market differences; bears on tally-4's DK-lag caveat); WIDER the
-    same per-market reading for the bond six.
+  **Results withdrawn under p8-exit-1** (p8-slip-2, 2026-12-09): its readings rested on W50 / W53-W56 designs rebuilt from
+  P8-origin files after the rule; the record is a stub, figures only in a private note.
+  - Follow-ups: none from its results; a per-market reading only on gates not resting on P8-origin files, under a new card.
 - DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
   dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
   Lead's ruling 2026-12-09: `fsr-tone-xc` counts under W105 (re-test rule); PARKED until a separate data lane (30-35 central-bank

@@ -230,5 +230,11 @@ def test_long_x_build_reads_primary_for_public_ids(
     assert lb.has("H.15 RIFLGFCY10_N.B")
     # a third-party id with no retired file left fails clearly
     assert not lb.has("IRLTLT01USM156N")
+    # p8-slip-2: the retired copy is refused outright unless a reproduction names a gate ...
+    monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
+    with pytest.raises(RuntimeError, match="quarantined"):
+        lb.p8v("IRLTLT01USM156N")
+    # ... and with the flag set, a missing copy still fails clearly
+    monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W36")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):
         lb.p8v("IRLTLT01USM156N")

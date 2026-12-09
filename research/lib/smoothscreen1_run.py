@@ -37,6 +37,7 @@ from snaps import (  # noqa: E402
     SHILLER_PIN,
     YAHOO_1D_PIN,
     p1_file,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
     p10_label,
     p15_file,
 )
@@ -570,7 +571,7 @@ def load_puba_shares(root: Path) -> list[Item]:
     import long_x as lx
 
     out = []
-    folder = root / DATA_LONG4_P8V_PIN
+    folder = p8_guard(root / DATA_LONG4_P8V_PIN)
     for f in sorted(folder.glob("SPASTT01*M661N.csv")):
         cc = f.stem[8:10]
         s = lx.parse_p8v(f.read_text())
