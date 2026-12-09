@@ -122,19 +122,35 @@ Weights = dict[str, float]
 ResearchStrategy = Callable[["View"], Weights]
 
 
-def _held_dirs(config: Path) -> list[Path] | None:
-    """`[p0] held_dir` from the local config (one path or a list), or None when absent. A
-    relative path is relative to the cache root (`[cache] root`)."""
+def _held_dirs(config: Path, section: str = "p0") -> list[Path] | None:
+    """`[<section>] held_dir` from the local config (one path or a list), or None when absent.
+    A relative path is relative to the cache root (`[cache] root`)."""
     if not config.exists():
         return None
     with config.open("rb") as f:
         cfg = tomllib.load(f)
-    raw = cfg.get("p0", {}).get("held_dir")
+    raw = cfg.get(section, {}).get("held_dir")
     if raw is None:
         return None
     items = [raw] if isinstance(raw, str) else list(raw)
     base = Path(os.path.expanduser(str(cfg.get("cache", {}).get("root", "."))))
     return [base / Path(os.path.expanduser(str(x))) for x in items]
+
+
+def held_data(rel: str, config: Path | None = None) -> Path:
+    """A downloaded file or folder (not P0) that an older lane kept in its gitignored
+    `research/data/` (data-paths-2): `rel` in the first folder of `[research_data] held_dir`
+    (local.toml; one path or a list, relative to the cache root) that has it, else
+    `research/data/<rel>` if that exists. With neither, the path in the first held folder (or
+    under `research/data/` without the key), so the reader's own check or error names where the
+    file belongs. Never fails at import time: modules resolve their constants with it."""
+    held = _held_dirs(LOCAL_CONFIG if config is None else config, "research_data") or []
+    for d in held:
+        if (d / rel).exists():
+            return d / rel
+    if (DATA / rel).exists() or not held:
+        return DATA / rel
+    return held[0] / rel
 
 
 def bar_dirs(config: Path | None = None) -> list[Path]:

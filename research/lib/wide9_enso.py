@@ -22,7 +22,7 @@ import harness  # noqa: E402
 import wide6_rules as r6  # noqa: E402
 import wide9_events as ev  # noqa: E402
 
-ONI = harness.DATA / "oni" / "oni.ascii.txt"
+ONI = harness.held_data("oni/oni.ascii.txt")
 OUT = Path(__file__).resolve().parents[1] / "results" / "enso-commodity.md"
 DRY = bool(os.environ.get("DRY"))
 GATE = ((2014, 1), (2025, 4))

@@ -10,9 +10,12 @@ from collections.abc import Mapping
 from datetime import date, timedelta
 
 import common as c
+import harness
 import numpy as np
 import wide1 as w
-from wide3_pageviews import OUT, TITLES
+from wide3_pageviews import TITLES
+
+VIEWS = harness.held_data("pageviews")  # wide3_pageviews.py's downloads (not P0)
 
 IDEA = "attention-peak"
 P_BAR = 0.10 / 46  # Bonferroni over wide-1's whole list of 46 mechanisms (wide-3.md, step 1)
@@ -29,7 +32,7 @@ def load_views() -> dict[str, tuple[date, np.ndarray]]:
     for coin, titles in TITLES.items():
         days: dict[date, int] = {}
         for t in titles:
-            path = OUT / f"{t}.csv"
+            path = VIEWS / f"{t}.csv"
             if not path.exists():
                 continue
             with path.open(newline="") as f:

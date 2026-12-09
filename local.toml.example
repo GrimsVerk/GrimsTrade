@@ -27,6 +27,13 @@ root = "~/data/grimstrade"
 # lane that used the other version put "p0-held/<its version>" first (see the record).
 held_dir = ["p0-held/<version>", "p0-held/<extras date>", "p0-held/<extras date>"]
 
+[research_data]
+# Downloaded files (not P0) that older lanes kept in their gitignored `research/data/` (data-paths-2):
+# held copies under the cache root, one folder or a list, relative to the cache root; for each file
+# the first folder that has it wins. Read through `harness.held_data()`; without this key the
+# readers fall back to `research/data/`.
+held_dir = ["research-data-held/<date>"]
+
 [marketdata]
 # Market-data keys of private dataset P2 (free account), outside the repo, chmod 600. Never commit,
 # print or open them in an agent session. Read by scripts/backfill/minute_bars.py and the desktop
