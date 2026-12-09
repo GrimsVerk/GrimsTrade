@@ -547,7 +547,6 @@ def load_w54() -> tuple[hc.Dose, list[hc.Row], hc.Spec]:  # pragma: no cover - n
     """W54 `corp-credit`'s dose and rows (corp-credit-1, PR #258), rebuilt here from its cached
     P8 vintage files with hhcredit1's functions (corpcredit1.doses: Q<ISO2>NAM770A, as-known from
     2016Q2, lagged first vintage before), so this branch does not depend on #258."""
-    hc.p8r2.require_p8("corporate credit vintages")  # quarantined (p8-resource-2)
     folder = hc.cache() / CORP_CREDIT_P8V_PIN
     x = {}
     for c in hc.MARKETS:

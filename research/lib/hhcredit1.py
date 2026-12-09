@@ -377,9 +377,6 @@ def fetch() -> None:  # pragma: no cover - network
 
 
 def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs the cache
-    """P8's dated vintages (quarantined: only with GRIMSTRADE_P8_REPRODUCE naming a gate that
-    read them, p8-resource-2); new work reads `load_open`."""
-    p8r2.require_p8("household credit vintages")
     out: dict[str, dict[str, Series]] = {}
     for c in MARKETS:
         v: dict[str, Series] = {}

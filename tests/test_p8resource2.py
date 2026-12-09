@@ -1,4 +1,4 @@
-"""p8-resource-2: BIS bulk parsing, the P8 reproduction guard, the comparison helpers, offline."""
+"""p8-resource-2: BIS bulk parsing and the reproduction-check helpers, offline."""
 
 from __future__ import annotations
 
@@ -50,24 +50,6 @@ def test_keys() -> None:
     assert p.tc_key("AU", "H") == "Q.AU.H.A.M.770.A"
     assert p.tc_key("AU", "N") == "Q.AU.N.A.M.770.A"
     assert p.spp_key("AU") == "Q.AU.R.628"
-
-
-def test_require_p8_needs_a_gate_that_read_the_copy() -> None:
-    with pytest.raises(p.P8QuarantineError):
-        p.require_p8("household credit vintages", {})
-    with pytest.raises(p.P8QuarantineError):
-        p.require_p8("corporate credit vintages", {p.ENV: "W53"})
-    with pytest.raises(p.P8QuarantineError):
-        p.require_p8("utility patent grants", {p.ENV: "W53,W54"})
-    p.require_p8("household credit vintages", {p.ENV: "w53"})
-    p.require_p8("corporate credit vintages", {p.ENV: "W50, W54"})
-    p.require_p8("real house price vintages", {p.ENV: "W56"})
-    p.require_p8("utility patent grants", {p.ENV: "W50"})
-
-
-def test_reproduce_gates_parsing() -> None:
-    assert p.reproduce_gates({p.ENV: " w53 ,W54  W55,"}) == {"W53", "W54", "W55"}
-    assert p.reproduce_gates({}) == set()
 
 
 def test_compare_counts_and_gaps() -> None:

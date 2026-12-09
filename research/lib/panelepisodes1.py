@@ -82,7 +82,6 @@ def w55_dose_asknown(
 
 
 def load_w55() -> tuple[hc.Dose, list[hc.Row], hc.Spec] | None:  # pragma: no cover - cache
-    hc.p8r2.require_p8("real house price vintages")  # quarantined (p8-resource-2)
     folder = hc.cache() / W55_DIR
     if not folder.is_dir():
         return None

@@ -13,14 +13,12 @@ Source: BIS (Bank for International Settlements), total credit statistics and se
 residential property prices, BIS Data Portal bulk downloads.
 
     uv run python -I research/lib/p8resource2.py fetch   # WS_SPP bulk zip -> cache (one file)
-    GRIMSTRADE_P8_REPRODUCE=W53,W54,W55,W56 uv run python -I research/lib/p8resource2.py
-        # the reproduction check -> research/results/p8-resource-2.md (statistics only)
+    GRIMSTRADE_P8_REPRODUCE=W50,W53,W54,W55,W56 uv run python -I research/lib/p8resource2.py
+        # the reproduction check (p8resource2_check) -> research/results/p8-resource-2.md
 
-The P8 vintage readers (`hhcredit1.load_vintages`, `corpcredit1.load_vintages`,
-`gatenull5.load_w54`, `panelepisodes1.load_w55`, `patentgate1.load_counts`) call
-`require_p8` first: they read the quarantined P8 copies only when `GRIMSTRADE_P8_REPRODUCE`
-names a gate whose recorded run read them (CoS ruling 2026-12-09 08:55). Interim check until
-p8-slip-2's shared gate lands on main.
+Open-copy readers for later work: `hhcredit1.load_open`, `gatenull5.load_w54_open`,
+`panelepisodes1.load_w55_open`. The old P8 vintage readers stay as they are, for reproduction
+only (CoS ruling 2026-12-09 08:55; the read gate is p8-slip-2's `snaps.p8_guard`).
 """
 
 from __future__ import annotations
@@ -30,48 +28,17 @@ import io
 import os
 import sys
 import zipfile
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import snaps  # noqa: E402
 
-ENV = "GRIMSTRADE_P8_REPRODUCE"
 TC_FILE = f"{snaps.DW3_BIS_PIN}/WS_TC_csv_flat.zip"
 SPP_FILE = f"{snaps.P8R2_BIS_PIN}/WS_SPP_csv_flat.zip"
 SPP_URL = "https://data.bis.org/static/bulk/WS_SPP_csv_flat.zip"
 
-# Gates whose recorded runs read each quarantined folder (their own gate or shown cells).
-P8_READERS = {
-    "household credit vintages": ("W53", "W54", "W55", "W56"),
-    "corporate credit vintages": ("W54",),
-    "real house price vintages": ("W55", "W56"),
-    "utility patent grants": ("W50",),
-}
-
 Series = dict[int, float]  # quarter index (y * 4 + q - 1) -> value
-
-
-class P8QuarantineError(RuntimeError):
-    """A P8-origin copy was read outside a reproduction of a gate that used it."""
-
-
-def reproduce_gates(env: Mapping[str, str] | None = None) -> set[str]:
-    """Gates named in GRIMSTRADE_P8_REPRODUCE (comma- or space-separated, case-insensitive)."""
-    raw = (os.environ if env is None else env).get(ENV, "")
-    return {g.strip().upper() for g in raw.replace(",", " ").split() if g.strip()}
-
-
-def require_p8(what: str, env: Mapping[str, str] | None = None) -> None:
-    """Raise unless the reproduction flag names a gate that read `what` (a P8_READERS key)."""
-    gates = P8_READERS[what]
-    if reproduce_gates(env) & set(gates):
-        return
-    raise P8QuarantineError(
-        f"the P8 copies of the {what} are quarantined (CoS 2026-12-09): read them only to "
-        f"reproduce {', '.join(gates)} with {ENV}=<gate>; new work reads the open copy "
-        "(research/lib/p8resource2.py, research/p8-resource-2.md)."
-    )
 
 
 # --- BIS bulk files ---
