@@ -466,6 +466,7 @@ def read_ohlc(path: Path) -> tuple[list[date], np.ndarray]:
 
 
 def six() -> tuple[Frame, dict[str, float]]:
+    import harness  # the held bar copy (P0, reproduction only)
     import lstrend2_run as l2
 
     s1, rf, _drag, run = l2.tsmom12_sleeve()
@@ -479,12 +480,11 @@ def six() -> tuple[Frame, dict[str, float]]:
     for hl in (5, 10, 21):
         fr.fast[f"ewma{hl}"] = ewma_sigma(ex, i0, hl)
     # range10: per-asset GKYZ, EWMA half-life 10 own days; EWMA(60) correlations
-    data = Path(__file__).resolve().parents[1] / "data"
     names = ETFS + COINS
     s = np.full((len(days), len(names)), np.nan)
     r = np.zeros((len(days), len(names)))
     for j, a in enumerate(names):
-        p = data / ("adj" if a in ETFS else "bars") / f"{a}.csv"
+        p = harness.bar_path(a, "adj" if a in ETFS else "bars")
         ad, ohlc = read_ohlc(p)
         g = gkyz(ohlc[:, 0], ohlc[:, 1], ohlc[:, 2], ohlc[:, 3])
         ann = 252.0 if a in ETFS else 365.0

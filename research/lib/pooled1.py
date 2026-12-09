@@ -88,11 +88,12 @@ def load_indices() -> list[tuple[str, str, list[date], np.ndarray]]:
 
 
 def load_etfs() -> list[tuple[str, str, list[date], np.ndarray]]:
-    adj = RESEARCH / "data" / "adj"
+    import harness  # the held bar copy (P0, reproduction only)
+
     out = []
     for s in ETF8:
         days, px = [], []
-        with (adj / f"{s}.csv").open(newline="") as f:
+        with harness.bar_path(s, "adj").open(newline="") as f:
             for row in csv.DictReader(f):
                 d = date.fromisoformat(row["date"])
                 if d > LAST:
