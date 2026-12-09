@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 turnover-us-long-1: step 1 for ideas-hunt-4 rank 4 (US exchange turnover 1900-2025): source ruling, coverage, as-known dating, power; no outcome number; branch turnover-us-long-1
+- DONE turnover-us-long-1 (branch turnover-us-long-1; `research/turnover-us-long-1.md`): stopped at step 1, no statistic.
+  No open US turnover ratio before 1975 (open: 1975 Census volume, NYSE share volume 1900-1970 without a denominator;
+  World Bank ratio 1975-2024). The paper's own series and the exchange fact book are on Tier-2 hosts (two CoS browser
+  items, low value). Power at IR 0.30: level dose 0.014, change dose 0.43 only on a full series that is not open,
+  unseen 2001-2025 alone 0.03. Follow-up (WIDER, low value): open value turnover 1935-2024 (SEC bulletins, Z.1).
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
