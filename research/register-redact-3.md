@@ -90,7 +90,49 @@ variant-less line; 7 register rows; 7 rows of `research/tries.md`; its row in `r
 
 ## Chain (offline, fixed clocks)
 
-CHAIN_PLACEHOLDER
+Fresh copy of `paper-trail` at c46dfbdf (the latest run, 2026-12-09 06:58Z: stages 0 and 1
+applied), one frozen snapshot of the 442 remote refs, main f09d5037, this branch 147b60d3 (main
+merged in) plus its held commit made in scratch (`register --clean-log`, branch code), every run
+inside `unshare -rn` (every request refused locally), clocks 2026-12-10/11/12 04:00Z, each day
+committed as the runner would; nothing pushed. Day 1 sees main's tree (the held commit is not
+pushed yet); days 2-3 see the held commit as main (merged).
+
+| Count | Before, main code | Before, this code | Day 1 main code | Day 2 this code | Day 3 this code |
+|---|---|---|---|---|---|
+| Research tries N | 5,962 | 5,962 | 5,962 | 5,962 | 5,962 |
+| Scoreboard N | 5,974 | 5,974 | 5,974 | 5,974 | 5,974 |
+| Research Sharpes (count; digest) | 678; 09b5f3e4 | same | same | same | same |
+| Record lines = distinct keys | 6,127 | 6,127 | 6,152 | 6,152 | 6,152 |
+| Stage-2 old texts / ids | 63 / 0 | 63 / 0 | 0 / 63 | 0 / 63 | 0 / 63 |
+| Stage-3 old texts / ids | 77 / 0 | 77 / 0 | 77 / 0 | 0 / 77 | 0 / 77 |
+| Idea lines old / id | 8 / 0 | 8 / 0 | 8 / 0 | 0 / 8 | 0 / 8 |
+| Record lines with a substring hit | 141 | 141 | 78 | 0 | 0 |
+| `privacy-ids` lines (count, ideas) | (8) | (8) | (8), (63) | (8), (63), (77, 8) | same |
+
+- **Replaced: 63 (day 1, stage 2, main's code), then 77 variants + 8 idea lines (day 2, one
+  corrections line: count 77, ideas 8), then 0** (day 3: no new corrections line, record
+  unchanged). The 25 lines added on day 1 are new rows from lane branches (and this PR's note row),
+  the same for both codes.
+- Day-2 record = the full redaction (`opaque_floor`, all stages) of the day-1 record, byte for byte,
+  nothing else appended. `check_record` passed before and after every day; `check_append_only`
+  (this code) passes over the 13 commits that changed the record.
+- **Old code refuses the migrated record**: main's code on the day-3 record raises `earlier lines
+  were changed or removed` (so `REFUSING TO RUN`), and would count N 6,039 (+77). Fix forward only.
+- **Register and bar** (held step on the same refs): main's code and this code (after
+  `--clean-log`) both give 5,934 register lines, the same ids in the same order, exactly 77 rows
+  different (the stage-3 rows); register N 1,761 (1,195 selectable); `BAR.md` byte for byte the
+  same (sha256 f362e8311285e680...): N_eff 798, pick bar z 4.84. `research/tries.md`: exactly the
+  141 pinned rows differ.
+- **After the held step no line of either log hits** the substring matcher (`research/tries.md`:
+  0 of 5,938 lines; the register: 0 of 5,934), so the guard's start line for `research/tries.md`
+  (`LOG_CHECKED_FROM`) and names-ids-4's dated `existing` entries for these two files can go once
+  this lands (follow-up, after the run that applies stage 3).
+- stdout/stderr: 20 stderr lines each day; problems 11 (day 1), 17 (days 2-3): all refused fetches
+  (the later clock asks for more; #507's review saw main's code give 17 on the same later clocks).
+- **Held-register hazard, measured** (a first chain run that by mistake let main's code see the
+  held commit on day 1): main's code then counts research N 6,037 instead of 5,960 and 684 Sharpes
+  instead of 678: the 77 cleaned rows read as 77 new keys, which its run would append for good.
+  That is why the clean-up and the regeneration are one held commit (below).
 
 ## Held step: the cleaned `research/tries.md` and the regenerated register are NOT committed
 
@@ -135,7 +177,7 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
   `grew`, or `register.LOG_ALIASES`/`LOG_ROWS` (without the alias the cleaned rows would be new
   register tries). A wrong entry costs only an opaque id and stays; a guard-test problem is fixed
   in the test; a regeneration problem in `register.redact` or `clean_log`.
-- **Old code refuses the migrated record** (CHAIN_OLD) and cannot regenerate a register with
+- **Old code refuses the migrated record** (chain above: `earlier lines were changed or removed`) and cannot regenerate a register with
   stage-3 rows (`read_register` refuses unlisted redacted rows): a lane merges main first.
 - **Unsalted ids**: whoever holds an exact old text can confirm it (as stages 0-2).
 - **History stays**: old texts remain in git history and on branches carrying old copies of
