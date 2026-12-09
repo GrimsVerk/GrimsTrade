@@ -5,6 +5,7 @@
 import hashlib
 import json
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -208,13 +209,13 @@ def test_clean_log_keeps_ids_keys_and_counts(tmp_path: Path, use, monkeypatch) -
     monkeypatch.setattr(redactions, "LOG_ROWS", pinned)
     monkeypatch.setattr(register, "LOG_ALIASES", {a: b[:16] for _, b, a in pinned})
     keys = ledger.tree_research_keys(tmp_path)
-    census = register.census({"r": register.Counter(rows)})
+    census = register.census({"r": Counter(rows)})
     assert register.clean_log(tmp_path) == 4 and register.clean_log(tmp_path) == 0
     cleaned = (tmp_path / ledger.RESEARCH_TRIES).read_text()
     assert "qqq" not in cleaned and cleaned.count(PLAIN) == 1
     assert ledger.tree_research_keys(tmp_path) == keys
     new_rows = [ln for ln in cleaned.splitlines() if ln.startswith("| 20")]
-    again = register.census({"r": register.Counter(new_rows)})
+    again = register.census({"r": Counter(new_rows)})
     assert sorted(t.id for t in again) == sorted(t.id for t in census)
     # A row in neither form stops it: no guess.
     (tmp_path / ledger.RESEARCH_TRIES).write_text(cleaned.replace("0.41", "0.42"))
