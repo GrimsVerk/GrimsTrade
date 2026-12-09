@@ -6,7 +6,12 @@
   for it. A refusal fails the test even when the code under test swallows the error. Lane
   scripts run under the same hook with `uv run python -I research/lib/p8audit.py <script> [args]`.
 - No static search is needed any more to show that a run read no P8 copy: the run itself fails.
-- FINDINGS_PLACEHOLDER
+- **Findings:** the full suite (3,000+ tests) on this desktop, real cache root, flag unset, ran
+  under the hook with no refusal: no test opens a P8-origin path, so no test needed a flag. The
+  import-everything test (`tests/test_live_universe.py`, every research/lib module imported in a
+  fresh process) now also runs under the hook and passes: importing any module reads no P8 path.
+  The two reproduction checks (bond-resource-1, p8-resource-2) run under the hook with their
+  flags and reproduce their recorded t to 12 decimals.
 
 Meta lane `p8-audit-ci`, 2026-12-09 (UTC), PR #551. Brief: CoS 14:25 UTC. No statistic computed,
 nothing re-scored, no count change, no download.
@@ -48,8 +53,13 @@ nothing re-scored, no count change, no download.
   (`p8audit.watching`) and proves that synthetic P8-origin paths (placeholder folders, a
   registry-style folder name, the gated cache names) are refused without the flag and with a
   wrong gate, and open with the right one; listings too; a swallowed refusal is still recorded.
-- **Lane scripts:** `uv run python -I research/lib/p8audit.py <script.py> [args]` or
-  `uv run python -I research/lib/p8audit.py -m <module> [args]` (the script runs as `__main__`).
+- **Lane scripts:** `uv run python -I research/lib/p8audit.py <script.py> [args]`, or
+  `... p8audit.py -m <module> [args]`, or `... p8audit.py -c <code> [args]` (the code runs as
+  `__main__`). A run that refused anything exits 3 and lists the refusals (redacted) on stderr,
+  even when the script caught the error.
+- **Subprocesses** do not inherit an audit hook. Tests that start Python run pytest (conftest
+  installs the hook), a fixed runner script, or the import-everything check, which now starts
+  through `p8audit.py -c`.
 - **The daily runner** never installs it: nothing under `src/` imports research code, and
   `test_daily_runner_never_loads_the_hook` imports `grimstrade.run_daily` and `grimstrade.publish`
   in a fresh process and finds no module loaded from `research/`. The runner is untouched.
@@ -65,11 +75,43 @@ nothing re-scored, no count change, no download.
 
 ## Reproduction paths with the flag
 
-BYPASS_PLACEHOLDER
+Run under the hook on this desktop, 2026-12-09 ~14:40 UTC, flag set as each check documents:
+
+| Check | Command | Result under the hook |
+|---|---|---|
+| bond-resource-1 | `uv run python -I research/lib/p8audit.py research/lib/bondres1_check.py W63 W74` (the check sets the flag per gate itself) | W63 -0.697463387871, 2461 rows; W74 +0.543913475919, 1636 rows (also with every P8 read failing): equal to the record |
+| p8-resource-2 | `GRIMSTRADE_P8_REPRODUCE=W50,W53,W54,W55,W56 uv run python -I research/lib/p8audit.py research/lib/p8resource2_check.py` | W50 +0.392313497017 (534), W53 -2.712228933248 (3114), W54 -1.200999349127 (3077), W55 -1.367272543435 (2500), W56 -2.237795940432 (2615): equal to the record; the rewritten results file differed only in its run time and was not committed |
+| tests that set the flag | `tests/test_p8guard.py`, `tests/test_p8sub.py`, `tests/test_p8audit.py` | pass |
+
+Both checks are reproductions under the CoS ruling of 2026-12-09 08:55 UTC (read only to re-run
+the gate and check its recorded number). Only statistics were looked at.
+Operational note: a fresh lane worktree also needs the gitignored `research/macro.local.json`
+(copied from another worktree) for the bond check; `local.toml` alone is not enough.
 
 ## Full suite locally, real cache root, flag unset
 
-SUITE_PLACEHOLDER
+`uv run pytest -q -p no:cacheprovider` with `GRIMSTRADE_P8_REPRODUCE` unset, on this desktop
+(`local.toml` with the real cache root and the private registry present), one process:
+
+- Before merging main: 3,003 passed, 7 xfailed, 0 refusals.
+- After merging main (final head): **3,005 passed, 7 xfailed, 0 refusals** (4 min 7 s; the
+  hook costs about 0.4 microseconds per open outside the cache root and 2.4 under it).
+- A counting plugin in the same run (a second audit hook, scratch only, counts only) saw **509
+  opens or listings under the cache root, none of them P8-origin**: the session hook was
+  exercised on the real cache and never had to refuse.
+- No test needed a flag; no reproduction test was changed.
+
+So nothing in the test suite reads P8 copies or P8-built caches today, and from now on a test
+that does fails at once.
+
+## Follow-ups
+
+- Lead: put the "Wording for lane-common" paragraph into the lane brief, so lane runs that touch
+  the cache start through `p8audit.py`.
+- The gate-power / tally capture scripts that run other lanes' code (p8-slip-3's follow-up) can
+  simply be run under the hook instead of being gated path by path.
+- WIDER: other quarantined sources (P0 held price bars, P10) could use the same hook with their
+  own path test; not done here.
 
 ## Files
 

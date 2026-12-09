@@ -856,7 +856,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   bars are identical; cache-picks parses once. Offline suite 377 s -> 221 s (2943 -> 2944 passed, one new memo test).
   Follow-up DEEPER: `data.visible` is days x bars per replay; a bisect would make it linear (src change: review +
   dry run).
-- IN PROGRESS 2026-12-09 p8-audit-ci: permanent open-audit hook (P8-origin opens fail without GRIMSTRADE_P8_REPRODUCE), installed in tests and lane runs; branch p8-audit-ci
+- DONE p8-audit-ci (PR #551; `research/p8-audit-ci.md`): open-audit hook `research/lib/p8audit.py` refuses P8-origin opens/listings without `GRIMSTRADE_P8_REPRODUCE` naming an allowed gate; installed by `tests/conftest.py` for every session (CI too; a swallowed refusal still fails the test); lane runs: `uv run python -I research/lib/p8audit.py <script> [args]` (exit 3 on any refusal). Full suite, real cache root, flag unset: 3005 passed, 509 cache-root opens, 0 P8-origin. Lead: paste the record's lane-common wording into the lane brief. Follow-up: run the gate-power/tally capture scripts under the hook; WIDER: same hook for P0/P10.
 - DONE bond-resource-1 (PR #544; `research/bond-resource-1.md`): bond family reproduced from the P8 copies
   (W63, W66, W74, W76, W78 to two decimals and exact rows; 12-decimal references in the record); W74 cured
   (no P8 input on its t path; `affinetp1` reads BIS CPI only); W70 and R76 not re-runnable (Norway curve
