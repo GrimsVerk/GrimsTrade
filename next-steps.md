@@ -850,14 +850,20 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
+  2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
+  method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
+  (`research/wide-58.md`, custody note). bis-vintage-1: no desktop timer until the owner says yes; a lane takes
+  the dated snapshot when a lead runs near the 12th (irregular dates); today's run found 2026-12-09 complete,
+  0 requests, verified (`research/bis-vintage-1.md` section 9).
 - DONE summary-33 (PR #563, branch summary-33): recount with ledgerconsistency1.py = 150 mechanisms / 30 tested / 132 gates /
   ten kill-only passes, all ten killed (W127 and W128 new, both fail); difference 0 against "Count after W128". gate-null.md:
   "Count after summary-33" (bar 0.10/150 = 0.00067, z 3.21) and verdict rows for W127, W128. SUMMARY: verdicts of 2026-12-09
-  day (#502 with #467/#483/#499, #507, #523-#537, #541-#551, #554-#556: W127, W128; step-1 and idea-hunt lanes; P8 custody,
+  day (#502 with #467/#483/#499, #507, #523-#537, #541-#551, #554-#556, #564: W127, W128; step-1 and idea-hunt lanes; P8 custody,
   gate-power-custody's kept rows 65 at 46.3% and 84 at 41.5%, 38.6 expected passes at r 1%, 14 held, R36 withdrawn, W82 held;
   audit hook; BIS snapshots; private mode off), counts in What we know now, Still open. Pooled tally wording untouched
   (tally-12-joint, #553). INDEX: 27 rows (400). Guide counts. Register re-run on every remote branch: 5,913 tries, N 1,761 /
-  N_eff 798 / z 4.84 unchanged. 31 entries here marked `[folded: summary-33]`. No statistic, no try.
+  N_eff 798 / z 4.84 unchanged. 32 entries here marked `[folded: summary-33]`. No statistic, no try.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;

@@ -559,7 +559,7 @@ listed under "Still open".
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
 
-## Verdicts of 2026-12-09 (desktop lead, day, #502, #507, #523-#556)
+## Verdicts of 2026-12-09 (desktop lead, day, #502, #507, #523-#556, #564)
 
 In plain words: two new ideas were tested and died. Markets whose share trading rose above its
 own past earned a little less the next year, as the liquidity story predicts, but far too weakly
@@ -573,8 +573,8 @@ No gate's verdict changed. The equity tally was re-read without the gates whose 
 for reproduction only, and it became looser, not tighter. Three idea hunts produced candidates,
 none yet carded. The runner gained its private mode (still off).
 
-The desktop lead merged 29 PRs after summary-32 (#526): #502 (with #467, #483 and #499, which
-merged with it), #507, #523-#525, #527, #528, #530-#537, #541-#551 and #554-#556 (#529,
+The desktop lead merged 30 PRs after summary-32 (#526): #502 (with #467, #483 and #499, which
+merged with it), #507, #523-#525, #527, #528, #530-#537, #541-#551, #554-#556 and #564 (#529,
 #539 and #540 closed unmerged; #546 is the one-commit copy of #540; #538 is open). **Counts,
 recounted with `research/lib/ledgerconsistency1.py` in "Count after summary-33" (`gate-null.md`):
 150 mechanisms, 30 tested by a strategy, none passed; 132 gates; ten kill-only passes, all ten
@@ -662,7 +662,12 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
   prices, long CPI, policy rates, debt service, credit gaps) under the cache root, with a
   sha256 manifest, robots and terms re-read each run, and an as-of reader that raises instead of
   falling back. The first vintage (2026-12-09) is byte-identical to the earlier copies. Next
-  snapshot monthly from about 2027-01-12, so future BIS-based gates can be as-known.
+  snapshot monthly from about 2027-01-12, so future BIS-based gates can be as-known; no desktop
+  timer until the owner decides, a lane takes it when a lead runs near the 12th (custody-notes-1,
+  #564).
+- **custody-notes-1 (#564):** W95's three publisher B files, fetched by script on 2026-12-07
+  before the hand-download-only ruling, now have lines in the cache root's sha256 manifest; they
+  stay in use, and no fetch function for that host exists in the repo.
 - **p8-audit-ci (#551): a permanent audit hook.** `research/lib/p8audit.py` refuses any open or
   listing of a P8-origin path unless `GRIMSTRADE_P8_REPRODUCE` names an allowed gate; every
   pytest session runs under it (CI too), and lane scripts that touch the cache run as
@@ -2903,9 +2908,9 @@ live code versions (#166).
   W119 `fraud-revelation` (#477); the joint re-pairing tally (tally-12-joint, #553, which will
   change the pooled equity tally wording); step-1 lanes `carbon-xc-1` (#557), `country-risk-xc-1`
   (#560) and `tax-wedge-xc-1` (#562) and ideas-hunt-8 (#559); held power rows rebuilt from open
-  routes (held-rows-rebuild-1, #561); custody notes (#564); engineering #522 (runner output names
+  routes (held-rows-rebuild-1, #561); engineering #522 (runner output names
   no private source), #538 (register redaction stage 3), #552 (visible-bars bisect) and #558
-  (open audit for P0, P2 and key files). #337-#556 are merged and folded, except #398, #427,
+  (open audit for P0, P2 and key files). #337-#556 and #564 are merged and folded, except #398, #427,
   #435, #442, #464, #503, #529, #539 and #540 (closed unmerged; the one-commit copies #430, #444,
   #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
   never merged) and the open PRs above.
@@ -2961,8 +2966,8 @@ live code versions (#166).
   Board G.19 / G.17 archives, Philadelphia Fed monthly CPI, publisher B), outside the aggregates
   (gate-power-custody, gate-power-cure-1; one lane open, #561); publisher A's bond-yield copy by
   hand, then `bondres1_check.py` and the switch of the ids that reproduce (bond-resource-1);
-  W95's script-fetched publisher B copies without a manifest line (a CoS custody ruling); the
-  monthly BIS snapshot from about 2027-01-12 and its cadence (bis-vintage-1, the CoS's call); the
+  the monthly BIS snapshot near the 12th, taken by a lane until the owner decides on a timer
+  (bis-vintage-1, #564); the
   same audit hook for P0 and P10 (p8-audit-ci; #558 open); stage 3 of the redacted keys and the
   10-year column label swap (names-ids-4, #538 open); a bisect for `data.visible` (ci-speed-2,
   #552 open); counting calls for `carbon-xc` and `country-risk-xc` (ideas-hunt-7); `cycle-fx-xc`
@@ -2972,7 +2977,8 @@ live code versions (#166).
   Done or dropped this run: W127 and W128 (both dead), `turnover-us-long` (stopped at step 1),
   the R114 adapter (tally-r114) and R117 / W115 on it (#546), the per-market IR (withdrawn),
   the custody re-tally (tally-11-open), the P8 open audit (#551), W82's cure (not a cure; stays
-  held), dated BIS snapshots (#555), the private-mode code (#502, off); W125 and W126 (both dead), the horizon map, W125's entry and check E
+  held), dated BIS snapshots (#555), W95's manifest lines (#564), the private-mode code (#502,
+  off); W125 and W126 (both dead), the horizon map, W125's entry and check E
   across calendars (tally-9), gate-power-2's missing rows (gate-power-3), `demography-xc`
   (stopped at step 1), R123 (W123 dead), the catch-up tally (tally-8); the
   joint-resampling null for the P1 bonds (#456), W100's H.8 cell (#454), the EC confidence
