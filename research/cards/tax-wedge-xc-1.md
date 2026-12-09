@@ -243,3 +243,37 @@ prints statistics only, never a rate row or a return). It reports, before any ou
   go) adds the gate row as "TW1 (card label W-new; ...)".
 - **Counting if run: +1 gate; +1 mechanism if the lead agrees it is new** (151 / 133, bar
   0.000662); under W124, +1 gate only, and only if the guard passes.
+
+## Amendment 1 (2026-12-09, lead's call after step 1; written and pushed before any draw of step 1b)
+
+The lead counted TW1 **new for now** (the CoS may overrule; the guard passes either way) and
+reserved gate id **W131**, with **no go yet**. The reason is that step 1's analytic power treats
+the 1,110 untouched rows as independent, while TW1's DK t rests on the return-year sums (25
+return years). **Step 1b** simulates the gate's actual statistic on synthetic outcomes. **Still
+no return value is read** (no JKP `ret`).
+
+- **Rows and dose:** the exact 1,110 rows of the untouched leg from step 1 (89 markets, return
+  years 1984-2002 and 2019-2024; the empty years 2003-2018 are kept as empty Bartlett periods)
+  and the real dose: the three-year change of the first-edition rate, same-year mean over these
+  rows removed, z-scored once over them (the card's TW1 dose, no winsorising).
+- **Statistic, exactly as TW1:** OLS of y on the dose, r0 and r1 after the exact two-way
+  (country and return-year) projection (`policyratexc1.twoway_basis`), Driscoll-Kraay t by
+  return year with 2 Bartlett lags over calendar-year distance (`gatepower.dk_fit`). r0 and r1
+  are synthetic: draws of the same noise model as y for years R - 1 and R - 2 (sharing those
+  years' world factor), independent of the planted effect. They keep the regressor count.
+- **Noise (central, used by the guard):** as carbon-xc-1 amendment 2: e(i, R) = s_i (beta_i f_R
+  + u(i, R)), f_R ~ N(0, 1) per calendar year, beta_i ~ N(1, 0.5^2), s_i = exp(N(0, 0.4^2)) per
+  market, u Student t with 5 df scaled to unit variance; all redrawn every draw. **Shown only:**
+  i.i.d. N(0, 1) noise.
+- **Planted effect:** y = b z(d) + e with b = IR x SD of the two-way-projected noise in that draw
+  (IR = per-row signal-to-noise of what the gate sees). Levels: IR 0 (size), 0.15, 0.30.
+- **Draws:** 2,000 per level and noise model, seeds 131001 (central) and 131002 (i.i.d.), plus
+  the IR level x 100 (as carbon-xc-1); one process.
+- **The guard's number (fixed now): the share of the 2,000 central draws at IR 0.30 with b > 0
+  and DK t >= 3.211.** If it is **>= 0.70**, TW1 gets the lead's go after a fresh review merges
+  #562. If it is below, **the lane stops at step 1** and nothing is counted. Reported with it:
+  the same share at IR 0.15; the size under the null (shares with t >= 3.211, t >= 2, |t| >=
+  1.96); the share with t >= 2 at each IR; the i.i.d. rows; and, shown only, mean t / sqrt(25).
+  The calendar-rank and #284 conditions are not simulated: they can only lower a pass rate.
+- The analytic numbers of step 1 stay in the record as computed, marked as superseded for the
+  guard by the simulated number.
