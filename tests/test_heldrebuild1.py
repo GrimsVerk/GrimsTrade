@@ -37,8 +37,8 @@ def test_monthly_vint_skips_empty_vintages() -> None:
 
 
 def test_build_kf_recovers_given_shifts_on_sparse_rows() -> None:
-    import gatepower2 as gp2
-    from gatepower import dk_fit
+    gp2 = importlib.import_module("gatepower2")
+    dk_fit = importlib.import_module("gatepower").dk_fit
 
     rng = np.random.default_rng(1)
     dose = {m: float(math.sin(m / 7.0) + 0.1 * rng.normal()) for m in range(100, 400)}
