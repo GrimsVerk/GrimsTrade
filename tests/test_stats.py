@@ -1,5 +1,6 @@
 """Deflated Sharpe and the count of strategies tried (the record's plus the research lane's)."""
 
+import dataclasses
 import json
 import math
 import subprocess
@@ -319,7 +320,14 @@ def test_the_test_memo_of_the_backtest_reuses_only_decisions_that_cannot_differ(
     later = first + timedelta(days=1)
     same(decide, h70, later, end70, [(later, end70)])  # another start
     same(decide, {"BTC": h70["BTC"]}, first, end70, [(first, end70)])  # another symbol set
-    assert same(decide, h70, last, first, []) == []  # an empty range
+    assert same(decide, h70, last, first, [(last, first)]) == []  # an empty range: as `real`
+    # Review of #548: a bar equal in close but not in another field is a different bar.
+    other_volume = hist(71)
+    other_volume["BTC"][10] = dataclasses.replace(other_volume["BTC"][10], volume=2.0)
+    same(decide, other_volume, first, end70, [(first, end70)])
+    # An empty range asks no asset class, as `gym.backtest` (a symbol outside the universe).
+    calls.clear()
+    assert memo(decide, {"NOT_LISTED": []}, last, first) == []
 
 
 def test_research_tries_read_every_branch_whatever_its_name(tmp_path: Path) -> None:

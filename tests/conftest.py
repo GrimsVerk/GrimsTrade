@@ -185,6 +185,8 @@ def memo_backtest(real: _Backtest) -> _Backtest:
         end: date,
         universe: data.Universe | None = None,
     ) -> list[gym.Decision]:
+        if end < start:  # nothing to decide; `real` asks no asset class then (review of #548)
+            return real(strategy, history, start, end, universe)
         u = data.UNIVERSE if universe is None else universe
         classes = tuple(sorted((s, u[s]) for s in history))
         key = (strategy, start, classes, gym.DECIDE_AT, data.ETF_CLOSE_UTC)
