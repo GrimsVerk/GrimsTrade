@@ -48,12 +48,11 @@ class P8Blocked(PermissionError):
 
 
 def match_true(calls: list[dict[str, Any]], t: float, n: int) -> int | None:
-    """Index of the first recorded call whose t (or one of its ts) equals `t` within T_TOL on
-    `n` rows, else None."""
-    for i, c in enumerate(calls):
-        if c["n"] == n and any(abs(x - t) < T_TOL for x in c["ts"]):
-            return i
-    return None
+    """Index of the first recorded call whose t (or one of its ts) equals `t` within T_TOL,
+    preferring one on `n` rows (the adapter's row count can be smaller), else None."""
+    hits = [i for i, c in enumerate(calls) if any(abs(x - t) < T_TOL for x in c["ts"])]
+    same_n = [i for i in hits if calls[i]["n"] == n]
+    return (same_n or hits or [None])[0]
 
 
 def same_design(calls: list[dict[str, Any]], i: int) -> int:
@@ -77,7 +76,8 @@ def label_parts(parts: tuple[str, ...], dirnames: tuple[str, ...], key: Any) -> 
             continue
         stem = p.rsplit(".", 1)[0] if "." in p else p
         pub = key(stem)
-        out.append(pub if pub != stem else "unkeyed#" + hashlib.sha256(stem.encode()).hexdigest()[:8])
+        opaque = "unkeyed#" + hashlib.sha256(stem.encode()).hexdigest()[:8]
+        out.append(pub if pub != stem else opaque)
     return "/".join(out) or "P8 folder listing"
 
 
@@ -93,7 +93,7 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
 
     # current tree: the P8 classifier and labels (private names resolved here, never printed)
     sys.path[:0] = [str(HERE), str(REPO / "src")]
-    import snaps
+    import snaps  # noqa: I001
     from grimstrade.cache import cache_root
 
     root = cache_root()
@@ -117,7 +117,7 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
     for m in [m for m in sys.modules if m == "snaps" or m.split(".")[0] == "grimstrade"]:
         del sys.modules[m]
     sys.path[:] = [str(tree / "research" / "lib"), str(tree / "src")] + [
-        p for p in sys.path if not p.startswith(str(REPO))
+        p for p in sys.path if p not in (str(HERE), str(REPO / "src"))
     ]
     os.chdir(tree)
 
@@ -208,6 +208,10 @@ def main() -> None:  # pragma: no cover - needs the cache and an old checkout
             "K": int(check[g].get("K", 0)),
             "before_first_p8": None if i is None else (first is None or i < first),
         }
+        if i is None and calls:  # reproduction diagnostic: the closest recorded call
+            gaps = [(min(abs(x - t) for x in c["ts"]), k) for k, c in enumerate(calls)]
+            gap, k = min(gaps)
+            rows[g]["nearest"] = {"index": k, "n": calls[k]["n"], "n_true": n, "t_gap": gap}
     res = {"module": a.module, "argv": a.argv,
            "calls": len(calls), "err": err, "p8_touches": touches[:20],
            "p8_touch_count": len(touches), "first_p8_after_calls": first,
