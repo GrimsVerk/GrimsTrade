@@ -177,6 +177,13 @@ Exact post-run steps (whoever merges; nothing else may be in that commit):
    yet). Then delete from the private registry's `[guard.existing]` note (names-ids-4) the
    register lines and keys it covers for stage 3 (lead's message, 08:5x UTC).
 
+## Checks
+
+On 147b60d3+ (main f09d5037 merged in): ruff, ruff format --check, mypy (412 files) clean; full suite in one
+process inside `unshare -rn`: 2,899 passed, 7 xfailed, 1 failed (`tests/test_marketdata.py::test_credentials_are_not_carried_onto_a_redirect`,
+which needs the loopback interface: with `lo` up, `tests/test_marketdata.py` passes 19/19; this PR does not touch it).
+Guard tests with the private registry pass. Still needed before merging: the inverting-style review (CoS ruling).
+
 ## Caveats
 
 - **Fix forward only.** After a run has applied stage 3, only code with stage 3 accepts the
