@@ -89,3 +89,13 @@ def test_sim_dk_size_and_power_on_a_small_panel() -> None:
     assert float(np.mean(t3)) > float(np.mean(t0)) + 3  # a planted effect moves t
     b1, t1 = tw.sim_dk(mk, yr, zd, 0.30, 5, 2)
     assert np.allclose(t1, t3[:5])  # seeded: reproducible
+
+
+def test_pooled_ir_is_mean_over_sd_of_year_sums() -> None:
+    import numpy as np
+
+    year = np.array([1, 1, 2, 2, 3, 3])
+    xd = np.array([1.0, -1.0, 1.0, -1.0, 1.0, -1.0])
+    ctrl = np.zeros((6, 1))
+    y = np.array([1.0, 0.0, 2.0, 0.0, 3.0, 0.0])  # year sums 1, 2, 3
+    assert abs(tw.pooled_ir(xd, ctrl, y, year) - 2.0) < 1e-12  # mean 2, SD 1

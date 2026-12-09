@@ -302,3 +302,15 @@ design. Step 1b therefore reports both scales.
 - **Guard (fixed now): the share of central draws at pooled IR 0.30 with b > 0 and DK t >=
   3.211.** Unless it is **>= 0.70**, the lane stops at step 1 under the lead's scale call and
   there is no TW1 gate. W131 is then not used by this lane.
+
+## Amendment 3 (2026-12-09, CoS confirmation; written and pushed before any draw at the new scale)
+
+The CoS confirmed the scale ruling: guards use the pooled per-period portfolio IR simulated on the
+card's design (amendment 2 stands as written), and **every card reports its design's own simulated
+null critical value**. Added to the same run, fixed now: **20,000 central null draws (seed
+133001)**. The run reports the SD of t, the share at t >= 3.211, and the 0.95, 0.99 and
+1 - 0.10 / 151 quantiles of t (the last is the design's own critical value). It also shows power
+at that simulated critical value beside the share at 3.211. The guard's number is unchanged:
+amendment 2's share at 3.211. The CoS also confirmed the Tax Foundation dataset as open for our
+non-commercial, no-republication use (CC BY-NC 4.0): no commercial use, raw files never
+republished.

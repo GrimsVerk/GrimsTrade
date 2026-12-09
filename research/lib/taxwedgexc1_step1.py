@@ -47,6 +47,11 @@ DK_LAGS = 2
 SIM_DRAWS = 2000
 SIM_IRS = (0.0, 0.15, 0.30)
 SIM_SEEDS = {"central": 131001, "iid": 131002}
+# card amendment 2: pooled per-year portfolio IR; per-row IR = pooled / K_POOL
+K_POOL = 7.65  # step 1b central, per-row IR 0.30: mean t / sqrt(25) = 2.294 -> 2.294 / 0.30
+POOLED_IRS = (0.15, 0.30)
+POOLED_SEED_OFFSET = 1000
+NULL_DRAWS, NULL_SEED = 20000, 133001  # the design's own simulated null critical value
 
 
 # --- readers ---
@@ -306,6 +311,7 @@ def sim_dk(
     seed: int,
     noise: str = "central",
     lags: int = DK_LAGS,
+    pool: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """(b, DK t) of the dose in `draws` synthetic outcomes y = b0 z(d) + e, b0 = ir x SD of the
     two-way-projected noise; regressors z(d), r0, r1 (synthetic draws of the noise model for
@@ -340,7 +346,22 @@ def sim_dk(
         y = b0 * zd + e
         z = resid(q, np.column_stack([y, zd, r0, r1]))
         bs[k], ts[k] = dk_fit(z[:, 1:], z[:, 0], yr, lags, 0)
+        if pool is not None:
+            pool[k] = pooled_ir(z[:, 1], z[:, 2:], z[:, 0], yr)
     return bs, ts
+
+
+def pooled_ir(xd: np.ndarray, ctrl: np.ndarray, y: np.ndarray, year: np.ndarray) -> float:
+    """Per-year information ratio of the dose portfolio (card amendment 2): the projected dose,
+    with the controls partialled out, times the projected outcome, summed within each return
+    year; mean over SD (ddof 1) across the years that have rows."""
+    coef = np.linalg.lstsq(ctrl, xd, rcond=None)[0]
+    w = xd - ctrl @ coef
+    ys, inv = np.unique(year, return_inverse=True)
+    port = np.zeros(len(ys))
+    np.add.at(port, inv, w * y)
+    sd = float(port.std(ddof=1))
+    return float(port.mean()) / sd if sd > 0 else math.nan
 
 
 def step1b() -> None:  # pragma: no cover - needs the cache
@@ -373,5 +394,50 @@ def step1b() -> None:  # pragma: no cover - needs the cache
     print("guard: the central row at IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 1)")
 
 
+def step1b_pooled() -> None:  # pragma: no cover - needs the cache
+    root = cache_root()
+    eds, _, _ = read_editions(root / "tax-wedge-xc-1" / "2026-12-09")
+    cov = jkp_coverage(_jkp_lines(root))
+    untouched = [r for r in range(FIRST_R, LAST_R + 1) if r not in TOUCHED]
+    mk, yr, zd = gate_arrays(gate_panel(doses(eds, first_edition(eds), 3), cov, untouched))
+    z = z_bar(MECHANISMS)
+    print(
+        f"step 1b pooled scale: {len(mk)} rows; z {z:.3f}; K {K_POOL}; {SIM_DRAWS} draws per cell"
+    )
+    t0 = sim_dk(mk, yr, zd, 0.0, NULL_DRAWS, NULL_SEED)[1]
+    lvl = 1 - 0.10 / MECHANISMS
+    crit = float(np.quantile(t0, lvl))
+    print(
+        f"null (central, {NULL_DRAWS} draws, seed {NULL_SEED}): SD t {float(t0.std()):.3f}; "
+        f"share t >= z {float(np.mean(t0 >= z)):.4f}; "
+        f"quantiles 0.95 {float(np.quantile(t0, 0.95)):.3f}"
+        f", 0.99 {float(np.quantile(t0, 0.99)):.3f}, {lvl:.6f} {crit:.3f}"
+    )
+    print(
+        "noise | pooled IR | per-row IR | P(b>0, t>=z) | P(t>=sim crit) | P(t>=2) | mean t | SD t"
+        " | mean direct IR_pool"
+    )
+    for noise, seed in SIM_SEEDS.items():
+        for ir_p in POOLED_IRS:
+            pool = np.empty(SIM_DRAWS)
+            sd = seed + POOLED_SEED_OFFSET + int(round(ir_p * 100))
+            b, t = sim_dk(mk, yr, zd, ir_p / K_POOL, SIM_DRAWS, sd, noise, pool=pool)
+            print(
+                f"{noise} | {ir_p:.2f} | {ir_p / K_POOL:.4f} | "
+                f"{float(np.mean((b > 0) & (t >= z))):.4f} | {float(np.mean(t >= crit)):.4f} | "
+                f"{float(np.mean(t >= 2)):.4f} | "
+                f"{float(t.mean()):.3f} | {float(t.std()):.3f} | {float(np.nanmean(pool)):.3f}",
+                flush=True,
+            )
+        pool = np.empty(SIM_DRAWS)
+        b, t = sim_dk(mk, yr, zd, 0.30, SIM_DRAWS, seed + 30, noise, pool=pool)
+        print(
+            f"{noise} | check: per-row IR 0.30 | mean direct IR_pool {float(np.nanmean(pool)):.3f}"
+        )
+    print("guard: central row at pooled IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 2)")
+
+
 if __name__ == "__main__":  # pragma: no cover
-    {"step1": main, "step1b": step1b}[sys.argv[1] if len(sys.argv) > 1 else "step1"]()
+    {"step1": main, "step1b": step1b, "step1b_pooled": step1b_pooled}[
+        sys.argv[1] if len(sys.argv) > 1 else "step1"
+    ]()
