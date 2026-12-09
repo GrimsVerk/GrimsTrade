@@ -105,8 +105,8 @@ def run(item: str, flag: str | None, backup: list[str], cmd: list[str]) -> int: 
     r = root()
     for rel in backup:
         src = r / rel
-        if src.exists():
-            dst = lane_dir("before", item) / Path(rel).name
+        dst = lane_dir("before", item) / Path(rel).name
+        if src.exists() and not dst.exists():  # the first copy is the one before any replay
             shutil.copy2(src, dst)
     t0 = time.time()
     p = subprocess.run(
