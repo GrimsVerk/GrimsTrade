@@ -130,3 +130,10 @@ def test_ir_q_drop() -> None:
     assert np.allclose(qd["F5"], q["F5"])
     q5 = tcr.ir_q(mix, t4.FIVE[0])
     assert np.allclose(q5["F5"], t4.fail_joint([mix[n] for n in t4.FIVE[1:]]).mean(axis=1))
+
+
+def test_p8_pairs() -> None:
+    ce = [("R111~W53", {}), ("R111~W38", {}), ("W121~W56", {}), ("R114~W50", {}),
+          ("W115~W55", {}), ("R111~W53", {})]  # fmt: skip
+    out = tcr.p8_pairs(ce, ["R111", "W121", "R114"], [("W121", "W56")])
+    assert out == [("R111", "W53"), ("R114", "W50")]

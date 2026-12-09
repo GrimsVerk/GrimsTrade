@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from contextlib import AbstractContextManager, nullcontext
 from datetime import UTC, datetime
 from typing import Any
@@ -62,6 +62,24 @@ def ir_q(mx: Mapping[str, np.ndarray], drop: str | None = None) -> dict[str, np.
     return q
 
 
+P8_GATES = ("W50", "W53", "W54", "W55", "W56")
+
+
+def p8_pairs(ce: Sequence[tuple[str, Mapping[str, Any]]], new: Sequence[str],
+             bound: Sequence[tuple[str, str]]) -> list[tuple[str, str]]:  # fmt: skip
+    """(new gate, W50 / W53-W56) for every check E pair of a new gate with one of them that is
+    not already bound (p8-exit-1's conservative default: bound)."""
+    have = {tuple(sorted(x)) for x in bound}
+    out: list[tuple[str, str]] = []
+    for k, _ in ce:
+        a, b = k.split("~")
+        g, o = (a, b) if a in new else (b, a)
+        if g in new and o in P8_GATES and tuple(sorted((g, o))) not in have:
+            out.append((g, o))
+            have.add(tuple(sorted((g, o))))
+    return out
+
+
 def per_gate(v: Mapping[str, Any]) -> dict[str, Any]:
     rates = list(v["passes"].mean(axis=1))
     pw = [float(np.interp(math.sqrt(r), np.sqrt(R2), rates)) for r in SHOW]
@@ -94,6 +112,10 @@ class World:  # pragma: no cover - needs the cache
         self.b114 = [(R114, p) for p in partners] + [
             (R114, k.split("~")[1]) for k, v in cx.items() if v["how"] == "bound"
         ]
+        # p8-exit-1 (coordinator, 2026-12-09): check E pairs with W50 or W53-W56 rest on
+        # P8-origin doses; conservative default: bound (a sensitivity, marked as such)
+        self.p8 = p8_pairs([*ce_new.items(), *cx.items()], [*t9.NEW8, "W125", R114],
+                           [*self.bd9, *self.b114])  # fmt: skip
         self.newp7 = r7.new_passes()
         self.p114 = rr.r114_passes()
         self.newp = {**r8.new_passes8(), "W125": r9.w125_passes(), R114: self.p114}
@@ -127,10 +149,13 @@ class World:  # pragma: no cover - needs the cache
         return qf, mix
 
     def readings(self, qc: Mapping[str, np.ndarray], mix: Mapping[str, np.ndarray],
-                 with114: bool) -> dict[str, float]:  # fmt: skip
-        """tally-r114's all_readings (tally-9's pieces), R114 added last when with114."""
+                 with114: bool, p8: bool = False) -> dict[str, float]:  # fmt: skip
+        """tally-r114's all_readings (tally-9's pieces), R114 added last when with114; with
+        every check E pair with W50 / W53-W56 bound when p8."""
         nw = self.new10 if with114 else self.new9
         bd = [*self.bd9, *self.b114] if with114 else list(self.bd9)
+        if p8:
+            bd += [x for x in self.p8 if x[0] in nw]
         hmq = r9.carried(qc, self.hm)
         qir = ir_q(mix)
         out: dict[str, float] = {}
@@ -240,6 +265,17 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     qb, mb = w.swapped(newp)
     steps["both adapted (headline)"] = w.readings(qb, mb, True)
     steps["both adapted, without R114 (tally-9's set)"] = w.readings(qb, mb, False)
+    steps["p8-exit-1 bound: baseline"] = w.readings(q0, m0, True, p8=True)
+    steps["p8-exit-1 bound: both adapted"] = w.readings(qb, mb, True, p8=True)
+    js["p8_pairs"] = w.p8
+    js["max_abs_change"] = {
+        lab: max(abs(steps[lab][k] - ref[k]) for k in ref)
+        for lab, ref in ((s_, base10) for s_ in steps if not s_.startswith("p8"))
+    }
+    pb = steps["p8-exit-1 bound: baseline"]
+    js["max_abs_change"]["p8-exit-1 bound: both adapted vs p8 baseline"] = max(
+        abs(steps["p8-exit-1 bound: both adapted"][k] - pb[k]) for k in pb
+    )
     js["tally9_without_R114"] = base9
     js["steps"] = steps
     head = "both adapted (headline)"
@@ -280,6 +316,7 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
     fr, fi, frel = r7.fr, r7.fi, r7.frel
     st = js["steps"]
     b = st["baseline (tally-9 + R114)"]
+    pb8 = st["p8-exit-1 bound: baseline"]
     L = [f"# tally-calendar-adapters: results, {datetime.now(UTC):%Y-%m-%d %H:%M} UTC", "",
          "Card `research/cards/tally-calendar-adapters.md`; checks "
          "`results/tally-calendar-adapters-check.md`. Post hoc, descriptive. Adapted gates "
@@ -309,12 +346,21 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
           f"Stored draws, no R114, against results/tally-9.json: largest gap {bl['tally9_gap']:.2g}"
           f"; with R114 against results/tally-r114.json (B): {bl['r114_gap']:.2g}: "
           f"**{'passes' if bl['ok'] else 'FAILS'}**.", "",
-          "## Change table (95%)", "", "| Reading | " + " | ".join(st) + " | change (headline) |",
+          "## Change table (95%)", "",
+          "| Reading | " + " | ".join(st) + " | change (headline) |",
           "|---|" + "---:|" * (len(st) + 1)]  # fmt: skip
     for k in b:
         f = fi if k.startswith("IR") else fr
         L.append(f"| {k} | " + " | ".join(f(st[s][k]) for s in st) + " | "
                  + frel(st["both adapted (headline)"][k], b[k]) + " |")  # fmt: skip
+    L += ["", "Largest absolute change against the baseline (headline columns against "
+          "'baseline (tally-9 + R114)'; the p8 adapted column against the p8 baseline): "
+          + "; ".join(f"{k} {v:.3g}" for k, v in js["max_abs_change"].items()) + ".", "",
+          "p8-exit-1 columns (sensitivity, not the lane's yardstick change): every check E pair "
+          "of a new gate with W50 or W53-W56 set to bound (excluded under p8-exit-1: those "
+          f"doses are P8-origin), pairs added {js['p8_pairs']}. Change of the p8 baseline "
+          "against tally-9 + R114: " + "; ".join(
+              f"{HEAD[k][0]} {frel(pb8[k], b[k])}" for k in HEAD) + "."]  # fmt: skip
     L += ["", "Headline moves (more than 10% or a change in the quoted rounding): "
           + "; ".join(f"{HEAD[k][0]} {'MOVES' if v else 'no'}" for k, v in js["moves"].items())
           + ".", "",
