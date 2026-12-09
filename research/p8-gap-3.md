@@ -180,8 +180,8 @@ read no P8-origin file, so their draws are not refused and no aggregate changes.
 
 ## 7. Corrections to hook-replay-1's record (lead's review of #572)
 
-Written here because #572 is not merged; once it is, the same three lines belong as a dated note
-in `research/hook-replay-1.md`:
+#572 merged during this lane; the same three lines are now a dated note at the end of
+`research/hook-replay-1.md`:
 1. The h8-cell-1 refusal exited **1** (the hook's `P8AuditError` was not caught, so the script
    failed), not 3 (its run log: exit 1, one refusal).
 2. tally-11-open's replay also rewrote `doses-pair.json` and `manifest-read.jsonl` in its cache
@@ -204,7 +204,6 @@ in `research/hook-replay-1.md`:
 
 ## Follow-ups
 
-- When #572 merges: the three corrections of section 7 as a dated note in its record.
 - Labels-3 class of bug: any other reader that strips
   `p8path(...)` prefixes and looks the remainder up by public key (a grep of `removeprefix(p8path`
   found only `parkedgates1`; worth a test that runs with a fake registry).
