@@ -29,12 +29,13 @@ config or a URL.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import os
 import time
 import urllib.parse
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -59,8 +60,29 @@ def _get(get: Get, url: str) -> bytes:
         time.sleep(wait)
     try:
         return get(url)
+    except Exception as e:  # noqa: BLE001 - every failure, in words that cannot name P2
+        raise OSError(f"{NAME}: the request failed ({_plain(e)}; its text not shown)") from None
     finally:
         _last[0] = time.monotonic()
+
+
+def _plain(e: Exception) -> str:
+    """A failure in words that come from our side only: its HTTP status or its kind. Its own text
+    can come from P2's side (a reason phrase, a certificate's host name, an echoed value) and
+    name the vendor or its site, and problem lines and the Actions log are public (review-444)."""
+    code = getattr(e, "code", None)
+    return f"HTTP {code}" if isinstance(code, int) else type(e).__name__
+
+
+@contextlib.contextmanager
+def _rows(what: str) -> Iterator[None]:
+    """Reading P2's rows: a malformed one fails without echoing its value (`_plain`)."""
+    try:
+        yield
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        if str(e).startswith(f"{NAME}: "):  # our own message: no P2 text in it
+            raise
+        raise ValueError(f"{NAME}: {what} it could not read ({_plain(e)})") from None
 
 
 def key(environ: Mapping[str, str] = os.environ) -> str | None:
@@ -130,7 +152,9 @@ def _pages(url: str, get: Get, field: str) -> list[Any]:
         if not isinstance(payload, dict):
             raise ValueError(f"{NAME}: the answer is not an object")
         if "message" in payload and field not in payload:  # the error shape
-            raise ValueError(f"{NAME}: {str(payload['message'])[:200]}")
+            # Not echoed (review-444): the vendor's own text may name it or link its site, and
+            # problem lines and the Actions log are public.
+            raise ValueError(f"{NAME}: the source answered with an error (its text not shown)")
         items = payload.get(field)
         if isinstance(items, dict):  # distributions: {kind: [...]}
             items = [x for group in items.values() for x in group]
@@ -142,7 +166,7 @@ def _pages(url: str, get: Get, field: str) -> list[Any]:
 
 def _price(r: Mapping[str, Any], f: str) -> float:
     if r.get(f) is None:
-        raise ValueError(f"{NAME}: no '{f}' in the bar for {r.get('t')}")
+        raise ValueError(f"{NAME}: no '{f}' in a bar")
     return float(r[f])
 
 
@@ -152,9 +176,10 @@ def daily(ticker: str, since: date, get: Get, now: datetime | None = None) -> li
     end = (now or datetime.now(UTC)) - LAG
     out = []
     for r in _pages(_url("daily", ticker, since.isoformat(), _iso(end)), get, "bars"):
-        if (d := date.fromisoformat(str(r["t"])[:10])) >= since:
-            o, h, lo, c = (_price(r, f) for f in ("o", "h", "l", "c"))
-            out.append(Bar(d, o, h, lo, c, float(r.get("v") or 0)))
+        with _rows("a bar"):
+            if (d := date.fromisoformat(str(r["t"])[:10])) >= since:
+                o, h, lo, c = (_price(r, f) for f in ("o", "h", "l", "c"))
+                out.append(Bar(d, o, h, lo, c, float(r.get("v") or 0)))
     return sorted(out, key=lambda b: b.date)
 
 
@@ -176,11 +201,12 @@ def dividends(ticker: str, since: date, get: Get, now: datetime | None = None) -
     url = _url("dividends", ticker, since.isoformat(), today.isoformat())
     out = []
     for r in _pages(url, get, endpoints()["dividends_field"]):
-        if r.get("symbol") != ticker or "ex_date" not in r:
-            continue
-        rate = float(r.get("rate") or 0)
-        if not (math.isfinite(rate) and rate > 0):
-            raise ValueError(f"{NAME}: a distribution that is not a positive number")
-        if since <= (d := date.fromisoformat(r["ex_date"])) <= today:
-            out.append(Dividend(d, rate))
+        with _rows("a distribution"):
+            if r.get("symbol") != ticker or "ex_date" not in r:
+                continue
+            rate = float(r.get("rate") or 0)
+            if not (math.isfinite(rate) and rate > 0):
+                raise ValueError(f"{NAME}: a distribution that is not a positive number")
+            if since <= (d := date.fromisoformat(r["ex_date"])) <= today:
+                out.append(Dividend(d, rate))
     return sorted(set(out), key=lambda x: x.ex_date)

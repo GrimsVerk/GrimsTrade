@@ -29,6 +29,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from grimstrade import redactions
 from grimstrade.data import History, ends_mid_line
 
 DECISIONS = Path("ledger/decisions.jsonl")
@@ -106,6 +107,54 @@ def write_decision(
         entry["code_hash"] = code_hash
     _append(root / DECISIONS, entry)
     return entry
+
+
+def write_private_decision(
+    root: Path,
+    time: datetime,
+    strategy: str,
+    seen: History,
+    commitment: str,
+    kind: str,
+    state: str | None = None,
+    code_hash: str | None = None,
+) -> dict[str, Any]:
+    """Append one private-mode decision line (CoS ruling 2026-12-08, docs/data-sources.md,
+    "Private-mode publishing"): no weights, prices or reason, only the salted commitment of the
+    full record (`publish.decision_record`), the book's `kind` (`discrete` / `continuous`) and,
+    for a discrete book, its state label. The weights reach the replay through `open_records`."""
+    entry: dict[str, Any] = {
+        "time": iso(time),
+        "strategy": strategy,
+        "kind": kind,
+        "data_through": {s: b[-1].date.isoformat() for s, b in seen.items() if b},
+        "commitment": commitment,
+    }
+    if state is not None:
+        entry["state"] = state
+    code = os.environ.get("GITHUB_SHA")
+    if code:
+        entry["code"] = code
+    if code_hash:
+        entry["code_hash"] = code_hash
+    _append(root / DECISIONS, entry)
+    return entry
+
+
+# Private mode: commitment -> the full decision record it commits to, put here by
+# `publish.reopen` (which checks each against its commitment) and by the run for its own new
+# decisions. `in_force` takes a private line's weights from here; a line with no opened record
+# is left out of the replay (the run says so in a problem line).
+_OPENED: dict[str, dict[str, Any]] = {}
+
+
+def open_records(records: Mapping[str, Mapping[str, Any]]) -> None:
+    _OPENED.update({c: dict(r) for c, r in records.items()})
+
+
+def forget_records() -> None:
+    """Empty the opened records (the run does, before its books decide: inverting review 3)."""
+    _OPENED.clear()
 
 
 def decisions(root: Path, strategy: str | None = None) -> list[dict[str, Any]]:
@@ -229,30 +278,65 @@ def _register_rows(repo: Path) -> list[dict[str, str]]:
     """The committed register's tries, in the shape of a `research/tries.md` table row. A line
     that is not a JSON object with an idea is skipped: the tables are still read, and a bad line
     must not stop the daily run."""
+    return [
+        r for text in _research_texts(repo, RESEARCH_REGISTER) for r in _register_text_rows(text)
+    ]
+
+
+def _register_text_rows(text: str) -> list[dict[str, str]]:
+    """`_register_rows` for one register text."""
     rows = []
-    for text in _research_texts(repo, RESEARCH_REGISTER):
-        for line in text.splitlines():
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            if not isinstance(r, dict) or not isinstance(r.get("idea"), str):
-                continue
-            sharpe = r.get("sharpe")
-            row_line = r.get("line")
-            variant = str(r.get("variant") or "")
-            if isinstance(row_line, str) and _split_by_a_bar(row_line):
-                variant = row_line.strip()  # its key is its whole line, as in `_table_rows`
-            rows.append(
-                {
-                    "idea": r["idea"],
-                    "variant": variant,
-                    "kind": str(r.get("kind") or "variant"),
-                    "period": str(r.get("period") or "train"),
-                    "sharpe": "" if sharpe is None else str(sharpe),
-                }
-            )
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or not isinstance(r.get("idea"), str):
+            continue
+        sharpe = r.get("sharpe")
+        row_line = r.get("line")
+        variant = str(r.get("variant") or "")
+        if isinstance(row_line, str) and _split_by_a_bar(row_line):
+            variant = row_line.strip()  # its key is its whole line, as in `_table_rows`
+        rows.append(
+            {
+                "idea": r["idea"],
+                "variant": variant,
+                "kind": str(r.get("kind") or "variant"),
+                "period": str(r.get("period") or "train"),
+                "sharpe": "" if sharpe is None else str(sharpe),
+            }
+        )
     return rows
+
+
+def tree_research_keys(repo: Path) -> dict[str, list[tuple[str, str]]]:
+    """The research keys (idea, variant) the record would take from `repo`'s working tree alone,
+    as `_visible_research` keys them (stripped, lower case, video-link and listed variants as
+    their opaque ids), by file: `research/tries.md` rows, register rows, and every idea named
+    in `research/ideas.md` (variant ""). Reads no branch. For the private-name guard test."""
+    out: dict[str, list[tuple[str, str]]] = {}
+
+    def text(rel: str) -> str:
+        path = repo / rel
+        return path.read_text(errors="replace") if path.exists() else ""
+
+    rows = {
+        RESEARCH_TRIES: _table_rows(text(RESEARCH_TRIES), tries=True),
+        RESEARCH_REGISTER: _register_text_rows(text(RESEARCH_REGISTER)),
+    }
+    for rel, found in rows.items():
+        out[rel] = [
+            (
+                r.get("idea", "").strip().lower(),
+                opaque_variant(r.get("variant", "").strip().lower()) or "",
+            )
+            for r in found
+        ]
+    out[RESEARCH_IDEAS] = [
+        (r.get("idea", "").strip().lower(), "") for r in _table_rows(text(RESEARCH_IDEAS))
+    ]
+    return out
 
 
 def _split_by_a_bar(line: str) -> bool:
@@ -359,6 +443,10 @@ REDACTED_KEYS: tuple[Redaction, ...] = (
         redacted="16d0b50e199371c6b1abd4e820d48827f4a09dca2639c18a793def0516428088",
         stage=1,
     ),
+    # register-redact-2: every key whose text matches a guard name of the private registry,
+    # matched case-insensitively (the record keeps variants in lower case); one entry per register
+    # row, so a key on three duplicate rows has three entries (same key, same id).
+    *(Redaction(key, row, redacted, 2) for key, row, redacted in redactions.STAGE_2),
 )
 _LISTED = {r.key: r for r in REDACTED_KEYS}
 STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS}))
@@ -754,6 +842,13 @@ def in_force(root: Path) -> tuple[list[tuple[datetime, dict[str, Any]]], int]:
     # the file into lines that could disagree with it.
     for raw, at in _lines_recorded(root / DECISIONS):
         row: dict[str, Any] = json.loads(raw)
+        if row.get("kind") == "close":  # a closed book's final line: no decision
+            continue
+        if "weights" not in row:  # a private-mode line: its weights are in the opened record
+            opened = _OPENED.get(row.get("commitment", ""))
+            if opened is None:
+                continue
+            row = {**row, "weights": opened["weights"]}
         stamped = parse_time(row["time"])
         counts_from = max(stamped, at) if at is not None else stamped
         late += counts_from - stamped > LATE

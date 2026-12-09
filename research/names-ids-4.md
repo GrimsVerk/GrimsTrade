@@ -62,17 +62,18 @@ Which codes, and the old-to-new map, are in the private registry only (`[P8] var
 table as a substring in any case (the parts of a multi-word name joined by spaces, `_` or `-`), so
 names joined by `_`, `-`, digits or a case change count (names-pass-4's matcher). A hit is excused
 only if the whole ASCII run of letters and digits around it is a digest (7+ hex characters with a
-digit) or is on the registry's private `allow_runs` list (92 ordinary words and open sources' own
-labels) and is not the name itself in capitals; or if its line is on the registry's dated
-`[guard.existing]` note (file and line hash, 2026-12-09, until stage 3: 58 lines, the 10 above, the
-48 lines of the column label and the register row). A new or edited line has no excuse but the
-word list. The registry's regex patterns are matched as written. Two new test cases use made-up
-names. The test passes on this branch with the private registry.
+digit) or is on the registry's private `allow_runs` list (94 ordinary words and open sources' own
+labels) and is not the name itself in capitals; or if its line or research key is on the
+registry's dated `[guard.existing]` note (file and line hash, or key hash; 2026-12-09, until stage
+3). The registry's regex patterns are matched as written. The same matcher checks every research
+key the record would take from the tree (register-redact-2's key test, merged with #507), so a new
+key is held to it wherever its row sits.
 
-The research-key test of #507 should call the same `hits` function when #507 is rebased (new
-keys strict; existing keys go to stage 3). Until then new research keys are checked as lines: new
-rows of `research/tries.md` (after the guard's start line), every checked register line and
-`research/ideas.md`.
+The note holds 134 line hashes (the register rows with a hit beyond stage 2, the 10 lines above,
+the 10-year column label's lines) and 78 key hashes (the stage-3 key set
+and the column label's keys). A new or edited line, or a new key, has no excuse but the word list.
+Two lines new on main hit plain words; those words were added to the list. Test cases use made-up
+names. The test passes on this branch with the private registry.
 
 ## 4. Frozen rows and the public record
 
@@ -84,10 +85,10 @@ a stage-3 lane; this lane writes no stage.
 
 ## 5. Follow-ups
 
-- Stage 3 of `REDACTED_KEYS` (after #507): the 8 keys above, with whatever names-pass-4 adds.
 - Swap the 10-year column label (48 lines; `long_bond.YIELD_LABEL` reads it from the file, so the
   label must come from the private registry) and the wide-49 cache-folder constant; then shrink
   `[guard.existing]`.
+- Stage 3 of `REDACTED_KEYS` (names-pass-4's set), then delete the note's register lines and keys.
 - `slow1_ic.py --report` on main re-prints three input names built from another private source's
   index names from the saved screen (labels-2 relabelled the committed file by hand). A
   `new_variant`-style map for those tokens, matched as whole names, would close it.
