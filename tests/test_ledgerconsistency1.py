@@ -265,8 +265,9 @@ def test_label_rows_are_no_longer_missed() -> None:
     gate_null = GATE_NULL.read_text(encoding="utf-8")
     cut = gate_null[: gate_null.index("## W121 `partisan-xc`")]
     unlisted = lc.unlisted_gates(cut, TRIES.read_text(encoding="utf-8"))
-    # R123 (news-pessimism-rep-1) has a tries row and its gate-null entry after the cut
-    assert [k for k, _ in unlisted] == ["W121", "W122", "W123", "R123"]
+    # R123 (news-pessimism-rep-1) and W125 (invest-rate-xc-1) have a tries row and their
+    # gate-null entry after the cut
+    assert [k for k, _ in unlisted] == ["W121", "W122", "W123", "R123", "W125"]
 
 
 def test_real_rows_that_look_like_gate_rows_without_an_id() -> None:

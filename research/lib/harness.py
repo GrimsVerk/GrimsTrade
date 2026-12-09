@@ -122,19 +122,35 @@ Weights = dict[str, float]
 ResearchStrategy = Callable[["View"], Weights]
 
 
-def _held_dirs(config: Path) -> list[Path] | None:
-    """`[p0] held_dir` from the local config (one path or a list), or None when absent. A
-    relative path is relative to the cache root (`[cache] root`)."""
+def _held_dirs(config: Path, section: str = "p0") -> list[Path] | None:
+    """`[<section>] held_dir` from the local config (one path or a list), or None when absent.
+    A relative path is relative to the cache root (`[cache] root`)."""
     if not config.exists():
         return None
     with config.open("rb") as f:
         cfg = tomllib.load(f)
-    raw = cfg.get("p0", {}).get("held_dir")
+    raw = cfg.get(section, {}).get("held_dir")
     if raw is None:
         return None
     items = [raw] if isinstance(raw, str) else list(raw)
     base = Path(os.path.expanduser(str(cfg.get("cache", {}).get("root", "."))))
     return [base / Path(os.path.expanduser(str(x))) for x in items]
+
+
+def held_data(rel: str, config: Path | None = None) -> Path:
+    """A downloaded file or folder (not P0) that an older lane kept in its gitignored
+    `research/data/` (data-paths-2): `rel` in the first folder of `[research_data] held_dir`
+    (local.toml; one path or a list, relative to the cache root) that has it, else
+    `research/data/<rel>` if that exists. With neither, the path in the first held folder (or
+    under `research/data/` without the key), so the reader's own check or error names where the
+    file belongs. Never fails at import time: modules resolve their constants with it."""
+    held = _held_dirs(LOCAL_CONFIG if config is None else config, "research_data") or []
+    for d in held:
+        if (d / rel).exists():
+            return d / rel
+    if (DATA / rel).exists() or not held:
+        return DATA / rel
+    return held[0] / rel
 
 
 def bar_dirs(config: Path | None = None) -> list[Path]:
@@ -163,6 +179,29 @@ def _bar_file(dirs: Sequence[Path], sub: str, sym: str) -> Path | None:
         if p.exists():
             return p
     return None
+
+
+def find_bar(sym: str, sub: str = "adj") -> Path | None:
+    """The file of `sym` in `sub` (`bars`: raw, `adj`: dividend-adjusted) of the first held
+    folder (`bar_dirs`) that has it, or None. Research code reads the bars through this (or
+    `bar_path`, `load_raw`, `load_history`), never from `research/data/` directly."""
+    if sub not in ("bars", "adj"):
+        raise ValueError(sub)
+    return _bar_file(bar_dirs(), sub, sym)
+
+
+def bar_path(sym: str, sub: str = "adj") -> Path:
+    """`find_bar`, failing clearly when no held folder has the file."""
+    path = find_bar(sym, sub)
+    if path is None:
+        raise FileNotFoundError(f"no {sub}/{sym}.csv in {bar_dirs()}. {P0_HELD}")
+    return path
+
+
+def load_raw(sym: str) -> list[Bar]:
+    """Raw bars of `sym` from the held copy, checked as `grimstrade.data.load` checks them
+    ([] when no folder has the file, as `data.load` gives for a missing file)."""
+    return _load_raw(bar_dirs(), sym)
 
 
 def _load_raw(dirs: Sequence[Path], sym: str) -> list[Bar]:
