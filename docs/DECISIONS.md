@@ -2,6 +2,36 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (CoS rulings 08:49 and 08:55 UTC, lane `p8-slip-2`; extends p8-exit-1 of
+  2026-12-08): **P8-origin reads after the rule were a slip; the rule is now in code.** **The
+  line:** a gate's RECORDED results in the public record (t, counts, pass or fail) may be used
+  freely; raw P8-origin files, and designs, panels and cached draws built from them, may only be
+  read to re-run that gate and check its recorded number. After PR #406 (merged 2026-12-08 10:21
+  UTC) seven lanes read such inputs: per-market-ir-1 (#527), tally-9 (#519, check E), tally-r114
+  (#528, check E with n = 0: no number from those rows), tally-7 (#490, check E), tally-joint-2
+  (#457, real-t side check), tally-8 (#505, cached W50 / W53-W55 draws and A-files) and
+  tally-10-joint (#529, closed unmerged, numbers withheld). They went through
+  `panelcycle1.load_gates` -> `hhcredit1.load_vintages`, `gatenull5.load_w54`,
+  `panelepisodes1.load_w55`, `patentgate1.load_counts`, and the tally-2 / tally-3 / tally-5 / tally-6
+  draw caches. (1) per-market-ir-1's results are withdrawn (its readings combine every gate's
+  scales): stub record, results and code removed, SUMMARY / INDEX / ideas-hunt-6 quotes removed.
+  (2) Cells pairing a gate with W50 or W53-W56, and those gates' rebuilt real t, read
+  "withdrawn (P8-origin, p8-exit-1)" in tally-7, tally-9 and tally-joint-2; bound pairs stay
+  bound (conservative default). (3) Each affected record has a dated note; the figures are kept
+  only in the private note `p8-slip-2-figures.md` ("one-off, not to be repeated"); #529 carries a
+  comment. (4) **Code gate:** `snaps.p8_guard(path, gate)` raises `P8QuarantineError` for a raw
+  P8-origin path (`<P8>` / `<P8V>` folders) or a cached file named after W50 or W53-W56 (draws,
+  A-files, designs), unless `GRIMSTRADE_P8_REPRODUCE` names the gate being re-run (generic
+  readers: the flag must name some gate id). It is called in the four leaf readers, in
+  `corpcredit1.load_vintages`, `macro.py`, `parkedgates1._read`, `p8sub.read_copy`'s fallback,
+  every pinned P8 reader in `research/lib`, and the draw loaders of tally-1/2/3/5/6,
+  tally-joint-1/2, panel-power-1, gate-power-2, panel-dk-size-1, dk-smallt-1, panel-snull-2 and
+  shiftwave2; `tests/test_p8guard.py`. W56 is gated as listed in the ruling, though its own dose
+  is the Dallas Fed IHPD (not P8). (5) **Brief rule:** any "cached designs only" claim in a brief
+  or record names the cache file and its origin. (6) **Open (with the lead and the CoS):** every
+  equity reading of tally-7, -8, -9, -joint-2 and -r114 rests on the cached W50 / W53-W55 draws,
+  not only through check E; those headlines are unchanged here until the CoS rules.
+
 - 2026-12-09 (lead's rule after ideas-triage-3, #510, confirmed by the CoS; recorded by
   summary-31, #513): **re-test rule for a dead mechanism.** A mechanism already dead may be
   re-tested only if its card shows, computed and pushed before any outcome number (commit order

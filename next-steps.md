@@ -850,7 +850,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 p8-slip-2: withdraw P8-origin figures (W50, W53-W56) from per-market-ir-1, tally-7/9/joint-2; add a code gate refusing P8-origin reads without GRIMSTRADE_P8_REPRODUCE; branch p8-slip-2
+- DONE p8-slip-2 (branch p8-slip-2; DECISIONS 2026-12-09): P8-origin reads after p8-exit-1 withdrawn. per-market-ir-1
+  results withdrawn (stub); check cells with W50 / W53-W56 and their rebuilt real t withdrawn in tally-7, -9, -joint-2;
+  notes in tally-7, -8, -9, -joint-2, -r114; #529 commented; figures in the private note; `snaps.p8_guard` +
+  GRIMSTRADE_P8_REPRODUCE in every P8-origin reader and the P8-gate draw loaders (`tests/test_p8guard.py`).
+  - OPEN (lead + CoS, before merge): every equity reading of tally-7/8/9/joint-2/r114 rests on cached W50 / W53-W55 draws
+    (tally-2 J, tally-3 / tally-6 W50-PS, tally-5 A-files), not only via check E; headlines unchanged pending the ruling.
+  - Follow-ups: gate the built panels derived from P8 copies (data-long-3 / data-long-4 `long_x` outputs) by path; a
+    re-tally of the equity family without W50 / W53-W55 under a new card if the CoS withdraws those headlines.
 - DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
   **Results withdrawn under p8-exit-1** (p8-slip-2, 2026-12-09): its readings rested on W50 / W53-W56 designs rebuilt from
   P8-origin files after the rule; the record is a stub, figures only in a private note.
