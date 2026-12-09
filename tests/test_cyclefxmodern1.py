@@ -10,8 +10,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-import cyclefxmodern1 as cf  # noqa: E402
-from moneyasknown1 import mi, qi  # noqa: E402
+import cyclefxmodern1 as cf  # type: ignore[import-not-found]  # noqa: E402
+from moneyasknown1 import mi, qi  # type: ignore[import-not-found]  # noqa: E402
 
 
 def test_chain_takes_growth_from_the_newest_older_issue_and_ignores_base_changes() -> None:
