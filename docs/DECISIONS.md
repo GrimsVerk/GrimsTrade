@@ -2,16 +2,22 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
-- 2026-12-09 (lane `restricted-audit-2`, PR #558): **the open-audit hook enforces every
-  restricted source whose rule code can check, from one table.** `research/lib/p8audit.py`
-  (`SOURCES`) now also refuses P0 paths (held copy `p0-held/`, the manifest's in-place folders,
-  rescued ETF hours, old `research/data/{bars,adj}`) unless `GRIMSTRADE_P0_REPRODUCE` names a gate
-  or replication recorded before the P0 ruling (W1-W111, R1-R111; `snaps.P0_LAST_GATE`) or a lane
-  that read the held versions (`snaps.P0_LANES`), and always refuses P2 rows (the registry's row
-  folder), the private ledger, the table built from P2 rows and the key and salt files: no flag
-  opens those. P10 is not covered: the public records hold no reproduction-only ruling for it.
-  Why: the P0 and P2 rules were written but checked by nobody; the hook makes every test session
-  and lane run its own proof, as for P8. Record `research/restricted-audit-2.md`.
+- 2026-12-09 (CoS ruling on the lead's call after power-calib-1 and its adversarial review, CoS R1, PR #575): **power guards are stated on the pooled portfolio IR, by simulation of the card's own design, against the design's own null critical value.** (a) Power guards, the re-test guard included, are stated on the POOLED per-period portfolio IR (the Sharpe of the gate's whole pooled position, tally-4's yardstick: the scale the 0.15 "realistic live" and 0.30 "paper size" anchors mean), computed by simulating the card's own design (`research/lib/powercalib1.design_power`: the card's dose only, synthetic noise, never an outcome), with the analytic figure and the per-market equivalent shown beside it; both sides of a guard (the new design and the best earlier gate) on the same scale and the same method. (b) Every card reports its design's own simulated null critical value at the bar (at least 100,000 null draws for a guard); it is required whenever the panel has fewer than about 50 periods. A gate is judged against the LARGER of that synthetic value (a floor: synthetic noise is tamer than real outcomes) and the real-null critical value at gate time. (c) Past guards passed on the per-row scale (W125, W126 and the step-1 guards since) get dated re-read notes; their results and the counts stand. (d) A short-panel DK t over-rejects (about 1% of null draws past 3.2 on about 22 periods, against 0.067% nominal), so past kill-only passes on short annual panels were likelier noise than stated; no count change. Why: power-calib-1 found the analytic per-row formula conservative at its own IR but quoted on a scale where IR 0.30 is a pooled Sharpe of several units, so it said nothing about effects of paper size; on the pooled scale the mean t is about IR x sqrt(years), so 0.70 at IR 0.30 needs about 155 years before the small-sample correction. Record `research/power-calib-1.md`.
+- 2026-12-09 (lane `restricted-audit-2`, PR #558; CoS rulings 23:20 and 23:25 UTC): **the
+  open-audit hook enforces every restricted source whose rule code can check, from one table, by
+  the code that wrote each file.** `research/lib/p8audit.py` (`SOURCES`) now also refuses P0 paths
+  (held copy `p0-held/`, the manifest's in-place folders, old `research/data/{bars,adj}`) unless
+  `GRIMSTRADE_P0_REPRODUCE` names a gate or replication run before the P0 ruling
+  (`snaps.P0_RECORDS`, a frozen set) or a lane that read the held versions (`snaps.P0_LANES`); what
+  the daily runner wrote (trail-copy ETF and index bars, rates and revisions, the intraday ETF hours
+  and their archives) only for a replay or reconciliation of that run (`snaps.P0_RUNNER_RECORDS`);
+  P10 (held, frozen, reproduction only) unless `GRIMSTRADE_P10_REPRODUCE` names a record that read
+  it before its ruling (`snaps.P10_RECORDS`); and always refuses P2 rows, the private ledger, the
+  desktop's hourly store, the table built from P2 rows, copies whose writer is not established, and
+  the key and salt files: no flag opens those. Coin bars beside a runner copy stay open. A flag
+  value opens every path of its source and kind (not bound per gate or held version).
+  Why: the P0, P2 and P10 rules were written but checked by nobody; the hook makes every test
+  session and lane run its own proof, as for P8. Record `research/restricted-audit-2.md`.
 - 2026-12-09 (decided by the agents, lane `bis-vintage-1`, PR #555): **open BIS vintages are our own dated snapshots of the BIS bulk files, read through an as-of reader that never falls back silently.** `research/lib/bisvintage.py snapshot` keeps total credit, property prices, long CPI, policy rates, debt service and credit gaps under `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest, robots and terms re-read and saved each run); `bisvintage.file_for(as_of, flow)` gives the newest complete snapshot on or before `as_of` and raises when there is none, it is incomplete or a hash fails. A snapshot's date is our fetch day, so values are stale by at most the snapshot gap, never early; a rule deciding at the open of day D reads as-of D - 1. Why: the BIS bulk file holds only current values (p8-resource-2), so W53-W55 stay reproduction-only and only snapshots taken from now on give later gates open as-known BIS inputs. First vintage 2026-12-09 (byte-identical to the held copies). Cadence (monthly desktop timer or manual habit; not a GitHub workflow, owner data rule 2) is open for the CoS: `research/bis-vintage-1.md` section 6.
 - 2026-12-09 (CoS brief 14:25 UTC, lane `p8-audit-ci`, PR #551): **the P8 rule is checked by an
   open-audit hook, not by static search.** `research/lib/p8audit.py` installs a `sys.addaudithook`
