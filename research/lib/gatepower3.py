@@ -26,6 +26,7 @@ import json
 import math
 import pickle
 import runpy
+import statistics
 import sys
 import time
 import zlib
@@ -219,9 +220,7 @@ def _own_wrapper(
 
 
 def records() -> dict[str, dict[str, Any]]:
-    out: dict[str, dict[str, Any]] = json.loads(
-        (RESULTS / "gate-power-3-records.json").read_text()
-    )
+    out: dict[str, dict[str, Any]] = json.loads((RESULTS / "gate-power-3-records.json").read_text())
     return out
 
 
@@ -431,6 +430,188 @@ def check() -> str:  # pragma: no cover - needs the cache
     return "\n".join(rows)
 
 
+# ------------------------------------------------------------------ report
+
+KILL_ONLY_PASSES = ("W114", "W117", "W123")  # kill-only passes among this lane's gates
+IR_TARGETS = (0.15, 0.30, 0.50)
+# gates of the card not re-run, with the reason in words (filled from check.json otherwise)
+NOT_RUN: dict[str, tuple[str, str]] = {
+    "W121": ("partisan-xc-1", "the captured fit is a two-way within-transformed design (no "
+             "constant, no dummies, no market id in the call), so the dose grid cannot be rebuilt "
+             "from the capture; needs an adapter on the gate's own row builder"),
+    "W125": ("invest-rate-xc-1", "as W121: two-way within-transformed design without market ids "
+             "in the captured call; its card's analytic power (0.83 at IR 0.30) stands"),
+    "W115": ("lending-standards-1", "own DK fit with market-specific control slopes on a row "
+             "object (`lendstd1.fit`), not wrapped in this lane"),
+    "ann-1": ("ann-1", "own statistic (Welch test of event windows): not run in this lane"),
+    "critical-slowing": ("wide-6", "record gives no regression t or no predicted side; not run in "
+                         "this lane"),
+    "W3": ("wide-6", "own statistic (wide-6 rules OLS on held bars): not run in this lane"),
+    "W12": ("wide-7", "record gives no regression t; not run in this lane"),
+    "W13": ("wide-7", "own statistic, no predicted side in the record: not run in this lane"),
+    "W14": ("wide-7", "own statistic, no predicted side in the record: not run in this lane"),
+    "W15": ("wide-8", "own statistic, no predicted side in the record: not run in this lane"),
+    "W16": ("wide-8", "own statistic (wide-6 rules OLS on held bars): not run in this lane"),
+    "W17": ("wide-9", "own statistic, no predicted side in the record: not run in this lane"),
+    "W19": ("wide-9", "own statistic (own Newey-West on ENSO points): not run in this lane"),
+    "seasonal-20y": ("survey-7", "own statistic (season cell test): not run in this lane"),
+    "weather-1": ("weather-1", "own statistic (quintile means), no predicted side: not run"),
+    "weather-2": ("weather-2", "own statistic (HC1 in the module): not run in this lane"),
+    "W31": ("wide-20", "own statistic (event fit with HC1, `wide20.fit`): not run in this lane"),
+    "W37": ("wide-23", "own statistic (own Newey-West event design, `wide23.fit`): not run in "
+            "this lane"),
+}  # fmt: skip
+
+
+def ir_power(main: Sequence[float], ir: Sequence[float], target: float) -> float:
+    """Power at an annual IR by linear interpolation of (IR, power) along the r grid; NaN if the
+    grid's largest IR is below the target (post hoc yardstick)."""
+    for i in range(1, len(ir)):
+        if ir[i] >= target:
+            a, b = ir[i - 1], ir[i]
+            return (
+                float(main[i - 1] + (target - a) * (main[i] - main[i - 1]) / (b - a))
+                if b > a
+                else float(main[i])
+            )
+    return math.nan
+
+
+def report() -> tuple[list[dict[str, Any]], list[tuple[str, str, str]]]:  # pragma: no cover
+    info = json.loads((cache_dir() / "check.json").read_text())
+    out, skipped = [], []
+    for gid, rec in records().items():
+        g = info.get(gid)
+        if not g or not g["ok"]:
+            if gid not in NOT_RUN:
+                skipped.append((gid, rec["lane"], gp2.plain_reason((g or {}).get("why", "-"))))
+            continue
+        z = load_draws(gid, "b")
+        if z is None:
+            skipped.append((gid, g["lane"], "rule (b) draws not finished"))
+            continue
+        k = int(g["K"])
+        need = gp2.need_of(k)
+        main_rule = "b" if k >= gp2.MIN_SHIFTS else "a"
+        rr = gp2.gate_rates(z, k, need)
+        pw = rr[main_rule]
+        zd = load_draws(gid, "d")
+        dd = gp2.rule_d_rates(zd, k, need) if zd is not None else None
+        yrs = gp2.years_of(g)
+        ir = gp2.ir_at(z, yrs)
+        out.append({**g, "gid": gid, "need": need, "main_rule": main_rule, **rr, "d": dd,
+                    "class": gp2.classify(pw[2], pw[4]), "r50": gp2.r_at(pw, 0.5),
+                    "r80": gp2.r_at(pw, 0.8), "years": yrs, "ir": ir, "main": pw,
+                    "ir_power": {str(v): ir_power(pw, ir, v) for v in IR_TARGETS},
+                    "record_note": rec["note"]})  # fmt: skip
+    skipped += [(g, lane, why) for g, (lane, why) in NOT_RUN.items()]
+    return out, skipped
+
+
+def section_md(rows: Sequence[dict[str, Any]], skipped: Sequence[tuple[str, str, str]],
+               prev: Sequence[dict[str, Any]]) -> str:  # fmt: skip
+    """The appended section: table (gate-power-2's columns), summary, IR reading, not re-run."""
+    n = len(rows)
+    nb = sum(1 for g in rows if g["main_rule"] == "b")
+    cls = {c: [g["gid"] for g in rows if g["class"] == c]
+           for c in ("realistic", "moderate", "large only")}  # fmt: skip
+    exp = [sum(g["main"][i] for g in rows) for i in range(len(gp2.R_GRID))]
+    both = [*prev, *rows]
+    exp_all = [sum(g["main"][i] for g in both) for i in range(len(gp2.R_GRID))]
+    med = statistics.median(g["main"][2] for g in rows) if rows else math.nan
+    med_all = statistics.median(g["main"][2] for g in both) if both else math.nan
+    kop = [g for g in KILL_ONLY_PASSES if any(r["gid"] == g for r in rows)]
+    ir_lines = []
+    for v in IR_TARGETS:
+        vals = [g["ir_power"][str(v)] for g in rows]
+        got = [x for x in vals if math.isfinite(x)]
+        ir_lines.append(
+            f"| {v:.2f} | {sum(1 for x in got if x >= 0.5)} of {len(got)} reaching it on the grid "
+            f"| {gp2.pct(statistics.median(got)) + '%' if got else '-'} |"
+        )
+    notes = [f"- {g['gid']}: {g['record_note']}." for g in rows if g["record_note"]]
+    md = [
+        "",
+        "## gate-power-3: the gates gate-power-2 could not re-run, and the gates merged since",
+        "",
+        "Lane `gate-power-3` (card `research/cards/gate-power-3.md`, pushed before any number;",
+        "record `research/gate-power-3.md`). Appended; the part above is gate-power-2's and is",
+        "unchanged. Same method, columns and reading as above; generated by",
+        "`research/lib/gatepower3.py`. `statistic`: DK / NW = the shared fit (gate-power-2's",
+        "path); "
+        "hc1 / nw0 = the gate's own HC1 OLS / own Newey-West wrapped (rule (d) not run for these,",
+        "card). IR at 1% is `-` where the DK periods are event numbers (no calendar span).",
+        "",
+        f"### Table ({n} gates; {nb} with the full rule (b), {n - nb} rule (a) only)",
+        "",
+        gp2.table_md(rows),
+        "",
+        "Statistic per row: " + "; ".join(f"{g['gid']} {g['stat']}" for g in rows) + ".",
+        "",
+        "Record notes:",
+        "",
+        *notes,
+        "",
+        "### Summary (this lane's rows)",
+        "",
+        f"- Realistic ({len(cls['realistic'])}): {', '.join(cls['realistic']) or '-'}.",
+        f"- Moderate ({len(cls['moderate'])}): {', '.join(cls['moderate']) or '-'}.",
+        f"- Large only ({len(cls['large only'])}): {', '.join(cls['large only']) or '-'}.",
+        f"- Median main-rule power at r 1%: {gp2.pct(med)}% (with gate-power-2's rows, {len(both)} "
+        f"gates: {gp2.pct(med_all)}%).",
+        "- Expected passes if every gate had the same true effect, this lane's rows: "
+        + ", ".join(f"r {100 * r:g}%: {e:.1f}" for r, e in zip(gp2.R_GRID, exp, strict=True))
+        + f"; with gate-power-2's rows ({len(both)} gates): "
+        + ", ".join(f"r {100 * r:g}%: {e:.1f}" for r, e in zip(gp2.R_GRID, exp_all, strict=True))
+        + ".",
+        f"- Observed among this lane's rows: {len(kop)} kill-only passes "
+        f"({', '.join(kop) or '-'}),",
+        "  all killed by their replication; zero real passes.",
+        "",
+        "### Post hoc: power at an annual IR (tally-4's yardstick, not on the card's classes)",
+        "",
+        "| Effect, annual IR | gates with power >= 50% | median power |",
+        "|---|---|---:|",
+        *ir_lines,
+        "",
+        "| Gate | power at IR 0.15 | IR 0.30 | IR 0.50 |",
+        "|---|---:|---:|---:|",
+        *[
+            f"| {g['gid']} | "
+            + " | ".join(
+                gp2.pct(g["ir_power"][str(v)]) if math.isfinite(g["ir_power"][str(v)]) else "-"
+                for v in IR_TARGETS
+            )
+            + " |"
+            for g in rows
+        ],
+        "",
+        "### Not re-run in gate-power-3, and why",
+        "",
+        "| Gate | lane | reason |",
+        "|---|---|---|",
+        *[f"| {g} | {lane} | {why} |" for g, lane, why in skipped],
+        "| W20, W21 | wide-10 | skipped by the card: the gate code stops on the held bars |",
+        "| W70, W76, R76 | zc-curve-1, wide-47, par-carry-1 | skipped by the card (quarantined "
+        "input); tally-6's rule (d) at r 1%: 23.3 / 16.1 / 19.3% |",
+        "| W80, W81 | wide-49, wide-50 | skipped by the card: pinned factor snapshot not on this "
+        "machine |",
+        "",
+    ]
+    return "\n".join(md)
+
+
+def write_results() -> str:  # pragma: no cover - needs the cache
+    rows, skipped = report()
+    prev = json.loads((RESULTS / "gate-power.json").read_text())["gates"]
+    text = section_md(rows, skipped, prev)
+    with (RESULTS / "gate-power.md").open("a") as f:
+        f.write(text)
+    js = {"gates": rows, "skipped": skipped, "r_grid": list(gp2.R_GRID)}
+    (RESULTS / "gate-power-3.json").write_text(json.dumps(js, indent=1, default=str))
+    return text
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if argv[0] == "capture":
         capture(argv[1], list(argv[2:]))
@@ -438,6 +619,8 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         print(check())
     elif argv[0] == "run":
         run(argv[1], argv[2])
+    elif argv[0] == "report":
+        print(write_results())
     else:
         raise SystemExit(__doc__)
 
