@@ -20,12 +20,12 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `z182` | +0.024 |
 | `z7` | -0.020 |
 | `z91` | +0.020 |
-| `dgs10` | -0.018 |
+| `ust10y` | -0.018 |
 | `coin` | +0.017 |
-| `unrate_rise` | +0.016 |
+| `unemp_rise` | +0.016 |
 | `z30` | +0.016 |
 | `vol_shock` | +0.012 |
-| `dff_chg182` | +0.012 |
+| `ffr_chg182` | +0.012 |
 | `real_m2` | +0.009 |
 | `curve` | +0.008 |
 | `rank_12m` | +0.007 |
@@ -33,7 +33,7 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `iv` | -0.003 |
 | `univ_vol_shock` | -0.003 |
 | `baa20` | -0.002 |
-| `dff30` | +0.001 |
+| `ffr30` | +0.001 |
 | `halving` | +0.000 |
 
 ## cells `tsmom12` holds: 4341 cells (1/sqrt = 0.015)
@@ -46,7 +46,7 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `coin` | +0.027 |
 | `real_ff` | +0.023 |
 | `z365` | +0.022 |
-| `unrate_rise` | +0.019 |
+| `unemp_rise` | +0.019 |
 | `vol_shock` | +0.018 |
 | `breadth` | +0.017 |
 | `dd_1y` | +0.016 |
@@ -54,15 +54,15 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `univ_mom_1m` | +0.013 |
 | `sma_gap` | +0.012 |
 | `log_vol` | +0.009 |
-| `dgs10` | -0.009 |
+| `ust10y` | -0.009 |
 | `z30` | +0.009 |
-| `dff_chg182` | +0.008 |
+| `ffr_chg182` | +0.008 |
 | `z182` | +0.006 |
 | `z91` | +0.006 |
 | `real_m2` | +0.006 |
 | `rank_12m` | +0.005 |
 | `halving` | +0.004 |
-| `dff30` | -0.002 |
+| `ffr30` | -0.002 |
 | `univ_vol_shock` | +0.002 |
 | `baa20` | +0.001 |
 | `iv` | +0.001 |

@@ -74,7 +74,7 @@ never parses a return. Gate label **TX1** (gate id: "W-new (lead assigns)").
   French Mkt-RF, corr 0.969, mean difference -0.015 % a month; PRX1 used `ret` the same way). No
   local bill is subtracted; the year effects absorb the US bill and the dollar. Statistics only,
   no rows printed or committed. Cite Jensen, Kelly and Pedersen (2023).
-- No Yahoo, no P0-P19 file, no FRED-origin file, no new fetch of any kind.
+- No Yahoo, no P0-P19 file, no P8-origin file, no new fetch of any kind.
 
 ## TX1 design
 

@@ -42,7 +42,7 @@ Gate label **PX1** (gate id: "W-new (lead assigns)"). Source: `research/ideas-tr
 - **Returns:** Ken French's international country files (`data-long-4/french/2026-11-24/`),
   value-weighted `Mkt`, monthly block 0 (US dollars, with dividends) and the without-dividend
   file's block 0 (for the dividend yield); block 1 (local currency) for a shown cell.
-- No Yahoo, no P0-P19 file, no FRED-origin file.
+- No Yahoo, no P0-P19 file, no P8-origin file.
 
 ## PX1 design
 
