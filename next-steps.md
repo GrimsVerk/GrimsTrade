@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 top-share-xc-2: untouched-sample (out-of-paper) power check for the top-share dose, then a card only if gate power at IR 0.30 >= 0.60; branch top-share-xc-2
+- DONE top-share-xc-2 (PR #535; `research/top-share-xc-2.md`): top 1% income share (WID) on country-years the 2017
+  Toda-Walsh panel did not use; step A power 0.826 at IR 0.30 (N_eff 223, dose only) passed the lead's 0.60 rule; TS1
+  FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
+  premium" (+1 mechanism, +1 gate: 149 / 131, bar 0.000671). Gate id: W-new (lead assigns); three ledger tests fail
+  until the id is set. Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
