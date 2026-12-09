@@ -860,10 +860,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE gate-power-cure-1 (PR #554, based on #550's branch; `research/gate-power-cure-1.md`): W82 not
   cured: the RTDS unemployment vintages are quarterly (the on-disk 2026-11-12 file was a 404 page;
   `rucQvMd.xlsx` fetched), t +0.515 on 105 rows vs recorded +0.425 on 176; no switch, W82 held,
-  aggregates unchanged. gate-power-2 draws of W58, W82, W91, W98, W108 now refused by `p8_guard`.
-  Follow-ups: check W95's hold (its own inputs look open; audit label slip); lead to decide
-  whether W82 / W90 may return as rebuilt (not reproduced) rows, and whether the other held rows'
-  gate-power-2 draws (and W99, W100, W101's, untouched after #550's review) get refused too.
+  aggregates unchanged (on #550 head b798413b: 64 rows 45.1%, 83 rows 40.9%, 38.2 expected
+  passes). `p8_guard` now refuses gate-power-2 draws and designs of every held row and of W58,
+  W91, W98, W99, W100, W101, W108. Lead's rulings: W82 / W90 stay held (rebuilt rows = a later,
+  separate lane, outside the aggregates). Follow-ups: check W95's hold (its own inputs look open;
+  audit label slip); CoS to rule on W95's script-fetched publisher B copies (no manifest line);
+  re-run `gpcure1.py --aggregates` if #550 changes again before it lands.
 - DONE gate-power-custody (marks PR #549; audit, withdraw, recompute PR from branch gate-power-custody-2;
   `research/gate-power-custody.md`): run-time audit of the 32 listed gate-power rows; 16 untouched, 15 held
   (P8 on the row's path, open copy not on disk), R36 withdrawn (review of #550 moved W99, W100, W101 from
