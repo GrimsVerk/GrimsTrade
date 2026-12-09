@@ -214,3 +214,16 @@ independent observations, sum over countries of T_i (1 - rho) / (1 + rho).
   `tests/test_investratexc1.py` (offline, synthetic panels).
 - Results: `research/results/invest-rate-xc-1.md`. Record: `research/invest-rate-xc-1.md`.
 - Run once: `uv run python -I research/lib/investratexc1.py run`.
+
+## Addendum after the run (2026-12-09 03:45 UTC; changes no design, condition or verdict)
+
+The lead asked (message received after the run) that the guard compare against **every** earlier
+gate of W48's mechanism in `gate-null.md` and `tries.md`, not only gate-power-2's table, and
+compute any missing one with the analytic method. Checked after the run, by searching both files
+for W48's mechanism: its gates are **W48** (`inventory-build`, wide-31) and **W101**
+(`invest-rate`, wide-61, "under W48's mechanism", lead's call) only. Both are in gate-power-2's
+table, and the guard table above (pushed in cee01b48 before any outcome number) lists both, with
+the same-method analytic values as well. So no gate needed the analytic fill-in, and the guard
+reads as it did: best earlier gate W48, 18.8% at IR 0.30. (W72 counts under W22's mechanism; the
+`order-bullwhip` idea, M3, was never gated.) This list was not on the card before the run; the
+comparison values were.

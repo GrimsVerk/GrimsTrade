@@ -837,7 +837,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 invest-rate-xc-1: Cochrane investment-return test across JST 16 countries (W48 mechanism re-test under the power guard); branch invest-rate-xc-1
+- DONE invest-rate-xc-1 (PR #512; `research/invest-rate-xc-1.md`): Cochrane (1991) investment-return link on the
+  JST panel (16 countries, 1,585 rows, 1880-2020; trailing-demeaned iy, outcome year t+2, country and year effects,
+  DK t). Power guard passed on the card before any number (0.83 at IR 0.30 vs W48's best 18.8%). FAIL: b < 0 but
+  t -1.31, calendar rank 5 of 41, shared-phase percentile 17. +1 gate under W48's mechanism (gate id W-new: the
+  lead puts the number in place of `W-new` in the tries row and the gate-null row). No follow-ups; do not redo.
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
