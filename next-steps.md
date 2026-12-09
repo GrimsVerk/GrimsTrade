@@ -837,7 +837,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 data-paths-3: data-paths-2 follow-ups (gatenull2_rescore_a via harness loaders, old docstrings, guard test catches aliases); branch data-paths-3
+- DONE 2026-12-09 data-paths-3 (engineering, no statistic, no card, one note row; PR #530; record
+  `research/data-paths-3.md`): `gatenull2_rescore_a` reads through the harness loaders by default
+  (`[p0] held_dir`, `held_data`), `GATENULL2_DATA` optional; W25/W26 use raw closes as on wide-13's
+  folder; W20-W28 outputs byte-identical to main offline. 17 reader docstrings reworded (AST
+  unchanged). The guard test catches module/name aliases, research-folder aliases, f-strings,
+  getattr; counts unchanged. No follow-ups needed.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
