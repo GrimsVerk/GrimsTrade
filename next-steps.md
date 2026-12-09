@@ -850,6 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
+  2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
+  method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
+  (`research/wide-58.md`, custody note). bis-vintage-1: no desktop timer until the owner says yes; a lane takes
+  the dated snapshot when a lead runs near the 12th (irregular dates); today's run found 2026-12-09 complete,
+  0 requests, verified (`research/bis-vintage-1.md` section 9).
 - DONE combine-xc-1 (PR #566; `research/combine-xc-1.md`; post hoc, descriptive, no gate, nothing counted): the combination of
   the failed open country-panel doses W121, W126, W127 and W128 is not clearly stronger than the best single dose. Primary (18
   developed markets, 2003-2022, equal-weight): t +2.23 against the best single +1.75, rank 1 of 41, but inside the shared-phase
