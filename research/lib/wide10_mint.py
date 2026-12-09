@@ -3,7 +3,7 @@
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10);
 stablecoin snapshots after 2025-11-10 are not read. Supply: DefiLlama (keyless), one JSON file
-in research/data/stablecoins/.
+in `stablecoins/` (`harness.held_data`: `[research_data] held_dir`, else the old research/data/).
 
 Run: `uv run python -I research/lib/wide10_mint.py`  (DRY=1: counts only)
 Output: research/results/stablecoin-mint.md

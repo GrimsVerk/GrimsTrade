@@ -6,7 +6,7 @@ Card: research/cards/e4-anatomy-1.md. Engine: e4anatomy_core.py.
 Descriptive re-score of pooled-1 (#142) and pooled-2 (#159) on their own series and code:
 `pooled1.load_all()` (41 equity markets) and `pooled2.load_nonequity()` (29 series), nothing
 after 2025-10-31 parsed (their loaders stop there). Cache root from `research/macro.local.json`
-(git-ignored) or GRIMSTRADE_DATA; the ETFs from `research/data/adj/` (git-ignored). Writes
+(git-ignored) or GRIMSTRADE_DATA; the ETFs from the held P0 copy (harness, `[p0] held_dir`). Writes
 research/results/e4-anatomy-1.md and .json. Logs nothing (the `note` row is written by hand).
 """
 
