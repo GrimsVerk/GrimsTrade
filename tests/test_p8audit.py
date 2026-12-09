@@ -161,25 +161,29 @@ def test_raw_allowed_set_covers_every_guarded_reader(p8audit: ModuleType) -> Non
     assert s.p8_allowed("W63") == {"W63"}
 
 
-def _run(tmp_path: Path, flag: str | None) -> str:
+def _run(tmp_path: Path, flag: str | None, *mode: str) -> subprocess.CompletedProcess[str]:
+    code = "try:\n    open('<P8>/x.csv')\nexcept Exception as e:\n    print(type(e).__name__)\n"
     script = tmp_path / "lane.py"
-    script.write_text(
-        "try:\n    open('<P8>/x.csv')\nexcept Exception as e:\n    print(type(e).__name__)\n"
-    )
+    script.write_text(code)
     env = {k: v for k, v in os.environ.items() if k != ENV}
     if flag is not None:
         env[ENV] = flag
-    out = subprocess.run(
-        [sys.executable, "-I", str(LIB / "p8audit.py"), str(script)],
-        cwd=tmp_path, env=env, capture_output=True, text=True, check=True, timeout=120,
+    args = ["-c", code] if mode == ("-c",) else [str(script)]
+    return subprocess.run(
+        [sys.executable, "-I", str(LIB / "p8audit.py"), *args],
+        cwd=tmp_path, env=env, capture_output=True, text=True, check=False, timeout=120,
     )  # fmt: skip
-    return out.stdout.strip()
 
 
-def test_lane_script_runs_under_the_hook(tmp_path: Path) -> None:
-    """`python -I research/lib/p8audit.py <script>`: the script runs as __main__ under the hook."""
-    assert _run(tmp_path, None) == "P8AuditError"
-    assert _run(tmp_path, "W53") == "FileNotFoundError"
+@pytest.mark.parametrize("mode", [(), ("-c",)])
+def test_lane_script_runs_under_the_hook(tmp_path: Path, mode: tuple[str, ...]) -> None:
+    """`python -I research/lib/p8audit.py <script>` (or `-c <code>`): the code runs as __main__
+    under the hook; a refusal the script swallowed still makes the run exit 3."""
+    out = _run(tmp_path, None, *mode)
+    assert (out.returncode, out.stdout.strip()) == (3, "P8AuditError")
+    assert "1 P8-origin path(s) refused: <P8 copies>" in out.stderr
+    out = _run(tmp_path, "W53", *mode)
+    assert (out.returncode, out.stdout.strip()) == (0, "FileNotFoundError")
 
 
 def test_daily_runner_never_loads_the_hook() -> None:

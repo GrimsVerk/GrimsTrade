@@ -9,8 +9,9 @@ the error still fails the test (tests/conftest.py checks the record after each t
 
 Where it runs:
 - every pytest session, CI included (tests/conftest.py installs it);
-- a lane script run under it: `uv run python -I research/lib/p8audit.py <script.py> [args]`
-  or `uv run python -I research/lib/p8audit.py -m <module> [args]`.
+- a lane script run under it: `uv run python -I research/lib/p8audit.py <script.py> [args]`,
+  `... p8audit.py -m <module> [args]` or `... p8audit.py -c <code> [args]`; a run that refused
+  anything exits 3, even when the script caught the error.
 The daily runner never imports it (nothing in src/ imports research/lib).
 
 Cost: an audit hook cannot be removed, so the check is cheap. Only paths under the cache root
@@ -30,7 +31,7 @@ import os
 import runpy
 import sys
 import threading
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from types import ModuleType
 
@@ -187,22 +188,42 @@ def expected() -> Iterator[list[str]]:
         del refused[n:]
 
 
-def run(argv: list[str], runner: Callable[..., object] | None = None) -> None:
-    """Run a script (`path.py args...`) or a module (`-m name args...`) as __main__ under the
-    hook, as `python` would."""
-    if not argv:
-        raise SystemExit(__doc__)
-    install()
-    if argv[0] == "-m":
+def _start(argv: list[str]) -> None:
+    if argv[0] in ("-m", "-c"):
         if len(argv) < 2:
-            raise SystemExit("p8audit: -m needs a module name")
-        sys.argv = argv[1:]
+            raise SystemExit(f"p8audit: {argv[0]} needs an argument")
         sys.path.insert(0, os.getcwd())
-        (runner or runpy.run_module)(argv[1], run_name="__main__", alter_sys=True)
+        if argv[0] == "-m":
+            sys.argv = argv[1:]
+            runpy.run_module(argv[1], run_name="__main__", alter_sys=True)
+        else:
+            sys.argv = ["-c", *argv[2:]]
+            exec(compile(argv[1], "<string>", "exec"), {"__name__": "__main__"})
     else:
         sys.argv = argv
         sys.path.insert(0, str(Path(argv[0]).resolve().parent))
-        (runner or runpy.run_path)(argv[0], run_name="__main__")
+        runpy.run_path(argv[0], run_name="__main__")
+
+
+def run(argv: list[str]) -> None:
+    """Run a script (`path.py args...`), a module (`-m name args...`) or a command
+    (`-c code args...`) as __main__ under the hook, as `python` would. A run that refused a P8
+    path exits non-zero even when the script caught the error."""
+    if not argv:
+        raise SystemExit(__doc__)
+    install()
+    try:
+        _start(argv)
+    except SystemExit as e:
+        if refused and not e.code:
+            raise SystemExit(3) from e
+        raise
+    finally:
+        if refused:
+            print(f"p8audit: {len(refused)} P8-origin path(s) refused: " + "; ".join(refused),
+                  file=sys.stderr)  # fmt: skip
+    if refused:
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":
