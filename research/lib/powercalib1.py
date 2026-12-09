@@ -471,6 +471,7 @@ def design_power(
     batch: int = 50,
     w_slow: float = 0.0,
     phi_slow: float = 0.5,
+    null_draws: int = 0,
 ) -> dict[str, Any]:
     """Simulated power of a dose-only design: the card's own dose grid (T x M, NaN where missing)
     is held fixed, the outcome is synthetic noise (a common factor of share eg plus independent
@@ -478,8 +479,12 @@ def design_power(
     annual autocorrelation phi_slow), and the IR is planted as the card defines it. Returns the
     rejection rates of (A) t >= Z and (B) the gates' kill-only rule (t >= 2, rank among the
     earlier-dose `shifts` <= rank_need, #284 condition against this function's own IR-0 draws),
-    the size at IR 0, and the formula's power by methods F1 and F2 on the same dose. Never reads an
-    outcome, never computes a gate's t."""
+    the size at IR 0, and the formula's power by methods F1 and F2 on the same dose. Per IR also
+    `yardstick_ir`, the same plant on tally-4's pooled scale (mean t shift / sqrt(years)): a card
+    that means a pooled (per-year portfolio) IR theta plants theta x ir / yardstick_ir per market.
+    With null_draws > 0 (>= 20,000 advised) the design's own IR-0 critical value at the mechanism
+    bar is simulated (`null_crit`) and `power_a_null` = share of draws beyond it (the small-sample
+    correction for a DK t on few periods). Never reads an outcome, never computes a gate's t."""
     if irs[0] != 0.0:
         raise ValueError("irs must start with 0 (the null draws set the #284 thresholds)")
     x = np.asarray(dose, dtype=float)
@@ -508,7 +513,15 @@ def design_power(
     t0 = t_all[0, :, 0]
     q95, q95abs = float(np.quantile(t0, 0.95)), float(np.quantile(np.abs(t0), 0.95))
     ds = dose_stats(x, mask, ppy, effects)
-    out: dict[str, Any] = {"dose": asdict(ds), "n_eff_f1": ds.n_eff_f1(), "n_eff_f2": ds.n_eff_f2(), "z": Z,
+    crit: float | None = None
+    if null_draws > 0:  # the design's own null critical value at the mechanism bar (true calendar)
+        tn = []
+        for start in range(0, null_draws, batch):
+            s = min(batch, null_draws - start)
+            e = synth_noise(rng, tt, mm, s, cell, ppy)
+            tn.append(calendars_bt(doses[:1], masks[:1], e, [0.0], effects, lags)[1][0, :, 0])
+        crit = float(np.quantile(np.concatenate(tn), 1 - 0.10 / MECHANISMS))
+    out: dict[str, Any] = {"dose": asdict(ds), "null_crit": crit, "n_eff_f1": ds.n_eff_f1(), "n_eff_f2": ds.n_eff_f2(), "z": Z,
                            "null_q95": q95, "null_q95abs": q95abs, "rows": []}  # fmt: skip
     for i, ir in enumerate(irs):
         b, t = b_all[i, :, 0], t_all[i, :, 0]
@@ -518,9 +531,13 @@ def design_power(
             if shifts
             else (t >= 2) & (b > 0) & (t > q95) & (np.abs(t) > q95abs)
         )
-        out["rows"].append({"ir": ir, "power_a": float(rule_a(t).mean()), "power_b": float(pb.mean()),
-                            "formula_f1": formula_power(ir, ds.n_eff_f1()), "formula_f2": formula_power(ir, ds.n_eff_f2()),
-                            "mean_t": float(t.mean())})  # fmt: skip
+        shift = float((t - t0).mean())
+        row = {"ir": ir, "power_a": float(rule_a(t).mean()), "power_b": float(pb.mean()),
+               "formula_f1": formula_power(ir, ds.n_eff_f1()), "formula_f2": formula_power(ir, ds.n_eff_f2()),
+               "mean_t": float(t.mean()), "yardstick_ir": shift / math.sqrt(ds.years)}  # fmt: skip
+        if crit is not None:
+            row["power_a_null"] = float((t >= crit).mean())
+        out["rows"].append(row)
     return out
 
 
@@ -581,6 +598,86 @@ def posthoc() -> list[dict[str, Any]]:  # pragma: no cover - minutes of CPU
     return out
 
 
+# post hoc (lead's question 2026-12-09 evening): DK t tails on few clusters
+SHORT = (
+    Shape("S127", "W127", 1, 24, 49, 2, "two-way", 0.39, 0.10, 0.15, (1,), 1, 250),
+    Shape("Sc22", "carbon-xc-1 step 1b", 1, 22, 88, 2, "two-way", 0.25, 0.10, 0.15, (1,), 1, 250),
+    Shape("S128", "W128", 1, 109, 7, 2, "two-way", 0.56, 0.10, 0.15, (1,), 1, 250),
+)
+
+
+def null_tails(sh: Shape, cell: Cell, draws: int, seed: int) -> dict[str, Any]:
+    """Share of IR-0 draws with DK t beyond one-sided normal and Student-t(T - 1) critical values."""
+    from scipy import stats
+
+    rng = np.random.default_rng([SEED, seed])
+    mask = np.ones((sh.t, sh.m), dtype=bool)
+    ts = []
+    for start in range(0, draws, sh.batch):
+        s = min(sh.batch, draws - start)
+        x = synth_dose(rng, sh, s)[max(sh.shifts) :]
+        e = synth_noise(rng, sh.t, sh.m, s, cell, sh.ppy)
+        ts.append(calendars_bt([x], [mask], e, [0.0], sh.effects, sh.lags)[1][0, :, 0])
+    t = np.concatenate(ts)
+    out: dict[str, Any] = {"shape": sh.name, "like": sh.like, "cell": cell.name, "draws": draws,
+                           "T": sh.t, "M": sh.m, "sd": float(t.std()), "rows": []}  # fmt: skip
+    for a in (0.05, 0.01, 0.001):
+        zn = ND.inv_cdf(1 - a)
+        zt = float(stats.t.ppf(1 - a, sh.t - 1))
+        out["rows"].append({"alpha": a, "z_normal": zn, "size_normal": float((t >= zn).mean()),
+                            "t_df": zt, "size_t": float((t >= zt).mean())})  # fmt: skip
+    zb, tb = Z, float(stats.t.ppf(1 - 0.10 / MECHANISMS, sh.t - 1))
+    out["bar"] = {
+        "z": zb,
+        "size_normal": float((t >= zb).mean()),
+        "t_df": tb,
+        "size_t": float((t >= tb).mean()),
+    }
+    return out
+
+
+def tails_report(rows: Sequence[Mapping[str, Any]]) -> str:
+    out = ["# power-calib-1 (POST HOC): DK t tails under no effect, normal vs Student-t(T - 1) critical values", "",
+           "| shape | like | cell | T | M | draws | null SD | 5%: normal / t | 1%: normal / t | 0.1%: normal / t | bar 0.067%: normal / t (crit) |",
+           "|---|---|---|---:|---:|---:|---:|---|---|---|---|"]  # fmt: skip
+    for r in rows:
+        c = [f"{100 * x['size_normal']:.2f} / {100 * x['size_t']:.2f}" for x in r["rows"]]
+        b = r["bar"]
+        out.append(f"| {r['shape']} | {r['like']} | {r['cell']} | {r['T']} | {r['M']} | {r['draws']:,} | {r['sd']:.2f} | "
+                   + " | ".join(c) + f" | {100 * b['size_normal']:.3f} / {100 * b['size_t']:.3f} ({b['z']:.2f} / {b['t_df']:.2f}) |")  # fmt: skip
+    return "\n".join(out) + "\n"
+
+
+def pooled_check() -> list[dict[str, Any]]:  # pragma: no cover - a minute of CPU
+    """Post hoc: power at a pooled (per-year portfolio) IR of 0.15 / 0.30 / 0.50 on one synthetic
+    dose of each short / long shape, with the design's own null critical value (20,000 draws)."""
+    out = []
+    for i, sh in enumerate(SHORT):
+        rng = np.random.default_rng([SEED, 700 + i])
+        dose = synth_dose(rng, sh, 1)[max(sh.shifts) :, :, 0]
+        for c in (CELLS[0], SLOW[1]):
+            kw: dict[str, Any] = {"ppy": 1, "lags": 2, "effects": "two-way", "draws": 2000, "eg": c.eg,
+                                  "w_slow": c.w_slow, "phi_slow": c.phi_slow, "batch": 250}  # fmt: skip
+            probe = design_power(dose, irs=(0.0, 0.30), **kw)
+            ratio = probe["rows"][1]["yardstick_ir"] / 0.30
+            res = design_power(
+                dose, irs=(0.0, 0.15 / ratio, 0.30 / ratio, 0.50 / ratio), null_draws=20000, **kw
+            )
+            out.append({"shape": sh.name, "like": sh.like, "cell": c.name, "ratio": ratio, **res})
+    return out
+
+
+def pooled_report(rows: Sequence[Mapping[str, Any]]) -> str:
+    out = ["# power-calib-1 (POST HOC): power at a pooled (per-year portfolio) IR, own null critical value", "",
+           "| shape | like | cell | pooled / per-market IR | null crit (bar) | pooled IR | per-market IR | mean t | t >= 3.209 | t >= own crit | gate rule (B) | formula F1 at the per-market IR |",
+           "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+    for r in rows:
+        for x in r["rows"][1:]:
+            out.append(f"| {r['shape']} | {r['like']} | {r['cell']} | {r['ratio']:.2f} | {r['null_crit']:.2f} | {x['ir'] * r['ratio']:.2f} | {x['ir']:.3f} | "
+                       f"{x['mean_t']:.2f} | {100 * x['power_a']:.1f} | {100 * x['power_a_null']:.1f} | {100 * x['power_b']:.1f} | {100 * x['formula_f1']:.1f} |")  # fmt: skip
+    return "\n".join(out) + "\n"
+
+
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     cmd = argv[1] if len(argv) > 1 else "report"
@@ -596,6 +693,15 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - CLI
                 "# power-calib-1: simulated", "# power-calib-1 (POST HOC checks): simulated"
             )
         )
+    elif cmd == "tails":
+        rows = [null_tails(sh, c, 20000, 900 + i) for i, (sh, c) in enumerate(
+            (sh, c) for sh in SHORT for c in (CELLS[0], SLOW[1]))]  # fmt: skip
+        (RESULTS / "power-calib-1-tails.json").write_text(json.dumps(rows, indent=1) + "\n")
+        (RESULTS / "power-calib-1-tails.md").write_text(tails_report(rows))
+    elif cmd == "pooled":
+        rows = pooled_check()
+        (RESULTS / "power-calib-1-pooled.json").write_text(json.dumps(rows, indent=1) + "\n")
+        (RESULTS / "power-calib-1-pooled.md").write_text(pooled_report(rows))
     elif cmd == "report":
         rows = json.loads(path.read_text())
         (RESULTS / "power-calib-1.md").write_text(report_md(rows))

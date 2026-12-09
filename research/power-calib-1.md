@@ -38,7 +38,12 @@ minutes.
    gate-power-3's **71.1%** on the real R106 design. At a per-market IR of 0.30 the synthetic t
    reaches 3.209 in 99.3% (formula 0.89). So the gap is the yardstick, and the formula's own
    error runs the other way (conservative).
-4. **Consequence for guards:** a guard that sets an analytic number at the per-market IR beside a
+4. **Lead's two questions (post hoc, answered in the section below):** the guard should cite the
+   **pooled per-year portfolio IR**, and on about 22 annual periods the DK t needs a
+   **small-sample correction** (its own simulated null critical value at the bar is 4.5-4.7, not
+   3.209). On that scale and with that correction a 22-24-year panel has about 1-2% power at
+   IR 0.30 at the bar (7-10% against 3.209; about 20% for the gate's own kill-only rule).
+5. **Consequence for guards:** a guard that sets an analytic number at the per-market IR beside a
    gate-power row read on tally-4's yardstick compares two different effect sizes, by a factor of
    2.4 to 7.2 in IR across these shapes (S106 2.37, S125 3.33, S126 5.87, S127 7.23, S128 2.47).
    Example (read only, nothing re-scored): W125's card set its analytic 0.83 against W48's 18.8%
@@ -99,6 +104,49 @@ market-years). Real gate's null SD: the shared-phase null of the recorded gate r
   or imbalance than `base`. The post hoc `heavy` cell (null SD 1.29-1.52) still gives 99-100% at
   IR 0.30 and 53-85% at IR 0.15.
 
+## The lead's questions (2026-12-09 evening, after carbon-xc-1 step 1b; post hoc)
+
+Numbers: `results/power-calib-1-tails.md` (DK t under no effect, 20,000 draws per cell) and
+`results/power-calib-1-pooled.md` (power at a pooled IR, one synthetic dose per shape, 2,000
+planted draws, the design's own null critical value from 20,000 draws). Shapes: S127 (24 years x
+49 markets), Sc22 (carbon-xc-1 step 1b's shape: 22 years x 88 markets, dose rho 0.25), S128 (109
+years x 7); `base` and `slow40` noise.
+
+**1. Which IR scale should the guard cite? The pooled per-year portfolio IR (tally-4's yardstick),
+not the per-row IR.** Reason: the anchors the guard uses, 0.15 "realistic live" and 0.30 "paper
+size" (review-2, gate-power-2), are Sharpe ratios of a tradable position. A per-row IR of 0.30 on
+a broad panel with period effects is a pooled position with an annual Sharpe of 2.3-11 (pooled /
+per-row ratio: S128 2.3-2.5, S106 2.4, S125 3.3, S126 5.9, S127 7.7-8.0, Sc22 10.7-10.9), far
+beyond any paper's effect, so 100% power there says nothing. carbon-xc-1 step 1b's own scaling
+(mean t about 1.4 at a per-year IR of 0.30 on 22 years) is reproduced: 1.46 on Sc22.
+At a pooled IR of 0.30:
+
+| shape | years | mean t | t >= 3.209 | t >= own null crit (crit) | gate kill-only rule (B) |
+|---|---:|---:|---:|---|---:|
+| Sc22 (carbon-xc-1) | 22 | 1.46 | 7.8-9.0% | 1.1-1.7% (4.61-4.68) | 19-23% |
+| S127 (W127) | 24 | 1.41-1.51 | 7.3-9.7% | 1.2-2.1% (4.46-4.57) | 18-21% |
+| S128 (W128) | 109 | 3.10-3.13 | 44-46% | 30-42% (3.29-3.77) | 79-82% |
+
+On this scale the mean t is about IR x sqrt(years), whatever the number of markets, so the
+analytic guard becomes **P = Phi(IR x sqrt(years) - c)**, c the design's null critical value at
+the bar. 0.70 at IR 0.30 needs years >= ((3.21 + 0.52) / 0.30)^2, about **155 years**, before the
+small-sample correction. No modern country panel (22-35 years) can meet a 0.70 guard on this
+scale; only the long historical panels come near. Plainly: under the pooled scale the guard
+would stop carbon-xc and tax-wedge-xc at step 1 (about 1-9% power at the bar), and every
+re-test guard passed so far on the per-row scale would need a re-read. The choice of scale is the
+lead's; this lane recommends the pooled one because it is the one the anchors are written in.
+
+**2. Does the DK t on about 22 clusters need a small-sample correction in the guard? Yes.**
+Under no effect, the house DK t (2 Bartlett lags) on 22-24 annual periods has SD 1.21-1.30 and
+reaches 3.209 in 0.61-1.02% of draws (9-15 x the nominal 0.067%; carbon-xc-1 step 1b found SD
+1.27 and 1.1% on its real rows). Student-t(T - 1) critical values (3.65-3.70) only halve that
+(0.29-0.50%). The design's own simulated null critical value at the bar is 4.46-4.68 (from
+20,000 null draws, about 13 beyond it: a noisy estimate). On 109 periods the gap is small (null
+SD 1.05-1.17, critical value 3.29-3.77). Recommended: a guard states power against the design's
+own simulated null critical value (`design_power(..., null_draws=20000)`), and on short panels
+says so beside the normal-z number. The gates' kill-only rule at t >= 2 already carries the #284
+condition at the 95% level; the oversize matters at the bar, where a pass would be read.
+
 ## Proposal for the DECISIONS line (lead's call; not adopted here)
 
 By the card's fixed rule (the formula did not overstate in the majority of `base` cells):
@@ -111,7 +159,12 @@ By the card's fixed rule (the formula did not overstate in the majority of `base
 > ratio or re-simulated with the helper, never set beside an analytic number as they stand).
 > Every card states which IR it means.
 
-Post hoc, beside the proposal: the analytic number is conservative for one-period outcomes, so
+Post hoc, after the lead's questions (this lane's recommendation, beyond the card's fixed rule):
+the IR a guard cites is the **pooled per-year portfolio IR** (tally-4's yardstick), and the power
+is taken against the design's **own simulated null critical value** at the bar; the per-row
+analytic formula is then replaced by P = Phi(IR x sqrt(years) - c) or the helper's simulation.
+
+Also post hoc, beside the proposal: the analytic number is conservative for one-period outcomes, so
 cards that passed the 0.70 bar on it were not overstated; but it is not a measure of how much a
 design can see, and it ranks designs wrongly when the cap binds (S126: F1 30% against F2 100%
 against simulated 100%). A follow-up could switch the guard to the simulated number with a

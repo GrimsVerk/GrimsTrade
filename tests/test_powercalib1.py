@@ -116,6 +116,17 @@ def test_design_power_with_shifts_and_slow_noise() -> None:
     r0, r5 = out["rows"]
     assert 0.0 <= r0["power_b"] <= r5["power_b"] <= r5["power_a"] + 1.0
     assert r5["formula_f1"] == pytest.approx(pc.formula_power(0.5, out["n_eff_f1"]))
+    assert r5["yardstick_ir"] > 0.5  # pooled scale exceeds the per-market IR on a panel
+
+
+def test_design_power_null_critical_value() -> None:
+    rng = np.random.default_rng(6)
+    dose = pc.ar1(rng, 22, (30,), 0.3)
+    out = pc.design_power(dose, ppy=1, lags=2, effects="two-way", irs=(0.0, 0.1), draws=100,
+                          null_draws=3000)  # fmt: skip
+    assert out["null_crit"] > 2.5
+    r0, r1 = out["rows"]
+    assert r1["power_a_null"] <= r1["power_a"] or out["null_crit"] < pc.Z
 
 
 def test_run_cell_small() -> None:
