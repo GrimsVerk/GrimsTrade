@@ -144,7 +144,10 @@ inputs); "compliance" = re-sourcing inputs of existing records.
    "Download" CSV. Tables: NIPA 2.4.5 (monthly and annual), 2.6 (monthly), 1.1.5, 1.1.6, 5.3.5,
    5.3.6, 5.7.5 and Fixed Assets 4.1; read BEA's terms page first (public domain, cite BEA). If a
    download goes through a disallowed path or a bot check, stop and note it. Ids and records:
-   `research/p8-resource-1.md` section 2. Status: **open**, not tried.
+   `research/p8-resource-1.md` section 2. Status: **DONE 2026-12-09 by lane bea-fetch-1** (CoS ruling
+   23:12 UTC: the lane fetched it itself through the interactive tables' own requests; corrections:
+   Fixed Assets 7.1, Underlying 2.4.5U, 1BU and 1AU2 instead of 5.7.5); files under
+   `<cache_root>/bea-fetch-1/2026-12-09/tables/`, record `research/bea-fetch-1.md`.
 4. `waldenstrom-se/` **Swedish stock and bond returns (Waldenström)** [old 16] (data-wide-4;
    class D, monthly Swedish legs before 1926 inside JST's years; low-medium). **Browser agent,
    named files** (tier 2: Dropbox's robots.txt disallows `/s/`, `/sh/` and `/scl/` for
@@ -856,6 +859,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   kept; exact, tested on a scratch repo and on the real checkout). One reading 10.8 s -> 5.3 s CPU; passed counts equal
   (+1 new test). Register bound not done (not provably equal). Follow-up DEEPER: the same rules inside `ledger`
   (runner change: review + dry run) would halve each of the daily run's nine readings.
+- DONE 2026-12-09 bea-fetch-1 (data fetch, no gate, no count change; record research/bea-fetch-1.md): fetch-list item 3's BEA tables (with the CoS corrections: Fixed Assets 7.1, Underlying 2.4.5U, 1BU, 1AU2) are in the local cache under bea-fetch-1/2026-12-09/, fetched by `research/lib/beafetch1.py tables` through the interactive tables' own requests; they cover W48, W96, W97 and W102 as today's-vintage doses, none as known (one vintage each); A782RC = NIPA 3.9.5 line 3.
+  - WIDER (rebuild lane): W48-rb, W96-rb, W97-rb, W102-rb on these tables with held-rows-rebuild-1's method; W48's splice of 1AU2 and 1BU goes on the card first.
+  - WIDER (fetch lane): BEA's release archive apps.bea.gov/histdatacore/ (robots allows it): read its pages and terms, check for past vintages of 2.6, 2.4.5, 3.9.5 and the inventory tables (the only BEA route to as-known doses).
+  - DEEPER (only if needed): NIPA 1.1.3 and 5.3.3 quantity indexes for W101's real-investment cell before 2007.
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
