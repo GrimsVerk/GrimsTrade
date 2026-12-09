@@ -37,6 +37,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatenull2  # noqa: E402
 import gatepower as gp  # noqa: E402
+import p8resource2 as p8r2  # noqa: E402
 from snaps import (  # noqa: E402
     DATA_LONG4_FRENCH_PIN,
     FRENCH_PIN,
@@ -383,6 +384,13 @@ def load_vintages() -> dict[str, dict[str, Series]]:  # pragma: no cover - needs
             v.update(parse_vintages(p.read_text()))
         out[c] = v
     return out
+
+
+def load_open() -> dict[str, Series]:  # pragma: no cover - needs the cache
+    """Household credit to GDP per market from the BIS total credit bulk file (open copy, one
+    current vintage; p8-resource-2). A dose built from it is a latest-vintage dose, not W53's
+    as-known dose. Cite the BIS."""
+    return p8r2.load_open("hh", MARKETS)
 
 
 def load_rets(block: int = 0) -> tuple[dict[str, dict[int, float]], dict[int, float]]:
