@@ -36,7 +36,7 @@ an open route that keeps a public record with numbers?
   Unsure means private: such a source is not named here (data rule 3) and goes to the private note.
 - At most a handful of small requests per host, one every 3 s or slower, generic User-Agent, no
   contact address. No data download beyond one small sample file to check a format.
-  BlackRock/iShares hosts are never requested (their terms forbid automated access).
+  TLT's issuer's hosts are never requested (its terms forbid automated access).
 - Per candidate: host, robots result and tier, the exact terms text quoted, history length,
   delay (when a session's value appears), whether it allows our use, fidelity to the traded
   instrument.
