@@ -847,7 +847,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 gate-power-3 (PR #518; card first; record `research/gate-power-3.md`): 20 more gates in the power table (section appended to `research/results/gate-power.md`). Median rule (b)/(a) power at r 1% 36% (103 rows: 42%). R106 51.6% at r 1% (rule (d) 45.3%), post hoc about 71% at IR 0.30 against the analytic 0.89 the re-test rule used; the trilemma call stands. R106 was missed by gate-power-2 because money-growth-1 fits the negated dose; R36 / W61 run through module subcommands. No count change.
   - WIDER: adapters on the row builders of W121 / W125 (within-transformed two-way designs) and W115; the 15 early own-statistic gates (ann-1, critical-slowing, W3, W12-W17, W19, seasonal-20y, weather-1/2, W31, W37); rule (d) for W123 / R123 (daily, slow).
   - DEEPER (lead's call): the re-test guard cites analytic power; say whether a guard states the simulated number too (R106: 0.71 vs 0.89 at IR 0.30).
-- IN PROGRESS 2026-12-09 summary-32: fold #511, #512, #514, #516, #517, #518, #519, #520, #521 into SUMMARY, INDEX, guide and gate-null; recount with ledgerconsistency1; branch summary-32
+- DONE summary-32 (PR #526, branch summary-32): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 130 gates /
+  ten kill-only passes, all ten killed (W125 under W48's mechanism, W126 under `fed-hiking`'s); matches the lead's expected
+  148 / 30 / 130, difference 0. gate-null.md: "Count after summary-32" and verdict rows for W125, W126. SUMMARY: verdicts of
+  2026-12-09 early morning (#511, #512, #515-#521: W125 and W126 fail as the first two re-tests; tally-9 wording with post hoc
+  labels, equity IR about 0.22 / 0.21; gate-power-3; demography-xc-1 stopped; ideas-hunt-4's two candidates at step 1; runner
+  health), What we know now, Still open. INDEX: ten rows (370; labels-3 and trilemma-shock-xc-1 had been missed). Guide counts.
+  Register re-run: 5,876 tries, N 1,761 / N_eff 798 / z 4.84 unchanged.
+  - For the lead: the register refuses the open `register-redact-2` branch (#507): its redacted rows do not check under
+    main's list ("does not match its own line"), so every register run on a full fetch fails until #507 merges or the branch
+    is excluded; summary-32 ran on a scratch clone without that ref.
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
