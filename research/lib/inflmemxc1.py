@@ -238,9 +238,19 @@ def to_date(m: int) -> date:
 # ------------------------------------------------------------------ data (needs the cache)
 
 
+def load_cpi(markets: Sequence[str]) -> Panel:  # pragma: no cover - needs the cache
+    """CPI by country (BIS long CPI through `long_macro_build.cpi`, up to CPI_LAST): the part of
+    `load` that reads no P8-origin file (bond-resource-1)."""
+    import long_macro_build as lmb
+
+    return {
+        c: {mi(d.year, d.month): v for d, v in lmb.cpi(c) if mi(d.year, d.month) <= CPI_LAST}
+        for c in markets
+    }
+
+
 def load() -> tuple[Panel, Panel, Panel, Panel]:  # pragma: no cover - needs the cache
     """(CPI by country, local monthly bond excess % by country, long yield, short rate)."""
-    import long_macro_build as lmb
     import long_x as lx
     import long_x_build as lxb
 
@@ -248,8 +258,8 @@ def load() -> tuple[Panel, Panel, Panel, Panel]:  # pragma: no cover - needs the
     ex: Panel = {}
     ly: Panel = {}
     sr: Panel = {}
+    cpi.update(load_cpi(WITH_US))
     for c in WITH_US:
-        cpi[c] = {mi(d.year, d.month): v for d, v in lmb.cpi(c) if mi(d.year, d.month) <= CPI_LAST}
         ys = lx.consecutive(lxb.p8v(f"IRLTLT01{c}M156N"))
         short = lxb.us_short() if c == "US" else lxb.short_rate(c)[0]
         s = {mi(d.year, d.month): v for d, v in short}
