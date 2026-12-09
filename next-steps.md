@@ -846,9 +846,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
     same per-market reading for the bond six.
 - DONE ideas-hunt-6 (branch ideas-hunt-6; `research/ideas-hunt-6.md`): daily and event-level doses. On the annual-IR yardstick a daily
   dose's N_eff counts unit-years, not days: power at IR 0.15 needs a country-dated dose across many markets (N_eff about 530 for 50%).
-  Two new by channel, both blocked until the lead rules: `fsr-tone-xc` (counting vs W105; a data lane over 30-35 central-bank hosts first)
-  and `flu-xc` (counting vs W30; international data terms unread, CoS item). Re-test designs for the lead: W31 mood via cloud cover,
-  W123 via GDELT tone, both on JKP daily. No card, no gate, counts unchanged.
+  Lead's ruling 2026-12-09: `fsr-tone-xc` counts under W105 (re-test rule); PARKED until a separate data lane (30-35 central-bank
+  hosts, about 2,000 PDFs) and a power guard against every earlier W105-mechanism gate. `flu-xc` PARKED until the CoS reads the
+  international surveillance database's terms (CoS item); counting call (new vs W30) at its step 1. Re-tests W31 via cloud cover and
+  W123 via GDELT: not queued (W31's F1 filter and W18's power; W123 already killed by R123). No card, no gate, counts unchanged.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
