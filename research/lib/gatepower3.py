@@ -508,6 +508,21 @@ def report() -> tuple[list[dict[str, Any]], list[tuple[str, str, str]]]:  # prag
     return out, skipped
 
 
+SIZE_FLAG = 0.10  # false-pass rate at r 0 from which a row's class is marked oversized
+
+
+def size_flagged(table: str, rows: Sequence[dict[str, Any]]) -> str:
+    """gp2.table_md with the size shown beside the class of rows whose r 0 rate >= SIZE_FLAG."""
+    lines = table.split("\n")
+    body = lines[2:]
+    for i, g in enumerate(rows):
+        if g["main"][0] >= SIZE_FLAG:
+            c = g["class"]
+            assert body[i].endswith(f"| {c} |"), body[i]
+            body[i] = body[i][: -len(f"{c} |")] + f"{c} (oversized: size {gp2.pct(g['main'][0])}%) |"
+    return "\n".join([*lines[:2], *body])
+
+
 def section_md(rows: Sequence[dict[str, Any]], skipped: Sequence[tuple[str, str, str]],
                prev: Sequence[dict[str, Any]]) -> str:  # fmt: skip
     """The appended section: table (gate-power-2's columns), summary, IR reading, not re-run."""
@@ -540,11 +555,18 @@ def section_md(rows: Sequence[dict[str, Any]], skipped: Sequence[tuple[str, str,
         "`research/lib/gatepower3.py`. `statistic`: DK / NW = the shared fit (gate-power-2's",
         "path); "
         "hc1 / nw0 = the gate's own HC1 OLS / own Newey-West wrapped (rule (d) not run for these,",
-        "card). IR at 1% is `-` where the DK periods are event numbers (no calendar span).",
+        "card). IR at 1% (post hoc, tally-4's yardstick) is `-` where the DK periods are event",
+        "numbers (no calendar span).",
         "",
         f"### Table ({n} gates; {nb} with the full rule (b), {n - nb} rule (a) only)",
         "",
-        gp2.table_md(rows),
+        size_flagged(gp2.table_md(rows), rows),
+        "",
+        f"Size caveat: a class marked `oversized` has a false-pass rate at r 0 of "
+        f"{gp2.pct(SIZE_FLAG)}% or more on the main rule, so its power columns overstate what "
+        "the gate could do (most are rule (a) rows whose own gate used a permutation or joint "
+        "null); W64's `realistic` is mostly this size (its rule (d), size 4.9%, gives 30.0% at "
+        "r 1%).",
         "",
         "Statistic per row: " + "; ".join(f"{g['gid']} {g['stat']}" for g in rows) + ".",
         "",
@@ -559,14 +581,18 @@ def section_md(rows: Sequence[dict[str, Any]], skipped: Sequence[tuple[str, str,
         f"- Large only ({len(cls['large only'])}): {', '.join(cls['large only']) or '-'}.",
         f"- Median main-rule power at r 1%: {gp2.pct(med)}% (with gate-power-2's rows, {len(both)} "
         f"gates: {gp2.pct(med_all)}%).",
-        "- Expected passes if every gate had the same true effect, this lane's rows: "
+        f"- Expected passes (sum of the main-rule power): if all {n} gates had a true effect of "
+        f"r 1%, about {exp[2]:.1f} would pass; with no effect at all, about {exp[0]:.1f} would "
+        "pass by chance (raised by the oversized rows). All r, this lane's rows: "
         + ", ".join(f"r {100 * r:g}%: {e:.1f}" for r, e in zip(gp2.R_GRID, exp, strict=True))
         + f"; with gate-power-2's rows ({len(both)} gates): "
         + ", ".join(f"r {100 * r:g}%: {e:.1f}" for r, e in zip(gp2.R_GRID, exp_all, strict=True))
         + ".",
-        f"- Observed among this lane's rows: {len(kop)} kill-only passes "
-        f"({', '.join(kop) or '-'}),",
-        "  all killed by their replication; zero real passes.",
+        f"- Observed: {len(kop)} of the {n} passed their own gate ({', '.join(kop) or '-'}, "
+        "kill-only passes) and all were then killed by their replication; zero real passes.",
+        f"  A rough comparison only (the gates' own rules are not the simulated main rule): "
+        f"{len(kop)} is nearer the {exp[0]:.1f} expected with no effect than the {exp[2]:.1f} "
+        "expected if every gate had an r 1% effect.",
         "",
         "### Post hoc: power at an annual IR (tally-4's yardstick, not on the card's classes)",
         "",

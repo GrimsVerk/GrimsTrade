@@ -102,3 +102,11 @@ def test_section_lists_every_skipped_gate() -> None:
     assert "| W121 | partisan-xc-1 | why |" in md
     assert "| R106 | 26.0 | 71.0 | - |" in md
     assert "/Users/" not in md and str(Path.home()) not in md
+
+
+def test_size_flag_marks_oversized_classes_only() -> None:
+    table = "| Gate | class |\n|---|---|\n| A | realistic |\n| B | moderate |"
+    rows = [{"main": [0.287], "class": "realistic"}, {"main": [0.03], "class": "moderate"}]
+    out = g3.size_flagged(table, rows).split("\n")
+    assert out[2] == "| A | realistic (oversized: size 28.7%) |"
+    assert out[3] == "| B | moderate |"

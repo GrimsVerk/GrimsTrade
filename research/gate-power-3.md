@@ -1,4 +1,4 @@
-# gate-power-3: 20 more gates in the power table; the new rows look like gate-power-2's (median 36% power at r 1%, most "moderate" or "large only"), and R106, the gate the re-test rule leans on, has 52% at r 1% and about 71% at IR 0.30 (simulated upper bound, against the analytic 0.89)
+# gate-power-3: 20 more gates in the power table; the new rows look like gate-power-2's (median 36% power at r 1%, most "moderate" or "large only"), and R106, the gate the re-test rule leans on, has 52% at r 1% and about 71% at IR 0.30 (post hoc; simulated upper bound, against the analytic 0.89)
 
 **Verdict, plainly:** the gates gate-power-2 could not re-run were no stronger than the ones it
 did. Of 20 new rows, 4 could have passed an effect of realistic size on the card's reading, and two
@@ -73,9 +73,12 @@ bars (P0) were not needed for any gate run here. Per-draw summaries in the local
 
 - **Classes (this lane's 20)**: realistic 4 (R106, W64, W123, R123), moderate 7, large only 9.
   Median main-rule power at r 1%: **36%** (gate-power-2's 83: 46%; all 103: 42%).
-- **Expected passes** if every one of the 20 had the same effect: r 0: 1.5, r 1%: 8.4, r 4%: 14.7.
-  Observed: 3 kill-only passes (W114, W117, W123), each killed by its replication; no real pass.
-  Over all 103 rows: 5.6 at r 0, 47.0 at r 1%.
+- **Expected passes** (sum of the main-rule power): if all 20 gates had a true effect of r 1%,
+  about 8.4 would pass (14.7 at r 4%); with no effect at all, about 1.5 would pass by chance
+  (raised by the oversized rule (a) rows). Observed: 3 passed their own gate (W114, W117, W123,
+  kill-only passes), each then killed by its replication; no real pass. A rough comparison only
+  (the gates' own rules are not the simulated main rule): 3 is nearer the 1.5 of no effect than the
+  8.4 of an r 1% effect everywhere. Over all 103 rows: 5.6 at r 0, 47.0 at r 1%.
 - **Post hoc, IR yardstick** (gate-power-2's table; not on the card's classes): at IR 0.15 no new
   row reaches 50% (median 24% over the 13 rows with a calendar span); at IR 0.30, 2 of 12
   (W64, R106).
