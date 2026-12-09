@@ -110,13 +110,15 @@ pooled IR of 0.30, and about 1-in-100 at a realistic live 0.15.
 
 ## 2b. Card amendment: the direct Sharpe of the implied portfolio (post hoc to the first recompute)
 
-The lead's clarification of R1 (now a dated note under R1 in `docs/DECISIONS.md`): the pooled IR is
-the per-period Sharpe of the tradable portfolio the statistic implies (equal weight per period);
+The lead's clarification of R1 (confirmed by the CoS 23:20 UTC; a dated note under R1 in
+`docs/DECISIONS.md`): the pooled IR is the per-year (annualised) Sharpe of the tradable portfolio
+the statistic implies (equal weight per period), whatever the sampling frequency;
 where period sizes are uneven, mean t / sqrt(T) and that Sharpe differ, and the guard takes the
 lower of the two powers. Amendment pushed before any direct number (60d48378). On the same draws:
 per period P_t = sum x~ (y + beta w) / sum |x~| (x~ the dose residualised on the design's controls
 and dummies, predicted side; single series: x~ (y + beta w)); direct IR(r) = mean over draws of
-Sharpe(P(r)) - Sharpe(P(0)), annualised by periods per year. Rules (a) / (b) unchanged.
+Sharpe(P(r)) - Sharpe(P(0)), annualised by periods per year (so a per-year IR, as R1 means it;
+the mean-t IR is per year too: mean t / sqrt(years)). Rules (a) / (b) unchanged.
 
 | all 67 rows | pooled IR | (a) bar: mean-t / direct / **lower** (expected, lower) | (b) own c: mean-t / direct / **lower** (expected, lower) |
 |---|---:|---|---|

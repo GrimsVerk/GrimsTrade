@@ -860,7 +860,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   country-risk stops hold. SUMMARY power bullet: result plus the short-panel DK t sentence (R1 (d)).
   Follow-ups: lead's call whether to re-state W125 / W126 guards and whether CX1 runs; pooled rows for the 10
   code-gate-refused rows when their draws come back; finer r grid for W41 / W40 / W18; R1's synthetic floor
-  (`powercalib1.design_power`, on main) beside c_own; the lead reports the R1 note to the CoS.
+  (`powercalib1.design_power`, on main) beside c_own. The R1 note (per-year Sharpe, uneven designs) is CoS-confirmed (23:20 UTC).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
