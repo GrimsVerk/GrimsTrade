@@ -38,6 +38,7 @@ Stdlib only; reads git objects, runs no backtest. Writes nothing but the two reg
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import math
@@ -208,9 +209,37 @@ def census(per_branch: dict[str, Counter[str]]) -> list[Try]:
     return [t for t in found if t is not None]
 
 
+# Rows the register keeps redacted, by their id (never their text): `ledger.REDACTED_KEYS`.
+REDACTIONS = {r.row: r for r in ledger.REDACTED_KEYS}
+REDACTED_TAIL = ("-", "-", "-")  # Return, MaxDD, Turnover/yr of a redacted row's line
+
+
+def redact(t: Try) -> Try:
+    """`t` as the register keeps it. A row listed in `ledger.REDACTED_KEYS` (by its id) keeps its
+    id, time, idea, kind, period, dates and Sharpe; its Variant becomes the opaque id the record
+    uses for the same key, and its line is rebuilt from those eleven cells (the last three `-`),
+    so no cell of the old text is left. Any other row, or one already redacted, is unchanged.
+    Raises RegisterError if the listed key or the redacted line's hash does not match: the list
+    and the row must agree, never a guess."""
+    r = REDACTIONS.get(t.id)
+    if r is None or t.variant == r.id:
+        return t
+    key = ledger.register_key_variant(t.line, t.variant)
+    if hashlib.sha256(key.encode()).hexdigest() != r.key:
+        raise RegisterError(f"register row {t.id}: its key does not match the redaction list")
+    sharpe_cell = cells(t.line)[7]
+    row = [t.time, t.idea, r.id, t.kind, t.period, t.start, t.end, sharpe_cell, *REDACTED_TAIL]
+    line = "| " + " | ".join(row) + " |"
+    new = Try(t.id, line, t.time, t.idea, r.id, t.kind, t.period, t.start, t.end, t.sharpe)
+    if hashlib.sha256(new.to_json().encode()).hexdigest() != r.redacted:
+        raise RegisterError(f"register row {t.id}: redacted line does not match the list's hash")
+    return new
+
+
 def read_register(text: str, where: str) -> list[Try]:
     """A register file's tries. Raises RegisterError on a line that is not a try or whose id
-    does not match its line: the register is generated, a hand edit must not pass silently."""
+    does not match its line: the register is generated, a hand edit must not pass silently. A
+    redacted row (`redact`) keeps its old id, so it is checked against the list's hash of it."""
     out = []
     for n, raw in enumerate(text.splitlines(), 1):
         if not raw.strip():
@@ -222,6 +251,11 @@ def read_register(text: str, where: str) -> list[Try]:
         except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
             raise RegisterError(f"{where}:{n}: not a register line ({e})") from e
         t = parse(line, occurrence)
+        r = REDACTIONS.get(ident)
+        if t is not None and r is not None and t.variant == r.id:
+            t = dataclasses.replace(t, id=ident)
+            if hashlib.sha256(raw.strip().encode()).hexdigest() != r.redacted:
+                raise RegisterError(f"{where}:{n}: redacted row does not match the list's hash")
         if t is None or t.id != ident or occurrence < 1 or t.to_json() != raw.strip():
             raise RegisterError(f"{where}:{n}: does not match its own line (edited by hand?)")
         out.append(t)
@@ -766,7 +800,7 @@ def regenerate(repo: Path) -> Summary:
         text = _show(repo, ref, REGISTER.as_posix())
         if text:
             old.append(read_register(text, f"{ref}:{REGISTER.as_posix()}"))
-    tries = merge(*old, census(per_branch))
+    tries = [redact(t) for t in merge(*old, census(per_branch))]
     ignored = frozenset(t.id for t in distinct(tries)[1])
     measured = read_measured(repo, {t.id for t in tries}, ignored)
     logged = logged_shapes(repo, tries)

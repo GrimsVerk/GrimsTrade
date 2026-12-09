@@ -6,7 +6,7 @@ Paper-trading agent: real market data, fake money, honest forward-test ledger
 
 - Fake money only. Never connect a real-money broker or add code that could.
 - The daily runner (`grimstrade.run_daily`, `.github/workflows/daily.yml`) is plain Python: never put an LLM (`claude -p`, Agent SDK) in it.
-- Never rewrite lines in `ledger/` or rows in `data/bars/` on the `paper-trail` branch. Append only.
+- Never rewrite lines in `ledger/` or rows in `data/bars/` on the `paper-trail` branch. Append only. (One sanctioned exception, applied by the runner itself: the privacy ids of 2026-12-08 and the keys listed in `ledger.REDACTED_KEYS`, `docs/DECISIONS.md`.)
 - No look-ahead: strategies get only bars closed before the decision; fills are at the next open (rules in `docs/DESIGN.md`).
 - Every strategy you try gets a line in `ledger/tries.jsonl` (`grimstrade.ledger.register_try`), even if it dies.
 - Never list, open or print anything under `<cache root>/private-ledger/` (the desktop's private ledger: private data source P2's rows and numbers its prices can be recalculated from). Plain code only (`docs/data-sources.md`).

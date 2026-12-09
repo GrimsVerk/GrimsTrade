@@ -2,6 +2,38 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-08 (lane `register-redact-1`, extends the entry below; owner privacy rule): **research
+  keys that name a source made private later are redacted by hash, in the record and in the
+  register.** A list in code, `ledger.REDACTED_KEYS`, holds per key only hashes: the SHA-256 of the
+  variant as the record keys it, the register row id, the SHA-256 of the redacted register line,
+  and a stage. A listed key gets the video-link id rule (`src-` + 12 hex of that SHA-256). The record
+  (`paper-trail`) replaces it in the same runner migration and corrections line as the video links;
+  `ledger.check_append_only` accepts a child that starts with the redaction of its parent through
+  stage k (stages 0..k all applied, each in full; stage 0 = the video links), so the video step and
+  a later listed step each pass, and nothing else does. The generated register
+  (`research/register/tries.jsonl`) keeps the row's id and order and replaces its text at
+  regeneration (`register.redact`: Variant = the id, line rebuilt from the row's own fields, last
+  three cells `-`); `register.read_register` checks a redacted row against the listed hash, so a
+  hand edit still fails. A branch or an old register that still shows the text maps to the same id
+  in both places: no second key, N, N_eff and the pick bar unchanged. The map old text -> id is
+  private (chief-of-staff). Unsalted ids, as below. Adding a key later: a new entry with the next
+  stage, the register regenerated, dry runs as in `research/register-redact-1.md`.
+- 2026-12-08 (CoS ruling 17:40 UTC, owner privacy rule; lane `trail-privacy-1`): **one sanctioned
+  non-append on `paper-trail`.** Eight keys in `ledger/research_tries.jsonl` were a personal detail
+  (owner privacy rule). Main's tree was cleaned earlier; the record branch's current tree is
+  cleaned once now, its history is left as it is. Privacy outranks append-only here, once. **How:**
+  the daily run (`run_daily.privacy_migration`, before it writes anything) replaces every recorded
+  research variant that holds a video link (`ledger.VIDEO_LINK`, a generic host pattern) by
+  `src-` + the first 12 hex digits of the SHA-256 of the variant as recorded, changes no other
+  byte, and logs one line (`kind` `privacy-ids`: time, file, count, rule, code commit) in
+  `ledger/corrections.jsonl`. It is idempotent: the next run finds nothing and writes nothing.
+  `ledger.check_append_only` accepts, for that file only, a child that starts with exactly that
+  redaction of its parent; any other change is still refused. The ids are not main's: main's
+  cleaned keys need a private list to compute, and reusing them would merge each old key into
+  main's (N would fall by 8); the sha ids keep every try a distinct key, so N, N_eff and the pick
+  bar do not move. Visible research rows that hold a link are keyed by the same id, so the old
+  text is never written back. The map old key -> id is private (chief-of-staff). Record:
+  `research/trail-privacy-1.md`.
 - 2026-12-09 (private-publish-4, CoS ruling 2026-12-08 23:50 UTC; runner change, private mode
   only; supersedes #499 and #483, which it contains; private mode stays off until the CoS passes
   the go and the owner decides): **in private mode a book that reads or holds a P2-priced

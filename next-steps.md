@@ -45,9 +45,12 @@ the owner", "owner: keep or reverse", "reversible by the owner") are agent items
    Requests, untick "Automatically delete head branches". Why: the tries register counts lane
    branches, and until the setting is off the lead re-pushes every merged lane branch (Night
    lead 2026-11-24/25, "Repo setting"). Checked 2026-12-07: still on.
-2. Private-mode secrets (data-exit-1, merged as #430; data-exit-2; private-publish-3, PR #499).
-   **Only when the lead says so** (after the private-mode PRs are merged and the CoS has passed the
-   go). The free market-data account and its key already exist (the key files are on the desktop;
+2. Private-mode secrets (data-exit-1, merged as #430; data-exit-2; private-publish-3 and -4,
+   PR #502, which supersedes #499). **Only when the lead says so** (after the private-mode PRs are
+   merged and the CoS has passed the go). **First, your decision: is it worth it?** With the
+   private feed on, the public sees for every ETF book (all books but the two coin books) only
+   that a decision was fixed each day, nothing about what it was or how it did; the full trail is
+   private (research/private-publish-4.md, "What this means, plainly"). The free market-data account and its key already exist (the key files are on the desktop;
    the private registry says which account). In GrimsVerk/GrimsTrade, Settings > Secrets and
    variables > Actions, three repository secrets:
    `MARKETDATA_API_KEY` = `<key id>:<secret key>` of that existing key (joined by one colon, no
@@ -847,7 +850,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 private-publish-4: CoS ruling 23:50 UTC: P2-priced books publish commitment lines only in private mode (no labels, no performance cells); coin-only books unchanged; P2/coin split from the price source a book reads; no LP/scipy at runtime (LP only as a CI test); supersedes #499 and #483; branch private-publish-4
+- DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
+  folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
+  or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
+  open daily proxy (Treasury 20y par bond; fidelity to TLT not measured: the only ETF data held is frozen for
+  reproduction), and no book is TLT-only, so private mode with P2 stays the route; today's mode is not a
+  lasting option. Optional later: a lagged "open shadow" book set on Ken French + Treasury data, sketched in
+  `research/open-shadow-sketch.md` (no card, no code). No gate, one note row.
+  - Browser items for the CoS (Tier 2): (1) a central bank's daily gold series and its terms (could give GLD an
+    open proxy), (2) QQQ issuer's terms page; optional (3) the listing exchange's and index provider's terms.
+    Names and URLs in the private notes.
+
+- DONE 2026-12-09 private-publish-4 (PR #502, supersedes #499 and #483, which it contains; runner change, private mode only, stays off): CoS ruling 23:50 UTC built. In private mode every book that reads or holds a P2-priced instrument (all ETF books, the ETF yardsticks included) publishes commitment lines only: no label, no performance figure, no band, no dash. The coin books (`buy_hold_btc`, `crypto_mean_reversion`) keep labels and monthly whole-percent returns (frozen cells). The split is measured from what each book's code touches (`grimstrade.pricesource`: read-logging history, audit hook, second run without the ETFs, holding counts; sticky), not a list and not `rulekind`. No LP, scipy or numpy at run time (no runtime dependency at all); the LP is a CI test showing the public set bounds no P2 return beyond the prior, and a record with an independent ETF walk after the switch gives byte-identical public files (hashes aside). Public mode byte-identical to main (two dry runs). Follow-ups: an inverting review of this design; forward-registry item 7 (P2-scored forward rules may still publish whole-percent figures) is for the CoS; the owner decides whether the thin public ETF trail is worth switching on (item 2 of "Needs the owner's hands"). Record `research/private-publish-4.md`.
 - DONE 2026-12-08 private-publish-3 inverting review 2 (PR #499; research/private-publish-3.md, "Inverting review 2"): **NOT READY for the secrets**. Fixed on the branch: the quarter that straddles the switch is never published (it pinned a P2 return to 0.03-0.21 points in about 2% of switch quarters; the runner treated the public pre-switch months as unknown), and a cell already on the page keeps its text (revisions, reopen failures and closed books could publish a second version). Open, for the CoS: (a) labels plus quarterly bands reach 0.17 points (1 of 300 idealised two-year records, month-end labels only; the runner's LP has no labels): options are label half-spaces in the LP, labels only at quarter ends, or no labels for books whose label compares a P2 price with anything but itself; (b) a withheld cell's dash names the withheld band (0.54 points; all 4 withheld cells in 2,400 quarters had one cutting band): proposed keyed decoys (withhold each P2 cell also with about 2% probability from a coin keyed by the salt secret); (c) `rulekind` calls a rule of many clean comparisons discrete (strict xfail tests). Public mode byte-identical to main (two dry runs).
 - DONE private-publish-3 (2026-12-08, PR #499, supersedes #483 which it contains; runner change, private
   mode only; private mode stays off until the CoS passes the go): CoS rulings 22:32 UTC. (1) LP leak test
@@ -910,6 +924,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   W-new), lead's call: new mechanism (daily news-tone price pressure), +1 mechanism, +1 gate. Replication not commissioned.
   - DEEPER: replication on 1936-1963 (new card: lower floor or weekly pooling fixed first); 1880-1922 if a daily index exists.
   - DEEPER: non-linear past-return control check (card first).
+- DONE register-redact-1 (runner + register tooling, PR #501, on top of #485; `research/register-redact-1.md`,
+  DECISIONS 2026-12-08): a hash-only list `ledger.REDACTED_KEYS` gives a now-private research key #485's opaque
+  id (`src-` + 12 hex) in the generated register (row kept by id, text replaced at regeneration) and in
+  `paper-trail`'s research record (same runner migration, stage 1; append-only check accepts stages 0..k in
+  full). Register regenerated: one row changed, BAR.md identical, N 1,761 / N_eff 798 / z 4.84; guard test
+  passes. The text had NOT reached `paper-trail` (tip afa9f9a2) but the next run with main's code writes it;
+  this code's first run then replaces it (chain dry run: 8, then 1, then 0). Private map in the private dir
+  (`register-redact-1-map.toml`).
+  - Merge #485 first (after a daily run), then #501, per the CoS runner rule; check the next run logs
+    "1 keys replaced" (or 9 if both land before one run), then nothing.
+  - Do not revert #501 after that run without keeping `STAGES`/`REDACTED_KEYS`/`grew`.
+  - Lead's call: the 8 older guard hits in `paper-trail`'s research record and 61 pre-guard register rows on
+    main (other patterns) could be listed the same way (next stage).
 - DONE fix-cache-picks-2 (PR on branch fix-cache-picks-2): tests/test_cache_picks.py green again after #476 and
   #461. lendstd1.py reads DW3_JKP_PIN and FRENCH_PIN, sentimenteu1.py reads DATA_LONG4_FRENCH_PIN (each literal
   was exactly that pin). Re-runs: W115 dry and real files and W114 (SE1) real file reproduce byte for byte.
@@ -971,6 +998,18 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   223 releases 2006-2024, 7 months without one). **W114 survives**: b -0.43 % a month per SD, DK t -4.72, joint-null
   percentile 0.5% (W114 0.4%), rule (b) does not act; today's dose on the same rows t -4.85. Revisions and real-time
   seasonal factors do not drive the pass. Counts unchanged; one note row. Moot (R114 #480 killed W114, R117 #491 killed W117): neither revives nor strengthens W114.
+
+
+- DONE trail-privacy-1 (runner, PR #485; `research/trail-privacy-1.md`, DECISIONS 2026-12-08): one-off privacy
+  migration of `paper-trail`'s `ledger/research_tries.jsonl`, applied by the daily run itself on its first run
+  after the merge: 8 keys replaced by opaque ids (`src-` + 12 hex of sha256), one `privacy-ids` line in
+  `ledger/corrections.jsonl`, idempotent; history untouched; `check_append_only` accepts exactly that change.
+  Dry runs: N 5,898 / scoreboard N 5,910 / register N 1,761 / N_eff 798.104 / bar z 4.8353 identical before
+  and after; A/B daily dry run identical but for the migration. Map old -> id is in the private
+  dir (`<private_dir>/trail-privacy-1-map.toml`, 8 entries). Other ledgers: 0 hits.
+  - After the merge (CoS runner rule 4): check that the next daily run logs "8 keys replaced" once, then 0.
+  - Do not revert this PR after that run without keeping the `check_append_only` exception (the runner would
+    refuse the record).
 - DONE p1-joint-null-1 (DEEPER methods, PR #456; `research/p1-joint-null-1.md`; kill-only robustness of #399 / #415):
   the P1 insurance timing verdicts re-tested against two nulls that draw all countries / sector groups jointly
   (JBB: one shared calendar-month block path per era; JAR1: AR(1) with correlated same-month innovations;
