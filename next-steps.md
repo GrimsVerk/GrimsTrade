@@ -3506,6 +3506,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - [folded: summary-33] DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Family readings WITHHELD under p8-exit-1 5.1 (they read W50 / joint-five draws); a reading computed earlier on the branch was withdrawn. Every number traced to R117 / W115 / R114 inputs and draws (file list in the record). No gate, no count change.
   - After the p8-exit-1 rebuild of the tallies (without W50 / W53-W56): re-read the equity readings with this lane's R117 / W115 draws (cache `tally-calendar-adapters/`); tally-10-joint too when it resumes.
 
+- DONE 2026-12-09 held-rows-rebuild-1 (record `research/held-rows-rebuild-1.md`; card first): W82, W83 and W90 rebuilt as new labelled power rows on open Philadelphia Fed real-time doses (gate-power-2's method unchanged), outside every aggregate; the recorded rows stay held. Rule (b) / (a) power at r 1%: W90-rb 50.8% (held 50.0%), W83-rb 41.0% (held 53.3%; open vintages start 1962-11, 753 rows instead of 1,020), W82-rb 21.8% rule (a) (held 24.9%; known-family rule (b) 14.0%). No aggregate, verdict or count change. The other 11 held rows: no open copy on disk; routes listed in the record, section 3.
+  - WIDER: Board G.19 release archive for W51 (save and read a real robots.txt of the Board's site first; the saved copy is a 404 page); Dallas Fed `<country>unemp.xls` for W73 / R73 (check coverage past 2013-06 first); BEA rebuilt rows when fetch-list item 3 lands.
+  - LEAD: whether rebuilt rows ever enter an aggregate (kept out per gate-power-cure-1 ruling 1).
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
