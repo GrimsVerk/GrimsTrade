@@ -1,4 +1,4 @@
-# invest-rate-xc-1: a high investment rate came before slightly lower equity returns in 16 countries, 1880-2020, but far too weakly to pass; IX1 (W-new, lead assigns) fails, W48's mechanism stays dead
+# invest-rate-xc-1: a high investment rate came before slightly lower equity returns in 16 countries, 1880-2020, but far too weakly to pass; IX1 (W125) fails, W48's mechanism stays dead
 
 **Verdict: FAIL (dead).** The predicted sign holds (b < 0), but DK t is -1.31, the calendar rank
 5 of 41 and the shared-phase percentile 17.2%: three of the six kill-only conditions are missed.
@@ -39,6 +39,10 @@ and its mean. Outcome ln(1 + eq_tr) - ln(1 + bill_rate) of year t+2 (the first f
 the dose is published). Controls of t+1: own excess return, its 3-year sum, eq_dp. Country and
 year effects, pooled OLS, Driscoll-Kraay t by year, 2 lags. Predicted b < 0. Rule (b) out of
 scope (annual panel with year effects).
+
+Data: Jorda-Schularick-Taylor Macrohistory Database R6 (CC BY-NC-SA 4.0; Jorda, Schularick and
+Taylor 2017, "Macrofinancial History and the New Business Cycle Facts", NBER Macroeconomics
+Annual 31), read from the cache; never committed; statistics only.
 
 ## Results
 
@@ -109,11 +113,10 @@ after the run (dated addendum); the comparison values were on it before.
 
 ## Counting
 
-**W-new (lead assigns): +1 gate under W48's mechanism, no new mechanism.** Gate label IX1. One
-`note` row in `research/tries.md` ("IX1 (W-new, lead assigns; ...", so the id reads in
-ledger-consistency-2's label-plus-parenthesis format once the lead puts the number in place of
-`W-new`). One gate row in `research/gate-null.md` (first cell "W-new (lead assigns)"); no count
-section.
+**W125 (card label W-new; number given by the lead): +1 gate under W48's mechanism, no new
+mechanism.** Gate label IX1. One `note` row in `research/tries.md` ("IX1 (W125, ...", so the id
+reads in ledger-consistency-2's label-plus-parenthesis format). One gate row in
+`research/gate-null.md` (first cell "W125"); no count section.
 
 ## Follow-ups
 

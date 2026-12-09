@@ -129,7 +129,7 @@ def run(jst: Mapping[str, Panel]) -> str:  # pragma: no cover - needs the cache
         else "FAIL (dead): missed " + ", ".join(miss)
     )
     lines = [
-        "# invest-rate-xc-1 results: IX1 (W-new, lead assigns), JST investment rate, 16 countries",
+        "# invest-rate-xc-1 results: IX1 (W125), JST investment rate, 16 countries",
         "",
         "Card `research/cards/invest-rate-xc-1.md` (pushed before any outcome number). Statistics "
         "only; JST R6 (CC BY-NC-SA 4.0; Jorda, Schularick and Taylor 2017).",

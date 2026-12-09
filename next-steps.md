@@ -842,11 +842,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
   0.89 (twice impossible). Follow-ups for the lead: re-open only by a new-mechanism counting call; guards built on
   gate-power-2 alone miss R106 (no row there); invest-rate-xc's card must list all of W48's earlier gates.
+- DONE summary-31 (PR #513, branch summary-31): recount with ledgerconsistency1.py = 148 mechanisms / 30 tested / 128 gates /
+  ten kill-only passes, all ten killed (W123 new, killed by R123); matches the brief, no difference. gate-null.md: "Count
+  after summary-31" (bar 0.10/148 = 0.00068, z 3.20) and verdict rows for W123, R123. SUMMARY: verdicts of 2026-12-09
+  (W123/R123, gate-power-2, tally-7/8 with the equity IR as headline, re-test rule, ETF open-source finding); INDEX rows
+  for ten records (its header counts were one row behind since summary-30: corrected to 360); guide counts; register
+  re-run 5,865 tries, N 1,761 / N_eff 798 / z 4.84 unchanged; #514 (trilemma-shock-xc-1, stopped, no statistic) folded.
+  - For the lead: the re-test rule (CoS-confirmed) is in SUMMARY and gate-null.md but not in docs/DECISIONS.md; add it
+    there if it should bind cards. The audit still lists W117's frozen "EI1 (...)" tries row as unparsed (by design).
 - DONE invest-rate-xc-1 (PR #512; `research/invest-rate-xc-1.md`): Cochrane (1991) investment-return link on the
   JST panel (16 countries, 1,585 rows, 1880-2020; trailing-demeaned iy, outcome year t+2, country and year effects,
   DK t). Power guard passed on the card before any number (0.83 at IR 0.30 vs W48's best 18.8%). FAIL: b < 0 but
-  t -1.31, calendar rank 5 of 41, shared-phase percentile 17. +1 gate under W48's mechanism (gate id W-new: the
-  lead puts the number in place of `W-new` in the tries row and the gate-null row). No follow-ups; do not redo.
+  t -1.31, calendar rank 5 of 41, shared-phase percentile 17. +1 gate under W48's mechanism: gate W125 (card label W-new; number given by
+  the lead). No follow-ups; do not redo.
 - DONE ideas-triage-3 (branch ideas-triage-3; `research/ideas-triage-3.md`): no ready candidate with a new
   mechanism. Seven ready ones, all under earlier (dead) mechanisms, if the lead accepts a changed condition 3
   (re-test a dead mechanism only when power at IR 0.3 is well above its earlier gates', per gate-power-2):
