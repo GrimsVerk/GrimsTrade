@@ -1,0 +1,62 @@
+{
+ "W121": {
+  "lane": "partisan-xc-1",
+  "t": 0.52,
+  "sign": 1,
+  "note": "two-way design (country and month effects)"
+ },
+ "W125": {
+  "lane": "invest-rate-xc-1",
+  "t": -1.31,
+  "sign": -1,
+  "note": "two-way design (country and year effects); card analytic power 0.83 at IR 0.30"
+ },
+ "W126": {
+  "lane": "policy-rate-xc-1",
+  "t": -2.07,
+  "sign": -1,
+  "note": "two-way design (country and month effects); card analytic power 0.759 at IR 0.30"
+ },
+ "W127": {
+  "lane": "turnover-xc-2",
+  "t": -1.4,
+  "sign": -1,
+  "note": "two-way design (market and year effects); card analytic power 0.536 at IR 0.30 on the card's rows"
+ },
+ "W128": {
+  "lane": "top-share-xc-2",
+  "t": 0.19,
+  "sign": -1,
+  "note": "two-way design (country and year effects)"
+ },
+ "W115": {
+  "lane": "lending-standards-1",
+  "t": -1.31,
+  "sign": -1,
+  "note": "market intercepts and market-specific control slopes, dose rescaled per market on each calendar's rows (own fit, lendstd1.fit)"
+ },
+ "W19": {
+  "lane": "wide-9",
+  "t": -0.92,
+  "sign": 1,
+  "note": "own Newey-West fit on monthly ENSO points (wide9_enso.fit)"
+ },
+ "W31": {
+  "lane": "wide-20",
+  "t": -0.59,
+  "sign": -1,
+  "note": "own HC1 event fit on daily returns (wide20_events.ols_hc1)"
+ },
+ "W37": {
+  "lane": "wide-23",
+  "t": 0.68,
+  "sign": -1,
+  "note": "own Newey-West event design (wide23_events.ols_nw)"
+ },
+ "weather-2": {
+  "lane": "weather-2",
+  "t": -0.68,
+  "sign": 1,
+  "note": "own HC1 fit (wide10_events.ols_hc1)"
+ }
+}

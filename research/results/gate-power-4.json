@@ -1,0 +1,823 @@
+{
+ "gates": [
+  {
+   "ok": true,
+   "lane": "partisan-xc-1",
+   "t": 0.5199784240158013,
+   "sign": 1,
+   "n": 9225,
+   "T": 564,
+   "M": 18,
+   "lags": 12,
+   "K": 40,
+   "shifts": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103
+   ],
+   "n_eff": 195.20640578503068,
+   "note": "ok",
+   "stat": "DK, two-way (row adapter)",
+   "demeaned": false,
+   "placebo_gap": 4.440892098500626e-15,
+   "pmin": 23712,
+   "pmax": 24275,
+   "gid": "W121",
+   "need": 2,
+   "main_rule": "b",
+   "a": [
+    0.026,
+    0.706,
+    0.947,
+    1.0,
+    1.0
+   ],
+   "b": [
+    0.026,
+    0.661,
+    0.915,
+    0.986,
+    0.998
+   ],
+   "bar_family": [
+    0.002,
+    0.308,
+    0.688,
+    0.973,
+    1.0
+   ],
+   "bar_pick": [
+    0.0,
+    0.032,
+    0.192,
+    0.673,
+    0.988
+   ],
+   "d": [
+    0.016,
+    0.577,
+    0.862,
+    0.981,
+    0.998
+   ],
+   "class": "realistic",
+   "r50": 0.0037322834645669295,
+   "r80": 0.007736220472440945,
+   "years": 47.0,
+   "ir": [
+    -0.0,
+    0.3875430980890451,
+    0.549450974112962,
+    0.7809954522119884,
+    1.1159402037895856
+   ],
+   "main": [
+    0.026,
+    0.661,
+    0.915,
+    0.986,
+    0.998
+   ],
+   "ir_power": {
+    "0.15": 0.2717791158445933,
+    "0.3": 0.5175582316891866,
+    "0.5": 0.8374216404220083
+   },
+   "record_note": "two-way design (country and month effects)"
+  },
+  {
+   "ok": true,
+   "lane": "invest-rate-xc-1",
+   "t": -1.3051166238471559,
+   "sign": -1,
+   "n": 1585,
+   "T": 125,
+   "M": 16,
+   "lags": 2,
+   "K": 40,
+   "shifts": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "n_eff": 329.896825302343,
+   "note": "ok",
+   "stat": "DK, two-way (row adapter)",
+   "demeaned": false,
+   "placebo_gap": 7.771561172376096e-14,
+   "pmin": 1880,
+   "pmax": 2020,
+   "gid": "W125",
+   "need": 2,
+   "main_rule": "b",
+   "a": [
+    0.097,
+    0.68,
+    0.899,
+    0.993,
+    1.0
+   ],
+   "b": [
+    0.076,
+    0.608,
+    0.835,
+    0.974,
+    1.0
+   ],
+   "bar_family": [
+    0.014,
+    0.378,
+    0.658,
+    0.934,
+    1.0
+   ],
+   "bar_pick": [
+    0.0,
+    0.097,
+    0.292,
+    0.667,
+    0.976
+   ],
+   "d": [
+    0.034,
+    0.491,
+    0.75,
+    0.964,
+    1.0
+   ],
+   "class": "realistic",
+   "r50": 0.0039849624060150374,
+   "r80": 0.009229074889867843,
+   "years": 141.0,
+   "ir": [
+    -0.0,
+    0.23208104891754913,
+    0.32903994169857703,
+    0.46770086899482693,
+    0.6682832807546043
+   ],
+   "main": [
+    0.076,
+    0.608,
+    0.835,
+    0.974,
+    1.0
+   ],
+   "ir_power": {
+    "0.15": 0.41984539527115955,
+    "0.3": 0.767011736350326,
+    "0.5": 0.9781866951282859
+   },
+   "record_note": "two-way design (country and year effects); card analytic power 0.83 at IR 0.30"
+  },
+  {
+   "ok": true,
+   "lane": "policy-rate-xc-1",
+   "t": -2.0666543097698575,
+   "sign": -1,
+   "n": 17445,
+   "T": 357,
+   "M": 57,
+   "lags": 12,
+   "K": 36,
+   "shifts": [
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    49,
+    51,
+    53,
+    59,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103
+   ],
+   "n_eff": 1865.5343547092916,
+   "note": "ok",
+   "stat": "DK, two-way (row adapter)",
+   "demeaned": false,
+   "placebo_gap": 2.4424906541753444e-14,
+   "pmin": 23952,
+   "pmax": 24308,
+   "gid": "W126",
+   "need": 1,
+   "main_rule": "b",
+   "a": [
+    0.044,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "b": [
+    0.031,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bar_family": [
+    0.005,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bar_pick": [
+    0.0,
+    0.984,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "d": null,
+   "class": "realistic",
+   "r50": 0.0024200206398348814,
+   "r80": 0.003968008255933953,
+   "years": 29.75,
+   "ir": [
+    -0.0,
+    1.5179424558965096,
+    2.152108927116344,
+    3.059030493951098,
+    4.370953893713267
+   ],
+   "main": [
+    0.031,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ir_power": {
+    "0.15": 0.12675461799318016,
+    "0.3": 0.2225092359863603,
+    "0.5": 0.35018205997726715
+   },
+   "record_note": "two-way design (country and month effects); card analytic power 0.759 at IR 0.30"
+  },
+  {
+   "ok": true,
+   "lane": "turnover-xc-2",
+   "t": -1.3976536585426598,
+   "sign": -1,
+   "n": 1170,
+   "T": 23,
+   "M": 84,
+   "lags": 2,
+   "K": 20,
+   "shifts": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_eff": 616.9897269004443,
+   "note": "ok",
+   "stat": "DK, two-way (row adapter)",
+   "demeaned": false,
+   "placebo_gap": 8.770761894538737e-15,
+   "pmin": 1999,
+   "pmax": 2022,
+   "gid": "W127",
+   "need": 1,
+   "main_rule": "b",
+   "a": [
+    0.067,
+    0.587,
+    0.754,
+    0.905,
+    0.991
+   ],
+   "b": [
+    0.037,
+    0.38,
+    0.58,
+    0.779,
+    0.917
+   ],
+   "bar_family": [
+    0.009,
+    0.283,
+    0.521,
+    0.76,
+    0.941
+   ],
+   "bar_pick": [
+    0.0,
+    0.061,
+    0.2,
+    0.474,
+    0.767
+   ],
+   "d": [
+    0.018,
+    0.282,
+    0.481,
+    0.682,
+    0.846
+   ],
+   "class": "realistic",
+   "r50": 0.008,
+   "r80": 0.023043478260869568,
+   "years": 24.0,
+   "ir": [
+    -0.0,
+    0.4886908924933367,
+    0.6928563255147977,
+    0.9848333422958263,
+    1.4071978493442925
+   ],
+   "main": [
+    0.037,
+    0.38,
+    0.58,
+    0.779,
+    0.917
+   ],
+   "ir_power": {
+    "0.15": 0.14228127450359948,
+    "0.3": 0.24756254900719896,
+    "0.5": 0.3910783763336417
+   },
+   "record_note": "two-way design (market and year effects); card analytic power 0.536 at IR 0.30 on the card's rows"
+  },
+  {
+   "ok": true,
+   "lane": "top-share-xc-2",
+   "t": 0.19111109831269063,
+   "sign": -1,
+   "n": 801,
+   "T": 109,
+   "M": 62,
+   "lags": 2,
+   "K": 37,
+   "shifts": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    43
+   ],
+   "n_eff": 337.09346975635685,
+   "note": "3 calendar fits dropped (t off by > 0.01)",
+   "stat": "DK, two-way (row adapter)",
+   "demeaned": false,
+   "placebo_gap": 1.8276491431379327e-12,
+   "pmin": 1882,
+   "pmax": 2025,
+   "gid": "W128",
+   "need": 1,
+   "main_rule": "b",
+   "a": [
+    0.126,
+    0.447,
+    0.589,
+    0.803,
+    0.962
+   ],
+   "b": [
+    0.063,
+    0.278,
+    0.409,
+    0.616,
+    0.852
+   ],
+   "bar_family": [
+    0.021,
+    0.195,
+    0.331,
+    0.547,
+    0.834
+   ],
+   "bar_pick": [
+    0.0,
+    0.031,
+    0.083,
+    0.214,
+    0.5
+   ],
+   "d": [
+    0.027,
+    0.205,
+    0.331,
+    0.539,
+    0.81
+   ],
+   "class": "moderate",
+   "r50": 0.014396135265700483,
+   "r80": 0.03559322033898306,
+   "years": 144.0,
+   "ir": [
+    -0.0,
+    0.1384741594293856,
+    0.19632593681352986,
+    0.2790597724395005,
+    0.3987398626248125
+   ],
+   "main": [
+    0.063,
+    0.278,
+    0.409,
+    0.616,
+    0.852
+   ],
+   "ir_power": {
+    "0.15": 0.30409920011142666,
+    "0.3": 0.6572925299155932,
+    "0.5": NaN
+   },
+   "record_note": "two-way design (country and year effects)"
+  },
+  {
+   "ok": true,
+   "lane": "lending-standards-1",
+   "t": -1.314568069344831,
+   "sign": -1,
+   "n": 243,
+   "T": 142,
+   "M": 2,
+   "lags": 2,
+   "K": 40,
+   "shifts": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "n_eff": 37.23507205093753,
+   "note": "ok",
+   "stat": "DK, own design (market slopes, rescaled dose)",
+   "demeaned": false,
+   "placebo_gap": 2.1316282072803006e-14,
+   "pmin": 7961,
+   "pmax": 8102,
+   "gid": "W115",
+   "need": 2,
+   "main_rule": "b",
+   "a": [
+    0.068,
+    0.237,
+    0.354,
+    0.542,
+    0.798
+   ],
+   "b": [
+    0.052,
+    0.197,
+    0.299,
+    0.459,
+    0.734
+   ],
+   "bar_family": [
+    0.008,
+    0.06,
+    0.109,
+    0.222,
+    0.457
+   ],
+   "bar_pick": [
+    0.0,
+    0.004,
+    0.008,
+    0.033,
+    0.108
+   ],
+   "d": null,
+   "class": "large only",
+   "r50": 0.02298181818181818,
+   "r80": Infinity,
+   "years": 35.5,
+   "ir": [
+    -0.0,
+    0.18197207853282849,
+    0.25799643008543455,
+    0.3667188667905197,
+    0.5239932265682615
+   ],
+   "main": [
+    0.052,
+    0.197,
+    0.299,
+    0.459,
+    0.734
+   ],
+   "ir_power": {
+    "0.15": 0.17152383121279902,
+    "0.3": 0.3608140228457199,
+    "0.5": 0.6920469612745757
+   },
+   "record_note": "market intercepts and market-specific control slopes, dose rescaled per market on each calendar's rows (own fit, lendstd1.fit)"
+  }
+ ],
+ "rule_d_w123_r123": {
+  "W123": [
+   0.019,
+   0.86,
+   0.996,
+   1.0,
+   1.0
+  ],
+  "R123": [
+   0.016,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "not_run": [
+  [
+   "weather-2",
+   "weather-2",
+   "its outcome is a cached price file of the old price host, i.e. held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16); the adapter was built (own HC1, t reproduced) and draws run before this was applied, and no figure is reported"
+  ],
+  [
+   "W19",
+   "wide-9",
+   "its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16)"
+  ],
+  [
+   "W31",
+   "wide-20",
+   "its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16)"
+  ],
+  [
+   "W37",
+   "wide-23",
+   "its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16)"
+  ],
+  [
+   "seasonal-20y",
+   "survey-7",
+   "its outcome rows are the held price bars (P0, reproduction only); a power simulation uses them as the noise of new draws, which this lane does not count as a reproduction (left out, as the card did for W3 / W16)"
+  ],
+  [
+   "W3, W16",
+   "wide-6, wide-8",
+   "card: held price bars (P0), wide-6 rules OLS"
+  ],
+  [
+   "ann-1",
+   "ann-1",
+   "a two-sample Welch test of event windows: no dose column to plant on"
+  ],
+  [
+   "critical-slowing, W12",
+   "wide-6, wide-7",
+   "the record gives no regression t"
+  ],
+  [
+   "W13, W14, W15, W17, weather-1",
+   "wide-7, wide-8, wide-9, weather-1",
+   "the record gives no predicted side (no side to plant an effect on; not guessed)"
+  ],
+  [
+   "held rows",
+   "-",
+   "W48, W51, W63, W66, W73, R73, W78, W82, W83, W90, W96, W97, W102, R99: held-rows-rebuild-1 (#561) owns them"
+  ],
+  [
+   "R36, W50, W53-W55",
+   "-",
+   "withdrawn (P8-origin)"
+  ]
+ ],
+ "aggregate_this_lane": {
+  "n": 6,
+  "median": [
+   0.0445,
+   0.494,
+   0.7075,
+   0.8765000000000001,
+   0.9575
+  ],
+  "expected": [
+   0.285,
+   3.124,
+   4.038,
+   4.814,
+   5.501
+  ],
+  "classes": {
+   "realistic": 4,
+   "moderate": 1,
+   "large only": 1
+  },
+  "size_above_6": 2
+ },
+ "aggregate_with_gate_power_4": {
+  "n": 90,
+  "median": [
+   0.042,
+   0.28200000000000003,
+   0.4225,
+   0.6485000000000001,
+   0.891
+  ],
+  "expected": [
+   4.943,
+   30.877,
+   42.684,
+   56.65,
+   69.468
+  ],
+  "classes": {
+   "realistic": 37,
+   "moderate": 17,
+   "large only": 36
+  },
+  "size_above_6": 27
+ },
+ "r_grid": [
+  0.0,
+  0.005,
+  0.01,
+  0.02,
+  0.04
+ ]
+}
