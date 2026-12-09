@@ -850,6 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ci-speed-3 (PR #569; `research/ci-speed-3.md`): the open-audit hook costs 0.11 s per session (left as is). The
+  session's one research-tally reading was mostly re-parsing the same rows of ~565 branch versions of `research/tries.md`;
+  `research_memo` now reads it under `parse_once` (tests/conftest.py: per-line memos, identical rows applied once, order
+  kept; exact, tested on a scratch repo and on the real checkout). One reading 10.8 s -> 5.3 s CPU; passed counts equal
+  (+1 new test). Register bound not done (not provably equal). Follow-up DEEPER: the same rules inside `ledger`
+  (runner change: review + dry run) would halve each of the daily run's nine readings.
 - DONE 2026-12-09 ideas-hunt-9 (PR #579; records only, counts unchanged): on the pooled-IR guard (CoS R1, #575) t is about IR x sqrt(years)
   whatever the frequency, so daily, weekly and event designs gain nothing from more periods; a design needs about 155 years (171 at a null
   critical value of 3.40). Only the open UK monthly series (BoE millennium, 1709-2017, on disk) clear it with margin; four re-tests of dead
