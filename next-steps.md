@@ -870,13 +870,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   FAILS (b > 0, DK t +0.19, calendar rank 24 of 41, #284 percentile 55). New mechanism "wealth-share heterogeneity
   premium" (+1 mechanism, +1 gate: 150 / 132 after W127, bar 0.10 / 150 = 0.000667). Gate id W128 given by
   the lead at review (tries row, gate-null row, "Count after W128" note filled in). Dead, no re-run; the #532 owner hand item (RFS appendix) is no longer needed for a gate.
-- DONE tally-10-joint (PR #529; `research/tally-10-joint.md`): tally-9's linked gates drawn jointly (constrained re-pairing of each
-  gate's own PS draws) instead of the Frechet chain. Fails are near independent: equity common r without W41 (horizon-matched)
-  0.29% (MC 0.28-0.31; chain 0.47%; with the four under-reached links bounded 0.31%), equity IR 0.181 / 0.162 with additions
-  (chain 0.224 / 0.213; bounded 0.190 / 0.181). Found at the check: tally-9's check E coded the five's markets by two-letter code;
-  W56-W121 is +0.03 on all markets (not +0.22), no monthly x five pair binds. No gate, no count change; SUMMARY wording proposed.
-  - Follow-ups: J3 re-read with the same re-pairing (part B); check V (validation inside the five); fresh joint draws for R106's
-    annual group (check A failed there); fix `tally9_report.all_doses` market codes in the next tally.
+- STOPPED tally-10-joint (PR #529; card `research/cards/tally-10-joint.md`, code kept): numbers WITHHELD under p8-exit-1 §5.1.
+  The lane's runs rebuilt the joint five's and W50's designs (P8-origin files via tally2.Joint, tally9_report.all_doses,
+  tally3.load), so no reading of this lane is published. A redo must leave W50, W53, W54, W55, W56 (and the joint five)
+  out of every joint draw, check E and correlation, with pairs touching them bounded (conservative default).
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,

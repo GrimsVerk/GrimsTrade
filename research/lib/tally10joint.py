@@ -461,6 +461,12 @@ def match(
 
 
 def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
+    # p8-exit-1 §5.1 (lead 2026-12-09): this code rebuilds the joint five's and W50's designs
+    # from P8-origin files (tally2.Joint, tally9_report.all_doses). Do not run it as it stands;
+    # a redo must drop W50 / W53-W56 from the joint draws, check E and correlations first.
+    raise SystemExit(
+        f"tally10joint {argv[:1]}: blocked under p8-exit-1 §5.1 (reads P8-origin files)"
+    )
     cmd = argv[0]
     if cmd == "prep":
         for nn in argv[1:] or (*ORDER_MAIN, *ORDER_PAIR):
