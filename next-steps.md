@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-09 bond-resource-1: cure the P8 quarantine for the bond family (W63/66/70/74/76/78, R76) via publisher A's own long-term yields; branch bond-resource-1
 - DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
   module fixture `research_memo` (tests/conftest.py) reads it once per repo state; no check weakened. Offline suite
