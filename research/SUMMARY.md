@@ -418,23 +418,26 @@ listed under "Still open".
   equity figure is 0.64%), **equity IR about 0.26** (0.265), **bond IR about 0.38 with W74
   (tally-5, #392), 0.40 without** (*bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*); robust-map ranges equity 0.261-0.275, bond 0.396-0.422. The
   values quoted above this correction are the mirror-side history. **Update (tally-7, #490, and
-  tally-8, #505, 2026-12-08/09; post hoc by construction; *provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative)*):** tally-7 added W115 and R106b (no
+  tally-8, #505, 2026-12-08/09; post hoc by construction; *provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*):** tally-7 added W115 and R106b (no
   headline moved by more than 10%); tally-8 added four well-powered panel fails (R106, R111,
   R117, W121; R114 dropped at the check by the card's rank-side rule), and every equity headline
-  moves by more than 10%. **The like-for-like headline, the equity IR (every horizon on one
-  yearly scale), is now about 0.22 (0.223; was 0.26), with tally-5's additions about 0.19
-  (0.193; was 0.22); bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40 without; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*).** Beside it,
-  for comparison: the equity common r without W41 (post hoc) about 0.35% (was 0.61%; 0.43% also
-  without R111's one-month outcome, post hoc too), and tally-2's eight with the one-year panel
-  fails (J3) about 0.51-0.57% (was 0.79-0.93%). Almost all of the move comes from W121 (18
-  countries, 47 years) and R111 (19 countries, monthly), each with about 85% power at r 1%; no
-  single gate carries the IR readings (leave one out). No kill-only pass remains in the equity
-  family. **Update (tally-9, #519, 2026-12-09; post hoc throughout, the chained bound
-  included; *provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative)*):** W125 enters the equity family and a check across calendars binds three more pairs
-  (R111-W115, W121-W56, R117-R106). **The equity IR is about 0.22 (0.224), with tally-5's
-  additions about 0.21 (0.213)**; the equity common r without W41 on one yearly scale
-  (horizon-matched) about 0.33-0.47% (links ignored / bounded), J3 about 0.41-0.58%; bond
-  unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
+  moved by more than 10%, almost all of it from W121 (18 countries, 47 years) and R111 (19
+  countries, monthly), each with about 85% power at r 1%. Their equity headlines are quoted only
+  in their own records (provisional); the equity numbers to quote are the custody re-tally's
+  below. Bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40 without; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*). No
+  kill-only pass remains in the equity family. **Update (tally-9, #519, 2026-12-09; post hoc throughout, the chained bound
+  included; *provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*):** W125 enters the equity family and a check across calendars binds three more pairs
+  (R111-W115, W121-W56, R117-R106); its numbers are quoted only in its own record. **Custody
+  re-tally (tally-11-open, #545, 2026-12-09; a post hoc re-reading forced by the P8 data-custody
+  rule, not a new test):** W50 and W53-W55 left out (their recorded fails stand; their draws are
+  not read), W56 and W59 re-simulated from open data, every gate on one yardstick (R117, W115 and
+  R114 per calendar). **Equity IR95 about 0.25 (with additions about 0.24)** (0.249 / 0.237);
+  for comparison, the equity common r without W41 on one yearly scale (horizon-matched) **about
+  0.4 to 0.65%, headline 0.63%** (0.41% with the cross-calendar links ignored, 0.63% with them
+  bounded), J3 **about 0.5 to 0.7%** (0.48% / 0.70%). The reading became looser because four
+  gates whose inputs are held for reproduction only were left out, and one remaining gate (W125)
+  now carries most of it (the common-r headline; no single gate carries the IR readings). No
+  reading tightens; bond unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
   independent information); the joint simulation (#529) was closed and its numbers are withdrawn under p8-exit-1 (p8-slip-2). (per-market-ir-1, #527: results withdrawn under p8-exit-1, p8-slip-2.) A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
@@ -620,14 +623,21 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
 
 ### Methods (descriptive, post hoc; nothing re-scored)
 
-- **tally-9 (#519): W125 joins the equity family; the cross-calendar check loosens the bounds;
-  the headline stays.** Post hoc throughout; *provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative)*. **The like-for-like headline, the equity IR, is about
-  0.22 (0.224), with tally-5's additions about 0.21 (0.213)** (tally-8: 0.22 / 0.19; the change
-  comes from W125 entering and from the cross-calendar bounds, the chained bound included). Beside
-  it, for comparison: the equity common r without W41 **on one yearly scale (horizon-matched)
-  about 0.33-0.47%** (0.33% with the cross-calendar links ignored, 0.47% with them bounded;
-  tally-8: 0.35% per period, 0.39% on the yearly scale); tally-2's eight with the one-year panel
-  fails (J3) about 0.41-0.58% (same two ends). Bond unchanged (about 1.7%, IR 0.38 / 0.40; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*). W125
+- **Custody re-tally (tally-11-open, #545, 2026-12-09): the equity tally headline SUMMARY
+  quotes.** A post hoc re-reading forced by the P8 data-custody rule, not a new test: W50 and
+  W53-W55 left out (their recorded fails stand), W56 and W59 re-simulated from open data (their t
+  reproduce: -2.2378 on 2,615 rows, -0.2294 on 3,030), every draw set traced under an audit hook
+  that refuses every P8 path, every gate on one yardstick (R117, W115 and R114 per calendar).
+  **Equity IR95 about 0.25 (with additions about 0.24)** (0.249 / 0.237); for comparison, the
+  equity common r without W41 on one yearly scale **about 0.4 to 0.65%, headline 0.63%** (0.41%
+  with the cross-calendar links ignored, 0.63% with them bounded), J3 **about 0.5 to 0.7%**
+  (0.48% / 0.70%). The reading became looser because four gates whose inputs are held for
+  reproduction only were left out, and one remaining gate (W125) now carries most of it (the
+  common-r headline: +41% without it; no single gate carries the IR readings). No reading
+  tightens (E-S2 and the reading with W41 do not move); Monte Carlo error under 0.02 points.
+  Bond unchanged (about 1.7%, IR 0.38 / 0.40; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*).
+- **tally-9 (#519): W125 joins the equity family; the cross-calendar check loosens the bounds.**
+  Post hoc throughout; *provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*; its numbers are quoted only in its own record. W125
   reproduces (gap 4e-14) and has 76.5% power at r 1%; check E across calendars binds three pairs
   tally-8 did not check (R111-W115, W121-W56, R117-R106), and the Frechet chain then discards
   their independent information, so the upper ends are loose by construction. The horizon map
@@ -720,15 +730,11 @@ distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
   rules out large effects and says little about small ones; about 40% of the gates could not
   even see an effect of in-sample paper size. Sparse event doses (W40, W41, W18) look powerful
   only because a small R^2 on very many rows is a huge per-event effect.
-- **tally-7 (#490) and tally-8 (#505): the family tallies tighten** (*provisional: rests on null draws built from a source copy now held for reproduction only; a re-tally without those gates is pending; direction of the correction: looser (conservative)*). tally-7 added W115 and
+- **tally-7 (#490) and tally-8 (#505): the family tallies tighten** (*provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*). tally-7 added W115 and
   R106b to the equity family (no headline moved by more than 10%). tally-8 added R106, R111, R117
   and W121 (R114 dropped at the check by the card's rank-side rule; the US-only gates W99-W111,
-  W123 and R123 stay out by the rules). **The like-for-like headline, the equity IR, is now
-  about 0.22 (0.223; was 0.26), 0.19 (0.193) with tally-5's additions; bond unchanged (about
-  1.7%, IR 0.38 with W74 / 0.40 without; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*).** Beside it, for comparison: the equity common r
-  without W41 about 0.35% (post hoc; was 0.61%), 0.43% also without R111 (post hoc too: R111's
-  outcome is one month, so its r means a far larger yearly effect); J3 about 0.51-0.57% (was
-  0.79-0.93%). W121 and R111, each with about 85% power at r 1%, make almost all of the move; no
+  W123 and R123 stay out by the rules). Their equity headlines are quoted only in their own
+  records; bond unchanged (about 1.7%, IR 0.38 with W74 / 0.40 without; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*). W121 and R111, each with about 85% power at r 1%, make almost all of the move; no
   single gate carries the IR readings. No kill-only pass remains in the equity family.
 - **ideas-triage-3 (#510) and the re-test rule.** No ready candidate with a new mechanism was
   found; seven ready ones all fall under dead mechanisms (best: an investment-rate panel and

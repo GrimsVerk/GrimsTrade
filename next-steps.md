@@ -858,6 +858,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT (once `<cache root>/manual-2026-12-09/oecd-finmark/` has the file): run
     `uv run python -I research/lib/bondres1_check.py`; put ids whose gates reproduce to 1e-10 into
     `bondres1.SWITCHED`; record gaps for the rest.
+
+- DONE tally-11-open (PR #545; `research/tally-11-open.md`): post hoc custody re-tally of tally-9's equity
+  readings without W50 and W53-W55 (P8 rule), W56 / W59 re-simulated from open data, every gate on one yardstick
+  (R117 / W115 per-calendar, R114 in). Common r without W41 0.47% -> 0.63% (links ignored 0.33% -> 0.41%), J3
+  0.58% -> 0.70%, IR95 0.224 -> 0.249 / with additions 0.213 -> 0.237; E-S2 unchanged; no reading tightens.
+  Follow-ups: SUMMARY to quote this re-tally once merged (wording in the record); joint simulation of the
+  cross-calendar linked gates (DEEPER); bond family custody after #541's hand-download item.
 - DONE p8-slip-3 (PR #547; `research/p8-slip-3.md`): gate-power-2's W50 and W53-W55 power figures withdrawn ("withdrawn (P8-origin, p8-exit-1)"), W56's kept (draws used no P8 value); bond draws gated (W63/66/70/76/78, R76; gate-power-2's W74 draws); raw P8 readers limited to their own gate sets (`snaps.P8_READERS`). For the lead/CoS: the gate-power-2/-3 aggregates still include the withdrawn rows; more gate-power-2/-3 rows may have read P8 copies after #406 (static list in the record, unverified); tally-bond-indep-1's independent path read P8 short rates on 2026-12-08; re-test guard tables cite W48/W73/R73/W82/W101 rows from that list. Follow-ups: gate the tally-3 / gate-power captures of P8-reading modules by path; verify the candidate rows' t paths.
 - DONE ci-speed-1 (PR #543; `research/ci-speed-1.md`): the five slow tests in `tests/test_audit_data.py` spent
   >99% of their time re-reading the real checkout's research tally (every branch), nine times per daily run. Opt-in
