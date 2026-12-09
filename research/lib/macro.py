@@ -283,6 +283,15 @@ class Features:
     object is built, so importing a module that calls `features()` reads no file). Attributes are
     `Step`s indexed by decision day."""
 
+    def steps(self) -> dict[str, Step]:
+        """Every feature by name, in definition order (loads them all; `vars()` holds only the
+        features already used)."""
+        return {
+            k: getattr(self, k)
+            for k, v in vars(type(self)).items()
+            if isinstance(v, cached_property)
+        }
+
     @cached_property
     def ffr30(self) -> Step:  # fed funds, 30-day mean, percent
         return market_feature(market_records("H.15 RIFSPFF_N.D"), rolling_mean(30))

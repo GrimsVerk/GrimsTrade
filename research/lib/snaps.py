@@ -107,15 +107,18 @@ _P8_BUILT_GATE = re.compile(r"^(?:A-)?(W56|W74)(?:[-_.]|$)")
 P8_READERS: dict[str, frozenset[str]] = {
     # inflmemxc1.load: ten-year yields and short rates of the bond family (W74 until #544)
     "long_x_build": frozenset((*P8_BOND_GATES, "W74")),
-    # macro.Features / records: panic-words-1, wide-55, news-pessimism-day-1; dose-rebuild-1's W90
-    "macro": frozenset(("W34", "W90", "W91", "W123")),
-    # copies not re-sourced: wide-35, wide-58, wide-59, wide-60; h8-cell-1 and dose-rebuild-1 (W100)
-    "p8sub": frozenset(("W60", "W61", "W95", "W96", "W97", "W98", "W99", "W100")),
-    "parkedgates1": frozenset(("W32", "R32", "W33")),
+    # macro records: wide-55's and dose-rebuild-1's W90 (real 10-year yield); W91, panic-words-1
+    # (W34) and news-pessimism-day-1 (W123) import macro but read no P8 value through it
+    "macro": frozenset(("W90",)),
+    # copies not re-sourced: wide-35 (W60, W61), wide-58 (W96), wide-59 (W97, W98), wide-60 (W99,
+    # W100); h8-cell-1 and dose-rebuild-1 (W100)
+    "p8sub": frozenset(("W60", "W61", "W96", "W97", "W98", "W99", "W100")),
+    # W33's margin series and R32's yields and food prices (W32 reads only climdiv)
+    "parkedgates1": frozenset(("R32", "W33")),
     "wide45": frozenset(("W73", "R73")),
     "wide51": frozenset(("W82", "W83")),
-    "wide53": frozenset(("W86", "W87")),
-    "wide58": frozenset(("W95", "W96")),
+    "wide53": frozenset(("R87",)),  # the R87 replication's ten-year yield (W86, W87 read none)
+    "wide58": frozenset(("W96",)),  # W96's wages and PCE (W95 reads none)
     "wide60": frozenset(("W99", "W100")),
     "wide61": frozenset(("W101", "W102")),
     # serve no gate: data-long-4 checks, a replication outside the gates, backtests, descriptive

@@ -141,11 +141,11 @@ p8-resource-2 and p8-slip-2. No bond-named cache file was written after 2026-12-
 | Reader | Gates it serves |
 |---|---|
 | `long_x_build` (via `inflmemxc1.load`) | W63, W66, W70, W74, W76, W78, R76 |
-| `macro` | W34, W90, W91, W123 |
-| `p8sub` (copies not re-sourced) | W60, W61, W95-W100 |
-| `parkedgates1` | W32, R32, W33 |
-| `wide45` / `wide51` / `wide53` | W73, R73 / W82, W83 / W86, W87 |
-| `wide58` / `wide60` (and its post hoc) / `wide61` | W95, W96 / W99, W100 / W101, W102 |
+| `macro` | W90 |
+| `p8sub` (copies not re-sourced) | W60, W61, W96-W100 |
+| `parkedgates1` | R32, W33 |
+| `wide45` / `wide51` / `wide53` | W73, R73 / W82, W83 / R87 |
+| `wide58` / `wide60` (and its post hoc) / `wide61` | W96 / W99, W100 / W101, W102 |
 | `long_macro_build`, `usd1`, `invest1`, `jstcreditsmooth1`, `smoothscreen1_run` | none |
 
 Single-gate readers now name their gate:
@@ -161,6 +161,12 @@ Single-gate readers now name their gate:
 
 The sets come from a code search of the callers on main (2026-12-09). A reproduction refused for
 a gate that truly reads through a reader adds that gate in a reviewed PR.
+
+Review (2026-12-09): each set holds only the gates whose own inputs come through that reader
+(W34, W91 and W123 dropped from `macro`, W32 from `parkedgates1`, W95 from `wide58` and `p8sub`;
+`wide53` serves R87, whose replication reads the ten-year yield, not W86 or W87). A module run
+that builds several gates (wide-55, wide-58, parked-gates-1) is reproduced with the flag naming
+every gate it reaches whose inputs are P8 copies.
 
 Tests (`tests/test_p8guard.py`):
 - each reader passes on each of its gates and on nothing else;

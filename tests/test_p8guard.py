@@ -127,7 +127,10 @@ def test_reader_passes_only_on_a_gate_it_serves(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setenv(ENV, "W99")  # the reviewer's example: unrelated to the macro readers
     with pytest.raises(snaps.P8QuarantineError):
         snaps.p8_guard("<P8>/api/latest/x", reader="macro")
-    monkeypatch.setenv(ENV, "W34")
+    monkeypatch.setenv(ENV, "W34")  # panic-words-1 imports macro but reads no P8 value through it
+    with pytest.raises(snaps.P8QuarantineError):
+        snaps.p8_guard("<P8>/api/latest/x", reader="macro")
+    monkeypatch.setenv(ENV, "W90")
     assert snaps.p8_guard("<P8>/api/latest/x", reader="macro") == Path("<P8>/api/latest/x")
     monkeypatch.setenv(ENV, "W99, W63")
     assert snaps.p8_guard("data-long-3/<P8V>/x", reader="long_x_build") == Path(
