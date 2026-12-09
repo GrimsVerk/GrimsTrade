@@ -150,7 +150,7 @@ rows (same ids) and adds 4 rows from lane branches, none matching a guard name.
   regenerates. The daily runner and CI do not call it.
 
 **Register committed after the daily run** (paper-trail c46dfbdf, 2026-12-09 06:58Z, which applied
-stages 0 and 1: 8 replaced): main merged in (5a11d4e7), regenerated inside `unshare -rn`: 5,907 ->
+stages 0 and 1: 8 replaced): main merged in (7645caa8), regenerated inside `unshare -rn`: 5,907 ->
 5,915 lines, exactly the 65 listed rows changed (same ids, order kept), 8 new rows from lane
 branches, 0 guard hits (folded) in the register; guard test with the private registry and the
 redaction tests pass (51). Merge this before the next daily run (timing above).
@@ -174,3 +174,90 @@ redaction tests pass (51). Merge this before the next daily run (timing above).
   They may be lower-case codes of private series (the 11:38 names-to-ids ruling); a names pass
   could check them and then fold those words everywhere.
 - A new key found later: the next stage, same method.
+
+## Fresh adversarial review (2026-12-09, head b9f86347; counts, ids and hashes only)
+
+Independent scratch: own snapshot of the 426 remote refs (main e6af11a3), fresh copy of
+`paper-trail` at c46dfbdf (today's run: stages 0 and 1 applied, 8 replaced), every run inside
+`unshare -rn` with every request refused, fixed clocks, own driver (not the lane's tools), nothing
+pushed but this section. Code unchanged since 2d33c059 (only the register and this record moved).
+
+**Register commit ad020996.** Against main: 0 rows removed, 8 added, exactly the 65 listed rows
+changed, every common id in the same order. My own regeneration with this code on the snapshot
+gives the same 5,915 lines (0 ids differ, 0 lines differ). `BAR.md` from this code and from main's
+code on the same refs: byte for byte the same. Register N 1,761 unchanged.
+
+**Chain on the post-run record** (this code three days running after today's real run):
+
+| Count | Before (main code) | Before (this code) | Main code dry | Day 1 this | Day 2 this | Day 3 this |
+|---|---|---|---|---|---|---|
+| Research N; scoreboard N | 5,937; 5,949 | same | same | same | same | same |
+| Sharpes (count; digest) | 678; 09b5f3e4 | same | same | same | same | same |
+| Record lines = distinct keys | 6,127 | same | same | 6,127 | 6,127 | 6,127 |
+| Stage-2 old texts / ids | 63 / 0 | 63 / 0 | 63 / 0 | 0 / 63 | 0 / 63 | 0 / 63 |
+| Guard hits (folded) in the record | 63 | 63 | 63 | 0 | 0 | 0 |
+| `privacy-ids` counts | 8 | 8 | 8 | 8, 63 | 8, 63 | 8, 63 |
+
+- Today's run wrote the 63rd key (`bd6d8f6e5c07ccbe-1`) in plain text, so the first run after the
+  merge logs **63 replaced** (confirmed), then 0 (no new corrections line).
+- Day 1 record = the full redaction of main code's day-1 record, byte for byte. Main vs this code
+  on day 1: stderr, the 11 problems and the 20 refused requests identical; stdout differs only in
+  the migration line; scoreboard, weekly, backtest, state, decisions, tries, problems identical.
+  (Days 2-3 show 17 problems: main's code on the same clock gives 17 too.)
+- `check_record` passes at every step with this code.
+
+**Append-only probes** (made-up keys, beyond the lane's five): stage 2 on a record that never had
+the stage-1 key: accepted (correct: stage 1 is empty there). Refused: stage 2 alone while the
+stage-1 key is present; a stage-2 key given another key's id; an 11-hex id; full redaction with two
+lines swapped; with a line dropped; with the Sharpe changed on a redacted line; a hand redaction of
+a line the runner did not write in its own JSON form (the migration leaves such a line alone; the
+real record has none: 0 old texts after day 1). Accepted by design: the old text re-appended by
+hand after the migration (an append; same key, N unchanged; the next run replaces it again).
+No break found.
+
+**Held-register hazard (#501 F2) at 63 keys: confirmed.** With the redacted register on a pushed
+unmerged branch, main's code on the post-run record writes 63 extra lines (6,190) and reports
+research N 6,000, scoreboard N 6,012 that day; this code's next run replaces 63, N is back at
+5,937, but 6,190 lines stay (6,127 distinct keys, 126 id lines). Since ad020996 is pushed, the
+hazard is live now: merge before the next daily run starts, or revert the register commit on the
+branch (`git revert ad020996`, no force-push) if a run starts first. The lane's post-run steps
+(regenerate after a run, check only the 65 listed rows change, guard test with the registry,
+commit, merge before the next run) are correct and complete; add: after the merge, check that the
+next run's corrections line says 63 and that its record has 0 folded guard hits.
+
+**Revert safety** (code tried against the post-run record c46dfbdf and the stage-2 record):
+- Plain revert of #507 after a stage-2 run: main's code refuses the record (`earlier lines were
+  changed or removed`, so `REFUSING TO RUN`) and would count N 6,000. Before a stage-2 run it
+  puts the 65 old texts back into the register (guard test fails, hook should block).
+- #485 + #501 (code before #485) on today's record: refused. #501 alone (code with #485 only):
+  accepted, but N reads 5,938 (+1: the stage-1 key's old text in `research/tries.md` is a new key
+  to that code), and a run would append it for good.
+- **Forward-fix path:** never revert `src/grimstrade/redactions.py`, the `REDACTED_KEYS` entries,
+  `STAGES`, `opaque_floor`/`opaque_variant` or `check_append_only`'s `grew`. A wrong entry costs
+  only an opaque id for a harmless key and must stay once migrated; a missed key is a new stage;
+  a guard-test problem is fixed in the test alone; a regeneration problem in `register.redact`
+  alone. `research/runner-health-1.md` 4c's partial revert of #485/#501 still works after this PR
+  (it keeps `ledger.py` and `research/register/`; `redactions.py` is untouched by it), and the same
+  rule applies to #507: a partial revert must keep the files above.
+
+**Can the private names be recovered from the hashes?** The 63 keys are SHA-256 of whole variant
+texts in lower case: 66 to 1,349 characters (median 677), at least 13 words (median 110); none
+is a short name. A candidate list of source names alone does not hit them; only a guess of the
+whole text would. Four 13-word rows differ from a public sibling of the same idea in 4 tokens, so
+a determined guesser with the template could try those: the 12-hex ids (48 bits) would confirm a
+guess. But this does not matter now: 62 of the 63 texts are still in plain text in the current
+tree, in `research/tries.md` (64 rows before its guard cut 5844, exempt as append-only), and all
+63 in main's history and in old branch registers. The hashes add nothing to that; the redaction
+protects the generated register and the record, not the repo. Under data rule 3 the open item is
+`research/tries.md` itself (and history), which is a CoS call, not this PR's.
+
+**Case-sensitivity deviation** (other files keep the registry's case rule for `case_words`):
+acceptable for this PR, since only the research rows reach the record in lower case. The 36
+lines in 16 files that hit only through non-English case words should get the names pass soon:
+under the 11:38 ruling a lower-case series code counts as a name.
+
+**Checks:** ruff, format, mypy clean; full suite inside `unshare -rn` without `-n`: running at this commit (result in the next one);
+the guard tests with the private registry pass at this head (they fail at 2d33c059 without the
+register commit, as the record says).
+
+**Verdict: merge after today's run (already finished), before the next daily run starts.**
