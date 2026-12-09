@@ -83,7 +83,7 @@ same time; during the baseline this lane also ran two profiling runs (one extra 
 |---|---|---:|
 | c08d46c1 (main 68238dab plus this lane's handoff line) | 2943 passed, 3 skipped, 7 xfailed | 377 s (6:17) |
 | 66b7f5f7 (this change) | 2944 passed, 3 skipped, 7 xfailed (the one extra pass is the new memo test) | 221 s (3:41) |
-| MERGED (this change merged with main) | MERGEDRESULT | MERGEDWALL |
+| 10e1da2e (with the record; `git merge origin/main` was a no-op, main still 68238dab) | 2944 passed, 3 skipped, 7 xfailed | 221 s (3:41) |
 
 The whole suite: 377 s to 221 s (-156 s, -41%). Per test (baseline to after):
 
