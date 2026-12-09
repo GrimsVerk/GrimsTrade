@@ -32,7 +32,9 @@ jobs:
     # downloaded row since the switch day is re-fetched on each run and never saved on GitHub
     # (the branch gets keyed digests only), and the public state and reports carry no figure a
     # price could be recalculated from. Not set: every "private" step below is skipped and the
-    # job runs exactly as before.
+    # job runs exactly as before. Private mode also needs the secret PRIVATE_SALT_KEY (a random
+    # 256-bit hex string, private-publish-3): every keyed digest, commitment and salt comes from
+    # it, never from the market-data key; with the key set and the salt missing the run refuses.
     # INTRADAY_ON_GITHUB: "no" (data-exit-2): the hourly store moved to the desktop collector
     # (grimstrade.desktop), which starts from the last rescued cache entry; the steps below stay
     # in place, skipped, until the lead removes them. "yes" turns them back on.
@@ -67,13 +69,14 @@ jobs:
         env:
           MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
           MARKETDATA_API_CONFIG: ${{ secrets.MARKETDATA_API_CONFIG }}
+          PRIVATE_SALT_KEY: ${{ secrets.PRIVATE_SALT_KEY }}
         run: uv run --no-dev python -m grimstrade.run_daily --root trail
       # The re-fetched rows leave trail/ (nothing downloaded is kept); their digests stay.
       - name: Put the downloaded record files back as the branch has them
         id: private-split
         if: always() && env.PRIVATE_RECORD == 'true' && steps.run.outcome != 'skipped'
         env:
-          MARKETDATA_API_KEY: ${{ secrets.MARKETDATA_API_KEY }}
+          PRIVATE_SALT_KEY: ${{ secrets.PRIVATE_SALT_KEY }}
         run: uv run --no-dev python -m grimstrade.publish split --root trail
       - name: Commit the record
         if: >-

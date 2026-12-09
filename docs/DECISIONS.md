@@ -42,6 +42,96 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   bar do not move. Visible research rows that hold a link are keyed by the same id, so the old
   text is never written back. The map old key -> id is private (chief-of-staff). Record:
   `research/trail-privacy-1.md`.
+- 2026-12-09 (private-publish-4, CoS ruling 03:38 UTC; forward registry rule 7, private mode
+  only): **a forward rule scored on P2 prices publishes commitments only**, like a P2-priced
+  book: no observation, estimate, p-value, verdict, count or whole-percent figure (rule 7 had
+  allowed "pass/fail with whole-percent figures"). One rule for every P2-priced thing. Which
+  rules are P2-scored comes from the same split (`pricesource.measure`): an observation is
+  coin-only only if `forward.observe` measured the code that made it and it read no P2-priced
+  instrument; an unmeasured observation, one that read P2, or none yet makes the rule P2-scored
+  (fail closed). `python -m grimstrade.forward score` in private mode (`--private`, or the
+  market-data key set) prints for such a rule its id, the registered sample and a salted
+  commitment (salt from `PRIVATE_SALT_KEY`, covering the scoring time so it changes on every
+  scoring), and refuses to run without the salt secret. Same lane, inverting review 3: the
+  opened records stay out of module state until every book has decided, each strategy run gets
+  its own bar lists, the run without the P2 instruments comes first, and the audit hook sees
+  traceback and generator frames (four routes around the split, each shown by a probe; tests
+  added). Record: `research/private-publish-4.md`, "Inverting review 3".
+- 2026-12-09 (private-publish-4, CoS ruling 2026-12-08 23:50 UTC; runner change, private mode
+  only; supersedes #499 and #483, which it contains; private mode stays off until the CoS passes
+  the go and the owner decides): **in private mode a book that reads or holds a P2-priced
+  instrument publishes commitment lines only**: no daily label, no performance figure of any kind
+  (no quarterly band, no dash, no decoy), for every ETF book including the ETF yardsticks. Only
+  coin-only books (open exchange prices and cash) keep their labels and monthly whole-percent
+  returns, cells frozen once shown. The split is measured from what each book's code touches
+  (`grimstrade.pricesource`: a read-logging history, an audit hook for reads around it, a second
+  run without the P2 instruments; holding a P2 instrument counts), never from a list or from the
+  rule's shape, and is sticky once a book reads one. **Plainly: with the private feed on, the
+  public sees for the ETF books only that a decision was fixed each day, nothing about what it was
+  or how it did; the full trail is private. Whether that is worth switching on is the owner's
+  decision.** The runner needs no LP and no scipy/numpy again (the 2026-11-24 "standard library
+  only" default is restored; private-publish-3's runtime dependency is removed): the LP is a CI
+  test on a simulated record (scipy in the dev group) showing the public set bounds no P2 return
+  beyond the reader's prior. Kept from private-publish-3: frozen cells (coin-only books), the
+  switch handled by date alone, the separate `PRIVATE_SALT_KEY` and the one-command owner ask,
+  the close-a-book commitment, generic public failure text. Record:
+  `research/private-publish-4.md`.
+- 2026-12-08 (private-publish-3, CoS ruling 22:32 UTC; runner change, private mode only;
+  supersedes #483, which it contains; private mode stays off until the CoS passes the go):
+  **the binding rule for private-mode publishing is an LP leak test.** Over everything published
+  together (labels, the performance table, the public crypto prices and cash rate) no P2
+  instrument's return over any span of months may be bounded tighter than 1 percentage point,
+  for a reader who knows every book's exact P2 weights and every non-P2 part of its return
+  (`grimstrade.leaklp`, HiGHS via scipy; scipy and numpy are now runtime dependencies, against
+  the 2026-11-24 "standard library only" default, because the runner runs the check itself).
+  CI fails otherwise (`tests/test_leak_lp.py`: 200 idealised quarters, a real-code record); the
+  runner runs the same LP over the whole record's cells before writing the summary and withholds
+  any cell that would bring a span under 1.5 points (`weekly.PUBLISH_MIN`; fail closed).
+  **Schedule:** a book holding a P2 instrument publishes per calendar quarter in 5-point bands,
+  the yardsticks too; a book of coins and cash only (`weekly.P2_FREE`) per calendar month in
+  whole percent. The CoS's starting schedule (quarterly whole percent, monthly yardsticks)
+  fails the LP (narrowest 0.30 points). **Salt:** every keyed digest, commitment and salt is
+  derived from the separate random secret `PRIVATE_SALT_KEY` (Actions secret; desktop file named
+  by `[private] salt_file`, mode 600), never from the market-data key: rotating that key changes
+  nothing; changing the salt secret is a record break. Without it the private run refuses.
+  **Closing:** a book that leaves `LIVE` gets one final `close` line committing to its last
+  decision, then nothing. **Failures:** public problem lines and the Actions log's failure
+  stream are generic in private mode (kind and instrument or book only); detail only in the
+  private ledger. **Classes:** discrete vs continuous is read from each rule's code
+  (`grimstrade.rulekind`, conservative taint analysis), not a hand-kept list. Record:
+  `research/private-publish-3.md`.
+- 2026-12-08 (private-publish-2, CoS ruling 17:30 UTC; runner change, private mode only, the
+  lead merges under the runner rule after an inverting review; private mode stays off until the
+  CoS passes the go): **in private mode nothing public is a continuous function of a P2 price.**
+  Books are classed (`strategies.DISCRETE` / `CONTINUOUS`). Per day a continuous book publishes
+  no weight, unit, cash, equity or reason; a discrete book publishes its state label (weights as
+  small fractions, `publish.state_label`, which refuses any other weight); every book publishes a
+  salted sha256 commitment of its full decision record (salt: HMAC under the key derived from the
+  market-data secret; record and salt kept in the desktop's private ledger, `openings.jsonl`;
+  opening recipe in docs/data-sources.md). The public state keeps `marked_on` only (no fill
+  count). The public summary is whole-percent returns per book and calendar month (yardsticks
+  too); no daily or weekly figure, rank, lead or sureness words. **Consequence:** the runner
+  replays by re-running each earlier private line's strategy and checking it against its
+  commitment, so a live book's rule may not change in place in private mode (a changed rule is
+  a new book). Supersedes review-444's whole-percent weights as the end state (the private
+  record still trades whole percent). Leak tests: `tests/test_private_publish.py`. Public mode
+  byte-identical (dry run in `research/private-publish-2.md`, which also says what the public
+  trail loses). **CoS rulings 22:22 UTC:** (1) openings: today nobody receives an opening and
+  none is published; they stay in the private ledger; the owner decides who may ask. (2) In
+  private mode a live book's rule is never changed in place: a changed rule becomes a new book
+  with a new name and its own start date, and the old book is closed with a final commitment
+  (the same holds for forward-registry rules, docs/forward-registry.md rule 7).
+- 2026-12-08 (review-444, post-merge review of #444; runner change, the lead merges under the
+  runner rule): **private mode trades and records whole-percent weights** (`publish.coarse`:
+  each weight rounded down to 1%, the lost percents of the total given back to the largest
+  remainders, ties by symbol; the total never grows). **Why:** a decision's weights are public,
+  and a volatility-scaled one (`vol_target_spy`, later `risk_parity`) at full precision fixes the
+  variance of the window it came from; with the public bars up to the switch day the first
+  private close came back to the cent (synthetic test `tests/test_private_weights.py`). **Cost:**
+  books trade up to 1% differently (equal weight: four 17% and two 16%), from the switch day on
+  only. **Limit:** a mitigation: whole percent still bounds an ordinary day's close to about
+  0.2-0.3% for an attacker who knows the other twenty returns exactly (only true on the first
+  private day; `research/review-444.md`). Public mode is unchanged.
 - 2026-12-08 (desktop lead's call after the review of PR #422, lanes `regime-null-4` (#388) and
   `regime-null-5` (#422); reversible by the owner): **regime-step kill, rule (b), adopted** for
   gate cards committed after this entry; no past gate is re-scored; counts unchanged.
