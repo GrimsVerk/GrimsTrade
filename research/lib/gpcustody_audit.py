@@ -22,11 +22,13 @@ downloads: run with `python -I`. The JSON goes to `<cache>/gate-power-custody/au
 from __future__ import annotations
 
 import argparse
+import ast
 import builtins
 import hashlib
 import io
 import json
 import os
+import re
 import runpy
 import socket
 import sys
@@ -86,14 +88,24 @@ def rebuild(gid: str) -> None:  # pragma: no cover - needs the cache and an old 
     """Review check (gate-power-custody, after review of #550): build ONE row's gate from the
     as-run module's own functions, without the module's other gates or shown cells, and run its
     `run_gate` (true fit, shifted fits, surrogates). Mirrors the as-run `main()` lines of that
-    gate (wide-59 W98, wide-60 W99 / W100, wide-61 W101) and nothing else."""
+    gate (wide-58 W95, wide-59 W98, wide-60 W99 / W100, wide-61 W101) and nothing else."""
     import zipfile
 
     from grimstrade.cache import cache_root
 
     root = cache_root()
-    mod = {"W98": "wide59", "W99": "wide60", "W100": "wide60", "W101": "wide61"}[gid]
-    m = __import__(mod)
+    mod = {"W95": "wide58", "W98": "wide59", "W99": "wide60", "W100": "wide60", "W101": "wide61"}
+    m = __import__(mod[gid])
+    if gid == "W95":  # publisher B gold holdings, the gold price; no French factor file here
+        from grimstrade import privdata
+
+        dose = m.vault_dose(m.parse_pubb((root / privdata.text("P13", "gold_world")).read_text()))
+        gold = m.parse_gold((root / m.GOLD_FILE).read_text())
+        spec = m.Spec(h=1, lags=2, ctrl=("c1", "c12", "v12"), first=0, last=10**9)
+        g = m.Gate(gid, gid, m.gold_rows(gold, m.mi(1975, 1), m.mi(2025, 8)), dose, m.SEED95,
+                   m.SHIFTS, spec, 1, m.m_label, lambda k: m.m_end(k))  # fmt: skip
+        m.run_gate(g)
+        return
     with zipfile.ZipFile(root / m.FACTORS) as z:
         mkt = m.parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
     with zipfile.ZipFile(root / m.DAILY) as z:
@@ -117,8 +129,12 @@ def rebuild(gid: str) -> None:  # pragma: no cover - needs the cache and an old 
     else:
         import p8sub
 
-        ids = ("INVEST", "USGSEC", "LOANS") if gid == "W99" else (
-            "LTDACBM027SBOG", "DPSACBM027SBOG", "H8B3094NCBAM")  # fmt: skip
+        # the series ids exactly as the as-run main() names them (read from its source, so
+        # this file names no P8 id): the first tuple is W99's, the second W100's
+        src = Path(m.__file__).read_text()
+        tup = re.search(r"safe_ids, nc_ids = (\(.*?\)), (\(.*?\))  #", src, re.S)
+        assert tup is not None
+        ids = ast.literal_eval(tup.group(1) if gid == "W99" else tup.group(2))
         ser = {s: m.monthly(m.parse_p8_csv(p8sub.read_copy(root, f"{m.P8}/{s}.csv")), 10**9)
                for s in ids}  # fmt: skip
         fn = m.safe_share if gid == "W99" else m.noncore_share
