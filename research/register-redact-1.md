@@ -122,3 +122,57 @@ the one-step redaction of day 1 byte for byte; `check_append_only` passes with t
   on main name private sources too (counts only; other patterns than this key). The same list
   covers them: one entry per key, the next stage, regenerate, dry run. Needs the lead's call on
   scope (they are older than the guard and allowed by its start line).
+
+## Fresh review (2026-12-08/09, before merge)
+
+Own scripts, a fresh copy of `paper-trail` at afa9f9a2, a frozen snapshot of 403 remote refs
+taken 2026-12-08 23:4x UTC (main 2bd41a9f, `trail-privacy-1` aa4a1706, this branch e968a391),
+fixed clocks 2026-12-09..12 04:00Z, every run inside `unshare -rn`, every request refused.
+Counts and hashes only. The planned merges (main, then #485, then this) give a tree byte for byte
+equal to this branch's head (only `next-steps.md` conflicts, twice, a text file).
+
+- **Staged exception** (`check_append_only`): the PR's cases plus 12 of the reviewer's own (two
+  listed stages and the video stage, made-up texts) behave as stated. Accepted: stages 0, 1, 2 one
+  by one, all at once, a merge of a redacted and an appended parent. Refused: stage 2 without
+  stage 1, a stage in part (one of two lines with the same listed key), redaction plus a reorder,
+  an upper-case id, an unlisted key given its sha id, the same change in `ledger/tries.jsonl`, a
+  dropped line, whitespace elsewhere, a revert of the ids, a wrong listed id. Three of them are now
+  tests (`test_three_stages_one_by_one_pass`, `test_a_skipped_or_partial_stage_is_refused`,
+  `test_reverting_a_redaction_is_refused`).
+- **Register**: this code regenerates the committed `tries.jsonl` and `BAR.md` byte for byte
+  (5,899 rows, ids distinct, the listed row at line 5,894 with Variant = id, one row with the id,
+  none keyed by the old hash). Main's code (see the first point below) differs in that line only,
+  ids in the same order, `BAR.md` byte for byte the same (N 1,761). Guard test with the private
+  registry: 7 passed here, 1 failed on main.
+- **Chain and dry run with this branch's ref hidden** (the lane's setting): exactly as above.
+  Day 1 main vs this code: stderr, 11 problems, 20 refused requests and every report identical;
+  stdout differs by the migration line; `research_tries.jsonl` = the full redaction of main's
+  (9 lines) and `corrections.jsonl` +1. Chain 8, 1, 0 replaced; `check_record` passes each day;
+  research N 5,921, scoreboard N 5,933, 678 Sharpes (same digest), register N 1,761, N_eff
+  798.104, pick bar z 4.8353, record lines = distinct keys = 6,111 on every day.
+
+Two things the lane's snapshot could not show, because this branch's register was redacted after
+it was taken:
+
+- **Old code reads this branch's register.** Main's `register.read_register` refuses the redacted
+  row (`does not match its own line`), so `python -m grimstrade.register` from any code without
+  this change stops on a clone that has this branch fetched (now) or, after the merge, main. A
+  lane must merge main before it regenerates the register. The daily runner and CI do not call it.
+- **The open branch already changes main's daily run.** The runner reads every branch's register
+  leniently; main's and #485's code take the redacted row's Variant (the id) as a plain new key.
+  With this branch's ref visible, day 1 with main's code writes both the old key and the id as a
+  key (6,112 lines), reports 5,934 strategies instead of 5,933 (research N 5,922), and this code's
+  first run then replaces the old key, leaving two lines with the same key (6,112 lines, 6,111
+  distinct keys); N goes back to 5,921/5,933 (the count uses distinct keys), `check_record` and
+  `check_append_only` pass, the final record equals the full redaction of day 1. Same with #485
+  merged before day 1. Only merging #485 and this together before the next daily run avoids the
+  extra line; otherwise it stays in the record (harmless to the counts, one extra line).
+
+Outside this change, same kind of leak: the guard's names, matched without regard to case (the
+record keeps variants in lower case), hit 62 lines of `paper-trail`'s research record at afa9f9a2
+(8 when matched as written). The next daily run, with any code, adds one more: register row
+`bd6d8f6e5c07ccbe-1` (a note row of 2026-12-08, register line 5,817, just above the guard's start
+line 5,824, so the guard test does not see it). Listing it is the lead's call (a next stage).
+
+Checks: ruff, format, mypy (391 files) clean; full suite at e968a391 in 3 file shards without `-n`
+(inside `unshare -rn`): 2,727 passed, 4 xfailed, 0 failed; with the review tests the file passes (22).
