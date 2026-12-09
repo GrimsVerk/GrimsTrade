@@ -29,8 +29,12 @@ listed under "Still open".
   on the count (7 of 7), with the same autocorrelation caveat as the annual JST data (#212).
   The annual JST timing rests on last year's return: a year-older signal removes it (S 0.72 ->
   0.37, p 0.73); averaged prices barely move the 12-month timing on US 1885-1925 (#220).
-  London equities 1869-1926 (private dataset P1): trend lost less in 10/10 clusters; timing
-  beats autocorrelated worlds per fall but not per cluster (p 0.11): timing not shown (#415).
+  London equities 1869-1926 (P1): timing beyond autocorrelation on a stale-price-filtered
+  index (p_cl 0.001, 13 clusters) and on the unfiltered index one rung lower (p_cl 0.035, 9
+  clusters), but not at the unfiltered index's own threshold (p_cl 0.11, #415). The filter
+  splits the same fall windows into more, shorter clusters rather than raising the gap in the
+  same falls. One data set scored about 16 ways: fragile, threshold- and
+  construction-dependent; own-vol not run (index too smooth) (#415, #571).
   The raw US railroad share index 1857-1870 (P15 series 1) has one fall, too few to score
   (#407).
   **Bond insurance: exposure only on rate-driven falls (#219, #225); on 1870-1926 sovereign
@@ -322,12 +326,21 @@ listed under "Still open".
   withdrawn, 19 kept; all 84 kept rows 41.5%); for those 19, about 8.0 passes were expected if each
   had a true effect of r 1% and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). Over all 84 kept rows, about 38.6 passes were expected at r 1% and 4.7 with none (gate-power-custody, #550). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
-  the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
+  the r classes). Those IR figures are on the pooled per-period scale of the anchors, not per row,
+  but they measure the kill-only rule at |t| >= 2: at the bar (3.209) the 67 kept rows that could
+  be rebuilt had a median 15.9% power at a pooled IR of 0.30 (5.2% at 0.15), and 5.0% (1.2%)
+  against each design's own real-null critical value, which is above the bar in 60 of 67 (median
+  3.99; power-scale-recompute-1, #578, post hoc); on the lower of that and the direct Sharpe of
+  the implied portfolio (the lead's note under R1) 12.8% and 2.6% (4.1% and 0.7% at 0.15). The short-panel DK t over-rejects (about 1% of
+  null draws pass a 3.2 bar on about 22 annual periods, against 0.067% nominal), so past kill-only
+  passes on short annual panels were likelier to be noise than stated; no count change. **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
   at IR 0.30 of at least 0.70 and at least twice its best earlier gate's; +1 gate in N whatever
   it finds; a pass is only kill-only and needs its own replication. Used twice so far, both
   fail: W125 (#512, W48's mechanism, t -1.31) and W126 (#515, `fed-hiking`'s mechanism, t -2.07,
-  missed narrowly; its guard passed only on the month-demeaned dose). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  missed narrowly; its guard passed only on the month-demeaned dose). Both guards (and W128's power rule) were met on
+  the per-row scale; on the pooled scale of the CoS ruling R1 (#575) they would not be (analytic
+  0.56, 0.06, 0.47 at IR 0.30); results and counts stand (#578). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -432,10 +445,14 @@ listed under "Still open".
   re-tally (tally-11-open, #545, 2026-12-09; a post hoc re-reading forced by the P8 data-custody
   rule, not a new test):** W50 and W53-W55 left out (their recorded fails stand; their draws are
   not read), W56 and W59 re-simulated from open data, every gate on one yardstick (R117, W115 and
-  R114 per calendar). **Equity IR95 about 0.25 (with additions about 0.24)** (0.249 / 0.237);
-  for comparison, the equity common r without W41 on one yearly scale (horizon-matched) **about
-  0.4 to 0.65%, headline 0.63%** (0.41% with the cross-calendar links ignored, 0.63% with them
-  bounded), J3 **about 0.5 to 0.7%** (0.48% / 0.70%). The reading became looser because four
+  R114 per calendar). **Equity IR95 about 0.275 (with additions about 0.32)**, the most cautious
+  reading, every link bounded (tally-12-joint, #553, post hoc; tally-11-open's chain method 0.249
+  / 0.237); for comparison, the equity common r without W41 on one yearly scale (horizon-matched)
+  **about 0.70% with every link bounded (the reading we rely on)**; tally-11-open's chain method
+  gives 0.63% and a joint simulation about 0.46% (0.41% with the cross-calendar links ignored).
+  J3 **0.70% relied on** (tally-11-open's chain; every link bounded gives 0.64%), 0.51% joint
+  (0.48% links ignored). No decision, guard or bar uses the tighter figures. The reading became
+  looser because four
   gates whose inputs are held for reproduction only were left out, and one remaining gate (W125)
   now carries most of it (the common-r headline; no single gate carries the IR readings). No
   reading tightens; bond unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
@@ -785,19 +802,33 @@ W119 (`fraud-revelation`, #477) is still open, not counted.
 
 ### Methods (descriptive, post hoc; nothing re-scored)
 
-- **Custody re-tally (tally-11-open, #545, 2026-12-09): the equity tally headline SUMMARY
-  quotes.** A post hoc re-reading forced by the P8 data-custody rule, not a new test: W50 and
+- **Custody re-tally (tally-11-open, #545, 2026-12-09): the equity tally's chain reading
+  (SUMMARY's headline until tally-12-joint).** A post hoc re-reading forced by the P8 data-custody rule, not a new test: W50 and
   W53-W55 left out (their recorded fails stand), W56 and W59 re-simulated from open data (their t
   reproduce: -2.2378 on 2,615 rows, -0.2294 on 3,030), every draw set traced under an audit hook
   that refuses every P8 path, every gate on one yardstick (R117, W115 and R114 per calendar).
-  **Equity IR95 about 0.25 (with additions about 0.24)** (0.249 / 0.237); for comparison, the
-  equity common r without W41 on one yearly scale **about 0.4 to 0.65%, headline 0.63%** (0.41%
-  with the cross-calendar links ignored, 0.63% with them bounded), J3 **about 0.5 to 0.7%**
-  (0.48% / 0.70%). The reading became looser because four gates whose inputs are held for
+  Its chain method gives equity IR95 0.249 (with additions 0.237) and the equity common r
+  without W41 on one yearly scale 0.63% (0.41% with the cross-calendar links ignored), J3 0.70%
+  (0.48%). **Relied on since tally-12-joint (below): IR95 about 0.275 (with additions about
+  0.32), common r about 0.70%** (every link bounded), J3 0.70% (this chain); a joint simulation
+  gives about 0.46% (J3 0.51%). The reading became looser because four gates whose inputs are held for
   reproduction only were left out, and one remaining gate (W125) now carries most of it (the
   common-r headline: +41% without it; no single gate carries the IR readings). No reading
   tightens (E-S2 and the reading with W41 do not move); Monte Carlo error under 0.02 points.
   Bond unchanged (about 1.7%, IR 0.38 / 0.40; *bond: provisional: rests on null draws built from a source copy now held for reproduction only (W63); re-sourcing pending*).
+- **Joint re-reading (tally-12-joint, #553, 2026-12-09; post hoc, descriptive): the most
+  cautious reading is relied on.** The linked gates' own stored draws were re-paired so that
+  their doses keep the real correlations, in place of the chained Frechet bound. The joint reading
+  is near independent (common r 0.35%), but re-pairing cannot reach five real links; with those
+  bounded, common r without W41 0.45%, J3 0.51%, IR95 0.251 / 0.292. tally-11-open's chain is not
+  the most cautious reading of its own links (it multiplies some linked gates as independent
+  before taking the minimum): bounding every link gives common r **0.70%**, IR95 **0.275 / 0.321**
+  (J3 0.64%, below the chain's 0.70%). Every reading between 0.35% and 0.70% depends on which links
+  are bounded, a choice no card fixed. A keying error was found and corrected: W121-W56 is +0.030
+  on 2,406 cells, not +0.22 on Japan cells only; the chain with only that corrected gives 0.46%
+  (not carded). Relied on (CoS ruling R2): common r about 0.70%, IR95 about 0.275 / 0.32, J3 0.70%
+  (chain); the chain (0.63%, 0.249 / 0.237) and the joint simulation (about 0.46%, J3 0.51%) are
+  named beside it. No decision, guard or bar uses the tighter figures.
 - **tally-9 (#519): W125 joins the equity family; the cross-calendar check loosens the bounds.**
   Post hoc throughout; *provisional: rests on null draws built from a source copy now held for reproduction only; superseded by the custody re-tally (tally-11-open, #545)*; its numbers are quoted only in its own record. W125
   reproduces (gap 4e-14) and has 76.5% power at r 1%; check E across calendars binds three pairs
@@ -2732,7 +2763,7 @@ five kill-only passes (W32, W36, W45, W53, W73), each killed by its replication;
 - Data quality (smooth-screen-1, #246, descriptive): **606 cached series-periods screened for
   smoothing, averaging, interpolation and staleness**: 45 smoothed or interpolated, 43 stale, 56
   mildly averaged, 461 raw, 1 too short. One past result could carry look-ahead: invest-1's train period used
-  Shiller's GS10, a straight line between January values before 1953-04 (rescored in #250: the
+  Shiller's 10-year yield, a straight line between January values before 1953-04 (rescored in #250: the
   edge stays). Every other scored verdict is unaffected or would only get stronger.
 - Data fix (rail-1, #242): **the cached publisher D railroad file (US railroad stock price index, smoothed (P15 b)) is Macaulay's smoothed
   curve, not the price index** (lag-1 autocorrelation +0.96, a two-sided smoother, so a trend rule

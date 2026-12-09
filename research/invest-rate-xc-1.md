@@ -127,3 +127,21 @@ reads in ledger-consistency-2's label-plus-parenthesis format). One gate row in
   demeaning lengths, horizons, deflators, country sets, war rules or controls.
 - Not proposed: the post hoc bond-excess result (t -2.89) is a shown cell; turning it into a gate
   after seeing it would be a redo after the fact.
+
+## Re-read note (power-scale-recompute-1, 2026-12-09; post hoc, nothing re-scored)
+
+The guard's 0.83 was read on the **per-row** scale (analytic formula, N_eff 226 unit-years),
+while the earlier gates' 18.8% (W48) and 12.8% (W101) are gate-power-2 figures on the **pooled
+per-period** scale (`gatepower2.ir_at`: mean t shift / sqrt(years)): the guard set two different
+effect sizes side by side (power-calib-1, #575). On the pooled scale of the CoS ruling of
+2026-12-09 the same analytic form gives P = Phi(0.30 x sqrt(125 years) - 3.209) = **0.558** at
+IR 0.30 (0.063 at IR 0.15), before any small-sample correction; 0.558 is below 0.70, so on that
+scale the guard would not have passed (it would still be more than twice W101's 12.8%). W101's
+cached gate-power-2 draws are refused by the code gate (`snaps.GP2_UNTOUCHED_P8_RUN`), so this
+lane has no new figure for it; W48's row is held. **The result stands and counts as it was
+counted** (W125, +1 gate under W48's mechanism, failed); no count changes.
+R1 (`docs/DECISIONS.md`, #575) would state this guard by simulating the card's design
+(`powercalib1.design_power`, at least 100,000 null draws for the critical value, a floor under the
+real-null value); not done here, and the analytic figure above is before that correction, so if
+anything high. Lead's ruling (2026-12-09, review of #578): this dated re-read note only, no re-statement of the
+guard; results and counts stand. Details: `research/power-scale-recompute-1.md`.

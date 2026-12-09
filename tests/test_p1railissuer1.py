@@ -2,18 +2,35 @@
 
 from __future__ import annotations
 
+import importlib.util
 import math
 import sys
 from collections import Counter
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import p1railissuer1 as m  # noqa: E402
+LIB = Path(__file__).resolve().parents[1] / "research" / "lib"
 
 
-def row(sid: str, mo: int, price: float, key: str = "ALPHA BETA GAMMA", yld: float = 0.04) -> m.Row:
+def _load() -> ModuleType:
+    if str(LIB) not in sys.path:
+        sys.path.insert(0, str(LIB))
+    spec = importlib.util.spec_from_file_location("p1railissuer1", LIB / "p1railissuer1.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["p1railissuer1"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+m = _load()
+
+
+def row(
+    sid: str, mo: int, price: float, key: str = "ALPHA BETA GAMMA", yld: float = 0.04
+) -> object:
     return m.Row(sid, mo, price, 4.0, yld, True, key, "R-foreign")
 
 
@@ -54,7 +71,7 @@ def test_spike_rule() -> None:
     assert len(m.clean(rows, Counter())) == 5
 
 
-def quote(sid: str, mo: int, price: float, iss: str = "I001-foreign") -> m.Quote:
+def quote(sid: str, mo: int, price: float, iss: str = "I001-foreign") -> object:
     return m.Quote(sid, iss, mo, price, 0.0, False, True)
 
 
