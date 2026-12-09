@@ -29,7 +29,11 @@ import long_macro as lm  # noqa: E402
 import long_macro_fetch as mf  # noqa: E402
 import long_x as lx  # noqa: E402
 import long_x_build as lxb  # noqa: E402
-from snaps import SHILLER_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    SHILLER_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 
 RESULTS = HERE.parents[0] / "results"
 Series = list[tuple[date, float]]
@@ -75,7 +79,7 @@ def p8v4(sid: str) -> Series:
     P8 file (research/p8-resource-1.md)."""
     if sid in lxb.p8sub.COPY_LAST["data-long-4"]:
         return lx.parse_p8v(lxb.p8sub.copy_text("data-long-4", sid, lxb.root()))
-    return lx.parse_p8v((root() / p8path(f"<P8V>/{mf.VINTAGE}/{sid}.csv")).read_text())
+    return lx.parse_p8v(p8_guard(root() / p8path(f"<P8V>/{mf.VINTAGE}/{sid}.csv")).read_text())
 
 
 @cache

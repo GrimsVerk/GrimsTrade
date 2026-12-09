@@ -34,7 +34,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
@@ -197,7 +201,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         f"7. annual step dose, rows 1966-09 .. 2025-08: "
         f"{cell(g, build(mkt, daily, spec_l), dose=annual_dose(idle_a), spec=spec_l)}"
     )
-    gap = gap_series(parse_unrate((root / UNEMPLOYMENT).read_text()))
+    gap = gap_series(parse_unrate(p8_guard(root / UNEMPLOYMENT).read_text()))
     c.append(f"8. residual on the unemployment gap: {cell(g, dose=residualise(d, gap))}")
 
     out = ["# W108 `strike-idleness` (strike-idleness-1; card research/cards/strike-idleness-1.md)",

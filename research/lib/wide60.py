@@ -33,7 +33,12 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import p8sub  # noqa: E402
-from snaps import FRENCH_PIN, p8_id, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8_id,
+    p8path,
+)
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
@@ -193,7 +198,7 @@ def main() -> None:  # pragma: no cover - needs the cache
         return monthly(parse_p8_csv(p8sub.read_copy(root, f"{P8}/{sid}.csv")), 10**9)
 
     vint: dict[str, Vintages] = {}
-    for p in sorted((root / P8V).glob("*.csv")):
+    for p in sorted(p8_guard(root / P8V).glob("*.csv")):
         for sid, v in parse_p8v(p.read_text()).items():
             vint.setdefault(sid, {}).update(v)  # keyed by P8's own id (file header)
 

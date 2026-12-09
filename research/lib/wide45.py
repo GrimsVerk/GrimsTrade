@@ -42,7 +42,10 @@ import gatepower as gp  # noqa: E402
 import hhcredit1 as hh  # noqa: E402
 import paneldksize1 as pds  # noqa: E402
 import panelnull  # noqa: E402
-from snaps import p8path  # noqa: E402
+from snaps import (
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,  # noqa: E402
+)
 from wide25 import excess, mi, null_stats, wsum, ym  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
@@ -419,7 +422,7 @@ def fetch() -> None:  # pragma: no cover - network
 
 def load(sid: str) -> dict[str, Series]:  # pragma: no cover - needs the cache
     v: dict[str, Series] = {}
-    for p in sorted((cache() / P8V_DIR).glob(f"{sid}_*.csv")):
+    for p in sorted(p8_guard(cache() / P8V_DIR).glob(f"{sid}_*.csv")):
         v.update(parse_vintages(p.read_text()))
     return v
 

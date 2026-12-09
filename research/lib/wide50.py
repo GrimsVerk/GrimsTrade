@@ -29,7 +29,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_WIDE49_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_WIDE49_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from wide27 import mi, null_stats, ym  # noqa: E402
 from wide28 import Spec, build, fit  # noqa: E402
 from wide32 import neg_rank, passes_neg  # noqa: E402
@@ -246,8 +250,8 @@ def main() -> None:  # pragma: no cover - needs the cache
     mkt, daily = load_market()
     vint = load_vintages()
     root = cache_root()
-    cur_m = parse_p8((root / p8path(f"{P8_DIR}/G.17 CAPUTL.B00004.S.csv")).read_text())
-    cur_t = parse_p8((root / p8path(f"{P8_DIR}/G.17 CAPUTL.B50001.S.csv")).read_text())
+    cur_m = parse_p8(p8_guard(root / p8path(f"{P8_DIR}/G.17 CAPUTL.B00004.S.csv")).read_text())
+    cur_t = parse_p8(p8_guard(root / p8path(f"{P8_DIR}/G.17 CAPUTL.B50001.S.csv")).read_text())
     g_all, growth, lag = asknown(vint, mi(1958, 1), ROWS[1])
     gap = {m: x for m, x in g_all.items() if m >= DOSE_FIRST}
     dose = hinge(gap)

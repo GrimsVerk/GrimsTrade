@@ -32,7 +32,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from wide27 import mi  # noqa: E402
 from wide28 import Spec, build, fit, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
@@ -137,7 +141,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     c3 = parse_valet((root / C3).read_text(encoding="utf-8-sig"))
     tb_boc = parse_valet((root / TB_BOC).read_text(encoding="utf-8-sig"))["V122531"]
     tb_pubb = {mi(d.year, d.month): v for d, v in
-              parse_p8_csv((root / TB_PUBB).read_text()).items()}  # fmt: skip
+              parse_p8_csv(p8_guard(root / TB_PUBB).read_text()).items()}  # fmt: skip
     with zipfile.ZipFile(root / INTL) as z:
         mkt = parse_local_mkt(z.read("Canada.Dat").decode("latin-1"))
     with zipfile.ZipFile(root / DAILY_US) as z:

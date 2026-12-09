@@ -37,7 +37,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from snaps import FRENCH_PIN, p8path  # noqa: E402
+from snaps import (  # noqa: E402
+    FRENCH_PIN,
+    p8_guard,  # noqa: E402  (P8-origin: reproduction only, p8-slip-2)
+    p8path,
+)
 from wide27 import mi, parse_factors  # noqa: E402
 from wide28 import Spec, build, parse_daily  # noqa: E402
 from wide55 import Gate, cell, dose_head, m_end, m_label, result_block, run_gate  # noqa: E402
@@ -198,7 +202,7 @@ def main() -> None:  # pragma: no cover - needs the cache
     root = cache_root()
 
     def p8(sid: str) -> dict[date, float]:
-        return parse_p8_csv((root / p8path(f"{P8}/{sid}.csv")).read_text())
+        return parse_p8_csv(p8_guard(root / p8path(f"{P8}/{sid}.csv")).read_text())
 
     with zipfile.ZipFile(root / FACTORS) as z:
         mkt = parse_factors(z.read(z.namelist()[0]).decode("latin-1"))
