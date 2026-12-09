@@ -2196,3 +2196,21 @@ for a kill-only pass.
 | Gate (run, branch) | Placebos | Backward shift of a price-responsive dose? | True statistic | Could the verdict flip? |
 |---|---|---|---|---|
 | W125 `invest-rate-xc` (invest-rate-xc-1, `cards/invest-rate-xc-1.md`, card label W-new, number given by the lead, gate IX1; under W48's mechanism, lead's rulings: +1 gate, no new mechanism, counted whatever it finds; re-test of a dead mechanism allowed by the power guard shown on the card before any number (analytic power 0.83 at IR 0.30 against W48's best 18.8%); JST R6, 16 countries, investment / GDP minus its trailing 10 kept years, outcome the log equity excess return of year t+2, controls own past returns and eq_dp, country and year effects, DK t by year 2 lags; as-known caveat: JST values are later reconstructions; no count section) | earlier-dose calendars k = 5..44 years (gating); 1,000 shared-phase joint surrogates (#284, seed 4801, gating); rule (b) out of scope (annual panel with year effects) | not used (earlier only) | b -0.00211 per pp of GDP (-0.0060 per SD 2.87 pp; predicted < 0), DK t -1.31, rank 5 of 41; shared-phase percentile 17.2 (5% quantile -2.48); 1,585 rows, outcome years 1880-2020 | no: misses t, calendar rank and the shared-phase condition; halves and suspect-free b keep the sign (t -1.60 / -0.57, -1.89); dead, no re-run |
+
+## Count after W125 (invest-rate-xc-1, #512, 2026-12-09; count note appended by ideas-hunt-4 at the lead's request, reconciliation only, no new gate or try; W125 counted under W48's mechanism, lead's call)
+
+W125 `invest-rate-xc` (#512) landed after "Count after summary-31" with only its one-row table
+above and no count section, so `research/lib/ledgerconsistency1.py` fell back to "new" and
+printed 149 mechanisms. Its row and its record say the lead's rulings: +1 gate, no new
+mechanism (under W48's mechanism, re-test of a dead mechanism allowed by the power guard on its
+card), counted whatever it finds; it fails. This section only states that count. Anchor:
+"Count after summary-31" (148 mechanisms, 30 tested by a strategy, 128 gates, ten kill-only
+passes).
+
+| Step | PR (lane) | Classification (lead's call) | Mechanisms | Tested by a strategy | Gates |
+|---|---|---|---:|---:|---:|
+| anchor | #513 (summary-31) | after R123; count after summary-31 | 148 | 30 | 128 |
+| W125 | #512 (invest-rate-xc-1) | under W48's mechanism (re-test of a dead mechanism, power guard passed); fails | 148 | 30 | 129 |
+
+**148 mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes**
+(unchanged list); family bar p < 0.10 / 148 = 0.00068 (0.000676; mechanism-bar z 3.205).
