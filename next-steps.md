@@ -3382,7 +3382,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: R117 and W115 (z-within-country designs) on the per-calendar adapter (`tallyr114.Rescaled`), one yardstick for the R114 / R117 pair; R117 sets the J3 minimum.
   - tally-10-joint: include R114 in the joint simulation (under a joint null it is no longer dominated by a minimum).
 
-- IN PROGRESS 2026-12-09 tally-calendar-adapters: R117 and W115 on tally-r114's per-calendar adapter, recompute tally-9 readings (note row, no gate); branch tally-calendar-adapters
+- DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Every tally-9 / tally-r114 reading moves by exactly 0, also with every check E pair with W50 or W53-W56 bound (p8-exit-1 sensitivity). No P8-origin file read (audit hook). No gate, no count change.
+  - tally-10-joint: use this lane's R117 / W115 draws (cache `tally-calendar-adapters/`).
+  - LEAD: do stored per-draw statistics of W50 / W53-W56 (computed earlier from P8-origin data) fall under p8-exit-1? If yes, every equity tally needs a version without them.
 
 ## Lane queue (each from `main`)
 
