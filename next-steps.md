@@ -865,6 +865,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   (tally-12-joint, #553). INDEX: 27 rows (400). Guide counts. Register re-run on every remote branch: 5,913 tries, N 1,761 /
   N_eff 798 / z 4.84 unchanged. 32 entries here marked `[folded: summary-33]`. No statistic, no try.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
+  no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
+  Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
+  assumed N_eff 200, power 0.11 / 0.76 at IR 0.15 / 0.30; new by search or W29's; counter-evidence Zhang JF 2025).
+  Rank 2 `country-risk-xc` (WGI design 0.95 at IR 0.30 but revised values; OECD design 0.58; under W57 or W27 the
+  re-test guard fails). Rank 3 `tax-wedge-xc` (Sialm; OECD dividend tax, 0.66, under the line).
+  - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
+    archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
+    WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
 - DONE p1-stale-ownvol-1 (DEEPER, PR #571; `research/p1-stale-ownvol-1.md`): stale-price check of the P1 equity
   index (London equities 1869-1926, private dataset P1), then own-vol if the index passed the card's smoothness line.
   Robust index (only pairs with the month's high above its low at both ends; keeps 0.96 of group-months, 19 groups):
@@ -878,14 +886,6 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
   - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
   - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
-  no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
-  Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
-  assumed N_eff 200, power 0.11 / 0.76 at IR 0.15 / 0.30; new by search or W29's; counter-evidence Zhang JF 2025).
-  Rank 2 `country-risk-xc` (WGI design 0.95 at IR 0.30 but revised values; OECD design 0.58; under W57 or W27 the
-  re-test guard fails). Rank 3 `tax-wedge-xc` (Sialm; OECD dividend tax, 0.66, under the line).
-  - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
-    archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
-    WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
