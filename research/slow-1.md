@@ -95,7 +95,7 @@ with 192 tests run together it has to reach 3.40 to count.
    largest in-sample numbers here (0.146 at 13 weeks) and unstable signs, on about 300
    independent observations. The S&P 500 from 1962 and the Nikkei, FTSE and DAX add the
    inflation decades our six assets never saw (macro-1's Fed gate won there, p 0.06). A screen
-   of four inputs fixed now (`cpi_yoy`, `real_ff`, `dff30`, `usd_13w`) at 4 and 13 weeks on that
+   of four inputs fixed now (`cpi_yoy`, `real_ff`, `ffr30`, `usd_13w`) at 4 and 13 weeks on that
    pool has a family of 16, not 192, and several times the quarters.
 3. **chain-1: coin inputs need a cross-section, not a longer wait.** Transaction growth is the
    one coin input that is coin-specific rather than market-wide (BTC +0.26 at 13 weeks in sample,
@@ -144,8 +144,8 @@ finite input. Same as `results/info-1.md` apart from the horizon.
 - **rl-3's real inputs, 26 of its 27** (`results/rl-3-inputs.md`): the 15 price features of
   `ml.py` (`z7`, `z30`, `z91`, `z182`, `z365`, `up_12m`, `sma_gap`, `log_vol`, `vol_shock`,
   `dd_1y`, `since_high`, `breadth`, `univ_mom_1m`, `univ_vol_shock`, `rank_12m`), `halving`
-  (coins only; missing for the other four), and the 10 macro inputs (`dff30`, `dff_chg182`,
-  `real_ff`, `curve`, `baa20`, `real_m2`, `unrate_rise`, `cpi_yoy`, `dgs10`, `iv`). The 27th,
+  (coins only; missing for the other four), and the 10 macro inputs (`ffr30`, `ffr_chg182`,
+  `real_ff`, `curve`, `baa20`, `real_m2`, `unemp_rise`, `cpi_yoy`, `ust10y`, `iv`). The 27th,
   `coin`, is a constant per asset, not a forecast: left out.
 - The seven **trend inputs** (`z7`, `z30`, `z91`, `z182`, `z365`, `up_12m`, `sma_gap`) are what
   `tsmom12` already has. They are measured and counted in the correction, but a trend input over

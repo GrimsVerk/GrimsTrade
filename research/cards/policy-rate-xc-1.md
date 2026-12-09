@@ -112,7 +112,7 @@ one market each:
   control. Cached by data-wide-3; CC BY-NC 4.0 (cite Jensen, Kelly and Pedersen, JF 2023);
   statistics only, no rows printed or committed. Ken French's country files are not used (21
   markets; JKP covers the 57).
-- No Yahoo, no P0-P19 file, no FRED-origin file, no ECB data API.
+- No Yahoo, no P0-P19 file, no P8-origin file, no ECB data API.
 
 ## PRX1 design
 

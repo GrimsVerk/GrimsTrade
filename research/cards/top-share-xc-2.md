@@ -91,7 +91,7 @@ year), (iii) years before the span (T <= first). Two disjoint parts, one row per
 - JKP global factor data, country market returns, monthly, value-weighted, capped (CC BY-NC;
   Jensen, Kelly and Pedersen 2023), `<cache>/data-wide-3/jkp/2026-12-08/`: the USD market return
   `ret`. Never committed; statistics only.
-- No P0-P19 file, no FRED-origin file, no Yahoo request. MPRA not touched.
+- No P0-P19 file, no P8-origin file, no Yahoo request. MPRA not touched.
 
 ## TS1 design
 
