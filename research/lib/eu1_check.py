@@ -8,11 +8,10 @@ from __future__ import annotations
 
 import csv
 from datetime import date
-from pathlib import Path
 
+import harness  # the bars come from the held copy (P0, reproduction only)
 import numpy as np
 
-DATA = Path(__file__).resolve().parents[1] / "data"
 CUT = date(2025, 11, 10)  # harness.TRAIN_LAST_BAR
 
 TWIN = {
@@ -23,9 +22,7 @@ TWIN = {
 
 
 def closes(sym: str) -> dict[date, float]:
-    path = DATA / "adj" / f"{sym}.csv"
-    if not path.exists():
-        path = DATA / "bars" / f"{sym}.csv"
+    path = harness.find_bar(sym, "adj") or harness.bar_path(sym, "bars")
     with path.open(newline="") as f:
         out = {date.fromisoformat(r["date"]): float(r["close"]) for r in csv.DictReader(f)}
     return {d: c for d, c in out.items() if d <= CUT}
@@ -48,7 +45,7 @@ def main() -> None:
           "Weekly corr | CAGR - twin's |")  # fmt: skip
     print("|---|---|---|---:|---:|---|---:|---:|---|---:|---:|")
     for sym, twin in TWIN.items():
-        if not (DATA / "bars" / f"{sym}.csv").exists():
+        if harness.find_bar(sym, "bars") is None:
             continue
         c = closes(sym)
         ds = sorted(c)

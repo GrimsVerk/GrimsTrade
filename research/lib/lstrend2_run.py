@@ -588,7 +588,7 @@ def part_a(root: Path) -> None:
 
 def gspc_prices() -> dict[str, dict[date, float]]:
     out = {}
-    with (harness.RESEARCH / "data" / "bars" / "GSPC.csv").open() as f:
+    with harness.bar_path("GSPC", "bars").open() as f:
         for r in csv.DictReader(f):
             d = date.fromisoformat(r["date"])
             if date(1960, 1, 4) <= d <= LAST_DAY:

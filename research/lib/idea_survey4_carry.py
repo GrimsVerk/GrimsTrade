@@ -22,7 +22,6 @@ import survey4_rules as r
 import wide1 as w
 from harness import TRAIN_LAST_BAR
 
-from grimstrade import data
 from grimstrade.data import Bar
 
 IDEA = "ts-carry"
@@ -46,7 +45,7 @@ def _cut(bars: Sequence[Bar]) -> list[Bar]:
 
 def bill() -> macro.Step:
     """13-week T-bill yield (Yahoo ^IRX), a close on day x usable from x + 1."""
-    bars = _cut(data.load(harness.RESEARCH, "IRX", harness.UNIVERSE))
+    bars = _cut(harness.load_raw("IRX"))
     days = [b.date for b in bars]
     return macro.Step(r3.usable_from(days), [b.close / 100 for b in bars])
 
@@ -75,7 +74,7 @@ def build(sym: str) -> None:
     if sym in _carry:
         return
     b = bill()
-    raw = _cut(data.load(harness.RESEARCH, sym, harness.UNIVERSE))
+    raw = _cut(harness.load_raw(sym))
     days = [x.date for x in raw]
     if sym in BOND:
         y = y10()
@@ -84,7 +83,7 @@ def build(sym: str) -> None:
         dv = shiller_div()
         vals = [dv.at(x.date) / x.close - b.at(x.date) for x in raw]
     else:
-        adj_bars = _cut(harness._load_csv(harness.DATA / "adj" / f"{sym}.csv"))
+        adj_bars = _cut(harness._load_csv(harness.bar_path(sym, "adj")))
         adj = {x.date: x.close for x in adj_bars}
         rc = [x.close for x in raw]
         divs = r.dividends(days, rc, [adj[d] for d in days])

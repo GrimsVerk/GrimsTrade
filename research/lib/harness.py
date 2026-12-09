@@ -165,6 +165,29 @@ def _bar_file(dirs: Sequence[Path], sub: str, sym: str) -> Path | None:
     return None
 
 
+def find_bar(sym: str, sub: str = "adj") -> Path | None:
+    """The file of `sym` in `sub` (`bars`: raw, `adj`: dividend-adjusted) of the first held
+    folder (`bar_dirs`) that has it, or None. Research code reads the bars through this (or
+    `bar_path`, `load_raw`, `load_history`), never from `research/data/` directly."""
+    if sub not in ("bars", "adj"):
+        raise ValueError(sub)
+    return _bar_file(bar_dirs(), sub, sym)
+
+
+def bar_path(sym: str, sub: str = "adj") -> Path:
+    """`find_bar`, failing clearly when no held folder has the file."""
+    path = find_bar(sym, sub)
+    if path is None:
+        raise FileNotFoundError(f"no {sub}/{sym}.csv in {bar_dirs()}. {P0_HELD}")
+    return path
+
+
+def load_raw(sym: str) -> list[Bar]:
+    """Raw bars of `sym` from the held copy, checked as `grimstrade.data.load` checks them
+    ([] when no folder has the file, as `data.load` gives for a missing file)."""
+    return _load_raw(bar_dirs(), sym)
+
+
 def _load_raw(dirs: Sequence[Path], sym: str) -> list[Bar]:
     """Raw bars of `sym`, checked as `grimstrade.data.load` checks the live store (header and
     field count, dates strictly increasing, no ETF bar on a weekend); [] when no folder has it."""
