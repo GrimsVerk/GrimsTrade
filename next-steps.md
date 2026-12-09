@@ -862,7 +862,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   N_eff 640 whole panel / 378 untouched leg (return years 1984-2002 and 2019-2024), power 0.31 / 0.99 at IR 0.15 / 0.30
   on the untouched leg (event-count check 0.18 / 0.92). Weak theory: a corporate rate is not Sialm's investor-level wedge;
   the card tests a corporate-tax risk wedge (b > 0); Wang and Macy (2021) point the other way. Prior about 4%.
-  - Lead decides: counting (new by the lane, or under W124: re-test guard passes) and go / no go for gate TW1.
+  - Step 1b (lead's call: new for now, W131 reserved): simulated power of TW1's actual DK t on the untouched leg
+    0.918 / 0.9995 at IR 0.15 / 0.30 (2,000 draws), guard met; null size 1.1% at the bar (DK t liberal). NEXT: TW1
+    gets the lead's go after a fresh review merges #562 (run per the card; W131).
   - CoS: confirm the open reading of the Tax Foundation dataset. WIDER: OECD dividend-income rate (hand download) for
     the combined wedge.
 - DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;

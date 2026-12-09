@@ -65,3 +65,30 @@ overstate the information. Counting each rate change as one observation instead:
 ## Re-test guard if counted under W124
 
 TW1's untouched leg 0.986 at IR 0.30 (event check 0.917) >= 0.70 and >= 2 x 0.125: **passes**.
+
+## Step 1b: simulated power of TW1's actual statistic (card amendment 1; no return read)
+
+Run 2026-12-09 UTC: `uv run python -I research/lib/p8audit.py research/lib/taxwedgexc1_step1.py
+step1b` (code 65c7899e, card amendment pushed first at 380aeb68), one process, single-threaded
+BLAS. Untouched leg: 1,110 rows, 89 markets, 25 return years 1984-2024 (2003-2018 empty), real
+dose z-scored; synthetic y, r0, r1; exact two-way projection; DK t by return year, 2 Bartlett
+lags; z 3.211; 2,000 draws per cell; seeds 131001 / 131002 plus IR x 100.
+
+| Noise | IR | **P(b > 0, t >= 3.211)** | P(t >= 2) | P(\|t\| >= 1.96) | Mean t | SD t | Mean t / sqrt(25) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| central | 0 (null) | 0.0110 | 0.0625 | 0.1260 | -0.020 | 1.317 | -0.004 |
+| central | 0.15 | 0.9180 | 0.9905 | 0.9910 | 5.789 | 2.082 | 1.158 |
+| central | **0.30** | **0.9995** | 1.0000 | 1.0000 | 11.468 | 3.316 | 2.294 |
+| i.i.d. (shown) | 0 (null) | 0.0085 | 0.0600 | 0.1210 | 0.032 | 1.279 | 0.006 |
+| i.i.d. (shown) | 0.15 | 0.9290 | 0.9940 | 0.9950 | 5.645 | 1.923 | 1.129 |
+| i.i.d. (shown) | 0.30 | 1.0000 | 1.0000 | 1.0000 | 11.295 | 3.081 | 2.259 |
+
+**Guard (central, IR 0.30): 0.9995 >= 0.70: met.**
+
+**Size:** under the null the DK t is liberal. The share with t >= 3.211 is 1.1%, against a nominal
+0.066%. The share with |t| >= 1.96 is 12.6%, against 5%. The SD of t is 1.32 with 25 year sums.
+The gate's calendar-rank and #284 conditions are its size controls; they are not simulated here.
+
+**Effect-size scale:** the planted IR is per row. IR 0.30 corresponds to a mean t / sqrt(25) of
+2.3 per return year. That is a very large country-panel effect, and IR 0.15 is still 1.2 per year.
+The simulation shows the statistic can see such effects. It does not make them likely.

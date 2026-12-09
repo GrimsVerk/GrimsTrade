@@ -57,10 +57,31 @@ downloaded is committed or deleted.
   the opposite sign (cuts followed by higher returns). Prior P(kill-only pass) about 4%. **The
   gate can detect a modest effect, but there is little reason to expect one.**
 
+## Step 1b (lead's call after step 1; card amendment 1, pushed before any draw)
+
+The lead counted TW1 **new for now** (the CoS may overrule; the guard passes either way) and
+reserved gate id **W131**, with no go yet. The reason: the analytic power above treats rows as
+independent, while TW1's DK t rests on 25 return-year sums. Step 1b simulates TW1's exact
+statistic on synthetic outcomes. It uses the untouched leg's real rows and real dose, the
+two-way projection, DK t with 2 lags, and 2,000 seeded draws per cell in one process. **Still
+no return value was read.**
+
+- **Simulated power (central noise), P(b > 0 and DK t >= 3.211): 0.918 at IR 0.15, 0.9995 at
+  IR 0.30.** With i.i.d. noise (shown only): 0.929 and 1.000.
+- **Guard met: 0.9995 >= 0.70.** By the lead's rule, TW1 gets the go after a fresh review merges
+  #562. The analytic figures above are superseded for the guard.
+- **Size under the null:** 1.1% of draws reach t >= 3.211, against a nominal 0.066%. 12.6% reach
+  |t| >= 1.96, against 5%. The DK t on 25 year sums is liberal; the calendar-rank and #284
+  conditions are what hold the gate's size.
+- **Read with care:** the planted IR is per row. IR 0.30 means a mean t / sqrt(25) of 2.3 per
+  year, and IR 0.15 means 1.2, both very large for country returns. High simulated power says the
+  statistic is not the bottleneck. **The caveat and prior below stand as written.** The mechanism
+  is weak in theory, the only cross-country evidence points the other way, and the prior is about 4%.
+
 ## For the lead
 
-1. **Counting:** new ("corporate-tax risk wedge"), my call; or under W124 (guard passes). Either
-   way +1 gate if run.
+1. **Counting:** the lead's call was new for now (W131 reserved; the CoS may overrule). Under W124
+   the guard would pass too. Either way +1 gate if run.
 2. **Go or no go for TW1** on the untouched leg (card design fixed: country and return-year
    effects, own past two years' returns as controls, Driscoll-Kraay t, 20 earlier-dose calendars,
    #284 shared-phase null, seed 2311). Given the weak theory, a no-go and parking it is a
