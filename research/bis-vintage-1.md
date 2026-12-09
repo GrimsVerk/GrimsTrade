@@ -159,3 +159,19 @@ All runs under `research/lib/p8audit.py` (exit 0, nothing refused).
   and reversal-3rd-1 read it) to `FLOWS` if a gate needs them; one line each.
 - A gate built on these series after a few snapshots: read with
   `bisvintage.file_for(decision_date - 1 day, flow)` and state the vintage calendar on its card.
+
+## 9. Notes
+
+- **2026-12-09 (custody-notes-1, CoS ruling 19:30 UTC): cadence until the owner decides.** No
+  desktop timer is set up until the owner says yes (his yes/no on timers is pending). Until then
+  a lane takes the dated snapshot whenever a lead runs near the 12th of the month, with the
+  commands of section 3 (`snapshot`, then `verify` and `compare`), so snapshot dates are
+  irregular. A late or missed month only makes the as-known values staler, never early
+  (section 3); a gate reading these files states the actual snapshot dates on its card.
+- **2026-12-09 19:25 UTC (custody-notes-1): today's dated snapshot.** Run under the open audit
+  (`p8audit.py`, exit 0, nothing refused). Today's folder `<cache root>/bis-vintage/2026-12-09/`
+  already existed, complete, from this lane's first run (17:55 UTC), so the tool made **0
+  requests** (no robots, terms or data request) and re-verified it: all ten hashes as in
+  section 4, `verify` "2026-12-09 ok". `compare` gives the same counts as section 5 (0 values
+  differing in all four files). Snapshots on disk: one (2026-12-09). The next new folder is the
+  first run on a later UTC date, near 2027-01-12.
