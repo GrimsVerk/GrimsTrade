@@ -870,11 +870,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   N_eff 640 whole panel / 378 untouched leg (return years 1984-2002 and 2019-2024), power 0.31 / 0.99 at IR 0.15 / 0.30
   on the untouched leg (event-count check 0.18 / 0.92). Weak theory: a corporate rate is not Sialm's investor-level wedge;
   the card tests a corporate-tax risk wedge (b > 0); Wang and Macy (2021) point the other way. Prior about 4%.
-  - Step 1b (lead's call: new for now, W131 reserved): simulated power of TW1's actual DK t on the untouched leg
-    0.918 / 0.9995 at IR 0.15 / 0.30 (2,000 draws), guard met; null size 1.1% at the bar (DK t liberal). NEXT: TW1
-    gets the lead's go after a fresh review merges #562 (run per the card; W131).
-  - CoS: confirm the open reading of the Tax Foundation dataset. WIDER: OECD dividend-income rate (hand download) for
-    the combined wedge.
+  - Step 1b: per-row scale 0.918 / 0.9995 at IR 0.15 / 0.30 (superseded). Pooled per-year portfolio scale (CoS
+    ruling): 0.043 / 0.109 at pooled IR 0.15 / 0.30 (2,000 draws), simulated null critical value 4.81 (SD t 1.30).
+    STOPPED at step 1: no TW1 gate, W131 not used by this lane, counts unchanged.
+  - CoS confirmed the Tax Foundation dataset open for non-commercial, no-republication use. WIDER: OECD
+    dividend-income rate (hand download) for the combined wedge, only with a design that has pooled-scale power.
 - [folded: summary-33] DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;

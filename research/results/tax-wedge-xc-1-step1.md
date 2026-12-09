@@ -92,3 +92,46 @@ The gate's calendar-rank and #284 conditions are its size controls; they are not
 **Effect-size scale:** the planted IR is per row. IR 0.30 corresponds to a mean t / sqrt(25) of
 2.3 per return year. That is a very large country-panel effect, and IR 0.15 is still 1.2 per year.
 The simulation shows the statistic can see such effects. It does not make them likely.
+
+## Step 1b, pooled scale (card amendments 2 and 3; CoS scale ruling; no return read)
+
+Run 2026-12-09 UTC: `... taxwedgexc1_step1.py step1b_pooled` (code 79a3f12d, amendments 2 and 3
+pushed first), and the post hoc shown cell `... step1b_direct` (code cfb6c0a9). Same 1,110 rows,
+real dose, statistic and noise models as above; 2,000 draws per cell; one process.
+
+**The design's own null (central noise, 20,000 draws, seed 133001):** SD of t **1.299**; share
+of draws with t >= 3.211 **0.97%** (nominal 0.066%). Quantiles of t: 0.95 **2.107**, 0.99
+**3.191**, 1 - 0.10 / 151 **4.812**. **4.812 is the design's simulated critical value.**
+
+**Guard row (amendment 2: per-row IR = pooled IR / 7.65):**
+
+| Noise | Pooled IR | Per-row IR | **P(b > 0, t >= 3.211)** | P(t >= 4.812) | P(t >= 2) | Mean t | SD t | Mean direct IR_pool |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| central | 0.15 | 0.0196 | 0.0425 | 0.0070 | 0.1730 | 0.800 | 1.355 | 0.132 |
+| central | **0.30** | 0.0392 | **0.1090** | 0.0135 | 0.3350 | 1.505 | 1.365 | 0.247 |
+| i.i.d. (shown) | 0.15 | 0.0196 | 0.0345 | 0.0060 | 0.1485 | 0.708 | 1.329 | 0.117 |
+| i.i.d. (shown) | 0.30 | 0.0392 | 0.1005 | 0.0145 | 0.3235 | 1.481 | 1.371 | 0.244 |
+
+**Guard (central, pooled IR 0.30): 0.109 < 0.70: not met.**
+
+**Conversion check (shown).** The direct per-year portfolio IR of the simulated portfolio is lower
+than mean t / sqrt(25). At per-row IR 0.30 the direct IR_pool is 1.148, against 2.294 for mean
+t / sqrt(25). The two differ because the years have unequal sizes: 1984-1987 have 1-2 rows, the
+others 21-83. The direct IR is also not linear in the per-row IR. With k = 7.65, pooled 0.30 plants
+a direct IR of 0.247, slightly less than intended. A post hoc cell, chosen after that check was
+seen, uses k = 1.148 / 0.30 = 3.83. That overshoots, to a direct IR of 0.48:
+
+| Noise | Pooled IR (k 3.83) | Per-row IR | P(b > 0, t >= 3.211) | P(t >= 4.812) | P(t >= 2) | Mean t | SD t | Mean direct IR_pool |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| central | 0.15 | 0.0392 | 0.1025 | 0.0150 | 0.3455 | 1.532 | 1.356 | 0.255 |
+| central | 0.30 | 0.0784 | 0.4170 | 0.1120 | 0.7525 | 3.022 | 1.482 | 0.481 |
+| i.i.d. | 0.15 | 0.0392 | 0.0985 | 0.0170 | 0.3145 | 1.496 | 1.355 | 0.245 |
+| i.i.d. | 0.30 | 0.0784 | 0.3855 | 0.0990 | 0.7435 | 2.953 | 1.461 | 0.470 |
+
+A direct IR_pool of exactly 0.30 lies between the two central rows (per-row IR about 0.048).
+Interpolated power there is about 0.18 at t >= 3.211. Even the overshooting cell reaches only
+0.42. **No calibration reaches 0.70.** At the design's own critical value of 4.81, power at pooled
+0.30 is 0.01-0.11.
+
+Note: the "i.i.d. check" line of the `step1b_pooled` output ran with central noise (the check call
+passes no noise argument). It is a duplicate of the central check, not an i.i.d. figure.

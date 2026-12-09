@@ -1,4 +1,4 @@
-# tax-wedge-xc-1 step 1: the corporate-rate dose is open (Tax Foundation, CC BY-NC 4.0) and broad: 90 JKP markets, N_eff 640 on the whole panel and 378 on the untouched leg, power 0.99 at IR 0.30 and 0.31 at IR 0.15 on the untouched leg. The mechanism is weak in theory. Gate TW1 waits for the lead
+# tax-wedge-xc-1 step 1: the corporate-rate dose is open (Tax Foundation, CC BY-NC 4.0, non-commercial use) and broad (90 JKP markets), but at the pooled per-year portfolio scale the gate's actual statistic has power 0.11 at IR 0.30 (simulated): the lane stops at step 1, no TW1 gate
 
 Lane `tax-wedge-xc-1`, 2026-12-09 (UTC), branch `tax-wedge-xc-1` from `main` 24681687. Idea:
 `research/ideas-hunt-7.md` rank 3 (`tax-wedge-xc`), on the **alternative source for corporate
@@ -68,8 +68,8 @@ no return value was read.**
 
 - **Simulated power (central noise), P(b > 0 and DK t >= 3.211): 0.918 at IR 0.15, 0.9995 at
   IR 0.30.** With i.i.d. noise (shown only): 0.929 and 1.000.
-- **Guard met: 0.9995 >= 0.70.** By the lead's rule, TW1 gets the go after a fresh review merges
-  #562. The analytic figures above are superseded for the guard.
+- **Guard met at the per-row scale: 0.9995 >= 0.70.** (Superseded: at the pooled scale the guard
+  fails and the lane stops; next section.) The analytic figures above are superseded for the guard.
 - **Size under the null:** 1.1% of draws reach t >= 3.211, against a nominal 0.066%. 12.6% reach
   |t| >= 1.96, against 5%. The DK t on 25 year sums is liberal; the calendar-rank and #284
   conditions are what hold the gate's size.
@@ -78,11 +78,38 @@ no return value was read.**
   statistic is not the bottleneck. **The caveat and prior below stand as written.** The mechanism
   is weak in theory, the only cross-country evidence points the other way, and the prior is about 4%.
 
+## Step 1b at the pooled scale (lead's scale call, confirmed by the CoS): **the lane stops at step 1; no TW1 gate**
+
+power-calib-1 (#575) found that the house guard had been computed at IR per row, while the anchors
+0.15 / 0.30 are pooled per-year portfolio IRs. The CoS confirmed the lead's call: guards cite the
+pooled per-period portfolio IR simulated on the card's design, and each card reports its design's
+own simulated null critical value. Card amendments 2 and 3 were pushed before these draws.
+
+- **Per-row scale (as carded in amendment 1):** 0.918 / 0.9995 at IR 0.15 / 0.30 (above). It is
+  kept as run. It is no longer the guard's scale.
+- **Pooled scale (the guard):** per-row IR = pooled IR / 7.65, fixed in advance from step 1b's
+  mean t / sqrt(25). **P(b > 0, DK t >= 3.211) = 0.043 at pooled IR 0.15 and 0.109 at pooled IR
+  0.30** (central noise; i.i.d. 0.035 / 0.101). **Guard not met (0.109 < 0.70).**
+- **Conversion check:** the simulated portfolio's direct per-year IR is lower than t / sqrt(years).
+  The years have unequal sizes: 1984-1987 have 1-2 rows. So k = 7.65 plants a direct IR of
+  0.25 rather than 0.30. A post hoc cell with k = 3.83 overshoots to 0.48 and gives 0.42. At a
+  direct 0.30, interpolated power is about 0.18. **No reading reaches 0.70.**
+- **The design's null:** SD of t 1.30. 0.97% of null draws reach t >= 3.211 (nominal 0.066%).
+  **The simulated critical value at 1 - 0.10 / 151 is 4.81.** At that value, power at pooled 0.30
+  is 0.01-0.11.
+- **Verdict:** under the lead's scale call, **tax-wedge-xc-1 stops at step 1. There is no TW1
+  gate, and W131 is not used by this lane.** Counts are unchanged. The step 1b per-row result
+  above ("guard met; TW1 gets the go after review") is superseded by this section.
+- The caveat and the prior of about 4% stand as written. Even with the power, the theory was weak.
+- **Source terms (CoS confirmed):** the Tax Foundation dataset is open for our **non-commercial,
+  no-republication** use under CC BY-NC 4.0. No commercial use, and raw files are never committed
+  or republished.
+
 ## For the lead
 
 1. **Counting:** the lead's call was new for now (W131 reserved; the CoS may overrule). Under W124
    the guard would pass too. Either way +1 gate if run.
-2. **Go or no go for TW1** on the untouched leg (card design fixed: country and return-year
+2. (Superseded by the pooled-scale verdict: no TW1.) **Go or no go for TW1** on the untouched leg (card design fixed: country and return-year
    effects, own past two years' returns as controls, Driscoll-Kraay t, 20 earlier-dose calendars,
    #284 shared-phase null, seed 2311). Given the weak theory, a no-go and parking it is a
    reasonable call too; the dose is cheap to keep (cached, open).
@@ -94,6 +121,6 @@ no return value was read.**
 
 ## For the CoS
 
-- Confirm the open reading of the Tax Foundation dataset (CC BY-NC 4.0 by the site-wide
+- (Confirmed by the CoS 2026-12-09: open for non-commercial, no-republication use.) Confirm the open reading of the Tax Foundation dataset (CC BY-NC 4.0 by the site-wide
   copyright notice; no licence file in the repository; the rates are compiled from accounting-firm
   guides, OECD and government sources). No browser item: nothing was refused or blocked.
