@@ -256,7 +256,7 @@ acceptable for this PR, since only the research rows reach the record in lower c
 lines in 16 files that hit only through non-English case words should get the names pass soon:
 under the 11:38 ruling a lower-case series code counts as a name.
 
-**Checks:** ruff, format, mypy clean; full suite inside `unshare -rn` without `-n`: running at this commit (result in the next one);
+**Checks:** ruff, format, mypy clean; full suite inside `unshare -rn` (loopback up) without `-n`, 3 file shards: 2,782 passed, 4 xfailed, 0 failed, 0 skipped;
 the guard tests with the private registry pass at this head (they fail at 2d33c059 without the
 register commit, as the record says).
 
