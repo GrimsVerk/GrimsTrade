@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 import random
+from collections import deque
 from collections.abc import Sequence
 from datetime import UTC, date, datetime, time, timedelta
 
@@ -124,6 +125,18 @@ def test_each_call_gives_fresh_lists() -> None:
     first = view.at(t)
     first["BTC"].clear()
     assert view.at(t)["BTC"] == bars and len(bars) == 10
+
+
+def test_sequences_that_cannot_be_sliced_and_later_changes_to_the_lists() -> None:
+    bars = [Bar(D0 + timedelta(days=k), 1.0, 1.0, 1.0, 1.0, 1.0) for k in range(10)]
+    t = datetime.combine(D0 + timedelta(days=5), time(0), tzinfo=UTC)
+    q = deque(bars)  # a Sequence without slicing: the filter took it, so must the bisect
+    same(VisibleHistory({"BTC": q}).at(t), data.visible_history({"BTC": q}, t))
+    mine = list(bars)
+    view = VisibleHistory({"BTC": mine})
+    want = view.at(t)
+    mine.insert(0, Bar(D0 - timedelta(days=9), 2.0, 2.0, 2.0, 2.0, 2.0))
+    same(view.at(t), want)  # read once, at the start: the insert is not seen
 
 
 def test_the_default_universe_and_its_errors_are_unchanged() -> None:

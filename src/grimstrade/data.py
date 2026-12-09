@@ -100,9 +100,12 @@ class VisibleHistory:
 
     def __init__(self, history: History, universe: Universe | None = None) -> None:
         u = UNIVERSE if universe is None else universe
-        self._symbols: list[tuple[str, Sequence[Bar], str, list[datetime] | None]] = []
-        for s, bars in history.items():
+        self._symbols: list[tuple[str, list[Bar], str, list[datetime] | None]] = []
+        for s, seq in history.items():
             c = u[s]
+            # A copy: later changes to the caller's list are not seen, and any Sequence (a deque
+            # cannot be sliced) slices as a list.
+            bars = list(seq)
             times = [close_time(c, b.date) for b in bars]
             in_order = all(a <= b for a, b in zip(times, times[1:], strict=False))
             self._symbols.append((s, bars, c, times if in_order else None))
@@ -113,8 +116,7 @@ class VisibleHistory:
             if times is None:
                 out[s] = visible(bars, c, at)
                 continue
-            head = bars[: bisect.bisect_right(times, at)]
-            out[s] = head if type(head) is list else list(head)
+            out[s] = bars[: bisect.bisect_right(times, at)]
         return out
 
 
