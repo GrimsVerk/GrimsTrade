@@ -850,6 +850,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 tally-12-joint: joint simulation of the cross-calendar linked gates on tally-11-open's open gate set (post hoc, descriptive); branch tally-12-joint
 - DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
