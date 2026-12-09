@@ -7,10 +7,14 @@ in EUR. Stops at the train cut (never shows a held-out bar).
 from __future__ import annotations
 
 import csv
+import sys
 from datetime import date
+from pathlib import Path
 
-import harness  # the bars come from the held copy (P0, reproduction only)
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # our own lib folder (isolated mode)
+import harness  # noqa: E402  (the bars come from the held copy: P0, reproduction only)
 
 CUT = date(2025, 11, 10)  # harness.TRAIN_LAST_BAR
 
