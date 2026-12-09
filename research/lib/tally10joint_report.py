@@ -68,11 +68,18 @@ def joint_curve(members: Sequence[str], per: Mapping[str, np.ndarray],
     return out
 
 
+R106_GROUP = ("W39", "R106b", "W64")  # R106's tally-8 partners (check A failed on all three)
+
+
 def reading(gates: Sequence[str], marg: Mapping[str, np.ndarray],
             per: Mapping[str, np.ndarray] | None, tup: Mapping[str, np.ndarray] | None,
-            idx: Mapping[str, np.ndarray] | None = None) -> np.ndarray:  # fmt: skip
+            idx: Mapping[str, np.ndarray] | None = None, bound_failed: bool = False
+            ) -> np.ndarray:  # fmt: skip
     """Joint component(s) from the tuples (per is None: every gate independent), the rest a
-    product of marginals."""
+    product of marginals. bound_failed (post hoc, after check A): the edges whose matched
+    correlation fell short (R106 with W39 / R106b / W64; W125 with R53) get the Frechet bound
+    instead: P(all) <= min(P(rest with R106), P(rest without R106) x P(group)), and
+    min(q_W125, q_R53)."""
     out = np.ones_like(next(iter(marg.values())))
     rest = list(gates)
     if per is not None and tup is not None:
@@ -80,7 +87,18 @@ def reading(gates: Sequence[str], marg: Mapping[str, np.ndarray],
             mem = [g for g in comp if g in gates]
             rest = [g for g in rest if g not in mem]
             ii = None if idx is None else idx[comp[0]]
-            out = out * joint_curve(mem, per, tup, ii)
+            grp = [g for g in R106_GROUP if g in mem]
+            if bound_failed and comp is PAIR and len(mem) == 2:
+                out = out * np.minimum(marg[mem[0]], marg[mem[1]])
+            elif bound_failed and comp is COMP and "R106" in mem and grp:
+                core = [g for g in mem if g not in grp]
+                j1 = joint_curve(core, per, tup, ii)
+                j2 = joint_curve([g for g in core if g != "R106"], per, tup, ii)
+                for g in grp:
+                    j2 = j2 * marg[g]
+                out = out * np.minimum(j1, j2)
+            else:
+                out = out * joint_curve(mem, per, tup, ii)
     for g in rest:
         out = out * marg[g]
     return out
@@ -199,6 +217,7 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
             row[f"product {lvl}"] = f(reading(gates, q, None, None))[lvl]
             for v in variants:
                 row[f"{v} {lvl}"] = f(reading(gates, q, per, tups[v]))[lvl]
+            row[f"bounded {lvl}"] = f(reading(gates, q, per, tups["main"], bound_failed=True))[lvl]
         out.append(row)
 
     for k, gs in common_sets().items():
@@ -223,6 +242,12 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
         for k, (gs, q, per, ir) in head.items():
             f = reading(gs, q, per, tups["main"], idx)
             mc[k].append(r7.ir_of(f)["IR95"] if ir else r7.r_of(f)["r95"])
+    for _ in range(nb):
+        idx = {"F5": rb.integers(0, n, n), "W125": rb.integers(0, n, n)}
+        for k, (gs, q, per, ir) in head.items():
+            f = reading(gs, q, per, tups["main"], idx, bound_failed=True)
+            mc.setdefault(k + ", A-failed edges bounded", []).append(
+                r7.ir_of(f)["IR95"] if ir else r7.r_of(f)["r95"])  # fmt: skip
     js["mc"] = {k: [float(np.quantile(x, a)) for a in (0.05, 0.5, 0.95)] for k, x in mc.items()}
     # ---- leave one out on the joint headline
     gs, q, per, _ = head["HM common r without W41"]
@@ -311,14 +336,15 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
          f"largest gap {js['baseline_gap']:.2g}: **{'passes' if js['baseline_ok'] else 'FAILS'}**.",
          "", "## Readings (95%; 90% in the json)", "",
          "| Family | Reading | tally-9 links ignored | product (this code) | random pairing | "
-         "**joint (main)** | joint, spread kept | tally-9 Frechet | joint vs Frechet |",
-         "|---|---|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+         "**joint (main)** | joint, spread kept | joint, A-failed edges bounded (post hoc) | "
+         "tally-9 Frechet | joint vs Frechet |",
+         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
     for r in js["readings"]:
         f = r7.fi if r["ir"] else r7.fr
         lv = "IR95" if r["ir"] else "r95"
         L.append(f"| {r['fam']} | {r['name']} | {f(r['t9_indep ' + lv])} | "
                  f"{f(r['product ' + lv])} | {f(r['random ' + lv])} | **{f(r['main ' + lv])}** | "
-                 f"{f(r['spread ' + lv])} | {f(r['t9_frechet ' + lv])} | "
+                 f"{f(r['spread ' + lv])} | {f(r['bounded ' + lv])} | {f(r['t9_frechet ' + lv])} | "
                  f"{r7.frel(r['main ' + lv], r['t9_frechet ' + lv])} |")  # fmt: skip
     L += ["", "Monte Carlo error (2,000 bootstrap resamples of whole joint tuples; 5% / median / "
           "95%): " + "; ".join(f"{k} " + " / ".join(r7.fi(x) if k.startswith("IR") else
