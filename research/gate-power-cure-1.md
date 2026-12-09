@@ -12,14 +12,14 @@
 - **Before / after against #550: no change**, because W82 stays held. The figures are computed
   from the held list of #550's head named in section 4 (`gpcure1.py --aggregates`), not copied.
 - **Code gate:** `snaps.p8_origin` now refuses gate-power-2's cached draws and designs of W58,
-  W91, W98, W99, W100, W101 and W108 (untouched rows whose capture runs read P8 copies beside the
+  W91, W95, W98, W99, W100, W101 and W108 (untouched rows whose capture runs read P8 copies beside the
   row; their recorded power figures stay in the aggregates) and of every row #550 holds (W82
   among them). They are handled like W56's and W74's: only files under `gate-power-2/` are
   refused, and the gates' other caches pass. The list was extended after the lead's rulings.
-- **Curable from files already on disk (listed, not cured):** probably W95, whose hold looks
-  like an audit labelling slip and needs a check. W90's open copy is on disk, but its known
-  re-run does not reproduce (section 3). (W99, W100 and W101 are untouched after #550's review,
-  so they are not held and not listed.)
+- **Curable from files already on disk (listed, not cured): none.** W90's open copy is on disk,
+  but its known re-run does not reproduce (section 3). W95, which this lane first listed as
+  probably mis-held, was found untouched by #550's second review fix, as were W99, W100 and
+  W101, so none of them is held any more.
 
 Meta lane `gate-power-cure-1`, 2026-12-09 (UTC). Ruling: CoS "prefer cure to withdrawal". Branch
 based on `gate-power-custody-2` (PR #550, not on `main` when this lane started). Card
@@ -68,12 +68,13 @@ file is pinned as `snaps.GPCURE1_RTDS_UR_PIN`.
 In `snaps`, `_P8_BUILT_FILE` / `_P8_BUILT_DIRS` / `_P8_BUILT_GATE` now hold two named lists next
 to W56 and W74:
 
-- `GP2_UNTOUCHED_P8_RUN` = W58, W91, W98, W99, W100, W101, W108: rows the audit left untouched
-  (their own inputs hold no P8 value), but whose capture runs also read P8 copies. W58 and W108
-  read them after the row's fits. W91, W98, W99, W100 and W101 read them before: an earlier
-  gate's inputs, W102's BEA series, or the H.8 as-known vintages of a shown cell. Their recorded
+- `GP2_UNTOUCHED_P8_RUN` = W58, W91, W95, W98, W99, W100, W101, W108: rows the audit left
+  untouched (their own inputs hold no P8 value), but whose capture runs also read P8 copies. W58
+  and W108 read them after the row's fits. W91, W95, W98, W99, W100 and W101 read them before:
+  an earlier gate's inputs, W96's or W102's BEA series, or the H.8 as-known vintages of a shown
+  cell. Their recorded
   power figures stay in the aggregates; only the cached draws and designs are refused.
-- `GP2_HELD` = W48, W51, W73, R73, W82, W83, W90, W95, W96, W97, W102, R99: every row #550 holds
+- `GP2_HELD` = W48, W51, W73, R73, W82, W83, W90, W96, W97, W102, R99: every row #550 holds
   (W63, W66 and W78 are refused everywhere already as bond gates). The held mark alone is too
   weak (lead's ruling).
 
@@ -88,8 +89,11 @@ drift apart.
 
 | Row | Open file on disk | What still blocks the cure |
 |---|---|---|
-| W95 (wide-58) | publisher B gold-holdings files under `wide-58/` (not a P8-origin path by `snaps.p8_origin`), datahub gold, French factors | **probably mis-held.** The audit blocked a file whose name starts with the P8 folder name, so its label became "P8 folder listing". In the code as run, that file is W96's BEA wage copy, opened before any fit. W95's own three inputs are open. A reviewer check is needed. The publisher B files were fetched by script on 2026-12-07, before the "hand download only" ruling for publisher B, and have no manifest line |
 | W90 (wide-55) | RTDS CPI vintages `pcpiMvMd.xlsx` (`dose-rebuild-1/phil/2026-12-08`), H.15 | on disk, but dose-rebuild-1's re-run gives t -0.58 against -0.61: it fails the reproduction bar (vintage history differs before 1999) |
+
+W95 was in this table as "probably mis-held" (its own inputs open; the blocked open was W96's
+BEA copy, whose audit label collapsed to "P8 folder listing"). #550's second review fix rebuilt
+it alone with every P8 open blocked and found it untouched, so it is no longer held.
 
 Not curable from disk (open copy absent): W48, W96, W97, W102 (BEA, hand download); W51 (G.19
 as-known vintages; only today's package is on disk); W83 (industrial production vintages; only
@@ -99,23 +103,24 @@ Canada bill rate before the Bank of Canada series starts); W82 (section 1).
 
 ## 4. Before / after (card step 1, last part)
 
-Computed by `uv run python -I research/lib/gpcure1.py --aggregates` over #550's held list as
-merged here. The head used is **#550 head `b798413b`** (the review fix: W99, W100 and W101
-untouched; 15 held rows, R36 withdrawn), which was not yet on `main` when this lane finished.
-No row is cured (`gpcure1.CURED` is empty), so after = before:
+Computed by `uv run python -I research/lib/p8audit.py research/lib/gpcure1.py --aggregates` over
+#550's held list as merged here. The head used is **#550 head `9d11198e`** (second review fix:
+W95, W99, W100 and W101 untouched; 14 held rows, R36 withdrawn), which was not yet on `main` when
+this lane finished. No row is cured (`gpcure1.CURED` is empty), so after = before:
 
-| Figure (main rule) | before (#550 head b798413b) | after (this lane) |
+| Figure (main rule) | before (#550 head 9d11198e) | after (this lane) |
 |---|---:|---:|
-| gate-power-2 kept rows | 64 | 64 |
-| gate-power-2 median power at r 1% | 45.1% | 45.1% |
-| gate-power-2 expected passes at r 1% | 30.2 | 30.2 |
-| all kept rows (gate-power-2 and -3) | 83 | 83 |
-| all kept rows: median at r 1% | 40.9% | 40.9% |
-| all kept rows: expected passes at r 1% | 38.2 | 38.2 |
+| gate-power-2 kept rows | 65 | 65 |
+| gate-power-2 median power at r 1% | 46.3% | 46.3% |
+| gate-power-2 expected passes at r 1% | 30.7 | 30.7 |
+| all kept rows (gate-power-2 and -3) | 84 | 84 |
+| all kept rows: median at r 1% | 41.5% | 41.5% |
+| all kept rows: expected passes at r 1% | 38.6 | 38.6 |
 
-On #550's earlier head `7b425de3` (18 held) the same command gave 61 / 43.1% / 28.4 and
-80 / 40.0% / 36.4, also unchanged by this lane. If #550 changes again before it lands, re-run the
-command; W82 is held on every reading.
+On #550's earlier heads the same command gave, also unchanged by this lane: `7b425de3` (18 held)
+61 / 43.1% / 28.4 and 80 / 40.0% / 36.4; `b798413b` (15 held) 64 / 45.1% / 30.2 and
+83 / 40.9% / 38.2. If #550 changes again before it lands, re-run the command; W82 is held on
+every reading.
 
 ## 5. Lead's rulings (2026-12-09, after the first hand-back)
 
@@ -128,7 +133,8 @@ command; W82 is held on every reading.
 3. **W99, W100 and W101's gate-power-2 draws are refused too**, while their recorded power figures
    stay in the aggregates (section 2).
 
-**Custody note (publisher B, W95).** The publisher B gold-holdings files that W95 reads
+**Custody note (publisher B, W95; #550 records the same question).** The publisher B
+gold-holdings files that W95 reads
 (`wide-58/`, two series files and one flow file) were fetched **by script on 2026-12-07**. That
 was before the CoS ruling of 2026-12-08 11:28 UTC that publisher B data are hand-download only.
 The files have **no manifest line** (no sha256 recorded at fetch). They are kept, not deleted
@@ -137,8 +143,6 @@ stay in use (the CoS's call) and add a manifest entry (sha256 of the files as he
 
 ## Follow-ups
 
-- DEEPER: check W95's hold (its own inputs look open; likely untouched, as #550's review found
-  for W99, W100 and W101).
 - LATER LANE (optional): rebuilt power rows for W82 and W90 on their open doses, labelled as
   rebuilt and kept out of the aggregates (ruling 1).
 - For the CoS: whether W95's script-fetched publisher B copies may stay in use (custody note).

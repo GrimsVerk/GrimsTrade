@@ -19,7 +19,7 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   of gate-power-custody stand as #550 holds them. A rebuilt row on a different open dose is a
   new computation, not a cure: W82 and W90 stay held (lead's ruling). gate-power-2's cached
   draws and designs of every held row, and of the untouched rows whose capture runs read P8
-  copies (W58, W91, W98, W99, W100, W101, W108; their recorded figures stay in the aggregates),
+  copies (W58, W91, W95, W98-W101, W108; their recorded figures stay in the aggregates),
   are refused by `snaps.p8_guard` like W56's and W74's (`research/gate-power-cure-1.md`).
 - 2026-12-09 (CoS plan 14:25 UTC, lane `gate-power-custody`): **power rows built from P8-origin
   reads after #406 are cured, held or withdrawn, and the aggregates are recomputed once over the
