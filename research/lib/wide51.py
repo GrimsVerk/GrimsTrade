@@ -291,7 +291,9 @@ def load() -> tuple[dict[str, Vint], dict[int, float], dict[int, float], dict[in
 
     root = cache_root()
     vint = {
-        s: parse_vint(json.loads(p8_guard(root / VINT_DIR / f"{s}.json").read_text()))
+        s: parse_vint(
+            json.loads(p8_guard(root / VINT_DIR / f"{s}.json", reader="wide51").read_text())
+        )
         for s in ("BLS LNS14000000", "G.17 IP.B50001.S")
     }
     with zipfile.ZipFile(root / FACTORS) as z:

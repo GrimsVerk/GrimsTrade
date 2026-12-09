@@ -206,7 +206,9 @@ def w100(root: Path) -> list[str]:  # pragma: no cover - needs the cache
 
     ids = ("H.8 B1072NCBAM", "H.8 B1058NCBAM", "H.8 B3094NCBAM")
     old = {
-        s: monthly(parse_p8_csv(p8_guard(root / p8path(f"{w.P8}/{s}.csv")).read_text()), 10**9)
+        s: monthly(
+            parse_p8_csv(p8_guard(root / p8path(f"{w.P8}/{s}.csv"), "W100").read_text()), 10**9
+        )
         for s in ids
     }
     new = {s: monthly(parse_p8_csv(p8sub.read_copy(root, f"{w.P8}/{s}.csv")), 10**9) for s in ids}

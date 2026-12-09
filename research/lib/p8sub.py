@@ -445,7 +445,9 @@ def read_copy(root: Path, rel: str) -> str:
     if rel in COPY_FILES:
         sid, last = COPY_FILES[rel]
         return csv_text(sid, last, root)
-    p = p8_guard(root / rel)  # a retired copy not re-sourced: reproduction only (p8-slip-2)
+    p = p8_guard(
+        root / rel, reader="p8sub"
+    )  # a retired copy not re-sourced: reproduction only (p8-slip-2)
     if not p.exists():
         raise FileNotFoundError(f"{rel}: retired P8 copy missing and not re-sourced "
                                 "(research/p8-resource-1.md)")  # fmt: skip

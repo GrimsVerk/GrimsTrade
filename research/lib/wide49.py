@@ -191,7 +191,7 @@ def load_vintages(folder: str, sid: str) -> dict[str, dict[int, float]]:  # prag
     from grimstrade.cache import cache_root
 
     vint: dict[str, dict[int, float]] = {}
-    for p in sorted(p8_guard(cache_root() / folder).glob(f"{p8_id(sid)}_*.csv")):
+    for p in sorted(p8_guard(cache_root() / folder, "W80").glob(f"{p8_id(sid)}_*.csv")):
         vint.update(parse_vintages(p.read_text()))
     return vint
 
@@ -244,7 +244,9 @@ def main() -> None:  # pragma: no cover - needs the cache
         return
     mkt, daily = load_market()
     vint = load_vintages(P8V_DIR, "G.17 IP.B50001.S")
-    cur = parse_p8(p8_guard(cache_root() / p8path(f"{P8_DIR}/G.17 IP.B50001.S.csv")).read_text())
+    cur = parse_p8(
+        p8_guard(cache_root() / p8path(f"{P8_DIR}/G.17 IP.B50001.S.csv"), "W80").read_text()
+    )
     m0, m1 = mi(1926, 12), ROWS[1]
     v, g, lag = asknown(vint, m0, m1)
     dose = dose_from(v)

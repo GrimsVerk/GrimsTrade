@@ -156,7 +156,7 @@ def main(gate: str) -> None:  # pragma: no cover - needs the cache
         lag, seed, name, gid = 2, 2748, "inventory-build", "W48"
         rows_card = (mi(1991, 1), mi(2024, 7))
         rep_card = (mi(1973, 1), mi(1989, 12))
-        inv = parse_p8(p8_guard(root / INVENTORY).read_text())
+        inv = parse_p8(p8_guard(root / INVENTORY, "W48").read_text())
         src = (
             "BEA real manufacturing and trade inventories (P8 copy) months "
             f"{ym(min(inv))} .. {ym(max(inv))}: {len(inv)}"

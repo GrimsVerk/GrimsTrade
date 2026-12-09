@@ -234,7 +234,11 @@ def test_long_x_build_reads_primary_for_public_ids(
     monkeypatch.delenv("GRIMSTRADE_P8_REPRODUCE", raising=False)
     with pytest.raises(RuntimeError, match="quarantined"):
         lb.p8v("IRLTLT01USM156N")
-    # ... and with the flag set, a missing copy still fails clearly
+    # ... p8-slip-3: a gate this reader does not serve is refused too ...
     monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W36")
+    with pytest.raises(RuntimeError, match="quarantined"):
+        lb.p8v("IRLTLT01USM156N")
+    # ... and with the flag naming a bond gate, a missing copy still fails clearly
+    monkeypatch.setenv("GRIMSTRADE_P8_REPRODUCE", "W63")
     with pytest.raises(FileNotFoundError, match="not re-sourced"):
         lb.p8v("IRLTLT01USM156N")
