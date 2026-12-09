@@ -215,6 +215,9 @@ FRENCH_WIDE49_PIN = "french/2026-12-07"  # factor files fetched by wide-49, read
 SHILLER_PIN = "shiller/2026-11-12"  # Shiller's ie_data.xls
 FEAR_GREED_PIN = "fear-greed/2026-11-12"  # fear and greed index history
 PHILLY_RTDSM_PIN = "philly-rtdsm/2026-11-12"  # Philadelphia Fed real-time data set
+# gate-power-cure-1: RTDS unemployment-rate vintages (rucQvMd.xlsx, quarterly vintages); the
+# 2026-11-12 folder's ruc_qvmd.xlsx is a 404 page
+GPCURE1_RTDS_UR_PIN = "gate-power-cure-1/phil/2026-12-09"
 # data-wide-3 (research/data-wide-3.md): keyless academic data libraries, fetched 2026-12-08
 DW3_OSAP_PIN = "data-wide-3/osap/2026-12-08"  # Open Source Asset Pricing, release 2026.10
 DW3_JKP_PIN = "data-wide-3/jkp/2026-12-08"  # Jensen-Kelly-Pedersen global factor returns
