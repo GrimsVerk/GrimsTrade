@@ -17,11 +17,14 @@ from __future__ import annotations
 import bisect
 import contextlib
 import functools
+import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -306,6 +309,123 @@ def _variant_rows(repo: Path) -> list[dict[str, str]]:
 
 Key = tuple[str, str | None]  # (idea, variant); variant None = an idea tried without a logged row
 
+# --- opaque ids for research keys that point at a video (trail-privacy-1, docs/DECISIONS.md) ---
+# A research variant that holds a link to a video host can name a private source (owner privacy
+# rule). Such a variant is kept in the record as an opaque id: `src-` and the first 12 hex digits
+# of the SHA-256 of the variant as recorded. The id does not show the text; it is unsalted, so
+# whoever holds the old text can recompute it (the append-only check does exactly that). Main
+# carries such keys in a cleaned form of its own; this id is distinct from it, so each recorded
+# try stays one distinct key and the count of tries does not move. Keys whose text names a source
+# that became private later are listed by hash in `REDACTED_KEYS` and get the same kind of id.
+VIDEO_LINK = re.compile(
+    r"(?<![a-z0-9.-])(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be|vimeo\.com)/", re.I
+)
+OPAQUE_PREFIX = "src-"
+# The one change to `ledger/research_tries.jsonl` that is not an append (see `opaque_floor`).
+REDACTED = (RESEARCH_FLOOR,)
+
+
+@dataclass(frozen=True)
+class Redaction:
+    """A research key kept only as an opaque id although it holds no video link: its text names
+    a source that is private now (owner privacy rule; register-redact-1). Listed by hashes only,
+    never by its text.
+
+    `key`: SHA-256 (hex) of the variant as the record keys it (`register_key_variant`: stripped,
+    lower case; a row split by a literal bar is keyed by its whole line). Its id is the video-link
+    id's rule: `src-` + the first 12 hex of that hash, so a branch that still shows the old text
+    maps to the same id and adds no second key.
+    `row`: the register id of the row that carries it (`register.line_hash` of the old line and
+    its occurrence); the register keeps that id and replaces the row's text (`register.redact`).
+    `redacted`: SHA-256 of that register line after the redaction, so a hand edit is caught.
+    `stage`: the migration it belongs to. Stage 0 is the video links (trail-privacy-1); the
+    append-only check accepts a record that applies all of stages 0..k at once, for any k."""
+
+    key: str
+    row: str
+    redacted: str
+    stage: int
+
+    @property
+    def id(self) -> str:
+        return OPAQUE_PREFIX + self.key[:12]
+
+
+REDACTED_KEYS: tuple[Redaction, ...] = (
+    # register-redact-1: a note row (2026-12-08) whose Variant named a source later made private.
+    Redaction(
+        key="e5cc396fdfefc2ad349846b27e3ea03ad6c589179006758c0bc770c4f2a599e2",
+        row="07292d37170ff6ea-1",
+        redacted="16d0b50e199371c6b1abd4e820d48827f4a09dca2639c18a793def0516428088",
+        stage=1,
+    ),
+)
+_LISTED = {r.key: r for r in REDACTED_KEYS}
+STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS}))
+
+
+def register_key_variant(line: str, variant: str) -> str:
+    """The variant the record keys a register row by, as `_register_rows` and
+    `_visible_research` compute it: its whole line if a literal bar split it, else its Variant;
+    stripped, lower case."""
+    return (line.strip() if _split_by_a_bar(line) else variant).strip().lower()
+
+
+def opaque_variant(variant: str | None, stage: int | None = None) -> str | None:
+    """`variant` as the record keeps it: an opaque id if it holds a video link or its SHA-256 is
+    listed in `REDACTED_KEYS` (at `stage` or earlier; None: every stage), else unchanged."""
+    if not isinstance(variant, str):
+        return variant
+    digest = hashlib.sha256(variant.encode()).hexdigest()
+    listed = _LISTED.get(digest)
+    if VIDEO_LINK.search(variant) or (
+        listed is not None and (stage is None or listed.stage <= stage)
+    ):
+        return OPAQUE_PREFIX + digest[:12]
+    return variant
+
+
+def opaque_floor(data: bytes, stage: int | None = None) -> tuple[bytes, int]:
+    """`data` (the bytes of `ledger/research_tries.jsonl`) with every recorded variant that holds
+    a video link or is listed in `REDACTED_KEYS` (up to `stage`; None: all) replaced by its opaque
+    id (`opaque_variant`), and how many were replaced. Only the variant's own JSON string changes;
+    every other byte of the file stays as it is, lines that are not JSON objects included.
+    Applying it twice changes nothing more (an id holds no link and is not listed)."""
+    out, replaced = [], 0
+    for raw in data.split(b"\n"):
+        try:
+            row = json.loads(raw) if raw.strip() else None
+        except ValueError:
+            row = None
+        variant = row.get("variant") if isinstance(row, dict) else None
+        new = opaque_variant(variant, stage)
+        if isinstance(variant, str) and new != variant:
+            old_token = b'"variant":' + json.dumps(variant).encode()
+            new_token = b'"variant":' + json.dumps(new).encode()
+            if raw.count(old_token) == 1:
+                raw = raw.replace(old_token, new_token)
+                replaced += 1
+            # A line written some other way (spaces, other escapes) is left for a person: no
+            # guess at its bytes.
+        out.append(raw)
+    return b"\n".join(out), replaced
+
+
+def migrate_research_floor(root: Path) -> int:
+    """Privacy migration of the record (trail-privacy-1, register-redact-1), run by the daily job
+    before it writes anything: replace every recorded research variant that holds a video link or
+    is listed in `REDACTED_KEYS` by its opaque id. Returns how many were replaced; 0 once applied
+    (idempotent). The append-only check accepts exactly this change (`check_append_only`), nothing
+    else."""
+    path = root / RESEARCH_FLOOR
+    if not path.exists():
+        return 0
+    data = path.read_bytes()
+    new, replaced = opaque_floor(data)
+    if replaced:
+        path.write_bytes(new)
+    return replaced
+
 
 def _visible_research(repo: Path) -> dict[Key, float | None]:
     """The research tries visible now, each with its train Sharpe if logged.
@@ -317,7 +437,8 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
     """
     out: dict[Key, float | None] = {}
     for r in _variant_rows(repo):
-        key: Key = (r.get("idea", "").strip().lower(), r.get("variant", "").strip().lower())
+        variant = opaque_variant(r.get("variant", "").strip().lower())
+        key: Key = (r.get("idea", "").strip().lower(), variant)
         sharpe = None
         kind, period = r.get("kind", "variant").lower(), r.get("period", "train").lower()
         if kind == "variant" and period == "train":
@@ -339,7 +460,7 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
 def _recorded_research(root: Path) -> dict[Key, float | None]:
     out: dict[Key, float | None] = {}
     for r in _read(root / RESEARCH_FLOOR):
-        key: Key = (r["idea"], r["variant"])
+        key: Key = (r["idea"], opaque_variant(r["variant"]))  # same key before the migration
         sharpe = r.get("sharpe")
         # json reads NaN and Infinity; one such line would switch off the spread of the tries'
         # Sharpes in the deflated Sharpe (max(x, nan) is x).
@@ -489,19 +610,28 @@ def check_append_only(path: Path) -> int:
     def read(blob_id: str) -> bytes:
         return _git(top, "cat-file", "blob", blob_id) if blob_id else b""  # "" = file absent
 
+    # The one sanctioned non-append (trail-privacy-1, register-redact-1): the research record's
+    # video-link and listed variants replaced by their opaque ids, which anyone can recompute from
+    # the parent's bytes. A child may start with the parent's bytes or with exactly the redaction
+    # of them through some stage k (stages 0..k all applied, each in full), nothing else.
+    redacts = rel in {r.as_posix() for r in REDACTED}
+
+    def grew(older: bytes, newer: bytes) -> bool:
+        if newer.startswith(older):
+            return True
+        return redacts and any(newer.startswith(opaque_floor(older, k)[0]) for k in STAGES)
+
     changed = 0
     for commit, *parents in graph:
         if all(blob[commit] != blob[p] for p in parents) and blob[commit]:
             changed += 1
         for parent in parents:
-            if blob[parent] != blob[commit] and not read(blob[commit]).startswith(
-                read(blob[parent])
-            ):
+            if blob[parent] != blob[commit] and not grew(read(blob[parent]), read(blob[commit])):
                 raise LedgerTampered(
                     f"{rel}: earlier lines were changed or removed at {commit[:10]}"
                 )
     on_disk = path.read_bytes() if path.exists() else b""
-    if not on_disk.startswith(read(blob[head])):
+    if not grew(read(blob[head]), on_disk):
         raise LedgerTampered(f"{rel}: earlier lines were changed or removed at working tree")
     return changed
 
