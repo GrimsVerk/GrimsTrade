@@ -1,4 +1,4 @@
-# tally-12-joint: drawn jointly, the linked gates of tally-11-open's open set come out near independent (common r 0.35%), but re-pairing under-reaches five links; with those bounded the readings are common r 0.45%, J3 0.51%, and the equity IR readings LOOSEN (0.251 / 0.292). Post hoc; SUMMARY keeps relying on tally-11-open's chain
+# tally-12-joint: drawn jointly, the linked gates of tally-11-open's open set come out near independent (common r 0.35%), but re-pairing under-reaches five links and every reading depends on which links are bounded: 0.35% to 0.70%. Post hoc; SUMMARY relies on the most cautious reading (every link bounded: common r 0.70%, IR95 0.275 / 0.321; J3 tally-11-open's chain 0.70%)
 
 **Verdict (corrected after review, post hoc, descriptive): the tighter numbers are not to be
 relied on.** On tally-11-open's open gate set (W50 and W53-W55 out, bound by the P8 custody rule),
@@ -13,16 +13,20 @@ tally-9's two-letter market codes for W56 / W59, so W121-W56 was measured on Jap
 tally-11-open's own chain with only that corrected gives common r 0.46%, J3 0.50%, IR 0.232 / 0.221
 (a decomposition, **not carded**, post hoc).
 
-**Conservative joint reading (post hoc; the looser of the ISO3-keyed chain and the bounded
-variant):** horizon-matched equity common r without W41 **0.46%**, J3 **0.51%**; equity IR95 stays
-**0.249 / 0.237** (tally-11-open's chain), because the bounded variant's IR readings are above it.
-"Conservative" here means only the looser of this lane's two readings: bounding every link gives
-0.70% (IR 0.275 / 0.321), looser than tally-11-open's own chain (Reading 3, review of #553).
-**Use (CoS ruling 2026-12-09 19:30 UTC):** SUMMARY gives both and relies on the looser: common r
-without W41 about 0.63% by the chain method (the bound relied on), a joint simulation gives about
-0.46%; J3 0.70% relied on, 0.51% joint; IR95 0.249 / 0.237 unchanged. **No decision, guard or bar
-may use the tighter figures** (0.35%, 0.44%, 0.46%, 0.51%, 0.192, 0.175, or any other joint or
-ISO3-chain reading of this lane). No gate, no count change, nothing re-scored.
+**Joint-simulation figure quoted (post hoc; the looser of the ISO3-keyed chain and the bounded
+variant):** horizon-matched equity common r without W41 **0.46%**, J3 **0.51%**. It is not the
+most cautious reading: bounding every link (no joint part) gives **0.70%** (ordinary 0.70%; IR95
+0.275, with additions 0.321), looser than tally-11-open's own chain (0.63%; 0.249 / 0.237),
+because that chain multiplies some linked gates as independent (Reading 3, second review of
+#553). For J3, bounding every link gives 0.64%, below the chain's 0.70%.
+**Use (CoS ruling R2, 2026-12-09, replacing the 19:30 UTC ruling):** SUMMARY relies on the
+**most cautious** reading: every one of the 13 links bounded by Frechet (this lane's code,
+`allfrechet`, post hoc): horizon-matched common r without W41 **about 0.70%**, equity IR95 **about
+0.275 (with additions about 0.32)**. For J3 the all-Frechet reading (0.64%) is below
+tally-11-open's chain, so J3 relies on the chain's **0.70%**. Beside them, each named:
+tally-11-open's chain (0.63%; IR 0.249 / 0.237) and the joint simulation (0.46%; J3 0.51%).
+**No decision, guard or bar may use the tighter figures** (anything below the relied-on reading:
+the chain, the joint, the bounded and the ISO3-chain readings of this lane). No gate, no count change, nothing re-scored.
 
 DEEPER meta lane `tally-12-joint`, 2026-12-09 (UTC; tally-11-open's DEEPER follow-up, the redo of
 the withdrawn tally-10-joint on the open gate set). Branch `tally-12-joint`, PR #553. Research
@@ -63,12 +67,17 @@ and a read manifest.
    0.196 -> **0.251**, with additions 0.197 -> **0.292**.
 3. **Results table:** the ISO3-chain column is labelled "not carded, post hoc"; the review's
    other-cuts check prints none, with the reason (below, check A). The single-edge cuts and the
-   all-Frechet reading were read in the second review of #553 (its own run; figures below).
+   all-Frechet reading were read in the second review of #553 and then by this lane's
+   `allfrechet` command (figures below).
 4. **Record and verdict rewritten:** the earlier verdict ("every re-read reading tightens; honest
    range joint to bounded, both below tally-11-open") is withdrawn. With the fix, the bounded IR
-   readings are above tally-11-open's chain, and the conservative common r / J3 readings are the
-   ISO3 chain's and the bounded variant's, not the joint's.
-5. **SUMMARY** now quotes both readings and relies on the looser (CoS ruling, above). Dated
+   readings are above tally-11-open's chain, and the joint figures quoted (0.46%, J3 0.51%) are
+   the ISO3 chain's and the bounded variant's, not the plain joint's.
+5. **SUMMARY** relies on the most cautious reading (CoS ruling R2, above) and names the chain
+   and the joint figures beside it. After the second review: the all-Frechet reading and the
+   single-edge cuts are computed by this lane's own `allfrechet` command under `p8audit.py`
+   (nothing refused; `results/tally-12-joint-allfrechet.json`), equal to the reviewer's figures;
+   J3 is added there (all-Frechet 0.64%, below the chain's 0.70%). Dated
    correction lines on W121-W56 appended to `tally-11-open.md` and `tally-9.md` (old lines
    untouched). `tries.md` is append-only: this lane's first note row stays as logged, and a
    second `note` row (the review correction) is appended after it.
@@ -88,8 +97,9 @@ out nearly independent where the pairing reaches the real link, but for five lin
 of the stored draws is as correlated as the real doses, so those links are left too weak. Bounding
 them the cautious way again gives common r 0.45% and J3 0.51%, and for the IR yardstick the result
 is even looser than the old chain. One of the old links was also a coding slip (two-letter market
-codes); fixing only that gives 0.46%. So the summary keeps the cautious chain as the number relied
-on and shows the joint estimate beside it. This is a re-reading of known fails, chosen after the
+codes); fixing only that gives 0.46%. Bounding every link gives 0.70%, looser than the old chain,
+because the old chain treated some linked gates as independent. So the summary relies on that most
+cautious number and shows the chain and the joint estimate beside it. This is a re-reading of known fails, chosen after the
 chained numbers were seen.
 
 ## Trace (before any number)
@@ -153,7 +163,7 @@ is keyed by its own market name with one exact period offset (no search across m
   R106-R106b). The review's check of other cuts (minimal pairs of passed part-A edges) finds
   none, because a **single** passed edge already does it: cutting only R111-R117, or only
   R114-R111, leaves no failed edge inside a part. Those single cuts chain fewer edges than the
-  end rule; the second review of #553 read them in its own run (post hoc; Reading 3 below).
+  end rule; their readings are in Reading 3 (`allfrechet`, post hoc).
 - **M:** every node's marginal from the tuples equals its own curve (gaps <= 6e-15). The IR mixes
   index the same stored draws (t gap 0).
 - **I:** a random pairing gives the product within the Monte Carlo error (HM common r 0.35% / 0.34%,
@@ -169,24 +179,26 @@ is keyed by its own market name with one exact period offset (no search across m
 "Chain, ISO3 bindings" = tally-11-open's own Frechet chain with only the W121-W56 binding
 corrected (a decomposition; **not carded, post hoc**). "Bounded" = the post hoc variant with
 check-A-failed edges chained by Frechet over joint parts, **review-corrected** (`bound_inner`).
-"Conservative" = the looser of the two (the reading this lane would quote); for IR,
-tally-11-open's chain is kept (CoS ruling).
+"All bounded" = every edge of the part bounded by Frechet, no joint part (`allfrechet`, post
+hoc, after the second review). "Most cautious" = the larger of tally-11-open's chain and "all
+bounded": the reading SUMMARY relies on (CoS ruling R2).
 
-| Reading | tally-11-open chain | chain, ISO3 bindings (not carded) | product | joint | MC 5-95% (joint) | **bounded** | MC 5-95% (bounded) | conservative | joint vs chain | bounded vs chain |
-|---|---:|---:|---:|---:|---|---:|---|---:|---:|---:|
-| **equity common r without W41, horizon-matched** | 0.63% | 0.46% | 0.34% | 0.35% | 0.33-0.37% | **0.45%** | 0.43-0.47% | **0.46%** | -44% | -29% |
-| same, ordinary scale | 0.56% | 0.43% | 0.31% | 0.32% | 0.30-0.33% | **0.39%** | 0.37-0.40% | 0.43% | -43% | -30% |
-| as carded (with W41), HM | 0.10% | 0.10% | 0.08% | 0.09% | | 0.10% | | 0.10% | -10% | 0% |
-| without W41, new gates without R111 (post hoc), HM | 0.57% | 0.46% | 0.39% | 0.40% | | 0.46% | | 0.46% | -30% | -19% |
-| **J3 main** | 0.70% | 0.50% | 0.42% | 0.44% | 0.42-0.45% | **0.51%** | 0.49-0.53% | **0.51%** | -37% | -27% |
-| J3 S1 | 0.80% | 0.55% | 0.46% | 0.48% | | 0.57% | | 0.57% | -40% | -29% |
-| **equity IR95 eleven** | 0.249 | 0.232 | 0.189 | 0.192 | 0.187-0.196 | **0.251** | 0.246-0.255 | **0.249** (keep) | -23% | +1% |
-| equity IR95 ten (without W41) | 0.271 | 0.253 | 0.204 | 0.206 | | 0.277 | | 0.271 (keep) | -24% | +2% |
-| **equity IR95 with additions** | 0.237 | 0.221 | 0.170 | 0.175 | 0.170-0.180 | **0.292** | 0.287-0.296 | **0.237** (keep) | -26% | +23% |
-| IR95 with additions, without W41 | 0.258 | 0.241 | 0.182 | 0.188 | | 0.326 | | 0.258 (keep) | -27% | +26% |
+| Reading | tally-11-open chain | chain, ISO3 bindings (not carded) | product | joint | MC 5-95% (joint) | **bounded** | MC 5-95% (bounded) | all bounded | most cautious (relied on) | joint vs chain | bounded vs chain |
+|---|---:|---:|---:|---:|---|---:|---|---:|---:|---:|---:|
+| **equity common r without W41, horizon-matched** | 0.63% | 0.46% | 0.34% | 0.35% | 0.33-0.37% | **0.45%** | 0.43-0.47% | 0.70% | **0.70%** | -44% | -29% |
+| same, ordinary scale | 0.56% | 0.43% | 0.31% | 0.32% | 0.30-0.33% | **0.39%** | 0.37-0.40% | 0.70% | 0.70% | -43% | -30% |
+| as carded (with W41), HM | 0.10% | 0.10% | 0.08% | 0.09% | | 0.10% | | 0.11% | 0.11% | -10% | 0% |
+| without W41, new gates without R111 (post hoc), HM | 0.57% | 0.46% | 0.39% | 0.40% | | 0.46% | | 0.60% | 0.60% | -30% | -19% |
+| **J3 main** | 0.70% | 0.50% | 0.42% | 0.44% | 0.42-0.45% | **0.51%** | 0.49-0.53% | 0.64% | **0.70%** (chain) | -37% | -27% |
+| J3 S1 | 0.80% | 0.55% | 0.46% | 0.48% | | 0.57% | | 0.64% | 0.80% (chain) | -40% | -29% |
+| **equity IR95 eleven** | 0.249 | 0.232 | 0.189 | 0.192 | 0.187-0.196 | **0.251** | 0.246-0.255 | 0.275 | **0.275** | -23% | +1% |
+| equity IR95 ten (without W41) | 0.271 | 0.253 | 0.204 | 0.206 | | 0.277 | | 0.301 | 0.301 | -24% | +2% |
+| **equity IR95 with additions** | 0.237 | 0.221 | 0.170 | 0.175 | 0.170-0.180 | **0.292** | 0.287-0.296 | 0.321 | **0.321** | -26% | +23% |
+| IR95 with additions, without W41 | 0.258 | 0.241 | 0.182 | 0.188 | | 0.326 | | 0.354 | 0.354 | -27% | +26% |
 
 90% (same order): chain 0.48% / 0.43% / 0.08% / 0.44% / 0.54% / 0.62% / 0.212 / 0.235 / 0.200 /
-0.222; bounded 0.34% / 0.30% / 0.07% / 0.35% / 0.39% / 0.43% / 0.209 / 0.235 / 0.246 / 0.283.
+0.222; bounded 0.34% / 0.30% / 0.07% / 0.35% / 0.39% / 0.43% / 0.209 / 0.235 / 0.246 / 0.283;
+all bounded 0.55% / 0.54% / 0.09% / 0.46% / 0.50% / 0.50% / 0.239 / 0.265 / 0.280 / 0.317.
 tally-11-open's MC (0.62-0.65%, J3 0.68-0.71%, IR 0.246-0.252 / 0.234-0.239) does not overlap the
 joint or bounded common r / J3 intervals; on IR eleven the bounded interval (0.246-0.255) overlaps
 it.
@@ -205,8 +217,8 @@ gate (largest W125 and W39 +10%). Leave one out was not run on the bounded varia
    chosen after the chained numbers were seen, on a method (selection among stored draws) that
    cannot reach five of the real links. The plain joint reading (0.35%) is therefore a floor of
    what this method says, not an estimate to quote alone. No decision, guard or bar may use any
-   reading of this lane that is tighter than tally-11-open's chain (CoS ruling 2026-12-09 19:30
-   UTC).
+   reading tighter than the relied-on one (CoS ruling R2: all edges bounded, common r 0.70%, IR95
+   0.275 / 0.321; J3 the chain's 0.70%).
 2. **Two separate causes, one of them a plain error.** (a) A keying error: W121-W56 was a
    Japan-only artefact of two-letter codes, inherited by tally-11-open's check E; correcting only that
    moves the chain from 0.63% to 0.46% (J3 0.70% to 0.50%; IR 0.249 / 0.237 to 0.232 / 0.221).
@@ -218,18 +230,20 @@ gate (largest W125 and W39 +10%). Leave one out was not run on the bounded varia
    additions 0.292 against 0.237), and the reason is that **tally-11-open's chain is not the most
    cautious reading of its own links**. Its chain multiplies some linked gates as independent
    before taking the minimum: min(W39 x W64 x R106b, R106), and min(R53, W125) multiplied into the
-   factor that R114 joins. The second review of #553 (its own run of this lane's code, post hoc)
-   read the alternatives:
+   factor that R114 joins. The second review of #553 read the alternatives in its own run; this
+   lane's `allfrechet` command reproduces them under `p8audit.py` (post hoc;
+   `results/tally-12-joint-allfrechet.json`):
    - **all 13 edges bounded by Frechet** (lane placement order): HM common r without W41 0.70%,
      ordinary 0.70%, IR95 eleven 0.275, with additions 0.321: looser than tally-11-open's chain on
-     the same 13 edges (0.63%, 0.56%, 0.249, 0.237);
+     the same 13 edges (0.63%, 0.56%, 0.249, 0.237). J3 (part B's 6 edges all bounded): 0.64%,
+     J3 S1 0.64%, **below** the chain's 0.70% / 0.80%, so for J3 the chain stays the most cautious;
    - **single-edge cuts** in place of the end rule, R111-R117 / R114-R111: HM common r 0.40% /
      0.39%, ordinary 0.35% / 0.34%, IR95 eleven 0.214 / 0.217, with additions 0.217 / 0.244.
 
    So every reading between the plain joint (0.35%) and the all-Frechet one (0.70%) depends on
    which links are bounded and how the factors are grouped; none of these choices was carded. The
-   figures SUMMARY relies on are a CoS ruling (pending), not a result of this lane; the IR
-   readings stay at tally-11-open's 0.249 / 0.237 until then.
+   figures SUMMARY relies on are a CoS ruling (R2: the most cautious of these readings), not a
+   result of this lane.
 4. **What it does not say:** nothing about any mechanism; no verdict, count or rule change.
 
 ## Guess against result
@@ -249,7 +263,7 @@ for the bounded variant common r and J3 tighten, IR does not); MC width under 0.
 - Re-pairing selects among existing draws; it cannot create a pair more correlated than any that
   exists. Five edges are under-reached (above); the bounded variant is the guard, itself post hoc,
   and its cut (the end rule of `bound_inner`) is one of several possible: the single-edge cuts
-  (R111-R117 or R114-R111) chain fewer edges and give lower readings (review's run, Reading 3).
+  (R111-R117 or R114-R111) chain fewer edges and give lower readings (Reading 3).
 - The bounded variant and tally-11-open's chain are different Frechet structures, not nested;
   neither bounds the other. tally-11-open's chain multiplies some linked gates as independent, so
   it is not the most cautious reading of its own links (all edges bounded: 0.70%, IR 0.275 /
