@@ -130,7 +130,9 @@ def load_bis() -> dict[str, dict[int, float]]:
         next(r)
         for row in r:
             if row[3].startswith("M") and row[6] != "":
-                out.setdefault(row[4][:2], {})[mi(row[5])] = float(row[6])
+                v = float(row[6])
+                if math.isfinite(v):  # 53 cells are the string "NaN" (AR 2001, HR 2017-2022)
+                    out.setdefault(row[4][:2], {})[mi(row[5])] = v
     return out
 
 
