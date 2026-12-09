@@ -9,7 +9,8 @@ Written and pushed **before any number of this test**: no share return, no exces
 dose value, no dose statistic, no power figure had been computed or printed when this card was
 committed. Read before it: the workbook's sheet list and the M9 sheet's header rows (column
 titles, sources and timing notes; text only, no value), the long CSV's list of variable ids and
-row counts per id (no value), the records named below.
+row counts per id (no value), the workbook's disclaimer and front-page text boxes, the Bank of
+England's legal and research-datasets pages (Terms, below), the records named below.
 
 ## Lead rulings carried in (brief)
 
@@ -25,6 +26,8 @@ row counts per id (no value), the records named below.
   entering dose, long UK shares against bills when it is below its mean). When period sizes are
   uneven (the earlier panel gate W126), both readings are simulated, (i) mean t / sqrt(years)
   and (ii) the direct Sharpe of the implied pooled portfolio, and the guard uses the lower power.
+  (CoS confirmed 2026-12-09 23:20 UTC: pooled IR = the direct per-period Sharpe; simulate both;
+  the guard uses the lower power.)
 - **Never read share returns or excess returns in relation to the dose** in step 1: no statistic
   involving the outcome. At most 2 processes.
 
