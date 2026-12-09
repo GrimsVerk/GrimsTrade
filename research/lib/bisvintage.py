@@ -44,6 +44,10 @@ from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import snaps  # noqa: E402
+
 SUBDIR = "bis-vintage"
 USER_AGENT = "grimstrade-research/0.1"
 MIN_DELAY = 4.0  # seconds between requests to one host, more if robots.txt asks
@@ -330,15 +334,17 @@ def snapshot(
 # ---------------------------------------------------------------- as-of reader
 
 
+def snapshots(base: Path) -> list[tuple[date, Path]]:
+    """Every dated snapshot folder under `base`, oldest first (complete or not)."""
+    found = base.iterdir() if base.is_dir() else iter(())
+    return sorted((date.fromisoformat(p.name), p) for p in found if DATE_RE.match(p.name))
+
+
 def snapshot_for(as_of: date, root: Path | None = None, check: bool = True) -> Path:
     """The newest snapshot folder dated on or before `as_of`. Raises `NoVintageError` if there
     is none and `SnapshotError` if that folder is incomplete or fails a hash (no fall-back)."""
     base = default_root() if root is None else root
-    dated = sorted(
-        (date.fromisoformat(p.name), p)
-        for p in (base.iterdir() if base.is_dir() else [])
-        if p.is_dir() and DATE_RE.match(p.name)
-    )
+    dated = [(d, p) for d, p in snapshots(base) if p.is_dir()]
     usable = [p for d, p in dated if d <= as_of]
     if not usable:
         first = dated[0][1].name if dated else "none"
@@ -417,10 +423,10 @@ def compare(old: Obs, new: Obs, tol: float = 1e-9) -> dict[str, int]:
 
 
 EARLIER = {  # earlier copies of the same bulk files (pins in snaps.py)
-    "WS_TC": "data-wide-3/bis/2026-12-08",
-    "WS_DSR": "data-wide-3/bis/2026-12-08",
-    "WS_CREDIT_GAP": "data-wide-3/bis/2026-12-08",
-    "WS_SPP": "p8-resource-2/bis/2026-12-09",
+    "WS_TC": snaps.DW3_BIS_PIN,
+    "WS_DSR": snaps.DW3_BIS_PIN,
+    "WS_CREDIT_GAP": snaps.DW3_BIS_PIN,
+    "WS_SPP": snaps.P8R2_BIS_PIN,
 }
 
 
@@ -435,9 +441,8 @@ def main(argv: list[str]) -> int:  # pragma: no cover - CLI
         for name, rec in sorted(read_manifest(folder).items()):
             print(f"  {name} {rec['bytes']} {str(rec['sha256'])[:12]}")
     elif cmd == "verify":
-        for p in sorted(root.iterdir()):
-            if DATE_RE.match(p.name):
-                print(p.name, "ok" if (p / "complete.json").exists() and verify(p) else "?")
+        for _, p in snapshots(root):
+            print(p.name, "ok" if (p / "complete.json").exists() and verify(p) else "incomplete")
     elif cmd == "compare":
         as_of = date.fromisoformat(argv[1]) if len(argv) > 1 else datetime.now(UTC).date()
         cache = root.parent
