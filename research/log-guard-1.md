@@ -87,6 +87,10 @@ answers with something that is not its CSV or zip.
 - Open hosts' own error fields and urllib reason phrases are still quoted in public mode (kept
   for diagnosis; byte-identical output was the brief). A private name could appear there only
   if an open host wrote it. If wanted later: quote only status codes for every source.
-- #502 must merge before private mode goes on (P2 error texts). After it, nothing to change in
-  this test.
+- #502 must merge before private mode goes on (P2 error texts). Fresh review (2026-12-09): on a
+  trial merge with #502 every private case failed ("the private feed was not asked"): #502 needs a
+  salt secret for private mode and prints its problems as a generic tail without the feed label.
+  The test now sets a fake salt when `publish.SALT_SECRET` exists and also accepts
+  `publish.GENERIC_TAIL` as the sign of private mode; on that trial merge all 11 cases pass, the
+  three expected-to-fail marks switched off.
 - Runner change: merge after the next daily run, with a fresh review (lane rules).

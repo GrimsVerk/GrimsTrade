@@ -36,11 +36,14 @@ from test_private_record import SECRET
 from test_private_record import market as private_market
 from test_run_daily import fake_market
 
-from grimstrade import marketdata, run_daily, sources
+from grimstrade import marketdata, publish, run_daily, sources
 
 Get = Callable[[str], bytes]
 SWITCH = datetime(2026, 11, 2, 22, 30, tzinfo=UTC)  # public run (the private mode's switch day)
 NEXT = SWITCH + timedelta(days=1)  # the run under test in private mode
+# Private mode needs a salt secret from #502 (private-publish-3) on; a fake one, 64 hex digits.
+SALT_SECRET: str | None = getattr(publish, "SALT_SECRET", None)
+SALT = "5a17" * 16
 
 
 class Names:
@@ -155,9 +158,13 @@ def job(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> 
         if private:
             monkeypatch.setenv(marketdata.SECRET, SECRET)
             monkeypatch.setenv(marketdata.CONFIG, json.dumps(p2_config(p2_host)))
+            if SALT_SECRET:
+                monkeypatch.setenv(SALT_SECRET, SALT)
         else:
             monkeypatch.delenv(marketdata.SECRET, raising=False)
             monkeypatch.delenv(marketdata.CONFIG, raising=False)
+            if SALT_SECRET:
+                monkeypatch.delenv(SALT_SECRET, raising=False)
         with contextlib.suppress(SystemExit):  # exit 1 when a source failed: expected here
             run_daily.main(["--root", str(trail), "--repo", str(repo), "--fetch-cap", "600"])
         sys.stdout.flush()
@@ -277,7 +284,8 @@ def test_private_mode_output_names_no_private_source(
         "p2_error_answer": p2_error_answer(names, good),
     }[case]
     out, err = job(trail, NEXT, get, private=True, p2_host=names.p2_host)
-    if "p2" not in out + err:
+    # Private mode shows as the feed's label, or from #502 on as its generic problem tail.
+    if not any(m in out + err for m in ("p2", getattr(publish, "GENERIC_TAIL", "p2"))):
         pytest.fail("the private feed was not asked (is private mode on?)", pytrace=False)
     assert_clean(names, f"private/{case}", out, err, trail)
 
