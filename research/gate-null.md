@@ -2171,7 +2171,8 @@ Re-test rule for dead mechanisms (lead's rule after ideas-triage-3, #510, confir
 no gate has used it yet): a dead mechanism may be re-tested only if the card shows, computed and
 pushed before any outcome, power at IR 0.30 of at least 0.70 and at least twice its best earlier
 gate's; it counts +1 gate in N whatever it finds, and a pass is only kill-only and needs its own
-replication.
+replication. Full wording (every earlier gate of the mechanism at the same IR, commit order as proof,
+replication on untouched data): `docs/DECISIONS.md`, 2026-12-09.
 
 N for a new pick: `BAR.md` regenerated on this branch (`uv run python -m grimstrade.register`,
 `register2.py estimate`, then the register again, on the remotes as fetched at the start of the

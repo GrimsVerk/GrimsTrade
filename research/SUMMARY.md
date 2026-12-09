@@ -570,7 +570,7 @@ distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
 - **news-pessimism-day-1 (#495): W123 `news-pessimism-day` passes kill-only.** Tetlock's (2007)
   daily channel on old newspapers: the share of negative words (a published general-purpose
   dictionary, P20) in keyword-filtered financial articles of the open American Stories corpus,
-  against its own previous 250 sessions, before the next session's French US market return,
+  against its own previous 250 sessions, before the next session's US market return (Ken French's daily series),
   controlling for the last five returns: b -8.15 bp per SD, NW t -2.11, rank 2 of 41
   earlier-dose calendars, 2,525 sessions 1927-1936 (the card's frozen floor of articles a day
   leaves no later sessions). Fragile from the start: t just past -2, rank exactly 2, one placebo
@@ -614,7 +614,8 @@ distinct tries). W119 (`fraud-revelation`, #477) is still open, not counted.
   (lead's, confirmed by the CoS): a dead mechanism may be re-tested only if the card shows,
   computed and pushed before any outcome, power at IR 0.30 of at least 0.70 and at least twice
   its best earlier gate's; it adds one gate to N whatever it finds, and a pass is only kill-only
-  and needs its own replication.** The first candidate under it, **trilemma-shock-xc-1 (#514),
+  and needs its own replication** (full wording, incl. every earlier gate at the same IR and
+  replication on untouched data: `docs/DECISIONS.md`, 2026-12-09). The first candidate under it, **trilemma-shock-xc-1 (#514),
   stopped at step 1 with no statistic**: the paper's sign puts it under W106's mechanism, and
   W106's own JST replication R106 already had more power (0.89 at IR 0.30 against this test's
   0.80), so "twice the best earlier gate" cannot be met. No card, no gate, counts unchanged.
