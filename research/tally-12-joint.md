@@ -30,8 +30,10 @@ and a read manifest.
   `results/tally-12-joint.json`.
 - Runs: every command under the lane's own audit hook (tally-11-open's rule plus the withdrawn
   `tally-10-joint/` cache); after #551 (`research/lib/p8audit.py`) merged during the lane, the
-  whole chain (checkE, prep, match, trace, report) was re-run under `p8audit.py` as well (exit 0,
-  nothing refused) and gave identical outputs (below). GRIMSTRADE_P8_REPRODUCE unset throughout.
+  whole chain (checkE, prep, match, trace, report) was re-run under `p8audit.py` as well (nothing
+  refused): check E, the pairings, every hash and every reading are identical; only the per-run
+  lists of opened input folders differ (the nodes ran in different process groups). The results
+  committed are this second run's. GRIMSTRADE_P8_REPRODUCE unset throughout.
 - Compute: regeneration 4 processes x 1 BLAS thread (a few minutes); matching seconds; the report
   (2,000 bootstrap resamples) about 25 minutes in one process.
 
