@@ -2,6 +2,14 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (decided by the agents, lane `visible-speed-1`): **`gym.backtest` finds each day's
+  visible bars by a bisect on close time** (`data.VisibleHistory`): close times are computed once
+  per symbol and, where they are in order (always, for stored bars), each day's visible bars are
+  the list's prefix up to `bisect_right(close times, t)`; a symbol out of order keeps the old
+  filter. Same bars, same order, fresh lists, same errors; the backtest reads the history once at
+  its start. Why: the filter made every backtest days x bars Python calls. Proven by property
+  tests and an offline replay of the 2026-12-09 run (published files byte-identical); record
+  `research/visible-speed-1.md`.
 - 2026-12-09 (CoS brief 14:25 UTC, lane `p8-audit-ci`, PR #551): **the P8 rule is checked by an
   open-audit hook, not by static search.** `research/lib/p8audit.py` installs a `sys.addaudithook`
   hook (events `open`, `os.listdir`, `os.scandir`) that refuses a P8-origin path (`snaps.p8_origin`,
