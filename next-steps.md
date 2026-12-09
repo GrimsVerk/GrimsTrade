@@ -850,7 +850,15 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 register-redact-3: stage 3 (last) record/register redaction incl. idea-level ids and the old append-only log rows (CoS 08:36), guard on the substring matcher; held register; branch register-redact-3
+- DONE (code; HELD STEP OPEN) register-redact-3 (PR #538; `research/register-redact-3.md`): stage 3, the last, of
+  the hash-listed research keys (77 keys, one idea as `idea-` + 12 hex) and the one-off clean-up of the 141 old
+  rows of `research/tries.md` (pinned before/after). Offline chain: 63, then 77 + 8 idea lines, then 0 replaced;
+  research N, scoreboard N, Sharpes, register N 1,761, N_eff 798, z 4.84, BAR.md unchanged; old code refuses the
+  migrated record (fix forward only). NEXT (whoever merges): after a finished daily run with none queued, do the
+  held commit (`register --clean-log`, steps in the record), three-state replay, merge before the next run;
+  then check the run's corrections line (count 77, ideas 8). Follow-ups: register2's moments.jsonl and returns
+  store (one plain-text variant each); drop `LOG_CHECKED_FROM` and names-ids-4's `existing` entries for the two
+  logs after the stage-3 run; merge the key test with #533's matcher (whichever lands second).
 - DONE per-market-ir-1 (PR #527; `research/per-market-ir-1.md`): per-market IR (no cross-market breadth) for the equity tally.
   Breadth B 3-9 for most gates (B / N mostly 0.25-0.55; R117 1.47). Per-market IR95: eleven 0.082, without W41 0.090, with
   additions 0.079 / 0.087, E-S2 0.175 (pooled 0.224 / 0.244 / 0.213 / 0.232 / 0.474). r-equivalent of the ten 0.80% against
