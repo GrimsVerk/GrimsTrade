@@ -850,7 +850,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 carbon-xc-1: step 1 (dose side only, no return read) of carbon-xc under W29 as a re-test: card, World Bank archive vintages of CO2 per unit of real GDP, dose acf / N_eff / power, re-test guard; branch carbon-xc-1
+- DONE carbon-xc-1 step 1 (PR #557, branch carbon-xc-1; `research/carbon-xc-1.md`): dose side only, no return read.
+  37 WDI archive vintages on disk (795 MB, sha256 manifest). Central N_eff 738 (88 markets, 22 return years 2000-2024),
+  analytic power 1.00 at IR 0.30 and 0.71 at IR 0.15 (z 3.211): bar met. Classified NEW (transition risk, not W29's
+  physical risk; CoS asked for re-test unless the channel differs): the bar is the same either way. Next: the lead
+  confirms NEW or re-test, gives the gate number and the go for step 2 (gate CX1, card unchanged).
 
 - DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
