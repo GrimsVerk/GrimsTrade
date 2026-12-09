@@ -23,7 +23,6 @@ tests/test_tallyr114.py.
 from __future__ import annotations
 
 import json
-import math
 import sys
 import time
 from collections.abc import Sequence

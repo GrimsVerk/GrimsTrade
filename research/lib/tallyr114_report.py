@@ -23,7 +23,6 @@ import tally2 as t2
 import tally3 as t3
 import tally4 as t4
 import tally6 as t6
-import tally7 as t7
 import tally7_report as r7
 import tally8 as t8
 import tally8_report as r8
@@ -214,9 +213,11 @@ def mc_a(p114: Mapping[str, Any], groups: Sequence[Sequence[str]],
             m2 = dict(mix)
             m2[NAME] = mix[NAME][:, idx]
             out["common r without W41"].append(
-                r7.r_of(old_c[k_w41] * r8.new_factor(qq, ["W39", "R106b"], new))["r95"])
+                r7.r_of(old_c[k_w41] * r8.new_factor(qq, ["W39", "R106b"], new))["r95"]
+            )
             out["J3 main x one-year"].append(
-                r7.r_of(r8.whole_bound(j3["main"] * q106b, qq, one, ["R106"]))["r95"])
+                r7.r_of(r8.whole_bound(j3["main"] * q106b, qq, one, ["R106"]))["r95"]
+            )
             ic = r8.ir_curves(m2, add_eq, new)
             out["IR with additions"].append(r7.ir_of(ic["equity with additions"])["IR95"])
             out["IR eleven"].append(r7.ir_of(ic["equity main (eleven)"])["IR95"])
@@ -235,9 +236,11 @@ def reading_b(p114: Mapping[str, Any], b114: Sequence[tuple[str, str]],
     js9 = json.loads((t3.RESULTS / "tally-9.json").read_text())
     ce_new = json.loads((t9.cache_dir() / "check-E.json").read_text())
     hj = json.loads((t9.cache_dir() / "hmap.json").read_text())
-    bd9 = (r9.bound_of(r9.ce8())
-           + r9.bound_of({k: v for k, v in ce_new.items() if v["kind"].startswith("same")})
-           + r9.bound_of({k: v for k, v in ce_new.items() if not v["kind"].startswith("same")}))
+    bd9 = (
+        r9.bound_of(r9.ce8())
+        + r9.bound_of({k: v for k, v in ce_new.items() if v["kind"].startswith("same")})
+        + r9.bound_of({k: v for k, v in ce_new.items() if not v["kind"].startswith("same")})
+    )
     newp7 = r7.new_passes()
     newp = {**r8.new_passes8(), "W125": r9.w125_passes(), NAME: p114}
     js2 = json.loads((t3.RESULTS / "tally-2.json").read_text())["J"]
@@ -280,7 +283,8 @@ def reading_b(p114: Mapping[str, Any], b114: Sequence[tuple[str, str]],
             nn = [n for n in nw if n != "R111"]
             v = r9.curves({"x": r9.common_bases(nn)["without W41"]}, q, nn, bd)["x"]
             out[f"common r {tag} :: without W41, new gates without R111 (post hoc) / r95"] = (
-                r7.r_of(v)["r95"])
+                r7.r_of(v)["r95"]
+            )
         for k, base in r9.j3_bases().items():
             out[f"J3 :: {k} / r95"] = r7.r_of(r9.curves({"x": base}, qc, one, bd)["x"])["r95"]
         ic = r9.curves(r9.ir_bases(add_eq, nw), qir, nw, bd)
@@ -322,9 +326,11 @@ def reading_b(p114: Mapping[str, Any], b114: Sequence[tuple[str, str]],
             m2[NAME] = mix[NAME][:, idx]
             qim = ir_q(m2)
             mc["HM common r without W41"].append(
-                r7.r_of(r9.curves({"x": cb["without W41"]}, qqa, new10, bd10)["x"])["r95"])
+                r7.r_of(r9.curves({"x": cb["without W41"]}, qqa, new10, bd10)["x"])["r95"]
+            )
             mc["J3 main"].append(
-                r7.r_of(r9.curves({"x": r9.j3_bases()["J3 main"]}, qq, one10, bd10)["x"])["r95"])
+                r7.r_of(r9.curves({"x": r9.j3_bases()["J3 main"]}, qq, one10, bd10)["x"])["r95"]
+            )
             icv = r9.curves({k: ib[k] for k in ("equity main (eleven)", "equity with additions")},
                             qim, new10, bd10)  # fmt: skip
             mc["IR with additions"].append(r7.ir_of(icv["equity with additions"])["IR95"])
@@ -382,8 +388,11 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
                                 for k, v in ra["mc"].items()) + ".", ""]  # fmt: skip
     L += ["Leave one out (25% line), IR95 with R114:"]
     for tag, d in ra["loo"].items():
-        L.append(f"- {tag}: " + "; ".join(f"{g} {r7.fi(v)}" for g, v in d.items())
-                 + f". Carried by: {', '.join(ra['carried'][tag]) or 'no single gate'}.")
+        L.append(
+            f"- {tag}: "
+            + "; ".join(f"{g} {r7.fi(v)}" for g, v in d.items())
+            + f". Carried by: {', '.join(ra['carried'][tag]) or 'no single gate'}."
+        )
     L += ["", "## B: tally-9's readings with R114 (secondary)", "",
           f"tally-9's bindings {rb['bound9']}; R114's {rb['bound114']}. Baseline (tally-9's "
           f"pieces, no R114) against results/tally-9.json: largest gap {rb['baseline_gap']:.2g}"
