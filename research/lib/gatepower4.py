@@ -500,6 +500,13 @@ OWN: dict[str, tuple[str, str, tuple[str, str], str]] = {
     "W37": ("wide23", "run", ("wide23_events", "ols_nw"), "cols"),
     "weather-2": ("weather2_rev", "main", ("weather2_rev", "ols_hc1"), "xy"),
 }
+STAT = {
+    "W115": "DK, own design (market slopes, rescaled dose)",
+    "W19": "own NW",
+    "W31": "own HC1",
+    "W37": "own NW",
+    "weather-2": "own HC1",
+}
 _OWN_ORIG: dict[tuple[str, str], Callable[..., Any]] = {}
 
 
@@ -681,9 +688,10 @@ def check() -> str:  # pragma: no cover - needs the cache
             "demeaned | N_eff | calendar t gap | status |", "|" + "---|" * 15]  # fmt: skip
     info: dict[str, Any] = {}
     for gid, rec in records().items():
-        if gid not in TWO_WAY and gid != "W115":
-            continue
-        b, why = load(gid)
+        if gid in OWN:
+            b, why, _k, _t = load_own(gid)
+        else:
+            b, why = load(gid)
         if b is None:
             rows.append(f"| {gid} | {rec['lane']} | {rec['t']} | {rec['sign']} | | | | | | | | "
                         f"| | | not re-run: {why} |")  # fmt: skip
@@ -698,7 +706,8 @@ def check() -> str:  # pragma: no cover - needs the cache
         info[gid] = {"ok": True, "lane": rec["lane"], "t": b.t_capture, "sign": rec["sign"],
                      "n": b.n, "T": b.periods, "M": b.markets, "lags": b.lags,
                      "K": len(b.shifts), "shifts": list(b.shifts), "n_eff": b.n_eff,
-                     "note": st, "stat": "DK, two-way (row adapter)", "demeaned": b.demeaned,
+                     "note": st, "stat": STAT.get(gid, "DK, two-way (row adapter)"),
+                     "demeaned": b.demeaned,
                      "placebo_gap": b.placebo_check, "pmin": int(b.panel.d.min()),
                      "pmax": int(b.panel.d.max())}  # fmt: skip
     old = cache_dir() / "check.json"
