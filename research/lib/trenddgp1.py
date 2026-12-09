@@ -10,7 +10,7 @@ fast own-vol book on its 26 markets? Card: research/cards/trend-dgp-1.md.
 Books (rule C and rule X, #347's code) and the per-market G come from rulec-speed-2's
 `rulecspeed2.books_cx`, the GJR-GARCH-t fit from `rulecspeed2.fit_gjr` and its summaries from
 `rulecspeed2.summarise_a`, all imported unchanged. Needs the 26 markets' cached data (bonds and
-FX from the macro cache, ETFs from the git-ignored research/data/adj/); no download.
+FX from the macro cache, ETFs from the held P0 copy through the harness); no download.
 """
 
 from __future__ import annotations
