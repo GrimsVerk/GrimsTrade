@@ -27,9 +27,9 @@ from grimstrade.data import (
     Dividends,
     History,
     Universe,
+    VisibleHistory,
     close_time,
     open_time,
-    visible_history,
 )
 
 Weights = dict[str, float]
@@ -375,11 +375,14 @@ def backtest(
     """One decision per day at DECIDE_AT UTC, each seeing only bars closed by then. `universe`
     times the bars (as in `Replay`); a strategy that looks up asset classes itself takes its own
     `universe` argument."""
-    out = []
+    out: list[Decision] = []
+    if start > end:
+        return out
+    seen = VisibleHistory(history, universe)  # `visible_history` for each day, by bisect
     d = start
     while d <= end:
         t = datetime.combine(d, DECIDE_AT, tzinfo=UTC)
-        weights, _ = strategy(visible_history(history, t, universe))
+        weights, _ = strategy(seen.at(t))
         out.append(Decision(t, weights))
         d += timedelta(days=1)
     return out
