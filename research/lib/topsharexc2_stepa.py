@@ -118,9 +118,10 @@ def jkp_part(
     a2: Mapping[str, str],
     jst: set[str],
     buffer: int = 0,
+    lag: int = LAG,
 ) -> Keys:
     """JKP keys with an untouched outcome year, JST countries' pre-span years excluded."""
-    ks = ts.rep_keys(yrs, d, LAG, JKP_FIRST, JKP_LAST)
+    ks = ts.rep_keys(yrs, d, lag, JKP_FIRST, JKP_LAST)
     return [
         (c, t)
         for c, t in ks
