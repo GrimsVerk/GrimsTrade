@@ -61,7 +61,8 @@ class Names:
         """A web page (a block page, a notice) that names every private source and host."""
         body = " ".join(self.words)
         links = "".join(f'<a href="https://{h}/data">{h}</a>' for h in self.hosts)
-        return f"<!DOCTYPE html><html><title>{body}</title><body>{body}{links}</body></html>".encode()
+        page = f"<!DOCTYPE html><html><title>{body}</title><body>{body}{links}</body></html>"
+        return page.encode()
 
     def mask(self, line: str) -> str:
         for p in self.patterns:
@@ -88,12 +89,10 @@ def refused(url: str) -> bytes:
 
 
 def wrong_certificate(url: str) -> bytes:
+    """Every request fails on the server's certificate, whose host name the error text gives."""
     host = urlsplit(url).hostname
-    raise urllib.error.URLError(
-        ssl.SSLCertVerificationError(
-            1, f"certificate verify failed: Hostname mismatch, certificate is not valid for '{host}'"
-        )
-    )
+    text = f"certificate verify failed: Hostname mismatch, certificate is not valid for '{host}'"
+    raise urllib.error.URLError(ssl.SSLCertVerificationError(1, text))
 
 
 def web_pages(names: Names) -> Get:

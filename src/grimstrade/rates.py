@@ -112,6 +112,15 @@ def _write(root: Path, rows: Sequence[Rate]) -> int:
     return len(rows)
 
 
+def answer(body: bytes) -> str:
+    """What an answer that could not be read was, in our own words. Its text is not quoted: the
+    run's problem lines and Actions log are public, and a web page (a block page, a notice) can
+    name anything, a private source included (log-guard-1; owner data rule 3)."""
+    if body.lstrip()[:1] == b"<":
+        return f"the answer is a web page of {len(body)} bytes"
+    return f"the answer is {len(body)} bytes of something else; its text not shown"
+
+
 def parse_treasury(body: bytes) -> dict[date, float]:
     """The 13-week bank discount rate (percent) per day from one Daily Treasury Bill Rates CSV.
     Columns are found by name (the set of maturities changes over the years); a blank cell is
@@ -121,7 +130,7 @@ def parse_treasury(body: bytes) -> dict[date, float]:
     reader = csv.reader(io.StringIO(body.decode("utf-8-sig")))
     header = [h.strip().upper() for h in next(reader, [])]
     if "DATE" not in header or TREASURY_COLUMN not in header:
-        raise ValueError(f"treasury bill rates: no {TREASURY_COLUMN!r} column in {header[:3]}...")
+        raise ValueError(f"treasury bill rates: no {TREASURY_COLUMN!r} column ({answer(body)})")
     at, col = header.index("DATE"), header.index(TREASURY_COLUMN)
     out = {}
     for row in reader:
@@ -154,7 +163,7 @@ def parse_h15(body: bytes) -> dict[date, float]:
     try:
         z = zipfile.ZipFile(io.BytesIO(body))
     except zipfile.BadZipFile as e:
-        raise ValueError(f"h15: not a zip file ({body[:40]!r})") from e
+        raise ValueError(f"h15: not a zip file ({answer(body)})") from e
     names = [n for n in z.namelist() if n.lower().endswith("_data.xml")]
     if not names:
         raise ValueError(f"h15: no *_data.xml in the zip ({z.namelist()})")
