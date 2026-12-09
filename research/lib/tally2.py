@@ -381,6 +381,7 @@ def run(name: str, b0: int, b1: int, variant: str = "J") -> None:  # pragma: no 
 
 
 def load_joint(name: str, variant: str = "J") -> dict[str, np.ndarray]:  # pragma: no cover
+    p8_guard(f"{name}-{variant}.npz")  # refuse P8-gate draws before touching the cache
     fs = sorted(cache_dir().glob(f"{name}-{variant}-[0-9][0-9][0-9].npz"))
     zs = [np.load(p8_guard(f)) for f in fs]
     return {k: np.concatenate([z[k] for z in zs], axis=1 if zs[0][k].ndim > 1 else 0)

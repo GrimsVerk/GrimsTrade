@@ -104,6 +104,7 @@ def run_jst(b0: int, b1: int) -> None:  # pragma: no cover - needs the cache
 
 
 def load_npz(folder: str, tag: str) -> dict[str, np.ndarray]:  # pragma: no cover
+    p8_guard(f"{tag}.npz")  # refuse P8-gate draws before touching the cache
     fs = sorted(cache(folder).glob(f"{tag}-[0-9][0-9][0-9].npz"))
     zs = [np.load(p8_guard(f)) for f in fs]
     if not zs:

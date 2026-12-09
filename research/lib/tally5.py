@@ -592,6 +592,7 @@ def tallies(mix: Mapping[str, np.ndarray], added: Sequence[str]) -> dict[str, An
 
 
 def load_tg(name: str, t4js: Mapping[str, Any]) -> TG:  # pragma: no cover - needs the cache
+    p8_guard(f"A-{name}.npz")  # refuse P8-gate draws before touching the cache
     a = np.load(p8_guard(cache_dir() / f"A-{name}.npz"))
     if name in ADDED:
         z = t3_like_draws(name)

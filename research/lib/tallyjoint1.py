@@ -361,6 +361,7 @@ def load_npz(files: Sequence[Path]) -> dict[str, np.ndarray]:  # pragma: no cove
 
 
 def load_joint(name: str, variant: str) -> dict[str, np.ndarray]:  # pragma: no cover
+    p8_guard(f"{name}-{variant}.npz")  # refuse P8-gate draws before touching the cache
     return load_npz(sorted(cache_dir().glob(f"{name}-{variant}-[0-9][0-9][0-9].npz")))
 
 
