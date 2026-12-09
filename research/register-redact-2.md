@@ -128,7 +128,10 @@ register). On main with this test file: the 65 register lines fail (they are wha
 redacts).
 
 **Checks**: ruff, format, mypy (393 files) clean; full suite in 3 file shards without `-n`
-(inside `unshare -rn`): 2,742 passed, 4 xfailed, 0 failed.
+(inside `unshare -rn`): 2,742 passed, 4 xfailed, 0 failed. After merging main (1e1fd4f3; main's
+register then 5,907 lines), with the register regenerated in the tree: ruff, format, mypy (398
+files) clean, 2,782 passed, 4 xfailed, 0 failed; the regeneration changes exactly the 65 listed
+rows (same ids) and adds 4 rows from lane branches, none matching a guard name.
 
 ## Timing (read before merging)
 
@@ -145,6 +148,14 @@ redacts).
 - **Old code cannot regenerate the register** once this lands (#501's F1): main's
   `read_register` refuses stage-2 rows it does not list. A lane must merge main before it
   regenerates. The daily runner and CI do not call it.
+
+**Status at hand-back (2026-12-09 04:3x UTC):** today's daily run had not started, so the
+regenerated register is NOT committed yet (held for the reason above). Last step, right after a
+daily run has finished: in this branch's worktree, fetch, regenerate inside `unshare -rn`
+(`python -m grimstrade.register`), check that only the 65 listed rows change (plus new rows) and
+that the guard test with the private registry passes, commit `research/register/tries.jsonl` and
+`BAR.md`, push, merge before the next run. Until then the guard test with the private registry
+fails on those 65 register lines (CI skips it: no registry there).
 
 ## Caveats
 
