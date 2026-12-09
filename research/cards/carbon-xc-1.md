@@ -220,3 +220,39 @@ leave 150 mechanisms, z 3.209, a slightly easier bar that is not used). If the b
 lane stops at step 1 and nothing is counted. Only the count after a gate run differs: NEW gives
 +1 mechanism and +1 gate; re-test gives +1 gate under W29 and a pass would be kill-only and need
 its own replication (the card already requires both).
+
+## Amendment 2 (2026-12-09, lead's call after step 1; written and pushed before any draw of step 1b)
+
+The lead accepted NEW (gate id W129 reserved) but gave no go: the analytic power of step 1 treats
+738 rows as independent, while CX1's DK t rests on 22 year sums. **Step 1b** simulates the gate's
+actual statistic on synthetic outcomes. **Still no return value is read** (no JKP `ret`, no oil
+price).
+
+- **Rows and dose:** the exact 1,446 gate rows of step 1 (88 markets, return years 2000-2024 with
+  22 distinct years, the empty years 2006, 2019 and 2020 kept as empty Bartlett periods), the real
+  dose z(d) (winsorised 1/99%, z-scored over the gate rows), and the real dose-side controls e
+  (fuel share) and g (growth as known) of each row's own vintage.
+- **Statistic, exactly as CX1:** OLS of y on z(d), e, e x oil(R), g, r1 after the exact two-way
+  (country and return-year) projection (`policyratexc1.twoway_basis`), DK t by return year with
+  2 Bartlett lags over calendar-year distance (`gatepower.dk_fit`, as `policyratexc1.fit`).
+  The outcome-side controls are synthetic and independent of y: oil(R) one N(0, 1) per return
+  year, r1 one draw of the same noise model as y (its year R - 1 factor). They keep the
+  regressor count.
+- **Noise (central, used by the guard):** e(i, R) = s_i (beta_i f_R + u(i, R)), with f_R ~ N(0, 1)
+  per calendar year (a world factor the year effects remove only in part, because loadings
+  differ), beta_i ~ N(1, 0.5^2) and s_i = exp(N(0, 0.4^2)) per market (unequal volatility),
+  u ~ Student t with 5 df scaled to unit variance; all redrawn in every draw. **Shown only:**
+  i.i.d. N(0, 1) noise.
+- **Planted effect (the card's IR, "information ratio per independent unit-year"):**
+  y = b z(d) + e with b = IR x SD of the noise after the two-way projection, in that draw. So IR
+  is the per-row signal-to-noise ratio of what the gate actually sees. IR 0.30 is a planted
+  partial R^2 of about 8%, the card's paper size. Levels: IR 0 (size), 0.15 and 0.30.
+- **Draws:** 2,000 per level and noise model, seeds 129001 (central) and 129002 (i.i.d.); one
+  process.
+- **The guard's number (fixed now):** the share of the 2,000 central draws at IR 0.30 with b > 0
+  **and** DK t >= 3.211. CX1 may run only if it is **>= 0.70**; otherwise the lane stops at
+  step 1 and nothing is counted. Reported with it: the same share at IR 0.15; the size under the
+  null (shares with t >= 3.211, t >= 2, |t| >= 1.96); the share with t >= 2 at each IR; the
+  i.i.d. rows; and, shown only, mean t / sqrt(22), the per-year portfolio IR that the planted
+  effect amounts to. The calendar-rank and #284 conditions are not simulated: they can only
+  lower a pass rate, and they are the gate's own size controls.
