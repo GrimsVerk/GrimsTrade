@@ -931,6 +931,21 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   0.965 at IR 0.15 per row; bar met; null size about 1% at t >= 3.211 (DK t oversized on 22 years, SD 1.27).
   NEW accepted by the lead (CoS may still rule re-test; same bar); gate W129 reserved. Next: a fresh review merges #557;
   the go for step 2 (gate W129 = CX1, card unchanged) waits for power-calib-1.
+- DONE p1-stale-ownvol-1 (DEEPER, PR #571; `research/p1-stale-ownvol-1.md`): stale-price check of the P1 equity
+  index (London equities 1869-1926, private dataset P1), then own-vol if the index passed the card's smoothness line.
+  Robust index (only pairs with the month's high above its low at both ends; keeps 0.96 of group-months, 19 groups):
+  segment lag-1 acf median +0.200 against +0.231 unfiltered (Delta -0.015, card's "moves" needs -0.05): the smoothness
+  is not mainly stale prices; line +0.15 not met, so own-vol (part 2) was NOT run (power would be 0.21 at +0.022).
+  The timing verdict moves toward timing: robust primary "Holds, timing beyond autocorrelation" (d 20%, 13 clusters,
+  G_cl +0.269, p_null_cl 0.001 / 0.001) against the unfiltered control's "lower exposure" (d 25%, p_cl 0.093 / 0.105);
+  post hoc at the same rung the filter still raises G_cl by about +0.045, through re-clustering (more, shorter
+  clusters), not a larger gap in shared falls (mean change there -0.034). Construction-dependent, one data set
+  scored about 16 ways. SUMMARY P1 stock line replaced by the lead's ruling (this PR).
+  Counts unchanged (no gate, no mechanism).
+  - DEEPER: #456's joint (calendar-month) resampling null on the robust index.
+  - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
+  - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
+  - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
 - [folded: summary-33] DONE bis-vintage-1 (PR #555; `research/bis-vintage-1.md`): `research/lib/bisvintage.py` takes dated snapshots of
   six BIS bulk files (total credit, property prices, long CPI, policy rates, debt service, credit gaps) into
   `<cache root>/bis-vintage/<UTC date>/` (sha256 manifest; robots and terms re-read and saved each run; idempotent);
