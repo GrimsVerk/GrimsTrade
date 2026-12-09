@@ -51,6 +51,8 @@ SIM_SEEDS = {"central": 131001, "iid": 131002}
 K_POOL = 7.65  # step 1b central, per-row IR 0.30: mean t / sqrt(25) = 2.294 -> 2.294 / 0.30
 POOLED_IRS = (0.15, 0.30)
 POOLED_SEED_OFFSET = 1000
+# post hoc shown cell: k from the direct portfolio IR of the central per-row 0.30 check (1.148)
+K_POOL_DIRECT = 1.148 / 0.30
 NULL_DRAWS, NULL_SEED = 20000, 133001  # the design's own simulated null critical value
 
 
@@ -404,7 +406,9 @@ def step1b_pooled() -> None:  # pragma: no cover - needs the cache
     print(
         f"step 1b pooled scale: {len(mk)} rows; z {z:.3f}; K {K_POOL}; {SIM_DRAWS} draws per cell"
     )
-    t0 = sim_dk(mk, yr, zd, 0.0, NULL_DRAWS, NULL_SEED)[1]
+    t0 = sim_dk(mk, yr, zd, 0.0, # post hoc shown cell: k from the direct portfolio IR of the central per-row 0.30 check (1.148)
+K_POOL_DIRECT = 1.148 / 0.30
+NULL_DRAWS, NULL_SEED)[1]
     lvl = 1 - 0.10 / MECHANISMS
     crit = float(np.quantile(t0, lvl))
     print(
@@ -437,7 +441,35 @@ def step1b_pooled() -> None:  # pragma: no cover - needs the cache
     print("guard: central row at pooled IR 0.30, P(b>0, t>=z) >= 0.70 (card amendment 2)")
 
 
+def step1b_direct() -> None:  # pragma: no cover - needs the cache
+    """Shown only, post hoc: pooled targets converted with the direct-portfolio k."""
+    root = cache_root()
+    eds, _, _ = read_editions(root / "tax-wedge-xc-1" / "2026-12-09")
+    cov = jkp_coverage(_jkp_lines(root))
+    untouched = [r for r in range(FIRST_R, LAST_R + 1) if r not in TOUCHED]
+    mk, yr, zd = gate_arrays(gate_panel(doses(eds, first_edition(eds), 3), cov, untouched))
+    z = z_bar(MECHANISMS)
+    print(f"direct k {K_POOL_DIRECT:.3f}; z {z:.3f}; {SIM_DRAWS} draws per cell")
+    for noise, seed in SIM_SEEDS.items():
+        for ir_p in POOLED_IRS:
+            pool = np.empty(SIM_DRAWS)
+            sd = seed + 2 * POOLED_SEED_OFFSET + int(round(ir_p * 100))
+            b, t = sim_dk(mk, yr, zd, ir_p / K_POOL_DIRECT, SIM_DRAWS, sd, noise, pool=pool)
+            print(
+                f"{noise} | {ir_p:.2f} | {ir_p / K_POOL_DIRECT:.4f} | "
+                f"{float(np.mean((b > 0) & (t >= z))):.4f} | {float(np.mean(t >= 4.812)):.4f} | "
+                f"{float(np.mean(t >= 2)):.4f} | {float(t.mean()):.3f} | {float(t.std()):.3f} | "
+                f"{float(np.nanmean(pool)):.3f}",
+                flush=True,
+            )
+
+
 if __name__ == "__main__":  # pragma: no cover
-    {"step1": main, "step1b": step1b, "step1b_pooled": step1b_pooled}[
+    {
+        "step1": main,
+        "step1b": step1b,
+        "step1b_pooled": step1b_pooled,
+        "step1b_direct": step1b_direct,
+    }[
         sys.argv[1] if len(sys.argv) > 1 else "step1"
     ]()
