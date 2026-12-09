@@ -607,6 +607,25 @@
    }
   }
  },
+ "wide59 rebuild W98": {
+  "argv": [],
+  "cache_files_opened": 3,
+  "calls": 121,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide59",
+  "p8_listings": [],
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W98": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 120,
+    "true_fit_index": 0
+   }
+  }
+ },
  "wide60": {
   "argv": [],
   "cache_files_opened": 0,
@@ -640,6 +659,44 @@
    }
   }
  },
+ "wide60 rebuild W100": {
+  "argv": [],
+  "cache_files_opened": 3,
+  "calls": 121,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide60",
+  "p8_listings": [],
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W100": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 120,
+    "true_fit_index": 0
+   }
+  }
+ },
+ "wide60 rebuild W99": {
+  "argv": [],
+  "cache_files_opened": 3,
+  "calls": 121,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide60",
+  "p8_listings": [],
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W99": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 120,
+    "true_fit_index": 0
+   }
+  }
+ },
  "wide61": {
   "argv": [],
   "cache_files_opened": 4,
@@ -667,6 +724,25 @@
     "before_first_p8": null,
     "same_design_later": null,
     "true_fit_index": null
+   }
+  }
+ },
+ "wide61 rebuild W101": {
+  "argv": [],
+  "cache_files_opened": 4,
+  "calls": 121,
+  "err": "",
+  "first_p8_after_calls": null,
+  "module": "wide61",
+  "p8_listings": [],
+  "p8_touch_count": 0,
+  "p8_touches": [],
+  "rows": {
+   "W101": {
+    "K": 40,
+    "before_first_p8": true,
+    "same_design_later": 120,
+    "true_fit_index": 0
    }
   }
  }

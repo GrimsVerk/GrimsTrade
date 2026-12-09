@@ -188,10 +188,10 @@ independent observations, sum over countries of T_i (1 - rho) / (1 + rho).
 | **IX1 (this card)** | **83%** (range 68-85%) | analytic, above |
 
 Re-check (gate-power-custody, 2026-12-09, added after the run; the card's numbers are unchanged):
-W48's and W101's gate-power-2 rows are held (their runs read P8-origin copies after #406). With
-them taken out, the guard falls back to this table's analytic figures for the old gates (W48
-2.9%, W101 1.2%): condition (a) 0.83 >= 0.70 and condition (b) 0.83 >= 2 x 2.9% both still hold,
-so W125 would still have qualified. Its result stands and counts in N.
+W48's gate-power-2 row is held (its run read a P8-origin copy after #406); W101's is untouched
+(corrected at review of #550). With W48's row out, the guard uses W101's simulated 12.8% and this
+table's analytic 2.9% for W48: condition (a) 0.83 >= 0.70 and condition (b) 0.83 >= 2 x 12.8%
+both still hold, so W125 would still have qualified. Its result stands and counts in N.
 
 - Condition (a) IR 0.30 power >= 0.70: **0.83, met** (the low end of the range, 0.68, is just
   below; the central value is the one the guard reads).

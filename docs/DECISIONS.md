@@ -9,8 +9,11 @@ Settled decisions and why, newest first. Don't relitigate; update an entry if th
   (rebuilt on the open copy, labelled with its source) when the open copy is on disk; held (out
   of every aggregate, figures kept with a mark) when an open route exists but the copy is not on
   disk; withdrawn (figures only in the private note) when no open route exists. gate-power-2 /
-  -3: 18 rows held, R36 withdrawn, none cured yet; aggregates recomputed over the kept 61 + 19
-  rows (`research/gate-power-custody.md`). A cure lane that brings rows back states its own
+  -3: 15 rows held, R36 withdrawn, none cured yet; aggregates recomputed over the kept 64 + 19
+  rows (`research/gate-power-custody.md`; W99, W100 and W101 first held, found untouched at
+  review: their runs' P8 open was another gate's input). A row whose module run stops at another
+  gate's P8 read is rebuilt alone before it is held. "Before" is always the result files as
+  recorded. A cure lane that brings rows back states its own
   before / after. No re-test guard use changes (W125 still qualifies).
 - 2026-12-09 (lane `bond-resource-1`, CoS rulings 2026-12-08 11:42 and 2026-12-09 08:55): **the
   bond family's publisher A rates switch to an open copy id by id, only after reproduction.**

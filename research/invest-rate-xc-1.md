@@ -76,8 +76,9 @@ accounts are closest to what was known at the time.
 Analytic power (ideas-triage-3's method), N_eff 226 (1,585 rows, dose acf 0.750): IR 0.15 0.13,
 IR 0.30 0.83, IR 0.50 1.00. Best earlier gate of the mechanism at IR 0.30 (family-bar t, gate-power-2):
 W48 18.8%, W101 12.8%. Guard: 0.83 >= 0.70 and >= 2 x 18.8%: passed. (Re-check, gate-power-custody
-2026-12-09: the W48 and W101 rows are held, built from P8-origin reads after #406; on the card's
-analytic figures for them, 2.9% and 1.2%, the guard still passes, so the re-test still qualifies.)
+2026-12-09: W48's row is held, built from a P8-origin read after #406; W101's is untouched. With
+W101's 12.8% and the card's analytic 2.9% for W48, 0.83 >= 2 x 12.8%: the guard still passes, so the
+re-test still qualifies.)
 
 Every earlier gate of the mechanism (lead's later request): `gate-null.md` and `tries.md` hold
 only W48 and W101 under W48's mechanism, both in gate-power-2's table and both in the card's guard
