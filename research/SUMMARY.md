@@ -283,7 +283,7 @@ listed under "Still open".
   Beige Book failed too (W124, #497). Daily newspaper pessimism (a fixed negative-word share of
   financial articles, word counts only) before the next session's US market passed kill-only on
   1927-1936 (W123, #495) and failed on 1936-1963 (R123, #504): dead. Low power is the honest caveat for the daily FOMC designs (#418).
-- **Borrowed ideas: 148 mechanisms counted, 30 tested by a strategy, none passed; 128 gates,
+- **Borrowed ideas: 148 mechanisms counted, 30 tested by a strategy, none passed; 130 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -311,18 +311,22 @@ listed under "Still open".
   15 (#491); and W123 `news-pessimism-day` (daily newspaper pessimism before the next session's
   US market, 1927-1936: NW t -2.11, rank 2 of 41; #495); R123 on 1936-1963 t +0.07, rank 24
   (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
-  0.05) are about what chance gives in 128 gates; W114 and W117 were one signal; replication
+  0.05) are about what chance gives in 130 gates; W114 and W117 were one signal; replication
   caught every one.
   **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc): of 83
   gates re-run with planted effects, the median had 46% power at a partial R^2 of 1% (an upper
   bound), and 33 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
   median gate had about 20% power at a realistic live IR of 0.15 and 38% at the in-sample paper
-  size of 0.30. So the record is good evidence against large effects and weak evidence against
+  size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; all
+  103 rows 42%); for those 20, about 8.4 passes were expected if each had a true effect of r 1%
+  and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
   the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
   at IR 0.30 of at least 0.70 and at least twice its best earlier gate's; +1 gate in N whatever
-  it finds; a pass is only kill-only and needs its own replication. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  it finds; a pass is only kill-only and needs its own replication. Used twice so far, both
+  fail: W125 (#512, W48's mechanism, t -1.31) and W126 (#515, `fed-hiking`'s mechanism, t -2.07,
+  missed narrowly; its guard passed only on the month-demeaned dose). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -425,7 +429,13 @@ listed under "Still open".
   fails (J3) about 0.51-0.57% (was 0.79-0.93%). Almost all of the move comes from W121 (18
   countries, 47 years) and R111 (19 countries, monthly), each with about 85% power at r 1%; no
   single gate carries the IR readings (leave one out). No kill-only pass remains in the equity
-  family. A common IR is gross, in sample, and gives
+  family. **Update (tally-9, #519, 2026-12-09; post hoc throughout, the chained bound
+  included):** W125 enters the equity family and a check across calendars binds three more pairs
+  (R111-W115, W121-W56, R117-R106). **The equity IR is about 0.22 (0.224), with tally-5's
+  additions about 0.21 (0.213)**; the equity common r without W41 on one yearly scale
+  (horizon-matched) about 0.33-0.47% (links ignored / bounded), J3 about 0.41-0.58%; bond
+  unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
+  independent information); a joint simulation is running (#529). A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
@@ -521,7 +531,8 @@ listed under "Still open".
   outside the US, #475, W83's mechanism), W120 `fed-record-tone` (#478, W105's mechanism) and
   W121 `partisan-xc` (#493, new), W122 `tankan-xc` (#492, W114's mechanism), R114 (#480) and
   W124 `beige-book-tone` (#497, new); that night W123 `news-pessimism-day` (#495, new) with R123
-  (#504);
+  (#504); 2026-12-09 W125 `invest-rate-xc` (#512, W48's mechanism) and W126 `policy-rate-xc`
+  (#515, `fed-hiking`'s mechanism), the first two re-tests under the re-test rule;
   each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
@@ -532,8 +543,9 @@ listed under "Still open".
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 148 = 0.00068 (`gate-null.md`: "Count after summary-31", recounted with
-  `research/lib/ledgerconsistency1.py`, #466, #506; it supersedes "Count after summary-30",
+  test: p < 0.10 / 148 = 0.00068 (`gate-null.md`: "Count after summary-32", recounted with
+  `research/lib/ledgerconsistency1.py`, #466, #506; it supersedes "Count after W126", "Count
+  after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
   tested by a strategy. wide-57 (#370) closed one direction: methods from other sciences
