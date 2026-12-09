@@ -70,6 +70,14 @@ def _no_flag(monkeypatch: pytest.MonkeyPatch) -> None:
         ("gate-power-2/draws-b-v2/W98-012.npz", "W98"),
         ("gate-power-2/W108-000.npz", "W108"),
         ("gate-power-2/draws-b-v2/W82-000.npz", "W82"),
+        ("gate-power-2/draws-b-v2/W99-000.npz", "W99"),
+        ("gate-power-2/draws-d-v2/W100-039.npz", "W100"),
+        ("gate-power-2/draws-b/W101-001.npz", "W101"),
+        ("gate-power-2/draws-b-v2/R73-000.npz", "R73"),
+        ("gate-power-2/draws-d-v2/R99-005.npz", "R99"),
+        ("gate-power-2/draws-b-v2/W102-000.npz", "W102"),
+        ("tally-5/A-W73.npz", None),
+        ("gate-power-2/draws-b-v2/W1000-000.npz", None),
         ("tally-5/A-W58.npz", None),
         ("tally-3/W91-J-001.npz", None),
         ("panel-power-1/W108-PS-003.npz", None),
@@ -242,6 +250,10 @@ def test_leaf_reader_wrong_gate_refused(monkeypatch: pytest.MonkeyPatch) -> None
         ("gatepower2", "load", ("W91",)),
         ("gatepower2", "load", ("W98",)),
         ("gatepower2", "load", ("W108",)),
+        ("gatepower2", "load", ("W99",)),
+        ("gatepower2", "load", ("W101",)),
+        ("gatepower2", "load", ("W48",)),
+        ("gatepower2", "load", ("R99",)),
         ("gatepower2", "load", ("W53",)),
     ],
 )
@@ -274,3 +286,12 @@ def test_gate_power_2_draws_of_untouched_rows_need_their_gate(
         snaps.p8_guard(f)
     monkeypatch.setenv(ENV, "W108")
     assert snaps.p8_guard(f) == Path(f)
+
+
+def test_every_held_gate_power_row_is_refused_in_gate_power_2() -> None:
+    """gate-power-cure-1 (lead's ruling): gate-power-2's draws and designs of every row
+    gate-power-custody holds are refused by the code gate, not by the held mark alone."""
+    gc = importlib.import_module("gpcustody_recompute")
+    for gid in gc.HELD:
+        assert snaps.p8_origin(f"gate-power-2/draws-b-v2/{gid}-000.npz") == gid
+        assert snaps.p8_origin(f"gate-power-2/{gid}") == gid
