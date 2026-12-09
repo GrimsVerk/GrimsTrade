@@ -2272,12 +2272,13 @@ Mechanism list: unchanged since summary-31 (W125 is under W48's mechanism, W126 
 N each).
 
 N for a new pick: `BAR.md` regenerated on this branch (`grimstrade.register`, `register2.py
-estimate`, then the register again) on a scratch clone holding every remote branch as fetched at
-the start of the lane except `register-redact-2` (open #507: its register rows are redacted
+estimate`, then the register again) on a scratch clone holding every remote branch as fetched after
+merging #515, except `register-redact-2` (open #507: its register rows are redacted
 under a list that `main`'s code does not have yet, so `main`'s register refuses them; the tries
 themselves are on other branches too). **N 1,761** (1,195 selectable rows, 9 search rows at
 their stated N 554, 12 live), N_eff 798 at measured rho 0.55, **pick-bar z 4.84**, unchanged
-(5,875 distinct tries on the remotes as fetched at the start of the lane; the ten new rows are gate and `note` rows, none selectable; W126's row was already on its own branch then).
+(5,876 distinct tries; the eleven new rows since summary-31 are gate and `note` rows, none
+selectable).
 
 ## Verdict table rows after summary-32 (W125 and W126)
 

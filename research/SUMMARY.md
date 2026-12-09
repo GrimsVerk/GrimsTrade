@@ -560,7 +560,7 @@ folded by summary-31; its record row is added to the index here). **Counts, reco
 mechanisms, 30 tested by a strategy, none passed; 129 gates; ten kill-only passes, all ten killed
 by their replications; family bar p < 0.10 / 148 = 0.00068 (mechanism-bar z 3.20).** W125 is
 under W48's mechanism (lead's call), so the mechanism count and the bar do not move. **Pick bar
-unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-32: 5,875 distinct tries).
+unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-32: 5,876 distinct tries).
 W119 (`fraud-revelation`, #477) and `policy-rate-xc-1` (#515) are still open, not counted.
 
 ### Gates (W125 fails; the first re-test of a dead mechanism)
