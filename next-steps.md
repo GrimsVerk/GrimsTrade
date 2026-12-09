@@ -867,10 +867,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   plain words in the current tree: 129 lines in 40 files outside the two logs -> 10 lines in 6 files (substring matcher);
   frozen rows keep the old spelling via `snaps.old_variant` (`[P8] variant_tokens`, private). No number changed (six
   modules re-run offline, equal after the rename); runner untouched. Guard: substring matching in any case with a private
-  allow list and a dated private note for the lines left (58, until stage 3).
-  - Follow-ups: stage 3 of `REDACTED_KEYS` after #507 (names-pass-4's private set; the six codes' 8 keys are in it);
+  allow list and a dated private note for what is left (134 lines, 78 research keys; until stage 3).
+  - Follow-ups: stage 3 of `REDACTED_KEYS` (#507 merged; names-pass-4's private set; the six codes' 8 keys are in it);
     swap the 10-year column label (48 lines, CoS: SWAP) and wide-49's cache-folder constant, then shrink the note;
-    #507's key test to call the new `hits`; slow-1 `--report` re-prints three P10-derived names from its saved screen.
+    slow-1 `--report` re-prints three P10-derived names from its saved screen.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
