@@ -3,7 +3,8 @@
 
     uv run python -I research/lib/banat1.py run    # writes research/results/breadth-anatomy-1.md
 
-Needs `breadth-book-1`'s research cache (`research/data/{bars,adj}`, see its write-up). Train
+Needs `breadth-book-1`'s bars (P0, the held copy's `2026-11-24` folder through the harness,
+`[p0] held_dir`; see its write-up). Train
 only: no bar after 2025-10-31 is used.
 """
 
