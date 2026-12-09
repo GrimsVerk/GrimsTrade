@@ -1,41 +1,41 @@
-# tally-11-open: results, 2026-12-09 13:41 UTC
+# tally-11-open: results, 2026-12-09 13:46 UTC
 
 Card `research/cards/tally-11-open.md`; checks and trace `results/tally-11-open-check.md`. Post hoc re-reading forced by a data-custody rule, not a new test. Out (bound, custody): W50, W53, W54, W55. The pair W56, W59 on rebuilt open draws (1,000 J and 1,000 J3 draws each); R117 and W115 on their per-calendar draws (#546), R114 in on its own; every other gate on its stored draws.
 
-Bindings: tally-8 [['R106', 'W39'], ['R106', 'W64'], ['R106', 'R106b'], ['R111', 'R117']]; same calendar (W125, R114) [['W125', 'R53'], ['R114', 'R111'], ['R114', 'R117']]; cross-calendar [['R111', 'W115'], ['R117', 'R106'], ['W121', 'W56'], ['R114', 'W39'], ['R114', 'R53']]; W115 with the pair: bound (min(F2, W115) kept).
+Bindings: tally-8 [('R106', 'W39'), ('R106', 'W64'), ('R106', 'R106b'), ('R111', 'R117')]; same calendar (W125, R114) [('W125', 'R53'), ('R114', 'R111'), ('R114', 'R117')]; cross-calendar [('R111', 'W115'), ('R117', 'R106'), ('W121', 'W56'), ('R114', 'W39'), ('R114', 'R53')]; W115 with the pair: bound (min(F2, W115) kept).
 
 ## Before / after (tally-9 recorded, provisional, against this re-tally)
 
 Common r readings horizon-matched (tally-9's headline column); J3 and IR need no map. **TIGHTENS** = the ruled-out level falls.
 
-| Family | Reading | tally-9 | **this re-tally** | change | tightens? | custody drop alone (tally-9's R117 / W115 draws, no R114) | change | ordinary (no map): tally-9 / now |
-|---|---|---:|---:|---:|---|---:|---:|---|
-| equity common r | main / r95 | 0.10% | **0.10%** | +0% | no | 0.10% | +0% | 0.17% / 0.19% |
-| equity common r | main / r90 | 0.07% | **0.08%** | +14% | no | 0.08% | +14% | 0.12% / 0.14% |
-| equity common r | without W41 / r95 | 0.47% | **0.63%** | +34% | no | 0.63% | +34% | 0.47% / 0.56% |
-| equity common r | without W41 / r90 | 0.35% | **0.48%** | +37% | no | 0.48% | +37% | 0.35% / 0.43% |
-| equity common r | without W41, calibrated / r95 | 0.50% | **0.65%** | +30% | no | 0.65% | +30% | 0.50% / 0.56% |
-| equity common r | without W41, calibrated / r90 | 0.36% | **0.50%** | +39% | no | 0.50% | +39% | 0.36% / 0.43% |
-| equity common r | without W41, E-S2 / r95 | 1.52% | **1.52%** | +0% | no | 1.52% | +0% | 1.52% / 1.52% |
-| equity common r | without W41, E-S2 / r90 | 1.20% | **1.21%** | +1% | no | 1.21% | +1% | 1.20% / 1.21% |
-| equity common r | without W41, new gates without R111 (post hoc) / r95 | 0.47% | **0.57%** | +21% | no | 0.57% | +21% | 0.47% / 0.57% |
-| equity common r | without W41, new gates without R111 (post hoc) / r90 | 0.35% | **0.44%** | +26% | no | 0.44% | +26% | 0.35% / 0.44% |
-| J3 / tally-2 set | J3 main / r95 | 0.58% | **0.70%** | +21% | no | 0.70% | +21% | 0.58% / 0.70% |
-| J3 / tally-2 set | J3 main / r90 | 0.43% | **0.54%** | +26% | no | 0.54% | +26% | 0.43% / 0.54% |
-| J3 / tally-2 set | J3 S1 / r95 | 0.65% | **0.80%** | +23% | no | 0.80% | +23% | 0.65% / 0.80% |
-| J3 / tally-2 set | J3 S1 / r90 | 0.49% | **0.62%** | +27% | no | 0.62% | +27% | 0.49% / 0.62% |
-| J3 / tally-2 set | tally-2 calibrated eight / r95 | 0.58% | **0.61%** | +5% | no | 0.61% | +5% | 0.58% / 0.61% |
-| J3 / tally-2 set | tally-2 calibrated eight / r90 | 0.43% | **0.47%** | +9% | no | 0.47% | +9% | 0.43% / 0.47% |
-| equity IR | equity main (eleven) / IR95 | 0.224 | **0.249** | +11% | no | 0.249 | +11% | 0.224 / 0.249 |
-| equity IR | equity main (eleven) / IR90 | 0.188 | **0.212** | +13% | no | 0.212 | +13% | 0.188 / 0.212 |
-| equity IR | equity without W41 (ten) / IR95 | 0.244 | **0.271** | +11% | no | 0.271 | +11% | 0.244 / 0.271 |
-| equity IR | equity without W41 (ten) / IR90 | 0.208 | **0.235** | +13% | no | 0.235 | +13% | 0.208 / 0.235 |
-| equity IR | equity with additions / IR95 | 0.213 | **0.237** | +11% | no | 0.237 | +11% | 0.213 / 0.237 |
-| equity IR | equity with additions / IR90 | 0.178 | **0.200** | +12% | no | 0.200 | +12% | 0.178 / 0.200 |
-| equity IR | equity with additions, without W41 / IR95 | 0.232 | **0.258** | +11% | no | 0.258 | +11% | 0.232 / 0.258 |
-| equity IR | equity with additions, without W41 / IR90 | 0.196 | **0.222** | +13% | no | 0.222 | +13% | 0.196 / 0.222 |
-| equity IR | equity with additions, E-S2 / IR95 | 0.474 | **0.474** | +0% | no | 0.474 | +0% | 0.474 / 0.474 |
-| equity IR | equity with additions, E-S2 / IR90 | 0.408 | **0.408** | +0% | no | 0.408 | +0% | 0.408 / 0.408 |
+| Family | Reading | tally-9 | **this re-tally** | change | tightens? | custody drop alone (tally-9's R117 / W115 draws, no R114) | change | ordinary (no map): tally-9 / now | cross-calendar links ignored (post hoc): tally-9 / now |
+|---|---|---:|---:|---:|---|---:|---:|---|---|
+| equity common r | main / r95 | 0.10% | **0.10%** | +0% | no | 0.10% | +0% | 0.17% / 0.19% | 0.08% / 0.09% |
+| equity common r | main / r90 | 0.07% | **0.08%** | +14% | no | 0.08% | +14% | 0.12% / 0.14% | 0.06% / 0.07% |
+| equity common r | without W41 / r95 | 0.47% | **0.63%** | +34% | no | 0.63% | +34% | 0.47% / 0.56% | 0.33% / 0.41% |
+| equity common r | without W41 / r90 | 0.35% | **0.48%** | +37% | no | 0.48% | +37% | 0.35% / 0.43% | 0.23% / 0.30% |
+| equity common r | without W41, calibrated / r95 | 0.50% | **0.65%** | +30% | no | 0.65% | +30% | 0.50% / 0.56% | 0.33% / 0.41% |
+| equity common r | without W41, calibrated / r90 | 0.36% | **0.50%** | +39% | no | 0.50% | +39% | 0.36% / 0.43% | 0.24% / 0.31% |
+| equity common r | without W41, E-S2 / r95 | 1.52% | **1.52%** | +0% | no | 1.52% | +0% | 1.52% / 1.52% | 0.58% / 0.70% |
+| equity common r | without W41, E-S2 / r90 | 1.20% | **1.21%** | +1% | no | 1.21% | +1% | 1.20% / 1.21% | 0.44% / 0.55% |
+| equity common r | without W41, new gates without R111 (post hoc) / r95 | 0.47% | **0.57%** | +21% | no | 0.57% | +21% | 0.47% / 0.57% | 0.35% / - |
+| equity common r | without W41, new gates without R111 (post hoc) / r90 | 0.35% | **0.44%** | +26% | no | 0.44% | +26% | 0.35% / 0.44% | 0.27% / - |
+| J3 / tally-2 set | J3 main / r95 | 0.58% | **0.70%** | +21% | no | 0.70% | +21% | 0.58% / 0.70% | 0.41% / 0.48% |
+| J3 / tally-2 set | J3 main / r90 | 0.43% | **0.54%** | +26% | no | 0.54% | +26% | 0.43% / 0.54% | 0.30% / 0.36% |
+| J3 / tally-2 set | J3 S1 / r95 | 0.65% | **0.80%** | +23% | no | 0.80% | +23% | 0.65% / 0.80% | 0.45% / 0.53% |
+| J3 / tally-2 set | J3 S1 / r90 | 0.49% | **0.62%** | +27% | no | 0.62% | +27% | 0.49% / 0.62% | 0.33% / 0.40% |
+| J3 / tally-2 set | tally-2 calibrated eight / r95 | 0.58% | **0.61%** | +5% | no | 0.61% | +5% | 0.58% / 0.61% | 0.41% / 0.48% |
+| J3 / tally-2 set | tally-2 calibrated eight / r90 | 0.43% | **0.47%** | +9% | no | 0.47% | +9% | 0.43% / 0.47% | 0.31% / 0.36% |
+| equity IR | equity main (eleven) / IR95 | 0.224 | **0.249** | +11% | no | 0.249 | +11% | 0.224 / 0.249 | 0.199 / not reached |
+| equity IR | equity main (eleven) / IR90 | 0.188 | **0.212** | +13% | no | 0.212 | +13% | 0.188 / 0.212 | 0.161 / not reached |
+| equity IR | equity without W41 (ten) / IR95 | 0.244 | **0.271** | +11% | no | 0.271 | +11% | 0.244 / 0.271 | 0.216 / not reached |
+| equity IR | equity without W41 (ten) / IR90 | 0.208 | **0.235** | +13% | no | 0.235 | +13% | 0.208 / 0.235 | 0.180 / not reached |
+| equity IR | equity with additions / IR95 | 0.213 | **0.237** | +11% | no | 0.237 | +11% | 0.213 / 0.237 | 0.189 / not reached |
+| equity IR | equity with additions / IR90 | 0.178 | **0.200** | +12% | no | 0.200 | +12% | 0.178 / 0.200 | 0.151 / not reached |
+| equity IR | equity with additions, without W41 / IR95 | 0.232 | **0.258** | +11% | no | 0.258 | +11% | 0.232 / 0.258 | 0.206 / not reached |
+| equity IR | equity with additions, without W41 / IR90 | 0.196 | **0.222** | +13% | no | 0.222 | +13% | 0.196 / 0.222 | 0.169 / not reached |
+| equity IR | equity with additions, E-S2 / IR95 | 0.474 | **0.474** | +0% | no | 0.474 | +0% | 0.474 / 0.474 | 0.320 / not reached |
+| equity IR | equity with additions, E-S2 / IR90 | 0.408 | **0.408** | +0% | no | 0.408 | +0% | 0.408 / 0.408 | 0.281 / not reached |
 
 Tightened (main): none. Tightened (custody drop alone): none.
 

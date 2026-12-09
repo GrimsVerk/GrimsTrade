@@ -484,6 +484,7 @@ def report() -> None:  # pragma: no cover - needs the cache
     js9 = json.loads((t3.RESULTS / "tally-9.json").read_text())
     before = {r["name"]: r["horizon-matched"] for r in js9["readings"]}
     before_ord = {r["name"]: r["+ W125, cross-calendar E"] for r in js9["readings"]}
+    before_nc = {r["name"]: r["HM + W125, tally-8 E"] for r in js9["readings"]}
     ce = json.loads((to.cache_dir() / "check-E-open.json").read_text())
     trace = json.loads((to.cache_dir() / "trace.json").read_text())
     if any(v.get("refused") for v in trace.values()):
@@ -499,6 +500,7 @@ def report() -> None:  # pragma: no cover - needs the cache
                           or v["kind"].startswith("same calendar (m")})  # fmt: skip
     b_cross = r9.bound_of({k: v for k, v in ce.items() if not v["kind"].startswith("same")})
     bd = b8 + b_same + b_cross
+    bd_nc = b8 + b_same  # cross-calendar links ignored (tally-9's lower end, post hoc)
     js: dict[str, Any] = {
         "bound_tally8": b8,
         "bound_same": b_same,
@@ -595,6 +597,10 @@ def report() -> None:  # pragma: no cover - needs the cache
             for lv in ("r95", "r90"):
                 v = r7.r_of(jc[k])[lv]
                 vals[f"{k} / {lv}"] = (v, v)
+        cn, jn = curves(cb, qa, new, bd_nc), curves(jb, qf, one, bd_nc)
+        nc_vals = {f"{k} / {lv}": r7.r_of(c[k])[lv] for c, ks in ((cn, cb), (jn, jb))
+                   for k in ks for lv in ("r95", "r90")}  # fmt: skip
+        keep.setdefault("nocross", {})[tag] = nc_vals
         mix = mix_of({**newp7, **newp})
         ib = ir_bases(add_eq, new, w115_bound)
         ic = curves(ib, ir_q(mix), new, bd)
@@ -614,6 +620,8 @@ def report() -> None:  # pragma: no cover - needs the cache
         rows.append({"fam": fam, "name": name, "tally9": before.get(name, math.nan),
                      "tally9_ordinary": before_ord.get(name, math.nan), "after": aft,
                      "after_ordinary": ordv, "custody_only": cu[0], "ir": ir,
+                     "tally9_nocross": before_nc.get(name, math.nan),
+                     "after_nocross": keep["nocross"]["open"].get(name, math.nan),
                      "change": change(aft, before.get(name, math.nan)),
                      "change_custody": change(cu[0], before.get(name, math.nan)),
                      "tightens": tightens(aft, before.get(name, math.nan)),
@@ -757,7 +765,8 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
           "**TIGHTENS** = the ruled-out level falls.", "",
           "| Family | Reading | tally-9 | **this re-tally** | change | tightens? | custody drop "
           "alone (tally-9's R117 / W115 draws, no R114) | change | ordinary (no map): tally-9 / "
-          "now |", "|---|---|---:|---:|---:|---|---:|---:|---|"]  # fmt: skip
+          "now | cross-calendar links ignored (post hoc): tally-9 / now |",
+          "|---|---|---:|---:|---:|---|---:|---:|---|---|"]  # fmt: skip
     for r in js["readings"]:
         ir = r["ir"]
         L2.append(
@@ -766,7 +775,8 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
             f"{'**TIGHTENS**' if r['tightens'] else 'no'} | "
             f"{fmt(r['custody_only'], ir)}{' (tightens)' if r['tightens_custody'] else ''} | "
             f"{fchg(r['change_custody'])} | "
-            f"{fmt(r['tally9_ordinary'], ir)} / {fmt(r['after_ordinary'], ir)} |"
+            f"{fmt(r['tally9_ordinary'], ir)} / {fmt(r['after_ordinary'], ir)} | "
+            f"{fmt(r['tally9_nocross'], ir)} / {fmt(r['after_nocross'], ir)} |"
         )
     L2 += [
         "",
