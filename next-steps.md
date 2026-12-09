@@ -3622,6 +3622,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - CLOSED. Lead 2026-12-09: no-go on the G.19 archive fetch; W51 stays held with no open route (the Board publishes no vintage file; a chained dose would miss unprinted back revisions).
   - W73 / R73: only publisher A's revisions database is left (fetch-list item 5, owner by hand).
 
+- DONE 2026-12-09 p1-railway-issuer-1 (PR #577; record `research/p1-railway-issuer-1.md`; card first): #565's follow-up, an issuer-level pool of P1's railway debentures (equity-section Railways file, carded keyword classifier, 98.9% of matched rows typed corporate bond; 311 segments of 223 issuers 1870-1926, 1908-1914 prices included). Card verdict and joint null agree: **Holds, timing beyond autocorrelation**, wording outcome (B): 120 falls at 20% in 10 linked clusters, rule lost less in 95 falls and 9 of 10 clusters, G +0.127 (per-segment p 0.000, joint p_J 0.002), G_cl +0.123 (p_J 0.085, cluster bootstrap 0.022); handed back in the rebound; cheaper than holding less. Fragility flag check 2 (price only: chained into 5 clusters at 5%, G +0.024, G_cl -0.056); checks 4 (spike rule off) and 6 (d 25%) and both eras alone are "Too few falls" by the cluster count. 7 of 10 clusters overlap the sovereign calendar. No gate, no count change.
+  - DEEPER: the same pool with a dated default flag (no coupon in default), the open fragility (check 2), shared with p1-bonds-1's follow-up 3.
+  - DEEPER (lower): a non-chaining cluster rule, carded before any count; the Misc file's tramway and utility debentures as a second issuer pool.
+  - LEAD: #565's `final_verdict` compares p1-bonds-1's verdict text (with its "(not exposure only)" tail) to p1-joint-null-1's ORDER, which never matches, so its qualifier and fragility-flag lines cannot fire (its verdict "Too few falls" is unaffected). Fixed here in `p1railissuer1.base_verdict`; #565 may want the same before merging.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
