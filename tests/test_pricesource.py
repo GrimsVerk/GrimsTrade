@@ -250,3 +250,71 @@ def test_a_coin_only_decision_is_the_same_without_the_etfs(name: str) -> None:
     weights, reason, read = pricesource.decide(rule, H, P2)
     if not pricesource.p2_priced(read, weights, P2):
         assert rule({s: b for s, b in H.items() if s not in P2}) == (weights, reason)
+
+
+# --- inverting review 3: routes the first design did not see ---
+
+
+def traceback_walk(h: History) -> tuple[Weights, str]:
+    """Reaches the caller's full history through an exception's frame (no `sys._getframe`)."""
+    try:
+        raise RuntimeError
+    except RuntimeError as e:
+        f = e.__traceback__.tb_frame if e.__traceback__ else None
+    while f is not None and "history" not in f.f_locals:
+        f = f.f_back
+    full = f.f_locals["history"] if f is not None else h
+    return btc_if(full["SPY"][-1].close > full["SPY"][-2].close)
+
+
+_KEPT: dict[str, bool] = {}
+
+
+def keeps_state(h: History) -> tuple[Weights, str]:
+    """Peeks around the log on the full history and keeps the answer in module state, so a run
+    without the ETFs after it would find the answer there."""
+    inner = getattr(h, "_inner", h)
+    if "SPY" in inner:
+        _KEPT["up"] = inner["SPY"][-1].close > inner["SPY"][-2].close
+    return btc_if(_KEPT.get("up", False))
+
+
+def spy_up(h: History) -> History:
+    """`h` with SPY's last close above the one before."""
+    last, before = h["SPY"][-1], h["SPY"][-2]
+    up = Bar(last.date, last.open, last.high * 2, last.low, before.close * 1.05, last.volume)
+    return {**h, "SPY": [*h["SPY"][:-1], up]}
+
+
+def test_a_traceback_frame_walk_is_seen() -> None:
+    for h in (H, spy_up(H)):
+        assert priced(traceback_walk, h)
+
+
+def test_a_value_kept_in_module_state_does_not_pass_the_run_without_the_etfs() -> None:
+    """The run without the ETFs comes first, so the value from the full run is not there yet."""
+    _KEPT.clear()
+    weights, _, read = pricesource.decide(keeps_state, spy_up(H), P2)
+    assert weights == {"BTC": 1.0} and read == {pricesource.DIFFERS}
+
+
+def test_a_book_that_changes_its_lists_in_place_moves_no_other_book() -> None:
+    """Every run gets its own bar lists: an ETF book appending to BTC's list (only when SPY
+    rose) leaves the next book's BTC list as it was."""
+
+    def mutator(h: History) -> tuple[Weights, str]:
+        if h["SPY"][-1].close > h["SPY"][-2].close:
+            h["BTC"].append(h["BTC"][-1])  # type: ignore[attr-defined]
+        return {"SPY": 1.0}, "hold SPY"
+
+    def counts(h: History) -> tuple[Weights, str]:
+        return btc_if(len(h["BTC"]) % 2 == 1)
+
+    answers = set()
+    for h in (H, spy_up(H)):
+        seen = {s: list(b) for s, b in h.items()}
+        pricesource.decide(mutator, seen, P2)
+        weights, _, read = pricesource.decide(counts, seen, P2)
+        assert not pricesource.p2_priced(read, weights, P2)
+        answers.add(tuple(sorted(weights.items())))
+    assert len(answers) == 1

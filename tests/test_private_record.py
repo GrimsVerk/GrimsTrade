@@ -469,3 +469,32 @@ def test_a_reconcile_failure_publishes_no_count(
     stream.write("forty: FAILED weights 0.61\n")
     stream.flush()
     assert "17" not in sink.getvalue() and "0.61" not in sink.getvalue()
+
+
+def test_no_record_is_open_while_the_books_decide(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Inverting review 3: the opened records (every book's weights) are module state a book
+    could read without the price-source log seeing it; the run opens them only after every book
+    has decided, so while a book decides there is none."""
+    from grimstrade import pricesource
+    from grimstrade.strategies import LIVE
+
+    sizes: list[int] = []
+    book = LIVE["buy_hold_btc"]
+
+    def probe(h: data.History) -> tuple[dict[str, float], str]:
+        if pricesource._CURRENT:  # deciding (not the replay's or the check's re-run)
+            sizes.append(len(ledger._OPENED))
+        return book(h)
+
+    monkeypatch.setitem(LIVE, "buy_hold_btc", probe)  # the runner's own dict
+    trail, code = tmp_path / "trail", tmp_path / "code"
+    trail.mkdir()
+    code.mkdir()
+    git(trail, SWITCH, "init", "-q")
+    assert daily_job(trail, code, SWITCH, None, market()) == []
+    for now in PRIVATE_RUNS[:3]:
+        assert daily_job(trail, code, now, SECRET, market()) == []
+    assert len(sizes) >= 4 and set(sizes) == {0}  # two runs per decision, three decisions
+    assert ledger._OPENED  # ...and opened afterwards, for the replay

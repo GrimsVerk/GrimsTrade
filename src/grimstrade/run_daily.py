@@ -251,13 +251,14 @@ def run(
     through = {s: b[-1].date.isoformat() for s, b in seen.items() if b}
     lines_before = len(ledger.decisions(root))
     records: list[dict[str, Any]] = []  # private mode: this run's full decision records
+    made: dict[str, dict[str, Any]] = {}  # ... by their commitments
     p2: frozenset[str] = frozenset()
     held_back: frozenset[str] = frozenset()
-    if key is not None:  # the earlier private lines' weights, for the replay
-        problems += publish.reopen(root, salt_key, history, LIVE, DISCRETE)[1]
+    if key is not None:
         # The instruments P2 prices, from the source table this run used; a book that reads or
         # holds one publishes its commitment only, for good (private-publish-4).
         assert table is not None
+        ledger.forget_records()  # none is opened until every book has decided (see below)
         p2 = pricesource.p2_symbols(table, sources.OPEN_SOURCES, sources.DIVIDEND_TICKERS)
         held_back = publish.commitment_only_books(root)
     for name, decide in LIVE.items():
@@ -283,7 +284,6 @@ def run(
             continue
         if key is not None:  # the public line: the commitment (and a coin-only book's state)
             c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
-            ledger.open_records({c: record})
             if p2_priced:
                 kind, state = publish.COMMITMENT_ONLY, None
             else:
@@ -292,6 +292,7 @@ def run(
             ledger.write_private_decision(root, now, name, seen, c, kind, state,
                                           record["code_hash"])  # fmt: skip
             records.append(record)
+            made[c] = record
             print(f"{name}: decided ({kind}; record committed, kept private)")
             continue
         ledger.write_decision(root, now, name, weights, seen, reason, fingerprint(decide))
@@ -303,6 +304,10 @@ def run(
             c = publish.commit(publish.decision_salt(salt_key, name, record["time"]), record)
             ledger.write_private_decision(root, now, name, seen, c, publish.CLOSE)
             print(f"{name}: left the live set; close line committed")
+        # Every private line's record (weights included) is opened for the replay only now that
+        # every book has decided: while a book decides, no other book's record sits in module
+        # state it could read unseen (inverting review 3). This run's own records are known.
+        problems += publish.reopen(root, salt_key, history, LIVE, DISCRETE, made)[1]
     ledger.record_research(root, repo, now)
     # The source problems are saved even if the replay, the state write or the check raises.
     try:

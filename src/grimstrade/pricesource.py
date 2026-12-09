@@ -16,20 +16,23 @@ code actually touches, measured on every decision.
   instrument present (the walk shows which exist). Helper functions and indirect reads go
   through the same object, so they are seen too. While the strategy runs, an audit hook also
   notes anything that could reach prices around the mapping (a file opened that is not code, a
-  socket, a subprocess, a frame or garbage-collector walk): that counts as a P2 read
-  (`OUTSIDE`). A book with no such read is run a second time on a history that holds only the
-  open instruments, and must decide exactly the same; otherwise it counts as a P2 read too.
+  socket, a subprocess, a frame or garbage-collector walk, a traceback's or generator's frame):
+  that counts as a P2 read (`OUTSIDE`). The book is also run, first, on a history that holds
+  only the open instruments; a book with no read must decide exactly the same there, otherwise
+  it counts as a P2 read too. Each run gets its own copies of the bar lists.
 - `p2_priced(read, weights, p2)`: whether the decision is P2-priced: it read a P2 instrument
   or holds one (a buy-and-hold ETF yardstick reads nothing but is priced by P2).
 
 Once a book has published one commitment-only line it stays commitment-only (`publish.
-private_books`): the first P2 read happens at a point reached through open data only, so the
+commitment_only_books`): the first P2 read happens at a point reached through open data only, so the
 switch itself says nothing about a P2 price.
 
-What this cannot see (stated, not hidden): a strategy written to evade it, e.g. one that digs
-into the mapping's own attributes or reads module state other code filled (a deliberate code
-change; `tests/test_pricesource.py` checks that no live strategy imports anything that holds
-records or fetches data).
+What this cannot see (stated, not hidden): a strategy written to evade it, e.g. one that reads
+module state other code filled, or uses an introspection path the hook does not list (a
+deliberate code change; `tests/test_pricesource.py` checks that no live strategy imports
+anything that holds records or fetches data). The runner keeps the opened records
+(`ledger._OPENED`) empty until every book has decided (inverting review 3), so even such a
+book finds no other book's record there.
 """
 
 from __future__ import annotations
@@ -100,6 +103,10 @@ _EVENTS = (
     "sys._getframe", "sys._current_frames", "gc.get_objects", "gc.get_referrers",
     "gc.get_referents", "ctypes.", "sqlite3.", "mmap.",
 )  # fmt: skip
+# Attribute reads that hand out a frame (and so, through `f_back`, the runner's own locals, the
+# full history among them); Python raises the `object.__getattr__` audit event for these
+# (inverting review 3: a traceback's frame walk was not seen).
+_FRAME_ATTRS = frozenset({"tb_frame", "gi_frame", "cr_frame", "ag_frame"})
 _CURRENT: list[set[str]] = []  # the read set of the strategy running now (innermost last)
 _INSTALLED = False
 
@@ -116,6 +123,8 @@ def _hook(event: str, args: tuple[Any, ...]) -> None:
         _CURRENT[-1].add(OUTSIDE)
     elif event.startswith(_EVENTS):
         _CURRENT[-1].add(OUTSIDE)
+    elif event == "object.__getattr__" and len(args) > 1 and args[1] in _FRAME_ATTRS:
+        _CURRENT[-1].add(OUTSIDE)  # a frame from a traceback or a generator: the caller's locals
 
 
 def _install() -> None:
@@ -139,17 +148,22 @@ def decide(
 ) -> tuple[dict[str, float], str, frozenset[str]]:
     """(weights, reason, the P2 instruments read) for one decision on `history`. The weights
     and reason are the strategy's answer on the full history, as without this module."""
+    # Each run gets its own copy of every bar list (bars are frozen), so a book that changes a
+    # list in place cannot pass anything to the books after it (inverting review 3: an ETF book
+    # appending to the shared BTC list moved a coin book's decision unseen). The run without the
+    # P2 instruments comes first, so a value a book keeps in module state from its full run
+    # cannot answer for it there (review 3).
+    again: set[str] = set()
+    open_only = {s: list(b) for s, b in history.items() if s not in p2}
+    try:
+        bare: Decision | None = _run(strategy, ReadLog(open_only, p2, again), again)
+    except Exception:  # noqa: BLE001 - it needed something that is not there
+        bare = None
     read: set[str] = set()
-    weights, reason = _run(strategy, ReadLog(history, p2, read), read)
-    if not read:  # the same answer without the P2 instruments, or it read them somehow
-        open_only = {s: b for s, b in history.items() if s not in p2}
-        again: set[str] = set()
-        try:
-            same = _run(strategy, ReadLog(open_only, p2, again), again) == (weights, reason)
-        except Exception:  # noqa: BLE001 - it needed something that is not there
-            same = False
-        if not same or again:
-            read.add(DIFFERS)
+    full = {s: list(b) for s, b in history.items()}
+    weights, reason = _run(strategy, ReadLog(full, p2, read), read)
+    if not read and (again or bare != (weights, reason)):  # it read them somehow
+        read.add(DIFFERS)
     return weights, reason, frozenset(read)
 
 

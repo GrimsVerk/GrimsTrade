@@ -151,6 +151,11 @@ def open_records(records: Mapping[str, Mapping[str, Any]]) -> None:
     _OPENED.update({c: dict(r) for c, r in records.items()})
 
 
+def forget_records() -> None:
+    """Empty the opened records (the run does, before its books decide: inverting review 3)."""
+    _OPENED.clear()
+
+
 def decisions(root: Path, strategy: str | None = None) -> list[dict[str, Any]]:
     rows = _read(root / DECISIONS)
     return [r for r in rows if strategy is None or r["strategy"] == strategy]

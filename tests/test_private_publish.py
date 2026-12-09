@@ -532,8 +532,8 @@ def test_the_etf_yardsticks_publish_no_figure(trails: tuple[Path, Path, Path]) -
 
 
 def test_a_commitment_opens_with_its_record_and_salt_only(trails: tuple[Path, Path, Path]) -> None:
-    one = trails[0]
-    line = [r for r in private_lines(one) if r["strategy"] == "vol_target_spy"][-1]
+    last = trails[2]  # built last: each private run starts with no record open (review 3)
+    line = [r for r in private_lines(last) if r["strategy"] == "vol_target_spy"][-1]
     c = str(line["commitment"])
     record = ledger._OPENED[c]  # the runner's record, opened in this process
     salt = publish.decision_salt(SALT, "vol_target_spy", str(line["time"])).hex()
