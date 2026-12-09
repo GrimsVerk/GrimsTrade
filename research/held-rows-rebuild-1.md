@@ -126,3 +126,18 @@ current exports are later vintages than the P8 copies the gates read.
 ## Rows in `tries.md`
 
 One note row (no gate, no count change).
+
+## Note added 2026-12-09 (held-rows-rebuild-2, from #561's review)
+
+**W90-rb's early doses are not truly as-known.** The RTDS CPI vintages start in 1998-11. For
+observations before the first vintage, `macro.vintage_records` back-fills each month with the
+**first vintage's value**, counted as public 45 days after the observation month (the protocol's
+macro rule, "Observations older than a series' first vintage"). So W90-rb's rows from 1975-01 up
+to the first vintage (about 286-287 of its 608 rows by month count, roughly half; the review said
+about 300) use CPI as revised by late 1998, not as first known. This is the same rule as the
+recorded W90 row and dose-rebuild-1's publisher dose, so the comparison in section 2 is like for
+like; it is a limit of all three, not a difference between them. No number changes.
+
+Note added 2026-12-09 (held-rows-rebuild-2, after the review of #576): the exact count is **286 of
+608** rows (the reviewer recomputed it with the dose taken at each row's month end and the first
+vintage dated 1998-11-15); it replaces "about 286-287" above.
