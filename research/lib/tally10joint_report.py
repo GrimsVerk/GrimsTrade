@@ -193,8 +193,8 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
             hm = fam.endswith("(HM)")
             row[f"t9_indep {lvl}"] = (o["HM + W125, tally-8 E"] if hm else o["+ W125"]) if o \
                 else math.nan  # fmt: skip
-            row[f"t9_frechet {lvl}"] = (o["horizon-matched"] if hm else
-                                        o["+ W125, cross-calendar E"]) if o else math.nan  # fmt: skip
+            fr = "horizon-matched" if hm else "+ W125, cross-calendar E"
+            row[f"t9_frechet {lvl}"] = o[fr] if o else math.nan
             row[f"product {lvl}"] = f(reading(gates, q, None, None))[lvl]
             for v in variants:
                 row[f"{v} {lvl}"] = f(reading(gates, q, per, tups[v]))[lvl]
@@ -323,7 +323,8 @@ def check_md(js: Mapping[str, Any], prep: Mapping[str, Any]) -> str:  # pragma: 
     L += ["", "## Check K and A: dose correlation per edge (ISO3 cells), real target and matched",
           "", "| Edge | cells | real rho (target) | record rho (tally-9 cells) | matched mean | "
           "5-95% | share within 0.10 | random pairs mean (sd) | A | spread kept: mean | "
-          "t corr at r 0 (main) |", "|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|"]  # fmt: skip
+          "t corr at r 0 (main) |",
+          "|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|"]  # fmt: skip
     for k, e in js["edges"]["main"].items():
         s = js["edges"]["spread"][k]
         rec = js.get("record_rho", {}).get(k, math.nan)

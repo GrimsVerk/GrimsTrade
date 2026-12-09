@@ -221,8 +221,9 @@ def load_node(name: str) -> NodeData:  # pragma: no cover - needs the cache
         jt = t2.Joint()
         z = {g: t2.load_joint(g, "J") for g in FIVE}
         n = min(v["t"].shape[1] for v in z.values())
+        nb = math.ceil(n / pp.BATCH)
         return NodeData(name, FIVE, dict(jt.designs),
-                        lambda: [jt.batch(bi, variant="J") for bi in range(math.ceil(n / pp.BATCH))],
+                        lambda: [jt.batch(bi, variant="J") for bi in range(nb)],
                         z, dict.fromkeys(FIVE, tuple(t2.R2)))  # fmt: skip
     if name in ("R106", "R111", "R117", "W121"):
         d = t8.load_new(name).design
@@ -258,8 +259,9 @@ def real_dose_dicts() -> dict[str, dict[str, dict[int, float]]]:  # pragma: no c
     return r9.all_doses()
 
 
-def key_map(d: Any, real: Mapping[str, Mapping[int, float]], fix_iso2: bool
-            ) -> tuple[list[str], list[int]]:  # pragma: no cover - needs the cache
+def key_map(
+    d: Any, real: Mapping[str, Mapping[int, float]], fix_iso2: bool
+) -> tuple[list[str], list[int]]:  # pragma: no cover - needs the cache
     """Each grid column's market (as in tally-9's dose dict, or ISO3 if fix_iso2) and period
     offset, found by exact value match of the real grid with tally-9's real dose dict."""
     isos, offs = [], []
@@ -311,8 +313,9 @@ def months_of(own: str, cls: str) -> tuple[int, int]:
     return 1, 1
 
 
-def prep(name: str, edges: Sequence[tuple[str, str]] = EDGES_CARD
-         ) -> str:  # pragma: no cover - needs the cache
+def prep(
+    name: str, edges: Sequence[tuple[str, str]] = EDGES_CARD
+) -> str:  # pragma: no cover - needs the cache
     """Regenerate a node's surrogate doses, check R, and save its cell values per needed class
     (ISO3-fixed keys and tally-9's keys) -> cache prep-<node>.npz / .json."""
     import panelpower1 as pp
@@ -364,8 +367,9 @@ def edge_class(a: str, b: str) -> str:
     return max(CAL[a], CAL[b], key=rank.__getitem__)
 
 
-def edge_corr(a: str, b: str, preps: Mapping[str, Any], keys: str = "iso3", n: int | None = None
-              ) -> tuple[np.ndarray, float, int]:  # pragma: no cover - needs the cache
+def edge_corr(
+    a: str, b: str, preps: Mapping[str, Any], keys: str = "iso3", n: int | None = None
+) -> tuple[np.ndarray, float, int]:  # pragma: no cover - needs the cache
     """(C (n, n) over draws of a x draws of b, real rho, common cells) on the edge's class."""
     cls = edge_class(a, b)
     ia, za = preps[node(a)]
@@ -381,8 +385,12 @@ def edge_corr(a: str, b: str, preps: Mapping[str, Any], keys: str = "iso3", n: i
     return corr_matrix(va, vb, gid), float(real), int(len(ra))
 
 
-def match(edges: Sequence[tuple[str, str]], orders: Sequence[Sequence[str]], tag: str,
-          spread: bool = False) -> dict[str, Any]:  # pragma: no cover - needs the cache
+def match(
+    edges: Sequence[tuple[str, str]],
+    orders: Sequence[Sequence[str]],
+    tag: str,
+    spread: bool = False,
+) -> dict[str, Any]:  # pragma: no cover - needs the cache
     """Joint tuples: for each order, its first node keeps draw order 0..n-1; every later node is
     placed against all earlier nodes it shares an edge with. spread: target per tuple = real
     rho + a centred draw of the edge's random-pair correlation (card sensitivity)."""
