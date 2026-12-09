@@ -3552,7 +3552,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
   - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
 
-- IN PROGRESS 2026-12-09 gate-power-4: power rows for open gate-power-3 follow-ups (W121/W125/W115 adapters, W126-W128, cheap early own-statistic gates, rule (d) for W123/R123); held rows excluded; branch gate-power-4
+- DONE 2026-12-09 gate-power-4 (PR #570; record `research/gate-power-4.md`; card first; post hoc, no count change): six more open gates in the power table through a two-way row adapter (W121, W125-W128) and W115's own design, all reproducing their record t. Rule (b) power at r 1% (per-row scale) W121 91.5%, W125 83.5%, W126 100%, W127 58.0%, W128 40.9%, W115 29.9%; at a pooled IR of 0.30 (the guard's scale, post hoc) 52 / 77 / 22 (coarse) / 25 (coarse) / 66 / 36%. Rule (d) for W123 / R123 at r 1%: 99.6% / 100% (daily rows; per-row scale). With gate-power-4 rows: 90 kept gates, median 42.2% at r 1%. Early own-statistic gates: none reported (P0 outcomes, or no t / side). Scale per power column stated (CoS ruling after power-calib-1).
+  - DEEPER: these rows on the pooled scale with a finer r grid near r 0 (W126, W127, W115), or by the pooled-scale lane.
+  - LEAD: whether a power simulation on held P0 rows counts as reproduction use (W19, W31, W37, seasonal-20y, weather-2; adapters in `gatepower4.py`); rule (d) for W126 if wanted (about an hour on one worker).
 
 ## Lane queue (each from `main`)
 

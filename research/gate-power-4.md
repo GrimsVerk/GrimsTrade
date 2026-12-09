@@ -63,8 +63,8 @@ process, one BLAS thread. Per-draw summaries are in the local cache (`gate-power
    draws with seed [4417, crc32(gate)]. The two-way rows are computed shift by shift over all
    draws. These are the same draws as gate-power-2's batch order.
 5. **Rule (d)** was run for W123 and R123 (`gatepower3`'s path and captures, draws in this
-   lane's cache), and for W125, W127, W128 and W121. Its status for W126 is given under
-   "Not run".
+   lane's cache; 6 and 18 minutes), and for W121, W125, W127 and W128. It was not run for W126
+   (see "Not run").
 
 ## Reproduction
 
@@ -82,7 +82,29 @@ better.
 
 ## Result (main rule; per-row r scale except where marked)
 
-RESULT_TABLE
+| Gate | rule | size r 0 | r 0.5% | r 1% | r 2% | r 4% | rule (d) r 0 / 1% / 4% | class | pooled IR at r 1% | power at pooled IR 0.15 / 0.30 / 0.50 | card's analytic power, per-market IR 0.30 |
+|---|---|---:|---:|---:|---:|---:|---|---|---:|---|---:|
+| W121 | (b), 40 shifts | 2.6 | 66.1 | **91.5** | 98.6 | 99.8 | 1.6 / 86.2 / 99.8 | realistic | 0.55 | 27.2 / 51.8 / 83.7 | - |
+| W125 | (b), 40 | 7.6 | 60.8 | **83.5** | 97.4 | 100 | 3.4 / 75.0 / 100 | realistic | 0.33 | 42.0 / 76.7 / 97.8 | 0.83 |
+| W126 | (b), 36 | 3.1 | 100 | **100** | 100 | 100 | not run | realistic (per-row scale) | 2.15 | 12.7 / 22.3 / 35.0 (coarse) | 0.759 |
+| W127 | (b), 20 | 3.7 | 38.0 | **58.0** | 77.9 | 91.7 | 1.8 / 48.1 / 84.6 | realistic | 0.69 | 14.2 / 24.8 / 39.1 (coarse) | 0.536 |
+| W128 | (b), 37 | 6.3 | 27.8 | **40.9** | 61.6 | 85.2 | 2.7 / 33.1 / 81.0 | moderate | 0.20 | 30.4 / 65.7 / - | - |
+| W115 | (b), 40 | 5.2 | 19.7 | **29.9** | 45.9 | 73.4 | not run | large only | 0.26 | 17.2 / 36.1 / 69.2 | - |
+| W123 (rule (d) only) | (d) | 1.9 | 86.0 | **99.6** | 100 | 100 | - | (gate-power-3's row stands) | | | |
+| R123 (rule (d) only) | (d) | 1.6 | 100 | **100** | 100 | 100 | - | (gate-power-3's row stands) | | | |
+
+Scales: the r columns, rule (d) and the classes are **per row** (they overstate power on the
+pooled scale); the IR columns are **pooled** (the guard's scale, power-calib-1); the last column is
+**per market** (the cards' formula). Full table with N, N_eff, the 3.19 column and r50 / r80:
+`results/gate-power.md`, section "gate-power-4".
+
+- **This lane's rows** (6): median main-rule power at r 1% **70.8%**. Expected passes if every
+  gate had r 1%: 4.0 (r 0: 0.3). Observed: none passed its own gate.
+- **With gate-power-4 rows** (the aggregate line; all kept rows of gate-power-2, -3 and -4:
+  **90 gates**, held and withdrawn rows out as gate-power-custody): median main-rule power at r 1%
+  **42.2%** (custody's 84 kept rows: 41.5%, reproduced here). Classes realistic / moderate /
+  large only 37 / 17 / 36. Expected passes 4.9 / 30.9 / 42.7 / 56.6 / 69.5 at r 0 / 0.5 / 1 / 2 /
+  4%. Size above 6% at r 0 on 27 rows. All per-row scale. Earlier aggregate lines are unchanged.
 
 ## Reading
 
@@ -100,7 +122,18 @@ RESULT_TABLE
 
 ## Not run, and why
 
-NOT_RUN_TABLE
+| Gate | reason |
+|---|---|
+| weather-2 | its outcome is a cached price file of the old price host (held price bars, P0); adapter built and draws run before this was applied; no figure reported |
+| W19, W31, W37, seasonal-20y | outcome rows are the held price bars (P0, reproduction only); a power simulation is not counted as a reproduction here |
+| W3, W16 | card: held price bars (P0) |
+| ann-1 | a two-sample Welch test of event windows: no dose column to plant on |
+| critical-slowing, W12 | the record gives no regression t |
+| W13, W14, W15, W17, weather-1 | the record gives no predicted side (not guessed) |
+| rule (d) for W126 | cost (17,445 rows with month effects, about 40-60 minutes on the one worker); its rule (b) power is 100% from r 0.5% |
+| rule (d) for W115 | own design: gate-power-3's rule for own-statistic rows |
+| 14 held rows, W82 and W90 included | held-rows-rebuild-1 (#561) owns them |
+| R36, W50, W53-W55 | withdrawn (P8-origin) |
 
 ## Checks
 
