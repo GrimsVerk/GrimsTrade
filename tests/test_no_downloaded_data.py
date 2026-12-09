@@ -22,6 +22,15 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
    (`<private_dir>/datasets.toml`, via `grimstrade.privdata`) plus every URL host in that registry.
    Without `local.toml` or that table (CI) the check skips and says why. Commit messages and branch
    names are out of reach of a tree test (the push hook covers those).
+
+   The research rows are matched without regard to case (register-redact-2): `paper-trail`'s record
+   keeps every research key in lower case, so a name written in capitals in a row reaches it in
+   lower case. Every research key the record would take from the tree (`ledger.tree_research_keys`:
+   rows of `research/tries.md` and of the register, ideas of `research/ideas.md`) is checked with
+   every name folded, wherever the row sits; a key listed in `ledger.REDACTED_KEYS` is skipped,
+   since the record keeps only its opaque id. The two logs are checked line by line the same way;
+   other files keep the case rule of the registry's `case_words` (folded there, those words also
+   hit plain lower-case words of ordinary text).
 """
 
 import gzip
@@ -36,7 +45,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from grimstrade import data, privdata, publish
+from grimstrade import data, ledger, privdata, publish
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -227,9 +236,15 @@ def test_metadata_csvs_are_manifests() -> None:
 
 # --- 4. private source names ---------------------------------------------------------------
 
-# Append-only logs: rows up to this line were written before the guard (2026-12-08) and may not
-# be edited (research/README.md); later rows are checked like every other file.
-LOG_CHECKED_FROM = {"research/tries.md": 5844, "research/register/tries.jsonl": 5824}
+# The append-only log `research/tries.md`: rows up to this line were written before the guard
+# (2026-12-08) and may not be edited (research/README.md); later rows are checked like every other
+# file, and the keys of every row, old ones too, by `test_no_private_source_in_research_keys`.
+# The register is not listed: it is regenerated and sorted by time, so a row written earlier but
+# pushed later lands above any fixed line (register-redact-2); every register line is checked, its
+# pre-guard hits being redacted (`ledger.REDACTED_KEYS`, stage 2).
+LOG_CHECKED_FROM = {"research/tries.md": 5844}
+# Files whose rows the record copies in lower case: matched with every name folded.
+FOLDED = {ledger.RESEARCH_TRIES, ledger.RESEARCH_REGISTER}
 
 
 def _strings(x: Any) -> Iterator[str]:
@@ -243,15 +258,18 @@ def _strings(x: Any) -> Iterator[str]:
             yield from _strings(v)
 
 
-def name_patterns(registry: dict[str, Any]) -> list[re.Pattern[str]]:
-    """Whole-word patterns from the registry's `[guard]` table plus every URL host in it."""
+def name_patterns(registry: dict[str, Any], fold: bool = False) -> list[re.Pattern[str]]:
+    """Whole-word patterns from the registry's `[guard]` table plus every URL host in it. Words,
+    hosts and patterns match without regard to case; `case_words` only with `fold` (as the record
+    sees a research key: in lower case)."""
     g = registry["guard"]
     hosts = {urlsplit(s).hostname for s in _strings(registry) if s.startswith(("http:", "https:"))}
     word = r"(?<![\w-]){}(?![\w-])"
+    case = re.I if fold else 0
     pats = [re.compile(word.format(re.escape(w)), re.I) for w in g.get("words", [])]
     pats += [re.compile(word.format(re.escape(h)), re.I) for h in sorted(h for h in hosts if h)]
-    pats += [re.compile(word.format(re.escape(w))) for w in g.get("case_words", [])]
-    pats += [re.compile(p) for p in g.get("patterns", [])]
+    pats += [re.compile(word.format(re.escape(w)), case) for w in g.get("case_words", [])]
+    pats += [re.compile(p, re.I) for p in g.get("patterns", [])]
     return pats
 
 
@@ -269,26 +287,53 @@ def private_registry() -> dict[str, Any]:
     return reg
 
 
-def named(paths: list[str], pats: list[re.Pattern[str]]) -> list[str]:
-    """`path:line` for each tracked text line that matches a private name (names not shown)."""
+def named(
+    paths: list[str], pats: list[re.Pattern[str]], folded: list[re.Pattern[str]] | None = None
+) -> list[str]:
+    """`path:line` for each tracked text line that matches a private name (names not shown);
+    lines of the `FOLDED` logs are matched with `folded` (default `pats`)."""
     hits = []
     for p in paths:
         raw = (ROOT / p).read_bytes()
         if b"\0" in raw[:8192]:
             continue
         start = LOG_CHECKED_FROM.get(p, 1)
+        use = folded if folded is not None and p in FOLDED else pats
         for i, line in enumerate(raw.decode("utf-8", "replace").splitlines(), 1):
-            if i >= start and any(pat.search(line) for pat in pats):
+            if i >= start and any(pat.search(line) for pat in use):
                 hits.append(f"{p}:{i}")
     return hits
 
 
+def named_keys(keys: dict[str, list[tuple[str, str]]], pats: list[re.Pattern[str]]) -> list[str]:
+    """`path row n` for each research key (idea, variant) that matches a private name; an opaque
+    id (`ledger.OPAQUE_PREFIX`) is what the record keeps for a listed key and is not checked."""
+    hits = []
+    for rel, rows in keys.items():
+        for n, (idea, variant) in enumerate(rows, 1):
+            if variant.startswith(ledger.OPAQUE_PREFIX):
+                variant = ""
+            if any(pat.search(idea) or pat.search(variant) for pat in pats):
+                hits.append(f"{rel} row {n}")
+    return hits
+
+
 def test_no_private_source_named() -> None:
-    pats = name_patterns(private_registry())
-    bad = named(tracked(), pats)
+    reg = private_registry()
+    bad = named(tracked(), name_patterns(reg), name_patterns(reg, fold=True))
     assert not bad, (
         "lines naming a private source (owner data rule 3; use the id and a plain-words label "
         f"from the private registry): {bad}"
+    )
+
+
+def test_no_private_source_in_research_keys() -> None:
+    """Every research key the record would take from this tree, wherever its row sits, matched as
+    the record keeps it (lower case) with every name folded (register-redact-2)."""
+    bad = named_keys(ledger.tree_research_keys(ROOT), name_patterns(private_registry(), fold=True))
+    assert not bad, (
+        "research keys naming a private source (the record keeps them in lower case; reword the "
+        "row, or list its key in ledger.REDACTED_KEYS by hash): " + ", ".join(bad)
     )
 
 

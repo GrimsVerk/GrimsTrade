@@ -109,8 +109,12 @@ def test_the_shipped_list_holds_hashes_only() -> None:
         head, occurrence = r.row.rsplit("-", 1)
         assert len(head) == 16 and set(head) <= set("0123456789abcdef") and int(occurrence) >= 1
         assert r.stage >= 1  # stage 0 is the video links
-    assert len({r.key for r in ledger.REDACTED_KEYS}) == len(ledger.REDACTED_KEYS)
+    # One entry per register row; a key on several (duplicate) rows repeats with the same stage,
+    # and two keys never share an id (register-redact-2).
     assert len({r.row for r in ledger.REDACTED_KEYS}) == len(ledger.REDACTED_KEYS)
+    stage = {r.key: r.stage for r in ledger.REDACTED_KEYS}
+    assert all(stage[r.key] == r.stage for r in ledger.REDACTED_KEYS)
+    assert len({r.id for r in ledger.REDACTED_KEYS}) == len(stage)
 
 
 def test_the_committed_register_keeps_listed_rows_redacted_and_distinct() -> None:
@@ -122,7 +126,8 @@ def test_the_committed_register_keeps_listed_rows_redacted_and_distinct() -> Non
         t = by_id[r.row]
         assert t.variant == r.id and r.id in t.line
         assert sha(t.to_json()) == r.redacted
-        assert variants.count(r.id) == 1  # no other row shares the id: no key merged
+        # Only the rows listed with the same key share its id: no key merged.
+        assert variants.count(r.id) == sum(e.key == r.key for e in ledger.REDACTED_KEYS)
 
 
 def test_a_listed_variant_gets_the_sha_id_by_stage(listed: Callable[..., None]) -> None:
