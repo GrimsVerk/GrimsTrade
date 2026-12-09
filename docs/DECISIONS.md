@@ -2,6 +2,14 @@
 
 Settled decisions and why, newest first. Don't relitigate; update an entry if the owner changes it.
 
+- 2026-12-09 (decided by the agents, lane `visible-speed-1`): **`gym.backtest` finds each day's
+  visible bars by a bisect on close time** (`data.VisibleHistory`): close times are computed once
+  per symbol and, where they are in order (always, for stored bars), each day's visible bars are
+  the list's prefix up to `bisect_right(close times, t)`; a symbol out of order keeps the old
+  filter. Same bars, same order, fresh lists, same errors; the backtest reads the history once at
+  its start. Why: the filter made every backtest days x bars Python calls. Proven by property
+  tests and an offline replay of the 2026-12-09 run (published files byte-identical); record
+  `research/visible-speed-1.md`.
 - 2026-12-09 (lane `bond-resource-1`, CoS rulings 2026-12-08 11:42 and 2026-12-09 08:55): **the
   bond family's publisher A rates switch to an open copy id by id, only after reproduction.**
   Publisher A (OECD) is open with attribution but downloaded by hand only, so its monthly

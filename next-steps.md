@@ -850,7 +850,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-08 visible-speed-1: make data.visible/visible_history a bisect on close time (linear replay, byte-identical output); branch visible-speed-1
+- DONE visible-speed-1 (PR #552, runner change, NOT merged: the lead merges it in a slot after a daily run;
+  `research/visible-speed-1.md`): `gym.backtest` finds each day's visible bars by a bisect on close time
+  (`data.VisibleHistory`). Offline replay of the 2026-12-09 run, main vs branch: all published files
+  byte-identical; the run 70-73 s to 60 s; the 12 live backtests 8.5 s to 1.4 s; suite 221.6 s to 178.0 s.
+  WIDER: share a `VisibleHistory` in `reconcile.check_lines` / `research/lib/reconcile1.py` / `latecron1.py`.
+  DEEPER: measure whether the ci-speed-2 test memo of `gym.backtest` still pays for itself.
 - DONE ci-speed-2 (PR #548; `research/ci-speed-2.md`): audit ledger/stats tests opt into `research_memo` (now
   session-wide); the private-mode trails cannot be shared (each record differs on purpose), but 81% of a build is the
   switch day's backtest replay, so an opt-in session memo of `gym.backtest` reuses decisions only where the visible
