@@ -48,7 +48,7 @@ not change the verdict.
 not run; it could only describe the crypto echo, not rescue the replication.
 
 **Next lanes (not started):**
-- `slow-2`: slow-1's macro near-misses (`cpi_yoy`, `real_ff`, `dff30`, `usd_13w`) at 4 and 13
+- `slow-2`: slow-1's macro near-misses (`cpi_yoy`, `real_ff`, `ffr30`, `usd_13w`) at 4 and 13
   weeks on the long index pool from 1962, as one small family; `usd_13w` enters there as a
   failed replication, not a lead.
 - A crypto-only dollar card is worth writing only after the 2026 quarters exist as new data: fix

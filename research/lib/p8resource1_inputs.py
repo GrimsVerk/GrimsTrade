@@ -15,7 +15,7 @@ parses them.
   rule test reads (ts-carry family W76/W78/W79, R76 and the other pooled-2 rows).
 Plus the other switched loaders: every data-long-3 id (`long_x_build.p8v`), data-long-4
 BLS CUUR0000SA0, `macro.py`'s H.15 RIFSPFF_N.D / H.15 RIFLGFCY10_N.B / H.15 RIFLGFCY10_N.B minus
-RIFLGFCY02_N.B features, `combo2_longrun.dgs10`.
+RIFLGFCY02_N.B features, `combo2_longrun.ust10y`.
 """
 
 from __future__ import annotations
@@ -150,7 +150,7 @@ def main() -> None:  # pragma: no cover - needs the cache
 
     import combo2_longrun
 
-    def combo2_old() -> Any:  # the code combo2_longrun.dgs10 had before the switch
+    def combo2_old() -> Any:  # the code combo2_longrun.ust10y had before the switch
         import json
 
         from snaps import latest_dated
@@ -165,8 +165,8 @@ def main() -> None:  # pragma: no cover - needs the cache
                 out[(d.year, d.month)] = float(o["value"]) / 100
         return out
 
-    n, bad, mx = diff(combo2_longrun.dgs10(), combo2_old())
-    rows.append(f"| `combo2_longrun.dgs10()` | {n} | {bad} | {mx:.3g} |")
+    n, bad, mx = diff(combo2_longrun.ust10y(), combo2_old())
+    rows.append(f"| `combo2_longrun.ust10y()` | {n} | {bad} | {mx:.3g} |")
     print("\n".join(rows))
 
 

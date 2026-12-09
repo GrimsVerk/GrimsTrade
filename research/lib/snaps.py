@@ -7,6 +7,7 @@ named folders next to them (e.g. `yahoo-1d/combo2-spgsci`), which sort after the
 
 from __future__ import annotations
 
+import contextlib
 import functools
 import re
 from pathlib import Path
@@ -225,16 +226,33 @@ def p8_copy(label: str, **fmt: str) -> str:
     return str(privdata.value("P8", "copies")[key]).format(**fmt)
 
 
+def _variant_tokens(pids: tuple[str, ...] = ("P10", "P8")) -> dict[str, str]:
+    """New token -> its spelling in frozen rows and held caches, from the private registry:
+    `[P10] variant_tokens` (labels-2) and `[P8] variant_tokens` (names-ids-4: names built from
+    P8's own series codes). A missing table, or no registry, gives no tokens."""
+    out: dict[str, str] = {}
+    for pid in pids:
+        with contextlib.suppress(privdata.PrivateDataError):
+            out.update({str(k): str(v) for k, v in privdata.value(pid, "variant_tokens").items()})
+    return out
+
+
 def old_variant(var: str) -> str:
     """A try variant name as the frozen tries rows spell it: labels-2 renamed P10's index names in
-    variant names (`protput`, `tailhedge`, ...); the old tokens are in the private registry
-    (`[P10] variant_tokens`). Without the registry `var` comes back unchanged."""
-    try:
-        tokens = privdata.value("P10", "variant_tokens")
-    except privdata.PrivateDataError:
-        return var
-    for new, old in tokens.items():
-        var = var.replace(new, str(old))
+    variant names (`protput`, `tailhedge`, ...), names-ids-4 the names built from P8's series
+    codes; the old tokens are in the private registry (`_variant_tokens`). Without the registry
+    `var` comes back unchanged."""
+    for new, old in _variant_tokens().items():
+        var = var.replace(new, old)
+    return var
+
+
+def new_variant(var: str) -> str:
+    """The reverse of `old_variant` for the P8 tokens only (P10's short old tokens would also hit
+    plain words), for names read back from a cache written before names-ids-4 (slow-1's saved
+    screen): the public spelling. Without the registry `var` comes back unchanged."""
+    for new, old in _variant_tokens(("P8",)).items():
+        var = var.replace(old, new)
     return var
 
 

@@ -41,7 +41,7 @@ Lane `partisan-xc-1`, 2026-12-08 UTC, branch `partisan-xc-1`, PR #493. Card
 - Ken French international country files (`data-long-4/french/2026-11-24/`, with and without
   dividends), value-weighted `Mkt`, dollar block (local block for a shown cell). Open; files never
   committed.
-- No Yahoo, no P0-P19, no FRED-origin file. Download this lane: 0 bytes.
+- No Yahoo, no P0-P19, no P8-origin file. Download this lane: 0 bytes.
 
 ## Results (gate PX1, card's design)
 

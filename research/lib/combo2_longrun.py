@@ -53,7 +53,7 @@ def french() -> tuple[dict[Month, float], dict[Month, float]]:
     return mkt, rf
 
 
-def dgs10() -> dict[Month, float]:
+def ust10y() -> dict[Month, float]:
     """Month-end 10-year yield (fraction). From the Board's H.15 since p8-resource-1, cut at the
     last day of the P8 copy it replaced (equal on every day, research/p8-resource-1.md)."""
     obs = p8sub.series(
@@ -112,7 +112,7 @@ def nxt(m: Month) -> Month:
 
 def main() -> None:
     mkt, rf = french()
-    bond = bond_returns(dgs10())
+    bond = bond_returns(ust10y())
     au, gs = gold(), gsci()
     months = sorted(m for m in set(mkt) & set(bond) if m <= LAST)  # train only
     # cumulative levels for 12-month returns
