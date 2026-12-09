@@ -192,6 +192,38 @@ def capture_all(kind: str, only: list[str]) -> None:  # pragma: no cover - needs
         print(json.dumps({k: v for k, v in rec.items() if k not in ("argv",)}))
 
 
+def check_on_recaptures(kind: str) -> None:  # pragma: no cover - needs the cache
+    """`gatepower2.check` / `gatepower3.check` on this lane's re-captures (the stored captures and
+    the stored check.json are not touched); writes `<lane>/<kind>/check.json` and compares it,
+    row by row, with the stored `check.json` of the original lane."""
+    sys.path.insert(0, str(HERE))
+    import gatepower2 as g2
+
+    lane2 = lane_dir("gp2")
+    g2.cache_dir = lambda sub="": lane_dir("gp2", sub) if sub else lane2  # type: ignore[assignment,misc]
+    if kind == "gp2":
+        g2.check()
+        stored = root() / "gate-power-2" / "check.json"
+    else:
+        import gatepower3 as g3
+
+        lane3 = lane_dir("gp3")
+        g3.cache_dir = lambda sub="": lane_dir("gp3", sub) if sub else lane3  # type: ignore[assignment,misc]
+        g3.check()
+        stored = root() / "gate-power-3" / "check.json"
+    new = json.loads((lane_dir(kind) / "check.json").read_text())
+    old = json.loads(stored.read_text())
+    keys = ("ok", "t", "n", "T", "M", "lags", "K", "n_eff")
+    for gid in sorted(set(old) | set(new)):
+        a, b = old.get(gid, {}), new.get(gid, {})
+        same = all(a.get(k) == b.get(k) for k in keys)
+        rec = {"item": f"{kind}-check", "gid": gid, "same": same, "ok_old": a.get("ok"),
+               "ok_new": b.get("ok"), "t_old": a.get("t"), "t_new": b.get("t"),
+               "why_new": str(b.get("why", ""))[:160]}  # fmt: skip
+        log_run(rec)
+        print(json.dumps(rec))
+
+
 def _err_key(err: str) -> str:
     """An error text without machine paths (a FileNotFoundError names the full path)."""
     return err.split(":")[0]
@@ -206,6 +238,8 @@ def main(argv: list[str]) -> None:  # pragma: no cover - needs the cache
         raise SystemExit(run(argv[1], flag, backup, cmd))
     if argv[0] == "capture":
         capture_all(argv[1], argv[2:])
+    elif argv[0] == "check":
+        check_on_recaptures(argv[1])
     elif argv[0] == "capone":
         capture_one(argv[1], argv[2], argv[3:])
     else:
