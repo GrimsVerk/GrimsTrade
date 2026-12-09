@@ -4,8 +4,8 @@ Lane `turnover-us-long-1`, 2026-12-09 (UTC). Branch `turnover-us-long-1` from `m
 Source: `research/ideas-hunt-4.md`, rank 4 (`turnover-us-long`), under rank 3's mechanism
 (`turnover-xc`, lane `turnover-xc-1` running at the same time; its World Bank fetch is not
 repeated here). **Verdict: not run. Step 1 fails on (b) data for 1900-1974 and on (c) power for
-the unseen part. No card, no gate, no outcome number. Counts unchanged (148 mechanisms, 129
-gates on `main` at the time of writing).**
+the unseen part. No card, no gate, no outcome number. Counts unchanged (148 mechanisms, 130
+gates on `main` after W126).**
 
 No return value was read. Script: `research/lib/turnoverusl1_step1.py` (offline, reads the
 cache; prints counts, autocorrelations and power only). Output: lane scratch
