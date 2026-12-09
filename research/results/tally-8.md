@@ -1,4 +1,4 @@
-# tally-8: results, 2026-12-09 03:24 UTC
+# tally-8: results, 2026-12-09 03:28 UTC
 
 Card `research/cards/tally-8.md`; checks `results/tally-8-check.md`. Post hoc, descriptive. New gates entering: R106, R111, R117, W121 (rule (d), 1,000 PS draws each, SEED 3628); dropped at the check: R114. Every other gate on its stored draws (tally-6's corrected side; tally-7's W115 and R106b). Check E: R106 bound with W39, W64, R106b (enters as min(product of those present, q_R106); with the whole reading in J3, where W39 is inside the joint JST cluster); R111 bound with R117 (min); W121 independent.
 
@@ -89,5 +89,6 @@ Monte Carlo error (2,000 resamples of the new gates' draws, every other gate fix
 | W119 | none | single market (US) | pending (not merged): no headline |
 | W120 | none | single market (US), event days | outside every reading |
 | W122 | none | single market (Japan) | outside every reading |
-| W123 | none | single market (US), daily; kill-only pass, R123 not merged | outside every reading |
+| W123 | none | single market (US), daily; kill-only pass, killed by R123 (#504) | outside every reading |
+| R123 | none | single market (US), daily; replication of W123, fails (#504) | outside every reading |
 | W124 | none | single market (US), event days | outside every reading |

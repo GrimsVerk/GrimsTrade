@@ -26,7 +26,7 @@ def test_family_table() -> None:
     for g in ("W114", "W117"):
         assert t8.FAMILY[g][0] == "dropped" and not t8.enters(g)
     assert t8.FAMILY["W119"][2] and not t8.enters("W119")
-    for g in ("W99", "W105", "W111", "R99", "W118", "W120", "W122", "W123", "W124"):
+    for g in ("W99", "W105", "W111", "R99", "W118", "W120", "W122", "W123", "R123", "W124"):
         assert not t8.enters(g)
     assert set(t8.ONE_YEAR) == {"R106", "R114", "R117", "W121"}
 

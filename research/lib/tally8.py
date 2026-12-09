@@ -85,7 +85,8 @@ FAMILY: dict[str, tuple[str, str, bool]] = {
     "W119": ("none", "single market (US)", True),
     "W120": ("none", "single market (US), event days", False),
     "W122": ("none", "single market (Japan)", False),
-    "W123": ("none", "single market (US), daily; kill-only pass, R123 not merged", False),
+    "W123": ("none", "single market (US), daily; kill-only pass, killed by R123 (#504)", False),
+    "R123": ("none", "single market (US), daily; replication of W123, fails (#504)", False),
     "W124": ("none", "single market (US), event days", False),
 }  # fmt: skip
 

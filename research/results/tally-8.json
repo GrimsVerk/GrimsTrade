@@ -527,7 +527,12 @@
   ],
   "W123": [
    "none",
-   "single market (US), daily; kill-only pass, R123 not merged",
+   "single market (US), daily; kill-only pass, killed by R123 (#504)",
+   false
+  ],
+  "R123": [
+   "none",
+   "single market (US), daily; replication of W123, fails (#504)",
    false
   ],
   "W124": [
