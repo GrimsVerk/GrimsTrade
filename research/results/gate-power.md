@@ -40,7 +40,7 @@ Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%
 | W35 | wide-21 | 1,831 | 1831 | 1 | 43 | 40/2 | 0.5 | 66.3 | 92.5 | 99.9 | 100.0 | 0.5 / 82.7 / 99.9 | 61.3 / 100.0 | 0.28 | 0.38% | 0.76% | realistic |
 | W36 | wide-22 | 619 | 619 | 1 | 58 | 40/2 | 4.6 | 39.6 | 60.3 | 85.3 | 98.8 | 2.3 / 51.5 / 98.1 | 34.3 / 92.6 | 0.36 | 0.75% | 1.79% | realistic |
 | W38 | jst-gates-1 | 355 | 30 | 14 | 185 | 21/1 | 4.1 | 21.3 | 31.8 | 50.1 | 73.8 | 2.5 / 23.3 / 66.2 | 20.0 / 64.6 | 0.29 | 1.99% | > 4% | large only |
-| W39 | jst-gates-1 | 351 | 30 | 14 | 196 | 6/1 | 7.7 | 33.1 | 46.3 | 66.4 | 86.7 (a) | 2.4 / 27.6 / 70.5 | 19.9 / 62.9 | 0.28 | 1.18% | 3.34% | moderate |
+| W39 | jst-gates-1 | 351 | 30 | 14 | 196 | 6/1 | 7.7 | 33.1 | 46.3 | 66.4 | 86.7 (a) | 2.4 / 27.6 / 70.5 | 19.9 / 62.9 | 0.28 | 1.18% | 3.34% | moderate; **not used** (see Summary) |
 | W40 | wide-24 | 168,901 | 7238 | 25 | - | none | 3.3 | 100.0 | 100.0 | 100.0 | 100.0 (a) | - | 100.0 / 100.0 | 8.08 | 0.24% | 0.40% | realistic |
 | W41 | wide-25 | 9,300 | 564 | 18 | 9121 | 40/2 | 1.5 | 100.0 | 100.0 | 100.0 | 100.0 | 1.2 / 100.0 / 100.0 | 100.0 / 100.0 | 1.38 | 0.25% | 0.40% | realistic |
 | W43 | wide-26 | 786 | 786 | 1 | 47 | 40/2 | 3.5 | 25.1 | 42.3 | 66.1 | 90.3 | 1.4 / 29.7 / 82.6 | 15.4 / 72.0 | 0.24 | 1.32% | 3.15% | moderate |
@@ -118,6 +118,10 @@ Class (card): realistic = power at r 1% >= 50%; large only = power at r 4% < 80%
   every one had the same true effect: r 0%: 4.1, r 0.5%: 27.0, r 1%: 38.6, r 2%: 52.6, r 4%: 64.4.
 - Observed among these 83: 7 kill-only passes (W32, W36, W45, W53, W73, W99, W111), all later
   killed by a replication or the next condition; zero real passes.
+- **W39 not used**: the true fit matched by its two-decimal t is a neighbouring fit (351 rows, 6 of the gate's 21 shifts); tally-1's rule (d) 54.5% at r 1% stands.
+- The counts, classes and sums above still include the not-used rows; without them the
+  median main-rule power at r 1% is 47.6% (with: 46.3%) and the
+  expected passes at r 1% 38.2 (with: 38.6); no reading changes.
 
 ## Check 2: rule (d) power at r 1% against the tally lanes (%)
 

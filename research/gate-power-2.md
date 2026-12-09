@@ -1,4 +1,4 @@
-# gate-power-2: most gates could see only effects of in-sample paper size or larger; at a realistic live effect (IR about 0.15) the median gate had about 20% power, so 0 real passes in 118 says little about small true effects
+# gate-power-2: most gates could see only effects of in-sample paper size or larger; at a realistic live effect (IR about 0.15, a post-hoc yardstick) the median gate had about 20% power, so 0 real passes in 118 says little about small true effects
 
 Method / meta lane `gate-power-2`, 2026-12-08 (UTC; descriptive, **post hoc by construction**;
 desktop cache). Branch `gate-power-2` from `main` 7733302c, PR #489. Finishes the per-gate power
@@ -14,7 +14,7 @@ in-process); per-draw summaries in the local cache (`gate-power-2/`).
   wrapped), `research/lib/gatepower2.py` (record match, adapter, draws, report),
   `research/results/gate-power-2-records.json` (record t and predicted side per gate, read from
   `gate-null.md`, hand-corrected where the automatic reading took the wrong number; the
-  corrections are listed in the script that wrote it, see "Checks"); offline tests
+  corrected ids are listed under "Checks" 1; the script that wrote the file is not committed); offline tests
   `tests/test_gatepower2.py` (13).
 - Table: [`results/gate-power.md`](results/gate-power.md), every number in
   `results/gate-power.json`.
@@ -112,7 +112,9 @@ seeds; W57 also has only 11 of its 20 shifts recovered). Rules (c) agree as clos
 period, as tally-1 did (W54, W55, W59), moved rule (d) power by at most 1.2 points. **W39 is the
 exception**: no captured fit reproduces the gate together with its own 21 shifts; the adapter took
 a neighbouring fit with the same two-decimal t (351 rows, 6 shifts) and gives 27.6 against
-tally-1's 54.5, so for W39 tally-1's number stands and this lane's row is not used in the reading.
+tally-1's 54.5, so for W39 tally-1's number stands and this lane's row is not used in the reading
+(marked "not used" in the table; it is still inside the 83 counts, classes and sums: without it
+the median rule (b) power at r 1% is 47.6% instead of 46.3%, expected passes 38.2 instead of 38.6).
 
 ## What this says about the record (0 real passes in 118; 7 kill-only passes)
 
@@ -122,12 +124,14 @@ tally-1's 54.5, so for W39 tally-1's number stands and this lane's row is not us
   killed by their replication or the next condition, and no real pass. Seven is near what size
   alone gives (about 4; gates are not independent, so no p-value is claimed). So the record rules
   out "most gates carried an effect of r >= 0.5%" but says almost nothing about effects of
-  realistic live size: at IR 0.15 the median gate had about 20% power, and only W35 had 50%.
+  realistic live size: at IR 0.15 the median gate had about 20% power, and only W35 had 50%
+  (post hoc: the IR yardstick is not on the card, whose fixed reading is the r classes).
 - A gate pass was never a project pass: a rank of 2 among 41 placebos bottoms at p 0.05, far
   above the family bar p 0.00071, so every pass was kill-only by construction, and the next
   step (a replication on another sample) had its own, often lower, power (R32 15%, R45 26%, R73
   32% at r 1%, all rule (a) upper bounds).
-- **Plainly**: the 0-of-118 record is what a set of honest but small-sample gates gives whether
+- **Plainly** (a post-hoc reading: the "realistic small" scale is the IR yardstick above, not
+  the card's): the 0-of-118 record is what a set of honest but small-sample gates gives whether
   or not some of the ideas carry a real but realistic-size effect. It is good evidence against
   large effects (most gates had over 90% power at r 4%) and weak evidence against small ones.
   About 40% of the re-run gates (the "large only" class, mostly 20-70-row annual designs and

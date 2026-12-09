@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import math
 import pickle
+import statistics
 import sys
 import time
 import zlib
@@ -561,6 +562,11 @@ TALLY_D1 = {
     "W76": 16.1, "R76": 19.3, "W78": 14.6,
 }  # fmt: skip
 KILL_ONLY_PASSES = ("W32", "W36", "W45", "W53", "W73", "W99", "W111")
+# rows shown but not used in the reading (the fit-capture rule took a neighbouring fit)
+NOT_USED = {
+    "W39": "the true fit matched by its two-decimal t is a neighbouring fit (351 rows, 6 of the "
+    "gate's 21 shifts); tally-1's rule (d) 54.5% at r 1% stands",
+}
 
 
 def classify(p1: float, p4: float) -> str:
@@ -678,7 +684,9 @@ def table_md(rows: Sequence[Mapping[str, Any]]) -> str:
             + " | "
             + f"{pct(g['bar_family'][2])} / {pct(g['bar_family'][4])} | "
             + (f"{ir:.2f}" if math.isfinite(ir) else "-")
-            + f" | {rfmt(g['r50'])} | {rfmt(g['r80'])} | {g['class']} |"
+            + f" | {rfmt(g['r50'])} | {rfmt(g['r80'])} | {g['class']}"
+            + ("; **not used** (see Summary)" if g["gid"] in NOT_USED else "")
+            + " |"
         )
     return "\n".join(lines)
 
@@ -739,6 +747,10 @@ def write_results() -> str:  # pragma: no cover - needs the cache
         for c in ("realistic", "moderate", "large only")
     }
     exp = [sum(g["main"][i] for g in rows) for i in range(len(R_GRID))]
+    used = [g for g in rows if g["gid"] not in NOT_USED]
+    med_all = statistics.median(g["main"][2] for g in rows)
+    med_used = statistics.median(g["main"][2] for g in used)
+    exp_used = sum(g["main"][2] for g in used)
     nb = sum(1 for g in rows if g["main_rule"] == "b")
     kop = [g for g in KILL_ONLY_PASSES if any(r["gid"] == g for r in rows)]
     tal = [(g["gid"], g["d"][2] if g["d"] else math.nan, TALLY_D1[g["gid"]]) for g in rows
@@ -760,6 +772,10 @@ def write_results() -> str:  # pragma: no cover - needs the cache
         + ".",
         f"- Observed among these {n}: {len(kop)} kill-only passes ({', '.join(kop)}), all later",
         "  killed by a replication or the next condition; zero real passes.",
+        *[f"- **{g} not used**: {why}." for g, why in NOT_USED.items()],
+        "- The counts, classes and sums above still include the not-used rows; without them the",
+        f"  median main-rule power at r 1% is {pct(med_used)}% (with: {pct(med_all)}%) and the",
+        f"  expected passes at r 1% {exp_used:.1f} (with: {exp[2]:.1f}); no reading changes.",
         "",
         "## Check 2: rule (d) power at r 1% against the tally lanes (%)",
         "",
