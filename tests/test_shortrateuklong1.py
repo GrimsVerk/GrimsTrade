@@ -1,12 +1,14 @@
 """short-rate-uk-long-1 step 1: the as-known short rate and the dose rule (offline, synthetic)."""
 
+import importlib
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
-import shortrateuklong1 as s  # noqa: E402
+s: Any = importlib.import_module("shortrateuklong1")
 
 
 def ym(y: int, m: int) -> int:
@@ -77,7 +79,7 @@ def test_residualise_removes_constant_and_level() -> None:
 
 
 def test_guard_uses_the_lowest_reading_and_twice_the_best_earlier() -> None:
-    def res(a: float, b: float) -> list[dict]:
+    def res(a: float, b: float) -> list[dict[str, Any]]:
         return [{"readings": [{"pooled_ir": 0.30, "t_power_crit": a, "s_power_crit": b}]}]
 
     o = {
