@@ -312,9 +312,10 @@ def _register_text_rows(text: str) -> list[dict[str, str]]:
 
 def tree_research_keys(repo: Path) -> dict[str, list[tuple[str, str]]]:
     """The research keys (idea, variant) the record would take from `repo`'s working tree alone,
-    as `_visible_research` keys them (stripped, lower case, video-link and listed variants as
-    their opaque ids), by file: `research/tries.md` rows, register rows, and every idea named
-    in `research/ideas.md` (variant ""). Reads no branch. For the private-name guard test."""
+    as `_visible_research` keys them (stripped, lower case, video-link and listed variants and
+    listed ideas as their opaque ids), by file: `research/tries.md` rows, register rows, and
+    every idea named in `research/ideas.md` (variant ""). Reads no branch. For the private-name
+    guard test."""
     out: dict[str, list[tuple[str, str]]] = {}
 
     def text(rel: str) -> str:
@@ -328,13 +329,14 @@ def tree_research_keys(repo: Path) -> dict[str, list[tuple[str, str]]]:
     for rel, found in rows.items():
         out[rel] = [
             (
-                r.get("idea", "").strip().lower(),
+                opaque_idea(r.get("idea", "").strip().lower()),
                 opaque_variant(r.get("variant", "").strip().lower()) or "",
             )
             for r in found
         ]
     out[RESEARCH_IDEAS] = [
-        (r.get("idea", "").strip().lower(), "") for r in _table_rows(text(RESEARCH_IDEAS))
+        (opaque_idea(r.get("idea", "").strip().lower()), "")
+        for r in _table_rows(text(RESEARCH_IDEAS))
     ]
     return out
 
@@ -447,9 +449,53 @@ REDACTED_KEYS: tuple[Redaction, ...] = (
     # matched case-insensitively (the record keeps variants in lower case); one entry per register
     # row, so a key on three duplicate rows has three entries (same key, same id).
     *(Redaction(key, row, redacted, 2) for key, row, redacted in redactions.STAGE_2),
+    # register-redact-3, the last stage: every key whose text holds a name of the private
+    # registry's guard matched as a substring (names-pass-4's matcher with the registry's allow
+    # list), one entry per register row; the rows of the one idea below are among them.
+    *(Redaction(key, row, redacted, 3) for key, row, redacted in redactions.STAGE_3),
 )
 _LISTED = {r.key: r for r in REDACTED_KEYS}
-STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS}))
+
+# --- opaque ids for idea names (register-redact-3) ---
+# `REDACTED_KEYS` replaces only a key's variant. An idea whose own name holds a private source's
+# name is kept as `idea-` + the first 12 hex of the SHA-256 of the idea as the record keys it
+# (stripped, lower case), wherever the record and the register carry it: every record line of
+# that idea (its variant-less line too), the register rows and the keys read from any branch.
+# A prefix of its own, not `src-`: the record's `idea` field then never holds a variant id, and
+# an id says which field it stands for.
+IDEA_PREFIX = "idea-"
+
+
+@dataclass(frozen=True)
+class IdeaRedaction:
+    """An idea name kept only as an opaque id: `key` is the SHA-256 of the idea as the record
+    keys it (stripped, lower case), `stage` the migration it belongs to (with the variants of
+    the same stage; the append-only check accepts stages only in full and in order)."""
+
+    key: str
+    stage: int
+
+    @property
+    def id(self) -> str:
+        return IDEA_PREFIX + self.key[:12]
+
+
+REDACTED_IDEAS: tuple[IdeaRedaction, ...] = tuple(
+    IdeaRedaction(key, 3) for key in redactions.IDEAS_STAGE_3
+)
+_LISTED_IDEAS = {r.key: r for r in REDACTED_IDEAS}
+STAGES = tuple(sorted({0} | {r.stage for r in REDACTED_KEYS} | {r.stage for r in REDACTED_IDEAS}))
+
+
+def opaque_idea(idea: str, stage: int | None = None) -> str:
+    """`idea` as the record keeps it: its opaque id if its SHA-256 is listed in `REDACTED_IDEAS`
+    (at `stage` or earlier; None: every stage), else unchanged."""
+    if not isinstance(idea, str):
+        return idea
+    listed = _LISTED_IDEAS.get(hashlib.sha256(idea.encode()).hexdigest())
+    if listed is not None and (stage is None or listed.stage <= stage):
+        return listed.id
+    return idea
 
 
 def register_key_variant(line: str, variant: str) -> str:
@@ -475,11 +521,18 @@ def opaque_variant(variant: str | None, stage: int | None = None) -> str | None:
 
 def opaque_floor(data: bytes, stage: int | None = None) -> tuple[bytes, int]:
     """`data` (the bytes of `ledger/research_tries.jsonl`) with every recorded variant that holds
-    a video link or is listed in `REDACTED_KEYS` (up to `stage`; None: all) replaced by its opaque
-    id (`opaque_variant`), and how many were replaced. Only the variant's own JSON string changes;
-    every other byte of the file stays as it is, lines that are not JSON objects included.
-    Applying it twice changes nothing more (an id holds no link and is not listed)."""
-    out, replaced = [], 0
+    a video link or is listed in `REDACTED_KEYS`, and every idea listed in `REDACTED_IDEAS` (up to
+    `stage`; None: all), replaced by its opaque id (`opaque_variant`, `opaque_idea`), and how many
+    fields were replaced (`opaque_floor_counts` splits them). Only the field's own JSON string
+    changes; every other byte of the file stays as it is, lines that are not JSON objects
+    included. Applying it twice changes nothing more (an id holds no link and is not listed)."""
+    new, variants, ideas = opaque_floor_counts(data, stage)
+    return new, variants + ideas
+
+
+def opaque_floor_counts(data: bytes, stage: int | None = None) -> tuple[bytes, int, int]:
+    """`opaque_floor` with the count of variants and of ideas replaced, apart."""
+    out, variants, ideas = [], 0, 0
     for raw in data.split(b"\n"):
         try:
             row = json.loads(raw) if raw.strip() else None
@@ -492,27 +545,38 @@ def opaque_floor(data: bytes, stage: int | None = None) -> tuple[bytes, int]:
             new_token = b'"variant":' + json.dumps(new).encode()
             if raw.count(old_token) == 1:
                 raw = raw.replace(old_token, new_token)
-                replaced += 1
+                variants += 1
             # A line written some other way (spaces, other escapes) is left for a person: no
             # guess at its bytes.
+        idea = row.get("idea") if isinstance(row, dict) else None
+        if isinstance(idea, str) and (new_idea := opaque_idea(idea, stage)) != idea:
+            old_token = b'"idea":' + json.dumps(idea).encode()
+            if raw.count(old_token) == 1:
+                raw = raw.replace(old_token, b'"idea":' + json.dumps(new_idea).encode())
+                ideas += 1
         out.append(raw)
-    return b"\n".join(out), replaced
+    return b"\n".join(out), variants, ideas
 
 
 def migrate_research_floor(root: Path) -> int:
     """Privacy migration of the record (trail-privacy-1, register-redact-1), run by the daily job
     before it writes anything: replace every recorded research variant that holds a video link or
-    is listed in `REDACTED_KEYS` by its opaque id. Returns how many were replaced; 0 once applied
-    (idempotent). The append-only check accepts exactly this change (`check_append_only`), nothing
-    else."""
+    is listed in `REDACTED_KEYS`, and every idea listed in `REDACTED_IDEAS`, by its opaque id.
+    Returns how many fields were replaced; 0 once applied (idempotent). The append-only check
+    accepts exactly this change (`check_append_only`), nothing else."""
+    return sum(migrate_research_floor_counts(root))
+
+
+def migrate_research_floor_counts(root: Path) -> tuple[int, int]:
+    """`migrate_research_floor`, returning (variants, ideas) replaced."""
     path = root / RESEARCH_FLOOR
     if not path.exists():
-        return 0
+        return 0, 0
     data = path.read_bytes()
-    new, replaced = opaque_floor(data)
-    if replaced:
+    new, variants, ideas = opaque_floor_counts(data)
+    if variants or ideas:
         path.write_bytes(new)
-    return replaced
+    return variants, ideas
 
 
 def _visible_research(repo: Path) -> dict[Key, float | None]:
@@ -526,7 +590,7 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
     out: dict[Key, float | None] = {}
     for r in _variant_rows(repo):
         variant = opaque_variant(r.get("variant", "").strip().lower())
-        key: Key = (r.get("idea", "").strip().lower(), variant)
+        key: Key = (opaque_idea(r.get("idea", "").strip().lower()), variant)
         sharpe = None
         kind, period = r.get("kind", "variant").lower(), r.get("period", "train").lower()
         if kind == "variant" and period == "train":
@@ -539,7 +603,7 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
     for text in _research_texts(repo, RESEARCH_IDEAS):
         for r in _table_rows(text):
             status = r.get("status", "").strip().lower()
-            idea = r.get("idea", "").strip().lower()
+            idea = opaque_idea(r.get("idea", "").strip().lower())
             if idea and status and not status.startswith("new"):
                 out.setdefault((idea, None), None)
     return out
@@ -548,7 +612,8 @@ def _visible_research(repo: Path) -> dict[Key, float | None]:
 def _recorded_research(root: Path) -> dict[Key, float | None]:
     out: dict[Key, float | None] = {}
     for r in _read(root / RESEARCH_FLOOR):
-        key: Key = (r["idea"], opaque_variant(r["variant"]))  # same key before the migration
+        # same key before the migration
+        key: Key = (opaque_idea(r["idea"]), opaque_variant(r["variant"]))
         sharpe = r.get("sharpe")
         # json reads NaN and Infinity; one such line would switch off the spread of the tries'
         # Sharpes in the deflated Sharpe (max(x, nan) is x).
@@ -698,10 +763,11 @@ def check_append_only(path: Path) -> int:
     def read(blob_id: str) -> bytes:
         return _git(top, "cat-file", "blob", blob_id) if blob_id else b""  # "" = file absent
 
-    # The one sanctioned non-append (trail-privacy-1, register-redact-1): the research record's
-    # video-link and listed variants replaced by their opaque ids, which anyone can recompute from
-    # the parent's bytes. A child may start with the parent's bytes or with exactly the redaction
-    # of them through some stage k (stages 0..k all applied, each in full), nothing else.
+    # The one sanctioned non-append (trail-privacy-1, register-redact-1..3): the research
+    # record's video-link and listed variants and listed ideas replaced by their opaque ids,
+    # which anyone can recompute from the parent's bytes. A child may start with the parent's
+    # bytes or with exactly the redaction of them through some stage k (stages 0..k all applied,
+    # each in full), nothing else.
     redacts = rel in {r.as_posix() for r in REDACTED}
 
     def grew(older: bytes, newer: bytes) -> bool:
