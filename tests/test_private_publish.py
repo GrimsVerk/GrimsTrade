@@ -569,8 +569,8 @@ def test_a_book_that_reads_an_etf_once_stays_commitment_only(
     monkeypatch.setattr(run_daily, "LIVE", live)
     monkeypatch.setattr(run_daily, "NOTES", {**NOTES, "flip": "test book"})
     trail = build(tmp_path, paths())
-    kinds = [(r["data_through"]["BTC"], r["kind"]) for r in private_lines(trail)
-             if r["strategy"] == "flip"]  # fmt: skip
+    kinds = [(str(r["data_through"]["BTC"]), r["kind"])  # type: ignore[index]
+             for r in private_lines(trail) if r["strategy"] == "flip"]  # fmt: skip
     first = next(i for i, (_, k) in enumerate(kinds) if k == publish.COMMITMENT_ONLY)
     assert 0 < first < len(kinds) - 2  # coin-only lines before, several after
     assert all(k == "continuous" for _, k in kinds[:first])

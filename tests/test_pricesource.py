@@ -110,7 +110,7 @@ def through_helper(h: History) -> tuple[Weights, str]:
 
 
 def through_lambda(h: History) -> tuple[Weights, str]:
-    pick = lambda m: m["GLD"][-1].close  # noqa: E731
+    pick: Callable[[History], float] = lambda m: m["GLD"][-1].close  # noqa: E731
     return btc_if(pick(h) > 1)
 
 
