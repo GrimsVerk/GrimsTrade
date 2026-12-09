@@ -288,7 +288,8 @@ the card outline states the assumed N_eff. Rulings:
 - **(a) Counting: NEW mechanism**, "wealth-share heterogeneity premium" (the cross-sectional
   wealth distribution across investors who differ in risk aversion or beliefs), not W38's
   aggregate consumption cycle. No re-test guard applies. When gated: +1 mechanism, +1 gate.
-  Counts are unchanged until then (148 mechanisms, 129 gates, bar 0.000676).
+  Counts are unchanged until then: main after W126 (#515) is 148 mechanisms, 130 gates, bar
+  0.10 / 148 = 0.000676 (`gate-null.md`, "Count after W126").
 - **(b) No card yet.** A gate on the JST fiscal share alone (power 0.47 at IR 0.30, 0.05 at
   IR 0.15) is not worth the slot on its own. The card waits for the paper's international panel
   definition (the CoS browser item: the 2017 working paper; the owner hand item only if that

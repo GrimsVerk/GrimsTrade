@@ -844,6 +844,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   change; SUMMARY wording proposed in the record (lead decides).
   - Follow-ups: DEEPER joint PS simulation of the cross-calendar linked gates (replace the chained Frechet bound by an estimate);
     a per-market IR (no breadth) to compare the yardsticks; R114 adapter (tally-8's) still open.
+- DONE 2026-12-09 gate-power-3 (PR #518; card first; record `research/gate-power-3.md`): 20 more gates in the power table (section appended to `research/results/gate-power.md`). Median rule (b)/(a) power at r 1% 36% (103 rows: 42%). R106 51.6% at r 1% (rule (d) 45.3%), post hoc about 71% at IR 0.30 against the analytic 0.89 the re-test rule used; the trilemma call stands. R106 was missed by gate-power-2 because money-growth-1 fits the negated dose; R36 / W61 run through module subcommands. No count change.
+  - WIDER: adapters on the row builders of W121 / W125 (within-transformed two-way designs) and W115; the 15 early own-statistic gates (ann-1, critical-slowing, W3, W12-W17, W19, seasonal-20y, weather-1/2, W31, W37); rule (d) for W123 / R123 (daily, slow).
+  - DEEPER (lead's call): the re-test guard cites analytic power; say whether a guard states the simulated number too (R106: 0.71 vs 0.89 at IR 0.30).
 - DONE top-share-xc-1 (branch top-share-xc-1; `research/top-share-xc-1-step1.md`): step 1 only, no statistic. Top 1% income share (Toda-Walsh RFS 2020, b < 0, 1-year): counted NEW by the lane (wealth distribution, not W38's consumption cycle); under W38 the re-test guard fails. WID ruled open by its own open-access statement (CoS may override). Gate leg JST fiscal share, dose T-3: 680 rows, N_eff 127, power 0.05 / 0.47 / 0.98 at IR 0.15 / 0.30 / 0.50; untouched replication WID x JKP outside JST 2017+: N_eff 101, 0.34 at IR 0.30.
   - For the lead: counting call; whether a 0.47-at-IR-0.30 gate is worth a slot. CoS browser item: Toda-Walsh 2017 working paper (AEA 2017 meeting page, terms forbid scripts) for the international panel (countries, years, dose). Owner hand item if that does not settle it: RFS 2020 version + Internet Appendix.
   - Lead's ruling 2026-12-09 (record, last section): NEW mechanism (wealth-share heterogeneity premium), no guard; no card until the paper's international panel is known, then the gate goes on markets/years the paper did not use (JKP or JST, decided on the card before any outcome); dose years only WID quality >= 4 or tax-based. Power of the chosen leg after both filters to be measured on the card (step 1: JKP outside JST quality >= 4 is also 0.47 at IR 0.30).
@@ -852,6 +855,13 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
   needed), and wide-20 filtered the idea on F1 (waiver not retroactive). For the lead: rule on F1; drop
   `demography-xc` from the queue unless a longer open age panel turns up (HMD needs an account).
+- DONE policy-rate-xc-1 (PR #515, branch policy-rate-xc-1; `research/policy-rate-xc-1.md`): BIS host open (robots allow,
+  terms: unrestricted use, cite BIS); WS_CBPOL fetched once (4.2 MB, cached). Power guard passed only with month effects
+  (0.759 at IR 0.30 vs fed-hiking's best 0.162; raw dose 0.23-0.54). PRX1 (W126, card label W-new; under fed-hiking's
+  mechanism, +1 gate): 57 markets 1996-2025, b -0.345 % a month, DK t -2.07, calendar rank 2/41, but #284 joint null 95%
+  abs t 2.14: FAIL, dead. Three launches disclosed (one stopped before output, one NaN primary with six shown cells seen).
+  Gate id W126 given by the lead at review. For the lead: decide whether the guard should be read
+  on the raw dose (it would have failed).
 - DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
   statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;
   the instrument has no full-sample fit (raw base-rate changes x peg); power guard fails: 0.80 at IR 0.3 vs R106's
