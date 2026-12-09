@@ -128,15 +128,49 @@ def http_fetch(url: str) -> tuple[int, str, bytes]:  # pragma: no cover - networ
 # ---------------------------------------------------------------- robots and terms
 
 
+def _wild_disallows(text: str) -> list[re.Pattern[str]]:
+    """Disallow rules with `*` or `$` in the groups for `*`, our agent or a named AI agent.
+
+    The standard-library parser matches rules as plain prefixes, so a wildcard rule never
+    fires there; these are checked separately and conservatively (any match refuses, an Allow
+    does not override)."""
+    names = {n.lower() for n in ("*", USER_AGENT.split("/")[0], *AI_AGENTS)}
+    out: list[re.Pattern[str]] = []
+    agents: list[str] = []
+    in_rules = False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        field, value = (x.strip() for x in line.split(":", 1))
+        field = field.lower()
+        if field == "user-agent":
+            if in_rules:
+                agents, in_rules = [], False
+            agents.append(value.lower())
+        elif field in ("allow", "disallow"):
+            in_rules = True
+            hit = any(a in names or (a != "*" and a in USER_AGENT.lower()) for a in agents)
+            if field == "disallow" and hit and value and ("*" in value or value.endswith("$")):
+                body = re.escape(value.rstrip("$")).replace(r"\*", ".*")
+                out.append(re.compile(body + ("$" if value.endswith("$") else "")))
+    return out
+
+
 def robots_delay(text: str, urls: Iterable[str]) -> float:
     """Crawl delay to keep for these urls; raises `RefusedError` if any is disallowed for our
     agent or for a named Claude/Anthropic agent."""
     rp = urllib.robotparser.RobotFileParser()
     rp.parse(text.splitlines())
+    wild = _wild_disallows(text)
     for url in urls:
         for agent in (USER_AGENT, *AI_AGENTS):
             if not rp.can_fetch(agent, url):
                 raise RefusedError(f"robots.txt disallows {url} for {agent}")
+        parts = urllib.parse.urlsplit(url)
+        path = parts.path + (f"?{parts.query}" if parts.query else "")
+        if any(w.match(path) for w in wild):
+            raise RefusedError(f"robots.txt disallows {url} (wildcard rule)")
     delays = [rp.crawl_delay(a) for a in (USER_AGENT, *AI_AGENTS)]
     return max([MIN_DELAY, *(float(d) for d in delays if d is not None)])
 
