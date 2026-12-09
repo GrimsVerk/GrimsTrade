@@ -850,7 +850,19 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- IN PROGRESS 2026-12-09 p1-stale-ownvol-1: stale-price check of the P1 equity index, then own_vol_70 (rule X) on the P1 equity pool with the paired-Sharpe design of #231 if the index passes; branch p1-stale-ownvol-1
+- DONE p1-stale-ownvol-1 (DEEPER, PR #571; `research/p1-stale-ownvol-1.md`): stale-price check of the P1 equity
+  index (London equities 1869-1926, private dataset P1), then own-vol if the index passed the card's smoothness line.
+  Robust index (only pairs with the month's high above its low at both ends; keeps 0.96 of group-months, 19 groups):
+  segment lag-1 acf median +0.200 against +0.231 unfiltered (Delta -0.015, card's "moves" needs -0.05): the smoothness
+  is not mainly stale prices; line +0.15 not met, so own-vol (part 2) was NOT run (power would be 0.21 at +0.022).
+  The timing verdict moves toward timing: robust primary "Holds, timing beyond autocorrelation" (d 20%, 13 clusters,
+  G_cl +0.269, p_null_cl 0.001 / 0.001) against the unfiltered control's "lower exposure" (d 25%, p_cl 0.093 / 0.105);
+  post hoc at the same rung the filter still raises G_cl by about +0.045. Construction-dependent, one data set.
+  Counts unchanged (no gate, no mechanism).
+  - Lead's call: SUMMARY stock line wording for P1 (proposal in the record).
+  - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
+  - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
+  - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
 - DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
   no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
   Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;

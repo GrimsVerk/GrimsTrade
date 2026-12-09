@@ -5959,3 +5959,5 @@ Never edit or delete a row.
 | 2026-12-09 19:42 | p1-stale-ownvol-1 | tsmom12m@p1-stale-robust-pool | insure-check | train | 1870-03-31 | 1926-12-31 | 1.31 | +8021.7% | 18.6% | 0.62 |
 | 2026-12-09 19:43 | p1-stale-ownvol-1 | tsmom12m@p1-stale-end-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.65 | +8714.5% | 16.1% | 0.80 |
 | 2026-12-09 19:46 | p1-stale-ownvol-1 | tsmom12m@p1-stale-base-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.82 | +6932.3% | 12.7% | 0.69 |
+| 2026-12-09 19:48 | p1-stale-ownvol-1 | tsmom12m@p1-stale-base-d0.20-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.82 | +6932.3% | 12.7% | 0.69 |
+| 2026-12-09 19:48 | p1-stale-ownvol-1 | tsmom12m@p1-stale-robust-d0.25-groupbook | insure-check | train | 1870-03-31 | 1926-12-31 | 1.63 | +9772.3% | 16.9% | 0.78 |
