@@ -13,6 +13,8 @@ fails, even when the code swallows the error. CI included (it has no P8 copies: 
 watches only the `<P8` placeholder paths and the roots a test adds).
 """
 
+import contextlib
+import functools
 import hashlib
 import importlib.util
 import os
@@ -180,18 +182,70 @@ def _research_state(repo: Path) -> tuple[str, str]:
     return str(repo.resolve()), h.hexdigest()
 
 
+@contextlib.contextmanager
+def parse_once() -> Iterator[None]:
+    """While the block runs, `ledger._visible_research` parses each distinct line and applies each
+    distinct row once (ci-speed-3). One reading of this checkout parses about 565 versions of
+    `research/tries.md` (3.3 million table lines, almost all repeats of a few thousand) and spent
+    most of its 24 s there, not in git. Same result, by construction:
+
+    - `_cells` and `_is_separator` are pure functions of their argument: each line's cells are
+      split once and shared (`_table_rows`, their only caller, never changes them).
+    - `opaque_variant` is a pure function of (variant, stage): computed once per pair.
+    - `_variant_rows`'s rows go to `_visible_research`, which sets `out[key]` from a row only while
+      it is None. A later row equal in every cell to an earlier one has the same key and Sharpe,
+      and its key is already placed: it changes nothing, so it is dropped. Order is kept (first
+      occurrence), so the keys come out in the same order.
+    Everything else, every git read and every text, is `ledger`'s own code."""
+    cells: dict[str, list[str]] = {}
+    separator: dict[tuple[str, ...], bool] = {}
+    real_cells, real_sep, real_rows = ledger._cells, ledger._is_separator, ledger._variant_rows
+
+    def split(line: str) -> list[str]:
+        got = cells.get(line)
+        if got is None:
+            got = cells[line] = real_cells(line)
+        return got
+
+    def is_separator(c: list[str]) -> bool:
+        key = tuple(c)
+        got = separator.get(key)
+        if got is None:
+            got = separator[key] = real_sep(c)
+        return got
+
+    def rows(repo: Path) -> list[dict[str, str]]:
+        seen: set[tuple[tuple[str, str], ...]] = set()
+        out = []
+        for r in real_rows(repo):
+            key = tuple(r.items())
+            if key not in seen:
+                seen.add(key)
+                out.append(r)
+        return out
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(ledger, "_cells", split)
+        mp.setattr(ledger, "_is_separator", is_separator)
+        mp.setattr(ledger, "opaque_variant", functools.cache(ledger.opaque_variant))
+        mp.setattr(ledger, "_variant_rows", rows)
+        yield
+
+
 def memo_research(
     real: Callable[[Path], dict[ledger.Key, float | None]],
 ) -> Callable[[Path], dict[ledger.Key, float | None]]:
     """`real` (`ledger._visible_research`), computed once per distinct input state
     (`_research_state`) and handed out as a fresh copy each time. A daily run asks for it nine
-    times (record, scoreboard, backtest, weekly) on the same, unchanged repo (ci-speed-1)."""
+    times (record, scoreboard, backtest, weekly) on the same, unchanged repo (ci-speed-1). The one
+    reading runs under `parse_once` (ci-speed-3)."""
     seen: dict[tuple[str, str], dict[ledger.Key, float | None]] = {}
 
     def visible(repo: Path) -> dict[ledger.Key, float | None]:
         state = _research_state(repo)
         if state not in seen:
-            seen[state] = real(repo)
+            with parse_once():
+                seen[state] = real(repo)
         return dict(seen[state])
 
     return visible
