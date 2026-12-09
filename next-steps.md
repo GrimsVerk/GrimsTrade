@@ -844,10 +844,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   `demography-xc` from the queue unless a longer open age panel turns up (HMD needs an account).
 - DONE policy-rate-xc-1 (PR #515, branch policy-rate-xc-1; `research/policy-rate-xc-1.md`): BIS host open (robots allow,
   terms: unrestricted use, cite BIS); WS_CBPOL fetched once (4.2 MB, cached). Power guard passed only with month effects
-  (0.759 at IR 0.30 vs fed-hiking's best 0.162; raw dose 0.23-0.54). PRX1 (W-new, lead assigns; under fed-hiking's
+  (0.759 at IR 0.30 vs fed-hiking's best 0.162; raw dose 0.23-0.54). PRX1 (W126, card label W-new; under fed-hiking's
   mechanism, +1 gate): 57 markets 1996-2025, b -0.345 % a month, DK t -2.07, calendar rank 2/41, but #284 joint null 95%
   abs t 2.14: FAIL, dead. Three launches disclosed (one stopped before output, one NaN primary with six shown cells seen).
-  For the lead: assign the gate id (one ledger-consistency test fails until then); decide whether the guard should be read
+  Gate id W126 given by the lead at review. For the lead: decide whether the guard should be read
   on the raw dose (it would have failed).
 - DONE trilemma-shock-xc-1 (branch trilemma-shock-xc-1; `research/trilemma-shock-xc-1.md`): stopped at step 1, no
   statistic. Sign b > 0 (tightening raises the equity risk premium; JST-Ward 2019) maps it under W106's mechanism;

@@ -5,7 +5,8 @@ Lane `policy-rate-xc-1`, 2026-12-09 (UTC). Branch `policy-rate-xc-1` from `main`
 (the full BIS policy-rate set). Research only: fake money, open data, no change to the runner.
 
 **Verdict: FAIL (kill-only gate, one condition missed). +1 gate under `fed-hiking`'s mechanism
-("W-new (lead assigns)"), no new mechanism. Dead, no re-run.**
+(gate **W126**, card label "W-new"; number given by the lead at review), no new mechanism.
+Dead, no re-run.**
 
 ## Step 1
 
@@ -83,19 +84,27 @@ dropped) -2.55; DK lags 2 -1.89, 24 -2.02; each market alone, b < 0 in 40 of 57.
 
 - Card 133d953c pushed before any outcome number; dry run 8185d37a (coverage only); projection
   fix f7009540 and NaN fix a6116c4e committed before launches 2 and 3.
-- Data: BIS WS_CBPOL (cite BIS), JKP country returns (CC BY-NC 4.0; cite Jensen, Kelly and
+- **Source of the policy rates: Bank for International Settlements (BIS), central bank policy
+  rates (WS_CBPOL), data.bis.org, retrieved 2026-12-09** (cited as the BIS terms require; no
+  endorsement by or affiliation with the BIS implied; nothing here is investment advice).
+- Data: BIS WS_CBPOL, JKP country returns (CC BY-NC 4.0; cite Jensen, Kelly and
   Pedersen, JF 2023; statistics only, no rows printed or committed). No Yahoo, P0-P19 (P8 included)
   or ECB data API file. Download 4.2 MB.
 - `tests/test_no_downloaded_data.py` passes; `tests/test_policyratexc1.py` (4) passes.
 - Full suite: 2,774 passed, 1 failed: `test_ledgerconsistency1.py::test_every_parsed_id_is_a_gate_and_every_gate_has_a_row`,
-  which fails until the lead puts the gate number in the "W-new (lead assigns)" rows (expected, coordinator's note; tests not changed).
+  which failed until the lead put the gate number in the "W-new (lead assigns)" rows (expected, coordinator's note; tests not changed).
+  Review (gate id W126 applied in the tries and gate-null rows, W126 added to
+  `test_label_rows_are_no_longer_missed`, count note "Count after W126" in `gate-null.md`):
+  `test_ledgerconsistency1.py` passes. The reviewer re-ran the gate offline from the cache:
+  output identical to `results/policy-rate-xc-1.md` but for the run time.
 
 ## Counting
 
 +1 gate under `fed-hiking`'s mechanism, whatever it found (re-test rule, DECISIONS 2026-12-09);
-no new mechanism. Gate row "W-new (lead assigns)" in `gate-null.md`, label PRX1; no count
-section. Counts carried in: 148 mechanisms, 128 gates, bar 0.10 / 148 = 0.00068 (other lanes may
-have moved them; the lead counts).
+no new mechanism. Gate row W126 in `gate-null.md` (card label W-new, number given by the lead),
+label PRX1. Count (section "Count after W126" in `gate-null.md`, at the lead's request): **148
+mechanisms, 30 tested by a strategy, 130 gates** (W125 and W126 since summary-31), bar 0.10 / 148
+= 0.00068.
 
 ## For the lead
 
