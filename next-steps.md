@@ -3543,7 +3543,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
   - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
 
-- IN PROGRESS 2026-12-09 p1-default-split-1: split the P1 sovereign pool by default status (p1-bonds-1 follow-up 3); step A first (does P1 carry dated default notes, counts only); branch p1-default-split-1
+- DONE 2026-12-09 p1-default-split-1 (PR #582; record `research/p1-default-split-1.md`; step A only, no card, no return read): P1's cleaned bond file carries no dated default or arrears notes (no note or payment column; keyword hits only in loan names, which date settlements, not defaults; the printed-yield flag is missing on the whole pool through 1869-1879, where the 1875-77 cluster sits). Lane stopped as the brief says. Counts unchanged.
+  - CoS browser item: P1's original section file for government loans (same host and way as the three section files of 2026-12-07; page in the lead's hand-back). The cached railway, bank and miscellaneous sections carry a source-note column and month-dated last-payment fields: if the government section does too, it gives a hindsight-free arrears clock.
+  - DEEPER (after the file lands): step A again on it (columns, fill, payment-date shape, match to the cleaned loans), then a split card on #399's plain index; at most one of the two groups can reach #399's 8-cluster line (13 clusters in all).
 
 ## Lane queue (each from `main`)
 
