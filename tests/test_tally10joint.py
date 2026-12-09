@@ -117,3 +117,19 @@ def test_classes_and_months() -> None:
     assert tj.months_of("M", "Q") == (3, 3)
     assert tj.months_of("M", "A") == (12, 9)
     assert tj.edge_class("R117", "R106") == "A"
+
+
+def test_bound_failed_variant_is_between_joint_and_frechet() -> None:
+    rng = np.random.default_rng(6)
+    n, fine = 2000, 4
+    per = {g: (rng.random((fine, n)) < 0.5).astype(float) for g in (*rj.COMP, *rj.PAIR)}
+    marg = {g: v.mean(axis=1) for g, v in per.items()}
+    tup = {g: rng.permutation(n) for g in per}
+    pair = rj.reading(("W125", "R53"), marg, per, tup, bound_failed=True)
+    assert np.allclose(pair, np.minimum(marg["W125"], marg["R53"]))
+    gates = ("F5", "R106", "W39", "R106b")
+    b = rj.reading(gates, marg, per, tup, bound_failed=True)
+    j = rj.reading(gates, marg, per, tup)
+    assert np.all(b >= j - 0.03)  # the bound is never tighter than the (independent) joint
+    core = rj.joint_curve(["F5", "R106"], per, tup)
+    assert np.all(b <= core + 1e-12)
