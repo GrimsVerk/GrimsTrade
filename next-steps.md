@@ -3526,6 +3526,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - LEAD: keep `cycle-fx-xc` parked (lane's reading); reopening needs more as-known months, not another design.
   - CoS hand item, only if the lead wants it: OECD MEI revisions database, industrial production vintages from 1999 (hand download); rough scaling gives N_eff about 90-100 for 1974-2026, power about 0.3: a long shot.
 
+- DONE 2026-12-09 longpanel-data-1 (PR #573; record `research/longpanel-data-1.md`; step 1, no card, no statistic): both long data leads have deposits, but no agent route to the files. The sovereign-bond panel (proposed P20) and the four-century commodity set (proposed P22) carry a CC0 dedication in their registry metadata on a Tier 2 repository; the 1850+ commodity set (proposed P21) sits on a Tier 2 author host and a Tier 1 repository. All three stay private until the CoS reads the hosts' terms. P20's 1869-1929 London prices come mostly from P1's source and its 1990-2016 prices from a licensed vendor: independent windows 1815-1868 and 1930-1980 (assumed 10-22 clusters together). Commodity sets are annual. Counts unchanged.
+  - CoS: three browser items (P20 and P22 deposits: terms tab, readme, one zip each; P21: the author's data page and its conditions); hosts and exact pages in the private lane file. Then rule open or private and assign the ids.
+  - WIDER: longpanel-data-2 after the CoS items: structure and coverage from the files under the hook, counted country-months per window (no fall counted before a card).
+  - DEEPER (lead's call): if 1930-1980 alone has fewer than 5 clusters, is a card on 1815-1868 alone worth it? Commodity insurance before 1960: park unless an open monthly source turns up.
+
 ## Lane queue (each from `main`)
 
 1. ~~Owner: the P1 ruling is still pending (no rule test on P1 data until then;~~ the P1
