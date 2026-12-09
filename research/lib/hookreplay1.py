@@ -123,7 +123,8 @@ def run(item: str, flag: str | None, backup: list[str], cmd: list[str]) -> int: 
     new = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", str(res)],
                          cwd=REPO, capture_output=True, text=True).stdout.split()  # fmt: skip
     (lane_dir("logs") / f"{tag}.diff").write_text(diff)
-    changed = sorted({ln[6:] for ln in diff.splitlines() if ln.startswith("+++ b/")})
+    changed = subprocess.run(["git", "diff", "--name-only", "--", str(res)], cwd=REPO,
+                             capture_output=True, text=True).stdout.split()  # fmt: skip
     if changed:
         subprocess.run(["git", "checkout", "--", *changed], cwd=REPO, check=True)
     for f in new:  # a results file the script created: kept in the lane dir, not in the repo
