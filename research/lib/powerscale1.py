@@ -271,6 +271,9 @@ def report() -> None:  # pragma: no cover - needs the cache
                 "old": aggregate([r["old"][k] for r in rs]),
                 "a": aggregate([r["a"][k] for r in rs]),
                 "b": aggregate([r["b"][k] for r in rs]),
+                # added after the first look (presentation only): (a) / (b) on the old rows
+                "a_same": aggregate([r["a"][k] for r in rs if math.isfinite(r["old"][k])]),
+                "b_same": aggregate([r["b"][k] for r in rs if math.isfinite(r["old"][k])]),
             }
         cs = [r["c_own"] for r in rs if math.isfinite(r["c_own"])]
         agg[part]["c_own_median"] = statistics.median(cs) if cs else math.nan
@@ -315,6 +318,15 @@ def report_md(out: Mapping[str, Any]) -> str:  # pragma: no cover - formatting
                 + f" | {a['c_own_median']:.2f}; {a['c_own_above_bar']} | "
                 + f"{p(a['size_a_median'])}; {a['size_a_expected']:.2f} |"
             )
+    L += ["", "Same rows as the old column (rows the old grid reaches; added after the first "
+          "look, presentation only): median / expected passes.", "",
+          "| set | IR | old | (a) | (b) |", "|---|---:|---|---|---|"]  # fmt: skip
+    for part, a in out["aggregates"].items():
+        for v in IR_TARGETS:
+            x = a[str(v)]
+            L.append(f"| {part} | {v:.2f} | " + " | ".join(
+                f"{x[r]['reaching']} rows: {p(x[r]['median'])} / {x[r]['expected']:.1f}"
+                for r in ("old", "a_same", "b_same")) + " |")  # fmt: skip
     L += ["", "## Rows", "",
           "| gate | src | rows | years | draws | null SD | size at 3.209 | c_own | IR at r 1% | "
           "old 0.15 / 0.30 | (a) 0.15 / 0.30 | (b) 0.15 / 0.30 | repro (3.19 at r 1% / 4%: "
