@@ -837,6 +837,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- IN PROGRESS 2026-12-08 ideas-triage-3: next ranked list of up to eight READY card candidates (data on disk, open, power at IR 0.15/0.30/0.50); branch ideas-triage-3
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
   folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
   or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
