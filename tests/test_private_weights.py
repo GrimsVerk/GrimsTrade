@@ -71,7 +71,7 @@ def test_a_vol_scaled_weight_is_not_public_and_its_private_value_would_leak(
     assert line["data_through"]["SPY"] == FIRST.isoformat()
     # The public line: nothing to invert.
     assert "weights" not in line and "state" not in line and "reason" not in line
-    assert line["kind"] == "continuous" and len(line["commitment"]) == 64
+    assert line["kind"] == publish.COMMITMENT_ONLY and len(line["commitment"]) == 64
     # The private record behind it (the runner's, opened in this process): whole percent, and
     # review-444's attack on it still pins the close to a range far under a whole percent of
     # the price (over 20 cents but under 1%): the reason it must not be public at all.
