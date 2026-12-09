@@ -38,7 +38,7 @@ GUARD = {"W27": 0.74, "W41": 0.70}  # card, fixed before any number
 
 
 def read_current(path: Path) -> Panel:
-    """`/country/all/indicator/...?source=3` json -> panel (entries without an ISO3 code dropped)."""
+    """`/country/all/indicator/...?source=3` json -> panel (rows without an ISO3 code dropped)."""
     j = json.loads(path.read_text())
     out: Panel = defaultdict(dict)
     for r in j[1] or []:

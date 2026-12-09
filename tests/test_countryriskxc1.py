@@ -6,7 +6,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research" / "lib"))
 
-from countryriskxc1_step1 import composite, dose_of, neff_bound  # noqa: E402
+from countryriskxc1_step1 import (  # type: ignore[import-not-found]  # noqa: E402
+    composite,
+    dose_of,
+    neff_bound,
+)
 
 
 def test_dose_uses_three_previous_data_years_only() -> None:

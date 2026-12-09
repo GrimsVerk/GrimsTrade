@@ -1,4 +1,4 @@
-"""country-risk-xc-1 step 1: fetch the six governance estimates, as first published, from the World Bank API.
+"""country-risk-xc-1 step 1: fetch the six governance estimates as first published (World Bank).
 
 Source: WDI Database Archives (World Bank API source 57), the six Worldwide Governance Indicators
 estimates `CC.EST`, `GE.EST`, `PV.EST`, `RQ.EST`, `RL.EST`, `VA.EST` (series metadata:
