@@ -38,17 +38,29 @@ change (base-A4z) reproduces #415's verdict "Holds only as lower exposure" (d = 
 G_cl +0.224, p_null_cl 0.093 / 0.105). By the card's rule the timing gap moves. Post hoc, to
 separate the filter from the rung: at the same rung the filter still raises G_cl by about
 +0.045 and lowers p (d 25%: +0.224 to +0.270, p_cl 0.105 to 0.015; d 20%: +0.225 to +0.269,
-p_cl 0.035 to 0.001), so it is not only the rung. Reading: stale quotes were *diluting* the
-measured timing in the old index, not creating it.
+p_cl 0.035 to 0.001). **The rise does not come from a larger gap in the same falls** (review of
+#571, checked here, `results/p1-stale-ownvol-1-clusters.md`, post hoc). At d 20%, in the 7
+clusters both indices share, the robust gap is lower in 4 (1872-79 -0.11, 1890-93 -0.08,
+1895-97 -0.08, 1918-22 -0.02) and slightly higher in 3 (1880-85 +0.04, 1888-89 +0.01, 1916-18
++0.01); mean change -0.034. G_cl rises through re-clustering: base's single 1897-1910 cluster
+(g_c +0.239) becomes four on the robust index (+0.474, +0.212, +0.342, +0.321), and 1923-25
+(+0.268) splits in two (+0.235, +0.629). With 13 equal-weighted clusters instead of 9 the null
+also changes (AR1 median G_cl +0.066 against +0.097; BB 5-95% width 0.22 against 0.26; the
+base-20% nulls have 200 worlds), which is part of the fall from p_cl 0.035 to 0.001. At d 25%
+the filter merges base's only negative cluster (1888-89, -0.288) into one 1888-93 cluster
+(+0.136). The unfiltered index already reads timing one rung lower (#415 check 6a, d 20%,
+p_cl 0.035, 9 clusters).
 
-**But it is not a clean "timing shown" on old stocks.** The P1 verdict now depends on the index
-construction and the rung: 4 of the 5 scorings in this lane say timing (base at 20%, robust
-at 20% and 25%, end-only at 20%) and 1 does not (base at its own 25%, the #415 primary); in #415
-the price-only and median indices read "exposure only" and the one-month-older signal "in
-between". These are one data set looked at many ways, not independent tests. Proposed SUMMARY reading (the lead
-decides): "London equities 1869-1926 (P1): timing beyond autocorrelation on a stale-price-robust
-index (p_cl 0.001, 13 clusters), not on the unfiltered index at its own threshold (p_cl 0.11):
-suggestive, construction-dependent; own-vol not run (index too smooth)".
+**It is not a clean "timing shown" on old stocks.** P1 equities have now been scored about 16
+ways (#415: primary and checks 2-10, 10 verdicts plus check 1 without one; this lane: 5): timing
+5 (#415 check 6a; here base at 20%, robust at 20% and 25%, end-only), in between 1 (#415 check
+7), lower exposure 7-8 (#415 primary and checks 2, 3, 4, 5, 10; here base-A4z at 25%; check 1
+counted with them gives 8), too few falls 2 (#415 checks 8a, 8b). These are one data set looked
+at many ways, not independent tests. SUMMARY line (the lead's ruling, applied in
+`research/SUMMARY.md`): timing on the filtered index and on the unfiltered index one rung lower,
+not at the unfiltered index's own threshold; the filter splits the same fall windows into more,
+shorter clusters rather than raising the gap in the same falls; fragile, threshold- and
+construction-dependent; own-vol not run.
 
 | Index (A4z fill) | d | Falls / clusters | Clusters I > 0 | S rule / fixed | G (p AR1 / BB) | G_cl | AR1 / BB median G_cl | p_null_cl AR1 / BB | Verdict |
 |---|---:|---|---|---|---|---:|---|---|---|
@@ -78,11 +90,12 @@ below the ladder rule's 10.
   +0.38). A monthly index built from this source cannot be made as rough as a modern traded
   sector index with this filter: own-vol's 36-month sigma would size on smoothed risk, which is
   the reason the card stops part 2.
-- **Why the timing gap moves anyway.** The AR-preserving worlds keep each segment's acf, mean and
-  sd. In the robust index the sd is higher and the acf a little lower, so the worlds produce a
-  smaller gap (cluster median +0.07 against +0.13 at the chosen rungs), while the rule's own gap
-  rises (+0.27 against +0.22). Both point the same way: part of what looked like "autocorrelated
-  worlds do nearly as well" in #415 came from the smoothness that stale quotes add.
+- **Why the timing verdict moves anyway.** Not because the rule avoids more of the same falls:
+  in shared clusters the robust gap is a little lower on average (-0.034). The filter changes
+  which falls cross the threshold and how they link: long multi-group episodes break into
+  shorter clusters, several with large gaps, and each cluster weighs the same in G_cl. The null
+  worlds' cluster gap is also lower (median +0.07 against +0.13 at each index's own rung). The
+  verdict therefore rests on the cluster layout as much as on the rule's behaviour in a fall.
 - **Caveats.** The trade-evidence column changes meaning around 1890 (before: a non-traded
   security has no high/low; after: an equal high and low), so the filter is stricter after 1890
   (keeps 0.60-0.68 of pairs against 0.77-0.82 before). The source's last-business column is a
@@ -100,13 +113,17 @@ below the ladder rule's 10.
   configuration; its point estimates G and G_cl equal the logged run's) before the logged run.
   Its output file was replaced by the logged run.
 - The two "post hoc" fixed-rung rows were added after the primary and control were read, to
-  separate the rung from the filter; labelled post hoc in the tables and in `tries.md`.
+  separate the rung from the filter; labelled post hoc in the tables. Their `tries.md` rows do
+  not say so in the row itself; an appended note row (after review) says so.
+- After review (post hoc, no null): the per-cluster gaps of base-A4z and robust at d 25% and 20%
+  (`p1staleownvol1.py clusters`, `results/p1-stale-ownvol-1-clusters.md`).
 - The base-A4z control's first launch failed at start (it ran from the wrong folder and could not
   find the script; no number produced) and was relaunched unchanged.
 
 ## Rows and counts
 
-`research/tries.md` (idea `p1-stale-ownvol-1`): 1 before-scoring `note` row, 6 `insure-check`
+`research/tries.md` (idea `p1-stale-ownvol-1`): 1 before-scoring `note` row, 1 after-review
+`note` row (the two fixed-rung rows are post hoc), 6 `insure-check`
 rows (robust group book and pooled robust index; base-A4z and end-only group books; the two post
 hoc fixed-rung group books, whose book statistics equal their index's own row since the rung
 does not change the book). No `variant` or `baseline` row: part 2 did not run. **Counting
@@ -118,13 +135,14 @@ already counted); mechanism, gate and bar counts unchanged.
 - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and on p1-credit-bonds-1's
   corporate pool (both rest on the same source's late prices): does their timing gap also rise
   when stale quotes are removed? Card first.
+- DEEPER: #456's joint (calendar-month) resampling null on the robust index, as p1-bonds-1's
+  joint draws: does the timing survive drawing groups jointly?
 - DEEPER: a smoothness-free timing test for old monthly indices: score the rule with a signal
   that skips the most recent month (#415's check 7 form) on the robust index, so the part of the
   gap that comes from month-to-month carry-over is removed by design, not by the null.
 - Own-vol on P1: not recommended (index too smooth for a sigma-sized rule; power 0.21 at
   +0.022). Left unspent rather than spent at low power.
-- For the summary lane: the SUMMARY stock line's "on older stock data the timing is not shown"
-  needs the lead's call: P1 now gives a construction-dependent "timing" (see the proposed wording
-  above), the other pre-1966 samples (#192, #212, #220) are unchanged.
+- SUMMARY: the P1 stock line is replaced by the lead's ruling (applied in this PR); the other
+  pre-1966 samples (#192, #212, #220) are unchanged.
 
 Verdict date: 2026-12-09.

@@ -906,9 +906,11 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   is not mainly stale prices; line +0.15 not met, so own-vol (part 2) was NOT run (power would be 0.21 at +0.022).
   The timing verdict moves toward timing: robust primary "Holds, timing beyond autocorrelation" (d 20%, 13 clusters,
   G_cl +0.269, p_null_cl 0.001 / 0.001) against the unfiltered control's "lower exposure" (d 25%, p_cl 0.093 / 0.105);
-  post hoc at the same rung the filter still raises G_cl by about +0.045. Construction-dependent, one data set.
+  post hoc at the same rung the filter still raises G_cl by about +0.045, through re-clustering (more, shorter
+  clusters), not a larger gap in shared falls (mean change there -0.034). Construction-dependent, one data set
+  scored about 16 ways. SUMMARY P1 stock line replaced by the lead's ruling (this PR).
   Counts unchanged (no gate, no mechanism).
-  - Lead's call: SUMMARY stock line wording for P1 (proposal in the record).
+  - DEEPER: #456's joint (calendar-month) resampling null on the robust index.
   - DEEPER: the same robust filter on p1-bonds-1's sovereign pool and p1-credit-bonds-1's corporate pool (card first).
   - DEEPER: a skip-a-month signal on the robust index (#415 check 7 form) to remove carry-over by design.
   - Own-vol on P1: not recommended (too smooth for a sigma-sized rule, low power); left unspent.
