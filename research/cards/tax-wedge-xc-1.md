@@ -277,3 +277,28 @@ no return value is read** (no JKP `ret`).
   The calendar-rank and #284 conditions are not simulated: they can only lower a pass rate.
 - The analytic numbers of step 1 stay in the record as computed, marked as superseded for the
   guard by the simulated number.
+
+## Amendment 2 (2026-12-09, lead's scale call pending the CoS; written and pushed before any draw at the new scale)
+
+power-calib-1 (#575, in review) found that the house guard was computed at IR **per row**, while
+the anchors 0.15 / 0.30 are **pooled per-year portfolio** information ratios. The lead's call
+(pending the CoS): guards cite the pooled per-year portfolio IR, simulated on the card's own
+design. Step 1b therefore reports both scales.
+
+- **Per-row scale (as carded in amendment 1):** the numbers already run stand and are reported
+  as they are.
+- **Pooled scale (the guard's number from now on):** IR_pool = the per-year information ratio
+  of the dose's portfolio. Each return year's portfolio return is the sum over that year's rows of
+  the projected dose (country and year effects and the two controls removed) times the outcome.
+  IR_pool is that series' mean over its SD across the 25 non-empty return years.
+- **Conversion (fixed now):** per-row IR = IR_pool / k, with k = sqrt(effective markets per
+  year), taken from the simulation of the card's design. Step 1b's central run at per-row IR
+  0.30 gave mean t / sqrt(25) = 2.294, so **k = 2.294 / 0.30 = 7.65** (about 58 effective markets
+  per year). The pooled targets are **per-row IR 0.0392 (pooled 0.30) and 0.0196 (pooled
+  0.15)**. Check, reported: the mean direct IR_pool of the simulated portfolio at those levels.
+- **Draws:** 2,000 per level and noise model, the same seeds as amendment 1 plus 1,000
+  (central 132001 + level x 100, i.i.d. 132002 + level x 100), same rows, dose, statistic and
+  noise models. The null run of amendment 1 gives the size (share over the bar, SD of t).
+- **Guard (fixed now): the share of central draws at pooled IR 0.30 with b > 0 and DK t >=
+  3.211.** Unless it is **>= 0.70**, the lane stops at step 1 under the lead's scale call and
+  there is no TW1 gate. W131 is then not used by this lane.
