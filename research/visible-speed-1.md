@@ -26,15 +26,22 @@ Why the slice is the filter, bar for bar:
 - A symbol whose close times fall somewhere along the list (unsorted input) keeps the old filter
   (`visible`) for every day, so unsorted input behaves exactly as before. Whether a list is in
   order is checked once per symbol per backtest, on the close times themselves (not on dates).
-- Each `at` returns a fresh plain `list` (a tuple or other Sequence is copied into one, as the
-  filter's list comprehension did), so a strategy that changes its input cannot change later days.
+- Each symbol's bars are copied into a plain `list` once, at the start, and each `at` returns a
+  fresh slice of that copy (a plain `list`, as the filter's list comprehension gave), so a
+  strategy that changes its input cannot change later days. Fresh review (2026-12-09): the first
+  version sliced the caller's Sequence itself, so a `deque` (a registered Sequence that cannot be
+  sliced) raised `TypeError` where the filter worked; the copy fixes it (a test covers it). No
+  caller passed one: `data.load_all` gives lists.
 - Errors: a symbol missing from the universe raises the same `KeyError` as before, on the first
   decision day's lookup; with no decision day (`start > end`) neither version looks it up.
 - Stored bars are always in strictly increasing date order (`data.load` refuses anything else),
   so the runner and the backtest page always take the bisect path.
 - One difference no caller relies on: `backtest` reads `history` once at its start, so a change
   made to the history's lists while the backtest runs (by a strategy holding a reference to them)
-  is no longer seen. No strategy or caller does this; the strategies get copies.
+  is no longer seen (also not an insert at the front: the copy is taken at the start). No
+  strategy or caller does this; the strategies get copies. The daily runner loads the history
+  (`data.load_all`) and then calls `report.render_backtest` in one thread, public mode only;
+  nothing writes to those lists during the call.
 
 The slice copies the visible prefix (C-speed, no per-bar Python call), so the Python work per
 day is now symbols x log(bars); the copying is still days x bars bytes, far below the old cost.
