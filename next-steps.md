@@ -894,7 +894,7 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   failed edges inside a joint part (fixed, `bound_inner`; report re-run under p8audit). Joint (near
   independent) HM common r without W41 0.35%; with the five under-reached links bounded 0.45%
   (ordinary 0.39%), J3 0.51%, IR95 0.251 / 0.292 (above the chain). Keying error: W121-W56 is +0.030
-  on all markets, not +0.22 (two-letter codes met US / JP only); the chain with only that corrected
+  on all markets, not +0.22 (two-letter codes met Japan cells only); the chain with only that corrected
   gives 0.46% (not carded). SUMMARY (CoS ruling 2026-12-09): chain relied on (0.63%, J3 0.70%, IR95
   0.249 / 0.237), "a joint simulation gives about 0.46%" (J3 0.51%) beside it; no decision, guard or
   bar uses the tighter figures. Correction lines appended to tally-11-open / tally-9. Merge waits on a

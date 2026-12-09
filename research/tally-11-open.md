@@ -227,7 +227,8 @@ change.
 ## Correction 2026-12-09 (tally-12-joint, #553): W121-W56 binding
 
 Check E here inherited tally-9's two-letter market codes for W56 / W59 (only US and JP were
-mapped to ISO3), so W121-W56 was measured on US and Japan cells only (+0.22 on 143). With every
+mapped to ISO3, and W121 has no US market), so W121-W56 was measured on Japan cells only (+0.22
+on 143). With every
 market keyed by ISO3 it is **+0.030 on 2,406 cells** and does not bind; every other kept pair
 reproduces, and no new pair binds (`research/tally-12-joint.md`). With only that binding
 corrected, this record's chain gives horizon-matched common r without W41 0.46%, J3 0.50%, IR95

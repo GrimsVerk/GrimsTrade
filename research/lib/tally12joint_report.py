@@ -549,6 +549,64 @@ def report() -> None:  # pragma: no cover - needs the cache
     print(render(js))
 
 
+def allfrechet() -> None:  # pragma: no cover - needs the cache
+    """Post hoc (second review of #553, CoS ruling R2): every edge of each part bounded by
+    tally-9's Frechet rule in the lane's placement order (no joint part), plus the two single-edge
+    cuts in place of the end rule (part A only). Writes results/tally-12-joint-allfrechet.json."""
+    import tally7_report as r7
+
+    tj.guard()
+    mt = {t: json.loads((tj.cache_dir() / f"match-{t}.json").read_text()) for t in ("A", "B")}
+    tA = [{k: np.asarray(v) for k, v in mt["A"]["tuples"].items()}]
+    tB = [{k: np.asarray(v) for k, v in mt["B"]["tuples"].items()}] * 2
+
+    def split(tag: str, part: Mapping[str, str]) -> tuple[list[Any], list[Any]]:
+        fl, ps = [], []
+        for k, e in mt[tag]["edges"].items():
+            a, b = k.split("~")
+            (ps if e["A"] else fl).append((tj.node_of(a, part), tj.node_of(b, part)))
+        return fl, ps
+
+    fA, pA = split("A", tj.NODE_A)
+    fB, pB = split("B", tj.NODE_B)
+    fin = fail_inputs()
+    qa, qf, qi = fin["qa"], fin["qf"], fin["qi"]
+    per, per_a, fi = fin["per"], fin["per_a"], fin["fi"]
+    qj = {**qf, "W57": qf["W57_J3"]}
+    cA = (tj.ORDER_A,)
+    cs, irs = common_sets(), ir_sets(fin["add_eq"])
+    va: dict[str, tuple[list[Any], list[Any]]] = {
+        "joint": ([], []),
+        "bounded (end rule)": (fA, pA),
+        "cut R111-R117": ([*fA, ("R111", "R117")], [e for e in pA if e != ("R111", "R117")]),
+        "cut R114-R111": ([*fA, ("R114", "R111")], [e for e in pA if e != ("R114", "R111")]),
+        "all edges Frechet": ([*fA, *pA], []),
+    }
+    vb: dict[str, tuple[list[Any], list[Any]]] = {
+        "joint": ([], []),
+        "bounded (end rule)": (fB, pB),
+        "all edges Frechet": ([*fB, *pB], []),
+    }
+    reads: list[tuple[str, Any, Any, Any, Any, Any, bool, bool]] = [
+        *((f"HM {k}", g, qa, per_a, cA, tA, False, False) for k, g in cs.items()),
+        ("ordinary without W41", cs["without W41"], qf, per, cA, tA, False, False),
+        ("J3 main", J3_GATES, qj, per, COMP_B, tB, False, False),
+        ("J3 S1", J3_GATES, qj, per, COMP_B, tB, False, True),
+        *((f"IR {k}", g, qi, fi, cA, tA, True, False) for k, g in irs.items()),
+    ]
+    out: dict[str, Any] = {"edges_A": [*fA, *pA], "edges_B": [*fB, *pB], "readings": {}}
+    for name, gs, mg, pr, comps, tu, ir, s1 in reads:
+        f = r7.ir_of if ir else r7.r_of
+        lvs = ("IR95", "IR90") if ir else ("r95", "r90")
+        row: dict[str, Any] = {}
+        for vn, (fl, ps) in (vb if comps is COMP_B else va).items():
+            got = f(reading(gs, mg, pr, comps, tu, fl, ps, s1=s1))
+            row[vn] = {lv: got[lv] for lv in lvs}
+        out["readings"][name] = row
+        print(name, json.dumps(row, default=float), flush=True)
+    (tj.RESULTS / f"{tj.LANE}-allfrechet.json").write_text(json.dumps(out, default=float, indent=1))
+
+
 def t_corr(
     tz: Mapping[str, np.ndarray], mt: Mapping[str, Any]
 ) -> dict[str, Any]:  # pragma: no cover
@@ -639,7 +697,7 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
     if not js["bounded_cuts_A"]:
         L.append(
             "- none: no pair of passed part-A edges is such a minimal cut (a single edge, "
-            "R111-R117 or R114-R111, already is one; single cuts not read here, see the record)."
+            "R111-R117 or R114-R111, already is one; read in allfrechet, see the record)."
         )
     L.append("")
     for key, lab, ir in (("loo", "HM common r without W41", False),

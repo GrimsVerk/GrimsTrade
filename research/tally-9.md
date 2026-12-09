@@ -218,7 +218,7 @@ After p8-exit-1 (PR #406, merged 2026-12-08 10:21 UTC; the rule: no lane reads a
 ## Correction 2026-12-09 (tally-12-joint, #553): W121-W56 binding
 
 Check E here keyed W56's markets by two-letter codes, of which only US and JP were mapped to ISO3,
-so W121-W56 (+0.22 on 143 cells) was measured on US and Japan cells only. With every market keyed
+and W121 has no US market, so W121-W56 (+0.22 on 143 cells) was measured on Japan cells only. With every market keyed
 by ISO3 it is **+0.030 on 2,406 cells** and does not bind (`research/tally-12-joint.md`). The
 p8-slip-2 note above ("W121-W56 stays bound") rests on the subset. The readings above stay as
 recorded (provisional, as noted).
