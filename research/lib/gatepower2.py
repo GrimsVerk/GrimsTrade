@@ -488,6 +488,8 @@ def run(gid: str, rule: str, n: int = N_DRAWS) -> None:  # pragma: no cover - ne
     if b is None:
         raise SystemExit(f"{gid}: {why}")
     d = design_of(b)
+    if rule.endswith("-dm"):  # diagnostic: surrogate dose demeaned by period, as tally-1 / -2
+        d.demeaned = True
     gi = zlib.crc32(gid.encode())
     sy = pp.sd_y(d)
     out = cache_dir(f"draws-{rule}-{DRAW_TAG}")
@@ -499,7 +501,7 @@ def run(gid: str, rule: str, n: int = N_DRAWS) -> None:  # pragma: no cover - ne
         w0 = pp.row0(d, dz)
         sw = pp.resid_sd(d.p, w0)
         betas = np.vstack([pp.beta_for(r, sy, sw) for r in R_GRID])
-        if rule == "b":
+        if rule.startswith("b"):
             z = stats_b(d, dz, betas)
         else:
             z = pp.batch_stats(d, dz, betas, np.random.default_rng([SEED, gi, bi, 1]),
@@ -554,8 +556,8 @@ OWN_NEED = {"W38": 1, "W50": 1, "W57": 1, "W41n": 2}  # the gates' own shifted-r
 # tally lanes' rule (d) power at r = 1% (%, corrected side: tally-1 for W38-W59, tally-6 for the
 # rest), for check 2 of the card
 TALLY_D1 = {
-    "W38": 23.7, "W39": 32.4, "W53": 22.7, "W54": 23.0, "W55": 23.8, "W56": 18.1, "W57": 24.1,
-    "W59": 31.1, "W41": 100.0, "W41n": 27.6, "W50": 44.6, "W63": 36.1, "W66": 22.9, "W70": 23.3,
+    "W38": 23.7, "W39": 54.5, "W53": 35.8, "W54": 39.1, "W55": 43.2, "W56": 31.5, "W57": 44.7,
+    "W59": 53.8, "W41": 100.0, "W41n": 27.6, "W50": 44.6, "W63": 36.1, "W66": 22.9, "W70": 23.3,
     "W76": 16.1, "R76": 19.3, "W78": 14.6,
 }  # fmt: skip
 KILL_ONLY_PASSES = ("W32", "W36", "W45", "W53", "W73", "W99", "W111")

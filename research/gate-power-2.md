@@ -93,7 +93,24 @@ per-event effect (IR 1.4-9). Their "realistic" class says nothing about a plausi
 
 ## Rule (d) (the tally rule) and check 2
 
-RULE_D_PARAGRAPH
+Rule (d) (rule (b) plus an IAAFT rank <= 2 of 41 plus |t| above the nested-S 95% line, the
+tally lanes' rule; closest to what the later gates actually required) ran for 81 of the 83 gates
+(not for the two daily panels W40 / W18, for cost). Its size is about right (median 2.0% at r 0,
+the largest 4.1%). Median power over the 81: 17% (r 0.5%), **32% (r 1%)**, 54% (r 2%), 82%
+(r 4%); 18 gates reach 50% at r 1% (W25, W28, W30, W33, W35, W36, W41, R53, W59, W113, W99,
+W101-W104, W106, W111, R111) and 39 stay below 80% at r 4%. Expected passes if every gate had
+r 1%: about 28 (r 0: 1.6).
+
+**Check 2 against the tally lanes (rule (d), r 1%)**: W38 23.3 vs 23.7, W41 100 vs 100, W41n 28.6
+vs 27.6, W50 43.6 vs 44.6, W53 38.1 vs 35.8, W54 40.5 vs 39.1, W56 32.0 vs 31.5, W57 46.8 vs 44.7,
+W66 22.8 vs 22.9; within about 3 points (the simulation error at 1,000 draws), with W55 (36.9 vs
+43.2), W59 (58.9 vs 53.8), W63 (40.6 vs 36.1) and W78 (11.6 vs 14.6) at 3-6 points (different
+seeds; W57 also has only 11 of its 20 shifts recovered). Rules (c) agree as closely (W53 57.5 vs
+52.9, W54 53.3 vs 53.1, W56 57.3 vs 56.4). A diagnostic run with the surrogate dose demeaned by
+period, as tally-1 did (W54, W55, W59), moved rule (d) power by at most 1.2 points. **W39 is the
+exception**: no captured fit reproduces the gate together with its own 21 shifts; the adapter took
+a neighbouring fit with the same two-decimal t (351 rows, 6 shifts) and gives 27.6 against
+tally-1's 54.5, so for W39 tally-1's number stands and this lane's row is not used in the reading.
 
 ## What this says about the record (0 real passes in 118; 7 kill-only passes)
 
@@ -122,7 +139,8 @@ RULE_D_PARAGRAPH
    two-gate section took the first gate's t, or the predicted side was not written next to the
    t): W85, W87, W91, W96, W98, W100, W102, W104, R106, W26, W28, W38, W81, R106b and the older
    rows ann-1 .. W45; each was read from the gate's own record or tries row.
-2. Against the tally lanes: see the table in the results (rule (d) at r 1%).
+2. Against the tally lanes: above ("Rule (d) and check 2"); agreement within simulation error
+   except W39 (wrong neighbouring fit, tally-1's number stands).
 3. Tests: `tests/test_gatepower2.py` (shift inference with ties and a permutation, dummy split,
    N_eff, rules, interpolation, classes, path-free reasons).
 
