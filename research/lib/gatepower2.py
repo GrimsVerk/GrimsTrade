@@ -716,7 +716,7 @@ def plain_reason(why: str) -> str:
             "an input file of the zero-curve set was quarantined on 2026-12-08 (its host "
             "refuses scripted access: kept, not used), so the gate's code stops"
         )
-    if "french/2026-12-07" in why:
+    if "F-F_Research_Data_Factors" in why and "No such file" in why:
         return (
             "the gate's pinned French factor snapshot (2026-12-07, cloud run) is not in this cache"
         )
