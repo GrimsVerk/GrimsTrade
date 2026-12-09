@@ -3253,7 +3253,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - NEXT: a step-1 lane for top-share-xc (read the paper's international panel, name the unseen part, fix the t+3 lag and the gate / replication split) before any card.
   - Fixed on this branch (lead's request): W125 had no count section, so `ledgerconsistency1.py` printed 149 / 129; the appended note "Count after W125" in `gate-null.md` makes it 148 / 30 / 129.
 
-- IN PROGRESS 2026-12-08 tally-r114: build the R114 adapter (reproduce gate exactly) and add R114 to the equity family if tally-7's rules admit it; branch tally-r114
+- DONE 2026-12-09 tally-r114 (PR #528; record `research/tally-r114.md`; card first): R114 now reproduces exactly (per-calendar adapter, all 40 calendars to 2e-15) and enters the equity family by tally-7's rules, but changes no reading: power at r 1% 14.2%, below R117's at every r, and bound to R117 / R111 (and across calendars W39 / R53), so every Frechet minimum is unchanged. tally-8 and tally-9 readings move by exactly 0; SUMMARY's numbers stand. No gate, no count change.
+  - DEEPER: R117 and W115 (z-within-country designs) on the per-calendar adapter (`tallyr114.Rescaled`), one yardstick for the R114 / R117 pair; R117 sets the J3 minimum.
+  - tally-10-joint: include R114 in the joint simulation (under a joint null it is no longer dominated by a minimum).
 
 ## Lane queue (each from `main`)
 
