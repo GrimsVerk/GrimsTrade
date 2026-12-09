@@ -354,7 +354,7 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
         import tally11open_report as rep
 
         fn: Callable[[], Any] = getattr(rep, cmd)
-        fn()
+        fn(*argv[1:])
 
 
 if __name__ == "__main__":  # pragma: no cover
