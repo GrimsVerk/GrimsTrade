@@ -2,7 +2,8 @@
 
 Descriptive only: no strategy, no backtest, no `tries.md` row. The decision rule was pushed
 before this script's first run. Train bars only (load_history("train") cuts at 2025-11-10).
-Needs NOAA CPC's keyless oni.ascii.txt in research/data/oni/ (public domain; see wide-9.md).
+Needs NOAA CPC's keyless oni.ascii.txt in `oni/` (`harness.held_data`; public domain; see
+wide-9.md).
 
 Run: `uv run python -I research/lib/wide9_enso.py`  (DRY=1: counts only)
 Output: research/results/enso-commodity.md

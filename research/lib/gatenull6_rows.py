@@ -8,7 +8,7 @@ decimals; a gate that cannot be rebuilt from the cache, or whose t does not matc
 with the reason instead.
 
     from gatenull6_rows import load_old
-    gates, skipped = load_old()   # needs the cache (GRIMSTRADE_DATA) and research/data bars
+    gates, skipped = load_old()   # needs the cache (GRIMSTRADE_DATA) and the held P0 bars
 
 Row dates: daily and weekly gates use the gate's own row date (TLT day, COT Tuesday, H.4.1
 Wednesday, GPR Monday, Friday); monthly gates the first day of the dose (card) month; W24 the
@@ -270,7 +270,7 @@ def w24() -> GateRows:  # pragma: no cover - needs the cache
 
 
 def _w13_px() -> dict[str, Any]:  # pragma: no cover - needs the cache
-    """wide13.main's prices, but unadjusted: the wide-13 run had no research/data/adj files
+    """wide13.main's prices, but unadjusted: the wide-13 lane's bar folder had no adj/ files
     (its stored t are reproduced only with raw closes; adjusted TLT / XLF give W25 -1.04 and
     W26 -0.52)."""
     import harness
