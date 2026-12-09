@@ -850,6 +850,16 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
+- DONE ideas-hunt-7 (PR pending; `research/ideas-hunt-7.md`): new mechanisms for broad country panels with as-known open doses;
+  no outcome read; N_eff = min(dose cap, years x effective markets), so level doses and world-cycle doses lose breadth.
+  Rank 1 `carbon-xc` (carbon-transition premium; World Bank API vintages, lag 3-5 years in 2000-2019 vintages, about 2 now;
+  assumed N_eff 200, power 0.11 / 0.76 at IR 0.15 / 0.30; new by search or W29's; counter-evidence Zhang JF 2025).
+  Rank 2 `country-risk-xc` (WGI design 0.95 at IR 0.30 but revised values; OECD design 0.58; under W57 or W27 the
+  re-test guard fails). Rank 3 `tax-wedge-xc` (Sialm; OECD dividend tax, 0.66, under the line).
+  - Lead decides: counting calls for ranks 1-2; whether rank 1 gets a card lane (step 1: about 55 World Bank
+    archive requests, measure rho and c on the dose, energy-weight control). CoS items: OECD hand downloads (ranks 2B, 3),
+    WGI release archive host (private lane file). Follow-up: `cycle-fx-xc` monthly as-known design (not new).
+
 - DONE carbon-xc-1 step 1 (PR #557, branch carbon-xc-1; `research/carbon-xc-1.md`): dose side only, no return read.
   37 WDI archive vintages on disk (795 MB, sha256 manifest). Central N_eff 738 (88 markets, 22 return years 2000-2024),
   analytic power 1.00 at IR 0.30 and 0.71 at IR 0.15 (z 3.211): bar met. Classified NEW (transition risk, not W29's
