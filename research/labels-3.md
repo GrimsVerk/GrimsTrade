@@ -112,7 +112,7 @@ passing meanwhile).
   rows or RL observation vectors (`fed-assets-and`, `fed_assets_yoy`, `unemp_rise`, `ip_yoy`,
   `payrolls_yoy`, `ust10y`, `ffr30`, `ffr_chg182`, `ust10y_chg91`; names-ids-4 renamed those built
   from six of the codes, shown here in the new spelling), and helper names
-  (`combo2_longrun.ust10y`, `wide33b.load_ust10y`, `strike1.parse_unemp`, `REVOLSL_DIR` and the
-  cache folder `<P8V>-revolsl`): renaming them needs `snaps.old_variant` tokens for the P8
-  mnemonics in every module that matches frozen rows (deep-1, slow-1, rl).
+  (`combo2_longrun.ust10y`, `wide33b.load_ust10y`, `strike1.parse_unemp`, wide-49's credit folder
+  constant, `CREDIT_DIR` since names-ids-5, its folder name from the registry): renaming them
+  needs `snaps.old_variant` tokens for the P8 mnemonics in every module that matches frozen rows (deep-1, slow-1, rl).
 - `p8sub`'s parameter names still say `p8_id` where they now take a public key.
