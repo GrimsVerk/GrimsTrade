@@ -310,6 +310,9 @@ def test_new_row_check_on_synthetic_rows() -> None:
     assert after == 3
     assert [i for i, _ in lc.unparsed_gate_rows(text, after)] == [6, 7]
     assert [i for i, _ in lc.unparsed_gate_rows(text)] == [2, 6, 7]
+    # the W104-W111 house style without its leading id is flagged too
+    late = row("10:07", "insider-tell-2 (card: new mechanism; reviewer option W46's): t 1")
+    assert [i for i, _ in lc.unparsed_gate_rows(text + "\n" + late, after)] == [6, 7, 10]
     try:
         lc.cutoff_line(text + "\n" + lines[2], cutoff)
     except ValueError as e:

@@ -348,6 +348,7 @@ def row_gate_id(variant: str) -> str | None:
 GATE_MARKER = re.compile(
     r"\+1 gate|card label|gate id|\b[WR] number\b|number given by the lead"
     r"|lead's call: (?:new mechanism|under)\b|\breplication of [WR]\d+"
+    r"|\bcard: (?:proposed )?(?:new mechanism|under)\b|\b[WR]-new\b"  # W104-W111 style
 )
 GATE_DISCLAIMER = re.compile(
     r"not a try|not gating|not a gate|no gate\b|\bshown\b|^(?:methods|count note|superseding"
