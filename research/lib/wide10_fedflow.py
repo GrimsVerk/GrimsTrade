@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402
 import wide10_events as ev  # noqa: E402
 
-DIR = harness.DATA / "nyfed"
+DIR = harness.held_data("nyfed")
 OUT = Path(__file__).resolve().parents[1] / "results" / "fed-purchase-flow.md"
 DRY = bool(os.environ.get("DRY"))
 URL = "https://markets.newyorkfed.org/api/tsy/all/results/details/search.json"

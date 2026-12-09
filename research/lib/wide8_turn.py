@@ -48,7 +48,7 @@ def series(syms: list[str], period: str) -> dict[str, tuple[list[date], np.ndarr
     if period == "train":
         hist = harness.load_history("train", syms=syms)
     else:  # forward scoring: the whole adjusted cache, no cut
-        hist = {s: harness._load_csv(harness.DATA / "adj" / f"{s}.csv") for s in syms}
+        hist = {s: harness._load_csv(harness.bar_path(s, "adj")) for s in syms}
     return {
         s: ([b.date for b in v], np.log(np.array([b.close for b in v]))) for s, v in hist.items()
     }
