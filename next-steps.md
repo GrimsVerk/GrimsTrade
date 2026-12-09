@@ -853,9 +853,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 ideas-hunt-9 (PR #579; records only, counts unchanged): on the pooled-IR guard (CoS R1, #575) t is about IR x sqrt(years)
   whatever the frequency, so daily, weekly and event designs gain nothing from more periods; a design needs about 155 years (171 at a null
   critical value of 3.40). Only the open UK monthly series (BoE millennium, 1709-2017, on disk) clear it with margin; four re-tests of dead
-  mechanisms: xtsmom-uk-long 0.95, short-rate-uk-long 0.90, credit-spread-uk-long 0.73 (marginal), consol-slope-long 0.80 (F2). Record
-  `research/ideas-hunt-9.md`. Follow-ups: step-1 lane for xtsmom-uk-long (lead's counting call first, then dose-only power with #575's
-  helper); step-1 for short-rate-uk-long (counting call fed-hiking or ts-carry; splice months of the short rate).
+  mechanisms (guard floor 0.70 binds): xtsmom-uk-long 0.95 (unseen span unverified), short-rate-uk-long 0.90 (under fed-hiking,
+  lead's ruling; unseen part 0.60), credit-spread-uk-long 0.72 (fails at c 3.40), consol-slope-long 0.80 (F2). Record
+  `research/ideas-hunt-9.md`. Follow-ups: step-1 lane for xtsmom-uk-long (F1 accepted; read Geczy and Samonov for the unseen span, then
+  dose-only power with #575's helper); step-1 for short-rate-uk-long (splice months and the usury cap of the short rate).
 - [folded: summary-33] DONE custody-notes-1 (PR #564; records only, counts unchanged): W95's three publisher B files (fetched by script
   2026-12-07, before the hand-only ruling) now have lines in the cache root's sha256 manifest (true fetch time,
   method, bytes, sha256); kept in use; no fetch function for that host exists in the repo, so none to refuse
