@@ -175,7 +175,7 @@ p8-slip-3 (2026-12-09): the W50 and W53-W55 rows were computed by re-running the
 | weather-2 | weather-2 | own statistic (HC1 OLS, own Newey-West or event-window test), not the shared DK / NW fit the capture wraps; not adapted in this lane |
 | W27 | wide-15 | adapter degenerate: rule (a) power at r 4% not above its size |
 | W31 | wide-20 | own statistic (HC1 OLS, own Newey-West or event-window test), not the shared DK / NW fit the capture wraps; not adapted in this lane |
-| R36 | wide-22 | record t -0.32 not among the captured fits (nearest [-0.35, -0.27, -0.39]) |
+| R36 | wide-22 | record t -0.32 not among the captured fits (capture diagnostics withdrawn: P8-origin, p8-exit-1) |
 | W37 | wide-23 | own statistic (HC1 OLS, own Newey-West or event-window test), not the shared DK / NW fit the capture wraps; not adapted in this lane |
 | W61 | wide-35 | record t +0.69 not among the captured fits (nearest [0.95, 0.4, 0.31]) |
 | W64 | wide-37 | design with year fixed effects (two-way), not a one-dose panel the adapter can hold |
@@ -248,7 +248,7 @@ Record notes:
 ### Summary (this lane's rows)
 
 - Realistic (4): R106, W64, W123, R123.
-- Moderate (7): R36 (withdrawn (P8-origin, p8-exit-1)), W118, W120, W124, W105, W109, W110.
+- Moderate (6): W118, W120, W124, W105, W109, W110. R36: withdrawn (P8-origin, p8-exit-1).
 - Large only (9): W61, R64, W112, W114, R114, W117, R117, W122, W79.
 - Median main-rule power at r 1%: 36.0% (with gate-power-2's rows, 103 gates: 42.2%).
 - Expected passes (sum of the main-rule power): if all 20 gates had a true effect of r 1%, about 8.4 would pass; with no effect at all, about 1.5 would pass by chance (raised by the oversized rows). All r, this lane's rows: r 0%: 1.5, r 0.5%: 6.3, r 1%: 8.4, r 2%: 11.3, r 4%: 14.7; with gate-power-2's rows (103 gates): r 0%: 5.6, r 0.5%: 33.3, r 1%: 47.0, r 2%: 63.9, r 4%: 79.0.
