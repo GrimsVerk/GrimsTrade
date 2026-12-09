@@ -197,7 +197,7 @@ def load_shiller(root: Path) -> list[Item]:
         ),
         Item(
             "Shiller",
-            "GS10 long rate",
+            "10-year long rate",
             "M",
             "yield",
             gs,
