@@ -23,3 +23,25 @@ Row-calendar instances outside the k = 0 rows (over the 40): 1,438 (planted term
 | R114 | R117 | +0.574 | 5534 | bound |
 | R114 | W121 | +nan | 0 | independent |
 | R114 | W41 | +nan | 0 | independent |
+
+## Check E across calendars (for reading B; tally-9's aggregation, outcome-start aligned; sensitivities: last month only, moved +1 / -1 period, shown, do not decide)
+
+| Gate | with | kind | rho | cells | combination | sensitivities rho (cells) |
+|---|---|---|---:|---:|---|---|
+| R114 | W53 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W54 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W55 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W56 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W59 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W115 | monthly -> quarterly | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W38 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W39 | monthly -> annual | +0.377 | 34 | bound | +0.52 (34); +0.45 (33); +0.32 (35) |
+| R114 | W57 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W41n | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W50 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | R106b | monthly -> annual | -0.225 | 13 | independent | -0.29 (13); -0.50 (12); +0.14 (14) |
+| R114 | R106 | monthly -> annual | -0.015 | 35 | independent | -0.09 (35); -0.18 (34); +0.12 (36) |
+| R114 | R53 | monthly -> annual | -0.285 | 36 | bound | -0.30 (36); -0.26 (35); -0.23 (37) |
+| R114 | W64 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | R64 | monthly -> annual | - | 0 | independent | - (0); - (0); - (0) |
+| R114 | W125 | monthly -> annual | -0.011 | 36 | independent | +0.15 (36); +0.30 (35); -0.27 (37) |

@@ -11,6 +11,7 @@ gate's own fit and its own S null do. The planted term is the surrogate dose at 
 month (lag 0, not re-scaled), 0 where that dose is undefined.
 
     uv run python -I research/lib/tallyr114.py check     # adapter + check E -> results
+    uv run python -I research/lib/tallyr114.py checkx    # cross-calendar check E (reading B)
     uv run python -I research/lib/tallyr114.py run 0 3   # 1,000 PS draws (part 0 of 3)
     uv run python -I research/lib/tallyr114.py a         # per-draw check A0
     uv run python -I research/lib/tallyr114.py report    # -> results/tally-r114.md / .json
@@ -408,6 +409,13 @@ def main(argv: Sequence[str]) -> None:  # pragma: no cover - needs the cache
     if cmd == "check":
         md = check()
         (RESULTS / "tally-r114-check.md").write_text(md)
+        print(md)
+    elif cmd == "checkx":
+        import tallyr114_report as rr
+
+        md = rr.check_x()
+        f = RESULTS / "tally-r114-check.md"
+        f.write_text(f.read_text() + md)
         print(md)
     elif cmd == "run":
         run(int(argv[1]) if len(argv) > 1 else 0, int(argv[2]) if len(argv) > 2 else 1)
