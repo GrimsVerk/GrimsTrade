@@ -55,15 +55,23 @@ def common_bases(new: Sequence[str]) -> dict[str, list[Any]]:
     return {
         "main": [f5b, *ind, L("W41"), L("W41n"), L("W50"), L("R106b")],
         "without W41": [f5b, *ind, L("W41n"), L("W50"), L("R106b")],
-        "without W41, calibrated": [(M, [L("CAL"), L("W115")]), *ind, L("W41n"), L("W50"),
-                                    L("R106b")],  # fmt: skip
+        "without W41, calibrated": [
+            (M, [L("CAL"), L("W115")]),
+            *ind,
+            L("W41n"),
+            L("W50"),
+            L("R106b"),
+        ],  # fmt: skip
         "without W41, E-S2": es2,
     }
 
 
 def j3_bases() -> dict[str, list[Any]]:
-    return {"J3 main": [L("J3"), L("R106b")], "J3 S1": [L("J3S1"), L("R106b")],
-            "tally-2 calibrated eight": [L("CAL"), L("W38"), L("W39"), L("W57"), L("R106b")]}
+    return {
+        "J3 main": [L("J3"), L("R106b")],
+        "J3 S1": [L("J3S1"), L("R106b")],
+        "tally-2 calibrated eight": [L("CAL"), L("W38"), L("W39"), L("W57"), L("R106b")],
+    }
 
 
 def ir_bases(add_eq: Sequence[str], new: Sequence[str]) -> dict[str, list[Any]]:
@@ -167,9 +175,11 @@ def check_e() -> str:  # pragma: no cover - needs the cache
     def agg(name: str, months: int) -> tuple[t3.Dose, list[t3.Dose]]:
         need = 3 if months == 3 else 9
         main = t9.to_period(ds[name], months, need)
-        sens = [t9.to_period(ds[name], months, need, last_only=True),
-                t9.to_period(ds[name], months, need, move=1),
-                t9.to_period(ds[name], months, need, move=-1)]
+        sens = [
+            t9.to_period(ds[name], months, need, last_only=True),
+            t9.to_period(ds[name], months, need, move=1),
+            t9.to_period(ds[name], months, need, move=-1),
+        ]
         return main, sens
 
     for mname in MONTHLY_NEW:
@@ -335,21 +345,27 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
         rows.append({"fam": fam, "name": name, "tally8": cur8.get(key8, math.nan) if key8 else
                      math.nan, **vals, "ir": ir})  # fmt: skip
 
-    k8 = {"main": "tally-3 equity, common r :: main (tally-2 J main x three new, independent)",
-          "without W41": "tally-3 equity, common r :: post hoc: without W41 (tally-2 J main x "
-          "W41n x W50)",
-          "without W41, calibrated": "tally-3 equity, common r :: post hoc: without W41, "
-          "calibrated",
-          "without W41, E-S2": "tally-3 equity, common r :: post hoc: without W41, E-S2 bounds"}
+    k8 = {
+        "main": "tally-3 equity, common r :: main (tally-2 J main x three new, independent)",
+        "without W41": "tally-3 equity, common r :: post hoc: without W41 (tally-2 J main x "
+        "W41n x W50)",
+        "without W41, calibrated": "tally-3 equity, common r :: post hoc: without W41, calibrated",
+        "without W41, E-S2": "tally-3 equity, common r :: post hoc: without W41, E-S2 bounds",
+    }
     cc: dict[str, dict[str, np.ndarray]] = {}
     for st, (nw, bd, q) in steps.items():
         cc[st] = curves(common_bases(nw), q, nw, bd)
     for k in common_bases(new9):
         for lv in ("r95", "r90"):
-            put("equity common r", f"{k8[k]} / {lv}", f"{k} / {lv}",
-                {st: r7.r_of(cc[st][k])[lv] for st in steps}, False)
+            put(
+                "equity common r",
+                f"{k8[k]} / {lv}",
+                f"{k} / {lv}",
+                {st: r7.r_of(cc[st][k])[lv] for st in steps},
+                False,
+            )
     # without R111 (post hoc), ordinary and horizon-matched
-    k111 = (f"{k8['without W41']}, new gates without R111 (post hoc) / ")
+    k111 = f"{k8['without W41']}, new gates without R111 (post hoc) / "
     for lv in ("r95", "r90"):
         vals = {}
         for st, (nw, bd, q) in steps.items():
@@ -423,11 +439,17 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     pw = [float(np.interp(math.sqrt(r), np.sqrt(R2), rates)) for r in show]
     dl = np.nanmean(v["z"]["t"][0][None, :] - v["z"]["t"], axis=1)
     js["per_gate"]["W125"] = {
-        "rates": rates, "power": pw, "r50": t3.r_level(rates, 0.5),
-        "r95": t3.r_level(rates, 0.95), "IR_r1": float(np.interp(0.1, np.sqrt(R2), dl)
-                                                      / math.sqrt(v["years"])),
-        "years": v["years"], "rows": v["rows"], "A0": v["A0"],
-        "mean_t0": float(np.nanmean(v["z"]["t"][0])), "draws": int(v["passes"].shape[1])}
+        "rates": rates,
+        "power": pw,
+        "r50": t3.r_level(rates, 0.5),
+        "r95": t3.r_level(rates, 0.95),
+        "IR_r1": float(np.interp(0.1, np.sqrt(R2), dl) / math.sqrt(v["years"])),
+        "years": v["years"],
+        "rows": v["rows"],
+        "A0": v["A0"],
+        "mean_t0": float(np.nanmean(v["z"]["t"][0])),
+        "draws": int(v["passes"].shape[1]),
+    }
     r50 = {}
     for n in hm:
         r50[n] = {"r50": t2.first_below(qf[n], 0.5), "rA50": t2.first_below(qa[n], 0.5)}
@@ -435,8 +457,13 @@ def report() -> tuple[str, dict[str, Any]]:  # pragma: no cover - needs the cach
     # ---- Monte Carlo error (the five gates entering since tally-7)
     rng = np.random.default_rng([t9.SEED, 99])
     nb = 2000
-    mc: dict[str, list[float]] = {"HM common r without W41": [], "common r without W41": [],
-                                  "J3 main": [], "IR with additions": [], "IR eleven": []}
+    mc: dict[str, list[float]] = {
+        "HM common r without W41": [],
+        "common r without W41": [],
+        "J3 main": [],
+        "IR with additions": [],
+        "IR eleven": [],
+    }
     bdf = b8 + b_w125 + b_cross
     for _ in range(nb):
         qq, m2 = dict(qf), dict(mix)
@@ -499,12 +526,14 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
           "Card `research/cards/tally-9.md`; checks `results/tally-9-check.md`. Post hoc, "
           "descriptive. W125 enters the equity family (one-year outcome, joins J3); 1,000 PS "
           f"draws, SEED {t9.SEED}, gate index {t9.GI}. Every other gate on its stored draws.", "",
-          f"Bindings: tally-8 {js['bound_tally8']}; W125 same calendar {js['bound_W125'] or 'none'};"
-          f" cross-calendar {js['bound_cross'] or 'none'}.", ""]  # fmt: skip
+          f"Bindings: tally-8 {js['bound_tally8']}; W125 same calendar "
+          f"{js['bound_W125'] or 'none'}; cross-calendar {js['bound_cross'] or 'none'}.",
+          ""]  # fmt: skip
     pg = js["per_gate"]["W125"]
     L2 += ["## W125: rule (d) power, %", "",
            "| rows | Y | mean t at r 0 | r 0 | r 0.5% | r 1% | r 2% | r 4% | r50 | single-gate r95 "
-           "| IR at r 1% | A0 gaps |", "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+           "| IR at r 1% | A0 gaps |",
+           "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
            f"| {pg['rows']:,} | {pg['years']:.0f} | {pg['mean_t0']:+.2f} | "
            + " | ".join(f"{100 * x:.1f}" for x in pg["power"])
            + f" | {r7.fr(pg['r50'])} | {r7.fr(pg['r95'])} | {pg['IR_r1']:.3f} | "
@@ -520,10 +549,19 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
                   + f" | {v['S']:.2f} | {v['Q']:.2f} | {v['VR']:.2f} | {v['factor_r1']:.2f} | "
                   f"{r7.fr(rb['r50'])} | {r7.fr(rb['rA50'])} | {v['sur_S']:.2f} / "
                   f"{v['sur_Q']:.2f} ({v['n_sur']}) | {v['period_steps']} |")  # fmt: skip
-    L2 += ["", "Every other gate in the equity readings has a one-year return outcome (identity).",
-           ""]
-    st = ("baseline", "+ W125", "+ W125, cross-calendar E", "horizon-matched",
-          "HM, tally-8 set", "HM + W125, tally-8 E")
+    L2 += [
+        "",
+        "Every other gate in the equity readings has a one-year return outcome (identity).",
+        "",
+    ]
+    st = (
+        "baseline",
+        "+ W125",
+        "+ W125, cross-calendar E",
+        "horizon-matched",
+        "HM, tally-8 set",
+        "HM + W125, tally-8 E",
+    )
     L2 += ["## Change table", "",
            f"Baseline (this lane's code, no W125, tally-8's bindings, identity map) against "
            f"tally-8: largest gap {js['baseline_max_gap']:.2g}; IR curves against tally-8's code "
@@ -532,15 +570,20 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
            "tally-8; **bold** = more than 10%.", "",
            "| Family | Reading | tally-8 | baseline | + W125 | + W125, cross-cal E | "
            "**horizon-matched** | change | HM, tally-8's set and E (post hoc) | HM + W125, "
-           "tally-8's E (post hoc) |", "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+           "tally-8's E (post hoc) |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
     for r in js["readings"]:
         f = r7.fi if r["ir"] else r7.fr
         L2.append(f"| {r['fam']} | {r['name']} | {f(r['tally8'])} | "
                   + " | ".join(f(r[s]) for s in st[:3])
                   + f" | **{f(r[st[3]])}** | {pct(r[st[3]], r['tally8'])} | {f(r[st[4]])} | "
                   f"{f(r[st[5]])} |")  # fmt: skip
-    L2 += ["", "IR readings need no horizon map (they are per year already): the last column "
-           "repeats + W125, cross-calendar E. J3 / tally-2's eight hold only one-year gates.", ""]
+    L2 += [
+        "",
+        "IR readings need no horizon map (they are per year already): the last column "
+        "repeats + W125, cross-calendar E. J3 / tally-2's eight hold only one-year gates.",
+        "",
+    ]
     L2 += ["Horizon-matched r95 sensitivities: "
            + "; ".join(f"{var}: " + ", ".join(f"{k} {r7.fr(x)}" for k, x in d.items())
                        for var, d in js["hm_sensitivity"].items()) + ".", ""]  # fmt: skip
@@ -552,7 +595,9 @@ def render(js: Mapping[str, Any]) -> str:  # pragma: no cover - formatting only
     for t, d in js["loo"].items():
         b = js["loo_base"][t]
         f = r7.fr if t.startswith("HM") else r7.fi
-        L2.append(f"- {t} ({f(b)}): " + "; ".join(f"{g} {f(x)} ({100 * (x / b - 1):+.0f}%)"
-                                                  for g, x in d.items())
-                  + f". **Carried by: {', '.join(js['carried'][t]) or 'no single gate'}.**")
+        L2.append(
+            f"- {t} ({f(b)}): "
+            + "; ".join(f"{g} {f(x)} ({100 * (x / b - 1):+.0f}%)" for g, x in d.items())
+            + f". **Carried by: {', '.join(js['carried'][t]) or 'no single gate'}.**"
+        )
     return "\n".join(L2) + "\n"

@@ -204,8 +204,8 @@ def to_period(dose: Mapping[str, Mapping[int, float]], months: int, need: int,
               last_only: bool = False, move: int = 0) -> dict[str, dict[int, float]]:  # fmt: skip
     """Monthly dose (month index 12y + mo - 1) -> cells of `months` months aligned by when the
     outcome starts: month m goes to cell P = (m + 1) // months - 1 (+ move); value the mean over
-    its months (need at least `need`), or the cell's last month only (m = months (P + 1) - 2,
-    i.e. the month whose outcome starts in the first month of P + 1)."""
+    its months (need at least `need`), or the cell's last month only (m = months (P + 1) - 1,
+    the month whose outcome starts in the first month of P + 1)."""
     out: dict[str, dict[int, float]] = {}
     for c, s in dose.items():
         by: dict[int, list[tuple[int, float]]] = {}
@@ -291,8 +291,11 @@ def check() -> str:  # pragma: no cover - needs the cache
     try:
         ok, info, lines = t8.check_gate(NAME)
     except Exception as e:  # noqa: BLE001 - a gate that cannot load is dropped (card)
-        ok, info, lines = False, {"error": f"{type(e).__name__}: {str(e)[:200]}"}, [
-            f"| W125 | - | - | - | -1.31 | - | - | - | - | - | **NO** (load error) |"]
+        ok, info, lines = (
+            False,
+            {"error": f"{type(e).__name__}: {str(e)[:200]}"},
+            ["| W125 | - | - | - | -1.31 | - | - | - | - | - | **NO** (load error) |"],
+        )
     doses = info.pop("dose_iso3", None)
     if doses is not None:
         (cache_dir() / f"dose-{NAME}.json").write_text(json.dumps(doses))
