@@ -51,6 +51,11 @@ an open route that keeps a public record with numbers?
   20-year maturity (rolled daily), plus one day's carry (yield / 252). Variant: the average of the
   20- and 30-year par yields. Nothing is tuned on the ETF.
 
+Slip, recorded (CoS ruling 2026-12-09 03:08 UTC): the first version of this record computed the
+proxies' fidelity against the held ETF closes (P0) as the plan above says; a new computation on
+P0 is outside "reproduction only", so those figures were removed from this PR and kept only in
+the private notes, the script no longer reads P0, and no further P0 read is made.
+
 ## Summary (one screen)
 
 | Option | Instrument(s) | Source status | Delay | Fidelity to the traded ETF | Terms allow publishing derived numbers? | Verdict |
@@ -60,9 +65,9 @@ an open route that keeps a public record with numbers?
 | (ii) Exchange end-of-day files | all four | the primary listing exchange refuses scripts (Tier 2); an exchange with free historical files has robots.txt naming Claude agents with Disallow (Tier 1); a third exchange's index data is licensed | 1 day | exact or near | no (licensed or unreadable) | excluded |
 | (ii) Official index levels | SPY, QQQ underlying indices | index providers: one refuses scripts (Tier 2), one licensed (see private notes) | 1 day | index, not total return | no or unknown | excluded |
 | (ii) Official gold price | GLD | the benchmark administrator's site has a bot check (Tier 2); a central bank's copy is behind a bot challenge (Tier 2); the GLD sponsor's terms forbid disclosing the benchmark | 1 day | high (GLD holds bullion) | no (benchmark licensed) | excluded; one browser item |
-| (iii) TLT on Treasury par yields | TLT | US Treasury daily par yield curve: robots allow all, US government work (public domain) | same day or next | daily TE 4.5% a year, monthly TE 2.5%, corr 0.99 monthly, beta 1.1 | **yes** | **usable**, but no book is TLT-only |
-| (iii) GLD on World Bank Pink Sheet gold | GLD | open (CC BY 4.0) | monthly, 2-4 business days after month end | monthly **average** price: TE 13.6% a year vs GLD month-end returns | yes, with attribution | not usable for daily books |
-| (iii) SPY, QQQ on Ken French daily returns | SPY, QQQ | open (free, no account, no terms; precedent as Goyal-Welch) | about one to two months (monthly updates) | SPY vs US market: daily TE 3.9%, monthly 2.5%; QQQ vs HiTec: daily TE 7.5%, monthly 4.2% | yes (no terms; cite) | backtest or delayed shadow only; not a live price |
+| (iii) TLT on Treasury par yields | TLT | US Treasury daily par yield curve: robots allow all, US government work (public domain) | same day or next | not measured: the only ETF data held is frozen for reproduction; model choice (20y vs 20/30y blend) moves it by 1.3% a year daily TE | **yes** | **usable**, but no book is TLT-only |
+| (iii) GLD on World Bank Pink Sheet gold | GLD | open (CC BY 4.0) | monthly, 2-4 business days after month end | not measured: the only ETF data held is frozen for reproduction; a monthly **average** price, so no daily or month-end price at all | yes, with attribution | not usable for daily books |
+| (iii) SPY, QQQ on Ken French daily returns | SPY, QQQ | open (free, no account, no terms; precedent as Goyal-Welch) | 43 days from the newest row to our fetch; file built 26 days after its newest row (monthly updates) | not measured: the only ETF data held is frozen for reproduction; the two equity proxies differ from each other by 12.6% a year (daily TE, HiTec vs market) | yes (no terms; cite) | backtest or delayed shadow only; not a live price |
 
 **Recommendation.** There is no open, daily, publishable source for SPY, QQQ or GLD, nor for a
 close substitute: every candidate that has the data in time is non-open, licensed or blocked to
@@ -74,8 +79,9 @@ owner, the one open option is a **separate, labelled "open shadow" set of books*
 data with a lag of one to two months (SPY -> French US market, QQQ -> French HiTec, TLT ->
 Treasury 20-year par bond, GLD -> none daily: drop it or carry the monthly-average gold at
 month level only). It would cost a new runner path, it would not be the traded instruments
-(QQQ's proxy misses by 4-8% a year in tracking error), and it would be weeks late. My call:
-not worth building now; revisit only if the owner wants public numbers on ETF books.
+(their fidelity to the ETFs is not measured: the only ETF data held is frozen for reproduction), and it would be weeks late. My call:
+not worth building now; revisit only if the owner wants public numbers on ETF books. The
+sketch for the owner is in [`open-shadow-sketch.md`](open-shadow-sketch.md).
 
 ## (i) Today's mode (no fetch)
 
@@ -119,55 +125,48 @@ Requests: 13 robots.txt hosts, 4 terms pages, 2 on one more host (robots and one
 except the Treasury, whose files are already cached). Hosts behind Tier 1 or Tier 2 got exactly
 one request (their robots.txt) and nothing more.
 
-## (iii) Open proxies: fidelity
+## (iii) Open proxies: what can be measured without the ETFs
 
-Computed by `research/lib/etfopenalt1.py` from cached files only (no download): the ETF side is
-the held dividend-adjusted closes of the old price host (P0, read-only, one-off fidelity
-diagnostic: no test, gate, feature or re-score); proxies: the cached Treasury par yield curve
-(2026-11-12 snapshot), the World Bank Pink Sheet (2026-12-07 copy), the Ken French daily files
-(2026-11-12 snapshot). Log returns on common dates; tracking error = SD of (ETF - proxy) daily
-return times sqrt(252) (monthly: sums of daily log returns, times sqrt(12)); gap = mean
-difference a year; beta = ETF on proxy. All windows end 2025-10-31: the held-out year is not
-read. The TLT model is the one fixed in the plan (par bond, 20-year maturity, rolled daily,
-`long_x.bond_returns`, coupon accrual by calendar days); the blend variant uses the mean of the
-20- and 30-year par yields in the same 20-year model, from 2006-02 (the 30-year was not
-published 2002-02 to 2006-02). Only statistics were printed.
+Fidelity to the traded ETFs is **not measured**: the only ETF data held is frozen for
+reproduction (P0), and no open ETF series exists (section ii). What follows touches no ETF data.
+Computed by `research/lib/etfopenalt1.py` from cached open files only (the Treasury par yield
+curve, 2026-11-12 snapshot; the Ken French daily files, 2026-11-12 snapshot); log returns on
+common dates; TE = SD of the daily (monthly) difference x sqrt(252) (sqrt(12)); gap = mean
+difference a year; beta = first on second. Windows end 2025-10-31 (held-out year not read). TLT
+model as fixed in the plan (`long_x.bond_returns`, 20-year maturity, rolled daily, calendar-day
+accrual); the blend uses the mean of the 20- and 30-year par yields in the same model, from
+2006-02 (no 30-year 2002-02 to 2006-02). Only statistics and dates were printed.
 
-| Proxy vs ETF (ETF minus proxy) | Window | Steps | Corr | TE a year | Gap a year | Beta |
+| Pair (first minus second) | Window | Steps | Corr | TE a year | Gap a year | Beta |
 |---|---|---:|---:|---:|---:|---:|
-| TLT vs 20y par bond, daily (full) | 2002-08 to 2025-10 | 5808 | 0.955 | 4.49% | +0.06% | 1.10 |
-| TLT vs 20y par bond, daily (runner era) | 2024-12 to 2025-10 | 229 | 0.963 | 3.96% | -1.82% | 1.20 |
-| TLT vs 20y par bond, monthly | 2002-09 to 2025-10 | 278 | 0.987 | 2.52% | +0.03% | 1.11 |
-| TLT vs 20/30y blend, daily (full) | 2006-02 to 2025-10 | 4927 | 0.961 | 4.57% | +0.00% | 1.15 |
-| TLT vs 20/30y blend, daily (runner era) | 2024-12 to 2025-10 | 229 | 0.973 | 3.68% | -1.01% | 1.22 |
-| TLT vs 20/30y blend, monthly | 2006-03 to 2025-10 | 236 | 0.994 | 2.43% | -0.01% | 1.16 |
-| GLD (month end) vs monthly-average gold | 2004-12 to 2025-10 | 251 | 0.602 | 13.64% | -0.60% | 0.76 |
-| GLD (monthly average) vs monthly-average gold | 2005-01 to 2025-10 | 250 | 0.998 | 0.93% | -0.41% | 1.00 |
-| SPY vs US market, daily | 1993-02 to 2025-10 | 8246 | 0.979 | 3.86% | -0.14% | 0.98 |
-| SPY vs US market, daily (runner era) | 2024-12 to 2025-10 | 230 | 0.996 | 1.85% | -0.38% | 1.00 |
-| SPY vs US market, monthly | 1993-03 to 2025-10 | 392 | 0.988 | 2.45% | -0.17% | 0.95 |
-| QQQ vs US market, daily | 1999-04 to 2025-10 | 6689 | 0.864 | 14.11% | +1.46% | 1.19 |
-| QQQ vs US market, daily (runner era) | 2024-12 to 2025-10 | 230 | 0.975 | 6.44% | +8.36% | 1.18 |
-| QQQ vs US market, monthly | 1999-05 to 2025-10 | 318 | 0.868 | 12.65% | +1.55% | 1.30 |
-| QQQ vs HiTec industry, daily | 1999-04 to 2025-10 | 6689 | 0.961 | 7.54% | +0.03% | 0.98 |
-| QQQ vs HiTec industry, daily (runner era) | 2024-12 to 2025-10 | 230 | 0.981 | 5.91% | -5.66% | 0.87 |
-| QQQ vs HiTec industry, monthly | 1999-05 to 2025-10 | 318 | 0.984 | 4.24% | +0.03% | 0.97 |
+| 20/30y blend vs 20y par bond, daily | 2006-02 to 2025-10 | 4936 | 0.995 | 1.27% | -0.01% | 0.98 |
+| 20/30y blend vs 20y par bond, monthly | 2006-03 to 2025-10 | 236 | 0.996 | 1.05% | -0.00% | 0.98 |
+| HiTec vs US market, daily (1999-04 on) | 1999-04 to 2025-10 | 6689 | 0.894 | 12.59% | +1.43% | 1.21 |
+| HiTec vs US market, daily (2024-12 on) | 2024-12 to 2025-10 | 230 | 0.947 | 10.54% | +14.01% | 1.30 |
+| HiTec vs US market, monthly | 1999-05 to 2025-10 | 318 | 0.876 | 12.62% | +1.53% | 1.33 |
+
+| Snapshot | Newest row | Fetched (UTC) | Days from newest row to fetch |
+|---|---|---|---:|
+| French daily factors | 2026-09-30 | 2026-11-12 15:28 | 43 |
+| French 10 industries, daily | 2026-09-30 | 2026-11-12 15:28 | 43 |
+| Treasury par yield curve 2026 | 2026-11-10 | 2026-11-12 15:29 | 2 (2026-11-11 was a bond-market holiday) |
+
+The French daily factors file inside the zip is dated 2026-10-26: that update was built 26 days
+after its newest row, so a day's return becomes public 26 to about 56 days later (monthly
+updates; a day early in the month waits longest).
 
 Reading:
-- **TLT**: the open proxy follows TLT well at the month level (corr 0.99, TE about 2.5% a year,
-  no long-run gap), as data-long-3 found with H.15 yields (2.62% / 1.58%). Daily it is noisier
-  (TE about 4.5%): the curve is read mid-afternoon, TLT closes at 16:00 ET, and TLT's beta of
-  1.1-1.2 says the fund carries more duration than a 20-year par bond. A runner trading this
-  proxy would publish an honest record of a synthetic constant-maturity bond, not of TLT.
-- **GLD**: the only open gold series is a monthly average. Against GLD's month-end returns it
-  is useless (corr 0.60); the 0.998 against GLD's own monthly average only shows the averaging is
-  the whole problem. No daily open gold price was found.
-- **SPY, QQQ**: Ken French's daily returns are close for SPY (runner-era daily TE 1.9%) and
-  passable for QQQ via the HiTec industry (TE 6-8% daily, 4% monthly; the runner-era gap of
-  -5.7% a year shows how far apart they can drift in a year), but they are published with a lag
-  of one to two months, so they can only rebuild a book after the fact, never feed a live
-  decision.
-- Caveat: the runner-era windows are 11 months (229-230 days): their gaps are noisy.
+- **TLT**: the model choice matters little (blend vs 20y: TE about 1% a year, no gap). How far
+  either is from TLT is not measured here; the fund holds a spread of maturities and closes at
+  16:00 ET while the curve is read mid-afternoon, so a daily gap is expected. A runner trading
+  this proxy would publish an honest record of a synthetic constant-maturity bond, not of TLT.
+- **GLD**: the only open gold series is a monthly average, so it gives no daily or month-end
+  price at all; no daily open gold price was found.
+- **SPY, QQQ**: the two French proxies are far apart from each other (TE 12.6% a year), so the
+  choice of proxy per ETF matters; how close each is to its ETF is not measured. Either way they
+  are public one to two months late, so they can rebuild a book after the fact, never feed a
+  live decision with current data.
+- The 2024-12-on window is 11 months (230 days): its gap is noisy.
 
 ## Browser items for the CoS (Tier 2; no lane access)
 

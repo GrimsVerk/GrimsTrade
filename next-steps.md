@@ -840,9 +840,10 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE etf-open-alternatives-1 (PR #503; `research/etf-open-alternatives-1.md`; private notes in the private
   folder): open alternatives for the ETF books' daily closes. No open, daily, publishable source for SPY, QQQ
   or GLD (issuers, exchanges, index providers, gold benchmark: non-open, licensed, or Tier 1/2). Only TLT has an
-  open daily proxy (Treasury 20y par bond: monthly TE 2.5% a year, daily 4.5%, beta 1.1), and no book is
-  TLT-only, so private mode with P2 stays the route; today's mode is not a lasting option. Optional later: a
-  lagged "open shadow" book set on Ken French + Treasury data (not designed). No gate, one note row.
+  open daily proxy (Treasury 20y par bond; fidelity to TLT not measured: the only ETF data held is frozen for
+  reproduction), and no book is TLT-only, so private mode with P2 stays the route; today's mode is not a
+  lasting option. Optional later: a lagged "open shadow" book set on Ken French + Treasury data, sketched in
+  `research/open-shadow-sketch.md` (no card, no code). No gate, one note row.
   - Browser items for the CoS (Tier 2): (1) a central bank's daily gold series and its terms (could give GLD an
     open proxy), (2) QQQ issuer's terms page; optional (3) the listing exchange's and index provider's terms.
     Names and URLs in the private notes.
