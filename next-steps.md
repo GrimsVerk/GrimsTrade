@@ -3485,7 +3485,9 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 - DONE 2026-12-09 tally-calendar-adapters (PR #540; record `research/tally-calendar-adapters.md`; card first): R117 and W115 now run on tally-r114's per-calendar adapter and reproduce exactly (3e-15 / 2e-14, ranks 15 / 2 of 41). R117 is weaker on that yardstick (power at r 1% 15.8%, was 18.1%; R114 above it from r 2%), W115 unchanged (15.3%). Family readings WITHHELD under p8-exit-1 5.1 (they read W50 / joint-five draws); a reading computed earlier on the branch was withdrawn. Every number traced to R117 / W115 / R114 inputs and draws (file list in the record). No gate, no count change.
   - After the p8-exit-1 rebuild of the tallies (without W50 / W53-W56): re-read the equity readings with this lane's R117 / W115 draws (cache `tally-calendar-adapters/`); tally-10-joint too when it resumes.
 
-- IN PROGRESS 2026-12-09 cycle-fx-modern-1: step 1 for the business-cycle currency premium (card fixing a monthly as-known output-gap dose, then dose-only coverage, N_eff and power; no outcome read); branch cycle-fx-modern-1
+- DONE 2026-12-09 cycle-fx-modern-1 (PR #568; record `research/cycle-fx-modern-1.md`; card first; no outcome read): the monthly as-known route for `cycle-fx-xc` (relative output gap from OECD MEI industrial-production issues via the Dallas Fed real-time database, against next-month dollar excess returns) has measured N_eff 42 (16 currencies, 1974-1998: the vintages end in 1998; c 0.57, rho 0.978), power 0.079 at IR 0.30; even with month effects credited 0.17. Below the lead's 0.70 bar: stays parked. `WS_XRU` added to the BIS vintage list (first held by the next snapshot). Counts unchanged.
+  - LEAD: keep `cycle-fx-xc` parked (lane's reading); reopening needs more as-known months, not another design.
+  - CoS hand item, only if the lead wants it: OECD MEI revisions database, industrial production vintages from 1999 (hand download); rough scaling gives N_eff about 90-100 for 1974-2026, power about 0.3: a long shot.
 
 ## Lane queue (each from `main`)
 
