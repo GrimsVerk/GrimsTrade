@@ -90,7 +90,23 @@ Canada bill rate before the Bank of Canada series starts); W82 (section 1).
 
 ## 4. Before / after (card step 1, last part)
 
-(filled in at the end, from #550's head)
+Computed by `uv run python -I research/lib/gpcure1.py --aggregates` over #550's held list as
+merged here: **#550 head `7b425de3`** (2026-12-09 17:39 UTC, 18 held rows, R36 withdrawn).
+No row is cured (`gpcure1.CURED` is empty), so after = before:
+
+| Figure (main rule) | before (#550 head 7b425de3) | after (this lane) |
+|---|---:|---:|
+| gate-power-2 kept rows | 61 | 61 |
+| gate-power-2 median power at r 1% | 43.1% | 43.1% |
+| gate-power-2 expected passes at r 1% | 28.4 | 28.4 |
+| all kept rows (gate-power-2 and -3) | 80 | 80 |
+| all kept rows: median at r 1% | 40.0% | 40.0% |
+| all kept rows: expected passes at r 1% | 36.4 | 36.4 |
+
+#550's review is moving W99, W100 and W101 from held to untouched (reviewer's figures: 64
+gate-power-2 rows, median 45.1%, all rows 83 at 40.9%, 38.2 expected passes, 15 held). That
+head was not pushed when this lane finished. W82 is held on both readings, so this lane changes
+none of those figures either: re-run the command after #550's final head is merged.
 
 ## Follow-ups
 
