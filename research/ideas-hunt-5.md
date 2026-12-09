@@ -50,8 +50,8 @@ bar.
   is one series, and its own author finds that **foreign** fiscal conditions do not predict, so a
   country panel is contradicted in advance. Inflation experience and bond returns (Malmendier and
   Nagel 2016) is a belief channel (F1 ruling needed) with a very smooth dose. Open-interest growth
-  (Hong and Yogo 2012) is probably W22's channel, and the futures regulator's main web host now
-  names Claude agents with `Disallow: /`. Fiscal cyclicality (Jiang 2022) is a slow cross-section
+  (Hong and Yogo 2012) is probably W22's channel, and the CFTC's main web host now refuses AI
+  agents (the held files stay usable). Fiscal cyclicality (Jiang 2022) is a slow cross-section
   of 16 countries.
 - **Commodities: nothing new with open data.** Every commodity predictor I found is carry,
   momentum, hedging pressure, storage, the cycle (W36, W38), inflation (W24, W60), weather (W19,
@@ -119,7 +119,7 @@ print out, photocopy or redistribute any BIS Material for non-commercial purpose
 | 3 | `us-fiscal-fx` | **Reserve-asset fiscal channel**: when the US fiscal position weakens, the supply of reserve assets falls, intermediaries' reserve constraints tighten and global risk premia shift; a stronger US fiscal condition predicts a higher dollar excess return. Not W57 (current account, not the budget), not W69 / W91 (bond supply and maturity as a term-premium channel); nearest W99 (intermediaries' safe-asset holdings, dead). The lead rules | Jiang, "US fiscal cycle and the dollar", JME 124, 2021, 91-106: a stronger US fiscal condition predicts higher next-year dollar excess returns against foreign currencies, more so against high-dollar-beta currencies. **A stronger foreign fiscal condition has no such power** (EconPapers abstract, fetched 2026-12-09). **b > 0** | US federal surplus / GDP: JST revenue minus expenditure, or US Treasury fiscal data (keyless, already used by an earlier lane). Dollar excess return against an equal-weight JST basket. The reserve currency differs by era (sterling before 1914, the dollar after 1945): the card fixes the issuer and years. As known: fiscal-year accounts are known within months; t against t+1 | about 75 dollar-years 1946-2020 (pegged to 1971); one series; **30 (15-60)** | 0.007 / 0.046 / 0.25 (0.017-0.15) | F1 (b): a premium shift through intermediaries' constraints. F2 passes with controls (revenue follows the cycle and asset prices; control for own past dollar returns) | One series; the floating years are largely Jiang's sample. **His own result contradicts a country panel** (foreign fiscal does not predict), so no cross-country widening is allowed. A cleaner negative at best |
 | 4 | `infl-experience-bonds` | **Experience-based inflation beliefs**: people weight the inflation of their own lifetimes; when experienced inflation is high, expected inflation and yields are too high, and long bonds later earn more. Not W60 (inflation memory: the Hurst persistence of inflation itself), not W24 (inflation uncertainty premium). Nearest W114 (sentiment: a belief error). The lead rules | Malmendier and Nagel, "Learning from inflation experiences", QJE 131(1), 2016, 53-87: experience-based expectations help predict survey forecast errors and the excess returns of long nominal bonds [search snippet; the bond regression's sign and form not seen]. **b > 0** (assumed from the reading: high experienced inflation, high later excess bond return) | **JST** CPI for the dose; bond total return minus bill rate for the outcome, 17 countries. Dose: experience-weighted past inflation with MN's weights for a representative cohort, fixed on the card (no yield in the dose). CPI from 1870 allows full lifetime windows only from about 1920. As known: CPI of t is known in t+1 | about 1,400 country-years 1920-2020 (wars excluded); **40 (20-80)**: a lifetime average is very smooth (acf above 0.95) | 0.010 / 0.074 / 0.39 (0.025-0.24) | **F1 (b) fails as written**: a belief error, not a premium (wide-62's S7 filtered inflation illusion on F1). Needs the lead's ruling, as W112 / W114 got. F2 passes outright: CPI is not the bond's price | Slow dose, few independent swings. Ideas-hunt-4 rejected investor experience for equities on F2 (past returns); here the dose is past inflation, so only F1 is at issue |
 | 5 | `fiscal-cyclicality-fx` | **Fiscal-risk exposure of currencies**: currencies are priced like claims on government surpluses; countries whose surpluses load more on a common fiscal factor have higher interest rates and higher currency returns. Not rank 3's channel (exposure to a common fiscal factor, not reserve supply); not `ts-carry` if the interest leg is controlled. The lead rules | Jiang, "Fiscal cyclicality and currency risk premia", RFS 35(3), 2022, 1527-1552: higher surplus loading, higher interest rates and currency returns, in developed countries [search snippet]. **b > 0** | **JST** revenue minus expenditure over GDP, 16 countries; loading on the cross-country mean surplus over a trailing 20-year window; currency excess returns as rank 1 | about 1,500 currency-years; **20 (10-40)**: a rolling 20-year loading barely moves | 0.005 / 0.025 / 0.13 (0.010-0.074) | F1 (b): a premium. F2 passes with controls (surpluses follow the cycle) | Very slow characteristic; mostly explains the carry cross-section, so after the interest control little may be left. Cleaner negative at best |
-| 6 | `oi-growth` | **Open-interest signal**: with limited risk-absorption capacity in futures markets, expected growth raises hedging demand and open interest; open interest growth then predicts commodity returns (+) and bond returns (-). **Probably W22's channel** (hedging pressure in futures markets, dead; W85-W88 positioning gates under it or near it). The lead rules | Hong and Yogo, "What does futures market interest tell us about the macroeconomy and asset prices?", JFE 105(3), 2012, 473-490: commodity open-interest movements predict commodity returns, bond returns and the short rate, beyond known predictors [search snippet]. **b > 0** (commodities), **b < 0** (bonds) | Futures open interest from the **CFTC legacy Commitments of Traders** files already held in the shared cache (1986-2025; public domain). **New**: www.cftc.gov's robots.txt now names ClaudeBot, anthropic-ai and Claude-Web with `Disallow: /` (Tier 1; saved copy 2026-12-09); the separate open-data host allows generic agents (crawl delay 1). No new fetch; whether held files stay usable is a CoS call. Outcomes: Pink Sheet monthly commodity price index change (a spot proxy; futures excess returns are not open) and US Treasury excess returns from Board yields | about 200 months unseen (2009-2025; the paper's sample ends about 2008 [memory]); one aggregate series, 12-month growth acf about 0.9; **20 (10-40)** | 0.005 / 0.025 / 0.13 (0.010-0.074) | F1: an information signal (needs the information-class waiver) or W22's premium. F2 passes with controls (open interest follows prices) | Counting (W22, dead, re-test rule). Spot prices instead of futures returns. Tier-1 host for any new file |
+| 6 | `oi-growth` | **Open-interest signal**: with limited risk-absorption capacity in futures markets, expected growth raises hedging demand and open interest; open interest growth then predicts commodity returns (+) and bond returns (-). **Probably W22's channel** (hedging pressure in futures markets, dead; W85-W88 positioning gates under it or near it). The lead rules | Hong and Yogo, "What does futures market interest tell us about the macroeconomy and asset prices?", JFE 105(3), 2012, 473-490: commodity open-interest movements predict commodity returns, bond returns and the short rate, beyond known predictors [search snippet]. **b > 0** (commodities), **b < 0** (bonds) | Futures open interest from the **CFTC legacy Commitments of Traders** files already held in the shared cache (1986-2025; public domain). **New**: www.cftc.gov refuses AI agents since about 2026-12-09 (see "The CFTC host" below); the held copy stays usable (CoS 08:14 UTC). No new fetch. Outcomes: Pink Sheet monthly commodity price index change (a spot proxy; futures excess returns are not open) and US Treasury excess returns from Board yields | about 200 months unseen (2009-2025; the paper's sample ends about 2008 [memory]); one aggregate series, 12-month growth acf about 0.9; **20 (10-40)** | 0.005 / 0.025 / 0.13 (0.010-0.074) | F1: an information signal (needs the information-class waiver) or W22's premium. F2 passes with controls (open interest follows prices) | Counting (W22, dead, re-test rule). Spot prices instead of futures returns. New files only through the public-reporting host after its terms are read |
 
 Rank 1 comes first: the only candidate with power above 0.3 at IR 0.30, a premium channel, a
 non-price dose and a built-in replication sample (rank 2). It stands or falls with the counting
@@ -170,8 +170,8 @@ card, with rule (b) power at IR 0.15 and 0.30 shown before any number.
 | Credit booms for bonds | W51 |
 | Banking crises and risk premia in bonds and currencies (Muir 2017) | `crisis-premium-xc` already sketched (ideas-triage-3 rank 6); a bond or currency leg is +1 gate under it, not new |
 | Top income share and real rates (Mian, Straub and Sufi 2021) | No signed return claim; would sit under ideas-hunt-4's `top-share-xc` |
-| External sovereign bonds since 1815 (Meyer, Reinhart and Trebesch 2022) | No non-price predictability claim (spreads are prices, F2; debt is W69). The data set's terms are not checked: a data lead only (private lane file) |
-| Long commodity price panels (Jacks 2019; Harvey, Kellard, Madsen and Wohar 2010) | No non-price signed claim that is not one of the above; data terms not checked (private lane file) |
+| External sovereign bonds since 1815 (Meyer, Reinhart and Trebesch 2022) | No non-price predictability claim (spreads are prices, F2; debt is W69). Data set: licence not yet ruled; a data lead only (private lane file) |
+| Long commodity price panels (Jacks 2019; Harvey, Kellard, Madsen and Wohar 2010) | No non-price signed claim that is not one of the above; data: licence not yet ruled (private lane file) |
 | US fiscal condition, cross-country version | Contradicted by Jiang (2021) himself (rank 3) |
 
 ## Browser and hand items for the CoS
@@ -180,7 +180,7 @@ None of these was fetched by this lane.
 
 | Item | Host status | Why |
 |---|---|---|
-| **CFTC main host is now Tier 1** | www.cftc.gov robots.txt (saved copy 2026-12-09, Cloudflare-managed) names ClaudeBot, anthropic-ai and Claude-Web with `Disallow: /`, plus a content signal `ai-train=no, use=reference`. Earlier lanes fetched the legacy and disaggregated Commitments of Traders files by script (`data-wide-1.md`, `data-wide-3.md`). The open-data host (publicreporting) has only generic rules, crawl delay 1; its terms are not read | **CoS rules**: do the held files (W22, W85-W88, info-1 inputs) stay usable as held; is the open-data host a separate, allowed host. No agent fetch from www.cftc.gov until then |
+| **CFTC main host refuses AI agents** | See "The CFTC host" below | Ruled by the CoS (08:14 UTC): Tier 1; refreshes by the owner's hand only |
 | Colacito, Riddiough and Sarno working paper: the 27 economies, years, gap filter and horizon | Hosts in the private lane file (robots not checked). The journal version is behind a paywall | Rank 1's seen / unseen split |
 | Jiang (2021) full text: sample years, fiscal measure | Journal paywall; working-paper host in the private lane file (not checked) | Rank 3's seen years |
 | Malmendier and Nagel (2016): the bond regression (sign, weights, horizon) | Journal paywall; working-paper copies in the private lane file (not checked) | Rank 4's sign |
@@ -188,6 +188,24 @@ None of these was fetched by this lane.
 
 BIS (ranks 1-2) needs no browser: open terms, data.bis.org robots allow all. JST and the Pink
 Sheet are on disk.
+
+## The CFTC host
+
+- **www.cftc.gov refuses AI agents since about 2026-12-09.** This lane's saved copy of its
+  robots.txt (2026-12-09 07:57 UTC) disallows the whole site for Claude agents. As far as the
+  records tell, the change came after 2026-12-08 00:35 UTC: `data-wide-3` read robots.txt first
+  on every host and then fetched the disaggregated files from that host at 00:35-00:36 UTC; its
+  copy of robots.txt was not saved, so the exact date of the change is not known.
+- **Earlier fetches predate our reading of the new file**: the legacy and financial-futures
+  zips (`<cache>/cftc/`, file dates 2026-11-13, no manifest) and the disaggregated zips
+  (`<cache>/data-wide-3/cftc/2026-12-08/`, manifest times 2026-12-08 00:35-00:36 UTC, data
+  through 2026-12-01).
+- **CoS ruling (2026-12-09 08:14 UTC)**: the host is Tier 1; no agent, script or browser agent
+  touches it again; refreshes by the owner's hand only. **The held copy stays fully usable**, for
+  reproduction and new tests (public-domain US government files; the source stays open and
+  named). Cards using it state the data end date (held copy frozen as above). New fetches go
+  through the separate public-reporting host (publicreporting.cftc.gov) only after a lane has read
+  its terms and found nothing against automated use, honouring its crawl delay.
 
 ## Inputs read
 
@@ -201,3 +219,25 @@ ranked papers and for long-run bond and commodity predictability; one page fetch
 EconPapers abstract of Jiang 2021).
 
 Counts unchanged by this lane. One `note` row in `tries.md` (no try, no gate).
+
+## Lead's ruling, 2026-12-09
+
+- **Rank 1 `cycle-fx-xc`: a NEW mechanism, the business-cycle currency premium** (relative output
+  gap -> later currency excess return, a cross-sectional compensation for exposure to the global
+  business cycle). It is not W36's mechanism (output gap -> equity returns, counter-cyclical).
+  Counted only when it is first gated; no count changes now.
+- **PARKED**: power 0.44 at IR 0.30 rests on an assumed N_eff, and the JST exchange-rate
+  averaging doubt (`wide-37.md`) is open. It is reopened only with a design whose power at IR
+  0.30 is at least 0.70, stated with a measured N_eff (counts and dose autocorrelation only)
+  before any outcome number.
+- **Rank 2 `cycle-fx-modern`: PARKED** with rank 1, as its replication leg only (power 0.090 at
+  IR 0.30 alone).
+- **Rank 3 `us-fiscal-fx`: DROPPED**: one series, power 0.046 at IR 0.30, and the author's own
+  result rules out a country panel; a cleaner negative at best.
+- **Rank 4 `infl-experience-bonds`: DROPPED**: fails F1 as written (a belief error, not a
+  premium) and its dose is very smooth (power 0.074 at IR 0.30).
+- **Rank 5 `fiscal-cyclicality-fx`: DROPPED**: power 0.025 at IR 0.30, a nearly constant
+  characteristic that mostly restates carry.
+- **Rank 6 `oi-growth`: DROPPED**: probably W22's channel (dead, re-test rule) and power 0.025
+  at IR 0.30. The held CFTC files stay usable (CoS 08:14 UTC); that does not change the call.
+- Counts unchanged.

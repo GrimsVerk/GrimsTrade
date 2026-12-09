@@ -852,10 +852,12 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   Riddiough and Sarno 2020; JST 16 currencies x relative output gap, power 0.44 at IR 0.30 at an assumed N_eff), with `cycle-fx-modern`
   (BIS + Dallas Fed real-time vintages) as its replication leg. Ranks 3-6 weak (us-fiscal-fx, infl-experience-bonds, fiscal-cyclicality-fx,
   oi-growth). Commodities: nothing new with open data. Counts unchanged.
-  - For the lead: counting call on `cycle-fx-xc` first (new, or W36's output-gap premium; under W36 the re-test guard cannot pass at 0.44).
-    Step 1 of a card lane: check whether JST exchange rates are annual averages (wide-37) against BIS month-end rates, from counts only.
-  - For the CoS: www.cftc.gov robots.txt now names ClaudeBot, anthropic-ai and Claude-Web with Disallow / (Tier 1): rule on the held
-    Commitments of Traders files and on the open-data host. Paper copies for ranks 1, 3, 4 (hosts in the private lane file).
+  - Lead's ruling 2026-12-09: `cycle-fx-xc` is a NEW mechanism (business-cycle currency premium, not W36's) but PARKED (0.44 power at
+    IR 0.30 on an assumed N_eff; exchange-rate averaging doubt). Reopened only with a design whose power at IR 0.30 is at least 0.70,
+    stated with a measured N_eff before any outcome. `cycle-fx-modern` parked with it; ranks 3-6 dropped.
+  - CFTC (CoS 08:14 UTC): www.cftc.gov refuses AI agents since about 2026-12-09 (Tier 1, owner's hand only); held files stay usable;
+    new fetches via publicreporting.cftc.gov after a lane reads its terms. For the CoS: paper copies for ranks 1, 3, 4 (hosts in the
+    private lane file).
 - DONE demography-xc-1 (branch demography-xc-1; `research/demography-xc-1.md`): stopped at step 1, no statistic.
   The MY ratio (40-49 / 20-29) is a new mechanism by the count (never gated) and UN WPP data pass (CC BY 3.0 IGO,
   vintages from 1992, revisions small), but power at IR 0.3 is 0.03-0.08 (dose acf 0.93-0.97, N_eff 17-41 vs 180
