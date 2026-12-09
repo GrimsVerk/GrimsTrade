@@ -283,7 +283,7 @@ listed under "Still open".
   Beige Book failed too (W124, #497). Daily newspaper pessimism (a fixed negative-word share of
   financial articles, word counts only) before the next session's US market passed kill-only on
   1927-1936 (W123, #495) and failed on 1936-1963 (R123, #504): dead. Low power is the honest caveat for the daily FOMC designs (#418).
-- **Borrowed ideas: 148 mechanisms counted, 30 tested by a strategy, none passed; 128 gates,
+- **Borrowed ideas: 148 mechanisms counted, 30 tested by a strategy, none passed; 130 gates,
   ten kill-only passes, all ten killed by their own replication** (many gates can only kill an idea, never
   pass one, by design: few independent episodes; #124). The passes: W32 `drought-inflation` (t
   -3.71, rank 1 of 41 on TLT 2002-2025; its replication R32 on the 10-year yield 1962-2002 t
@@ -311,18 +311,22 @@ listed under "Still open".
   15 (#491); and W123 `news-pessimism-day` (daily newspaper pessimism before the next session's
   US market, 1927-1936: NW t -2.11, rank 2 of 41; #495); R123 on 1936-1963 t +0.07, rank 24
   (#504). The first seven passes, each at a rank p near 0.024, and W123 at rank 2 (rank p near
-  0.05) are about what chance gives in 128 gates; W114 and W117 were one signal; replication
+  0.05) are about what chance gives in 130 gates; W114 and W117 were one signal; replication
   caught every one.
   **Most gates could see only large effects** (gate-power-2, #489, descriptive, post hoc): of 83
   gates re-run with planted effects, the median had 46% power at a partial R^2 of 1% (an upper
   bound), and 33 stayed below 80% even at 4%. On an information-ratio scale (post hoc) the
   median gate had about 20% power at a realistic live IR of 0.15 and 38% at the in-sample paper
-  size of 0.30. So the record is good evidence against large effects and weak evidence against
+  size of 0.30. gate-power-3 (#518) added 20 more gates, no stronger (median 36% at r 1%; all
+  103 rows 42%); for those 20, about 8.4 passes were expected if each had a true effect of r 1%
+  and about 1.5 with none; 3 passed kill-only and all 3 were killed (post hoc, rough). So the record is good evidence against large effects and weak evidence against
   small ones; the reading "rules out large, not small" is post hoc (the card's fixed reading is
   the r classes). **Re-test rule for a dead mechanism** (lead's rule after ideas-triage-3, #510,
   confirmed by the CoS): only if the card shows, computed and pushed before any outcome, power
   at IR 0.30 of at least 0.70 and at least twice its best earlier gate's; +1 gate in N whatever
-  it finds; a pass is only kill-only and needs its own replication. W73 re-measured years that W71's shown cell had already seen (post hoc lean in
+  it finds; a pass is only kill-only and needs its own replication. Used twice so far, both
+  fail: W125 (#512, W48's mechanism, t -1.31) and W126 (#515, `fed-hiking`'s mechanism, t -2.07,
+  missed narrowly; its guard passed only on the month-demeaned dose). W73 re-measured years that W71's shown cell had already seen (post hoc lean in
   1984-2016), and under its own design the full rule passes falsely only 1.6-2.1% of the time
   (#317). W32 ranks 1 in every placebo family;
   W36 would have failed a phase-surrogate family (rank 3); #207's proposed surrogate rule (not
@@ -425,7 +429,16 @@ listed under "Still open".
   fails (J3) about 0.51-0.57% (was 0.79-0.93%). Almost all of the move comes from W121 (18
   countries, 47 years) and R111 (19 countries, monthly), each with about 85% power at r 1%; no
   single gate carries the IR readings (leave one out). No kill-only pass remains in the equity
-  family. A common IR is gross, in sample, and gives
+  family. **Update (tally-9, #519, 2026-12-09; post hoc throughout, the chained bound
+  included):** W125 enters the equity family and a check across calendars binds three more pairs
+  (R111-W115, W121-W56, R117-R106). **The equity IR is about 0.22 (0.224), with tally-5's
+  additions about 0.21 (0.213)**; the equity common r without W41 on one yearly scale
+  (horizon-matched) about 0.33-0.47% (links ignored / bounded), J3 about 0.41-0.58%; bond
+  unchanged. The upper ends are loose by construction (the Frechet chain drops the linked gates'
+  independent information); a joint simulation is running (#529). **Per market (per-market-ir-1,
+  #527, 2026-12-09): about 0.08-0.09 per market, no cross-market breadth, beside the pooled about
+  0.22 / 0.21; per market the IR and the horizon-matched r agree within each gate's k of about
+  1.3 (post hoc reading).** A common IR is gross, in sample, and gives
   long-sample gates more weight (W39's 88 years make it the largest contributor). On how few markets the true t's rest (#293, #298, descriptive): no 1-3
   market drop halves W53's true t; 11 of the other 13 panel t's are halved by some single or
   pair drop, and against matched null fits that is ordinary in 6 of 7 gates; W38 is "more concentrated" by
@@ -521,7 +534,8 @@ listed under "Still open".
   outside the US, #475, W83's mechanism), W120 `fed-record-tone` (#478, W105's mechanism) and
   W121 `partisan-xc` (#493, new), W122 `tankan-xc` (#492, W114's mechanism), R114 (#480) and
   W124 `beige-book-tone` (#497, new); that night W123 `news-pessimism-day` (#495, new) with R123
-  (#504);
+  (#504); 2026-12-09 W125 `invest-rate-xc` (#512, W48's mechanism) and W126 `policy-rate-xc`
+  (#515, `fed-hiking`'s mechanism), the first two re-tests under the re-test rule;
   each counting by
   the lead's call and reversible by the owner, and R64 (#350, W64's skip-year cell on eight
   emerging markets, run after W64's fail; not confirmed); all
@@ -532,8 +546,9 @@ listed under "Still open".
   Every gate is listed in [`gate-null.md`](gate-null.md). A mechanism enters the count once it
   gets a gate or a strategy test; descriptive re-scores and listed-only ideas do not (#191), and
   #197 counts as part of the century style book's mechanism. Family bar for the next strategy
-  test: p < 0.10 / 148 = 0.00068 (`gate-null.md`: "Count after summary-31", recounted with
-  `research/lib/ledgerconsistency1.py`, #466, #506; it supersedes "Count after summary-30",
+  test: p < 0.10 / 148 = 0.00068 (`gate-null.md`: "Count after summary-32", recounted with
+  `research/lib/ledgerconsistency1.py`, #466, #506; it supersedes "Count after W126", "Count
+  after W125", "Count after summary-31", "Count after summary-30",
   "Current counts (recount-1)", #429, and "Count after R111", #428).
   The bsv-bar-1 strategy test added one mechanism (betting against beta, BAB, #416), the 30th
   tested by a strategy. wide-57 (#370) closed one direction: methods from other sciences
@@ -541,6 +556,116 @@ listed under "Still open".
   already has a record). New candidates must pass two filters first: not announced, not driven by price (#109).
   Two literature surveys listed 11 more each (#177, #201); survey-8's only two testable ones
   became W38 and W39.
+
+## Verdicts of 2026-12-09 (desktop lead, early morning, #511-#521)
+
+In plain words: two old ideas were tested again and died. Countries that invest a larger share
+of their output than in their own previous decade had slightly lower stock returns the next year
+(16 countries, 1880-2020), but far too weakly to pass (W125). Markets did earn a little less in
+the month after their central bank had been raising rates (57 markets, 1996-2025), and that one
+missed the gate only narrowly (W126). They were the first two tests allowed under the rule for
+re-testing a dead idea, and each counts as one more gate. Two other candidates were
+stopped before any number because they could not have seen a realistic effect. The family tally
+took W125 in and checked how the gates' calendars overlap; the equity effect that the run of
+fails still allows stays about 0.22 in information-ratio terms (a post hoc reading). A search for
+new ideas found two with real power on long open panels; both are at step 1. The daily runner is
+healthy.
+
+The desktop lead merged eleven PRs after summary-31 (#513): #511, #512 and #515-#521 (#514 was
+folded by summary-31; its record row is added to the index here). **Counts, recounted with
+`research/lib/ledgerconsistency1.py` in "Count after summary-32" (`gate-null.md`): 148
+mechanisms, 30 tested by a strategy, none passed; 130 gates; ten kill-only passes, all ten killed
+by their replications; family bar p < 0.10 / 148 = 0.00068 (mechanism-bar z 3.20).** W125 is
+under W48's mechanism and W126 under `fed-hiking`'s (lead's calls), so the mechanism count and
+the bar do not move. **Pick bar
+unchanged: N 1,761, N_eff 798, z 4.84** (register re-run by summary-32: 5,876 distinct tries).
+W119 (`fraud-revelation`, #477) is still open, not counted.
+
+### Gates (W125 and W126 fail; the first two re-tests of dead mechanisms)
+
+- **invest-rate-xc-1 (#512): W125 `invest-rate-xc` fails; W48's mechanism stays dead.**
+  Cochrane's (1991) investment-return link on 16 JST countries, 1,585 country-years, outcome
+  years 1880-2020: investment over GDP against its own trailing ten years, before the next full
+  year's equity excess return, net of year effects, country effects and past returns. The sign is
+  the predicted one (b < 0, in 14 of 16 countries alone and in both halves), but small: DK t
+  -1.31, rank 5 of 41 earlier-dose calendars, 17th percentile of the shared-phase null. The card
+  showed the re-test rule's power guard before any number (analytic 0.83 at IR 0.30 against W48's
+  best earlier gate, 18.8%). +1 gate under W48's mechanism, no new mechanism (lead's call).
+- **policy-rate-xc-1 (#515): W126 `policy-rate-xc` fails, narrowly; `fed-hiking`'s mechanism
+  stays dead.** BIS policy rates for 57 JKP markets, 1996-2025: a market whose central bank had
+  raised its rate by more than 0.25 points over six months earned less the next month (b -0.345%
+  a month, DK t -2.07, rank 2 of 41 earlier-dose calendars), but the shared-phase joint null's
+  95% abs t is 2.14 (percentile 2.8), so the #284 condition is missed; the paper's own dose (last
+  change a cut) gives nothing (t +0.53). +1 gate under `fed-hiking`'s mechanism (a
+  strategy-tested mechanism with no earlier W gate), no new mechanism (lead's call). Caveat: the
+  power guard passed only on the month-demeaned dose (0.759 at IR 0.30 against 0.162); on the
+  raw dose it would have failed (0.24 / 0.53), because rate cycles move together across
+  countries, so the test is a country-relative reading.
+
+### Stopped at step 1 (no statistic, no card, no gate)
+
+- **demography-xc-1 (#516):** the middle-aged / young ratio (Favero, Gozluklu and Tamoni 2011)
+  would be a new mechanism and the UN population data pass the source and dating tests (CC BY 3.0
+  IGO, editions from 1992, revisions small), but the dose is so persistent that a 16-country
+  panel has 3-8% power at IR 0.30 (N_eff 17-41, 180 needed); wide-20 had also filtered it on F1,
+  and the F1 waiver is not retroactive. For the lead: drop it unless a longer open age panel turns
+  up.
+- **ideas-hunt-4 (#521), a reading lane: two mechanisms look new and have real power on long open
+  panels**, both now at **step 1 (running)**: `top-share-xc`, a rising top 1% income share before
+  lower equity premia (Toda and Walsh 2020; about 14 countries from about 1910, power about 0.58
+  at IR 0.30; source licence open (WID, CoS 2026-12-09); step 1 since merged as #532, after this
+  summary's range: a new mechanism by the lead's ruling, no card until the paper's panel is known), and `turnover-xc`, high
+  aggregate turnover before low returns (Jones 2002; World Bank GFDD, CC BY 4.0, about 45 markets
+  1988-2021, power about 0.49; published counter-evidence in emerging markets; #523). A weak long
+  US turnover series was at step 1 too (#524, merged after this summary's range: stopped, no open
+  US turnover ratio before 1975). Counting calls (new mechanism or an old one's) are
+  the lead's; about thirty other ideas were rejected with reasons.
+
+### Methods (descriptive, post hoc; nothing re-scored)
+
+- **tally-9 (#519): W125 joins the equity family; the cross-calendar check loosens the bounds;
+  the headline stays.** Post hoc throughout. **The like-for-like headline, the equity IR, is about
+  0.22 (0.224), with tally-5's additions about 0.21 (0.213)** (tally-8: 0.22 / 0.19; the change
+  comes from W125 entering and from the cross-calendar bounds, the chained bound included). Beside
+  it, for comparison: the equity common r without W41 **on one yearly scale (horizon-matched)
+  about 0.33-0.47%** (0.33% with the cross-calendar links ignored, 0.47% with them bounded;
+  tally-8: 0.35% per period, 0.39% on the yearly scale); tally-2's eight with the one-year panel
+  fails (J3) about 0.41-0.58% (same two ends). Bond unchanged (about 1.7%, IR 0.38 / 0.40). W125
+  reproduces (gap 4e-14) and has 76.5% power at r 1%; check E across calendars binds three pairs
+  tally-8 did not check (R111-W115, W121-W56, R117-R106), and the Frechet chain then discards
+  their independent information, so the upper ends are loose by construction. The horizon map
+  assumes the PS plant; the common r is a forecasting yardstick and the IR a trading one, so they
+  need not agree. Joint simulation in place of the chain (#529), a per-market IR (#527) and an
+  R114 adapter (#528) are running.
+- **gate-power-3 (#518): the 20 gates gate-power-2 could not re-run are no stronger** (median 36%
+  power at r 1%; all 103 rows 42%; 4 realistic, 7 moderate, 9 large only, and two of the four
+  realistic ones are daily rows where a small R^2 is a huge effect). Several rule (a) rows are
+  oversized (W64 28.7% false passes at r 0), so their power is overstated. **R106**, the gate the
+  re-test rule leaned on for trilemma-shock-xc-1, has 51.6% at r 1%, post hoc about 71% at IR 0.30
+  (simulated, an upper bound) against the analytic 0.89; either way it is W106's best earlier gate
+  and the call stands. If all 20 gates had a true effect of r 1%, about 8.4 would have passed
+  their own gate; with no effect about 1.5; observed 3 (W114, W117, W123), all killed by their
+  replications, nearer no effect (a rough comparison: the gates' own rules are not the simulated
+  one). Which power number a guard should cite is open for the lead.
+
+### Runner, records and tools (counts unchanged)
+
+- **runner-health-1 (#520): the daily runner is healthy**: 27 of 27 scheduled runs since
+  2026-11-12 succeeded (start delay median 5.2 h, longest 23.2 h); the paper trail's last commits
+  pass `check_record`; the record holds a post-run checklist and revert commands for #502. The
+  2026-12-08 slot then started 2026-12-09 06:55 UTC and passed.
+- **data-paths-2 (#511):** every research lib that read the gitignored `research/data/` now reads
+  through the harness loaders (19 libs; outputs byte-identical); the P0 held manifest covers the
+  eleven in-place folders (232 files, 146 MB); a guard test freezes the rest. Follow-ups: #530.
+- **fix-redact-test-clock (#517):** two runner tests pinned to a fixed commit time (they failed on
+  the real clock after 04:00 UTC); test-only.
+
+### Lessons
+
+- **A re-test under the power guard buys a fair test, not a pass** (W125: guard 0.83, t -1.31;
+  W126: guard 0.76, t -2.07, missed narrowly).
+- **A tally bound that chains linked gates is loose by construction** (tally-9): a joint
+  simulation, not a Frechet chain, is the way to tighten it.
 
 ## Verdicts of 2026-12-09 (desktop lead, night, #485-#510)
 
@@ -2607,12 +2732,13 @@ live code versions (#166).
 
 ## Still open or running
 
-- Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs have started
-  3.5-19 h late): the 2026-12-07 slot started 2026-12-08 07:48 UTC and passed, as did every
-  scheduled run before it.
-- Open at the time of writing (2026-12-09, after #514): this summary (summary-31, #513); gates
-  W119 `fraud-revelation` (#477) and `invest-rate-xc-1` (#512); engineering #467, #483, #499,
-  #502, #507 and #511. #337-#510 and #514 are merged and folded, except
+- Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
+  5.2 h, longest 23.2 h, runner-health-1, #520): the 2026-12-08 slot started 2026-12-09 06:55 UTC
+  and passed, as did every scheduled run before it.
+- Open at the time of writing (2026-12-09, after #515): this summary (summary-32, #526); gate
+  W119 `fraud-revelation` (#477); step-1 lane `turnover-xc-1` (#523) (`top-share-xc-1`'s and
+  `turnover-us-long-1`'s step 1 merged as #532 and #524, after this summary's range); tally and yardstick lanes #527, #528 and #529; CI health
+  #525; engineering #467, #483, #499, #502, #507, #522 and #530. #337-#521 are merged and folded, except
   #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
   #439, #445, #465 and #508 are folded).
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
@@ -2656,8 +2782,16 @@ live code versions (#166).
   horizon-matched common r, a cross-calendar check E and an R114 adapter that re-scales per
   calendar (tally-8); adapters for the 19 own-statistic gates and the two-way W64 / R64, and a
   card line stating power at IR 0.15 and 0.30 (gate-power-2); browser items for an open gold
-  series and an issuer's terms (etf-open-alternatives-1). Done or dropped this run: R123 (W123
-  dead), the catch-up tally (tally-8); the
+  series and an issuer's terms (etf-open-alternatives-1); added by summary-32: adapters on the
+  row builders of W121 / W125 and W115, the 15 early own-statistic gates and rule (d) for W123 /
+  R123 (gate-power-3); whether a re-test guard states the simulated power beside the analytic
+  one (gate-power-3, the lead's call); the lead's F1 call on `demography-xc` (drop unless a
+  longer open age panel turns up); the counting call for `turnover-xc` (`top-share-xc`: new, lead's ruling in #532)
+  and the remaining source rulings (ideas-hunt-4; WID ruled open by the CoS 2026-12-09); 86 downloaded files kept only in old lane worktrees, to be held
+  or the worktrees kept (data-paths-2); the post-run checklist before #502 (runner-health-1).
+  Done or dropped this run: W125 and W126 (both dead), the horizon map, W125's entry and check E
+  across calendars (tally-9), gate-power-2's missing rows (gate-power-3), `demography-xc`
+  (stopped at step 1), R123 (W123 dead), the catch-up tally (tally-8); the
   joint-resampling null for the P1 bonds (#456), W100's H.8 cell (#454), the EC confidence
   gate (#461), the TANKAN fetch (#463), the Record of Policy Actions calendar (#460), the Lisbon
   coverage audit (parked, #450), `jkp-bar-1` (#458); R99 (W99
@@ -2667,6 +2801,9 @@ live code versions (#166).
   (#403), the tradable trend-plus-styles follow-up (dropped, #424), the German momentum sketch
   (parked, #437). The desktop lead runs the lanes (`next-steps.md`, "Desktop lead 2026-12-07");
   CI's limit is 30 minutes since #346.
+- CFTC data (CoS 2026-12-09): the agency's main host is Tier 1 (no agent, script or browser
+  agent; refreshes by hand only); held CFTC files stay fully usable and the source stays open;
+  cards using them state the data end date.
 - Leads still open: none from the halving family. The halving window's one forward score
   (#137) is spent (halving-score-1, #397): not contradicted, one episode, kill-only; `halving`
   stays failed on train, next unseen window about 2029-10. Parked, not dead: `ecy-trend`
