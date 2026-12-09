@@ -67,3 +67,17 @@ column label's two research keys sit in frozen rows: stage 3).
 - CoS: drop the 55 `[guard.existing]` line entries (hand-back list).
 - Stage 3 (#538): the idea key in `research/ideas.md`, the `moments.jsonl` row and the register
   rows; then the rest of the note.
+
+## 5. Notes
+
+- **2026-12-09 (review-nits-1): the credit folder fails clearly without the registry.** Without
+  the private registry (or without an id for the series in it) `snaps.p8_id` hands back the
+  public key, so `CREDIT_DIR` silently became a wrong path with a space in it. The constant is
+  now a function, `wide49_fetch.credit_dir()`, that raises `privdata.PrivateDataError` with a
+  message naming only the missing registry entry; readers `wide49.repro` and `shiftwave1.load`
+  call it. Test `tests/test_wide49.py::test_credit_dir_fails_clearly_without_the_private_registry`.
+  Checked under `research/lib/p8audit.py` (exit 0, no data file opened): with the registry the
+  function gives exactly the path the old constant gave. Outputs not re-run: `wide49.py` and
+  `shiftwave1.py` read the cloud run's French factor files of 2026-12-07, which are not in the
+  desktop cache (the re-run stops on the first missing French file, before any P8 read); the
+  change leaves the resolved path identical, so no committed number can move.
