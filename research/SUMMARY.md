@@ -2897,13 +2897,18 @@ live code versions (#166).
 
 - Daily run (`.github/workflows/daily.yml`, cron 22:30 UTC; scheduled runs start late, median
   5.2 h, longest 23.2 h, runner-health-1, #520): the 2026-12-08 slot started 2026-12-09 06:55 UTC
-  and passed, as did every scheduled run before it.
-- Open at the time of writing (2026-12-09, after #515): this summary (summary-32, #526); gate
-  W119 `fraud-revelation` (#477); step-1 lane `turnover-xc-1` (#523) (`top-share-xc-1`'s and
-  `turnover-us-long-1`'s step 1 merged as #532 and #524, after this summary's range); tally and yardstick lanes #527, #528 and #529; CI health
-  #525; engineering #467, #483, #499, #502, #507, #522 and #530. #337-#521 are merged and folded, except
-  #398, #427, #435, #442, #464 and #503 (closed unmerged; their one-commit copies #430, #444,
-  #439, #445, #465 and #508 are folded).
+  and passed, as did every scheduled run before it. The 2026-12-09 slot is the first with #502
+  and #507 merged (private mode off); its post-run checklist is in runner-health-1.
+- Open at the time of writing (2026-12-09, after #556): this summary (summary-33, #563); gate
+  W119 `fraud-revelation` (#477); the joint re-pairing tally (tally-12-joint, #553, which will
+  change the pooled equity tally wording); step-1 lanes `carbon-xc-1` (#557), `country-risk-xc-1`
+  (#560) and `tax-wedge-xc-1` (#562) and ideas-hunt-8 (#559); held power rows rebuilt from open
+  routes (held-rows-rebuild-1, #561); custody notes (#564); engineering #522 (runner output names
+  no private source), #538 (register redaction stage 3), #552 (visible-bars bisect) and #558
+  (open audit for P0, P2 and key files). #337-#556 are merged and folded, except #398, #427,
+  #435, #442, #464, #503, #529, #539 and #540 (closed unmerged; the one-commit copies #430, #444,
+  #439, #445, #465, #508 and #546 are folded; #529's and #539's numbers are withdrawn or were
+  never merged) and the open PRs above.
 - Queued follow-ups: a comment or test in `own_vol.py` on `plan()`'s replay behaviour, a
   design size check for W84's short earlier-dose family (wide-52), W87's family-width note
   (wide-53), surrogate sizing for step-shaped order-statistic doses (wide-57), a joint draw that
@@ -2951,8 +2956,23 @@ live code versions (#166).
   one (gate-power-3, the lead's call); the lead's F1 call on `demography-xc` (drop unless a
   longer open age panel turns up); the counting call for `turnover-xc` (`top-share-xc`: new, lead's ruling in #532)
   and the remaining source rulings (ideas-hunt-4; WID ruled open by the CoS 2026-12-09); 86 downloaded files kept only in old lane worktrees, to be held
-  or the worktrees kept (data-paths-2); the post-run checklist before #502 (runner-health-1).
-  Done or dropped this run: W125 and W126 (both dead), the horizon map, W125's entry and check E
+  or the worktrees kept (data-paths-2); the post-run checklist before #502 (runner-health-1);
+  added by summary-33: the held gate-power rows rebuilt as open copies land (publisher A, BEA,
+  Board G.19 / G.17 archives, Philadelphia Fed monthly CPI, publisher B), outside the aggregates
+  (gate-power-custody, gate-power-cure-1; one lane open, #561); publisher A's bond-yield copy by
+  hand, then `bondres1_check.py` and the switch of the ids that reproduce (bond-resource-1);
+  W95's script-fetched publisher B copies without a manifest line (a CoS custody ruling); the
+  monthly BIS snapshot from about 2027-01-12 and its cadence (bis-vintage-1, the CoS's call); the
+  same audit hook for P0 and P10 (p8-audit-ci; #558 open); stage 3 of the redacted keys and the
+  10-year column label swap (names-ids-4, #538 open); a bisect for `data.visible` (ci-speed-2,
+  #552 open); counting calls for `carbon-xc` and `country-risk-xc` (ideas-hunt-7); `cycle-fx-xc`
+  only with a design of power >= 0.70 at IR 0.30 on a measured N_eff (ideas-hunt-5's ruling);
+  `fsr-tone-xc` (a data lane and a power guard first) and `flu-xc` (the CoS reads the terms
+  first) (ideas-hunt-6).
+  Done or dropped this run: W127 and W128 (both dead), `turnover-us-long` (stopped at step 1),
+  the R114 adapter (tally-r114) and R117 / W115 on it (#546), the per-market IR (withdrawn),
+  the custody re-tally (tally-11-open), the P8 open audit (#551), W82's cure (not a cure; stays
+  held), dated BIS snapshots (#555), the private-mode code (#502, off); W125 and W126 (both dead), the horizon map, W125's entry and check E
   across calendars (tally-9), gate-power-2's missing rows (gate-power-3), `demography-xc`
   (stopped at step 1), R123 (W123 dead), the catch-up tally (tally-8); the
   joint-resampling null for the P1 bonds (#456), W100's H.8 cell (#454), the EC confidence
