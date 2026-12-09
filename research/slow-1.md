@@ -145,7 +145,7 @@ finite input. Same as `results/info-1.md` apart from the horizon.
   `ml.py` (`z7`, `z30`, `z91`, `z182`, `z365`, `up_12m`, `sma_gap`, `log_vol`, `vol_shock`,
   `dd_1y`, `since_high`, `breadth`, `univ_mom_1m`, `univ_vol_shock`, `rank_12m`), `halving`
   (coins only; missing for the other four), and the 10 macro inputs (`ffr30`, `ffr_chg182`,
-  `real_ff`, `curve`, `baa20`, `real_m2`, `unrate_rise`, `cpi_yoy`, `ust10y`, `iv`). The 27th,
+  `real_ff`, `curve`, `baa20`, `real_m2`, `unemp_rise`, `cpi_yoy`, `ust10y`, `iv`). The 27th,
   `coin`, is a constant per asset, not a forecast: left out.
 - The seven **trend inputs** (`z7`, `z30`, `z91`, `z182`, `z365`, `up_12m`, `sma_gap`) are what
   `tsmom12` already has. They are measured and counted in the correction, but a trend input over

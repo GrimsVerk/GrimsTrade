@@ -30,7 +30,7 @@ from grimstrade.gym import Decision
 N_ML = len(ml.FEATURES)  # 15
 ASSET_FEATS = [*ml.FEATURES, "coin", "halving"]
 MACRO_FEATS = [
-    "ffr30", "ffr_chg182", "real_ff", "curve", "baa20", "real_m2", "unrate_rise", "cpi_yoy",
+    "ffr30", "ffr_chg182", "real_ff", "curve", "baa20", "real_m2", "unemp_rise", "cpi_yoy",
     "ust10y", "iv",
 ]  # fmt: skip
 HALVINGS = (date(2012, 11, 28), date(2016, 7, 9), date(2020, 5, 11), date(2024, 4, 19))

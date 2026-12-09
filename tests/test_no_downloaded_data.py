@@ -22,6 +22,14 @@ sha256 in `GRANDFATHERED` with the category "synthetic" and say so in the PR; ne
    (`<private_dir>/datasets.toml`, via `grimstrade.privdata`) plus every URL host in that registry.
    Without `local.toml` or that table (CI) the check skips and says why. Commit messages and branch
    names are out of reach of a tree test (the push hook covers those).
+
+   Names match as substrings, without regard to case (CoS 2026-12-09; names-pass-4's matcher):
+   joined by `_`, `-`, digits or a case change they still count. A hit is excused only when the
+   whole ASCII run of letters and digits around it is a digest (7+ hex characters with a digit) or
+   is on the registry's `allow_runs` list (ordinary words, open sources' own labels) and is not the
+   name itself in capitals; or when its line is on the registry's dated `existing` list (file and
+   line hash, never the matched text in public; kept until the clean-up stage 3). A new or edited
+   line has no excuse but `allow_runs`. The registry's `patterns` are matched as written.
 """
 
 import gzip
@@ -30,6 +38,7 @@ import re
 import subprocess
 import tomllib
 from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -243,16 +252,68 @@ def _strings(x: Any) -> Iterator[str]:
             yield from _strings(v)
 
 
-def name_patterns(registry: dict[str, Any]) -> list[re.Pattern[str]]:
-    """Whole-word patterns from the registry's `[guard]` table plus every URL host in it."""
+def name_patterns(registry: dict[str, Any]) -> list[tuple[str, re.Pattern[str]]]:
+    """(term, pattern) for every name of the registry's `[guard]` table (`words`, `case_words`)
+    and every URL host in it: a substring in any case, the parts of a multi-word name joined by
+    any run of spaces, `_` or `-`; then the table's `patterns` as written."""
     g = registry["guard"]
     hosts = {urlsplit(s).hostname for s in _strings(registry) if s.startswith(("http:", "https:"))}
-    word = r"(?<![\w-]){}(?![\w-])"
-    pats = [re.compile(word.format(re.escape(w)), re.I) for w in g.get("words", [])]
-    pats += [re.compile(word.format(re.escape(h)), re.I) for h in sorted(h for h in hosts if h)]
-    pats += [re.compile(word.format(re.escape(w))) for w in g.get("case_words", [])]
-    pats += [re.compile(p) for p in g.get("patterns", [])]
+    terms = [*g.get("words", []), *sorted(h for h in hosts if h), *g.get("case_words", [])]
+    pats = [
+        (t, re.compile(r"[\s_\-]*".join(re.escape(p) for p in re.split(r"[\s\-]+", t)), re.I))
+        for t in terms
+    ]
+    pats += [("", re.compile(p)) for p in g.get("patterns", [])]
     return pats
+
+
+@dataclass(frozen=True)
+class Excuses:
+    """What excuses a hit (registry `[guard]`): `allow_runs` (the whole ASCII run of letters and
+    digits around a hit, lower case; never the name itself in capitals) and the dated `existing`
+    lines (`"<path> <sha256 of the line>"`)."""
+
+    runs: frozenset[str] = frozenset()
+    lines: frozenset[str] = frozenset()
+
+
+NO_EXCUSES = Excuses()
+HEX_RUN = re.compile(r"[0-9a-fA-F]{7,}")  # a digest or id: not text (with a digit)
+
+
+def excuses(registry: dict[str, Any]) -> Excuses:
+    g = registry["guard"]
+    return Excuses(
+        frozenset(str(w).lower() for w in g.get("allow_runs", [])),
+        frozenset(g.get("existing", {}).get("lines", [])),
+    )
+
+
+def _run(s: str, a: int, b: int) -> str:
+    while a > 0 and s[a - 1].isascii() and s[a - 1].isalnum():
+        a -= 1
+    while b < len(s) and s[b].isascii() and s[b].isalnum():
+        b += 1
+    return s[a:b]
+
+
+def hits(text: str, pats: list[tuple[str, re.Pattern[str]]], ex: Excuses = NO_EXCUSES) -> bool:
+    """True if `text` holds a private name that no allowed run excuses."""
+    for term, pat in pats:
+        for m in pat.finditer(text):
+            if not term:
+                return True  # a registry pattern: no excuse
+            run = _run(text, m.start(), m.end())
+            if HEX_RUN.fullmatch(run) and any(c.isdigit() for c in run):
+                continue
+            if run.lower() in ex.runs and run != term.upper():
+                continue
+            return True
+    return False
+
+
+def line_key(path: str, line: str) -> str:
+    return f"{path} {hashlib.sha256(line.encode()).hexdigest()}"
 
 
 def private_registry() -> dict[str, Any]:
@@ -269,43 +330,71 @@ def private_registry() -> dict[str, Any]:
     return reg
 
 
-def named(paths: list[str], pats: list[re.Pattern[str]]) -> list[str]:
+def named(
+    paths: list[str],
+    pats: list[tuple[str, re.Pattern[str]]],
+    ex: Excuses = NO_EXCUSES,
+    root: Path = ROOT,
+) -> list[str]:
     """`path:line` for each tracked text line that matches a private name (names not shown)."""
-    hits = []
+    found = []
     for p in paths:
-        raw = (ROOT / p).read_bytes()
+        raw = (root / p).read_bytes()
         if b"\0" in raw[:8192]:
             continue
         start = LOG_CHECKED_FROM.get(p, 1)
         for i, line in enumerate(raw.decode("utf-8", "replace").splitlines(), 1):
-            if i >= start and any(pat.search(line) for pat in pats):
-                hits.append(f"{p}:{i}")
-    return hits
+            if i >= start and hits(line, pats, ex) and line_key(p, line) not in ex.lines:
+                found.append(f"{p}:{i}")
+    return found
 
 
 def test_no_private_source_named() -> None:
-    pats = name_patterns(private_registry())
-    bad = named(tracked(), pats)
+    reg = private_registry()
+    bad = named(tracked(), name_patterns(reg), excuses(reg))
     assert not bad, (
         "lines naming a private source (owner data rule 3; use the id and a plain-words label "
         f"from the private registry): {bad}"
     )
 
 
-def test_name_check_matches_whole_words(tmp_path: Path) -> None:
+def test_name_check_matches_substrings(tmp_path: Path) -> None:
     reg = {
         "P0": {"url": "https://feed.example-vendor.test/v2/bars"},
-        "guard": {"words": ["Acme Data"], "case_words": ["ZQX"], "patterns": [r"\bq\d{4}\b"]},
+        "guard": {
+            "words": ["Acme Data"],
+            "case_words": ["ZQX", "LEND", "BEEF"],
+            "patterns": [r"\bq\d{4}\b"],
+            "allow_runs": ["lending", "lend"],
+        },
     }
-    pats = name_patterns(reg)
+    pats, ex = name_patterns(reg), excuses(reg)
 
     def hit(s: str) -> bool:
-        return any(p.search(s) for p in pats)
+        return hits(s, pats, ex)
 
     assert hit("- requests: 12 to feed.example-vendor.test, robots.txt read")
     assert hit("source: acme data, monthly") and hit("the ZQX index") and hit("series q1234")
-    assert not hit("zqx is lower case") and not hit("ZQXY") and not hit("q12345")
-    assert not hit("feed.example-vendor.tested") and not hit("acme database")
+    assert hit("acme_data") and hit("acme-data") and hit("AcmeData") and hit("acme database")
+    # joined forms count: separators, digits, case changes
+    assert hit("zqx is lower case") and hit("ZQXY") and hit("zqx30") and hit("load_zqx")
+    assert hit("pre-zqx") and hit("loadZqx")
+    # an allowed run excuses only itself; the name itself in capitals is never excused
+    assert not hit("bank lending rose") and not hit("they lend") and not hit("Lending")
+    assert hit("the LEND series") and hit("lend_zqx") and hit("lend30")
+    # digests are not text
+    assert not hit("sha256 0a1b2c3beef4e5f60") and not hit("id src-1d2beef4a5b6")
+    assert hit("beef_rate") and hit("beef30") and not hit("q12345")
+
+
+def test_existing_lines_are_excused_by_path_and_hash(tmp_path: Path) -> None:
+    reg: dict[str, Any] = {"guard": {"case_words": ["ZQX"]}}
+    old = "the ZQX rule, as written before"
+    (tmp_path / "a.md").write_text(old + "\nthe ZQX rule, new line\n")
+    reg["guard"]["existing"] = {"date": "2026-12-09", "lines": [line_key("a.md", old)]}
+    pats = name_patterns(reg)
+    assert named(["a.md"], pats, excuses(reg), tmp_path) == ["a.md:2"]
+    assert named(["a.md"], pats, root=tmp_path) == ["a.md:1", "a.md:2"]
 
 
 def test_rules_catch_examples(tmp_path: Path) -> None:

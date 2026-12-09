@@ -837,12 +837,14 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
 
 ## Desktop lead 2026-12-07
 
-- DONE names-ids-4 (PR #533; `research/names-ids-4.md`): names built from six of P8's own series codes renamed to plain
-  words in the current tree (94 lines in 26 files -> 0); frozen rows keep the old spelling, reached via `snaps.old_variant`
-  (`[P8] variant_tokens`, private). No number changed (six modules re-run offline, equal after the rename); runner untouched.
-  - Follow-ups: stage 3 of `REDACTED_KEYS` after #507 (8 frozen keys, hashes in the private follow-up list); the names built
-    from P8's other codes; slow-1 `--report` re-prints three P10-derived names from its saved screen. Guard switch to
-    substring matching: separate PR (guard-substring-1).
+- DONE names-ids-4 (PR #533; `research/names-ids-4.md`): names built from private sources' own series codes renamed to
+  plain words in the current tree: 129 lines in 40 files outside the two logs -> 10 lines in 6 files (substring matcher);
+  frozen rows keep the old spelling via `snaps.old_variant` (`[P8] variant_tokens`, private). No number changed (six
+  modules re-run offline, equal after the rename); runner untouched. Guard: substring matching in any case with a private
+  allow list and a dated private note for the lines left (58, until stage 3).
+  - Follow-ups: stage 3 of `REDACTED_KEYS` after #507 (names-pass-4's private set; the six codes' 8 keys are in it);
+    swap the 10-year column label (48 lines, CoS: SWAP) and wide-49's cache-folder constant, then shrink the note;
+    #507's key test to call the new `hits`; slow-1 `--report` re-prints three P10-derived names from its saved screen.
 - DONE tally-9 (PR #519; `research/tally-9.md`): horizon-matched equity common r, W125 entry, cross-calendar check E. W125 enters
   the equity family (76.5% power at r 1%, joins J3). Horizon map alone (tally-8's set): common r without W41 0.35% -> 0.39%. Check E across
   calendars binds R111-W115, W121-W56, R117-R106; the Frechet chain loosens the readings: common r without W41 (horizon-matched) 0.47%,
@@ -1240,8 +1242,8 @@ cache and no data hosts (eng-rows-1 below). Since then: an own cache rebuilt by 
   - FOLLOW-UP: BIS and Eurostat ids in P8 form (hh-credit-1, corp-credit-1, house-price-1,
     irish-dose-1 and their readers), publisher A/B ids in P8 form, P8 ids named only as card
     candidates, and lower-case feature/variant names from P8 mnemonics (`fed-assets-and`,
-    `unrate_rise`, `ust10y`, `ffr30`, ...; need `snaps.old_variant` tokens); record section 5.
-    (names-ids-4 renamed six of them; new spelling shown.)
+    `unemp_rise`, `ust10y`, `ffr30`, ...; need `snaps.old_variant` tokens); record section 5.
+    (names-ids-4 renamed them; new spelling shown.)
 - data-exit-2 (2026-12-08, DONE, PR open): private record mode for the switch to P2. With the
   secret set the runner re-fetches every downloaded row since the switch day on each run and
   persists none (no Actions cache; the downloaded files on `paper-trail` freeze, nothing removed);

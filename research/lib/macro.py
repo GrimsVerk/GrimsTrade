@@ -297,9 +297,9 @@ class Features:
         self.real_m2 = combine(self.m2_yoy, self.cpi_yoy, lambda a, b: a - b)
         self.fed_assets_yoy = vintage_feature(vintage_records("H.4.1 RESPPMA_N.WW"), yoy_weekly)
         # inputs listed for the RL agent (scored, not traded)
-        self.unrate_rise = vintage_feature(vintage_records("BLS LNS14000000"), change_3m)
-        self.indpro_yoy = vintage_feature(vintage_records("G.17 IP.B50001.S"), yoy)
-        self.payems_yoy = vintage_feature(vintage_records("BLS CES0000000001"), yoy)
+        self.unemp_rise = vintage_feature(vintage_records("BLS LNS14000000"), change_3m)
+        self.ip_yoy = vintage_feature(vintage_records("G.17 IP.B50001.S"), yoy)
+        self.payrolls_yoy = vintage_feature(vintage_records("BLS CES0000000001"), yoy)
         self.ust10y = market_feature(market_records("H.15 RIFLGFCY10_N.B"), last_value)
         self.iv = market_feature(
             market_records("US equity implied-volatility index (P10 a, P8 copy)"), last_value

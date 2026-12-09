@@ -22,7 +22,7 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `z91` | +0.020 |
 | `ust10y` | -0.018 |
 | `coin` | +0.017 |
-| `unrate_rise` | +0.016 |
+| `unemp_rise` | +0.016 |
 | `z30` | +0.016 |
 | `vol_shock` | +0.012 |
 | `ffr_chg182` | +0.012 |
@@ -46,7 +46,7 @@ across assets, so their real standard error is larger than 1/sqrt(cells).
 | `coin` | +0.027 |
 | `real_ff` | +0.023 |
 | `z365` | +0.022 |
-| `unrate_rise` | +0.019 |
+| `unemp_rise` | +0.019 |
 | `vol_shock` | +0.018 |
 | `breadth` | +0.017 |
 | `dd_1y` | +0.016 |

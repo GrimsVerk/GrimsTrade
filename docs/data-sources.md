@@ -660,7 +660,7 @@ checker (comparing a publisher's replacement with the cached copy) may read them
 - **What:** every past version of each P8 series, as it was published on a given date.
 - **Access:** P8's host.
   No key needed for the CSV (the JSON API does need a free key).
-- **Probe 2026-11-12:** that URL -> 200, 17 KB, column `PAYEMS_20200401`, rows from 1939.
+- **Probe 2026-11-12:** that URL -> 200, 17 KB, one column per vintage (P8's payrolls id and the vintage date), rows from 1939.
 - **Verdict (2026-11-12): ADD (first wave); superseded 2026-12-08: do not use.** For revised monthly series (payrolls, M2, CPI, GDP) a decision at
   time T must use the vintage as of T. Daily market rates (`H.15 RIFSPFF_N.D`, `H.15 RIFLGFCY10_N.B`) are not revised, so
   plain P8 plus "first seen" timestamps is enough for those.
