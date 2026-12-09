@@ -406,9 +406,7 @@ def step1b_pooled() -> None:  # pragma: no cover - needs the cache
     print(
         f"step 1b pooled scale: {len(mk)} rows; z {z:.3f}; K {K_POOL}; {SIM_DRAWS} draws per cell"
     )
-    t0 = sim_dk(mk, yr, zd, 0.0, # post hoc shown cell: k from the direct portfolio IR of the central per-row 0.30 check (1.148)
-K_POOL_DIRECT = 1.148 / 0.30
-NULL_DRAWS, NULL_SEED)[1]
+    t0 = sim_dk(mk, yr, zd, 0.0, NULL_DRAWS, NULL_SEED)[1]
     lvl = 1 - 0.10 / MECHANISMS
     crit = float(np.quantile(t0, lvl))
     print(
@@ -470,6 +468,4 @@ if __name__ == "__main__":  # pragma: no cover
         "step1b": step1b,
         "step1b_pooled": step1b_pooled,
         "step1b_direct": step1b_direct,
-    }[
-        sys.argv[1] if len(sys.argv) > 1 else "step1"
-    ]()
+    }[sys.argv[1] if len(sys.argv) > 1 else "step1"]()
